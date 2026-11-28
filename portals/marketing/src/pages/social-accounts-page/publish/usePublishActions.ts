@@ -33,8 +33,9 @@ export function usePublishActions() {
     [t]
   );
 
+  // Only the id is needed, so a calendar entry can be deleted without loading the whole post.
   const remove = useCallback(
-    async (post: SocialScheduledPost): Promise<boolean> => {
+    async (post: Pick<SocialScheduledPost, 'id'>): Promise<boolean> => {
       const ok = await confirm({
         title: t('marketing.social.deletePostTitle'),
         message: t('marketing.social.deletePostMessage'),

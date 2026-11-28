@@ -10,12 +10,14 @@ import {
   type SocialAnalytics,
   type SocialConnectReturn,
   type SocialInsights,
+  type SocialPlatform,
   type SocialProvider,
 } from '../../src/pages/social-accounts-page/queries';
 import {
   SOCIAL_CALENDAR,
   SOCIAL_SCHEDULED_POST,
   SOCIAL_SCHEDULED_POSTS,
+  platformVariables,
   type SocialCalendarItem,
   type SocialPublishTarget,
   type SocialQueueView,
@@ -198,8 +200,9 @@ export const gqlSocialScheduledPost = (post: SocialScheduledPost) => ({
   targets: post.targets.map((target) => ({ __typename: 'SocialPublishTarget', ...target })),
 });
 
-export const socialScheduledPostsMock = (view: SocialQueueView, posts: SocialScheduledPost[]): MockedResponse => ({
-  request: { query: SOCIAL_SCHEDULED_POSTS, variables: { view } },
+/** One list; pass `platform` for the list as the network filter asks for it. */
+export const socialScheduledPostsMock = (view: SocialQueueView, posts: SocialScheduledPost[], platform?: SocialPlatform): MockedResponse => ({
+  request: { query: SOCIAL_SCHEDULED_POSTS, variables: { view, ...platformVariables(platform) } },
   result: { data: { socialScheduledPosts: posts.map(gqlSocialScheduledPost) } },
 });
 
@@ -223,8 +226,8 @@ export const makeSocialCalendarItem = (over: Partial<SocialCalendarItem> = {}): 
   ...over,
 });
 
-/** The calendar query for exactly the range the view asks for (see `gridRange`). */
-export const socialCalendarMock = (range: { from: string; to: string }, items: SocialCalendarItem[]): MockedResponse => ({
-  request: { query: SOCIAL_CALENDAR, variables: range },
+/** The calendar query for exactly the range the view asks for (see `gridRange`), and the network when it is filtered. */
+export const socialCalendarMock = (range: { from: string; to: string }, items: SocialCalendarItem[], platform?: SocialPlatform): MockedResponse => ({
+  request: { query: SOCIAL_CALENDAR, variables: { ...range, ...platformVariables(platform) } },
   result: { data: { socialCalendar: items.map((item) => ({ __typename: 'SocialCalendarItem', ...item })) } },
 });

@@ -164,9 +164,10 @@ const IDEA_FIELDS = gql`
   }
 `;
 
+/** `$platform` narrows the list to posts going to one network; left out, every network. */
 export const SOCIAL_SCHEDULED_POSTS = gql`
-  query SocialScheduledPosts($view: SocialQueueView!) {
-    socialScheduledPosts(view: $view) {
+  query SocialScheduledPosts($view: SocialQueueView!, $platform: SocialPlatform) {
+    socialScheduledPosts(view: $view, platform: $platform) {
       ...SocialScheduledPostFields
     }
   }
@@ -182,9 +183,10 @@ export const SOCIAL_SCHEDULED_POST = gql`
   ${SCHEDULED_POST_FIELDS}
 `;
 
+/** `$platform` narrows the calendar to one network; left out, every network. */
 export const SOCIAL_CALENDAR = gql`
-  query SocialCalendar($from: String!, $to: String!) {
-    socialCalendar(from: $from, to: $to) {
+  query SocialCalendar($from: String!, $to: String!, $platform: SocialPlatform) {
+    socialCalendar(from: $from, to: $to, platform: $platform) {
       id
       kind
       at
@@ -274,6 +276,9 @@ export const DELETE_SOCIAL_IDEA = gql`
     deleteSocialIdea(id: $id)
   }
 `;
+
+/** The variables a network filter adds to a query: none for every network, so the request matches an unfiltered one. */
+export const platformVariables = (platform?: SocialPlatform | null): { platform?: SocialPlatform } => (platform ? { platform } : {});
 
 /** Every list a publish action can change — refetched by name, so only the ones on screen run. */
 export const PUBLISH_LISTS = ['SocialScheduledPosts', 'SocialCalendar', 'SocialIdeas'];

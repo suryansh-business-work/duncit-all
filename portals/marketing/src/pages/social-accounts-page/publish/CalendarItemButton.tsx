@@ -4,6 +4,8 @@ import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import PlatformIcon from '../PlatformIcon';
 import { PUBLISH_STATUS_LABEL } from '../copy';
 import type { SocialCalendarItem, SocialPublishStatus } from '../publish.queries';
+import CalendarItemMenu from './CalendarItemMenu';
+import type { CalendarItemActions } from './useCalendarItemActions';
 
 /** The stripe down an entry's edge — paired with the status in its accessible name, never colour alone. */
 const STRIPE: Record<SocialPublishStatus, string> = {
@@ -19,10 +21,16 @@ const STRIPE: Record<SocialPublishStatus, string> = {
 interface Props {
   item: SocialCalendarItem;
   onOpen: (item: SocialCalendarItem) => void;
+  /** Edit / Delete beside a post written in Duncit; absent, the entry only opens. */
+  actions?: CalendarItemActions;
 }
 
-/** One post on a calendar day: time, networks, how many items a carousel has, and the start of the text. */
-export default function CalendarItemButton({ item, onOpen }: Readonly<Props>) {
+/**
+ * One post on a calendar day: time, networks, how many items a carousel has,
+ * and the start of the text — with a menu beside it for a post written in
+ * Duncit. A post read back from a network has none: it lives on the network.
+ */
+export default function CalendarItemButton({ item, onOpen, actions }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatTime } = useDateFormat({ timeZoneAware: true });
   const time = formatTime(item.at);
@@ -36,7 +44,8 @@ export default function CalendarItemButton({ item, onOpen }: Readonly<Props>) {
       aria-label={label}
       data-testid={`social-calendar-item-${item.id}`}
       sx={{
-        width: '100%',
+        flex: 1,
+        minWidth: 0,
         justifyContent: 'flex-start',
         textAlign: 'left',
         borderRadius: 1,
@@ -71,11 +80,19 @@ export default function CalendarItemButton({ item, onOpen }: Readonly<Props>) {
     </ButtonBase>
   );
 
-  if (item.status !== 'PENDING_APPROVAL') return button;
   // A description, not a name: the button keeps its own label and the tip explains the stripe.
+  const entry =
+    item.status === 'PENDING_APPROVAL' ? (
+      <Tooltip title={t('marketing.social.awaitingApprovalTip')} describeChild>
+        {button}
+      </Tooltip>
+    ) : (
+      button
+    );
   return (
-    <Tooltip title={t('marketing.social.awaitingApprovalTip')} describeChild>
-      {button}
-    </Tooltip>
+    <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center', minWidth: 0 }}>
+      {entry}
+      {actions && item.kind === 'PLANNED' && <CalendarItemMenu item={item} entryLabel={label} actions={actions} />}
+    </Stack>
   );
 }

@@ -4,7 +4,8 @@ import { Alert, LinearProgress, Stack } from '@mui/material';
 import { EmptyState } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
-import { SOCIAL_SCHEDULED_POSTS, type SocialQueueView, type SocialScheduledPost } from '../publish.queries';
+import type { SocialPlatform } from '../queries';
+import { SOCIAL_SCHEDULED_POSTS, platformVariables, type SocialQueueView, type SocialScheduledPost } from '../publish.queries';
 import ScheduledPostCard from './ScheduledPostCard';
 
 /** A post going out right now is followed until it lands — every few seconds, and only while one is. */
@@ -20,14 +21,16 @@ const EMPTY: Record<SocialQueueView, string> = {
 interface Props {
   view: SocialQueueView;
   onEdit: (post: SocialScheduledPost) => void;
+  /** Only posts going to this network; absent or null for every network. */
+  platform?: SocialPlatform | null;
 }
 
 /** Buffer's Queue, Awaiting approval, Drafts and Sent: the posts written here, soonest (or newest) first. */
-export default function QueueList({ view, onEdit }: Readonly<Props>) {
+export default function QueueList({ view, onEdit, platform }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data, loading, error, startPolling, stopPolling } = useQuery<{ socialScheduledPosts: SocialScheduledPost[] }>(
     SOCIAL_SCHEDULED_POSTS,
-    { variables: { view }, fetchPolicy: 'cache-and-network' }
+    { variables: { view, ...platformVariables(platform) }, fetchPolicy: 'cache-and-network' }
   );
   const posts = data?.socialScheduledPosts ?? [];
   const publishing = posts.some((post) => post.status === 'PUBLISHING');

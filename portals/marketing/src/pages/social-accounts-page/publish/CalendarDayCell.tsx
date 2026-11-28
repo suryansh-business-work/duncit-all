@@ -4,6 +4,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { useTranslation } from '@duncit/app-settings';
 import type { SocialCalendarItem } from '../publish.queries';
 import CalendarItemButton from './CalendarItemButton';
+import type { CalendarItemActions } from './useCalendarItemActions';
 import { dayNumber, dayTitle } from './calendar-grid';
 
 /** How many entries a day shows before it folds the rest behind "+N more". */
@@ -17,10 +18,11 @@ interface Props {
   items: SocialCalendarItem[];
   onAdd: (day: string) => void;
   onOpen: (item: SocialCalendarItem) => void;
+  actions?: CalendarItemActions;
 }
 
 /** One day of the month: its date — a button on days that have not passed — and its posts. */
-export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onOpen }: Readonly<Props>) {
+export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onOpen, actions }: Readonly<Props>) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, VISIBLE);
@@ -64,7 +66,7 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
       )}
       <Stack spacing={0.5}>
         {shown.map((item) => (
-          <CalendarItemButton key={`${item.kind}-${item.id}`} item={item} onOpen={onOpen} />
+          <CalendarItemButton key={`${item.kind}-${item.id}`} item={item} onOpen={onOpen} actions={actions} />
         ))}
         {hidden > 0 && (
           <Button size="small" onClick={() => setExpanded(true)} sx={{ justifyContent: 'flex-start', px: 0.5, minHeight: 0 }}>

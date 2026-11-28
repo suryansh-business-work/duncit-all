@@ -56,8 +56,9 @@ describe('the publishing gate', () => {
     await Q.socialCalendar({}, { from: '2026-11-01', to: '2026-11-08' }, ctx);
     await M.deleteScheduledSocialPost({}, { id: 'p1' }, ctx);
     await M.retryScheduledSocialPost({}, { id: 'p1' }, ctx);
-    expect(svc.list).toHaveBeenCalledWith('QUEUE');
-    expect(svc.calendar).toHaveBeenCalledWith('2026-11-01', '2026-11-08');
+    // No network asked for (an older portal, an MCP caller): the service reads every network.
+    expect(svc.list).toHaveBeenCalledWith('QUEUE', undefined);
+    expect(svc.calendar).toHaveBeenCalledWith('2026-11-01', '2026-11-08', undefined);
     expect(svc.remove).toHaveBeenCalledWith('p1');
     expect(svc.retry).toHaveBeenCalledWith('p1', ctx.user?.id);
 
@@ -67,9 +68,21 @@ describe('the publishing gate', () => {
     expect(svc.shareNow).toHaveBeenCalledTimes(1);
   });
 
+  it('hands the network filter of the lists and the calendar to the service', async () => {
+    const ctx = editor();
+    await Q.socialScheduledPosts({}, { view: 'DRAFTS', platform: 'INSTAGRAM' }, ctx);
+    await Q.socialCalendar({}, { from: '2026-11-01', to: '2026-11-08', platform: 'X' }, ctx);
+    await Q.socialCalendar({}, { from: '2026-11-01', to: '2026-11-08', platform: null }, ctx);
+    expect(svc.list).toHaveBeenCalledWith('DRAFTS', 'INSTAGRAM');
+    expect(svc.calendar).toHaveBeenNthCalledWith(1, '2026-11-01', '2026-11-08', 'X');
+    expect(svc.calendar).toHaveBeenNthCalledWith(2, '2026-11-01', '2026-11-08', null);
+  });
+
   it('keeps everyone else out', () => {
     const ctx = makeContext({ roles: ['USER'] });
     expect(() => Q.socialScheduledPosts({}, { view: 'QUEUE' }, ctx)).toThrow(/access denied/i);
+    expect(() => Q.socialCalendar({}, { from: '2026-11-01', to: '2026-11-08', platform: 'INSTAGRAM' }, ctx)).toThrow(/access denied/i);
+    expect(svc.calendar).not.toHaveBeenCalled();
     expect(() => M.createScheduledSocialPost({}, { input }, ctx)).toThrow(/access denied/i);
   });
 });

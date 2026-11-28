@@ -1,6 +1,8 @@
 import type { McpCategoryKey } from './categories';
 
 /**
+ * The extra places a tool is listed, besides its own category.
+ *
  * Reads about the signed-in person's OWN data whose module is filed under a
  * console category (wallet → Finance, account health → Users & access …).
  * Filed only by module, a member — whose app serves `account`, not those
@@ -47,10 +49,75 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
 
 const MEMBER_CATEGORY: McpCategoryKey = 'account';
 
+/**
+ * Operations a console's own screens send whose module is filed under ANOTHER
+ * console's category, keyed `QUERY:name` / `MUTATION:name`. The Marketing
+ * console manages app popups, notifications, the status page, live ads and ad
+ * approvals, mail-preference reports and store occasions, and reads lookups
+ * (clubs, locations, categories, users). Filed by module alone, its connector
+ * could reach none of them, so an agent on the Marketing connector could not do
+ * everything the Marketing console does. Each is ALSO listed under the console's
+ * category — it keeps its name and its own category, and the resolver behind
+ * it still decides who may call it, exactly as it does for the console.
+ *
+ * Kept in step with the console by portal-parity.unit.test.ts, which reads every
+ * operation the console's source sends and fails on one its connector cannot reach.
+ */
+export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, ReadonlySet<string>]> = [
+  [
+    'marketing',
+    new Set([
+      // Notifications (filed under the member account).
+      'QUERY:notifications',
+      'QUERY:notificationsTable',
+      'MUTATION:createNotification',
+      'MUTATION:deleteNotification',
+      // Live ads and ad approvals (the Ads console's module).
+      'QUERY:adPricing',
+      'QUERY:adRequestsTable',
+      'QUERY:liveAdsTable',
+      'MUTATION:reviewAdRequest',
+      'MUTATION:stopAdRequest',
+      'MUTATION:deleteAdRequest',
+      'MUTATION:updateAdPricing',
+      // Email campaigns: the AI MJML writer.
+      'MUTATION:aiCreateOrUpdateMjml',
+      // Mail preference analytics (Communications).
+      'QUERY:mailPreferenceAnalytics',
+      'QUERY:mailPreferenceLogsTable',
+      // Occasions also set the e-commerce store's occasion skins.
+      'QUERY:storeOccasions',
+      'MUTATION:storeSaveOccasions',
+      // App popups, the status page and occasional icons (Platform).
+      'QUERY:appPopupsTable',
+      'MUTATION:createAppPopup',
+      'MUTATION:updateAppPopup',
+      'MUTATION:deleteAppPopup',
+      'QUERY:officialStatusesTable',
+      'MUTATION:createOfficialStatus',
+      'MUTATION:updateOfficialStatus',
+      'MUTATION:deleteOfficialStatus',
+      'MUTATION:updateOccasionalIcons',
+      'QUERY:branding',
+      'QUERY:publicClientConfig',
+      // Lookups the console's pickers and audience filters read.
+      'QUERY:locations',
+      'QUERY:clubs',
+      'QUERY:categories',
+      'QUERY:users',
+    ]),
+  ],
+];
+
 /** The extra categories a tool is offered under, besides its own. */
 export function alsoInFor(fieldName: string, kind: 'QUERY' | 'MUTATION', category: McpCategoryKey): McpCategoryKey[] | undefined {
-  if (kind !== 'QUERY' || category === MEMBER_CATEGORY || !MEMBER_SELF_SERVICE_FIELDS.has(fieldName)) return undefined;
-  return [MEMBER_CATEGORY];
+  const extra: McpCategoryKey[] = [];
+  if (kind === 'QUERY' && category !== MEMBER_CATEGORY && MEMBER_SELF_SERVICE_FIELDS.has(fieldName)) extra.push(MEMBER_CATEGORY);
+  const key = `${kind}:${fieldName}`;
+  for (const [consoleCategory, fields] of CONSOLE_SHARED_FIELDS) {
+    if (consoleCategory !== category && fields.has(key)) extra.push(consoleCategory);
+  }
+  return extra.length > 0 ? extra : undefined;
 }
 
 /** Every category a tool is offered under. */

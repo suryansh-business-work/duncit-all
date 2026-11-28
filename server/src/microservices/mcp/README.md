@@ -57,7 +57,7 @@ execute/pipeline.ts
 
 | Folder | What |
 |---|---|
-| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category) |
+| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach) |
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
@@ -185,7 +185,9 @@ available for settings work; they meet the same 100% rule as the console.
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`join_free_pod`, `my_activity`, `run_self_test`, `find_tool`.
+`join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `find_tool`.
+
+`export_reel` exports a Reel Studio reel without a browser: `marketing_request_reel_export` starts a cloud render on GitHub Actions (`.github/workflows/reel-render.yml`), `marketing_reel_export` is polled until READY, and its `download_url` (the file kept on the VPS) is handed to the person. `marketing_reel_exports` lists every export of a reel, the browser ones too. The four calls the studio tab makes to record its own browser export are never tools (an agent renders nothing in a browser).
 
 `find_crm_leads` is the natural-language lead finder ("Search 20 Venue Leads in Gomti Nagar above 60"):
 settings → discovery → status polling → evidence research with sources → one results table → add only

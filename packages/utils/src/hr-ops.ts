@@ -97,6 +97,9 @@ export const HR_PAYROLL_LIMITS = {
 
 export const HR_BANK_CHANGE_LIMITS = { holderMin: 2, holderMax: 120, bankNameMax: 80, noteMax: 500 } as const;
 
+/** The currency payroll pays in: RazorpayX moves rupees only (twin of the server's PAYOUT_CURRENCY). */
+export const HR_PAYROLL_CURRENCY = 'INR';
+
 /** The private upload folder a salary-account proof goes to (an image or a PDF). */
 export const HR_BANK_PROOF_FOLDER = 'hr-bank-proof';
 

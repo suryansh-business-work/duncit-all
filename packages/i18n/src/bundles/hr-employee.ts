@@ -356,7 +356,7 @@ export const HR_EMPLOYEE_BUNDLE: NestedCatalogue = {
       payTitle: 'My pay',
       payNone: 'HR has not recorded your pay yet.',
       bankTitle: 'Bank & IDs',
-      bankHint: 'To change your bank details, contact HR.',
+      bankHint: 'To change the account your salary goes to, send the change from Bank account. HR approves it before it is used.',
       contactTitle: 'My contact details',
       contactHint: 'You can keep these up to date yourself.',
       save: 'Save contact details',

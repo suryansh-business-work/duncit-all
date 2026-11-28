@@ -505,4 +505,6 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.integrations.subtitle": [
     "One app per network. Add each app’s ID and secret here, test the connection, then connect accounts under Social media › Accounts.",
   ],
+  // Employees can now ask for a salary-account change themselves (Employee › Bank account).
+  "hrEmployee.self.bankHint": ["To change your bank details, contact HR."],
 };

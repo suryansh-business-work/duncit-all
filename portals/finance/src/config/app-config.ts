@@ -100,6 +100,8 @@ export const appConfig = {
         { label: 'Withdrawal Settings', labelKey: 'shell.nav.withdrawalSettings', to: '/withdrawals/settings', icon: 'tune' },
         { label: 'Send Money', labelKey: 'shell.nav.sendMoney', to: '/send-money', icon: 'payments' },
         { label: 'Send Money Logs', labelKey: 'shell.nav.sendMoneyLogs', to: '/send-money/logs', icon: 'receipt' },
+        // Salaries: HR approves a month's payroll, Finance releases it and RazorpayX pays it.
+        { label: 'Payroll', labelKey: 'shell.nav.payrollRelease', to: '/payroll', icon: 'payments' },
       ],
     },
     // Rented items: every venue rental, and the rules they run under.

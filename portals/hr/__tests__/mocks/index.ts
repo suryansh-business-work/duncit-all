@@ -8,3 +8,7 @@
 export * from './branding.mock';
 export * from './auth.mock';
 export * from './employee.mock';
+export * from './payroll.mock';
+export * from './leave.mock';
+export * from './bank.mock';
+export * from './refusal.mock';

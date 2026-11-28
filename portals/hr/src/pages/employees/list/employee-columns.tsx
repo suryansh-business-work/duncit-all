@@ -1,4 +1,3 @@
-import { Stack, Typography } from '@mui/material';
 import { EM_DASH, type DuncitColumn } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import {
@@ -10,18 +9,10 @@ import {
   hrOptions,
   type HrEmployeeRecord,
 } from '@duncit/utils';
+import EmployeeCell from '../../../components/EmployeeCell';
 import type { Translate } from '../fields/employee-fields.types';
 
-const renderEmployee = (row: HrEmployeeRecord) => (
-  <Stack component="span" sx={{ alignItems: 'flex-start', lineHeight: 1.2 }}>
-    <Typography variant="body2" component="span" noWrap sx={{ fontWeight: 600 }}>
-      {row.full_name}
-    </Typography>
-    <Typography variant="caption" component="span" noWrap sx={{ color: 'text.secondary' }}>
-      {row.employee_code}
-    </Typography>
-  </Stack>
-);
+const renderEmployee = (row: HrEmployeeRecord) => <EmployeeCell name={row.full_name} code={row.employee_code} />;
 
 /**
  * The directory's columns. Fields are the server's sort and filter keys

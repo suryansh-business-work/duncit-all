@@ -49,7 +49,13 @@ describe('MCP_PROMPTS', () => {
 
   it('marks as required only what a prompt cannot run without', () => {
     const required = MCP_PROMPTS.flatMap((each) => each.arguments.filter((argument) => argument.required).map((argument) => `${each.name}.${argument.name}`));
-    expect(required).toEqual(['find_crm_leads.lead_type', 'find_crm_leads.city', 'recalculate_lead_scores.lead_type', 'find_tool.task']);
+    expect(required).toEqual([
+      'find_crm_leads.lead_type',
+      'find_crm_leads.city',
+      'recalculate_lead_scores.lead_type',
+      'export_reel.reel',
+      'find_tool.task',
+    ]);
   });
 
   it('finds a prompt by name and nothing for an unknown one', () => {
@@ -133,5 +139,24 @@ describe('make_reel', () => {
   it('weaves in the reel and the brief, as safe single-line text', () => {
     const text = prompt('make_reel').render({ reel: 'Jam night\nrecap', brief: 'Sunday pickleball' });
     expect(text.split('\n')[0]).toBe('Help me make a reel from "Jam night recap" about: Sunday pickleball.');
+  });
+
+  it('offers to export the finished reel', () => {
+    expect(prompt('make_reel').render({})).toContain('export it for me as an MP4');
+  });
+});
+
+describe('export_reel', () => {
+  it('names the reel on its own line and follows the cloud render to READY', () => {
+    const text = prompt('export_reel').render({ reel: 'Jam night\nrecap' });
+    const lines = text.split('\n');
+    expect(lines[0]).toBe('Export the reel "Jam night recap" as an MP4.');
+    expect(text).toContain('marketing_request_reel_export');
+    expect(text).toContain('until its status is READY, FAILED or CANCELLED');
+    expect(text).toContain('Never make up a link.');
+  });
+
+  it('asks about the options before rendering instead of choosing them', () => {
+    expect(prompt('export_reel').render({ reel: 'Promo' })).toContain('Ask me first whether it should be muted or at another size');
   });
 });

@@ -26,6 +26,19 @@ const ARTIFACTS_DIR = process.env.APP_BUILDS_DIR || path.join(process.cwd(), 'ap
 const URL_PREFIX = '/app-builds';
 
 /**
+ * The served directory itself, for another store that keeps its files in a
+ * folder under it (Reel Studio's exports): nginx serves every sub-folder at the
+ * same URL prefix, so no second mount or location is needed.
+ */
+export const artifactsRoot = (): string => path.resolve(ARTIFACTS_DIR);
+
+/** The public URL of a path under the served directory (`folder/name`, each part encoded). */
+export async function servedFileUrl(folder: string, name: string): Promise<string> {
+  const { serverUrl } = await getUrlConfigs();
+  return `${serverUrl.replace(/\/$/, '')}${URL_PREFIX}/${encodeURIComponent(folder)}/${encodeURIComponent(name)}`;
+}
+
+/**
  * Where to write one new artifact: a stored name, and the absolute path for it.
  *
  * The name reaches us from CI as a query parameter, so it is caller-controlled:

@@ -271,6 +271,8 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       'marketing_generate_reel_ideas',
       'marketing_generate_reel_script',
       'marketing_apply_reel_storyboard',
+      'marketing_request_reel_export',
+      'marketing_reel_export',
     ],
     render: (args) => {
       const reel = promptValue(args.reel);
@@ -283,10 +285,26 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         '2. Find the reel with marketing_reel_projects, or create it with marketing_create_reel_project after confirming the name with me. Read it with marketing_reel_project.',
         `3a. Reel Studio: use marketing_generate_reel_ideas, marketing_generate_reel_script and marketing_apply_reel_storyboard, or marketing_send_reel_message for edits. Each needs ${META_CONFIRM}: true — pass it only after I said yes to (a).`,
         '3b. This chat: plan the scenes yourself, find footage with marketing_reel_media_search (provider PEXELS or PIXABAY; provider JAMENDO with kind AUDIO for music), add what I approve with marketing_add_reel_stock_assets, then write the whole spec and save it with marketing_save_reel_spec. Do not call any Reel Studio AI tool on this path.',
-        '4. Tell me what changed and that I can watch and export it in Marketing → Reel Studio.',
+        '4. Tell me what changed and that I can watch and export it in Marketing → Reel Studio, or that you can export it for me as an MP4 (the export_reel steps).',
         DATA_RULE
       );
     },
+  },
+  {
+    name: 'export_reel',
+    title: 'Export a reel as an MP4',
+    description: 'Render a Reel Studio reel to an MP4 in the cloud, keep it on the server and get its download link.',
+    arguments: [{ name: 'reel', description: 'Which reel (its name).', required: true }],
+    tools: ['marketing_reel_projects', 'marketing_request_reel_export', 'marketing_reel_export', 'marketing_reel_exports'],
+    render: (args) =>
+      lines(
+        `Export the reel "${promptValue(args.reel) ?? ''}" as an MP4.`,
+        '1. Find it with marketing_reel_projects. If more than one reel matches, ask me which.',
+        '2. Start a cloud render with marketing_request_reel_export. Ask me first whether it should be muted or at another size; the default is the reel as it is, with sound.',
+        '3. Check it with marketing_reel_export every minute or so until its status is READY, FAILED or CANCELLED.',
+        '4. READY: give me the download_url, the size and the length. FAILED: tell me its error and the run_url. Never make up a link.',
+        DATA_RULE
+      ),
   },
   {
     name: 'find_tool',

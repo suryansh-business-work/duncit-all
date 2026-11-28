@@ -8,7 +8,7 @@ import { annotationsFor } from '../../catalog/annotations';
 import { listTools } from '../../catalog/visibility';
 import type { CallSession } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
-import { instructionsFor, MCP_SERVER_VERSION, mcpServerFactory, REEL_ENGINE_RULE, sessionOf } from '../../server/mcp.server';
+import { instructionsFor, MCP_SERVER_VERSION, mcpServerFactory, REEL_ENGINE_RULE, REEL_EXPORT_RULE, sessionOf } from '../../server/mcp.server';
 import { findPrompt, MCP_PROMPTS } from '../../server/prompts';
 import { recordToolCall } from '../../usage/usage.recorder';
 import { buildFixtureCatalog, caller, PODS_STAFF, PUBLIC_URL, READ_ONLY, READ_WRITE, settings } from './fixtures';
@@ -92,6 +92,15 @@ describe('instructionsFor', () => {
     expect(REEL_ENGINE_RULE).toContain('ask the user which to use');
     expect(REEL_ENGINE_RULE).toContain('marketing_save_reel_spec');
     expect(REEL_ENGINE_RULE).toContain('Never choose for them');
+  });
+
+  it('tells the gateway and the Marketing connector how to export a reel, and no one else', () => {
+    expect(instructionsFor(GATEWAY_ENDPOINT)).toContain(REEL_EXPORT_RULE);
+    expect(instructionsFor('marketing')).toContain(REEL_EXPORT_RULE);
+    expect(instructionsFor('finance')).not.toContain(REEL_EXPORT_RULE);
+    expect(REEL_EXPORT_RULE).toContain('marketing_request_reel_export');
+    expect(REEL_EXPORT_RULE).toContain('download_url');
+    expect(REEL_EXPORT_RULE).toContain('Never make up a download link.');
   });
 
   it('gives every client the rules on reasons, confirmation and untrusted results', () => {

@@ -17,6 +17,7 @@ import {
 } from '@modules/platform/upload/buildArtifactStore';
 import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
 import { backupPath, ensureBackupsDir } from '@modules/platform/dbBackup/dbBackup.store';
+import { ensureExportsDir, exportFilePath } from '@modules/ai/reel/reel.export.store';
 
 /**
  * The one route that accepts a file — browser, native app and CI all use it.
@@ -41,6 +42,9 @@ import { backupPath, ensureBackupsDir } from '@modules/platform/dbBackup/dbBacku
 
 /** Hard ceiling, shared with nginx. Per-surface Upload Settings gate the rest. */
 const MAX_BYTES = UPLOAD_MAX_BYTES;
+
+/** A query parameter as text; a repeated or nested one (an array or object) reads as nothing. */
+const queryText = (value: unknown): string => (typeof value === 'string' ? value : '');
 
 interface Spooled {
   fileName: string;
@@ -137,6 +141,14 @@ async function resolveDestination(
     await ensureBackupsDir();
     return { storedName: ticket.destination, destPath: resolved };
   }
+  // A Reel Studio export, like an archive, has its record (and its name) before
+  // the bytes arrive; the record is completed by the call the uploader sends next.
+  if (ticket.store === 'reel-exports') {
+    const resolved = exportFilePath(ticket.destination);
+    if (!resolved) return null;
+    await ensureExportsDir();
+    return { storedName: ticket.destination, destPath: resolved };
+  }
   return {
     storedName: '',
     destPath: path.join(os.tmpdir(), `duncit-upload-${crypto.randomUUID()}`),
@@ -184,7 +196,7 @@ export function buildUploadRouter(): Router {
   const router = Router();
 
   router.post('/', async (req, res) => {
-    const ticket = spendUploadTicket(String(req.query.ticket ?? ''));
+    const ticket = spendUploadTicket(queryText(req.query.ticket));
     // Unknown, spent and expired get the same answer on purpose: telling them
     // apart tells someone guessing which half of the guess was right.
     if (!ticket) {
@@ -193,10 +205,12 @@ export function buildUploadRouter(): Router {
     }
 
     const toBuilds = ticket.store === 'builds';
-    const toBackups = ticket.store === 'db-backups';
-    const destination = await resolveDestination(ticket, String(req.query.fileName ?? '').trim());
+    // Both name their file before the upload and are finished by the caller's next call.
+    const toNamedFile = ticket.store === 'db-backups' || ticket.store === 'reel-exports';
+    const destination = await resolveDestination(ticket, queryText(req.query.fileName).trim());
     if (!destination) {
-      res.status(400).json({ message: 'That upload link does not name a backup archive.' });
+      const what = ticket.store === 'reel-exports' ? 'an export' : 'a backup archive';
+      res.status(400).json({ message: `That upload link does not name ${what}.` });
       return;
     }
     const { storedName, destPath } = destination;
@@ -220,7 +234,7 @@ export function buildUploadRouter(): Router {
         return;
       }
 
-      const fileName = String(req.query.fileName ?? '').trim() || spooled.fileName;
+      const fileName = queryText(req.query.fileName).trim() || spooled.fileName;
       try {
         if (toBuilds) {
           // Already in place. fileId is the on-disk name, which is the handle
@@ -229,10 +243,11 @@ export function buildUploadRouter(): Router {
           res.json({ url: await artifactUrl(storedName), fileId: storedName });
           return;
         }
-        if (toBackups) {
+        if (toNamedFile) {
           // In place too, but nothing here reads it: an archive is only a
           // backup once it has been read end to end, which the mutation the
-          // caller sends next starts. Until then the row stays RUNNING.
+          // caller sends next starts. Until then the row stays RUNNING. An
+          // export likewise stays UPLOADING until completeReelExport measures it.
           keep = true;
           res.json({ fileName: storedName });
           return;

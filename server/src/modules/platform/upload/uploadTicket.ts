@@ -21,7 +21,7 @@ const MAX_OPEN = 5000;
  * authenticated call that knows what is being uploaded — never inferred from
  * the raw POST, which carries nothing but the ticket.
  */
-export type UploadStore = 'imagekit' | 'builds' | 'db-backups';
+export type UploadStore = 'imagekit' | 'builds' | 'db-backups' | 'reel-exports';
 
 interface Ticket {
   userId: string;

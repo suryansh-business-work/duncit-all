@@ -63,6 +63,14 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['requestPortalSecurityException', 'only the person signing in asks for an alternative'],
   ['portalSecurityLog', "returns a person's IP address and GPS coordinates"],
   ['decidePortalSecurityException', 'approving an alternative verification is a human reviewer decision'],
+  // Reel Studio's browser tab keeps the record of an export it is rendering in
+  // these four steps. An agent renders nothing in a browser, so it could only
+  // write a record of a render that never happened; it exports with
+  // requestReelExport (a cloud render) and reads the result with reelExport.
+  ['startReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
+  ['prepareReelExportUpload', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
+  ['completeReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
+  ['failReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
 ]);
 
 /** Any field whose name carries one of these words is refused. */

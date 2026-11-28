@@ -41,6 +41,7 @@ export function instructionsFor(endpoint: string): string {
     'Lists are paged: pass query.page and query.page_size (max 100). Dates are ISO 8601.',
     (gateway || endpoint === CRM_ENDPOINT) && LEAD_RESEARCH_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_ENGINE_RULE,
+    (gateway || endpoint === MARKETING_ENDPOINT) && REEL_EXPORT_RULE,
   ]
     .filter(Boolean)
     .join('\n');
@@ -58,6 +59,15 @@ const MARKETING_ENDPOINT = 'marketing';
  */
 export const REEL_ENGINE_RULE =
   "Reel Studio: before making or editing a reel, ask the user which to use — (1) Reel Studio, whose AI runs on Duncit's own API key (marketing_send_reel_message, marketing_generate_reel_ideas / _script / _variants / _voiceover / _subtitles, marketing_recommend_next_reel), or (2) this chat's own subscription, where you plan the reel and write its spec yourself: read it with marketing_reel_project, add footage with marketing_reel_media_search (provider PEXELS or PIXABAY; JAMENDO for music) and marketing_add_reel_stock_assets, then save the whole spec with marketing_save_reel_spec — no Reel Studio AI call is made. Never choose for them, and do not switch engines without asking again.";
+
+/**
+ * How an agent exports a reel. It has no browser to render in, so it asks for a
+ * cloud render (GitHub Actions) and follows the record until the file is on the
+ * server; every export, including the ones people render in the studio, is a
+ * record with its own download link.
+ */
+export const REEL_EXPORT_RULE =
+  'Reel exports: to export a reel as an MP4, start a cloud render with marketing_request_reel_export (it takes a few minutes), check it with marketing_reel_export until its status is READY, then give the user its download_url. marketing_reel_exports lists every export of a reel, the ones rendered in Reel Studio too. If the status is FAILED, report its error. Never make up a download link.';
 
 /** How to find, research and score CRM leads — given where the lead tools are listed. */
 export const LEAD_RESEARCH_RULE =

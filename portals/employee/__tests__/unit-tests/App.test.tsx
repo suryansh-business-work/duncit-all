@@ -10,6 +10,10 @@ vi.mock('../../src/components/AppShell', () => ({
 }));
 vi.mock('../../src/pages/DashboardPage', () => ({ default: () => <div>DASHBOARD PAGE</div> }));
 vi.mock('../../src/pages/LoginPage', () => ({ default: () => <div>LOGIN PAGE</div> }));
+vi.mock('../../src/pages/payslips', () => ({ default: () => <div>PAYSLIPS PAGE</div>, PayslipDetailPage: () => <div>PAYSLIP DETAIL PAGE</div> }));
+vi.mock('../../src/pages/leave', () => ({ default: () => <div>LEAVE PAGE</div> }));
+vi.mock('../../src/pages/calendar', () => ({ default: () => <div>CALENDAR PAGE</div> }));
+vi.mock('../../src/pages/bank-account', () => ({ default: () => <div>BANK ACCOUNT PAGE</div> }));
 vi.mock('@duncit/shell', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/shell')>()),
   ProfilePage: () => <div>PROFILE PAGE</div>,
@@ -42,6 +46,20 @@ describe('App routing', () => {
   it('shows the login route directly without auth', () => {
     renderWithProviders(<App />, { initialEntries: ['/login'] });
     expect(screen.getByText('LOGIN PAGE')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['/payslips', 'PAYSLIPS PAGE'],
+    ['/payslips/ps-11', 'PAYSLIP DETAIL PAGE'],
+    ['/leave', 'LEAVE PAGE'],
+    // Leave notifications to a manager link here, so it must open the leave page too.
+    ['/leave/team', 'LEAVE PAGE'],
+    ['/calendar', 'CALENDAR PAGE'],
+    ['/bank-account', 'BANK ACCOUNT PAGE'],
+  ])('renders %s inside the shell behind auth', (path, page) => {
+    setToken('tok');
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(screen.getByTestId('shell')).toContainElement(screen.getByText(page));
   });
 
   it('redirects unknown routes to the dashboard', () => {

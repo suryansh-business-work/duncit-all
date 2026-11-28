@@ -79,7 +79,9 @@ describe('MyHrRecordPage', () => {
     expect(screen.getByText('Kiran Rao')).toBeInTheDocument();
     expect(within(screen.getByRole('row', { name: /Target incentive/ })).getByText('Target-linked')).toBeInTheDocument();
     expect(screen.getByText('•••• 9012')).toBeInTheDocument();
-    expect(screen.getByText('To change your bank details, contact HR.')).toBeInTheDocument();
+    expect(
+      screen.getByText('To change the account your salary goes to, send the change from Bank account. HR approves it before it is used.'),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('my-contact-form')).toBeInTheDocument();
   });
 

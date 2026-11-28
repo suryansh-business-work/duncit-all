@@ -24,10 +24,17 @@ describe('Duncit HR app config', () => {
     expect(appConfig.loginImage).toContain('pexels.com');
   });
 
-  it('exposes the Dashboard, Employees, Team Structure and Settings nav entries', () => {
-    expect(appConfig.nav.map((n) => n.to)).toEqual(['/', '/employees', '/team-structure', '/settings']);
+  it('exposes the Dashboard, Employees, Team Structure, Payroll, Leave, Bank Changes and Settings nav entries', () => {
+    expect(appConfig.nav.map((n) => n.to)).toEqual(['/', '/employees', '/team-structure', '/payroll', '/leave', '/bank-requests', '/settings']);
     expect(appConfig.nav[0].label).toBe('Dashboard');
     expect(appConfig.nav[0].icon).toBe('dashboard');
+  });
+
+  it('labels payroll, leave and bank changes through the shell nav keys', () => {
+    const byPath = Object.fromEntries(appConfig.nav.map((n) => [n.to, n]));
+    expect(byPath['/payroll']).toMatchObject({ labelKey: 'shell.nav.payroll', icon: 'payments' });
+    expect(byPath['/leave']).toMatchObject({ labelKey: 'shell.nav.leave', icon: 'calendar' });
+    expect(byPath['/bank-requests']).toMatchObject({ labelKey: 'shell.nav.bankRequests', icon: 'wallet' });
   });
 
   it('ships with no dashboard modules by default', () => {

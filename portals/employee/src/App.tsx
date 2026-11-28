@@ -5,6 +5,10 @@ import DashboardPage from './pages/DashboardPage';
 import ExpensesPage, { ExpenseClaimPage } from './pages/expenses';
 import MyTargetsPage, { TargetDetailPage } from './pages/targets';
 import MyHrRecordPage from './pages/my-record/MyHrRecordPage';
+import PayslipsPage, { PayslipDetailPage } from './pages/payslips';
+import LeavePage from './pages/leave';
+import CalendarPage from './pages/calendar';
+import BankAccountPage from './pages/bank-account';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -22,6 +26,12 @@ export default function App() {
       <Route path="/targets" element={authed(<MyTargetsPage />)} />
       <Route path="/targets/:targetId" element={authed(<TargetDetailPage />)} />
       <Route path="/my-record" element={authed(<MyHrRecordPage />)} />
+      <Route path="/payslips" element={authed(<PayslipsPage />)} />
+      <Route path="/payslips/:payslipId" element={authed(<PayslipDetailPage />)} />
+      <Route path="/leave" element={authed(<LeavePage />)} />
+      <Route path="/leave/team" element={authed(<LeavePage />)} />
+      <Route path="/calendar" element={authed(<CalendarPage />)} />
+      <Route path="/bank-account" element={authed(<BankAccountPage />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

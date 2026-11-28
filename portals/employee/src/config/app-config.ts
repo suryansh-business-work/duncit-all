@@ -27,6 +27,10 @@ export const appConfig = {
     { label: 'My Expenses', labelKey: 'shell.nav.myExpenses', to: '/expenses', icon: 'expenses' },
     { label: 'My Targets', labelKey: 'shell.nav.myTargets', to: '/targets', icon: 'flag' },
     { label: 'My HR Record', labelKey: 'shell.nav.myHrRecord', to: '/my-record', icon: 'contacts' },
+    { label: 'My Payslips', labelKey: 'shell.nav.myPayslips', to: '/payslips', icon: 'receipt' },
+    { label: 'My Leave', labelKey: 'shell.nav.myLeave', to: '/leave', icon: 'work' },
+    { label: 'My Calendar', labelKey: 'shell.nav.myCalendar', to: '/calendar', icon: 'calendar' },
+    { label: 'Bank Account', labelKey: 'shell.nav.myBankAccount', to: '/bank-account', icon: 'wallet' },
   ],
   modules: [],
 } satisfies AppConfig;

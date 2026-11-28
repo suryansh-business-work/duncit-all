@@ -31,6 +31,8 @@ import {
   WithdrawalLogsPage,
   SendMoneyPage,
   SendMoneyLogsPage,
+  PayrollRunsPage,
+  PayrollRunDetailPage,
   InvoiceManagementPage,
   InvoiceTemplatePage,
   LedgerPage,
@@ -96,6 +98,9 @@ export default function App() {
       <Route path="/withdrawals/logs" element={authed(<WithdrawalLogsPage />)} />
       <Route path="/send-money" element={authed(<SendMoneyPage />)} />
       <Route path="/send-money/logs" element={authed(<SendMoneyLogsPage />)} />
+      {/* HR approves a month's payroll; Finance releases it here. The run page is what HR's email links to. */}
+      <Route path="/payroll" element={authed(<PayrollRunsPage />)} />
+      <Route path="/payroll/:runId" element={authed(<PayrollRunDetailPage />)} />
       {/* Static /settings outranks this dynamic segment in the router's own
           ranking, so the sibling order here is presentation only. */}
       <Route path="/withdrawals/:podId" element={authed(<PodWithdrawalDetailPage />)} />

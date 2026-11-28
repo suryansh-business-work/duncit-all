@@ -70,7 +70,7 @@ describe('the Finance sidebar', () => {
     expect(new Set(destinations).size).toBe(destinations.length);
   });
 
-  it('puts withdrawals and Send Money together under Money Out, with their logs', () => {
+  it('puts withdrawals, Send Money and payroll release together under Money Out, with their logs', () => {
     const moneyOut = nav.find((section) => section.label === 'Money Out');
     expect(moneyOut?.children?.map((item) => item.to)).toEqual([
       '/withdrawals',
@@ -78,7 +78,9 @@ describe('the Finance sidebar', () => {
       '/withdrawals/settings',
       '/send-money',
       '/send-money/logs',
+      '/payroll',
     ]);
+    expect(moneyOut?.children?.find((item) => item.to === '/payroll')?.labelKey).toBe('shell.nav.payrollRelease');
   });
 
   it('keeps the two shops in their own sections, never mixed into one list', () => {

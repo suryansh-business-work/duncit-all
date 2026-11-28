@@ -113,6 +113,8 @@ const ROUTES = [
   '/withdrawals/logs',
   '/send-money',
   '/send-money/logs',
+  '/payroll',
+  '/payroll/smoke-id',
   '/withdrawals/smoke-id',
   '/invoices',
   '/invoices/venue',

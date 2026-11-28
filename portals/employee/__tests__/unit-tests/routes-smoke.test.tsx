@@ -64,6 +64,11 @@ const ROUTES = [
   '/profile',
   '/login',
   '/',
+  '/payslips',
+  '/leave',
+  '/leave/team',
+  '/calendar',
+  '/bank-account',
 ];
 
 /** `link` swaps what answers the page: nothing, or the schema-shaped mock. */

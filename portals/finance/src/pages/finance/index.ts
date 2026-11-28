@@ -21,6 +21,7 @@ export {
   WithdrawalLogsPage,
 } from './withdrawals-page';
 export { default as SendMoneyPage, SendMoneyLogsPage } from './send-money-page';
+export { default as PayrollRunsPage, PayrollRunDetailPage } from './payroll-page';
 export { default as InvoiceManagementPage } from './InvoiceManagementPage';
 export { default as InvoiceTemplatePage } from './invoice-template-page';
 export { default as LedgerPage } from './LedgerPage';

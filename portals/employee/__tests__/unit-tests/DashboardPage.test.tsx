@@ -39,6 +39,14 @@ describe('DashboardPage', () => {
     expect(el).toHaveAttribute('data-count', '1');
   });
 
+  it('puts the employee’s own cards (target, payslip, leave, next date) above the welcome dashboard', () => {
+    renderWithProviders(<DashboardPage />);
+    const cards = screen.getByTestId('employee-dashboard-cards');
+    expect(cards.compareDocumentPosition(screen.getByTestId('welcome')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText('Target this month')).toBeInTheDocument();
+    expect(screen.getByText('Latest payslip')).toBeInTheDocument();
+  });
+
   it('falls back to an empty modules array when appConfig.modules is undefined', () => {
     mockConfig.modules = undefined;
     renderWithProviders(<DashboardPage />);

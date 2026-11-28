@@ -9,6 +9,10 @@ import EmployeesPage from './pages/employees/list/EmployeesPage';
 import HireEmployeePage from './pages/employees/hire/HireEmployeePage';
 import EmployeeProfilePage from './pages/employees/profile/EmployeeProfilePage';
 import HrSettingsPage from './pages/settings/HrSettingsPage';
+import PayrollPage from './pages/payroll/PayrollPage';
+import PayrollRunPage from './pages/payroll/run/PayrollRunPage';
+import LeavePage from './pages/leave/LeavePage';
+import BankRequestsPage from './pages/bank-requests/BankRequestsPage';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -25,6 +29,10 @@ export default function App() {
       <Route path="/employees/:id" element={authed(<EmployeeProfilePage />)} />
       <Route path="/team-structure" element={authed(<TeamStructureListPage />)} />
       <Route path="/team-structure/:id" element={authed(<TeamPage />)} />
+      <Route path="/payroll" element={authed(<PayrollPage />)} />
+      <Route path="/payroll/:runId" element={authed(<PayrollRunPage />)} />
+      <Route path="/leave" element={authed(<LeavePage />)} />
+      <Route path="/bank-requests" element={authed(<BankRequestsPage />)} />
       <Route path="/settings" element={authed(<HrSettingsPage />)} />
       <Route path="/" element={authed(<DashboardPage />)} />
       <Route path="*" element={<Navigate to="/" replace />} />

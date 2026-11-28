@@ -20,6 +20,13 @@ vi.mock('../../src/pages/employees/profile/EmployeeProfilePage', async () => {
   return { default: () => <div>PROFILE OF {useParams().id}</div> };
 });
 vi.mock('../../src/pages/settings/HrSettingsPage', () => ({ default: () => <div>HR SETTINGS PAGE</div> }));
+vi.mock('../../src/pages/payroll/PayrollPage', () => ({ default: () => <div>PAYROLL PAGE</div> }));
+vi.mock('../../src/pages/payroll/run/PayrollRunPage', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>PAYROLL RUN {useParams().runId}</div> };
+});
+vi.mock('../../src/pages/leave/LeavePage', () => ({ default: () => <div>LEAVE PAGE</div> }));
+vi.mock('../../src/pages/bank-requests/BankRequestsPage', () => ({ default: () => <div>BANK CHANGES PAGE</div> }));
 vi.mock('@duncit/shell', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/shell')>()),
   ProfilePage: () => <div>PROFILE PAGE</div>,
@@ -75,8 +82,8 @@ describe('App routing', () => {
     expect(screen.queryByText('LOGIN PAGE')).not.toBeInTheDocument();
   });
 
-  it('keeps the employee pages and settings behind sign-in', () => {
-    for (const path of ['/employees', '/employees/new', '/employees/abc', '/settings']) {
+  it('keeps the employee, payroll, leave and bank-change pages and settings behind sign-in', () => {
+    for (const path of ['/employees', '/employees/new', '/employees/abc', '/payroll', '/payroll/run1', '/leave', '/bank-requests', '/settings']) {
       renderWithProviders(<App />, { initialEntries: [path] });
       expect(screen.getByText('LOGIN PAGE')).toBeInTheDocument();
       cleanup();
@@ -89,6 +96,10 @@ describe('App routing', () => {
       ['/employees', 'EMPLOYEES PAGE'],
       ['/employees/new', 'HIRE PAGE'],
       ['/employees/abc', 'PROFILE OF abc'],
+      ['/payroll', 'PAYROLL PAGE'],
+      ['/payroll/run1', 'PAYROLL RUN run1'],
+      ['/leave', 'LEAVE PAGE'],
+      ['/bank-requests', 'BANK CHANGES PAGE'],
       ['/settings', 'HR SETTINGS PAGE'],
     ];
     for (const [path, text] of pages) {

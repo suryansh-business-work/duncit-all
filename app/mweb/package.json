@@ -1,6 +1,6 @@
 {
   "name": "mweb-app",
-  "version": "1.87.794",
+  "version": "1.87.795",
   "private": true,
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",

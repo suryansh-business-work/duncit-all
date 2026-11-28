@@ -5,15 +5,22 @@ import { Alert, Box, Skeleton, Stack } from '@mui/material';
 import { PageHeader } from '@duncit/ui';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
+import { useUserData } from '@duncit/user-context';
 import { parseApiError } from '@duncit/utils';
 import ClicksOverTime from '../../short-links-page/detail/ClicksOverTime';
+import { presetRange } from '../../analytics-shared/useAnalyticsWindow';
 import TopLinksCard from '../TopLinksCard';
 import CampaignPerformanceCard from '../CampaignPerformanceCard';
-import { MARKETING_DASHBOARD, type MarketingDashboard } from '../queries';
+import { MARKETING_DASHBOARD, type MarketingDashboardData } from '../queries';
+import { offersApprovals } from '../links';
 import { buildKpiWidgets } from './kpiWidgets';
+import { buildInsightWidgets } from './insightWidgets';
 import { buildBreakdownWidgets } from './breakdownWidgets';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
+
+/** The window the dashboard reads — the server's own default, asked for out loud so the trend covers the same days. */
+const DASHBOARD_DAYS = 30;
 
 const header = (subtitle: string, t: Translate) => (
   <PageHeader title={t('shell.nav.dashboard')} subtitle={subtitle} />
@@ -24,26 +31,33 @@ export default function DashboardPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { formatDate, formatDateTime } = useDateFormat();
-  const { data, error } = useQuery<{ marketingDashboard: MarketingDashboard }>(
-    MARKETING_DASHBOARD,
-    { fetchPolicy: 'cache-and-network' },
-  );
+  const { user } = useUserData();
+  const roles = user?.roles;
+  const canApprove = useMemo(() => offersApprovals(roles ?? []), [roles]);
+  // The last DASHBOARD_DAYS days, today included — read once per visit.
+  const variables = useMemo(() => ({ days: DASHBOARD_DAYS, trend: presetRange(DASHBOARD_DAYS, new Date()) }), []);
+  const { data, error } = useQuery<MarketingDashboardData>(MARKETING_DASHBOARD, {
+    variables,
+    fetchPolicy: 'cache-and-network',
+  });
 
   const go = useCallback((path: string) => () => navigate(path), [navigate]);
-  const board = data?.marketingDashboard;
 
   const widgets = useMemo<DashboardWidget[]>(() => {
-    if (!board) return [];
+    // One response carries both reads: the board and its trend arrive together.
+    if (!data) return [];
+    const { marketingDashboard: board, marketingAnalyticsOverview: trend } = data;
     const { links, campaigns } = board;
 
     return [
       ...buildKpiWidgets({ board, t, go }),
+      ...buildInsightWidgets({ board, trend, canApprove, t }),
       {
         id: 'clicks-over-time',
         bare: true,
         // Fixed-height plot in a non-stretching card — h5 leaves a void.
         fitContent: true,
-        defaultLayout: { x: 0, y: 4, w: 12, h: 5 },
+        defaultLayout: { x: 0, y: 16, w: 12, h: 5 },
         minW: 4,
         minH: 4,
         content: <ClicksOverTime daily={links.daily} formatDate={formatDate} days={board.days} />,
@@ -52,7 +66,7 @@ export default function DashboardPage() {
         id: 'top-links',
         bare: true,
         fitContent: true,
-        defaultLayout: { x: 0, y: 9, w: 6, h: 6 },
+        defaultLayout: { x: 0, y: 21, w: 6, h: 6 },
         minW: 3,
         // minH floors the measured height — keep it low or empty states pin a void.
         minH: 2,
@@ -62,7 +76,7 @@ export default function DashboardPage() {
         id: 'campaign-performance',
         bare: true,
         fitContent: true,
-        defaultLayout: { x: 6, y: 9, w: 6, h: 6 },
+        defaultLayout: { x: 6, y: 21, w: 6, h: 6 },
         minW: 3,
         minH: 2,
         content: (
@@ -75,7 +89,7 @@ export default function DashboardPage() {
       },
       ...buildBreakdownWidgets({ board, t }),
     ];
-  }, [board, go, navigate, formatDate, formatDateTime]);
+  }, [data, canApprove, t, go, navigate, formatDate, formatDateTime]);
 
   if (error) {
     return (
@@ -86,7 +100,7 @@ export default function DashboardPage() {
     );
   }
 
-  if (!board) {
+  if (!data) {
     return (
       <Stack spacing={2}>
         {header(t('marketing.dashboard.atAGlance'), t)}
@@ -100,7 +114,7 @@ export default function DashboardPage() {
     <Box>
       <DuncitDashboard
         dashboardId="marketing.overview"
-        header={header(t('marketing.dashboard.atAGlanceDays', { vars: { days: board.days } }), t)}
+        header={header(t('marketing.dashboard.atAGlanceDays', { vars: { days: data.marketingDashboard.days } }), t)}
         widgets={widgets}
       />
     </Box>

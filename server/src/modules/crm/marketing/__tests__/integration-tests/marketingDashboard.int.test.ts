@@ -7,7 +7,8 @@ import { ShortLinkClickModel } from '../../shortLinkClick.model';
 import { MarketingCampaignModel } from '../../marketing.model';
 import { AudienceListModel } from '../../audienceList.model';
 import { AdRequestModel } from '@modules/ads/ads.model';
-import { SocialAccountModel, SocialPostModel } from '../../social/social.model';
+import { SocialAccountModel, SocialCommentModel, SocialPostModel } from '../../social/social.model';
+import { SocialConversationModel } from '../../social/social.conversation.model';
 import { SocialScheduledPostModel } from '../../social/social.publish.model';
 import { IgLeadModel } from '../../igLeads/igLead.model';
 import { MarketingRunModel } from '../../runs/marketingRun.model';
@@ -307,6 +308,55 @@ describe('marketingDashboardService.overview', () => {
   });
 });
 
+describe('marketingDashboardService.inbox', () => {
+  let n = 0;
+  const comment = (over: Record<string, unknown> = {}) =>
+    SocialCommentModel.create({
+      account_id: 'acc-1',
+      post_id: 'post-1',
+      platform: 'INSTAGRAM',
+      external_id: `c-${++n}`,
+      published_at: new Date(),
+      ...over,
+    });
+  const conversation = (over: Record<string, unknown> = {}) =>
+    SocialConversationModel.create({
+      account_id: 'acc-1',
+      platform: 'INSTAGRAM',
+      participant: { external_id: `igsid-${++n}` },
+      ...over,
+    });
+
+  it('reads zero everywhere on an empty Inbox', async () => {
+    expect(await marketingDashboardService.inbox(new Types.ObjectId().toHexString())).toEqual({
+      open: 0,
+      flagged: 0,
+      unassigned: 0,
+      mine: 0,
+      open_dms: 0,
+    });
+  });
+
+  it('adds the comment queue to the DM queue the way the Inbox All tab does, with "mine" for the person asking', async () => {
+    const me = new Types.ObjectId();
+    const someoneElse = new Types.ObjectId();
+    await comment({ ai_status: 'FLAGGED' });
+    await comment({ assigned_user_id: me });
+    await comment({ assigned_user_id: someoneElse, ai_status: 'FLAGGED' });
+    // Closed work is not waiting, whatever the AI said about it.
+    await comment({ status: 'DONE', ai_status: 'FLAGGED' });
+    await comment({ status: 'SPAM' });
+    await conversation({});
+    await conversation({ assigned_user_id: me, ai_status: 'FLAGGED' });
+    await conversation({ status: 'DONE' });
+
+    const inbox = await marketingDashboardService.inbox(me.toHexString());
+    expect(inbox).toEqual({ open: 5, flagged: 3, unassigned: 2, mine: 2, open_dms: 2 });
+    // Another person sees the same queue, but none of it is theirs.
+    expect((await marketingDashboardService.inbox(new Types.ObjectId().toHexString())).mine).toBe(0);
+  });
+});
+
 describe('the marketingDashboard resolver', () => {
   it('is gated to the marketing roles', async () => {
     await expect(
@@ -324,5 +374,20 @@ describe('the marketingDashboard resolver', () => {
     const Q = marketingResolvers.Query as any;
     expect((await Q.marketingDashboard({}, {}, ctx)).days).toBe(30);
     expect((await Q.marketingDashboard({}, { days: 7 }, ctx)).days).toBe(7);
+  });
+
+  it('counts the inbox section for the signed-in person, and refuses anyone outside the dashboard roles', async () => {
+    const editor = new Types.ObjectId();
+    await SocialConversationModel.create({
+      account_id: 'acc-1',
+      platform: 'INSTAGRAM',
+      participant: { external_id: 'igsid-resolver' },
+      assigned_user_id: editor,
+    });
+    const { inbox } = marketingResolvers.MarketingDashboard;
+    const ctx = makeContext({ id: editor.toHexString(), roles: ['MARKETING_EDITOR'] });
+    await expect(inbox({}, {}, ctx)).resolves.toEqual({ open: 1, flagged: 0, unassigned: 0, mine: 1, open_dms: 1 });
+    expect(() => inbox({}, {}, makeContext({ roles: ['USER'] }))).toThrow(/access denied/i);
+    expect(() => inbox({}, {}, makeContext())).toThrow();
   });
 });

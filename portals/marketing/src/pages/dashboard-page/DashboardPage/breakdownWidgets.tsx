@@ -43,19 +43,19 @@ export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWi
     card(
       'click-sources',
       0,
-      15,
+      27,
       <BreakdownCard title={t('marketing.dashboard.whereClicksCameFrom')} rows={links.platforms} emptyText={noClicks} />,
     ),
     card(
       'click-countries',
       4,
-      15,
+      27,
       <BreakdownCard title={t('marketing.common.countries')} rows={links.countries} emptyText={noClicks} />,
     ),
     card(
       'setup-summary',
       8,
-      15,
+      27,
       <BreakdownCard
         title={t('marketing.dashboard.whatIsSetUp')}
         rows={[
@@ -71,7 +71,7 @@ export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWi
     card(
       'social-engagement',
       0,
-      20,
+      32,
       <BreakdownCard
         title={t('marketing.dashboard.engagementByNetwork')}
         rows={labelled(social.by_platform, PLATFORM_LABEL, t)}
@@ -81,7 +81,7 @@ export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWi
     card(
       'lead-pipeline',
       4,
-      20,
+      32,
       <BreakdownCard
         title={t('marketing.dashboard.leadsByStage')}
         rows={labelled(leads.by_status, LEAD_STATUS_LABEL, t)}
@@ -91,7 +91,7 @@ export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWi
     card(
       'automation',
       8,
-      20,
+      32,
       <BreakdownCard
         title={
           runs.spend > 0

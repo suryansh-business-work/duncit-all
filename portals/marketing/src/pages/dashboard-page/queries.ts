@@ -1,7 +1,23 @@
 import { gql } from '@apollo/client';
 
+/**
+ * One request for the whole page: the dashboard's own read, and the daily
+ * series of the Analytics › Overview read for the trend chart (only the two
+ * fields it draws). `$trend` carries no `platforms`, so it is cached apart from
+ * the Analytics page's fuller read of the same days rather than overwriting it.
+ */
 export const MARKETING_DASHBOARD = gql`
-  query MarketingDashboard($days: Int) {
+  query MarketingDashboard($days: Int, $trend: MarketingAnalyticsInput!) {
+    marketingAnalyticsOverview(input: $trend) {
+      window {
+        days
+      }
+      daily {
+        engagement
+        new_leads
+        clicks
+      }
+    }
     marketingDashboard(days: $days) {
       days
       links {
@@ -88,6 +104,13 @@ export const MARKETING_DASHBOARD = gql`
         failed
         spend
       }
+      inbox {
+        open
+        flagged
+        unassigned
+        mine
+        open_dms
+      }
     }
   }
 `;
@@ -156,4 +179,17 @@ export interface MarketingDashboard {
   };
   leads: { found: number; qualified: number; qualified_score: number; by_status: DashboardPoint[] };
   runs: { awaiting_approval: number; running: number; completed: number; failed: number; spend: number };
+  /** Standing, and "mine" is the person asking. */
+  inbox: { open: number; flagged: number; unassigned: number; mine: number; open_dms: number };
+}
+
+/** The Analytics › Overview series the trend chart draws: one value per day of `window.days`. */
+export interface DashboardTrend {
+  window: { days: string[] };
+  daily: { engagement: number[]; new_leads: number[]; clicks: number[] };
+}
+
+export interface MarketingDashboardData {
+  marketingDashboard: MarketingDashboard;
+  marketingAnalyticsOverview: DashboardTrend;
 }

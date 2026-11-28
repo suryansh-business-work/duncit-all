@@ -4,6 +4,7 @@ import {
   ASSIGN_SOCIAL_CONVERSATION,
   CREATE_LEAD_FROM_SOCIAL_CONVERSATION,
   MARK_SOCIAL_CONVERSATION_READ,
+  SEND_NEW_SOCIAL_MESSAGE,
   SEND_SOCIAL_MESSAGE,
   SET_SOCIAL_CONVERSATION_STATUS,
   SOCIAL_CONVERSATION,
@@ -22,7 +23,7 @@ export const makeConversation = (over: Partial<SocialConversation> = {}): Social
   account_id: 'sa1',
   account_name: 'Duncit IG',
   platform: 'INSTAGRAM',
-  participant: { username: 'asha.k', name: 'Asha K', avatar_url: 'https://cdn/asha.jpg' },
+  participant: { external_id: 'igsid-1', username: 'asha.k', name: 'Asha K', avatar_url: 'https://cdn/asha.jpg' },
   last_message_at: '2026-11-24T10:00:00.000Z',
   last_inbound_at: '2026-11-24T10:00:00.000Z',
   last_message_text: 'Is Sunday full?',
@@ -110,6 +111,28 @@ export const sendMessageMock = (id: string, text: string, thread: SocialConversa
 export const sendMessageErrorMock = (id: string, text: string, message: string): MockedResponse => ({
   request: { query: SEND_SOCIAL_MESSAGE, variables: { id, text } },
   ...rejection(message),
+});
+
+export interface NewMessageInput {
+  account_id: string;
+  recipient: string;
+  text: string;
+}
+
+export const sendNewMessageMock = (input: NewMessageInput, thread: SocialConversationThread): MockedResponse => ({
+  request: { query: SEND_NEW_SOCIAL_MESSAGE, variables: { input } },
+  result: { data: { sendNewSocialMessage: gqlThread(thread) } },
+});
+
+export const sendNewMessageErrorMock = (input: NewMessageInput, message: string): MockedResponse => ({
+  request: { query: SEND_NEW_SOCIAL_MESSAGE, variables: { input } },
+  ...rejection(message),
+});
+
+/** The call went through but brought no thread back. */
+export const sendNewMessageNoDataMock = (input: NewMessageInput): MockedResponse => ({
+  request: { query: SEND_NEW_SOCIAL_MESSAGE, variables: { input } },
+  result: { data: null },
 });
 
 export const suggestMessageMock = (id: string, text: string): MockedResponse => ({

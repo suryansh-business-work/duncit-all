@@ -5,6 +5,7 @@ import { socialWebhookUrl } from './social.credentials';
 import { conversationThread, createLeadFromConversation, socialConversations } from './social.conversations';
 import { inboxComment } from './social.inbox';
 import { sendDirectMessage } from './social.dm.send';
+import { startDirectMessage, type NewDirectMessage } from './social.dm.start';
 import { loadSocialSettings, saveSocialSettings, type SocialSettings } from './social.settings';
 import { ownerNamesOf } from '../userNames';
 import type { SocialInboxStatus, SocialInboxView } from './social.types';
@@ -51,6 +52,12 @@ export const socialConversationMutations = {
     const user = requireRole(ctx, DM_ROLES);
     await sendDirectMessage(args.id, args.text, { user });
     return conversationThread(args.id);
+  },
+  /** A message to a person by ID or @username — only one who wrote first, inside Meta's window (social.dm.start.ts). */
+  sendNewSocialMessage: async (_p: unknown, args: { input: NewDirectMessage }, ctx: Ctx) => {
+    const user = requireRole(ctx, DM_ROLES);
+    const id = await startDirectMessage(args.input, { user });
+    return conversationThread(id);
   },
   assignSocialConversation: (_p: unknown, args: { id: string; user_id?: string | null }, ctx: Ctx) => {
     const user = requireRole(ctx, DM_ROLES);

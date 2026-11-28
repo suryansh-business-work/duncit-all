@@ -57,7 +57,12 @@ function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now(
     account_id: o.account_id,
     account_name: ctx.accounts.get(o.account_id) ?? '',
     platform: o.platform,
-    participant: { username: o.participant?.username ?? '', name: o.participant?.name ?? '', avatar_url: o.participant?.avatar_url ?? '' },
+    participant: {
+      external_id: o.participant?.external_id ?? '',
+      username: o.participant?.username ?? '',
+      name: o.participant?.name ?? '',
+      avatar_url: o.participant?.avatar_url ?? '',
+    },
     last_message_at: iso(o.last_message_at),
     last_inbound_at: iso(o.last_inbound_at),
     last_message_text: o.last_message_text ?? '',

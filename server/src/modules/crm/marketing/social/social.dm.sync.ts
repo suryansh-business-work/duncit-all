@@ -17,7 +17,7 @@ import type { DiscoveredAccount, SocialAccountHandle, SocialAppCredentials, Soci
  * messaging permission, or an Instagram account not linked to a Page, is left
  * alone — nothing to read.
  */
-interface SyncAccount {
+export interface SyncAccount {
   _id: unknown;
   platform: SocialPlatform;
   scopes?: string[] | null;
@@ -28,8 +28,12 @@ const DAY_MS = 86_400_000;
 
 type Conversation = Awaited<ReturnType<typeof recentConversations>>[number];
 
-/** One conversation's messages, oldest first, so its latest message is the one left as its preview. Resolves to how many were new. */
-async function storeConversation(account: SyncAccount, accountId: string, conversation: Conversation): Promise<number> {
+/**
+ * One conversation's messages, oldest first, so its latest message is the one
+ * left as its preview. Resolves to how many were new. Also the door a new
+ * message uses for a conversation read from Meta on the spot (social.dm.start.ts).
+ */
+export async function storeConversation(account: SyncAccount, accountId: string, conversation: Conversation): Promise<number> {
   const messages = [...conversation.messages].sort((a, b) => a.sent_at.getTime() - b.sent_at.getTime());
   const recorded = await inSequence(messages, (message) =>
     recordDm({

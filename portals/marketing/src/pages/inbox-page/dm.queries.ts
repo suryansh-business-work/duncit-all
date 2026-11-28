@@ -12,7 +12,8 @@ export interface SocialConversation {
   account_id: string;
   account_name: string;
   platform: SocialPlatform;
-  participant: { username: string; name: string; avatar_url: string };
+  /** `external_id` is the person's Instagram- or Page-scoped ID, the one New message takes. */
+  participant: { external_id: string; username: string; name: string; avatar_url: string };
   last_message_at: string | null;
   last_inbound_at: string | null;
   last_message_text: string;
@@ -72,6 +73,7 @@ const CONVERSATION_FIELDS = gql`
     account_name
     platform
     participant {
+      external_id
       username
       name
       avatar_url
@@ -190,6 +192,16 @@ export const MARK_SOCIAL_CONVERSATION_READ = gql`
 export const SEND_SOCIAL_MESSAGE = gql`
   mutation SendSocialMessage($id: ID!, $text: String!) {
     sendSocialMessage(id: $id, text: $text) {
+      ...ConversationThreadFields
+    }
+  }
+  ${THREAD_FIELDS}
+`;
+
+/** A message to a person by ID or @username — only one who wrote to the account first, inside Meta's window. */
+export const SEND_NEW_SOCIAL_MESSAGE = gql`
+  mutation SendNewSocialMessage($input: SendNewSocialMessageInput!) {
+    sendNewSocialMessage(input: $input) {
       ...ConversationThreadFields
     }
   }

@@ -9,6 +9,7 @@ jest.mock('@utils/outboundFetch', () => ({ outboundFetch: jest.fn() }));
 import { outboundFetch } from '@utils/outboundFetch';
 import {
   PAGE_WEBHOOK_FIELDS,
+  conversationWith,
   messagingPageOf,
   participantProfile,
   recentConversations,
@@ -216,6 +217,60 @@ describe('recentConversations', () => {
     const found = await recentConversations(instagram, since, CREDS);
     expect(mockFetch).toHaveBeenCalledTimes(5);
     expect(found).toHaveLength(5);
+  });
+});
+
+describe('conversationWith', () => {
+  const asha = {
+    id: 't-9',
+    updated_time: '2026-11-28T09:00:00+0000',
+    participants: { data: [{ id: 'ig-1', username: 'duncit_app' }, { id: 'igsid-9', username: 'asha.k' }] },
+    messages: { data: [{ id: 'm-9', message: 'Is Sunday full?', from: { id: 'igsid-9' }, created_time: '2026-11-28T09:00:00+0000' }] },
+  };
+
+  it('asks the Page for its Instagram conversation with that one person and maps it like the backfill', async () => {
+    queue({ data: [asha] });
+    await expect(conversationWith(instagram, 'igsid-9', CREDS)).resolves.toEqual({
+      external_thread_id: 't-9',
+      participant: { id: 'igsid-9', username: 'asha.k' },
+      messages: [{ external_id: 'm-9', from_id: 'igsid-9', text: 'Is Sunday full?', attachments: [], sent_at: new Date('2026-11-28T09:00:00Z') }],
+    });
+    expect(urlOf(0).startsWith(`${GRAPH}/page-1/conversations?`)).toBe(true);
+    expect(queryOf(0)).toEqual({
+      platform: 'instagram',
+      user_id: 'igsid-9',
+      fields: 'participants,updated_time,messages.limit(25){id,message,from,created_time,attachments,shares,story}',
+      access_token: 'PAGE-TOKEN',
+    });
+  });
+
+  it('asks for the Messenger conversation for a Page, with Messenger’s message fields', async () => {
+    queue({ data: [{ ...asha, participants: { data: [{ id: 'page-1' }, { id: 'psid-4', name: 'Ravi' }] } }] });
+    const found = await conversationWith(facebook, 'psid-4', CREDS);
+    expect(found?.participant).toEqual({ id: 'psid-4', name: 'Ravi' });
+    expect(queryOf(0)).toMatchObject({ platform: 'messenger', user_id: 'psid-4' });
+    expect(queryOf(0).fields).toContain('sticker');
+  });
+
+  it('is null when Meta has no conversation with the person (they never wrote)', async () => {
+    queue({ data: [] }, {});
+    await expect(conversationWith(instagram, 'igsid-9', CREDS)).resolves.toBeNull();
+    await expect(conversationWith(instagram, 'igsid-9', CREDS)).resolves.toBeNull();
+  });
+
+  it('never hands back a conversation with someone other than the person asked for', async () => {
+    queue({ data: [{ ...asha, participants: { data: [{ id: 'ig-1' }, { id: 'igsid-other' }] } }, { id: 't-self', participants: { data: [{ id: 'page-1' }] } }] });
+    await expect(conversationWith(instagram, 'igsid-9', CREDS)).resolves.toBeNull();
+  });
+
+  it('reads nothing for an account with no Page to read from', async () => {
+    await expect(conversationWith(handle({ meta: {} }), 'igsid-9', CREDS)).resolves.toBeNull();
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('lets Meta’s refusal through for the caller to put in plain words', async () => {
+    mockFetch.mockResolvedValueOnce(reply({ error: { message: 'Invalid OAuth access token', code: 190 } }, 400));
+    await expect(conversationWith(instagram, 'igsid-9', CREDS)).rejects.toMatchObject({ name: 'SocialApiError', expired: true, message: expect.stringContaining('Invalid OAuth access token') });
   });
 });
 

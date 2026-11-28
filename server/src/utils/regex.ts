@@ -12,6 +12,12 @@ export const escapeRegExp = (value: string): string =>
 export const SIX_DIGIT_CODE = /^\d{6}$/;
 
 /**
+ * One or more digits, nothing else. Mirrors `@duncit/regex`'s `DIGITS`
+ * (server/src imports no `@duncit/*` package — keep the two in step).
+ */
+export const DIGITS = /^\d+$/;
+
+/**
  * A URL slug: lowercase letters and digits in runs joined by single dashes.
  * Mirrors `@duncit/regex`'s `URL_SLUG` (server/src imports no `@duncit/*`
  * package — keep the two in step). Linear: no nested quantifier can overlap.

@@ -135,6 +135,8 @@ const CONFIRM_FIELDS = new Set([
   // and a public reply under their comment. An agent drafts; a person agrees.
   'sendSocialMessage',
   'replyToSocialComment',
+  // A direct message to a person found by their ID or @username: the same write to a real person as the brand.
+  'sendNewSocialMessage',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
   'createSocialAutoReplyRule',

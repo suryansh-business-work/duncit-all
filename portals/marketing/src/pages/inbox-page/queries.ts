@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { SocialCommentRow, SocialPlatform } from '../social-accounts-page/queries';
+import type { SocialAccountStatus, SocialCommentRow, SocialPlatform } from '../social-accounts-page/queries';
 
 export type SocialInboxStatus = 'OPEN' | 'REPLIED' | 'DONE' | 'SPAM';
 export type SocialInboxView = 'OPEN' | 'FLAGGED' | 'UNASSIGNED' | 'MINE' | 'ALL';
@@ -41,6 +41,10 @@ export interface InboxAccount {
   id: string;
   name: string;
   platform: SocialPlatform;
+  /** An EXPIRED account sends nothing until it is reconnected. */
+  status: SocialAccountStatus;
+  /** The messaging permission an Instagram or Facebook account lacks; null when it has it (or the network has no DMs here). */
+  messaging_missing_permission: string | null;
 }
 
 const INBOX_FIELDS = gql`
@@ -114,13 +118,15 @@ export const SOCIAL_INBOX_SUMMARY = gql`
   }
 `;
 
-/** The accounts for the account filter and what each network lets this integration answer — one request. */
+/** The accounts for the account filter and New message, and what each network lets this integration answer — one request. */
 export const SOCIAL_INBOX_SETUP = gql`
   query SocialInboxSetup {
     socialAccounts {
       id
       name
       platform
+      status
+      messaging_missing_permission
     }
     socialReplyCapabilities {
       platform

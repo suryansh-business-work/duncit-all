@@ -1,5 +1,6 @@
 import type { InboxChannel, SocialInboxItemKind, SocialWindowState } from './dm.queries';
 import type { SocialInboxStatus, SocialInboxView } from './queries';
+import type { SocialPlatform } from '../social-accounts-page/queries';
 
 /**
  * The Inbox's enums mapped to their Localization keys, written out in full so
@@ -27,11 +28,18 @@ export const INBOX_CARDS = [
 const VIEWS: readonly SocialInboxView[] = ['OPEN', 'FLAGGED', 'UNASSIGNED', 'MINE', 'ALL'];
 const isView = (value: string | null): value is SocialInboxView => VIEWS.some((view) => view === value);
 
-/** The view the URL names (`?view=FLAGGED`); open comments when it names nothing. */
+/** The view the URL names (`?view=FLAGGED`); everything when it names none (or one it does not know). */
 export const inboxViewOf = (params: URLSearchParams): SocialInboxView => {
   const view = params.get('view');
-  return isView(view) ? view : 'OPEN';
+  return isView(view) ? view : 'ALL';
 };
+
+/**
+ * The longest direct message each network takes. The server's DM_LIMIT
+ * (social.window.ts) is the truth and checks every send; this mirrors it for
+ * the New message counter, before a conversation (and its max_length) is open.
+ */
+export const DM_MAX_LENGTH = { INSTAGRAM: 1000, FACEBOOK: 2000 } as const satisfies Partial<Record<SocialPlatform, number>>;
 
 /** The longest reply a network takes; what to show while the capabilities are loading. */
 export const FALLBACK_REPLY_MAX = 280;

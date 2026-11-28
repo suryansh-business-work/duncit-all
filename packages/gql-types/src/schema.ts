@@ -19095,6 +19095,8 @@ export type MarketingDashboard = {
   campaigns: MarketingDashboardCampaigns;
   /** The window the activity figures cover, in days. */
   days: Scalars['Int']['output'];
+  /** The Inbox's workload for the person asking; worked out only when asked for. */
+  inbox: MarketingDashboardInbox;
   leads: MarketingDashboardLeads;
   links: MarketingDashboardLinks;
   runs: MarketingDashboardRuns;
@@ -19129,6 +19131,21 @@ export type MarketingDashboardDaily = {
   __typename?: 'MarketingDashboardDaily';
   count: Scalars['Int']['output'];
   date: Scalars['String']['output'];
+};
+
+/** What is waiting in the Inbox right now, comments and DMs together — the Inbox's All tab cards. Not windowed. */
+export type MarketingDashboardInbox = {
+  __typename?: 'MarketingDashboardInbox';
+  /** Open ones the AI review flagged. */
+  flagged: Scalars['Int']['output'];
+  /** Open ones assigned to the person asking. */
+  mine: Scalars['Int']['output'];
+  /** Open comments and DMs. */
+  open: Scalars['Int']['output'];
+  /** Open DM conversations. */
+  open_dms: Scalars['Int']['output'];
+  /** Open ones nobody is assigned to. */
+  unassigned: Scalars['Int']['output'];
 };
 
 export type MarketingDashboardLeads = {
@@ -20556,6 +20573,8 @@ export type Mutation = {
   cancelPodPartnerRequest: PodPartnerRequest;
   /** Cancel a promotion that has not gone out (managers); its waiting post is removed. */
   cancelPodPromo: PodPromo;
+  /** Stop an export that is still going. A cloud render's runner then finds it gone. */
+  cancelReelExport: ReelExport;
   /** Venue owner / venues console: cancel a paid order and refund it in full. */
   cancelVenueFoodOrder: VenueFoodOrder;
   /** Call off a scheduled send before it runs. */
@@ -20657,6 +20676,8 @@ export type Mutation = {
    */
   completePasswordReset: Scalars['Boolean']['output'];
   completePodSettlement: PodSettlementResult;
+  /** Reel Studio's browser tab: the file is uploaded; the server measures it and marks the export READY. */
+  completeReelExport: ReelExport;
   /** Create the ticked accounts of a held grant (SocialPendingConnection.accounts[].key); on a Reconnect the ones already connected are refreshed too. Refused with NOT_FOUND once it expired or was finished. */
   completeSocialConnection: SocialConnectionResult;
   /**
@@ -21055,6 +21076,8 @@ export type Mutation = {
   deletePostComment: Post;
   deletePushSubscription: Scalars['Boolean']['output'];
   deleteRateLimitRule: Scalars['Boolean']['output'];
+  /** Delete an export and its file on the server. Its download link stops working. */
+  deleteReelExport: Scalars['Boolean']['output'];
   deleteReelProject: Scalars['Boolean']['output'];
   deleteReportCategory: Scalars['Boolean']['output'];
   deleteRole: Scalars['Boolean']['output'];
@@ -21197,6 +21220,8 @@ export type Mutation = {
   /** Erase every recorded click for one link. The link and its lifetime count stay. */
   eraseShortLinkClicks: Scalars['Int']['output'];
   expressGigInterest: GigJob;
+  /** Reel Studio's browser tab: the export failed, with the reason. */
+  failReelExport: ReelExport;
   /** CI: a runner's final report. */
   finishStressRun: Scalars['Boolean']['output'];
   /** CI only: close the run and build its regression report in the background. */
@@ -21559,6 +21584,8 @@ export type Mutation = {
   pinStaffMessage: StaffMessage;
   /** Public: place a food order at a venue and open its payment. No sign-in needed. */
   placeVenueFoodOrder: VenueFoodOrderPlacement;
+  /** Reel Studio's browser tab: where to upload the rendered file, size_bytes long. */
+  prepareReelExportUpload: ReelExportUploadTarget;
   /** Render the carousel and write the caption for one pod, without scheduling a post. */
   previewPodPromo: PodPromoPreview;
   /**
@@ -21995,6 +22022,13 @@ export type Mutation = {
   /** Declined or could not share a location: ask an administrator for another way. Recorded. */
   requestPortalSecurityException: PortalSecurityExceptionStatus;
   /**
+   * Render the reel to an H.264 MP4 on a cloud runner (GitHub Actions) and keep the file on the server. This is how
+   * to export without a browser, and what an AI chat uses. It answers at once with the QUEUED export; read it with
+   * reelExport until it is READY (usually a few minutes), then give the person its download_url. One cloud render
+   * per reel at a time.
+   */
+  requestReelExport: ReelExport;
+  /**
    * Signup step one: send a code to the WhatsApp number joining Duncit.
    *
    * Public, because the account this belongs to does not exist yet — proving
@@ -22303,6 +22337,8 @@ export type Mutation = {
   sendMarketingCampaign: MarketingCampaign;
   /** Pay a person from the Finance Portal, to one of their verified accounts or to an account typed in and acknowledged. */
   sendMoney: SendMoneyTransfer;
+  /** Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote, WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into. */
+  sendNewSocialMessage: SocialConversationThread;
   /**
    * Send the LIVE link or the RESULT link to confirmed attendees who have not
    * had it yet; retry_failed instead retries WhatsApp for those already sent.
@@ -22609,6 +22645,8 @@ export type Mutation = {
    */
   startMediaOrganizer: BackgroundJob;
   startRecordedUserCall: UserContactAction;
+  /** Reel Studio's browser tab: an export has started rendering. */
+  startReelExport: ReelExport;
   startSupportChat: SupportChatSession;
   /** Mobile web: mint the nonce Truecaller will post this person's token against. Public. */
   startTruecallerWebLogin: TruecallerWebRequest;
@@ -24084,6 +24122,11 @@ export type MutationCancelPodPromoArgs = {
 };
 
 
+export type MutationCancelReelExportArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationCancelVenueFoodOrderArgs = {
   order_id: Scalars['ID']['input'];
   reason: Scalars['String']['input'];
@@ -24237,6 +24280,11 @@ export type MutationCompletePasswordResetArgs = {
 
 export type MutationCompletePodSettlementArgs = {
   input: CompletePodInput;
+};
+
+
+export type MutationCompleteReelExportArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -25468,6 +25516,11 @@ export type MutationDeleteRateLimitRuleArgs = {
 };
 
 
+export type MutationDeleteReelExportArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteReelProjectArgs = {
   id: Scalars['ID']['input'];
 };
@@ -25898,6 +25951,12 @@ export type MutationEraseShortLinkClicksArgs = {
 export type MutationExpressGigInterestArgs = {
   job_id: Scalars['ID']['input'];
   message?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationFailReelExportArgs = {
+  error: Scalars['String']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -26574,6 +26633,12 @@ export type MutationPinStaffMessageArgs = {
 
 export type MutationPlaceVenueFoodOrderArgs = {
   input: PlaceVenueFoodOrderInput;
+};
+
+
+export type MutationPrepareReelExportUploadArgs = {
+  id: Scalars['ID']['input'];
+  size_bytes: Scalars['Float']['input'];
 };
 
 
@@ -27344,6 +27409,12 @@ export type MutationRequestPortalSecurityExceptionArgs = {
 };
 
 
+export type MutationRequestReelExportArgs = {
+  input?: InputMaybe<ReelCloudExportInput>;
+  project_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRequestSignupWhatsAppOtpArgs = {
   email?: InputMaybe<Scalars['String']['input']>;
   phone_extension: Scalars['String']['input'];
@@ -28009,6 +28080,11 @@ export type MutationSendMarketingCampaignArgs = {
 
 export type MutationSendMoneyArgs = {
   input: SendMoneyInput;
+};
+
+
+export type MutationSendNewSocialMessageArgs = {
+  input: SendNewSocialMessageInput;
 };
 
 
@@ -28762,6 +28838,11 @@ export type MutationStartMediaOrganizerArgs = {
 
 export type MutationStartRecordedUserCallArgs = {
   input: StartRecordedUserCallInput;
+};
+
+
+export type MutationStartReelExportArgs = {
+  input: ReelExportStartInput;
 };
 
 
@@ -40006,6 +40087,10 @@ export type Query = {
   /** The videos, pictures, sound files and sub-folders of a Drive folder. folder is a link or a folder id. */
   reelDriveFolder: ReelDriveFolder;
   reelDriveStatus: ReelDriveStatus;
+  /** One export, to follow a render until it is READY and read its download_url. */
+  reelExport?: Maybe<ReelExport>;
+  /** Every export of a reel, newest first (at most 50), with the download link of each finished one. */
+  reelExports: Array<ReelExport>;
   /**
    * Stock for a reel: photos or videos from Pexels (the default) or Pixabay, or
    * music (kind AUDIO) from Jamendo — only tracks a marketing reel may use.
@@ -40200,7 +40285,7 @@ export type Query = {
   socialAnalytics: SocialAnalytics;
   /** The auto-reply rules, most recently changed first. */
   socialAutoReplyRulesTable: SocialAutoReplyRuleTablePage;
-  /** Everything dated in [from, to): posts written here and posts read from the networks. */
+  /** Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network. */
   socialCalendar: Array<SocialCalendarItem>;
   socialCommentsTable: SocialCommentTablePage;
   socialConversation: SocialConversationThread;
@@ -40225,6 +40310,7 @@ export type Query = {
   socialRedirectUri: Scalars['String']['output'];
   socialReplyCapabilities: Array<SocialReplyCapability>;
   socialScheduledPost: SocialScheduledPost;
+  /** One list of posts written here. With platform, only those with a target on that network; omitted, every network. */
   socialScheduledPosts: Array<SocialScheduledPost>;
   socialSettings: SocialSettings;
   /**
@@ -44524,6 +44610,16 @@ export type QueryReelDriveFolderArgs = {
 };
 
 
+export type QueryReelExportArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryReelExportsArgs = {
+  project_id: Scalars['ID']['input'];
+};
+
+
 export type QueryReelMediaSearchArgs = {
   kind: ReelAssetKind;
   orientation?: InputMaybe<ReelAspect>;
@@ -44814,6 +44910,7 @@ export type QuerySocialAutoReplyRulesTableArgs = {
 
 export type QuerySocialCalendarArgs = {
   from: Scalars['String']['input'];
+  platform?: InputMaybe<SocialPlatform>;
   to: Scalars['String']['input'];
 };
 
@@ -44878,6 +44975,7 @@ export type QuerySocialScheduledPostArgs = {
 
 
 export type QuerySocialScheduledPostsArgs = {
+  platform?: InputMaybe<SocialPlatform>;
   view: SocialQueueView;
 };
 
@@ -46349,6 +46447,14 @@ export type ReelCheck = {
   pass: Scalars['Boolean']['output'];
 };
 
+/** Options for a cloud render. It is always an H.264 MP4, the file every network accepts. */
+export type ReelCloudExportInput = {
+  /** Leave the sound out. */
+  muted?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Resolution multiplier of the reel's own frame, 0.25 to 2; 1 when not given. */
+  scale?: InputMaybe<Scalars['Float']['input']>;
+};
+
 /** A concept for a reel, as Create with AI suggests it. */
 export type ReelConcept = {
   __typename?: 'ReelConcept';
@@ -46409,6 +46515,84 @@ export type ReelDriveStatus = {
   __typename?: 'ReelDriveStatus';
   configured: Scalars['Boolean']['output'];
   service_account_email: Scalars['String']['output'];
+};
+
+/**
+ * One export of a reel. Kept from the first frame, so a failed export stays on
+ * the list with its reason. A READY export carries a download link to the file
+ * on the server, which works without signing in.
+ */
+export type ReelExport = {
+  __typename?: 'ReelExport';
+  completed_at?: Maybe<Scalars['String']['output']>;
+  /** mp4, webm, mkv, mov, mp3 or wav. */
+  container: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  /** READY only: where the file downloads from. */
+  download_url?: Maybe<Scalars['String']['output']>;
+  duration_ms: Scalars['Int']['output'];
+  engine: ReelExportEngine;
+  /** Why it failed or stopped. */
+  error?: Maybe<Scalars['String']['output']>;
+  /** The name the file downloads under. */
+  file_name: Scalars['String']['output'];
+  fps: Scalars['Int']['output'];
+  height: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  mime_type: Scalars['String']['output'];
+  muted: Scalars['Boolean']['output'];
+  /** 0 to 1 while a cloud render runs. */
+  progress: Scalars['Float']['output'];
+  project_id: Scalars['ID']['output'];
+  /** The reel's name when it was exported. */
+  project_name: Scalars['String']['output'];
+  /** Email of whoever started it. */
+  requested_by: Scalars['String']['output'];
+  /** CLOUD only: the GitHub Actions run that rendered it. */
+  run_url?: Maybe<Scalars['String']['output']>;
+  /** Resolution multiplier of the reel's own frame. */
+  scale: Scalars['Float']['output'];
+  /** Bytes stored on the server once READY. */
+  size_bytes: Scalars['Float']['output'];
+  status: ReelExportStatus;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** h264, h265, vp9, vp8 or av1; empty for a sound-only file. */
+  video_codec: Scalars['String']['output'];
+  width: Scalars['Int']['output'];
+};
+
+/** Where an export was rendered: in the studio's browser tab, or on a cloud runner. */
+export type ReelExportEngine =
+  | 'BROWSER'
+  | 'CLOUD';
+
+export type ReelExportStartInput = {
+  container: Scalars['String']['input'];
+  duration_ms: Scalars['Int']['input'];
+  file_name?: InputMaybe<Scalars['String']['input']>;
+  fps: Scalars['Int']['input'];
+  height: Scalars['Int']['input'];
+  muted?: InputMaybe<Scalars['Boolean']['input']>;
+  project_id: Scalars['ID']['input'];
+  scale?: InputMaybe<Scalars['Float']['input']>;
+  video_codec?: InputMaybe<Scalars['String']['input']>;
+  width: Scalars['Int']['input'];
+};
+
+export type ReelExportStatus =
+  | 'CANCELLED'
+  | 'FAILED'
+  | 'QUEUED'
+  | 'READY'
+  | 'RENDERING'
+  | 'UPLOADING';
+
+/** Where the studio's browser tab posts the rendered file: upload_url with this one-time ticket. */
+export type ReelExportUploadTarget = {
+  __typename?: 'ReelExportUploadTarget';
+  export: ReelExport;
+  ticket: Scalars['String']['output'];
+  upload_url: Scalars['String']['output'];
 };
 
 export type ReelFit =
@@ -48146,6 +48330,15 @@ export type SendMoneyTransferPage = {
   total: Scalars['Int']['output'];
 };
 
+/** A direct message to a person named by their ID or username, from one connected account. */
+export type SendNewSocialMessageInput = {
+  /** The connected Instagram or Facebook account it goes out from. */
+  account_id: Scalars['ID']['input'];
+  /** The person's Instagram-scoped or Page-scoped ID (digits), or the @username of someone already in the Inbox. */
+  recipient: Scalars['String']['input'];
+  text: Scalars['String']['input'];
+};
+
 export type SendPodPartnerRequestInput = {
   direction: PartnerRequestDirection;
   /** Required for VENUE_TO_HOST; ignored for HOST_TO_VENUE (the sender is the host). */
@@ -49327,6 +49520,8 @@ export type SocialConversationLead = {
 export type SocialConversationParticipant = {
   __typename?: 'SocialConversationParticipant';
   avatar_url: Scalars['String']['output'];
+  /** The person's Instagram-scoped or Page-scoped ID: what New message takes to write to them. */
+  external_id: Scalars['String']['output'];
   name: Scalars['String']['output'];
   username: Scalars['String']['output'];
 };

@@ -100,6 +100,15 @@ describe('WebhooksTab', () => {
     expect(within(card).getByTestId('webhook-register-2706')).toBeEnabled();
   });
 
+  it('explains where DMs come from in a note that can be closed', async () => {
+    renderWithProviders(<WebhooksTab />, { mocks: [setupMock([app()]), deliveriesMock()] });
+    const intro = screen.getByTestId('page-intro');
+    expect(intro).toHaveTextContent('Meta delivers DMs and comments here within seconds');
+    fireEvent.click(within(intro).getByRole('button', { name: 'Hide this note' }));
+    expect(screen.queryByTestId('page-intro')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('webhook-app-2706')).toBeInTheDocument();
+  });
+
   it('names another URL, a paused registration, missing keys and Meta’s refusal', async () => {
     const other = app({
       app_id: '99',

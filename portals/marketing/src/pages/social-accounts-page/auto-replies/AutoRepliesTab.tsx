@@ -3,6 +3,7 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
+import { PageIntro } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
 import InboxQueueTable from '../../inbox-page/InboxQueueTable';
@@ -39,7 +40,7 @@ export default function AutoRepliesTab({ accounts }: Readonly<Props>) {
 
   return (
     <Stack spacing={2} data-testid="auto-replies-tab">
-      <Alert severity="info">{t('marketing.autoReplies.intro')}</Alert>
+      <PageIntro id="marketing.autoReplies" summary={t('marketing.autoReplies.intro')} dismissible />
       {settings && !settings.auto_reply_enabled && (
         <Alert severity="warning" data-testid="auto-replies-off">
           {t('marketing.autoReplies.switchedOff')}

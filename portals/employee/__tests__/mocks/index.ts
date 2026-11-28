@@ -8,3 +8,4 @@
 export * from './user.mock';
 export * from './expense.mock';
 export * from './target.mock';
+export * from './hr-self.mock';

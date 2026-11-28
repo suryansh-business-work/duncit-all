@@ -1,5 +1,6 @@
 import type { ReelProject } from '../../types';
 import type { ReelActions } from '../useReelActions';
+import ExportsDialog from '../exports/ExportsDialog';
 import AnalyticsDrawer from './AnalyticsDrawer';
 import HistoryDrawer from './HistoryDrawer';
 import ValidateDialog from './ValidateDialog';
@@ -26,6 +27,7 @@ export default function StudioDialogs({ tools, project, actions }: Readonly<Prop
       {tools.dialog === 'variants' && <VariantsDialog open onClose={tools.close} project={project} onUse={tools.useVariant} />}
       {tools.dialog === 'history' && <HistoryDrawer open onClose={tools.close} messages={project.messages} onRestore={actions.restoreVersion} />}
       {tools.dialog === 'analytics' && <AnalyticsDrawer open onClose={tools.close} projectId={project.id} />}
+      {tools.dialog === 'exports' && <ExportsDialog open onClose={tools.close} project={project} />}
     </>
   );
 }

@@ -5,6 +5,7 @@ import { directUploadToImagekit, useUploadCaps } from '@duncit/media-picker';
 import { exportView } from '../../src/pages/reels/studio/export/exportView';
 import ReelComposer from '../../src/pages/reels/studio/export/ReelComposer';
 import type { ExportState } from '../../src/pages/reels/studio/export/useReelExport';
+import type { ReelExportRecord } from '../../src/pages/reels/export.queries';
 import { REEL_UPLOAD_FOLDER, useReelPost, type PostState } from '../../src/pages/reels/studio/export/useReelPost';
 import { renderWithProviders } from '../testkit';
 
@@ -163,7 +164,7 @@ describe('useReelPost', () => {
 });
 
 describe('exportView', () => {
-  const rendered: ExportState = { phase: 'rendered', file: file(10) };
+  const rendered: Extract<ExportState, { phase: 'rendered' }> = { phase: 'rendered', file: file(10), stored: null, storeError: null };
   const idle: PostState = { phase: 'idle' };
 
   it('is hidden while nothing is exporting', () => {
@@ -189,8 +190,41 @@ describe('exportView', () => {
     expect(exportView({ phase: 'failed', message: 'No encoder' }, idle)).toEqual({ kind: 'failed', message: 'No encoder', file: null });
   });
 
+  it('shows the file’s trip to the server as a bar that cannot be cancelled', () => {
+    expect(exportView({ phase: 'storing', progress: 0.6 }, idle)).toEqual({
+      kind: 'busy',
+      percent: 60,
+      statusKey: 'ai.reels.export.storing',
+      labelKey: 'ai.reels.export.storeProgressLabel',
+      cancellable: false,
+    });
+  });
+
+  it('offers the kept file’s link, or why it was not kept', () => {
+    const stored: ReelExportRecord = {
+      id: 'e1',
+      project_id: 'p1',
+      engine: 'BROWSER',
+      status: 'READY',
+      file_name: 'a.mp4',
+      container: 'mp4',
+      width: 1080,
+      height: 1920,
+      duration_ms: 1000,
+      size_bytes: 10,
+      progress: 1,
+      error: null,
+      requested_by: 'reels@duncit.com',
+      run_url: null,
+      download_url: 'https://server.duncit.com/app-builds/reel-exports/a.mp4',
+      created_at: null,
+    };
+    expect(exportView({ ...rendered, stored }, idle)).toEqual({ kind: 'ready', file: rendered.file, downloadUrl: stored.download_url, storeError: null });
+    expect(exportView({ ...rendered, storeError: 'disk full' }, idle)).toEqual({ kind: 'ready', file: rendered.file, downloadUrl: null, storeError: 'disk full' });
+  });
+
   it('offers a rendered reel, then follows the upload on it', () => {
-    expect(exportView(rendered, idle)).toEqual({ kind: 'ready', file: rendered.file });
+    expect(exportView(rendered, idle)).toEqual({ kind: 'ready', file: rendered.file, downloadUrl: null, storeError: null });
     expect(exportView(rendered, { phase: 'uploading', progress: 0.25 })).toEqual({
       kind: 'busy',
       percent: 25,

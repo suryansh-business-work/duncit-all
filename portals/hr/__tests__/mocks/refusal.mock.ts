@@ -7,10 +7,16 @@ export const refusal = (message: string, code: 'BAD_REQUEST' | 'BAD_USER_INPUT' 
   errors: [{ message, extensions: { code } }],
 });
 
-/** Collects the console's toasts (`notify` events) so a spec can read what the person was told. */
+/**
+ * Collects the console's toasts (`notify` events) so a spec can read what the person was told.
+ * Keeps only what the person reads (message and severity); `notify` also sends a display duration.
+ */
 export function collectToasts() {
   const toasts: { message: string; severity: string }[] = [];
-  const listen = (event: Event) => toasts.push((event as CustomEvent<{ message: string; severity: string }>).detail);
+  const listen = (event: Event) => {
+    const { message, severity } = (event as CustomEvent<{ message: string; severity: string }>).detail;
+    toasts.push({ message, severity });
+  };
   return {
     toasts,
     start: () => globalThis.window.addEventListener('duncit:notify', listen),

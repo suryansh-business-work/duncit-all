@@ -112,7 +112,7 @@ describe('PayrollRunPage', () => {
     fireEvent.click(await screen.findByTestId('hr-run-recompute'));
     await waitFor(() => expect(notices.toasts).toContainEqual({ message, severity: 'error' }));
     expect(screen.getByTestId('hr-run-needs-recompute')).toBeInTheDocument();
-    expect(screen.getByTestId('hr-run-recompute')).toBeEnabled();
+    await waitFor(() => expect(screen.getByTestId('hr-run-recompute')).toBeEnabled());
   });
 
   it('sends an approved run back only with a note saying what to change', async () => {

@@ -57,6 +57,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          # The repo root names pnpm as its package manager; this job installs nothing
+          # with it, so setup-node must not try to cache it (it fails without pnpm).
+          package-manager-cache: false
       - run: node --check scripts/reel-render/render.mjs
 
   render:
@@ -92,6 +95,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          # The repo root names pnpm as its package manager; this job installs nothing
+          # with it, so setup-node must not try to cache it (it fails without pnpm).
+          package-manager-cache: false
 
       - name: Chrome's system libraries
         run: |

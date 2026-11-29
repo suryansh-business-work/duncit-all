@@ -38,7 +38,7 @@ export const PARTNER_PODS_PAGE = gql`
 /** Lookups only — the pods list itself is served by MY_HOST_PODS_TABLE. */
 export const PARTNER_POD_LOOKUPS = gql`
   query PartnerPodLookups {
-    myHost { id status }
+    myHost { id status user_id }
     clubs(filter: { is_active: true }) {
       id
       club_name

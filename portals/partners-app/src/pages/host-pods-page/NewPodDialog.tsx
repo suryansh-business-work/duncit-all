@@ -17,6 +17,8 @@ interface Props {
   clubs: any[];
   venues: any[];
   products: any[];
+  /** The signed-in host — the pod's host, so the venue quote is priced with their own pricing switches. */
+  hostUserId?: string | null;
   busy: boolean;
   onClose: () => void;
   onSubmit: (values: PodFormValues, options: { draft: boolean }) => Promise<void>;
@@ -29,6 +31,7 @@ export default function NewPodDialog({
   clubs,
   venues,
   products,
+  hostUserId = null,
   busy,
   onClose,
   onSubmit,
@@ -62,6 +65,7 @@ export default function NewPodDialog({
           venues={venues}
           // `myVenues` is what this host owns, so every slot here books instantly.
           ownVenueIds={venues.map((venue) => venue.id)}
+          quoteHostUserId={hostUserId}
           products={products}
           getClubVenueIds={getClubVenueIds}
           busy={busy}

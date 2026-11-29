@@ -5,6 +5,7 @@ import FeesPage from './FeesPage';
 import PriceRulesPage from './PriceRulesPage';
 import { MY_VENUES } from '../register-venue-page/queries';
 import { MY_VENUES_OFFERS } from './booking-offers/queries';
+import { MY_VENUES_PRICING_INCLUSION } from './queries';
 import { shapeOf } from '../../__tests__/doc-shape';
 import { renderWithProviders } from '../../__tests__/render';
 import { recordNotices } from '../../__tests__/groupC-notices';
@@ -82,6 +83,14 @@ const venueOffers = shapeOf(MY_VENUES_OFFERS, {
   ],
 });
 
+/** The venue's own offer pricing switches: GST left to follow Finance's default, Duncit's commission on top. */
+const venueSwitches = {
+  myVenues: [{ __typename: 'Venue', id: 'v1', venue_gst_inclusive: null, venue_commission_inclusive: false }],
+};
+const switchDefaults = {
+  venuePricingInclusionDefaults: { __typename: 'VenuePricingInclusionDefaults', gst_inclusive: true, commission_inclusive: true },
+};
+
 const mount = (ui: React.ReactElement, answers: Record<string, ScriptedAnswer> = {}, sent: SentOperation[] = []) =>
   renderWithProviders(ui, {
     route: '/venues/fees',
@@ -89,6 +98,8 @@ const mount = (ui: React.ReactElement, answers: Record<string, ScriptedAnswer> =
       {
         MyVenues: venues,
         MyVenuesOffers: venueOffers,
+        MyVenuesPricingInclusion: venueSwitches,
+        VenuePricingInclusionDefaults: switchDefaults,
         VenuePricingModule: pricingData(),
         UpdateVenuePricing: { updateVenuePricing: { ...savedPricing } },
         ...answers,
@@ -175,6 +186,67 @@ describe('Fees & Minimum Spend page — booking offers & minimum spend', () => {
     mount(<FeesPage />, { MyVenuesOffers: new Error('Offers are down') });
     expect(await screen.findByTestId('booking-offers-load-failed')).toBeTruthy();
     expect(screen.getByText('Offers are down')).toBeTruthy();
+  });
+});
+
+describe('Fees & Minimum Spend page — venue offer pricing', () => {
+  const followBox = (key: string) => {
+    const input = screen.getByTestId(`venue-pricing-inclusion-${key}-follow`).querySelector('input');
+    if (!input) throw new Error(`no follow box for ${key}`);
+    return input;
+  };
+
+  it('shows the venue’s own switches after the fees, a switch it never set following Duncit’s default', async () => {
+    mount(<FeesPage />);
+    const form = await screen.findByTestId('venue-pricing-inclusion');
+    expect(followBox('venue_gst_inclusive').checked).toBe(true);
+    expect(followBox('venue_commission_inclusive').checked).toBe(false);
+    // Each switch says what following means today: Finance's default puts both inside the price.
+    expect(screen.getAllByText('Follow Duncit’s default (included)')).toHaveLength(2);
+    // In a card of its own, after the fees.
+    expect(screen.getByTestId('venue-pricing-inclusion-card').contains(form)).toBe(true);
+    const fees = await screen.findByTestId('venue-pricing-fees');
+    expect(fees.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('saves the switches for the picked venue alone — no fee or offer write — and says so', async () => {
+    const sent: SentOperation[] = [];
+    mount(
+      <FeesPage />,
+      {
+        SetVenuePricingInclusion: {
+          setVenuePricingInclusion: { __typename: 'Venue', id: 'v1', venue_gst_inclusive: false, venue_commission_inclusive: false },
+        },
+      },
+      sent,
+    );
+    await screen.findByTestId('venue-pricing-inclusion');
+    fireEvent.click(followBox('venue_gst_inclusive'));
+    fireEvent.click(screen.getByRole('switch', { name: 'Venue GST included in the price' }));
+    const save = screen.getByTestId('venue-pricing-inclusion-save');
+    await waitFor(() => expect(save.hasAttribute('disabled')).toBe(false));
+    fireEvent.click(save);
+
+    await waitFor(() => expect(notices.notices.map((n) => n.message)).toContain('Pricing settings saved'));
+    expect(sent.find((op) => op.name === 'SetVenuePricingInclusion')?.variables).toEqual({
+      venue_doc_id: 'v1',
+      input: { venue_gst_inclusive: false, venue_commission_inclusive: false },
+    });
+    expect(writes(sent)).toHaveLength(0);
+    expect(sent.some((op) => op.name === 'UpdateVenueOfferSettings')).toBe(false);
+    // The answer is the Venue, so the switches now read as saved: nothing left to save.
+    await waitFor(() => expect(save.hasAttribute('disabled')).toBe(true));
+  });
+
+  it('says the switches could not be loaded when that read fails', async () => {
+    mount(<FeesPage />, { MyVenuesPricingInclusion: new Error('Switches are down') });
+    expect(await screen.findByTestId('venue-pricing-inclusion-load-failed')).toBeTruthy();
+    expect(screen.getByText('Switches are down')).toBeTruthy();
+  });
+
+  it('falls back to its own words when the venue is missing from that read', async () => {
+    mount(<FeesPage />, { MyVenuesPricingInclusion: shapeOf(MY_VENUES_PRICING_INCLUSION, { myVenues: [{ id: 'another-venue' }] }) });
+    expect((await screen.findByTestId('venue-pricing-inclusion-load-failed')).textContent).toBe('Could not load this venue. Try again.');
   });
 });
 

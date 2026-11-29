@@ -53,6 +53,8 @@ describe('MCP_PROMPTS', () => {
       'find_crm_leads.lead_type',
       'find_crm_leads.city',
       'recalculate_lead_scores.lead_type',
+      'move_crm_leads.from',
+      'move_crm_leads.to',
       'export_reel.reel',
       'find_tool.task',
     ]);
@@ -114,6 +116,18 @@ describe('the prompts', () => {
     expect(text).toMatch(/^Find the Duncit MCP tool for this task: "refund a payment"\./);
     expect(text).toContain('Do not run it yet.');
     expect(prompt('find_tool').render({})).toMatch(/^Find the Duncit MCP tool for this task: ""\./);
+  });
+
+  it('move_crm_leads lists the leads, lets me pick, and moves only after my yes', () => {
+    const text = prompt('move_crm_leads').render({ from: 'VENUE_LEAD', to: 'HOST_LEAD', leads: 'Clay Studio', reason: 'They host workshops' });
+    const lines = text.split('\n');
+    expect(lines[0]).toBe('Move Clay Studio from VENUE_LEAD to HOST_LEAD.');
+    expect(lines[1]).toContain('crm_crm_leads_to_move (entity_type VENUE_LEAD');
+    expect(lines[2]).toBe('2. Ask me which of them to move. Never add a lead I did not pick.');
+    expect(lines[3]).toContain('reason "They host workshops"');
+    expect(lines[3]).toContain('mcp_confirm: true only after I say yes');
+    expect(prompt('move_crm_leads').render({})).toMatch(/^Move the leads I pick from VENUE_LEAD to HOST_LEAD\./);
+    expect(prompt('move_crm_leads').render({})).not.toContain('reason "');
   });
 
   it('keeps an argument on its own line, however it is written', () => {

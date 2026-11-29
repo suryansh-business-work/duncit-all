@@ -100,6 +100,9 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'MUTATION:updateOccasionalIcons',
       'QUERY:branding',
       'QUERY:publicClientConfig',
+      // Tools › Move leads: CRM leads filed under the wrong lead type.
+      'QUERY:crmLeadsToMove',
+      'MUTATION:moveCrmLeads',
       // Lookups the console's pickers and audience filters read.
       'QUERY:locations',
       'QUERY:clubs',

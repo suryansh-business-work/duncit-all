@@ -181,11 +181,24 @@ The derived tools for the same API (`crm_save_crm_lead_quality_draft`, `crm_publ
 — confirm required, it rescores every lead of the type — `crm_delete_crm_lead_quality_draft`, …) stay
 available for settings work; they meet the same 100% rule as the console.
 
+### Move leads (`tools/crm/lead-move.tools.ts`)
+
+Marketing › Tools › Move leads as one tool, listed on the gateway, `crm` and `marketing` connectors.
+Allowed for SUPER_ADMIN, CRM_MANAGER and MARKETING_MANAGER (checked by the resolver).
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason`. Each lead keeps its id and moves in its own transaction with its logs, reminders, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason. |
+
+Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no contact details) or
+`search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
+(`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
+
 ## Prompts (ready-made commands)
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `find_tool`.
 
 `export_reel` exports a Reel Studio reel without a browser: `marketing_request_reel_export` starts a cloud render on GitHub Actions (`.github/workflows/reel-render.yml`), `marketing_reel_export` is polled until READY, and its `download_url` (the file kept on the VPS) is handed to the person. `marketing_reel_exports` lists every export of a reel, the browser ones too. The four calls the studio tab makes to record its own browser export are never tools (an agent renders nothing in a browser).
 

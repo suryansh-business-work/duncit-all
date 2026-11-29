@@ -99,6 +99,8 @@ const CONFIRM_FIELDS = new Set([
   'sendMoney',
   // Rescores every CRM lead of a type with the new scoring model.
   'publishCrmLeadQualityConfig',
+  // Takes leads out of one CRM list and files them under another lead type.
+  'moveCrmLeads',
   // Reel Studio's AI calls run on Duncit's own model and voice keys. A chat
   // with its own subscription can make the same reel without them (writing the
   // spec itself and saving it with saveReelSpec), so the person must choose

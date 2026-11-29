@@ -20,6 +20,7 @@ import {
   saveLeadCandidatesTool,
 } from './crm/lead-discovery.tools';
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
+import { moveCrmLeadsTool } from './crm/lead-move.tools';
 import type { CuratedTool } from './tool.types';
 
 /** Every hand-written tool. The rest of the catalog is derived from the API (catalog/build.ts). */
@@ -47,4 +48,6 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   cancelLeadSearchJobTool,
   retryLeadSearchJobTool,
   getLeadQualitySettingsTool,
+  // CRM leads filed under the wrong type: Marketing › Tools › Move leads.
+  moveCrmLeadsTool,
 ];

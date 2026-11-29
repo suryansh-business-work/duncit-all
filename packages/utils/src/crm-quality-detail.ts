@@ -47,6 +47,14 @@ export const CRM_AUTO_CHECK_KEY: Readonly<Record<string, string>> = {
   GOOGLE_MAPS_LISTING: 'crm.leadQuality.autoGoogleMaps',
   GOOGLE_REVIEWS_MIN: 'crm.leadQuality.autoGoogleReviews',
   WEBSITE_REACHABLE: 'crm.leadQuality.autoWebsite',
+  INSTAGRAM_EVENT_POSTS: 'crm.leadQuality.autoInstagramEventPosts',
+  INSTAGRAM_TICKETED_EVENTS: 'crm.leadQuality.autoInstagramTicketedEvents',
+  INSTAGRAM_LOCAL_HASHTAGS: 'crm.leadQuality.autoInstagramLocalHashtags',
+  INSTAGRAM_CITY_MATCH: 'crm.leadQuality.autoInstagramCityMatch',
+  INSTAGRAM_BOOKING_LINK: 'crm.leadQuality.autoInstagramBookingLink',
+  INSTAGRAM_ENGAGEMENT_RATE: 'crm.leadQuality.autoInstagramEngagementRate',
+  INSTAGRAM_POSTING_CONSISTENCY: 'crm.leadQuality.autoInstagramPostingConsistency',
+  INSTAGRAM_COLLABORATIONS: 'crm.leadQuality.autoInstagramCollaborations',
 };
 
 /** Who decided an item. */

@@ -37,6 +37,12 @@ export const CRM_QUALITY_THRESHOLD_HINT_KEY: Readonly<Record<string, string | un
   INSTAGRAM_FOLLOWERS_MIN: 'crm.leadQualitySettings.thresholdFollowers',
   INSTAGRAM_RECENT_POST_DAYS: 'crm.leadQualitySettings.thresholdRecentDays',
   GOOGLE_REVIEWS_MIN: 'crm.leadQualitySettings.thresholdReviews',
+  INSTAGRAM_EVENT_POSTS: 'crm.leadQualitySettings.thresholdEventPosts',
+  INSTAGRAM_TICKETED_EVENTS: 'crm.leadQualitySettings.thresholdTicketedEvents',
+  INSTAGRAM_LOCAL_HASHTAGS: 'crm.leadQualitySettings.thresholdLocalHashtags',
+  INSTAGRAM_ENGAGEMENT_RATE: 'crm.leadQualitySettings.thresholdEngagementRate',
+  INSTAGRAM_POSTING_CONSISTENCY: 'crm.leadQualitySettings.thresholdPostingConsistency',
+  INSTAGRAM_COLLABORATIONS: 'crm.leadQualitySettings.thresholdCollaborations',
 };
 
 /** A classification band's colour (the band tones are the shared success / warning / error tones). */

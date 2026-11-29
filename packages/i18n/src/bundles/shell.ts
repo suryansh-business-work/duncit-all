@@ -1139,6 +1139,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       smartIncentive: 'Smart Incentive',
       allLeads: 'All leads',
       instagramLeads: 'Instagram Leads',
+      moveLeads: 'Move leads',
       outreach: 'Outreach',
       sequences: 'Sequences',
       somethingForYou: 'Something for you',

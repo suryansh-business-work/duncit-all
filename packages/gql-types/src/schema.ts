@@ -9468,6 +9468,44 @@ export type CrmLeadMediaUpdateInput = {
   width?: InputMaybe<Scalars['Int']['input']>;
 };
 
+export type CrmLeadMoveInput = {
+  /** The lead type the leads are now. */
+  from: CrmEntityType;
+  /** 1 to 100 ids of leads of the from type. */
+  lead_ids: Array<Scalars['ID']['input']>;
+  /** Why they are moving (300 characters at most); written into each moved lead's notes. */
+  reason?: InputMaybe<Scalars['String']['input']>;
+  /** The lead type they become. Must differ from from. */
+  to: CrmEntityType;
+};
+
+/** How one lead came out of a move. SKIPPED: it was already of the target type. */
+export type CrmLeadMoveOutcome =
+  | 'FAILED'
+  | 'MOVED'
+  | 'SKIPPED';
+
+export type CrmLeadMoveResult = {
+  __typename?: 'CrmLeadMoveResult';
+  failed: Scalars['Int']['output'];
+  from: CrmEntityType;
+  moved: Scalars['Int']['output'];
+  rows: Array<CrmLeadMoveRow>;
+  skipped: Scalars['Int']['output'];
+  to: CrmEntityType;
+};
+
+export type CrmLeadMoveRow = {
+  __typename?: 'CrmLeadMoveRow';
+  /** Fields the target type has no place for, written into the moved lead's notes. */
+  carried_fields: Array<Scalars['String']['output']>;
+  lead_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  outcome: CrmLeadMoveOutcome;
+  /** Why it was skipped or failed; empty when it moved. */
+  reason: Scalars['String']['output'];
+};
+
 /** Centre and radius of a Nearby leads search: the searcher position (lat and lng together) or a city, optionally with an area, from the admin Location list. radius_km is 0.5 to 50. */
 export type CrmLeadNearInput = {
   area?: InputMaybe<Scalars['String']['input']>;
@@ -9923,10 +9961,33 @@ export type CrmLeadSourceKind =
   | 'INSTAGRAM'
   | 'WEB';
 
+/** A lead offered for moving: enough to pick it, and no contact details. */
+export type CrmLeadToMove = {
+  __typename?: 'CrmLeadToMove';
+  area: Scalars['String']['output'];
+  assigned_to: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['output'];
+  lead_status: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** The Lead Quality Score out of 100; null until the lead is scored. */
+  quality_score?: Maybe<Scalars['Float']['output']>;
+};
+
 export type CrmLeadVerificationProgress =
   | 'COMPLETE'
   | 'IN_PROGRESS'
   | 'PENDING';
+
+export type CrmLeadsToMovePage = {
+  __typename?: 'CrmLeadsToMovePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CrmLeadToMove>;
+  total: Scalars['Int']['output'];
+};
 
 export type CrmLinkedHost = {
   __typename?: 'CrmLinkedHost';
@@ -19275,6 +19336,8 @@ export type MarketingLeadCrmRef = {
   __typename?: 'MarketingLeadCrmRef';
   id: Scalars['String']['output'];
   kind: MarketingLeadCrmKind;
+  /** The CRM lead type the record lives under now; it differs from kind once the record was moved to another type. */
+  lead_type: CrmEntityType;
   promoted_at?: Maybe<Scalars['String']['output']>;
   promoted_by: Scalars['String']['output'];
 };
@@ -21554,6 +21617,8 @@ export type Mutation = {
   moderatePodContent: ModerationResult;
   /** Deep-analyses a product listing's content against community guidelines before submit. */
   moderateProductContent: ModerationResult;
+  /** Move CRM leads to another lead type (e.g. a host filed under venue leads becomes a host lead). Each lead keeps its id, contacts, status, owner, activity, call and email logs, reminders, media and Ask AI threads; fields the target type has no place for are written into its notes, and its quality score is worked out again under the target type's model. Each lead moves in its own transaction, so one failure leaves the others moved. */
+  moveCrmLeads: CrmLeadMoveResult;
   /**
    * Move a case to a column and a place in it: directly after after_id, or
    * directly before before_id, or at the bottom when neither is given. Writes
@@ -26568,6 +26633,11 @@ export type MutationModeratePodContentArgs = {
 
 export type MutationModerateProductContentArgs = {
   input: ModerateProductContentInput;
+};
+
+
+export type MutationMoveCrmLeadsArgs = {
+  input: CrmLeadMoveInput;
 };
 
 
@@ -38783,6 +38853,8 @@ export type Query = {
   crmLeadQualitySettingsHistory: Array<CrmLeadQualityEvent>;
   /** Every version of a lead type's scoring model, newest first. */
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
+  /** The leads of one type to pick from in Move leads: search (name, city, phone, email), sort, filter and page like the CRM listings. */
+  crmLeadsToMove: CrmLeadsToMovePage;
   crmManagedOptions: Array<CrmManagedOption>;
   crmManagedOptionsTable: CrmManagedOptionTablePage;
   /** One page of the offline caller-ID directory (limit 1-1000, default 500). CRM staff only. */
@@ -42000,6 +42072,12 @@ export type QueryCrmLeadQualitySettingsHistoryArgs = {
 
 export type QueryCrmLeadQualityVersionsArgs = {
   lead_type: CrmEntityType;
+};
+
+
+export type QueryCrmLeadsToMoveArgs = {
+  entity_type: CrmEntityType;
+  query?: InputMaybe<TableQueryInput>;
 };
 
 

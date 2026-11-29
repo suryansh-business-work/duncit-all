@@ -52,6 +52,13 @@ export default function VenueSettlementSummary({ settlement }: Readonly<{ settle
         </Stack>
       )}
       <VenueBillSummary lines={lines} />
+      {/* Only a booking priced with Duncit's fee inside says so: false is also a
+          booking made before the pricing switches, settled as it always was. */}
+      {settlement.venue_commission_inclusive && (
+        <Typography variant="caption" data-testid="settlement-venue-fee-included" sx={{ color: 'text.secondary' }}>
+          {labels.shareVenueFeeIncluded}
+        </Typography>
+      )}
     </Stack>
   );
 }

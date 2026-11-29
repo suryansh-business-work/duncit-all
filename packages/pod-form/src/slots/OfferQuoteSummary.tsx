@@ -1,6 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { formatStatementMoney, moneyRangeText, offerQuoteRange, type VenueQuote } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
+import OfferIncludedRows from './OfferIncludedRows';
 
 interface Props {
   /** The offer priced at the pod's spots — the most guests. */
@@ -26,6 +27,8 @@ function RangeRow({ label, value, testId }: Readonly<{ label: string; value: str
  * for at least the venue's minimum guests and at most the pod's spots, so what
  * the venue receives and what the booking costs the pod read as ranges, fewest
  * guests first; any offer priced the same at both ends reads as one total.
+ * Under it, the parts the amount already holds (`OfferIncludedRows`), when the
+ * venue-offer pricing switches put the GST or Duncit's fee inside the price.
  * mWeb twin: QuoteRangeRows.
  */
 export default function OfferQuoteSummary({ quote, quoteMin, currency }: Readonly<Props>) {
@@ -34,9 +37,12 @@ export default function OfferQuoteSummary({ quote, quoteMin, currency }: Readonl
   const range = offerQuoteRange(quote, quoteMin);
   if (!quoteMin || !range.ranged) {
     return (
-      <Typography variant="body2" data-testid="pod-form-offer-total" sx={{ fontWeight: 700 }}>
-        {t('podForm.offer.total', { vars: { amount: money(quote.total) } })}
-      </Typography>
+      <Stack spacing={0.5}>
+        <Typography variant="body2" data-testid="pod-form-offer-total" sx={{ fontWeight: 700 }}>
+          {t('podForm.offer.total', { vars: { amount: money(quote.total) } })}
+        </Typography>
+        <OfferIncludedRows quote={quote} quoteMin={null} money={money} />
+      </Stack>
     );
   }
   return (
@@ -51,6 +57,7 @@ export default function OfferQuoteSummary({ quote, quoteMin, currency }: Readonl
         value={moneyRangeText(range.totalMin, range.totalMax, money)}
         testId="pod-form-offer-total-range"
       />
+      <OfferIncludedRows quote={quote} quoteMin={quoteMin} money={money} skipVenueReceives />
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('availability.offers.ask.range', { vars: { min: quoteMin.pax, max: quote.pax } })}
       </Typography>

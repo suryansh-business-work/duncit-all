@@ -285,6 +285,7 @@ describe('PodCompleteDialog scanner', () => {
           venue_pax: 0,
           venue_agreed_model: null,
           venue_agreed_rate: null,
+          venue_commission_inclusive: false,
           has_venue: false,
           paying_attendees: 2,
           attended_seats: 1,

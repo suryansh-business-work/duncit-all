@@ -89,7 +89,7 @@ describe('useClubAdminPodEditor', () => {
   });
 
   it('ships the native-parity config and the partner club venue accessor', () => {
-    expect(CLUB_ADMIN_POD_CONFIG).toMatchObject({ showVenueSlot: true, showProducts: true, requireHosts: false });
+    expect(CLUB_ADMIN_POD_CONFIG).toMatchObject({ showVenueSlot: true, showProducts: true, requireHosts: false, quoteWithLeadHost: true });
     expect(getClubVenueIds({ meetup_venues_id: ['v1', 'v2'] })).toEqual(['v1', 'v2']);
     expect(getClubVenueIds(undefined)).toEqual([]);
   });

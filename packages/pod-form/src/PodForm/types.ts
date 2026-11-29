@@ -36,6 +36,8 @@ export interface PodFormProps {
   ownVenueIds?: PodFormData['ownVenueIds'];
   /** The edited pod is completed or cancelled (see PodFormData.podClosed). */
   podClosed?: PodFormData['podClosed'];
+  /** The signed-in author when they are the pod's host (see PodFormData.quoteHostUserId). */
+  quoteHostUserId?: PodFormData['quoteHostUserId'];
   busy?: boolean;
   error?: string | null;
   onCancel: () => void;

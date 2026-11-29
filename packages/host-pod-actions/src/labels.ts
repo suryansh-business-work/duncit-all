@@ -224,6 +224,8 @@ export interface HostPodActionLabels {
   /** A FREE pod settles nothing: this label replaces every figure. */
   shareFree: string;
   shareFreeNote: string;
+  /** Under the venue's side when its booking was priced with Duncit's fee inside (venue-offer pricing switches). */
+  shareVenueFeeIncluded: string;
   /** The toast after completing a free pod — nothing goes to Finance. */
   shareFreeCompleted: string;
   /** `completeHint` without the payout sentence, for a free pod. */
@@ -404,6 +406,7 @@ export function mwebHostPodLabels(t: HostPodTranslate): HostPodActionLabels {
     shareExpired: t('mweb.hostShare.expired'),
     shareFree: t('mweb.hostShare.freePod'),
     shareFreeNote: t('mweb.hostShare.freeNote'),
+    shareVenueFeeIncluded: t('mweb.hostShare.venueFeeIncluded'),
     shareFreeCompleted: t('mweb.hostShare.freeCompleted'),
     completeHintFree: t('mweb.hostShare.freeCompleteHint'),
     podMedia: t('mweb.hostPodActions.podMedia'),
@@ -557,6 +560,7 @@ export function shellHostPodLabels(t: HostPodTranslate): HostPodActionLabels {
     shareExpired: t('shell.hostShare.expired'),
     shareFree: t('shell.hostShare.freePod'),
     shareFreeNote: t('shell.hostShare.freeNote'),
+    shareVenueFeeIncluded: t('shell.hostShare.venueFeeIncluded'),
     shareFreeCompleted: t('shell.hostShare.freeCompleted'),
     completeHintFree: t('shell.hostShare.freeCompleteHint'),
     podMedia: t('shell.hostPodActions.podMedia'),

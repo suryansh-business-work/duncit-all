@@ -40,20 +40,25 @@ interface QuoteAnswer {
  * from the venue (one point per line) with an optional note. The venue's
  * minimum business shows beside it, and an amount below the one on the picked
  * basis is flagged on the field (the server refuses it: BELOW_MIN_BUSINESS). The
- * server prices the offer (the venue's charges and Duncit's commission on top)
- * at the pod's spots and at the venue's minimum guests, or says why it cannot
+ * server prices the offer (the venue's charges, its GST and Duncit's commission
+ * — each inside the amount or on top, by the venue-offer pricing switches of the
+ * lead host when `quoteWithLeadHost`, else the venue's) at the pod's spots and
+ * at the venue's minimum guests, or says why it cannot
  * be sent; the points and the note never re-price it. The venue accepts,
  * rejects or counters once the pod is sent. mWeb / native twin:
  * OfferTermsFields.
  */
 export default function OfferTermsField({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
-  const { finance } = usePodFormData();
+  const { finance, config, quoteHostUserId } = usePodFormData();
   const { control, setValue, formState: { errors } } = useFormContext<PodFormValues>();
-  const [start, end, model, rate, spots] = useWatch({
+  const [start, end, model, rate, spots, hosts] = useWatch({
     control,
-    name: ['pod_date_time', 'pod_end_date_time', 'venue_offer_model', 'venue_offer_rate', 'no_of_spots'],
+    name: ['pod_date_time', 'pod_end_date_time', 'venue_offer_model', 'venue_offer_rate', 'no_of_spots', 'pod_hosts_id'],
   });
+  // Whose pricing switches price the quote: the picked lead host's, where this
+  // editor may ask for them, else the author's own when the author is the host.
+  const hostUserId = (config.quoteWithLeadHost && hosts?.[0]) || quoteHostUserId || null;
   const settledRate = useDebouncedValue(rate, QUOTE_DEBOUNCE_MS);
   const { minGuests, minBusiness, freeBooking } = useVenueOfferTerms(venueId);
   // The price only: the points and the note are left out, so typing them asks nothing.
@@ -67,7 +72,8 @@ export default function OfferTermsField({ venueId }: Readonly<{ venueId: string 
     rate: settledRate,
   });
   const { data } = useQuery<QuoteAnswer>(VENUE_OFFER_QUOTE, {
-    variables: { venue_id: venueId, offer },
+    // No host, no variable: the request stays exactly what it was before the switches.
+    variables: { venue_id: venueId, offer, ...(hostUserId ? { host_user_id: hostUserId } : {}) },
     skip: !venueId || !offer,
     fetchPolicy: 'cache-first',
   });

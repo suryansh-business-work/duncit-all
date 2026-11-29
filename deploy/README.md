@@ -1,10 +1,10 @@
 # Duncit Deploy
 
-## One-time server bootstrap (VPS: 148.135.136.107)
+## One-time server bootstrap (VPS: 187.126.112.212)
 
 ```bash
 # from your laptop
-ssh root@148.135.136.107 'DOCKERHUB_USERNAME=<dockerhub-user> bash -s' < deploy/bootstrap-server.sh
+ssh root@187.126.112.212 'DOCKERHUB_USERNAME=<dockerhub-user> bash -s' < deploy/bootstrap-server.sh
 ```
 
 This installs Docker + nginx, writes `/opt/duncit/docker-compose.yml`,
@@ -23,7 +23,7 @@ and run `cd /opt/duncit && docker compose up -d`.
 
 | Secret             | Value                                |
 | ------------------ | ------------------------------------ |
-| `SSH_HOST`         | `148.135.136.107`                    |
+| `SSH_HOST`         | `187.126.112.212`                    |
 | `SSH_USER`         | `root`                               |
 | `SSH_PRIVATE_KEY`  | Contents of `~/.ssh/id_ed25519`      |
 
@@ -62,6 +62,6 @@ pnpm install      # triggers `husky` install via the prepare script
 ## Manual redeploy on the VPS
 
 ```bash
-ssh root@148.135.136.107
+ssh root@187.126.112.212
 cd /opt/duncit && ./redeploy.sh
 ```

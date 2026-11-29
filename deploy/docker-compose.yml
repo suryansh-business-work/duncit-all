@@ -489,7 +489,7 @@ services:
   # (REACHER_INTERNAL_URL). NO host port: only containers here can reach it.
   # It speaks SMTP to the mailbox's own server, so outbound port 25 must be open
   # on the VPS; where it is blocked every check comes back UNKNOWN. HELO name
-  # must be the VPS's reverse-DNS name (PTR of the server IP = srv912221.hstgr.cloud)
+  # must be the VPS's reverse-DNS name (PTR of the server IP = srv2188301.hstgr.cloud)
   # or Gmail/Outlook answer less; override per stack with REACHER_HELLO_NAME.
   # Infra service, not a build target — redeploy.sh `up -d`s it like redis.
   reacher:
@@ -500,7 +500,7 @@ services:
       RCH__HTTP_HOST: 0.0.0.0
       RCH__HTTP_PORT: "8080"
       RCH__BACKEND_NAME: duncit-crm
-      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv912221.hstgr.cloud}
+      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv2188301.hstgr.cloud}
       RCH__FROM_EMAIL: ${REACHER_FROM_EMAIL:-verify@duncit.com}
       # Below the server's 60s request timeout, so a slow mail server comes back
       # as UNKNOWN instead of the request being cut off.

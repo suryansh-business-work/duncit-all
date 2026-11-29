@@ -12,9 +12,9 @@ verify them.
 
 | | |
 |---|---|
-| Host | Hostinger KVM4, `148.135.136.107` (`srv912221`) |
+| Host | Hostinger KVM8, `187.126.112.212` (`srv2188301`) |
 | OS | Ubuntu 25.04 (plucky) |
-| Access | `ssh root@148.135.136.107` — credentials are **not** in this repo, ask an admin |
+| Access | `ssh root@187.126.112.212` — credentials are **not** in this repo, ask an admin |
 | Production stack | `/opt/duncit`, containers `duncit-*`, host ports 2000–2027 |
 | Staging stack | `/opt/duncit-staging`, containers `duncit-staging-*`, host ports = production + 100 |
 | Reverse proxy | nginx, `/etc/nginx/sites-available/duncit.com` (+ `staging.duncit.com`) |
@@ -171,7 +171,7 @@ production: two tabs on one machine can always reach each other.
 | TURN over TLS | TCP `5349`, using the `duncit.com` Let's Encrypt certificate |
 | Relay port range | UDP `49160–49260` |
 | Auth | long-term credentials, user `duncit` |
-| Bound to | `148.135.136.107` only — **not** `0.0.0.0` |
+| Bound to | `187.126.112.212` only — **not** `0.0.0.0` |
 
 Two details are load-bearing:
 
@@ -214,7 +214,7 @@ Use the script rather than the portal, so both get the identical value:
 docker cp server/scripts/seed-turn-credentials.mjs <container>:/app/server/seed-turn.mjs
 
 . /root/.turn-credentials
-URLS="turn:server.duncit.com:3478,turn:148.135.136.107:3478,turns:server.duncit.com:5349"
+URLS="turn:server.duncit.com:3478,turn:187.126.112.212:3478,turns:server.duncit.com:5349"
 
 for C in duncit-server duncit-staging-server; do
   docker exec -e TURN_URLS="$URLS" -e TURN_USERNAME=duncit \
@@ -253,7 +253,7 @@ comes back with your own public address proves the whole path — host firewall
 and the provider's:
 
 ```sh
-node scripts/stun-probe.mjs   # TURN_HOST=148.135.136.107
+node scripts/stun-probe.mjs   # TURN_HOST=187.126.112.212
 ```
 
 **2. Are the TCP ports open?** `3478` and `5349` should both connect.
@@ -271,7 +271,7 @@ journalctl -u coturn --since "10 min ago" | grep "ALLOCATE processed"
 ```sh
 . /root/.turn-credentials
 turnutils_uclient -y -u duncit -w "$TURN_PASSWORD" -n 2 \
-  -e 148.135.136.107 148.135.136.107
+  -e 187.126.112.212 187.126.112.212
 ```
 
 A working relay finishes with `Total lost packets 0 (0.000000%)`. Anything else

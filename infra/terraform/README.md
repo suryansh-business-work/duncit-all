@@ -2,7 +2,7 @@
 
 Moves the whole shared host — Duncit production **and** staging stacks, the
 Exyconn stack, SignOz, SonarQube, the TURN relay, nginx and TLS — from the current VPS
-(`148.135.136.107`, Hostinger) onto a new server. Nothing application-level
+(Hostinger) onto a new server — last run 2026-11-29, KVM2 → KVM8 `187.126.112.212`. Nothing application-level
 changes: the new host runs the same images with the same env files, and the
 GitHub deploy pipeline keeps working once `SSH_HOST` points at it.
 
@@ -52,7 +52,7 @@ API downtime.
 - An inventory of the old host, kept next to this runbook:
 
   ```bash
-  ssh root@148.135.136.107 'bash -s' < infra/terraform/scripts/inventory.sh > inventory.txt
+  ssh root@<old-server-ip> 'bash -s' < infra/terraform/scripts/inventory.sh > inventory.txt
   ```
 
 Secrets are only ever environment variables (PowerShell: `$env:NAME = '…'`).
@@ -160,7 +160,7 @@ stale state over the live one.
 
 ## Rollback (before finalize)
 
-1. `terraform apply -var target_ip=148.135.136.107` in `dns/`.
+1. `terraform apply -var target_ip=<old-server-ip>` in `dns/`.
 2. On the old host:
    `(cd /opt/duncit && docker compose start server open-wa)`,
    the same in `/opt/duncit-staging`, and `(cd /opt/sonarqube && docker compose start)`.

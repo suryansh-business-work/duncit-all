@@ -69,7 +69,7 @@ servers resolve `duncit-mongo`. Start those stacks before this one.
 There is no public port. Tunnel to the loopback-only one:
 
 ```bash
-ssh -L 27017:127.0.0.1:27017 root@148.135.136.107
+ssh -L 27017:127.0.0.1:27017 root@187.126.112.212
 # then, with the user's password from secrets/<stack>.pw:
 mongosh "mongodb://duncit_staging:<password>@localhost:27017/duncit-staging?authSource=admin&directConnection=true"
 ```

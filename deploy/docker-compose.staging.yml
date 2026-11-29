@@ -483,7 +483,7 @@ services:
       RCH__HTTP_HOST: 0.0.0.0
       RCH__HTTP_PORT: "8080"
       RCH__BACKEND_NAME: duncit-crm-staging
-      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv912221.hstgr.cloud}
+      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv2188301.hstgr.cloud}
       RCH__FROM_EMAIL: ${REACHER_FROM_EMAIL:-verify@duncit.com}
       RCH__SMTP_TIMEOUT: "45"
 

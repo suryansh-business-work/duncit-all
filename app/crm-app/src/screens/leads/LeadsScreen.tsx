@@ -137,7 +137,7 @@ export function LeadsScreen() {
           <RefreshControl
             refreshing={pulling}
             onRefresh={() =>
-              fireAndForget(refresh(), logs.mobileApp, 'crm-app/LeadsScreen', 'refresh')
+              fireAndForget(refresh(), logs.crmApp, 'crm-app/LeadsScreen', 'refresh')
             }
             colors={[theme.primary?.val ?? '']}
             tintColor={theme.accentText?.val}

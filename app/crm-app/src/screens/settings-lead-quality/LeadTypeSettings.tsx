@@ -25,7 +25,7 @@ import { VersionHistory } from './VersionHistory';
 
 const SCOPE = 'crm-app/LeadQualitySettings';
 const run = (promise: Promise<unknown>, step: string) =>
-  fireAndForget(promise, logs.mobileApp, SCOPE, step);
+  fireAndForget(promise, logs.crmApp, SCOPE, step);
 
 /**
  * One lead type's scoring model: the version in use, the draft being edited

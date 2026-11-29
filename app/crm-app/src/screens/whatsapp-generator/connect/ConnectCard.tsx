@@ -35,7 +35,7 @@ export function ConnectCard({ connection, wa, step, onStep, onChanged }: Readonl
         busy={wa.busy}
         error={wa.actionError}
         onDisconnect={() =>
-          fireAndForget(wa.stop(), logs.mobileApp, 'crm-app/WhatsAppConnect', 'disconnect')
+          fireAndForget(wa.stop(), logs.crmApp, 'crm-app/WhatsAppConnect', 'disconnect')
         }
       />
     );

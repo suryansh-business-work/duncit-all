@@ -66,7 +66,7 @@ export function WhatsAppGeneratorScreen() {
   const connection = saved.data?.waConnection ?? null;
   const { refetch } = saved;
   const onChanged = useCallback(
-    () => fireAndForget(refetch(), logs.mobileApp, SCOPE, 'refreshConnection'),
+    () => fireAndForget(refetch(), logs.crmApp, SCOPE, 'refreshConnection'),
     [refetch],
   );
 
@@ -76,7 +76,7 @@ export function WhatsAppGeneratorScreen() {
 
   // The latest extraction job, in case one was started elsewhere (the portal, another phone).
   useEffect(() => {
-    fireAndForget(useWaExtraction.getState().load(), logs.mobileApp, SCOPE, 'extraction');
+    fireAndForget(useWaExtraction.getState().load(), logs.crmApp, SCOPE, 'extraction');
   }, []);
 
   if (saved.error || !connection) {

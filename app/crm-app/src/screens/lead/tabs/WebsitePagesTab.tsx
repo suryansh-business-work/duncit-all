@@ -49,7 +49,7 @@ function WebsitePanel({ kind, id }: Readonly<{ kind: WebsiteKind; id: string }>)
         <XStack gap="$2" flexWrap="wrap">
           <DuncitButton
             label={fetchLabel}
-            onPress={() => fireAndForget(w.fetchAll(), logs.mobileApp, SCOPE, 'fetchAll')}
+            onPress={() => fireAndForget(w.fetchAll(), logs.crmApp, SCOPE, 'fetchAll')}
             variant="outline"
             size="sm"
             disabled={Boolean(w.progress) || count === 0}
@@ -82,7 +82,7 @@ function WebsitePanel({ kind, id }: Readonly<{ kind: WebsiteKind; id: string }>)
           key={page.id}
           page={page}
           fetching={w.fetchingId === page.id}
-          onFetch={() => fireAndForget(w.fetchOne(page), logs.mobileApp, SCOPE, 'fetchOne')}
+          onFetch={() => fireAndForget(w.fetchOne(page), logs.crmApp, SCOPE, 'fetchOne')}
           onView={() => setViewing(page)}
           onDelete={() => setRemoving(page)}
         />
@@ -116,7 +116,7 @@ function WebsitePanel({ kind, id }: Readonly<{ kind: WebsiteKind; id: string }>)
         onConfirm={() => {
           if (!removing) return;
           const done = w.remove(removing).then(() => setRemoving(null));
-          fireAndForget(done, logs.mobileApp, SCOPE, 'delete');
+          fireAndForget(done, logs.crmApp, SCOPE, 'delete');
         }}
         onCancel={() => setRemoving(null)}
         testID="website-delete"

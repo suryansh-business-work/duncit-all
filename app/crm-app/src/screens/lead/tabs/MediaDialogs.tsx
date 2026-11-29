@@ -138,7 +138,7 @@ export function MediaDialogs(props: Readonly<Props>) {
         onConfirm={() => {
           if (!deleting) return;
           const done = props.onDelete(deleting).then(onClose);
-          fireAndForget(done, logs.mobileApp, 'crm-app/MediaTab', 'delete');
+          fireAndForget(done, logs.crmApp, 'crm-app/MediaTab', 'delete');
         }}
         onCancel={onClose}
         testID="media-delete"

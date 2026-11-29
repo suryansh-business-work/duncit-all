@@ -55,7 +55,7 @@ export function LeadListFiltersSheet({
           loading={!error}
           error={error}
           onRetry={() =>
-            fireAndForget(refetch(), logs.mobileApp, 'crm-app/LeadListFiltersSheet', 'retry')
+            fireAndForget(refetch(), logs.crmApp, 'crm-app/LeadListFiltersSheet', 'retry')
           }
         />
       )}

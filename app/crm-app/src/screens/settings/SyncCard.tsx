@@ -58,7 +58,7 @@ export function SyncCard() {
       </Text>
       <DuncitButton
         label={t('crmApp.settings.syncNow')}
-        onPress={() => fireAndForget(syncNow(), logs.mobileApp, 'crm-app/SyncCard', 'syncNow')}
+        onPress={() => fireAndForget(syncNow(), logs.crmApp, 'crm-app/SyncCard', 'syncNow')}
         loading={busy}
         variant="outline"
         testID="settings-sync"

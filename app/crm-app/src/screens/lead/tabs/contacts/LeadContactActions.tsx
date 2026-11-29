@@ -58,7 +58,7 @@ export function LeadContactActions({
     if (!waDigits) return;
     fireAndForget(
       Linking.openURL(whatsappUrl(waDigits)),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/LeadContactActions',
       'whatsapp',
     );

@@ -57,7 +57,7 @@ export function MediaTab({ kind, id }: Readonly<LeadTabProps>) {
             group={group}
             items={media.items.filter((item) => item.kind === group.kind)}
             busy={media.busy}
-            onUpload={() => fireAndForget(media.add(group.kind), logs.mobileApp, SCOPE, 'upload')}
+            onUpload={() => fireAndForget(media.add(group.kind), logs.crmApp, SCOPE, 'upload')}
             onPreview={(item) => setDialog({ kind: 'preview', item })}
             onActions={(item) => setDialog({ kind: 'menu', item })}
           />
@@ -69,8 +69,8 @@ export function MediaTab({ kind, id }: Readonly<LeadTabProps>) {
         error={media.actionError}
         onOpen={setDialog}
         onClose={close}
-        onReplace={(item) => fireAndForget(media.replace(item), logs.mobileApp, SCOPE, 'replace')}
-        onMove={(item) => fireAndForget(media.move(item), logs.mobileApp, SCOPE, 'move')}
+        onReplace={(item) => fireAndForget(media.replace(item), logs.crmApp, SCOPE, 'replace')}
+        onMove={(item) => fireAndForget(media.move(item), logs.crmApp, SCOPE, 'move')}
         onRename={media.rename}
         onDelete={media.remove}
       />

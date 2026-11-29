@@ -94,7 +94,7 @@ export function EvidenceSheet({ item, evidence, actions, onClose }: Readonly<Pro
           <DuncitButton
             label={t('shell.common.save')}
             onPress={() =>
-              fireAndForget(handleSubmit(save)(), logs.mobileApp, 'crm-app/EvidenceSheet', 'save')
+              fireAndForget(handleSubmit(save)(), logs.crmApp, 'crm-app/EvidenceSheet', 'save')
             }
             loading={actions.recording}
             testID="evidence-save"

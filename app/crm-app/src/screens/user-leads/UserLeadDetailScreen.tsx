@@ -80,7 +80,7 @@ export function UserLeadDetailScreen() {
   const lead = data?.waUserLead ?? null;
 
   useFocusEffect(
-    useCallback(() => fireAndForget(refetch(), logs.mobileApp, SCOPE, 'refetch'), [refetch]),
+    useCallback(() => fireAndForget(refetch(), logs.crmApp, SCOPE, 'refetch'), [refetch]),
   );
   useLayoutEffect(() => {
     navigation.setOptions({ title: t('crm.userLeads.whatsappLead') });
@@ -116,19 +116,14 @@ export function UserLeadDetailScreen() {
       <XStack gap="$2" flexWrap="wrap">
         <DuncitButton
           label={t('crmApp.userLeads.call')}
-          onPress={() => fireAndForget(dialNumber(lead.phone), logs.mobileApp, SCOPE, 'call')}
+          onPress={() => fireAndForget(dialNumber(lead.phone), logs.crmApp, SCOPE, 'call')}
           size="sm"
           testID="user-lead-call"
         />
         <DuncitButton
           label={t('crmApp.userLeads.whatsapp')}
           onPress={() =>
-            fireAndForget(
-              Linking.openURL(whatsappUrl(lead.phone)),
-              logs.mobileApp,
-              SCOPE,
-              'whatsapp',
-            )
+            fireAndForget(Linking.openURL(whatsappUrl(lead.phone)), logs.crmApp, SCOPE, 'whatsapp')
           }
           variant="outline"
           size="sm"
@@ -172,7 +167,7 @@ export function UserLeadDetailScreen() {
         danger
         busy={busy}
         error={deleteError}
-        onConfirm={() => fireAndForget(remove(), logs.mobileApp, SCOPE, 'delete')}
+        onConfirm={() => fireAndForget(remove(), logs.crmApp, SCOPE, 'delete')}
         onCancel={() => setConfirm(false)}
         testID="user-lead-delete-dialog"
       />

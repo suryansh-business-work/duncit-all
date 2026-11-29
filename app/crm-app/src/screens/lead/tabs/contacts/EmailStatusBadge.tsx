@@ -75,7 +75,7 @@ export function EmailStatusBadge({
       paddingVertical="$1"
       hitSlop={10}
       onPress={() =>
-        fireAndForget(statuses.verify(email), logs.mobileApp, 'crm-app/EmailStatusBadge', 'verify')
+        fireAndForget(statuses.verify(email), logs.crmApp, 'crm-app/EmailStatusBadge', 'verify')
       }
       testID={`email-status-${status.toLowerCase()}`}
     >

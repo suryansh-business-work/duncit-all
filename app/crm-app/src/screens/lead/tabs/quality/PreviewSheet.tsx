@@ -70,7 +70,7 @@ export function PreviewSheet({
         if (live) setLoading(false);
       }
     };
-    fireAndForget(load(), logs.mobileApp, 'crm-app/LeadQualityTab', 'preview');
+    fireAndForget(load(), logs.crmApp, 'crm-app/LeadQualityTab', 'preview');
     return () => {
       live = false;
     };

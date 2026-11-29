@@ -57,7 +57,7 @@ export function LeadListAiSheet({ open, entity, onClose, onSaved }: Readonly<Pro
           />
           <DuncitButton
             label={ai.busy === 'parsing' ? t('crm.aiFill.parsing') : t('crm.aiFill.parse')}
-            onPress={() => fireAndForget(ai.parse(), logs.mobileApp, SCOPE, 'parse')}
+            onPress={() => fireAndForget(ai.parse(), logs.crmApp, SCOPE, 'parse')}
             loading={ai.busy === 'parsing'}
             fullWidth
             testID="ai-parse"
@@ -85,7 +85,7 @@ export function LeadListAiSheet({ open, entity, onClose, onSaved }: Readonly<Pro
                   ? t('shell.common.saving')
                   : t('crm.aiFill.confirm', { vars: { count: ai.rows.length } })
               }
-              onPress={() => fireAndForget(save(), logs.mobileApp, SCOPE, 'save')}
+              onPress={() => fireAndForget(save(), logs.crmApp, SCOPE, 'save')}
               loading={ai.busy === 'saving'}
               disabled={ai.rows.length === 0}
               testID="ai-save"

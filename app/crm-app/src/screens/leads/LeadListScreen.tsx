@@ -49,12 +49,12 @@ export function LeadListScreen() {
   const [pulling, setPulling] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const close = () => setSheet(null);
-  const reload = () => fireAndForget(list.refresh(), logs.mobileApp, SCOPE, 'refresh');
+  const reload = () => fireAndForget(list.refresh(), logs.crmApp, SCOPE, 'refresh');
   const pull = () => {
     setPulling(true);
     fireAndForget(
       list.refresh().finally(() => setPulling(false)),
-      logs.mobileApp,
+      logs.crmApp,
       SCOPE,
       'pull',
     );
@@ -85,7 +85,7 @@ export function LeadListScreen() {
   // Back from the editor or a lead: show what changed.
   const { refresh } = list;
   useFocusEffect(
-    useCallback(() => fireAndForget(refresh(), logs.mobileApp, SCOPE, 'focus'), [refresh]),
+    useCallback(() => fireAndForget(refresh(), logs.crmApp, SCOPE, 'focus'), [refresh]),
   );
 
   return (

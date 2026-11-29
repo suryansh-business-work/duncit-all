@@ -39,15 +39,10 @@ export function CallingCard() {
       return;
     }
     if (action === 'grantAudio') {
-      fireAndForget(
-        requestPermission('audio').finally(refresh),
-        logs.mobileApp,
-        SCOPE,
-        'grantAudio',
-      );
+      fireAndForget(requestPermission('audio').finally(refresh), logs.crmApp, SCOPE, 'grantAudio');
       return;
     }
-    fireAndForget(Linking.openSettings(), logs.mobileApp, SCOPE, 'openSettings');
+    fireAndForget(Linking.openSettings(), logs.crmApp, SCOPE, 'openSettings');
   };
 
   const testCard = () => {
@@ -116,7 +111,7 @@ export function CallingCard() {
         />
         <DuncitButton
           label={t('crmApp.calling.testRecordingSync')}
-          onPress={() => fireAndForget(testRecordings(), logs.mobileApp, SCOPE, 'testRecordings')}
+          onPress={() => fireAndForget(testRecordings(), logs.crmApp, SCOPE, 'testRecordings')}
           loading={syncing}
           variant="outline"
           size="sm"

@@ -37,7 +37,7 @@ export function SettingsScreen() {
             onChange={(callerId) =>
               fireAndForget(
                 features.set({ callerId }),
-                logs.mobileApp,
+                logs.crmApp,
                 'crm-app/SettingsScreen',
                 'set',
               )
@@ -49,12 +49,7 @@ export function SettingsScreen() {
             hint={t('crmApp.settings.autoLogHint')}
             value={features.autoLog}
             onChange={(autoLog) =>
-              fireAndForget(
-                features.set({ autoLog }),
-                logs.mobileApp,
-                'crm-app/SettingsScreen',
-                'set',
-              )
+              fireAndForget(features.set({ autoLog }), logs.crmApp, 'crm-app/SettingsScreen', 'set')
             }
           />
           <ToggleRow
@@ -65,7 +60,7 @@ export function SettingsScreen() {
             onChange={(recordings) =>
               fireAndForget(
                 features.set({ recordings }),
-                logs.mobileApp,
+                logs.crmApp,
                 'crm-app/SettingsScreen',
                 'set',
               )

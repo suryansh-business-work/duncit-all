@@ -61,7 +61,7 @@ export function BrowserHeader({ browser }: Readonly<{ browser: WaBrowser }>) {
   const extract = () =>
     fireAndForget(
       useWaExtraction.getState().start(t('crmApp.common.saveFailed')),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/WhatsAppBrowser',
       'startExtraction',
     );

@@ -47,7 +47,7 @@ export function LeadListDeleteDialog({ definition, row, onClose, onDeleted }: Re
       busy={busy}
       error={error}
       onConfirm={() =>
-        fireAndForget(confirm(), logs.mobileApp, 'crm-app/LeadListDeleteDialog', 'delete')
+        fireAndForget(confirm(), logs.crmApp, 'crm-app/LeadListDeleteDialog', 'delete')
       }
       onCancel={cancel}
       testID="lead-list-delete-dialog"

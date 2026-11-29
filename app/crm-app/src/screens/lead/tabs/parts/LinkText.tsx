@@ -29,7 +29,7 @@ export function LinkText({ href, label, testID }: Readonly<Props>) {
       paddingVertical="$1"
       hitSlop={8}
       onPress={() =>
-        fireAndForget(Linking.openURL(target), logs.mobileApp, 'crm-app/LinkText', 'openURL')
+        fireAndForget(Linking.openURL(target), logs.crmApp, 'crm-app/LinkText', 'openURL')
       }
       testID={testID}
     >

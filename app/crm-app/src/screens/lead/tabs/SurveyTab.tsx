@@ -64,7 +64,7 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
           />
           <DuncitButton
             label={t('crm.leadSurvey.generateLink')}
-            onPress={() => fireAndForget(s.generateLink(), logs.mobileApp, SCOPE, 'generateLink')}
+            onPress={() => fireAndForget(s.generateLink(), logs.crmApp, SCOPE, 'generateLink')}
             variant="outline"
             size="sm"
             disabled={s.busy}
@@ -102,7 +102,7 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
             survey={s.survey}
             initialAnswers={fill.seed}
             submitting={s.busy}
-            onSubmit={(answers) => fireAndForget(submit(answers), logs.mobileApp, SCOPE, 'save')}
+            onSubmit={(answers) => fireAndForget(submit(answers), logs.crmApp, SCOPE, 'save')}
           />
           <Separator borderColor="$borderColor" />
         </YStack>
@@ -117,9 +117,9 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
           busy={s.busy}
           onFill={openFill}
           onShare={(e) =>
-            fireAndForget(shareSurveyLink(e.token ?? ''), logs.mobileApp, SCOPE, 'share')
+            fireAndForget(shareSurveyLink(e.token ?? ''), logs.crmApp, SCOPE, 'share')
           }
-          onRevoke={(e) => fireAndForget(s.revoke(e.id), logs.mobileApp, SCOPE, 'revoke')}
+          onRevoke={(e) => fireAndForget(s.revoke(e.id), logs.crmApp, SCOPE, 'revoke')}
           onView={setViewing}
           onDelete={setDeleting}
         />
@@ -134,7 +134,7 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
         danger
         busy={s.busy}
         onConfirm={() => {
-          if (deleting) fireAndForget(confirmDelete(deleting), logs.mobileApp, SCOPE, 'delete');
+          if (deleting) fireAndForget(confirmDelete(deleting), logs.crmApp, SCOPE, 'delete');
         }}
         onCancel={() => setDeleting(null)}
         testID="survey-delete"

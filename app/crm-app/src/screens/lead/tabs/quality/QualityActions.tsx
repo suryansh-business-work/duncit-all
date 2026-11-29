@@ -17,7 +17,7 @@ export function QualityActions({
   const { t } = useTranslation();
   const busy = actions.running !== null;
   const run = (mode: RecalcMode) =>
-    fireAndForget(actions.recalculate(mode), logs.mobileApp, 'crm-app/LeadQualityTab', mode);
+    fireAndForget(actions.recalculate(mode), logs.crmApp, 'crm-app/LeadQualityTab', mode);
   return (
     <YStack gap="$2">
       <XStack gap="$2" flexWrap="wrap">

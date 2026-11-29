@@ -37,7 +37,7 @@ export function ServicesOfferedScreen() {
   }, [navigation, t]);
   // Back from add or edit: show what was saved.
   useFocusEffect(
-    useCallback(() => fireAndForget(refresh(), logs.mobileApp, SCOPE, 'focus'), [refresh]),
+    useCallback(() => fireAndForget(refresh(), logs.crmApp, SCOPE, 'focus'), [refresh]),
   );
 
   return (
@@ -107,7 +107,7 @@ export function ServicesOfferedScreen() {
           busy={list.deleting}
           error={list.deleteError}
           onConfirm={() =>
-            fireAndForget(list.confirmDelete(removing), logs.mobileApp, SCOPE, 'delete')
+            fireAndForget(list.confirmDelete(removing), logs.crmApp, SCOPE, 'delete')
           }
           onCancel={() => list.askDelete(null)}
           testID="service-delete-dialog"

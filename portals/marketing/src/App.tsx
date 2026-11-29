@@ -42,6 +42,10 @@ import ApprovalsPage from './pages/approvals-page';
 import TasksPage from './pages/tasks-page';
 import ReelProjectsPage from './pages/reels/projects-list';
 import ReelStudioPage from './pages/reels/studio/lazy';
+import BannersPage from './pages/banners-page';
+import NewBannerPage from './pages/banners-page/new/NewBannerPage';
+import BannerDetailPage from './pages/banners-page/detail/BannerDetailPage';
+import MediaLibraryPage from './pages/media-library-page';
 import AppShell from './components/AppShell';
 import Redirect from './components/Redirect';
 import { getToken } from './lib/session';
@@ -76,6 +80,11 @@ export default function App() {
         {/* Create: Reel Studio — the studio itself is fetched when a reel is opened */}
         <Route path="/studio/reels" element={authed(<ReelProjectsPage />)} />
         <Route path="/studio/reels/:projectId" element={authed(<ReelStudioPage />)} />
+        {/* Create: pod banners and the Media Library they are made from */}
+        <Route path="/studio/banners" element={authed(<BannersPage />)} />
+        <Route path="/studio/banners/new" element={authed(<NewBannerPage />)} />
+        <Route path="/studio/banners/:bannerId" element={authed(<BannerDetailPage />)} />
+        <Route path="/studio/media" element={authed(<MediaLibraryPage />)} />
         {/* Leads */}
         <Route path="/leads" element={authed(<LeadsPage />)} />
         <Route path="/leads/instagram" element={authed(<InstagramLeadsPage />)} />

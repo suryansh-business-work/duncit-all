@@ -32,8 +32,13 @@ const PUBLISHING = group('shell.nav.publishing', 'calendar', [
   leaf('shell.nav.podPromos', '/publish/pod-promos', 'campaign'),
 ]);
 
-// What is made here before it is published: reels cut by chat from Drive footage.
-const CREATE = group('shell.nav.create', 'movie', [leaf('shell.nav.reelStudio', '/studio/reels', 'movie')]);
+// What is made here before it is published: reels cut by chat from Drive footage,
+// pod banners, and the Media Library of logos, backgrounds, photos and stickers they use.
+const CREATE = group('shell.nav.create', 'movie', [
+  leaf('shell.nav.reelStudio', '/studio/reels', 'movie'),
+  leaf('shell.nav.banners', '/studio/banners', 'image'),
+  leaf('shell.nav.mediaLibrary', '/studio/media', 'upload'),
+]);
 
 // The one pipeline every source feeds comes first; the Instagram search is one way into it.
 const LEADS = group('shell.nav.leads', 'handshake', [

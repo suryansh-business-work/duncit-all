@@ -43,6 +43,8 @@ describe('Marketing sidebar', () => {
       '/publish/calendar',
       '/publish/pod-promos',
       '/studio/reels',
+      '/studio/banners',
+      '/studio/media',
       '/leads',
       '/leads/instagram',
       '/outreach/sequences',
@@ -71,14 +73,18 @@ describe('Marketing sidebar', () => {
     ]);
   });
 
-  it('puts Create — the reel studio — right after Publishing, as a section of its own', () => {
+  it('puts Create — the reel studio, banners and the Media Library — right after Publishing, as a section of its own', () => {
     expect(MARKETING_NAV[2].labelKey).toBe('shell.nav.publishing');
     const create = MARKETING_NAV[3];
     expect(create.labelKey).toBe('shell.nav.create');
     expect(create.icon).toBe('movie');
     expect(create.children).toEqual([
       { label: 'shell.nav.reelStudio', labelKey: 'shell.nav.reelStudio', to: '/studio/reels', icon: 'movie' },
+      { label: 'shell.nav.banners', labelKey: 'shell.nav.banners', to: '/studio/banners', icon: 'image' },
+      { label: 'shell.nav.mediaLibrary', labelKey: 'shell.nav.mediaLibrary', to: '/studio/media', icon: 'upload' },
     ]);
+    // Editors make banners too, so the whole section is theirs.
+    expect(buildNav(['MARKETING_EDITOR'])).toContain(create);
   });
 
   it('names every entry by a shared catalogue key, so the shell renders the translated label', () => {

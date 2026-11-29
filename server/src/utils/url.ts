@@ -52,11 +52,55 @@ export function isStockLibraryUrl(url: string): boolean {
   }
 }
 
-/** An https address on a trusted media host. */
+/** The path this server's VPS media store is served under (nginx `/media/`). */
+export const OWN_MEDIA_PATH = '/media/';
+
+/**
+ * Origins of this server's own public URL. Files over ImageKit's 20 MiB ceiling
+ * are kept on the VPS and served from `<serverUrl>/media/…`, so an address there
+ * is as much "from the media store" as an ImageKit one.
+ *
+ * Kept synchronous for the many callers that vet a URL inline: the deploy writes
+ * SERVER_URL into the server's environment, and the media store registers the
+ * configured server URL every time it hands out an address (rememberOwnMediaOrigin).
+ */
+const ownMediaOrigins = new Set<string>();
+
+function originOf(url: string): string | null {
+  try {
+    return new URL(url).origin.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+/** Remember the configured server URL as one whose `/media/` path is the media store. */
+export function rememberOwnMediaOrigin(serverUrl: string): void {
+  const origin = originOf(serverUrl);
+  if (origin && origin !== 'null') ownMediaOrigins.add(origin);
+}
+
+/** Test seam — the remembered origins are process state. */
+export function forgetOwnMediaOrigins(): void {
+  ownMediaOrigins.clear();
+}
+
+/** An address of a file the VPS media store serves: this server's own origin, under `/media/`. */
+export function isOwnMediaUrl(url: string): boolean {
+  if (process.env.SERVER_URL) rememberOwnMediaOrigin(process.env.SERVER_URL);
+  try {
+    const parsed = new URL(url);
+    return ownMediaOrigins.has(parsed.origin.toLowerCase()) && parsed.pathname.startsWith(OWN_MEDIA_PATH);
+  } catch {
+    return false;
+  }
+}
+
+/** An https address on a trusted media host, or a file this server's VPS media store serves. */
 export function isTrustedMediaUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && isTrustedMediaHost(parsed.hostname);
+    return (parsed.protocol === 'https:' && isTrustedMediaHost(parsed.hostname)) || isOwnMediaUrl(url);
   } catch {
     return false;
   }

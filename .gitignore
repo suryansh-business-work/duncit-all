@@ -61,3 +61,7 @@ duplication-report.md
 # Generated on every `pnpm codegen:types`; the schema it is printed from is the
 # committed source, so a copy of it here would only ever be stale.
 .codegen/
+
+# The VPS media store a local dev server writes to (VPS_MEDIA_DIR defaults to
+# <cwd>/vps-media). Uploaded files, never source.
+vps-media/

@@ -6,6 +6,7 @@ import { postMessage } from '@modules/platform/slack/slack.gateway';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { issueUploadTicket } from '@modules/platform/upload/uploadTicket';
 import { deleteArtifact } from '@modules/platform/upload/buildArtifactStore';
+import { recordDeletedFiles } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 import { signToken } from '@modules/access/user/user.service';
 import { getUrlConfigs } from '@config/url-configs';
 import type { AuthUser } from '@context';
@@ -786,6 +787,8 @@ export const appBuildService = {
     for (const file of files) {
       await deleteArtifact(file);
     }
+    // The Uploads portal's records of these artifacts follow them out.
+    recordDeletedFiles({ store: 'VPS', fileIds: files.map((file) => `app-builds/${file}`), reason: 'App build deleted' });
     await build.deleteOne();
     logs.server.warn('appBuild', 'remove', { build_no: build.build_no, artifacts: files.join(',') });
     return true;

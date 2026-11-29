@@ -20023,6 +20023,13 @@ export type McpUsageTotals = {
   users: Scalars['Int']['output'];
 };
 
+/** A person on a file's record, by id and current display name. */
+export type MediaActor = {
+  __typename?: 'MediaActor';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
 /** One image in the Marketing Media Library, kept on the Duncit CDN, for banners. */
 export type MediaAsset = {
   __typename?: 'MediaAsset';
@@ -20073,6 +20080,41 @@ export type MediaAssetTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type MediaFileAction =
+  | 'BACKFILLED'
+  | 'DELETED'
+  | 'IMPORTED'
+  | 'RESCANNED'
+  | 'UPLOADED';
+
+/** The latest AI Monitoring check of a file (images only). */
+export type MediaFileScan = {
+  __typename?: 'MediaFileScan';
+  /** NONE, ALLOWED, FLAGGED or BLOCKED. */
+  action: Scalars['String']['output'];
+  checked_at?: Maybe<Scalars['String']['output']>;
+  duration_ms: Scalars['Int']['output'];
+  model: Scalars['String']['output'];
+  /** PENDING, LOW, MEDIUM or HIGH. */
+  risk: Scalars['String']['output'];
+  /** PENDING, COMPLETED, FAILED or SKIPPED. */
+  status: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+};
+
+/** How a file came in. */
+export type MediaFileSource =
+  | 'APP_BUILD'
+  | 'BACKFILL'
+  | 'IMPORT'
+  | 'MCP'
+  | 'REEL_EXPORT'
+  | 'UPLOAD';
+
+export type MediaFileStatus =
+  | 'ACTIVE'
+  | 'DELETED';
+
 /**
  * One file (or folder) in the ImageKit media library.
  *
@@ -20099,6 +20141,14 @@ export type MediaItem = {
   versionId?: Maybe<Scalars['String']['output']>;
   width?: Maybe<Scalars['Int']['output']>;
 };
+
+export type MediaKind =
+  | 'ARCHIVE'
+  | 'AUDIO'
+  | 'DOCUMENT'
+  | 'IMAGE'
+  | 'OTHER'
+  | 'VIDEO';
 
 /**
  * One media organizer run: how many files it found in each state.
@@ -20151,6 +20201,11 @@ export type MediaRelocationTablePage = {
   rows: Array<MediaRelocation>;
   total: Scalars['Int']['output'];
 };
+
+/** Where a file is kept: the ImageKit CDN, or the VPS media store for files over ImageKit's 20 MiB ceiling. */
+export type MediaStore =
+  | 'IMAGEKIT'
+  | 'VPS';
 
 /** Global onboarding-meeting availability (edited from the Onboarding portal). */
 export type MeetingAvailability = {
@@ -20734,6 +20789,8 @@ export type Mutation = {
   backfillLegalDocumentIds: EntityIdBackfillResult;
   /** One-time repair: give an id to any policy that has none. */
   backfillPolicyIds: EntityIdBackfillResult;
+  /** UPLOADS write roles (SUPER_ADMIN, UPLOADS_MANAGER): page through the ImageKit Media API and add a BACKFILL record for every file not yet recorded (idempotent by file_id). */
+  backfillUploadedFiles: UploadsBackfillResult;
   /**
    * Confirm Backout — the released seats go back on sale immediately and the
    * refund becomes eligible only once a replacement takes them.
@@ -21114,6 +21171,8 @@ export type Mutation = {
   createTicket: Ticket;
   createTutorial: Tutorial;
   createTutorialTopic: TutorialTopic;
+  /** Signed one-time link (10 min) to POST one file as multipart field file — for MCP clients, curl and scripts. Any signed-in user (same as getImagekitAuth). */
+  createUploadLink: UploadLink;
   createUser: User;
   /** Venue owner / venues console: create a food coupon for a venue. */
   createVenueFoodCoupon: VenueFoodCoupon;
@@ -21383,6 +21442,8 @@ export type Mutation = {
   deleteTranslation: Scalars['Boolean']['output'];
   deleteTutorial: Scalars['Boolean']['output'];
   deleteTutorialTopic: Scalars['Boolean']['output'];
+  /** Uploads portal: delete a file from its store and mark its record DELETED with the reason. UPLOADS write roles. */
+  deleteUploadedFile: UploadedFile;
   deleteUser: Scalars['Boolean']['output'];
   deleteUserActivityDay: Scalars['Boolean']['output'];
   deleteUserActivityYear: Scalars['Boolean']['output'];
@@ -21672,6 +21733,8 @@ export type Mutation = {
    * keys keep their translations; only missing ones are created.
    */
   importTranslationKeys: Scalars['Int']['output'];
+  /** Server fetches a public https URL (SSRF-safe: https only, public IPs only, every redirect re-checked, size cap = Upload Settings) and stores it (ImageKit, or VPS when > 20 MiB). UPLOADS write roles. */
+  importUploadFromUrl: UploadedImage;
   incrementPodHits: Pod;
   /** Refund the captured amount not yet refunded through Razorpay, at most once. FINANCE_MANAGER / SUPER_ADMIN. */
   initiateFailedPaymentRefund: FailedPaymentDetail;
@@ -22339,6 +22402,8 @@ export type Mutation = {
   /** Public, needs a live email proof. Texts a 6-digit code to a +91 mobile (optional step). */
   requestVenueKitPhoneOtp: VenueKitOtpRequest;
   requestWithdrawal: WalletWithdrawal;
+  /** Uploads portal: run the AI image check again (images only). UPLOADS write roles. */
+  rescanUploadedFile: UploadedFile;
   /** Move the caller's own meeting to a new open slot (one-time; keeps contact details, resets staff scheduling). */
   rescheduleMyMeeting: OnboardingMeeting;
   /** Restore a code prompt's shipped default body. */
@@ -25178,6 +25243,13 @@ export type MutationCreateTutorialTopicArgs = {
 };
 
 
+export type MutationCreateUploadLinkArgs = {
+  file_name?: InputMaybe<Scalars['String']['input']>;
+  folder?: InputMaybe<Scalars['String']['input']>;
+  surface?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationCreateUserArgs = {
   input: CreateUserInput;
 };
@@ -25959,6 +26031,12 @@ export type MutationDeleteTutorialTopicArgs = {
 };
 
 
+export type MutationDeleteUploadedFileArgs = {
+  id: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
+};
+
+
 export type MutationDeleteUserArgs = {
   user_id: Scalars['ID']['input'];
 };
@@ -26575,6 +26653,13 @@ export type MutationImportTelemetryLogsArgs = {
 export type MutationImportTranslationKeysArgs = {
   entries: Array<TranslationValueEntry>;
   locale: Scalars['String']['input'];
+};
+
+
+export type MutationImportUploadFromUrlArgs = {
+  file_name?: InputMaybe<Scalars['String']['input']>;
+  folder?: InputMaybe<Scalars['String']['input']>;
+  url: Scalars['String']['input'];
 };
 
 
@@ -27788,6 +27873,11 @@ export type MutationRequestVenueKitPhoneOtpArgs = {
 
 export type MutationRequestWithdrawalArgs = {
   input: RequestWithdrawalInput;
+};
+
+
+export type MutationRescanUploadedFileArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -41221,6 +41311,14 @@ export type Query = {
   unitTestTriggerConfig: UnitTestTriggerConfig;
   /** Upload rules for the calling client's surface (any signed-in user). */
   uploadSettings: UploadSetting;
+  /** Uploads portal: one file with its full history. */
+  uploadedFile: UploadedFileDetail;
+  /** Uploads portal: every recorded file (server-side table). Filters: store, kind, status, source, surface, folder, uploaded_by, created_at between. */
+  uploadedFilesTable: UploadedFilesTableResult;
+  /** Uploads portal: a folder view over the records. path defaults to /, limit to 200 (max 500). */
+  uploadsBrowse: UploadsBrowseResult;
+  /** Uploads portal: the dashboard. days defaults to 30, clamped to 1..365. */
+  uploadsDashboard: UploadsDashboard;
   user?: Maybe<User>;
   /**  Admin-only: account health for any user.  */
   userAccountHealth: HealthScore;
@@ -46239,6 +46337,29 @@ export type QueryUnitTestRunsTableArgs = {
 
 export type QueryUploadSettingsArgs = {
   surface: UploadSurface;
+};
+
+
+export type QueryUploadedFileArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryUploadedFilesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryUploadsBrowseArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  path?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  store?: InputMaybe<MediaStore>;
+};
+
+
+export type QueryUploadsDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -57788,6 +57909,15 @@ export type UploadCropRectInput = {
   y: Scalars['Float']['input'];
 };
 
+export type UploadLink = {
+  __typename?: 'UploadLink';
+  curl_example: Scalars['String']['output'];
+  expires_at: Scalars['String']['output'];
+  max_bytes: Scalars['Float']['output'];
+  /** POST one file to this URL as multipart field file. Single use. */
+  upload_url: Scalars['String']['output'];
+};
+
 export type UploadSetting = {
   __typename?: 'UploadSetting';
   ai_image_monitoring_enabled: Scalars['Boolean']['output'];
@@ -57813,11 +57943,154 @@ export type UploadSurface =
   | 'MWEB'
   | 'PORTALS';
 
+/** One uploaded file and who put it there, when and from where. */
+export type UploadedFile = {
+  __typename?: 'UploadedFile';
+  created_at: Scalars['String']['output'];
+  delete_reason?: Maybe<Scalars['String']['output']>;
+  deleted_at?: Maybe<Scalars['String']['output']>;
+  deleted_by?: Maybe<MediaActor>;
+  /** ImageKit's fileId, or vps:<name> / app-builds/<name> / reel-exports/<name> on the VPS. */
+  file_id: Scalars['String']['output'];
+  file_name: Scalars['String']['output'];
+  folder: Scalars['String']['output'];
+  height?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  kind: MediaKind;
+  mime_type: Scalars['String']['output'];
+  /** Host the request came from (admin.duncit.com, MOBILE app, mcp, ci); empty when unknown. */
+  origin: Scalars['String']['output'];
+  /** AI audit: latest AI Monitoring scan for this url (images only); null = not scanned. */
+  scan?: Maybe<MediaFileScan>;
+  size_bytes: Scalars['Float']['output'];
+  source: MediaFileSource;
+  status: MediaFileStatus;
+  store: MediaStore;
+  /** PORTALS, MOBILE, MWEB, MCP, SYSTEM, or empty when unknown. */
+  surface: Scalars['String']['output'];
+  uploaded_by?: Maybe<MediaActor>;
+  url: Scalars['String']['output'];
+  width?: Maybe<Scalars['Int']['output']>;
+};
+
+export type UploadedFileDetail = {
+  __typename?: 'UploadedFileDetail';
+  /** Oldest first. */
+  events: Array<UploadedFileEvent>;
+  file: UploadedFile;
+};
+
+/** One thing that happened to a file. */
+export type UploadedFileEvent = {
+  __typename?: 'UploadedFileEvent';
+  action: MediaFileAction;
+  actor?: Maybe<MediaActor>;
+  at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  note: Scalars['String']['output'];
+  origin: Scalars['String']['output'];
+  surface: Scalars['String']['output'];
+};
+
+export type UploadedFilesTableResult = {
+  __typename?: 'UploadedFilesTableResult';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<UploadedFile>;
+  total: Scalars['Int']['output'];
+};
+
 export type UploadedImage = {
   __typename?: 'UploadedImage';
   fileId: Scalars['String']['output'];
   thumbnailUrl?: Maybe<Scalars['String']['output']>;
   url: Scalars['String']['output'];
+};
+
+export type UploadsBackfillResult = {
+  __typename?: 'UploadsBackfillResult';
+  added: Scalars['Int']['output'];
+  scanned: Scalars['Int']['output'];
+};
+
+export type UploadsBrowseResult = {
+  __typename?: 'UploadsBrowseResult';
+  /** Files directly in the folder, newest first. */
+  files: Array<UploadedFile>;
+  folders: Array<UploadsFolder>;
+  path: Scalars['String']['output'];
+  total_files: Scalars['Int']['output'];
+};
+
+export type UploadsBucket = {
+  __typename?: 'UploadsBucket';
+  bytes: Scalars['Float']['output'];
+  files: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+};
+
+export type UploadsDashboard = {
+  __typename?: 'UploadsDashboard';
+  /** Every day of the window, zero-filled. */
+  by_day: Array<UploadsDayPoint>;
+  by_kind: Array<UploadsBucket>;
+  by_source: Array<UploadsBucket>;
+  by_store: Array<UploadsBucket>;
+  by_surface: Array<UploadsBucket>;
+  deleted_files: Scalars['Int']['output'];
+  disk: UploadsDiskUsage;
+  scan: UploadsScanStats;
+  /** Most files uploaded in the window. */
+  top_uploaders: Array<UploadsUploaderStat>;
+  total_bytes: Scalars['Float']['output'];
+  /** ACTIVE files, all time. */
+  total_files: Scalars['Int']['output'];
+};
+
+export type UploadsDayPoint = {
+  __typename?: 'UploadsDayPoint';
+  bytes: Scalars['Float']['output'];
+  /** yyyy-MM-dd in the admin's time zone. */
+  date: Scalars['String']['output'];
+  deletes: Scalars['Int']['output'];
+  uploads: Scalars['Int']['output'];
+};
+
+/** The volume the VPS media store lives on. */
+export type UploadsDiskUsage = {
+  __typename?: 'UploadsDiskUsage';
+  free_bytes: Scalars['Float']['output'];
+  /** What every store keeps free: max(5 GiB, 10% of the volume). */
+  reserve_bytes: Scalars['Float']['output'];
+  total_bytes: Scalars['Float']['output'];
+  /** Bytes held by ACTIVE files recorded on the VPS store. */
+  used_by_media_bytes: Scalars['Float']['output'];
+};
+
+export type UploadsFolder = {
+  __typename?: 'UploadsFolder';
+  bytes: Scalars['Float']['output'];
+  /** Files at or below this folder. */
+  files: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  path: Scalars['String']['output'];
+};
+
+/** Latest AI check of each image uploaded in the window. */
+export type UploadsScanStats = {
+  __typename?: 'UploadsScanStats';
+  high: Scalars['Int']['output'];
+  low: Scalars['Int']['output'];
+  medium: Scalars['Int']['output'];
+  not_scanned: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+};
+
+export type UploadsUploaderStat = {
+  __typename?: 'UploadsUploaderStat';
+  bytes: Scalars['Float']['output'];
+  files: Scalars['Int']['output'];
+  user: MediaActor;
 };
 
 export type UpsertLocaleInput = {

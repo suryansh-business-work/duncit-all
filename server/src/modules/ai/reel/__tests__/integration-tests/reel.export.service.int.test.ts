@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { Types } from 'mongoose';
 import { ReelExportModel } from '../../reel.export.model';
+import { MediaFileModel } from '@modules/platform/uploadedFile/uploadedFile.model';
 import { reelExportService, type ReelExportStartInput } from '../../reel.export.service';
 import { reelService } from '../../reel.service';
 import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
@@ -199,6 +200,30 @@ describe('reelExportService.fail, cancel and remove', () => {
     await expect(reelExportService.remove(started.id)).resolves.toBe(true);
     await expect(reelExportService.get(started.id)).resolves.toBeNull();
     await expect(reelExportService.remove(started.id)).rejects.toMatchObject({ extensions: { code: 'NOT_FOUND' } });
+  });
+
+  it('records a finished export for the Uploads portal, and marks it deleted with the export', async () => {
+    const { started, storedName } = await uploaded('twelve bytes');
+    await reelExportService.complete(started.id);
+    const fileId = `reel-exports/${storedName}`;
+    const landed = async (status: string) => {
+      for (let i = 0; i < 50; i += 1) {
+        if (await MediaFileModel.exists({ store: 'VPS', file_id: fileId, status })) return true;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      return false;
+    };
+    expect(await landed('ACTIVE')).toBe(true);
+    expect(await MediaFileModel.findOne({ file_id: fileId }).lean()).toMatchObject({
+      source: 'REEL_EXPORT',
+      kind: 'VIDEO',
+      size_bytes: 12,
+      url: `https://api.test/app-builds/reel-exports/${storedName}`,
+      uploaded_by_id: ACTOR.id,
+      folder: '/reel-exports',
+    });
+    await reelExportService.remove(started.id);
+    expect(await landed('DELETED')).toBe(true);
   });
 
   it('takes every export of a deleted reel with it, files included', async () => {

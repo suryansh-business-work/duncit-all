@@ -6,7 +6,17 @@
  * produce the SAME link, and that the walk never leaves a `//` in the middle —
  * `https://duncit.com//profile` is a broken link, not a cosmetic one.
  */
-import { isStockLibraryHost, isStockLibraryUrl, isTrustedMediaUrl, isUploadedPhotoUrl, joinUrl, trimTrailingSlash } from '@utils/url';
+import {
+  forgetOwnMediaOrigins,
+  isOwnMediaUrl,
+  isStockLibraryHost,
+  isStockLibraryUrl,
+  isTrustedMediaUrl,
+  isUploadedPhotoUrl,
+  joinUrl,
+  rememberOwnMediaOrigin,
+  trimTrailingSlash,
+} from '@utils/url';
 
 describe('trimTrailingSlash', () => {
   it('leaves a base that has no trailing slash alone', () => {
@@ -88,5 +98,39 @@ describe('isStockLibraryUrl', () => {
     expect(isStockLibraryHost('cdn.pixabay.com')).toBe(true);
     expect(isTrustedMediaUrl('https://cdn.pixabay.com/video/7_medium.mp4')).toBe(false);
     expect(isTrustedMediaUrl('https://prod-1.storage.jamendo.com/x')).toBe(false);
+  });
+});
+
+describe('the VPS media store’s own links', () => {
+  const previous = process.env.SERVER_URL;
+  afterEach(() => {
+    forgetOwnMediaOrigins();
+    if (previous === undefined) delete process.env.SERVER_URL;
+    else process.env.SERVER_URL = previous;
+  });
+
+  it('trusts /media/ on a remembered server origin, and nothing else there', () => {
+    delete process.env.SERVER_URL;
+    expect(isOwnMediaUrl('https://server.duncit.com/media/a.mp4')).toBe(false);
+    rememberOwnMediaOrigin('https://server.duncit.com/');
+    expect(isOwnMediaUrl('https://server.duncit.com/media/a.mp4')).toBe(true);
+    expect(isTrustedMediaUrl('https://server.duncit.com/media/a.mp4')).toBe(true);
+    expect(isOwnMediaUrl('https://server.duncit.com/media/../graphql')).toBe(false);
+    expect(isOwnMediaUrl('https://server.duncit.com/app-builds/a.apk')).toBe(false);
+    expect(isOwnMediaUrl('http://server.duncit.com/media/a.mp4')).toBe(false);
+    expect(isOwnMediaUrl('https://server.duncit.com.evil.example/media/a.mp4')).toBe(false);
+    expect(isOwnMediaUrl('not a url')).toBe(false);
+  });
+
+  it('knows the deployed SERVER_URL without being told', () => {
+    process.env.SERVER_URL = 'https://staging.server.duncit.com';
+    expect(isOwnMediaUrl('https://staging.server.duncit.com/media/a.png')).toBe(true);
+  });
+
+  it('ignores a server URL that is not a URL', () => {
+    delete process.env.SERVER_URL;
+    rememberOwnMediaOrigin('not a url');
+    rememberOwnMediaOrigin('data:text/plain,x');
+    expect(isOwnMediaUrl('https://server.duncit.com/media/a.mp4')).toBe(false);
   });
 });

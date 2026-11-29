@@ -1,9 +1,11 @@
 import { mediaLibraryService } from '../../mediaLibrary.service';
 import { getImagekitConfig } from '../../upload.service';
 import { logs } from '@observability/log';
+import { recordDeletedFiles } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 
 jest.mock('../../upload.service', () => ({ getImagekitConfig: jest.fn() }));
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn() } } }));
+jest.mock('@modules/platform/uploadedFile/uploadedFile.recorder', () => ({ recordDeletedFiles: jest.fn() }));
 
 const fetchMock = jest.fn();
 const answer = (status: number, body: unknown, statusText = 'Status') =>
@@ -207,5 +209,43 @@ describe('copy and purge', () => {
     await expect(mediaLibraryService.purge('u')).resolves.toBe('');
     answer(201, null);
     await expect(mediaLibraryService.purge('u')).resolves.toBe('');
+  });
+});
+
+describe('the Uploads portal’s record of deletions', () => {
+  it('records exactly the files ImageKit removed, with who and from where', async () => {
+    answer(200, { successfullyDeletedFileIds: ['a', 'b'] });
+    await mediaLibraryService.remove(['a', 'b', 'c'], { id: 'u1', origin: 'tech.duncit.com', surface: 'PORTALS' });
+    expect(recordDeletedFiles).toHaveBeenCalledWith({ store: 'IMAGEKIT', fileIds: ['a', 'b'], actorId: 'u1', origin: 'tech.duncit.com', surface: 'PORTALS' });
+  });
+});
+
+describe('removeOne', () => {
+  it('deletes one file by id', async () => {
+    answer(204, undefined);
+    await expect(mediaLibraryService.removeOne('f 1')).resolves.toBe('DELETED');
+    expect(lastCall()[0]).toBe('https://api.imagekit.io/v1/files/f%201');
+    expect(lastCall()[1]).toMatchObject({ method: 'DELETE' });
+  });
+
+  it('reports a file ImageKit no longer has as MISSING, and throws anything else', async () => {
+    answer(404, { message: 'The requested file does not exist.' });
+    await expect(mediaLibraryService.removeOne('gone')).resolves.toBe('MISSING');
+    answer(500, { message: 'Internal error' });
+    await expect(mediaLibraryService.removeOne('f1')).rejects.toMatchObject({ message: 'ImageKit: Internal error', extensions: { status: 500 } });
+    (getImagekitConfig as jest.Mock).mockRejectedValueOnce(new Error('config down'));
+    await expect(mediaLibraryService.removeOne('f1')).rejects.toThrow('config down');
+  });
+});
+
+describe('listPage', () => {
+  it('says how many entries ImageKit sent before the private ones were dropped', async () => {
+    answer(200, [
+      { fileId: 'a', filePath: '/production/pods/a.jpg' },
+      { fileId: 'p', filePath: '/x/p.jpg', isPrivateFile: true },
+    ]);
+    const page = await mediaLibraryService.listPage({ limit: 2 });
+    expect(page.fetched).toBe(2);
+    expect(page.items.map((item) => item.fileId)).toEqual(['a']);
   });
 });

@@ -5,7 +5,8 @@ import { logs } from '@observability/log';
 import { issueUploadTicket } from '@modules/platform/upload/uploadTicket';
 import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
 import { ACTIVE_EXPORT_STATUSES, ReelExportModel, type IReelExport } from './reel.export.model';
-import { deleteExportFile, exportFileSize, exportFileUrl, hasRoomFor, newExportName } from './reel.export.store';
+import { REEL_EXPORTS_FOLDER, deleteExportFile, exportFileSize, exportFileUrl, hasRoomFor, newExportName } from './reel.export.store';
+import { recordDeletedFiles, recordUploadedFile } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 import { badInput, load, str, type ReelActor } from './reel.shared';
 
 /**
@@ -182,8 +183,36 @@ export async function completeUpload(doc: IReelExport): Promise<IReelExport> {
   }
   doc.set({ status: 'READY', size_bytes: size, progress: 1, error: '', completed_at: new Date() });
   await doc.save();
+  recordExport(doc, size, await exportFileUrl(doc.stored_name));
   return doc;
 }
+
+/**
+ * The Uploads portal's record of a finished export: a VPS file Reel Studio
+ * owns. Fire-and-forget — the export is READY whether or not its record lands.
+ */
+function recordExport(doc: IReelExport, size: number, url: string): void {
+  recordUploadedFile({
+    store: 'VPS',
+    url,
+    fileId: `${REEL_EXPORTS_FOLDER}/${doc.stored_name}`,
+    fileName: doc.file_name,
+    folder: `/${REEL_EXPORTS_FOLDER}`,
+    mimeType: doc.mime_type,
+    sizeBytes: size,
+    width: doc.width,
+    height: doc.height,
+    meta: { userId: doc.requested_by_user_id, surface: 'PORTALS', source: 'REEL_EXPORT' },
+  });
+}
+
+/** Its record follows a removed export's file out (Uploads portal history). */
+const recordExportsRemoved = (storedNames: string[]): void =>
+  recordDeletedFiles({
+    store: 'VPS',
+    fileIds: storedNames.filter(Boolean).map((name) => `${REEL_EXPORTS_FOLDER}/${name}`),
+    reason: 'Reel export removed',
+  });
 
 /** A deleted reel takes every export with it, files included. */
 export async function removeProjectExports(projectId: string): Promise<void> {
@@ -191,6 +220,7 @@ export async function removeProjectExports(projectId: string): Promise<void> {
   for (const doc of docs) {
     if (doc.stored_name) await deleteExportFile(doc.stored_name);
   }
+  recordExportsRemoved(docs.map((doc) => doc.stored_name));
   await ReelExportModel.deleteMany({ project_id: projectId });
 }
 
@@ -267,6 +297,7 @@ export const reelExportService = {
   async remove(id: string) {
     const doc = await loadExport(id);
     if (doc.stored_name) await deleteExportFile(doc.stored_name);
+    recordExportsRemoved([doc.stored_name]);
     await doc.deleteOne();
     return true;
   },

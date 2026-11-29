@@ -1,4 +1,4 @@
-import { Router, type Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import busboy from 'busboy';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -18,6 +18,9 @@ import {
 import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
 import { backupPath, ensureBackupsDir } from '@modules/platform/dbBackup/dbBackup.store';
 import { ensureExportsDir, exportFilePath } from '@modules/ai/reel/reel.export.store';
+import { recordUploadedFile } from '@modules/platform/uploadedFile/uploadedFile.recorder';
+import { originFromHeaders, type UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
+import { MEDIA_FILE_SOURCES, type MediaFileSource } from '@modules/platform/uploadedFile/uploadedFile.model';
 
 /**
  * The one route that accepts a file — browser, native app and CI all use it.
@@ -185,11 +188,45 @@ function answerUploadFailure(
   fileName: string,
   bytes: number
 ): void {
-  const rejected = error?.extensions?.code === 'BAD_USER_INPUT';
+  const code = error?.extensions?.code;
+  const rejected = code === 'BAD_USER_INPUT';
   if (!rejected) {
     logs.server.error('upload', 'proxy', { error, userId: ticket.userId, fileName, bytes });
   }
-  res.status(rejected ? 400 : 502).json({ message: error?.message || 'Upload failed' });
+  // A full disk is neither the uploader's fault nor a hiccup worth retrying at once.
+  const status = code === 'STORAGE_FULL' ? 507 : 502;
+  res.status(rejected ? 400 : status).json({ message: error?.message || 'Upload failed' });
+}
+
+const isSource = (value: string): value is MediaFileSource => (MEDIA_FILE_SOURCES as readonly string[]).includes(value);
+
+/**
+ * How this upload is recorded: as the ticket's issuing call described it
+ * (who, which surface, from which host), else from this request's own headers —
+ * a browser POST carries its Origin; a native one has none and reads "MOBILE app".
+ */
+function recordMeta(ticket: UploadTicket, req: Pick<Request, 'headers'>): UploadRecordMeta {
+  const surface = ticket.meta.surface || ticket.surface;
+  const source = ticket.meta.source ?? '';
+  return {
+    userId: ticket.userId,
+    surface,
+    origin: ticket.meta.origin || originFromHeaders(req.headers, surface),
+    source: isSource(source) ? source : 'UPLOAD',
+  };
+}
+
+/** A CI build artifact, already in place on the VPS: recorded as an APP_BUILD from CI. */
+function recordBuild(ticket: UploadTicket, url: string, storedName: string, fileName: string, bytes: number): void {
+  recordUploadedFile({
+    store: 'VPS',
+    url,
+    fileId: `app-builds/${storedName}`,
+    fileName,
+    folder: ticket.folder,
+    sizeBytes: bytes,
+    meta: { userId: ticket.userId, surface: 'SYSTEM', origin: 'ci', source: 'APP_BUILD' },
+  });
 }
 
 export function buildUploadRouter(): Router {
@@ -240,7 +277,9 @@ export function buildUploadRouter(): Router {
           // Already in place. fileId is the on-disk name, which is the handle
           // deleteAppBuild removes it by.
           keep = true;
-          res.json({ url: await artifactUrl(storedName), fileId: storedName });
+          const url = await artifactUrl(storedName);
+          recordBuild(ticket, url, storedName, fileName, spooled.bytes);
+          res.json({ url, fileId: storedName });
           return;
         }
         if (toNamedFile) {
@@ -257,12 +296,15 @@ export function buildUploadRouter(): Router {
         // — the surface rides on the ticket because the raw POST carries nothing
         // else. The folder comes from the ticket too, not the request, or anyone
         // holding a pass could write anywhere in the library.
+        // Over ImageKit's 20 MiB ceiling it lands on the VPS media store instead,
+        // with the same answer shape; either way it is recorded for the Uploads portal.
         const { uploaded, fileName: storedFileName, isImage } = await uploadSpooledFileToImagekit({
           filePath: destPath,
           fileName,
           bytes: spooled.bytes,
           folder: ticket.folder,
           surface: ticket.surface,
+          meta: recordMeta(ticket, req),
         });
         // Private payment evidence is never sent to the AI scan or listed on its dashboard.
         if (isImage && !isPrivateUploadFolder(ticket.folder)) recordImageForReview(ticket, uploaded.url, storedFileName);

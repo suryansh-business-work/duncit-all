@@ -125,22 +125,29 @@ describe('upload unit', () => {
     ).rejects.toThrow('Video is too large (max 50 MB)');
   });
 
-  it('accepts a video at the 50 MB boundary (passes the size gate)', async () => {
-    const fetchMock = jest
-      .spyOn(global, 'fetch' as any)
-      .mockResolvedValue({
-        ok: true,
-        json: async () => ({ url: 'https://cdn/clip.mp4', fileId: 'f1' }),
-      } as any);
+  it('accepts a video at the 50 MB boundary and, past ImageKit’s 20 MiB ceiling, keeps it on the VPS store', async () => {
+    const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'vps-media-'));
+    const previous = process.env.VPS_MEDIA_DIR;
+    process.env.VPS_MEDIA_DIR = dir;
+    // A roomy volume, so the disk guard admits the file whatever disk runs the test.
+    const statfs = jest.spyOn(fsp, 'statfs').mockResolvedValue({ bsize: 4096, bavail: 1e8, blocks: 2e8 } as never);
+    const fetchMock = mockImagekitOk();
     try {
       const res = await uploadBase64Image({
         fileBase64: videoBase64(50 * MB),
         fileName: 'clip.mp4',
         mimeType: 'video/mp4',
       });
-      expect(res.url).toBe('https://cdn/clip.mp4');
+      expect(res.fileId).toMatch(/^vps:[\da-f-]{36}-clip\.mp4$/);
+      expect(res.url).toContain('/media/');
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect((await fsp.stat(path.join(dir, res.fileId.slice('vps:'.length)))).size).toBe(50 * MB);
     } finally {
       fetchMock.mockRestore();
+      statfs.mockRestore();
+      if (previous === undefined) delete process.env.VPS_MEDIA_DIR;
+      else process.env.VPS_MEDIA_DIR = previous;
+      await fsp.rm(dir, { recursive: true, force: true });
     }
   });
 

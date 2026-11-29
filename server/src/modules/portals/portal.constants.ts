@@ -50,6 +50,8 @@ export const PORTAL_ROLE_REQUIREMENTS: Record<string, readonly string[]> = {
   tests: ['TESTS_MANAGER'],
   // Duncit Intel: INTEL_USER chats; INTEL_MANAGER also runs settings, connectors and approvals.
   intel: ['INTEL_MANAGER', 'INTEL_USER'],
+  // Every uploaded file and its history. Tech keeps read access to it, so its seat opens the console too.
+  uploads: ['UPLOADS_MANAGER', 'TECH_MANAGER'],
 };
 
 // Consumer + partner surfaces are never portal-gated at login.

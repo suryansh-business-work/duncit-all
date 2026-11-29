@@ -6,7 +6,9 @@ import ffmpeg from 'fluent-ffmpeg';
 import { GraphQLError } from 'graphql';
 import type { IUploadSetting } from '@modules/platform/uploadSetting/uploadSetting.model';
 import { getUploadSettingsSafe } from './mediaProcessing';
-import { uploadToImagekit } from './upload.service';
+import { uploadFileToImagekit } from './upload.service';
+import { vpsPathFromUrl } from './vpsMediaStore';
+import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
 import { FFMPEG_BINARY } from '@utils/ffmpeg';
 import { videoSourceUrl } from '@utils/url';
 
@@ -36,15 +38,20 @@ function pruneJobs() {
 
 const clampPct = (value: number) => Math.min(99, Math.max(0, Math.round(value)));
 
-/** Only videos already on OUR CDN may be pulled back for compression. */
-function assertImagekitUrl(remoteUrl: string): URL {
+/**
+ * Only videos already in OUR media store may be pulled back for compression:
+ * on the ImageKit CDN, or — over ImageKit's 20 MiB ceiling — on the VPS media
+ * store this server serves (read straight from its disk, never over HTTP).
+ */
+function assertCompressibleUrl(remoteUrl: string): URL {
   let parsed: URL;
   try {
     parsed = new URL(remoteUrl);
   } catch {
     throw new GraphQLError('Invalid video URL', { extensions: { code: 'BAD_USER_INPUT' } });
   }
-  if (parsed.protocol !== 'https:' || !/(^|\.)imagekit\.io$/i.test(parsed.hostname)) {
+  const onImagekit = parsed.protocol === 'https:' && /(^|\.)imagekit\.io$/i.test(parsed.hostname);
+  if (!onImagekit && !vpsPathFromUrl(remoteUrl)) {
     throw new GraphQLError('Only ImageKit-hosted videos can be compressed', {
       extensions: { code: 'BAD_USER_INPUT' },
     });
@@ -115,10 +122,32 @@ function runFfmpeg(
   });
 }
 
+/**
+ * Put the source video at `inPath`. A VPS media store file is copied from this
+ * server's own disk; an ImageKit one is downloaded as its ORIGINAL, not
+ * ImageKit's metered re-encode of it: once that allowance is spent the plain
+ * URL answers 403 and nothing downloads, so a trimmed story could not publish.
+ */
+async function fetchSource(remoteUrl: string, inPath: string): Promise<void> {
+  const local = vpsPathFromUrl(remoteUrl);
+  if (local) {
+    await fs.promises.copyFile(local, inPath);
+    return;
+  }
+  const res = await fetch(videoSourceUrl(remoteUrl));
+  if (!res.ok) throw new Error(`Could not download video (${res.status})`);
+  await fs.promises.writeFile(inPath, Buffer.from(await res.arrayBuffer()));
+}
+
+interface JobTarget {
+  folder?: string;
+  meta?: UploadRecordMeta;
+}
+
 async function runJob(
   job: VideoCompressionJob,
   remoteUrl: string,
-  folder: string | undefined,
+  target: JobTarget,
   setting: IUploadSetting,
   trim: VideoTrim | null
 ) {
@@ -126,20 +155,17 @@ async function runJob(
   const inPath = path.join(os.tmpdir(), `duncit-vc-in-${stamp}.mp4`);
   const outPath = path.join(os.tmpdir(), `duncit-vc-out-${stamp}.mp4`);
   try {
-    // The ORIGINAL file, not ImageKit's metered re-encode of it: once that
-    // allowance is spent the plain URL answers 403 and nothing downloads, so a
-    // trimmed story could not publish at all.
-    const res = await fetch(videoSourceUrl(remoteUrl));
-    if (!res.ok) throw new Error(`Could not download video (${res.status})`);
-    await fs.promises.writeFile(inPath, Buffer.from(await res.arrayBuffer()));
+    await fetchSource(remoteUrl, inPath);
 
     await runFfmpeg(job, inPath, outPath, setting, trim);
 
-    const outBytes = await fs.promises.readFile(outPath);
-    const uploaded = await uploadToImagekit({
-      fileBytes: outBytes,
+    // Streamed from disk through the store router: a result still over
+    // ImageKit's ceiling lands on the VPS media store instead of failing.
+    const uploaded = await uploadFileToImagekit({
+      filePath: outPath,
       fileName: `compressed-${job.job_id}.mp4`,
-      folder,
+      folder: target.folder,
+      meta: target.meta,
     });
     job.url = uploaded.url;
     job.pct = 100;
@@ -165,8 +191,10 @@ export async function startVideoCompression(opts: {
   trimStartSeconds?: number | null;
   trimDurationSeconds?: number | null;
   forceTranscode?: boolean | null;
+  /** Attribution for the compressed file's media_files record. */
+  meta?: UploadRecordMeta;
 }): Promise<VideoCompressionJob> {
-  assertImagekitUrl(opts.remoteUrl);
+  assertCompressibleUrl(opts.remoteUrl);
   const trim = resolveTrim(opts.trimStartSeconds, opts.trimDurationSeconds);
   // Trim and a forced transcode both mean the FFmpeg pass must run whatever the
   // surface's compression switch says — a trimmed story must not publish at full
@@ -203,7 +231,7 @@ export async function startVideoCompression(opts: {
     return job;
   }
 
-  runJob(job, opts.remoteUrl, opts.folder, setting, trim).catch((err: unknown) => {
+  runJob(job, opts.remoteUrl, { folder: opts.folder, meta: opts.meta }, setting, trim).catch((err: unknown) => {
     job.status = 'FAILED';
     job.error = err instanceof Error ? err.message : 'Video compression failed';
   });

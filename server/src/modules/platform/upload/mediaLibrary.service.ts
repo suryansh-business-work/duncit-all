@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { getImagekitConfig } from './upload.service';
 import { isPrivateUploadFolder } from './uploadFolder';
+import { recordDeletedFiles } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 
 /**
  * ImageKit's Media Management API — the half the browser can never touch.
@@ -49,7 +50,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   if (!res.ok) {
     const message = body?.message || res.statusText;
     logs.server.warn('mediaLibrary', 'imagekit', { path, status: res.status, message });
-    throw new GraphQLError(`ImageKit: ${message}`, { extensions: { code: 'BAD_GATEWAY' } });
+    throw new GraphQLError(`ImageKit: ${message}`, { extensions: { code: 'BAD_GATEWAY', status: res.status } });
   }
   return body as T;
 }
@@ -116,16 +117,27 @@ function searchExpression(search?: string | null): string | undefined {
 /** ImageKit's own `fileType` values. Anything else means "do not filter". */
 const FILE_TYPES = new Set(['image', 'non-image']);
 
+interface ListInput {
+  search?: string | null;
+  path?: string | null;
+  fileType?: string | null;
+  skip?: number | null;
+  limit?: number | null;
+  sort?: string | null;
+}
+
 export const mediaLibraryService = {
   /** A page of files, newest first unless asked otherwise. */
-  async list(input: {
-    search?: string | null;
-    path?: string | null;
-    fileType?: string | null;
-    skip?: number | null;
-    limit?: number | null;
-    sort?: string | null;
-  }): Promise<MediaItem[]> {
+  async list(input: ListInput): Promise<MediaItem[]> {
+    return (await mediaLibraryService.listPage(input)).items;
+  },
+
+  /**
+   * The same page, with how many entries ImageKit returned before the private
+   * ones were dropped — what a caller paging to the end has to compare with the
+   * limit, or a page that held one private file would read as the last.
+   */
+  async listPage(input: ListInput): Promise<{ items: MediaItem[]; fetched: number }> {
     const params = new URLSearchParams();
     params.set('limit', String(Math.min(MAX_LIMIT, Math.max(1, input.limit ?? 40))));
     params.set('skip', String(Math.max(0, input.skip ?? 0)));
@@ -135,10 +147,11 @@ export const mediaLibraryService = {
     if (input.fileType && FILE_TYPES.has(input.fileType)) params.set('fileType', input.fileType);
     const query = searchExpression(input.search);
     if (query) params.set('searchQuery', query);
-    const raw = await call<any[]>(`/files?${params.toString()}`);
+    const raw = (await call<any[]>(`/files?${params.toString()}`)) ?? [];
     // The drawer is open to every signed-in person; private payment evidence
     // (and the folders that hold it) is Finance's alone, so it is never listed.
-    return (raw ?? []).filter((item) => item?.isPrivateFile !== true && !isPrivateUploadFolder(item?.filePath)).map(toItem);
+    const items = raw.filter((item) => item?.isPrivateFile !== true && !isPrivateUploadFolder(item?.filePath)).map(toItem);
+    return { items, fetched: raw.length };
   },
 
   /** Everything ImageKit knows about one file — the details panel. */
@@ -153,14 +166,31 @@ export const mediaLibraryService = {
    * the batch, so a file someone else already removed does not cost the caller
    * the other nineteen.
    */
-  async remove(fileIds: string[], actor: { id: string }): Promise<number> {
+  async remove(fileIds: string[], actor: { id: string; origin?: string; surface?: string }): Promise<number> {
     if (fileIds.length === 0) return 0;
     logs.server.warn('mediaLibrary', 'delete', { userId: actor.id, count: fileIds.length });
     const result = await call<{ successfullyDeletedFileIds?: string[] }>('/files/batch/deleteByFileIds', {
       method: 'POST',
       body: JSON.stringify({ fileIds }),
     });
-    return result?.successfullyDeletedFileIds?.length ?? 0;
+    const deleted = result?.successfullyDeletedFileIds ?? [];
+    // The Uploads portal's history: who removed each file, and from where.
+    recordDeletedFiles({ store: 'IMAGEKIT', fileIds: deleted, actorId: actor.id, origin: actor.origin, surface: actor.surface });
+    return deleted.length;
+  },
+
+  /**
+   * Delete one file. A file ImageKit no longer has is reported as MISSING
+   * rather than thrown: the caller wants it gone, and it is.
+   */
+  async removeOne(fileId: string): Promise<'DELETED' | 'MISSING'> {
+    try {
+      await call(`/files/${encodeURIComponent(fileId)}`, { method: 'DELETE' });
+      return 'DELETED';
+    } catch (error) {
+      if (error instanceof GraphQLError && error.extensions?.status === 404) return 'MISSING';
+      throw error;
+    }
   },
 
   /**

@@ -190,7 +190,7 @@ describe('tool calls', () => {
   it('recalculate_lead_scores starts a background job for the whole type', async () => {
     context.execute.mockResolvedValue({ data: { recalculateCrmLeadQualityScores: { job_id: 'j9', total: 120 } } });
     expect(await run('recalculate_lead_scores', { entity_type: 'VENUE_LEAD' })).toEqual({ job_id: 'j9', total: 120 });
-    expect(lastVariables()).toEqual({ entity_type: 'VENUE_LEAD', lead_ids: undefined, external: false });
+    expect(lastVariables()).toEqual({ entity_type: 'VENUE_LEAD', lead_ids: undefined, external: false, deep: false });
   });
 });
 

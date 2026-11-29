@@ -85,7 +85,8 @@ describe('catalogFor', () => {
   it('counts tools per category, largest first, with labels', () => {
     const { categories } = catalogFor(catalog, PODS_STAFF, settings(), {});
     expect(categories.slice(0, 2)).toEqual([
-      { category: 'crm', label: 'CRM', tools: 13 },
+      // 13 lead research tools (PRD 31) + move_crm_leads + get_lead_verification_diagnostics and preview_lead_quality_recalculation.
+      { category: 'crm', label: 'CRM', tools: 16 },
       { category: 'mcp', label: 'MCP', tools: 8 },
     ]);
     expect(categories.find((entry) => entry.category === 'pods')).toEqual({ category: 'pods', label: 'Pods', tools: 8 });

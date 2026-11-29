@@ -59,7 +59,9 @@ export const UpdateVenuePricingDocument = gql(`
   }
 `);
 
-/** One window priced by the server; `draft` previews the owner's unsaved pricing. */
+/** One window priced by the server; `draft` previews the owner's unsaved pricing.
+ * The same lines every offer quote reads (`MobileVenueQuoteFields`), so the
+ * preview says which of GST and Duncit's fee the price already holds. */
 export const VenuePriceQuoteDocument = gql(`
   query MobileVenuePriceQuote(
     $venue_id: ID!
@@ -67,18 +69,7 @@ export const VenuePriceQuoteDocument = gql(`
     $draft: VenuePricingInput
   ) {
     venuePriceQuote(venue_id: $venue_id, booking: $booking, draft: $draft) {
-      base
-      rules {
-        label
-        amount
-      }
-      cleaning_fee
-      pet_fee
-      taxes
-      venue_payout
-      platform_fee
-      total
-      deposit
+      ...MobileVenueQuoteFields
     }
   }
 `);

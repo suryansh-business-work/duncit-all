@@ -153,10 +153,11 @@ export type RootStackParamList = {
   VenueRentedItems: undefined;
   /** Venue Options → Rented Items → one rental: guest, refund, proofs and activity. */
   VenueRentalBookingDetail: { id: string };
-  /** Host Options → Publish Your Host Page, Host Share, Your Categories. */
+  /** Host Options → Publish Your Host Page, Host Share, Your Categories, Venue Offer Pricing. */
   HostPublish: undefined;
   HostShare: undefined;
   HostCategories: undefined;
+  HostOfferPricing: undefined;
   /** Brand Options → Brand Orders, one order, and ShipRocket Warehouses. */
   BrandOrders: undefined;
   BrandOrderDetail: { id: string };

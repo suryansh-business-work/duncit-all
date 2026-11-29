@@ -108,6 +108,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     HostPublish: 'host/publish',
     HostShare: 'host/share',
     HostCategories: 'host/categories',
+    HostOfferPricing: 'host/offer-pricing',
     VenuePods: 'venues/pods',
     VenueChats: 'venues/chats',
     // The venue's food desk, on mWeb's paths.

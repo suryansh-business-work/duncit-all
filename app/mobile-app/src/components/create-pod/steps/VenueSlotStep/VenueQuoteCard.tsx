@@ -2,6 +2,7 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { formatStatementMoney, parseApiError, venueQuoteLines } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { IncludedLines } from '@/components/venue-pricing/IncludedLines';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { HostVenueQuote } from '@/hooks/useOfferQuote';
 import { QuoteRangeRows } from './QuoteRangeRows';
@@ -49,7 +50,9 @@ function Row({
  * receives and what it costs the pod as a range from the venue's minimum
  * guests to the pod's spots (when those differ), then the breakdown at the
  * spots — the offered base, each of the venue's price rules, any min-spend
- * top-up, its fees, taxes and Duncit's fee on top — or why the offer cannot be
+ * top-up, its fees, and the taxes and Duncit's fee where they are added on top
+ * — then, under the total, the parts the price already includes and what the
+ * venue receives after them — or why the offer cannot be
  * sent. A free venue reads that it is paid nothing and still accepts or
  * declines, in place of the money. Read-only: the host changes the offer, not
  * the price. mWeb twin: VenueQuoteCard.
@@ -95,7 +98,7 @@ export function VenueQuoteCard({
   if (!quote) {
     return loading ? <Spinner color="$primary" aria-label={t('mweb.a11y.loading')} /> : null;
   }
-  const { lines, total, deposit } = venueQuoteLines(quote, money);
+  const { lines, included, total, deposit } = venueQuoteLines(quote, money);
   return (
     <SurfaceCard gap={8} testID="create-pod-venue-quote">
       <Text fontSize={14} fontWeight="700" color="$color">
@@ -111,6 +114,7 @@ export function VenueQuoteCard({
       ))}
       <YStack height={1} backgroundColor="$borderColor" />
       <Row label={t('mweb.createPod.quote.total')} value={money(total)} strong />
+      <IncludedLines lines={included} money={money} testID="create-pod-venue-quote-included" />
       {deposit > 0 ? (
         <Text fontSize={12} color="$muted">
           {t('mweb.createPod.quote.deposit', { vars: { amount: money(deposit) } })}

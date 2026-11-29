@@ -19,7 +19,8 @@ import type { VenueOfferAnswers } from '@/hooks/useVenueOfferAnswers';
  * suite overrides only what its case is about.
  */
 
-/** A server quote at `pax` guests: the venue's payout, Duncit's fee on top, the total the pod pays. */
+/** A server quote at `pax` guests: the venue's payout, Duncit's fee on top, the total the pod pays
+ * (the rule every quote frozen before the pricing switches keeps: GST and fee both on top). */
 export const offerQuote = (venuePayout: number, total: number, pax = 20): OfferQuote => ({
   model: VenuePricingModel.PerPax,
   rate: 300,
@@ -29,6 +30,9 @@ export const offerQuote = (venuePayout: number, total: number, pax = 20): OfferQ
   rules: [],
   cleaning_fee: 0,
   pet_fee: 0,
+  quoted_price: venuePayout,
+  gst_inclusive: false,
+  commission_inclusive: false,
   gst_pct: 0,
   taxes: 0,
   platform_fee_pct: 10,

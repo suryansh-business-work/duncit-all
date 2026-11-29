@@ -72,7 +72,8 @@ describe('moveCrmLeads', () => {
     const result = await move({ from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: [id], reason: 'They host workshops' });
 
     expect(result).toMatchObject({ from: 'VENUE_LEAD', to: 'HOST_LEAD', moved: 1, skipped: 0, failed: 0 });
-    expect(result.rows).toEqual([{ lead_id: id, name: 'Clay Studio', outcome: 'MOVED', reason: '', carried_fields: ['Full address', 'Capacity min', 'Amenities'] }]);
+    // Carried in the order the venue schema stores its fields.
+    expect(result.rows).toEqual([{ lead_id: id, name: 'Clay Studio', outcome: 'MOVED', reason: '', carried_fields: ['Capacity min', 'Full address', 'Amenities'] }]);
     expect(await VenueLeadModel.exists({ _id: id })).toBeNull();
     const host = await HostLeadModel.findById(id).lean();
     expect(host).toMatchObject({
@@ -89,7 +90,7 @@ describe('moveCrmLeads', () => {
     expect(host?.created_at?.toISOString()).toBe(before?.created_at?.toISOString());
     expect(host?.notes).toMatch(/^Called once\n\nMoved from Venue lead to Host lead on \d{4}-\d{2}-\d{2}/);
     expect(host?.notes).toContain('Reason: They host workshops');
-    expect(host?.notes).toContain('- Full address: 12 Lane, Baner\n- Capacity min: 20\n- Amenities: Parking');
+    expect(host?.notes).toContain('- Capacity min: 20\n- Full address: 12 Lane, Baner\n- Amenities: Parking');
 
     const now = { entity_type: 'HOST_LEAD', lead_id: oid(id) };
     expect(await CommunicationLogModel.countDocuments({ entity_type: 'HOST_LEAD', entity_id: oid(id) })).toBe(1);

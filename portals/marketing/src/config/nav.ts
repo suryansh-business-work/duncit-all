@@ -77,20 +77,23 @@ const ANALYTICS = group('shell.nav.analytics', 'analytics', [
   leaf('shell.nav.memberContacts', '/analytics/contacts', 'contacts'),
 ]);
 
+// One-off jobs on records other consoles own: moving CRM leads filed under the wrong lead type.
+const TOOLS = group('shell.nav.tools', 'tools', [leaf('shell.nav.moveLeads', '/tools/move-leads', 'compare')]);
+
 const SETTINGS = group('shell.nav.settings', 'settings', [leaf('shell.nav.integrations', '/settings/integrations', 'tune')]);
 
-/** The roles that reach Settings and Approvals — keys, app credentials and decisions are a manager's. */
+/** The roles that reach Tools, Settings and Approvals — CRM records, keys, app credentials and decisions are a manager's. */
 const MANAGER_ROLES = new Set(['SUPER_ADMIN', 'MARKETING_MANAGER']);
 const APPROVALS_PATH = '/approvals';
 
 /** The full sidebar, as a marketing manager sees it. */
-export const MARKETING_NAV: readonly AppNavItem[] = [OVERVIEW, SOCIAL, PUBLISHING, CREATE, LEADS, OUTREACH, AUTOMATION, CAMPAIGNS, ANALYTICS, SETTINGS];
+export const MARKETING_NAV: readonly AppNavItem[] = [OVERVIEW, SOCIAL, PUBLISHING, CREATE, LEADS, OUTREACH, AUTOMATION, CAMPAIGNS, ANALYTICS, TOOLS, SETTINGS];
 
 /** The sidebar for one person: sections their roles cannot act on are left out, not greyed. */
 export function buildNav(roles: readonly string[]): AppNavItem[] {
   if (roles.some((role) => MANAGER_ROLES.has(role))) return [...MARKETING_NAV];
   // An editor's sends wait on a manager, so the queue of decisions is not theirs to open.
-  return MARKETING_NAV.filter((item) => item !== SETTINGS).map((item) =>
+  return MARKETING_NAV.filter((item) => item !== SETTINGS && item !== TOOLS).map((item) =>
     item === OVERVIEW ? { ...item, children: item.children?.filter((child) => child.to !== APPROVALS_PATH) } : item,
   );
 }

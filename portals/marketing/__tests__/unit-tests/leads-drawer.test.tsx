@@ -190,7 +190,10 @@ describe('LeadDrawer', () => {
 
   it('promotes through the dialog, then shows where the lead lives in the CRM', async () => {
     const lead = makeLeadDetail();
-    const promoted = { ...lead, crm_ref: { kind: 'VENUE' as const, id: 'crm-1', promoted_at: '2026-10-31T10:00:00.000Z', promoted_by: 'boss' } };
+    const promoted = {
+      ...lead,
+      crm_ref: { kind: 'VENUE' as const, id: 'crm-1', promoted_at: '2026-10-31T10:00:00.000Z', promoted_by: 'boss', lead_type: 'VENUE_LEAD' as const },
+    };
     renderDrawer([marketingLeadMock(lead), promoteLeadMock(lead, 'VENUE'), marketingLeadMock(promoted)]);
     await screen.findByRole('heading', { level: 2, name: 'Blue Cafe' });
     fireEvent.click(screen.getByTestId('lead-promote'));

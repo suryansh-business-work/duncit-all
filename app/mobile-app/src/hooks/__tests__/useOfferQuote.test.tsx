@@ -77,6 +77,41 @@ describe('useOfferQuote', () => {
     expect(result.current.quoteMin?.pax).toBe(8);
   });
 
+  it("prices the offer with the sending host's own switches when a host is named", async () => {
+    mockRequest.mockResolvedValue({
+      venueOfferQuote: { ok: true, message: null, quote: priced(20, 6000), quote_min: null },
+    });
+    const { result } = renderHook(() => useOfferQuote('v1', offer, 'host-1'));
+    act(() => jest.advanceTimersByTime(300));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(mockRequest).toHaveBeenCalledWith(
+      VenueOfferQuoteDocument,
+      { venue_id: 'v1', offer, host_user_id: 'host-1' },
+      { auth: true },
+    );
+  });
+
+  it('asks again for another host, since their switches may price it differently', async () => {
+    mockRequest.mockResolvedValue({
+      venueOfferQuote: { ok: true, message: null, quote: priced(20, 6000), quote_min: null },
+    });
+    const { result, rerender } = renderHook(
+      ({ host }: { host: string | null }) => useOfferQuote('v1', offer, host),
+      { initialProps: { host: null as string | null } },
+    );
+    act(() => jest.advanceTimersByTime(300));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    rerender({ host: 'host-1' });
+    act(() => jest.advanceTimersByTime(300));
+    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(2));
+    expect(mockRequest.mock.calls[0]?.[1]).toEqual({ venue_id: 'v1', offer });
+    expect(mockRequest.mock.calls[1]?.[1]).toEqual({
+      venue_id: 'v1',
+      offer,
+      host_user_id: 'host-1',
+    });
+  });
+
   it('reads the quote itself as the low end when the server prices no minimum', async () => {
     const quote = priced(20, 6000);
     mockRequest.mockResolvedValue({

@@ -20,6 +20,10 @@ const breakdown = (pax: number, payout: number, fee: number) => ({
   rules: [],
   cleaning_fee: 0,
   pet_fee: 0,
+  // Duncit's fee on top of the offered price — the rule quotes frozen before the pricing switches keep.
+  quoted_price: payout,
+  gst_inclusive: false,
+  commission_inclusive: false,
   gst_pct: 0,
   taxes: 0,
   platform_fee_pct: 5,

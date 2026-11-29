@@ -48,6 +48,8 @@ const settlement = {
   venue_pax: 0,
   venue_agreed_model: null as string | null,
   venue_agreed_rate: null as number | null,
+  // Priced before the venue-offer pricing switches (or with the fee on top).
+  venue_commission_inclusive: false,
   // Inside the completion window, so the host is paid the computed remainder.
   complete_deadline: '2026-08-25T05:30:00.000Z',
   complete_expired: false,
@@ -159,6 +161,20 @@ describe('SettlementSummary', () => {
     const agreed = within(screen.getByTestId('settlement-agreed-terms'));
     expect(agreed.getByText('Free venue')).toBeOnTheScreen();
     expect(agreed.queryByText('₹0.00')).toBeNull();
+  });
+
+  it('says the fee comes out of the agreed amount only for a booking priced with it inside', () => {
+    const { rerender } = renderWithProviders(
+      <SettlementSummary
+        settlement={{ ...settlement, venue_commission_inclusive: true }}
+        isLoading={false}
+      />,
+    );
+    expect(screen.getByTestId('settlement-venue-fee-included')).toHaveTextContent(
+      'This booking’s price already includes Duncit’s fee, so the fee comes out of the agreed amount and out of any extra charges — the venue is paid the rest.',
+    );
+    rerender(<SettlementSummary settlement={settlement} isLoading={false} />);
+    expect(screen.queryByTestId('settlement-venue-fee-included')).toBeNull();
   });
 
   it('states no agreed terms when the model is known but the rate is not', () => {

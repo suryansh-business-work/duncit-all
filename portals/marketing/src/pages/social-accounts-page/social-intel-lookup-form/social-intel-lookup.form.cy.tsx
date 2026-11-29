@@ -36,7 +36,7 @@ describe('SocialIntelLookupForm', () => {
     renderWithProviders(<SocialIntelLookupForm busy={false} onSubmit={onSubmit} />);
     fireEvent.change(screen.getByTestId('social-intel-username'), { target: { value: '@lucknowtheatre' } });
     fireEvent.change(screen.getByTestId('social-intel-city'), { target: { value: 'Lucknow' } });
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Read again from Instagram (uses a request)' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Read again from Instagram (uses a request)' }));
     fireEvent.click(screen.getByTestId('social-intel-lookup'));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ username: '@lucknowtheatre', city: 'Lucknow', area: '', refresh: true }));
   });

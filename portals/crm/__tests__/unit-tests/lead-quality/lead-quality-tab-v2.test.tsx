@@ -116,7 +116,7 @@ describe('LeadQualityTab — Lead Quality V2', () => {
     expect(within(result).getByTestId('lead-quality-preview-change-instagram.followers')).toHaveTextContent('Followers: Pending → Verified');
     expect(result).toHaveTextContent('Nothing has been saved. Recalculate or reverify to apply it.');
 
-    fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Score with the draft scoring model' }));
+    fireEvent.click(within(dialog).getByRole('switch', { name: 'Score with the draft scoring model' }));
     expect(await within(dialog).findByText('Nothing would change.')).toBeInTheDocument();
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));

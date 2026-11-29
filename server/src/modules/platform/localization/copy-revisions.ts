@@ -520,4 +520,11 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   ],
   // Create Pod (mWeb + native) says the same as the pod form now.
   "mweb.createPod.offer.rateHint": ["The venue's price rules, fees and GST are added on top, with Duncit's fee."],
+  // Intel connects production, staging and Duncit MCP by itself; databases are no longer typed in.
+  "intel.settings.connectors.connectionHint.MONGODB": [
+    "This server’s own database is picked for you. Add MongoDB Atlas or a self-deployed database for anything else.",
+  ],
+  "intel.settings.connectors.connectionHint.MCP": [
+    "Duncit MCP is this server’s own: no token, and tools run as each person with their own permissions.",
+  ],
 };

@@ -125,7 +125,7 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
   { surface: 'intel', path: '/approvals', label: 'Approvals',
     description: 'Review changes the assistant proposed — the environment, database or tool, a before/after preview and the impact — and approve or reject them. Production changes need a second person.' },
   { surface: 'intel', path: '/setting', label: 'Settings',
-    description: 'Configure Duncit Intel: general options, AI models, the OpenAI entry, MongoDB, MCP, Slack, Gmail and GitHub connectors (credentials picked from the Tech portal), Qdrant, embeddings, media, sync, access, security, usage and cost, audit logs and system health.' },
+    description: 'Configure Duncit Intel: general options, AI models, the OpenAI entry, MongoDB, MCP, Slack, Gmail and GitHub connectors (the production and staging databases and Duncit MCP connect by themselves — pick the collections Intel may read; any other credentials are picked from the Tech portal), Qdrant, embeddings, media, sync, access, security, usage and cost, audit logs and system health.' },
   { surface: 'intel', path: '/profile', label: 'Profile',
     description: 'View and edit your own account — name and profile photo, display language and assigned roles — and sign out.' },
 

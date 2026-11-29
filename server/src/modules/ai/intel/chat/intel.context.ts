@@ -1,4 +1,5 @@
 import type { IntelActor } from '../access/intel.access';
+import { ensureBuiltinConnectors } from '../connectors/intel.autoConnect';
 import { IntelConnectorModel, type IIntelConnector } from '../connectors/intelConnector.model';
 import type { IntelHttp } from '../connectors/mcp/mcp.builtin';
 import { INTEL_SOURCES, type IndexScope, type IntelEnvironment, type IntelSource } from '../intel.constants';
@@ -53,6 +54,7 @@ export async function buildTurnContext(actor: IntelActor, conversation: IIntelCo
   const policy = intelSettingsService.policyFor(settings, actor.level);
   const environments = allowedEnvironments(conversation.environment, policy);
   const sources = allowedSources(conversation.sources, policy);
+  await ensureBuiltinConnectors();
   const all = await IntelConnectorModel.find({ enabled: true }).lean();
   return {
     actor,

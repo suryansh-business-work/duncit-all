@@ -1,57 +1,95 @@
 /**
  * Connector input: where the credentials come from is settled on the server,
- * whatever the client sent — built-in sources take this server's environment,
- * a Google-connected mailbox is BOTH, an entry must exist, and a new database
- * connection is saved as a Tech portal entry only after everything passed.
+ * whatever the client sent — a built-in database keeps its own environment and
+ * database, Duncit MCP takes this server's environment, a Google-connected
+ * mailbox is BOTH, an entry must exist, and the auto-connected sources can be
+ * neither added by hand, moved nor deleted.
  */
 import { IntelGmailAccountModel } from '../../connectors/gmail/gmailAccount.model';
 import { entryOptions, resolveEntry } from '../../connectors/intel.credentials';
-import { credentialNames, parseConnectorInput, settleConnectorEntry } from '../../connectors/intelConnector.input';
-import { createMongoEntry } from '../../connectors/mongo/mongo.newConnection';
+import { assertCredentialChange, assertDeletable, credentialNames, parseConnectorInput } from '../../connectors/intelConnector.input';
 
 jest.mock('../../connectors/gmail/gmailAccount.model', () => ({ IntelGmailAccountModel: { exists: jest.fn(), find: jest.fn() } }));
 jest.mock('../../connectors/intel.credentials', () => ({ resolveEntry: jest.fn(), entryOptions: jest.fn() }));
-jest.mock('../../connectors/mongo/mongo.newConnection', () => ({ createMongoEntry: jest.fn() }));
 
 const ACCOUNT = '64b7f0c2a1b2c3d4e5f60718';
 const ENTRY = '64b7f0c2a1b2c3d4e5f60719';
+const OTHER_ENTRY = '64b7f0c2a1b2c3d4e5f6071a';
 const exists = IntelGmailAccountModel.exists as unknown as jest.Mock;
 const findAccounts = IntelGmailAccountModel.find as unknown as jest.Mock;
 const resolve = resolveEntry as jest.Mock;
 const options = entryOptions as jest.Mock;
-const create = createMongoEntry as jest.Mock;
 
 const mongo = { database: 'duncit', collections: ['pods'], access_mode: 'READ_ONLY' };
 const gmail = { query: 'in:inbox', max_threads: 100, include_attachments: false, history_days: 30 };
+
+const errorsOf = (error: unknown): string[] => ((error as { extensions?: { errors?: string[] } }).extensions?.errors ?? []).map(String);
 
 /** The field messages a refusal carries. */
 async function refusal(promise: Promise<unknown>): Promise<string[]> {
   try {
     await promise;
   } catch (error) {
-    return ((error as { extensions?: { errors?: string[] } }).extensions?.errors ?? []).map(String);
+    return errorsOf(error);
   }
   throw new Error('expected a refusal');
 }
 
+function syncRefusal(fn: () => void): string[] {
+  try {
+    fn();
+  } catch (error) {
+    return errorsOf(error);
+  }
+  throw new Error('expected a refusal');
+}
+
+const ENV_KEYS = ['NODE_ENV', 'APP_ENV', 'MONGO_URI', 'MONGO_DB_NAME'] as const;
+const saved: Partial<Record<(typeof ENV_KEYS)[number], string | undefined>> = {};
+
 beforeEach(() => {
   jest.clearAllMocks();
+  for (const key of ENV_KEYS) saved[key] = process.env[key];
+  // A staging server: it reaches its own database and never production's.
   process.env.NODE_ENV = 'test';
   delete process.env.APP_ENV;
+  process.env.MONGO_URI = 'mongodb://duncit-mongo:27017/?replicaSet=rs0';
+  process.env.MONGO_DB_NAME = 'duncit-staging';
+});
+afterEach(() => {
+  for (const key of ENV_KEYS) {
+    if (saved[key] === undefined) delete process.env[key];
+    else process.env[key] = saved[key];
+  }
 });
 
 describe('parseConnectorInput', () => {
-  it('fixes a built-in source to this server’s environment, whatever was sent, without looking up an entry', async () => {
-    const parsed = await parseConnectorInput({ kind: 'MONGODB', name: 'Duncit DB', environment: 'PRODUCTION', env_entry_id: 'server', config: mongo });
-    expect(parsed.data).toMatchObject({ env_entry_id: 'server', environment: 'STAGING' });
-    expect(parsed.newConnection).toBeUndefined();
+  it('pins a built-in database to its own environment and this server’s database name, whatever was sent', async () => {
+    const data = await parseConnectorInput({ kind: 'MONGODB', name: 'Staging database', environment: 'PRODUCTION', env_entry_id: 'staging', config: { ...mongo, database: 'test' } });
+    expect(data).toMatchObject({ env_entry_id: 'staging', environment: 'STAGING', config: { database: '', collections: ['pods'], access_mode: 'READ_ONLY' } });
+    expect(resolve).not.toHaveBeenCalled();
+  });
+
+  it('moves the older `server` id onto this server’s own database', async () => {
+    const data = await parseConnectorInput({ kind: 'MONGODB', name: 'Duncit DB', environment: 'PRODUCTION', env_entry_id: 'server', config: mongo });
+    expect(data).toMatchObject({ env_entry_id: 'staging', environment: 'STAGING' });
+  });
+
+  it('refuses a built-in database this server cannot reach', async () => {
+    const errors = await refusal(parseConnectorInput({ kind: 'MONGODB', name: 'Production database', environment: 'PRODUCTION', env_entry_id: 'production', config: mongo }));
+    expect(errors).toEqual(['env_entry_id: This server cannot reach that database.']);
+  });
+
+  it('fixes Duncit MCP to this server’s environment without looking up an entry', async () => {
+    const data = await parseConnectorInput({ kind: 'MCP', name: 'Duncit MCP', environment: 'BOTH', env_entry_id: 'duncit', config: {} });
+    expect(data).toMatchObject({ env_entry_id: 'duncit', environment: 'STAGING' });
     expect(resolve).not.toHaveBeenCalled();
   });
 
   it('points a Gmail connector at its connected account, environment BOTH', async () => {
     exists.mockResolvedValue({ _id: ACCOUNT });
-    const parsed = await parseConnectorInput({ kind: 'GMAIL', name: 'team@duncit.test', environment: 'STAGING', env_entry_id: '', config: { ...gmail, account_id: ACCOUNT } });
-    expect(parsed.data).toMatchObject({ env_entry_id: 'oauth', environment: 'BOTH', config: { account_id: ACCOUNT } });
+    const data = await parseConnectorInput({ kind: 'GMAIL', name: 'team@duncit.test', environment: 'STAGING', env_entry_id: '', config: { ...gmail, account_id: ACCOUNT } });
+    expect(data).toMatchObject({ env_entry_id: 'oauth', environment: 'BOTH', config: { account_id: ACCOUNT } });
     expect(exists).toHaveBeenCalledWith({ _id: ACCOUNT });
   });
 
@@ -61,10 +99,10 @@ describe('parseConnectorInput', () => {
     expect(errors[0]).toMatch(/^config\.account_id: /);
   });
 
-  it('accepts an active Tech portal entry of the right kind', async () => {
+  it('accepts an active Tech portal entry of the right kind, keeping its typed database', async () => {
     resolve.mockResolvedValue({ id: ENTRY, name: 'Analytics', config: {} });
-    const parsed = await parseConnectorInput({ kind: 'MONGODB', name: 'Analytics', environment: 'PRODUCTION', env_entry_id: ENTRY, config: mongo });
-    expect(parsed.data).toMatchObject({ env_entry_id: ENTRY, environment: 'PRODUCTION' });
+    const data = await parseConnectorInput({ kind: 'MONGODB', name: 'Analytics', environment: 'PRODUCTION', env_entry_id: ENTRY, config: mongo });
+    expect(data).toMatchObject({ env_entry_id: ENTRY, environment: 'PRODUCTION', config: { database: 'duncit' } });
     expect(resolve).toHaveBeenCalledWith('MONGODB', ENTRY);
   });
 
@@ -75,53 +113,68 @@ describe('parseConnectorInput', () => {
   });
 
   it('refuses "both environments" for a database', async () => {
-    await expect(parseConnectorInput({ kind: 'MONGODB', name: 'X', environment: 'BOTH', env_entry_id: 'server', config: mongo })).rejects.toThrow();
+    await expect(parseConnectorInput({ kind: 'MONGODB', name: 'X', environment: 'BOTH', env_entry_id: 'staging', config: mongo })).rejects.toThrow();
   });
 
-  it('keeps a new database connection aside, out of the saved config', async () => {
+  it('refuses a new database typed in by an older console, and says where databases come from now', async () => {
     const conn = { type: 'ATLAS', uri: 'mongodb+srv://u:p@cluster0.x.mongodb.net/' };
-    const parsed = await parseConnectorInput({ kind: 'MONGODB', name: 'Atlas', environment: 'STAGING', env_entry_id: '', config: { ...mongo, new_connection: conn } });
-    expect(parsed.newConnection).toEqual(conn);
-    expect(parsed.data.config).not.toHaveProperty('new_connection');
+    const errors = await refusal(parseConnectorInput({ kind: 'MONGODB', name: 'Atlas', environment: 'STAGING', env_entry_id: '', config: { ...mongo, new_connection: conn } }));
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^config\.new_connection: .*connected automatically.*Tech › Environment/);
     expect(resolve).not.toHaveBeenCalled();
   });
 });
 
-describe('settleConnectorEntry', () => {
-  it('saves the new connection as an entry and uses its id', async () => {
-    create.mockResolvedValue(ENTRY);
-    const conn = { type: 'ATLAS', uri: 'mongodb+srv://u:p@cluster0.x.mongodb.net/' };
-    const data = await settleConnectorEntry(await parseConnectorInput({ kind: 'MONGODB', name: 'Atlas', environment: 'STAGING', env_entry_id: '', config: { ...mongo, new_connection: conn } }));
-    expect(create).toHaveBeenCalledWith(conn, 'Atlas', 'duncit');
-    expect(data.env_entry_id).toBe(ENTRY);
+describe('assertCredentialChange', () => {
+  it('refuses adding a built-in database or Duncit MCP by hand, and allows a Tech portal entry', () => {
+    expect(syncRefusal(() => assertCredentialChange('MONGODB', null, 'staging'))[0]).toMatch(/^env_entry_id: This source is connected automatically/);
+    expect(syncRefusal(() => assertCredentialChange('MONGODB', null, 'server'))[0]).toMatch(/^env_entry_id: /);
+    expect(syncRefusal(() => assertCredentialChange('MCP', null, 'duncit'))[0]).toMatch(/^env_entry_id: /);
+    expect(() => assertCredentialChange('MONGODB', null, ENTRY)).not.toThrow();
+    expect(() => assertCredentialChange('MCP', null, ENTRY)).not.toThrow();
   });
 
-  it('creates nothing when the connector already has its credentials', async () => {
-    const data = await settleConnectorEntry(await parseConnectorInput({ kind: 'MCP', name: 'Duncit', environment: 'BOTH', env_entry_id: 'duncit', config: {} }));
-    expect(create).not.toHaveBeenCalled();
-    expect(data.env_entry_id).toBe('duncit');
+  it('keeps a built-in card on its own source, the older id included', () => {
+    expect(() => assertCredentialChange('MONGODB', 'staging', 'staging')).not.toThrow();
+    expect(() => assertCredentialChange('MONGODB', 'server', 'staging')).not.toThrow();
+    expect(() => assertCredentialChange('MCP', 'duncit', 'duncit')).not.toThrow();
+    expect(syncRefusal(() => assertCredentialChange('MONGODB', 'staging', ENTRY))[0]).toMatch(/^env_entry_id: A built-in card stays on its own source/);
+    expect(syncRefusal(() => assertCredentialChange('MONGODB', 'staging', 'production'))[0]).toMatch(/^env_entry_id: /);
+    expect(syncRefusal(() => assertCredentialChange('MCP', 'duncit', ENTRY))[0]).toMatch(/^env_entry_id: /);
   });
 
-  it('does not save the entry when the connection fails', async () => {
-    create.mockRejectedValue(new Error('Could not connect'));
-    const parsed = await parseConnectorInput({ kind: 'MONGODB', name: 'Self', environment: 'STAGING', env_entry_id: '', config: { ...mongo, new_connection: { type: 'SELF_HOSTED' } } });
-    await expect(settleConnectorEntry(parsed)).rejects.toThrow('Could not connect');
+  it('refuses turning another card into a built-in one, and lets it move between entries', () => {
+    expect(syncRefusal(() => assertCredentialChange('MONGODB', ENTRY, 'staging'))[0]).toMatch(/^env_entry_id: /);
+    expect(syncRefusal(() => assertCredentialChange('MCP', ENTRY, 'duncit'))[0]).toMatch(/^env_entry_id: /);
+    expect(() => assertCredentialChange('MONGODB', ENTRY, OTHER_ENTRY)).not.toThrow();
+    expect(() => assertCredentialChange('SLACK', ENTRY, OTHER_ENTRY)).not.toThrow();
+  });
+});
+
+describe('assertDeletable', () => {
+  it('refuses deleting a built-in database or Duncit MCP, and allows every other card', () => {
+    for (const c of [{ kind: 'MONGODB', env_entry_id: 'production' }, { kind: 'MONGODB', env_entry_id: 'server' }, { kind: 'MCP', env_entry_id: 'duncit' }] as const) {
+      expect(syncRefusal(() => assertDeletable(c))).toEqual(['id: This source is built in. Switch the card off instead of deleting it.']);
+    }
+    for (const c of [{ kind: 'MONGODB', env_entry_id: ENTRY }, { kind: 'MCP', env_entry_id: ENTRY }, { kind: 'GMAIL', env_entry_id: 'oauth' }, { kind: 'SLACK', env_entry_id: 'duncit' }] as const) {
+      expect(() => assertDeletable(c)).not.toThrow();
+    }
   });
 });
 
 describe('credentialNames', () => {
   it('names entries, built-in sources and connected mailboxes', async () => {
-    process.env.MONGO_URI = 'mongodb://duncit-mongo:27017/test';
     options.mockResolvedValue([{ id: ENTRY, name: 'Analytics' }]);
     findAccounts.mockReturnValue({ lean: () => Promise.resolve([{ _id: ACCOUNT, email: 'team@duncit.test' }]) });
-    const nameOf = await credentialNames([
+    const rows = [
       { kind: 'MONGODB', env_entry_id: ENTRY, config: {} },
-      { kind: 'MONGODB', env_entry_id: 'server', config: {} },
+      { kind: 'MONGODB', env_entry_id: 'staging', config: {} },
+      { kind: 'MCP', env_entry_id: 'duncit', config: {} },
       { kind: 'GMAIL', env_entry_id: 'oauth', config: { account_id: ACCOUNT } },
-    ]);
-    expect(nameOf({ kind: 'MONGODB', env_entry_id: ENTRY, config: {} })).toBe('Analytics');
-    expect(nameOf({ kind: 'MONGODB', env_entry_id: 'server', config: {} })).toBe('Duncit database');
-    expect(nameOf({ kind: 'GMAIL', env_entry_id: 'oauth', config: { account_id: ACCOUNT } })).toBe('team@duncit.test');
+    ] as const;
+    const nameOf = await credentialNames([...rows]);
+    expect(rows.map((r) => nameOf(r))).toEqual(['Analytics', 'Duncit database · Staging (duncit-staging)', 'Duncit MCP', 'team@duncit.test']);
     expect(nameOf({ kind: 'SLACK', env_entry_id: 'unknown', config: {} })).toBe('');
+    expect(nameOf({ kind: 'MONGODB', env_entry_id: 'production', config: {} })).toBe('');
   });
 });

@@ -1,6 +1,7 @@
 import { enqueue, startWorker } from '@config/queue';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
+import { ensureBuiltinConnectors } from '../connectors/intel.autoConnect';
 import type { SyncMode } from '../connectors/intel.driver';
 import { IntelConnectorModel, type IIntelConnector } from '../connectors/intelConnector.model';
 import { indexMedia } from '../media/intelMedia.indexing';
@@ -50,6 +51,8 @@ export async function scheduleSync(connector: Pick<IIntelConnector, '_id' | 'nam
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export async function reconcile(now = Date.now()): Promise<number> {
+  // Runs 2 minutes after boot, so the built-in sources are connected even before anyone opens Intel.
+  await ensureBuiltinConnectors();
   const settings = await intelSettingsService.get();
   if (settings.sync.paused || !settings.general.auto_sync) return 0;
   const due = new Date(now - settings.sync.interval_minutes * 60_000);

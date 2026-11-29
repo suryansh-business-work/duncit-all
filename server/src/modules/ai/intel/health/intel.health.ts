@@ -3,6 +3,7 @@ import { logs } from '@observability/log';
 import { resolveConfig } from '@services/openai/openai.client';
 import type { IntelActor } from '../access/intel.access';
 import { IntelApprovalModel } from '../approvals/intelApproval.model';
+import { ensureBuiltinConnectors } from '../connectors/intel.autoConnect';
 import { DUNCIT_MCP_ENTRY } from '../connectors/intel.builtin';
 import { IntelConnectorModel, type IIntelConnector } from '../connectors/intelConnector.model';
 import { INDEX_SCOPES, INTEL_CONNECTOR_KINDS, type IntelSource, type SourceState } from '../intel.constants';
@@ -67,6 +68,7 @@ const latest = (dates: Array<Date | null>): Date | null => dates.reduce<Date | n
 export async function sourceCards(actor: IntelActor): Promise<SourceCard[]> {
   const settings = await intelSettingsService.get();
   const policy = intelSettingsService.policyFor(settings, actor.level);
+  await ensureBuiltinConnectors();
   const connectors = await IntelConnectorModel.find({}, { kind: 1, enabled: 1, status: 1, last_success_at: 1, last_sync_at: 1, indexed_count: 1, tools: 1, env_entry_id: 1 }).lean();
   const cards: SourceCard[] = INTEL_CONNECTOR_KINDS.map((kind) => {
     const list = connectors.filter((c) => c.kind === kind);

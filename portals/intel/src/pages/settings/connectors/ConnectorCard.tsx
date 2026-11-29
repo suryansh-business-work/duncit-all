@@ -13,6 +13,8 @@ import type { useConnectorActions } from './useConnectorActions';
 
 interface Props {
   connector: IntelConnector;
+  /** Production's or staging's database, or Duncit MCP: connected by the server, so it is switched off rather than deleted. */
+  builtin: boolean;
   actions: ReturnType<typeof useConnectorActions>;
   testResult: IntelTestResult | null;
   onEdit: () => void;
@@ -24,14 +26,25 @@ const GMAIL_OAUTH_ENTRY = 'oauth';
 
 const bg = (p: Promise<unknown>, what: string) => fireAndForget(p, intelLog, '/setting', `ConnectorCard.${what}`);
 
+/** How many collections a database connector permits; an unreadable config permits none. */
+function permittedCount(config: string): number {
+  try {
+    const parsed = JSON.parse(config) as { collections?: unknown };
+    return Array.isArray(parsed.collections) ? parsed.collections.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
 /** One connector: state, credentials entry, freshness, and Test / Sync / Edit / Enable / Delete (+ tools for MCP). */
-export default function ConnectorCard({ connector: c, actions, testResult, onEdit }: Readonly<Props>) {
+export default function ConnectorCard({ connector: c, builtin, actions, testResult, onEdit }: Readonly<Props>) {
   const { t } = useTranslation();
   const [confirm, setConfirm] = useState(false);
   const [showTools, setShowTools] = useState(false);
   const duncitMcp = c.kind === 'MCP' && c.env_entry_id === DUNCIT_MCP_ENTRY;
   const remoteMcp = c.kind === 'MCP' && !duncitMcp;
   const oauthGmail = c.kind === 'GMAIL' && c.env_entry_id === GMAIL_OAUTH_ENTRY;
+  const pickCollections = builtin && c.kind === 'MONGODB' && permittedCount(c.config) === 0;
   return (
     <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
@@ -47,6 +60,7 @@ export default function ConnectorCard({ connector: c, actions, testResult, onEdi
         {t('intel.settings.connectors.freshness', { vars: { when: relativeTime(c.last_sync_at, t), count: c.kind === 'MCP' ? c.tools.length : c.indexed_count } })}
       </Typography>
       {duncitMcp && <Alert severity="info" sx={{ mt: 1 }}>{t('intel.settings.connectors.duncitNote')}</Alert>}
+      {pickCollections && <Alert severity="info" sx={{ mt: 1 }}>{t('intel.settings.connectors.builtinNoCollections')}</Alert>}
       {c.last_error && <Alert severity="error" sx={{ mt: 1 }}>{c.last_error}</Alert>}
       {testResult && (
         <Alert severity={testResult.ok ? 'success' : 'error'} sx={{ mt: 1 }}>
@@ -64,7 +78,7 @@ export default function ConnectorCard({ connector: c, actions, testResult, onEdi
           </>
         )}
         <Button size="small" onClick={onEdit}>{t('intel.common.edit')}</Button>
-        {!oauthGmail && <Button size="small" color="error" onClick={() => setConfirm(true)}>{t('intel.common.delete')}</Button>}
+        {!oauthGmail && !builtin && <Button size="small" color="error" onClick={() => setConfirm(true)}>{t('intel.common.delete')}</Button>}
       </Stack>
       {remoteMcp && (
         <Collapse in={showTools} unmountOnExit>

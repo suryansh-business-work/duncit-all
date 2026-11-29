@@ -172,25 +172,28 @@ describe('GmailAccounts', () => {
 });
 
 describe('ConnectorForm credentials', () => {
-  const builtin: IntelEntryOption = { __typename: 'IntelEntryOption', id: 'server', name: 'Duncit database', description: '', is_default: true, last_test_ok: null, environment: 'PRODUCTION', builtin: true };
-  const values = (over: Partial<ConnectorValues>): ConnectorValues => ({ name: 'DB', environment: 'STAGING', env_entry_id: 'server', enabled: true, config: EMPTY_CONFIG.MONGODB, ...over });
+  const builtin: IntelEntryOption = { __typename: 'IntelEntryOption', id: 'production', name: 'Duncit database · Production (test)', description: '', is_default: false, last_test_ok: null, environment: 'PRODUCTION', builtin: true };
+  const entry: IntelEntryOption = { __typename: 'IntelEntryOption', id: 'e1', name: 'Analytics', description: '', is_default: false, last_test_ok: true, environment: null, builtin: false };
+  const values = (over: Partial<ConnectorValues>): ConnectorValues => ({ name: 'DB', environment: 'PRODUCTION', env_entry_id: 'production', enabled: true, config: EMPTY_CONFIG.MONGODB, ...over });
   const renderForm = (kind: 'MONGODB' | 'GMAIL', v: ConnectorValues, entryName = '') =>
-    renderWithProviders(<ConnectorForm open kind={kind} editing={false} values={v} entries={kind === 'MONGODB' ? [builtin] : []} entryName={entryName} saving={false} errorMessage={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
+    renderWithProviders(<ConnectorForm open kind={kind} editing={false} values={v} entries={kind === 'MONGODB' ? [builtin, entry] : []} entryName={entryName} saving={false} errorMessage={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
 
-  it('takes the environment from this server for its own database and locks it', async () => {
+  it('shows a built-in database as its fixed source: no credentials, environment or database name to pick', () => {
     renderForm('MONGODB', values({}));
-    const env = screen.getByRole('combobox', { name: 'intel.settings.connectors.environment' });
-    await waitFor(() => expect(env).toHaveTextContent('intel.env.PRODUCTION'));
-    expect(env).toHaveAttribute('aria-disabled', 'true');
-    expect(screen.getByText('intel.settings.connectors.builtinEnvironment:intel.env.PRODUCTION')).toBeInTheDocument();
+    expect(screen.getByText('intel.settings.connectors.builtinSource:Duncit database · Production (test),intel.env.PRODUCTION')).toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'intel.settings.connectors.connection' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'intel.settings.connectors.environment' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('intel.settings.connectors.database')).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'intel.settings.connectors.accessMode' })).toBeInTheDocument();
   });
 
-  it('asks for an Atlas URL, or a self-deployed host and user, when adding a database', () => {
-    const { unmount } = renderForm('MONGODB', values({ env_entry_id: 'new:atlas' }));
-    expect(screen.getByLabelText(/intel.settings.connectors.atlasUri/)).toBeInTheDocument();
-    unmount();
-    renderForm('MONGODB', values({ env_entry_id: 'new:self' }));
-    for (const label of [/intel.settings.connectors.host/, /intel.settings.connectors.port/, /intel.settings.connectors.username/, /intel.settings.connectors.password/]) expect(screen.getByLabelText(label)).toBeInTheDocument();
+  it('offers only Tech portal entries for another database — never a built-in one, never a typed connection', () => {
+    renderForm('MONGODB', values({ env_entry_id: '', environment: 'STAGING' }));
+    expect(screen.getByText('intel.settings.connectors.connectionHint.MONGODB')).toBeInTheDocument();
+    expect(screen.getByLabelText('intel.settings.connectors.database')).toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'intel.settings.connectors.connection' }));
+    const options = within(screen.getByRole('listbox')).getAllByRole('option').map((o) => o.textContent);
+    expect(options).toEqual(['Analytics']);
   });
 
   it('shows a Google-connected mailbox instead of environment and credentials', () => {
@@ -230,15 +233,37 @@ describe('ConnectorCard for built-in and Google-connected sources', () => {
   const actions = { testing: false, discovering: false, test: done(), toggle: done(), sync: done(), discover: done(), setToolClass: done(), remove: done() };
   const card = (over: Partial<IntelConnector>): IntelConnector => ({ __typename: 'IntelConnector', id: 'k1', kind: 'MCP', name: 'Duncit MCP', environment: 'STAGING', env_entry_id: 'duncit', env_entry_name: 'Duncit MCP', enabled: true, config: '{}', tools: [], status: 'OK', sync_paused: false, last_sync_at: null, last_success_at: null, last_error: '', indexed_count: 0, created_at: now, updated_at: now, ...over });
 
-  it('Duncit MCP has nothing to discover and says it runs as each person', () => {
-    renderWithProviders(<ConnectorCard connector={card({})} actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+  it('Duncit MCP is built in: nothing to discover, runs as each person, switched off rather than deleted', () => {
+    renderWithProviders(<ConnectorCard connector={card({})} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
     expect(screen.getByText('intel.settings.connectors.duncitNote')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'intel.settings.connectors.discover' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'intel.common.delete' })).not.toBeInTheDocument();
+    expect(screen.getByRole('switch')).toBeInTheDocument();
+  });
+
+  it('a built-in database asks for collections until one is permitted, and cannot be deleted', () => {
+    const db = (config: string) => card({ kind: 'MONGODB', name: 'Production database', env_entry_id: 'production', environment: 'PRODUCTION', config });
+    const { unmount } = renderWithProviders(<ConnectorCard connector={db('{"database":"","collections":[],"access_mode":"READ_ONLY"}')} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+    expect(screen.getByText('intel.settings.connectors.builtinNoCollections')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'intel.common.delete' })).not.toBeInTheDocument();
+    unmount();
+    renderWithProviders(<ConnectorCard connector={db('{"database":"","collections":["pods"],"access_mode":"READ_ONLY"}')} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+    expect(screen.queryByText('intel.settings.connectors.builtinNoCollections')).not.toBeInTheDocument();
+  });
+
+  it('an unreadable database config counts as no collections permitted', () => {
+    renderWithProviders(<ConnectorCard connector={card({ kind: 'MONGODB', env_entry_id: 'staging', config: '{bad' })} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+    expect(screen.getByText('intel.settings.connectors.builtinNoCollections')).toBeInTheDocument();
+  });
+
+  it('a database from a Tech portal entry can be deleted and never asks to pick collections here', () => {
+    renderWithProviders(<ConnectorCard connector={card({ kind: 'MONGODB', env_entry_id: 'e1', config: '{"collections":[]}' })} builtin={false} actions={actions as never} testResult={null} onEdit={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'intel.common.delete' })).toBeInTheDocument();
+    expect(screen.queryByText('intel.settings.connectors.builtinNoCollections')).not.toBeInTheDocument();
   });
 
   it('a Google-connected mailbox is removed by disconnecting it, not from its card', () => {
-    renderWithProviders(<ConnectorCard connector={card({ kind: 'GMAIL', name: 'team@duncit.test', env_entry_id: 'oauth', environment: 'BOTH', config: '{"account_id":"a1"}' })} actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+    renderWithProviders(<ConnectorCard connector={card({ kind: 'GMAIL', name: 'team@duncit.test', env_entry_id: 'oauth', environment: 'BOTH', config: '{"account_id":"a1"}' })} builtin={false} actions={actions as never} testResult={null} onEdit={vi.fn()} />);
     expect(screen.queryByRole('button', { name: 'intel.common.delete' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'intel.common.edit' })).toBeInTheDocument();
   });

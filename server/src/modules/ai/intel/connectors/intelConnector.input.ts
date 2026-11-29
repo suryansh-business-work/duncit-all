@@ -1,45 +1,75 @@
 import { GraphQLError } from 'graphql';
 import { validate } from '@utils/validate';
-import { CONNECTOR_ENV_CATEGORY } from '../intel.constants';
+import { CONNECTOR_ENV_CATEGORY, type IntelConnectorKind } from '../intel.constants';
 import { IntelGmailAccountModel } from './gmail/gmailAccount.model';
-import { builtinEntryOption, GMAIL_OAUTH_ENTRY, isBuiltinEntry, serverEnvironment } from './intel.builtin';
+import { builtinDatabaseEntry, builtinDatabaseEnvironment, builtinEntryOptions, builtinEnvironment, DATABASE_ENTRY, DUNCIT_MCP_ENTRY, GMAIL_OAUTH_ENTRY, isBuiltinEntry } from './intel.builtin';
 import { entryOptions, resolveEntry } from './intel.credentials';
 import { CONFIG_SCHEMAS, connectorInputSchema } from './intelConnector.schema';
 import type { IIntelConnector } from './intelConnector.model';
-import { createMongoEntry } from './mongo/mongo.newConnection';
 
 /**
  * A connector's input, validated, with where its credentials come from
- * settled: a Tech portal entry, this server's own database or MCP (the
- * environment is then this server's), a Gmail account connected with Google
- * (environment BOTH), or a new database connection the form describes —
- * saved as a Tech portal entry only once everything else has passed.
+ * settled: a Tech portal entry; production's or staging's database or this
+ * server's MCP (built in — the environment is then fixed, and a database
+ * connector cannot be pointed at another database name); or a Gmail account
+ * connected with Google (environment BOTH).
  */
 
 export const invalidInput = (error: string) => new GraphQLError('Validation failed', { extensions: { code: 'BAD_USER_INPUT', errors: [error] } });
 
+/** Older consoles could type a new database in here; that path is gone, and saying so beats ignoring it. */
+const sendsNewConnection = (input: unknown): boolean => {
+  const config = (input as { config?: unknown } | null)?.config;
+  return typeof config === 'object' && config !== null && 'new_connection' in config;
+};
+
 export async function parseConnectorInput(input: unknown) {
+  if (sendsNewConnection(input)) throw invalidInput('config.new_connection: Databases are not added from Intel any more. Production and staging are connected automatically; add any other database as a MONGODB entry in Tech › Environment and pick it here.');
   const base = await validate(connectorInputSchema, input);
-  const { new_connection: newConnection, ...rawConfig } = base.config;
-  const config = await validate(CONFIG_SCHEMAS[base.kind], rawConfig);
-  if (base.kind === 'MONGODB' && newConnection !== undefined) return { data: { ...base, config }, newConnection };
-  if (isBuiltinEntry(base.kind, base.env_entry_id)) return { data: { ...base, environment: serverEnvironment(), config }, newConnection: undefined };
+  const config = await validate(CONFIG_SCHEMAS[base.kind], base.config);
+  if (isBuiltinEntry(base.kind, base.env_entry_id)) {
+    const environment = builtinEnvironment(base.kind, base.env_entry_id);
+    if (base.kind !== 'MONGODB') return { ...base, environment, config };
+    if (!builtinDatabaseEntry(environment)) throw invalidInput('env_entry_id: This server cannot reach that database.');
+    // The database name comes from this server, never the form: the card's environment must match its data.
+    return { ...base, env_entry_id: DATABASE_ENTRY[environment], environment, config: { ...config, database: '' } };
+  }
   const accountId = typeof config.account_id === 'string' ? config.account_id : '';
   if (base.kind === 'GMAIL' && accountId) {
     if (!(await IntelGmailAccountModel.exists({ _id: accountId }))) throw invalidInput('config.account_id: This Gmail account is no longer connected. Connect it again with Google.');
-    return { data: { ...base, env_entry_id: GMAIL_OAUTH_ENTRY, environment: 'BOTH' as const, config }, newConnection: undefined };
+    return { ...base, env_entry_id: GMAIL_OAUTH_ENTRY, environment: 'BOTH' as const, config };
   }
   if (!(await resolveEntry(CONNECTOR_ENV_CATEGORY[base.kind], base.env_entry_id))) throw invalidInput('env_entry_id: Choose an active Tech portal entry of the right kind');
-  return { data: { ...base, config }, newConnection: undefined };
+  return { ...base, config };
 }
 
 export type ParsedConnectorInput = Awaited<ReturnType<typeof parseConnectorInput>>;
 
-/** The data to save; a new database connection is tried and stored as a Tech portal entry first. */
-export async function settleConnectorEntry(parsed: ParsedConnectorInput) {
-  if (parsed.newConnection === undefined) return parsed.data;
-  const entryId = await createMongoEntry(parsed.newConnection, parsed.data.name, String(parsed.data.config.database ?? ''));
-  return { ...parsed.data, env_entry_id: entryId };
+/** Which auto-connected source an entry id is (a database's environment, or Duncit MCP); null for anything else. */
+function autoSource(kind: IntelConnectorKind, entryId: string | null): string | null {
+  if (entryId === null) return null;
+  if (kind === 'MONGODB') return builtinDatabaseEnvironment(entryId);
+  return kind === 'MCP' && entryId === DUNCIT_MCP_ENTRY ? DUNCIT_MCP_ENTRY : null;
+}
+
+/**
+ * Production's and staging's databases and Duncit MCP are connected by the
+ * server (intel.autoConnect): none can be added by hand, one cannot be moved
+ * to other credentials, and no other connector can be turned into one.
+ * `before` is the saved entry id, or null for a new connector.
+ */
+export function assertCredentialChange(kind: IntelConnectorKind, before: string | null, next: string): void {
+  const now = autoSource(kind, next);
+  if (before === null) {
+    if (now) throw invalidInput('env_entry_id: This source is connected automatically. Edit its card instead of adding another.');
+    return;
+  }
+  if (autoSource(kind, before) !== now) throw invalidInput('env_entry_id: A built-in card stays on its own source, and other cards cannot become one.');
+}
+
+/** Built-in sources are switched off, not deleted — they would only be connected again. */
+export function assertDeletable(c: Pick<IIntelConnector, 'kind' | 'env_entry_id'>): void {
+  if (autoSource(c.kind, c.env_entry_id)) throw invalidInput('id: This source is built in. Switch the card off instead of deleting it.');
 }
 
 const accountIdOf = (r: Pick<IIntelConnector, 'kind' | 'config'>): string | null => {
@@ -57,8 +87,7 @@ export async function credentialNames(rows: Array<Pick<IIntelConnector, 'kind' |
   const kinds = [...new Set(rows.map((r) => r.kind))];
   const names = new Map((await Promise.all(kinds.map((k) => entryOptions(CONNECTOR_ENV_CATEGORY[k])))).flat().map((e) => [e.id, e.name]));
   for (const kind of kinds) {
-    const builtin = builtinEntryOption(kind);
-    if (builtin) names.set(builtin.id, builtin.name);
+    for (const builtin of builtinEntryOptions(kind)) names.set(builtin.id, builtin.name);
   }
   const accountIds = rows.map(accountIdOf).filter((id): id is string => id !== null);
   if (accountIds.length) {

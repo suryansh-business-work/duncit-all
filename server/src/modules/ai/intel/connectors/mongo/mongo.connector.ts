@@ -1,16 +1,18 @@
 import mongoose, { type Connection } from 'mongoose';
 import { logs } from '@observability/log';
 import { INTEL_LIMITS } from '../../intel.constants';
+import { builtinDatabaseEnvironment } from '../intel.builtin';
 import type { ResolvedEntry } from '../intel.credentials';
 import type { ConnectorDriver, SyncContext, TestResult } from '../intel.driver';
 import type { IIntelConnector } from '../intelConnector.model';
 import { assertNoForbidden, assertWriteShape, describeShape, fromExtendedJson, previewUpdate, redact, sanitizePipeline, UnsafeQueryError, type WriteOperation } from './mongo.safety';
 
 /**
- * MongoDB connections for Intel. Each Tech portal MONGODB entry gets one small
- * pool, opened on first use and closed after 10 idle minutes. Reads are capped
- * (rows, time) and redacted; writes only ever run from an approved request
- * (intelApproval.service) — nothing here decides whether a write may happen.
+ * MongoDB connections for Intel. Each built-in database (production, staging)
+ * and each Tech portal MONGODB entry gets one small pool, opened on first use
+ * and closed after 10 idle minutes. Reads are capped (rows, time) and redacted;
+ * writes only ever run from an approved request (intelApproval.service) —
+ * nothing here decides whether a write may happen.
  */
 
 const IDLE_MS = 10 * 60_000;
@@ -41,8 +43,9 @@ async function connectionFor(entry: ResolvedEntry): Promise<Connection> {
   return conn;
 }
 
+/** A built-in database's name is this server's (its card cannot point elsewhere); otherwise the connector's, then the entry's. */
 export const databaseName = (connector: IIntelConnector, entry: ResolvedEntry): string =>
-  String(connector.config.database || entry.config.database || '');
+  String((builtinDatabaseEnvironment(entry.id) ? '' : connector.config.database) || entry.config.database || '');
 
 async function dbFor(connector: IIntelConnector, entry: ResolvedEntry) {
   const conn = await connectionFor(entry);

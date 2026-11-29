@@ -481,6 +481,8 @@ describe('AccountsTab', () => {
       expect(dialog).toHaveTextContent(
         'Duncit Pages stops syncing, and its posts, comments and history are removed from Duncit. Nothing changes on the network itself.',
       );
+      // Reconnect keeps the account and its history; Disconnect then Connect starts a new one.
+      expect(dialog).toHaveTextContent('To renew a token or add a permission, use Reconnect instead: it keeps the account, its inbox and its history.');
       fireEvent.click(within(dialog).getByTestId('confirm-dialog-confirm'));
       expect(await within(dialog).findByText('Disconnecting…')).toBeInTheDocument();
       await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Duncit Pages disconnected', 'success'), { timeout: 3000 });

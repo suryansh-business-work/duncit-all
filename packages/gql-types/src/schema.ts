@@ -40882,6 +40882,8 @@ export type Query = {
   /** What a grant found, held for 30 minutes for the person who started it to pick from. Nothing is created until completeSocialConnection. */
   socialPendingConnection: SocialPendingConnection;
   socialPost: SocialPostDetail;
+  /** The pictures and videos of up to 20 Facebook or Instagram posts, read live from the network so expired CDN links are replaced. A post that cannot be read comes back with its error_code; the others still answer. refresh skips the few-minute cache. */
+  socialPostsMedia: Array<SocialPublishedMedia>;
   socialPostsTable: SocialPostTablePage;
   socialProviders: Array<SocialProviderStatus>;
   /** The one redirect (callback) URL every network's app must list — shown on the settings page. */
@@ -45608,6 +45610,12 @@ export type QuerySocialPendingConnectionArgs = {
 
 export type QuerySocialPostArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QuerySocialPostsMediaArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -50744,6 +50752,44 @@ export type SocialPublishTarget = {
   published_at?: Maybe<Scalars['String']['output']>;
   status: SocialTargetStatus;
 };
+
+/** A post's pictures and videos, or why they could not be read. */
+export type SocialPublishedMedia = {
+  __typename?: 'SocialPublishedMedia';
+  error?: Maybe<Scalars['String']['output']>;
+  /** NOT_FOUND, PLATFORM_NOT_SUPPORTED, ACCOUNT_NOT_CONNECTED, APP_NOT_CONFIGURED, META_TOKEN_EXPIRED, META_API_ERROR, META_UNREACHABLE, MEDIA_READ_FAILED or NO_MEDIA. */
+  error_code?: Maybe<Scalars['String']['output']>;
+  items: Array<SocialPublishedMediaItem>;
+  /** Null when there is no such post. */
+  post?: Maybe<SocialPost>;
+  post_id: Scalars['ID']['output'];
+  /** Null when the media could not be read. */
+  source?: Maybe<SocialPublishedMediaSource>;
+  /** The link saved at the last sync has expired (Meta signs its CDN links with an expiry). */
+  stored_url_expired: Scalars['Boolean']['output'];
+  /** Why the saved link was used instead of a fresh one. */
+  warning?: Maybe<Scalars['String']['output']>;
+};
+
+/** One picture or video in a post, with links fresh from the network. */
+export type SocialPublishedMediaItem = {
+  __typename?: 'SocialPublishedMediaItem';
+  duration_seconds?: Maybe<Scalars['Float']['output']>;
+  height?: Maybe<Scalars['Int']['output']>;
+  /** The photo itself, or a video's cover; empty when the network sent none. */
+  image_url: Scalars['String']['output'];
+  /** 0 for the first piece. */
+  index: Scalars['Int']['output'];
+  type: SocialMediaType;
+  /** The video file; empty for a photo, or when the network withholds it (a reel with licensed music). */
+  video_url: Scalars['String']['output'];
+  width?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Where a post's media links came from: META_API (read from the network just now, or within the last few minutes) or STORED (the link saved at the last sync, used because the network could not be read). */
+export type SocialPublishedMediaSource =
+  | 'META_API'
+  | 'STORED';
 
 /** APPROVALS is every post waiting for a decision, soonest scheduled first. */
 export type SocialQueueView =

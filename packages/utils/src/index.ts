@@ -2734,6 +2734,21 @@ export {
   crmRingValue,
   type CrmQualityTone,
 } from './crm-quality-detail';
+// CRM lead Quality Score V2: diagnostics, Instagram findings and evidence provenance (CRM portal + Duncit CRM app).
+export {
+  CRM_DIAGNOSTIC_KEY,
+  CRM_EVIDENCE_CONFIDENCE_KEY,
+  CRM_EVIDENCE_METHOD_KEY,
+  CRM_FINDING_KIND_KEY,
+  CRM_FINDING_SIGNAL_KEY,
+  CRM_FINDING_STATUS_KEY,
+  CRM_FINDING_STATUS_TONE,
+  crmEvidenceFreshness,
+  crmFormatDelta,
+  crmIsApiDiagnostic,
+  crmSplitDiagnostics,
+  type CrmEvidenceFreshness,
+} from './crm-quality-intel';
 // CRM lead email composer (CRM portal compose window + Duncit CRM app).
 export {
   CRM_TEMPLATE_TARGET,

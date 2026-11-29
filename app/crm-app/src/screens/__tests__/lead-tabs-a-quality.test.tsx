@@ -229,6 +229,7 @@ describe('LeadQualityTab', () => {
       entity_type: 'VENUE_LEAD',
       lead_id: 'v1',
       external: false,
+      deep: false,
     });
     expect(await screen.findByText('Quality score recalculated.')).toBeOnTheScreen();
     expect(screen.getByText('Some automatic checks could not run')).toBeOnTheScreen();

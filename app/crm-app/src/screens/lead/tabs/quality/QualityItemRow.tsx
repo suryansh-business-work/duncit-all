@@ -3,55 +3,15 @@ import {
   CRM_AUTO_CHECK_KEY,
   CRM_QUALITY_STATUS_KEY,
   CRM_QUALITY_STATUS_TONE,
-  CRM_VIA_KEY,
   crmFormatPoints,
   crmKeyOr,
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { ToneChip } from '@/components/ToneChip';
-import { displayDateTime } from '@/features/reminders/reminderTime';
 import { useTranslation } from '@/hooks/useTranslation';
-import { DetailRow } from '../parts/DetailRow';
+import { ItemEvidence } from './ItemEvidence';
 import type { QualityEvidence, QualityItem } from './useLeadQuality';
-
-/** The decision behind one item: what proves it, the source, notes, and who decided it how and when. */
-function ItemEvidence({ evidence }: Readonly<{ evidence: QualityEvidence | undefined }>) {
-  const { t } = useTranslation();
-  if (!evidence) {
-    return (
-      <Text color="$muted" fontSize="$2">
-        {t('crm.leadQualityTab.noEvidence')}
-      </Text>
-    );
-  }
-  return (
-    <YStack
-      paddingLeft="$3"
-      borderLeftWidth={2}
-      borderColor="$borderColor"
-      testID="lead-quality-evidence"
-    >
-      <DetailRow label={t('crm.leadQualityTab.evidence')} value={evidence.evidence} />
-      <DetailRow
-        label={t('crm.leadQualityTab.source')}
-        value={evidence.source_url ? { href: evidence.source_url } : ''}
-      />
-      {evidence.notes ? (
-        <DetailRow label={t('crm.leadQualityTab.notes')} value={evidence.notes} />
-      ) : null}
-      <Text color="$muted" fontSize="$2">
-        {t('crm.leadQualityTab.decidedBy', {
-          vars: {
-            via: t(crmKeyOr(CRM_VIA_KEY, evidence.via, 'crm.leadQuality.viaManual')),
-            name: evidence.actor.name,
-            date: displayDateTime(evidence.decided_at),
-          },
-        })}
-      </Text>
-    </YStack>
-  );
-}
 
 interface Props {
   item: QualityItem;

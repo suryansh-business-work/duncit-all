@@ -1,15 +1,12 @@
-import { useId } from 'react';
 import { Box, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import FactCheckIcon from '@mui/icons-material/FactCheck';
-import { DuncitButton } from '@duncit/buttons';
 import { formatDateTime } from '@duncit/app-settings';
-import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import type { LeadQualityDetails } from '../../api/leadQuality.gql';
 import QualityScoreRing from '../lead-quality/QualityScoreRing';
 import { QUALIFICATION_COLOR, QUALIFICATION_KEY, VERIFICATION_KEY, keyOr } from '../lead-quality/qualityLabels';
-import type { LeadQualityActions, RecalcMode } from './useLeadQualityActions';
+import type { LeadQualityActions } from './useLeadQualityActions';
+import QualityActions from './QualityActions';
+import QualityDiagnostics from './QualityDiagnostics';
 import { formatPoints } from './qualityFormat';
 import QualityGates from './QualityGates';
 import QualityNotices from './QualityNotices';
@@ -17,17 +14,15 @@ import QualityNotices from './QualityNotices';
 interface Props {
   details: LeadQualityDetails;
   actions: LeadQualityActions;
+  onPreview: () => void;
 }
 
 const SUBTLE = { color: 'text.secondary' } as const;
 
 /** The score at a glance: the large ring, its classification, qualification, verification, gates and the recalculate actions. */
-export default function QualitySummary({ details, actions }: Readonly<Props>) {
+export default function QualitySummary({ details, actions, onPreview }: Readonly<Props>) {
   const { t } = useTranslation();
   const { result } = details;
-  const hintId = useId();
-  const run = (mode: RecalcMode) => fireAndForget(actions.recalculate(mode), logs.portal.crm, 'LeadQualityTab', mode);
-  const busy = actions.running !== null;
 
   return (
     <Card variant="outlined">
@@ -71,6 +66,16 @@ export default function QualitySummary({ details, actions }: Readonly<Props>) {
                 </Typography>
               </>
             )}
+            {result && details.completeness_pct != null && (
+              <Typography variant="body2" sx={SUBTLE} data-testid="lead-quality-completeness">
+                {t('crm.leadQualityTab.completeness', { vars: { pct: details.completeness_pct } })}
+              </Typography>
+            )}
+            {details.intel_checked_at && (
+              <Typography variant="caption" component="p" sx={SUBTLE}>
+                {t('crm.leadQualityTab.intelCheckedAt', { vars: { date: formatDateTime(details.intel_checked_at) } })}
+              </Typography>
+            )}
             {details.scored_at && (
               <Typography variant="caption" sx={SUBTLE}>
                 {t('crm.leadQualityTab.scoredAt', {
@@ -79,34 +84,10 @@ export default function QualitySummary({ details, actions }: Readonly<Props>) {
               </Typography>
             )}
           </Box>
-          <Stack direction={{ xs: 'row', sm: 'column' }} spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-            <DuncitButton
-              variant="contained"
-              startIcon={<RefreshIcon />}
-              loading={actions.running === 'recalculate'}
-              disabled={busy}
-              onClick={() => run('recalculate')}
-              data-testid="lead-quality-recalculate"
-            >
-              {t('crm.leadQualityTab.recalculate')}
-            </DuncitButton>
-            <DuncitButton
-              variant="outlined"
-              startIcon={<FactCheckIcon />}
-              loading={actions.running === 'reverify'}
-              disabled={busy}
-              onClick={() => run('reverify')}
-              aria-describedby={hintId}
-              data-testid="lead-quality-reverify"
-            >
-              {t('crm.leadQualityTab.reverify')}
-            </DuncitButton>
-            <Typography id={hintId} variant="caption" sx={{ ...SUBTLE, maxWidth: (theme) => theme.spacing(30) }}>
-              {t('crm.leadQualityTab.reverifyHint')}
-            </Typography>
-          </Stack>
+          <QualityActions actions={actions} onPreview={onPreview} />
         </Stack>
         <QualityNotices details={details} skipped={actions.skipped} error={actions.error} />
+        <QualityDiagnostics diagnostics={details.diagnostics ?? []} />
         {result && <QualityGates gates={result.gates} />}
       </CardContent>
     </Card>

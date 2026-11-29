@@ -5,20 +5,24 @@ import { crmEvidenceByKey, crmItemNamesOf } from '@duncit/utils';
 import { StateView } from '@/components/StateView';
 import type { LeadTabProps } from './parts/tabTypes';
 import { EvidenceSheet } from './quality/EvidenceSheet';
+import { PreviewSheet } from './quality/PreviewSheet';
 import { QualityBreakdown } from './quality/QualityBreakdown';
+import { QualityFindings } from './quality/QualityFindings';
 import { QualityHistory } from './quality/QualityHistory';
 import { QualitySummary } from './quality/QualitySummary';
 import { useLeadQuality, type QualityItem } from './quality/useLeadQuality';
 
 /**
  * The portal's Quality Score tab, for every kind: the summary with
- * Recalculate and Reverify, the criterion-wise breakdown with each item's
- * evidence and Record evidence, and the history.
+ * Recalculate, Reverify, Deep verification and Preview changes, the
+ * criterion-wise breakdown with each item's evidence and Record evidence,
+ * the Instagram findings and the history.
  */
 export function LeadQualityTab({ kind, id }: Readonly<LeadTabProps>) {
   const quality = useLeadQuality(kind, id);
   const { details, query } = quality;
   const [editing, setEditing] = useState<QualityItem | null>(null);
+  const [previewing, setPreviewing] = useState(false);
   const evidence = useMemo(() => crmEvidenceByKey(details?.evidence ?? []), [details]);
   const itemNames = useMemo(() => crmItemNamesOf(details?.result), [details]);
 
@@ -38,10 +42,11 @@ export function LeadQualityTab({ kind, id }: Readonly<LeadTabProps>) {
           {quality.notice}
         </Text>
       ) : null}
-      <QualitySummary details={details} actions={quality} />
+      <QualitySummary details={details} actions={quality} onPreview={() => setPreviewing(true)} />
       {details.result ? (
         <QualityBreakdown result={details.result} evidence={evidence} onRecord={setEditing} />
       ) : null}
+      <QualityFindings findings={details.findings ?? []} />
       <QualityHistory kind={kind} id={id} itemNames={itemNames} version={quality.historyVersion} />
       {editing ? (
         <EvidenceSheet
@@ -52,6 +57,7 @@ export function LeadQualityTab({ kind, id }: Readonly<LeadTabProps>) {
           onClose={() => setEditing(null)}
         />
       ) : null}
+      {previewing ? <PreviewSheet actions={quality} onClose={() => setPreviewing(false)} /> : null}
     </YStack>
   );
 }

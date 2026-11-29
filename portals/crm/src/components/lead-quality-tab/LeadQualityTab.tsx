@@ -13,6 +13,8 @@ import QualitySummary from './QualitySummary';
 import QualityBreakdownTable from './QualityBreakdownTable';
 import QualityHistory from './QualityHistory';
 import EvidenceDialog from './EvidenceDialog';
+import QualityFindings from './QualityFindings';
+import PreviewDialog from './PreviewDialog';
 
 interface Props {
   entity: CrmLeadEntityType;
@@ -28,6 +30,7 @@ export default function LeadQualityTab({ entity, leadId }: Readonly<Props>) {
   const { details, loading, error, refetch } = useLeadQualityDetails(entity, leadId);
   const actions = useLeadQualityActions(entity, leadId);
   const [editing, setEditing] = useState<QualityItemResult | null>(null);
+  const [previewing, setPreviewing] = useState(false);
   const evidence = useMemo(() => evidenceByKey(details?.evidence ?? []), [details]);
   const itemNames = useMemo(() => itemNamesOf(details?.result), [details]);
 
@@ -50,8 +53,9 @@ export default function LeadQualityTab({ entity, leadId }: Readonly<Props>) {
 
   return (
     <Stack spacing={2.5} data-testid="lead-quality-tab">
-      <QualitySummary details={details} actions={actions} />
+      <QualitySummary details={details} actions={actions} onPreview={() => setPreviewing(true)} />
       {details.result && <QualityBreakdownTable result={details.result} evidence={evidence} onRecord={setEditing} />}
+      <QualityFindings findings={details.findings ?? []} />
       <QualityHistory entity={entity} leadId={leadId} itemNames={itemNames} />
       {editing && (
         <EvidenceDialog
@@ -62,6 +66,7 @@ export default function LeadQualityTab({ entity, leadId }: Readonly<Props>) {
           onClose={() => setEditing(null)}
         />
       )}
+      {previewing && <PreviewDialog actions={actions} onClose={() => setPreviewing(false)} />}
     </Stack>
   );
 }

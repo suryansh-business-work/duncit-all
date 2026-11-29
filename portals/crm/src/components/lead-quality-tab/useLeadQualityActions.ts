@@ -1,16 +1,24 @@
 import { useState } from 'react';
-import { useMutation } from '@apollo/client/react';
+import { useApolloClient, useMutation } from '@apollo/client/react';
 import type { ApolloCache } from '@apollo/client';
 import type {
   CrmLeadEvidenceDecisionInput,
   MutationRecalculateCrmLeadQualityArgs,
   MutationRecordCrmLeadEvidenceArgs,
   QueryCrmLeadQualityArgs,
+  QueryPreviewCrmLeadQualityArgs,
 } from '@duncit/gql-types';
 import { notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
-import { LEAD_QUALITY, RECALCULATE_LEAD_QUALITY, RECORD_LEAD_EVIDENCE, type LeadQualityDetails } from '../../api/leadQuality.gql';
+import {
+  LEAD_QUALITY,
+  PREVIEW_LEAD_QUALITY,
+  RECALCULATE_LEAD_QUALITY,
+  RECORD_LEAD_EVIDENCE,
+  type LeadQualityDetails,
+  type LeadQualityPreview,
+} from '../../api/leadQuality.gql';
 import type { CrmLeadEntityType } from '../../api/crm.types';
 import { leadQualityVars, type LeadQualityData } from './useLeadQuality';
 import { refusalMessages } from './qualityFormat';
@@ -23,8 +31,17 @@ interface ScoreResponse {
 /** The history list refetches by name after every write, so it shows the new events. */
 const HISTORY_QUERY = 'CrmLeadQualityHistory';
 
-/** Which recalculation is running: a plain one, or a reverify that also calls Instagram, Maps and the website. */
-export type RecalcMode = 'recalculate' | 'reverify';
+/**
+ * Which recalculation is running: a plain one, a reverify that also calls
+ * Instagram, Maps and the website, or a deep verification that reads the
+ * lead's Instagram afresh with more posts and keeps the findings.
+ */
+export type RecalcMode = 'recalculate' | 'reverify' | 'deep';
+
+export interface PreviewRequest {
+  external: boolean;
+  use_draft: boolean;
+}
 
 /**
  * Recalculate, reverify and record evidence for one lead. Each write answers
@@ -37,6 +54,7 @@ export function useLeadQualityActions(entity: CrmLeadEntityType, leadId: string)
   const [skipped, setSkipped] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [running, setRunning] = useState<RecalcMode | null>(null);
+  const client = useApolloClient();
   const writeDetails = (cache: ApolloCache, details: LeadQualityDetails | undefined) => {
     if (!details) return;
     cache.writeQuery<LeadQualityData, QueryCrmLeadQualityArgs>({ query: LEAD_QUALITY, variables, data: { crmLeadQuality: details } });
@@ -60,7 +78,7 @@ export function useLeadQualityActions(entity: CrmLeadEntityType, leadId: string)
     setError('');
     setRunning(mode);
     try {
-      const { data } = await recalcMutation({ variables: { ...variables, external: mode === 'reverify' } });
+      const { data } = await recalcMutation({ variables: { ...variables, external: mode !== 'recalculate', deep: mode === 'deep' } });
       setSkipped(data?.recalculateCrmLeadQuality.skipped_checks ?? []);
       notifySuccess(t('crm.leadQualityTab.recalculated'));
     } catch (err) {
@@ -82,7 +100,18 @@ export function useLeadQualityActions(entity: CrmLeadEntityType, leadId: string)
     }
   };
 
-  return { recalculate, running, record, recording, skipped, error };
+  /** What a recheck would change, never saved; resolves with the preview or throws the API's error. */
+  const preview = async (request: PreviewRequest): Promise<LeadQualityPreview> => {
+    const { data } = await client.query<{ previewCrmLeadQuality: LeadQualityPreview }, QueryPreviewCrmLeadQualityArgs>({
+      query: PREVIEW_LEAD_QUALITY,
+      variables: { ...variables, ...request },
+      fetchPolicy: 'no-cache',
+    });
+    if (!data) throw new Error(t('crm.leadQualityTab.loadFailed'));
+    return data.previewCrmLeadQuality;
+  };
+
+  return { recalculate, running, record, recording, skipped, error, preview };
 }
 
 export type LeadQualityActions = ReturnType<typeof useLeadQualityActions>;

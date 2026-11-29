@@ -2,17 +2,15 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import ffmpegStaticPath from 'ffmpeg-static';
 import ffmpeg from 'fluent-ffmpeg';
 import { GraphQLError } from 'graphql';
 import type { IUploadSetting } from '@modules/platform/uploadSetting/uploadSetting.model';
 import { getUploadSettingsSafe } from './mediaProcessing';
 import { uploadToImagekit } from './upload.service';
+import { FFMPEG_BINARY } from '@utils/ffmpeg';
 import { videoSourceUrl } from '@utils/url';
 
-// Docker (alpine musl) supplies the encoder via `apk add ffmpeg` + FFMPEG_PATH;
-// the ffmpeg-static binary covers local dev; a bare `ffmpeg` on PATH is last.
-ffmpeg.setFfmpegPath(process.env.FFMPEG_PATH || ffmpegStaticPath || 'ffmpeg');
+ffmpeg.setFfmpegPath(FFMPEG_BINARY);
 
 export interface VideoCompressionJob {
   job_id: string;

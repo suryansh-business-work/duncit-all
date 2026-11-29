@@ -3,6 +3,7 @@ import { requireRole } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
 import { completePending, pendingConnection } from './social.connect.pending';
 import { socialService } from './social.service';
+import { socialPostsMedia } from './social.postMedia';
 import type { SocialAnalyticsInput } from './social.analytics';
 import type { SocialConnectReturn, SocialProvider, SocialReviewStatus } from './social.types';
 
@@ -43,6 +44,11 @@ export const socialResolvers = {
     socialPost: (_p: unknown, args: { id: string }, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);
       return socialService.postDetail(args.id);
+    },
+    // Whoever may open a post may see its pictures (the MCP media tools read through this).
+    socialPostsMedia: (_p: unknown, args: { ids: string[]; refresh?: boolean | null }, ctx: Ctx) => {
+      requireRole(ctx, EDITOR_ROLES);
+      return socialPostsMedia(args.ids, Boolean(args.refresh));
     },
     // Only whoever connects (and only the one who started this grant — checked inside).
     socialPendingConnection: (_p: unknown, args: { id: string }, ctx: Ctx) => {

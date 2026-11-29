@@ -976,6 +976,40 @@ const base = lineTrendOptions(theme, single);
 
 The list's words are `ui.sidebarList.*` in `UI_BUNDLE`.
 
+## `DetailsDrawer`, `CopyButton` and `CodeBlock` — a row's details, and text to copy
+
+`DetailsDrawer` is the right-hand panel a table row opens: a modal MUI drawer
+(560 px, full width on a phone) named by its heading, so focus moves into it,
+Escape closes it and focus returns to the row. `CopyButton` copies one value
+and toasts whether it landed — the clipboard can refuse, so success is never
+assumed.
+
+Neither carries copy of its own: the caller passes its translated strings, so a
+console keeps its own localization namespace. The MCP and Uploads consoles each
+wrap them once with their keys (`<console>.common.closeDetails`,
+`.copied`, `.copyFailed`).
+
+```tsx
+import { CopyButton, DetailsDrawer } from '@duncit/ui';
+
+<DetailsDrawer open={Boolean(row)} title={row.name} subtitle={row.folder}
+  closeLabel={t('uploads.common.closeDetails')} onClose={() => setRow(null)}>
+  <CopyButton text={row.url} label={t('uploads.files.copyUrl')}
+    doneMessage={t('uploads.common.copied')} failedMessage={t('uploads.common.copyFailed')} />
+</DetailsDrawer>
+```
+
+| Prop | Component | Notes |
+| --- | --- | --- |
+| `open`, `title`, `onClose`, `children` | DetailsDrawer | `title` is the dialog's accessible name |
+| `subtitle` | DetailsDrawer | optional second line |
+| `closeLabel` | DetailsDrawer | accessible name of the close button |
+| `text`, `label` | CopyButton | `label` is the tooltip and the accessible name |
+| `doneMessage`, `failedMessage` | CopyButton | the two toasts |
+| `disabled` | CopyButton | optional |
+| `code` | CodeBlock | text shown verbatim in a wrapping `<pre>` (a URL, a command, JSON) |
+| `action` | CodeBlock | optional node beside it — usually a `CopyButton` for `code` |
+
 ## `PlatformIcons` — where an account uses Duncit from
 
 Android, Apple (iOS) and a globe (the web), side by side, from the server's `platforms_used`

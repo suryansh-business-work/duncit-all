@@ -66,15 +66,8 @@ export function vocabularyLabel(vocabulary: Readonly<Record<string, Vocabulary>>
   return entry ? t(entry.key) : value;
 }
 
-/** The chip colour a vocabulary value is drawn in. */
-export function vocabularyColors(vocabulary: Readonly<Record<string, Vocabulary>>): Record<string, StatusChipColor> {
-  return Object.fromEntries(Object.entries(vocabulary).map(([value, entry]) => [value, entry.color]));
-}
-
-/** The `enum` column options for a vocabulary, in the reader's language. */
-export function vocabularyOptions(vocabulary: Readonly<Record<string, Vocabulary>>, t: Translate) {
-  return Object.entries(vocabulary).map(([value, entry]) => ({ value, label: t(entry.key) }));
-}
+/** Chip colours and `enum` column options for a vocabulary — shared with every console. */
+export { vocabularyColors, vocabularyOptions } from '@duncit/ui';
 
 /** "Read only" or "Read & write" for a connection's scopes. */
 export function accessLabel(scopes: readonly string[], t: Translate): string {

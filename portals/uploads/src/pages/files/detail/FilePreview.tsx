@@ -14,10 +14,18 @@ function LivePreview({ file }: Readonly<{ file: FileDetail }>) {
     return <Box component="img" src={file.url} alt={file.file_name} sx={{ ...MEDIA_SX, objectFit: 'contain' }} />;
   }
   if (file.kind === 'VIDEO') {
-    return <Box component="video" src={file.url} controls preload="metadata" aria-label={file.file_name} sx={MEDIA_SX} />;
+    return (
+      <Box component="video" src={file.url} controls preload="metadata" aria-label={file.file_name} sx={MEDIA_SX}>
+        <track kind="captions" />
+      </Box>
+    );
   }
   if (file.kind === 'AUDIO') {
-    return <Box component="audio" src={file.url} controls preload="metadata" aria-label={file.file_name} sx={{ width: '100%' }} />;
+    return (
+      <Box component="audio" src={file.url} controls preload="metadata" aria-label={file.file_name} sx={{ width: '100%' }}>
+        <track kind="captions" />
+      </Box>
+    );
   }
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>

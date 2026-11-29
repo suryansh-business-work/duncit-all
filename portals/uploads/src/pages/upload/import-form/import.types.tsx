@@ -22,7 +22,8 @@ export const makeImportSchema = (t: Translate) =>
       .trim()
       .min(1, t('uploads.import.urlRequired'))
       .max(IMPORT_LIMITS.urlMax, t('uploads.import.urlTooLong', { vars: { max: IMPORT_LIMITS.urlMax } }))
-      .refine(isHttpsUrl, t('uploads.import.urlInvalid')),
+      // An empty link is "required" (above), never also "not https".
+      .refine((value) => value === '' || isHttpsUrl(value), t('uploads.import.urlInvalid')),
     file_name: z
       .string()
       .trim()

@@ -3462,6 +3462,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
+      '@duncit/dialogs':
+        specifier: workspace:*
+        version: link:../dialogs
       '@duncit/tours':
         specifier: workspace:*
         version: link:../tours

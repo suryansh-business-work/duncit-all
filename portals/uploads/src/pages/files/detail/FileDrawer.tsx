@@ -1,6 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { Divider, Stack } from '@mui/material';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { QueryGuard } from '@duncit/ui';

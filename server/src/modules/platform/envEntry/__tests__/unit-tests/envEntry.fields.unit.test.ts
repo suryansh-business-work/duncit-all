@@ -112,11 +112,19 @@ describe('the env registry (env-registry.json)', () => {
     expect(ENV_KEY_MAP.REMOTION_LICENSE_KEY).toEqual({ category: 'REMOTION', field: 'license_key' });
   });
 
-  it('requires exactly one field on create where the portal always did: the first secret', () => {
+  it('requires the first secret on create, and every piece where one value cannot work alone', () => {
+    // A Threads connection needs its App ID beside the secret (7ee6e50a1); a wallet pass cannot be
+    // signed without every certificate and key (d82fe22d1). Every other category keeps the one field.
+    const everyPiece: Record<string, string[]> = {
+      SOCIAL_THREADS: ['app_id', 'app_secret'],
+      APPLE_WALLET: ['certificate', 'private_key', 'wwdr_certificate'],
+      GOOGLE_WALLET: ['issuer_id', 'service_account_json'],
+    };
     for (const category of ENV_CATEGORIES) {
       const required = CATEGORY_FIELDS[category].filter((f) => f.validation.required).map((f) => f.name);
       const firstSecret = CATEGORY_FIELDS[category].find((f) => f.secret)?.name;
-      expect({ category, required }).toEqual({ category, required: firstSecret ? [firstSecret] : [] });
+      const expected = everyPiece[category] ?? (firstSecret ? [firstSecret] : []);
+      expect({ category, required }).toEqual({ category, required: expected });
     }
   });
 

@@ -140,7 +140,8 @@ describe('reelExportService.prepareUpload and complete', () => {
     jest.restoreAllMocks();
     disk(6);
     const started = await reelExportService.startBrowser(await input(), ACTOR);
-    await expect(reelExportService.prepareUpload(started.id, 2 * GB, ACTOR)).rejects.toMatchObject({ extensions: { code: 'STORAGE_FULL' } });
+    // Under the per-file cap, so it is the disk that refuses it: 6 GB free of 100 is below the 10% reserve.
+    await expect(reelExportService.prepareUpload(started.id, 200 * 1024 * 1024, ACTOR)).rejects.toMatchObject({ extensions: { code: 'STORAGE_FULL' } });
     await expect(reelExportService.get(started.id)).resolves.toMatchObject({ status: 'RENDERING' });
   });
 

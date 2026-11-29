@@ -148,7 +148,9 @@ describe('approving', () => {
     await tick();
     const { employee: record } = await EQ.hrEmployee({}, { id: paid.id }, hr);
     await EM.updateHrEmployeePersonal({}, { id: paid.id, input: { ...PERSONAL, first_name: 'Meera', last_name: 'Menon' }, expected_revision: record.revision }, hr);
-    expect((await Q.hrPayrollRun({}, { id: run.id }, hr)).needs_recompute).toBe(true);
+    // A field resolver: the query returns the bare run, GraphQL resolves needs_recompute on it.
+    const view = await Q.hrPayrollRun({}, { id: run.id }, hr);
+    expect(await hrPayrollResolvers.HrPayrollRun.needs_recompute(view)).toBe(true);
     await expect(M.approveHrPayrollRun({}, { id: run.id, expected_revision: run.revision }, hr)).rejects.toThrow('changed after this run was computed');
     const fresh = await M.recomputeHrPayrollRun({}, { id: run.id, expected_revision: run.revision }, hr);
     await expect(M.approveHrPayrollRun({}, { id: run.id, expected_revision: fresh.revision }, hr)).resolves.toMatchObject({ status: 'APPROVED' });

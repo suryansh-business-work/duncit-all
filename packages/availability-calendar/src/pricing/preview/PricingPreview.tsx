@@ -7,7 +7,7 @@ import { SectionCard } from '@duncit/ui';
 import { errorText } from '../format';
 import { IsoDateField } from '../form/fields';
 import { toPricingInput, type VenuePricingFormValues } from '../form/venue-pricing.types';
-import type { SampleBooking } from '../types';
+import type { PriceBreakdown, SampleBooking } from '../types';
 import PriceBreakdownView from './PriceBreakdownView';
 import SampleSlotPicker from './SampleSlotPicker';
 import { defaultSample, usePriceQuote } from './usePriceQuote';
@@ -18,10 +18,14 @@ interface Props {
   valid: boolean;
 }
 
+/** The venue's pricing switches put its GST or Duncit's fee inside the quoted price (frozen on the quote). */
+const includesAny = (b: PriceBreakdown | null | undefined) => b?.gst_inclusive === true || b?.commission_inclusive === true;
+
 /**
  * The live preview: a sample booking the owner can change, priced by the
  * server with the UNSAVED form as `draft` — exactly what a host would be
- * quoted, what the venue receives, and Duncit's fee on top.
+ * quoted, what the venue receives, and Duncit's fee — on top, or inside the
+ * price when the venue's offer pricing says so.
  */
 export default function PricingPreview({ venueId, values, valid }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -68,8 +72,8 @@ export default function PricingPreview({ venueId, values, valid }: Readonly<Prop
         </Alert>
       )}
       {valid && !quote.error && quote.breakdown && <PriceBreakdownView breakdown={quote.breakdown} />}
-      <Typography variant="caption" component="p" sx={{ color: 'text.secondary', mt: 1.5 }}>
-        {t('venuePricing.preview.feeNote')}
+      <Typography variant="caption" component="p" sx={{ color: 'text.secondary', mt: 1.5 }} data-testid="pricing-preview-fee-note">
+        {t(includesAny(quote.breakdown) ? 'venuePricing.preview.feeNoteIncluded' : 'venuePricing.preview.feeNote')}
       </Typography>
     </SectionCard>
   );

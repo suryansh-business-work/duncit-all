@@ -125,6 +125,11 @@ exports:
   - 'MinSpendField'
   - 'FreeBookingField'
   - 'VenueMinBusinessNote'
+  - 'PricingInclusionFields'
+  - 'PricingInclusionForm'
+  - 'VenuePricingInclusionCard'
+  - 'MyPricingInclusionCard'
+  - 'usePricingInclusionDefaults'
 ---
 
 ## Why this exists
@@ -566,7 +571,12 @@ import { VenuePricingModule } from '@duncit/availability-calendar';
 - **The live preview** prices a sample booking the owner can change with
   `venuePriceQuote(draft: <unsaved form>)`, debounced (`usePriceQuote`). `PriceBreakdownView`
   draws the server's lines — base, each rule, fees, venue price, GST, what the venue receives,
-  Duncit's fee on top, total, deposit. **No price is computed on the client.**
+  Duncit's fee on top, total, deposit. When the quote's frozen pricing switches
+  (`gst_inclusive` / `commission_inclusive`, selected by `BREAKDOWN_FIELDS` with `quoted_price`)
+  put the GST or Duncit's fee inside the price, it leads with the quoted price, adds only what is
+  on top to reach the total, and lists the rest under "Already in the total" with what the venue
+  receives — the same split as `venueQuoteLines` (@duncit/utils); the preview's note says so too.
+  Older quotes (both switches off) read as before. **No price is computed on the client.**
 - **The priced calendar** reuses `AvailabilityCalendar` (its new `renderDayFooter` prop draws a
   day's rate and the rule that changes it) over `venueBookingCalendar` (closed / booked state,
   a per-slot venue's slots). Existing slot rows keep their badges. A date opens a drawer that
@@ -603,7 +613,9 @@ frozen on the request. The Partners console passes it to the shell's `EventReque
 ## Booking requests — a host's offer, answered by the venue
 
 A host books a venue by offering terms (per guest, per hour, for the slot or a flat price). The
-server prices them with the venue's own charges and Duncit's commission on top, and holds the
+server prices them with the venue's own charges and Duncit's commission — inside the offered
+price or on top, by the venue-offer pricing switches (host's own → venue's → Finance's
+default, frozen on the quote) — and holds the
 time as a PENDING slot carrying the offer. `VenueOfferInbox` is the venue's inbox for the
 Partners console and mWeb: pass `venueId` (or `null` for every venue) and it lists
 `venueSlotRequests` with each request's `offer`, one `OfferRequestCard` each.
@@ -743,6 +755,47 @@ leaves it out and shows no button.
   chat={{ label: t('mweb.venueChat.chatWithHost'), onOpen: (podId) => navigate(venueChatPath(podId)) }}
 />
 ```
+
+## Venue offer pricing switches
+
+Two switches decide whether a price a host offers a venue already includes the venue's GST and
+Duncit's venue commission, or has them added on top. Each is set at three levels and the first one
+set wins: the host's own → the venue's → Finance › Default Deductions (both inclusive by default).
+The server resolves them and freezes the answer on every quote, so a change only prices new offers.
+The names, copy keys and the form ↔ input mapping are `@duncit/utils` `venue-pricing-inclusion`;
+the rules are `@duncit/forms` `pricingInclusionSchema`; the folder is `src/pricing-inclusion/`.
+
+- `PricingInclusionFields` — the two switches as react-hook-form fields, each with an info button
+  (`@duncit/ui` `HelpTip`, named "Why this setting?") that says why the setting exists and a hint
+  for the position it is in, linked to the switch through `aria-describedby`. Below a venue's or a
+  host's switch, a "Follow …" box hands it to the level above: the switch then shows the position
+  it follows and cannot move. `level="DEFAULT"` (Finance) has no follow box. `prefix` places the
+  values inside a bigger form (`pricing_inclusion.venue_gst_inclusive.included`, …); `idPrefix`
+  keeps two forms on one page apart; `disabled` locks it read-only.
+- `PricingInclusionForm` — one level's switches on their own: title, what the level is for, the
+  switches, the note that a change applies to new offers only, and Save — off until something
+  changes, busy while `saving`, gone when `disabled`. Save sends `pricingInclusionInput(values,
+  level)` to `onSave` (a followed switch is `null`), toasts on success and shows the server's
+  message under the form when `onSave` throws.
+- `VenuePricingInclusionCard({ venueId, own })` — a venue's own switches for its owner (Fees &
+  Minimum Spend), saved with `setVenuePricingInclusion`; the answer is the `Venue`, so the page's
+  own read updates in place. `MyPricingInclusionCard()` — the signed-in host's own switches (Venue
+  Offer Pricing), read and saved with `myVenuePricingInclusion` / `setMyVenuePricingInclusion`,
+  the answer written over the cached read. Both show a loader, then an error when Finance's
+  defaults cannot be read.
+- `usePricingInclusionDefaults()` — Finance's defaults (`venuePricingInclusionDefaults`, any
+  signed-in user), which every hint uses to say what "follow" means today.
+
+```tsx
+import { PricingInclusionFields, VenuePricingInclusionCard } from '@duncit/availability-calendar';
+
+<VenuePricingInclusionCard venueId={venue.id} own={venue} />;
+// Inside a console's venue editor, on its own form:
+<PricingInclusionFields control={control} level="VENUE" inherited={defaults} prefix="pricing_inclusion" idPrefix="venue" />;
+```
+
+The Finance portal does not depend on this package: its Default Deductions card draws the same
+two switches from the same `@duncit/utils` metadata and `@duncit/forms` schema.
 
 ## Localization
 

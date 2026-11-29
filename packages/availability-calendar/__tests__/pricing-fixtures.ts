@@ -25,7 +25,13 @@ export function makePricing(over: Partial<VenuePricingData> = {}): VenuePricingD
 
 /** A server quote: 20 guests × ₹300, Duncit's 10% fee on top of the ₹6,000 the venue receives. */
 export function makeBreakdown(over: Partial<PriceBreakdown> = {}): PriceBreakdown {
+  const base = over.base ?? 6000;
   return {
+    // The price as quoted (base + rules + fees). Both switches off: GST and
+    // Duncit's fee on top — every quote frozen before the switches existed.
+    quoted_price: Math.max(0, base + (over.rules_total ?? 0)) + (over.cleaning_fee ?? 0) + (over.pet_fee ?? 0),
+    gst_inclusive: false,
+    commission_inclusive: false,
     model: 'PER_PAX',
     rate: 300,
     pax: 20,

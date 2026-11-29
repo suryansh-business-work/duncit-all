@@ -22,6 +22,7 @@ const FREE_QUOTE: PriceBreakdown = {
   rules_total: 0,
   cleaning_fee: 0,
   pet_fee: 0,
+  quoted_price: 0,
   venue_price: 0,
   gst_pct: 0,
   taxes: 0,
@@ -30,6 +31,8 @@ const FREE_QUOTE: PriceBreakdown = {
   platform_fee: 0,
   total: 0,
   deposit: 0,
+  gst_inclusive: false,
+  commission_inclusive: false,
 };
 
 /** One move of a booking offer, as the pod's venue chat draws it. */

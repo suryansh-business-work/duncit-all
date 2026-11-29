@@ -66,6 +66,97 @@ describe('PriceBreakdownView', () => {
     expect(line('adjusted').amount).toBe('₹0');
   });
 
+  describe('a price that already includes the venue’s GST or Duncit’s fee', () => {
+    /** A host offers a flat ₹1,000 at a venue charging 18% GST, Duncit at 10% — priced under each pair of switches. */
+    const offered = (over: Partial<PriceBreakdown>) =>
+      makeBreakdown({ model: 'FLAT', rate: 1000, base: 1000, quoted_price: 1000, gst_pct: 18, platform_fee_pct: 10, ...over });
+    const includedTitle = () => screen.queryByTestId('price-included-title');
+
+    it('both inside: the pod pays exactly the offer, and the GST and fee are listed as already in it', () => {
+      render(
+        <PriceBreakdownView
+          breakdown={offered({
+            gst_inclusive: true,
+            commission_inclusive: true,
+            venue_price: 762.71,
+            taxes: 137.29,
+            venue_payout: 900,
+            platform_fee: 100,
+            total: 1000,
+          })}
+        />,
+      );
+      expect(lineIds()).toEqual(['base', 'quoted', 'total', 'gst-included', 'fee-included', 'payout']);
+      expect(line('quoted')).toEqual({ label: 'Quoted price', amount: '₹1,000' });
+      expect(line('total')).toEqual({ label: 'Total', amount: '₹1,000' });
+      expect(includedTitle()).toHaveTextContent('Already in the total');
+      expect(line('gst-included')).toEqual({ label: 'GST 18%, included in the price', amount: '₹137.29' });
+      expect(line('fee-included')).toEqual({ label: 'Duncit fee 10%, included in the price', amount: '₹100' });
+      expect(line('payout')).toEqual({ label: 'You receive', amount: '₹900' });
+      // Nothing says the fee is added on top.
+      expect(screen.getByTestId('price-breakdown')).not.toHaveTextContent('added on top');
+    });
+
+    it('GST on top, fee inside: the GST is added to the offer, the fee comes out of it', () => {
+      render(
+        <PriceBreakdownView
+          breakdown={offered({
+            gst_inclusive: false,
+            commission_inclusive: true,
+            venue_price: 900,
+            taxes: 162,
+            venue_payout: 1062,
+            platform_fee: 100,
+            total: 1162,
+          })}
+        />,
+      );
+      expect(lineIds()).toEqual(['base', 'quoted', 'gst', 'total', 'fee-included', 'payout']);
+      expect(line('gst')).toEqual({ label: 'GST 18%', amount: '+₹162' });
+      expect(line('total').amount).toBe('₹1,162');
+      expect(line('fee-included').amount).toBe('₹100');
+      expect(line('payout').amount).toBe('₹1,062');
+    });
+
+    it('GST inside, fee on top: a host reads what the venue receives and Duncit’s fee added to the offer', () => {
+      render(
+        <PriceBreakdownView
+          hostReads
+          breakdown={offered({
+            gst_inclusive: true,
+            commission_inclusive: false,
+            venue_price: 847.46,
+            taxes: 152.54,
+            venue_payout: 1000,
+            platform_fee: 100,
+            total: 1100,
+            deposit: 500,
+          })}
+        />,
+      );
+      expect(lineIds()).toEqual(['base', 'quoted', 'fee', 'total', 'gst-included', 'payout', 'deposit']);
+      expect(line('fee')).toEqual({ label: "Duncit fee 10% (added on top, paid from the host's share)", amount: '+₹100' });
+      expect(line('gst-included')).toEqual({ label: 'GST 18%, included in the price', amount: '₹152.54' });
+      expect(line('payout')).toEqual({ label: 'Venue receives', amount: '₹1,000' });
+      // The refundable deposit stays last, outside the total.
+      expect(line('deposit').amount).toBe('₹500');
+    });
+
+    it('reads as today’s quote when a switch is on but nothing sits inside the price (a venue that charges no GST)', () => {
+      render(<PriceBreakdownView breakdown={offered({ gst_inclusive: true, gst_pct: 0, taxes: 0, venue_price: 1000, venue_payout: 1000, platform_fee: 100, total: 1100 })} />);
+      expect(lineIds()).toEqual(['base', 'venue-price', 'payout', 'fee', 'total']);
+      expect(includedTitle()).toBeNull();
+    });
+
+    it('keeps every quote frozen before the switches — both off — in today’s wording', () => {
+      render(<PriceBreakdownView breakdown={offered({ venue_price: 1000, taxes: 180, venue_payout: 1180, platform_fee: 100, total: 1280 })} />);
+      expect(lineIds()).toEqual(['base', 'venue-price', 'gst', 'payout', 'fee', 'total']);
+      expect(line('fee').label).toBe("Duncit fee 10% (added on top, paid from the host's share)");
+      expect(line('total').amount).toBe('₹1,280');
+      expect(includedTitle()).toBeNull();
+    });
+  });
+
   it.each<[PriceBreakdown['model'], Partial<PriceBreakdown>, string]>([
     ['PER_HOUR', { rate: 1000, hours: 3, base: 3000 }, '3 h × ₹1,000'],
     ['PER_SLOT', { rate: 800, base: 800 }, 'Slot price'],

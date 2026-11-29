@@ -567,6 +567,11 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoTitle: 'Ship with confidence',
         promoText: 'Unit, E2E, stress, regression and manual testing, with one confidence score.',
       },
+      uploads: {
+        tagline: 'Every file uploaded on Duncit, where it lives and who put it there.',
+        promoTitle: 'Every upload, one place',
+        promoText: 'Browse every image, video and document across ImageKit and the VPS store, with its AI audit and full history.',
+      },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
         promoTitle: 'Ask anything about Duncit',
@@ -971,6 +976,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tutorialTopics: 'Topics',
       featureFlags: 'Feature Flags',
       fields: 'Fields',
+      files: 'Files',
       finance: 'Finance',
       fragments: 'Fragments',
       freeArrangements: 'Free Arrangements',
@@ -1178,6 +1184,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tools: 'Tools',
       transactions: 'Transactions',
       translations: 'Translations',
+      uploadFiles: 'Upload',
       uploadSettings: 'Upload Settings',
       userBackoutRefunds: 'User Backout Refunds',
       userLeads: 'User Leads',
@@ -2486,6 +2493,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         loyalty: 'Loyalty',
         tests: 'Tests',
         intel: 'Duncit Intel',
+        uploads: 'Uploads',
       },
       header: {
         back: 'Back to coworkers',

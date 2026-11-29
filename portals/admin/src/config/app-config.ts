@@ -86,15 +86,9 @@ export const appConfig = {
         { label: 'Logs', labelKey: 'shell.nav.logs', to: '/email-validations/logs', icon: 'receipt' },
       ],
     },
-    {
-      label: 'Upload Settings', labelKey: 'shell.nav.uploadSettings',
-      icon: 'upload',
-      children: [
-        { label: 'Portals Upload Setting', labelKey: 'shell.nav.portalsUploadSetting', to: '/upload-settings/portals', icon: 'tune' },
-        { label: 'Mobile App', labelKey: 'shell.nav.mobileApp', to: '/upload-settings/mobile', icon: 'tune' },
-        { label: 'mWeb Upload Setting', labelKey: 'shell.nav.mwebUploadSetting', to: '/upload-settings/mweb', icon: 'tune' },
-      ],
-    },
+    // Upload Settings moved to the Uploads console (uploads.duncit.com); this
+    // entry opens the page that says so and links there.
+    { label: 'Upload Settings', labelKey: 'shell.nav.uploadSettings', to: '/upload-settings/portals', icon: 'upload' },
     {
       label: 'System', labelKey: 'shell.nav.system',
       icon: 'settings',
@@ -163,22 +157,10 @@ export const appConfig = {
       keywords: ['email', 'validation', 'verify', 'revalidate', 'history', 'log'],
     },
     {
-      label: 'Portals Upload Setting', labelKey: 'shell.nav.portalsUploadSetting',
+      label: 'Upload Settings', labelKey: 'shell.nav.uploadSettings',
       to: '/upload-settings/portals',
-      section: 'Upload Settings', sectionKey: 'shell.nav.uploadSettings',
-      keywords: ['upload', 'crop', 'compression', 'image', 'video', 'formats', 'ai'],
-    },
-    {
-      label: 'Mobile App', labelKey: 'shell.nav.mobileApp',
-      to: '/upload-settings/mobile',
-      section: 'Upload Settings', sectionKey: 'shell.nav.uploadSettings',
-      keywords: ['upload', 'crop', 'compression', 'reel', 'status', 'mobile', 'native', 'app'],
-    },
-    {
-      label: 'mWeb Upload Setting', labelKey: 'shell.nav.mwebUploadSetting',
-      to: '/upload-settings/mweb',
-      section: 'Upload Settings', sectionKey: 'shell.nav.uploadSettings',
-      keywords: ['upload', 'crop', 'compression', 'reel', 'status', 'mweb', 'pwa'],
+      section: 'System', sectionKey: 'shell.nav.system',
+      keywords: ['upload', 'crop', 'compression', 'image', 'video', 'formats', 'moved', 'uploads portal'],
     },
     { label: 'Branding', labelKey: 'shell.nav.branding', to: '/branding', section: 'System', sectionKey: 'shell.nav.system', keywords: ['logo', 'theme', 'identity'] },
     { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', section: 'System', sectionKey: 'shell.nav.system', keywords: ['system', 'config', 'preferences'] },

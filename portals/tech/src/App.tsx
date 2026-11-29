@@ -12,7 +12,7 @@ import ServerInfoPage from './pages/server/ServerInfoPage';
 import DockerPage from './pages/server/DockerPage';
 import TerminalPage from './pages/server/TerminalPage';
 import DataClonePage from './pages/data-clone';
-import MediaOrganizerPage from './pages/media-organizer';
+import MediaOrganizerMovedPage from './pages/media-organizer';
 import AccountDeletionsPage from './pages/account-deletions';
 import DbBackupsPage from './pages/database/backups';
 import DbInfoPage from './pages/database/info';
@@ -78,7 +78,8 @@ export default function App() {
         <Route path="/database/info" element={authed(<DbInfoPage />)} />
         <Route path="/database/backups" element={authed(<DbBackupsPage />)} />
         <Route path="/database/data-clone" element={authed(<DataClonePage />)} />
-        <Route path="/database/media-organizer" element={authed(<MediaOrganizerPage />)} />
+        {/* The Media Organizer moved to the Uploads console; the old address says so and links there. */}
+        <Route path="/database/media-organizer" element={authed(<MediaOrganizerMovedPage />)} />
         <Route path="/server/data-clone" element={<Navigate to="/database/data-clone" replace />} />
         {/* The domain at GoDaddy and the zone behind every *.duncit.com host.
             The old /dns paths still resolve, so a bookmark keeps working. */}

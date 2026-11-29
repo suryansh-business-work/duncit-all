@@ -51,6 +51,8 @@ export const PORTALS = [
   'tests',
   // Duncit Intel: internal business-intelligence chat, connectors and media.
   'intel',
+  // Every uploaded file (ImageKit and the VPS store), upload settings and the media organizer.
+  'uploads',
 ] as const;
 export type PortalKey = (typeof PORTALS)[number];
 

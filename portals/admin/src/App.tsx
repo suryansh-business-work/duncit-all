@@ -14,9 +14,7 @@ import CategoriesPage from './pages/CategoriesPage';
 import LocationsPage from './pages/LocationsPage';
 import LocationSubscriptionsPage from './pages/location-subscriptions';
 import PartnersPage from './pages/PartnersPage';
-import PortalsUploadSettingPage from './pages/upload-settings/PortalsUploadSettingPage';
-import MobileUploadSettingPage from './pages/upload-settings/MobileUploadSettingPage';
-import MwebUploadSettingPage from './pages/upload-settings/MwebUploadSettingPage';
+import UploadSettingsMovedPage from './pages/upload-settings/UploadSettingsMovedPage';
 import BrandingPage from './pages/BrandingPage';
 import BadgesPage from './pages/BadgesPage';
 import SomethingForYouPage from './pages/something-for-you/SomethingForYouPage';
@@ -55,9 +53,10 @@ export default function App() {
                   <Route path="/email-validations/dashboard" element={<EmailValidationsDashboardPage />} />
                   <Route path="/email-validations/logs" element={<EmailValidationLogsPage />} />
                   <Route path="/email-validations" element={<Navigate to="/email-validations/dashboard" replace />} />
-                  <Route path="/upload-settings/portals" element={<PortalsUploadSettingPage />} />
-                  <Route path="/upload-settings/mobile" element={<MobileUploadSettingPage />} />
-                  <Route path="/upload-settings/mweb" element={<MwebUploadSettingPage />} />
+                  {/* Upload Settings moved to the Uploads console; the old addresses say so and link there. */}
+                  <Route path="/upload-settings/portals" element={<UploadSettingsMovedPage to="/settings/portals" />} />
+                  <Route path="/upload-settings/mobile" element={<UploadSettingsMovedPage to="/settings/mobile" />} />
+                  <Route path="/upload-settings/mweb" element={<UploadSettingsMovedPage to="/settings/mweb" />} />
                   <Route path="/branding" element={<BrandingPage />} />
                   <Route path="/rbac/roles" element={<RolesPage />} />
                   <Route path="/profile" element={<ProfilePage />} />

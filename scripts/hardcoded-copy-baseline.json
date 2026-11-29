@@ -323,8 +323,6 @@
   "portals/admin/src/pages/settings-page/TimeSourceSection.tsx": 2,
   "portals/admin/src/pages/SettingsPage.tsx": 1,
   "portals/admin/src/pages/something-for-you/SomethingForYouPage.tsx": 4,
-  "portals/admin/src/pages/upload-settings/AiMonitoringAccordion.tsx": 1,
-  "portals/admin/src/pages/upload-settings/CropPresetsAccordion.tsx": 2,
   "portals/admin/src/pages/user-details-page/contact-action/contact-action.form.ts": 6,
   "portals/admin/src/pages/user-details-page/ContactActionDialog/ContactActionFormContent.tsx": 1,
   "portals/admin/src/pages/user-details-page/ContactActionsSection.tsx": 2,

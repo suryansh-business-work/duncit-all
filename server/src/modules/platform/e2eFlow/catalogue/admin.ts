@@ -86,9 +86,9 @@ export const ADMIN_FLOWS: readonly CatalogueFlow[] = [
         description: 'The sidebar groups every admin route.',
         steps: [
           ['Expand the sidebar', 'Entries: Dashboard; User Management (All Users, Roles); Partners; Membership (Plans, Subscribers); Catalog (Categories, Locations); Engagement (Badges, Something for you); Approvals; Portal Access'],
-          ['Scroll the sidebar', 'Further entries: Upload Settings (Portals Upload Setting, Mobile App, mWeb Upload Setting); Localization (Locales, Translations); System (Branding, Settings, Portal App Setting)'],
+          ['Scroll the sidebar', 'Further entries: Upload Settings (opens the page that says the settings moved to the Uploads console); Localization (Locales, Translations); System (Branding, Settings, Portal App Setting)'],
           ['Click All Users, then Roles', 'Opens /users and /rbac/roles'],
-          ['Click Membership > Subscribers and Upload Settings > Mobile App', 'Opens /membership/subscribers and /upload-settings/mobile'],
+          ['Click Membership > Subscribers and Upload Settings', 'Opens /membership/subscribers and /upload-settings/portals'],
           ['Click System > Portal App Setting', 'Opens /portal-app-settings'],
         ],
       },
@@ -1264,15 +1264,16 @@ export const ADMIN_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'Admin: Upload Settings',
-    description: 'Per-surface upload rules for Portals, the Mobile App and mWeb: size limits, formats, crop presets, compression and AI image monitoring (writes SUPER_ADMIN and TECH_MANAGER).',
+    description: 'Per-surface upload rules for Portals, the Mobile App and mWeb: size limits, formats, crop presets, compression and AI image monitoring (writes SUPER_ADMIN, UPLOADS_MANAGER and TECH_MANAGER). The pages moved to the Uploads console (uploads.duncit.com/settings/portals | mobile | mweb); the old admin addresses show a card linking there, and every step below now runs in the Uploads console.',
     sub_flows: [
       {
         name: 'Open an upload surface',
         description: 'Three pages sharing one layout.',
         steps: [
-          ['Open /upload-settings/portals', 'Heading "Portals Upload Setting" with "Upload rules applied to every MUI portal (Admin, Partners, CRM, Support, …)." and a skeleton while loading'],
+          ['Open /upload-settings/portals in Admin', 'Card "Upload Settings moved" with an Open button to uploads.duncit.com/settings/portals'],
+          ['Open /settings/portals in the Uploads console', 'Heading "Portals Upload Setting" with "Upload rules applied to every MUI portal (Admin, Partners, CRM, Support, …)." and a skeleton while loading'],
           ['Read the accordions', '"Maximum upload sizes & formats" (expanded), "Image crop resolution settings", "Compression (sharp images · FFmpeg videos)" and "AI image monitoring"'],
-          ['Open /upload-settings/mobile and /upload-settings/mweb', 'Headings "Mobile App Upload Setting" and "mWeb Upload Setting" with their own saved values'],
+          ['Open /settings/mobile and /settings/mweb in the Uploads console', 'Headings "Mobile App Upload Setting" and "mWeb Upload Setting" with their own saved values'],
         ],
       },
       {

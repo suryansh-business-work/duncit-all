@@ -51,8 +51,9 @@ The copies are now re-export shims — `app/mweb/src/components/MediaPickerDialo
 `export { default } from '@duncit/media-picker';`. The admin and onboarding portals no longer
 keep one: their only caller was `MediaPickerField`, which lives here now.
 The GraphQL documents live here too (`UPLOAD_IMAGE`, `GET_IMAGEKIT_AUTH`, `UPLOAD_SETTINGS`), so
-a portal never hand-rolls the upload mutation; `portals/admin/src/pages/upload-settings/queries.ts`
-re-exports `UPLOAD_SETTINGS` rather than declaring it again.
+a portal never hand-rolls the upload mutation. The Upload Settings pages now live in the Uploads
+console (`portals/uploads/src/pages/upload-settings/`), and that portal reads the settings
+through the same documents instead of declaring them again.
 
 ## Use it
 

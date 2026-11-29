@@ -40,6 +40,7 @@ import { VENUE_RENTALS_BUNDLE } from './bundles/venue-rentals';
 import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
 import { MCP_BUNDLE } from './bundles/mcp';
+import { UPLOADS_BUNDLE } from './bundles/uploads';
 import { LOYALTY_BUNDLE } from './bundles/loyalty';
 import { TESTS_BUNDLE } from './bundles/tests';
 import { TESTS_UNIT_BUNDLE } from './bundles/tests-unit';
@@ -162,6 +163,7 @@ export {
   VENUE_PRICING_BUNDLE,
   GIG_JOBS_BUNDLE,
   MCP_BUNDLE,
+  UPLOADS_BUNDLE,
   LOYALTY_BUNDLE,
   TESTS_BUNDLE,
   TESTS_UNIT_BUNDLE,
@@ -216,6 +218,25 @@ export const LOYALTY_CONSOLE_CATALOGUE: NestedCatalogue = {
   },
 };
 
+const adminBranch = (key: string) => catalogueBranch(catalogueBranch(ADMIN_BUNDLE, 'admin'), key);
+const adminCategories = adminBranch('categories');
+
+/**
+ * What the Uploads console ships: its own `uploads` namespace, plus the keys of
+ * the screens that moved in — Upload Settings from Admin (`admin.uploads.*`,
+ * and the crop preset's Width / Height labels) and the Media Organizer from
+ * Tech (`tech.mediaOrganizer.*`) — so every translation stored for them still
+ * applies.
+ */
+export const UPLOADS_CONSOLE_CATALOGUE: NestedCatalogue = {
+  ...UPLOADS_BUNDLE,
+  admin: {
+    uploads: adminBranch('uploads'),
+    categories: { iconWidth: adminCategories.iconWidth ?? '', iconHeight: adminCategories.iconHeight ?? '' },
+  },
+  tech: { mediaOrganizer: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'mediaOrganizer') },
+};
+
 /** Every client bundle, by the surface that ships it. */
 export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   admin: ADMIN_BUNDLE,
@@ -259,6 +280,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   venuePricing: VENUE_PRICING_BUNDLE,
   gigJobs: GIG_JOBS_BUNDLE,
   mcp: MCP_BUNDLE,
+  uploads: UPLOADS_BUNDLE,
   loyalty: LOYALTY_BUNDLE,
   tests: TESTS_BUNDLE,
   testsUnit: TESTS_UNIT_BUNDLE,

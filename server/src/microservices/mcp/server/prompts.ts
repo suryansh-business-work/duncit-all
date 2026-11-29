@@ -202,14 +202,22 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       { name: 'max_score', description: 'Leads scoring at most this. Default 59.99.' },
       { name: 'city', description: 'Only one city.' },
     ],
-    tools: ['search_crm_leads', 'get_lead_quality_details', 'verify_lead_evidence', 'calculate_lead_quality_score'],
+    tools: [
+      'search_crm_leads',
+      'get_lead_quality_details',
+      'get_lead_verification_diagnostics',
+      'get_social_profile_intelligence',
+      'preview_lead_quality_recalculation',
+      'verify_lead_evidence',
+      'calculate_lead_quality_score',
+    ],
     render: (args) =>
       lines(
         `Review the quality of my CRM leads${promptValue(args.lead_type) ? ` of type ${promptValue(args.lead_type)}` : ''}${promptValue(args.city) ? ` in ${promptValue(args.city)}` : ''} scoring at most ${promptValue(args.max_score) ?? '59.99'}.`,
         `1. Call search_crm_leads with max_score ${promptValue(args.max_score) ?? '59.99'}${promptValue(args.lead_type) ? `, lead_types [${promptValue(args.lead_type)}]` : ''}${promptValue(args.city) ? `, city ${promptValue(args.city)}` : ''}, sort SCORE_ASC, page_size 50.`,
         '2. Summarise how many leads, by type and qualification, and which gates fail most often.',
-        '3. For the leads I pick, read get_lead_quality_details and list each criterion with maximum, earned and status, and what is still missing.',
-        '4. Research missing items on public pages you can open and record them with verify_lead_evidence (source_url required for VERIFIED). Use calculate_lead_quality_score with run_external_checks true only when I ask to reverify.',
+        '3. For the leads I pick, read get_lead_quality_details and get_lead_verification_diagnostics: list each criterion with maximum, earned and status, what is still missing, and any diagnostics. An API diagnostic (rate limit, expired token, missing permission) is not a quality problem — say so plainly.',
+        '4. Research missing items on public pages you can open — get_social_profile_intelligence reads the lead\'s Instagram posts with their permalinks — and record what you confirm with verify_lead_evidence (source_url required for VERIFIED). Use calculate_lead_quality_score with run_external_checks true (or deep true) only when I ask to reverify, and show me preview_lead_quality_recalculation first.',
         '5. Never change a lead\'s own details here and never invent evidence.',
         DATA_RULE
       ),

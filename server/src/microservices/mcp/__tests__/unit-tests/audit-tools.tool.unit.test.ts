@@ -28,18 +28,20 @@ const audit = async (args: Record<string, unknown> = {}, options: Parameters<typ
 describe('mcp_audit_tools — the catalog', () => {
   it('counts every tool by kind and risk', async () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
-    // 9 platform tools + 13 CRM lead research tools (PRD 31) + move_crm_leads are curated.
-    expect(report.total_tools).toBe(36);
-    expect(report.by_kind).toEqual({ CURATED: 23, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 21, WRITE: 12, DESTRUCTIVE: 3 });
+    // 9 platform tools + 13 CRM lead research tools (PRD 31) + move_crm_leads
+    // + 3 read-only Lead Quality V2 tools (social intelligence, diagnostics, preview) are curated.
+    expect(report.total_tools).toBe(39);
+    expect(report.by_kind).toEqual({ CURATED: 26, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 24, WRITE: 12, DESTRUCTIVE: 3 });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
     // + add_qualified_leads, cancel_lead_search_job and move_crm_leads.
     expect(report.needing_confirmation).toBe(6);
-    // + discover_external_leads and retry_lead_search_job (Serper, Instagram).
-    expect(report.reaching_outside_duncit).toBe(4);
+    // + discover_external_leads and retry_lead_search_job (Serper, Instagram),
+    // + get_social_profile_intelligence and preview_lead_quality_recalculation (Instagram Business Discovery).
+    expect(report.reaching_outside_duncit).toBe(6);
   });
 
   it('reports every category, with its risk split and where it is served', async () => {

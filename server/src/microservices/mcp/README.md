@@ -170,16 +170,32 @@ duplicate guards, history and audit are identical to the console.
 | `cancel_lead_search_job` / `retry_lead_search_job` | `cancelCrmLeadDiscovery` / `retryCrmLeadDiscovery` | Cancel needs `mcp_confirm`; only the starter can cancel. |
 | `save_lead_candidates` | `saveCrmLeadCandidates` | Leads the AI researched itself; refused without a public source link; duplicates queued as DUPLICATE. |
 | `verify_lead_evidence` | `recordCrmLeadEvidence` / `verifyCrmLeadCandidateEvidence` | VERIFIED needs evidence + source link (from MCP); FAILED needs a reason; there is no way to set a score directly. |
-| `calculate_lead_quality_score` | `recalculateCrmLeadQuality` | `run_external_checks` = reverify (Instagram, Google Maps, website). |
+| `calculate_lead_quality_score` | `recalculateCrmLeadQuality` | `run_external_checks` = reverify (Instagram, Google Maps, website); `deep` = Deep Verification (Instagram read afresh with more posts, findings stored). An API problem keeps the evidence the lead already had. |
 | `check_lead_duplicates` | `checkCrmLeadDuplicates` | Phone, email, website and Instagram against every CRM lead and the queue. |
-| `get_lead_quality_details` | `crmLeadQuality` / `crmLeadCandidate` | Score, gates, criterion-wise table, item keys, evidence with sources. |
+| `get_lead_quality_details` | `crmLeadQuality` / `crmLeadCandidate` | Score, gates, criterion-wise table, item keys, evidence with sources and provenance (provider, method, confidence, freshness, conflicts), completeness and diagnostics. |
 | `add_qualified_leads` | `approveCrmLeadCandidates` | Needs `mcp_confirm`. Only QUALIFIED, non-duplicate candidates unless `allow_unqualified`. |
-| `recalculate_lead_scores` | `recalculateCrmLeadQualityScores` | Background job (kind `LEAD_QUALITY_RECALC`). |
+| `recalculate_lead_scores` | `recalculateCrmLeadQualityScores` | Background job (kind `LEAD_QUALITY_RECALC`); `run_external_checks` = bulk reverification, `deep` = bulk Deep Verification. |
 | `get_lead_quality_settings` | `crmLeadQualitySettings` | The published scoring model (criteria, sub-criteria keys, gates, bands). |
 
 The derived tools for the same API (`crm_save_crm_lead_quality_draft`, `crm_publish_crm_lead_quality_config`
 — confirm required, it rescores every lead of the type — `crm_delete_crm_lead_quality_draft`, …) stay
 available for settings work; they meet the same 100% rule as the console.
+
+### Lead Quality V2 — Social Intelligence and diagnostics (`tools/crm/lead-intel.tools.ts`)
+
+All three are read-only and run the console's own queries as the person. Writes stay with `calculate_lead_quality_score`,
+`recalculate_lead_scores` and `verify_lead_evidence`. An API diagnostic (rate limit, expired token, missing permission,
+Meta outage) is never reported as poor lead quality, and Meta 110/2207013 (personal account or wrong username) never
+makes a profile "fake".
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `get_social_profile_intelligence` | `marketingSocialProfileIntelligence` | Gateway, `crm`, `marketing`. Profile, recent media (paged, `post_filter` ALL / EVENTS / OWN_EVENTS / PROMOTIONS) with captions, hashtags, booking links, prices, permalinks and counts (null = not sent, never 0), engagement, event evidence and findings. Covers recent media, engagement analysis and event evidence. `refresh` spends a Business Discovery request. |
+| `get_lead_verification_diagnostics` | `crmLeadQuality` | Gateway, `crm`. Diagnostics, completeness, and the evidence gaps: open items with the findings that could support them, out-of-date evidence, decisions a check disagrees with. |
+| `preview_lead_quality_recalculation` | `previewCrmLeadQuality` / `previewCrmLeadQualityBulk` | Gateway, `crm`. Nothing is saved. One lead (optionally with external or deep checks) or many leads from stored evidence and stored Instagram reads only; `use_draft` scores with the draft model. |
+
+The Social Intelligence settings and health (`marketingSocialIntelSettings`, `saveMarketingSocialIntelSettings`,
+`marketingSocialIntelHealth`) are derived tools on the `marketing` connector.
 
 ### Move leads (`tools/crm/lead-move.tools.ts`)
 

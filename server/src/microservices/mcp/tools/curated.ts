@@ -21,6 +21,7 @@ import {
 } from './crm/lead-discovery.tools';
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
 import { moveCrmLeadsTool } from './crm/lead-move.tools';
+import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
 import type { CuratedTool } from './tool.types';
 
 /** Every hand-written tool. The rest of the catalog is derived from the API (catalog/build.ts). */
@@ -50,4 +51,8 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getLeadQualitySettingsTool,
   // CRM leads filed under the wrong type: Marketing › Tools › Move leads.
   moveCrmLeadsTool,
+  // Lead Quality V2: Social Intelligence and verification diagnostics (all read-only).
+  getSocialProfileIntelligenceTool,
+  getLeadVerificationDiagnosticsTool,
+  previewLeadQualityRecalculationTool,
 ];

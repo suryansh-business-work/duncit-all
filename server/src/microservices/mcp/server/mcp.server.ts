@@ -73,7 +73,7 @@ export const REEL_EXPORT_RULE =
 
 /** How to find, research and score CRM leads — given where the lead tools are listed. */
 export const LEAD_RESEARCH_RULE =
-  'CRM leads: search existing ones with search_crm_leads; find new ones with discover_external_leads and follow it with get_lead_search_job_status, or research them yourself and queue them with save_lead_candidates; record what you verified with verify_lead_evidence; add to the CRM only with add_qualified_leads after the user says yes. Scores come only from the published Lead Quality Score model (get_lead_quality_settings) and evidence with public source links — never invent leads, contacts, scores or evidence.';
+  'CRM leads: search existing ones with search_crm_leads; find new ones with discover_external_leads and follow it with get_lead_search_job_status, or research them yourself and queue them with save_lead_candidates; record what you verified with verify_lead_evidence; add to the CRM only with add_qualified_leads after the user says yes. Scores come only from the published Lead Quality Score model (get_lead_quality_settings) and evidence with public source links — never invent leads, contacts, scores or evidence. Before reverifying, read get_lead_verification_diagnostics and preview the change with preview_lead_quality_recalculation; an API diagnostic is never a lead-quality finding.';
 
 export function createMcpServer(session: CallSession): Server {
   const label = findEndpoint(session.endpoint)?.label ?? 'Gateway';

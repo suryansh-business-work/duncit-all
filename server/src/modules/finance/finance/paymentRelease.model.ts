@@ -76,6 +76,9 @@ export interface IPaymentReleaseBreakdown {
   /** The agreed offer's model and rate. Absent on older docs and bookings made before offers. */
   venue_agreed_model?: string | null;
   venue_agreed_rate?: number | null;
+  /** The venue booking's pricing switches, frozen at completion. Absent on older docs = both on top. */
+  venue_gst_inclusive?: boolean;
+  venue_commission_inclusive?: boolean;
   /** Whether venue_bill set the venue's money (false = recorded as evidence
    * only). Absent on releases written before this was recorded. */
   venue_bill_applied?: boolean | null;
@@ -167,6 +170,8 @@ const releaseBreakdownSchema = new Schema<IPaymentReleaseBreakdown>(
     venue_extra_amount: { type: Number, default: 0 },
     venue_agreed_model: { type: String, default: null },
     venue_agreed_rate: { type: Number, default: null },
+    venue_gst_inclusive: { type: Boolean, default: false },
+    venue_commission_inclusive: { type: Boolean, default: false },
     venue_bill_applied: { type: Boolean, default: null },
     funding_shortfall: { type: Number, default: 0, min: 0 },
   },

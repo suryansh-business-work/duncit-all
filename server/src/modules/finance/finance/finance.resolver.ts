@@ -14,6 +14,7 @@ import { paymentReleaseService } from './paymentRelease.service';
 import { paymentReleaseGroupService } from './paymentReleaseGroup.service';
 import { computePodSettlement, venueUsageOf } from './settlement.service';
 import { breakdownService } from './breakdown.service';
+import { inclusionDefaults, inclusionOut, inclusionPatch, type InclusionOverride } from './pricingInclusion';
 import { podCancellationService, type PodCancelKind } from './podCancellation.service';
 import { isRazorpayConfigured } from '@modules/finance/payment/razorpay.gateway';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -38,6 +39,10 @@ const POD_BREAKDOWN_READ = new Set<string>([...ADMIN_POD, FINANCE_READER]);
 // reads the global default those commission fields seed from — the same role
 // set host.resolver guards the review mutations with, plus finance itself.
 const COMMISSION_DEFAULT_READ = [...ADMIN_RW, 'ZONAL_ADMIN', 'ONBOARDING_MANAGER'];
+// A host's venue-offer pricing switches: whoever sets a host's commission
+// (setHostDeductions), and the host themself for their own.
+const HOST_PRICING_STAFF = [...ADMIN_RW, 'ONBOARDING_MANAGER'];
+const HOST_SELF = ['HOST'];
 
 async function assertPodActor(ctx: GraphQLContext, podId: string) {
   const user = requireAuth(ctx);
@@ -58,6 +63,9 @@ const toPub = (d: IFinanceSettings) => ({
   default_host_commission_pct: d.default_host_commission_pct,
   default_venue_share_pct: d.default_venue_share_pct,
   default_venue_commission_pct: d.default_venue_commission_pct,
+  // A settings document written before the switches reads Inclusive.
+  venue_gst_inclusive: inclusionDefaults(d).gst_inclusive,
+  venue_commission_inclusive: inclusionDefaults(d).commission_inclusive,
   default_product_commission_pct: d.default_product_commission_pct,
   default_club_admin_pct: d.default_club_admin_pct,
   default_backout_deduction_pct: d.default_backout_deduction_pct,
@@ -172,6 +180,17 @@ export const financeResolvers = {
       requireRole(ctx, COMMISSION_DEFAULT_READ);
       const doc = await getFinanceSettings();
       return doc.default_venue_commission_pct;
+    },
+    venuePricingInclusionDefaults: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireAuth(ctx);
+      return inclusionDefaults(await getFinanceSettings());
+    },
+    myVenuePricingInclusion: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, HOST_SELF);
+      const doc = await UserModel.findById(user.id)
+        .select('finance.venue_gst_inclusive finance.venue_commission_inclusive')
+        .lean<{ finance?: InclusionOverride | null }>();
+      return inclusionOut(doc?.finance);
     },
     defaultClubAdminCommissionPct: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, COMMISSION_DEFAULT_READ);
@@ -475,5 +494,35 @@ export const financeResolvers = {
       });
       return true;
     },
+    setHostPricingInclusion: async (
+      _p: unknown,
+      args: { user_id: string; input: Record<string, unknown> },
+      ctx: GraphQLContext
+    ) => {
+      // The same desks that set a host's commission, in their own city.
+      requireRole(ctx, HOST_PRICING_STAFF);
+      if (!Types.ObjectId.isValid(args.user_id)) {
+        throw new GraphQLError('Invalid user', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
+      await assertUserFinanceScope(ctx, HOST_PRICING_STAFF, args.user_id);
+      return writeHostInclusion(args.user_id, args.input);
+    },
+    setMyVenuePricingInclusion: async (_p: unknown, args: { input: Record<string, unknown> }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, HOST_SELF);
+      return writeHostInclusion(user.id, args.input);
+    },
   },
 };
+
+/**
+ * Writes a host's venue-offer pricing switches (User.finance) and records the
+ * change in the user change log, before-image first — as setHostDeductions does.
+ */
+async function writeHostInclusion(userId: string, input: Record<string, unknown>) {
+  const patch = inclusionPatch(input, 'finance.');
+  const before = await UserModel.findByIdAndUpdate(userId, { $set: patch });
+  if (!before) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
+  const after = await UserModel.findById(userId).lean<{ finance?: InclusionOverride | null }>();
+  await userAuditService.record({ userId, before, after });
+  return inclusionOut(after?.finance);
+}

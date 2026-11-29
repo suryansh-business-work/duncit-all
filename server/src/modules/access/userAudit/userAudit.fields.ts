@@ -75,6 +75,8 @@ export const TRACKED_USER_FIELDS: readonly TrackedUserField[] = [
   // Payout overrides
   { path: 'finance.host_share_pct', label: 'Host Share %' },
   { path: 'finance.host_commission_pct', label: 'Host Commission %' },
+  { path: 'finance.venue_gst_inclusive', label: 'Offer Price Includes Venue GST' },
+  { path: 'finance.venue_commission_inclusive', label: 'Offer Price Includes Duncit Commission' },
 ];
 
 /**

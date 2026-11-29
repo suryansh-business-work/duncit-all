@@ -315,10 +315,15 @@ const activitySchema = new Schema(
 // host_commission_pct = the commission Duncit takes from that slice. Set per
 // host from Admin → user details; 0 on either falls back to the global
 // default_host_share_pct / default_host_commission_pct at settlement time.
+// venue_gst_inclusive / venue_commission_inclusive = whether the venue offers
+// this host sends already include the venue's GST / Duncit's commission
+// (finance/pricingInclusion); null = the venue's own switch, then Finance's.
 const userFinanceSchema = new Schema(
   {
     host_share_pct: { type: Number, default: 0, min: 0, max: 100 },
     host_commission_pct: { type: Number, default: 0, min: 0, max: 100 },
+    venue_gst_inclusive: { type: Boolean, default: null },
+    venue_commission_inclusive: { type: Boolean, default: null },
   },
   { _id: false }
 );

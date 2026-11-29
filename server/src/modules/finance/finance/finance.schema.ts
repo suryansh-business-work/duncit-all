@@ -60,6 +60,10 @@ export const financeTypeDefs = /* GraphQL */ `
     default_host_commission_pct: Float!
     default_venue_share_pct: Float!
     default_venue_commission_pct: Float!
+    "Default for venue offers: true = an offered price already includes the venue's GST (extracted), false = GST is added on top. A venue's or host's own switch wins."
+    venue_gst_inclusive: Boolean!
+    "Default for venue offers: true = Duncit's venue commission comes out of the offered price, false = it is added on top. A venue's or host's own switch wins."
+    venue_commission_inclusive: Boolean!
     default_product_commission_pct: Float!
     default_club_admin_pct: Float!
     default_backout_deduction_pct: Float!
@@ -83,6 +87,30 @@ export const financeTypeDefs = /* GraphQL */ `
     invoice_logo_url: String!
     invoice_templates: InvoiceTemplates!
     updated_at: String!
+  }
+
+  """
+  Finance › Default Deductions for venue offers: whether a price offered for a
+  venue already includes the venue's GST and Duncit's venue commission, when
+  neither the host nor the venue sets its own switch.
+  """
+  type VenuePricingInclusionDefaults {
+    gst_inclusive: Boolean!
+    commission_inclusive: Boolean!
+  }
+
+  "One host's (or venue's) own venue-offer pricing switches. null = follow the next level: host → venue → Finance's default."
+  type VenuePricingInclusion {
+    "true = the offered price already includes the venue's GST, false = GST is added on top, null = follow the next level."
+    venue_gst_inclusive: Boolean
+    "true = Duncit's commission comes out of the offered price, false = it is added on top, null = follow the next level."
+    venue_commission_inclusive: Boolean
+  }
+
+  "Venue-offer pricing switches to write. Each field sent is written — true, false, or null to follow the next level; one left out is unchanged. Send at least one."
+  input VenuePricingInclusionInput {
+    venue_gst_inclusive: Boolean
+    venue_commission_inclusive: Boolean
   }
 
   "How GST meets a venue food price: already inside it, or added on top."
@@ -122,6 +150,10 @@ export const financeTypeDefs = /* GraphQL */ `
     default_host_commission_pct: Float
     default_venue_share_pct: Float
     default_venue_commission_pct: Float
+    "Venue-offer default: the offered price includes the venue's GST (true) or GST is added on top (false)."
+    venue_gst_inclusive: Boolean
+    "Venue-offer default: Duncit's venue commission comes out of the offered price (true) or is added on top (false)."
+    venue_commission_inclusive: Boolean
     default_product_commission_pct: Float
     default_club_admin_pct: Float
     default_backout_deduction_pct: Float
@@ -235,6 +267,10 @@ export const financeTypeDefs = /* GraphQL */ `
     "The agreed offer's model (VenueOfferModel) and rate; null on older releases and bookings made before offers."
     venue_agreed_model: String
     venue_agreed_rate: Float
+    "The venue booking's GST sat inside its agreed price — frozen at completion (false on older releases: added on top)."
+    venue_gst_inclusive: Boolean!
+    "Duncit's venue commission came out of the agreed price and any bill or extras — frozen at completion (false on older releases: added on top)."
+    venue_commission_inclusive: Boolean!
     """
     True when venue_bill set the venue's money; false when it was recorded as
     evidence only and the booked price stood. Null on releases written before
@@ -557,6 +593,10 @@ export const financeTypeDefs = /* GraphQL */ `
     "The agreed offer's pricing model (VenueOfferModel) and rate; null for a booking made before offers."
     venue_agreed_model: String
     venue_agreed_rate: Float
+    "The venue booking's GST sat inside its agreed price (false = added on top, or no frozen booking)."
+    venue_gst_inclusive: Boolean!
+    "Duncit's venue commission came out of the agreed price, and out of any bill or extra charges paid (false = added on top of them)."
+    venue_commission_inclusive: Boolean!
     gst_pct: Float!
     host_commission_pct: Float!
     venue_commission_pct: Float!
@@ -747,6 +787,14 @@ export const financeTypeDefs = /* GraphQL */ `
     """
     defaultVenueCommissionPct: Float!
     """
+    Finance's default venue-offer pricing switches — what a venue's or host's
+    switch left at "follow the default" means today. Any signed-in user: the
+    venue and host settings pages say it in their hints.
+    """
+    venuePricingInclusionDefaults: VenuePricingInclusionDefaults!
+    "The signed-in host's own venue-offer pricing switches (HOST role)."
+    myVenuePricingInclusion: VenuePricingInclusion!
+    """
     The same, for Club Admins — the Onboarding console's Review Club Admin
     dialog seeds its Pay Commission field from this, so a reviewer opens on the
     cut a club admin is actually paid when they carry no override of their own.
@@ -797,7 +845,7 @@ export const financeTypeDefs = /* GraphQL */ `
       venue_amount: Float
       "FREE returns an all-zero projection with is_free: true. Omitted = the paid projection."
       pod_type: PodType
-      "An instant booking: the quote's platform_fee, charged on top of venue_amount (then the quote's venue_payout) and borne by the host."
+      "A venue quote's platform_fee, carried apart from venue_amount (then the quote's venue_payout) and borne by the host's side. venue_amount + this = the quote's total, whether the quote holds the commission inside its price (commission_inclusive) or adds it on top."
       venue_commission_on_top: Float
       "The fewest guests the venue booking allows (host's seat included): adds the projection at that count as minimum."
       min_spots: Int
@@ -885,5 +933,14 @@ export const financeTypeDefs = /* GraphQL */ `
     completePodSettlement(input: CompletePodInput!): PodSettlementResult!
     # Per-host commission override (0 = inherit the global default).
     setHostDeductions(user_id: ID!, host_commission_pct: Float!): Boolean!
+    """
+    A host's venue-offer pricing switches, set by staff (Finance and the
+    Onboarding / Hosts consoles, in their city). Each field sent is written —
+    true, false, or null to follow the venue's own switch, then Finance's
+    default; one left out is unchanged. Offers already sent keep theirs.
+    """
+    setHostPricingInclusion(user_id: ID!, input: VenuePricingInclusionInput!): VenuePricingInclusion!
+    "The signed-in host sets their own venue-offer pricing switches (HOST role); same rules as setHostPricingInclusion."
+    setMyVenuePricingInclusion(input: VenuePricingInclusionInput!): VenuePricingInclusion!
   }
 `;

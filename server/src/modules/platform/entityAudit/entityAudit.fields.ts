@@ -130,6 +130,8 @@ const VENUE_FIELDS: readonly DiffField[] = [
   // Money
   { path: 'venue_share_pct', label: 'Venue Share %' },
   { path: 'venue_commission_pct', label: 'Venue Commission %' },
+  { path: 'venue_gst_inclusive', label: 'Offer Price Includes Venue GST' },
+  { path: 'venue_commission_inclusive', label: 'Offer Price Includes Duncit Commission' },
 
   // How it operates
   { path: 'settings.operating_hours.open', label: 'Opens At' },

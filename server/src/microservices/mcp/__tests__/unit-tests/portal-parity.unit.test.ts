@@ -34,10 +34,29 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-/** Every gql document in a file. Interpolated fragments are dropped: only the root fields matter here. */
+const INTERPOLATION = /\$\{[^}]*\}/g;
+
+/**
+ * One document with its interpolations dropped: only the root fields matter
+ * here. A fragment appended after the operation simply goes; fields spliced
+ * inside a selection (`field { ${FIELDS} }`) would leave it empty, so that
+ * shape is read again with a stand-in field.
+ */
+function parseDocument(body: string): DocumentNode {
+  try {
+    return parse(body.replaceAll(INTERPOLATION, ''));
+  } catch {
+    return parse(body.replaceAll(INTERPOLATION, '__typename'));
+  }
+}
+
+/**
+ * Every gql document in a file. A `gql` written as inline code in a comment
+ * (a backtick or a letter right before it) is not a template, so it is skipped.
+ */
 function documentsIn(file: string): DocumentNode[] {
   const text = fs.readFileSync(file, 'utf8');
-  return [...text.matchAll(/gql`([\s\S]*?)`/g)].map((match) => parse(match[1].replaceAll(/\$\{[^}]*\}/g, '')));
+  return [...text.matchAll(/(?<![\w`])gql`([\s\S]*?)`/g)].map((match) => parseDocument(match[1]));
 }
 
 /** The root fields of a document's queries and mutations, as `KIND:field`. */

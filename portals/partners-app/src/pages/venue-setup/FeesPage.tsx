@@ -18,7 +18,7 @@ export default function FeesPage() {
         <Stack spacing={2.5} key={venue.id}>
           <VenueBookingOffers venueId={venue.id} />
           <VenuePricingPartEditor venueId={venue.id} part="fees" />
-          <VenuePricingInclusionSection venueId={venue.id} />
+          <VenuePricingInclusionSection venue={venue} />
         </Stack>
       )}
     </VenueSetupPage>

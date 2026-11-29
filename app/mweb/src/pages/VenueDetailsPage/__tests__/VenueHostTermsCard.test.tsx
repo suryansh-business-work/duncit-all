@@ -56,7 +56,8 @@ describe('VenueHostTermsCard', () => {
     expect(screen.getByTestId('venue-host-terms-cleaningFee')).toHaveTextContent('Cleaning fee ₹500.00');
     expect(screen.getByTestId('venue-host-terms-petFee')).toHaveTextContent('Pet fee ₹250.00, only when pets come');
     expect(screen.getByTestId('venue-host-terms-deposit')).toHaveTextContent('Refundable deposit ₹2,000.00, settled at the venue');
-    expect(screen.getByTestId('venue-host-terms-gst')).toHaveTextContent('GST is added to the venue’s price');
+    // The GST may sit inside the offered price or on top (venue-offer pricing switches), so the card only says it is charged.
+    expect(screen.getByTestId('venue-host-terms-gst')).toHaveTextContent('This venue charges GST on its price');
 
     fireEvent.click(screen.getByRole('button', { name: 'Pick This Venue for Pod' }));
     expect(navigate).toHaveBeenCalledWith('/create-pod?pick_venue=v1');

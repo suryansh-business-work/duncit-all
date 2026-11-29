@@ -142,7 +142,8 @@ describe('createPod economics guard', () => {
     const slot = await VenueSlotModel.findById(slotId);
     expect(slot!.status).toBe('BOOKED');
     expect(String(slot!.booked_by_pod_id)).toBe(pod!.id);
-    expect(slot!.price_snapshot).toMatchObject({ venue_price: 300, venue_payout: 300 });
+    // Frozen with Finance's default switches: Duncit's 10% (30) comes out of the slot's ₹300.
+    expect(slot!.price_snapshot).toMatchObject({ quoted_price: 300, commission_inclusive: true, venue_price: 270, venue_payout: 270, platform_fee: 30, total: 300 });
   });
 });
 
@@ -177,7 +178,8 @@ describe('hostResubmitPod economics guard', () => {
     const slot = await VenueSlotModel.findById(slotId);
     expect(slot!.status).toBe('BOOKED');
     expect(String(slot!.booked_by_pod_id)).toBe(String(pod._id));
-    expect(slot!.price_snapshot).toMatchObject({ venue_payout: 300 });
+    // Duncit's default 10% inside the slot's ₹300.
+    expect(slot!.price_snapshot).toMatchObject({ quoted_price: 300, venue_payout: 270, total: 300 });
   });
 
   it('applies the guard to merged values when the resubmission changes the price', async () => {

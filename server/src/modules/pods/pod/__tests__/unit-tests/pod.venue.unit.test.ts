@@ -58,6 +58,7 @@ import {
   resolveSlotForCreate,
   venueApprovalForCreate,
   bookOrHoldSlotForPod,
+  leadHostOf,
 } from '../../pod.venue';
 import { UserModel } from '@modules/access/user/user.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
@@ -866,7 +867,8 @@ describe('bookOrHoldSlotForPod', () => {
     await bookOrHoldSlotForPod(pod, { ...slot, owner_user_id: USER }, false);
 
     expect(slotSvc.bookForPod).toHaveBeenCalledWith(SLOT, VENUE, String(podId));
-    expect(freezePrice).toHaveBeenCalledWith(SLOT, 0);
+    // Frozen with the lead host's pricing switches (finance/pricingInclusion).
+    expect(freezePrice).toHaveBeenCalledWith(SLOT, 0, USER);
     expect(slotSvc.holdForPod).not.toHaveBeenCalled();
     await flush();
     expect(instantNotice).not.toHaveBeenCalled();
@@ -884,7 +886,7 @@ describe('bookOrHoldSlotForPod', () => {
     await bookOrHoldSlotForPod(pod, slot, false);
     await flush();
 
-    expect(freezePrice).toHaveBeenCalledWith(SLOT, 12);
+    expect(freezePrice).toHaveBeenCalledWith(SLOT, 12, USER);
     expect(instantNotice).toHaveBeenCalledWith(pod, frozen, '');
     expect(slotSvc.holdForPod).not.toHaveBeenCalled();
     expect(pod.deleteOne).not.toHaveBeenCalled();
@@ -936,5 +938,20 @@ describe('bookOrHoldSlotForPod', () => {
     slotSvc.bookForPod.mockRejectedValue(conflict);
     await expect(bookOrHoldSlotForPod(own, slot, false)).rejects.toBe(conflict);
     expect(own.deleteOne).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('leadHostOf', () => {
+  it("is the pod's first host, whose venue-offer pricing switches price its booking", () => {
+    const lead = new Types.ObjectId();
+    expect(leadHostOf([lead, new Types.ObjectId()])).toBe(String(lead));
+    expect(leadHostOf([USER])).toBe(USER);
+  });
+
+  it('is nobody for a pod without hosts', () => {
+    expect(leadHostOf([])).toBeNull();
+    expect(leadHostOf(null)).toBeNull();
+    expect(leadHostOf(undefined)).toBeNull();
+    expect(leadHostOf([null])).toBeNull();
   });
 });

@@ -181,7 +181,8 @@ describe('creating a free physical pod', () => {
     const pricedSlot = (await VenueSlotModel.findById(priced.id))!;
     expect(pricedSlot.status).toBe('BOOKED');
     expect(String(pricedSlot.booked_by_pod_id)).toBe(String(pod._id));
-    expect(pricedSlot.price_snapshot).toMatchObject({ venue_payout: 900 });
+    // Finance's default switches: Duncit's 10% (90) comes out of the slot's ₹900.
+    expect(pricedSlot.price_snapshot).toMatchObject({ quoted_price: 900, venue_payout: 810, total: 900 });
     // The seat it moved off goes back on sale.
     expect((await VenueSlotModel.findById(freeSlot))!.status).toBe('AVAILABLE');
     expect(await venueSlotService.listRequests(ownerId)).toEqual([]);
@@ -269,17 +270,18 @@ describe('creating a free physical pod', () => {
     expect(pod).toMatchObject({ venue_approval_status: 'APPROVED', is_active: true });
     const slot = (await VenueSlotModel.findById(slotId))!;
     expect(slot.status).toBe('BOOKED');
-    // The venue gets exactly its price; Duncit's commission rides on top.
+    // Frozen with Finance's default switches: the pod pays the slot's price and
+    // Duncit's 10% commission comes out of it, so the venue is paid the rest.
     const snapshot = slot.price_snapshot!;
-    expect(snapshot).toMatchObject({ venue_price: 300, venue_payout: 300 });
+    expect(snapshot).toMatchObject({ quoted_price: 300, commission_inclusive: true, platform_fee_pct: 10, venue_price: 270, venue_payout: 270 });
     expect(snapshot.platform_fee).toBeCloseTo((300 * snapshot.platform_fee_pct) / 100, 2);
-    expect(snapshot.total).toBeCloseTo(300 + snapshot.platform_fee, 2);
+    expect(snapshot.total).toBeCloseTo(300, 2);
 
     await settle();
     expect(slotEmail).not.toHaveBeenCalled();
     const note = notifyCreate.mock.calls.find(([arg]) => arg.title === 'New booking confirmed')?.[0];
     expect(note).toMatchObject({ target_user_ids: [ownerId] });
-    expect(note.body).toContain('You receive ₹300.');
+    expect(note.body).toContain('You receive ₹270.');
     expect(note.body).not.toMatch(NOTICE);
     // Booked outright, the slot was never a request, so it has no decision page.
     await expect(venueSlotService.decisionDetail(ownerId, slotId)).rejects.toMatchObject({

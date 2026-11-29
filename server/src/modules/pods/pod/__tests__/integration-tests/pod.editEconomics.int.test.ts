@@ -8,6 +8,7 @@ import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { UserModel } from '@modules/access/user/user.model';
+import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
 
 /**
  * The production regression: an Admin changed a paid pod's venue booking after
@@ -210,5 +211,67 @@ describe('adminPotentialPodEarnings prices the venue the way the pod settles', (
     const { venue, slot } = await seedReferencePod(100, {}, { min_spend: 1000 });
     const projection = await project(venue._id, slot._id, 100);
     expect(projection).toMatchObject({ viable: false, viability_reason: 'BELOW_MIN_BUSINESS', venue_min_business: 1000 });
+  });
+});
+
+describe('an open slot (no frozen price yet) is projected as it will freeze when booked', () => {
+  // ₹100 for the slot at the default 10% venue commission: inside it by Finance's default
+  // switch (the venue is paid 90), or on top of it (the venue paid 100, Duncit's 10 besides).
+  async function seedOpenSlot() {
+    seq += 1;
+    const venue = await VenueModel.create({ owner_user_id: new Types.ObjectId(), venue_name: 'Open Slot', owner_email: `open-slot${seq}@x.com` });
+    const start = new Date(Date.now() + 3 * 86_400_000);
+    const slot = await VenueSlotModel.create({
+      venue_id: venue._id,
+      owner_user_id: venue.owner_user_id,
+      start_at: start,
+      end_at: new Date(start.getTime() + 3_600_000),
+      price: 100,
+      status: 'AVAILABLE',
+    });
+    return { venue, slot };
+  }
+  const host = (finance: Record<string, boolean | null>) =>
+    UserModel.create({ auth: { email: `open-slot-host${++seq}@x.com` }, profile: { first_name: 'Riya' }, finance });
+
+  it("prices the admin projection with the commission inside the slot's price by default", async () => {
+    const { venue, slot } = await seedOpenSlot();
+    const projection = await breakdownService.adminPotentialPodEarnings({
+      hostUserId: null,
+      podAmount: 100,
+      noOfSpots: 5,
+      venueId: String(venue._id),
+      venueSlotId: String(slot._id),
+    });
+    expect(projection.waterfall).toMatchObject({ venue_amount: 90, venue_commission_amount: 10, venue_receives: 90 });
+  });
+
+  it("prices it with the commission on top when the chosen host's switch says so", async () => {
+    const { venue, slot } = await seedOpenSlot();
+    const onTop = await host({ venue_commission_inclusive: false });
+    const projection = await breakdownService.adminPotentialPodEarnings({
+      hostUserId: String(onTop._id),
+      podAmount: 100,
+      noOfSpots: 5,
+      venueId: String(venue._id),
+      venueSlotId: String(slot._id),
+    });
+    expect(projection.waterfall).toMatchObject({ venue_amount: 100, venue_commission_amount: 10, venue_receives: 100 });
+  });
+
+  it('judges a pod being created on an open slot the same way, and a frozen commission wins over both', async () => {
+    const { venue } = await seedOpenSlot();
+    const judge = (over: Record<string, unknown> = {}) =>
+      breakdownService.podViability({ hostUserId: null, podAmount: 100, noOfSpots: 5, venueId: String(venue._id), venueAmount: 100, ...over });
+
+    expect((await judge({ commissionOnTop: true })).waterfall).toMatchObject({ venue_amount: 90, venue_commission_amount: 10 });
+    await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: { venue_commission_inclusive: false } }, { upsert: true });
+    expect((await judge({ commissionOnTop: true })).waterfall).toMatchObject({ venue_amount: 100, venue_commission_amount: 10 });
+    expect((await judge({ commissionOnTop: true, commissionOnTopAmount: 7 })).waterfall).toMatchObject({
+      venue_amount: 100,
+      venue_commission_amount: 7,
+    });
+    // Not an open slot: the venue's amount carries its own commission, as before.
+    expect((await judge()).waterfall).toMatchObject({ venue_amount: 100, venue_commission_amount: 10, venue_receives: 90 });
   });
 });

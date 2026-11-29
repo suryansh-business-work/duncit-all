@@ -175,11 +175,14 @@ describe('venueAcceptAutoPod', () => {
       venueId: String(s.venueId),
       venueAmount: 770,
     });
-    // Priced for the offer's spots, held for the Auto Pod inside the lock, agreed (frozen) at accept.
-    expect(prepare).toHaveBeenCalledWith(String(s.venueId), expect.objectContaining({ ...TERMS, pax: 0, pets: false }), {
-      field: 'booked_by_auto_pod_id',
-      id: String(s.offer),
-    });
+    // Priced for the offer's spots, held for the Auto Pod inside the lock, agreed (frozen) at accept —
+    // with no host on it yet, by the venue's own pricing switches (then Finance's).
+    expect(prepare).toHaveBeenCalledWith(
+      String(s.venueId),
+      expect.objectContaining({ ...TERMS, pax: 0, pets: false }),
+      { field: 'booked_by_auto_pod_id', id: String(s.offer) },
+      { hostUserId: null }
+    );
     expect(hold).toHaveBeenCalledWith(
       expect.objectContaining({
         venueId: String(s.venueId),
@@ -218,6 +221,8 @@ describe('venueAcceptAutoPod', () => {
     await venueAcceptAutoPod(String(s.owner), String(s.offer), String(s.venueId), TERMS);
     expect(viable).toHaveBeenCalledWith(expect.objectContaining({ hostUserId: String(host), podAmount: 500, noOfSpots: 10 }));
     expect(prepare.mock.calls[0][1]).toMatchObject({ pax: 10 });
+    // ...and with that host's venue-offer pricing switches.
+    expect(prepare.mock.calls[0][3]).toEqual({ hostUserId: String(host) });
   });
 
   it('refuses a paused, virtual, taken or finished offer before holding anything', async () => {

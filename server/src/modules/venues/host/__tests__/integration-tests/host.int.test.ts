@@ -289,11 +289,11 @@ describe('adminCreate (Add Host in the hosts console)', () => {
 });
 
 describe('host commission enrichment (Onboarded Hosts console)', () => {
-  it('exposes the per-host commission override only on the gated queries', async () => {
+  it('exposes the per-host commission override and venue-offer pricing switches only on the gated queries', async () => {
     const user = await UserModel.create({
       auth: { email: 'commission-host@x.com' },
       profile: { first_name: 'Meera' },
-      finance: { host_commission_pct: 12.5 },
+      finance: { host_commission_pct: 12.5, venue_gst_inclusive: false },
     });
     const noOverride = await UserModel.create({
       auth: { email: 'default-host@x.com' },
@@ -311,14 +311,21 @@ describe('host commission enrichment (Onboarded Hosts console)', () => {
     expect(meera?.host_commission_pct).toBe(12.5);
     expect(dev?.host_commission_pct).toBe(0); // 0 = inherit default
     expect(ghost?.host_commission_pct).toBe(0);
+    // The host's own switches; null = follows the venue's, then Finance's default.
+    expect(meera).toMatchObject({ venue_gst_inclusive: false, venue_commission_inclusive: null });
+    expect(dev).toMatchObject({ venue_gst_inclusive: null, venue_commission_inclusive: null });
+    expect(ghost).toMatchObject({ venue_gst_inclusive: null, venue_commission_inclusive: null });
 
-    // publicHosts path (no opts) never leaks the commission.
+    // publicHosts path (no opts) never leaks the commission or the switches.
     const publicRows = await hostService.list({ status: 'APPROVED' });
-    expect(publicRows.find((r) => r.user_id === String(user._id))?.host_commission_pct).toBeNull();
+    const publicMeera = publicRows.find((r) => r.user_id === String(user._id));
+    expect(publicMeera?.host_commission_pct).toBeNull();
+    expect(publicMeera).toMatchObject({ venue_gst_inclusive: null, venue_commission_inclusive: null });
 
     // getById (gated host query) is enriched too.
     const byId = await hostService.getById(String(h1._id));
     expect(byId?.host_commission_pct).toBe(12.5);
+    expect(byId?.venue_gst_inclusive).toBe(false);
     expect(await hostService.getById(new Types.ObjectId().toString())).toBeNull();
   });
 });

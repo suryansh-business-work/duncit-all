@@ -277,3 +277,106 @@ describe('quoteOffer — the host names the terms, the venue adds its charges', 
     expect(termsProblem({ model: 'PER_HOUR', rate: 800 })).toBeNull();
   });
 });
+
+describe('quoteVenuePrice — the GST and commission inclusion switches', () => {
+  // ₹1000 for the evening, at 18% GST (the venue charges it) and 10% commission.
+  const flat1000: VenuePricing = { ...base, model: 'FLAT', base_rate: 1000, gst_enabled: true };
+  const money = (b: ReturnType<typeof ok>) => ({
+    quoted_price: b.quoted_price,
+    gst_inclusive: b.gst_inclusive,
+    commission_inclusive: b.commission_inclusive,
+    venue_price: b.venue_price,
+    taxes: b.taxes,
+    venue_payout: b.venue_payout,
+    platform_fee: b.platform_fee,
+    total: b.total,
+  });
+
+  it('without the switches prices both on top, as every quote frozen before them was: 1280', () => {
+    expect(money(ok(flat1000, req()))).toEqual({
+      quoted_price: 1000,
+      gst_inclusive: false,
+      commission_inclusive: false,
+      venue_price: 1000,
+      taxes: 180,
+      venue_payout: 1180,
+      platform_fee: 100,
+      total: 1280,
+    });
+  });
+
+  it('both inclusive: the pod pays 1000, Duncit takes 100, the venue is paid 900 of which GST 137.29', () => {
+    expect(money(ok(flat1000, req({ gstInclusive: true, commissionInclusive: true })))).toEqual({
+      quoted_price: 1000,
+      gst_inclusive: true,
+      commission_inclusive: true,
+      venue_price: 762.71,
+      taxes: 137.29,
+      venue_payout: 900,
+      platform_fee: 100,
+      total: 1000,
+    });
+  });
+
+  it('GST on top, commission inside: 1162', () => {
+    expect(money(ok(flat1000, req({ commissionInclusive: true })))).toMatchObject({
+      gst_inclusive: false,
+      commission_inclusive: true,
+      venue_price: 900,
+      taxes: 162,
+      venue_payout: 1062,
+      platform_fee: 100,
+      total: 1162,
+    });
+  });
+
+  it('GST inside, commission on top: 1100', () => {
+    expect(money(ok(flat1000, req({ gstInclusive: true })))).toMatchObject({
+      gst_inclusive: true,
+      commission_inclusive: false,
+      venue_price: 847.46,
+      taxes: 152.54,
+      venue_payout: 1000,
+      platform_fee: 100,
+      total: 1100,
+    });
+  });
+
+  it('the quoted price holds the price rules and the fees; the split works on all of it', () => {
+    const p = { ...flat1000, cleaning_fee: 200, pet_fee: 100, price_rules: [saturdayPlus20] };
+    const b = ok(p, req({ pets: true, gstInclusive: true, commissionInclusive: true }));
+    // 1000 + 200 Saturday + 200 cleaning + 100 pet = 1500 quoted; Duncit 150; venue 1350, GST 205.93 inside.
+    expect(money(b)).toEqual({
+      quoted_price: 1500,
+      gst_inclusive: true,
+      commission_inclusive: true,
+      venue_price: 1144.07,
+      taxes: 205.93,
+      venue_payout: 1350,
+      platform_fee: 150,
+      total: 1500,
+    });
+  });
+
+  it('a venue that does not charge GST has none inside the price either', () => {
+    const b = ok({ ...flat1000, gst_enabled: false }, req({ gstInclusive: true, commissionInclusive: true }));
+    expect(money(b)).toMatchObject({ gst_inclusive: true, venue_price: 900, taxes: 0, venue_payout: 900, platform_fee: 100, total: 1000 });
+    expect(b.gst_pct).toBe(0);
+  });
+
+  it('keeps every quote balanced: venue price + GST = payout, payout + commission = total', () => {
+    const p: VenuePricing = { ...base, model: 'PER_PAX', base_rate: 333.33, min_pax: 1, gst_enabled: true };
+    for (const flags of [{}, { gstInclusive: true }, { commissionInclusive: true }, { gstInclusive: true, commissionInclusive: true }]) {
+      const b = ok(p, req({ pax: 3, commissionPct: 7.5, ...flags }));
+      expect(b.quoted_price).toBe(999.99);
+      expect(Math.round((b.venue_price + b.taxes) * 100)).toBe(Math.round(b.venue_payout * 100));
+      expect(Math.round((b.venue_payout + b.platform_fee) * 100)).toBe(Math.round(b.total * 100));
+      expect(b.platform_fee).toBe(75);
+    }
+  });
+
+  it('a switch is on only when it is really true', () => {
+    const b = ok(flat1000, req({ gstInclusive: 'yes' as unknown as boolean, commissionInclusive: 1 as unknown as boolean }));
+    expect(b).toMatchObject({ gst_inclusive: false, commission_inclusive: false, total: 1280 });
+  });
+});

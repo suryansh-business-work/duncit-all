@@ -60,7 +60,7 @@ export function useTemplateBody(
       }
     };
     const timer = setTimeout(
-      () => fireAndForget(render(), logs.mobileApp, 'crm-app/useTemplateBody', 'render'),
+      () => fireAndForget(render(), logs.crmApp, 'crm-app/useTemplateBody', 'render'),
       RENDER_DELAY_MS,
     );
     return () => {

@@ -58,7 +58,7 @@ export function useNearbySearch() {
       const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       searching({ lat: position.coords.latitude, lng: position.coords.longitude });
     } catch (error) {
-      logs.mobileApp.warn('crm-app/useNearbySearch', 'locate', { error });
+      logs.crmApp.warn('crm-app/useNearbySearch', 'locate', { error });
       fail('crm.nearby.geoUnavailable');
     }
   }, []);

@@ -9,7 +9,7 @@ import { renderWithTheme } from '@/test-utils';
 import { ErrorBoundary } from '../ErrorBoundary';
 
 jest.mock('@/services/feedback', () => ({ appVersion: () => '1.0.0', submitFeedback: jest.fn() }));
-jest.mock('@duncit/logs', () => ({ logs: { mobileApp: { error: jest.fn(), warn: jest.fn() } } }));
+jest.mock('@duncit/logs', () => ({ logs: { crmApp: { error: jest.fn(), warn: jest.fn() } } }));
 
 /** A broken screen shows Retry and Report an Issue, and never takes the app down. */
 
@@ -38,7 +38,7 @@ it('catches the crash, logs a scrubbed report, and shows the panel with a refere
     </ErrorBoundary>,
   );
   expect(screen.getByTestId('error-retry')).toBeOnTheScreen();
-  expect(logs.mobileApp.error).toHaveBeenCalledWith(
+  expect(logs.crmApp.error).toHaveBeenCalledWith(
     'crm-app/LeadDetail',
     expect.any(String),
     expect.any(Object),
@@ -73,7 +73,7 @@ it('Report an Issue files a support row for a signed-in person, once', async () 
       'crm-app/Dialer',
     ),
   );
-  expect(logs.mobileApp.warn).toHaveBeenCalledTimes(1);
+  expect(logs.crmApp.warn).toHaveBeenCalledTimes(1);
 });
 
 it('says so when the report could not be sent', async () => {
@@ -97,6 +97,6 @@ it('reports a signed-out crash through its log alone', async () => {
     </ErrorBoundary>,
   );
   fireEvent.press(screen.getByTestId('error-report'));
-  await waitFor(() => expect(logs.mobileApp.warn).toHaveBeenCalled());
+  await waitFor(() => expect(logs.crmApp.warn).toHaveBeenCalled());
   expect(submitFeedback).not.toHaveBeenCalled();
 });

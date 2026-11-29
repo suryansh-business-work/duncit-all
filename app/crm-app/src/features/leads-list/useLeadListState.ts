@@ -52,7 +52,7 @@ export function useLeadListState(kind: LeadKind, t: Translate) {
     (values: NearbyLeadsValues) => {
       // A nearby search lists nearest first, as the portal's table does.
       setSort(NEAREST_FIRST);
-      fireAndForget(start(values, seq), logs.mobileApp, 'crm-app/LeadList', 'nearby');
+      fireAndForget(start(values, seq), logs.crmApp, 'crm-app/LeadList', 'nearby');
     },
     [start, seq],
   );

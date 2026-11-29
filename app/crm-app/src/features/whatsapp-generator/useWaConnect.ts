@@ -43,12 +43,12 @@ function useLiveSession(connecting: boolean) {
         setLiveStatus(status.waStatus.status);
         setQr(code?.waQr.qr_code ?? undefined);
       } catch (error) {
-        logs.mobileApp.warn(SCOPE, 'readStatus', { error });
+        logs.crmApp.warn(SCOPE, 'readStatus', { error });
       }
       if (!stopped && connecting)
-        timer = setTimeout(() => fireAndForget(read(), logs.mobileApp, SCOPE, 'poll'), WA_POLL_MS);
+        timer = setTimeout(() => fireAndForget(read(), logs.crmApp, SCOPE, 'poll'), WA_POLL_MS);
     };
-    fireAndForget(read(), logs.mobileApp, SCOPE, 'read');
+    fireAndForget(read(), logs.crmApp, SCOPE, 'read');
     return () => {
       stopped = true;
       clearTimeout(timer);
@@ -93,7 +93,7 @@ export function useWaConnect(
       try {
         await gqlRequest(CrmAppWhatsappConnectDocument, { restart });
       } catch (error) {
-        logs.mobileApp.warn(SCOPE, 'connect', { error });
+        logs.crmApp.warn(SCOPE, 'connect', { error });
         setActionError(errorMessage(error, fallbackError));
       } finally {
         setStarting(false);
@@ -112,12 +112,12 @@ export function useWaConnect(
       const action = waFirstStatusAction(liveStatus, linkedBefore);
       if (action === 'arm') armed.current = true;
       else if (action !== 'none')
-        fireAndForget(start(action === 'restart'), logs.mobileApp, SCOPE, 'resume');
+        fireAndForget(start(action === 'restart'), logs.crmApp, SCOPE, 'resume');
       return;
     }
     if (waShouldRetryError(liveStatus, armed.current, errorRestarts.current)) {
       errorRestarts.current += 1;
-      fireAndForget(start(true), logs.mobileApp, SCOPE, 'errorRestart');
+      fireAndForget(start(true), logs.crmApp, SCOPE, 'errorRestart');
     }
   }, [liveStatus, linkedBefore, start]);
 
@@ -132,7 +132,7 @@ export function useWaConnect(
     if (!connecting || qr || restarted.current) return undefined;
     const timer = setTimeout(() => {
       restarted.current = true;
-      fireAndForget(start(true), logs.mobileApp, SCOPE, 'stuckRestart');
+      fireAndForget(start(true), logs.crmApp, SCOPE, 'stuckRestart');
     }, WA_STUCK_RESTART_MS);
     return () => clearTimeout(timer);
   }, [connecting, qr, start]);
@@ -143,7 +143,7 @@ export function useWaConnect(
     try {
       await gqlRequest(CrmAppWhatsappDisconnectDocument, {});
     } catch (error) {
-      logs.mobileApp.warn(SCOPE, 'disconnect', { error });
+      logs.crmApp.warn(SCOPE, 'disconnect', { error });
       setActionError(errorMessage(error, fallbackError));
     } finally {
       setStopping(false);

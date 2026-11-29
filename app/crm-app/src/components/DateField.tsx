@@ -83,7 +83,7 @@ export function DateField({
       <XStack
         role="button"
         aria-label={`${label}: ${value ? FORMAT[mode](value) : placeholder}`}
-        onPress={() => fireAndForget(open(), logs.mobileApp, 'crm-app/DateField', 'open')}
+        onPress={() => fireAndForget(open(), logs.crmApp, 'crm-app/DateField', 'open')}
         alignItems="center"
         gap="$2"
         borderWidth={1}

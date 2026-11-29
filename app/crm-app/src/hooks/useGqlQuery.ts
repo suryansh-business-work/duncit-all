@@ -44,7 +44,7 @@ export function useGqlQuery<TResult, TVars extends object>(
 
   useEffect(() => {
     mounted.current = true;
-    if (!options.skip) fireAndForget(run(), logs.mobileApp, 'crm-app/useGqlQuery', 'run');
+    if (!options.skip) fireAndForget(run(), logs.crmApp, 'crm-app/useGqlQuery', 'run');
     return () => {
       mounted.current = false;
     };

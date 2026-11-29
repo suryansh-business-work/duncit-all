@@ -58,7 +58,7 @@ export function EnvAccessForm({ sentTo, codeSent, onSendCode, onSubmit, error }:
       <DuncitButton
         label={codeSent ? t('crmApp.twilio.resendCode') : t('crmApp.twilio.sendCode')}
         onPress={() =>
-          fireAndForget(onSendCode(), logs.mobileApp, 'crm-app/EnvAccessForm', 'sendCode')
+          fireAndForget(onSendCode(), logs.crmApp, 'crm-app/EnvAccessForm', 'sendCode')
         }
         variant={codeSent ? 'ghost' : 'solid'}
         fullWidth

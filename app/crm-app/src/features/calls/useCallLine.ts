@@ -49,7 +49,7 @@ export function useCallLine(lead: CallLead, fallbackError: string) {
       const { myActiveCrmCall } = await gqlRequest(CrmAppActiveCallDocument, {});
       if (myActiveCrmCall?.entity_id === lead.leadId) update(() => restoredCall(myActiveCrmCall));
     };
-    fireAndForget(restore(), logs.mobileApp, SCOPE, 'restore');
+    fireAndForget(restore(), logs.crmApp, SCOPE, 'restore');
     return () => {
       mounted.current = false;
     };
@@ -73,17 +73,14 @@ export function useCallLine(lead: CallLead, fallbackError: string) {
         );
       } catch (error) {
         failures += 1;
-        logs.mobileApp.warn(SCOPE, 'statusCheck', { error, failures });
+        logs.crmApp.warn(SCOPE, 'statusCheck', { error, failures });
         update((s) => ({ ...s, connectionLost: true }));
         if (failures >= MAX_FAILED_CHECKS) stopped = true;
       }
       if (!stopped)
-        timer = setTimeout(
-          () => fireAndForget(check(), logs.mobileApp, SCOPE, 'check'),
-          CALL_POLL_MS,
-        );
+        timer = setTimeout(() => fireAndForget(check(), logs.crmApp, SCOPE, 'check'), CALL_POLL_MS);
     };
-    timer = setTimeout(() => fireAndForget(check(), logs.mobileApp, SCOPE, 'check'), CALL_POLL_MS);
+    timer = setTimeout(() => fireAndForget(check(), logs.crmApp, SCOPE, 'check'), CALL_POLL_MS);
     return () => {
       stopped = true;
       clearTimeout(timer);

@@ -52,7 +52,7 @@ export function usePagedSearch<Row>(
 
   useEffect(() => {
     const timer = setTimeout(
-      () => fireAndForget(load(1), logs.mobileApp, scope, 'load'),
+      () => fireAndForget(load(1), logs.crmApp, scope, 'load'),
       SEARCH_DEBOUNCE_MS,
     );
     return () => clearTimeout(timer);
@@ -60,7 +60,7 @@ export function usePagedSearch<Row>(
 
   const hasMore = rows.length < total;
   const loadMore = useCallback(() => {
-    if (!loading && hasMore) fireAndForget(load(page + 1), logs.mobileApp, scope, 'load');
+    if (!loading && hasMore) fireAndForget(load(page + 1), logs.crmApp, scope, 'load');
   }, [loading, hasMore, load, page, scope]);
 
   const refresh = useCallback(() => load(1), [load]);

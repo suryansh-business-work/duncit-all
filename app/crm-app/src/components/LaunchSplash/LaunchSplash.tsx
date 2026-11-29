@@ -13,7 +13,7 @@ const FADE_MS = 250;
 
 /** Put the native (still) splash away; safe to call more than once. */
 export const hideNativeSplash = () =>
-  fireAndForget(SplashScreen.hideAsync(), logs.mobileApp, SCOPE, 'hide');
+  fireAndForget(SplashScreen.hideAsync(), logs.crmApp, SCOPE, 'hide');
 
 /**
  * The Duncit CRM launch video, played once on a cold start over the app,
@@ -58,7 +58,7 @@ export function LaunchSplash({ onDone }: Readonly<{ onDone: () => void }>) {
       AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
         if (reduce) finish();
       }),
-      logs.mobileApp,
+      logs.crmApp,
       SCOPE,
       'reduceMotion',
     );

@@ -52,11 +52,11 @@ export class ErrorBoundary extends Component<Props, State> {
       componentStack: info.componentStack,
       scope: this.props.scope ?? 'page',
       route: `crm-app/${this.props.route}`,
-      surface: 'mobileApp',
+      surface: 'crmApp',
       platform: Platform.OS,
       appVersion: appVersion(),
     });
-    logs.mobileApp.error(report.route, BOUNDARY_LOG_COMPONENT, {
+    logs.crmApp.error(report.route, BOUNDARY_LOG_COMPONENT, {
       error: crashLogError(report),
       ...crashLogData(report, 'CAUGHT'),
     });
@@ -70,7 +70,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!report) return;
     if (this.reportedId !== report.crash_id) {
       this.reportedId = report.crash_id;
-      logs.mobileApp.warn(report.route, BOUNDARY_LOG_COMPONENT, {
+      logs.crmApp.warn(report.route, BOUNDARY_LOG_COMPONENT, {
         error: crashLogError(report),
         ...crashLogData(report, 'REPORTED'),
       });

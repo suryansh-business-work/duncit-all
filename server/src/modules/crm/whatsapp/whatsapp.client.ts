@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from 'node:timers/promises';
 import { apiKeyCandidates } from './whatsapp.keys';
 
 /**
@@ -59,6 +60,33 @@ type Method = 'GET' | 'POST' | 'DELETE';
 const LIST_PAGE_SIZE = 1000;
 /** Upper bound on pages per list so a misbehaving gateway can't loop us forever. */
 const LIST_MAX_PAGES = 50;
+/** How many times one call is sent again after the gateway answers 429. */
+const MAX_THROTTLE_RETRIES = 2;
+
+/**
+ * Pacing for the gateway's rate limit: 10 requests a second per client (its `short` tier). A list
+ * walk sent its pages back to back, so on a 12,000-contact address book page 12 came back 429 and
+ * the 11,000 contacts already read were thrown away. Pages are now spaced out and a 429 is retried
+ * after the wait the gateway names. A wait longer than `retryMaxWaitMs` (the hourly tier) is not
+ * slept through: the 429 error is returned. Mutable so tests can shorten it.
+ */
+export const waClientTimings = { listPageGapMs: 120, retryFallbackMs: 1_000, retryMaxWaitMs: 5_000 };
+
+/**
+ * The wait, in ms, a 429 asks for. The gateway's NestJS throttler names the header after the tier
+ * that blocked (`Retry-After-short`, `Retry-After-long`), other servers send `Retry-After`; values are
+ * seconds. The longest wins; null when no header carries a number.
+ */
+export function retryAfterMs(headers: Headers | undefined): number | null {
+  const waits: number[] = [];
+  headers?.forEach((value, name) => {
+    const seconds = Number(value);
+    if (name.toLowerCase().startsWith('retry-after') && value.trim() !== '' && seconds >= 0) {
+      waits.push(seconds * 1000);
+    }
+  });
+  return waits.length > 0 ? Math.max(...waits) : null;
+}
 
 /** Pull a human-readable message out of an OpenWA error body (NestJS shape
  * `{ message, error, statusCode }`; `message` may be a string or string[]).
@@ -95,14 +123,27 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
     });
   }
 
+  /** One send; a `401` moves on to the next key. */
+  async function sendWithKeys(method: Method, path: string, body?: unknown) {
+    let res = await send(method, path, keys[0], body);
+    for (let i = 1; res.status === 401 && i < keys.length; i += 1) {
+      res = await send(method, path, keys[i], body);
+    }
+    return res;
+  }
+
   /** Parsed JSON body; the gateway's response shapes are documented by the interfaces above. */
   async function req<T = unknown>(method: Method, path: string, body?: unknown): Promise<T | null> {
     if (!effective || keys.length === 0) {
       throw new Error('WhatsApp gateway is not configured. Set the base URL and API key first.');
     }
-    let res = await send(method, path, keys[0], body);
-    for (let i = 1; res.status === 401 && i < keys.length; i += 1) {
-      res = await send(method, path, keys[i], body);
+    let res = await sendWithKeys(method, path, body);
+    // The throttler refuses before the handler runs, so sending the same call again is safe for every method.
+    for (let attempt = 0; res.status === 429 && attempt < MAX_THROTTLE_RETRIES; attempt += 1) {
+      const wait = retryAfterMs(res.headers) ?? waClientTimings.retryFallbackMs;
+      if (wait > waClientTimings.retryMaxWaitMs) break;
+      await sleep(wait);
+      res = await sendWithKeys(method, path, body);
     }
     if (!res.ok) {
       const text = await res.text().catch(() => '');
@@ -115,6 +156,8 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
   async function listAll(path: string): Promise<unknown[]> {
     const rows: unknown[] = [];
     for (let page = 0; page < LIST_MAX_PAGES; page += 1) {
+      // The gateway keeps the full list for 5 s after the first page, so the later pages are quick reads.
+      if (page > 0) await sleep(waClientTimings.listPageGapMs);
       const res = await req('GET', `${path}?limit=${LIST_PAGE_SIZE}&offset=${page * LIST_PAGE_SIZE}`);
       const batch: unknown[] = Array.isArray(res) ? res : [];
       rows.push(...batch);

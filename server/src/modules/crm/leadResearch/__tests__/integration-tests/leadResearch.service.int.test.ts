@@ -154,6 +154,7 @@ describe('verify, reject, table and duplicate check', () => {
     expect(await leadResearchService.rejectCandidates(ids, agent)).toBe(0);
     const page = await leadResearchService.table({ filters: [{ field: 'status', op: 'eq', value: 'REJECTED' }] });
     expect(page.total).toBe(2);
+    expect({ ...page.docs[0] }).toMatchObject({ lead_type: 'HOST_LEAD', status: 'REJECTED', origin: 'MCP' });
     expect((await leadResearchService.candidate(ids[0]))?.decision_note).toBe('Outside our area');
     expect(await leadResearchService.candidate('nope')).toBeNull();
   });

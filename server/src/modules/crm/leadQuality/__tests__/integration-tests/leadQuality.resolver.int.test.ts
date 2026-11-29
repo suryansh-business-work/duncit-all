@@ -141,6 +141,7 @@ describe('research API', () => {
     expect((await R.Query.crmLeadCandidate({}, { id }, crm))?.id).toBe(id);
     const table = await R.Query.crmLeadCandidatesTable({}, { query: { sort_by: 'score', sort_dir: 'desc' } }, crm);
     expect(table.total).toBe(1);
+    expect(table.rows[0]).toMatchObject({ id, lead_type: 'HOST_LEAD', name: 'Clay Studio', origin: 'MCP', instagram_url: 'https://www.instagram.com/claystudio/' });
     const verified = await R.Mutation.verifyCrmLeadCandidateEvidence(
       {},
       { id, decisions: [{ item_key: 'target_city', status: 'VERIFIED', evidence: 'Studio in Bengaluru', source_url: 'https://www.instagram.com/claystudio/' }] },

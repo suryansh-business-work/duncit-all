@@ -1,5 +1,5 @@
 import { GraphQLError } from 'graphql';
-import { Types } from 'mongoose';
+import { Types, type HydratedDocument } from 'mongoose';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { findInstagramDuplicates, findLeadDuplicates } from '@modules/crm/leadDuplicate/leadDuplicate.service';
 import { runAutoChecks, type CheckOptions } from '@modules/crm/leadQuality/leadQuality.checks';
@@ -330,8 +330,10 @@ export const leadResearchService = {
     return LeadCandidateModel.findById(id).lean<LeadCandidateDoc>();
   },
 
-  table(input?: TableQueryInput | null) {
-    return runTableQuery<LeadCandidateDoc>(LeadCandidateModel, {}, input, CANDIDATE_TABLE);
+  /** Plain rows: runTableQuery hands back Mongoose documents, and pubCandidate spreads its input. */
+  async table(input?: TableQueryInput | null) {
+    const page = await runTableQuery<HydratedDocument<LeadCandidateDoc>>(LeadCandidateModel, {}, input, CANDIDATE_TABLE);
+    return { ...page, docs: page.docs.map((doc) => doc.toObject<LeadCandidateDoc>()) };
   },
 
   /** Would this lead be a duplicate? Existing CRM leads and queued candidates that share an identity. */

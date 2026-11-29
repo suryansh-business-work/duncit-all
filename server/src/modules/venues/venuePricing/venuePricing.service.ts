@@ -10,6 +10,7 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel, type IVenueSlot } from '@modules/venues/venueSlot/venueSlot.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { resolveEffectiveRates } from '@modules/finance/finance/settlement.service';
+import { resolvePricingInclusion } from '@modules/finance/finance/pricingInclusion';
 import { getAppTimeZone } from '@utils/app-time';
 import { logs } from '@observability/log';
 import { isPricingConfigured, quoteVenuePrice } from './venuePricing.calc';
@@ -18,6 +19,7 @@ import { cleanVenuePricing, PricingInputError } from './venuePricing.validate';
 import { isYmd, localInstant, localParts, ymdRange } from './venuePricing.time';
 import { toOfferSettingsPub } from '@modules/venues/venue/venue.offerSettings';
 import { venuePricingSchema } from './venuePricing.schema.model';
+import { splitVenuePrice } from './venuePricing.split';
 import type { VenuePriceBreakdown, VenuePricing } from './venuePricing.types';
 
 /** What an app build from before host offers is told when it tries to book a venue. */
@@ -81,10 +83,26 @@ export async function busyWindows(
   return rows.map((r): BusyWindow => ({ start: r.start_at, end: r.end_at }));
 }
 
-export async function moneyRates(venueId: string) {
-  const [rates, fs] = await Promise.all([resolveEffectiveRates({ venueId }), getFinanceSettings()]);
-  return { commissionPct: rates.venue_commission_percent, gstPct: Number(fs.gst_pct) || 0 };
+/**
+ * What a venue quote is priced with: Duncit's venue commission and GST
+ * percents, and whether the quoted price already includes each — the host's
+ * switch when the host is known, else the venue's, else Finance's default.
+ */
+export async function moneyRates(venueId: string, hostUserId?: string | null) {
+  const [rates, fs, inclusion] = await Promise.all([
+    resolveEffectiveRates({ venueId }),
+    getFinanceSettings(),
+    resolvePricingInclusion({ hostUserId, venueId }),
+  ]);
+  return {
+    commissionPct: rates.venue_commission_percent,
+    gstPct: Number(fs.gst_pct) || 0,
+    gstInclusive: inclusion.gst_inclusive,
+    commissionInclusive: inclusion.commission_inclusive,
+  };
 }
+
+export type MoneyRates = Awaited<ReturnType<typeof moneyRates>>;
 
 export function parseWindow(req: Pick<InstantBookingRequest, 'start_at' | 'end_at'>) {
   const start = new Date(req.start_at);
@@ -137,15 +155,14 @@ function checkedPricing(raw: unknown): VenuePricing {
   }
 }
 
-function quoteOrFail(pricing: VenuePricing, req: InstantBookingRequest, rates: { commissionPct: number; gstPct: number }) {
+function quoteOrFail(pricing: VenuePricing, req: InstantBookingRequest, rates: MoneyRates) {
   const { start, end } = parseWindow(req);
   const result = quoteVenuePrice(pricing, {
     start,
     end,
     pax: Number(req.pax) || 0,
     pets: !!req.pets,
-    commissionPct: rates.commissionPct,
-    gstPct: rates.gstPct,
+    ...rates,
     timeZone: getAppTimeZone(),
   });
   if (!result.ok) fail(result.code === 'NOT_CONFIGURED' ? 'FAILED_PRECONDITION' : 'BAD_USER_INPUT', result.message);
@@ -240,19 +257,22 @@ export const venuePricingService = {
   /**
    * Freezes the price of a venue's own published slot the moment a pod books
    * it, in the same snapshot shape as an instant booking, so it too settles
-   * on the price it was booked at with the commission on top. A slot that
-   * already carries a snapshot is left alone. Best-effort: on failure the
-   * booking stands and settles by the legacy slot rule, and the error is logged.
+   * on the price it was booked at — Duncit's commission inside that price or
+   * on top of it, as the commission switch says for `hostUserId` at this venue
+   * (the slot's price carries no GST line of its own). A slot that already
+   * carries a snapshot is left alone. Best-effort: on failure the booking
+   * stands and settles by the legacy slot rule, and the error is logged.
    */
-  async freezeSlotPrice(slotId: string, pax: number): Promise<IVenueSlot | null> {
+  async freezeSlotPrice(slotId: string, pax: number, hostUserId?: string | null): Promise<IVenueSlot | null> {
     try {
       const slot = await VenueSlotModel.findOne({ _id: slotId, price_snapshot: null });
       if (!slot) return null;
       const { slotVenueCharge, pricingModeOf } = await import('@modules/venues/venueSlot/slotCharge');
       const charge = slotVenueCharge(slot, { pax });
-      const rates = await moneyRates(String(slot.venue_id));
-      const venuePrice = Math.round(charge.base * 100);
-      const fee = Math.round((venuePrice * rates.commissionPct) / 100);
+      const rates = await moneyRates(String(slot.venue_id), hostUserId);
+      const quoted = Math.round(charge.base * 100);
+      const inclusion = { gst_inclusive: rates.gstInclusive, commission_inclusive: rates.commissionInclusive };
+      const split = splitVenuePrice(quoted, 0, rates.commissionPct, inclusion);
       const mode = pricingModeOf(slot.pricing_mode);
       const modelOf = { FLAT: 'PER_SLOT', HOURLY: 'PER_HOUR', PER_PAX: 'PER_PAX' } as const;
       slot.price_snapshot = {
@@ -261,18 +281,20 @@ export const venuePricingService = {
         pax: mode === 'PER_PAX' ? Math.max(0, Math.floor(pax)) : 0,
         hours: (slot.end_at.getTime() - slot.start_at.getTime()) / 3_600_000,
         date: localParts(slot.start_at, getAppTimeZone()).ymd,
-        base: venuePrice / 100,
+        base: quoted / 100,
         rules: [],
         rules_total: 0,
         cleaning_fee: 0,
         pet_fee: 0,
-        venue_price: venuePrice / 100,
+        quoted_price: quoted / 100,
+        ...inclusion,
+        venue_price: split.venuePricePaise / 100,
         gst_pct: 0,
         taxes: 0,
-        venue_payout: venuePrice / 100,
+        venue_payout: split.payoutPaise / 100,
         platform_fee_pct: rates.commissionPct,
-        platform_fee: fee / 100,
-        total: (venuePrice + fee) / 100,
+        platform_fee: split.feePaise / 100,
+        total: split.totalPaise / 100,
         deposit: 0,
         confirmed_at: new Date(),
       };

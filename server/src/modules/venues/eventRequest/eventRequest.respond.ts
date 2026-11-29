@@ -29,20 +29,17 @@ export interface EventRequestOfferInput {
   rate?: number | null;
 }
 
-/** The venue's quote for its own terms, frozen on the request. */
+/**
+ * The venue's quote for its own terms, frozen on the request — with the
+ * venue's own pricing switches (no host is making an offer here), else
+ * Finance's default.
+ */
 async function quoteVenueTerms(venueId: string, terms: VenueOfferTerms, start: Date, end: Date, pax: number) {
   const problem = termsProblem(terms);
   if (problem) throw fail('BAD_USER_INPUT', problem);
   const { loadVenue, moneyRates, pricingOf } = await import('@modules/venues/venuePricing/venuePricing.service');
   const [venue, rates] = await Promise.all([loadVenue(venueId), moneyRates(venueId)]);
-  const result = quoteOffer(pricingOf(venue), terms, {
-    start,
-    end,
-    pax,
-    commissionPct: rates.commissionPct,
-    gstPct: rates.gstPct,
-    timeZone: getAppTimeZone(),
-  });
+  const result = quoteOffer(pricingOf(venue), terms, { start, end, pax, ...rates, timeZone: getAppTimeZone() });
   if (!result.ok) throw fail('BAD_USER_INPUT', result.message);
   return { ...result.breakdown, confirmed_at: new Date() };
 }

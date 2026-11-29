@@ -137,14 +137,22 @@ export const venuePricingTypeDefs = /* GraphQL */ `
     min_spend_top_up: Float! @deprecated(reason: "The minimum spend top-up is retired: an offer below the minimum spend is refused (BELOW_MIN_SPEND). Always 0.")
     cleaning_fee: Float!
     pet_fee: Float!
+    "The price as quoted: base + price rules + fees. It already holds the GST when gst_inclusive and Duncit's commission when commission_inclusive."
+    quoted_price: Float!
+    "True when the venue's GST sits inside the quoted price (extracted from it); false when it is added on top."
+    gst_inclusive: Boolean!
+    "True when Duncit's commission comes out of the quoted price; false when it is added on top."
+    commission_inclusive: Boolean!
+    "The venue's own taxable value: its share of the price without GST."
     venue_price: Float!
     gst_pct: Float!
     taxes: Float!
-    "Exactly what the venue is paid."
+    "Exactly what the venue is paid (venue_price + taxes)."
     venue_payout: Float!
     platform_fee_pct: Float!
-    "Duncit's fee, charged on top of the venue price."
+    "Duncit's venue commission: platform_fee_pct of the quoted price, inside it or on top (commission_inclusive)."
     platform_fee: Float!
+    "What the booking costs the pod: venue_payout + platform_fee."
     total: Float!
     "Refundable, payable at the venue."
     deposit: Float!

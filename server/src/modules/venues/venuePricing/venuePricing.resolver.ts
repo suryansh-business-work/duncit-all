@@ -3,6 +3,8 @@ import { hasRole, requireAuth, requireRole } from '@middleware/rbac';
 import { consoleEditors, consoleReaders } from '@modules/portals/console-access';
 import { venuePricingService, type InstantBookingRequest } from './venuePricing.service';
 import { venueBookingsService } from './venueBookings.service';
+import { inclusionOf, quotedPriceOf } from './venuePricing.split';
+import type { VenuePriceBreakdown } from './venuePricing.types';
 
 /** Same roles that may edit a venue's settings on the owner's behalf (venue.resolver). */
 const VENUE_EDIT = consoleEditors('VENUE');
@@ -16,6 +18,11 @@ export const venuePricingResolvers = {
   // Still answered (always 0) for app builds whose queries ask for it.
   VenuePriceBreakdown: {
     min_spend_top_up: () => 0,
+    // A quote frozen before the inclusion switches carries none of these: it was
+    // priced both-exclusive, so its quoted price is its venue price.
+    quoted_price: (b: Partial<VenuePriceBreakdown>) => quotedPriceOf(b),
+    gst_inclusive: (b: Partial<VenuePriceBreakdown>) => inclusionOf(b).gst_inclusive,
+    commission_inclusive: (b: Partial<VenuePriceBreakdown>) => inclusionOf(b).commission_inclusive,
   },
   Query: {
     venuesNeedingPricingSetup: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {

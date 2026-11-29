@@ -37,6 +37,10 @@ const quoteOut = (q: VenueOffer['quote']) => ({
   rules_total: q.rules_total,
   cleaning_fee: q.cleaning_fee,
   pet_fee: q.pet_fee,
+  // Absent on a quote frozen before the switches; VenuePriceBreakdown's resolvers fill them in.
+  quoted_price: q.quoted_price,
+  gst_inclusive: q.gst_inclusive,
+  commission_inclusive: q.commission_inclusive,
   venue_price: q.venue_price,
   gst_pct: q.gst_pct,
   taxes: q.taxes,

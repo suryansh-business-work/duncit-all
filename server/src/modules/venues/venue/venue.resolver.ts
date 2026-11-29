@@ -33,6 +33,8 @@ const VENUE_GOVERN = consoleGovernors('VENUE');
 // The money a venue's terms move — its deductions, the auto-cancel trigger and
 // the refund ladder. Finance sets these too (Finance portal → overrides).
 const VENUE_FINANCE = [...VENUE_GOVERN, 'FINANCE_MANAGER'];
+// Granted with a venue's approval; an owner acts on their own venues only.
+const VENUE_OWNER = 'VENUE_OWNER';
 // Permanent hard-delete is a developer-only action (mirrors the API-key gate).
 const DEVELOPER_DELETE = ['SUPER_ADMIN', 'DEVELOPERS_MANAGER'];
 
@@ -264,6 +266,17 @@ export const venueResolvers = {
         args.trigger_hours,
         args.refund_tiers
       );
+    },
+    // The venue's two venue-offer pricing switches: whoever sets its deductions,
+    // or a venue owner — refused at the door otherwise, and an owner only for
+    // their own venue (checked inside the service).
+    setVenuePricingInclusion: async (
+      _p: unknown,
+      args: { venue_doc_id: string; input: Record<string, unknown> },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireRole(ctx, [...VENUE_FINANCE, VENUE_OWNER]);
+      return venueService.setPricingInclusion(user.id, hasRole(user, VENUE_FINANCE), args.venue_doc_id, args.input);
     },
     updateVenueSettings: async (
       _p: unknown,

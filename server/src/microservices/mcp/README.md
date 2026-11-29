@@ -210,6 +210,26 @@ Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no cont
 `search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
 (`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
 
+### Venue-offer pricing switches (derived from GraphQL)
+
+Whether a price offered for a venue already includes the venue's GST and Duncit's venue commission,
+or has them added on top. Resolved per switch: the host's own → the venue's → Finance › Default
+Deductions (Inclusive by default); the answer is frozen on every quote, so a change only prices new offers.
+
+| API field | Who | Notes |
+|---|---|---|
+| `venuePricingInclusionDefaults` | any signed-in person | Finance's two defaults. |
+| `myVenuePricingInclusion` | HOST | The host's own switches (null = follow the venue). |
+| `setMyVenuePricingInclusion` | HOST | Needs `mcp_confirm`. |
+| `setVenuePricingInclusion` | venue governance + FINANCE_MANAGER, or the venue's owner (own venue only) | Needs `mcp_confirm`. |
+| `setHostPricingInclusion` | SUPER_ADMIN, CITY_ADMIN, FINANCE_MANAGER, ONBOARDING_MANAGER (city-scoped) | Needs `mcp_confirm`. Written to the user change log. |
+| `updateFinanceSettings` | Finance writers | `venue_gst_inclusive` / `venue_commission_inclusive` set the defaults. |
+
+The input `VenuePricingInclusionInput` writes each field that is sent — `true` (inside the price),
+`false` (on top) or `null` (follow the next level) — and leaves an omitted one unchanged; an input
+with neither is refused (`BAD_USER_INPUT`). `venueOfferQuote` takes an optional `host_user_id` (the
+caller, or any host for pod staff) so a preview is priced with that host's switches.
+
 ### Social post pictures (`tools/marketing/`)
 
 The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`

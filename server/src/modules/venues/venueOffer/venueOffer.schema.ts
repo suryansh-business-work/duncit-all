@@ -212,17 +212,26 @@ export const venueOfferTypeDefs = /* GraphQL */ `
     expires_at: String
     "Exactly what the venue is paid (at the most guests)."
     venue_payout: Float!
-    "Duncit's commission, on top of the venue's amount."
+    "Duncit's commission: inside the agreed price when commission_inclusive, else on top of the venue's amount."
     platform_fee: Float!
     "What the host pays for the venue."
     total: Float!
+    "The venue's GST sits inside the agreed price (false = added on top)."
+    gst_inclusive: Boolean!
+    "Duncit's commission comes out of the agreed price (false = added on top)."
+    commission_inclusive: Boolean!
   }
 
   extend type Query {
     "Venues console: a venue's pending and booked holds with their money terms, newest first (at most 100)."
     adminVenueBookingTerms(venue_id: ID!, limit: Int): [VenueBookingTermsRow!]!
     "Prices an offer at a venue and checks it can be sent (venue open, time free, guests fit)."
-    venueOfferQuote(venue_id: ID!, offer: VenueOfferInput!): VenueOfferQuoteResult!
+    venueOfferQuote(
+      venue_id: ID!
+      offer: VenueOfferInput!
+      "The pod's lead host, whose venue-offer pricing switches (GST and Duncit commission inclusive or on top) win over the venue's. The caller themself, or any host for pod staff and club admins. Omitted = the venue's own switches, then Finance's default."
+      host_user_id: ID
+    ): VenueOfferQuoteResult!
     "Venue owner: a counter to a pending offer, priced for that booking's own window before it is sent."
     venueCounterQuote(slot_id: ID!, terms: VenueOfferTermsInput!): VenueOfferQuoteResult!
     "Pod host: a counter-back to the venue's counter, priced before it is sent."

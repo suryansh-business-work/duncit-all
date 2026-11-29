@@ -154,7 +154,9 @@ export const podPartnerRequestService = {
   async windowQuote(callerId: string, id: string, input: VenueOfferRequest) {
     const { doc, side } = await loadFor(callerId, id);
     if (side !== receiverOf(doc.direction)) fail('FORBIDDEN', 'The other side proposes the time');
-    return venueOfferService.preview(String(doc.venue_id), input, holdOf(doc._id as Types.ObjectId));
+    return venueOfferService.preview(String(doc.venue_id), input, holdOf(doc._id as Types.ObjectId), {
+      hostUserId: String(doc.host_user_id),
+    });
   },
 
   /**
@@ -176,7 +178,8 @@ export const podPartnerRequestService = {
       offerStatus: 'SENT',
       proposedBy: side,
       agreed: false,
-      priceInLock: (venue, session) => checkAndPrice(venue, venueId, input, { session, ignore: holder }),
+      priceInLock: (venue, session) =>
+        checkAndPrice(venue, venueId, input, { session, ignore: holder, hostUserId: String(doc.host_user_id) }),
     });
     let next: IPodPartnerRequest;
     try {

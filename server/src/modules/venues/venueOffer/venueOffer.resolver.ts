@@ -1,6 +1,7 @@
+import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
-import { requireAuth, requireRole } from '@middleware/rbac';
-import { consoleReaders } from '@modules/portals/console-access';
+import { hasRole, requireAuth, requireRole } from '@middleware/rbac';
+import { consoleEditors, consoleReaders } from '@modules/portals/console-access';
 import { venuePricingService } from '@modules/venues/venuePricing/venuePricing.service';
 import { venueOfferService, type VenueOfferMoveTerms } from './venueOffer.service';
 import { requestCountersPerSide } from './venueOffer.limits';
@@ -13,15 +14,36 @@ const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 /** Staff who may read a venue's record in the Venues console may read its booking terms. */
 const VENUE_READ = consoleReaders('VENUE');
 
+/** Who may price a venue offer with another host's pricing switches: pod staff, and club admins making a pod for a host. */
+const QUOTE_FOR_HOST = [...consoleEditors('POD'), 'CLUB_ADMIN'];
+
 type CalendarArgs = { venue_id: string; from: string; to: string; space_label?: string | null };
 type MoveArgs = { terms: VenueOfferMoveTerms; note?: string | null; round?: number | null };
 
 export const venueOfferResolvers = {
   Query: {
-    venueOfferQuote: (_p: unknown, args: { venue_id: string; offer: VenueOfferRequest }, ctx: GraphQLContext) => {
-      requireAuth(ctx);
+    venueOfferQuote: (
+      _p: unknown,
+      args: { venue_id: string; offer: VenueOfferRequest; host_user_id?: string | null },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireAuth(ctx);
+      // Whose pricing switches price it: the caller's own, or — for pod staff
+      // and club admins creating a pod for a host — that host's. Omitted = the
+      // venue's own. Nothing but those two switches is read from that host.
+      const hostUserId = args.host_user_id ?? null;
+      if (hostUserId && hostUserId !== user.id && !hasRole(user, QUOTE_FOR_HOST)) {
+        throw new GraphQLError("Only pod staff and club admins can price an offer with another host's settings", {
+          extensions: { code: 'FORBIDDEN' },
+        });
+      }
       // Create Pod's quote: priced from the venue's own minimum, as the offer it sends will be — FREE included.
-      return venueOfferService.preview(args.venue_id, args.offer, undefined, { atVenueMinimum: true, allowFree: true, hostTerms: true });
+      return venueOfferService.preview(args.venue_id, args.offer, undefined, {
+        atVenueMinimum: true,
+        allowFree: true,
+        hostTerms: true,
+        hostUserId,
+      });
     },
     venueCounterQuote: (_p: unknown, args: { slot_id: string; terms: VenueOfferMoveTerms }, ctx: GraphQLContext) =>
       venueOfferService.counterPreview(requireAuth(ctx).id, args.slot_id, args.terms),

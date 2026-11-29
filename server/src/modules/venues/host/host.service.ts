@@ -9,6 +9,7 @@ import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { normalizeBankAccountInput, toBankAccountPub, validatedBankAccountInput } from '@modules/finance/finance/bankAccount';
+import { inclusionOut } from '@modules/finance/finance/pricingInclusion';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { isDuplicateKeyError } from '@utils/mongo-error';
 import { redactHostIdentity } from './host.redact';
@@ -171,6 +172,8 @@ const redactForPublic = (h: ReturnType<typeof toPub>) => ({
   phone: '',
   reviewer_notes: '',
   host_commission_pct: null,
+  venue_gst_inclusive: null,
+  venue_commission_inclusive: null,
 });
 
 const toPub = (h: IHost) => ({
@@ -211,6 +214,8 @@ const toPub = (h: IHost) => ({
   is_active: h.is_active ?? true,
   reviewer_notes: h.reviewer_notes ?? '',
   host_commission_pct: null as number | null,
+  venue_gst_inclusive: null as boolean | null,
+  venue_commission_inclusive: null as boolean | null,
   submitted_at: h.submitted_at ? h.submitted_at.toISOString() : null,
   approved_at: h.approved_at ? h.approved_at.toISOString() : null,
   rejected_at: h.rejected_at ? h.rejected_at.toISOString() : null,
@@ -300,14 +305,18 @@ async function removeUserRole(userId: string, role: string) {
 }
 
 /** Attach each host's Duncit commission override (User.finance, 0 = inherit)
+ * and venue-offer pricing switches (null = follow the venue's, then Finance's)
  * — only for the gated admin/onboarding queries, never for publicHosts. */
 async function withCommission(rows: ReturnType<typeof toPub>[]) {
   if (rows.length === 0) return rows;
   const users = await UserModel.find({ _id: { $in: rows.map((r) => r.user_id) } }).select(
-    'finance.host_commission_pct'
+    'finance.host_commission_pct finance.venue_gst_inclusive finance.venue_commission_inclusive'
   );
-  const byId = new Map(users.map((u: any) => [String(u._id), u.finance?.host_commission_pct ?? 0]));
-  return rows.map((r) => ({ ...r, host_commission_pct: byId.get(r.user_id) ?? 0 }));
+  const byId = new Map(users.map((u: any) => [String(u._id), u.finance]));
+  return rows.map((r) => {
+    const finance = byId.get(r.user_id);
+    return { ...r, host_commission_pct: finance?.host_commission_pct ?? 0, ...inclusionOut(finance) };
+  });
 }
 
 export const hostService = {

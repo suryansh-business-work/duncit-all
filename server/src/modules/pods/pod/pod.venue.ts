@@ -531,6 +531,7 @@ export async function resolveVenueOfferForCreate(
   const prepared = await venueOfferService.prepare(input.venue_id, request, input.reroute_pod_id ?? undefined, {
     allowFree: !!freeJustification,
     hostTerms: true,
+    hostUserId: leadHostOf(input.pod_hosts_id),
   });
   input.pod_date_time = prepared.start.toISOString();
   input.pod_end_date_time = prepared.end.toISOString();
@@ -601,6 +602,7 @@ export async function placeVenueOfferForPod(
     slot = await venueOfferService.place(String(doc._id), String(doc.venue_id), offer.request, offer.own, {
       freePod: isFreePod(doc),
       justification: offer.freeJustification ?? null,
+      hostUserId: leadHostOf(doc.pod_hosts_id),
     });
   } catch (e) {
     if (opts.deleteOnConflict) await doc.deleteOne();
@@ -618,6 +620,12 @@ export async function placeVenueOfferForPod(
 }
 
 /** The host books a slot at a venue they own. */
+/** The pod's lead host — whose venue-offer pricing switches price its booking (finance/pricingInclusion). */
+export const leadHostOf = (hostIds: unknown[] | null | undefined): string | null => {
+  const first = hostIds?.[0];
+  return first == null ? null : String(first);
+};
+
 const isOwnSlot = (hostIds: unknown[] | null | undefined, slot: { owner_user_id?: unknown }) =>
   (hostIds ?? []).map(String).includes(String(slot.owner_user_id));
 
@@ -735,7 +743,11 @@ export async function bookOrHoldSlotForPod(
  */
 export async function settleSlotBooking(doc: Omit<BookingPod, 'deleteOne' | 'save'>, slotDoc: IVenueSlot) {
   const { venuePricingService } = await import('@modules/venues/venuePricing/venuePricing.service');
-  const booked = await venuePricingService.freezeSlotPrice(String(slotDoc._id), doc.no_of_spots ?? 0);
+  const booked = await venuePricingService.freezeSlotPrice(
+    String(slotDoc._id),
+    doc.no_of_spots ?? 0,
+    leadHostOf(doc.pod_hosts_id)
+  );
   if (isOwnSlot(doc.pod_hosts_id, slotDoc)) return;
   if (isFreeSlotForFreePod(doc, slotDoc)) {
     announceFreeSlotBooking(doc, slotDoc);

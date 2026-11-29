@@ -407,7 +407,9 @@ export const podChangeRequestService = {
     }
     if (String(doc.offer.user_id) !== userId) changeRequestFail('FORBIDDEN', 'This offer was not made to you');
     const pod = await loadLivePod(String(doc.pod_id));
-    return venueOfferService.preview(String(doc.offer.venue_id), venueWindowRequest(pod, window), String(pod._id));
+    return venueOfferService.preview(String(doc.offer.venue_id), venueWindowRequest(pod, window), String(pod._id), {
+      hostUserId: pod.pod_hosts_id?.[0] ? String(pod.pod_hosts_id[0]) : null,
+    });
   },
 
   /**

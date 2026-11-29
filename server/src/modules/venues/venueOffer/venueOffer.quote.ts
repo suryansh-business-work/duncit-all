@@ -16,6 +16,7 @@ import type {
   VenuePricingModel,
 } from '@modules/venues/venuePricing/venuePricing.types';
 import { localParts } from '@modules/venues/venuePricing/venuePricing.time';
+import { inclusionOf, quotedPriceOf, splitVenuePrice } from '@modules/venues/venuePricing/venuePricing.split';
 import {
   FREE_OFFER_MODEL,
   MAX_OFFER_RATE,
@@ -73,6 +74,9 @@ export function freeQuote(req: QuoteRequest): QuoteResult {
       rules_total: 0,
       cleaning_fee: 0,
       pet_fee: 0,
+      quoted_price: 0,
+      gst_inclusive: false,
+      commission_inclusive: false,
       venue_price: 0,
       gst_pct: 0,
       taxes: 0,
@@ -139,18 +143,21 @@ export const billableGuests = (minGuests: number, came: number) =>
 
 /**
  * An agreed PER_GUEST booking priced again for `guests` — the rate, the
- * minimum and the venue's charges frozen at accept, the GST and commission
- * percents the agreed quote carried. Null when the basis cannot be priced (a
- * booking frozen without its charges); the caller then keeps the agreed quote.
+ * minimum and the venue's charges frozen at accept, and the GST and commission
+ * percents and inclusion switches the agreed quote carried (a quote agreed
+ * before the switches re-prices on top, as it was agreed). Null when the basis
+ * cannot be priced (a booking frozen without its charges); the caller then
+ * keeps the agreed quote.
  */
 export function priceForGuests(
   basis: VenuePriceBasis,
   window: { start: Date; end: Date },
   guests: number,
-  agreed: Pick<VenuePriceBreakdown, 'gst_pct' | 'platform_fee_pct'>,
+  agreed: Pick<VenuePriceBreakdown, 'gst_pct' | 'platform_fee_pct' | 'gst_inclusive' | 'commission_inclusive'>,
   timeZone: string
 ): VenuePriceBreakdown | null {
   if (basis.model !== 'PER_GUEST' || !basis.charges) return null;
+  const inclusion = inclusionOf(agreed);
   const result = quoteOffer(
     basis.charges,
     { model: basis.model, rate: basis.rate },
@@ -161,6 +168,8 @@ export function priceForGuests(
       pets: basis.pets,
       gstPct: agreed.gst_pct,
       commissionPct: agreed.platform_fee_pct,
+      gstInclusive: inclusion.gst_inclusive,
+      commissionInclusive: inclusion.commission_inclusive,
       timeZone,
     }
   );
@@ -168,29 +177,29 @@ export function priceForGuests(
 }
 
 const paise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
-const pctOfPaise = (amount: number, pct: number) => Math.round((amount * pct) / 100);
 
 /**
  * Legacy only. A per-guest booking agreed while a venue's minimum spend still
  * topped the bill up carries that minimum in its frozen charges, and settles as
  * it was agreed: its booking amount (base and price rules) never below it, the
- * gap folded into the base so the lines still add up, GST and commission on the
- * raised price. Offers made since freeze no minimum spend — their terms had to
- * meet it instead (venueOffer.minimums) — so this ends with those bookings.
+ * gap folded into the base so the lines still add up, the raised price split
+ * by the quote's own switches. Offers made since freeze no minimum spend —
+ * their terms had to meet it instead (venueOffer.minimums) — so this ends with
+ * those bookings.
  */
 export function atAgreedMinSpend(breakdown: VenuePriceBreakdown, minSpend: number | null | undefined): VenuePriceBreakdown {
   const gapPaise = paise(minSpend ?? 0) - paise(breakdown.base + breakdown.rules_total);
   if (gapPaise <= 0) return breakdown;
-  const venuePricePaise = paise(breakdown.venue_price) + gapPaise;
-  const taxesPaise = pctOfPaise(venuePricePaise, breakdown.gst_pct);
-  const feePaise = pctOfPaise(venuePricePaise, breakdown.platform_fee_pct);
+  const quotedPaise = paise(quotedPriceOf(breakdown)) + gapPaise;
+  const split = splitVenuePrice(quotedPaise, breakdown.gst_pct, breakdown.platform_fee_pct, inclusionOf(breakdown));
   return {
     ...breakdown,
     base: (paise(breakdown.base) + gapPaise) / 100,
-    venue_price: venuePricePaise / 100,
-    taxes: taxesPaise / 100,
-    venue_payout: (venuePricePaise + taxesPaise) / 100,
-    platform_fee: feePaise / 100,
-    total: (venuePricePaise + taxesPaise + feePaise) / 100,
+    quoted_price: quotedPaise / 100,
+    venue_price: split.venuePricePaise / 100,
+    taxes: split.taxesPaise / 100,
+    venue_payout: split.payoutPaise / 100,
+    platform_fee: split.feePaise / 100,
+    total: split.totalPaise / 100,
   };
 }

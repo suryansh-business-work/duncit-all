@@ -149,6 +149,12 @@ const CONFIRM_FIELDS = new Set([
   // Turning it off lets every Duncit CRM app sign-in skip Security
   // Verification (location + consent), so a person agrees first.
   'updateCrmAppSettings',
+  // Venue-offer pricing switches decide whether the venue's GST and Duncit's
+  // commission sit inside an offered price or on top — what every new venue
+  // offer costs a pod and pays the venue — so a person agrees first.
+  'setVenuePricingInclusion',
+  'setHostPricingInclusion',
+  'setMyVenuePricingInclusion',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

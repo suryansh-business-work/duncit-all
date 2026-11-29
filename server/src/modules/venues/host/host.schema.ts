@@ -62,6 +62,10 @@ export const hostTypeDefs = /* GraphQL */ `
     # global default). Only populated on the admin/onboarding queries — null
     # on publicHosts.
     host_commission_pct: Float
+    "This host's venue-offer pricing switch for the venue's GST: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts)."
+    venue_gst_inclusive: Boolean
+    "This host's venue-offer pricing switch for Duncit's commission: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts)."
+    venue_commission_inclusive: Boolean
     submitted_at: String
     approved_at: String
     rejected_at: String

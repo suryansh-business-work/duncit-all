@@ -20,6 +20,7 @@ import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { normalizeBankAccountInput, toBankAccountPub, validatedBankAccountInput } from '@modules/finance/finance/bankAccount';
+import { inclusionPatch } from '@modules/finance/finance/pricingInclusion';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import {
   VENUE_AMENITIES,
@@ -378,6 +379,9 @@ const toPub = (v: IVenue) => ({
   tags: v.tags ?? [],
   venue_share_pct: v.venue_share_pct ?? 0,
   venue_commission_pct: v.venue_commission_pct ?? 0,
+  // null = follow Finance's default (finance/pricingInclusion).
+  venue_gst_inclusive: v.venue_gst_inclusive ?? null,
+  venue_commission_inclusive: v.venue_commission_inclusive ?? null,
   host_requests_limit_override: v.host_requests_limit_override ?? null,
   settings: toSettingsPub(v.settings),
   step_completed: v.step_completed ?? 0,
@@ -1291,6 +1295,28 @@ export const venueService = {
       throw new GraphQLError('The limit must be a whole number from 0 to 1000', { extensions: { code: 'BAD_USER_INPUT' } });
     }
     const v = await VenueModel.findByIdAndUpdate(venueId, { $set: { host_requests_limit_override: limit } }, { new: true });
+    if (!v) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
+    return toPub(v);
+  },
+
+  /**
+   * The venue's venue-offer pricing switches (finance/pricingInclusion): does a
+   * price offered for it already include its GST / Duncit's commission? Each
+   * field sent is written — true, false, or null to follow Finance's default;
+   * one left out is unchanged. Staff who set its deductions, or its owner.
+   * Prices already offered or agreed keep the switches they were priced with.
+   */
+  async setPricingInclusion(userId: string, isStaff: boolean, venueId: string, input: unknown) {
+    if (!Types.ObjectId.isValid(venueId)) {
+      throw new GraphQLError('Invalid venue', { extensions: { code: 'BAD_USER_INPUT' } });
+    }
+    const patch = inclusionPatch(input);
+    const owned = await VenueModel.findById(venueId).select('owner_user_id').lean();
+    if (!owned) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
+    if (!isStaff && String(owned.owner_user_id) !== String(userId)) {
+      throw new GraphQLError('Not your venue', { extensions: { code: 'FORBIDDEN' } });
+    }
+    const v = await VenueModel.findByIdAndUpdate(venueId, { $set: patch }, { new: true });
     if (!v) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
     return toPub(v);
   },

@@ -27,7 +27,8 @@ apt-get install -y ca-certificates curl gnupg jq rsync git ufw \
 
 # deploy/nginx/* uses the standalone `http2 on;` directive (nginx >= 1.25.1).
 # Debian 13 ships 1.26; Ubuntu 24.04 ships 1.24 and would fail `nginx -t`.
-NGINX_VERSION="$(nginx -v 2>&1 | sed 's|.*/||')"
+# Only the dotted number: Ubuntu prints "nginx/1.28.3 (Ubuntu)", which dpkg rejects.
+NGINX_VERSION="$(nginx -v 2>&1 | sed -E 's|.*/([0-9][0-9.]*).*|\1|')"
 if ! dpkg --compare-versions "${NGINX_VERSION}" ge 1.25.1; then
   echo "nginx ${NGINX_VERSION} is too old (need >= 1.25.1) — use a Debian 13 or Ubuntu >= 25.04 image" >&2
   exit 1

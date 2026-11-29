@@ -141,6 +141,8 @@ resource "terraform_data" "prepare" {
       "cd ${local.remote_dir}",
       "${local.hosts_env} bash sync-from-old.sh",
       "STATEFUL_SERVICES='${local.stateful}' bash start-stacks.sh prepare",
+      "bash exyconn-mongo.sh install",
+      "${local.hosts_env} bash exyconn-mongo.sh import prepare",
       "STATEFUL_SERVICES='${local.stateful}' KNOWN_DOWN_HOSTS='${local.known_down}' bash verify.sh prepare",
     ]
   }
@@ -190,6 +192,10 @@ resource "terraform_data" "cutover" {
       "set -e",
       "cd ${local.remote_dir}",
       "${local.hosts_env} COPY_VOLUMES=1 bash sync-from-old.sh",
+      # Exyconn is stopped on the old host by now: the Atlas copy is final and
+      # its counts must match before the stack starts on the new database.
+      "bash exyconn-mongo.sh install",
+      "${local.hosts_env} bash exyconn-mongo.sh import cutover",
       "STATEFUL_SERVICES='${local.stateful}' bash start-stacks.sh all",
       "STATEFUL_SERVICES='${local.stateful}' KNOWN_DOWN_HOSTS='${local.known_down}' bash verify.sh all",
     ]

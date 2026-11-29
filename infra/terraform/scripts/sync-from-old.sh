@@ -11,7 +11,7 @@
 #                  is only consistent once SonarQube is stopped on the old host
 #
 # Deliberately NOT copied:
-#   - redis-data: a response cache, it warms up again on its own
+#   (every database IS copied: Mongo, Qdrant, both Redis data dirs, SonarQube)
 #   - SignOz's docker volumes: telemetry restarts fresh (history stays on the
 #     old host until it is decommissioned; errors/warnings are also in Mongo)
 set -euo pipefail
@@ -40,7 +40,15 @@ pull() {
     return 0
   fi
   install -d "$(dirname "${dst}")"
-  rsync -aH --delete -e "${SSH_CMD}" "$@" "${OLD}:${src}" "${dst}"
+  local rc=0
+  rsync -aH --delete -e "${SSH_CMD}" "$@" "${OLD}:${src}" "${dst}" || rc=$?
+  # 24 = files vanished mid-copy: normal while the source is live (mongod's
+  # temp files during prepare). The cutover copy runs with it stopped.
+  if [ "${rc}" -eq 24 ]; then
+    echo "--- files vanished during the live copy of ${src} (fine before cutover)"
+  elif [ "${rc}" -ne 0 ]; then
+    return "${rc}"
+  fi
 }
 
 # copy_volumes <compose project> — recreate each volume with its compose labels
@@ -64,7 +72,7 @@ copy_volumes() {
 log "Duncit stack directories (compose, env files, app builds, backups, WhatsApp sessions)"
 for stack in duncit duncit-staging; do
   # Container-owned files: keep numeric uids, they have no user on the host.
-  pull "/opt/${stack}/" "/opt/${stack}/" --numeric-ids --exclude 'redis-data/'
+  pull "/opt/${stack}/" "/opt/${stack}/" --numeric-ids
 done
 
 # Both stacks' databases. The live (prepare) copy of a running mongod is fuzzy;
@@ -84,6 +92,15 @@ done
 if [ -f /opt/exyconn/.env ]; then
   sed -i "s/${OLD_HOST//./\\.}/${NEW_HOST}/g" /opt/exyconn/.env
 fi
+
+# The old host is deleted after the move, so whatever no stack runs any more
+# is kept as an archive (never started): the retired pm2 portal API, the IoT
+# broker certificates and the 2026-11-29 cleanup backup.
+log "Archive of retired state (/root/old-host-archive)"
+for dir in /opt/exyconn-portal /opt/infinity /root/cleanup-backup-2026-11-29; do
+  pull "${dir}/" "/root/old-host-archive${dir}/" --numeric-ids
+done
+pull /root/.pm2/dump.pm2 /root/old-host-archive/root/.pm2/dump.pm2
 
 log "Static web roots (maintenance and error pages)"
 pull /var/www/ /var/www/

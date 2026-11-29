@@ -96,3 +96,22 @@ which is on this same disk. There is no off-VPS copy yet, and Atlas holds only
 the cutover snapshot. Pointing back at Atlas loses every write since then.
 
 A server move copies `/opt/duncit-mongo` (see `infra/terraform/README.md`).
+
+## Exyconn's database (`/opt/exyconn-mongo`)
+
+Exyconn moved off Atlas onto its own `mongod` during the 2026-11-29 KVM8
+migration. It is a separate instance, not a database inside `duncit-mongo`:
+own data directory, root user and app user. `infra/terraform/scripts/exyconn-mongo.sh`
+installs it (same shape as above: mongo 8.0, single-node `rs0`, keyfile) and
+copies the data.
+
+| Database | User | Roles |
+| --- | --- | --- |
+| `test` (Exyconn's default), `exyconn-track`, `tinacms` | `exyconn_app` | `readWrite` on each |
+
+- Joins `exyconn_default`, so the Exyconn services reach it as `exyconn-mongo`.
+- Loopback port `127.0.0.1:27018` (27017 is Duncit's). Tunnel with
+  `ssh -L 27018:127.0.0.1:27018 root@<host>` and add `directConnection=true`.
+- The URI is in `/opt/exyconn-mongo/secrets/app.uri`; the exyconn-all deploy writes
+  `/opt/exyconn/.env` from its `MONGODB_URI` secret, so that secret holds it.
+- Every Exyconn database was copied, Atlas' `sample_mflix` demo data included.

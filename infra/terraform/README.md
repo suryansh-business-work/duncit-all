@@ -27,11 +27,12 @@ and sequences it.
 | coturn (`/etc/turnserver.conf`, `/root/.turn-credentials`, cert copy) | rsync, old IP rewritten to the new one |
 | SonarQube (`/opt/sonarqube` + its Postgres/data volumes) | rsync + volume stream at cutover (it is stopped first) — CI's `SONAR_TOKEN` keeps working |
 | SignOz (`/opt/signoz`, same version and port edits) | rsync of the directory; **telemetry data starts fresh** |
-| Exyconn (`/opt/exyconn` compose + `.env`, `/opt/exyconn-meet-bot`, `/opt/exyconn-backup-status`, `/opt/exyconn-deploy`) | rsync, twice; old IP in `.env` rewritten. Its database is on Atlas, so no data moves — add the new IP to that cluster's Network Access by hand |
+| Exyconn (`/opt/exyconn` compose + `.env`, `/opt/exyconn-meet-bot`, `/opt/exyconn-backup-status`, `/opt/exyconn-deploy`) | rsync, twice; old IP in `.env` rewritten |
+| Exyconn's database (Atlas → self-hosted `/opt/exyconn-mongo`, `scripts/exyconn-mongo.sh`) | dumped on the old host (Atlas admits it) and streamed into the new `exyconn-mongo`: a trial at prepare, the final copy at cutover with Exyconn stopped — every collection's count must match or the cutover stops. Atlas stays untouched as the rollback |
 | `/var/www` (maintenance and error pages), `/etc/cron.d/docker-*` prune jobs | rsync |
 | Docker Hub login, `authorized_keys` (includes the GitHub Actions deploy key) | copied |
 | MongoDB (`/opt/duncit-mongo`: both databases, keyfile, credentials — see `infra/mongo/README.md`) | rsync, twice; stopped on the old host before the final delta, so that copy is exact. Atlas is only a frozen 2026-09-18 fallback now — its access-list entry is no longer needed by the servers |
-| Redis | not copied — it is a response cache |
+| Redis (cache and queue data) | rsync with the stack directories |
 | Other projects sharing the old VPS, pm2 apps, custom systemd units | **not** copied — review `inventory.txt` (below) |
 
 The cutover is **cold** for the API servers, MongoDB, the WhatsApp gateways and
@@ -112,7 +113,8 @@ terraform apply            # phase = "prepare"
 
 This bootstraps the host (Docker, nginx, certbot, coturn, ufw, swap, key-only
 SSH), lets the new host pull the state, starts every Duncit service **except**
-`server` and `open-wa` (both stacks), only pulls Exyconn's images, and runs
+`server` and `open-wa` (both stacks), only pulls Exyconn's images, installs
+`exyconn-mongo` with a trial copy of Exyconn's Atlas data, and runs
 `scripts/verify.sh prepare`.
 
 Check it yourself without touching DNS:

@@ -1,26 +1,14 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { dateColumn, type DuncitColumn } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import type { Translate } from '@duncit/shell';
+import PodTitleCell from '../../components/PodTitleCell';
 import { enumOptions } from '../social-accounts-page/copy';
 import { BANNER_SIZES, ENGINE_COLOR, ENGINE_LABEL, SIZE_LABEL } from './copy';
 import type { PodBannerEngine, PodBannerRow } from './queries';
 
 const THUMB = 56;
 const ENGINES: readonly PodBannerEngine[] = ['TEMPLATE', 'CUSTOM'];
-
-function PodCell({ row }: Readonly<{ row: PodBannerRow }>) {
-  return (
-    <Stack sx={{ minWidth: 0, justifyContent: 'center', height: '100%' }}>
-      <Typography variant="body2" noWrap>
-        {row.pod_title}
-      </Typography>
-      <Typography variant="caption" color="text.secondary" noWrap>
-        {[row.club_name, row.city_name].filter(Boolean).join(' · ')}
-      </Typography>
-    </Stack>
-  );
-}
 
 /** Each banner: the picture, its name, the pod it is for, its size, how it was designed, who made it and when. */
 export function getBannerColumns(t: Translate): DuncitColumn<PodBannerRow>[] {
@@ -50,7 +38,7 @@ export function getBannerColumns(t: Translate): DuncitColumn<PodBannerRow>[] {
       flex: 1,
       minWidth: 200,
       filterable: false,
-      cellRenderer: (row) => <PodCell row={row} />,
+      cellRenderer: (row) => <PodTitleCell row={row} />,
       valueGetter: (row) => row.pod_title,
     },
     {

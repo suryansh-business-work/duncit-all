@@ -1,4 +1,5 @@
 import { GraphQLError } from 'graphql';
+import type { ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { requestIdentity } from '@observability/requestIdentity';
 import { isDuplicateKeyError } from '@utils/mongo-error';
@@ -341,8 +342,11 @@ export const leadQualityService = {
     await LeadQualityModel.updateOne({ entity_type, lead_id }, { $set: { origin, candidate_id }, $setOnInsert: { items: [] } }, { upsert: true });
   },
 
-  /** The lead was deleted: its evidence goes with it; the history stays. */
-  async removeForLead(entity_type: QualityLeadType, lead_id: string): Promise<void> {
-    await LeadQualityModel.deleteOne({ entity_type, lead_id });
+  /**
+   * The lead was deleted, or moved to another type (inside the move's
+   * transaction, hence the session): its evidence goes with it; the history stays.
+   */
+  async removeForLead(entity_type: QualityLeadType, lead_id: string, session?: ClientSession): Promise<void> {
+    await LeadQualityModel.deleteOne({ entity_type, lead_id }, { session });
   },
 };

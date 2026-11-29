@@ -89,7 +89,13 @@ export const pubLead = (o: MarketingLeadDoc, owners: Map<string, string>) => {
     notes: (o.notes ?? []).map((n) => ({ at: iso(n.at), by_user_id: n.by_user_id ?? null, by_name: n.by_name ?? '', text: n.text })),
     timeline: (o.timeline ?? []).map((e) => ({ at: iso(e.at), kind: e.kind, text: e.text ?? '', by_name: e.by_name ?? '' })),
     crm_ref: o.crm_ref?.kind
-      ? { kind: o.crm_ref.kind, id: o.crm_ref.id ?? '', promoted_at: iso(o.crm_ref.promoted_at), promoted_by: o.crm_ref.promoted_by ?? '' }
+      ? {
+          kind: o.crm_ref.kind,
+          id: o.crm_ref.id ?? '',
+          promoted_at: iso(o.crm_ref.promoted_at),
+          promoted_by: o.crm_ref.promoted_by ?? '',
+          lead_type: o.crm_ref.lead_type ?? `${o.crm_ref.kind}_LEAD`,
+        }
       : null,
     source_ref: {
       ig_lead_id: o.source_ref?.ig_lead_id ?? '',

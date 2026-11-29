@@ -77,6 +77,8 @@ export const marketingLeadTypeDefs = gql`
     id: String!
     promoted_at: String
     promoted_by: String!
+    "The CRM lead type the record lives under now; it differs from kind once the record was moved to another type."
+    lead_type: CrmEntityType!
   }
 
   "Where the lead came from, by id: the Instagram lead, the search or the import run."

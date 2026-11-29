@@ -1,4 +1,5 @@
 import { Schema, model, type InferSchemaType } from 'mongoose';
+import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
 import { LEAD_CRM_KINDS, LEAD_PIPELINES, LEAD_SOURCES, LEAD_STAGES, LEAD_TIMELINE_KINDS } from './marketingLead.types';
 
 const timestamps = { createdAt: 'created_at', updatedAt: 'updated_at' } as const;
@@ -59,6 +60,9 @@ const leadSchema = new Schema(
       id: { type: String, default: '' },
       promoted_at: { type: Date, default: null },
       promoted_by: { type: String, default: '' },
+      // The CRM lead type the record lives under now. Unset until the record is
+      // moved to another type (CRM Move leads); until then it is the promoted kind's.
+      lead_type: { type: String, enum: [...CRM_LEAD_ENTITY_TYPES, null], default: null },
     },
     source_ref: {
       ig_lead_id: { type: String, default: '', index: true },

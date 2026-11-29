@@ -363,6 +363,20 @@ export type AddExpenseRefundInput = {
   note?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type AddMediaAssetInput = {
+  kind: MediaAssetKind;
+  /** 1 to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Up to 10 tags of up to 30 characters each. */
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  /**
+   * The image: an address on the Duncit CDN (what the console upload returns),
+   * or a public https link to a PNG, JPEG, WebP or GIF of at most 10 MB, which
+   * is copied onto the Duncit CDN.
+   */
+  url: Scalars['String']['input'];
+};
+
 export type AddMeetingHolidayInput = {
   date: Scalars['String']['input'];
   name?: InputMaybe<Scalars['String']['input']>;
@@ -9403,6 +9417,12 @@ export type CrmLeadEvidenceDecisionInput = {
   status: CrmLeadEvidenceStatus;
 };
 
+export type CrmLeadEvidenceMetric = {
+  __typename?: 'CrmLeadEvidenceMetric';
+  key: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
 /** VERIFIED earns the item's points; PENDING (unknown) and FAILED (checked, not met) earn none. */
 export type CrmLeadEvidenceStatus =
   | 'FAILED'
@@ -9546,9 +9566,25 @@ export type CrmLeadQualityAutoCheck =
   | 'EMAIL_DELIVERABLE'
   | 'GOOGLE_MAPS_LISTING'
   | 'GOOGLE_REVIEWS_MIN'
+  /** A booking or registration link in the bio or the account's own event posts. */
+  | 'INSTAGRAM_BOOKING_LINK'
   | 'INSTAGRAM_BUSINESS_PROFILE'
+  /** The bio, or at least two recent posts, name the lead's city. */
+  | 'INSTAGRAM_CITY_MATCH'
+  /** Recent posts naming a collaboration with another account (threshold: posts). */
+  | 'INSTAGRAM_COLLABORATIONS'
+  /** Engagement rate over recent posts with no anomaly (threshold: hundredths of a percent, 150 = 1.50%). */
+  | 'INSTAGRAM_ENGAGEMENT_RATE'
+  /** Recent posts the account itself organised or co-hosted (threshold: posts). Promotions of other organisers never count. */
+  | 'INSTAGRAM_EVENT_POSTS'
   | 'INSTAGRAM_FOLLOWERS_MIN'
+  /** Recent posts with a hashtag naming the lead's city or locality (threshold: posts). */
+  | 'INSTAGRAM_LOCAL_HASHTAGS'
+  /** Posts in the last 90 days (threshold: posts). */
+  | 'INSTAGRAM_POSTING_CONSISTENCY'
   | 'INSTAGRAM_RECENT_POST_DAYS'
+  /** Own event posts naming a price or a booking link (threshold: posts). */
+  | 'INSTAGRAM_TICKETED_EVENTS'
   | 'NONE'
   | 'WEBSITE_REACHABLE';
 
@@ -9566,6 +9602,34 @@ export type CrmLeadQualityBandInput = {
   min: Scalars['Float']['input'];
   /** success, warning or error */
   tone: Scalars['String']['input'];
+};
+
+/** Many leads against the published or draft model, from stored evidence and stored Instagram reads only (no new API calls). */
+export type CrmLeadQualityBulkPreview = {
+  __typename?: 'CrmLeadQualityBulkPreview';
+  average_after?: Maybe<Scalars['Float']['output']>;
+  average_before?: Maybe<Scalars['Float']['output']>;
+  config_version: Scalars['Int']['output'];
+  entity_type: CrmEntityType;
+  higher: Scalars['Int']['output'];
+  leads_checked: Scalars['Int']['output'];
+  leads_with_instagram_reads: Scalars['Int']['output'];
+  lower: Scalars['Int']['output'];
+  newly_qualified: Scalars['Int']['output'];
+  no_longer_qualified: Scalars['Int']['output'];
+  top_changes: Array<CrmLeadQualityBulkPreviewRow>;
+  unchanged: Scalars['Int']['output'];
+  uses_draft: Scalars['Boolean']['output'];
+};
+
+export type CrmLeadQualityBulkPreviewRow = {
+  __typename?: 'CrmLeadQualityBulkPreviewRow';
+  lead_id: Scalars['ID']['output'];
+  lead_name: Scalars['String']['output'];
+  qualification_after: Scalars['String']['output'];
+  qualification_before: Scalars['String']['output'];
+  score_after: Scalars['Float']['output'];
+  score_before?: Maybe<Scalars['Float']['output']>;
 };
 
 export type CrmLeadQualityCityStat = {
@@ -9669,9 +9733,17 @@ export type CrmLeadQualityCriterionResult = {
 
 export type CrmLeadQualityDetails = {
   __typename?: 'CrmLeadQualityDetails';
+  /** (verified + failed) / all items, in percent: how much of the model has been decided either way. */
+  completeness_pct?: Maybe<Scalars['Int']['output']>;
   config: CrmLeadQualityConfig;
+  /** Why the last external verification could not settle something. API problems say nothing about the lead's quality. */
+  diagnostics?: Maybe<Array<SocialIntelDiagnostic>>;
   entity_type: CrmEntityType;
   evidence: Array<CrmLeadQualityEvidence>;
+  /** What the last deep verification found on Instagram, signal by signal. */
+  findings?: Maybe<Array<CrmLeadSocialFinding>>;
+  /** When the lead was last verified against Instagram. */
+  intel_checked_at?: Maybe<Scalars['String']['output']>;
   lead_id: Scalars['ID']['output'];
   lead_name: Scalars['String']['output'];
   /** MANUAL or RESEARCH (added from a Lead Research candidate). */
@@ -9711,11 +9783,30 @@ export type CrmLeadQualityEvent = {
 export type CrmLeadQualityEvidence = {
   __typename?: 'CrmLeadQualityEvidence';
   actor: CrmLeadQualityActor;
+  /** HIGH, MEDIUM or LOW; empty for a person's decision. */
+  confidence?: Maybe<Scalars['String']['output']>;
+  /** The scoring model version the decision was recorded under. */
+  config_version?: Maybe<Scalars['Int']['output']>;
+  /** Set on a person's decision when the latest automatic check disagrees with it. */
+  conflict?: Maybe<Scalars['String']['output']>;
   decided_at: Scalars['String']['output'];
+  engine_version?: Maybe<Scalars['String']['output']>;
   evidence: Scalars['String']['output'];
+  /** After this an automatic Instagram finding is shown as out of date; it still counts until the next check. */
+  expires_at?: Maybe<Scalars['String']['output']>;
   item_key: Scalars['String']['output'];
+  /** API_METRIC, RULES, DATABASE, WEB or MANUAL; empty on evidence recorded before V2. */
+  method?: Maybe<Scalars['String']['output']>;
   notes: Scalars['String']['output'];
+  /** The figures the decision rests on (followers, posts counted, engagement rate). */
+  observed?: Maybe<Array<CrmLeadEvidenceMetric>>;
+  /** INSTAGRAM_BUSINESS_DISCOVERY, GOOGLE_MAPS, WEBSITE, CRM or EMAIL_VERIFIER for an automatic check; empty for a person's decision. */
+  provider?: Maybe<Scalars['String']['output']>;
+  /** When the source itself was published (the newest post the decision rests on). */
+  source_published_at?: Maybe<Scalars['String']['output']>;
   source_url: Scalars['String']['output'];
+  /** Further links behind the decision, such as the post permalinks, beyond source_url. */
+  sources?: Maybe<Array<Scalars['String']['output']>>;
   status: CrmLeadEvidenceStatus;
   via: CrmLeadEvidenceVia;
 };
@@ -9773,6 +9864,35 @@ export type CrmLeadQualityOrigin = {
   leads: Scalars['Int']['output'];
   origin: Scalars['String']['output'];
   qualified: Scalars['Int']['output'];
+};
+
+/** What a recheck would change, worked out exactly as the real one but not saved. */
+export type CrmLeadQualityPreview = {
+  __typename?: 'CrmLeadQualityPreview';
+  after: CrmLeadQualityResult;
+  before?: Maybe<CrmLeadQualityResult>;
+  changes: Array<CrmLeadQualityPreviewChange>;
+  config_version: Scalars['Int']['output'];
+  diagnostics: Array<SocialIntelDiagnostic>;
+  entity_type: CrmEntityType;
+  findings: Array<CrmLeadSocialFinding>;
+  lead_id: Scalars['ID']['output'];
+  lead_name: Scalars['String']['output'];
+  score_delta: Scalars['Float']['output'];
+  skipped_checks: Array<Scalars['String']['output']>;
+  /** True when the draft scoring model was used. */
+  uses_draft: Scalars['Boolean']['output'];
+};
+
+export type CrmLeadQualityPreviewChange = {
+  __typename?: 'CrmLeadQualityPreviewChange';
+  evidence: Scalars['String']['output'];
+  item_key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  points: Scalars['Float']['output'];
+  source_url: Scalars['String']['output'];
+  status_after: CrmLeadEvidenceStatus;
+  status_before: CrmLeadEvidenceStatus;
 };
 
 export type CrmLeadQualityPublishResult = {
@@ -9955,6 +10075,23 @@ export type CrmLeadSearchSort =
   | 'NEWEST'
   | 'SCORE_ASC'
   | 'SCORE_DESC';
+
+/** What a deep verification found on the lead's Instagram for one signal. A finding never moves a score by itself. */
+export type CrmLeadSocialFinding = {
+  __typename?: 'CrmLeadSocialFinding';
+  confidence: Scalars['String']['output'];
+  /** FACT (a figure Meta returned) or INFERENCE (what the rules read in the account's own words). */
+  kind: Scalars['String']['output'];
+  method: Scalars['String']['output'];
+  /** The automatic checks that read this signal. */
+  related_checks: Array<CrmLeadQualityAutoCheck>;
+  /** PROFILE, CITY, OWN_EVENTS, EVENT_PROMOTIONS, TICKETED_EVENTS, BOOKING_LINK, LOCAL_HASHTAGS, COLLABORATIONS, ENGAGEMENT, POSTING or PUBLIC_CONTACT. */
+  signal: Scalars['String']['output'];
+  source_urls: Array<Scalars['String']['output']>;
+  /** FOUND, NOT_FOUND or REVIEW (found, but a person should look). */
+  status: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+};
 
 export type CrmLeadSourceKind =
   | 'GOOGLE_MAPS'
@@ -19878,6 +20015,56 @@ export type McpUsageTotals = {
   users: Scalars['Int']['output'];
 };
 
+/** One image in the Marketing Media Library, kept on the Duncit CDN, for banners. */
+export type MediaAsset = {
+  __typename?: 'MediaAsset';
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by_name: Scalars['String']['output'];
+  height: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  kind: MediaAssetKind;
+  /** image/png, image/jpeg, image/webp or image/gif. */
+  mime: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  size_bytes: Scalars['Int']['output'];
+  source: MediaAssetSource;
+  /** The public link it was copied from; empty for an upload. */
+  source_url: Scalars['String']['output'];
+  tags: Array<Scalars['String']['output']>;
+  /** A small preview of the image, for lists and pickers. */
+  thumbnail_url: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** The image on the Duncit CDN. */
+  url: Scalars['String']['output'];
+  width: Scalars['Int']['output'];
+};
+
+/**
+ * What a Media Library image is for. LOGO: a brand, venue, host or sponsor
+ * logo, best as a PNG with a transparent background. BACKGROUND: a picture
+ * laid under the whole banner. PHOTO: a picture placed where the banner style
+ * puts its photo. STICKER: a small cut-out laid on top, like a badge or a
+ * festive mark, best as a PNG with a transparent background.
+ */
+export type MediaAssetKind =
+  | 'BACKGROUND'
+  | 'LOGO'
+  | 'PHOTO'
+  | 'STICKER';
+
+/** UPLOAD: uploaded in the Marketing console. LINK: copied onto the Duncit CDN from a public image link. */
+export type MediaAssetSource =
+  | 'LINK'
+  | 'UPLOAD';
+
+export type MediaAssetTablePage = {
+  __typename?: 'MediaAssetTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<MediaAsset>;
+  total: Scalars['Int']['output'];
+};
+
 /**
  * One file (or folder) in the ImageKit media library.
  *
@@ -20341,6 +20528,8 @@ export type Mutation = {
   addHrPayrollAdjustment: HrPayrollLine;
   addManualCaseComment: ManualTestComment;
   addMarketingLeadNote: MarketingLead;
+  /** Add an image to the Media Library (marketing editors and managers). */
+  addMediaAsset: MediaAsset;
   /** Onboarding staff add (or update) a holiday / leave day. */
   addMeetingHoliday: MeetingHoliday;
   addPodComment: PodComment;
@@ -20875,6 +21064,11 @@ export type Mutation = {
   createPartnerPod: Pod;
   createPaymentReleaseRequest: PaymentReleaseRequest;
   createPod: Pod;
+  /**
+   * Make a banner for a pod from a Duncit banner style, the pod's details and
+   * the chosen Media Library images, and save it in Banners.
+   */
+  createPodBanner: PodBanner;
   createPodCalculator: PodCalculator;
   createPodChallenge: PodChallenge;
   createPodExpense: PodExpense;
@@ -21107,6 +21301,11 @@ export type Mutation = {
    * a campaign that is sending right now is refused.
    */
   deleteMarketingCampaign: Scalars['Boolean']['output'];
+  /**
+   * Remove an image from the Media Library. Banners already made with it keep
+   * their picture; it is no longer offered for new ones.
+   */
+  deleteMediaAsset: Scalars['Boolean']['output'];
   /** Delete files by id. Returns how many ImageKit actually removed. */
   deleteMediaFiles: Scalars['Int']['output'];
   deleteMembershipBenefit: Scalars['Boolean']['output'];
@@ -21125,6 +21324,11 @@ export type Mutation = {
   /** Partner: delete a saved connection. Refused while a brand uses it. */
   deletePartnerIntegration: Scalars['Boolean']['output'];
   deletePod: Scalars['Boolean']['output'];
+  /**
+   * Delete a banner from Banners. Its picture stays on the CDN, so a post
+   * already scheduled with it still goes out.
+   */
+  deletePodBanner: Scalars['Boolean']['output'];
   deletePodCalculator: Scalars['Boolean']['output'];
   deletePodComment: Scalars['Boolean']['output'];
   deletePodDraft: Scalars['Boolean']['output'];
@@ -21195,6 +21399,26 @@ export type Mutation = {
   denyRequest: ApprovalRequest;
   /** Products portal: deny a partner warehouse (stays blocked). */
   denyWarehouseRequest: ApprovalRequest;
+  /**
+   * Draw a banner from a layout you write and save it in Banners. Read the pod
+   * with podBannerTarget and the canvas with podBannerCanvas first. design_json
+   * is an object with background and layers. background: color (#RRGGBB),
+   * optionally asset_id (a BACKGROUND or PHOTO image) or pod_photo (an index
+   * into photo_urls), and optionally scrim (color and opacity 0 to 1) laid over
+   * the picture. layers: drawn in order, at most 60, each one of these types.
+   * text: text, x, y, width, font (display, serif, sans or sans_bold), size 12
+   * to 300, optional min_size (shrinks to fit), max_lines 1 to 12, color,
+   * align (left or center), upper (capitals), leading 0.8 to 2.5. image:
+   * source (asset, pod_photo, brand_logo, venue_logo, host_logo or qr),
+   * asset_id for asset, index for pod_photo, x, y, w, h, fit (cover or
+   * contain), shape (rect, round or circle), radius. rect: x, y, w, h, color,
+   * opacity, radius. pill: text, x, y, font, size, color, ink (the text
+   * colour), radius, align (left, center or right; x is that edge), max_width.
+   * wash: y, h, color, from and to (opacities 0 to 1, top to bottom).
+   * Positions are pixels from the top-left corner. qr draws the pod's tracking
+   * link. Use only words from podBannerTarget and from the user.
+   */
+  designPodBanner: PodBanner;
   disableAiPromptPublicShare: AiPromptShare;
   /**
    * Auth-required: turn the authenticator app off. Needs a current code (or a
@@ -21749,7 +21973,7 @@ export type Mutation = {
   reactToStaffMessage: StaffMessage;
   /** React to any line of a venue chat; the same emoji again takes the reaction back. */
   reactToVenueChatMessage: PodMessage;
-  /** Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). */
+  /** Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). deep: Deep Verification, reading Instagram afresh with more posts (implies external). */
   recalculateCrmLeadQuality: CrmLeadQualityScoreResponse;
   /** Rescore many leads in the background: the given ids, or every lead of the type when none are given. */
   recalculateCrmLeadQualityScores: CrmLeadQualityJobRef;
@@ -22329,6 +22553,8 @@ export type Mutation = {
   /** Add a leave type (no id) or change one. */
   saveHrLeaveType: HrLeaveType;
   saveLeadSurveyResponse: LeadSurveyEntry;
+  /** Save the Social Intelligence settings (sample size, cache, hourly budget, anomaly threshold, evidence freshness, booking sites, event words). */
+  saveMarketingSocialIntelSettings: SocialIntelSettings;
   /** Create (no id) or update (with id) one of my saved addresses. */
   saveMyAddress: UserAddress;
   /** Create/update a pickup address on one of the caller's OWN brands (owner_kind/brand_id are forced server-side). */
@@ -23216,6 +23442,8 @@ export type Mutation = {
   updateMarketingLead: MarketingLead;
   /** MCP managers only. */
   updateMcpSettings: McpSettings;
+  /** Rename a Media Library image, file it under another kind or change its tags. */
+  updateMediaAsset: MediaAsset;
   /** Tags, and the focus rectangle a smart crop uses. */
   updateMediaFile: MediaItem;
   updateMeeting: OnboardingMeeting;
@@ -23237,6 +23465,10 @@ export type Mutation = {
   updateOfficialStatus: OfficialStatus;
   updateOnboardingIntro: OnboardingIntro;
   updatePod: Pod;
+  /** Change a template banner's choices and draw it again from the pod as it is now. */
+  updatePodBanner: PodBanner;
+  /** Replace a custom banner's layout and draw it again. */
+  updatePodBannerDesign: PodBanner;
   updatePodCalculator: PodCalculator;
   updatePodChallengeSettings: PodChallenge;
   updatePodExpense: PodExpense;
@@ -23532,6 +23764,11 @@ export type MutationAddManualCaseCommentArgs = {
 export type MutationAddMarketingLeadNoteArgs = {
   id: Scalars['ID']['input'];
   text: Scalars['String']['input'];
+};
+
+
+export type MutationAddMediaAssetArgs = {
+  input: AddMediaAssetInput;
 };
 
 
@@ -24770,6 +25007,11 @@ export type MutationCreatePodArgs = {
 };
 
 
+export type MutationCreatePodBannerArgs = {
+  input: PodBannerTemplateInput;
+};
+
+
 export type MutationCreatePodCalculatorArgs = {
   input: SavePodCalculatorInput;
 };
@@ -25447,6 +25689,11 @@ export type MutationDeleteMarketingCampaignArgs = {
 };
 
 
+export type MutationDeleteMediaAssetArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteMediaFilesArgs = {
   fileIds: Array<Scalars['ID']['input']>;
 };
@@ -25510,6 +25757,11 @@ export type MutationDeletePartnerIntegrationArgs = {
 
 export type MutationDeletePodArgs = {
   pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeletePodBannerArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -25776,6 +26028,11 @@ export type MutationDenyRequestArgs = {
 export type MutationDenyWarehouseRequestArgs = {
   id: Scalars['ID']['input'];
   notes?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationDesignPodBannerArgs = {
+  input: PodBannerDesignInput;
 };
 
 
@@ -26873,6 +27130,7 @@ export type MutationReactToVenueChatMessageArgs = {
 
 
 export type MutationRecalculateCrmLeadQualityArgs = {
+  deep?: InputMaybe<Scalars['Boolean']['input']>;
   entity_type: CrmEntityType;
   external?: InputMaybe<Scalars['Boolean']['input']>;
   lead_id: Scalars['ID']['input'];
@@ -26880,6 +27138,7 @@ export type MutationRecalculateCrmLeadQualityArgs = {
 
 
 export type MutationRecalculateCrmLeadQualityScoresArgs = {
+  deep?: InputMaybe<Scalars['Boolean']['input']>;
   entity_type: CrmEntityType;
   external?: InputMaybe<Scalars['Boolean']['input']>;
   lead_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -27994,6 +28253,11 @@ export type MutationSaveLeadSurveyResponseArgs = {
   entity: LeadSurveyEntity;
   lead_id: Scalars['ID']['input'];
   survey_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveMarketingSocialIntelSettingsArgs = {
+  input: SocialIntelSettingsInput;
 };
 
 
@@ -30425,6 +30689,12 @@ export type MutationUpdateMcpSettingsArgs = {
 };
 
 
+export type MutationUpdateMediaAssetArgs = {
+  id: Scalars['ID']['input'];
+  input: UpdateMediaAssetInput;
+};
+
+
 export type MutationUpdateMediaFileArgs = {
   customCoordinates?: InputMaybe<Scalars['String']['input']>;
   fileId: Scalars['ID']['input'];
@@ -30520,6 +30790,18 @@ export type MutationUpdateOnboardingIntroArgs = {
 export type MutationUpdatePodArgs = {
   input: UpdatePodInput;
   pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdatePodBannerArgs = {
+  id: Scalars['ID']['input'];
+  input: PodBannerTemplateUpdate;
+};
+
+
+export type MutationUpdatePodBannerDesignArgs = {
+  design_json: Scalars['String']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -34141,6 +34423,91 @@ export type PodAuditSource =
   | 'SYSTEM'
   | 'VENUE_OWNER';
 
+/** One banner made for a pod, kept in Marketing > Banners. */
+export type PodBanner = {
+  __typename?: 'PodBanner';
+  /** Every Media Library image the banner uses. */
+  asset_ids: Array<Scalars['ID']['output']>;
+  city_name: Scalars['String']['output'];
+  club_name: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by_name: Scalars['String']['output'];
+  /** The layout as JSON; empty for a TEMPLATE banner. */
+  design_json: Scalars['String']['output'];
+  engine: PodBannerEngine;
+  height: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** The rendered JPEG on the Duncit CDN. */
+  image_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  pod_id: Scalars['ID']['output'];
+  /** When the pod starts, ISO 8601. */
+  pod_start: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  /** The pod page. */
+  pod_url: Scalars['String']['output'];
+  size: PodBannerSize;
+  /** The template choices; null for a CUSTOM banner. */
+  template?: Maybe<PodBannerTemplate>;
+  /** The pod's tracking short link (the same one its promotions use), for the caption. */
+  tracking_url: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by_name: Scalars['String']['output'];
+  width: Scalars['Int']['output'];
+};
+
+/** The canvas a banner of one size is drawn on. */
+export type PodBannerCanvas = {
+  __typename?: 'PodBannerCanvas';
+  fonts: Array<PodBannerFont>;
+  height: Scalars['Int']['output'];
+  palettes: Array<PodBannerPalette>;
+  /** Keep text and logos at least this many px inside every edge. */
+  safe_margin: Scalars['Int']['output'];
+  size: PodBannerSize;
+  width: Scalars['Int']['output'];
+};
+
+export type PodBannerDesignInput = {
+  /** The layout as a JSON object; the format is described on designPodBanner. */
+  design_json: Scalars['String']['input'];
+  /** Up to 80 characters; empty names it after the pod and the size. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** The pod: a link to its page, its short link, or its id. */
+  pod: Scalars['String']['input'];
+  size: PodBannerSize;
+};
+
+/**
+ * How a banner was designed. TEMPLATE: a Duncit banner style filled with the
+ * pod's details and the chosen Media Library images. CUSTOM: a layout written
+ * by a person or an AI chat (design_json) and drawn by the server.
+ */
+export type PodBannerEngine =
+  | 'CUSTOM'
+  | 'TEMPLATE';
+
+/** One typeface a banner layout can use, by its role. */
+export type PodBannerFont = {
+  __typename?: 'PodBannerFont';
+  name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  /** display, serif, sans or sans_bold. */
+  role: Scalars['String']['output'];
+};
+
+/** The colours of one Duncit banner style, for layouts that should look like the brand. */
+export type PodBannerPalette = {
+  __typename?: 'PodBannerPalette';
+  accent: Scalars['String']['output'];
+  accent_ink: Scalars['String']['output'];
+  bg: Scalars['String']['output'];
+  ink: Scalars['String']['output'];
+  muted: Scalars['String']['output'];
+  style: PodBannerStyle;
+  surface: Scalars['String']['output'];
+};
+
 /** A carousel made for one pod: its slides in posting order. */
 export type PodBannerSet = {
   __typename?: 'PodBannerSet';
@@ -34153,6 +34520,17 @@ export type PodBannerSet = {
   slides: Array<PodBannerSlide>;
   style: PodBannerStyle;
 };
+
+/**
+ * The size of a banner. PORTRAIT 1080x1350 (Instagram feed), SQUARE 1080x1080
+ * (Instagram, Facebook), STORY 1080x1920 (Instagram and WhatsApp stories),
+ * LANDSCAPE 1200x628 (WhatsApp, websites, Facebook link posts).
+ */
+export type PodBannerSize =
+  | 'LANDSCAPE'
+  | 'PORTRAIT'
+  | 'SQUARE'
+  | 'STORY';
 
 export type PodBannerSlide = {
   __typename?: 'PodBannerSlide';
@@ -34188,6 +34566,103 @@ export type PodBannerStyle =
   | 'FESTIVE_BOLD'
   | 'PLAYFUL_PASTEL'
   | 'SPORT_NIGHT';
+
+export type PodBannerTablePage = {
+  __typename?: 'PodBannerTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PodBanner>;
+  total: Scalars['Int']['output'];
+};
+
+/**
+ * A pod found from a link, with every word a banner may use about it. The
+ * text is already formatted in the admin time zone and in rupees; a banner
+ * must not state any other pod detail.
+ */
+export type PodBannerTarget = {
+  __typename?: 'PodBannerTarget';
+  about: Scalars['String']['output'];
+  category_names: Array<Scalars['String']['output']>;
+  city_name: Scalars['String']['output'];
+  club_name: Scalars['String']['output'];
+  date: Scalars['String']['output'];
+  /** True when the host gave a logo (image source host_logo). */
+  has_host_logo: Scalars['Boolean']['output'];
+  /** True when the venue gave a logo (image source venue_logo). */
+  has_venue_logo: Scalars['Boolean']['output'];
+  host_name: Scalars['String']['output'];
+  includes: Array<Scalars['String']['output']>;
+  /** A short line above the title: the category or the city. */
+  kicker: Scalars['String']['output'];
+  /** The pod's own photos on the Duncit CDN; pod_photo index 0 is the first. */
+  photo_urls: Array<Scalars['String']['output']>;
+  place: Scalars['String']['output'];
+  pod_id: Scalars['ID']['output'];
+  pod_url: Scalars['String']['output'];
+  /** The fee, or Free. */
+  price: Scalars['String']['output'];
+  /** When it starts, ISO 8601. */
+  starts_at: Scalars['String']['output'];
+  time: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  venue_name: Scalars['String']['output'];
+  weekday: Scalars['String']['output'];
+};
+
+/** What a template banner was made from. */
+export type PodBannerTemplate = {
+  __typename?: 'PodBannerTemplate';
+  /** A BACKGROUND image laid under the whole banner. */
+  background_asset_id?: Maybe<Scalars['ID']['output']>;
+  /** The words on the button; empty uses the default. */
+  cta_text: Scalars['String']['output'];
+  /** The title on the banner; empty uses the pod's own title. */
+  headline: Scalars['String']['output'];
+  /** LOGO images shown in a row at the top, at most 3. */
+  logo_asset_ids: Array<Scalars['ID']['output']>;
+  /** A PHOTO used where the style puts the pod's photo. */
+  photo_asset_id?: Maybe<Scalars['ID']['output']>;
+  /** A STICKER laid on top, near the button. */
+  sticker_asset_id?: Maybe<Scalars['ID']['output']>;
+  /** The look; null when it is picked from the pod's category. */
+  style?: Maybe<PodBannerStyle>;
+};
+
+export type PodBannerTemplateInput = {
+  /** A BACKGROUND image from the Media Library. */
+  background_asset_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Up to 18 characters; empty uses the default. */
+  cta_text?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 60 characters; empty uses the pod's title. */
+  headline?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 3 LOGO images from the Media Library. */
+  logo_asset_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Up to 80 characters; empty names it after the pod and the size. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** A PHOTO from the Media Library; without one the pod's own photo is used. */
+  photo_asset_id?: InputMaybe<Scalars['ID']['input']>;
+  /** The pod: a link to its page, its short link, or its id. */
+  pod: Scalars['String']['input'];
+  size: PodBannerSize;
+  /** A STICKER image from the Media Library. */
+  sticker_asset_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Empty picks the look from the pod's category. */
+  style?: InputMaybe<PodBannerStyle>;
+};
+
+export type PodBannerTemplateUpdate = {
+  background_asset_id?: InputMaybe<Scalars['ID']['input']>;
+  cta_text?: InputMaybe<Scalars['String']['input']>;
+  headline?: InputMaybe<Scalars['String']['input']>;
+  logo_asset_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Up to 80 characters; empty names it after the pod and the size. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  photo_asset_id?: InputMaybe<Scalars['ID']['input']>;
+  size: PodBannerSize;
+  sticker_asset_id?: InputMaybe<Scalars['ID']['input']>;
+  style?: InputMaybe<PodBannerStyle>;
+};
 
 /** A pod the caller is already JOINED on whose time overlaps a pod they are about to book. */
 export type PodBookingClash = {
@@ -39403,6 +39878,11 @@ export type Query = {
   marketingRunSummary: MarketingRunSummary;
   /** Every run, newest first; filter by workflow, status, trigger, actor or what it touched. */
   marketingRunsTable: MarketingRunTablePage;
+  /** Connected account health, Business Discovery permissions, reads, errors and budget over the last days (1-30). */
+  marketingSocialIntelHealth: SocialIntelHealth;
+  marketingSocialIntelSettings: SocialIntelSettings;
+  /** Read a public Instagram business or creator profile (username or profile link) and analyse its recent posts. city/area: the place to match captions and hashtags against. refresh: ask Meta even when a recent read is cached (costs a request). */
+  marketingSocialProfileIntelligence: SocialProfileIntelligence;
   /** Approved products of one external brand — the e-commerce marketplace list. */
   marketplaceBrandProducts: Array<InventoryProduct>;
   /** Server-side table sibling of marketplaceBrandProducts (shared table engine). */
@@ -39428,6 +39908,13 @@ export type Query = {
   /** The usage dashboard. Everyone sees their own; MCP managers see everyone (or one person). */
   mcpUsageSummary: McpUsageSummary;
   me?: Maybe<User>;
+  /** One Media Library image. */
+  mediaAsset: MediaAsset;
+  /**
+   * Every image in the Media Library, newest first. Filters: kind, source,
+   * created_at; search matches the name and the tags.
+   */
+  mediaAssetsTable: MediaAssetTablePage;
   /** Everything ImageKit knows about one file — the details panel. */
   mediaFile: MediaItem;
   /**
@@ -39847,6 +40334,21 @@ export type Query = {
   podAuditLogs: Array<PodAuditLog>;
   /** Admin: AI-monitored audit trail of every pod action. */
   podAuditLogsTable: PodAuditLogTablePage;
+  /** One saved banner. */
+  podBanner: PodBanner;
+  /** The width, height, safe margin, typefaces and brand colours of a banner size. */
+  podBannerCanvas: PodBannerCanvas;
+  /**
+   * Find the pod a banner is for from a link to its page, its short link or
+   * its id, with the words a banner may use. Only a published, public pod can
+   * have a banner.
+   */
+  podBannerTarget: PodBannerTarget;
+  /**
+   * Every saved banner, newest first. Filters: engine, size, pod_id,
+   * created_at; search matches the banner name, the pod title and the club.
+   */
+  podBannersTable: PodBannerTablePage;
   podBySlugs?: Maybe<Pod>;
   podCalculator?: Maybe<PodCalculator>;
   /** The saved calculation as a PDF report, base64-encoded for the browser to save. */
@@ -40036,6 +40538,10 @@ export type Query = {
   posts: Array<Post>;
   potentialPodEarnings: PodEarningsProjection;
   previewCoupon: CouponPreview;
+  /** Preview score changes for one lead without saving anything. external: also run the Instagram, Google Maps and website checks; deep: read Instagram afresh with more posts; use_draft: score with the draft model. */
+  previewCrmLeadQuality: CrmLeadQualityPreview;
+  /** Preview the published or draft model over many leads of one type, from stored evidence and stored Instagram reads only. */
+  previewCrmLeadQualityBulk: CrmLeadQualityBulkPreview;
   /** Public: what a coupon code would do to a cart. Places nothing and counts nothing. */
   previewVenueFoodCoupon: VenueFoodCouponPreview;
   /** Public: the apps read it to time the cart nudge. */
@@ -43269,6 +43775,23 @@ export type QueryMarketingRunsTableArgs = {
 };
 
 
+export type QueryMarketingSocialIntelHealthArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryMarketingSocialProfileIntelligenceArgs = {
+  area?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  media_limit?: InputMaybe<Scalars['Int']['input']>;
+  post_filter?: InputMaybe<SocialIntelPostFilter>;
+  post_page?: InputMaybe<Scalars['Int']['input']>;
+  post_page_size?: InputMaybe<Scalars['Int']['input']>;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+  username: Scalars['String']['input'];
+};
+
+
 export type QueryMarketplaceBrandProductsArgs = {
   brand_doc_id: Scalars['ID']['input'];
 };
@@ -43329,6 +43852,16 @@ export type QueryMcpUsageSummaryArgs = {
   from?: InputMaybe<Scalars['String']['input']>;
   to?: InputMaybe<Scalars['String']['input']>;
   user_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryMediaAssetArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryMediaAssetsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -44023,6 +44556,26 @@ export type QueryPodAuditLogsTableArgs = {
 };
 
 
+export type QueryPodBannerArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryPodBannerCanvasArgs = {
+  size: PodBannerSize;
+};
+
+
+export type QueryPodBannerTargetArgs = {
+  link: Scalars['String']['input'];
+};
+
+
+export type QueryPodBannersTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryPodBySlugsArgs = {
   club_slug: Scalars['String']['input'];
   pod_slug: Scalars['String']['input'];
@@ -44444,6 +44997,22 @@ export type QueryPotentialPodEarningsArgs = {
 
 export type QueryPreviewCouponArgs = {
   input: CouponPreviewInput;
+};
+
+
+export type QueryPreviewCrmLeadQualityArgs = {
+  deep?: InputMaybe<Scalars['Boolean']['input']>;
+  entity_type: CrmEntityType;
+  external?: InputMaybe<Scalars['Boolean']['input']>;
+  lead_id: Scalars['ID']['input'];
+  use_draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPreviewCrmLeadQualityBulkArgs = {
+  entity_type: CrmEntityType;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  use_draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -49731,6 +50300,195 @@ export type SocialInsights = {
   what_works: Array<Scalars['String']['output']>;
 };
 
+export type SocialIntelAccountHealth = {
+  __typename?: 'SocialIntelAccountHealth';
+  handle: Scalars['String']['output'];
+  health_checked_at?: Maybe<Scalars['String']['output']>;
+  health_message: Scalars['String']['output'];
+  health_ok?: Maybe<Scalars['Boolean']['output']>;
+  id: Scalars['ID']['output'];
+  /** Business Discovery permissions the token lacks; empty when unknown (see scopes_known). */
+  missing_permissions: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  /** This is the account Business Discovery reads through. */
+  reads_profiles: Scalars['Boolean']['output'];
+  scopes: Array<Scalars['String']['output']>;
+  scopes_known: Scalars['Boolean']['output'];
+  status: Scalars['String']['output'];
+  token_expires_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** Why a Social Intelligence read could not settle something. API problems (API_RESTRICTED, PERMISSION_MISSING, TOKEN_EXPIRED, RATE_LIMITED, TEMPORARY_ERROR, REAUTHORIZATION_REQUIRED) say nothing about the profile; INSUFFICIENT_EVIDENCE, CONFLICTING_EVIDENCE and UNVERIFIABLE_PROFILE describe it. UNVERIFIABLE_PROFILE is never proof that a profile is fake. */
+export type SocialIntelDiagnostic = {
+  __typename?: 'SocialIntelDiagnostic';
+  at: Scalars['String']['output'];
+  code: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  meta_code?: Maybe<Scalars['Int']['output']>;
+  meta_subcode?: Maybe<Scalars['Int']['output']>;
+  provider: Scalars['String']['output'];
+  retryable: Scalars['Boolean']['output'];
+  /** Meta's request id (fbtrace_id), for a support ticket. */
+  trace_id?: Maybe<Scalars['String']['output']>;
+};
+
+export type SocialIntelEngagement = {
+  __typename?: 'SocialIntelEngagement';
+  /** HIGH_RATE, COMMENT_HEAVY, LIKE_SPIKE, LIKES_HIDDEN: reasons for a person to look, not verdicts. */
+  anomalies: Array<Scalars['String']['output']>;
+  avg_comments?: Maybe<Scalars['Float']['output']>;
+  avg_likes?: Maybe<Scalars['Float']['output']>;
+  /** REGULAR, IRREGULAR, SPARSE or UNKNOWN. */
+  consistency: Scalars['String']['output'];
+  covers_90_days: Scalars['Boolean']['output'];
+  days_since_last_post?: Maybe<Scalars['Int']['output']>;
+  /** (avg likes + avg comments) / followers x 100; null when either is unknown. */
+  engagement_rate_pct?: Maybe<Scalars['Float']['output']>;
+  median_comments?: Maybe<Scalars['Float']['output']>;
+  median_likes?: Maybe<Scalars['Float']['output']>;
+  posts_last_30_days: Scalars['Int']['output'];
+  posts_last_90_days: Scalars['Int']['output'];
+  posts_per_week?: Maybe<Scalars['Float']['output']>;
+  sample_size: Scalars['Int']['output'];
+  with_comments: Scalars['Int']['output'];
+  with_likes: Scalars['Int']['output'];
+};
+
+export type SocialIntelErrorCount = {
+  __typename?: 'SocialIntelErrorCount';
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+};
+
+export type SocialIntelHealth = {
+  __typename?: 'SocialIntelHealth';
+  accounts: Array<SocialIntelAccountHealth>;
+  breaker_open: Scalars['Boolean']['output'];
+  breaker_open_until?: Maybe<Scalars['String']['output']>;
+  cache_hits: Scalars['Int']['output'];
+  days: Array<SocialIntelUsageDay>;
+  errors: Array<SocialIntelErrorCount>;
+  hourly_budget: Scalars['Int']['output'];
+  not_readable: Scalars['Int']['output'];
+  ok: Scalars['Int']['output'];
+  reader_account_id?: Maybe<Scalars['ID']['output']>;
+  requests: Scalars['Int']['output'];
+  snapshots: Scalars['Int']['output'];
+  /** Requests Meta answered without an API error, in percent; null with no requests. */
+  success_rate_pct?: Maybe<Scalars['Float']['output']>;
+  used_this_hour: Scalars['Int']['output'];
+};
+
+/** One recent post and what the content rules read in it. */
+export type SocialIntelPost = {
+  __typename?: 'SocialIntelPost';
+  booking_links: Array<Scalars['String']['output']>;
+  city_hashtag: Scalars['Boolean']['output'];
+  city_match: Scalars['Boolean']['output'];
+  collaboration: Scalars['Boolean']['output'];
+  comments_count?: Maybe<Scalars['Int']['output']>;
+  event: Scalars['Boolean']['output'];
+  event_terms: Array<Scalars['String']['output']>;
+  excerpt: Scalars['String']['output'];
+  hashtags: Array<Scalars['String']['output']>;
+  /** Null when the likes are hidden or the field is unavailable. */
+  like_count?: Maybe<Scalars['Int']['output']>;
+  media_id: Scalars['String']['output'];
+  media_type: Scalars['String']['output'];
+  mentions: Array<Scalars['String']['output']>;
+  permalink: Scalars['String']['output'];
+  prices: Array<Scalars['String']['output']>;
+  /** ORGANIZER, CO_HOST, SPONSORED, PROMOTION (another organiser's event), GENERAL or UNCLEAR. */
+  role: Scalars['String']['output'];
+  /** The words that decided the role. */
+  role_cues: Array<Scalars['String']['output']>;
+  timestamp?: Maybe<Scalars['String']['output']>;
+  /** PAST, UPCOMING or UNKNOWN. */
+  timing: Scalars['String']['output'];
+};
+
+export type SocialIntelPostFilter =
+  | 'ALL'
+  | 'EVENTS'
+  | 'OWN_EVENTS'
+  | 'PROMOTIONS';
+
+export type SocialIntelProfile = {
+  __typename?: 'SocialIntelProfile';
+  biography: Scalars['String']['output'];
+  /** Null when Meta did not send it (never 0 for unknown). */
+  followers?: Maybe<Scalars['Int']['output']>;
+  follows?: Maybe<Scalars['Int']['output']>;
+  ig_user_id?: Maybe<Scalars['String']['output']>;
+  media_count?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  profile_picture_url: Scalars['String']['output'];
+  username: Scalars['String']['output'];
+  website: Scalars['String']['output'];
+};
+
+export type SocialIntelProfileSignals = {
+  __typename?: 'SocialIntelProfileSignals';
+  bio_booking_links: Array<Scalars['String']['output']>;
+  bio_city_match: Scalars['Boolean']['output'];
+  /** Published by the account itself; who answers them is not verified. */
+  bio_emails: Array<Scalars['String']['output']>;
+  bio_event_terms: Array<Scalars['String']['output']>;
+  bio_phones: Array<Scalars['String']['output']>;
+};
+
+export type SocialIntelSettings = {
+  __typename?: 'SocialIntelSettings';
+  anomaly_rate_pct: Scalars['Int']['output'];
+  booking_domains: Array<Scalars['String']['output']>;
+  cache_hours: Scalars['Int']['output'];
+  event_terms: Array<Scalars['String']['output']>;
+  evidence_valid_days: Scalars['Int']['output'];
+  hourly_request_budget: Scalars['Int']['output'];
+  media_sample: Scalars['Int']['output'];
+};
+
+export type SocialIntelSettingsInput = {
+  anomaly_rate_pct: Scalars['Int']['input'];
+  booking_domains: Array<Scalars['String']['input']>;
+  cache_hours: Scalars['Int']['input'];
+  event_terms: Array<Scalars['String']['input']>;
+  evidence_valid_days: Scalars['Int']['input'];
+  hourly_request_budget: Scalars['Int']['input'];
+  media_sample: Scalars['Int']['input'];
+};
+
+export type SocialIntelTotals = {
+  __typename?: 'SocialIntelTotals';
+  city_hashtag_posts: Scalars['Int']['output'];
+  city_posts: Scalars['Int']['output'];
+  collaboration_posts: Scalars['Int']['output'];
+  event_posts: Scalars['Int']['output'];
+  organizer_event_posts: Scalars['Int']['output'];
+  posts: Scalars['Int']['output'];
+  promotion_posts: Scalars['Int']['output'];
+  sponsored_posts: Scalars['Int']['output'];
+  ticketed_organizer_posts: Scalars['Int']['output'];
+};
+
+export type SocialIntelUsageDay = {
+  __typename?: 'SocialIntelUsageDay';
+  cache_hits: Scalars['Int']['output'];
+  day: Scalars['String']['output'];
+  errors: Array<SocialIntelErrorCount>;
+  not_readable: Scalars['Int']['output'];
+  ok: Scalars['Int']['output'];
+  requests: Scalars['Int']['output'];
+};
+
+export type SocialIntelViaAccount = {
+  __typename?: 'SocialIntelViaAccount';
+  handle: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+};
+
 export type SocialMediaType =
   | 'IMAGE'
   | 'VIDEO';
@@ -49911,6 +50669,31 @@ export type SocialPostType =
   | 'FEED'
   | 'REEL'
   | 'STORY';
+
+/** A public business or creator profile read through Instagram Business Discovery, analysed by the content and engagement rules. */
+export type SocialProfileIntelligence = {
+  __typename?: 'SocialProfileIntelligence';
+  diagnostics: Array<SocialIntelDiagnostic>;
+  engagement?: Maybe<SocialIntelEngagement>;
+  engine_version: Scalars['String']['output'];
+  fetched_at?: Maybe<Scalars['String']['output']>;
+  fields_unavailable: Array<Scalars['String']['output']>;
+  findings: Array<CrmLeadSocialFinding>;
+  from_cache: Scalars['Boolean']['output'];
+  post_page: Scalars['Int']['output'];
+  post_page_size: Scalars['Int']['output'];
+  post_total: Scalars['Int']['output'];
+  posts: Array<SocialIntelPost>;
+  profile?: Maybe<SocialIntelProfile>;
+  profile_signals?: Maybe<SocialIntelProfileSignals>;
+  /** An older read shown because the fresh read failed; never used for scoring. */
+  stale: Scalars['Boolean']['output'];
+  /** OK, NOT_READABLE (personal, private or no such username) or UNAVAILABLE (the API could not be asked). */
+  status: Scalars['String']['output'];
+  totals?: Maybe<SocialIntelTotals>;
+  username: Scalars['String']['output'];
+  via_account?: Maybe<SocialIntelViaAccount>;
+};
 
 /** The app a marketer connects through — one app per network. An Instagram account connected through Facebook before Instagram had its own app keeps provider FACEBOOK. */
 export type SocialProvider =
@@ -56577,6 +57360,14 @@ export type UpdateMarketingAgentInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   params?: InputMaybe<MarketingAgentParamsInput>;
   schedule?: InputMaybe<MarketingAgentScheduleInput>;
+};
+
+export type UpdateMediaAssetInput = {
+  kind: MediaAssetKind;
+  /** 1 to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Up to 10 tags of up to 30 characters each. */
+  tags: Array<Scalars['String']['input']>;
 };
 
 export type UpdateMeetingInput = {

@@ -9,9 +9,12 @@ export interface FeesVenue extends SwitchableVenue {
   offer_min_guests: number;
   offer_response_hours: number;
   settings?: { offers?: VenueOfferSettings | null } | null;
+  /** The venue's own venue-offer pricing switches; null = follow Finance's default. */
+  venue_gst_inclusive?: boolean | null;
+  venue_commission_inclusive?: boolean | null;
 }
 
-/** The owner's venues, each with the booking offers and minimum spend this page edits. */
+/** The owner's venues, each with the booking offers, minimum spend and venue-offer pricing switches this page edits. */
 export const MY_VENUES_OFFERS = gql`
   query MyVenuesOffers {
     myVenues {
@@ -21,6 +24,8 @@ export const MY_VENUES_OFFERS = gql`
       city
       offer_min_guests
       offer_response_hours
+      venue_gst_inclusive
+      venue_commission_inclusive
       settings {
         offers {
           min_guests

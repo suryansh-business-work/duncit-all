@@ -14,7 +14,8 @@ export const VENUE_OFFER_CALENDAR: TypedDocumentNode<
 > = gql(VENUE_OFFER_CALENDAR_SDL);
 
 /** The server's price for the host's offer at the most guests (`quote`) and
- * the fewest (`quote_min`) — or why it cannot be sent. */
+ * the fewest (`quote_min`) — or why it cannot be sent. `host_user_id` is the
+ * host whose venue-offer pricing switches price it (the signed-in host). */
 export const VENUE_OFFER_QUOTE: TypedDocumentNode<
   { venueOfferQuote: { ok: boolean; message: string | null; quote: VenueQuote | null; quote_min: VenueQuote | null } },
   QueryVenueOfferQuoteArgs

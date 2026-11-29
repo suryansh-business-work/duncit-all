@@ -4,6 +4,7 @@ import PaymentsRoundedIcon from '@mui/icons-material/PaymentsRounded';
 import { VenuePricingPartEditor } from '@duncit/availability-calendar';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import BookingOffersCard from './BookingOffersCard';
+import PricingInclusionSection from './PricingInclusionSection';
 import { MY_VENUES_OFFERS, type FeesVenue } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
@@ -12,8 +13,9 @@ import { useSelectedVenue } from '../../hooks/useSelectedVenue';
  * Fees & Minimum Spend, for a venue owner on their phone — the venue's one
  * pricing setup, one venue at a time: its booking offers and minimum spend (the
  * rules a host's offer must meet), then the cleaning and pet fees, deposit and
- * GST added to the price. Each part saves on its own. The same sections, rules
- * and copy as the Partners console and the native app.
+ * GST added to the price, then whether an offered price already includes the
+ * venue's GST and Duncit's commission. Each part saves on its own. The same
+ * sections, rules and copy as the Partners console and the native app.
  */
 export default function VenueFeesPage() {
   const { t } = useTranslation();
@@ -42,6 +44,7 @@ export default function VenueFeesPage() {
               <VenuePricingPartEditor venueId={venue.id} part="fees" />
             </CardContent>
           </Card>
+          <PricingInclusionSection venue={venue} />
         </Stack>
       )}
     </VenuePageFrame>

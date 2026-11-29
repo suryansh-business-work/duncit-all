@@ -34,6 +34,7 @@ const breakdown = (venue_payout: number, total: number, pax: number) => ({
   rules_total: 0,
   cleaning_fee: 0,
   pet_fee: 0,
+  quoted_price: venue_payout,
   venue_price: venue_payout,
   gst_pct: 0,
   taxes: 0,
@@ -42,6 +43,9 @@ const breakdown = (venue_payout: number, total: number, pax: number) => ({
   platform_fee: total - venue_payout,
   total,
   deposit: 0,
+  // Both switches off: GST and Duncit's fee on top (every quote frozen before them).
+  gst_inclusive: false,
+  commission_inclusive: false,
 });
 
 /** The live offer as `podVenueOffer` answers it: 3 counters a side, the venue has used one. */

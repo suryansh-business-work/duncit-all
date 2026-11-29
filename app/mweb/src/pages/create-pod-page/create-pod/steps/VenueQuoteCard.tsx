@@ -1,5 +1,5 @@
 import { Alert, CircularProgress, Divider, Stack, Typography } from '@mui/material';
-import { formatStatementMoney, parseApiError, venueQuoteLines, type VenueQuote } from '@duncit/utils';
+import { formatStatementMoney, parseApiError, venueQuoteLines, type VenueQuote, type VenueQuoteLine } from '@duncit/utils';
 import { usePricing } from '../../../../hooks/usePricing';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../../theme';
@@ -21,9 +21,10 @@ interface Props {
  * The host's offer, priced exactly as the server quoted it: what the venue
  * receives and what it costs the pod as a range from the venue's minimum
  * guests to the pod's spots (when those differ), then the breakdown at the
- * spots — the offered base, each of the venue's price rules, its fees, taxes
- * and Duncit's fee on top — or why the offer cannot be
- * sent. A free venue's all-zero quote reads as one line, never a row of zeros.
+ * spots — the offered base, each of the venue's price rules, its fees, and the
+ * taxes and Duncit's fee when they are added on top; under the total, the parts
+ * the price already includes and what the venue receives — or why the offer
+ * cannot be sent. A free venue's all-zero quote reads as one line, never a row of zeros.
  * Read-only: the host changes the offer, not the price. Native twin:
  * VenueQuoteCard.
  */
@@ -56,19 +57,20 @@ export default function VenueQuoteCard({ quote, quoteMin = null, message, loadin
       </Typography>
     );
   }
-  const { lines, total, deposit } = venueQuoteLines(quote, money);
+  const { lines, included, total, deposit } = venueQuoteLines(quote, money);
+  const row = (line: VenueQuoteLine) => (
+    <Stack key={line.id} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }} data-testid={`create-pod-quote-line-${line.id}`}>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        {line.label ?? t(line.labelKey, { vars: line.vars })}
+      </Typography>
+      <Typography variant="body2">{money(line.amount)}</Typography>
+    </Stack>
+  );
   return (
     <Stack spacing={1} sx={{ ...SURFACE_SX, p: 2 }} data-testid="create-pod-venue-quote" aria-live="polite">
       <Typography variant="subtitle2">{t('mweb.createPod.quoteTitle')}</Typography>
       <QuoteRangeRows quote={quote} quoteMin={quoteMin} money={money} />
-      {lines.map((line) => (
-        <Stack key={line.id} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {line.label ?? t(line.labelKey, { vars: line.vars })}
-          </Typography>
-          <Typography variant="body2">{money(line.amount)}</Typography>
-        </Stack>
-      ))}
+      {lines.map(row)}
       <Divider />
       <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
         <Typography variant="body2" sx={{ fontWeight: 700 }}>{t('mweb.createPod.quote.total')}</Typography>
@@ -76,6 +78,14 @@ export default function VenueQuoteCard({ quote, quoteMin = null, message, loadin
           {money(total)}
         </Typography>
       </Stack>
+      {included.length > 0 && (
+        <Stack spacing={0.5} data-testid="create-pod-quote-included">
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+            {t('mweb.createPod.quote.includedTitle')}
+          </Typography>
+          {included.map(row)}
+        </Stack>
+      )}
       {deposit > 0 && (
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('mweb.createPod.quote.deposit', { vars: { amount: money(deposit) } })}

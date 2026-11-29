@@ -22,6 +22,9 @@ vi.mock('../BookingOffersCard', () => ({
 }));
 vi.mock('@duncit/availability-calendar', () => ({
   VenuePricingPartEditor: (p: { venueId: string; part: string }) => <div data-testid="fees-section" data-venue={p.venueId} data-part={p.part} />,
+  VenuePricingInclusionCard: (p: { venueId: string; own: Record<string, boolean | null> }) => (
+    <div data-testid="pricing-inclusion-section" data-venue={p.venueId} data-own={JSON.stringify(p.own)} />
+  ),
 }));
 vi.mock('../../../components/StudioPageHeader', () => ({ default: (p: { title: string }) => <h1 data-testid="header">{p.title}</h1> }));
 
@@ -64,6 +67,27 @@ describe('VenueFeesPage', () => {
     expect(offers.compareDocumentPosition(fees) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  it('ends with the venue’s own offer pricing switches, a switch it never set read as following the default', () => {
+    h.result = { ...h.result, data: { myVenues: [{ ...venue('v1'), venue_commission_inclusive: false }] } };
+    mount();
+    const pricing = screen.getByTestId('pricing-inclusion-section');
+    expect(pricing).toHaveAttribute('data-venue', 'v1');
+    // GST absent from the read = null (follow Finance's default); commission set on top by the owner.
+    expect(JSON.parse(pricing.getAttribute('data-own') ?? '')).toEqual({ venue_gst_inclusive: null, venue_commission_inclusive: false });
+    // After the fees, in a card of its own.
+    expect(screen.getByTestId('fees-section').compareDocumentPosition(pricing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId('venue-pricing-inclusion-card')).toContainElement(pricing);
+  });
+
+  it('hands the switches over exactly as the venue stored them', () => {
+    h.result = { ...h.result, data: { myVenues: [{ ...venue('v2'), venue_gst_inclusive: true, venue_commission_inclusive: true }] } };
+    mount();
+    expect(JSON.parse(screen.getByTestId('pricing-inclusion-section').getAttribute('data-own') ?? '')).toEqual({
+      venue_gst_inclusive: true,
+      venue_commission_inclusive: true,
+    });
+  });
+
   it('asks an owner with no venue to register one, and draws neither section', () => {
     h.result = { ...h.result, data: { myVenues: [] } };
     mount();
@@ -76,5 +100,6 @@ describe('VenueFeesPage', () => {
     mount();
     expect(screen.getByText('Network down')).toBeInTheDocument();
     expect(screen.queryByTestId('offers-section')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('pricing-inclusion-section')).not.toBeInTheDocument();
   });
 });

@@ -44,7 +44,7 @@ export interface Generated {
 /** Where slides land in the media library: by environment, then pod. */
 export const slideFolder = (podId: string) => `${mediaRoot()}/marketing/pod_promos/${podId}`;
 
-async function brandLogoUrl(): Promise<string> {
+export async function brandLogoUrl(): Promise<string> {
   try {
     return (await settingsService.getBranding()).logo_url ?? '';
   } catch (error) {

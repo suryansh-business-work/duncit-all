@@ -322,6 +322,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   outreachTypeDefs: 'marketing',
   occasionTypeDefs: 'marketing',
   podPromoTypeDefs: 'marketing',
+  // Create › Media Library and Banners: images for banners, and pod banners from a style or a written layout.
+  mediaAssetTypeDefs: 'marketing',
+  podBannerTypeDefs: 'marketing',
   marketingRunTypeDefs: 'marketing',
   marketingAnalyticsTypeDefs: 'marketing',
   // Automation › Agents: the code-defined agents, their schedules and Run now.

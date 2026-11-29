@@ -20,6 +20,15 @@ describe('HostSummaryCard', () => {
     expect(factValue('Commission')).toHaveTextContent('12%');
     expect(factValue('Applied')).toHaveTextContent(formatDateTime(hostRecord.created_at));
     expect(factValue('Approved')).toHaveTextContent(formatDateTime('2026-03-06T10:05:00.000Z'));
+    // GST is set inside the price; the commission follows the venue's setting.
+    expect(factValue('Venue GST')).toHaveTextContent('Included in the price');
+    expect(factValue('Duncit commission')).toHaveTextContent('Follows the venue’s setting');
+  });
+
+  it('reads a host who put the commission on top', () => {
+    render(<HostSummaryCard host={{ ...hostRecord, venue_gst_inclusive: undefined, venue_commission_inclusive: false }} />);
+    expect(factValue('Venue GST')).toHaveTextContent('Follows the venue’s setting');
+    expect(factValue('Duncit commission')).toHaveTextContent('Added on top');
   });
 
   it.each([

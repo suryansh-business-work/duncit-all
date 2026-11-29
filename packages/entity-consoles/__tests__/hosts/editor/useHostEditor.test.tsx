@@ -13,10 +13,13 @@ import {
   HOST_DETAIL,
   SET_HOST_ACTIVE,
   SET_HOST_DEDUCTIONS,
+  SET_HOST_PRICING_INCLUSION,
   SET_HOST_VENUE_REQUEST_LIMIT,
   SET_HOST_POD_MIN_ADVANCE_DAYS,
 } from '../../../src/hosts/queries';
+import { blankHostValues } from '../../../src/hosts/editor/types';
 import { hostRecord } from '../../fixtures';
+import { BOTH_INCLUDED, pricingDefaultsMock } from '../../pricing-defaults';
 import { hostDetailMock, hostPayload } from '../../../src/hosts/__tests__/host-response';
 
 const session = vi.hoisted(() => ({ roles: ['SUPER_ADMIN'] as string[] }));
@@ -57,13 +60,16 @@ const governanceMocks = () => [
   write('minAdvance', SET_HOST_POD_MIN_ADVANCE_DAYS, {
     setHostPodMinAdvanceDays: { __typename: 'Host', id: HOST_ID, pod_min_advance_days_override: 5 },
   }),
+  write('pricing', SET_HOST_PRICING_INCLUSION, {
+    setHostPricingInclusion: { __typename: 'VenuePricingInclusion', venue_gst_inclusive: null, venue_commission_inclusive: false },
+  }),
 ];
 
 const ops = () => calls.log.map((entry) => entry.op);
 
 function mount(entry: string, hostId: string, mocks: MockedResponse[]) {
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[pricingDefaultsMock(), ...mocks]}>
       <MemoryRouter initialEntries={[entry]}>
         <Routes>
           <Route path="*" element={children} />
@@ -89,14 +95,19 @@ beforeEach(() => {
 });
 
 describe('useHostEditor / loading', () => {
-  it('starts blank and not loading while appointing a host', () => {
+  it('starts blank while appointing a host, once the pricing defaults are in', async () => {
     const { result } = mount('/hosts/new', '', []);
+    // The form waits for Finance's pricing defaults, so their arrival never resets an edit.
+    expect(result.current.editor.loading).toBe(true);
+    await waitFor(() => expect(result.current.editor.loading).toBe(false));
     const { editor } = result.current;
 
     expect(editor.isEdit).toBe(false);
     expect(editor.host).toBeNull();
-    expect(editor.loading).toBe(false);
     expect(editor.form.getValues('full_name')).toBe('');
+    // A new host follows the venue's setting for both switches.
+    expect(editor.form.getValues('pricing_inclusion.venue_gst_inclusive.follow')).toBe(true);
+    expect(editor.form.getValues('pricing_inclusion.venue_commission_inclusive.follow')).toBe(true);
   });
 
   it('hydrates the form from the stored host', async () => {
@@ -240,6 +251,84 @@ describe('useHostEditor / saving an existing host', () => {
   });
 });
 
+describe('useHostEditor / saving the pricing switches', () => {
+  it("writes the host's switches on their account, after the commission, only the ones that moved", async () => {
+    const { result } = await loadedEdit(governanceMocks());
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...hostToValues(hostPayload(), BOTH_INCLUDED),
+        // Stored: GST inside the price, the commission following. GST goes back to following; the commission is set on top.
+        pricing_inclusion: {
+          venue_gst_inclusive: { follow: true, included: true },
+          venue_commission_inclusive: { follow: false, included: false },
+        },
+      });
+    });
+
+    expect(ops()).toEqual(['update', 'deductions', 'pricing']);
+    expect(calls.log.at(-1)?.variables).toEqual({
+      user_id: hostRecord.user_id,
+      input: { venue_gst_inclusive: null, venue_commission_inclusive: false },
+    });
+  });
+
+  it('never sends the switches for a viewer who may not govern', async () => {
+    session.roles = ['ALL_HOSTS_ACCESS'];
+    const { result } = await loadedEdit(governanceMocks());
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...hostToValues(hostPayload(), BOTH_INCLUDED),
+        pricing_inclusion: {
+          venue_gst_inclusive: { follow: false, included: false },
+          venue_commission_inclusive: { follow: false, included: false },
+        },
+      });
+    });
+
+    expect(ops()).toEqual(['update']);
+  });
+
+  it('stays on the page with the server message when the switches are refused', async () => {
+    const { result } = await loadedEdit([
+      ...governanceMocks().filter((mock) => mock.request.query !== SET_HOST_PRICING_INCLUSION),
+      write('pricing', SET_HOST_PRICING_INCLUSION, {}, { error: new Error('Host is outside your city') }),
+    ]);
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...hostToValues(hostPayload(), BOTH_INCLUDED),
+        pricing_inclusion: {
+          venue_gst_inclusive: { follow: false, included: false },
+          venue_commission_inclusive: { follow: true, included: true },
+        },
+      });
+    });
+
+    expect(result.current.editor.saveError).toBe('Host is outside your city');
+    expect(result.current.location.pathname).toBe(`/hosts/${HOST_ID}/edit`);
+  });
+
+  it("writes a switch staff set while appointing a host, on the new host's account", async () => {
+    const { result } = mount('/hosts/new', '', [
+      write('create', ADMIN_CREATE_HOST, { adminCreateHost: host('h-new') }),
+      write('deductions', SET_HOST_DEDUCTIONS, { setHostDeductions: true }),
+      write('pricing', SET_HOST_PRICING_INCLUSION, {
+        setHostPricingInclusion: { __typename: 'VenuePricingInclusion', venue_gst_inclusive: true, venue_commission_inclusive: null },
+      }),
+    ]);
+
+    await act(async () => {
+      await result.current.editor.submit({ ...hostToValues(hostPayload()), id: '', status: 'DRAFT', categories: [] });
+    });
+
+    // The fixture sets GST inside the price and lets the commission follow: only GST is written.
+    expect(ops()).toEqual(['create', 'deductions', 'pricing']);
+    expect(calls.log.at(-1)?.variables).toEqual({ user_id: hostRecord.user_id, input: { venue_gst_inclusive: true } });
+  });
+});
+
 describe('useHostEditor / appointing a host', () => {
   const create = (data: Record<string, unknown>) => write('create', ADMIN_CREATE_HOST, data);
 
@@ -255,6 +344,8 @@ describe('useHostEditor / appointing a host', () => {
         ...hostToValues(hostPayload()),
         id: '',
         status: 'APPROVED',
+        // Pricing switches untouched: a new host follows the venue's setting.
+        pricing_inclusion: blankHostValues.pricing_inclusion,
       });
     });
 
@@ -279,6 +370,7 @@ describe('useHostEditor / appointing a host', () => {
         id: '',
         status: 'DRAFT',
         categories: [],
+        pricing_inclusion: blankHostValues.pricing_inclusion,
       });
     });
 

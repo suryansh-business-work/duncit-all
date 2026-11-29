@@ -22,6 +22,13 @@ describe('makeHostFormSchema', () => {
     expect(schema.safeParse(valid()).success).toBe(true);
   });
 
+  it('carries the venue-offer pricing switches through, and refuses a missing one', () => {
+    const result = schema.safeParse(valid());
+    expect(result.success && result.data.pricing_inclusion).toEqual(valid().pricing_inclusion);
+    const gstOnly = { venue_gst_inclusive: valid().pricing_inclusion.venue_gst_inclusive };
+    expect(errorAt({ ...valid(), pricing_inclusion: gstOnly }, 'pricing_inclusion.venue_commission_inclusive')).not.toBe('');
+  });
+
   it('requires an account to attach the record to', () => {
     expect(errorAt({ ...valid(), user_id: '' }, 'user_id')).toBe(
       'directory.hostEditor.errPickAccount',

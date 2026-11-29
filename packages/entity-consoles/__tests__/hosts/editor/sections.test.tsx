@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { Control } from 'react-hook-form';
 import { renderForm } from '../../../src/venues/editor/__tests__/harness';
 import StatusSection from '../../../src/hosts/editor/sections/StatusSection';
 import VerificationSection from '../../../src/hosts/editor/sections/VerificationSection';
 import CategoriesSection from '../../../src/hosts/editor/sections/CategoriesSection';
 import { blankHostCategory, blankHostValues, type HostFormValues } from '../../../src/hosts/editor/types';
+import { pricingDefaultsMock } from '../../pricing-defaults';
 
 // The real category cascade reads the whole category tree over GraphQL; what
 // this section owns is the ROW list around it, so each row is a plain input that
@@ -81,6 +82,20 @@ describe('Host StatusSection', () => {
       target: { value: 'Ananya Iyer' },
     });
     expect(form().getValues('bank_account.account_holder_name')).toBe('Ananya Iyer');
+  });
+
+  it("puts the host's own offer pricing switches beside the commission, and lets a governing admin set one", async () => {
+    const { form } = renderForm<HostFormValues>(
+      blankHostValues,
+      ({ control }) => <StatusSection control={control} canGovern />,
+      [pricingDefaultsMock()],
+    );
+
+    expect(await screen.findByTestId('host-editor-pricing-inclusion-switches')).toBeInTheDocument();
+    const follow = within(screen.getByTestId('host-editor-pricing-inclusion-venue_commission_inclusive-follow')).getByRole('checkbox');
+    expect(follow).toBeChecked();
+    fireEvent.click(follow);
+    expect(form().getValues('pricing_inclusion.venue_commission_inclusive.follow')).toBe(false);
   });
 });
 

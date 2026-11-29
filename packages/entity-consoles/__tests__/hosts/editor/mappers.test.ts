@@ -91,6 +91,23 @@ describe('hostToValues', () => {
     expect(hostToValues(hostRecord).pod_min_advance_days_override).toBe('');
     expect(hostToValues({ ...hostRecord, pod_min_advance_days_override: 5 }).pod_min_advance_days_override).toBe('5');
   });
+
+  it("opens the host's own pricing switches, a followed one in the position Finance's default gives it", () => {
+    // Stored: GST set inside the price, the commission follows the venue's setting.
+    expect(hostToValues(hostRecord, { gst_inclusive: false, commission_inclusive: false }).pricing_inclusion).toEqual({
+      venue_gst_inclusive: { follow: false, included: true },
+      venue_commission_inclusive: { follow: true, included: false },
+    });
+  });
+
+  it('follows both switches for a host with none stored', () => {
+    const { pricing_inclusion } = hostToValues(
+      { ...hostRecord, venue_gst_inclusive: null, venue_commission_inclusive: null },
+      { gst_inclusive: true, commission_inclusive: true },
+    );
+    expect(pricing_inclusion.venue_gst_inclusive.follow).toBe(true);
+    expect(pricing_inclusion.venue_commission_inclusive.follow).toBe(true);
+  });
 });
 
 describe('valuesToHostStep1', () => {

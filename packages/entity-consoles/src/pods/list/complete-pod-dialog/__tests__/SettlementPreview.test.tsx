@@ -53,6 +53,7 @@ const previewMock = (over: Record<string, unknown> = {}): MockedResponse => ({
         venue_pax: 0,
         venue_agreed_model: null,
         venue_agreed_rate: null,
+        venue_commission_inclusive: false,
         waterfall,
         ...over,
       },
@@ -146,6 +147,25 @@ describe('SettlementPreview', () => {
     expect(onFreeVenue).toHaveBeenCalledWith(false);
   });
 
+  // Only a booking priced with Duncit's fee inside says so: false is also a booking
+  // from before the pricing switches, whose commission is settled as it always was.
+  it("says Duncit's fee is inside the price for a booking priced that way, and nothing otherwise", async () => {
+    const { unmount } = renderWithProviders(
+      <SettlementPreview podId="pod-1" venueBillAmount={0} venueExtraAmount={0} hostUserId="u1" />,
+      { mocks: [previewMock({ venue_agreed_model: 'FLAT', venue_agreed_rate: 1000, venue_commission_inclusive: true })] },
+    );
+    expect(await screen.findByTestId('settlement-venue-fee-included')).toHaveTextContent(
+      'This booking’s price already includes Duncit’s fee, so the fee comes out of the agreed amount and out of any extra charges — the venue is paid the rest.',
+    );
+    unmount();
+
+    renderWithProviders(<SettlementPreview podId="pod-1" venueBillAmount={0} venueExtraAmount={0} hostUserId="u1" />, {
+      mocks: [previewMock()],
+    });
+    await screen.findByRole('button', { name: 'Host Earning' });
+    expect(screen.queryByTestId('settlement-venue-fee-included')).not.toBeInTheDocument();
+  });
+
   it('states no agreed terms when the settlement carries a model but no rate', async () => {
     renderWithProviders(<SettlementPreview podId="pod-1" venueBillAmount={0} venueExtraAmount={0} hostUserId="u1" />, {
       mocks: [previewMock({ venue_agreed_model: 'FLAT', venue_agreed_rate: null })],
@@ -218,7 +238,7 @@ describe('SettlementPreview', () => {
         sentVariables = variables;
         return true;
       } },
-      result: { data: { podSettlementPreview: { __typename: 'PodSettlementPreview', currency_symbol: '₹', collected_total: 1000, has_venue: false, attended_seats: 8, booked_seats: 10, venue_bill: 0, venue_slot_price: 0, include_slot_price: false, venue_extra_amount: 0, venue_min_guests: 0, venue_pax: 0, venue_agreed_model: null, venue_agreed_rate: null, waterfall } } },
+      result: { data: { podSettlementPreview: { __typename: 'PodSettlementPreview', currency_symbol: '₹', collected_total: 1000, has_venue: false, attended_seats: 8, booked_seats: 10, venue_bill: 0, venue_slot_price: 0, include_slot_price: false, venue_extra_amount: 0, venue_min_guests: 0, venue_pax: 0, venue_agreed_model: null, venue_agreed_rate: null, venue_commission_inclusive: false, waterfall } } },
     };
     renderWithProviders(<SettlementPreview podId="pod-1" venueBillAmount={1500} venueExtraAmount={0} hostUserId="" />, {
       mocks: [mock],
@@ -303,6 +323,7 @@ describe('SettlementPreview', () => {
             venue_pax: 0,
             venue_agreed_model: null,
             venue_agreed_rate: null,
+            venue_commission_inclusive: false,
             waterfall,
           },
         },

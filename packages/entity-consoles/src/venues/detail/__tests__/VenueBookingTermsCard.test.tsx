@@ -27,6 +27,9 @@ const row = (over: Partial<VenueBookingTermsRow> = {}) => ({
   venue_payout: 6000,
   platform_fee: 600,
   total: 6600,
+  // Priced the old way: GST and Duncit's fee both on top of the venue's amount.
+  gst_inclusive: false,
+  commission_inclusive: false,
   ...over,
 });
 
@@ -89,6 +92,23 @@ describe('VenueBookingTermsCard', () => {
     const ask = await screen.findByTestId('booking-terms-ask-s1');
 
     expect(ask).toBeEmptyDOMElement();
+  });
+
+  it("labels Duncit's fee as on top, and the GST with it, for a booking priced the old way", async () => {
+    mount([row()]);
+    const terms = await screen.findByTestId('venue-booking-terms');
+
+    expect(within(terms).getByText(/Duncit fee on top/)).toHaveTextContent(/Venue receives .*6,000.* · Duncit fee on top .*600.* · Host pays .*6,600/);
+    expect(within(terms).getByText('The venue’s GST, if it charges any, is added on top of the agreed price.')).toBeInTheDocument();
+  });
+
+  it("labels Duncit's fee as included for a booking priced with it inside, and the GST inside too", async () => {
+    mount([row({ venue_payout: 900, platform_fee: 100, total: 1000, gst_inclusive: true, commission_inclusive: true })]);
+    const terms = await screen.findByTestId('venue-booking-terms');
+
+    expect(within(terms).getByText(/Duncit fee included/)).toHaveTextContent(/Venue receives .*900.* · Duncit fee included .*100.* · Host pays .*1,000/);
+    expect(within(terms).queryByText(/Duncit fee on top/)).not.toBeInTheDocument();
+    expect(within(terms).getByText('The venue’s GST, if it charges any, is inside the agreed price.')).toBeInTheDocument();
   });
 
   it('says there are no bookings when the venue has none', async () => {

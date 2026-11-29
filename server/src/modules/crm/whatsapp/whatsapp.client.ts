@@ -132,19 +132,25 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
     return res;
   }
 
+  /**
+   * One send; a `429` is sent again after the wait the gateway names, `retriesLeft` more times.
+   * The throttler refuses before the handler runs, so sending the same call again is safe for every method.
+   */
+  async function sendThrottled(method: Method, path: string, body: unknown, retriesLeft: number): Promise<Response> {
+    const res = await sendWithKeys(method, path, body);
+    if (res.status !== 429 || retriesLeft === 0) return res;
+    const wait = retryAfterMs(res.headers) ?? waClientTimings.retryFallbackMs;
+    if (wait > waClientTimings.retryMaxWaitMs) return res;
+    await sleep(wait);
+    return sendThrottled(method, path, body, retriesLeft - 1);
+  }
+
   /** Parsed JSON body; the gateway's response shapes are documented by the interfaces above. */
   async function req<T = unknown>(method: Method, path: string, body?: unknown): Promise<T | null> {
     if (!effective || keys.length === 0) {
       throw new Error('WhatsApp gateway is not configured. Set the base URL and API key first.');
     }
-    let res = await sendWithKeys(method, path, body);
-    // The throttler refuses before the handler runs, so sending the same call again is safe for every method.
-    for (let attempt = 0; res.status === 429 && attempt < MAX_THROTTLE_RETRIES; attempt += 1) {
-      const wait = retryAfterMs(res.headers) ?? waClientTimings.retryFallbackMs;
-      if (wait > waClientTimings.retryMaxWaitMs) break;
-      await sleep(wait);
-      res = await sendWithKeys(method, path, body);
-    }
+    const res = await sendThrottled(method, path, body, MAX_THROTTLE_RETRIES);
     if (!res.ok) {
       const text = await res.text().catch(() => '');
       throw new Error(`OpenWA ${method} ${path} failed (${res.status}): ${parseGatewayError(text)}`);

@@ -3,6 +3,7 @@ import HistoryIcon from '@mui/icons-material/History';
 import { InfoRow } from '@duncit/ui';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
+import { PRICING_INCLUSION_SWITCHES, pricingInclusionValueKey } from '@duncit/utils';
 import SectionCard from './SectionCard';
 import { EMPTY, orDash } from './venue-values';
 import type { AdminVenueDetail } from './queries';
@@ -10,7 +11,9 @@ import type { AdminVenueDetail } from './queries';
 const stamp = (value: string | null | undefined) => (value ? formatDateTime(value) : EMPTY);
 
 /** The audit side of the record: its permanent id, how it moved through review,
- * what the reviewer wrote, and the two percentages settlement reads. */
+ * what the reviewer wrote, the two percentages settlement reads, and whether
+ * offered prices include the venue's GST and Duncit's commission (or follow
+ * Finance's default). */
 export default function VenueRecordCard({ venue }: Readonly<{ venue: AdminVenueDetail }>) {
   const { t } = useTranslation();
 
@@ -37,6 +40,14 @@ export default function VenueRecordCard({ venue }: Readonly<{ venue: AdminVenueD
           label={t('admin.venueDetails.statCommission')}
           value={`${venue.venue_commission_pct}%`}
         />
+        {PRICING_INCLUSION_SWITCHES.map((sw) => (
+          <InfoRow
+            key={sw.key}
+            variant="split"
+            label={t(sw.shortKey)}
+            value={t(pricingInclusionValueKey(venue[sw.key], 'VENUE'))}
+          />
+        ))}
       </Stack>
 
       <Divider sx={{ my: 2 }} />

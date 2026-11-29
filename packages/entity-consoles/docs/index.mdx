@@ -171,7 +171,12 @@ One press of Save runs the FOUR mutations a venue's writes are split across
 (`adminUpdateVenue`, `updateVenueSettings`, `setVenueDeductions` and — only when
 the switch actually moved, because it emails the owner — `setVenueActive`). The
 split exists on the server because four different people write those fields in
-production; an admin is not one of the four, so the editor is one form.
+production; an admin is not one of the four, so the editor is one form. The
+venue-offer pricing switches beside the commission (venue GST and Duncit's
+commission inside an offered price or on top, each able to follow Finance's
+default — `PricingInclusionFields` from `@duncit/availability-calendar`) go
+through `setVenuePricingInclusion` after the deductions, only when one moved,
+and only the moved one.
 
 ### The same form the owner fills in
 
@@ -192,7 +197,7 @@ staff-only ones follow.
 | 8 | Leaves & Holidays | closed dates | yes |
 | 9 | How it operates | hours, weekly off, booking rules, auto-extend, internal tags | no — staff only |
 | 10 | Cancellations | reschedule-only, charge bands, auto-cancel trigger, refund bands | no — staff only |
-| 11 | Status and money | status, live switch, share %, commission %, Pod Request limit | no — staff only |
+| 11 | Status and money | status, live switch, share %, commission %, Pod Request limit, venue-offer pricing switches | no — staff only |
 
 The list lives in `venues/editor/sections/venue-editor-sections.ts`, and
 `VenueEditorNav` draws it as a `DuncitTabs` strip above the form. It is the
@@ -308,7 +313,9 @@ Two things about a host save are worth knowing before touching it:
 
 - **The commission is not on the host record.** It lives on the host's USER
   account, so it is written with `setHostDeductions(user_id:)` rather than
-  through `adminUpdateHost`.
+  through `adminUpdateHost`. The host's own venue-offer pricing switches live
+  there too (`setHostPricingInclusion(user_id:)`, written after the commission
+  and only when one moved); a switch left to follow uses the venue's setting.
 - **Categories are a REPLACE, not a merge.** `adminUpdateHost(categories:)`
   swaps the whole set, which is why removing a row in the editor is how a
   category is taken away — and why a row with an incomplete Super→Category→Sub
@@ -374,8 +381,8 @@ const { canGovern } = useConsoleAccess();
 
 The editor hooks use the same flag to SKIP the governance writes rather than
 send-and-fail: a console-role editor saving a venue sends `adminUpdateVenue`
-(without a status) and `updateVenueSettings`, and never `setVenueDeductions` or
-`setVenueActive`. `updateVenueSettings` still carries the auto-cancel window and
+(without a status) and `updateVenueSettings`, and never `setVenueDeductions`,
+`setVenuePricingInclusion` or `setVenueActive`. `updateVenueSettings` still carries the auto-cancel window and
 refund ladder, which the Cancellations section shows read-only to that editor:
 the server accepts them unchanged and refuses (FORBIDDEN) any move from a caller
 who is not a governor or `FINANCE_MANAGER` — the venue owner included.

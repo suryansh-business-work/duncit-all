@@ -4,10 +4,12 @@ import {
   blankFoodOrdering,
   type FoodDishValues,
   type FoodOrderingFormValues,
+  type PricingInclusionFormValues,
   type VenueFoodLicences,
 } from '@duncit/utils';
 import { EMPTY_LOCATION, type AdminLocationValue } from '@duncit/location';
 import type { VenueStatus } from '../detail/queries';
+import { pricingInclusionValues } from '../../shared/pricingInclusion';
 
 /**
  * Everything a venue record holds, as one form.
@@ -128,6 +130,8 @@ export interface VenueFormValues {
   venue_commission_pct: number;
   /** Admin override of the monthly Pod Request cap, as typed; '' = none. */
   host_requests_limit_override: string;
+  /** Whether prices offered for this venue include its GST and Duncit's commission; each may follow Finance's default. */
+  pricing_inclusion: PricingInclusionFormValues;
 
   status: VenueStatus;
   is_active: boolean;
@@ -186,6 +190,8 @@ export const blankVenueValues: VenueFormValues = {
   venue_share_pct: 0,
   venue_commission_pct: 0,
   host_requests_limit_override: '',
+  // A new venue follows Finance's default for both switches.
+  pricing_inclusion: pricingInclusionValues(null, null, 'VENUE'),
   status: 'DRAFT',
   is_active: true,
   settings: {

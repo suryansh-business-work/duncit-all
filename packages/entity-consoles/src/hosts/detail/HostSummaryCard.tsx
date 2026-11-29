@@ -1,12 +1,15 @@
 import { Card, CardContent, Chip, Divider, Stack } from '@mui/material';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
+import { PRICING_INCLUSION_SWITCHES, pricingInclusionValueKey } from '@duncit/utils';
 import Fact from '../../shared/Fact';
 import type { HostDetail, HostStatus } from '../queries';
 
 /**
  * The line an admin reads first: who this host is, where their application
- * stands, whether they are live, and what commission they are on.
+ * stands, whether they are live, what commission they are on, and whether the
+ * prices they offer venues include GST and Duncit's commission (or follow the
+ * venue's setting).
  */
 const STATUS_COLORS: Record<HostStatus, 'default' | 'warning' | 'success' | 'error'> = {
   DRAFT: 'default',
@@ -62,6 +65,9 @@ export default function HostSummaryCard({ host }: Readonly<{ host: HostDetail }>
                 : t('directory.hostEditor.commissionDefault')
             }
           />
+          {PRICING_INCLUSION_SWITCHES.map((sw) => (
+            <Fact key={sw.key} label={t(sw.shortKey)} value={t(pricingInclusionValueKey(host[sw.key], 'HOST'))} />
+          ))}
           <Fact
             label={t('directory.hostEditor.colApplied')}
             value={host.created_at ? formatDateTime(host.created_at) : ''}

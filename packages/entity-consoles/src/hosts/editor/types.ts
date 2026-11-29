@@ -1,5 +1,7 @@
+import type { PricingInclusionFormValues } from '@duncit/utils';
 import type { HostStatus } from '../queries';
 import { blankBankValues, type VenueBankValues } from '../../venues/editor/types';
+import { pricingInclusionValues } from '../../shared/pricingInclusion';
 
 /**
  * A host record, as one form.
@@ -46,6 +48,8 @@ export interface HostFormValues {
   venue_requests_limit_override: string;
   /** Admin override of Minimum Advance Days for Pod Creation, as typed; '' = the Pod Settings value. */
   pod_min_advance_days_override: string;
+  /** Whether the prices this host offers venues include the venue's GST and Duncit's commission; each may follow the venue's setting. */
+  pricing_inclusion: PricingInclusionFormValues;
 }
 
 export const blankHostCategory: HostCategoryRow = {
@@ -77,4 +81,6 @@ export const blankHostValues: HostFormValues = {
   host_commission_pct: 0,
   venue_requests_limit_override: '',
   pod_min_advance_days_override: '',
+  // A new host follows the venue's setting for both switches.
+  pricing_inclusion: pricingInclusionValues(null, null, 'HOST'),
 };

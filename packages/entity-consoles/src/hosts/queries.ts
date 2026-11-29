@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { SET_HOST_PRICING_INCLUSION_SDL } from '@duncit/utils';
 
 /**
  * Everything the hosts console reads and writes.
@@ -86,6 +87,8 @@ export const HOST_DETAIL = gql`
       is_active
       reviewer_notes
       host_commission_pct
+      venue_gst_inclusive
+      venue_commission_inclusive
       venue_requests_limit_override
       pod_min_advance_days_override
       submitted_at
@@ -185,6 +188,13 @@ export const SET_HOST_DEDUCTIONS = gql`
   }
 `;
 
+/**
+ * The host's own venue-offer pricing switches — on their USER account, like the
+ * commission, and set by the same desks. Each switch sent is written (null =
+ * follow the venue's setting); one left out is left alone.
+ */
+export const SET_HOST_PRICING_INCLUSION = gql(SET_HOST_PRICING_INCLUSION_SDL);
+
 /** Admin-only monthly Pod Request limit of the host; null = the default of 10. */
 export const SET_HOST_VENUE_REQUEST_LIMIT = gql`
   mutation HostConsoleVenueRequestLimit($host_doc_id: ID!, $limit: Int) {
@@ -238,6 +248,9 @@ export interface HostDetail extends HostRow {
   venue_requests_limit_override: number | null;
   /** Admin override of the host's Minimum Advance Days for Pod Creation; null = the Pod Settings value. */
   pod_min_advance_days_override: number | null;
+  /** The host's own venue-offer pricing switches; null = follow the venue's setting. */
+  venue_gst_inclusive?: boolean | null;
+  venue_commission_inclusive?: boolean | null;
   dob?: string | null;
   aadhar_number: string;
   pan_number: string;

@@ -103,6 +103,8 @@ export const VENUE_DETAIL = gql`
       }
       venue_share_pct
       venue_commission_pct
+      venue_gst_inclusive
+      venue_commission_inclusive
       host_requests_limit_override
       offer_min_guests
       offer_response_hours
@@ -336,6 +338,9 @@ export interface AdminVenueDetail {
   };
   venue_share_pct: number;
   venue_commission_pct: number;
+  /** The venue's own venue-offer pricing switches; null = follow Finance's default. */
+  venue_gst_inclusive?: boolean | null;
+  venue_commission_inclusive?: boolean | null;
   /** Admin override of the owner's monthly Pod Request cap; null = the owner's own. */
   host_requests_limit_override: number | null;
   /** The booking-offer terms in effect: the venue's own, or Duncit's default where it set 0. */

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { AADHAR_PATTERN, PAN_PATTERN, zodRules } from '@duncit/forms';
+import { pricingInclusionSchema } from '@duncit/forms/schemas';
 import type { Translate } from '../../venues/editor/schema';
 import { podMinAdvanceDaysOrNull } from '@duncit/utils';
 import { podRequestOverrideField } from '../../shared/podRequestLimit';
@@ -99,6 +100,8 @@ export function makeHostFormSchema(t: Translate) {
         (days) => days.trim() === '' || podMinAdvanceDaysOrNull(days) !== null,
         t('directory.hostEditor.minAdvanceDaysInvalid'),
       ),
+    // The venue-offer pricing switches — the one rule set every surface edits them with.
+    pricing_inclusion: pricingInclusionSchema,
   });
 }
 

@@ -3,9 +3,11 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { usePricingInclusionDefaults } from '@duncit/availability-calendar';
 import { notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
 import { podRequestOverrideInput } from '../../shared/podRequestLimit';
+import { pricingInclusionChanges, pricingInclusionValues } from '../../shared/pricingInclusion';
 import { useConsoleAccess } from '../../shared/useConsoleAccess';
 import { VENUE_DETAIL, type AdminVenueDetail } from '../detail/queries';
 import {
@@ -14,6 +16,7 @@ import {
   SET_VENUE_ACTIVE,
   SET_VENUE_DEDUCTIONS,
   SET_VENUE_HOST_REQUEST_LIMIT,
+  SET_VENUE_PRICING_INCLUSION,
   UPDATE_VENUE_SETTINGS,
   VENUE_REGISTRATION_CONFIG,
   type VenueRegistrationConfig,
@@ -74,9 +77,15 @@ export function useVenueEditor(venueId: string) {
   );
   const config = configQuery.data?.venueRegistrationConfig ?? EMPTY_CONFIG;
 
+  // Finance's venue-offer pricing defaults: what a switch left to follow shows.
+  const { defaults, loading: defaultsLoading } = usePricingInclusionDefaults();
+
   const initialValues = useMemo<VenueFormValues>(
-    () => (venue ? venueToValues(venue) : blankVenueValues),
-    [venue],
+    () =>
+      venue
+        ? venueToValues(venue, defaults)
+        : { ...blankVenueValues, pricing_inclusion: pricingInclusionValues(null, defaults, 'VENUE') },
+    [venue, defaults],
   );
 
   // Rebuilt when the language changes, because its messages are copy — and when
@@ -114,12 +123,13 @@ export function useVenueEditor(venueId: string) {
   const [setDeductions] = useMutation(SET_VENUE_DEDUCTIONS);
   const [setActive] = useMutation(SET_VENUE_ACTIVE);
   const [setRequestLimit] = useMutation(SET_VENUE_HOST_REQUEST_LIMIT);
+  const [setPricingInclusion] = useMutation(SET_VENUE_PRICING_INCLUSION);
 
   /**
    * The writes that follow the record itself.
    *
    * The settings are DETAILS, so everyone who can edit sends them. The
-   * percentages and the live switch are GOVERNANCE: a viewer holding only the
+   * percentages, the pricing switches and the live switch are GOVERNANCE: a viewer holding only the
    * console's access role would be refused by the server, so the request is not
    * made rather than made and failed (see `useConsoleAccess`).
    */
@@ -136,6 +146,9 @@ export function useVenueEditor(venueId: string) {
           venue_commission_pct: values.venue_commission_pct,
         },
       });
+      // The pricing switches sit with the commission, and are written only when one moved.
+      const pricing = pricingInclusionChanges(values.pricing_inclusion, venue, 'VENUE');
+      if (pricing) await setPricingInclusion({ variables: { venue_doc_id: id, input: pricing } });
       if (values.is_active !== wasActive) {
         await setActive({ variables: { venue_doc_id: id, active: values.is_active } });
       }
@@ -145,7 +158,7 @@ export function useVenueEditor(venueId: string) {
         await setRequestLimit({ variables: { venue_doc_id: id, limit } });
       }
     },
-    [canGovern, setActive, setDeductions, setRequestLimit, t, updateSettings, venue?.host_requests_limit_override],
+    [canGovern, setActive, setDeductions, setPricingInclusion, setRequestLimit, t, updateSettings, venue],
   );
 
   const submit = useCallback(
@@ -205,7 +218,8 @@ export function useVenueEditor(venueId: string) {
     canGovern,
     busy,
     saveError,
-    loading: venueQuery.loading && !venue,
+    // The form opens once the defaults are in, so their arrival never resets an edit in progress.
+    loading: (venueQuery.loading && !venue) || defaultsLoading,
     error: venueQuery.error,
     submit,
   };

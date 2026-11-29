@@ -3,10 +3,12 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { usePricingInclusionDefaults } from '@duncit/availability-calendar';
 import { notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
 import { podMinAdvanceDaysOrNull } from '@duncit/utils';
 import { podRequestOverrideInput } from '../../shared/podRequestLimit';
+import { pricingInclusionChanges, pricingInclusionValues } from '../../shared/pricingInclusion';
 import { useConsoleAccess } from '../../shared/useConsoleAccess';
 import { savedRecordPath, useRecordParentPath } from '../../shared/recordPaths';
 import {
@@ -15,6 +17,7 @@ import {
   HOST_DETAIL,
   SET_HOST_ACTIVE,
   SET_HOST_DEDUCTIONS,
+  SET_HOST_PRICING_INCLUSION,
   SET_HOST_VENUE_REQUEST_LIMIT,
   SET_HOST_POD_MIN_ADVANCE_DAYS,
   type HostDetail,
@@ -53,9 +56,15 @@ export function useHostEditor(hostId: string) {
   });
   const host = hostQuery.data?.host ?? null;
 
+  // Finance's venue-offer pricing defaults: what a switch left to follow shows.
+  const { defaults, loading: defaultsLoading } = usePricingInclusionDefaults();
+
   const initialValues = useMemo<HostFormValues>(
-    () => (host ? hostToValues(host) : blankHostValues),
-    [host],
+    () =>
+      host
+        ? hostToValues(host, defaults)
+        : { ...blankHostValues, pricing_inclusion: pricingInclusionValues(null, defaults, 'HOST') },
+    [host, defaults],
   );
 
   const schema = useMemo(() => makeHostFormSchema(t), [t]);
@@ -71,10 +80,12 @@ export function useHostEditor(hostId: string) {
   const [setDeductions] = useMutation(SET_HOST_DEDUCTIONS);
   const [setRequestLimit] = useMutation(SET_HOST_VENUE_REQUEST_LIMIT);
   const [setMinAdvanceDays] = useMutation(SET_HOST_POD_MIN_ADVANCE_DAYS);
+  const [setPricingInclusion] = useMutation(SET_HOST_PRICING_INCLUSION);
 
   /**
-   * The governance writes, in order: the commission, then the live switch and
-   * the Pod Request override — each of those two only when it actually moved
+   * The governance writes, in order: the commission and the venue-offer pricing
+   * switches (on the host's user account; the switches only when one moved),
+   * then the live switch and the overrides — each only when it actually moved
    * (setHostActive notifies; a new host record is created active).
    */
   const applyGovernance = useCallback(
@@ -82,6 +93,8 @@ export function useHostEditor(hostId: string) {
       await setDeductions({
         variables: { user_id: values.user_id, host_commission_pct: values.host_commission_pct },
       });
+      const pricing = pricingInclusionChanges(values.pricing_inclusion, host, 'HOST');
+      if (pricing) await setPricingInclusion({ variables: { user_id: values.user_id, input: pricing } });
       if (values.is_active !== (host?.is_active ?? true)) {
         await setActive({ variables: { host_doc_id: id, active: values.is_active } });
       }
@@ -95,16 +108,7 @@ export function useHostEditor(hostId: string) {
         await setMinAdvanceDays({ variables: { host_doc_id: id, days } });
       }
     },
-    [
-      host?.is_active,
-      host?.venue_requests_limit_override,
-      host?.pod_min_advance_days_override,
-      setActive,
-      setDeductions,
-      setRequestLimit,
-      setMinAdvanceDays,
-      t,
-    ],
+    [host, setActive, setDeductions, setPricingInclusion, setRequestLimit, setMinAdvanceDays, t],
   );
 
   const submit = useCallback(
@@ -174,7 +178,8 @@ export function useHostEditor(hostId: string) {
     canGovern,
     busy,
     saveError,
-    loading: hostQuery.loading && !host,
+    // The form opens once the defaults are in, so their arrival never resets an edit in progress.
+    loading: (hostQuery.loading && !host) || defaultsLoading,
     error: hostQuery.error,
     submit,
   };

@@ -55,7 +55,7 @@ const savedPricing = {
 const pricingData = (over: Record<string, unknown> = {}) =>
   shapeOf(VENUE_PRICING, { venuePricing: { ...savedPricing, ...over } });
 
-const venues = shapeOf(MY_VENUES, {
+const shapedVenues = shapeOf(MY_VENUES, {
   // GST left to follow Finance's default, Duncit's commission on top — the venue's own pricing switches.
   myVenues: [
     {
@@ -67,7 +67,10 @@ const venues = shapeOf(MY_VENUES, {
       venue_commission_inclusive: false,
     },
   ],
-});
+}) as { myVenues: Record<string, unknown>[] };
+// shapeOf leaves __typename out; the server's answer carries it, and the cache
+// needs it to fold the pricing switches' saved Venue back into this one read.
+const venues = { myVenues: shapedVenues.myVenues.map((venue) => ({ ...venue, __typename: 'Venue' })) };
 
 /** The venue's booking offers and minimum spend, as Fees & Minimum Spend reads them. */
 const venueOffers = shapeOf(MY_VENUES_OFFERS, {

@@ -2124,6 +2124,28 @@ export {
   type VenueOfferSource,
   type VenueMinBusinessRow,
 } from './venue-offer';
+export {
+  MY_VENUE_PRICING_INCLUSION_SDL,
+  PRICING_INCLUSION_COPY,
+  PRICING_INCLUSION_INTRO_KEY,
+  PRICING_INCLUSION_SWITCHES,
+  SET_HOST_PRICING_INCLUSION_SDL,
+  SET_MY_VENUE_PRICING_INCLUSION_SDL,
+  SET_VENUE_PRICING_INCLUSION_SDL,
+  VENUE_PRICING_INCLUSION_DEFAULTS_SDL,
+  pricingInclusionFollowKey,
+  pricingInclusionFormValues,
+  pricingInclusionHintKey,
+  pricingInclusionInput,
+  pricingInclusionValueKey,
+  type PricingInclusionChoice,
+  type PricingInclusionFormValues,
+  type PricingInclusionKey,
+  type PricingInclusionLevel,
+  type PricingInclusionSwitch,
+  type VenuePricingInclusion,
+  type VenuePricingInclusionDefaults,
+} from './venue-pricing-inclusion';
 export { MY_BOOKING_CLASHES_SDL, uniqueClashingPods, type PodBookingClash } from './pod-booking-clash';
 export {
   CREATE_POD_MONEY_STEP,

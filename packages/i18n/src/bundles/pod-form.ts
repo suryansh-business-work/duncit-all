@@ -327,8 +327,13 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
       modelLabel: 'How you pay the venue',
       modelHint: 'Per guest, per hour, or one flat price',
       rateLabel: 'Amount you offer',
-      rateHint: "The venue's price rules, fees and GST are added on top, with Duncit's fee.",
+      rateHint:
+        "The venue's price rules and fees are added. Its GST and Duncit's fee are inside this amount or added on top — the price below shows which.",
       total: 'Venue cost with fees and GST: {amount}',
+      // The parts the amount already holds (venue-offer pricing switches), under the total.
+      includedTitle: 'Already in the total',
+      taxesIncluded: 'GST ({pct}%), included',
+      duncitFeeIncluded: 'Duncit fee ({pct}%), included',
       model: {
         perGuest: 'Per guest',
         perHour: 'Per hour',

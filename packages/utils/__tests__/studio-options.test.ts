@@ -146,6 +146,25 @@ describe('STUDIO_OPTION_LIST', () => {
     expect(STUDIO_OPTION_LIST.HOST.find((option) => option.key === 'banner-kit')?.hintKey).toBe('mweb.studioOptions.hostBannerKitHint');
   });
 
+  it('opens Venue Offer Pricing for a host on every surface: the console, mWeb and the app', () => {
+    const pricing = STUDIO_OPTION_LIST.HOST.find((option) => option.key === 'offer-pricing');
+    expect(pricing).toMatchObject({
+      labelKey: 'mweb.studioOptions.hostOfferPricing',
+      hintKey: 'mweb.studioOptions.hostOfferPricingHint',
+      path: '/host/offer-pricing',
+      route: 'HostOfferPricing',
+      portal: '/host/offer-pricing',
+    });
+    expect(pricing?.appOnly).toBeUndefined();
+    expect(pricing?.consoleOnly).toBeUndefined();
+    // Listed after the host's own setup (share, categories), before Verification and Withdrawal.
+    expect(keys('HOST').slice(-3)).toEqual(['offer-pricing', 'verification', 'withdrawal']);
+    // A venue sets its own on Fees & Minimum Spend, so no other studio lists it.
+    for (const mode of ['VENUE', 'CLUB', 'ECOMM'] as const) expect(keys(mode)).not.toContain('offer-pricing');
+    expect(studioOptionsFor('HOST', ['HOST'], { autoPods: false, console: true }).map((o) => o.key)).toContain('offer-pricing');
+    expect(studioOptionsFor('HOST', ['HOST'], { autoPods: false }).map((o) => o.key)).toContain('offer-pricing');
+  });
+
   it('lets a brand work its orders and ShipRocket warehouses in the app as well as the console', () => {
     const inApp = STUDIO_OPTION_LIST.ECOMM.filter((option) => ['orders', 'warehouses'].includes(option.key));
     expect(inApp.map(({ path, route, portal }) => ({ path, route, portal }))).toEqual([

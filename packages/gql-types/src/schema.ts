@@ -13644,6 +13644,10 @@ export type FinanceSettings = {
   /** Working days a refund takes to reach the customer, as quoted in every cancellation message. */
   refund_processing_days: Scalars['Int']['output'];
   updated_at: Scalars['String']['output'];
+  /** Default for venue offers: true = Duncit's venue commission comes out of the offered price, false = it is added on top. A venue's or host's own switch wins. */
+  venue_commission_inclusive: Scalars['Boolean']['output'];
+  /** Default for venue offers: true = an offered price already includes the venue's GST (extracted), false = GST is added on top. A venue's or host's own switch wins. */
+  venue_gst_inclusive: Scalars['Boolean']['output'];
   venue_payout_mode: PayoutMode;
 };
 
@@ -15351,6 +15355,10 @@ export type Host = {
   tags: Array<Scalars['String']['output']>;
   updated_at: Scalars['String']['output'];
   user_id: Scalars['ID']['output'];
+  /** This host's venue-offer pricing switch for Duncit's commission: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts). */
+  venue_commission_inclusive?: Maybe<Scalars['Boolean']['output']>;
+  /** This host's venue-offer pricing switch for the venue's GST: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts). */
+  venue_gst_inclusive?: Maybe<Scalars['Boolean']['output']>;
   /** Admin-set cap on monthly Pod Requests to venues; null = the default of 10. */
   venue_requests_limit_override?: Maybe<Scalars['Int']['output']>;
 };
@@ -22744,6 +22752,13 @@ export type Mutation = {
   setHostDeductions: Scalars['Boolean']['output'];
   /** Admin-only: this host's Minimum Advance Days for Pod Creation, 1-30 (null = the platform's Pod Settings value). */
   setHostPodMinAdvanceDays: Host;
+  /**
+   * A host's venue-offer pricing switches, set by staff (Finance and the
+   * Onboarding / Hosts consoles, in their city). Each field sent is written —
+   * true, false, or null to follow the venue's own switch, then Finance's
+   * default; one left out is unchanged. Offers already sent keep theirs.
+   */
+  setHostPricingInclusion: VenuePricingInclusion;
   /** Admin-only: a host's monthly Pod Request limit to venues (null = the default of 10). */
   setHostVenueRequestLimit: Host;
   setIgLeadStatus: IgLead;
@@ -22784,6 +22799,8 @@ export type Mutation = {
   setMyTrackingConsent: TrackingConsent;
   /** Change the signed-in account's @handle. Rejects a taken or reserved one. */
   setMyUsername: User;
+  /** The signed-in host sets their own venue-offer pricing switches (HOST role); same rules as setHostPricingInclusion. */
+  setMyVenuePricingInclusion: VenuePricingInclusion;
   setMyWhatsappPreference: WaPreference;
   /** Switch what every Duncit app wears: the house look, one pinned look, or the schedule. Takes effect on the next app load. */
   setOccasionLive: OccasionSettings;
@@ -22838,6 +22855,14 @@ export type Mutation = {
   setVenueHostRequestLimit: Venue;
   /** Venues console: move an interested venue along (contacted, converted…) with an optional note. */
   setVenueKitInterestStatus: VenueKitInterest;
+  /**
+   * The venue's venue-offer pricing switches — whether a price offered for it
+   * already includes its GST and Duncit's commission. Each field sent is
+   * written (true, false, or null = follow Finance's default); one left out is
+   * unchanged. Venue governance + Finance, or the venue's own owner. Prices
+   * already offered or agreed keep the switches they were priced with.
+   */
+  setVenuePricingInclusion: Venue;
   /** Venues console: whether this venue's refundable deposits carry GST with the rent (default on). */
   setVenueRentalDepositGst: VenueRentalDepositGst;
   /** Set one of the platform default header assets — what a media-header scenario sends when neither it nor its campaign carries one. An empty url clears it. */
@@ -28728,6 +28753,12 @@ export type MutationSetHostPodMinAdvanceDaysArgs = {
 };
 
 
+export type MutationSetHostPricingInclusionArgs = {
+  input: VenuePricingInclusionInput;
+  user_id: Scalars['ID']['input'];
+};
+
+
 export type MutationSetHostVenueRequestLimitArgs = {
   host_doc_id: Scalars['ID']['input'];
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -28816,6 +28847,11 @@ export type MutationSetMyTrackingConsentArgs = {
 
 export type MutationSetMyUsernameArgs = {
   username: Scalars['String']['input'];
+};
+
+
+export type MutationSetMyVenuePricingInclusionArgs = {
+  input: VenuePricingInclusionInput;
 };
 
 
@@ -28999,6 +29035,12 @@ export type MutationSetVenueHostRequestLimitArgs = {
 
 export type MutationSetVenueKitInterestStatusArgs = {
   input: VenueKitInterestStatusInput;
+};
+
+
+export type MutationSetVenuePricingInclusionArgs = {
+  input: VenuePricingInclusionInput;
+  venue_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -33289,8 +33331,12 @@ export type PaymentReleaseBreakdown = {
    * this was recorded, so a large venue_bill there is not proof it was owed.
    */
   venue_bill_applied?: Maybe<Scalars['Boolean']['output']>;
+  /** Duncit's venue commission came out of the agreed price and any bill or extras — frozen at completion (false on older releases: added on top). */
+  venue_commission_inclusive: Scalars['Boolean']['output'];
   /** Extra charges on the venue's bill paid on top of the agreed amount (0 on older releases). */
   venue_extra_amount: Scalars['Float']['output'];
+  /** The venue booking's GST sat inside its agreed price — frozen at completion (false on older releases: added on top). */
+  venue_gst_inclusive: Scalars['Boolean']['output'];
   /** An agreed per-guest booking's minimum guests (0 = none) and the people the roster counted — frozen at completion. */
   venue_min_guests: Scalars['Int']['output'];
   venue_overtime_amount: Scalars['Float']['output'];
@@ -36867,9 +36913,13 @@ export type PodSettlement = {
   venue_bill: Scalars['Float']['output'];
   /** True when venue_bill set the venue's money; false when it is recorded as evidence only or there is none. */
   venue_bill_applied: Scalars['Boolean']['output'];
+  /** Duncit's venue commission came out of the agreed price, and out of any bill or extra charges paid (false = added on top of them). */
+  venue_commission_inclusive: Scalars['Boolean']['output'];
   venue_commission_pct: Scalars['Float']['output'];
   /** Extra charges on the venue's bill, paid on top of the agreed amount once Finance approves. */
   venue_extra_amount: Scalars['Float']['output'];
+  /** The venue booking's GST sat inside its agreed price (false = added on top, or no frozen booking). */
+  venue_gst_inclusive: Scalars['Boolean']['output'];
   /** An agreed per-guest booking's minimum guests (0 = no minimum): it is never paid for fewer. */
   venue_min_guests: Scalars['Int']['output'];
   venue_overtime_amount: Scalars['Float']['output'];
@@ -40205,6 +40255,8 @@ export type Query = {
   /**  Venue health for a venue owned by the signed-in user.  */
   myVenueHealth?: Maybe<HealthScore>;
   myVenuePayouts: Array<PaymentReleaseRequest>;
+  /** The signed-in host's own venue-offer pricing switches (HOST role). */
+  myVenuePricingInclusion: VenuePricingInclusion;
   /** Old slot requests at the caller's venues, read-only history. */
   myVenueSlotRequestHistory: Array<VenueSlotRequestHistoryRow>;
   /** A venue's printable table label — the scan panel with the venue's name under it — base64-encoded. headline is printed as given, in the owner's language. */
@@ -41277,6 +41329,12 @@ export type Query = {
   venuePriceQuote: VenuePriceBreakdown;
   /** A venue's pricing — Create Pod and the Venue Pricing Module both read it. */
   venuePricing: VenuePricing;
+  /**
+   * Finance's default venue-offer pricing switches — what a venue's or host's
+   * switch left at "follow the default" means today. Any signed-in user: the
+   * venue and host settings pages say it in their hints.
+   */
+  venuePricingInclusionDefaults: VenuePricingInclusionDefaults;
   venueRegistrationConfig: VenueRegistrationConfig;
   /** Venue owner or venues console: the venue's rental bookings. */
   venueRentalBookingsTable: RentalBookingTablePage;
@@ -46425,6 +46483,7 @@ export type QueryVenueOfferCalendarArgs = {
 
 
 export type QueryVenueOfferQuoteArgs = {
+  host_user_id?: InputMaybe<Scalars['ID']['input']>;
   offer: VenueOfferInput;
   venue_id: Scalars['ID']['input'];
 };
@@ -57274,6 +57333,10 @@ export type UpdateFinanceSettingsInput = {
   payout_time?: InputMaybe<Scalars['String']['input']>;
   platform_fee_pct?: InputMaybe<Scalars['Float']['input']>;
   refund_processing_days?: InputMaybe<Scalars['Int']['input']>;
+  /** Venue-offer default: Duncit's venue commission comes out of the offered price (true) or is added on top (false). */
+  venue_commission_inclusive?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Venue-offer default: the offered price includes the venue's GST (true) or GST is added on top (false). */
+  venue_gst_inclusive?: InputMaybe<Scalars['Boolean']['input']>;
   venue_payout_mode?: InputMaybe<PayoutMode>;
 };
 
@@ -58291,7 +58354,11 @@ export type Venue = {
   venue_categories: Array<VenueCategory>;
   /** The primary category — always venue_categories[0]. Kept for clients that read one. */
   venue_category: VenueCategory;
+  /** Venue-offer pricing: true = Duncit's commission comes out of the offered price, false = it is added on top, null = follow Finance's default. A host's own switch wins. */
+  venue_commission_inclusive?: Maybe<Scalars['Boolean']['output']>;
   venue_commission_pct: Scalars['Float']['output'];
+  /** Venue-offer pricing: true = a price offered for this venue already includes its GST (extracted), false = GST is added on top, null = follow Finance's default. A host's own switch wins. */
+  venue_gst_inclusive?: Maybe<Scalars['Boolean']['output']>;
   venue_name: Scalars['String']['output'];
   /** Permanent human id (VEN-000001) — Onboarded Venues table. */
   venue_no?: Maybe<Scalars['String']['output']>;
@@ -58412,9 +58479,13 @@ export type VenueBookingTermsRow = {
   __typename?: 'VenueBookingTermsRow';
   /** Whose move it is while pending. */
   awaiting?: Maybe<VenueOfferParty>;
+  /** Duncit's commission comes out of the agreed price (false = added on top). */
+  commission_inclusive: Scalars['Boolean']['output'];
   end_at: Scalars['String']['output'];
   /** When the pending answer is due (ISO). */
   expires_at?: Maybe<Scalars['String']['output']>;
+  /** The venue's GST sits inside the agreed price (false = added on top). */
+  gst_inclusive: Scalars['Boolean']['output'];
   /** The most guests (the pod's spots; 0 when unknown). */
   max_guests: Scalars['Int']['output'];
   /** The fewest guests the venue is paid for (0 when the booking has no minimum). */
@@ -58427,7 +58498,7 @@ export type VenueBookingTermsRow = {
   offer_status?: Maybe<VenueOfferStatus>;
   /** What the venue was asked to provide. */
   offerings: Array<Scalars['String']['output']>;
-  /** Duncit's commission, on top of the venue's amount. */
+  /** Duncit's commission: inside the agreed price when commission_inclusive, else on top of the venue's amount. */
   platform_fee: Scalars['Float']['output'];
   pod_id?: Maybe<Scalars['ID']['output']>;
   pod_title: Scalars['String']['output'];
@@ -59611,10 +59682,14 @@ export type VenuePriceBreakdown = {
   __typename?: 'VenuePriceBreakdown';
   base: Scalars['Float']['output'];
   cleaning_fee: Scalars['Float']['output'];
+  /** True when Duncit's commission comes out of the quoted price; false when it is added on top. */
+  commission_inclusive: Scalars['Boolean']['output'];
   confirmed_at?: Maybe<Scalars['String']['output']>;
   date: Scalars['String']['output'];
   /** Refundable, payable at the venue. */
   deposit: Scalars['Float']['output'];
+  /** True when the venue's GST sits inside the quoted price (extracted from it); false when it is added on top. */
+  gst_inclusive: Scalars['Boolean']['output'];
   gst_pct: Scalars['Float']['output'];
   hours: Scalars['Float']['output'];
   /** @deprecated The minimum spend top-up is retired: an offer below the minimum spend is refused (BELOW_MIN_SPEND). Always 0. */
@@ -59622,16 +59697,20 @@ export type VenuePriceBreakdown = {
   model: VenuePricingModel;
   pax: Scalars['Int']['output'];
   pet_fee: Scalars['Float']['output'];
-  /** Duncit's fee, charged on top of the venue price. */
+  /** Duncit's venue commission: platform_fee_pct of the quoted price, inside it or on top (commission_inclusive). */
   platform_fee: Scalars['Float']['output'];
   platform_fee_pct: Scalars['Float']['output'];
+  /** The price as quoted: base + price rules + fees. It already holds the GST when gst_inclusive and Duncit's commission when commission_inclusive. */
+  quoted_price: Scalars['Float']['output'];
   rate: Scalars['Float']['output'];
   rules: Array<AppliedPriceRule>;
   rules_total: Scalars['Float']['output'];
   taxes: Scalars['Float']['output'];
+  /** What the booking costs the pod: venue_payout + platform_fee. */
   total: Scalars['Float']['output'];
-  /** Exactly what the venue is paid. */
+  /** Exactly what the venue is paid (venue_price + taxes). */
   venue_payout: Scalars['Float']['output'];
+  /** The venue's own taxable value: its share of the price without GST. */
   venue_price: Scalars['Float']['output'];
 };
 
@@ -59656,6 +59735,32 @@ export type VenuePricing = {
   pet_fee: Scalars['Float']['output'];
   price_rules: Array<PriceRule>;
   slots: Array<PricingSlot>;
+};
+
+/** One host's (or venue's) own venue-offer pricing switches. null = follow the next level: host → venue → Finance's default. */
+export type VenuePricingInclusion = {
+  __typename?: 'VenuePricingInclusion';
+  /** true = Duncit's commission comes out of the offered price, false = it is added on top, null = follow the next level. */
+  venue_commission_inclusive?: Maybe<Scalars['Boolean']['output']>;
+  /** true = the offered price already includes the venue's GST, false = GST is added on top, null = follow the next level. */
+  venue_gst_inclusive?: Maybe<Scalars['Boolean']['output']>;
+};
+
+/**
+ * Finance › Default Deductions for venue offers: whether a price offered for a
+ * venue already includes the venue's GST and Duncit's venue commission, when
+ * neither the host nor the venue sets its own switch.
+ */
+export type VenuePricingInclusionDefaults = {
+  __typename?: 'VenuePricingInclusionDefaults';
+  commission_inclusive: Scalars['Boolean']['output'];
+  gst_inclusive: Scalars['Boolean']['output'];
+};
+
+/** Venue-offer pricing switches to write. Each field sent is written — true, false, or null to follow the next level; one left out is unchanged. Send at least one. */
+export type VenuePricingInclusionInput = {
+  venue_commission_inclusive?: InputMaybe<Scalars['Boolean']['input']>;
+  venue_gst_inclusive?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type VenuePricingInput = {

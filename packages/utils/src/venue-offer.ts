@@ -6,7 +6,8 @@
  * will pay the venue (per guest, per hour, or a flat price for the window) with
  * an amount, lists what they need from the venue and may add a note. The server
  * prices that offer with the venue's own charges (price rules, fees, minimum
- * spend, GST) and Duncit's commission on top (`venueOfferQuote`) at both ends
+ * spend, GST) and Duncit's commission — each inside the offered price or on
+ * top of it, by the pricing switches (venue-pricing-inclusion) — at both ends
  * of the guests — the venue's minimum and the pod's spots; the venue then
  * accepts, rejects or counters it, and the host may counter back. This module
  * never prices anything: it builds the input, names the choices, and carries
@@ -703,6 +704,9 @@ const BREAKDOWN_FIELDS = `
       }
       cleaning_fee
       pet_fee
+      quoted_price
+      gst_inclusive
+      commission_inclusive
       gst_pct
       taxes
       platform_fee_pct
@@ -713,10 +717,11 @@ const BREAKDOWN_FIELDS = `
 
 /** Create Pod's live price for an offer, at the most guests (`quote`) and the
  * fewest (`quote_min`), as an SDL string (mWeb wraps it with `gql`; the native
- * app re-declares it for its codegen). */
+ * app re-declares it for its codegen). `host_user_id` is the pod's lead host,
+ * whose venue-offer pricing switches price it (venue-pricing-inclusion). */
 export const VENUE_OFFER_QUOTE_SDL = `
-  query VenueOfferQuote($venue_id: ID!, $offer: VenueOfferInput!) {
-    venueOfferQuote(venue_id: $venue_id, offer: $offer) {
+  query VenueOfferQuote($venue_id: ID!, $offer: VenueOfferInput!, $host_user_id: ID) {
+    venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id) {
       ok
       message
       reason

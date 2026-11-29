@@ -603,6 +603,19 @@ exports:
   - 'bookingRateText'
   - 'bookingTileCaption'
   - 'venueOfferInput'
+  - 'PRICING_INCLUSION_SWITCHES'
+  - 'PRICING_INCLUSION_COPY'
+  - 'PRICING_INCLUSION_INTRO_KEY'
+  - 'pricingInclusionFollowKey'
+  - 'pricingInclusionHintKey'
+  - 'pricingInclusionValueKey'
+  - 'pricingInclusionFormValues'
+  - 'pricingInclusionInput'
+  - 'VENUE_PRICING_INCLUSION_DEFAULTS_SDL'
+  - 'MY_VENUE_PRICING_INCLUSION_SDL'
+  - 'SET_MY_VENUE_PRICING_INCLUSION_SDL'
+  - 'SET_VENUE_PRICING_INCLUSION_SDL'
+  - 'SET_HOST_PRICING_INCLUSION_SDL'
   - 'HOST_OFFER_MODELS'
   - 'hostOfferModelsFor'
   - 'freeJustificationInput'
@@ -4024,13 +4037,17 @@ never prices a booking.
 | `WHOLE_VENUE_SPACE` / `bookingSpaceLabel(label)` | The stored "whole venue" space both apps offer when a venue lists no capacity items, and the `space_label` a booking sends for a picked space (`''` for the whole venue). |
 | `bookingCalendarProps({ tiles, loading, error, selectedId, onPick, model, t, money })` | The props both apps hand their `SlotCalendar` (a pick resolves back to its `BookingTile`; a window is required; a tile's caption carries its closed reason or price, so the calendar's unit-less price line stays off). |
 | `venueSpaces(venue)` | The bookable spaces of a venue: its named capacity items (`slotSpaceLabel` = the item label), else one `WHOLE_VENUE_SPACE` at the venue capacity (`slotSpaceLabel` `''`). Empty for no venue. |
-| `venueQuoteLines(quote, money)` | The price card: base, each rule applied, min-spend top-up, cleaning / pet fees, taxes and Duncit's fee (on top), as `{ labelKey, label?, vars, amount }` rows, plus `total` (the whole cost to the pod — what the shortfall check compares; the earnings preview sends the quote's `venue_payout` as `venue_amount` and its `platform_fee` as `venue_commission_on_top`) and the refundable `deposit` (paid at the venue, never in the total). |
+| `venueQuoteLines(quote, money)` | The price card: base, each rule applied, min-spend top-up, cleaning / pet fees, then the GST and Duncit's fee only when they are added ON TOP, as `{ labelKey, label?, vars, amount }` rows that always add up to `total`. A part the quote's pricing switches put inside the price (`gst_inclusive` / `commission_inclusive`, see `venue-pricing-inclusion`) is listed in `included` instead (`taxes-included`, `duncit-fee-included`), followed by a `venue-receives` row with `venue_payout`; `included` is empty when nothing is inside (and on every quote frozen before the switches, where the flags are absent). Plus `total` (the whole cost to the pod — what the shortfall check compares; the earnings preview sends the quote's `venue_payout` as `venue_amount` and its `platform_fee` as `venue_commission_on_top`) and the refundable `deposit` (paid at the venue, never in the total). |
 
 ```ts
 const rules = offerPickerRules(calendar);
 const tiles = bookingTiles(calendar.days, rules, 'Asia/Kolkata', Date.now());
 const ends = bookingEndOptions(day, rules, picked.start_at, 'Asia/Kolkata');
-const { lines, total, deposit } = venueQuoteLines(result.quote, (v) => formatStatementMoney(v, '₹'));
+const { lines, included, total, deposit } = venueQuoteLines(result.quote, (v) => formatStatementMoney(v, '₹'));
+// ₹1,000 offered, GST 18%, Duncit 10%, both switches inclusive (the default):
+// lines    → [base ₹1,000]   total ₹1,000
+// included → [GST (18%), included ₹137.29 · Duncit fee (10%), included ₹100 · Venue receives ₹900]
+// Both on top (the old rule): lines → [base ₹1,000, GST ₹180, Duncit fee ₹100], total ₹1,280, included → []
 ```
 
 ## Offering a venue a price — `venue-offer`
@@ -4038,7 +4055,8 @@ const { lines, total, deposit } = venueQuoteLines(result.quote, (v) => formatSta
 A host books a venue by offering how they will pay it — per guest (a minimum order value per
 person), per hour, or a flat price for the window — with an amount, what they need from the venue
 (one point per line) and an optional note. The server prices the offer with the venue's own charges
-(price rules, minimum spend, fees, GST) and Duncit's commission on top at both ends of the guests:
+(price rules, minimum spend, fees, GST) and Duncit's commission — each inside the offered price or added on top of it,
+by the pricing switches (`venue-pricing-inclusion`, below) — at both ends of the guests:
 the venue's minimum and the pod's spots. The venue then accepts, rejects or counters it; a counter
 waits for the host, who may accept, reject or counter back. Every answer carries the `round` it
 read, so a move the other side made meanwhile is refused (`OFFER_CHANGED`) instead of overwritten.
@@ -4068,13 +4086,50 @@ offer's pricing (the legacy venue pricing calendar's `VenueBookingModel` still h
 | `isOfferChangedError(reason)` | Whether a refused answer's `extensions.reason` means the terms moved while it was being read. |
 | `offerPickerRules(calendar)` | The `BookingRules` an offer's pickers use: the 30-minute grid, no length limits, the venue's buffer and notice. |
 | `VENUE_OFFER_STATUS_KEY` / `venueOfferStatusKey(status)` | How `SENT`, `COUNTERED`, `ACCEPTED` and `DECLINED` read to the host; `''` for an unknown status. |
-| `VENUE_OFFER_QUOTE_SDL` / `VENUE_OFFER_CALENDAR_SDL` / `POD_VENUE_OFFER_SDL` / `ACCEPT_VENUE_COUNTER_OFFER_SDL` / `REJECT_VENUE_COUNTER_OFFER_SDL` / `COUNTER_VENUE_OFFER_AS_HOST_SDL` / `HOST_COUNTER_QUOTE_SDL` | The host-side documents, as SDL strings (mWeb wraps them with `gql`; the native app re-declares them for its codegen). Quotes select `quote_min` too; answers take `$round`. |
+| `VENUE_OFFER_QUOTE_SDL` / `VENUE_OFFER_CALENDAR_SDL` / `POD_VENUE_OFFER_SDL` / `ACCEPT_VENUE_COUNTER_OFFER_SDL` / `REJECT_VENUE_COUNTER_OFFER_SDL` / `COUNTER_VENUE_OFFER_AS_HOST_SDL` / `HOST_COUNTER_QUOTE_SDL` | The host-side documents, as SDL strings (mWeb wraps them with `gql`; the native app re-declares them for its codegen). Quotes select `quote_min` too, and each quote says `quoted_price`, `gst_inclusive` and `commission_inclusive`; answers take `$round`. `VENUE_OFFER_QUOTE_SDL` takes an optional `$host_user_id` — the pod's lead host, whose own switches price the preview (left out, the venue's switch and then Finance's default apply, as older builds send it). |
 
 ```ts
 const offer = venueOfferInput({ start, end, pax: spots, pets: false, spaceLabel, model: 'PER_GUEST', rate: '300', offerings: '- Projector\nSnacks', note: '' });
 // → { start_at, end_at, space_label: '', pax: 20, pets: false, model: 'PER_GUEST', rate: 300, offerings: ['Projector', 'Snacks'], note: '' }
 const range = offerQuoteRange(result.quote, result.quote_min);
 moneyRangeText(range.venueMin, range.venueMax, money); // '₹1,800 – ₹6,000'
+```
+
+## Venue-offer pricing switches — `venue-pricing-inclusion`
+
+Two switches say whether a price a host offers a venue already includes the venue's GST and
+Duncit's venue commission, or has them added on top. With both inclusive (the default) a ₹1,000
+offer costs the pod ₹1,000: Duncit keeps 10% (₹100) and the venue receives ₹900, of which GST (18%)
+is ₹137.29. With both on top (the old rule, still on every quote frozen before the switches) the
+same offer costs ₹1,280. Each switch is set at three levels and the first one set wins: the host's
+own (for the offers they send) → the venue's → Finance › Default Deductions; `null` at a level
+means "follow the next one". The server resolves and applies them and freezes the answer on every
+quote, so changing a switch never moves a price already offered or agreed, and counters reuse the
+opening offer's switches. This module names the switches, maps a form to the API's input and
+carries the operations as SDL strings; Finance, the Venues and Hosts consoles, the Partners
+console, mWeb and the native app all read it. The MUI fields are `@duncit/availability-calendar`'s
+`PricingInclusionFields`, the rules `@duncit/forms` `pricingInclusionSchema`.
+
+| Export | Meaning |
+| --- | --- |
+| `PricingInclusionLevel` / `PricingInclusionKey` | `DEFAULT`, `VENUE` or `HOST`; the stored fields `venue_gst_inclusive` and `venue_commission_inclusive`. |
+| `VenuePricingInclusion` / `VenuePricingInclusionDefaults` | A venue's or host's own switches (`true` inside, `false` on top, `null` follow); Finance's `{ gst_inclusive, commission_inclusive }`. |
+| `PRICING_INCLUSION_SWITCHES` | The two switches in display order, each with its stored field, its default's field, and its label, info ("why this setting") and per-position hint keys (`availability.pricingInclusion.*`). |
+| `PRICING_INCLUSION_COPY` / `PRICING_INCLUSION_INTRO_KEY` | The card's own keys (title, included / on top, the info button's name, the "applies to new offers" note, save, saved, save / load failed); what each level's card is for. |
+| `pricingInclusionFollowKey(level)` | The "Follow …" option's key — Finance's default for a venue, the venue's setting for a host — or `null` at `DEFAULT`, which follows nothing. Its `{value}` is what following means today. |
+| `pricingInclusionHintKey(switch, included)` | The hint under a switch for the position it is in. |
+| `pricingInclusionValueKey(value, level)` | A stored switch as a read-only summary phrase: included, on top, or follows the default (venue) / the venue's setting (host). |
+| `pricingInclusionFormValues(own, inherited, level)` | A level's stored switches as form values `{ follow, included }`. A switch left to follow shows the position it follows (`inherited`), so "the default" never reads as off; `DEFAULT` never follows. |
+| `pricingInclusionInput(values, level)` | Form values as the API's `VenuePricingInclusionInput`: a followed switch is sent as `null`; `DEFAULT` always sends its positions. |
+| `VENUE_PRICING_INCLUSION_DEFAULTS_SDL` / `MY_VENUE_PRICING_INCLUSION_SDL` | Finance's defaults (any signed-in user); the signed-in host's own switches beside them. |
+| `SET_MY_VENUE_PRICING_INCLUSION_SDL` / `SET_VENUE_PRICING_INCLUSION_SDL` / `SET_HOST_PRICING_INCLUSION_SDL` | Save the host's own (HOST role), a venue's (its owner, or venue governance and Finance — answers with the `Venue`, so its reads update in place) and a host's by staff (city-scoped). Each field sent is written; one left out is unchanged. Finance's defaults save through `updateFinanceSettings`. |
+
+```ts
+const values = pricingInclusionFormValues(venue, defaults, 'VENUE');
+// venue { venue_gst_inclusive: null, venue_commission_inclusive: false }, defaults both true →
+// { venue_gst_inclusive: { follow: true, included: true }, venue_commission_inclusive: { follow: false, included: false } }
+pricingInclusionInput(values, 'VENUE');
+// → { venue_gst_inclusive: null, venue_commission_inclusive: false }
 ```
 
 ## Free pods and free venues — `free-arrangement`

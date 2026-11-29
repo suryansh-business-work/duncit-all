@@ -2212,6 +2212,10 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       freeCompleted: 'Pod completed.',
       freeCompleteHint:
         'This pod’s photos and videos are the ones added on the Upload Pod Media page — yours and your guests’. It is a free pod, so completing it pays nothing out.',
+      // Under the venue's side of the settlement when its booking was priced with
+      // Duncit's fee inside (venue-offer pricing switches). `mweb.hostShare` says the same.
+      venueFeeIncluded:
+        'This booking’s price already includes Duncit’s fee, so the fee comes out of the agreed amount and out of any extra charges — the venue is paid the rest.',
     },
     // The venue's final bill at Complete Pod — @duncit/utils' venue-bill.ts.
     // `mweb.venueBill` must stay word-for-word identical: the same builder
@@ -2229,7 +2233,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       billUploadRequired: "Upload the venue's final bill",
       extra: 'Extra charges on the bill (optional)',
       extraHint:
-        "Anything the venue charged beyond the agreed amount. Paid on top, with Duncit's fee, once Finance approves it against the bill.",
+        "Anything the venue charged beyond the agreed amount. Paid once Finance approves it against the bill, with Duncit's fee taken the way the booking was priced: inside the amount or on top.",
       extraInvalid: 'Enter the extra charges as an amount from 0 to 1000000',
       extraCharges: 'Extra charges',
       viewBill: 'View bill',

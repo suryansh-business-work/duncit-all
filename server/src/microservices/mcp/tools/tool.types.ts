@@ -65,10 +65,34 @@ export interface CuratedTool extends ToolBase {
 
 export type McpTool = GraphQLTool | CuratedTool;
 
+/** A picture handed to the AI client as native MCP image content (base64, never inside the JSON text). */
+export interface ImageBlock {
+  type: 'image';
+  data: string;
+  mimeType: string;
+}
+
+/** A short label beside the pictures (which post, which frame). */
+export interface TextBlock {
+  type: 'text';
+  text: string;
+}
+
+export type MediaBlock = ImageBlock | TextBlock;
+
+/** What a tool sends besides its JSON result: the blocks in order, and what they cost a vision model. */
+export interface ToolMedia {
+  blocks: readonly MediaBlock[];
+  /** An estimate, for the usage dashboard; the AI provider's own count is the authority. */
+  imageTokens: number;
+}
+
 export interface ToolCallOutcome {
   ok: boolean;
   data?: unknown;
   error?: { code: string; message: string };
+  /** Pictures the tool returned. mcp_call_tool passes them on, so the gateway keeps them native. */
+  media?: ToolMedia;
 }
 
 /** Everything a curated tool may use while it runs. */

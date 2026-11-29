@@ -1,10 +1,13 @@
 import mongoose from 'mongoose';
 import { validate } from 'graphql';
 import { z } from 'zod';
+import { ffmpegAvailable } from '@modules/crm/marketing/social/social.media.frames';
 import { MCP_CATEGORIES } from '../../catalog/categories';
 import { endpointsForCategory } from '../../catalog/endpoints';
-import { META_CONFIRM, META_GUARD, META_REASON, TOOL_NAME_PATTERN } from '../../mcp.constants';
+import { isListedOn } from '../../catalog/visibility';
+import { GATEWAY_ENDPOINT, META_CONFIRM, META_GUARD, META_REASON, TOOL_NAME_PATTERN } from '../../mcp.constants';
 import { defineTool } from '../define';
+import { SOCIAL_MEDIA_TOOL_NAMES } from '../marketing/social-media.shared';
 import type { GraphQLTool, McpCatalog, McpTool } from '../tool.types';
 
 const isGraphQLTool = (tool: McpTool): tool is GraphQLTool => tool.source === 'graphql';
@@ -43,6 +46,14 @@ function schemaProblem(tool: McpTool): string | null {
   return null;
 }
 
+const MEDIA_TOOL_NAMES: ReadonlySet<string> = new Set(SOCIAL_MEDIA_TOOL_NAMES);
+const isMediaTool = (tool: McpTool) => MEDIA_TOOL_NAMES.has(tool.name);
+
+function mediaToolProblem(tool: McpTool): string | null {
+  if (tool.risk !== 'READ' || tool.confirm) return `${tool.name}: must be read-only and need no confirmation`;
+  return isListedOn(tool, GATEWAY_ENDPOINT) && isListedOn(tool, 'marketing') ? null : `${tool.name}: not offered on the gateway and the Marketing connector`;
+}
+
 export function runSelfTest(catalog: McpCatalog, tools: readonly McpTool[]): CheckResult[] {
   const names = new Set<string>();
   return [
@@ -63,6 +74,7 @@ export function runSelfTest(catalog: McpCatalog, tools: readonly McpTool[]): Che
     check('served', 'Every category is served by at least one connector', tools, (tool) =>
       endpointsForCategory(tool.category).length || tool.source === 'curated' ? null : `${tool.name}: category ${tool.category} is on no connector`
     ),
+    check('media', 'Picture tools are read-only and offered on the gateway and the Marketing connector', tools.filter(isMediaTool), mediaToolProblem),
   ];
 }
 
@@ -70,7 +82,7 @@ export const selfTestTool = defineTool({
   name: 'mcp_self_test',
   title: 'Run MCP self-test',
   description:
-    '[MCP · Read-only] Runs the MCP self-test on the live server: every tool name, description and parameter schema is well-formed, every API operation is valid against the schema being served, every category is reachable, the settings point at real tools, and the database answers. Optionally just one category. Changes nothing.',
+    '[MCP · Read-only] Runs the MCP self-test on the live server: every tool name, description and parameter schema is well-formed, every API operation is valid against the schema being served, every category is reachable, the picture tools stay read-only, the settings point at real tools, and the database and FFmpeg answer. Optionally just one category. Changes nothing.',
   category: 'mcp',
   listedOn: ['*'],
   schema: z.object({ category: z.enum(CATEGORY_KEYS).optional().describe('Only test this category.') }).strict(),
@@ -87,6 +99,10 @@ export const selfTestTool = defineTool({
     });
     const connected = mongoose.connection.readyState === mongoose.ConnectionStates.connected;
     results.push({ id: 'database', label: 'The database answers', ok: connected, checked: 1, failures: connected ? [] : ['MongoDB is not connected'] });
+    if (!args.category || args.category === 'marketing') {
+      const ffmpeg = await ffmpegAvailable();
+      results.push({ id: 'ffmpeg', label: 'FFmpeg answers (video stills)', ok: ffmpeg, checked: 1, failures: ffmpeg ? [] : ['FFmpeg did not run on this server'] });
+    }
     const failed = results.filter((result) => !result.ok).length;
     return {
       ok: failed === 0,

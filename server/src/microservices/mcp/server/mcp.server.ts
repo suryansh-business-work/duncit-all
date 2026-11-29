@@ -14,6 +14,7 @@ import { listTools } from '../catalog/visibility';
 import { runToolCall, type CallSession } from '../execute/pipeline';
 import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
 import { MOVE_LEADS_RULE } from '../tools/crm/lead-move.tools';
+import { SOCIAL_MEDIA_RULE } from '../tools/marketing/social-media.shared';
 import { findPrompt, MCP_PROMPTS } from './prompts';
 
 /**
@@ -44,6 +45,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === CRM_ENDPOINT || endpoint === MARKETING_ENDPOINT) && MOVE_LEADS_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_ENGINE_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_EXPORT_RULE,
+    (gateway || endpoint === MARKETING_ENDPOINT) && SOCIAL_MEDIA_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && BANNER_RULE,
   ]
     .filter(Boolean)

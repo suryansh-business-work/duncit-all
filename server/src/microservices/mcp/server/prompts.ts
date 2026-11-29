@@ -1,4 +1,5 @@
 import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
+import { CREATIVE_RUBRIC } from '../tools/marketing/social-media.shared';
 
 /**
  * Ready-made instructions (MCP prompts) — the "commands" a person picks in
@@ -372,6 +373,29 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         `2. Find the resources in the Media Library with marketing_media_assets_table. Add an image I gave as a public link with marketing_add_media_asset (a name and its kind: LOGO, BACKGROUND, PHOTO or STICKER), ${META_REASON} included. Ask me about anything you cannot find; never use an image I did not name.`,
         '3. Ask me which to use and wait for my answer: (a) a Duncit banner style — marketing_create_pod_banner with the size, style and image ids; or (b) your own layout — read marketing_pod_banner_canvas, write design_json with only the words marketing_pod_banner_target gave and what I wrote, and save it with marketing_design_pod_banner.',
         '4. Show me the image_url and the tracking_url for the caption. For changes, use marketing_update_pod_banner (a) or marketing_update_pod_banner_design (b) on the same banner.',
+        DATA_RULE
+      );
+    },
+  },
+  {
+    name: 'review_social_creatives',
+    title: 'Review social post creatives',
+    description: "Look at the actual pictures and reels of Duncit's Facebook or Instagram posts and score each creative on a weighted visual rubric.",
+    arguments: [
+      { name: 'posts', description: 'Which posts: post ids, or how to find them (e.g. Facebook posts from September 2026). Leave empty to be asked.' },
+      { name: 'platform', description: 'FACEBOOK or INSTAGRAM.' },
+    ],
+    tools: ['marketing_social_posts_table', 'marketing_get_social_post_media', 'marketing_get_social_posts_media_batch', 'marketing_get_social_video_frames'],
+    render: (args) => {
+      const platform = promptValue(args.platform);
+      const rubric = CREATIVE_RUBRIC.map((criterion) => `${criterion.label} (${criterion.weight}%)`).join(', ');
+      return lines(
+        `Review the creatives of these Duncit social posts: ${promptValue(args.posts) ?? 'the ones I name'}${platform ? ` on ${platform}` : ''}.`,
+        '1. Find the posts with marketing_social_posts_table (filter by platform and published_at, search by words of the caption). If more than one post could be meant, ask me which.',
+        '2. Look at the pictures: marketing_get_social_posts_media_batch for several posts, marketing_get_social_post_media for every slide of a carousel, and marketing_get_social_video_frames for a reel or video (its cover and 5 stills).',
+        `3. Score each creative 0 to 10 on every criterion, from what you see in the pictures only, with one sentence of evidence each: ${rubric}.`,
+        '4. Give each post a weighted total out of 100 (the sum of score ÷ 10 × weight), its strongest and weakest criterion and one concrete fix, then rank the posts.',
+        '5. If a tool returned no picture for a post, say so and score nothing for it — never describe or score a picture you did not receive.',
         DATA_RULE
       );
     },

@@ -6,9 +6,10 @@ import { isListedOn, REFUSAL_MESSAGES, refusalFor } from '../catalog/visibility'
 import { hasBlockingFlag, scanForInjection, stripInvisible, type InjectionFlag } from '../guard/injection';
 import { META_GUARD, type GuardMode } from '../mcp.constants';
 import type { McpSettingsValue } from '../settings/settings.types';
-import type { GraphQLTool, McpCatalog, McpTool, ToolCallOutcome, ToolContext } from '../tools/tool.types';
+import type { GraphQLTool, McpCatalog, McpTool, ToolCallOutcome, ToolContext, ToolMedia } from '../tools/tool.types';
 import { recordToolCall } from '../usage/usage.recorder';
 import type { ToolCallStatus } from '../usage/usage.model';
+import { mediaChars, splitMedia } from './media';
 import { errorResult, successResult } from './result';
 import { parseCallArgs, peekReason, ToolInputError } from './validate';
 
@@ -189,6 +190,8 @@ interface Trace {
 
 interface Executed {
   data: unknown;
+  /** Pictures a curated tool returned, kept apart from the data (execute/media.ts). */
+  media?: ToolMedia;
   warnings: string[];
   outputFlags: InjectionFlag[];
   stripped: number;
@@ -206,14 +209,16 @@ async function execute(session: CallSession, trace: Trace, viaGateway: boolean):
   if (trace.guardMode === 'block' && hasBlockingFlag(trace.flags)) {
     throw new CallFailure('INJECTION_SUSPECTED', blockedMessage(trace.flags), 'BLOCKED');
   }
-  const { data, warnings } =
+  const ran =
     tool.source === 'graphql'
       ? await runGraphQL(tool, parsed.toolArgs, session.caller)
       : { data: await tool.run(contextFor(session), parsed.toolArgs), warnings: [] };
+  // Pictures skip the text guards (they are not text); everything else is checked as before.
+  const { data, media } = splitMedia(ran.data);
   const clean = stripInvisible(data);
   const outputFlags = scanForInjection(clean.value);
   trace.flags = [...trace.flags, ...outputFlags];
-  return { data: clean.value, warnings, outputFlags, stripped: clean.stripped };
+  return { data: clean.value, media, warnings: ran.warnings, outputFlags, stripped: clean.stripped };
 }
 
 /** mcp_call_tool's own row is skipped only when the tool it called ran (and wrote its own). */
@@ -262,18 +267,20 @@ export async function runToolCall(
   };
   let finished: Finished;
   let failure: CallFailure | null = null;
-  let text: string;
+  let outputChars: number;
   try {
     const executed = await execute(session, trace, Boolean(options.viaGateway));
     const done = successResult({ tool: name, ...executed, flags: executed.outputFlags });
-    finished = { result: done.result, outcome: { ok: true, data: executed.data } };
-    text = done.text;
+    const outcome: ToolCallOutcome = { ok: true, data: executed.data };
+    if (executed.media) outcome.media = executed.media;
+    finished = { result: done.result, outcome };
+    outputChars = done.text.length + mediaChars(executed.media);
   } catch (error) {
     failure = toFailure(error, name);
     const done = errorResult(failure.code, failure.message);
     finished = { result: done.result, outcome: { ok: false, error: { code: failure.code, message: failure.message } } };
-    text = done.text;
+    outputChars = done.text.length;
   }
-  if (!recordedInside(trace, failure)) await record(session, trace, failure, text.length);
+  if (!recordedInside(trace, failure)) await record(session, trace, failure, outputChars);
   return finished;
 }

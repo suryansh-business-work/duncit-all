@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ToolMediaResult } from '../../execute/media';
 import { CALL_TOOL_NAME, ForwardedFailure } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { defineTool } from '../define';
@@ -31,6 +32,7 @@ export const callToolTool = defineTool({
       const error = outcome.error ?? { code: 'ERROR', message: `${args.name} failed.` };
       throw new ForwardedFailure(error.code, error.message);
     }
-    return outcome.data;
+    // Pictures stay native MCP image content through the gateway, never folded into the JSON.
+    return outcome.media ? new ToolMediaResult(outcome.data, outcome.media) : outcome.data;
   },
 });

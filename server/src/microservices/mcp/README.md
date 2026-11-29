@@ -210,11 +210,49 @@ Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no cont
 `search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
 (`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
 
+### Social post pictures (`tools/marketing/`)
+
+The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`
+content** (base64 in an `image` block, never inside the JSON text) so the client's own vision model
+can look at them — no paid AI call is made by Duncit. Read-only, listed on the gateway and the
+`marketing` connector, and allowed for whoever may open a post in the console (SUPER_ADMIN,
+CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR — the `socialPostsMedia` resolver checks).
+
+| Tool | Notes |
+|---|---|
+| `marketing_get_social_post_media` | One post: a single image, every carousel slide (up to 10) or a video's cover; `media_index` picks one piece; `resolution` `thumbnail` (512 px), `standard` (1568 px, default) or `original`. |
+| `marketing_get_social_posts_media_batch` | Up to 20 posts, `max_images` (default 10) spread round-robin so every post is seen first; a post that cannot be read is listed under `failed` and the rest still answer. |
+| `marketing_get_social_video_frames` | `frame_count` (1–10, default 5) stills from the middle of equal slices of a reel or video, with timestamps, after its cover (`include_thumbnail`). FFmpeg on the server. |
+
+How it works: the tools read `socialPostsMedia` (denylisted as a tool of its own — it returns signed
+Meta CDN links an AI client cannot open), which reads the post live from the Graph API with the
+account's own token (Facebook attachments and each photo's largest rendition, Instagram media and
+carousel children), caches the list in Redis for 10 minutes (never past a link's `oe` expiry) and
+falls back to the link saved at sync time only while it is still valid. A download that Meta's CDN
+refuses as expired is retried once on freshly read links (`url_refreshed: true`). Downloads only
+reach `fbcdn.net`, `cdninstagram.com` and `fbsbx.com` over HTTPS, each redirect hop and resolved
+address checked against the shared SSRF rule (`isFetchable`), with byte caps (15 MB picture,
+200 MB video), MIME checks and timeouts. Pictures are re-encoded with sharp (aspect ratio and
+orientation kept, sRGB, JPEG 4:4:4 so small type stays sharp, PNG for transparency), each under
+3.5 MB and 16 MB per result. Videos go to a temporary folder of their own that is always removed;
+FFmpeg runs with an argument list and `-protocol_whitelist file`, two jobs at a time.
+
+The pipeline keeps pictures apart from the data (`execute/media.ts`): only the JSON goes through
+the invisible-character strip, injection scan and size cap, the pictures come first with a label
+each, and the envelope stays the last block. `mcp_call_tool` passes them on, so the gateway keeps
+them native. The usage row counts them by their token estimate (width × height ÷ 750).
+Error codes: `NOT_FOUND`, `PLATFORM_NOT_SUPPORTED`, `ACCOUNT_NOT_CONNECTED`, `APP_NOT_CONFIGURED`,
+`META_TOKEN_EXPIRED`, `META_API_ERROR`, `META_UNREACHABLE`, `NO_MEDIA`, `NO_VIDEO`,
+`VIDEO_UNAVAILABLE`, `MEDIA_URL_EXPIRED`, `MEDIA_HOST_NOT_ALLOWED`, `MEDIA_TOO_LARGE`,
+`UNSUPPORTED_MEDIA_TYPE`, `MEDIA_TIMEOUT`, `VIDEO_FRAMES_BUSY`, `NO_MEDIA_RETRIEVED`.
+The `review_social_creatives` prompt scores each creative on a weighted visual rubric
+(`CREATIVE_RUBRIC`), and `mcp_self_test` checks the tools stay read-only and that FFmpeg answers.
+
 ## Prompts (ready-made commands)
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `find_tool`.
 
 `make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
 

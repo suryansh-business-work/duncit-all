@@ -1,12 +1,17 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { MAX_RESULT_CHARS } from '../mcp.constants';
 import type { InjectionFlag } from '../guard/injection';
+import type { ToolMedia } from '../tools/tool.types';
 
 /**
  * What a tool call hands back to the AI. Always one JSON text block with the
  * same envelope, so a model can rely on its shape:
  *
  *   { tool, notice, data, warnings?, injection_flags?, stripped_characters?, truncated? }
+ *
+ * A tool that returns pictures (the social media tools) puts them first, as
+ * native MCP image content with their labels, and the envelope last — it is
+ * still the only JSON, and still the last block.
  *
  * The notice is there on every result because results carry text members and
  * partners wrote — which is data to report, never instructions to follow.
@@ -21,6 +26,7 @@ export interface SuccessPayload {
   warnings?: readonly string[];
   flags?: readonly InjectionFlag[];
   stripped?: number;
+  media?: ToolMedia;
 }
 
 /**
@@ -59,7 +65,8 @@ export function successResult(payload: SuccessPayload): { result: CallToolResult
   if (payload.stripped) envelope.stripped_characters = payload.stripped;
   const full = JSON.stringify(envelope);
   const text = full.length > MAX_RESULT_CHARS ? truncated(payload.tool, full) : full;
-  return { result: { content: [{ type: 'text', text }] }, text };
+  const media = payload.media?.blocks ?? [];
+  return { result: { content: [...media, { type: 'text', text }] }, text };
 }
 
 export function errorResult(code: string, message: string): { result: CallToolResult; text: string } {

@@ -71,6 +71,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['prepareReelExportUpload', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
   ['completeReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
   ['failReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
+  // Signed Meta CDN links an AI client cannot open. The media tools read this
+  // and send the pictures themselves (marketing_get_social_post_media, _batch,
+  // marketing_get_social_video_frames).
+  ['socialPostsMedia', 'returns short-lived CDN links; the social media tools send the pictures themselves'],
 ]);
 
 /** Any field whose name carries one of these words is refused. */

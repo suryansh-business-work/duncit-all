@@ -51,10 +51,10 @@ async function loadLive(id: string): Promise<MediaAssetDoc> {
 }
 
 /** The live library images among these ids — what a banner may still be made with. */
-export async function liveAssets(ids: readonly string[]): Promise<MediaAssetDoc[]> {
+export function liveAssets(ids: readonly string[]): Promise<MediaAssetDoc[]> {
   const wanted = ids.filter((id) => isValidObjectId(id)).map((id) => new Types.ObjectId(id));
-  if (wanted.length === 0) return [];
-  return MediaAssetModel.find({ _id: { $in: wanted }, ...LIVE }).lean<MediaAssetDoc[]>();
+  if (wanted.length === 0) return Promise.resolve([]);
+  return MediaAssetModel.find({ _id: { $in: wanted }, ...LIVE }).lean<MediaAssetDoc[]>().exec();
 }
 
 interface Actor {

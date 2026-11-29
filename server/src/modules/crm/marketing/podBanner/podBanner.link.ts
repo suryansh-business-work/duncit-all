@@ -28,7 +28,7 @@ function decoded(part: string): string | null {
 
 function fromPath(pathname: string): PodRef | null {
   const parts = pathname.split('/').filter(Boolean).map(decoded);
-  if (parts.some((part) => part === null)) return null;
+  if (parts.includes(null)) return null;
   const segments = parts.filter((part): part is string => part !== null);
   const at = segments.lastIndexOf('pod');
   const value = at >= 0 ? segments[at + 1] : undefined;

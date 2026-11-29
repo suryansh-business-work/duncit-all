@@ -59,7 +59,9 @@ export const cleanTags = (tags: readonly string[]): string[] => [...new Set(tags
 
 /** A readable name from a picture's file name: `summer-logo_v2.png` → `summer logo v2`. Empty when there is none. */
 export function nameFromUrl(url: string): string {
-  const path = url.trim().replace(/[?#].*$/, '');
+  const trimmed = url.trim();
+  const marks = [trimmed.indexOf('?'), trimmed.indexOf('#')].filter((at) => at >= 0);
+  const path = marks.length ? trimmed.slice(0, Math.min(...marks)) : trimmed;
   const file = path.slice(path.lastIndexOf('/') + 1);
   let decoded = file;
   try {

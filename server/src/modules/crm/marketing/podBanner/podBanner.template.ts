@@ -105,8 +105,10 @@ export async function templateLayers(input: { size: PodBannerSize; style: Banner
   const layers: ComposeLayer[] = [];
   if (underlay) {
     // The background fills the canvas under a scrim, so the style's words still read on it.
-    layers.push({ image: underlay, box: { source: 'background', x: 0, y: 0, w: width, h: height, shape: 'rect', fit: 'cover' } });
-    layers.push({ svg: startCanvas(ctx, true).toString() });
+    layers.push(
+      { image: underlay, box: { source: 'background', x: 0, y: 0, w: width, h: height, shape: 'rect', fit: 'cover' } },
+      { svg: startCanvas(ctx, true).toString() }
+    );
   }
   layers.push(...slotLayers(plan, 'under', photo, pictures.brand), { svg: plan.svg }, ...slotLayers(plan, 'over', photo, pictures.brand));
   pictures.logos.forEach((image, i) => layers.push({ image, box: logos[i] }));

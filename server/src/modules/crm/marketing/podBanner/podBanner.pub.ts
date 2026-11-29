@@ -1,3 +1,4 @@
+import type { Types } from 'mongoose';
 import type { PodBannerDoc } from './podBanner.model';
 
 /**
@@ -5,7 +6,7 @@ import type { PodBannerDoc } from './podBanner.model';
  * the layout as JSON text. A TEMPLATE banner stores its choices and no
  * layout; a CUSTOM one the reverse — each is answered as null or empty.
  */
-const idOrNull = (value: unknown) => (value ? String(value) : null);
+const idOrNull = (value: Types.ObjectId | null | undefined) => (value ? value.toHexString() : null);
 
 function pubTemplate(template: NonNullable<PodBannerDoc['template']>) {
   return {

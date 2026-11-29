@@ -2,6 +2,7 @@ import type { CallToolResult } from '@modelcontextprotocol/server';
 import { GraphQLError, type GraphQLFormattedError } from 'graphql';
 import { logs } from '@observability/log';
 import { executeAsUser, type UserCaller } from '@utils/execute-as-user';
+import { scannableArgs } from '../catalog/limits';
 import { isListedOn, REFUSAL_MESSAGES, refusalFor } from '../catalog/visibility';
 import { hasBlockingFlag, scanForInjection, stripInvisible, type InjectionFlag } from '../guard/injection';
 import { META_GUARD, type GuardMode } from '../mcp.constants';
@@ -205,7 +206,8 @@ async function execute(session: CallSession, trace: Trace, viaGateway: boolean):
   const parsed = parseCallArgs(tool, trace.rawArgs);
   trace.reason = parsed.reason;
   trace.guardMode = parsed.guard ?? trace.guardMode;
-  trace.flags = scanForInjection(parsed.toolArgs);
+  // A base64 file is not text, and an argument handed to another tool is scanned by that tool's own call.
+  trace.flags = scanForInjection(scannableArgs(tool.limits, parsed.toolArgs));
   if (trace.guardMode === 'block' && hasBlockingFlag(trace.flags)) {
     throw new CallFailure('INJECTION_SUSPECTED', blockedMessage(trace.flags), 'BLOCKED');
   }

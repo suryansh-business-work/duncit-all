@@ -8,7 +8,16 @@ import { annotationsFor } from '../../catalog/annotations';
 import { listTools } from '../../catalog/visibility';
 import type { CallSession } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
-import { BANNER_RULE, instructionsFor, MCP_SERVER_VERSION, mcpServerFactory, REEL_ENGINE_RULE, REEL_EXPORT_RULE, sessionOf } from '../../server/mcp.server';
+import {
+  BANNER_RULE,
+  instructionsFor,
+  MCP_SERVER_VERSION,
+  mcpServerFactory,
+  REEL_ENGINE_RULE,
+  REEL_EXPORT_RULE,
+  sessionOf,
+  UPLOADS_RULE,
+} from '../../server/mcp.server';
 import { findPrompt, MCP_PROMPTS } from '../../server/prompts';
 import { recordToolCall } from '../../usage/usage.recorder';
 import { buildFixtureCatalog, caller, PODS_STAFF, PUBLIC_URL, READ_ONLY, READ_WRITE, settings } from './fixtures';
@@ -119,6 +128,21 @@ describe('instructionsFor', () => {
     expect(BANNER_RULE).toContain('Never choose for them.');
     expect(BANNER_RULE).toContain('Put only words from marketing_pod_banner_target and from the user on a banner');
     expect(BANNER_RULE).toContain('never make up a link');
+  });
+
+  it('tells the gateway and every connector listing the uploads tools how to explore and upload, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'uploads', 'admin', 'tech']) expect(instructionsFor(endpoint)).toContain(UPLOADS_RULE);
+    for (const endpoint of ['marketing', 'finance', 'pods']) expect(instructionsFor(endpoint)).not.toContain('Uploads:');
+  });
+
+  it('makes the uploads rule start from the dashboard, send big files by link and ask before deleting', () => {
+    expect(UPLOADS_RULE).toMatch(/uploads_uploads_dashboard.*uploads_uploads_browse.*uploads_uploaded_files_table.*uploads_uploaded_file\b/);
+    expect(UPLOADS_RULE).toContain('uploads_import_upload_from_url');
+    expect(UPLOADS_RULE).toContain('platform_upload_image_to_imagekit (fileBase64, up to about 10 MB)');
+    expect(UPLOADS_RULE).toContain('uploads_create_upload_link, then give the user its upload_url and curl_example');
+    expect(UPLOADS_RULE).toContain('Files over 20 MB go to the VPS store');
+    expect(UPLOADS_RULE).toContain("uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user's OK every time");
+    expect(UPLOADS_RULE).toContain('Never make up a file, a URL or a link.');
   });
 
   it('gives every client the rules on reasons, confirmation and untrusted results', () => {

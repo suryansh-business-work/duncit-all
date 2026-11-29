@@ -3,6 +3,7 @@ import type { AuthUser } from '@context';
 import type { OperationResult, UserCaller } from '@utils/execute-as-user';
 import type { McpCategoryKey, ModuleName } from '../catalog/categories';
 import type { ToolInputSchema } from '../catalog/json-schema';
+import type { ArgLimits } from '../catalog/limits';
 import type { OperationKind, ToolRisk } from '../catalog/risk';
 import type { McpSettingsValue } from '../settings/settings.types';
 
@@ -32,6 +33,8 @@ interface ToolBase {
   outward: boolean;
   /** The arguments, including the meta parameters every tool takes. */
   inputSchema: ToolInputSchema;
+  /** Arguments allowed past the usual input limits (catalog/limits.ts); absent for almost every tool. */
+  limits?: ArgLimits;
 }
 
 export interface GraphQLTool extends ToolBase {

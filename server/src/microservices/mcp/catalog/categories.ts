@@ -17,6 +17,12 @@ export const MCP_CATEGORIES = [
   { key: 'users', label: 'Users & access', description: 'Accounts, roles, verification, account health, approvals and portal access.' },
   { key: 'account', label: 'My account', description: "The signed-in member's own profile, preferences, privacy, blocks, contacts, addresses and notifications." },
   { key: 'platform', label: 'Platform', description: 'Settings, locations, pop-ups, change logs, background jobs, uploads, email validation and console layout.' },
+  {
+    key: 'uploads',
+    label: 'Uploads',
+    description:
+      'Every file uploaded anywhere (images, videos, documents, reel exports, app builds) with who uploaded it, when and from where: the dashboard, folder browser, file history and AI scan, upload links, imports from a public link, deletes, rescans and the ImageKit backfill.',
+  },
   { key: 'localization', label: 'Localization', description: 'Locales and every user-facing string.' },
   { key: 'pods', label: 'Pods', description: 'Pods end to end: create, edit, join, members, attendance, tickets, change requests, auto pods, drafts, ideas, history and search.' },
   { key: 'clubs', label: 'Clubs', description: 'Clubs, regions, club admins and their slot and event requests, and each club’s hosts with their monthly performance and engagement status.' },
@@ -110,9 +116,13 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   dashboardLayoutTypeDefs: 'platform',
   shellStateTypeDefs: 'platform',
   linkPreviewTypeDefs: 'platform',
+  // The upload operations every app and console sends stay Platform tools (their
+  // names must not change); the Uploads console also lists them (self-service.ts).
   uploadTypeDefs: 'platform',
   uploadSettingTypeDefs: 'platform',
   emailValidationTypeDefs: 'platform',
+  // The Uploads console: every file's record and history, links, imports, deletes.
+  uploadedFileTypeDefs: 'uploads',
 
   localizationTypeDefs: 'localization',
 

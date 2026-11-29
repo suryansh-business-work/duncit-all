@@ -54,7 +54,9 @@ const MEMBER_CATEGORY: McpCategoryKey = 'account';
  * console's category, keyed `QUERY:name` / `MUTATION:name`. The Marketing
  * console manages app popups, notifications, the status page, live ads and ad
  * approvals, mail-preference reports and store occasions, and reads lookups
- * (clubs, locations, categories, users). Filed by module alone, its connector
+ * (clubs, locations, categories, users); the Uploads console runs Upload
+ * Settings, the Media Organizer and the upload operations, all Platform's.
+ * Filed by module alone, its connector
  * could reach none of them, so an agent on the Marketing connector could not do
  * everything the Marketing console does. Each is ALSO listed under the console's
  * category — it keeps its name and its own category, and the resolver behind
@@ -108,6 +110,27 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'QUERY:clubs',
       'QUERY:categories',
       'QUERY:users',
+    ]),
+  ],
+  [
+    'uploads',
+    new Set([
+      // Upload Settings and the Media Organizer moved here from Admin and Tech.
+      'QUERY:uploadSettings',
+      'QUERY:allUploadSettings',
+      'MUTATION:updateUploadSettings',
+      'QUERY:mediaOrganizerRuns',
+      'QUERY:mediaOrganizerFilesTable',
+      'MUTATION:startMediaOrganizer',
+      'MUTATION:applyMediaOrganizerRun',
+      'MUTATION:rollbackMediaOrganizerRun',
+      // The upload operations themselves, so an agent on the Uploads connector can put a file up.
+      'MUTATION:uploadImageToImagekit',
+      'MUTATION:getImagekitAuth',
+      'MUTATION:importRemoteImageToImagekit',
+      'MUTATION:importRemoteMediaToImagekit',
+      'MUTATION:startVideoCompression',
+      'QUERY:videoCompressionJob',
     ]),
   ],
 ];

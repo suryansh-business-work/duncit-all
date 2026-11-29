@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CALL_TOOL_LIMITS } from '../../catalog/limits';
 import { ToolMediaResult } from '../../execute/media';
 import { CALL_TOOL_NAME, ForwardedFailure } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
@@ -20,6 +21,9 @@ export const callToolTool = defineTool({
   listedOn: [GATEWAY_ENDPOINT],
   // It may run a tool that changes data, so clients must not treat it as read-only.
   annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
+  // "arguments" is measured by the called tool's own limits (a base64 file may
+  // be megabytes); this call only holds the whole to the gateway's ceiling.
+  limits: CALL_TOOL_LIMITS,
   schema: z
     .object({
       name: z.string().trim().min(1).max(64).describe('The tool to run, e.g. "pods_create_pod".'),

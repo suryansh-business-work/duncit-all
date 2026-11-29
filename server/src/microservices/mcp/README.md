@@ -57,7 +57,7 @@ execute/pipeline.ts
 
 | Folder | What |
 |---|---|
-| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach) |
+| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach) |
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
@@ -113,6 +113,23 @@ ask the user for. Nothing is ever saved half-filled.
 each rule, with the same "ask the user, never guess" instruction. Field-name
 formats are matched whole (`email_enabled` is not an email). Ask Duncit runs
 every tool through this same pipeline, so it gets identical checks.
+
+### Input limits
+
+Every call: at most **256 KB** of arguments, **20,000 characters** per string
+(nested ones included) and 10 levels of nesting. The exceptions live in
+`catalog/limits.ts`, each set on the tool itself (`tool.limits`):
+
+| Tool | Exception |
+|---|---|
+| `platform_upload_image_to_imagekit` | `fileBase64` up to **14,000,000 characters** (a file of about 10 MB) in a call of up to 15 MB. Only the base64 alphabet, `=` padding at the end, optionally after `data:<mime>;base64,` — anything else is refused. The injection guard skips it (it is decoded into a file, never kept as text); every other argument of the same call keeps the usual limits and the guard. The schema the model sees carries the real `maxLength`. |
+| `mcp_call_tool` (gateway) | Its `arguments` are measured by the tool it calls, which runs the whole pipeline again under its own limits; the call itself is held to 16 MB. So the gateway carries a 10 MB file to the upload tool and still refuses 20,001 characters or 257 KB to every other tool. |
+
+The HTTP body may be 17 MB (`MAX_REQUEST_BYTES`; nginx on the MCP host allows
+25 MB). The bearer token is checked before the body is parsed, so nobody
+without a token gets a body of that size read. A file bigger than about 10 MB,
+or one the AI cannot write out as base64, goes up through an upload link
+(`uploads_create_upload_link`) instead.
 
 ## Rate limits
 
@@ -210,6 +227,44 @@ Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no cont
 `search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
 (`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
 
+### Uploads (`/uploads/mcp`, derived from GraphQL)
+
+The Uploads console (uploads.duncit.com): every file uploaded anywhere — images, videos, documents,
+reel exports, app builds — with its `media_files` record and history (who, when, from where). Its
+module (`uploadedFileTypeDefs`) is the `uploads` category, served on the `uploads` connector (portal
+`uploads`: UPLOADS_MANAGER, TECH_MANAGER; SUPER_ADMIN passes) and on `admin` and `tech`, which the
+console's pages moved from. No curated tools: every one runs the console's own resolver as the person
+(rate limits, RBAC — reads SUPER_ADMIN / UPLOADS_MANAGER / TECH_MANAGER, writes SUPER_ADMIN /
+UPLOADS_MANAGER, the backfill SUPER_ADMIN).
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `uploads_uploads_dashboard` | `uploadsDashboard` | Start here: totals by store, kind, surface and source, uploads per day, top uploaders, disk and AI scan (`days` 1–365, default 30). |
+| `uploads_uploads_browse` | `uploadsBrowse` | Folders and files under a `path` (default `/`), `store` IMAGEKIT / VPS, `search`, `limit` up to 500. |
+| `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
+| `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
+| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`). |
+| `uploads_import_upload_from_url` | `importUploadFromUrl` | The server fetches a public https file (SSRF-safe) and stores it. |
+| `uploads_delete_uploaded_file` | `deleteUploadedFile` | Destructive: needs `reason` and `mcp_confirm`. |
+| `uploads_rescan_uploaded_file` | `rescanUploadedFile` | Runs the AI image scan again. |
+| `uploads_backfill_uploaded_files` | `backfillUploadedFiles` | Adds a record for every ImageKit file not yet recorded (idempotent); needs `mcp_confirm`. |
+
+Also listed there (`CONSOLE_SHARED_FIELDS`, they keep their Platform names): Upload Settings
+(`platform_upload_settings`, `platform_all_upload_settings`, `platform_update_upload_settings`), the
+Media Organizer (`platform_media_organizer_runs`, `platform_media_organizer_files_table`,
+`platform_start_media_organizer`, `platform_apply_media_organizer_run`,
+`platform_rollback_media_organizer_run`) and the upload operations (`platform_upload_image_to_imagekit`,
+`platform_get_imagekit_auth`, `platform_import_remote_image_to_imagekit`,
+`platform_import_remote_media_to_imagekit`, `platform_start_video_compression`,
+`platform_video_compression_job`).
+
+Putting a file up: a public https file → `uploads_import_upload_from_url`; base64 the AI really holds →
+`platform_upload_image_to_imagekit` (up to about 10 MB, see Input limits); anything bigger, or a file the
+AI cannot write out (a chat model rarely manages more than ~15 KB of base64 in one call) →
+`uploads_create_upload_link`. Files over ImageKit's 20 MiB go to the VPS store by themselves (`fileId`
+`vps:…`, `thumbnailUrl` null). The gateway and the `uploads`, `admin` and `tech` connector instructions
+carry the same guidance (`UPLOADS_RULE`).
+
 ### Venue-offer pricing switches (derived from GraphQL)
 
 Whether a price offered for a venue already includes the venue's GST and Duncit's venue commission,
@@ -292,7 +347,8 @@ the server refuses anything else (`FREE_BOOKING_OFF`, `FREE_VENUE_NEEDS_FREE_POD
 
 Whole modules: sign-in, OTP, captcha, API keys, table API tokens, env vars.
 Fields: anything named with password / otp / token / login / signup / secret /
-credential / seed / impersonate / base64 / two-factor, TURN credentials, iOS
+credential / seed / impersonate / base64 / two-factor (the operation's own name —
+an upload's `fileBase64` argument is fine), TURN credentials, iOS
 signing files, DB backup downloads, CI hand-offs, the MCP console's own
 consent and settings mutations, and the Security Verification operations that
 carry a person's IP address, GPS coordinates or sign-in token (or decide an

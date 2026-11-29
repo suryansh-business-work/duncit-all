@@ -35,6 +35,7 @@ export const ASK_KEYS: readonly string[] = [
   'mcp.guide.askCreatePod',
   'mcp.guide.askPodTimings',
   'mcp.guide.askSelfTest',
+  'mcp.guide.askUploads',
 ];
 
 /** Why connecting an AI app is safe. */

@@ -15,6 +15,7 @@ import type { GraphQLTool, SkippedField } from '../tools/tool.types';
 import { categoryLabel, MODULE_CATEGORY, type McpCategoryKey, type ModuleName } from './categories';
 import { deniedReason } from './denylist';
 import { clip, objectSchema } from './json-schema';
+import { ARG_LIMITS, withArgLimits } from './limits';
 import { withMetaParams } from './meta-params';
 import { titleOf, toolNameFor } from './naming';
 import { needsConfirmation, reachesOutside, riskOf, type OperationKind, type ToolRisk } from './risk';
@@ -129,6 +130,7 @@ function toolFor(
   const { signature, call } = fieldInvocation(field);
   const document = parse(`${operation} ${operationName}${signature} { ${call}${selectionFor(field, hasResolver)} }`);
   const alsoIn = alsoInFor(field.name, kind, category);
+  const limits = ARG_LIMITS.get(field.name);
   return {
     source: 'graphql',
     name: toolNameFor(category, field.name),
@@ -140,7 +142,8 @@ function toolFor(
     risk,
     confirm,
     outward: reachesOutside(kind, field.name),
-    inputSchema: withMetaParams(objectSchema(field.args, 0), risk, confirm),
+    inputSchema: withArgLimits(withMetaParams(objectSchema(field.args, 0), risk, confirm), limits),
+    ...(limits ? { limits } : {}),
     field: field.name,
     module,
     document,

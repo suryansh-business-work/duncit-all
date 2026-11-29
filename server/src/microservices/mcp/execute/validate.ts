@@ -11,6 +11,7 @@ import {
   REASON_MIN_LENGTH,
   type GuardMode,
 } from '../mcp.constants';
+import { base64CapOf, base64FileMb, isBase64File, isForwarded, type ArgLimits } from '../catalog/limits';
 import type { McpTool } from '../tools/tool.types';
 import { checkArguments, missingFields, type ArgumentProblem } from './schema-check';
 
@@ -74,6 +75,58 @@ function measure(value: unknown, depth = 0): { depth: number; longest: number } 
   return result;
 }
 
+/** 262144 → "256 KB", 15728640 → "15 MB". */
+function sizeLabel(bytes: number): string {
+  const mb = bytes / (1024 * 1024);
+  return Number.isInteger(mb) ? `${mb} MB` : `${bytes / 1024} KB`;
+}
+
+/** A whole file sent as base64: its own length cap, and nothing but base64. */
+function checkBase64File(key: string, value: string, max: number): void {
+  if (value.length > max) {
+    throw new ToolInputError(
+      'INVALID_ARGUMENTS',
+      `${key} is longer than ${max} characters (a file of about ${base64FileMb(max)} MB). Send a bigger file with an upload link (uploads_create_upload_link) instead.`
+    );
+  }
+  if (!isBase64File(value)) {
+    throw new ToolInputError(
+      'INVALID_ARGUMENTS',
+      `${key} must be the file as base64: only A–Z, a–z, 0–9, + and /, with = padding at the end, optionally after a data:<mime>;base64, prefix.`
+    );
+  }
+}
+
+/**
+ * The size, depth and string-length limits. Each top-level argument is measured
+ * on its own, so a tool's base64 file argument can have its own cap while every
+ * other string — nested ones included — keeps MAX_STRING_LENGTH; an argument
+ * handed on to another tool is left to that tool's own call.
+ */
+function checkSize(args: Record<string, unknown>, limits: ArgLimits | undefined): void {
+  const maxBytes = limits?.bytes ?? MAX_ARGS_BYTES;
+  if (Buffer.byteLength(JSON.stringify(args)) > maxBytes) {
+    throw new ToolInputError('INVALID_ARGUMENTS', `Arguments are larger than ${sizeLabel(maxBytes)}.`);
+  }
+  let deepest = 0;
+  let longest = 0;
+  for (const [key, value] of Object.entries(args)) {
+    if (isForwarded(limits, key)) continue;
+    const fileCap = base64CapOf(limits, key);
+    if (fileCap !== undefined && typeof value === 'string') {
+      checkBase64File(key, value, fileCap);
+      continue;
+    }
+    const inner = measure(value, 1);
+    deepest = Math.max(deepest, inner.depth);
+    longest = Math.max(longest, inner.longest);
+  }
+  if (deepest > MAX_ARG_DEPTH) throw new ToolInputError('INVALID_ARGUMENTS', `Arguments are nested deeper than ${MAX_ARG_DEPTH} levels.`);
+  if (longest > MAX_STRING_LENGTH) {
+    throw new ToolInputError('INVALID_ARGUMENTS', `A text value is longer than ${MAX_STRING_LENGTH} characters.`);
+  }
+}
+
 function readReason(raw: Record<string, unknown>, writes: boolean): string | null {
   const value = raw[META_REASON];
   if (value === undefined || value === null) {
@@ -113,14 +166,7 @@ function readGuard(raw: Record<string, unknown>): GuardMode | null {
 export function parseCallArgs(tool: McpTool, raw: unknown): ParsedCall {
   const args = raw ?? {};
   if (!isPlainObject(args)) throw new ToolInputError('INVALID_ARGUMENTS', 'Arguments must be a JSON object.');
-  if (Buffer.byteLength(JSON.stringify(args)) > MAX_ARGS_BYTES) {
-    throw new ToolInputError('INVALID_ARGUMENTS', `Arguments are larger than ${MAX_ARGS_BYTES / 1024} KB.`);
-  }
-  const { depth, longest } = measure(args);
-  if (depth > MAX_ARG_DEPTH) throw new ToolInputError('INVALID_ARGUMENTS', `Arguments are nested deeper than ${MAX_ARG_DEPTH} levels.`);
-  if (longest > MAX_STRING_LENGTH) {
-    throw new ToolInputError('INVALID_ARGUMENTS', `A text value is longer than ${MAX_STRING_LENGTH} characters.`);
-  }
+  checkSize(args, tool.limits);
 
   const declared = Object.keys(tool.inputSchema.properties ?? {});
   const unknown = Object.keys(args).filter((key) => !declared.includes(key));

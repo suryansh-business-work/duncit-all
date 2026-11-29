@@ -47,6 +47,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_EXPORT_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && SOCIAL_MEDIA_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && BANNER_RULE,
+    (gateway || UPLOADS_ENDPOINTS.has(endpoint)) && UPLOADS_RULE,
   ]
     .filter(Boolean)
     .join('\n');
@@ -54,6 +55,17 @@ export function instructionsFor(endpoint: string): string {
 
 const CRM_ENDPOINT = 'crm';
 const MARKETING_ENDPOINT = 'marketing';
+/** Every connector that lists the uploads tools (catalog/endpoints.ts). */
+const UPLOADS_ENDPOINTS: ReadonlySet<string> = new Set(['uploads', 'admin', 'tech']);
+
+/**
+ * How an agent finds its way round the Uploads console, and how it puts a file
+ * up. A chat model can rarely write more than a few kilobytes of base64 in one
+ * call, so anything bigger goes through a one-time upload link the person uses
+ * themselves (or a server-side import of a public link) — never a guess.
+ */
+export const UPLOADS_RULE =
+  'Uploads: to explore, start with uploads_uploads_dashboard (totals by store, kind, surface and source, uploads per day, top uploaders, disk and AI scan), then uploads_uploads_browse (the folders and files under a path, ImageKit or VPS) or uploads_uploaded_files_table (filter by store, kind, status, source, surface, folder, uploader and date), and open one file with uploads_uploaded_file (its record, AI scan and full history: who, when and from where). To put a file up: a public https file — uploads_import_upload_from_url; a file you really hold as base64 — platform_upload_image_to_imagekit (fileBase64, up to about 10 MB); anything over about 15 KB or that you cannot write out in full — uploads_create_upload_link, then give the user its upload_url and curl_example to send the file themselves. Files over 20 MB go to the VPS store by themselves (fileId vps:…, no thumbnail). uploads_rescan_uploaded_file runs the AI scan again. Deleting a file (uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user\'s OK every time. Never make up a file, a URL or a link.';
 
 /**
  * Who pays for a reel's AI work. Reel Studio's own editor, ideas, scripts,

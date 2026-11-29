@@ -23,7 +23,12 @@ export interface McpEndpoint {
 }
 
 export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
-  { key: 'admin', label: 'Admin', portal: 'admin', categories: ['users', 'platform', 'pods', 'clubs', 'venues', 'hosts', 'engagement', 'moderation'] },
+  {
+    key: 'admin',
+    label: 'Admin',
+    portal: 'admin',
+    categories: ['users', 'platform', 'uploads', 'pods', 'clubs', 'venues', 'hosts', 'engagement', 'moderation'],
+  },
   { key: 'app', label: 'Duncit app (member)', portal: 'mweb', categories: ['account', 'pods', 'clubs', 'engagement', 'chat', 'support', 'legal'] },
   { key: 'partners', label: 'Partners app', portal: 'partners', categories: ['venues', 'hosts', 'partner-brand', 'gig-jobs', 'pods', 'clubs'] },
   { key: 'pods', label: 'Pods console', portal: 'pods', categories: ['pods'] },
@@ -45,7 +50,10 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics'] },
   { key: 'targets', label: 'Targets', portal: 'targets', categories: ['targets'] },
   { key: 'logs', label: 'Logs', portal: 'logs', categories: ['logs'] },
-  { key: 'tech', label: 'Tech', portal: 'tech', categories: ['tech', 'logs', 'platform'] },
+  { key: 'tech', label: 'Tech', portal: 'tech', categories: ['tech', 'logs', 'platform', 'uploads'] },
+  // Every uploaded file (uploads.duncit.com), plus the upload settings, media
+  // organizer and upload operations it moved from Admin and Tech (self-service.ts).
+  { key: 'uploads', label: 'Uploads', portal: 'uploads', categories: ['uploads'] },
   // Telemetry, error boundaries and the GraphQL monitor moved here from Tech too.
   { key: 'tests', label: 'Tests', portal: 'tests', categories: ['tests', 'logs'] },
   { key: 'ai', label: 'AI', portal: 'ai', categories: ['ai'] },

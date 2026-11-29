@@ -29,7 +29,7 @@ apt-get install -y ca-certificates curl gnupg jq rsync git ufw \
 # Debian 13 ships 1.26; Ubuntu 24.04 ships 1.24 and would fail `nginx -t`.
 NGINX_VERSION="$(nginx -v 2>&1 | sed 's|.*/||')"
 if ! dpkg --compare-versions "${NGINX_VERSION}" ge 1.25.1; then
-  echo "nginx ${NGINX_VERSION} is too old (need >= 1.25.1) — use a Debian 13 image" >&2
+  echo "nginx ${NGINX_VERSION} is too old (need >= 1.25.1) — use a Debian 13 or Ubuntu >= 25.04 image" >&2
   exit 1
 fi
 
@@ -59,8 +59,9 @@ fi
 systemctl enable --now docker
 
 log "Kernel settings"
-# SonarQube's embedded Elasticsearch refuses to start below this.
-echo 'vm.max_map_count=262144' > /etc/sysctl.d/90-duncit.conf
+# SonarQube's embedded Elasticsearch refuses to start below 262144; the old
+# host ran 1048576, and Hostinger images ship it too — never lower it.
+echo 'vm.max_map_count=1048576' > /etc/sysctl.d/90-duncit.conf
 sysctl --system >/dev/null
 
 log "Swap"

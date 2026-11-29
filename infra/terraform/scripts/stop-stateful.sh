@@ -11,6 +11,7 @@
 #   (cd /opt/duncit && docker compose start $STATEFUL_SERVICES)
 #   (cd /opt/duncit-staging && docker compose start $STATEFUL_SERVICES)
 #   (cd /opt/sonarqube && docker compose start)
+#   (cd /opt/exyconn && docker compose -f docker-compose.prod.yml start)
 #
 # Env (set by infra/terraform/server):
 #   STATEFUL_SERVICES   compose services to stop in each Duncit stack
@@ -30,4 +31,11 @@ echo ">>> MongoDB: stopping"
 echo ">>> SonarQube: stopping"
 (cd /opt/sonarqube && docker compose stop)
 
-docker ps -a --format 'table {{.Names}}\t{{.Status}}' | grep -E 'duncit|sonarqube'
+# Exyconn shares its Atlas database with the new host, and its schedulers and
+# meeting bots must not run twice. Rollback: the same command with `start`.
+if [ -d /opt/exyconn ]; then
+  echo ">>> Exyconn: stopping"
+  (cd /opt/exyconn && docker compose -f docker-compose.prod.yml stop)
+fi
+
+docker ps -a --format 'table {{.Names}}\t{{.Status}}' | grep -E 'duncit|sonarqube|exyconn'

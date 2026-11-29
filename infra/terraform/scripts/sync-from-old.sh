@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Runs on the NEW server and pulls every piece of Duncit state that lives only
-# on the old server. rsync moves only what changed, so the cutover's second run
-# is a short delta taken after the stateful services were stopped.
+# Runs on the NEW server and pulls every piece of Duncit and Exyconn state that
+# lives only on the old server. rsync moves only what changed, so the cutover's
+# second run is a short delta taken after the stateful services were stopped.
+# Exyconn's database is on Atlas, so only its stack files move.
 #
 # Env (set by infra/terraform/server):
 #   OLD_HOST       old server IP
@@ -75,17 +76,37 @@ log "SonarQube and SignOz stack directories"
 pull /opt/sonarqube/ /opt/sonarqube/ --numeric-ids
 pull /opt/signoz/ /opt/signoz/ --numeric-ids
 
+log "Exyconn stack (compose, .env, meet-bot profile, backup status, deploy scripts)"
+for dir in exyconn exyconn-meet-bot exyconn-backup-status exyconn-deploy; do
+  pull "/opt/${dir}/" "/opt/${dir}/" --numeric-ids
+done
+# Its compose hands the host's public IP to the website server.
+if [ -f /opt/exyconn/.env ]; then
+  sed -i "s/${OLD_HOST//./\\.}/${NEW_HOST}/g" /opt/exyconn/.env
+fi
+
+log "Static web roots (maintenance and error pages)"
+pull /var/www/ /var/www/
+
+log "Host cron jobs (Docker image/build-cache pruning)"
+for f in $(on_old 'ls -1 /etc/cron.d/docker-* 2>/dev/null'); do
+  pull "${f}" "${f}"
+done
+
 log "TLS certificates (the whole lineage, so HTTPS works before DNS moves)"
 pull /etc/letsencrypt/ /etc/letsencrypt/
 
-log "nginx vhosts and their server-only snippets"
-for site_file in /opt/duncit/nginx/* /opt/duncit-staging/nginx/*; do
-  [ -e "${site_file}" ] || continue
-  site="$(basename "${site_file}")"
+log "nginx: main config, snippets and every enabled site (Duncit + Exyconn)"
+# nginx.conf carries server_names_hash_* sizes the long Duncit/Exyconn host
+# lists need; the snippets are Exyconn's rate limits and headers.
+pull /etc/nginx/nginx.conf /etc/nginx/nginx.conf
+pull /etc/nginx/snippets/ /etc/nginx/snippets/
+for site in $(on_old 'ls -1 /etc/nginx/sites-enabled'); do
   # The certbot-patched copy (with its 443 listeners), not the repo copy.
   pull "/etc/nginx/sites-available/${site}" "/etc/nginx/sites-available/${site}"
   ln -sf "/etc/nginx/sites-available/${site}" "/etc/nginx/sites-enabled/${site}"
 done
+rm -f /etc/nginx/sites-enabled/default
 for f in $(on_old 'ls -1 /etc/nginx/.htpasswd-* /etc/nginx/signoz-otlp-auth*.conf 2>/dev/null'); do
   pull "${f}" "${f}"
 done

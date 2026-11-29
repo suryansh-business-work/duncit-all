@@ -1,4 +1,4 @@
-# Turns a fresh host into the Duncit server and moves the old server's state
+# Turns a fresh host into the Duncit + Exyconn server and moves the old server's state
 # onto it, in three phases (see infra/terraform/README.md for the full runbook):
 #
 #   prepare   bootstrap + copy state + start everything except the stateful
@@ -20,6 +20,7 @@ locals {
   new_host_private_key = file(pathexpand(var.new_server_ssh_private_key_path))
   migration_pubkey     = "${trimspace(tls_private_key.migration.public_key_openssh)} duncit-migration"
   stateful             = join(" ", var.stateful_services)
+  known_down           = join(" ", var.known_down_hosts)
   migrating            = var.phase != "finalize"
 
   # Every step exports the same two addresses to the scripts.
@@ -124,7 +125,6 @@ resource "terraform_data" "prepare" {
   depends_on = [
     terraform_data.new_host_migration_key,
     terraform_data.old_host_trusts_migration_key,
-    mongodbatlas_project_ip_access_list.new_server,
   ]
   triggers_replace = [var.new_server_ip, var.old_server_ip, var.sync_round]
 
@@ -141,7 +141,7 @@ resource "terraform_data" "prepare" {
       "cd ${local.remote_dir}",
       "${local.hosts_env} bash sync-from-old.sh",
       "STATEFUL_SERVICES='${local.stateful}' bash start-stacks.sh prepare",
-      "STATEFUL_SERVICES='${local.stateful}' bash verify.sh prepare",
+      "STATEFUL_SERVICES='${local.stateful}' KNOWN_DOWN_HOSTS='${local.known_down}' bash verify.sh prepare",
     ]
   }
 }
@@ -153,7 +153,6 @@ resource "terraform_data" "cutover" {
   depends_on = [
     terraform_data.new_host_migration_key,
     terraform_data.old_host_trusts_migration_key,
-    mongodbatlas_project_ip_access_list.new_server,
   ]
   triggers_replace = [var.new_server_ip, var.old_server_ip]
 
@@ -192,7 +191,7 @@ resource "terraform_data" "cutover" {
       "cd ${local.remote_dir}",
       "${local.hosts_env} COPY_VOLUMES=1 bash sync-from-old.sh",
       "STATEFUL_SERVICES='${local.stateful}' bash start-stacks.sh all",
-      "STATEFUL_SERVICES='${local.stateful}' bash verify.sh all",
+      "STATEFUL_SERVICES='${local.stateful}' KNOWN_DOWN_HOSTS='${local.known_down}' bash verify.sh all",
     ]
 
     connection {

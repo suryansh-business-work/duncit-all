@@ -36,15 +36,16 @@ variable "old_server_password" {
   sensitive   = true
 }
 
-variable "atlas_project_id" {
-  description = "MongoDB Atlas project id whose IP access list must admit the new host."
-  type        = string
-}
-
 variable "stateful_services" {
-  description = "Compose services that must never run on two hosts at once: the API server (schedulers) and the WhatsApp gateway (one session)."
+  description = "Duncit compose services that must never run on two hosts at once: the API server (schedulers) and the WhatsApp gateway (one session). The whole Exyconn stack is handled as stateful by the scripts."
   type        = list(string)
   default     = ["server", "open-wa"]
+}
+
+variable "known_down_hosts" {
+  description = "Hostnames that already fail on the old host (no upstream behind the vhost). verify.sh reports them but does not fail on them."
+  type        = list(string)
+  default     = []
 }
 
 variable "swap_size_gb" {

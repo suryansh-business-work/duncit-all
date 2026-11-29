@@ -1,7 +1,7 @@
-# Duncit server migration (Terraform)
+# Duncit + Exyconn server migration (Terraform)
 
-Moves the whole Duncit host — production **and** staging stacks, SignOz,
-SonarQube, the TURN relay, nginx and TLS — from the current VPS
+Moves the whole shared host — Duncit production **and** staging stacks, the
+Exyconn stack, SignOz, SonarQube, the TURN relay, nginx and TLS — from the current VPS
 (`148.135.136.107`, Hostinger) onto a new server. Nothing application-level
 changes: the new host runs the same images with the same env files, and the
 GitHub deploy pipeline keeps working once `SSH_HOST` points at it.
@@ -13,7 +13,7 @@ touch a server and a server change can never touch DNS:
 | --- | --- | --- |
 | `compute/hostinger` | The new VPS (**buys a plan**) + its root SSH key | `HOSTINGER_API_TOKEN` |
 | `dns` | The `duncit.com` zone on Cloudflare (Free plan) and every record | `CLOUDFLARE_API_TOKEN` |
-| `server` | Atlas access-list entry, host bootstrap, state migration, cutover | `MONGODB_ATLAS_CLIENT_ID`, `MONGODB_ATLAS_CLIENT_SECRET`, `TF_VAR_old_server_password` |
+| `server` | Host bootstrap, state migration, cutover | `TF_VAR_old_server_password` |
 
 `scripts/` holds the bash that actually runs on the hosts; Terraform uploads
 and sequences it.
@@ -23,16 +23,20 @@ and sequences it.
 | Item | How |
 | --- | --- |
 | `/opt/duncit`, `/opt/duncit-staging` (compose, `server.env`, `open-wa.env`, app builds, DB backups, WhatsApp sessions) | rsync, twice (live, then final delta at cutover) |
-| `/etc/letsencrypt` + the certbot-patched nginx vhosts, `.htpasswd-redis`, SignOz ingestion-key snippet | rsync — HTTPS works on the new host **before** DNS moves |
+| `/etc/letsencrypt` + `nginx.conf`, `snippets/` and every enabled (certbot-patched) vhost, `.htpasswd-redis`, SignOz ingestion-key snippet | rsync — HTTPS works on the new host **before** DNS moves |
 | coturn (`/etc/turnserver.conf`, `/root/.turn-credentials`, cert copy) | rsync, old IP rewritten to the new one |
 | SonarQube (`/opt/sonarqube` + its Postgres/data volumes) | rsync + volume stream at cutover (it is stopped first) — CI's `SONAR_TOKEN` keeps working |
 | SignOz (`/opt/signoz`, same version and port edits) | rsync of the directory; **telemetry data starts fresh** |
+| Exyconn (`/opt/exyconn` compose + `.env`, `/opt/exyconn-meet-bot`, `/opt/exyconn-backup-status`, `/opt/exyconn-deploy`) | rsync, twice; old IP in `.env` rewritten. Its database is on Atlas, so no data moves — add the new IP to that cluster's Network Access by hand |
+| `/var/www` (maintenance and error pages), `/etc/cron.d/docker-*` prune jobs | rsync |
 | Docker Hub login, `authorized_keys` (includes the GitHub Actions deploy key) | copied |
 | MongoDB (`/opt/duncit-mongo`: both databases, keyfile, credentials — see `infra/mongo/README.md`) | rsync, twice; stopped on the old host before the final delta, so that copy is exact. Atlas is only a frozen 2026-09-18 fallback now — its access-list entry is no longer needed by the servers |
 | Redis | not copied — it is a response cache |
-| Other projects sharing the old VPS, root crontab, custom systemd units | **not** copied — review `inventory.txt` (below) |
+| Other projects sharing the old VPS, pm2 apps, custom systemd units | **not** copied — review `inventory.txt` (below) |
 
-The cutover is **cold** for the API servers, MongoDB and WhatsApp gateways: two
+The cutover is **cold** for the API servers, MongoDB, the WhatsApp gateways and
+the whole Exyconn stack (its schedulers and meeting bots share one Atlas
+database): two
 live servers would fire every scheduler twice (emails, coin expiry,
 settlements, backups), a running database cannot be copied consistently, and
 one WhatsApp session cannot live in two places. Expect roughly 5–10 minutes of
@@ -43,8 +47,7 @@ API downtime.
 - Terraform ≥ 1.6 (`winget install Hashicorp.Terraform`).
 - A dedicated key for the new host: `ssh-keygen -t ed25519 -f ~/.ssh/duncit_vps -C duncit-vps`.
 - Hostinger API token (hPanel → Profile → API) and a payment method on the account.
-- Cloudflare account + API token with **Zone:Edit** and **DNS:Edit**.
-- Atlas service account with Project Owner on the Duncit project, and the project id.
+- Cloudflare account + API token with **Zone:Edit** and **DNS:Edit** — only for Phase 0.
 - An inventory of the old host, kept next to this runbook:
 
   ```bash
@@ -56,7 +59,11 @@ Each stack has a `terraform.tfvars.example` — copy it to `terraform.tfvars`
 (git-ignored). **State files hold the migration key**: they are git-ignored;
 keep them on an encrypted disk and delete them after the migration.
 
-## Phase 0 — DNS to Cloudflare (at least 48 h before)
+## Phase 0 — DNS to Cloudflare (optional, at least 48 h before)
+
+Skip this to keep DNS at GoDaddy: the duncit.com A records (TTL 600 s) are then
+switched at cutover from Tech → DNS Config (or the `tech_update_dns_record` MCP
+tool), and exyconn.com's in GoDaddy directly.
 
 Nothing changes for users: the Cloudflare zone points at the **old** IP.
 
@@ -91,7 +98,8 @@ terraform output -raw server_ip
 ```
 
 A wrong `plan_id`, city or template fails the plan and prints the valid values.
-The template must ship nginx ≥ 1.25.1 (the vhosts use `http2 on;`) — Debian 13.
+The template must ship nginx ≥ 1.25.1 (the vhosts use `http2 on;`) — Debian 13
+or Ubuntu ≥ 25.04. A server created by hand works too: skip this phase.
 `bootstrap-host.sh` refuses anything older.
 
 ## Phase 2 — Prepare (old server keeps serving)
@@ -102,9 +110,9 @@ terraform init
 terraform apply            # phase = "prepare"
 ```
 
-This adds the new IP to Atlas, bootstraps the host (Docker, nginx, certbot,
-coturn, ufw, swap, key-only SSH), lets the new host pull the state, starts every
-service **except** `server` and `open-wa` (both stacks), and runs
+This bootstraps the host (Docker, nginx, certbot, coturn, ufw, swap, key-only
+SSH), lets the new host pull the state, starts every Duncit service **except**
+`server` and `open-wa` (both stacks), only pulls Exyconn's images, and runs
 `scripts/verify.sh prepare`.
 
 Check it yourself without touching DNS:

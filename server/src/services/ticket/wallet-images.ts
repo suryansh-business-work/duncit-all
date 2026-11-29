@@ -24,8 +24,12 @@ async function markTile(size: number): Promise<Buffer> {
     .toBuffer();
 }
 
-/** The white wordmark on a transparent strip (the pass itself is brand red). */
-const wordmark = (width: number, height: number) =>
+/**
+ * The white wordmark on a transparent strip (the pass itself is brand red).
+ * Async so a failure to read or render is a rejection, never a synchronous
+ * throw that would leave the icon renders started beside it unhandled.
+ */
+const wordmark = async (width: number, height: number) =>
   sharp(asset('duncit-wordmark-white.png'))
     .resize(width, height, { fit: 'contain', position: 'left', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()

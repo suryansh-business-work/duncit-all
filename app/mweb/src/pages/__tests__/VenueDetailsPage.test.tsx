@@ -26,6 +26,9 @@ vi.mock('../venues-page/VenuePodsSection', () => ({
 }));
 // And the reels row, which runs its own pods query.
 vi.mock('../../components/public-page/PublicReelsSection', () => ({ default: () => null }));
+// Who is looking: a guest unless a test signs somebody in.
+const viewer = vi.hoisted(() => ({ me: undefined as { user_id: string } | undefined }));
+vi.mock('../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: viewer.me }) }));
 
 import VenueDetailsPage from '../VenueDetailsPage';
 
@@ -35,6 +38,7 @@ import { PUBLIC_VENUE } from '../VenueDetailsPage/queries';
 
 const baseVenue = (over: Record<string, unknown> = {}) => ({
   id: 'v1',
+  owner_user_id: 'owner-1',
   venue_name: 'Grand Hall',
   venue_type: 'Banquet',
   capacity: 300,
@@ -82,6 +86,7 @@ const setup = (mocks: unknown[], ui: ReactElement) =>
 afterEach(() => {
   vi.clearAllMocks();
   params = { venueId: 'v1' };
+  viewer.me = undefined;
 });
 
 describe('VenueDetailsPage', () => {
@@ -218,5 +223,25 @@ describe('VenueDetailsPage', () => {
     await waitFor(() => expect(screen.queryByText('Amenities')).not.toBeInTheDocument());
     expect(screen.queryByText('A lovely spot')).not.toBeInTheDocument();
     expect(screen.queryByText('Images')).not.toBeInTheDocument();
+  });
+});
+
+describe('VenueDetailsPage — the owner on their own venue page', () => {
+  it('opens the page (never "not found"), says it is theirs, and offers no "Request an event"', async () => {
+    viewer.me = { user_id: 'owner-1' };
+    setup([venueMock(baseVenue())], <VenueDetailsPage />);
+    expect(await screen.findByRole('heading', { name: 'Grand Hall', level: 2 })).toBeInTheDocument();
+    expect(screen.queryByText('Venue not found')).not.toBeInTheDocument();
+    expect(screen.getByTestId('own-public-page-notice')).toHaveTextContent('This is your page');
+    expect(screen.getByTestId('own-public-page-notice')).toHaveTextContent('you cannot order from your own venue');
+    expect(screen.getByTestId('venue-pods-stub')).toHaveTextContent('pods-v1|no-name');
+  });
+
+  it('shows a signed-in visitor no owner note and keeps the request card', async () => {
+    viewer.me = { user_id: 'someone-else' };
+    setup([venueMock(baseVenue())], <VenueDetailsPage />);
+    await screen.findByRole('heading', { name: 'Grand Hall', level: 2 });
+    expect(screen.queryByTestId('own-public-page-notice')).not.toBeInTheDocument();
+    expect(screen.getByTestId('venue-pods-stub')).toHaveTextContent('pods-v1|Grand Hall');
   });
 });

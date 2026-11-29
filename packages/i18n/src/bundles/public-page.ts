@@ -85,6 +85,13 @@ export const PUBLIC_PAGE_BUNDLE: NestedCatalogue = {
       linkCopied: 'Link copied',
       avatarAlt: 'Photo of {name}',
     },
+    // The owner opening their own public page (mWeb + native): what visitors
+    // do there is switched off, and this says why.
+    owner: {
+      title: 'This is your page',
+      venueNotice: 'This is how visitors see your venue. They can order and pay here; you cannot order from your own venue.',
+      hostNotice: 'This is how visitors see your host page. They can book your pods from here.',
+    },
     reels: {
       title: 'Reels',
       open: 'Open {name}',

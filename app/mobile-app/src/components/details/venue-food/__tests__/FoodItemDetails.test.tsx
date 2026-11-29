@@ -9,6 +9,9 @@ import { renderWithProviders } from '@/utils/test-utils';
 // The cart (device storage, pricing) and the venue rating (its own request)
 // have their own specs; this one is about what the dish screen shows and wires.
 jest.mock('@/hooks/useFoodCart', () => ({ useFoodCart: jest.fn() }));
+// Who is looking: a guest unless a test signs the venue's owner in.
+let mockMe: { user_id: string } | null = null;
+jest.mock('@/hooks/useMe', () => ({ useMe: () => ({ data: mockMe ? { me: mockMe } : null }) }));
 jest.mock('@/hooks/usePublicFinance', () => ({
   usePublicFinance: () => ({ currency: '₹', gstPct: 0 }),
 }));
@@ -41,6 +44,7 @@ const dish = (over: Partial<VenueFoodItem> = {}): VenueFoodItem => ({
 const venueWith = (item: VenueFoodItem, enabled = true) =>
   ({
     id: 'v1',
+    owner_user_id: 'owner-1',
     venue_name: 'Sunset Cafe',
     food_menu: [item],
     food_ordering: { enabled, discount_pct: 10 },
@@ -57,6 +61,7 @@ const cart = (quantity: number, over: { hydrated?: boolean; atMaxLines?: boolean
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockMe = null;
   cart(0);
 });
 
@@ -159,6 +164,20 @@ describe('FoodItemDetails', () => {
 
     expect(screen.queryByTestId('food-item-details-chai-add')).toBeNull();
     expect(screen.queryByTestId('food-item-details-unavailable')).toBeNull();
+  });
+
+  it('offers the venue owner no control on their own dish, and a different member one', () => {
+    const item = dish();
+    mockMe = { user_id: 'owner-1' };
+    const { rerender } = renderWithProviders(
+      <FoodItemDetails venue={venueWith(item)} item={item} />,
+    );
+    expect(screen.getByText('Masala Chai')).toBeOnTheScreen();
+    expect(screen.queryByTestId('food-item-details-chai-add')).toBeNull();
+
+    mockMe = { user_id: 'someone-else' };
+    rerender(<FoodItemDetails venue={venueWith(item)} item={item} />);
+    expect(screen.getByTestId('food-item-details-chai-add')).toBeOnTheScreen();
   });
 
   it('warns when the order already holds the most different dishes', () => {

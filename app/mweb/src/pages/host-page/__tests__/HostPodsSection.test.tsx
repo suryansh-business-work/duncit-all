@@ -47,11 +47,11 @@ const hostedMock = (pods: unknown[]): MockedResponse => ({
   result: { data: { pods } },
 });
 
-const renderSection = (mocks: MockedResponse[]) =>
+const renderSection = (mocks: MockedResponse[], ownPage?: boolean) =>
   render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
       <MemoryRouter>
-        <HostPodsSection hostUserId="h1" name="Asha" />
+        <HostPodsSection hostUserId="h1" name="Asha" ownPage={ownPage} />
       </MemoryRouter>
     </MockedProvider>,
   );
@@ -81,6 +81,14 @@ describe('HostPodsSection', () => {
   it('offers nothing while a pod is coming up', async () => {
     renderSection([hostedMock([pod('p2', 'Next Jam', 3 * DAY)])]);
     expect(await screen.findByText('Next Jam')).toBeInTheDocument();
+    expect(screen.queryByTestId('request-event-stub')).not.toBeInTheDocument();
+  });
+});
+
+describe('HostPodsSection — the host on their own page', () => {
+  it('shows the empty state but never offers a request of themselves', async () => {
+    renderSection([hostedMock([])], true);
+    expect(await screen.findByTestId('host-page-no-pods')).toBeInTheDocument();
     expect(screen.queryByTestId('request-event-stub')).not.toBeInTheDocument();
   });
 });

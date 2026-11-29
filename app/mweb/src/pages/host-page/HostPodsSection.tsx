@@ -9,11 +9,13 @@ import { useTranslation } from '../../i18n/useTranslation';
 interface Props {
   hostUserId: string;
   name: string;
+  /** The host is looking at their own page: no "Request an event" of themselves. */
+  ownPage?: boolean;
 }
 
 /** The host's live pods — the venue page's Happening soon / Upcoming / Previous
  * rails; with nothing coming up, a signed-in member may request an event. */
-export default function HostPodsSection({ hostUserId, name }: Readonly<Props>) {
+export default function HostPodsSection({ hostUserId, name, ownPage = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data, loading } = useQuery<{ pods: SchedulePod[] }>(USER_HOSTED_PODS, {
     variables: { user_id: hostUserId },
@@ -26,7 +28,9 @@ export default function HostPodsSection({ hostUserId, name }: Readonly<Props>) {
       title={t('publicPage.hostPage.podsTitle', { vars: { name } })}
       pods={data?.pods ?? []}
       loading={loading && !data}
-      whenNothingUpcoming={<RequestEventCard targetType="HOST" targetId={hostUserId} targetName={name} />}
+      whenNothingUpcoming={
+        ownPage ? undefined : <RequestEventCard targetType="HOST" targetId={hostUserId} targetName={name} />
+      }
       empty={
         <EmptyState testId="host-page-no-pods" icon={<EventBusyOutlinedIcon />} title={t('publicPage.hostPage.noPods')} />
       }

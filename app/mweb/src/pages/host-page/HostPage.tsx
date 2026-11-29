@@ -6,7 +6,9 @@ import { DuncitIconButton } from '@duncit/buttons';
 import { useEntityPageMeta } from '../../app/pageMeta';
 import PageHeader from '../../components/PageHeader';
 import { notifyError, notifySuccess } from '../../components/notify';
+import OwnPublicPageNotice from '../../components/public-page/OwnPublicPageNotice';
 import PublicReelsSection from '../../components/public-page/PublicReelsSection';
+import { useOwnPublicPage } from '../../components/public-page/useOwnPublicPage';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ROUND_BTN_SX } from '../VenueDetailsPage/venueDetailsHelpers';
 import HostPageHeader from './HostPageHeader';
@@ -32,6 +34,7 @@ export default function HostPage() {
   const host = profile?.is_host ? profile : null;
   const name = host ? hostDisplayName(host) : '';
   useEntityPageMeta(name);
+  const ownPage = useOwnPublicPage(host?.user_id);
 
   if (loading && !data) return <HostPageSkeleton />;
   if (error) {
@@ -64,8 +67,9 @@ export default function HostPage() {
   return (
     <Stack spacing={3} sx={{ pb: 4 }} data-testid="host-page-screen">
       <PageHeader testId="host-page-header" title={name} onBack={() => navigate(-1)} right={copyButton} />
+      {ownPage && <OwnPublicPageNotice kind="HOST" />}
       <HostPageHeader host={host} name={name} />
-      <HostPodsSection hostUserId={host.user_id} name={name} />
+      <HostPodsSection hostUserId={host.user_id} name={name} ownPage={ownPage} />
       <PublicReelsSection hostUserId={host.user_id} />
     </Stack>
   );

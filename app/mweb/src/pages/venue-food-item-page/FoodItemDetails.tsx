@@ -4,6 +4,7 @@ import RestaurantIcon from '@mui/icons-material/RestaurantRounded';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import { FOOD_ORDER_LIMITS, type VenueFoodItem } from '@duncit/utils';
 import { useCartControlLabels } from '../../components/cart/useCartControlLabels';
+import { useOwnPublicPage } from '../../components/public-page/useOwnPublicPage';
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -39,7 +40,9 @@ export default function FoodItemDetails({ venue, item }: Readonly<Props>) {
   const quantity = cart.quantityOf(item.id);
   const notice = useCartControlNotice(quantity);
   const [zoom, setZoom] = useState<number | null>(null);
-  const canOrder = venue.food_ordering.enabled && item.is_available;
+  // The owner looking at their own dish gets no cart control: nobody orders from themselves.
+  const ownPage = useOwnPublicPage(venue.owner_user_id);
+  const canOrder = venue.food_ordering.enabled && item.is_available && !ownPage;
   const [cover] = item.images;
 
   return (

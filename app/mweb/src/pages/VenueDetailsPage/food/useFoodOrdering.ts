@@ -8,6 +8,7 @@ import {
   foodCouponRejectionOf,
   type VenueFoodOrderPlacement,
 } from '@duncit/utils';
+import { useOwnPublicPage } from '../../../components/public-page/useOwnPublicPage';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { PublicVenue } from '../queries';
 import type { FoodCheckoutValues } from './food-checkout';
@@ -91,7 +92,9 @@ export function useFoodOrdering(venue: PublicVenue, onRefresh: () => Promise<unk
     checkout.clearError();
   };
 
-  const canOrder = venue.food_ordering.enabled && !closed;
+  // The owner sees their own menu as guests do, without the cart: nobody orders from themselves.
+  const ownPage = useOwnPublicPage(venue.owner_user_id);
+  const canOrder = venue.food_ordering.enabled && !closed && !ownPage;
 
   // Emptying the cart from inside the sheet closes it for good, not until the next Add.
   const empty = cart.lines.length === 0;

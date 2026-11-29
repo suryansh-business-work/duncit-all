@@ -235,6 +235,9 @@ export type RootStackParamList = {
    * the app; `publicUserProfile` resolves either.
    */
   PublicProfile: { userId: string };
+  /** /hosts/:handle — a host's published page (the link and QR from Host Options →
+   * Publish), on mWeb's exact path. `handle` is the @username or a user id. */
+  HostPage: { handle: string };
   PostDetail: { postId: string };
   Follow: { userId: string; tab: 'followers' | 'following' };
   /** `table` is a table sticker's (`?table=5`): the food checkout starts with it filled in. */
@@ -297,6 +300,7 @@ export type MenuStackRoute = Exclude<
   | 'Booking'
   | 'VenueHealth'
   | 'PublicProfile'
+  | 'HostPage'
   | 'PostDetail'
   | 'Follow'
   | 'VenueDetails'

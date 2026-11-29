@@ -831,6 +831,8 @@ export {
   PUBLIC_PAGE_POSTER_QUERY,
   PUBLIC_PAGE_RANGES,
   VENUE_TABLE_LABEL_QUERY,
+  isOwnPublicPage,
+  ownPublicPageNoticeKey,
   podSlugsFromPath,
   publicPageErrorKey,
   publicPageHeadlineKey,

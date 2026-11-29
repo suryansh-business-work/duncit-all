@@ -5643,6 +5643,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         conflict: 'Your order is still being set up. Please try again in a moment.',
         rateLimited: 'Too many attempts. Please wait a moment and try again.',
         forbidden: 'This order link is not valid.',
+        ownVenue: 'You cannot order from your own venue.',
         badRequest: 'We could not confirm this payment. If money was deducted, it will show here shortly.',
         notFound: 'We could not find this order.',
         generic: 'Something went wrong with your order. Please try again.',

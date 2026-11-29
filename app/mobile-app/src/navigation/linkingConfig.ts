@@ -169,6 +169,9 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     // existed, and a raw user id on the ones shared before. The server
     // resolves both, so the pattern stays one param either way.
     PublicProfile: 'u/:userId',
+    // A host's published page — the destination of their tracked link and QR.
+    // Without it a host link opened with the app installed landed on NotFound.
+    HostPage: 'hosts/:handle',
     PostDetail: 'post/:postId',
     VenueDetails: 'venue/:venueId',
     // A food order placed from the venue's menu, on mWeb's exact path. The

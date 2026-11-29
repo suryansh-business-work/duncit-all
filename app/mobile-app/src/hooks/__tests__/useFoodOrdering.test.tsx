@@ -24,6 +24,9 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: mockParams }),
 }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'key-1' }));
+// Who is looking: a guest unless a test signs the venue's owner in.
+let mockMe: { user_id: string } | null = null;
+jest.mock('@/hooks/useMe', () => ({ useMe: () => ({ data: mockMe ? { me: mockMe } : null }) }));
 jest.mock('@duncit/logs', () => ({
   logs: { mobileApp: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() } },
 }));
@@ -48,6 +51,7 @@ const emit = (event: string) => act(() => mockListeners[event]?.forEach((listene
 
 const venue = {
   id: 'v1',
+  owner_user_id: 'owner-1',
   offers_food: true,
   food_menu: [
     {
@@ -70,6 +74,7 @@ const SAVE20 = { code: 'SAVE20', coupon_pct: 20, min_order_amount: 0 };
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockMe = null;
   for (const event of Object.keys(mockListeners)) delete mockListeners[event];
   mockParams = { venueId: 'v1' };
   cartRead.mockResolvedValue({ chai: 1 });
@@ -203,5 +208,23 @@ describe('useFoodOrdering — the server refuses the order', () => {
     act(() => result.current.openSheet());
     act(() => result.current.closeSheet());
     expect(result.current.sheetOpen).toBe(false);
+  });
+});
+
+describe('useFoodOrdering — the owner on their own menu', () => {
+  it('takes no order from the venue owner and never opens the cart sheet', async () => {
+    mockMe = { user_id: 'owner-1' };
+    const { result } = renderHook(() => useFoodOrdering(venue, onRefresh));
+    await waitFor(() => expect(result.current.cart.hydrated).toBe(true));
+    expect(result.current.canOrder).toBe(false);
+    act(() => result.current.openSheet());
+    expect(result.current.sheetOpen).toBe(false);
+  });
+
+  it('keeps ordering open for a signed-in member who does not own the venue', async () => {
+    mockMe = { user_id: 'someone-else' };
+    const { result } = renderHook(() => useFoodOrdering(venue, onRefresh));
+    await waitFor(() => expect(result.current.cart.hydrated).toBe(true));
+    expect(result.current.canOrder).toBe(true);
   });
 });

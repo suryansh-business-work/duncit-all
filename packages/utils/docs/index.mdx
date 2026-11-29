@@ -4541,7 +4541,9 @@ table and note lengths) so a form refuses exactly what the server would. `FOOD_O
 the two codes that change the page rather than just the message: `FOOD_ORDERING_CLOSED` (keep the
 menu, drop the cart) and `FOOD_ITEM_UNAVAILABLE` (re-read the venue; `reconcileFoodCart` then drops
 the dish), plus `CONFLICT` (repeat the same `client_key` a moment later) and `FOOD_COUPON_REJECTED`
-(the order's coupon can no longer be used and nothing was placed — see the coupon section below).
+(the order's coupon can no longer be used and nothing was placed — see the coupon section below),
+and `FOOD_ORDER_OWN_VENUE` (the signed-in caller owns the venue; nobody orders from, or pays,
+themselves, and nothing was placed).
 
 The `client_key` is minted once per checkout attempt and repeated on every retry of it — the server
 answers a repeated key with the order it already made, which is what makes a double tap harmless.
@@ -4723,6 +4725,21 @@ const showRatingForm = canRateFoodOrder(order); // SERVED and not rated yet
 **The table label.** Beside the A4 poster a venue can print a table label (`VENUE_TABLE_LABEL_QUERY`,
 `publicPageTableLabelFileName`). `publicPageHeadlineKey(kind, offersFood)` picks what both print: a
 venue with a menu (`PublicPageInsights.offers_food`) says "Scan to see the Menu & pods happening here".
+
+**The owner on their own page.** `isOwnPublicPage(viewerId, ownerId)` is true only when a signed-in
+viewer IS the page's owner — the venue's `owner_user_id` on its venue and dish pages, the host's
+`user_id` on their host page; signed out or still loading is always a visitor. mWeb and native both
+use it to show the page as visitors see it minus their actions (no food cart or Add control, no
+"Request an event"), with the note `ownPublicPageNoticeKey(kind)` picks. The server refuses an
+owner's food order on its own (`FOOD_ORDER_OWN_VENUE`), so hiding the cart is never the only guard.
+
+```ts
+import { isOwnPublicPage, ownPublicPageNoticeKey } from '@duncit/utils';
+
+const ownPage = isOwnPublicPage(me?.user_id, venue.owner_user_id);
+const canOrder = venue.food_ordering.enabled && !ownPage;
+const note = ownPage ? t(ownPublicPageNoticeKey('VENUE')) : null;
+```
 
 **Per-table stickers — `venue-food-tables`.** A cafe lists its tables (`food_tables`): typed
 (`parseFoodTables("1, 2, Patio")` — trimmed, blanks dropped, repeats kept once ignoring case) or from

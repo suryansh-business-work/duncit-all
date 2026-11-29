@@ -14,10 +14,12 @@ import { VenueImagesGrid } from '@/components/details/VenueImagesGrid';
 import { VenueVideosSection } from '@/components/details/VenueVideosSection';
 import { VenuePodsSection } from '@/components/details/VenuePodsSection';
 import { VenueHostTermsCard } from '@/components/details/VenueHostTermsCard';
+import { OwnPublicPageNotice } from '@/components/public-page/OwnPublicPageNotice';
 import { FOOD_CART_BUTTON_SPACE } from '@/components/details/venue-food/FoodCartBar';
 import { VenueFoodMenuSection } from '@/components/details/venue-food/VenueFoodMenuSection';
 import { VenueFoodOrderingScope } from '@/components/details/venue-food/VenueFoodOrderingScope';
 import type { PublicVenueDetails as PublicVenue } from '@/hooks/useHostsVenues';
+import { useOwnPublicPage } from '@/hooks/useOwnPublicPage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -86,6 +88,7 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
   const { t } = useTranslation();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const { width: windowWidth } = useWindowDimensions();
+  const ownPage = useOwnPublicPage(venue.owner_user_id);
   // Room under the last row for the floating cart button, wherever a venue can show one.
   const paddingBottom = 32 + (venue.offers_food ? FOOD_CART_BUTTON_SPACE : 0);
   return (
@@ -94,6 +97,7 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
         flex={1}
         contentContainerStyle={{ padding: PAGE_PADDING, gap: 20, paddingBottom }}
       >
+        {ownPage ? <OwnPublicPageNotice kind="VENUE" /> : null}
         <HeroCarousel
           media={gallery.map((url) => ({ url, type: 'IMAGE' }))}
           width={windowWidth - PAGE_PADDING * 2}
@@ -141,7 +145,8 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
           <MapEmbed query={mapQuery(venue)} />
         </SurfaceCard>
 
-        <VenuePodsSection venueId={venue.id} venueName={venue.venue_name} />
+        {/* Requesting an event of yourself makes no sense, so the owner gets no request card. */}
+        <VenuePodsSection venueId={venue.id} venueName={ownPage ? undefined : venue.venue_name} />
 
         <ChipsGroup title={t('mweb.common.amenities')} items={venue.amenities} />
         <ChipsGroup title={t('mweb.common.facilities')} items={venue.facilities} />

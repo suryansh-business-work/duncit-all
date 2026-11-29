@@ -14,6 +14,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useCartControlNotice } from '@/hooks/useCartControlNotice';
 import { useFoodCart } from '@/hooks/useFoodCart';
 import type { PublicVenueDetails } from '@/hooks/useHostsVenues';
+import { useOwnPublicPage } from '@/hooks/useOwnPublicPage';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -81,7 +82,9 @@ export function FoodItemDetails({ venue, item }: Readonly<Props>) {
   const quantity = cart.quantityOf(item.id);
   const notice = useCartControlNotice(quantity, cart.hydrated);
   const [zoom, setZoom] = useState<number | null>(null);
-  const canOrder = venue.food_ordering.enabled && item.is_available;
+  // The owner looking at their own dish gets no cart control: nobody orders from themselves.
+  const ownPage = useOwnPublicPage(venue.owner_user_id);
+  const canOrder = venue.food_ordering.enabled && item.is_available && !ownPage;
   const [cover] = item.images;
   const viewLabel = t('mweb.venueFood.viewImage', { vars: { name: item.name } });
 

@@ -5,6 +5,8 @@ import {
   PUBLIC_PAGE_RANGES,
   PUBLISH_PUBLIC_PAGE_MUTATION,
   VENUE_TABLE_LABEL_QUERY,
+  isOwnPublicPage,
+  ownPublicPageNoticeKey,
   podSlugsFromPath,
   publicPageErrorKey,
   publicPageHeadlineKey,
@@ -102,6 +104,38 @@ describe('file names', () => {
     expect(publicPageTableStickersFileName('Dek Cafe')).toBe('dek-cafe-table-stickers.pdf');
     expect(publicPageTableStickersFileName('  The Turf @ Koramangala! ')).toBe('the-turf-koramangala-table-stickers.pdf');
     expect(publicPageTableStickersFileName('')).toBe('duncit-table-stickers.pdf');
+  });
+});
+
+describe('isOwnPublicPage', () => {
+  it('is the owner when the signed-in viewer is the page owner', () => {
+    expect(isOwnPublicPage('u1', 'u1')).toBe(true);
+  });
+
+  it('is a visitor when the viewer is somebody else', () => {
+    expect(isOwnPublicPage('u2', 'u1')).toBe(false);
+  });
+
+  it('is a visitor while signed out or before the viewer has loaded', () => {
+    expect(isOwnPublicPage(null, 'u1')).toBe(false);
+    expect(isOwnPublicPage(undefined, 'u1')).toBe(false);
+    expect(isOwnPublicPage('', 'u1')).toBe(false);
+  });
+
+  it('is never the owner of a page whose owner is unknown, even with two blanks', () => {
+    expect(isOwnPublicPage('u1', null)).toBe(false);
+    expect(isOwnPublicPage('', '')).toBe(false);
+    expect(isOwnPublicPage(null, undefined)).toBe(false);
+  });
+});
+
+describe('ownPublicPageNoticeKey', () => {
+  it('tells a host why their own page has no request card', () => {
+    expect(ownPublicPageNoticeKey('HOST')).toBe('publicPage.owner.hostNotice');
+  });
+
+  it('tells a venue owner why their own menu takes no order', () => {
+    expect(ownPublicPageNoticeKey('VENUE')).toBe('publicPage.owner.venueNotice');
   });
 });
 

@@ -117,11 +117,17 @@ export interface VerifyFoodOrderInput {
 }
 
 /** A venue that can be ordered from right now: live, serving food, ordering on, an account to be paid on. */
-async function orderableVenue(venueId: Types.ObjectId, finance: IFinanceSettings) {
+async function orderableVenue(venueId: Types.ObjectId, finance: IFinanceSettings, callerId: string | null) {
   const venue = await VenueModel.findById(venueId).select(
-    'venue_name status is_active offers_food food_menu food_ordering food_licences gstin address_line1 address_line2 locality city state postal_code'
+    'owner_user_id venue_name status is_active offers_food food_menu food_ordering food_licences gstin address_line1 address_line2 locality city state postal_code'
   );
   if (venue?.status !== 'APPROVED' || venue.is_active === false) return fail('NOT_FOUND', 'Venue not found');
+  // The owner opening their own menu sees it as guests do, but paying their
+  // own Razorpay account for their own food is not an order — refuse it here,
+  // not only by hiding the cart, so an old app or a hand-made call cannot.
+  if (callerId && String(venue.owner_user_id) === callerId) {
+    return fail('FOOD_ORDER_OWN_VENUE', 'You cannot order from your own venue');
+  }
   const ordering = venue.food_ordering;
   if (!venue.offers_food || !ordering?.enabled || !ordering.razorpay_integration_id) return orderingClosed();
   return {
@@ -291,7 +297,7 @@ export const venueFoodOrderService = {
     if (repeat) return placementOf(repeat);
 
     const finance = await getFinanceSettings();
-    const { venue, integrationId, discountPct, tax } = await orderableVenue(venueId, finance);
+    const { venue, integrationId, discountPct, tax } = await orderableVenue(venueId, finance, ctx.user?.id ?? null);
     const customer = cleanCustomer(input);
     const lines = priceLines(venue.food_menu ?? [], input.items);
     const plain = totalsFor(lines, discountPct, tax);
@@ -348,7 +354,7 @@ export const venueFoodOrderService = {
   async previewCoupon(input: PreviewFoodCouponInput) {
     const venueId = objectId(input.venue_id, 'Invalid venue id');
     const finance = await getFinanceSettings();
-    const { venue, discountPct, tax } = await orderableVenue(venueId, finance);
+    const { venue, discountPct, tax } = await orderableVenue(venueId, finance, null);
     const plain = totalsFor(priceLines(venue.food_menu ?? [], input.items), discountPct, tax);
     const { totals, coupon, rejection } = await totalsWithCoupon(plain, {
       venueId,

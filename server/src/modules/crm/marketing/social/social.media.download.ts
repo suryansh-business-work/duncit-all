@@ -81,36 +81,40 @@ function failureOf(error: unknown): MediaDownloadError {
   return new MediaDownloadError('MEDIA_FETCH_FAILED', "The media could not be read from Meta's CDN.");
 }
 
+/** Why the CDN's final (non-redirect) answer cannot be used as the media, or null when it can. */
+function refusalOf(res: Response, type: SocialMediaType): MediaDownloadError | null {
+  const limits = DOWNLOAD_LIMITS[type];
+  if (GONE_STATUSES.has(res.status)) {
+    return new MediaDownloadError('MEDIA_URL_EXPIRED', `Meta's CDN refused the link (HTTP ${res.status}): it has expired or the media was removed.`);
+  }
+  if (!res.ok) return new MediaDownloadError('MEDIA_FETCH_FAILED', `Meta's CDN answered HTTP ${res.status}.`);
+  const mime = mimeOf(res);
+  if (!limits.types.includes(mime)) {
+    return new MediaDownloadError('UNSUPPORTED_MEDIA_TYPE', `Expected ${type === 'IMAGE' ? 'a picture' : 'a video'}, got ${mime || 'no content type'}.`);
+  }
+  if (Number(res.headers.get('content-length') ?? 0) > limits.maxBytes) return tooLarge(limits.maxBytes);
+  return null;
+}
+
 /** The response for the media itself, after following (and checking) any redirects. */
 async function openMedia(raw: string, type: SocialMediaType, signal: AbortSignal): Promise<Response> {
-  const limits = DOWNLOAD_LIMITS[type];
+  const accept = DOWNLOAD_LIMITS[type].types.join(', ');
   let url = metaCdnUrl(raw);
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
     if (!(await isFetchable(url))) {
       throw new MediaDownloadError('MEDIA_HOST_NOT_ALLOWED', `${url.hostname} does not resolve to a public address.`);
     }
-    const res = await outboundFetch(SERVICE, url.toString(), { redirect: 'manual', signal, headers: { accept: limits.types.join(', ') } });
+    const res = await outboundFetch(SERVICE, url.toString(), { redirect: 'manual', signal, headers: { accept } });
     const location = res.headers.get('location');
     if (res.status >= 300 && res.status < 400 && location) {
       await res.body?.cancel();
       url = metaCdnUrl(location, url);
       continue;
     }
-    if (GONE_STATUSES.has(res.status)) {
+    const refusal = refusalOf(res, type);
+    if (refusal) {
       await res.body?.cancel();
-      throw new MediaDownloadError('MEDIA_URL_EXPIRED', `Meta's CDN refused the link (HTTP ${res.status}): it has expired or the media was removed.`);
-    }
-    if (!res.ok) {
-      await res.body?.cancel();
-      throw new MediaDownloadError('MEDIA_FETCH_FAILED', `Meta's CDN answered HTTP ${res.status}.`);
-    }
-    if (!limits.types.includes(mimeOf(res))) {
-      await res.body?.cancel();
-      throw new MediaDownloadError('UNSUPPORTED_MEDIA_TYPE', `Expected ${type === 'IMAGE' ? 'a picture' : 'a video'}, got ${mimeOf(res) || 'no content type'}.`);
-    }
-    if (Number(res.headers.get('content-length') ?? 0) > limits.maxBytes) {
-      await res.body?.cancel();
-      throw tooLarge(limits.maxBytes);
+      throw refusal;
     }
     return res;
   }

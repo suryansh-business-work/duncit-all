@@ -156,6 +156,7 @@ export default function HostReviewDialog({
               // saved 0 keeps showing 0 instead of snapping to the default.
               key={active.id}
               value={active.host_commission_pct ?? 0}
+              pricing={active}
               defaultPct={defaultCommissionPct}
               saving={savingCommission}
               onSave={onSaveCommission}

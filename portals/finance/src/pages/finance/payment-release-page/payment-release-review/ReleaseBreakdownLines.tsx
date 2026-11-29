@@ -25,6 +25,24 @@ const partyLabelByKind = (t: Translate): Record<string, string> => ({
   CLUB_ADMIN: t('finance.paymentRelease.clubAdminCutOffThePool'),
 });
 
+/** A venue payout whose agreed price already held Duncit's commission (frozen at
+ * completion): its amount is after the commission, so the commission is shown as
+ * included rather than taken off. Older releases, commission on top and every
+ * other party keep the "− Commission" line. */
+interface CommissionFields {
+  commission_pct?: number | null;
+  commission_amount: number;
+  venue_commission_inclusive?: boolean | null;
+}
+
+const commissionLine = (b: CommissionFields, kind: string, money: (n: number) => string, t: Translate): BreakdownLine => {
+  const pct = Number(b.commission_pct || 0).toFixed(2);
+  if (kind === 'VENUE_BILLING' && b.venue_commission_inclusive) {
+    return { key: 'commission', label: t('finance.paymentRelease.venueCommissionIncluded', { vars: { pct } }), value: money(b.commission_amount) };
+  }
+  return { key: 'commission', label: `− Commission (${pct}%)`, value: `− ${money(b.commission_amount)}` };
+};
+
 const buildV2Lines = (b: any, kind: string, sym: string, t: Translate): BreakdownLine[] => {
   const money = (n: number) => formatMoney(n, { symbol: sym, decimals: 2, grouping: false });
   const partyLabel = partyLabelByKind(t)[kind] ?? t('finance.paymentRelease.venueAmountBookedSlotPrice');
@@ -50,7 +68,7 @@ const buildV2Lines = (b: any, kind: string, sym: string, t: Translate): Breakdow
     { key: 'fee', label: `− Platform fee (${Number(b.platform_fee_pct || 0).toFixed(2)}%)`, value: `− ${money(b.platform_fee_amount)}` },
     { key: 'pool', label: t('finance.common.remainingPool'), value: money(b.pool_amount) },
     { key: 'party', label: partyLabel, value: money(b.share_amount) },
-    { key: 'commission', label: `− Commission (${Number(b.commission_pct || 0).toFixed(2)}%)`, value: `− ${money(b.commission_amount)}` },
+    commissionLine(b, kind, money, t),
     { key: 'payout', label: t('finance.paymentRelease.payout'), value: money(b.payout_amount), bold: true },
     { key: 'duncit', label: t('finance.paymentRelease.duncitRevenuePodTotal'), value: money(b.duncit_revenue) },
   ];
@@ -119,6 +137,8 @@ export default function ReleaseBreakdownLines({ request }: Readonly<{ request: a
           </Stack>
         ))}
       </Stack>
+      {request.kind === 'VENUE_BILLING' && breakdown.venue_gst_inclusive &&
+        noteLine(t('finance.paymentRelease.venueGstIncluded'))}
       {coinsNote(notes, t)}
       {discountNote(notes?.smart_incentive_total, sym, (amount) =>
         t('finance.paymentRelease.smartIncentiveNote', { vars: { amount } }),

@@ -57,6 +57,13 @@ export { useDebouncedValue } from '../../../../../packages/ui/src/useDebouncedVa
 export { PodParticipationTimeline } from '../../../../../packages/ui/src/PodParticipationTimeline';
 
 /**
+ * The info button is the REAL one: its accessible name and the "why this
+ * setting" tip it opens are what the Default Deductions pricing switches are
+ * asserted on, and omitting it made the import `undefined`.
+ */
+export { HelpTip } from '../../../../../packages/ui/src/guide/HelpTip';
+
+/**
  * QueryGuard stub. Renders the loading/error branches from props; otherwise it
  * calls the render-prop children so the caller's own guard logic runs.
  */

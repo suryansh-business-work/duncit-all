@@ -2,10 +2,14 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { InputAdornment, Paper, Stack, TextField, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { fireAndForget, logs } from '@duncit/logs';
+import type { VenuePricingInclusion } from '@duncit/utils';
+import PricingInclusionLine from '../../../components/PricingInclusionLine';
 
 interface Props {
   /** The host's stored override. 0 means "no override — inherit the default". */
   value: number;
+  /** The host's venue-offer pricing switches, shown read-only (the Hosts console edits them). */
+  pricing?: Partial<VenuePricingInclusion> | null;
   /** Finance → Default Deductions, the % settlement applies without an override. */
   defaultPct: number;
   saving: boolean;
@@ -33,7 +37,7 @@ const isValidPct = (text: string) => {
  * hosts remounts it. That is what stops a saved 0 from snapping back to the
  * default the instant the parent merges the new value.
  */
-export default function HostReviewCommission({ value, defaultPct, saving, onSave }: Readonly<Props>) {
+export default function HostReviewCommission({ value, pricing, defaultPct, saving, onSave }: Readonly<Props>) {
   const { t } = useTranslation();
   const [text, setText] = useState(() => String(value > 0 ? value : defaultPct));
   const savedRef = useRef(text);
@@ -111,6 +115,7 @@ export default function HostReviewCommission({ value, defaultPct, saving, onSave
           </Typography>
         )}
       </Stack>
+      <PricingInclusionLine own={pricing} level="HOST" />
     </Paper>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { cleanup, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { Route, useParams } from 'react-router';
 import PaymentReleasePage from '../../src/pages/finance/PaymentReleasePage';
 import PaymentReleaseDetailPage from '../../src/pages/finance/payment-release-page/detail/PaymentReleaseDetailPage';
@@ -88,6 +88,48 @@ describe('ReleaseBreakdownLines', () => {
     expect(
       await screen.findByText('₹120.00 in Smart Incentive discounts is already off the collected total.'),
     ).toBeInTheDocument();
+  });
+
+  // A ₹1,000 agreed price with Duncit's 10% inside it: the venue's amount is
+  // already the ₹900 after it, so the commission is included, not taken off.
+  it("shows a venue payout's commission as included in the agreed price when the booking froze it inside", async () => {
+    const breakdown = makeBreakdownV2({
+      share_amount: 900,
+      commission_pct: 10,
+      commission_amount: 100,
+      payout_amount: 900,
+      venue_gst_inclusive: true,
+      venue_commission_inclusive: true,
+    });
+    renderWithProviders(<ReleaseBreakdownLines request={{ kind: 'VENUE_BILLING', breakdown }} />, {
+      mocks: [publicFinanceSettingsMock()],
+    });
+    const commission = screen.getByText('Duncit commission (10.00%), included in the agreed price');
+    // Not taken off: the venue's amount already is what is left after it.
+    await waitFor(() => expect(commission.nextElementSibling).toHaveTextContent(/^₹100\.00$/));
+    expect(screen.queryByText(/^− Commission/)).not.toBeInTheDocument();
+    expect(screen.getByText('The venue’s GST is included in its agreed price.')).toBeInTheDocument();
+  });
+
+  it('keeps "− Commission" on a venue payout frozen with the commission on top, and on every host payout', async () => {
+    const onTop = makeBreakdownV2({ venue_gst_inclusive: false, venue_commission_inclusive: false });
+    renderWithProviders(<ReleaseBreakdownLines request={{ kind: 'VENUE_BILLING', breakdown: onTop }} />, {
+      mocks: [publicFinanceSettingsMock()],
+    });
+    const commission = screen.getByText('− Commission (10.00%)');
+    await waitFor(() => expect(commission.nextElementSibling).toHaveTextContent('− ₹40.00'));
+    expect(screen.queryByText('The venue’s GST is included in its agreed price.')).not.toBeInTheDocument();
+    cleanup();
+
+    // Every payout of a completion carries the venue booking's frozen switches;
+    // the host's commission is still taken off the host's amount.
+    const host = makeBreakdownV2({ venue_gst_inclusive: true, venue_commission_inclusive: true });
+    renderWithProviders(<ReleaseBreakdownLines request={{ kind: 'HOST_PAYMENT', breakdown: host }} />, {
+      mocks: [publicFinanceSettingsMock()],
+    });
+    expect(screen.getByText('− Commission (10.00%)')).toBeInTheDocument();
+    expect(screen.queryByText(/included in the agreed price/)).not.toBeInTheDocument();
+    expect(screen.queryByText('The venue’s GST is included in its agreed price.')).not.toBeInTheDocument();
   });
 
   it('reads a pod nobody attended as zero of its booked seats', () => {

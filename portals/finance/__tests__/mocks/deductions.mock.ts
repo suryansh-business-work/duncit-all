@@ -1,4 +1,5 @@
 import type { MockedResponse } from '@apollo/client/testing';
+import { GraphQLError } from 'graphql';
 import type { FinanceSettings } from '@duncit/gql-types';
 import { DEDUCTION_SETTINGS, UPDATE_DEDUCTIONS } from '../../src/pages/finance/default-deductions-page/queries';
 
@@ -17,6 +18,8 @@ type DeductionKeys =
   | 'default_product_commission_pct'
   | 'default_club_admin_pct'
   | 'default_backout_deduction_pct'
+  | 'venue_gst_inclusive'
+  | 'venue_commission_inclusive'
   | 'updated_at';
 
 type Nullable<T> = { [K in keyof T]: T[K] | null };
@@ -34,6 +37,9 @@ export const makeDeductionSettings = (over: Partial<DeductionSettings> = {}): De
   default_product_commission_pct: 12,
   default_club_admin_pct: 3,
   default_backout_deduction_pct: 20,
+  // Venue offer pricing: GST inside the offered price, Duncit's commission on top.
+  venue_gst_inclusive: true,
+  venue_commission_inclusive: false,
   updated_at: '2026-01-01T00:00:00.000Z',
   ...over,
 });
@@ -71,3 +77,31 @@ export const updateDeductionsMock = (over: { fail?: boolean; delay?: number } = 
     ? { error: new Error('nope') }
     : { result: { data: { updateFinanceSettings: makeDeductionSettings() } } }),
 });
+
+/**
+ * The Venue offer pricing card's own save — the same updateFinanceSettings,
+ * sent with only the two switches. Records each input it is sent; `fail` makes
+ * the server refuse it with that message.
+ */
+export const updatePricingDefaultsMock = (over: { fail?: string } = {}) => {
+  const calls: Record<string, unknown>[] = [];
+  const mock: MockedResponse = {
+    request: {
+      query: UPDATE_DEDUCTIONS,
+      variables: (variables: Record<string, unknown>) => {
+        calls.push(variables);
+        return true;
+      },
+    },
+    ...(over.fail
+      ? { result: { errors: [new GraphQLError(over.fail)] } }
+      : {
+          result: {
+            data: {
+              updateFinanceSettings: makeDeductionSettings({ venue_gst_inclusive: false, venue_commission_inclusive: false }),
+            },
+          },
+        }),
+  };
+  return { mock, calls };
+};

@@ -5,6 +5,9 @@ import type { PaymentReleaseRow, ReleaseBreakdown } from '../queries';
 export interface ReleaseAgreedTerms {
   model: string;
   rate: number;
+  /** The venue's GST / Duncit's commission sat inside that price (frozen; false on older releases). */
+  gstInclusive: boolean;
+  commissionInclusive: boolean;
 }
 
 /** Everything the request page derives from the payouts on it. */
@@ -37,7 +40,14 @@ const shortfallOf = (releases: readonly PaymentReleaseRow[]) =>
 function agreedOf(snapshot: ReleaseBreakdown): ReleaseAgreedTerms | null {
   const model = snapshot.venue_agreed_model;
   const rate = snapshot.venue_agreed_rate;
-  return model && rate != null ? { model, rate } : null;
+  return model && rate != null
+    ? {
+        model,
+        rate,
+        gstInclusive: snapshot.venue_gst_inclusive,
+        commissionInclusive: snapshot.venue_commission_inclusive,
+      }
+    : null;
 }
 
 /**

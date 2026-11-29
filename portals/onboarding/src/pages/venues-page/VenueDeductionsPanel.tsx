@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { InputAdornment, Paper, Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import PricingInclusionLine from '../../components/PricingInclusionLine';
 
 export interface VenueDeductionsPanelProps {
   active: any;
@@ -100,6 +101,8 @@ export default function VenueDeductionsPanel({
       >
         {t('onboarding.venues.saveDeductions')}
       </DuncitButton>
+      {/* Set in the Venues console's editor; shown here so the reviewer sees the whole deal. */}
+      <PricingInclusionLine own={active} level="VENUE" />
     </Paper>
   );
 }

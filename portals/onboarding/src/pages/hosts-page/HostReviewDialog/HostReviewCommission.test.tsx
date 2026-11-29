@@ -29,6 +29,21 @@ describe('HostReviewCommission', () => {
     ).toBeInTheDocument();
   });
 
+  // Edited in the Hosts console; the reviewer only reads them beside the commission.
+  it("shows the host's offer pricing switches read-only, a followed one following the venue", () => {
+    renderField({ pricing: { venue_gst_inclusive: true, venue_commission_inclusive: null } });
+    expect(screen.getByTestId('host-pricing-inclusion-line')).toHaveTextContent(
+      'Venue offer pricing — Venue GST: Included in the price · Duncit commission: Follows the venue’s setting',
+    );
+  });
+
+  it('reads a host with no switches stored as following the venue for both', () => {
+    renderField();
+    expect(screen.getByTestId('host-pricing-inclusion-line')).toHaveTextContent(
+      'Venue GST: Follows the venue’s setting · Duncit commission: Follows the venue’s setting',
+    );
+  });
+
   it("seeds from the host's own override when there is one", () => {
     renderField({ value: 18 });
     expect(field()).toHaveValue(18);

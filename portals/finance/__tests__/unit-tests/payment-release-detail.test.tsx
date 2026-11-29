@@ -219,6 +219,29 @@ describe('PaymentReleaseDetailPage venue bill', () => {
     expect(screen.getByTestId('release-agreed-terms')).toHaveTextContent('Agreed terms₹1200.00');
   });
 
+  // Priced with the venue-offer pricing switches: the agreed ₹1,000 held the
+  // venue's GST and Duncit's commission, so the venue is paid what is left.
+  it("says when the agreed price held the venue's GST and Duncit's commission", async () => {
+    const breakdown = makeDetailBreakdown({
+      venue_agreed_model: 'FLAT',
+      venue_agreed_rate: 1000,
+      venue_gst_inclusive: true,
+      venue_commission_inclusive: true,
+    });
+    await mountDetail(makeReleaseDetail([makeDetailRelease({ breakdown })]));
+    const terms = screen.getByTestId('release-agreed-terms');
+    expect(within(terms).getByText('Duncit’s commission is included in this agreed price; the venue receives the rest.')).toBeInTheDocument();
+    expect(within(terms).getByText('The venue’s GST is included in its agreed price.')).toBeInTheDocument();
+  });
+
+  it('adds no pricing note to agreed terms frozen with the GST and commission on top', async () => {
+    const breakdown = makeDetailBreakdown({ venue_agreed_model: 'FLAT', venue_agreed_rate: 1000 });
+    await mountDetail(makeReleaseDetail([makeDetailRelease({ breakdown })]));
+    const terms = screen.getByTestId('release-agreed-terms');
+    expect(terms).toHaveTextContent('₹1000.00');
+    expect(within(terms).queryByText(/is included in/)).not.toBeInTheDocument();
+  });
+
   it('still shows a bill recorded on a request that carries no venue payout', async () => {
     const breakdown = makeDetailBreakdown({ venue_slot_price: 0, include_slot_price: false });
     await mountDetail(makeReleaseDetail([makeHostDetailRelease({ breakdown })]));

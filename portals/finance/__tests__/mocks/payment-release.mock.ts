@@ -38,6 +38,9 @@ export interface BreakdownV2Mock {
   booked_seats: number;
   attended_seats: number;
   attended_total: number;
+  /** The venue booking's pricing switches, frozen at completion (absent on older releases). */
+  venue_gst_inclusive?: boolean;
+  venue_commission_inclusive?: boolean;
 }
 
 export interface BreakdownV1Mock {
@@ -166,6 +169,9 @@ export const makeDetailBreakdown = (over: Partial<DetailBreakdownMock> = {}): De
   venue_agreed_rate: null,
   // The bill set the venue's money (₹300 slot + ₹450 bill), and the pod paid its way.
   venue_bill_applied: true,
+  // Frozen before the venue-offer pricing switches: GST and commission on top.
+  venue_gst_inclusive: false,
+  venue_commission_inclusive: false,
   funding_shortfall: 0,
   ...over,
 });

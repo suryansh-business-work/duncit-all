@@ -29,6 +29,8 @@ export const HOSTS = gql`
       submitted_at
       reviewer_notes
       host_commission_pct
+      venue_gst_inclusive
+      venue_commission_inclusive
       host_categories {
         super_category_id
         category_id
@@ -113,6 +115,9 @@ export interface HostRow {
   is_active?: boolean | null;
   submitted_at?: string | null;
   host_commission_pct?: number | null;
+  /** The host's own venue-offer pricing switches; null = follow the venue's setting. */
+  venue_gst_inclusive?: boolean | null;
+  venue_commission_inclusive?: boolean | null;
   /** Admin-only monthly limit on Pod Requests to venues; null = the default of 10. */
   venue_requests_limit_override?: number | null;
   host_categories?: HostCategoryRow[] | null;
@@ -174,6 +179,8 @@ const HOST_ROW_FIELDS = gql`
     updated_at
     reviewer_notes
     host_commission_pct
+    venue_gst_inclusive
+    venue_commission_inclusive
     venue_requests_limit_override
     host_categories {
       super_category_id

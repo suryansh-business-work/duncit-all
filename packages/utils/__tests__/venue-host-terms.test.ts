@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { CREATE_POD_WHERE_STEP } from '../src/create-pod-steps';
 import {
   PICK_VENUE_PARAM,
+  hostCategoriesAtVenue,
   isPickedVenue,
   pickedVenueSeed,
   venueHostTermLines,
+  venueCategoryCoveredBy,
   venueHostTermsById,
   type VenueHostTerms,
 } from '../src/venue-host-terms';
@@ -25,6 +27,7 @@ const terms = (over: Partial<VenueHostTerms> = {}): VenueHostTerms => ({
   pet_fee: 0,
   deposit: 0,
   gst_enabled: false,
+  suits_host: true,
   ...over,
 });
 
@@ -163,4 +166,32 @@ describe('isPickedVenue', () => {
 
 it('reads the picked venue from its own search param', () => {
   expect(PICK_VENUE_PARAM).toBe('pick_venue');
+});
+
+describe('venueCategoryCoveredBy / hostCategoriesAtVenue', () => {
+  const padel = { super_category_id: 'sports', category_id: 'racquet', sub_category_id: 'padel' };
+  const tennis = { super_category_id: 'sports', category_id: 'racquet', sub_category_id: 'tennis' };
+  const yoga = { super_category_id: 'wellness', category_id: 'mind', sub_category_id: 'yoga' };
+
+  it('a Sub grant covers that Sub; a Category or Super grant every Sub beneath it', () => {
+    expect(venueCategoryCoveredBy({ sub_category_id: 'padel' }, padel)).toBe(true);
+    expect(venueCategoryCoveredBy({ sub_category_id: 'padel' }, tennis)).toBe(false);
+    expect(venueCategoryCoveredBy({ super_category_id: 'sports', category_id: 'racquet' }, tennis)).toBe(true);
+    expect(venueCategoryCoveredBy({ super_category_id: 'sports', category_id: 'court' }, tennis)).toBe(false);
+    expect(venueCategoryCoveredBy({ super_category_id: 'sports' }, padel)).toBe(true);
+    expect(venueCategoryCoveredBy({ super_category_id: 'wellness' }, padel)).toBe(false);
+    expect(venueCategoryCoveredBy({}, padel)).toBe(false);
+  });
+
+  it('keeps only the host categories the venue hosts, in the host order', () => {
+    const host = [yoga, tennis, padel];
+    expect(hostCategoriesAtVenue(host, [padel, yoga])).toEqual([yoga, padel]);
+    expect(hostCategoriesAtVenue(host, [{ super_category_id: 'sports', sub_category_id: 'cricket' }])).toEqual([]);
+  });
+
+  it('a venue with no categories offers the host none', () => {
+    expect(hostCategoriesAtVenue([padel], [])).toEqual([]);
+    expect(hostCategoriesAtVenue([padel], null)).toEqual([]);
+    expect(hostCategoriesAtVenue([padel], undefined)).toEqual([]);
+  });
 });

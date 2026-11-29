@@ -441,6 +441,46 @@ describe('resolveVenueLocation', () => {
       );
     });
 
+    it('a venue offer skips the place match but must host the club category (Super + Sub)', async () => {
+      const superId = new Types.ObjectId();
+      const subId = new Types.ObjectId();
+      const offer = { model: 'FLAT' };
+      clubs.findById.mockResolvedValue({ location_id: new Types.ObjectId(), super_category_id: superId, category_id: subId });
+      venues.findById.mockReturnValue(
+        q({ ...venueDoc, venue_categories: [{ super_category_id: superId, category_id: new Types.ObjectId(), sub_category_id: subId }] })
+      );
+
+      await expect(resolveVenueLocation({ venue_id: VENUE, club_id: 'club-1', venue_offer: offer })).resolves.toMatchObject({
+        venue_id: VENUE,
+        location_id: LOC,
+      });
+      expect(matchForClub).not.toHaveBeenCalled();
+    });
+
+    it('refuses a venue offer at a venue that does not host the club category, or hosts none', async () => {
+      clubs.findById.mockResolvedValue({ location_id: new Types.ObjectId(LOC), category_id: new Types.ObjectId() });
+      const otherSub = { super_category_id: new Types.ObjectId(), sub_category_id: new Types.ObjectId() };
+      venues.findById
+        .mockReturnValueOnce(q({ ...venueDoc, venue_categories: [otherSub] }))
+        .mockReturnValueOnce(q({ ...venueDoc, venue_categories: [], venue_category: {} }));
+
+      for (let i = 0; i < 2; i += 1) {
+        await expect(
+          resolveVenueLocation({ venue_id: VENUE, club_id: 'club-1', venue_offer: { model: 'FLAT' } })
+        ).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT', reason: 'VENUE_CATEGORY_MISMATCH' } });
+      }
+      expect(matchForClub).not.toHaveBeenCalled();
+    });
+
+    it('a venue offer for a club with no category, or no club, imposes no category', async () => {
+      venues.findById.mockReturnValue(q({ ...venueDoc, venue_categories: [] }));
+      clubs.findById.mockResolvedValueOnce({ location_id: new Types.ObjectId(LOC) });
+
+      await expect(resolveVenueLocation({ venue_id: VENUE, club_id: 'club-1', venue_offer: {} })).resolves.toMatchObject({ venue_id: VENUE });
+      await expect(resolveVenueLocation({ venue_id: VENUE, venue_offer: {} })).resolves.toMatchObject({ venue_id: VENUE });
+      expect(clubs.findById).toHaveBeenCalledTimes(1);
+    });
+
     it('a club with no location yet, or no club at all, imposes no constraint', async () => {
       venues.findById.mockReturnValue(q(venueDoc));
       clubs.findById.mockResolvedValueOnce({ location_id: null }).mockResolvedValueOnce(null);

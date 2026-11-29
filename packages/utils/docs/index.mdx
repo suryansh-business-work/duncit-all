@@ -4169,9 +4169,17 @@ pick the venue for a new pod from there. The server's `venueHostTerms(venue_ids)
 only for an active host (the rule Create Pod enforces), so an empty answer hides both the terms
 and the button. mWeb and the app word the terms, and seed Create Pod, through the same helpers.
 
+A host may pick only a venue that hosts one of their categories: `suits_host` on each row says so.
+Venue Details shows "Pick This Venue for Pod" only then, the Venues list marks those venues
+green and can show only them, and Create Pod offers just the host's categories the venue hosts.
+The server refuses a venue offer at a venue that does not host the pod's club category
+(`VENUE_CATEGORY_MISMATCH`), whichever client sends it.
+
 | Export | Meaning |
 | --- | --- |
-| `VenueHostTerms` | One venue's terms as `venueHostTerms` returns them (rupees). |
+| `VenueHostTerms` | One venue's terms as `venueHostTerms` returns them (rupees), with `suits_host`. |
+| `venueCategoryCoveredBy(grant, category)` | Whether a host grant (a Sub, or a whole Category or Super) covers one venue category — the server's rule. |
+| `hostCategoriesAtVenue(hostCategories, venueCategories)` | The host's categories the venue hosts, in the host's order; empty for a venue with no categories. |
 | `venueHostTermLines(terms, t, money, { compact })` | The terms as lines: minimum spend, amount per basis, fewest guests, then cleaning fee, pet fee, deposit and GST. `compact` keeps the minimums only (list cards). |
 | `venueHostTermsById(rows)` | A `Map` from venue id to its terms, for a list of cards. |
 | `PICK_VENUE_PARAM` | `pick_venue` — the search param mWeb's `/create-pod` reads the picked venue id from. |
@@ -4183,6 +4191,8 @@ venueHostTermLines(terms, t, formatMoney, { compact: true }).map((line) => line.
 // → ['Minimum spend ₹5,000 per booking', '₹450 per guest', 'At least 10 guests paid for']
 pickedVenueSeed(venue, locations, hostCategories.length === 1 ? keyOf(hostCategories[0]) : null);
 // → { values: { pod_mode: 'PHYSICAL', venue_id, location_id, locality }, step: 1 }
+hostCategoriesAtVenue(hostCategories, venue.venue_categories);
+// → only the rows the venue hosts — a padel host at a yoga studio gets []
 ```
 
 ## Wallet statement periods — `statement-period`

@@ -2374,13 +2374,16 @@ export {
 } from './host-again';
 export {
   PICK_VENUE_PARAM,
+  hostCategoriesAtVenue,
   isPickedVenue,
   pickedVenueSeed,
+  venueCategoryCoveredBy,
   venueHostTermLines,
   venueHostTermsById,
   type PickedVenue,
   type PickedVenueCity,
   type PickedVenueSeed,
+  type VenueCategoryIds,
   type VenueHostTermLine,
   type VenueHostTerms,
 } from './venue-host-terms';

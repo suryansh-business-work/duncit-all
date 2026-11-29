@@ -5,7 +5,9 @@
  *
  * The terms come from the server's `venueHostTerms` query, which answers only
  * for an active host; an empty answer means the viewer sees neither the terms
- * nor the button.
+ * nor the button. `suits_host` says whether the venue hosts a category the
+ * host is granted: only then is the button offered (the server refuses the
+ * rest at Create Pod).
  */
 import { CREATE_POD_WHERE_STEP } from './create-pod-steps';
 import { VENUE_MIN_BUSINESS_KEY, VENUE_OFFER_MODELS, venueMinSpendText, type VenueMinBusinessRow } from './venue-offer';
@@ -23,6 +25,8 @@ export interface VenueHostTerms {
   pet_fee: number;
   deposit: number;
   gst_enabled: boolean;
+  /** The venue hosts a category the host is granted, so they may pick it for a pod. */
+  suits_host: boolean;
 }
 
 /** One line of the terms, with a stable id for keys and test ids. */
@@ -89,8 +93,42 @@ export const venueHostTermsById = (rows: readonly VenueHostTerms[] | null | unde
 /** The picked venue, as Create Pod's venue list carries it. */
 export interface PickedVenue {
   id: string;
+  /** Every category the venue hosts — Create Pod offers only the host's categories among them. */
+  venue_categories?: readonly VenueCategoryIds[] | null;
   location_id?: string | null;
   locality?: string | null;
+}
+
+/** One Super > Category > Sub triple, as a venue or a host grant carries it. */
+export interface VenueCategoryIds {
+  super_category_id?: string | null;
+  category_id?: string | null;
+  sub_category_id?: string | null;
+}
+
+/**
+ * Does a host grant cover one of a venue's categories? A grant names a Sub, or
+ * a whole Category (no sub) or a whole Super (no category). The server answers
+ * with the same rule (`categoryGrantCovers`) for `suits_host` and refuses an
+ * offer at a venue that does not host the pod's club category.
+ */
+export function venueCategoryCoveredBy(grant: Readonly<VenueCategoryIds>, category: Readonly<VenueCategoryIds>): boolean {
+  if (grant.sub_category_id) return grant.sub_category_id === category.sub_category_id;
+  if (!grant.super_category_id || grant.super_category_id !== category.super_category_id) return false;
+  return !grant.category_id || grant.category_id === category.category_id;
+}
+
+/**
+ * The host categories a venue hosts — what Create Pod offers on What once the
+ * host picked that venue, so the pod can only be for something the venue runs.
+ * Empty when the venue declares no category.
+ */
+export function hostCategoriesAtVenue<C extends VenueCategoryIds>(
+  hostCategories: readonly C[],
+  venueCategories: readonly VenueCategoryIds[] | null | undefined
+): C[] {
+  const hosted = venueCategories ?? [];
+  return hostCategories.filter((grant) => hosted.some((category) => venueCategoryCoveredBy(grant, category)));
 }
 
 /** A city Create Pod offers, with its areas. */

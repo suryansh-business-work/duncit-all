@@ -7,6 +7,7 @@
 import { Types } from 'mongoose';
 import {
   VENUE_CATEGORY_PATHS,
+  categoryGrantCovers,
   dedupeVenueCategories,
   hasVenueCategory,
   pickVenueCategory,
@@ -16,6 +17,7 @@ import {
   venueCategoryMatch,
   venueHostsSubCategory,
   venueSubCategoryIds,
+  venueSuitsCategories,
   type VenueCategoryCarrier,
   type VenueCategoryRef,
 } from '../../venue.categories';
@@ -225,5 +227,47 @@ describe('planVenueCategoryBackfill', () => {
       venue_category: mirrored.action === 'mirror' ? mirrored.venue_category : legacy,
     };
     expect(planVenueCategoryBackfill(afterMirror)).toEqual({ action: 'skip' });
+  });
+});
+
+describe('categoryGrantCovers / venueSuitsCategories — who may pick a venue', () => {
+  const sports = oid();
+  const racquet = oid();
+  const padel = oid();
+  const tennis = oid();
+  const padelRow = { super_category_id: sports, category_id: racquet, sub_category_id: padel };
+  const tennisRow = { super_category_id: sports, category_id: racquet, sub_category_id: tennis };
+
+  it('a Sub grant covers that Sub only, whatever the parents say', () => {
+    expect(categoryGrantCovers({ sub_category_id: String(padel) }, padelRow)).toBe(true);
+    expect(categoryGrantCovers({ sub_category_id: padel }, tennisRow)).toBe(false);
+  });
+
+  it('a Category grant covers every Sub beneath it, and a Super grant every Category', () => {
+    expect(categoryGrantCovers({ super_category_id: sports, category_id: racquet }, tennisRow)).toBe(true);
+    expect(categoryGrantCovers({ super_category_id: sports, category_id: oid() }, tennisRow)).toBe(false);
+    expect(categoryGrantCovers({ super_category_id: String(sports) }, padelRow)).toBe(true);
+    expect(categoryGrantCovers({ super_category_id: oid() }, padelRow)).toBe(false);
+  });
+
+  it('an empty grant covers nothing', () => {
+    expect(categoryGrantCovers({}, padelRow)).toBe(false);
+    expect(categoryGrantCovers({ category_id: racquet }, padelRow)).toBe(false);
+  });
+
+  it('a venue suits when ANY of its categories is covered by ANY grant', () => {
+    const venue = { venue_categories: [tennisRow, padelRow] };
+    expect(venueSuitsCategories(venue, [{ sub_category_id: oid() }, { sub_category_id: padel }])).toBe(true);
+    expect(venueSuitsCategories(venue, [{ sub_category_id: oid() }])).toBe(false);
+  });
+
+  it('reads a venue not yet migrated through its legacy triple', () => {
+    expect(venueSuitsCategories({ venue_category: padelRow }, [{ sub_category_id: padel }])).toBe(true);
+  });
+
+  it('a venue with no category, or no grants at all, suits nobody', () => {
+    expect(venueSuitsCategories({ venue_categories: [], venue_category: {} }, [{ super_category_id: sports }])).toBe(false);
+    expect(venueSuitsCategories(null, [{ sub_category_id: padel }])).toBe(false);
+    expect(venueSuitsCategories({ venue_categories: [padelRow] }, [])).toBe(false);
   });
 });

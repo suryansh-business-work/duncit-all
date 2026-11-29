@@ -790,6 +790,12 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       // Native names the screen when the host lands on Create Pod from the button.
       pickForPodHint: 'Opens Create Pod with this venue and a physical pod already chosen.',
       loadFailed: 'Could not load this venue’s fees and minimum spend.',
+      // Venue Details, instead of the button, when the venue hosts none of the host's categories.
+      notForYourCategories: 'This venue doesn’t host any of your categories, so you can’t pick it for a pod.',
+      // Green badge on a Venues list card the host may pick.
+      fitsCategory: 'Fits your category',
+      // Venues list toggle: show only the venues the host may pick.
+      onlyMyCategories: 'Only my categories',
     },
     upcomingBookings: {
       title: 'Upcoming bookings',

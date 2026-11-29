@@ -315,6 +315,8 @@ export const venueTypeDefs = /* GraphQL */ `
     deposit: Float!
     "GST is added to the venue's price."
     gst_enabled: Boolean!
+    "The venue hosts a category the host is granted, so they may pick it for a pod. Create Pod refuses a venue that does not host the pod's club category."
+    suits_host: Boolean!
   }
 
   input VenueMinBusinessInput {

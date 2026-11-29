@@ -101,6 +101,29 @@ export const venueHostsSubCategory = (
   !!subCategoryId && venueSubCategoryIds(venue).some((id) => String(id) === String(subCategoryId));
 
 /**
+ * Does a category grant cover this venue category? A grant names a Sub, or a
+ * whole Category (no sub) or a whole Super (no category) — the last two cover
+ * every sub beneath them. Mirrors Create Pod's `createPodGrantedRows`.
+ */
+export function categoryGrantCovers(grant: VenueCategoryRef, category: VenueCategoryRef): boolean {
+  if (grant.sub_category_id) return String(grant.sub_category_id) === String(category.sub_category_id ?? '');
+  if (!grant.super_category_id || String(grant.super_category_id) !== String(category.super_category_id ?? '')) {
+    return false;
+  }
+  return !grant.category_id || String(grant.category_id) === String(category.category_id ?? '');
+}
+
+/**
+ * Does the venue host anything these grants cover — a host's own categories,
+ * or a club's Super + Sub? A venue that declares no category suits nobody,
+ * the same answer the club auto-match gives it.
+ */
+export const venueSuitsCategories = (
+  venue: VenueCategoryCarrier | null | undefined,
+  grants: readonly VenueCategoryRef[]
+): boolean => venueCategoriesOf(venue).some((category) => grants.some((grant) => categoryGrantCovers(grant, category)));
+
+/**
  * Mongo fragment: venues with ONE category carrying every given level — on the
  * list (`$elemMatch`, so a Super from one entry never pairs with a Sub from
  * another) or on the legacy triple of a document not yet migrated. Empty when

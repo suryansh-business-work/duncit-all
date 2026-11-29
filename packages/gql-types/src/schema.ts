@@ -59103,6 +59103,8 @@ export type VenueHostTerms = {
   min_spend: Scalars['Float']['output'];
   /** Charged only when the booking brings pets. */
   pet_fee: Scalars['Float']['output'];
+  /** The venue hosts a category the host is granted, so they may pick it for a pod. Create Pod refuses a venue that does not host the pod's club category. */
+  suits_host: Scalars['Boolean']['output'];
   venue_id: Scalars['ID']['output'];
 };
 

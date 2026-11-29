@@ -56,6 +56,8 @@ describe('venueHostTermsFor', () => {
         pet_fee: 250,
         deposit: 2000,
         gst_enabled: true,
+        // This host has no categories yet, so the venue suits none of them.
+        suits_host: false,
       },
     ]);
   });
@@ -105,6 +107,40 @@ describe('venueHostTermsFor', () => {
     for (const userId of [member, submitted, deactivated]) {
       expect(await venueHostTermsFor(userId, [venueId], platform)).toEqual([]);
     }
+  });
+
+  it("says which venues host a category the host is granted — a Sub, or a whole Category", async () => {
+    const sports = new Types.ObjectId();
+    const racquet = new Types.ObjectId();
+    const padel = new Types.ObjectId();
+    const yoga = new Types.ObjectId();
+    const hostId = await seedHostDoc({
+      status: 'APPROVED',
+      is_active: true,
+      host_categories: [{ super_category_id: sports, category_id: racquet, sub_category_id: padel }],
+    });
+    const padelVenue = await seedVenue({
+      venue_categories: [
+        { super_category_id: sports, category_id: new Types.ObjectId(), sub_category_id: yoga },
+        { super_category_id: sports, category_id: racquet, sub_category_id: padel },
+      ],
+    });
+    const yogaVenue = await seedVenue({ venue_categories: [{ super_category_id: sports, sub_category_id: yoga }] });
+    const bare = await seedVenue();
+
+    const terms = await venueHostTermsFor(hostId, [padelVenue, yogaVenue, bare], platform);
+    expect(terms.map((row) => [row.venue_id, row.suits_host])).toEqual([
+      [padelVenue, true],
+      [yogaVenue, false],
+      [bare, false],
+    ]);
+
+    await HostModel.updateOne(
+      { user_id: new Types.ObjectId(hostId) },
+      { host_categories: [{ super_category_id: sports, category_id: null, sub_category_id: null }] }
+    );
+    const wider = await venueHostTermsFor(hostId, [yogaVenue, bare], platform);
+    expect(wider.map((row) => row.suits_host)).toEqual([true, false]);
   });
 
   it('asks nothing of the database for an empty list', async () => {

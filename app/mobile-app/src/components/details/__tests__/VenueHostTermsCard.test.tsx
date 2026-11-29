@@ -41,7 +41,9 @@ describe('VenueHostTermsCard', () => {
 
     expect(await screen.findByTestId('venue-pick-not-your-category')).toBeTruthy();
     expect(
-      screen.getByText('This venue doesn’t host any of your categories, so you can’t pick it for a pod.'),
+      screen.getByText(
+        'This venue doesn’t host any of your categories, so you can’t pick it for a pod.',
+      ),
     ).toBeTruthy();
     expect(screen.getByTestId('venue-host-terms-minSpend')).toBeTruthy();
     expect(screen.queryByTestId('venue-pick-for-pod')).toBeNull();

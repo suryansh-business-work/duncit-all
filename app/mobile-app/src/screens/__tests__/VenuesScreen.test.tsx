@@ -221,7 +221,13 @@ describe('VenuesScreen for a host', () => {
       Promise.resolve(
         opName(doc) === 'MobileVenueHostTerms'
           ? { venueHostTerms: rows }
-          : { publicVenues: [venue('v1', 'Turf One'), venue('v2', 'Padel Two'), venue('v3', 'Yoga Three')] },
+          : {
+              publicVenues: [
+                venue('v1', 'Turf One'),
+                venue('v2', 'Padel Two'),
+                venue('v3', 'Yoga Three'),
+              ],
+            },
       ),
     );
 
@@ -254,7 +260,9 @@ describe('VenuesScreen for a host', () => {
 
     expect(await screen.findByTestId('venue-card-v1')).toBeOnTheScreen();
     await waitFor(() =>
-      expect(mockRequest.mock.calls.some((c) => opName(c[0]) === 'MobileVenueHostTerms')).toBe(true),
+      expect(mockRequest.mock.calls.some((c) => opName(c[0]) === 'MobileVenueHostTerms')).toBe(
+        true,
+      ),
     );
     expect(screen.queryByTestId('venue-card-fits-v1')).toBeNull();
     expect(screen.queryByTestId('venues-only-my-categories')).toBeNull();

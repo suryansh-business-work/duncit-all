@@ -38,7 +38,10 @@ export function VenueFitsBadge({ venueId }: Readonly<{ venueId: string }>) {
  * "Only my categories" — one tap narrows the Venues list to the venues the
  * host may pick. mWeb twin: the toggle Chip on VenuesPage.
  */
-export function VenueFitsToggle({ selected, onPress }: Readonly<{ selected: boolean; onPress: () => void }>) {
+export function VenueFitsToggle({
+  selected,
+  onPress,
+}: Readonly<{ selected: boolean; onPress: () => void }>) {
   const { t } = useTranslation();
   const { success, onSuccess } = useThemeColors();
   const label = t('availability.hostTerms.onlyMyCategories');
@@ -62,7 +65,12 @@ export function VenueFitsToggle({ selected, onPress }: Readonly<{ selected: bool
       backgroundColor={selected ? '$success' : '$surface'}
       pressStyle={PRESS_STYLE.control}
     >
-      <MaterialIcons name="check-circle" size={16} color={selected ? onSuccess : success} aria-hidden />
+      <MaterialIcons
+        name="check-circle"
+        size={16}
+        color={selected ? onSuccess : success}
+        aria-hidden
+      />
       <Text fontSize={13} fontWeight="600" color={selected ? '$onSuccess' : '$success'}>
         {label}
       </Text>

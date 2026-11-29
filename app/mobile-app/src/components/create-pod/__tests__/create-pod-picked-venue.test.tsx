@@ -176,7 +176,10 @@ describe('PickedVenueNote', () => {
 });
 
 describe('pickedVenuePrefill', () => {
-  const hosted = [venue('v1', { venue_categories: [badminton] }), venue('v2', { venue_categories: [badminton] })];
+  const hosted = [
+    venue('v1', { venue_categories: [badminton] }),
+    venue('v2', { venue_categories: [badminton] }),
+  ];
 
   it('finds the picked venue unless a Pod Request brings its own, or it is not offered', () => {
     expect(pickedVenueOf('v2', '', hosted, [badminton])?.id).toBe('v2');
@@ -187,7 +190,9 @@ describe('pickedVenuePrefill', () => {
 
   it('ignores a venue that hosts none of the host categories, or declares none', () => {
     const cricket = { ...badminton, sub_category_id: 'u7' };
-    expect(pickedVenueOf('v1', '', [venue('v1', { venue_categories: [cricket] })], [badminton])).toBeNull();
+    expect(
+      pickedVenueOf('v1', '', [venue('v1', { venue_categories: [cricket] })], [badminton]),
+    ).toBeNull();
     expect(pickedVenueOf('v1', '', [venue('v1')], [badminton])).toBeNull();
   });
 
@@ -202,7 +207,9 @@ describe('pickedVenuePrefill', () => {
     const cities = [
       { id: 'loc1', location_name: 'Pune', location_zones: [{ zone_name: 'Baner' }] },
     ] as never;
-    const both = venue('v1', { venue_categories: [badminton, { ...badminton, sub_category_id: 'u2' }] });
+    const both = venue('v1', {
+      venue_categories: [badminton, { ...badminton, sub_category_id: 'u2' }],
+    });
     expect(pickedVenueFreshSeed(both, cities, [badminton] as never)).toEqual({
       values: {
         pod_mode: 'PHYSICAL',

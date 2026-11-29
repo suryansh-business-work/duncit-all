@@ -30,7 +30,7 @@ import {
   reportPageDeath,
 } from './wwebjs-host';
 import { isMissingRequireError, isNavigationError, isProtocolTimeout } from './wwebjs-lifecycle';
-import { listChats, recoverGroupChatById } from './wwebjs-chats';
+import { listLocalGroups, recoverGroupChatById } from './wwebjs-chats';
 import { type EvaluatePage, type PageWrite, runWriteInPage, settleWriteStatus } from './wwebjs-page-writes';
 
 /**
@@ -478,7 +478,9 @@ export class WwebjsGroups {
   async getGroups(): Promise<Group[]> {
     this.host.ensureReady();
     const client = this.client();
-    const chats = await listChats(this.host, 'getGroups');
+    // Duncit: the groups WhatsApp Web already holds, without a server refresh per group (see
+    // readLocalGroupModels); the whole-chat-list read ran past the protocol budget on large accounts.
+    const chats = await listLocalGroups(this.host, 'getGroups');
 
     // Filter only group chats
     const groups = chats.filter(chat => chat.isGroup);

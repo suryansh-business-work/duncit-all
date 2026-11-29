@@ -97,6 +97,57 @@ export async function readChatModels(chatIds?: string[]): Promise<unknown[]> {
   return Promise.all(pending);
 }
 
+/**
+ * Duncit: the group list read IN-PAGE from the group metadata WhatsApp Web already holds, without the
+ * server refresh `getChatModel` runs for every group (groupMetadata.update) and without modelling
+ * every personal chat. On an account in hundreds of groups those refreshes queue behind WhatsApp's own
+ * rate limit, so the whole-list read in {@link readChatModels} ran past the 180 s protocol budget and
+ * the group list answered 503 after three minutes. While the session runs, WhatsApp Web keeps this
+ * metadata current from its own group notifications; the single-group read (getGroupInfo) still
+ * refreshes from the server.
+ *
+ * Each model has the shape readChatModels' local fallback builds, so GroupChat reads it the same way.
+ * The walk reads a copy of the chat list and yields every 256 chats, as readChatModels does, so the
+ * liveness probe can interleave. It runs inside the page, so it cannot call module helpers.
+ */
+export async function readLocalGroupModels(): Promise<unknown[]> {
+  type PageGroupChat = {
+    serialize: () => Record<string, unknown>;
+    mute?: { expiration?: number };
+    formattedTitle?: unknown;
+    groupMetadata?: { serialize: () => { participants?: { id: unknown }[] }; announce?: unknown };
+  };
+  const w = window as unknown as {
+    require: (m: string) => {
+      Chat: { getModelsArray: () => PageGroupChat[] };
+      toPn: (id: unknown) => unknown;
+    };
+  };
+  const { toPn } = w.require('WAWebLidMigrationUtils');
+  const chats = w.require('WAWebCollections').Chat.getModelsArray().slice();
+  const models: Record<string, unknown>[] = [];
+  for (let i = 0; i < chats.length; i++) {
+    const chat = chats[i];
+    if (chat.groupMetadata) {
+      const model = chat.serialize();
+      model.isGroup = true;
+      model.isMuted = chat.mute?.expiration !== 0;
+      model.formattedTitle = chat.formattedTitle;
+      const metadata = chat.groupMetadata.serialize();
+      for (const p of metadata.participants || []) p.id = toPn(p.id) ?? p.id;
+      model.groupMetadata = metadata;
+      model.isReadOnly = chat.groupMetadata.announce;
+      model.lastMessage = null;
+      delete model.msgs;
+      delete model.msgUnsyncedButtonReplyMsgs;
+      delete model.unsyncedButtonReplies;
+      models.push(model);
+    }
+    if ((i & 0xff) === 0xff) await new Promise(resolve => setTimeout(resolve));
+  }
+  return models;
+}
+
 /** The chat structures are classes at runtime; index.d.ts declares them as interfaces only. */
 type ChatConstructor = new (client: Client, data: unknown) => Chat;
 const { GroupChat, PrivateChat } = wwebjs as unknown as { GroupChat: ChatConstructor; PrivateChat: ChatConstructor };
@@ -205,6 +256,34 @@ export async function listChats(host: WwebjsEngineHost, context: string): Promis
       since,
       context,
       'listing chats',
+      'WhatsApp Web did not answer the chat list read in time',
+    );
+    throw error;
+  }
+}
+
+/**
+ * Duncit: every group through {@link readLocalGroupModels}, rehydrated as the GroupChat readChats
+ * builds for a group, with the failure split {@link listChats} makes: a dead page answers 503 with the
+ * death signal, a read that outran the protocol budget answers 503 without one, and anything else is
+ * rethrown.
+ */
+export async function listLocalGroups(host: WwebjsEngineHost, context: string): Promise<Chat[]> {
+  const since = navigationsSeen(host);
+  try {
+    const client = host.getClient();
+    const page = (client as unknown as { pupPage: { evaluate: <T>(fn: () => Promise<T>) => Promise<T> } }).pupPage;
+    const models = await page.evaluate(readLocalGroupModels);
+    return models
+      .filter(data => (data as { isGroup?: boolean } | null)?.isGroup === true)
+      .map(data => new GroupChat(client, data));
+  } catch (error) {
+    rethrowTransportFailure(
+      host,
+      error,
+      since,
+      context,
+      'listing groups',
       'WhatsApp Web did not answer the chat list read in time',
     );
     throw error;

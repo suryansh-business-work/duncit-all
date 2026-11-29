@@ -244,7 +244,7 @@ async function assertVenueAllowedForClub(input: any, venue: any) {
  * venue for any club, whatever it plays. A club with no category imposes none.
  */
 function assertVenueHostsClubCategory(
-  club: { super_category_id?: unknown; category_id?: unknown } | null,
+  club: { super_category_id?: Types.ObjectId | string | null; category_id?: Types.ObjectId | string | null } | null,
   venue: Parameters<typeof venueSuitsCategories>[0]
 ) {
   if (!club?.super_category_id && !club?.category_id) return;
@@ -623,7 +623,8 @@ export async function placeVenueOfferForPod(
 /** The pod's lead host — whose venue-offer pricing switches price its booking (finance/pricingInclusion). */
 export const leadHostOf = (hostIds: unknown[] | null | undefined): string | null => {
   const first = hostIds?.[0];
-  return first == null ? null : String(first);
+  if (typeof first === 'string') return first;
+  return first instanceof Types.ObjectId ? first.toHexString() : null;
 };
 
 const isOwnSlot = (hostIds: unknown[] | null | undefined, slot: { owner_user_id?: unknown }) =>

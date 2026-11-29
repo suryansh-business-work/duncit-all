@@ -954,4 +954,9 @@ describe('leadHostOf', () => {
     expect(leadHostOf(undefined)).toBeNull();
     expect(leadHostOf([null])).toBeNull();
   });
+
+  it('is nobody when the first entry is not an id, rather than pricing for "[object Object]"', () => {
+    expect(leadHostOf([{ _id: new Types.ObjectId(), name: 'Host' }])).toBeNull();
+    expect(leadHostOf([42])).toBeNull();
+  });
 });

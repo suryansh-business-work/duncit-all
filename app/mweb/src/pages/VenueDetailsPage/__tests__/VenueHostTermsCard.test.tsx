@@ -23,6 +23,7 @@ const terms = (over: Partial<VenueHostTerms> = {}): VenueHostTerms => ({
   pet_fee: 250,
   deposit: 2000,
   gst_enabled: true,
+  suits_host: true,
   ...over,
 });
 
@@ -65,6 +66,16 @@ describe('VenueHostTermsCard', () => {
     renderCard([answer([terms({ min_guests: 0, min_business: [], min_spend: 0, cleaning_fee: 0, pet_fee: 0, deposit: 0, gst_enabled: false })])]);
     expect(await screen.findByTestId('venue-host-terms-none')).toHaveTextContent('This venue sets no minimums or extra fees.');
     expect(screen.getByTestId('venue-pick-for-pod')).toBeInTheDocument();
+  });
+
+  it('keeps the terms but offers no button for a venue that hosts none of the host categories', async () => {
+    renderCard([answer([terms({ suits_host: false })])]);
+    expect(await screen.findByTestId('venue-pick-not-your-category')).toHaveTextContent(
+      'This venue doesn’t host any of your categories, so you can’t pick it for a pod.',
+    );
+    expect(screen.getByTestId('venue-host-terms-minSpend')).toBeInTheDocument();
+    expect(screen.queryByTestId('venue-pick-for-pod')).not.toBeInTheDocument();
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('shows nothing to a member the server gives no terms', async () => {

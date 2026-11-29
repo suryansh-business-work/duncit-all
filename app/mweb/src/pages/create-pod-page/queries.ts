@@ -41,6 +41,7 @@ export const CREATE_POD_OPTIONS = gql`
       offer_min_business { model amount }
       offer_min_spend
       offer_free_booking
+      venue_categories { super_category_id category_id sub_category_id }
       cover_image_url
       city
       locality

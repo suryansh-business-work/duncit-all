@@ -14,8 +14,9 @@ import { SURFACE_SX } from '../../theme';
 /**
  * For a host only: the venue's Fees & Minimum Spend — the minimums an offer
  * must meet, then the fees added to its price — and "Pick This Venue for Pod",
- * which opens Create Pod with this venue and a physical pod chosen. The server
- * answers the terms only for an active host, so anyone else sees nothing here.
+ * which opens Create Pod with this venue and a physical pod chosen — offered
+ * only when the venue hosts one of the host's categories (`suits_host`). The
+ * server answers the terms only for an active host, so anyone else sees nothing here.
  * Native twin: details/VenueHostTermsCard.
  */
 export default function VenueHostTermsCard({ venueId }: Readonly<{ venueId: string }>) {
@@ -76,20 +77,28 @@ function HostTermsBody({ venueId, terms }: Readonly<{ venueId: string; terms: Ve
           {t('availability.hostTerms.none')}
         </Typography>
       )}
-      <DuncitButton
-        data-testid="venue-pick-for-pod"
-        variant="contained"
-        size="large"
-        fullWidth
-        startIcon={<AddCircleOutlineIcon />}
-        aria-describedby="venue-pick-for-pod-hint"
-        onClick={() => navigate(`/create-pod?${PICK_VENUE_PARAM}=${encodeURIComponent(venueId)}`)}
-      >
-        {t('availability.hostTerms.pickForPod')}
-      </DuncitButton>
-      <Typography id="venue-pick-for-pod-hint" variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-        {t('availability.hostTerms.pickForPodHint')}
-      </Typography>
+      {terms.suits_host ? (
+        <>
+          <DuncitButton
+            data-testid="venue-pick-for-pod"
+            variant="contained"
+            size="large"
+            fullWidth
+            startIcon={<AddCircleOutlineIcon />}
+            aria-describedby="venue-pick-for-pod-hint"
+            onClick={() => navigate(`/create-pod?${PICK_VENUE_PARAM}=${encodeURIComponent(venueId)}`)}
+          >
+            {t('availability.hostTerms.pickForPod')}
+          </DuncitButton>
+          <Typography id="venue-pick-for-pod-hint" variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
+            {t('availability.hostTerms.pickForPodHint')}
+          </Typography>
+        </>
+      ) : (
+        <Typography variant="body2" data-testid="venue-pick-not-your-category" sx={{ color: 'text.secondary' }}>
+          {t('availability.hostTerms.notForYourCategories')}
+        </Typography>
+      )}
     </Stack>
   );
 }

@@ -56,7 +56,7 @@ const cricket = { ...badminton, sub_category_id: 'u2', sub_category_name: 'Crick
 beforeEach(() => vi.clearAllMocks());
 
 describe('usePickedVenue', () => {
-  const read = (url: string, isNew = true, categories = [badminton], venues = [venue()]) =>
+  const read = (url: string, isNew = true, categories = [badminton], venues = [venue({ venue_categories: [badminton, cricket] })]) =>
     renderHook(() => usePickedVenue(venues as never, cities as never, categories as never, isNew), {
       wrapper: ({ children }) => <MemoryRouter initialEntries={[url]}>{children}</MemoryRouter>,
     }).result.current;
@@ -68,7 +68,21 @@ describe('usePickedVenue', () => {
         values: { pod_mode: 'PHYSICAL', venue_id: 'v1', location_id: 'loc1', locality: 'Baner', host_category_key: hostCategoryKeyOf(badminton) },
         step: 1,
       },
+      hostCategories: [badminton],
     });
+  });
+
+  it('offers only the host categories the venue hosts, and picks a lone one for the host', () => {
+    const picked = read('/create-pod/d1?pick_venue=v1', true, [badminton, cricket], [venue({ venue_categories: [cricket] })]);
+    expect(picked.hostCategories).toEqual([cricket]);
+    expect(picked.seed).toMatchObject({ values: { host_category_key: hostCategoryKeyOf(cricket) }, step: 1 });
+  });
+
+  it('ignores a venue that hosts none of the host categories, or declares none', () => {
+    const tennis = { ...badminton, sub_category_id: 'u9' };
+    for (const venues of [[venue({ venue_categories: [tennis] })], [venue()]]) {
+      expect(read('/create-pod/d1?pick_venue=v1', true, [badminton], venues)).toEqual({ seed: null, hostCategories: [badminton] });
+    }
   });
 
   it('opens on What when the host still has a category to choose', () => {
@@ -76,13 +90,14 @@ describe('usePickedVenue', () => {
   });
 
   it('keeps the pick but lays nothing over a resumed draft', () => {
-    expect(read('/create-pod/d1?pick_venue=v1', false)).toEqual({ venueId: 'v1', seed: null });
+    expect(read('/create-pod/d1?pick_venue=v1', false)).toEqual({ venueId: 'v1', seed: null, hostCategories: [badminton] });
   });
 
   it('ignores a venue Create Pod does not offer, no pick at all, and a Pod Request', () => {
-    expect(read('/create-pod/d1?pick_venue=gone')).toEqual({ seed: null });
-    expect(read('/create-pod/d1')).toEqual({ seed: null });
-    expect(read('/create-pod/d1?pick_venue=v1&partner_request_id=r1')).toEqual({ seed: null });
+    const none = { seed: null, hostCategories: [badminton] };
+    expect(read('/create-pod/d1?pick_venue=gone')).toEqual(none);
+    expect(read('/create-pod/d1')).toEqual(none);
+    expect(read('/create-pod/d1?pick_venue=v1&partner_request_id=r1')).toEqual(none);
   });
 });
 

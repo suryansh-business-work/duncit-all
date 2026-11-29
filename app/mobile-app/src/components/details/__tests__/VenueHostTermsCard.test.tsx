@@ -22,6 +22,7 @@ const terms = (over: Partial<VenueHostTerms> = {}): VenueHostTerms => ({
   pet_fee: 0,
   deposit: 2000,
   gst_enabled: true,
+  suits_host: true,
   ...over,
 });
 
@@ -34,6 +35,19 @@ beforeEach(() => {
 afterAll(() => useAuthStore.setState({ token: null } as never));
 
 describe('VenueHostTermsCard', () => {
+  it('keeps the terms but offers no button for a venue that hosts none of the host categories', async () => {
+    mockRequest.mockResolvedValueOnce({ venueHostTerms: [terms({ suits_host: false })] });
+    renderWithProviders(<VenueHostTermsCard venueId="v1" />);
+
+    expect(await screen.findByTestId('venue-pick-not-your-category')).toBeTruthy();
+    expect(
+      screen.getByText('This venue doesn’t host any of your categories, so you can’t pick it for a pod.'),
+    ).toBeTruthy();
+    expect(screen.getByTestId('venue-host-terms-minSpend')).toBeTruthy();
+    expect(screen.queryByTestId('venue-pick-for-pod')).toBeNull();
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
   it("shows a host the venue's minimums and fees, and picks it for a new pod", async () => {
     mockRequest.mockResolvedValueOnce({ venueHostTerms: [terms()] });
     renderWithProviders(<VenueHostTermsCard venueId="v1" />);

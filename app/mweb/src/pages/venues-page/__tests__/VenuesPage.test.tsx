@@ -210,7 +210,7 @@ describe('VenuesPage for a host', () => {
       result: {
         data: {
           venueHostTerms: [
-            { venue_id: '2', min_guests: 6, min_business: [], min_spend: 3000, cleaning_fee: 0, pet_fee: 0, deposit: 0, gst_enabled: false },
+            { venue_id: '2', min_guests: 6, min_business: [], min_spend: 3000, cleaning_fee: 0, pet_fee: 0, deposit: 0, gst_enabled: false, suits_host: false },
           ],
         },
       },
@@ -221,6 +221,39 @@ describe('VenuesPage for a host', () => {
       'Minimum spend ₹3,000.00 per booking · Paid for at least 6 guests',
     );
     expect(screen.queryByTestId('venue-card-terms-1')).not.toBeInTheDocument();
+    // The one venue it has terms for hosts none of its categories: no badge, no filter.
+    expect(screen.queryByTestId('venue-card-fits-2')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('venues-only-my-categories')).not.toBeInTheDocument();
+  });
+
+  it('marks the venues the host may pick in green, and one tap shows only them', async () => {
+    localStorage.setItem('token', 'signed-in');
+    const row = (id: string, suits: boolean) => ({
+      venue_id: id, min_guests: 0, min_business: [], min_spend: 0, cleaning_fee: 0, pet_fee: 0, deposit: 0, gst_enabled: false, suits_host: suits,
+    });
+    const hostTerms = {
+      request: { query: VENUE_HOST_TERMS, variables: { venue_ids: ['1', '2', '3'] } },
+      result: { data: { venueHostTerms: [row('1', false), row('2', true), row('3', false)] } },
+    };
+    setup(
+      [catMock([]), adMock([]), venuesMock(baseVars, [venue('1'), venue('2'), venue('3')]), hostTerms],
+      <VenuesPage locationId="loc-1" />,
+    );
+
+    expect(await screen.findByTestId('venue-card-fits-2')).toHaveTextContent('Fits your category');
+    expect(screen.queryByTestId('venue-card-fits-1')).not.toBeInTheDocument();
+    const toggle = screen.getByTestId('venues-only-my-categories');
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Venue 2')).toBeInTheDocument();
+    expect(screen.queryByText('Venue 1')).not.toBeInTheDocument();
+    expect(screen.queryByText('Venue 3')).not.toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(screen.getByText('Venue 1')).toBeInTheDocument();
+    expect(screen.getByText('Venue 3')).toBeInTheDocument();
   });
 
   it('asks nothing about terms for a signed-out visitor', async () => {

@@ -17,6 +17,7 @@ export const VENUE_HOST_TERMS: TypedDocumentNode<{ venueHostTerms: VenueHostTerm
       pet_fee
       deposit
       gst_enabled
+      suits_host
     }
   }
 `;

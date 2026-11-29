@@ -17,6 +17,28 @@ This folder holds the Duncit-specific bits:
   SignOz cannot starve the other stacks on the shared host. Auto-merged by
   `docker compose up` when copied next to the upstream compose.
 
+## Dashboards: one per app, one per portal
+
+- [`dashboards/duncit-logs-errors.json`](./dashboards/duncit-logs-errors.json) — everything at once.
+- [`dashboards/apps/`](./dashboards/apps) — `server`, `mWeb`, `mobileApp`, `crmApp`.
+- [`dashboards/portals/`](./dashboards/portals) — one per entry in `PORTALS`.
+
+The app and portal files are **generated** from `APPS` / `PORTALS` in
+`packages/logs/src/config.ts` by `scripts/generate-signoz-dashboards.mjs`, so
+don't edit them by hand. Each one shows errors, warnings, signed-in people affected,
+a 5-minute trend per environment, environment/platform/OS, app version, top
+messages, page + component, and the latest 50 errors.
+
+```bash
+node scripts/generate-signoz-dashboards.mjs            # regenerate after editing APPS/PORTALS
+node scripts/generate-signoz-dashboards.mjs --check    # what CI (Shared Gates) runs
+SIGNOZ_API_KEY=... node scripts/generate-signoz-dashboards.mjs --push   # upsert all in SigNoz by title
+```
+
+`--push` uses `SIGNOZ_URL` (default `https://signoz.duncit.com`) and an API key from
+SigNoz → Settings → API Keys, read from the shell only. To import one by hand instead,
+use SigNoz → Dashboards → New dashboard → Import JSON.
+
 ## Which logs reach SignOz: warnings and errors, chosen in the code
 
 Every Duncit surface (server, mWeb, the apps, the portals, the websites) logs through

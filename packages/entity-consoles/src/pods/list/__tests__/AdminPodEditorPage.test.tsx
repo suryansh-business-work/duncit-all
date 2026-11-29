@@ -231,6 +231,8 @@ describe('AdminPodEditorPage / new pod', () => {
       showInventory: true,
       showFinance: true,
       showIsActive: true,
+      // Pod staff price the venue quote with the picked lead host's pricing switches.
+      quoteWithLeadHost: true,
     });
     expect(screen.getByTestId('editing')).toHaveTextContent('false');
     expect(screen.getByTestId('eyebrow')).toHaveTextContent('Admin · Pods');

@@ -663,6 +663,21 @@ describe('WhenWhereSection (offer terms)', () => {
     for (const variables of quoteVariables()) expect(variables).toMatchObject({ venue_id: 'v1', host_user_id: 'me-host' });
   });
 
+  it('falls back to the author when the form carries no host list at all', () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    const data = makeData({
+      clubs: CLUBS,
+      venues: VENUES,
+      getClubVenueIds: () => ['v1', 'v2'],
+      config: makeConfig({ showVenueSlot: true, quoteWithLeadHost: true }),
+      quoteHostUserId: 'me-host',
+    });
+    // No pod_hosts_id in the values: the lead-host lookup reads nothing and the author prices it.
+    renderWW(data, { ...WINDOW, venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    expect(quoteVariables().length).toBeGreaterThan(0);
+    for (const variables of quoteVariables()) expect(variables).toMatchObject({ host_user_id: 'me-host' });
+  });
+
   it('lets a picked lead host win over the author where the editor may ask for another host', () => {
     routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
     const data = makeData({

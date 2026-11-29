@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { moneyRangeText, venueQuoteLines, type VenueQuote } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
-import { PODFORM_INCLUDED_KEY } from './offerQueries';
+import { podFormIncludedKey } from './offerQueries';
 
 interface Props {
   /** The offer priced at the pod's spots — the most guests. */
@@ -43,7 +43,7 @@ export default function OfferIncludedRows({ quote, quoteMin, money, skipVenueRec
           data-testid={`pod-form-offer-included-${line.id}`}
         >
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t(PODFORM_INCLUDED_KEY[line.id] ?? line.labelKey, { vars: line.vars })}
+            {t(podFormIncludedKey(line.id, line.labelKey), { vars: line.vars })}
           </Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {moneyRangeText(lowOf(line.id, line.amount), line.amount, money)}

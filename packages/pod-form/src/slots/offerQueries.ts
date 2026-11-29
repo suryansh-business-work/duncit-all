@@ -26,6 +26,12 @@ export const PODFORM_INCLUDED_KEY: Readonly<Record<string, string>> = {
   'venue-receives': 'availability.offers.ask.venueReceives',
 };
 
+/**
+ * The form's own copy key for an "Already in the total" row, else the key the
+ * row came with — a row a newer @duncit/utils adds still renders words.
+ */
+export const podFormIncludedKey = (id: string, fallback: string): string => PODFORM_INCLUDED_KEY[id] ?? fallback;
+
 /** One line on how each option pays the venue (per guest is a minimum order value per person; free pays nothing). */
 export const PODFORM_OFFER_HELP_KEY: Readonly<Record<string, string>> = {
   PER_GUEST: 'podForm.offer.help.perGuest',

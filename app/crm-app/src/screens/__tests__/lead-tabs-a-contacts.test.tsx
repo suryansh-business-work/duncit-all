@@ -199,7 +199,7 @@ describe('LeadContactsTab', () => {
     const { unmount } = renderTab('VENUE_LEAD', { ...lead, contacts: [] });
     expect(screen.getByTestId('lead-contacts-empty')).toHaveTextContent('No contacts on file yet.');
     unmount();
-    const warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined);
+    const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
     renderTab();
     await waitFor(() =>
       expect(warn).toHaveBeenCalledWith('crm-app/useEmailStatuses', 'lookup', { error: 'down' }),

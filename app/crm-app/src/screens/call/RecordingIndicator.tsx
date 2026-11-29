@@ -28,7 +28,7 @@ export function RecordingIndicator() {
         if (!cancelled) setStill(reduce);
       })
       .catch((error: unknown) => {
-        logs.mobileApp.warn('crm-app/RecordingIndicator', 'reduceMotion', { error });
+        logs.crmApp.warn('crm-app/RecordingIndicator', 'reduceMotion', { error });
         if (!cancelled) setStill(true);
       });
     return () => {

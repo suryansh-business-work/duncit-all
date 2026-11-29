@@ -73,7 +73,7 @@ export function CallDetails({
     }
   };
   const start = (kind: Exclude<Busy, null>) =>
-    fireAndForget(run(kind), logs.mobileApp, 'crm-app/CallDetails', kind);
+    fireAndForget(run(kind), logs.crmApp, 'crm-app/CallDetails', kind);
 
   return (
     <YStack gap="$2">

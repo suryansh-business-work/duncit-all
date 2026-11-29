@@ -37,7 +37,7 @@ export function DynamicFieldsScreen() {
   // Back from the editor: show what was saved.
   const { refetch } = fields;
   useFocusEffect(
-    useCallback(() => fireAndForget(refetch(), logs.mobileApp, SCOPE, 'focus'), [refetch]),
+    useCallback(() => fireAndForget(refetch(), logs.crmApp, SCOPE, 'focus'), [refetch]),
   );
 
   const confirmDelete = async () => {
@@ -72,10 +72,8 @@ export function DynamicFieldsScreen() {
             index={index}
             count={fields.rows.length}
             busy={fields.busy}
-            onMove={(from, to) =>
-              fireAndForget(fields.move(from, to), logs.mobileApp, SCOPE, 'move')
-            }
-            onToggle={() => fireAndForget(fields.toggle(item), logs.mobileApp, SCOPE, 'toggle')}
+            onMove={(from, to) => fireAndForget(fields.move(from, to), logs.crmApp, SCOPE, 'move')}
+            onToggle={() => fireAndForget(fields.toggle(item), logs.crmApp, SCOPE, 'toggle')}
             onEdit={() => navigation.navigate('DynamicFieldEditor', { id: item.id })}
             onDelete={() => setRemoving(item)}
           />
@@ -99,7 +97,7 @@ export function DynamicFieldsScreen() {
         cancelLabel={t('shell.common.cancel')}
         danger
         busy={fields.busy}
-        onConfirm={() => fireAndForget(confirmDelete(), logs.mobileApp, SCOPE, 'delete')}
+        onConfirm={() => fireAndForget(confirmDelete(), logs.crmApp, SCOPE, 'delete')}
         onCancel={() => setRemoving(null)}
         testID="dynamic-field-delete-dialog"
       />

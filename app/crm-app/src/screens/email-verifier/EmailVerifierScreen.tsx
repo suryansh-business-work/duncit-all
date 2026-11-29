@@ -62,7 +62,7 @@ export function EmailVerifierScreen() {
     try {
       const { crmVerifyEmail } = await gqlRequest(CrmAppVerifyEmailDocument, { email });
       setResult(crmVerifyEmail);
-      fireAndForget(history.refresh(), logs.mobileApp, 'crm-app/EmailVerifier', 'refresh');
+      fireAndForget(history.refresh(), logs.crmApp, 'crm-app/EmailVerifier', 'refresh');
     } catch (err) {
       setError(errorMessage(err, t('crmApp.emailVerifier.failed')));
     }

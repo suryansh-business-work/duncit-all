@@ -38,14 +38,11 @@ export function Discoveries({ onShowJob }: Readonly<{ onShowJob: (jobId: string)
   const running = jobs.some((job) => job.status === 'RUNNING');
 
   useFocusEffect(
-    useCallback(() => fireAndForget(refetch(), logs.mobileApp, SCOPE, 'focus'), [refetch]),
+    useCallback(() => fireAndForget(refetch(), logs.crmApp, SCOPE, 'focus'), [refetch]),
   );
   useEffect(() => {
     if (!running) return undefined;
-    const timer = setInterval(
-      () => fireAndForget(refetch(), logs.mobileApp, SCOPE, 'poll'),
-      POLL_MS,
-    );
+    const timer = setInterval(() => fireAndForget(refetch(), logs.crmApp, SCOPE, 'poll'), POLL_MS);
     return () => clearInterval(timer);
   }, [running, refetch]);
 
@@ -95,7 +92,7 @@ export function Discoveries({ onShowJob }: Readonly<{ onShowJob: (jobId: string)
           onCancel={() =>
             fireAndForget(
               act(() => gqlRequest(CrmAppCancelDiscoveryDocument, { id: item.id })),
-              logs.mobileApp,
+              logs.crmApp,
               SCOPE,
               'cancel',
             )
@@ -103,7 +100,7 @@ export function Discoveries({ onShowJob }: Readonly<{ onShowJob: (jobId: string)
           onRetry={() =>
             fireAndForget(
               act(() => gqlRequest(CrmAppRetryDiscoveryDocument, { id: item.id })),
-              logs.mobileApp,
+              logs.crmApp,
               SCOPE,
               'retry',
             )

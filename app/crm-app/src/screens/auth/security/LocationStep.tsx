@@ -48,7 +48,7 @@ export function LocationStep({ fix, locationError, onShare }: Readonly<Props>) {
             onPress={() =>
               fireAndForget(
                 Linking.openSettings(),
-                logs.mobileApp,
+                logs.crmApp,
                 'crm-app/LocationStep',
                 'openSettings',
               )

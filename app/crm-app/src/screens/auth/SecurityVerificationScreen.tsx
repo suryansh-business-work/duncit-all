@@ -76,12 +76,7 @@ export function SecurityVerificationScreen() {
           <DuncitButton
             label={t('shell.securityVerification.signOut')}
             onPress={() =>
-              fireAndForget(
-                signOut(),
-                logs.mobileApp,
-                'crm-app/SecurityVerificationScreen',
-                'signOut',
-              )
+              fireAndForget(signOut(), logs.crmApp, 'crm-app/SecurityVerificationScreen', 'signOut')
             }
             variant="ghost"
             testID="security-sign-out"

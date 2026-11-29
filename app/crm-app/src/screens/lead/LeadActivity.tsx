@@ -50,7 +50,7 @@ export function LeadActivity({ kind, id }: Readonly<{ kind: LeadKind; id: string
     items.filter((log) => log.type === 'EMAIL').map((log) => log.contact_value),
   );
   const reload = useCallback(
-    () => fireAndForget(refetch(), logs.mobileApp, 'crm-app/LeadActivity', 'refetch'),
+    () => fireAndForget(refetch(), logs.crmApp, 'crm-app/LeadActivity', 'refetch'),
     [refetch],
   );
   // Back from a call: the new call (and its summary) is in the log. The first focus is the first load.

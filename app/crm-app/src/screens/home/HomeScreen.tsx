@@ -83,7 +83,7 @@ export function HomeScreen() {
           <Text color="$muted">{t('crmApp.home.setupBody')}</Text>
           <DuncitButton
             label={t('crmApp.home.setupAction')}
-            onPress={() => fireAndForget(phone.setUp(), logs.mobileApp, SCOPE, 'setUp')}
+            onPress={() => fireAndForget(phone.setUp(), logs.crmApp, SCOPE, 'setUp')}
             testID="home-set-up"
           />
         </Card>

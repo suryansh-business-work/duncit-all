@@ -104,7 +104,7 @@ function EmailSheet({ kind, id, leadName, leadEmail, draft, onClose, onResult }:
           <DuncitButton
             label={busy ? t('crm.compose.sending') : t('crm.compose.sendEmail')}
             onPress={() =>
-              fireAndForget(handleSubmit(send)(), logs.mobileApp, 'crm-app/AskAiEmailSheet', 'send')
+              fireAndForget(handleSubmit(send)(), logs.crmApp, 'crm-app/AskAiEmailSheet', 'send')
             }
             loading={busy}
             testID="ask-ai-email-send"

@@ -58,7 +58,7 @@ export function EmailTemplatesScreen() {
   }, [navigation, t]);
   // Back from the editor or a new template: show what changed.
   useFocusEffect(
-    useCallback(() => fireAndForget(refresh(), logs.mobileApp, SCOPE, 'focus'), [refresh]),
+    useCallback(() => fireAndForget(refresh(), logs.crmApp, SCOPE, 'focus'), [refresh]),
   );
 
   const confirmDelete = async (row: TemplateRowData) => {
@@ -151,7 +151,7 @@ export function EmailTemplatesScreen() {
           danger
           busy={deleting}
           error={deleteError}
-          onConfirm={() => fireAndForget(confirmDelete(removing), logs.mobileApp, SCOPE, 'delete')}
+          onConfirm={() => fireAndForget(confirmDelete(removing), logs.crmApp, SCOPE, 'delete')}
           onCancel={() => setRemoving(null)}
           testID="template-delete-dialog"
         />

@@ -9,7 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 const NO_VARS = {};
 
 const open = (url: string) =>
-  fireAndForget(Linking.openURL(url), logs.mobileApp, 'crm-app/AuthLegalLinks', 'openURL');
+  fireAndForget(Linking.openURL(url), logs.crmApp, 'crm-app/AuthLegalLinks', 'openURL');
 
 function LegalLink({
   label,

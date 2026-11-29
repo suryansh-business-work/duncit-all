@@ -86,7 +86,7 @@ export function DialPad({ number, onNumber }: Readonly<Props>) {
         <DialerBottomBar
           canCall={Boolean(number)}
           hasLead={owner !== null}
-          onCall={() => fireAndForget(call(), logs.mobileApp, 'crm-app/DialPad', 'call')}
+          onCall={() => fireAndForget(call(), logs.crmApp, 'crm-app/DialPad', 'call')}
           onAddNote={() => {
             if (owner) navigation.navigate('AddNote', leadRef(owner));
           }}

@@ -43,7 +43,7 @@ export function ThemePreview({ theme }: Readonly<{ theme: EmailThemeValues | nul
       }
     };
     const timer = setTimeout(
-      () => fireAndForget(render(), logs.mobileApp, 'crm-app/ThemePreview', 'render'),
+      () => fireAndForget(render(), logs.crmApp, 'crm-app/ThemePreview', 'render'),
       THEME_PREVIEW_DEBOUNCE_MS,
     );
     return () => {

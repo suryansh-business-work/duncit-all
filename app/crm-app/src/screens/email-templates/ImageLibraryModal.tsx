@@ -122,7 +122,7 @@ export function ImageLibraryModal({
               ) : null}
               <DuncitButton
                 label={busy ? t('crm.emailTemplates.uploading') : t('crm.emailTemplates.upload')}
-                onPress={() => fireAndForget(upload(), logs.mobileApp, SCOPE, 'upload')}
+                onPress={() => fireAndForget(upload(), logs.crmApp, SCOPE, 'upload')}
                 loading={busy}
                 icon={<MaterialIcons name="upload" size={18} color={theme.onPrimary?.val} />}
                 testID="images-upload"
@@ -164,7 +164,7 @@ export function ImageLibraryModal({
                 icon="delete-outline"
                 tone="danger"
                 label={t('crm.emailTemplates.removeFromLibrary')}
-                onPress={() => fireAndForget(remove(item.url), logs.mobileApp, SCOPE, 'remove')}
+                onPress={() => fireAndForget(remove(item.url), logs.crmApp, SCOPE, 'remove')}
                 disabled={busy}
                 testID={`image-remove-${index}`}
               />

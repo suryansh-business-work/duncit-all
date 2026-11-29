@@ -34,7 +34,7 @@ export function LiveCallSection({
   // Twilio records from the moment the contact is joined in, until the call ends.
   const recording = call.live && call.status === 'IN_PROGRESS' && !!setup?.recording_enabled;
   const control = (action: ControlAction) =>
-    fireAndForget(call.control(action), logs.mobileApp, SCOPE, action);
+    fireAndForget(call.control(action), logs.crmApp, SCOPE, action);
 
   return (
     <YStack gap="$3">
@@ -76,7 +76,7 @@ export function LiveCallSection({
           <Text color="$muted">{t('crm.call.endedNote')}</Text>
           <DuncitButton
             label={t('crm.call.callAgain')}
-            onPress={() => fireAndForget(call.start(), logs.mobileApp, SCOPE, 'callAgain')}
+            onPress={() => fireAndForget(call.start(), logs.crmApp, SCOPE, 'callAgain')}
             variant="outline"
             icon={<MaterialIcons name="replay" size={20} color={theme.accentText?.val} />}
             fullWidth

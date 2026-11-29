@@ -99,7 +99,7 @@ export function ManagedOptionsScreen() {
               row={item}
               busy={list.busy}
               locked={list.busy || list.draft !== null}
-              onToggle={() => fireAndForget(list.toggle(item), logs.mobileApp, SCOPE, 'toggle')}
+              onToggle={() => fireAndForget(list.toggle(item), logs.crmApp, SCOPE, 'toggle')}
               onEdit={() => list.startEdit(item)}
               onDelete={() => setRemoving(item)}
             />
@@ -126,7 +126,7 @@ export function ManagedOptionsScreen() {
         cancelLabel={t('shell.common.cancel')}
         danger
         busy={list.busy}
-        onConfirm={() => fireAndForget(confirmDelete(), logs.mobileApp, SCOPE, 'delete')}
+        onConfirm={() => fireAndForget(confirmDelete(), logs.crmApp, SCOPE, 'delete')}
         onCancel={() => setRemoving(null)}
         testID="option-delete-dialog"
       />

@@ -25,7 +25,7 @@ interface Props {
 
 /** Hand text (a `{{ slug }}`, an image URL) to the phone's share sheet, from where it can be copied. */
 export const shareText = (message: string) =>
-  fireAndForget(Share.share({ message }), logs.mobileApp, 'crm-app/EmailTemplateEditor', 'share');
+  fireAndForget(Share.share({ message }), logs.crmApp, 'crm-app/EmailTemplateEditor', 'share');
 
 /** Declared chips are filled; only placeholders the audience does not offer are red. */
 function chipLook(selected: boolean, foreign: boolean) {

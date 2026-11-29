@@ -42,7 +42,7 @@ export function AskAiComposer({ busy, onSend }: Readonly<Props>) {
       <TabIconButton
         icon="send"
         label={t('crm.components.send')}
-        onPress={() => fireAndForget(send(), logs.mobileApp, 'crm-app/AskAiComposer', 'send')}
+        onPress={() => fireAndForget(send(), logs.crmApp, 'crm-app/AskAiComposer', 'send')}
         disabled={busy || !input.trim()}
         tone="accent"
         testID="crm-ask-ai-send"

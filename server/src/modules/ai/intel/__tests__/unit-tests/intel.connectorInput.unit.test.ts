@@ -44,7 +44,7 @@ function syncRefusal(fn: () => void): string[] {
   throw new Error('expected a refusal');
 }
 
-const ENV_KEYS = ['NODE_ENV', 'APP_ENV', 'MONGO_URI', 'MONGO_DB_NAME'] as const;
+const ENV_KEYS = ['NODE_ENV', 'APP_ENV', 'MONGO_URI', 'MONGO_DB_NAME', 'LITE_MONGO_DB_NAME'] as const;
 const saved: Partial<Record<(typeof ENV_KEYS)[number], string | undefined>> = {};
 
 beforeEach(() => {
@@ -55,6 +55,7 @@ beforeEach(() => {
   delete process.env.APP_ENV;
   process.env.MONGO_URI = 'mongodb://duncit-mongo:27017/?replicaSet=rs0';
   process.env.MONGO_DB_NAME = 'duncit-staging';
+  process.env.LITE_MONGO_DB_NAME = 'duncit-lite-staging';
 });
 afterEach(() => {
   for (const key of ENV_KEYS) {
@@ -75,9 +76,16 @@ describe('parseConnectorInput', () => {
     expect(data).toMatchObject({ env_entry_id: 'staging', environment: 'STAGING' });
   });
 
+  it('pins Duncit Lite’s database the same way', async () => {
+    const data = await parseConnectorInput({ kind: 'MONGODB', name: 'Lite', environment: 'PRODUCTION', env_entry_id: 'lite-staging', config: { ...mongo, database: 'duncit-staging' } });
+    expect(data).toMatchObject({ env_entry_id: 'lite-staging', environment: 'STAGING', config: { database: '' } });
+  });
+
   it('refuses a built-in database this server cannot reach', async () => {
-    const errors = await refusal(parseConnectorInput({ kind: 'MONGODB', name: 'Production database', environment: 'PRODUCTION', env_entry_id: 'production', config: mongo }));
-    expect(errors).toEqual(['env_entry_id: This server cannot reach that database.']);
+    for (const id of ['production', 'lite-production']) {
+      const errors = await refusal(parseConnectorInput({ kind: 'MONGODB', name: 'Production database', environment: 'PRODUCTION', env_entry_id: id, config: mongo }));
+      expect(errors).toEqual(['env_entry_id: This server cannot reach that database.']);
+    }
   });
 
   it('fixes Duncit MCP to this server’s environment without looking up an entry', async () => {
@@ -140,6 +148,8 @@ describe('assertCredentialChange', () => {
     expect(() => assertCredentialChange('MCP', 'duncit', 'duncit')).not.toThrow();
     expect(syncRefusal(() => assertCredentialChange('MONGODB', 'staging', ENTRY))[0]).toMatch(/^env_entry_id: A built-in card stays on its own source/);
     expect(syncRefusal(() => assertCredentialChange('MONGODB', 'staging', 'production'))[0]).toMatch(/^env_entry_id: /);
+    expect(syncRefusal(() => assertCredentialChange('MONGODB', 'staging', 'lite-staging'))[0]).toMatch(/^env_entry_id: /);
+    expect(() => assertCredentialChange('MONGODB', 'lite-staging', 'lite-staging')).not.toThrow();
     expect(syncRefusal(() => assertCredentialChange('MCP', 'duncit', ENTRY))[0]).toMatch(/^env_entry_id: /);
   });
 
@@ -153,7 +163,7 @@ describe('assertCredentialChange', () => {
 
 describe('assertDeletable', () => {
   it('refuses deleting a built-in database or Duncit MCP, and allows every other card', () => {
-    for (const c of [{ kind: 'MONGODB', env_entry_id: 'production' }, { kind: 'MONGODB', env_entry_id: 'server' }, { kind: 'MCP', env_entry_id: 'duncit' }] as const) {
+    for (const c of [{ kind: 'MONGODB', env_entry_id: 'production' }, { kind: 'MONGODB', env_entry_id: 'lite-staging' }, { kind: 'MONGODB', env_entry_id: 'server' }, { kind: 'MCP', env_entry_id: 'duncit' }] as const) {
       expect(syncRefusal(() => assertDeletable(c))).toEqual(['id: This source is built in. Switch the card off instead of deleting it.']);
     }
     for (const c of [{ kind: 'MONGODB', env_entry_id: ENTRY }, { kind: 'MCP', env_entry_id: ENTRY }, { kind: 'GMAIL', env_entry_id: 'oauth' }, { kind: 'SLACK', env_entry_id: 'duncit' }] as const) {
@@ -169,11 +179,12 @@ describe('credentialNames', () => {
     const rows = [
       { kind: 'MONGODB', env_entry_id: ENTRY, config: {} },
       { kind: 'MONGODB', env_entry_id: 'staging', config: {} },
+      { kind: 'MONGODB', env_entry_id: 'lite-staging', config: {} },
       { kind: 'MCP', env_entry_id: 'duncit', config: {} },
       { kind: 'GMAIL', env_entry_id: 'oauth', config: { account_id: ACCOUNT } },
     ] as const;
     const nameOf = await credentialNames([...rows]);
-    expect(rows.map((r) => nameOf(r))).toEqual(['Analytics', 'Duncit database · Staging (duncit-staging)', 'Duncit MCP', 'team@duncit.test']);
+    expect(rows.map((r) => nameOf(r))).toEqual(['Analytics', 'Duncit database · Staging (duncit-staging)', 'Duncit Lite database · Staging (duncit-lite-staging)', 'Duncit MCP', 'team@duncit.test']);
     expect(nameOf({ kind: 'SLACK', env_entry_id: 'unknown', config: {} })).toBe('');
     expect(nameOf({ kind: 'MONGODB', env_entry_id: 'production', config: {} })).toBe('');
   });

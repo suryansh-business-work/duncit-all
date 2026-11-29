@@ -1,6 +1,6 @@
 /**
- * Where connector credentials come from: the built-in sources (production's
- * and staging's databases, Duncit MCP), the reserved ids the connector input
+ * Where connector credentials come from: the built-in sources (Duncit's and
+ * Duncit Lite's production and staging databases, Duncit MCP), the reserved ids the connector input
  * accepts, the OAuth state that routes Google's callback to Intel, and which
  * OpenAI models count as chat models.
  */
@@ -8,11 +8,11 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { validate } from '@utils/validate';
 import { INTEL_GMAIL_PURPOSE, MAIL_AUTOMATION_PURPOSE, oauthStatePurpose, signOAuthState, verifyOAuthState } from '@modules/platform/mailAutomation/gmail.oauth';
-import { builtinDatabaseEntry, builtinDatabaseEnvironment, builtinEntryOptions, builtinEnvironment, isBuiltinEntry, serverEnvironment } from '../../connectors/intel.builtin';
+import { builtinDatabase, builtinDatabaseEntry, builtinDatabaseEnvironment, builtinEntryOptions, builtinEnvironment, isBuiltinEntry, serverEnvironment } from '../../connectors/intel.builtin';
 import { CONFIG_SCHEMAS, connectorInputSchema } from '../../connectors/intelConnector.schema';
 import { isChatModel } from '../../index/intel.models';
 
-const ENV_KEYS = ['NODE_ENV', 'APP_ENV', 'MONGO_URI', 'MONGO_DB_NAME', 'DATA_CLONE_TARGET_DB', 'JWT_SECRET'] as const;
+const ENV_KEYS = ['NODE_ENV', 'APP_ENV', 'MONGO_URI', 'MONGO_DB_NAME', 'DATA_CLONE_TARGET_DB', 'LITE_MONGO_DB_NAME', 'STAGING_LITE_MONGO_DB_NAME', 'JWT_SECRET'] as const;
 const saved: Partial<Record<(typeof ENV_KEYS)[number], string | undefined>> = {};
 /** The live connection's database, which mongoose only sets once connected. */
 const connection = mongoose.connection as unknown as { db?: { databaseName: string } };
@@ -29,24 +29,30 @@ afterEach(() => {
   delete connection.db;
 });
 
-/** The production stack as the deploy writes it: no MONGO_DB_NAME (the URI's default database), staging pinned for Data Clone. */
+/** The production stack as the deploy writes it: no MONGO_DB_NAME (the URI's default database), staging pinned for Data Clone, both Lite names. */
 function productionServer() {
   process.env.NODE_ENV = 'production';
   delete process.env.APP_ENV;
   process.env.MONGO_URI = ` ${URI} `;
   delete process.env.MONGO_DB_NAME;
   process.env.DATA_CLONE_TARGET_DB = 'duncit-staging';
+  process.env.LITE_MONGO_DB_NAME = 'duncit-lite';
+  process.env.STAGING_LITE_MONGO_DB_NAME = 'duncit-lite-staging';
   connection.db = { databaseName: 'test' };
 }
 
-/** The staging stack: its own database pinned by MONGO_DB_NAME, and the same Data Clone pin. */
+/** The staging stack: its own databases pinned by MONGO_DB_NAME and LITE_MONGO_DB_NAME, and the same pins. */
 function stagingServer() {
   process.env.NODE_ENV = 'production';
   process.env.APP_ENV = 'staging';
   process.env.MONGO_URI = URI;
   process.env.MONGO_DB_NAME = 'duncit-staging';
   process.env.DATA_CLONE_TARGET_DB = 'duncit-staging';
+  process.env.LITE_MONGO_DB_NAME = 'duncit-lite-staging';
+  process.env.STAGING_LITE_MONGO_DB_NAME = 'duncit-lite-staging';
 }
+
+const databaseOf = (id: string) => builtinDatabaseEntry(id)?.config.database ?? null;
 
 describe('serverEnvironment', () => {
   it('is PRODUCTION only on a production build of the production stack', () => {
@@ -65,40 +71,53 @@ describe('serverEnvironment', () => {
 });
 
 describe('built-in databases', () => {
-  it('reach production and staging from the production server, over its own connection string', () => {
+  it('reach Duncit’s and Lite’s production and staging databases from the production server, over its own connection string', () => {
     productionServer();
-    expect(builtinDatabaseEntry('PRODUCTION')).toEqual({ id: 'production', name: 'Duncit database · Production (test)', config: { uri: URI, database: 'test' } });
-    expect(builtinDatabaseEntry('STAGING')).toEqual({ id: 'staging', name: 'Duncit database · Staging (duncit-staging)', config: { uri: URI, database: 'duncit-staging' } });
+    expect(builtinDatabaseEntry('production')).toEqual({ id: 'production', name: 'Duncit database · Production (test)', config: { uri: URI, database: 'test' } });
+    expect(builtinDatabaseEntry('staging')).toEqual({ id: 'staging', name: 'Duncit database · Staging (duncit-staging)', config: { uri: URI, database: 'duncit-staging' } });
+    expect(builtinDatabaseEntry('lite-production')).toEqual({ id: 'lite-production', name: 'Duncit Lite database · Production (duncit-lite)', config: { uri: URI, database: 'duncit-lite' } });
+    expect(builtinDatabaseEntry('lite-staging')).toEqual({ id: 'lite-staging', name: 'Duncit Lite database · Staging (duncit-lite-staging)', config: { uri: URI, database: 'duncit-lite-staging' } });
   });
-  it('reach only staging from the staging server, never production', () => {
+  it('reach only the staging databases from the staging server, never production', () => {
     stagingServer();
-    expect(builtinDatabaseEntry('STAGING')).toMatchObject({ id: 'staging', config: { database: 'duncit-staging' } });
-    expect(builtinDatabaseEntry('PRODUCTION')).toBeNull();
+    expect(['staging', 'lite-staging', 'production', 'lite-production'].map(databaseOf)).toEqual(['duncit-staging', 'duncit-lite-staging', null, null]);
   });
-  it('never show production data as staging when the staging pin is missing or names production', () => {
+  it('never show production data as staging when a staging pin is missing or names a production database', () => {
     productionServer();
     process.env.DATA_CLONE_TARGET_DB = 'test';
-    expect(builtinDatabaseEntry('STAGING')).toBeNull();
+    process.env.STAGING_LITE_MONGO_DB_NAME = 'duncit-lite';
+    expect([databaseOf('staging'), databaseOf('lite-staging')]).toEqual([null, null]);
+    process.env.DATA_CLONE_TARGET_DB = 'duncit-lite';
+    process.env.STAGING_LITE_MONGO_DB_NAME = 'test';
+    expect([databaseOf('staging'), databaseOf('lite-staging')]).toEqual([null, null]);
     delete process.env.DATA_CLONE_TARGET_DB;
-    expect(builtinDatabaseEntry('STAGING')).toBeNull();
-    expect(builtinDatabaseEntry('PRODUCTION')).not.toBeNull();
+    delete process.env.STAGING_LITE_MONGO_DB_NAME;
+    expect([databaseOf('staging'), databaseOf('lite-staging')]).toEqual([null, null]);
+    expect([databaseOf('production'), databaseOf('lite-production')]).toEqual(['test', 'duncit-lite']);
+  });
+  it('leave Lite out when its name is missing or is Duncit’s own database', () => {
+    stagingServer();
+    delete process.env.LITE_MONGO_DB_NAME;
+    expect(databaseOf('lite-staging')).toBeNull();
+    process.env.LITE_MONGO_DB_NAME = 'duncit-staging';
+    expect(databaseOf('lite-staging')).toBeNull();
+    expect(databaseOf('staging')).toBe('duncit-staging');
   });
   it('are unavailable without MONGO_URI, or before the database is connected', () => {
     productionServer();
     delete process.env.MONGO_URI;
-    expect(builtinDatabaseEntry('PRODUCTION')).toBeNull();
+    expect(builtinDatabaseEntry('production')).toBeNull();
     process.env.MONGO_URI = URI;
     delete connection.db;
-    expect(builtinDatabaseEntry('PRODUCTION')).toBeNull();
+    expect(builtinDatabaseEntry('production')).toBeNull();
   });
-  it('map each reserved id to its environment, and the older `server` id to this server’s own', () => {
+  it('map each reserved id to its environment, and the older `server` id to this server’s own Duncit database', () => {
     productionServer();
-    expect(builtinDatabaseEnvironment('production')).toBe('PRODUCTION');
-    expect(builtinDatabaseEnvironment('staging')).toBe('STAGING');
-    expect(builtinDatabaseEnvironment('server')).toBe('PRODUCTION');
+    expect(['production', 'staging', 'lite-production', 'lite-staging', 'server'].map(builtinDatabaseEnvironment)).toEqual(['PRODUCTION', 'STAGING', 'PRODUCTION', 'STAGING', 'PRODUCTION']);
+    expect(builtinDatabase('server')?.id).toBe('production');
     stagingServer();
-    expect(builtinDatabaseEnvironment('server')).toBe('STAGING');
-    for (const id of ['duncit', 'oauth', '64b7f0c2a1b2c3d4e5f60718', 'PRODUCTION', '']) expect(builtinDatabaseEnvironment(id)).toBeNull();
+    expect(builtinDatabase('server')?.id).toBe('staging');
+    for (const id of ['duncit', 'oauth', '64b7f0c2a1b2c3d4e5f60718', 'PRODUCTION', 'lite', '']) expect(builtinDatabaseEnvironment(id)).toBeNull();
   });
 });
 
@@ -108,9 +127,11 @@ describe('built-in sources as options', () => {
     expect(builtinEntryOptions('MONGODB')).toEqual([
       expect.objectContaining({ id: 'staging', environment: 'STAGING', builtin: true, is_default: false }),
       expect.objectContaining({ id: 'production', environment: 'PRODUCTION', builtin: true, is_default: false }),
+      expect.objectContaining({ id: 'lite-staging', environment: 'STAGING', builtin: true, is_default: false }),
+      expect.objectContaining({ id: 'lite-production', environment: 'PRODUCTION', builtin: true, is_default: false }),
     ]);
     stagingServer();
-    expect(builtinEntryOptions('MONGODB').map((o) => o.id)).toEqual(['staging']);
+    expect(builtinEntryOptions('MONGODB').map((o) => o.id)).toEqual(['staging', 'lite-staging']);
   });
   it('offer Duncit MCP as the default MCP source in this server’s environment, and nothing for Slack, GitHub or Gmail', () => {
     productionServer();
@@ -120,12 +141,13 @@ describe('built-in sources as options', () => {
   it('recognise a reserved id only for its own kind, with the environment its data belongs to', () => {
     productionServer();
     expect(isBuiltinEntry('MONGODB', 'staging')).toBe(true);
+    expect(isBuiltinEntry('MONGODB', 'lite-production')).toBe(true);
     expect(isBuiltinEntry('MONGODB', 'server')).toBe(true);
     expect(isBuiltinEntry('MCP', 'duncit')).toBe(true);
     expect(isBuiltinEntry('MCP', 'staging')).toBe(false);
     expect(isBuiltinEntry('MONGODB', 'duncit')).toBe(false);
     expect(isBuiltinEntry('SLACK', 'duncit')).toBe(false);
-    expect(builtinEnvironment('MONGODB', 'staging')).toBe('STAGING');
+    expect(builtinEnvironment('MONGODB', 'lite-staging')).toBe('STAGING');
     expect(builtinEnvironment('MCP', 'duncit')).toBe('PRODUCTION');
   });
 });
@@ -133,7 +155,7 @@ describe('built-in sources as options', () => {
 describe('connector input: credential ids', () => {
   const input = (env_entry_id: string) => ({ kind: 'MONGODB', name: 'Pods', environment: 'STAGING', env_entry_id, config: {} });
   it('accepts an entry id, the reserved ids, and empty (left to the per-kind checks)', async () => {
-    for (const id of ['64b7f0c2a1b2c3d4e5f60718', 'server', 'production', 'staging', 'duncit', 'oauth', '']) {
+    for (const id of ['64b7f0c2a1b2c3d4e5f60718', 'server', 'production', 'staging', 'lite-production', 'lite-staging', 'duncit', 'oauth', '']) {
       await expect(validate(connectorInputSchema, input(id))).resolves.toMatchObject({ env_entry_id: id });
     }
   });

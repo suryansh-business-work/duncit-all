@@ -1,12 +1,12 @@
 import { logs } from '@observability/log';
-import { INTEL_ENVIRONMENTS, type IntelConnectorKind, type IntelEnvironment } from '../intel.constants';
-import { builtinDatabaseEntry, DATABASE_ENTRY, DUNCIT_MCP_ENTRY, SERVER_DATABASE_ENTRY, serverEnvironment } from './intel.builtin';
+import type { IntelConnectorKind, IntelEnvironment } from '../intel.constants';
+import { BUILTIN_DATABASES, builtinDatabase, builtinDatabaseEntry, DUNCIT_MCP_ENTRY, SERVER_DATABASE_ENTRY, serverEnvironment } from './intel.builtin';
 import { IntelConnectorModel } from './intelConnector.model';
 
 /**
  * The sources Intel connects by itself — nothing is added in Settings:
- * - production's and staging's databases, each one this server can reach
- *   (intel.builtin): read-only, and with no collection permitted until an
+ * - Duncit's and Duncit Lite's databases, production and staging, each one
+ *   this server can reach (intel.builtin): read-only, and with no collection permitted until an
  *   admin picks them (deny by default: these databases also hold sign-in,
  *   payment and secret data);
  * - Duncit MCP, this server's own, run in-process: its tools run as each
@@ -23,13 +23,10 @@ interface AutoConnector {
   config: Record<string, unknown>;
 }
 
-const DATABASE_NAME: Record<IntelEnvironment, string> = { PRODUCTION: 'Production database', STAGING: 'Staging database' };
-
 export function autoConnectors(): AutoConnector[] {
-  const databases = INTEL_ENVIRONMENTS.flatMap((environment): AutoConnector[] => {
-    const entry = builtinDatabaseEntry(environment);
-    if (!entry) return [];
-    return [{ kind: 'MONGODB', env_entry_id: entry.id, name: DATABASE_NAME[environment], environment, config: { database: '', collections: [], access_mode: 'READ_ONLY' } }];
+  const databases = BUILTIN_DATABASES.flatMap((db): AutoConnector[] => {
+    if (!builtinDatabaseEntry(db.id)) return [];
+    return [{ kind: 'MONGODB', env_entry_id: db.id, name: db.card, environment: db.environment, config: { database: '', collections: [], access_mode: 'READ_ONLY' } }];
   });
   return [...databases, { kind: 'MCP', env_entry_id: DUNCIT_MCP_ENTRY, name: 'Duncit MCP', environment: serverEnvironment(), config: {} }];
 }
@@ -38,10 +35,10 @@ let ensured: Promise<void> | null = null;
 
 /** True once done; false while this server's own database is not connected yet (try again later). */
 async function provision(): Promise<boolean> {
-  const own = serverEnvironment();
-  if (!builtinDatabaseEntry(own)) return !process.env.MONGO_URI?.trim();
+  const own = builtinDatabase(SERVER_DATABASE_ENTRY);
+  if (!own || !builtinDatabaseEntry(own.id)) return !process.env.MONGO_URI?.trim();
   // Connectors made on the older reserved id are this server's own database.
-  await IntelConnectorModel.updateMany({ kind: 'MONGODB', env_entry_id: SERVER_DATABASE_ENTRY }, { $set: { env_entry_id: DATABASE_ENTRY[own], environment: own } });
+  await IntelConnectorModel.updateMany({ kind: 'MONGODB', env_entry_id: SERVER_DATABASE_ENTRY }, { $set: { env_entry_id: own.id, environment: own.environment } });
   for (const c of autoConnectors()) {
     const res = await IntelConnectorModel.updateOne(
       { kind: c.kind, env_entry_id: c.env_entry_id },

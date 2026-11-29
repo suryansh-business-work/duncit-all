@@ -2666,8 +2666,18 @@ jobs:
           # feeds link to, and the main API a "Sign in with Duncit" code is
           # proved against. Service credentials (SMTP, ImageKit, Google) live
           # in the Lite console's Environment page, not here.
+          LITE_STAGING_DB_NAME="duncit-lite-staging"
           LITE_DB_NAME="duncit-lite"
-          if [ "${{ env.DEPLOY_ENV }}" = "staging" ]; then LITE_DB_NAME="duncit-lite-staging"; fi
+          if [ "${{ env.DEPLOY_ENV }}" = "staging" ]; then LITE_DB_NAME="${LITE_STAGING_DB_NAME}"; fi
+          # Duncit Intel connects Lite's databases by itself (server
+          # modules/ai/intel/connectors/intel.builtin): this stack's own Lite
+          # database, and on production staging's as well. Names only: with no
+          # LITE_MONGO_URI secret Lite uses this stack's MONGO_URI, so the API
+          # reaches them over its own connection (grants: infra/mongo/README.md).
+          cat >> /tmp/server.env <<EOF
+          LITE_MONGO_DB_NAME=${LITE_DB_NAME}
+          STAGING_LITE_MONGO_DB_NAME=${LITE_STAGING_DB_NAME}
+          EOF
           cat > /tmp/lite.env <<EOF
           NODE_ENV=production
           APP_ENV=${{ env.DEPLOY_ENV }}

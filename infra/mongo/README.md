@@ -20,6 +20,26 @@ db.grantRolesToUser("duncit_prod", [{ role: "readWrite", db: "duncit-lite" }])
 db.grantRolesToUser("duncit_staging", [{ role: "readWrite", db: "duncit-lite-staging" }])
 ```
 
+## Duncit Intel's databases
+
+Intel (intel.duncit.com) connects these by itself over the API's own `MONGO_URI`
+(`server/src/modules/ai/intel/connectors/intel.builtin.ts`), so it needs no secret
+of its own:
+
+| Stack | Databases Intel reaches | Through |
+| --- | --- | --- |
+| production | `test`, `duncit-staging`, `duncit-lite`, `duncit-lite-staging` | `duncit_prod` |
+| staging | `duncit-staging`, `duncit-lite-staging` (never production) | `duncit_staging` |
+
+`duncit_prod` already has `test`, `duncit-staging` and `duncit-lite`. Staging's Lite
+database needs one grant, or the production Lite · Staging card cannot list its
+collections. Intel only reads by default, so `read` is enough:
+
+```js
+// mongosh as root, in the admin database. No restart.
+db.grantRolesToUser("duncit_prod", [{ role: "read", db: "duncit-lite-staging" }])
+```
+
 ## Monitoring role for Tech → Database → Info
 
 The Info page lists every database the user can read, its stats and the

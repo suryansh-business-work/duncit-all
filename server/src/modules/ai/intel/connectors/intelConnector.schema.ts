@@ -56,11 +56,12 @@ export const connectorInputSchema = z
     kind: z.enum(INTEL_CONNECTOR_KINDS),
     name: z.string().trim().min(2, 'Name is required').max(80),
     environment: z.enum(INTEL_ENV_CHOICES),
-    // A Tech portal entry id, or a reserved id: `production` / `staging` (the built-in
-    // databases; `server` is the older id for this server's own), `duncit` (this
-    // server's MCP) or `oauth` (a Gmail account connected with Google). Empty is
-    // left to the per-kind checks (a Google-connected mailbox names its account).
-    env_entry_id: z.string().trim().regex(/^(?:[a-f0-9]{24}|server|production|staging|duncit|oauth)?$/i, 'Choose a Tech portal entry'),
+    // A Tech portal entry id, or a reserved id: `production` / `staging` /
+    // `lite-production` / `lite-staging` (the built-in databases; `server` is the
+    // older id for this server's own), `duncit` (this server's MCP) or `oauth` (a
+    // Gmail account connected with Google). Empty is left to the per-kind checks
+    // (a Google-connected mailbox names its account).
+    env_entry_id: z.string().trim().regex(/^(?:[a-f0-9]{24}|server|production|staging|lite-production|lite-staging|duncit|oauth)?$/i, 'Choose a Tech portal entry'),
     enabled: z.boolean().default(true),
     config: z.record(z.string(), z.unknown()).default({}),
   })

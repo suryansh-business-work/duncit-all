@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
 import { HostPodsSection } from '@/components/public-page/HostPodsSection';
@@ -65,9 +65,10 @@ describe('HostPodsSection', () => {
     mockRequest.mockResolvedValue({ pods: [] });
     renderWithProviders(<HostPodsSection hostUserId="h1" name="Asha" ownPage={false} />);
     expect(await screen.findByTestId('request-event-card')).toHaveTextContent('HOST:h1:Asha');
-    expect(screen.getByTestId('host-page-no-pods')).toHaveTextContent(
-      'No pods yet. Check back soon.',
-    );
+    // The empty state draws an icon glyph beside its line, so read the line itself.
+    expect(
+      within(screen.getByTestId('host-page-no-pods')).getByText('No pods yet. Check back soon.'),
+    ).toBeOnTheScreen();
   });
 
   it('never offers the host a request of themselves on their own page', async () => {

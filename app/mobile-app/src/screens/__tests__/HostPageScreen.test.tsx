@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { HostPageScreen } from '@/screens/HostPageScreen';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -92,9 +92,9 @@ describe('HostPageScreen', () => {
   it('says the page is not available for an account that is not a host', async () => {
     answer(host({ is_host: false }));
     renderWithProviders(<HostPageScreen />);
-    expect(await screen.findByTestId('host-page-not-found')).toHaveTextContent(
-      'This host page is not available.',
-    );
+    // The empty state draws an icon glyph beside its line, so read the line itself.
+    const notFound = await screen.findByTestId('host-page-not-found');
+    expect(within(notFound).getByText('This host page is not available.')).toBeOnTheScreen();
   });
 
   it('says the page is not available for a handle nobody has', async () => {
@@ -107,9 +107,10 @@ describe('HostPageScreen', () => {
   it('offers a retry when the host cannot be read, and shows the page once it can', async () => {
     mockRequest.mockRejectedValueOnce(new Error('offline'));
     renderWithProviders(<HostPageScreen />);
-    expect(await screen.findByTestId('host-page-error')).toHaveTextContent(
-      /couldn't load this page/,
-    );
+    const failed = await screen.findByTestId('host-page-error');
+    expect(
+      within(failed).getByText("We couldn't load this page. Please try again."),
+    ).toBeOnTheScreen();
     answer(host());
     fireEvent.press(screen.getByText('Retry'));
     await waitFor(() => expect(screen.getByTestId('host-page-name')).toHaveTextContent('Asha Rao'));

@@ -14,13 +14,23 @@ managed manually on the host.
 This folder holds the Duncit-specific bits:
 
 - [`docker-compose.override.yaml`](./docker-compose.override.yaml) — memory caps so
-  SignOz cannot starve the other stacks on this shared 2-vCPU / ~8 GB box. Auto-merged
-  by `docker compose up` when copied next to the upstream compose.
+  SignOz cannot starve the other stacks on the shared host. Auto-merged by
+  `docker compose up` when copied next to the upstream compose.
+
+## Which logs reach SignOz: warnings and errors, chosen in the code
+
+Every Duncit surface (server, mWeb, the apps, the portals, the websites) logs through
+`@duncit/logs`; client records reach SignOz through the server's `POST /logs`. The one
+place records leave for SignOz is `emitStructured` in `server/src/observability/log.ts`,
+and it ships **only `warn` and `error`** — the level each call site picked. debug and info
+stay on the console (and in Mongo when an admin selects those levels in Tech → Telemetry
+Settings). The collector runs upstream's config unchanged: nothing is filtered there.
+Only Duncit sends to this SignOz; Exyconn has no OTLP settings.
 
 ## First-time install
 
 ```bash
-ssh root@148.135.136.107
+ssh root@187.126.112.212
 
 # 1. Clone upstream (skip if /opt/signoz already exists)
 git clone https://github.com/signoz/signoz.git /opt/signoz
@@ -32,9 +42,11 @@ sed -i 's|- "8080:8080"|- "127.0.0.1:2021:8080"|' docker-compose.yaml
 sed -i 's|- "4317:4317"|- "127.0.0.1:4317:4317"|' docker-compose.yaml
 sed -i 's|- "4318:4318"|- "127.0.0.1:4318:4318"|' docker-compose.yaml
 
-# 3. Drop in the memory caps (from this repo folder) so Compose auto-merges them.
-#    Copy signoz/docker-compose.override.yaml here:
-#      scp signoz/docker-compose.override.yaml root@148.135.136.107:/opt/signoz/deploy/docker/
+# 3. Drop in the overrides (from this repo folder) so Compose auto-merges them:
+#      scp signoz/docker-compose.override.yaml root@187.126.112.212:/opt/signoz/deploy/docker/
+#    If the Duncit servers are already running, they hold an empty signoz-net
+#    (start-stacks.sh creates it when SignOz is missing): disconnect them, remove
+#    it, `docker compose up -d`, then `docker network connect signoz-net <server>`.
 
 # 4. Start
 docker compose up -d
@@ -68,7 +80,7 @@ docker compose down -v         # stop + delete all telemetry data
 
 ## Resource note
 
-This box is below SignOz's recommended spec (2 vCPU vs recommended 4+). The
-memory caps protect the other services, but ClickHouse can be OOM-killed under
-heavy ingestion — watch `docker stats` and `free -h` after enabling, and raise
-`clickhouse` `mem_limit` (or move SignOz to a dedicated host) if it restarts.
+The KVM8 host (8 vCPU / 31 GB) is above SignOz's recommended spec. The memory caps
+(ClickHouse 4 GB, SignOz and the collector 1 GB each, ZooKeeper 512 MB) still keep it
+from starving the production stacks; shipping only warnings and errors keeps ClickHouse small.
+Watch `docker stats --no-stream | grep signoz` if ingestion grows.

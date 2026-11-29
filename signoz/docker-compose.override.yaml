@@ -1,4 +1,4 @@
-# Duncit memory caps for the self-hosted SignOz stack.
+# Duncit overrides for the self-hosted SignOz stack.
 #
 # SignOz is cloned from upstream at /opt/signoz on the VPS (it is NOT part of the
 # duncit docker-compose stack). Docker Compose auto-merges this file when it is
@@ -6,18 +6,19 @@
 #   /opt/signoz/deploy/docker/docker-compose.override.yaml
 # and you run `docker compose up -d` from that directory.
 #
-# Why only mem_limit here: this box is a shared 2-vCPU / ~8 GB VPS already
-# running ~35 containers across several projects. These caps stop ClickHouse and
-# friends from starving the other production services. Port rebinding (UI ->
-# 127.0.0.1:2021, OTLP -> 127.0.0.1) is applied directly to the base compose
-# instead of here because Compose *concatenates* `ports` across files rather
-# than replacing them — see README.md.
+# Memory caps, so ClickHouse and friends never starve the production stacks
+# sharing the host (KVM8: 8 vCPU / 31 GB, ~150 containers). The collector runs
+# upstream's config untouched: which levels reach SigNoz (warn + error) is
+# decided in the code, in server/src/observability/log.ts.
+# Port rebinding (UI -> 127.0.0.1:2021, OTLP -> 127.0.0.1) is applied directly to
+# the base compose instead of here because Compose *concatenates* `ports` across
+# files rather than replacing them — see README.md.
 services:
   clickhouse:
-    mem_limit: 2g
+    mem_limit: 4g
   signoz:
     mem_limit: 1g
   otel-collector:
-    mem_limit: 768m
+    mem_limit: 1g
   zookeeper-1:
     mem_limit: 512m

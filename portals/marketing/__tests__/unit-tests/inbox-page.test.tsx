@@ -286,14 +286,20 @@ describe('InboxPage — the intro', () => {
 });
 
 describe('InboxPage — New message', () => {
+  // Waits for the accounts it can send from: the button is off until they are read.
   const openDialog = async () => {
     const button = screen.getByTestId('inbox-new-message');
-    // The accounts it can send from are not read yet.
-    expect(button).toBeDisabled();
     await waitFor(() => expect(button).toBeEnabled());
     fireEvent.click(button);
     return screen.findByRole('dialog', { name: 'New message' });
   };
+
+  it('stays off until the accounts it can send from are read', async () => {
+    renderPage('/social/inbox', [inboxSummaryMock(), dmSummaryMock(), inboxSetupMock()]);
+    const button = screen.getByTestId('inbox-new-message');
+    expect(button).toBeDisabled();
+    await waitFor(() => expect(button).toBeEnabled());
+  });
 
   it('sends to a person by ID, says so, opens the conversation it went into and reads the queue counts again', async () => {
     const thread = makeThread({}, { id: 'dm7', unread_count: 0 });

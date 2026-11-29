@@ -74,6 +74,8 @@ describe('logs core loggers', () => {
     expect(sink[1]).toMatchObject({ app: 'website', portal: 'duncit', level: 'warn' });
     logs.mobileApp.info('feed', 'Story');
     expect(sink[2].app).toBe('mobileApp');
+    logs.crmApp.warn('crm-app/leads', 'LeadList');
+    expect(sink[3].app).toBe('crmApp');
   });
 });
 

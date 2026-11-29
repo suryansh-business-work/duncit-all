@@ -6,6 +6,7 @@ const logs = vi.hoisted(() => ({
   configureLogs: vi.fn(),
   httpTransport: vi.fn(() => 'transport'),
   createLogger: vi.fn(() => ({ error: vi.fn(), warn: vi.fn() })),
+  toPortalKey: vi.fn(),
 }));
 
 vi.mock('@fontsource/nunito/400.css', () => ({}));
@@ -13,7 +14,12 @@ vi.mock('@fontsource/nunito/600.css', () => ({}));
 vi.mock('@fontsource/nunito/700.css', () => ({}));
 vi.mock('@fontsource/nunito/800.css', () => ({}));
 vi.mock('react-dom/client', () => ({ default: { createRoot: createRootSpy }, createRoot: createRootSpy }));
-vi.mock('@duncit/logs', () => logs);
+vi.mock('@duncit/logs', async (importOriginal) => {
+  // The real key mapping, so the assertions prove which portal name logs carry.
+  const actual = await importOriginal<typeof import('@duncit/logs')>();
+  logs.toPortalKey.mockImplementation(actual.toPortalKey);
+  return logs;
+});
 
 const sessionSocket = vi.hoisted(() => ({ factory: null as (() => unknown) | null }));
 vi.mock('@duncit/user-context', async (importOriginal) => ({
@@ -116,6 +122,20 @@ describe('mountPortal', () => {
     expect(isAuthed()).toBe(false);
     localStorage.setItem('tok_key', '1');
     expect(isAuthed()).toBe(true);
+  });
+
+  it('logs a portal mounted under a short key with its PORTALS name', async () => {
+    const root = document.createElement('div');
+    root.id = 'root';
+    document.body.appendChild(root);
+
+    mountPortal(baseOpts({ config: { key: 'partners', name: 'Partners', tokenKey: 'tok_key', colorModeKey: 'cm' } }));
+
+    expect(logs.configureLogs).toHaveBeenCalledWith('transport', { platform: 'web', portal: 'partners-app' });
+    await mounted();
+    expect(logs.createLogger).toHaveBeenCalledWith('portal', 'partners-app');
+    // The boundary's surface stays the mount key — only the log identity is mapped.
+    expect(renderSpy.mock.calls[0][0].props.children.props).toMatchObject({ surface: 'partners', scope: 'root' });
   });
 
   it("layers the portal's own copy over the shell chrome bundle", async () => {

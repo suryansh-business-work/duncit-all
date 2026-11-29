@@ -19,7 +19,7 @@ import {
 } from '@duncit/user-context';
 import { useTranslation } from './i18n/useTranslation';
 import { DuncitThemeProvider } from '@duncit/theme';
-import { configureLogs, createLogger, httpTransport } from '@duncit/logs';
+import { configureLogs, createLogger, httpTransport, toPortalKey } from '@duncit/logs';
 import { DuncitErrorBoundary } from '@duncit/ui';
 import { getOrCreateDuid } from '@duncit/user-core';
 import { startWebShortLinkAttribution } from '@duncit/utils';
@@ -80,8 +80,9 @@ export function mountPortal(opts: MountPortalOptions): void {
 
   // Ship structured, file-level logs to SignOz (via the server /logs ingest).
   // environment + url + host are auto-detected from the browser at each call.
-  // `portal: config.key` stamps the portal identity on every log — including
-  // shared/generic loggers — so the telemetry Bugs view can slice by portal.
+  // `portal` stamps the portal identity on every log — including shared/generic
+  // loggers — so the telemetry Bugs view and SigNoz dashboards slice by portal.
+  // toPortalKey: the PORTALS name, so `partners` and `partners-app` never split.
   //
   // The session token and device id ride along as headers, exactly as on a
   // GraphQL call, so the server can attribute the log to the operator who was
@@ -91,7 +92,7 @@ export function mountPortal(opts: MountPortalOptions): void {
       getToken: () => localStorage.getItem(config.tokenKey),
       getDeviceId: getOrCreateDuid,
     }),
-    { platform: 'web', portal: config.key },
+    { platform: 'web', portal: toPortalKey(config.key) },
   );
 
   // Short-link attribution: every portal is a *.duncit.com destination a
@@ -164,7 +165,7 @@ export function mountPortal(opts: MountPortalOptions): void {
     // screen — so nothing in a console can end on a white screen.
     ReactDOM.createRoot(mountNode).render(
       <React.StrictMode>
-        <DuncitErrorBoundary logger={createLogger('portal', config.key)} surface={config.key} scope="root">
+        <DuncitErrorBoundary logger={createLogger('portal', toPortalKey(config.key))} surface={config.key} scope="root">
         <ApolloProvider client={apolloClient}>
           <ShellRuntimeProvider graphqlUrl={graphqlUrl} tokenKey={config.tokenKey}>
             <UserProvider isAuthed={isAuthed} loadUser={loadUser} storageKey={userStorageKey ?? `${config.key}_user`}>

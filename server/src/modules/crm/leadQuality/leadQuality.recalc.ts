@@ -20,6 +20,7 @@ export interface StartRecalcInput {
   entity_type: QualityLeadType;
   trigger: ScoreTrigger;
   external?: boolean;
+  deep?: boolean;
   only_unscored?: boolean;
   ids?: readonly string[];
 }
@@ -29,7 +30,8 @@ export async function startRecalc(actor: JobActor, input: StartRecalcInput): Pro
   const params: RecalcParams = {
     entity_type: input.entity_type,
     trigger: input.trigger,
-    external: input.external === true,
+    external: input.external === true || input.deep === true,
+    deep: input.deep === true,
     only_unscored: input.only_unscored === true,
   };
   const ids = [...(input.ids ?? [])];

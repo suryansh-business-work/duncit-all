@@ -10,6 +10,22 @@ export const leadQualityTypeDefs = /* GraphQL */ `
     GOOGLE_MAPS_LISTING
     GOOGLE_REVIEWS_MIN
     WEBSITE_REACHABLE
+    "Recent posts the account itself organised or co-hosted (threshold: posts). Promotions of other organisers never count."
+    INSTAGRAM_EVENT_POSTS
+    "Own event posts naming a price or a booking link (threshold: posts)."
+    INSTAGRAM_TICKETED_EVENTS
+    "Recent posts with a hashtag naming the lead's city or locality (threshold: posts)."
+    INSTAGRAM_LOCAL_HASHTAGS
+    "The bio, or at least two recent posts, name the lead's city."
+    INSTAGRAM_CITY_MATCH
+    "A booking or registration link in the bio or the account's own event posts."
+    INSTAGRAM_BOOKING_LINK
+    "Engagement rate over recent posts with no anomaly (threshold: hundredths of a percent, 150 = 1.50%)."
+    INSTAGRAM_ENGAGEMENT_RATE
+    "Posts in the last 90 days (threshold: posts)."
+    INSTAGRAM_POSTING_CONSISTENCY
+    "Recent posts naming a collaboration with another account (threshold: posts)."
+    INSTAGRAM_COLLABORATIONS
   }
 
   "VERIFIED earns the item's points; PENDING (unknown) and FAILED (checked, not met) earn none."
@@ -249,6 +265,46 @@ export const leadQualityTypeDefs = /* GraphQL */ `
     via: CrmLeadEvidenceVia!
     actor: CrmLeadQualityActor!
     decided_at: String!
+    "INSTAGRAM_BUSINESS_DISCOVERY, GOOGLE_MAPS, WEBSITE, CRM or EMAIL_VERIFIER for an automatic check; empty for a person's decision."
+    provider: String
+    "API_METRIC, RULES, DATABASE, WEB or MANUAL; empty on evidence recorded before V2."
+    method: String
+    "HIGH, MEDIUM or LOW; empty for a person's decision."
+    confidence: String
+    "The figures the decision rests on (followers, posts counted, engagement rate)."
+    observed: [CrmLeadEvidenceMetric!]
+    "Further links behind the decision, such as the post permalinks, beyond source_url."
+    sources: [String!]
+    "When the source itself was published (the newest post the decision rests on)."
+    source_published_at: String
+    "After this an automatic Instagram finding is shown as out of date; it still counts until the next check."
+    expires_at: String
+    engine_version: String
+    "The scoring model version the decision was recorded under."
+    config_version: Int
+    "Set on a person's decision when the latest automatic check disagrees with it."
+    conflict: String
+  }
+
+  type CrmLeadEvidenceMetric {
+    key: String!
+    value: String!
+  }
+
+  "What a deep verification found on the lead's Instagram for one signal. A finding never moves a score by itself."
+  type CrmLeadSocialFinding {
+    "PROFILE, CITY, OWN_EVENTS, EVENT_PROMOTIONS, TICKETED_EVENTS, BOOKING_LINK, LOCAL_HASHTAGS, COLLABORATIONS, ENGAGEMENT, POSTING or PUBLIC_CONTACT."
+    signal: String!
+    "FOUND, NOT_FOUND or REVIEW (found, but a person should look)."
+    status: String!
+    "FACT (a figure Meta returned) or INFERENCE (what the rules read in the account's own words)."
+    kind: String!
+    summary: String!
+    source_urls: [String!]!
+    confidence: String!
+    method: String!
+    "The automatic checks that read this signal."
+    related_checks: [CrmLeadQualityAutoCheck!]!
   }
 
   type CrmLeadQualityDetails {
@@ -265,6 +321,67 @@ export const leadQualityTypeDefs = /* GraphQL */ `
     "MANUAL or RESEARCH (added from a Lead Research candidate)."
     origin: String!
     config: CrmLeadQualityConfig!
+    "(verified + failed) / all items, in percent: how much of the model has been decided either way."
+    completeness_pct: Int
+    "Why the last external verification could not settle something. API problems say nothing about the lead's quality."
+    diagnostics: [SocialIntelDiagnostic!]
+    "What the last deep verification found on Instagram, signal by signal."
+    findings: [CrmLeadSocialFinding!]
+    "When the lead was last verified against Instagram."
+    intel_checked_at: String
+  }
+
+  type CrmLeadQualityPreviewChange {
+    item_key: String!
+    name: String!
+    points: Float!
+    status_before: CrmLeadEvidenceStatus!
+    status_after: CrmLeadEvidenceStatus!
+    evidence: String!
+    source_url: String!
+  }
+
+  "What a recheck would change, worked out exactly as the real one but not saved."
+  type CrmLeadQualityPreview {
+    entity_type: CrmEntityType!
+    lead_id: ID!
+    lead_name: String!
+    config_version: Int!
+    "True when the draft scoring model was used."
+    uses_draft: Boolean!
+    before: CrmLeadQualityResult
+    after: CrmLeadQualityResult!
+    score_delta: Float!
+    changes: [CrmLeadQualityPreviewChange!]!
+    skipped_checks: [String!]!
+    diagnostics: [SocialIntelDiagnostic!]!
+    findings: [CrmLeadSocialFinding!]!
+  }
+
+  type CrmLeadQualityBulkPreviewRow {
+    lead_id: ID!
+    lead_name: String!
+    score_before: Float
+    score_after: Float!
+    qualification_before: String!
+    qualification_after: String!
+  }
+
+  "Many leads against the published or draft model, from stored evidence and stored Instagram reads only (no new API calls)."
+  type CrmLeadQualityBulkPreview {
+    entity_type: CrmEntityType!
+    config_version: Int!
+    uses_draft: Boolean!
+    leads_checked: Int!
+    leads_with_instagram_reads: Int!
+    higher: Int!
+    lower: Int!
+    unchanged: Int!
+    newly_qualified: Int!
+    no_longer_qualified: Int!
+    average_before: Float
+    average_after: Float
+    top_changes: [CrmLeadQualityBulkPreviewRow!]!
   }
 
   type CrmLeadQualityScoreResponse {
@@ -454,6 +571,10 @@ export const leadQualityTypeDefs = /* GraphQL */ `
     searchCrmLeads(input: CrmLeadSearchInput!): CrmLeadSearchPage!
     "Lead quality analytics from the stored scores, for one lead type or all five."
     crmLeadQualityAnalytics(entity_type: CrmEntityType): CrmLeadQualityAnalytics!
+    "Preview score changes for one lead without saving anything. external: also run the Instagram, Google Maps and website checks; deep: read Instagram afresh with more posts; use_draft: score with the draft model."
+    previewCrmLeadQuality(entity_type: CrmEntityType!, lead_id: ID!, external: Boolean, deep: Boolean, use_draft: Boolean): CrmLeadQualityPreview!
+    "Preview the published or draft model over many leads of one type, from stored evidence and stored Instagram reads only."
+    previewCrmLeadQualityBulk(entity_type: CrmEntityType!, use_draft: Boolean, limit: Int): CrmLeadQualityBulkPreview!
   }
 
   extend type Mutation {
@@ -467,9 +588,9 @@ export const leadQualityTypeDefs = /* GraphQL */ `
     deleteCrmLeadQualityDraft(lead_type: CrmEntityType!): Boolean!
     "Record evidence decisions on a lead's quality items, then rescore it. VERIFIED needs evidence; from MCP it also needs the public source link."
     recordCrmLeadEvidence(entity_type: CrmEntityType!, lead_id: ID!, decisions: [CrmLeadEvidenceDecisionInput!]!): CrmLeadQualityScoreResponse!
-    "Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify)."
-    recalculateCrmLeadQuality(entity_type: CrmEntityType!, lead_id: ID!, external: Boolean): CrmLeadQualityScoreResponse!
+    "Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). deep: Deep Verification, reading Instagram afresh with more posts (implies external)."
+    recalculateCrmLeadQuality(entity_type: CrmEntityType!, lead_id: ID!, external: Boolean, deep: Boolean): CrmLeadQualityScoreResponse!
     "Rescore many leads in the background: the given ids, or every lead of the type when none are given."
-    recalculateCrmLeadQualityScores(entity_type: CrmEntityType!, lead_ids: [ID!], external: Boolean): CrmLeadQualityJobRef!
+    recalculateCrmLeadQualityScores(entity_type: CrmEntityType!, lead_ids: [ID!], external: Boolean, deep: Boolean): CrmLeadQualityJobRef!
   }
 `;

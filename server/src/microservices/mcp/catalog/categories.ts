@@ -315,6 +315,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
   igLeadTypeDefs: 'marketing',
+  socialIntelTypeDefs: 'marketing',
   // The one lead pipeline every source feeds, and its hand-over to the CRM.
   marketingLeadTypeDefs: 'marketing',
   // Outreach › Sequences: multi-step outreach to leads, stopped by a reply or an opt-out.

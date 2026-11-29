@@ -33,6 +33,7 @@ export const SCORE_TRIGGERS = ['CREATE', 'UPDATE', 'EVIDENCE', 'RECALCULATE', 'C
 export type ScoreTrigger = (typeof SCORE_TRIGGERS)[number];
 
 const actorSchema = new Schema({ id: { type: String, default: null }, name: { type: String, default: '' } }, { _id: false });
+const observedSchema = new Schema({ key: { type: String, required: true }, value: { type: String, default: '' } }, { _id: false });
 
 const subCriterionSchema = new Schema(
   {
@@ -106,6 +107,22 @@ const evidenceSchema = new Schema(
     via: { type: String, enum: EVIDENCE_VIA, required: true },
     actor: { type: actorSchema, default: () => ({}) },
     decided_at: { type: Date, required: true },
+    // Provenance (V2, additive — evidence recorded before it simply has the defaults).
+    /** The source that settled it: INSTAGRAM_BUSINESS_DISCOVERY, GOOGLE_MAPS, WEBSITE, CRM, EMAIL_VERIFIER; '' for a person. */
+    provider: { type: String, default: '' },
+    method: { type: String, default: '' },
+    confidence: { type: String, default: '' },
+    observed: { type: [observedSchema], default: [] },
+    /** Further links behind the decision (post permalinks), beyond source_url. */
+    sources: { type: [String], default: [] },
+    /** When the source itself was published (the newest post it rests on). */
+    source_published_at: { type: Date, default: null },
+    /** After this an automatic Instagram finding is shown as out of date (it still counts until the next check). */
+    expires_at: { type: Date, default: null },
+    engine_version: { type: String, default: '' },
+    config_version: { type: Number, default: null },
+    /** A person's decision the latest automatic check disagrees with — kept, flagged for a second look. */
+    conflict: { type: String, default: '' },
   },
   { _id: false }
 );
@@ -125,6 +142,12 @@ const qualitySchema = new Schema(
     candidate_id: { type: String, default: null },
     /** Bumped on every write; a writer holding an older revision re-reads and retries. */
     revision: { type: Number, default: 0 },
+    // Social Intelligence (V2, additive): the last external verification of this lead.
+    /** Why the last external verification could not settle something (sanitised; no tokens). Replaced on every external run. */
+    diagnostics: { type: [Schema.Types.Mixed], default: [] },
+    /** What the last deep verification found on Instagram, signal by signal. */
+    findings: { type: [Schema.Types.Mixed], default: [] },
+    intel_checked_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }, minimize: false }
 );

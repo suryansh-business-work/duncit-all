@@ -38,11 +38,34 @@ export const AUTO_CHECKS = [
   'GOOGLE_MAPS_LISTING',
   'GOOGLE_REVIEWS_MIN',
   'WEBSITE_REACHABLE',
+  // Social Intelligence: read from the profile's recent posts (Business Discovery).
+  'INSTAGRAM_EVENT_POSTS',
+  'INSTAGRAM_TICKETED_EVENTS',
+  'INSTAGRAM_LOCAL_HASHTAGS',
+  'INSTAGRAM_CITY_MATCH',
+  'INSTAGRAM_BOOKING_LINK',
+  'INSTAGRAM_ENGAGEMENT_RATE',
+  'INSTAGRAM_POSTING_CONSISTENCY',
+  'INSTAGRAM_COLLABORATIONS',
 ] as const;
 export type AutoCheck = (typeof AUTO_CHECKS)[number];
 
-/** The checks that compare against a number the admin sets (followers, days, reviews). */
-export const THRESHOLD_CHECKS: readonly AutoCheck[] = ['INSTAGRAM_FOLLOWERS_MIN', 'INSTAGRAM_RECENT_POST_DAYS', 'GOOGLE_REVIEWS_MIN'];
+/**
+ * The checks that compare against a number the admin sets: followers, days,
+ * reviews, posts counted in the recent sample, and the engagement rate in
+ * hundredths of a percent (150 = 1.50%).
+ */
+export const THRESHOLD_CHECKS: readonly AutoCheck[] = [
+  'INSTAGRAM_FOLLOWERS_MIN',
+  'INSTAGRAM_RECENT_POST_DAYS',
+  'GOOGLE_REVIEWS_MIN',
+  'INSTAGRAM_EVENT_POSTS',
+  'INSTAGRAM_TICKETED_EVENTS',
+  'INSTAGRAM_LOCAL_HASHTAGS',
+  'INSTAGRAM_ENGAGEMENT_RATE',
+  'INSTAGRAM_POSTING_CONSISTENCY',
+  'INSTAGRAM_COLLABORATIONS',
+];
 
 export const BAND_TONES = ['success', 'warning', 'error'] as const;
 export type BandTone = (typeof BAND_TONES)[number];
@@ -221,7 +244,7 @@ function checkAutoCheck(item: { auto_check: AutoCheck; threshold: number | null 
   if (needsThreshold && (threshold === null || !Number.isInteger(threshold) || threshold < 1 || threshold > MAX_THRESHOLD)) {
     issues.push(issue(`${path}.threshold`, 'THRESHOLD_REQUIRED', `This check needs a whole-number threshold from 1 to ${MAX_THRESHOLD}.`, MAX_THRESHOLD));
   } else if (!needsThreshold && threshold !== null) {
-    issues.push(issue(`${path}.threshold`, 'THRESHOLD_UNUSED', 'Only the follower, recent-post and review checks take a threshold.'));
+    issues.push(issue(`${path}.threshold`, 'THRESHOLD_UNUSED', 'This check does not take a threshold; clear it.'));
   }
 }
 

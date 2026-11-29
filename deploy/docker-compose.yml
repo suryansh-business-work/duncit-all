@@ -26,6 +26,9 @@ services:
       # Same reasoning as APP_BUILDS_DIR: the image WORKDIR is /app/server, so the
       # cwd-relative default would resolve inside the app instead of the mount.
       DB_BACKUPS_DIR: /app/db-backups
+      # Same reasoning again: uploads over ImageKit's 20 MiB ceiling land on the
+      # bind mount below, not inside the container.
+      VPS_MEDIA_DIR: /app/vps-media
     ports:
       - "127.0.0.1:2001:2001"
     volumes:
@@ -37,6 +40,9 @@ services:
       # anything over 20 MiB, which a release APK always is — so they live on
       # the host and nginx serves them straight from this directory.
       - /opt/duncit/app-builds:/app/app-builds
+      # The VPS media store: uploads over ImageKit's 20 MiB ceiling. On the host
+      # so a redeploy keeps them; nginx serves them inline at server.duncit.com/media/.
+      - /opt/duncit/vps-media:/app/vps-media
       # Database backup archives. On the host rather than in the container so a
       # redeploy cannot take the backups with it. NOT served by nginx, unlike
       # app-builds above — an archive is the whole database in one file, so the
@@ -360,6 +366,14 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2049:8080"
+
+  # The Uploads console (uploads.duncit.com).
+  uploads:
+    image: ${DOCKERHUB_USERNAME}/duncit-uploads:${IMAGE_TAG:-latest}
+    container_name: duncit-uploads
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2050:8080"
 
   # The Targets console (targets.duncit.com).
   targets:

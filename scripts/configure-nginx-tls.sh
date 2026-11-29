@@ -31,8 +31,13 @@
 #   configure-nginx-tls.sh <site> <vhost-source> <cert-name> "<core domains>" "<dns-gated domains>"
 #
 #   core       — hostnames with stable DNS; the certificate must cover them.
-#   dns-gated  — newer hostnames, folded in only once their DNS resolves, so a
-#                not-yet-created A record cannot fail the all-or-nothing cert.
+#   dns-gated  — newer hostnames, folded in only once their DNS resolves to this
+#                host, so a missing A record (or one still pointing at another
+#                box) cannot fail the all-or-nothing cert.
+#
+# A server_name in the vhost that is on neither list is added to the dns-gated
+# set with a warning, so a new portal whose hostname was left off the workflow's
+# lists still gets HTTPS instead of falling through to another site's cert.
 set -euo pipefail
 
 SITE=$1
@@ -143,14 +148,55 @@ fi
 $SUDO install -m 644 "$SOURCE" "$AVAILABLE"
 $SUDO ln -sf "$AVAILABLE" "$ENABLED"
 
+# Every hostname the vhost serves, one per line (no catch-all `_`, no wildcards).
+vhost_names() {
+  sed -nE 's/^[[:space:]]*server_name[[:space:]]+([^;]*);.*/\1/p' "$SOURCE" | tr -s ' \t' '\n' | { grep -vE '^(_|)$|\*' || true; } | sort -u
+}
+
+# The addresses a hostname resolves to, space separated ("" when it does not resolve).
+addresses_of() {
+  { getent ahosts "$1" 2>/dev/null || true; } | awk '{print $1}' | sort -u | tr '\n' ' '
+}
+
+# Addresses that mean "this box": its own interfaces plus whatever the
+# certificate's primary hostname resolves to (that one is served here, and it
+# also covers a host whose public address is NAT-ed and not on an interface).
+HERE=" $(hostname -I 2>/dev/null || true) $(addresses_of "$CERT_NAME") "
+
+# 0 = resolves to this box, 1 = does not resolve, 2 = resolves somewhere else.
+# Let's Encrypt checks HTTP-01 on whatever the A record names, so a record left
+# on the old VPS after a migration would fail the whole set, not just that name.
+dns_state() {
+  local resolved address
+  resolved=$(addresses_of "$1")
+  [ -n "${resolved// /}" ] || return 1
+  [ -n "${HERE// /}" ] || return 0
+  for address in $resolved; do
+    case "$HERE" in *" $address "*) return 0 ;; esac
+  done
+  return 2
+}
+
 read -r -a CORE <<< "$CORE_DOMAINS"
+for name in $(vhost_names); do
+  case " $CORE_DOMAINS $GATED_DOMAINS " in
+    *" $name "*) ;;
+    *)
+      echo "::warning::$name is in $SOURCE but on neither certbot list — adding it as DNS-gated; add it to the workflow's list"
+      GATED_DOMAINS="$GATED_DOMAINS $name"
+      ;;
+  esac
+done
+
 ALL=("${CORE[@]}")
 for domain in $GATED_DOMAINS; do
-  if getent hosts "$domain" >/dev/null 2>&1 || host "$domain" >/dev/null 2>&1; then
-    ALL+=("$domain")
-  else
-    echo ">>> Skipping $domain in certbot (DNS not resolving yet)"
-  fi
+  state=0
+  dns_state "$domain" || state=$?
+  case "$state" in
+    0) ALL+=("$domain") ;;
+    1) echo ">>> Skipping $domain in certbot (DNS not resolving yet)" ;;
+    *) echo "::warning::Skipping $domain in certbot: it resolves to $(addresses_of "$domain")— not this host (${HERE})" ;;
+  esac
 done
 
 # The full set first. Only when it fails — a brand-new hostname that cannot

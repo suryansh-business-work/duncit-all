@@ -58,6 +58,7 @@ const PORTAL_ROLES: Record<string, string[]> = {
   loyalty: ['LOYALTY_MANAGER', 'FINANCE_MANAGER', 'FINANCE_USER'],
   tests: ['TESTS_MANAGER'],
   intel: ['INTEL_MANAGER', 'INTEL_USER'],
+  uploads: ['UPLOADS_MANAGER', 'TECH_MANAGER'],
   partners: [],
   mweb: [],
 };

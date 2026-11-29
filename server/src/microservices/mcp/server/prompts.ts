@@ -340,6 +340,43 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       ),
   },
   {
+    name: 'make_banner',
+    title: 'Make a pod banner',
+    description: 'Make a banner for a pod from its link or a search, with your own logos and photos — a Duncit banner style, or a layout this chat designs.',
+    arguments: [
+      { name: 'pod', description: 'A link to the pod (its page or short link), its id, or its title to search.' },
+      { name: 'resources', description: 'The logos, photos or background to use: Media Library names or public image links.' },
+      { name: 'size', description: 'PORTRAIT, SQUARE, STORY or LANDSCAPE.' },
+    ],
+    tools: [
+      'marketing_pod_banner_target',
+      'marketing_pod_promo_candidates',
+      'marketing_media_assets_table',
+      'marketing_add_media_asset',
+      'marketing_create_pod_banner',
+      'marketing_pod_banner_canvas',
+      'marketing_design_pod_banner',
+      'marketing_update_pod_banner',
+      'marketing_update_pod_banner_design',
+    ],
+    render: (args) => {
+      const pod = promptValue(args.pod);
+      const resources = promptValue(args.resources);
+      const size = promptValue(args.size);
+      const which = pod ? `"${pod}"` : 'I name';
+      const shape = size ? `, size ${size}` : '';
+      return lines(
+        `Help me make a banner for the pod ${which}${shape}.`,
+        resources && `Resources to use: ${resources}.`,
+        '1. Find the pod: a link or id goes to marketing_pod_banner_target; a title goes to marketing_pod_promo_candidates, then marketing_pod_banner_target with the id. If more than one pod matches, ask me which.',
+        `2. Find the resources in the Media Library with marketing_media_assets_table. Add an image I gave as a public link with marketing_add_media_asset (a name and its kind: LOGO, BACKGROUND, PHOTO or STICKER), ${META_REASON} included. Ask me about anything you cannot find; never use an image I did not name.`,
+        '3. Ask me which to use and wait for my answer: (a) a Duncit banner style — marketing_create_pod_banner with the size, style and image ids; or (b) your own layout — read marketing_pod_banner_canvas, write design_json with only the words marketing_pod_banner_target gave and what I wrote, and save it with marketing_design_pod_banner.',
+        '4. Show me the image_url and the tracking_url for the caption. For changes, use marketing_update_pod_banner (a) or marketing_update_pod_banner_design (b) on the same banner.',
+        DATA_RULE
+      );
+    },
+  },
+  {
     name: 'find_tool',
     title: 'Find the right tool',
     description: 'Find the tool for a task and explain how to call it.',

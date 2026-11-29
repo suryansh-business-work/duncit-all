@@ -8,7 +8,7 @@ import { annotationsFor } from '../../catalog/annotations';
 import { listTools } from '../../catalog/visibility';
 import type { CallSession } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
-import { instructionsFor, MCP_SERVER_VERSION, mcpServerFactory, REEL_ENGINE_RULE, REEL_EXPORT_RULE, sessionOf } from '../../server/mcp.server';
+import { BANNER_RULE, instructionsFor, MCP_SERVER_VERSION, mcpServerFactory, REEL_ENGINE_RULE, REEL_EXPORT_RULE, sessionOf } from '../../server/mcp.server';
 import { findPrompt, MCP_PROMPTS } from '../../server/prompts';
 import { recordToolCall } from '../../usage/usage.recorder';
 import { buildFixtureCatalog, caller, PODS_STAFF, PUBLIC_URL, READ_ONLY, READ_WRITE, settings } from './fixtures';
@@ -101,6 +101,24 @@ describe('instructionsFor', () => {
     expect(REEL_EXPORT_RULE).toContain('marketing_request_reel_export');
     expect(REEL_EXPORT_RULE).toContain('download_url');
     expect(REEL_EXPORT_RULE).toContain('Never make up a download link.');
+  });
+
+  it('tells the gateway and the Marketing connector how to make a pod banner, and no one else', () => {
+    expect(instructionsFor(GATEWAY_ENDPOINT)).toContain(BANNER_RULE);
+    expect(instructionsFor('marketing')).toContain(BANNER_RULE);
+    expect(instructionsFor('pods')).not.toContain(BANNER_RULE);
+    expect(instructionsFor('finance')).not.toContain('Banners:');
+  });
+
+  it('makes the banner rule ask who designs it, and keep to the pod’s own words', () => {
+    expect(BANNER_RULE).toContain('marketing_pod_banner_target');
+    expect(BANNER_RULE).toContain('marketing_add_media_asset');
+    expect(BANNER_RULE).toContain('ask the user which to use');
+    expect(BANNER_RULE).toContain('marketing_create_pod_banner');
+    expect(BANNER_RULE).toContain('marketing_design_pod_banner');
+    expect(BANNER_RULE).toContain('Never choose for them.');
+    expect(BANNER_RULE).toContain('Put only words from marketing_pod_banner_target and from the user on a banner');
+    expect(BANNER_RULE).toContain('never make up a link');
   });
 
   it('gives every client the rules on reasons, confirmation and untrusted results', () => {

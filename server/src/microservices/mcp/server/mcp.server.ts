@@ -44,6 +44,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === CRM_ENDPOINT || endpoint === MARKETING_ENDPOINT) && MOVE_LEADS_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_ENGINE_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_EXPORT_RULE,
+    (gateway || endpoint === MARKETING_ENDPOINT) && BANNER_RULE,
   ]
     .filter(Boolean)
     .join('\n');
@@ -70,6 +71,16 @@ export const REEL_ENGINE_RULE =
  */
 export const REEL_EXPORT_RULE =
   'Reel exports: to export a reel as an MP4, start a cloud render with marketing_request_reel_export (it takes a few minutes), check it with marketing_reel_export until its status is READY, then give the user its download_url. marketing_reel_exports lists every export of a reel, the ones rendered in Reel Studio too. If the status is FAILED, report its error. Never make up a download link.';
+
+/**
+ * How an agent makes a pod banner. The pod comes from a link the person pastes
+ * or a search; the pictures from the Media Library, or from public links the
+ * person gives (copied onto the CDN). Then the person picks who designs it: a
+ * Duncit banner style, or the chat writing the layout itself. Neither path
+ * spends Duncit's AI keys, so the choice is about the look, and it is theirs.
+ */
+export const BANNER_RULE =
+  "Banners: to make a banner for a pod, find the pod with marketing_pod_banner_target (a link to its page, its short link or its id) or marketing_pod_promo_candidates (search by title). Its resources are Media Library images (marketing_media_assets_table, kind LOGO, BACKGROUND, PHOTO or STICKER); add an image the user gives as a public link with marketing_add_media_asset. Then ask the user which to use — (1) a Duncit banner style: marketing_create_pod_banner with the size, style and chosen images; or (2) your own layout: read marketing_pod_banner_canvas, write design_json yourself and save it with marketing_design_pod_banner. Never choose for them. Put only words from marketing_pod_banner_target and from the user on a banner, give the user the banner's image_url, and never make up a link.";
 
 /** How to find, research and score CRM leads — given where the lead tools are listed. */
 export const LEAD_RESEARCH_RULE =

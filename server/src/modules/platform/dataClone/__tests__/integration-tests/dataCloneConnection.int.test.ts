@@ -188,10 +188,15 @@ describe('test (re-proving what is saved)', () => {
 
   it('does not stamp a verdict onto a string that was replaced while it was being proved', async () => {
     await service.save('PRODUCTION', { uri: REAL_URI, database: 'duncit_a' });
-    const proving = service.test('PRODUCTION');
-    await DataCloneConnectionModel.updateOne({ role: 'PRODUCTION' }, { $set: { database: 'duncit_replaced', connected: false } });
-    await proving;
-    expect((await DataCloneConnectionModel.findOne({ role: 'PRODUCTION' }).lean())?.connected).toBe(false);
+    const realConnect = mongo.MongoClient.prototype.connect;
+    // Replaced from inside the probe: after the saved values were read, before the verdict is written.
+    const connect = jest.spyOn(mongo.MongoClient.prototype, 'connect').mockImplementationOnce(async function replaceThenConnect(this: mongo.MongoClient) {
+      await DataCloneConnectionModel.updateOne({ role: 'PRODUCTION' }, { $set: { database: 'duncit_replaced', connected: false } });
+      return realConnect.call(this);
+    });
+    await service.test('PRODUCTION');
+    expect(connect).toHaveBeenCalledTimes(1);
+    expect(await DataCloneConnectionModel.findOne({ role: 'PRODUCTION' }).lean()).toMatchObject({ database: 'duncit_replaced', connected: false });
   });
 });
 

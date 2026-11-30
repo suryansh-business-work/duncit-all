@@ -227,7 +227,7 @@ export const marketingTypeDefs = /* GraphQL */ `
     kind: AudienceListKind!
     mode: AudienceListMode!
     "CRM only."
-    lead_types: [CrmEntityType!]!
+    lead_types: [AudienceLeadType!]!
     "CRM only: how the groups below are joined."
     crm_match: AudienceRuleMatch!
     crm_groups: [CrmAudienceGroup!]!
@@ -238,6 +238,7 @@ export const marketingTypeDefs = /* GraphQL */ `
     owner: String!
     owner_user_id: ID
     filters: [AudienceListFilter!]!
+    "The free text saved with the filters; whoever is in the list matches it as well. Empty when there is none."
     search: String!
     "How many people were added to this list by hand."
     manual_member_count: Int!
@@ -259,6 +260,7 @@ export const marketingTypeDefs = /* GraphQL */ `
     "The account behind the owner name, when picked from the portal-access list."
     owner_user_id: ID
     filters: [AudienceListFilterInput!]
+    "Free text, up to 200 characters: what audienceTable was searched for. Saved with the filters."
     search: String
     "LIVE by default. It cannot be changed later."
     mode: AudienceListMode
@@ -276,28 +278,6 @@ export const marketingTypeDefs = /* GraphQL */ `
   "Server-side table page for the shared table engine (audienceListsTable)."
   type AudienceListTablePage {
     rows: [AudienceList!]!
-    total: Int!
-    page: Int!
-    page_size: Int!
-  }
-
-  "One lead a campaign was sent to. The address is masked unless the viewer may read the CRM."
-  type MarketingCampaignRecipient {
-    id: ID!
-    name: String!
-    email: String!
-    lead_type: CrmEntityType!
-    lead_id: ID!
-    "SENDING, SENT, SKIPPED (opted out) or FAILED."
-    status: String!
-    reason: String!
-    opened_at: String
-    clicked_at: String
-    created_at: String!
-  }
-
-  type MarketingCampaignRecipientPage {
-    rows: [MarketingCampaignRecipient!]!
     total: Int!
     page: Int!
     page_size: Int!
@@ -443,13 +423,42 @@ export const marketingTypeDefs = /* GraphQL */ `
     inbox: MarketingDashboardInbox!
   }
 
+  "One lead a campaign was sent to. The address is masked unless the viewer may read the CRM."
+  type MarketingCampaignRecipient {
+    id: ID!
+    name: String!
+    email: String!
+    lead_type: AudienceLeadType!
+    lead_id: ID!
+    "SENDING, SENT, SKIPPED (left out) or FAILED."
+    status: String!
+    reason: String!
+    opened_at: String
+    clicked_at: String
+    created_at: String!
+  }
+
+  type MarketingCampaignRecipientPage {
+    rows: [MarketingCampaignRecipient!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
   extend type Query {
     marketingDashboard(days: Int): MarketingDashboard!
     """
     The marketing Target Audience list. Soft-deleted accounts are always
-    excluded. Beyond the plain field filters, three filter fields are resolved
-    server-side: 'age' (translated to a date-of-birth range), 'whatsapp', and
-    'push_platform' / 'interest_category' (resolved to a user-id set).
+    excluded. Besides the account's plain fields ('gender' and 'platform_used'
+    among them), these are resolved server-side: 'age' (a date-of-birth range),
+    'whatsapp', 'push_platform', 'interest_category', 'has_booked',
+    'last_booked_at' and 'pods_attended'.
+    is_true / is_false: 'has_email', 'has_phone', 'has_whatsapp_number',
+    'email_opted_out', 'whatsapp_opted_out' (marketing), 'is_host',
+    'is_venue_owner', 'is_ecomm_partner'.
+    How long ago, in days: 'last_active', 'campaign_received',
+    'campaign_opened', 'campaign_clicked' — lte N (in the last N days), gte N
+    (not in them, or never), is_true (ever), is_false (never).
     """
     audienceTable(query: TableQueryInput): AudienceTablePage!
     "Dropdown values for the audience filters that are driven by data."
@@ -484,10 +493,10 @@ export const marketingTypeDefs = /* GraphQL */ `
     "Every variable a campaign may use, with a live sample of its value."
     marketingCampaignVariables: [MarketingCampaignVariable!]!
     marketingCampaignsTable(query: TableQueryInput): MarketingCampaignTablePage!
+    "What happened to each lead a campaign to a CRM audience was sent to. Empty for every other campaign."
+    marketingCampaignRecipientsTable(campaign_id: ID!, query: TableQueryInput): MarketingCampaignRecipientPage! @deprecated(reason: "Use campaignRecipientsTable, which has everybody a campaign was for.")
     marketingCampaignPreviewCards(type: MarketingCampaignCardType!): [MarketingCampaignPreviewCard!]!
     renderMarketingCampaign(input: MarketingCampaignPreviewInput!): MarketingCampaignRender!
-    "What happened to each lead a campaign to a CRM audience was sent to. Empty for every other campaign."
-    marketingCampaignRecipientsTable(campaign_id: ID!, query: TableQueryInput): MarketingCampaignRecipientPage!
   }
 
   extend type Mutation {

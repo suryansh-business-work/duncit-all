@@ -113,14 +113,6 @@ export const marketingResolvers = {
       requireRole(ctx, ADMIN_ROLES);
       return marketingService.table(args.query);
     },
-    marketingCampaignPreviewCards: (
-      _p: unknown,
-      args: { type: 'POD' | 'CLUB' },
-      ctx: GraphQLContext
-    ) => {
-      requireRole(ctx, ADMIN_ROLES);
-      return marketingService.previewCards(args.type);
-    },
     marketingCampaignRecipientsTable: (
       _p: unknown,
       args: { campaign_id: string; query?: TableQueryInput | null },
@@ -128,6 +120,14 @@ export const marketingResolvers = {
     ) => {
       requireCrmAudience(ctx);
       return marketingService.recipientsTable(args.campaign_id, readsContacts(ctx), args.query);
+    },
+    marketingCampaignPreviewCards: (
+      _p: unknown,
+      args: { type: 'POD' | 'CLUB' },
+      ctx: GraphQLContext
+    ) => {
+      requireRole(ctx, ADMIN_ROLES);
+      return marketingService.previewCards(args.type);
     },
     renderMarketingCampaign: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);

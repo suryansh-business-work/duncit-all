@@ -412,17 +412,18 @@ describe('adminAiChat', () => {
 });
 
 describe('aiCreateOrUpdateMjml', () => {
-  it('allows communications and CRM managers but not other users', async () => {
+  it.each(['COMMUNICATIONS_MANAGER', 'CRM_MANAGER', 'MARKETING_MANAGER'])('is for a %s', async (role) => {
     ok(JSON.stringify({ mjml: '<mjml><mj-body></mj-body></mjml>' }));
     await expect(
-      M.aiCreateOrUpdateMjml({}, { input: { prompt: 'welcome mail' } }, makeContext({ roles: ['COMMUNICATIONS_MANAGER'] }))
+      M.aiCreateOrUpdateMjml({}, { input: { prompt: 'welcome mail' } }, makeContext({ roles: [role] }))
     ).resolves.toContain('<mj-body></mj-body>');
+  });
+
+  it.each(['USER', 'MARKETING_EDITOR', 'FINANCE_MANAGER'])('is not for a %s', async (role) => {
     await expect(
-      M.aiCreateOrUpdateMjml({}, { input: { prompt: 'welcome mail' } }, makeContext({ roles: ['CRM_MANAGER'] }))
-    ).resolves.toContain('<mjml>');
-    await expect(M.aiCreateOrUpdateMjml({}, { input: { prompt: 'x' } }, plainUser())).rejects.toMatchObject({
-      extensions: { code: 'FORBIDDEN' },
-    });
+      M.aiCreateOrUpdateMjml({}, { input: { prompt: 'x' } }, makeContext({ roles: [role] }))
+    ).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+    expect(mockChat).not.toHaveBeenCalled();
   });
 
   it('requires a prompt', async () => {
@@ -494,6 +495,11 @@ describe('aiImproveRichText', () => {
       extensions: { code: 'FORBIDDEN' },
     });
     expect(mockChat).not.toHaveBeenCalled();
+  });
+
+  it('is for a marketing manager, who writes email campaigns in it', async () => {
+    ok(JSON.stringify({ html: '<p>better</p>' }));
+    expect(await M.aiImproveRichText({}, { input: { html: '<p>x</p>' } }, makeContext({ roles: ['MARKETING_MANAGER'] }))).toContain('better');
   });
 
   it.each(['   ', 'h'.repeat(20_001)])('rejects input outside 1..20,000 characters', async (html) => {

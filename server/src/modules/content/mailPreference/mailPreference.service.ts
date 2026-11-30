@@ -9,7 +9,7 @@ import {
   isOptionalMailCategory,
 } from './mailPreference.categories';
 import { MailPreferenceEventModel, MailPreferenceModel } from './mailPreference.model';
-import { REASON_WINDOW_MS, changeFields, type OptOutReason, type PreferenceChange } from './preferenceChange';
+import { REASON_WINDOW_MS, REF_CAMPAIGN, changeFields, parsePreferenceRef, type OptOutReason, type PreferenceChange } from './preferenceChange';
 
 /**
  * Who has asked not to hear from us, and about what.
@@ -87,6 +87,18 @@ function confirmByEmail(email: string): void {
       sendUnsubscribeConfirmationEmail({ to: email })
     )
     .catch((error) => logs.server.warn('mailPreference', 'confirm', { error, email }));
+}
+
+/**
+ * Tell the campaign somebody left from. Imported late, as above: a campaign
+ * reads these preferences before it sends. The person is out either way.
+ */
+function noteOnCampaign(email: string, ref?: string | null): void {
+  const from = parsePreferenceRef(ref);
+  if (from?.kind !== REF_CAMPAIGN) return;
+  import('@modules/crm/marketing/campaigns/email/email.tracking')
+    .then(({ noteUnsubscribed }) => noteUnsubscribed(from.id, email))
+    .catch((error) => logs.server.warn('mailPreference', 'noteOnCampaign', { error, campaign_id: from.id }));
 }
 
 export const mailPreferenceService = {
@@ -217,6 +229,8 @@ export const mailPreferenceService = {
       enabled,
       source: surface.source,
     });
+
+    if (!enabled && categories.includes('marketing')) noteOnCampaign(email, change.ref);
 
     // Only on the way out. Confirming an opt-IN would be an email somebody just
     // told us they wanted fewer of. Signup passes `confirm: false`: a new

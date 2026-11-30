@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import express, { Router, type RequestHandler } from 'express';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
+import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
 import { inboundWhatsapp, parseWhatsappInbound } from './automation.inbound';
 
 /**
@@ -45,7 +46,9 @@ export function buildAutomationRouter(): Router {
     const message = parseWhatsappInbound(req.body);
     if (!message) {
       // Delivery receipts and read events arrive on the same webhook; they carry no text.
-      res.status(200).json({ ok: true, ignored: true });
+      const receipt = parseReceipt(req.body);
+      res.status(200).json(receipt ? { ok: true } : { ok: true, ignored: true });
+      if (receipt) takeReceipt(receipt).catch((error) => logs.server.error('automation', 'receipt', { error }));
       return;
     }
     res.status(200).json({ ok: true });

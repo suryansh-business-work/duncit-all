@@ -45,6 +45,12 @@ afterEach(async () => {
 });
 
 describe('recording one switch', () => {
+  it('needs to know nothing of how it came about', async () => {
+    const sheet = await service.apply(EMAIL, ['marketing'], true);
+    expect(sheet.categories.find((row) => row.category === 'marketing')).toMatchObject({ enabled: true });
+    expect(await MailPreferenceEventModel.findOne({ email: EMAIL }).lean()).toMatchObject({ enabled: true, trigger: '', ref: '' });
+  });
+
   it('keeps the surface, the trigger and the message, and ties the address to its account', async () => {
     const user = await UserModel.create({ auth: { email: EMAIL }, profile: { first_name: 'Asha' } });
     const sheet = await withEmailSource({ source: 'MWEB', detail: 'mweb.duncit.com' }, () =>

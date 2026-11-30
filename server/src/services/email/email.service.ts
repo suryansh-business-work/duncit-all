@@ -167,6 +167,7 @@ async function deliver(
     subject: string;
     html: string;
     attachments?: EmailAttachment[];
+    headers?: Record<string, string>;
   },
   /**
    * A specific Tech-portal entry to send through. The CRM lets a user pick
@@ -516,6 +517,10 @@ export async function sendHtmlEmail(opts: {
    * a test send is exactly the row someone opens to ask "what did it fill in?".
    */
   vars?: Record<string, string>;
+  /** Extra headers, such as List-Unsubscribe. */
+  headers?: Record<string, string>;
+  /** False when the body is kept elsewhere: a campaign's is stored once, not once per recipient. */
+  log_html?: boolean;
 }): Promise<SendResult> {
   const startedAt = Date.now();
   const category = opts.category ?? 'marketing';
@@ -561,6 +566,7 @@ export async function sendHtmlEmail(opts: {
         subject: opts.subject,
         html,
         attachments: opts.attachments,
+        headers: opts.headers,
       },
       opts.provider_id
     );
@@ -585,7 +591,7 @@ export async function sendHtmlEmail(opts: {
       message_id: info.messageId,
       source: opts.source,
       source_detail: opts.source_detail,
-      html,
+      html: opts.log_html === false ? undefined : html,
       vars: opts.vars,
       duration_ms: Date.now() - startedAt,
     });

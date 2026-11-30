@@ -91,6 +91,22 @@ describe('logsTable', () => {
     });
   });
 
+  it('reads what was stored as nothing the same way', async () => {
+    await MailPreferenceEventModel.collection.insertOne({
+      email: 'old@x.in',
+      category: 'marketing',
+      enabled: false,
+      source: null,
+      source_detail: null,
+      trigger: null,
+      reason: null,
+      ref: null,
+      created_at: null,
+    } as never);
+    const [row] = (await analytics.logsTable()).rows;
+    expect(row).toMatchObject({ source_detail: '', trigger: '', reason: '', ref_kind: '', ref_id: '', ref_name: '', created_at: null });
+  });
+
   it('names a deleted campaign by its id, and a template by its slug', async () => {
     await event({ ref: 'campaign:gone-1', created_at: at('2026-11-20T11:00:00.000Z') });
     await event({ ref: 'template:pod-reminder', created_at: at('2026-11-20T10:00:00.000Z') });

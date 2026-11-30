@@ -1,6 +1,8 @@
 import { MarketingCampaignModel, type TrackedLinkKind } from './marketing.model';
 import { trimTrailingSlash } from '@utils/url';
-import { leadCampaignTracking } from './emailCampaign.leads';
+import { noteClicked, noteOpened, noteRead, personalUrl, unsubscribeUrl } from './campaigns/email/email.tracking';
+import { tagLink } from './campaigns/campaignUtm';
+import type { VisitorFacts } from './campaigns/campaignVisitor';
 
 /** A 1×1 transparent GIF — the smallest thing a mail client will fetch. */
 export const TRACKING_PIXEL = Buffer.from(
@@ -92,9 +94,10 @@ async function stampFirstOpen(campaignId: string, now: Date) {
 
 export const campaignTrackingService = {
   /** The pixel loaded. Counts every load, so a recipient who reads the mail
-   * twice counts twice — this is a total, not a headcount. */
-  async recordOpen(campaignId: string, now = new Date(), key?: string) {
-    await leadCampaignTracking.opened(campaignId, key, now);
+   * twice counts twice — this is a total, not a headcount. A mail server's own
+   * fetch counts for nothing. */
+  async recordOpen(campaignId: string, now = new Date(), key?: string, visitor?: VisitorFacts) {
+    if (!(await noteOpened({ campaign_id: campaignId, key, at: now, visitor, source: 'PIXEL' }))) return;
     await MarketingCampaignModel.updateOne(
       { campaign_id: campaignId },
       { $inc: { open_count: 1 }, $set: { last_opened_at: now } },
@@ -109,11 +112,11 @@ export const campaignTrackingService = {
    * increment open_count — a five-image email would otherwise report five
    * opens for one read.
    */
-  async recordImageLoad(campaignId: string, index: number, now = new Date(), key?: string) {
-    await leadCampaignTracking.opened(campaignId, key, now);
+  async recordImageLoad(campaignId: string, index: number, now = new Date(), key?: string, visitor?: VisitorFacts) {
     const doc = await MarketingCampaignModel.findOne({ campaign_id: campaignId }).exec();
     const image = doc?.tracked_images[index];
     if (!image) return null;
+    if (!(await noteOpened({ campaign_id: campaignId, key, at: now, visitor, source: 'IMAGE' }))) return image.url;
     await MarketingCampaignModel.updateOne(
       { campaign_id: campaignId },
       {
@@ -128,23 +131,27 @@ export const campaignTrackingService = {
   /** The destination behind a tracked link, counted on the way through.
    * Returns null for a campaign or index that does not exist, so the caller
    * can 404 rather than redirect somewhere arbitrary. */
-  async resolveClick(campaignId: string, index: number, now = new Date(), key?: string) {
+  async resolveClick(campaignId: string, index: number, now = new Date(), key?: string, visitor?: VisitorFacts) {
     const doc = await MarketingCampaignModel.findOne({ campaign_id: campaignId }).exec();
     const link = doc?.tracked_links[index];
     if (!link) return null;
+    const seen = { campaign_id: campaignId, key, at: now, visitor };
     const asksToLeave = link.kind === 'UNSUBSCRIBE';
-    await (asksToLeave ? leadCampaignTracking.opened(campaignId, key, now) : leadCampaignTracking.clicked(campaignId, key, now));
-    // A click proves an open even more firmly than an image load does.
-    await MarketingCampaignModel.updateOne(
-      { campaign_id: campaignId },
-      {
-        $inc: { click_count: 1, [`tracked_links.${index}.click_count`]: 1 },
-        $set: { last_opened_at: now },
-      },
-    ).exec();
-    await stampFirstOpen(campaignId, now);
-    // A CRM recipient has no account to sign in to, so their opt-out is one click.
-    const own = asksToLeave ? await leadCampaignTracking.unsubscribeUrl(campaignId, key) : null;
-    return own ?? link.url;
+    if (asksToLeave) await noteRead(seen);
+    const counts = asksToLeave ? !visitor?.machine : await noteClicked({ ...seen, index, url: link.url });
+    if (counts) {
+      // A click proves an open even more firmly than an image load does.
+      await MarketingCampaignModel.updateOne(
+        { campaign_id: campaignId },
+        {
+          $inc: { click_count: 1, [`tracked_links.${index}.click_count`]: 1 },
+          $set: { last_opened_at: now },
+        },
+      ).exec();
+      await stampFirstOpen(campaignId, now);
+    }
+    // Their own page when the link is theirs: one click and they are out, account or not.
+    if (asksToLeave) return (await unsubscribeUrl(campaignId, key)) ?? link.url;
+    return tagLink(await personalUrl(link.url, seen), doc.utm);
   },
 };

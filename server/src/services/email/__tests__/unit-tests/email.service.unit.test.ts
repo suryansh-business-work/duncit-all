@@ -198,6 +198,16 @@ describe('email.service dynamic logo', () => {
     expect(sendMailMock.mock.calls[0][0].html).toBe('<img src="https://cdn.test/brand.png"/>');
   });
 
+  it('sendHtmlEmail hands the mail server whatever headers it is given', async () => {
+    getBrandingMock.mockResolvedValue({ logo_url: '' });
+    const headers = { 'List-Unsubscribe': '<https://server.test/t/u/c1?r=k1>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
+
+    await loadService().sendHtmlEmail({ to: 'a@b.com', subject: 'Hi', html: '<p>Hi</p>', headers });
+    await loadService().sendHtmlEmail({ to: 'a@b.com', subject: 'Hi', html: '<p>Hi</p>' });
+
+    expect(sendMailMock.mock.calls.map(([message]) => message.headers)).toEqual([headers, undefined]);
+  });
+
   it('sendBackoutSpotFilledEmail renders the pod-backout-spot-filled template', async () => {
     getBrandingMock.mockResolvedValue({ logo_url: 'https://cdn.test/brand.png' });
     renderMock.mockResolvedValue({ html: '<p>ok</p>' });

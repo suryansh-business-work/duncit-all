@@ -17,9 +17,12 @@ jest.mock('./../../automation.inbound', () => ({
   ...jest.requireActual('./../../automation.inbound'),
   inboundWhatsapp: jest.fn(),
 }));
+// What a receipt is, and what becomes of it, is the campaigns' own (whatsapp.outcomes.int.test.ts).
+jest.mock('@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes', () => ({ parseReceipt: jest.fn(), takeReceipt: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
+import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
 import { inboundWhatsapp } from '../../automation.inbound';
 import { buildAutomationRouter } from '../../automation.router';
 
@@ -29,6 +32,8 @@ const PATH = '/automation/whatsapp/inbound';
 const mockEnv = getRuntimeEnvValue as jest.Mock;
 const mockInbound = inboundWhatsapp as jest.Mock;
 const mockError = logs.server.error as jest.Mock;
+const mockParse = parseReceipt as jest.Mock;
+const mockTake = takeReceipt as jest.Mock;
 
 const app = express().use('/automation', buildAutomationRouter());
 
@@ -51,6 +56,8 @@ const META_MESSAGE = {
 beforeEach(() => {
   mockEnv.mockImplementation(async (key: string) => (key === 'AISENSY_WEBHOOK_SECRET' ? SECRET : ''));
   mockInbound.mockResolvedValue({ resumed: 0, started: 1 });
+  mockParse.mockReturnValue(null);
+  mockTake.mockReset().mockResolvedValue(true);
 });
 
 describe('POST /automation/whatsapp/inbound', () => {
@@ -69,7 +76,7 @@ describe('POST /automation/whatsapp/inbound', () => {
     expect(mockInbound).toHaveBeenCalledWith({ from: '919800000000', name: '', text: 'hello' });
   });
 
-  it('acknowledges a text-less event (a delivery receipt) as ignored without starting anything', async () => {
+  it('acknowledges an event that is neither a message nor a receipt as ignored, without starting anything', async () => {
     const res = await request(app)
       .post(`${PATH}?secret=${SECRET}`)
       .send({ entry: [{ changes: [{ value: { statuses: [{ status: 'delivered' }] } }] }] });
@@ -77,6 +84,30 @@ describe('POST /automation/whatsapp/inbound', () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ ok: true, ignored: true });
     expect(mockInbound).not.toHaveBeenCalled();
+    expect(mockTake).not.toHaveBeenCalled();
+  });
+
+  it('hands a delivery receipt to the campaign it is about, starting nothing', async () => {
+    const body = { topic: 'message.status.updated', data: { messageId: 'm1', status: 'READ' } };
+    const receipt = { message_id: 'm1', outcome: 'READ', at: null };
+    mockParse.mockReturnValue(receipt);
+    const res = await request(app).post(`${PATH}?secret=${SECRET}`).send(body);
+
+    expect(res.body).toEqual({ ok: true });
+    expect(mockParse).toHaveBeenCalledWith(body);
+    expect(mockTake).toHaveBeenCalledWith(receipt);
+    expect(mockInbound).not.toHaveBeenCalled();
+  });
+
+  it('logs a receipt that could not be kept after the 200 instead of swallowing it', async () => {
+    const failure = new Error('no database');
+    mockParse.mockReturnValue({ message_id: 'm1', outcome: 'READ', at: null });
+    mockTake.mockRejectedValueOnce(failure);
+    const res = await request(app).post(`${PATH}?secret=${SECRET}`).send({ status: 'READ' });
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(res.body).toEqual({ ok: true });
+    expect(mockError).toHaveBeenCalledWith('automation', 'receipt', { error: failure });
   });
 
   it('refuses a wrong secret with 403 and never processes the message', async () => {

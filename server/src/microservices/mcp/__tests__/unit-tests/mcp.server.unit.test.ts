@@ -254,7 +254,7 @@ describe('tools/list', () => {
 
   it('lists only the curated tools on the gateway', async () => {
     const { result } = await rpc('tools/list', {}, session({ endpoint: GATEWAY_ENDPOINT }));
-    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || tool.name === 'pods_audit_timings')).toBe(true);
+    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || tool.name === 'pods_audit_timings' || /^pods_(\w+_)?money_split$/.test(tool.name))).toBe(true);
   });
 });
 

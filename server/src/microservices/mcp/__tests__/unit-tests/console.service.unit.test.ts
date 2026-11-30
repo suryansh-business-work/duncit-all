@@ -21,8 +21,8 @@ describe('connectorsFor', () => {
     expect(gateway).toMatchObject({ label: 'Gateway — every console you have', portal: '', accessible: true });
     expect(gateway?.categories).toContain('pods');
     expect(gateway?.categories).not.toContain('finance');
-    // 9 curated + 7 pods tools + clubs table + venue + chat messages (finance is not theirs).
-    expect(gateway?.tool_count).toBe(19);
+    // 13 curated (4 pod money tools) + 7 pods tools + clubs table + venue + chat messages (finance is not theirs).
+    expect(gateway?.tool_count).toBe(23);
   });
 
   it('marks the endpoints the person cannot open and counts no tools for them', () => {
@@ -30,13 +30,13 @@ describe('connectorsFor', () => {
   });
 
   it('counts the tools an open endpoint would list, judged for a read & write connection', () => {
-    // 7 curated "*" tools + pods_audit_timings + 7 pods API tools (writes included).
-    expect(byKey('pods')).toMatchObject({ accessible: true, tool_count: 16 });
+    // 7 curated "*" tools + pods_audit_timings + 3 pod money tools + 7 pods API tools (writes included).
+    expect(byKey('pods')).toMatchObject({ accessible: true, tool_count: 19 });
   });
 
   it('respects the MCP manager’s switches when counting', () => {
     const off = connectorsFor(catalog, PODS_STAFF, settings({ write_tools_enabled: false }), PUBLIC_URL);
-    expect(off.find((connector) => connector.key === 'pods')?.tool_count).toBe(12);
+    expect(off.find((connector) => connector.key === 'pods')?.tool_count).toBe(15);
   });
 });
 
@@ -59,6 +59,7 @@ describe('catalogFor', () => {
       'mcp_audit_tools',
       'mcp_my_usage',
       'mcp_self_test',
+      'pods_money_split',
       'finance_payout_summary',
       'finance_approve_payment_release',
       'finance_refund_payment',
@@ -87,9 +88,9 @@ describe('catalogFor', () => {
     expect(categories.slice(0, 2)).toEqual([
       // 13 lead research tools (PRD 31) + list_crm_leads_to_move and move_crm_leads + get_lead_verification_diagnostics and preview_lead_quality_recalculation.
       { category: 'crm', label: 'CRM', tools: 17 },
-      { category: 'mcp', label: 'MCP', tools: 8 },
+      { category: 'pods', label: 'Pods', tools: 12 },
     ]);
-    expect(categories.find((entry) => entry.category === 'pods')).toEqual({ category: 'pods', label: 'Pods', tools: 8 });
+    expect(categories.find((entry) => entry.category === 'mcp')).toEqual({ category: 'mcp', label: 'MCP', tools: 8 });
     expect(categories.find((entry) => entry.category === 'finance')).toEqual({ category: 'finance', label: 'Finance', tools: 3 });
     const counts = categories.map((entry) => entry.tools);
     expect([...counts].sort((a, b) => b - a)).toEqual(counts);

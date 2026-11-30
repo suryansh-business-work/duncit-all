@@ -176,6 +176,26 @@ and accounts, so its tools are not built from this API's schema:
 `mcp_audit_tools`, `mcp_call_tool` (gateway), `mcp_my_usage`, `mcp_self_test`,
 `pods_audit_timings`.
 
+### Pod money (`tools/pods/pod-money.tools.ts`)
+
+Where a pod's money goes, in the five rows every Duncit screen shows: host, venue, club admin, Duncit
+Commission & Fees, Govt Charges (GST). One tool per screen, all read-only. Each runs that screen's own
+query as the person, so permissions, rates and figures are the console's. `pod-money.split.ts` groups
+the waterfall and is the server twin of `buildEarningsSplit` (`packages/utils/src/earnings-split.ts`);
+`pod-money.split.unit.test.ts` holds the two to the same rows, figures and words.
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `pods_money_split` | `podFinanceBreakdown` | Gateway, `finance`, `pods`, `admin`, `regional-club-admin`, `app`, `partners`. One pod: live rates, frozen figures after settlement. The pod's host, its venue owner, or pod and finance staff. |
+| `pods_potential_money_split` | `potentialPodEarnings` | Gateway, `app`, `partners`. The last step of Create a Pod, at the signed-in host's rates; with `min_spots`, at the fewest guests too. |
+| `pods_settlement_money_split` | `podSettlementPreview` | Gateway, `pods`, `admin`, `regional-club-admin`, `app`, `partners`. The Complete Pod preview for a venue bill. The guest roster is never selected. |
+| `pods_risk_money_split` | `podCancellationRisk` | Gateway, `pods`, `admin`, `regional-club-admin`. Today's collections, the shortfall and when the pod would be cancelled. |
+
+GST is the government's and never sits in Duncit's row; a raw waterfall's `duncit_revenue` also holds the
+club admin cut, so it is not the Duncit row. A free pod, or one nothing has been collected on, answers
+`money_split: null` with `no_split_reason`. The connectors that list `pods_money_split` carry the same
+rule (`POD_MONEY_RULE`), and the `explain_pod_money` prompt walks through it.
+
 ### CRM lead quality & research (`tools/crm/`, PRD 31)
 
 Listed on the gateway and the `crm` connector; every one runs the CRM's own GraphQL
@@ -372,7 +392,7 @@ The `review_social_creatives` prompt scores each creative on a weighted visual r
 
 ## Prompts (ready-made commands)
 
-`audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
+`audit_tools`, `list_all_tools`, `audit_pod_timings`, `explain_pod_money`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
 `move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `find_tool`.
 

@@ -76,6 +76,7 @@ describe('GuidePage content', () => {
       'audit_tools',
       'list_all_tools',
       'audit_pod_timings',
+      'explain_pod_money',
       'create_pod',
       'join_free_pod',
       'my_activity',

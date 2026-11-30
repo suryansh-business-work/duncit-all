@@ -29,14 +29,14 @@ const names = (listing: Listing) => listing.tools.map((tool) => tool.name);
 describe('mcp_list_tools', () => {
   it('lists this connector’s tools by default, one page of 50', async () => {
     const listing = await list();
-    expect(listing).toMatchObject({ endpoint: 'pods', total: 16, page: 1, page_size: 50, pages: 1 });
+    expect(listing).toMatchObject({ endpoint: 'pods', total: 19, page: 1, page_size: 50, pages: 1 });
     expect(names(listing)).toContain('pods_create_pod');
     expect(names(listing)).not.toContain('mcp_call_tool');
   });
 
   it('lists every usable tool across all consoles for endpoint "gateway"', async () => {
     const listing = await list({ endpoint: GATEWAY_ENDPOINT });
-    expect(listing.total).toBe(19);
+    expect(listing.total).toBe(23);
     expect(names(listing)).toEqual(expect.arrayContaining(['mcp_call_tool', 'clubs_clubs_table', 'venues_venue', 'chat_pod_chat_messages']));
     expect(names(listing)).not.toContain('finance_payout_summary');
   });
@@ -66,19 +66,19 @@ describe('mcp_list_tools', () => {
 
   it('pages through the matches', async () => {
     const listing = await list({ page: 2, page_size: 4 });
-    expect(listing).toMatchObject({ total: 16, page: 2, page_size: 4, pages: 4 });
+    expect(listing).toMatchObject({ total: 19, page: 2, page_size: 4, pages: 5 });
     expect(names(listing)).toEqual(['mcp_audit_tools', 'mcp_my_usage', 'mcp_self_test', 'pods_audit_timings']);
   });
 
   it('returns an empty page past the end but keeps the total', async () => {
-    const listing = await list({ page: 5, page_size: 4 });
+    const listing = await list({ page: 6, page_size: 4 });
     expect(listing.tools).toEqual([]);
-    expect(listing.total).toBe(16);
+    expect(listing.total).toBe(19);
   });
 
   it('counts the matches per category, largest first', async () => {
     expect((await list()).categories).toEqual([
-      { category: 'pods', label: 'Pods', tools: 8 },
+      { category: 'pods', label: 'Pods', tools: 11 },
       { category: 'mcp', label: 'MCP', tools: 7 },
       // Lent to the Pods connector: a pod page reads its venue.
       { category: 'venues', label: 'Venues', tools: 1 },
@@ -94,7 +94,7 @@ describe('mcp_list_tools', () => {
 
   it('hides writing tools on a read-only connection', async () => {
     const listing = await list({}, { scopes: READ_ONLY });
-    expect(listing.total).toBe(12);
+    expect(listing.total).toBe(15);
     expect(listing.tools.every((tool) => tool.risk === 'READ')).toBe(true);
   });
 

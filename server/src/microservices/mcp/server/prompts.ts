@@ -99,6 +99,24 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     },
   },
   {
+    name: 'explain_pod_money',
+    title: 'Explain a pod’s money',
+    description: 'Where one pod’s money goes: host, venue, club admin, Duncit and the GST, each on its own.',
+    arguments: [{ name: 'pod', description: 'The pod’s title or id.' }],
+    tools: ['pods_pods_table', 'pods_money_split'],
+    render: (args) =>
+      lines(
+        `Explain where the money of ${promptValue(args.pod) ? `the pod "${promptValue(args.pod)}"` : 'a pod I name'} goes.`,
+        '1. Find the pod: use its id, or search its title with pods_pods_table. If nothing or more than one matches, ask me which.',
+        '2. Call pods_money_split with its pod_id.',
+        '3. Say what was collected and whether the figures are live or frozen at settlement.',
+        '4. Show the five rows in order as a table: title, amount, share of the collection. Under each, its lines with their formulas.',
+        '5. Keep Duncit Commission & Fees and Govt Charges (GST) apart, with their notes. GST goes to the government: never add it to Duncit’s row.',
+        '6. Show every amount as given. If reconciled is false, say the rows do not add back to the collection and stop there. If there is no split, give the reason.',
+        DATA_RULE
+      ),
+  },
+  {
     name: 'create_pod',
     title: 'Create a pod',
     description: 'Create a pod step by step, exactly as the console would (with its history and notifications).',

@@ -20175,6 +20175,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mcp.guide.promptAuditPodTimings": "Check that every pod in a window has a correct schedule, and explain each problem.",
   "mcp.guide.promptAuditTools": "Which tools exist, which you can use, and why the rest are hidden.",
   "mcp.guide.promptCreatePod": "Create a pod step by step, exactly as the console would, with its history and notifications.",
+  "mcp.guide.promptExplainPodMoney": "Explain where one pod’s money goes, in the five rows its screens show, with GST apart from Duncit’s commission.",
   "mcp.guide.promptFindTool": "Find the right tool for a task and explain how to call it.",
   "mcp.guide.promptJoinFreePod": "Join a free pod as yourself. Paid pods are booked through checkout in the app.",
   "mcp.guide.promptListAllTools": "Every tool you can use, grouped by category.",

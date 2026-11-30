@@ -125,13 +125,16 @@ describe('canOpenEndpoint', () => {
 
 describe('listTools', () => {
   it('offers only the curated tools on the gateway', () => {
-    expect(names(listTools(catalog, GATEWAY_ENDPOINT, viewer({ user: MEMBER })))).toEqual([...EVERYWHERE.slice(0, 5), 'mcp_call_tool', ...EVERYWHERE.slice(5), 'pods_audit_timings']);
+    expect(names(listTools(catalog, GATEWAY_ENDPOINT, viewer({ user: MEMBER })))).toEqual([...EVERYWHERE.slice(0, 5), 'mcp_call_tool', ...EVERYWHERE.slice(5), 'pods_audit_timings', 'pods_money_split', 'pods_potential_money_split', 'pods_settlement_money_split', 'pods_risk_money_split']);
   });
 
   it('offers the pods console its own tools plus the curated ones listed there', () => {
     expect(names(listTools(catalog, 'pods', viewer()))).toEqual([
       ...EVERYWHERE,
       'pods_audit_timings',
+      'pods_money_split',
+      'pods_settlement_money_split',
+      'pods_risk_money_split',
       'pods_pods_table',
       'pods_pod',
       'pods_pod_count',
@@ -149,7 +152,7 @@ describe('listTools', () => {
   });
 
   it('hides writing tools on a read-only connection', () => {
-    expect(names(listTools(catalog, 'finance', viewer({ user: FINANCE_STAFF, scopes: READ_ONLY })))).toEqual([...EVERYWHERE, 'finance_payout_summary']);
+    expect(names(listTools(catalog, 'finance', viewer({ user: FINANCE_STAFF, scopes: READ_ONLY })))).toEqual([...EVERYWHERE, 'pods_money_split', 'finance_payout_summary']);
   });
 
   it('hides a switched-off category, curated tools in it included', () => {

@@ -94,6 +94,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `audit_tools` | Which tools exist, which you can use, why the rest are hidden |
 | `list_all_tools` | Every tool you can use, by category |
 | `audit_pod_timings` | Checks every pod's schedule (end after start, overlaps at a venue, double-booked hosts, back-dated, completed before start; optional min/max duration and overdue completion) |
+| `explain_pod_money` | Explains where one pod's money goes, in the five rows its screens show, with GST apart from Duncit's commission |
 | `create_pod` | Step by step: club → venue/slot → details → your yes → create → verify history |
 | `join_free_pod` | Join a free pod as yourself |
 | `my_activity` | Your calls, tools, errors, tokens and cost |

@@ -21823,6 +21823,10 @@ export type Mutation = {
    * before it — the flow exists because somebody else may hold the old one.
    */
   completePasswordReset: Scalars['Boolean']['output'];
+  /**
+   * Host (or admin) completes a pod: enter the venue bill and party media, and
+   * create the reconciled payout releases for Finance to approve.
+   */
   completePodSettlement: PodSettlementResult;
   /** Reel Studio's browser tab: the file is uploaded; the server measures it and marks the export READY. */
   completeReelExport: ReelExport;
@@ -37289,14 +37293,29 @@ export type PodFinanceBreakdown = {
   waterfall: PodFinanceWaterfall;
 };
 
+/**
+ * The complete GST-inclusive money waterfall for one pod (engine v2): payment,
+ * GST extraction, platform fee, pool, the venue's booked amount off the pool,
+ * the HOST keeps the remainder, and Duncit's commission out of each side.
+ *
+ * Every screen shows it as five rows that add back to amount: host_receives,
+ * venue_receives, club_admin_amount, Duncit Commission & Fees
+ * (platform_fee_amount + host_commission_amount + venue_commission_amount) and
+ * Govt Charges (gst_amount). GST is the government's, never Duncit's.
+ */
 export type PodFinanceWaterfall = {
   __typename?: 'PodFinanceWaterfall';
+  /** The total collection, GST included. */
   amount: Scalars['Float']['output'];
   club_admin_amount: Scalars['Float']['output'];
+  /** Club-admin cut (% and amount) off the pool after GST and the platform fee. */
   club_admin_pct: Scalars['Float']['output'];
+  /** The platform fee, both commissions and the club admin cut: more than the Duncit Commission & Fees row, which leaves the club admin cut out. */
   duncit_revenue: Scalars['Float']['output'];
+  /** The GST inside amount. It goes to the government. */
   gst_amount: Scalars['Float']['output'];
   gst_pct: Scalars['Float']['output'];
+  /** The host's remainder, before Duncit's commission. */
   host_amount: Scalars['Float']['output'];
   host_commission_amount: Scalars['Float']['output'];
   host_commission_pct: Scalars['Float']['output'];
@@ -37306,7 +37325,9 @@ export type PodFinanceWaterfall = {
   platform_fee_amount: Scalars['Float']['output'];
   platform_fee_pct: Scalars['Float']['output'];
   pool_amount: Scalars['Float']['output'];
+  /** The venue's fixed booked amount, clamped to the pool. */
   venue_amount: Scalars['Float']['output'];
+  /** Duncit's commission from the venue. On an agreed venue offer it is charged beside venue_amount, so venue_receives equals venue_amount. */
   venue_commission_amount: Scalars['Float']['output'];
   venue_commission_pct: Scalars['Float']['output'];
   venue_receives: Scalars['Float']['output'];
@@ -42061,6 +42082,12 @@ export type Query = {
   podFeedbackForm: PodFeedbackForm;
   /** Ratings for one pod, rolled up — backs the admin pod page. */
   podFeedbackSummary: PodFeedbackSummary;
+  /**
+   * Complete financial breakdown for one pod: the frozen snapshot once settled,
+   * live at current rates otherwise. Pod host, venue owner, or admin. In the
+   * waterfall, GST (gst_amount) is the government's and is never Duncit's;
+   * Duncit's own part is the platform fee and the two commissions.
+   */
   podFinanceBreakdown: PodFinanceBreakdown;
   podIdea?: Maybe<PodIdea>;
   podIdeas: Array<PodIdea>;
@@ -42118,6 +42145,14 @@ export type Query = {
    * @deprecated Recurring pods are retired.
    */
   podSeriesPreview: PodSeriesPreview;
+  /**
+   * Live preview of how completing a pod would share its money, given a venue
+   * bill. host_user_id picks which co-host's commission override prices it
+   * (default: the primary host) and must match the completion input, as must
+   * include_slot_price (true: the bill on top of the slot price; false: instead
+   * of it; left out: the bill is evidence only). In the waterfall, GST
+   * (gst_amount) is the government's and is never Duncit's.
+   */
   podSettlementPreview: PodSettlement;
   /** Products team: every return (optionally one brand's). Partner: their own brands' returns. */
   podShopReturnsTable: PodShopReturnTablePage;
@@ -42194,6 +42229,14 @@ export type Query = {
   portalSecurityLogsTable: PortalSecurityLogPage;
   post?: Maybe<Post>;
   posts: Array<Post>;
+  /**
+   * Potential-earnings preview for Create-a-Pod, using the signed-in host's
+   * effective rates. pod_amount is the GST-inclusive ticket price PER SPOT and
+   * no_of_spots the total capacity; the server bills (no_of_spots - 1) because
+   * the host's own spot is free. venue_id resolves the venue's commission %;
+   * venue_amount is the picked slot's price (Partners portal). In the waterfall,
+   * GST (gst_amount) is the government's and is never Duncit's.
+   */
   potentialPodEarnings: PodEarningsProjection;
   previewCoupon: CouponPreview;
   /** Preview score changes for one lead without saving anything. external: also run the Instagram, Google Maps and website checks; deep: read Instagram afresh with more posts; use_draft: score with the draft model. */

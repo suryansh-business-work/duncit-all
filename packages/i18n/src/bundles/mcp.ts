@@ -319,6 +319,7 @@ export const MCP_BUNDLE: NestedCatalogue = {
       promptAuditTools: 'Which tools exist, which you can use, and why the rest are hidden.',
       promptListAllTools: 'Every tool you can use, grouped by category.',
       promptAuditPodTimings: 'Check that every pod in a window has a correct schedule, and explain each problem.',
+      promptExplainPodMoney: 'Explain where one pod’s money goes, in the five rows its screens show, with GST apart from Duncit’s commission.',
       promptCreatePod: 'Create a pod step by step, exactly as the console would, with its history and notifications.',
       promptJoinFreePod: 'Join a free pod as yourself. Paid pods are booked through checkout in the app.',
       promptMyActivity: 'What you have done through MCP lately: calls, tools, errors, tokens and cost.',

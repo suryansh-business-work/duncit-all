@@ -182,6 +182,10 @@ jobs:
             fi
           done
           printf '%s' "$ANDROID_UPLOAD_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          # The certificate's SHA-256 (public, not a secret) is recorded with the
+          # build, so a release can be checked against the key that signed it.
+          FINGERPRINT=$(keytool -list -v -keystore android/app/upload-keystore.jks -storepass:env ANDROID_UPLOAD_STORE_PASSWORD -alias "$ANDROID_UPLOAD_KEY_ALIAS" 2>/dev/null | sed -n 's/^[[:space:]]*SHA256: //p' | head -1 || true)
+          echo "SIGNING_FINGERPRINT=$FINGERPRINT" >> "$GITHUB_ENV"
           cat <<'GRADLE' >> android/app/build.gradle
 
           android {

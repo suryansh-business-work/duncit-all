@@ -1,4 +1,5 @@
 import { Schema, model, type Document, Types } from 'mongoose';
+import type { UserPlatform } from '@modules/access/user/user.activity';
 
 export type NotificationScope = 'GLOBAL' | 'LOCATION' | 'ZONE' | 'USER' | 'AUDIENCE_LIST';
 
@@ -35,6 +36,9 @@ export interface INotification extends Document {
   sent_by?: Types.ObjectId | null;
   delivered_count: number;
   failed_count: number;
+  /** The app campaign it belongs to, and the devices that campaign is for. Absent on every other notification. */
+  campaign_id?: string | null;
+  devices?: UserPlatform[];
   created_at: Date;
   updated_at: Date;
 }
@@ -64,11 +68,15 @@ const notificationSchema = new Schema<INotification>(
     sent_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     delivered_count: { type: Number, default: 0 },
     failed_count: { type: Number, default: 0 },
+    campaign_id: { type: String },
+    devices: { type: [String], default: undefined },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 
 notificationSchema.index({ created_at: -1 });
+// A campaign has one notification, whichever process writes it down first.
+notificationSchema.index({ campaign_id: 1 }, { unique: true, partialFilterExpression: { campaign_id: { $type: 'string' } } });
 
 export const NotificationModel = model<INotification>('Notification', notificationSchema);
 
@@ -76,6 +84,10 @@ export interface IUserNotification extends Document {
   user_id: Types.ObjectId;
   notification_id: Types.ObjectId;
   read_at?: Date | null;
+  /** Set on what an app campaign sent, so reading it can be told to the campaign. */
+  campaign_id?: string | null;
+  /** The only devices it is shown on; absent when it is for all of them. */
+  devices?: UserPlatform[];
   created_at: Date;
 }
 
@@ -84,6 +96,8 @@ const userNotificationSchema = new Schema<IUserNotification>(
     user_id: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     notification_id: { type: Schema.Types.ObjectId, ref: 'Notification', required: true },
     read_at: { type: Date, default: null },
+    campaign_id: { type: String },
+    devices: { type: [String], default: undefined },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );

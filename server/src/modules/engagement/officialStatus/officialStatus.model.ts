@@ -44,6 +44,9 @@ const officialStatusSchema = new Schema(
     expires_at: { type: Date, default: null },
     is_active: { type: Boolean, default: true },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    /** The app campaign that shows it, which then decides who sees it and on which of these devices. */
+    campaign_id: { type: String },
+    devices: { type: [String], default: undefined },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
@@ -53,6 +56,8 @@ officialStatusSchema.index({ is_active: 1, expires_at: 1, created_at: -1 });
 // ...and narrows a city-wide status by the selected city.
 officialStatusSchema.index({ scope: 1, location_ids: 1 });
 officialStatusSchema.index({ created_at: -1 });
+// A campaign has one status, whichever process writes it down first.
+officialStatusSchema.index({ campaign_id: 1 }, { unique: true, partialFilterExpression: { campaign_id: { $type: 'string' } } });
 
 export type OfficialStatusDoc = InferSchemaType<typeof officialStatusSchema> & {
   _id: Types.ObjectId;

@@ -37,6 +37,30 @@ const customExpiresAt = (required?: string) =>
     required,
   });
 
+/** What a status shows, whoever makes it: the console's own form, or a campaign. */
+const contentFields = {
+  media_url: str(z.string().check(maxLen(URL_MAX), filled('Pick an image or a video')), {
+    required: 'Pick an image or a video',
+    transforms: [trim],
+  }),
+  media_type: str(z.enum(OFFICIAL_STATUS_MEDIA_TYPES), { oneOf: OFFICIAL_STATUS_MEDIA_TYPES, default: 'IMAGE' }),
+  caption: str(z.string().check(maxLen(CAPTION_MAX, `Keep the caption under ${CAPTION_MAX} characters`)), {
+    transforms: [trim],
+    default: '',
+  }),
+  link_url: str(
+    z
+      .string()
+      .check(
+        maxLen(URL_MAX),
+        matches(LINK_URL, 'Use an in-app path such as /pod-ideas, or a full https:// address')
+      ),
+    { transforms: [trim], default: '' }
+  ),
+};
+
+export const officialStatusContentSchema = obj(shape(contentFields));
+
 /**
  * The shape of a Marketing > Status save.
  *
@@ -57,24 +81,7 @@ export const officialStatusInputSchema = obj(
           ),
         { required: 'Title is required', transforms: [trim] }
       ),
-      media_url: str(z.string().check(maxLen(URL_MAX), filled('Pick an image or a video')), {
-        required: 'Pick an image or a video',
-        transforms: [trim],
-      }),
-      media_type: str(z.enum(OFFICIAL_STATUS_MEDIA_TYPES), { oneOf: OFFICIAL_STATUS_MEDIA_TYPES, default: 'IMAGE' }),
-      caption: str(z.string().check(maxLen(CAPTION_MAX, `Keep the caption under ${CAPTION_MAX} characters`)), {
-        transforms: [trim],
-        default: '',
-      }),
-      link_url: str(
-        z
-          .string()
-          .check(
-            maxLen(URL_MAX),
-            matches(LINK_URL, 'Use an in-app path such as /pod-ideas, or a full https:// address')
-          ),
-        { transforms: [trim], default: '' }
-      ),
+      ...contentFields,
       scope: str(z.enum(OFFICIAL_STATUS_SCOPES), {
         oneOf: OFFICIAL_STATUS_SCOPES,
         required: 'Choose who sees this status',

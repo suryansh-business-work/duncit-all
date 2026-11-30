@@ -3,7 +3,7 @@ import { IconButton, InputBase, Paper, Stack, Tooltip } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import StopCircleIcon from '@mui/icons-material/StopCircle';
 import { useTranslation } from '@duncit/app-settings';
-import type { IntelModelOption } from '@duncit/gql-types';
+import type { IntelModel } from '../../../graphql/chat';
 import { AttachButton, AttachmentTray } from './AttachmentTray';
 import ComposerControls, { type ComposerSettings } from './ComposerControls';
 import { useChatAttachments } from './useChatAttachments';
@@ -14,7 +14,9 @@ export const MAX_MESSAGE_CHARS = 12_000;
 interface Props {
   settings: ComposerSettings;
   onSettings: (next: ComposerSettings) => void;
-  models: IntelModelOption[];
+  models: IntelModel[];
+  defaultModel: string;
+  deepThinkModel: string;
   environments: string[];
   allowedSources: string[];
   busy: boolean;
@@ -31,7 +33,7 @@ interface Props {
 
 /** The input: Enter sends, Shift+Enter breaks the line; images and PDFs can be attached; Stop while an answer streams. */
 export default function Composer(props: Readonly<Props>) {
-  const { settings, onSettings, models, environments, allowedSources, busy, streaming, draft, onDraft, onSend, onStop, uploadMaxMb, uploadTypes } = props;
+  const { settings, onSettings, models, defaultModel, deepThinkModel, environments, allowedSources, busy, streaming, draft, onDraft, onSend, onStop, uploadMaxMb, uploadTypes } = props;
   const { t } = useTranslation();
   const [focused, setFocused] = useState(false);
   const files = useChatAttachments({ maxMb: uploadMaxMb, types: uploadTypes });
@@ -90,7 +92,7 @@ export default function Composer(props: Readonly<Props>) {
           </Tooltip>
         )}
       </Stack>
-      <ComposerControls value={settings} onChange={onSettings} models={models} environments={environments} allowedSources={allowedSources} onVoice={(spoken) => onDraft(draft ? `${draft} ${spoken}` : spoken)} disabled={busy || streaming} />
+      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} onVoice={(spoken) => onDraft(draft ? `${draft} ${spoken}` : spoken)} disabled={busy || streaming} />
     </Paper>
   );
 }

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from '@duncit/app-settings';
 import { RhfSelect, RhfSwitch, RhfTextField } from '@duncit/forms';
+import { RhfModelSelect } from '@duncit/shell';
 import { NUMERIC } from '../fields';
 import SectionForm from '../SectionForm';
 import { makeMediaSchema, SUPPORTED_TYPES, VISIBILITIES, type MediaOutput, type MediaValues } from './media.types';
@@ -27,7 +28,7 @@ export default function MediaForm({ values, saving, errorMessage, onSubmit }: Re
           <RhfSwitch control={control} name="auto_index" label={t('intel.settings.media.autoIndex')} hint={t('intel.settings.media.autoIndexHint')} />
           <RhfSwitch control={control} name="extract_pdf" label={t('intel.settings.media.extractPdf')} />
           <RhfSwitch control={control} name="ocr_images" label={t('intel.settings.media.ocr')} hint={t('intel.settings.media.ocrHint')} />
-          <RhfTextField control={control} name="vision_model" label={t('intel.settings.media.visionModel')} />
+          <RhfModelSelect control={control} name="vision_model" kind="VISION" label={t('intel.settings.media.visionModel')} hint={t('intel.settings.media.visionModelHint')} />
           <RhfSelect control={control} name="default_visibility" label={t('intel.settings.media.defaultVisibility')} options={VISIBILITIES.map((v) => ({ value: v, label: t(VISIBILITY_KEYS[v]) }))} />
         </>
       )}

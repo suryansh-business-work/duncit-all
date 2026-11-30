@@ -16,15 +16,16 @@ describe('model list validation', () => {
     expect(issues(models, { models: [gpt4o, mini] })).toEqual([]);
   });
 
-  it('needs exactly one enabled default', () => {
-    expect(issues(models, { models: [{ ...gpt4o, is_default: false }, mini] })).toEqual(['models: intel.settings.models.oneDefault']);
+  it('takes one default that is switched on, or none to follow the Tech portal', () => {
+    expect(issues(models, { models: [{ ...gpt4o, is_default: false }, mini] })).toEqual([]);
     expect(issues(models, { models: [gpt4o, { ...mini, is_default: true }] })).toEqual(['models: intel.settings.models.oneDefault']);
     expect(issues(models, { models: [{ ...gpt4o, enabled: false }, mini] })).toEqual(['models: intel.settings.models.oneDefault']);
   });
 
-  it('refuses duplicate ids, empty lists and malformed ids', () => {
+  it('refuses duplicate ids, a list with nothing switched on and malformed ids', () => {
     expect(issues(models, { models: [gpt4o, { ...mini, id: 'gpt-4o' }] })).toEqual(['models: intel.settings.models.unique']);
-    expect(issues(models, { models: [] })).toContain('models: intel.settings.models.atLeastOne');
+    expect(issues(models, { models: [] })).toEqual([]);
+    expect(issues(models, { models: [{ ...mini, enabled: false }] })).toEqual(['models: intel.settings.models.atLeastOne']);
     expect(issues(models, { models: [{ ...gpt4o, id: 'gpt 4o' }] })).toEqual(['models.0.id: intel.settings.common.modelId']);
   });
 });

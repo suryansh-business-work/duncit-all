@@ -3,8 +3,8 @@ import { render } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Routes } from 'react-router';
-import { ColorModeProvider } from '@duncit/shell';
-import type { IntelBootstrap } from '@duncit/gql-types';
+import { ColorModeProvider, OPENAI_MODEL_OPTIONS, type ModelView } from '@duncit/shell';
+import type { IntelBootstrap, OpenAiModelKind } from '@duncit/gql-types';
 
 interface Options {
   mocks?: MockedResponse[];
@@ -26,6 +26,37 @@ export function renderWithProviders(ui: ReactElement, options: Options = {}) {
 
 export const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
+/** What the Tech portal knows about one model. */
+export function modelView(over: Partial<ModelView> & { id: string }): ModelView & { __typename: 'OpenAiModel' } {
+  return {
+    __typename: 'OpenAiModel',
+    kinds: ['CHAT', 'VISION'],
+    enabled: true,
+    available: true,
+    reasoning: false,
+    efforts: [],
+    effort: '',
+    default_effort: '',
+    input_per_1m: 2.5,
+    output_per_1m: 10,
+    per_minute: null,
+    per_1m_chars: null,
+    high_cost: false,
+    times_default: null,
+    shutdown_date: null,
+    successor: null,
+    warnings: [],
+    ...over,
+  };
+}
+
+/** The models the Tech portal switched on for one kind of work. */
+export const modelOptions = (kind: OpenAiModelKind, default_model: string, options: ModelView[]) => ({
+  request: { query: OPENAI_MODEL_OPTIONS, variables: { kind } },
+  result: { data: { openAiModelOptions: { __typename: 'OpenAiModelOptions', kind, default_model, options } } },
+  maxUsageCount: 10,
+});
+
 /** A bootstrap for an admin by default; pass overrides for other people. */
 export function bootstrap(overrides: Partial<IntelBootstrap> = {}, me: Partial<IntelBootstrap['me']> = {}): IntelBootstrap {
   return {
@@ -38,9 +69,10 @@ export function bootstrap(overrides: Partial<IntelBootstrap> = {}, me: Partial<I
     upload_max_mb: 100,
     upload_types: ['application/pdf', 'image/png', 'text/plain'],
     models: [
-      { __typename: 'IntelModelOption', id: 'gpt-4o', label: 'GPT-4o', enabled: true, is_default: true },
-      { __typename: 'IntelModelOption', id: 'gpt-4o-mini', label: 'GPT-4o mini', enabled: true, is_default: false },
+      { __typename: 'IntelModelOption', id: 'gpt-4o', label: 'GPT-4o', enabled: true, is_default: true, details: null },
+      { __typename: 'IntelModelOption', id: 'gpt-4o-mini', label: 'GPT-4o mini', enabled: true, is_default: false, details: null },
     ],
+    deep_think_model: null,
     sources: [
       { __typename: 'IntelSourceCard', source: 'MONGODB', state: 'CONNECTED', connectors: 1, indexed: 12, last_sync_at: new Date().toISOString(), detail: 'documents' },
       { __typename: 'IntelSourceCard', source: 'MCP', state: 'ERROR', connectors: 1, indexed: 30, last_sync_at: null, detail: 'tools' },

@@ -6,6 +6,7 @@ import SaveIcon from '@mui/icons-material/SaveOutlined';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
+import type { ModelView } from '@duncit/shell';
 import { NUMERIC } from '../fields';
 import SectionForm from '../SectionForm';
 import ModelRows from './ModelRows';
@@ -18,8 +19,13 @@ interface FormProps<TIn, TOut> {
   onSubmit: (values: TOut) => void;
 }
 
+interface ModelsFormProps extends FormProps<ModelsValues, ModelsOutput> {
+  /** Price and warnings of each model, by id. */
+  details: ReadonlyMap<string, ModelView>;
+}
+
 /** Which models the chat offers (enabled ones appear in the composer) and the default. */
-export function ModelsForm({ values, saving, errorMessage, onSubmit }: Readonly<FormProps<ModelsValues, ModelsOutput>>) {
+export function ModelsForm({ values, details, saving, errorMessage, onSubmit }: Readonly<ModelsFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => makeModelsSchema(t), [t]);
   const { control, handleSubmit, getValues, setValue } = useForm<ModelsValues, unknown, ModelsOutput>({ defaultValues: values, values, resolver: zodResolver(schema) as Resolver<ModelsValues, unknown, ModelsOutput>, mode: 'onTouched' });
@@ -28,7 +34,7 @@ export function ModelsForm({ values, saving, errorMessage, onSubmit }: Readonly<
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <Stack spacing={1.5}>
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
-        <ModelRows control={control} setDefault={setDefault} />
+        <ModelRows control={control} details={details} setDefault={setDefault} />
         <div>
           <DuncitButton type="submit" variant="contained" startIcon={<SaveIcon />} loading={saving || undefined}>
             {t('intel.common.save')}

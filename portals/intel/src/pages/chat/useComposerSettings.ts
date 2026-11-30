@@ -23,6 +23,7 @@ export function defaultEnvironment(boot: IntelBootstrap | null): string {
 export function initialSettings(conversation: IntelConversation | null, boot: IntelBootstrap | null): ComposerSettings {
   return {
     model: conversation?.model || boot?.default_model || '',
+    effort: conversation?.effort ?? '',
     environment: conversation?.environment ?? defaultEnvironment(boot),
     sources: conversation?.sources ?? [],
   };
@@ -45,7 +46,7 @@ export function useComposerSettings(conversation: IntelConversation | null, boot
   const change = (next: ComposerSettings) => {
     setSettings(next);
     if (!convId) return;
-    update({ variables: { id: convId, patch: { model: next.model, environment: next.environment, sources: next.sources } } }).catch(() => notifyError(t('intel.chat.settingsSaveFailed')));
+    update({ variables: { id: convId, patch: { model: next.model, effort: next.effort, environment: next.environment, sources: next.sources } } }).catch(() => notifyError(t('intel.chat.settingsSaveFailed')));
   };
   return { settings, change };
 }

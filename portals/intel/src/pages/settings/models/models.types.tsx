@@ -15,9 +15,10 @@ export const makeModelsSchema = (t: Translate) =>
           is_default: z.boolean(),
         })
       )
-      .min(1, t('intel.settings.models.atLeastOne'))
-      .max(30, t('intel.settings.common.max', { vars: { max: 30 } }))
-      .refine((list) => list.filter((m) => m.is_default && m.enabled).length === 1, t('intel.settings.models.oneDefault'))
+      .max(100, t('intel.settings.common.max', { vars: { max: 100 } }))
+      // No default here follows the Tech portal's.
+      .refine((list) => list.filter((m) => m.is_default).length <= 1 && list.every((m) => m.enabled || !m.is_default), t('intel.settings.models.oneDefault'))
+      .refine((list) => list.length === 0 || list.some((m) => m.enabled), t('intel.settings.models.atLeastOne'))
       .refine((list) => new Set(list.map((m) => m.id)).size === list.length, t('intel.settings.models.unique')),
   });
 

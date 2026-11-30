@@ -77,19 +77,32 @@ export function currentEmailSource(): { source: EmailLogSource; detail: string }
   return surfaceStore.getStore() ?? { source: 'SERVER', detail: '' };
 }
 
+/** A store build's OS, as the log names it. */
+const NATIVE_OS = new Map([
+  ['ANDROID', 'android'],
+  ['IOS', 'ios'],
+]);
+
 /**
  * Map a browser Origin onto a surface.
  *
  * The origin is already on every request from a browser or the native web
  * build, and it maps exactly onto the surfaces an operator filters by. A native
- * BUILD (the store app) sends no origin, so it reads as SERVER unless it sends
- * one — which is honest: we do not know, and guessing would be worse.
+ * BUILD (the store app) sends no origin; it names its OS instead, and the caller
+ * passes that. With neither it reads as SERVER, which is honest: we do not know,
+ * and guessing would be worse.
  */
-export function surfaceFromOrigin(origin?: string | null): {
+export function surfaceFromOrigin(
+  origin?: string | null,
+  platform?: string | null
+): {
   source: EmailLogSource;
   detail: string;
 } {
-  if (!origin) return { source: 'SERVER', detail: '' };
+  if (!origin) {
+    const os = NATIVE_OS.get(platform ?? '');
+    return os ? { source: 'NATIVE', detail: os } : { source: 'SERVER', detail: '' };
+  }
   let host: string;
   try {
     host = new URL(origin).hostname.toLowerCase();

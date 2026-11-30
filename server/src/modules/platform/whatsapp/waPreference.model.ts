@@ -1,4 +1,11 @@
 import mongoose, { Schema, type Types } from 'mongoose';
+import { EMAIL_LOG_SOURCES, type EmailLogSource } from '@modules/content/emailLog/emailLog.model';
+import {
+  OPT_OUT_REASONS,
+  PREFERENCE_TRIGGERS,
+  type OptOutReason,
+  type PreferenceTrigger,
+} from '@modules/content/mailPreference/preferenceChange';
 import { WA_OPTIONAL_CATEGORIES } from './whatsapp.events';
 
 /**
@@ -55,6 +62,14 @@ export interface IWaPreferenceEvent {
   category: string;
   /** true = switched back on. */
   enabled: boolean;
+  /** The surface the change was made from. Null on rows from before it was recorded. */
+  source: EmailLogSource | null;
+  source_detail: string;
+  /** What the person did. Empty on rows from before it was recorded. */
+  trigger: PreferenceTrigger | '';
+  /** Why, when they chose to say. Only ever on an opt-out. */
+  reason: OptOutReason | '';
+  reason_at: Date | null;
   created_at: Date;
 }
 
@@ -64,11 +79,17 @@ const waPreferenceEventSchema = new Schema<IWaPreferenceEvent>(
     user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     category: { type: String, required: true, index: true },
     enabled: { type: Boolean, required: true },
+    source: { type: String, enum: [...EMAIL_LOG_SOURCES, null], default: null },
+    source_detail: { type: String, default: '' },
+    trigger: { type: String, enum: [...PREFERENCE_TRIGGERS, ''], default: '', index: true },
+    reason: { type: String, enum: [...OPT_OUT_REASONS, ''], default: '', index: true },
+    reason_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
 
 waPreferenceEventSchema.index({ created_at: -1 });
+waPreferenceEventSchema.index({ destination: 1, created_at: -1 });
 
 export const WaPreferenceEventModel =
   (mongoose.models.WaPreferenceEvent as mongoose.Model<IWaPreferenceEvent>) ||

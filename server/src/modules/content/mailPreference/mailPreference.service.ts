@@ -9,6 +9,7 @@ import {
   isOptionalMailCategory,
 } from './mailPreference.categories';
 import { MailPreferenceEventModel, MailPreferenceModel } from './mailPreference.model';
+import { REASON_WINDOW_MS, changeFields, type OptOutReason, type PreferenceChange } from './preferenceChange';
 
 /**
  * Who has asked not to hear from us, and about what.
@@ -156,7 +157,7 @@ export const mailPreferenceService = {
    * clicked unsubscribe again" is a fact worth having; the preference document
    * is idempotent either way.
    */
-  async set(input: { email: string; category: string; enabled: boolean }) {
+  async set(input: { email: string; category: string; enabled: boolean } & PreferenceChange) {
     const address = normalise(input.email);
     if (!address) throw badInput('An email address is required');
     if (!isMailPreferenceCategory(input.category)) {
@@ -169,14 +170,14 @@ export const mailPreferenceService = {
     }
     // Named, not `this.apply` — a resolver that destructured this service would
     // otherwise call a method whose `this` is undefined.
-    return mailPreferenceService.apply(address, [input.category], input.enabled);
+    return mailPreferenceService.apply(address, [input.category], input.enabled, input);
   },
 
   /** Stop (or restart) everything that can be stopped, in one action. */
-  async setAll(input: { email: string; enabled: boolean }) {
+  async setAll(input: { email: string; enabled: boolean } & PreferenceChange) {
     const address = normalise(input.email);
     if (!address) throw badInput('An email address is required');
-    return mailPreferenceService.apply(address, [...OPTIONAL_MAIL_CATEGORIES], input.enabled);
+    return mailPreferenceService.apply(address, [...OPTIONAL_MAIL_CATEGORIES], input.enabled, input);
   },
 
   /**
@@ -186,16 +187,16 @@ export const mailPreferenceService = {
    * otherwise last-write-wins the whole array and silently restore a category
    * the other one just switched off.
    */
-  async apply(email: string, categories: string[], enabled: boolean, confirm = true) {
+  async apply(email: string, categories: string[], enabled: boolean, change: PreferenceChange = {}) {
     const surface = currentEmailSource();
-    const change = enabled
+    const update = enabled
       ? { $pullAll: { opted_out: categories } }
       : { $addToSet: { opted_out: { $each: categories } } };
     const userId = await userIdFor(email);
 
     const doc = await MailPreferenceModel.findOneAndUpdate(
       { email },
-      { ...change, $set: { user_id: userId } },
+      { ...update, $set: { user_id: userId } },
       { new: true, upsert: true, setDefaultsOnInsert: true }
     ).lean();
 
@@ -207,6 +208,7 @@ export const mailPreferenceService = {
         enabled,
         source: surface.source,
         source_detail: surface.detail,
+        ...changeFields(change),
       }))
     );
     logs.server.info('mailPreference', 'change', {
@@ -217,9 +219,26 @@ export const mailPreferenceService = {
     });
 
     // Only on the way out. Confirming an opt-IN would be an email somebody just
-    // told us they wanted fewer of. Signup passes `confirm = false`: a new
+    // told us they wanted fewer of. Signup passes `confirm: false`: a new
     // member who left the marketing box unticked never opted out of anything.
-    if (!enabled && confirm) confirmByEmail(email);
+    if (!enabled && change.confirm !== false) confirmByEmail(email);
     return sheet(email, doc);
+  },
+
+  /**
+   * Why the person just opted out, when they chose to say.
+   *
+   * Attached to the opt-outs they made in the last half hour that carry no
+   * reason yet — asked for AFTER the switch is saved, so saying why is never a
+   * step in front of stopping. False when there is nothing to attach it to.
+   */
+  async noteReason(email: string, reason: OptOutReason): Promise<boolean> {
+    const address = normalise(email);
+    if (!address) throw badInput('An email address is required');
+    const result = await MailPreferenceEventModel.updateMany(
+      { email: address, enabled: false, reason: { $in: ['', null] }, created_at: { $gte: new Date(Date.now() - REASON_WINDOW_MS) } },
+      { $set: { reason, reason_at: new Date() } }
+    );
+    return result.modifiedCount > 0;
   },
 };

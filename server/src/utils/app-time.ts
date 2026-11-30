@@ -18,7 +18,7 @@
  * and PDF draw calls, not from anywhere that could await a settings read. The
  * support reopen window reads its zone from the same cache.
  */
-import { formatInTimeZone } from 'date-fns-tz';
+import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 import { logs } from '@observability/log';
 
 export const DEFAULT_APP_ZONE = 'Asia/Kolkata';
@@ -113,6 +113,11 @@ export function appFormat(value: AppInstant, pattern: string): string {
 
 /** The day, in the admin's date pattern — "08 Sep 2026". */
 export const appDate = (value: AppInstant): string => appFormat(value, dateFormat);
+
+/** Midnight today in the admin's zone. */
+export function startOfAppDay(now = new Date()): Date {
+  return fromZonedTime(`${appFormat(now, 'yyyy-MM-dd')}T00:00:00`, getAppTimeZone());
+}
 
 /** The clock time, in the admin's time pattern — "06:30 PM". */
 export const appTime = (value: AppInstant): string => appFormat(value, timeFormat);

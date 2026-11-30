@@ -2866,6 +2866,9 @@ bug, so `authMessageCardState` puts `labels.authLocked` in `note` whenever it is
 server decides `otp_can_disable`, because it is the only side that can see all three channels
 at once — an account with nowhere to receive a code cannot sign in.
 
+`OPT_OUT_REASONS` and `optOutReasonLabels(t)` are why somebody stopped a kind of message: what mWeb
+and the native app offer once an opt-out is saved, and what the Communications console reads back.
+
 `findCommChannel(channels, channel)` is the one lookup both apps use, so a screen that wants
 one channel out of the sheet never writes its own `.find`.
 

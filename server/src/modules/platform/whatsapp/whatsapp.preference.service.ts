@@ -1,6 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { UserModel } from '@modules/access/user/user.model';
+import { currentEmailSource } from '@modules/content/emailLog/emailLog.service';
+import { REASON_WINDOW_MS, type OptOutReason, type PreferenceTrigger } from '@modules/content/mailPreference/preferenceChange';
 import { destinationFor } from '@modules/crm/marketing/waCampaign.recipients';
 import {
   WA_EVENTS,
@@ -75,7 +77,8 @@ async function apply(
   destination: string,
   userId: string | null,
   categories: readonly string[],
-  enabled: boolean
+  enabled: boolean,
+  trigger: PreferenceTrigger
 ): Promise<Sheet> {
   const update = enabled
     ? { $pullAll: { opted_out: [...categories] } }
@@ -90,8 +93,17 @@ async function apply(
     .lean()
     .orFail();
 
+  const surface = currentEmailSource();
   await WaPreferenceEventModel.insertMany(
-    categories.map((category) => ({ destination, user_id: userId, category, enabled }))
+    categories.map((category) => ({
+      destination,
+      user_id: userId,
+      category,
+      enabled,
+      source: surface.source,
+      source_detail: surface.detail,
+      trigger,
+    }))
   ).catch((error) => logs.server.warn('whatsapp', 'preferenceEvent', { error, destination }));
 
   return sheetFrom(destination, doc.opted_out ?? [], doc.updated_at);
@@ -117,7 +129,7 @@ export const whatsappPreferenceService = {
     const word = text.trim().toUpperCase();
     const optingOut = STOP_WORDS.has(word);
     if (!destination || (!optingOut && !START_WORDS.has(word))) return false;
-    await apply(destination, null, ['marketing'], !optingOut);
+    await apply(destination, null, ['marketing'], !optingOut, 'REPLY_KEYWORD');
     return true;
   },
 
@@ -126,23 +138,44 @@ export const whatsappPreferenceService = {
     // No number yet: the switches still render, so somebody can set their
     // preference before adding a number rather than after being messaged.
     if (!destination) return sheetFrom('', []);
+    return whatsappPreferenceService.forDestination(destination);
+  },
+
+  /** What one number receives now. */
+  async forDestination(destination: string): Promise<Sheet> {
     const doc = await WaPreferenceModel.findOne({ destination }).lean();
     return sheetFrom(destination, doc?.opted_out ?? [], doc?.updated_at);
   },
 
-  async setMine(userId: string, category: string, enabled: boolean): Promise<Sheet> {
+  async setMine(
+    userId: string,
+    category: string,
+    enabled: boolean,
+    trigger: PreferenceTrigger = 'SETTINGS'
+  ): Promise<Sheet> {
     if (isRequiredWaCategory(category)) {
       throw badInput('This kind of message cannot be switched off');
     }
     if (!optional().includes(category as never)) throw badInput('Unknown message type');
     const destination = await destinationOf(userId);
     if (!destination) throw badInput('Add your WhatsApp number first');
-    return apply(destination, userId, [category], enabled);
+    return apply(destination, userId, [category], enabled, trigger);
   },
 
   async setAllMine(userId: string, enabled: boolean): Promise<Sheet> {
     const destination = await destinationOf(userId);
     if (!destination) throw badInput('Add your WhatsApp number first');
-    return apply(destination, userId, optional(), enabled);
+    return apply(destination, userId, optional(), enabled, 'SETTINGS_ALL');
+  },
+
+  /** Why the person just opted out, when they chose to say. See mailPreferenceService.noteReason. */
+  async noteReason(userId: string, reason: OptOutReason): Promise<boolean> {
+    const destination = await destinationOf(userId);
+    if (!destination) throw badInput('Add your WhatsApp number first');
+    const result = await WaPreferenceEventModel.updateMany(
+      { destination, enabled: false, reason: { $in: ['', null] }, created_at: { $gte: new Date(Date.now() - REASON_WINDOW_MS) } },
+      { $set: { reason, reason_at: new Date() } }
+    );
+    return result.modifiedCount > 0;
   },
 };

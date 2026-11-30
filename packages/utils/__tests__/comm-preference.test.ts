@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMM_CHANNELS,
+  OPT_OUT_REASONS,
   authMessageCardState,
   buildCommPreferenceLabels,
   commChannelSummary,
   commRowState,
   findCommChannel,
+  optOutReasonLabels,
   type CommChannel,
   type CommChannelState,
   type CommTranslate,
@@ -191,5 +193,28 @@ describe('findCommChannel', () => {
     expect(findCommChannel(null, 'EMAIL')).toBeNull();
     expect(findCommChannel(undefined, 'EMAIL')).toBeNull();
     expect(findCommChannel([], 'EMAIL')).toBeNull();
+  });
+});
+
+describe('opt-out reasons', () => {
+  it('are offered in one order on every surface, with the catch-all last', () => {
+    expect(OPT_OUT_REASONS).toEqual(['TOO_MANY', 'NOT_RELEVANT', 'NEVER_ASKED', 'PRIVACY', 'OTHER']);
+  });
+
+  it('each have a label of their own, asked of the translator by key', () => {
+    const { t, calls } = recorder();
+    const reasons = optOutReasonLabels(t);
+
+    expect(Object.keys(reasons)).toEqual([...OPT_OUT_REASONS]);
+    expect(reasons).toEqual({
+      TOO_MANY: 't:mailPreference.reason.tooMany',
+      NOT_RELEVANT: 't:mailPreference.reason.notRelevant',
+      NEVER_ASKED: 't:mailPreference.reason.neverAsked',
+      PRIVACY: 't:mailPreference.reason.privacy',
+      OTHER: 't:mailPreference.reason.other',
+    });
+    // One sentence each and nothing to fill in, so a translator never has to guess a variable.
+    expect(calls).toHaveLength(OPT_OUT_REASONS.length);
+    expect(calls.every((call) => call.vars === undefined)).toBe(true);
   });
 });

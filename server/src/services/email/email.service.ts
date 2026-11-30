@@ -10,6 +10,7 @@ import { emailLogService } from '@modules/content/emailLog/emailLog.service';
 import type { EmailLogSource } from '@modules/content/emailLog/emailLog.model';
 import { mailPreferenceService } from '@modules/content/mailPreference/mailPreference.service';
 import { mailPreferenceUrl } from '@modules/content/mailPreference/mailPreference.token';
+import { REF_TEMPLATE } from '@modules/content/mailPreference/preferenceChange';
 import { commPreferenceService } from '@modules/access/commPreference/commPreference.service';
 import { communicationsMuted, MUTED_REASON } from '@modules/platform/e2eRun/e2eRun.mute';
 import { E2E_HELD_REASON, holdRunAccountCode } from '@modules/platform/e2eRun/e2eRun.codes';
@@ -107,7 +108,7 @@ function swapLegacyLogo(html: string, brandLogoUrl: string): string {
  * a literal `{{unsubscribe_url}}` because this file second-guessed it is worse
  * than one extra variable.
  */
-async function chromeVars(to?: string): Promise<Record<string, string>> {
+async function chromeVars(to?: string, ref?: string): Promise<Record<string, string>> {
   const [{ supportEmail, websiteUrl, appUrl, adminUrl, serverUrl }, brand] = await Promise.all([
     getUrlConfigs(),
     getBrand(),
@@ -129,7 +130,7 @@ async function chromeVars(to?: string): Promise<Record<string, string>> {
     // The icon PNGs the builders draw with (catalogue/icons.ts), served by this
     // API — so a staging mail loads staging's copy, never production's.
     email_assets_url: `${serverUrl}${EMAIL_ASSETS_PATH}`,
-    unsubscribe_url: mailPreferenceUrl(appUrl, to),
+    unsubscribe_url: mailPreferenceUrl(appUrl, to, ref),
   };
 }
 
@@ -140,10 +141,12 @@ async function chromeVars(to?: string): Promise<Record<string, string>> {
  * logo, which is not what anyone is about to send — and a header/footer
  * fragment is made almost entirely of them.
  */
-export async function emailPreviewVars(): Promise<Record<string, string>> {
+export async function emailPreviewVars(
+  opts: { to?: string; ref?: string } = {}
+): Promise<Record<string, string>> {
   const [logo, chrome, translations] = await Promise.all([
     getBrandLogoUrl(),
-    chromeVars(),
+    chromeVars(opts.to, opts.ref),
     emailTranslationVars(null),
   ]);
   return { brand_logo_url: logo, ...chrome, ...translations };
@@ -382,7 +385,7 @@ export async function sendEmail(opts: {
       emailTemplateService.bySlug(opts.template),
       getBrandLogoUrl(),
       opts.locale ?? recipientLocale(opts.to),
-      chromeVars(opts.to),
+      chromeVars(opts.to, `${REF_TEMPLATE}:${opts.template}`),
     ]);
     if (!template) return notSent(`Template "${opts.template}" does not exist`, 'FAILED');
     if (template.is_active === false) {

@@ -8,6 +8,9 @@ import {
 import { whatsappAdminService } from './whatsapp.admin';
 import type { WaDefaultKind } from './whatsapp.media';
 import { whatsappPreferenceService } from './whatsapp.preference.service';
+import { whatsappPreferenceLog } from './whatsapp.preference.log';
+import type { OptOutReason } from '@modules/content/mailPreference/preferenceChange';
+import type { TableQueryInput } from '@utils/table-query';
 
 /**
  * Who may do what.
@@ -20,6 +23,8 @@ import { whatsappPreferenceService } from './whatsapp.preference.service';
 const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'COMMUNICATIONS_MANAGER'];
 // One automatic message, as the WhatsApp log opens it — the Logs console too.
 const LOG_READ = [...ADMIN_ROLES, LOGS_READER];
+// Who stopped WhatsApp messages and why: the same readers as the mail half of the page.
+const PREFERENCE_LOG_READ = [...ADMIN_ROLES, 'MARKETING_MANAGER'];
 
 export const waAutomationResolvers = {
   Query: {
@@ -38,6 +43,18 @@ export const waAutomationResolvers = {
     myWhatsappPreference: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
       return whatsappPreferenceService.mine(user.id);
+    },
+    whatsappPreferenceLogsTable: (
+      _p: unknown,
+      args: { query?: TableQueryInput | null },
+      ctx: GraphQLContext
+    ) => {
+      requireRole(ctx, PREFERENCE_LOG_READ);
+      return whatsappPreferenceLog.table(args.query);
+    },
+    whatsappPreferenceLogDetail: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, PREFERENCE_LOG_READ);
+      return whatsappPreferenceLog.detail(args.id);
     },
   },
 
@@ -98,6 +115,10 @@ export const waAutomationResolvers = {
     ) => {
       const user = requireAuth(ctx);
       return whatsappPreferenceService.setAllMine(user.id, args.enabled);
+    },
+    noteMyWhatsappOptOutReason: (_p: unknown, args: { reason: OptOutReason }, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      return whatsappPreferenceService.noteReason(user.id, args.reason);
     },
 
     // AiSensy is the system of record for templates and campaigns — these write

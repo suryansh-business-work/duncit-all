@@ -96,6 +96,8 @@ jest.mock('@modules/content/emailLog/emailLog.service', () => ({
   emailLogService: { record: jest.fn().mockResolvedValue(undefined) },
 }));
 
+import { verifyMailPreferenceToken } from '@modules/content/mailPreference/mailPreference.token';
+
 const LEGACY = 'https://duncit.com/duncit-logo.svg';
 
 type EmailModule = typeof import('../../email.service');
@@ -212,5 +214,60 @@ describe('email.service dynamic logo', () => {
       expect.objectContaining({ name: 'Asha', pod_title: 'Yoga', refund_line: expect.stringContaining('₹450') })
     );
     expect(sendMailMock.mock.calls[0][0].subject).toBe('Your spot was filled — Yoga');
+  });
+});
+
+describe('the unsubscribe link an email carries', () => {
+  beforeEach(() => {
+    renderMock.mockReset().mockResolvedValue({ html: '<p>ok</p>' });
+    getBrandingMock.mockReset().mockResolvedValue({ logo_url: 'https://cdn.test/brand.png' });
+    bySlugMock.mockResolvedValue({ is_active: true });
+  });
+
+  /** The link the template was rendered with. */
+  const renderedLink = () => new URL(renderMock.mock.calls[0][1].unsubscribe_url as string);
+
+  it('is one click for the recipient, and names the template it is in', async () => {
+    await loadService().sendEmail({ to: 'Asha@B.com', subject: 'Hi', template: 'pod-reminder' });
+
+    const link = renderedLink();
+    expect(`${link.origin}${link.pathname}`).toBe('https://app.test/unsubscribe');
+    expect(verifyMailPreferenceToken(link.searchParams.get('e') ?? '', link.searchParams.get('t') ?? '')).toBe('asha@b.com');
+    expect(link.searchParams.get('r')).toBe('template:pod-reminder');
+  });
+
+  it('gives each template its own name in the link', async () => {
+    const svc = loadService();
+    await svc.sendEmail({ to: 'a@b.com', subject: 'Hi', template: 'welcome' });
+    await svc.sendEmail({ to: 'a@b.com', subject: 'Hi', template: 'receipt' });
+
+    const refs = renderMock.mock.calls.map(([, vars]) => new URL(vars.unsubscribe_url as string).searchParams.get('r'));
+    expect(refs).toEqual(['template:welcome', 'template:receipt']);
+  });
+
+  it('keeps a caller’s own link untouched', async () => {
+    await loadService().sendEmail({
+      to: 'a@b.com',
+      subject: 'Hi',
+      template: 'welcome',
+      vars: { unsubscribe_url: 'https://custom/unsubscribe' },
+    });
+    expect(renderMock.mock.calls[0][1].unsubscribe_url).toBe('https://custom/unsubscribe');
+  });
+
+  it('is the plain page in a preview, which has nobody to address', async () => {
+    const vars = await loadService().emailPreviewVars();
+    expect(vars.unsubscribe_url).toBe('https://app.test/unsubscribe');
+    expect(vars.brand_logo_url).toBe('https://cdn.test/brand.png');
+  });
+
+  it('in a preview can name a message, and a person when one is known', async () => {
+    const svc = loadService();
+    const campaign = new URL((await svc.emailPreviewVars({ ref: 'campaign:diwali' })).unsubscribe_url);
+    expect([...campaign.searchParams.entries()]).toEqual([['r', 'campaign:diwali']]);
+
+    const both = new URL((await svc.emailPreviewVars({ to: 'a@b.com', ref: 'campaign:diwali' })).unsubscribe_url);
+    expect(verifyMailPreferenceToken(both.searchParams.get('e') ?? '', both.searchParams.get('t') ?? '')).toBe('a@b.com');
+    expect(both.searchParams.get('r')).toBe('campaign:diwali');
   });
 });

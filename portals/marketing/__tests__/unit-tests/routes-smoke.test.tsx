@@ -284,12 +284,14 @@ const smokeTheme = createTheme();
  * silently stops opening the dialogs that the later presses would have opened.
  * admin lost 2,673 covered lines to exactly that before the timeout was raised.
  *
- * Thirty seconds, and fourteen presses a wave. The ceiling has to clear the
- * slowest page, but it also has to stay well under the 60-minute budget the
- * coverage job gives each workspace — blowing THAT writes no lcov at all, which
- * would cost far more than a cut-off test.
+ * A minute, and fourteen presses a wave: the in-app audience builder alone took
+ * 24 of the thirty seconds this used to be, under coverage on CI's two-core
+ * runner (2026-11-30). The ceiling has to clear the slowest page, but it also
+ * has to stay well under the 60-minute budget the coverage job gives each
+ * workspace — blowing THAT writes no lcov at all, which would cost far more than
+ * a cut-off test. The whole file takes about 17 of those minutes.
  */
-vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
 const settle = async () => {
   await act(async () => {

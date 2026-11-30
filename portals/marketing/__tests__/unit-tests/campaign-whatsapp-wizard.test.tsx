@@ -231,7 +231,7 @@ describe('a new WhatsApp campaign', () => {
     await pickCampaign();
     press('Save as draft');
     await waitFor(() => expect(toasts.notifySuccess).toHaveBeenCalledWith('Draft saved.'));
-    expect(whereabouts()).toBe('/campaigns/whatsapp/c7');
+    await waitFor(() => expect(whereabouts()).toBe('/campaigns/whatsapp/c7'));
     expect((saved.mock.calls[0][0] as { input: object }).input).toMatchObject({ wa_campaign_name: 'diwali_offer', template_params: ['', ''] });
     expect(launched).not.toHaveBeenCalled();
   });

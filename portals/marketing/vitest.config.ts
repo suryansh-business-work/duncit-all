@@ -6,6 +6,11 @@ export default defineConfig({
   test: {
     globals: true,
     setupFiles: ['./__tests__/setup.ts'],
+    // The campaign wizards fill a whole React Hook Form; under v8 instrumentation on CI's
+    // two-core runner that passes 5 s ("Test timed out in 5000ms" in Coverage — marketing,
+    // green in Portals CI). Same setting and reason as portals/crm.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     coverage: {
       provider: 'v8',
       // Vitest writes NO coverage report when a test fails (reportOnFailure defaults

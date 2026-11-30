@@ -143,9 +143,10 @@ async function assertButtons(buttons: readonly WaCampaignButton[], resolved: Res
 
 const is = (status: string, wanted: string): boolean => status.toUpperCase() === wanted;
 
+const refuse = (message: string) => bad(message, 'wa_campaign_name');
+
 /** AiSensy refuses, and may still charge for, a message on a campaign that is not live or a template Meta has not approved. */
 function assertSendable({ readable, known, status, template }: ResolvedCampaign): void {
-  const refuse = (message: string) => bad(message, 'wa_campaign_name');
   if (!readable) throw refuse('AiSensy could not be asked about that campaign. Check the Project ID and Project API Key in the Tech portal, then try again.');
   if (!known) throw refuse('AiSensy has no campaign by that name. Pick another, or create it first.');
   if (!is(status, 'LIVE')) throw refuse(`AiSensy says that campaign is ${status || 'not live'}. Only a live one can be sent.`);

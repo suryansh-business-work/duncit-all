@@ -28,7 +28,10 @@ async function cappedAddresses(addresses: readonly string[], { settings, campaig
   return new Set(over.map((row) => row._id));
 }
 
-/** The address a person is written to on, or why there is none. */
+/**
+ * Where a person is written to.
+ * @returns the address, or why there is none
+ */
 function addressFor(person: CampaignPerson, checks: ReadonlyMap<string, EmailCheck>): Planned | SkipReason {
   if (!person.active) return 'ACCOUNT_INACTIVE';
   if (person.emails.length === 0) return 'NO_EMAIL';

@@ -148,7 +148,7 @@ const toPub = (doc: any, seen: ReadonlySet<string>) => {
 
 /** The campaigns, of these statuses', that this viewer is shown. A signed-out one is shown none. */
 const campaignsShown = async (docs: readonly { campaign_id?: string | null }[], viewerId: string | null | undefined, device: Viewer['device']) =>
-  viewerId ? shownTo(docs.flatMap((doc) => doc.campaign_id ?? []), { user_id: viewerId, device }) : new Set<string>();
+  viewerId ? await shownTo(docs.flatMap((doc) => doc.campaign_id ?? []), { user_id: viewerId, device }) : new Set<string>();
 
 export const officialStatusService = {
   /** Marketing > Status. Every row, expired ones included — this is where an

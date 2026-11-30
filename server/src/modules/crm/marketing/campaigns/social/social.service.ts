@@ -18,8 +18,8 @@ import { MarketingSocialCampaignModel, type CampaignAccount, type SocialCampaign
 
 const EDITABLE: readonly SocialCampaignStatus[] = ['DRAFT', 'SCHEDULED'];
 const ON_ITS_WAY: readonly SocialCampaignStatus[] = ['SCHEDULED', 'SENDING'];
-const REMOVABLE: readonly SocialCampaignStatus[] = ['DRAFT', 'CANCELLED', 'FAILED'];
-const RETRYABLE: readonly SocialCampaignStatus[] = ['PARTIAL', 'FAILED'];
+const REMOVABLE: ReadonlySet<SocialCampaignStatus> = new Set(['DRAFT', 'CANCELLED', 'FAILED']);
+const RETRYABLE: ReadonlySet<SocialCampaignStatus> = new Set(['PARTIAL', 'FAILED']);
 
 export async function socialCampaignById(campaignId: string): Promise<SocialCampaignDoc> {
   const doc = await MarketingSocialCampaignModel.findOne({ campaign_id: campaignId }).lean<SocialCampaignDoc>();
@@ -148,7 +148,7 @@ export async function cancelSocialCampaign(campaignId: string, by: AuthUser): Pr
 /** Try the accounts that failed again; the ones it is out on are left alone. */
 export async function retrySocialCampaign(campaignId: string, by: AuthUser): Promise<void> {
   const doc = await socialCampaignById(campaignId);
-  if (!RETRYABLE.includes(doc.status)) throw bad('Only a campaign that failed somewhere can be tried again');
+  if (!RETRYABLE.has(doc.status)) throw bad('Only a campaign that failed somewhere can be tried again');
   if ((await retryPosts(campaignId, by.id)) === 0) throw bad('There is nothing left to try again');
   await followed(campaignId);
 }
@@ -157,6 +157,6 @@ export async function retrySocialCampaign(campaignId: string, by: AuthUser): Pro
 export async function removeSocialCampaign(campaignId: string): Promise<void> {
   // One of its posts may have gone out from the calendar since it was last looked at.
   const doc = await followed(campaignId);
-  if (!REMOVABLE.includes(doc.status) || doc.published.length > 0) throw bad('A campaign that went out is kept. Only one that did not can be deleted.');
+  if (!REMOVABLE.has(doc.status) || doc.published.length > 0) throw bad('A campaign that went out is kept. Only one that did not can be deleted.');
   await discard(doc);
 }

@@ -36,7 +36,8 @@ const marketer = () => makeContext({ id: OWNER, roles: ['MARKETING_MANAGER'] });
 const cityAdmin = () => makeContext({ roles: ['CITY_ADMIN'] });
 
 type When = { when: 'DRAFT' | 'NOW' | 'LATER'; at?: string };
-const save = (input: AppCampaignInput, schedule: When = { when: 'DRAFT' }, ctx: GraphQLContext = marketer()) =>
+const AS_DRAFT: When = { when: 'DRAFT' };
+const save = (input: AppCampaignInput, schedule = AS_DRAFT, ctx: GraphQLContext = marketer()) =>
   campaignAppResolvers.Mutation.saveAppCampaign({}, { input: { ...input, schedule } }, ctx);
 
 describe('saving one', () => {

@@ -27,10 +27,13 @@ export const CAMPAIGN_PROMPTS: readonly McpPrompt[] = [
       'marketing_launch_campaign',
       'marketing_campaign_detail',
     ],
-    render: (args) =>
-      lines(
-        `Help me run a ${promptValue(args.channel) ?? ''} campaign${promptValue(args.about) ? ` about: "${promptValue(args.about)}"` : ''}.`,
-        promptValue(args.channel) ? false : '0. Ask me which channel first.',
+    render: (args) => {
+      const channel = promptValue(args.channel);
+      const about = promptValue(args.about);
+      const subject = about ? ` about: "${about}"` : '';
+      return lines(
+        `Help me run a ${channel ?? ''} campaign${subject}.`,
+        channel ? false : '0. Ask me which channel first.',
         '1. For email, WhatsApp and app: list my saved audiences with marketing_audience_lists_table and ask me which one. Never choose for me.',
         '2. Call marketing_campaign_audience_check for that channel. Tell me how many it reaches, how many it leaves out and every reason with its count. Ask whether to go on with those it reaches.',
         '3. For a social network: read marketing_social_campaign_networks and tell me what to put right before anything else.',
@@ -41,7 +44,8 @@ export const CAMPAIGN_PROMPTS: readonly McpPrompt[] = [
         '8. Read it back with marketing_campaign_detail and tell me its state.',
         'If a tool refuses, show me its message as it is and stop.',
         DATA_RULE
-      ),
+      );
+    },
   },
   {
     name: 'campaign_report',

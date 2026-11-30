@@ -1,9 +1,9 @@
 import { graphGet, graphTime } from '../../../social/providers/meta';
 import { isGraphId } from '../../../social/providers/meta.media';
 import { DAY_MS } from '../../campaign.types';
-import { askGraph, fill, kindOf, valueOf, type GraphAnswer, type GraphInsight } from './graph.insights';
+import { askGraph, fill, kindOf, valueOf, withheld, type GraphAnswer, type GraphInsight } from './graph.insights';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, inTurn, metricsOf, missing, numberIn, orGap, postKey, put, whole } from './reading';
+import { allowed, blank, inTurn, metricsOf, missing, numberIn, orGap, postKey, put, spanOf, whole } from './reading';
 
 /**
  * A Facebook Page's own insights: `GET /{post}/insights`, `GET /{video}/video_insights`
@@ -77,8 +77,8 @@ interface Counts {
 const get = <T>({ handle, creds }: InsightAccount, path: string, params: Record<string, string>) => graphGet<T>(creds.version, path, handle.access_token, params);
 
 async function answersFor(account: InsightAccount, path: string, names: readonly string[], params: Record<string, string> = {}): Promise<GraphAnswer> {
-  if (!allowed(account.scopes, INSIGHTS)) return new Map(names.map((name): [string, MetricGap] => [name, 'MISSING_PERMISSION']));
-  return askGraph(names, (metric) => get<{ data?: GraphInsight[] }>(account, path, { metric, ...params }));
+  if (!allowed(account.scopes, INSIGHTS)) return withheld(names);
+  return await askGraph(names, (metric) => get<{ data?: GraphInsight[] }>(account, path, { metric, ...params }));
 }
 
 interface PagePost {
@@ -153,6 +153,10 @@ function dayBefore(endTime: string | undefined): string {
   return Number.isNaN(end) ? '' : new Date(end - DAY_MS).toISOString().slice(0, 10);
 }
 
+/**
+ * One day out of a metric that comes by the day.
+ * @returns that day's entry, or why there is none
+ */
 function onDay(answer: GraphInsight | MetricGap | undefined, key: string): GraphInsight | MetricGap | undefined {
   if (typeof answer !== 'object') return answer;
   const value = answer.values?.find((one) => dayBefore(one.end_time) === key);
@@ -162,8 +166,8 @@ function onDay(answer: GraphInsight | MetricGap | undefined, key: string): Graph
 const nextDay = (key: string): string => new Date(Date.parse(`${key}T00:00:00Z`) + DAY_MS).toISOString().slice(0, 10);
 
 async function readDays(account: InsightAccount, days: readonly InsightDay[]): Promise<Map<string, Reading>> {
-  const keys = days.map((day) => day.key).sort((a, b) => a.localeCompare(b));
-  const window = { period: 'day', since: keys[0], until: nextDay(keys[keys.length - 1]) };
+  const { keys, first, last } = spanOf(days);
+  const window = { period: 'day', since: first, until: nextDay(last) };
   const answers = await answersFor(account, `/${account.handle.external_id}/insights`, Object.keys(PAGE_NAMES), window);
   return new Map(
     keys.map((key): [string, Reading] => {

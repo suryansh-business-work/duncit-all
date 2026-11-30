@@ -178,7 +178,7 @@ describe('what they get', () => {
       const message = mail.outbox.find((one) => addressOf(one) === row.email);
       expect(message?.html).toContain(`/t/o/${done.campaign_id}?r=${row.key}"`);
       expect(message?.html).toContain(`/t/c/${done.campaign_id}/0?r=${row.key}"`);
-      expect(message?.html).toMatch(new RegExp(`/t/i/${done.campaign_id}/\\d+\\?r=${row.key}"`));
+      expect(message?.html).toMatch(new RegExp(String.raw`/t/i/${done.campaign_id}/\d+\?r=${row.key}"`));
       expect(message?.headers).toEqual({
         'List-Unsubscribe': `<https://server.duncit.com/t/u/${done.campaign_id}?r=${row.key}>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -418,7 +418,7 @@ describe('after a restart', () => {
     const before = mail.to();
     const done = await runEmail(doc.campaign_id);
     expect(done).toMatchObject({ status: 'SENT', sent_count: 2, failed_count: 1 });
-    expect(mail.to().length).toBe(before.length + 1);
+    expect(mail.to()).toHaveLength(before.length + 1);
     expect((await emailRows(doc.campaign_id)).find((row) => row.status === 'FAILED')).toMatchObject({ reason: INTERRUPTED });
   });
 

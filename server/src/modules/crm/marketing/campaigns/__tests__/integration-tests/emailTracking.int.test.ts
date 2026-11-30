@@ -199,7 +199,8 @@ describe('leaving', () => {
     const row = await recipient();
     const answer = await get(`/t/c/${CAMPAIGN}/1?r=${row.key}`);
     expect(answer.headers.location).toContain(OWN_PAGE);
-    expect(answer.headers.location).toContain(`r=${encodeURIComponent(`campaign:${CAMPAIGN}`)}`);
+    const ref = encodeURIComponent(`campaign:${CAMPAIGN}`);
+    expect(answer.headers.location).toContain(`r=${ref}`);
     expect(await rowNow(row)).toMatchObject({ opened_at: expect.any(Date), clicked_at: null, click_count: 0 });
     expect(await campaignNow()).toMatchObject({ unique_open_count: 1, unique_click_count: 0, click_count: 1 });
     // A copy with no key, or a key that is nobody's, goes where the email says.

@@ -4,12 +4,14 @@ import { NEARBY_RADIUS_KM } from '@modules/crm/leadGeo/leadGeo.nearby';
 import { CRM_AUDIENCE_FIELDS, type FieldDef } from './crmAudience.fields';
 import { customFields } from './crmAudience.custom';
 import { areaCentre } from './crmAudience.lookups';
+import { inSequence } from '@utils/in-sequence';
 import {
   AUDIENCE_LEAD_TYPES,
   LIMITS,
   NONE_OPTION,
   OPS_BY_KIND,
   RULE_MATCHES,
+  isLeadType,
   type AudienceLeadType,
   type CrmAudienceDefinition,
   type CrmAudienceRule,
@@ -40,14 +42,13 @@ export async function fieldMap(): Promise<Map<string, FieldDef>> {
 }
 
 function matchOf(raw: string | null | undefined): RuleMatch {
-  const value = raw ?? 'ALL';
-  return RULE_MATCHES.find((match) => match === value) ?? refuse('Match must be ALL or ANY');
+  return RULE_MATCHES.find((match) => match === (raw ?? 'ALL')) ?? refuse('Match must be ALL or ANY');
 }
 
 function leadTypes(raw: readonly string[] | null | undefined): AudienceLeadType[] {
   const picked = AUDIENCE_LEAD_TYPES.filter((type) => raw?.includes(type));
   if (picked.length === 0) refuse('Pick at least one lead type', 'lead_types');
-  if (raw?.some((type) => !AUDIENCE_LEAD_TYPES.some((known) => known === type))) refuse('Unknown lead type', 'lead_types');
+  if (raw?.some((type) => !isLeadType(type))) refuse('Unknown lead type', 'lead_types');
   return picked;
 }
 
@@ -113,15 +114,12 @@ function nearProblem([city, , km]: readonly string[]): string {
 
 /** Every place a filter measures from must be on the map, or the audience would be empty without a word. */
 async function assertPlaces(groups: CrmAudienceDefinition['groups']): Promise<void> {
-  for (const [g, group] of groups.entries()) {
-    for (const [r, rule] of group.rules.entries()) {
-      if (rule.op !== 'near' || !rule.values) continue;
-      const [city, area] = rule.values;
-      if (!(await areaCentre(city, area))) {
-        refuse(`Group ${g + 1}, filter ${r + 1}: that place cannot be put on the map yet`, 'groups');
-      }
-    }
-  }
+  const near = groups.flatMap((group, g) =>
+    group.rules.flatMap((rule, r) => (rule.op === 'near' && rule.values ? [{ where: `Group ${g + 1}, filter ${r + 1}`, place: rule.values }] : []))
+  );
+  await inSequence(near, async ({ where, place: [city, area] }) => {
+    if (!(await areaCentre(city, area))) refuse(`${where}: that place cannot be put on the map yet`, 'groups');
+  });
 }
 
 /** A definition every part of which the compiler can answer. */

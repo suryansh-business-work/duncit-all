@@ -5,6 +5,7 @@ import { BOOKING_FIELDS, bookingCondition } from './audience.booking';
 import { EVERYTHING, allOf, type Filter } from './crmAudience/crmAudience.types';
 import { UserInterestModel } from '@modules/access/user/relations/userInterest.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
+import { inSequence } from '@utils/in-sequence';
 import {
   ExpoPushTokenModel,
   PushSubscriptionModel,
@@ -228,11 +229,8 @@ const isTranslated = (f: TableFilterInput): boolean => Object.hasOwn(TRANSLATED,
  */
 async function translate(input?: TableQueryInput | null) {
   const all = input?.filters ?? [];
-  const parts: Filter[] = [];
-  for (const f of all.filter(isTranslated)) {
-    const part = await TRANSLATED[f.field](f);
-    if (part) parts.push(part);
-  }
+  const found = await inSequence(all.filter(isTranslated), async (f) => await TRANSLATED[f.field](f));
+  const parts = found.filter((part) => part !== undefined);
   const base = parts.length > 0 ? allOf(parts) : EVERYTHING;
   const passthrough = all.filter((f) => !isTranslated(f));
   return { base, query: { ...input, ...ageSort(input), filters: passthrough } };

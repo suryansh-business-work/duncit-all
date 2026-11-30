@@ -1,5 +1,6 @@
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { AppPopupModel } from '@modules/engagement/appPopup/appPopup.model';
 import { OfficialStatusModel } from '@modules/engagement/officialStatus/officialStatus.model';
 import { campaignSettings } from '../campaignSettings.service';
@@ -35,7 +36,7 @@ export async function goLive(doc: AppCampaignDoc, now = new Date()): Promise<voi
   await AppCampaignModel.updateOne({ _id: doc._id, status: 'SENDING' }, { $set: { status: 'LIVE', prepared_at: now, refreshed_at: now, ends_at } });
 }
 
-async function writePopup(doc: AppCampaignDoc, url: string, now: Date) {
+function writePopup(doc: AppCampaignDoc, url: string, now: Date) {
   const { image_url, cta_label, close_button_enabled } = said(doc, 'popup');
   return AppPopupModel.findOneAndUpdate(
     { campaign_id: doc.campaign_id },
@@ -61,7 +62,7 @@ async function writePopup(doc: AppCampaignDoc, url: string, now: Date) {
   ).orFail();
 }
 
-async function writeStatus(doc: AppCampaignDoc, url: string) {
+function writeStatus(doc: AppCampaignDoc, url: string) {
   const { media_url, media_type, caption } = said(doc, 'status');
   return OfficialStatusModel.findOneAndUpdate(
     { campaign_id: doc.campaign_id },
@@ -105,13 +106,13 @@ const NOT_SHOWN_YET = { status: 'LIVE', 'refs.popup_id': null, 'refs.status_id':
 
 /** Do something to each campaign; one that cannot be done is logged and the others go on. */
 async function each(docs: readonly AppCampaignDoc[], operation: string, run: (doc: AppCampaignDoc) => Promise<unknown>): Promise<void> {
-  for (const doc of docs) {
+  await inSequence(docs, async (doc) => {
     try {
       await run(doc);
     } catch (error) {
       logs.server.error('campaigns', operation, { error, campaign_id: doc.campaign_id });
     }
-  }
+  });
 }
 
 /** Show whatever went live and is not shown yet. */

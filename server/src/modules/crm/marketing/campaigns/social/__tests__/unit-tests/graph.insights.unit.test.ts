@@ -30,7 +30,7 @@ describe('askGraph', () => {
   });
 
   it('does not ask again when the whole call was refused for another reason', async () => {
-    const ask = jest.fn(async () => Promise.reject(refusal(10)));
+    const ask = jest.fn(() => Promise.reject(refusal(10)));
     const answers = await askGraph(['views', 'reach'], ask);
     expect(ask).toHaveBeenCalledTimes(1);
     expect([...answers.values()]).toEqual(['MISSING_PERMISSION', 'MISSING_PERMISSION']);

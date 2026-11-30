@@ -35,13 +35,13 @@ export async function cancelMessages(engine: AnyEngine, campaignId: string): Pro
   await refreshCounts(engine, campaignId);
 }
 
-const REMOVABLE = ['DRAFT', 'CANCELLED', 'FAILED'];
+const REMOVABLE: ReadonlySet<string> = new Set(['DRAFT', 'CANCELLED', 'FAILED']);
 
 /** Delete a campaign that reached nobody. One that did is part of people's history, and stays. */
 export async function removeMessages(engine: AnyEngine, campaignId: string): Promise<void> {
   const doc = await engine.campaigns.findOne({ campaign_id: campaignId }).lean<EngineDoc>();
   if (!doc) throw notFound();
-  if (!REMOVABLE.includes(doc.status) || doc.sent_count > 0) throw bad('A campaign that reached somebody is kept. Only one that reached nobody can be deleted.');
+  if (!REMOVABLE.has(doc.status) || doc.sent_count > 0) throw bad('A campaign that reached somebody is kept. Only one that reached nobody can be deleted.');
   await engine.campaigns.deleteOne({ _id: doc._id });
   await engine.rows.deleteMany({ campaign_id: campaignId });
 }

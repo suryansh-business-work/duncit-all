@@ -182,14 +182,14 @@ export const mailPreferenceService = {
     }
     // Named, not `this.apply` — a resolver that destructured this service would
     // otherwise call a method whose `this` is undefined.
-    return mailPreferenceService.apply(address, [input.category], input.enabled, input);
+    return await mailPreferenceService.apply(address, [input.category], input.enabled, input);
   },
 
   /** Stop (or restart) everything that can be stopped, in one action. */
   async setAll(input: { email: string; enabled: boolean } & PreferenceChange) {
     const address = normalise(input.email);
     if (!address) throw badInput('An email address is required');
-    return mailPreferenceService.apply(address, [...OPTIONAL_MAIL_CATEGORIES], input.enabled, input);
+    return await mailPreferenceService.apply(address, [...OPTIONAL_MAIL_CATEGORIES], input.enabled, input);
   },
 
   /**

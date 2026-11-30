@@ -14,7 +14,8 @@ import { connected, indexesBuilt } from '../fixtures';
 
 beforeAll(indexesBuilt, 60_000);
 
-const app = (category: string, config: Record<string, string> = { app_id: 'id', app_secret: 'shh', client_id: 'id', client_secret: 'shh' }) => EnvEntryModel.create({ name: category, category, is_default: true, config });
+const CONFIGURED: Record<string, string> = { app_id: 'id', app_secret: 'shh', client_id: 'id', client_secret: 'shh' };
+const app = (category: string, config = CONFIGURED) => EnvEntryModel.create({ name: category, category, is_default: true, config });
 
 const network = async (channel: SocialChannel) => {
   const found = (await socialCampaignNetworks()).find((one) => one.channel === channel);

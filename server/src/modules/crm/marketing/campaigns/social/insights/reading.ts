@@ -1,5 +1,6 @@
+import { inSequence } from '@utils/in-sequence';
 import { SocialApiError } from '../../../social/providers/http';
-import { SOCIAL_METRICS, type InsightAccount, type InsightPost, type MetricGap, type Needs, type Reading, type SocialMetric } from './insight.types';
+import { SOCIAL_METRICS, type InsightAccount, type InsightDay, type InsightPost, type MetricGap, type Needs, type Reading, type SocialMetric } from './insight.types';
 
 /** Writing down what a network said, and reading a refusal as the reason a figure is missing. */
 
@@ -102,14 +103,21 @@ const stopOf = (reading: Reading): MetricGap | null => Object.values(reading.gap
 
 /** Posts, or days, read one after another, so a network is never asked about many at once. */
 export async function inTurn<T>(items: readonly T[], keyOf: (item: T) => string, supported: readonly SocialMetric[], read: (item: T) => Promise<Reading>): Promise<Map<string, Reading>> {
-  const found = new Map<string, Reading>();
   let stopped: MetricGap | null = null;
-  for (const item of items) {
-    const reading: Reading = stopped ? missing(supported, stopped) : await read(item).catch((error: unknown) => missing(supported, gapOf(error)));
+  const readings = await inSequence(items, async (item): Promise<[string, Reading]> => {
+    const reading = stopped ? missing(supported, stopped) : await read(item).catch((error: unknown) => missing(supported, gapOf(error)));
     stopped ??= stopOf(reading);
-    found.set(keyOf(item), whole(reading, supported));
-  }
-  return found;
+    return [keyOf(item), whole(reading, supported)];
+  });
+  return new Map(readings);
+}
+
+/** Days by their keys, oldest first, and the ends of them. There is always at least one. */
+export function spanOf(days: readonly InsightDay[]): { keys: string[]; first: string; last: string } {
+  const keys = days.map((day) => day.key).sort((a, b) => a.localeCompare(b));
+  const [first] = keys;
+  const [last] = [...keys].reverse();
+  return { keys, first, last };
 }
 
 export const postKey = (post: InsightPost): string => post.external_id;

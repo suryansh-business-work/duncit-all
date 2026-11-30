@@ -17,6 +17,7 @@ import { makeContext } from '@test/harness';
 import { WaMessageLogModel } from '@modules/platform/whatsapp/waMessageLog.model';
 import { CampaignEventModel } from '../../campaigns/campaignEvent.model';
 import { LinkCodeModel } from '../../campaigns/whatsapp/whatsapp.links';
+import { AudienceListModel } from '../../audienceList.model';
 import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
 import { waCampaignResolvers } from '../../waCampaign.resolver';
@@ -167,6 +168,19 @@ describe('a campaign written on the campaign screens', () => {
     expect(await waCampaignService.recipientsCsv('bare', false)).toContain('"","","SENT","","","","1"');
     expect(await waCampaignService.wentToLeads('bare')).toBe(true);
     expect(await waCampaignService.wentToLeads('nothing')).toBe(false);
+  });
+
+  it('is for leads when the list it was sent to holds them', async () => {
+    const leads = new Types.ObjectId();
+    const members = new Types.ObjectId();
+    await AudienceListModel.collection.insertMany([
+      { _id: leads, name: 'Venues', kind: 'CRM' },
+      { _id: members, name: 'Members', kind: 'IN_APP' },
+    ] as never);
+    await campaign('to-leads', { audience: 'AUDIENCE_LIST', audience_list_id: leads });
+    await campaign('to-members', { audience: 'AUDIENCE_LIST', audience_list_id: members });
+    expect(await waCampaignService.wentToLeads('to-leads')).toBe(true);
+    expect(await waCampaignService.wentToLeads('to-members')).toBe(false);
   });
 
   it('goes with everything kept about its people when it is deleted', async () => {

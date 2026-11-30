@@ -4,6 +4,7 @@ import {
   AppPopupModel,
   AppPopupSeenModel,
   type AppPopupClientPlatform,
+  type AppPopupDoc,
   type AppPopupPlatform,
 } from './appPopup.model';
 import { popupCtaProblem, popupImageProblem, type PopupProblem } from './appPopup.validator';
@@ -146,6 +147,21 @@ function platformTargets(client: AppPopupClientPlatform): AppPopupPlatform[] {
   return ['BOTH', client];
 }
 
+type Candidate = Pick<AppPopupDoc, 'campaign_id' | 'audience_type' | 'audience_list_id'>;
+
+/** Whether a popup that is on now is this member's to see. */
+async function isFor(doc: Candidate, viewer: Viewer): Promise<boolean> {
+  if (doc.campaign_id) return await isShownTo(doc.campaign_id, viewer);
+  if (doc.audience_type === 'ALL_USERS') return true;
+  return await audienceListService.matchesUser(doc.audience_list_id?.toHexString() ?? '', viewer.user_id);
+}
+
+/** The first of them that is; the ones after it are not looked into. */
+async function firstFor<T extends Candidate>([doc, ...rest]: readonly T[], viewer: Viewer): Promise<T | null> {
+  if (!doc) return null;
+  return (await isFor(doc, viewer)) ? doc : await firstFor(rest, viewer);
+}
+
 export const appPopupService = {
   async table(input?: TableQueryInput | null) {
     const { docs, total, page, page_size } = await runTableQuery<any>(
@@ -204,17 +220,8 @@ export const appPopupService = {
       _id: { $nin: seen.map((row: any) => row.popup_id) },
     }).sort({ created_at: -1 });
 
-    for (const doc of candidates) {
-      if (doc.campaign_id) {
-        if (await isShownTo(doc.campaign_id, { user_id: userId, device })) return toPub(doc);
-        continue;
-      }
-      if (doc.audience_type === 'ALL_USERS') return toPub(doc);
-      const listId = doc.audience_list_id?.toHexString() ?? '';
-      const inList = await audienceListService.matchesUser(listId, userId);
-      if (inList) return toPub(doc);
-    }
-    return null;
+    const mine = await firstFor(candidates, { user_id: userId, device });
+    return mine ? toPub(mine) : null;
   },
 
   /**

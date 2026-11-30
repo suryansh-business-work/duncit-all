@@ -4,6 +4,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { NewsletterSubscriberModel } from '@modules/crm/newsletter/newsletter.model';
 import { defaultDialCode, toE164 } from '@modules/crm/call/phone';
 import { duncitUserIds } from '@modules/crm/whatsapp/whatsapp.users';
+import { inSequence } from '@utils/in-sequence';
 import { isWhatsappDestination } from '@utils/phone';
 import { audienceListService } from '../audienceList.service';
 import type { AudienceLead } from '../crmAudience/crmAudience.query';
@@ -199,9 +200,9 @@ export type IsExcluded = (person: CampaignPerson) => boolean;
 export async function exclusionOf(listIds: readonly string[] | null | undefined): Promise<IsExcluded> {
   if (!listIds?.length) return () => false;
   const left = new Set<string>();
-  for (const id of listIds) {
+  await inSequence(listIds, async (id) => {
     for (const person of await listPeople(id)) for (const identity of identities(person)) left.add(identity);
-  }
+  });
   return (person) => identities(person).some((identity) => left.has(identity));
 }
 
@@ -224,7 +225,7 @@ export async function accountsBehind(people: readonly CampaignPerson[]): Promise
   }
   const left = others.filter((person) => !found.has(person) && person.whatsapp);
   const idByNumber = await duncitUserIds(left.map((person) => person.whatsapp));
-  const numbered = await accountsByIds([...new Set([...idByNumber.values()])]);
+  const numbered = await accountsByIds([...new Set(idByNumber.values())]);
   const byId = new Map(numbered.map((account) => [String(account.id), account]));
   for (const person of left) {
     const account = byId.get(String(idByNumber.get(person.whatsapp)));

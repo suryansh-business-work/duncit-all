@@ -1,3 +1,4 @@
+import { inSequence } from '@utils/in-sequence';
 import type { PublishMedia, SocialPlatform, SocialPostType } from '../../social/social.types';
 import { SocialScheduledPostModel } from '../../social/social.publish.model';
 import { socialPublishService, type ScheduledPostInput } from '../../social/social.publish.service';
@@ -62,15 +63,15 @@ function assertOwn(posts: readonly WrittenPost[], stored: ReadonlyMap<string, St
   if ([...stored.values()].some(isGoing)) throw bad('Some of its posts are already out, so it cannot be changed any more');
 }
 
+const removeEach = (ids: readonly string[]) => inSequence(ids, (id) => socialPublishService.remove(id));
+
 /** Save a campaign's posts as drafts, in order; the ones left out are deleted. */
 export async function writePosts(doc: SocialCampaignDoc, posts: readonly WrittenPost[], userId: string): Promise<PlannedPost[]> {
   const stored = await storedPosts(doc.campaign_id);
   assertOwn(posts, stored);
   const kept = new Set(posts.map((post) => post.id));
-  for (const id of stored.keys()) if (!kept.has(id)) await socialPublishService.remove(id);
-  const plan: PlannedPost[] = [];
-  for (const post of posts) plan.push({ post_id: await writeOne(doc, post, stored.get(post.id ?? ''), userId), at: post.at });
-  return plan;
+  await removeEach([...stored.keys()].filter((id) => !kept.has(id)));
+  return inSequence(posts, async (post) => ({ post_id: await writeOne(doc, post, stored.get(post.id ?? ''), userId), at: post.at }));
 }
 
 /** A post ready to go: what is sent, and when. */
@@ -121,16 +122,16 @@ export async function launchesOf(doc: SocialCampaignDoc, campaignAt: Date | null
 
 /** Everything wrong with any of them is found before the first goes out. */
 export async function checkLaunches(launches: readonly Launch[], userId: string): Promise<void> {
-  for (const launch of launches) await socialPublishService.check(launch.input, userId);
+  await inSequence(launches, (launch) => socialPublishService.check(launch.input, userId));
 }
 
 export async function sendLaunches(launches: readonly Launch[], userId: string): Promise<void> {
-  for (const launch of launches) await socialPublishService.update(launch.post_id, launch.input, userId);
+  await inSequence(launches, (launch) => socialPublishService.update(launch.post_id, launch.input, userId));
 }
 
 /** Take back every post that has not gone out. */
 export async function withdrawPosts(campaignId: string, userId: string): Promise<void> {
-  for (const id of (await storedPosts(campaignId)).keys()) await socialPublishService.withdraw(id, userId);
+  await inSequence([...(await storedPosts(campaignId)).keys()], (id) => socialPublishService.withdraw(id, userId));
 }
 
 const RETRYABLE: ReadonlySet<string> = new Set(['FAILED', 'PARTIAL']);
@@ -138,10 +139,10 @@ const RETRYABLE: ReadonlySet<string> = new Set(['FAILED', 'PARTIAL']);
 /** Send what failed again. Answers how many posts are tried. */
 export async function retryPosts(campaignId: string, userId: string): Promise<number> {
   const failed = [...(await storedPosts(campaignId))].filter(([, post]) => RETRYABLE.has(post.status));
-  for (const [id] of failed) await socialPublishService.retry(id, userId);
+  await inSequence(failed, ([id]) => socialPublishService.retry(id, userId));
   return failed.length;
 }
 
 export async function removePosts(campaignId: string): Promise<void> {
-  for (const id of (await storedPosts(campaignId)).keys()) await socialPublishService.remove(id);
+  await removeEach([...(await storedPosts(campaignId)).keys()]);
 }

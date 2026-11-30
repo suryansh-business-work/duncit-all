@@ -1,3 +1,4 @@
+import { inSequence } from '@utils/in-sequence';
 import { ANSWERS } from './crmAudience.conditions';
 import type { FieldDef } from './crmAudience.fields';
 import { LookupCache } from './crmAudience.lookups';
@@ -31,21 +32,23 @@ function ruleFilter(def: FieldDef, rule: CrmAudienceRule, type: AudienceLeadType
 
 type Fields = ReadonlyMap<string, FieldDef>;
 
+/** A filter, or null when it says nothing about this lead type. */
+async function ruleFor(rule: CrmAudienceRule, fields: Fields, type: AudienceLeadType, cache: LookupCache): Promise<Filter | null> {
+  const def = fields.get(rule.field);
+  // A custom field switched off since the list was saved stops narrowing nobody by accident: it matches no one.
+  if (!def) return NOTHING;
+  return appliesTo(def, type) ? await ruleFilter(def, rule, type, cache) : null;
+}
+
 async function groupFilter(group: CrmAudienceGroup, fields: Fields, type: AudienceLeadType, cache: LookupCache): Promise<Filter[]> {
-  const filters: Filter[] = [];
-  for (const rule of group.rules) {
-    const def = fields.get(rule.field);
-    // A custom field switched off since the list was saved stops narrowing nobody by accident: it matches no one.
-    if (!def) filters.push(NOTHING);
-    else if (appliesTo(def, type)) filters.push(await ruleFilter(def, rule, type, cache));
-  }
+  const read = await inSequence(group.rules, (rule) => ruleFor(rule, fields, type, cache));
+  const filters = read.filter((filter) => filter !== null);
   return filters.length > 0 ? [join(group.match, filters)] : [];
 }
 
 /** The groups as one filter, and the search beside them: both are needed, whatever joins the groups. */
 async function typeFilter(definition: CrmAudienceDefinition, fields: Fields, type: AudienceLeadType, cache: LookupCache): Promise<Filter> {
-  const groups: Filter[] = [];
-  for (const group of definition.groups) groups.push(...(await groupFilter(group, fields, type, cache)));
+  const groups = (await inSequence(definition.groups, (group) => groupFilter(group, fields, type, cache))).flat();
   const parts = groups.length > 0 ? [join(definition.match, groups)] : [];
   if (definition.search) parts.unshift(SOURCES[type].search(definition.search));
   return parts.length > 0 ? allOf(parts) : EVERYTHING;
@@ -60,7 +63,6 @@ async function typeFilter(definition: CrmAudienceDefinition, fields: Fields, typ
 export async function compileDefinition(definition: CrmAudienceDefinition): Promise<Map<AudienceLeadType, Filter>> {
   const fields = await fieldMap();
   const cache = new LookupCache();
-  const compiled = new Map<AudienceLeadType, Filter>();
-  for (const type of definition.lead_types) compiled.set(type, await typeFilter(definition, fields, type, cache));
-  return compiled;
+  const compiled = await inSequence(definition.lead_types, async (type): Promise<[AudienceLeadType, Filter]> => [type, await typeFilter(definition, fields, type, cache)]);
+  return new Map(compiled);
 }

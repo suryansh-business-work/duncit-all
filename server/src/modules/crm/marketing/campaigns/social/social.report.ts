@@ -23,14 +23,11 @@ type TrendMetric = (typeof TREND)[number];
 /** A long campaign's chart ends somewhere. */
 const MAX_DAYS = 400;
 
+const noonOf = (day: string): number => Date.parse(`${day}T12:00:00Z`);
+
 function daysBetween(first: string, last: string): string[] {
-  const days: string[] = [];
-  for (let at = Date.parse(`${first}T12:00:00Z`); days.length < MAX_DAYS; at += DAY_MS) {
-    const day = new Date(at).toISOString().slice(0, 10);
-    if (day > last) break;
-    days.push(day);
-  }
-  return days;
+  const count = (noonOf(last) - noonOf(first)) / DAY_MS + 1;
+  return Array.from({ length: Math.min(MAX_DAYS, count) }, (_, index) => new Date(noonOf(first) + index * DAY_MS).toISOString().slice(0, 10));
 }
 
 type Gains = Map<string, Partial<Record<TrendMetric, number>>>;
@@ -68,7 +65,7 @@ export async function trendOf(doc: SocialCampaignDoc): Promise<TrendPoint[]> {
   ]);
   const gains = gainsByDay(snapshots);
   const first = today(new Date(Math.min(...doc.published.map((post) => post.published_at.getTime()))));
-  const last = [first, ...gains.keys(), ...clicks.keys()].reduce((a, b) => (a > b ? a : b));
+  const [last] = [first, ...gains.keys(), ...clicks.keys()].sort((a, b) => b.localeCompare(a));
   const days = daysBetween(first, last);
   const followers = await followerSeries(days, doc.account_ids);
   return days.map((day, index) => ({

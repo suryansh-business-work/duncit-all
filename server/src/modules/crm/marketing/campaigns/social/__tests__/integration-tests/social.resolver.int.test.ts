@@ -182,7 +182,7 @@ describe('saveSocialCampaign', () => {
   it('is not blamed for a failure of ours', async () => {
     jest.spyOn(service, 'launchSocialCampaign').mockRejectedValueOnce(new Error('the database went away'));
     const work = Mutation.saveSocialCampaign(null, { input: input({ schedule: { when: 'NOW' } }) as never }, makeContext(MANAGER));
-    const error = await work.then(() => null, (reason: unknown) => reason);
+    const error = await work.then(() => null, (error_: unknown) => error_);
     expect(error).toEqual(new Error('the database went away'));
     expect(error).not.toBeInstanceOf(GraphQLError);
   });

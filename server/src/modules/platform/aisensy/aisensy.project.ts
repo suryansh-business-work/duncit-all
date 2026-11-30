@@ -78,7 +78,8 @@ export async function projectRequest(
   if (!config) throw notConfigured();
   if (!PROJECT_ID_RE.test(config.projectId)) throw badProjectId();
   // The project itself is the bare address: a trailing slash there is a 404.
-  const url = `${config.baseUrl}/project-apis/v1/project/${config.projectId}${path ? `/${path}` : ''}`;
+  const project = `${config.baseUrl}/project-apis/v1/project/${config.projectId}`;
+  const url = path ? `${project}/${path}` : project;
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'X-AiSensy-Project-API-Pwd': config.key,

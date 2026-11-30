@@ -326,12 +326,12 @@ export const notificationService = {
       .filter((d) => d.notification && (d.notification.title.trim() !== '' || d.notification.body.trim() !== ''));
   },
 
-  async unreadCountForUser(userId: string, device?: UserPlatform | null) {
+  unreadCountForUser(userId: string, device?: UserPlatform | null): Promise<number> {
     return UserNotificationModel.countDocuments({
       user_id: new Types.ObjectId(userId),
       read_at: null,
       ...shownOn(device),
-    });
+    }).exec();
   },
 
   async markRead(userId: string, userNotificationId: string, device: UserPlatform | null = null) {

@@ -87,7 +87,7 @@ async function inList(rule: CrmAudienceRule, cache: LookupCache): Promise<Filter
 const seenAt =
   (path: string): WaAnswer =>
   (rule) =>
-    since(rule, async (from) => ({ [path]: from ? { $gte: from } : DATED }));
+    since(rule, (from) => Promise.resolve({ [path]: from ? { $gte: from } : DATED }));
 
 export const WA_ANSWERS: Readonly<Record<string, WaAnswer>> = {
   ...OWNER_ANSWERS,

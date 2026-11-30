@@ -1,3 +1,5 @@
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import { bearer, socialJson, withQuery } from '../../../social/providers/http';
 import { X_API, X_SERVICE } from '../../../social/providers/x';
 import { DAY_MS } from '../../campaign.types';
@@ -52,15 +54,12 @@ const get = <T>(account: InsightAccount, path: string, params: Record<string, st
 
 const isPost = (post: InsightPost): boolean => /^\d{1,19}$/.test(post.external_id);
 
+const idsOf = (posts: readonly InsightPost[]): string => posts.map((post) => post.external_id).join(',');
+
 /** The posts X still has, by id. */
 async function lookUp(account: InsightAccount, posts: readonly InsightPost[], fields: string): Promise<Map<string, Post>> {
-  const found = new Map<string, Post>();
-  for (let from = 0; from < posts.length; from += MAX_IDS) {
-    const ids = posts.slice(from, from + MAX_IDS).map((post) => post.external_id);
-    const answer = await get<{ data?: Post[] }>(account, '/tweets', { ids: ids.join(','), 'tweet.fields': fields });
-    for (const post of answer.data ?? []) found.set(post.id ?? '', post);
-  }
-  return found;
+  const pages = await inSequence(chunks(posts, MAX_IDS), (part) => get<{ data?: Post[] }>(account, '/tweets', { ids: idsOf(part), 'tweet.fields': fields }));
+  return new Map(pages.flatMap((page) => page.data ?? []).map((post): [string, Post] => [post.id ?? '', post]));
 }
 
 function readingOf(post: Post | undefined, hidden: MetricGap | null): Reading {
@@ -98,26 +97,17 @@ async function readRecent(account: InsightAccount, posts: readonly InsightPost[]
   }
 }
 
-/** Who followed because of each post, since the oldest of them. */
-async function followsOf(account: InsightAccount, posts: readonly InsightPost[], now: Date): Promise<(id: string) => Outcome> {
+/** Who followed because of each post, since the oldest of them; or why nobody can say. */
+async function followsOf(account: InsightAccount, posts: readonly InsightPost[], now: Date): Promise<ReadonlyMap<string, Outcome> | MetricGap> {
   const start = new Date(Math.min(...posts.map((post) => post.published_at.getTime())));
-  const found = new Map<string, Outcome>();
+  const asked = { start_time: start.toISOString(), end_time: now.toISOString(), granularity: 'total', 'analytics.fields': 'id,follows,timestamped_metrics' };
   try {
-    for (let from = 0; from < posts.length; from += MAX_IDS) {
-      const answer = await get<{ data?: Analytics[] }>(account, '/tweets/analytics', {
-        ids: posts.slice(from, from + MAX_IDS).map((post) => post.external_id).join(','),
-        start_time: start.toISOString(),
-        end_time: now.toISOString(),
-        granularity: 'total',
-        'analytics.fields': 'id,follows,timestamped_metrics',
-      });
-      for (const row of answer.data ?? []) found.set(row.id ?? '', orGap(row.follows ?? row.timestamped_metrics?.[0]?.metrics?.follows));
-    }
+    const pages = await inSequence(chunks(posts, MAX_IDS), (part) => get<{ data?: Analytics[] }>(account, '/tweets/analytics', { ids: idsOf(part), ...asked }));
+    const rows = pages.flatMap((page) => page.data ?? []);
+    return new Map(rows.map((row): [string, Outcome] => [row.id ?? '', orGap(row.follows ?? row.timestamped_metrics?.[0]?.metrics?.follows)]));
   } catch (error) {
-    const gap = gapOf(error);
-    return () => gap;
+    return gapOf(error);
   }
-  return (id) => found.get(id) ?? 'NOT_YET';
 }
 
 /** The follows of every post that could be read at all. */
@@ -126,7 +116,7 @@ async function addFollows(account: InsightAccount, readings: ReadonlyMap<string,
   if (open.length === 0) return;
   const ids = new Set(open.map(([id]) => id));
   const follows = await followsOf(account, posts.filter((post) => ids.has(post.external_id)), now);
-  for (const [id, reading] of open) put(reading, 'follows', follows(id));
+  for (const [id, reading] of open) put(reading, 'follows', typeof follows === 'string' ? follows : (follows.get(id) ?? 'NOT_YET'));
 }
 
 async function readPosts(account: InsightAccount, posts: readonly InsightPost[], now: Date): Promise<Map<string, Reading>> {

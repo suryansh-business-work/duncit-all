@@ -1,8 +1,10 @@
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import { bearer, socialJson, withQuery } from '../../../social/providers/http';
 import { YOUTUBE_ANALYTICS_SCOPE, YOUTUBE_SERVICE } from '../../../social/providers/youtube';
 import { DAY_MS } from '../../campaign.types';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, gapOf, metricsOf, missing, orGap, put, whole } from './reading';
+import { allowed, blank, gapOf, metricsOf, missing, orGap, put, spanOf, whole } from './reading';
 
 /**
  * YouTube's two APIs. The Data API counts views, likes and comments as they
@@ -60,16 +62,12 @@ const get = <T>(account: InsightAccount, url: string, params: Record<string, str
 
 /** Each video's counts as they stand, or why there are none. */
 async function countsOf(account: InsightAccount, ids: readonly string[]): Promise<ReadonlyMap<string, Record<string, unknown>> | MetricGap> {
-  const found = new Map<string, Record<string, unknown>>();
   try {
-    for (let from = 0; from < ids.length; from += MAX_IDS) {
-      const page = await get<Videos>(account, DATA_API, { part: 'statistics', id: ids.slice(from, from + MAX_IDS).join(',') });
-      for (const video of page.items ?? []) found.set(video.id ?? '', video.statistics ?? {});
-    }
+    const pages = await inSequence(chunks(ids, MAX_IDS), (part) => get<Videos>(account, DATA_API, { part: 'statistics', id: part.join(',') }));
+    return new Map(pages.flatMap((page) => page.items ?? []).map((video): [string, Record<string, unknown>] => [video.id ?? '', video.statistics ?? {}]));
   } catch (error) {
     return gapOf(error);
   }
-  return found;
 }
 
 /** A report, each row by its columns' names. */
@@ -138,8 +136,8 @@ function readingOfDay(rows: readonly Row[] | MetricGap, key: string): Reading {
 }
 
 async function readDays(account: InsightAccount, days: readonly InsightDay[]): Promise<Map<string, Reading>> {
-  const keys = days.map((day) => day.key).sort((a, b) => a.localeCompare(b));
-  const rows = await report(account, { startDate: keys[0], endDate: keys[keys.length - 1], metrics: Object.keys(DAILY).join(','), dimensions: 'day' });
+  const { keys, first, last } = spanOf(days);
+  const rows = await report(account, { startDate: first, endDate: last, metrics: Object.keys(DAILY).join(','), dimensions: 'day' });
   return new Map(keys.map((key): [string, Reading] => [key, readingOfDay(rows, key)]));
 }
 

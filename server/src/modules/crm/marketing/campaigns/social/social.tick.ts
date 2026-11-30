@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { SocialScheduledPostModel } from '../../social/social.publish.model';
 import { campaignSettings } from '../campaignSettings.service';
 import { DAY_MS, MINUTE_MS, type SocialChannel } from '../campaign.types';
@@ -28,13 +29,13 @@ const MAX_CAMPAIGNS = 5;
 const MAX_ACCOUNTS = 10;
 
 async function eachOf<T>(what: string, items: readonly T[], idOf: (item: T) => string, work: (item: T) => Promise<unknown>): Promise<void> {
-  for (const item of items) {
+  await inSequence(items, async (item) => {
     try {
       await work(item);
     } catch (error) {
       logs.server.error('campaigns', what, { error, id: idOf(item) });
     }
-  }
+  });
 }
 
 const idOf = (doc: SocialCampaignDoc): string => doc.campaign_id;

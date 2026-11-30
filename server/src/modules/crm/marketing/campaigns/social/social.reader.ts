@@ -1,6 +1,7 @@
 import { isValidObjectId } from 'mongoose';
 import { fromZonedTime } from 'date-fns-tz';
 import { appFormat, getAppTimeZone, startOfAppDay } from '@utils/app-time';
+import { inSequence } from '@utils/in-sequence';
 import { READERS } from '../../social/providers';
 import { socialCredentials } from '../../social/social.credentials';
 import { SocialAccountModel } from '../../social/social.model';
@@ -95,12 +96,11 @@ async function claim(campaignId: string, now: Date): Promise<SocialCampaignDoc |
 }
 
 async function readAll(doc: SocialCampaignDoc, now: Date): Promise<PublishedPost[]> {
-  const read: PublishedPost[] = [];
-  for (const [accountId, posts] of byAccount(doc.published)) {
+  const read = await inSequence([...byAccount(doc.published)], async ([accountId, posts]) => {
     const readingOf = await readAccountPosts(doc.channel, accountId, posts, now);
-    read.push(...posts.map((post) => updated(post, readingOf(post), now)));
-  }
-  return read;
+    return posts.map((post) => updated(post, readingOf(post), now));
+  });
+  return read.flat();
 }
 
 /** Read every post of a campaign from its network. False when a read of it is already going on. */

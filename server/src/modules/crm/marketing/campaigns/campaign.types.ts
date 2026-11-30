@@ -1,3 +1,4 @@
+import { oneOf } from '@utils/one-of';
 import { AUDIENCE_LEAD_TYPES } from '../crmAudience/crmAudience.types';
 
 /** Every way a campaign goes out. Each keeps its own document; this module reads and acts on all of them. */
@@ -8,8 +9,8 @@ export type SocialChannel = (typeof SOCIAL_CHANNELS)[number];
 export const CAMPAIGN_CHANNELS = ['EMAIL', 'WHATSAPP', ...APP_CHANNELS, ...SOCIAL_CHANNELS] as const;
 export type CampaignChannel = (typeof CAMPAIGN_CHANNELS)[number];
 
-export const isAppChannel = (channel: string): channel is AppChannel => APP_CHANNELS.some((one) => one === channel);
-export const isSocialChannel = (channel: string): channel is SocialChannel => SOCIAL_CHANNELS.some((one) => one === channel);
+export const isAppChannel = oneOf(APP_CHANNELS);
+export const isSocialChannel = oneOf(SOCIAL_CHANNELS);
 
 /**
  * Where a campaign is.

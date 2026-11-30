@@ -62,14 +62,14 @@ const rowOf = (channel: AppChannel, user_id: string, { _id, item_id, title, at, 
 });
 
 /** Notifications a person sent, not the ones the platform raises by itself. */
-async function notifications(user_id: Types.ObjectId): Promise<Past[]> {
+function notifications(user_id: Types.ObjectId): Promise<Past[]> {
   return UserNotificationModel.aggregate<Past>([
     { $match: { user_id, campaign_id: null } },
     { $sort: { created_at: -1 } },
     { $limit: LOOKED_THROUGH },
     { $project: { notification_id: 1, at: '$created_at', seen_at: '$read_at' } },
     ...withItem(NotificationModel.collection.name, 'notification_id', 'title', { 'item.sent_by': { $ne: null } }),
-  ]);
+  ]).exec();
 }
 
 const watched = (user_id: Types.ObjectId, field: string): PipelineStage[] => [

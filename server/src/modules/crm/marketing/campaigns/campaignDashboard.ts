@@ -61,6 +61,8 @@ const best = (rows: readonly CampaignRow[]): CampaignRow[] => {
   return [...rows].filter((row) => score(row) > 0).sort((a, b) => score(b) - score(a)).slice(0, TOP);
 };
 
+const dueAt = (row: CampaignRow): number => row.scheduled_at?.getTime() ?? 0;
+
 export async function campaignDashboard(input: DashboardInput) {
   const { start, end } = windowOf(input);
   const length = end.getTime() - start.getTime();
@@ -74,7 +76,6 @@ export async function campaignDashboard(input: DashboardInput) {
   const match = { campaign_id: { $in: ids }, at: { $gte: start, $lte: end } };
   const [points, hours] = await Promise.all([timeline(match, 'day'), heatmap(match)]);
   const inState = (...states: string[]) => open.filter((row) => states.includes(row.state));
-  const due = (row: CampaignRow) => row.scheduled_at?.getTime() ?? 0;
   return {
     currency,
     totals: figures(rows),
@@ -83,7 +84,7 @@ export async function campaignDashboard(input: DashboardInput) {
     timeline: points,
     heatmap: hours,
     top: await campaignsOf(best(rows)),
-    upcoming: await campaignsOf(inState('SCHEDULED').sort((a, b) => due(a) - due(b)).slice(0, TOP)),
+    upcoming: await campaignsOf(inState('SCHEDULED').sort((a, b) => dueAt(a) - dueAt(b)).slice(0, TOP)),
     running: await campaignsOf(inState('SENDING', 'LIVE').slice(0, TOP)),
     attention: await campaignsOf(inState('PAUSED', 'FAILED').slice(0, TOP)),
     drafts: inState('DRAFT').length,

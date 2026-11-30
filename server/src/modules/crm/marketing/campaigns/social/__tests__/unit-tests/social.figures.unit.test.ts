@@ -24,7 +24,7 @@ describe('addUp', () => {
     expect(addUp([post({ avg_watch_s: 4, video_views: 0 })]).gaps.avg_watch_s).toBe('NOT_YET');
   });
 
-  it('keeps a watch time to a tenth of a second', () => expect(addUp([post({ watch_time_s: 1.24 }), post({ watch_time_s: 1.14 })]).figures.watch_time_s).toBe(2.4));
+  it('keeps a watch time to a tenth of a second', () => expect(addUp([post({ watch_time_s: 1.24 }), post({ watch_time_s: 1.14 })]).figures.watch_time_s).toBeCloseTo(2.4, 5));
 });
 
 describe('foremost', () => {

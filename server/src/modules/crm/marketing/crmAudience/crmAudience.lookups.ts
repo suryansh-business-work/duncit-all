@@ -56,10 +56,10 @@ export async function latestEmailChecks(): Promise<Map<string, EmailCheck>> {
 }
 
 /** Addresses that refused marketing email. */
-export const emailsOptedOut = async (): Promise<string[]> => MailPreferenceModel.distinct('email', { opted_out: 'marketing' });
+export const emailsOptedOut = (): Promise<string[]> => MailPreferenceModel.distinct('email', { opted_out: 'marketing' }).exec();
 
 /** Numbers that refused marketing WhatsApp: country code and number, digits only. */
-export const whatsappOptOuts = async (): Promise<string[]> => WaPreferenceModel.distinct('destination', { opted_out: 'marketing' });
+export const whatsappOptOuts = (): Promise<string[]> => WaPreferenceModel.distinct('destination', { opted_out: 'marketing' }).exec();
 
 /** The same numbers by their last ten digits, for one somebody typed. */
 export async function phonesOptedOut(): Promise<Set<string>> {

@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { getUrlConfigs } from '@config/url-configs';
+import { inSequence } from '@utils/in-sequence';
 import { trimTrailingSlash } from '@utils/url';
 import { SHORT_CODE_PATTERN } from '../../shortLink.codes';
 import { ShortLinkModel, type ShortLinkSource } from '../../shortLink.model';
@@ -94,8 +95,7 @@ export async function trackedInput(input: ScheduledPostInput, campaignId: string
   const captions = input.captions ?? [];
   const addresses = new Set([input.text, input.first_comment ?? '', ...captions.map((caption) => caption.text)].flatMap(linksIn));
   const { websiteUrl } = await getUrlConfigs();
-  const own = new Map<string, string>();
-  for (const address of addresses) own.set(address, await shortUrlOf(doc, address, websiteUrl, userId));
+  const own = new Map(await inSequence([...addresses], async (address): Promise<[string, string]> => [address, await shortUrlOf(doc, address, websiteUrl, userId)]));
   const swapped = (text: string): string => swapLinks(text, (address) => own.get(address) ?? address);
   return {
     ...input,

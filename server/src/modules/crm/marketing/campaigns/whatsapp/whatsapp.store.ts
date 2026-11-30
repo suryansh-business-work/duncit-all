@@ -4,29 +4,24 @@ import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignRecipientModel, type WaCampaignRecipientDoc } from '../../waCampaignRecipient.model';
 import { clicksByLink } from '../campaignEvent.service';
 import { cancelMessages, pauseMessages, removeMessages, resumeMessages } from '../campaignMessages';
-import { MESSAGE_ROW, messageActions, zero, type CampaignDetailParts, type CampaignStore, type PersonKeys, type RecipientFilter, type RecipientPage, type RecipientRow, type RecipientSource } from '../campaignStore';
+import { MESSAGE_ROW, messageActions, paired, zero, type CampaignDetailParts, type CampaignStore, type PersonKeys, type RecipientFilter, type RecipientPage, type RecipientRow, type RecipientSource } from '../campaignStore';
 import { whatsappEngine } from './whatsapp.engine';
 import { launchWhatsappCampaign, retryWhatsappCampaign, whatsappAudience, whatsappCampaignById } from './whatsapp.service';
 
 /** WhatsApp campaigns, read and acted on as campaigns. */
 
-const AUDIENCE_KIND = {
-  $switch: {
-    branches: [
-      { case: { $eq: ['$audience', 'ALL_USERS'] }, then: 'ALL_USERS' },
-      { case: { $eq: ['$audience', 'SPECIFIC_USERS'] }, then: 'PEOPLE' },
-      { case: { $eq: ['$audience', 'MANUAL_NUMBERS'] }, then: 'NUMBERS' },
-    ],
-    default: 'LIST',
-  },
-};
+const AUDIENCE_KINDS = [
+  ['ALL_USERS', 'ALL_USERS'],
+  ['SPECIFIC_USERS', 'PEOPLE'],
+  ['MANUAL_NUMBERS', 'NUMBERS'],
+] as const;
 
 const STAGES: PipelineStage[] = [
   {
     $project: {
       ...MESSAGE_ROW,
       channel: { $literal: 'WHATSAPP' },
-      audience_kind: AUDIENCE_KIND,
+      audience_kind: paired('$audience', AUDIENCE_KINDS, 'LIST'),
       created_by: { $cond: [{ $ifNull: ['$created_by', false] }, { $toString: '$created_by' }, null] },
       sent: zero('sent_count'),
       delivered: zero('delivered_count'),
@@ -137,8 +132,7 @@ async function ofPerson(person: PersonKeys): Promise<RecipientRow[]> {
   const ways: Record<string, unknown>[] = [];
   if (Types.ObjectId.isValid(person.id)) {
     const id = new Types.ObjectId(person.id);
-    ways.push({ person_type: person.type, person_id: id });
-    ways.push(person.type === 'USER' ? { user_id: id } : { lead_type: person.type, lead_id: id });
+    ways.push({ person_type: person.type, person_id: id }, person.type === 'USER' ? { user_id: id } : { lead_type: person.type, lead_id: id });
   }
   if (person.numbers.length > 0) ways.push({ destination: { $in: person.numbers } });
   if (ways.length === 0) return [];

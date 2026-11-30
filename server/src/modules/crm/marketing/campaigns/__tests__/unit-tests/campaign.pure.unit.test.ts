@@ -17,7 +17,7 @@ import { messageActions, type CampaignRow } from '../../campaignStore';
 import { isAppChannel, isSocialChannel } from '../../campaign.types';
 import { bodyMjml, cleanRichText, mergePerson, personValues, textToHtml, unknownVariables, variablesIn } from '../../email/email.content';
 import { personalLinks, personalMessage } from '../../email/email.engine';
-import { chunks, skipCounts, type Skipped } from '../../reach/reach.types';
+import { askInChunks, skipCounts, type Skipped } from '../../reach/reach.types';
 import type { CampaignPerson } from '../../campaignPeople';
 
 /** The parts of a campaign that are only rules: when it may go, what its links become, who really opened it, and what its text says. */
@@ -238,9 +238,13 @@ describe('small things', () => {
     expect(skipCounts([])).toEqual([]);
   });
 
-  it('many things are asked about a few at a time', () => {
-    expect(chunks([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
-    expect(chunks([])).toEqual([]);
+  it('many things are asked about a few at a time, and answered as one list', async () => {
+    const ids = Array.from({ length: 5_001 }, (_, index) => index);
+    const ask = jest.fn((chunk: number[]) => Promise.resolve(chunk.map((id) => id * 2)));
+    const answers = await askInChunks(ids, ask);
+    expect(ask.mock.calls.map(([chunk]) => chunk.length)).toEqual([5_000, 1]);
+    expect(answers).toEqual(ids.map((id) => id * 2));
+    await expect(askInChunks([], ask)).resolves.toEqual([]);
   });
 
   it.each([

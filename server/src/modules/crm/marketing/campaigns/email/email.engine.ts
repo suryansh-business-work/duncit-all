@@ -4,7 +4,7 @@ import { getUrlConfigs } from '@config/url-configs';
 import { sendHtmlEmail } from '@services/email/email.service';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
-import { AUDIENCE_LEAD_TYPES } from '../../crmAudience/crmAudience.types';
+import { isLeadType } from '../../crmAudience/crmAudience.types';
 import { EmailCampaignRecipientModel, type EmailCampaignRecipientDoc } from '../../emailCampaignRecipient.model';
 import { MarketingCampaignModel, type IMarketingCampaign, type MarketingCampaignAudience } from '../../marketing.model';
 import { instrumentCampaignHtml } from '../../tracking.service';
@@ -46,7 +46,7 @@ export async function planEmail(doc: Pick<IMarketingCampaign, 'audience' | 'audi
 /** The links and images of a tracked campaign, as one recipient's own. */
 export function personalLinks(html: string, campaignId: string, key: string): string {
   // The id is a uuid this server made, so it is safe inside a pattern.
-  const tracked = new RegExp(`(/t/[cio]/${campaignId}(?:/\\d+)?)"`, 'g');
+  const tracked = new RegExp(String.raw`(/t/[cio]/${campaignId}(?:/\d+)?)"`, 'g');
   return html.replaceAll(tracked, `$1?r=${key}"`);
 }
 
@@ -154,8 +154,6 @@ async function afterLast(doc: IMarketingCampaign): Promise<void> {
   await MarketingCampaignModel.updateOne({ _id: doc._id }, { $set: { delivery } });
 }
 
-const isLead = (type: string) => AUDIENCE_LEAD_TYPES.some((one) => one === type);
-
 export const emailEngine = asEngine<IMarketingCampaign, EmailCampaignRecipientDoc>({
   channel: 'EMAIL',
   campaigns: MarketingCampaignModel,
@@ -172,8 +170,8 @@ export const emailEngine = asEngine<IMarketingCampaign, EmailCampaignRecipientDo
     state: person.state,
     person_type: person.type,
     person_id: person.id,
-    lead_type: isLead(person.type) ? person.type : null,
-    lead_id: isLead(person.type) ? person.id : null,
+    lead_type: isLeadType(person.type) ? person.type : null,
+    lead_id: isLeadType(person.type) ? person.id : null,
   }),
   beforeFirst,
   deliver,

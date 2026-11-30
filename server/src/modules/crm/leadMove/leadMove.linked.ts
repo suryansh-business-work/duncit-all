@@ -13,6 +13,7 @@ import { ReminderModel } from '@modules/crm/reminder/reminder.model';
 import { WebsitePageModel } from '@modules/crm/websitePage/websitePage.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { LeadSurveyEntryModel } from '@modules/survey/leadSurveyEntry.model';
+import { inSequence } from '@utils/in-sequence';
 
 /**
  * The records that hang off a CRM lead by (lead type, lead id). A moved lead
@@ -73,11 +74,11 @@ const canFollow = (records: LinkedRecords, from: CrmLeadEntityType, to: CrmLeadE
 
 /** Re-point every record the target type can show at the moved lead. */
 export async function repointLinkedRecords(from: CrmLeadEntityType, to: CrmLeadEntityType, leadId: Types.ObjectId, session?: ClientSession): Promise<void> {
-  for (const records of LINKED) {
-    if (!canFollow(records, from, to)) continue;
+  const following = LINKED.filter((records) => canFollow(records, from, to));
+  await inSequence(following, async (records) => {
     const set = { [records.typeField]: to, ...(records.alsoField ? { [records.alsoField]: to } : {}) };
     await records.model.updateMany({ [records.typeField]: from, [records.idField]: leadId }, { $set: set }, { session });
-  }
+  });
   // The Marketing lead it was promoted from links to the CRM record by its type.
   await MarketingLeadModel.updateMany({ 'crm_ref.id': String(leadId) }, { $set: { 'crm_ref.lead_type': to } }, { session });
 }

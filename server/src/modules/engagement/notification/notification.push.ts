@@ -1,6 +1,8 @@
 import webpush from 'web-push';
 import { Types } from 'mongoose';
 import type { UserPlatform } from '@modules/access/user/user.activity';
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import { outboundFetch } from '@utils/outboundFetch';
 import { logs } from '@observability/log';
 import {
@@ -161,11 +163,11 @@ async function sendExpoChunk(chunk: readonly ExpoMessage[]): Promise<(boolean | 
     });
     const receipts = receiptsOf(await res.json().catch(() => ({})));
     return await Promise.all(
-      chunk.map((message, index) => (index < receipts.length ? readReceipt(receipts[index], message) : null))
+      chunk.map(async (message, index) => (index < receipts.length ? await readReceipt(receipts[index], message) : null))
     );
-  } catch (err) {
+  } catch (error) {
     logs.server.error('notification', 'sendExpoChunk', {
-      error: err,
+      error,
       msg: 'expo push failed',
       chunk_size: chunk.length,
     });
@@ -203,15 +205,11 @@ const EXPO_CHUNK = 100;
 const phonesOf = (userIds: readonly string[]) => ExpoPushTokenModel.find({ user_id: { $in: asIds(userIds) } }).lean<PhoneRow[]>();
 
 async function sendToPhones(message: PushMessage, phones: readonly PhoneRow[]): Promise<PushOutcome[]> {
-  const outcomes: PushOutcome[] = [];
-  for (let i = 0; i < phones.length; i += EXPO_CHUNK) {
-    const chunk = phones.slice(i, i + EXPO_CHUNK);
+  const outcomes = await inSequence(chunks(phones, EXPO_CHUNK), async (chunk) => {
     const accepted = await sendExpoChunk(chunk.map((row) => toExpoMessage(message, row.token)));
-    outcomes.push(
-      ...chunk.map((row, index) => ({ user_id: String(row.user_id), device: phoneOf(row), accepted: accepted[index] }))
-    );
-  }
-  return outcomes;
+    return chunk.map((row, index) => ({ user_id: String(row.user_id), device: phoneOf(row), accepted: accepted[index] }));
+  });
+  return outcomes.flat();
 }
 
 /** Push to every phone these people registered. */

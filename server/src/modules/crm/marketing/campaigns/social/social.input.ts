@@ -67,5 +67,5 @@ export function parseCampaign(input: SocialCampaignInput): { fields: CampaignFie
     throw bad(`${path.join('.')}: ${message}`, String(path[0]));
   }
   const { posts, ...fields } = parsed.data;
-  return { fields, posts: posts.map(written) };
+  return { fields, posts: posts.map((post, index) => written(post, index)) };
 }

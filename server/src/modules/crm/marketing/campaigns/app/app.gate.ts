@@ -1,5 +1,6 @@
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { audienceListService } from '../../audienceList.service';
 import { isDuplicate } from '../campaignEngine';
 import { accountsByIds, exclusionOf, type CampaignPerson, type IsExcluded } from '../campaignPeople';
@@ -89,12 +90,12 @@ export async function shownTo(campaignIds: readonly string[], viewer: Viewer): P
   const here = live.filter((campaign) => isFor(campaign.devices, viewer.device));
   const rows = await AppRecipientModel.find({ campaign_id: { $in: here.map((campaign) => campaign.campaign_id) }, slot: viewer.user_id, status: 'SENT' }).lean<AppRecipientDoc[]>();
   const mine = new Map(rows.map((row) => [row.campaign_id, row]));
-  for (const campaign of here) {
+  await inSequence(here, async (campaign) => {
     const row = mine.get(campaign.campaign_id) ?? (await join(campaign, viewer));
-    if (!row) continue;
+    if (!row) return;
     if (viewer.device && !row.delivered_at) await noteShown(row, viewer);
     shown.add(campaign.campaign_id);
-  }
+  });
   return shown;
 }
 

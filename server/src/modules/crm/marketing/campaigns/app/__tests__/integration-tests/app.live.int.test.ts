@@ -207,10 +207,7 @@ describe('when it stops', () => {
     const asha = await member({ first_name: 'Asha' });
     const id = await launch(popup());
     const real = AppRecipientModel.countDocuments.bind(AppRecipientModel);
-    jest.spyOn(AppRecipientModel, 'countDocuments').mockImplementationOnce(((filter: never) => {
-      const counted = real(filter);
-      return { then: (done: (value: number) => void, failed: (error: unknown) => void) => endAppCampaign(id).then(() => counted).then(done, failed) };
-    }) as never);
+    jest.spyOn(AppRecipientModel, 'countDocuments').mockImplementationOnce(((filter: never) => endAppCampaign(id).then(() => real(filter))) as never);
     await runAppTick();
     expect((await campaignOf(id)).status).toBe('ENDED');
     expect(await AppPopupModel.findOne().lean()).toMatchObject({ enabled: false });

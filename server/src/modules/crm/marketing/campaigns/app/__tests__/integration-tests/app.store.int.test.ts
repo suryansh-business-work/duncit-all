@@ -248,8 +248,8 @@ describe('one person’s own', () => {
     await notificationService.create({ title: 'Never read', body: 'B', scope: 'USER', target_user_ids: [viewer], silent: true }, OWNER);
     // The platform’s own, which nobody sent.
     await notificationService.create({ title: 'New follower', body: 'B', scope: 'USER', target_user_ids: [viewer], silent: true });
-    const [first] = (await inboxOf(asha)).filter((row) => String(row.notification_id) === read.id);
-    await notificationService.markRead(viewer, String(first._id));
+    const first = (await inboxOf(asha)).find((row) => String(row.notification_id) === read.id);
+    await notificationService.markRead(viewer, String(first?._id));
     const closed = await appPopupService.create({ name: 'Old popup', image_url: 'https://x.test/a.jpg', ...window });
     await appPopupService.markSeen(viewer, closed.id);
     const watched = await officialStatusService.create({ title: 'Old status', media_url: 'https://x.test/a.jpg', media_type: 'IMAGE', caption: '', link_url: '', scope: 'GLOBAL', location_ids: [], expiry: 'NEVER', custom_expires_at: null, is_active: true });

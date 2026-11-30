@@ -19,7 +19,7 @@ const MAX_ARGUMENT_LENGTH = 200;
 
 /** A prompt argument as safe text: trimmed, one line, length-capped. */
 export function promptValue(value: string | undefined): string | undefined {
-  const clean = value?.replace(/[\r\n\t]+/g, ' ').trim();
+  const clean = value?.replaceAll(/[\r\n\t]+/g, ' ').trim();
   return clean ? clean.slice(0, MAX_ARGUMENT_LENGTH) : undefined;
 }
 

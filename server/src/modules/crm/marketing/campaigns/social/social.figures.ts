@@ -65,7 +65,7 @@ export function addUp(posts: readonly Read[]): Reading {
 export function newer(old: Reading, read: Reading): Reading {
   const figures: Figures = { ...old.figures, ...read.figures };
   const missing = Object.entries(read.gaps).filter(([metric]) => figures[metric as SocialMetric] === undefined);
-  return { figures, gaps: Object.fromEntries(missing) as Gaps };
+  return { figures, gaps: Object.fromEntries(missing) };
 }
 
 /** People who did something, out of those who saw it: of the reach where a network gives one, else of the views. */

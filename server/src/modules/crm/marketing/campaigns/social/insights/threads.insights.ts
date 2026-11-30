@@ -1,7 +1,7 @@
 import { isGraphId } from '../../../social/providers/meta.media';
 import { threadsGet } from '../../../social/providers/threads';
-import { askGraph, fill, together, type GraphAnswer, type GraphInsight } from './graph.insights';
-import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
+import { askGraph, fill, together, withheld, type GraphAnswer, type GraphInsight } from './graph.insights';
+import type { InsightAccount, InsightDay, InsightPost, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
 import { allowed, blank, inTurn, metricsOf, missing, postKey, put } from './reading';
 
 /**
@@ -27,8 +27,8 @@ interface Page {
 }
 
 async function answersFor(account: InsightAccount, path: string, names: readonly string[], params: Record<string, string> = {}): Promise<GraphAnswer> {
-  if (!allowed(account.scopes, INSIGHTS)) return new Map(names.map((name): [string, MetricGap] => [name, 'MISSING_PERMISSION']));
-  return askGraph(names, (metric) => threadsGet<Page>(account.creds.version, path, account.handle.access_token, { metric, ...params }));
+  if (!allowed(account.scopes, INSIGHTS)) return withheld(names);
+  return await askGraph(names, (metric) => threadsGet<Page>(account.creds.version, path, account.handle.access_token, { metric, ...params }));
 }
 
 async function readPost(account: InsightAccount, post: InsightPost): Promise<Reading> {

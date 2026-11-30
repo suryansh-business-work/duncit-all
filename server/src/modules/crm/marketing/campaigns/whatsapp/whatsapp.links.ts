@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { Schema, model, type Types } from 'mongoose';
 import { getUrlConfigs } from '@config/url-configs';
+import { inSequence } from '@utils/in-sequence';
 import { trimTrailingSlash } from '@utils/url';
 import type { AisensyTemplate } from '@modules/platform/aisensy/aisensy.project';
 import type { WaCampaignButton, WaCampaignDoc, WaTrackedLink } from '../../waCampaign.model';
@@ -84,21 +85,18 @@ type LinkedCampaign = Pick<WaCampaignDoc, 'campaign_id' | 'tracked_links' | 'but
 export async function personalParams(doc: LinkedCampaign, recipientId: Types.ObjectId, params: readonly string[]): Promise<string[]> {
   const base = await trackedBase();
   const own = new Map<string, string>();
-  for (const url of new Set(params.flatMap(linksIn))) {
+  await inSequence([...new Set(params.flatMap(linksIn))], async (url) => {
     const index = indexOf(doc, 'TEXT', url);
     // One a variable brought in is not the campaign's to count.
     if (index >= 0) own.set(url, `${base}${await codeFor(doc.campaign_id, recipientId, index, url)}`);
-  }
+  });
   return params.map((param) => swapLinks(param, (url) => own.get(url) ?? url));
 }
 
 /** The buttons' values: a button of ours carries this person's code, any other what was typed. */
-export async function personalButtons(doc: LinkedCampaign, recipientId: Types.ObjectId): Promise<{ index: number; value: string }[]> {
-  const filled: { index: number; value: string }[] = [];
-  for (const button of doc.buttons) {
+export const personalButtons = (doc: LinkedCampaign, recipientId: Types.ObjectId): Promise<{ index: number; value: string }[]> =>
+  inSequence(doc.buttons, async (button) => {
     const index = button.url ? indexOf(doc, 'BUTTON', button.url) : -1;
     const value = index >= 0 ? await codeFor(doc.campaign_id, recipientId, index, button.url) : button.value;
-    filled.push({ index: button.index, value });
-  }
-  return filled;
-}
+    return { index: button.index, value };
+  });

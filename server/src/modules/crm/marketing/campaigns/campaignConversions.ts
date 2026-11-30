@@ -3,8 +3,9 @@ import { UserModel } from '@modules/access/user/user.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { logs } from '@observability/log';
-import { AUDIENCE_LEAD_TYPES, type AudienceLeadType } from '../crmAudience/crmAudience.types';
+import { inSequence } from '@utils/in-sequence';
 import { crmAudienceService } from '../crmAudience/crmAudience.service';
+import { isLeadType } from '../crmAudience/crmAudience.types';
 import { accountsBehind, leadsAsPeople } from './campaignPeople';
 import { campaignSettings } from './campaignSettings.service';
 import { DAY_MS, type CampaignPersonType } from './campaign.types';
@@ -41,8 +42,6 @@ interface Happened {
   counts: number;
   amount: number;
 }
-
-const isLeadType = (type: CampaignPersonType): type is AudienceLeadType => AUDIENCE_LEAD_TYPES.some((one) => one === type);
 
 /** The account behind each click: their own, or the one their lead now has. */
 async function accountClicks(clickers: readonly Clicker[]): Promise<AccountClick[]> {
@@ -163,12 +162,12 @@ export async function refreshConversions<TRow>(source: ConversionSource<TRow>, n
     .limit(100)
     .select('campaign_id')
     .lean<DueCampaign[]>();
-  for (const campaign of due) {
+  await inSequence(due, async (campaign) => {
     try {
       await refreshOne(source, campaign, attribution_days, now);
     } catch (error) {
       logs.server.error('campaigns', 'conversions', { error, campaign_id: campaign.campaign_id });
     }
-  }
+  });
   return due.length;
 }

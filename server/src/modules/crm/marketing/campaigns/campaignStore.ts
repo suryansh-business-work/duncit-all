@@ -56,6 +56,10 @@ export interface CampaignRow {
 /** A count an older document may not have. */
 export const zero = (field: string) => ({ $ifNull: [`$${field}`, 0] });
 
+/** A field's value as one of ours: what it is paired with, or the last resort. */
+export const paired = (field: string, pairs: readonly (readonly [string, string])[], otherwise: string) =>
+  pairs.reduceRight<unknown>((rest, [value, ours]) => ({ $cond: [{ $eq: [field, value] }, ours, rest] }), otherwise);
+
 export const NONE = { $literal: 0 };
 
 /** What every channel that writes to people stores alike, as a row shows it. */

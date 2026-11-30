@@ -1,4 +1,5 @@
 import { escapeHtml } from '@utils/html';
+import { oneOf } from '@utils/one-of';
 import type { CampaignPerson } from '../campaignPeople';
 
 /**
@@ -133,7 +134,7 @@ export const personValues = (person: Pick<CampaignPerson, 'first_name' | 'last_n
   state: person.state,
 });
 
-const isPersonVariable = (name: string): name is PersonVariable => PERSON_VARIABLES.some((one) => one === name);
+const isPersonVariable = oneOf(PERSON_VARIABLES);
 
 /** {{first_name}}, or {{first_name|there}} with what to say when it is not known. */
 const MERGE = /\{\{\s*(\w+)\s*(?:\|([^{}|]*))?\}\}/g;

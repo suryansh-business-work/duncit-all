@@ -90,27 +90,27 @@ const MAX_PAGES = 50;
 
 const query = (params: Record<string, string>): string => new URLSearchParams(params).toString();
 
+/** One page of it and, up to the backstop, the pages after it. */
+async function pagesFrom(path: string, params: Record<string, string>, after: string, left: number): Promise<Row[]> {
+  const answer = rowOf(await projectRequest(`${path}?${query(after ? { ...params, after } : params)}`));
+  const rows = rowsOf(answer.data);
+  const next = text(rowOf(rowOf(answer.paging).cursors).after);
+  const isLast = left === 1 || rows.length < PAGE || !next || next === after;
+  return isLast ? rows : [...rows, ...(await pagesFrom(path, params, next, left - 1))];
+}
+
+const contactOf = (row: Row): AisensyContactOutcome => ({
+  number: text(row.userNumber).replaceAll(/\D/g, ''),
+  sent_at: moment(row.sentAt),
+  delivered_at: moment(row.deliveredAt),
+  read_at: moment(row.readAt),
+});
+
 /** Everybody one outcome happened to, of one AiSensy campaign, in a window. */
 export async function campaignOutcome(campaignId: string, outcome: AisensyOutcome, from: Date, to: Date): Promise<AisensyContactOutcome[]> {
-  const found: AisensyContactOutcome[] = [];
-  let after = '';
-  for (let page = 0; page < MAX_PAGES; page += 1) {
-    const params = { category: outcome, startDate: from.toISOString(), endDate: to.toISOString(), limit: String(PAGE), ...(after ? { after } : {}) };
-    const answer = rowOf(await projectRequest(`campaign/audience/${encodeURIComponent(campaignId)}?${query(params)}`));
-    const rows = rowsOf(answer.data);
-    found.push(
-      ...rows.map((row) => ({
-        number: text(row.userNumber).replaceAll(/\D/g, ''),
-        sent_at: moment(row.sentAt),
-        delivered_at: moment(row.deliveredAt),
-        read_at: moment(row.readAt),
-      }))
-    );
-    const next = text(rowOf(rowOf(answer.paging).cursors).after);
-    if (rows.length < PAGE || !next || next === after) break;
-    after = next;
-  }
-  return found.filter((row) => row.number);
+  const window = { category: outcome, startDate: from.toISOString(), endDate: to.toISOString(), limit: String(PAGE) };
+  const rows = await pagesFrom(`campaign/audience/${encodeURIComponent(campaignId)}`, window, '', MAX_PAGES);
+  return rows.map((row) => contactOf(row)).filter((contact) => contact.number);
 }
 
 export type RateCategory = 'MARKETING' | 'UTILITY' | 'AUTHENTICATION' | 'SERVICE';

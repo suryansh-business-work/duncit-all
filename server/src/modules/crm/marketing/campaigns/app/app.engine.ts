@@ -4,6 +4,7 @@ import { writeInbox } from '@modules/engagement/notification/notification.inbox'
 import { NotificationModel, type INotification } from '@modules/engagement/notification/notification.model';
 import { pushToDevices, tallyPushes, type PushOutcome } from '@modules/engagement/notification/notification.push';
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { CAMPAIGN_DEVICES, CAMPAIGN_ENGINE, MINUTE_MS, type CampaignDevice } from '../campaign.types';
 import { CampaignEventModel } from '../campaignEvent.model';
 import { asEngine, deliverOne, finishIfDone, mayGo, prepareLaunched, promoteDue, stillSending, unstick, type Delivery } from '../campaignEngine';
@@ -185,7 +186,7 @@ async function sendRows(doc: AppCampaignDoc, notice: Notice, rows: readonly AppR
   } catch (error) {
     logs.server.error('campaigns', 'appBatch', { error, campaign_id: doc.campaign_id });
     // Nobody was pushed to yet: each on their own, so whoever cannot be written to does not keep it from the rest.
-    for (const row of rows) await deliverOne(appEngine, doc, row);
+    await inSequence(rows, (row) => deliverOne(appEngine, doc, row));
     return;
   }
   const at = new Date();
@@ -199,15 +200,19 @@ async function callOff(doc: AppCampaignDoc): Promise<void> {
   await AppCampaignModel.updateOne({ _id: doc._id }, { $set: { error: 'Its notification was deleted' } });
 }
 
+/** Hand over the next batches. A pause or a cancel takes effect on the next of them. */
+async function sendBatches(doc: AppCampaignDoc, notice: Notice, left: number): Promise<void> {
+  if (left <= 0 || !(await stillSending(appEngine, doc))) return;
+  const rows = await claimRows(doc.campaign_id, Math.min(BATCH, left));
+  if (rows.length === 0) return;
+  await sendRows(doc, notice, rows);
+  await sendBatches(doc, notice, left - BATCH);
+}
+
 async function sendShare(doc: AppCampaignDoc, share: number): Promise<void> {
   const notice = await noticeOf(doc);
   if (!notice) return callOff(doc);
-  for (let sent = 0; sent < share; sent += BATCH) {
-    if (!(await stillSending(appEngine, doc))) break;
-    const rows = await claimRows(doc.campaign_id, Math.min(BATCH, share - sent));
-    if (rows.length === 0) break;
-    await sendRows(doc, notice, rows);
-  }
+  await sendBatches(doc, notice, share);
   const delivered_count = await AppRecipientModel.countDocuments({ campaign_id: doc.campaign_id, delivered_at: { $ne: null } });
   await AppCampaignModel.updateOne({ _id: doc._id }, { $set: { delivered_count } });
   await finishIfDone(appEngine, doc);
@@ -231,7 +236,7 @@ export async function sendNotifications(tickMs: number, now = new Date()): Promi
   if (docs.length === 0) return;
   const budget = Math.max(1, Math.round((appEngine.perMinute(settings) * tickMs) / MINUTE_MS));
   const share = Math.max(1, Math.floor(budget / docs.length));
-  for (const doc of docs) await sendOne(doc, share, settings, now);
+  await inSequence(docs, (doc) => sendOne(doc, share, settings, now));
 }
 
 /** One tick: end what has had its time, start what is due, prepare what was launched, show what is live, send a batch. */

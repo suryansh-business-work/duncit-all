@@ -23,7 +23,7 @@ describe('personalLinks', () => {
     expect(html).toContain(`src="${SERVER}/t/o/${CAMPAIGN}?r=${KEY}"`);
     // Nothing tracked was left anonymous.
     expect(html.match(/\/t\/[cio]\//g)).toHaveLength(4);
-    expect(html.match(new RegExp(`\\?r=${KEY}"`, 'g'))).toHaveLength(4);
+    expect(html.match(new RegExp(String.raw`\?r=${KEY}"`, 'g'))).toHaveLength(4);
   });
 
   it('reaches a link that appears twice, and a two-digit one', () => {

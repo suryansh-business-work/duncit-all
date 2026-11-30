@@ -1,10 +1,12 @@
 import type { Model, Types } from 'mongoose';
 import { logs } from '@observability/log';
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import { CAMPAIGN_ENGINE, MINUTE_MS, type CampaignChannel, type RecipientStatus, type SkipReason } from './campaign.types';
 import type { CampaignCommon } from './campaignCommon';
 import { campaignSettings, quietUntil } from './campaignSettings.service';
 import type { CampaignSettings } from './campaignSettings.model';
-import { chunks, skipCounts, type Planned, type ReachPlan, type Skipped } from './reach/reach.types';
+import { skipCounts, type Planned, type ReachPlan, type Skipped } from './reach/reach.types';
 
 /**
  * How a message campaign goes out, for email and WhatsApp alike.
@@ -77,29 +79,25 @@ const LAUNCHED = { engine: CAMPAIGN_ENGINE, status: 'SENDING' };
 
 /** Start every campaign whose time has come. Returns how many started. */
 export async function promoteDue(engine: AnyEngine, now: Date): Promise<number> {
-  let started = 0;
-  for (;;) {
-    const due = await engine.campaigns.findOneAndUpdate(
-      { status: 'SCHEDULED', scheduled_at: { $ne: null, $lte: now } },
-      { $set: { status: 'SENDING', engine: CAMPAIGN_ENGINE, started_at: now, prepared_at: null, hold_until: null, hold_reason: '', error: null } },
-      { sort: { scheduled_at: 1 } }
-    );
-    if (!due) return started;
-    started += 1;
-  }
+  const due = await engine.campaigns.findOneAndUpdate(
+    { status: 'SCHEDULED', scheduled_at: { $ne: null, $lte: now } },
+    { $set: { status: 'SENDING', engine: CAMPAIGN_ENGINE, started_at: now, prepared_at: null, hold_until: null, hold_reason: '', error: null } },
+    { sort: { scheduled_at: 1 } }
+  );
+  return due ? 1 + (await promoteDue(engine, now)) : 0;
 }
 
 export const isDuplicate = (error: unknown): boolean => (error as { code?: number }).code === 11000;
 
 /** Write rows down, keeping the ones an earlier attempt already wrote. */
 async function writeRows(engine: AnyEngine, rows: readonly Record<string, unknown>[]): Promise<void> {
-  for (const chunk of chunks(rows, 1_000)) {
+  await inSequence(chunks(rows, 1_000), async (chunk) => {
     try {
       await engine.rows.insertMany(chunk, { ordered: false });
     } catch (error) {
       if (!isDuplicate(error)) throw error;
     }
-  }
+  });
 }
 
 /** One row per person: whoever is written to holds their address, whoever is not holds their own place. */
@@ -138,14 +136,14 @@ const messageOf = (error: unknown): string => (error instanceof Error && error.m
 /** Prepare every launched campaign that has not been. One that cannot be fails with the reason, and the others go on. */
 export async function prepareLaunched(engine: AnyEngine): Promise<void> {
   const docs = await engine.campaigns.find({ ...LAUNCHED, prepared_at: null }).sort({ started_at: 1 });
-  for (const doc of docs) {
+  await inSequence(docs, async (doc) => {
     try {
       await prepare(engine, doc);
     } catch (error) {
       logs.server.error('campaigns', 'prepare', { error, channel: engine.channel, campaign_id: doc.campaign_id });
       await fail(engine, doc, messageOf(error));
     }
-  }
+  });
 }
 
 /** The counts, read from the rows: they are the truth after a pause, a retry or a restart. */
@@ -229,15 +227,13 @@ export async function mayGo(engine: AnyEngine, doc: EngineDoc, settings: Campaig
   return true;
 }
 
-async function sendShare(engine: AnyEngine, doc: EngineDoc, share: number): Promise<void> {
-  for (let sent = 0; sent < share; sent += 1) {
-    // A pause or a cancel takes effect on the next message, not on the next batch.
-    if (!(await stillSending(engine, doc))) break;
-    const row = await claimNext(engine, doc.campaign_id);
-    if (!row) break;
-    await deliverOne(engine, doc, row);
-  }
-  await finishIfDone(engine, doc);
+/** Write to the next few. A pause or a cancel takes effect on the next message, not on the next batch. */
+async function sendNext(engine: AnyEngine, doc: EngineDoc, left: number): Promise<void> {
+  if (left === 0 || !(await stillSending(engine, doc))) return;
+  const row = await claimNext(engine, doc.campaign_id);
+  if (!row) return;
+  await deliverOne(engine, doc, row);
+  await sendNext(engine, doc, left - 1);
 }
 
 /** Send one batch, shared between the campaigns that are going out. */
@@ -248,9 +244,11 @@ export async function sendBatch(engine: AnyEngine, tickMs: number, now: Date): P
   if (docs.length === 0) return;
   const budget = Math.max(1, Math.round((engine.perMinute(settings) * tickMs) / MINUTE_MS));
   const share = Math.max(1, Math.floor(budget / docs.length));
-  for (const doc of docs) {
-    if (await mayGo(engine, doc, settings, now)) await sendShare(engine, doc, share);
-  }
+  await inSequence(docs, async (doc) => {
+    if (!(await mayGo(engine, doc, settings, now))) return;
+    await sendNext(engine, doc, share);
+    await finishIfDone(engine, doc);
+  });
 }
 
 /** One tick of one channel: start what is due, prepare what was launched, send a batch. */

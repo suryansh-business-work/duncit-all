@@ -170,31 +170,33 @@ async function qualityClasses(): Promise<FieldOption[]> {
   return [...classes].map(([value, label]) => ({ value, label })).sort(byText);
 }
 
+/** What a field can be, read where it is kept. */
+function choicesOf(def: FieldDef): Promise<OfferedOption[]> {
+  if (def.optionsByType) return Promise.resolve(optionsByType(def.optionsByType));
+  switch (def.optionsFrom) {
+    case 'DISTINCT':
+      return distinctOptions(def);
+    case 'STAFF':
+      return staffOptions();
+    case 'SUPER_CATEGORIES':
+      return categoryOptions('SUPER');
+    case 'CATEGORIES':
+      return categoryOptions('CATEGORY');
+    case 'SUB_CATEGORIES':
+      return categoryOptions('SUB');
+    case 'LOCATION_CITIES':
+      return cityOptions();
+    case 'QUALITY_CLASSES':
+      return qualityClasses();
+    case 'WA_LISTS':
+      return waListOptions();
+    default:
+      return Promise.resolve((def.options ?? []).map((value) => ({ value, label: value })));
+  }
+}
+
 async function optionsOf(def: FieldDef): Promise<OfferedOption[]> {
-  const read = async (): Promise<OfferedOption[]> => {
-    if (def.optionsByType) return optionsByType(def.optionsByType);
-    switch (def.optionsFrom) {
-      case 'DISTINCT':
-        return distinctOptions(def);
-      case 'STAFF':
-        return staffOptions();
-      case 'SUPER_CATEGORIES':
-        return categoryOptions('SUPER');
-      case 'CATEGORIES':
-        return categoryOptions('CATEGORY');
-      case 'SUB_CATEGORIES':
-        return categoryOptions('SUB');
-      case 'LOCATION_CITIES':
-        return cityOptions();
-      case 'QUALITY_CLASSES':
-        return qualityClasses();
-      case 'WA_LISTS':
-        return waListOptions();
-      default:
-        return (def.options ?? []).map((value) => ({ value, label: value }));
-    }
-  };
-  const options = await read();
+  const options = await choicesOf(def);
   return def.nullable ? [noneOption(), ...options] : options;
 }
 
@@ -261,6 +263,6 @@ export const crmAudienceService = {
     if (refs.length === 0) return [];
     const byType = new Map<AudienceLeadType, Types.ObjectId[]>();
     for (const ref of refs) byType.set(ref.lead_type, [...(byType.get(ref.lead_type) ?? []), ref.lead_id]);
-    return audienceLeads(new Map([...byType].map(([type, ids]) => [type, { _id: { $in: ids } }])));
+    return await audienceLeads(new Map([...byType].map(([type, ids]) => [type, { _id: { $in: ids } }])));
   },
 };

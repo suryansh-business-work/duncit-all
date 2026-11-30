@@ -17,6 +17,7 @@ import { cleanSearch, type DefinitionInput } from './crmAudience/crmAudience.val
 import { UserModel } from '@modules/access/user/user.model';
 import { PORTAL_ROLE_REQUIREMENTS } from '@modules/portals';
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { runTableQuery, type TableEntityConfig, type TableFilterOp, type TableQueryInput } from '@utils/table-query';
 
 const LIST_TABLE_CONFIG: TableEntityConfig = {
@@ -431,14 +432,14 @@ export const audienceListService = {
   async growAll(): Promise<number> {
     const docs = await AudienceListModel.find({ mode: 'GROWING' });
     let grown = 0;
-    for (const doc of docs) {
+    await inSequence(docs, async (doc) => {
       try {
         await storeMatches(doc);
         grown += 1;
       } catch (error) {
         logs.server.error('audienceList', 'grow', { error, list_id: String(doc._id) });
       }
-    }
+    });
     return grown;
   },
 

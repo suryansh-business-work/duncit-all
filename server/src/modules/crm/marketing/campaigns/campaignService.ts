@@ -3,7 +3,7 @@ import { Types, type PipelineStage } from 'mongoose';
 import { runTableAggregate, type TableQueryInput } from '@utils/table-query';
 import { getWaPricing } from '../waPricing.model';
 import { maskEmail, maskPhone } from '../crmAudience/crmAudience.contact';
-import { AUDIENCE_LEAD_TYPES } from '../crmAudience/crmAudience.types';
+import { isLeadType } from '../crmAudience/crmAudience.types';
 import { audienceMemberService, type MemberRef } from '../audienceMember.service';
 import { AudienceListModel } from '../audienceList.model';
 import { audienceListService } from '../audienceList.service';
@@ -149,14 +149,12 @@ export async function campaignDetail(channel: CampaignChannel, campaignId: strin
   };
 }
 
-const isLead = (type: string): boolean => AUDIENCE_LEAD_TYPES.some((one) => one === type);
-
 const masked = (address: string): string => (address.includes('@') ? maskEmail(address) : maskPhone(address));
 
 /** One person's row as it is shown: a lead's address is hidden from a seat that cannot read the CRM. */
 export const toRecipient = (row: RecipientRow, hide: boolean) => ({
   ...row,
-  address: hide && isLead(row.person_type) ? masked(row.address) : row.address,
+  address: hide && isLeadType(row.person_type) ? masked(row.address) : row.address,
   reason_code: row.reason_code || null,
   sent_at: iso(row.sent_at),
   delivered_at: iso(row.delivered_at),
@@ -188,14 +186,16 @@ export async function recipient(channel: CampaignChannel, campaignId: string, id
   return { recipient: toRecipient(row, hide), events: events.map(toEvent) };
 }
 
+type Cell = string | number | Date | null;
+
 /** RFC 4180: every field quoted and its quotes doubled. A formula a spreadsheet would run is made text. */
-const cell = (value: unknown): string => {
+const cell = (value: Cell): string => {
   const raw = value instanceof Date ? value.toISOString() : String(value ?? '');
   const text = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return `"${text.replaceAll('"', '""')}"`;
 };
 
-const CSV: readonly [string, (row: RecipientRow, hide: boolean) => unknown][] = [
+const CSV: readonly [string, (row: RecipientRow, hide: boolean) => Cell][] = [
   ['Name', (row) => row.name],
   ['Type', (row) => row.person_type],
   ['Address', (row, hide) => toRecipient(row, hide).address],
@@ -229,12 +229,12 @@ export async function audienceFromCampaign(channel: CampaignChannel, campaignId:
     throw new GraphQLError(`Give the audience a name of at least ${CAMPAIGN_LIMITS.audienceNameMin} characters`, { extensions: { code: 'BAD_USER_INPUT', field: 'name' } });
   }
   const rows = await recipientsOf(store).all(matchOf(store, campaignId, which));
-  const members = rows.flatMap(({ person_type, person_id }) => (person_id && (person_type === 'USER' || isLead(person_type)) ? [{ person_type, person_id }] : []));
-  const leads = members.filter((row) => isLead(row.person_type));
+  const members = rows.flatMap(({ person_type, person_id }) => (person_id && (person_type === 'USER' || isLeadType(person_type)) ? [{ person_type, person_id }] : []));
+  const leads = members.filter((row) => isLeadType(row.person_type));
   // One list holds accounts or leads, never both: whichever this campaign was mostly for.
   const kept = leads.length * 2 > members.length ? leads : members.filter((row) => row.person_type === 'USER');
   if (kept.length === 0) throw new GraphQLError('Nobody in this campaign fits that', { extensions: { code: 'BAD_USER_INPUT' } });
-  const kind = isLead(kept[0].person_type) ? 'CRM' : 'IN_APP';
+  const kind = isLeadType(kept[0].person_type) ? 'CRM' : 'IN_APP';
   const from = await campaign(channel, campaignId);
   const doc = await AudienceListModel.create({
     kind,

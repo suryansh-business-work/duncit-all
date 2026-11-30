@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { z } from 'zod';
 import { sendHtmlEmail } from '@services/email/email.service';
+import { inSequence } from '@utils/in-sequence';
 import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
 import { MarketingCampaignModel, type IMarketingCampaign, type MarketingCampaignAudience } from '../../marketing.model';
 import { cleanAudience, audienceSnapshot, type AudienceInput, type CleanAudience } from '../campaignAudience';
@@ -187,8 +188,8 @@ export async function previewEmail(input: Pick<EmailCampaignInput, 'subject' | '
 
 /** Everything the subject and the body may say, with how it would read. */
 export const emailVariables = () => [
-  ...PERSON_VARIABLES.map((name) => ({ name: name as string, sample: SAMPLE[name] })),
-  ...CAMPAIGN_VARIABLES.map((variable) => ({ name: variable.name as string, sample: '' })),
+  ...PERSON_VARIABLES.map((name) => ({ name, sample: SAMPLE[name] })),
+  ...CAMPAIGN_VARIABLES.map((variable) => ({ name: variable.name, sample: '' })),
 ];
 
 const testSchema = z.array(z.email()).min(1).max(LIMITS.testAddresses);
@@ -201,9 +202,8 @@ export async function sendEmailTest(input: Pick<EmailCampaignInput, 'subject' | 
   const preview = await previewEmail(input);
   if (preview.errors.length > 0) throw bad(preview.errors.join('; '), 'body');
   if (!preview.subject.trim()) throw bad('Write a subject before sending a test', 'subject');
-  let sent = 0;
-  for (const address of parsed.data) {
-    const result = await sendHtmlEmail({
+  const results = await inSequence(parsed.data, (address) =>
+    sendHtmlEmail({
       to: address,
       subject: `[Test] ${preview.subject}`,
       html: preview.html,
@@ -212,9 +212,9 @@ export async function sendEmailTest(input: Pick<EmailCampaignInput, 'subject' | 
       replyTo: input.reply_to || settings.email_reply_to || undefined,
       source: 'TEST',
       source_detail: 'Campaign test',
-    });
-    if (!result.skipped) sent += 1;
-  }
+    })
+  );
+  const sent = results.filter((result) => !result.skipped).length;
   if (sent === 0) throw bad('The test could not be delivered. Check the mailbox in the Tech portal.');
   return sent;
 }

@@ -1,8 +1,10 @@
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import { socialJson } from '../../../social/providers/http';
 import { LINKEDIN_ANALYTICS_SCOPES, LINKEDIN_API, LINKEDIN_SERVICE, linkedinHeaders, orgUrn, shareStatistics, type ShareCounts } from '../../../social/providers/linkedin';
 import { DAY_MS } from '../../campaign.types';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, gapOf, metricsOf, missing, numberIn, orGap, put, whole, type Outcome } from './reading';
+import { allowed, blank, gapOf, metricsOf, missing, numberIn, orGap, put, spanOf, whole, type Outcome } from './reading';
 
 /**
  * A LinkedIn Page's own analytics: `organizationalEntityShareStatistics` for its
@@ -58,28 +60,24 @@ function readingOf(counts: ShareCounts | MetricGap): Reading {
 
 async function statisticsOf(account: InsightAccount, ids: readonly string[]): Promise<ReadonlyMap<string, ShareCounts> | MetricGap> {
   if (!allowed(account.scopes, ANALYTICS)) return 'MISSING_PERMISSION';
-  const found = new Map<string, ShareCounts>();
   try {
-    for (let from = 0; from < ids.length; from += MAX_POSTS) {
-      const part = await shareStatistics(account.handle, ids.slice(from, from + MAX_POSTS), account.creds.version);
-      for (const [id, counts] of part) found.set(id, counts);
-    }
+    const parts = await inSequence(chunks(ids, MAX_POSTS), (part) => shareStatistics(account.handle, part, account.creds.version));
+    return new Map(parts.flatMap((part) => [...part]));
   } catch (error) {
     return gapOf(error);
   }
-  return found;
 }
 
 async function readPosts(account: InsightAccount, posts: readonly InsightPost[], now: Date): Promise<Map<string, Reading>> {
   const kept = (post: InsightPost): boolean => now.getTime() - post.published_at.getTime() <= KEPT_MS;
   const ids = posts.filter((post) => isPost(post.external_id) && kept(post)).map((post) => post.external_id);
   const found = ids.length > 0 ? await statisticsOf(account, ids) : new Map<string, ShareCounts>();
-  const countsOf = (post: InsightPost): ShareCounts | MetricGap => {
-    if (!isPost(post.external_id)) return 'NO_POST_ID';
-    if (!kept(post)) return 'TOO_OLD';
-    return typeof found === 'string' ? found : (found.get(post.external_id) ?? UNSEEN);
+  const readOne = (post: InsightPost): Reading => {
+    if (!isPost(post.external_id)) return readingOf('NO_POST_ID');
+    if (!kept(post)) return readingOf('TOO_OLD');
+    return readingOf(typeof found === 'string' ? found : (found.get(post.external_id) ?? UNSEEN));
   };
-  return new Map(posts.map((post): [string, Reading] => [post.external_id, whole(readingOf(countsOf(post)), POST_METRICS)]));
+  return new Map(posts.map((post): [string, Reading] => [post.external_id, whole(readOne(post), POST_METRICS)]));
 }
 
 interface DayRow {
@@ -93,8 +91,7 @@ interface DayRow {
 const startOf = (key: string): number => Date.parse(`${key}T00:00:00Z`);
 
 /** One of the three analytics, by day. */
-async function daily(account: InsightAccount, finder: string, keys: readonly string[]): Promise<readonly DayRow[] | MetricGap> {
-  const range = `(timeRange:(start:${startOf(keys[0])},end:${startOf(keys[keys.length - 1]) + DAY_MS}),timeGranularityType:DAY)`;
+async function daily(account: InsightAccount, finder: string, range: string): Promise<readonly DayRow[] | MetricGap> {
   const page = encodeURIComponent(orgUrn(account.handle.external_id));
   try {
     const answer = await socialJson<{ elements?: DayRow[] }>(LINKEDIN_SERVICE, `${LINKEDIN_API}/${finder}=${page}&timeIntervals=${range}`, {
@@ -115,6 +112,10 @@ const FINDERS = {
 const onDay = (rows: readonly DayRow[] | MetricGap, key: string): DayRow | MetricGap =>
   typeof rows === 'string' ? rows : (rows.find((row) => row.timeRange?.start === startOf(key)) ?? 'NOT_YET');
 
+/**
+ * Who started to follow the Page that day.
+ * @returns the figure, or why there is none
+ */
 function gained(row: DayRow | MetricGap): Outcome {
   if (typeof row === 'string') return row;
   const { organicFollowerGain, paidFollowerGain } = row.followerGains ?? {};
@@ -122,14 +123,15 @@ function gained(row: DayRow | MetricGap): Outcome {
 }
 
 async function readDays(account: InsightAccount, days: readonly InsightDay[]): Promise<Map<string, Reading>> {
-  const keys = days.map((day) => day.key).sort((a, b) => a.localeCompare(b));
+  const { keys, first, last } = spanOf(days);
   if (!allowed(account.scopes, ANALYTICS)) {
     return new Map(keys.map((key): [string, Reading] => [key, whole(missing(ACCOUNT_METRICS, 'MISSING_PERMISSION'), ACCOUNT_METRICS)]));
   }
+  const range = `(timeRange:(start:${startOf(first)},end:${startOf(last) + DAY_MS}),timeGranularityType:DAY)`;
   const [posts, page, followers] = await Promise.all([
-    daily(account, FINDERS.posts, keys),
-    daily(account, FINDERS.page, keys),
-    daily(account, FINDERS.followers, keys),
+    daily(account, FINDERS.posts, range),
+    daily(account, FINDERS.page, range),
+    daily(account, FINDERS.followers, range),
   ]);
   return new Map(
     keys.map((key): [string, Reading] => {

@@ -1,5 +1,6 @@
 import type { Types } from 'mongoose';
 import { ExpoPushTokenModel, PushSubscriptionModel } from '@modules/engagement/notification/notification.model';
+import { oneOf } from '@utils/one-of';
 import { accountsBehind, type CampaignPerson, type IsExcluded } from '../campaignPeople';
 import { CAMPAIGN_DEVICES, type CampaignDevice, type SkipReason } from '../campaign.types';
 import { askInChunks, skipped, type ReachPlan, type Skipped } from './reach.types';
@@ -21,7 +22,7 @@ export interface AppReach extends ReachPlan {
 
 type DeviceMap = ReadonlyMap<string, ReadonlySet<CampaignDevice>>;
 
-const isDevice = (value: string): value is CampaignDevice => CAMPAIGN_DEVICES.some((device) => device === value);
+const isDevice = oneOf(CAMPAIGN_DEVICES);
 
 /** The devices each account can be pushed to: the phones that registered, and the mWeb browsers that subscribed. */
 export async function pushDevices(ids: readonly Types.ObjectId[]): Promise<DeviceMap> {

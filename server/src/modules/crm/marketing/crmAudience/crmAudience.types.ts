@@ -1,4 +1,5 @@
 import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
+import { oneOf } from '@utils/one-of';
 
 /**
  * Every kind of lead an audience can hold: the CRM's five, and the WhatsApp
@@ -7,6 +8,7 @@ import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
  */
 export const AUDIENCE_LEAD_TYPES = [...CRM_LEAD_ENTITY_TYPES, 'WA_USER_LEAD'] as const;
 export type AudienceLeadType = (typeof AUDIENCE_LEAD_TYPES)[number];
+export const isLeadType = oneOf(AUDIENCE_LEAD_TYPES);
 
 /** Who a saved list holds: Duncit accounts, or leads worked in the CRM. */
 export const AUDIENCE_KINDS = ['IN_APP', 'CRM'] as const;

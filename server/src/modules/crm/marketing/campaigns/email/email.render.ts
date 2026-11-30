@@ -7,9 +7,10 @@ import { REF_CAMPAIGN } from '@modules/content/mailPreference/preferenceChange';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { appDateTime } from '@utils/app-time';
 import { CLUB_VISIBLE_FILTER, POD_VISIBLE_FILTER } from '@utils/hidden';
+import { joinUrl } from '@utils/url';
 
 function stripText(value?: string | null, max = 220) {
-  const text = String(value || '').replaceAll(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const text = String(value || '').replaceAll(/<[^<>]+>/g, ' ').replaceAll(/\s+/g, ' ').trim();
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
@@ -27,7 +28,7 @@ async function mwebUrl(pathname: string) {
     (await getRuntimeEnvValue('PUBLIC_APP_URL')) ||
     (await getRuntimeEnvValue('PUBLIC_SITE_URL')) ||
     '';
-  return base ? `${base.replace(/\/+$/, '')}${pathname}` : pathname;
+  return base ? joinUrl(base, pathname) : pathname;
 }
 
 interface CardMedia {
@@ -99,9 +100,7 @@ async function clubCards() {
   );
 }
 
-export async function previewCards(type: 'POD' | 'CLUB') {
-  return type === 'POD' ? podCards() : clubCards();
-}
+export const previewCards = (type: 'POD' | 'CLUB') => (type === 'POD' ? podCards() : clubCards());
 
 export async function findPreviewCard(type?: 'POD' | 'CLUB' | null, refId?: string | null) {
   if (!type || !refId) return null;

@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { recordEvent } from '../campaignEvent.service';
 import type { AppChannel, CampaignEventKind } from '../campaign.types';
 import { AppCampaignModel, type AppCampaignDoc } from './appCampaign.model';
@@ -144,7 +145,7 @@ async function beside(campaignId: string, viewer: Viewer, note: (row: AppRecipie
 
 /** These campaigns' notifications were read. */
 export async function noteNotificationsOpened(campaignIds: readonly string[], viewer: Viewer): Promise<void> {
-  for (const id of campaignIds) await beside(id, viewer, noteSeen);
+  await inSequence(campaignIds, (id) => beside(id, viewer, noteSeen));
 }
 
 /** A campaign's popup was closed. */

@@ -134,7 +134,7 @@ describe('inTurn', () => {
     ['RATE_LIMITED', meta(17)],
     ['RECONNECT', meta(190)],
   ])('stops asking once it is told %s', async (gap, error) => {
-    const read = jest.fn(async () => Promise.reject(error));
+    const read = jest.fn(() => Promise.reject(error));
     const found = await inTurn(['a', 'b', 'c'], key, ['likes'], read);
     expect(read).toHaveBeenCalledTimes(1);
     expect([...found.values()].map((reading) => reading.gaps.likes)).toEqual([gap, gap, gap]);

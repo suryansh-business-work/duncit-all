@@ -49,7 +49,7 @@ async function requireUserPage(ctx: GraphQLContext, userId: string) {
   return keys;
 }
 
-async function requireLeadPage(ctx: GraphQLContext, leadType: AudienceLeadType, leadId: string) {
+function requireLeadPage(ctx: GraphQLContext, leadType: AudienceLeadType, leadId: string) {
   requireRole(ctx, CRM_RW);
   return leadKeys(leadType, leadId);
 }

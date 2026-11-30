@@ -2,8 +2,8 @@ import { graphBase } from '../../../social/providers/instagram';
 import { graphGet } from '../../../social/providers/meta';
 import { isGraphId } from '../../../social/providers/meta.media';
 import { DAY_MS } from '../../campaign.types';
-import { askGraph, fill, type GraphAnswer, type GraphInsight } from './graph.insights';
-import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
+import { askGraph, fill, withheld, type GraphAnswer, type GraphInsight } from './graph.insights';
+import type { InsightAccount, InsightDay, InsightPost, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
 import { allowed, blank, inTurn, metricsOf, missing, orGap, postKey, put, whole } from './reading';
 
 /**
@@ -73,8 +73,8 @@ const get = <T>({ handle, creds }: InsightAccount, path: string, params: Record<
 const insights = (account: InsightAccount, id: string, params: Record<string, string>) => get<{ data?: GraphInsight[] }>(account, `/${id}/insights`, params);
 
 async function answersFor(account: InsightAccount, post: InsightPost, names: readonly string[]): Promise<GraphAnswer> {
-  if (allowed(account.scopes, INSIGHTS)) return askGraph(names, (metric) => insights(account, post.external_id, { metric }));
-  return new Map(names.map((name): [string, MetricGap] => [name, 'MISSING_PERMISSION']));
+  if (!allowed(account.scopes, INSIGHTS)) return withheld(names);
+  return await askGraph(names, (metric) => insights(account, post.external_id, { metric }));
 }
 
 async function readMedia(account: InsightAccount, post: InsightPost): Promise<Reading> {
@@ -94,7 +94,7 @@ async function readMedia(account: InsightAccount, post: InsightPost): Promise<Re
 async function readPost(account: InsightAccount, post: InsightPost, now: Date): Promise<Reading> {
   if (!isGraphId(post.external_id)) return missing(POST_METRICS, 'NO_POST_ID');
   const gone = post.post_type === 'STORY' && now.getTime() - post.published_at.getTime() > DAY_MS;
-  return gone ? missing(POST_METRICS, 'TOO_OLD') : readMedia(account, post);
+  return gone ? missing(POST_METRICS, 'TOO_OLD') : await readMedia(account, post);
 }
 
 const seconds = (at: Date): number => Math.floor(at.getTime() / 1000);

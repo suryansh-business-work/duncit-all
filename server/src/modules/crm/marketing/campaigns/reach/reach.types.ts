@@ -1,3 +1,5 @@
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import type { CampaignPerson } from '../campaignPeople';
 import type { SkipReason } from '../campaign.types';
 
@@ -34,15 +36,8 @@ export function skipCounts(skip: readonly Skipped[]): { reason: SkipReason; coun
 /** How many ids, addresses or numbers one query asks about. */
 const CHUNK = 5_000;
 
-export function chunks<T>(items: readonly T[], size = CHUNK): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
-  return out;
-}
-
 /** The answers to one question asked about many values, a chunk at a time. */
 export async function askInChunks<T, R>(items: readonly T[], ask: (chunk: T[]) => Promise<readonly R[]>): Promise<R[]> {
-  const answers: R[] = [];
-  for (const chunk of chunks(items)) answers.push(...(await ask(chunk)));
-  return answers;
+  const answers = await inSequence(chunks(items, CHUNK), (chunk) => ask(chunk));
+  return answers.flat();
 }

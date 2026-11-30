@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { aisensyWallet, campaignUsage, type AisensyWallet, type RateCategory } from '@modules/platform/aisensy/aisensy.insights';
 import { isProjectApiConfigured, listCampaigns } from '@modules/platform/aisensy/aisensy.project';
 import { WaCampaignModel } from '../../waCampaign.model';
@@ -141,7 +142,7 @@ async function campaignIds(since: Date): Promise<string[]> {
 export async function observedRates(days: number, now = new Date()): Promise<ObservedRate[]> {
   const since = new Date(now.getTime() - days * DAY_MS);
   const totals = new Map<RateCategory, { messages: number; credit: number }>();
-  for (const id of await campaignIds(since)) {
+  await inSequence(await campaignIds(since), async (id) => {
     try {
       for (const usage of await campaignUsage(id, since, now)) {
         const known = totals.get(usage.category) ?? { messages: 0, credit: 0 };
@@ -150,7 +151,7 @@ export async function observedRates(days: number, now = new Date()): Promise<Obs
     } catch (error) {
       logs.server.warn('campaigns', 'observedRates', { error, aisensy_campaign_id: id });
     }
-  }
+  });
   return [...totals]
     .filter(([, total]) => total.credit > 0)
     .map(([category, total]) => ({

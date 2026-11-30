@@ -6,7 +6,7 @@ import { MarketingCampaignModel } from '../../marketing.model';
 import { clicksByLink } from '../campaignEvent.service';
 import { cancelMessages, pauseMessages, removeMessages, resumeMessages } from '../campaignMessages';
 import { CAMPAIGN_ENGINE } from '../campaign.types';
-import { MESSAGE_ROW, messageActions, NONE, zero, type CampaignDetailParts, type CampaignStore, type PersonKeys, type RecipientFilter, type RecipientPage, type RecipientRow, type RecipientSource } from '../campaignStore';
+import { MESSAGE_ROW, messageActions, NONE, paired, zero, type CampaignDetailParts, type CampaignStore, type PersonKeys, type RecipientFilter, type RecipientPage, type RecipientRow, type RecipientSource } from '../campaignStore';
 import { emailEngine } from './email.engine';
 import { audienceInputOf, emailCampaignById, launchEmailCampaign, retryEmail } from './email.service';
 
@@ -15,22 +15,17 @@ import { audienceInputOf, emailCampaignById, launchEmailCampaign, retryEmail } f
 /** This engine's own figure, or the older campaign's nearest one. */
 const own = (field: string, older: unknown) => ({ $cond: [{ $eq: ['$engine', CAMPAIGN_ENGINE] }, `$${field}`, older] });
 
-const AUDIENCE_KIND = {
-  $switch: {
-    branches: [
-      { case: { $eq: ['$audience', 'ALL_USERS'] }, then: 'ALL_USERS' },
-      { case: { $eq: ['$audience', 'NEWSLETTER_SUBSCRIBERS'] }, then: 'SUBSCRIBERS' },
-    ],
-    default: 'LIST',
-  },
-};
+const AUDIENCE_KINDS = [
+  ['ALL_USERS', 'ALL_USERS'],
+  ['NEWSLETTER_SUBSCRIBERS', 'SUBSCRIBERS'],
+] as const;
 
 const STAGES: PipelineStage[] = [
   {
     $project: {
       ...MESSAGE_ROW,
       channel: { $literal: 'EMAIL' },
-      audience_kind: AUDIENCE_KIND,
+      audience_kind: paired('$audience', AUDIENCE_KINDS, 'LIST'),
       sent: own('sent_count', { $ifNull: ['$delivery.accepted', 0] }),
       delivered: own('sent_count', { $ifNull: ['$delivery.accepted', 0] }),
       opened: own('unique_open_count', '$open_count'),

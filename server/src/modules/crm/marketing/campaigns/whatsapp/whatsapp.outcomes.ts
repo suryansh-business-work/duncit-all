@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { AISENSY_OUTCOMES, campaignOutcome, type AisensyContactOutcome, type AisensyOutcome } from '@modules/platform/aisensy/aisensy.insights';
 import { isProjectApiConfigured } from '@modules/platform/aisensy/aisensy.project';
 import { WaPreferenceEventModel } from '@modules/platform/whatsapp/waPreference.model';
@@ -44,10 +45,11 @@ export async function recordOutcome(row: WaCampaignRecipientDoc, outcome: Aisens
   return true;
 }
 
+const has = (field: string) => ({ $sum: { $cond: [{ $ne: [{ $ifNull: [`$${field}`, null] }, null] }, 1, 0] } });
+
 /** The counts its row shows, read from the rows. */
 export async function refreshOutcomes(campaignId: string): Promise<void> {
   await refreshCounts(whatsappEngine, campaignId);
-  const has = (field: string) => ({ $sum: { $cond: [{ $ne: [{ $ifNull: [`$${field}`, null] }, null] }, 1, 0] } });
   const [counts] = await WaCampaignRecipientModel.aggregate<Record<string, number>>([
     { $match: { campaign_id: campaignId } },
     {
@@ -78,28 +80,30 @@ const momentOf = (outcome: AisensyOutcome, contact: AisensyContactOutcome, now: 
 };
 
 async function syncOutcome(doc: WaCampaignDoc, rows: ReadonlyMap<string, WaCampaignRecipientDoc>, outcome: AisensyOutcome, from: Date, now: Date): Promise<void> {
-  for (const contact of await campaignOutcome(doc.aisensy_campaign_id, outcome, from, now)) {
+  const contacts = await campaignOutcome(doc.aisensy_campaign_id, outcome, from, now);
+  await inSequence(contacts, async (contact) => {
     const row = rows.get(contact.number);
     if (row && isTheirs(row, contact)) await recordOutcome(row, outcome, momentOf(outcome, contact, now));
-  }
+  });
 }
 
 /** How long after a campaign STOP is still an answer to it. */
 const LEFT_AFTER_MS = 3 * DAY_MS;
+
+async function noteLeaver(doc: WaCampaignDoc, row: WaCampaignRecipientDoc | undefined, at: Date): Promise<void> {
+  if (!row?.sent_at || at < row.sent_at || at.getTime() - row.sent_at.getTime() > LEFT_AFTER_MS) return;
+  const { modifiedCount } = await WaCampaignRecipientModel.updateOne({ _id: row._id, unsubscribed_at: null }, { $set: { unsubscribed_at: at } });
+  if (modifiedCount === 0 || !row.person_type) return;
+  const { _id, person_type, person_id } = row;
+  await recordEvent({ channel: 'WHATSAPP', campaign_id: doc.campaign_id, recipient: { _id, person_type, person_id }, kind: 'UNSUBSCRIBED', source: 'PAGE', at });
+}
 
 /** Whoever asked to stop soon after this message left because of it. */
 async function syncLeavers(doc: WaCampaignDoc, rows: ReadonlyMap<string, WaCampaignRecipientDoc>): Promise<void> {
   const events = await WaPreferenceEventModel.find({ destination: { $in: [...rows.keys()] }, enabled: false, category: 'marketing', created_at: { $gte: doc.started_at ?? new Date() } })
     .select('destination created_at')
     .lean<{ destination: string; created_at: Date }[]>();
-  for (const event of events) {
-    const row = rows.get(event.destination);
-    if (!row?.sent_at || event.created_at < row.sent_at || event.created_at.getTime() - row.sent_at.getTime() > LEFT_AFTER_MS) continue;
-    const { modifiedCount } = await WaCampaignRecipientModel.updateOne({ _id: row._id, unsubscribed_at: null }, { $set: { unsubscribed_at: event.created_at } });
-    if (modifiedCount === 0 || !row.person_type) continue;
-    const { _id, person_type, person_id } = row;
-    await recordEvent({ channel: 'WHATSAPP', campaign_id: doc.campaign_id, recipient: { _id, person_type, person_id }, kind: 'UNSUBSCRIBED', source: 'PAGE', at: event.created_at });
-  }
+  await inSequence(events, (event) => noteLeaver(doc, rows.get(event.destination), event.created_at));
 }
 
 /** AiSensy's clock and ours may differ a little. */
@@ -112,7 +116,7 @@ export async function syncCampaign(doc: WaCampaignDoc, now = new Date()): Promis
   await syncLeavers(doc, rows);
   let sync_error = '';
   try {
-    if (doc.aisensy_campaign_id) for (const outcome of AISENSY_OUTCOMES) await syncOutcome(doc, rows, outcome, from, now);
+    if (doc.aisensy_campaign_id) await inSequence(AISENSY_OUTCOMES, (outcome) => syncOutcome(doc, rows, outcome, from, now));
   } catch (error) {
     // What was read before it failed is kept; the rest is asked for again.
     sync_error = error instanceof Error ? error.message.slice(0, 300) : 'AiSensy did not answer';
@@ -145,9 +149,7 @@ export async function syncOutcomes(now = new Date()): Promise<number> {
   })
     .sort({ synced_at: 1 })
     .limit(PER_TICK);
-  for (const doc of due) {
-    await syncCampaign(doc, now).catch((error) => logs.server.error('campaigns', 'syncOutcomes', { error, campaign_id: doc.campaign_id }));
-  }
+  await inSequence(due, (doc) => syncCampaign(doc, now).catch((error) => logs.server.error('campaigns', 'syncOutcomes', { error, campaign_id: doc.campaign_id })));
   return due.length;
 }
 

@@ -497,9 +497,9 @@ export const waCampaignService = {
 
   /** Whether this campaign goes, or went, to CRM leads — who may work with it depends on that. */
   async wentToLeads(campaignId: string): Promise<boolean> {
-    const doc = await WaCampaignModel.findOne({ campaign_id: campaignId }).select('audience_list_id').lean<{ audience_list_id?: unknown }>();
+    const doc = await WaCampaignModel.findOne({ campaign_id: campaignId }).select('audience_list_id').lean<{ audience_list_id?: Types.ObjectId | null }>();
     const { audienceListService } = await import('./audienceList.service');
-    if (doc?.audience_list_id && (await audienceListService.kindOf(String(doc.audience_list_id))) === 'CRM') return true;
+    if (doc?.audience_list_id && (await audienceListService.kindOf(doc.audience_list_id.toHexString())) === 'CRM') return true;
     // The list may be gone since: the rows still say who they were.
     return Boolean(await WaCampaignRecipientModel.exists({ campaign_id: campaignId, lead_id: { $ne: null } }));
   },

@@ -584,6 +584,33 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       ),
   },
   {
+    name: 'review_openai_models',
+    title: 'Review the OpenAI models',
+    description: 'Which models the product runs on, what they cost and what is closing, with a recommendation per kind.',
+    arguments: [{ name: 'kind', description: 'CHAT, VISION, REASONING, EMBEDDING, TRANSCRIPTION or SPEECH. Leave empty for every kind.' }],
+    tools: [
+      'ai_open_ai_model_catalog',
+      'ai_open_ai_models_table',
+      'ai_open_ai_usage_dashboard',
+      'ai_sync_open_ai_models',
+      'ai_set_open_ai_default_model',
+      'ai_set_open_ai_model_enabled',
+      'ai_set_open_ai_model_effort',
+    ],
+    render: (args) =>
+      lines(
+        `Review the OpenAI models Duncit runs on${promptValue(args.kind) ? `, only for ${promptValue(args.kind)}` : ''}.`,
+        '1. Call ai_open_ai_model_catalog. If configured is false, say that Tech has no OpenAI key and stop. If sync_error or source_errors is not empty, say which numbers may be old.',
+        '2. For each kind show the default, the model it runs on right now (they differ once OpenAI closes the default), its effort, its price and its warnings.',
+        '3. Call ai_open_ai_models_table with a filter on enabled and list every switched-on model with a warning: high cost, high effort, closing (with the date and the replacement), closed, unpriced or preview.',
+        '4. If you can read ai_open_ai_usage_dashboard, say which models the money really went to.',
+        '5. Recommend per kind: keep it, or change to which model and why, with both prices. Use only prices the tools returned, and say so when a price is missing. An embedding model must not be changed without rebuilding the search index.',
+        `6. Change nothing yet. After I say yes to one change, run exactly that one (ai_set_open_ai_default_model, ai_set_open_ai_model_enabled or ai_set_open_ai_model_effort) with ${META_CONFIRM}: true and ${META_REASON}, then read the catalog again and show the result.`,
+        'Run ai_sync_open_ai_models only if I ask for fresh prices.',
+        DATA_RULE
+      ),
+  },
+  {
     name: 'find_tool',
     title: 'Find the right tool',
     description: 'Find the tool for a task and explain how to call it.',

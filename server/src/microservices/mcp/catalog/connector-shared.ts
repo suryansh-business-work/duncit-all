@@ -255,6 +255,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:intelSlackChannels',
       'QUERY:intelSyncRuns',
       'QUERY:intelUsage',
+      // What Settings offers as models: the ones Tech switched on.
+      'QUERY:openAiModelOptions',
       'MUTATION:intelArchiveMedia',
       'MUTATION:intelCreateConnector',
       'MUTATION:intelCreateFolder',
@@ -484,6 +486,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:accountDeletionSettings',
       'QUERY:googleAnalyticsSites',
       'QUERY:openAiModelCatalog',
+      'QUERY:openAiModelOptions',
       'QUERY:openAiModelsTable',
       'MUTATION:deleteGoogleAnalyticsSite',
       'MUTATION:purgeAccountCompletely',

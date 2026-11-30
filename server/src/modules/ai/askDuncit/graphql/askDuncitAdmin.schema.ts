@@ -78,9 +78,13 @@ export const askDuncitAdminTypeDefs = gql`
 
   "Model & LLM Settings — operators."
   input AskDuncitModelSettingsInput {
+    "Answers members: a VISION model switched on in the Tech portal, or a gemini- model. Empty follows the Tech portal default."
     default_model: String
+    "Scores each answer: a CHAT model switched on in the Tech portal. Empty follows the Tech portal default."
     evaluator_model: String
+    "Voice to text: a TRANSCRIPTION model switched on in the Tech portal. Empty follows the Tech portal default."
     transcription_model: String
+    "Reads answers aloud: a SPEECH model switched on in the Tech portal. Empty follows the Tech portal default."
     speech_model: String
     speech_voice: String
     temperature: Float
@@ -424,6 +428,7 @@ export const askDuncitAdminTypeDefs = gql`
   }
 
   extend type Mutation {
+    "Ask Duncit's models, voice and answer limits. Only the fields sent are changed."
     updateAskDuncitModelSettings(input: AskDuncitModelSettingsInput!): AskDuncitSettings!
     createAskDuncitKnowledge(input: AskDuncitKnowledgeInput!): AskDuncitKnowledgeArticle!
     updateAskDuncitKnowledge(id: ID!, input: AskDuncitKnowledgeInput!): AskDuncitKnowledgeArticle!

@@ -114,8 +114,11 @@ export const openAiUsageTypeDefs = gql`
   }
 
   input OpenAiModelPriceInput {
+    "OpenAI's model id, e.g. gpt-6-luna."
     model: String!
+    "USD per 1,000,000 input tokens."
     input_per_1m: Float!
+    "USD per 1,000,000 output tokens."
     output_per_1m: Float!
   }
 
@@ -128,7 +131,7 @@ export const openAiUsageTypeDefs = gql`
   }
 
   extend type Mutation {
-    "Create or correct one model's rate. Past rows keep the cost they were written with."
+    "Type one model's rate on the rate card. Live prices from OpenAI never replace a typed rate. Past rows keep the cost they were written with."
     upsertOpenAiModelPrice(input: OpenAiModelPriceInput!): OpenAiModelPrice!
   }
 `;

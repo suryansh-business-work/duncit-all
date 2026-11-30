@@ -348,6 +348,22 @@ Tech › Environment › OpenAI › Models. Module `openAiModelTypeDefs` is the 
 needing `mcp_confirm` — `ai_set_open_ai_default_model`, `ai_set_open_ai_model_effort`,
 `ai_set_open_ai_model_enabled`. The gateway, `tech` and `ai` instructions carry `OPENAI_MODELS_RULE`.
 
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `ai_open_ai_model_catalog` | `openAiModelCatalog` | Each kind's default and what it runs on now, the cost marks, when models and prices were last read and which source failed. Reads OpenAI again first when the list is older than an hour. |
+| `ai_open_ai_models_table` | `openAiModelsTable` | Every model the key can call, with switch, efforts, live USD price, warnings, shutdown date and replacement. |
+| `ai_open_ai_model_options` | `openAiModelOptions` | What a picker of one kind offers, and the default it starts on. Also on `intel` and `tech`, whose screens use the shared picker (`packages/shell/src/ai-models`). |
+| `ai_sync_open_ai_models` | `syncOpenAiModels` | Outward: reads OpenAI and the public price sources. Switches, efforts and defaults never change. |
+| `ai_set_open_ai_default_model`, `ai_set_open_ai_model_enabled`, `ai_set_open_ai_model_effort` | same names | Confirmed: they change what every AI feature runs on and what OpenAI bills. SUPER_ADMIN and TECH_MANAGER, checked by the resolver. |
+| `ai_update_open_ai_model_limits` | `updateOpenAiModelLimits` | When a model counts as high cost and how early a shutdown is warned about. |
+| `ai_intel_open_ai_models` | `intelOpenAiModels` | Deprecated, kept for older consoles: use `ai_open_ai_model_options`. |
+
+Argument texts are the GraphQL descriptions (`openaiModels.schema.ts`, `intel.schema.ts`,
+`prompt.schema.ts`, `askDuncitAdmin.schema.ts`), so the console, the API and MCP say the same. The gateway
+and `intel` instructions carry `INTEL_MODELS_RULE` (how an agent picks the model and effort of a question).
+The `review_openai_models` prompt reviews defaults, costs and closing dates and changes one thing at a time,
+each after a yes. Held by `openai-models-tools.unit.test.ts`.
+
 ### Duncit Intel (`/intel/mcp`)
 
 The connector serves no category: Intel's operations are filed under `ai` and lent to it one by one, so
@@ -417,7 +433,7 @@ The `review_social_creatives` prompt scores each creative on a weighted visual r
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `explain_pod_money`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`move_crm_leads`, `join_free_pod`, `check_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `check_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `review_openai_models`, `find_tool`.
 
 `make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
 

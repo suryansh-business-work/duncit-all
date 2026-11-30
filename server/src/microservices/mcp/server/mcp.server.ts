@@ -56,6 +56,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === LOYALTY_ENDPOINT) && COMMISSION_OFFERS_RULE,
     (gateway || HOSTING_ENDPOINTS.has(endpoint)) && HOST_OFFERS_RULE,
     (gateway || OPENAI_MODEL_ENDPOINTS.has(endpoint)) && OPENAI_MODELS_RULE,
+    (gateway || endpoint === INTEL_ENDPOINT) && INTEL_MODELS_RULE,
     POD_PAGE_LISTING.includes(endpoint) && POD_PAGE_RULE,
   ]
     .filter(Boolean)
@@ -65,6 +66,7 @@ export function instructionsFor(endpoint: string): string {
 const CRM_ENDPOINT = 'crm';
 const MARKETING_ENDPOINT = 'marketing';
 const LOYALTY_ENDPOINT = 'loyalty';
+const INTEL_ENDPOINT = 'intel';
 /** Where a host plans a pod and a venue owner reads their offers. */
 const HOSTING_ENDPOINTS: ReadonlySet<string> = new Set(['app', 'partners', 'pods']);
 /** Where the OpenAI models page is (Tech › Environment) and where its module is filed. */
@@ -140,7 +142,11 @@ export const HOST_OFFERS_RULE =
 
 /** OpenAI models: what every AI feature runs on, and so what OpenAI bills. */
 export const OPENAI_MODELS_RULE =
-  'OpenAI models (Tech › Environment › OpenAI › Models): read ai_open_ai_model_catalog (the default of each kind and what it runs on now) and ai_open_ai_models_table (prices, efforts, warnings, shutdown dates) before changing anything; ai_sync_open_ai_models reads them from OpenAI again. ai_set_open_ai_default_model, ai_set_open_ai_model_effort and ai_set_open_ai_model_enabled change what every AI feature runs on and what OpenAI bills: show the user the price and every warning, and wait for a yes. Never state a price the tools did not return.';
+  'OpenAI models (Tech › Environment › OpenAI › Models): read ai_open_ai_model_catalog (the default of each kind and what it runs on now) and ai_open_ai_models_table (prices, efforts, warnings, shutdown dates) before changing anything; ai_sync_open_ai_models reads them from OpenAI again. ai_set_open_ai_default_model, ai_set_open_ai_model_effort and ai_set_open_ai_model_enabled change what every AI feature runs on and what OpenAI bills: show the user the price and every warning, and wait for a yes. ai_open_ai_model_options is what a picker of one kind offers: wherever a model is asked for, name one of those, or leave it empty to follow the default of its kind. An effort must be one the model itself lists in efforts. A model with a shutdown_date stops answering that day: say so and name its successor. Never state a price the tools did not return.';
+
+/** How an agent picks what answers in Duncit Intel, and keeps its settings whole. */
+export const INTEL_MODELS_RULE =
+  "Duncit Intel's models: ai_intel_bootstrap says which models you may use (models, with price, efforts and warnings in details), which answers when none is named (default_model) and which is for hard questions (deep_think_model, null when none). Leave model out of ai_intel_send unless the user asks for one, and send an effort only from that model's details.efforts. When the model is high cost or the effort is high, xhigh or max, tell the user it costs more and wait for a yes. ai_intel_update_settings replaces a whole section: read ai_intel_settings first, change only what the user asked for, show them the section and save it only after they say yes.";
 
 export function createMcpServer(session: CallSession): Server {
   const label = findEndpoint(session.endpoint)?.label ?? 'Gateway';

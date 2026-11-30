@@ -105,6 +105,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `run_self_test` | Proves every tool and API operation is valid on the live server |
 | `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, shows how many that reaches, and publishes (which emails and messages them) only after your yes |
 | `commission_offer_report` | What a commission offer (or all of them) has done: who used it, what Duncit did not earn and which messages failed |
+| `review_openai_models` | Reviews the OpenAI models Duncit runs on: defaults, prices, closing dates; changes one thing at a time after your yes |
 | `find_tool` | Finds the right tool for a task and explains it |
 
 Or just ask: *"audit which MCP tools exist"*, *"list all tools"*, *"audit all pod

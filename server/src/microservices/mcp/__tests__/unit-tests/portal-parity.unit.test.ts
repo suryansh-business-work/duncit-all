@@ -25,6 +25,8 @@ const catalog = getCatalog();
 const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 
 const ENTITY_CONSOLES = 'packages/entity-consoles/src';
+/** The model picker the AI, Intel and Tech consoles share, with its own query. */
+const MODEL_PICKERS = 'packages/shell/src/ai-models';
 
 /**
  * What the CRM app's own frame sends: who is signed in, the languages and their
@@ -42,7 +44,7 @@ const APP_CHROME: ReadonlySet<string> = new Set(['QUERY:me', 'QUERY:publicLocale
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   { connector: 'admin', sources: ['portals/admin/src'], atLeast: 50 },
   { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
-  { connector: 'ai', sources: ['portals/ai/src'], atLeast: 25 },
+  { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS], atLeast: 25 },
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
   { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
   { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
@@ -56,7 +58,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'gig-jobs', sources: ['portals/gig-jobs/src'], atLeast: 5 },
   { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`], atLeast: 5 },
   { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
-  { connector: 'intel', sources: ['portals/intel/src'], atLeast: 25 },
+  { connector: 'intel', sources: ['portals/intel/src', MODEL_PICKERS], atLeast: 25 },
   { connector: 'legal', sources: ['portals/legal/src'], atLeast: 25 },
   { connector: 'localization', sources: ['portals/localization/src'], atLeast: 5 },
   { connector: 'logs', sources: ['portals/logs/src'], atLeast: 1 },
@@ -70,7 +72,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
   { connector: 'support', sources: ['portals/support/src'], atLeast: 30 },
   { connector: 'targets', sources: ['portals/targets/src'], atLeast: 7 },
-  { connector: 'tech', sources: ['portals/tech/src'], atLeast: 70 },
+  { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
   { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
   { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`], atLeast: 10 },

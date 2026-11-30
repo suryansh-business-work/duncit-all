@@ -1,18 +1,13 @@
 import gql from 'graphql-tag';
 
 export const openAiModelTypeDefs = gql`
-  "What an OpenAI model can be picked for. One model can be several kinds."
+  "What an OpenAI model can be picked for: CHAT text answers, VISION reads images, REASONING deep thinking with an effort, EMBEDDING search indexing, TRANSCRIPTION voice to text, SPEECH text to voice, IMAGE makes images, OTHER none of these. One model can be several."
   enum OpenAiModelKind {
-    "Text answers."
     CHAT
-    "Reads images."
     VISION
-    "Deep thinking: reasons before it answers and takes an effort."
     REASONING
     EMBEDDING
-    "Speech to text."
     TRANSCRIPTION
-    "Text to speech."
     SPEECH
     IMAGE
     OTHER
@@ -129,27 +124,46 @@ export const openAiModelTypeDefs = gql`
   }
 
   input OpenAiModelLimitsInput {
+    "USD per 1,000,000 input tokens from which a model is marked high cost, 0.01 to 10000."
     high_input_per_1m: Float!
+    "USD per 1,000,000 output tokens from which a model is marked high cost, 0.01 to 10000."
     high_output_per_1m: Float!
+    "How many days before its shutdown a model is warned about, 1 to 365."
     shutdown_warn_days: Int!
   }
 
   extend type Query {
-    "Reads OpenAI again first when the list is older than an hour."
+    "The default OpenAI model of each kind of work and the model it runs on right now, the cost warning marks and when models and prices were last read. Reads OpenAI again first when the list is older than an hour."
     openAiModelCatalog: OpenAiModelCatalog!
+    "Every model OpenAI lists for the key, with its switch, efforts, live price in USD, warnings, shutdown date and replacement. Filter by kinds, enabled, efforts or price."
     openAiModelsTable(query: TableQueryInput): OpenAiModelTablePage!
+    "What a model picker offers: the switched-on models of one kind with their price and warnings, and the default it starts on."
     openAiModelOptions(kind: OpenAiModelKind!): OpenAiModelOptions!
   }
 
   extend type Mutation {
-    "Read the models, prices, efforts and shutdown dates from their live sources now."
+    "Read the models, prices, efforts and shutdown dates from OpenAI and the public price sources now. Switches, efforts and defaults are never changed by it."
     syncOpenAiModels: OpenAiModelCatalog!
-    "Offer a model in the pickers, or stop. A default model cannot be switched off."
-    setOpenAiModelEnabled(model: ID!, enabled: Boolean!): OpenAiModel!
-    "The reasoning effort a model is called with. Empty leaves it to OpenAI."
-    setOpenAiModelEffort(model: ID!, effort: String!): OpenAiModel!
-    "The model every feature of a kind runs on unless it names its own. Also switches the model on."
-    setOpenAiDefaultModel(kind: OpenAiModelKind!, model: ID!): OpenAiModelCatalog!
+    "Offer a model in every console's picker, or stop. A default model cannot be switched off, nor a closed or unlisted one on. Places that name a switched-off model run on the default of their kind."
+    setOpenAiModelEnabled(
+      "OpenAI's model id, exactly as openAiModelsTable lists it."
+      model: ID!
+      "true offers it, false stops."
+      enabled: Boolean!
+    ): OpenAiModel!
+    "The reasoning effort a model is called with. OpenAI bills the thinking as output, so a higher effort costs more per answer."
+    setOpenAiModelEffort(
+      "OpenAI's model id, exactly as openAiModelsTable lists it."
+      model: ID!
+      "One of that model's own efforts (from none, minimal, low, medium, high, xhigh, max), or an empty string to leave it to OpenAI."
+      effort: String!
+    ): OpenAiModel!
+    "The model every AI feature of a kind runs on unless it names its own. Also switches the model on. Changes what OpenAI bills from the next call. IMAGE and OTHER have no default."
+    setOpenAiDefaultModel(
+      kind: OpenAiModelKind!
+      "A model of that kind, exactly as openAiModelsTable lists it."
+      model: ID!
+    ): OpenAiModelCatalog!
     "When a model counts as high cost, and how early a shutdown is warned about."
     updateOpenAiModelLimits(input: OpenAiModelLimitsInput!): OpenAiModelCatalog!
   }

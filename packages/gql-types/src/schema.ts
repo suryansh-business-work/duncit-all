@@ -3171,15 +3171,19 @@ export type AskDuncitMessagePage = {
 
 /** Model & LLM Settings — operators. */
 export type AskDuncitModelSettingsInput = {
+  /** Answers members: a VISION model switched on in the Tech portal, or a gemini- model. Empty follows the Tech portal default. */
   default_model?: InputMaybe<Scalars['String']['input']>;
+  /** Scores each answer: a CHAT model switched on in the Tech portal. Empty follows the Tech portal default. */
   evaluator_model?: InputMaybe<Scalars['String']['input']>;
   history_turns?: InputMaybe<Scalars['Int']['input']>;
   low_confidence_threshold?: InputMaybe<Scalars['Float']['input']>;
   max_output_tokens?: InputMaybe<Scalars['Int']['input']>;
   max_tool_rounds?: InputMaybe<Scalars['Int']['input']>;
+  /** Reads answers aloud: a SPEECH model switched on in the Tech portal. Empty follows the Tech portal default. */
   speech_model?: InputMaybe<Scalars['String']['input']>;
   speech_voice?: InputMaybe<Scalars['String']['input']>;
   temperature?: InputMaybe<Scalars['Float']['input']>;
+  /** Voice to text: a TRANSCRIPTION model switched on in the Tech portal. Empty follows the Tech portal default. */
   transcription_model?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -8297,6 +8301,7 @@ export type CreateAiPromptInput = {
   /** Feed address for this prompt, slugged from the name when left out. Cannot be changed later. */
   key?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
+  /** A model switched on in the Tech portal (openAiModelOptions), or a gemini- or claude- model. Empty follows the Tech portal default. */
   target_model?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -17585,10 +17590,14 @@ export type IntelConversationPage = {
 
 export type IntelConversationPatch = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  /** One of that model's own details.efforts, or empty for its own setting. */
   effort?: InputMaybe<Scalars['String']['input']>;
+  /** STAGING, PRODUCTION or BOTH, within intelBootstrap.me.environments. */
   environment?: InputMaybe<Scalars['String']['input']>;
+  /** A model id from intelBootstrap.models. */
   model?: InputMaybe<Scalars['String']['input']>;
   pinned?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only these sources, from intelBootstrap.me.sources. Empty uses all of them. */
   sources?: InputMaybe<Array<Scalars['String']['input']>>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
@@ -17754,13 +17763,21 @@ export type IntelModelOption = {
 export type IntelSendInput = {
   /** Up to five images or PDFs from the asker's Media library (uploaded first). */
   attachment_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Continue this chat of the person's own. Left out, a new one starts. */
   conversation_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Edit this earlier question to message and answer again from there. */
   edit_message_id?: InputMaybe<Scalars['ID']['input']>;
+  /** One of that model's own details.efforts, or empty for its own setting. A higher effort costs more per answer. */
   effort?: InputMaybe<Scalars['String']['input']>;
+  /** STAGING, PRODUCTION or BOTH, within intelBootstrap.me.environments. */
   environment?: InputMaybe<Scalars['String']['input']>;
+  /** The question. Not needed with regenerate. */
   message?: InputMaybe<Scalars['String']['input']>;
+  /** A model id from intelBootstrap.models. Left out, the console's default answers; deep_think_model is for hard questions. */
   model?: InputMaybe<Scalars['String']['input']>;
+  /** Answer the last question again. */
   regenerate?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only these sources, from intelBootstrap.me.sources. Empty uses all of them. */
   sources?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
@@ -22620,6 +22637,7 @@ export type Mutation = {
   intelRebuildIndex: Scalars['Int']['output'];
   intelReindexMedia: IntelMedia;
   intelRestoreMedia: IntelMedia;
+  /** Ask Duncit Intel a question. The answer streams to the console; read it with intelMessages. */
   intelSend: IntelSendResult;
   intelSessionStart: Scalars['Boolean']['output'];
   intelSetConnectorEnabled: IntelConnector;
@@ -22630,8 +22648,10 @@ export type Mutation = {
   intelTestConnector: IntelTestResult;
   intelTrashMedia: IntelMedia;
   intelUpdateConnector: IntelConnector;
+  /** Rename, pin or archive one of the person's own chats, or set the model, effort, environment and sources its next question uses. Only what is sent changes. */
   intelUpdateConversation: IntelConversation;
   intelUpdateMedia: IntelMedia;
+  /** Replace one section of Duncit Intel's settings. Read intelSettings first and send back the whole section, changed. models: [] offers every chat model switched on in the Tech portal with its default; media.vision_model empty follows the default for reading images. */
   intelUpdateSettings: IntelSettingsPayload;
   /** Primary host invites a co-host. Enforces the sub-category's allow_co_hosts + max_co_hosts. */
   inviteCoHost: Pod;
@@ -23754,11 +23774,11 @@ export type Mutation = {
   setOccasionLive: OccasionSettings;
   /** Set the dates a look goes live by itself (used while the live mode is SCHEDULE). */
   setOccasionSchedule: OccasionTheme;
-  /** The model every feature of a kind runs on unless it names its own. Also switches the model on. */
+  /** The model every AI feature of a kind runs on unless it names its own. Also switches the model on. Changes what OpenAI bills from the next call. IMAGE and OTHER have no default. */
   setOpenAiDefaultModel: OpenAiModelCatalog;
-  /** The reasoning effort a model is called with. Empty leaves it to OpenAI. */
+  /** The reasoning effort a model is called with. OpenAI bills the thinking as output, so a higher effort costs more per answer. */
   setOpenAiModelEffort: OpenAiModel;
-  /** Offer a model in the pickers, or stop. A default model cannot be switched off. */
+  /** Offer a model in every console's picker, or stop. A default model cannot be switched off, nor a closed or unlisted one on. Places that name a switched-off model run on the default of their kind. */
   setOpenAiModelEnabled: OpenAiModel;
   /** Switch a sequence on or off. Managers only; switching on re-checks every step. */
   setOutreachSequenceActive: OutreachSequence;
@@ -24180,7 +24200,7 @@ export type Mutation = {
   syncMyBrandPickupLocations: BrandPickupSync;
   /** Mirror the signed-in member's device cart so the reminder email knows what is waiting. An empty list clears it. */
   syncMyProductCart: Scalars['Boolean']['output'];
-  /** Read the models, prices, efforts and shutdown dates from their live sources now. */
+  /** Read the models, prices, efforts and shutdown dates from OpenAI and the public price sources now. Switches, efforts and defaults are never changed by it. */
   syncOpenAiModels: OpenAiModelCatalog;
   /** Read the account now instead of waiting for the scheduler. */
   syncSocialAccount: SocialAccount;
@@ -24302,6 +24322,7 @@ export type Mutation = {
   updateApprovedVenue: Venue;
   updateAskDuncitControl: AskDuncitSettings;
   updateAskDuncitKnowledge: AskDuncitKnowledgeArticle;
+  /** Ask Duncit's models, voice and answer limits. Only the fields sent are changed. */
   updateAskDuncitModelSettings: AskDuncitSettings;
   updateAskDuncitRolePolicy: AskDuncitSettings;
   /**
@@ -24554,7 +24575,7 @@ export type Mutation = {
   uploadImageToImagekit: UploadedImage;
   upsertChallengeCategoryMapping: ChallengeCategoryMapping;
   upsertLocale: Locale;
-  /** Create or correct one model's rate. Past rows keep the cost they were written with. */
+  /** Type one model's rate on the rate card. Live prices from OpenAI never replace a typed rate. Past rows keep the cost they were written with. */
   upsertOpenAiModelPrice: OpenAiModelPrice;
   /** Create or update one seat. Moving a seat under its own descendant is refused. */
   upsertTeamStructureNode: TeamStructureNode;
@@ -33664,25 +33685,23 @@ export type OpenAiModelCatalog = {
   total: Scalars['Int']['output'];
 };
 
-/** What an OpenAI model can be picked for. One model can be several kinds. */
+/** What an OpenAI model can be picked for: CHAT text answers, VISION reads images, REASONING deep thinking with an effort, EMBEDDING search indexing, TRANSCRIPTION voice to text, SPEECH text to voice, IMAGE makes images, OTHER none of these. One model can be several. */
 export type OpenAiModelKind =
-  /** Text answers. */
   | 'CHAT'
   | 'EMBEDDING'
   | 'IMAGE'
   | 'OTHER'
-  /** Deep thinking: reasons before it answers and takes an effort. */
   | 'REASONING'
-  /** Text to speech. */
   | 'SPEECH'
-  /** Speech to text. */
   | 'TRANSCRIPTION'
-  /** Reads images. */
   | 'VISION';
 
 export type OpenAiModelLimitsInput = {
+  /** USD per 1,000,000 input tokens from which a model is marked high cost, 0.01 to 10000. */
   high_input_per_1m: Scalars['Float']['input'];
+  /** USD per 1,000,000 output tokens from which a model is marked high cost, 0.01 to 10000. */
   high_output_per_1m: Scalars['Float']['input'];
+  /** How many days before its shutdown a model is warned about, 1 to 365. */
   shutdown_warn_days: Scalars['Int']['input'];
 };
 
@@ -33707,8 +33726,11 @@ export type OpenAiModelPrice = {
 };
 
 export type OpenAiModelPriceInput = {
+  /** USD per 1,000,000 input tokens. */
   input_per_1m: Scalars['Float']['input'];
+  /** OpenAI's model id, e.g. gpt-6-luna. */
   model: Scalars['String']['input'];
+  /** USD per 1,000,000 output tokens. */
   output_per_1m: Scalars['Float']['input'];
 };
 
@@ -41368,6 +41390,7 @@ export type Query = {
   intelApproval: IntelApproval;
   intelApprovals: Array<IntelApproval>;
   intelAudit: IntelAuditPage;
+  /** What the signed-in person has in Duncit Intel: their level, environments and sources, the models they may pick with live price, efforts and warnings (details), the default model and the one for hard questions. */
   intelBootstrap: IntelBootstrap;
   intelConnector: IntelConnector;
   intelConnectors: Array<IntelConnector>;
@@ -41388,6 +41411,7 @@ export type Query = {
   intelMongoCollections: Array<Scalars['String']['output']>;
   /** @deprecated Use openAiModelOptions(kind: CHAT): the models switched on in the Tech portal. */
   intelOpenAiModels: Array<Scalars['String']['output']>;
+  /** Duncit Intel's settings as JSON, by section, and their revision, which intelUpdateSettings takes. */
   intelSettings: IntelSettingsPayload;
   intelSlackChannels: Array<IntelSlackChannel>;
   intelSyncRuns: Array<IntelSyncRun>;
@@ -41951,9 +41975,11 @@ export type Query = {
   onboardingMeetings: Array<OnboardingMeeting>;
   /** Server-side table page (search/filter/sort/paginate) over onboarding meetings. */
   onboardingMeetingsTable: OnboardingMeetingTablePage;
-  /** Reads OpenAI again first when the list is older than an hour. */
+  /** The default OpenAI model of each kind of work and the model it runs on right now, the cost warning marks and when models and prices were last read. Reads OpenAI again first when the list is older than an hour. */
   openAiModelCatalog: OpenAiModelCatalog;
+  /** What a model picker offers: the switched-on models of one kind with their price and warnings, and the default it starts on. */
   openAiModelOptions: OpenAiModelOptions;
+  /** Every model OpenAI lists for the key, with its switch, efforts, live price in USD, warnings, shutdown date and replacement. Filter by kinds, enabled, efforts or price. */
   openAiModelsTable: OpenAiModelTablePage;
   openAiTaskCatalogue: OpenAiTaskCatalogue;
   openAiUsageDashboard: OpenAiUsageDashboard;
@@ -59028,6 +59054,7 @@ export type UpdateAiPromptInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
+  /** A model switched on in the Tech portal (openAiModelOptions, of the prompt's model_kind), or a gemini- or claude- model. Empty follows the Tech portal default. */
   target_model?: InputMaybe<Scalars['String']['input']>;
 };
 

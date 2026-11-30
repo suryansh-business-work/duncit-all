@@ -146,6 +146,7 @@ export const aiPromptTypeDefs = gql`
     description: String
     content: String!
     category: String
+    "A model switched on in the Tech portal (openAiModelOptions), or a gemini- or claude- model. Empty follows the Tech portal default."
     target_model: String
     is_active: Boolean
   }
@@ -155,6 +156,7 @@ export const aiPromptTypeDefs = gql`
     description: String
     content: String
     category: String
+    "A model switched on in the Tech portal (openAiModelOptions, of the prompt's model_kind), or a gemini- or claude- model. Empty follows the Tech portal default."
     target_model: String
     is_active: Boolean
   }

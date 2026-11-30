@@ -133,13 +133,21 @@ export const intelTypeDefs = gql`
   }
 
   input IntelSendInput {
+    "Continue this chat of the person's own. Left out, a new one starts."
     conversation_id: ID
+    "The question. Not needed with regenerate."
     message: String
+    "A model id from intelBootstrap.models. Left out, the console's default answers; deep_think_model is for hard questions."
     model: String
+    "One of that model's own details.efforts, or empty for its own setting. A higher effort costs more per answer."
     effort: String
+    "STAGING, PRODUCTION or BOTH, within intelBootstrap.me.environments."
     environment: String
+    "Only these sources, from intelBootstrap.me.sources. Empty uses all of them."
     sources: [String!]
+    "Edit this earlier question to message and answer again from there."
     edit_message_id: ID
+    "Answer the last question again."
     regenerate: Boolean
     "Up to five images or PDFs from the asker's Media library (uploaded first)."
     attachment_ids: [ID!]
@@ -149,9 +157,13 @@ export const intelTypeDefs = gql`
     title: String
     pinned: Boolean
     archived: Boolean
+    "A model id from intelBootstrap.models."
     model: String
+    "One of that model's own details.efforts, or empty for its own setting."
     effort: String
+    "STAGING, PRODUCTION or BOTH, within intelBootstrap.me.environments."
     environment: String
+    "Only these sources, from intelBootstrap.me.sources. Empty uses all of them."
     sources: [String!]
   }
 
@@ -417,6 +429,7 @@ export const intelTypeDefs = gql`
   }
 
   extend type Query {
+    "What the signed-in person has in Duncit Intel: their level, environments and sources, the models they may pick with live price, efforts and warnings (details), the default model and the one for hard questions."
     intelBootstrap: IntelBootstrap!
     intelConversations(view: String, sort: String, search: String, page: Int, page_size: Int): IntelConversationPage!
     intelConversationCounts: IntelConversationCounts!
@@ -428,6 +441,7 @@ export const intelTypeDefs = gql`
     intelApprovals(status: String, mine: Boolean, limit: Int): [IntelApproval!]!
     intelApproval(id: ID!): IntelApproval!
 
+    "Duncit Intel's settings as JSON, by section, and their revision, which intelUpdateSettings takes."
     intelSettings: IntelSettingsPayload!
     intelEntryOptions(kind: String!): [IntelEntryOption!]!
     intelConnectors(kind: String): [IntelConnector!]!
@@ -448,8 +462,10 @@ export const intelTypeDefs = gql`
 
   extend type Mutation {
     intelSessionStart: Boolean!
+    "Ask Duncit Intel a question. The answer streams to the console; read it with intelMessages."
     intelSend(input: IntelSendInput!): IntelSendResult!
     intelStop(message_id: ID!): Boolean!
+    "Rename, pin or archive one of the person's own chats, or set the model, effort, environment and sources its next question uses. Only what is sent changes."
     intelUpdateConversation(id: ID!, patch: IntelConversationPatch!): IntelConversation!
     intelDeleteConversation(id: ID!): Boolean!
 
@@ -463,7 +479,15 @@ export const intelTypeDefs = gql`
 
     intelDecideApproval(id: ID!, approve: Boolean!, note: String): IntelApproval!
 
-    intelUpdateSettings(section: String!, value: String!, revision: Int!): IntelSettingsPayload!
+    "Replace one section of Duncit Intel's settings. Read intelSettings first and send back the whole section, changed. models: [] offers every chat model switched on in the Tech portal with its default; media.vision_model empty follows the default for reading images."
+    intelUpdateSettings(
+      "general, models, chat, openai, embeddings, media, sync, access or security."
+      section: String!
+      "The section as JSON."
+      value: String!
+      "The revision intelSettings returned; a save over somebody else's newer one is refused."
+      revision: Int!
+    ): IntelSettingsPayload!
     intelCreateConnector(input: IntelConnectorInput!): IntelConnector!
     intelUpdateConnector(id: ID!, input: IntelConnectorInput!): IntelConnector!
     intelDeleteConnector(id: ID!): Boolean!

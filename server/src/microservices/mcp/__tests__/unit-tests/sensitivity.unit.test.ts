@@ -82,6 +82,14 @@ describe('isSensitiveName — "token" as a unit of AI usage', () => {
     }
   );
 
+  it('reads a model’s context size, and still hides a context token', () => {
+    expect(isSensitiveName('context_tokens')).toBe(false);
+    expect(isSensitiveName('contextTokens')).toBe(false);
+    expect(isSensitiveName('context_token')).toBe(true);
+    expect(isSensitiveName('context_secret')).toBe(true);
+    expect(isSensitiveName('context_tokens_secret')).toBe(true);
+  });
+
   it('lets a measure word excuse "token" only — every other sensitive word still counts', () => {
     expect(isSensitiveName('max_password')).toBe(true);
     expect(isSensitiveName('password_min_length')).toBe(true);

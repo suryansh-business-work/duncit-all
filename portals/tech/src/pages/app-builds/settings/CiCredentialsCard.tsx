@@ -139,7 +139,7 @@ export default function CiCredentialsCard({ settings }: Readonly<{ settings: App
   }, [issue]);
 
   return (
-    <Card sx={{ maxWidth: 640, mt: 2 }}>
+    <Card>
       <CardContent>
         <Stack spacing={2}>
           <Box>

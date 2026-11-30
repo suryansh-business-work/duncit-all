@@ -10,8 +10,7 @@ import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import AppBuildsTable from './AppBuildsTable';
 import BuildDetailsDialog from './BuildDetailsDialog';
 import { CreateBuildDialog } from './create-build';
-import { usePlayStorePush } from './usePlayStorePush';
-import { useAppStorePush } from './useAppStorePush';
+import { useBuildRelease } from './useBuildRelease';
 import { appBuildsHeading } from './heading';
 import {
   APP_BUILDS_TABLE,
@@ -101,8 +100,7 @@ export default function AppBuildsPage({ platform, app = 'DUNCIT' }: Readonly<Pro
   );
 
   const refetch = useCallback(() => refetchRef.current?.(), []);
-  const onPush = usePlayStorePush(refetch);
-  const onPushAppStore = useAppStorePush(refetch);
+  const { onPush, onPushAppStore, dialog: releaseDialog } = useBuildRelease(refetch);
 
   useEffect(() => {
     if (!hasLiveBuild) return undefined;
@@ -149,9 +147,7 @@ export default function AppBuildsPage({ platform, app = 'DUNCIT' }: Readonly<Pro
           mb: 2
         }}>
         <Stack>
-          <Typography variant="h5" component="h1" sx={{
-            fontWeight: 700
-          }}>
+          <Typography variant="subtitle1" component="h2">
             {title}
           </Typography>
           <Typography variant="caption" sx={{
@@ -181,6 +177,7 @@ export default function AppBuildsPage({ platform, app = 'DUNCIT' }: Readonly<Pro
         ariaLabel={title}
       />
       <BuildDetailsDialog build={selected} onClose={closeRow} />
+      {releaseDialog}
       <CreateBuildDialog
         open={creating}
         platform={platform}

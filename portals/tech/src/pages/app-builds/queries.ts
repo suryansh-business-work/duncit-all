@@ -20,7 +20,7 @@ export interface AppBuildCommit {
   author: string;
 }
 
-export type PlayStoreTrack = 'INTERNAL' | 'PRODUCTION';
+export type PlayStoreTrack = 'INTERNAL' | 'CLOSED' | 'PRODUCTION';
 export type PlayReleaseStatus = 'PUSHING' | 'RELEASED' | 'FAILED';
 
 /** One push of the build's AAB to Google Play. A build keeps every one it had. */
@@ -166,6 +166,11 @@ export interface AppBuildCiToken {
   issued_for: string;
 }
 
+/** A push from a Builds table: the row, and the track of its store. */
+export type PushToStore<T extends string> = (row: AppBuildRow, track: T) => void;
+export type PushToPlay = PushToStore<PlayStoreTrack>;
+export type PushToAppStore = PushToStore<AppStoreTrack>;
+
 /** One build row, as both the member app and the Duncit CRM tables read it. */
 const APP_BUILD_ROW_FIELDS = `
         id
@@ -263,8 +268,8 @@ export const APP_BUILDS_TABLE_CRM = gql`
 `;
 
 export const APP_BUILD_SETTINGS = gql`
-  query AppBuildSettings {
-    appBuildSettings {
+  query AppBuildSettings($app: AppBuildApp) {
+    appBuildSettings(app: $app) {
       android_channel
       ios_channel
       android_staging_channel
@@ -322,10 +327,10 @@ export const UPDATE_APP_BUILD_SETTINGS = gql`
 
 export const GENERATE_IOS_SIGNING: TypedDocumentNode<
   { generateIosSigning: Pick<IosSigning, 'id' | 'certificate_serial' | 'profile_name' | 'expires_at'> },
-  Record<string, never>
+  { app: AppBuildApp }
 > = gql`
-  mutation GenerateIosSigning {
-    generateIosSigning {
+  mutation GenerateIosSigning($app: AppBuildApp) {
+    generateIosSigning(app: $app) {
       id
       certificate_serial
       profile_name
@@ -373,8 +378,8 @@ export const DELETE_APP_BUILD = gql`
 `;
 
 export const PUSH_APP_BUILD_TO_PLAY_STORE = gql`
-  mutation PushAppBuildToPlayStore($id: ID!, $track: PlayStoreTrack!) {
-    pushAppBuildToPlayStore(id: $id, track: $track) {
+  mutation PushAppBuildToPlayStore($id: ID!, $track: PlayStoreTrack!, $rollout_pct: Int, $confirm: ReleaseConfirmationInput) {
+    pushAppBuildToPlayStore(id: $id, track: $track, rollout_pct: $rollout_pct, confirm: $confirm) {
       id
       build_no
       play_releases {
@@ -392,8 +397,8 @@ export const PUSH_APP_BUILD_TO_PLAY_STORE = gql`
 `;
 
 export const PUSH_APP_BUILD_TO_APP_STORE = gql`
-  mutation PushAppBuildToAppStore($id: ID!, $track: AppStoreTrack!) {
-    pushAppBuildToAppStore(id: $id, track: $track) {
+  mutation PushAppBuildToAppStore($id: ID!, $track: AppStoreTrack!, $confirm: ReleaseConfirmationInput) {
+    pushAppBuildToAppStore(id: $id, track: $track, confirm: $confirm) {
       id
       build_no
       app_store_releases {

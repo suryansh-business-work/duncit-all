@@ -11,14 +11,15 @@ import {
   type AppBuildRow,
   type PlayStoreTrack,
 } from './queries';
-import type { PushToPlay } from './usePlayStorePush';
+import type { PushToPlay } from './queries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 /** The Google Play column — Android tables only, since only an AAB can go there. */
-export const makePlayStoreColumn = (t: Translate, onPush: PushToPlay): DuncitColumn<AppBuildRow> => {
+export const makePlayStoreColumn = (t: Translate, onPush: PushToPlay, isPrivate: boolean): DuncitColumn<AppBuildRow> => {
   const track: Record<PlayStoreTrack, string> = {
     INTERNAL: t('tech.appBuilds.playTrackInternal'),
+    CLOSED: t('techMobile.closedTesting'),
     PRODUCTION: t('tech.appBuilds.playTrackProduction'),
   };
   return makeStoreTrackColumn<PlayStoreTrack, AppBuildPlayRelease>({
@@ -27,10 +28,12 @@ export const makePlayStoreColumn = (t: Translate, onPush: PushToPlay): DuncitCol
     tracks: PLAY_TRACKS,
     short: {
       INTERNAL: t('tech.appBuilds.playInternal'),
-      PRODUCTION: t('tech.appBuilds.playProduction'),
+      CLOSED: t('techMobile.closedTesting'),
+      // Duncit CRM's production is never public, and its button says so.
+      PRODUCTION: t(isPrivate ? 'techMobile.privateProductionShort' : 'tech.appBuilds.playProduction'),
     },
     // Production is the one that reaches every user, so its button says so in colour.
-    color: { INTERNAL: 'primary', PRODUCTION: 'warning' },
+    color: { INTERNAL: 'primary', CLOSED: 'primary', PRODUCTION: 'warning' },
     icon: <ShopIcon />,
     testId: 'play',
     latest: latestPlayRelease,

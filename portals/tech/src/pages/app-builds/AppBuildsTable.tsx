@@ -3,9 +3,7 @@ import { useTranslation } from '@duncit/shell';
 import { DuncitTable, type TableFetch } from '@duncit/table';
 import { getRowId } from './cells';
 import { makeAppBuildColumns } from './appBuildColumns';
-import type { PushToPlay } from './usePlayStorePush';
-import type { PushToAppStore } from './useAppStorePush';
-import type { AppBuildApp, AppBuildPlatform, AppBuildRow } from './queries';
+import type { AppBuildApp, AppBuildPlatform, AppBuildRow, PushToAppStore, PushToPlay } from './queries';
 
 interface Props {
   platform: AppBuildPlatform;
@@ -35,11 +33,10 @@ export default function AppBuildsTable({
   let tableId = platform === 'ANDROID' ? 'tech-app-builds-android' : 'tech-app-builds-ios';
   // The CRM Android id predates the iOS table and keeps saved column choices.
   if (app === 'CRM') tableId = platform === 'ANDROID' ? 'tech-app-builds-crm' : 'tech-app-builds-crm-ios';
-  // CRM builds never go to a store from here, so their tables have no store column.
-  const withStore = app !== 'CRM';
+  const isPrivate = app === 'CRM';
   const columns = useMemo(
-    () => makeAppBuildColumns(t, platform, onDelete, onPush, onPushAppStore, withStore),
-    [t, onDelete, onPush, onPushAppStore, platform, withStore]
+    () => makeAppBuildColumns(t, platform, onDelete, onPush, onPushAppStore, isPrivate),
+    [t, onDelete, onPush, onPushAppStore, platform, isPrivate]
   );
 
   return (

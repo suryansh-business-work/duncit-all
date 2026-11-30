@@ -51,7 +51,7 @@ export interface StoreTrackConfig<T extends string, R extends TrackRelease> {
     logs: (track: T) => string;
     unavailable: string;
   };
-  onPush: (row: AppBuildRow, track: T) => Promise<void>;
+  onPush: (row: AppBuildRow, track: T) => void;
   value: (row: AppBuildRow) => string;
 }
 

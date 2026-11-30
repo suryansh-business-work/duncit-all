@@ -1,7 +1,8 @@
-import { Box, FormHelperText, Stack, Typography } from '@mui/material';
+import { Box, FormHelperText, Stack } from '@mui/material';
 import { Controller, type Control } from 'react-hook-form';
 import { AttachmentUploadField, SingleImageUploadField } from '@duncit/media-picker';
 import { useTranslation } from '@duncit/shell';
+import type { AppBuildPlatform } from '../queries';
 import { LISTING_LIMITS, type StoreListingValues } from './store-listing.types';
 
 /** Where the listing images land on ImageKit. The server fetches them from there on a push. */
@@ -13,8 +14,7 @@ type ListField =
   | 'ipad_screenshots'
   | 'android_phone_screenshots'
   | 'android_tablet_7_screenshots'
-  | 'android_tablet_10_screenshots'
-  | 'website_screenshots';
+  | 'android_tablet_10_screenshots';
 type ImageField = 'android_feature_graphic' | 'android_icon';
 
 interface ListProps {
@@ -83,12 +83,13 @@ function ImageField({ control, name, label, hint }: Readonly<SingleProps>) {
   );
 }
 
-/** Apple's two required sets, everything Google Play shows, then the websites' own screens. */
-export default function ScreenshotFields({ control }: Readonly<{ control: Control<StoreListingValues> }>) {
+type Fields = Readonly<{ control: Control<StoreListingValues> }>;
+
+/** Apple's sets: iPhone always, iPad only for an application that runs on one. */
+function AppleImages({ control, supportsTablet }: Fields & Readonly<{ supportsTablet: boolean }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={2.5} data-testid="store-listing-screenshots">
-      <Typography variant="subtitle2">{t('tech.storeListing.sectionApple')}</Typography>
+    <>
       <ImageListField
         control={control}
         name="iphone_screenshots"
@@ -96,14 +97,24 @@ export default function ScreenshotFields({ control }: Readonly<{ control: Contro
         hint={t('tech.storeListing.iphoneScreenshotsHint')}
         max={LISTING_LIMITS.screenshots}
       />
-      <ImageListField
-        control={control}
-        name="ipad_screenshots"
-        label={t('tech.storeListing.ipadScreenshots')}
-        hint={t('tech.storeListing.ipadScreenshotsHint')}
-        max={LISTING_LIMITS.screenshots}
-      />
-      <Typography variant="subtitle2">{t('tech.storeListing.sectionPlay')}</Typography>
+      {supportsTablet && (
+        <ImageListField
+          control={control}
+          name="ipad_screenshots"
+          label={t('tech.storeListing.ipadScreenshots')}
+          hint={t('tech.storeListing.ipadScreenshotsHint')}
+          max={LISTING_LIMITS.screenshots}
+        />
+      )}
+    </>
+  );
+}
+
+/** Everything Google Play shows. */
+function PlayImages({ control }: Fields) {
+  const { t } = useTranslation();
+  return (
+    <>
       <ImageListField
         control={control}
         name="android_phone_screenshots"
@@ -137,14 +148,21 @@ export default function ScreenshotFields({ control }: Readonly<{ control: Contro
         label={t('tech.storeListing.androidIcon')}
         hint={t('tech.storeListing.androidIconHint')}
       />
-      <Typography variant="subtitle2">{t('tech.storeListing.sectionWebsites')}</Typography>
-      <ImageListField
-        control={control}
-        name="website_screenshots"
-        label={t('tech.storeListing.websiteScreenshots')}
-        hint={t('tech.storeListing.websiteScreenshotsHint')}
-        max={LISTING_LIMITS.play_screenshots}
-      />
+    </>
+  );
+}
+
+interface Props {
+  control: Control<StoreListingValues>;
+  platform: AppBuildPlatform;
+  supportsTablet: boolean;
+}
+
+/** The images one store shows. */
+export default function ScreenshotFields({ control, platform, supportsTablet }: Readonly<Props>) {
+  return (
+    <Stack spacing={2.5} data-testid="store-listing-screenshots">
+      {platform === 'IOS' ? <AppleImages control={control} supportsTablet={supportsTablet} /> : <PlayImages control={control} />}
     </Stack>
   );
 }

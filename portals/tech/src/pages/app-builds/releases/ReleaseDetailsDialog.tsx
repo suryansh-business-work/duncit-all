@@ -110,7 +110,7 @@ export default function ReleaseDetailsDialog({ row, storeUrl, actions, onClose, 
           </DuncitButton>
         )}
         {open && (
-          <DuncitButton variant="contained" loading={actions.busy.submitting} onClick={actions.submitLatest}>
+          <DuncitButton variant="contained" onClick={actions.submitLatest}>
             {t('tech.appBuilds.submitLatestAction')}
           </DuncitButton>
         )}

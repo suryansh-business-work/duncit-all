@@ -39,8 +39,8 @@ const STORE_LISTING_FIELDS = gql`
 `;
 
 export const STORE_LISTING = gql`
-  query StoreListing {
-    storeListing {
+  query StoreListing($app: AppBuildApp, $platform: AppBuildPlatform) {
+    storeListing(app: $app, platform: $platform) {
       ...StoreListingFields
     }
   }
@@ -48,8 +48,8 @@ export const STORE_LISTING = gql`
 `;
 
 export const UPDATE_STORE_LISTING = gql`
-  mutation UpdateStoreListing($input: StoreListingInput!) {
-    updateStoreListing(input: $input) {
+  mutation UpdateStoreListing($input: StoreListingInput!, $app: AppBuildApp, $platform: AppBuildPlatform) {
+    updateStoreListing(input: $input, app: $app, platform: $platform) {
       ...StoreListingFields
     }
   }
@@ -58,7 +58,7 @@ export const UPDATE_STORE_LISTING = gql`
 
 /** Apple's top-level iOS categories, read live. Empty until App Store Connect is connected. */
 export const APP_STORE_CATEGORIES = gql`
-  query AppStoreCategories {
-    appStoreCategories
+  query AppStoreCategories($app: AppBuildApp) {
+    appStoreCategories(app: $app)
   }
 `;

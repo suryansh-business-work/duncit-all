@@ -39,7 +39,7 @@ const PAGE = consoleLink('communications', '/');
 const EMAILS = consoleLink('communications', '/emails/dashboard');
 const LOGS = consoleLink('communications', '/emails/logs');
 const WHATSAPP = consoleLink('communications', '/whatsapp');
-const NOTIFICATIONS = consoleLink('marketing', '/notifications');
+const NOTIFICATIONS = consoleLink('marketing', '/campaigns/app/notifications');
 
 /** Email Logs, already narrowed to one status — the same filter its status chips apply. */
 const logsWith = (status: string) => consoleLink('communications', `/emails/logs?status=${status}`);

@@ -155,6 +155,17 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     schedule: CampaignScheduleInput!
   }
 
+  "One message, and the number it goes to."
+  input WhatsappTestInput {
+    "The AiSensy campaign whose template is sent. It has to be live, and its template approved."
+    wa_campaign_name: String!
+    "In order, as in WhatsappCampaignInput. A variable is filled with a sample."
+    template_params: [String!]
+    media: AisensyMediaInput
+    buttons: [WhatsappCampaignButtonInput!]
+    to: CampaignContactInput!
+  }
+
   extend type Query {
     "What is left in the AiSensy wallet, with the number's daily limit and quality. fresh reads it again instead of the last minute's answer."
     whatsappWallet(fresh: Boolean): WhatsappWallet!
@@ -171,6 +182,8 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
   extend type Mutation {
     "Save a WhatsApp campaign, and start it now, schedule it or keep it as a draft. Starting is refused when the wallet cannot pay for it, unless the settings allow it."
     saveWhatsappCampaign(input: WhatsappCampaignInput!): Campaign!
+    "Send one message to one number to see it first, as a campaign would send it, with sample names. It is paid for like any other message; its links open their pages, and nothing is tracked or started."
+    sendWhatsappCampaignTest(input: WhatsappTestInput!): Boolean!
     "Change what WhatsApp messages cost. Past campaigns keep what they cost."
     updateWhatsappRates(input: WhatsappRatesInput!): WhatsappRates!
     "Set the rates to what AiSensy really billed in the last days. A kind nothing was sent of keeps its rate."

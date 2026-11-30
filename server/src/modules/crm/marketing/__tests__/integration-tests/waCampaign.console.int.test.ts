@@ -205,8 +205,8 @@ describe('who may', () => {
     ['aisensyProjectConfigured', (ctx) => Query.aisensyProjectConfigured(null, null, ctx), [...CAMPAIGNS, LOGS_READER]],
     ['aisensyCampaigns', (ctx) => Query.aisensyCampaigns(null, null, ctx), [...CAMPAIGNS, LOGS_READER]],
     ['aisensyTemplates', (ctx) => Query.aisensyTemplates(null, null, ctx), [...CAMPAIGNS, LOGS_READER]],
-    ['sendWaTestMessage', (ctx) => Mutation.sendWaTestMessage(null, { input: {} }, ctx), CAMPAIGNS],
     // The console's own.
+    ['sendWaTestMessage', (ctx) => Mutation.sendWaTestMessage(null, { input: {} }, ctx), CONSOLE],
     ['waCampaignNames', (ctx) => Query.waCampaignNames(null, null, ctx), CONSOLE],
     ['waCampaignReach', (ctx) => Query.waCampaignReach(null, { audience: 'ALL_USERS' }, ctx), CONSOLE],
     ['waCampaignUserSearch', (ctx) => Query.waCampaignUserSearch(null, { search: 'a' }, ctx), CONSOLE],

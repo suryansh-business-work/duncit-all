@@ -8,7 +8,7 @@ import { audienceSnapshot, cleanAudience, type AudienceInput } from '../campaign
 import { INTERRUPTED, refreshCounts } from '../campaignEngine';
 import { removeMessages } from '../campaignMessages';
 import { campaignSettings } from '../campaignSettings.service';
-import { CAMPAIGN_DEVICES, CAMPAIGN_ENGINE, DAY_MS, type AppChannel, type CampaignAudienceKind, type CampaignDevice } from '../campaign.types';
+import { CAMPAIGN_DEVICES, CAMPAIGN_ENGINE, type AppChannel, type CampaignAudienceKind, type CampaignDevice } from '../campaign.types';
 import { utmFor } from '../campaignUtm';
 import type { AppReach } from '../reach/app.reach';
 import { AppCampaignModel, type AppCampaignDoc } from './appCampaign.model';
@@ -107,12 +107,9 @@ function assertReaches({ send, skip, accounts }: AppReach): void {
   throw bad('Nobody in this audience can be reached in the app. Check the devices, and the lists that are left out.', 'audience');
 }
 
-/** When it ends, once it is known when it starts: the settings' number of days unless it says otherwise. */
-async function endsFor({ channel, open_ended, ends_at }: AppCampaignDoc, start: Date): Promise<Date | null> {
-  if (channel === 'NOTIFICATION' || open_ended) return null;
-  if (!ends_at) return new Date(start.getTime() + (await campaignSettings()).popup_days * DAY_MS);
-  if (ends_at <= start) throw bad('It has to end after it starts', 'ends_at');
-  return ends_at;
+/** An end that was picked comes after the start. One that was not is worked out when it goes on air. */
+function assertEndsAfter({ ends_at }: AppCampaignDoc, start: Date): void {
+  if (ends_at && ends_at <= start) throw bad('It has to end after it starts', 'ends_at');
 }
 
 /** Hand a campaign to the engine, now or for a time. Nothing is sent or shown here. */
@@ -121,7 +118,7 @@ export async function launchAppCampaign(campaignId: string, at: Date | null): Pr
   const now = new Date();
   const later = at !== null && at > now;
   assertSays(doc);
-  const ends_at = await endsFor(doc, later ? at : now);
+  assertEndsAfter(doc, later ? at : now);
   assertReaches(await planApp(doc));
   const launched = await AppCampaignModel.updateOne(
     { _id: doc._id, status: { $in: EDITABLE } },
@@ -134,7 +131,6 @@ export async function launchAppCampaign(campaignId: string, at: Date | null): Pr
         hold_reason: '',
         audience_snapshot: await audienceSnapshot(audienceOf(doc)),
         utm: (await campaignSettings()).utm_enabled ? utmFor(doc.channel, doc.name, doc.campaign_id) : null,
-        ends_at,
         status: later ? 'SCHEDULED' : 'SENDING',
         scheduled_at: later ? at : null,
         started_at: later ? null : now,

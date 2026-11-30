@@ -8,6 +8,7 @@ import { applyObserved, daysOf, updateRates, whatsappRates } from './whatsapp.ra
 import { estimateWhatsapp, launchWhatsappCampaign, saveWhatsappCampaign, whatsappCampaignById, type WhatsappCampaignInput } from './whatsapp.service';
 import { observedRates, walletView } from './whatsapp.wallet';
 import { trackedBase } from './whatsapp.links';
+import { sendWhatsappTest, type WhatsappTestInput } from './whatsapp.tryout';
 
 const mayUse = (ctx: GraphQLContext) => requireRole(ctx, WHATSAPP_CAMPAIGN_ROLES);
 /** Rates are money: the seats that run campaigns may read them, the ones that answer for them may change them. */
@@ -46,6 +47,10 @@ export const campaignWhatsappResolvers = {
       const saved = await saveWhatsappCampaign(input, user.id);
       if (schedule.when !== 'DRAFT') await launchWhatsappCampaign(saved.campaign_id, at);
       return campaign('WHATSAPP', saved.campaign_id);
+    },
+    sendWhatsappCampaignTest: (_p: unknown, args: { input: WhatsappTestInput }, ctx: GraphQLContext) => {
+      mayUse(ctx);
+      return sendWhatsappTest(args.input);
     },
     updateWhatsappRates: (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
       maySetRates(ctx);

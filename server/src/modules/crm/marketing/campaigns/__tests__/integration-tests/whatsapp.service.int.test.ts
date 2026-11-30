@@ -112,6 +112,8 @@ describe('saving', () => {
     ['a short name', { name: 'a' }, 'name: ', 'name'],
     ['too many variables', { template_params: Array.from({ length: 31 }, () => 'x') }, 'template_params: ', 'template_params'],
     ['a variable that is not one', { template_params: ['{{frist_name}}'] }, 'Unknown variable {{frist_name}}', undefined],
+    ['a variable with a space in it', { template_params: ['Hi {{ first_name }}'] }, 'Write a variable as {{first_name}}', 'template_params'],
+    ['a variable that is never closed', { template_params: ['{{first_name}}', 'Hi {{first_name'] }, 'Write a variable as {{first_name}}', 'template_params'],
     ['a repeat past ninety days', { repeat_every_days: 91 }, 'repeat_every_days: ', 'repeat_every_days'],
     ['a repeat to anybody but a list', { repeat_every_days: 3 }, 'Only a campaign sent to an audience list can repeat', 'repeat_every_days'],
     ['a button that is not a page', { buttons: [{ index: 0, url: 'javascript:alert(1)' }] }, 'buttons.url: ', 'buttons'],
@@ -182,6 +184,27 @@ describe('launching', () => {
     const { campaign_id } = await draftWhatsapp(over);
     await expect(launchWhatsappCampaign(campaign_id, null)).rejects.toMatchObject(bad(expect.stringContaining(message), field));
     expect(await reread(campaign_id)).toMatchObject({ status: 'DRAFT' });
+  });
+
+  it.each([
+    ['AiSensy could not be asked', () => jest.mocked(listCampaigns).mockRejectedValue(new Error('401')), 'AiSensy could not be asked about that campaign'],
+    ['the campaign is paused there', () => jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign({ status: 'Paused' })]), 'AiSensy says that campaign is Paused. Only a live one can be sent.'],
+    ['it says nothing of the campaign', () => jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign({ status: '' })]), 'AiSensy says that campaign is not live'],
+    ['its template is in review', () => jest.mocked(listTemplates).mockResolvedValue([aisensyTemplate({ status: 'PENDING' })]), 'Meta has not approved its template. It is PENDING.'],
+  ])('is refused while %s', async (_what, given, message) => {
+    await ana();
+    const { campaign_id } = await draftWhatsapp();
+    given();
+    await expect(launchWhatsappCampaign(campaign_id, null)).rejects.toMatchObject(bad(expect.stringContaining(message), 'wa_campaign_name'));
+    expect(await reread(campaign_id)).toMatchObject({ status: 'DRAFT' });
+  });
+
+  it('goes out on a live campaign whose template AiSensy does not list', async () => {
+    await ana();
+    const { campaign_id } = await draftWhatsapp();
+    jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign({ status: 'live' })]);
+    jest.mocked(listTemplates).mockResolvedValue([]);
+    expect(await launchWhatsappCampaign(campaign_id, null)).toMatchObject({ status: 'SENDING', template_name: 'diwali_tpl', template_category: '' });
   });
 
   it('is refused with no key, and when a button of the template was left empty', async () => {
@@ -265,6 +288,8 @@ describe('what a campaign costs', () => {
 });
 
 describe('the rates', () => {
+  const usage = (category: 'MARKETING' | 'UTILITY', messages: number, credit: number) => ({ category, messages, credit });
+
   it('are typed by hand, and say when and that they were', async () => {
     expect(await whatsappRates()).toMatchObject({ marketing_per_msg: 1.09, utility_per_msg: 0.145, source: 'MANUAL', updated_at: null });
     expect(await updateRates({ marketing_per_msg: 1.2, service_per_msg: 0.2, tax_percent: 18, platform_fee_per_msg: 0.05, currency_symbol: ' ₹ ', marketing_weekly_cap: 3 })).toEqual({
@@ -279,6 +304,16 @@ describe('the rates', () => {
       source: 'MANUAL',
       updated_at: expect.any(String),
     });
+  });
+
+  it('are as old as they were when nothing that is paid for a message changed', async () => {
+    const { updated_at } = await updateRates({ marketing_per_msg: 1.2 });
+    expect(await updateRates({ marketing_per_msg: 1.2, tax_percent: 18, marketing_weekly_cap: 2 })).toMatchObject({ updated_at, tax_percent: 18, marketing_weekly_cap: 2 });
+    expect(await updateRates({})).toMatchObject({ updated_at, marketing_per_msg: 1.2 });
+    jest.mocked(campaignUsage).mockResolvedValue([usage('MARKETING', 10, 9)]);
+    await applyObserved(30);
+    expect(await updateRates({ currency_symbol: '₹' })).toMatchObject({ source: 'AISENSY', marketing_per_msg: 0.9 });
+    expect(await updateRates({ platform_fee_per_msg: 0.1 })).toMatchObject({ source: 'MANUAL', platform_fee_per_msg: 0.1 });
   });
 
   it.each([
@@ -310,8 +345,6 @@ describe('the rates', () => {
   it('how far back the bills are read is a month, or what was asked within reason', () => {
     expect([daysOf(null), daysOf(undefined), daysOf(0), daysOf(7.9), daysOf(400)]).toEqual([30, 30, 1, 7, 90]);
   });
-
-  const usage = (category: 'MARKETING' | 'UTILITY', messages: number, credit: number) => ({ category, messages, credit });
 
   it('are read off AiSensy’s own bills: what it took, over what it sent', async () => {
     jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign(), aisensyCampaign({ id: 'as2', name: 'other' }), aisensyCampaign({ id: undefined, name: 'third' })]);

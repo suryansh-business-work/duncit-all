@@ -2,7 +2,8 @@ import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { AppPopupModel } from '@modules/engagement/appPopup/appPopup.model';
 import { OfficialStatusModel } from '@modules/engagement/officialStatus/officialStatus.model';
-import { MINUTE_MS } from '../campaign.types';
+import { campaignSettings } from '../campaignSettings.service';
+import { DAY_MS, MINUTE_MS } from '../campaign.types';
 import { AppCampaignModel, type AppCampaignDoc } from './appCampaign.model';
 import { AppRecipientModel } from './appCampaignRecipient.model';
 import { linksOf, said } from './app.content';
@@ -21,10 +22,17 @@ const NEVER = new Date('9999-12-31T23:59:59.999Z');
 /** The account behind a stored id, when it is one. */
 export const accountId = (id: string | null): Types.ObjectId | null => (id && Types.ObjectId.isValid(id) ? new Types.ObjectId(id) : null);
 
+/** When it stops: at the moment that was picked, when somebody ends it, or after the settings' number of days from now. */
+async function endOf({ ends_at, open_ended }: AppCampaignDoc, now: Date): Promise<Date | null> {
+  if (ends_at || open_ended) return ends_at;
+  return new Date(now.getTime() + (await campaignSettings()).popup_days * DAY_MS);
+}
+
 /** Its audience is ready: from here on it is shown. */
 export async function goLive(doc: AppCampaignDoc, now = new Date()): Promise<void> {
-  if (doc.ends_at && doc.ends_at <= now) throw new Error('It was due to end before it started');
-  await AppCampaignModel.updateOne({ _id: doc._id, status: 'SENDING' }, { $set: { status: 'LIVE', prepared_at: now, refreshed_at: now } });
+  const ends_at = await endOf(doc, now);
+  if (ends_at && ends_at <= now) throw new Error('It was due to end before it started');
+  await AppCampaignModel.updateOne({ _id: doc._id, status: 'SENDING' }, { $set: { status: 'LIVE', prepared_at: now, refreshed_at: now, ends_at } });
 }
 
 async function writePopup(doc: AppCampaignDoc, url: string, now: Date) {

@@ -185,10 +185,22 @@ describe('when it stops', () => {
   it('is shown for as many days as the settings say when it says nothing itself', async () => {
     await member({ first_name: 'Asha' });
     await updateCampaignSettings({ popup_days: 3 });
-    const now = await campaignOf(await launch(popup()));
-    expect(now.ends_at?.getTime()).toBeCloseTo((now.started_at?.getTime() ?? 0) + 3 * DAY, -3);
-    const at = new Date(Date.now() + 5 * DAY);
-    expect((await campaignOf(await launch(status(), at))).ends_at).toEqual(new Date(at.getTime() + 3 * DAY));
+    const now = await campaignOf(await live(popup()));
+    expect(now.ends_at).toEqual(new Date((now.prepared_at?.getTime() ?? 0) + 3 * DAY));
+    expect(await AppPopupModel.findOne().lean()).toMatchObject({ end_at: now.ends_at });
+  });
+
+  it('counts those days from when it goes on air, as the settings are by then', async () => {
+    await member({ first_name: 'Asha' });
+    await updateCampaignSettings({ popup_days: 3 });
+    const id = await launch(status(), new Date(Date.now() + DAY));
+    expect((await campaignOf(id)).ends_at).toBeNull();
+    await updateCampaignSettings({ popup_days: 5 });
+    await AppCampaignModel.updateOne({ campaign_id: id }, { $set: { scheduled_at: new Date() } });
+    await runAppTick();
+    const now = await campaignOf(id);
+    expect(now).toMatchObject({ status: 'LIVE', ends_at: new Date((now.prepared_at?.getTime() ?? 0) + 5 * DAY) });
+    expect(await OfficialStatusModel.findOne().lean()).toMatchObject({ expires_at: now.ends_at });
   });
 
   it('is switched off when it was ended while it was being written down', async () => {

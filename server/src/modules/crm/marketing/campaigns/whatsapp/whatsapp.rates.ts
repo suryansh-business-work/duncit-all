@@ -46,6 +46,9 @@ const save = async (set: Record<string, unknown>) => {
   return whatsappRates();
 };
 
+/** What is paid for a message: changing one of these by hand is what makes the rates typed. */
+const PER_MESSAGE = ['marketing_per_msg', 'utility_per_msg', 'authentication_per_msg', 'service_per_msg', 'platform_fee_per_msg'] as const;
+
 export async function updateRates(input: unknown) {
   const parsed = schema.safeParse(input);
   if (!parsed.success) {
@@ -53,7 +56,9 @@ export async function updateRates(input: unknown) {
     const field = path.join('.');
     throw new GraphQLError(`${field || 'Rates'}: ${message}`, { extensions: { code: 'BAD_USER_INPUT', field } });
   }
-  return save({ ...parsed.data, rates_source: 'MANUAL', rates_updated_at: new Date() });
+  const now = await whatsappRates();
+  const typed = PER_MESSAGE.some((field) => parsed.data[field] !== undefined && parsed.data[field] !== now[field]);
+  return save({ ...parsed.data, ...(typed ? { rates_source: 'MANUAL', rates_updated_at: new Date() } : {}) });
 }
 
 const FIELD: Readonly<Record<RateCategory, keyof z.infer<typeof schema>>> = {

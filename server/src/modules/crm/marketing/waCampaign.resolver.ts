@@ -145,7 +145,7 @@ export const waCampaignResolvers = {
       return waCampaignService.retry(args.campaign_id);
     },
     sendWaTestMessage: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, WHATSAPP_CAMPAIGN_ROLES);
+      requireRole(ctx, ADMIN_ROLES);
       return waCampaignService.testSend(args.input);
     },
     deleteWaCampaign: (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {

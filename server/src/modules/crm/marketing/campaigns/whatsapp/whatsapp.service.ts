@@ -31,11 +31,18 @@ export interface WhatsappCampaignInput {
   ignore_quiet?: boolean | null;
 }
 
+/** What a message says, whoever it is for. */
+export type WhatsappMessage = Pick<WaCampaignDoc, 'wa_campaign_name' | 'template_params' | 'media' | 'buttons'>;
+export type WhatsappMessageInput = Pick<WhatsappCampaignInput, 'wa_campaign_name' | 'template_params' | 'media' | 'buttons'>;
+
+const messageSchema = z.object({
+  wa_campaign_name: line(WHATSAPP_LIMITS.campaignNameMax),
+  template_params: z.array(line(WHATSAPP_LIMITS.paramMax)).max(WHATSAPP_LIMITS.params).nullish().transform((value) => value ?? []),
+});
+
 const draftSchema = z.object({
   name: z.string().trim().min(CAMPAIGN_LIMITS.nameMin).max(CAMPAIGN_LIMITS.nameMax),
   description: line(CAMPAIGN_LIMITS.descriptionMax),
-  wa_campaign_name: line(WHATSAPP_LIMITS.campaignNameMax),
-  template_params: z.array(line(WHATSAPP_LIMITS.paramMax)).max(WHATSAPP_LIMITS.params).nullish().transform((value) => value ?? []),
   repeat_every_days: z.number().int().min(0).max(WHATSAPP_LIMITS.repeatDaysMax).nullish().transform((value) => value ?? 0),
   ignore_quiet: flag(false),
 });
@@ -72,15 +79,31 @@ function parse<T>(schema: z.ZodType<T>, value: unknown, field?: string): T {
 
 const parseButtons = (raw: WhatsappCampaignInput['buttons']): WaCampaignButton[] => (raw ?? []).map((button) => parse(buttonSchema, button, 'buttons'));
 
+const VARIABLE = /\{\{\w+\}\}/g;
+const BRACES = /\{\{|\}\}/;
+
+/** A variable is {{name}} and nothing else between the braces: anything else would be sent as it is typed. */
+function assertBraces(params: readonly string[]): void {
+  if (params.some((param) => BRACES.test(param.replaceAll(VARIABLE, '')))) {
+    throw bad('Write a variable as {{first_name}}, with nothing else between the braces', 'template_params');
+  }
+}
+
+/** What a message says as it is kept; the first thing wrong with it is said about its field. */
+export function parseMessage(input: WhatsappMessageInput): WhatsappMessage {
+  const message = parse(messageSchema, input);
+  assertKnownTokens(message.template_params);
+  assertBraces(message.template_params);
+  return { ...message, buttons: parseButtons(input.buttons), media: toMedia(input.media) ?? null };
+}
+
 function toFields(input: WhatsappCampaignInput) {
   const draft = parse(draftSchema, input);
   const audience = cleanAudience(input.audience, AUDIENCES);
   if (draft.repeat_every_days > 0 && audience.kind !== 'LIST') throw bad('Only a campaign sent to an audience list can repeat', 'repeat_every_days');
-  assertKnownTokens(draft.template_params);
   return {
     ...draft,
-    buttons: parseButtons(input.buttons),
-    media: toMedia(input.media),
+    ...parseMessage(input),
     audience: STORED[audience.kind],
     audience_list_id: audience.list_id,
     exclude_list_ids: audience.exclude_list_ids,
@@ -118,13 +141,24 @@ async function assertButtons(buttons: readonly WaCampaignButton[], resolved: Res
   }
 }
 
+const is = (status: string, wanted: string): boolean => status.toUpperCase() === wanted;
+
+/** AiSensy refuses, and may still charge for, a message on a campaign that is not live or a template Meta has not approved. */
+function assertSendable({ readable, known, status, template }: ResolvedCampaign): void {
+  const refuse = (message: string) => bad(message, 'wa_campaign_name');
+  if (!readable) throw refuse('AiSensy could not be asked about that campaign. Check the Project ID and Project API Key in the Tech portal, then try again.');
+  if (!known) throw refuse('AiSensy has no campaign by that name. Pick another, or create it first.');
+  if (!is(status, 'LIVE')) throw refuse(`AiSensy says that campaign is ${status || 'not live'}. Only a live one can be sent.`);
+  if (template && !is(template.status, 'APPROVED')) throw refuse(`Meta has not approved its template. It is ${template.status}.`);
+}
+
 /** The template a campaign sends, checked against what it needs: each requirement is settled once, before a message is paid for. */
-async function assertReady(doc: WaCampaignDoc): Promise<ResolvedCampaign> {
+export async function assertReady(doc: WhatsappMessage): Promise<ResolvedCampaign> {
   if (!(await isAisensyConfigured())) throw bad('Add the AiSensy API key in the Tech portal before sending');
   if (!doc.wa_campaign_name) throw bad('Pick the AiSensy campaign to send', 'wa_campaign_name');
   if (doc.template_params.some((param) => !param)) throw bad('Fill every template parameter before sending', 'template_params');
   const resolved = await resolveCampaign(doc.wa_campaign_name);
-  if (!resolved.known) throw bad('AiSensy has no campaign by that name. Pick another, or create it first.', 'wa_campaign_name');
+  assertSendable(resolved);
   await assertButtons(doc.buttons, resolved);
   // A button of ours is filled per person, so it has no value yet; it does have one to check with.
   const buttons = doc.buttons.map((button) => ({ index: button.index, value: button.url ? 'code' : button.value }));

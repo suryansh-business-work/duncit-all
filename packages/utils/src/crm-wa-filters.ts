@@ -43,8 +43,11 @@ const NUMBER_OPTIONS = [
 export const WA_STAGE_OPTIONS: readonly { value: string; labelKey: string }[] = STAGE_OPTIONS;
 export const WA_NUMBER_STATUS_OPTIONS: readonly { value: string; labelKey: string }[] = NUMBER_OPTIONS;
 
+/** The field a new rule starts on. */
+const FIRST_FIELD: WaFilterField = { key: 'city', kind: 'text', labelKey: 'crmWa.field.city', facet: 'cities' };
+
 export const WA_FILTER_FIELDS: readonly WaFilterField[] = [
-  { key: 'city', kind: 'text', labelKey: 'crmWa.field.city', facet: 'cities' },
+  FIRST_FIELD,
   { key: 'area', kind: 'text', labelKey: 'crmWa.field.area', facet: 'areas' },
   { key: 'state', kind: 'text', labelKey: 'crmWa.field.state', facet: 'states' },
   { key: 'country', kind: 'text', labelKey: 'crmWa.field.country', facet: 'countries' },
@@ -125,6 +128,9 @@ const OPS: Readonly<Record<WaFilterKind, readonly WaFilterOp[]>> = {
   date: DATE_OPS,
 };
 
+/** The operator a new rule starts with. */
+const FIRST_OP: Readonly<Record<WaFilterKind, string>> = { text: 'in', list: 'in', boolean: 'is_true', number: 'gte', date: 'last_days' };
+
 /** A single value AI or an old saved filter may use; shown with the operators of its kind. */
 const EXTRA_OPS: readonly WaFilterOp[] = [
   { op: 'eq', labelKey: 'crmWa.op.equals', input: 'one' },
@@ -155,9 +161,9 @@ export const WA_FILTER_LIMITS = { rules: 20, groups: 5 } as const;
 export const emptyWaFilter = (): WaLeadFilter => ({ match: 'ALL', rules: [], groups: [] });
 
 /** A new rule on a field, with the first operator that field takes. */
-export function newWaRule(key: string = WA_FILTER_FIELDS[0].key): WaFilterRule {
-  const field = waFilterField(key) ?? WA_FILTER_FIELDS[0];
-  return { field: field.key, op: OPS[field.kind][0].op, value: null, values: null };
+export function newWaRule(key: string = FIRST_FIELD.key): WaFilterRule {
+  const field = waFilterField(key) ?? FIRST_FIELD;
+  return { field: field.key, op: FIRST_OP[field.kind], value: null, values: null };
 }
 
 const filled = (value: string | null | undefined): boolean => (value ?? '').trim() !== '';
@@ -177,7 +183,7 @@ export function isWaRuleComplete(rule: WaFilterRule): boolean {
 const cleanRule = (rule: WaFilterRule): WaFilterRule => ({
   field: rule.field,
   op: rule.op,
-  value: filled(rule.value) ? (rule.value ?? '').trim() : null,
+  value: (rule.value ?? '').trim() || null,
   values: (rule.values ?? []).map((v) => v.trim()).filter(Boolean),
 });
 

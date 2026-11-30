@@ -115,6 +115,8 @@ describe('advanced filter', () => {
     expect(newWaRule('has_replied')).toEqual({ field: 'has_replied', op: 'is_true', value: null, values: null });
     expect(newWaRule('imported_at').op).toBe('last_days');
     expect(newWaRule('nope').field).toBe(WA_FILTER_FIELDS[0].key);
+    expect(newWaRule()).toEqual({ field: 'city', op: 'in', value: null, values: null });
+    for (const field of WA_FILTER_FIELDS) expect(newWaRule(field.key).op).toBe(waFilterOps(field.kind)[0].op);
     expect(waFilterOps('number').map((o) => o.op)).toEqual(['gte', 'lte', 'eq', 'between']);
     expect(waFilterOp('text', 'ne')?.labelKey).toBe('crmWa.op.notEquals');
     expect(waFilterOp('text', 'zzz')).toBeUndefined();
@@ -124,6 +126,9 @@ describe('advanced filter', () => {
     const done = (field: string, op: string, value?: string | null, values?: string[]) => isWaRuleComplete({ field, op, value, values });
     expect(done('city', 'in', null, ['', 'Lucknow'])).toBe(true);
     expect(done('city', 'in', null, [' '])).toBe(false);
+    expect(done('city', 'in')).toBe(false);
+    expect(done('messages_sent', 'between')).toBe(false);
+    expect(done('city', 'contains')).toBe(false);
     expect(done('city', 'contains', ' ')).toBe(false);
     expect(done('city', 'contains', 'luck')).toBe(true);
     expect(done('city', 'is_empty')).toBe(true);
@@ -162,6 +167,11 @@ describe('advanced filter', () => {
       groups: [{ match: 'ALL', rules: [] }],
     });
     expect(fromWaFilter(null)).toEqual(emptyWaFilter());
+    expect(fromWaFilter({ match: 'ANY', rules: [{ field: 'city', op: 'contains', value: 'Luck' }] })).toEqual({
+      match: 'ANY',
+      rules: [{ field: 'city', op: 'contains', value: 'Luck', values: null }],
+      groups: [],
+    });
   });
 
   it('says a rule in words', () => {

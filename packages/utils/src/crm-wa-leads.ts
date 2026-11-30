@@ -100,7 +100,7 @@ const REASON_KEYS: Readonly<Record<string, string>> = {
 
 /** The sentence of a limit, skip or warning code; null for text that is already a sentence. */
 export const waReasonKey = (code: string | null | undefined): string | null =>
-  code && Object.hasOwn(REASON_KEYS, code) ? REASON_KEYS[code] : null;
+  (code && Object.hasOwn(REASON_KEYS, code) ? REASON_KEYS[code] : null) ?? null;
 
 const SOURCE_KEYS: Readonly<Record<string, string>> = {
   session: 'crmWa.log.sourceSession',
@@ -151,7 +151,7 @@ export const waInitials = (name: string): string =>
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
+    .map((part) => part.charAt(0).toUpperCase())
     .join('');
 
 export type WaSendKind = 'TEXT' | 'IMAGE' | 'VIDEO' | 'AUDIO' | 'DOCUMENT';
@@ -195,15 +195,15 @@ export function waFileProblem(file: { type: string; size: number }): string | nu
   return file.size > WA_MEDIA_RULES[kind].maxBytes ? 'crmWa.compose.fileSize' : null;
 }
 
+const OTHER_KIND_KEY = 'crmWa.kind.other';
 const KIND_KEYS: Readonly<Record<string, string>> = {
   TEXT: 'crmWa.kind.text',
   IMAGE: 'crmWa.kind.image',
   VIDEO: 'crmWa.kind.video',
   AUDIO: 'crmWa.kind.audio',
   DOCUMENT: 'crmWa.kind.document',
-  OTHER: 'crmWa.kind.other',
 };
-export const waKindKey = (kind: string): string => KIND_KEYS[kind] ?? KIND_KEYS.OTHER;
+export const waKindKey = (kind: string): string => KIND_KEYS[kind] ?? OTHER_KIND_KEY;
 
 /** Placeholders a message may use, each with what it stands for. */
 export const WA_PLACEHOLDERS = [

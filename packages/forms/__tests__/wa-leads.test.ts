@@ -120,6 +120,7 @@ describe('leads and lists', () => {
       do_not_campaign: true,
       do_not_campaign_reason: 'staff',
     });
+    expect(toWaBulkUpdate({ ...waBulkEditDefaults, remove_list_ids: ['l1'], do_not_campaign_reason: 'unused' })).toEqual({ remove_list_ids: ['l1'] });
     expect(toWaBulkUpdate({ ...waBulkEditDefaults, campaign: 'INCLUDE' })).toEqual({ do_not_campaign: false, do_not_campaign_reason: '' });
   });
 });

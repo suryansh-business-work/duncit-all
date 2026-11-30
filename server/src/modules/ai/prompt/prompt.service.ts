@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { connection } from 'mongoose';
 import { AiPromptModel } from './prompt.model';
+import { isOpenAiTaskKey, openAiTaskKind } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { estimateTokens } from '@services/ai/token-estimate';
 import { CODE_PROMPTS, CODE_PROMPT_BY_KEY } from './catalog';
 import { extractVariables, renderPrompt } from './prompt.render';
@@ -29,6 +30,10 @@ const matchesDefault = (kind: PromptKind, key: unknown, content: string): boolea
   return def ? def.content === content : null;
 };
 
+/** VISION when any feature the prompt serves reads images, so its model must too. */
+const modelKindOf = (tasks: readonly string[]): 'VISION' | 'CHAT' =>
+  tasks.some((task) => isOpenAiTaskKey(task) && openAiTaskKind(task) === 'VISION') ? 'VISION' : 'CHAT';
+
 /** The GraphQL/feed view of a row. Callers guard for a missing document. */
 const pub = (doc: any) => {
   const o = doc.toObject ? doc.toObject() : doc;
@@ -45,6 +50,7 @@ const pub = (doc: any) => {
     content,
     category: o.category ?? 'General',
     target_model: o.target_model ?? '',
+    model_kind: modelKindOf(o.tasks ?? []),
     variables: (o.variables ?? []).map((v: any) => ({
       name: v.name,
       label: v.label || v.name,

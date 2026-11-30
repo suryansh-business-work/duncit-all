@@ -13,10 +13,8 @@ export const INTEL_SETTINGS_DEFAULTS: IntelSettings = {
     default_environment: 'STAGING',
     auto_sync: true,
   },
-  models: [
-    { id: 'gpt-4o', label: 'GPT-4o', enabled: true, is_default: true },
-    { id: 'gpt-4o-mini', label: 'GPT-4o mini', enabled: true, is_default: false },
-  ],
+  // Empty = every chat model switched on in the Tech portal, and its default.
+  models: [],
   chat: {
     temperature: 0.2,
     max_output_tokens: 1800,
@@ -38,7 +36,8 @@ export const INTEL_SETTINGS_DEFAULTS: IntelSettings = {
     ocr_images: true,
     extract_pdf: true,
     default_visibility: 'PRIVATE',
-    vision_model: 'gpt-4o-mini',
+    // Empty = the Tech portal's default for reading images.
+    vision_model: '',
   },
   sync: {
     paused: false,

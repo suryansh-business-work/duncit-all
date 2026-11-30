@@ -23,6 +23,7 @@ export interface IntelSettings {
     default_environment: IntelEnvChoice;
     auto_sync: boolean;
   };
+  /** Intel's own label, on/off and default per model; models not listed follow the Tech portal. */
   models: IntelModelOption[];
   chat: {
     temperature: number;
@@ -46,6 +47,7 @@ export interface IntelSettings {
     ocr_images: boolean;
     extract_pdf: boolean;
     default_visibility: MediaVisibility;
+    /** '' = the Tech portal's default for reading images. */
     vision_model: string;
   };
   sync: {

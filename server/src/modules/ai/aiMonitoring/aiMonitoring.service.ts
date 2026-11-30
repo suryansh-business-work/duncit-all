@@ -4,7 +4,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { AiPromptModel } from '@modules/ai/prompt/prompt.model';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { CODE_PROMPT_BY_KEY } from '@modules/ai/prompt/catalog';
-import { openaiChat, type OpenAiChatResult } from '@services/openai/openai.client';
+import { openaiChat, resolveConfig, type OpenAiChatResult } from '@services/openai/openai.client';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { uploadSettingService } from '@modules/platform/uploadSetting/uploadSetting.service';
 import { normalizeSurface } from '@modules/platform/uploadSetting/uploadSetting.model';
@@ -28,8 +28,8 @@ export const IMAGE_SCAN_PROMPT_KEY = 'upload.image_scan';
 /** The turn that names the folder, so the same picture is judged in context. */
 export const IMAGE_SCAN_USER_PROMPT_KEY = 'upload.image_scan.user';
 
-/** The model the image check runs on — cheap, fast and vision-capable. */
-const SCAN_MODEL = 'gpt-4o-mini';
+/** The model the image check runs on: the prompt's own, else the Tech portal's default for reading images. */
+const scanModelFor = async (pinned: string | null | undefined): Promise<string> => (await resolveConfig(pinned ?? '', 'VISION')).model;
 
 /**
  * Verdict to what the platform did about it. A single derivation, so the
@@ -95,7 +95,7 @@ export const aiMonitoringSettingService = {
       image_prompt: (prompt?.content ?? '').trim() || catalogDefault,
       image_prompt_id: prompt ? String(prompt._id) : null,
       image_prompt_key: IMAGE_SCAN_PROMPT_KEY,
-      image_scan_model: (prompt?.target_model ?? '').trim() || SCAN_MODEL,
+      image_scan_model: await scanModelFor(prompt?.target_model),
     };
   },
 
@@ -218,7 +218,7 @@ function outcomeFromResponse(res: OpenAiChatResult): ScanOutcome {
 export async function reviewImageWithAi(log: IMediaScanLog): Promise<void> {
   const startedAt = Date.now();
   // The row must report the model that actually ran, which the library owns.
-  let scanModel = SCAN_MODEL;
+  let scanModel = '';
   let outcome: ScanOutcome = {
     risk: 'PENDING',
     status: 'FAILED',
@@ -234,11 +234,11 @@ export async function reviewImageWithAi(log: IMediaScanLog): Promise<void> {
       resolvePrompt(IMAGE_SCAN_PROMPT_KEY),
       resolvePrompt(IMAGE_SCAN_USER_PROMPT_KEY, { folder: log.folder || '/' }),
     ]);
-    scanModel = system.model || SCAN_MODEL;
+    scanModel = system.model;
     const res = await openaiChat({
       task: 'moderation.image_scan',
       detail: log.file_name || log.folder || '',
-      model: scanModel,
+      model: system.model,
       temperature: 0,
       max_tokens: 200,
       json: true,
@@ -253,6 +253,7 @@ export async function reviewImageWithAi(log: IMediaScanLog): Promise<void> {
         },
       ],
     });
+    scanModel = res.model || system.model;
     outcome = outcomeFromResponse(res);
   } catch (err) {
     outcome.error = err instanceof Error ? err.message : String(err);

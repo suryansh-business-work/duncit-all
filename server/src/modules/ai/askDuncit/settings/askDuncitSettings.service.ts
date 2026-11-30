@@ -27,15 +27,16 @@ const chatModel = z
   .max(80)
   .refine((m) => m === '' || isSupportedChatModel(m), 'Use an OpenAI (gpt-…, o…) or Gemini (gemini-…) chat model');
 
-const plainModel = z.string().trim().min(1).max(80);
+/** '' = the Tech portal's default for this kind of model. */
+const plainModel = z.string().trim().max(80);
 
 const settingsInput = z
   .object({
     enabled: z.boolean(),
     kill_switch: z.boolean(),
     kill_switch_reason: z.string().trim().max(300),
-    default_model: chatModel.refine((m) => m !== '', 'A default model is required'),
-    evaluator_model: chatModel.refine((m) => m !== '', 'An evaluator model is required'),
+    default_model: chatModel,
+    evaluator_model: chatModel,
     transcription_model: plainModel,
     speech_model: plainModel,
     speech_voice: z.string().trim().min(1).max(40),

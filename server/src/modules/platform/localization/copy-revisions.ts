@@ -532,6 +532,12 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Where the file is filed, for example marketing/banners. Files over 20 MB go to the VPS store.",
   ],
   "uploads.upload.deviceHint": ["Images, videos, audio, documents and archives, within the Portals upload limits."],
+  // OpenAI models are switched on in the Tech portal; every picker lists those and starts on its default.
+  "intel.settings.models.modelsFailed": ["Models could not be loaded from OpenAI — type a model id. {reason}"],
+  "intel.settings.models.atLeastOne": ["Keep at least one model."],
+  "intel.settings.models.oneDefault": ["Exactly one enabled model must be the default."],
+  "ai.library.hints.model": ["Optional. Empty uses the configured default model."],
+  "ai.askDuncit.models.defaultModelHint": ["OpenAI (gpt-…) or Gemini (gemini-…) — it must stream and call tools."],
   // Marketing's Leads pages were removed; leads are worked in the CRM.
   "marketing.socialSettings.sectionLeadsBody": [
     "Closing the loop with Instagram Leads and Sequences, and who picks up new conversations.",

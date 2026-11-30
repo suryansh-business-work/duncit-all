@@ -22,6 +22,6 @@ export function chatProviderOf(model: string): ChatProvider | null {
 export const isSupportedChatModel = (model: string): boolean => chatProviderOf(model) !== null;
 
 /** Models that read images and PDFs — attachments are refused on any other. */
-const VISION_MODEL = /^(gpt-4o|gpt-4\.1|gpt-5|o\d|gemini-)/i;
+const VISION_MODEL = /^(gpt-4o|gpt-4\.1|gpt-[5-9]|o\d|gemini-)/i;
 
 export const supportsAttachments = (model: string): boolean => VISION_MODEL.test(model.trim());

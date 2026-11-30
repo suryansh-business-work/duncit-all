@@ -68,6 +68,7 @@ export async function runLoop(ctx: TurnContext, userMessageId: string, userText:
     const res = await openaiChatStream({
       task: 'intel.chat',
       model: ctx.model,
+      effort: ctx.effort || undefined,
       messages,
       tools: round < rounds && tools.length ? tools : undefined,
       temperature: ctx.settings.chat.temperature,

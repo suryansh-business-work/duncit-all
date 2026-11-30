@@ -11,7 +11,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'SYSTEM',
     tasks: ['moderation.pod'],
-    target_model: 'gpt-4o',
+    target_model: '',
     variables: [],
     usage: [
       {
@@ -36,7 +36,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'USER',
     tasks: ['moderation.pod'],
-    target_model: 'gpt-4o',
+    target_model: '',
     variables: [
       required(
         'pod_fields',
@@ -61,7 +61,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'SYSTEM',
     tasks: ['moderation.product'],
-    target_model: 'gpt-4o',
+    target_model: '',
     variables: [],
     usage: [
       {
@@ -86,7 +86,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'USER',
     tasks: ['moderation.product'],
-    target_model: 'gpt-4o',
+    target_model: '',
     variables: [
       required(
         'product_fields',
@@ -161,7 +161,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'SYSTEM',
     tasks: ['moderation.image_scan'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [
       {
@@ -188,7 +188,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'USER',
     tasks: ['moderation.image_scan'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required('folder', 'Folder', 'Upload folder the image landed in; "/" at the root.', '/pods/covers'),
     ],
@@ -208,7 +208,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'SYSTEM',
     tasks: ['moderation.pod_audit'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [
       {
@@ -233,7 +233,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'USER',
     tasks: ['moderation.pod_audit'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required('action', 'Action', 'The recorded action, e.g. UPDATE or DELETE.', 'UPDATE'),
       required('source', 'Source', 'Which surface performed it.', 'ADMIN'),
@@ -262,7 +262,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'SYSTEM',
     tasks: ['moderation.social_comment'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [
       {
@@ -290,7 +290,7 @@ export const MODERATION_PROMPTS = [
     category: MODERATION,
     role: 'USER',
     tasks: ['moderation.social_comment'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required(
         'comments',

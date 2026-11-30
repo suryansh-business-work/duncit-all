@@ -17,6 +17,7 @@ export interface ExtractedText {
 
 export interface ExtractOptions {
   ocr: boolean;
+  /** '' or omitted runs on the Tech portal's default for reading images. */
   visionModel?: string;
   userId?: string;
   credentials?: { apiKey: string; base: string } | null;
@@ -55,7 +56,7 @@ async function pdfPages(buffer: Buffer): Promise<Array<{ page: number; text: str
 async function ocrImage(buffer: Buffer, mime: string, opts: ExtractOptions): Promise<string> {
   const res = await openaiChat({
     task: 'intel.ocr',
-    model: opts.visionModel || 'gpt-4o-mini',
+    model: opts.visionModel,
     temperature: 0,
     max_tokens: 2000,
     user_id: opts.userId,

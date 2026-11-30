@@ -22,7 +22,7 @@ export const FINANCE_PROMPTS: readonly InAppPromptDef[] = [
     category: FINANCE,
     role: 'SYSTEM',
     tasks: ['finance.payment_evidence'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [EVIDENCE_SITE],
     content: [
@@ -48,7 +48,7 @@ export const FINANCE_PROMPTS: readonly InAppPromptDef[] = [
     category: FINANCE,
     role: 'USER',
     tasks: ['finance.payment_evidence'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required('amount', 'Checkout amount', 'What the checkout asked the buyer to pay, with currency.', '₹499.00'),
       required('evidence_type', 'Evidence type', 'What the buyer said they are sending.', 'SCREENSHOT'),
@@ -64,7 +64,7 @@ export const FINANCE_PROMPTS: readonly InAppPromptDef[] = [
     category: FINANCE,
     role: 'SYSTEM',
     tasks: ['finance.failed_payment_summary'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required(
         'facts',

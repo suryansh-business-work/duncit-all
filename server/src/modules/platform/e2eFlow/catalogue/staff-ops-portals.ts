@@ -385,6 +385,23 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Choose OpenAI models',
+        description: 'Environment > OpenAI > Models: the live model list, switches, defaults, efforts, prices and warnings (openAiModelCatalog, openAiModelsTable).',
+        steps: [
+          ['Open the OpenAI category and click the Models tab', 'URL gets ?selectedtab_openai=models; "N switched on of M models this key can use", when models and prices were read, six default pickers and the model table'],
+          ['Click "Fetch from OpenAI"', 'Toast "Models, prices and efforts are up to date"; the read times move to now'],
+          ['Open the Models tab with no OpenAI key', 'Warning "Add an OpenAI API key under Keys to load its models." and "Fetch from OpenAI" is disabled'],
+          ['Switch on a model with no High cost chip', 'Toast "<model> is switched on"; the model is offered in the pickers of the AI portal and Duncit Intel'],
+          ['Switch on a model with the High cost chip', 'Confirm "<model> is a high cost model" with its price and how many times the default it costs; Cancel leaves it off'],
+          ['Try to switch off a default model', 'Its switch is disabled with the tooltip "A default model stays on. Choose another default to switch it off."'],
+          ['Switch off a model that prompts name', 'Confirm "N places name this model. They will run on the default model instead."'],
+          ['Set the effort of a reasoning model to High', 'Confirm that OpenAI bills the thinking as output; on "Raise it" toast "Effort saved for <model>"'],
+          ['Pick another model in the Text default', 'Toast "<model> is now the default" and its row shows "Default: Text"'],
+          ['Open the "Deep thinking" tab of the table', 'Only reasoning models are listed, each with an effort select'],
+          ['Set "High output price" to 0 and Save', 'The field shows "Between 0.01 and 10000" and nothing is saved'],
+        ],
+      },
+      {
         name: 'Export and import entries',
         description: 'JSON export with secrets and overwrite-by-name import.',
         steps: [

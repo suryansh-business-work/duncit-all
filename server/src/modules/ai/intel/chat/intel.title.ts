@@ -33,7 +33,7 @@ export const cleanTitle = (raw: string): string => {
 export async function generateTitle(userId: string, conversationId: string, question: string, settings: IntelSettings): Promise<void> {
   try {
     const prompt = await resolvePrompt('intel.title', { question: question.slice(0, 1000) });
-    const res = await openaiChat({ task: 'intel.title', model: prompt.model || 'gpt-4o-mini', temperature: 0.2, max_tokens: 30, user_id: userId, credentials: await intelOpenAiCredentials(settings), messages: [{ role: 'system', content: prompt.content }] });
+    const res = await openaiChat({ task: 'intel.title', model: prompt.model, temperature: 0.2, max_tokens: 30, user_id: userId, credentials: await intelOpenAiCredentials(settings), messages: [{ role: 'system', content: prompt.content }] });
     const title = (res.ok && cleanTitle(res.content)) || fallbackTitle(question);
     const updated = await IntelConversationModel.findOneAndUpdate({ _id: conversationId, owner_id: userId, title_generated: false }, { $set: { title, title_generated: true } }, { new: true }).lean();
     if (updated) emitIntel(userId, 'title', { conversation_id: conversationId, title });

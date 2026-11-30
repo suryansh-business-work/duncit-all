@@ -26,6 +26,8 @@ export const intelTypeDefs = gql`
     label: String!
     enabled: Boolean!
     is_default: Boolean!
+    "Live price, efforts and warnings. Null for a model outside the OpenAI catalogue."
+    details: OpenAiModel
   }
 
   type IntelSourceCard {
@@ -44,6 +46,8 @@ export const intelTypeDefs = gql`
     default_environment: String!
     default_model: String!
     models: [IntelModelOption!]!
+    "The model Deep think switches a chat to; null when none is on offer."
+    deep_think_model: String
     sources: [IntelSourceCard!]!
     pending_approvals: Int!
     "Media Manager limits from Settings › Media & Uploads."
@@ -57,6 +61,8 @@ export const intelTypeDefs = gql`
     pinned: Boolean!
     archived: Boolean!
     model: String!
+    "Reasoning effort; empty is the model's own setting."
+    effort: String!
     environment: String!
     sources: [String!]!
     message_count: Int!
@@ -130,6 +136,7 @@ export const intelTypeDefs = gql`
     conversation_id: ID
     message: String
     model: String
+    effort: String
     environment: String
     sources: [String!]
     edit_message_id: ID
@@ -143,6 +150,7 @@ export const intelTypeDefs = gql`
     pinned: Boolean
     archived: Boolean
     model: String
+    effort: String
     environment: String
     sources: [String!]
   }
@@ -428,7 +436,7 @@ export const intelTypeDefs = gql`
     intelSlackChannels(entry_id: ID!): [IntelSlackChannel!]!
     intelGithubBranches(entry_id: ID!, owner: String!, repo: String!): [String!]!
     intelGithubRepos(entry_id: ID!): [IntelGithubRepo!]!
-    intelOpenAiModels: [String!]!
+    intelOpenAiModels: [String!]! @deprecated(reason: "Use openAiModelOptions(kind: CHAT): the models switched on in the Tech portal.")
     intelGmailAccounts: [IntelGmailAccount!]!
     intelSyncRuns(connector_id: ID, limit: Int): [IntelSyncRun!]!
     intelIndexDocuments(source: String, scope: String, status: String, search: String, page: Int, page_size: Int): IntelIndexPage!

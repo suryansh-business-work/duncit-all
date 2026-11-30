@@ -5,10 +5,10 @@ import { intelSettingsService } from '../settings/intelSettings.service';
 import { intelOpenAiCredentials } from './intel.openai';
 
 /**
- * The chat models the configured OpenAI key can use — Settings › AI Models'
- * picker. Read live from OpenAI's model list with the same credentials Intel
- * answers with (its own Tech portal entry, else the Tech portal default), so
- * the list is exactly what will work. Audio, image, embedding, moderation and
+ * The chat models the configured OpenAI key can use, read live with the
+ * credentials Intel answers with. Consoles now offer the models switched on in
+ * the Tech portal instead (`openAiModelOptions`); this stays for the Intel
+ * consoles released before that. Audio, image, embedding, moderation and
  * realtime models are left out: they cannot answer a chat turn.
  */
 

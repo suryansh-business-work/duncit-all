@@ -79,7 +79,7 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
 
   // ---- Tech (tech) ----------------------------------------------------
   { surface: 'tech', path: '/', label: 'Environment Variables',
-    description: 'Create, edit, delete and live-test named credential entries per category (email/SMTP, ImageKit, Google Maps, Google OAuth, Pexels, AI, calling, Slack, AiSensy), mark one as default, import/export them as JSON, and on the Portal Mapping tab assign which entries each portal consumes.' },
+    description: 'Create, edit, delete and live-test named credential entries per category (email/SMTP, ImageKit, Google Maps, Google OAuth, Pexels, AI, calling, Slack, AiSensy), mark one as default, import/export them as JSON, and on the Portal Mapping tab assign which entries each portal consumes. Under OpenAI > Models: fetch the live OpenAI model list, switch models on or off, choose the default model and the reasoning effort, see live prices, closing dates and high cost warnings.' },
   { surface: 'tech', path: '/portal-modes', label: 'Maintenance',
     description: 'Switch any portal, website or app between Live, Maintenance and Development so visitors are blocked with the matching page until it is set back to Live.' },
   { surface: 'tech', path: '/feature-flags', label: 'Feature Flags',

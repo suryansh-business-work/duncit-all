@@ -23,8 +23,21 @@ export default function ChatAttachment({ file, imageAlt }: Readonly<Props>) {
   if (!href) return <span>{name}</span>;
   const kind = attachmentKindOf(file.type);
   if (kind === 'image') return <Box component="img" src={href} alt={imageAlt} loading="lazy" sx={MEDIA_SX} />;
-  if (kind === 'video') return <Box component="video" src={href} controls preload="metadata" aria-label={t('socialChats.videoLabel')} sx={MEDIA_SX} />;
-  if (kind === 'audio') return <Box component="audio" src={href} controls preload="none" aria-label={t('socialChats.audioLabel')} sx={{ maxWidth: '100%' }} />;
+  // What a person filmed or recorded in a chat comes with no captions to show.
+  if (kind === 'video') {
+    return (
+      <Box component="video" src={href} controls preload="metadata" aria-label={t('socialChats.videoLabel')} sx={MEDIA_SX}>
+        <track kind="captions" />
+      </Box>
+    );
+  }
+  if (kind === 'audio') {
+    return (
+      <Box component="audio" src={href} controls preload="none" aria-label={t('socialChats.audioLabel')} sx={{ maxWidth: '100%' }}>
+        <track kind="captions" />
+      </Box>
+    );
+  }
   return (
     <Link href={href} target="_blank" rel="noopener noreferrer" variant="body2">
       <Stack component="span" direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>

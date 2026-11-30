@@ -6,6 +6,7 @@ import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import type { SocialMessage } from '../../inbox-page/dm.queries';
 import BubbleContent from './BubbleContent';
 import MessageMenu, { type MenuAnchor, type MessageMenuActions } from './MessageMenu';
+import { useRightClick } from './useRightClick';
 
 interface Props {
   message: SocialMessage;
@@ -37,19 +38,15 @@ export default function MessageBubble({ message, actions }: Readonly<Props>) {
   const [anchor, setAnchor] = useState<MenuAnchor | null>(null);
   const ours = message.direction === 'OUT';
   const failed = message.status === 'FAILED';
-  const openAt = (event: MouseEvent) => {
-    event.preventDefault();
-    setAnchor({ top: event.clientY, left: event.clientX });
-  };
+  const row = useRightClick<HTMLDivElement>(setAnchor);
   const openHere = (event: MouseEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     setAnchor({ top: box.bottom, left: box.left });
   };
   return (
     <Stack sx={{ alignItems: ours ? 'flex-end' : 'flex-start' }} data-testid={`chat-message-${message.id}`}>
-      <Stack direction={ours ? 'row-reverse' : 'row'} sx={{ alignItems: 'flex-start', maxWidth: { xs: '95%', md: '80%' } }}>
+      <Stack direction={ours ? 'row-reverse' : 'row'} ref={row} sx={{ alignItems: 'flex-start', maxWidth: { xs: '95%', md: '80%' } }}>
         <Box
-          onContextMenu={openAt}
           sx={{
             px: 1.5,
             py: 1,

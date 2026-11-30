@@ -36,9 +36,8 @@ export default function ChatThread({ subject, id, conversationId, name }: Readon
     <Stack
       spacing={1.25}
       role="log"
-      tabIndex={0}
       aria-label={t('socialChats.threadLabel', { vars: { name } })}
-      sx={{ maxHeight: 520, overflowY: 'auto', p: 1 }}
+      sx={{ p: 1 }}
       data-testid="social-chat-thread"
     >
       {messages.map((message) => (

@@ -13,8 +13,20 @@ function AttachmentView({ attachment }: Readonly<{ attachment: Attachment }>) {
   const fit = { maxWidth: '100%', borderRadius: 1, display: 'block' } as const;
   if (attachment.type === 'image' || attachment.type === 'sticker') return <Box component="img" src={attachment.url} alt={label} loading="lazy" sx={fit} />;
   // What a person filmed or recorded in a chat comes with no captions to show.
-  if (attachment.type === 'video') return <Box component="video" src={attachment.url} controls preload="metadata" aria-label={label} sx={fit} />;
-  if (attachment.type === 'audio') return <Box component="audio" src={attachment.url} controls preload="none" aria-label={label} sx={{ maxWidth: '100%' }} />;
+  if (attachment.type === 'video') {
+    return (
+      <Box component="video" src={attachment.url} controls preload="metadata" aria-label={label} sx={fit}>
+        <track kind="captions" />
+      </Box>
+    );
+  }
+  if (attachment.type === 'audio') {
+    return (
+      <Box component="audio" src={attachment.url} controls preload="none" aria-label={label} sx={{ maxWidth: '100%' }}>
+        <track kind="captions" />
+      </Box>
+    );
+  }
   return (
     <Link href={attachment.url} target="_blank" rel="noopener noreferrer" color="inherit" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, overflowWrap: 'anywhere' }}>
       <AttachFileIcon fontSize="inherit" />

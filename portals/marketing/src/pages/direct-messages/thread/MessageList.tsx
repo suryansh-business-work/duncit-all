@@ -29,7 +29,6 @@ export default function MessageList({ messages, faded, actions }: Readonly<Props
     <Stack
       role="log"
       aria-label={t('marketing.inbox.dmThreadLabel')}
-      tabIndex={0}
       spacing={1.5}
       sx={(theme) => ({ flex: 1, minHeight: 0, overflowY: 'auto', p: 2, opacity: faded ? 1 - FADE_STEPS * theme.palette.action.activatedOpacity : 1 })}
       data-testid="chat-messages"

@@ -1,12 +1,17 @@
+import type { ReactNode } from 'react';
+import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Card, CardContent, Chip, Link, Stack, Typography } from '@mui/material';
+import CampaignIcon from '@mui/icons-material/Campaign';
 import { EM_DASH } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
+import { campaignPath } from '../../campaigns/channels';
 import PlatformIcon from '../PlatformIcon';
 import { PUBLISH_STATUS_COLORS, PUBLISH_STATUS_LABEL, TARGET_STATUS_COLORS, TARGET_STATUS_LABEL } from '../copy';
-import type { SocialPublishTarget, SocialScheduledPost } from '../publish.queries';
+import type { SocialPostCampaign, SocialPublishTarget, SocialScheduledPost } from '../publish.queries';
 import { postMedia, sentBackNote } from '../social-post-form';
 import { MediaCountChip, MediaThumb } from './PostMediaStrip';
+import PostTypeChip from './PostTypeChip';
 import ScheduledPostActions from './ScheduledPostActions';
 import TargetNotes from './TargetNotes';
 
@@ -37,15 +42,30 @@ function TargetChip({ target, label }: Readonly<{ target: SocialPublishTarget; l
   );
 }
 
+/** The campaign a post is part of, and the way there. */
+function CampaignChip({ campaign }: Readonly<{ campaign: SocialPostCampaign }>) {
+  const { t } = useTranslation();
+  return (
+    <Link component={RouterLink} to={campaignPath(campaign.channel, campaign.id)} underline="none">
+      <Chip size="small" variant="outlined" icon={<CampaignIcon />} label={t('marketing.campaigns.social.partOf', { vars: { name: campaign.name } })} sx={{ cursor: 'pointer' }} />
+    </Link>
+  );
+}
+
 interface Props {
   post: SocialScheduledPost;
-  onEdit: (post: SocialScheduledPost) => void;
+  /** What can be done with it goes beside it, the composer's Edit among it; left out, the card only shows. */
+  onEdit?: (post: SocialScheduledPost) => void;
   /** Called after the post is deleted, so a dialog around the card can close. */
   onRemoved?: () => void;
+  /** When it goes, where that is not the post's own to say. */
+  when?: string;
+  /** Its name above the card's text, among several. */
+  heading?: ReactNode;
 }
 
 /** A post written in Duncit: when it goes (or went), where, and how each network took it. */
-export default function ScheduledPostCard({ post, onEdit, onRemoved }: Readonly<Props>) {
+export default function ScheduledPostCard({ post, onEdit, onRemoved, when, heading }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
   const media = postMedia(post);
@@ -58,14 +78,14 @@ export default function ScheduledPostCard({ post, onEdit, onRemoved }: Readonly<
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           {cover && <MediaThumb item={cover} />}
           <Box sx={{ flex: 1, minWidth: 0 }}>
+            {heading}
             <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', mb: 0.5 }}>
               <StatusChip status={post.status} colorMap={PUBLISH_STATUS_COLORS} label={t(PUBLISH_STATUS_LABEL[post.status])} />
               {media.length > 1 && <MediaCountChip count={media.length} />}
-              {post.post_type !== 'FEED' && (
-                <Chip size="small" variant="outlined" label={post.post_type === 'REEL' ? t('marketing.social.postTypeReel') : t('marketing.social.postTypeStory')} />
-              )}
+              <PostTypeChip type={post.post_type} />
+              {post.campaign && <CampaignChip campaign={post.campaign} />}
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {whenLine(post, t, formatDateTime)}
+                {when ?? whenLine(post, t, formatDateTime)}
               </Typography>
             </Stack>
             {reviewNote && (
@@ -88,7 +108,7 @@ export default function ScheduledPostCard({ post, onEdit, onRemoved }: Readonly<
             )}
             <TargetNotes targets={post.targets} />
           </Box>
-          <ScheduledPostActions post={post} onEdit={onEdit} onRemoved={onRemoved} />
+          {onEdit && <ScheduledPostActions post={post} onEdit={onEdit} onRemoved={onRemoved} />}
         </Stack>
       </CardContent>
     </Card>

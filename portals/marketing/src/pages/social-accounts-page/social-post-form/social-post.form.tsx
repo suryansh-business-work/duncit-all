@@ -5,16 +5,12 @@ import { Alert, Stack } from '@mui/material';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import SendIcon from '@mui/icons-material/Send';
 import { DuncitButton } from '@duncit/buttons';
-import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
-import CollaboratorsField from '../../../components/CollaboratorsField';
 import DateTimeField from '../../../components/DateTimeField';
 import type { SocialPublishMode } from '../publish.queries';
 import AccountPicker from './AccountPicker';
 import ApprovalSwitch from './ApprovalSwitch';
-import PlatformChecks from './PlatformChecks';
-import PostMediaField from './PostMediaField';
-import PostOptionsFields from './PostOptionsFields';
+import PostContentFields from './PostContentFields';
 import { socialPostSchema, type SocialPostFormProps, type SocialPostFormValues } from './social-post.types';
 
 /**
@@ -31,16 +27,13 @@ export default function SocialPostForm({ accounts, initial, errorMessage, review
     resolver: zodResolver(schema) as unknown as Resolver<SocialPostFormValues, any, SocialPostFormValues>,
     mode: 'onChange',
   });
-  const [chosen, text, media, needsApproval, collaborators, postType, captions] = useWatch({
-    control,
-    name: ['account_ids', 'text', 'media', 'needs_approval', 'collaborators', 'post_type', 'captions'],
-  });
+  const [chosen, needsApproval] = useWatch({ control, name: ['account_ids', 'needs_approval'] });
   const platforms = useMemo(() => {
     const ids = new Set(chosen);
     return [...new Set(accounts.filter((account) => ids.has(account.id)).map((account) => account.platform))];
   }, [accounts, chosen]);
 
-  // Only Instagram takes collaborators; the field shows, and is sent, only when it is picked.
+  // Only Instagram takes collaborators and a first comment: they are sent only when it is picked.
   const toInstagram = platforms.includes('INSTAGRAM');
 
   const submitAs = async (mode: SocialPublishMode) => {
@@ -61,46 +54,7 @@ export default function SocialPostForm({ accounts, initial, errorMessage, review
           </Alert>
         )}
         <AccountPicker control={control} accounts={accounts} />
-        <RhfTextField
-          control={control}
-          name="text"
-          label={t('marketing.social.postText')}
-          hint={t('marketing.social.postTextHint')}
-          multiline
-          minRows={5}
-          maxRows={14}
-        />
-        <PlatformChecks
-          platforms={platforms}
-          text={text}
-          captions={captions}
-          mediaCount={media.length}
-          collaboratorCount={toInstagram ? collaborators.length : 0}
-        />
-        <PostMediaField control={control} />
-        <PostOptionsFields
-          control={control}
-          platforms={platforms}
-          postType={postType}
-          hasCaptions={Object.values(initial.captions).some((caption) => caption?.trim())}
-          onClearCaptions={() => setValue('captions', {})}
-        />
-        {toInstagram && (
-          <Controller
-            control={control}
-            name="collaborators"
-            render={({ field, fieldState }) => (
-              <CollaboratorsField
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                inputRef={field.ref}
-                error={fieldState.error?.message}
-                testId="social-post-collaborators"
-              />
-            )}
-          />
-        )}
+        <PostContentFields control={control} setValue={setValue} platforms={platforms} textHint={t('marketing.social.postTextHint')} />
         <Controller
           control={control}
           name="scheduled_at"

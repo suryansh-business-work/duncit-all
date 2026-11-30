@@ -39,6 +39,13 @@ export interface SocialPublishTarget {
   published_at: string | null;
 }
 
+/** The social campaign a post is part of. */
+export interface SocialPostCampaign {
+  id: string;
+  channel: SocialPlatform;
+  name: string;
+}
+
 export interface SocialScheduledPost {
   id: string;
   text: string;
@@ -59,6 +66,8 @@ export interface SocialScheduledPost {
   post_type: SocialPostType;
   captions: SocialPostCaption[];
   first_comment: string;
+  /** Null for a post of no campaign. */
+  campaign: SocialPostCampaign | null;
   targets: SocialPublishTarget[];
 }
 
@@ -109,7 +118,7 @@ export interface SocialScheduledPostInput {
   first_comment: string;
 }
 
-const SCHEDULED_POST_FIELDS = gql`
+export const SCHEDULED_POST_FIELDS = gql`
   fragment SocialScheduledPostFields on SocialScheduledPost {
     id
     text
@@ -136,6 +145,11 @@ const SCHEDULED_POST_FIELDS = gql`
       text
     }
     first_comment
+    campaign {
+      id
+      channel
+      name
+    }
     targets {
       account_id
       account_name

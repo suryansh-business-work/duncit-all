@@ -25,7 +25,7 @@ const AUTH = 'https://www.linkedin.com/oauth/v2';
 export const LINKEDIN_API = 'https://api.linkedin.com/rest';
 const API = LINKEDIN_API;
 /** Read the Page, its posts and comments, and post as the Page. */
-const SCOPES = ['r_organization_social', 'w_organization_social', 'r_organization_admin'];
+export const LINKEDIN_SCOPES = ['r_organization_social', 'w_organization_social', 'r_organization_admin'];
 /** The share-statistics call takes every post's URN in its query string; 50 keeps it short. */
 const POST_LIMIT = 50;
 const COMMENT_LIMIT = 50;
@@ -76,7 +76,7 @@ const toTokens = (res: TokenResponse, previousRefresh = ''): SocialTokens => ({
   access_token: res.access_token,
   refresh_token: res.refresh_token ?? previousRefresh,
   expires_at: expiresAt(res.expires_in),
-  scopes: (res.scope ?? SCOPES.join(',')).split(/[ ,]/).filter(Boolean),
+  scopes: (res.scope ?? LINKEDIN_SCOPES.join(',')).split(/[ ,]/).filter(Boolean),
 });
 
 async function followerCount(orgId: string, token: string, version: string): Promise<number> {
@@ -120,7 +120,7 @@ export const linkedinConnector: SocialConnector = {
       client_id: creds.clientId,
       redirect_uri: creds.redirectUri,
       state,
-      scope: SCOPES.join(' '),
+      scope: LINKEDIN_SCOPES.join(' '),
     }),
 
   async connect({ code, creds }) {

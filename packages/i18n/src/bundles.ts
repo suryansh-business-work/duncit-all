@@ -69,6 +69,7 @@ import { PRODUCTS_BUNDLE } from './bundles/products';
 import { SHELL_BUNDLE } from './bundles/shell';
 import { STATUS_BUNDLE } from './bundles/status';
 import { MARKETING_BUNDLE } from './bundles/marketing';
+import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
 import { CLUB_FORM_BUNDLE } from './bundles/club-form';
@@ -145,6 +146,7 @@ export {
   SHELL_BUNDLE,
   STATUS_BUNDLE,
   MARKETING_BUNDLE,
+  MARKETING_SOCIAL_GUIDE_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
   CLUB_FORM_BUNDLE,
@@ -312,6 +314,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   shell: SHELL_BUNDLE,
   status: STATUS_BUNDLE,
   marketing: MARKETING_BUNDLE,
+  marketingSocialGuide: MARKETING_SOCIAL_GUIDE_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,
   clubForm: CLUB_FORM_BUNDLE,

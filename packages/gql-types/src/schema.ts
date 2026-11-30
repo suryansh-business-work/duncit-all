@@ -41099,6 +41099,8 @@ export type Query = {
   /** One list of posts written here. With platform, only those with a target on that network; omitted, every network. */
   socialScheduledPosts: Array<SocialScheduledPost>;
   socialSettings: SocialSettings;
+  /** What to register and fill in when setting up one network's app — the facts its setup guide and Claude Cowork prompt are made of. */
+  socialSetupGuide: SocialSetupGuide;
   /**
    * Public: is this Google/Apple person already on Duncit?
    *
@@ -45856,6 +45858,11 @@ export type QuerySocialScheduledPostArgs = {
 export type QuerySocialScheduledPostsArgs = {
   platform?: InputMaybe<SocialPlatform>;
   view: SocialQueueView;
+};
+
+
+export type QuerySocialSetupGuideArgs = {
+  provider: SocialProvider;
 };
 
 
@@ -51210,6 +51217,48 @@ export type SocialSettingsInput = {
   opt_in_keywords: Array<Scalars['String']['input']>;
   opt_out_keywords: Array<Scalars['String']['input']>;
   sync_every_hours: Scalars['Int']['input'];
+};
+
+/** One field of the app's entry form under Settings › Integrations, named as the form names it. Never its value. */
+export type SocialSetupField = {
+  __typename?: 'SocialSetupField';
+  label: Scalars['String']['output'];
+  /** Connect cannot work without it; the others have a default or switch a feature on. */
+  required: Scalars['Boolean']['output'];
+  secret: Scalars['Boolean']['output'];
+};
+
+/** Everything a person (or Claude Cowork) needs to set up one network's app: where, which addresses and permissions, and which fields to fill in. Holds no key. */
+export type SocialSetupGuide = {
+  __typename?: 'SocialSetupGuide';
+  /** How the Integrations page names the entry. */
+  app_label: Scalars['String']['output'];
+  /** The OAuth redirect URL the app must register, exactly. */
+  callback_url: Scalars['String']['output'];
+  category: Scalars['String']['output'];
+  console_url: Scalars['String']['output'];
+  docs_url?: Maybe<Scalars['String']['output']>;
+  fields: Array<SocialSetupField>;
+  /** Every permission (scope) Duncit asks the network for. */
+  permissions: Array<Scalars['String']['output']>;
+  privacy_url: Scalars['String']['output'];
+  provider: SocialProvider;
+  terms_url: Scalars['String']['output'];
+  /** Where and for what the app's webhook is registered; null for a network with none. */
+  webhook?: Maybe<SocialSetupWebhook>;
+  website_url: Scalars['String']['output'];
+};
+
+export type SocialSetupWebhook = {
+  __typename?: 'SocialSetupWebhook';
+  callback_url: Scalars['String']['output'];
+  objects: Array<SocialSetupWebhookObject>;
+};
+
+export type SocialSetupWebhookObject = {
+  __typename?: 'SocialSetupWebhookObject';
+  fields: Array<Scalars['String']['output']>;
+  object: Scalars['String']['output'];
 };
 
 export type SocialSeverity =

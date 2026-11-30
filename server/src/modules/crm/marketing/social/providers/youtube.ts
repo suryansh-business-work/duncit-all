@@ -55,7 +55,7 @@ export async function probeYouTubeApp(creds: SocialAppCredentials): Promise<Prob
     ? { ok: true, message: 'Google accepted the YouTube OAuth Client ID and Secret' }
     : { ok: false, message: `Google rejected the Client ID or Secret (${detail})` };
 }
-const SCOPES = [
+export const YOUTUBE_SCOPES = [
   'https://www.googleapis.com/auth/youtube.readonly',
   'https://www.googleapis.com/auth/youtube.force-ssl',
 ];
@@ -108,7 +108,7 @@ const toTokens = (res: TokenResponse, previousRefresh = ''): SocialTokens => ({
   // Google sends a refresh token only on the consent exchange, never on a refresh.
   refresh_token: res.refresh_token ?? previousRefresh,
   expires_at: expiresAt(res.expires_in),
-  scopes: (res.scope ?? SCOPES.join(' ')).split(' ').filter(Boolean),
+  scopes: (res.scope ?? YOUTUBE_SCOPES.join(' ')).split(' ').filter(Boolean),
 });
 
 function channelAccount(channel: Channel, tokens: SocialTokens): DiscoveredAccount {
@@ -132,7 +132,7 @@ export const youtubeConnector: SocialConnector = {
       client_id: creds.clientId,
       redirect_uri: creds.redirectUri,
       response_type: 'code',
-      scope: SCOPES.join(' '),
+      scope: YOUTUBE_SCOPES.join(' '),
       access_type: 'offline',
       prompt: 'consent',
       include_granted_scopes: 'true',

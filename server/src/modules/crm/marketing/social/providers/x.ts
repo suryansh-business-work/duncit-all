@@ -25,7 +25,7 @@ const API = X_API;
 const TOKEN_URL = `${API}/oauth2/token`;
 const REVOKE_URL = `${API}/oauth2/revoke`;
 /** Read the timeline and replies; post, with media. */
-const SCOPES = ['tweet.read', 'tweet.write', 'users.read', 'media.write', 'offline.access'];
+export const X_SCOPES = ['tweet.read', 'tweet.write', 'users.read', 'media.write', 'offline.access'];
 
 const basicAuth = (creds: SocialAppCredentials) => {
   const pair = `${creds.clientId}:${creds.clientSecret}`;
@@ -101,7 +101,7 @@ const toTokens = (res: TokenResponse, previousRefresh = ''): SocialTokens => ({
   access_token: res.access_token,
   refresh_token: res.refresh_token ?? previousRefresh,
   expires_at: expiresAt(res.expires_in),
-  scopes: (res.scope ?? SCOPES.join(' ')).split(' ').filter(Boolean),
+  scopes: (res.scope ?? X_SCOPES.join(' ')).split(' ').filter(Boolean),
 });
 
 const get = <T>(path: string, token: string, params: Record<string, string> = {}) =>
@@ -113,7 +113,7 @@ export const xConnector: SocialConnector = {
       response_type: 'code',
       client_id: creds.clientId,
       redirect_uri: creds.redirectUri,
-      scope: SCOPES.join(' '),
+      scope: X_SCOPES.join(' '),
       state,
       code_challenge: challenge,
       code_challenge_method: 'S256',

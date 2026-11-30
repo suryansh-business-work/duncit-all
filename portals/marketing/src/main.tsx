@@ -6,6 +6,7 @@ import {
   flattenCatalogue,
   MAIL_PREFERENCE_BUNDLE,
   MARKETING_BUNDLE,
+  MARKETING_SOCIAL_GUIDE_BUNDLE,
   TECH_BUNDLE,
 } from '@duncit/app-settings';
 import { logs } from '@duncit/logs';
@@ -26,6 +27,7 @@ mountPortal({
   i18nFallback: {
     // This portal's OWN namespace, layered over the shell chrome's.
     ...flattenCatalogue(MARKETING_BUNDLE),
+    ...flattenCatalogue(MARKETING_SOCIAL_GUIDE_BUNDLE),
     ...flattenCatalogue(MAIL_PREFERENCE_BUNDLE),
     // Contacts is the Analytics console's Contacts page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),

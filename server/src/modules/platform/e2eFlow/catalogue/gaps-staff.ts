@@ -1829,6 +1829,29 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ],
         ],
       },
+      {
+        name: 'Set a network up with Claude Cowork',
+        description:
+          'Setup guide at the foot of each card opens a sidebar with a prompt of its own per network, filled in by socialSetupGuide (callback URL, permissions, form fields, webhook). Readable by SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER; it holds no key.',
+        steps: [
+          [
+            'Press "Setup guide" at the bottom of the Instagram card',
+            'A sidebar "Set up Instagram with Claude Cowork" opens with how to use it, what to have ready and the prompt',
+          ],
+          [
+            'Press "Copy prompt"',
+            'Toast "Prompt copied. Paste it into Claude Cowork." and the clipboard holds the prompt, with the callback and webhook URLs of this environment',
+          ],
+          [
+            'Open the guide on Threads, YouTube, LinkedIn and X',
+            'Each prompt has that network’s own steps, and none of them names a webhook',
+          ],
+          [
+            'Sign in as a MARKETING_EDITOR and open a guide',
+            'The sidebar says "The guide could not be loaded: Access Denied" with a Retry button',
+          ],
+        ],
+      },
     ],
   },
   {

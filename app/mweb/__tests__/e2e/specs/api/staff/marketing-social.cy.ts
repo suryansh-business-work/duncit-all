@@ -20,6 +20,7 @@ import { runAccount } from '../../../support/run-account';
 
 const PROVIDERS = call('socialProviders', `query E2eSocialProviders { socialProviders { provider configured } }`);
 const ACCOUNTS = call('socialAccounts', `query E2eSocialAccounts { socialAccounts { id provider platform status name } }`);
+const GUIDE = `query E2eSetupGuide($provider: SocialProvider!) { socialSetupGuide(provider: $provider) { provider callback_url permissions fields { label required secret } webhook { callback_url } } }`;
 const POST_FIELDS = 'id text status scheduled_at media_url targets { account_id }';
 const CREATE = `mutation E2eCreatePost($input: SocialScheduledPostInput!) { createScheduledSocialPost(input: $input) { ${POST_FIELDS} } }`;
 const UPDATE = `mutation E2eUpdatePost($id: ID!, $input: SocialScheduledPostInput!) { updateScheduledSocialPost(id: $id, input: $input) { ${POST_FIELDS} } }`;
@@ -66,7 +67,7 @@ describe('API · Social accounts and calendar: read the networks, keep a draft t
   it('MSO-01 CITY_ADMIN reads which networks Tech has set up and the connected accounts; an unknown account cannot be synced or disconnected', () => {
     asRole('CITY_ADMIN', (token) => {
       expectRead<Array<{ provider: string; configured: boolean }>>(token, PROVIDERS).then((providers) => {
-        expect(providers.map((p) => p.provider).sort(), 'one row per network').to.deep.equal(['LINKEDIN', 'META', 'X', 'YOUTUBE']);
+        expect(providers.map((p) => p.provider).sort(), 'one row per network').to.deep.equal(['FACEBOOK', 'INSTAGRAM', 'LINKEDIN', 'THREADS', 'X', 'YOUTUBE']);
         providers.forEach((p) => expect(p.configured, `${p.provider} configured`).to.be.a('boolean'));
       });
       expectRead<Array<{ id: string }>>(token, ACCOUNTS).then((accounts) => expect(accounts).to.be.an('array'));
@@ -150,9 +151,31 @@ describe('API · Social accounts and calendar: read the networks, keep a draft t
       ACCOUNTS,
       call('socialScheduledPosts', DRAFTS),
       call('createScheduledSocialPost', CREATE, { input: draft() }),
+      call('socialSetupGuide', GUIDE, { provider: 'THREADS' }),
       call('disconnectSocialAccount', `mutation E2eRefusedDisconnect($id: ID!) { disconnectSocialAccount(id: $id) }`, { id: NO_ID }),
     ];
     expectCallsRefused(memberToken, calls);
     asRole('ZONAL_ADMIN', (token) => expectCallsRefused(token, calls));
+  });
+
+  it('MSO-05 CITY_ADMIN reads each network setup guide: its callback, permissions and form fields, with a webhook for Meta only', () => {
+    interface Guide {
+      provider: string;
+      callback_url: string;
+      permissions: string[];
+      fields: Array<{ label: string; required: boolean; secret: boolean }>;
+      webhook: { callback_url: string } | null;
+    }
+    asRole('CITY_ADMIN', (token) => {
+      ['INSTAGRAM', 'FACEBOOK', 'THREADS', 'YOUTUBE', 'LINKEDIN', 'X'].forEach((provider) => {
+        expectRead<Guide>(token, call('socialSetupGuide', GUIDE, { provider })).then((guide) => {
+          expect(guide.provider).to.equal(provider);
+          expect(guide.callback_url, 'callback').to.match(/^https?:\/\/.+\/social\/callback$/);
+          expect(guide.permissions, `${provider} permissions`).to.not.be.empty;
+          expect(guide.fields.filter((field) => field.required), 'the id and the secret').to.have.length(2);
+          expect(!!guide.webhook, `${provider} webhook`).to.equal(['INSTAGRAM', 'FACEBOOK'].includes(provider));
+        });
+      });
+    });
   });
 });

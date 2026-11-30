@@ -76,6 +76,44 @@ export const socialTypeDefs = gql`
     apps: [SocialApp!]!
   }
 
+  "One field of the app's entry form under Settings › Integrations, named as the form names it. Never its value."
+  type SocialSetupField {
+    label: String!
+    "Connect cannot work without it; the others have a default or switch a feature on."
+    required: Boolean!
+    secret: Boolean!
+  }
+
+  type SocialSetupWebhookObject {
+    object: String!
+    fields: [String!]!
+  }
+
+  type SocialSetupWebhook {
+    callback_url: String!
+    objects: [SocialSetupWebhookObject!]!
+  }
+
+  "Everything a person (or Claude Cowork) needs to set up one network's app: where, which addresses and permissions, and which fields to fill in. Holds no key."
+  type SocialSetupGuide {
+    provider: SocialProvider!
+    category: String!
+    "How the Integrations page names the entry."
+    app_label: String!
+    console_url: String!
+    docs_url: String
+    "The OAuth redirect URL the app must register, exactly."
+    callback_url: String!
+    "Every permission (scope) Duncit asks the network for."
+    permissions: [String!]!
+    fields: [SocialSetupField!]!
+    "Where and for what the app's webhook is registered; null for a network with none."
+    webhook: SocialSetupWebhook
+    website_url: String!
+    privacy_url: String!
+    terms_url: String!
+  }
+
   type SocialAccount {
     id: ID!
     provider: SocialProvider!
@@ -352,6 +390,8 @@ export const socialTypeDefs = gql`
     socialProviders: [SocialProviderStatus!]!
     "The one redirect (callback) URL every network's app must list — shown on the settings page."
     socialRedirectUri: String!
+    "What to register and fill in when setting up one network's app — the facts its setup guide and Claude Cowork prompt are made of."
+    socialSetupGuide(provider: SocialProvider!): SocialSetupGuide!
     socialAccounts: [SocialAccount!]!
     socialAnalytics(input: SocialAnalyticsInput!): SocialAnalytics!
     socialPostsTable(query: TableQueryInput): SocialPostTablePage!

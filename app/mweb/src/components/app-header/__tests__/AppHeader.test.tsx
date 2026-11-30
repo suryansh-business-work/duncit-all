@@ -342,6 +342,16 @@ describe('AppHeader', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/host/options');
   });
 
+  it('closes the switch dialog without changing the role when it is dismissed', async () => {
+    studioModeValue = 'HOST';
+    renderHeader();
+    fireEvent.click(await screen.findByText('Host Studio'));
+    fireEvent.click(await screen.findByText('close-switch'));
+    expect(screen.queryByTestId('studio-switch')).toBeNull();
+    expect(mockSetMode).not.toHaveBeenCalled();
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
   it('falls back to USER when the persisted studio mode is not in the user roles', async () => {
     studioModeValue = 'VENUE'; // me.roles = ['HOST'] -> resolveMode -> USER
     renderHeader();

@@ -109,6 +109,7 @@ describe('LeadDetailScreen', () => {
         'custom-fields',
         'manual-logs',
         'communications',
+        'chats',
         'ask-ai',
       ].map((key) => `lead-tab-${key}`),
     );

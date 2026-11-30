@@ -13,6 +13,7 @@ import ContactsTab from '../../components/contacts-tab';
 import { leadServicesTab } from '../../components/leadServicesTab';
 import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
 import CommsLogsSection from '../../components/CommsLogsSection';
+import { socialChatsTab } from '../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../components/ManualLogsTab';
 import { remindersTab } from '../../components/reminders-tab/remindersTab';
 import ExternalLink from '../../components/ExternalLink';
@@ -169,5 +170,6 @@ export function buildEcommLeadTabs(lead: EcommLead, t: Translate): LeadTab[] {
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType="ECOMM_LEAD" entityId={lead.id} />,
     },
+    socialChatsTab('ECOMM_LEAD', lead.id, t),
   ];
 }

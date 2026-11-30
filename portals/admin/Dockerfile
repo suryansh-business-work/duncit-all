@@ -99,6 +99,8 @@ COPY portals/admin ./portals/admin
 # User Management → Users Dashboard is the Analytics console's own Users page,
 # mounted from its source. Its package.json is copied above, so its dependencies are installed.
 COPY portals/analytics/src ./portals/analytics/src
+# A user's Chats tab is the CRM console's own section, mounted from its source.
+COPY portals/crm/src ./portals/crm/src
 RUN pnpm --filter admin build
 
 # --- runner ---

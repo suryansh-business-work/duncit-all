@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useState } from 'react';
+import { ScrollView } from 'react-native';
 import {
   useNavigation,
   useRoute,
@@ -11,6 +12,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { StateView } from '@/components/StateView';
 import { TabBar } from '@/components/TabBar';
+import { MOBILE } from '@/constants/design';
 import { isOptedOut, type LeadDetail } from '@/features/wa-leads/leadRules';
 import type { LeadInsight } from '@/features/wa-leads/types';
 import { reasonText } from '@/features/wa/reasonText';
@@ -20,6 +22,7 @@ import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useReturnFocus } from '@/hooks/useReturnFocus';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
+import { SocialChats } from '@/screens/lead/tabs/chats/SocialChats';
 import { WaChat } from '@/screens/wa/chat/WaChat';
 import { gqlRequest } from '@/services/graphql.client';
 import { EditTab } from './detail/EditTab';
@@ -28,11 +31,13 @@ import { LeadActions } from './detail/LeadActions';
 import { OverviewTab } from './detail/OverviewTab';
 
 const SCOPE = 'crm-app/UserLeadDetail';
+const CHATS_CONTENT = { padding: MOBILE.gutter };
 const TABS = [
   { key: 'overview', labelKey: 'crmWaLeads.detail.tabOverview' },
   { key: 'messages', labelKey: 'crmWaLeads.detail.messages' },
   { key: 'insight', labelKey: 'crmWaLeads.detail.tabInsight' },
   { key: 'edit', labelKey: 'shell.common.edit' },
+  { key: 'chats', labelKey: 'socialChats.tab' },
 ] as const;
 
 /** What AI reads in one lead's messages, kept while the lead is open. */
@@ -104,6 +109,11 @@ function LeadBody({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
         />
       ) : null}
       {tab === 'edit' ? <EditTab lead={lead} onChanged={onChanged} /> : null}
+      {tab === 'chats' ? (
+        <ScrollView contentContainerStyle={CHATS_CONTENT}>
+          <SocialChats subject="WA_LEAD" id={lead.id} />
+        </ScrollView>
+      ) : null}
     </YStack>
   );
 }

@@ -13,6 +13,7 @@ import { waPersonName } from '@duncit/utils';
 import { reasonText } from '../../components/wa-shared/reasonText';
 import { useWaAction } from '../../components/wa-shared/useWaAction';
 import WaConversation from '../../components/wa-shared/WaConversation';
+import SocialChatsSection from '../../components/social-chats/SocialChatsSection';
 import DeleteLeadsDialog from './DeleteLeadsDialog';
 import EditTab from './detail/EditTab';
 import InsightTab from './detail/InsightTab';
@@ -21,7 +22,7 @@ import { isOptedOut } from './detail/leadRules';
 import OverviewTab from './detail/OverviewTab';
 import { WA_LEAD_DETAIL, WA_LEAD_INSIGHT, type LeadDetail, type LeadInsight } from './waLeads.gql';
 
-type Tab = 'overview' | 'messages' | 'insight' | 'edit';
+type Tab = 'overview' | 'messages' | 'insight' | 'edit' | 'chats';
 const PREFIX = 'wa-lead';
 
 function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: () => void }>) {
@@ -35,6 +36,7 @@ function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
       { value: 'messages', label: t('crmWaLeads.detail.messages') },
       { value: 'insight', label: t('crmWaLeads.detail.tabInsight') },
       { value: 'edit', label: t('shell.common.edit') },
+      { value: 'chats', label: t('socialChats.tab') },
     ],
     fallback: 'overview',
   });
@@ -68,6 +70,7 @@ function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
           />
         )}
         {tabs.value === 'edit' && <EditTab lead={lead} onChanged={onChanged} />}
+        {tabs.value === 'chats' && <SocialChatsSection subject="WA_LEAD" id={lead.id} />}
       </Box>
     </Stack>
   );

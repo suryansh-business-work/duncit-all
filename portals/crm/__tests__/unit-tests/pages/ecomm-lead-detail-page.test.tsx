@@ -318,6 +318,10 @@ describe('EcommLeadDetailPage', () => {
     expect(
       await within(screen.getByTestId('lead-tabpanel-communications')).findByText(/^No communication yet\./),
     ).toBeInTheDocument();
+
+    expect(screen.getAllByRole('tab').at(-1)).toHaveTextContent('Chats');
+    fireEvent.click(screen.getByRole('tab', { name: 'Chats' }));
+    expect(within(screen.getByTestId('lead-tabpanel-chats')).getByRole('heading', { name: 'Social chats' })).toBeInTheDocument();
   });
 
   it('pluralises the services subtitle when more than one is tagged', async () => {

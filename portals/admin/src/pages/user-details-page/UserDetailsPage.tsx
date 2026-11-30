@@ -26,6 +26,7 @@ import UserSurveysSection from './UserSurveysSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
 import UserFinanceSection from './UserFinanceSection';
 import UserShopOrders from './UserShopOrders';
+import SocialChatsSection from '../../../../crm/src/components/social-chats/SocialChatsSection';
 import { useUserDetailsState } from './useUserDetailsState';
 import { useTranslation } from '@duncit/shell';
 
@@ -138,6 +139,11 @@ export default function UserDetailsPage() {
             value: 'admin-change-logs',
             label: t('admin.profile.adminChangeLogs'),
             content: <UserChangeLogsSection userId={userId} scope="ADMIN" />,
+          },
+          {
+            value: 'chats',
+            label: t('socialChats.tab'),
+            content: <SocialChatsSection subject="USER" id={userId} />,
           },
         ]}
       />

@@ -254,6 +254,8 @@ jobs:
               - 'portals/admin/**'
               # User Management → Users Dashboard is the Analytics console's Users page.
               - 'portals/analytics/src/**'
+              # A user's Chats tab is the CRM console's social chats section.
+              - 'portals/crm/src/components/social-chats/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'

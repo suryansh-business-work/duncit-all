@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { isValidObjectId } from 'mongoose';
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { askForJson, text } from './social.llm';
 import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc } from './social.conversation.model';
 import { loadSocialSettings } from './social.settings';
@@ -128,9 +129,12 @@ export async function scorePendingChats(): Promise<number> {
     .sort({ last_message_at: -1 })
     .limit(MAX_PER_PASS)
     .lean<SocialConversationDoc[]>();
+  const batches = Array.from({ length: Math.ceil(waiting.length / BATCH) }, (_, at) => waiting.slice(at * BATCH, (at + 1) * BATCH));
   let scored = 0;
   try {
-    for (let start = 0; start < waiting.length; start += BATCH) scored += await scoreBatch(waiting.slice(start, start + BATCH));
+    await inSequence(batches, async (batch) => {
+      scored += await scoreBatch(batch);
+    });
   } catch (error) {
     logs.server.warn('social-inbox', 'scoreChats', { error, scored, waiting: waiting.length, msg: 'the AI did not answer; the chats left wait for the next pass' });
   }

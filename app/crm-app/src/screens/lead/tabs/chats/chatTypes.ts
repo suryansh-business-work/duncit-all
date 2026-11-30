@@ -50,7 +50,7 @@ const IMAGE_TYPES = new Set(['image', 'sticker']);
 
 /** The preview of a file. Networks name a type ("image", "sticker") or send a MIME type ("image/jpeg"). */
 export function previewKindOf(type: string): 'IMAGE' | 'VIDEO' | 'AUDIO' | null {
-  const family = type.toLowerCase().replace(/\/.*$/, '');
+  const family = type.toLowerCase().split('/')[0];
   if (IMAGE_TYPES.has(family)) return 'IMAGE';
   if (family === 'video') return 'VIDEO';
   return family === 'audio' ? 'AUDIO' : null;

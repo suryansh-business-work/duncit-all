@@ -11,8 +11,8 @@ import { SocialConversationModel, SocialMessageModel } from './social.conversati
 const PHONE_KEY_DIGITS = 10;
 
 export function contactsIn(text: string): { emails: string[]; phones: string[] } {
-  const emails = (text.match(EMAILS_IN_TEXT) ?? []).map((found) => emailKey(found)).filter(Boolean);
-  const phones = (text.match(PHONES_IN_TEXT) ?? []).map((found) => phoneKey(found)).filter((key) => key.length === PHONE_KEY_DIGITS);
+  const emails = [...text.matchAll(EMAILS_IN_TEXT)].map(([found]) => emailKey(found)).filter(Boolean);
+  const phones = [...text.matchAll(PHONES_IN_TEXT)].map(([found]) => phoneKey(found)).filter((key) => key.length === PHONE_KEY_DIGITS);
   return { emails: [...new Set(emails)], phones: [...new Set(phones)] };
 }
 

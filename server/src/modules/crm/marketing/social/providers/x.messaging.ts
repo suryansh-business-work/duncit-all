@@ -1,3 +1,4 @@
+import { inSequence } from '@utils/in-sequence';
 import type { SocialAccountHandle } from '../social.types';
 import { SocialApiError, bearer, downloadImage, postJson, socialFetch, socialJson, withQuery } from './http';
 import type { FetchedConversation, FetchedMessage } from './meta.messaging';
@@ -148,16 +149,15 @@ function categoryOf(type: string): string {
 
 const pause = (seconds: number) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
-/** X processes a video after it is uploaded; the message may name it only once that has succeeded. */
-async function waitUntilReady(account: SocialAccountHandle, mediaId: string, first: XUpload): Promise<void> {
-  let state = first.data?.processing_info;
-  for (let tries = 0; state && state.state !== 'succeeded'; tries += 1) {
-    if (state.state === 'failed') throw new SocialApiError(X_SERVICE, 400, state.error?.message ?? 'the file could not be processed', false);
-    if (tries === STATUS_TRIES) throw new SocialApiError(X_SERVICE, 504, 'the file is still being processed. Try again in a minute', false);
-    await pause(state.check_after_secs ?? STATUS_WAIT_S);
-    const url = withQuery(`${X_API}/media/upload`, { command: 'STATUS', media_id: mediaId });
-    state = (await socialJson<XUpload>(X_SERVICE, url, { headers: bearer(account.access_token) })).data?.processing_info;
-  }
+/** X processes a video after it is uploaded; the message may name it only once that has succeeded, asked again at most `triesLeft` times. */
+async function waitUntilReady(account: SocialAccountHandle, mediaId: string, upload: XUpload, triesLeft = STATUS_TRIES): Promise<void> {
+  const processing = upload.data?.processing_info;
+  if (!processing || processing.state === 'succeeded') return;
+  if (processing.state === 'failed') throw new SocialApiError(X_SERVICE, 400, processing.error?.message ?? 'the file could not be processed', false);
+  if (triesLeft === 0) throw new SocialApiError(X_SERVICE, 504, 'the file is still being processed. Try again in a minute', false);
+  await pause(processing.check_after_secs ?? STATUS_WAIT_S);
+  const url = withQuery(`${X_API}/media/upload`, { command: 'STATUS', media_id: mediaId });
+  await waitUntilReady(account, mediaId, await socialJson<XUpload>(X_SERVICE, url, { headers: bearer(account.access_token) }), triesLeft - 1);
 }
 
 /** Upload a file's bytes and resolve to the id a message names it by. */
@@ -168,12 +168,13 @@ async function uploadDmMedia(account: SocialAccountHandle, fileUrl: string): Pro
   const started = await postJson<XUpload>(X_SERVICE, `${X_API}/media/upload/initialize`, start, headers);
   const id = started.body.data?.id;
   if (!id) throw new SocialApiError(X_SERVICE, 502, 'the upload did not start', false);
-  for (let segment = 0; segment * CHUNK_BYTES < bytes.byteLength; segment += 1) {
+  const segments = Array.from({ length: Math.ceil(bytes.byteLength / CHUNK_BYTES) }, (_, at) => bytes.slice(at * CHUNK_BYTES, (at + 1) * CHUNK_BYTES));
+  await inSequence(segments, async (piece, at) => {
     const form = new FormData();
-    form.append('segment_index', String(segment));
-    form.append('media', new Blob([bytes.slice(segment * CHUNK_BYTES, (segment + 1) * CHUNK_BYTES)], { type }), 'chunk');
+    form.append('segment_index', String(at));
+    form.append('media', new Blob([piece], { type }), 'chunk');
     await socialFetch(X_SERVICE, `${X_API}/media/upload/${id}/append`, { method: 'POST', headers, body: form });
-  }
+  });
   const done = await socialJson<XUpload>(X_SERVICE, `${X_API}/media/upload/${id}/finalize`, { method: 'POST', headers });
   await waitUntilReady(account, id, done);
   return id;

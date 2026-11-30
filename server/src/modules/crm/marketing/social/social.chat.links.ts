@@ -28,7 +28,7 @@ const MAX_LABEL = 120;
 
 /** The addresses written in a text, each once, without the full stop or bracket that follows them. */
 export function urlsIn(text: string): string[] {
-  const found = (text.match(HTTP_URLS_IN_TEXT) ?? []).map((url) => url.replace(TRAILING_PUNCTUATION, ''));
+  const found = [...text.matchAll(HTTP_URLS_IN_TEXT)].map(([url]) => url.replace(TRAILING_PUNCTUATION, ''));
   return [...new Set(found)].filter((url) => URL.canParse(url));
 }
 

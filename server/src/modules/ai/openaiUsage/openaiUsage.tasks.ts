@@ -263,6 +263,18 @@ export const OPENAI_TASKS = {
     description: 'Drafts an answer to one comment in Social › Inbox with Claude; a person edits it and presses Send — nothing is sent on its own.',
     when_off: 'Suggest reply shows an error saying AI is unavailable; replies can still be written and sent by hand.',
   },
+  'marketing.chat_score': {
+    label: 'Social chat score',
+    module: 'Marketing',
+    description: 'Scores each direct-message chat from 0 to 100 and says what it is (a hot lead, interest, support, a complaint, general talk or spam).',
+    when_off: 'Chats are listed without a score; Score again says AI is unavailable.',
+  },
+  'marketing.chat_summary': {
+    label: 'Social chat review',
+    module: 'Marketing',
+    description: 'Reviews the direct messages of a day or any dates in Marketing › Direct Messages: what was talked about, what is owed and what to do tomorrow.',
+    when_off: MARKETING_ERROR,
+  },
   'marketing.outreach_draft': {
     label: 'Outreach step draft',
     module: 'Marketing',

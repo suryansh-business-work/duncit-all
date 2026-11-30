@@ -22040,6 +22040,8 @@ export type Mutation = {
   createSlotTemplate: SlotTemplate;
   /** Add an auto-reply rule. Refused with BAD_USER_INPUT for a keyword that is a stop or start keyword, or an account that cannot message. */
   createSocialAutoReplyRule: SocialAutoReplyRule;
+  /** Ask the AI to review the chats of a period. Refused with NOTHING_TO_REVIEW when there are no messages. */
+  createSocialChatSummary: SocialChatSummary;
   createSomethingForYouItem: SomethingForYouItem;
   createSurvey: Survey;
   createTeamStructureShare: TeamStructureShare;
@@ -22299,6 +22301,8 @@ export type Mutation = {
   /** Delete a rule. The replies it already made stay in Activity. */
   deleteSocialAutoReplyRule: Scalars['Boolean']['output'];
   deleteSocialIdea: Scalars['Boolean']['output'];
+  /** Delete a message we sent, on a network whose API allows it (X: the account's own copy). Refused with NOT_SUPPORTED elsewhere. */
+  deleteSocialMessage: SocialConversationThread;
   deleteSomethingForYouItem: Scalars['Boolean']['output'];
   /** Take back your own message. The row stays; the words go. */
   deleteStaffMessage: StaffMessage;
@@ -22459,6 +22463,8 @@ export type Mutation = {
   enrollLeads: OutreachEnrollResult;
   /** Erase every recorded click for one link. The link and its lifetime count stay. */
   eraseShortLinkClicks: Scalars['Int']['output'];
+  /** The chats of a period as a CSV, JSON or text file. Holds people's private messages: every export is logged. Refused with NOTHING_TO_EXPORT when there are no messages. */
+  exportSocialChats: SocialChatExport;
   expressGigInterest: GigJob;
   /** Reel Studio's browser tab: the export failed, with the reason. */
   failReelExport: ReelExport;
@@ -23578,6 +23584,8 @@ export type Mutation = {
   schedulePodPromo: PodPromo;
   /** Review a prompt with ChatGPT. Returns the stored review while the body is unchanged, unless force is true. */
   scoreAiPrompt: AiPromptQuality;
+  /** Ask the AI to read a chat again and score it. */
+  scoreSocialConversation: SocialConversationThread;
   seedSuperAdmin: SeedAdminResult;
   /** Send a WhatsApp template campaign message through AiSensy. */
   sendAisensyCampaign: AisensySendResult;
@@ -23620,6 +23628,8 @@ export type Mutation = {
   sendRentalRefund: RentalBookingDetail;
   /** Post a message to a Slack channel (full message surface). */
   sendSlackMessage: SlackSendResult;
+  /** Send words, a file or a place into a chat. Refused with BAD_USER_INPUT for a file the network does not take, WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission. */
+  sendSocialChatMessage: SocialConversationThread;
   /** Send a direct message. Refused with WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission or a linked Page. */
   sendSocialMessage: SocialConversationThread;
   /** Send a message, a file, or both. Text may be empty when a file comes with it. */
@@ -26237,6 +26247,11 @@ export type MutationCreateSocialAutoReplyRuleArgs = {
 };
 
 
+export type MutationCreateSocialChatSummaryArgs = {
+  input: SocialChatSummaryInput;
+};
+
+
 export type MutationCreateSomethingForYouItemArgs = {
   input: SomethingForYouInput;
 };
@@ -27012,6 +27027,11 @@ export type MutationDeleteSocialIdeaArgs = {
 };
 
 
+export type MutationDeleteSocialMessageArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteSomethingForYouItemArgs = {
   item_id: Scalars['ID']['input'];
 };
@@ -27419,6 +27439,11 @@ export type MutationEnrollLeadsArgs = {
 
 export type MutationEraseShortLinkClicksArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationExportSocialChatsArgs = {
+  input: SocialChatExportInput;
 };
 
 
@@ -29561,6 +29586,11 @@ export type MutationScoreAiPromptArgs = {
 };
 
 
+export type MutationScoreSocialConversationArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationSendAisensyCampaignArgs = {
   input: SendAisensyCampaignInput;
 };
@@ -29659,6 +29689,11 @@ export type MutationSendRentalRefundArgs = {
 
 export type MutationSendSlackMessageArgs = {
   input: SendSlackMessageInput;
+};
+
+
+export type MutationSendSocialChatMessageArgs = {
+  input: SendSocialChatMessageInput;
 };
 
 
@@ -42625,6 +42660,16 @@ export type Query = {
   socialAutoReplyRulesTable: SocialAutoReplyRuleTablePage;
   /** Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network. */
   socialCalendar: Array<SocialCalendarItem>;
+  /** Every network's direct messages: supported or not, connected or not, and what a chat there can carry. */
+  socialChatChannels: Array<SocialChatChannel>;
+  /** The social chats of a lead or user: matched by handle, by a phone or email they wrote, or through their Marketing lead. */
+  socialChatHistory: Array<SocialChatMatch>;
+  /** The messages of one of those chats, oldest first (the latest 200). */
+  socialChatHistoryThread: Array<SocialMessage>;
+  /** Who opened the links in one message: each tracked link with its clicks, countries, devices and platforms. */
+  socialChatLinkInsights: Array<SocialChatLinkInsight>;
+  /** The AI reviews kept, newest first: one chat's when conversation_id is given, else a network's (at most 50). */
+  socialChatSummaries: Array<SocialChatSummary>;
   socialCommentsTable: SocialCommentTablePage;
   socialConversation: SocialConversationThread;
   /** Every DM conversation from every connected account, latest first; view pins a summary card's slice. */
@@ -47528,6 +47573,31 @@ export type QuerySocialCalendarArgs = {
 };
 
 
+export type QuerySocialChatHistoryArgs = {
+  id: Scalars['ID']['input'];
+  subject: SocialChatSubject;
+};
+
+
+export type QuerySocialChatHistoryThreadArgs = {
+  conversation_id: Scalars['ID']['input'];
+  id: Scalars['ID']['input'];
+  subject: SocialChatSubject;
+};
+
+
+export type QuerySocialChatLinkInsightsArgs = {
+  message_id: Scalars['ID']['input'];
+};
+
+
+export type QuerySocialChatSummariesArgs = {
+  conversation_id?: InputMaybe<Scalars['ID']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  platform?: InputMaybe<SocialPlatform>;
+};
+
+
 export type QuerySocialCommentsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -51165,6 +51235,16 @@ export type SendSlackMessageInput = {
   username?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** Words, a file, a place, or any of them together; at least one. */
+export type SendSocialChatMessageInput = {
+  attachment?: InputMaybe<SocialChatAttachmentInput>;
+  conversation_id: Scalars['ID']['input'];
+  /** Goes as a map link. */
+  location?: InputMaybe<SocialChatLocationInput>;
+  /** Links in it go out as tracked duncit.com links. */
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type SendWaCampaignInput = {
   audience: WaCampaignAudience;
   /** AUDIENCE_LIST audience only — the saved Target Audience list. */
@@ -52211,6 +52291,219 @@ export type SocialCalendarKind =
   | 'PLANNED'
   | 'PUBLISHED';
 
+export type SocialChatAccount = {
+  __typename?: 'SocialChatAccount';
+  avatar_url: Scalars['String']['output'];
+  handle: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** The messaging permission this connection lacks; null when it has it. */
+  missing_permission?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Connected, not expired and allowed to message. */
+  ready: Scalars['Boolean']['output'];
+  status: SocialAccountStatus;
+};
+
+export type SocialChatAttachmentInput = {
+  kind: SocialChatAttachmentKind;
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** The file's address in the Duncit media store (upload it first). */
+  url: Scalars['String']['input'];
+};
+
+/** What a file sent in a chat is. */
+export type SocialChatAttachmentKind =
+  | 'AUDIO'
+  | 'FILE'
+  | 'IMAGE'
+  | 'VIDEO';
+
+export type SocialChatAttachmentRule = {
+  __typename?: 'SocialChatAttachmentRule';
+  /** File extensions the network takes, without the dot. */
+  extensions: Array<Scalars['String']['output']>;
+  kind: SocialChatAttachmentKind;
+  max_bytes: Scalars['Int']['output'];
+};
+
+/** One network's direct messages: whether its API has them, whether a connected account may use them, and what a chat there can carry. */
+export type SocialChatChannel = {
+  __typename?: 'SocialChatChannel';
+  accounts: Array<SocialChatAccount>;
+  attachments: Array<SocialChatAttachmentRule>;
+  /** A message we sent can be deleted on the network. */
+  can_delete: Scalars['Boolean']['output'];
+  /** A message we sent can be edited on the network; no network's API allows it today. */
+  can_edit: Scalars['Boolean']['output'];
+  /** Supported, and at least one connected account is ready: only then does its chat open. */
+  enabled: Scalars['Boolean']['output'];
+  /** The longest message, in characters; 0 where there are no messages. */
+  max_length: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  platform: SocialPlatform;
+  /** The network's API gives this integration direct messages at all. */
+  supported: Scalars['Boolean']['output'];
+  /** Chats with something unread. */
+  unread: Scalars['Int']['output'];
+  /** Replies close a set time after the person last wrote (Meta's window). */
+  windowed: Scalars['Boolean']['output'];
+};
+
+export type SocialChatExport = {
+  __typename?: 'SocialChatExport';
+  content: Scalars['String']['output'];
+  conversations: Scalars['Int']['output'];
+  filename: Scalars['String']['output'];
+  messages: Scalars['Int']['output'];
+  mime_type: Scalars['String']['output'];
+  /** More than 20,000 messages: the latest 20,000 are in the file. */
+  truncated: Scalars['Boolean']['output'];
+};
+
+export type SocialChatExportFormat =
+  | 'CSV'
+  | 'JSON'
+  | 'TXT';
+
+export type SocialChatExportInput = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+  conversation_id?: InputMaybe<Scalars['ID']['input']>;
+  format: SocialChatExportFormat;
+  /** CUSTOM only: the first day, yyyy-MM-dd. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  period: SocialChatPeriod;
+  platform?: InputMaybe<SocialPlatform>;
+  /** CUSTOM only: the last day, yyyy-MM-dd. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SocialChatHotChat = {
+  __typename?: 'SocialChatHotChat';
+  conversation_id: Scalars['ID']['output'];
+  person: Scalars['String']['output'];
+  why: Scalars['String']['output'];
+};
+
+/** What the AI read a chat as. */
+export type SocialChatLabel =
+  | 'COMPLAINT'
+  | 'GENERAL'
+  | 'HOT_LEAD'
+  | 'INTERESTED'
+  | 'SPAM'
+  | 'SUPPORT';
+
+/** A link in a message we sent, and the tracked duncit.com link it went out as. */
+export type SocialChatLink = {
+  __typename?: 'SocialChatLink';
+  clicks: Scalars['Int']['output'];
+  /** The short link's id, as Short Links and External Links list it. */
+  id: Scalars['ID']['output'];
+  last_clicked_at?: Maybe<Scalars['String']['output']>;
+  short_url: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type SocialChatLinkInsight = {
+  __typename?: 'SocialChatLinkInsight';
+  link: SocialChatLink;
+  stats: ShortLinkStats;
+};
+
+export type SocialChatLocation = {
+  __typename?: 'SocialChatLocation';
+  label: Scalars['String']['output'];
+  latitude: Scalars['Float']['output'];
+  longitude: Scalars['Float']['output'];
+};
+
+export type SocialChatLocationInput = {
+  /** A short name for the place. */
+  label?: InputMaybe<Scalars['String']['input']>;
+  latitude: Scalars['Float']['input'];
+  longitude: Scalars['Float']['input'];
+};
+
+/** One social chat of a lead or user, on their Chats tab. */
+export type SocialChatMatch = {
+  __typename?: 'SocialChatMatch';
+  account_name: Scalars['String']['output'];
+  chat_label?: Maybe<SocialChatLabel>;
+  chat_score?: Maybe<Scalars['Int']['output']>;
+  chat_score_reason: Scalars['String']['output'];
+  conversation_id: Scalars['ID']['output'];
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  last_message_text: Scalars['String']['output'];
+  matched_on: Array<SocialChatMatchField>;
+  participant: SocialConversationParticipant;
+  platform: SocialPlatform;
+  status: SocialInboxStatus;
+};
+
+/** What tied a chat to the person: the handle on their record, a phone or email they wrote in the chat, or the Marketing lead the chat was linked to. */
+export type SocialChatMatchField =
+  | 'EMAIL'
+  | 'HANDLE'
+  | 'MARKETING_LEAD'
+  | 'PHONE';
+
+/** The days a chat review or export covers, in the admin's time zone. CUSTOM takes from and to. */
+export type SocialChatPeriod =
+  | 'ALL'
+  | 'CUSTOM'
+  | 'LAST_7_DAYS'
+  | 'LAST_30_DAYS'
+  | 'TODAY'
+  | 'YESTERDAY';
+
+/** Whose chats a Chats tab shows: a user, one of the five CRM lead kinds, or a WhatsApp lead. */
+export type SocialChatSubject =
+  | 'COMMUNITY_LEAD'
+  | 'CREATOR_LEAD'
+  | 'ECOMM_LEAD'
+  | 'HOST_LEAD'
+  | 'USER'
+  | 'VENUE_LEAD'
+  | 'WA_LEAD';
+
+/** An AI review of the chats of a period, kept. */
+export type SocialChatSummary = {
+  __typename?: 'SocialChatSummary';
+  account_id?: Maybe<Scalars['ID']['output']>;
+  complaints: Array<Scalars['String']['output']>;
+  conversation_id?: Maybe<Scalars['ID']['output']>;
+  conversations: Scalars['Int']['output'];
+  created_at: Scalars['String']['output'];
+  created_by_name: Scalars['String']['output'];
+  /** What is still owed to someone. */
+  follow_ups: Array<Scalars['String']['output']>;
+  from: Scalars['String']['output'];
+  highlights: Array<Scalars['String']['output']>;
+  /** The chats worth acting on now. */
+  hot_chats: Array<SocialChatHotChat>;
+  id: Scalars['ID']['output'];
+  messages: Scalars['Int']['output'];
+  overview: Scalars['String']['output'];
+  period: SocialChatPeriod;
+  platform?: Maybe<SocialPlatform>;
+  questions: Array<Scalars['String']['output']>;
+  to: Scalars['String']['output'];
+  /** What to do tomorrow. */
+  tomorrow_plan: Array<Scalars['String']['output']>;
+};
+
+/** Which chats and which days. Leave platform, account_id and conversation_id out for every chat. */
+export type SocialChatSummaryInput = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+  conversation_id?: InputMaybe<Scalars['ID']['input']>;
+  /** CUSTOM only: the first day, yyyy-MM-dd. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  period: SocialChatPeriod;
+  platform?: InputMaybe<SocialPlatform>;
+  /** CUSTOM only: the last day, yyyy-MM-dd. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type SocialComment = {
   __typename?: 'SocialComment';
   account_id: Scalars['ID']['output'];
@@ -52287,6 +52580,12 @@ export type SocialConversation = {
   ai_status: SocialAiStatus;
   assigned_name?: Maybe<Scalars['String']['output']>;
   assigned_user_id?: Maybe<Scalars['ID']['output']>;
+  chat_label?: Maybe<SocialChatLabel>;
+  /** 0-100: how much the chat is worth acting on, read by the AI; null until it has been read. */
+  chat_score?: Maybe<Scalars['Int']['output']>;
+  /** Why, in one sentence. */
+  chat_score_reason: Scalars['String']['output'];
+  chat_scored_at?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   /** The Instagram Leads lead this person was matched to. */
   ig_lead_id?: Maybe<Scalars['ID']['output']>;
@@ -52649,10 +52948,16 @@ export type SocialMessage = {
   attachments: Array<SocialMessageAttachment>;
   /** Sent by an auto-reply rule, not a person. */
   automated: Scalars['Boolean']['output'];
+  can_delete: Scalars['Boolean']['output'];
+  /** When our copy was deleted on the network; the words are gone from here too. */
+  deleted_at?: Maybe<Scalars['String']['output']>;
   direction: SocialMessageDirection;
   /** Why the network refused it, in plain words; empty when it did not. */
   error: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  /** The tracked links in it, with how often each was opened. */
+  links: Array<SocialChatLink>;
+  location?: Maybe<SocialChatLocation>;
   sent_at?: Maybe<Scalars['String']['output']>;
   sent_by_name: Scalars['String']['output'];
   status: SocialMessageStatus;
@@ -52663,6 +52968,8 @@ export type SocialMessage = {
 
 export type SocialMessageAttachment = {
   __typename?: 'SocialMessageAttachment';
+  /** The file's own name when we sent it; empty otherwise. */
+  name: Scalars['String']['output'];
   type: Scalars['String']['output'];
   url: Scalars['String']['output'];
 };
@@ -53078,6 +53385,8 @@ export type SocialSettings = {
   opt_out_keywords: Array<Scalars['String']['output']>;
   /** Hours between two scheduled reads of an account: the fallback when a webhook was missed (1-24). */
   sync_every_hours: Scalars['Int']['output'];
+  /** Connect asks X for the DM permissions too. Turn on only once the X app is allowed Read and write and Direct message, then reconnect the account. */
+  x_direct_messages: Scalars['Boolean']['output'];
 };
 
 export type SocialSettingsInput = {
@@ -53095,6 +53404,8 @@ export type SocialSettingsInput = {
   opt_in_keywords: Array<Scalars['String']['input']>;
   opt_out_keywords: Array<Scalars['String']['input']>;
   sync_every_hours: Scalars['Int']['input'];
+  /** Omitted (older clients) keeps the saved value. */
+  x_direct_messages?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** One field of the app's entry form under Settings › Integrations, named as the form names it. Never its value. */

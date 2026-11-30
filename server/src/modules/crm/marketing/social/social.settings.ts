@@ -40,6 +40,8 @@ export interface SocialSettings {
   ai_reply_guidelines: string;
   /** Whether a person may reply from 24 hours to 7 days on Meta's HUMAN_AGENT tag (the app must be approved for it). */
   human_agent_replies: boolean;
+  /** Whether Connect asks X for the DM permissions (the X app must be allowed "Read and write and Direct message"). */
+  x_direct_messages: boolean;
 }
 
 export const SOCIAL_SETTINGS_DEFAULTS: Readonly<SocialSettings> = {
@@ -56,6 +58,7 @@ export const SOCIAL_SETTINGS_DEFAULTS: Readonly<SocialSettings> = {
   auto_reply_requires_approval: true,
   ai_reply_guidelines: '',
   human_agent_replies: false,
+  x_direct_messages: false,
 };
 
 const MAX_KEYWORDS = 20;
@@ -81,6 +84,7 @@ export const socialSettingsInput = z
     ai_reply_guidelines: z.string().trim().max(2000),
     // Optional: a client from before this setting leaves the saved value as it is.
     human_agent_replies: z.boolean().nullish(),
+    x_direct_messages: z.boolean().nullish(),
   })
   .strict();
 
@@ -100,6 +104,7 @@ const settingsSchema = new Schema(
     auto_reply_requires_approval: { type: Boolean, default: SOCIAL_SETTINGS_DEFAULTS.auto_reply_requires_approval },
     ai_reply_guidelines: { type: String, default: SOCIAL_SETTINGS_DEFAULTS.ai_reply_guidelines },
     human_agent_replies: { type: Boolean, default: SOCIAL_SETTINGS_DEFAULTS.human_agent_replies },
+    x_direct_messages: { type: Boolean, default: SOCIAL_SETTINGS_DEFAULTS.x_direct_messages },
     updated_by: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -147,8 +152,12 @@ export async function saveSocialSettings(input: unknown, userId: string): Promis
     const issue = parsed.error.issues[0];
     badInput(`${issue?.path.join('.') || 'settings'}: ${issue?.message ?? 'invalid value'}`);
   }
-  const { human_agent_replies: humanAgent, ...rest } = parsed.data;
-  const settings = humanAgent === undefined || humanAgent === null ? rest : { ...rest, human_agent_replies: humanAgent };
+  const { human_agent_replies: humanAgent, x_direct_messages: xDirectMessages, ...rest } = parsed.data;
+  const settings = {
+    ...rest,
+    ...(typeof humanAgent === 'boolean' ? { human_agent_replies: humanAgent } : {}),
+    ...(typeof xDirectMessages === 'boolean' ? { x_direct_messages: xDirectMessages } : {}),
+  };
   const assignee = settings.default_assignee_user_id;
   if (assignee && !(await allUsersExist([assignee]))) badInput('default_assignee_user_id: the assignee is not a known user');
   const overlap = settings.opt_out_keywords.filter((word) => settings.opt_in_keywords.includes(word));

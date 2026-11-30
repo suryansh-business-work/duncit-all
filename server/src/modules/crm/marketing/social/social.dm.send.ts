@@ -1,17 +1,23 @@
 import { GraphQLError } from 'graphql';
 import { isValidObjectId } from 'mongoose';
+import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { userActor, withRun, type RunActor } from '../runs/marketingRun.service';
 import { READERS } from './providers';
-import { messagingPageOf, sendPageMessage } from './providers/meta.messaging';
-import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc } from './social.conversation.model';
+import { messagingPageOf } from './providers/meta.messaging';
+import { sendChat } from './providers/messaging';
+import { deleteXMessage } from './providers/x.messaging';
+import { canDeleteMessage } from './social.chat.channels';
+import { checkContent, partsOf, type ChatContent, type ChatPart } from './social.chat.content';
+import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc, type SocialMessageDoc } from './social.conversation.model';
 import { socialCredentials } from './social.credentials';
 import { recordDm } from './social.dm.ingest';
 import { mapSendError } from './social.errors';
 import { SocialAccountModel } from './social.model';
 import { loadSocialSettings } from './social.settings';
 import { freshHandle, type AccountWithTokens } from './social.sync';
-import type { SocialAppCredentials, SocialPlatform } from './social.types';
-import { DM_LIMIT, messagingWindow, missingDmPermission, sendTerms, type SendTerms } from './social.window';
+import type { SocialAppCredentials } from './social.types';
+import { isWindowed, missingDmPermission, sendTerms, windowOn, type SendTerms } from './social.window';
 
 /**
  * A direct message from the Inbox (or an auto-reply rule), checked on the
@@ -20,7 +26,8 @@ import { DM_LIMIT, messagingWindow, missingDmPermission, sendTerms, type SendTer
  * — never a cold DM), the account holds the messaging permission and is linked
  * to a Page, and no other send to this conversation is in flight. Every send
  * is a MarketingRun (Activity shows who sent what and what Meta said); the
- * message is kept in the thread whichever way it went, without a token.
+ * message is kept in the thread whichever way it went, without a token. What
+ * a send may carry, and the messages it becomes, is social.chat.content.ts.
  */
 /** A send stuck longer than this (a crash mid-send) no longer blocks the next one. */
 const LOCK_MS = 2 * 60_000;
@@ -52,21 +59,14 @@ interface Prepared {
   creds: SocialAppCredentials;
 }
 
-/** The (trimmed) message has words and fits the network it goes to — checked before anything reaches Meta. */
-export function checkDmText(text: string, platform: SocialPlatform): void {
-  if (!text) refuse('BAD_USER_INPUT', 'Write the message first.');
-  const limit = DM_LIMIT[platform] ?? 1000;
-  if ([...text].length > limit) refuse('BAD_USER_INPUT', `A message on ${platform} is at most ${limit} characters.`);
-}
-
-async function prepare(id: string, text: string, sender: DmSender): Promise<Prepared> {
+async function prepare(id: string, content: ChatContent, sender: DmSender): Promise<Prepared> {
   const conversation = isValidObjectId(id) ? await SocialConversationModel.findById(id).lean<SocialConversationDoc>() : null;
   if (!conversation) refuse('NOT_FOUND', 'Conversation not found');
-  checkDmText(text, conversation.platform);
+  checkContent(content, conversation.platform);
   const automated = Boolean(sender.automation_rule_id);
   if (automated && conversation.opted_out) refuse('OPTED_OUT', 'This person opted out of automated messages.');
   const { human_agent_replies: humanAgent } = await loadSocialSettings();
-  const terms = sendTerms(messagingWindow(conversation.last_inbound_at, Date.now(), humanAgent), automated);
+  const terms = sendTerms(windowOn(conversation.platform, conversation.last_inbound_at, Date.now(), humanAgent), automated);
   if (!terms) refuse('WINDOW_CLOSED', windowClosedReason(automated, humanAgent));
   return { conversation, terms, ...(await messagingAccount(conversation.account_id)) };
 }
@@ -84,7 +84,7 @@ export async function messagingAccount(accountId: string): Promise<{ account: Ac
   if (account.status === 'EXPIRED') refuse('BAD_USER_INPUT', 'This account needs reconnecting in Social Accounts before it can send messages.');
   const missing = missingDmPermission(account);
   if (missing) refuse('NOT_CONFIGURED', `Sending messages needs the ${missing} permission. Reconnect the account to grant it.`);
-  if (!messagingPageOf({ ...account, meta: (account.meta ?? {}) as Record<string, string> })) {
+  if (isWindowed(account.platform) && !messagingPageOf({ ...account, meta: (account.meta ?? {}) as Record<string, string> })) {
     refuse('NOT_CONFIGURED', 'Messaging needs this Instagram account to be linked to a Facebook Page. Link it in Meta, then reconnect.');
   }
   const creds = await socialCredentials(account.provider, account.env_entry_id);
@@ -115,7 +115,9 @@ export async function actorOf(sender: Pick<DmSender, 'user'>): Promise<RunActor>
   return { kind: 'AGENT', name: 'Auto-reply' };
 }
 
-async function deliver(prepared: Prepared, text: string, actor: RunActor, parentRunId?: string) {
+const summaryOf = (message: ChatPart): string => (message.attachment ? `[${message.attachment.type}] ${message.attachment.url}` : message.text).slice(0, 200);
+
+async function deliver(prepared: Prepared, message: ChatPart, actor: RunActor, parentRunId?: string) {
   const { conversation, account, terms, creds } = prepared;
   const who = conversation.participant.username || conversation.participant.name || 'a person';
   return withRun(
@@ -132,9 +134,10 @@ async function deliver(prepared: Prepared, text: string, actor: RunActor, parent
         `Direct message · ${account.name || account.handle || String(account._id)}`,
         async () => {
           const handle = await freshHandle(account, READERS[account.platform], creds);
-          return sendPageMessage(handle, { id: conversation.participant.external_id }, { text, ...terms }, creds);
+          const outgoing = { text: message.text, ...terms, ...(message.attachment ? { attachment: message.attachment } : {}) };
+          return sendChat(handle, conversation.participant.external_id, outgoing, creds);
         },
-        { tool: `${account.platform.toLowerCase()}.message`, input_summary: text.slice(0, 200), summarize: (result) => result.external_id }
+        { tool: `${account.platform.toLowerCase()}.message`, input_summary: summaryOf(message), summarize: (result) => result.external_id }
       )
   );
 }
@@ -144,40 +147,73 @@ async function deliver(prepared: Prepared, text: string, actor: RunActor, parent
  * that could refuse was checked in prepare(); what fails here is the network's
  * answer (or no answer). A dead token marks the account for reconnecting.
  */
-async function deliverOrRefuse(prepared: Prepared, text: string, sender: DmSender, actor: RunActor, keepFailure: (message: string) => Promise<void>) {
+async function deliverOrRefuse(prepared: Prepared, message: ChatPart, sender: DmSender, actor: RunActor, keepFailure: (message: string) => Promise<void>) {
   try {
-    return await deliver(prepared, text, actor, sender.parent_run_id);
+    return await deliver(prepared, message, actor, sender.parent_run_id);
   } catch (error) {
-    const message = await sendFailure(prepared.account, error);
-    await keepFailure(message);
-    return refuse('SEND_FAILED', `The message was not sent — ${message}`);
+    const reason = await sendFailure(prepared.account, error);
+    await keepFailure(reason);
+    return refuse('SEND_FAILED', `The message was not sent — ${reason}`);
   }
 }
 
-export async function sendDirectMessage(id: string, rawText: string, sender: DmSender) {
-  const text = rawText.trim();
-  const prepared = await prepare(id, text, sender);
-  if (!(await lock(id))) refuse('CONFLICT', 'A message to this person is already being sent.');
-  const actor = await actorOf(sender);
+/** Send one message and keep it in the thread, sent or refused. */
+async function sendPart(prepared: Prepared, message: ChatPart, sender: DmSender, actor: RunActor): Promise<void> {
+  const conversationId = String(prepared.conversation._id);
   const base = {
     account_id: String(prepared.account._id),
     platform: prepared.conversation.platform,
     participant_id: prepared.conversation.participant.external_id,
     direction: 'OUT' as const,
-    text,
+    text: message.text,
+    attachments: message.attachment ? [{ ...message.attachment, name: message.attachmentName }] : [],
+    links: message.links,
+    location: message.location,
     sent_by_user_id: actor.id ?? '',
     sent_by_name: actor.name ?? '',
     automation_rule_id: sender.automation_rule_id ?? '',
     tag: prepared.terms.tag,
   };
+  const sent = await deliverOrRefuse(prepared, message, sender, actor, async (reason) => {
+    await SocialMessageModel.create({ ...base, conversation_id: conversationId, external_id: '', sent_at: new Date(), status: 'FAILED', error: reason });
+  });
+  // Stored under the network's id, so the echo the webhook brings back is the same message.
+  await recordDm({ ...base, external_id: sent.external_id, sent_at: new Date() });
+}
+
+/** Send words, a file or a place into a conversation; the first part the network refuses stops the rest. */
+export async function sendChatMessage(id: string, content: ChatContent, sender: DmSender): Promise<void> {
+  const prepared = await prepare(id, content, sender);
+  if (!(await lock(id))) refuse('CONFLICT', 'A message to this person is already being sent.');
   try {
-    const sent = await deliverOrRefuse(prepared, text, sender, actor, async (message) => {
-      await SocialMessageModel.create({ ...base, conversation_id: id, external_id: '', sent_at: new Date(), status: 'FAILED', error: message });
-    });
-    // Stored under Meta's id, so the echo the webhook brings back is the same message.
-    await recordDm({ ...base, external_id: sent.external_id, sent_at: new Date() });
+    const actor = await actorOf(sender);
+    const parts = await partsOf(content, prepared.conversation, sender.user?.id ?? null);
+    await inSequence(parts, (message) => sendPart(prepared, message, sender, actor));
     await SocialConversationModel.updateOne({ _id: id }, { $set: { status: 'REPLIED', unread_count: 0 } });
   } finally {
     await SocialConversationModel.updateOne({ _id: id }, { $set: { reply_lock_at: null } });
   }
+}
+
+export const sendDirectMessage = (id: string, text: string, sender: DmSender): Promise<void> => sendChatMessage(id, { text }, sender);
+
+/**
+ * Delete a message of ours on a network whose API allows it (X removes the
+ * account's copy; the person keeps theirs). The row stays, marked with who
+ * deleted it. Resolves to the conversation it was in.
+ */
+export async function deleteSentMessage(messageId: string, user: { id: string }): Promise<string> {
+  const message = isValidObjectId(messageId) ? await SocialMessageModel.findById(messageId).lean<SocialMessageDoc>() : null;
+  const conversation = message ? await SocialConversationModel.findById(message.conversation_id).lean<SocialConversationDoc>() : null;
+  if (!message || !conversation) refuse('NOT_FOUND', 'Message not found');
+  if (!canDeleteMessage(conversation.platform, message)) refuse('NOT_SUPPORTED', `${conversation.platform} does not let this message be deleted from here.`);
+  const { account, creds } = await messagingAccount(conversation.account_id);
+  try {
+    await deleteXMessage(await freshHandle(account, READERS[account.platform], creds), message.external_id);
+  } catch (error) {
+    refuse('DELETE_FAILED', `The message was not deleted — ${await sendFailure(account, error)}`);
+  }
+  await SocialMessageModel.updateOne({ _id: messageId }, { $set: { deleted_at: new Date(), deleted_by: user.id } });
+  logs.server.info('social-inbox', 'deleteMessage', { message_id: messageId, conversation_id: message.conversation_id, by: user.id });
+  return message.conversation_id;
 }

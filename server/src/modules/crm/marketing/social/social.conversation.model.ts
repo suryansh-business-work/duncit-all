@@ -1,6 +1,7 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
 import {
   SOCIAL_AI_STATUSES,
+  SOCIAL_CHAT_LABELS,
   SOCIAL_INBOX_STATUSES,
   SOCIAL_MESSAGE_DIRECTIONS,
   SOCIAL_MESSAGE_STATUSES,
@@ -49,6 +50,14 @@ const conversationSchema = new Schema(
     ai_sentiment: { type: String, enum: [...SOCIAL_SENTIMENTS, null], default: null },
     ai_severity: { type: String, enum: [...SOCIAL_SEVERITIES, null], default: null },
     ai_reason: { type: String, default: '' },
+    // The chat's score (0-100: how much it is worth acting on) and what it is, read by the AI (social.chat.score.ts).
+    chat_score: { type: Number, default: null, index: true },
+    chat_label: { type: String, enum: [...SOCIAL_CHAT_LABELS, null], default: null },
+    chat_score_reason: { type: String, default: '' },
+    chat_scored_at: { type: Date, default: null },
+    // Emails and phone keys the person wrote in the chat: what a CRM lead or a user is matched on (social.chat.match.ts).
+    contact_emails: { type: [String], default: [], index: true },
+    contact_phones: { type: [String], default: [], index: true },
     opted_out: { type: Boolean, default: false },
     /** The Instagram Leads / Marketing lead this person was matched to, when one was. */
     ig_lead_id: { type: Schema.Types.ObjectId, ref: 'IgLead', default: null },
@@ -61,7 +70,21 @@ const conversationSchema = new Schema(
 // One conversation per person per account, however the first message arrived.
 conversationSchema.index({ account_id: 1, 'participant.external_id': 1 }, { unique: true });
 
-const attachmentSchema = new Schema({ type: { type: String, default: '' }, url: { type: String, default: '' } }, { _id: false });
+const attachmentSchema = new Schema(
+  { type: { type: String, default: '' }, url: { type: String, default: '' }, name: { type: String, default: '' } },
+  { _id: false }
+);
+
+/** A link of ours in a message we sent: what was typed, and the short link it went out as. */
+const linkSchema = new Schema(
+  { url: { type: String, required: true }, short_url: { type: String, required: true }, short_link_id: { type: String, required: true } },
+  { _id: false }
+);
+
+const locationSchema = new Schema(
+  { latitude: { type: Number, required: true }, longitude: { type: Number, required: true }, label: { type: String, default: '' } },
+  { _id: false }
+);
 
 /**
  * One message in a conversation. `external_id` is the network's message id
@@ -85,6 +108,13 @@ const messageSchema = new Schema(
     automation_rule_id: { type: String, default: '' },
     /** HUMAN_AGENT when it went out on Meta's human agent tag (24 h – 7 days). */
     tag: { type: String, default: '' },
+    /** The tracked links in it (social.chat.links.ts). */
+    links: { type: [linkSchema], default: [] },
+    /** A place sent as a map link. */
+    location: { type: locationSchema, default: null },
+    /** When our copy was deleted on the network, and by whom; the row stays for the record. */
+    deleted_at: { type: Date, default: null },
+    deleted_by: { type: String, default: '' },
   },
   { timestamps }
 );

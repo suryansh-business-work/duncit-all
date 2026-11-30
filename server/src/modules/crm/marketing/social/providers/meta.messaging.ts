@@ -27,11 +27,22 @@ export function messagingPageOf(account: Pick<SocialAccountHandle, 'platform' | 
 /** Who a message goes to: a person by their scoped id, or a commenter by the comment (a private reply). */
 export type MessageRecipient = { id: string } | { comment_id: string };
 
+/** A file Meta fetches from its address and shows in the chat. */
+export interface OutgoingAttachment {
+  type: 'image' | 'video' | 'audio' | 'file';
+  url: string;
+}
+
 export interface OutgoingMessage {
   text: string;
+  /** Sent in place of the text: Meta takes one or the other in a message. */
+  attachment?: OutgoingAttachment;
   messaging_type: 'RESPONSE' | 'MESSAGE_TAG';
   tag: '' | 'HUMAN_AGENT';
 }
+
+const bodyOf = ({ text, attachment }: OutgoingMessage) =>
+  attachment ? { attachment: { type: attachment.type, payload: { url: attachment.url } } } : { text };
 
 export async function sendPageMessage(
   account: SocialAccountHandle,
@@ -43,7 +54,7 @@ export async function sendPageMessage(
   if (!page) throw new SocialApiError(FACEBOOK_SERVICE, 400, 'this account is not linked to a Facebook Page, which messaging needs', false);
   const sent = await graphPost<{ message_id?: string; recipient_id?: string }>(creds.version, `/${page}/messages`, account.access_token, {
     recipient: JSON.stringify(recipient),
-    message: JSON.stringify({ text: message.text }),
+    message: JSON.stringify(bodyOf(message)),
     messaging_type: message.messaging_type,
     ...(message.tag ? { tag: message.tag } : {}),
   });

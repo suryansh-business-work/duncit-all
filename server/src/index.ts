@@ -540,6 +540,9 @@ async function bootstrap() {
   await safeSeed('socialInbox', async () => {
     const { migrateSocialInbox } = await import('@modules/crm/marketing/social/social.inbox');
     await migrateSocialInbox();
+    // Chats stored before the Chats tabs get the emails and phones written in them.
+    const { migrateChatContacts } = await import('@modules/crm/marketing/social/social.chat.contacts');
+    await migrateChatContacts();
   });
   // Builds the share-key unique index that makes an automatically minted share
   // link one per thing shared. Without it two people sharing the same pod at

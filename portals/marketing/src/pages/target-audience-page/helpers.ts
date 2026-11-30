@@ -1,3 +1,4 @@
+import type { Translator } from '@duncit/app-settings';
 import type { LocationDoc } from '@duncit/location';
 import type { AudienceMode } from '../audiences-page/mode';
 
@@ -95,6 +96,19 @@ export const PUSH_OPTIONS: Option[] = [
   { value: 'IOS', label: 'iOS' },
   { value: 'WEB', label: 'Web' },
   { value: 'NONE', label: 'Not reachable' },
+];
+
+/** Every platform an account was ever used on, whether or not it still takes a push. */
+export const platformOptions = (t: Translator['t']): Option[] => [
+  { value: 'ANDROID', label: t('marketing.crmAudience.platform.android') },
+  { value: 'IOS', label: t('marketing.crmAudience.platform.ios') },
+  { value: 'WEB', label: t('marketing.crmAudience.platform.web') },
+];
+
+export const genderOptions = (t: Translator['t']): Option[] => [
+  { value: 'FEMALE', label: t('marketing.targetAudience.genderFemale') },
+  { value: 'MALE', label: t('marketing.targetAudience.genderMale') },
+  { value: 'OTHER', label: t('marketing.targetAudience.genderOther') },
 ];
 
 export const VISIBILITY_OPTIONS: Option[] = [

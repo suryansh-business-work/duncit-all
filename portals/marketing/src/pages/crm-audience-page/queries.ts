@@ -12,6 +12,7 @@ export const CRM_AUDIENCE_FIELDS = gql`
       options {
         value
         label
+        lead_types
       }
     }
   }

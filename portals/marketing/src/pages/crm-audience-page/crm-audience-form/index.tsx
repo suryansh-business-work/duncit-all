@@ -2,6 +2,7 @@ export { default as CrmAudienceForm } from './crm-audience.form';
 export {
   MAX_GROUPS,
   MAX_RULES,
+  MAX_SEARCH,
   crmAudienceSchema,
   emptyCrmAudience,
   emptyGroup,

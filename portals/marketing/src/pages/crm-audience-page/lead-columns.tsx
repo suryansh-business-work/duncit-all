@@ -1,7 +1,7 @@
 import { Typography, Box } from '@mui/material';
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import type { Translator } from '@duncit/app-settings';
-import { leadTypeLabel } from './labels';
+import { leadStatus, leadTypeLabel } from './labels';
 import { LEAD_TYPES, type CrmAudienceLead } from './types';
 
 const renderLead = (row: CrmAudienceLead) => (
@@ -27,7 +27,7 @@ export function getLeadColumns(t: Translator['t'], formatDate: (date: Date) => s
       minWidth: 150,
       valueGetter: (row) => leadTypeLabel(t, row.lead_type),
     },
-    { field: 'lead_status', headerName: t('marketing.crmAudience.columnStatus'), type: 'text', minWidth: 130, valueGetter: (row) => row.lead_status },
+    { field: 'lead_status', headerName: t('marketing.crmAudience.columnStatus'), type: 'text', minWidth: 130, valueGetter: (row) => leadStatus(t, row) },
     { field: 'priority', headerName: t('marketing.crmAudience.columnPriority'), type: 'text', width: 120, valueGetter: (row) => row.priority },
     { field: 'quality_score', headerName: t('marketing.crmAudience.columnScore'), type: 'number', width: 130, valueGetter: (row) => row.quality_score ?? EM_DASH },
     { field: 'email', headerName: t('marketing.crmAudience.columnEmail'), type: 'text', sortable: false, filterable: false, minWidth: 190, valueGetter: (row) => row.email || EM_DASH },

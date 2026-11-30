@@ -51,10 +51,12 @@ describe('CrmAudienceForm', () => {
     fireEvent.mouseDown(screen.getByLabelText('Filter'));
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Area' }));
     fireEvent.change(screen.getByLabelText('Value'), { target: { value: ' Baner ' } });
+    fireEvent.change(screen.getByLabelText('Search'), { target: { value: ' cafe ' } });
     next();
     await waitFor(() =>
       expect(onSubmit).toHaveBeenCalledWith({
         lead_types: ['VENUE_LEAD', 'HOST_LEAD'],
+        search: 'cafe',
         match: 'ALL',
         groups: [{ match: 'ALL', rules: [{ field: 'area', op: 'contains', value: 'Baner', values: [] }] }],
       }),

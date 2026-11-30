@@ -29,7 +29,8 @@ export default function CrmListDetail({ list }: Readonly<{ list: AudienceListRow
       {list.lead_types.map((type) => (
         <Chip key={type} size="small" variant="outlined" label={leadTypeLabel(t, type)} />
       ))}
-      {groups.length === 0 && <Chip size="small" variant="outlined" label={t('marketing.targetAudience.noFiltersEveryone')} />}
+      {list.search && <Chip size="small" variant="outlined" label={t('marketing.crmAudience.searchedFor', { vars: { search: list.search } })} />}
+      {groups.length === 0 && !list.search && <Chip size="small" variant="outlined" label={t('marketing.targetAudience.noFiltersEveryone')} />}
       {groups.map((group, index) => (
         <Chip
           key={JSON.stringify(group)}

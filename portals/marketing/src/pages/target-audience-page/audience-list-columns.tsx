@@ -34,8 +34,11 @@ const renderMembers = (row: AudienceListRow) => (
   />
 );
 
+/** A saved search narrows a list as a filter does. */
+const criteriaOf = (row: AudienceListRow): number => row.filters.length + (row.search ? 1 : 0);
+
 const renderCriteria = (row: AudienceListRow) => {
-  const count = row.filters.length;
+  const count = criteriaOf(row);
   if (count === 0) {
     return (
       <Typography variant="body2" sx={{
@@ -76,7 +79,7 @@ function criteriaColumn(kind: AudienceListRow['kind'], t: Translate): DuncitColu
     filterable: false,
     width: 130,
     cellRenderer: renderCriteria,
-    valueGetter: (row) => row.filters.length,
+    valueGetter: criteriaOf,
   };
 }
 

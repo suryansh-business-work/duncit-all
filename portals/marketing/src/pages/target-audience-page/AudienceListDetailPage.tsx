@@ -1,8 +1,10 @@
 import { useQuery } from '@apollo/client/react';
 import { useParams } from 'react-router';
+import { Stack } from '@mui/material';
 import { QueryGuard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
+import AudienceCampaigns from '../campaigns/list/AudienceCampaigns';
 import CrmListDetail from '../crm-audience-page/CrmListDetail';
 import InAppListDetail from './InAppListDetail';
 import { AUDIENCE_LIST } from './queries';
@@ -29,10 +31,14 @@ export default function AudienceListDetailPage() {
       notFoundSeverity="warning"
       spinnerSx={{ p: 6 }}
     >
-      {() => {
-        if (!list) return null;
-        return list.kind === 'CRM' ? <CrmListDetail list={list} /> : <InAppListDetail list={list} />;
-      }}
+      {() =>
+        list && (
+          <Stack spacing={3}>
+            {list.kind === 'CRM' ? <CrmListDetail list={list} /> : <InAppListDetail list={list} />}
+            <AudienceCampaigns listId={list.id} />
+          </Stack>
+        )
+      }
     </QueryGuard>
   );
 }

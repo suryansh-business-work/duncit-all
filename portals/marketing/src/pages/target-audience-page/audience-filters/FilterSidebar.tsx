@@ -15,6 +15,7 @@ import { activeFilterCount } from './buildFilters';
 import {
   AccountSection,
   ActivitySection,
+  CampaignSection,
   LocationSection,
   PeopleSection,
   ReachSection,
@@ -37,6 +38,7 @@ const sections = (t: Translate): { title: string; Body: (p: Readonly<SectionProp
   { title: t('marketing.targetAudience.reachability'), Body: ReachSection },
   { title: t('marketing.targetAudience.account'), Body: AccountSection },
   { title: t('marketing.targetAudience.activity'), Body: ActivitySection },
+  { title: t('marketing.targetAudience.campaigns'), Body: CampaignSection },
 ];
 
 /**

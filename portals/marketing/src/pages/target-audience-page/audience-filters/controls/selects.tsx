@@ -25,7 +25,7 @@ export function MultiSelect({
           renderValue: (selected) => (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {(selected as string[]).map((v) => (
-                <Chip key={v} label={v} size="small" />
+                <Chip key={v} label={options.find((o) => o.value === v)?.label ?? v} size="small" />
               ))}
             </Box>
           ),
@@ -49,9 +49,10 @@ export function SingleSelect({
   options,
   onChange,
 }: Readonly<{ label: string; options: Option[] } & Bound<string>>) {
+  const { t } = useTranslation();
   return (
     <TextField {...SMALL} select label={label} value={value} onChange={(e) => onChange(e.target.value)}>
-      <MenuItem value="">Any</MenuItem>
+      <MenuItem value="">{t('marketing.targetAudience.any')}</MenuItem>
       {options.map((o) => (
         <MenuItem key={o.value} value={o.value}>
           {o.label}
@@ -65,7 +66,7 @@ type Translate = ReturnType<typeof useTranslation>['t'];
 
 const triOptions = (t: Translate): Option[] => [
   { value: 'yes', label: t('marketing.targetAudience.yes') },
-  { value: 'no', label: 'No' },
+  { value: 'no', label: t('marketing.targetAudience.no') },
 ];
 
 /** Unset asks nothing at all, which is not the same as asking for "no". */

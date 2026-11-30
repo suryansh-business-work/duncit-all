@@ -7,6 +7,7 @@ import type { CrmAudienceField } from '../types';
 import GroupCard from './GroupCard';
 import LeadTypesField from './LeadTypesField';
 import MatchSelect from './MatchSelect';
+import SearchField from './SearchField';
 import { MAX_GROUPS, emptyGroup, type CrmAudienceValues } from './crm-audience.types';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
   fields: readonly CrmAudienceField[];
 }
 
-/** Which leads: their types, then groups of filters. The page owns the form, because its preview reads it too. */
+/** Which leads: their types, a search, then groups of filters. The page owns the form, because its preview reads it too. */
 export default function CrmAudienceForm({ form, fields }: Readonly<Props>) {
   const { t } = useTranslation();
   const groups = useFieldArray({ control: form.control, name: 'groups' });
@@ -24,6 +25,7 @@ export default function CrmAudienceForm({ form, fields }: Readonly<Props>) {
     <FormProvider {...form}>
       <Stack spacing={2}>
         <LeadTypesField />
+        <SearchField />
         {groups.fields.length > 1 && <MatchSelect name="match" label={t('marketing.crmAudience.matchGroups')} />}
         {groups.fields.length === 0 && (
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>

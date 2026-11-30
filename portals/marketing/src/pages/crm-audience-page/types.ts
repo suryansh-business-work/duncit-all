@@ -1,5 +1,5 @@
 /** The lead types a CRM audience draws from, as the API names them. */
-export const LEAD_TYPES = ['VENUE_LEAD', 'HOST_LEAD', 'CREATOR_LEAD', 'COMMUNITY_LEAD', 'ECOMM_LEAD'] as const;
+export const LEAD_TYPES = ['VENUE_LEAD', 'HOST_LEAD', 'CREATOR_LEAD', 'COMMUNITY_LEAD', 'ECOMM_LEAD', 'WA_USER_LEAD'] as const;
 export type LeadType = (typeof LEAD_TYPES)[number];
 
 export type RuleMatch = 'ALL' | 'ANY';
@@ -8,6 +8,8 @@ export type FieldKind = 'BOOLEAN' | 'ENUM' | 'TEXT' | 'NUMBER' | 'DATE' | 'ACTIV
 export interface FieldOption {
   value: string;
   label: string;
+  /** The lead types that can have it; none named means every one of the field's. */
+  lead_types?: LeadType[] | null;
 }
 
 /** One thing a CRM audience can be filtered by, as the server describes it. */

@@ -5,6 +5,7 @@ import { ruleProblem, problemText } from './rule-problem';
 
 export const MAX_GROUPS = 10;
 export const MAX_RULES = 20;
+export const MAX_SEARCH = 200;
 
 const ruleSchema = z.object({
   field: z.string(),
@@ -21,6 +22,7 @@ export type CrmGroupValues = z.infer<typeof groupSchema>;
 export const crmAudienceSchema = (t: Translator['t'], fields: ReadonlyMap<string, CrmAudienceField>) =>
   z.object({
     lead_types: z.array(z.enum(LEAD_TYPES)).min(1, t('marketing.crmAudience.pickLeadType')),
+    search: z.string().refine((search) => search.trim().length <= MAX_SEARCH, t('marketing.crmAudience.searchTooLong')),
     match: z.enum(['ALL', 'ANY']),
     groups: z
       .array(
@@ -39,11 +41,12 @@ export type CrmAudienceValues = z.infer<ReturnType<typeof crmAudienceSchema>>;
 
 export const emptyRule = (): CrmRuleValues => ({ field: '', op: '', value: '', values: [] });
 export const emptyGroup = (): CrmGroupValues => ({ match: 'ALL', rules: [emptyRule()] });
-export const emptyCrmAudience = (): CrmAudienceValues => ({ lead_types: ['VENUE_LEAD'], match: 'ALL', groups: [] });
+export const emptyCrmAudience = (): CrmAudienceValues => ({ lead_types: ['VENUE_LEAD'], search: '', match: 'ALL', groups: [] });
 
 /** What the API takes. */
 export const toDefinition = (values: CrmAudienceValues) => ({
   lead_types: values.lead_types,
+  search: values.search.trim(),
   match: values.match,
   groups: values.groups
     .filter((group) => group.rules.length > 0)

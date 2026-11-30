@@ -21,6 +21,12 @@ interface Props {
 const narrowsOnlySome = (field: CrmAudienceField, leadTypes: readonly LeadType[]): boolean =>
   leadTypes.some((type) => !field.lead_types.includes(type));
 
+/** The field with the values one of the picked lead types can have — all of them when none of those types has the field. */
+function offeredTo(field: CrmAudienceField, leadTypes: readonly LeadType[]): CrmAudienceField {
+  const options = field.options.filter((option) => option.lead_types?.some((type) => leadTypes.includes(type)) ?? true);
+  return options.length > 0 ? { ...field, options } : field;
+}
+
 /** One filter: what is asked, how it is compared, and against what. */
 export default function RuleRow({ group, rule, fields, leadTypes, onRemove }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -66,7 +72,7 @@ export default function RuleRow({ group, rule, fields, leadTypes, onRemove }: Re
         )}
         {picked && (
           <RuleValue
-            field={picked}
+            field={offeredTo(picked, leadTypes)}
             op={field.value.op}
             value={field.value.value}
             values={field.value.values}

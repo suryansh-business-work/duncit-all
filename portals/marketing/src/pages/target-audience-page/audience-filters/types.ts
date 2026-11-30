@@ -1,4 +1,5 @@
 import type { Option } from '../helpers';
+import type { SinceState } from './since';
 
 /** Booleans in the sidebar are tri-state: no opinion, must be true, must be false. */
 export type TriState = '' | 'yes' | 'no';
@@ -34,6 +35,24 @@ export interface AudienceFilterState {
   bookedTo: string;
   attendedMin: string;
   attendedMax: string;
+  gender: string[];
+  hasEmail: TriState;
+  hasPhone: TriState;
+  hasWhatsappNumber: TriState;
+  emailOptedOut: TriState;
+  whatsappOptedOut: TriState;
+  isHost: TriState;
+  isVenueOwner: TriState;
+  isEcommPartner: TriState;
+  platformsUsed: string[];
+  usedWhen: SinceState;
+  usedDays: string;
+  receivedWhen: SinceState;
+  receivedDays: string;
+  openedWhen: SinceState;
+  openedDays: string;
+  clickedWhen: SinceState;
+  clickedDays: string;
 }
 
 export const EMPTY_FILTERS: AudienceFilterState = {
@@ -65,6 +84,24 @@ export const EMPTY_FILTERS: AudienceFilterState = {
   bookedTo: '',
   attendedMin: '',
   attendedMax: '',
+  gender: [],
+  hasEmail: '',
+  hasPhone: '',
+  hasWhatsappNumber: '',
+  emailOptedOut: '',
+  whatsappOptedOut: '',
+  isHost: '',
+  isVenueOwner: '',
+  isEcommPartner: '',
+  platformsUsed: [],
+  usedWhen: '',
+  usedDays: '',
+  receivedWhen: '',
+  receivedDays: '',
+  openedWhen: '',
+  openedDays: '',
+  clickedWhen: '',
+  clickedDays: '',
 };
 
 /** Dropdown values the sidebar needs, fetched by the page. */

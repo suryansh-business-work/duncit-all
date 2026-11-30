@@ -1,5 +1,5 @@
 import type { Translator } from '@duncit/app-settings';
-import type { CrmAudienceField, FieldOption } from './types';
+import type { CrmAudienceField, CrmAudienceLead, FieldOption } from './types';
 
 type T = Translator['t'];
 
@@ -13,6 +13,7 @@ export const leadTypeLabel = (t: T, type: string): string =>
     ECOMM_LEAD: t('marketing.crmAudience.leadType.ecomm'),
     CREATOR_LEAD: t('marketing.crmAudience.leadType.creator'),
     COMMUNITY_LEAD: t('marketing.crmAudience.leadType.community'),
+    WA_USER_LEAD: t('marketing.crmAudience.leadType.waUser'),
   })[type] ?? type;
 
 export const groupLabel = (t: T, group: string): string =>
@@ -34,6 +35,7 @@ export const groupLabel = (t: T, group: string): string =>
     CREATOR: t('marketing.crmAudience.groups.creator'),
     COMMUNITY: t('marketing.crmAudience.groups.community'),
     ECOMM: t('marketing.crmAudience.groups.ecomm'),
+    WHATSAPP: t('marketing.crmAudience.groups.whatsapp'),
     CUSTOM: t('marketing.crmAudience.groups.custom'),
   })[group] ?? group;
 
@@ -63,10 +65,49 @@ export const opLabel = (t: T, op: string): string =>
 /** A fixed value the server names by key; anything else is already what people call it. */
 export function optionLabel(t: T, field: CrmAudienceField | undefined, option: FieldOption): string {
   if (option.value === '__none__') return t('marketing.crmAudience.noneSet');
-  if (field?.key === 'email_quality') return emailQualityLabel(t, option.value);
-  if (field?.key === 'member_platform') return platformLabel(t, option.value);
-  return option.label;
+  switch (field?.key) {
+    case 'email_quality':
+      return emailQualityLabel(t, option.value);
+    case 'member_platform':
+      return platformLabel(t, option.value);
+    case 'wa_stage':
+      return waStageLabel(t, option.value);
+    case 'wa_number_status':
+      return waNumberLabel(t, option.value);
+    case 'lead_status':
+      return statusLabel(t, option);
+    default:
+      return option.label;
+  }
 }
+
+/** The steps of a WhatsApp lead, which the CRM stores by key. */
+const waStages = (t: T): Record<string, string> => ({
+  NEW: t('marketing.crmAudience.waStage.new'),
+  CONTACTED: t('marketing.crmAudience.waStage.contacted'),
+  REPLIED: t('marketing.crmAudience.waStage.replied'),
+  INTERESTED: t('marketing.crmAudience.waStage.interested'),
+  CONVERTED: t('marketing.crmAudience.waStage.converted'),
+  NOT_INTERESTED: t('marketing.crmAudience.waStage.notInterested'),
+});
+export const waStageLabel = (t: T, value: string): string => waStages(t)[value] ?? value;
+
+/** A status among every kind of lead's: a WhatsApp lead's says it is one, because a CRM lead can be “New” too. */
+function statusLabel(t: T, option: FieldOption): string {
+  const stage = waStages(t)[option.value];
+  return stage ? t('marketing.crmAudience.waStage.asStatus', { vars: { stage } }) : option.label;
+}
+
+/** A lead's own status, as its list shows it. */
+export const leadStatus = (t: T, lead: Pick<CrmAudienceLead, 'lead_type' | 'lead_status'>): string =>
+  lead.lead_type === 'WA_USER_LEAD' ? waStageLabel(t, lead.lead_status) : lead.lead_status;
+
+const waNumberLabel = (t: T, value: string): string =>
+  ({
+    UNKNOWN: t('marketing.crmAudience.waNumber.unknown'),
+    ON_WHATSAPP: t('marketing.crmAudience.waNumber.on'),
+    NOT_ON_WHATSAPP: t('marketing.crmAudience.waNumber.off'),
+  })[value] ?? value;
 
 const emailQualityLabel = (t: T, value: string): string =>
   ({

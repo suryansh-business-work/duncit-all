@@ -1,4 +1,5 @@
 import type { TableFilterValue } from '@duncit/table';
+import { isCounted, wholeDays, type SinceState } from './since';
 import type { AudienceFilterState, TriState } from './types';
 
 /** A number the server can use — blank and nonsense both mean "no bound". */
@@ -39,6 +40,15 @@ const pushCountRange = (out: TableFilterValue[], field: string, min?: string, ma
   else if (max) out.push({ field, op: 'lte', value: max });
 };
 
+/** How long ago, as the server counts it: at most N days, at least N days or never, ever, never.
+ * One that counts days and has none yet asks nothing, like any other half-filled filter. */
+const pushSince = (out: TableFilterValue[], field: string, when: SinceState, days: string) => {
+  if (when === 'ever') out.push({ field, op: 'is_true' });
+  if (when === 'never') out.push({ field, op: 'is_false' });
+  const value = wholeDays(days);
+  if (isCounted(when) && value) out.push({ field, op: when === 'within' ? 'lte' : 'gte', value });
+};
+
 /**
  * The sidebar state as the server-side filter list. Pure, so the whole
  * translation is testable without rendering a single control.
@@ -74,6 +84,21 @@ export function buildFilters(state: AudienceFilterState): TableFilterValue[] {
   pushTri(out, 'has_booked', state.hasBooked);
   pushDateRange(out, 'last_booked_at', state.bookedFrom, state.bookedTo);
   pushCountRange(out, 'pods_attended', bound(state.attendedMin), bound(state.attendedMax));
+
+  pushMulti(out, 'gender', state.gender);
+  pushTri(out, 'has_email', state.hasEmail);
+  pushTri(out, 'has_phone', state.hasPhone);
+  pushTri(out, 'has_whatsapp_number', state.hasWhatsappNumber);
+  pushTri(out, 'email_opted_out', state.emailOptedOut);
+  pushTri(out, 'whatsapp_opted_out', state.whatsappOptedOut);
+  pushTri(out, 'is_host', state.isHost);
+  pushTri(out, 'is_venue_owner', state.isVenueOwner);
+  pushTri(out, 'is_ecomm_partner', state.isEcommPartner);
+  pushMulti(out, 'platform_used', state.platformsUsed);
+  pushSince(out, 'last_active', state.usedWhen, state.usedDays);
+  pushSince(out, 'campaign_received', state.receivedWhen, state.receivedDays);
+  pushSince(out, 'campaign_opened', state.openedWhen, state.openedDays);
+  pushSince(out, 'campaign_clicked', state.clickedWhen, state.clickedDays);
 
   return out;
 }

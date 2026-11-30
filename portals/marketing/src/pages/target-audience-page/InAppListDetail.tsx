@@ -9,13 +9,9 @@ import AudienceListHeader from './AudienceListHeader';
 import AudienceTable from './AudienceTable';
 import RemoveMemberDialog from './RemoveMemberDialog';
 import { AddUsersDialog } from './add-users-dialog';
+import { criterionLabel } from './criterion-label';
 import { AUDIENCE_LIST_MEMBERS_TABLE } from './queries';
 import type { AudienceListRow, AudienceRow } from './helpers';
-
-const criterionLabel = (f: AudienceListRow['filters'][number]) => {
-  const detail = f.values.length > 0 ? f.values.join(', ') : f.value;
-  return detail ? `${f.field}: ${detail}` : f.field;
-};
 
 /** Who is in a saved In-App list right now. The server resolves the filters, the
  * people added and removed by hand, and the list's mode, so this page reads one
@@ -65,11 +61,14 @@ export default function InAppListDetail({ list }: Readonly<{ list: AudienceListR
           label={t('marketing.targetAudience.nRemovedByHand', { vars: { count: list.excluded_member_count } })}
         />
       )}
-      {list.filters.length === 0 && (
+      {list.search && (
+        <Chip size="small" variant="outlined" label={t('marketing.crmAudience.searchedFor', { vars: { search: list.search } })} />
+      )}
+      {list.filters.length === 0 && !list.search && (
         <Chip size="small" variant="outlined" label={t('marketing.targetAudience.noFiltersEveryone')} />
       )}
       {list.filters.map((f) => (
-        <Chip key={`${f.field}-${f.op}`} size="small" variant="outlined" label={criterionLabel(f)} />
+        <Chip key={`${f.field}-${f.op}`} size="small" variant="outlined" label={criterionLabel(t, f)} />
       ))}
     </>
   );

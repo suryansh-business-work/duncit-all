@@ -59821,8 +59821,8 @@ export type UpdateStoreReleaseSettingsInput = {
   reminder_hours: Scalars['Int']['input'];
   /** Whether an issue still open is raised again. */
   reminders_enabled: Scalars['Boolean']['input'];
-  /** A Slack channel ID such as C0123ABCD. Empty, no Slack post. */
-  slack_channel: Scalars['String']['input'];
+  /** A Slack channel ID such as C0123ABCD. Left out or empty, no Slack post. */
+  slack_channel?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UpdateStressSettingsInput = {

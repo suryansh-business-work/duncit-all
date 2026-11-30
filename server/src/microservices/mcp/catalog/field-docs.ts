@@ -1,5 +1,6 @@
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
+import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
@@ -41,6 +42,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
   Object.entries({
     ...COMMISSION_OFFER_DOCS,
     ...HOST_MONEY_DOCS,
+    ...MOBILE_APP_DOCS,
     ...OPENAI_MODEL_DOCS,
     ...UPLOAD_PART_DOCS,
   })

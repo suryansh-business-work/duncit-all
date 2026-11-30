@@ -163,8 +163,8 @@ export const storeReleaseTypeDefs = gql`
   input UpdateStoreReleaseSettingsInput {
     "Whether a rejection or an approved version waiting to be released is announced at all."
     notify_enabled: Boolean!
-    "A Slack channel ID such as C0123ABCD. Empty, no Slack post."
-    slack_channel: String!
+    "A Slack channel ID such as C0123ABCD. Left out or empty, no Slack post."
+    slack_channel: String
     "The email addresses told. Empty, no email."
     mail_to: [String!]!
     "Whether an issue still open is raised again."

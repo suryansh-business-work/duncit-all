@@ -7,6 +7,7 @@ import { StoreListingModel, type IStoreListing } from './storeListing.model';
 import { ascToken } from './appStoreConnect.gateway';
 import { listCategories } from './ascListing.gateway';
 import { readAscConfig } from './iosSigning.service';
+import { LISTING_LIMITS, LISTING_TEXT_LIMITS } from './store.limits';
 
 /**
  * The store listings: one document per app and platform, each read only by its
@@ -22,30 +23,7 @@ import { readAscConfig } from './iosSigning.service';
 
 const badInput = (msg: string) => new GraphQLError(msg, { extensions: { code: 'BAD_USER_INPUT' } });
 
-/** Character and count limits, the stores' own. */
-export const LISTING_LIMITS = {
-  name: 30,
-  subtitle: 30,
-  short_description: 80,
-  description: 4000,
-  keywords: 100,
-  whats_new: 500,
-  copyright: 100,
-  review_notes: 4000,
-  screenshots: 10,
-  play_screenshots: 8,
-} as const;
-
-const TEXT_LIMITS: Record<string, number> = {
-  name: LISTING_LIMITS.name,
-  subtitle: LISTING_LIMITS.subtitle,
-  short_description: LISTING_LIMITS.short_description,
-  description: LISTING_LIMITS.description,
-  keywords: LISTING_LIMITS.keywords,
-  whats_new: LISTING_LIMITS.whats_new,
-  copyright: LISTING_LIMITS.copyright,
-  review_notes: LISTING_LIMITS.review_notes,
-};
+export { LISTING_LIMITS };
 
 const URL_FIELDS = [
   'privacy_policy_url',
@@ -107,7 +85,7 @@ const upsertListing = (key: string, onInsert: Record<string, unknown>): Promise<
 
 /** The listing's own fields, without the document's. */
 const copyOf = (doc: IStoreListing): Record<string, unknown> => {
-  const fields = [...Object.keys(TEXT_LIMITS), ...URL_FIELDS, ...LIST_FIELDS, ...PLAIN_FIELDS, 'demo_account_required', 'updated_by'];
+  const fields = [...Object.keys(LISTING_TEXT_LIMITS), ...URL_FIELDS, ...LIST_FIELDS, ...PLAIN_FIELDS, 'demo_account_required', 'updated_by'];
   return Object.fromEntries(fields.map((field) => [field, doc.get(field)]));
 };
 
@@ -152,7 +130,7 @@ function assertUrlList(field: string, values: unknown, max: number): string[] {
 
 /** The copy fields: length-capped, and the copyright line free of web addresses. */
 function applyTextFields(doc: IStoreListing, input: Record<string, unknown>): void {
-  for (const [field, max] of Object.entries(TEXT_LIMITS)) {
+  for (const [field, max] of Object.entries(LISTING_TEXT_LIMITS)) {
     if (input[field] === undefined) continue;
     const value = inputText(input[field]);
     if (value.length > max) throw badInput(`${field} is ${value.length} characters; the stores allow ${max}.`);

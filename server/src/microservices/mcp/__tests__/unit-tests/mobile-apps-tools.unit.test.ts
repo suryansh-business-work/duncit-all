@@ -11,6 +11,7 @@ import { resolvers, typeDefsByModule } from '@modules/index';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
 import { deniedReason } from '../../catalog/denylist';
 import { isListedOn } from '../../catalog/visibility';
+import { checkArguments } from '../../execute/schema-check';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { instructionsFor, MOBILE_APPS_RULE } from '../../server/mcp.server';
 import { findPrompt, type McpPrompt } from '../../server/prompts';
@@ -141,11 +142,11 @@ describe('what each tool says about itself', () => {
   const mine = [...tools.values()].filter((tool) => MODULES.has(tool.module));
   type Param = { description?: string; properties?: Record<string, Param>; items?: Param };
 
-  /** Every parameter, as a path, that has no description. The shared table query's own fields are read once, on `query`. */
+  /** Every parameter, as a path, that has no description. */
   const undescribed = (schema: Param, at: string): string[] =>
     Object.entries(schema.properties ?? {}).flatMap(([name, param]) => {
       const here = `${at}.${name}`;
-      const below = name === 'query' ? [] : [...undescribed(param, here), ...undescribed(param.items ?? {}, `${here}[]`)];
+      const below = [...undescribed(param, here), ...undescribed(param.items ?? {}, `${here}[]`)];
       return param.description ? below : [here, ...below];
     });
 
@@ -180,6 +181,39 @@ describe('what each tool says about itself', () => {
     for (const operation of ['QUERY:storeListing', 'MUTATION:updateStoreListing']) {
       expect(JSON.stringify(tools.get(operation)?.document)).not.toContain('demo_account_password');
     }
+  });
+});
+
+describe('the limits', () => {
+  const problems = (operation: string, args: Record<string, unknown>) => {
+    const tool = tools.get(operation);
+    if (!tool) throw new Error(`no tool ${operation}`);
+    return checkArguments(tool.inputSchema, { ...args, mcp_reason: 'a test', mcp_confirm: true }, true).map(({ path: at }) => at);
+  };
+  const push = (rollout_pct: number) => problems('MUTATION:pushAppBuildToPlayStore', { id: 'b1', track: 'PRODUCTION', rollout_pct });
+  const rollout = (rollout_pct: number) => problems('MUTATION:changePlayRollout', { app: 'DUNCIT', action: 'SET', rollout_pct });
+  const listing = (input: Record<string, unknown>) => problems('MUTATION:updateStoreListing', { app: 'DUNCIT', platform: 'IOS', input });
+  const notices = (reminder_hours: number, more: Record<string, unknown> = {}) =>
+    problems('MUTATION:updateStoreReleaseSettings', {
+      input: { notify_enabled: true, mail_to: [], reminders_enabled: true, reminder_hours, ...more },
+    });
+
+  it('accept what the server accepts', () => {
+    expect([...push(1), ...push(100), ...rollout(1), ...rollout(99), ...notices(1), ...notices(168)]).toEqual([]);
+    expect(listing({ name: 'x'.repeat(30), short_description: 'x'.repeat(80), description: 'x'.repeat(4000), keywords: 'x'.repeat(100), whats_new: 'x'.repeat(500) })).toEqual([]);
+  });
+
+  it('let the Slack post be switched off, as the portal does', () => {
+    expect([...notices(24), ...notices(24, { slack_channel: '' }), ...notices(24, { slack_channel: 'C0123ABCD' })]).toEqual([]);
+  });
+
+  it('refuse what it refuses, naming the field, before anything runs', () => {
+    expect([push(0), push(101), push(12.5)]).toEqual([['rollout_pct'], ['rollout_pct'], ['rollout_pct']]);
+    expect([rollout(0), rollout(100)]).toEqual([['rollout_pct'], ['rollout_pct']]);
+    expect([notices(0), notices(169)]).toEqual([['input.reminder_hours'], ['input.reminder_hours']]);
+    expect(listing({ name: 'x'.repeat(31), subtitle: 'x'.repeat(31), review_notes: 'x'.repeat(4001) })).toEqual(['input.name', 'input.subtitle', 'input.review_notes']);
+    expect(problems('MUTATION:changePlayRollout', { app: 'DUNCIT', action: 'PAUSE' })).toEqual(['action']);
+    expect(problems('QUERY:releasePreflight', { build_id: 'b1', target: 'PLAY_OPEN' })).toEqual(['target']);
   });
 });
 

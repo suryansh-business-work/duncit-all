@@ -1,5 +1,6 @@
 import { Schema, model, type Document } from 'mongoose';
 import { APP_BUILD_APPS, type AppBuildApp } from './appBuild.model';
+import { REMINDER_HOURS } from './store.limits';
 
 /**
  * What the stores said about our releases, and what we did about it.
@@ -156,8 +157,8 @@ export const storeReleaseSettingsKey = (app: AppBuildApp): string =>
 /** The address every rejection notice starts out going to. */
 export const DEFAULT_RELEASE_MAIL_TO = 'admin@duncit.com';
 export const DEFAULT_REMINDER_HOURS = 24;
-export const MIN_REMINDER_HOURS = 1;
-export const MAX_REMINDER_HOURS = 168;
+export const MIN_REMINDER_HOURS = REMINDER_HOURS.min;
+export const MAX_REMINDER_HOURS = REMINDER_HOURS.max;
 
 const storeReleaseSettingsSchema = new Schema<IStoreReleaseSettings>(
   {

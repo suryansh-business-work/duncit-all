@@ -19,6 +19,7 @@ import {
   type ReleaseExtras,
 } from './googlePlay.gateway';
 import { applyPlayListing, playListingOf, type PlayListing } from './googlePlayListing';
+import { ROLLOUT_PCT } from './store.limits';
 import { getStoreListing, requirePlayListing } from './storeListing.service';
 import { announceRelease, badInput, releasableBuild, storedArtifactPath } from './releaseGuards';
 
@@ -49,10 +50,6 @@ const TRACK_LABEL: Record<PlayStoreTrack, string> = {
   CLOSED: 'closed testing',
   PRODUCTION: 'production',
 };
-
-/** The smallest and largest staged rollout Google takes; 100 is simply everyone. */
-const MIN_ROLLOUT_PCT = 1;
-const FULL_ROLLOUT_PCT = 100;
 
 const notConfigured = (app: AppBuildApp) =>
   badInput(
@@ -124,7 +121,7 @@ async function runRelease({ build, index, cfg, aabPath, track, by, listing, roll
     versionCode = String(
       await releaseBundle(cfg, aabPath, API_TRACK[track], releaseName, {
         ...releaseExtras(cfg, listing),
-        ...(rolloutPct === null ? {} : { userFraction: rolloutPct / FULL_ROLLOUT_PCT }),
+        ...(rolloutPct === null ? {} : { userFraction: rolloutPct / ROLLOUT_PCT.full }),
         // A private app's first production release waits for a person in the Play
         // Console, where the organizations it reaches can be seen before it does.
         draftWhenFirst: app === 'CRM' && track === 'PRODUCTION',
@@ -185,12 +182,12 @@ export interface PlayPushOptions {
 
 /** The staged share asked for, refused where the app or the track has no staged rollout. */
 function requestedRollout(app: AppBuildApp, track: PlayStoreTrack, pct: number | null | undefined): number | null {
-  if (pct === null || pct === undefined || pct === FULL_ROLLOUT_PCT) return null;
+  if (pct === null || pct === undefined || pct === ROLLOUT_PCT.full) return null;
   if (track !== 'PRODUCTION' || !MOBILE_APPS[app].stagedRollout) {
     throw badInput(`${MOBILE_APPS[app].name} cannot be rolled out in stages to this track.`);
   }
-  if (!Number.isInteger(pct) || pct < MIN_ROLLOUT_PCT || pct > FULL_ROLLOUT_PCT) {
-    throw badInput('A staged rollout is a whole percentage from 1 to 100.');
+  if (!Number.isInteger(pct) || pct < ROLLOUT_PCT.min || pct > ROLLOUT_PCT.full) {
+    throw badInput(`A staged rollout is a whole percentage from ${ROLLOUT_PCT.min} to ${ROLLOUT_PCT.full}.`);
   }
   return pct;
 }

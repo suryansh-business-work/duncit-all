@@ -10,6 +10,7 @@ import {
 import { MOBILE_APPS, appleTarget, playTarget, type MobileReleaseTarget } from '@modules/platform/appBuild/appRegistry';
 import { changeRollout, type RolloutAction } from '@modules/platform/appBuild/googlePlay.gateway';
 import { requirePlayConfig } from '@modules/platform/appBuild/playRelease.service';
+import { ROLLOUT_PCT } from '@modules/platform/appBuild/store.limits';
 import { appleEntryState, playEntryState, pubReleaseRecord } from '@modules/platform/appBuild/releaseEntryState';
 import type { MobileReleaseState } from '@modules/platform/appBuild/storeRelease.rows';
 import { recordMobileAudit } from './mobileApp.audit';
@@ -94,15 +95,13 @@ export interface RolloutInput {
   rollout_pct?: number | null;
 }
 
-const MAX_PCT = 99;
-
 /** Halt, resume, widen or finish the member app's staged rollout on Google Play. */
 export async function changePlayRollout(app: AppBuildApp, input: RolloutInput, by: string): Promise<string[]> {
   const definition = MOBILE_APPS[appOf(app)];
   if (!definition.stagedRollout) throw badInput(`${definition.name} has no staged rollout.`);
   const pct = input.rollout_pct ?? null;
-  if (input.action === 'SET' && (pct === null || !Number.isInteger(pct) || pct < 1 || pct > MAX_PCT)) {
-    throw badInput(`A staged rollout is a whole percentage from 1 to ${MAX_PCT}.`);
+  if (input.action === 'SET' && (pct === null || !Number.isInteger(pct) || pct < ROLLOUT_PCT.min || pct > ROLLOUT_PCT.maxStaged)) {
+    throw badInput(`A staged rollout is a whole percentage from ${ROLLOUT_PCT.min} to ${ROLLOUT_PCT.maxStaged}.`);
   }
   const cfg = await requirePlayConfig(definition.app);
   let codes: string[];

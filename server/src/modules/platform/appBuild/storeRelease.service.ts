@@ -71,7 +71,8 @@ export const pubSettings = (doc: IStoreReleaseSettings) => ({
 
 export interface StoreReleaseSettingsInput {
   notify_enabled: boolean;
-  slack_channel: string;
+  /** Left out or empty, no Slack post. */
+  slack_channel?: string | null;
   mail_to: string[];
   reminders_enabled: boolean;
   reminder_hours: number;

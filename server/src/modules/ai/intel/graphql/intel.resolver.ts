@@ -10,7 +10,7 @@ import { sourceCards } from '../health/intel.health';
 import type { MediaVisibility } from '../intel.constants';
 import { intelMediaService, type MediaView } from '../media/intelMedia.service';
 import { openAiModelService } from '@modules/ai/openaiModels/openaiModels.service';
-import { intelDeepThinkModel, intelModels } from '../settings/intel.modelChoice';
+import { defaultIntelModel, intelDeepThinkModel, intelModels } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
 import { intelAdminResolvers } from './intelAdmin.resolver';
 import { dateFields } from './intel.dates';
@@ -43,7 +43,7 @@ const userQueries = {
       app_title: settings.general.app_title,
       description: settings.general.description,
       default_environment: settings.general.default_environment,
-      default_model: models.find((m) => m.is_default)?.id ?? '',
+      default_model: defaultIntelModel(models),
       models: models.map((m) => ({ ...m, details: details.get(m.id) ?? null })),
       deep_think_model: (await intelDeepThinkModel(models)) || null,
       sources,

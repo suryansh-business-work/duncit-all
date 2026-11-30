@@ -13,12 +13,13 @@
  *  - only the roles that own the key can change any of it.
  */
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
+jest.mock('@utils/clusterJob', () => ({ startClusterJob: jest.fn() }));
 
 import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { AskDuncitSettingsModel } from '@modules/ai/askDuncit/settings/askDuncitSettings.model';
-import { intelDeepThinkModel, intelDefaultModel, intelModels, pickModel } from '@modules/ai/intel/settings/intel.modelChoice';
+import { intelDeepThinkModel, intelModels, pickModel } from '@modules/ai/intel/settings/intel.modelChoice';
 import { INTEL_SETTINGS_DEFAULTS } from '@modules/ai/intel/settings/intelSettings.defaults';
 import { IntelSettingsModel } from '@modules/ai/intel/settings/intelSettings.model';
 import { OpenAiModelPriceModel } from '@modules/ai/openaiUsage/openaiUsage.model';
@@ -28,8 +29,10 @@ import { OpenAiModelModel, OpenAiModelSettingsModel } from '../../openaiModels.m
 import { clearOpenAiModelCache, resolveOpenAiModel } from '../../openaiModels.resolve';
 import { openAiModelResolvers } from '../../openaiModels.resolver';
 import { openAiModelService } from '../../openaiModels.service';
+import type { IOpenAiModel } from '../../openaiModels.model';
 import { EFFORT_FEED_URL, MODEL_FEED_URL, PRICING_PAGE_URL } from '../../openaiModels.sources';
-import { syncIfStale, syncOpenAiModels } from '../../openaiModels.sync';
+import { seedFor, startOpenAiModelSync, syncIfStale, syncOpenAiModels } from '../../openaiModels.sync';
+import { startClusterJob, type ClusterJob } from '@utils/clusterJob';
 
 const env = getRuntimeEnvValue as unknown as jest.Mock;
 const realFetch = globalThis.fetch;
@@ -194,6 +197,83 @@ describe('sync', () => {
     await expect(syncOpenAiModels()).rejects.toThrow(/unreachable/);
   });
 
+  it('leaves the model somebody chose, and one that is not the shipped list, alone', async () => {
+    await AskDuncitSettingsModel.create({ key: 'default', default_model: 'gpt-6-luna', evaluator_model: '', transcription_model: 'whisper-1', speech_model: 'tts-1', roles: [{ role_key: 'MEMBER', model: 'gpt-6.2-sol' }] });
+    await IntelSettingsModel.create({ key: 'default', sections: { models: [{ id: 'gpt-6-luna', enabled: true }, { id: 'gpt-6.2-astra', enabled: false }], media: { vision_model: 'gpt-6-luna' } } });
+    await syncOpenAiModels();
+    expect(await AskDuncitSettingsModel.findOne().lean()).toMatchObject({ default_model: 'gpt-6-luna', transcription_model: 'whisper-1', speech_model: 'tts-1' });
+    expect((await IntelSettingsModel.findOne().lean())?.sections).toMatchObject({ models: [{ id: 'gpt-6-luna' }, { id: 'gpt-6.2-astra' }], media: { vision_model: 'gpt-6-luna' } });
+    // A role's own model is in use; one Intel has switched off is not.
+    expect(await row('gpt-6.2-sol')).toMatchObject({ enabled: true });
+    expect(await row('gpt-6.2-astra')).toMatchObject({ enabled: false });
+  });
+
+  it('leaves Intel settings without a model or media section as they are', async () => {
+    await IntelSettingsModel.create({ key: 'default', sections: { general: { app_title: 'Intel' } } });
+    await syncOpenAiModels();
+    expect((await IntelSettingsModel.findOne().lean())?.sections).toEqual({ general: { app_title: 'Intel' } });
+  });
+
+  it('chooses no default from models that cannot do the work, and one as soon as OpenAI lists it', async () => {
+    listed = ['sora-9'];
+    await syncOpenAiModels();
+    const before = await openAiModelService.catalog();
+    expect(before.defaults.map((d) => [d.model, d.runs_on, d.details])).toEqual(Array(6).fill(['', '', null]));
+    expect(await OpenAiModelModel.countDocuments({ enabled: true })).toBe(0);
+    expect(await OpenAiModelPriceModel.countDocuments()).toBe(0);
+
+    listed = LISTED;
+    await syncOpenAiModels();
+    const after = await openAiModelService.catalog();
+    expect(after.defaults.find((d) => d.kind === 'EMBEDDING')).toMatchObject({ model: 'text-embedding-3-small', details: { enabled: true } });
+    expect(await row('gpt-4o-mini')).toMatchObject({ enabled: true });
+  });
+
+  it('never makes a model the default of a kind it is not', async () => {
+    fetchMock.mockImplementation(async (url: string) => (url === MODEL_FEED_URL ? json({ ...FEED, 'gpt-4o-mini-tts': { litellm_provider: 'openai', mode: 'realtime' } }) : answer(url)));
+    await syncOpenAiModels();
+    expect((await OpenAiModelSettingsModel.findOne().lean())?.defaults).not.toHaveProperty('SPEECH');
+  });
+
+  it('says why when it cannot read OpenAI again for a list that is old', async () => {
+    await syncOpenAiModels();
+    await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { synced_at: new Date(0) } });
+    down = ['api.openai.com'];
+    const catalog = await openAiModelService.catalog();
+    expect(catalog.sync_error).toContain('HTTP 503');
+    expect(catalog.total).toBe(LISTED.length);
+  });
+
+  it('keeps the time of the last prices when none came this time', async () => {
+    await syncOpenAiModels();
+    const { price_synced_at } = await openAiModelService.catalog();
+    down = ['developers.openai.com'];
+    await syncOpenAiModels();
+    expect((await openAiModelService.catalog()).price_synced_at).toBe(price_synced_at);
+  });
+
+  it('runs twice a day on its own, and does nothing without a key', async () => {
+    startOpenAiModelSync();
+    const job = (startClusterJob as unknown as jest.Mock).mock.calls[0][0] as ClusterJob;
+    expect(job).toMatchObject({ component: 'openai-models', intervalMs: 12 * 60 * 60 * 1000 });
+    env.mockResolvedValue('');
+    await job.run();
+    expect(fetchMock).not.toHaveBeenCalled();
+    env.mockImplementation(async (key: string) => (key === 'OPENAI_API_KEY' ? 'sk-test' : ''));
+    await job.run();
+    expect(await OpenAiModelModel.countDocuments()).toBe(LISTED.length);
+    // Read a moment ago: the next run has nothing to do.
+    fetchMock.mockClear();
+    await job.run();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('reads the list from the entry’s own base address', async () => {
+    env.mockImplementation(async (key: string) => ({ OPENAI_API_KEY: 'sk-test', OPENAI_BASE_URL: 'https://proxy.example/v1/' })[key] ?? '');
+    await syncOpenAiModels();
+    expect(fetchMock.mock.calls.map(([url]) => url)).toContain('https://proxy.example/v1/models');
+  });
+
   it('needs a key', async () => {
     env.mockResolvedValue('');
     await expect(syncOpenAiModels()).rejects.toThrow(/No OpenAI API key/);
@@ -208,6 +288,21 @@ describe('sync', () => {
     await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { synced_at: new Date(Date.now() - 2 * 60 * 60 * 1000) } });
     await openAiModelService.catalog();
     expect(fetchMock).toHaveBeenCalledTimes(8);
+  });
+});
+
+describe('seedFor', () => {
+  const models = (rows: Record<string, Partial<IOpenAiModel>>) => new Map(Object.entries(rows).map(([id, r]) => [id, { model_id: id, available: true, shutdown_date: '', successor: '', ...r } as IOpenAiModel]));
+
+  it('follows the replacements OpenAI names, from the list or the feed, to one that is served', () => {
+    const closed = models({ a: { available: false, successor: 'b' }, b: { shutdown_date: '2020-01-01' }, c: {} });
+    expect(seedFor('a', closed, new Map([['b', { successor_model: 'c' }]]), NOW)).toBe('c');
+    expect(seedFor('c', closed, new Map(), NOW)).toBe('c');
+  });
+
+  it('chooses nothing when no replacement is served, or they name each other', () => {
+    expect(seedFor('gone', models({}), new Map(), NOW)).toBe('');
+    expect(seedFor('a', models({ a: { available: false, successor: 'b' }, b: { available: false, successor: 'a' } }), new Map(), NOW)).toBe('');
   });
 });
 
@@ -244,6 +339,36 @@ describe('what a call runs on', () => {
     expect((await runsOn('SPEECH', '', undefined, after)).model).toBe('gpt-4o-mini-tts');
   });
 
+  it('uses the cheapest switched-on model when nothing replaces a closed default', async () => {
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-4o-mini' }, { $set: { shutdown_date: '2026-01-01', successor: '' } });
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-4o' }, { $set: { output_per_1m: null } });
+    await openAiModelService.setEnabled('gpt-6-luna', true, actor);
+    expect((await runsOn('CHAT')).model).toBe('gpt-6-luna');
+    await OpenAiModelModel.updateMany({ model_id: { $nin: ['gpt-4o', 'gpt-4o-mini', 'gpt-6.2-sol'] } }, { $set: { enabled: false } });
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-6.2-astra' }, { $set: { enabled: true, output_per_1m: null } });
+    clearOpenAiModelCache();
+    // A model without a known price is the last one taken.
+    expect((await runsOn('CHAT')).model).toBe('gpt-6.2-sol');
+  });
+
+  it('runs as asked while the catalogue cannot be read, and never fails the call', async () => {
+    const broken = jest.spyOn(OpenAiModelModel, 'find').mockImplementation(() => {
+      throw new Error('db down');
+    });
+    clearOpenAiModelCache();
+    expect(await runsOn('CHAT', 'gpt-5-mini')).toEqual({ model: 'gpt-5-mini', effort: '', reasoning: true, maxOutputTokens: null });
+    expect(await resolveOpenAiModel({ kind: 'CHAT', fallback: 'fallback-model' })).toMatchObject({ model: 'fallback-model', reasoning: false });
+    broken.mockRestore();
+    expect((await resolveOpenAiModel({ kind: 'CHAT', fallback: 'fallback-model' })).model).toBe('gpt-4o-mini');
+  });
+
+  it('keeps a pinned model OpenAI closed without a replacement while there is no default', async () => {
+    await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { defaults: {} } });
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-4o' }, { $set: { shutdown_date: '2020-01-01', successor: '' } });
+    clearOpenAiModelCache();
+    expect((await runsOn('CHAT', 'gpt-4o')).model).toBe('gpt-4o');
+  });
+
   it('falls back to what ran before while there is no default', async () => {
     await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { defaults: {} } });
     clearOpenAiModelCache();
@@ -261,6 +386,36 @@ describe('the Tech portal', () => {
     expect(page.rows[0]).toMatchObject({ high_cost: true, times_default: 66.7, default_for: [] });
     expect(page.rows[0].warnings.map((w) => w.code)).toEqual(['HIGH_COST']);
     expect(page.rows[1].default_for).toEqual(['REASONING']);
+  });
+
+  it('compares nothing with a default that is not chosen, and shows a model without dates', async () => {
+    await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { defaults: {} } });
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-4o' }, { $set: { released_at: null } });
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-6-luna' }, { $set: { kinds: ['OTHER'] } });
+    const { rows } = await openAiModelService.table();
+    expect(rows.find((r) => r.id === 'gpt-4o')).toMatchObject({ times_default: null, released_at: null, shutdown_date: '2027-01-14' });
+    expect(rows.find((r) => r.id === 'gpt-6-luna')).toMatchObject({ times_default: null, shutdown_date: null, successor: null, updated_by_name: null });
+    expect(rows.find((r) => r.id === 'gpt-6.2-sol')?.released_at).toMatch(/^2023-/);
+  });
+
+  it('describes the models a console keeps of its own', async () => {
+    const found = await openAiModelService.describe(['gpt-6-luna', 'gemini-2.5-pro']);
+    expect([...found.keys()]).toEqual(['gpt-6-luna']);
+    expect(found.get('gpt-6-luna')).toMatchObject({ efforts: ['none', 'low', 'medium', 'high'], output_per_1m: 0.5, pinned_in: 0 });
+    expect((await openAiModelService.describe([])).size).toBe(0);
+  });
+
+  it('stops offering a model without touching its rate', async () => {
+    await openAiModelService.setEnabled('gpt-6-luna', true, actor);
+    expect(await OpenAiModelPriceModel.findOne({ model: 'gpt-6-luna' }).lean()).toMatchObject({ output_per_1m: 0.5 });
+    expect(await openAiModelService.setEnabled('gpt-6-luna', false, actor)).toMatchObject({ id: 'gpt-6-luna', enabled: false });
+    expect((await openAiModelService.options('CHAT')).options.map((o) => o.id)).not.toContain('gpt-6-luna');
+    expect(await OpenAiModelPriceModel.findOne({ model: 'gpt-6-luna' }).lean()).toMatchObject({ output_per_1m: 0.5 });
+  });
+
+  it('refuses a model the catalogue does not have', async () => {
+    await expect(openAiModelService.setEffort('nope', '', actor)).rejects.toThrow(/not found/);
+    await expect(openAiModelService.setDefault('CHAT', 'nope', actor)).rejects.toThrow(/not found/);
   });
 
   it('counts where a model is pinned', async () => {
@@ -332,6 +487,13 @@ describe('the Tech portal', () => {
     expect((await card('gpt-4o-mini'))?.source).toBe('LIVE');
     const prices = await openAiUsageService.prices();
     expect(prices.find((p) => p.model === 'gpt-4o')?.source).toBe('MANUAL');
+
+    // Nothing to write when every rate on offer was typed.
+    const write = jest.spyOn(OpenAiModelPriceModel, 'bulkWrite');
+    await openAiUsageService.applyLiveRates([{ model: 'gpt-4o', input_per_1m: 99, output_per_1m: 99 }]);
+    expect(write).not.toHaveBeenCalled();
+    write.mockRestore();
+    expect((await card('gpt-4o'))?.input_per_1m).toBe(1);
   });
 });
 
@@ -366,14 +528,51 @@ describe('Duncit Intel', () => {
       { id: 'gpt-4o', label: 'Omni', enabled: true, is_default: false },
       { id: 'gemini-2.5-pro', label: 'Gemini', enabled: true, is_default: false },
     ]);
-    expect(await intelDefaultModel(own)).toBe('gpt-6.2-sol');
+    expect(await pickModel('', own)).toBe('gpt-6.2-sol');
+  });
+
+  it('falls back to its own list when no chat model is switched on', async () => {
+    await syncOpenAiModels();
+    await OpenAiModelModel.updateMany({ kinds: 'CHAT' }, { $set: { enabled: false } });
+    clearOpenAiModelCache();
+    expect((await intelModels(settings(), NOW)).map((m) => m.id)).toEqual(['gpt-4o']);
+  });
+
+  it('starts on the newest model when none of the defaults is on offer, whatever has no date', async () => {
+    await syncOpenAiModels();
+    await OpenAiModelModel.updateMany({ model_id: { $in: ['gpt-4o', 'gpt-4o-mini'] } }, { $set: { enabled: false } });
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-6.2-sol' }, { $set: { released_at: null } });
+    await openAiModelService.setEnabled('gpt-6-luna', true, actor);
+    await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { defaults: {} } });
+    clearOpenAiModelCache();
+    const models = await intelModels(settings(), NOW);
+    expect(models.map((m) => [m.id, m.is_default])).toEqual([['gpt-6-luna', true], ['gpt-6.2-sol', false]]);
+    await OpenAiModelModel.updateOne({ model_id: 'gpt-6-luna' }, { $set: { released_at: null } });
+    clearOpenAiModelCache();
+    expect((await intelModels(settings(), NOW)).filter((m) => m.is_default)).toHaveLength(1);
+  });
+
+  it('offers Deep think on a reasoning model it has, and not at all without one', async () => {
+    await syncOpenAiModels();
+    const option = (id: string) => ({ id, label: id, enabled: true, is_default: false });
+    expect(await intelDeepThinkModel([option('gpt-4o'), option('gpt-6-luna')], NOW)).toBe('gpt-6-luna');
+    expect(await intelDeepThinkModel([option('gpt-4o'), option('gemini-2.5-pro')], NOW)).toBe('');
   });
 
   it('works before the catalogue was ever read', async () => {
     expect(await intelModels(settings())).toEqual([{ id: 'gpt-4o', label: 'gpt-4o', enabled: true, is_default: true }]);
     const own = settings({ models: [{ id: 'gpt-x', label: 'X', enabled: true, is_default: true }] });
-    expect(await intelDefaultModel(own)).toBe('gpt-x');
+    expect(await pickModel('gone', own)).toBe('gpt-x');
+    const unmarked = settings({ models: [{ id: 'gpt-y', label: 'Y', enabled: true, is_default: false }] });
+    expect(await pickModel('', unmarked)).toBe('gpt-y');
     expect(await intelDeepThinkModel([])).toBe('');
+    const broken = jest.spyOn(OpenAiModelModel, 'find').mockImplementation(() => {
+      throw new Error('db down');
+    });
+    clearOpenAiModelCache();
+    expect(await intelDeepThinkModel([{ id: 'gpt-x', label: 'X', enabled: true, is_default: true }])).toBe('');
+    expect(await pickModel('gpt-x', own)).toBe('gpt-x');
+    broken.mockRestore();
   });
 });
 

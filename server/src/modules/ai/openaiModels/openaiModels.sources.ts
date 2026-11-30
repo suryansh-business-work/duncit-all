@@ -1,7 +1,7 @@
 import { describeFetchFailure } from '@utils/outboundFetch';
 import { logs } from '@observability/log';
 import { MIN_PRICED_MODELS, parsePricingPage } from './openaiModels.pricing';
-import type { OpenAiModelRates } from './openaiModels.types';
+import { reasonOf, type OpenAiModelRates } from './openaiModels.types';
 
 /**
  * Where the catalogue is read from, live, on every sync:
@@ -77,8 +77,7 @@ async function get(url: string, headers: Record<string, string> = {}): Promise<R
   try {
     res = await fetch(url, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
   } catch (err) {
-    const detail = describeFetchFailure(err) || (err instanceof Error ? err.message : 'request failed');
-    throw new Error(`${new URL(url).host} is unreachable (${detail})`);
+    throw new Error(`${new URL(url).host} is unreachable (${describeFetchFailure(err) || reasonOf(err)})`);
   }
   if (!res.ok) throw new Error(`${new URL(url).host} answered HTTP ${res.status}`);
   return res;
@@ -135,7 +134,7 @@ async function optional<T>(label: string, read: () => Promise<Map<string, T>>, e
   try {
     return await read();
   } catch (error) {
-    const reason = error instanceof Error ? error.message : 'did not answer';
+    const reason = reasonOf(error);
     errors.push(`${label}: ${reason}`);
     logs.server.warn('openaiModels', 'source', { msg: `${label} could not be read`, reason });
     return new Map<string, T>();

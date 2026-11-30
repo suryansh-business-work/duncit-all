@@ -54,16 +54,21 @@ export function clearOpenAiModelCache(): void {
   cache = null;
 }
 
-/** Every model and the defaults, cached for a short window; null when they cannot be read. */
+/** Every model and the defaults, as stored now. */
+export async function readCatalog(): Promise<CatalogSnapshot> {
+  const [models, settings] = await Promise.all([
+    OpenAiModelModel.find().lean<IOpenAiModel[]>(),
+    OpenAiModelSettingsModel.findOne({ key: 'default' }).lean<IOpenAiModelSettings>(),
+  ]);
+  return { models: new Map(models.map((m) => [m.model_id, m])), defaults: settings?.defaults ?? {} };
+}
+
+/** The same, cached for a short window; null when it cannot be read. */
 export async function loadCatalog(): Promise<CatalogSnapshot | null> {
   if (mongoose.connection.readyState !== 1) return null;
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.value;
   try {
-    const [models, settings] = await Promise.all([
-      OpenAiModelModel.find().lean<IOpenAiModel[]>(),
-      OpenAiModelSettingsModel.findOne({ key: 'default' }).lean<IOpenAiModelSettings>(),
-    ]);
-    const value: CatalogSnapshot = { models: new Map(models.map((m) => [m.model_id, m])), defaults: settings?.defaults ?? {} };
+    const value = await readCatalog();
     cache = { at: Date.now(), value };
     return value;
   } catch (error) {

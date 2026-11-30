@@ -102,7 +102,7 @@ const merge = (into: OpenAiModelRates, from: OpenAiModelRates): OpenAiModelRates
 /** One table's models. A model on several rows (text, image, audio) takes its text rates first. */
 function readTable(rows: string[][]): Map<string, OpenAiModelRates> {
   const found = new Map<string, OpenAiModelRates>();
-  const at = columnsOf(rows[0] ?? []);
+  const at = columnsOf(rows[0]);
   if (!at) return found;
   const body = rows.slice(1).filter((cells) => !cells.every((cell) => SEPARATOR_CELL.test(cell)));
   const isText = (cells: string[]) => at.modality < 0 || (cells[at.modality] ?? '').toLowerCase() === 'text';

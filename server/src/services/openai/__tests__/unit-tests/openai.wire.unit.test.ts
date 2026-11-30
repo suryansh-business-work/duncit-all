@@ -5,7 +5,7 @@
  */
 import { emptyAccumulator } from '../../openai.sse';
 import { applyResponsesEvent, problemOfResponse, textOfResponse, toInput, usageOfResponse, type WireMessage, type WireTool } from '../../openai.responses';
-import { buildCall, postCall, readAnswer, reasoningLimit, withoutRefused, type WireModel } from '../../openai.wire';
+import { buildCall, postCall, readAnswer, readError, reasoningLimit, withoutRefused, type WireModel } from '../../openai.wire';
 
 const OFFICIAL = 'https://api.openai.com/v1';
 const PROXY = 'https://proxy.example/v1';
@@ -109,6 +109,20 @@ describe('toInput', () => {
     ]);
   });
 
+  it('sends what it has when a part is missing its body', () => {
+    expect(
+      toInput([
+        { role: 'user', content: [{ type: 'image_url' }, { type: 'file' }, { type: 'text' }] },
+        { role: 'tool', content: { rows: 2 } },
+        { role: 'tool', content: undefined },
+      ]),
+    ).toEqual([
+      { role: 'user', content: [{ type: 'input_image', image_url: '', detail: 'auto' }, { type: 'input_file' }, { type: 'input_text', text: '' }] },
+      { type: 'function_call_output', call_id: '', output: '{"rows":2}' },
+      { type: 'function_call_output', call_id: '', output: '""' },
+    ]);
+  });
+
   it('never drops a turn that is empty and calls nothing', () => {
     expect(toInput([{ role: 'user', content: '' }, { role: 'user', content: { a: 1 } }])).toEqual([
       { role: 'user', content: '' },
@@ -127,6 +141,21 @@ describe('reading a Responses answer', () => {
     expect(textOfResponse(payload)).toBe('Hello');
     await expect(readAnswer(respond(200, payload), '/responses')).resolves.toEqual({ content: 'Hello', usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 }, problem: '' });
     expect(usageOfResponse(null)).toBeNull();
+  });
+
+  it('reads a message without text, and usage without counts, as nothing', () => {
+    expect(textOfResponse({})).toBe('');
+    expect(textOfResponse({ output: [{ type: 'message' }, { type: 'message', content: [{ type: 'refusal', refusal: 'No.' }] }] })).toBe('');
+    expect(usageOfResponse({})).toEqual({ prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 });
+    expect(usageOfResponse({ total_tokens: 9 })).toEqual({ prompt_tokens: 0, completion_tokens: 0, total_tokens: 9 });
+    expect(problemOfResponse({ output: [{ type: 'reasoning' }] })).toBe('');
+  });
+
+  it('gives the reason in an error body, however it is written', async () => {
+    await expect(readError(respond(400, { error: { message: 'bad model' } }))).resolves.toBe('bad model');
+    await expect(readError(respond(400, { detail: 'odd' }))).resolves.toBe('{"detail":"odd"}');
+    await expect(readError(respond(502, 'Bad Gateway'))).resolves.toBe('Bad Gateway');
+    await expect(readError({ text: async () => Promise.reject(new Error('gone')) } as unknown as Response)).resolves.toBe('');
   });
 
   it('says why an answer is empty', () => {
@@ -168,6 +197,21 @@ describe('applyResponsesEvent', () => {
     const cut = { type: 'response.incomplete', response: { status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' } } };
     expect(feed(cut).acc.error).toContain('token limit');
     expect(feed({ type: 'response.output_text.delta', delta: 'Part' }, cut).acc.error).toBeNull();
+  });
+
+  it('keeps the usage it has when an event carries none', () => {
+    const usage = { input_tokens: 3, output_tokens: 4 };
+    const { acc, added } = feed(
+      { type: 'response.output_text.delta' },
+      { type: 'response.output_item.done', item: { type: 'function_call' } },
+      { type: 'response.output_item.done' },
+      { type: 'response.completed', response: { usage } },
+      { type: 'response.completed' },
+    );
+    expect(added).toBe('');
+    expect(acc).toMatchObject({ toolCalls: [{ id: '', name: '', arguments: '' }], finishReason: 'completed', usage: { total_tokens: 7 }, error: null });
+    expect(feed({ type: 'response.failed', response: { usage } }).acc).toMatchObject({ usage: { total_tokens: 7 }, error: 'The provider failed while streaming' });
+    expect(feed({ type: 'error' }).acc.error).toBe('The provider failed while streaming');
   });
 
   it('reports a failure, and ignores what it cannot read', () => {

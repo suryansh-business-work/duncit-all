@@ -70,6 +70,9 @@ export interface OpenAiModelFacts extends OpenAiModelRates {
   released_at: Date | null;
 }
 
+/** What went wrong, in words, whatever was thrown. */
+export const reasonOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
 export type OpenAiWarningCode = 'HIGH_COST' | 'HIGH_EFFORT' | 'SHUTDOWN_SOON' | 'SHUT_DOWN' | 'NOT_AVAILABLE' | 'UNPRICED' | 'PREVIEW';
 
 export interface OpenAiModelWarning {

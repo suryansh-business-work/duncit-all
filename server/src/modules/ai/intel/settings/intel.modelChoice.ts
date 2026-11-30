@@ -49,16 +49,16 @@ export async function intelModels(settings: IntelSettings, now = new Date()): Pr
   return models.length ? models : withoutCatalog(settings);
 }
 
-const defaultOf = (models: readonly IntelModelOption[]): string => models.find((m) => m.is_default)?.id ?? models[0]?.id ?? '';
-
-export async function intelDefaultModel(settings: IntelSettings): Promise<string> {
-  return defaultOf(await intelModels(settings));
+/** The model a new chat starts on. There is always one: `intelModels` is never empty and marks exactly one. */
+export function defaultIntelModel(models: readonly IntelModelOption[]): string {
+  const [chosen] = models.filter((m) => m.is_default);
+  return chosen.id;
 }
 
 /** The requested model while it is on offer, else the default. */
 export async function pickModel(requested: string, settings: IntelSettings): Promise<string> {
   const models = await intelModels(settings);
-  return models.some((m) => m.id === requested) ? requested : defaultOf(models);
+  return models.some((m) => m.id === requested) ? requested : defaultIntelModel(models);
 }
 
 /** The model "Deep think" switches a chat to, when the Tech portal has a default for it that Intel offers. */

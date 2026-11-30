@@ -89,6 +89,13 @@ describe('describeModel — what a model can be picked for', () => {
     expect(describeModel({ id: 'gpt-9-nova' }, sources(), previous)).toEqual(previous);
   });
 
+  it('keeps the efforts it knew when the effort list names the model without any', () => {
+    const listed = sources({ efforts: { 'gpt-9-nova': { efforts: [], default_effort: '', reads_images: false, reasoning: true } } });
+    const previous = facts({ model_id: 'gpt-9-nova', kinds: ['CHAT', 'REASONING'], reasoning: true, efforts: ['low', 'max'] });
+    expect(describeModel({ id: 'gpt-9-nova' }, listed, previous).efforts).toEqual(['low', 'max']);
+    expect(describeModel({ id: 'gpt-9-nova' }, listed, { ...previous, efforts: [] }).efforts).toEqual(['low', 'medium', 'high']);
+  });
+
   it('knows a dated snapshot by its family', () => {
     const model = describeModel({ id: 'gpt-6.2-sol-2026-11-17' }, sources({ feed: { 'gpt-6.2-sol': CHAT_FEED }, prices: { 'gpt-6.2-sol': rates({ input_per_1m: 2, output_per_1m: 10 }) } }));
     expect(model).toMatchObject({ kinds: ['CHAT', 'VISION', 'REASONING'], input_per_1m: 2, price_source: 'OPENAI' });

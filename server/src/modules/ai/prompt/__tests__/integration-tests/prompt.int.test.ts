@@ -60,6 +60,23 @@ describe('aiPromptService integration', () => {
 
 const IMAGE_SCAN_KEY = 'upload.image_scan';
 
+describe('the kind of model a prompt picks from', () => {
+  it('is one that reads images when its task does, and a chat model otherwise', async () => {
+    await aiPromptService.seedDefaults();
+    expect((await aiPromptService.getByKey(IMAGE_SCAN_KEY))!.model_kind).toBe('VISION');
+    expect((await aiPromptService.getByKey('intel.title'))!.model_kind).toBe('CHAT');
+  });
+
+  it('is a chat model for a row that never had tasks, or names one that is gone', async () => {
+    await AiPromptModel.collection.insertMany([
+      { key: 'old.none', kind: 'AI', name: 'None', content: 'x', tasks: null },
+      { key: 'old.gone', kind: 'AI', name: 'Gone', content: 'x', tasks: ['no.such_task'] },
+    ] as never);
+    expect((await aiPromptService.getByKey('old.none'))!).toMatchObject({ model_kind: 'CHAT', tasks: [] });
+    expect((await aiPromptService.getByKey('old.gone'))!.model_kind).toBe('CHAT');
+  });
+});
+
 describe('system prompts (the AI features run on the library)', () => {
   it('seeds every catalog prompt once and is safe to re-run', async () => {
     await aiPromptService.seedDefaults();

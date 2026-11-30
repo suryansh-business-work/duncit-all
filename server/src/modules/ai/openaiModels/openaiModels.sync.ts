@@ -8,7 +8,7 @@ import { OpenAiModelModel, OpenAiModelSettingsModel, type IOpenAiModel, type IOp
 import { clearShippedPins, pinnedModels } from './openaiModels.pins';
 import { clearOpenAiModelCache } from './openaiModels.resolve';
 import { readSources, type FeedModel, type ModelSources } from './openaiModels.sources';
-import { DEFAULT_KINDS, SEED_DEFAULTS } from './openaiModels.types';
+import { DEFAULT_KINDS, SEED_DEFAULTS, reasonOf } from './openaiModels.types';
 
 /**
  * Reads the live model list, prices, efforts and shutdown dates into the
@@ -88,9 +88,10 @@ async function firstRun(chosen: readonly string[]): Promise<void> {
 
 /** The rate card prices every usage row; a switched-on model must be on it at today's rate. */
 export async function refreshRateCard(): Promise<void> {
-  const rows = await OpenAiModelModel.find({ enabled: true, input_per_1m: { $ne: null } }).lean<IOpenAiModel[]>();
+  const rows = await OpenAiModelModel.find({ enabled: true }).lean<IOpenAiModel[]>();
+  // A model billed by the minute or the character has no token rate to put there.
   await openAiUsageService.applyLiveRates(
-    rows.map((m) => ({ model: m.model_id, input_per_1m: m.input_per_1m ?? 0, output_per_1m: m.output_per_1m ?? 0 })),
+    rows.flatMap((m) => (m.input_per_1m === null ? [] : [{ model: m.model_id, input_per_1m: m.input_per_1m, output_per_1m: m.output_per_1m ?? 0 }])),
   );
 }
 
@@ -109,7 +110,7 @@ async function runSync(): Promise<void> {
   try {
     sources = await readSources(base, apiKey);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'OpenAI could not list the models';
+    const message = reasonOf(error);
     await OpenAiModelSettingsModel.updateOne({ key: 'default' }, { $set: { sync_error: message } });
     throw new GraphQLError(`OpenAI could not list the models: ${message}`, { extensions: { code: 'AI_UPSTREAM_ERROR' } });
   }

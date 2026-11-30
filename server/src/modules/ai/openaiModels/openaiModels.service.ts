@@ -7,9 +7,9 @@ import { validate } from '@utils/validate';
 import { isHighCost, isShutDown, timesDefault, warningsOf, type WarningLimits } from './openaiModels.classify';
 import { OpenAiModelModel, OpenAiModelSettingsModel, type IOpenAiModel, type IOpenAiModelSettings } from './openaiModels.model';
 import { pinnedModels } from './openaiModels.pins';
-import { clearOpenAiModelCache, defaultModelOf, loadCatalog } from './openaiModels.resolve';
+import { clearOpenAiModelCache, defaultModelOf, readCatalog } from './openaiModels.resolve';
 import { openAiCredentials, readSettings, refreshRateCard, syncIfStale, syncOpenAiModels } from './openaiModels.sync';
-import { DEFAULT_KINDS, isDefaultKind, isEffort, type OpenAiModelKind } from './openaiModels.types';
+import { DEFAULT_KINDS, isDefaultKind, isEffort, reasonOf, type OpenAiModelKind } from './openaiModels.types';
 
 /**
  * The Tech portal's side of the catalogue — the model table, the switches, the
@@ -109,16 +109,15 @@ function modelPub(m: IOpenAiModel, view: View) {
 
 export type PublicOpenAiModel = ReturnType<typeof modelPub>;
 
-async function one(id: string): Promise<PublicOpenAiModel> {
-  const [row, settings] = await Promise.all([OpenAiModelModel.findOne({ model_id: id }).lean<IOpenAiModel>(), readSettings()]);
-  if (!row) throw notFound();
-  return modelPub(row, await viewOf(settings, true));
-}
-
 async function findRow(id: string): Promise<IOpenAiModel> {
   const row = await OpenAiModelModel.findOne({ model_id: id }).lean<IOpenAiModel>();
   if (!row) throw notFound();
   return row;
+}
+
+async function one(id: string): Promise<PublicOpenAiModel> {
+  const [row, settings] = await Promise.all([findRow(id), readSettings()]);
+  return modelPub(row, await viewOf(settings, true));
 }
 
 async function saveRow(id: string, set: Partial<Pick<IOpenAiModel, 'enabled' | 'effort'>>, actorId: string): Promise<void> {
@@ -154,24 +153,24 @@ export const openAiModelService = {
     let refreshError = '';
     if (apiKey) {
       await syncIfStale().catch((error: unknown) => {
-        refreshError = error instanceof Error ? error.message : 'OpenAI could not be read';
+        refreshError = reasonOf(error);
       });
     }
     const settings = await readSettings();
     const [total, enabled, snapshot, view] = await Promise.all([
       OpenAiModelModel.countDocuments({ available: true }),
       OpenAiModelModel.countDocuments({ enabled: true }),
-      loadCatalog(),
+      readCatalog(),
       viewOf(settings, false),
     ]);
     const defaults = DEFAULT_KINDS.map((kind) => {
       const chosen = settings.defaults[kind] ?? '';
-      const row = snapshot?.models.get(chosen);
+      const row = snapshot.models.get(chosen);
       return {
         kind,
         model: chosen,
         // What calls of this kind run on right now; differs once OpenAI closes the chosen one.
-        runs_on: snapshot ? defaultModelOf(kind, snapshot, view.now) : chosen,
+        runs_on: defaultModelOf(kind, snapshot, view.now),
         details: row ? modelPub(row, view) : null,
       };
     });
@@ -205,11 +204,11 @@ export const openAiModelService = {
     const [rows, view, snapshot] = await Promise.all([
       OpenAiModelModel.find({ enabled: true, available: true, kinds: kind }).sort({ released_at: -1, model_id: 1 }).lean<IOpenAiModel[]>(),
       viewOf(settings, false),
-      loadCatalog(),
+      readCatalog(),
     ]);
     return {
       kind,
-      default_model: snapshot && isDefaultKind(kind) ? defaultModelOf(kind, snapshot, view.now) : '',
+      default_model: isDefaultKind(kind) ? defaultModelOf(kind, snapshot, view.now) : '',
       options: rows.filter((row) => !isShutDown(row, view.now)).map((row) => modelPub(row, view)),
     };
   },

@@ -118,6 +118,38 @@ describe('parsePricingPage', () => {
     expect(prices.has('cloud-only')).toBe(false);
   });
 
+  it('reads a model name past the anchors in its cell, and skips one it cannot read', () => {
+    const page = [
+      '| Model | Input | Output | Cached input |',
+      '| --- | --- | --- | --- |',
+      '| <a id="one"></a>gpt-anchored<a id="two"></a> | $1.00 | $2.00 | - |',
+      '| <a id="open" gpt-unclosed | $3.00 | $4.00 | - |',
+    ].join('\n');
+    const read = parsePricingPage(page);
+    expect([...read.keys()]).toEqual(['gpt-anchored']);
+    expect(read.get('gpt-anchored')).toMatchObject({ input_per_1m: 1, output_per_1m: 2 });
+  });
+
+  it('takes a cell that is not a price, a short row and a row without a closing bar as no price there', () => {
+    const page = [
+      '| Model | Input | Output | Modality',
+      '| --- | --- | --- | ---',
+      '| gpt-odd | $soon | $2.00 | Text',
+      '| gpt-short | $1.00',
+      '|',
+      '',
+      '| Category | Model | Output |',
+      '| --- | --- | --- |',
+      '| Chat | gpt-output-only | $7.00 |',
+      '| Chat |',
+    ].join('\n');
+    const read = parsePricingPage(page);
+    expect(read.get('gpt-odd')).toMatchObject({ input_per_1m: null, output_per_1m: 2 });
+    expect(read.get('gpt-short')).toMatchObject({ input_per_1m: 1, output_per_1m: null });
+    expect(read.get('gpt-output-only')).toMatchObject({ input_per_1m: null, output_per_1m: 7 });
+    expect(read.size).toBe(3);
+  });
+
   it('answers nothing for a page without price tables', () => {
     expect(parsePricingPage('# Pricing\n\n| Speed | Note |\n| --- | --- |\n| Fast | yes |\n').size).toBe(0);
     expect(parsePricingPage('').size).toBe(0);

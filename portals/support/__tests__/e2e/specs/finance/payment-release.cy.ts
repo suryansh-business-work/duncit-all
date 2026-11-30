@@ -15,7 +15,7 @@ import {
  * The queue has one row per pod request; a request opens every payout on it
  * (`podPaymentRelease`, FINANCE_READ). Approving the pod's payouts and
  * reviewing one release are ADMIN_RW writes that credit host, venue and club
- * admin wallets — the four-way split is a FINANCE_MANAGER scenario this run
+ * admin wallets — the five-way split is a FINANCE_MANAGER scenario this run
  * never holds. The analyst is refused both, probed with an id no request carries.
  */
 

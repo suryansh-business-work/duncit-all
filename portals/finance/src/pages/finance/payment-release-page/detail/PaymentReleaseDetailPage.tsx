@@ -41,7 +41,7 @@ function RequestBody({ detail, ctl }: Readonly<{ detail: PodPaymentReleaseDetail
   const view = useMemo(() => buildReleaseRequestView(releases), [releases]);
   const billLabels = useMemo(() => shellVenueBillLabels(t), [t]);
   // The frozen waterfall the payouts were cut from — the same read, and the
-  // same four-way split, as Pod Finance.
+  // same five-way split, as Pod Finance.
   const breakdown = useQuery<{ podFinanceBreakdown: PodFinanceBreakdown }>(POD_FINANCE_BREAKDOWN, {
     variables: { podId: summary.pod_id },
     fetchPolicy: 'cache-and-network',

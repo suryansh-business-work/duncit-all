@@ -37,7 +37,7 @@ function PanelTitle({ title, intro }: Readonly<{ title: string; intro?: string }
   );
 }
 
-/** The money: today's collections split four ways — a host earning below
+/** The money: today's collections split five ways — a host earning below
  * zero is exactly the shortfall the panel is warning about. */
 export function FinancePanel({ risk }: Readonly<{ risk: PodCancellationRiskView }>) {
   const { t } = usePodDetailsTranslation();

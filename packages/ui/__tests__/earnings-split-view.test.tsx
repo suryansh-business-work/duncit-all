@@ -11,7 +11,7 @@ import type { EarningsWaterfall } from '@duncit/utils';
 import EarningsSplitView from '../src/finance-waterfall/EarningsSplitView';
 
 // ₹1,000 collected, GST 18 / fee 10 / host commission 20 / venue commission 10,
-// a ₹300 slot and a 2% club admin cut — the four buckets add back to ₹1,000.
+// a ₹300 slot and a 2% club admin cut — the five buckets add back to ₹1,000.
 const waterfall: EarningsWaterfall = {
   amount: 1000,
   gst_pct: 18,
@@ -37,21 +37,23 @@ const rowLabels = () =>
   screen.getAllByRole('button').map((node) => node.getAttribute('aria-label'));
 
 describe('EarningsSplitView', () => {
-  it('leads with the host’s earning, then venue, club admin and Duncit & govt', () => {
+  it('leads with the host’s earning, then venue, club admin, Duncit and govt apart', () => {
     render(<EarningsSplitView waterfall={waterfall} symbol="₹" viewer="staff" />);
     expect(rowLabels()).toEqual([
       'Host Earning',
       'Venue Take',
       'Club Admin Take',
-      'Duncit Commission & Govt Charges',
+      'Duncit Commission & Fees',
+      'Govt Charges (GST)',
     ]);
     expect(screen.getByText('Where the rest goes')).toBeInTheDocument();
     expect(screen.getByText('₹357.97')).toBeInTheDocument();
     expect(screen.getByText('35.8% of collection')).toBeInTheDocument();
     expect(screen.getByText('₹270.00')).toBeInTheDocument();
     expect(screen.getByText('₹15.25')).toBeInTheDocument();
-    // GST 152.54 + fee 84.75 + host commission 89.49 + venue commission 30
-    expect(screen.getByText('₹356.78')).toBeInTheDocument();
+    // fee 84.75 + host commission 89.49 + venue commission 30
+    expect(screen.getByText('₹204.24')).toBeInTheDocument();
+    expect(screen.getByText('₹152.54')).toBeInTheDocument();
     expect(screen.queryByTestId('earnings-split-reconcile-warning')).not.toBeInTheDocument();
   });
 
@@ -65,22 +67,47 @@ describe('EarningsSplitView', () => {
     render(<EarningsSplitView waterfall={waterfall} symbol="₹" viewer="staff" />);
     expect(screen.queryByText('Commission from host @20%')).not.toBeInTheDocument();
 
-    const duncit = screen.getByRole('button', { name: 'Duncit Commission & Govt Charges' });
+    const duncit = screen.getByRole('button', { name: 'Duncit Commission & Fees' });
     await user.click(duncit);
     expect(duncit).toHaveAttribute('aria-expanded', 'true');
     const lines = within(screen.getByTestId('earnings-split-duncit'));
     expect(lines.getByText('Commission from host @20%')).toBeInTheDocument();
     expect(lines.getByText('₹447.46 × 20%')).toBeInTheDocument();
     expect(lines.getByText('Commission from venue @10%')).toBeInTheDocument();
-    expect(lines.getByText('GST @18% (paid to Govt.)')).toBeInTheDocument();
-    expect(lines.getByText('₹1,000.00 (total collection) × 18 ÷ 118')).toBeInTheDocument();
     expect(lines.getByText('Platform fee @10%')).toBeInTheDocument();
+    expect(lines.getByTestId('earnings-split-note-duncit')).toHaveTextContent(
+      'What Duncit charges to run the platform. No GST is counted here.',
+    );
+    expect(lines.queryByText('GST @18% (paid to Govt.)')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Host Earning' }));
     expect(screen.getByText('Host receives')).toBeInTheDocument();
 
     await user.click(duncit);
     expect(duncit).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('opens the govt row onto GST alone, saying it is not Duncit’s', async () => {
+    const user = userEvent.setup();
+    render(<EarningsSplitView waterfall={waterfall} symbol="₹" viewer="host" />);
+    await user.click(screen.getByRole('button', { name: 'Govt Charges (GST)' }));
+
+    const govt = within(screen.getByTestId('earnings-split-govt'));
+    expect(govt.getByTestId('earnings-split-note-govt')).toHaveTextContent(
+      'Tax already inside the ticket price. It goes to the government, not to Duncit.',
+    );
+    expect(govt.getByText('GST @18% (paid to Govt.)')).toBeInTheDocument();
+    expect(govt.getByText('₹1,000.00 (total collection) × 18 ÷ 118')).toBeInTheDocument();
+    expect(govt.getAllByText('₹152.54')).toHaveLength(2); // row header + breakdown
+    expect(govt.getAllByTestId(/^earnings-split-line-/)).toHaveLength(1);
+  });
+
+  it('opens a row with nothing to explain straight onto its lines', async () => {
+    const user = userEvent.setup();
+    render(<EarningsSplitView waterfall={waterfall} symbol="₹" viewer="host" />);
+    await user.click(screen.getByRole('button', { name: 'Venue Take' }));
+    expect(screen.getByTestId('earnings-split-line-venue-slot')).toBeInTheDocument();
+    expect(screen.queryByTestId('earnings-split-note-venue')).not.toBeInTheDocument();
   });
 
   it('pins a blocking reason to the venue row only', () => {

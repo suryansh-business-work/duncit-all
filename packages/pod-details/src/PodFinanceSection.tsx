@@ -61,7 +61,7 @@ function FreeFinanceBody({ bookings }: Readonly<{ bookings: number }>) {
 }
 
 /** "Finance" card on the pod detail page: settlement status + the pod's money
- * split four ways (host first), the same view every surface shows. */
+ * split five ways (host first), the same view every surface shows. */
 export default function PodFinanceSection({ podId }: Readonly<{ podId: string }>) {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery<any>(POD_FINANCE_BREAKDOWN, {

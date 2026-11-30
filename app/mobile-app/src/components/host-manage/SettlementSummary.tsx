@@ -18,7 +18,7 @@ interface Props {
 function SettlementBreakdown({ settlement }: Readonly<{ settlement: PodSettlement }>) {
   const { t } = useTranslation();
   const symbol = settlement.currency_symbol;
-  // The same four-way split as Create Pod and every portal, the host's own
+  // The same five-way split as Create Pod and every portal, the host's own
   // earning first. Where the release pays less than the engine's host figure
   // (an expired window, or a host side below zero) the notes below say so.
   const split = buildEarningsSplit(settlement.waterfall, { symbol, t, viewer: 'host' });
@@ -53,7 +53,7 @@ function SettlementBreakdown({ settlement }: Readonly<{ settlement: PodSettlemen
   );
 }
 
-/** "Host Share" preview: the pod's money split four ways for the entered venue
+/** "Host Share" preview: the pod's money split five ways for the entered venue
  * bill, the host's earning first. A free pod shows no figure at all — just
  * "Free pod" and why (mWeb twin: @duncit/host-pod-actions' SettlementPreview). */
 export function SettlementSummary({ settlement, isLoading, free = false }: Readonly<Props>) {

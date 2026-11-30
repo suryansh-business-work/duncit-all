@@ -13,10 +13,17 @@ const TEMPLATES: Record<string, string> = {
   'earnings.split.venueSlotLabel': 'Venue slot price',
   'earnings.split.venueSlotFormula': 'Fixed price the venue set for your slot (once per pod)',
   'earnings.split.lessVenueCommissionLabel': 'Less: Duncit commission from venue @{pct}%',
+  'earnings.split.venuePaidLabel': 'Paid to the venue',
+  'earnings.split.venuePaidFormula': 'What the venue gets for this booking (once per pod)',
+  'earnings.split.venueCommissionAgreedFormula': 'Taken on the price agreed with the venue',
   'earnings.split.clubTitle': 'Club Admin Take',
   'earnings.split.clubAdminLabel': 'Club admin share @{pct}%',
   'earnings.split.clubAdminFormula': '{pool} (after GST & platform fee) × {pct}%',
-  'earnings.split.duncitTitle': 'Duncit Commission & Govt Charges',
+  'earnings.split.duncitFeesTitle': 'Duncit Commission & Fees',
+  'earnings.split.duncitNote': 'What Duncit charges to run the platform. No GST is counted here.',
+  'earnings.split.govtTitle': 'Govt Charges (GST)',
+  'earnings.split.govtNote':
+    'Tax already inside the ticket price. It goes to the government, not to Duncit.',
   'earnings.split.hostCommissionLabel': 'Commission from host @{pct}%',
   'earnings.split.venueCommissionLabel': 'Commission from venue @{pct}%',
   'earnings.split.gstLabel': 'GST @{pct}% (paid to Govt.)',
@@ -27,8 +34,8 @@ const TEMPLATES: Record<string, string> = {
   'earnings.split.hostTitle': 'Host Earning',
   'earnings.split.hostNetLabel': 'You will receive',
   'earnings.split.hostReceivesLabel': 'Host receives',
-  'earnings.split.hostNetFormula':
-    '{amount} − {venue} venue − {club} club admin − {duncit} Duncit & Govt.',
+  'earnings.split.hostNetSplitFormula':
+    '{amount} − {venue} venue − {club} club admin − {duncit} Duncit − {gst} GST',
 };
 
 const t: EarningsTranslate = (key, options) =>
@@ -81,6 +88,29 @@ const clubWaterfall: EarningsWaterfall = {
   host_earn_pct: 70.28,
 };
 
+// ₹29,000 collected with a venue offer of ₹1,000, Duncit's 10% inside it: the
+// venue is paid ₹900 whole and the ₹100 commission is charged beside it.
+const offerWaterfall: EarningsWaterfall = {
+  amount: 29000,
+  gst_pct: 18,
+  gst_amount: 4423.73,
+  net_amount: 24576.27,
+  platform_fee_pct: 5,
+  platform_fee_amount: 1228.81,
+  pool_amount: 23347.46,
+  club_admin_pct: 0,
+  club_admin_amount: 0,
+  venue_amount: 900,
+  venue_commission_pct: 10,
+  venue_commission_amount: 100,
+  venue_receives: 900,
+  host_amount: 22347.46,
+  host_commission_pct: 10,
+  host_commission_amount: 2234.75,
+  host_receives: 20112.71,
+  host_earn_pct: 69.35,
+};
+
 const split = (w: EarningsWaterfall) => buildEarningsSplit(w, { symbol: '₹', t, viewer: 'host' });
 const bucket = (w: EarningsWaterfall, key: string) => {
   const found = split(w).buckets.find((b) => b.key === key);
@@ -89,20 +119,21 @@ const bucket = (w: EarningsWaterfall, key: string) => {
 };
 
 describe('buildEarningsSplit', () => {
-  it('leads with the host’s earning, then venue, club and Duncit & govt', () => {
+  it('leads with the host’s earning, then venue, club, Duncit and govt apart', () => {
     const result = split(venueWaterfall);
     expect(result.collection).toBe(897);
     expect(result.buckets.map((b) => [b.key, b.title, b.amount])).toEqual([
       ['host', 'Your Earning (Host)', 200.84],
       ['venue', 'Venue Take', 449.1],
       ['club', 'Club Admin Take', 0],
-      // GST 136.83 + platform fee 38.01 + host commission 22.32 + venue commission 49.9
-      ['duncit', 'Duncit Commission & Govt Charges', 247.06],
+      // platform fee 38.01 + host commission 22.32 + venue commission 49.9
+      ['duncit', 'Duncit Commission & Fees', 110.23],
+      ['govt', 'Govt Charges (GST)', 136.83],
     ]);
   });
 
-  it('adds the four buckets back to the collection exactly (the engine invariant)', () => {
-    for (const w of [venueWaterfall, clubWaterfall]) {
+  it('adds the five buckets back to the collection exactly (the engine invariant)', () => {
+    for (const w of [venueWaterfall, clubWaterfall, offerWaterfall]) {
       const result = split(w);
       const sum = result.buckets.reduce((total, b) => total + b.amount, 0);
       expect(Math.round(sum * 100) / 100).toBe(w.amount);
@@ -112,9 +143,11 @@ describe('buildEarningsSplit', () => {
 
   it('states each bucket as a share of the collection, to two decimals', () => {
     expect(split(venueWaterfall).buckets.map((b) => b.share_pct)).toEqual([
-      22.39, 50.07, 0, 27.54,
+      22.39, 50.07, 0, 12.29, 15.25,
     ]);
-    expect(split(clubWaterfall).buckets.map((b) => b.share_pct)).toEqual([70.28, 0, 2.42, 27.3]);
+    expect(split(clubWaterfall).buckets.map((b) => b.share_pct)).toEqual([
+      70.28, 0, 2.42, 12.05, 15.25,
+    ]);
   });
 
   it('gives the venue what it keeps — slot price less Duncit’s venue commission', () => {
@@ -136,16 +169,65 @@ describe('buildEarningsSplit', () => {
     expect(venue.lines[0].amount - venue.lines[1].amount).toBeCloseTo(venue.amount, 2);
   });
 
-  it('itemises Duncit’s bucket: both commissions, GST and the platform fee', () => {
+  it('pays an offer’s venue its whole amount, and shows no wrong sum for the commission', () => {
+    const venue = bucket(offerWaterfall, 'venue');
+    expect(venue.amount).toBe(900);
+    expect(venue.lines).toEqual([
+      {
+        key: 'venue-paid',
+        label: 'Paid to the venue',
+        amount: 900,
+        formula: 'What the venue gets for this booking (once per pod)',
+      },
+    ]);
+    // 10% of the agreed ₹1,000, never "₹900.00 × 10%".
+    expect(bucket(offerWaterfall, 'duncit').lines[1]).toEqual({
+      key: 'venue-commission',
+      label: 'Commission from venue @10%',
+      amount: 100,
+      formula: 'Taken on the price agreed with the venue',
+    });
+  });
+
+  it('itemises Duncit’s bucket: both commissions and the platform fee, never GST', () => {
     const duncit = bucket(venueWaterfall, 'duncit');
     expect(duncit.lines.map((l) => [l.label, l.amount, l.formula])).toEqual([
       ['Commission from host @10%', 22.32, '₹223.16 × 10%'],
       ['Commission from venue @10%', 49.9, '₹499.00 × 10%'],
-      ['GST @18% (paid to Govt.)', 136.83, '₹897.00 (total collection) × 18 ÷ 118'],
       ['Platform fee @5%', 38.01, '₹760.17 × 5%'],
     ]);
+    expect(duncit.note).toBe(
+      'What Duncit charges to run the platform. No GST is counted here.',
+    );
     const lineSum = duncit.lines.reduce((total, l) => total + l.amount, 0);
     expect(Math.round(lineSum * 100) / 100).toBe(duncit.amount);
+  });
+
+  it('keeps GST in the govt bucket alone, and says whose money it is', () => {
+    const govt = bucket(venueWaterfall, 'govt');
+    expect(govt).toEqual({
+      key: 'govt',
+      title: 'Govt Charges (GST)',
+      amount: 136.83,
+      share_pct: 15.25,
+      note: 'Tax already inside the ticket price. It goes to the government, not to Duncit.',
+      lines: [
+        {
+          key: 'gst',
+          label: 'GST @18% (paid to Govt.)',
+          amount: 136.83,
+          formula: '₹897.00 (total collection) × 18 ÷ 118',
+        },
+      ],
+    });
+    for (const key of ['host', 'venue', 'club', 'duncit']) {
+      expect(bucket(venueWaterfall, key).lines.map((l) => l.key)).not.toContain('gst');
+    }
+  });
+
+  it('adds a note only to the Duncit and govt buckets', () => {
+    const noted = split(venueWaterfall).buckets.filter((b) => 'note' in b);
+    expect(noted.map((b) => b.key)).toEqual(['duncit', 'govt']);
   });
 
   it('quotes the club admin cut on the pool left after GST and the platform fee', () => {
@@ -159,13 +241,14 @@ describe('buildEarningsSplit', () => {
     ]);
   });
 
-  it('shows the host payout as the collection less the other three buckets', () => {
+  it('shows the host payout as the collection less the other four buckets', () => {
     expect(bucket(clubWaterfall, 'host').lines).toEqual([
       {
         key: 'host-net',
         label: 'You will receive',
         amount: 6663.62,
-        formula: '₹9,481.00 − ₹0.00 venue − ₹228.99 club admin − ₹2,588.39 Duncit & Govt.',
+        formula:
+          '₹9,481.00 − ₹0.00 venue − ₹228.99 club admin − ₹1,142.14 Duncit − ₹1,446.25 GST',
       },
     ]);
   });
@@ -220,7 +303,7 @@ describe('buildEarningsSplit', () => {
       host_earn_pct: 0,
     };
     const result = split(empty);
-    expect(result.buckets.map((b) => b.share_pct)).toEqual([0, 0, 0, 0]);
+    expect(result.buckets.map((b) => b.share_pct)).toEqual([0, 0, 0, 0, 0]);
     expect(result.reconciled).toBe(true);
   });
 

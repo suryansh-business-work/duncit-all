@@ -14,7 +14,7 @@ vi.mock('@duncit/pod-details', () => ({
   }),
 }));
 
-// The four-way earnings split is its own component with its own suite; here it
+// The five-way earnings split is its own component with its own suite; here it
 // only has to be handed this pod's waterfall, symbol and the staff viewpoint.
 vi.mock('@duncit/ui', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();

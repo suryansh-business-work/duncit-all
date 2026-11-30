@@ -70,7 +70,7 @@ export default function SettlementPreview({
         </Typography>
       );
     }
-    // The same four-way split (host first) as every other pod money view.
+    // The same five-way split (host first) as every other pod money view.
     return (
       <Stack spacing={1}>
         {s.has_venue && s.venue_agreed_model && s.venue_agreed_rate != null && (

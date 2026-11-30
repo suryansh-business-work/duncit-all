@@ -361,7 +361,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Approve all payouts of one pod from the per-pod release page',
         description:
-          'approvePodPaymentRelease (SUPER_ADMIN, CITY_ADMIN in scope, FINANCE_MANAGER) approves every PENDING payout on the request in full, credits each beneficiary wallet and the page shows the same four-way split, host first, the payouts were cut from.',
+          'approvePodPaymentRelease (SUPER_ADMIN, CITY_ADMIN in scope, FINANCE_MANAGER) approves every PENDING payout on the request in full, credits each beneficiary wallet and the page shows the same five-way split, host first, the payouts were cut from.',
         steps: [
           [
             'Open /payment-release and click a completed pod\'s row',
@@ -369,7 +369,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ],
           [
             'Read the Settlement section',
-            'Host earning first, then "Venue Take", "Club Admin Take" and "Duncit Commission & Govt Charges", adding back to the collection',
+            'Host earning first, then "Venue Take", "Club Admin Take", "Duncit Commission & Fees" and "Govt Charges (GST)", adding back to the collection',
           ],
           [
             'Click "Approve all payouts"',
@@ -492,7 +492,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Pod money split sums to what guests paid',
         description:
-          'podFinanceBreakdown feeds the shared EarningsSplitView: host first, then Venue Take, Club Admin Take and Duncit Commission & Govt Charges (GST, platform fee and the host and venue commissions); the four buckets add back to the collection exactly and a drift shows a reconcile warning. No gateway fee is taken from the split, and coins and Smart Incentive discounts are already off "Customer paid".',
+          'podFinanceBreakdown feeds the shared EarningsSplitView: host first, then Venue Take, Club Admin Take, Duncit Commission & Fees (platform fee and the host and venue commissions) and Govt Charges (GST); the five buckets add back to the collection exactly and a drift shows a reconcile warning. No gateway fee is taken from the split, and coins and Smart Incentive discounts are already off "Customer paid".',
         steps: [
           [
             'Open /pod-finance/:podId for a paid pod with a venue',
@@ -500,15 +500,19 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ],
           [
             'Read the split',
-            'Host earning first, then "Where the rest goes" with "Venue Take", "Club Admin Take" and "Duncit Commission & Govt Charges", each with "<pct>% of collection"',
+            'Host earning first, then "Where the rest goes" with "Venue Take", "Club Admin Take", "Duncit Commission & Fees" and "Govt Charges (GST)", each with "<pct>% of collection"',
           ],
           [
-            'Add the four bucket amounts',
+            'Add the five bucket amounts',
             'They equal the collection the split was computed on, to the paisa',
           ],
           [
-            'Open "Duncit Commission & Govt Charges"',
-            'Lines "GST @<pct>% (paid to Govt.)", "Platform fee @<pct>%", "Commission from host @<pct>%" and "Commission from venue @<pct>%"',
+            'Open "Duncit Commission & Fees"',
+            'Lines "Commission from host @<pct>%", "Commission from venue @<pct>%" and "Platform fee @<pct>%", and no GST',
+          ],
+          [
+            'Open "Govt Charges (GST)"',
+            'The line "GST @<pct>% (paid to Govt.)"',
           ],
           [
             'Open a pod where buyers spent Duncit Coins',

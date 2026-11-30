@@ -14,6 +14,8 @@ import {
   makeWaResolveLogSchema,
   makeWaSafetySchema,
   toWaBulkUpdate,
+  toWaLeadEditInput,
+  toWaLeadEditValues,
   WA_FORM_LIMITS,
   WA_LEAD_STAGES,
   WA_SAFETY_CAPS,
@@ -102,6 +104,29 @@ describe('leads and lists', () => {
     expect(issues(schema.safeParse({ ...lead, tags: ['x'.repeat(41)] }))).toEqual(['tags.0: crmWa.form.tagTooLong']);
     expect(issues(schema.safeParse({ ...lead, tags: Array.from({ length: 31 }, (_, i) => `t${i}`) }))).toEqual(['tags: crmWa.form.tooManyTags']);
     expect(server('whatsapp.model.ts')).toContain(WA_LEAD_STAGES.map((s) => `'${s}'`).join(', '));
+  });
+
+  it('shows a lead in its form and sends back only what one save may change', () => {
+    const lead = { name: 'Asha', stage: 'REPLIED', tags: ['yoga'], list_ids: ['l1', 'gone'], do_not_campaign: true, do_not_campaign_reason: 'staff', city: 'Lucknow' };
+    const values = toWaLeadEditValues(lead);
+    expect(values).toEqual({
+      name: 'Asha', city: 'Lucknow', area: '', state: '', user_type: '', language: '', stage: 'REPLIED', tags: ['yoga'], list_ids: ['l1', 'gone'], notes: '',
+      do_not_campaign: true, do_not_campaign_reason: 'staff',
+    });
+    // Nothing about the flag changed, and lists that could not be read are left alone.
+    const same = toWaLeadEditInput(values, lead, null);
+    expect(same).not.toHaveProperty('do_not_campaign');
+    expect(same).not.toHaveProperty('list_ids');
+    expect(toWaLeadEditInput(values, lead, ['l1']).list_ids).toEqual(['l1']);
+    expect(toWaLeadEditInput({ ...values, do_not_campaign: false }, lead, null)).toMatchObject({ do_not_campaign: false, do_not_campaign_reason: 'staff' });
+    expect(toWaLeadEditInput({ ...values, do_not_campaign_reason: 'asked' }, lead, null)).toMatchObject({ do_not_campaign: true, do_not_campaign_reason: 'asked' });
+  });
+
+  it('fills the form of a lead with no details, and reads an unknown stage as new', () => {
+    const bare = { name: '', stage: 'LEGACY', tags: [], list_ids: [], do_not_campaign: false, area: 'A', state: 'S', user_type: 'U', language: 'L', notes: 'N' };
+    const values = toWaLeadEditValues(bare);
+    expect(values).toMatchObject({ stage: 'NEW', city: '', area: 'A', state: 'S', user_type: 'U', language: 'L', notes: 'N', do_not_campaign_reason: '' });
+    expect(toWaLeadEditInput({ ...values, do_not_campaign: true, do_not_campaign_reason: '' }, { do_not_campaign: true }, null)).not.toHaveProperty('do_not_campaign');
   });
 
   it('takes contacts without tags or a list', () => {

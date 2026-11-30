@@ -1,5 +1,6 @@
 import { Modal } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { waExtractionView } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { RADII } from '@/constants/design';
@@ -14,20 +15,22 @@ interface Props {
 }
 
 /**
- * The extraction summary — the portal's stats dialog — with a way to the
- * WhatsApp Leads the job created.
+ * The extraction summary — the portal's stats dialog. It creates no leads;
+ * the WhatsApp Leads are one tap away.
  */
 export function ExtractionDetails({ job, open, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   const rows: [string, string][] = [
-    [t('shell.common.status'), job.status],
-    [t('crm.common.communities'), String(job.communities)],
-    [t('crm.common.groups'), String(job.groups)],
-    [t('crm.tools.contactsProcessedLabel'), `${job.processed} / ${job.total}`],
-    [t('crm.tools.validNumbers'), String(job.valid)],
-    [t('crm.tools.invalidSkipped'), String(job.invalid)],
-    [t('crm.tools.duplicatesAlreadySaved'), String(job.duplicates)],
-    [t('crm.tools.newLeadsCreated'), String(job.leads_created)],
+    [t('crmWaGen.job.status'), t(waExtractionView(job.status).labelKey)],
+    [t('crmWaGen.job.communities'), String(job.communities)],
+    [t('crmWaGen.job.groups'), String(job.groups)],
+    [t('crmWaGen.job.processed'), `${job.processed} / ${job.total}`],
+    [t('crmWaGen.job.members'), String(job.members)],
+    [t('crmWaGen.job.valid'), String(job.valid)],
+    [t('crmWaGen.job.hidden'), String(job.hidden)],
+    [t('crmWaGen.job.named'), String(job.named)],
+    [t('crmWaGen.job.alreadyLeads'), String(job.already_leads)],
+    [t('crmWaGen.job.duncitUsers'), String(job.duncit_users)],
   ];
   const openLeads = () => {
     onClose();
@@ -58,6 +61,9 @@ export function ExtractionDetails({ job, open, onClose }: Readonly<Props>) {
               <Text fontWeight="700">{value}</Text>
             </XStack>
           ))}
+          <Text color="$muted" fontSize="$2">
+            {t('crmWaGen.extract.noLeads')}
+          </Text>
           {job.error ? (
             <Text color="$danger" role="alert" testID="wa-extraction-summary-error">
               {job.error}

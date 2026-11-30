@@ -2,6 +2,8 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
 import * as docs from '@/graphql/whatsappGenerator';
+import * as ops from '@/graphql/waOps';
+import { CrmAppUserLeadStatsDocument } from '@/graphql/userLeads';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
 import { WhatsAppGeneratorScreen } from '../whatsapp-generator/WhatsAppGeneratorScreen';
@@ -16,7 +18,7 @@ jest.mock('@react-navigation/native', () => ({
     jest.requireActual<typeof import('react')>('react').useEffect(fn, [fn]),
 }));
 
-/** The connected account's browser: Communities → Groups → Members, and Users. */
+/** The browser of what was extracted: Users, Groups and Communities. */
 
 const request = gqlRequest as jest.Mock;
 const CONNECTED = {
@@ -27,165 +29,433 @@ const CONNECTED = {
   last_error: null,
   connected_at: '2026-11-20T10:00:00.000Z',
 };
-const COMMUNITY = { id: 'c1', community_jid: 'c1@g.us', name: 'Mumbai Foodies', groups_count: 4 };
-const GROUP = { id: 'g1', group_jid: 'g1@g.us', name: 'Bandra Brunch Club' };
-const MEMBERS = [
-  { jid: 'm1', phone: '919000000011', name: 'Asha Rao', is_business: false },
-  { jid: 'm2', phone: '919000000012', name: '', is_business: true },
+const contact = (o: Record<string, unknown> = {}) => ({
+  id: 'u1',
+  phone: '919000000001',
+  display_name: 'Ravi Kumar',
+  push_name: 'ravi_k',
+  verified_name: 'Ravi Stores',
+  number_hidden: false,
+  country: 'India',
+  groups: [
+    { jid: 'g1@g.us', name: 'Bandra Brunch Club', is_admin: true },
+    { jid: 'g2@g.us', name: '', is_admin: false },
+    { jid: 'g3@g.us', name: 'Runners', is_admin: false },
+  ],
+  admin_of: 1,
+  messages_count: 4,
+  last_message_at: '2026-11-21T10:00:00.000Z',
+  last_message_text: 'Who is coming on Sunday?',
+  is_business: true,
+  is_my_contact: true,
+  is_blocked: true,
+  is_lead: true,
+  is_duncit_user: true,
+  duncit_user: { user_id: 'd1', full_name: 'Ravi K' },
+  ...o,
+});
+const NOBODY = contact({
+  id: 'u2',
+  phone: '',
+  display_name: '',
+  push_name: null,
+  verified_name: null,
+  number_hidden: true,
+  country: null,
+  groups: [],
+  admin_of: 0,
+  last_message_at: null,
+  last_message_text: null,
+  is_business: false,
+  is_my_contact: false,
+  is_blocked: false,
+  is_lead: false,
+  is_duncit_user: false,
+  duncit_user: null,
+});
+const GROUP = {
+  id: 'g1',
+  group_jid: 'g1@g.us',
+  name: 'Bandra Brunch Club',
+  community_name: 'Mumbai Foodies',
+  members_count: 40,
+  visible_members: 31,
+  is_announce: true,
+  is_admin: true,
+  group_created_at: null,
+  synced_at: null,
+  ai_city: 'Mumbai',
+  ai_area: null,
+  ai_topic: null,
+  ai_tags: ['food', 'brunch'],
+  ai_user_type: null,
+};
+const COMMUNITY = {
+  id: 'c1',
+  community_jid: 'c1@g.us',
+  name: 'Mumbai Foodies',
+  groups_count: 4,
+  members_count: 120,
+};
+const LISTS = [
+  { id: 'l1', name: 'Campaign', description: '', kind: 'MANUAL', leads_count: 1, filter: null },
+  { id: 'l2', name: 'Smart one', description: '', kind: 'SMART', leads_count: 1, filter: null },
 ];
-type Input = { search: string | null; page: number; community_jid?: string };
+
+type Input = Record<string, unknown> & { page: number };
 type Handler = (vars: Record<string, unknown>) => unknown;
-const serve = (overrides: Map<unknown, Handler> = new Map()) =>
-  request.mockImplementation(async (doc: unknown, vars: Record<string, unknown> = {}) => {
-    const handler = overrides.get(doc);
-    if (handler) return handler(vars);
-    const input = vars.input as Input | undefined;
-    if (doc === docs.CrmAppWhatsappConnectionDocument) return { waConnection: CONNECTED };
-    if (doc === docs.CrmAppWhatsappStatusDocument) return { waStatus: { status: 'CONNECTED' } };
-    if (doc === docs.CrmAppWhatsappExtractionDocument) return { waExtraction: null };
-    if (doc === docs.CrmAppWhatsappCommunitiesDocument)
-      return { waCommunities: { total: 1, items: [COMMUNITY] } };
-    if (doc === docs.CrmAppWhatsappGroupsDocument)
-      return input?.community_jid
-        ? { waGroups: { total: 1, items: [GROUP] } }
-        : { waGroups: { total: 0, items: [] } };
-    if (doc === docs.CrmAppWhatsappGroupMembersDocument) return { waGroupMembers: MEMBERS };
-    throw new Error('unexpected operation');
-  });
+let answers: Map<unknown, Handler>;
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
 const lastInput = (doc: unknown) => callsTo(doc).at(-1)?.[1].input as Input;
 const press = (id: string) => act(async () => fireEvent.press(screen.getByTestId(id)));
+const settle = (doc: unknown, input: Record<string, unknown>) =>
+  waitFor(() => expect(lastInput(doc)).toMatchObject(input), { timeout: 3000 });
 
 beforeEach(() => {
   jest.clearAllMocks();
-  serve();
+  answers = new Map<unknown, Handler>([
+    [docs.CrmAppWhatsappConnectionDocument, () => ({ waConnection: CONNECTED })],
+    [docs.CrmAppWhatsappStatusDocument, () => ({ waStatus: { status: 'CONNECTED' } })],
+    [docs.CrmAppWhatsappExtractionDocument, () => ({ waExtraction: null })],
+    [
+      docs.CrmAppWhatsappContactsDocument,
+      () => ({ waContacts: { total: 40, items: [contact(), NOBODY] } }),
+    ],
+    [docs.CrmAppWhatsappGroupsDocument, () => ({ waGroups: { total: 1, items: [GROUP] } })],
+    [
+      docs.CrmAppWhatsappCommunitiesDocument,
+      () => ({ waCommunities: { total: 1, items: [COMMUNITY] } }),
+    ],
+    [
+      docs.CrmAppWhatsappContactFacetsDocument,
+      () => ({
+        waContactFacets: {
+          groups: [
+            { value: 'g1@g.us', label: 'Bandra Brunch Club', count: 12 },
+            { value: 'g3@g.us', label: 'Runners', count: 3 },
+          ],
+          communities: [{ value: 'c1@g.us', label: 'Mumbai Foodies', count: 30 }],
+        },
+      }),
+    ],
+    [ops.CrmAppWaLeadListsDocument, () => ({ waLeadLists: LISTS })],
+    [
+      ops.CrmAppWaOpsStatusDocument,
+      () => ({
+        waSafety: { health: 'CAUTION', reasons: ['NEAR_DAILY_LIMIT'] },
+        waLogSummary: { open_errors: 1, open_warnings: 2 },
+      }),
+    ],
+    [ops.CrmAppWaAiJobDocument, () => ({ waAiJob: null })],
+  ]);
+  request.mockImplementation(async (doc: unknown, vars: Record<string, unknown> = {}) => {
+    const answer = answers.get(doc);
+    if (!answer) throw new Error('unexpected operation');
+    return answer(vars);
+  });
 });
 
 afterEach(() => {
   useWaExtraction.getState().stop();
 });
 
-describe('WhatsApp Lead Generator — browser', () => {
-  it('drills from a community into its groups, and a group into its members', async () => {
+describe('WhatsApp Lead Generator — people', () => {
+  it('shows each person with their names, groups, flags and last message', async () => {
     renderWithTheme(<WhatsAppGeneratorScreen />);
-    expect(await screen.findByText('Mumbai Foodies')).toBeOnTheScreen();
-    expect(screen.getByText('4 groups')).toBeOnTheScreen();
-    expect(screen.getByText('1 result')).toBeOnTheScreen();
-    await press('wa-row-c1');
-    expect(await screen.findByText('Bandra Brunch Club')).toBeOnTheScreen();
-    expect(lastInput(docs.CrmAppWhatsappGroupsDocument)).toMatchObject({
-      community_jid: 'c1@g.us',
-    });
-    expect(screen.getByText('Community: Mumbai Foodies')).toBeOnTheScreen();
-    expect(screen.getByText('Tap to view members')).toBeOnTheScreen();
+    expect(await screen.findByText('Ravi Kumar', {}, { timeout: 3000 })).toBeOnTheScreen();
+    expect(screen.getByText('WhatsApp: ravi_k')).toBeOnTheScreen();
+    expect(screen.getByText('Verified: Ravi Stores')).toBeOnTheScreen();
+    expect(screen.getByText('+919000000001 · India')).toBeOnTheScreen();
+    expect(screen.getByText('Bandra Brunch Club (Admin), g2@g.us, +1 more')).toBeOnTheScreen();
+    expect(screen.getByText('On Duncit as Ravi K')).toBeOnTheScreen();
+    expect(screen.getByText('Blocked')).toBeOnTheScreen();
+    expect(screen.getByText(/Who is coming on Sunday\?/)).toBeOnTheScreen();
+    // Someone WhatsApp hides: no name, no number, no flags.
+    expect(screen.getByText('No name')).toBeOnTheScreen();
+    expect(screen.getByText('Number hidden by WhatsApp')).toBeOnTheScreen();
+    expect(screen.getByText('40 results')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('wa-contact-u1-open'));
+    expect(mockNav.navigate).toHaveBeenCalledWith('WaContact', { id: 'u1' });
+  });
 
-    await press('wa-row-g1');
-    expect(await screen.findByText('Asha Rao')).toBeOnTheScreen();
-    expect(callsTo(docs.CrmAppWhatsappGroupMembersDocument)[0]?.[1]).toEqual({
+  it('shows the number’s health, and opens the limits and the logs', async () => {
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    expect(await screen.findByText('Sending health: Careful')).toBeOnTheScreen();
+    expect(screen.getByText('Close to today’s limit')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('wa-limits'));
+    expect(mockNav.navigate).toHaveBeenCalledWith('WaSafety');
+    expect(screen.getByTestId('wa-logs')).toHaveProp('aria-label', 'Logs, 3 open problems');
+    fireEvent.press(screen.getByTestId('wa-logs'));
+    expect(mockNav.navigate).toHaveBeenCalledWith('WaLogs');
+  });
+
+  it('filters by group, community and the one-tap filters, says what is on, and clears', async () => {
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    expect(screen.getByText('No quick filter is on.')).toBeOnTheScreen();
+    await press('wa-filters-open');
+    fireEvent.changeText(await screen.findByTestId('wa-filter-group-input'), 'runners');
+    expect(screen.queryByTestId('wa-filter-group-option-g1@g.us')).toBeNull();
+    fireEvent.press(screen.getByTestId('wa-filter-group-option-g3@g.us'));
+    fireEvent.press(screen.getByTestId('wa-filter-community-option-c1@g.us'));
+    fireEvent.press(screen.getByTestId('wa-filter-named'));
+    fireEvent.press(screen.getByTestId('wa-filter-admins'));
+    await press('wa-filters-apply');
+    await settle(docs.CrmAppWhatsappContactsDocument, {
+      page: 1,
+      group_jid: 'g3@g.us',
+      community_jid: 'c1@g.us',
+      filters: [
+        { field: 'has_name', op: 'is_true' },
+        { field: 'admin_of', op: 'gte', value: '1' },
+      ],
+    });
+    expect(
+      screen.getByText(
+        '4 filters on: Group: Runners, Community: Mumbai Foodies, Only with a name, Group admins',
+      ),
+    ).toBeOnTheScreen();
+    await press('wa-filters-reset');
+    await settle(docs.CrmAppWhatsappContactsDocument, { filters: [], group_jid: null });
+  });
+
+  it('keeps the filters that work when the group names cannot be read, and drops a removed one', async () => {
+    answers.set(docs.CrmAppWhatsappContactFacetsDocument, () => {
+      throw new Error('facets down');
+    });
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-filters-open');
+    expect(await screen.findByTestId('wa-filters-failed')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('wa-filter-notLead'));
+    fireEvent.press(screen.getByTestId('wa-filter-notLead'));
+    fireEvent.press(screen.getByTestId('wa-filter-business'));
+    await press('wa-filters-apply');
+    await settle(docs.CrmAppWhatsappContactsDocument, {
+      filters: [{ field: 'is_business', op: 'is_true' }],
+    });
+  });
+
+  it('searches on the server and reads the next page at the end', async () => {
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    fireEvent.changeText(screen.getByTestId('wa-search'), '  pune ');
+    await settle(docs.CrmAppWhatsappContactsDocument, { search: 'pune', page: 1 });
+    await act(async () => fireEvent(screen.getByTestId('wa-browser-list'), 'onEndReached'));
+    await settle(docs.CrmAppWhatsappContactsDocument, { search: 'pune', page: 2 });
+  });
+
+  it('adds the ticked people to leads with a tag and a list, and says what happened', async () => {
+    answers.set(docs.CrmAppWhatsappAddToLeadsDocument, () => ({
+      waAddContactsToLeads: {
+        added: 1,
+        already_leads: 1,
+        skipped_hidden: 2,
+        skipped_invalid: 0,
+      },
+    }));
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    expect(screen.getByTestId('wa-users-bar-status')).toHaveTextContent(
+      'Tick people to add them to leads.',
+    );
+    await press('wa-contact-u1-tick');
+    await press('wa-contact-u2-tick');
+    expect(screen.getByTestId('wa-users-bar-status')).toHaveTextContent('2 selected');
+    await press('wa-contact-u2-tick');
+    expect(screen.getByTestId('wa-contact-u1-tick')).toBeChecked();
+    await press('wa-users-bar-add');
+    expect(await screen.findByText('Add 1 person to leads')).toBeOnTheScreen();
+    // Only lists leads are put in by hand are offered.
+    expect(await screen.findByTestId('wa-add-list-l1')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-add-list-l2')).toBeNull();
+    fireEvent.changeText(screen.getByTestId('wa-add-tags-input'), ' foodie ');
+    fireEvent.press(screen.getByTestId('wa-add-tags-add'));
+    fireEvent.press(screen.getByTestId('wa-add-list-l1'));
+    await press('wa-add-submit');
+    expect(callsTo(docs.CrmAppWhatsappAddToLeadsDocument)[0]?.[1]).toEqual({
+      input: { selection: { ids: ['u1'] }, tags: ['foodie'], list_id: 'l1' },
+    });
+    expect(await screen.findByText('1 new lead')).toBeOnTheScreen();
+    expect(screen.getByText('1 was already a lead')).toBeOnTheScreen();
+    expect(screen.getByText('2 left out: numbers hidden by WhatsApp')).toBeOnTheScreen();
+    expect(screen.queryByText(/not valid/)).toBeNull();
+    await press('wa-add-open-leads');
+    expect(mockNav.navigate).toHaveBeenCalledWith('UserLeads');
+  });
+
+  it('adds everyone who matches, with the filters they were counted with', async () => {
+    answers.set(docs.CrmAppWhatsappAddToLeadsDocument, () => ({
+      waAddContactsToLeads: { added: 0, already_leads: 40, skipped_hidden: 0, skipped_invalid: 0 },
+    }));
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-users-bar-all');
+    expect(screen.getByTestId('wa-users-bar-status')).toHaveTextContent('All 40 matching selected');
+    expect(screen.getByTestId('wa-contact-u2-tick')).toBeChecked();
+    await press('wa-users-bar-add');
+    await press('wa-add-submit');
+    expect(callsTo(docs.CrmAppWhatsappAddToLeadsDocument)[0]?.[1].input.selection).toEqual({
+      all_matching: true,
+      query: { search: null, filters: [], group_jid: null, community_jid: null },
+    });
+    expect(await screen.findByText('Nobody new was added.')).toBeOnTheScreen();
+    await press('wa-add-sheet-close');
+    // Adding starts the choice over; ticking one is a choice of its own.
+    expect(screen.getByTestId('wa-contact-u2-tick')).not.toBeChecked();
+    await press('wa-users-bar-all');
+    await press('wa-contact-u1-tick');
+    expect(screen.getByTestId('wa-users-bar-status')).toHaveTextContent('1 selected');
+    await press('wa-users-bar-clear');
+    expect(screen.getByTestId('wa-contact-u1-tick')).not.toBeChecked();
+  });
+
+  it('refuses a tag that is too long, and keeps the sheet with the server’s reason', async () => {
+    answers.set(docs.CrmAppWhatsappAddToLeadsDocument, () => {
+      throw new Error('The list was deleted');
+    });
+    answers.set(ops.CrmAppWaLeadListsDocument, () => {
+      throw new Error('lists down');
+    });
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-contact-u1-tick');
+    await press('wa-users-bar-add');
+    expect(await screen.findByTestId('wa-add-lists-failed')).toBeOnTheScreen();
+    fireEvent.changeText(screen.getByTestId('wa-add-tags-input'), 'x'.repeat(41));
+    fireEvent(screen.getByTestId('wa-add-tags-input'), 'blur');
+    await press('wa-add-submit');
+    expect(await screen.findByText('A tag takes up to 40 characters.')).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppWhatsappAddToLeadsDocument)).toHaveLength(0);
+    fireEvent.press(screen.getByTestId(`wa-add-tags-picked-${'x'.repeat(41)}`));
+    await press('wa-add-submit');
+    expect(await screen.findByTestId('wa-add-error')).toHaveTextContent('The list was deleted');
+  });
+});
+
+describe('WhatsApp Lead Generator — groups and communities', () => {
+  it('opens a community’s groups, and a group’s people', async () => {
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-tab-communities');
+    expect(
+      await screen.findByText('Groups: 4 · Members: 120', {}, { timeout: 3000 }),
+    ).toBeOnTheScreen();
+    await press('wa-community-c1');
+    await settle(docs.CrmAppWhatsappGroupsDocument, { community_jid: 'c1@g.us' });
+    expect(await screen.findAllByText('Community: Mumbai Foodies')).toHaveLength(2);
+    expect(screen.getByText('Members: 40')).toBeOnTheScreen();
+    expect(screen.getByText('City (AI): Mumbai')).toBeOnTheScreen();
+    expect(screen.getByText('Tags (AI): food, brunch')).toBeOnTheScreen();
+    expect(screen.queryByText(/Area \(AI\)/)).toBeNull();
+    await press('wa-group-g1-open');
+    await settle(docs.CrmAppWhatsappContactsDocument, { group_jid: 'g1@g.us' });
+    expect(screen.getByText('1 filter on: Group: Bandra Brunch Club')).toBeOnTheScreen();
+
+    await press('wa-tab-groups');
+    await press('wa-community-chip');
+    await settle(docs.CrmAppWhatsappGroupsDocument, { community_jid: null });
+  });
+
+  it('reads a group’s members again, and says why when it cannot', async () => {
+    answers.set(docs.CrmAppWhatsappSyncMembersDocument, () => ({ waSyncGroupMembers: 41 }));
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-tab-groups');
+    await screen.findByTestId('wa-group-g1', {}, { timeout: 3000 });
+    await press('wa-group-g1-refresh');
+    expect(callsTo(docs.CrmAppWhatsappSyncMembersDocument)[0]?.[1]).toEqual({
       group_jid: 'g1@g.us',
     });
-    expect(screen.getByText('+919000000012')).toBeOnTheScreen();
-    expect(screen.getByText('+919000000012 · Business')).toBeOnTheScreen();
-    await press('wa-members-leads');
-    expect(mockNav.navigate).toHaveBeenCalledWith('UserLeads');
-    expect(screen.queryByTestId('wa-members-sheet')).toBeNull();
-
-    // Clearing the community widens the list back to every group.
-    await press('wa-community-clear');
-    expect(
-      await screen.findByText('No data yet. Tap Extract to pull from WhatsApp.'),
-    ).toBeOnTheScreen();
-    expect(screen.queryByText('Community: Mumbai Foodies')).toBeNull();
-  });
-
-  it('says when a group has no members, or why they could not be read, and closes', async () => {
-    serve(
-      new Map<unknown, Handler>([
-        [docs.CrmAppWhatsappGroupMembersDocument, () => ({ waGroupMembers: [] })],
-      ]),
-    );
-    renderWithTheme(<WhatsAppGeneratorScreen />);
-    await screen.findByTestId('wa-row-c1');
-    await press('wa-row-c1');
-    await screen.findByTestId('wa-row-g1');
-    await press('wa-row-g1');
-    expect(await screen.findByText('No members found.')).toBeOnTheScreen();
-    // The group's name heads the sheet, over the row it was opened from.
-    expect(screen.getAllByText('Bandra Brunch Club')).toHaveLength(2);
-    await press('wa-members-close');
-    expect(screen.queryByTestId('wa-members-sheet')).toBeNull();
-
-    serve(
-      new Map<unknown, Handler>([
-        [
-          docs.CrmAppWhatsappGroupMembersDocument,
-          () => Promise.reject(new Error('Group not found')),
-        ],
-      ]),
-    );
-    await press('wa-row-g1');
-    expect(await screen.findByText('Group not found')).toBeOnTheScreen();
-  });
-
-  it('lists users by name, falling back to the number, and flags business accounts', async () => {
-    serve(
-      new Map<unknown, Handler>([
-        [
-          docs.CrmAppWhatsappContactsDocument,
-          () => ({
-            waContacts: {
-              total: 2,
-              items: [
-                { id: 'u1', phone: '919000000001', name: 'Ravi Kumar', is_business: true },
-                { id: 'u2', phone: '919000000002', name: '', is_business: false },
-              ],
-            },
-          }),
-        ],
-      ]),
-    );
-    renderWithTheme(<WhatsAppGeneratorScreen />);
-    await screen.findByText('Mumbai Foodies');
-    await press('wa-tab-users');
-    expect(await screen.findByText('Ravi Kumar')).toBeOnTheScreen();
-    expect(screen.getByText('+919000000001 · Business')).toBeOnTheScreen();
-    expect(screen.getAllByText('+919000000002')).toHaveLength(2);
-    expect(screen.getByText('2 results')).toBeOnTheScreen();
-  });
-
-  it('searches on the server once typing settles, and reads the next page at the end', async () => {
-    serve(
-      new Map<unknown, Handler>([
-        [
-          docs.CrmAppWhatsappCommunitiesDocument,
-          (vars) => {
-            const input = vars.input as Input;
-            if (input.page === 2)
-              return {
-                waCommunities: {
-                  total: 2,
-                  items: [{ ...COMMUNITY, id: 'c2', name: 'Pune Readers' }],
-                },
-              };
-            return {
-              waCommunities: { total: 2, items: [{ ...COMMUNITY, name: input.search ?? 'All' }] },
-            };
-          },
-        ],
-      ]),
-    );
-    renderWithTheme(<WhatsAppGeneratorScreen />);
-    await screen.findByText('All');
-    fireEvent.changeText(screen.getByTestId('wa-search'), '  pune ');
-    expect(await screen.findByText('pune')).toBeOnTheScreen();
-    expect(lastInput(docs.CrmAppWhatsappCommunitiesDocument)).toMatchObject({
-      search: 'pune',
-      page: 1,
+    expect(await screen.findByText('41 members read')).toBeOnTheScreen();
+    answers.set(docs.CrmAppWhatsappSyncMembersDocument, () => {
+      throw new Error('Not in this group any more');
     });
-    await act(async () => fireEvent(screen.getByTestId('wa-browser-list'), 'onEndReached'));
-    expect(await screen.findByText('Pune Readers')).toBeOnTheScreen();
-    await waitFor(() =>
-      expect(lastInput(docs.CrmAppWhatsappCommunitiesDocument)).toMatchObject({ page: 2 }),
+    await press('wa-group-g1-refresh');
+    expect(await screen.findByTestId('wa-groups-error')).toHaveTextContent(
+      /Not in this group any more/,
     );
+    await press('wa-groups-error-close');
+    expect(screen.queryByTestId('wa-groups-error')).toBeNull();
+  });
+
+  it('tags the groups with AI, follows the job, and stops it', async () => {
+    const job = (status: string, o: Record<string, unknown> = {}) => ({
+      id: 'j1',
+      mode: 'GROUPS',
+      status,
+      total: 10,
+      processed: 4,
+      tagged: 3,
+      error: null,
+      ...o,
+    });
+    let current: ReturnType<typeof job> | null = null;
+    answers.set(ops.CrmAppWaAiJobDocument, () => ({ waAiJob: current }));
+    answers.set(ops.CrmAppWaStartAiTaggingDocument, () => {
+      current = job('RUNNING');
+      return { waStartAiTagging: current };
+    });
+    answers.set(ops.CrmAppWaCancelAiTaggingDocument, () => {
+      current = job('CANCELLED');
+      return { waCancelAiTagging: current };
+    });
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-tab-groups');
+    await screen.findByTestId('wa-group-g1', {}, { timeout: 3000 });
+    await press('wa-groups-tag');
+    expect(callsTo(ops.CrmAppWaStartAiTaggingDocument)[0]?.[1]).toEqual({
+      input: { mode: 'GROUPS' },
+    });
+    expect(await screen.findByText('AI is reading group names')).toBeOnTheScreen();
+    expect(screen.getByText('4 of 10 read, 3 tagged')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-groups-tag')).toBeDisabled();
+    await press('wa-ai-cancel');
+    expect(await screen.findByText('AI tagging was stopped.')).toBeOnTheScreen();
+    await press('wa-ai-result-close');
+    expect(screen.queryByTestId('wa-ai-result')).toBeNull();
+  });
+
+  it('says when nothing was extracted yet', async () => {
+    answers.set(docs.CrmAppWhatsappGroupsDocument, () => ({ waGroups: { total: 0, items: [] } }));
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByText('Ravi Kumar', {}, { timeout: 3000 });
+    await press('wa-tab-groups');
+    expect(
+      await screen.findByText(
+        'No groups here. Extract contacts and groups first.',
+        {},
+        { timeout: 3000 },
+      ),
+    ).toBeOnTheScreen();
+  });
+});
+
+describe('WhatsApp Lead Generator — not connected', () => {
+  beforeEach(() => {
+    answers.set(docs.CrmAppWhatsappConnectionDocument, () => ({
+      waConnection: { ...CONNECTED, status: 'DISCONNECTED', phone: null },
+    }));
+  });
+
+  it('shows the contacts of the last extraction, with Extract off', async () => {
+    answers.set(CrmAppUserLeadStatsDocument, () => ({
+      waLeadStats: { total_leads: 0, total_communities: 0, total_groups: 1, total_contacts: 2 },
+    }));
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    expect(await screen.findByTestId('wa-cached')).toBeOnTheScreen();
+    expect(await screen.findByText('Ravi Kumar', {}, { timeout: 3000 })).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-extract')).toBeDisabled();
+    expect(screen.getByTestId('wa-extract-more')).toBeDisabled();
+  });
+
+  it('asks to connect first when there is nothing to show', async () => {
+    answers.set(CrmAppUserLeadStatsDocument, () => ({
+      waLeadStats: { total_leads: 5, total_communities: 0, total_groups: 0, total_contacts: 0 },
+    }));
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    expect(await screen.findByTestId('wa-connect-hint')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-browser-list')).toBeNull();
   });
 });

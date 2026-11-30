@@ -1,69 +1,63 @@
-import { useState, type ReactElement } from 'react';
-import { FlatList } from 'react-native';
-import { fireAndForget, logs } from '@duncit/logs';
+import { useCallback, useRef, useState, type ReactElement } from 'react';
 
-import { StateView } from '@/components/StateView';
-import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
-import { useWaBrowser, type WaGroupRef } from '@/features/whatsapp-generator/useWaBrowser';
-import { useTranslation } from '@/hooks/useTranslation';
-import { BrowserHeader } from './BrowserHeader';
-import { BrowserRow } from './BrowserRow';
-import { GroupMembersSheet } from './GroupMembersSheet';
+import type { WaRef } from '@/features/wa/types';
+import { useContactFilters } from '@/features/whatsapp-generator/contactFilters';
+import type { ReloadRef } from '@/hooks/useReloadRef';
+import { BrowserHeader, type WaTab } from './BrowserHeader';
+import { CommunitiesTab } from './CommunitiesTab';
+import { GroupsTab } from './GroupsTab';
+import { UsersTab } from './UsersTab';
 
-const SCOPE = 'crm-app/WhatsAppBrowser';
+interface Props {
+  /** Drawn above the lists: the number's health and the linked account. */
+  top: ReactElement;
+  /** False when only the last extraction is here; it can still be filtered and added to leads. */
+  connected: boolean;
+}
 
 /**
- * The connected account's browser — the portal's WhatsAppBrowser: Communities
- * → Groups → Members, plus every User, searched on the server and read page
- * by page as the list scrolls. Extract pulls fresh data in the background.
- * `top` is drawn above the list (the linked-account summary).
+ * What was extracted from WhatsApp: people, groups and communities, each read
+ * from the server page by page. A community opens its groups and a group opens
+ * its people — the portal's browser on the phone.
  */
-export function WhatsAppBrowser({ top }: Readonly<{ top: ReactElement }>) {
-  const { t } = useTranslation();
-  const browser = useWaBrowser(t('crmApp.common.loadFailed'));
-  const running = useWaExtraction((s) => s.job?.status === 'RUNNING');
-  const [members, setMembers] = useState<WaGroupRef | null>(null);
-  const { list } = browser;
+export function WhatsAppBrowser({ top, connected }: Readonly<Props>) {
+  const [tab, setTab] = useState<WaTab>('users');
+  const [community, setCommunity] = useState<WaRef | null>(null);
+  const filters = useContactFilters();
+  const reloadRef = useRef<ReloadRef['current']>(() => undefined);
+  const reload = useCallback(() => reloadRef.current(), []);
 
-  const refresh = () => {
-    fireAndForget(list.refresh(), logs.crmApp, SCOPE, 'refresh');
-    fireAndForget(useWaExtraction.getState().load(), logs.crmApp, SCOPE, 'extraction');
-  };
+  const { showGroup } = filters;
+  const openGroup = useCallback(
+    (group: WaRef) => {
+      showGroup(group);
+      setTab('users');
+    },
+    [showGroup],
+  );
+  const openCommunity = useCallback((next: WaRef) => {
+    setCommunity(next);
+    setTab('groups');
+  }, []);
 
-  return (
+  const header = (
     <>
-      <FlatList
-        data={list.rows}
-        keyExtractor={(row) => `${row.kind}-${row.id}`}
-        onEndReached={list.loadMore}
-        onEndReachedThreshold={0.4}
-        refreshing={false}
-        onRefresh={refresh}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, gap: 8 }}
-        testID="wa-browser-list"
-        ListHeaderComponent={
-          <>
-            {top}
-            <BrowserHeader browser={browser} />
-          </>
-        }
-        renderItem={({ item }) => (
-          <BrowserRow row={item} onCommunity={browser.openCommunity} onGroup={setMembers} />
-        )}
-        ListEmptyComponent={
-          <StateView
-            loading={list.loading}
-            error={list.error}
-            empty={running ? t('crm.tools.extractingFromWhatsapp') : t('crm.tools.noDataYet')}
-            onRetry={refresh}
-          />
-        }
-        ListFooterComponent={
-          list.rows.length > 0 && list.loading ? <StateView loading inline /> : null
-        }
-      />
-      <GroupMembersSheet group={members} onClose={() => setMembers(null)} />
+      {top}
+      <BrowserHeader tab={tab} onTab={setTab} connected={connected} onChanged={reload} />
     </>
   );
+  if (tab === 'groups')
+    return (
+      <GroupsTab
+        community={community}
+        onClearCommunity={() => setCommunity(null)}
+        onOpenGroup={openGroup}
+        connected={connected}
+        top={header}
+        reloadRef={reloadRef}
+      />
+    );
+  if (tab === 'communities')
+    return <CommunitiesTab onOpenCommunity={openCommunity} top={header} reloadRef={reloadRef} />;
+  return <UsersTab filters={filters} top={header} reloadRef={reloadRef} />;
 }

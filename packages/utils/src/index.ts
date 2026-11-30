@@ -2877,6 +2877,33 @@ export {
   type WaFilterRule,
   type WaLeadFilter,
 } from './crm-wa-filters';
+export {
+  addWaGroup,
+  canAddWaGroup,
+  canAddWaRule,
+  changeWaGroup,
+  fromWaDraft,
+  isWaOptedOut,
+  isWaQuickKey,
+  removeWaGroup,
+  toggleWaQuick,
+  toWaDraft,
+  WA_QUICK_FILTERS,
+  waGroupText,
+  waQuickAllowed,
+  waRuleText,
+  withChangedWaRule,
+  withoutWaRule,
+  withWaQuick,
+  withWaRule,
+  type WaDraftGroup,
+  type WaDraftRule,
+  type WaFacetLabels,
+  type WaFilterDraft,
+  type WaQuickFilter,
+  type WaQuickKey,
+  type WaRuleWords,
+} from './crm-wa-view';
 // CRM lead page tabs: Logos & Images, Survey, Manual Logs, Communications, Website, Ask AI
 // (CRM portal + Duncit CRM app).
 export {

@@ -1,0 +1,223 @@
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import * as ImagePicker from 'expo-image-picker';
+
+import * as docs from '@/graphql/waBroadcasts';
+import * as ops from '@/graphql/waOps';
+import { gqlRequest } from '@/services/graphql.client';
+import { uploadFile } from '@/services/upload';
+import { renderWithTheme } from '@/test-utils';
+import { BulkSendScreen } from '../user-leads/send/BulkSendScreen';
+
+jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
+jest.mock('@/services/upload', () => ({ uploadFile: jest.fn() }));
+const mockNav = { navigate: jest.fn(), replace: jest.fn(), setOptions: jest.fn() };
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => mockNav,
+  useRoute: () => ({ params: { selection: { ids: ['u1', 'u2'] }, count: 2 } }),
+  useFocusEffect: (fn: () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(fn, [fn]),
+}));
+
+/** The bulk send wizard: the message, who gets it and who does not, then a clear yes. */
+
+const request = gqlRequest as jest.Mock;
+const PREVIEW = {
+  matched: 2,
+  eligible: 1,
+  do_not_campaign: 1,
+  opted_out: 0,
+  cooldown: 0,
+  not_on_whatsapp: 0,
+  blocked: 1,
+  first_contacts: 1,
+  per_day: 60,
+  days: 1,
+  warnings: ['MOSTLY_STRANGERS', 'HAS_LINK'],
+  sample: [{ phone: '919811000001', name: 'Asha', text: 'Hi Asha, join us' }],
+};
+let health: string;
+type Handler = (vars: Record<string, unknown>) => unknown;
+let answers: Map<unknown, Handler>;
+const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
+const press = (id: string) => act(async () => fireEvent.press(screen.getByTestId(id)));
+const write = async () => {
+  fireEvent.changeText(screen.getByTestId('wa-broadcast-name'), ' Sunday ');
+  fireEvent.changeText(screen.getByTestId('wa-broadcast-text'), 'Hi');
+  await press('wa-broadcast-insert-{{name|there}}');
+};
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  health = 'OK';
+  answers = new Map<unknown, Handler>([
+    [docs.CrmAppWaPreviewBroadcastDocument, () => ({ waPreviewBroadcast: PREVIEW })],
+    [
+      docs.CrmAppWaCreateBroadcastDocument,
+      () => ({ waCreateBroadcast: { id: 'b9', status: 'RUNNING' } }),
+    ],
+    [
+      ops.CrmAppWaOpsStatusDocument,
+      () => ({
+        waSafety: { health, reasons: [] },
+        waLogSummary: { open_errors: 0, open_warnings: 0 },
+      }),
+    ],
+  ]);
+  request.mockImplementation(async (doc: unknown, vars: Record<string, unknown> = {}) => {
+    const answer = answers.get(doc);
+    if (!answer) throw new Error('unexpected operation');
+    return answer(vars);
+  });
+});
+
+describe('BulkSendScreen', () => {
+  it('refuses a message without a name or text', async () => {
+    renderWithTheme(<BulkSendScreen />);
+    expect(mockNav.setOptions).toHaveBeenCalledWith({ title: 'Send a message to 2 leads' });
+    expect(screen.getByTestId('wa-send-step')).toHaveTextContent('Step 1 of 3');
+    await press('wa-send-next');
+    expect(await screen.findByText('Enter a name.')).toBeOnTheScreen();
+    expect(screen.getByText('Write a message.')).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppWaPreviewBroadcastDocument)).toHaveLength(0);
+  });
+
+  it('checks who gets it and why others do not, then sends only with the person’s word', async () => {
+    renderWithTheme(<BulkSendScreen />);
+    await write();
+    expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', 'Hi {{name|there}}');
+    await press('wa-send-next');
+    expect(callsTo(docs.CrmAppWaPreviewBroadcastDocument)[0]?.[1]).toEqual({
+      selection: { ids: ['u1', 'u2'] },
+      text: 'Hi {{name|there}}',
+    });
+    expect(await screen.findByTestId('stat-eligible')).toHaveProp('aria-label', 'Will get it: 1');
+    expect(screen.getByText('Flagged do not include in campaigns: 1')).toBeOnTheScreen();
+    expect(screen.queryByText(/Written to recently/)).toBeNull();
+    expect(screen.getByText(/Most of these people never wrote/)).toBeOnTheScreen();
+    expect(screen.getByText('Hi Asha, join us')).toBeOnTheScreen();
+    await press('wa-send-next');
+    expect(screen.getByText('“Sunday” will be sent to 1 person.')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-send-start')).toBeDisabled();
+    await press('wa-send-agree');
+    await press('wa-send-start');
+    expect(callsTo(docs.CrmAppWaCreateBroadcastDocument)[0]?.[1]).toEqual({
+      input: {
+        name: 'Sunday',
+        kind: 'TEXT',
+        text: 'Hi {{name|there}}',
+        media_url: '',
+        file_name: '',
+        mime_type: '',
+        selection: { ids: ['u1', 'u2'] },
+        start: true,
+      },
+    });
+    expect(mockNav.replace).toHaveBeenCalledWith('WaBroadcast', { id: 'b9' });
+  });
+
+  it('saves a draft without the word, and forgets the word when the message changes', async () => {
+    renderWithTheme(<BulkSendScreen />);
+    await write();
+    await press('wa-send-next');
+    await screen.findByTestId('stat-eligible');
+    await press('wa-send-next');
+    await press('wa-send-agree');
+    expect(screen.getByTestId('wa-send-agree')).toBeChecked();
+    await press('wa-send-back');
+    await press('wa-send-back');
+    // What was written is still there.
+    expect(screen.getByTestId('wa-broadcast-name')).toHaveProp('value', ' Sunday ');
+    await press('wa-send-next');
+    await screen.findByTestId('stat-eligible');
+    await press('wa-send-next');
+    expect(screen.getByTestId('wa-send-agree')).not.toBeChecked();
+    await press('wa-send-draft');
+    expect(callsTo(docs.CrmAppWaCreateBroadcastDocument)[0]?.[1].input).toMatchObject({
+      start: false,
+    });
+  });
+
+  it('stops at the check when nobody would get it, or it could not be counted', async () => {
+    answers.set(docs.CrmAppWaPreviewBroadcastDocument, () => ({
+      waPreviewBroadcast: { ...PREVIEW, eligible: 0, warnings: [], sample: [], do_not_campaign: 0 },
+    }));
+    const { unmount } = renderWithTheme(<BulkSendScreen />);
+    await write();
+    await press('wa-send-next');
+    expect(await screen.findByTestId('wa-nobody')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-left-out')).toBeNull();
+    expect(screen.getByTestId('wa-send-next')).toBeDisabled();
+    unmount();
+    answers.set(docs.CrmAppWaPreviewBroadcastDocument, () => {
+      throw new Error('Counting failed');
+    });
+    renderWithTheme(<BulkSendScreen />);
+    await write();
+    await press('wa-send-next');
+    expect(await screen.findByText('Counting failed')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-send-next')).toBeDisabled();
+  });
+
+  it('cannot start while sending is stopped, and shows why creating it failed', async () => {
+    health = 'STOP';
+    answers.set(docs.CrmAppWaCreateBroadcastDocument, () => {
+      throw new Error('Not connected');
+    });
+    renderWithTheme(<BulkSendScreen />);
+    await write();
+    await press('wa-send-next');
+    await screen.findByTestId('stat-eligible');
+    await press('wa-send-next');
+    expect(await screen.findByTestId('wa-send-stopped')).toBeOnTheScreen();
+    await press('wa-send-agree');
+    expect(screen.getByTestId('wa-send-start')).toBeDisabled();
+    await press('wa-send-draft');
+    expect(await screen.findByTestId('wa-send-error')).toHaveTextContent(/Not connected/);
+    expect(mockNav.replace).not.toHaveBeenCalled();
+  });
+
+  it('carries a picture with a caption, and takes a draft from AI', async () => {
+    (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///p.png', fileName: 'p.png', mimeType: 'image/png', fileSize: 10 }],
+    });
+    (uploadFile as jest.Mock).mockResolvedValue('https://cdn.duncit.com/p.png');
+    answers.set(ops.CrmAppWaAiWriteDocument, () => ({
+      waAiWriteMessage: { text: 'Hi {{first_name|there}}!' },
+    }));
+    renderWithTheme(<BulkSendScreen />);
+    fireEvent.changeText(screen.getByTestId('wa-broadcast-name'), 'Sunday');
+    await press('wa-broadcast-ai');
+    fireEvent.changeText(screen.getByTestId('wa-ai-goal'), 'Football');
+    await press('wa-ai-write');
+    expect(callsTo(ops.CrmAppWaAiWriteDocument)[0]?.[1].input).toMatchObject({ lead_id: null });
+    await press('wa-ai-use');
+    expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', 'Hi {{first_name|there}}!');
+    await press('wa-media-pick');
+    await press('wa-media-sheet-photo');
+    expect(await screen.findByText('Image: p.png')).toBeOnTheScreen();
+    expect(screen.getByText('Caption')).toBeOnTheScreen();
+    expect(screen.getByText('24 of 1024 characters')).toBeOnTheScreen();
+    await press('wa-media-remove');
+    expect(screen.getByText('24 of 4096 characters')).toBeOnTheScreen();
+    await press('wa-media-pick');
+    await press('wa-media-sheet-photo');
+    await press('wa-send-next');
+    await screen.findByTestId('stat-eligible');
+    await press('wa-send-next');
+    await press('wa-send-draft');
+    expect(callsTo(docs.CrmAppWaCreateBroadcastDocument)[0]?.[1].input).toMatchObject({
+      kind: 'IMAGE',
+      media_url: 'https://cdn.duncit.com/p.png',
+      mime_type: 'image/png',
+    });
+  });
+
+  it('says why a file was not attached', async () => {
+    (ImagePicker.launchImageLibraryAsync as jest.Mock).mockRejectedValue(new Error('No access'));
+    renderWithTheme(<BulkSendScreen />);
+    await press('wa-media-pick');
+    await press('wa-media-sheet-photo');
+    expect(await screen.findByTestId('wa-media-error')).toHaveTextContent('No access');
+  });
+});

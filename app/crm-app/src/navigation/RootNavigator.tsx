@@ -1,4 +1,3 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 
 import { useTranslation } from '@/hooks/useTranslation';
@@ -14,7 +13,6 @@ import { CallPromptEditorScreen } from '@/screens/call-prompts/CallPromptEditorS
 import { ServicesOfferedScreen } from '@/screens/services-offered/ServicesOfferedScreen';
 import { ServiceOfferedEditorScreen } from '@/screens/services-offered/ServiceOfferedEditorScreen';
 import { LeadListScreen } from '@/screens/leads/LeadListScreen';
-import { WhatsAppGeneratorScreen } from '@/screens/whatsapp-generator/WhatsAppGeneratorScreen';
 import { EmailTemplatesScreen } from '@/screens/email-templates/EmailTemplatesScreen';
 import { EmailTemplateCreateScreen } from '@/screens/email-templates/EmailTemplateCreateScreen';
 import { EmailTemplateEditorScreen } from '@/screens/email-templates/EmailTemplateEditorScreen';
@@ -25,22 +23,18 @@ import { DynamicFieldEditorScreen } from '@/screens/dynamic-fields/DynamicFieldE
 import { SettingsScreen } from '@/screens/settings/SettingsScreen';
 import { TwilioSetupScreen } from '@/screens/settings/TwilioSetupScreen';
 import { DashboardScreen } from '@/screens/dashboard/DashboardScreen';
-import { UserLeadsScreen } from '@/screens/user-leads/UserLeadsScreen';
 import { EmailVerifierScreen } from '@/screens/email-verifier/EmailVerifierScreen';
 import { MoveLeadsScreen } from '@/screens/move-leads/MoveLeadsScreen';
 import { QualityAnalyticsScreen } from '@/screens/quality-analytics/QualityAnalyticsScreen';
 import { LeadResearchScreen } from '@/screens/lead-research/LeadResearchScreen';
 import { CandidateScreen } from '@/screens/lead-research/CandidateScreen';
 import { LeadDiscoveryScreen } from '@/screens/lead-research/LeadDiscoveryScreen';
-import { UserLeadDetailScreen } from '@/screens/user-leads/UserLeadDetailScreen';
-import { UserLeadEditorScreen } from '@/screens/user-leads/UserLeadEditorScreen';
 import { useConsoleChrome } from './chrome';
 import { MainTabs } from './MainTabs';
 import { screenLayout, stackScreenLayout } from './screenLayout';
 import { SignInGate } from './SignInGate';
-import type { AppStackParamList } from './types';
-
-const Stack = createNativeStackNavigator<AppStackParamList>();
+import { Stack } from './stack';
+import { whatsappScreens } from './whatsappScreens';
 
 /** Signed out → the sign-in steps; signed in → the app. The auth store decides which. */
 export function RootNavigator() {
@@ -96,11 +90,7 @@ export function RootNavigator() {
           component={DashboardScreen}
           options={{ title: t('shell.nav.dashboard') }}
         />
-        <Stack.Screen
-          name="UserLeads"
-          component={UserLeadsScreen}
-          options={{ title: t('shell.nav.whatsappLeads') }}
-        />
+        {whatsappScreens(t)}
         <Stack.Screen
           name="LeadResearch"
           component={LeadResearchScreen}
@@ -132,17 +122,6 @@ export function RootNavigator() {
           component={MoveLeadsScreen}
           options={{ title: t('shell.nav.moveLeads') }}
         />
-        <Stack.Screen
-          name="UserLeadDetail"
-          component={UserLeadDetailScreen}
-          getId={({ params }) => params.id}
-          options={{ title: '' }}
-        />
-        <Stack.Screen
-          name="UserLeadEditor"
-          component={UserLeadEditorScreen}
-          options={{ title: '' }}
-        />
         <Stack.Screen name="ManagedOptions" component={ManagedOptionsScreen} />
         <Stack.Screen name="CallPrompts" component={CallPromptsScreen} />
         <Stack.Screen name="CallPromptEditor" component={CallPromptEditorScreen} />
@@ -153,11 +132,6 @@ export function RootNavigator() {
         <Stack.Screen name="EmailTemplateCreate" component={EmailTemplateCreateScreen} />
         <Stack.Screen name="EmailTemplateEditor" component={EmailTemplateEditorScreen} />
         <Stack.Screen name="EmailTemplateSettings" component={EmailTemplateSettingsScreen} />
-        <Stack.Screen
-          name="WhatsAppGenerator"
-          component={WhatsAppGeneratorScreen}
-          options={{ title: t('shell.nav.whatsappLeadGenerator') }}
-        />
         <Stack.Screen
           name="LeadQualitySettings"
           component={LeadQualitySettingsScreen}

@@ -151,6 +151,57 @@ export const makeWaLeadEditSchema = (t: Translate) =>
   });
 export type WaLeadEditValues = z.infer<ReturnType<typeof makeWaLeadEditSchema>>;
 
+/** The parts of a lead its edit form reads. */
+export interface WaEditableLead {
+  name: string;
+  city?: string | null;
+  area?: string | null;
+  state?: string | null;
+  user_type?: string | null;
+  language?: string | null;
+  stage: string;
+  tags: readonly string[];
+  list_ids: readonly string[];
+  notes?: string | null;
+  do_not_campaign: boolean;
+  do_not_campaign_reason?: string | null;
+}
+
+/** The lead as the edit form shows it. */
+export const toWaLeadEditValues = (lead: WaEditableLead): WaLeadEditValues => ({
+  name: lead.name,
+  city: lead.city ?? '',
+  area: lead.area ?? '',
+  state: lead.state ?? '',
+  user_type: lead.user_type ?? '',
+  language: lead.language ?? '',
+  stage: WA_LEAD_STAGES.find((stage) => stage === lead.stage) ?? 'NEW',
+  tags: [...lead.tags],
+  list_ids: [...lead.list_ids],
+  notes: lead.notes ?? '',
+  do_not_campaign: lead.do_not_campaign,
+  do_not_campaign_reason: lead.do_not_campaign_reason ?? '',
+});
+
+/**
+ * What one save sends. The campaign flag goes only when it changed, because saving it records who set
+ * it and when; lists go only when they could be read, so a failed read never empties them.
+ */
+export function toWaLeadEditInput(
+  values: WaLeadEditValues,
+  lead: Pick<WaEditableLead, 'do_not_campaign' | 'do_not_campaign_reason'>,
+  knownLists: readonly string[] | null,
+) {
+  const { do_not_campaign, do_not_campaign_reason, list_ids, ...rest } = values;
+  const flagChanged =
+    do_not_campaign !== lead.do_not_campaign || (do_not_campaign && do_not_campaign_reason !== (lead.do_not_campaign_reason ?? ''));
+  return {
+    ...rest,
+    ...(knownLists ? { list_ids: list_ids.filter((id) => knownLists.includes(id)) } : {}),
+    ...(flagChanged ? { do_not_campaign, do_not_campaign_reason } : {}),
+  };
+}
+
 /** Tags and a list given to contacts as they become leads; both optional. */
 export const makeWaAddLeadsSchema = (t: Translate) => z.object({ tags: tagsField(t), list_id: z.string() });
 export type WaAddLeadsValues = z.infer<ReturnType<typeof makeWaAddLeadsSchema>>;

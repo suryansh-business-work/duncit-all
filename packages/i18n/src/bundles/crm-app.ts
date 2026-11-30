@@ -542,5 +542,22 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       decrease: 'Decrease {name}',
       increase: 'Increase {name}',
     },
+    // WhatsApp: the phone's own words; the rest of these screens is the portal's copy (crmWa, crmWaGen, crmWaLeads).
+    wa: {
+      select: 'Select {name}',
+      addValue: 'Add to {label}',
+      removeValue: 'Remove {value}',
+      pickPhoto: 'Photo or video',
+      pickFile: 'Audio, document or other file',
+      uploading: 'Uploading…',
+      playAudio: 'Play audio',
+      pauseAudio: 'Pause audio',
+      fileInPortal: 'Open this file in the CRM portal.',
+      shareReply: 'Share the reply',
+      filtersOn: {
+        one: 'Filters, {count} on',
+        other: 'Filters, {count} on',
+      },
+    },
   },
 };

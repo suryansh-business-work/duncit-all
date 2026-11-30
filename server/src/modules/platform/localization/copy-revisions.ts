@@ -493,6 +493,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Android only: caller ID and call logging read the phone’s call log, which iPhones do not allow apps to do.",
   ],
   "crm.downloadApp.settings.productionHint": ["Leave empty to publish in the Android builds channel."],
+  "email.storeRelease.help": ["Notices go to the addresses and the Slack channel set on Tech > App Builds > Settings > Release notices."],
   "shell.nav.crmAppBuilds": ["Duncit CRM"],
   "tech.appBuilds.crmTitle": ["Duncit CRM Builds"],
   "tech.appBuilds.crmSubtitle": [

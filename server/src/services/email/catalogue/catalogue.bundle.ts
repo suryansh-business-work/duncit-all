@@ -600,7 +600,7 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.storeRelease.nextTimeLabel': 'Next time',
   'email.storeRelease.openReleases': 'Open Releases',
   'email.storeRelease.help':
-    'Notices go to the addresses and the Slack channel set on Tech > App Builds > Settings > Release notices.',
+    'Notices go to the addresses and the Slack channel set on Tech > Mobile Applications > Settings > Notifications.',
   'email.storeRelease.footer': 'You are receiving this because you are a release contact on the Duncit Tech console.',
   'email.storeRelease.storeAppStore': 'App Store',
   'email.storeRelease.storeGooglePlay': 'Google Play',

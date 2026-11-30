@@ -3373,13 +3373,10 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       searchPlaceholder: 'Search build no, version, file, commit or branch',
       commitsTitle: 'Commits ({total})',
       noCommits: 'No commit details were recorded for this build.',
-      settingsTitle: 'App Build Settings',
       settingsSubtitle:
         'Which Slack channels a finished build announces itself in — one per platform for production builds, and one per platform for staging builds. The bot must be a member of each channel.',
       androidChannel: 'Android builds channel',
       iosChannel: 'iOS builds channel',
-      productionChannels: 'Production builds',
-      stagingChannels: 'Staging builds',
       androidStagingChannel: 'Android staging builds channel',
       iosStagingChannel: 'iOS staging builds channel',
       crmTitle: 'Duncit CRM Android Builds',
@@ -3388,7 +3385,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       crmIosTitle: 'Duncit CRM iOS Builds',
       crmIosSubtitle:
         'Every IPA of the internal Duncit CRM iPhone app (crm-ios-build workflow), staging and production, signed for TestFlight. CRM staff download the newest one from the CRM portal.',
-      crmChannels: 'Duncit CRM app builds',
       crmChannel: 'Duncit CRM production builds channel',
       crmChannelHint: 'Pick a channel or paste its ID (e.g. C0123ABCD). Leave empty to announce them in the Android or iOS builds channel.',
       crmStagingChannel: 'Duncit CRM staging builds channel',
@@ -3447,13 +3443,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       releaseLogSteps: 'Steps of the push',
       releaseLogEmpty: 'No step log was kept for this push — the reason above is everything the store reported.',
       playUnavailable: 'Only a successful production build with a stored AAB can go to Google Play.',
-      playConfirmTitle: 'Push {build} to Google Play {track}?',
-      playConfirmInternal:
-        'Version {version} goes to the internal testing track. Only the testers listed on it can install it, and nothing changes for users.',
-      playConfirmProduction:
-        'Version {version} is rolled out to EVERY user on Google Play. Google may review it first, and once it is live the only way back is a newer release.',
-      playConfirmAction: 'Push',
-      playStarted: 'Push to Google Play {track} started for {build}. The row updates as Google answers.',
       playReleasesTitle: 'Google Play',
       playNoReleases: 'Not pushed to Google Play yet.',
       playStatusPushing: 'Pushing…',
@@ -3461,12 +3450,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       playStatusFailed: 'Failed',
       playReleaseBy: 'by {by} · {when}',
       playVersionCode: 'version code {code}',
-      playSettingsTitle: 'Google Play',
-      playSettingsConfigured: 'Connected. A push from the Android table releases to {package}.',
       playSettingsNotConfigured:
         'Google Play is not connected. Add a service account key and package name in Environment Variables → Google Play — until then, pushing a build says so.',
-      playSettingsHint:
-        'Test the key from the Environment page. The app must already exist on Play Console with a first release made by hand — Google does not let the API create the listing — and a track never accepts a version code lower than the one it already has.',
       playOpenEnvironment: 'Open Environment Variables',
       appStoreTitle: 'App Store Connect',
       appStoreNotConfigured:
@@ -3502,13 +3487,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appStoreFailedTip: 'Push to {track} failed: {error} Press to try again.',
       appStoreUnavailable:
         'Only a successful production build with a stored IPA and a build number can go to App Store Connect.',
-      appStoreConfirmTitle: 'Push {build} to {track}?',
-      appStoreConfirmTestflight:
-        'The IPA for v{version} is uploaded to App Store Connect from this server — no Mac involved — and processed for TestFlight. Testers with automatic access get it once Apple finishes, usually within half an hour.',
-      appStoreConfirmReview:
-        'The IPA for v{version} is uploaded, Store Listing is applied to the App Store version, and the version is submitted to App Review. Once Apple approves it, it goes live on its own. This cannot be taken back from here.',
-      appStoreConfirmAction: 'Push',
-      appStoreStarted: '{build} is on its way to {track}. The row shows each step; Apple’s processing takes a while.',
       appStoreReleasesTitle: 'App Store pushes',
       appStoreNoReleases: 'This build has not been pushed to TestFlight or the App Store.',
       appStoreStatusPushing: 'Pushing',
@@ -3518,10 +3496,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appStoreReleaseBy: 'by {by} · {when}',
       appStoreBuildId: 'Apple build {id}',
       // --- Releases: what the stores say about every version ---------------
-      releasesTitle: 'Releases',
-      releasesSubtitle:
-        'Every version as the App Store and Google Play show it right now — review state, rejections with their reason and what to do, and the latest build one click from a retry.',
-      releasesTabsLabel: 'Store',
       releaseStoreAppStore: 'App Store',
       releaseStoreGooglePlay: 'Google Play',
       releasesReadAt: 'Read from {app} at {when}',
@@ -3619,10 +3593,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       logRejectionSubmit: 'Log and advise',
       logRejectionDone: 'Rejection logged — the advice is written and the notices are on their way.',
       submitLatestAction: 'Submit latest build',
-      submitLatestTitle: 'Submit the latest build to {store}?',
-      submitLatestMessage:
-        'The newest successful production build with a stored artifact is pushed to {store} for review, with the Store Listing applied. Once approved it reaches every user.',
-      submitLatestStarted: 'Push started for {build} (v{version}). Follow it on the Android or iOS table.',
       resolveIssueAction: 'Mark resolved',
       resolveIssueTitle: 'Mark this issue resolved?',
       resolveIssueMessage: 'The reminders for version {version} stop. The store’s own state is not changed.',
@@ -3645,7 +3615,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       releaseNoticesHoursRange: 'A whole number from {min} to {max} hours.',
     },
     storeListing: {
-      title: 'Store Listing',
       subtitle:
         'What App Store Connect and Google Play ask for when the app is listed. Filled once here; every Push to App Store and every Push to Google Play production applies it.',
       save: 'Save listing',
@@ -3656,7 +3625,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tabScreenshots: 'Screenshots',
       tabReview: 'Review & contact',
       tabChecklist: 'One-time setup',
-      sectionShared: 'Both stores',
       sectionApple: 'App Store only',
       sectionPlay: 'Google Play only',
       locale: 'Locale',

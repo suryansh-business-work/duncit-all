@@ -31,12 +31,12 @@ describe('connectorsFor', () => {
 
   it('counts the tools an open endpoint would list, judged for a read & write connection', () => {
     // 7 curated "*" tools + pods_audit_timings + 7 pods API tools (writes included).
-    expect(byKey('pods')).toMatchObject({ accessible: true, tool_count: 15 });
+    expect(byKey('pods')).toMatchObject({ accessible: true, tool_count: 16 });
   });
 
   it('respects the MCP manager’s switches when counting', () => {
     const off = connectorsFor(catalog, PODS_STAFF, settings({ write_tools_enabled: false }), PUBLIC_URL);
-    expect(off.find((connector) => connector.key === 'pods')?.tool_count).toBe(11);
+    expect(off.find((connector) => connector.key === 'pods')?.tool_count).toBe(12);
   });
 });
 

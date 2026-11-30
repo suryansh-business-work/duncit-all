@@ -12,17 +12,62 @@ import path from 'node:path';
 import { Kind, parse, type DocumentNode } from 'graphql';
 import { resolvers, typeDefsByModule } from '@modules/index';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
-import { CONSOLE_SHARED_FIELDS } from '../../catalog/self-service';
-import { isListedOn } from '../../catalog/visibility';
+import { alsoOnFor, CONNECTOR_SHARED_FIELDS } from '../../catalog/connector-shared';
+import { findEndpoint } from '../../catalog/endpoints';
+import { CONSOLE_SHARED_FIELDS, categoriesOf } from '../../catalog/self-service';
+import { isListedOn, refusalFor } from '../../catalog/visibility';
 import type { GraphQLTool } from '../../tools/tool.types';
+import { READ_WRITE, settings } from './fixtures';
 
 registerCatalogSource({ typeDefsByModule, resolvers });
 const catalog = getCatalog();
 
 const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 
-/** Each console checked, by its connector and where its screens live. */
-const CONSOLES = [{ connector: 'marketing', source: 'portals/marketing/src' }] as const;
+const ENTITY_CONSOLES = 'packages/entity-consoles/src';
+
+/**
+ * Each console checked: its connector, where its screens live, and a floor on
+ * how many operations they send, so a source that moved cannot pass unread.
+ * Left out: Developers, whose API keys are kept out of MCP, and Duncit Lite,
+ * which has its own schema (lite.connector.unit.test.ts).
+ */
+const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number }> = [
+  { connector: 'admin', sources: ['portals/admin/src'], atLeast: 50 },
+  { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
+  { connector: 'ai', sources: ['portals/ai/src'], atLeast: 25 },
+  { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
+  { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
+  { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
+  { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`], atLeast: 6 },
+  { connector: 'communications', sources: ['portals/communications/src'], atLeast: 30 },
+  { connector: 'crm', sources: ['portals/crm/src'], atLeast: 100 },
+  { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
+  { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
+  { connector: 'finance', sources: ['portals/finance/src'], atLeast: 50 },
+  { connector: 'gig-jobs', sources: ['portals/gig-jobs/src'], atLeast: 5 },
+  { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`], atLeast: 5 },
+  { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
+  { connector: 'intel', sources: ['portals/intel/src'], atLeast: 25 },
+  { connector: 'legal', sources: ['portals/legal/src'], atLeast: 25 },
+  { connector: 'localization', sources: ['portals/localization/src'], atLeast: 5 },
+  { connector: 'logs', sources: ['portals/logs/src'], atLeast: 1 },
+  { connector: 'loyalty', sources: ['portals/loyalty/src'], atLeast: 30 },
+  { connector: 'marketing', sources: ['portals/marketing/src'], atLeast: 100 },
+  { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
+  { connector: 'onboarding', sources: ['portals/onboarding/src'], atLeast: 40 },
+  { connector: 'partners', sources: ['portals/partners-app/src'], atLeast: 65 },
+  { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
+  { connector: 'products', sources: ['portals/products/src'], atLeast: 35 },
+  { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
+  { connector: 'support', sources: ['portals/support/src'], atLeast: 30 },
+  { connector: 'targets', sources: ['portals/targets/src'], atLeast: 7 },
+  { connector: 'tech', sources: ['portals/tech/src'], atLeast: 70 },
+  { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
+  { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
+  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`], atLeast: 10 },
+  { connector: 'website-app', sources: ['portals/website-app/src'], atLeast: 30 },
+];
 
 type RootKind = 'QUERY' | 'MUTATION';
 
@@ -75,11 +120,14 @@ const graphqlTools = new Map<string, GraphQLTool>(
 );
 const skipped = new Set<string>(catalog.skipped.map((entry) => `${entry.kind}:${entry.field}`));
 
-describe.each(CONSOLES)('the $connector console', ({ connector, source }) => {
-  const operations = [...new Set(sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))].sort();
+describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast }) => {
+  const operations = [
+    ...new Set(sources.flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))),
+  ].sort();
+  const lent = [...(CONNECTOR_SHARED_FIELDS.get(connector) ?? [])];
 
   it('was read: its screens send GraphQL operations', () => {
-    expect(operations.length).toBeGreaterThan(100);
+    expect(operations.length).toBeGreaterThanOrEqual(atLeast);
   });
 
   it('can do on its MCP connector everything its screens do', () => {
@@ -91,9 +139,65 @@ describe.each(CONSOLES)('the $connector console', ({ connector, source }) => {
     expect(unreachable).toEqual([]);
   });
 
-  it('shares only operations its screens really send, so the list cannot rot', () => {
-    const shared = CONSOLE_SHARED_FIELDS.find(([category]) => category === connector)?.[1] ?? new Set<string>();
-    expect([...shared].filter((operation) => !operations.includes(operation))).toEqual([]);
+  it('is lent only operations its screens really send, so the list cannot rot', () => {
+    // Uploads and Loyalty are lent whole pages whose screens live in shared packages; those have their own tests.
+    const shared = connector === 'marketing' ? (CONSOLE_SHARED_FIELDS.find(([category]) => category === connector)?.[1] ?? []) : [];
+    expect([...shared, ...lent].filter((operation) => !operations.includes(operation))).toEqual([]);
+  });
+
+  it('is lent only tools its own categories do not already list', () => {
+    const own = findEndpoint(connector)?.categories ?? [];
+    const redundant = lent.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !tool || categoriesOf(tool).some((category) => own.includes(category));
+    });
+    expect(redundant).toEqual([]);
+  });
+});
+
+describe('an operation lent to a connector', () => {
+  it('covers every connector it names, each of them a real one that is checked above', () => {
+    const checked = new Set(CONSOLES.map(({ connector }) => connector));
+    expect([...CONNECTOR_SHARED_FIELDS.keys()].filter((connector) => !findEndpoint(connector) || !checked.has(connector))).toEqual([]);
+  });
+
+  it('is listed on that connector and keeps its own name, category and connectors', () => {
+    const models = graphqlTools.get('MUTATION:setOpenAiDefaultModel');
+    expect(models && { name: models.name, category: models.category, alsoOn: models.alsoOn, confirm: models.confirm }).toEqual({
+      name: 'ai_set_open_ai_default_model',
+      category: 'ai',
+      alsoOn: ['tech'],
+      confirm: true,
+    });
+    expect(models && ['tech', 'ai', 'finance'].map((connector) => isListedOn(models, connector))).toEqual([true, true, false]);
+  });
+
+  it('is never lent to the member app, so a console tool is not offered to every member', () => {
+    expect(CONNECTOR_SHARED_FIELDS.has('app')).toBe(false);
+    const takeDown = graphqlTools.get('MUTATION:takeDownReportedContent');
+    expect(takeDown && ['legal', 'app'].map((connector) => isListedOn(takeDown, connector))).toEqual([true, false]);
+  });
+
+  it('matches the kind as well as the name, and adds nothing for an operation no console borrows', () => {
+    expect(alsoOnFor('podsTable', 'QUERY')).toEqual(['clubs', 'hosts', 'loyalty', 'onboarding']);
+    expect(alsoOnFor('podsTable', 'MUTATION')).toBeUndefined();
+    expect(alsoOnFor('commissionOfferStats', 'QUERY')).toBeUndefined();
+  });
+
+  it('opens for a person whose only console borrows it, and for nobody else', () => {
+    const tool = graphqlTools.get('MUTATION:approveVenue');
+    const viewer = (roles: string[]) => ({
+      user: { id: '64b7f0c2a1e4c9d3f0a1b2c9', email: 'someone@duncit.test', roles },
+      scopes: READ_WRITE,
+      settings: settings(),
+    });
+    const intel = graphqlTools.get('QUERY:intelSettings');
+    expect(intel && refusalFor(intel, viewer(['INTEL_USER']))).toBeNull();
+    expect(intel && refusalFor(intel, viewer(['LOYALTY_MANAGER']))).toBe('NO_PORTAL_ACCESS');
+    expect(tool && isListedOn(tool, 'onboarding')).toBe(true);
+    // The rest of the AI console stays closed to an Intel user.
+    const models = graphqlTools.get('QUERY:openAiModelCatalog');
+    expect(models && refusalFor(models, viewer(['INTEL_USER']))).toBe('NO_PORTAL_ACCESS');
   });
 });
 

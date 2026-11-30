@@ -189,7 +189,6 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     [
       'sendAskDuncitMessage',
       'stopAskDuncitMessage',
-      'decideAskDuncitAction',
       'rollbackAskDuncitAction',
       'rateAskDuncitMessage',
       'handOverAskDuncitConversation',

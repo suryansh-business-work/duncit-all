@@ -82,6 +82,12 @@ describe('accessibleEndpoints', () => {
     expect(keysFor(['TECH_MANAGER'])).toEqual(['app', 'partners', 'tech', 'uploads', 'lite']);
   });
 
+  it('opens the Intel connector for Intel users, without the AI console’s tools', () => {
+    expect(keysFor(['INTEL_USER'])).toEqual(['app', 'partners', 'intel', 'lite']);
+    expect(findEndpoint('intel')?.categories).toEqual([]);
+    expect(keysFor(['AI_MANAGER'])).not.toContain('intel');
+  });
+
   it('keeps the Uploads connector closed to a console role that is not listed on it', () => {
     expect(keysFor(['MARKETING_MANAGER'])).not.toContain('uploads');
     expect(keysFor(['CITY_ADMIN'])).not.toContain('uploads');

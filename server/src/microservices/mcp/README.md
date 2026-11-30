@@ -57,7 +57,7 @@ execute/pipeline.ts
 
 | Folder | What |
 |---|---|
-| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach) |
+| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach), `connector-shared.ts` (`CONNECTOR_SHARED_FIELDS`: the same for every other console, keyed by connector so a category the member and partner apps also serve is never widened; a tool lent this way carries `alsoOn`) |
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
@@ -95,7 +95,7 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 |---|---|
 | `mcp_reason` | Why the call is made (3–500 chars). **Required** for anything that writes. Saved in the activity log. |
 | `mcp_guard` | `block` (default from Settings) refuses arguments that look like injected instructions; `warn` lets them through and flags them. |
-| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…): must be `true`, after the person agreed. |
+| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do): must be `true`, after the person agreed. |
 
 ## Validation — a tool is held to its form's rules
 
@@ -273,6 +273,43 @@ recorded before it is answered (`uploadedFile/uploadedFile.store.ts`), and answe
 permanent address. `uploadFileContent` and `uploadedFileAccessLink` (a signed link to a private file) are
 not tools of their own (`denylist.ts`). The gateway and the `uploads`, `admin` and `tech` connector
 instructions carry the same guidance (`UPLOADS_RULE`).
+
+### Commission offers (Loyalty, derived from GraphQL)
+
+Campaigns that lower or remove Duncit's own charges on the next pods of chosen hosts and venues
+(Loyalty › Commission Offers). Module `commissionOfferAdminTypeDefs` is the `loyalty` category; what a
+host or venue owner reads about their own (`commissionOfferTypeDefs`) is `pods`, also under `account`.
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `loyalty_commission_offers_table`, `loyalty_commission_offer` | `commissionOffersTable`, `commissionOffer` | The campaigns. |
+| `loyalty_create_commission_offer` | `createCommissionOffer` | Saves a draft; nobody is told. |
+| `loyalty_update_commission_offer` | `updateCommissionOffer` | Needs `mcp_confirm`. Once published, the discount, charges and start are fixed. |
+| `loyalty_commission_offer_candidates`, `loyalty_commission_offer_groups` | `commissionOfferCandidates`, `commissionOfferGroups` | Who can be added: by name, email, phone or city; ready-made groups; saved audience lists. |
+| `loyalty_add_commission_offer_members` | `addCommissionOfferMembers` | Needs `mcp_confirm`; reaches outside (a published offer messages them at once). |
+| `loyalty_set_commission_offer_status` | `setCommissionOfferStatus` | Needs `mcp_confirm`; reaches outside (publishing messages every member). |
+| `loyalty_resend_commission_offer_messages` | `resendCommissionOfferMessages` | Needs `mcp_confirm`; reaches outside. |
+| `loyalty_remove_commission_offer_member`, `loyalty_delete_commission_offer` | `removeCommissionOfferMember`, `deleteCommissionOffer` | Destructive. Only a draft can be deleted. |
+| `loyalty_commission_offer_stats`, `loyalty_commission_offer_members_table`, `loyalty_commission_offer_usages_table` | `commissionOfferStats`, … | What Duncit did not earn, who used it, who is free, every pod on an offer. |
+| `pods_my_commission_offers` | `myCommissionOffers` | The caller's own, as a host or a venue owner. |
+
+The gateway and `loyalty` instructions carry `COMMISSION_OFFERS_RULE`; the `give_commission_offer`
+prompt walks an agent through it.
+
+### OpenAI models (derived from GraphQL)
+
+Tech › Environment › OpenAI › Models. Module `openAiModelTypeDefs` is the `ai` category, also listed on
+`tech` (`connector-shared.ts`): `ai_open_ai_model_catalog`, `ai_open_ai_models_table`,
+`ai_open_ai_model_options`, `ai_sync_open_ai_models`, `ai_update_open_ai_model_limits`, and — all three
+needing `mcp_confirm` — `ai_set_open_ai_default_model`, `ai_set_open_ai_model_effort`,
+`ai_set_open_ai_model_enabled`. The gateway, `tech` and `ai` instructions carry `OPENAI_MODELS_RULE`.
+
+### Duncit Intel (`/intel/mcp`)
+
+The connector serves no category: Intel's operations are filed under `ai` and lent to it one by one, so
+an Intel user never gets the AI console's other tools. Approving what Intel proposed
+(`intelDecideApproval`) is not a tool; a person does it in Intel. The same holds for Ask Duncit
+(`decideAskDuncitAction`).
 
 ### Venue-offer pricing switches (derived from GraphQL)
 

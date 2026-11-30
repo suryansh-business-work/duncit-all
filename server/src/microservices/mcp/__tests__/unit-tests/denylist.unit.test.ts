@@ -32,6 +32,15 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason(field)).toEqual(expect.any(String));
   });
 
+  it.each(['intelDecideApproval', 'decideAskDuncitAction'])('keeps %s with a person: an AI must not approve what an AI proposed', (field) => {
+    expect(deniedReason(field)).toMatch(/human decision$/);
+  });
+
+  it('keeps the wallet statement file out, and leaves its rows readable', () => {
+    expect(deniedReason('myWalletStatementFile')).toMatch(/base64/);
+    expect(deniedReason('myWalletStatement')).toBeNull();
+  });
+
   it('leaves the two masked login-verification tables to the people allowed to read them', () => {
     expect(deniedReason('portalSecurityLogsTable')).toBeNull();
     expect(deniedReason('portalSecurityExceptionsTable')).toBeNull();

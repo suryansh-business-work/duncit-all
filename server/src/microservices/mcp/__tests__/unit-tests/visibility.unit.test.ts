@@ -135,6 +135,8 @@ describe('listTools', () => {
       'pods_pods_table',
       'pods_pod',
       'pods_pod_count',
+      // Lent to this connector (connector-shared.ts): a pod page reads its venue.
+      'venues_venue',
       'pods_create_pod',
       'pods_delete_pod',
       'pods_join_free_pod',
@@ -152,6 +154,7 @@ describe('listTools', () => {
 
   it('hides a switched-off category, curated tools in it included', () => {
     const listed = names(listTools(catalog, 'pods', viewer({ settings: settings({ disabled_categories: ['pods'] }) })));
-    expect(listed).toEqual(EVERYWHERE);
+    // A tool lent from another category is not the switched-off category's.
+    expect(listed).toEqual([...EVERYWHERE, 'venues_venue']);
   });
 });

@@ -263,6 +263,39 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     },
   },
   {
+    name: 'give_commission_offer',
+    title: 'Give hosts or venues a commission offer',
+    description: 'Draft a Loyalty commission offer, pick who gets it, and publish it only after I say yes.',
+    arguments: [
+      { name: 'offer', description: 'What the offer is: name, discount, which charges, pods per member, dates.' },
+      { name: 'people', description: 'Who gets it: names, a group (all, new or existing hosts, all venues) or a saved audience list.' },
+    ],
+    tools: [
+      'loyalty_create_commission_offer',
+      'loyalty_commission_offer_candidates',
+      'loyalty_commission_offer_groups',
+      'loyalty_add_commission_offer_members',
+      'loyalty_set_commission_offer_status',
+      'loyalty_commission_offer_members_table',
+    ],
+    render: (args) => {
+      const offer = promptValue(args.offer);
+      const people = promptValue(args.people);
+      const about = offer ? `: ${offer}` : '';
+      const recipients = people ? ` for ${people}` : '';
+      return lines(
+        `Set up a Duncit commission offer${recipients}${about}.`,
+        '1. Ask me for whatever is missing: name, description, discount (1 to 100 percent), charges (PLATFORM_FEE, HOST_COMMISSION, VENUE_COMMISSION, CLUB_ADMIN), pods per member, start and end, and whether to email and WhatsApp them.',
+        `2. Save it as a draft with loyalty_create_commission_offer (${META_REASON}). Nobody is told yet.`,
+        '3. Find who gets it with loyalty_commission_offer_candidates or loyalty_commission_offer_groups, show me each name or group with its count, and let me choose.',
+        `4. Add only those with loyalty_add_commission_offer_members (${META_CONFIRM}: true after I say yes) and tell me how many matched and how many were added.`,
+        `5. Show me the whole offer and how many people will be emailed and messaged. Publish it with loyalty_set_commission_offer_status, status ACTIVE and ${META_CONFIRM}: true, only after I say yes.`,
+        '6. Report who was told and any message that failed, from loyalty_commission_offer_members_table.',
+        DATA_RULE
+      );
+    },
+  },
+  {
     name: 'my_activity',
     title: 'My MCP activity',
     description: 'What I have done through MCP lately: calls, tools, errors, tokens and cost.',

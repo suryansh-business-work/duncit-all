@@ -57,6 +57,9 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   // Telemetry, error boundaries and the GraphQL monitor moved here from Tech too.
   { key: 'tests', label: 'Tests', portal: 'tests', categories: ['tests', 'logs'] },
   { key: 'ai', label: 'AI', portal: 'ai', categories: ['ai'] },
+  // Its module is filed under AI, so only Intel's own operations are listed
+  // (connector-shared.ts) — never the rest of the AI console.
+  { key: 'intel', label: 'Duncit Intel', portal: 'intel', categories: [] },
   { key: 'localization', label: 'Localization', portal: 'localization', categories: ['localization'] },
   { key: 'legal', label: 'Legal', portal: 'legal', categories: ['legal'] },
   { key: 'support', label: 'Support', portal: 'support', categories: ['support', 'moderation'] },

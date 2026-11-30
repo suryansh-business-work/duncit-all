@@ -95,6 +95,41 @@ const CONFIRM_FIELDS = new Set([
   'addCommissionOfferMembers',
   'updateCommissionOffer',
   'resendCommissionOfferMessages',
+  // Money and what Duncit charges: coins minted or taken by hand, a member's own
+  // withdrawal, a pod settled, an expense claim decided, a pay revision, and the
+  // commissions and deductions every later settlement uses.
+  'adjustUserCoins',
+  'requestWithdrawal',
+  'completePodSettlement',
+  'reviewEmployeeExpense',
+  'addHrCompensation',
+  'updateFinanceSettings',
+  'setHostDeductions',
+  'setVenueDeductions',
+  'setClubAdminCommission',
+  'setBrandCommission',
+  // Powers handed to a person.
+  'assignUserRoles',
+  'addUserRole',
+  'updateRole',
+  // A shell command in the API container, and a container going down.
+  'techExec',
+  'techRestartContainer',
+  // One call that reaches many people at once, or the public as the brand.
+  'createMarketingCampaign',
+  'sendMarketingCampaign',
+  'sendWaCampaign',
+  'sendAisensyCampaign',
+  'sendLocationLaunchMessage',
+  'shareScheduledSocialPostNow',
+  // What an AI may do, and the decision on what one prepared.
+  'decideMarketingRun',
+  'setAskDuncitKillSwitch',
+  'setAskDuncitToolAccess',
+  'updateAskDuncitControl',
+  'updateAskDuncitRolePolicy',
+  'intelSetToolClass',
+  'intelUpdateSettings',
   'markGiftCardOrderPrinted',
   'controlCrmCall',
   'enableAiPromptPublicShare',
@@ -202,6 +237,13 @@ const OUTWARD_WORDS = new Set([
   'pay',
 ]);
 
+/**
+ * Mutations that message people although their name does not say so: publishing
+ * a commission offer, or adding to a published one, emails, WhatsApps and
+ * notifies everybody on it.
+ */
+const OUTWARD_FIELDS = new Set(['setCommissionOfferStatus', 'addCommissionOfferMembers', 'resendCommissionOfferMessages']);
+
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {
   if (kind === 'QUERY') return 'READ';
   return wordsOf(fieldName).some((word) => DESTRUCTIVE_WORDS.has(word)) ? 'DESTRUCTIVE' : 'WRITE';
@@ -217,5 +259,5 @@ export function needsConfirmation(kind: OperationKind, fieldName: string): boole
 /** Whether a mutation has effects beyond Duncit's own database (MCP openWorldHint). */
 export function reachesOutside(kind: OperationKind, fieldName: string): boolean {
   if (kind === 'QUERY') return false;
-  return wordsOf(fieldName).some((word) => OUTWARD_WORDS.has(word));
+  return OUTWARD_FIELDS.has(fieldName) || wordsOf(fieldName).some((word) => OUTWARD_WORDS.has(word));
 }

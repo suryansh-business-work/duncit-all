@@ -25,6 +25,8 @@ interface ToolBase {
   category: McpCategoryKey;
   /** Further categories it is offered under — a member's own reads filed under a console (catalog/self-service.ts). */
   alsoIn?: readonly McpCategoryKey[];
+  /** Further connectors that list it, because their console sends the same operation (catalog/connector-shared.ts). */
+  alsoOn?: readonly string[];
   kind: ToolKind;
   risk: ToolRisk;
   /** Refuses to run until `mcp_confirm: true` says the person agreed. */

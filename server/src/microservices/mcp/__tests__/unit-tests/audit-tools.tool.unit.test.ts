@@ -65,7 +65,7 @@ describe('mcp_audit_tools — the catalog', () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
     const byKey = Object.fromEntries(report.connectors.map((connector) => [connector.key, connector]));
     expect(report.connectors).toHaveLength(MCP_ENDPOINTS.length);
-    expect(byKey.pods).toMatchObject({ tools: 7, url: `${PUBLIC_URL}/pods/mcp`, label: 'Pods console' });
+    expect(byKey.pods).toMatchObject({ tools: 8, url: `${PUBLIC_URL}/pods/mcp`, label: 'Pods console' });
     expect(byKey.admin.tools).toBe(9);
     expect(byKey.finance.tools).toBe(3);
     expect(byKey.mcp.tools).toBe(0);
@@ -137,7 +137,7 @@ describe('mcp_audit_tools — scope "mine"', () => {
     expect(mine?.connectors).toEqual([
       { key: 'app', url: `${PUBLIC_URL}/app/mcp`, tools: 16 },
       { key: 'partners', url: `${PUBLIC_URL}/partners/mcp`, tools: 16 },
-      { key: 'pods', url: `${PUBLIC_URL}/pods/mcp`, tools: 15 },
+      { key: 'pods', url: `${PUBLIC_URL}/pods/mcp`, tools: 16 },
       { key: 'mcp', url: `${PUBLIC_URL}/mcp/mcp`, tools: 7 },
       // Duncit Lite is open to every MCP user (its own resolvers decide what each may do).
       { key: 'lite', url: `${PUBLIC_URL}/lite/mcp`, tools: 7 },

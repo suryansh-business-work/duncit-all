@@ -10,7 +10,7 @@ import { categoriesOf } from './self-service';
  *
  * Listing is deliberately conservative and mirrors the console: a tool is shown
  * only on an endpoint the person can open, only if its category belongs to a
- * console they have, never if an MCP manager switched it (or its category)
+ * console they have (or that console sends the operation itself), never if an MCP manager switched it (or its category)
  * off, and — if it changes anything — only on a connection they granted write
  * on while writes are enabled. The resolver behind every tool still makes its
  * own permission check on each call; this only decides what is offered.
@@ -35,6 +35,7 @@ export const REFUSAL_MESSAGES: Record<ToolRefusal, string> = {
 export function isListedOn(tool: McpTool, endpointKey: string): boolean {
   if (tool.source === 'curated') return tool.listedOn.includes('*') || tool.listedOn.includes(endpointKey);
   if (endpointKey === GATEWAY_ENDPOINT) return false;
+  if (tool.alsoOn?.includes(endpointKey)) return true;
   const served = findEndpoint(endpointKey)?.categories;
   return Boolean(served && categoriesOf(tool).some((category) => served.includes(category)));
 }
@@ -58,7 +59,9 @@ export function refusalFor(
     if (!scopes.includes(SCOPE_WRITE)) return 'READ_ONLY_CONNECTION';
     if (!settings.write_tools_enabled) return 'WRITES_DISABLED';
   }
-  return categoriesOf(tool).some((category) => reachable.has(category)) ? null : 'NO_PORTAL_ACCESS';
+  if (categoriesOf(tool).some((category) => reachable.has(category))) return null;
+  // Not in a category of theirs, but a console they can open sends it itself.
+  return tool.alsoOn?.some((endpoint) => canOpenEndpoint(endpoint, viewer.user)) ? null : 'NO_PORTAL_ACCESS';
 }
 
 /** Every tool this person may call right now, wherever it is served (what the gateway can reach). */

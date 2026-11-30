@@ -68,6 +68,12 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['requestPortalSecurityException', 'only the person signing in asks for an alternative'],
   ['portalSecurityLog', "returns a person's IP address and GPS coordinates"],
   ['decidePortalSecurityException', 'approving an alternative verification is a human reviewer decision'],
+  // A change an AI proposed (Duncit Intel, Ask Duncit) waits for a person. An
+  // agent deciding it would approve its own request.
+  ['intelDecideApproval', 'approving a change Duncit Intel proposed is a human decision'],
+  ['decideAskDuncitAction', 'approving a change Ask Duncit proposed is a human decision'],
+  // The statement's rows are myWalletStatement; this is the file a person saves.
+  ['myWalletStatementFile', 'returns a whole statement file as base64 — a download'],
   // Reel Studio's browser tab keeps the record of an export it is rendering in
   // these four steps. An agent renders nothing in a browser, so it could only
   // write a record of a render that never happened; it exports with

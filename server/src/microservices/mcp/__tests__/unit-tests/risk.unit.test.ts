@@ -81,6 +81,77 @@ describe('needsConfirmation', () => {
   });
 });
 
+describe('commission offers', () => {
+  it.each(['setCommissionOfferStatus', 'addCommissionOfferMembers', 'resendCommissionOfferMessages'])(
+    '%s messages real people, so it waits for a yes and is flagged as reaching outside',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(true);
+    }
+  );
+
+  it('lets a draft be saved without asking, and takes a person off only on a yes', () => {
+    expect(needsConfirmation('MUTATION', 'createCommissionOffer')).toBe(false);
+    expect(reachesOutside('MUTATION', 'createCommissionOffer')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'updateCommissionOffer')).toBe(true);
+    expect(riskOf('MUTATION', 'removeCommissionOfferMember')).toBe('DESTRUCTIVE');
+    expect(riskOf('MUTATION', 'deleteCommissionOffer')).toBe('DESTRUCTIVE');
+  });
+
+  it('never flags a read, whatever it is called', () => {
+    expect(reachesOutside('QUERY', 'setCommissionOfferStatus')).toBe(false);
+    expect(needsConfirmation('QUERY', 'commissionOfferStats')).toBe(false);
+  });
+});
+
+describe('consequential writes whose names do not say so', () => {
+  it.each(['adjustUserCoins', 'requestWithdrawal', 'completePodSettlement', 'reviewEmployeeExpense', 'addHrCompensation'])('%s moves or promises money', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['updateFinanceSettings', 'setHostDeductions', 'setVenueDeductions', 'setClubAdminCommission', 'setBrandCommission'])(
+    '%s changes what every later settlement takes',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+    }
+  );
+
+  it.each(['assignUserRoles', 'addUserRole', 'updateRole'])('%s hands powers to a person', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['techExec', 'techRestartContainer'])('%s acts on the server itself', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['createMarketingCampaign', 'sendMarketingCampaign', 'sendWaCampaign', 'sendAisensyCampaign', 'sendLocationLaunchMessage', 'shareScheduledSocialPostNow'])(
+    '%s reaches many people at once',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(true);
+    }
+  );
+
+  it.each([
+    'decideMarketingRun',
+    'setAskDuncitKillSwitch',
+    'setAskDuncitToolAccess',
+    'updateAskDuncitControl',
+    'updateAskDuncitRolePolicy',
+    'intelSetToolClass',
+    'intelUpdateSettings',
+  ])('%s changes what an AI may do', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it('asks before any OpenAI model change, and reads the catalogue freely', () => {
+    for (const field of ['setOpenAiDefaultModel', 'setOpenAiModelEnabled', 'setOpenAiModelEffort']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+    }
+    expect(needsConfirmation('QUERY', 'openAiModelCatalog')).toBe(false);
+  });
+});
+
 describe('reachesOutside', () => {
   it('flags mutations that message people or move money outside Duncit', () => {
     expect(reachesOutside('MUTATION', 'sendCampaign')).toBe(true);

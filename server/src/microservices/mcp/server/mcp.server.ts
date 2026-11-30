@@ -49,6 +49,8 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === MARKETING_ENDPOINT) && SOCIAL_MEDIA_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && BANNER_RULE,
     (gateway || UPLOADS_ENDPOINTS.has(endpoint)) && UPLOADS_RULE,
+    (gateway || endpoint === LOYALTY_ENDPOINT) && COMMISSION_OFFERS_RULE,
+    (gateway || OPENAI_MODEL_ENDPOINTS.has(endpoint)) && OPENAI_MODELS_RULE,
   ]
     .filter(Boolean)
     .join('\n');
@@ -56,6 +58,9 @@ export function instructionsFor(endpoint: string): string {
 
 const CRM_ENDPOINT = 'crm';
 const MARKETING_ENDPOINT = 'marketing';
+const LOYALTY_ENDPOINT = 'loyalty';
+/** Where the OpenAI models page is (Tech › Environment) and where its module is filed. */
+const OPENAI_MODEL_ENDPOINTS: ReadonlySet<string> = new Set(['tech', 'ai']);
 /** Every connector that lists the uploads tools (catalog/endpoints.ts). */
 const UPLOADS_ENDPOINTS: ReadonlySet<string> = new Set(['uploads', 'admin', 'tech']);
 
@@ -104,6 +109,17 @@ export const LEAD_RESEARCH_RULE =
 /** WhatsApp leads: nothing reaches a person, and nobody becomes a lead, without the user choosing it. */
 export const WHATSAPP_LEADS_RULE =
   'WhatsApp leads: extracted people are crm_wa_contacts (with their groups); nobody is a lead until the user picks them — filter first, show how many match, then crm_wa_add_contacts_to_leads. Filter leads with crm_wa_user_leads (input.advanced) or crm_wa_ai_filter. Before any bulk send call crm_wa_preview_broadcast and show the user who is left out and the warnings; create it with crm_wa_create_broadcast (start false unless the user says start) and start it only after they say yes. Read crm_wa_safety first: when health is STOP do not send. Never raise the sending limits to get a send through, never write to someone who opted out or is flagged do_not_campaign, and report crm_wa_gateway_logs errors instead of retrying.';
+
+/**
+ * How an agent runs a commission offer: it gives Duncit's own revenue away and
+ * messages real people, so it is drafted first and published only on a yes.
+ */
+export const COMMISSION_OFFERS_RULE =
+  "Commission offers (Loyalty) lower or remove Duncit's charges on the next pods of chosen hosts and venues. Ask the user for the name, the description, the discount (1 to 100 percent), which charges it covers (PLATFORM_FEE, HOST_COMMISSION, VENUE_COMMISSION, CLUB_ADMIN), the pods per member and the start and end, then save a draft with loyalty_create_commission_offer; nobody is told yet. Find people with loyalty_commission_offer_candidates (by name, email, phone or city) or whole groups and saved audience lists with loyalty_commission_offer_groups, and add them with loyalty_add_commission_offer_members, also while the offer runs. loyalty_set_commission_offer_status publishes (ACTIVE), pauses, resumes or ends it. Publishing, and adding people to a published offer, emails, WhatsApps and notifies every one of them: say what the offer is and how many people it reaches, and wait for a yes. Once published, its discount, charges and start cannot change. Report results from loyalty_commission_offer_stats (what Duncit did not earn, who used it, who is free), loyalty_commission_offer_members_table and loyalty_commission_offer_usages_table. Never invent a person, a discount or a date.";
+
+/** OpenAI models: what every AI feature runs on, and so what OpenAI bills. */
+export const OPENAI_MODELS_RULE =
+  'OpenAI models (Tech › Environment › OpenAI › Models): read ai_open_ai_model_catalog (the default of each kind and what it runs on now) and ai_open_ai_models_table (prices, efforts, warnings, shutdown dates) before changing anything; ai_sync_open_ai_models reads them from OpenAI again. ai_set_open_ai_default_model, ai_set_open_ai_model_effort and ai_set_open_ai_model_enabled change what every AI feature runs on and what OpenAI bills: show the user the price and every warning, and wait for a yes. Never state a price the tools did not return.';
 
 export function createMcpServer(session: CallSession): Server {
   const label = findEndpoint(session.endpoint)?.label ?? 'Gateway';

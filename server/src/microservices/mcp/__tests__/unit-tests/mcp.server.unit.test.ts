@@ -10,9 +10,11 @@ import type { CallSession } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import {
   BANNER_RULE,
+  COMMISSION_OFFERS_RULE,
   instructionsFor,
   MCP_SERVER_VERSION,
   mcpServerFactory,
+  OPENAI_MODELS_RULE,
   REEL_ENGINE_RULE,
   REEL_EXPORT_RULE,
   sessionOf,
@@ -145,6 +147,26 @@ describe('instructionsFor', () => {
     expect(UPLOADS_RULE).toContain('files over 20 MB go to the VPS store');
     expect(UPLOADS_RULE).toContain("uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user's OK every time");
     expect(UPLOADS_RULE).toContain('Never make up a file, a URL or a link.');
+  });
+
+  it('tells the gateway and the Loyalty connector how to run a commission offer, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'loyalty']) expect(instructionsFor(endpoint)).toContain(COMMISSION_OFFERS_RULE);
+    for (const endpoint of ['finance', 'pods', 'partners']) expect(instructionsFor(endpoint)).not.toContain('Commission offers');
+  });
+
+  it('makes the commission offer rule draft first, publish on a yes and invent nothing', () => {
+    expect(COMMISSION_OFFERS_RULE).toMatch(
+      /loyalty_create_commission_offer.*loyalty_add_commission_offer_members.*loyalty_set_commission_offer_status.*loyalty_commission_offer_stats/
+    );
+    expect(COMMISSION_OFFERS_RULE).toContain('nobody is told yet');
+    expect(COMMISSION_OFFERS_RULE).toContain('how many people it reaches, and wait for a yes');
+    expect(COMMISSION_OFFERS_RULE).toContain('Never invent a person, a discount or a date.');
+  });
+
+  it('tells the gateway, Tech and AI connectors to read prices before changing an OpenAI model, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'tech', 'ai']) expect(instructionsFor(endpoint)).toContain(OPENAI_MODELS_RULE);
+    for (const endpoint of ['marketing', 'intel', 'loyalty']) expect(instructionsFor(endpoint)).not.toContain('OpenAI models');
+    expect(OPENAI_MODELS_RULE).toContain('show the user the price and every warning, and wait for a yes');
   });
 
   it('gives every client the rules on reasons, confirmation and untrusted results', () => {

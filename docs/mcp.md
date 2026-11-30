@@ -34,8 +34,13 @@ Consoles: `admin`, `app` (member features: join a pod, profile…), `partners`,
 `hr`, `products` (partner brands), `ecomm-portal` (pet store), `crm`,
 `onboarding`, `communications`, `marketing`, `analytics`, `logs`, `tech`,
 `uploads` (every uploaded file: dashboard, folders, history, upload links,
-imports, deletes; also on `admin` and `tech`), `ai`, `localization`, `legal`,
+imports, deletes; also on `admin` and `tech`), `ai`, `intel` (Duncit Intel),
+`localization`, `legal`,
 `support`, `website-app`, `challenge`, `gig-jobs`, `ads`, `mcp`.
+
+Each connector can do everything its console's screens do, including what a
+screen borrows from another console (Tech's OpenAI models page, Onboarding's
+venue approvals, Finance's payroll runs). Your role still decides what runs.
 
 The MCP console's **Connect** page lists the ones you can open, with copy buttons.
 
@@ -93,6 +98,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `join_free_pod` | Join a free pod as yourself |
 | `my_activity` | Your calls, tools, errors, tokens and cost |
 | `run_self_test` | Proves every tool and API operation is valid on the live server |
+| `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, and publishes (which emails and messages them) only after your yes |
 | `find_tool` | Finds the right tool for a task and explains it |
 
 Or just ask: *"audit which MCP tools exist"*, *"list all tools"*, *"audit all pod
@@ -105,6 +111,11 @@ uploads and who uploaded the biggest files"* (Uploads console).
 - **Every change needs a reason** (`mcp_reason`), saved with the call.
 - **Risky actions need your yes** — delete, cancel, refund, approve, pay, payout,
   release… refuse to run until the AI passes `mcp_confirm: true` after asking you.
+  So do changing commissions or finance settings, adjusting coins, giving roles,
+  sending a campaign, publishing a commission offer, running a server command and
+  changing what an AI may do.
+- **An AI cannot approve an AI** — deciding a change Duncit Intel or Ask Duncit
+  proposed is done by a person in that app, never through MCP.
 - **Read-only connections** cannot run any tool that changes data.
 - **Prompt-injection guard** — arguments that look like injected instructions
   ("ignore previous instructions", chat-template tokens, fake tool-call markup,

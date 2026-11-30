@@ -13,6 +13,7 @@ import {
 import { fieldInvocation, selectionOf, type SdlSource } from '@modules/platform/tableApi/tableApi.operation';
 import type { GraphQLTool, SkippedField } from '../tools/tool.types';
 import { categoryLabel, MODULE_CATEGORY, type McpCategoryKey, type ModuleName } from './categories';
+import { alsoOnFor } from './connector-shared';
 import { deniedReason } from './denylist';
 import { clip, objectSchema } from './json-schema';
 import { ARG_LIMITS, withArgLimits } from './limits';
@@ -130,6 +131,7 @@ function toolFor(
   const { signature, call } = fieldInvocation(field);
   const document = parse(`${operation} ${operationName}${signature} { ${call}${selectionFor(field, hasResolver)} }`);
   const alsoIn = alsoInFor(field.name, kind, category);
+  const alsoOn = alsoOnFor(field.name, kind);
   const limits = ARG_LIMITS.get(field.name);
   return {
     source: 'graphql',
@@ -138,6 +140,7 @@ function toolFor(
     description: describe(field, kind, category, risk, confirm),
     category,
     ...(alsoIn ? { alsoIn } : {}),
+    ...(alsoOn ? { alsoOn } : {}),
     kind,
     risk,
     confirm,

@@ -1446,6 +1446,12 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       peopleIn: 'People in',
       spotsLeft: 'Spots left',
       spotsLeftCount: '{count} spots left',
+      // A pod that is over: one stat instead of People in / Spots left. "Joined",
+      // never "attended" — these are booked seats, not check-ins.
+      joinedStat: 'Joined',
+      joinedOfCapacity: '{count} of {total}',
+      // Pod Shop and Pod Rent on a pod that is over: a read-only listing.
+      whatWasOnOffer: 'What was on offer',
       // Time & venue.
       timeAndVenue: 'Time & Venue',
       when: 'When',
@@ -1507,9 +1513,14 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // is not the same in every language.
       attendeesGoing: '{count} / {total} going',
       attendeesGoingNoTotal: '{count} going',
+      // No longer rendered: the number is booked seats, not check-ins. Kept
+      // because older app builds still read them.
       attendeesAttended: '{count} / {total} attended',
       attendeesAttendedNoTotal: '{count} attended',
+      attendeesJoined: '{count} / {total} joined',
+      attendeesJoinedNoTotal: '{count} joined',
       beFirstToJoin: 'Be the first to join!',
+      nobodyJoined: 'Nobody joined this pod.',
       viewAll: 'View all',
       viewAllAttendees: 'View all attendees',
       attendeesCount: 'Attendees ({count})',
@@ -4310,6 +4321,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       openChat: 'Open chat',
       podChat: 'Pod chat',
       podChatLocked: 'Book a spot to join the pod chat.',
+      // A pod that is over: its chat takes no new lines from anyone.
+      podChatEnded: 'Chat closed when the pod ended',
+      noMessagesEnded: 'No messages were sent in this chat.',
       liveNow: 'Live now',
       messageCount: {
         one: '{count} message',

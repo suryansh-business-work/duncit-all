@@ -20,6 +20,7 @@ import {
   toVenueRentalsInput,
   POD_RENTALS_QUERY,
   canMarkRental,
+  podRentalList,
   checkoutRentalLines,
   rentalClosedKey,
   rentalMaxQuantity,
@@ -155,13 +156,82 @@ describe('rentalSelections', () => {
 
 describe('rentalClosedKey', () => {
   it('says nothing while renting is open', () => {
-    expect(rentalClosedKey({ open: true, closed_reason: null })).toBeNull();
+    expect(rentalClosedKey({ open: true, closed_reason: null }, 2)).toBeNull();
+    expect(rentalClosedKey({ open: true, closed_reason: null }, 0, true)).toBeNull();
   });
 
   it('names why renting closed', () => {
-    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' })).toBe('venueRentals.guest.closedCutoff');
-    expect(rentalClosedKey({ open: false, closed_reason: 'DISABLED' })).toBe('venueRentals.guest.closedDisabled');
-    expect(rentalClosedKey({ open: false, closed_reason: 'NO_VENUE' })).toBe('venueRentals.guest.none');
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, 2)).toBe('venueRentals.guest.closedCutoff');
+    expect(rentalClosedKey({ open: false, closed_reason: 'DISABLED' }, 2)).toBe('venueRentals.guest.closedDisabled');
+    expect(rentalClosedKey({ open: false, closed_reason: 'NO_VENUE' }, 2)).toBe('venueRentals.guest.none');
+  });
+
+  it('reads a cut-off of 0 hours as the start, never as "0 hours before"', () => {
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, 0)).toBe('venueRentals.guest.closedAtStart');
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, 1)).toBe('venueRentals.guest.closedCutoff');
+  });
+
+  it('says nothing about a cut-off whose hours are not known yet', () => {
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, undefined)).toBeNull();
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, null, true)).toBeNull();
+  });
+
+  it('keeps only the cut-off on an expired pod — "right now" is about a pod still to come', () => {
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, 0, true)).toBe('venueRentals.guest.closedAtStart');
+    expect(rentalClosedKey({ open: false, closed_reason: 'CUTOFF' }, 3, true)).toBe('venueRentals.guest.closedCutoff');
+    expect(rentalClosedKey({ open: false, closed_reason: 'DISABLED' }, 3, true)).toBeNull();
+    expect(rentalClosedKey({ open: false, closed_reason: 'NO_VENUE' }, 3, true)).toBeNull();
+  });
+});
+
+describe('podRentalList', () => {
+  const catalogue = {
+    open: true,
+    closed_reason: null,
+    hours: 2,
+    currency_symbol: '₹',
+    venue_terms_html: '',
+    items: [racket, projector],
+  };
+  const live = { picks: { racket: 2 }, seats: 1, joined: false, isExpired: false, cutoffHours: 4 };
+
+  it('gives a pod still to come its pickable rows and the total of the picks', () => {
+    const list = podRentalList(catalogue, live);
+    expect(list.closedKey).toBeNull();
+    expect(list.rows.map((row) => [row.item.id, row.quantity, row.max])).toEqual([
+      ['racket', 2, 2],
+      ['projector', 0, 2],
+    ]);
+    expect(list.rows.every((row) => !row.readOnly && !row.disabled && !row.isExpired)).toBe(true);
+    expect(list.totals).toEqual({ rent: 200, deposit: 600, total: 800, count: 2 });
+  });
+
+  it('shows only the first rows of a preview, but totals every pick', () => {
+    const list = podRentalList(catalogue, { ...live, picks: { projector: 1 }, limit: 1 });
+    expect(list.rows.map((row) => row.item.id)).toEqual(['racket']);
+    expect(list.totals.rent).toBe(500);
+  });
+
+  it('greys the rows of a viewer who already joined, and drops picks they can no longer pay for', () => {
+    const closed = { ...catalogue, open: false, closed_reason: 'CUTOFF' as const };
+    const list = podRentalList(closed, { ...live, joined: true });
+    expect(list.rows.every((row) => row.disabled && row.quantity === 0)).toBe(true);
+    expect(list.totals.count).toBe(0);
+    // Their own note explains the rows.
+    expect(list.closedKey).toBeNull();
+  });
+
+  it('is a listing once the pod is over, whatever the catalogue or the picks still say', () => {
+    const list = podRentalList(catalogue, { ...live, isExpired: true });
+    expect(list.rows.every((row) => row.readOnly && row.isExpired && row.quantity === 0)).toBe(true);
+    expect(list.totals).toEqual({ rent: 0, deposit: 0, total: 0, count: 0 });
+  });
+
+  it('is read-only, with the cut-off named, once renting closed', () => {
+    const closed = { ...catalogue, open: false, closed_reason: 'CUTOFF' as const };
+    expect(podRentalList(closed, live).closedKey).toBe('venueRentals.guest.closedCutoff');
+    expect(podRentalList(closed, { ...live, cutoffHours: 0 }).closedKey).toBe('venueRentals.guest.closedAtStart');
+    expect(podRentalList(closed, live).rows.every((row) => row.readOnly && !row.isExpired)).toBe(true);
   });
 });
 

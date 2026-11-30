@@ -156,12 +156,77 @@ export const rentalStatusKey = (status: unknown) => STATUS_KEY[pick(RENTAL_BOOKI
 export const rentalRefundKey = (status: unknown) => REFUND_KEY[pick(RENTAL_REFUND_STATUSES, status, 'NONE')];
 export const rentalUnitKey = (unit: unknown) => UNIT_KEY[pick(['SLOT', 'HOUR'] as const, unit, 'SLOT')];
 
-/** The sentence that says why renting is closed for a pod, or null while it is open. */
-export function rentalClosedKey(catalogue: Pick<PodRentalCatalogue, 'open' | 'closed_reason'>): string | null {
+/**
+ * The sentence that says why renting is closed for a pod, or null when there is
+ * nothing to say: renting is open, or the cut-off's hours are not known yet (the
+ * settings are still loading) and a made-up "0 hours" would be wrong.
+ *
+ * A cut-off of 0 hours is a real setting — renting runs up to the start — and
+ * reads as that. On an expired pod only the cut-off is worth saying: "not
+ * available right now" speaks of a pod that is still to come.
+ */
+export function rentalClosedKey(
+  catalogue: Pick<PodRentalCatalogue, 'open' | 'closed_reason'>,
+  cutoffHours: number | null | undefined,
+  expired = false,
+): string | null {
   if (catalogue.open) return null;
-  if (catalogue.closed_reason === 'CUTOFF') return 'venueRentals.guest.closedCutoff';
+  if (catalogue.closed_reason === 'CUTOFF') {
+    if (typeof cutoffHours !== 'number') return null;
+    return cutoffHours > 0 ? 'venueRentals.guest.closedCutoff' : 'venueRentals.guest.closedAtStart';
+  }
+  if (expired) return null;
   if (catalogue.closed_reason === 'DISABLED') return 'venueRentals.guest.closedDisabled';
   return 'venueRentals.guest.none';
+}
+
+/** One item of a pod's Pod Rent list, ready for either app's row. */
+export interface PodRentalRow {
+  item: PodRentalItem;
+  quantity: number;
+  max: number;
+  readOnly: boolean;
+  disabled: boolean;
+  isExpired: boolean;
+}
+
+export interface PodRentalListInput {
+  /** What this guest picked: item id to quantity. */
+  picks: Record<string, number>;
+  seats: number;
+  /** Show only the first few: the Pod Details card. */
+  limit?: number;
+  /** The viewer already holds this pod, so nothing more can be rented on it. */
+  joined: boolean;
+  /** The pod is over: a listing, with nothing to pick or pay. */
+  isExpired: boolean;
+  cutoffHours: number | null | undefined;
+}
+
+/**
+ * A pod's Pod Rent list, the same on mWeb and in the app: its rows, the note
+ * that says why renting is closed, and what the picks come to. Picks left over
+ * from before the viewer joined, or before the pod ended, can no longer be paid
+ * for, so they count for nothing.
+ */
+export function podRentalList(catalogue: PodRentalCatalogue, input: PodRentalListInput) {
+  const { joined, isExpired, limit, seats } = input;
+  const chosen = joined || isExpired ? {} : input.picks;
+  const items = limit ? catalogue.items.slice(0, limit) : catalogue.items;
+  const rows: PodRentalRow[] = items.map((item) => ({
+    item,
+    quantity: chosen[item.id] ?? 0,
+    max: rentalMaxQuantity(item, seats),
+    readOnly: isExpired || !catalogue.open,
+    disabled: joined,
+    isExpired,
+  }));
+  return {
+    rows,
+    // A booked viewer's own note explains the rows.
+    closedKey: joined ? null : rentalClosedKey(catalogue, input.cutoffHours, isExpired),
+    totals: rentalSelectionTotals(catalogue.items, chosen, catalogue.hours),
+  };
 }
 
 /**

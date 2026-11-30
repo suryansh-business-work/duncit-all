@@ -308,6 +308,7 @@ export const VENUE_RENTALS_BUNDLE: NestedCatalogue = {
       left: '{count} left',
       soldOut: 'Sold out',
       closedCutoff: 'Renting closed {hours} hours before the pod starts',
+      closedAtStart: 'Renting closes when the pod starts',
       closedDisabled: 'Renting is not available right now',
       joinedNotice:
         'Pod Rent isn’t available once you’ve joined this pod. If you still need to rent something, please contact the venue directly.',

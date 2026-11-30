@@ -4365,7 +4365,7 @@ stays members-only, and the button says what the viewer has to do first.
 
 | Export | Meaning |
 | --- | --- |
-| `chatPreviewAction(kind, isMember)` | `OPEN` for a member; a visitor gets `JOIN_CLUB` (following is joining) or `BOOK_POD`. |
+| `chatPreviewAction(kind, isMember, podExpired?)` | `OPEN` for a member; a visitor gets `JOIN_CLUB` (following is joining), `BOOK_POD`, or `POD_ENDED` once the pod is over. |
 | `chatRoomPath(kind, id)` | mWeb's room: `/chats/<pod id>` or `/chats/club/<club id>`. |
 | `hasEarlierMessages(loaded, total)` | Whether "Show earlier messages" has anything left to load. |
 | `mergeEarlierMessages(earlier, current)` | An older page in front of the shown lines, each line once. |
@@ -4373,9 +4373,27 @@ stays members-only, and the button says what the viewer has to do first.
 
 ```ts
 chatPreviewAction('POD', false)               // 'BOOK_POD' — "Book a spot to join the pod chat."
+chatPreviewAction('POD', false, true)         // 'POD_ENDED' — "Chat closed when the pod ended", no button
 chatPreviewAction('CLUB', false)              // 'JOIN_CLUB' — the button follows the club
 chatRoomPath('CLUB', 'c1')                    // '/chats/club/c1'
 mergeEarlierMessages([{ id: 'a' }], [{ id: 'a' }, { id: 'b' }]) // a, b
+```
+
+## The Pod Rent list on pod details — `podRentalList`
+
+What a pod's venue rents out, as mWeb and the app both list it. An expired pod is a listing only:
+every row is read-only, picks count for nothing, and the rows show no stock and no deposit.
+
+| Export | Meaning |
+| --- | --- |
+| `podRentalList(catalogue, input)` | The `rows`, the `closedKey` and the `totals`. `input` is `picks`, `seats`, `limit?`, `joined`, `isExpired` and `cutoffHours`. |
+| `rentalClosedKey(catalogue, cutoffHours, expired?)` | Why renting is closed, or `null`: renting is open, or the cut-off is not known yet. A cut-off of 0 hours reads as the start of the pod. |
+
+```ts
+const closed = { open: false, closed_reason: 'CUTOFF' };
+rentalClosedKey(closed, 2)         // 'venueRentals.guest.closedCutoff' — "Renting closed 2 hours before the pod starts"
+rentalClosedKey(closed, 0)         // 'venueRentals.guest.closedAtStart' — "Renting closes when the pod starts"
+rentalClosedKey(closed, undefined) // null — the settings are still loading
 ```
 
 ## The venue ↔ host chat of a venue booking — `venue-chat`

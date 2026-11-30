@@ -2368,6 +2368,7 @@ export {
   rentalHandBack,
   RENTAL_BOOKING_FIELDS,
   rentalClosedKey,
+  podRentalList,
   rentalMaxQuantity,
   rentalMoney,
   rentalItemsToValues,

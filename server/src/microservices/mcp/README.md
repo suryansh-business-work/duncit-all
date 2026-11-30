@@ -374,7 +374,7 @@ The `review_social_creatives` prompt scores each creative on a weighted visual r
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `find_tool`.
 
 `make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
 
@@ -428,16 +428,26 @@ Staging sets both URLs to `https://staging.mcp.duncit.com` (deploy/docker-compos
 
 Duncit (public) and Duncit CRM (organization only) are two applications. Every tool that could mean either takes
 `app` (`DUNCIT` or `CRM`); left out where an older client never sent it, it means Duncit. The rule an agent is
-given is `MOBILE_APPS_RULE` in `server/mcp.server.ts`; `mobile-apps-tools.unit.test.ts` holds the catalog to it.
+given is `MOBILE_APPS_RULE` in `server/mcp.server.ts`; `mobile-apps-tools.unit.test.ts` holds the catalog to it, and
+requires every tool of the four modules to describe itself and every parameter (what it is, its format and limits,
+which tool gives the value).
 
 | Tools | For | Needs a person |
 |---|---|---|
+| `tech_mobile_release_readiness` (hand-written, `tools/tech/mobile-release.tool.ts`) | One call: the newest production build of each application and platform, put through the release check for every place it could go. What can go out, and what stops the rest | No, reads |
 | `tech_mobile_apps`, `tech_mobile_app`, `tech_mobile_app_config`, `tech_mobile_distribution` | What each application is, what it depends on (names only, never values) and its private setup | No, reads |
 | `tech_release_preflight`, `tech_latest_release_preflight` | What a release would send and every check on it. Call one before any push and show it to the person | No, reads |
 | `tech_push_app_build_to_play_store`, `tech_push_app_build_to_app_store`, `tech_submit_latest_build_to_store` | Releases. Production needs `confirm` exactly as the preflight gave it; the same `idempotency_key` is the same release | `mcp_confirm` |
 | `tech_change_play_rollout`, `tech_add_test_flight_build_to_group`, `tech_disable_test_flight_public_link` | Staged rollout (Duncit only) and TestFlight groups (internal only for Duncit CRM) | `mcp_confirm` |
-| `tech_update_mobile_distribution`, `tech_confirm_mobile_distribution`, `tech_check_mobile_visibility` | Organization access. Saving an ID sets up nothing; only a person who looked in the store's console may confirm it | `mcp_confirm` (the check does not) |
+| `tech_update_mobile_distribution`, `tech_check_mobile_visibility` | Organization access. Saving an ID sets up nothing; a person who looked in the store's console confirms it in the portal | `mcp_confirm` (the check does not) |
+| `tech_store_listing`, `tech_update_store_listing`, `tech_app_store_categories` | Store listings per application and platform. The other application's text and images are refused; a demo password is typed in the portal | No |
+| `tech_log_store_rejection`, `tech_set_store_issue_reviewer_message`, `tech_resolve_store_issue`, `tech_store_release_settings`, `tech_update_store_release_settings` | Rejections, the reviewer's own words, and who is told | `mcp_confirm` on the settings |
+| `tech_trigger_app_build`, `tech_generate_ios_signing`, `tech_test_mobile_connection`, `tech_update_app_build_settings` | A CI build, new signing files, a connection test, announcement channels | `mcp_confirm` on the first two |
 | `tech_mobile_release_history`, `tech_test_flight`, `tech_store_releases`, `tech_mobile_app_audit_table` | What was sent, what the stores say, and who did what | No, reads |
 | `tech_mobile_ownership_report`, `tech_apply_mobile_ownership` | The dry run of which old builds are provably Duncit's, and recording exactly those | `mcp_confirm` on apply |
 
-Never tools: `iosSigningBundle`, `crmIosSigningBundle`, `downloadIosSigningFile`, `issueAppBuildCiToken`.
+Never tools: `iosSigningBundle`, `crmIosSigningBundle`, `downloadIosSigningFile`, `issueAppBuildCiToken` (credentials);
+`reportAppBuild`, `appBuildUploadAuth` (CI only: an agent could otherwise pass any file off as a checked build);
+`confirmMobileDistribution` (a person's own word that the store's console shows Duncit CRM as private).
+
+Prompts: `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`.

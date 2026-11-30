@@ -434,6 +434,97 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     },
   },
   {
+    name: 'mobile_apps_status',
+    title: 'Where the mobile apps stand',
+    description: 'Duncit and Duncit CRM on Android and iOS: latest builds and releases, what can go out, open rejections and unfinished setup.',
+    arguments: [{ name: 'app', description: 'DUNCIT or CRM. Leave empty for both.' }],
+    tools: ['tech_mobile_apps', 'tech_mobile_release_readiness', 'tech_store_releases', 'tech_mobile_app_config'],
+    render: (args) =>
+      lines(
+        `Tell me where ${promptValue(args.app) ?? 'both mobile applications'} stand today. Keep Duncit (DUNCIT) and Duncit CRM (CRM) apart throughout.`,
+        '1. Call tech_mobile_apps: for each platform give the latest build and its status, the latest release, whether the store is connected, and open issues.',
+        '2. Call tech_mobile_release_readiness: say what can go out now, and for the rest every blocker in plain words.',
+        '3. Call tech_store_releases for each store that is configured: give each version and its release_state exactly as the store reports it. A submission is not a release.',
+        '4. Call tech_mobile_app_config for anything not set up, and name the missing settings. Never ask me for a value.',
+        '5. Change nothing. End with what needs a person, most urgent first.',
+        DATA_RULE
+      ),
+  },
+  {
+    name: 'release_mobile_app',
+    title: 'Release a mobile app',
+    description: 'Send a build of Duncit or Duncit CRM to testing or production, with the release check read and agreed first.',
+    arguments: [
+      { name: 'app', description: 'DUNCIT or CRM.' },
+      { name: 'target', description: 'PLAY_INTERNAL, PLAY_CLOSED, PLAY_PRODUCTION, TESTFLIGHT or APP_REVIEW.' },
+      { name: 'build', description: 'Which build (DUN-BLD number or version). Leave empty for the newest.' },
+    ],
+    tools: [
+      'tech_app_builds_table',
+      'tech_release_preflight',
+      'tech_push_app_build_to_play_store',
+      'tech_push_app_build_to_app_store',
+      'tech_mobile_release_history',
+    ],
+    render: (args) =>
+      lines(
+        `Help me release ${promptValue(args.build) ?? 'the newest build'} of ${promptValue(args.app) ?? 'an application I name (DUNCIT or CRM)'} to ${promptValue(args.target) ?? 'a target I name'}.`,
+        '1. If the application or the target is missing, ask me. Never guess which application.',
+        '2. Find the build with tech_app_builds_table (app, platform, app_env PRODUCTION) and confirm it with me.',
+        '3. Call tech_release_preflight. Show me the application, identifier, version, build number, organizations, release notes and every check that is not PASS. If anything is BLOCK, stop and tell me how to fix it.',
+        `4. Ask me to say yes. Only then push: tech_push_app_build_to_play_store (INTERNAL, CLOSED or PRODUCTION) for Android, tech_push_app_build_to_app_store (TESTFLIGHT or APP_STORE) for iOS, with ${META_REASON} and ${META_CONFIRM}: true. A production release also needs confirm with the app, identifier and version exactly as the preflight gave them and a new idempotency_key.`,
+        '5. For Duncit on Google Play production, ask me whether to start a staged rollout and at what percentage. Duncit CRM has none.',
+        '6. Read tech_mobile_release_history until it is no longer uploading or processing, and report the state it gives, never a better one. If it failed, give me its error and do not push again without my yes.',
+        DATA_RULE
+      ),
+  },
+  {
+    name: 'handle_store_rejection',
+    title: 'Handle a store rejection',
+    description: 'Read the open App Store and Google Play rejections, what the advice says, and prepare the next submission.',
+    arguments: [
+      { name: 'app', description: 'DUNCIT or CRM. Leave empty for both.' },
+      { name: 'store', description: 'APP_STORE or GOOGLE_PLAY. Leave empty for both.' },
+    ],
+    tools: [
+      'tech_store_releases',
+      'tech_log_store_rejection',
+      'tech_set_store_issue_reviewer_message',
+      'tech_store_listing',
+      'tech_update_store_listing',
+      'tech_latest_release_preflight',
+      'tech_submit_latest_build_to_store',
+    ],
+    render: (args) =>
+      lines(
+        `Help me with the rejections of ${promptValue(args.app) ?? 'both mobile applications'} on ${promptValue(args.store) ?? 'both stores'}.`,
+        '1. Call tech_store_releases for each application and store. List every open issue: version, state, the reviewer’s message and the advice.',
+        '2. Google Play never reports a rejection, and Apple never sends the reviewer’s message. If I have one, ask me to paste it, and keep it word for word with tech_log_store_rejection (a new issue) or tech_set_store_issue_reviewer_message (an open one).',
+        '3. Compare the advice with tech_store_listing of that application and platform. Suggest changes; save them with tech_update_store_listing only after I say yes, never with the other application’s text or images.',
+        `4. When I say it is ready, call tech_latest_release_preflight, show me what would be sent and every check, and submit with tech_submit_latest_build_to_store only after my yes (${META_REASON}, ${META_CONFIRM}: true and confirm from the preflight).`,
+        '5. A submission is not an approval: report the state the store gives.',
+        DATA_RULE
+      ),
+  },
+  {
+    name: 'set_up_crm_distribution',
+    title: 'Set up Duncit CRM’s private distribution',
+    description: 'Go through what Google Play and Apple need before Duncit CRM can reach its organizations, without ever making it public.',
+    arguments: [{ name: 'platform', description: 'ANDROID or IOS. Leave empty for both.' }],
+    tools: ['tech_mobile_distribution', 'tech_mobile_app_config', 'tech_test_mobile_connection', 'tech_update_mobile_distribution', 'tech_check_mobile_visibility'],
+    render: (args) =>
+      lines(
+        `Help me set up Duncit CRM’s private distribution on ${promptValue(args.platform) ?? 'Android and iOS'}. Duncit CRM must never be public.`,
+        '1. Call tech_mobile_distribution (app CRM) and tech_mobile_app_config (app CRM): say what is done and what is missing.',
+        '2. If the store is not connected, tell me which setting to add in Tech, Environment Variables. Never ask me for its value. Then check it with tech_test_mobile_connection.',
+        '3. Walk me through the console. Android: create the app under its own package name in Google Play Console, and restrict it to the organizations (Managed Google Play) before its first release. iOS: create it in App Store Connect, and choose Private distribution with the Apple Business Organization IDs before its first approval; Apple does not let that change afterwards.',
+        `4. Ask me for each Organization ID and its name, show me the list, and save it with tech_update_mobile_distribution after I say yes (${META_REASON}, ${META_CONFIRM}: true). Mark a step CONFIRMED only if I say I checked it myself.`,
+        '5. Call tech_check_mobile_visibility. If it says YES, stop: the app is public, and that must be fixed in the store first. NO is not proof that it is private.',
+        '6. I confirm the distribution myself in Tech, Mobile Applications, Duncit CRM, Settings, Distribution. Send me there; there is no tool for it, and never say it is done until tech_mobile_distribution shows CONFIRMED.',
+        DATA_RULE
+      ),
+  },
+  {
     name: 'find_tool',
     title: 'Find the right tool',
     description: 'Find the tool for a task and explain how to call it.',

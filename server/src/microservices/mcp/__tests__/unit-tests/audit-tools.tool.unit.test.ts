@@ -31,10 +31,10 @@ describe('mcp_audit_tools — the catalog', () => {
     // 9 platform tools + 13 CRM lead research tools (PRD 31) + list_crm_leads_to_move and move_crm_leads
     // + 3 read-only Lead Quality V2 tools (social intelligence, diagnostics, preview)
     // + 3 read-only social media tools (post pictures, batch, video frames)
-    // + uploads_upload_file (a write that can fetch a link) are curated.
-    expect(report.total_tools).toBe(44);
-    expect(report.by_kind).toEqual({ CURATED: 31, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 28, WRITE: 13, DESTRUCTIVE: 3 });
+    // + tech_mobile_release_readiness + uploads_upload_file (a write that can fetch a link) are curated.
+    expect(report.total_tools).toBe(45);
+    expect(report.by_kind).toEqual({ CURATED: 32, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 29, WRITE: 13, DESTRUCTIVE: 3 });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -117,13 +117,13 @@ describe('mcp_audit_tools — scope "mine"', () => {
     expect(mine?.usable_tools).toBe(19);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 25 });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 26 });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 13 });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 14 });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 

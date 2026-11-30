@@ -1110,9 +1110,11 @@ export type AiPrompt = {
   kind: AiPromptKind;
   /** Code prompts only: false when the live body differs from the catalogue default (edited here, or the default changed after seeding). Null for AI prompts. */
   matches_default?: Maybe<Scalars['Boolean']['output']>;
+  /** The kind of model its features need: VISION when they read images, else CHAT. */
+  model_kind: OpenAiModelKind;
   name: Scalars['String']['output'];
   role: AiPromptRole;
-  /** Model this prompt is sent to; empty means the configured default. */
+  /** Model this prompt is sent to; empty means the default model chosen in the Tech portal. */
   target_model: Scalars['String']['output'];
   /** Usage-log task keys this prompt bills to, for joining spend back to it. */
   tasks: Array<Scalars['String']['output']>;
@@ -17284,6 +17286,8 @@ export type IntelAuditRow = {
 export type IntelBootstrap = {
   __typename?: 'IntelBootstrap';
   app_title: Scalars['String']['output'];
+  /** The model Deep think switches a chat to; null when none is on offer. */
+  deep_think_model?: Maybe<Scalars['String']['output']>;
   default_environment: Scalars['String']['output'];
   default_model: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -17363,6 +17367,8 @@ export type IntelConversation = {
   __typename?: 'IntelConversation';
   archived: Scalars['Boolean']['output'];
   created_at: Scalars['String']['output'];
+  /** Reasoning effort; empty is the model's own setting. */
+  effort: Scalars['String']['output'];
   environment: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   last_message_at: Scalars['String']['output'];
@@ -17390,6 +17396,7 @@ export type IntelConversationPage = {
 
 export type IntelConversationPatch = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  effort?: InputMaybe<Scalars['String']['input']>;
   environment?: InputMaybe<Scalars['String']['input']>;
   model?: InputMaybe<Scalars['String']['input']>;
   pinned?: InputMaybe<Scalars['Boolean']['input']>;
@@ -17547,6 +17554,8 @@ export type IntelMessageAttachment = {
 
 export type IntelModelOption = {
   __typename?: 'IntelModelOption';
+  /** Live price, efforts and warnings. Null for a model outside the OpenAI catalogue. */
+  details?: Maybe<OpenAiModel>;
   enabled: Scalars['Boolean']['output'];
   id: Scalars['String']['output'];
   is_default: Scalars['Boolean']['output'];
@@ -17558,6 +17567,7 @@ export type IntelSendInput = {
   attachment_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   conversation_id?: InputMaybe<Scalars['ID']['input']>;
   edit_message_id?: InputMaybe<Scalars['ID']['input']>;
+  effort?: InputMaybe<Scalars['String']['input']>;
   environment?: InputMaybe<Scalars['String']['input']>;
   message?: InputMaybe<Scalars['String']['input']>;
   model?: InputMaybe<Scalars['String']['input']>;
@@ -23206,6 +23216,12 @@ export type Mutation = {
   setOccasionLive: OccasionSettings;
   /** Set the dates a look goes live by itself (used while the live mode is SCHEDULE). */
   setOccasionSchedule: OccasionTheme;
+  /** The model every feature of a kind runs on unless it names its own. Also switches the model on. */
+  setOpenAiDefaultModel: OpenAiModelCatalog;
+  /** The reasoning effort a model is called with. Empty leaves it to OpenAI. */
+  setOpenAiModelEffort: OpenAiModel;
+  /** Offer a model in the pickers, or stop. A default model cannot be switched off. */
+  setOpenAiModelEnabled: OpenAiModel;
   /** Switch a sequence on or off. Managers only; switching on re-checks every step. */
   setOutreachSequenceActive: OutreachSequence;
   /** Host: tick or untick one task/checkpoint for a competitor (a reason is needed after the end). */
@@ -23625,6 +23641,8 @@ export type Mutation = {
   syncMyBrandPickupLocations: BrandPickupSync;
   /** Mirror the signed-in member's device cart so the reminder email knows what is waiting. An empty list clears it. */
   syncMyProductCart: Scalars['Boolean']['output'];
+  /** Read the models, prices, efforts and shutdown dates from their live sources now. */
+  syncOpenAiModels: OpenAiModelCatalog;
   /** Read the account now instead of waiting for the scheduler. */
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
@@ -23893,6 +23911,8 @@ export type Mutation = {
   updateOccasionalIcons: Array<OccasionalIcon>;
   updateOfficialStatus: OfficialStatus;
   updateOnboardingIntro: OnboardingIntro;
+  /** When a model counts as high cost, and how early a shutdown is warned about. */
+  updateOpenAiModelLimits: OpenAiModelCatalog;
   updatePod: Pod;
   /** Change a template banner's choices and draw it again from the pod as it is now. */
   updatePodBanner: PodBanner;
@@ -29391,6 +29411,24 @@ export type MutationSetOccasionScheduleArgs = {
 };
 
 
+export type MutationSetOpenAiDefaultModelArgs = {
+  kind: OpenAiModelKind;
+  model: Scalars['ID']['input'];
+};
+
+
+export type MutationSetOpenAiModelEffortArgs = {
+  effort: Scalars['String']['input'];
+  model: Scalars['ID']['input'];
+};
+
+
+export type MutationSetOpenAiModelEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  model: Scalars['ID']['input'];
+};
+
+
 export type MutationSetOutreachSequenceActiveArgs = {
   active: Scalars['Boolean']['input'];
   id: Scalars['ID']['input'];
@@ -31366,6 +31404,11 @@ export type MutationUpdateOnboardingIntroArgs = {
 };
 
 
+export type MutationUpdateOpenAiModelLimitsArgs = {
+  input: OpenAiModelLimitsInput;
+};
+
+
 export type MutationUpdatePodArgs = {
   input: UpdatePodInput;
   pod_doc_id: Scalars['ID']['input'];
@@ -32902,6 +32945,110 @@ export type OnboardingSocialHandlesInput = {
   youtube_url?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type OpenAiDefaultModel = {
+  __typename?: 'OpenAiDefaultModel';
+  details?: Maybe<OpenAiModel>;
+  kind: OpenAiModelKind;
+  /** Empty when none is chosen. */
+  model: Scalars['String']['output'];
+  /** What calls of this kind run on right now; differs once OpenAI closes the chosen model. */
+  runs_on: Scalars['String']['output'];
+};
+
+/** One model the OpenAI key can use, with its live price and warnings. */
+export type OpenAiModel = {
+  __typename?: 'OpenAiModel';
+  /** False once OpenAI stops serving it. */
+  available: Scalars['Boolean']['output'];
+  cached_input_per_1m?: Maybe<Scalars['Float']['output']>;
+  context_tokens?: Maybe<Scalars['Int']['output']>;
+  /** What OpenAI uses when no effort is sent; empty when unknown. */
+  default_effort: Scalars['String']['output'];
+  /** The kinds it is the default model of. */
+  default_for: Array<OpenAiModelKind>;
+  /** The effort it is called with; empty leaves it to OpenAI. */
+  effort: Scalars['String']['output'];
+  /** The reasoning efforts it accepts, least to most. Empty when it takes none. */
+  efforts: Array<Scalars['String']['output']>;
+  /** Switched on in the Tech portal: offered in every model picker. */
+  enabled: Scalars['Boolean']['output'];
+  high_cost: Scalars['Boolean']['output'];
+  /** OpenAI's own model id. */
+  id: Scalars['ID']['output'];
+  /** USD per 1,000,000 input tokens. */
+  input_per_1m?: Maybe<Scalars['Float']['output']>;
+  kinds: Array<OpenAiModelKind>;
+  max_output_tokens?: Maybe<Scalars['Int']['output']>;
+  /** USD per 1,000,000 output tokens. */
+  output_per_1m?: Maybe<Scalars['Float']['output']>;
+  /** USD per 1,000,000 characters. */
+  per_1m_chars?: Maybe<Scalars['Float']['output']>;
+  /** USD per minute of audio. */
+  per_minute?: Maybe<Scalars['Float']['output']>;
+  /** How many places (prompts, Ask Duncit, Duncit Intel) name this model instead of the default. */
+  pinned_in: Scalars['Int']['output'];
+  /** OPENAI (its pricing page), FEED (the public price feed) or empty. */
+  price_source: Scalars['String']['output'];
+  reasoning: Scalars['Boolean']['output'];
+  released_at?: Maybe<Scalars['String']['output']>;
+  shutdown_date?: Maybe<Scalars['String']['output']>;
+  successor?: Maybe<Scalars['String']['output']>;
+  /** How many times the output price of the default model of its kind. */
+  times_default?: Maybe<Scalars['Float']['output']>;
+  updated_by_name?: Maybe<Scalars['String']['output']>;
+  warnings: Array<OpenAiModelWarning>;
+};
+
+/** The OpenAI model catalogue's state: defaults, warning limits and the last live read. */
+export type OpenAiModelCatalog = {
+  __typename?: 'OpenAiModelCatalog';
+  /** False until an OpenAI key is set in Tech › Environment. */
+  configured: Scalars['Boolean']['output'];
+  defaults: Array<OpenAiDefaultModel>;
+  enabled: Scalars['Int']['output'];
+  /** USD per 1,000,000 tokens from which a model is marked high cost. */
+  high_input_per_1m: Scalars['Float']['output'];
+  high_output_per_1m: Scalars['Float']['output'];
+  price_synced_at?: Maybe<Scalars['String']['output']>;
+  shutdown_warn_days: Scalars['Int']['output'];
+  /** Price and capability sources that did not answer; older values are shown for them. */
+  source_errors: Array<Scalars['String']['output']>;
+  /** Why the last live read failed, when it did. */
+  sync_error?: Maybe<Scalars['String']['output']>;
+  synced_at?: Maybe<Scalars['String']['output']>;
+  total: Scalars['Int']['output'];
+};
+
+/** What an OpenAI model can be picked for. One model can be several kinds. */
+export type OpenAiModelKind =
+  /** Text answers. */
+  | 'CHAT'
+  | 'EMBEDDING'
+  | 'IMAGE'
+  | 'OTHER'
+  /** Deep thinking: reasons before it answers and takes an effort. */
+  | 'REASONING'
+  /** Text to speech. */
+  | 'SPEECH'
+  /** Speech to text. */
+  | 'TRANSCRIPTION'
+  /** Reads images. */
+  | 'VISION';
+
+export type OpenAiModelLimitsInput = {
+  high_input_per_1m: Scalars['Float']['input'];
+  high_output_per_1m: Scalars['Float']['input'];
+  shutdown_warn_days: Scalars['Int']['input'];
+};
+
+/** What a model picker offers: the switched-on models of one kind, and the default it starts on. */
+export type OpenAiModelOptions = {
+  __typename?: 'OpenAiModelOptions';
+  default_model: Scalars['String']['output'];
+  kind: OpenAiModelKind;
+  options: Array<OpenAiModel>;
+};
+
 /** USD per 1,000,000 tokens for one model. Editable — OpenAI re-prices models. */
 export type OpenAiModelPrice = {
   __typename?: 'OpenAiModelPrice';
@@ -32909,6 +33056,8 @@ export type OpenAiModelPrice = {
   input_per_1m: Scalars['Float']['output'];
   model: Scalars['String']['output'];
   output_per_1m: Scalars['Float']['output'];
+  /** LIVE (read from OpenAI's pricing), MANUAL (typed here; live prices never replace it) or SEED. */
+  source: Scalars['String']['output'];
   updated_at: Scalars['String']['output'];
 };
 
@@ -32917,6 +33066,39 @@ export type OpenAiModelPriceInput = {
   model: Scalars['String']['input'];
   output_per_1m: Scalars['Float']['input'];
 };
+
+export type OpenAiModelTablePage = {
+  __typename?: 'OpenAiModelTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OpenAiModel>;
+  total: Scalars['Int']['output'];
+};
+
+export type OpenAiModelWarning = {
+  __typename?: 'OpenAiModelWarning';
+  code: OpenAiModelWarningCode;
+  /** yyyy-MM-dd of the shutdown, for the shutdown warnings. */
+  date?: Maybe<Scalars['String']['output']>;
+  /** Days until the shutdown. */
+  days?: Maybe<Scalars['Int']['output']>;
+  /** The model OpenAI names as the replacement. */
+  successor?: Maybe<Scalars['String']['output']>;
+};
+
+export type OpenAiModelWarningCode =
+  /** Either rate reaches the high-cost mark set in the Tech portal. */
+  | 'HIGH_COST'
+  /** Its effort setting bills many reasoning tokens as output. */
+  | 'HIGH_EFFORT'
+  /** Missing from the list OpenAI returns for this API key. */
+  | 'NOT_AVAILABLE'
+  | 'PREVIEW'
+  /** OpenAI announced the day it stops serving it. */
+  | 'SHUTDOWN_SOON'
+  | 'SHUT_DOWN'
+  /** No source has a price for it, so its cost cannot be shown. */
+  | 'UNPRICED';
 
 /** Spend rolled up by one dimension — module or model. */
 export type OpenAiSpendBucket = {
@@ -40494,6 +40676,7 @@ export type Query = {
   intelMediaFolders: Array<Scalars['String']['output']>;
   intelMessages: Array<IntelMessage>;
   intelMongoCollections: Array<Scalars['String']['output']>;
+  /** @deprecated Use openAiModelOptions(kind: CHAT): the models switched on in the Tech portal. */
   intelOpenAiModels: Array<Scalars['String']['output']>;
   intelSettings: IntelSettingsPayload;
   intelSlackChannels: Array<IntelSlackChannel>;
@@ -41029,6 +41212,10 @@ export type Query = {
   onboardingMeetings: Array<OnboardingMeeting>;
   /** Server-side table page (search/filter/sort/paginate) over onboarding meetings. */
   onboardingMeetingsTable: OnboardingMeetingTablePage;
+  /** Reads OpenAI again first when the list is older than an hour. */
+  openAiModelCatalog: OpenAiModelCatalog;
+  openAiModelOptions: OpenAiModelOptions;
+  openAiModelsTable: OpenAiModelTablePage;
   openAiTaskCatalogue: OpenAiTaskCatalogue;
   openAiUsageDashboard: OpenAiUsageDashboard;
   openAiUsageLog?: Maybe<OpenAiUsageLog>;
@@ -45210,6 +45397,16 @@ export type QueryOnboardingMeetingsArgs = {
 
 
 export type QueryOnboardingMeetingsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryOpenAiModelOptionsArgs = {
+  kind: OpenAiModelKind;
+};
+
+
+export type QueryOpenAiModelsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 

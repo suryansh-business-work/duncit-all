@@ -190,3 +190,24 @@ export {
   type BrandChangeLogRow,
   type BrandTopProduct,
 } from './brand';
+
+// The OpenAI models switched on in the Tech portal: the picker every console uses, with live price and warnings.
+export {
+  EffortSelect,
+  ModelNotice,
+  ModelSelect,
+  OPENAI_MODEL_FIELDS,
+  OPENAI_MODEL_OPTIONS,
+  RhfModelSelect,
+  effortLabel,
+  modelUsd,
+  priceText,
+  warningLabel,
+  warningSeverity,
+  warningText,
+  type EffortSelectProps,
+  type ModelSelectProps,
+  type ModelView,
+  type OpenAiModelOptionsData,
+  type RhfModelSelectProps,
+} from './ai-models';

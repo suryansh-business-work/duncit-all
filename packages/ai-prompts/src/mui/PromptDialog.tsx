@@ -7,7 +7,7 @@ import { promptFeedUrl } from '../copy';
 import { usePromptCopy } from '../i18n/useCopy';
 import type { PromptFormValues } from '../schema';
 import type { AiPrompt } from '../types';
-import { PromptForm } from './PromptForm';
+import { PromptForm, type PromptModelField } from './PromptForm';
 import { PromptContext } from './PromptContext';
 import { FeedUrlBar } from './FeedUrlBar';
 
@@ -16,6 +16,7 @@ interface Props {
   /** The row being edited, or null to create a new AI prompt. */
   prompt: AiPrompt | null;
   apiOrigin: string;
+  modelField?: PromptModelField;
   onClose: () => void;
   onSaved: () => void;
 }
@@ -29,7 +30,7 @@ interface Props {
  * the rest (the catalogue overwrites them on the next boot), so sending them
  * would be noise that reads like it did something.
  */
-export function PromptDialog({ open, prompt, apiOrigin, onClose, onSaved }: Readonly<Props>) {
+export function PromptDialog({ open, prompt, apiOrigin, modelField, onClose, onSaved }: Readonly<Props>) {
   const copy = usePromptCopy();
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -96,6 +97,8 @@ export function PromptDialog({ open, prompt, apiOrigin, onClose, onSaved }: Read
               initialValues={initialValues}
               code={code}
               editing={!!prompt}
+              modelField={modelField}
+              modelKind={prompt?.model_kind}
               variables={prompt?.variables ?? []}
               submitting={creating || updating}
               submitLabel={prompt ? copy.saveChanges : copy.add}

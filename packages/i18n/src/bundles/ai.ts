@@ -130,6 +130,8 @@ export const AI_BUNDLE: NestedCatalogue = {
       addModel: 'Add a model',
       // The two figures are USD amounts the server priced with; substituted,
       // never reworded, so the line matches the rate card row above it.
+      sourceLive: 'Live price',
+      sourceManual: 'Typed here',
       rateLine: 'in ${input} · out ${output} — per 1M tokens',
     },
 
@@ -374,7 +376,7 @@ export const AI_BUNDLE: NestedCatalogue = {
         category: 'e.g. Summarization, Classification',
         keyAi: 'Optional — how the GET API addresses it. Slugged from the name when left blank, and fixed once saved.',
         keyCode: 'The catalogue id the call site names. Fixed in code.',
-        model: 'Optional. Empty uses the configured default model.',
+        model: 'Only models switched on in the Tech portal are listed. You can also type a Gemini or Claude model.',
         content: 'The prompt body sent to the model',
       },
       usageTitle: 'Where this runs',

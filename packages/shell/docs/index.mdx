@@ -75,6 +75,18 @@ exports:
   - 'EmailVerdictChip'
   - 'useEmailValidation'
   - 'EMAIL_VALIDATION_RESULT_FIELDS'
+  - 'ModelSelect'
+  - 'RhfModelSelect'
+  - 'ModelNotice'
+  - 'EffortSelect'
+  - 'OPENAI_MODEL_OPTIONS'
+  - 'OPENAI_MODEL_FIELDS'
+  - 'priceText'
+  - 'modelUsd'
+  - 'warningText'
+  - 'warningLabel'
+  - 'warningSeverity'
+  - 'effortLabel'
   - 'BrandLogsPanel'
   - 'EventRequestsPage'
   - 'BannerKitPanel'
@@ -929,6 +941,24 @@ open, so the button never widens anyone's access. Admin reuses `EmailValidationR
   <Typography>{user.email}</Typography>
   <EmailValidateButton email={user.email} />
 </Stack>
+```
+
+## Choosing an OpenAI model
+
+`ModelSelect` (and `RhfModelSelect` for a react-hook-form field) offers the models switched on in
+Tech › Environment › OpenAI › Models for one kind of work: `CHAT`, `VISION` (reads images),
+`REASONING` (deep thinking), `EMBEDDING`, `TRANSCRIPTION` or `SPEECH`. The default of that kind is
+already selected as the empty value, so a form that saves `''` keeps following the default when it
+is changed. Under the field it shows the live price of the model that will run, and every warning
+about it: high cost (with how many times the default it costs), a closing date with OpenAI's
+replacement, a missing price, a preview model. `allowCustom` also takes a typed name, for a feature
+that can run on Gemini or Claude; `required` leaves the default out.
+
+`EffortSelect` offers the reasoning efforts one model accepts, and draws nothing for a model that
+takes none. `ModelNotice` is the price and the warnings on their own.
+
+```tsx
+<RhfModelSelect control={control} name="vision_model" kind="VISION" label={t('intel.settings.media.visionModel')} />
 ```
 
 ## Coverage gate

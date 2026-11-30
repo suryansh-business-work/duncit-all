@@ -45,6 +45,22 @@ const submitForm = async () => {
   await settle();
 };
 
+describe('PromptDialog model field', () => {
+  it('is the console’s own picker when it has one, for what the prompt’s features need', async () => {
+    const modelField = vi.fn((_control: unknown, kind: string) => <div>picker for {kind}</div>);
+    renderInPortal(<PromptDialog open prompt={{ ...prompt({ id: 'p-9', kind: 'CODE' }), model_kind: 'VISION' }} apiOrigin={API_ORIGIN} modelField={modelField} onClose={vi.fn()} onSaved={vi.fn()} />, []);
+    await settle();
+    expect(screen.getByText('picker for VISION')).toBeTruthy();
+    expect(document.body.querySelector('input[name="target_model"]')).toBeNull();
+  });
+
+  it('is for text when a new prompt serves no feature yet', async () => {
+    renderInPortal(<PromptDialog open prompt={null} apiOrigin={API_ORIGIN} modelField={(_control, kind) => <div>picker for {kind}</div>} onClose={vi.fn()} onSaved={vi.fn()} />, []);
+    await settle();
+    expect(screen.getByText('picker for CHAT')).toBeTruthy();
+  });
+});
+
 describe('PromptDialog saving', () => {
   it('a code prompt sends ONLY the operator-owned fields', async () => {
     const update: MockedResponse = {

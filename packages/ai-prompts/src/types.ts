@@ -52,6 +52,8 @@ export interface AiPrompt {
   category: string;
   /** Model this prompt is sent to; empty means the configured default. */
   target_model: string;
+  /** The kind of model its features need (CHAT, or VISION when they read images) — what the picker offers. */
+  model_kind?: 'CHAT' | 'VISION';
   variables: PromptVariable[];
   /** Usage-log task keys this prompt bills to. */
   tasks: string[];

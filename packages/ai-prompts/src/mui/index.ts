@@ -11,7 +11,7 @@ export type { PromptLibraryViewProps } from './PromptLibraryView';
 export { PromptsTable } from './PromptsTable';
 export { PromptDialog } from './PromptDialog';
 export { PromptForm } from './PromptForm';
-export type { PromptFormProps } from './PromptForm';
+export type { PromptFormProps, PromptModelField } from './PromptForm';
 export { PromptContext, PromptPreview, PromptUsage, PromptVariables } from './PromptContext';
 export { FeedUrlBar } from './FeedUrlBar';
 export { DETAIL_TAB_PARAM, PromptDetailDialog } from './PromptDetail';

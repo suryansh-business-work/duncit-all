@@ -11,6 +11,7 @@ import {
 } from '@duncit/shell';
 import { defineDemo, defineDemos } from '../types';
 import { floatingWindowDemo } from './shell/FloatingWindowDemo';
+import { modelNoticeDemo } from './shell/ModelNoticeDemo';
 import {
   SCROLL_UP_HISTORY_MOCK,
   ScrollUpHistoryDemo,
@@ -195,4 +196,5 @@ export default defineDemos('shell', [
     render: (mock) => <ScrollUpHistoryDemo {...mock} />,
   }),
   floatingWindowDemo,
+  modelNoticeDemo,
 ]);

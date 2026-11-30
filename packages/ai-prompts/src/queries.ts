@@ -20,6 +20,7 @@ export const AI_PROMPTS = gql`
       content
       category
       target_model
+      model_kind
       variables {
         name
         label

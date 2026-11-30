@@ -10,6 +10,51 @@ export const SHELL_BUNDLE: NestedCatalogue = {
   },
   shell: {
     /**
+     * The OpenAI model picker (@duncit/shell ModelSelect) wherever a console
+     * chooses a model: the Tech portal, the AI portal and Duncit Intel.
+     */
+    aiModels: {
+      default: 'Default model',
+      defaultIs: 'Default ({model})',
+      loadFailed: 'The model list could not be loaded: {reason}',
+      switchedOff: '{model} is switched off in the Tech portal, so the default model is used instead.',
+      priceTokens: '{input} in, {output} out per 1M tokens',
+      priceInput: '{input} per 1M tokens',
+      priceMinute: '{price} per minute',
+      priceChars: '{price} per 1M characters',
+      priceUnknown: 'Price not published',
+      effort: {
+        label: 'Effort',
+        automatic: 'Automatic',
+        automaticIs: 'Automatic ({effort})',
+        none: 'None',
+        minimal: 'Minimal',
+        low: 'Low',
+        medium: 'Medium',
+        high: 'High',
+        xhigh: 'Extra high',
+        max: 'Maximum',
+      },
+      warn: {
+        highCost: 'High cost',
+        highEffort: 'High effort',
+        shutdownSoon: 'Closing soon',
+        shutDown: 'Closed by OpenAI',
+        notAvailable: 'Not available',
+        unpriced: 'No price',
+        preview: 'Preview',
+        highCostText: 'High cost: {price}.',
+        highCostTimes: 'High cost: {price}, {times} times the default model.',
+        highEffortText: 'Effort is set to {effort}. OpenAI bills the thinking as output, so each answer costs more.',
+        shutdownSoonText: 'OpenAI closes this model on {date} ({days} days left).',
+        shutDownText: 'OpenAI closed this model on {date}.',
+        notAvailableText: 'OpenAI no longer lists this model for your API key.',
+        unpricedText: 'No source has a price for this model, so its cost cannot be shown.',
+        previewText: 'This is a preview model. OpenAI can change or remove it.',
+        successor: 'It suggests {model} instead.',
+      },
+    },
+    /**
      * A venue's or a host's banner kit (@duncit/shell BannerKitPanel) — what
      * their pod banners are made from — wherever it is edited: the Partners
      * console, the Venues and Hosts consoles and Onboarding.

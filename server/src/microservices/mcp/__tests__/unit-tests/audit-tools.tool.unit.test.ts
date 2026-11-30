@@ -67,8 +67,9 @@ describe('mcp_audit_tools — the catalog', () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
     const byKey = Object.fromEntries(report.connectors.map((connector) => [connector.key, connector]));
     expect(report.connectors).toHaveLength(MCP_ENDPOINTS.length);
-    expect(byKey.pods).toMatchObject({ tools: 9, url: `${PUBLIC_URL}/pods/mcp`, label: 'Pods console' });
-    expect(byKey.admin.tools).toBe(10);
+    // Hand-written tools (pods_page_state among them) are not counted here: these are the API’s own.
+    expect(byKey.pods).toMatchObject({ tools: 8, url: `${PUBLIC_URL}/pods/mcp`, label: 'Pods console' });
+    expect(byKey.admin.tools).toBe(9);
     expect(byKey.finance.tools).toBe(3);
     expect(byKey.mcp.tools).toBe(0);
   });

@@ -517,10 +517,6 @@ export {
   makeWaBulkEditSchema,
   makeWaLeadEditSchema,
   makeWaLeadListSchema,
-  makeWaRowRangeSchema,
-  toWaRowRange,
-  waRowRangeDefaults,
-  type WaRowRangeValues,
   makeWaMessageSchema,
   makeWaResolveLogSchema,
   makeWaSafetySchema,
@@ -634,3 +630,5 @@ export {
   type PayrollReleaseValues,
   type PayrollSettingsValues,
 } from './hr-payroll';
+// "Select rows From to To" of a table's view (portals + Duncit CRM app).
+export { makeRowRangeSchema, rowRangeDefaults, toRowRange, type RowRangeValues } from './row-range';

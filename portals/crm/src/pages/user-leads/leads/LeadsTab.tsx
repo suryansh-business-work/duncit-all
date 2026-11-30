@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Alert, Badge, Stack } from '@mui/material';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import { DuncitButton } from '@duncit/buttons';
+import { SelectRowsDialog } from '@duncit/forms';
 import { notifySuccess } from '@duncit/dialogs';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
@@ -18,7 +19,6 @@ import BulkEditDialog from './BulkEditDialog';
 import LeadBulkBar from './LeadBulkBar';
 import { quickAllowed } from './leadsView';
 import LeadsToolbar from './LeadsToolbar';
-import SelectRowsDialog from './SelectRowsDialog';
 import QuickChips from './QuickChips';
 import { useLeadsTab } from './useLeadsTab';
 
@@ -121,7 +121,7 @@ export default function LeadsTab({ onChanged }: Readonly<{ onChanged: () => void
           navigate(`/user-leads/broadcasts/${id}`);
         }}
       />
-      <SelectRowsDialog open={panel === 'rows'} total={picked.total} onClose={close} onSelect={picked.selectRows} />
+      <SelectRowsDialog open={panel === 'rows'} total={picked.total} t={t} onClose={close} onSelect={picked.selectRows} />
       <DeleteLeadsDialog
         ids={deleteIds}
         rows={deleteRows}

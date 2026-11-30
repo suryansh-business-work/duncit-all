@@ -1,6 +1,9 @@
 export { DuncitTable } from './DuncitTable';
 export { useTableQuery } from './useTableQuery';
 export { useTablePrefs } from './useTablePrefs';
+// Ticks, a row range or "all matching" for a table's own bulk actions.
+export { useRowSelection, type PickedRows } from './useRowSelection';
+export type { DuncitTableSelection } from './useGridSelection';
 export { buildAgTheme } from './theme';
 export { tableQueryToGql } from './gql';
 export { filterChipLabel } from './toolbar/filterState';

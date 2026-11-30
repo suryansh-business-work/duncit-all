@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { waRowCount, waSelection, type WaRowRange } from '@duncit/utils';
+import { rowRangeCount, waSelection, type RowRange } from '@duncit/utils';
 
 import type { WaPageInput, WaSelectionInput } from '@/generated/graphql/graphql';
 
@@ -11,7 +11,7 @@ interface State {
   ids: ReadonlySet<string>;
   all: boolean;
   /** Rows From to To of the view, when picked that way. */
-  range: WaRowRange | null;
+  range: RowRange | null;
 }
 const EMPTY: State = { key: '', ids: NONE, all: false, range: null };
 
@@ -20,7 +20,7 @@ export const selectionInput = (
   ids: readonly string[],
   all: boolean,
   query: WaPageInput,
-  range: WaRowRange | null = null,
+  range: RowRange | null = null,
 ): WaSelectionInput => waSelection(ids, all, { ...query }, range);
 
 /**
@@ -47,7 +47,7 @@ export function useSelection(query: WaPageInput, total: number) {
   );
   const selectAll = useCallback(() => setState({ key, ids: NONE, all: true, range: null }), [key]);
   const selectRows = useCallback(
-    (next: WaRowRange) => setState({ key, ids: NONE, all: false, range: next }),
+    (next: RowRange) => setState({ key, ids: NONE, all: false, range: next }),
     [key],
   );
   const clear = useCallback(() => setState(EMPTY), []);
@@ -57,7 +57,7 @@ export function useSelection(query: WaPageInput, total: number) {
     all,
     range,
     total,
-    count: range ? waRowCount(range) : picked,
+    count: range ? rowRangeCount(range) : picked,
     has: (id: string) => all || ids.has(id),
     toggle,
     selectAll,

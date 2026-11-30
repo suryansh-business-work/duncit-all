@@ -321,8 +321,8 @@ describe('the bulk bar', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Select rows' }));
     const rows = within(await screen.findByRole('dialog', { name: 'Select rows' }));
     expect(rows.getByText('Rows are counted in the order shown. This view has 840 rows.')).toBeInTheDocument();
-    fireEvent.change(rows.getByTestId('wa-row-from'), { target: { value: '51' } });
-    fireEvent.change(rows.getByTestId('wa-row-to'), { target: { value: '400' } });
+    fireEvent.change(rows.getByTestId('row-range-from'), { target: { value: '51' } });
+    fireEvent.change(rows.getByTestId('row-range-to'), { target: { value: '400' } });
     fireEvent.click(rows.getByRole('button', { name: 'Select' }));
     await waitFor(() => expect(bar().getByRole('status')).toHaveTextContent('350 selected: rows 51 to 400'));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

@@ -11,9 +11,6 @@ import {
   makeWaLeadEditSchema,
   makeWaLeadListSchema,
   makeWaMessageSchema,
-  makeWaRowRangeSchema,
-  toWaRowRange,
-  waRowRangeDefaults,
   makeWaResolveLogSchema,
   makeWaSafetySchema,
   toWaBulkUpdate,
@@ -163,21 +160,5 @@ describe('AI and log forms', () => {
   it('takes a log note up to its length', () => {
     expect(makeWaResolveLogSchema(t).safeParse({ note: '' }).success).toBe(true);
     expect(issues(makeWaResolveLogSchema(t).safeParse({ note: 'x'.repeat(501) }))).toEqual(['note: crmWa.form.tooLong']);
-  });
-});
-
-describe('row range', () => {
-  const schema = makeWaRowRangeSchema(t, 100);
-
-  it('takes whole rows inside the view, a single row included', () => {
-    expect(toWaRowRange(schema.parse({ from: ' 1 ', to: '100' }))).toEqual({ from: 1, to: 100 });
-    expect(schema.safeParse({ from: '7', to: '7' }).success).toBe(true);
-  });
-
-  it('refuses blanks, fractions, zero, rows past the end and a backwards range', () => {
-    expect(issues(schema.safeParse(waRowRangeDefaults))).toEqual(['from: crmWaLeads.rows.whole', 'to: crmWaLeads.rows.whole']);
-    expect(issues(schema.safeParse({ from: '0', to: '1.5' }))).toEqual(['from: crmWaLeads.rows.whole', 'to: crmWaLeads.rows.whole']);
-    expect(issues(schema.safeParse({ from: '101', to: '101' }))).toEqual(['from: crmWaLeads.rows.past', 'to: crmWaLeads.rows.past']);
-    expect(issues(schema.safeParse({ from: '9', to: '3' }))).toEqual(['to: crmWaLeads.rows.order']);
   });
 });

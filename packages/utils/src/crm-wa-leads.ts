@@ -235,18 +235,18 @@ export interface WaSelection {
 }
 
 /** Rows of a view in the order it lists them, counted from 1, both ends included. */
-export interface WaRowRange {
+export interface RowRange {
   from: number;
   to: number;
 }
 
-export const waRowCount = ({ from, to }: WaRowRange): number => to - from + 1;
+export const rowRangeCount = ({ from, to }: RowRange): number => to - from + 1;
 
 /**
  * The rows an action covers: the ticked ones, or every row the current view matches. With a range,
  * those rows of the view; its query then has to carry the sort the rows are counted in.
  */
-export function waSelection(ids: readonly string[], allMatching: boolean, query: Record<string, unknown>, range?: WaRowRange | null): WaSelection {
+export function waSelection(ids: readonly string[], allMatching: boolean, query: Record<string, unknown>, range?: RowRange | null): WaSelection {
   if (range) return { query, row_from: range.from, row_to: range.to };
   return allMatching ? { all_matching: true, query } : { ids: [...ids] };
 }

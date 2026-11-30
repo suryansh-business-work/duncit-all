@@ -206,6 +206,24 @@ export const SHELL_BUNDLE: NestedCatalogue = {
      * shell: one translator decision covers all seventeen consoles instead of
      * seventeen rows saying 'Export CSV' (rule 40).
      */
+    rowRange: {
+      open: 'Select rows',
+      title: 'Select rows',
+      hint: {
+        one: 'Rows are counted in the order shown. This view has {count} row.',
+        other: 'Rows are counted in the order shown. This view has {count} rows.',
+      },
+      from: 'From row',
+      to: 'To row',
+      apply: 'Select',
+      whole: 'Enter a row number, 1 or more',
+      past: 'The last row of this view is {last}',
+      order: 'The last row cannot be before the first',
+      selected: {
+        one: 'Row {from} selected',
+        other: '{count} selected: rows {from} to {to}',
+      },
+    },
     table: {
       search: 'Search…',
       clearSearch: 'Clear search',

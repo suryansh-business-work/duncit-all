@@ -17,7 +17,7 @@ export default defineConfig({
       include: ['src/**'],
       // A type-only module is erased by the compiler, so the file that reaches
       // the runtime is empty and every line of the source reads as uncovered.
-      exclude: ['src/index.ts', 'src/**/*.d.ts', 'src/**/index.ts', 'src/schemas/translate.ts'],
+      exclude: ['src/index.ts', 'src/**/*.d.ts', 'src/**/index.ts', 'src/schemas/translate.ts', 'src/row-range/row-range.types.tsx'],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },
   },

@@ -1390,9 +1390,12 @@ CRM › WhatsApp in the portal and the app. `makeWaMessageSchema(t)` (text, or o
 `toWaLeadEditInput(values, lead, lists)` (what one lead save sends), and the AI forms
 `makeWaAiMessageSchema(t)` and `makeWaAiFilterSchema(t)`.
 
-`makeWaRowRangeSchema(t, total)` is "select rows From – To" over a view of `total` rows: whole row numbers from 1,
-none past the last row, the last not before the first. `toWaRowRange(values)` turns the typed text into
-`{ from, to }`.
+### Select rows From – To — `row-range`
+
+`makeRowRangeSchema(t, total)` takes whole row numbers from 1, none past the last row of a view of `total`
+rows, the last not before the first; `toRowRange(values)` turns the typed text into `{ from, to }`. The
+portals use `<SelectRowsDialog open total t onClose onSelect />` from `@duncit/forms`; the Duncit CRM app
+renders the same schema with its own fields. Pair it with `useRowSelection` of `@duncit/table`.
 
 ### Console sign-in — `makeConsoleLoginSchema`
 

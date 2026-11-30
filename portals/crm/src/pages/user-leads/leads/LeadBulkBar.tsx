@@ -27,7 +27,7 @@ export default function LeadBulkBar({ picked, tagging, exporting, onEdit, onTag,
   const { all, range, count, total } = picked;
   const none = count === 0;
   const selected = () => {
-    if (range) return t('crmWaLeads.bulk.rowsSelected', { count, vars: { from: range.from, to: range.to } });
+    if (range) return t('shell.rowRange.selected', { count, vars: { from: range.from, to: range.to } });
     return none ? t('crmWaLeads.bulk.none') : t('crmWaLeads.bulk.selected', { count });
   };
 
@@ -44,7 +44,7 @@ export default function LeadBulkBar({ picked, tagging, exporting, onEdit, onTag,
         )}
         {total > 0 && (
           <DuncitButton size="small" startIcon={<FormatListNumberedIcon />} onClick={onSelectRows}>
-            {t('crmWaLeads.bulk.selectRows')}
+            {t('shell.rowRange.open')}
           </DuncitButton>
         )}
         {!none && (

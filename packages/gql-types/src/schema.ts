@@ -9840,6 +9840,26 @@ export type CrmAudienceListInput = {
   owner_user_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
+/** One lead of an audience, by kind and id. */
+export type CrmAudienceMemberRefInput = {
+  id: Scalars['ID']['input'];
+  lead_type: AudienceLeadType;
+};
+
+/** Which leads of a saved audience: ticked ones, rows of the members table, or all it matches. */
+export type CrmAudienceMemberSelectionInput = {
+  /** Every lead query matches. */
+  all_matching?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The ticked leads. */
+  members?: InputMaybe<Array<CrmAudienceMemberRefInput>>;
+  /** The members table's query: search, filters and sort. */
+  query?: InputMaybe<TableQueryInput>;
+  /** With row_to: rows row_from to row_to of query, counted from 1 in its sort order. */
+  row_from?: InputMaybe<Scalars['Int']['input']>;
+  /** The last row of the range, itself included. */
+  row_to?: InputMaybe<Scalars['Int']['input']>;
+};
+
 /** One question of a CRM audience's filters. */
 export type CrmAudienceRule = {
   __typename?: 'CrmAudienceRule';
@@ -23867,6 +23887,12 @@ export type Mutation = {
   removeCoHost: Pod;
   /** Loyalty: take a host or a venue off a campaign. Pods they already created with it keep it. */
   removeCommissionOfferMember: Scalars['Boolean']['output'];
+  /**
+   * Remove leads from a LIVE or GROWING CRM audience and return how many. The leads stay in the CRM;
+   * the list stops holding them. expected is the number that was confirmed; when the selection no longer
+   * holds exactly that many, nothing is removed. A FIXED list never changes.
+   */
+  removeCrmAudienceMembers: Scalars['Int']['output'];
   removeCrmEmailBrandAsset: CrmEmailSettings;
   removeCrmEmailTemplateImage: CrmEmailTemplate;
   /** Take the lead out of the sequence; what was sent stays on record. */
@@ -29522,6 +29548,13 @@ export type MutationRemoveCoHostArgs = {
 
 export type MutationRemoveCommissionOfferMemberArgs = {
   member_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRemoveCrmAudienceMembersArgs = {
+  expected: Scalars['Int']['input'];
+  list_id: Scalars['ID']['input'];
+  selection: CrmAudienceMemberSelectionInput;
 };
 
 

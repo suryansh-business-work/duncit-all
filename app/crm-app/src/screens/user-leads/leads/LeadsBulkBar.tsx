@@ -23,7 +23,7 @@ export function LeadsBulkBar({ picked, tagging, onEdit, onDelete, onSelectRows }
   if (total === 0) return null;
   const selected = () => {
     if (range)
-      return t('crmWaLeads.bulk.rowsSelected', {
+      return t('shell.rowRange.selected', {
         count,
         vars: { from: range.from, to: range.to },
       });
@@ -66,7 +66,7 @@ export function LeadsBulkBar({ picked, tagging, onEdit, onDelete, onSelectRows }
       status={selected()}
       selection={picked}
       selectAllLabel={t('crmWaLeads.bulk.selectAll', { count: total })}
-      selectRows={{ label: t('crmWaLeads.bulk.selectRows'), onPress: onSelectRows }}
+      selectRows={{ label: t('shell.rowRange.open'), onPress: onSelectRows }}
       clearLabel={t('crmWaLeads.bulk.clear')}
       actions={actions}
       testID="wa-leads-bar"

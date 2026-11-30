@@ -130,11 +130,29 @@ const CONFIRM_FIELDS = new Set([
   // A shell command in the API container, and a container going down.
   'techExec',
   'techRestartContainer',
-  // One call that reaches many people at once, or the public as the brand.
+  // One call that reaches many people at once, or the public as the brand. A
+  // campaign that is saved can start in the same call, and resuming or trying one
+  // again writes to people too; pausing one is always safe.
   'createMarketingCampaign',
   'sendMarketingCampaign',
   'sendWaCampaign',
   'sendAisensyCampaign',
+  'saveEmailCampaign',
+  'saveWhatsappCampaign',
+  'saveAppCampaign',
+  'saveSocialCampaign',
+  'launchCampaign',
+  'resumeCampaign',
+  'retryCampaign',
+  // What members see stops being shown.
+  'endCampaign',
+  // A real email to whoever is named, and a real push to the caller's phone.
+  'sendEmailCampaignTest',
+  'sendAppCampaignTest',
+  // How every campaign runs from then on, and what a WhatsApp message is costed at.
+  'updateCampaignSettings',
+  'updateWhatsappRates',
+  'applyObservedWhatsappRates',
   'sendLocationLaunchMessage',
   'shareScheduledSocialPostNow',
   // What an AI may do, and the decision on what one prepared.

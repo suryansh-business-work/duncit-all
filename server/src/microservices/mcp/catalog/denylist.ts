@@ -11,6 +11,10 @@ import { wordsOf } from './naming';
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['waMessageMedia', 'returns a whole received WhatsApp file as base64 — opened in the CRM'],
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
+  // Campaigns. The apps report what a member saw and tapped, and an agent calling
+  // it would make the figures up; a campaign's people are read a page at a time.
+  ['recordAppCampaignEvent', 'reported by the app as a member sees or taps a campaign'],
+  ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],
   // What the iOS build workflows sign and upload with: the .p12 with its

@@ -324,6 +324,11 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   marketingTypeDefs: 'marketing',
   crmAudienceTypeDefs: 'marketing',
+  campaignTypeDefs: 'marketing',
+  campaignAppTypeDefs: 'marketing',
+  // Campaigns of posts on one network, and what the networks, the links and the accounts say of them.
+  campaignSocialTypeDefs: 'marketing',
+  campaignWhatsappTypeDefs: 'marketing',
   shortLinkTypeDefs: 'marketing',
   socialTypeDefs: 'marketing',
   socialPublishTypeDefs: 'marketing',

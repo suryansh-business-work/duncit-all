@@ -42,7 +42,7 @@ interface Props {
   attendeeIds: string[];
   hostIds: string[];
   totalSpots: number;
-  /** Past pods show "attended" instead of "going". */
+  /** Past pods say "joined" instead of "going" — booked seats, not check-ins. */
   expired?: boolean;
   /** Filled Backout seats — old attendee struck through, filler named. */
   spotFills?: SpotFill[];
@@ -106,9 +106,9 @@ export default function PodAttendeesSection({
   // Seats, not faces: one person can be bringing three more, and the number
   // beside "of N spots" has to mean the same thing the capacity does.
   const count = seatsTaken ?? attendeeSeatCount(people);
-  const withTotal = expired ? 'mweb.podDetails.attendeesAttended' : 'mweb.podDetails.attendeesGoing';
+  const withTotal = expired ? 'mweb.podDetails.attendeesJoined' : 'mweb.podDetails.attendeesGoing';
   const withoutTotal = expired
-    ? 'mweb.podDetails.attendeesAttendedNoTotal'
+    ? 'mweb.podDetails.attendeesJoinedNoTotal'
     : 'mweb.podDetails.attendeesGoingNoTotal';
   const countLine =
     totalSpots > 0
@@ -127,7 +127,7 @@ export default function PodAttendeesSection({
       )}
       {count === 0 ? (
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          {t('mweb.podDetails.beFirstToJoin')}
+          {t(expired ? 'mweb.podDetails.nobodyJoined' : 'mweb.podDetails.beFirstToJoin')}
         </Typography>
       ) : (
         <ButtonBase

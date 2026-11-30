@@ -122,8 +122,57 @@ describe('PodRentList', () => {
         seats={1}
       />
     );
-    expect(screen.getByTestId('pod-rent-closed')).toHaveTextContent('4');
+    expect(screen.getByTestId('pod-rent-closed')).toHaveTextContent('Renting closed 4 hours before the pod starts');
     expect(screen.queryByRole('button', { name: /increase/i })).not.toBeInTheDocument();
+  });
+
+  it('says a cut-off of 0 hours is the start of the pod', () => {
+    const atStart = rentals({
+      catalogue: catalogue({ open: false, closed_reason: 'CUTOFF' }),
+      settings: { enabled: true, terms_html: '', deposit_refundable: true, rent_refundable_on_backout: true, booking_cutoff_hours: 0 },
+    });
+    render(<PodRentList rentals={atStart as never} picks={picks() as never} seats={1} />);
+    expect(screen.getByTestId('pod-rent-closed')).toHaveTextContent('Renting closes when the pod starts');
+    expect(screen.queryByText(/0 hours/)).not.toBeInTheDocument();
+  });
+
+  it('prints no made-up cut-off while the settings are still loading', () => {
+    const noSettings = rentals({ settings: null, catalogue: catalogue({ open: false, closed_reason: 'CUTOFF' }) });
+    render(<PodRentList rentals={noSettings as never} picks={picks() as never} seats={1} />);
+    expect(screen.getByTestId('pod-rent-row-i1')).toBeInTheDocument();
+    expect(screen.queryByTestId('pod-rent-closed')).not.toBeInTheDocument();
+  });
+
+  it('lists what an expired pod rented out, with its rate and nothing left to pick or pay', () => {
+    render(
+      <PodRentList
+        rentals={rentals({ catalogue: catalogue({ open: false, closed_reason: 'CUTOFF' }) }) as never}
+        picks={picks({ i1: 2 }) as never}
+        seats={1}
+        isExpired
+      />
+    );
+    const row = screen.getByTestId('pod-rent-row-i1');
+    expect(row).toHaveTextContent('Racket');
+    expect(row).toHaveTextContent(m(50));
+    expect(row).not.toHaveTextContent(/left/);
+    expect(row).not.toHaveTextContent(/Deposit/);
+    expect(screen.queryByTestId('pod-rent-total')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('pod-rent-math-i1')).not.toBeInTheDocument();
+    expect(screen.getByTestId('pod-rent-closed')).toBeInTheDocument();
+  });
+
+  it('offers no picker on an expired pod even when the catalogue still reads open', () => {
+    render(<PodRentList rentals={rentals() as never} picks={picks() as never} seats={1} isExpired />);
+    expect(screen.getByTestId('pod-rent-row-i1')).toBeInTheDocument();
+    expect(screen.queryByTestId('pod-rent-i1-add')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('pod-rent-max-i1')).not.toBeInTheDocument();
+  });
+
+  it('never calls an expired pod’s item sold out', () => {
+    const sold = rentals({ catalogue: catalogue({ open: false, closed_reason: 'CUTOFF', items: [item({ available: 0 })] }) });
+    render(<PodRentList rentals={sold as never} picks={picks() as never} seats={1} isExpired />);
+    expect(screen.getByTestId('pod-rent-row-i1')).not.toHaveTextContent(fallbackT('venueRentals.guest.soldOut'));
   });
 
   it('says renting is closed without a cutoff when there are no settings', () => {

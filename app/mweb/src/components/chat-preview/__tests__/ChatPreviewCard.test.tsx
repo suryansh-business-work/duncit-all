@@ -159,6 +159,22 @@ describe('ChatPreviewCard', () => {
     expect(screen.queryByTestId('chat-preview-count')).not.toBeInTheDocument();
   });
 
+  it('tells a visitor of an expired pod its chat is closed, with nothing to book or join', async () => {
+    renderCard([previewMock(POD, { messages: [line('a', 'Great game')], total_count: 1, is_member: false, closed: true })], { isExpired: true });
+    expect(await screen.findByText('Great game')).toBeInTheDocument();
+    expect(screen.getByTestId('chat-preview-ended')).toHaveTextContent('Chat closed when the pod ended');
+    expect(screen.queryByText('Book a spot to join the pod chat.')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('chat-preview-join')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('chat-preview-open')).not.toBeInTheDocument();
+  });
+
+  it('keeps an expired pod’s room open to its members, and invites nobody to an empty one', async () => {
+    renderCard([previewMock(POD, { messages: [], total_count: 0, is_member: true, closed: true })], { isExpired: true });
+    expect(await screen.findByTestId('chat-preview-empty')).toHaveTextContent('No messages were sent in this chat.');
+    expect(screen.getByTestId('chat-preview-open')).toBeInTheDocument();
+    expect(screen.queryByTestId('chat-preview-ended')).not.toBeInTheDocument();
+  });
+
   it('says the chat could not load, and Try again asks again', async () => {
     renderCard([
       previewMock(POD, null),

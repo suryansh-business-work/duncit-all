@@ -7,17 +7,21 @@ import type { PodRentals } from '../usePodRentals';
 
 // The list itself has its own data and rules; this suite is about the card's frame.
 vi.mock('../PodRentList', () => ({
-  default: ({ limit }: Readonly<{ limit?: number }>) => <p data-testid="rent-list">{limit ? `first ${limit}` : 'every item'}</p>,
+  default: ({ limit, isExpired }: Readonly<{ limit?: number; isExpired?: boolean }>) => (
+    <p data-testid="rent-list" data-expired={String(isExpired)}>
+      {limit ? `first ${limit}` : 'every item'}
+    </p>
+  ),
 }));
 
 const rentals: PodRentals = { catalogue: null, settings: null, loading: false, error: null, refetch: vi.fn() };
 const picks = { picks: {}, setQuantity: vi.fn(), clear: vi.fn() };
 
-function renderCard(hasProducts = true) {
+function renderCard(hasProducts = true, isExpired = false) {
   const renderShop = vi.fn((limit?: number) => <p data-testid="shop-list">{limit ? `first ${limit}` : 'every product'}</p>);
   render(
     <MemoryRouter>
-      <PodShopRentCard podTitle="Sunday Run" hasProducts={hasProducts} renderShop={renderShop} rentals={rentals} picks={picks} seats={1} />
+      <PodShopRentCard podTitle="Sunday Run" hasProducts={hasProducts} renderShop={renderShop} rentals={rentals} picks={picks} seats={1} isExpired={isExpired} />
     </MemoryRouter>,
   );
   return renderShop;
@@ -55,6 +59,23 @@ describe('PodShopRentCard', () => {
     expect(screen.queryByTestId('pod-shop-rent-tab-rent')).not.toBeInTheDocument();
     expect(screen.queryByTestId('pod-shop-rent-sheet-tab-rent')).not.toBeInTheDocument();
     expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+  });
+
+  it('is "What was on offer", on the card and on its sheet, once the pod is over', async () => {
+    renderCard(true, true);
+    expect(screen.getByTestId('pod-shop-rent-header')).toHaveTextContent(/^What was on offer$/);
+    // Both lists are still there to look through.
+    expect(screen.getByTestId('pod-shop-rent-tab-shop')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-shop-rent-tab-rent')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('pod-shop-rent-see-all'));
+    await waitFor(() => expect(screen.getByText('every product')).toBeVisible());
+    expect(screen.queryByText('Shop and rent for Sunday Run')).not.toBeInTheDocument();
+  });
+
+  it('hands the rent list its expired state, under the same title, when the pod only rented', () => {
+    renderCard(false, true);
+    expect(screen.getByTestId('pod-shop-rent-header')).toHaveTextContent(/^What was on offer$/);
+    expect(preview('rent-list')).toHaveAttribute('data-expired', 'true');
   });
 
   it('keeps See all, which opens every product in the sheet', async () => {

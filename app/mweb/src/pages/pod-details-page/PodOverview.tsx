@@ -24,6 +24,8 @@ interface Props {
   onAddStatus: () => void;
   /** The pod's club category as Super › Category › Sub (root-first). */
   categoryCrumbs?: readonly string[];
+  /** The pod is over: its stats say how many joined, not what is left. */
+  isExpired?: boolean;
 }
 
 type Tone = 'error' | 'warning' | 'info' | 'success';
@@ -78,7 +80,7 @@ function TimeChip({ iso, endIso }: Readonly<{ iso?: string | null; endIso?: stri
  * facts the tour's first step names (price · mode · when) and how full it is.
  * Sits on the page ground rather than in a card. Native twin: details/PodInfo.
  */
-export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddStatus, categoryCrumbs = [] }: Readonly<Props>) {
+export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddStatus, categoryCrumbs = [], isExpired = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const hostLine =(pod.host_names ?? []).filter(Boolean).join(', ');
@@ -140,7 +142,7 @@ export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddSta
         />
         <TimeChip iso={pod.pod_date_time} endIso={pod.pod_end_date_time} />
       </Stack>
-      <PodQuickStats spotsTaken={spotsTaken} spotsTotal={spotsTotal} />
+      <PodQuickStats spotsTaken={spotsTaken} spotsTotal={spotsTotal} isExpired={isExpired} />
     </Stack>
   );
 }

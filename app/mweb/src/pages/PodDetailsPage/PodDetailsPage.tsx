@@ -40,7 +40,7 @@ export default function PodDetailsPage() {
   const {
     slugResolution, id, data, error, peopleData, spotFillData, onJoinMeeting,
     seatsByUser, pod, locationPrompt, productSelection, actions,
-    isFree, isPodHost, joined, smartIncentive,
+    isFree, isPodHost, joined, isExpired, smartIncentive,
   } = usePodDetailsData({ clubSlug, podSlug, referralFromUrl, navigate });
   // Held here (not in the shop card) because Book reads them: a free pod with picks goes through checkout.
   const rentalPicks = usePodRentalPicks(id);
@@ -113,7 +113,7 @@ export default function PodDetailsPage() {
         onShare={actions.onShare}
       />
 
-      <PodOverview pod={pod} isFree={isFree} isHost={isPodHost} priceFormat={priceFormat} onAddStatus={() => openPodPicker(pod.id)} categoryCrumbs={clubCategoryCrumbs} />
+      <PodOverview pod={pod} isFree={isFree} isHost={isPodHost} priceFormat={priceFormat} onAddStatus={() => openPodPicker(pod.id)} categoryCrumbs={clubCategoryCrumbs} isExpired={isExpired} />
 
       <PodChallengesSection podId={pod.id} />
 
@@ -137,6 +137,7 @@ export default function PodDetailsPage() {
         seats={actions.seats}
         picks={rentalPicks}
         joined={joined}
+        isExpired={isExpired}
       />
 
       <PodDetailAccordions
@@ -152,7 +153,7 @@ export default function PodDetailsPage() {
       />
 
       <PodHashtagsAndSupport pod={pod} />
-      <ChatPreviewCard kind="POD" id={pod.id} />
+      <ChatPreviewCard kind="POD" id={pod.id} isExpired={isExpired} />
 
       <StickyPodActionPanel
         pod={pod}

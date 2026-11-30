@@ -20,6 +20,8 @@ interface Props {
   embedded?: boolean;
   /** Show only the first rows (the Pod Details card); the See all sheet shows every one. */
   limit?: number;
+  /** The pod is over: a read-only "What was on offer" — names and prices, no stock, cart or total. */
+  isExpired?: boolean;
 }
 
 /** Footer label: a count of selected products, or a neutral total caption. */
@@ -28,15 +30,37 @@ function productCountLabel(count: number): string {
   return `${count} product${count === 1 ? '' : 's'} selected`;
 }
 
+/** Under the products: a closed note, else the running total of what is selected. */
+function ShopFooter({ closed, label, total }: Readonly<{ closed: boolean; label: string; total: string }>) {
+  if (closed) {
+    return (
+      <Typography variant="caption" data-testid="pod-shop-closed-note" sx={{ color: 'text.secondary' }}>
+        The shop is currently closed.
+      </Typography>
+    );
+  }
+  return (
+    <Stack direction="row" data-testid="pod-shop-total" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+        {label}
+      </Typography>
+      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+        {total}
+      </Typography>
+    </Stack>
+  );
+}
+
 /** The pod's own shop: its products as rows on one card, with a running total.
  * On its own card the rows scroll inside a capped height, so a big shop never
  * stretches Pod Details (embedded, the Pod Shop | Pod Rent card caps it).
  * Native twin: details/PodShop. */
-export default function PodCommercePreview({ pod, priceFormat, selectedProducts, onSelectionChange, selectedTotal, onVariantQuantity, embedded = false, limit }: Readonly<Props>) {
+export default function PodCommercePreview({ pod, priceFormat, selectedProducts, onSelectionChange, selectedTotal, onVariantQuantity, embedded = false, limit, isExpired = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const requests = (pod.product_requests ?? []).filter((item: any) => item?.product_name);
-  // Add-to-cart works in ANY pod state — the ONLY gate is the owner closing the shop.
-  const readOnly = pod.products_enabled === false;
+  // Add-to-cart works until the pod is over, unless its owner closed the shop.
+  const closed = pod.products_enabled === false;
+  const readOnly = closed || isExpired;
   const [infoProductId, setInfoProductId] = useState<string | null>(null);
 
   const baseTotal = useMemo(
@@ -70,9 +94,11 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
       {!embedded && (
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ minWidth: 0 }}>
-          <SectionHeader testId="pod-shop-header" title={t('mweb.shop.title')} />
+          <SectionHeader testId="pod-shop-header" title={t(isExpired ? 'mweb.podDetails.whatWasOnOffer' : 'mweb.shop.title')} />
         </Box>
-        <Chip size="small" label={pod.products_enabled ? 'Available' : 'Closed'} sx={{ bgcolor: 'action.hover', color: 'text.primary' }} />
+        {!isExpired && (
+          <Chip size="small" label={pod.products_enabled ? 'Available' : 'Closed'} sx={{ bgcolor: 'action.hover', color: 'text.primary' }} />
+        )}
       </Stack>
       )}
 
@@ -97,6 +123,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
               item={item}
               quantity={selectedProducts[item.product_id] || 0}
               readOnly={readOnly}
+              isExpired={isExpired}
               priceFormat={priceFormat}
               onQuantity={updateQuantity}
               onInfo={setInfoProductId}
@@ -105,26 +132,11 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
         </Stack>
       )}
 
-      <Divider sx={{ my: 1.5 }} />
-      {readOnly ? (
-        <Typography variant="caption" data-testid="pod-shop-closed-note" sx={{ color: mutedColor }}>
-          The shop is currently closed.
-        </Typography>
-      ) : (
-        <Stack
-          direction="row"
-          data-testid="pod-shop-total"
-          sx={{
-            alignItems: "center",
-            justifyContent: "space-between"
-          }}>
-          <Typography variant="caption" sx={{ color: mutedColor }}>
-            {productCountLabel(selectedCount)}
-          </Typography>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-            {priceFormat(shownTotal)}
-          </Typography>
-        </Stack>
+      {!isExpired && (
+        <>
+          <Divider sx={{ my: 1.5 }} />
+          <ShopFooter closed={closed} label={productCountLabel(selectedCount)} total={priceFormat(shownTotal)} />
+        </>
       )}
 
       <ProductDetailDialog

@@ -98,9 +98,20 @@ describe('PodAttendeesSection', () => {
     expect(screen.getByText('View all')).toBeInTheDocument();
   });
 
-  it('uses "attended" and omits total when expired and totalSpots is 0', () => {
-    setup({ totalSpots: 0, expired: true });
-    expect(screen.getByText('3 attended')).toBeInTheDocument();
+  it('says "joined" once expired — booked seats are not check-ins — and omits a total of 0', () => {
+    const { unmount } = setup({ totalSpots: 0, expired: true });
+    expect(screen.getByText('3 joined')).toBeInTheDocument();
+    unmount();
+    setup({ expired: true });
+    expect(screen.getByText('3 / 10 joined')).toBeInTheDocument();
+    expect(screen.queryByText(/attended/i)).not.toBeInTheDocument();
+  });
+
+  it('never invites a reader to join an expired pod nobody joined', () => {
+    setup({ attendeeIds: [], hostIds: [], attendees: [], expired: true });
+    expect(screen.getByText('0 / 10 joined')).toBeInTheDocument();
+    expect(screen.getByText('Nobody joined this pod.')).toBeInTheDocument();
+    expect(screen.queryByText('Be the first to join!')).not.toBeInTheDocument();
   });
 
   it('shows the empty prompt when there are no attendees', () => {

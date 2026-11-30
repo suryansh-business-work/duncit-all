@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { NavigateFunction } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
+import { podPhase } from '@duncit/utils';
 import { useEntityPageMeta } from '../../app/pageMeta';
 import { useLocationMismatch } from '../../hooks/useLocationMismatch';
 import { usePodDetailActions } from '../pod-details-page/usePodDetailActions';
@@ -98,6 +99,8 @@ export function usePodDetailsData({ clubSlug, podSlug, referralFromUrl, navigate
   const membershipState = data?.podMembershipState;
   // The two statuses the server's ALREADY_BOOKED check refuses a second checkout for.
   const joined = Boolean(membershipState?.is_member || membershipState?.backout_in_process);
+  // Over, not merely started: an ongoing pod can still be booked, so it reads as a live one.
+  const isExpired = podPhase(pod?.pod_date_time, pod?.pod_end_date_time) === 'PREVIOUS';
   const smartIncentive = useSmartIncentiveOffer({ pod, isFree, isHost: isPodHost, joined });
 
   // The link comes back from a write that may have just marked this member
@@ -126,6 +129,7 @@ export function usePodDetailsData({ clubSlug, podSlug, referralFromUrl, navigate
     isFree,
     isPodHost,
     joined,
+    isExpired,
     smartIncentive,
   };
 }

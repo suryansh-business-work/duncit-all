@@ -5,7 +5,7 @@ import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import type { WaConnectionDoc } from './whatsapp.model';
-import type { WaQuery } from './whatsapp.filters';
+import type { WaQuery, WaSelection } from './whatsapp.filters';
 import type { LeadEdit } from './whatsapp.leads';
 import { toCommunity, toContact, toExtraction, toGroup, toUserLead } from './whatsapp.map';
 import { matchedUserForPhone } from './whatsapp.users';
@@ -180,6 +180,10 @@ export const waLeadsResolvers = {
     waDeleteUserLeads: async (_p: unknown, args: { ids: string[] }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
       return whatsappData.deleteLeads(args.ids ?? []);
+    },
+    waDeleteSelectedUserLeads: async (_p: unknown, args: { selection: WaSelection; expected: number }, ctx: GraphQLContext) => {
+      requireRole(ctx, RW);
+      return whatsappData.deleteSelectedLeads(args.selection, args.expected);
     },
     waImportUserLeads: async (_p: unknown, args: { file_base64: string }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);

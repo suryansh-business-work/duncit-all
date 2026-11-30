@@ -275,3 +275,24 @@ export type WaAiFilterValues = z.infer<ReturnType<typeof makeWaAiFilterSchema>>;
 export const makeWaResolveLogSchema = (t: Translate) =>
   z.object({ note: z.string().trim().max(WA_FORM_LIMITS.note, t('crmWa.form.tooLong')) });
 export type WaResolveLogValues = z.infer<ReturnType<typeof makeWaResolveLogSchema>>;
+
+/** A row number typed into a text field. */
+const rowNumber = (t: Translate) =>
+  z
+    .string()
+    .trim()
+    .refine((value) => Number.isInteger(Number(value)) && Number(value) >= 1, t('crmWaLeads.rows.whole'));
+
+/** "Select rows From to To" over a view of `total` rows. */
+export const makeWaRowRangeSchema = (t: Translate, total: number) =>
+  z.object({ from: rowNumber(t), to: rowNumber(t) }).superRefine((values, ctx) => {
+    const issue = (path: 'from' | 'to', message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+    const from = Number(values.from);
+    const to = Number(values.to);
+    if (from > total) issue('from', t('crmWaLeads.rows.past', { vars: { last: total } }));
+    if (to > total) issue('to', t('crmWaLeads.rows.past', { vars: { last: total } }));
+    else if (to < from) issue('to', t('crmWaLeads.rows.order'));
+  });
+export type WaRowRangeValues = z.infer<ReturnType<typeof makeWaRowRangeSchema>>;
+export const waRowRangeDefaults: WaRowRangeValues = { from: '', to: '' };
+export const toWaRowRange = (values: WaRowRangeValues) => ({ from: Number(values.from), to: Number(values.to) });

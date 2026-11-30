@@ -18,6 +18,7 @@ import {
   compileLeadFilter,
   contactQueryFilter,
   leadQueryFilter,
+  leadSelectionFilter,
   selectionFilter,
   type WaLeadFilter,
   type WaQuery,
@@ -328,7 +329,7 @@ export const waLeads = {
 
   /** Change many leads at once; returns how many matched. */
   async bulkUpdate(input: BulkUpdateInput, byName: string): Promise<number> {
-    const filter = await selectionFilter(input.selection, leadQueryFilter);
+    const filter = await leadSelectionFilter(input.selection);
     const set = bulkSet(input, byName);
     const add = { tags: cleanTags(input.add_tags), list_ids: await listIds(input.add_list_ids) };
     const remove = { tags: cleanTags(input.remove_tags), list_ids: (input.remove_list_ids ?? []).filter((id) => Types.ObjectId.isValid(id)).map((id) => new Types.ObjectId(id)) };

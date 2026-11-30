@@ -103,6 +103,19 @@ export const CRM_WA_LEADS_BUNDLE: NestedCatalogue = {
       inList: 'List: {name}',
       unknownList: 'A list',
     },
+    rows: {
+      title: 'Select rows',
+      hint: {
+        one: 'Rows are counted in the order shown. This view has {count} row.',
+        other: 'Rows are counted in the order shown. This view has {count} rows.',
+      },
+      from: 'From row',
+      to: 'To row',
+      apply: 'Select',
+      whole: 'Enter a row number, 1 or more',
+      past: 'The last row of this view is {last}',
+      order: 'The last row cannot be before the first',
+    },
     bulk: {
       label: 'Actions on the selected leads',
       none: 'Tick leads to act on them',
@@ -121,7 +134,11 @@ export const CRM_WA_LEADS_BUNDLE: NestedCatalogue = {
         one: 'Export {count}',
         other: 'Export {count}',
       },
-      deleteTicked: 'Tick the leads to delete. All matching leads cannot be deleted at once.',
+      selectRows: 'Select rows',
+      rowsSelected: {
+        one: 'Row {from} selected',
+        other: '{count} selected: rows {from} to {to}',
+      },
       editTitle: {
         one: 'Edit {count} lead',
         other: 'Edit {count} leads',

@@ -44,11 +44,15 @@ export const waLeadOpsTypeDefs = gql`
     groups: [WaLeadFilterGroup!]!
   }
 
-  "Which rows an action covers: the ticked ids, or every row the query matches."
+  "Which rows an action covers: the ticked ids, every row the query matches, or a range of its rows."
   input WaSelectionInput {
     ids: [ID!]
     all_matching: Boolean
     query: WaPageInput
+    "Leads only. With row_to: rows row_from to row_to of query, counted from 1 in its sort order."
+    row_from: Int
+    "Leads only. The last row of the range, itself included."
+    row_to: Int
   }
 
   type WaFacetValue {

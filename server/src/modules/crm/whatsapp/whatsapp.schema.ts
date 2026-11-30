@@ -351,6 +351,12 @@ export const waLeadsTypeDefs = gql`
     waDeleteUserLead(id: ID!): Boolean!
     "Bulk-delete user leads by id; returns the number removed."
     waDeleteUserLeads(ids: [ID!]!): Int!
+    """
+    Delete the user leads a selection covers (ticked ids, rows row_from to row_to, or every match) and
+    return the number removed. expected is the number of leads that were confirmed; when the selection no
+    longer holds exactly that many, nothing is deleted.
+    """
+    waDeleteSelectedUserLeads(selection: WaSelectionInput!, expected: Int!): Int!
     "Import user leads from an uploaded .xlsx/.csv (base64)."
     waImportUserLeads(file_base64: String!): WaImportResult!
   }

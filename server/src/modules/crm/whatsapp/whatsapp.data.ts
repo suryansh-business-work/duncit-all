@@ -17,7 +17,10 @@ import {
   groupQueryFilter,
   LEAD_TABLE,
   leadQueryFilter,
+  leadSelectionFilter,
+  pageSort,
   type WaQuery,
+  type WaSelection,
 } from './whatsapp.filters';
 import { leadEditSet, waLeads, type LeadEdit } from './whatsapp.leads';
 import { inBackground } from './whatsapp.logs';
@@ -35,13 +38,6 @@ type ListModel = {
   find: (f: Record<string, unknown>) => any;
   countDocuments: (f: Record<string, unknown>) => Promise<number>;
 };
-
-function pageSort(o: PageOpts, table: TableEntityConfig): Record<string, 1 | -1> {
-  const dir: 1 | -1 = o.sort_dir === 'asc' ? 1 : -1;
-  const path = o.sort_by && Object.hasOwn(table.sortFields, o.sort_by) ? table.sortFields[o.sort_by] : null;
-  // The id keeps pages stable when many rows share a value.
-  return { ...(path ? { [path]: dir } : table.defaultSort), _id: 1 };
-}
 
 async function paginate(model: ListModel, filter: Record<string, unknown>, opts: PageOpts | undefined, table: TableEntityConfig) {
   const o = opts ?? {};
@@ -202,6 +198,19 @@ export const whatsappData = {
     const res = await WaUserLeadModel.deleteMany(filter);
     await waLeads.unmarkPhones(gone.map((lead) => lead.phone));
     return res.deletedCount ?? 0;
+  },
+
+  /**
+   * Delete the leads a selection covers. `expected` is the number the person confirmed: when leads were
+   * added or removed in between, nothing is deleted, so nobody loses rows they never agreed to.
+   */
+  async deleteSelectedLeads(selection: WaSelection, expected: number) {
+    const rows = await WaUserLeadModel.find(await leadSelectionFilter(selection)).select('_id').lean<{ _id: unknown }[]>();
+    if (rows.length !== expected) {
+      const message = `The selection now holds ${rows.length} leads, not ${expected}. Nothing was deleted. Select the leads again.`;
+      throw new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
+    }
+    return whatsappData.deleteLeads(rows.map((row) => String(row._id)));
   },
 
   /** Manually create (or update by phone) a single user lead. Rejects junk. */

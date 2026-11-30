@@ -35,6 +35,7 @@ import {
   waReasonKey,
   waRecipientStatusView,
   waRuleCount,
+  waRowCount,
   waSelection,
   waStageView,
 } from '../src';
@@ -102,6 +103,13 @@ describe('WhatsApp people and files', () => {
     expect(WA_MEDIA_ACCEPT.split(',')).toContain('audio/ogg');
     expect(waKindKey('VIDEO')).toBe('crmWa.kind.video');
     expect(waKindKey('POLL')).toBe('crmWa.kind.other');
+  });
+
+  it('covers a range of rows of the view before ticks or everything', () => {
+    const query = { search: 'x', sort_by: 'name' };
+    expect(waSelection(['a'], true, query, { from: 5, to: 9 })).toEqual({ query, row_from: 5, row_to: 9 });
+    expect(waSelection(['a'], false, query, null)).toEqual({ ids: ['a'] });
+    expect([waRowCount({ from: 5, to: 9 }), waRowCount({ from: 3, to: 3 })]).toEqual([5, 1]);
   });
 
   it('covers the ticked rows, or everything the view matches', () => {

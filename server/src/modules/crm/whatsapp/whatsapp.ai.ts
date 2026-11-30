@@ -12,7 +12,7 @@ import {
   compileLeadFilter,
   LEAD_FILTER_FIELDS,
   leadQueryFilter,
-  selectionFilter,
+  leadSelectionFilter,
   type WaLeadFilter,
   type WaSelection,
 } from './whatsapp.filters';
@@ -389,7 +389,7 @@ export const waAi = {
     const running = await WaAiJobModel.findOne({ connection_key: KEY, status: 'RUNNING' }).lean<WaAiJobDoc>();
     if (running) return toJob(running);
     // Checked before the job exists, so a bad selection is refused instead of becoming a failed run.
-    const filter = mode === 'LEADS' ? await selectionFilter(selection ?? {}, leadQueryFilter) : {};
+    const filter = mode === 'LEADS' ? await leadSelectionFilter(selection ?? {}) : {};
     const job = await WaAiJobModel.create({ connection_key: KEY, mode, started_by: userId });
     const id = String(job._id);
     inBackground(runJob(id, () => (mode === 'GROUPS' ? runGroupTagging(id) : runLeadTagging(id, filter))), 'aiTagging');

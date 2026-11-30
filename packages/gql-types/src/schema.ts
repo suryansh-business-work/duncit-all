@@ -25507,6 +25507,12 @@ export type Mutation = {
   waCreateUserLead: WaUserLead;
   /** Delete a lead list; its leads stay. */
   waDeleteLeadList: Scalars['Boolean']['output'];
+  /**
+   * Delete the user leads a selection covers (ticked ids, rows row_from to row_to, or every match) and
+   * return the number removed. expected is the number of leads that were confirmed; when the selection no
+   * longer holds exactly that many, nothing is deleted.
+   */
+  waDeleteSelectedUserLeads: Scalars['Int']['output'];
   /** Delete a single user lead. */
   waDeleteUserLead: Scalars['Boolean']['output'];
   /** Bulk-delete user leads by id; returns the number removed. */
@@ -33603,6 +33609,12 @@ export type MutationWaCreateUserLeadArgs = {
 
 export type MutationWaDeleteLeadListArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationWaDeleteSelectedUserLeadsArgs = {
+  expected: Scalars['Int']['input'];
+  selection: WaSelectionInput;
 };
 
 
@@ -65534,11 +65546,15 @@ export type WaScenarioBoard = {
   rows: Array<WaScenario>;
 };
 
-/** Which rows an action covers: the ticked ids, or every row the query matches. */
+/** Which rows an action covers: the ticked ids, every row the query matches, or a range of its rows. */
 export type WaSelectionInput = {
   all_matching?: InputMaybe<Scalars['Boolean']['input']>;
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   query?: InputMaybe<WaPageInput>;
+  /** Leads only. With row_to: rows row_from to row_to of query, counted from 1 in its sort order. */
+  row_from?: InputMaybe<Scalars['Int']['input']>;
+  /** Leads only. The last row of the range, itself included. */
+  row_to?: InputMaybe<Scalars['Int']['input']>;
 };
 
 /** What one AiSensy campaign name has produced, counting both records. */

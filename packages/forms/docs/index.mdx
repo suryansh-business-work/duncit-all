@@ -1390,6 +1390,10 @@ CRM › WhatsApp in the portal and the app. `makeWaMessageSchema(t)` (text, or o
 `toWaLeadEditInput(values, lead, lists)` (what one lead save sends), and the AI forms
 `makeWaAiMessageSchema(t)` and `makeWaAiFilterSchema(t)`.
 
+`makeWaRowRangeSchema(t, total)` is "select rows From – To" over a view of `total` rows: whole row numbers from 1,
+none past the last row, the last not before the first. `toWaRowRange(values)` turns the typed text into
+`{ from, to }`.
+
 ### Console sign-in — `makeConsoleLoginSchema`
 
 The portal login card's rules, shared with the Duncit CRM app's sign-in: an e-mail address

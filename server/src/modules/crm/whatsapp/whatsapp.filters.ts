@@ -7,6 +7,7 @@ import {
   type TableEntityConfig,
   type TableFilterInput,
 } from '@utils/table-query';
+import { WaUserLeadModel } from './whatsapp.model';
 import { WaLeadListModel } from './whatsapp.model.ops';
 
 /**
@@ -416,6 +417,35 @@ export function groupQueryFilter(query: WaQuery | null | undefined, config: Tabl
   return together([tablePart(q, config), searchPart(q.search, ['name'])], own);
 }
 
+/** A table's order as the client asked for it; the id keeps it stable when many rows share a value. */
+export function pageSort(query: WaQuery, table: TableEntityConfig): Record<string, 1 | -1> {
+  const dir: 1 | -1 = query.sort_dir === 'asc' ? 1 : -1;
+  const path = query.sort_by && Object.hasOwn(table.sortFields, query.sort_by) ? table.sortFields[query.sort_by] : null;
+  return { ...(path ? { [path]: dir } : table.defaultSort), _id: 1 };
+}
+
+/** Rows `row_from` to `row_to` of the leads a query lists, counted from 1 in its sort order. */
+async function leadRowsFilter(selection: WaSelection): Promise<Condition> {
+  const from = selection.row_from ?? 0;
+  const to = selection.row_to ?? 0;
+  if (from < 1 || to < from) throw badFilter('Give a first row of 1 or more and a last row that is not before it.');
+  const query = selection.query ?? {};
+  const rows = await WaUserLeadModel.find(await leadQueryFilter(query))
+    .sort(pageSort(query, LEAD_TABLE))
+    .skip(from - 1)
+    .limit(to - from + 1)
+    .select('_id')
+    .lean<{ _id: Types.ObjectId }[]>();
+  if (rows.length === 0) throw badFilter('No lead is in those rows.');
+  return { connection_key: KEY, _id: { $in: rows.map((row) => row._id) } };
+}
+
+/** The leads an action covers: the ticked ones, a range of rows, or everything the view matches. */
+export function leadSelectionFilter(selection: WaSelection): Promise<Condition> {
+  const ranged = selection.row_from != null || selection.row_to != null;
+  return ranged ? leadRowsFilter(selection) : selectionFilter(selection, leadQueryFilter);
+}
+
 /** The rows an action covers, as a filter: the ticked ids, or everything the query matches. */
 export async function selectionFilter(
   selection: WaSelection,
@@ -431,4 +461,7 @@ export interface WaSelection {
   ids?: string[] | null;
   all_matching?: boolean | null;
   query?: WaQuery | null;
+  /** Leads only: rows of `query`, counted from 1. */
+  row_from?: number | null;
+  row_to?: number | null;
 }

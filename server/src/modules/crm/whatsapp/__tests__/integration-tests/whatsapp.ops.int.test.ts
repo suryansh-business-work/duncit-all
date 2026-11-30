@@ -166,6 +166,16 @@ describe('operations', () => {
     expect(await LM.waDeleteUserLeads(null, { ids: [lead.id] }, manager)).toBe(1);
     expect(sends(gw)).toHaveLength(0);
   });
+
+  it('deletes a selection only for someone who may change the CRM', async () => {
+    await LM.waCreateUserLead(null, { input: { phone: '919811112222', name: 'Asha' } }, manager);
+    const args = { selection: { all_matching: true, query: {} }, expected: 1 };
+    await expect(LM.waDeleteSelectedUserLeads(null, args, member)).rejects.toThrow('Access Denied');
+    await expect(LM.waDeleteSelectedUserLeads(null, args, nobody)).rejects.toThrow();
+    expect(await WaUserLeadModel.countDocuments()).toBe(1);
+    expect(await LM.waDeleteSelectedUserLeads(null, args, manager)).toBe(1);
+    expect(await WaUserLeadModel.countDocuments()).toBe(0);
+  });
 });
 
 describe('the assistant', () => {

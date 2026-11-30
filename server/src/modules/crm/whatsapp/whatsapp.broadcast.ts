@@ -14,7 +14,7 @@ import {
 import { runTableQuery, type TableEntityConfig } from '@utils/table-query';
 import { whatsappService } from './whatsapp.service';
 import { errorText, waLogs } from './whatsapp.logs';
-import { leadQueryFilter, selectionFilter, type WaQuery, type WaSelection } from './whatsapp.filters';
+import { leadSelectionFilter, type WaQuery, type WaSelection } from './whatsapp.filters';
 import { checkAndSave, checkContent, deliver, personalise, type SendInput, type Sender } from './whatsapp.messages';
 import { bulkBlock, getSafety, sendUsage, waSafety } from './whatsapp.safety';
 import { syncNewMessages } from './whatsapp.ingest';
@@ -80,7 +80,7 @@ export function skipReason(lead: LeadForSend, safety: Pick<WaSafetyDoc, 'cooldow
 const isFirstContact = (lead: LeadForSend): boolean => !lead.messages_sent && !lead.messages_received;
 
 async function selectedLeads(selection: WaSelection): Promise<LeadForSend[]> {
-  const filter = await selectionFilter(selection, leadQueryFilter);
+  const filter = await leadSelectionFilter(selection);
   const total = await WaUserLeadModel.countDocuments(filter);
   if (total === 0) throw badInput('No lead matches this selection.');
   if (total > BROADCAST_LIMITS.recipients) throw badInput(`One bulk send takes up to ${BROADCAST_LIMITS.recipients} leads. Narrow the filter.`);

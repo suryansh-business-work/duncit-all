@@ -5,9 +5,12 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 
 import { HeaderRoundButton } from '@/components/AppHeader/HeaderRoundButton';
+import { AppCampaignChannel, AppCampaignEventKind } from '@/generated/graphql/graphql';
 import { useNotifications, type UserNotification } from '@/hooks/useNotifications';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { RootStackParamList } from '@/navigation/types';
+import { reportAppCampaign } from '@/services/app-campaign';
+import { fireAndForget } from '@/utils/fire-and-forget';
 import { openNotificationTarget, resolveNotificationLink } from '@/utils/notification-link';
 import { useTranslation } from '@/hooks/useTranslation';
 import { NotificationsScreen } from './NotificationsScreen';
@@ -36,8 +39,17 @@ export function NotificationsBell() {
 
   const onNotifClick = async (item: UserNotification) => {
     await markRead(item);
-    const link = item.notification.link_url;
-    if (link) openLink(link);
+    const { link_url: link, campaign_id: campaignId } = item.notification;
+    if (!link) return;
+    fireAndForget(
+      reportAppCampaign({
+        channel: AppCampaignChannel.Notification,
+        campaignId,
+        kind: AppCampaignEventKind.Clicked,
+        url: link,
+      }),
+    );
+    openLink(link);
   };
 
   const bellLabel = unreadCount

@@ -23,7 +23,7 @@ interface StatusViewerFooterProps {
   target?: StoryTarget;
   onOpenTarget?: (target: StoryTarget) => void;
   /** A Duncit status's own link, behind "See more". */
-  onOpenLink?: (url: string) => void;
+  onOpenLink?: (url: string, slide: StatusSlide) => void;
 }
 
 /** Followers' stories only — the heart with its running like count (Bug 5). */
@@ -157,11 +157,11 @@ export function StatusViewerFooter({
           onPress={() => onOpenTarget(target)}
         />
       ) : null}
-      {link && onOpenLink ? (
+      {slide && link && onOpenLink ? (
         <StatusActionButton
           testID="status-official-link"
           label={t('mweb.status.officialOpenLink')}
-          onPress={() => onOpenLink(link)}
+          onPress={() => onOpenLink(link, slide)}
         />
       ) : null}
     </>

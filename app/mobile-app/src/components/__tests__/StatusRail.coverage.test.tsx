@@ -1,6 +1,8 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { Linking } from 'react-native';
 
 import { StatusRail } from '@/components/status/StatusRail';
+import { RecordAppCampaignEventDocument } from '@/graphql/app-campaign';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockUseStoryRail = jest.fn();
@@ -12,8 +14,14 @@ jest.mock('@react-navigation/native', () => ({
 }));
 // Duncit's pinned official group has its own suite; with none live the rail
 // shows only the followed stories these tests walk through.
+let mockOfficial: unknown[] = [];
+const mockRecordOfficial = jest.fn();
 jest.mock('@/hooks/useOfficialStatus', () => ({
-  useOfficialStatus: () => ({ statuses: [], seenIds: new Set<string>(), recordView: jest.fn() }),
+  useOfficialStatus: () => ({
+    statuses: mockOfficial,
+    seenIds: new Set<string>(),
+    recordView: mockRecordOfficial,
+  }),
 }));
 
 const mockRecordView = jest.fn().mockResolvedValue(undefined);
@@ -57,6 +65,7 @@ const mineGroup = {
 beforeEach(() => {
   jest.clearAllMocks();
   mockAds = [];
+  mockOfficial = [];
   mockSeenIds = new Set<string>();
   // Deterministic rail order (Fisher–Yates with random=0 is stable per input).
   jest.spyOn(Math, 'random').mockReturnValue(0);
@@ -216,6 +225,34 @@ describe('StatusRail', () => {
       fireEvent.press(screen.getByTestId('status-like'));
     });
     expect(mockGraphql).toHaveBeenCalled();
+  });
+
+  it.each([
+    ['tells the campaign behind it that its link was followed', 'c1', 1],
+    ['reports nothing when it was made on its own', null, 0],
+  ])('opens a Duncit slide, and %s', async (_what, campaign_id, reports) => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined as never);
+    const link_url = 'https://duncit.example/blog';
+    mockOfficial = [
+      { id: 'os1', media_url: 'https://i/o.jpg', media_type: 'IMAGE', link_url, campaign_id },
+    ];
+    renderWithProviders(<StatusRail userName="You" />);
+    fireEvent.press(screen.getByTestId('status-official-tile'));
+    expect(mockRecordOfficial).toHaveBeenCalledWith('os1');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('status-official-link'));
+    });
+    expect(openURL).toHaveBeenCalledWith(link_url);
+    const told = mockGraphql.mock.calls.filter(([doc]) => doc === RecordAppCampaignEventDocument);
+    expect(told).toHaveLength(reports);
+    told.forEach(([, variables]) =>
+      expect(variables.input).toEqual({
+        channel: 'STATUS',
+        campaign_id: 'c1',
+        kind: 'CLICKED',
+        url: link_url,
+      }),
+    );
   });
 
   it('opens and closes the viewers sheet for an own story (Bug 4)', async () => {

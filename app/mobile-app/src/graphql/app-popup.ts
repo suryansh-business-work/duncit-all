@@ -15,6 +15,7 @@ export const ActiveAppPopupDocument = gql(`
       close_button_enabled
       cta_label
       cta_url
+      campaign_id
     }
   }
 `);

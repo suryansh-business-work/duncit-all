@@ -1,4 +1,4 @@
-import type { StatusGroup } from '@/hooks/useStatus';
+import type { StatusGroup, StatusSlide } from '@/hooks/useStatus';
 import type { StoryTarget } from '@/hooks/useStoryRail';
 
 /** A viewer item: an author's story group, optionally carrying a sub-label and a
@@ -36,7 +36,7 @@ export interface StatusViewerProps {
   onSlideSeen?: (slideId: string) => void;
   /** Duncit statuses only — open the slide's own link ("See more"). Each status
    * carries its own, so it belongs to the slide rather than to the group. */
-  onOpenLink?: (url: string) => void;
+  onOpenLink?: (url: string, slide: StatusSlide) => void;
   /** Slide to open on. A per-story rail (the club page) opens the tapped
    * story; author rails open at the start. */
   startIndex?: number;

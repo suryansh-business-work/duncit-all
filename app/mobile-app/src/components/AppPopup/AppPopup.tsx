@@ -11,7 +11,9 @@ import {
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAppPopupDismissal } from '@/hooks/useAppPopupDismissal';
+import { AppCampaignChannel, AppCampaignEventKind } from '@/generated/graphql/graphql';
 import { DismissAppPopupDocument } from '@/graphql/app-popup';
+import { reportAppCampaign } from '@/services/app-campaign';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useAppPopupStore } from '@/stores/app-popup.store';
 import { useAuthStore } from '@/stores/auth.store';
@@ -48,7 +50,7 @@ function openCta(url: string) {
 export function AppPopup() {
   const { t } = useTranslation();
   const token = useAuthStore((s) => s.token);
-  const popup = useAppPopupStore((s) => s.data)?.activeAppPopup;
+  const offered = useAppPopupStore((s) => s.data)?.activeAppPopup;
   const fetchPopup = useAppPopupStore((s) => s.fetch);
   const [closed, setClosed] = useState(false);
   const [natural, setNatural] = useState<AppPopupSize | null>(null);
@@ -69,16 +71,43 @@ export function AppPopup() {
     [natural, width, height],
   );
 
-  if (!popup || closed || !ready || isPopupDismissed(dismissed, popup.id)) return null;
+  const popup = closed || !ready || isPopupDismissed(dismissed, offered?.id) ? null : offered;
+  // Nobody to say saw it while signing out: the old answer outlives the token by a moment.
+  const campaignId = token ? popup?.campaign_id : null;
+  useEffect(() => {
+    fireAndForget(
+      reportAppCampaign({
+        channel: AppCampaignChannel.Popup,
+        campaignId,
+        kind: AppCampaignEventKind.Viewed,
+      }),
+    );
+  }, [campaignId]);
+  if (!popup) return null;
 
-  const close = () => {
+  const hide = () => {
     setClosed(true);
     dismiss(popup.id);
+  };
+  const tellServer = () =>
     fireAndForget(graphqlRequest(DismissAppPopupDocument, { id: popup.id }, { auth: true }));
+
+  const close = () => {
+    hide();
+    tellServer();
   };
 
   const onCta = () => {
-    close();
+    hide();
+    // Its button first: the close that follows it is then not somebody turning it away.
+    fireAndForget(
+      reportAppCampaign({
+        channel: AppCampaignChannel.Popup,
+        campaignId,
+        kind: AppCampaignEventKind.Clicked,
+        url: popup.cta_url,
+      }).finally(tellServer),
+    );
     openCta(popup.cta_url);
   };
 

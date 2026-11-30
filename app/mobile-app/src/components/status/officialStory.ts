@@ -27,6 +27,7 @@ export function buildOfficialStory(
     mediaType: slide.mediaType,
     caption: slide.caption || null,
     linkUrl: slide.linkUrl || null,
+    campaignId: slide.campaignId,
     expiresAt: slide.expiresAt,
     seenByMe: slide.seen,
     // A Duncit status is not somebody's post: there is nothing to like.

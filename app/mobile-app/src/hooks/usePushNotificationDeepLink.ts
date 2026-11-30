@@ -3,10 +3,23 @@ import { Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import { AppCampaignChannel, AppCampaignEventKind } from '@/generated/graphql/graphql';
 import type { RootStackParamList } from '@/navigation/types';
+import { reportAppCampaign } from '@/services/app-campaign';
+import { fireAndForget } from '@/utils/fire-and-forget';
 import { openNotificationTarget, resolveNotificationLink } from '@/utils/notification-link';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
+
+/** What of a tapped push is read here. Everything in it came over the wire. */
+interface PushResponse {
+  notification?: {
+    request?: {
+      identifier?: string;
+      content?: { data?: { link?: unknown; campaign_id?: unknown } | null };
+    };
+  };
+}
 
 /** Route a notification payload's `link` to the right screen (post-activity
  * notifications deep-link to PostDetail). Exported for direct unit testing. */
@@ -14,6 +27,27 @@ export function navigateForPushLink(navigation: Nav, link: unknown) {
   openNotificationTarget(
     navigation,
     resolveNotificationLink(typeof link === 'string' ? link : null),
+  );
+}
+
+/** The last push whose tap its campaign was told about. */
+let told: string | undefined;
+
+/**
+ * Tell the campaign a push belongs to that it was followed. A tap is told once:
+ * the one that opens the app is handed over again each time the tabs mount.
+ */
+function reportTap({ notification }: PushResponse) {
+  const { identifier, content } = notification?.request ?? {};
+  const campaignId = content?.data?.campaign_id;
+  if (typeof campaignId !== 'string' || (identifier && identifier === told)) return;
+  told = identifier;
+  fireAndForget(
+    reportAppCampaign({
+      channel: AppCampaignChannel.Notification,
+      campaignId,
+      kind: AppCampaignEventKind.Clicked,
+    }),
   );
 }
 
@@ -33,11 +67,9 @@ export function usePushNotificationDeepLink() {
       // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy native-only module
       const Notifications: typeof import('expo-notifications') = require('expo-notifications');
 
-      const handle = (response: unknown) => {
-        const link = (
-          response as { notification?: { request?: { content?: { data?: { link?: unknown } } } } }
-        )?.notification?.request?.content?.data?.link;
-        navigateForPushLink(navigation, link);
+      const handle = (response: PushResponse) => {
+        reportTap(response);
+        navigateForPushLink(navigation, response.notification?.request?.content?.data?.link);
       };
 
       Notifications.getLastNotificationResponseAsync()

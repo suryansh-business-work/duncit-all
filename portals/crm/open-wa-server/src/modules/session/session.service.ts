@@ -59,6 +59,8 @@ import {
   IWhatsAppEngine,
   ChatSummary,
   ChatState,
+  type Group,
+  type GroupListOptions,
   type StoredChatMessageLookup,
 } from '../../engine/interfaces/whatsapp-engine.interface';
 import { createLogger } from '../../common/services/logger.service';
@@ -179,6 +181,10 @@ const ACTIVE_STATUSES = [
  * shared EngineRegistry. This service delegates those verbs one-directionally (no forwardRef), so
  * its public surface toward the controller and the feature modules is unchanged by the split.
  */
+/** One row of the group list. The fields past `linkedParentJID` are sent only when members were asked for. */
+export type SessionGroup = Pick<Group, 'id' | 'name' | 'linkedParentJID'> &
+  Partial<Pick<Group, 'participants' | 'participantsCount' | 'isAdmin' | 'announce' | 'description' | 'createdAt'>>;
+
 @Injectable()
 export class SessionService implements OnModuleDestroy, OnModuleInit, OnApplicationBootstrap, PluginSessionPort {
   private readonly logger = createLogger('SessionService');
@@ -1642,15 +1648,26 @@ export class SessionService implements OnModuleDestroy, OnModuleInit, OnApplicat
   }
 
   /** Every group for a session WITHOUT the response window, for callers that filter before paging. */
-  async listGroups(id: string): Promise<{ id: string; name: string; linkedParentJID?: string | null }[]> {
+  /** `participants` (Duncit): each group also carries its members and settings, from what the page already holds. */
+  async listGroups(id: string, options: GroupListOptions = {}): Promise<SessionGroup[]> {
     await this.findOne(id); // Verify session exists
     const engine = this.requireEngine(id);
 
-    const groups = await engine.getGroups();
+    const groups = options.participants ? await engine.getGroups(options) : await engine.getGroups();
     return groups.map(g => ({
       id: g.id,
       name: g.name,
       linkedParentJID: g.linkedParentJID,
+      ...(options.participants
+        ? {
+            participants: g.participants ?? [],
+            participantsCount: g.participantsCount,
+            isAdmin: g.isAdmin,
+            announce: g.announce,
+            description: g.description,
+            createdAt: g.createdAt,
+          }
+        : {}),
     }));
   }
 

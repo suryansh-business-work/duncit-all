@@ -16,7 +16,7 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery, ApiExtraModels, getSchemaPath } from '@nestjs/swagger';
-import { SessionService } from './session.service';
+import { SessionService, type SessionGroup } from './session.service';
 import { MAX_SESSION_ID_LENGTH, SessionIdPipe } from './session-id.pipe';
 import { MAX_SESSION_CONFIG_BYTES } from './dto/recognised-session-config.validator';
 import {
@@ -630,15 +630,26 @@ export class SessionController {
     description: 'Max groups to return (1-1000, default 1000)',
   })
   @ApiQuery({ name: 'offset', required: false, type: 'integer', description: 'Number of groups to skip (for paging)' })
+  @ApiQuery({
+    name: 'participants',
+    required: false,
+    type: Boolean,
+    description: 'true adds the members and settings WhatsApp Web already holds to each group (whatsapp-web.js).',
+  })
   async getGroups(
     @Param('sessionId', SessionIdPipe) id: string,
     @CurrentApiKey() apiKey?: ApiKey,
     @Query('limit') limit?: string,
     @Query('offset') offset?: string,
-  ): Promise<{ id: string; name: string; linkedParentJID?: string | null }[]> {
+    @Query('participants') participants?: string,
+  ): Promise<SessionGroup[]> {
     // Filtered before paging, as getChats is, so a chat-restricted key sees only its groups and
     // never a short window while an allowed group sat just past it.
-    const visible = await this.chatScope.filter(apiKey, await this.sessionService.listGroups(id), g => g.id);
+    const groups =
+      participants === 'true'
+        ? await this.sessionService.listGroups(id, { participants: true })
+        : await this.sessionService.listGroups(id);
+    const visible = await this.chatScope.filter(apiKey, groups, g => g.id);
     return paginate(visible, limit ? parseInt(limit, 10) : undefined, offset ? parseInt(offset, 10) : undefined);
   }
 

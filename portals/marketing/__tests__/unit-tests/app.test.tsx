@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import App from '../../src/App';
+import { urlConfigs } from '../../src/config/url-configs';
 import { setToken, clearToken } from '../../src/lib/session';
 import { renderWithProviders } from '../testkit';
 
@@ -27,8 +28,13 @@ vi.mock('../../src/pages/analytics-automation-page', () => ({ default: () => <di
 vi.mock('../../src/pages/contacts-page', () => ({
   default: () => <div>contacts-page</div>,
 }));
+vi.mock('../../src/pages/audiences-page', () => ({ default: () => <div>audiences-page</div> }));
+vi.mock('../../src/pages/crm-audience-page/CreateCrmAudiencePage', () => ({
+  default: () => <div>create-crm-audience-page</div>,
+}));
+// One page for both kinds of list; which kind is the route's to say.
 vi.mock('../../src/pages/target-audience-page/AudienceListsPage', () => ({
-  default: () => <div>audience-lists-page</div>,
+  default: ({ kind }: { kind: string }) => <div>audience-lists-page:{kind}</div>,
 }));
 vi.mock('../../src/pages/target-audience-page/CreateAudienceListPage', () => ({
   default: () => <div>create-audience-list-page</div>,
@@ -90,6 +96,7 @@ vi.mock('../../src/pages/reels/studio/lazy', async () => {
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   clearToken();
 });
 
@@ -106,7 +113,12 @@ describe('App routing', () => {
     ['/analytics/funnel', 'analytics-funnel-page'],
     ['/analytics/automation', 'analytics-automation-page'],
     ['/analytics/contacts', 'contacts-page'],
-    ['/audience', 'audience-lists-page'],
+    ['/audience', 'audiences-page'],
+    ['/audience/in-app', 'audience-lists-page:IN_APP'],
+    ['/audience/in-app/new', 'create-audience-list-page'],
+    ['/audience/crm', 'audience-lists-page:CRM'],
+    ['/audience/crm/new', 'create-crm-audience-page'],
+    // The wizard's old address.
     ['/audience/new', 'create-audience-list-page'],
     ['/audience/l1', 'audience-list-detail-page'],
     ['/campaigns/email', 'campaigns-page'],
@@ -170,6 +182,21 @@ describe('App routing', () => {
     setToken('tok');
     renderWithProviders(<App />, { initialEntries: [path] });
     expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  // Coupons are Loyalty's and Mail Preferences Communications' now; each signs people in itself, so no token is asked here.
+  it.each([
+    ['/coupons/c-1?tab=uses', `${urlConfigs.loyaltyUrl}/coupons/c-1?tab=uses`, 'tok'],
+    ['/coupons', `${urlConfigs.loyaltyUrl}/coupons`, ''],
+    ['/campaigns/mail-preferences', `${urlConfigs.communicationsUrl}/emails/mail-preferences`, 'tok'],
+    ['/campaigns/mail-preferences', `${urlConfigs.communicationsUrl}/emails/mail-preferences`, ''],
+  ])('sends %s on to the console it moved to (%s)', (path, target, token) => {
+    const replace = vi.fn();
+    vi.stubGlobal('location', { ...globalThis.location, replace });
+    if (token) setToken(token);
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(replace).toHaveBeenCalledWith(target);
+    expect(screen.queryByText('login-page')).not.toBeInTheDocument();
   });
 
   // The OAuth callback still lands on the old address; what it carries must survive the move.

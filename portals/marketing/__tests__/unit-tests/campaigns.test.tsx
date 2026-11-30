@@ -159,9 +159,9 @@ describe('MarketingCampaignForm', () => {
     variables: [{ name: 'app_name', description: 'Your app name.', sample: 'Duncit' }],
     unknownVariables: [] as string[],
     audienceLists: [
-      { id: 'a1', name: 'Pune regulars', member_count: 1284 },
-      { id: 'a2', name: 'Dormant', member_count: 0 },
-      { id: 'a3', name: 'The one', member_count: 1 },
+      { id: 'a1', name: 'Pune regulars', kind: 'IN_APP' as const, member_count: 1284 },
+      { id: 'a2', name: 'Dormant', kind: 'IN_APP' as const, member_count: 0 },
+      { id: 'a3', name: 'The one', kind: 'IN_APP' as const, member_count: 1 },
     ],
     busy: false,
     previewLoading: false,
@@ -206,12 +206,12 @@ describe('MarketingCampaignForm', () => {
       expect(await screen.findByTestId('campaign-reach')).toHaveTextContent('reaches nobody');
     });
 
-    it('points at Target Audience when there are no lists yet', async () => {
+    it('points at Audiences when there are no lists yet', async () => {
       renderWithProviders(
         <MarketingCampaignForm {...baseProps} audienceLists={[]} initialValues={listValues()} />,
       );
       fireEvent.mouseDown(screen.getByLabelText(/Audience list/));
-      expect(await screen.findByText(/create one under Target Audience/)).toBeInTheDocument();
+      expect(await screen.findByText(/create one under Audiences/)).toBeInTheDocument();
     });
 
     it('sends the picked list id, and omits it for other audiences', () => {
@@ -363,6 +363,15 @@ describe('CreateCampaignPage', () => {
     fireEvent.change(screen.getByLabelText(/^Email subject/), { target: { value: 'Pods live' } });
     await submitOncePreviewSettles('Send Now');
     await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('Campaign sent'));
+  });
+
+  it('says a campaign is being sent while its leads are still being written to', async () => {
+    renderCreatePage([...pageBaseMocks(), createCampaignMock({ status: 'SENDING' })]);
+    fireEvent.change(screen.getByLabelText(/^Campaign name/), { target: { value: 'Weekend launch' } });
+    fireEvent.change(screen.getByLabelText(/^Email subject/), { target: { value: 'Pods live' } });
+    await submitOncePreviewSettles('Send Now');
+    await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('Campaign is being sent. Open it to see who it reached.'));
+    expect(await screen.findByText('campaigns-list')).toBeInTheDocument();
   });
 
   // The campaign was saved but did not go out: say so, and still move on.

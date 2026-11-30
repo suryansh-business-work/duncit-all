@@ -135,7 +135,7 @@ const makeCampaignResult = (error: string | null = null): CampaignMutationResult
 });
 
 export const createCampaignMock = (
-  over: { serverError?: string | null; throwMessage?: string; throwEmpty?: boolean } = {},
+  over: { serverError?: string | null; throwMessage?: string; throwEmpty?: boolean; status?: string } = {},
 ): MockedResponse => {
   if (over.throwEmpty) {
     return {
@@ -151,12 +151,12 @@ export const createCampaignMock = (
   }
   return {
     request: { query: CREATE_MARKETING_CAMPAIGN, variables: () => true },
-    result: { data: { createMarketingCampaign: makeCampaignResult(over.serverError ?? null) } },
+    result: { data: { createMarketingCampaign: { ...makeCampaignResult(over.serverError ?? null), ...(over.status ? { status: over.status } : {}) } } },
   };
 };
 
 export const sendCampaignMock = (
-  over: { serverError?: string | null; throwMessage?: string; throwEmpty?: boolean } = {},
+  over: { serverError?: string | null; throwMessage?: string; throwEmpty?: boolean; status?: string } = {},
 ): MockedResponse => {
   if (over.throwEmpty) {
     return {
@@ -172,6 +172,6 @@ export const sendCampaignMock = (
   }
   return {
     request: { query: SEND_MARKETING_CAMPAIGN, variables: () => true },
-    result: { data: { sendMarketingCampaign: makeCampaignResult(over.serverError ?? null) } },
+    result: { data: { sendMarketingCampaign: { ...makeCampaignResult(over.serverError ?? null), ...(over.status ? { status: over.status } : {}) } } },
   };
 };

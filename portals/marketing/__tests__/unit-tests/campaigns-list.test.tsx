@@ -376,6 +376,13 @@ describe('MarketingCampaignsPage', () => {
     await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('Campaign sent'));
   });
 
+  it('says a campaign to leads is being sent, rather than that it was', async () => {
+    __setTableRows([makeCampaignRow({ campaign_id: 'c9', name: 'Past' })]);
+    renderPage([listsMock(), sendCampaignMock({ status: 'SENDING' })]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Send campaign now' }));
+    await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('Campaign is being sent. Open it to see who it reached.'));
+  });
+
   it('reports a server-side send error and a thrown send error', async () => {
     __setTableRows([makeCampaignRow({ campaign_id: 'c9', name: 'Past' })]);
     renderPage([

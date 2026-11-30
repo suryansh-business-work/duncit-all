@@ -153,7 +153,8 @@ provider's per-million prices in Settings for the cost column.
 | `INJECTION_SUSPECTED` | The text looked like an injected instruction; if it is really what you want saved, confirm and let the AI retry with `mcp_guard: "warn"` |
 | "Token was issued for another connector" | Each console URL is a separate connection; the gateway token works everywhere |
 | Redirect host not trusted | MCP manager → Settings → Trusted redirect hosts |
-| Uploading a big file fails ("longer than … characters") | A call carries at most about 10 MB of base64 (`platform_upload_image_to_imagekit`), and most AI apps cannot write that much. Ask for an upload link (`uploads_create_upload_link`): the AI gives you a link and a curl command to send the file yourself; a public https file can be imported with `uploads_import_upload_from_url` |
+| Uploading a big file fails ("longer than … characters") | Use `uploads_upload_file`: ChatGPT can pass a file from the chat as `file` and the server downloads it, a public https link goes in `file_url`, and content in `file_base64` (about 10 MB a call). Bigger, or too long for the AI to write in one call: `uploads_start_chunked_upload`, then `uploads_upload_file_chunk` for each part, then `uploads_complete_chunked_upload` (up to 300 MB). Last resort: an upload link (`uploads_create_upload_link`), which the AI gives you with a curl command |
+| The AI says it cannot reach server.duncit.com/upload | Its sandbox has no internet access; the server is fine. Ask it to use `uploads_upload_file` (the file travels inside the call). Reconnect the Duncit connector once if the AI does not see that tool |
 
 Developers: `server/src/microservices/mcp/README.md`. Built on the official MCP
 TypeScript SDK v2 (github.com/modelcontextprotocol); serves protocol revision

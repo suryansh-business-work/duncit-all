@@ -51,6 +51,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // An employee's requested salary account in full, with a signed link to the
   // private cheque or passbook they uploaded. HR checks it in the console only.
   ['hrBankChangeRequest', 'returns a full bank account number and a signed link to a private bank document'],
+  // uploads_upload_file sends this one itself, so a second tool for the same thing would only confuse.
+  ['uploadFileContent', 'called by uploads_upload_file'],
+  // A signed link to a private upload: a person opens it in the Uploads console.
+  ['uploadedFileAccessLink', 'returns a signed link to a private file'],
   // A signed link to a buyer's private bank screenshot or statement.
   ['failedPaymentEvidenceLink', 'returns a signed link to private payment evidence'],
   // Security Verification. The screen's own operations belong to the person who

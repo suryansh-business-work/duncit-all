@@ -101,7 +101,7 @@ describe('platform_upload_image_to_imagekit — the base64 file argument', () =>
     const error = failure(() => call({ fileBase64: 'A'.repeat(MAX_BASE64_FILE_CHARS + 1) }));
     expect(error.code).toBe('INVALID_ARGUMENTS');
     expect(error.message).toBe(
-      'fileBase64 is longer than 14000000 characters (a file of about 10 MB). Send a bigger file with an upload link (uploads_create_upload_link) instead.'
+      'fileBase64 is longer than 14000000 characters (a file of about 10 MB). Send a bigger file in parts (uploads_start_chunked_upload) or with an upload link (uploads_create_upload_link) instead.'
     );
   });
 

@@ -123,13 +123,16 @@ Every call: at most **256 KB** of arguments, **20,000 characters** per string
 | Tool | Exception |
 |---|---|
 | `platform_upload_image_to_imagekit` | `fileBase64` up to **14,000,000 characters** (a file of about 10 MB) in a call of up to 15 MB. Only the base64 alphabet, `=` padding at the end, optionally after `data:<mime>;base64,` — anything else is refused. The injection guard skips it (it is decoded into a file, never kept as text); every other argument of the same call keeps the usual limits and the guard. The schema the model sees carries the real `maxLength`. |
+| `uploads_upload_file` | `file_base64`, the same way. |
+| `uploads_upload_file_chunk` | `chunk_base64`, the same way: one part of a chunked upload. |
 | `mcp_call_tool` (gateway) | Its `arguments` are measured by the tool it calls, which runs the whole pipeline again under its own limits; the call itself is held to 16 MB. So the gateway carries a 10 MB file to the upload tool and still refuses 20,001 characters or 257 KB to every other tool. |
 
 The HTTP body may be 17 MB (`MAX_REQUEST_BYTES`; nginx on the MCP host allows
 25 MB). The bearer token is checked before the body is parsed, so nobody
 without a token gets a body of that size read. A file bigger than about 10 MB,
-or one the AI cannot write out as base64, goes up through an upload link
-(`uploads_create_upload_link`) instead.
+or one the AI cannot write out in one call, is sent in parts
+(`uploads_start_chunked_upload`); an upload link
+(`uploads_create_upload_link`) is the last resort.
 
 ## Rate limits
 
@@ -243,7 +246,10 @@ UPLOADS_MANAGER, the backfill SUPER_ADMIN).
 | `uploads_uploads_browse` | `uploadsBrowse` | Folders and files under a `path` (default `/`), `store` IMAGEKIT / VPS, `search`, `limit` up to 500. |
 | `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
 | `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
-| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`). |
+| `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url`, `file_base64`, or `signed_url: true`. Listed on the gateway itself, because a client passes a file only to a tool it sees directly. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
+| `uploads_start_chunked_upload`, `uploads_upload_file_chunk`, `uploads_complete_chunked_upload`, `uploads_cancel_chunked_upload` | `startChunkedUpload`, … | A file in parts, up to 300 MB in 2 hours. Parts in any order; completing twice answers with the same file. |
+| `uploads_upload_session` | `uploadSession` | Your own link or chunked upload: status, missing parts and, once done, the stored file. |
+| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`) for AUTO + PUBLIC; choosing a store or PRIVATE needs the write roles. |
 | `uploads_import_upload_from_url` | `importUploadFromUrl` | The server fetches a public https file (SSRF-safe) and stores it. |
 | `uploads_delete_uploaded_file` | `deleteUploadedFile` | Destructive: needs `reason` and `mcp_confirm`. |
 | `uploads_rescan_uploaded_file` | `rescanUploadedFile` | Runs the AI image scan again. |
@@ -258,12 +264,15 @@ Media Organizer (`platform_media_organizer_runs`, `platform_media_organizer_file
 `platform_import_remote_media_to_imagekit`, `platform_start_video_compression`,
 `platform_video_compression_job`).
 
-Putting a file up: a public https file → `uploads_import_upload_from_url`; base64 the AI really holds →
-`platform_upload_image_to_imagekit` (up to about 10 MB, see Input limits); anything bigger, or a file the
-AI cannot write out (a chat model rarely manages more than ~15 KB of base64 in one call) →
-`uploads_create_upload_link`. Files over ImageKit's 20 MiB go to the VPS store by themselves (`fileId`
-`vps:…`, `thumbnailUrl` null). The gateway and the `uploads`, `admin` and `tech` connector instructions
-carry the same guidance (`UPLOADS_RULE`).
+Putting a file up: `uploads_upload_file` first. An upload link asks the client to POST to
+server.duncit.com, and a chat's own sandbox usually has no internet (30 Nov 2026: ChatGPT was handed a
+valid link and no request ever reached nginx), so it is the last resort. `storage` is AUTO (ImageKit up
+to 20 MiB, the VPS above), VPS (always) or IMAGEKIT; `visibility` is PUBLIC or PRIVATE. Every managed
+upload is checked against its real bytes (`upload/fileSignature.ts`), de-duplicated by sha-256 and
+recorded before it is answered (`uploadedFile/uploadedFile.store.ts`), and answers `public_url`, the
+permanent address. `uploadFileContent` and `uploadedFileAccessLink` (a signed link to a private file) are
+not tools of their own (`denylist.ts`). The gateway and the `uploads`, `admin` and `tech` connector
+instructions carry the same guidance (`UPLOADS_RULE`).
 
 ### Venue-offer pricing switches (derived from GraphQL)
 

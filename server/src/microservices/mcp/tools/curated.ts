@@ -24,6 +24,7 @@ import { moveCrmLeadsTool } from './crm/lead-move.tools';
 import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
+import { uploadFileTool } from './uploads/upload-file.tool';
 import type { CuratedTool } from './tool.types';
 
 /** Every hand-written tool. The rest of the catalog is derived from the API (catalog/build.ts). */
@@ -61,4 +62,6 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialPostMediaTool,
   getSocialPostsMediaBatchTool,
   getSocialVideoFramesTool,
+  // Uploads: one file from this chat, a link or base64, into the store the person chose.
+  uploadFileTool,
 ];

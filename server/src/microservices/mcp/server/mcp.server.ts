@@ -60,12 +60,12 @@ const UPLOADS_ENDPOINTS: ReadonlySet<string> = new Set(['uploads', 'admin', 'tec
 
 /**
  * How an agent finds its way round the Uploads console, and how it puts a file
- * up. A chat model can rarely write more than a few kilobytes of base64 in one
- * call, so anything bigger goes through a one-time upload link the person uses
- * themselves (or a server-side import of a public link) — never a guess.
+ * up. A chat's own sandbox usually cannot reach the internet, so an upload link
+ * is the last resort, not the first: the file rides inside the call
+ * (uploads_upload_file, or in parts), or the server fetches it.
  */
 export const UPLOADS_RULE =
-  'Uploads: to explore, start with uploads_uploads_dashboard (totals by store, kind, surface and source, uploads per day, top uploaders, disk and AI scan), then uploads_uploads_browse (the folders and files under a path, ImageKit or VPS) or uploads_uploaded_files_table (filter by store, kind, status, source, surface, folder, uploader and date), and open one file with uploads_uploaded_file (its record, AI scan and full history: who, when and from where). To put a file up: a public https file — uploads_import_upload_from_url; a file you really hold as base64 — platform_upload_image_to_imagekit (fileBase64, up to about 10 MB); anything over about 15 KB or that you cannot write out in full — uploads_create_upload_link, then give the user its upload_url and curl_example to send the file themselves. Files over 20 MB go to the VPS store by themselves (fileId vps:…, no thumbnail). uploads_rescan_uploaded_file runs the AI scan again. Deleting a file (uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user\'s OK every time. Never make up a file, a URL or a link.';
+  'Uploads: to explore, start with uploads_uploads_dashboard (totals by store, kind, surface and source, uploads per day, top uploaders, disk and AI scan), then uploads_uploads_browse (the folders and files under a path, ImageKit or VPS) or uploads_uploaded_files_table (filter by store, kind, status, source, surface, folder, uploader and date), and open one file with uploads_uploaded_file (its record, AI scan and full history: who, when and from where). To put a file up, call uploads_upload_file with exactly one source: file (a file attached to or generated in this chat, on clients that can pass files, such as ChatGPT), file_url (a public https link; the same as uploads_import_upload_from_url), or file_base64 (the whole file, up to about 10 MB). A path such as /mnt/data/… is on YOUR side and means nothing to the server: pass the file itself. If you cannot write the base64 in one call, send the file in parts: uploads_start_chunked_upload, uploads_upload_file_chunk for each part (cut the file into parts first, then encode each), uploads_complete_chunked_upload; uploads_upload_session says which parts are missing. Only when none of these works: uploads_create_upload_link — if your own sandbox can reach the internet, send the file with its curl_example; otherwise give the user its upload_url and curl_example. An upload_url is the way in, never the file\'s address: afterwards uploads_upload_session gives the stored file. storage picks where it is kept: AUTO (ImageKit, files over 20 MB go to the VPS store), VPS (always the VPS) or IMAGEKIT. visibility PRIVATE keeps it behind signed links, and is right for anything personal or confidential. Give the user public_url, the permanent address; social_media_ready says whether Instagram and Facebook publishing can use it. uploads_rescan_uploaded_file runs the AI scan again. Deleting a file (uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user\'s OK every time. Never make up a file, a URL or a link.';
 
 /**
  * Who pays for a reel's AI work. Reel Studio's own editor, ideas, scripts,
@@ -117,6 +117,7 @@ export function createMcpServer(session: CallSession): Server {
         description: tool.description,
         inputSchema: tool.inputSchema,
         annotations: annotationsFor(tool),
+        ...(tool.source === 'curated' && tool.meta ? { _meta: { ...tool.meta } } : {}),
       })),
     })
   );

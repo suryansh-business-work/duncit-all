@@ -62,6 +62,8 @@ export interface CuratedTool extends ToolBase {
   listedOn: readonly string[];
   /** When the derived MCP annotations would mislead (a tool that calls other tools). */
   annotations?: ToolAnnotationOverrides;
+  /** Sent as the tool's `_meta`: hints one AI client understands and the others ignore. */
+  meta?: Readonly<Record<string, unknown>>;
   /** Validates its own arguments (meta parameters already removed), then does the work. */
   run(context: ToolContext, args: Record<string, unknown>): Promise<unknown>;
 }

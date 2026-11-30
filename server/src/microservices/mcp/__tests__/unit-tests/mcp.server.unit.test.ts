@@ -135,12 +135,14 @@ describe('instructionsFor', () => {
     for (const endpoint of ['marketing', 'finance', 'pods']) expect(instructionsFor(endpoint)).not.toContain('Uploads:');
   });
 
-  it('makes the uploads rule start from the dashboard, send big files by link and ask before deleting', () => {
+  it('makes the uploads rule start from the dashboard, send the file in the call before a link, and ask before deleting', () => {
     expect(UPLOADS_RULE).toMatch(/uploads_uploads_dashboard.*uploads_uploads_browse.*uploads_uploaded_files_table.*uploads_uploaded_file\b/);
     expect(UPLOADS_RULE).toContain('uploads_import_upload_from_url');
-    expect(UPLOADS_RULE).toContain('platform_upload_image_to_imagekit (fileBase64, up to about 10 MB)');
-    expect(UPLOADS_RULE).toContain('uploads_create_upload_link, then give the user its upload_url and curl_example');
-    expect(UPLOADS_RULE).toContain('Files over 20 MB go to the VPS store');
+    expect(UPLOADS_RULE).toMatch(/uploads_upload_file with exactly one source: file .*file_url .*file_base64/);
+    expect(UPLOADS_RULE).toMatch(/uploads_start_chunked_upload, uploads_upload_file_chunk .*uploads_complete_chunked_upload/);
+    expect(UPLOADS_RULE).toMatch(/Only when none of these works: uploads_create_upload_link/);
+    expect(UPLOADS_RULE).toContain("An upload_url is the way in, never the file's address");
+    expect(UPLOADS_RULE).toContain('files over 20 MB go to the VPS store');
     expect(UPLOADS_RULE).toContain("uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user's OK every time");
     expect(UPLOADS_RULE).toContain('Never make up a file, a URL or a link.');
   });

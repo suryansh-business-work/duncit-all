@@ -3,7 +3,7 @@
  * publish, members, pods), the pods that used an offer and the dashboard.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { configure, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route } from 'react-router';
 import { OfferDashboardPage, OfferPage, OfferPodsPage, OffersPage } from '../../src/pages/commission-offers';
 import {
@@ -55,6 +55,9 @@ vi.mock('react-chartjs-2', () => ({
   ),
 }));
 
+// Under coverage a page with three tables renders slowly.
+configure({ asyncUtilTimeout: 5000 });
+
 const asWriter = () => {
   userContextControls.user = { roles: ['LOYALTY_MANAGER'] };
 };
@@ -68,6 +71,11 @@ beforeEach(() => {
 });
 
 const cells = (field: string) => screen.getAllByTestId(`cell-${field}`).map((cell) => cell.textContent);
+/** A write disables the buttons until it has finished, after the page already shows its result: click once it has. */
+const clickWhenReady = async (testId: string) => {
+  await waitFor(() => expect(screen.getByTestId(testId)).toBeEnabled());
+  fireEvent.click(screen.getByTestId(testId));
+};
 const tile = (label: string) => screen.getAllByTestId('stat-card').find((card) => within(card).queryByText(label)) as HTMLElement;
 
 describe('OffersPage', () => {
@@ -101,7 +109,8 @@ describe('OffersPage', () => {
   });
 });
 
-describe('OfferPage', () => {
+// Each of these runs several writes, one after the other.
+describe('OfferPage', { timeout: 20_000 }, () => {
   const page = (id: string, mocks: unknown[]) =>
     renderWithProviders(<OfferPage />, {
       mocks: [offerCurrencyMock(), offerStatsMock({ offer_id: id, months: 12 }), ...mocks] as never,
@@ -143,10 +152,13 @@ describe('OfferPage', () => {
     ]);
     expect(await screen.findByRole('heading', { name: 'Diwali zero commission' })).toBeInTheDocument();
     typeName('Renamed');
-    fireEvent.click(screen.getByTestId('offer-save'));
+    await clickWhenReady('offer-save');
+    // The saved name is the page's title: the form has been reset to it.
+    expect(await screen.findByRole('heading', { name: 'Renamed' })).toBeInTheDocument();
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Offer saved'));
+    await waitFor(() => expect(screen.getByTestId('offer-save')).toBeEnabled());
     typeName('Taken');
-    fireEvent.click(screen.getByTestId('offer-save'));
+    await clickWhenReady('offer-save');
     expect(await screen.findByText('That name is taken')).toBeInTheDocument();
   });
 
@@ -163,17 +175,17 @@ describe('OfferPage', () => {
       writeMock(SET_COMMISSION_OFFER_STATUS, { id: 'off-1', status: 'ENDED' }, at('ENDED', 'ENDED')),
     ]);
     confirmAnswer.value = false;
-    fireEvent.click(await screen.findByTestId('offer-publish'));
+    await clickWhenReady('offer-publish');
     await waitFor(() => expect(screen.getByText('Draft')).toBeInTheDocument());
     expect(notifySuccess).not.toHaveBeenCalled();
     confirmAnswer.value = true;
-    fireEvent.click(screen.getByTestId('offer-publish'));
-    fireEvent.click(await screen.findByTestId('offer-pause'));
-    fireEvent.click(await screen.findByTestId('offer-resume'));
-    fireEvent.click(await screen.findByTestId('offer-end'));
+    await clickWhenReady('offer-publish');
+    await clickWhenReady('offer-pause');
+    await clickWhenReady('offer-resume');
+    await clickWhenReady('offer-end');
     expect(await screen.findByText('Ended')).toBeInTheDocument();
     expect(screen.queryByTestId('offer-end')).toBeNull();
-    expect(notifySuccess).toHaveBeenLastCalledWith('Offer ended');
+    await waitFor(() => expect(notifySuccess).toHaveBeenLastCalledWith('Offer ended'));
   });
 
   it('deletes a draft and goes back to the list; a refusal stays on the page', async () => {
@@ -183,9 +195,9 @@ describe('OfferPage', () => {
       writeMock(DELETE_COMMISSION_OFFER, { id: 'off-1' }, {}, 'Only a draft can be deleted.'),
       writeMock(DELETE_COMMISSION_OFFER, { id: 'off-1' }, { deleteCommissionOffer: true }),
     ]);
-    fireEvent.click(await screen.findByTestId('offer-delete'));
+    await clickWhenReady('offer-delete');
     expect(await screen.findByText('Only a draft can be deleted.')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('offer-delete'));
+    await clickWhenReady('offer-delete');
     expect(await screen.findByTestId('offers-list')).toBeInTheDocument();
   });
 
@@ -201,11 +213,12 @@ describe('OfferPage', () => {
     ]);
     fireEvent.click(await screen.findByTestId('offer-add-members'));
     fireEvent.click(await screen.findByLabelText('All hosts (12)'));
-    fireEvent.click(screen.getByTestId('add-members-confirm'));
+    await clickWhenReady('add-members-confirm');
     expect(await screen.findByText('This offer has ended. Nobody can be added to it.')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('add-members-confirm'));
+    await clickWhenReady('add-members-confirm');
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('10 added, out of 12 matched'));
-    fireEvent.click(screen.getByTestId('offer-add-members'));
+    await waitFor(() => expect(screen.queryByTestId('add-members-form')).toBeNull());
+    await clickWhenReady('offer-add-members');
     fireEvent.click(within(await screen.findByTestId('add-members-form')).getByText('Cancel'));
     await waitFor(() => expect(screen.queryByTestId('add-members-form')).toBeNull());
   });

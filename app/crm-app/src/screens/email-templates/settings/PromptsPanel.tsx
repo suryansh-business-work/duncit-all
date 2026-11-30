@@ -113,12 +113,7 @@ export function PromptsPanel() {
           danger
           busy={busy?.action === 'reset'}
           onConfirm={() =>
-            fireAndForget(
-              reset(resetting.key),
-              logs.mobileApp,
-              'crm-app/EmailPromptsPanel',
-              'reset',
-            )
+            fireAndForget(reset(resetting.key), logs.crmApp, 'crm-app/EmailPromptsPanel', 'reset')
           }
           onCancel={() => setResetting(null)}
           testID="prompt-reset-dialog"

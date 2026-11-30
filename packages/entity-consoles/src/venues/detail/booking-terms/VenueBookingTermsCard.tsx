@@ -11,7 +11,9 @@ import { ADMIN_VENUE_BOOKING_TERMS } from './queries';
 /**
  * What each booking at this venue is worth — agreed once booked, still on the
  * table while the host and the venue negotiate: the venue's amount (paid in
- * full), Duncit's commission on top, and what the host pays — with the ask
+ * full), Duncit's commission — inside the agreed price or on top, as the
+ * booking's frozen pricing switches say, with its GST the same way — and
+ * what the host pays — with the ask
  * behind it (guests, what the venue provides, the note), the round it is on,
  * whose move it is and when the answer is due. Read-only.
  */
@@ -47,9 +49,12 @@ export default function VenueBookingTermsCard({ venueId }: Readonly<{ venueId: s
                 <Typography variant="caption" sx={{ display: 'block' }}>
                   {[
                     `${t('availability.offers.venuePayout')} ${rupees(row.venue_payout)}`,
-                    `${t('availability.offers.duncitFee')} ${rupees(row.platform_fee)}`,
+                    `${row.commission_inclusive ? t('availability.offers.duncitFeeIncluded') : t('availability.offers.duncitFee')} ${rupees(row.platform_fee)}`,
                     `${t('availability.offers.hostTotal')} ${rupees(row.total)}`,
                   ].join(' · ')}
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+                  {row.gst_inclusive ? t('availability.offers.gstIncluded') : t('availability.offers.gstOnTop')}
                 </Typography>
                 <BookingTermsAsk row={row} />
               </Box>

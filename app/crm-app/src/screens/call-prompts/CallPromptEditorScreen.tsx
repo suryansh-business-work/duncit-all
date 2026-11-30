@@ -122,7 +122,7 @@ export function CallPromptEditorScreen() {
         cancelLabel={t('shell.common.cancel')}
         danger
         busy={deleting}
-        onConfirm={() => fireAndForget(remove(), logs.mobileApp, SCOPE, 'delete')}
+        onConfirm={() => fireAndForget(remove(), logs.crmApp, SCOPE, 'delete')}
         onCancel={() => setConfirming(false)}
         testID="prompt-delete-dialog"
       />

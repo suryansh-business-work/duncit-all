@@ -41,7 +41,7 @@ export const useLocaleStore = create<LocaleState>((set) => ({
       for (const row of publicTranslations) catalogue[row.key] = row.value;
       set({ locale, isRtl: chosen?.is_rtl ?? false, catalogue });
     } catch (error) {
-      logs.mobileApp.warn('crm-app', 'locale-load', {
+      logs.crmApp.warn('crm-app', 'locale-load', {
         error,
         msg: 'Server translations unavailable; bundled copy in use',
       });

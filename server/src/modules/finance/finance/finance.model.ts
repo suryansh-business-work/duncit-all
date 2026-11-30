@@ -19,6 +19,11 @@ export interface IFinanceSettings extends Document {
   default_host_commission_pct: number;
   default_venue_share_pct: number;
   default_venue_commission_pct: number;
+  // Venue-offer pricing defaults (finance/pricingInclusion): an amount offered
+  // for a venue already includes the venue's GST / Duncit's venue commission.
+  // A venue's or host's own switch wins; true for both since 2026-11-29.
+  venue_gst_inclusive: boolean;
+  venue_commission_inclusive: boolean;
   default_product_commission_pct: number;
   // Club-admin cut % (0–10) taken off every pod's pool after GST + platform fee,
   // before the venue/host split — counts as Duncit revenue (disbursed later).
@@ -209,6 +214,8 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     default_host_commission_pct: { type: Number, default: 10, min: 0, max: 100 },
     default_venue_share_pct: { type: Number, default: 90, min: 0, max: 100 },
     default_venue_commission_pct: { type: Number, default: 10, min: 0, max: 100 },
+    venue_gst_inclusive: { type: Boolean, default: true },
+    venue_commission_inclusive: { type: Boolean, default: true },
     default_product_commission_pct: { type: Number, default: 5, min: 0, max: 100 },
     default_club_admin_pct: { type: Number, default: 3, min: 0, max: 10 },
     default_backout_deduction_pct: { type: Number, default: 0, min: 0, max: 100 },

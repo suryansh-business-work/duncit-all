@@ -75,7 +75,7 @@ export function AttachmentsCard({ attachments, onAdd, onRemove }: Readonly<Props
             role="link"
             color="$accentText"
             numberOfLines={1}
-            onPress={() => fireAndForget(Linking.openURL(asset.url), logs.mobileApp, SCOPE, 'open')}
+            onPress={() => fireAndForget(Linking.openURL(asset.url), logs.crmApp, SCOPE, 'open')}
             testID={`attachment-open-${index}`}
           >
             {assetLabel(asset)}
@@ -91,7 +91,7 @@ export function AttachmentsCard({ attachments, onAdd, onRemove }: Readonly<Props
       ))}
       <DuncitButton
         label={busy ? t('crm.emailTemplates.uploading') : t('crm.emailTemplates.addFile')}
-        onPress={() => fireAndForget(add(), logs.mobileApp, SCOPE, 'add')}
+        onPress={() => fireAndForget(add(), logs.crmApp, SCOPE, 'add')}
         variant="outline"
         loading={busy}
         icon={<MaterialIcons name="attach-file" size={18} color={theme.accentText?.val} />}

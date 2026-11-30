@@ -2321,6 +2321,7 @@
       "description": "The licence Reel Studio renders videos under",
       "docUrl": "https://www.remotion.pro",
       "usedIn": [
+        "server/src/modules/ai/reel/reel.export.cloud.ts",
         "server/src/modules/platform/settings/settings.service.ts"
       ],
       "fields": [
@@ -2336,6 +2337,7 @@
             "required": true
           },
           "usedIn": [
+            "server/src/modules/ai/reel/reel.export.cloud.ts",
             "server/src/modules/platform/settings/settings.service.ts"
           ]
         }

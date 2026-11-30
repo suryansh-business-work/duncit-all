@@ -789,9 +789,16 @@ describe('offerCalendarPicks', () => {
 
 describe('offer documents', () => {
   it('carries each host-side operation, asking for the full price breakdown at both ends of the guests', () => {
-    expect(VENUE_OFFER_QUOTE_SDL).toContain('venueOfferQuote(venue_id: $venue_id, offer: $offer)');
+    // The lead host's own pricing switches price the preview; older callers omit it.
+    expect(VENUE_OFFER_QUOTE_SDL).toContain('$host_user_id: ID)');
+    expect(VENUE_OFFER_QUOTE_SDL).toContain('venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id)');
     expect(VENUE_OFFER_QUOTE_SDL).toContain('platform_fee');
     expect(VENUE_OFFER_QUOTE_SDL).toContain('quote_min {');
+    // Each quote says whether its GST and Duncit's fee sit inside the quoted price.
+    for (const field of ['quoted_price', 'gst_inclusive', 'commission_inclusive']) {
+      expect(VENUE_OFFER_QUOTE_SDL).toContain(field);
+      expect(POD_VENUE_OFFER_SDL).toContain(field);
+    }
     expect(VENUE_OFFER_CALENDAR_SDL).toContain('venueOfferCalendar(');
     expect(POD_VENUE_OFFER_SDL).toContain('podVenueOffer(pod_id: $pod_id)');
     expect(POD_VENUE_OFFER_SDL).toContain('counter {');

@@ -94,3 +94,24 @@ describe('SHELL_FOOD_TAX_SLICE', () => {
     for (const key of foodTaxKeys) expect(slice[key]).toBe(shell[key]);
   });
 });
+
+describe('UPLOADS_CONSOLE_CATALOGUE', () => {
+  it('carries the moved screens’ words under their own keys, and only the crop labels of Admin’s categories', () => {
+    const uploads = flattenCatalogue(bundles.UPLOADS_CONSOLE_CATALOGUE);
+    const admin = flattenCatalogue(bundles.ADMIN_BUNDLE);
+    const tech = flattenCatalogue(bundles.TECH_BUNDLE);
+    const keysUnder = (source: Record<string, string>, prefix: string) =>
+      Object.keys(source)
+        .filter((key) => key.startsWith(prefix))
+        .sort();
+
+    expect(keysUnder(uploads, 'admin.categories.')).toEqual([
+      'admin.categories.iconHeight',
+      'admin.categories.iconWidth',
+    ]);
+    expect(keysUnder(uploads, 'admin.uploads.')).toEqual(keysUnder(admin, 'admin.uploads.'));
+    expect(keysUnder(uploads, 'tech.mediaOrganizer.')).toEqual(keysUnder(tech, 'tech.mediaOrganizer.'));
+    for (const key of keysUnder(uploads, 'admin.')) expect(uploads[key]).toBe(admin[key]);
+    for (const key of keysUnder(uploads, 'tech.')) expect(uploads[key]).toBe(tech[key]);
+  });
+});

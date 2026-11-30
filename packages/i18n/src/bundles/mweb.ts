@@ -2705,7 +2705,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         modelLabel: 'How you pay the venue',
         modelHint: 'Per guest, per hour, or one flat price',
         rateLabel: 'Amount you offer',
-        rateHint: "The venue's price rules, fees and GST are added on top, with Duncit's fee.",
+        rateHint:
+          "The venue's price rules and fees are added. Its GST and Duncit's fee are inside this amount or added on top — the price below shows which.",
         // The quote card when the host asks for the venue free: no money, an answer still needed.
         freeQuote: 'Free venue: the venue is paid nothing for this booking. It still accepts or declines it, and free bookings cannot be countered.',
         model: {
@@ -2749,6 +2750,11 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         pets: 'Pet fee',
         taxes: 'GST ({pct}%)',
         duncitFee: 'Duncit fee ({pct}%)',
+        // Parts the offered price already includes (venue-offer pricing switches).
+        taxesIncluded: 'GST ({pct}%), included',
+        duncitFeeIncluded: 'Duncit fee ({pct}%), included',
+        venueReceives: 'Venue receives',
+        includedTitle: 'Already in the total',
         total: 'Total venue cost',
         deposit: 'Refundable deposit {amount}, paid at the venue. It is not part of this total.',
       },
@@ -3312,6 +3318,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       freeCompleted: 'Pod completed.',
       freeCompleteHint:
         'This pod’s photos and videos are the ones added on the Upload Pod Media page — yours and your guests’. It is a free pod, so completing it pays nothing out.',
+      // Under the venue's side of the settlement when its booking was priced with
+      // Duncit's fee inside (venue-offer pricing switches). `shell.hostShare` says the same.
+      venueFeeIncluded:
+        'This booking’s price already includes Duncit’s fee, so the fee comes out of the agreed amount and out of any extra charges — the venue is paid the rest.',
     },
     // The venue's final bill at Complete Pod — @duncit/utils' venue-bill.ts.
     // `shell.venueBill` must stay word-for-word identical: the same builder
@@ -3329,7 +3339,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       billUploadRequired: "Upload the venue's final bill",
       extra: 'Extra charges on the bill (optional)',
       extraHint:
-        "Anything the venue charged beyond the agreed amount. Paid on top, with Duncit's fee, once Finance approves it against the bill.",
+        "Anything the venue charged beyond the agreed amount. Paid once Finance approves it against the bill, with Duncit's fee taken the way the booking was priced: inside the amount or on top.",
       extraInvalid: 'Enter the extra charges as an amount from 0 to 1000000',
       extraCharges: 'Extra charges',
       viewBill: 'View bill',
@@ -5643,6 +5653,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         conflict: 'Your order is still being set up. Please try again in a moment.',
         rateLimited: 'Too many attempts. Please wait a moment and try again.',
         forbidden: 'This order link is not valid.',
+        ownVenue: 'You cannot order from your own venue.',
         badRequest: 'We could not confirm this payment. If money was deducted, it will show here shortly.',
         notFound: 'We could not find this order.',
         generic: 'Something went wrong with your order. Please try again.',
@@ -5850,6 +5861,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       hostShareHint: 'Your payout from every completed pod',
       hostCategories: 'Your Categories',
       hostCategoriesHint: 'Categories you host, and applying for more',
+      hostOfferPricing: 'Venue Offer Pricing',
+      hostOfferPricingHint: 'Whether your venue offers include GST and Duncit’s commission',
       yourClubs: 'Your Clubs',
       yourClubsHint: 'The clubs you run, their pods and pages',
       podMonitoring: 'Pod Monitoring (AI)',

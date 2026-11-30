@@ -26,8 +26,8 @@ export function WhatsAppBrowser({ top }: Readonly<{ top: ReactElement }>) {
   const { list } = browser;
 
   const refresh = () => {
-    fireAndForget(list.refresh(), logs.mobileApp, SCOPE, 'refresh');
-    fireAndForget(useWaExtraction.getState().load(), logs.mobileApp, SCOPE, 'extraction');
+    fireAndForget(list.refresh(), logs.crmApp, SCOPE, 'refresh');
+    fireAndForget(useWaExtraction.getState().load(), logs.crmApp, SCOPE, 'extraction');
   };
 
   return (

@@ -66,7 +66,7 @@ export function PermissionsCard() {
               <DuncitButton
                 label={t('crmApp.settings.allow')}
                 onPress={() =>
-                  fireAndForget(allow(group), logs.mobileApp, 'crm-app/PermissionsCard', 'allow')
+                  fireAndForget(allow(group), logs.crmApp, 'crm-app/PermissionsCard', 'allow')
                 }
                 size="sm"
                 variant="soft"

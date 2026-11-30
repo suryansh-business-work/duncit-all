@@ -210,13 +210,42 @@ describe('CreatePodPage saving and moderating', () => {
 });
 
 describe('CreatePodPage from "Pick This Venue for Pod"', () => {
+  const padel = { super_category_id: 's1', category_id: 'c1', sub_category_id: 'u1', super_category_name: 'For You', category_name: 'Sports', sub_category_name: 'Padel' };
+  const yoga = { ...padel, sub_category_id: 'u2', sub_category_name: 'Yoga' };
+  const cricket = { ...padel, sub_category_id: 'u3', sub_category_name: 'Cricket' };
+  const pickAt = (venueCategories: object[]) => ({
+    data: hostOptions({
+      publicVenues: [{ id: 'v1', location_id: 'loc2', locality: '', venue_categories: venueCategories }],
+      myHost: { status: 'APPROVED', is_active: true, host_categories: [padel, yoga] },
+    }),
+    loading: false,
+    error: undefined,
+  });
+
   it('opens a new physical pod at the picked venue, in its city, with the venue kept on offer', () => {
-    h.options = { data: hostOptions({ publicVenues: [{ id: 'v1', location_id: 'loc2', locality: '' }] }), loading: false, error: undefined };
+    h.options = pickAt([padel, yoga]);
     page(`/create-pod/${DRAFT_ID}?pick_venue=v1`);
     expect(h.stepper?.initialValues).toMatchObject({ pod_mode: 'PHYSICAL', venue_id: 'v1', location_id: 'loc2' });
     expect(h.stepper?.initialStep).toBe(0);
     expect(h.stepper?.pickedVenueId).toBe('v1');
     expect(h.stepper?.pinnedVenueId).toBe('v1');
+    expect(h.stepper?.hostCategories).toEqual([padel, yoga]);
+  });
+
+  it('offers only the host categories the venue hosts, and picks a lone one', () => {
+    h.options = pickAt([yoga]);
+    page(`/create-pod/${DRAFT_ID}?pick_venue=v1`);
+    expect(h.stepper?.hostCategories).toEqual([yoga]);
+    expect(h.stepper?.initialStep).toBe(1);
+    expect(h.stepper?.initialValues.host_category_key).toBeTruthy();
+  });
+
+  it('ignores a venue that hosts none of the host categories — every category stays on offer', () => {
+    h.options = pickAt([cricket]);
+    page(`/create-pod/${DRAFT_ID}?pick_venue=v1`);
+    expect(h.stepper?.pickedVenueId).toBeUndefined();
+    expect(h.stepper?.initialValues.venue_id ?? '').toBe('');
+    expect(h.stepper?.hostCategories).toEqual([padel, yoga]);
   });
 
   it('lets a Pod Request keep its own venue over a picked one', () => {

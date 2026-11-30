@@ -6,10 +6,13 @@
 #
 # Env (set by infra/terraform/server):
 #   STATEFUL_SERVICES   compose services started only at cutover
+#   KNOWN_DOWN_HOSTS    hostnames already failing on the old host (no upstream);
+#                       reported, never counted as failures
 set -uo pipefail
 
 MODE="${1:?usage: verify.sh prepare|all}"
 STATEFUL_SERVICES="${STATEFUL_SERVICES:?STATEFUL_SERVICES is required}"
+KNOWN_DOWN_HOSTS="${KNOWN_DOWN_HOSTS:-}"
 failures=0
 
 ok()  { echo "ok    $*"; }
@@ -74,6 +77,16 @@ for stack in /opt/duncit /opt/duncit-staging; do
   done
 done
 
+if [ "${MODE}" = "all" ] && [ -d /opt/exyconn ]; then
+  echo ">>> Exyconn containers"
+  expected="$(cd /opt/exyconn && docker compose -f docker-compose.prod.yml config --services | sort)"
+  running="$(cd /opt/exyconn && docker compose -f docker-compose.prod.yml ps --status running --services | sort)"
+  for svc in $(comm -23 <(echo "${expected}") <(echo "${running}")); do
+    bad "exyconn/${svc} is not running"
+  done
+  ok "exyconn: $(echo "${running}" | grep -c .) of $(echo "${expected}" | grep -c .) services running"
+fi
+
 echo ">>> Host services"
 for unit in docker nginx coturn; do
   if systemctl is-active --quiet "${unit}"; then ok "${unit} active"; else bad "${unit} inactive"; fi
@@ -83,10 +96,17 @@ if nginx -t 2>/dev/null; then ok "nginx config"; else bad "nginx -t"; fi
 # Every hostname on a certificate must complete a TLS handshake through THIS
 # nginx. At cutover a 5xx fails too (SonarQube gets a minute to boot first).
 echo ">>> HTTPS through this host's nginx"
+# An expired lineage no vhost uses any more cannot complete a handshake on
+# either host, so only live certificates are checked.
 cert_hosts="$(for cert in /etc/letsencrypt/live/*/cert.pem; do
+  openssl x509 -checkend 0 -noout -in "${cert}" >/dev/null || continue
   openssl x509 -in "${cert}" -noout -ext subjectAltName | grep -o 'DNS:[^,]*' | cut -d: -f2
 done | sort -u)"
 for host in ${cert_hosts}; do
+  if [[ " ${KNOWN_DOWN_HOSTS} " == *" ${host} "* ]]; then
+    echo "skip  https://${host} (known down on the old host too)"
+    continue
+  fi
   code=""
   for _ in $(seq 1 6); do
     code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \

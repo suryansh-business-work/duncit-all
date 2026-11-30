@@ -99,6 +99,8 @@ const CONFIRM_FIELDS = new Set([
   'sendMoney',
   // Rescores every CRM lead of a type with the new scoring model.
   'publishCrmLeadQualityConfig',
+  // Takes leads out of one CRM list and files them under another lead type.
+  'moveCrmLeads',
   // Reel Studio's AI calls run on Duncit's own model and voice keys. A chat
   // with its own subscription can make the same reel without them (writing the
   // spec itself and saving it with saveReelSpec), so the person must choose
@@ -135,6 +137,8 @@ const CONFIRM_FIELDS = new Set([
   // and a public reply under their comment. An agent drafts; a person agrees.
   'sendSocialMessage',
   'replyToSocialComment',
+  // A direct message to a person found by their ID or @username: the same write to a real person as the brand.
+  'sendNewSocialMessage',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
   'createSocialAutoReplyRule',
@@ -145,6 +149,12 @@ const CONFIRM_FIELDS = new Set([
   // Turning it off lets every Duncit CRM app sign-in skip Security
   // Verification (location + consent), so a person agrees first.
   'updateCrmAppSettings',
+  // Venue-offer pricing switches decide whether the venue's GST and Duncit's
+  // commission sit inside an offered price or on top — what every new venue
+  // offer costs a pod and pays the venue — so a person agrees first.
+  'setVenuePricingInclusion',
+  'setHostPricingInclusion',
+  'setMyVenuePricingInclusion',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

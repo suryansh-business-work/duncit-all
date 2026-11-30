@@ -1,7 +1,9 @@
 // Single global source of truth for the app + portal identifiers that every
 // log call is tagged with. Add a new console here and it automatically gets a
 // `logs.portal.<name>` logger.
-export const APPS = ['server', 'mWeb', 'mobileApp'] as const;
+// crmApp is the internal Duncit CRM app (app/crm-app), its own stream apart from
+// the member app so its logs and dashboards never mix with members'.
+export const APPS = ['server', 'mWeb', 'mobileApp', 'crmApp'] as const;
 export type AppKey = (typeof APPS)[number];
 
 export const PORTALS = [
@@ -49,8 +51,27 @@ export const PORTALS = [
   'tests',
   // Duncit Intel: internal business-intelligence chat, connectors and media.
   'intel',
+  // Every uploaded file (ImageKit and the VPS store), upload settings and the media organizer.
+  'uploads',
 ] as const;
 export type PortalKey = (typeof PORTALS)[number];
+
+/**
+ * Four portals mount under a shorter config key than their folder/PORTALS name.
+ * Logs carry the PORTALS name, so one portal never splits across two `portal`
+ * values (e.g. `partners` from the shell vs `partners-app` from its own calls).
+ */
+const PORTAL_KEY_BY_CONFIG_KEY: Readonly<Record<string, PortalKey>> = {
+  ads: 'ads-portal',
+  challenge: 'challenge-portal',
+  developers: 'developers-portal',
+  partners: 'partners-app',
+};
+
+/** The `portal` value a log carries for a portal mounted under `configKey`. */
+export function toPortalKey(configKey: string): string {
+  return PORTAL_KEY_BY_CONFIG_KEY[configKey] ?? configKey;
+}
 
 // Public/marketing static sites (Astro). logs.website.<name>.
 export const WEBSITES = ['duncit', 'partners', 'ads', 'status', 'earnwith', 'ecomm'] as const;

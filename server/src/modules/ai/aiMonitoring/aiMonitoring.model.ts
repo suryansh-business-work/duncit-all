@@ -73,6 +73,8 @@ const mediaScanLogSchema = new Schema<IMediaScanLog>(
 );
 
 mediaScanLogSchema.index({ created_at: -1 });
+// The Uploads portal reads the latest check of each file by its URL.
+mediaScanLogSchema.index({ url: 1, created_at: -1 });
 
 export const MediaScanLogModel = model<IMediaScanLog>('MediaScanLog', mediaScanLogSchema);
 

@@ -198,6 +198,7 @@ const quote = (pax: number, venuePayout: number, total: number) => ({
   rules_total: 0,
   cleaning_fee: 0,
   pet_fee: 0,
+  quoted_price: venuePayout,
   venue_price: venuePayout,
   gst_pct: 0,
   taxes: 0,
@@ -206,6 +207,9 @@ const quote = (pax: number, venuePayout: number, total: number) => ({
   platform_fee: total - venuePayout,
   total,
   deposit: 0,
+  // Both switches off: Duncit's fee on top — every quote frozen before the switches.
+  gst_inclusive: false,
+  commission_inclusive: false,
 });
 
 /** A host's per-guest offer for 8 to 20 guests, waiting on the venue in its second round. */
@@ -289,6 +293,35 @@ describe('SlotDecisionPage offer', () => {
     mount({ VenueSlotDecision: decision(offerRequest({ min_guests: 0, pets: true })) });
 
     expect((await screen.findByTestId('offer-guests')).textContent).toBe('20 guests · Pets are coming');
+  });
+
+  it('shows an offer whose price already holds the GST and Duncit’s fee: the pod pays the price, the venue the rest', async () => {
+    // A flat ₹1,000 with both switches on, frozen on the quote: Duncit ₹100 out of it, the venue ₹900 with its GST inside.
+    const inclusive = {
+      ...quote(1, 900, 1000),
+      model: 'FLAT',
+      rate: 1000,
+      base: 1000,
+      quoted_price: 1000,
+      venue_price: 762.71,
+      gst_pct: 18,
+      taxes: 137.29,
+      platform_fee: 100,
+      gst_inclusive: true,
+      commission_inclusive: true,
+    };
+    mount({ VenueSlotDecision: decision(offerRequest({ model: 'FLAT', rate: 1000, min_guests: 0, quote: inclusive, quote_min: inclusive })) });
+
+    expect((await screen.findByTestId('offer-money')).textContent).toContain('₹900');
+    expect(screen.getByTestId('price-line-quoted').textContent).toContain('₹1,000');
+    expect(screen.getByTestId('price-line-total').textContent).toContain('₹1,000');
+    expect(screen.getByTestId('price-included-title').textContent).toBe('Already in the total');
+    expect(screen.getByTestId('price-line-gst-included').textContent).toContain('₹137.29');
+    expect(screen.getByTestId('price-line-fee-included').textContent).toContain('₹100');
+    expect(screen.getByTestId('price-line-payout').textContent).toBe('You receive₹900');
+    // Nothing is added on top of the offered price.
+    expect(screen.queryByTestId('price-line-fee')).toBeNull();
+    expect(screen.queryByTestId('price-line-gst')).toBeNull();
   });
 
   it('does not accept an offer on arrival from the email link — the venue reads the terms first', async () => {

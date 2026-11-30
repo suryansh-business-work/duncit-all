@@ -895,6 +895,10 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       productCommission: 'Product commission',
       products: 'Products',
       taxExtractedFromTheGstInclusive: 'Tax extracted from the GST-inclusive customer payment.',
+      moneyFlowInfo:
+        'How pod money flows: the customer price is GST-inclusive. GST is extracted first, then the platform fee comes off the net. The venue’s agreed booking amount is paid from the remaining pool and the host keeps the rest — there are no share percentages. Duncit’s venue commission either comes out of that agreed amount (the venue receives the rest) or is added on top of it from the host’s side, as Venue offer pricing below decides; a host’s or venue’s own setting wins. The host commission is deducted from the host’s amount. Per-host, per-venue and per-brand commission overrides are managed in the Onboarding portal’s Onboarded lists.',
+      venueCommissionSubtitle:
+        'Duncit’s commission on a venue’s agreed booking amount — inside it or added on top, as Venue offer pricing decides (a venue’s own commission wins when set).',
     },
     // Finance → Food Menu Defaults: the GST on venue food orders for every venue without its own.
     // The field labels are shell.foodTax.* — the venue forms say them too.
@@ -1188,6 +1192,11 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       reviewPaymentRelease: 'Review Payment Release',
       settledOnAttendedSeats: 'Settled on (attended seats)',
       venueAmountBookedSlotPrice: 'Venue amount (agreed booking amount and/or final bill)',
+      // A venue booking priced with the venue-offer pricing switches, frozen at
+      // completion. Older releases (and commission added on top) keep "− Commission".
+      venueCommissionIncluded: 'Duncit commission ({pct}%), included in the agreed price',
+      agreedCommissionIncluded: 'Duncit’s commission is included in this agreed price; the venue receives the rest.',
+      venueGstIncluded: 'The venue’s GST is included in its agreed price.',
       venueBill: 'Venue bill',
       venueBilling: 'Venue Billing',
       venueRental: 'Venue Rented Items',

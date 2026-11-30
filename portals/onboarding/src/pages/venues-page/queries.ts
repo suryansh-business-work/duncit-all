@@ -56,6 +56,8 @@ export const VENUES = gql`
       owner_address
       venue_share_pct
       venue_commission_pct
+      venue_gst_inclusive
+      venue_commission_inclusive
       gstin
       pan
       bank_account {
@@ -100,6 +102,9 @@ export interface VenueRow {
   owner_email?: string | null;
   owner_phone?: string | null;
   venue_commission_pct?: number | null;
+  /** The venue's own venue-offer pricing switches; null = follow Finance's default. */
+  venue_gst_inclusive?: boolean | null;
+  venue_commission_inclusive?: boolean | null;
   /** The primary category — `venue_categories[0]`. */
   venue_category?: VenueRowCategory | null;
   /** Every category the venue hosts in, primary first. */
@@ -173,6 +178,8 @@ const VENUE_ROW_FIELDS = gql`
     owner_address
     venue_share_pct
     venue_commission_pct
+    venue_gst_inclusive
+    venue_commission_inclusive
     host_requests_limit_override
     gstin
     pan

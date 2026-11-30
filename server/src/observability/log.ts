@@ -209,9 +209,17 @@ function toAttributes(record: LogRecord): Record<string, AttrValue> {
   return attrs;
 }
 
+/**
+ * Only what someone has to act on leaves for SigNoz: warnings and errors.
+ * debug/info stay on the console and, when an admin picked those levels in
+ * Telemetry Settings, in Mongo. The level is chosen at each call site, so this
+ * is where SigNoz's errors-and-warnings-only rule lives — not in the collector.
+ */
+const SIGNOZ_LEVELS: ReadonlySet<LogLevel> = new Set<LogLevel>(['warn', 'error']);
+
 function emitStructured(record: LogRecord): void {
   // Ship to SigNoz (OTLP) unless the admin toggled it off in Telemetry Settings.
-  if (telemetryRuntime.signozEnabled) {
+  if (telemetryRuntime.signozEnabled && SIGNOZ_LEVELS.has(record.level)) {
     try {
       const sev = SEVERITY[record.level] ?? SEVERITY.info;
       const source = record.portal ? `${record.app}:${record.portal}` : record.app;

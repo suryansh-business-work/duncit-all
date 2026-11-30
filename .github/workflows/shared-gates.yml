@@ -93,6 +93,14 @@ jobs:
       - name: HR constants match the server
         run: node scripts/generate-hr-constants.mjs --check
 
+      # One SigNoz dashboard per app and per portal, generated from the APPS and
+      # PORTALS lists in @duncit/logs. A portal added there without regenerating
+      # would log into SigNoz with no dashboard of its own.
+      - name: SigNoz dashboards match the logs surfaces
+        run: |
+          node --test scripts/lib/signoz-dashboards.test.mjs
+          node scripts/generate-signoz-dashboards.mjs --check
+
       # Same direction for the CRM: the Lead Quality Score settings form totals
       # and validates with a GENERATED copy of the server's rules. A stale copy
       # could accept a scoring model the server refuses.

@@ -20,6 +20,26 @@ db.grantRolesToUser("duncit_prod", [{ role: "readWrite", db: "duncit-lite" }])
 db.grantRolesToUser("duncit_staging", [{ role: "readWrite", db: "duncit-lite-staging" }])
 ```
 
+## Duncit Intel's databases
+
+Intel (intel.duncit.com) connects these by itself over the API's own `MONGO_URI`
+(`server/src/modules/ai/intel/connectors/intel.builtin.ts`), so it needs no secret
+of its own:
+
+| Stack | Databases Intel reaches | Through |
+| --- | --- | --- |
+| production | `test`, `duncit-staging`, `duncit-lite`, `duncit-lite-staging` | `duncit_prod` |
+| staging | `duncit-staging`, `duncit-lite-staging` (never production) | `duncit_staging` |
+
+`duncit_prod` already has `test`, `duncit-staging` and `duncit-lite`. Staging's Lite
+database needs one grant, or the production Lite · Staging card cannot list its
+collections. Intel only reads by default, so `read` is enough:
+
+```js
+// mongosh as root, in the admin database. No restart.
+db.grantRolesToUser("duncit_prod", [{ role: "read", db: "duncit-lite-staging" }])
+```
+
 ## Monitoring role for Tech → Database → Info
 
 The Info page lists every database the user can read, its stats and the
@@ -69,7 +89,7 @@ servers resolve `duncit-mongo`. Start those stacks before this one.
 There is no public port. Tunnel to the loopback-only one:
 
 ```bash
-ssh -L 27017:127.0.0.1:27017 root@148.135.136.107
+ssh -L 27017:127.0.0.1:27017 root@187.126.112.212
 # then, with the user's password from secrets/<stack>.pw:
 mongosh "mongodb://duncit_staging:<password>@localhost:27017/duncit-staging?authSource=admin&directConnection=true"
 ```
@@ -96,3 +116,22 @@ which is on this same disk. There is no off-VPS copy yet, and Atlas holds only
 the cutover snapshot. Pointing back at Atlas loses every write since then.
 
 A server move copies `/opt/duncit-mongo` (see `infra/terraform/README.md`).
+
+## Exyconn's database (`/opt/exyconn-mongo`)
+
+Exyconn moved off Atlas onto its own `mongod` during the 2026-11-29 KVM8
+migration. It is a separate instance, not a database inside `duncit-mongo`:
+own data directory, root user and app user. `infra/terraform/scripts/exyconn-mongo.sh`
+installs it (same shape as above: mongo 8.0, single-node `rs0`, keyfile) and
+copies the data.
+
+| Database | User | Roles |
+| --- | --- | --- |
+| `test` (Exyconn's default), `exyconn-track`, `tinacms` | `exyconn_app` | `readWrite` on each |
+
+- Joins `exyconn_default`, so the Exyconn services reach it as `exyconn-mongo`.
+- Loopback port `127.0.0.1:27018` (27017 is Duncit's). Tunnel with
+  `ssh -L 27018:127.0.0.1:27018 root@<host>` and add `directConnection=true`.
+- The URI is in `/opt/exyconn-mongo/secrets/app.uri`; the exyconn-all deploy writes
+  `/opt/exyconn/.env` from its `MONGODB_URI` secret, so that secret holds it.
+- Every Exyconn database was copied, Atlas' `sample_mflix` demo data included.

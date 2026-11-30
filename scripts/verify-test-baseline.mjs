@@ -115,6 +115,19 @@ function compareLog(label, file, known) {
   };
 }
 
+/**
+ * Why a workspace's runner died before writing its report, or '' when it did not. A crash prints
+ * no `FAIL` line, so the server's run, killed by an out-of-memory abort from 2026-11-28 on, passed
+ * this ratchet with not one test checked. ci-coverage-run.sh writes `results/<label>.unit.json`
+ * beside each log; `has_results: false` there is a run that died or timed out before reporting.
+ */
+export function runnerDied(logFile, label) {
+  const results = path.join(path.dirname(logFile), 'results', `${label}.unit.json`);
+  if (!existsSync(results)) return '';
+  const unit = JSON.parse(readFileSync(results, 'utf8'));
+  return unit.has_results === false ? unit.error || 'The runner wrote no results.' : '';
+}
+
 /** Rewrite the baseline keeping only entries still failing — it only ever shrinks:
  * a file failing now that was not before is a regression to fix, not a line to add. */
 function shrinkBaseline(baseline, results) {
@@ -146,15 +159,24 @@ function main() {
     const known = new Set(baseline[label] ?? []);
     return { label, known, ...compareLog(label, file, known) };
   });
+  const deaths = new Map(
+    inputs.map(([label, file]) => [label, runnerDied(file, label)]).filter(([, why]) => why)
+  );
+  // A run that died never reached most of its files, so their missing FAIL lines say nothing:
+  // they are neither "passing again" nor dropped from the baseline.
+  const finished = results.filter((r) => !deaths.has(r.label));
   const added = results.flatMap((r) => r.added);
-  const fixed = results.flatMap((r) => r.fixed);
-  if (args.includes('--update')) shrinkBaseline(baseline, results);
+  const fixed = finished.flatMap((r) => r.fixed);
+  if (args.includes('--update')) shrinkBaseline(baseline, finished);
   printList(console.log, `verify-test-baseline: ${fixed.length} baselined file(s) pass now — run with --update to drop them:`, fixed);
+  const died = [...deaths].map(([label, why]) => `${label}: ${why}`);
+  for (const line of died) workflowCommand('error', 'Test run died before reporting', line);
+  printList(console.error, `verify-test-baseline: ${died.length} test run(s) died before reporting, so none of their tests were checked:`, died);
   if (added.length > 0) {
     printList(console.error, `verify-test-baseline: ${added.length} test file(s) fail that were passing before:`, added);
     console.error('Fix the test or the code it covers. The baseline only ever shrinks.');
-    process.exit(1);
   }
+  if (added.length > 0 || died.length > 0) process.exit(1);
   console.log(`verify-test-baseline: no new failures across ${inputs.length} log(s)`);
 }
 

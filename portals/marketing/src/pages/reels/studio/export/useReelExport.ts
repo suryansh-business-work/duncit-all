@@ -2,22 +2,56 @@ import { useCallback, useRef, useState } from 'react';
 import { notifySuccess } from '@duncit/dialogs';
 import { logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
-import { downloadBlob } from '@duncit/utils';
+import { downloadBlob, parseApiError } from '@duncit/utils';
 import { frameOf } from '../../composition/aspect';
 import { ReelComposition } from '../../composition/ReelComposition';
 import { reelDurationInFrames, sceneTimings } from '../../composition/timing';
 import { exportDefaults, toRenderOptions, type ReelRenderOptions } from '../../../../forms/reel-export';
 import { useRemotionLicenseKey } from '../../license';
+import type { ReelExportRecord } from '../../export.queries';
 import type { ReelProject } from '../../types';
 import { AssetDownloadError, downloadReelAssets } from './localAssets';
+import { useExportRecord, type ExportRecords } from './useExportRecord';
 
 export type ExportState =
   | { phase: 'idle' }
   | { phase: 'downloading'; progress: number }
   | { phase: 'rendering'; progress: number }
-  /** Rendered and waiting on the operator: save it, or post it to social. */
-  | { phase: 'rendered'; file: File }
+  /** Rendered; the file is on its way to the server, where it is kept with a download link. */
+  | { phase: 'storing'; progress: number }
+  /**
+   * Rendered and waiting on the operator: save it, or post it to social.
+   * `stored` is its record on the server with the download link; `storeError`
+   * says why it was not kept there (the file can still be saved).
+   */
+  | { phase: 'rendered'; file: File; stored: ReelExportRecord | null; storeError: string | null }
   | { phase: 'failed'; message: string };
+
+type Translate = (key: string, options?: { vars?: Record<string, string> }) => string;
+
+/**
+ * Keeps a rendered file on the server under its export record. Answers the
+ * state the dialog shows next; a file that could not be kept still waits to be
+ * saved, with the reason, and its record is closed as FAILED with that reason.
+ */
+async function storeRendered(
+  records: ExportRecords,
+  recordId: string | null,
+  file: File,
+  onProgress: (share: number) => void,
+  t: Translate
+): Promise<ExportState> {
+  if (!recordId) return { phase: 'rendered', file, stored: null, storeError: t('ai.reels.export.notRecorded') };
+  try {
+    const stored = await records.keep(recordId, file, onProgress);
+    return { phase: 'rendered', file, stored, storeError: null };
+  } catch (error) {
+    logs.portal.marketing.error('reels', 'exportStore', { error });
+    const reason = parseApiError(error, t('ai.reels.export.storeFailedGeneric'));
+    records.fail(recordId, reason);
+    return { phase: 'rendered', file, stored: null, storeError: reason };
+  }
+}
 
 const IDLE: ExportState = { phase: 'idle' };
 
@@ -57,6 +91,7 @@ export function useReelExport(project: ReelProject) {
   /** The options of the last export, so Try again renders the same file. */
   const lastOptions = useRef<ReelRenderOptions | undefined>(undefined);
   const licenseKey = useRemotionLicenseKey();
+  const records = useExportRecord();
 
   /**
    * Render with the options the export form chose; without any, the defaults —
@@ -71,6 +106,9 @@ export function useReelExport(project: ReelProject) {
     const controller = new AbortController();
     abortRef.current = controller;
     setState({ phase: 'rendering', progress: 0 });
+    const fileName = fileNameOf(name, options.container);
+    // The record exists from the first frame, so a failed or cancelled export is kept too.
+    const recordId = await records.begin({ projectId: project.id, fileName, options, ...frame, fps: spec.fps, durationInFrames });
     try {
       const { canRenderMediaOnWeb, renderMediaOnWeb } = await import('@remotion/web-renderer');
       const support = await canRenderMediaOnWeb({
@@ -120,17 +158,22 @@ export function useReelExport(project: ReelProject) {
         onProgress: ({ progress }) => setState({ phase: 'rendering', progress }),
       }).finally(local.release);
       const blob = await result.getBlob();
-      setState({ phase: 'rendered', file: new File([blob], fileNameOf(name, options.container), { type: options.mimeType }) });
+      const file = new File([blob], fileName, { type: options.mimeType });
+      setState({ phase: 'storing', progress: 0 });
+      setState(await storeRendered(records, recordId, file, (progress) => setState({ phase: 'storing', progress }), t));
     } catch (error) {
       // Cancelling is the operator's own choice, not something to report back to them.
       if (controller.signal.aborted) {
+        if (recordId) records.cancel(recordId);
         setState(IDLE);
         return;
       }
       logs.portal.marketing.error('reels', 'export', { error });
-      setState({ phase: 'failed', message: failureMessage(error, t) });
+      const message = failureMessage(error, t);
+      if (recordId) records.fail(recordId, message);
+      setState({ phase: 'failed', message });
     }
-  }, [project, t, licenseKey]);
+  }, [project, t, licenseKey, records]);
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
   const dismiss = useCallback(() => setState(IDLE), []);

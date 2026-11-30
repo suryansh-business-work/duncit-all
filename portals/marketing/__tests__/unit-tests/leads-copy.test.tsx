@@ -18,7 +18,7 @@ import {
   isLeadStage,
 } from '../../src/pages/leads-page/copy';
 import { pinnedLeadFilters } from '../../src/pages/leads-page/leadFilters';
-import { canPickOwner, canPromote } from '../../src/pages/leads-page/roles';
+import { canMoveLeads, canPickOwner, canPromote } from '../../src/pages/leads-page/roles';
 import { crmLeadUrl } from '../../src/pages/leads-page/crmLink';
 import { LeadStageChip, getLeadColumns } from '../../src/pages/leads-page/leadColumns';
 import type { MarketingLeadRow } from '../../src/pages/leads-page/queries';
@@ -71,13 +71,23 @@ describe('roles', () => {
     expect(canPickOwner(['MARKETING_EDITOR'])).toBe(false);
     expect(canPickOwner(undefined)).toBe(false);
   });
+
+  it('lets the CRM’s and Marketing’s managers and super admins move CRM leads, nobody else', () => {
+    expect(canMoveLeads(['MARKETING_MANAGER'])).toBe(true);
+    expect(canMoveLeads(['CRM_MANAGER'])).toBe(true);
+    expect(canMoveLeads(['SUPER_ADMIN'])).toBe(true);
+    expect(canMoveLeads(['MARKETING_EDITOR', 'CITY_ADMIN'])).toBe(false);
+    expect(canMoveLeads(null)).toBe(false);
+  });
 });
 
 describe('crmLeadUrl', () => {
-  it('points at the CRM record of each kind, on this build’s CRM portal', () => {
-    expect(crmLeadUrl('VENUE', 'v1')).toBe('http://localhost:2007/venue-leads/v1/view');
-    expect(crmLeadUrl('HOST', 'h1')).toBe('http://localhost:2007/host-leads/h1/view');
-    expect(crmLeadUrl('ECOMM', 'e 1')).toBe('http://localhost:2007/ecomm-leads/e%201/view');
+  it('points at the CRM record of each lead type, on this build’s CRM portal', () => {
+    expect(crmLeadUrl('VENUE_LEAD', 'v1')).toBe('http://localhost:2007/venue-leads/v1/view');
+    expect(crmLeadUrl('HOST_LEAD', 'h1')).toBe('http://localhost:2007/host-leads/h1/view');
+    expect(crmLeadUrl('ECOMM_LEAD', 'e 1')).toBe('http://localhost:2007/ecomm-leads/e%201/view');
+    expect(crmLeadUrl('CREATOR_LEAD', 'c1')).toBe('http://localhost:2007/creator-leads/c1/view');
+    expect(crmLeadUrl('COMMUNITY_LEAD', 'm1')).toBe('http://localhost:2007/community-leads/m1/view');
   });
 });
 

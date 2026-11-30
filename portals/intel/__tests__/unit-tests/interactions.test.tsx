@@ -125,7 +125,7 @@ describe('connector and sync controls', () => {
     const done = () => vi.fn(async () => undefined);
     const actions = { testing: false, discovering: false, test: done(), toggle: done(), sync: done(), discover: done(), setToolClass: done(), remove: done() };
     const onEdit = vi.fn();
-    renderWithProviders(<ConnectorCard connector={connector()} actions={actions as never} testResult={{ __typename: 'IntelTestResult', ok: true, message: 'Connected.', details: [] }} onEdit={onEdit} />);
+    renderWithProviders(<ConnectorCard connector={connector()} builtin={false} actions={actions as never} testResult={{ __typename: 'IntelTestResult', ok: true, message: 'Connected.', details: [] }} onEdit={onEdit} />);
     expect(screen.getByText('intel.settings.connectors.entryLine:intel.settings.connectors.entryMissing')).toBeInTheDocument();
     expect(screen.getByText('Connected.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'intel.settings.connectors.discover' }));

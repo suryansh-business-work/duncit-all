@@ -6,4 +6,4 @@ zone_name             = "duncit.com"
 
 # OLD server until cutover. At cutover, the new one:
 #   terraform -chdir=../compute/hostinger output -raw server_ip
-target_ip = "148.135.136.107"
+target_ip = "187.126.112.212"

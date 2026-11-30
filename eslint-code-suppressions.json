@@ -2417,11 +2417,6 @@
       "count": 4
     }
   },
-  "portals/admin/src/pages/upload-settings/UploadSettingPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "portals/admin/src/pages/user-details-page/ActivityJourneyDialog.tsx": {
     "no-restricted-syntax": {
       "count": 5

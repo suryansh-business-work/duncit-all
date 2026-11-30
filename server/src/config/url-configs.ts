@@ -19,6 +19,7 @@ const developmentUrls = {
   mcpPortalUrl: 'http://localhost:2046',
   liteUrl: 'http://localhost:2040',
   intelUrl: 'http://localhost:2049',
+  uploadsUrl: 'http://localhost:2050',
   supportEmail: 'support@duncit.local',
   fromEmail: 'Duncit <noreply@duncit.local>',
 };
@@ -40,6 +41,7 @@ const productionUrls = {
   mcpPortalUrl: 'https://mcp.duncit.com',
   liteUrl: 'https://lite.duncit.com',
   intelUrl: 'https://intel.duncit.com',
+  uploadsUrl: 'https://uploads.duncit.com',
   supportEmail: 'support@duncit.com',
   fromEmail: 'Duncit <noreply@duncit.com>',
 };
@@ -94,6 +96,9 @@ export async function getUrlConfigs() {
     // The Intel console — where "Connect with Google" returns a person after
     // Google's consent screen. Fixed server-side for the open-redirect reason.
     intelUrl: await configValue('INTEL_URL', defaults.intelUrl),
+    // The Uploads console (uploads.duncit.com) — where a link to an uploaded
+    // file's history points.
+    uploadsUrl: await configValue('UPLOADS_URL', defaults.uploadsUrl),
     supportEmail: await configValue('SUPPORT_EMAIL', defaults.supportEmail),
     mail: {
       host: await getRuntimeEnvValue('SMTP_HOST'),

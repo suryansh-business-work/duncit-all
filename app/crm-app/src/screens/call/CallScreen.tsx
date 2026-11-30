@@ -99,7 +99,7 @@ export function CallScreen() {
             setupError={setup.error}
             call={call}
             to={params.to}
-            onSimCall={() => fireAndForget(simCall(), logs.mobileApp, SCOPE, 'simCall')}
+            onSimCall={() => fireAndForget(simCall(), logs.crmApp, SCOPE, 'simCall')}
           />
         )}
         {note ? (
@@ -117,7 +117,7 @@ export function CallScreen() {
         danger
         busy={ending}
         error={call.error}
-        onConfirm={() => fireAndForget(endAndLeave(), logs.mobileApp, SCOPE, 'endAndLeave')}
+        onConfirm={() => fireAndForget(endAndLeave(), logs.crmApp, SCOPE, 'endAndLeave')}
         onCancel={() => setPending(null)}
         testID="call-leave-dialog"
       />

@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
-import { Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Box, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import VenueExploreCard, { type ExploreVenue } from './VenueExploreCard';
 import SearchPillField from '../pod-list/SearchPillField';
 import AdCard from '../../components/ads/AdCard';
@@ -90,6 +91,11 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
   const venues: ExploreVenue[] = data?.publicVenues ?? [];
   // A host sees each venue's minimums on its card; for anyone else this stays empty.
   const hostTerms = useVenueHostTerms(venues.map((venue) => venue.id)).byId;
+  // The venues the host may pick for a pod (they host one of the host's
+  // categories) — one tap narrows the list to them. Native twin: VenuesScreen.
+  const [onlyMine, setOnlyMine] = useState(false);
+  const suitable = venues.filter((venue) => hostTerms.get(venue.id)?.suits_host);
+  const shown = onlyMine && suitable.length > 0 ? suitable : venues;
 
   return (
     <Stack
@@ -107,6 +113,19 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
         ariaLabel={t('mweb.venues.searchVenues')}
         testId="venues-search"
       />
+      {suitable.length > 0 && (
+        <Chip
+          clickable
+          data-testid="venues-only-my-categories"
+          aria-pressed={onlyMine}
+          color={onlyMine ? 'success' : 'default'}
+          variant={onlyMine ? 'filled' : 'outlined'}
+          icon={<CheckCircleIcon aria-hidden />}
+          label={t('availability.hostTerms.onlyMyCategories')}
+          onClick={() => setOnlyMine((value) => !value)}
+          sx={{ alignSelf: 'flex-start' }}
+        />
+      )}
       {loading && !data && (
         <Box sx={{ display: 'grid', placeItems: 'center', py: 3 }} data-testid="venues-page-loading">
           <CircularProgress aria-label={t('mweb.a11y.loading')} size={22} />
@@ -128,7 +147,7 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
           desktop); a sponsored banner spans the whole row. Native twin:
           VenuesScreen. */}
       <Box data-testid="venues-grid" sx={VENUES_GRID_SX}>
-        {interleaveAds(venues, ads, 4).map((entry) =>
+        {interleaveAds(shown, ads, 4).map((entry) =>
           isAdEntry(entry) ? (
             <Box key={entry.__ad.id} sx={{ gridColumn: '1 / -1' }}>
               <AdCard ad={entry.__ad} />

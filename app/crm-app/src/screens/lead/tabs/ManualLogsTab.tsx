@@ -133,7 +133,7 @@ export function ManualLogsTab({ kind, id, onChanged }: Readonly<LeadTabProps>) {
         busy={data.deleting}
         onConfirm={() => {
           if (removing)
-            fireAndForget(remove(removing), appLogs.mobileApp, 'crm-app/ManualLogsTab', 'delete');
+            fireAndForget(remove(removing), appLogs.crmApp, 'crm-app/ManualLogsTab', 'delete');
         }}
         onCancel={() => setRemoving(null)}
         testID="manual-log-delete-confirm"

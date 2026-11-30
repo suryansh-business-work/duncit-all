@@ -42,6 +42,8 @@ export interface CreatePodVenue {
   offer_min_spend?: number | null;
   /** Open to free bookings for initiatives: only then does the offer step list Free. Absent from older servers (closed). */
   offer_free_booking?: boolean | null;
+  /** Every category the venue hosts: a venue picked on Venue Details offers only the host's categories among them. */
+  venue_categories?: { super_category_id?: string | null; category_id?: string | null; sub_category_id?: string | null }[] | null;
   cover_image_url?: string | null;
   location_id?: string | null;
   city?: string | null;

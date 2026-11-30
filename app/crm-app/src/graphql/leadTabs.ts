@@ -125,7 +125,14 @@ export const CrmAppLeadQualityDocument = gql(`
         items { key name points earned status mandatory auto_check threshold guidance }
       }
     }
-    evidence { item_key status evidence source_url notes via decided_at actor { name } }
+    evidence {
+      item_key status evidence source_url notes via decided_at actor { name }
+      provider method confidence sources source_published_at expires_at conflict
+    }
+    completeness_pct
+    intel_checked_at
+    diagnostics { code message retryable }
+    findings { signal status kind summary source_urls confidence }
   }
 `);
 
@@ -140,10 +147,24 @@ export const CrmAppLeadQualityHistoryDocument = gql(`
 `);
 
 export const CrmAppRecalculateLeadQualityDocument = gql(`
-  mutation CrmAppRecalculateLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean) {
-    recalculateCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external) {
+  mutation CrmAppRecalculateLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean, $deep: Boolean) {
+    recalculateCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external, deep: $deep) {
       skipped_checks
       details { ...LeadTabQualityDetails }
+    }
+  }
+`);
+
+/** Preview changes: what a recheck would do, worked out but never saved (the portal's PREVIEW_LEAD_QUALITY). */
+export const CrmAppPreviewLeadQualityDocument = gql(`
+  query CrmAppPreviewLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean, $use_draft: Boolean) {
+    previewCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external, use_draft: $use_draft) {
+      lead_id config_version uses_draft score_delta
+      before { score classification_label qualification potential_score }
+      after { score classification_label qualification potential_score }
+      changes { item_key name points status_before status_after evidence source_url }
+      skipped_checks
+      diagnostics { code message retryable }
     }
   }
 `);

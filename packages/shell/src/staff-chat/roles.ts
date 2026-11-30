@@ -36,4 +36,5 @@ export const STAFF_CHAT_ROLES = new Set([
   'LOYALTY_MANAGER',
   'TESTS_MANAGER',
   'INTEL_MANAGER',
+  'UPLOADS_MANAGER',
 ]);

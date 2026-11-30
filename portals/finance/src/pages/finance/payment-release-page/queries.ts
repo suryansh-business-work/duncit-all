@@ -103,6 +103,8 @@ const RELEASE_ROW_FIELDS = gql`
       venue_agreed_model
       venue_agreed_rate
       venue_bill_applied
+      venue_gst_inclusive
+      venue_commission_inclusive
       funding_shortfall
     }
   }
@@ -232,6 +234,10 @@ export interface ReleaseBreakdown {
    * recorded as evidence only and the booked price was paid; null on releases
    * written before this was recorded. */
   venue_bill_applied: boolean | null;
+  /** The venue booking's pricing switches, frozen at completion: its GST / Duncit's
+   * commission sat inside the agreed price (false on older releases: on top). */
+  venue_gst_inclusive: boolean;
+  venue_commission_inclusive: boolean;
   /** What the completion's payouts send out beyond what its pod collected (0 when it paid its way). */
   funding_shortfall: number;
 }

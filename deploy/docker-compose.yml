@@ -26,6 +26,9 @@ services:
       # Same reasoning as APP_BUILDS_DIR: the image WORKDIR is /app/server, so the
       # cwd-relative default would resolve inside the app instead of the mount.
       DB_BACKUPS_DIR: /app/db-backups
+      # Same reasoning again: uploads over ImageKit's 20 MiB ceiling land on the
+      # bind mount below, not inside the container.
+      VPS_MEDIA_DIR: /app/vps-media
     ports:
       - "127.0.0.1:2001:2001"
     volumes:
@@ -37,6 +40,9 @@ services:
       # anything over 20 MiB, which a release APK always is — so they live on
       # the host and nginx serves them straight from this directory.
       - /opt/duncit/app-builds:/app/app-builds
+      # The VPS media store: uploads over ImageKit's 20 MiB ceiling. On the host
+      # so a redeploy keeps them; nginx serves them inline at server.duncit.com/media/.
+      - /opt/duncit/vps-media:/app/vps-media
       # Database backup archives. On the host rather than in the container so a
       # redeploy cannot take the backups with it. NOT served by nginx, unlike
       # app-builds above — an archive is the whole database in one file, so the
@@ -361,6 +367,14 @@ services:
     ports:
       - "127.0.0.1:2049:8080"
 
+  # The Uploads console (uploads.duncit.com).
+  uploads:
+    image: ${DOCKERHUB_USERNAME}/duncit-uploads:${IMAGE_TAG:-latest}
+    container_name: duncit-uploads
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2050:8080"
+
   # The Targets console (targets.duncit.com).
   targets:
     image: ${DOCKERHUB_USERNAME}/duncit-targets:${IMAGE_TAG:-latest}
@@ -489,7 +503,7 @@ services:
   # (REACHER_INTERNAL_URL). NO host port: only containers here can reach it.
   # It speaks SMTP to the mailbox's own server, so outbound port 25 must be open
   # on the VPS; where it is blocked every check comes back UNKNOWN. HELO name
-  # must be the VPS's reverse-DNS name (PTR of the server IP = srv912221.hstgr.cloud)
+  # must be the VPS's reverse-DNS name (PTR of the server IP = srv2188301.hstgr.cloud)
   # or Gmail/Outlook answer less; override per stack with REACHER_HELLO_NAME.
   # Infra service, not a build target — redeploy.sh `up -d`s it like redis.
   reacher:
@@ -500,7 +514,7 @@ services:
       RCH__HTTP_HOST: 0.0.0.0
       RCH__HTTP_PORT: "8080"
       RCH__BACKEND_NAME: duncit-crm
-      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv912221.hstgr.cloud}
+      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv2188301.hstgr.cloud}
       RCH__FROM_EMAIL: ${REACHER_FROM_EMAIL:-verify@duncit.com}
       # Below the server's 60s request timeout, so a slow mail server comes back
       # as UNKNOWN instead of the request being cut off.

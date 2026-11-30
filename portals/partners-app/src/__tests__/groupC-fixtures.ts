@@ -114,7 +114,7 @@ export const mixedVenues = [
 
 /** The PartnerPodLookups answer (myHost + clubs + venues + products). */
 export const partnerLookups = (hostStatus: string | null) => ({
-  myHost: hostStatus ? { __typename: 'Host', id: 'host-1', status: hostStatus } : null,
+  myHost: hostStatus ? { __typename: 'Host', id: 'host-1', status: hostStatus, user_id: 'user-host-1' } : null,
   clubs: [clubRow()],
   myVenues: mixedVenues,
   availablePodProducts: [],

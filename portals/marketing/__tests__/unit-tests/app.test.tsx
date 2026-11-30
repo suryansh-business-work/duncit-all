@@ -51,6 +51,7 @@ vi.mock('../../src/pages/live-ads-page/LiveAdsPage', () => ({
 vi.mock('../../src/pages/ads-settings-page/AdsSettingsPage', () => ({
   default: () => <div>ads-settings-page</div>,
 }));
+vi.mock('../../src/pages/move-leads-page', () => ({ default: () => <div>move-leads-page</div> }));
 vi.mock('../../src/pages/settings-page/IntegrationsPage', () => ({
   default: () => <div>integrations-page</div>,
 }));
@@ -79,6 +80,14 @@ vi.mock('../../src/pages/inbox-page', () => ({ default: () => <div>inbox-page</d
 vi.mock('../../src/pages/approvals-page', () => ({ default: () => <div>approvals-page</div> }));
 vi.mock('../../src/pages/tasks-page', () => ({ default: () => <div>tasks-page</div> }));
 vi.mock('../../src/pages/reels/projects-list', () => ({ default: () => <div>reel-projects-page</div> }));
+vi.mock('../../src/pages/banners-page', () => ({ default: () => <div>banners-page</div> }));
+vi.mock('../../src/pages/banners-page/new/NewBannerPage', () => ({ default: () => <div>new-banner-page</div> }));
+// The banner it opens is read off the path.
+vi.mock('../../src/pages/banners-page/detail/BannerDetailPage', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>banner-detail-page:{useParams().bannerId}</div> };
+});
+vi.mock('../../src/pages/media-library-page', () => ({ default: () => <div>media-library-page</div> }));
 // The studio route mounts the lazy wrapper; the reel it opens is read off the path.
 vi.mock('../../src/pages/reels/studio/lazy', async () => {
   const { useParams } = await import('react-router');
@@ -116,10 +125,15 @@ describe('App routing', () => {
     ['/publish/pod-promos', 'pod-promos-page'],
     ['/studio/reels', 'reel-projects-page'],
     ['/studio/reels/DUN-REEL-1', 'reel-studio-page:DUN-REEL-1'],
+    ['/studio/banners', 'banners-page'],
+    ['/studio/banners/new', 'new-banner-page'],
+    ['/studio/banners/b1', 'banner-detail-page:b1'],
+    ['/studio/media', 'media-library-page'],
     ['/leads', 'leads-page'],
     ['/leads/instagram', 'instagram-leads-page'],
     ['/outreach/sequences', 'outreach-page'],
     ['/automation/agents', 'agents-page'],
+    ['/tools/move-leads', 'move-leads-page'],
     ['/settings/integrations', 'integrations-page'],
   ])('renders %s behind auth', (path, text) => {
     setToken('tok');

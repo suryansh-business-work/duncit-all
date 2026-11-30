@@ -52,6 +52,16 @@ export const LOYALTY_ADMIN_WRITE: readonly string[] = ['SUPER_ADMIN', 'FINANCE_M
  */
 export const TESTS_MANAGER = 'TESTS_MANAGER';
 
+/**
+ * The Uploads console (uploads.duncit.com): every uploaded file and its history,
+ * the dashboard, the Upload Settings and the Media Organizer. Tech keeps read
+ * access — an upload complaint is still traceable without the Uploads seat —
+ * while acting on files (delete, rescan, backfill, settings) is the console's own.
+ */
+export const UPLOADS_MANAGER = 'UPLOADS_MANAGER';
+export const UPLOADS_READ: readonly string[] = ['SUPER_ADMIN', UPLOADS_MANAGER, 'TECH_MANAGER'];
+export const UPLOADS_WRITE: readonly string[] = ['SUPER_ADMIN', UPLOADS_MANAGER];
+
 export function hasRole(user: AuthUser, allowed: readonly string[]): boolean {
   return user.roles.some((r) => allowed.includes(r));
 }

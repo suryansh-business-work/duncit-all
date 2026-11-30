@@ -69,7 +69,7 @@ export function useSecurityVerification() {
   }, [t]);
 
   useEffect(() => {
-    fireAndForget(load(), logs.mobileApp, 'crm-app/useSecurityVerification', 'load');
+    fireAndForget(load(), logs.crmApp, 'crm-app/useSecurityVerification', 'load');
   }, [load]);
 
   const shareLocation = async () => {

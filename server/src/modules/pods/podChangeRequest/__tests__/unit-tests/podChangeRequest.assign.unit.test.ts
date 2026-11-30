@@ -42,7 +42,7 @@ import { clubService } from '@modules/clubs/club/club.service';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { venueSlotService } from '@modules/venues/venueSlot/venueSlot.service';
 import { holdWindow } from '@modules/venues/venueOffer/venueOffer.hold';
-import { venueOfferService } from '@modules/venues/venueOffer/venueOffer.service';
+import { checkAndPrice, venueOfferService } from '@modules/venues/venueOffer/venueOffer.service';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { assertActiveHost, resolveVenueLocation } from '@modules/pods/pod/pod.service';
 import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
@@ -150,8 +150,18 @@ describe('applyReplacement — VENUE', () => {
 
     const outcome = await applyReplacement(request('VENUE'), pod, theOffer, WINDOW);
 
-    // The pod's ticket money must cover the venue at these terms, priced for its spots.
-    expect(prepare).toHaveBeenCalledWith(String(NEW_VENUE), { ...WINDOW, pax: 12, pets: false }, String(POD));
+    // The pod's ticket money must cover the venue at these terms, priced for its spots — with the
+    // pod's lead host's venue-offer pricing switches, before the hold and inside its lock alike.
+    expect(prepare).toHaveBeenCalledWith(String(NEW_VENUE), { ...WINDOW, pax: 12, pets: false }, String(POD), {
+      hostUserId: String(REQUESTER),
+    });
+    const lockedVenue = { _id: NEW_VENUE };
+    await hold.mock.calls[0][0].priceInLock(lockedVenue, 'session');
+    expect(checkAndPrice).toHaveBeenCalledWith(lockedVenue, String(NEW_VENUE), { ...WINDOW, pax: 12, pets: false }, {
+      session: 'session',
+      ignore: String(POD),
+      hostUserId: String(REQUESTER),
+    });
     expect(viable).toHaveBeenCalledWith({
       hostUserId: String(REQUESTER),
       podAmount: 499,

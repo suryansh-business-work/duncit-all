@@ -1,0 +1,163 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import type { MockedResponse } from '@apollo/client/testing';
+import { renderWithProviders } from '../../../../__tests__/testkit';
+import { makeInboxAccount, makeThread, sendNewMessageErrorMock, sendNewMessageMock, sendNewMessageNoDataMock } from '../../../../__tests__/mocks';
+import { blankNewMessageValues, messageLength, messagingAccounts, newMessageMax, newMessageSchema, NewMessageDialog, NewMessageForm } from '.';
+
+const dialogsMock = vi.hoisted(() => ({ notify: vi.fn() }));
+vi.mock('@duncit/dialogs', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/dialogs')>()), notify: dialogsMock.notify }));
+
+const t = (key: string, options?: { vars?: Record<string, string | number> }) => (options?.vars ? `${key}:${JSON.stringify(options.vars)}` : key);
+
+const IG = makeInboxAccount({ id: 'ig', name: 'Duncit IG' });
+const FB = makeInboxAccount({ id: 'fb', name: 'Duncit FB', platform: 'FACEBOOK' });
+const ACCOUNTS = [IG, FB];
+
+const messages = (result: ReturnType<ReturnType<typeof newMessageSchema>['safeParse']>) =>
+  result.success ? '' : result.error.issues.map((issue) => issue.message).join(' ');
+
+afterEach(() => vi.clearAllMocks());
+
+describe('newMessageSchema', () => {
+  const schema = newMessageSchema(t, ACCOUNTS);
+
+  it('asks for an account, someone to write to and the words', () => {
+    expect(messages(schema.safeParse({ account_id: '', recipient: ' ', text: ' ' }))).toBe(
+      'marketing.inbox.newMessageAccountRequired marketing.inbox.newMessageRecipientRequired marketing.inbox.newMessageTextRequired'
+    );
+  });
+
+  it('refuses a recipient that is neither an ID nor a username: spaces, a link, a bare @', () => {
+    for (const recipient of ['asha k', 'https://instagram.com/asha', '@']) {
+      expect(messages(schema.safeParse({ account_id: 'ig', recipient, text: 'Hi' }))).toBe('marketing.inbox.newMessageRecipientInvalid');
+    }
+  });
+
+  it('takes an ID or an @username, trimmed', () => {
+    expect(schema.safeParse({ account_id: 'ig', recipient: ' 1784140001 ', text: ' Hi ' })).toEqual({ success: true, data: { account_id: 'ig', recipient: '1784140001', text: 'Hi' } });
+    expect(schema.safeParse({ account_id: 'ig', recipient: '@asha.k', text: 'Hi' }).success).toBe(true);
+  });
+
+  it('holds the words to the chosen account’s network, an emoji counting as one', () => {
+    expect(messages(schema.safeParse({ account_id: 'ig', recipient: '@a', text: 'x'.repeat(1001) }))).toBe('marketing.inbox.newMessageTooLong:{"max":1000}');
+    expect(schema.safeParse({ account_id: 'fb', recipient: '@a', text: 'x'.repeat(1001) }).success).toBe(true);
+    expect(messages(schema.safeParse({ account_id: 'fb', recipient: '@a', text: 'x'.repeat(2001) }))).toBe('marketing.inbox.newMessageTooLong:{"max":2000}');
+    expect(schema.safeParse({ account_id: 'ig', recipient: '@a', text: '🙂'.repeat(1000) }).success).toBe(true);
+    expect(messageLength(' 🙂🙂 ')).toBe(2);
+  });
+});
+
+describe('the accounts New message offers', () => {
+  it('are connected Instagram and Facebook accounts holding the messaging permission', () => {
+    const accounts = [
+      IG,
+      FB,
+      makeInboxAccount({ id: 'x', platform: 'X' }),
+      makeInboxAccount({ id: 'expired', status: 'EXPIRED' }),
+      makeInboxAccount({ id: 'noperm', messaging_missing_permission: 'instagram_manage_messages' }),
+    ];
+    expect(messagingAccounts(accounts).map((account) => account.id)).toEqual(['ig', 'fb']);
+  });
+
+  it('start on the first account, or none when there is none, and fall back to Instagram’s limit', () => {
+    expect(blankNewMessageValues(ACCOUNTS)).toEqual({ account_id: 'ig', recipient: '', text: '' });
+    expect(blankNewMessageValues([])).toEqual({ account_id: '', recipient: '', text: '' });
+    expect(newMessageMax(ACCOUNTS, 'fb')).toBe(2000);
+    expect(newMessageMax(ACCOUNTS, '')).toBe(1000);
+    expect(newMessageMax([makeInboxAccount({ id: 'x', platform: 'X' })], 'x')).toBe(1000);
+  });
+});
+
+describe('NewMessageForm', () => {
+  const renderForm = (overrides: Partial<Parameters<typeof NewMessageForm>[0]> = {}) => {
+    const props = { accounts: ACCOUNTS, busy: false, serverError: null, onSubmit: vi.fn(async () => true), onCancel: vi.fn(), ...overrides };
+    renderWithProviders(<NewMessageForm {...props} />);
+    return props;
+  };
+  const type = (name: string, value: string) => fireEvent.change(screen.getByRole('textbox', { name }), { target: { value } });
+
+  it('says what is wrong instead of sending, and counts the characters against the account’s limit', async () => {
+    const { onSubmit } = renderForm();
+    expect(screen.getByText('0 / 1000 characters')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('new-message-send'));
+    expect(await screen.findByText('Enter who it goes to.')).toBeInTheDocument();
+    expect(screen.getByText('Write the message first.')).toBeInTheDocument();
+    type('To', 'asha k');
+    expect(await screen.findByText(/Enter an ID \(digits only\) or an @username/)).toBeInTheDocument();
+    type('Message', 'Hello');
+    expect(await screen.findByText('5 / 1000 characters')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('switches the limit with the account, and sends the trimmed message, clearing the form once it went', async () => {
+    const { onSubmit } = renderForm();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'From' }));
+    fireEvent.click(within(await screen.findByRole('listbox')).getByRole('option', { name: 'Duncit FB · Facebook' }));
+    expect(await screen.findByText('0 / 2000 characters')).toBeInTheDocument();
+    type('To', ' @asha.k ');
+    type('Message', ' See you ');
+    fireEvent.click(screen.getByTestId('new-message-send'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ account_id: 'fb', recipient: '@asha.k', text: 'See you' }));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Message' })).toHaveValue(''));
+  });
+
+  it('keeps what was typed when the send did not go', async () => {
+    const { onSubmit } = renderForm({ onSubmit: vi.fn(async () => false), serverError: 'Window closed' });
+    expect(screen.getByTestId('new-message-error')).toHaveTextContent('Window closed');
+    type('To', '1784140001');
+    type('Message', 'Hi');
+    fireEvent.click(screen.getByTestId('new-message-send'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveValue('Hi');
+  });
+
+  it('says why nothing can be sent when no account can message, with Send off', () => {
+    const { onCancel } = renderForm({ accounts: [] });
+    expect(screen.getByTestId('new-message-no-accounts')).toHaveTextContent('No connected Instagram or Facebook account can send messages yet.');
+    expect(screen.queryByRole('textbox', { name: 'To' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('new-message-send')).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(onCancel).toHaveBeenCalled();
+  });
+});
+
+describe('NewMessageDialog', () => {
+  const input = { account_id: 'ig', recipient: '1784140001', text: 'Hi' };
+  const renderDialog = (mocks: MockedResponse[]) => {
+    const onSent = vi.fn();
+    renderWithProviders(<NewMessageDialog accounts={[IG, makeInboxAccount({ id: 'x', name: 'Duncit X', platform: 'X' })]} onClose={vi.fn()} onSent={onSent} />, { mocks });
+    return onSent;
+  };
+  const send = () => {
+    fireEvent.change(screen.getByRole('textbox', { name: 'To' }), { target: { value: input.recipient } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: input.text } });
+    fireEvent.click(screen.getByTestId('new-message-send'));
+  };
+
+  it('offers only the accounts that can message, and hands back the conversation the message went into', async () => {
+    const onSent = renderDialog([sendNewMessageMock(input, makeThread({}, { id: 'dm9' }))]);
+    expect(screen.getByRole('dialog', { name: 'New message' })).toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'From' }));
+    expect(within(await screen.findByRole('listbox')).getAllByRole('option').map((option) => option.textContent)).toEqual(['Duncit IG · Instagram']);
+    fireEvent.click(screen.getByRole('option', { name: 'Duncit IG · Instagram' }));
+    send();
+    await waitFor(() => expect(onSent).toHaveBeenCalledWith('dm9'));
+    expect(dialogsMock.notify).toHaveBeenCalledWith('Message sent.', 'success');
+  });
+
+  it('shows the server’s refusal in the dialog', async () => {
+    const onSent = renderDialog([sendNewMessageErrorMock(input, 'The messaging window is closed')]);
+    send();
+    expect(await screen.findByTestId('new-message-error')).toHaveTextContent('The messaging window is closed');
+    expect(onSent).not.toHaveBeenCalled();
+  });
+
+  it('says the message was not confirmed when the server answers with nothing', async () => {
+    const onSent = renderDialog([sendNewMessageNoDataMock(input)]);
+    send();
+    expect(await screen.findByTestId('new-message-error')).toHaveTextContent('The server did not confirm the message.');
+    expect(onSent).not.toHaveBeenCalled();
+    expect(dialogsMock.notify).not.toHaveBeenCalled();
+  });
+});

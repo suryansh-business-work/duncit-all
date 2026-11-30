@@ -61,7 +61,7 @@ export function CallPromptsScreen() {
   const { refresh } = prompts;
   useFocusEffect(
     useCallback(
-      () => fireAndForget(refresh(), logs.mobileApp, 'crm-app/CallPromptsScreen', 'focus'),
+      () => fireAndForget(refresh(), logs.crmApp, 'crm-app/CallPromptsScreen', 'focus'),
       [refresh],
     ),
   );

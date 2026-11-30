@@ -22,6 +22,7 @@ describe('urlConfigs', () => {
       isDevelopment: false,
       graphqlUrl: 'https://server.duncit.com/graphql',
       mwebUrl: 'https://mweb.duncit.com',
+      uploadsUrl: 'https://uploads.duncit.com',
     });
   });
 
@@ -36,6 +37,7 @@ describe('urlConfigs', () => {
       isDevelopment: true,
       graphqlUrl: 'http://localhost:2001/graphql',
       mwebUrl: 'http://localhost:2003',
+      uploadsUrl: 'http://localhost:2050',
     });
   });
 
@@ -48,5 +50,7 @@ describe('urlConfigs', () => {
 
     expect(urls.graphqlUrl).toBe('https://staging.server.duncit.com/graphql');
     expect(urls.mwebUrl).toBe('https://staging.mweb.duncit.com');
+    // The sibling Uploads console follows the staging API, never production.
+    expect(urls.uploadsUrl).toBe('https://staging.uploads.duncit.com');
   });
 });

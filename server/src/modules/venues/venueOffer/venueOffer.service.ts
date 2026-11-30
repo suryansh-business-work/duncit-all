@@ -43,6 +43,7 @@ import { assertCounterLeft } from './venueOffer.limits';
 import { inAppOfferNote, tellHostsOfCounter, tellVenueOfOffer } from './venueOffer.notify';
 import { assertHostMinGuestsMeetVenue, assertHostPriceMeetsVenue } from './venueOffer.minimums';
 import { frozenCharges, quoteProposal, termsProblem } from './venueOffer.quote';
+import { inclusionOf, type PriceInclusion } from '@modules/venues/venuePricing/venuePricing.split';
 import { currentTerms, offerView } from './venueOffer.view';
 import {
   FREE_OFFER_MODEL,
@@ -83,6 +84,21 @@ export interface OfferCheckOptions {
   allowFree?: boolean;
   /** The terms are the host's: held to the venue's business amount and minimum spend (venueOffer.minimums). */
   hostTerms?: boolean;
+  /**
+   * The pod's lead host, when one is known: their venue-offer pricing
+   * switches win over the venue's (finance/pricingInclusion).
+   */
+  hostUserId?: string | null;
+}
+
+/**
+ * Whose switches price a set of terms: the host's (else the venue's, else
+ * Finance's) for a new offer, or exactly the ones the negotiation opened with
+ * (`inclusion`) for a counter — one negotiation is never priced two ways.
+ */
+export interface PricingBasis {
+  hostUserId?: string | null;
+  inclusion?: PriceInclusion;
 }
 
 function assertTerms(terms: Partial<VenueOfferTerms>, allowFree = false) {
@@ -141,9 +157,10 @@ async function pricedProposal(
   venueId: string,
   terms: VenueOfferTerms,
   window: { start: Date; end: Date },
-  guests: { pax: number; pets: boolean; min: number }
+  guests: { pax: number; pets: boolean; min: number },
+  basis: PricingBasis = {}
 ): Promise<{ quote: OfferQuote; quote_min: OfferQuote; charges: OfferCharges }> {
-  const rates = await moneyRates(venueId);
+  const rates = await moneyRates(venueId, basis.hostUserId);
   const charges = pricingOf(venue);
   const result = quoteProposal(
     charges,
@@ -155,6 +172,8 @@ async function pricedProposal(
       pets: guests.pets,
       commissionPct: rates.commissionPct,
       gstPct: rates.gstPct,
+      gstInclusive: basis.inclusion?.gst_inclusive ?? rates.gstInclusive,
+      commissionInclusive: basis.inclusion?.commission_inclusive ?? rates.commissionInclusive,
       timeZone: getAppTimeZone(),
     },
     guests.min
@@ -177,7 +196,7 @@ export async function checkAndPrice(
   venue: Venue,
   venueId: string,
   req: VenueOfferRequest,
-  opts: { session?: ClientSession; ignore?: string | HoldRef; allowFree?: boolean } = {}
+  opts: { session?: ClientSession; ignore?: string | HoldRef; allowFree?: boolean; hostUserId?: string | null } = {}
 ): Promise<PricedOffer> {
   assertTerms(req, opts.allowFree);
   const space = (req.space_label ?? '').trim();
@@ -188,7 +207,7 @@ export async function checkAndPrice(
   const min = Number(req.min_guests) > 0 ? cleanMinGuests(req.min_guests, pax) : 0;
   const offerings = cleanOfferings(req.offerings, false);
   const note = cleanOfferNote(req.note);
-  const priced = await pricedProposal(venue, venueId, req, window, { pax, pets: !!req.pets, min });
+  const priced = await pricedProposal(venue, venueId, req, window, { pax, pets: !!req.pets, min }, { hostUserId: opts.hostUserId });
   return { ...priced, start: window.start, end: window.end, space, pax, min_guests: min, offerings, note };
 }
 
@@ -281,12 +300,14 @@ export async function pricedMove(
   const venue = await loadVenue(String(slot.venue_id));
   // A host's counter is held to the venue's minimums like their opening offer; the venue's own is its choice.
   if (by === 'HOST') await assertHostMinGuestsMeetVenue(venue, min, offer.pax, spaceCapacity(venue, slot.space_label ?? ''));
+  // A counter is priced with the switches the offer opened with, whatever either side changes meanwhile.
   const priced = await pricedProposal(
     venue,
     String(slot.venue_id),
     terms,
     { start: slot.start_at, end: slot.end_at },
-    { pax: offer.pax, pets: offer.pets, min }
+    { pax: offer.pax, pets: offer.pets, min },
+    { inclusion: inclusionOf(offer.quote) }
   );
   if (by === 'HOST') assertHostPriceMeetsVenue(venue, terms, priced.quote_min);
   return { model: terms.model, rate: terms.rate, ...priced, min_guests: min, offerings, note: text, images };
@@ -393,7 +414,7 @@ export const venueOfferService = {
     const venue = await loadBookableVenue(venueId);
     const fixed = freeRateFixed(req);
     const request = opts.atVenueMinimum ? { ...fixed, min_guests: await openingMinimum(venue, fixed) } : fixed;
-    const priced = await checkAndPrice(venue, venueId, request, { ignore, allowFree: opts.allowFree });
+    const priced = await checkAndPrice(venue, venueId, request, { ignore, allowFree: opts.allowFree, hostUserId: opts.hostUserId });
     if (opts.hostTerms) assertHostPriceMeetsVenue(venue, request, priced.quote_min);
     return { ...priced, ownerUserId: String(venue.owner_user_id) };
   },
@@ -421,10 +442,11 @@ export const venueOfferService = {
     venueId: string,
     req: VenueOfferRequest,
     own: boolean,
-    free: { freePod?: boolean; justification?: FreeJustification | null } = {}
+    free: { freePod?: boolean; justification?: FreeJustification | null; hostUserId?: string | null } = {}
   ): Promise<IVenueSlot> {
     const request = freeRateFixed(req);
     const allowFree = !!free.justification;
+    const hostUserId = free.hostUserId ?? null;
     const slot = await holdWindow({
       venueId,
       req: request,
@@ -435,7 +457,7 @@ export const venueOfferService = {
       agreed: own,
       freePod: !!free.freePod,
       freeJustification: request.model === FREE_OFFER_MODEL ? (free.justification ?? null) : null,
-      priceInLock: (venue, session) => checkAndPrice(venue, venueId, request, { session, ignore: podId, allowFree }),
+      priceInLock: (venue, session) => checkAndPrice(venue, venueId, request, { session, ignore: podId, allowFree, hostUserId }),
     });
     logs.server.info('venueOffer', 'place', {
       pod_id: podId,

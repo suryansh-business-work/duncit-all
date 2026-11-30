@@ -32,12 +32,12 @@ export function AskAiTab({ kind, id, lead, onChanged }: Readonly<LeadTabProps>) 
     id,
     setActionStatus: thread.setActionStatus,
     onChanged: () => {
-      fireAndForget(thread.refresh(), logs.mobileApp, SCOPE, 'refresh');
+      fireAndForget(thread.refresh(), logs.crmApp, SCOPE, 'refresh');
       onChanged();
     },
   });
   const run = (work: Promise<unknown>, action: string) =>
-    fireAndForget(work, logs.mobileApp, SCOPE, action);
+    fireAndForget(work, logs.crmApp, SCOPE, action);
   const leadEmail = lead.contacts.map((c) => (c.email ?? '').trim()).find(Boolean) ?? null;
   const error = actions.error ?? thread.error;
 

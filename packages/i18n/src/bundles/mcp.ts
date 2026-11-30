@@ -330,6 +330,7 @@ export const MCP_BUNDLE: NestedCatalogue = {
       askCreatePod: '“Create a pod called Sunday Pottery in my club.”',
       askPodTimings: '“Audit all pod timings for the next month.”',
       askSelfTest: '“Run the MCP self-test.”',
+      askUploads: '“Show this week’s uploads in the Uploads console and who uploaded the biggest files.”',
       safetyTitle: 'Safe by default',
       safetyApprove: 'You approve each app once, on Duncit’s own page, and choose read only or read & write.',
       safetyRevoke: 'End a connection any time from Connections. A password reset, a locked account or losing the MCP role ends them all at the next call.',

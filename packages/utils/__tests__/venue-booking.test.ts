@@ -483,4 +483,97 @@ describe('venueQuoteLines', () => {
     expect(venueQuoteLines({ ...quote, model: 'PER_SLOT' }, money).lines[0].labelKey).toBe('mweb.createPod.quote.baseSlot');
     expect(venueQuoteLines({ ...quote, model: 'MYSTERY' }, money).lines[0].labelKey).toBe('mweb.createPod.quote.baseFlat');
   });
+
+  it('lists nothing as included on a quote frozen before the pricing switches (flags absent or null)', () => {
+    expect(venueQuoteLines(quote, money).included).toEqual([]);
+    expect(venueQuoteLines({ ...quote, gst_inclusive: null, commission_inclusive: null }, money)).toEqual(venueQuoteLines(quote, money));
+  });
+});
+
+describe('venueQuoteLines with the pricing switches', () => {
+  const money = (value: number) => `₹${value}`;
+  // A flat ₹1,000 offer, venue GST 18%, Duncit's commission 10% of the quoted
+  // price — the server's own numbers for each pair of switches.
+  const offer = (over: Partial<VenueQuote>): VenueQuote => ({
+    model: 'FLAT',
+    rate: 1000,
+    pax: 20,
+    hours: 2,
+    base: 1000,
+    rules: [],
+    cleaning_fee: 0,
+    pet_fee: 0,
+    gst_pct: 18,
+    taxes: 0,
+    platform_fee_pct: 10,
+    platform_fee: 100,
+    venue_payout: 0,
+    total: 0,
+    deposit: 0,
+    ...over,
+  });
+  const sum = (lines: readonly { amount: number }[]) => lines.reduce((total, line) => total + line.amount, 0);
+
+  it('both included (the default): the pod pays the offered ₹1,000; GST and the fee are listed inside it', () => {
+    // Duncit 100 out of 1000; the venue receives 900, of which GST 137.29.
+    const q = offer({ gst_inclusive: true, commission_inclusive: true, taxes: 137.29, venue_payout: 900, total: 1000 });
+    const { lines, included, total } = venueQuoteLines(q, money);
+    expect(lines.map((line) => line.id)).toEqual(['base']);
+    expect(sum(lines)).toBe(total);
+    expect(total).toBe(1000);
+    expect(included).toEqual([
+      { id: 'taxes-included', labelKey: 'mweb.createPod.quote.taxesIncluded', amount: 137.29, vars: { pct: 18 } },
+      { id: 'duncit-fee-included', labelKey: 'mweb.createPod.quote.duncitFeeIncluded', amount: 100, vars: { pct: 10 } },
+      { id: 'venue-receives', labelKey: 'mweb.createPod.quote.venueReceives', amount: 900 },
+    ]);
+  });
+
+  it('both on top (the old rule): ₹1,000 + GST 180 + fee 100 = ₹1,280, and nothing is listed as included', () => {
+    const q = offer({ gst_inclusive: false, commission_inclusive: false, taxes: 180, venue_payout: 1180, total: 1280 });
+    const { lines, included, total } = venueQuoteLines(q, money);
+    expect(lines.map((line) => [line.id, line.amount])).toEqual([
+      ['base', 1000],
+      ['taxes', 180],
+      ['duncit-fee', 100],
+    ]);
+    expect(sum(lines)).toBe(total);
+    expect(total).toBe(1280);
+    expect(included).toEqual([]);
+  });
+
+  it('GST on top, fee included: the venue gets 900 + GST 162, the pod pays ₹1,162', () => {
+    const q = offer({ gst_inclusive: false, commission_inclusive: true, taxes: 162, venue_payout: 1062, total: 1162 });
+    const { lines, included, total } = venueQuoteLines(q, money);
+    expect(lines.map((line) => [line.id, line.amount])).toEqual([
+      ['base', 1000],
+      ['taxes', 162],
+    ]);
+    expect(sum(lines)).toBe(total);
+    expect(included).toEqual([
+      { id: 'duncit-fee-included', labelKey: 'mweb.createPod.quote.duncitFeeIncluded', amount: 100, vars: { pct: 10 } },
+      { id: 'venue-receives', labelKey: 'mweb.createPod.quote.venueReceives', amount: 1062 },
+    ]);
+  });
+
+  it('GST included, fee on top: the venue keeps ₹1,000 (GST 152.54 inside), the pod pays ₹1,100', () => {
+    const q = offer({ gst_inclusive: true, commission_inclusive: false, taxes: 152.54, venue_payout: 1000, total: 1100 });
+    const { lines, included, total } = venueQuoteLines(q, money);
+    expect(lines.map((line) => [line.id, line.amount])).toEqual([
+      ['base', 1000],
+      ['duncit-fee', 100],
+    ]);
+    expect(sum(lines)).toBe(total);
+    expect(included).toEqual([
+      { id: 'taxes-included', labelKey: 'mweb.createPod.quote.taxesIncluded', amount: 152.54, vars: { pct: 18 } },
+      { id: 'venue-receives', labelKey: 'mweb.createPod.quote.venueReceives', amount: 1000 },
+    ]);
+  });
+
+  it('says nothing is included when the included parts are ₹0 (a venue without GST, a fee-free booking)', () => {
+    const q = offer({ gst_pct: 0, taxes: 0, platform_fee: 0, gst_inclusive: true, commission_inclusive: true, venue_payout: 1000, total: 1000 });
+    const { lines, included, total } = venueQuoteLines(q, money);
+    expect(lines.map((line) => line.id)).toEqual(['base']);
+    expect(sum(lines)).toBe(total);
+    expect(included).toEqual([]);
+  });
 });

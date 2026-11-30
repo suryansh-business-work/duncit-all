@@ -31,6 +31,9 @@ services:
       # Same reasoning as APP_BUILDS_DIR: the image WORKDIR is /app/server, so the
       # cwd-relative default would resolve inside the app instead of the mount.
       DB_BACKUPS_DIR: /app/db-backups
+      # Same reasoning again: uploads over ImageKit's 20 MiB ceiling land on the
+      # bind mount below, not inside the container.
+      VPS_MEDIA_DIR: /app/vps-media
       # The MCP host: the OAuth issuer, every connector URL and the console
       # /authorize sends a person to. Unset, both fall back to the compiled-in
       # production host and staging would mint tokens for mcp.duncit.com.
@@ -42,6 +45,9 @@ services:
       # The Intel console "Connect with Google" returns to. Unset, it falls back
       # to the compiled-in production host.
       INTEL_URL: https://staging.intel.duncit.com
+      # The Uploads console the staging server links to. Unset, it falls back
+      # to the compiled-in production host.
+      UPLOADS_URL: https://staging.uploads.duncit.com
     ports:
       - "127.0.0.1:2101:2001"
     volumes:
@@ -51,6 +57,9 @@ services:
       # CI build artifacts (APK/IPA) — same as prod, on the staging stack's own
       # directory so the two never share a file.
       - /opt/duncit-staging/app-builds:/app/app-builds
+      # The VPS media store (uploads over ImageKit's 20 MiB ceiling) — same as
+      # prod, on the staging stack's own directory.
+      - /opt/duncit-staging/vps-media:/app/vps-media
       # Database backup archives. On the host rather than in the container so a
       # redeploy cannot take the backups with it. NOT served by nginx, unlike
       # app-builds above — an archive is the whole database in one file, so the
@@ -364,6 +373,13 @@ services:
     ports:
       - "127.0.0.1:2149:8080"
 
+  uploads:
+    image: ${DOCKERHUB_USERNAME}/duncit-uploads:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-uploads
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2150:8080"
+
   targets:
     image: ${DOCKERHUB_USERNAME}/duncit-targets:${IMAGE_TAG:-staging}
     container_name: duncit-staging-targets
@@ -483,7 +499,7 @@ services:
       RCH__HTTP_HOST: 0.0.0.0
       RCH__HTTP_PORT: "8080"
       RCH__BACKEND_NAME: duncit-crm-staging
-      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv912221.hstgr.cloud}
+      RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv2188301.hstgr.cloud}
       RCH__FROM_EMAIL: ${REACHER_FROM_EMAIL:-verify@duncit.com}
       RCH__SMTP_TIMEOUT: "45"
 

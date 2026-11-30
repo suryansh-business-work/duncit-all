@@ -1,5 +1,5 @@
 import { waTimings, whatsappService } from '../../whatsapp.service';
-import { mapSessionStatus } from '../../whatsapp.client';
+import { createWaClientWithKeys, mapSessionStatus, retryAfterMs, waClientTimings } from '../../whatsapp.client';
 import { apiKeyCandidates, deriveGatewayMasterKey, masterKeyCandidates } from '../../whatsapp.keys';
 import { WaConnectionModel } from '../../whatsapp.model';
 
@@ -8,7 +8,7 @@ import { WaConnectionModel } from '../../whatsapp.model';
  * stuck-session restart, engineLoaded-aware status and paged lists.
  */
 type Call = { method: string; url: string; key?: string; body?: unknown };
-type Reply = { status: number; body: unknown };
+type Reply = { status: number; body: unknown; headers?: Record<string, string> };
 type Handler = (call: Call) => Reply | Promise<Reply>;
 
 const calls: Call[] = [];
@@ -23,10 +23,11 @@ function setFetch(handler: Handler) {
       body: i.body ? JSON.parse(i.body) : undefined,
     };
     calls.push(call);
-    const { status, body } = await handler(call);
+    const { status, body, headers } = await handler(call);
     return {
       ok: status >= 200 && status < 300,
       status,
+      headers: new Headers(headers ?? {}),
       json: async () => body,
       text: async () => (typeof body === 'string' ? body : JSON.stringify(body)),
     } as Response;
@@ -243,6 +244,10 @@ describe('session lifecycle', () => {
 });
 
 describe('paged gateway lists', () => {
+  const defaultTimings = { ...waClientTimings };
+  beforeEach(() => Object.assign(waClientTimings, { listPageGapMs: 0, retryFallbackMs: 0 }));
+  afterEach(() => Object.assign(waClientTimings, defaultTimings));
+
   it('reads every page of contacts until a short page', async () => {
     await whatsappService.saveConfig({ base_url: 'https://wa.test', api_key: 'k' });
     const page = (n: number, offset: number) =>
@@ -273,6 +278,108 @@ describe('paged gateway lists', () => {
     expect(res.valid).toBe(1);
     expect(res.invalid).toBe(1);
     expect((await whatsappData.listUserLeads()).items.map((l) => l.phone)).toEqual(['919811112222']);
+  });
+
+  const contactPage = (n: number, offset: number) =>
+    Array.from({ length: n }, (_v, i) => ({ id: `9197${String(offset + i).padStart(8, '0')}@c.us` }));
+  const throttled = (headers: Record<string, string>): Reply => ({
+    status: 429,
+    body: { statusCode: 429, message: 'ThrottlerException: Too Many Requests' },
+    headers,
+  });
+
+  it('retries a page the gateway throttled and keeps every contact already read', async () => {
+    await whatsappService.saveConfig({ base_url: 'https://wa.test', api_key: 'k' });
+    let secondPageAsks = 0;
+    setFetch(({ url }) => {
+      if (url.includes('/groups?')) return { status: 200, body: [] };
+      if (url.includes('/contacts?limit=1000&offset=0')) return { status: 200, body: contactPage(1000, 0) };
+      if (url.includes('/contacts?limit=1000&offset=1000')) {
+        secondPageAsks += 1;
+        return secondPageAsks === 1 ? throttled({ 'Retry-After-short': '0' }) : { status: 200, body: contactPage(5, 1000) };
+      }
+      return { status: 200, body: [] };
+    });
+    const { whatsappData } = await import('../../whatsapp.data');
+
+    const res = await whatsappData.sync();
+
+    expect(res.total).toBe(1005);
+    expect(res.valid).toBe(1005);
+    expect(secondPageAsks).toBe(2);
+  }, 60000);
+
+  it('gives up after two retries and reports the 429', async () => {
+    setFetch(() => throttled({ 'Retry-After-short': '0' }));
+    const client = createWaClientWithKeys('https://wa.test', ['k']);
+
+    await expect(client.listContacts('s1')).rejects.toThrow(
+      'OpenWA GET /sessions/s1/contacts?limit=1000&offset=0 failed (429): ThrottlerException: Too Many Requests'
+    );
+    expect(calls).toHaveLength(3);
+  });
+
+  it('does not sleep through a long rate-limit window', async () => {
+    // The hourly tier blocked: waiting it out would hold the extraction for up to an hour.
+    setFetch(() => throttled({ 'Retry-After-long': '3600' }));
+    const client = createWaClientWithKeys('https://wa.test', ['k']);
+
+    await expect(client.listGroups('s1')).rejects.toThrow('(429)');
+    expect(calls).toHaveLength(1);
+  });
+
+  it('reads groups and contacts at the same time and names both failures in a fixed order', async () => {
+    await whatsappService.saveConfig({ base_url: 'https://wa.test', api_key: 'k' });
+    let contactsAskedBeforeGroupsAnswered = false;
+    setFetch(async ({ url }) => {
+      if (url.includes('/groups?')) {
+        // A slow group read: the contacts read must already be on its way, and fail first.
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        contactsAskedBeforeGroupsAnswered = calls.some((c) => c.url.includes('/contacts?'));
+        return { status: 503, body: { message: 'WhatsApp Web did not answer the chat list read in time' } };
+      }
+      return { status: 500, body: { message: 'contacts down' } };
+    });
+    const { whatsappData } = await import('../../whatsapp.data');
+
+    await expect(whatsappData.sync()).rejects.toThrow(
+      /^groups: OpenWA GET .*\(503\): WhatsApp Web did not answer the chat list read in time \| contacts: OpenWA GET .*\(500\): contacts down$/
+    );
+    expect(contactsAskedBeforeGroupsAnswered).toBe(true);
+  });
+
+  it('keeps the contacts when only the group read fails', async () => {
+    await whatsappService.saveConfig({ base_url: 'https://wa.test', api_key: 'k' });
+    setFetch(({ url }) =>
+      url.includes('/groups?')
+        ? { status: 503, body: { message: 'WhatsApp Web did not answer the chat list read in time' } }
+        : { status: 200, body: contactPage(2, 0) }
+    );
+    const { whatsappData } = await import('../../whatsapp.data');
+
+    const res = await whatsappData.sync();
+
+    expect(res.total).toBe(2);
+    expect(res.groups).toBe(0);
+  });
+});
+
+describe('retryAfterMs', () => {
+  it('reads the throttler tier header and the plain header, in seconds', () => {
+    expect(retryAfterMs(new Headers({ 'Retry-After-short': '1' }))).toBe(1000);
+    expect(retryAfterMs(new Headers({ 'Retry-After': '2' }))).toBe(2000);
+  });
+
+  it('takes the longest wait when several tiers blocked', () => {
+    expect(retryAfterMs(new Headers({ 'Retry-After-short': '1', 'Retry-After-medium': '42' }))).toBe(42000);
+  });
+
+  it('answers null when no retry header carries a number', () => {
+    expect(retryAfterMs(undefined)).toBeNull();
+    expect(retryAfterMs(new Headers({ 'X-RateLimit-Limit': '10' }))).toBeNull();
+    expect(retryAfterMs(new Headers({ 'Retry-After': 'soon' }))).toBeNull();
+    expect(retryAfterMs(new Headers({ 'Retry-After': ' ' }))).toBeNull();
+    expect(retryAfterMs(new Headers({ 'Retry-After': '-3' }))).toBeNull();
   });
 });
 

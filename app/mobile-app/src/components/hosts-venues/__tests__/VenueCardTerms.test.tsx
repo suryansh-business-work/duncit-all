@@ -14,6 +14,7 @@ const terms = (over: Partial<VenueHostTerms> = {}): VenueHostTerms => ({
   pet_fee: 0,
   deposit: 0,
   gst_enabled: true,
+  suits_host: false,
   ...over,
 });
 
@@ -57,5 +58,16 @@ describe('VenueCardTerms', () => {
     renderWithProviders(<VenueCard venue={venue as never} onOpen={jest.fn()} />);
     expect(screen.getByText('Sunset Hall')).toBeTruthy();
     expect(screen.queryByTestId('venue-card-terms-v1')).toBeNull();
+  });
+
+  it('shows the green badge only on a venue the host may pick', () => {
+    const { unmount } = renderWithProviders(
+      <VenueCard venue={venue as never} onOpen={jest.fn()} terms={terms({ suits_host: true })} />,
+    );
+    expect(screen.getByTestId('venue-card-fits-v1')).toBeTruthy();
+    expect(screen.getByText('Fits your category')).toBeTruthy();
+    unmount();
+    renderWithProviders(<VenueCard venue={venue as never} onOpen={jest.fn()} terms={terms()} />);
+    expect(screen.queryByTestId('venue-card-fits-v1')).toBeNull();
   });
 });

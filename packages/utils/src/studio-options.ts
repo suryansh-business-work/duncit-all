@@ -199,6 +199,9 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     // shows the same payouts on its host dashboard.
     { key: 'share', labelKey: 'mweb.studioOptions.hostShare', hintKey: 'mweb.studioOptions.hostShareHint', icon: 'earnings', path: '/host/share', route: 'HostShare', portal: '/host/dashboard', appOnly: true },
     { key: 'categories', labelKey: 'mweb.studioOptions.hostCategories', hintKey: 'mweb.studioOptions.hostCategoriesHint', icon: 'categories', path: '/host/categories', route: 'HostCategories', portal: '/host/dashboard', appOnly: true },
+    // Whether the host's venue offers include the venue's GST and Duncit's
+    // commission (venue-pricing-inclusion) — on every surface.
+    { key: 'offer-pricing', labelKey: 'mweb.studioOptions.hostOfferPricing', hintKey: 'mweb.studioOptions.hostOfferPricingHint', icon: 'settings', path: '/host/offer-pricing', route: 'HostOfferPricing', portal: '/host/offer-pricing' },
     VERIFICATION,
     WITHDRAWAL,
   ],

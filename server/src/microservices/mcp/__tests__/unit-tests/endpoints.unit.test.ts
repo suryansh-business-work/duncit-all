@@ -76,6 +76,16 @@ describe('accessibleEndpoints', () => {
   it('opens both consoles a role is listed on (onboarding managers reach hosts and venues too)', () => {
     expect(keysFor(['ONBOARDING_MANAGER'])).toEqual(['app', 'partners', 'venues', 'hosts', 'onboarding', 'lite']);
   });
+
+  it('opens the Uploads connector for an uploads manager, and for a tech manager beside Tech', () => {
+    expect(keysFor(['UPLOADS_MANAGER'])).toEqual(['app', 'partners', 'uploads', 'lite']);
+    expect(keysFor(['TECH_MANAGER'])).toEqual(['app', 'partners', 'tech', 'uploads', 'lite']);
+  });
+
+  it('keeps the Uploads connector closed to a console role that is not listed on it', () => {
+    expect(keysFor(['MARKETING_MANAGER'])).not.toContain('uploads');
+    expect(keysFor(['CITY_ADMIN'])).not.toContain('uploads');
+  });
 });
 
 describe('endpointsForCategory', () => {
@@ -89,6 +99,11 @@ describe('endpointsForCategory', () => {
 
   it('serves logs on Logs, Tech and Tests', () => {
     expect(endpointsForCategory('logs')).toEqual(['logs', 'tech', 'tests']);
+  });
+
+  it('serves uploads on the Uploads console and on Admin and Tech, which it moved from', () => {
+    expect(endpointsForCategory('uploads')).toEqual(['admin', 'tech', 'uploads']);
+    expect(findEndpoint('uploads')).toMatchObject({ key: 'uploads', label: 'Uploads', portal: 'uploads', categories: ['uploads'] });
   });
 });
 

@@ -46,7 +46,7 @@ export function AppSecurityCard() {
   };
 
   const onChange = (next: boolean) => {
-    if (next) fireAndForget(apply(true), logs.mobileApp, SCOPE, 'on');
+    if (next) fireAndForget(apply(true), logs.crmApp, SCOPE, 'on');
     else setConfirming(true);
   };
 
@@ -87,7 +87,7 @@ export function AppSecurityCard() {
         danger
         busy={setting.busy}
         error={dialogError}
-        onConfirm={() => fireAndForget(apply(false), logs.mobileApp, SCOPE, 'off')}
+        onConfirm={() => fireAndForget(apply(false), logs.crmApp, SCOPE, 'off')}
         onCancel={() => {
           setConfirming(false);
           setDialogError(null);

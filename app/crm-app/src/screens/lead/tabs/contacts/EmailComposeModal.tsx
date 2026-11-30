@@ -108,12 +108,7 @@ function ComposeSheet({
           <DuncitButton
             label={busy ? t('crm.compose.sending') : t('crm.compose.sendEmail')}
             onPress={() =>
-              fireAndForget(
-                handleSubmit(send)(),
-                logs.mobileApp,
-                'crm-app/EmailComposeModal',
-                'send',
-              )
+              fireAndForget(handleSubmit(send)(), logs.crmApp, 'crm-app/EmailComposeModal', 'send')
             }
             loading={busy}
             testID="compose-send"

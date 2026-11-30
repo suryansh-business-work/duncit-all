@@ -10,6 +10,10 @@ import VenueFoodMenu from '../VenueFoodMenu';
 import { MY_VENUE_FOOD_ORDERS, VENUE_FOOD_RATING } from '../queries';
 import { placeMock, renderCart, seedCart, seedGuest } from './foodCouponHarness';
 
+// Who is looking: nobody (a guest) unless a test signs the venue's owner in.
+const viewer = vi.hoisted(() => ({ me: undefined as { user_id: string } | undefined }));
+vi.mock('../../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: viewer.me }) }));
+
 const dish = (over: Partial<VenueFoodItem> = {}): VenueFoodItem => ({
   id: 'chai',
   name: 'Masala Chai',
@@ -31,6 +35,7 @@ const MENU = [
 
 const venue = (over: Partial<PublicVenue> = {}): PublicVenue => ({
   id: 'v1',
+  owner_user_id: 'owner-1',
   venue_name: 'Grand Hall',
   venue_type: 'Cafe',
   capacity: 40,
@@ -77,6 +82,27 @@ beforeEach(() => localStorage.clear());
 afterEach(() => {
   vi.useRealTimers();
   localStorage.clear();
+  viewer.me = undefined;
+});
+
+describe('VenueFoodMenu — the owner on their own menu', () => {
+  it('shows the dishes but no control and no cart button, even with a cart left on this device', () => {
+    viewer.me = { user_id: 'owner-1' };
+    localStorage.setItem(CART_KEY, JSON.stringify({ chai: 2 }));
+    renderMenu();
+    expect(screen.getByText('Masala Chai')).toBeInTheDocument();
+    expect(screen.getByText('Samosa')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add Masala Chai' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add Samosa' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('food-item-chai-qty')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('food-cart-bar')).not.toBeInTheDocument();
+  });
+
+  it('keeps ordering for a signed-in member who does not own the venue', () => {
+    viewer.me = { user_id: 'someone-else' };
+    renderMenu();
+    expect(screen.getByRole('button', { name: 'Add Masala Chai' })).toBeInTheDocument();
+  });
 });
 
 describe('VenueFoodMenu — the cart control on a dish', () => {

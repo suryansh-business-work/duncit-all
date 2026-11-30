@@ -1,0 +1,130 @@
+# Reel Studio cloud render: one export of one reel, rendered to an H.264 MP4.
+#
+# Dispatched by the server (requestReelExport — server/src/modules/ai/reel/reel.export.cloud.ts)
+# when an MCP client, which has no browser, or the studio's "Render in the cloud"
+# asks for an export. The VPS is also the production server, so the render runs
+# here instead.
+#
+# The run gets an export id, the API it belongs to, and a one-time token that
+# opens that export only (stored on the server as a hash, expires in hours). It
+# uses no repository secret. scripts/reel-render/render.mjs reads the reel,
+# downloads its footage, bundles the studio's own composition and renders it with
+# Remotion's server renderer, then uploads the file to the server, which keeps
+# it on the VPS and marks the export READY with its download link.
+#
+# A push that changes this file or the script only checks the script parses
+# (which also keeps the workflow registered for dispatch from the staging branch).
+name: Reel Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      export_id:
+        description: Set by the server. The export to render.
+        type: string
+        required: true
+      api_url:
+        description: Set by the server. The API the export belongs to.
+        type: string
+        required: true
+      render_token:
+        description: Set by the server. One-time credential for this export only.
+        type: string
+        required: true
+  push:
+    branches: [main, staging]
+    paths:
+      - .github/workflows/reel-render.yml
+      - scripts/reel-render/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reel-render-${{ inputs.export_id || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Render script parses
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts/reel-render
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          # The repo root names pnpm as its package manager; this job installs nothing
+          # with it, so setup-node must not try to cache it (it fails without pnpm).
+          package-manager-cache: false
+      - run: node --check scripts/reel-render/render.mjs
+
+  render:
+    name: Render export ${{ inputs.export_id }}
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPORT_ID: ${{ inputs.export_id }}
+      API_URL: ${{ inputs.api_url }}
+      RENDER_TOKEN: ${{ inputs.render_token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Hide the token in the log
+        run: |
+          echo "::add-mask::$RENDER_TOKEN"
+          echo "RENDERER_DIR=$RUNNER_TEMP/reel-renderer" >> "$GITHUB_ENV"
+
+      - name: Check the inputs
+        run: |
+          [[ "$EXPORT_ID" =~ ^[a-f0-9]{24}$ ]] || { echo "export_id is not an export id"; exit 1; }
+          [[ "$API_URL" =~ ^https://[a-z0-9.-]+$ ]] || { echo "api_url is not an https origin"; exit 1; }
+          [[ "$RENDER_TOKEN" =~ ^[a-f0-9]{64}$ ]] || { echo "render_token is malformed"; exit 1; }
+
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts/reel-render
+            portals/marketing/package.json
+            portals/marketing/src/pages/reels/composition
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          # The repo root names pnpm as its package manager; this job installs nothing
+          # with it, so setup-node must not try to cache it (it fails without pnpm).
+          package-manager-cache: false
+
+      - name: Chrome's system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2t64 libasound2t64
+
+      - name: Install Remotion at the portal's versions
+        run: |
+          PKG="$GITHUB_WORKSPACE/portals/marketing/package.json"
+          REMOTION=$(node -p "require('$PKG').dependencies.remotion")
+          REACT=$(node -p "require('$PKG').dependencies.react")
+          mkdir -p "$RENDERER_DIR" && cd "$RENDERER_DIR"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund \
+            "remotion@$REMOTION" "@remotion/media@$REMOTION" "@remotion/transitions@$REMOTION" \
+            "@remotion/bundler@$REMOTION" "@remotion/renderer@$REMOTION" \
+            "react@$REACT" "react-dom@$REACT"
+
+      - name: Render and upload
+        run: node scripts/reel-render/render.mjs
+
+      # The script reports its own failures; this catches a run that died before
+      # it started (install, checkout), so the export does not wait out its
+      # deadline. A second report on an export already FAILED is answered 404.
+      - name: Report a failure the script could not
+        if: failure()
+        run: |
+          curl -sS -o /dev/null -w "fail report: %{http_code}\n" -X POST "$API_URL/reels/render/$EXPORT_ID/fail" \
+            -H "Authorization: Bearer $RENDER_TOKEN" -H "Content-Type: application/json" \
+            -d '{"error":"The render workflow stopped before the render finished. Open its GitHub Actions run for the log."}'

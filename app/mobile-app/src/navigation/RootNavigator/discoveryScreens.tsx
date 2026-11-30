@@ -18,6 +18,7 @@ import { GiftCardOrderScreen } from '@/screens/GiftCardOrderScreen';
 import { GiftCardRedeemScreen } from '@/screens/GiftCardRedeemScreen';
 import { GiftCardsScreen } from '@/screens/GiftCardsScreen';
 import { HappeningNearbyScreen } from '@/screens/HappeningNearbyScreen';
+import { HostPageScreen } from '@/screens/HostPageScreen';
 import { HostsVenuesScreen } from '@/screens/HostsVenuesScreen';
 import { LeaderboardScreen } from '@/screens/LeaderboardScreen';
 import { MembershipScreen } from '@/screens/MembershipScreen';
@@ -111,6 +112,11 @@ export function renderDiscoveryScreens() {
         name="Follow"
         component={FollowListScreen}
         getId={({ params }) => params.userId}
+      />
+      <Stack.Screen
+        name="HostPage"
+        component={HostPageScreen}
+        getId={({ params }) => params.handle}
       />
       <Stack.Screen
         name="VenueDetails"

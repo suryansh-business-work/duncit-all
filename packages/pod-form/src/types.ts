@@ -144,6 +144,15 @@ export interface PodFormConfig {
    * one started must be finished. A FREE venue offer needs one either way.
    */
   requireFreeJustification?: boolean;
+  /**
+   * Price the venue offer's live quote with the lead host's (`pod_hosts_id[0]`)
+   * venue-offer pricing switches — whether the offered amount already holds the
+   * venue's GST and Duncit's commission — as the saved offer is priced. Only pod
+   * staff may quote with another host's switches, so the Admin console turns it
+   * on. Off when omitted: the quote follows the venue's switches, then Finance's
+   * default.
+   */
+  quoteWithLeadHost?: boolean;
 }
 
 /** A host option in the assign-host pickers. */
@@ -252,6 +261,13 @@ export interface PodFormData {
    * such a pod's money, so Save is never held back by its earnings verdict.
    */
   podClosed?: boolean;
+  /**
+   * The signed-in author, when the author IS the pod's host (the Partners host
+   * forms, where the server adds the host itself): the venue offer's live quote
+   * is priced with their own venue-offer pricing switches, as the saved offer
+   * is. A picked lead host wins when `config.quoteWithLeadHost` is on.
+   */
+  quoteHostUserId?: string | null;
 }
 
 /**

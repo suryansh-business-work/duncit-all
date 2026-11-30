@@ -1301,6 +1301,12 @@ changeRequests: {
       aiReview: 'Review every uploaded image with AI (risk-scored, images only)',
       aiLogsPath: 'AI Portal &gt; AI Monitoring &gt; Logs',
       aiSettingsPath: 'AI Portal &gt; AI Monitoring &gt; Settings',
+      // Upload Settings moved to the Uploads console; the old Admin addresses say so.
+      // The keys above stay: the Uploads console still renders them (UPLOADS_CONSOLE_CATALOGUE).
+      movedTitle: 'Upload Settings moved to the Uploads portal',
+      movedBody:
+        'Upload sizes, formats, crop presets, compression and AI image monitoring now live in the Uploads portal, beside every uploaded file they apply to.',
+      movedOpen: 'Open Upload Settings in Uploads',
     },
 
     ai: {

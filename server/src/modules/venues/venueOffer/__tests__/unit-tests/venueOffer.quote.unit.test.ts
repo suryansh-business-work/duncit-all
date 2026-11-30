@@ -240,3 +240,110 @@ describe('atAgreedMinSpend', () => {
     expect(atAgreedMinSpend(breakdown, 4000)).toMatchObject({ base: 3500, venue_price: 4000, platform_fee: 400, total: 4400 });
   });
 });
+
+describe('the inclusion switches an agreed quote froze', () => {
+  const window = { start: ist('2027-01-04', '18:00'), end: ist('2027-01-04', '20:00') };
+  // ₹100 a guest at a venue that charges 18% GST; 10% commission.
+  const taxed: VenuePriceBasis = { model: 'PER_GUEST', rate: 100, min_guests: 8, pets: false, charges: { ...charges, gst_enabled: true } };
+  const inclusive = { gst_pct: 18, platform_fee_pct: 10, gst_inclusive: true, commission_inclusive: true };
+
+  it('re-prices a both-inclusive booking inside its price: 10 guests → the pod pays 1000, the venue 900 of which GST 137.29', () => {
+    expect(priceForGuests(taxed, window, 10, inclusive, TZ)).toMatchObject({
+      pax: 10,
+      quoted_price: 1000,
+      gst_inclusive: true,
+      commission_inclusive: true,
+      venue_price: 762.71,
+      taxes: 137.29,
+      venue_payout: 900,
+      platform_fee: 100,
+      total: 1000,
+    });
+  });
+
+  it('re-prices at the minimum with the same switches when fewer came', () => {
+    expect(priceForGuests(taxed, window, 3, inclusive, TZ)).toMatchObject({
+      pax: 8,
+      quoted_price: 800,
+      venue_price: 610.17,
+      taxes: 109.83,
+      venue_payout: 720,
+      platform_fee: 80,
+      total: 800,
+    });
+  });
+
+  it('keeps each switch as frozen: GST on top, commission inside → 1162 for 10 guests', () => {
+    const mixed = { ...inclusive, gst_inclusive: false };
+    expect(priceForGuests(taxed, window, 10, mixed, TZ)).toMatchObject({
+      gst_inclusive: false,
+      commission_inclusive: true,
+      venue_price: 900,
+      taxes: 162,
+      venue_payout: 1062,
+      total: 1162,
+    });
+  });
+
+  it('re-prices a legacy quote (agreed before the switches, no flags) on top exactly as before: 1280', () => {
+    expect(priceForGuests(taxed, window, 10, { gst_pct: 18, platform_fee_pct: 10 }, TZ)).toMatchObject({
+      quoted_price: 1000,
+      gst_inclusive: false,
+      commission_inclusive: false,
+      venue_price: 1000,
+      taxes: 180,
+      venue_payout: 1180,
+      platform_fee: 100,
+      total: 1280,
+    });
+  });
+
+  it('raises a legacy minimum-spend booking with its own switches: inside the raised price', () => {
+    const agreedInclusive = {
+      base: 3000,
+      rules_total: 500,
+      quoted_price: 3500,
+      venue_price: 2669.49,
+      gst_pct: 18,
+      platform_fee_pct: 10,
+      gst_inclusive: true,
+      commission_inclusive: true,
+    } as Parameters<typeof atAgreedMinSpend>[0];
+    expect(atAgreedMinSpend(agreedInclusive, 4000)).toMatchObject({
+      base: 3500,
+      quoted_price: 4000,
+      venue_price: 3050.85,
+      taxes: 549.15,
+      venue_payout: 3600,
+      platform_fee: 400,
+      total: 4000,
+      gst_inclusive: true,
+      commission_inclusive: true,
+    });
+  });
+
+  it('raises a minimum-spend booking frozen before the switches on top, from its venue price', () => {
+    const legacy = { base: 3000, rules_total: 500, venue_price: 3500, gst_pct: 18, platform_fee_pct: 10 } as Parameters<typeof atAgreedMinSpend>[0];
+    expect(atAgreedMinSpend(legacy, 4000)).toMatchObject({
+      base: 3500,
+      quoted_price: 4000,
+      venue_price: 4000,
+      taxes: 720,
+      venue_payout: 4720,
+      platform_fee: 400,
+      total: 5120,
+    });
+  });
+
+  it('a free venue is frozen with both switches off and nothing quoted', () => {
+    const result = freeQuote(req());
+    expect(result.ok && result.breakdown).toMatchObject({ quoted_price: 0, gst_inclusive: false, commission_inclusive: false, total: 0 });
+  });
+
+  it('prices a new offer with the switches it is asked to, both ends of the guests alike', () => {
+    const result = quoteProposal({ ...charges, gst_enabled: true }, { model: 'PER_GUEST', rate: 100 }, req({ pax: 10, gstInclusive: true, commissionInclusive: true }), 8);
+    if (!result.ok) throw new Error(result.message);
+    expect(result.quote).toMatchObject({ quoted_price: 1000, venue_payout: 900, platform_fee: 100, total: 1000, gst_inclusive: true });
+    expect(result.quote_min).toMatchObject({ quoted_price: 800, venue_payout: 720, platform_fee: 80, total: 800, commission_inclusive: true });
+  });
+});

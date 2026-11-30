@@ -7,10 +7,16 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { outboundFetch } from '@utils/outboundFetch';
 import { isStockLibraryHost, isTrustedMediaHost } from '@utils/url';
 import { getUrlConfigs } from '../../../config/url-configs';
-import { issueUploadTicket } from './uploadTicket';
+import { issueUploadTicket, type UploadTicketMeta } from './uploadTicket';
 import { isPrivateUploadFolder, resolveUploadFolder } from './uploadFolder';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
+import { recordUploadedFile } from '@modules/platform/uploadedFile/uploadedFile.recorder';
+import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
+import { chooseMediaStore } from './mediaStore';
+import { saveToVps } from './vpsMediaStore';
+import { mimeFromFileName } from './mediaKind';
+import { UPLOAD_MAX_BYTES } from './uploadLimits';
 import {
   getUploadSettingsSafe,
   isProcessableImage,
@@ -94,7 +100,7 @@ export async function getImagekitConfig() {
  *
  * `urlEndpoint` still comes back: callers render from it.
  */
-export async function getImagekitAuth(userId: string, folder = '/uploads', surface = '') {
+export async function getImagekitAuth(userId: string, folder = '/uploads', surface = '', meta: UploadTicketMeta = {}) {
   const config = await getImagekitConfig();
   if (!config.privateKey) {
     throw new GraphQLError(
@@ -105,7 +111,7 @@ export async function getImagekitAuth(userId: string, folder = '/uploads', surfa
   const { serverUrl } = await getUrlConfigs();
   return {
     uploadUrl: `${serverUrl.replace(/\/$/, '')}/upload`,
-    ticket: issueUploadTicket(userId, folder, 'imagekit', surface),
+    ticket: issueUploadTicket(userId, folder, 'imagekit', surface, '', meta),
     urlEndpoint: config.urlEndpoint,
   };
 }
@@ -115,6 +121,16 @@ export interface ImagekitUploadResult {
   fileId: string;
   thumbnailUrl?: string;
 }
+
+/** What ImageKit says about a file it took, beyond the three fields callers get. */
+interface ImagekitPosted extends ImagekitUploadResult {
+  name?: string;
+  width?: number;
+  height?: number;
+}
+
+/** An upload by the server itself (a rendered banner, a voiceover) — nobody's request to attribute it to. */
+const SYSTEM_UPLOAD: UploadRecordMeta = { surface: 'SYSTEM', source: 'UPLOAD' };
 
 /**
  * The ONE call that puts a file on ImageKit. Every upload — browser, native,
@@ -129,7 +145,7 @@ async function postToImagekit(
   privateKey: string,
   file: Blob,
   opts: { fileName: string; folder?: string; tags?: string[] }
-): Promise<ImagekitUploadResult> {
+): Promise<ImagekitPosted> {
   if (!privateKey) {
     throw new GraphQLError('ImageKit is not configured', {
       extensions: { code: 'CONFIG_ERROR' },
@@ -170,17 +186,74 @@ async function postToImagekit(
     url: json.url,
     fileId: json.fileId,
     thumbnailUrl: json.thumbnailUrl,
+    name: json.name,
+    width: json.width,
+    height: json.height,
   };
 }
 
+/** The bytes of one upload, however they are held: their size, and the two ways to hand them on. */
+interface UploadSource {
+  size: number;
+  /** For ImageKit: a Blob, disk-backed when the bytes are on disk. */
+  blob: () => Promise<Blob>;
+  /** For the VPS store: put the bytes at this path. */
+  write: (destPath: string) => Promise<void>;
+}
+
+interface StoreOptions {
+  fileName: string;
+  folder?: string;
+  tags?: string[];
+  /** Who and where the upload is recorded as coming from (media_files). */
+  meta?: UploadRecordMeta;
+}
+
 /**
- * Server-side upload to ImageKit. Used when importing a URL (e.g. a Pexels
- * stock photo) — the server fetches the image, then posts it to ImageKit so
- * the file ends up on our CDN rather than being hot-linked.
+ * Put one file in the store it belongs in and record it. ImageKit takes up to
+ * its 20 MiB account ceiling; anything larger is kept on the VPS media store
+ * with the same response shape (`fileId` = `vps:<name>`, no thumbnail), and a
+ * private file over the ceiling is refused (chooseMediaStore). Every upload
+ * that lands is recorded once, fire-and-forget, so recording never fails it.
+ */
+async function storeUpload(source: UploadSource, opts: StoreOptions): Promise<ImagekitUploadResult> {
+  // Callers resolve the owner's folder with the uploader in hand; resolving
+  // again is a no-op, and the store decision needs the final one.
+  const folder = resolveUploadFolder(opts.folder);
+  const store = chooseMediaStore(source.size, folder);
+  let result: ImagekitUploadResult;
+  let posted: ImagekitPosted | null = null;
+  if (store === 'VPS') {
+    const saved = await saveToVps({ fileName: opts.fileName, size: source.size, write: source.write });
+    result = { url: saved.url, fileId: saved.fileId };
+  } else {
+    const { privateKey } = await getImagekitConfig();
+    posted = await postToImagekit(privateKey, await source.blob(), { ...opts, folder });
+    result = { url: posted.url, fileId: posted.fileId, thumbnailUrl: posted.thumbnailUrl };
+  }
+  recordUploadedFile({
+    store,
+    url: result.url,
+    fileId: result.fileId,
+    fileName: posted?.name || opts.fileName,
+    folder,
+    sizeBytes: source.size,
+    width: posted?.width,
+    height: posted?.height,
+    meta: opts.meta ?? SYSTEM_UPLOAD,
+  });
+  return result;
+}
+
+/**
+ * Server-side upload. Used when importing a URL (e.g. a Pexels stock photo) —
+ * the server fetches the file, then stores it so it ends up on our CDN (or, over
+ * ImageKit's ceiling, on the VPS media store) rather than being hot-linked.
  *
  * `privateKey` overrides the configured credentials so the Tech portal can test
  * ONE named entry through this exact function. A test that authenticates its own
- * way is a test that can pass while every real upload fails.
+ * way is a test that can pass while every real upload fails. That test always
+ * reaches ImageKit itself and is not a library file, so it is not recorded.
  */
 export async function uploadToImagekit(opts: {
   fileBytes: Buffer;
@@ -188,9 +261,14 @@ export async function uploadToImagekit(opts: {
   folder?: string;
   tags?: string[];
   privateKey?: string;
+  meta?: UploadRecordMeta;
 }): Promise<ImagekitUploadResult> {
-  const privateKey = opts.privateKey ?? (await getImagekitConfig()).privateKey;
-  return postToImagekit(privateKey, new Blob([new Uint8Array(opts.fileBytes)]), opts);
+  const blob = () => Promise.resolve(new Blob([new Uint8Array(opts.fileBytes)]));
+  if (opts.privateKey !== undefined) {
+    const posted = await postToImagekit(opts.privateKey, await blob(), opts);
+    return { url: posted.url, fileId: posted.fileId, thumbnailUrl: posted.thumbnailUrl };
+  }
+  return storeUpload({ size: opts.fileBytes.length, blob, write: (dest) => fsp.writeFile(dest, opts.fileBytes) }, opts);
 }
 
 /**
@@ -206,9 +284,15 @@ export async function uploadFileToImagekit(opts: {
   fileName: string;
   folder?: string;
   tags?: string[];
+  meta?: UploadRecordMeta;
 }): Promise<ImagekitUploadResult> {
-  const { privateKey } = await getImagekitConfig();
-  return postToImagekit(privateKey, await openAsBlob(opts.filePath), opts);
+  const { size } = await fsp.stat(opts.filePath);
+  // A copy, not a rename: the spool sits in the container's tmpdir and the VPS
+  // store is a bind mount, so a rename across them fails with EXDEV.
+  return storeUpload(
+    { size, blob: () => openAsBlob(opts.filePath), write: (dest) => fsp.copyFile(opts.filePath, dest) },
+    opts
+  );
 }
 
 // Documents are only accepted when the caller opts in (support attachments) —
@@ -239,20 +323,20 @@ const megabytes = (mb: number) => mb * 1024 * 1024;
  * limits (max_image_mb / max_video_mb) so raising or lowering them in the admin
  * panel actually takes effect; documents keep the fixed attachment ceiling.
  */
+function capMb(kind: UploadKind, setting: UploadSetting | null): number {
+  if (kind.isVideo) return setting?.max_video_mb ?? FALLBACK_VIDEO_MAX_MB;
+  return kind.isDocument ? DOCUMENT_MAX_MB : (setting?.max_image_mb ?? FALLBACK_IMAGE_MAX_MB);
+}
+
+function kindLabel(kind: UploadKind): string {
+  if (kind.isVideo) return 'Video';
+  return kind.isDocument ? 'Document' : 'Image';
+}
+
 function assertUploadSize(bytes: number, kind: UploadKind, setting: UploadSetting | null) {
-  if (kind.isVideo) {
-    const maxMb = setting?.max_video_mb ?? FALLBACK_VIDEO_MAX_MB;
-    if (bytes > megabytes(maxMb)) {
-      throw new GraphQLError(`Video is too large (max ${maxMb} MB)`, {
-        extensions: { code: 'BAD_USER_INPUT' },
-      });
-    }
-    return;
-  }
-  const maxMb = kind.isDocument ? DOCUMENT_MAX_MB : (setting?.max_image_mb ?? FALLBACK_IMAGE_MAX_MB);
+  const maxMb = capMb(kind, setting);
   if (bytes > megabytes(maxMb)) {
-    const label = kind.isDocument ? 'Document' : 'Image';
-    throw new GraphQLError(`${label} is too large (max ${maxMb} MB)`, {
+    throw new GraphQLError(`${kindLabel(kind)} is too large (max ${maxMb} MB)`, {
       extensions: { code: 'BAD_USER_INPUT' },
     });
   }
@@ -341,32 +425,33 @@ async function processImageForUpload(params: {
   return { fileBytes, safeName };
 }
 
-/**
- * The mime a spooled upload would have had. The multipart body carries no
- * reliable content type — React Native sends `application/octet-stream` for
- * half the pickers — so the extension is what there is to classify on, and the
- * image pipeline needs a mime to know what sharp can round-trip.
- */
-const MIME_BY_EXT: Record<string, string> = {
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  png: 'image/png',
-  webp: 'image/webp',
-  gif: 'image/gif',
-  svg: 'image/svg+xml',
-  heic: 'image/heic',
-  heif: 'image/heif',
-  avif: 'image/avif',
-  bmp: 'image/bmp',
-};
-
-const mimeFromName = (fileName: string): string => {
-  const ext = (/\.([a-z0-9]{2,5})$/i.exec(fileName)?.[1] ?? '').toLowerCase();
-  return MIME_BY_EXT[ext] ?? '';
-};
-
 const sanitizeUploadName = (fileName: string): string =>
   (fileName || `upload-${Date.now()}`).replace(/[^a-zA-Z0-9_.-]/g, '_').slice(0, 120);
+
+/**
+ * The spooled route's classification, with the mime the upload would have had.
+ * The multipart body carries no reliable content type — React Native sends
+ * `application/octet-stream` for half the pickers — so the extension is what
+ * there is to classify on, and the image pipeline needs a mime to know what
+ * sharp can round-trip. Video when either the type or the extension says so,
+ * an image when the type does, and a document otherwise.
+ */
+function spooledKind(fileName: string): UploadKind & { mimeType: string } {
+  const mimeType = mimeFromFileName(fileName);
+  const isVideo = /^video\//i.test(mimeType) || VIDEO_EXT_RE.test(fileName);
+  const isImage = !isVideo && /^image\//i.test(mimeType);
+  return { isVideo, isImage, isDocument: !isVideo && !isImage, mimeType };
+}
+
+/**
+ * The most a file of this name may weigh for this surface — the same cap the
+ * upload itself enforces, so a download can stop at it instead of finding out
+ * after the whole body has arrived. Never above the route's hard ceiling.
+ */
+export async function uploadCapBytes(fileName: string, surface?: string): Promise<number> {
+  const setting = await getUploadSettingsSafe(surface);
+  return Math.min(UPLOAD_MAX_BYTES, megabytes(capMb(spooledKind(fileName), setting)));
+}
 
 /**
  * The streamed upload's half of the Upload Settings, so a file that came up the
@@ -391,16 +476,16 @@ export async function uploadSpooledFileToImagekit(opts: {
   bytes: number;
   folder?: string;
   surface?: string;
+  /** Attribution for the media_files record — from the ticket that admitted the upload. */
+  meta?: UploadRecordMeta;
 }): Promise<{ uploaded: ImagekitUploadResult; fileName: string; isImage: boolean }> {
-  const mimeType = mimeFromName(opts.fileName);
   // Classified rather than gated: this route has always accepted whatever a
   // picker handed it, and a file the extension cannot name (a pasted blob) is
   // still a legitimate support attachment. So an unknown kind falls to the
   // document bucket and is capped there, instead of being refused outright.
-  const isVideo = /^video\//i.test(mimeType) || VIDEO_EXT_RE.test(opts.fileName);
-  const isImage = !isVideo && /^image\//i.test(mimeType);
-  const kind = { isVideo, isImage, isDocument: !isVideo && !isImage };
+  const { mimeType, ...kind } = spooledKind(opts.fileName);
   let safeName = sanitizeUploadName(opts.fileName);
+  const meta: UploadRecordMeta = { ...opts.meta, surface: opts.meta?.surface || opts.surface };
 
   const setting = await getUploadSettingsSafe(opts.surface);
   assertUploadSize(opts.bytes, kind, setting);
@@ -412,6 +497,7 @@ export async function uploadSpooledFileToImagekit(opts: {
       filePath: opts.filePath,
       fileName: safeName,
       folder: opts.folder,
+      meta,
     });
     return { uploaded: streamed, fileName: safeName, isImage: kind.isImage };
   }
@@ -428,6 +514,7 @@ export async function uploadSpooledFileToImagekit(opts: {
     fileBytes: processed.fileBytes,
     fileName: safeName,
     folder: opts.folder,
+    meta,
   });
   return { uploaded, fileName: safeName, isImage: true };
 }
@@ -446,6 +533,8 @@ export async function uploadBase64Image(opts: {
   cropPresetKey?: string | null;
   /** Uploader, recorded on the AI image-monitoring scan. */
   userId?: string | null;
+  /** Attribution for the media_files record (who, which surface, from where). */
+  meta?: UploadRecordMeta;
 }) {
   const mimeType = (opts.mimeType || '').trim() || 'image/jpeg';
   const fileName = opts.fileName || '';
@@ -484,10 +573,13 @@ export async function uploadBase64Image(opts: {
     safeName = processed.safeName;
   }
 
+  // A caller with no request to attribute (a status-report screenshot) is the server's own upload.
+  const meta: UploadRecordMeta = opts.meta ?? { userId: opts.userId, surface: opts.surface || 'SYSTEM', source: 'UPLOAD' };
   const uploaded = await uploadToImagekit({
     fileBytes,
     fileName: safeName,
     folder: opts.folder,
+    meta: { ...meta, mimeType },
   });
   if (isImage && !isPrivateUploadFolder(opts.folder)) {
     // Best-effort AI image monitoring (images only) — never blocks the upload.
@@ -529,6 +621,8 @@ export async function importRemoteImage(opts: {
   tags?: string[];
   /** Upload Settings surface of the caller (PORTALS | MOBILE | MWEB). */
   surface?: string;
+  /** Attribution for the media_files record (who asked for the import, from where). */
+  meta?: UploadRecordMeta;
 }) {
   let parsed: URL;
   try {
@@ -585,7 +679,13 @@ export async function importRemoteImage(opts: {
     fileName: processed.safeName,
     folder: opts.folder,
     tags: opts.tags,
+    meta: importMeta(opts, mime),
   });
+}
+
+/** An import's attribution: IMPORT unless the caller says otherwise (MCP), and always an IMPORTED event. */
+function importMeta(opts: { surface?: string; meta?: UploadRecordMeta }, mimeType: string): UploadRecordMeta {
+  return { source: 'IMPORT', surface: opts.surface, ...opts.meta, imported: true, mimeType };
 }
 
 /**
@@ -748,6 +848,8 @@ export async function importRemoteMedia(opts: {
   tags?: string[];
   /** Upload Settings surface of the caller (PORTALS | MOBILE | MWEB). */
   surface?: string;
+  /** Attribution for the media_files record (who asked for the import, from where). */
+  meta?: UploadRecordMeta;
 }) {
   let parsed: URL;
   try {
@@ -808,5 +910,6 @@ export async function importRemoteMedia(opts: {
     fileName: processed.safeName,
     folder: opts.folder,
     tags: opts.tags,
+    meta: importMeta(opts, mime),
   });
 }

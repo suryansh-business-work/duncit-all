@@ -19,7 +19,7 @@ The proxy + TLS are applied automatically on the next `main` deploy. Only the
 ## One-time deploy on the VPS
 
 ```bash
-ssh root@148.135.136.107
+ssh root@187.126.112.212
 
 # 1. Elasticsearch (embedded in SonarQube) requires a high mmap count.
 sudo sysctl -w vm.max_map_count=262144
@@ -27,7 +27,7 @@ echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf
 
 # 2. Drop the compose file in place.
 mkdir -p /opt/sonarqube
-#    (scp deploy:)  scp sonarqube/docker-compose.yml root@148.135.136.107:/opt/sonarqube/
+#    (scp deploy:)  scp sonarqube/docker-compose.yml root@187.126.112.212:/opt/sonarqube/
 #    or paste the file manually, then:
 cd /opt/sonarqube
 

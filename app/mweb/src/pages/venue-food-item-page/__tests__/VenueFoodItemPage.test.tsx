@@ -15,6 +15,10 @@ vi.mock('react-router', async (importOriginal) => ({
   useNavigate: () => mockNavigate,
 }));
 
+// Who is looking: a guest unless a test signs the venue's owner in.
+const viewer = vi.hoisted(() => ({ me: undefined as { user_id: string } | undefined }));
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: viewer.me }) }));
+
 const dish = (over: Partial<VenueFoodItem> = {}): VenueFoodItem => ({
   id: 'chai',
   name: 'Masala Chai',
@@ -34,6 +38,7 @@ const dish = (over: Partial<VenueFoodItem> = {}): VenueFoodItem => ({
 // Every field PUBLIC_VENUE selects, so the answer lands in the cache whole.
 const venue = (over: Record<string, unknown> = {}) => ({
   id: 'v1',
+  owner_user_id: 'owner-1',
   venue_name: 'Grand Hall',
   venue_type: 'Cafe',
   capacity: 40,
@@ -87,6 +92,7 @@ beforeEach(() => {
 afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
+  viewer.me = undefined;
 });
 
 describe('VenueFoodItemPage', () => {
@@ -152,6 +158,14 @@ describe('VenueFoodItemPage', () => {
   it('is a menu page only — no add control — when the venue takes no QR orders', async () => {
     renderPage([venueMock(venue({ food_ordering: { enabled: false, discount_pct: 0, tax_mode: 'INCLUSIVE', gst_pct: 0 } }))]);
     await screen.findByTestId('food-item-details-chai');
+    expect(screen.queryByRole('button', { name: 'Add Masala Chai' })).not.toBeInTheDocument();
+  });
+
+  it('shows the venue owner their own dish without an add control', async () => {
+    viewer.me = { user_id: 'owner-1' };
+    renderPage([venueMock(venue())]);
+    await screen.findByTestId('food-item-details-chai');
+    expect(screen.getByRole('heading', { level: 2, name: 'Masala Chai' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add Masala Chai' })).not.toBeInTheDocument();
   });
 

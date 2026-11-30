@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { SET_VENUE_PRICING_INCLUSION_SDL } from '@duncit/utils';
 import type { VenueFoodDiet, VenueFoodSpiceLevel } from '../detail/queries';
 
 /**
@@ -110,6 +111,13 @@ export const SET_VENUE_HOST_REQUEST_LIMIT = gql`
     }
   }
 `;
+
+/**
+ * The venue's own venue-offer pricing switches (venue governance + Finance on
+ * the server). Each switch sent is written — null = follow Finance's default —
+ * and one left out is left alone.
+ */
+export const SET_VENUE_PRICING_INCLUSION = gql(SET_VENUE_PRICING_INCLUSION_SDL);
 
 export const SET_VENUE_ACTIVE = gql`
   mutation VenueEditorActive($venue_doc_id: ID!, $active: Boolean!) {

@@ -21,6 +21,14 @@ export type { IntegrationLogoProps, IntegrationVendor } from './IntegrationLogo'
 export type { InfoRowProps, InfoRowVariant } from './InfoRow';
 export { ImagePreview } from './ImagePreview';
 export type { ImagePreviewProps } from './ImagePreview';
+export { CopyButton } from './CopyButton';
+export type { CopyButtonProps } from './CopyButton';
+export { CodeBlock } from './CodeBlock';
+export type { CodeBlockProps } from './CodeBlock';
+export { DetailsDrawer } from './DetailsDrawer';
+export type { DetailsDrawerProps } from './DetailsDrawer';
+export { vocabularyColors, vocabularyOptions } from './chipVocabulary';
+export type { ChipVocabulary, ChipVocabularyEntry } from './chipVocabulary';
 export { PageHeader } from './PageHeader';
 export type { PageHeaderProps } from './PageHeader';
 export { BackButton, BackHeader } from './BackHeader';

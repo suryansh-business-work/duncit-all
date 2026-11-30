@@ -66,7 +66,7 @@ export default function AccountsTab({ providers, accounts, onChanged, returnTo, 
         <ConfirmDialog
           open
           title={t('marketing.social.disconnectTitle')}
-          message={t('marketing.social.disconnectMessage', { vars: { name: leaving.name } })}
+          message={`${t('marketing.social.disconnectMessage', { vars: { name: leaving.name } })} ${t('marketing.social.disconnectReconnectHint')}`}
           confirmLabel={t('marketing.social.disconnect')}
           confirmColor="error"
           loading={actions.disconnecting}

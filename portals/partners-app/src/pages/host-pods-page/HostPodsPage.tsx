@@ -167,6 +167,7 @@ function HostPodsContent() {
         clubs={clubs}
         venues={venues}
         products={products}
+        hostUserId={data?.myHost?.user_id ?? null}
         busy={createState.loading}
         onClose={() => setOpen(false)}
         onSubmit={submit}

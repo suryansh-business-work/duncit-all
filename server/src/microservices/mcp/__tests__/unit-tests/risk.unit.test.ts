@@ -130,15 +130,35 @@ describe('Reel Studio AI calls', () => {
 });
 
 describe('social Inbox replies', () => {
-  it.each(['sendSocialMessage', 'replyToSocialComment'])('%s writes to a real person as the brand, so the person must say yes first', (field) => {
+  it.each(['sendSocialMessage', 'sendNewSocialMessage', 'replyToSocialComment'])('%s writes to a real person as the brand, so the person must say yes first', (field) => {
     expect(needsConfirmation('MUTATION', field)).toBe(true);
   });
 
   it('flags a direct message as reaching outside Duncit, and lets the queue be worked without asking', () => {
     expect(reachesOutside('MUTATION', 'sendSocialMessage')).toBe(true);
+    expect(reachesOutside('MUTATION', 'sendNewSocialMessage')).toBe(true);
     for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead']) {
       expect(needsConfirmation('MUTATION', field)).toBe(false);
     }
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);
+  });
+});
+
+describe('venue-offer pricing switches', () => {
+  it.each(['setVenuePricingInclusion', 'setHostPricingInclusion', 'setMyVenuePricingInclusion'])(
+    '%s changes what every new venue offer costs a pod and pays the venue, so the person must say yes first',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      // It only changes Duncit data: nothing is sent or paid out.
+      expect(reachesOutside('MUTATION', field)).toBe(false);
+      expect(riskOf('MUTATION', field)).toBe('WRITE');
+    }
+  );
+
+  it('reads the defaults and a host’s own switches without asking', () => {
+    for (const field of ['venuePricingInclusionDefaults', 'myVenuePricingInclusion']) {
+      expect(needsConfirmation('QUERY', field)).toBe(false);
+      expect(riskOf('QUERY', field)).toBe('READ');
+    }
   });
 });

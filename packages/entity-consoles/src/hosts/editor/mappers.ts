@@ -1,5 +1,7 @@
+import type { VenuePricingInclusionDefaults } from '@duncit/utils';
 import type { HostDetail } from '../queries';
 import { podRequestOverrideText } from '../../shared/podRequestLimit';
+import { pricingInclusionValues } from '../../shared/pricingInclusion';
 import { blankHostValues, type HostFormValues } from './types';
 
 /**
@@ -10,7 +12,14 @@ import { blankHostValues, type HostFormValues } from './types';
  * `host_commission_pct`, and the three category ids. Everything else the query
  * selects is non-null, so a fallback on it would be a branch nothing reaches.
  */
-export function hostToValues(host: HostDetail): HostFormValues {
+/**
+ * `inherited` is Finance's venue-offer pricing defaults — what a switch the
+ * host left to follow shows (null until they answer; see `pricingInclusionValues`).
+ */
+export function hostToValues(
+  host: HostDetail,
+  inherited: VenuePricingInclusionDefaults | null = null,
+): HostFormValues {
   return {
     id: host.id,
     user_id: host.user_id,
@@ -47,6 +56,7 @@ export function hostToValues(host: HostDetail): HostFormValues {
     venue_requests_limit_override: podRequestOverrideText(host.venue_requests_limit_override),
     // The same text-box convention: empty means "not set", never 0.
     pod_min_advance_days_override: podRequestOverrideText(host.pod_min_advance_days_override),
+    pricing_inclusion: pricingInclusionValues(host, inherited, 'HOST'),
   };
 }
 

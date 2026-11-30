@@ -295,6 +295,15 @@ export const SURFACES: readonly Surface[] = [
       'Internal business intelligence: a private AI chat over company knowledge — uploaded PDFs, images and text, GitHub code and issues, Slack, Gmail, live MongoDB data and MCP tools — with sources cited, staging/production/both scopes, per-person chat history, a Media Manager, sync and index dashboards, connector settings and approvals for every production change.',
   },
   {
+    key: 'uploads',
+    name: 'Uploads',
+    kind: 'PORTAL',
+    host: 'uploads.duncit.com',
+    dev_port: 2050,
+    summary:
+      'The console for every file uploaded anywhere on Duncit — images, videos, documents, reel exports and app builds: a dashboard of storage by store, kind, surface and uploader with disk usage and AI scan results; a searchable file table and folder browser with each file\'s full history (who uploaded or deleted it, when and from where); uploads, including a signed upload link for scripts and import from a URL; the upload settings; and the Media Organizer. Files over ImageKit\'s 20 MB limit are kept on Duncit\'s own server.',
+  },
+  {
     key: 'ecomm',
     name: 'Duncit Pet Store',
     kind: 'WEBSITE',

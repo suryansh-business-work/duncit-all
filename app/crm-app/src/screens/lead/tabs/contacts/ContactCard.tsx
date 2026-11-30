@@ -67,7 +67,7 @@ export function ContactCard({ contact, index, statuses, onCall, onEmail }: Reado
   const openWhatsapp = () =>
     fireAndForget(
       Linking.openURL(whatsappUrl(contact.whatsapp_number ?? '')),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/ContactCard',
       'whatsapp',
     );

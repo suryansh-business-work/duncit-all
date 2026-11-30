@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { AppSwitch } from '@/components/AppSwitch';
@@ -6,6 +7,8 @@ export interface ToggleRowProps {
   label: string;
   /** What the switch changes, under the label — the twin of MUI's FormControlLabel caption. */
   hint?: string;
+  /** Drawn right after the label — an InfoTip that says why the setting exists. */
+  labelAccessory?: ReactNode;
   value: boolean;
   onChange: (next: boolean) => void;
   disabled?: boolean;
@@ -21,11 +24,18 @@ export interface ToggleRowProps {
 export function ToggleRow({
   label,
   hint,
+  labelAccessory,
   value,
   onChange,
   disabled = false,
   testID,
 }: Readonly<ToggleRowProps>) {
+  // Shrinks beside an accessory so a long label wraps instead of pushing it off.
+  const labelText = (
+    <Text flexShrink={labelAccessory ? 1 : undefined} fontSize={15} fontWeight="500" color="$color">
+      {label}
+    </Text>
+  );
   return (
     <XStack
       testID={testID}
@@ -35,9 +45,14 @@ export function ToggleRow({
       opacity={disabled ? 0.5 : 1}
     >
       <YStack flex={1} gap={2}>
-        <Text fontSize={15} fontWeight="500" color="$color">
-          {label}
-        </Text>
+        {labelAccessory ? (
+          <XStack alignItems="center" gap={6}>
+            {labelText}
+            {labelAccessory}
+          </XStack>
+        ) : (
+          labelText
+        )}
         {hint ? (
           <Text fontSize={12} color="$muted">
             {hint}

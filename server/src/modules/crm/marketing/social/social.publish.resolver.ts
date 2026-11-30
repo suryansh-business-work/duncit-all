@@ -2,7 +2,7 @@ import type { AuthUser, GraphQLContext } from '@context';
 import { hasRole, requireRole } from '@middleware/rbac';
 import { socialPublishService, type ScheduledPostInput, type SocialQueueView } from './social.publish.service';
 import { socialIdeasService, type SocialIdeasInput } from './social.ideas';
-import type { SocialIdeaStatus } from './social.types';
+import type { SocialIdeaStatus, SocialPlatform } from './social.types';
 
 /** Who may send a post out without anyone else's yes. */
 const ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'MARKETING_MANAGER'];
@@ -15,20 +15,22 @@ const asSubmitted = (user: AuthUser, input: ScheduledPostInput): ScheduledPostIn
 
 type Ctx = GraphQLContext;
 type IdArgs = { id: string };
+/** Optional everywhere it appears: an older portal or an MCP caller that leaves it out reads every network. */
+type PlatformArgs = { platform?: SocialPlatform | null };
 
 export const socialPublishResolvers = {
   Query: {
-    socialScheduledPosts: (_p: unknown, args: { view: SocialQueueView }, ctx: Ctx) => {
+    socialScheduledPosts: (_p: unknown, args: { view: SocialQueueView } & PlatformArgs, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);
-      return socialPublishService.list(args.view);
+      return socialPublishService.list(args.view, args.platform);
     },
     socialScheduledPost: (_p: unknown, args: IdArgs, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);
       return socialPublishService.get(args.id);
     },
-    socialCalendar: (_p: unknown, args: { from: string; to: string }, ctx: Ctx) => {
+    socialCalendar: (_p: unknown, args: { from: string; to: string } & PlatformArgs, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);
-      return socialPublishService.calendar(args.from, args.to);
+      return socialPublishService.calendar(args.from, args.to, args.platform);
     },
     socialIdeas: (_p: unknown, args: { status?: SocialIdeaStatus | null }, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);

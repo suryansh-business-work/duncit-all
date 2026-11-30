@@ -5,6 +5,13 @@ import { renderWithProviders } from '../testkit';
 import { makeMarketingDashboard, marketingDashboardMock } from '../mocks';
 
 vi.mock('@duncit/table', () => import('./table-mock'));
+// The dashboard reads the signed-in person's roles (who decides runs); a manager here.
+vi.mock('@duncit/user-context', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/user-context')>()),
+  useUserData: () => ({ user: { user_id: 'u1', roles: ['MARKETING_MANAGER'] } }),
+}));
+// jsdom has no canvas; the trend chart is covered in dashboard-widgets.test.tsx.
+vi.mock('react-chartjs-2', () => ({ Line: () => <div role="img" />, Bar: () => <div role="img" /> }));
 vi.mock('@duncit/app-settings', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/app-settings')>()),
   useDateFormat: () => ({

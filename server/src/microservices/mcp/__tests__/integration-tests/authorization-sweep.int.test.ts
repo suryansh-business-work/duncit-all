@@ -140,6 +140,8 @@ const OWN_WORKSPACE = [
   'startBulkDelete',
 ];
 const MEMBER_UPLOADS = [
+  // A one-time link to upload one file of their own, like getImagekitAuth's pass.
+  'createUploadLink',
   'getImagekitAuth',
   'importRemoteImageToImagekit',
   'importRemoteMediaToImagekit',

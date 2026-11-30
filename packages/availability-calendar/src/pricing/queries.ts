@@ -35,6 +35,7 @@ export const BREAKDOWN_FIELDS = `
   rules_total
   cleaning_fee
   pet_fee
+  quoted_price
   venue_price
   gst_pct
   taxes
@@ -43,6 +44,8 @@ export const BREAKDOWN_FIELDS = `
   platform_fee
   total
   deposit
+  gst_inclusive
+  commission_inclusive
 `;
 
 export const VENUE_PRICING = gql`

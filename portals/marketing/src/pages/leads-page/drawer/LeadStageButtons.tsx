@@ -56,7 +56,7 @@ export default function LeadStageButtons({ lead, busy, canPromote, onMove, onPro
       {lead.crm_ref ? (
         <Typography variant="body2" data-testid="lead-promoted">
           {t('marketing.leads.promoted', { vars: { kind: t(CRM_KIND_LABEL[lead.crm_ref.kind]) } })}{' '}
-          <Link href={crmLeadUrl(lead.crm_ref.kind, lead.crm_ref.id)} target="_blank" rel="noopener noreferrer">
+          <Link href={crmLeadUrl(lead.crm_ref.lead_type, lead.crm_ref.id)} target="_blank" rel="noopener noreferrer">
             {t('marketing.leads.openInCrm')}
           </Link>
         </Typography>

@@ -46,7 +46,7 @@ export function WaGatewayForm({
       trigger('base_url').then(async (valid) => {
         if (valid) await onGenerate(getValues('base_url').trim());
       }),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/WaGatewayForm',
       'generate',
     );

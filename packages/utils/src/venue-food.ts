@@ -873,12 +873,15 @@ export const FOOD_ORDER_ERROR = {
   conflict: 'CONFLICT',
   /** The order's coupon can no longer be used; `foodCouponRejectionOf` says why. Nothing was placed. */
   couponRejected: 'FOOD_COUPON_REJECTED',
+  /** The signed-in caller owns the venue: nobody orders food from, or pays, themselves. Nothing was placed. */
+  ownVenue: 'FOOD_ORDER_OWN_VENUE',
 } as const;
 
 const FOOD_ORDER_ERROR_KEYS: Record<string, string> = {
   FOOD_ORDERING_CLOSED: 'mweb.venueFood.errors.closed',
   FOOD_ITEM_UNAVAILABLE: 'mweb.venueFood.errors.itemUnavailable',
   FOOD_COUPON_REJECTED: 'mweb.venueFood.errors.couponRejected',
+  FOOD_ORDER_OWN_VENUE: 'mweb.venueFood.errors.ownVenue',
   BAD_USER_INPUT: 'mweb.venueFood.errors.badInput',
   CONFLICT: 'mweb.venueFood.errors.conflict',
   RATE_LIMITED: 'mweb.venueFood.errors.rateLimited',

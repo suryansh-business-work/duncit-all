@@ -168,7 +168,7 @@ export default function CreatePodPage() {
           products={products}
           subCategories={subCategories}
           categoryIcons={categoryIcons}
-          hostCategories={hostCategories}
+          hostCategories={picked.hostCategories}
           viewerUserId={viewerUserId}
           pinnedVenueId={prefill.pinnedVenueId ?? picked.venueId}
           pickedVenueId={picked.venueId}

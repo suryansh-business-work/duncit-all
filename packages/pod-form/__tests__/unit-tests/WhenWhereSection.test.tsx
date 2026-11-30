@@ -461,7 +461,11 @@ describe('WhenWhereSection (offer terms)', () => {
     routeQueries({ terms: floorTerms() });
     renderWW(termsData(), { ...WINDOW, venue_offer_model: 'PER_GUEST', venue_offer_rate: '200' });
     expect(screen.getByLabelText(/Amount you offer/)).toHaveAttribute('aria-invalid', 'false');
-    expect(screen.getByText("The venue's price rules, fees and GST are added on top, with Duncit's fee.")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "The venue's price rules and fees are added. Its GST and Duncit's fee are inside this amount or added on top — the price below shows which.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it('flags nothing before an amount is typed — the empty field keeps its own required rule', () => {
@@ -545,6 +549,146 @@ describe('WhenWhereSection (offer terms)', () => {
     });
     expect(screen.getByTestId('pod-form-offer-total')).toHaveTextContent('₹3,894');
     expect(screen.queryByTestId('pod-form-offer-range')).not.toBeInTheDocument();
+    // Priced the old way (GST and Duncit's fee on top): the total says it all.
+    expect(screen.queryByTestId('pod-form-offer-included')).not.toBeInTheDocument();
+  });
+
+  // Both switches inside (the new default): ₹1,000 offered is ₹1,000 paid — Duncit 100,
+  // the venue 900 of which GST 137.29.
+  const INCLUDED_QUOTE = {
+    ...QUOTE,
+    model: 'FLAT',
+    rate: 1000,
+    base: 1000,
+    taxes: 137.29,
+    platform_fee: 100,
+    venue_payout: 900,
+    total: 1000,
+    quoted_price: 1000,
+    gst_inclusive: true,
+    commission_inclusive: true,
+  };
+  const includedRow = (id: string) => screen.getByTestId(`pod-form-offer-included-${id}`).textContent;
+
+  it('lists what an amount already holds under the total: the GST, the Duncit fee and what the venue receives', () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    renderWW(termsData({ platform_fee_pct: 10, gst_pct: 18, currency_symbol: '₹' }), {
+      ...WINDOW,
+      venue_offer_model: 'FLAT',
+      venue_offer_rate: '1000',
+    });
+    expect(screen.getByTestId('pod-form-offer-total')).toHaveTextContent('₹1,000');
+    expect(screen.getByText('Already in the total')).toBeInTheDocument();
+    expect(includedRow('taxes-included')).toBe('GST (18%), included₹137.29');
+    expect(includedRow('duncit-fee-included')).toBe('Duncit fee (10%), included₹100.00');
+    expect(includedRow('venue-receives')).toBe('Venue receives₹900.00');
+  });
+
+  it('lists only the part inside the price when the other is added on top', () => {
+    routeQueries({
+      quote: quoteQuery({
+        ok: true,
+        message: null,
+        quote: { ...INCLUDED_QUOTE, gst_inclusive: false, taxes: 162, venue_payout: 1062, total: 1162 },
+      }),
+    });
+    renderWW(termsData({ platform_fee_pct: 10, gst_pct: 18, currency_symbol: '₹' }), {
+      ...WINDOW,
+      venue_offer_model: 'FLAT',
+      venue_offer_rate: '1000',
+    });
+    expect(screen.queryByTestId('pod-form-offer-included-taxes-included')).not.toBeInTheDocument();
+    expect(includedRow('duncit-fee-included')).toBe('Duncit fee (10%), included₹100.00');
+    expect(includedRow('venue-receives')).toBe('Venue receives₹1,062.00');
+  });
+
+  it("reads a ranged offer's included parts as ranges, leaving the venue's share to its own row", () => {
+    const perGuest = { ...INCLUDED_QUOTE, model: 'PER_GUEST', rate: 100, pax: 10 };
+    const quoteMin = { ...perGuest, pax: 8, base: 800, taxes: 109.83, platform_fee: 80, venue_payout: 720, total: 800 };
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: perGuest, quote_min: quoteMin }) });
+    renderWW(termsData({ platform_fee_pct: 10, gst_pct: 18, currency_symbol: '₹' }), {
+      ...WINDOW,
+      venue_offer_model: 'PER_GUEST',
+      venue_offer_rate: '100',
+    });
+    expect(screen.getByTestId('pod-form-offer-venue-range')).toHaveTextContent('₹720.00 – ₹900.00');
+    expect(includedRow('taxes-included')).toBe('GST (18%), included₹109.83 – ₹137.29');
+    expect(includedRow('duncit-fee-included')).toBe('Duncit fee (10%), included₹80.00 – ₹100.00');
+    expect(screen.queryByTestId('pod-form-offer-included-venue-receives')).not.toBeInTheDocument();
+  });
+
+  const quoteVariables = () =>
+    useQueryMock.mock.calls
+      .filter(([, options]) => options?.variables?.offer && !options.skip)
+      .map(([, options]) => options.variables);
+
+  it("prices the quote with the lead host's own switches where the editor may ask for them", () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    const data = makeData({
+      clubs: CLUBS,
+      venues: VENUES,
+      getClubVenueIds: () => ['v1', 'v2'],
+      config: makeConfig({ showVenueSlot: true, quoteWithLeadHost: true }),
+    });
+    renderWW(data, { ...WINDOW, pod_hosts_id: ['host-7', 'host-8'], venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    expect(quoteVariables().length).toBeGreaterThan(0);
+    for (const variables of quoteVariables()) expect(variables).toMatchObject({ venue_id: 'v1', host_user_id: 'host-7' });
+  });
+
+  it("asks with no host at all where the editor may not use another host's switches, or none is picked", () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    renderWW(termsData(), { ...WINDOW, pod_hosts_id: ['host-7'], venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    const data = makeData({
+      clubs: CLUBS,
+      venues: VENUES,
+      getClubVenueIds: () => ['v1', 'v2'],
+      config: makeConfig({ showVenueSlot: true, quoteWithLeadHost: true }),
+    });
+    renderWW(data, { ...WINDOW, pod_hosts_id: [], venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    expect(quoteVariables().length).toBeGreaterThan(0);
+    for (const variables of quoteVariables()) expect(variables).not.toHaveProperty('host_user_id');
+  });
+
+  it('prices with the author’s own switches when the author is the host and no lead host is picked', () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    const data = makeData({
+      clubs: CLUBS,
+      venues: VENUES,
+      getClubVenueIds: () => ['v1', 'v2'],
+      config: makeConfig({ showVenueSlot: true }),
+      quoteHostUserId: 'me-host',
+    });
+    renderWW(data, { ...WINDOW, pod_hosts_id: [], venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    expect(quoteVariables().length).toBeGreaterThan(0);
+    for (const variables of quoteVariables()) expect(variables).toMatchObject({ venue_id: 'v1', host_user_id: 'me-host' });
+  });
+
+  it('falls back to the author when the form carries no host list at all', () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    const data = makeData({
+      clubs: CLUBS,
+      venues: VENUES,
+      getClubVenueIds: () => ['v1', 'v2'],
+      config: makeConfig({ showVenueSlot: true, quoteWithLeadHost: true }),
+      quoteHostUserId: 'me-host',
+    });
+    // No pod_hosts_id in the values: the lead-host lookup reads nothing and the author prices it.
+    renderWW(data, { ...WINDOW, venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    expect(quoteVariables().length).toBeGreaterThan(0);
+    for (const variables of quoteVariables()) expect(variables).toMatchObject({ host_user_id: 'me-host' });
+  });
+
+  it('lets a picked lead host win over the author where the editor may ask for another host', () => {
+    routeQueries({ quote: quoteQuery({ ok: true, message: null, quote: INCLUDED_QUOTE }) });
+    const data = makeData({
+      clubs: CLUBS,
+      venues: VENUES,
+      getClubVenueIds: () => ['v1', 'v2'],
+      config: makeConfig({ showVenueSlot: true, quoteWithLeadHost: true }),
+      quoteHostUserId: 'me-host',
+    });
+    renderWW(data, { ...WINDOW, pod_hosts_id: ['host-7'], venue_offer_model: 'FLAT', venue_offer_rate: '1000' });
+    for (const variables of quoteVariables()) expect(variables).toMatchObject({ host_user_id: 'host-7' });
   });
 });
 

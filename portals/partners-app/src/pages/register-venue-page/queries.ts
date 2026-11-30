@@ -145,6 +145,8 @@ export const MY_VENUES = gql`
       cover_image_url
       city
       locality
+      venue_gst_inclusive
+      venue_commission_inclusive
       ${VENUE_SETTINGS_FRAGMENT}
     }
   }

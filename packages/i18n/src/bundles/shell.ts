@@ -567,6 +567,11 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoTitle: 'Ship with confidence',
         promoText: 'Unit, E2E, stress, regression and manual testing, with one confidence score.',
       },
+      uploads: {
+        tagline: 'Every file uploaded on Duncit, where it lives and who put it there.',
+        promoTitle: 'Every upload, one place',
+        promoText: 'Browse every image, video and document across ImageKit and the VPS store, with its AI audit and full history.',
+      },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
         promoTitle: 'Ask anything about Duncit',
@@ -971,6 +976,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tutorialTopics: 'Topics',
       featureFlags: 'Feature Flags',
       fields: 'Fields',
+      files: 'Files',
       finance: 'Finance',
       fragments: 'Fragments',
       freeArrangements: 'Free Arrangements',
@@ -1113,6 +1119,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       rateLimiting: 'Rate Limiting',
       rateLimitBlocks: 'Rate Limit Blocks',
       reelStudio: 'Reel Studio',
+      banners: 'Banners',
+      mediaLibrary: 'Media Library',
       reelSlider: 'Reel Slider',
       reelSliderReels: 'Reels',
       reelSliderSettings: 'Reel Slider Settings',
@@ -1139,6 +1147,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       smartIncentive: 'Smart Incentive',
       allLeads: 'All leads',
       instagramLeads: 'Instagram Leads',
+      moveLeads: 'Move leads',
       outreach: 'Outreach',
       sequences: 'Sequences',
       somethingForYou: 'Something for you',
@@ -1175,6 +1184,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tools: 'Tools',
       transactions: 'Transactions',
       translations: 'Translations',
+      uploadFiles: 'Upload',
       uploadSettings: 'Upload Settings',
       userBackoutRefunds: 'User Backout Refunds',
       userLeads: 'User Leads',
@@ -2209,6 +2219,10 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       freeCompleted: 'Pod completed.',
       freeCompleteHint:
         'This pod’s photos and videos are the ones added on the Upload Pod Media page — yours and your guests’. It is a free pod, so completing it pays nothing out.',
+      // Under the venue's side of the settlement when its booking was priced with
+      // Duncit's fee inside (venue-offer pricing switches). `mweb.hostShare` says the same.
+      venueFeeIncluded:
+        'This booking’s price already includes Duncit’s fee, so the fee comes out of the agreed amount and out of any extra charges — the venue is paid the rest.',
     },
     // The venue's final bill at Complete Pod — @duncit/utils' venue-bill.ts.
     // `mweb.venueBill` must stay word-for-word identical: the same builder
@@ -2226,7 +2240,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       billUploadRequired: "Upload the venue's final bill",
       extra: 'Extra charges on the bill (optional)',
       extraHint:
-        "Anything the venue charged beyond the agreed amount. Paid on top, with Duncit's fee, once Finance approves it against the bill.",
+        "Anything the venue charged beyond the agreed amount. Paid once Finance approves it against the bill, with Duncit's fee taken the way the booking was priced: inside the amount or on top.",
       extraInvalid: 'Enter the extra charges as an amount from 0 to 1000000',
       extraCharges: 'Extra charges',
       viewBill: 'View bill',
@@ -2479,6 +2493,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         loyalty: 'Loyalty',
         tests: 'Tests',
         intel: 'Duncit Intel',
+        uploads: 'Uploads',
       },
       header: {
         back: 'Back to coworkers',

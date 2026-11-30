@@ -149,9 +149,10 @@ export async function venueAcceptAutoPod(
   // Priced and checked first, so the venue learns before it commits whether the
   // offer's ticket money can cover it — under the real host's rates when a host
   // is already on it. The hold below re-checks and re-prices inside the lock.
-  const preview = await venueOfferService.prepare(String(venueId), req, holder);
+  const hostUserId = doc.host_claim ? String(doc.host_claim.user_id) : null;
+  const preview = await venueOfferService.prepare(String(venueId), req, holder, { hostUserId });
   await breakdownService.assertViablePodEconomics({
-    hostUserId: doc.host_claim ? String(doc.host_claim.user_id) : null,
+    hostUserId,
     podAmount: doc.pod_amount ?? 0,
     noOfSpots: doc.no_of_spots ?? 0,
     venueId: String(venueId),
@@ -167,7 +168,8 @@ export async function venueAcceptAutoPod(
     proposedBy: 'VENUE',
     agreed: true,
     closedBy: 'VENUE',
-    priceInLock: (lockedVenue, session) => checkAndPrice(lockedVenue, String(venueId), req, { session, ignore: holder }),
+    priceInLock: (lockedVenue, session) =>
+      checkAndPrice(lockedVenue, String(venueId), req, { session, ignore: holder, hostUserId }),
   });
   const slotId = String(slot._id);
   const agreedTotal = slot.price_snapshot?.total ?? preview.quote.total;

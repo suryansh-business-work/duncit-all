@@ -217,6 +217,7 @@ export const logs = {
   server: levelFns({ app: 'server' }),
   mWeb: levelFns({ app: 'mWeb' }),
   mobileApp: levelFns({ app: 'mobileApp' }),
+  crmApp: levelFns({ app: 'crmApp' }),
   portal,
   website,
 };

@@ -89,6 +89,8 @@ export const socialInboxTypeDefs = gql`
   }
 
   type SocialConversationParticipant {
+    "The person's Instagram-scoped or Page-scoped ID: what New message takes to write to them."
+    external_id: String!
     username: String!
     name: String!
     avatar_url: String!
@@ -372,6 +374,15 @@ export const socialInboxTypeDefs = gql`
     page_size: Int!
   }
 
+  "A direct message to a person named by their ID or username, from one connected account."
+  input SendNewSocialMessageInput {
+    "The connected Instagram or Facebook account it goes out from."
+    account_id: ID!
+    "The person's Instagram-scoped or Page-scoped ID (digits), or the @username of someone already in the Inbox."
+    recipient: String!
+    text: String!
+  }
+
   input SocialAutoReplyRuleInput {
     name: String!
     kind: SocialAutoReplyKind!
@@ -417,6 +428,8 @@ export const socialInboxTypeDefs = gql`
     replyToSocialComment(id: ID!, text: String!): SocialComment!
     "Send a direct message. Refused with WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission or a linked Page."
     sendSocialMessage(id: ID!, text: String!): SocialConversationThread!
+    "Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote, WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into."
+    sendNewSocialMessage(input: SendNewSocialMessageInput!): SocialConversationThread!
     "Ask the AI for a draft direct message. Nothing is sent: the person edits it and presses Send."
     suggestSocialMessage(id: ID!): SocialReplySuggestion!
     assignSocialConversation(id: ID!, user_id: ID): SocialConversationThread!

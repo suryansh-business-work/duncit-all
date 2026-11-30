@@ -13,7 +13,7 @@ const renderTab = (mocks: MockedResponse[]) => renderWithApollo(<LeadQualityTab 
 const cellsOf = (row: HTMLElement) => within(row).getAllByRole('cell').map((cell) => cell.textContent);
 
 const recalcMock = (external: boolean, answer: () => { data: Record<string, unknown> }): MockedResponse => ({
-  request: { query: RECALCULATE_LEAD_QUALITY, variables: { ...qualityVars, external } },
+  request: { query: RECALCULATE_LEAD_QUALITY, variables: { ...qualityVars, external, deep: false } },
   result: answer,
 });
 
@@ -124,7 +124,7 @@ describe('LeadQualityTab', () => {
     renderTab([
       qualityMock(details()),
       historyMock([]),
-      { request: { query: RECALCULATE_LEAD_QUALITY, variables: { ...qualityVars, external: false } }, error: new Error('Lead not found') },
+      { request: { query: RECALCULATE_LEAD_QUALITY, variables: { ...qualityVars, external: false, deep: false } }, error: new Error('Lead not found') },
     ]);
 
     fireEvent.click(await screen.findByRole('button', { name: 'Recalculate' }));

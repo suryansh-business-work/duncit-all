@@ -55,7 +55,10 @@ export async function qrPng(url: string, size: number): Promise<Buffer> {
   return QRCode.toBuffer(url, { width: size, margin: 1, errorCorrectionLevel: 'M', color: { dark: QR_COLORS.dark, light: QR_COLORS.light } });
 }
 
-function maskSvg(slot: ImageSlot, w: number, h: number): Buffer {
+/** The box a picture is fitted to: a slide's slot, or a placement a banner layout names (its source is only logged). */
+export type FitBox = Omit<ImageSlot, 'source' | 'layer'> & { source: string };
+
+function maskSvg(slot: FitBox, w: number, h: number): Buffer {
   const shape =
     slot.shape === 'circle'
       ? `<circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) / 2}"/>`
@@ -64,7 +67,7 @@ function maskSvg(slot: ImageSlot, w: number, h: number): Buffer {
 }
 
 /** One picture fitted to its slot, as a PNG ready to composite at (slot.x, slot.y); null when it cannot be decoded. */
-export async function fitToSlot(bytes: Buffer, slot: ImageSlot): Promise<OverlayOptions | null> {
+export async function fitToSlot(bytes: Buffer, slot: FitBox): Promise<OverlayOptions | null> {
   const w = Math.round(slot.w);
   const h = Math.round(slot.h);
   try {

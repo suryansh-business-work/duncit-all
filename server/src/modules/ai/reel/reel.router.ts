@@ -4,6 +4,7 @@ import { Router, type Request, type Response } from 'express';
 import { logs } from '@observability/log';
 import { driveContent, driveThumbnail } from './reel.drive';
 import { MEDIA_TTL_SECONDS, verifyMediaToken } from './reel.media';
+import { buildReelRenderRouter } from './reel.export.router';
 
 /**
  * Where Reel Studio's Drive footage is played from.
@@ -118,5 +119,7 @@ export function buildReelRouter(): Router {
   const router = Router();
   router.get('/media/:token', guarded('media', sendMedia));
   router.get('/thumbnail/:token', guarded('thumbnail', sendThumbnail));
+  // The cloud renderer's calls for one export (reel.export.router.ts).
+  router.use('/render', buildReelRenderRouter());
   return router;
 }

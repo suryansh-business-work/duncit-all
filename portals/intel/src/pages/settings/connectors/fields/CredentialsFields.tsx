@@ -1,12 +1,10 @@
-import { useEffect } from 'react';
-import { useWatch, type Control, type UseFormSetValue } from 'react-hook-form';
+import { useWatch, type Control } from 'react-hook-form';
 import { Alert } from '@mui/material';
 import type { IntelEntryOption } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/app-settings';
 import { RhfSelect } from '@duncit/forms';
 import { ENV_LABEL_KEYS } from '../../../../components/sources';
-import { GMAIL_OAUTH_ENTRY, isNewConnection, NEW_ATLAS, NEW_SELF_HOSTED, type ConnectorKind, type ConnectorValues } from '../connector-form/connector-form.types';
-import NewConnectionFields from './NewConnectionFields';
+import { GMAIL_OAUTH_ENTRY, type ConnectorKind, type ConnectorValues } from '../connector-form/connector-form.types';
 
 type Ctl = Control<ConnectorValues, unknown, unknown>;
 
@@ -18,7 +16,6 @@ const HINT_KEYS: Partial<Record<ConnectorKind, string>> = {
 interface Props {
   kind: ConnectorKind;
   control: Ctl;
-  setValue: UseFormSetValue<ConnectorValues>;
   entries: readonly IntelEntryOption[];
   /** The connected mailbox's address, for a Gmail connector made with Google. */
   accountLabel: string;
@@ -26,29 +23,24 @@ interface Props {
 
 /**
  * Where a connector's credentials come from, then its environment. A built-in
- * source (this server's database or MCP) sets the environment itself; a Gmail
- * account connected with Google is not an environment at all.
+ * source (production's or staging's database, Duncit MCP) is connected by the
+ * server, so its card only says which one it is; a Gmail account connected
+ * with Google is not an environment at all; anything else is a Tech portal
+ * entry picked by name.
  */
-export default function CredentialsFields({ kind, control, setValue, entries, accountLabel }: Readonly<Props>) {
+export default function CredentialsFields({ kind, control, entries, accountLabel }: Readonly<Props>) {
   const { t } = useTranslation();
   const entryId = String(useWatch({ control, name: 'env_entry_id' }) ?? '');
   const accountId = useWatch({ control, name: 'config.account_id' });
-  const fixedEnvironment = entries.find((e) => e.id === entryId)?.environment ?? null;
-  useEffect(() => {
-    if (fixedEnvironment) setValue('environment', fixedEnvironment, { shouldValidate: true });
-  }, [fixedEnvironment, setValue]);
+  const envLabel = (env: string) => t(ENV_LABEL_KEYS[env] ?? 'intel.env.STAGING');
 
   if (kind === 'GMAIL' && (entryId === GMAIL_OAUTH_ENTRY || accountId)) return <Alert severity="info">{t('intel.settings.gmail.account', { vars: { email: accountLabel } })}</Alert>;
+  const builtin = entries.find((e) => e.builtin && e.id === entryId);
+  if (builtin) return <Alert severity="info">{t('intel.settings.connectors.builtinSource', { vars: { name: builtin.name, environment: envLabel(builtin.environment ?? 'STAGING') } })}</Alert>;
 
-  const envLabel = (env: string) => t(ENV_LABEL_KEYS[env] ?? 'intel.env.STAGING');
-  const options = entries.map((e) => {
-    if (e.builtin) return { value: e.id, label: t('intel.settings.connectors.builtinOption', { vars: { name: e.name, environment: envLabel(e.environment ?? 'STAGING') } }) };
-    return { value: e.id, label: e.is_default ? t('intel.settings.entryDefault', { vars: { name: e.name } }) : e.name };
-  });
-  if (kind === 'MONGODB') options.push({ value: NEW_ATLAS, label: t('intel.settings.connectors.newAtlas') }, { value: NEW_SELF_HOSTED, label: t('intel.settings.connectors.newSelfHosted') });
+  const options = entries.filter((e) => !e.builtin).map((e) => ({ value: e.id, label: e.is_default ? t('intel.settings.entryDefault', { vars: { name: e.name } }) : e.name }));
   const hintKey = HINT_KEYS[kind];
   const envs = kind === 'MONGODB' ? ['STAGING', 'PRODUCTION'] : ['STAGING', 'PRODUCTION', 'BOTH'];
-  const environmentHint = kind === 'MONGODB' ? t('intel.settings.connectors.mongoOneEnv') : t('intel.settings.connectors.environmentHint');
   return (
     <>
       {options.length === 0 && <Alert severity="warning">{t('intel.settings.connectors.noEntries')}</Alert>}
@@ -59,13 +51,11 @@ export default function CredentialsFields({ kind, control, setValue, entries, ac
         hint={hintKey ? t(hintKey) : t('intel.settings.connectors.entryHint')}
         options={options}
       />
-      {kind === 'MONGODB' && isNewConnection(entryId) && <NewConnectionFields control={control} entryId={entryId} />}
       <RhfSelect
         control={control}
         name="environment"
         label={t('intel.settings.connectors.environment')}
-        hint={fixedEnvironment ? t('intel.settings.connectors.builtinEnvironment', { vars: { environment: envLabel(fixedEnvironment) } }) : environmentHint}
-        disabled={Boolean(fixedEnvironment)}
+        hint={kind === 'MONGODB' ? t('intel.settings.connectors.mongoOneEnv') : t('intel.settings.connectors.environmentHint')}
         options={envs.map((e) => ({ value: e, label: envLabel(e) }))}
       />
     </>

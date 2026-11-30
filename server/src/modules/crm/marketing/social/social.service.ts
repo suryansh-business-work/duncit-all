@@ -112,7 +112,7 @@ const pubAccount = (o: any, flaggedOpen: number, ownerNames: Map<string, string>
   };
 };
 
-interface AccountFacts {
+export interface AccountFacts {
   name: string;
   followers: number;
 }
@@ -148,7 +148,7 @@ const pubAnalysis = (a: any) =>
 const rateOf = (engagement: number, followers: number) =>
   followers > 0 ? Math.round((engagement / followers) * 10_000) / 100 : 0;
 
-const pubPost = (o: any, accounts: Map<string, AccountFacts>) => {
+export const pubPost = (o: any, accounts: Map<string, AccountFacts>) => {
   const account = accounts.get(o.account_id);
   return {
     id: String(o._id),

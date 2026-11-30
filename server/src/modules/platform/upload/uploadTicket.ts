@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
  * log, so it must be worthless by the time anyone reads it.
  */
 
-const TTL_MS = 10 * 60 * 1000;
+export const UPLOAD_TICKET_TTL_MS = 10 * 60 * 1000;
 /** A stray ticket is 100 bytes; this cap exists so a leak cannot grow forever. */
 const MAX_OPEN = 5000;
 
@@ -21,7 +21,22 @@ const MAX_OPEN = 5000;
  * authenticated call that knows what is being uploaded — never inferred from
  * the raw POST, which carries nothing but the ticket.
  */
-export type UploadStore = 'imagekit' | 'builds' | 'db-backups';
+export type UploadStore = 'imagekit' | 'builds' | 'db-backups' | 'reel-exports';
+
+/**
+ * How the upload is attributed on its `media_files` record. Fixed at issue time
+ * for the same reason the folder is: the raw POST (a curl from an MCP client, a
+ * native pick) carries nothing but the ticket, so where the upload came from has
+ * to be read off the authenticated call that issued it.
+ */
+export interface UploadTicketMeta {
+  /** The host the issuing request came from (admin.duncit.com, MOBILE app, mcp). */
+  origin?: string;
+  /** The record's source: UPLOAD, or MCP for a link an AI client asked for. */
+  source?: string;
+  /** The record's surface when it differs from the Upload Settings one (MCP). */
+  surface?: string;
+}
 
 interface Ticket {
   userId: string;
@@ -41,7 +56,17 @@ interface Ticket {
    * Empty for stores that name the file themselves.
    */
   destination: string;
+  meta: UploadTicketMeta;
   expiresAt: number;
+}
+
+export interface SpentUploadTicket {
+  userId: string;
+  folder: string;
+  store: UploadStore;
+  surface: string;
+  destination: string;
+  meta: UploadTicketMeta;
 }
 
 const tickets = new Map<string, Ticket>();
@@ -59,14 +84,23 @@ export function issueUploadTicket(
   folder: string,
   store: UploadStore = 'imagekit',
   surface = '',
-  destination = ''
+  destination = '',
+  meta: UploadTicketMeta = {}
 ): string {
   sweep();
   // Refuse rather than grow without bound: something is very wrong if five
   // thousand tickets are open at once, and quietly eating memory hides it.
   if (tickets.size >= MAX_OPEN) throw new Error('Too many uploads in flight');
   const id = crypto.randomUUID();
-  tickets.set(id, { userId, folder, store, surface, destination, expiresAt: Date.now() + TTL_MS });
+  tickets.set(id, {
+    userId,
+    folder,
+    store,
+    surface,
+    destination,
+    meta: { ...meta },
+    expiresAt: Date.now() + UPLOAD_TICKET_TTL_MS,
+  });
   return id;
 }
 
@@ -74,15 +108,7 @@ export function issueUploadTicket(
  * Spend a ticket. Returns who it belonged to, or null if it is unknown, already
  * used or expired — the caller must treat all three the same way.
  */
-export function spendUploadTicket(
-  id: string
-): {
-  userId: string;
-  folder: string;
-  store: UploadStore;
-  surface: string;
-  destination: string;
-} | null {
+export function spendUploadTicket(id: string): SpentUploadTicket | null {
   sweep();
   const ticket = tickets.get(id);
   if (!ticket) return null;
@@ -93,6 +119,7 @@ export function spendUploadTicket(
     store: ticket.store,
     surface: ticket.surface,
     destination: ticket.destination,
+    meta: ticket.meta,
   };
 }
 

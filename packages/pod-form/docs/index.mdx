@@ -480,6 +480,7 @@ them straight to `MediaPickerDialog`.
 | `lockCategory` | `boolean` | `false` | Auto Pod mode only: the category is fixed and shown read-only. |
 | `showAutoPodAudience` | `boolean` | `false` | Auto Pod mode only: step 1 counts the venues, hosts and club admins in the category and gates step 2 on all three being above zero. Admin only — the rows carry partners' contact details. |
 | `requireFreeJustification` | `boolean` | `false` | The author is the pod's own host (the Partners host forms, `PARTNER_POD_CONFIG`): a FREE pod must carry the free justification before it saves, as `createPartnerPod` requires. Off, a staff editor may give one and need not — but one started must be finished. A FREE venue offer needs one either way. See "Free justification". |
+| `quoteWithLeadHost` | `boolean` | `false` | With `showVenueSlot`: `venueOfferQuote` is asked with `host_user_id` = `pod_hosts_id[0]`, so the quote uses the lead host's venue-offer pricing switches (venue GST and Duncit's commission inside the amount or on top), as the saved offer is priced. Only pod staff may quote with another host's switches, so the Admin console turns it on; off, no `host_user_id` is sent and the quote follows the venue's switches, then Finance's default. Whatever the amount already holds is listed under the total ("Already in the total": GST included, Duncit fee included, Venue receives — `venueQuoteLines(...).included`, as ranges on a ranged per-guest offer). |
 
 ## Live preview
 

@@ -46,6 +46,12 @@ map $http_origin $staging_cors_allow_credentials {
     default  "";
     "~.+"    "true";
 }
+# VPS media store (/media/ below): inline, except HTML/SVG/XML/JS which download.
+# Mirrors the production vhost's $vps_media_disposition.
+map $uri $staging_vps_media_disposition {
+    default                                   "inline";
+    "~*\.(html?|xhtml|svgz?|xml|m?js)$"       "attachment";
+}
 
 server {
     listen 80;
@@ -87,6 +93,20 @@ server {
         add_header X-Content-Type-Options "nosniff" always;
         add_header Cache-Control "public, max-age=31536000, immutable" always;
         autoindex off;
+    }
+
+    # The VPS media store (uploads over ImageKit's 20 MiB ceiling), served
+    # inline with real MIME types, nosniff, 30-day cache, GET/HEAD only, no
+    # listing, no dotfiles. Mirrors the production vhost.
+    location ^~ /media/ {
+        alias /opt/duncit-staging/vps-media/;
+        limit_except GET { deny all; }
+        autoindex off;
+        if ($uri ~ "/\.|/$") { return 404; }
+        expires 30d;
+        add_header Content-Disposition         $staging_vps_media_disposition always;
+        add_header X-Content-Type-Options      "nosniff"                      always;
+        add_header Access-Control-Allow-Origin "*"                            always;
     }
 
     # Files on their way to their store — pod media from the apps to ImageKit,
@@ -906,6 +926,27 @@ server {
 
     location / {
         proxy_pass         http://127.0.0.1:2149;
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_set_header   Upgrade           $http_upgrade;
+        proxy_set_header   Connection        "upgrade";
+        proxy_read_timeout 90s;
+    }
+}
+
+# --- Uploads console: staging.uploads.duncit.com (SPA on :2150) ---
+server {
+    listen 80;
+    listen [::]:80;
+    http2 on;
+    server_name staging.uploads.duncit.com;
+    client_max_body_size 25m;
+
+    location / {
+        proxy_pass         http://127.0.0.1:2150;
         proxy_http_version 1.1;
         proxy_set_header   Host              $host;
         proxy_set_header   X-Real-IP         $remote_addr;

@@ -30,7 +30,7 @@ interface Discovery {
 }
 
 /** Only a web address is kept — the page renders it as a link, so nothing like `javascript:` gets through. */
-function webAddress(raw?: string): string {
+export function webAddress(raw?: string): string {
   try {
     const url = new URL((raw ?? '').trim());
     return url.protocol === 'https:' || url.protocol === 'http:' ? url.toString() : '';
@@ -39,36 +39,61 @@ function webAddress(raw?: string): string {
   }
 }
 
+/**
+ * The connected account a Business Discovery call is made through: its
+ * Instagram user id, its opened token, the Graph version of the app that
+ * issued the token and the host that honours it. The token stays in memory
+ * for the caller and is never returned from the server.
+ */
+export interface DiscoveryContext {
+  igUserId: string;
+  token: string;
+  version: string;
+  base: string;
+  account: { id: string; handle: string; provider: SocialProvider };
+}
+
+/**
+ * The first connected Instagram account, ready to call through, or null when
+ * there is none (or its app is not set up). An account connected with
+ * Instagram login reads through graph.instagram.com; one connected through
+ * Facebook keeps reading through graph.facebook.com on its Page token.
+ */
+export async function discoveryContext(): Promise<DiscoveryContext | null> {
+  const account = await SocialAccountModel.findOne({ platform: 'INSTAGRAM', status: 'CONNECTED' })
+    .sort({ _id: 1 })
+    .select('+access_token external_id provider env_entry_id handle')
+    .lean<{ _id: unknown; external_id: string; access_token?: string; provider: SocialProvider; env_entry_id?: unknown; handle?: string }>();
+  if (!account?.access_token) return null;
+  const creds = await socialCredentials(account.provider, account.env_entry_id);
+  if (!creds) return null;
+  return {
+    igUserId: account.external_id,
+    // Stored sealed (social.tokens.ts); opened here, for this caller only.
+    token: openToken(account.access_token),
+    version: creds.version,
+    base: account.provider === 'INSTAGRAM' ? INSTAGRAM_GRAPH : FACEBOOK_GRAPH,
+    account: { id: String(account._id), handle: account.handle ?? '', provider: account.provider },
+  };
+}
+
 export interface DiscoveryReader {
   read: (username: string) => Promise<DiscoveredProfile | null>;
 }
 
-/**
- * A reader bound to the first connected Instagram account, or null when there
- * is none. The account's own app answers: an account connected with Instagram
- * login reads through graph.instagram.com, one connected through Facebook
- * earlier keeps reading through graph.facebook.com on its Page token.
- */
+/** A reader bound to the first connected Instagram account, or null when there is none. */
 export async function discoveryReader(): Promise<DiscoveryReader | null> {
-  const account = await SocialAccountModel.findOne({ platform: 'INSTAGRAM', status: 'CONNECTED' })
-    .select('+access_token external_id provider env_entry_id')
-    .lean<{ external_id: string; access_token?: string; provider: SocialProvider; env_entry_id?: unknown }>();
-  if (!account?.access_token) return null;
-  const creds = await socialCredentials(account.provider, account.env_entry_id);
-  if (!creds) return null;
-  const igUserId = account.external_id;
-  // Stored sealed (social.tokens.ts); opened here, for this reader only.
-  const token = openToken(account.access_token);
-  const base = account.provider === 'INSTAGRAM' ? INSTAGRAM_GRAPH : FACEBOOK_GRAPH;
+  const context = await discoveryContext();
+  if (!context) return null;
   return {
     async read(username) {
       try {
         const res = await graphGet<Discovery>(
-          creds.version,
-          `/${igUserId}`,
-          token,
+          context.version,
+          `/${context.igUserId}`,
+          context.token,
           { fields: `business_discovery.username(${username}){${FIELDS}}` },
-          base
+          context.base
         );
         const found = res.business_discovery;
         if (!found) return null;

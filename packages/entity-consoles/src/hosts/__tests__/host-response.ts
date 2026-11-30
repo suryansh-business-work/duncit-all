@@ -13,6 +13,9 @@ export function hostPayload(over: Partial<HostDetail> = {}) {
     __typename: 'Host',
     ...host,
     survey_category: null,
+    // A host that set neither pricing switch follows the venue's setting for both.
+    venue_gst_inclusive: host.venue_gst_inclusive ?? null,
+    venue_commission_inclusive: host.venue_commission_inclusive ?? null,
     bank_account: { __typename: 'BankAccountVerification', ...host.bank_account },
     host_categories: host.host_categories.map((category) => ({
       __typename: 'HostCategory',

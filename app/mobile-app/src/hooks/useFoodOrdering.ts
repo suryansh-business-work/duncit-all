@@ -15,6 +15,7 @@ import { useFoodCheckout, useFoodClientKey } from '@/hooks/useFoodCheckout';
 import { useFoodCouponConfirm } from '@/hooks/useFoodCoupon';
 import { useFoodGuest } from '@/hooks/useFoodGuest';
 import type { PublicVenueDetails } from '@/hooks/useHostsVenues';
+import { useOwnPublicPage } from '@/hooks/useOwnPublicPage';
 import type { RootStackParamList } from '@/navigation/types';
 import { writeFoodGuest } from '@/services/food-storage';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -119,7 +120,9 @@ export function useFoodOrdering(venue: PublicVenueDetails, onRefresh: () => Prom
     }
   };
 
-  const canOrder = venue.food_ordering.enabled && !closed;
+  // The owner sees their own menu as guests do, without the cart: nobody orders from themselves.
+  const ownPage = useOwnPublicPage(venue.owner_user_id);
+  const canOrder = venue.food_ordering.enabled && !closed && !ownPage;
 
   // Emptying the cart from inside the sheet closes it for good, not until the next Add.
   const empty = cart.lines.length === 0;

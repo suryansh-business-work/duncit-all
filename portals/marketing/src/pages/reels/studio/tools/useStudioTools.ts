@@ -4,7 +4,7 @@ import { useTranslation } from '@duncit/shell';
 import { variantPostText } from '../../../../forms/reel-variants';
 import type { ReelCheck, ReelProject, ReelVariant } from '../../types';
 
-export type ToolDialog = 'validate' | 'variants' | 'history' | 'analytics';
+export type ToolDialog = 'validate' | 'variants' | 'history' | 'analytics' | 'exports';
 
 /**
  * Which of the toolbar's tools is open, and what they leave behind: the

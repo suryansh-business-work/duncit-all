@@ -7,9 +7,11 @@ import {
   ADMIN_UPDATE_VENUE,
   SET_VENUE_DEDUCTIONS,
   SET_VENUE_HOST_REQUEST_LIMIT,
+  SET_VENUE_PRICING_INCLUSION,
   UPDATE_VENUE_SETTINGS,
 } from '../../../src/venues/editor/queries';
 import { venueRecord } from '../../fixtures';
+import { BOTH_INCLUDED } from '../../pricing-defaults';
 import {
   CATAN_TRIPLE,
   QUIZ_TRIPLE,
@@ -38,6 +40,91 @@ vi.mock('@duncit/user-context', () => ({
 beforeEach(() => {
   calls.log.length = 0;
   session.roles = ['SUPER_ADMIN'];
+});
+
+/** The fixture stores GST to follow and the commission on top; this flips both. */
+const ON_TOP_GST_FOLLOW_COMMISSION = {
+  venue_gst_inclusive: { follow: false, included: false },
+  venue_commission_inclusive: { follow: true, included: true },
+};
+
+describe('useVenueEditor / saving the pricing switches', () => {
+  it('writes the switches beside the commission, each one that moved and nothing else', async () => {
+    const { result } = await loadedEdit(writeMocks());
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...venueToValues(venueRecord, BOTH_INCLUDED),
+        pricing_inclusion: ON_TOP_GST_FOLLOW_COMMISSION,
+      });
+    });
+
+    expect(ops()).toEqual(['update', 'settings', 'deductions', 'pricing']);
+    // GST stops following (false = on top); the commission goes back to following (null).
+    expect(sent('pricing')).toEqual({
+      venue_doc_id: VENUE_ID,
+      input: { venue_gst_inclusive: false, venue_commission_inclusive: null },
+    });
+    expect(result.current.editor.saveError).toBeNull();
+  });
+
+  it('sends only the switch that moved, so the other one is left as it is on the server', async () => {
+    const { result } = await loadedEdit(writeMocks());
+    const values = venueToValues(venueRecord, BOTH_INCLUDED);
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...values,
+        pricing_inclusion: { ...values.pricing_inclusion, venue_gst_inclusive: { follow: false, included: true } },
+      });
+    });
+
+    expect(sent('pricing')).toEqual({ venue_doc_id: VENUE_ID, input: { venue_gst_inclusive: true } });
+  });
+
+  it('stays on the page with the server message when the switches are refused', async () => {
+    const { result } = await loadedEdit([
+      ...writeMocks().filter((mock) => mock.request.query !== SET_VENUE_PRICING_INCLUSION),
+      write('pricing', SET_VENUE_PRICING_INCLUSION, {}, new Error('Not allowed to change this venue')),
+    ]);
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...venueToValues(venueRecord, BOTH_INCLUDED),
+        pricing_inclusion: ON_TOP_GST_FOLLOW_COMMISSION,
+      });
+    });
+
+    expect(result.current.editor.saveError).toBe('Not allowed to change this venue');
+    expect(result.current.location.pathname).toBe(`/venues/${VENUE_ID}/edit`);
+  });
+
+  it('writes a switch staff set while registering a venue, once it has an id', async () => {
+    const { result } = mount('/venues/new', '', [
+      configMock(),
+      write('create', ADMIN_CREATE_VENUE, { adminCreateVenue: { ...venueRef('venue-new'), status: 'DRAFT' } }),
+      write('settings', UPDATE_VENUE_SETTINGS, { updateVenueSettings: venueRef('venue-new') }),
+      write('deductions', SET_VENUE_DEDUCTIONS, { setVenueDeductions: venueRef('venue-new') }),
+      write('pricing', SET_VENUE_PRICING_INCLUSION, {
+        setVenuePricingInclusion: { ...venueRef('venue-new'), venue_gst_inclusive: null, venue_commission_inclusive: true },
+      }),
+    ]);
+
+    await act(async () => {
+      await result.current.editor.submit({
+        ...blankVenueValues,
+        owner_user_id: 'user-77',
+        venue_name: 'New Loft',
+        pricing_inclusion: {
+          venue_gst_inclusive: { follow: true, included: true },
+          venue_commission_inclusive: { follow: false, included: true },
+        },
+      });
+    });
+
+    expect(ops()).toEqual(['create', 'settings', 'deductions', 'pricing']);
+    expect(sent('pricing')).toEqual({ venue_doc_id: 'venue-new', input: { venue_commission_inclusive: true } });
+  });
 });
 
 describe('useVenueEditor / saving an existing venue', () => {
@@ -87,7 +174,13 @@ describe('useVenueEditor / saving an existing venue', () => {
     const { result } = await loadedEdit(writeMocks());
 
     await act(async () => {
-      await result.current.editor.submit({ ...venueToValues(venueRecord), status: 'REJECTED', is_active: false });
+      await result.current.editor.submit({
+        ...venueToValues(venueRecord),
+        status: 'REJECTED',
+        is_active: false,
+        // A moved pricing switch is governance too: it is not sent either.
+        pricing_inclusion: ON_TOP_GST_FOLLOW_COMMISSION,
+      });
     });
 
     expect(result.current.editor.canGovern).toBe(false);
@@ -115,6 +208,8 @@ describe('useVenueEditor / registering a venue', () => {
     ...venueToValues(venueRecord),
     id: '',
     owner_user_id: 'user-77',
+    // A new venue follows Finance's default for both switches unless staff set one.
+    pricing_inclusion: blankVenueValues.pricing_inclusion,
   });
 
   it('creates it under the picked owner with its categories, submitted when the status says so', async () => {

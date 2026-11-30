@@ -15,6 +15,7 @@ import InboxDrawerShell from '../drawer/InboxDrawerShell';
 import InboxWorkBar from '../drawer/InboxWorkBar';
 import { InboxReplyForm } from '../reply-form';
 import ConversationMessages from './ConversationMessages';
+import ParticipantId from './ParticipantId';
 import WindowNotice from './WindowNotice';
 import { useConversationActions } from './useConversationActions';
 
@@ -75,6 +76,7 @@ export default function ConversationDrawer({ conversationId, onClose, onChanged 
       {thread && conversation && (
         <>
           <WindowNotice conversation={conversation} />
+          <ParticipantId id={conversation.participant.external_id} />
           <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
             {conversation.ig_lead_id && <Chip size="small" color="primary" label={t('marketing.inbox.dmIgLead')} data-testid="dm-ig-lead" />}
             {conversation.marketing_lead_id ? (

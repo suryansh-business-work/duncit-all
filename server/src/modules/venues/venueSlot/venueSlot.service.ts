@@ -1408,7 +1408,8 @@ export const venueSlotService = {
    * request with no offer at all. A counter the venue sent waits on the host,
    * so it is left out. One count, no rows, for the console's sidebar badge.
    */
-  countAwaitingRequests(userId: string, venueId?: string | null): Promise<number> {
+  async countAwaitingRequests(userId: string, venueId?: string | null): Promise<number> {
+    // Async, so a malformed venue id is a rejected promise like every other refusal here.
     return VenueSlotModel.countDocuments({
       ...openRequestsFilter(userId, venueId),
       booked_by_pod_id: { $ne: null },

@@ -62,6 +62,28 @@ describe('PricingPreview', () => {
     expect(screen.getByTestId('price-line-payout')).toHaveTextContent('₹6,000');
     expect(screen.getByTestId('price-line-fee')).toHaveTextContent("Duncit fee 10% (added on top, paid from the host's share)₹600");
     expect(screen.getByTestId('price-line-total')).toHaveTextContent('₹6,600');
+    expect(screen.getByTestId('pricing-preview-fee-note')).toHaveTextContent("Duncit's fee is added on top and paid from the host's share.");
+  });
+
+  it('says the host pays the price shown when the venue’s offer pricing puts its GST and Duncit’s fee inside it', async () => {
+    const inclusive = makeBreakdown({
+      gst_inclusive: true,
+      commission_inclusive: true,
+      gst_pct: 18,
+      venue_price: 4576.27,
+      taxes: 823.73,
+      venue_payout: 5400,
+      platform_fee: 600,
+      total: 6000,
+    });
+    renderPreview([quoteMock([], () => ({ data: { venuePriceQuote: breakdownResult(inclusive) } }))]);
+
+    expect(await screen.findByTestId('price-line-quoted', undefined, SETTLED)).toHaveTextContent('₹6,000');
+    expect(screen.getByTestId('price-line-total')).toHaveTextContent('₹6,000');
+    expect(screen.getByTestId('price-line-payout')).toHaveTextContent('₹5,400');
+    const note = screen.getByTestId('pricing-preview-fee-note');
+    expect(note).toHaveTextContent('The host pays the price shown.');
+    expect(note).not.toHaveTextContent('added on top');
   });
 
   it('asks again, after the owner stops typing, for the sample they changed', async () => {

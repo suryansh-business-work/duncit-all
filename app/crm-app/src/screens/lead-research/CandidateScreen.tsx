@@ -59,7 +59,7 @@ export function CandidateScreen() {
   }
   const dash = t('crmApp.common.dash');
   const open = (url: string) =>
-    fireAndForget(Linking.openURL(url), logs.mobileApp, 'crm-app/Candidate', 'openURL');
+    fireAndForget(Linking.openURL(url), logs.crmApp, 'crm-app/Candidate', 'openURL');
   const facts = [
     c.address,
     [c.area, c.city].filter(Boolean).join(', '),
@@ -106,7 +106,7 @@ export function CandidateScreen() {
           candidateId={c.id}
           onDecided={(result) => {
             setOutcome(result);
-            fireAndForget(refetch(), logs.mobileApp, 'crm-app/Candidate', 'refetch');
+            fireAndForget(refetch(), logs.crmApp, 'crm-app/Candidate', 'refetch');
           }}
         />
       ) : null}

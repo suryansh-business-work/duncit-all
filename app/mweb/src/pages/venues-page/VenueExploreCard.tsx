@@ -1,5 +1,6 @@
-import { Card, CardActionArea, Stack, Typography } from '@mui/material';
+import { Card, CardActionArea, Chip, Stack, Typography } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { venueImages, type VenueHostTerms } from '@duncit/utils';
 import VenueCardMedia from './VenueCardMedia';
 import VenueCardTerms from './VenueCardTerms';
@@ -19,7 +20,8 @@ export interface ExploreVenue {
 
 /** Venue row on the Venues discovery page — an image slider over every photo
  * the venue has, then name, type/capacity, location and live pod count, and for
- * a host the venue's minimums (`terms`). Native twin: hosts-venues/VenueCard. */
+ * a host the venue's minimums (`terms`), and a green "Fits your category" when
+ * the host may pick it for a pod. Native twin: hosts-venues/VenueCard. */
 export default function VenueExploreCard({
   venue,
   onOpen,
@@ -80,6 +82,17 @@ export default function VenueExploreCard({
                 {location}
               </Typography>
             </Stack>
+          )}
+          {terms?.suits_host && (
+            <Chip
+              size="small"
+              color="success"
+              variant="outlined"
+              icon={<CheckCircleIcon aria-hidden />}
+              label={t('availability.hostTerms.fitsCategory')}
+              data-testid={`venue-card-fits-${venue.id}`}
+              sx={{ alignSelf: 'flex-start', mt: 0.5 }}
+            />
           )}
           {terms && <VenueCardTerms venueId={venue.id} terms={terms} />}
         </Stack>

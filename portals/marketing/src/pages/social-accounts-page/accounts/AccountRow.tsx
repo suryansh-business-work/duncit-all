@@ -1,4 +1,5 @@
 import { Avatar, Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
+import AutorenewIcon from '@mui/icons-material/Autorenew';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
@@ -26,6 +27,13 @@ interface Props {
   onSetOwner: (account: SocialAccount) => void;
   onDisconnect: (account: SocialAccount) => void;
 }
+
+/**
+ * Meta accounts can be reconnected while healthy: renewing the token or adding
+ * a permission in place keeps the account row, its inbox and its history —
+ * Disconnect then Connect would delete them and start a new account.
+ */
+const RECONNECT_IN_PLACE = new Set(['FACEBOOK', 'INSTAGRAM']);
 
 /** One connected Page, channel or profile: who it is, who answers for it, how it is doing, and what can be done to it. */
 export default function AccountRow({ account, app, onSync, onReconnect, onSetOwner, onDisconnect }: Readonly<Props>) {
@@ -108,6 +116,13 @@ export default function AccountRow({ account, app, onSync, onReconnect, onSetOwn
           >
             {t('marketing.social.syncNow')}
           </DuncitButton>
+        )}
+        {!expired && RECONNECT_IN_PLACE.has(account.platform) && (
+          <Tooltip title={t('marketing.social.reconnectOf', { vars: { name: account.name } })}>
+            <DuncitIconButton size="small" onClick={onReconnect} data-testid={`social-reconnect-keep-${account.id}`}>
+              <AutorenewIcon fontSize="small" />
+            </DuncitIconButton>
+          </Tooltip>
         )}
         {/* The tooltip IS the accessible name (MUI writes it onto the child), so it names the account. */}
         <Tooltip title={t('marketing.social.setOwnerOf', { vars: { name: account.name } })}>

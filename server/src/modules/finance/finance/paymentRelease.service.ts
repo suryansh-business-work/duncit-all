@@ -88,6 +88,8 @@ export function toPub(doc: IPaymentRelease) {
           venue_extra_amount: doc.breakdown.venue_extra_amount ?? 0,
           venue_agreed_model: doc.breakdown.venue_agreed_model ?? null,
           venue_agreed_rate: doc.breakdown.venue_agreed_rate ?? null,
+          venue_gst_inclusive: doc.breakdown.venue_gst_inclusive === true,
+          venue_commission_inclusive: doc.breakdown.venue_commission_inclusive === true,
           // Null on releases written before the bill could be evidence only.
           venue_bill_applied: doc.breakdown.venue_bill_applied ?? null,
           funding_shortfall: doc.breakdown.funding_shortfall ?? 0,
@@ -356,6 +358,8 @@ const frozenInputsOf = (s: PodSettlement) => ({
   venue_extra_amount: s.venue_extra_amount,
   venue_agreed_model: s.venue_agreed_model,
   venue_agreed_rate: s.venue_agreed_rate,
+  venue_gst_inclusive: s.venue_gst_inclusive,
+  venue_commission_inclusive: s.venue_commission_inclusive,
   venue_bill_applied: s.venue_bill_applied,
   funding_shortfall: s.funding_shortfall,
 });

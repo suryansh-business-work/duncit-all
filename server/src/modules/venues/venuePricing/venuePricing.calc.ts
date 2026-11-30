@@ -3,9 +3,11 @@
  * Module preview and the booking itself all ask this one function (through
  * `venuePriceQuote` and the booking write) — a client never sends a price.
  *
- * Order: base by model → price rules → fees → GST on
- * the venue price → Duncit's venue commission ON TOP. All arithmetic is on
- * integer paise, rounded half-up once per line, so the lines always add up.
+ * Order: base by model → price rules → fees = the quoted price, then the
+ * split into the venue's price, its GST and Duncit's venue commission
+ * (venuePricing.split) — each inside the quoted price or on top of it, as the
+ * request's switches say. All arithmetic is on integer paise, rounded half-up
+ * once per line, so the lines always add up.
  *
  * Rule stacking: when a DATE_OVERRIDE matches the day, only date overrides
  * apply (it is the venue saying "this date is priced like this"). Otherwise
@@ -21,6 +23,7 @@ import type {
   VenuePricingModel,
 } from './venuePricing.types';
 import { clockMinutes, localParts } from './venuePricing.time';
+import { splitVenuePrice } from './venuePricing.split';
 
 const toPaise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
 const toRupees = (paise: number) => paise / 100;
@@ -170,12 +173,11 @@ export function quoteVenuePrice(pricing: VenuePricing | null | undefined, req: Q
   const adjustedPaise = Math.max(0, base.basePaise + rules.totalPaise);
   const cleaningPaise = Math.max(0, toPaise(pricing.cleaning_fee));
   const petPaise = req.pets ? Math.max(0, toPaise(pricing.pet_fee)) : 0;
-  const venuePricePaise = adjustedPaise + cleaningPaise + petPaise;
+  const quotedPaise = adjustedPaise + cleaningPaise + petPaise;
   const gstPct = pricing.gst_enabled ? Math.max(0, Number(req.gstPct) || 0) : 0;
-  const taxesPaise = pctOf(venuePricePaise, gstPct);
-  const payoutPaise = venuePricePaise + taxesPaise;
   const feePct = Math.max(0, Number(req.commissionPct) || 0);
-  const feePaise = pctOf(venuePricePaise, feePct);
+  const inclusion = { gst_inclusive: req.gstInclusive === true, commission_inclusive: req.commissionInclusive === true };
+  const split = splitVenuePrice(quotedPaise, gstPct, feePct, inclusion);
 
   return {
     ok: true,
@@ -190,13 +192,16 @@ export function quoteVenuePrice(pricing: VenuePricing | null | undefined, req: Q
       rules_total: toRupees(rules.totalPaise),
       cleaning_fee: toRupees(cleaningPaise),
       pet_fee: toRupees(petPaise),
-      venue_price: toRupees(venuePricePaise),
+      quoted_price: toRupees(quotedPaise),
+      gst_inclusive: inclusion.gst_inclusive,
+      commission_inclusive: inclusion.commission_inclusive,
+      venue_price: toRupees(split.venuePricePaise),
       gst_pct: gstPct,
-      taxes: toRupees(taxesPaise),
-      venue_payout: toRupees(payoutPaise),
+      taxes: toRupees(split.taxesPaise),
+      venue_payout: toRupees(split.payoutPaise),
       platform_fee_pct: feePct,
-      platform_fee: toRupees(feePaise),
-      total: toRupees(payoutPaise + feePaise),
+      platform_fee: toRupees(split.feePaise),
+      total: toRupees(split.totalPaise),
       deposit: Math.max(0, Number(pricing.deposit) || 0),
     },
   };

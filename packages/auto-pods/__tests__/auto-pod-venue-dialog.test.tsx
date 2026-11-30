@@ -100,6 +100,7 @@ const breakdown = {
   rules_total: 0,
   cleaning_fee: 0,
   pet_fee: 0,
+  quoted_price: 2000,
   venue_price: 2000,
   gst_pct: 0,
   taxes: 0,
@@ -108,6 +109,8 @@ const breakdown = {
   platform_fee: 200,
   total: 2200,
   deposit: 0,
+  gst_inclusive: false,
+  commission_inclusive: false,
 };
 
 const quoteMock = (seen: Record<string, unknown>[] = []): MockedResponse => ({

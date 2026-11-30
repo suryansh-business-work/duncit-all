@@ -93,6 +93,12 @@ export const priceSnapshotSchema = new Schema<VenuePriceBreakdown & { confirmed_
     rules_total: { type: Number, default: 0 },
     cleaning_fee: { type: Number, default: 0 },
     pet_fee: { type: Number, default: 0 },
+    // How the quoted price splits (venuePricing.split). A booking frozen before
+    // the switches has none: false/false is exactly how it was priced, and its
+    // quoted price is its venue_price — read through `quotedPriceOf`.
+    quoted_price: { type: Number, default: null },
+    gst_inclusive: { type: Boolean, default: false },
+    commission_inclusive: { type: Boolean, default: false },
     venue_price: { type: Number, required: true },
     gst_pct: { type: Number, default: 0 },
     taxes: { type: Number, default: 0 },

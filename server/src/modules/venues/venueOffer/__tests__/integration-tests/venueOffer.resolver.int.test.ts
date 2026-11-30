@@ -44,11 +44,48 @@ describe('venue offer resolvers', () => {
     const offer = { start_at: 's', end_at: 'e', pax: 20, model: 'PER_GUEST', rate: 500 };
     await expect(query('venueOfferQuote')({}, { venue_id: 'venue-1', offer }, ctx)).resolves.toBe('preview');
     // Opening offers may be FREE, are priced at the venue's minimum and held to
-    // the host's terms: the preview is asked for all three.
+    // the host's terms: the preview is asked for all three. No host named (an
+    // older app build): the venue's own pricing switches, then Finance's.
     expect(venueOfferService.preview).toHaveBeenCalledWith('venue-1', offer, undefined, {
       atVenueMinimum: true,
       allowFree: true,
       hostTerms: true,
+      hostUserId: null,
+    });
+  });
+
+  describe("pricing Create Pod's offer with a host's switches (host_user_id)", () => {
+    const offer = { start_at: 's', end_at: 'e', pax: 20, model: 'FLAT', rate: 1000 };
+    const quoteFor = (hostUserId: string, caller: ReturnType<typeof makeContext>) =>
+      query('venueOfferQuote')({}, { venue_id: 'venue-1', offer, host_user_id: hostUserId }, caller);
+
+    it('lets a host price the offer with their own switches', async () => {
+      await expect(quoteFor('user-1', ctx)).resolves.toBe('preview');
+      expect(venueOfferService.preview).toHaveBeenCalledWith('venue-1', offer, undefined, expect.objectContaining({ hostUserId: 'user-1' }));
+    });
+
+    it.each([['HOST'], ['USER'], ['FINANCE_MANAGER'], ['ALL_VENUES_ACCESS'], ['ALL_CLUBS_ACCESS']])(
+      "refuses a %s caller another host's switches, before anything is priced",
+      (role) => {
+        expect(() => quoteFor('host-2', makeContext({ id: 'user-1', roles: [role] }))).toThrow(
+          expect.objectContaining({ extensions: expect.objectContaining({ code: 'FORBIDDEN' }) })
+        );
+        expect(venueOfferService.preview).not.toHaveBeenCalled();
+      }
+    );
+
+    it.each([['ALL_PODS_ACCESS'], ['SUPER_ADMIN'], ['CITY_ADMIN'], ['ZONAL_ADMIN'], ['CLUB_ADMIN']])(
+      "lets pod staff and club admins (%s) creating a pod for a host price it with that host's switches",
+      async (role) => {
+        await expect(quoteFor('host-2', makeContext({ id: 'staff-1', roles: [role] }))).resolves.toBe('preview');
+        expect(venueOfferService.preview).toHaveBeenCalledWith('venue-1', offer, undefined, expect.objectContaining({ hostUserId: 'host-2' }));
+      }
+    );
+
+    it('turns a signed-out caller away', () => {
+      expect(() => quoteFor('host-2', makeContext(null))).toThrow(
+        expect.objectContaining({ extensions: expect.objectContaining({ code: 'UNAUTHENTICATED' }) })
+      );
     });
   });
 

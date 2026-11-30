@@ -34,7 +34,7 @@ function LeadDetail({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
   const [leadValues, setLeadValues] = useState<Readonly<Record<string, string>>>();
   const { lead, loading, error, refetch } = useLead(kind, id, t('crmApp.common.loadFailed'));
   const reload = useCallback(() => {
-    fireAndForget(refetch(), logs.mobileApp, SCOPE, 'refetch');
+    fireAndForget(refetch(), logs.crmApp, SCOPE, 'refetch');
   }, [refetch]);
 
   // Re-read on return from Add note / Add reminder / Edit, so the change is there.

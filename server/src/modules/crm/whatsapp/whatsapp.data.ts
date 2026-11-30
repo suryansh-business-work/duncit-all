@@ -132,28 +132,31 @@ async function upsertLead(args: {
   return { created: !existing };
 }
 
-/** Pull the group + contact lists off the gateway. A failing list degrades to an
- * empty one; only a total wipe-out (both empty *and* errored) throws. */
+/** Pull the group + contact lists off the gateway, both at once so a slow group
+ * read no longer holds up the contacts. A failing list degrades to an empty one;
+ * only a total wipe-out (both empty *and* errored) throws. */
 async function fetchGroupsAndContacts(
   client: WaClient,
   sessionId: string
 ): Promise<{ groups: any[]; contacts: any[] }> {
-  const errors: string[] = [];
-  const grab = async (label: string, p: Promise<any>): Promise<any[]> => {
+  const grab = async (label: string, p: Promise<any>): Promise<{ rows: any[]; error?: string }> => {
     try {
       const res = await p;
-      return Array.isArray(res) ? res : [];
+      return { rows: Array.isArray(res) ? res : [] };
     } catch (error) {
-      errors.push(`${label}: ${error instanceof Error ? error.message : String(error)}`);
-      return [];
+      return { rows: [], error: `${label}: ${error instanceof Error ? error.message : String(error)}` };
     }
   };
-  const groups: any[] = await grab('groups', client.listGroups(sessionId));
-  const contacts: any[] = await grab('contacts', client.listContacts(sessionId));
-  if (groups.length === 0 && contacts.length === 0 && errors.length > 0) {
+  const [groups, contacts] = await Promise.all([
+    grab('groups', client.listGroups(sessionId)),
+    grab('contacts', client.listContacts(sessionId)),
+  ]);
+  // Joined in a fixed order (groups, then contacts), whichever read failed first.
+  const errors = [groups.error, contacts.error].filter((e): e is string => !!e);
+  if (groups.rows.length === 0 && contacts.rows.length === 0 && errors.length > 0) {
     throw new Error(errors.join(' | '));
   }
-  return { groups, contacts };
+  return { groups: groups.rows, contacts: contacts.rows };
 }
 
 /** Cache communities + member groups. Communities = distinct parent JIDs

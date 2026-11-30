@@ -1,5 +1,4 @@
 import { Text, XStack, YStack } from 'tamagui';
-import { fireAndForget, logs } from '@duncit/logs';
 import {
   CRM_QUALIFICATION_KEY,
   CRM_QUALIFICATION_TONE,
@@ -8,10 +7,11 @@ import {
   crmKeyOr,
 } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import { ToneChip } from '@/components/ToneChip';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { useTranslation } from '@/hooks/useTranslation';
+import { QualityActions } from './QualityActions';
+import { QualityDiagnostics } from './QualityDiagnostics';
 import { QualityGates } from './QualityGates';
 import { QualityNotices } from './QualityNotices';
 import { QualityRing } from './QualityRing';
@@ -76,12 +76,10 @@ function ResultFacts({ result }: Readonly<{ result: QualityResult }>) {
 export function QualitySummary({
   details,
   actions,
-}: Readonly<{ details: QualityDetails; actions: LeadQualityState }>) {
+  onPreview,
+}: Readonly<{ details: QualityDetails; actions: LeadQualityState; onPreview: () => void }>) {
   const { t } = useTranslation();
   const { result } = details;
-  const busy = actions.running !== null;
-  const run = (mode: 'recalculate' | 'reverify') =>
-    fireAndForget(actions.recalculate(mode), logs.mobileApp, 'crm-app/LeadQualityTab', mode);
   return (
     <YStack
       backgroundColor="$surface"
@@ -115,27 +113,21 @@ export function QualitySummary({
         </YStack>
       </XStack>
       {result ? <ResultFacts result={result} /> : null}
-      <XStack gap="$2" flexWrap="wrap">
-        <DuncitButton
-          label={t('crm.leadQualityTab.recalculate')}
-          onPress={() => run('recalculate')}
-          loading={actions.running === 'recalculate'}
-          disabled={busy}
-          testID="lead-quality-recalculate"
-        />
-        <DuncitButton
-          label={t('crm.leadQualityTab.reverify')}
-          onPress={() => run('reverify')}
-          variant="outline"
-          loading={actions.running === 'reverify'}
-          disabled={busy}
-          testID="lead-quality-reverify"
-        />
-      </XStack>
-      <Text color="$muted" fontSize="$2">
-        {t('crm.leadQualityTab.reverifyHint')}
-      </Text>
+      {result && details.completeness_pct != null ? (
+        <Text color="$muted" testID="lead-quality-completeness">
+          {t('crm.leadQualityTab.completeness', { vars: { pct: details.completeness_pct } })}
+        </Text>
+      ) : null}
+      {details.intel_checked_at ? (
+        <Text color="$muted" fontSize="$2">
+          {t('crm.leadQualityTab.intelCheckedAt', {
+            vars: { date: displayDateTime(details.intel_checked_at) },
+          })}
+        </Text>
+      ) : null}
+      <QualityActions actions={actions} onPreview={onPreview} />
       <QualityNotices details={details} skipped={actions.skipped} error={actions.error} />
+      <QualityDiagnostics diagnostics={details.diagnostics ?? []} />
       {result ? <QualityGates gates={result.gates} /> : null}
     </YStack>
   );

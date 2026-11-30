@@ -60,13 +60,13 @@ export function useDuplicateCheck(
         })
         .catch((error: unknown) => {
           // The server checks again on save, so a failed live check only warns.
-          logs.mobileApp.warn('crm-app/leadEditor', 'duplicateCheck', {
+          logs.crmApp.warn('crm-app/leadEditor', 'duplicateCheck', {
             error,
             msg: 'Live duplicate check failed',
           });
           if (current) setState({ matches: [], checking: false, failed: true });
         });
-      fireAndForget(run, logs.mobileApp, 'crm-app/leadEditor', 'duplicateCheck');
+      fireAndForget(run, logs.crmApp, 'crm-app/leadEditor', 'duplicateCheck');
     }, DUPLICATE_CHECK_DEBOUNCE_MS);
     return () => {
       current = false;

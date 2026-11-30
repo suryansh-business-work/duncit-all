@@ -1173,6 +1173,7 @@ describe('foodOrderErrorKey', () => {
       itemUnavailable: 'FOOD_ITEM_UNAVAILABLE',
       conflict: 'CONFLICT',
       couponRejected: 'FOOD_COUPON_REJECTED',
+      ownVenue: 'FOOD_ORDER_OWN_VENUE',
     });
     expect(FOOD_ORDER_GENERIC_ERROR_KEY).toBe('mweb.venueFood.errors.generic');
   });
@@ -1182,6 +1183,7 @@ describe('foodOrderErrorKey', () => {
     expect(foodOrderErrorKey(FOOD_ORDER_ERROR.itemUnavailable)).toBe('mweb.venueFood.errors.itemUnavailable');
     expect(foodOrderErrorKey(FOOD_ORDER_ERROR.conflict)).toBe('mweb.venueFood.errors.conflict');
     expect(foodOrderErrorKey(FOOD_ORDER_ERROR.couponRejected)).toBe('mweb.venueFood.errors.couponRejected');
+    expect(foodOrderErrorKey(FOOD_ORDER_ERROR.ownVenue)).toBe('mweb.venueFood.errors.ownVenue');
     expect(foodOrderErrorKey('BAD_USER_INPUT')).toBe('mweb.venueFood.errors.badInput');
     expect(foodOrderErrorKey('RATE_LIMITED')).toBe('mweb.venueFood.errors.rateLimited');
     expect(foodOrderErrorKey('FORBIDDEN')).toBe('mweb.venueFood.errors.forbidden');

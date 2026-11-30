@@ -329,7 +329,13 @@ describe('autoPodService.venueQuote', () => {
 
     expect(await autoPodService.venueQuote(owner, String(id), venueId, terms)).toBe(answer);
     expect(ownedVenue).toHaveBeenCalledWith(owner, venueId);
-    expect(preview).toHaveBeenCalledWith(venueId, { ...terms, pax: 10, pets: false }, { field: 'booked_by_auto_pod_id', id: String(id) });
+    // No host has claimed it: the venue's own pricing switches price the window.
+    expect(preview).toHaveBeenCalledWith(
+      venueId,
+      { ...terms, pax: 10, pets: false },
+      { field: 'booked_by_auto_pod_id', id: String(id) },
+      { hostUserId: null }
+    );
   });
 
   it("refuses a venue the caller does not own before pricing anything", async () => {

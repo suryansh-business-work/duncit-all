@@ -1,5 +1,6 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
+import { venueQuoteLines, type VenueQuoteLine } from '@duncit/utils';
 import { ruleValueLabel, rupees } from '../format';
 import type { PriceBreakdown, Translate } from '../types';
 
@@ -20,8 +21,8 @@ function baseLine(t: Translate, b: PriceBreakdown): string {
   return t('venuePricing.breakdown.baseFlat', { vars });
 }
 
-/** Every line of a quote, in the order the server built it. Amounts are the server's, never recomputed. */
-function linesOf(t: Translate, b: PriceBreakdown, hostReads: boolean): Line[] {
+/** How the price was built: the base, each rule, the subtotal after them, and the fees. */
+function priceLines(t: Translate, b: PriceBreakdown): Line[] {
   const lines: Line[] = [{ id: 'base', label: baseLine(t, b), amount: rupees(b.base) }];
   b.rules.forEach((rule, i) => {
     lines.push({
@@ -42,19 +43,26 @@ function linesOf(t: Translate, b: PriceBreakdown, hostReads: boolean): Line[] {
   for (const [id, label, amount] of optional) {
     if (amount > 0) lines.push({ id, label, amount: `+${rupees(amount)}` });
   }
-  lines.push({ id: 'venue-price', label: t('venuePricing.breakdown.venuePrice'), amount: rupees(b.venue_price), strong: true });
+  return lines;
+}
+
+/** The payout line: the venue reads it as its own; a host reads what the venue is paid. */
+const payoutLine = (t: Translate, b: PriceBreakdown, hostReads: boolean): Line => ({
+  id: 'payout',
+  label: hostReads ? t('availability.offers.venuePayout') : t('venuePricing.breakdown.youReceive'),
+  amount: rupees(b.venue_payout),
+  strong: true,
+  tone: 'success.main',
+});
+
+/** Everything added on top — every quote frozen before the pricing switches, and any with nothing inside its price. */
+function onTopLines(t: Translate, b: PriceBreakdown, hostReads: boolean): Line[] {
+  const lines: Line[] = [{ id: 'venue-price', label: t('venuePricing.breakdown.venuePrice'), amount: rupees(b.venue_price), strong: true }];
   if (b.taxes > 0) {
     lines.push({ id: 'gst', label: t('venuePricing.breakdown.gst', { vars: { pct: b.gst_pct } }), amount: `+${rupees(b.taxes)}` });
   }
   lines.push(
-    {
-      id: 'payout',
-      // The venue reads its payout as its own; a host reads what the venue is paid.
-      label: hostReads ? t('availability.offers.venuePayout') : t('venuePricing.breakdown.youReceive'),
-      amount: rupees(b.venue_payout),
-      strong: true,
-      tone: 'success.main',
-    },
+    payoutLine(t, b, hostReads),
     {
       id: 'fee',
       label: t('venuePricing.breakdown.duncitFee', { vars: { pct: b.platform_fee_pct } }),
@@ -63,10 +71,65 @@ function linesOf(t: Translate, b: PriceBreakdown, hostReads: boolean): Line[] {
     },
     { id: 'total', label: t('venuePricing.breakdown.total'), amount: rupees(b.total), strong: true },
   );
-  if (b.deposit > 0) {
-    lines.push({ id: 'deposit', label: t('venuePricing.breakdown.deposit'), amount: rupees(b.deposit), tone: 'text.secondary' });
-  }
   return lines;
+}
+
+/** venueQuoteLines' GST and Duncit-fee rows, on top or inside the price, in this view's words. */
+const TAIL: Readonly<Record<string, { id: string; key: string }>> = {
+  taxes: { id: 'gst', key: 'venuePricing.breakdown.gst' },
+  'duncit-fee': { id: 'fee', key: 'venuePricing.breakdown.duncitFee' },
+  'taxes-included': { id: 'gst-included', key: 'venuePricing.breakdown.gstIncluded' },
+  'duncit-fee-included': { id: 'fee-included', key: 'venuePricing.breakdown.duncitFeeIncluded' },
+};
+
+function tailLines(t: Translate, rows: readonly VenueQuoteLine[], sign: string): Line[] {
+  return rows.flatMap((row) => {
+    const tail = TAIL[row.id];
+    return tail ? [{ id: tail.id, label: t(tail.key, { vars: row.vars }), amount: `${sign}${rupees(row.amount)}` }] : [];
+  });
+}
+
+/**
+ * Every line of a quote, in the order the server built it. Amounts are the
+ * server's, never recomputed. When the price already includes the venue's GST
+ * or Duncit's fee (the pricing switches frozen on the quote), the quoted price
+ * leads, only what is added on top follows it to the total, and the parts
+ * inside the total are listed after it with what the venue receives — the same
+ * split as `venueQuoteLines` on every other surface.
+ */
+function linesOf(t: Translate, b: PriceBreakdown, hostReads: boolean): { lines: Line[]; included: Line[] } {
+  const split = venueQuoteLines(b, rupees);
+  if (split.included.length === 0) return { lines: [...priceLines(t, b), ...onTopLines(t, b, hostReads)], included: [] };
+  return {
+    lines: [
+      ...priceLines(t, b),
+      { id: 'quoted', label: t('venuePricing.breakdown.quotedPrice'), amount: rupees(b.quoted_price), strong: true },
+      ...tailLines(t, split.lines, '+'),
+      { id: 'total', label: t('venuePricing.breakdown.total'), amount: rupees(b.total), strong: true },
+    ],
+    included: [
+      ...tailLines(t, split.included, '').map((line): Line => ({ ...line, tone: 'text.secondary' })),
+      payoutLine(t, b, hostReads),
+    ],
+  };
+}
+
+const DIVIDED = new Set(['venue-price', 'quoted', 'total']);
+
+function LineRow({ line }: Readonly<{ line: Line }>) {
+  return (
+    <Stack>
+      {DIVIDED.has(line.id) ? <Divider sx={{ mb: 0.75 }} /> : null}
+      <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }} data-testid={`price-line-${line.id}`}>
+        <Typography variant="body2" sx={{ color: line.tone ?? 'text.primary', fontWeight: line.strong ? 800 : 400 }}>
+          {line.label}
+        </Typography>
+        <Typography variant="body2" sx={{ color: line.tone ?? 'text.primary', fontWeight: line.strong ? 800 : 600, whiteSpace: 'nowrap' }}>
+          {line.amount}
+        </Typography>
+      </Stack>
+    </Stack>
+  );
 }
 
 /**
@@ -79,25 +142,25 @@ export default function PriceBreakdownView({
   hostReads = false,
 }: Readonly<{ breakdown: PriceBreakdown; hostReads?: boolean }>) {
   const { t } = useTranslation();
-  const lines = linesOf(t, breakdown, hostReads);
+  const { lines, included } = linesOf(t, breakdown, hostReads);
+  const deposit: Line | null =
+    breakdown.deposit > 0
+      ? { id: 'deposit', label: t('venuePricing.breakdown.deposit'), amount: rupees(breakdown.deposit), tone: 'text.secondary' }
+      : null;
   return (
     <Stack spacing={0.75} data-testid="price-breakdown" aria-live="polite">
       {lines.map((line) => (
-        <Stack key={line.id}>
-          {line.id === 'venue-price' || line.id === 'total' ? <Divider sx={{ mb: 0.75 }} /> : null}
-          <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }} data-testid={`price-line-${line.id}`}>
-            <Typography variant="body2" sx={{ color: line.tone ?? 'text.primary', fontWeight: line.strong ? 800 : 400 }}>
-              {line.label}
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{ color: line.tone ?? 'text.primary', fontWeight: line.strong ? 800 : 600, whiteSpace: 'nowrap' }}
-            >
-              {line.amount}
-            </Typography>
-          </Stack>
-        </Stack>
+        <LineRow key={line.id} line={line} />
       ))}
+      {included.length > 0 && (
+        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, pt: 0.5 }} data-testid="price-included-title">
+          {t('venuePricing.breakdown.includedTitle')}
+        </Typography>
+      )}
+      {included.map((line) => (
+        <LineRow key={line.id} line={line} />
+      ))}
+      {deposit && <LineRow line={deposit} />}
     </Stack>
   );
 }

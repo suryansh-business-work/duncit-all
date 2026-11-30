@@ -564,7 +564,10 @@ describe('podChangeRequestService — admin reads', () => {
     preview.mockResolvedValue(answer);
 
     await expect(podChangeRequestService.venueQuote(String(id), String(ravi), WINDOW)).resolves.toBe(answer);
-    expect(preview).toHaveBeenCalledWith(String(venueOffered), { ...WINDOW, pax: 12, pets: false }, String(w.pod));
+    // Priced with the pod's lead host's venue-offer pricing switches.
+    expect(preview).toHaveBeenCalledWith(String(venueOffered), { ...WINDOW, pax: 12, pets: false }, String(w.pod), {
+      hostUserId: String(w.host),
+    });
     await expect(podChangeRequestService.venueQuote(String(id), String(oid()), WINDOW)).rejects.toEqual(
       fails('FORBIDDEN', 'This offer was not made to you')
     );

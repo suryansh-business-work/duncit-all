@@ -5,6 +5,7 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTable, clientTableFetch } from '@duncit/table';
 import { notify } from '@duncit/dialogs';
+import { PageIntro } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
@@ -57,7 +58,7 @@ export default function WebhooksTab() {
   const apps = setup.data?.socialWebhookSetup ?? [];
   return (
     <Stack spacing={2} data-testid="webhooks-tab">
-      <Alert severity="info">{t('marketing.socialWebhooks.intro')}</Alert>
+      <PageIntro id="marketing.socialWebhooks" summary={t('marketing.socialWebhooks.intro')} dismissible />
       {setup.loading && !setup.data && <LinearProgress />}
       {setup.error && <Alert severity="error">{parseApiError(setup.error)}</Alert>}
       {setup.data && apps.length === 0 && (

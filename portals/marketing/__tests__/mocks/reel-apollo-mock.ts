@@ -77,11 +77,16 @@ export function setMutationBusy(document: DocumentNode, isBusy: boolean): void {
   else busy.delete(document);
 }
 
+/** The polling switches every `useQuery` hands out, so a test can see a list keep reading itself and stop. */
+export const polling = { start: vi.fn(), stop: vi.fn() };
+
 export function resetApollo(): void {
   queries.clear();
   mutations.clear();
   busy.clear();
   queryOptions.clear();
+  polling.start.mockClear();
+  polling.stop.mockClear();
 }
 
 export const hooks = {
@@ -89,8 +94,9 @@ export const hooks = {
     queryOptions.set(document, options);
     const answer = queries.get(document) ?? {};
     const refetch = answer.refetch ?? answerQuery(document, answer);
-    if (options?.skip) return { data: undefined, loading: false, error: undefined, refetch };
-    return { data: answer.data, loading: answer.loading ?? false, error: answer.error, refetch };
+    const switches = { startPolling: polling.start, stopPolling: polling.stop };
+    if (options?.skip) return { data: undefined, loading: false, error: undefined, refetch, ...switches };
+    return { data: answer.data, loading: answer.loading ?? false, error: answer.error, refetch, ...switches };
   },
   useMutation: (document: DocumentNode) => [mutationOf(document), { loading: busy.has(document) }],
 };

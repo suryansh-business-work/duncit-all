@@ -96,7 +96,7 @@ export function useWaBrowser(fallbackError: string) {
   useEffect(() => {
     if (!finishedId || finishedId === seenFinish.current) return;
     seenFinish.current = finishedId;
-    fireAndForget(refresh(), logs.mobileApp, 'crm-app/WhatsAppBrowser', 'refreshAfterExtraction');
+    fireAndForget(refresh(), logs.crmApp, 'crm-app/WhatsAppBrowser', 'refreshAfterExtraction');
   }, [finishedId, refresh]);
 
   const openCommunity = useCallback((ref: WaGroupRef) => {

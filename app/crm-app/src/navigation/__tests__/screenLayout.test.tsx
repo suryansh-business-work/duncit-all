@@ -7,7 +7,7 @@ import { renderWithTheme } from '@/test-utils';
 import { screenLayout, stackScreenLayout } from '../screenLayout';
 
 jest.mock('@/services/feedback', () => ({ appVersion: () => '1.0.0', submitFeedback: jest.fn() }));
-jest.mock('@duncit/logs', () => ({ logs: { mobileApp: { error: jest.fn(), warn: jest.fn() } } }));
+jest.mock('@duncit/logs', () => ({ logs: { crmApp: { error: jest.fn(), warn: jest.fn() } } }));
 
 /** A pushed screen stays above the phone's navigation bar; a tab screen leaves that to the tab bar. */
 

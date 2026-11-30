@@ -46,8 +46,8 @@ export function UserLeadsScreen() {
   const { refresh: refreshLeads } = leads;
   const { refetch: refetchStats } = stats;
   const refreshAll = useCallback(() => {
-    fireAndForget(refreshLeads(), logs.mobileApp, 'crm-app/UserLeads', 'refresh');
-    fireAndForget(refetchStats(), logs.mobileApp, 'crm-app/UserLeads', 'stats');
+    fireAndForget(refreshLeads(), logs.crmApp, 'crm-app/UserLeads', 'refresh');
+    fireAndForget(refetchStats(), logs.crmApp, 'crm-app/UserLeads', 'stats');
   }, [refreshLeads, refetchStats]);
   // Back from adding, editing or deleting: show the list as it is now. The first
   // focus is the screen opening (its own first load covers it), and a new search

@@ -58,6 +58,7 @@ import {
   resolveSlotForCreate,
   venueApprovalForCreate,
   bookOrHoldSlotForPod,
+  leadHostOf,
 } from '../../pod.venue';
 import { UserModel } from '@modules/access/user/user.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
@@ -439,6 +440,46 @@ describe('resolveVenueLocation', () => {
       expect(matchForClub).toHaveBeenCalledWith(
         expect.objectContaining({ locality: 'Koramangala', category_id: String(catId), super_category_id: null })
       );
+    });
+
+    it('a venue offer skips the place match but must host the club category (Super + Sub)', async () => {
+      const superId = new Types.ObjectId();
+      const subId = new Types.ObjectId();
+      const offer = { model: 'FLAT' };
+      clubs.findById.mockResolvedValue({ location_id: new Types.ObjectId(), super_category_id: superId, category_id: subId });
+      venues.findById.mockReturnValue(
+        q({ ...venueDoc, venue_categories: [{ super_category_id: superId, category_id: new Types.ObjectId(), sub_category_id: subId }] })
+      );
+
+      await expect(resolveVenueLocation({ venue_id: VENUE, club_id: 'club-1', venue_offer: offer })).resolves.toMatchObject({
+        venue_id: VENUE,
+        location_id: LOC,
+      });
+      expect(matchForClub).not.toHaveBeenCalled();
+    });
+
+    it('refuses a venue offer at a venue that does not host the club category, or hosts none', async () => {
+      clubs.findById.mockResolvedValue({ location_id: new Types.ObjectId(LOC), category_id: new Types.ObjectId() });
+      const otherSub = { super_category_id: new Types.ObjectId(), sub_category_id: new Types.ObjectId() };
+      venues.findById
+        .mockReturnValueOnce(q({ ...venueDoc, venue_categories: [otherSub] }))
+        .mockReturnValueOnce(q({ ...venueDoc, venue_categories: [], venue_category: {} }));
+
+      for (let i = 0; i < 2; i += 1) {
+        await expect(
+          resolveVenueLocation({ venue_id: VENUE, club_id: 'club-1', venue_offer: { model: 'FLAT' } })
+        ).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT', reason: 'VENUE_CATEGORY_MISMATCH' } });
+      }
+      expect(matchForClub).not.toHaveBeenCalled();
+    });
+
+    it('a venue offer for a club with no category, or no club, imposes no category', async () => {
+      venues.findById.mockReturnValue(q({ ...venueDoc, venue_categories: [] }));
+      clubs.findById.mockResolvedValueOnce({ location_id: new Types.ObjectId(LOC) });
+
+      await expect(resolveVenueLocation({ venue_id: VENUE, club_id: 'club-1', venue_offer: {} })).resolves.toMatchObject({ venue_id: VENUE });
+      await expect(resolveVenueLocation({ venue_id: VENUE, venue_offer: {} })).resolves.toMatchObject({ venue_id: VENUE });
+      expect(clubs.findById).toHaveBeenCalledTimes(1);
     });
 
     it('a club with no location yet, or no club at all, imposes no constraint', async () => {
@@ -826,7 +867,8 @@ describe('bookOrHoldSlotForPod', () => {
     await bookOrHoldSlotForPod(pod, { ...slot, owner_user_id: USER }, false);
 
     expect(slotSvc.bookForPod).toHaveBeenCalledWith(SLOT, VENUE, String(podId));
-    expect(freezePrice).toHaveBeenCalledWith(SLOT, 0);
+    // Frozen with the lead host's pricing switches (finance/pricingInclusion).
+    expect(freezePrice).toHaveBeenCalledWith(SLOT, 0, USER);
     expect(slotSvc.holdForPod).not.toHaveBeenCalled();
     await flush();
     expect(instantNotice).not.toHaveBeenCalled();
@@ -844,7 +886,7 @@ describe('bookOrHoldSlotForPod', () => {
     await bookOrHoldSlotForPod(pod, slot, false);
     await flush();
 
-    expect(freezePrice).toHaveBeenCalledWith(SLOT, 12);
+    expect(freezePrice).toHaveBeenCalledWith(SLOT, 12, USER);
     expect(instantNotice).toHaveBeenCalledWith(pod, frozen, '');
     expect(slotSvc.holdForPod).not.toHaveBeenCalled();
     expect(pod.deleteOne).not.toHaveBeenCalled();
@@ -896,5 +938,25 @@ describe('bookOrHoldSlotForPod', () => {
     slotSvc.bookForPod.mockRejectedValue(conflict);
     await expect(bookOrHoldSlotForPod(own, slot, false)).rejects.toBe(conflict);
     expect(own.deleteOne).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('leadHostOf', () => {
+  it("is the pod's first host, whose venue-offer pricing switches price its booking", () => {
+    const lead = new Types.ObjectId();
+    expect(leadHostOf([lead, new Types.ObjectId()])).toBe(String(lead));
+    expect(leadHostOf([USER])).toBe(USER);
+  });
+
+  it('is nobody for a pod without hosts', () => {
+    expect(leadHostOf([])).toBeNull();
+    expect(leadHostOf(null)).toBeNull();
+    expect(leadHostOf(undefined)).toBeNull();
+    expect(leadHostOf([null])).toBeNull();
+  });
+
+  it('is nobody when the first entry is not an id, rather than pricing for "[object Object]"', () => {
+    expect(leadHostOf([{ _id: new Types.ObjectId(), name: 'Host' }])).toBeNull();
+    expect(leadHostOf([42])).toBeNull();
   });
 });

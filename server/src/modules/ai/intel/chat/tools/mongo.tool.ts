@@ -1,7 +1,7 @@
 import { fenceUntrusted } from '@modules/ai/askDuncit/guard/askDuncit.guard';
 import { writeAudit } from '../../audit/intelAudit.service';
 import { propose } from '../../approvals/intelApproval.service';
-import { resolveEntry } from '../../connectors/intel.credentials';
+import { connectorEntry } from '../../connectors/intel.connectorEntry';
 import type { IIntelConnector } from '../../connectors/intelConnector.model';
 import { canRead, canWrite, databaseName, permittedCollections, previewWrite, readQuery, type ReadRequest } from '../../connectors/mongo/mongo.connector';
 import { WRITE_OPERATIONS, type WriteOperation } from '../../connectors/mongo/mongo.safety';
@@ -19,6 +19,8 @@ import { failed, str, type IntelTool, type ToolOutcome } from './intel.tool.type
 function connectorFor(ctx: TurnContext, id: unknown): IIntelConnector | null {
   return ctx.connectors.find((c) => c.kind === 'MONGODB' && String(c._id) === String(id)) ?? null;
 }
+
+const MISSING_CREDENTIALS = 'This connection’s credentials are missing: its Tech portal entry is inactive or deleted, or this server cannot reach the database.';
 
 const notAllowed = (name: string) => failed(name, 'Database', 'That connection is not available in this conversation (environment, source or access level).', 'DENIED');
 
@@ -48,8 +50,8 @@ export const mongoQueryTool: IntelTool = {
   async run(ctx, args): Promise<ToolOutcome> {
     const connector = connectorFor(ctx, args.connector_id);
     if (!connector || !canRead(connector)) return notAllowed('mongo_query');
-    const entry = await resolveEntry('MONGODB', connector.env_entry_id);
-    if (!entry) return failed('mongo_query', connector.name, 'The Tech portal entry for this connection is missing.');
+    const entry = await connectorEntry(connector);
+    if (!entry) return failed('mongo_query', connector.name, MISSING_CREDENTIALS);
     const title = `${connector.name} · ${str(args.collection, 80)} (${connector.environment.toLowerCase()})`;
     try {
       const out = await readQuery(connector, entry, args as unknown as ReadRequest);
@@ -86,8 +88,8 @@ export const mongoWriteTool: IntelTool = {
   async run(ctx, args): Promise<ToolOutcome> {
     const connector = connectorFor(ctx, args.connector_id);
     if (!connector || !canWrite(connector) || !ctx.policy.can_request_writes) return notAllowed('mongo_write');
-    const entry = await resolveEntry('MONGODB', connector.env_entry_id);
-    if (!entry) return failed('mongo_write', connector.name, 'The Tech portal entry for this connection is missing.');
+    const entry = await connectorEntry(connector);
+    if (!entry) return failed('mongo_write', connector.name, MISSING_CREDENTIALS);
     const collection = str(args.collection, 120);
     const operation = str(args.operation, 20) as WriteOperation;
     const request = { collection, operation, filter: args.filter ?? {}, payload: args.payload ?? {} };

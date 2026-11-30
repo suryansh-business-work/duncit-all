@@ -6,13 +6,8 @@ terraform {
       source  = "hashicorp/tls"
       version = "~> 4.0"
     }
-    mongodbatlas = {
-      source  = "mongodb/mongodbatlas"
-      version = "~> 2.18"
-    }
   }
 }
 
-# Credentials from MONGODB_ATLAS_CLIENT_ID + MONGODB_ATLAS_CLIENT_SECRET
-# (an Atlas service account with Project Owner on the Duncit project).
-provider "mongodbatlas" {}
+# No Atlas provider: the Duncit servers use the self-hosted MongoDB on the host
+# (infra/mongo/README.md), so the new host needs no Atlas access-list entry.

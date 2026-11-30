@@ -218,3 +218,36 @@ describe('offerView', () => {
     ]);
   });
 });
+
+describe('offerView — the inclusion switches a quote froze', () => {
+  it("reads a hydrated quote's quoted price and switches, which sit behind getters", () => {
+    const hydrated = Object.create({
+      quoted_price: 1000,
+      gst_inclusive: true,
+      commission_inclusive: true,
+      venue_price: 762.71,
+      taxes: 137.29,
+      venue_payout: 900,
+      platform_fee: 100,
+      total: 1000,
+      confirmed_at: at,
+    }) as OfferQuote;
+    const view = offerView(slot(offer({ quote: hydrated, quote_min: hydrated })));
+    expect(view?.quote).toMatchObject({
+      quoted_price: 1000,
+      gst_inclusive: true,
+      commission_inclusive: true,
+      venue_price: 762.71,
+      venue_payout: 900,
+      total: 1000,
+    });
+  });
+
+  it('leaves them unset on a quote frozen before the switches, for the breakdown resolvers to read as on top', () => {
+    const view = offerView(slot(offer()));
+    expect(view?.quote.quoted_price).toBeUndefined();
+    expect(view?.quote.gst_inclusive).toBeUndefined();
+    expect(view?.quote.commission_inclusive).toBeUndefined();
+    expect(view?.quote.total).toBe(11_000);
+  });
+});

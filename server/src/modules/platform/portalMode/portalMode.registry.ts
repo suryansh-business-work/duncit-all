@@ -47,6 +47,7 @@ export const PORTAL_REGISTRY: PortalRegistryEntry[] = [
   { key: 'loyalty', name: 'Loyalty', kind: 'PORTAL', url: 'https://loyalty.duncit.com/' },
   { key: 'tests', name: 'Tests', kind: 'PORTAL', url: 'https://tests.duncit.com/' },
   { key: 'intel', name: 'Duncit Intel', kind: 'PORTAL', url: 'https://intel.duncit.com/' },
+  { key: 'uploads', name: 'Uploads', kind: 'PORTAL', url: 'https://uploads.duncit.com/' },
   { key: 'challenge', name: 'Challenges', kind: 'PORTAL', url: 'https://challenge.duncit.com/' },
   { key: 'developers', name: 'Developers', kind: 'PORTAL', url: 'https://developers.duncit.com/' },
   { key: 'mweb', name: 'mWeb (Member App)', kind: 'APP', url: 'https://mweb.duncit.com/' },

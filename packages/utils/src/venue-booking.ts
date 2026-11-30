@@ -374,6 +374,9 @@ export interface VenueQuote {
   venue_payout: number;
   total: number;
   deposit: number;
+  /** The GST / Duncit's commission sit inside the offered price rather than on top. Absent = on top. */
+  gst_inclusive?: boolean | null;
+  commission_inclusive?: boolean | null;
 }
 
 /** One row of the price card: translate `labelKey` with `vars`, unless the
@@ -407,14 +410,17 @@ const optionalLine = (id: string, labelKey: string, amount: number, vars?: Venue
 
 /**
  * The price card's rows, in the order the server adds them up: base, each rule
- * applied, fees, taxes and Duncit's fee on top. `money`
- * formats the rate shown inside the base row. The total and the refundable
- * deposit (paid at the venue, never in the total) are returned beside them.
+ * applied, fees, then the GST and Duncit's fee when they are added ON TOP — so
+ * the rows always sum to the total. A part the price already includes
+ * (`gst_inclusive` / `commission_inclusive`) is listed in `included` instead,
+ * with what the venue receives after it. `money` formats the rate shown inside
+ * the base row. The total and the refundable deposit (paid at the venue, never
+ * in the total) are returned beside them.
  */
 export function venueQuoteLines(
   quote: Readonly<VenueQuote>,
   money: (value: number) => string
-): { lines: VenueQuoteLine[]; total: number; deposit: number } {
+): { lines: VenueQuoteLine[]; included: VenueQuoteLine[]; total: number; deposit: number } {
   const base: VenueQuoteLine = {
     id: 'base',
     labelKey: isBookingModel(quote.model) ? BASE_KEY[quote.model] : BASE_KEY.FLAT,
@@ -427,15 +433,27 @@ export function venueQuoteLines(
     ...(rule.label ? { label: rule.label } : {}),
     amount: rule.amount,
   }));
+  const gstInside = quote.gst_inclusive === true;
+  const feeInside = quote.commission_inclusive === true;
+  const gstVars = { pct: quote.gst_pct };
+  const feeVars = { pct: quote.platform_fee_pct };
+  const included = [
+    ...(gstInside ? optionalLine('taxes-included', 'mweb.createPod.quote.taxesIncluded', quote.taxes, gstVars) : []),
+    ...(feeInside ? optionalLine('duncit-fee-included', 'mweb.createPod.quote.duncitFeeIncluded', quote.platform_fee, feeVars) : []),
+  ];
   return {
     lines: [
       base,
       ...rules,
       ...optionalLine('cleaning', 'mweb.createPod.quote.cleaning', quote.cleaning_fee),
       ...optionalLine('pets', 'mweb.createPod.quote.pets', quote.pet_fee),
-      ...optionalLine('taxes', 'mweb.createPod.quote.taxes', quote.taxes, { pct: quote.gst_pct }),
-      ...optionalLine('duncit-fee', 'mweb.createPod.quote.duncitFee', quote.platform_fee, { pct: quote.platform_fee_pct }),
+      ...(gstInside ? [] : optionalLine('taxes', 'mweb.createPod.quote.taxes', quote.taxes, gstVars)),
+      ...(feeInside ? [] : optionalLine('duncit-fee', 'mweb.createPod.quote.duncitFee', quote.platform_fee, feeVars)),
     ],
+    // What the venue keeps once the included parts come out — said only when something is included.
+    included: included.length > 0
+      ? [...included, { id: 'venue-receives', labelKey: 'mweb.createPod.quote.venueReceives', amount: quote.venue_payout }]
+      : [],
     total: quote.total,
     deposit: quote.deposit,
   };

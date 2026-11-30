@@ -41,7 +41,9 @@ export const VenueOfferCalendarDocument = gql(`
 /**
  * The server's price of one side's terms, line by line — every offer surface
  * reads this one selection (the price card, the counter preview, the inbox), so
- * every quote shares one type.
+ * every quote shares one type. `gst_inclusive` / `commission_inclusive` say
+ * whether the GST and Duncit's commission sit inside the quoted price (frozen
+ * on the quote) or are added on top — `venueQuoteLines` lists them either way.
  */
 export const VenueQuoteFieldsFragment = gql(`
   fragment MobileVenueQuoteFields on VenuePriceBreakdown {
@@ -57,6 +59,9 @@ export const VenueQuoteFieldsFragment = gql(`
     }
     cleaning_fee
     pet_fee
+    quoted_price
+    gst_inclusive
+    commission_inclusive
     gst_pct
     taxes
     platform_fee_pct
@@ -85,10 +90,12 @@ export const OfferQuoteResultFragment = gql(`
 /**
  * The server's price for the host's offer at the pod's spots (`quote`) and at
  * the venue's minimum guests (`quote_min`) — or why it cannot be sent.
+ * `host_user_id` is the host sending it, whose own pricing switches win over
+ * the venue's; left out, the venue's switches then Finance's default price it.
  */
 export const VenueOfferQuoteDocument = gql(`
-  query MobileVenueOfferQuote($venue_id: ID!, $offer: VenueOfferInput!) {
-    venueOfferQuote(venue_id: $venue_id, offer: $offer) {
+  query MobileVenueOfferQuote($venue_id: ID!, $offer: VenueOfferInput!, $host_user_id: ID) {
+    venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id) {
       ...MobileOfferQuoteResult
       quote_min {
         ...MobileVenueQuoteFields

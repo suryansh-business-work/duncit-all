@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import type { AuthUser } from '@context';
+import { UPLOADS_MANAGER } from '@middleware/rbac';
 import { logs } from '@observability/log';
 import { requestIdentity } from '@observability/requestIdentity';
 import { BackgroundJobModel } from '@modules/platform/backgroundJob/backgroundJob.model';
@@ -28,7 +29,8 @@ import {
  * would copy the same files twice.
  */
 
-export const MEDIA_ORGANIZER_ROLES = ['SUPER_ADMIN', 'TECH_MANAGER'];
+/** The Media Organizer moved into the Uploads console; Tech keeps the door it had. */
+export const MEDIA_ORGANIZER_ROLES = ['SUPER_ADMIN', 'TECH_MANAGER', UPLOADS_MANAGER];
 
 const FILES_TABLE_CONFIG: TableEntityConfig = {
   searchFields: ['file_path', 'new_file_path', 'owners', 'error'],

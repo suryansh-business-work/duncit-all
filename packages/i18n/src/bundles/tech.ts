@@ -780,6 +780,12 @@ export const TECH_BUNDLE: NestedCatalogue = {
       statusFailed: 'Could not copy',
       statusRolledBack: 'Rolled back',
       loadError: 'The organizer runs could not be loaded.',
+      // The organizer moved to the Uploads console; the old Tech address says so.
+      // The keys above stay: the Uploads console still renders them (UPLOADS_CONSOLE_CATALOGUE).
+      movedTitle: 'Media Organizer moved to the Uploads portal',
+      movedBody:
+        'The Media Organizer now lives in the Uploads portal, beside every uploaded file it organizes. Its runs and history moved with it.',
+      movedOpen: 'Open the Media Organizer in Uploads',
     },
     dbBackup: {
       storeTitle: 'Backup store',

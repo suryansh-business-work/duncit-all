@@ -243,7 +243,12 @@ describe('a host’s offer', () => {
     const w = await seedWorld({ offers: { min_guests: 6, response_hours: 12 } });
     const opening = request({ min_guests: undefined });
     const ranged = await venueOfferService.preview(w.venueId, opening, undefined, { atVenueMinimum: true });
-    expect(ranged).toMatchObject({ ok: true, quote: { pax: 20, venue_payout: 10_000 }, quote_min: { pax: 6, venue_payout: 3000 } });
+    // Priced by Finance's default switches (nobody set one): Duncit's 10% inside the offered price, no GST at this venue.
+    expect(ranged).toMatchObject({
+      ok: true,
+      quote: { pax: 20, quoted_price: 10_000, venue_payout: 9000, total: 10_000 },
+      quote_min: { pax: 6, quoted_price: 3000, venue_payout: 2700, total: 3000 },
+    });
     // Fewer spots than the venue takes: said before the host sends it, not thrown.
     await expect(venueOfferService.preview(w.venueId, { ...opening, pax: 4 }, undefined, { atVenueMinimum: true })).resolves.toMatchObject({
       ok: false,
@@ -490,7 +495,24 @@ describe('bargaining', () => {
       round: 2,
       awaiting: 'HOST',
       expires_at: expect.any(String),
+      // The counter keeps the opening offer's switches (Finance's default): Duncit's 10% inside the ₹12,000.
+      venue_payout: 10_800,
+      platform_fee: 1200,
+      total: 12_000,
+      gst_inclusive: true,
+      commission_inclusive: true,
     });
+  });
+
+  it('shows staff a price frozen before the switches as both on top', async () => {
+    const w = await seedWorld();
+    const slotId = await placeOffer(w);
+    await VenueSlotModel.collection.updateOne(
+      { _id: new Types.ObjectId(slotId) },
+      { $unset: { 'offer.quote.gst_inclusive': '', 'offer.quote.commission_inclusive': '', 'offer.quote.quoted_price': '' } }
+    );
+    const [row] = await venueOfferStaffService.bookingTerms(w.venueId);
+    expect(row).toMatchObject({ slot_id: slotId, gst_inclusive: false, commission_inclusive: false });
   });
 });
 

@@ -43,6 +43,8 @@ describe('Marketing sidebar', () => {
       '/publish/calendar',
       '/publish/pod-promos',
       '/studio/reels',
+      '/studio/banners',
+      '/studio/media',
       '/leads',
       '/leads/instagram',
       '/outreach/sequences',
@@ -66,18 +68,23 @@ describe('Marketing sidebar', () => {
       '/analytics/funnel',
       '/analytics/automation',
       '/analytics/contacts',
+      '/tools/move-leads',
       '/settings/integrations',
     ]);
   });
 
-  it('puts Create — the reel studio — right after Publishing, as a section of its own', () => {
+  it('puts Create — the reel studio, banners and the Media Library — right after Publishing, as a section of its own', () => {
     expect(MARKETING_NAV[2].labelKey).toBe('shell.nav.publishing');
     const create = MARKETING_NAV[3];
     expect(create.labelKey).toBe('shell.nav.create');
     expect(create.icon).toBe('movie');
     expect(create.children).toEqual([
       { label: 'shell.nav.reelStudio', labelKey: 'shell.nav.reelStudio', to: '/studio/reels', icon: 'movie' },
+      { label: 'shell.nav.banners', labelKey: 'shell.nav.banners', to: '/studio/banners', icon: 'image' },
+      { label: 'shell.nav.mediaLibrary', labelKey: 'shell.nav.mediaLibrary', to: '/studio/media', icon: 'upload' },
     ]);
+    // Editors make banners too, so the whole section is theirs.
+    expect(buildNav(['MARKETING_EDITOR'])).toContain(create);
   });
 
   it('names every entry by a shared catalogue key, so the shell renders the translated label', () => {
@@ -105,6 +112,7 @@ describe('Marketing sidebar', () => {
       'shell.nav.automation',
       'shell.nav.campaigns',
       'shell.nav.analytics',
+      'shell.nav.tools',
       'shell.nav.settings',
       'shell.nav.ads',
     ]);
@@ -138,7 +146,15 @@ describe('Marketing sidebar', () => {
     expect(buildNav(['MARKETING_MANAGER'])).toContain(settings);
     expect(buildNav(['SUPER_ADMIN', 'USER'])).toContain(settings);
     expect(buildNav(['MARKETING_READER'])).not.toContain(settings);
-    expect(buildNav([])).toHaveLength(MARKETING_NAV.length - 1);
+    expect(buildNav([])).toHaveLength(MARKETING_NAV.length - 2);
+  });
+
+  it('shows Tools › Move leads to a marketing manager or super admin and to nobody else', () => {
+    const tools = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.tools');
+    expect(tools?.children).toEqual([{ label: 'shell.nav.moveLeads', labelKey: 'shell.nav.moveLeads', to: '/tools/move-leads', icon: 'compare' }]);
+    expect(buildNav(['MARKETING_MANAGER'])).toContain(tools);
+    expect(buildNav(['SUPER_ADMIN'])).toContain(tools);
+    expect(buildNav(['MARKETING_EDITOR'])).not.toContain(tools);
   });
 
   it('leaves Approvals out for an editor, whose sends wait on a manager, and keeps the rest of Overview', () => {

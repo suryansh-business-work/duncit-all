@@ -69,10 +69,10 @@ export const VERIFY_CANDIDATE = parse(
   `mutation McpVerifyCandidateEvidence($id: ID!, $decisions: [CrmLeadEvidenceDecisionInput!]!, $external_checks: Boolean) { verifyCrmLeadCandidateEvidence(id: $id, decisions: $decisions, external_checks: $external_checks) { ${CANDIDATE_RESPONSE} } }`
 );
 export const RECALCULATE_ONE = parse(
-  `mutation McpRecalculateLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean) { recalculateCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external) { ${SCORE_RESPONSE} } }`
+  `mutation McpRecalculateLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean, $deep: Boolean) { recalculateCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external, deep: $deep) { ${SCORE_RESPONSE} } }`
 );
 export const RECALCULATE_MANY = parse(
-  `mutation McpRecalculateLeadScores($entity_type: CrmEntityType!, $lead_ids: [ID!], $external: Boolean) { recalculateCrmLeadQualityScores(entity_type: $entity_type, lead_ids: $lead_ids, external: $external) { job_id total } }`
+  `mutation McpRecalculateLeadScores($entity_type: CrmEntityType!, $lead_ids: [ID!], $external: Boolean, $deep: Boolean) { recalculateCrmLeadQualityScores(entity_type: $entity_type, lead_ids: $lead_ids, external: $external, deep: $deep) { job_id total } }`
 );
 
 export const verifyLeadEvidenceTool = defineTool({
@@ -110,16 +110,22 @@ export const calculateLeadQualityScoreTool = defineTool({
   title: 'Calculate lead quality score',
   description: [
     '[CRM · Writes data] Rescores one lead or candidate now with the latest published Lead Quality Score model and its recorded evidence, and stores the result (score out of 100, classification, gates, qualification).',
-    'run_external_checks also runs the server\'s automatic checks that call Instagram Business Discovery, Google Maps (Serper) and the lead\'s website — use it to reverify. Checks that cannot run are listed in skipped_checks with the reason.',
+    'run_external_checks also runs the server\'s automatic checks that call Instagram Business Discovery, Google Maps (Serper) and the lead\'s website — use it to reverify (a Quick Recheck is without it). deep runs Deep Verification for a CRM lead: Instagram is read afresh with more recent posts and the findings are stored (see get_lead_verification_diagnostics). Checks that cannot run are listed in skipped_checks with the reason; an API problem keeps the evidence the lead already had.',
+    'To see the effect first without saving anything, use preview_lead_quality_recalculation.',
     DATA_RULE,
   ].join(' '),
   category: 'crm',
   listedOn: CRM_LISTING,
   risk: 'WRITE',
-  schema: z.object({ ...leadTarget, run_external_checks: z.boolean().default(false) }).strict(),
+  schema: z.object({ ...leadTarget, run_external_checks: z.boolean().default(false), deep: z.boolean().default(false) }).strict(),
   async run(context, args) {
     if (assertTarget(args) === 'LEAD') {
-      return runCrm(context, RECALCULATE_ONE, { entity_type: args.entity_type, lead_id: args.lead_id, external: args.run_external_checks }, 'recalculateCrmLeadQuality');
+      return runCrm(
+        context,
+        RECALCULATE_ONE,
+        { entity_type: args.entity_type, lead_id: args.lead_id, external: args.run_external_checks, deep: args.deep },
+        'recalculateCrmLeadQuality'
+      );
     }
     return runCrm(context, VERIFY_CANDIDATE, { id: args.candidate_id, decisions: [], external_checks: args.run_external_checks }, 'verifyCrmLeadCandidateEvidence');
   },
@@ -130,7 +136,7 @@ export const recalculateLeadScoresTool = defineTool({
   title: 'Recalculate lead scores',
   description: [
     '[CRM · Writes data] Rescores many leads of one type in the background with the published model — the given lead_ids, or every lead of the type when none are given ("Recalculate quality scores for all Venue Leads").',
-    'Returns the background job id and how many leads it covers; it appears in the person\'s jobs drawer in the CRM console. run_external_checks makes it slow and spends API quota — only when the user asks to reverify.',
+    'Returns the background job id and how many leads it covers; it appears in the person\'s jobs drawer in the CRM console. run_external_checks (bulk reverification) makes it slow and spends API quota — only when the user asks to reverify; deep (bulk Deep Verification) reads every lead\'s Instagram afresh and is slower still. Preview the effect first with preview_lead_quality_recalculation.',
   ].join(' '),
   category: 'crm',
   listedOn: CRM_LISTING,
@@ -140,9 +146,15 @@ export const recalculateLeadScoresTool = defineTool({
       entity_type: leadTypeSchema,
       lead_ids: z.array(z.string().min(1).max(64)).max(500).optional(),
       run_external_checks: z.boolean().default(false),
+      deep: z.boolean().default(false),
     })
     .strict(),
   async run(context, args) {
-    return runCrm(context, RECALCULATE_MANY, { entity_type: args.entity_type, lead_ids: args.lead_ids, external: args.run_external_checks }, 'recalculateCrmLeadQualityScores');
+    return runCrm(
+      context,
+      RECALCULATE_MANY,
+      { entity_type: args.entity_type, lead_ids: args.lead_ids, external: args.run_external_checks, deep: args.deep },
+      'recalculateCrmLeadQualityScores'
+    );
   },
 });

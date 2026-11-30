@@ -24,7 +24,11 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { useAppSettingsStore } from '@/stores/app-settings.store';
 import { appFormatter } from '@/utils/app-formatter';
 import { loadPartnerRequestPrefill } from '@/hooks/partnerRequestPrefill';
-import { pickedVenueFreshSeed, pickedVenueOf } from '@/hooks/pickedVenuePrefill';
+import {
+  hostCategoriesForPick,
+  pickedVenueFreshSeed,
+  pickedVenueOf,
+} from '@/hooks/pickedVenuePrefill';
 import { errorCode } from '@/utils/errors';
 
 type OptionsData = ResultOf<typeof CreatePodOptionsDocument>;
@@ -163,7 +167,12 @@ export function useCreatePod(
           locations[0]?.id ??
           '';
         // "Pick This Venue for Pod" on Venue Details: a physical pod at that venue.
-        const picked = pickedVenueOf(pickVenueId, partnerRequestId, activeVenues(result.options));
+        const picked = pickedVenueOf(
+          pickVenueId,
+          partnerRequestId,
+          activeVenues(result.options),
+          grantedCategories(result.options),
+        );
         setPickedVenueId(picked?.id);
         if (result.draft) {
           applyStored(result.draft, preferred, picked?.id);
@@ -236,7 +245,11 @@ export function useCreatePod(
     subCategories: data?.subCategories ?? [],
     // What's category tiles: a sub-category's icon, else its parent's.
     categoryIcons: [...(data?.subCategories ?? []), ...(data?.parentCategories ?? [])],
-    hostCategories: grantedCategories(data),
+    // A venue picked on Venue Details offers only the host's categories it hosts.
+    hostCategories: hostCategoriesForPick(
+      grantedCategories(data),
+      activeVenues(data).find((venue) => venue.id === pickedVenueId),
+    ),
     finance: data?.publicFinanceSettings ?? blankFinance,
     isLoading,
     initialValues,

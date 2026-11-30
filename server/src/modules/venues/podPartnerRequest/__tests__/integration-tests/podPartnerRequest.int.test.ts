@@ -89,12 +89,13 @@ describe('venue → host, end to end', () => {
     const accepted = await podPartnerRequestService.respond(hostId, sent.id, true);
     expect(accepted).toMatchObject({ status: 'ACCEPTED', contact: null });
 
-    // The receiver (the host) proposes the window, the guests and the price terms.
+    // The receiver (the host) proposes the window, the guests and the price terms — priced by the
+    // host's pricing switches, here Finance's default: Duncit's 10% inside the ₹2,000, the venue paid 1,800.
     const proposed = await podPartnerRequestService.proposeWindow(hostId, sent.id, proposal());
     expect(proposed).toMatchObject({
       status: 'SLOT_REQUESTED',
       contact: null,
-      slot: { price: 2000, offer: { model: 'FLAT', rate: 2000, pax: 10, status: 'SENT', awaiting: 'VENUE' } },
+      slot: { price: 1800, offer: { model: 'FLAT', rate: 2000, pax: 10, status: 'SENT', awaiting: 'VENUE' } },
     });
     const slotId = String(proposed.slot?.id);
     const held = await VenueSlotModel.findById(slotId).lean();
@@ -106,7 +107,7 @@ describe('venue → host, end to end', () => {
     expect(confirmed).toMatchObject({ status: 'SLOT_CONFIRMED', contact: null });
     const agreed = await VenueSlotModel.findById(slotId).lean();
     expect(agreed?.offer?.status).toBe('ACCEPTED');
-    expect(agreed?.price_snapshot).toMatchObject({ venue_payout: 2000 });
+    expect(agreed?.price_snapshot).toMatchObject({ quoted_price: 2000, venue_payout: 1800, platform_fee: 200, total: 2000, commission_inclusive: true });
     expect(agreed?.offer?.history.map((h) => [h.by, h.action])).toEqual([
       ['HOST', 'OFFER'],
       ['VENUE', 'ACCEPT'],

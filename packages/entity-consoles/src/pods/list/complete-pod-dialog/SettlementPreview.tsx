@@ -101,6 +101,13 @@ export default function SettlementPreview({
             )}
           />
         )}
+        {/* Only a booking priced with Duncit's fee inside says so: false is also a
+            booking made before the pricing switches, which is settled as it always was. */}
+        {s.has_venue && s.venue_commission_inclusive && (
+          <Typography variant="caption" data-testid="settlement-venue-fee-included" sx={{ color: 'text.secondary' }}>
+            {t('shell.hostShare.venueFeeIncluded')}
+          </Typography>
+        )}
         <EarningsSplitView waterfall={s.waterfall} symbol={s.currency_symbol} viewer="staff" />
         <Typography variant="caption" sx={{
           color: "text.secondary"

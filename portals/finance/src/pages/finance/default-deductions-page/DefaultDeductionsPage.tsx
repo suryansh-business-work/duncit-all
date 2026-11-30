@@ -6,6 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { DEDUCTION_SETTINGS, UPDATE_DEDUCTIONS } from './queries';
 import DeductionSlider from './DeductionSlider';
+import VenuePricingDefaultsCard from './VenuePricingDefaultsCard';
 import { useTranslation } from '@duncit/app-settings';
 
 interface Deductions {
@@ -125,14 +126,7 @@ export default function DefaultDeductionsPage() {
       </Stack>
 
       <Stack spacing={2}>
-        <Alert severity="info">
-          How pod money flows: the customer price is GST-inclusive. GST is extracted first, then the
-          platform fee comes off the net; the venue is paid the booking amount it agreed with the host,
-          in full, from the remaining pool, and the host keeps the remainder — there are no share
-          percentages. Duncit's venue commission is added on top of that agreed amount (out of the
-          host's side); the host commission is deducted from the host's amount. Per-host, per-venue and per-brand
-          commission overrides are managed in the Onboarding portal's Onboarded lists.
-        </Alert>
+        <Alert severity="info">{t('finance.defaultDeductions.moneyFlowInfo')}</Alert>
 
         <DeductionCard title="GST" subtitle={t('finance.defaultDeductions.taxExtractedFromTheGstInclusive')}>
           <DeductionSlider testId="deduction-gst_pct" label="GST" value={form.gst_pct} onChange={set('gst_pct')} max={28} />
@@ -146,9 +140,11 @@ export default function DefaultDeductionsPage() {
           <DeductionSlider testId="deduction-default_host_commission_pct" label={t('finance.defaultDeductions.commissionFromHost')} value={form.default_host_commission_pct} onChange={set('default_host_commission_pct')} />
         </DeductionCard>
 
-        <DeductionCard title={t('finance.common.venue')} subtitle="Duncit's commission, added on top of the venue's agreed booking amount (a venue's own commission wins when set).">
+        <DeductionCard title={t('finance.common.venue')} subtitle={t('finance.defaultDeductions.venueCommissionSubtitle')}>
           <DeductionSlider testId="deduction-default_venue_commission_pct" label={t('finance.defaultDeductions.commissionFromVenue')} value={form.default_venue_commission_pct} onChange={set('default_venue_commission_pct')} />
         </DeductionCard>
+
+        <VenuePricingDefaultsCard settings={data?.financeSettings} />
 
         <DeductionCard title={t('finance.defaultDeductions.products')} subtitle="Duncit's commission on a product's selling price.">
           <DeductionSlider testId="deduction-default_product_commission_pct" label={t('finance.defaultDeductions.productCommission')} value={form.default_product_commission_pct} onChange={set('default_product_commission_pct')} max={50} />

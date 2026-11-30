@@ -59,7 +59,7 @@ export function useTemplatePreview(
   useEffect(() => {
     if (!options.enabled) return undefined;
     const timer = setTimeout(
-      () => fireAndForget(render(), logs.mobileApp, 'crm-app/useTemplatePreview', 'render'),
+      () => fireAndForget(render(), logs.crmApp, 'crm-app/useTemplatePreview', 'render'),
       PREVIEW_DEBOUNCE_MS,
     );
     return () => clearTimeout(timer);

@@ -100,7 +100,7 @@ export function MoreScreen() {
         danger
         onConfirm={() => {
           setConfirmSignOut(false);
-          fireAndForget(signOut(), logs.mobileApp, 'crm-app/MoreScreen', 'signOut');
+          fireAndForget(signOut(), logs.crmApp, 'crm-app/MoreScreen', 'signOut');
         }}
         onCancel={() => setConfirmSignOut(false)}
         testID="more-sign-out-confirm"

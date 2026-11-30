@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { slotVenueCharge, type SlotPricingMode } from '@modules/venues/venueSlot/slotCharge';
 import { priceForGuests } from '@modules/venues/venueOffer/venueOffer.quote';
+import { inclusionOf } from '@modules/venues/venuePricing/venuePricing.split';
 import { getAppTimeZone } from '@utils/app-time';
 import { Types } from 'mongoose';
 import { isFreePod, PodModel } from '@modules/pods/pod/pod.model';
@@ -94,6 +95,9 @@ export interface PodSettlement {
   /** The agreed offer's model and rate (null for a booking made before offers). */
   venue_agreed_model: string | null;
   venue_agreed_rate: number | null;
+  /** The frozen venue booking's pricing switches (false/false without one, or frozen before them). */
+  venue_gst_inclusive: boolean;
+  venue_commission_inclusive: boolean;
   gst_pct: number;
   host_commission_pct: number;
   venue_commission_pct: number;
@@ -395,6 +399,14 @@ export interface VenueCharge {
    * commission comes out of the venue's price as before.
    */
   commission_on_top: number | null;
+  /**
+   * The frozen booking's pricing switches (false on a legacy slot and on a
+   * price frozen before them). With `commission_inclusive` the commission was
+   * carved out of the agreed price — and out of any bill or extra charges —
+   * so `amount` is the venue's share after it.
+   */
+  gst_inclusive: boolean;
+  commission_inclusive: boolean;
   /** The fewest guests an agreed per-guest booking pays for (0 = no minimum). */
   min_guests: number;
   /** Extra charges on the venue's bill, paid on top of the agreed amount once Finance approves. */
@@ -537,6 +549,8 @@ export async function venueChargeForPod(
     bill_applied: false,
     amount: 0,
     commission_on_top: null,
+    gst_inclusive: false,
+    commission_inclusive: false,
     min_guests: 0,
     extra: 0,
     agreed_model: null,
@@ -589,26 +603,37 @@ export async function venueChargeForPod(
     agreed_rate: agreed?.rate ?? null,
   };
   const evidenceOnly = includeSlotPrice == null && !!slot;
-  // A snapshot booking's commission rides on top: its fee for the slot, and the
-  // same percent on any bill or extra charges that are paid.
-  const onTop = (slotPart: number, paidPart: number) =>
-    priced ? round2(slotPart + (paidPart * priced.platform_fee_pct) / 100) : null;
+  // A snapshot booking's commission is carried apart from the venue's money:
+  // its fee for the slot, and the same percent on any bill or extra charges
+  // that are paid. A booking whose commission sits inside its price
+  // (commission_inclusive) takes that percent out of those charges too — the
+  // venue is paid the rest — instead of adding it on top.
+  const commissionInside = priced ? inclusionOf(priced).commission_inclusive : false;
+  const feeOn = (paid: number) => (priced ? round2((paid * priced.platform_fee_pct) / 100) : 0);
+  const venueShare = (paid: number) => (commissionInside ? round2(paid - feeOn(paid)) : paid);
+  const onTop = (slotPart: number, paidPart: number) => (priced ? round2(slotPart + feeOn(paidPart)) : null);
   const slotFee = priced?.platform_fee ?? 0;
+  const pricing = {
+    gst_inclusive: priced ? inclusionOf(priced).gst_inclusive : false,
+    commission_inclusive: commissionInside,
+  };
   if (bill <= 0 || evidenceOnly) {
     return {
       ...base,
+      ...pricing,
       slot_included: false,
       bill_applied: false,
-      amount: round2(slotPrice + extra),
+      amount: round2(slotPrice + venueShare(extra)),
       commission_on_top: onTop(slotFee, extra),
     };
   }
   const slotIncluded = !!includeSlotPrice && slotPrice > 0;
   return {
     ...base,
+    ...pricing,
     slot_included: slotIncluded,
     bill_applied: true,
-    amount: round2((slotIncluded ? slotPrice + bill : bill) + extra),
+    amount: round2((slotIncluded ? slotPrice : 0) + venueShare(bill + extra)),
     commission_on_top: onTop(slotIncluded ? slotFee : 0, bill + extra),
   };
 }
@@ -841,8 +866,9 @@ export async function computePodSettlement(
         gst_amount: 0,
         duncit_pct: waterfall.venue_commission_pct,
         duncit_amount: waterfall.venue_commission_amount,
-        // On top, the venue receives its whole price.
-        payout_pct: commissionOnTop ? 100 : round2(100 - waterfall.venue_commission_pct),
+        // On top, the venue receives its whole price; inside it (and on a legacy
+        // slot), the price less Duncit's commission.
+        payout_pct: commissionOnTop && !charge.commission_inclusive ? 100 : round2(100 - waterfall.venue_commission_pct),
         payout_amount: waterfall.venue_receives,
       }
     : null;
@@ -865,6 +891,8 @@ export async function computePodSettlement(
     venue_extra_amount: charge.extra,
     venue_agreed_model: charge.agreed_model,
     venue_agreed_rate: charge.agreed_rate,
+    venue_gst_inclusive: charge.gst_inclusive,
+    venue_commission_inclusive: charge.commission_inclusive,
     gst_pct: waterfall.gst_pct,
     host_commission_pct: waterfall.host_commission_pct,
     venue_commission_pct: waterfall.venue_commission_pct,

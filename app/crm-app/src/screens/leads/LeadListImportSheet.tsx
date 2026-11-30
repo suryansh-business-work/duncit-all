@@ -89,7 +89,7 @@ export function LeadListImportSheet({ open, entity, onClose, onImported }: Reado
                 ? t('crm.excelImport.reading')
                 : t('crm.excelImport.chooseFile')
             }
-            onPress={() => fireAndForget(excel.pickFile(), logs.mobileApp, SCOPE, 'pickFile')}
+            onPress={() => fireAndForget(excel.pickFile(), logs.crmApp, SCOPE, 'pickFile')}
             loading={excel.busy === 'reading'}
             variant="outline"
             testID="import-choose"
@@ -113,7 +113,7 @@ export function LeadListImportSheet({ open, entity, onClose, onImported }: Reado
                 ? t('crm.excelImport.importing')
                 : t('crm.userLeads.import')
             }
-            onPress={() => fireAndForget(runImport(), logs.mobileApp, SCOPE, 'import')}
+            onPress={() => fireAndForget(runImport(), logs.crmApp, SCOPE, 'import')}
             loading={excel.busy === 'importing'}
             disabled={!excel.ready}
             fullWidth

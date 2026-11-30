@@ -2,8 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import type { MockedResponse } from '@apollo/client/testing';
+import { useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
-import { makeSocialAccount } from '../mocks';
+import { makeSocialAccount, makeSocialCalendarItem, socialCalendarMock } from '../mocks';
 
 // The admin-zone clock: a fixed "now" and a day key read straight off the ISO
 // instant, so the calendar the page opens on is deterministic on any machine.
@@ -17,8 +18,16 @@ vi.mock('@duncit/app-settings', async (importOriginal) => ({
   useDateFormat: () => clock,
 }));
 
-import { SOCIAL_POST, SOCIAL_SETUP, type SocialAccount } from '../../src/pages/social-accounts-page/queries';
-import { SOCIAL_CALENDAR, type SocialCalendarItem } from '../../src/pages/social-accounts-page/publish.queries';
+// The calendar's Edit / Delete menu asks before deleting; the page renders outside the portal's ConfirmProvider here.
+const dialogsMock = vi.hoisted(() => ({ confirm: vi.fn(), notify: vi.fn() }));
+vi.mock('@duncit/dialogs', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/dialogs')>()),
+  useConfirm: () => dialogsMock.confirm,
+  notify: dialogsMock.notify,
+}));
+
+import { SOCIAL_POST, SOCIAL_SETUP, type SocialAccount, type SocialPlatform } from '../../src/pages/social-accounts-page/queries';
+import type { SocialCalendarItem } from '../../src/pages/social-accounts-page/publish.queries';
 import { gridRange, monthWeeks } from '../../src/pages/social-accounts-page/publish/calendar-grid';
 import SocialCalendarPage from '../../src/pages/social-calendar-page';
 
@@ -46,10 +55,9 @@ const setupErrorMock = (message: string): MockedResponse => ({
   result: { errors: [new GraphQLError(message)] },
 });
 
-const calendarMock = (items: SocialCalendarItem[] = []): MockedResponse => ({
-  request: { query: SOCIAL_CALENDAR, variables: gridRange(monthWeeks('2026-09')) },
-  result: { data: { socialCalendar: items.map((item) => ({ __typename: 'SocialCalendarItem', ...item })) } },
-});
+/** This month's calendar, as the page asks for it: every network, or the one `platform` names. */
+const calendarMock = (items: SocialCalendarItem[] = [], platform?: SocialPlatform): MockedResponse =>
+  socialCalendarMock(gridRange(monthWeeks('2026-09')), items, platform);
 
 const publishedItem: SocialCalendarItem = {
   id: 'np1',
@@ -138,5 +146,67 @@ describe('SocialCalendarPage', () => {
 
     fireEvent.click(within(drawer).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByTestId('social-post-detail')).not.toBeInTheDocument());
+  });
+});
+
+/** What the address bar holds, so a test can read what the filter wrote to it. */
+function LocationProbe() {
+  const { search } = useLocation();
+  return <output data-testid="location">{search}</output>;
+}
+
+describe('SocialCalendarPage — network filter', () => {
+  const everyNetwork = makeSocialCalendarItem({ id: 'all1', text: 'Any network' });
+  const instagram = makeSocialCalendarItem({ id: 'ig1', text: 'Instagram only', platforms: ['INSTAGRAM'] });
+  const facebook = makeSocialCalendarItem({ id: 'fb1', text: 'Facebook only', platforms: ['FACEBOOK'] });
+  const renderAt = (path: string, mocks: MockedResponse[]) =>
+    renderWithProviders(
+      <>
+        <SocialCalendarPage />
+        <LocationProbe />
+      </>,
+      { mocks: [setupMock([makeSocialAccount()]), ...mocks], initialEntries: [path] },
+    );
+  const group = () => screen.getByRole('group', { name: 'Filter by network' });
+  const choice = (name: string) => within(group()).getByRole('button', { name });
+
+  it('offers All and every network, and picks All when the address names none', async () => {
+    renderAt('/', [calendarMock([everyNetwork])]);
+    expect(within(group()).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'All', 'Instagram', 'Facebook', 'Threads', 'YouTube', 'LinkedIn', 'X',
+    ]);
+    expect(choice('All')).toHaveAttribute('aria-pressed', 'true');
+    expect(choice('Instagram')).toHaveAttribute('aria-pressed', 'false');
+    expect(await screen.findByTestId('social-calendar-item-all1')).toBeInTheDocument();
+  });
+
+  it('opens on the network ?platform= names and asks the calendar for that network only', async () => {
+    renderAt('/?platform=INSTAGRAM', [calendarMock([instagram], 'INSTAGRAM')]);
+    expect(choice('Instagram')).toHaveAttribute('aria-pressed', 'true');
+    expect(choice('All')).toHaveAttribute('aria-pressed', 'false');
+    expect(await screen.findByTestId('social-calendar-item-ig1')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it.each(['MYSPACE', 'instagram', ''])('reads ?platform=%s as every network', async (value) => {
+    renderAt(`/?platform=${value}`, [calendarMock([everyNetwork])]);
+    expect(choice('All')).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByTestId('social-calendar-item-all1')).toBeInTheDocument();
+  });
+
+  it('writes the picked network to the address beside what was there, and All takes it out again', async () => {
+    renderAt('/?ref=share', [calendarMock([everyNetwork]), calendarMock([facebook], 'FACEBOOK'), calendarMock([everyNetwork])]);
+    await screen.findByTestId('social-calendar-item-all1');
+
+    fireEvent.click(choice('Facebook'));
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\?ref=share&platform=FACEBOOK$/);
+    expect(choice('Facebook')).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByTestId('social-calendar-item-fb1')).toBeInTheDocument();
+    expect(screen.queryByTestId('social-calendar-item-all1')).not.toBeInTheDocument();
+
+    fireEvent.click(choice('All'));
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\?ref=share$/);
+    expect(choice('All')).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByTestId('social-calendar-item-all1')).toBeInTheDocument();
   });
 });

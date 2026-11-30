@@ -17,19 +17,28 @@ export class SocialApiError extends Error {
   /** Meta's `error.code` / `error.error_subcode`, when the network sent them (social.errors.ts reads them). */
   readonly code: number | null;
   readonly subcode: number | null;
+  /** Meta's `fbtrace_id`: the request id Meta support asks for. Not a secret. */
+  readonly traceId: string | null;
 
-  constructor(service: string, status: number, detail: string, expired: boolean, codes: { code?: number; subcode?: number } = {}) {
+  constructor(
+    service: string,
+    status: number,
+    detail: string,
+    expired: boolean,
+    codes: { code?: number; subcode?: number; traceId?: string } = {}
+  ) {
     super(`${service}: ${detail}`);
     this.name = 'SocialApiError';
     this.status = status;
     this.expired = expired;
     this.code = codes.code ?? null;
     this.subcode = codes.subcode ?? null;
+    this.traceId = codes.traceId ?? null;
   }
 }
 
 type ErrorBody = {
-  error?: string | { message?: string; code?: number; error_subcode?: number };
+  error?: string | { message?: string; code?: number; error_subcode?: number; fbtrace_id?: string };
   error_description?: string;
   /** The Instagram and Threads token endpoints answer `{error_type, code, error_message}`. */
   error_message?: string;
@@ -70,6 +79,7 @@ export async function socialFetch<T>(service: string, url: string, init?: Reques
     throw new SocialApiError(service, res.status, reasonOf(body) || `HTTP ${res.status}`, isExpired(res.status, body), {
       code: meta?.code,
       subcode: meta?.error_subcode,
+      traceId: meta?.fbtrace_id,
     });
   }
   return { body, headers: res.headers };

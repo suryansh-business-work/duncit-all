@@ -25,6 +25,19 @@ describe('VenueRecordCard', () => {
     expect(screen.getByText('Checked the lease.')).toBeInTheDocument();
   });
 
+  it("says whether offered prices include the venue's GST and Duncit's commission, or follow the default", () => {
+    render(<VenueRecordCard venue={makeVenue({ venue_gst_inclusive: true, venue_commission_inclusive: false })} />);
+    expect(splitRow('Venue GST')).toHaveTextContent('Included in the price');
+    expect(splitRow('Duncit commission')).toHaveTextContent('Added on top');
+  });
+
+  it("reads a venue that set neither switch as following Duncit's default", () => {
+    render(<VenueRecordCard venue={makeVenue({ venue_gst_inclusive: null })} />);
+    expect(splitRow('Venue GST')).toHaveTextContent('Follows Duncit’s default');
+    // Absent on an older record: following too.
+    expect(splitRow('Duncit commission')).toHaveTextContent('Follows Duncit’s default');
+  });
+
   it('dashes the stamps a venue has not reached and says there are no reviewer notes', () => {
     render(<VenueRecordCard venue={makeVenue({ venue_no: null, submitted_at: undefined, reviewer_notes: '' })} />);
 

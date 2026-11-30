@@ -6,6 +6,7 @@ export const PUBLIC_VENUE = gql`
   query PublicVenueDetails($venueId: ID!) {
     publicVenue(venue_id: $venueId) {
       id
+      owner_user_id
       venue_name
       venue_type
       capacity
@@ -57,6 +58,8 @@ export const PUBLIC_VENUE = gql`
 
 export interface PublicVenue {
   id: string;
+  /** Who owns the venue — an owner on their own page sees it without the order actions. */
+  owner_user_id: string;
   venue_name: string;
   venue_type: string;
   capacity: number;

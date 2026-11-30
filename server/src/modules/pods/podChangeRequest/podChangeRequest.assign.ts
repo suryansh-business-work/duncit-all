@@ -90,9 +90,10 @@ async function replaceVenue(
   const req = venueWindowRequest(pod, window);
   // The pod's ticket money must still cover the venue at these terms — the
   // same rule every new booking faces. Priced again inside the lock below.
-  const preview = await venueOfferService.prepare(venueId, req, podId);
+  const hostUserId = pod.pod_hosts_id?.[0] ? String(pod.pod_hosts_id[0]) : null;
+  const preview = await venueOfferService.prepare(venueId, req, podId, { hostUserId });
   await breakdownService.assertViablePodEconomics({
-    hostUserId: pod.pod_hosts_id?.[0] ? String(pod.pod_hosts_id[0]) : null,
+    hostUserId,
     podAmount: pod.pod_amount ?? 0,
     noOfSpots: pod.no_of_spots ?? 0,
     venueId,
@@ -109,7 +110,7 @@ async function replaceVenue(
     proposedBy: 'VENUE',
     agreed: true,
     closedBy: 'VENUE',
-    priceInLock: (lockedVenue, session) => checkAndPrice(lockedVenue, venueId, req, { session, ignore: podId }),
+    priceInLock: (lockedVenue, session) => checkAndPrice(lockedVenue, venueId, req, { session, ignore: podId, hostUserId }),
   });
   const slotId = String(slot._id);
   offer.venue_slot_id = slot._id as Types.ObjectId;

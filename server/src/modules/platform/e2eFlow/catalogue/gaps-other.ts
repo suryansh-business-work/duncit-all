@@ -565,6 +565,55 @@ export const OTHER_GAP_FLOWS: readonly CatalogueFlow[] = [
       },
     ],
   },
+  {
+    name: 'Marketing: Banners and Media Library',
+    description:
+      'Marketing portal /studio/banners and /studio/media: images kept in the Media Library (LOGO, BACKGROUND, PHOTO, STICKER) and banners made for a published, public pod — TEMPLATE (a Duncit banner style with the pod details and picked images) or CUSTOM (a design_json layout an AI chat writes over MCP), in PORTRAIT, SQUARE, STORY or LANDSCAPE. Reads: SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR, MARKETING_READER; writes: the same without MARKETING_READER.',
+    sub_flows: [
+      {
+        name: 'Add, change and remove a Media Library image',
+        description:
+          'addMediaAsset keeps a console upload (Duncit CDN) as it is and copies a public https image link onto the CDN under /marketing/media_library after an SSRF check; updateMediaAsset renames, re-files or re-tags; deleteMediaAsset archives.',
+        steps: [
+          ['As MARKETING_EDITOR open /studio/media and upload a PNG logo named "Club logo", kind LOGO', 'addMediaAsset returns it with source UPLOAD, its width, height and size; it is listed under Logos'],
+          ['Add a public https link to a JPEG as a BACKGROUND', 'The image is copied onto the Duncit CDN; source LINK, source_url is the link'],
+          ['Add http://127.0.0.1/a.png or a link that redirects to a private address', 'BAD_USER_INPUT "url: That link points somewhere the server may not download from."'],
+          ['Add a link to an SVG, an HTML page or a file over 10 MB', 'BAD_USER_INPUT naming url: only PNG, JPEG, WebP and GIF up to 10 MB'],
+          ['Add with eleven tags or a 90-character name', 'BAD_USER_INPUT "tags: At most 10 tags." / "name: A name is at most 80 characters."'],
+          ['Rename the logo and file it as a STICKER', 'updateMediaAsset returns the new name and kind'],
+          ['Remove the image', 'deleteMediaAsset returns true; the image leaves the list and is refused for new banners'],
+          ['Call addMediaAsset with a MARKETING_READER token', '"Access Denied" (FORBIDDEN)'],
+        ],
+      },
+      {
+        name: 'Make a template banner from a pod link',
+        description:
+          'podBannerTarget reads the pod from its id, short id, page link or short link (published and public only); createPodBanner draws the cover in the chosen style and size with the picked images, uploads the JPEG under /marketing/banners/<pod id> and keeps the pod tracking link.',
+        steps: [
+          ['Open /studio/banners/new and paste a pod page link', 'podBannerTarget shows the pod title, date, time, place and price'],
+          ['Paste the link of a hidden or draft pod', '"link: This pod is not published and public, so a banner cannot be made for it."'],
+          ['Paste text that names no pod', 'NOT_FOUND "No pod matches that link."'],
+          ['Pick STORY, a style, a BACKGROUND, two logos and a sticker, and press Make banner', 'createPodBanner returns a 1080x1920 banner with an image_url, the tracking_url and all four asset ids; it opens on its detail page'],
+          ['Pick a PHOTO image as a logo', 'BAD_USER_INPUT "logo_asset_ids.0: Pick a LOGO image; this one is a PHOTO."'],
+          ['Pick four logos or a 70-character headline', 'BAD_USER_INPUT "logo_asset_ids: At most 3 logos." / "headline: A headline is at most 60 characters."'],
+          ['On the banner change the size to LANDSCAPE and press Draw again', 'updatePodBanner returns a 1200x628 banner, name kept'],
+          ['Delete the banner', 'deletePodBanner returns true; the picture stays on the CDN'],
+        ],
+      },
+      {
+        name: 'An AI chat designs a banner over MCP (designPodBanner)',
+        description:
+          'The chat reads the pod (podBannerTarget) and the canvas (podBannerCanvas), writes a design_json layout and saves it; the server checks every value and draws it in layer order.',
+        steps: [
+          ['Call podBannerCanvas for SQUARE', '1080x1080, safe_margin 72, the four fonts and one palette per style'],
+          ['Call designPodBanner with a background colour, a text layer, a qr image and an asset logo', 'A CUSTOM banner with design_json and the asset id in asset_ids'],
+          ['Send a layer with size 500 and an unknown key', 'BAD_USER_INPUT listing "design_json.layers.0.size: Use 12 to 300." and the unrecognised key'],
+          ['Ask for pod_photo index 5 on a pod with one photo', 'BAD_USER_INPUT "design_json.layers.N.index: The pod has 1 photo(s); use an index from 0 to 0."'],
+          ['Call updatePodBannerDesign on a TEMPLATE banner', 'BAD_USER_INPUT "id: This banner is made from a template; change it with updatePodBanner."'],
+        ],
+      },
+    ],
+  },
 
   /* ------------------------------------------------------------------ */
   /* Server: automation webhook + scheduler                              */

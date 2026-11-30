@@ -140,12 +140,17 @@ const MAX_CONVERSATION_PAGES = 5;
 
 const updatedAt = (conversation: GraphConversation) => graphTime(conversation.updated_time).getTime();
 
+/** Meta's name for the account's messaging product on `/conversations`. */
+const graphPlatform = (account: SocialAccountHandle) => (account.platform === 'INSTAGRAM' ? 'instagram' : 'messenger');
+/** The conversation fields read, with its latest 25 messages. */
+const conversationFields = (platform: keyof typeof MESSAGE_FIELDS) => `participants,updated_time,messages.limit(25){${MESSAGE_FIELDS[platform]}}`;
+
 /** Pages of conversations, newest first, until one reaches back past `since` (or the cap). */
 async function conversationsSince(account: SocialAccountHandle, page: string, since: Date, creds: SocialAppCredentials): Promise<GraphConversation[]> {
-  const platform = account.platform === 'INSTAGRAM' ? 'instagram' : 'messenger';
+  const platform = graphPlatform(account);
   let res = await graphGet<ConversationPage>(creds.version, `/${page}/conversations`, account.access_token, {
     platform,
-    fields: `participants,updated_time,messages.limit(25){${MESSAGE_FIELDS[platform]}}`,
+    fields: conversationFields(platform),
     limit: '50',
   });
   const all = [...(res.data ?? [])];
@@ -156,6 +161,20 @@ async function conversationsSince(account: SocialAccountHandle, page: string, si
     all.push(...(res.data ?? []));
   }
   return all;
+}
+
+/** One Graph conversation as it is stored: the other person (never the account or its Page) and each message; null when nobody else is in it. */
+function fetchedOf(conversation: GraphConversation, own: ReadonlySet<string>): FetchedConversation | null {
+  const participant = (conversation.participants?.data ?? []).find((person) => !own.has(person.id));
+  if (!participant) return null;
+  const messages = (conversation.messages?.data ?? []).map((message) => ({
+    external_id: message.id,
+    from_id: message.from?.id ?? '',
+    text: message.message ?? '',
+    attachments: attachmentsOf(message),
+    sent_at: graphTime(message.created_time),
+  }));
+  return { external_thread_id: conversation.id, participant, messages };
 }
 
 /**
@@ -169,18 +188,27 @@ export async function recentConversations(account: SocialAccountHandle, since: D
   const own = new Set([account.external_id, page]);
   return conversations
     .filter((conversation) => updatedAt(conversation) >= since.getTime())
-    .flatMap((conversation) => {
-      const participant = (conversation.participants?.data ?? []).find((person) => !own.has(person.id));
-      if (!participant) return [];
-      const messages = (conversation.messages?.data ?? []).map((message) => ({
-        external_id: message.id,
-        from_id: message.from?.id ?? '',
-        text: message.message ?? '',
-        attachments: attachmentsOf(message),
-        sent_at: graphTime(message.created_time),
-      }));
-      return [{ external_thread_id: conversation.id, participant, messages }];
-    });
+    .flatMap((conversation) => fetchedOf(conversation, own) ?? []);
+}
+
+/**
+ * The Page's conversation with one person, by their Instagram- or Page-scoped
+ * id, with its latest messages — how a new message finds someone who wrote
+ * before the Inbox was reading. Null when Meta has no conversation with them
+ * (they never wrote) or the account has no Page to read it from.
+ */
+export async function conversationWith(account: SocialAccountHandle, userId: string, creds: SocialAppCredentials): Promise<FetchedConversation | null> {
+  const page = messagingPageOf(account);
+  if (!page) return null;
+  const platform = graphPlatform(account);
+  const res = await graphGet<ConversationPage>(creds.version, `/${page}/conversations`, account.access_token, {
+    platform,
+    user_id: userId,
+    fields: conversationFields(platform),
+  });
+  const own = new Set([account.external_id, page]);
+  // Only the person asked for: the message must never go to someone else.
+  return (res.data ?? []).map((conversation) => fetchedOf(conversation, own)).find((found) => found?.participant.id === userId) ?? null;
 }
 
 /** Subscribe the Page to this app's webhook — needs `pages_manage_metadata`. */

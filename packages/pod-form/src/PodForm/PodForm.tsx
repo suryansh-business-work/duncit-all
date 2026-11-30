@@ -35,6 +35,7 @@ export default function PodForm({
   editingPodDocId,
   ownVenueIds,
   podClosed,
+  quoteHostUserId,
   busy = false,
   error,
   onCancel,
@@ -90,8 +91,9 @@ export default function PodForm({
       editingPodDocId,
       ownVenueIds,
       podClosed,
+      quoteHostUserId,
     }),
-    [config, clubsInCategory, locations, venues, users, products, finance, getClubVenueIds, meetingPlatforms, onGenerateMeetingLink, onPickImage, onPickVideo, searchHosts, dateFormatter, slotLabels, editingPodDocId, ownVenueIds, podClosed],
+    [config, clubsInCategory, locations, venues, users, products, finance, getClubVenueIds, meetingPlatforms, onGenerateMeetingLink, onPickImage, onPickVideo, searchHosts, dateFormatter, slotLabels, editingPodDocId, ownVenueIds, podClosed, quoteHostUserId],
   );
 
   const submit = methods.handleSubmit(async (values) => {

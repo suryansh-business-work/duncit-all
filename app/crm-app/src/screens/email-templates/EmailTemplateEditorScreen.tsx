@@ -96,7 +96,7 @@ export function EmailTemplateEditorScreen() {
         <MjmlSourceCard
           control={form.control}
           onFormat={editor.format}
-          onVerify={() => fireAndForget(editor.validate(), logs.mobileApp, SCOPE, 'verify')}
+          onVerify={() => fireAndForget(editor.validate(), logs.crmApp, SCOPE, 'verify')}
           onImages={() => setDialog('images')}
           onAi={() => setDialog('ai')}
         />
@@ -133,7 +133,7 @@ export function EmailTemplateEditorScreen() {
           control={form.control}
           dirty={form.formState.isDirty}
           busy={form.formState.isSubmitting}
-          onSave={() => fireAndForget(editor.save(), logs.mobileApp, SCOPE, 'save')}
+          onSave={() => fireAndForget(editor.save(), logs.crmApp, SCOPE, 'save')}
           onSendTest={() => setDialog('test')}
           onDelete={() => {
             setDeleteError(null);
@@ -172,7 +172,7 @@ export function EmailTemplateEditorScreen() {
         danger
         busy={deleting}
         error={deleteError}
-        onConfirm={() => fireAndForget(remove(), logs.mobileApp, SCOPE, 'delete')}
+        onConfirm={() => fireAndForget(remove(), logs.crmApp, SCOPE, 'delete')}
         onCancel={() => setDialog(null)}
         testID="editor-delete-dialog"
       />

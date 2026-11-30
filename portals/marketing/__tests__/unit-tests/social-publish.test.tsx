@@ -473,6 +473,9 @@ describe('PublishTab', () => {
     fireEvent.click(await screen.findByTestId('social-calendar-item-np1'));
     expect(onOpenPost).toHaveBeenCalledWith('np1');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    // Only the post written in Duncit can be edited or deleted from the calendar.
+    expect(screen.getByTestId('social-calendar-actions-c1')).toBeInTheDocument();
+    expect(screen.queryByTestId('social-calendar-actions-np1')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('social-calendar-item-c1'));
     expect(onOpenPost).toHaveBeenCalledTimes(1);
@@ -516,6 +519,87 @@ describe('PublishTab', () => {
     fireEvent.click(screen.getByRole('button', { name: t('marketing.social.viewApprovals') }));
     const list = await screen.findByTestId('social-queue-approvals');
     expect(within(list).getByTestId('social-scheduled-pa1')).toBeInTheDocument();
+  });
+
+  const pickFromMenu = async (id: string, choice: string) => {
+    fireEvent.click(await screen.findByTestId(`social-calendar-actions-${id}`));
+    fireEvent.click(screen.getByRole('menuitem', { name: choice }));
+  };
+
+  it('edits a calendar entry from its menu with the whole post, read fresh from the server', async () => {
+    const onCompose = vi.fn();
+    const fresh = makeSocialScheduledPost({ id: 'c1', text: 'Changed since the calendar loaded', media: CAROUSEL, media_url: IMAGE_URL, media_type: 'IMAGE' });
+    renderWithProviders(<PublishTab onCompose={onCompose} onOpenPost={vi.fn()} />, {
+      mocks: [september([makeSocialCalendarItem()]), socialScheduledPostMock(fresh)],
+    });
+    await pickFromMenu('c1', t('shell.common.edit'));
+    await waitFor(() => expect(onCompose).toHaveBeenCalledTimes(1));
+    expect(onCompose).toHaveBeenCalledWith({
+      post: expect.objectContaining({ id: 'c1', text: 'Changed since the calendar loaded', media: [expect.objectContaining(CAROUSEL[0]), expect.objectContaining(CAROUSEL[1]), expect.objectContaining(CAROUSEL[2])] }),
+    });
+    // Straight to the composer: the planned-post dialog is not opened on the way.
+    expect(screen.queryByRole('dialog', { name: t('marketing.social.plannedPost') })).not.toBeInTheDocument();
+    expect(dialogsMock.notify).not.toHaveBeenCalled();
+  });
+
+  it('says why an entry could not be loaded for editing, and opens no composer', async () => {
+    const onCompose = vi.fn();
+    renderWithProviders(<PublishTab onCompose={onCompose} onOpenPost={vi.fn()} />, {
+      mocks: [september([makeSocialCalendarItem()]), { request: { query: SOCIAL_SCHEDULED_POST, variables: { id: 'c1' } }, ...rejection('Post not found') }],
+    });
+    await pickFromMenu('c1', t('shell.common.edit'));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Post not found', 'error'));
+    expect(onCompose).not.toHaveBeenCalled();
+  });
+
+  it('deletes a calendar entry from its menu once confirmed, and the refreshed calendar no longer shows it', async () => {
+    dialogsMock.confirm.mockResolvedValue(true);
+    const remove = idMutation(DELETE_SCHEDULED_SOCIAL_POST, 'c1', 'deleteScheduledSocialPost', true);
+    renderWithProviders(<PublishTab onCompose={vi.fn()} onOpenPost={vi.fn()} />, {
+      mocks: [september([makeSocialCalendarItem({ status: 'PUBLISHED' })]), remove.mock, september([])],
+    });
+    await pickFromMenu('c1', t('shell.common.delete'));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith(t('marketing.social.postDeleted'), 'success'));
+    expect(dialogsMock.confirm).toHaveBeenCalledWith({
+      title: t('marketing.social.deletePostTitle'),
+      message: t('marketing.social.deletePostMessage'),
+      destructive: true,
+    });
+    expect(remove.result).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByTestId('social-calendar-item-c1')).not.toBeInTheDocument());
+  });
+
+  it('keeps the entry when the delete is not confirmed', async () => {
+    dialogsMock.confirm.mockResolvedValue(false);
+    const remove = idMutation(DELETE_SCHEDULED_SOCIAL_POST, 'c1', 'deleteScheduledSocialPost', true);
+    renderWithProviders(<PublishTab onCompose={vi.fn()} onOpenPost={vi.fn()} />, {
+      mocks: [september([makeSocialCalendarItem()]), remove.mock],
+    });
+    await pickFromMenu('c1', t('shell.common.delete'));
+    await waitFor(() => expect(dialogsMock.confirm).toHaveBeenCalledTimes(1));
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(remove.result).not.toHaveBeenCalled();
+    expect(dialogsMock.notify).not.toHaveBeenCalled();
+    expect(screen.getByTestId('social-calendar-item-c1')).toBeInTheDocument();
+  });
+
+  it('narrows the calendar and every list to the network it is given', async () => {
+    renderWithProviders(<PublishTab onCompose={vi.fn()} onOpenPost={vi.fn()} platform="INSTAGRAM" />, {
+      // Each answer matches only a request that carries the network.
+      mocks: [
+        socialCalendarMock(gridRange(monthWeeks('2026-09')), [makeSocialCalendarItem({ id: 'ig1', platforms: ['INSTAGRAM'] })], 'INSTAGRAM'),
+        socialScheduledPostsMock('QUEUE', [makeSocialScheduledPost({ id: 'q-ig' })], 'INSTAGRAM'),
+        socialScheduledPostsMock('SENT', [makeSocialScheduledPost({ id: 's-ig', status: 'PUBLISHED' })], 'INSTAGRAM'),
+      ],
+    });
+    expect(await screen.findByTestId('social-calendar-item-ig1')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: t('marketing.social.viewQueue') }));
+    expect(await screen.findByTestId('social-scheduled-q-ig')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: t('marketing.social.viewSent') }));
+    expect(await screen.findByTestId('social-scheduled-s-ig')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });
 

@@ -68,6 +68,14 @@ describe('LeadsPage', () => {
     expect(screen.queryByTestId('portal-tour')).not.toBeInTheDocument();
   });
 
+  it('lets the intro be closed with its × button', async () => {
+    localStorage.setItem(...TOUR_SEEN);
+    renderPage();
+    fireEvent.click(within(screen.getByTestId('page-intro')).getByRole('button', { name: 'Hide this note' }));
+    expect(screen.queryByTestId('page-intro')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('table-empty')).toBeInTheDocument();
+  });
+
   it('pins the stage and pipeline the URL names', async () => {
     localStorage.setItem(...TOUR_SEEN);
     renderPage('/leads?stage=QUALIFIED&pipeline=VENUE&other=x');

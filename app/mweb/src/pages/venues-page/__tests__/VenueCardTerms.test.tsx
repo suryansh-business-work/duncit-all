@@ -17,6 +17,7 @@ const terms = (over: Partial<VenueHostTerms> = {}): VenueHostTerms => ({
   pet_fee: 0,
   deposit: 2000,
   gst_enabled: true,
+  suits_host: false,
   ...over,
 });
 

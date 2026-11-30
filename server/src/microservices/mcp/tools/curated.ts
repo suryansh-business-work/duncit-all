@@ -20,6 +20,10 @@ import {
   saveLeadCandidatesTool,
 } from './crm/lead-discovery.tools';
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
+import { moveCrmLeadsTool } from './crm/lead-move.tools';
+import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
+import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
+import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
 import type { CuratedTool } from './tool.types';
 
 /** Every hand-written tool. The rest of the catalog is derived from the API (catalog/build.ts). */
@@ -47,4 +51,14 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   cancelLeadSearchJobTool,
   retryLeadSearchJobTool,
   getLeadQualitySettingsTool,
+  // CRM leads filed under the wrong type: Marketing › Tools › Move leads.
+  moveCrmLeadsTool,
+  // Lead Quality V2: Social Intelligence and verification diagnostics (all read-only).
+  getSocialProfileIntelligenceTool,
+  getLeadVerificationDiagnosticsTool,
+  previewLeadQualityRecalculationTool,
+  // Marketing › Social: the posts' actual pictures and video stills, as native MCP images.
+  getSocialPostMediaTool,
+  getSocialPostsMediaBatchTool,
+  getSocialVideoFramesTool,
 ];

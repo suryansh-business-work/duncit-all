@@ -10,7 +10,7 @@ import { mapSendError } from './social.errors';
 import { SocialAccountModel } from './social.model';
 import { loadSocialSettings } from './social.settings';
 import { freshHandle, type AccountWithTokens } from './social.sync';
-import type { SocialAppCredentials } from './social.types';
+import type { SocialAppCredentials, SocialPlatform } from './social.types';
 import { DM_LIMIT, messagingWindow, missingDmPermission, sendTerms, type SendTerms } from './social.window';
 
 /**
@@ -52,12 +52,17 @@ interface Prepared {
   creds: SocialAppCredentials;
 }
 
+/** The (trimmed) message has words and fits the network it goes to — checked before anything reaches Meta. */
+export function checkDmText(text: string, platform: SocialPlatform): void {
+  if (!text) refuse('BAD_USER_INPUT', 'Write the message first.');
+  const limit = DM_LIMIT[platform] ?? 1000;
+  if ([...text].length > limit) refuse('BAD_USER_INPUT', `A message on ${platform} is at most ${limit} characters.`);
+}
+
 async function prepare(id: string, text: string, sender: DmSender): Promise<Prepared> {
   const conversation = isValidObjectId(id) ? await SocialConversationModel.findById(id).lean<SocialConversationDoc>() : null;
   if (!conversation) refuse('NOT_FOUND', 'Conversation not found');
-  if (!text) refuse('BAD_USER_INPUT', 'Write the message first.');
-  const limit = DM_LIMIT[conversation.platform] ?? 1000;
-  if ([...text].length > limit) refuse('BAD_USER_INPUT', `A message on ${conversation.platform} is at most ${limit} characters.`);
+  checkDmText(text, conversation.platform);
   const automated = Boolean(sender.automation_rule_id);
   if (automated && conversation.opted_out) refuse('OPTED_OUT', 'This person opted out of automated messages.');
   const { human_agent_replies: humanAgent } = await loadSocialSettings();

@@ -29,6 +29,14 @@ describe('makeVenueFormSchema', () => {
     expect(schema.safeParse(valid()).success).toBe(true);
   });
 
+  it('carries the venue-offer pricing switches through, and refuses a switch with no position', () => {
+    const result = schema.safeParse(valid());
+    expect(result.success && result.data.pricing_inclusion).toEqual(valid().pricing_inclusion);
+    const broken = { ...valid(), pricing_inclusion: { ...valid().pricing_inclusion, venue_gst_inclusive: { follow: true } } };
+    expect(schema.safeParse(broken).success).toBe(false);
+    expect(schema.safeParse(broken).error?.issues[0]?.path).toEqual(['pricing_inclusion', 'venue_gst_inclusive', 'included']);
+  });
+
   it('coerces a number typed into an MUI field from its string', () => {
     // The whole reason the numeric rules are z.coerce: a number input hands back
     // a STRING, and without coercion every numeric field fails on first keypress.

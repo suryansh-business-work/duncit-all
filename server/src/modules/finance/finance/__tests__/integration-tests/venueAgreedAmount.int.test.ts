@@ -45,8 +45,22 @@ const charges: VenuePricing = {
 const start = new Date(Date.now() - 3 * HOUR);
 const end = new Date(Date.now() - HOUR);
 
-function agreedQuote(model: 'PER_GUEST' | 'FLAT' | 'FREE', rate: number, pax: number) {
-  const result = quoteOffer(charges, { model, rate }, { start, end, pax, commissionPct: 10, gstPct: 18, timeZone: 'Asia/Kolkata' });
+/** Both switches inside the agreed price, at a venue that charges GST — Finance's default since the switches. */
+const INSIDE = { gst_inclusive: true, commission_inclusive: true };
+const taxedCharges: VenuePricing = { ...charges, gst_enabled: true };
+
+/** Without `inside`: priced both on top, as every booking agreed before the switches was. */
+function agreedQuote(model: 'PER_GUEST' | 'FLAT' | 'FREE', rate: number, pax: number, inside = false) {
+  const result = quoteOffer(inside ? taxedCharges : charges, { model, rate }, {
+    start,
+    end,
+    pax,
+    commissionPct: 10,
+    gstPct: 18,
+    gstInclusive: inside,
+    commissionInclusive: inside,
+    timeZone: 'Asia/Kolkata',
+  });
   if (!result.ok) throw new Error(result.message);
   return { ...result.breakdown, confirmed_at: new Date() };
 }
@@ -57,7 +71,9 @@ interface Seeded {
 }
 
 /** A pod that ran at a venue on an accepted offer — per guest with a minimum, or flat. */
-async function seedAgreed(over: { model?: 'PER_GUEST' | 'FLAT' | 'FREE'; rate?: number; min?: number; counterRate?: number; free?: boolean } = {}): Promise<Seeded> {
+async function seedAgreed(
+  over: { model?: 'PER_GUEST' | 'FLAT' | 'FREE'; rate?: number; min?: number; counterRate?: number; free?: boolean; inside?: boolean } = {}
+): Promise<Seeded> {
   seq += 1;
   const model = over.model ?? 'PER_GUEST';
   const rate = over.rate ?? 500;
@@ -80,7 +96,7 @@ async function seedAgreed(over: { model?: 'PER_GUEST' | 'FLAT' | 'FREE'; rate?: 
     is_active: true,
     venue_approval_status: 'APPROVED',
   });
-  const quote = agreedQuote(model, rate, 20);
+  const quote = agreedQuote(model, rate, 20, over.inside);
   const counter = over.counterRate
     ? { model, rate: over.counterRate, quote, quote_min: quote, charges: null, min_guests: over.min ?? 6, offerings: [], note: '', at: new Date() }
     : null;
@@ -96,7 +112,7 @@ async function seedAgreed(over: { model?: 'PER_GUEST' | 'FLAT' | 'FREE'; rate?: 
     price_snapshot: quote,
     price_basis:
       model === 'PER_GUEST' && over.min !== 0
-        ? { model, rate: over.counterRate ?? rate, min_guests: over.min ?? 6, pets: false, charges: frozenCharges(charges) }
+        ? { model, rate: over.counterRate ?? rate, min_guests: over.min ?? 6, pets: false, charges: frozenCharges(over.inside ? taxedCharges : charges) }
         : null,
     offer: {
       model,
@@ -170,7 +186,7 @@ describe('an agreed per-guest booking at completion', () => {
 });
 
 describe('extra charges on the venue’s bill', () => {
-  it('are paid on top of the agreed amount, with the commission on top of them too', async () => {
+  it('are paid on top of the agreed amount, with the commission on top of them too — a booking agreed both on top (before the switches)', async () => {
     const { podId } = await seedAgreed();
     const pod = await podOf(podId);
     // The bill is proof (no slot-price choice sent): the agreed amount stands, the extra is added.
@@ -255,6 +271,84 @@ describe('the settlement', () => {
   });
 });
 
+describe('a booking agreed with GST and Duncit’s commission inside its price (both switches on)', () => {
+  // ₹500 a guest at 18% GST and 10% commission, both inside. For 10 guests the
+  // pod owes 5,000: Duncit 500, the venue 4,500 (GST 686.44 inside it).
+  it('pays the venue its share after the commission, and carries the commission apart, for the people who came', async () => {
+    const { podId } = await seedAgreed({ inside: true });
+    await expect(venueChargeForPod(await podOf(podId), 0, null, { attended: 10 })).resolves.toMatchObject({
+      pricing_mode: 'PER_PAX',
+      pax: 10,
+      slot_price: 4500,
+      amount: 4500,
+      commission_on_top: 500,
+      gst_inclusive: true,
+      commission_inclusive: true,
+    });
+  });
+
+  it('takes the same commission out of extra charges and a bill, so the pod pays exactly the agreed amount plus them', async () => {
+    const { podId } = await seedAgreed({ inside: true });
+    const pod = await podOf(podId);
+    // Bill as proof: 4,500 + (300 − 30) to the venue, 500 + 30 to Duncit = 5,000 + 300.
+    await expect(venueChargeForPod(pod, 1800, null, { attended: 10, extra: 300 })).resolves.toMatchObject({
+      slot_included: false,
+      bill_applied: false,
+      extra: 300,
+      amount: 4770,
+      commission_on_top: 530,
+    });
+    // Bill paid on top of the booking: 4,500 + (1,200 − 120); commission 500 + 120.
+    await expect(venueChargeForPod(pod, 1000, true, { attended: 10, extra: 200 })).resolves.toMatchObject({
+      slot_included: true,
+      bill_applied: true,
+      amount: 5580,
+      commission_on_top: 620,
+    });
+    // Bill replaces the booking: (4,000 + 100) less 10% to the venue, 410 to Duncit.
+    await expect(venueChargeForPod(pod, 4000, false, { attended: 10, extra: 100 })).resolves.toMatchObject({
+      slot_included: false,
+      bill_applied: true,
+      amount: 3690,
+      commission_on_top: 410,
+    });
+  });
+
+  it('settles with the switches frozen on the settlement, the venue paid 90% of the agreed amount and its extras', async () => {
+    const { podId } = await seedAgreed({ inside: true });
+    // Only the host came: the booking's minimum of 6 guests is paid — 3,000 agreed, + 250 extras.
+    const settlement = await computePodSettlement(podId, 1200, null, null, { extra: 250 });
+    expect(settlement).toMatchObject({
+      venue_pax: 6,
+      venue_extra_amount: 250,
+      venue_gst_inclusive: true,
+      venue_commission_inclusive: true,
+    });
+    expect(settlement.waterfall).toMatchObject({ venue_amount: 2925, venue_commission_amount: 325, venue_receives: 2925 });
+    expect(settlement.venue).toMatchObject({ duncit_amount: 325, payout_pct: 90, payout_amount: 2925 });
+  });
+
+  it('reports a booking agreed before the switches as both on top, and pays that venue its whole price', async () => {
+    const { podId } = await seedAgreed();
+    const settlement = await computePodSettlement(podId, 1200, null, null, { extra: 250 });
+    expect(settlement).toMatchObject({ venue_gst_inclusive: false, venue_commission_inclusive: false });
+    expect(settlement.waterfall).toMatchObject({ venue_amount: 3250, venue_commission_amount: 325 });
+    expect(settlement.venue).toMatchObject({ payout_pct: 100, payout_amount: 3250 });
+  });
+
+  it('freezes the switches on the venue’s release at completion', async () => {
+    const { podId, hostId } = await seedAgreed({ inside: true });
+    const out = await svc.completePod(
+      { pod_id: podId, venue_bill_amount: 3400, venue_bill_url: 'https://ik.imagekit.io/x/bill.pdf', venue_extra_amount: 150 },
+      { id: hostId, isAdmin: false }
+    );
+    const venue = out.releases.find((r) => r.kind === 'VENUE_BILLING');
+    expect(venue?.breakdown).toMatchObject({ venue_gst_inclusive: true, venue_commission_inclusive: true, venue_extra_amount: 150 });
+    // 6 guests: 2,700 after Duncit's 300, plus 150 − 15 of extras.
+    expect(out.settlement.waterfall.venue_amount).toBe(2835);
+  });
+});
+
 describe('completing a pod against an agreed amount', () => {
   const actorOf = (hostId: string) => ({ id: hostId, isAdmin: false });
 
@@ -284,6 +378,9 @@ describe('completing a pod against an agreed amount', () => {
       venue_extra_amount: 150,
       venue_agreed_model: 'PER_GUEST',
       venue_agreed_rate: 500,
+      // Agreed before the switches: both on top, as frozen.
+      venue_gst_inclusive: false,
+      venue_commission_inclusive: false,
     });
     expect(out.settlement.waterfall.venue_amount).toBe(3150);
   });

@@ -208,10 +208,11 @@ export const socialPublishTypeDefs = gql`
   }
 
   extend type Query {
-    socialScheduledPosts(view: SocialQueueView!): [SocialScheduledPost!]!
+    "One list of posts written here. With platform, only those with a target on that network; omitted, every network."
+    socialScheduledPosts(view: SocialQueueView!, platform: SocialPlatform): [SocialScheduledPost!]!
     socialScheduledPost(id: ID!): SocialScheduledPost!
-    "Everything dated in [from, to): posts written here and posts read from the networks."
-    socialCalendar(from: String!, to: String!): [SocialCalendarItem!]!
+    "Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network."
+    socialCalendar(from: String!, to: String!, platform: SocialPlatform): [SocialCalendarItem!]!
     socialIdeas(status: SocialIdeaStatus): [SocialIdea!]!
   }
 

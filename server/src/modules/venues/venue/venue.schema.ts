@@ -315,6 +315,8 @@ export const venueTypeDefs = /* GraphQL */ `
     deposit: Float!
     "GST is added to the venue's price."
     gst_enabled: Boolean!
+    "The venue hosts a category the host is granted, so they may pick it for a pod. Create Pod refuses a venue that does not host the pod's club category."
+    suits_host: Boolean!
   }
 
   input VenueMinBusinessInput {
@@ -480,6 +482,10 @@ export const venueTypeDefs = /* GraphQL */ `
     tags: [String!]!
     venue_share_pct: Float!
     venue_commission_pct: Float!
+    "Venue-offer pricing: true = a price offered for this venue already includes its GST (extracted), false = GST is added on top, null = follow Finance's default. A host's own switch wins."
+    venue_gst_inclusive: Boolean
+    "Venue-offer pricing: true = Duncit's commission comes out of the offered price, false = it is added on top, null = follow Finance's default. A host's own switch wins."
+    venue_commission_inclusive: Boolean
     "Admin-set cap on monthly host Pod Requests; null = the default of 10."
     host_requests_limit_override: Int
     settings: VenueSettings!
@@ -753,6 +759,14 @@ export const venueTypeDefs = /* GraphQL */ `
     ): Venue!
     setVenueActive(venue_doc_id: ID!, active: Boolean!): Venue!
     setVenueDeductions(venue_doc_id: ID!, venue_share_pct: Float!, venue_commission_pct: Float!): Venue!
+    """
+    The venue's venue-offer pricing switches — whether a price offered for it
+    already includes its GST and Duncit's commission. Each field sent is
+    written (true, false, or null = follow Finance's default); one left out is
+    unchanged. Venue governance + Finance, or the venue's own owner. Prices
+    already offered or agreed keep the switches they were priced with.
+    """
+    setVenuePricingInclusion(venue_doc_id: ID!, input: VenuePricingInclusionInput!): Venue!
     "Admin-only: the venue's monthly host Pod Request limit (null = the default of 10)."
     setVenueHostRequestLimit(venue_doc_id: ID!, limit: Int): Venue!
     "Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded."

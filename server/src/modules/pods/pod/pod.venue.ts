@@ -12,6 +12,7 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { LocationModel } from '@modules/platform/location/location.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { venueService } from '@modules/venues/venue/venue.service';
+import { venueSuitsCategories } from '@modules/venues/venue/venue.categories';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { notifyFreeSlotBooked, venueSlotService } from '@modules/venues/venueSlot/venueSlot.service';
 import { transferPartnerRequestHold } from '@modules/venues/venueSlot/venueSlot.partnerHold';
@@ -209,13 +210,20 @@ export async function emailVenueSlotRequested(pod: any, slot: any) {
 
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
-// Slot bookings go to any venue partner's availability calendar, so the
-// club↔venue match only constrains the manual (no-slot) path. Venues now
-// auto-match a club by location + category (single source of truth in
-// venueService); a club with no location yet imposes no constraint.
+// A slot booking takes a window the venue itself named (the host's own venue,
+// an Auto Pod, a Pod Request, an accepted change), so it is not checked here.
+// A venue offer — Create Pod's own path and "Pick This Venue for Pod" — is not
+// scoped to the club's place, but it is to the club's category. The manual
+// path keeps the full club↔venue auto-match by location + category (single
+// source of truth in venueService); a club with no location yet imposes no
+// constraint there.
 async function assertVenueAllowedForClub(input: any, venue: any) {
-  const booked = input.venue_slot_id || input.venue_offer;
-  const club = !booked && input.club_id ? await ClubModel.findById(input.club_id) : null;
+  if (input.venue_slot_id) return;
+  const club = input.club_id ? await ClubModel.findById(input.club_id) : null;
+  if (input.venue_offer) {
+    assertVenueHostsClubCategory(club, venue);
+    return;
+  }
   if (!club?.location_id) return;
   const matched = await venueService.findMatchingForClub({
     location_id: String(club.location_id),
@@ -226,6 +234,27 @@ async function assertVenueAllowedForClub(input: any, venue: any) {
   if (!matched.some((v: { id: string }) => String(v.id) === String(venue._id))) {
     throw new GraphQLError('Selected venue is not available for this club', {
       extensions: { code: 'BAD_USER_INPUT' },
+    });
+  }
+}
+
+/**
+ * A venue offered a pod must host the pod's category — its club's Super + Sub
+ * (a club's `category_id` is its Sub). Without this a host could book any
+ * venue for any club, whatever it plays. A club with no category imposes none.
+ */
+function assertVenueHostsClubCategory(
+  club: { super_category_id?: Types.ObjectId | string | null; category_id?: Types.ObjectId | string | null } | null,
+  venue: Parameters<typeof venueSuitsCategories>[0]
+) {
+  if (!club?.super_category_id && !club?.category_id) return;
+  const grant = {
+    super_category_id: club.super_category_id ? String(club.super_category_id) : null,
+    sub_category_id: club.category_id ? String(club.category_id) : null,
+  };
+  if (!venueSuitsCategories(venue, [grant])) {
+    throw new GraphQLError("This venue does not host this club's category. Pick a venue for your pod's category.", {
+      extensions: { code: 'BAD_USER_INPUT', reason: 'VENUE_CATEGORY_MISMATCH' },
     });
   }
 }
@@ -502,6 +531,7 @@ export async function resolveVenueOfferForCreate(
   const prepared = await venueOfferService.prepare(input.venue_id, request, input.reroute_pod_id ?? undefined, {
     allowFree: !!freeJustification,
     hostTerms: true,
+    hostUserId: leadHostOf(input.pod_hosts_id),
   });
   input.pod_date_time = prepared.start.toISOString();
   input.pod_end_date_time = prepared.end.toISOString();
@@ -572,6 +602,7 @@ export async function placeVenueOfferForPod(
     slot = await venueOfferService.place(String(doc._id), String(doc.venue_id), offer.request, offer.own, {
       freePod: isFreePod(doc),
       justification: offer.freeJustification ?? null,
+      hostUserId: leadHostOf(doc.pod_hosts_id),
     });
   } catch (e) {
     if (opts.deleteOnConflict) await doc.deleteOne();
@@ -589,6 +620,13 @@ export async function placeVenueOfferForPod(
 }
 
 /** The host books a slot at a venue they own. */
+/** The pod's lead host — whose venue-offer pricing switches price its booking (finance/pricingInclusion). */
+export const leadHostOf = (hostIds: unknown[] | null | undefined): string | null => {
+  const first = hostIds?.[0];
+  if (typeof first === 'string') return first;
+  return first instanceof Types.ObjectId ? first.toHexString() : null;
+};
+
 const isOwnSlot = (hostIds: unknown[] | null | undefined, slot: { owner_user_id?: unknown }) =>
   (hostIds ?? []).map(String).includes(String(slot.owner_user_id));
 
@@ -706,7 +744,11 @@ export async function bookOrHoldSlotForPod(
  */
 export async function settleSlotBooking(doc: Omit<BookingPod, 'deleteOne' | 'save'>, slotDoc: IVenueSlot) {
   const { venuePricingService } = await import('@modules/venues/venuePricing/venuePricing.service');
-  const booked = await venuePricingService.freezeSlotPrice(String(slotDoc._id), doc.no_of_spots ?? 0);
+  const booked = await venuePricingService.freezeSlotPrice(
+    String(slotDoc._id),
+    doc.no_of_spots ?? 0,
+    leadHostOf(doc.pod_hosts_id)
+  );
   if (isOwnSlot(doc.pod_hosts_id, slotDoc)) return;
   if (isFreeSlotForFreePod(doc, slotDoc)) {
     announceFreeSlotBooking(doc, slotDoc);

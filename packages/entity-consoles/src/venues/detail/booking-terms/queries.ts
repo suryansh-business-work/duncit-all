@@ -26,6 +26,9 @@ export interface VenueBookingTermsRow {
   venue_payout: number;
   platform_fee: number;
   total: number;
+  /** The booking's frozen pricing switches: the venue's GST / Duncit's fee sit inside the agreed price (false = on top). */
+  gst_inclusive: boolean;
+  commission_inclusive: boolean;
 }
 
 /** A venue's pending and booked holds with what was agreed (or is on the table), newest first. */
@@ -54,6 +57,8 @@ export const ADMIN_VENUE_BOOKING_TERMS: TypedDocumentNode<
       venue_payout
       platform_fee
       total
+      gst_inclusive
+      commission_inclusive
     }
   }
 `;

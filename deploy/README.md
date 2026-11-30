@@ -1,10 +1,10 @@
 # Duncit Deploy
 
-## One-time server bootstrap (VPS: 148.135.136.107)
+## One-time server bootstrap (VPS: 187.126.112.212)
 
 ```bash
 # from your laptop
-ssh root@148.135.136.107 'DOCKERHUB_USERNAME=<dockerhub-user> bash -s' < deploy/bootstrap-server.sh
+ssh root@187.126.112.212 'DOCKERHUB_USERNAME=<dockerhub-user> bash -s' < deploy/bootstrap-server.sh
 ```
 
 This installs Docker + nginx, writes `/opt/duncit/docker-compose.yml`,
@@ -23,7 +23,7 @@ and run `cd /opt/duncit && docker compose up -d`.
 
 | Secret             | Value                                |
 | ------------------ | ------------------------------------ |
-| `SSH_HOST`         | `148.135.136.107`                    |
+| `SSH_HOST`         | `187.126.112.212`                    |
 | `SSH_USER`         | `root`                               |
 | `SSH_PRIVATE_KEY`  | Contents of `~/.ssh/id_ed25519`      |
 
@@ -53,6 +53,33 @@ optional `LITE_MONGO_URI`, `LITE_JWT_SECRET` and `LITE_ADMIN_EMAILS` secrets and
 both hostnames into the certbot certificate once their DNS resolves (they are in the
 DNS-gated list, so a missing record never fails the certificate).
 
+## Adding a new portal (DNS + HTTPS)
+
+Do these before the first deploy, or the new hostname has no certificate and
+falls through to another site's:
+
+1. **DNS first.** Add both A records through the Tech portal MCP tool
+   `tech_add_dns_record` (or Tech › DNS Config › DNS Records): `name: <portal>` and
+   `name: staging.<portal>`, type `A`, value = the VPS address above. Check with
+   `nslookup <portal>.duncit.com`.
+2. **nginx.** Add a server block to `deploy/nginx/duncit.com` and
+   `deploy/nginx/staging.duncit.com` (copy the Intel one; port 20xx / 21xx).
+   Port 80 only — certbot writes the `listen 443 ssl` lines and the HTTP→HTTPS
+   redirect on the host; never commit them.
+3. **Certificate lists.** Append `<portal>.duncit.com` to the DNS-gated list of
+   "Configure nginx + TLS (production)" and `staging.<portal>.duncit.com` to the
+   staging list in `.github/workflows/deploy.yml`.
+
+On the next deploy `scripts/configure-nginx-tls.sh` expands the `duncit.com` /
+`staging.duncit.com` certificate with `certbot --nginx --expand`. A DNS-gated
+name joins only when it resolves to this host (its interfaces or the address of
+the certificate's primary name); a name with no record, or one still pointing at
+another box, is skipped with a warning instead of failing the whole certificate.
+A `server_name` in the vhost that is missing from both lists is added as
+DNS-gated with a `::warning::`, so a forgotten list entry still gets HTTPS. After
+certbot the script proves every name serves a valid certificate over 443 and
+restores the previous vhost if one does not.
+
 ## Local Husky
 
 ```bash
@@ -62,6 +89,6 @@ pnpm install      # triggers `husky` install via the prepare script
 ## Manual redeploy on the VPS
 
 ```bash
-ssh root@148.135.136.107
+ssh root@187.126.112.212
 cd /opt/duncit && ./redeploy.sh
 ```

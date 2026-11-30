@@ -1,4 +1,5 @@
 import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
+import { CREATIVE_RUBRIC } from '../tools/marketing/social-media.shared';
 
 /**
  * Ready-made instructions (MCP prompts) — the "commands" a person picks in
@@ -202,14 +203,22 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       { name: 'max_score', description: 'Leads scoring at most this. Default 59.99.' },
       { name: 'city', description: 'Only one city.' },
     ],
-    tools: ['search_crm_leads', 'get_lead_quality_details', 'verify_lead_evidence', 'calculate_lead_quality_score'],
+    tools: [
+      'search_crm_leads',
+      'get_lead_quality_details',
+      'get_lead_verification_diagnostics',
+      'get_social_profile_intelligence',
+      'preview_lead_quality_recalculation',
+      'verify_lead_evidence',
+      'calculate_lead_quality_score',
+    ],
     render: (args) =>
       lines(
         `Review the quality of my CRM leads${promptValue(args.lead_type) ? ` of type ${promptValue(args.lead_type)}` : ''}${promptValue(args.city) ? ` in ${promptValue(args.city)}` : ''} scoring at most ${promptValue(args.max_score) ?? '59.99'}.`,
         `1. Call search_crm_leads with max_score ${promptValue(args.max_score) ?? '59.99'}${promptValue(args.lead_type) ? `, lead_types [${promptValue(args.lead_type)}]` : ''}${promptValue(args.city) ? `, city ${promptValue(args.city)}` : ''}, sort SCORE_ASC, page_size 50.`,
         '2. Summarise how many leads, by type and qualification, and which gates fail most often.',
-        '3. For the leads I pick, read get_lead_quality_details and list each criterion with maximum, earned and status, and what is still missing.',
-        '4. Research missing items on public pages you can open and record them with verify_lead_evidence (source_url required for VERIFIED). Use calculate_lead_quality_score with run_external_checks true only when I ask to reverify.',
+        '3. For the leads I pick, read get_lead_quality_details and get_lead_verification_diagnostics: list each criterion with maximum, earned and status, what is still missing, and any diagnostics. An API diagnostic (rate limit, expired token, missing permission) is not a quality problem — say so plainly.',
+        '4. Research missing items on public pages you can open — get_social_profile_intelligence reads the lead\'s Instagram posts with their permalinks — and record what you confirm with verify_lead_evidence (source_url required for VERIFIED). Use calculate_lead_quality_score with run_external_checks true (or deep true) only when I ask to reverify, and show me preview_lead_quality_recalculation first.',
         '5. Never change a lead\'s own details here and never invent evidence.',
         DATA_RULE
       ),
@@ -227,6 +236,31 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         `2. Call recalculate_lead_scores with entity_type ${promptValue(args.lead_type) ?? 'VENUE_LEAD'} and ${META_REASON}. Report the job id and how many leads it covers; it shows in my CRM jobs drawer.`,
         '3. Afterwards, offer to show the lowest-scoring leads with search_crm_leads (sort SCORE_ASC).'
       ),
+  },
+  {
+    name: 'move_crm_leads',
+    title: 'Move CRM leads to another lead type',
+    description: 'Move leads filed under the wrong lead type (e.g. hosts listed as venue leads) to the right one, after I confirm.',
+    arguments: [
+      { name: 'from', description: 'The lead type they are now: HOST_LEAD, VENUE_LEAD, COMMUNITY_LEAD, CREATOR_LEAD or ECOMM_LEAD.', required: true },
+      { name: 'to', description: 'The lead type they should be.', required: true },
+      { name: 'leads', description: 'Which leads: names, a search, or ids.' },
+      { name: 'reason', description: 'Why they are moving (saved in each lead’s notes).' },
+    ],
+    tools: ['crm_crm_leads_to_move', 'search_crm_leads', 'move_crm_leads'],
+    render: (args) => {
+      const from = promptValue(args.from) ?? 'VENUE_LEAD';
+      const reason = promptValue(args.reason);
+      const withReason = reason ? ` and reason "${reason}"` : '';
+      return lines(
+        `Move ${promptValue(args.leads) ?? 'the leads I pick'} from ${from} to ${promptValue(args.to) ?? 'HOST_LEAD'}.`,
+        `1. Find them with crm_crm_leads_to_move (entity_type ${from}, query.search) and list each one: name, city, status, owner.`,
+        '2. Ask me which of them to move. Never add a lead I did not pick.',
+        `3. Call move_crm_leads with from, to, the picked lead_ids${withReason}, ${META_REASON}, and ${META_CONFIRM}: true only after I say yes.`,
+        '4. Report per lead whether it MOVED, was SKIPPED or FAILED and why, and which fields were kept in its notes (carried_fields).',
+        DATA_RULE
+      );
+    },
   },
   {
     name: 'my_activity',
@@ -271,6 +305,8 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       'marketing_generate_reel_ideas',
       'marketing_generate_reel_script',
       'marketing_apply_reel_storyboard',
+      'marketing_request_reel_export',
+      'marketing_reel_export',
     ],
     render: (args) => {
       const reel = promptValue(args.reel);
@@ -283,7 +319,83 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         '2. Find the reel with marketing_reel_projects, or create it with marketing_create_reel_project after confirming the name with me. Read it with marketing_reel_project.',
         `3a. Reel Studio: use marketing_generate_reel_ideas, marketing_generate_reel_script and marketing_apply_reel_storyboard, or marketing_send_reel_message for edits. Each needs ${META_CONFIRM}: true — pass it only after I said yes to (a).`,
         '3b. This chat: plan the scenes yourself, find footage with marketing_reel_media_search (provider PEXELS or PIXABAY; provider JAMENDO with kind AUDIO for music), add what I approve with marketing_add_reel_stock_assets, then write the whole spec and save it with marketing_save_reel_spec. Do not call any Reel Studio AI tool on this path.',
-        '4. Tell me what changed and that I can watch and export it in Marketing → Reel Studio.',
+        '4. Tell me what changed and that I can watch and export it in Marketing → Reel Studio, or that you can export it for me as an MP4 (the export_reel steps).',
+        DATA_RULE
+      );
+    },
+  },
+  {
+    name: 'export_reel',
+    title: 'Export a reel as an MP4',
+    description: 'Render a Reel Studio reel to an MP4 in the cloud, keep it on the server and get its download link.',
+    arguments: [{ name: 'reel', description: 'Which reel (its name).', required: true }],
+    tools: ['marketing_reel_projects', 'marketing_request_reel_export', 'marketing_reel_export', 'marketing_reel_exports'],
+    render: (args) =>
+      lines(
+        `Export the reel "${promptValue(args.reel) ?? ''}" as an MP4.`,
+        '1. Find it with marketing_reel_projects. If more than one reel matches, ask me which.',
+        '2. Start a cloud render with marketing_request_reel_export. Ask me first whether it should be muted or at another size; the default is the reel as it is, with sound.',
+        '3. Check it with marketing_reel_export every minute or so until its status is READY, FAILED or CANCELLED.',
+        '4. READY: give me the download_url, the size and the length. FAILED: tell me its error and the run_url. Never make up a link.',
+        DATA_RULE
+      ),
+  },
+  {
+    name: 'make_banner',
+    title: 'Make a pod banner',
+    description: 'Make a banner for a pod from its link or a search, with your own logos and photos — a Duncit banner style, or a layout this chat designs.',
+    arguments: [
+      { name: 'pod', description: 'A link to the pod (its page or short link), its id, or its title to search.' },
+      { name: 'resources', description: 'The logos, photos or background to use: Media Library names or public image links.' },
+      { name: 'size', description: 'PORTRAIT, SQUARE, STORY or LANDSCAPE.' },
+    ],
+    tools: [
+      'marketing_pod_banner_target',
+      'marketing_pod_promo_candidates',
+      'marketing_media_assets_table',
+      'marketing_add_media_asset',
+      'marketing_create_pod_banner',
+      'marketing_pod_banner_canvas',
+      'marketing_design_pod_banner',
+      'marketing_update_pod_banner',
+      'marketing_update_pod_banner_design',
+    ],
+    render: (args) => {
+      const pod = promptValue(args.pod);
+      const resources = promptValue(args.resources);
+      const size = promptValue(args.size);
+      const which = pod ? `"${pod}"` : 'I name';
+      const shape = size ? `, size ${size}` : '';
+      return lines(
+        `Help me make a banner for the pod ${which}${shape}.`,
+        resources && `Resources to use: ${resources}.`,
+        '1. Find the pod: a link or id goes to marketing_pod_banner_target; a title goes to marketing_pod_promo_candidates, then marketing_pod_banner_target with the id. If more than one pod matches, ask me which.',
+        `2. Find the resources in the Media Library with marketing_media_assets_table. Add an image I gave as a public link with marketing_add_media_asset (a name and its kind: LOGO, BACKGROUND, PHOTO or STICKER), ${META_REASON} included. Ask me about anything you cannot find; never use an image I did not name.`,
+        '3. Ask me which to use and wait for my answer: (a) a Duncit banner style — marketing_create_pod_banner with the size, style and image ids; or (b) your own layout — read marketing_pod_banner_canvas, write design_json with only the words marketing_pod_banner_target gave and what I wrote, and save it with marketing_design_pod_banner.',
+        '4. Show me the image_url and the tracking_url for the caption. For changes, use marketing_update_pod_banner (a) or marketing_update_pod_banner_design (b) on the same banner.',
+        DATA_RULE
+      );
+    },
+  },
+  {
+    name: 'review_social_creatives',
+    title: 'Review social post creatives',
+    description: "Look at the actual pictures and reels of Duncit's Facebook or Instagram posts and score each creative on a weighted visual rubric.",
+    arguments: [
+      { name: 'posts', description: 'Which posts: post ids, or how to find them (e.g. Facebook posts from September 2026). Leave empty to be asked.' },
+      { name: 'platform', description: 'FACEBOOK or INSTAGRAM.' },
+    ],
+    tools: ['marketing_social_posts_table', 'marketing_get_social_post_media', 'marketing_get_social_posts_media_batch', 'marketing_get_social_video_frames'],
+    render: (args) => {
+      const platform = promptValue(args.platform);
+      const rubric = CREATIVE_RUBRIC.map((criterion) => `${criterion.label} (${criterion.weight}%)`).join(', ');
+      return lines(
+        `Review the creatives of these Duncit social posts: ${promptValue(args.posts) ?? 'the ones I name'}${platform ? ` on ${platform}` : ''}.`,
+        '1. Find the posts with marketing_social_posts_table (filter by platform and published_at, search by words of the caption). If more than one post could be meant, ask me which.',
+        '2. Look at the pictures: marketing_get_social_posts_media_batch for several posts, marketing_get_social_post_media for every slide of a carousel, and marketing_get_social_video_frames for a reel or video (its cover and 5 stills).',
+        `3. Score each creative 0 to 10 on every criterion, from what you see in the pictures only, with one sentence of evidence each: ${rubric}.`,
+        '4. Give each post a weighted total out of 100 (the sum of score ÷ 10 × weight), its strongest and weakest criterion and one concrete fix, then rank the posts.',
+        '5. If a tool returned no picture for a post, say so and score nothing for it — never describe or score a picture you did not receive.',
         DATA_RULE
       );
     },

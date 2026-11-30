@@ -36,7 +36,7 @@ export function planSlides(ctx: SlideContext): SlidePlan[] {
   return [coverSlide(ctx), detailsSlide(ctx), hostSlide(ctx), venueSlide(ctx), bookSlide(ctx)].filter((plan): plan is SlidePlan => plan !== null);
 }
 
-function isLight(hex: string): boolean {
+export function isLight(hex: string): boolean {
   const rgb = hexToRgb(hex);
   if (!rgb) return false;
   const luminance = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;

@@ -64,6 +64,8 @@ export default function AdminPodEditorPage({
       showInventory: true,
       showFinance: true,
       showIsActive: true,
+      // Pod staff price the venue offer with the lead host's own pricing switches.
+      quoteWithLeadHost: true,
     }),
     [productsFlag],
   );

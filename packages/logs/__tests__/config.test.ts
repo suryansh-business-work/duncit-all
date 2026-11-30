@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { APPS, PORTALS, WEBSITES, detectEnvironment } from '../src/config';
+import { APPS, PORTALS, WEBSITES, detectEnvironment, toPortalKey } from '../src/config';
 
 describe('config identifier lists', () => {
   it('exposes the app keys', () => {
-    expect(APPS).toEqual(['server', 'mWeb', 'mobileApp']);
+    expect(APPS).toEqual(['server', 'mWeb', 'mobileApp', 'crmApp']);
   });
 
   it('includes known portals and no duplicates', () => {
@@ -46,5 +46,22 @@ describe('detectEnvironment', () => {
   it('falls back to the raw string when the URL is unparseable', () => {
     // Contains '://' so the URL branch runs, but is not a valid URL → catch path.
     expect(detectEnvironment('://not a url with staging in it')).toBe('staging');
+  });
+});
+
+describe('toPortalKey', () => {
+  it('maps the four short mount keys to their PORTALS names', () => {
+    expect(toPortalKey('ads')).toBe('ads-portal');
+    expect(toPortalKey('challenge')).toBe('challenge-portal');
+    expect(toPortalKey('developers')).toBe('developers-portal');
+    expect(toPortalKey('partners')).toBe('partners-app');
+  });
+
+  it('returns every PORTALS name unchanged', () => {
+    for (const key of PORTALS) expect(toPortalKey(key)).toBe(key);
+  });
+
+  it('passes an unknown key through rather than dropping it', () => {
+    expect(toPortalKey('brand-new-console')).toBe('brand-new-console');
   });
 });

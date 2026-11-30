@@ -50,7 +50,7 @@ async function lookupStatuses(batch: readonly string[]): Promise<Record<string, 
     );
     return Object.fromEntries(batch.map((email) => [email, found.get(email) ?? NOT_CHECKED]));
   } catch (err) {
-    logs.mobileApp.warn(SCOPE, 'lookup', { error: errorMessage(err, 'lookup failed') });
+    logs.crmApp.warn(SCOPE, 'lookup', { error: errorMessage(err, 'lookup failed') });
     return Object.fromEntries(batch.map((email) => [email, LOOKUP_FAILED]));
   }
 }
@@ -83,7 +83,7 @@ export function useEmailStatuses(emails: readonly string[]): EmailStatuses {
       const update = await lookupStatuses(key.split('\n'));
       if (alive) setEntries((prev) => ({ ...prev, ...update }));
     };
-    fireAndForget(load(), logs.mobileApp, SCOPE, 'load');
+    fireAndForget(load(), logs.crmApp, SCOPE, 'load');
     return () => {
       alive = false;
     };

@@ -13,6 +13,15 @@ const DASHBOARD_ROLES = [...ADMIN_ROLES, 'MARKETING_EDITOR'];
 const AUDIENCE_READ = [...ADMIN_ROLES, 'COMMUNICATIONS_MANAGER', LOGS_READER];
 
 export const marketingResolvers = {
+  MarketingDashboard: {
+    // A field of its own, resolved only when a client asks for it: "mine" is
+    // the signed-in person's, and older consoles that never ask pay nothing.
+    // The Inbox's own gate (INBOX_ROLES) is the same four roles as the dashboard's.
+    inbox: (_board: unknown, _a: unknown, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, DASHBOARD_ROLES);
+      return marketingDashboardService.inbox(user.id);
+    },
+  },
   Query: {
     marketingDashboard: (_p: unknown, args: { days?: number | null }, ctx: GraphQLContext) => {
       requireRole(ctx, DASHBOARD_ROLES);

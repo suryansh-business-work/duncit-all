@@ -27,13 +27,13 @@ export function useAppSession(): void {
   useEffect(() => {
     fireAndForget(
       useFeaturesStore.getState().hydrate(),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/useAppSession',
       'hydrate',
     );
     fireAndForget(
       useAuthStore.getState().bootstrap(),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/useAppSession',
       'bootstrap',
     );
@@ -42,7 +42,7 @@ export function useAppSession(): void {
   useEffect(() => {
     fireAndForget(
       useLocaleStore.getState().load(locale),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/useAppSession',
       'load',
     );
@@ -52,16 +52,16 @@ export function useAppSession(): void {
     if (status !== 'signedIn') return undefined;
     fireAndForget(
       registerBackgroundSync(),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/useAppSession',
       'registerBackgroundSync',
     );
-    fireAndForget(runSync(), logs.mobileApp, 'crm-app/useAppSession', 'runSync');
+    fireAndForget(runSync(), logs.crmApp, 'crm-app/useAppSession', 'runSync');
     openPendingPostCall();
     const subscription = AppState.addEventListener('change', (next) => {
       if (next !== 'active') return;
       openPendingPostCall();
-      fireAndForget(runSync(), logs.mobileApp, 'crm-app/useAppSession', 'runSync');
+      fireAndForget(runSync(), logs.crmApp, 'crm-app/useAppSession', 'runSync');
     });
     return () => subscription.remove();
   }, [status]);

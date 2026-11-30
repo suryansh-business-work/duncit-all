@@ -202,7 +202,7 @@ build cannot pollute the production environment filter.
 | --- | --- | --- | --- |
 | `configureLogs` | `(transport: Transport, ctx?: Partial<LogContext>) => void` | `consoleTransport`, `{ platform: 'web' }` | Set the process-wide sink and context. Call once at startup. |
 | `createLogger` | `(app: string, portal?: string) => LevelFns` | — | A bound file/surface logger. |
-| `logs` | `{ server, mWeb, mobileApp, portal.<key>, website.<key> }` | — | Pre-bound loggers for every console. |
+| `logs` | `{ server, mWeb, mobileApp, crmApp, portal.<key>, website.<key> }` | — | Pre-bound loggers for every console. `crmApp` is the internal Duncit CRM app, kept apart from the member app. |
 | `serializeError` | `(err: unknown) => SerializedError \| undefined` | — | Flattens any thrown value. |
 | `fireAndForget` | `(promise: Promise<unknown>, logger: LevelFns, page: string, component: string) => void` | — | Runs a promise without awaiting it and logs a rejection as `logger.error(page, component, { error })`. Replaces `void promise()`. |
 | `httpTransport` | `(endpoint: string, opts?: HttpTransportOptions) => Transport` | — | Fire-and-forget `keepalive` POST. Never throws, never blocks. `opts.getToken` / `opts.getDeviceId` add the `Authorization` / `x-duid` headers the server reads identity from. |
@@ -210,7 +210,8 @@ build cannot pollute the production environment filter.
 | `detectEnvironment` | `(hostOrUrl?: string \| null) => Environment` | — | `localhost` / `staging` / `production`. |
 | `browserClientInfo` | `() => LogClient` | — | Locale, timezone, screen, viewport, network and referrer, read defensively. `{}` off the web. |
 | `sessionId` | `() => string` | — | One id per tab / app launch, held in `sessionStorage`. |
-| `APPS` | `readonly ['server','mWeb','mobileApp']` | — | App keys. |
+| `APPS` | `readonly ['server','mWeb','mobileApp','crmApp']` | — | App keys. |
+| `toPortalKey(configKey)` | `(string) => string` | — | The `portal` value a log carries for a portal mounted under a shorter config key (`partners` → `partners-app`, `ads` → `ads-portal`, `challenge` → `challenge-portal`, `developers` → `developers-portal`); every other key passes through. |
 | `PORTALS` | 17 keys | — | `admin, crm, finance, tech, support, website-app, legal, ai, products, marketing, onboarding, hr, employee, ads-portal, partners-app, challenge-portal, developers-portal` |
 | `WEBSITES` | `readonly ['duncit','partners','ads','status','earnwith']` | — | Astro site keys. |
 
@@ -303,7 +304,7 @@ A resolved promise logs nothing; a rejection becomes one `error` record filed ag
 
 | | Use |
 | --- | --- |
-| `logs.mWeb` / `logs.mobileApp` / `logs.server` | the three fixed apps |
+| `logs.mWeb` / `logs.mobileApp` / `logs.crmApp` / `logs.server` | the four fixed apps |
 | `logs.portal.<key>` / `logs.website.<key>` | a portal or Astro site, key from `PORTALS`/`WEBSITES` |
 | `createLogger(app, portal?)` | a bound per-file `log`, or a workspace not in the lists |
 

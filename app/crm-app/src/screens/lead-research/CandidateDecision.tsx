@@ -104,7 +104,7 @@ export function CandidateDecision({ candidateId, onDecided }: Readonly<Props>) {
         cancelLabel={t('shell.common.cancel')}
         busy={busy}
         error={error}
-        onConfirm={() => fireAndForget(approve(), logs.mobileApp, SCOPE, 'approve')}
+        onConfirm={() => fireAndForget(approve(), logs.crmApp, SCOPE, 'approve')}
         onCancel={close}
         testID="approve-dialog"
       >
@@ -132,7 +132,7 @@ export function CandidateDecision({ candidateId, onDecided }: Readonly<Props>) {
         danger
         busy={busy}
         error={error}
-        onConfirm={() => fireAndForget(reject(), logs.mobileApp, SCOPE, 'reject')}
+        onConfirm={() => fireAndForget(reject(), logs.crmApp, SCOPE, 'reject')}
         onCancel={close}
         testID="reject-dialog"
       >

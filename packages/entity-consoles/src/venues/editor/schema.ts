@@ -5,6 +5,7 @@ import { duplicateCategoryRows, isCompleteCategory, type AdminCategoryValue } fr
 import {
   makeVenueFoodRefinement,
   NO_FOOD_MENU_LIMITS,
+  pricingInclusionSchema,
   venueFoodShape,
   type FoodMenuLimits,
 } from '@duncit/forms/schemas';
@@ -343,6 +344,8 @@ export function makeVenueFormSchema(
     venue_share_pct: percent(m, t('directory.venueEditor.sharePct')),
     venue_commission_pct: percent(m, t('directory.venueEditor.commissionPct')),
     host_requests_limit_override: podRequestOverrideField(t),
+    // The venue-offer pricing switches — the one rule set every surface edits them with.
+    pricing_inclusion: pricingInclusionSchema,
 
     status: z.enum(['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED']),
     is_active: z.boolean(),

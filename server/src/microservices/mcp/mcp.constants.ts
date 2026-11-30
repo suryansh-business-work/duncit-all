@@ -52,6 +52,17 @@ export const REASON_MAX_LENGTH = 500;
 export const MAX_ARGS_BYTES = 256 * 1024;
 export const MAX_STRING_LENGTH = 20_000;
 export const MAX_ARG_DEPTH = 10;
+/**
+ * The few exceptions (catalog/limits.ts). A whole file sent as base64 may be
+ * this long — a file of about 10 MB (10 MiB is 13,981,014 characters), with
+ * room for a `data:<mime>;base64,` prefix — in a call of at most
+ * MAX_FILE_ARGS_BYTES. mcp_call_tool may carry the largest such call plus the
+ * tool's name, and the HTTP body that call plus the JSON-RPC envelope.
+ */
+export const MAX_BASE64_FILE_CHARS = 14_000_000;
+export const MAX_FILE_ARGS_BYTES = 15 * 1024 * 1024;
+export const MAX_GATEWAY_ARGS_BYTES = 16 * 1024 * 1024;
+export const MAX_REQUEST_BYTES = 17 * 1024 * 1024;
 /** Nested input objects deeper than this are described as a plain object. */
 export const MAX_INPUT_SCHEMA_DEPTH = 4;
 /** A result larger than this is cut, with a note to page instead. */

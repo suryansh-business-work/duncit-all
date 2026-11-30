@@ -17,15 +17,34 @@ beforeEach(() => {
 });
 
 describe('useVenueEditor / loading', () => {
-  it('starts blank, with no category row and no cap, while registering a venue', () => {
+  it('starts blank, with no category row and no cap, while registering a venue', async () => {
     const { result } = mount('/venues/new', '', []);
+    // The form waits for Finance's pricing defaults, so their arrival never resets an edit.
+    expect(result.current.editor.loading).toBe(true);
+    await waitFor(() => expect(result.current.editor.loading).toBe(false));
     const { editor } = result.current;
 
     expect(editor.isEdit).toBe(false);
     expect(editor.venue).toBeNull();
-    expect(editor.loading).toBe(false);
     expect(editor.form.getValues('categories')).toEqual([]);
     expect(editor.config.category_limit).toBe(Number.MAX_SAFE_INTEGER);
+    // A new venue follows the default for both switches, showing the default's position.
+    expect(editor.form.getValues('pricing_inclusion')).toEqual({
+      venue_gst_inclusive: { follow: true, included: true },
+      venue_commission_inclusive: { follow: true, included: true },
+    });
+  });
+
+  it("opens the venue's own pricing switches, a followed one showing Finance's default", async () => {
+    const { result } = await loadedEdit([]);
+
+    // The fixture: GST follows (the default is inside the price), the commission is set on top.
+    await waitFor(() =>
+      expect(result.current.editor.form.getValues('pricing_inclusion')).toEqual({
+        venue_gst_inclusive: { follow: true, included: true },
+        venue_commission_inclusive: { follow: false, included: false },
+      }),
+    );
   });
 
   it('hydrates the form from the stored venue, one row per category', async () => {

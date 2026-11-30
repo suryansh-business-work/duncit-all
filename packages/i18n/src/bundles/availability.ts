@@ -767,6 +767,10 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       agreedTerms: 'Agreed terms',
       venuePayout: 'Venue receives',
       duncitFee: 'Duncit fee on top',
+      // A booking whose Duncit fee sits inside the agreed price (venue-offer pricing switches).
+      duncitFeeIncluded: 'Duncit fee included',
+      gstIncluded: 'The venue’s GST, if it charges any, is inside the agreed price.',
+      gstOnTop: 'The venue’s GST, if it charges any, is added on top of the agreed price.',
       hostTotal: 'Host pays',
       termsPending: 'Waiting for the venue',
       // Completing a pod whose venue was free: it is owed nothing, so a bill proves only extras.
@@ -784,12 +788,62 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       cleaningFee: 'Cleaning fee {amount}',
       petFee: 'Pet fee {amount}, only when pets come',
       deposit: 'Refundable deposit {amount}, settled at the venue',
-      gst: 'GST is added to the venue’s price',
+      gst: 'This venue charges GST on its price',
       none: 'This venue sets no minimums or extra fees.',
       pickForPod: 'Pick This Venue for Pod',
       // Native names the screen when the host lands on Create Pod from the button.
       pickForPodHint: 'Opens Create Pod with this venue and a physical pod already chosen.',
       loadFailed: 'Could not load this venue’s fees and minimum spend.',
+      // Venue Details, instead of the button, when the venue hosts none of the host's categories.
+      notForYourCategories: 'This venue doesn’t host any of your categories, so you can’t pick it for a pod.',
+      // Green badge on a Venues list card the host may pick.
+      fitsCategory: 'Fits your category',
+      // Venues list toggle: show only the venues the host may pick.
+      onlyMyCategories: 'Only my categories',
+    },
+    // Venue-offer pricing switches (@duncit/utils venue-pricing-inclusion): do
+    // offered prices already include the venue's GST and Duncit's commission?
+    // Finance's default, a venue's own and a host's own — every surface says
+    // them the same way.
+    pricingInclusion: {
+      title: 'Venue offer pricing',
+      introDefault: 'Used for every venue offer when neither the host nor the venue has its own setting.',
+      introVenue:
+        'Whether prices offered for this venue already include its GST and Duncit’s commission. A host’s own setting wins for the offers they send.',
+      introHost:
+        'Whether the prices you offer venues already include the venue’s GST and Duncit’s commission. Your setting wins over the venue’s.',
+      gst: {
+        label: 'Venue GST included in the price',
+        // The switch's name on a read-only summary (record cards, review panels).
+        short: 'Venue GST',
+        info: 'Why this setting: a venue that charges GST pays it to the government out of what it is paid. On, the offered price already holds that GST, so the pod pays exactly the price offered. Off, the GST is added on top of the offered price, so the pod pays more.',
+        hintOn: 'On: the offered price already includes the venue’s GST.',
+        hintOff: 'Off: the venue’s GST is added on top of the offered price.',
+      },
+      commission: {
+        label: 'Duncit commission included in the price',
+        short: 'Duncit commission',
+        info: 'Why this setting: Duncit keeps a commission on every venue booking. On, it comes out of the offered price and the venue receives the rest, so the pod pays exactly the price offered. Off, it is added on top and the venue receives the whole offered price.',
+        hintOn: 'On: Duncit’s commission comes out of the offered price.',
+        hintOff: 'Off: Duncit’s commission is added on top of the offered price.',
+      },
+      followDefault: 'Follow Duncit’s default ({value})',
+      followVenue: 'Follow the venue’s setting (Duncit’s default: {value})',
+      included: 'included',
+      onTop: 'on top',
+      infoLabel: 'Why this setting?',
+      appliesNote: 'Changes apply to new offers. Offers already sent or agreed keep their price.',
+      save: 'Save pricing',
+      saved: 'Pricing settings saved',
+      saveFailed: 'Could not save the pricing settings. Please try again.',
+      loadFailed: 'Could not load the pricing settings. Please try again.',
+      // A stored switch on a read-only summary (@duncit/utils pricingInclusionValueKey).
+      summary: {
+        included: 'Included in the price',
+        onTop: 'Added on top',
+        followsDefault: 'Follows Duncit’s default',
+        followsVenue: 'Follows the venue’s setting',
+      },
     },
     upcomingBookings: {
       title: 'Upcoming bookings',

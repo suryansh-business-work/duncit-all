@@ -148,7 +148,7 @@ export const APP_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'App: Public Host Page',
     description:
-      'The public host page at /hosts/:handle (mWeb HostPage, no sign-in): publicUserProfile resolves the @username or user id, and only an account with is_host renders - name, photo, bio, "Pods by <name>" rails and reels, with a copy-link button. A pod tap sends a signed-out visitor to login carrying the pod (AuthPodBanner). Native has no public host screen.',
+      'The public host page at /hosts/:handle (mWeb HostPage, no sign-in): publicUserProfile resolves the @username or user id, and only an account with is_host renders - name, photo, bio, "Pods by <name>" rails and reels, with a copy-link button. A pod tap sends a signed-out visitor to login carrying the pod (AuthPodBanner). Native renders the same page as HostPage (linking path hosts/:handle), so a host link opened with the app installed lands on it rather than Not Found. The host opening their own page sees it as visitors do, with the note "This is your page" and no "Request an event" card.',
     sub_flows: [
       {
         name: 'Signed-out visitor opens /hosts/:handle',
@@ -173,6 +173,17 @@ export const APP_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Signed in as a user the host has blocked, open the host\'s page', 'publicUserProfile returns null for a blocker, so "This host page is not available." shows'],
           ['Open a valid host page while the profile query fails (offline)', 'The error state "We couldn\'t load this page. Please try again." shows with a "Retry" button'],
           ['Restore the network and tap "Retry"', 'The query refetches and the host page renders'],
+        ],
+      },
+      {
+        name: 'The host opens their own published page, signed in (mWeb and native)',
+        description: 'Host Options > Publish Your Host Page > Open link, signed in as that host: the page opens (never Not Found) on mWeb and in the app, with the owner note and no request card.',
+        steps: [
+          ['Signed in as an approved HOST, open their link duncit.com/<code> on mWeb', 'It redirects to /hosts/<username> and the host page renders with their name and pods - not "Page not found" and not "This host page is not available."'],
+          ['Read the top of the page', 'A blue note "This is your page" says "This is how visitors see your host page. They can book your pods from here." (data-testid own-public-page-notice)'],
+          ['Open the page when the host has nothing coming up', 'The empty state shows but no "Request an event" card - a host cannot request an event of themselves'],
+          ['On a phone with the Duncit app installed, open the same link', 'The app opens on the HostPage screen (path hosts/:handle) with the same note - not the Not Found screen'],
+          ['Sign in as a different member and open the same link', 'No owner note; with nothing coming up the "Request an event" card is offered'],
         ],
       },
     ],
@@ -636,6 +647,18 @@ export const APP_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Open the poster’s VENUE_PAGE short link instead', 'It lands on the venue page and page_scans goes up while table_scans does not'],
           ['Download the table label for a venue with offers_food off', 'The label carries the venue page link (VENUE_PAGE), not a VENUE_MENU link'],
           ['Turn offers_food off on a venue whose VENUE_MENU link was already printed, then open that link', 'The VENUE_MENU resolver returns no destination, because it needs an APPROVED, active venue with offers_food on'],
+        ],
+      },
+      {
+        name: 'The owner opens their own venue page, signed in (mWeb and native)',
+        description: 'The venue owner opening their published link sees the page as guests do (never Not Found), with the owner note, no cart and no "Request an event". placeVenueFoodOrder from the owner is refused with FOOD_ORDER_OWN_VENUE, so an older app that still shows the cart cannot pay either.',
+        steps: [
+          ['Signed in as the owner of an approved food venue, open its published link on mWeb', 'The venue page renders with the venue name - not "Venue not found" - and a blue note "This is your page": "This is how visitors see your venue. They can order and pay here; you cannot order from your own venue."'],
+          ['Look at the Menu tab and open a dish', 'The dishes and prices show but there is no Add control, no quantity stepper and no floating cart button, on the menu or on the dish page'],
+          ['Open the Events tab when nothing is coming up', 'No "Request an event" card is offered to the owner'],
+          ['Open the same venue in the native app as the owner', 'The same note shows and the menu has no Add control or cart button'],
+          ['As the owner, call placeVenueFoodOrder for their own venue with one item, name, phone and a fresh client_key', 'GraphQL error code FOOD_ORDER_OWN_VENUE "You cannot order from your own venue". No VenueFoodOrder and no Razorpay order is created'],
+          ['Sign in as a different member and open the same venue', 'No owner note; Add controls and the cart work and the order can be paid'],
         ],
       },
     ],

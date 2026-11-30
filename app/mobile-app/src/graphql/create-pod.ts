@@ -61,6 +61,11 @@ export const CreatePodOptionsDocument = gql(`
       }
       offer_min_spend
       offer_free_booking
+      venue_categories {
+        super_category_id
+        category_id
+        sub_category_id
+      }
       cover_image_url
       city
       locality

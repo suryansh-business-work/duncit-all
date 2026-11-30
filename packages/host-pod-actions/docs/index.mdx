@@ -378,7 +378,11 @@ no slot-price choice. Above the split it shows the **agreed terms** (`venue_agre
 surface ships — `labels.agreedTerms`) and the bill lines from `@duncit/utils`' `buildVenueBillLines`:
 who came, the guests a per-guest booking is paid for (`venue_pax`, never fewer than
 `venue_min_guests`), the agreed amount, the bill uploaded, the extra charges and the venue total —
-all of them the server's figures, drawn by `@duncit/ui`'s `VenueBillSummary`.
+all of them the server's figures, drawn by `@duncit/ui`'s `VenueBillSummary`. When the booking was
+priced with Duncit's fee inside it (`venue_commission_inclusive`, frozen by the venue-offer pricing
+switches) a line under them says the fee comes out of the agreed amount and of any extra charges
+(`labels.shareVenueFeeIncluded`); `false` says nothing, because a booking made before the switches
+reads `false` too and is settled as it always was.
 
 Submitting creates the payout releases PENDING: nothing reaches a wallet until Finance approves
 the request on its Payment Release page, and the dialog says so through `notifySuccess`.

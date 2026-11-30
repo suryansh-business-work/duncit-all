@@ -26,8 +26,12 @@ const h = vi.hoisted(() => ({
   prefill: { data: undefined as unknown, loading: false, error: undefined as unknown },
   prefillOpts: undefined as unknown,
   quote: { data: undefined as unknown, loading: false, error: undefined as unknown },
-  quoteOpts: undefined as undefined | { skip: boolean; variables: { venue_id: string; offer: unknown } },
+  quoteOpts: undefined as undefined | { skip: boolean; variables: { venue_id: string; offer: unknown; host_user_id?: string } },
+  /** The signed-in account the quote is priced for (its venue-offer pricing switches). */
+  me: undefined as undefined | { user_id: string },
 }));
+
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: h.me }) }));
 
 vi.mock('@apollo/client/react', async (orig) => ({
   ...(await orig<object>()),
@@ -67,6 +71,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   h.prefill = { data: undefined, loading: false, error: undefined };
   h.quote = { data: undefined, loading: false, error: undefined };
+  h.me = { user_id: 'host-1' };
 });
 afterEach(() => vi.useRealTimers());
 
@@ -346,6 +351,20 @@ describe('useOfferQuote', () => {
     expect(result.current.loading).toBe(false);
     expect(h.quoteOpts?.skip).toBe(false);
     expect(h.quoteOpts?.variables.venue_id).toBe('v1');
+    // Priced by the signed-in host's own venue-offer pricing switches.
+    expect(h.quoteOpts?.variables.host_user_id).toBe('host-1');
+  });
+
+  it('leaves the host out while the account is not known, so the venue’s switches price the offer', async () => {
+    vi.useFakeTimers();
+    h.me = undefined;
+    h.quote = { data: { venueOfferQuote: { ok: true, quote: { total: 1000 }, quote_min: null, message: null } }, loading: false, error: undefined };
+    const { result } = formHook(completeOffer);
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(result.current.quote).toEqual({ total: 1000 });
+    expect(h.quoteOpts?.variables.host_user_id).toBeUndefined();
   });
 
   it('prices the minimum at the quote itself when the server prices no minimum, and a missing quote as none', async () => {

@@ -16,7 +16,8 @@ and every write is only a *proposal* until a permitted person approves it
 |---|---|
 | `access/` | Level from roles (`intelLevel`), `requireIntel(ctx, level)`, the same for REST routes. |
 | `settings/` | One settings document, sections merged over defaults, Zod-validated saves with a revision (no lost updates). `access` and `security` are Super Admin only. |
-| `connectors/` | MongoDB, MCP, Slack, Gmail, GitHub drivers (`test` + `sync`). **Credentials are never stored on a connector**; `intel.connectorEntry` resolves them: a named Tech portal entry (`intel.credentials`, categories `MONGODB`, `MCP_SERVER`, `GMAIL`, `SLACK`, `GITHUB`), or a reserved `env_entry_id` (`intel.builtin`) — `server` = this server's own database (its `MONGO_URI`, environment fixed to the server's), `duncit` = this server's own MCP run in-process, `oauth` = a Gmail account connected with Google (`config.account_id`). A new Atlas / self-deployed database typed in the form is tried, then saved as a Tech portal `MONGODB` entry (`mongo.newConnection`). |
+| `connectors/` | MongoDB, MCP, Slack, Gmail, GitHub drivers (`test` + `sync`). **Credentials are never stored on a connector**; `intel.connectorEntry` resolves them: a named Tech portal entry (`intel.credentials`, categories `MONGODB`, `MCP_SERVER`, `GMAIL`, `SLACK`, `GITHUB`), or a reserved `env_entry_id` (`intel.builtin`) — `production` / `staging` = a built-in database (`server` is the older id for this server's own), `duncit` = this server's own MCP run in-process, `oauth` = a Gmail account connected with Google (`config.account_id`). Databases are never typed into Intel. |
+| `connectors/intel.autoConnect` | **Connected automatically, nothing to add in Settings**: every database this server can reach and Duncit MCP get one connector the first time Intel looks (boot reconcile, Settings, source cards, a chat turn). All over the server's own `MONGO_URI`. Production server: Duncit production (`test`), Duncit staging (`DATA_CLONE_TARGET_DB`), Lite production (`LITE_MONGO_DB_NAME`) and Lite staging (`STAGING_LITE_MONGO_DB_NAME`; needs the grant in `infra/mongo/README.md`). Staging server: its two staging databases only — it never reaches production. E-commerce has no database of its own: its `store*` / `product*` collections are in Duncit's. Databases start **read-only with no collection permitted** (deny by default); Duncit MCP starts on. Built-in cards are edited or switched off, never deleted, and their database name and environment are fixed (`intelConnector.input`). |
 | `connectors/gmail` | `gmailAccount.*`: Connect with Google (read-only scope) through the Tech portal's Google OAuth client and Mail Automation's registered callback (`/gmail/oauth/callback`, routed by the signed state's purpose). One connector per mailbox (BOTH); refresh tokens sealed at rest; disconnect deletes the index and revokes the grant. |
 | `connectors/mongo` | Pooled connections per entry; reads capped (50 rows, 10 s) and redacted; `mongo.safety` refuses code-running operators, write stages, `$lookup` outside permitted collections and filterless updates/deletes. |
 | `connectors/mcp` | `mcp.builtin`: Duncit MCP in-process — tools run as the signed-in person through the MCP pipeline (`runToolCall`, resolver RBAC, MCP activity log), no token or consent; searched per person, WRITE/DESTRUCTIVE still go to Intel approvals (executed as the approver). Remote servers: Streamable-HTTP client, SSRF guard (HTTPS, host allow-list, public DNS only), tool classification READ / WRITE / DESTRUCTIVE (admin override wins), injected tool descriptions withheld. |
@@ -52,13 +53,13 @@ and every write is only a *proposal* until a permitted person approves it
 ## Manual setup after the first deploy
 
 1. DNS A records for `intel.duncit.com` and `staging.intel.duncit.com` → the VPS.
-2. Tech › Environment: `MONGODB` entries only for databases other than this server's own
-   (that one is built in; Atlas / self-deployed ones can also be added from Intel),
-   `MCP_SERVER` only for MCP servers other than Duncit's (built in), Google OAuth with the
+2. Tech › Environment: `MONGODB` entries only for databases other than production and staging
+   (those are built in), `MCP_SERVER` only for MCP servers other than Duncit's (built in), Google OAuth with the
    `gmail.readonly` scope enabled for Connect with Google, and use/create `SLACK`
    (bot scopes `channels:history`, `groups:history`, `channels:read`, `groups:read`,
    `users:read`) and `GITHUB` (repo read; optional `webhook_secret`).
 3. Admin › Portal Access: give people `INTEL_USER` / `INTEL_MANAGER`.
-4. Intel › Settings: add connectors (built-in source preselected, or an entry by name), test, sync;
+4. Intel › Settings › Database: pick the collections Intel may read on the Production and Staging
+   cards (none are allowed until you do). Add other connectors by Tech portal entry name, test, sync;
    Gmail › Connect with Google for each mailbox. Staging sets `INTEL_URL` in compose (where
    Google returns the browser); production uses the compiled-in `https://intel.duncit.com`.

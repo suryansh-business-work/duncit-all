@@ -37,9 +37,7 @@ function Pulse({ children }: Readonly<{ children: ReactNode }>) {
       .then((reduce) => {
         if (!reduce && !stopped) loop.start();
       })
-      .catch((error: unknown) =>
-        logs.mobileApp.warn('crm-app/Skeleton', 'reduceMotion', { error }),
-      );
+      .catch((error: unknown) => logs.crmApp.warn('crm-app/Skeleton', 'reduceMotion', { error }));
     return () => {
       stopped = true;
       loop.stop();

@@ -1,5 +1,12 @@
+// FFmpeg is a dependency check the test pins; the real binary is never spawned here.
+jest.mock('@modules/crm/marketing/social/social.media.frames', () => ({
+  ...jest.requireActual('@modules/crm/marketing/social/social.media.frames'),
+  ffmpegAvailable: jest.fn(),
+}));
+
 import mongoose from 'mongoose';
 import { parse } from 'graphql';
+import { ffmpegAvailable } from '@modules/crm/marketing/social/social.media.frames';
 import type { McpCategoryKey } from '../../catalog/categories';
 import { ToolInputError } from '../../execute/validate';
 import { META_CONFIRM, META_GUARD, META_REASON } from '../../mcp.constants';
@@ -8,7 +15,10 @@ import type { McpTool } from '../../tools/tool.types';
 import { buildFixtureCatalog, settings, toolContext, toolNamed } from './fixtures';
 
 const catalog = buildFixtureCatalog();
+const TOOLS = catalog.tools.length;
+const ffmpeg = ffmpegAvailable as jest.Mock;
 const pod = toolNamed(catalog, 'pods_pod');
+const pictures = toolNamed(catalog, 'marketing_get_social_post_media');
 const join = toolNamed(catalog, 'pods_join_free_pod');
 const remove = toolNamed(catalog, 'pods_delete_pod');
 const whoami = toolNamed(catalog, 'mcp_whoami');
@@ -30,19 +40,29 @@ afterAll(() => {
 });
 beforeEach(() => {
   connectionState = mongoose.ConnectionStates.connected;
+  ffmpeg.mockReset().mockResolvedValue(true);
 });
 
 describe('runSelfTest', () => {
   it('passes every check on a well-formed catalog', () => {
     const results = runSelfTest(catalog, catalog.tools);
     expect(results.map((result) => [result.id, result.ok, result.checked])).toEqual([
-      ['names', true, 35],
-      ['descriptions', true, 35],
-      ['parameters', true, 35],
+      ['names', true, TOOLS],
+      ['descriptions', true, TOOLS],
+      ['parameters', true, TOOLS],
       ['operations', true, 13],
-      ['served', true, 35],
+      ['served', true, TOOLS],
+      ['media', true, 3],
     ]);
     expect(results.every((result) => result.failures.length === 0)).toBe(true);
+  });
+
+  it('catches a picture tool that writes, needs a yes, or is not offered on the gateway and the Marketing connector', () => {
+    expect(failuresOf([{ ...pictures, risk: 'WRITE' } as McpTool], 'media')).toEqual(['marketing_get_social_post_media: must be read-only and need no confirmation']);
+    expect(failuresOf([{ ...pictures, confirm: true } as McpTool], 'media')).toEqual(['marketing_get_social_post_media: must be read-only and need no confirmation']);
+    expect(failuresOf([{ ...pictures, listedOn: ['marketing'] } as McpTool], 'media')).toEqual([
+      'marketing_get_social_post_media: not offered on the gateway and the Marketing connector',
+    ]);
   });
 
   it('catches an invalid tool name and a name used twice', () => {
@@ -106,16 +126,34 @@ describe('mcp_self_test', () => {
     expect(selfTestTool).toMatchObject({ risk: 'READ', confirm: false, listedOn: ['*'] });
   });
 
-  it('passes all seven checks on a healthy server', async () => {
+  it('passes all nine checks on a healthy server', async () => {
     const report = await selfTest();
-    expect(report).toMatchObject({ ok: true, passed: 7, failed: 0, tools_tested: 35 });
-    expect(report.checks.map((check) => check.id)).toEqual(['names', 'descriptions', 'parameters', 'operations', 'served', 'settings', 'database']);
+    expect(report).toMatchObject({ ok: true, passed: 9, failed: 0, tools_tested: TOOLS });
+    expect(report.checks.map((check) => check.id)).toEqual(['names', 'descriptions', 'parameters', 'operations', 'served', 'media', 'settings', 'database', 'ffmpeg']);
   });
 
-  it('tests only one category when asked', async () => {
+  it('tests only one category when asked, and asks for FFmpeg only for marketing', async () => {
     const report = await selfTest({ category: 'finance' });
     expect(report.tools_tested).toBe(3);
     expect(checkOf(report.checks, 'operations').checked).toBe(3);
+    expect(report.checks.map((check) => check.id)).not.toContain('ffmpeg');
+    expect(ffmpeg).not.toHaveBeenCalled();
+    const marketing = await selfTest({ category: 'marketing' });
+    expect(checkOf(marketing.checks, 'media').checked).toBe(3);
+    expect(checkOf(marketing.checks, 'ffmpeg').ok).toBe(true);
+  });
+
+  it('fails the FFmpeg check when FFmpeg does not run, so video stills would fail', async () => {
+    ffmpeg.mockResolvedValue(false);
+    const report = await selfTest();
+    expect(checkOf(report.checks, 'ffmpeg')).toEqual({
+      id: 'ffmpeg',
+      label: 'FFmpeg answers (video stills)',
+      ok: false,
+      checked: 1,
+      failures: ['FFmpeg did not run on this server'],
+    });
+    expect(report.ok).toBe(false);
   });
 
   it('flags a switched-off tool that does not exist', async () => {
@@ -127,7 +165,7 @@ describe('mcp_self_test', () => {
       checked: 2,
       failures: ['pods_gone: no such tool'],
     });
-    expect(report).toMatchObject({ ok: false, passed: 6, failed: 1 });
+    expect(report).toMatchObject({ ok: false, passed: 8, failed: 1 });
   });
 
   it('fails the database check when MongoDB is not connected', async () => {

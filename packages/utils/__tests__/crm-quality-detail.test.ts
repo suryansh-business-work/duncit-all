@@ -25,6 +25,9 @@ describe('crm quality detail', () => {
     expect(Object.keys(CRM_QUALITY_STATUS_TONE)).toEqual(Object.keys(CRM_QUALITY_STATUS_KEY));
     expect(Object.keys(CRM_GATE_TONE)).toEqual(Object.keys(CRM_GATE_KEY));
     expect(CRM_AUTO_CHECK_KEY.GOOGLE_MAPS_LISTING).toBe('crm.leadQuality.autoGoogleMaps');
+    // The Social Intelligence checks read from the profile's recent posts (Lead Quality V2).
+    expect(Object.keys(CRM_AUTO_CHECK_KEY)).toHaveLength(17);
+    expect(CRM_AUTO_CHECK_KEY.INSTAGRAM_EVENT_POSTS).toBe('crm.leadQuality.autoInstagramEventPosts');
     expect(Object.keys(CRM_VIA_KEY)).toEqual(['MANUAL', 'MCP', 'SYSTEM', 'AI']);
     expect(CRM_QUALITY_TRIGGER_KEY.CONFIG_PUBLISH).toBe('crm.leadQualityTab.triggerConfigPublish');
   });

@@ -298,8 +298,8 @@ const MONITORING_TABLE_CONFIG: TableEntityConfig = {
   defaultSort: { created_at: -1 },
 };
 
-/** Owner id to display name for the User/Entity column, in one round trip. */
-async function resolveEntities(ids: string[]): Promise<Map<string, string>> {
+/** Owner id to display name for the User/Entity column, in one round trip. Shared with the Uploads portal. */
+export async function resolveEntities(ids: string[]): Promise<Map<string, string>> {
   const valid = [...new Set(ids)].filter((id) => mongoose.isValidObjectId(id));
   if (!valid.length) return new Map();
   const users = await UserModel.find({ _id: { $in: valid } })
@@ -363,6 +363,46 @@ export const mediaScanService = {
     } catch (err) {
       logs.server.error('aiMonitoring', 'record', { error: err, msg: 'record failed' });
     }
+  },
+
+  /**
+   * Check an image again on an operator's say-so (Uploads portal). Unlike
+   * `record` it ignores the surface's monitoring switch — somebody asked for
+   * this one — while the AI feature switch and a missing key still end the
+   * check as SKIPPED. The row is written first and returned; the verdict lands
+   * on it when the model answers.
+   */
+  async rescan(input: {
+    url: string;
+    fileName?: string;
+    folder?: string;
+    surface?: string;
+    userId?: string | null;
+  }): Promise<IMediaScanLog> {
+    const log = await MediaScanLogModel.create({
+      url: input.url,
+      file_name: input.fileName ?? '',
+      folder: input.folder ?? '',
+      surface: input.surface ?? '',
+      user_id: input.userId ?? undefined,
+      status: 'PENDING',
+      action: 'NONE',
+      summary: 'Queued for AI review.',
+    });
+    reviewImageWithAi(log).catch(() => undefined);
+    return log;
+  },
+
+  /** The latest check of each URL, in one query — the Uploads portal's AI audit column. */
+  async latestByUrls(urls: string[]): Promise<Map<string, IMediaScanLog>> {
+    const wanted = [...new Set(urls.filter(Boolean))];
+    if (!wanted.length) return new Map();
+    const rows = await MediaScanLogModel.aggregate<{ _id: string; log: IMediaScanLog }>([
+      { $match: { url: { $in: wanted } } },
+      { $sort: { url: 1, created_at: -1 } },
+      { $group: { _id: '$url', log: { $first: '$$ROOT' } } },
+    ]);
+    return new Map(rows.map((row) => [row._id, row.log]));
   },
 
   /** AI Portal > AI Monitoring > Logs — server-side page over the check history. */

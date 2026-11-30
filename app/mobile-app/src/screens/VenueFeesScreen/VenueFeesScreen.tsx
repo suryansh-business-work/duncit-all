@@ -3,6 +3,7 @@ import { Spinner, Text, YStack } from 'tamagui';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSwitcher } from '@/components/studio';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { VenuePricingInclusionCard } from '@/components/pricing-inclusion';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useVenuesWithSettings } from '@/hooks/useVenuesWithSettings';
 import { BookingOffersCard } from './BookingOffersCard';
@@ -12,8 +13,9 @@ import { VenueFeesCard } from './VenueFeesCard';
  * Fees & Minimum Spend — the Tamagui twin of mWeb's /venues/fees and the
  * Partners console page (rule 27): the venue's one pricing setup for the venue
  * the switcher picked — its booking offers and minimum spend (the rules a
- * host's offer must meet), then the fees, deposit and GST added to the price.
- * Each part saves on its own.
+ * host's offer must meet), then the fees, deposit and GST added to the price,
+ * then whether an offered price already holds the venue's GST and Duncit's
+ * commission (its own offer pricing switches). Each part saves on its own.
  */
 export function VenueFeesScreen() {
   const { t } = useTranslation();
@@ -48,6 +50,7 @@ export function VenueFeesScreen() {
             <YStack key={venue.id} gap={20}>
               <BookingOffersCard venue={venue} onSaved={refetch} />
               <VenueFeesCard venueId={venue.id} regular={venue.settings.operating_hours} />
+              <VenuePricingInclusionCard venueId={venue.id} own={venue} onSaved={refetch} />
             </YStack>
           ) : null}
         </YStack>

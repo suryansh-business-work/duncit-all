@@ -128,6 +128,7 @@ export const POD_SETTLEMENT_PREVIEW = gql`
       venue_pax
       venue_agreed_model
       venue_agreed_rate
+      venue_commission_inclusive
       has_venue
       paying_attendees
       attended_seats

@@ -23,6 +23,8 @@ export function useThemeColors() {
     /** Text or an icon on a solid `danger` fill. */
     onDanger: theme.onDanger?.val as string,
     success: theme.success?.val as string,
+    /** Text or an icon on a solid `success` fill. */
+    onSuccess: theme.onSuccess?.val as string,
     warning: theme.warning?.val as string,
     info: theme.info?.val as string,
     onPrimary: theme.onPrimary?.val as string,

@@ -101,7 +101,7 @@ export function CallSetupSection({
       <DuncitButton
         label={call.starting ? t('crm.call.starting') : t('crm.call.startCall')}
         onPress={() =>
-          fireAndForget(call.start(), logs.mobileApp, 'crm-app/CallSetupSection', 'start')
+          fireAndForget(call.start(), logs.crmApp, 'crm-app/CallSetupSection', 'start')
         }
         disabled={!ready}
         loading={call.starting}

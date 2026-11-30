@@ -265,6 +265,11 @@ export interface IVenue extends Document {
   // page; 0 on either falls back to the global default_venue_* at settlement.
   venue_share_pct: number;
   venue_commission_pct: number;
+  // Venue-offer pricing switches (finance/pricingInclusion): does a price
+  // offered for this venue already include its GST / Duncit's commission?
+  // null = follow Finance › Default Deductions; a host's own switch wins.
+  venue_gst_inclusive: boolean | null;
+  venue_commission_inclusive: boolean | null;
   // Venue Settings (operating hours, weekly-off, holidays) + booking rules.
   settings: IVenueSettings;
   /** The venue's own pricing (Venue Pricing Module); `model: null` = not set up, not bookable. */
@@ -505,6 +510,8 @@ const venueSchema = new Schema<IVenue>(
     tags: { type: [String], default: [] },
     venue_share_pct: { type: Number, default: 0, min: 0, max: 100 },
     venue_commission_pct: { type: Number, default: 0, min: 0, max: 100 },
+    venue_gst_inclusive: { type: Boolean, default: null },
+    venue_commission_inclusive: { type: Boolean, default: null },
     settings: { type: venueSettingsSchema, default: () => ({}) },
     pricing: { type: venuePricingSchema, default: () => ({}) },
     host_requests_limit_override: { type: Number, default: null, min: 0 },

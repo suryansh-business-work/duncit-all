@@ -170,6 +170,22 @@ export function publicPageHeadlineKey(kind: PublicPageKind, offersFood: boolean)
   return offersFood ? 'publicPage.poster.venueFoodHeadline' : 'publicPage.poster.venueHeadline';
 }
 
+/**
+ * Whether the signed-in viewer is the one a public page belongs to — the venue's
+ * owner on its venue page, the host on their host page. The owner sees the page
+ * as visitors do, minus what a visitor does there: nobody orders food from, pays
+ * or requests an event of themselves. Signed out (or still loading) is never the
+ * owner, so a visitor never loses an action to a missing id.
+ */
+export function isOwnPublicPage(viewerId: string | null | undefined, ownerId: string | null | undefined): boolean {
+  return !!viewerId && !!ownerId && viewerId === ownerId;
+}
+
+/** The note an owner reads on their own public page, saying why its actions are off. */
+export function ownPublicPageNoticeKey(kind: PublicPageKind): string {
+  return kind === 'HOST' ? 'publicPage.owner.hostNotice' : 'publicPage.owner.venueNotice';
+}
+
 /** A file name for the saved QR image, named like the poster. */
 export const publicPageQrFileName = (title: string): string => `${fileSlug(title)}-qr.png`;
 

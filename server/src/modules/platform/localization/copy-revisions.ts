@@ -507,4 +507,24 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   ],
   // Employees can now ask for a salary-account change themselves (Employee › Bank account).
   "hrEmployee.self.bankHint": ["To change your bank details, contact HR."],
+  // A venue's GST can sit inside the offered price now (venue-offer pricing switches), not always on top.
+  "availability.hostTerms.gst": ["GST is added to the venue’s price"],
+  // The Admin/Partners pod form's offer amount: GST and Duncit's fee may be inside it now.
+  "podForm.offer.rateHint": ["The venue's price rules, fees and GST are added on top, with Duncit's fee."],
+  // A venue bill's extra charges carry Duncit's fee inside or on top, as the booking was priced.
+  "shell.venueBill.extraHint": [
+    "Anything the venue charged beyond the agreed amount. Paid on top, with Duncit's fee, once Finance approves it against the bill.",
+  ],
+  "mweb.venueBill.extraHint": [
+    "Anything the venue charged beyond the agreed amount. Paid on top, with Duncit's fee, once Finance approves it against the bill.",
+  ],
+  // Create Pod (mWeb + native) says the same as the pod form now.
+  "mweb.createPod.offer.rateHint": ["The venue's price rules, fees and GST are added on top, with Duncit's fee."],
+  // Intel connects production, staging and Duncit MCP by itself; databases are no longer typed in.
+  "intel.settings.connectors.connectionHint.MONGODB": [
+    "This server’s own database is picked for you. Add MongoDB Atlas or a self-deployed database for anything else.",
+  ],
+  "intel.settings.connectors.connectionHint.MCP": [
+    "Duncit MCP is this server’s own: no token, and tools run as each person with their own permissions.",
+  ],
 };

@@ -146,6 +146,8 @@ export const VENUE_PRICING_BUNDLE: NestedCatalogue = {
       pickWindow: 'Pick a start and end time to see the price.',
       failed: "We couldn't price this booking. Please try again.",
       feeNote: "You receive exactly your price (plus GST if you charge it). Duncit's fee is added on top and paid from the host's share.",
+      feeNoteIncluded:
+        'The host pays the price shown. What is listed under “Already in the total” comes out of it, and you receive the rest. Change this under Venue offer pricing on Fees & Minimum Spend.',
     },
     breakdown: {
       basePerPax: '{pax} guests × {rate}',
@@ -161,6 +163,12 @@ export const VENUE_PRICING_BUNDLE: NestedCatalogue = {
       duncitFee: "Duncit fee {pct}% (added on top, paid from the host's share)",
       total: 'Total',
       deposit: 'Refundable deposit, paid at the venue',
+      // A quote whose price already holds the venue's GST and/or Duncit's fee
+      // (the venue-offer pricing switches): the price, then what is inside it.
+      quotedPrice: 'Quoted price',
+      includedTitle: 'Already in the total',
+      gstIncluded: 'GST {pct}%, included in the price',
+      duncitFeeIncluded: 'Duncit fee {pct}%, included in the price',
     },
     calendar: {
       title: 'Price calendar',

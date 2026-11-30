@@ -101,7 +101,7 @@ async function attempt(
       }));
       return 'drop';
     }
-    logs.mobileApp.warn('crm-app/recording-queue', 'attach', {
+    logs.crmApp.warn('crm-app/recording-queue', 'attach', {
       error,
       msg: 'Recording upload failed; it is retried on the next sync',
     });

@@ -221,7 +221,8 @@ describe('proposal edges', () => {
     const sent = await svc.send(ownerId, toHost());
     await svc.respond(hostId, sent.id, true);
     const priced = await svc.windowQuote(hostId, sent.id, proposal());
-    expect(priced).toMatchObject({ ok: true, message: null, quote: { model: 'FLAT', venue_payout: 2000, confirmed_at: null } });
+    // The host's pricing switches (Finance's default here): Duncit's 10% inside the ₹2,000.
+    expect(priced).toMatchObject({ ok: true, message: null, quote: { model: 'FLAT', quoted_price: 2000, venue_payout: 1800, total: 2000, confirmed_at: null } });
     expect(await svc.windowQuote(hostId, sent.id, proposal(3, { rate: 0 }))).toMatchObject({ ok: false, quote: null });
     expect(await codeOf(svc.windowQuote(ownerId, sent.id, proposal()))).toBe('FORBIDDEN');
   });

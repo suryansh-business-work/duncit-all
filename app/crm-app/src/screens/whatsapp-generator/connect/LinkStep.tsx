@@ -92,7 +92,7 @@ export function LinkStep({ connection, wa, onBack }: Readonly<Props>) {
           )
         }
         onPress={() =>
-          fireAndForget(wa.start(stalled), logs.mobileApp, 'crm-app/WhatsAppConnect', 'connect')
+          fireAndForget(wa.start(stalled), logs.crmApp, 'crm-app/WhatsAppConnect', 'connect')
         }
         disabled={wa.busy}
         fullWidth

@@ -261,6 +261,8 @@ export {
   type GigJobSchemaValues,
 } from './gig-job';
 
+export { pricingInclusionSchema, type PricingInclusionSchemaValues } from './pricing-inclusion';
+
 export {
   BOOKING_OFFER_LIMITS,
   MIN_BUSINESS_MODELS,

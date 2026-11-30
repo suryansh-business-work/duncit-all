@@ -96,6 +96,20 @@ export const LEAD_QUALITY_DETAILS = parse(/* GraphQL */ `
         actor {
           name
         }
+        provider
+        method
+        confidence
+        sources
+        source_published_at
+        expires_at
+        conflict
+      }
+      completeness_pct
+      intel_checked_at
+      diagnostics {
+        code
+        message
+        retryable
       }
     }
   }

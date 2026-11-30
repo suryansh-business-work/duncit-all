@@ -64,6 +64,19 @@ describe('AutoRepliesTab', () => {
     expect(screen.queryByTestId('auto-replies-approval')).not.toBeInTheDocument();
   });
 
+  it('explains what rules never do in a note that can be closed for good', async () => {
+    const { unmount } = renderTab();
+    const intro = screen.getByTestId('page-intro');
+    expect(intro).toHaveTextContent('Rules that answer people who write first');
+    fireEvent.click(within(intro).getByRole('button', { name: 'Hide this note' }));
+    expect(screen.queryByTestId('page-intro')).not.toBeInTheDocument();
+    await screen.findAllByTestId('table-row');
+    unmount();
+    renderTab();
+    await screen.findAllByTestId('table-row');
+    expect(screen.queryByTestId('page-intro')).not.toBeInTheDocument();
+  });
+
   it('notes Approvals when replies wait for a yes, and nothing extra when they go straight out', async () => {
     const { unmount } = renderWithProviders(<AutoRepliesTab accounts={[ig]} />, {
       mocks: [socialSettingsMock(makeSocialSettings({ auto_reply_enabled: true, auto_reply_requires_approval: true }))],

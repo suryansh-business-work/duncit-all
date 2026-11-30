@@ -6,6 +6,10 @@ import { M, brandLogo, footer, panelRadius, roomFor, startCanvas, type ImageSlot
  * placed below the one before it, so a three-line title pushes the date down
  * instead of running into it, and a picture only goes where room is left.
  */
+
+/** Top of the cover's price-and-button row; a banner's sticker sits just above it. */
+export const coverRowTop = (height: number) => height - M - 110;
+
 export function coverSlide(ctx: SlideContext): SlidePlan {
   const { width: W, height: H, family, palette, copy } = ctx;
   const full = family.cover_photo === 'full' && ctx.has.photo;
@@ -32,7 +36,7 @@ export function coverSlide(ctx: SlideContext): SlidePlan {
   y = canvas.text({ text: copy.time, role: family.body_font, size: 38, x: M, y: y + 10, width: inner, maxLines: 1, fill: palette.ink });
   y = canvas.text({ text: copy.place, role: family.body_font, size: 34, x: M, y: y + 10, width: inner, maxLines: 2, fill: palette.muted });
 
-  const rowTop = H - M - 110;
+  const rowTop = coverRowTop(H);
   const panelTop = y + 36;
   const panelBottom = rowTop - 36;
   if (family.cover_photo === 'panel' && ctx.has.photo && roomFor(panelTop, panelBottom)) {

@@ -304,6 +304,43 @@ export const socialTypeDefs = gql`
     count: Int!
   }
 
+  "Where a post's media links came from: META_API (read from the network just now, or within the last few minutes) or STORED (the link saved at the last sync, used because the network could not be read)."
+  enum SocialPublishedMediaSource {
+    META_API
+    STORED
+  }
+
+  "One picture or video in a post, with links fresh from the network."
+  type SocialPublishedMediaItem {
+    "0 for the first piece."
+    index: Int!
+    type: SocialMediaType!
+    "The photo itself, or a video's cover; empty when the network sent none."
+    image_url: String!
+    "The video file; empty for a photo, or when the network withholds it (a reel with licensed music)."
+    video_url: String!
+    width: Int
+    height: Int
+    duration_seconds: Float
+  }
+
+  "A post's pictures and videos, or why they could not be read."
+  type SocialPublishedMedia {
+    post_id: ID!
+    "Null when there is no such post."
+    post: SocialPost
+    items: [SocialPublishedMediaItem!]!
+    "Null when the media could not be read."
+    source: SocialPublishedMediaSource
+    "The link saved at the last sync has expired (Meta signs its CDN links with an expiry)."
+    stored_url_expired: Boolean!
+    "NOT_FOUND, PLATFORM_NOT_SUPPORTED, ACCOUNT_NOT_CONNECTED, APP_NOT_CONFIGURED, META_TOKEN_EXPIRED, META_API_ERROR, META_UNREACHABLE, MEDIA_READ_FAILED or NO_MEDIA."
+    error_code: String
+    error: String
+    "Why the saved link was used instead of a fresh one."
+    warning: String
+  }
+
   input SocialAnalyticsInput {
     "Empty or missing means every connected account."
     account_ids: [ID!]
@@ -320,6 +357,8 @@ export const socialTypeDefs = gql`
     socialPostsTable(query: TableQueryInput): SocialPostTablePage!
     socialCommentsTable(query: TableQueryInput): SocialCommentTablePage!
     socialPost(id: ID!): SocialPostDetail!
+    "The pictures and videos of up to 20 Facebook or Instagram posts, read live from the network so expired CDN links are replaced. A post that cannot be read comes back with its error_code; the others still answer. refresh skips the few-minute cache."
+    socialPostsMedia(ids: [ID!]!, refresh: Boolean = false): [SocialPublishedMedia!]!
     "What a grant found, held for 30 minutes for the person who started it to pick from. Nothing is created until completeSocialConnection."
     socialPendingConnection(id: ID!): SocialPendingConnection!
   }

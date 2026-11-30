@@ -11299,7 +11299,7 @@ describe('WhatsAppWebJsAdapter LID self-admin resolution in groups', () => {
 
     const groups = await adapter.getGroups();
     expect(groups).toEqual([expect.objectContaining({ id: GROUP, isAdmin: true })]);
-    // Only the single readChatModels evaluate ran; no self-LID evaluate was invoked.
+    // Only the single readLocalGroupModels evaluate ran; no self-LID evaluate was invoked.
     expect(evaluate).toHaveBeenCalledTimes(1);
 
     const info = await adapter.getGroupInfo(GROUP);
@@ -11406,7 +11406,7 @@ describe('WhatsAppWebJsAdapter LID self-admin resolution in groups', () => {
     };
     try {
       const evaluate = jest.fn((fn: () => unknown) => {
-        if (fn.name === 'readChatModels') {
+        if (fn.name === 'readLocalGroupModels') {
           return Promise.resolve([
             {
               id: { _serialized: GROUP, server: 'g.us', user: '120363999000' },
@@ -11456,7 +11456,7 @@ describe('WhatsAppWebJsAdapter LID self-admin resolution in groups', () => {
         expect.objectContaining({ id: GROUP, isAdmin: true }),
         expect.objectContaining({ id: GROUP_2, isAdmin: true }),
       ]);
-      // 1 call for readChatModels + 1 lazy self-LID call for GROUP_2.
+      // 1 call for readLocalGroupModels + 1 lazy self-LID call for GROUP_2.
       expect(evaluate).toHaveBeenCalledTimes(2);
 
       // Non-admin LID is refused on both membership-request reads and approve-all without hitting the library.

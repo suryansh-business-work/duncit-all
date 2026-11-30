@@ -129,6 +129,8 @@ export const PORTAL_ACCESS: PortalAccess[] = [
       { key: 'INTEL_MANAGER', name: 'Intel Manager' },
     ],
   },
+  // Tech Managers open it too, but they are granted under Tech: a role is listed once.
+  { key: 'uploads', name: 'Uploads', url: url('uploads'), roles: [{ key: 'UPLOADS_MANAGER', name: 'Uploads Manager' }] },
 ];
 
 export interface RolePortalInfo {

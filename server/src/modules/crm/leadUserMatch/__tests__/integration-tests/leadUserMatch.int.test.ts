@@ -121,7 +121,8 @@ describe('splitPlatformFilter', () => {
         { field: 'city', op: 'eq', value: 'Pune' },
       ],
     });
-    expect(split.platforms).toEqual(['WEB', 'ANDROID']);
+    // Display order is USER_PLATFORMS' (ANDROID, IOS, WEB), whatever order they were picked in.
+    expect(split.platforms).toEqual(['ANDROID', 'WEB']);
     expect(split.input?.filters).toEqual([{ field: 'city', op: 'eq', value: 'Pune' }]);
   });
 

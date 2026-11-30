@@ -26,6 +26,8 @@ const ctxFor = (userId: string | null, consent = NO_CONSENT) =>
     user: userId ? { id: userId, roles: [] } : null,
     device_id: 'duid-1',
     consent,
+    // Every real context carries the request; recordAppEvent reads its platform headers.
+    req: { headers: {} },
   }) as unknown as GraphQLContext;
 
 describe('tracking consent', () => {

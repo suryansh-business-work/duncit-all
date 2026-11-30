@@ -54,7 +54,13 @@ describe("Create Pod's opening offer", () => {
     const w = await seedWorld();
     await withMinimums(w);
     const ok = await venueOfferService.preview(w.venueId, request({ rate: 850, min_guests: undefined }), undefined, HOST_OPENING);
-    expect(ok).toMatchObject({ ok: true, reason: null, quote_min: { pax: 6, base: 5100, venue_price: 5100 } });
+    // Nothing added: the quoted price is the offer itself, and with Finance's default switches the pod pays
+    // exactly that — Duncit's 10% (510) comes out of it, leaving the venue 4,590 (no GST at this venue).
+    expect(ok).toMatchObject({
+      ok: true,
+      reason: null,
+      quote_min: { pax: 6, base: 5100, quoted_price: 5100, venue_price: 4590, platform_fee: 510, total: 5100 },
+    });
     expect(ok.quote_min).not.toHaveProperty('min_spend_top_up');
   });
 

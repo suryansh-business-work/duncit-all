@@ -10,7 +10,7 @@
  * resized thumbnail quietly turns back into the full-size original.
  */
 
-const escapeRegExp = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+export const escapeRegExp = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 /**
  * A character that can sit inside a stored file URL — anything but whitespace,

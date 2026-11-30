@@ -29,7 +29,7 @@ export async function runSync(): Promise<boolean> {
     const result = await syncDeviceCalls();
     return !result.failed;
   } catch (error) {
-    logs.mobileApp.warn('crm-app/sync', 'runSync', {
+    logs.crmApp.warn('crm-app/sync', 'runSync', {
       error,
       msg: 'Background sync failed; it runs again later',
     });
@@ -53,7 +53,7 @@ export async function registerBackgroundSync(): Promise<void> {
       minimumInterval: MIN_INTERVAL_MINUTES,
     });
   } catch (error) {
-    logs.mobileApp.warn('crm-app/sync', 'register', {
+    logs.crmApp.warn('crm-app/sync', 'register', {
       error,
       msg: 'Background sync could not be scheduled',
     });

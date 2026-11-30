@@ -16,7 +16,7 @@ import { getCatalog, registerCatalogSource } from '../catalog/catalog';
 import { MCP_ENDPOINTS } from '../catalog/endpoints';
 import { canOpenEndpoint } from '../catalog/visibility';
 import type { CallSession } from '../execute/pipeline';
-import { GATEWAY_ENDPOINT, SUPPORTED_SCOPES } from '../mcp.constants';
+import { GATEWAY_ENDPOINT, MAX_REQUEST_BYTES, SUPPORTED_SCOPES } from '../mcp.constants';
 import { mcpServerFactory } from '../server/mcp.server';
 import { mcpSettingsService } from '../settings/settings.service';
 import { connectorUrl } from '../tools/meta/shared';
@@ -140,7 +140,10 @@ export async function buildMcpRoutes(deps: McpRouterDeps): Promise<Router> {
     })
   );
 
-  const json = express.json({ limit: '1mb' });
+  // Room for one base64 file of about 10 MB in a call (catalog/limits.ts); the
+  // pipeline then holds every other tool to its own 256 KB. The token is
+  // checked first, so nobody without one gets a body of that size parsed.
+  const json = express.json({ limit: MAX_REQUEST_BYTES });
   for (const connector of connectors) {
     const path = connector.key === GATEWAY_ENDPOINT ? '/mcp' : `/${connector.key}/mcp`;
     // The gateway's metadata document is served by mcpAuthRouter (its resourceServerUrl).
@@ -157,8 +160,8 @@ export async function buildMcpRoutes(deps: McpRouterDeps): Promise<Router> {
     }
     routes.all(
       path,
-      json,
       requireBearerAuth({ verifier: tokenVerifier, resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(new URL(connector.url)) }),
+      json,
       connectorHandler(deps, connector, gatewayUrl, mcpUrl, serve)
     );
   }

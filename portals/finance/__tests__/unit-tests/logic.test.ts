@@ -425,11 +425,25 @@ describe('payment-release buildReleaseRequestView', () => {
       buildReleaseRequestView([
         makeDetailRelease({ breakdown: makeDetailBreakdown({ venue_agreed_model, venue_agreed_rate }) }),
       ]).agreed;
-    expect(agreed('PER_GUEST', 300)).toEqual({ model: 'PER_GUEST', rate: 300 });
+    // Frozen before the venue-offer pricing switches: GST and commission on top.
+    const onTop = { gstInclusive: false, commissionInclusive: false };
+    expect(agreed('PER_GUEST', 300)).toEqual({ model: 'PER_GUEST', rate: 300, ...onTop });
     // A rate of 0 is still an agreed rate.
-    expect(agreed('FLAT', 0)).toEqual({ model: 'FLAT', rate: 0 });
+    expect(agreed('FLAT', 0)).toEqual({ model: 'FLAT', rate: 0, ...onTop });
     expect(agreed('PER_HOUR', null)).toBeNull();
     expect(agreed(null, 300)).toBeNull();
+  });
+
+  it("says whether the agreed price held the venue's GST and Duncit's commission, as frozen at completion", () => {
+    const frozen = (venue_gst_inclusive: boolean, venue_commission_inclusive: boolean) =>
+      buildReleaseRequestView([
+        makeDetailRelease({
+          breakdown: makeDetailBreakdown({ venue_agreed_model: 'FLAT', venue_agreed_rate: 1000, venue_gst_inclusive, venue_commission_inclusive }),
+        }),
+      ]).agreed;
+    expect(frozen(true, true)).toEqual({ model: 'FLAT', rate: 1000, gstInclusive: true, commissionInclusive: true });
+    expect(frozen(false, true)).toEqual({ model: 'FLAT', rate: 1000, gstInclusive: false, commissionInclusive: true });
+    expect(frozen(true, false)).toEqual({ model: 'FLAT', rate: 1000, gstInclusive: true, commissionInclusive: false });
   });
 
   it('has no agreed offer without a current snapshot to read it from', () => {

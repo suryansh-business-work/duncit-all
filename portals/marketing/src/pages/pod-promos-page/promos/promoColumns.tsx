@@ -1,26 +1,14 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import { formatINR } from '@duncit/utils';
 import type { Translate } from '@duncit/shell';
+import PodTitleCell from '../../../components/PodTitleCell';
 import { enumOptions } from '../../social-accounts-page/copy';
 import { PROMO_SOURCES, PROMO_SOURCE_LABEL, PROMO_STATUSES, PROMO_STATUS_COLOR, PROMO_STATUS_LABEL } from '../copy';
 import type { PodPromo } from '../queries';
 
 const THUMB = 40;
-
-function PodCell({ row }: Readonly<{ row: PodPromo }>) {
-  return (
-    <Stack sx={{ minWidth: 0, justifyContent: 'center', height: '100%' }}>
-      <Typography variant="body2" noWrap>
-        {row.pod_title}
-      </Typography>
-      <Typography variant="caption" color="text.secondary" noWrap>
-        {[row.club_name, row.city_name].filter(Boolean).join(' · ')}
-      </Typography>
-    </Stack>
-  );
-}
 
 function BannerCell({ row, t }: Readonly<{ row: PodPromo; t: Translate }>) {
   if (!row.banner_url) return <>{EM_DASH}</>;
@@ -44,7 +32,7 @@ export function getPromoColumns(t: Translate, locale: string): DuncitColumn<PodP
       flex: 1,
       minWidth: 220,
       type: 'text',
-      cellRenderer: (row) => <PodCell row={row} />,
+      cellRenderer: (row) => <PodTitleCell row={row} />,
       valueGetter: (row) => row.pod_title,
     },
     dateColumn<PodPromo>({ field: 'pod_start', headerName: t('marketing.podPromo.colPodStart'), width: 170 }),

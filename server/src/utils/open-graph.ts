@@ -57,8 +57,12 @@ const ATTRIBUTE = /(?<![\w:-])([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 const TITLE_TAG = /<title[^>]*>([^<]{1,400})<\/title>/i;
 const HEAD_END = /<\/head>/i;
 
-/** A URL this server may request: public http(s), by name and by address. */
-async function isFetchable(url: URL): Promise<boolean> {
+/**
+ * A URL this server may request: public http(s), by name and by address.
+ * Exported for every other fetch of an address a person chose (the Media
+ * Library's copy of an image link), so there is one SSRF rule to get right.
+ */
+export async function isFetchable(url: URL): Promise<boolean> {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
   if (url.username || url.password) return false;
   const host = url.hostname.toLowerCase();

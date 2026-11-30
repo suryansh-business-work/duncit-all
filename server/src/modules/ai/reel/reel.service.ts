@@ -16,6 +16,7 @@ import { generateReelIdeas, generateReelScript, generateReelVariants, recommendN
 import { applyReelStoryboard, type ReelScriptInput } from './reel.storyboard';
 import { generateReelSubtitles, generateReelVoiceover } from './reel.voice';
 import type { ReelAssetKind } from './reel.model';
+import { removeProjectExports } from './reel.export.service';
 
 export type { ReelActor } from './reel.shared';
 export type { ReelUploadInput } from './reel.stock';
@@ -139,6 +140,8 @@ export const reelService = {
   async remove(id: string) {
     const doc = await load(id);
     await doc.deleteOne();
+    // Its exported files would otherwise sit on the server's disk with no studio left to list or delete them.
+    await removeProjectExports(id);
     return true;
   },
 

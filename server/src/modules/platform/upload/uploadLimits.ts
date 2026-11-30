@@ -13,3 +13,10 @@
  * after four minutes of uploading.
  */
 export const UPLOAD_MAX_BYTES = 300 * 1024 * 1024;
+
+/**
+ * ImageKit's own ceiling on one file — "The file size exceeds 20971520 bytes
+ * limit". It belongs to the account, not to any setting we can change, so a
+ * larger file goes to the VPS media store instead (mediaStore.ts).
+ */
+export const IMAGEKIT_MAX_BYTES = 20_971_520;

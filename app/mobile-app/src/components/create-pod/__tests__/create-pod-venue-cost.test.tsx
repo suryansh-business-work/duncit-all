@@ -11,6 +11,7 @@ import {
 } from '@/components/create-pod/create-pod.types';
 import { useOfferQuote } from '@/hooks/useOfferQuote';
 import { useVenueSlots } from '@/hooks/useVenueSlots';
+import { useMeStore, type MeData } from '@/stores/me.store';
 import { appFormatter } from '@/utils/app-formatter';
 
 jest.mock('@/hooks/useOfferQuote', () => ({ useOfferQuote: jest.fn() }));
@@ -74,6 +75,7 @@ function useHarness(values: Partial<CreatePodFormValues>) {
 beforeEach(() => {
   mockQuote.mockReset().mockReturnValue(idle);
   mockSlots.mockReset().mockReturnValue({ slots: [], isLoading: false });
+  useMeStore.setState({ data: undefined });
 });
 
 describe('venueOfferPriceOf', () => {
@@ -175,7 +177,7 @@ describe('useVenueCost', () => {
       useHarness({ ...offerValues, venue_slot_id: 's1', partner_request_id: 'r1' }),
     );
     expect(mockSlots).toHaveBeenLastCalledWith('v1', 'r1');
-    expect(mockQuote).toHaveBeenLastCalledWith('v1', null);
+    expect(mockQuote).toHaveBeenLastCalledWith('v1', null, null);
     expect(result.current).toEqual(
       expect.objectContaining({
         amount: 400,
@@ -197,6 +199,15 @@ describe('useVenueCost', () => {
     expect(request.result.current.offerMinGuests).toBe(0);
     const virtual = renderHook(() => useHarness({ ...offerValues, pod_mode: 'VIRTUAL' }));
     expect(virtual.result.current.offerMinGuests).toBe(0);
-    expect(mockQuote).toHaveBeenLastCalledWith('', null);
+    expect(mockQuote).toHaveBeenLastCalledWith('', null, null);
+  });
+
+  it("prices the offer with the signed-in host's own pricing switches", () => {
+    useMeStore.setState({ data: { me: { user_id: 'host-1' } as unknown as MeData['me'] } });
+    renderHook(() => useHarness(offerValues));
+    const [venueId, asked, hostUserId] = mockQuote.mock.calls.at(-1) ?? [];
+    expect(venueId).toBe('v1');
+    expect(asked).toEqual(expect.objectContaining({ model: 'PER_GUEST', rate: 300 }));
+    expect(hostUserId).toBe('host-1');
   });
 });

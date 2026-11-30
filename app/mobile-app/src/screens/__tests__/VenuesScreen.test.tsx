@@ -2,6 +2,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { VenuesScreen } from '@/screens/VenuesScreen';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useAuthStore } from '@/stores/auth.store';
 import { useLocationStore } from '@/stores/location.store';
 import { useSuperCategoryStore } from '@/stores/super-category.store';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -198,5 +199,72 @@ describe('VenuesScreen', () => {
     await act(async () => {
       resolvers.forEach((resolve) => resolve({ publicVenues: [] }));
     });
+  });
+});
+
+describe('VenuesScreen for a host', () => {
+  afterEach(() => useAuthStore.setState({ token: null } as never));
+
+  const terms = (venueId: string, suits: boolean) => ({
+    venue_id: venueId,
+    min_guests: 0,
+    min_business: [],
+    min_spend: 0,
+    cleaning_fee: 0,
+    pet_fee: 0,
+    deposit: 0,
+    gst_enabled: false,
+    suits_host: suits,
+  });
+  const routeHost = (rows: ReturnType<typeof terms>[]) =>
+    mockRequest.mockImplementation((doc) =>
+      Promise.resolve(
+        opName(doc) === 'MobileVenueHostTerms'
+          ? { venueHostTerms: rows }
+          : {
+              publicVenues: [
+                venue('v1', 'Turf One'),
+                venue('v2', 'Padel Two'),
+                venue('v3', 'Yoga Three'),
+              ],
+            },
+      ),
+    );
+
+  it('marks the venues the host may pick in green, and one tap shows only them', async () => {
+    useAuthStore.setState({ token: 'signed-in' } as never);
+    routeHost([terms('v1', false), terms('v2', true), terms('v3', false)]);
+    renderWithProviders(<VenuesScreen />);
+
+    expect(await screen.findByTestId('venue-card-fits-v2')).toBeOnTheScreen();
+    expect(screen.getByText('Fits your category')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-card-fits-v1')).toBeNull();
+
+    const toggle = screen.getByTestId('venues-only-my-categories');
+    expect(toggle).toHaveProp('aria-pressed', false);
+    fireEvent.press(toggle);
+    expect(screen.getByTestId('venues-only-my-categories')).toHaveProp('aria-pressed', true);
+    expect(screen.getByTestId('venue-card-v2')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-card-v1')).toBeNull();
+    expect(screen.queryByTestId('venue-card-v3')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('venues-only-my-categories'));
+    expect(screen.getByTestId('venue-card-v1')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-card-v3')).toBeOnTheScreen();
+  });
+
+  it('offers no badge and no filter when no venue hosts the host categories', async () => {
+    useAuthStore.setState({ token: 'signed-in' } as never);
+    routeHost([terms('v1', false)]);
+    renderWithProviders(<VenuesScreen />);
+
+    expect(await screen.findByTestId('venue-card-v1')).toBeOnTheScreen();
+    await waitFor(() =>
+      expect(mockRequest.mock.calls.some((c) => opName(c[0]) === 'MobileVenueHostTerms')).toBe(
+        true,
+      ),
+    );
+    expect(screen.queryByTestId('venue-card-fits-v1')).toBeNull();
+    expect(screen.queryByTestId('venues-only-my-categories')).toBeNull();
   });
 });

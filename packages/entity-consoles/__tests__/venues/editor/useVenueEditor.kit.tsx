@@ -10,6 +10,7 @@ import {
   SET_VENUE_ACTIVE,
   SET_VENUE_DEDUCTIONS,
   SET_VENUE_HOST_REQUEST_LIMIT,
+  SET_VENUE_PRICING_INCLUSION,
   UPDATE_VENUE_SETTINGS,
   VENUE_REGISTRATION_CONFIG,
 } from '../../../src/venues/editor/queries';
@@ -17,6 +18,7 @@ import { VENUE_DETAIL, type AdminVenueDetail } from '../../../src/venues/detail/
 import { venuePayload } from '../../../src/venues/detail/__tests__/fixtures';
 import { registrationConfig } from '../../../src/venues/editor/__tests__/catalogues';
 import { venueRecord } from '../../fixtures';
+import { pricingDefaultsMock } from '../../pricing-defaults';
 
 /**
  * What the two `useVenueEditor` suites share: the mocked reads, the recorded
@@ -66,6 +68,9 @@ export const writeMocks = () => [
   write('limit', SET_VENUE_HOST_REQUEST_LIMIT, {
     setVenueHostRequestLimit: { ...venueRef(), host_requests_limit_override: 4 },
   }),
+  write('pricing', SET_VENUE_PRICING_INCLUSION, {
+    setVenuePricingInclusion: { ...venueRef(), venue_gst_inclusive: false, venue_commission_inclusive: null },
+  }),
 ];
 
 export const configMock = (over: Parameters<typeof registrationConfig>[0] = {}): MockedResponse => ({
@@ -83,7 +88,7 @@ export const sent = (op: string) => calls.log.find((entry) => entry.op === op)?.
 
 export function mount(entry: string, venueId: string, mocks: MockedResponse[]) {
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[pricingDefaultsMock(), ...mocks]}>
       <MemoryRouter initialEntries={[entry]}>
         <Routes>
           <Route path="*" element={children} />

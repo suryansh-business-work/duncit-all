@@ -7,6 +7,7 @@ import HistoryIcon from '@mui/icons-material/History';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import InsightsIcon from '@mui/icons-material/Insights';
 import RuleIcon from '@mui/icons-material/Rule';
+import VideoLibraryOutlinedIcon from '@mui/icons-material/VideoLibraryOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { BackHeader } from '@duncit/ui';
@@ -94,6 +95,9 @@ export default function StudioToolbar({ project, checks, onEditDetails, onTool, 
           </DuncitButton>
           <DuncitButton size="small" startIcon={<InsightsIcon />} onClick={() => onTool('analytics')} data-testid="reel-studio-analytics">
             {t('ai.reels.analytics.open')}
+          </DuncitButton>
+          <DuncitButton size="small" startIcon={<VideoLibraryOutlinedIcon />} onClick={() => onTool('exports')} data-testid="reel-studio-exports">
+            {t('ai.reels.exports.open')}
           </DuncitButton>
           <DuncitButton
             size="small"

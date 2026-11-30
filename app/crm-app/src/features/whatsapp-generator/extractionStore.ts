@@ -70,7 +70,7 @@ export const useWaExtraction = create<ExtractionState>((set, get) => {
     clearPoll();
     if (get().job?.status !== 'RUNNING' || failures >= MAX_FAILED_READS) return;
     timer = setTimeout(
-      () => fireAndForget(get().load(), logs.mobileApp, SCOPE, 'poll'),
+      () => fireAndForget(get().load(), logs.crmApp, SCOPE, 'poll'),
       WA_EXTRACTION_POLL_MS,
     );
   };
@@ -92,7 +92,7 @@ export const useWaExtraction = create<ExtractionState>((set, get) => {
       } catch (error) {
         if (sent !== generation) return;
         failures += 1;
-        logs.mobileApp.warn(SCOPE, 'load', { error, failures });
+        logs.crmApp.warn(SCOPE, 'load', { error, failures });
       }
       schedule();
     },
@@ -102,7 +102,7 @@ export const useWaExtraction = create<ExtractionState>((set, get) => {
       try {
         await gqlRequest(CrmAppWhatsappStartExtractionDocument, {});
       } catch (error) {
-        logs.mobileApp.warn(SCOPE, 'start', { error });
+        logs.crmApp.warn(SCOPE, 'start', { error });
         set({ error: errorMessage(error, fallbackError) });
       } finally {
         set({ starting: false });
@@ -115,7 +115,7 @@ export const useWaExtraction = create<ExtractionState>((set, get) => {
       try {
         await gqlRequest(CrmAppWhatsappCancelExtractionDocument, {});
       } catch (error) {
-        logs.mobileApp.warn(SCOPE, 'cancel', { error });
+        logs.crmApp.warn(SCOPE, 'cancel', { error });
         set({ error: errorMessage(error, fallbackError) });
       }
       await get().load();

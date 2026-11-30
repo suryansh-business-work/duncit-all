@@ -141,7 +141,7 @@ async function logNewCalls(
       else result.skipped += 1;
     } catch (error) {
       if (!isPermanentSyncError(error)) {
-        logs.mobileApp.warn('crm-app/call-sync', 'handle', {
+        logs.crmApp.warn('crm-app/call-sync', 'handle', {
           error,
           msg: 'Call sync stopped; it resumes from this call next time',
         });

@@ -831,6 +831,8 @@ export {
   PUBLIC_PAGE_POSTER_QUERY,
   PUBLIC_PAGE_RANGES,
   VENUE_TABLE_LABEL_QUERY,
+  isOwnPublicPage,
+  ownPublicPageNoticeKey,
   podSlugsFromPath,
   publicPageErrorKey,
   publicPageHeadlineKey,
@@ -2122,6 +2124,28 @@ export {
   type VenueOfferSource,
   type VenueMinBusinessRow,
 } from './venue-offer';
+export {
+  MY_VENUE_PRICING_INCLUSION_SDL,
+  PRICING_INCLUSION_COPY,
+  PRICING_INCLUSION_INTRO_KEY,
+  PRICING_INCLUSION_SWITCHES,
+  SET_HOST_PRICING_INCLUSION_SDL,
+  SET_MY_VENUE_PRICING_INCLUSION_SDL,
+  SET_VENUE_PRICING_INCLUSION_SDL,
+  VENUE_PRICING_INCLUSION_DEFAULTS_SDL,
+  pricingInclusionFollowKey,
+  pricingInclusionFormValues,
+  pricingInclusionHintKey,
+  pricingInclusionInput,
+  pricingInclusionValueKey,
+  type PricingInclusionChoice,
+  type PricingInclusionFormValues,
+  type PricingInclusionKey,
+  type PricingInclusionLevel,
+  type PricingInclusionSwitch,
+  type VenuePricingInclusion,
+  type VenuePricingInclusionDefaults,
+} from './venue-pricing-inclusion';
 export { MY_BOOKING_CLASHES_SDL, uniqueClashingPods, type PodBookingClash } from './pod-booking-clash';
 export {
   CREATE_POD_MONEY_STEP,
@@ -2374,13 +2398,16 @@ export {
 } from './host-again';
 export {
   PICK_VENUE_PARAM,
+  hostCategoriesAtVenue,
   isPickedVenue,
   pickedVenueSeed,
+  venueCategoryCoveredBy,
   venueHostTermLines,
   venueHostTermsById,
   type PickedVenue,
   type PickedVenueCity,
   type PickedVenueSeed,
+  type VenueCategoryIds,
   type VenueHostTermLine,
   type VenueHostTerms,
 } from './venue-host-terms';
@@ -2734,6 +2761,21 @@ export {
   crmRingValue,
   type CrmQualityTone,
 } from './crm-quality-detail';
+// CRM lead Quality Score V2: diagnostics, Instagram findings and evidence provenance (CRM portal + Duncit CRM app).
+export {
+  CRM_DIAGNOSTIC_KEY,
+  CRM_EVIDENCE_CONFIDENCE_KEY,
+  CRM_EVIDENCE_METHOD_KEY,
+  CRM_FINDING_KIND_KEY,
+  CRM_FINDING_SIGNAL_KEY,
+  CRM_FINDING_STATUS_KEY,
+  CRM_FINDING_STATUS_TONE,
+  crmEvidenceFreshness,
+  crmFormatDelta,
+  crmIsApiDiagnostic,
+  crmSplitDiagnostics,
+  type CrmEvidenceFreshness,
+} from './crm-quality-intel';
 // CRM lead email composer (CRM portal compose window + Duncit CRM app).
 export {
   CRM_TEMPLATE_TARGET,

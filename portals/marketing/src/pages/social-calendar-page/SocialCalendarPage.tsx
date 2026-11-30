@@ -11,17 +11,21 @@ import ComposerDialog, { type ComposerRequest } from '../social-accounts-page/pu
 import PostDetailDrawer from '../social-accounts-page/posts/PostDetailDrawer';
 import ConnectAccountsDrawer from './ConnectAccountsDrawer';
 import ConnectPicker from '../social-accounts-page/accounts/ConnectPicker';
+import PlatformFilter from './PlatformFilter';
+import { usePlatformParam } from './usePlatformParam';
 
 /**
  * Marketing → Social Calendar: the Social Accounts publishing calendar on a
  * page of its own, Buffer-style. Press a date to write a post for it, post now
  * or schedule it to Instagram, Facebook, LinkedIn, X and YouTube, and switch
- * to the Queue / Drafts / Sent lists. The accounts it posts to are connected
- * from the settings drawer without leaving the page.
+ * to the Queue / Drafts / Sent lists. `?platform=` narrows the calendar and
+ * every list to one network. The accounts it posts to are connected from the
+ * settings drawer without leaving the page.
  */
 export default function SocialCalendarPage() {
   const { t } = useTranslation();
   const { providers, accounts, loading, error, reload } = useSocialSetup();
+  const { platform, choosePlatform } = usePlatformParam();
   const [composer, setComposer] = useState<ComposerRequest | null>(null);
   const [openPostId, setOpenPostId] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -61,7 +65,8 @@ export default function SocialCalendarPage() {
         </Alert>
       )}
 
-      <PublishTab onCompose={setComposer} onOpenPost={setOpenPostId} />
+      <PlatformFilter value={platform} onChange={choosePlatform} />
+      <PublishTab platform={platform} onCompose={setComposer} onOpenPost={setOpenPostId} />
 
       <ComposerDialog request={composer} accounts={accounts} onClose={() => setComposer(null)} />
       <PostDetailDrawer postId={openPostId} onClose={() => setOpenPostId(null)} />

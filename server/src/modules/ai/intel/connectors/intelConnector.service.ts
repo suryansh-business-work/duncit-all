@@ -8,10 +8,11 @@ import { DRIVERS } from '../sync/intel.drivers';
 import { scheduleSync } from '../sync/intelSync.queue';
 import { IntelSyncRunModel } from '../sync/intelSyncRun.model';
 import { listBranches, listRepos } from './github/github.connector';
-import { builtinEntryOption } from './intel.builtin';
+import { ensureBuiltinConnectors } from './intel.autoConnect';
+import { builtinEntryOptions } from './intel.builtin';
 import { connectorEntry, isDuncitMcp } from './intel.connectorEntry';
 import { entryOptions, resolveEntry } from './intel.credentials';
-import { credentialNames, invalidInput, parseConnectorInput, settleConnectorEntry } from './intelConnector.input';
+import { assertCredentialChange, assertDeletable, credentialNames, invalidInput, parseConnectorInput } from './intelConnector.input';
 import { IntelConnectorModel, type IIntelConnector } from './intelConnector.model';
 import { discoverTools } from './mcp/mcp.connector';
 import { listCollections } from './mongo/mongo.connector';
@@ -19,7 +20,9 @@ import { listChannels } from './slack/slack.connector';
 
 /**
  * Connector management (Admin and above). Credentials are chosen from Tech
- * portal entries by id; nothing secret is accepted or returned here.
+ * portal entries by id, or are this server's own — production's and staging's
+ * databases and Duncit MCP connect by themselves (intel.autoConnect). Nothing
+ * secret is accepted or returned here.
  */
 
 const notFound = () => new GraphQLError('Connector not found', { extensions: { code: 'NOT_FOUND' } });
@@ -62,6 +65,7 @@ const audit = (actor: IntelActor, action: string, c: Pick<IIntelConnector, 'name
 
 export const intelConnectorService = {
   async list(kind?: IntelConnectorKind | null) {
+    await ensureBuiltinConnectors();
     const rows = await IntelConnectorModel.find(kind ? { kind } : {}).sort({ kind: 1, name: 1 }).lean();
     const nameOf = await credentialNames(rows);
     return rows.map((r) => toConnectorDto(r, nameOf(r)));
@@ -72,20 +76,21 @@ export const intelConnectorService = {
     return toConnectorDto(c, (await credentialNames([c]))(c));
   },
 
-  /** The credentials select: this server's own source first (the default), then the Tech portal entries. */
+  /** The credentials select: this server's own sources first, then the Tech portal entries (a built-in default wins over theirs). */
   async entryOptions(kind: IntelConnectorKind) {
-    const builtin = builtinEntryOption(kind);
+    const builtins = builtinEntryOptions(kind);
     const entries = await entryOptions(CONNECTOR_ENV_CATEGORY[kind]);
-    return builtin ? [builtin, ...entries.map((e) => ({ ...e, is_default: false }))] : entries;
+    const builtinDefault = builtins.some((b) => b.is_default);
+    return [...builtins, ...entries.map((e) => (builtinDefault ? { ...e, is_default: false } : e))];
   },
 
   /** The OpenAI entries for Settings › OpenAI API (not a connector kind). */
   entryOptionsFor: (category: 'OPENAI') => entryOptions(category),
 
   async create(actor: IntelActor, input: unknown) {
-    const parsed = await parseConnectorInput(input);
-    if (await IntelConnectorModel.exists({ kind: parsed.data.kind, name: parsed.data.name })) throw invalidInput('name: A connector with this name already exists');
-    const data = await settleConnectorEntry(parsed);
+    const data = await parseConnectorInput(input);
+    assertCredentialChange(data.kind, null, data.env_entry_id);
+    if (await IntelConnectorModel.exists({ kind: data.kind, name: data.name })) throw invalidInput('name: A connector with this name already exists');
     const created = await IntelConnectorModel.create({ ...data, created_by: actor.user.id, updated_by: actor.user.id });
     await audit(actor, 'connector.create', created, `${data.kind} via entry ${data.env_entry_id}`);
     if (created.enabled) await scheduleSync(created, 'FULL', 'CREATE', actor.user.id);
@@ -94,10 +99,10 @@ export const intelConnectorService = {
 
   async update(actor: IntelActor, id: string, input: unknown) {
     const before = await load(id);
-    const parsed = await parseConnectorInput({ ...(input as object), kind: before.kind });
-    const clash = await IntelConnectorModel.exists({ kind: parsed.data.kind, name: parsed.data.name, _id: { $ne: before._id } });
+    const data = await parseConnectorInput({ ...(input as object), kind: before.kind });
+    assertCredentialChange(before.kind, before.env_entry_id, data.env_entry_id);
+    const clash = await IntelConnectorModel.exists({ kind: data.kind, name: data.name, _id: { $ne: before._id } });
     if (clash) throw invalidInput('name: A connector with this name already exists');
-    const data = await settleConnectorEntry(parsed);
     await IntelConnectorModel.updateOne({ _id: before._id }, { $set: { name: data.name, environment: data.environment, env_entry_id: data.env_entry_id, enabled: data.enabled, config: data.config, updated_by: actor.user.id } });
     await audit(actor, 'connector.update', { name: data.name, environment: data.environment }, JSON.stringify(data.config).slice(0, 1500));
     return this.get(id);
@@ -105,6 +110,7 @@ export const intelConnectorService = {
 
   async remove(actor: IntelActor, id: string): Promise<boolean> {
     const c = await load(id);
+    assertDeletable(c);
     const removed = await removeConnectorDocuments(id);
     await IntelConnectorModel.deleteOne({ _id: c._id });
     await audit(actor, 'connector.delete', c, `${removed} indexed document(s) removed`);

@@ -67,7 +67,7 @@ export function CleanUserLeads({ onCleaned }: Readonly<{ onCleaned: () => void }
         danger
         busy={busy}
         error={error}
-        onConfirm={() => fireAndForget(clean(), logs.mobileApp, 'crm-app/CleanUserLeads', 'clean')}
+        onConfirm={() => fireAndForget(clean(), logs.crmApp, 'crm-app/CleanUserLeads', 'clean')}
         onCancel={() => setOpen(false)}
         testID="user-leads-clean-dialog"
       />

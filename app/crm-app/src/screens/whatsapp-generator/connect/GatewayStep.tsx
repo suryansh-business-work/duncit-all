@@ -46,7 +46,7 @@ export function GatewayStep({ connection, onChanged, onDone }: Readonly<Props>) 
       });
       saved = true;
     } catch (err) {
-      logs.mobileApp.warn(SCOPE, 'saveConfig', { error: err });
+      logs.crmApp.warn(SCOPE, 'saveConfig', { error: err });
       setError(errorMessage(err, fallback));
     } finally {
       setSaving(false);
@@ -65,7 +65,7 @@ export function GatewayStep({ connection, onChanged, onDone }: Readonly<Props>) 
       setGenerated(true);
       onChanged();
     } catch (err) {
-      logs.mobileApp.warn(SCOPE, 'generateApiKey', { error: err });
+      logs.crmApp.warn(SCOPE, 'generateApiKey', { error: err });
       setError(errorMessage(err, fallback));
     } finally {
       setGenerating(false);

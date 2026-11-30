@@ -254,6 +254,9 @@ describe('pod settlement (engine v2: venue slot price off the pool, host keeps t
       amount: 300,
       // A slot booked before offers: no snapshot (so no commission on top), no minimum, no agreed terms.
       commission_on_top: null,
+      // ...and no frozen price, so no pricing switches: the commission comes out of the slot price as before.
+      gst_inclusive: false,
+      commission_inclusive: false,
       min_guests: 0,
       extra: 0,
       agreed_model: null,
@@ -282,6 +285,8 @@ describe('pod settlement (engine v2: venue slot price off the pool, host keeps t
       bill_applied: false,
       amount: 300,
       commission_on_top: null,
+      gst_inclusive: false,
+      commission_inclusive: false,
       min_guests: 0,
       extra: 0,
       agreed_model: null,
@@ -349,8 +354,10 @@ describe('pod settlement (engine v2: venue slot price off the pool, host keeps t
       // With no slot price to stand instead, the bill is what the venue is paid.
       bill_applied: true,
       amount: 450,
-      // No slot: no snapshot (so no commission on top), no minimum, no extras, no agreed terms.
+      // No slot: no snapshot (so no commission on top, no pricing switches), no minimum, no extras, no agreed terms.
       commission_on_top: null,
+      gst_inclusive: false,
+      commission_inclusive: false,
       min_guests: 0,
       extra: 0,
       agreed_model: null,

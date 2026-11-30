@@ -1,0 +1,90 @@
+import { useMemo } from 'react';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Alert, DialogActions, MenuItem, Stack, Typography } from '@mui/material';
+import SendIcon from '@mui/icons-material/Send';
+import { DuncitButton } from '@duncit/buttons';
+import { RhfTextField } from '@duncit/forms';
+import { useTranslation } from '@duncit/app-settings';
+import { PLATFORM_LABEL } from '../../social-accounts-page/copy';
+import {
+  blankNewMessageValues,
+  messageLength,
+  newMessageMax,
+  newMessageSchema,
+  type NewMessageFormProps,
+  type NewMessageFormValues,
+} from './new-message.types';
+
+/** Who to write to, from which account, and what to say. Meta's window is checked on the server, which has the last word. */
+export default function NewMessageForm({ accounts, busy, serverError, onSubmit, onCancel }: Readonly<NewMessageFormProps>) {
+  const { t } = useTranslation();
+  const schema = useMemo(() => newMessageSchema(t, accounts), [t, accounts]);
+  const { control, handleSubmit, reset } = useForm<NewMessageFormValues, unknown, NewMessageFormValues>({
+    defaultValues: blankNewMessageValues(accounts),
+    resolver: zodResolver(schema) as unknown as Resolver<NewMessageFormValues, unknown, NewMessageFormValues>,
+    mode: 'onChange',
+  });
+  const [accountId, text] = useWatch({ control, name: ['account_id', 'text'] });
+  const max = newMessageMax(accounts, accountId);
+  const none = accounts.length === 0;
+
+  const submit = handleSubmit(async (values) => {
+    if (await onSubmit(values)) reset(blankNewMessageValues(accounts));
+  });
+
+  return (
+    <form noValidate onSubmit={submit} data-testid="new-message-form">
+      <Stack spacing={2} sx={{ pt: 1 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('marketing.inbox.newMessageRule')}
+        </Typography>
+        {none ? (
+          <Alert severity="info" data-testid="new-message-no-accounts">
+            {t('marketing.inbox.newMessageNoAccounts')}
+          </Alert>
+        ) : (
+          <>
+            <RhfTextField control={control} name="account_id" label={t('marketing.inbox.newMessageAccount')} select fullWidth>
+              {accounts.map((account) => (
+                <MenuItem key={account.id} value={account.id}>
+                  {[account.name, t(PLATFORM_LABEL[account.platform])].filter(Boolean).join(' · ')}
+                </MenuItem>
+              ))}
+            </RhfTextField>
+            <RhfTextField
+              control={control}
+              name="recipient"
+              label={t('marketing.inbox.newMessageRecipient')}
+              hint={t('marketing.inbox.newMessageRecipientHint')}
+              autoComplete="off"
+              fullWidth
+            />
+            <RhfTextField
+              control={control}
+              name="text"
+              label={t('marketing.inbox.newMessageText')}
+              hint={t('marketing.inbox.newMessageCount', { vars: { used: messageLength(text), max } })}
+              multiline
+              minRows={3}
+              fullWidth
+            />
+          </>
+        )}
+        {serverError && (
+          <Alert severity="error" data-testid="new-message-error">
+            {serverError}
+          </Alert>
+        )}
+      </Stack>
+      <DialogActions sx={{ px: 0, pb: 0 }}>
+        <DuncitButton onClick={onCancel} disabled={busy}>
+          {t('shell.common.cancel')}
+        </DuncitButton>
+        <DuncitButton type="submit" variant="contained" startIcon={<SendIcon />} loading={busy} disabled={none} data-testid="new-message-send">
+          {t('marketing.inbox.send')}
+        </DuncitButton>
+      </DialogActions>
+    </form>
+  );
+}

@@ -273,6 +273,28 @@ describe('list / get', () => {
     ]);
   });
 
+  it('narrows a view to the posts with a target on one network, keeping the view’s own statuses and order', async () => {
+    const ig = { account_id: GONE_A, platform: 'INSTAGRAM' };
+    const fb = { account_id: GONE_B, platform: 'FACEBOOK' };
+    const both = await post({ status: 'SCHEDULED', scheduled_at: new Date('2030-01-01'), targets: [fb, ig] });
+    const igOnly = await post({ status: 'PUBLISHING', scheduled_at: new Date('2030-01-02'), targets: [ig] });
+    const fbOnly = await post({ status: 'SCHEDULED', scheduled_at: new Date('2030-01-03'), targets: [fb] });
+    // No account picked yet: it goes to no network, so a network filter never shows it.
+    await post({ status: 'SCHEDULED', scheduled_at: new Date('2030-01-04') });
+    const igDraft = await post({ status: 'DRAFT', targets: [ig] });
+
+    expect((await svc.list('QUEUE', 'INSTAGRAM')).map((p) => p.id)).toEqual([String(both._id), String(igOnly._id)]);
+    expect((await svc.list('QUEUE', 'FACEBOOK')).map((p) => p.id)).toEqual([String(both._id), String(fbOnly._id)]);
+    expect(await svc.list('QUEUE', 'YOUTUBE')).toEqual([]);
+    expect((await svc.list('DRAFTS', 'INSTAGRAM')).map((p) => p.id)).toEqual([String(igDraft._id)]);
+    expect(await svc.list('DRAFTS', 'FACEBOOK')).toEqual([]);
+    // A post going to two networks still lists both of them under one filter.
+    expect((await svc.list('QUEUE', 'INSTAGRAM'))[0].targets.map((t: { platform: string }) => t.platform)).toEqual(['FACEBOOK', 'INSTAGRAM']);
+    // Left out (an older portal, an MCP caller) or null: every network, as before the filter existed.
+    expect(await svc.list('QUEUE')).toHaveLength(4);
+    expect(await svc.list('QUEUE', null)).toHaveLength(4);
+  });
+
   it('shows a post’s media list, approval fields and their blanks', async () => {
     const p = await post({ media: [PICTURE, CLIP], media_url: IMAGE, media_type: 'IMAGE', review_note: 'Shorter, please' });
     expect(await svc.get(String(p._id))).toMatchObject({
@@ -566,6 +588,43 @@ describe('calendar', () => {
       expect.objectContaining({ text: '', media_url: '', permalink: '', account_names: [''], engagement: 0, media_count: 0 }),
       expect.objectContaining({ text: 'with picture', media_url: IMAGE, media_count: 1 }),
     ]);
+  });
+
+  it('narrows to one network: posts written here with a target on it and posts read back from it, a post sent from here still once', async () => {
+    const ig = await account('INSTAGRAM', { name: 'Duncit IG' });
+    const fb = await account('FACEBOOK', { name: 'Duncit FB' });
+    const igId = String(ig._id);
+    const fbId = String(fb._id);
+    await post({
+      text: 'both',
+      status: 'PUBLISHED',
+      published_at: new Date('2026-03-05T00:00:00Z'),
+      targets: [
+        { account_id: igId, platform: 'INSTAGRAM', status: 'PUBLISHED', external_id: 'ig-1' },
+        { account_id: fbId, platform: 'FACEBOOK', status: 'PUBLISHED', external_id: 'fb-1' },
+      ],
+    });
+    await post({ text: 'facebook only', status: 'SCHEDULED', scheduled_at: new Date('2026-03-10T00:00:00Z'), targets: [{ account_id: fbId, platform: 'FACEBOOK' }] });
+    await post({ text: 'no account yet', status: 'DRAFT', scheduled_at: new Date('2026-03-11T00:00:00Z') });
+    // The copies the sync read back of the post sent from here, and one organic post per network.
+    await SocialPostModel.create({ account_id: igId, platform: 'INSTAGRAM', external_id: 'ig-1', published_at: new Date('2026-03-05T00:00:00Z') });
+    await SocialPostModel.create({ account_id: fbId, platform: 'FACEBOOK', external_id: 'fb-1', published_at: new Date('2026-03-05T00:00:00Z') });
+    await SocialPostModel.create({ account_id: igId, platform: 'INSTAGRAM', external_id: 'ig-2', text: 'organic instagram', published_at: new Date('2026-03-06T00:00:00Z') });
+    await SocialPostModel.create({ account_id: fbId, platform: 'FACEBOOK', external_id: 'fb-2', text: 'organic facebook', published_at: new Date('2026-03-07T00:00:00Z') });
+    const entries = (items: { kind: string; text: string }[]) => items.map((i) => `${i.kind}:${i.text}`).sort((a, b) => a.localeCompare(b));
+
+    const instagram = await svc.calendar(FROM, TO, 'INSTAGRAM');
+    expect(entries(instagram)).toEqual(['PLANNED:both', 'PUBLISHED:organic instagram']);
+    // The entry is still the whole post: both networks it went to, under the Instagram filter.
+    expect(instagram.find((i) => i.text === 'both')).toMatchObject({ platforms: ['INSTAGRAM', 'FACEBOOK'], account_names: ['Duncit IG', 'Duncit FB'] });
+    expect(instagram.find((i) => i.kind === 'PUBLISHED')).toMatchObject({ platforms: ['INSTAGRAM'], account_names: ['Duncit IG'] });
+
+    expect(entries(await svc.calendar(FROM, TO, 'FACEBOOK'))).toEqual(['PLANNED:both', 'PLANNED:facebook only', 'PUBLISHED:organic facebook']);
+    expect(await svc.calendar(FROM, TO, 'YOUTUBE')).toEqual([]);
+    // Left out or null: every network, the sent post still shown once.
+    const everything = ['PLANNED:both', 'PLANNED:facebook only', 'PLANNED:no account yet', 'PUBLISHED:organic facebook', 'PUBLISHED:organic instagram'];
+    expect(entries(await svc.calendar(FROM, TO))).toEqual(everything);
+    expect(entries(await svc.calendar(FROM, TO, null))).toEqual(everything);
   });
 });
 

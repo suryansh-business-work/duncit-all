@@ -16,7 +16,9 @@ import { venueImages } from '@duncit/utils';
 import { useNavigate, useParams } from 'react-router';
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import EmptyState from '../../components/EmptyState';
+import OwnPublicPageNotice from '../../components/public-page/OwnPublicPageNotice';
 import PublicReelsSection from '../../components/public-page/PublicReelsSection';
+import { useOwnPublicPage } from '../../components/public-page/useOwnPublicPage';
 import PageHeader from '../../components/PageHeader';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -44,6 +46,7 @@ export default function VenueDetailsPage() {
 
   const venue = data?.publicVenue ?? null;
   useEntityPageMeta(venue?.venue_name);
+  const ownPage = useOwnPublicPage(venue?.owner_user_id);
   const images: string[] = useMemo(() => venueImages(venue), [venue]);
   const locationPrompt = useLocationMismatch(
     venue ? { id: venue.location_id, zone: venue.locality } : null,
@@ -110,13 +113,16 @@ export default function VenueDetailsPage() {
   );
 
   const events = [
-    <VenuePodsSection key="pods" venueId={venue.id} venueName={venue.venue_name} />,
+    // Requesting an event of yourself makes no sense, so the owner gets no request card.
+    <VenuePodsSection key="pods" venueId={venue.id} venueName={ownPage ? undefined : venue.venue_name} />,
     <PublicReelsSection key="reels" venueId={venue.id} />,
   ];
 
   return (
     <Stack spacing={2.5} sx={{ pb: 4 }} data-testid="venue-details-screen">
       <PageHeader testId="venue-details-header" title={venue.venue_name} onBack={() => navigate(-1)} right={copyButton} />
+
+      {ownPage && <OwnPublicPageNotice kind="VENUE" />}
 
       <VenueHero images={images} venueName={venue.venue_name} onOpen={setZoomIndex} />
 

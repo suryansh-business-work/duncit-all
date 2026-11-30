@@ -1,5 +1,5 @@
 import type { Client } from 'whatsapp-web.js';
-import { WwebjsChats, readChatModels } from './wwebjs-chats';
+import { WwebjsChats, readChatModels, readLocalGroupModels } from './wwebjs-chats';
 import { WwebjsGroups } from './wwebjs-groups';
 import { createLogger } from '../../common/services/logger.service';
 import { type WwebjsEngineHost } from './wwebjs-host';
@@ -172,6 +172,80 @@ describe('readChatModels (in-page chat walk)', () => {
 
     expect(model.metadataRefreshError).toBe('Error: Invariant Violation: Minified invariant #76137; %s');
   });
+
+  // Duncit: the group list reads the metadata the page holds instead of refreshing every group.
+  it('readLocalGroupModels lists only groups, from local metadata, without a server refresh', async () => {
+    const chats = [
+      pageChat('1@c.us'),
+      pageChat('2@g.us', { participants: [{ id: '91@lid' }, { id: '92@c.us' }], announce: true }),
+      pageChat('3@g.us', { participants: [{ id: '93@c.us' }] }),
+    ];
+    const getChatModel = jest.fn();
+    const toPn = withPageChats(chats, getChatModel);
+
+    const models = await readLocalGroupModels();
+
+    expect(getChatModel).not.toHaveBeenCalled();
+    expect(models).toEqual([
+      {
+        id: { _serialized: '2@g.us' },
+        isGroup: true,
+        isMuted: false,
+        formattedTitle: 'title 2@g.us',
+        // The lid -> phone mapping the local fallback applies; an id toPn cannot map stays as it was.
+        groupMetadata: { participants: [{ id: '91@c.us' }, { id: '92@c.us' }] },
+        isReadOnly: true,
+        lastMessage: null,
+      },
+      {
+        id: { _serialized: '3@g.us' },
+        isGroup: true,
+        isMuted: false,
+        formattedTitle: 'title 3@g.us',
+        groupMetadata: { participants: [{ id: '93@c.us' }] },
+        isReadOnly: undefined,
+        lastMessage: null,
+      },
+    ]);
+    expect(toPn).toHaveBeenCalledTimes(3);
+  });
+
+  it('readLocalGroupModels reports a muted group as muted and answers an empty list with no groups', async () => {
+    const muted = pageChat('2@g.us', { participants: [] });
+    muted.mute = { expiration: -1 };
+    withPageChats([muted], jest.fn());
+    const [model] = (await readLocalGroupModels()) as { isMuted?: boolean }[];
+    expect(model.isMuted).toBe(true);
+
+    withPageChats([pageChat('1@c.us'), pageChat('2@c.us')], jest.fn());
+    await expect(readLocalGroupModels()).resolves.toEqual([]);
+  });
+
+  it('readLocalGroupModels yields every 256 chats and walks the list as it stood at the start', async () => {
+    const chats = Array.from({ length: 600 }, (_, i) => pageChat(`${i}@g.us`, { participants: [] }));
+    withPageChats(chats, jest.fn());
+    const realSetTimeout = globalThis.setTimeout;
+    // A new chat lands at the front of WhatsApp Web's live array during the first yield.
+    const timers = jest.spyOn(globalThis, 'setTimeout').mockImplementationOnce((cb: () => void) => {
+      chats.unshift(pageChat('new@g.us', { participants: [] }));
+      return realSetTimeout(cb);
+    });
+
+    const models = (await readLocalGroupModels()) as { id: { _serialized: string } }[];
+
+    expect(models.map(m => m.id._serialized)).toEqual(Array.from({ length: 600 }, (_, i) => `${i}@g.us`));
+    expect(timers).toHaveBeenCalledTimes(2);
+  });
+
+  it('readLocalGroupModels rejects the read when a group cannot be read locally', async () => {
+    const broken = pageChat('2@g.us', { participants: [] });
+    broken.serialize = () => {
+      throw new Error('local read failed');
+    };
+    withPageChats([pageChat('1@g.us', { participants: [] }), broken], jest.fn());
+
+    await expect(readLocalGroupModels()).rejects.toThrow('local read failed');
+  });
 });
 
 describe('the chat and group lists read the page walk', () => {
@@ -308,7 +382,9 @@ describe('the chat and group lists read the page walk', () => {
 
     const groups = await new WwebjsGroups(host).getGroups();
 
-    expect(evaluate).toHaveBeenCalledWith(readChatModels);
+    // Duncit: the local-metadata group read, not the whole chat walk with a refresh per group.
+    expect(evaluate).toHaveBeenCalledTimes(1);
+    expect(evaluate).toHaveBeenCalledWith(readLocalGroupModels);
     expect(getChats).not.toHaveBeenCalled();
     expect(groups).toEqual([
       { id: '120363@g.us', name: 'Team', participantsCount: 2, isAdmin: true, linkedParentJID: '120999@g.us' },
@@ -353,10 +429,12 @@ describe('the chat and group lists read the page walk', () => {
     expect(summaries[2]).toMatchObject({ id: '120364@g.us', isGroup: true });
     expect(summaries[2].lastMessage).toBeUndefined();
     expect(summaries[2].lastMessageType).toBeUndefined();
+    // Only the chat walk reports refresh failures: the group list (Duncit) never refreshes, so it never logs one.
+    expect(warn).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledWith(
       expect.stringContaining('1 group(s) from local metadata'),
       expect.objectContaining({
-        context: 'getGroups',
+        context: 'getChats',
         groups: ['120364@g.us'],
         errors: ['Invariant Violation: Minified invariant #76137; %s'],
       }),
@@ -372,7 +450,7 @@ describe('the chat and group lists read the page walk', () => {
     const { host } = makeHost(local);
     const warn = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
 
-    await expect(new WwebjsGroups(host).getGroups()).resolves.toHaveLength(12);
+    await expect(new WwebjsChats(host, {} as WwebjsMessaging).getChats()).resolves.toHaveLength(12);
 
     expect(warn).toHaveBeenCalledTimes(1);
     const [message, meta] = warn.mock.calls[0] as [string, { groups: string[]; errors: string[] }];
@@ -385,7 +463,7 @@ describe('the chat and group lists read the page walk', () => {
     const { host } = makeHost([personal, group]);
     const warn = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
 
-    await new WwebjsGroups(host).getGroups();
+    await new WwebjsChats(host, {} as WwebjsMessaging).getChats();
 
     expect(warn).not.toHaveBeenCalled();
   });

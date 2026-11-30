@@ -972,10 +972,12 @@ export const autoPodService = {
   async venueQuote(userId: string, autoPodId: string, venueId: string, offer: AutoPodVenueOffer) {
     const doc = await this.loadById(autoPodId);
     await ensureOwnedVenue(userId, venueId);
-    return venueOfferService.preview(venueId, { ...offer, pax: doc.no_of_spots ?? 0, pets: false }, {
-      field: 'booked_by_auto_pod_id',
-      id: autoPodId,
-    });
+    return venueOfferService.preview(
+      venueId,
+      { ...offer, pax: doc.no_of_spots ?? 0, pets: false },
+      { field: 'booked_by_auto_pod_id', id: autoPodId },
+      { hostUserId: doc.host_claim ? String(doc.host_claim.user_id) : null }
+    );
   },
 
   /**

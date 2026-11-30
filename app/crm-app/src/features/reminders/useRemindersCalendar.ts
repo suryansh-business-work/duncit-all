@@ -47,13 +47,13 @@ export function useRemindersCalendar(
   const refetchFollowUps = followUps.refetch;
   useFocusEffect(
     useCallback(
-      () => fireAndForget(refetchReminders(), logs.mobileApp, SCOPE, 'reminders'),
+      () => fireAndForget(refetchReminders(), logs.crmApp, SCOPE, 'reminders'),
       [refetchReminders],
     ),
   );
   useFocusEffect(
     useCallback(
-      () => fireAndForget(refetchFollowUps(), logs.mobileApp, SCOPE, 'followUps'),
+      () => fireAndForget(refetchFollowUps(), logs.crmApp, SCOPE, 'followUps'),
       [refetchFollowUps],
     ),
   );
@@ -82,8 +82,8 @@ export function useRemindersCalendar(
   );
 
   const refresh = useCallback(() => {
-    fireAndForget(refetchReminders(), logs.mobileApp, SCOPE, 'reminders');
-    fireAndForget(refetchFollowUps(), logs.mobileApp, SCOPE, 'followUps');
+    fireAndForget(refetchReminders(), logs.crmApp, SCOPE, 'reminders');
+    fireAndForget(refetchFollowUps(), logs.crmApp, SCOPE, 'followUps');
   }, [refetchReminders, refetchFollowUps]);
 
   return {

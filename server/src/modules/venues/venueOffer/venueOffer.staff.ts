@@ -1,13 +1,15 @@
 /**
  * A venue's bookings with their money terms, for Duncit staff on the Venues
  * console: what was agreed (or is still on the table), what the venue is paid,
- * Duncit's fee on top and what the host pays. Read-only; two reads per page.
+ * Duncit's fee (inside the agreed price or on top of it) and what the host
+ * pays. Read-only; two reads per page.
  */
 import { Types } from 'mongoose';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { awaitingParty, currentTerms } from './venueOffer.view';
 import type { VenueOffer } from './venueOffer.types';
+import { inclusionOf } from '@modules/venues/venuePricing/venuePricing.split';
 
 const MAX_ROWS = 100;
 
@@ -17,6 +19,9 @@ interface Money {
   venue_payout: number;
   platform_fee: number;
   total: number;
+  /** Absent on a price frozen before the inclusion switches: both on top. */
+  gst_inclusive?: boolean;
+  commission_inclusive?: boolean;
 }
 
 interface TermsSlot {
@@ -84,6 +89,7 @@ export const venueOfferStaffService = {
           venue_payout: money.venue_payout,
           platform_fee: money.platform_fee,
           total: money.total,
+          ...inclusionOf(money),
         },
       ];
     });

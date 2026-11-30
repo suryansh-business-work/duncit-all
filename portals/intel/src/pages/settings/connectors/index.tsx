@@ -8,7 +8,7 @@ import { fireAndForget } from '@duncit/logs';
 import { EmptyState, SectionCard } from '@duncit/ui';
 import { INTEL_CONNECTORS, INTEL_ENTRY_OPTIONS, type ConnectorsData, type EntryOptionsData } from '../../../graphql/admin';
 import { intelLog } from '../../../lib/logger';
-import { ConnectorForm, toConnectorValues, type ConnectorKind } from './connector-form';
+import { ConnectorForm, isBuiltinSource, toConnectorValues, type ConnectorKind } from './connector-form';
 import ConnectorCard from './ConnectorCard';
 import GmailAccounts from './GmailAccounts';
 import { useConnectorActions } from './useConnectorActions';
@@ -28,7 +28,7 @@ const SUBTITLE_KEYS: Record<ConnectorKind, string> = {
   GITHUB: 'intel.settings.connectors.subtitle.GITHUB',
 };
 
-/** Settings › one connector kind: its connectors, and adding / editing them with credentials picked from the Tech portal. */
+/** Settings › one connector kind: its connectors (the built-in ones connected by the server), and adding / editing them with credentials picked from the Tech portal. */
 export default function ConnectorsSection({ kind: rawKind }: Readonly<{ kind: string }>) {
   const kind = rawKind as ConnectorKind;
   const { t } = useTranslation();
@@ -61,7 +61,7 @@ export default function ConnectorsSection({ kind: rawKind }: Readonly<{ kind: st
         {list.loading && !list.data && <Skeleton variant="rounded" height={140} />}
         {list.data && rows.length === 0 && <EmptyState title={t('intel.settings.connectors.empty')} body={t('intel.settings.connectors.emptyBody')} />}
         {rows.map((c) => (
-          <ConnectorCard key={c.id} connector={c} actions={actions} testResult={actions.testResult?.id === c.id ? actions.testResult.result : null} onEdit={() => openForm(c)} />
+          <ConnectorCard key={c.id} connector={c} builtin={isBuiltinSource(c.env_entry_id, entryList ?? [])} actions={actions} testResult={actions.testResult?.id === c.id ? actions.testResult.result : null} onEdit={() => openForm(c)} />
         ))}
       </Stack>
       <ConnectorForm

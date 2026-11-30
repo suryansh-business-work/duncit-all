@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -9,6 +10,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { interleaveAds, isAdEntry } from '@/components/ads/interleaveAds';
 import { VenueCard } from '@/components/hosts-venues';
+import { VenueFitsToggle } from '@/components/hosts-venues/VenueFits';
 import { useActiveAds } from '@/hooks/useActiveAds';
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useVenuesExplore } from '@/hooks/useVenuesExplore';
@@ -35,6 +37,11 @@ export function VenuesScreen() {
   const { venues, searchInput, setSearchInput, isLoading, error } = useVenuesExplore();
   // A host sees each venue's minimums on its card; for anyone else this stays empty.
   const hostTerms = useVenueHostTerms(venues.map((venue) => venue.id)).byId;
+  // The venues the host may pick for a pod (they host one of the host's
+  // categories) — one tap narrows the list to them. mWeb twin: VenuesPage.
+  const [onlyMine, setOnlyMine] = useState(false);
+  const suitable = venues.filter((venue) => hostTerms.get(venue.id)?.suits_host);
+  const shown = onlyMine && suitable.length > 0 ? suitable : venues;
   // A sponsored banner every 4 venues (server returns [] when none are booked).
   const { ads } = useActiveAds('VENUE_LIST');
   const bottomSpace = useBottomNavSpace();
@@ -57,6 +64,9 @@ export function VenuesScreen() {
               onChangeText={setSearchInput}
             />
           </XStack>
+          {suitable.length > 0 ? (
+            <VenueFitsToggle selected={onlyMine} onPress={() => setOnlyMine((value) => !value)} />
+          ) : null}
           {isLoading ? (
             <Spinner {...loadingRegion} testID="venues-loading" color="$primary" />
           ) : null}
@@ -73,7 +83,7 @@ export function VenuesScreen() {
             />
           ) : null}
           <XStack testID="venues-grid" flexWrap="wrap" gap={GAP}>
-            {interleaveAds(venues, ads, 4).map((entry) => {
+            {interleaveAds(shown, ads, 4).map((entry) => {
               if (isAdEntry(entry)) {
                 // A banner spans the whole row in either layout.
                 return (

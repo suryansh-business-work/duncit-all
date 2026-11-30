@@ -1,21 +1,21 @@
-import { ACCESS_DENIED, countOperation, expectNotSent } from '../../support/ui-staff';
+import { ACCESS_DENIED } from '../../support/ui-staff';
 import {
+  adminRaw,
   cityAdminSeat,
-  fieldInput,
+  expectError,
   releaseAdminRoles,
   signInAdmin,
-  typeInto,
   type AdminSeat,
 } from '../../support/ui-admin-2';
 
 /**
- * Admin › Upload Settings (/upload-settings/portals | mobile | mweb), as a City
- * Admin. Every admin role reads these (uploadSetting.resolver.ts ADMIN_READ);
- * only SUPER_ADMIN and TECH_MANAGER write them (ADMIN_WRITE). They govern every
- * upload on staging, so nothing is changed: the spec reads each surface,
- * proves the page's own validation, and proves a City Admin's save is refused
- * — sending the values already stored, so even a wrong gate would change
- * nothing.
+ * Admin › Upload Settings, as a City Admin. The settings pages moved to the
+ * Uploads console (uploads.duncit.com/settings/portals | mobile | mweb); the old
+ * admin addresses stay so a bookmark still leads somewhere, and each one now
+ * shows a "moved" card linking to the same page there. The server's gate did
+ * not move with the UI: every admin role still reads the settings and a City
+ * Admin's write is still refused — sending the values already stored, so even
+ * a wrong gate would change nothing on staging.
  */
 
 interface SurfaceSettings {
@@ -29,24 +29,20 @@ const SETTINGS = `query E2eUploadSettings($surface: UploadSurface!) {
   uploadSettings(surface: $surface) { surface max_image_mb max_video_mb ai_image_monitoring_enabled }
 }`;
 
-const SURFACES = [
-  { path: '/upload-settings/portals', surface: 'PORTALS', title: 'Portals Upload Setting' },
-  { path: '/upload-settings/mobile', surface: 'MOBILE', title: 'Mobile App Upload Setting' },
-  { path: '/upload-settings/mweb', surface: 'MWEB', title: 'mWeb Upload Setting' },
-] as const;
+const UPDATE = `mutation E2eUpdateUploadSettings($surface: UploadSurface!, $input: UpdateUploadSettingInput!) {
+  updateUploadSettings(surface: $surface, input: $input) { surface }
+}`;
 
-const NOT_WHOLE = 'Enter a whole number of 1 or more.';
+const SURFACES = [
+  { path: '/upload-settings/portals', surface: 'PORTALS', moved: '/settings/portals' },
+  { path: '/upload-settings/mobile', surface: 'MOBILE', moved: '/settings/mobile' },
+  { path: '/upload-settings/mweb', surface: 'MWEB', moved: '/settings/mweb' },
+] as const;
 
 const stored = (surface: string) =>
   cy.gql<{ uploadSettings: SurfaceSettings }>(SETTINGS, { surface }).its('uploadSettings');
 
-function openSurface(path: string): void {
-  cy.interceptOperation('UploadSettings');
-  cy.visitPortal('admin', path);
-  cy.wait('@UploadSettings');
-}
-
-describe('Admin · Upload Settings (City Admin, run account)', () => {
+describe('Admin · Upload Settings moved to the Uploads console (City Admin, run account)', () => {
   let seat: AdminSeat;
 
   before(() => {
@@ -63,52 +59,43 @@ describe('Admin · Upload Settings (City Admin, run account)', () => {
     releaseAdminRoles(seat?.account);
   });
 
-  it('UPL-01 each surface opens under its own heading with its own stored sizes', () => {
-    for (const { path, surface, title } of SURFACES) {
+  it('UPL-01 each old address shows the moved card linking to the same page in the Uploads console', () => {
+    for (const { path, moved } of SURFACES) {
+      cy.visitPortal('admin', path);
+      cy.byTestId('upload-settings-moved').should('be.visible');
+      cy.byTestId('upload-settings-moved-open')
+        .should('have.attr', 'href')
+        .and('satisfy', (href: string) => href.endsWith(moved));
+      cy.byTestId('upload-settings-moved-open').should('have.attr', 'target', '_blank');
+    }
+  });
+
+  it('UPL-02 a City Admin still reads every surface’s stored sizes', () => {
+    for (const { surface } of SURFACES) {
       stored(surface).then((s: SurfaceSettings) => {
-        openSurface(path);
-        cy.byTestId('upload-settings-title').should('have.text', title);
-        fieldInput('upload-settings-max-image').should('have.value', String(s.max_image_mb));
-        fieldInput('upload-settings-max-video').should('have.value', String(s.max_video_mb));
+        expect(s.surface).to.equal(surface);
+        expect(s.max_image_mb, 'image cap').to.be.greaterThan(0);
+        expect(s.max_video_mb, 'video cap').to.be.greaterThan(0);
       });
     }
   });
 
-  it('UPL-02 a size that is not a whole number of 1 or more keeps "Save sizes & formats" off', () => {
-    openSurface('/upload-settings/portals');
-    const saves = countOperation('UpdateUploadSettings');
-    for (const bad of ['0', '2.5', 'abc']) {
-      typeInto('upload-settings-max-image', bad);
-      cy.byTestId('upload-settings-max-image').should('contain.text', NOT_WHOLE);
-      cy.byTestId('upload-settings-save-sizes').should('be.disabled');
-    }
-    typeInto('upload-settings-max-image', '15');
-    typeInto('upload-settings-max-video', '0');
-    cy.byTestId('upload-settings-max-video').should('contain.text', NOT_WHOLE);
-    cy.byTestId('upload-settings-save-sizes').should('be.disabled');
-    expectNotSent(saves, 'UpdateUploadSettings');
-  });
-
-  it('UPL-03 saving sizes & formats is refused to a City Admin, and the stored values stay', () => {
+  it('UPL-03 a City Admin’s write is refused by the server, and the stored values stay', () => {
     stored('MWEB').then((before: SurfaceSettings) => {
-      openSurface('/upload-settings/mweb');
-      cy.interceptOperation('UpdateUploadSettings');
-      cy.byTestId('upload-settings-save-sizes').should('be.enabled').click();
-      cy.wait('@UpdateUploadSettings').its('response.body.errors.0.message').should('eq', ACCESS_DENIED);
-      cy.byTestId('upload-settings-error').should('have.text', ACCESS_DENIED);
+      adminRaw(UPDATE, {
+        surface: 'MWEB',
+        input: { max_image_mb: before.max_image_mb, max_video_mb: before.max_video_mb },
+      }).then((body) => expectError(body, ACCESS_DENIED));
       stored('MWEB').should('deep.eq', before);
     });
   });
 
-  it('UPL-04 the AI monitoring switch saves on toggle: refused, it keeps its saved state', () => {
+  it('UPL-04 the AI monitoring switch cannot be flipped by a City Admin', () => {
     stored('PORTALS').then((before: SurfaceSettings) => {
-      openSurface('/upload-settings/portals');
-      cy.byTestId('upload-settings-ai').find('[aria-expanded]').first().click();
-      cy.interceptOperation('UpdateUploadSettings');
-      cy.byTestId('upload-settings-ai-switch').click();
-      cy.wait('@UpdateUploadSettings').its('response.body.errors.0.message').should('eq', ACCESS_DENIED);
-      cy.byTestId('upload-settings-error').should('have.text', ACCESS_DENIED);
-      cy.byTestId('upload-settings-ai-switch').should(before.ai_image_monitoring_enabled ? 'be.checked' : 'not.be.checked');
+      adminRaw(UPDATE, {
+        surface: 'PORTALS',
+        input: { ai_image_monitoring_enabled: before.ai_image_monitoring_enabled },
+      }).then((body) => expectError(body, ACCESS_DENIED));
       stored('PORTALS').its('ai_image_monitoring_enabled').should('eq', before.ai_image_monitoring_enabled);
     });
   });

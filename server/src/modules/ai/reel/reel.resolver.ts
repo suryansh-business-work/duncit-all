@@ -4,6 +4,8 @@ import type { SocialPlatform } from '@modules/crm/marketing/social/social.types'
 import { callerEnvironment } from '@modules/ai/askBot/askBot.links';
 import { consoleLink, linkUrl } from '@modules/platform/analytics/entity/links';
 import { reelLayoutService, type ReelStudioPane } from './reel.layout';
+import { requestCloudExport, type ReelCloudExportInput } from './reel.export.cloud';
+import { reelExportService, type ReelExportStartInput } from './reel.export.service';
 import type { ReelMediaSearchInput } from './reel.stock';
 import {
   reelService,
@@ -62,6 +64,14 @@ export const reelResolvers = {
       requireRole(ctx, REEL_ROLES);
       return reelService.analytics(args.project_id);
     },
+    reelExports: (_p: unknown, args: ProjectArgs, ctx: GraphQLContext) => {
+      requireRole(ctx, REEL_ROLES);
+      return reelExportService.list(args.project_id);
+    },
+    reelExport: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, REEL_ROLES);
+      return reelExportService.get(args.id);
+    },
   },
   Mutation: {
     createReelProject: (_p: unknown, args: { input: ReelProjectInput }, ctx: GraphQLContext) =>
@@ -111,6 +121,28 @@ export const reelResolvers = {
       reelService.setCover(args.project_id, args.at_ms, actorOf(ctx)),
     recommendNextReel: (_p: unknown, args: ProjectArgs, ctx: GraphQLContext) =>
       reelService.recommendNext(args.project_id, actorOf(ctx)),
+    requestReelExport: (_p: unknown, args: ProjectArgs & { input?: ReelCloudExportInput | null }, ctx: GraphQLContext) =>
+      requestCloudExport(args.project_id, args.input, actorOf(ctx)),
+    cancelReelExport: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, REEL_ROLES);
+      return reelExportService.cancel(args.id);
+    },
+    deleteReelExport: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, REEL_ROLES);
+      return reelExportService.remove(args.id);
+    },
+    startReelExport: (_p: unknown, args: { input: ReelExportStartInput }, ctx: GraphQLContext) =>
+      reelExportService.startBrowser(args.input, actorOf(ctx)),
+    prepareReelExportUpload: (_p: unknown, args: { id: string; size_bytes: number }, ctx: GraphQLContext) =>
+      reelExportService.prepareUpload(args.id, args.size_bytes, actorOf(ctx)),
+    completeReelExport: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, REEL_ROLES);
+      return reelExportService.complete(args.id);
+    },
+    failReelExport: (_p: unknown, args: { id: string; error: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, REEL_ROLES);
+      return reelExportService.fail(args.id, args.error);
+    },
   },
   ReelMessage: {
     /** The Tech portal tab holding the missing key, in the environment the caller is using. */

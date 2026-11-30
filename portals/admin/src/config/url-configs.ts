@@ -15,8 +15,21 @@ const urls = isDevelopment
       mwebUrl: 'https://mweb.duncit.com',
     };
 
+const graphqlUrl = import.meta.env.VITE_GRAPHQL_URL || urls.graphqlUrl;
+
+/**
+ * The Uploads console, where Upload Settings now live. A staging build bakes
+ * in only its API URL, so the sibling console follows it: a staging Admin must
+ * never send someone to production.
+ */
+function siblingUploadsUrl(): string {
+  if (isDevelopment) return 'http://localhost:2050';
+  return graphqlUrl.includes('://staging.') ? 'https://staging.uploads.duncit.com' : 'https://uploads.duncit.com';
+}
+
 export const urlConfigs = {
   isDevelopment,
-  graphqlUrl: import.meta.env.VITE_GRAPHQL_URL || urls.graphqlUrl,
+  graphqlUrl,
   mwebUrl: import.meta.env.VITE_MWEB_URL || urls.mwebUrl,
+  uploadsUrl: siblingUploadsUrl(),
 };

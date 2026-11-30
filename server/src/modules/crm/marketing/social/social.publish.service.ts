@@ -6,7 +6,7 @@ import { SocialAccountModel, SocialPostModel } from './social.model';
 import { SocialIdeaModel, SocialScheduledPostModel } from './social.publish.model';
 import { publishContent, publishProblems } from './social.rules';
 import { postTitle, publishNow, requeueFailed } from './social.publisher';
-import type { PublishContent, PublishMedia, SocialMediaType, SocialPublishStatus } from './social.types';
+import type { PublishContent, PublishMedia, SocialMediaType, SocialPlatform, SocialPublishStatus } from './social.types';
 import { cancelRun, startRun, userActor } from '../runs/marketingRun.service';
 import { normalizeCollaborators } from './social.collaborators';
 import { mediaReachProblems } from './social.media.check';
@@ -63,6 +63,9 @@ const VIEWS: Record<SocialQueueView, { filter: Record<string, unknown>; sort: Re
 };
 
 const iso = (value: unknown) => (value instanceof Date ? value.toISOString() : null);
+
+/** A post written here belongs to every network it has a target on; no network asked for, no narrowing. */
+const goingTo = (platform?: SocialPlatform | null) => (platform ? { 'targets.platform': platform } : {});
 
 function badInput(message: string): never {
   throw new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
@@ -232,9 +235,10 @@ async function markIdeaUsed(ideaId?: string | null) {
 }
 
 export const socialPublishService = {
-  async list(view: SocialQueueView) {
+  /** One view, narrowed to the posts going to `platform` when one is given. */
+  async list(view: SocialQueueView, platform?: SocialPlatform | null) {
     const { filter, sort } = VIEWS[view];
-    const docs = await SocialScheduledPostModel.find(filter).sort(sort).limit(LIST_LIMIT).lean();
+    const docs = await SocialScheduledPostModel.find({ ...filter, ...goingTo(platform) }).sort(sort).limit(LIST_LIMIT).lean();
     return pubMany(docs);
   },
 
@@ -333,15 +337,17 @@ export const socialPublishService = {
    * Everything with a date in the range: posts written here (drafts with a
    * date included) and posts read from the networks. A post sent from Duncit
    * shows once — as the Duncit post — not again as the copy the sync read back.
+   * With a network, only what goes (or went) there: a post written here with a
+   * target on it, and the posts read back from it.
    */
-  async calendar(from: string, to: string) {
+  async calendar(from: string, to: string, platform?: SocialPlatform | null) {
     const start = new Date(from);
     const end = new Date(to);
     if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end <= start) badInput('That date range could not be read.');
     const range = { $gte: start, $lt: end };
     const [planned, synced] = await Promise.all([
-      SocialScheduledPostModel.find({ $or: [{ scheduled_at: range }, { published_at: range }] }).limit(CALENDAR_LIMIT).lean(),
-      SocialPostModel.find({ published_at: range }).sort({ published_at: 1 }).limit(CALENDAR_LIMIT).lean(),
+      SocialScheduledPostModel.find({ $or: [{ scheduled_at: range }, { published_at: range }], ...goingTo(platform) }).limit(CALENDAR_LIMIT).lean(),
+      SocialPostModel.find({ published_at: range, ...(platform ? { platform } : {}) }).sort({ published_at: 1 }).limit(CALENDAR_LIMIT).lean(),
     ]);
     const sentFromHere = new Set(planned.flatMap((post) => post.targets.map((t) => t.external_id).filter(Boolean)));
     const names = await accountNames([...planned.flatMap((p) => p.targets.map((t) => t.account_id)), ...synced.map((p) => p.account_id)]);

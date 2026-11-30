@@ -53,7 +53,7 @@ function PreviewBody({ asset, onClose }: Readonly<Props>) {
           onPress={() =>
             fireAndForget(
               Linking.openURL(asset.url),
-              logs.mobileApp,
+              logs.crmApp,
               'crm-app/BrandAssetPreview',
               'open',
             )

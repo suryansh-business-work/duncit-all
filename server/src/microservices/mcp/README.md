@@ -57,7 +57,7 @@ execute/pipeline.ts
 
 | Folder | What |
 |---|---|
-| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category) |
+| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach) |
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
@@ -113,6 +113,23 @@ ask the user for. Nothing is ever saved half-filled.
 each rule, with the same "ask the user, never guess" instruction. Field-name
 formats are matched whole (`email_enabled` is not an email). Ask Duncit runs
 every tool through this same pipeline, so it gets identical checks.
+
+### Input limits
+
+Every call: at most **256 KB** of arguments, **20,000 characters** per string
+(nested ones included) and 10 levels of nesting. The exceptions live in
+`catalog/limits.ts`, each set on the tool itself (`tool.limits`):
+
+| Tool | Exception |
+|---|---|
+| `platform_upload_image_to_imagekit` | `fileBase64` up to **14,000,000 characters** (a file of about 10 MB) in a call of up to 15 MB. Only the base64 alphabet, `=` padding at the end, optionally after `data:<mime>;base64,` — anything else is refused. The injection guard skips it (it is decoded into a file, never kept as text); every other argument of the same call keeps the usual limits and the guard. The schema the model sees carries the real `maxLength`. |
+| `mcp_call_tool` (gateway) | Its `arguments` are measured by the tool it calls, which runs the whole pipeline again under its own limits; the call itself is held to 16 MB. So the gateway carries a 10 MB file to the upload tool and still refuses 20,001 characters or 257 KB to every other tool. |
+
+The HTTP body may be 17 MB (`MAX_REQUEST_BYTES`; nginx on the MCP host allows
+25 MB). The bearer token is checked before the body is parsed, so nobody
+without a token gets a body of that size read. A file bigger than about 10 MB,
+or one the AI cannot write out as base64, goes up through an upload link
+(`uploads_create_upload_link`) instead.
 
 ## Rate limits
 
@@ -170,22 +187,151 @@ duplicate guards, history and audit are identical to the console.
 | `cancel_lead_search_job` / `retry_lead_search_job` | `cancelCrmLeadDiscovery` / `retryCrmLeadDiscovery` | Cancel needs `mcp_confirm`; only the starter can cancel. |
 | `save_lead_candidates` | `saveCrmLeadCandidates` | Leads the AI researched itself; refused without a public source link; duplicates queued as DUPLICATE. |
 | `verify_lead_evidence` | `recordCrmLeadEvidence` / `verifyCrmLeadCandidateEvidence` | VERIFIED needs evidence + source link (from MCP); FAILED needs a reason; there is no way to set a score directly. |
-| `calculate_lead_quality_score` | `recalculateCrmLeadQuality` | `run_external_checks` = reverify (Instagram, Google Maps, website). |
+| `calculate_lead_quality_score` | `recalculateCrmLeadQuality` | `run_external_checks` = reverify (Instagram, Google Maps, website); `deep` = Deep Verification (Instagram read afresh with more posts, findings stored). An API problem keeps the evidence the lead already had. |
 | `check_lead_duplicates` | `checkCrmLeadDuplicates` | Phone, email, website and Instagram against every CRM lead and the queue. |
-| `get_lead_quality_details` | `crmLeadQuality` / `crmLeadCandidate` | Score, gates, criterion-wise table, item keys, evidence with sources. |
+| `get_lead_quality_details` | `crmLeadQuality` / `crmLeadCandidate` | Score, gates, criterion-wise table, item keys, evidence with sources and provenance (provider, method, confidence, freshness, conflicts), completeness and diagnostics. |
 | `add_qualified_leads` | `approveCrmLeadCandidates` | Needs `mcp_confirm`. Only QUALIFIED, non-duplicate candidates unless `allow_unqualified`. |
-| `recalculate_lead_scores` | `recalculateCrmLeadQualityScores` | Background job (kind `LEAD_QUALITY_RECALC`). |
+| `recalculate_lead_scores` | `recalculateCrmLeadQualityScores` | Background job (kind `LEAD_QUALITY_RECALC`); `run_external_checks` = bulk reverification, `deep` = bulk Deep Verification. |
 | `get_lead_quality_settings` | `crmLeadQualitySettings` | The published scoring model (criteria, sub-criteria keys, gates, bands). |
 
 The derived tools for the same API (`crm_save_crm_lead_quality_draft`, `crm_publish_crm_lead_quality_config`
 — confirm required, it rescores every lead of the type — `crm_delete_crm_lead_quality_draft`, …) stay
 available for settings work; they meet the same 100% rule as the console.
 
+### Lead Quality V2 — Social Intelligence and diagnostics (`tools/crm/lead-intel.tools.ts`)
+
+All three are read-only and run the console's own queries as the person. Writes stay with `calculate_lead_quality_score`,
+`recalculate_lead_scores` and `verify_lead_evidence`. An API diagnostic (rate limit, expired token, missing permission,
+Meta outage) is never reported as poor lead quality, and Meta 110/2207013 (personal account or wrong username) never
+makes a profile "fake".
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `get_social_profile_intelligence` | `marketingSocialProfileIntelligence` | Gateway, `crm`, `marketing`. Profile, recent media (paged, `post_filter` ALL / EVENTS / OWN_EVENTS / PROMOTIONS) with captions, hashtags, booking links, prices, permalinks and counts (null = not sent, never 0), engagement, event evidence and findings. Covers recent media, engagement analysis and event evidence. `refresh` spends a Business Discovery request. |
+| `get_lead_verification_diagnostics` | `crmLeadQuality` | Gateway, `crm`. Diagnostics, completeness, and the evidence gaps: open items with the findings that could support them, out-of-date evidence, decisions a check disagrees with. |
+| `preview_lead_quality_recalculation` | `previewCrmLeadQuality` / `previewCrmLeadQualityBulk` | Gateway, `crm`. Nothing is saved. One lead (optionally with external or deep checks) or many leads from stored evidence and stored Instagram reads only; `use_draft` scores with the draft model. |
+
+The Social Intelligence settings and health (`marketingSocialIntelSettings`, `saveMarketingSocialIntelSettings`,
+`marketingSocialIntelHealth`) are derived tools on the `marketing` connector.
+
+### Move leads (`tools/crm/lead-move.tools.ts`)
+
+Marketing › Tools › Move leads as one tool, listed on the gateway, `crm` and `marketing` connectors.
+Allowed for SUPER_ADMIN, CRM_MANAGER and MARKETING_MANAGER (checked by the resolver).
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason`. Each lead keeps its id and moves in its own transaction with its logs, reminders, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason. |
+
+Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no contact details) or
+`search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
+(`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
+
+### Uploads (`/uploads/mcp`, derived from GraphQL)
+
+The Uploads console (uploads.duncit.com): every file uploaded anywhere — images, videos, documents,
+reel exports, app builds — with its `media_files` record and history (who, when, from where). Its
+module (`uploadedFileTypeDefs`) is the `uploads` category, served on the `uploads` connector (portal
+`uploads`: UPLOADS_MANAGER, TECH_MANAGER; SUPER_ADMIN passes) and on `admin` and `tech`, which the
+console's pages moved from. No curated tools: every one runs the console's own resolver as the person
+(rate limits, RBAC — reads SUPER_ADMIN / UPLOADS_MANAGER / TECH_MANAGER, writes SUPER_ADMIN /
+UPLOADS_MANAGER, the backfill SUPER_ADMIN).
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `uploads_uploads_dashboard` | `uploadsDashboard` | Start here: totals by store, kind, surface and source, uploads per day, top uploaders, disk and AI scan (`days` 1–365, default 30). |
+| `uploads_uploads_browse` | `uploadsBrowse` | Folders and files under a `path` (default `/`), `store` IMAGEKIT / VPS, `search`, `limit` up to 500. |
+| `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
+| `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
+| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`). |
+| `uploads_import_upload_from_url` | `importUploadFromUrl` | The server fetches a public https file (SSRF-safe) and stores it. |
+| `uploads_delete_uploaded_file` | `deleteUploadedFile` | Destructive: needs `reason` and `mcp_confirm`. |
+| `uploads_rescan_uploaded_file` | `rescanUploadedFile` | Runs the AI image scan again. |
+| `uploads_backfill_uploaded_files` | `backfillUploadedFiles` | Adds a record for every ImageKit file not yet recorded (idempotent); needs `mcp_confirm`. |
+
+Also listed there (`CONSOLE_SHARED_FIELDS`, they keep their Platform names): Upload Settings
+(`platform_upload_settings`, `platform_all_upload_settings`, `platform_update_upload_settings`), the
+Media Organizer (`platform_media_organizer_runs`, `platform_media_organizer_files_table`,
+`platform_start_media_organizer`, `platform_apply_media_organizer_run`,
+`platform_rollback_media_organizer_run`) and the upload operations (`platform_upload_image_to_imagekit`,
+`platform_get_imagekit_auth`, `platform_import_remote_image_to_imagekit`,
+`platform_import_remote_media_to_imagekit`, `platform_start_video_compression`,
+`platform_video_compression_job`).
+
+Putting a file up: a public https file → `uploads_import_upload_from_url`; base64 the AI really holds →
+`platform_upload_image_to_imagekit` (up to about 10 MB, see Input limits); anything bigger, or a file the
+AI cannot write out (a chat model rarely manages more than ~15 KB of base64 in one call) →
+`uploads_create_upload_link`. Files over ImageKit's 20 MiB go to the VPS store by themselves (`fileId`
+`vps:…`, `thumbnailUrl` null). The gateway and the `uploads`, `admin` and `tech` connector instructions
+carry the same guidance (`UPLOADS_RULE`).
+
+### Venue-offer pricing switches (derived from GraphQL)
+
+Whether a price offered for a venue already includes the venue's GST and Duncit's venue commission,
+or has them added on top. Resolved per switch: the host's own → the venue's → Finance › Default
+Deductions (Inclusive by default); the answer is frozen on every quote, so a change only prices new offers.
+
+| API field | Who | Notes |
+|---|---|---|
+| `venuePricingInclusionDefaults` | any signed-in person | Finance's two defaults. |
+| `myVenuePricingInclusion` | HOST | The host's own switches (null = follow the venue). |
+| `setMyVenuePricingInclusion` | HOST | Needs `mcp_confirm`. |
+| `setVenuePricingInclusion` | venue governance + FINANCE_MANAGER, or the venue's owner (own venue only) | Needs `mcp_confirm`. |
+| `setHostPricingInclusion` | SUPER_ADMIN, CITY_ADMIN, FINANCE_MANAGER, ONBOARDING_MANAGER (city-scoped) | Needs `mcp_confirm`. Written to the user change log. |
+| `updateFinanceSettings` | Finance writers | `venue_gst_inclusive` / `venue_commission_inclusive` set the defaults. |
+
+The input `VenuePricingInclusionInput` writes each field that is sent — `true` (inside the price),
+`false` (on top) or `null` (follow the next level) — and leaves an omitted one unchanged; an input
+with neither is refused (`BAD_USER_INPUT`). `venueOfferQuote` takes an optional `host_user_id` (the
+caller, or any host for pod staff) so a preview is priced with that host's switches.
+
+### Social post pictures (`tools/marketing/`)
+
+The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`
+content** (base64 in an `image` block, never inside the JSON text) so the client's own vision model
+can look at them — no paid AI call is made by Duncit. Read-only, listed on the gateway and the
+`marketing` connector, and allowed for whoever may open a post in the console (SUPER_ADMIN,
+CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR — the `socialPostsMedia` resolver checks).
+
+| Tool | Notes |
+|---|---|
+| `marketing_get_social_post_media` | One post: a single image, every carousel slide (up to 10) or a video's cover; `media_index` picks one piece; `resolution` `thumbnail` (512 px), `standard` (1568 px, default) or `original`. |
+| `marketing_get_social_posts_media_batch` | Up to 20 posts, `max_images` (default 10) spread round-robin so every post is seen first; a post that cannot be read is listed under `failed` and the rest still answer. |
+| `marketing_get_social_video_frames` | `frame_count` (1–10, default 5) stills from the middle of equal slices of a reel or video, with timestamps, after its cover (`include_thumbnail`). FFmpeg on the server. |
+
+How it works: the tools read `socialPostsMedia` (denylisted as a tool of its own — it returns signed
+Meta CDN links an AI client cannot open), which reads the post live from the Graph API with the
+account's own token (Facebook attachments and each photo's largest rendition, Instagram media and
+carousel children), caches the list in Redis for 10 minutes (never past a link's `oe` expiry) and
+falls back to the link saved at sync time only while it is still valid. A download that Meta's CDN
+refuses as expired is retried once on freshly read links (`url_refreshed: true`). Downloads only
+reach `fbcdn.net`, `cdninstagram.com` and `fbsbx.com` over HTTPS, each redirect hop and resolved
+address checked against the shared SSRF rule (`isFetchable`), with byte caps (15 MB picture,
+200 MB video), MIME checks and timeouts. Pictures are re-encoded with sharp (aspect ratio and
+orientation kept, sRGB, JPEG 4:4:4 so small type stays sharp, PNG for transparency), each under
+3.5 MB and 16 MB per result. Videos go to a temporary folder of their own that is always removed;
+FFmpeg runs with an argument list and `-protocol_whitelist file`, two jobs at a time.
+
+The pipeline keeps pictures apart from the data (`execute/media.ts`): only the JSON goes through
+the invisible-character strip, injection scan and size cap, the pictures come first with a label
+each, and the envelope stays the last block. `mcp_call_tool` passes them on, so the gateway keeps
+them native. The usage row counts them by their token estimate (width × height ÷ 750).
+Error codes: `NOT_FOUND`, `PLATFORM_NOT_SUPPORTED`, `ACCOUNT_NOT_CONNECTED`, `APP_NOT_CONFIGURED`,
+`META_TOKEN_EXPIRED`, `META_API_ERROR`, `META_UNREACHABLE`, `NO_MEDIA`, `NO_VIDEO`,
+`VIDEO_UNAVAILABLE`, `MEDIA_URL_EXPIRED`, `MEDIA_HOST_NOT_ALLOWED`, `MEDIA_TOO_LARGE`,
+`UNSUPPORTED_MEDIA_TYPE`, `MEDIA_TIMEOUT`, `VIDEO_FRAMES_BUSY`, `NO_MEDIA_RETRIEVED`.
+The `review_social_creatives` prompt scores each creative on a weighted visual rubric
+(`CREATIVE_RUBRIC`), and `mcp_self_test` checks the tools stay read-only and that FFmpeg answers.
+
 ## Prompts (ready-made commands)
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`join_free_pod`, `my_activity`, `run_self_test`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `find_tool`.
+
+`make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
+
+`export_reel` exports a Reel Studio reel without a browser: `marketing_request_reel_export` starts a cloud render on GitHub Actions (`.github/workflows/reel-render.yml`), `marketing_reel_export` is polled until READY, and its `download_url` (the file kept on the VPS) is handed to the person. `marketing_reel_exports` lists every export of a reel, the browser ones too. The four calls the studio tab makes to record its own browser export are never tools (an agent renders nothing in a browser).
 
 `find_crm_leads` is the natural-language lead finder ("Search 20 Venue Leads in Gomti Nagar above 60"):
 settings → discovery → status polling → evidence research with sources → one results table → add only
@@ -201,7 +347,8 @@ the server refuses anything else (`FREE_BOOKING_OFF`, `FREE_VENUE_NEEDS_FREE_POD
 
 Whole modules: sign-in, OTP, captcha, API keys, table API tokens, env vars.
 Fields: anything named with password / otp / token / login / signup / secret /
-credential / seed / impersonate / base64 / two-factor, TURN credentials, iOS
+credential / seed / impersonate / base64 / two-factor (the operation's own name —
+an upload's `fileBase64` argument is fine), TURN credentials, iOS
 signing files, DB backup downloads, CI hand-offs, the MCP console's own
 consent and settings mutations, and the Security Verification operations that
 carry a person's IP address, GPS coordinates or sign-in token (or decide an

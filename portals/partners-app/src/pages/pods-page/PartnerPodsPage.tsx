@@ -110,6 +110,8 @@ export default function PartnerPodsPage() {
             venues={venues}
             // `myVenues` is what this host owns, so every slot here books instantly.
             ownVenueIds={venues.map((venue: { id: string }) => venue.id)}
+            // The author is the pod's host: the venue quote uses their own pricing switches.
+            quoteHostUserId={data?.myHost?.user_id ?? null}
             products={products}
             getClubVenueIds={getClubVenueIds}
             busy={createState.loading}

@@ -9,9 +9,8 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import type { SocialScheduledPost } from '../publish.queries';
 import { usePublishActions } from './usePublishActions';
+import { canDeletePost, canEditPost } from './post-status';
 
-/** A post parked for a manager can still be edited — the server reopens its approval. */
-const EDITABLE = new Set(['DRAFT', 'PENDING_APPROVAL', 'SCHEDULED']);
 const RETRYABLE = new Set(['FAILED', 'PARTIAL']);
 
 interface Props {
@@ -37,7 +36,7 @@ export default function ScheduledPostActions({ post, onEdit, onRemoved }: Readon
           {t('marketing.social.openApprovals')}
         </DuncitButton>
       )}
-      {EDITABLE.has(post.status) && (
+      {canEditPost(post.status) && (
         <DuncitButton size="small" variant="outlined" startIcon={<EditOutlinedIcon />} onClick={() => onEdit(post)}>
           {t('shell.common.edit')}
         </DuncitButton>
@@ -52,7 +51,7 @@ export default function ScheduledPostActions({ post, onEdit, onRemoved }: Readon
           {t('marketing.social.retryFailed')}
         </DuncitButton>
       )}
-      {post.status !== 'PUBLISHING' && (
+      {canDeletePost(post.status) && (
         <DuncitButton size="small" color="error" startIcon={<DeleteOutlineIcon />} onClick={remove}>
           {t('shell.common.delete')}
         </DuncitButton>

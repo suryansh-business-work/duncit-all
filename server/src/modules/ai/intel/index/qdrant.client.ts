@@ -24,6 +24,16 @@ export const collectionOf = (scope: IndexScope): string => COLLECTION[scope];
 /** Set by docker-compose to the stack's internal service; unset (local, tests) = no index. */
 export const qdrantUrl = (): string => (process.env.QDRANT_URL?.trim() ?? '').replace(/\/$/, '');
 
+/**
+ * How long the reachability probe and a collection lookup wait. Qdrant sits idle
+ * most of the time, and on a host short of memory its pages are swapped out, so
+ * the first request after a quiet spell can take several seconds. At 4 s every
+ * probe called a live index "not reachable" and every sync stopped before it
+ * created a collection. A refused or unknown host still fails at once; only a
+ * request that hangs waits this long.
+ */
+export const QDRANT_PROBE_TIMEOUT_MS = 15_000;
+
 export class QdrantError extends Error {
   constructor(
     message: string,
@@ -93,7 +103,7 @@ export const qdrant = {
   /** Whether Qdrant answers, and if not, why — for the source cards and System Health. */
   async probe(): Promise<{ ok: boolean; error: string }> {
     try {
-      await call('GET', '/collections', undefined, 4000);
+      await call('GET', '/collections', undefined, QDRANT_PROBE_TIMEOUT_MS);
       return { ok: true, error: '' };
     } catch (error) {
       const cause = (error as { cause?: { code?: string } })?.cause?.code;
@@ -104,7 +114,7 @@ export const qdrant = {
 
   async info(collection: string): Promise<CollectionInfo | null> {
     try {
-      return await call<CollectionInfo>('GET', `/collections/${collection}`, undefined, 6000);
+      return await call<CollectionInfo>('GET', `/collections/${collection}`, undefined, QDRANT_PROBE_TIMEOUT_MS);
     } catch (error) {
       if (error instanceof QdrantError && error.status === 404) return null;
       throw error;

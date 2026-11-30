@@ -528,6 +528,92 @@ export const reelTypeDefs = gql`
     cta: String!
   }
 
+  "Where an export was rendered: in the studio's browser tab, or on a cloud runner."
+  enum ReelExportEngine {
+    BROWSER
+    CLOUD
+  }
+
+  enum ReelExportStatus {
+    QUEUED
+    RENDERING
+    UPLOADING
+    READY
+    FAILED
+    CANCELLED
+  }
+
+  """
+  One export of a reel. Kept from the first frame, so a failed export stays on
+  the list with its reason. A READY export carries a download link to the file
+  on the server, which works without signing in.
+  """
+  type ReelExport {
+    id: ID!
+    project_id: ID!
+    "The reel's name when it was exported."
+    project_name: String!
+    engine: ReelExportEngine!
+    status: ReelExportStatus!
+    "The name the file downloads under."
+    file_name: String!
+    "mp4, webm, mkv, mov, mp3 or wav."
+    container: String!
+    mime_type: String!
+    "h264, h265, vp9, vp8 or av1; empty for a sound-only file."
+    video_codec: String!
+    width: Int!
+    height: Int!
+    fps: Int!
+    duration_ms: Int!
+    "Resolution multiplier of the reel's own frame."
+    scale: Float!
+    muted: Boolean!
+    "Bytes stored on the server once READY."
+    size_bytes: Float!
+    "0 to 1 while a cloud render runs."
+    progress: Float!
+    "Why it failed or stopped."
+    error: String
+    "Email of whoever started it."
+    requested_by: String!
+    "CLOUD only: the GitHub Actions run that rendered it."
+    run_url: String
+    "READY only: where the file downloads from."
+    download_url: String
+    created_at: String
+    updated_at: String
+    completed_at: String
+  }
+
+  "Where the studio's browser tab posts the rendered file: upload_url with this one-time ticket."
+  type ReelExportUploadTarget {
+    export: ReelExport!
+    upload_url: String!
+    ticket: String!
+  }
+
+  input ReelExportStartInput {
+    project_id: ID!
+    file_name: String
+    container: String!
+    video_codec: String
+    width: Int!
+    height: Int!
+    fps: Int!
+    duration_ms: Int!
+    scale: Float
+    muted: Boolean
+  }
+
+  "Options for a cloud render. It is always an H.264 MP4, the file every network accepts."
+  input ReelCloudExportInput {
+    "Leave the sound out."
+    muted: Boolean
+    "Resolution multiplier of the reel's own frame, 0.25 to 2; 1 when not given."
+    scale: Float
+  }
+
   extend type Query {
     reelProjects: [ReelProjectSummary!]!
     reelProject(id: ID!): ReelProject
@@ -551,6 +637,10 @@ export const reelTypeDefs = gql`
     validateReel(project_id: ID!, platforms: [SocialPlatform!]!): [ReelCheck!]!
     "How the reel did everywhere it was posted from the composer, summed."
     reelAnalytics(project_id: ID!): ReelAnalytics!
+    "Every export of a reel, newest first (at most 50), with the download link of each finished one."
+    reelExports(project_id: ID!): [ReelExport!]!
+    "One export, to follow a render until it is READY and read its download_url."
+    reelExport(id: ID!): ReelExport
   }
 
   extend type Mutation {
@@ -606,5 +696,24 @@ export const reelTypeDefs = gql`
     setReelCover(project_id: ID!, at_ms: Int!): ReelProject!
     "What to make next, from this reel's numbers and the account's recent posts."
     recommendNextReel(project_id: ID!): ReelRecommendations!
+    """
+    Render the reel to an H.264 MP4 on a cloud runner (GitHub Actions) and keep the file on the server. This is how
+    to export without a browser, and what an AI chat uses. It answers at once with the QUEUED export; read it with
+    reelExport until it is READY (usually a few minutes), then give the person its download_url. One cloud render
+    per reel at a time.
+    """
+    requestReelExport(project_id: ID!, input: ReelCloudExportInput): ReelExport!
+    "Stop an export that is still going. A cloud render's runner then finds it gone."
+    cancelReelExport(id: ID!): ReelExport!
+    "Delete an export and its file on the server. Its download link stops working."
+    deleteReelExport(id: ID!): Boolean!
+    "Reel Studio's browser tab: an export has started rendering."
+    startReelExport(input: ReelExportStartInput!): ReelExport!
+    "Reel Studio's browser tab: where to upload the rendered file, size_bytes long."
+    prepareReelExportUpload(id: ID!, size_bytes: Float!): ReelExportUploadTarget!
+    "Reel Studio's browser tab: the file is uploaded; the server measures it and marks the export READY."
+    completeReelExport(id: ID!): ReelExport!
+    "Reel Studio's browser tab: the export failed, with the reason."
+    failReelExport(id: ID!, error: String!): ReelExport!
   }
 `;

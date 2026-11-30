@@ -126,6 +126,8 @@ export interface PodSettlement {
   /** The agreed offer's pricing model (VenueOfferModel) and rate; null for a booking made before offers. */
   venue_agreed_model: string | null;
   venue_agreed_rate: number | null;
+  /** Duncit's venue fee sat inside the booking's price, so it came out of the agreed amount and any extras (false = on top, or a booking made before the pricing switches). */
+  venue_commission_inclusive?: boolean;
   has_venue: boolean;
   /** Seats the settlement was computed on — the ones scanned in. */
   paying_attendees: number;

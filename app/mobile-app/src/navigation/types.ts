@@ -153,10 +153,11 @@ export type RootStackParamList = {
   VenueRentedItems: undefined;
   /** Venue Options → Rented Items → one rental: guest, refund, proofs and activity. */
   VenueRentalBookingDetail: { id: string };
-  /** Host Options → Publish Your Host Page, Host Share, Your Categories. */
+  /** Host Options → Publish Your Host Page, Host Share, Your Categories, Venue Offer Pricing. */
   HostPublish: undefined;
   HostShare: undefined;
   HostCategories: undefined;
+  HostOfferPricing: undefined;
   /** Brand Options → Brand Orders, one order, and ShipRocket Warehouses. */
   BrandOrders: undefined;
   BrandOrderDetail: { id: string };
@@ -235,6 +236,9 @@ export type RootStackParamList = {
    * the app; `publicUserProfile` resolves either.
    */
   PublicProfile: { userId: string };
+  /** /hosts/:handle — a host's published page (the link and QR from Host Options →
+   * Publish), on mWeb's exact path. `handle` is the @username or a user id. */
+  HostPage: { handle: string };
   PostDetail: { postId: string };
   Follow: { userId: string; tab: 'followers' | 'following' };
   /** `table` is a table sticker's (`?table=5`): the food checkout starts with it filled in. */
@@ -297,6 +301,7 @@ export type MenuStackRoute = Exclude<
   | 'Booking'
   | 'VenueHealth'
   | 'PublicProfile'
+  | 'HostPage'
   | 'PostDetail'
   | 'Follow'
   | 'VenueDetails'

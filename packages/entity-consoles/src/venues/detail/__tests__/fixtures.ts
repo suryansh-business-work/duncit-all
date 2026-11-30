@@ -169,6 +169,9 @@ export const venuePayload = (venue: AdminVenueDetail) => {
     // A record built before booking offers reads Duncit's defaults (8 guests, 24 hours).
     offer_min_guests: venue.offer_min_guests ?? 8,
     offer_response_hours: venue.offer_response_hours ?? 24,
+    // A venue that set neither pricing switch follows Finance's default for both.
+    venue_gst_inclusive: venue.venue_gst_inclusive ?? null,
+    venue_commission_inclusive: venue.venue_commission_inclusive ?? null,
     settings: {
       ...settings,
       __typename: 'VenueSettings',

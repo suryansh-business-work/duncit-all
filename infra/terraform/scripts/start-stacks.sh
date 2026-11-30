@@ -33,8 +33,18 @@ services_for() {
   echo "${services}"
 }
 
-log "SignOz (creates signoz-net, which the Duncit servers join)"
-compose_in /opt/signoz/deploy/docker up -d
+EXYCONN_DIR=/opt/exyconn
+EXYCONN_COMPOSE=(-f docker-compose.prod.yml)
+
+if [ -d /opt/signoz/deploy/docker ]; then
+  log "SignOz (creates signoz-net, which the Duncit servers join)"
+  compose_in /opt/signoz/deploy/docker up -d
+else
+  # The Duncit compose files declare signoz-net as external; without SignOz it
+  # still has to exist (the servers' OTLP export just finds no collector).
+  log "SignOz not installed — creating the empty signoz-net"
+  docker network inspect signoz-net >/dev/null 2>&1 || docker network create signoz-net
+fi
 
 for stack in /opt/duncit /opt/duncit-staging; do
   mapfile -t services < <(services_for "${stack}")
@@ -52,6 +62,17 @@ if [ "${MODE}" = "all" ]; then
 
   log "SonarQube"
   compose_in /opt/sonarqube up -d
+fi
+
+# Exyconn's schedulers and bots share one Atlas database with the old host, so
+# the whole stack is stateful: prepare only pulls its images, cutover starts it.
+if [ -d "${EXYCONN_DIR}" ]; then
+  log "Exyconn: pull"
+  compose_in "${EXYCONN_DIR}" "${EXYCONN_COMPOSE[@]}" pull --quiet
+  if [ "${MODE}" = "all" ]; then
+    log "Exyconn: up"
+    compose_in "${EXYCONN_DIR}" "${EXYCONN_COMPOSE[@]}" up -d
+  fi
 fi
 
 docker ps --format 'table {{.Names}}\t{{.Status}}'

@@ -22,7 +22,7 @@ export class SplashBoundary extends Component<Props, { failed: boolean }> {
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
-    logs.mobileApp.warn('crm-app/LaunchSplash', 'crash', {
+    logs.crmApp.warn('crm-app/LaunchSplash', 'crash', {
       error,
       componentStack: info.componentStack ?? '',
       msg: 'The launch video failed; the app opened without it',

@@ -68,6 +68,13 @@ export function VenueSettlementSummary({ settlement }: Readonly<{ settlement: Po
         </XStack>
       ) : null}
       <VenueBillSummary lines={lines} />
+      {/* Only a booking priced with Duncit's fee inside says so: false is also a
+          booking made before the pricing switches, settled as it always was. */}
+      {settlement.venue_commission_inclusive ? (
+        <Text fontSize={12} color="$muted" testID="settlement-venue-fee-included">
+          {t('mweb.hostShare.venueFeeIncluded')}
+        </Text>
+      ) : null}
     </YStack>
   );
 }

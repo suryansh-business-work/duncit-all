@@ -4,7 +4,7 @@
  * without moving, renaming or opening anything else of that console.
  */
 import { buildGraphQLTools } from '../../catalog/build';
-import { alsoInFor, categoriesOf, MEMBER_SELF_SERVICE_FIELDS } from '../../catalog/self-service';
+import { alsoInFor, categoriesOf, CONSOLE_SHARED_FIELDS, MEMBER_SELF_SERVICE_FIELDS } from '../../catalog/self-service';
 import { isListedOn, refusalFor, type Viewer } from '../../catalog/visibility';
 import { FIXTURE_RESOLVERS, FIXTURE_TYPE_DEFS, MEMBER, READ_WRITE, settings } from './fixtures';
 
@@ -40,6 +40,29 @@ describe('alsoInFor', () => {
 
   it('lists only reads named like the caller’s own data', () => {
     for (const field of MEMBER_SELF_SERVICE_FIELDS) expect(field).toMatch(/^my[A-Z]/);
+  });
+});
+
+describe('alsoInFor — operations a console sends from another console’s module', () => {
+  it('lists a Marketing console read and write under marketing too', () => {
+    expect(alsoInFor('appPopupsTable', 'QUERY', 'platform')).toEqual(['marketing']);
+    expect(alsoInFor('reviewAdRequest', 'MUTATION', 'ads')).toEqual(['marketing']);
+  });
+
+  it('matches the kind as well as the name, so a same-named mutation is not shared', () => {
+    expect(alsoInFor('appPopupsTable', 'MUTATION', 'platform')).toBeUndefined();
+    expect(alsoInFor('createAppPopup', 'QUERY', 'platform')).toBeUndefined();
+  });
+
+  it('adds nothing for an operation already in the console’s own category, or one it never sends', () => {
+    expect(alsoInFor('appPopupsTable', 'QUERY', 'marketing')).toBeUndefined();
+    expect(alsoInFor('payoutSummary', 'QUERY', 'finance')).toBeUndefined();
+  });
+
+  it('keys every shared operation by kind and name', () => {
+    for (const [, fields] of CONSOLE_SHARED_FIELDS) {
+      for (const key of fields) expect(key).toMatch(/^(QUERY|MUTATION):[a-z][A-Za-z]+$/);
+    }
   });
 });
 

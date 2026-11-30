@@ -84,6 +84,7 @@ const settlement = (over: Record<string, unknown> = {}) => ({
   venue_pax: 0,
   venue_agreed_model: null,
   venue_agreed_rate: null,
+  venue_commission_inclusive: false,
   has_venue: true,
   paying_attendees: 8,
   attended_seats: 8,
@@ -242,6 +243,17 @@ describe('SettlementPreview', () => {
     expect(screen.queryByTestId('venue-bill-line-extra')).not.toBeInTheDocument();
     expect(screen.queryByTestId('venue-bill-line-paid-guests')).not.toBeInTheDocument();
     expect(screen.queryByTestId('settlement-agreed-terms')).not.toBeInTheDocument();
+    // Nor a fee note: its commission is settled as it always was.
+    expect(screen.queryByTestId('settlement-venue-fee-included')).not.toBeInTheDocument();
+  });
+
+  // A booking priced with Duncit's fee inside it: the fee comes out of the agreed
+  // amount and of any extra charges, and the host is told so under the venue's side.
+  it("says Duncit's fee is inside the price when the booking was priced that way", async () => {
+    preview([previewMock({ venue_agreed_model: 'FLAT', venue_agreed_rate: 1000, venue_commission_inclusive: true })]);
+    await settle();
+
+    expect(screen.getByTestId('settlement-venue-fee-included')).toHaveTextContent(labels.shareVenueFeeIncluded);
   });
 
   // The preview is asked at the bill AND the extra charges — the mock only

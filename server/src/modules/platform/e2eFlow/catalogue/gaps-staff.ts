@@ -865,7 +865,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Tech: Database',
     description:
-      'Database Info (/database/info) and Media Organizer (/database/media-organizer). Resolvers allow SUPER_ADMIN and TECH_MANAGER.',
+      'Database Info (/database/info) and Media Organizer, which moved to the Uploads console (/organizer there; /database/media-organizer in Tech shows a card linking to it). Resolvers allow SUPER_ADMIN, TECH_MANAGER and UPLOADS_MANAGER.',
     sub_flows: [
       {
         name: 'Read live database info',
@@ -904,7 +904,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'startMediaOrganizer plans copies into /{env}/{bucket}/{id}/{kind}; Copy now copies (never moves) and rewrites records; Roll back points records at the original URLs again.',
         steps: [
           [
-            'Open /database/media-organizer and click "Dry run"',
+            'Open /organizer in the Uploads console and click "Dry run"',
             'No confirm; a run starts in the header and appears under Runs with To copy / Already in place / Shared counts; nothing is copied',
           ],
           [
@@ -3956,15 +3956,15 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Upload settings and branding are read-only for CITY_ADMIN / SUPPORT_USER',
         description:
-          'updateUploadSettings and updateBranding require SUPER_ADMIN or TECH_MANAGER; TECH_MANAGER cannot sign in to the Admin console, so it writes through the API only.',
+          'updateUploadSettings requires SUPER_ADMIN, UPLOADS_MANAGER or TECH_MANAGER (the pages live in the Uploads console now); updateBranding requires SUPER_ADMIN or TECH_MANAGER, and TECH_MANAGER cannot sign in to the Admin console, so it writes branding through the API only.',
         steps: [
           [
             'As CITY_ADMIN, open /upload-settings/portals',
-            'The settings load',
+            'The card "Upload Settings moved to the Uploads portal" links to uploads.duncit.com/settings/portals; a CITY_ADMIN cannot open the Uploads console',
           ],
           [
-            'Change a size limit and save',
-            'A red alert "Access Denied"; the setting is unchanged',
+            'Call updateUploadSettings with the stored values',
+            'Access Denied; the setting is unchanged',
           ],
           [
             'As ZONAL_ADMIN or SUPPORT_USER, call updateUploadSettings',

@@ -5,6 +5,7 @@ import { actorOf } from '@modules/platform/backgroundJob/backgroundJob.service';
 import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import { leadQualityAnalytics } from './leadQuality.analytics';
 import { LeadQualityEventModel, type EvidenceVia, type QualityEventDoc } from './leadQuality.model';
+import { previewLeadQuality, previewLeadQualityBulk } from './leadQuality.preview';
 import { startRecalc } from './leadQuality.recalc';
 import { weightageTotal, type QualityValidationMode } from './leadQuality.rules';
 import { searchCrmLeads, type CrmLeadSearchInput } from './leadQuality.search';
@@ -82,6 +83,19 @@ export const leadQualityResolvers = {
       requireRole(ctx, RW);
       return leadQualityAnalytics(args.entity_type ? assertLeadType(args.entity_type) : null);
     },
+    async previewCrmLeadQuality(_p: unknown, args: LeadArgs & { external?: boolean | null; deep?: boolean | null; use_draft?: boolean | null }, ctx: GraphQLContext) {
+      const user = requireRole(ctx, RW);
+      return previewLeadQuality(assertLeadType(args.entity_type), args.lead_id, {
+        external: args.external === true,
+        deep: args.deep === true,
+        use_draft: args.use_draft === true,
+        actor: await qualityActor(user),
+      });
+    },
+    previewCrmLeadQualityBulk(_p: unknown, args: { entity_type: string; use_draft?: boolean | null; limit?: number | null }, ctx: GraphQLContext) {
+      requireRole(ctx, RW);
+      return previewLeadQualityBulk(assertLeadType(args.entity_type), { use_draft: args.use_draft === true, limit: args.limit });
+    },
   },
   Mutation: {
     async saveCrmLeadQualityDraft(
@@ -117,22 +131,28 @@ export const leadQualityResolvers = {
       const outcome = await leadQualityService.recordEvidence(leadType, args.lead_id, args.decisions ?? [], await qualityActor(user), viaOf(ctx));
       return detailsResponse(leadType, args.lead_id, outcome.skipped_checks);
     },
-    async recalculateCrmLeadQuality(_p: unknown, args: LeadArgs & { external?: boolean | null }, ctx: GraphQLContext) {
+    async recalculateCrmLeadQuality(_p: unknown, args: LeadArgs & { external?: boolean | null; deep?: boolean | null }, ctx: GraphQLContext) {
       const user = requireRole(ctx, RW);
       const leadType = assertLeadType(args.entity_type);
       const outcome = await leadQualityService.score(leadType, args.lead_id, {
         trigger: 'RECALCULATE',
         actor: await qualityActor(user),
         external: args.external === true,
+        deep: args.deep === true,
       });
       return detailsResponse(leadType, args.lead_id, outcome.skipped_checks);
     },
-    async recalculateCrmLeadQualityScores(_p: unknown, args: { entity_type: string; lead_ids?: string[] | null; external?: boolean | null }, ctx: GraphQLContext) {
+    async recalculateCrmLeadQualityScores(
+      _p: unknown,
+      args: { entity_type: string; lead_ids?: string[] | null; external?: boolean | null; deep?: boolean | null },
+      ctx: GraphQLContext
+    ) {
       const user = requireRole(ctx, RW);
       const job = await startRecalc(actorOf(user), {
         entity_type: assertLeadType(args.entity_type),
         trigger: 'RECALCULATE',
         external: args.external === true,
+        deep: args.deep === true,
         ids: args.lead_ids ?? [],
       });
       return { job_id: job?.job_id ?? null, total: job?.total ?? 0 };

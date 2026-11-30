@@ -89,7 +89,7 @@ export function ReminderRow({ reminder, onChanged, onDetails }: Readonly<Props>)
       await gqlRequest(CrmAppToggleReminderDocument, { id: reminder.id });
       onChanged();
     } catch (error) {
-      logs.mobileApp.warn('crm-app/ReminderRow', 'toggle', { error });
+      logs.crmApp.warn('crm-app/ReminderRow', 'toggle', { error });
       setFailed(true);
     } finally {
       setBusy(false);
@@ -108,7 +108,7 @@ export function ReminderRow({ reminder, onChanged, onDetails }: Readonly<Props>)
       <ReminderCheck
         reminder={reminder}
         busy={busy}
-        onToggle={() => fireAndForget(toggle(), logs.mobileApp, 'crm-app/ReminderRow', 'toggle')}
+        onToggle={() => fireAndForget(toggle(), logs.crmApp, 'crm-app/ReminderRow', 'toggle')}
       />
       <YStack flex={1} onPress={openLead} role={openLead ? 'link' : undefined}>
         <Text fontWeight="600" textDecorationLine={done ? 'line-through' : 'none'}>

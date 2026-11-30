@@ -58,7 +58,7 @@ const consoleReads: [string, Field][] = [
 const consoleWrites: [string, Field][] = [
   ...pick(financeResolvers.Mutation, [
     'updateFinanceSettings', 'updateFoodTaxDefaults', 'createPaymentReleaseRequest', 'reviewPaymentReleaseRequest',
-    'approvePodPaymentRelease', 'setHostDeductions',
+    'approvePodPaymentRelease', 'setHostDeductions', 'setHostPricingInclusion',
   ]),
   ...pick(paymentResolvers.Mutation, ['refundPayment', 'retryPaymentSteps']),
   ...pick(walletResolvers.Mutation, ['reviewWithdrawal', 'updateWithdrawalMinimums']),

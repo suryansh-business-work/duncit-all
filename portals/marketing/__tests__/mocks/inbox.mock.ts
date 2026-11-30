@@ -73,7 +73,16 @@ export const inboxSummaryMock = (summary: SocialInboxSummary = makeInboxSummary(
   result: { data: { socialInboxSummary: { __typename: 'SocialInboxSummary', ...summary } } },
 });
 
-export const INBOX_ACCOUNTS: InboxAccount[] = [{ id: 'sa1', name: 'Duncit Pages', platform: 'INSTAGRAM' }];
+export const makeInboxAccount = (over: Partial<InboxAccount> = {}): InboxAccount => ({
+  id: 'sa1',
+  name: 'Duncit Pages',
+  platform: 'INSTAGRAM',
+  status: 'CONNECTED',
+  messaging_missing_permission: null,
+  ...over,
+});
+
+export const INBOX_ACCOUNTS: InboxAccount[] = [makeInboxAccount()];
 
 export const makeReplyCapabilities = (): SocialReplyCapability[] => [
   { platform: 'INSTAGRAM', can_reply: true, missing_permission: null, max_length: 2200 },
@@ -81,11 +90,11 @@ export const makeReplyCapabilities = (): SocialReplyCapability[] => [
   { platform: 'X', can_reply: true, missing_permission: null, max_length: 280 },
 ];
 
-export const inboxSetupMock = (capabilities: SocialReplyCapability[] = makeReplyCapabilities()): MockedResponse => ({
+export const inboxSetupMock = (capabilities: SocialReplyCapability[] = makeReplyCapabilities(), accounts: InboxAccount[] = INBOX_ACCOUNTS): MockedResponse => ({
   request: { query: SOCIAL_INBOX_SETUP },
   result: {
     data: {
-      socialAccounts: INBOX_ACCOUNTS.map((account) => ({ __typename: 'SocialAccount', ...account })),
+      socialAccounts: accounts.map((account) => ({ __typename: 'SocialAccount', ...account })),
       socialReplyCapabilities: capabilities.map((capability) => ({ __typename: 'SocialReplyCapability', ...capability })),
     },
   },

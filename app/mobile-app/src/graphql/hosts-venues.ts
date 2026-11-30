@@ -241,6 +241,7 @@ export const MobileVenueHostTermsDocument = gql(`
       pet_fee
       deposit
       gst_enabled
+      suits_host
     }
   }
 `);

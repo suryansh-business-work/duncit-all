@@ -79,6 +79,7 @@ const freeVenueSettlement = {
   venue_pax: 0,
   venue_agreed_model: 'FREE',
   venue_agreed_rate: 0,
+  venue_commission_inclusive: false,
   complete_deadline: '2026-08-25T05:30:00.000Z',
   complete_expired: false,
   host_payout_amount: 724.58,

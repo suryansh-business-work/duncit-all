@@ -120,6 +120,9 @@ export const venueRecord: AdminVenueDetail = {
   },
   venue_share_pct: 30,
   venue_commission_pct: 8,
+  // GST follows Finance's default; the commission is set: added on top.
+  venue_gst_inclusive: null,
+  venue_commission_inclusive: false,
   host_requests_limit_override: 25,
   settings: {
     operating_hours: { open: '08:00', close: '23:00' },
@@ -202,6 +205,9 @@ export const hostRecord: HostDetail = {
   is_active: true,
   reviewer_notes: 'Police verification checked.',
   host_commission_pct: 12,
+  // GST is set: inside the price; the commission follows the venue's setting.
+  venue_gst_inclusive: true,
+  venue_commission_inclusive: null,
   venue_requests_limit_override: null,
   pod_min_advance_days_override: null,
   submitted_at: '2026-03-04T07:20:00.000Z',

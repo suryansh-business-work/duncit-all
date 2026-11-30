@@ -26,7 +26,7 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
     set({ mode });
     fireAndForget(
       writeValue(STORAGE_KEYS.colorMode, mode),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/appearance',
       'save',
     );

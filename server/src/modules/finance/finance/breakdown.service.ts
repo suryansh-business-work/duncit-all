@@ -21,6 +21,8 @@ import { payableSpots, type BreakdownRates } from './breakdown.math';
 import { podExpenseSpend } from '@modules/finance/podExpense/podExpense.totals';
 import { evaluatePodViability, type PodViability, type PodViabilityReason, type VenueCost } from './podViability';
 import { hoursBetween, slotBasisOf, venueMinimumFor } from './bookingMinimum';
+import { resolvePricingInclusion } from './pricingInclusion';
+import { splitVenuePrice, type PriceInclusion } from '@modules/venues/venuePricing/venuePricing.split';
 
 const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
@@ -324,10 +326,15 @@ function assertPreviewInputs(
   return venueId ? venuePrice : 0;
 }
 
-/** Duncit's venue commission charged on top of a venue amount, in rupees —
- * how an open slot freezes when it is booked (paise-exact, half-up). */
-function commissionOnTopOf(venueAmount: number, rates: BreakdownRates): number {
-  return Math.round((Math.round(venueAmount * 100) * rates.venue_commission_percent) / 100) / 100;
+/**
+ * What an open slot costs once it is booked, as venuePricing.freezeSlotPrice
+ * freezes it: Duncit's venue commission on the slot's price, inside that price
+ * (the venue is paid the rest) or on top of it, by the commission switch. The
+ * slot's price carries no GST line of its own. Rupees, paise-exact (half-up).
+ */
+function openSlotCost(price: number, rates: BreakdownRates, inclusion: PriceInclusion): VenueCost {
+  const split = splitVenuePrice(Math.round(price * 100), 0, rates.venue_commission_percent, inclusion);
+  return { amount: split.payoutPaise / 100, commissionOnTop: split.feePaise / 100 };
 }
 
 /** What the create/edit economics guard is told about a pod. */
@@ -338,8 +345,9 @@ export interface ViabilityGuardInput {
   venueId?: string | null;
   /** What the venue costs with every spot filled. */
   venueAmount?: number | null;
-  /** The venue price is a slot booking whose price freezes with Duncit's
-   * commission ON TOP (charged to the host's side), exactly as it settles. */
+  /** The venue price is an open slot whose price freezes with Duncit's
+   * commission when it is booked — inside that price or on top of it, by the
+   * host's / venue's commission switch (openSlotCost) — exactly as it settles. */
   commissionOnTop?: boolean;
   /** A frozen booking's own commission on top, in rupees — wins over the
    * percentage `commissionOnTop` would apply. */
@@ -569,7 +577,8 @@ export const breakdownService = {
     // Priced as the pod settles: a frozen booking's own commission ON TOP of
     // the venue's money. Leaving it out is what showed an Admin −₹11.89 for a
     // pod that settled at −₹15.89. A slot with no frozen price yet freezes with
-    // the venue's commission on top when it is booked — create's own rule.
+    // the venue's commission inside its price or on top when it is booked —
+    // create's own rule (openSlotCost).
     const slotId = input.venueSlotId ? new Types.ObjectId(input.venueSlotId) : null;
     const [cost, slot] = await Promise.all([
       venueCapacityCostForPod({ venue_id: new Types.ObjectId(venueId), venue_slot_id: slotId, no_of_spots: noOfSpots }),
@@ -580,8 +589,11 @@ export const breakdownService = {
       guests: noOfSpots,
       hours: hoursBetween(slot?.start_at, slot?.end_at),
     });
-    const onTop = cost.commissionOnTop ?? (slotId ? commissionOnTopOf(cost.amount, rates) : null);
-    return projectionFor(podAmount, noOfSpots, cost.amount, rates, onTop, minBusiness);
+    const venue =
+      cost.commissionOnTop == null && slotId
+        ? openSlotCost(cost.amount, rates, await resolvePricingInclusion({ hostUserId, venueId }))
+        : { amount: cost.amount, commissionOnTop: cost.commissionOnTop };
+    return projectionFor(podAmount, noOfSpots, venue.amount, rates, venue.commissionOnTop, minBusiness);
   },
 
   /**
@@ -707,10 +719,12 @@ export const breakdownService = {
     let venue: VenueCost;
     if (input.commissionOnTopAmount !== undefined && input.commissionOnTopAmount !== null) {
       venue = { amount: venueAmount, commissionOnTop: Math.max(0, Number(input.commissionOnTopAmount) || 0) };
+    } else if (input.commissionOnTop && input.venueId) {
+      // An open slot freezes with the venue's commission inside its price or on top.
+      const inclusion = await resolvePricingInclusion({ hostUserId: input.hostUserId, venueId: input.venueId });
+      venue = openSlotCost(venueAmount, rates, inclusion);
     } else {
-      // An open slot freezes with the venue's commission on top of its price.
-      const onTop = input.commissionOnTop && input.venueId ? commissionOnTopOf(venueAmount, rates) : null;
-      venue = { amount: venueAmount, commissionOnTop: onTop };
+      venue = { amount: venueAmount, commissionOnTop: null };
     }
     return evaluatePodViability({
       podAmount: Math.max(0, Number(input.podAmount) || 0),

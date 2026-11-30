@@ -1,6 +1,7 @@
 import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import ExportActions from './ExportActions';
+import ExportStoredLink from './ExportStoredLink';
 import { exportView, type ExportView } from './exportView';
 import type { ReelExport } from './useReelExport';
 import type { ReelPost } from './useReelPost';
@@ -23,9 +24,12 @@ function ExportBody({ view }: Readonly<{ view: Exclude<ExportView, { kind: 'hidd
   }
   if (view.kind === 'ready') {
     return (
-      <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="reel-export-ready">
-        {t('ai.reels.export.readyHint')}
-      </Typography>
+      <Stack spacing={2}>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="reel-export-ready">
+          {t('ai.reels.export.readyHint')}
+        </Typography>
+        <ExportStoredLink downloadUrl={view.downloadUrl} storeError={view.storeError} />
+      </Stack>
     );
   }
   return (

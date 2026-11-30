@@ -94,7 +94,7 @@ export function RemindersEventSheet({ event, onClose, onChanged, onOpenLead }: R
           onToggle={() =>
             fireAndForget(
               change((id) => gqlRequest(CrmAppToggleReminderDocument, { id })),
-              logs.mobileApp,
+              logs.crmApp,
               SCOPE,
               'toggle',
             )
@@ -128,7 +128,7 @@ export function RemindersEventSheet({ event, onClose, onChanged, onOpenLead }: R
         onConfirm={() =>
           fireAndForget(
             change((id) => gqlRequest(CrmAppDeleteReminderDocument, { id })),
-            logs.mobileApp,
+            logs.crmApp,
             SCOPE,
             'delete',
           )

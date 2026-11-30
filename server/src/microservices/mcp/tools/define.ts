@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { McpCategoryKey } from '../catalog/categories';
 import type { JsonSchema } from '../catalog/json-schema';
+import type { ArgLimits } from '../catalog/limits';
 import { withMetaParams } from '../catalog/meta-params';
 import type { ToolRisk } from '../catalog/risk';
 import { ToolInputError } from '../execute/validate';
@@ -22,6 +23,8 @@ export interface ToolSpec<S extends z.ZodObject> {
   outward?: boolean;
   listedOn: readonly string[];
   annotations?: ToolAnnotationOverrides;
+  /** Only for a tool that must take more than the usual input limits (catalog/limits.ts). */
+  limits?: ArgLimits;
   schema: S;
   run(context: ToolContext, args: z.infer<S>): Promise<unknown>;
 }
@@ -56,6 +59,7 @@ export function defineTool<S extends z.ZodObject>(spec: ToolSpec<S>): CuratedToo
     listedOn: spec.listedOn,
     annotations: spec.annotations,
     inputSchema: withMetaParams(jsonSchemaOf(spec.schema), risk, confirm),
+    ...(spec.limits ? { limits: spec.limits } : {}),
     async run(context, args) {
       const parsed = spec.schema.safeParse(args);
       if (!parsed.success) throw new ToolInputError('INVALID_ARGUMENTS', issuesText(parsed.error));

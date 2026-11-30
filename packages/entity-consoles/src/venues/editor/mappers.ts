@@ -6,9 +6,11 @@ import {
   foodTablesToValues,
   toVenueFoodInput,
   venueCategoryList,
+  type VenuePricingInclusionDefaults,
 } from '@duncit/utils';
 import type { AdminVenueDetail, VenueCategoryRecord } from '../detail/queries';
 import { podRequestOverrideText } from '../../shared/podRequestLimit';
+import { pricingInclusionValues } from '../../shared/pricingInclusion';
 import { blankVenueValues, type VenueFormValues } from './types';
 
 /**
@@ -47,7 +49,14 @@ const toCategoryRow = (entry: VenueCategoryRecord): AdminCategoryValue => ({
 export const capacityTotal = (items: readonly { capacity: number | string }[]): number =>
   items.reduce((sum, item) => sum + (Number(item.capacity) || 0), 0);
 
-export function venueToValues(venue: AdminVenueDetail): VenueFormValues {
+/**
+ * `inherited` is Finance's venue-offer pricing defaults — what a switch the
+ * venue left to follow shows (null until they answer; see `pricingInclusionValues`).
+ */
+export function venueToValues(
+  venue: AdminVenueDetail,
+  inherited: VenuePricingInclusionDefaults | null = null,
+): VenueFormValues {
   const { settings } = venue;
   return {
     id: venue.id,
@@ -112,6 +121,7 @@ export function venueToValues(venue: AdminVenueDetail): VenueFormValues {
     venue_share_pct: venue.venue_share_pct,
     venue_commission_pct: venue.venue_commission_pct,
     host_requests_limit_override: podRequestOverrideText(venue.host_requests_limit_override),
+    pricing_inclusion: pricingInclusionValues(venue, inherited, 'VENUE'),
 
     status: venue.status,
     is_active: venue.is_active,

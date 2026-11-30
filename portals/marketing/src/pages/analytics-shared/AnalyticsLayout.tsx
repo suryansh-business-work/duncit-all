@@ -69,7 +69,7 @@ export default function AnalyticsLayout({ id, title, summary, steps, range, show
   return (
     <Stack spacing={2} sx={{ p: 2 }} data-testid={`${id}-page`}>
       <PageHeader title={title} subtitle={t('marketing.analytics.subtitle', { vars: { from: formatDate(parseISO(range.input.from)), to: formatDate(parseISO(range.input.to)) } })} />
-      <PageIntro id={`marketing.analytics.${id}`} summary={summary} steps={[...steps]} />
+      <PageIntro id={`marketing.analytics.${id}`} summary={summary} steps={[...steps]} dismissible />
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ alignItems: { md: 'center' } }}>
         <AnalyticsFilterBar range={range} showPlatforms={showPlatforms} />
         {extra}

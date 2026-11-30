@@ -99,7 +99,7 @@ export function QualityHistory({ kind, id, itemNames, version }: Readonly<Props>
   useEffect(() => {
     if (seen.current === version) return;
     seen.current = version;
-    fireAndForget(refetch(), logs.mobileApp, 'crm-app/QualityHistory', 'refetch');
+    fireAndForget(refetch(), logs.crmApp, 'crm-app/QualityHistory', 'refetch');
   }, [version, refetch]);
 
   const events = query.data?.crmLeadQualityHistory ?? [];

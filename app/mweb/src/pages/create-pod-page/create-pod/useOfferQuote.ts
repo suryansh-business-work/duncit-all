@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { venueOfferPriceInput, type VenueOfferInput } from '@duncit/utils';
+import { useUserInfo } from '../../../user-info/useUserInfo';
 import { venueOfferOf } from './create-pod.payload';
 import type { CreatePodForm } from './create-pod.types';
 import { VENUE_OFFER_QUOTE } from './venueOffer';
@@ -23,7 +24,8 @@ export function offerOfForm(form: CreatePodForm): VenueOfferInput | null {
 /**
  * The server's price for the host's offer (`venueOfferQuote`): the offered
  * rate with the venue's price rules, fees, minimum spend and GST, and Duncit's
- * commission on top, at the pod's spots (`quote`) and at the venue's minimum
+ * commission — each inside the price or on top, as the signed-in host's
+ * pricing switches say — at the pod's spots (`quote`) and at the venue's minimum
  * guests (`quoteMin`) — or, when the offer cannot be sent, why (`message`).
  * Debounced so typing an amount or stepping guests does not fire a request per
  * key. Step 3 shows it; the stepper feeds it into the earnings preview, so both
@@ -31,6 +33,10 @@ export function offerOfForm(form: CreatePodForm): VenueOfferInput | null {
  */
 export function useOfferQuote(form: CreatePodForm) {
   const venueId = form.watch('venue_id');
+  // The signed-in host sends the offer, so their own venue-offer pricing
+  // switches price it (then the venue's, then Finance's default). Left out
+  // while the account is unknown: the server then prices by the venue's.
+  const hostUserId = useUserInfo().me?.user_id;
   const offer = offerOfForm(form);
   const key = venueId && offer ? JSON.stringify(offer) : '';
   const [sent, setSent] = useState(key);
@@ -40,7 +46,11 @@ export function useOfferQuote(form: CreatePodForm) {
   }, [key]);
   const sentOffer: VenueOfferInput | null = sent ? JSON.parse(sent) : null;
   const { data, loading, error } = useQuery(VENUE_OFFER_QUOTE, {
-    variables: { venue_id: venueId, offer: sentOffer ?? { start_at: '', end_at: '', model: 'FLAT', rate: 0 } },
+    variables: {
+      venue_id: venueId,
+      offer: sentOffer ?? { start_at: '', end_at: '', model: 'FLAT', rate: 0 },
+      host_user_id: hostUserId,
+    },
     skip: !sentOffer,
     fetchPolicy: 'cache-first',
   });

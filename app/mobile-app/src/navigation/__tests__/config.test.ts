@@ -67,6 +67,26 @@ describe('navigation + web-fonts config', () => {
     });
   });
 
+  it('opens the published host and venue page links on their screens, never NotFound', () => {
+    // Exactly what a HOST_PAGE share link redirects to, tracking tags and all.
+    const host = stateFor(
+      '/hosts/asha-rao?utm_source=direct_link_share&utm_medium=referral&utm_campaign=host_page_shares&dl=AbC12345&dlc=c1&dls=1',
+    )?.routes[0];
+    expect(host).toMatchObject({ name: 'HostPage', params: { handle: 'asha-rao' } });
+    // Links minted before handles existed carry the user id instead.
+    expect(stateFor('/hosts/6abdf1e6a15f72ff4a13bc3b')?.routes[0]).toMatchObject({
+      name: 'HostPage',
+      params: { handle: '6abdf1e6a15f72ff4a13bc3b' },
+    });
+    expect(
+      stateFor('/venue/v1?utm_source=direct_link_share&dl=AbC12345&dls=1')?.routes[0],
+    ).toMatchObject({
+      name: 'VenueDetails',
+      params: { venueId: 'v1' },
+    });
+    expect(routeNames('/hosts/asha-rao')).not.toContain('NotFound');
+  });
+
   it('leaves non-booking paths alone while signed out', () => {
     expect(routeNames('/pod-history')).toEqual(['PodHistory']);
     expect(consumePendingBooking()).toBeNull();

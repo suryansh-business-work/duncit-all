@@ -379,6 +379,20 @@ export const marketingTypeDefs = /* GraphQL */ `
     spend: Float!
   }
 
+  "What is waiting in the Inbox right now, comments and DMs together — the Inbox's All tab cards. Not windowed."
+  type MarketingDashboardInbox {
+    "Open comments and DMs."
+    open: Int!
+    "Open ones the AI review flagged."
+    flagged: Int!
+    "Open ones nobody is assigned to."
+    unassigned: Int!
+    "Open ones assigned to the person asking."
+    mine: Int!
+    "Open DM conversations."
+    open_dms: Int!
+  }
+
   "Everything the Marketing console opens on, in one round trip."
   type MarketingDashboard {
     "The window the activity figures cover, in days."
@@ -390,6 +404,8 @@ export const marketingTypeDefs = /* GraphQL */ `
     social: MarketingDashboardSocial!
     leads: MarketingDashboardLeads!
     runs: MarketingDashboardRuns!
+    "The Inbox's workload for the person asking; worked out only when asked for."
+    inbox: MarketingDashboardInbox!
   }
 
   extend type Query {

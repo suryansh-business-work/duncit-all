@@ -9,6 +9,8 @@ import { SocialScheduledPostModel } from './social/social.publish.model';
 import { IgLeadModel } from './igLeads/igLead.model';
 import { IG_LEAD_STATUSES } from './igLeads/igLead.types';
 import { runFigures } from './runs/marketingRun.service';
+import { socialInbox } from './social/social.inbox';
+import { socialConversations } from './social/social.conversations';
 
 const DAY_MS = 86_400_000;
 
@@ -278,6 +280,23 @@ export const marketingDashboardService = {
       social,
       leads,
       runs,
+    };
+  },
+
+  /**
+   * What is waiting in the Inbox, counted exactly as the Inbox's own "All" tab
+   * cards count it: the comment queue's summary plus the DM queue's, from the
+   * same filters. Standing, not windowed — an open message from last month is
+   * still waiting. "Mine" is the person asking, so this needs their id.
+   */
+  async inbox(userId: string) {
+    const [comments, dms] = await Promise.all([socialInbox.summary(userId), socialConversations.summary(userId)]);
+    return {
+      open: comments.open + dms.open,
+      flagged: comments.flagged + dms.flagged,
+      unassigned: comments.unassigned + dms.unassigned,
+      mine: comments.mine + dms.mine,
+      open_dms: dms.open,
     };
   },
 };

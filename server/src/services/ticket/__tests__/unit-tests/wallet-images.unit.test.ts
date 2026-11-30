@@ -53,7 +53,8 @@ describe('a failed render', () => {
       await expect(fresh.walletPassImages()).rejects.toThrow('sharp unavailable');
       broken = false;
       await expect(fresh.googleWalletLogo()).resolves.toBeInstanceOf(Buffer);
-      await expect(fresh.walletPassImages()).resolves.toHaveProperty('icon.png');
+      // An array path: a dotted string would be read as icon → png.
+      await expect(fresh.walletPassImages()).resolves.toHaveProperty(['icon.png']);
     });
   });
 });

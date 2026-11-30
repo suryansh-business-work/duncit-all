@@ -27,7 +27,7 @@ interface Props {
 export function BrandAssetDialogs({ open, setOpen, brand, primaryLogoId }: Readonly<Props>) {
   const { t } = useTranslation();
   const later = (work: Promise<unknown>, action: string) =>
-    fireAndForget(work, logs.mobileApp, SCOPE, action);
+    fireAndForget(work, logs.crmApp, SCOPE, action);
   const close = () => setOpen(null);
   const menu = open?.kind === 'menu' ? open.asset : null;
   const renaming = open?.kind === 'rename' ? open.asset : null;

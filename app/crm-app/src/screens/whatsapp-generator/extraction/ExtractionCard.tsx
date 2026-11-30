@@ -58,7 +58,7 @@ export function ExtractionCard({ job }: Readonly<{ job: WaJob }>) {
     }
     fireAndForget(
       store.cancel(t('crmApp.common.saveFailed')),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/WhatsAppExtraction',
       'cancel',
     );

@@ -1,7 +1,6 @@
 # Copy to terraform.tfvars (git-ignored) and adjust.
 # Secrets come from the shell only:
 #   export TF_VAR_old_server_password=...
-#   export MONGODB_ATLAS_CLIENT_ID=...  MONGODB_ATLAS_CLIENT_SECRET=...
 
 phase      = "prepare"
 sync_round = 1
@@ -10,7 +9,7 @@ sync_round = 1
 new_server_ip                   = "<new-server-ip>"
 new_server_ssh_private_key_path = "~/.ssh/duncit_vps"
 
-old_server_ip = "148.135.136.107"
+old_server_ip = "<old-server-ip>"
 
-# Atlas > Project settings > Project ID
-atlas_project_id = "<atlas-project-id>"
+# Vhosts with no upstream that already fail on the old host.
+known_down_hosts = ["iot.exyconn.com", "signoz.duncit.com"]

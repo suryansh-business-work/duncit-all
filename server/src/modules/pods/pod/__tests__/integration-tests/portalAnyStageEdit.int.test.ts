@@ -86,7 +86,8 @@ describe('portal edit at any stage — slot re-route', () => {
     const slot = await VenueSlotModel.findById(slotId);
     expect(slot?.status).toBe('BOOKED');
     expect(String(slot?.booked_by_pod_id)).toBe(String(pod._id));
-    expect(slot?.price_snapshot).toMatchObject({ venue_payout: 400 });
+    // Frozen with Finance's default switches: Duncit's 10% (40) comes out of the slot's ₹400.
+    expect(slot?.price_snapshot).toMatchObject({ quoted_price: 400, venue_payout: 360, platform_fee: 40, total: 400 });
     expect(emailService.sendVenueSlotRequestEmail).not.toHaveBeenCalled();
     // The re-route is visible in the monitored trail.
     const audit = await PodAuditLogModel.findOne({ pod_id: pod._id, action: 'UPDATE' });

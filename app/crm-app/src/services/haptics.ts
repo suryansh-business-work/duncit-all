@@ -10,13 +10,13 @@ const SCOPE = 'crm-app/haptics';
 export const haptics = {
   /** A light tick: a tab, a chip, a quick action. */
   tap(): void {
-    fireAndForget(Haptics.selectionAsync(), logs.mobileApp, SCOPE, 'tap');
+    fireAndForget(Haptics.selectionAsync(), logs.crmApp, SCOPE, 'tap');
   },
   /** Something was saved or sent. */
   success(): void {
     fireAndForget(
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
-      logs.mobileApp,
+      logs.crmApp,
       SCOPE,
       'success',
     );
@@ -25,7 +25,7 @@ export const haptics = {
   error(): void {
     fireAndForget(
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error),
-      logs.mobileApp,
+      logs.crmApp,
       SCOPE,
       'error',
     );
@@ -34,7 +34,7 @@ export const haptics = {
   heavy(): void {
     fireAndForget(
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium),
-      logs.mobileApp,
+      logs.crmApp,
       SCOPE,
       'heavy',
     );

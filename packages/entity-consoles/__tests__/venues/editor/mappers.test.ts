@@ -200,6 +200,24 @@ describe('venueToValues', () => {
     // 0 is a real override (no requests at all), not "unset".
     expect(venueToValues({ ...venueRecord, host_requests_limit_override: 0 }).host_requests_limit_override).toBe('0');
   });
+
+  it("opens the venue's own pricing switches, a followed one in the position Finance's default gives it", () => {
+    // Stored: GST follows the default, the commission is set on top.
+    expect(venueToValues(venueRecord, { gst_inclusive: true, commission_inclusive: true }).pricing_inclusion).toEqual({
+      venue_gst_inclusive: { follow: true, included: true },
+      venue_commission_inclusive: { follow: false, included: false },
+    });
+    expect(venueToValues(venueRecord, { gst_inclusive: false, commission_inclusive: true }).pricing_inclusion.venue_gst_inclusive).toEqual({
+      follow: true,
+      included: false,
+    });
+  });
+
+  it('still opens before the defaults answer: what a switch follows is decided only once they do', () => {
+    const { pricing_inclusion } = venueToValues({ ...venueRecord, venue_gst_inclusive: true, venue_commission_inclusive: undefined });
+    expect(pricing_inclusion.venue_gst_inclusive).toEqual({ follow: false, included: true });
+    expect(pricing_inclusion.venue_commission_inclusive.follow).toBe(true);
+  });
 });
 
 describe('capacityTotal', () => {

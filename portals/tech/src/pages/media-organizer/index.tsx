@@ -1,92 +1,44 @@
-import { Alert, Box, LinearProgress, Stack, Typography } from '@mui/material';
-import ImageIcon from '@mui/icons-material/Image';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+import { Alert, Box } from '@mui/material';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
-import RunFilesTable from './RunFilesTable';
-import RunsTable from './RunsTable';
-import { useMediaOrganizer } from './useMediaOrganizer';
+import { PageHeader } from '@duncit/ui';
+import { urlConfigs } from '../../config/url-configs';
+
+/** Where the Media Organizer now lives, in the Uploads console. */
+export const MEDIA_ORGANIZER_PATH = '/organizer';
 
 /**
- * Database > Media Organizer.
- *
- * Starts the job that files every ImageKit upload into its owner's folder,
- * lists the runs, and opens one run's files. The work is a background job —
- * its progress lives in the header — so this page only starts, lists and
- * explains.
+ * The old address of Database > Media Organizer, kept so a bookmark or a
+ * shared link still leads somewhere: the organizer moved to the Uploads
+ * console, beside every uploaded file it files away.
+ * Route: /database/media-organizer
  */
-export default function MediaOrganizerPage() {
+export default function MediaOrganizerMovedPage() {
   const { t } = useTranslation();
-  const page = useMediaOrganizer();
+  const href = `${urlConfigs.uploadsUrl}${MEDIA_ORGANIZER_PATH}`;
 
   return (
-    <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-        <ImageIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>
-            {t('tech.mediaOrganizer.title')}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {t('tech.mediaOrganizer.subtitle')}
-          </Typography>
-        </Box>
-        <DuncitButton
-          variant="outlined"
-          startIcon={<TravelExploreIcon />}
-          title={t('tech.mediaOrganizer.dryRunHint')}
-          data-testid="media-organizer-dry-run"
-          onClick={() => page.start(true)}
-          disabled={page.busy}
-        >
-          {t('tech.mediaOrganizer.dryRun')}
-        </DuncitButton>
-        <DuncitButton
-          variant="contained"
-          startIcon={<PlayArrowIcon />}
-          data-testid="media-organizer-start"
-          onClick={() => page.start(false)}
-          disabled={page.busy}
-        >
-          {page.starting ? t('tech.mediaOrganizer.starting') : t('tech.mediaOrganizer.organize')}
-        </DuncitButton>
-      </Stack>
-
-      <Alert severity="info">
-        <Typography variant="body2">{t('tech.mediaOrganizer.howItWorks')}</Typography>
-        <Typography variant="body2" sx={{ mt: 1 }}>
-          {t('tech.mediaOrganizer.newUploads')}
-        </Typography>
+    <Box data-testid="media-organizer-moved">
+      <PageHeader title={t('tech.mediaOrganizer.movedTitle')} sx={{ mb: 2 }} />
+      <Alert
+        severity="info"
+        action={
+          <DuncitButton
+            variant="contained"
+            size="small"
+            startIcon={<OpenInNewIcon />}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="media-organizer-moved-open"
+          >
+            {t('tech.mediaOrganizer.movedOpen')}
+          </DuncitButton>
+        }
+      >
+        {t('tech.mediaOrganizer.movedBody')}
       </Alert>
-
-      {page.running && (
-        <Alert severity="warning" role="status">
-          {t('tech.mediaOrganizer.running')}
-        </Alert>
-      )}
-      {page.loading && <LinearProgress />}
-      {page.loadError && <Alert severity="error">{page.loadError}</Alert>}
-
-      <Typography variant="h6" component="h2">
-        {t('tech.mediaOrganizer.runsTitle')}
-      </Typography>
-      <RunsTable
-        runs={page.runs}
-        busy={page.busy}
-        onView={page.setSelectedRun}
-        onApply={page.apply}
-        onRollback={page.rollback}
-      />
-
-      {page.selectedRun && (
-        <>
-          <Typography variant="h6" component="h2">
-            {t('tech.mediaOrganizer.filesTitle')}
-          </Typography>
-          <RunFilesTable key={page.selectedRun} runId={page.selectedRun} />
-        </>
-      )}
-    </Stack>
+    </Box>
   );
 }

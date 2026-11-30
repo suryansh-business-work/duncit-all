@@ -9,11 +9,12 @@ import {
 import { getVideoCompressionJob, startVideoCompression } from './videoCompression';
 import type { CropRect } from './mediaProcessing';
 import type { GraphQLContext } from '@context';
-import { requireAuth, requireRole } from '@middleware/rbac';
+import { UPLOADS_MANAGER, requireAuth, requireRole } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
 import { mediaLibraryService } from './mediaLibrary.service';
 import { MEDIA_ORGANIZER_ROLES, mediaOrganizerService } from './mediaOrganizer.service';
 import { resolveUploadFolder } from './uploadFolder';
+import { uploadMetaFromContext } from '@modules/platform/uploadedFile/uploadedFile.origin';
 
 /**
  * Anyone signed in may browse and upload — the file manager is a shared drawer
@@ -21,7 +22,7 @@ import { resolveUploadFolder } from './uploadFolder';
  * different act: a file is used by whoever linked it, and its URL does not say
  * who that is.
  */
-const MEDIA_WRITE_ROLES = ['SUPER_ADMIN', 'TECH_MANAGER'];
+const MEDIA_WRITE_ROLES = ['SUPER_ADMIN', 'TECH_MANAGER', UPLOADS_MANAGER];
 
 export const uploadResolvers = {
   Query: {
@@ -103,11 +104,14 @@ export const uploadResolvers = {
       // The folder is fixed on the pass rather than trusted from the upload, so
       // one issued for /avatars cannot be spent writing into /legal.
       const folder = resolveUploadFolder(args.folder, { userId: user.id, entityId: args.entity_id });
-      return getImagekitAuth(user.id, folder, args.surface ?? '');
+      // Where the upload came from rides on the pass: the raw POST carries nothing else.
+      const { origin, source, surface } = uploadMetaFromContext(ctx, args.surface);
+      return getImagekitAuth(user.id, folder, args.surface ?? '', { origin, source, surface });
     },
     deleteMediaFiles: (_p: unknown, args: { fileIds: string[] }, ctx: GraphQLContext) => {
       const user = requireRole(ctx, MEDIA_WRITE_ROLES);
-      return mediaLibraryService.remove(args.fileIds ?? [], user);
+      const { origin, surface } = uploadMetaFromContext(ctx);
+      return mediaLibraryService.remove(args.fileIds ?? [], { id: user.id, origin, surface });
     },
     renameMediaFile: (
       _p: unknown,
@@ -140,6 +144,7 @@ export const uploadResolvers = {
         folder: resolveUploadFolder(args.folder, { userId: user.id, entityId: args.entity_id }),
         fileName: args.fileName,
         surface: args.surface,
+        meta: uploadMetaFromContext(ctx, args.surface, 'IMPORT'),
       });
     },
     importRemoteMediaToImagekit: (
@@ -153,6 +158,7 @@ export const uploadResolvers = {
         folder: resolveUploadFolder(args.folder, { userId: user.id, entityId: args.entity_id }),
         fileName: args.fileName,
         surface: args.surface,
+        meta: uploadMetaFromContext(ctx, args.surface, 'IMPORT'),
       });
     },
     uploadImageToImagekit: (
@@ -177,6 +183,7 @@ export const uploadResolvers = {
         allowDocuments: args.allow_documents,
         cropPresetKey: args.crop_preset,
         userId: ctx.user?.id ?? null,
+        meta: uploadMetaFromContext(ctx, args.surface),
       });
     },
     startVideoCompression: (
@@ -200,6 +207,7 @@ export const uploadResolvers = {
         trimStartSeconds: args.trim_start_seconds,
         trimDurationSeconds: args.trim_duration_seconds,
         forceTranscode: args.force_transcode,
+        meta: uploadMetaFromContext(ctx, args.surface),
       });
     },
   },

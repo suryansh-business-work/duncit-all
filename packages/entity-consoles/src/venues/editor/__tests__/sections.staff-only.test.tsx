@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import OperationsSection from '../sections/OperationsSection';
 import CancellationSection from '../sections/CancellationSection';
@@ -7,6 +7,7 @@ import StatusSection from '../sections/StatusSection';
 import type { VenueFormValues } from '../types';
 import { renderForm } from './harness';
 import { sectionCard, venueValues } from './sectionKit';
+import { pricingDefaultsMock } from '../../../../__tests__/pricing-defaults';
 
 /** The three sections after the owner's eight — an owner never sets these from registration. */
 
@@ -53,5 +54,24 @@ describe('the staff-only sections', () => {
     expect(cancellation.getByRole('button', { name: 'Add a refund band' })).toBeDisabled();
     expect(cancellation.getByText(/set by platform admins and the onboarding desk/)).toBeInTheDocument();
     expect(cancellation.getByRole('button', { name: 'Add a charge band' })).toBeEnabled();
+  });
+
+  it("puts the venue's offer pricing switches under its commission, governed the same way", async () => {
+    const { form } = renderForm<VenueFormValues>(
+      venueValues(),
+      ({ control }) => <StatusSection control={control} canGovern={false} />,
+      [pricingDefaultsMock()],
+    );
+    const status = within(sectionCard('status', 'Status and money'));
+
+    expect(await status.findByTestId('venue-editor-pricing-inclusion-switches')).toBeInTheDocument();
+    expect(status.getByRole('spinbutton', { name: /Venue commission/ })).toBeDisabled();
+    // A new venue follows Finance's default for both: the follow boxes are ticked, and locked here.
+    for (const key of ['venue_gst_inclusive', 'venue_commission_inclusive']) {
+      const follow = within(screen.getByTestId(`venue-editor-pricing-inclusion-${key}-follow`)).getByRole('checkbox');
+      expect(follow).toBeChecked();
+      expect(follow).toBeDisabled();
+    }
+    expect(form().getValues('pricing_inclusion.venue_gst_inclusive.follow')).toBe(true);
   });
 });

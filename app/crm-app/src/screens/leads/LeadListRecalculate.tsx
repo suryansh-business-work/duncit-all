@@ -65,7 +65,7 @@ export function LeadListRecalculate({ open, kind, onClose, onDone }: Readonly<Pr
       busy={busy}
       error={error}
       onConfirm={() =>
-        fireAndForget(confirm(), logs.mobileApp, 'crm-app/LeadListRecalculate', 'confirm')
+        fireAndForget(confirm(), logs.crmApp, 'crm-app/LeadListRecalculate', 'confirm')
       }
       onCancel={cancel}
       testID="recalculate-dialog"

@@ -194,7 +194,7 @@ export const promoteLeadMock = (lead: MarketingLeadDetail, kind: MarketingLeadCr
     data: {
       promoteMarketingLeadToCrm: typedLeadDetail({
         ...lead,
-        crm_ref: { kind, id: crmId, promoted_at: '2026-10-31T10:00:00.000Z', promoted_by: 'boss' },
+        crm_ref: { kind, id: crmId, promoted_at: '2026-10-31T10:00:00.000Z', promoted_by: 'boss', lead_type: `${kind}_LEAD` as const },
       }),
     },
   },

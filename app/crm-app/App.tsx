@@ -19,13 +19,13 @@ import { resolveColorMode, useAppearanceStore } from '@/stores/appearance.store'
 // signed-in account the same way a GraphQL call is.
 configureLogs(httpTransport(`${appConfig.apiUrl}/logs`, { getToken: peekToken }), {
   platform: 'native',
-  os: Platform.OS === 'android' ? 'android' : 'web',
+  os: Platform.OS === 'android' || Platform.OS === 'ios' ? Platform.OS : 'web',
   environment: detectEnvironment(appConfig.apiUrl),
   url: () => appConfig.apiUrl,
 });
 
 // The native splash stays up until the launch video draws its first frame (LaunchSplash).
-fireAndForget(SplashScreen.preventAutoHideAsync(), logs.mobileApp, 'crm-app/App', 'splash');
+fireAndForget(SplashScreen.preventAutoHideAsync(), logs.crmApp, 'crm-app/App', 'splash');
 
 /**
  * Duncit CRM: the CRM portal on an Android phone, plus a dialer, caller ID and
@@ -42,7 +42,7 @@ export default function App() {
   useEffect(() => {
     fireAndForget(
       useAppearanceStore.getState().hydrate(),
-      logs.mobileApp,
+      logs.crmApp,
       'crm-app/App',
       'appearance',
     );

@@ -44,6 +44,7 @@ export const AWAITING_SUITE = new Set([
   'loyalty',
   'tests-portal',
   'intel-portal',
+  'uploads-portal',
   'tech',
   'venues',
   'website-app',

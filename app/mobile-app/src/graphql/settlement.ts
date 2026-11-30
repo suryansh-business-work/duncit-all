@@ -39,6 +39,7 @@ export const PodSettlementPreviewDocument = gql(`
       venue_pax
       venue_agreed_model
       venue_agreed_rate
+      venue_commission_inclusive
       complete_deadline
       complete_expired
       host_payout_amount

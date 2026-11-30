@@ -15,7 +15,22 @@ const options = {
     { id: 'l2', location_name: 'Mumbai', city: 'Mumbai' },
   ],
   publicVenues: [
-    { id: 'v1', venue_name: 'Hall', location_id: 'l1', is_active: true },
+    // Hosts the host's Trail category, so "Pick This Venue for Pod" may offer it.
+    {
+      id: 'v1',
+      venue_name: 'Hall',
+      location_id: 'l1',
+      is_active: true,
+      venue_categories: [{ super_category_id: 's1', category_id: 'k1', sub_category_id: 't1' }],
+    },
+    // Hosts only Yoga — none of the host's categories.
+    {
+      id: 'v2',
+      venue_name: 'Studio',
+      location_id: 'l1',
+      is_active: true,
+      venue_categories: [{ super_category_id: 's2', category_id: 'k2', sub_category_id: 'y1' }],
+    },
     // Deactivated venue partners never show up in the picker.
     { id: 'v3', venue_name: 'Off', location_id: 'l1', is_active: false },
   ],
@@ -23,7 +38,14 @@ const options = {
     id: 'h1',
     status: 'APPROVED',
     host_categories: [
-      { super_category_name: 'Sports', category_name: 'Running', sub_category_name: 'Trail' },
+      {
+        super_category_id: 's1',
+        category_id: 'k1',
+        sub_category_id: 't1',
+        super_category_name: 'Sports',
+        category_name: 'Running',
+        sub_category_name: 'Trail',
+      },
     ],
   },
   availablePodProducts: [{ id: 'p1', product_name: 'Water', unit_cost: 20, available_count: 9 }],
@@ -41,7 +63,7 @@ describe('useCreatePod', () => {
     expect(result.current.viewerUserId).toBe('u1');
     expect(result.current.clubs).toHaveLength(1);
     expect(result.current.products).toHaveLength(1);
-    expect(result.current.venues.map((v) => v.id)).toEqual(['v1']);
+    expect(result.current.venues.map((v) => v.id)).toEqual(['v1', 'v2']);
     expect(result.current.hostCategories).toHaveLength(1);
     expect(result.current.finance.gst_pct).toBe(18);
     // Fresh pods start in the host's selected location.
@@ -248,6 +270,17 @@ describe('useCreatePod from "Pick This Venue for Pod"', () => {
     expect(result.current.initialStep).toBe(1);
     expect(result.current.pickedVenueId).toBe('v1');
     expect(result.current.pinnedVenueId).toBe('v1');
+  });
+
+  it('ignores a venue that hosts none of the host categories, and keeps every category on offer', async () => {
+    mockRequest.mockResolvedValueOnce(options);
+    const { result } = renderHook(() => useCreatePod(undefined, '', '', 'v2'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.pickedVenueId).toBeUndefined();
+    expect(result.current.pinnedVenueId).toBeUndefined();
+    expect(result.current.initialValues.venue_id).toBe('');
+    expect(result.current.initialStep).toBe(0);
+    expect(result.current.hostCategories.map((c) => c.sub_category_id)).toEqual(['t1']);
   });
 
   it('opens as usual for a venue Create Pod does not offer', async () => {

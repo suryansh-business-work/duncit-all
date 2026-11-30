@@ -203,4 +203,5 @@ export const STAFF_ROLES = [
   'LOYALTY_MANAGER',
   'TESTS_MANAGER',
   'INTEL_MANAGER',
+  'UPLOADS_MANAGER',
 ] as const;

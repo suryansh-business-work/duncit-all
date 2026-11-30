@@ -28,6 +28,12 @@ const base = {
 const dbSetup = ['<rootDir>/test/setup-db.ts'];
 
 module.exports = {
+  // A worker whose heap is past this after a test file is replaced by a fresh one. The coverage run
+  // (`test:coverage`) is serial but in a worker (`--maxWorkers=1`, not `--runInBand`): run in band,
+  // the heap grew with every file and the run died at the 4 GB default ("JavaScript heap out of
+  // memory", exit 134) seven minutes in, before writing any result, from 2026-11-28 on. A replaced
+  // worker inherits MONGO_URI from global-setup, so it keeps using the one in-memory MongoDB.
+  workerIdleMemoryLimit: '2GB',
   projects: [
     {
       ...base,

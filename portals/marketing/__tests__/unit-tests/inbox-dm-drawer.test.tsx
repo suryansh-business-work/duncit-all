@@ -96,6 +96,28 @@ describe('ConversationDrawer', () => {
     expect(within(drawer).getByTestId('inbox-send')).toBeDisabled();
   });
 
+  it('shows the person’s ID — what New message takes — and copies it, saying so', async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    try {
+      renderDrawer([conversationMock(read())]);
+      const id = await screen.findByTestId('dm-participant-id');
+      expect(id).toHaveTextContent('ID igsid-1');
+      fireEvent.click(within(id).getByRole('button', { name: 'Copy ID' }));
+      await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('ID copied.', 'success'));
+      expect(writeText).toHaveBeenCalledWith('igsid-1');
+    } finally {
+      Reflect.deleteProperty(navigator, 'clipboard');
+    }
+  });
+
+  it('says so when the ID cannot be copied, so it can be selected instead', async () => {
+    // jsdom has no clipboard, as on an insecure origin.
+    renderDrawer([conversationMock(read())]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Copy ID' }));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('The ID could not be copied. Select it and copy it instead.', 'error'));
+  });
+
   it('says no first message can go to someone who never wrote', async () => {
     renderDrawer([conversationMock(read({}, { window_state: 'CLOSED', window_closes_at: null, last_inbound_at: null }))]);
     const drawer = await screen.findByTestId('dm-drawer');
@@ -180,12 +202,12 @@ describe('ConversationDrawer', () => {
   });
 
   it('names a person by username when there is no name, and says Conversation when there is neither', async () => {
-    renderDrawer([conversationMock(read({}, { participant: { username: 'only.user', name: '', avatar_url: '' } }))]);
+    renderDrawer([conversationMock(read({}, { participant: { external_id: 'igsid-1', username: 'only.user', name: '', avatar_url: '' } }))]);
     expect(await screen.findByRole('heading', { level: 2, name: 'only.user' })).toBeInTheDocument();
   });
 
   it('falls back to Conversation for a nameless person, with no handle in the line under it', async () => {
-    renderDrawer([conversationMock(read({}, { participant: { username: '', name: '', avatar_url: '' } }))]);
+    renderDrawer([conversationMock(read({}, { participant: { external_id: 'igsid-1', username: '', name: '', avatar_url: '' } }))]);
     expect(await screen.findByRole('heading', { level: 2, name: 'Conversation' })).toBeInTheDocument();
     expect(screen.getByText('Instagram · Duncit IG')).toBeInTheDocument();
   });

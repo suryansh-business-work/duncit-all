@@ -51,12 +51,7 @@ export function BrandAssetsPanel({
           primaryLogoId={primaryLogoId}
           busy={brand.busy}
           onUpload={() =>
-            fireAndForget(
-              brand.add(group.kind),
-              logs.mobileApp,
-              'crm-app/EmailBrandAssets',
-              'upload',
-            )
+            fireAndForget(brand.add(group.kind), logs.crmApp, 'crm-app/EmailBrandAssets', 'upload')
           }
           onPreview={(asset) => setOpen({ kind: 'preview', asset })}
           onMenu={(asset) => setOpen({ kind: 'menu', asset })}

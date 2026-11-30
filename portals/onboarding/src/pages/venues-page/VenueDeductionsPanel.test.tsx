@@ -76,6 +76,22 @@ describe('VenueDeductionsPanel', () => {
     expect(commissionInput()).toHaveValue(22);
   });
 
+  // Edited in the Venues console; the reviewer only reads them beside the commission.
+  it("shows the venue's offer pricing switches read-only, a set one and a followed one", () => {
+    render(
+      <VenueDeductionsPanel
+        active={{ ...venue, venue_gst_inclusive: false, venue_commission_inclusive: null }}
+        onSaveDeductions={vi.fn()}
+        saving={false}
+        defaultCommissionPct={15}
+      />,
+    );
+    expect(screen.getByTestId('venue-pricing-inclusion-line')).toHaveTextContent(
+      'Venue offer pricing — Venue GST: Added on top · Duncit commission: Follows Duncit’s default',
+    );
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+  });
+
   // The review dialog keeps its content mounted while it closes, with no venue.
   it('survives the dialog closing on it, and reseeds the next venue', () => {
     const props = { onSaveDeductions: vi.fn(), saving: false, defaultCommissionPct: 15 };
@@ -84,6 +100,8 @@ describe('VenueDeductionsPanel', () => {
 
     rerender(<VenueDeductionsPanel active={null} {...props} />);
     expect(screen.getByText('Venue deductions')).toBeInTheDocument();
+    // With no venue, both switches read as following the default rather than failing.
+    expect(screen.getByTestId('venue-pricing-inclusion-line')).toHaveTextContent('Venue GST: Follows Duncit’s default');
 
     rerender(<VenueDeductionsPanel active={{ ...venue, venue_commission_pct: 9 }} {...props} />);
     expect(commissionInput()).toHaveValue(9);

@@ -84,7 +84,7 @@ describe('RecordingIndicator', () => {
 
   it('logs a failed motion check and keeps the dot still', async () => {
     jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockRejectedValue(new Error('no a11y'));
-    const warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined);
+    const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
     renderWithTheme(<RecordingIndicator />);
     await waitFor(() =>
       expect(warn).toHaveBeenCalledWith(

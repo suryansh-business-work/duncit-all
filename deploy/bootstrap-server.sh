@@ -4,7 +4,7 @@
 # (apex + every subdomain). The deploy workflow later overwrites it with the
 # repo's deploy/nginx/duncit.com and runs certbot for TLS.
 #
-#   ssh root@148.135.136.107 'DOCKERHUB_USERNAME=<u> bash -s' < deploy/bootstrap-server.sh
+#   ssh root@187.126.112.212 'DOCKERHUB_USERNAME=<u> bash -s' < deploy/bootstrap-server.sh
 #
 set -euo pipefail
 

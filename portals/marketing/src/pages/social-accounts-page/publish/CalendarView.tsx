@@ -6,10 +6,12 @@ import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { parseApiError } from '@duncit/utils';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
-import { SOCIAL_CALENDAR, type SocialCalendarItem } from '../publish.queries';
+import type { SocialPlatform } from '../queries';
+import { SOCIAL_CALENDAR, platformVariables, type SocialCalendarItem } from '../publish.queries';
 import CalendarAgenda from './CalendarAgenda';
 import CalendarHeader from './CalendarHeader';
 import CalendarTable from './CalendarTable';
+import type { CalendarItemActions } from './useCalendarItemActions';
 import { dayTitle, gridRange, monthTitle, shift, unitWeeks, type CalendarUnit } from './calendar-grid';
 
 const AGENDA_EMPTY: Record<CalendarUnit, string> = {
@@ -22,6 +24,10 @@ interface Props {
   /** A day's "+" was pressed: start a post dated that day. */
   onAdd: (day: string, today: string) => void;
   onOpen: (item: SocialCalendarItem) => void;
+  /** Edit / Delete beside each post written in Duncit; absent, entries only open. */
+  actions?: CalendarItemActions;
+  /** Only what goes (or went) to this network; absent or null for every network. */
+  platform?: SocialPlatform | null;
 }
 
 /**
@@ -29,7 +35,7 @@ interface Props {
  * the networks, on the day it went (or goes) out, in the admin's time zone —
  * a month, a week or a day at a time.
  */
-export default function CalendarView({ onAdd, onOpen }: Readonly<Props>) {
+export default function CalendarView({ onAdd, onOpen, actions, platform }: Readonly<Props>) {
   const { t } = useTranslation();
   const { dayKey, formatDay, now } = useDateFormat({ timeZoneAware: true });
   const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
@@ -39,7 +45,7 @@ export default function CalendarView({ onAdd, onOpen }: Readonly<Props>) {
   const month = anchor.slice(0, 7);
   const weeks = useMemo(() => unitWeeks(unit, anchor), [unit, anchor]);
   const { data, loading, error } = useQuery<{ socialCalendar: SocialCalendarItem[] }>(SOCIAL_CALENDAR, {
-    variables: gridRange(weeks),
+    variables: { ...gridRange(weeks), ...platformVariables(platform) },
     fetchPolicy: 'cache-and-network',
   });
 
@@ -64,7 +70,7 @@ export default function CalendarView({ onAdd, onOpen }: Readonly<Props>) {
   const add = (day: string) => onAdd(day, today);
   // The month's padding days belong to the neighbouring months; a week or a day is all its own.
   const agendaDays = unit === 'MONTH' ? weeks.flat().filter((day) => day.startsWith(month)) : weeks.flat();
-  const agenda = <CalendarAgenda days={agendaDays} byDay={byDay} onOpen={onOpen} emptyText={t(AGENDA_EMPTY[unit])} />;
+  const agenda = <CalendarAgenda days={agendaDays} byDay={byDay} onOpen={onOpen} actions={actions} emptyText={t(AGENDA_EMPTY[unit])} />;
 
   const body = () => {
     if (unit === 'DAY') {
@@ -91,6 +97,7 @@ export default function CalendarView({ onAdd, onOpen }: Readonly<Props>) {
         byDay={byDay}
         onAdd={add}
         onOpen={onOpen}
+        actions={actions}
       />
     );
   };

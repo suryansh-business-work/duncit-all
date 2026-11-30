@@ -8,13 +8,18 @@ export type MarketingLeadSource = 'INSTAGRAM' | 'GOOGLE_PLACES' | 'WEB_SEARCH' |
 export type MarketingLeadTimelineKind = 'CREATED' | 'STAGE' | 'OWNER' | 'NOTE' | 'PROMOTED' | 'IMPORTED' | 'SOURCE' | 'OUTREACH';
 /** The CRM record a lead can become. */
 export type MarketingLeadCrmKind = 'VENUE' | 'HOST' | 'ECOMM';
+/** The five CRM lead types (the API's CrmEntityType). */
+export type CrmLeadType = 'VENUE_LEAD' | 'HOST_LEAD' | 'ECOMM_LEAD' | 'CREATOR_LEAD' | 'COMMUNITY_LEAD';
 export type MarketingLeadImportOutcome = 'ADDED' | 'MERGED' | 'SKIPPED';
 
 export interface MarketingLeadCrmRef {
+  /** What it was promoted as. */
   kind: MarketingLeadCrmKind;
   id: string;
   promoted_at: string | null;
   promoted_by: string;
+  /** The CRM lead type the record lives under now — differs from kind once it was moved. */
+  lead_type: CrmLeadType;
 }
 
 /** What the table lists: no notes, no history. */
@@ -140,6 +145,7 @@ const LEAD_ROW_FIELDS = gql`
       id
       promoted_at
       promoted_by
+      lead_type
     }
     created_at
     updated_at

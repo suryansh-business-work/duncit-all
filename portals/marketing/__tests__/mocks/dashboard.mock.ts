@@ -1,6 +1,7 @@
 import type { MockedResponse } from '@apollo/client/testing';
 import {
   MARKETING_DASHBOARD,
+  type DashboardTrend,
   type MarketingDashboard,
 } from '../../src/pages/dashboard-page/queries';
 
@@ -78,7 +79,33 @@ export const makeMarketingDashboard = (
     ],
   },
   runs: { awaiting_approval: 2, running: 0, completed: 18, failed: 3, spend: 412 },
+  inbox: { open: 14, flagged: 3, unassigned: 5, mine: 2, open_dms: 6 },
   ...over,
+});
+
+/**
+ * The trend read's series: 15 days, the last one today. Engagement doubles
+ * from the first whole week to the second (70 → 140), so the dashboard has a
+ * week-on-week move to report.
+ */
+export const makeDashboardTrend = (over: Partial<DashboardTrend['daily']> = {}): DashboardTrend => {
+  // 17 – 31 July: real calendar days, as the server sends them.
+  const days = Array.from({ length: 15 }, (_unused, index) => `2026-07-${index + 17}`);
+  return {
+    window: { days },
+    daily: {
+      engagement: [...Array<number>(7).fill(10), ...Array<number>(7).fill(20), 5],
+      new_leads: Array<number>(15).fill(1),
+      clicks: Array<number>(15).fill(4),
+      ...over,
+    },
+  };
+};
+
+const typedTrend = (trend: DashboardTrend) => ({
+  __typename: 'MarketingAnalyticsOverview',
+  window: { __typename: 'MarketingAnalyticsWindow', ...trend.window },
+  daily: { __typename: 'MarketingAnalyticsOverviewDaily', ...trend.daily },
 });
 
 const typed = (board: MarketingDashboard) => ({
@@ -113,16 +140,33 @@ const typed = (board: MarketingDashboard) => ({
     by_status: board.leads.by_status.map((p) => ({ __typename: 'MarketingDashboardPoint', ...p })),
   },
   runs: { __typename: 'MarketingDashboardRuns', ...board.runs },
+  inbox: { __typename: 'MarketingDashboardInbox', ...board.inbox },
 });
+
+interface DashboardMockOptions {
+  pending?: boolean;
+  failWith?: string;
+  /** The trend read's series; the default is makeDashboardTrend(). */
+  trend?: DashboardTrend;
+  /** Asserts on the variables the page sent; any variables match by default. */
+  variables?: (vars: Record<string, unknown>) => boolean;
+}
 
 export const marketingDashboardMock = (
   over: Partial<MarketingDashboard> = {},
-  opts: { pending?: boolean; failWith?: string } = {},
+  opts: DashboardMockOptions = {},
 ): MockedResponse => ({
-  request: { query: MARKETING_DASHBOARD, variables: () => true },
+  request: { query: MARKETING_DASHBOARD, variables: opts.variables ?? (() => true) },
   ...(opts.failWith
     ? { result: { errors: [{ message: opts.failWith }] } }
-    : { result: { data: { marketingDashboard: typed(makeMarketingDashboard(over)) } } }),
+    : {
+        result: {
+          data: {
+            marketingAnalyticsOverview: typedTrend(opts.trend ?? makeDashboardTrend()),
+            marketingDashboard: typed(makeMarketingDashboard(over)),
+          },
+        },
+      }),
   ...(opts.pending ? { delay: Infinity } : {}),
   maxUsageCount: 20,
 });

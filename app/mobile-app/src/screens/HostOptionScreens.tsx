@@ -4,14 +4,15 @@ import { Spinner, YStack } from 'tamagui';
 import { HostApplyBanner } from '@/components/host-manage/HostApplyBanner';
 import { HostCategoriesCard } from '@/components/host-manage/HostCategoriesCard';
 import { HostShareSection } from '@/components/host-manage/HostShareSection';
+import { MyPricingInclusionCard } from '@/components/pricing-inclusion';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { useHostPayouts } from '@/hooks/useHostPayouts';
 import { useMe } from '@/hooks/useMe';
 import { useTranslation } from '@/hooks/useTranslation';
 
-/** The frame both Host Options screens share: title, scroll, and the host gate —
- * only an approved host has payouts or categories to show. */
+/** The frame the Host Options screens share: title, scroll, and the host gate —
+ * only an approved host has payouts, categories or offer pricing to show. */
 function HostOptionFrame({
   title,
   testID,
@@ -49,6 +50,21 @@ export function HostShareScreen() {
   return (
     <HostOptionFrame title={t('mweb.studioOptions.hostShare')} testID="host-share-screen">
       <HostShareList />
+    </HostOptionFrame>
+  );
+}
+
+/** Host Options → Venue Offer Pricing (/host/offer-pricing): whether the prices
+ * the host offers venues already include the venue's GST and Duncit's
+ * commission — the host's own switches, which win over the venue's. */
+export function HostOfferPricingScreen() {
+  const { t } = useTranslation();
+  return (
+    <HostOptionFrame
+      title={t('mweb.studioOptions.hostOfferPricing')}
+      testID="host-offer-pricing-screen"
+    >
+      <MyPricingInclusionCard />
     </HostOptionFrame>
   );
 }

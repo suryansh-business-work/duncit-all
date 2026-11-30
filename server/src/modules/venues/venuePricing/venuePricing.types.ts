@@ -85,14 +85,25 @@ export interface VenuePriceBreakdown {
   rules_total: number;
   cleaning_fee: number;
   pet_fee: number;
-  /** What the venue set: base + rules + fees. */
+  /**
+   * The price as quoted: base + rules + fees. It already holds the GST when
+   * `gst_inclusive` and Duncit's commission when `commission_inclusive`
+   * (venuePricing.split). Absent on a quote frozen before the switches — that
+   * one was priced both-exclusive, so its quoted price is its `venue_price`.
+   */
+  quoted_price?: number;
+  /** The venue's GST sits inside the quoted price (extracted) rather than on top. Absent = false. */
+  gst_inclusive?: boolean;
+  /** Duncit's commission comes out of the quoted price rather than on top. Absent = false. */
+  commission_inclusive?: boolean;
+  /** The venue's own taxable value — its share of the price without GST. */
   venue_price: number;
   gst_pct: number;
   taxes: number;
   /** venue_price + taxes — exactly what the venue is paid. */
   venue_payout: number;
   platform_fee_pct: number;
-  /** Duncit's venue commission, charged ON TOP of the venue price (host's share bears it). */
+  /** Duncit's venue commission: its percent of the quoted price, inside it or on top (the host's side bears it). */
   platform_fee: number;
   /** venue_payout + platform_fee — the booking's whole cost to the pod. */
   total: number;
@@ -117,9 +128,16 @@ export interface QuoteRequest {
   end: Date;
   pax: number;
   pets?: boolean;
-  /** Duncit's venue commission percent (on top). */
+  /** Duncit's venue commission percent, of the quoted price. */
   commissionPct: number;
   /** GST percent applied to the venue price when the venue charges GST. */
   gstPct: number;
+  /**
+   * The quoted price already holds the GST / the commission (resolved host →
+   * venue → Finance default, finance/pricingInclusion). Absent = on top — the
+   * rule every quote frozen before the switches was priced by, and re-prices by.
+   */
+  gstInclusive?: boolean;
+  commissionInclusive?: boolean;
   timeZone: string;
 }

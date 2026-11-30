@@ -50,9 +50,7 @@ export function TwilioConfigForm({
         <YStack flex={1}>
           <DuncitButton
             label={t('crmApp.twilio.test')}
-            onPress={() =>
-              fireAndForget(onTest(), logs.mobileApp, 'crm-app/TwilioConfigForm', 'test')
-            }
+            onPress={() => fireAndForget(onTest(), logs.crmApp, 'crm-app/TwilioConfigForm', 'test')}
             loading={testing}
             variant="outline"
             fullWidth

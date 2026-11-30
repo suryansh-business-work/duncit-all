@@ -5,6 +5,7 @@ import type {
   CrmLeadQualityDetails as GqlDetails,
   CrmLeadQualityEvent as GqlEvent,
   CrmLeadQualityIssue as GqlIssue,
+  CrmLeadQualityPreview as GqlPreview,
   CrmLeadQualitySummary as GqlSummary,
 } from '@duncit/gql-types';
 import type { CrmLeadEntityType } from './crm.types';
@@ -22,6 +23,7 @@ export type LeadQualityDetails = GqlDetails;
 export type LeadQualityEvent = GqlEvent;
 export type LeadQualityIssue = GqlIssue;
 export type LeadQualityAnalytics = GqlAnalytics;
+export type LeadQualityPreview = GqlPreview;
 
 /** The summary every lead listing row carries (added to each *LeadsTable query). */
 export const QUALITY_SUMMARY_FIELDS = `
@@ -107,8 +109,15 @@ export const DETAILS_FIELDS = `
   scored_at
   origin
   result { ${RESULT_FIELDS} }
-  evidence { item_key status evidence source_url notes via decided_at actor { ${ACTOR} } }
+  evidence {
+    item_key status evidence source_url notes via decided_at actor { ${ACTOR} }
+    provider method confidence sources source_published_at expires_at conflict
+  }
   config { ${CONFIG_FIELDS} }
+  completeness_pct
+  intel_checked_at
+  diagnostics { code message retryable }
+  findings { signal status kind summary source_urls confidence }
 `;
 
 const EVENT_FIELDS = `
@@ -204,10 +213,29 @@ export const RECORD_LEAD_EVIDENCE = gql`
 `;
 
 export const RECALCULATE_LEAD_QUALITY = gql`
-  mutation RecalculateCrmLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean) {
-    recalculateCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external) {
+  mutation RecalculateCrmLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean, $deep: Boolean) {
+    recalculateCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external, deep: $deep) {
       skipped_checks
       details { ${DETAILS_FIELDS} }
+    }
+  }
+`;
+
+const PREVIEW_RESULT = `score classification_label qualification potential_score`;
+
+/** What a recheck would change for one lead, worked out but not saved (optionally with the draft model). */
+export const PREVIEW_LEAD_QUALITY = gql`
+  query PreviewCrmLeadQuality($entity_type: CrmEntityType!, $lead_id: ID!, $external: Boolean, $use_draft: Boolean) {
+    previewCrmLeadQuality(entity_type: $entity_type, lead_id: $lead_id, external: $external, use_draft: $use_draft) {
+      lead_id
+      config_version
+      uses_draft
+      score_delta
+      before { ${PREVIEW_RESULT} }
+      after { ${PREVIEW_RESULT} }
+      changes { item_key name points status_before status_after evidence source_url }
+      skipped_checks
+      diagnostics { code message retryable }
     }
   }
 `;

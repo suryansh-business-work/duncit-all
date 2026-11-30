@@ -66,7 +66,7 @@ export function WaExtractionBanner() {
   useEffect(() => {
     if (!signedIn) return undefined;
     const store = useWaExtraction.getState();
-    fireAndForget(store.load(), logs.mobileApp, 'crm-app/WhatsAppExtraction', 'load');
+    fireAndForget(store.load(), logs.crmApp, 'crm-app/WhatsAppExtraction', 'load');
     return () => store.stop();
   }, [signedIn]);
 

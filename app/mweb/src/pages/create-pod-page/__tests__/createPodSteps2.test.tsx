@@ -19,6 +19,8 @@ const h = vi.hoisted(() => ({
   calendarOpts: undefined as undefined | { skip: boolean; variables: Record<string, unknown> },
   spots: undefined as undefined | Record<string, any>,
   parseApiError: vi.fn(),
+  /** What the quote's price already includes (venueQuoteLines' `included`); empty = everything on top. */
+  included: [] as Array<{ id: string; labelKey: string; vars?: Record<string, number>; amount: number }>,
 }));
 
 vi.mock('@apollo/client/react', async (orig) => ({
@@ -44,6 +46,7 @@ vi.mock('@duncit/utils', async (orig) => ({
       { id: 'base', label: 'Base rate', amount: 100 },
       { id: 'fee', labelKey: 'mweb.createPod.quote.total', vars: {}, amount: 5 },
     ],
+    included: h.included,
     total: 105,
     deposit: 20,
   }),
@@ -73,6 +76,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   h.calendar = { data: undefined, loading: false, error: undefined };
   h.parseApiError.mockReturnValue('');
+  h.included = [];
 });
 
 describe('LocalityField', () => {
@@ -157,6 +161,28 @@ describe('VenueQuoteCard', () => {
     expect(screen.getAllByText(fallbackT('mweb.createPod.quote.total'))).toHaveLength(2);
     expect(screen.getByTestId('create-pod-venue-quote-total')).toHaveTextContent('105');
     expect(screen.getByText(/20/, { selector: 'span' })).toBeInTheDocument();
+    // Everything is on top: no "already in the total" list.
+    expect(screen.queryByTestId('create-pod-quote-included')).not.toBeInTheDocument();
+  });
+
+  it('lists what the total already includes under it, and what the venue receives', () => {
+    h.included = [
+      { id: 'taxes-included', labelKey: 'mweb.createPod.quote.taxesIncluded', vars: { pct: 18 }, amount: 137.29 },
+      { id: 'duncit-fee-included', labelKey: 'mweb.createPod.quote.duncitFeeIncluded', vars: { pct: 10 }, amount: 100 },
+      { id: 'venue-receives', labelKey: 'mweb.createPod.quote.venueReceives', amount: 900 },
+    ];
+    render(<VenueQuoteCard quote={quote} loading={false} error={null} />);
+    const included = screen.getByTestId('create-pod-quote-included');
+    expect(included).toHaveTextContent(fallbackT('mweb.createPod.quote.includedTitle'));
+    expect(screen.getByTestId('create-pod-quote-line-taxes-included')).toHaveTextContent('GST (18%), included');
+    expect(screen.getByTestId('create-pod-quote-line-taxes-included')).toHaveTextContent('137.29');
+    expect(screen.getByTestId('create-pod-quote-line-duncit-fee-included')).toHaveTextContent('Duncit fee (10%), included');
+    const receives = screen.getByTestId('create-pod-quote-line-venue-receives');
+    expect(receives).toHaveTextContent(fallbackT('mweb.createPod.quote.venueReceives'));
+    expect(receives).toHaveTextContent('900');
+    // Under the total, apart from the lines that add up to it.
+    const total = screen.getByTestId('create-pod-venue-quote-total');
+    expect(total.compareDocumentPosition(included) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 

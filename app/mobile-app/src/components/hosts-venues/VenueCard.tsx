@@ -8,6 +8,7 @@ import type { PublicVenue } from '@/hooks/useHostsVenues';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { VenueCardMedia } from './VenueCardMedia';
 import { VenueCardTerms } from './VenueCardTerms';
+import { VenueFitsBadge } from './VenueFits';
 
 /** Compact venue label "City · State" from the optional location fields. */
 export function venueLocation(venue: PublicVenue): string {
@@ -23,7 +24,8 @@ export interface VenueCardProps {
 
 /** Venue row in the discovery list — a surface card with an image slider over
  * every photo the venue has (18px corners inside the padding), then name,
- * type/capacity and location, and for a host the venue's minimums. RN twin of
+ * type/capacity and location, and for a host the venue's minimums and a green
+ * "Fits your category" when they may pick it for a pod. RN twin of
  * mWeb's VenueExploreCard. */
 export function VenueCard({ venue, onOpen, terms }: Readonly<VenueCardProps>) {
   const { muted } = useThemeColors();
@@ -62,6 +64,7 @@ export function VenueCard({ venue, onOpen, terms }: Readonly<VenueCardProps>) {
             </Text>
           </XStack>
         ) : null}
+        {terms?.suits_host ? <VenueFitsBadge venueId={venue.id} /> : null}
         <VenueCardTerms venueId={venue.id} terms={terms} />
       </YStack>
     </SurfaceCard>

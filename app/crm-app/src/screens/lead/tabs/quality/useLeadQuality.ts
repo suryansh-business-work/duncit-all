@@ -6,6 +6,7 @@ import type { LeadEvidenceDecision } from '@duncit/forms/schemas';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import {
   CrmAppLeadQualityDocument,
+  CrmAppPreviewLeadQualityDocument,
   CrmAppRecalculateLeadQualityDocument,
   CrmAppRecordLeadEvidenceDocument,
 } from '@/graphql/leadTabs';
@@ -19,9 +20,22 @@ export type QualityResult = NonNullable<QualityDetails['result']>;
 export type QualityCriterion = QualityResult['criteria'][number];
 export type QualityItem = QualityCriterion['items'][number];
 export type QualityEvidence = QualityDetails['evidence'][number];
+export type QualityFinding = NonNullable<QualityDetails['findings']>[number];
+export type QualityPreview = ResultOf<
+  typeof CrmAppPreviewLeadQualityDocument
+>['previewCrmLeadQuality'];
 
-/** A plain recalculation, or a reverify that also reruns the Instagram, Google Maps and website checks. */
-export type RecalcMode = 'recalculate' | 'reverify';
+/**
+ * A plain recalculation, a reverify that also reruns the Instagram, Google
+ * Maps and website checks, or a deep verification that reads the lead's
+ * Instagram afresh with more posts and keeps the findings.
+ */
+export type RecalcMode = 'recalculate' | 'reverify' | 'deep';
+
+export interface PreviewRequest {
+  external: boolean;
+  use_draft: boolean;
+}
 
 /**
  * One lead's quality score and its actions — the portal's useLeadQualityDetails
@@ -56,7 +70,8 @@ export function useLeadQuality(kind: LeadKind, id: string) {
         const data = await gqlRequest(CrmAppRecalculateLeadQualityDocument, {
           entity_type: kind,
           lead_id: id,
-          external: mode === 'reverify',
+          external: mode !== 'recalculate',
+          deep: mode === 'deep',
         });
         setDetails(data.recalculateCrmLeadQuality.details);
         setSkipped(data.recalculateCrmLeadQuality.skipped_checks);
@@ -101,10 +116,24 @@ export function useLeadQuality(kind: LeadKind, id: string) {
     [kind, id, t],
   );
 
+  /** What a recheck would change, never saved: resolves with the preview or throws the API's error. */
+  const preview = useCallback(
+    async (request: PreviewRequest): Promise<QualityPreview> => {
+      const data = await gqlRequest(CrmAppPreviewLeadQualityDocument, {
+        entity_type: kind,
+        lead_id: id,
+        ...request,
+      });
+      return data.previewCrmLeadQuality;
+    },
+    [kind, id],
+  );
+
   return {
     query,
     details,
     recalculate,
+    preview,
     record,
     running,
     recording,

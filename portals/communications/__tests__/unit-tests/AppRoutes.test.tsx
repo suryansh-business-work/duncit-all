@@ -27,6 +27,7 @@ vi.mock('../../src/pages/email-templates-page/EmailTemplatesPage', () => ({
 vi.mock('../../src/pages/email-fragments-page', () => ({ default: stub('email-fragments') }));
 vi.mock('../../src/pages/email-logs-page', () => ({ default: stub('email-logs') }));
 vi.mock('../../src/pages/mail-automation', () => ({ default: stub('mail-automation') }));
+vi.mock('../../src/pages/mail-preferences-page', () => ({ default: stub('mail-preferences') }));
 vi.mock('../../src/pages/whatsapp-page', () => ({ default: stub('whatsapp') }));
 vi.mock('../../src/pages/slack/SlackSettingsPage', () => ({ default: stub('slack') }));
 vi.mock('../../src/pages/msg91-otp/logs', () => ({ default: stub('msg91-logs') }));
@@ -51,6 +52,7 @@ describe('App routes', () => {
     ['/emails/templates', 'page:email-templates'],
     ['/emails/fragments', 'page:email-fragments'],
     ['/emails/logs', 'page:email-logs'],
+    ['/emails/mail-preferences', 'page:mail-preferences'],
     ['/mail-automation', 'page:mail-automation'],
     ['/whatsapp', 'page:whatsapp'],
     ['/slack', 'page:slack'],

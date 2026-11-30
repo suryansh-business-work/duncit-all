@@ -223,6 +223,8 @@ const LEAVE_CODE = /^[A-Z][A-Z0-9_]{0,11}$/;
 
 /** A calendar month as `YYYY-MM`, month 01–12. See regex.mjs. */
 const MONTH_KEY = /^\d{4}-(?:0[1-9]|1[0-2])$/;
+const PLAY_ORGANIZATION_ID = /^[A-Z][A-Za-z0-9]{5,19}$/;
+const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
 
 /** Keep only the digits in a string. See regex.mjs for the full note. */
 const toDigits = (v) => String(v ?? '').replaceAll(NON_DIGITS, '');
@@ -277,6 +279,8 @@ module.exports = {
   DB_HOST,
   LEAVE_CODE,
   MONTH_KEY,
+  PLAY_ORGANIZATION_ID,
+  APPLE_ORGANIZATION_ID,
   toDigits,
   isPhoneNumber: (v) => PHONE_NUMBER.test(v),
   isPincode: (v) => PINCODE.test(v),
@@ -321,6 +325,8 @@ module.exports = {
   isDbHost: (v) => DB_HOST.test(v),
   isLeaveCode: (v) => LEAVE_CODE.test(v),
   isMonthKey: (v) => MONTH_KEY.test(v),
+  isPlayOrganizationId: (v) => PLAY_ORGANIZATION_ID.test(v),
+  isAppleOrganizationId: (v) => APPLE_ORGANIZATION_ID.test(v),
   isHostname: (v) => {
     const name = String(v ?? '').replace(/\.$/, '');
     const labels = name.split('.');

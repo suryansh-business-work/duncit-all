@@ -9,6 +9,9 @@ vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apo
 vi.mock('../../src/pages/environment/EnvVariablesTab', () => ({
   default: ({ category }: { category: string }) => <div data-testid="variables-tab">{category}</div>,
 }));
+vi.mock('../../src/pages/environment/OpenAiSection', () => ({
+  default: () => <div data-testid="openai-section" />,
+}));
 vi.mock('../../src/pages/environment/PortalMappingTab', () => ({
   default: () => <div data-testid="mapping-tab" />,
 }));
@@ -129,6 +132,14 @@ describe('Environment workspace / overview', () => {
 
     expect(screen.getByTestId('search')).toHaveTextContent('section=TWILIO');
     expect(screen.getByTestId('variables-tab')).toHaveTextContent('TWILIO');
+  });
+
+  it('opens OpenAI on its keys and models instead of the keys alone', () => {
+    ops.q.EnvCategories = { data: { envCategories: [...CATEGORIES, makeEnvCategoryDef({ category: 'OPENAI', label: 'OpenAI' })] } };
+    mount('/environment?section=OPENAI');
+
+    expect(screen.getByTestId('openai-section')).toBeInTheDocument();
+    expect(screen.queryByTestId('variables-tab')).not.toBeInTheDocument();
   });
 
   it('says everything is healthy when nothing is failing or untested', () => {

@@ -34,7 +34,8 @@ describe('Ask Duncit model settings validation', () => {
     expect(issues({ ...valid, history_turns: 2.5 })).toEqual(['history_turns: ai.askDuncit.validation.whole']);
   });
 
-  it('requires every model name', () => {
-    expect(issues({ ...valid, default_model: '  ' })).toEqual(['default_model: ai.askDuncit.validation.modelRequired']);
+  it('lets every model follow the Tech portal default, and bounds a typed one', () => {
+    expect(issues({ ...valid, default_model: '', evaluator_model: '', transcription_model: '', speech_model: '  ' })).toEqual([]);
+    expect(issues({ ...valid, default_model: 'x'.repeat(81) })).toEqual(['default_model: ai.askDuncit.validation.modelMax']);
   });
 });

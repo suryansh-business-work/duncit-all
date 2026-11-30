@@ -6,6 +6,7 @@ import { DuncitErrorBoundary } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
 import { ENV_CATEGORIES, type EnvCategoryDef } from '../queries';
 import EnvVariablesTab from '../EnvVariablesTab';
+import OpenAiSection from '../OpenAiSection';
 import PortalMappingTab from '../PortalMappingTab';
 import EnvSettingsTab from '../attempt-settings';
 import SecretWarning from '../access-gate/SecretWarning';
@@ -59,7 +60,7 @@ export default function EnvWorkspace() {
           counts={sections.countOf(category.category)}
         />
         {/* key: a new category is a fresh table, form and test drawer. */}
-        <EnvVariablesTab key={category.category} category={category.category} />
+        {category.category === 'OPENAI' ? <OpenAiSection /> : <EnvVariablesTab key={category.category} category={category.category} />}
       </>
     );
   } else {

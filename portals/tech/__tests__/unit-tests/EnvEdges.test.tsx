@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { makeEnvCategoryDef, makeEnvEntry, makeEnvFieldDef } from '../mocks/env-entry.mock';
 import ConfigField from '../../src/pages/environment/env-entry/ConfigField';
 import EnvEntriesTable from '../../src/pages/environment/EnvEntriesTable';
 import EnvEntryForm from '../../src/pages/environment/env-entry/env-entry.form';
 import { parseEnvImport } from '../../src/pages/environment/env-io';
+import { OPENAI_MODEL_OPTIONS } from '@duncit/shell';
+import { renderWithProviders } from '../testkit';
 
 describe('EnvEntriesTable / history action', () => {
   const fetchRows = async () => ({ rows: [makeEnvEntry({ id: 'a', name: 'Default A' })], total: 1 });
@@ -39,6 +41,33 @@ describe('EnvEntryForm / provider API link', () => {
 
     render(<EnvEntryForm open def={makeEnvCategoryDef()} initial={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
     expect(screen.queryByRole('link', { name: /API documentation/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('EnvEntryForm / the OpenAI model', () => {
+  const options = {
+    request: { query: OPENAI_MODEL_OPTIONS, variables: { kind: 'CHAT' as const } },
+    result: { data: { openAiModelOptions: { __typename: 'OpenAiModelOptions', kind: 'CHAT', default_model: 'gpt-6-luna', options: [] } } },
+    maxUsageCount: 5,
+  };
+  const fields = [makeEnvFieldDef({ name: 'model', label: 'Model' }), makeEnvFieldDef({ name: 'base_url', label: 'Base URL' })];
+
+  it('is picked from the models switched on, starting on the default', async () => {
+    renderWithProviders(<EnvEntryForm open def={makeEnvCategoryDef({ category: 'OPENAI', label: 'OpenAI', fields })} initial={null} onSubmit={vi.fn()} onClose={vi.fn()} />, { mocks: [options] });
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Model' })).toHaveValue('Default (gpt-6-luna)'));
+    expect(screen.getByRole('textbox', { name: 'Base URL' })).toBeInTheDocument();
+  });
+
+  it('shows the model an entry already names', async () => {
+    const initial = makeEnvEntry({ category: 'OPENAI', config: [{ __typename: 'EnvConfigPair', key: 'model', value: 'gpt-6.2-sol' }] });
+    renderWithProviders(<EnvEntryForm open def={makeEnvCategoryDef({ category: 'OPENAI', label: 'OpenAI', fields })} initial={initial} onSubmit={vi.fn()} onClose={vi.fn()} />, { mocks: [options] });
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Model' })).toHaveValue('gpt-6.2-sol'));
+  });
+
+  it('stays a plain field for any other provider', () => {
+    renderWithProviders(<EnvEntryForm open def={makeEnvCategoryDef({ category: 'GEMINI', label: 'Gemini', fields })} initial={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.queryByRole('combobox', { name: 'Model' })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Model' })).toBeInTheDocument();
   });
 });
 

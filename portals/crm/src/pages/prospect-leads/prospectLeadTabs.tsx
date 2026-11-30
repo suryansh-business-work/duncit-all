@@ -20,6 +20,7 @@ import { remindersTab } from '../../components/reminders-tab/remindersTab';
 import ExternalLink from '../../components/ExternalLink';
 import DynamicValuesView from '../../components/DynamicValuesView';
 import type { LeadTab } from '../../components/LeadTabs';
+import { leadCampaignsTab } from '../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../components/leadServicesTab';
 import { leadSocialTab } from '../../components/leadSocialTab';
 import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
@@ -128,6 +129,7 @@ export function buildProspectLeadTabs(
       icon: <EventNoteIcon fontSize="small" />,
       render: () => <ManualLogsTab entityType={entity} entityId={lead.id} activities={lead.activity_log} />,
     },
+    leadCampaignsTab(entity, lead.id, t),
     {
       value: 'communications',
       label: t('crm.common.communications'),

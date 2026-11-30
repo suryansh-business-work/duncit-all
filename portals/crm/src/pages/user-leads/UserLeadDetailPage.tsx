@@ -4,12 +4,14 @@ import { useNavigate, useParams } from 'react-router';
 import { Box, Stack } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { DuncitButton } from '@duncit/buttons';
+import { CampaignHistory } from '@duncit/campaign-history';
 import { notifySuccess } from '@duncit/dialogs';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
 import { BackHeader, QueryGuard } from '@duncit/ui';
 import { waPersonName } from '@duncit/utils';
+import { leadCampaignSource } from '../../api/leadCampaigns.gql';
 import { reasonText } from '../../components/wa-shared/reasonText';
 import { useWaAction } from '../../components/wa-shared/useWaAction';
 import WaConversation from '../../components/wa-shared/WaConversation';
@@ -22,7 +24,7 @@ import { isOptedOut } from './detail/leadRules';
 import OverviewTab from './detail/OverviewTab';
 import { WA_LEAD_DETAIL, WA_LEAD_INSIGHT, type LeadDetail, type LeadInsight } from './waLeads.gql';
 
-type Tab = 'overview' | 'messages' | 'insight' | 'edit' | 'chats';
+type Tab = 'overview' | 'messages' | 'insight' | 'campaigns' | 'edit' | 'chats';
 const PREFIX = 'wa-lead';
 
 function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: () => void }>) {
@@ -35,6 +37,7 @@ function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
       { value: 'overview', label: t('crmWaLeads.detail.tabOverview') },
       { value: 'messages', label: t('crmWaLeads.detail.messages') },
       { value: 'insight', label: t('crmWaLeads.detail.tabInsight') },
+      { value: 'campaigns', label: t('crm.common.campaigns') },
       { value: 'edit', label: t('shell.common.edit') },
       { value: 'chats', label: t('socialChats.tab') },
     ],
@@ -69,6 +72,7 @@ function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
             onUse={takeReply}
           />
         )}
+        {tabs.value === 'campaigns' && <CampaignHistory source={leadCampaignSource('WA_USER_LEAD', lead.id)} />}
         {tabs.value === 'edit' && <EditTab lead={lead} onChanged={onChanged} />}
         {tabs.value === 'chats' && <SocialChatsSection subject="WA_LEAD" id={lead.id} />}
       </Box>

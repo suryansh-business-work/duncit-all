@@ -1,7 +1,7 @@
 import { mountPortal } from '@duncit/shell';
 import { createSessionUserLoader } from '@duncit/user-context';
 import { logs } from '@duncit/logs';
-import { CRM_BUNDLE, CRM_WA_BUNDLE, CRM_WA_GEN_BUNDLE, CRM_WA_LEADS_BUNDLE, SOCIAL_CHATS_BUNDLE, flattenCatalogue } from '@duncit/app-settings';
+import { CAMPAIGN_HISTORY_BUNDLE, CRM_BUNDLE, CRM_WA_BUNDLE, CRM_WA_GEN_BUNDLE, CRM_WA_LEADS_BUNDLE, SOCIAL_CHATS_BUNDLE, flattenCatalogue } from '@duncit/app-settings';
 import { urlConfigs } from './config/url-configs';
 import { apolloClient } from './apollo';
 import { appConfig } from './config/app-config';
@@ -20,6 +20,7 @@ mountPortal({
 
   i18nFallback: {
     ...flattenCatalogue(CRM_BUNDLE),
+    ...flattenCatalogue(CAMPAIGN_HISTORY_BUNDLE),
     ...flattenCatalogue(CRM_WA_BUNDLE),
     ...flattenCatalogue(CRM_WA_GEN_BUNDLE),
     ...flattenCatalogue(CRM_WA_LEADS_BUNDLE),

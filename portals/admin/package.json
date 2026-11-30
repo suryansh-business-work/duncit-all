@@ -25,6 +25,7 @@
     "@duncit/auth-tokens": "workspace:*",
     "@duncit/auto-pods": "workspace:*",
     "@duncit/buttons": "workspace:*",
+    "@duncit/campaign-history": "workspace:*",
     "@duncit/category": "workspace:*",
     "@duncit/challenges": "workspace:*",
     "@duncit/club-form": "workspace:*",

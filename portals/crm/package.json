@@ -30,6 +30,7 @@
     "@duncit/ai-monitoring": "workspace:*",
     "@duncit/app-settings": "workspace:*",
     "@duncit/buttons": "workspace:*",
+    "@duncit/campaign-history": "workspace:*",
     "@duncit/dashboard": "workspace:*",
     "@duncit/datetime": "workspace:*",
     "@duncit/dialogs": "workspace:*",

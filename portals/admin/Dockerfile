@@ -87,6 +87,7 @@ COPY packages/brand/package.json ./packages/brand/
 COPY packages/communication/package.json ./packages/communication/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
+COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/verification/package.json ./packages/verification/
 COPY packages/entity-consoles/package.json ./packages/entity-consoles/
 COPY packages/venue-food/package.json ./packages/venue-food/

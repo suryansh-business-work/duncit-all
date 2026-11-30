@@ -12,6 +12,7 @@ import type { VenueLead } from '../../../api/crm.types';
 import { LeadDetailCard, LeadDetailRow } from '../../../components/LeadDetailCard';
 import ContactsTab from '../../../components/contacts-tab';
 import type { LeadTab } from '../../../components/LeadTabs';
+import { leadCampaignsTab } from '../../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../../components/leadServicesTab';
 import { leadSocialTab } from '../../../components/leadSocialTab';
 import { leadMediaTab } from '../../../components/lead-media/leadMediaTab';
@@ -126,6 +127,8 @@ export function buildVenueLeadTabs({ lead, t, navigate, followUpLabel }: BuildAr
         <ManualLogsTab entityType="VENUE_LEAD" entityId={lead.id} activities={lead.activity_log} />
       ),
     },
+
+    leadCampaignsTab('VENUE_LEAD', lead.id, t),
 
     {
       value: 'communications',

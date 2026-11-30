@@ -23,6 +23,7 @@ import DeleteUserDialog from './DeleteUserDialog';
 import UserHealthSection from './UserHealthSection';
 import UserVerificationsSection from './UserVerificationsSection';
 import UserSurveysSection from './UserSurveysSection';
+import UserCampaignsSection from './UserCampaignsSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
 import UserFinanceSection from './UserFinanceSection';
 import UserShopOrders from './UserShopOrders';
@@ -120,6 +121,7 @@ export default function UserDetailsPage() {
             label: t('admin.tabs.callEmailLogs'),
             content: <ContactActionsSection userId={userId} refreshToken={contactRefresh} />,
           },
+          { value: 'campaigns', label: t('admin.tabs.campaigns'), content: <UserCampaignsSection userId={userId} /> },
           {
             value: 'payment-refund-logs',
             label: t('admin.tabs.paymentRefundLogs'),

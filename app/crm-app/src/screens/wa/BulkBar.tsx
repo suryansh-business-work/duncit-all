@@ -24,6 +24,8 @@ interface Props {
   selection: Pick<Selection, 'all' | 'count' | 'total' | 'selectAll' | 'clear'>;
   /** Left out when a list has no "all matching". */
   selectAllLabel?: string;
+  /** Left out when rows cannot be picked by number. */
+  selectRows?: { label: string; onPress: () => void };
   clearLabel: string;
   actions: readonly BulkAction[];
   /** Why one of the actions is off. */
@@ -37,6 +39,7 @@ export function BulkBar({
   status,
   selection,
   selectAllLabel,
+  selectRows,
   clearLabel,
   actions,
   note,
@@ -73,6 +76,15 @@ export function BulkBar({
             variant="ghost"
             size="sm"
             testID={`${testID}-all`}
+          />
+        ) : null}
+        {selectRows && total > 0 ? (
+          <DuncitButton
+            label={selectRows.label}
+            onPress={selectRows.onPress}
+            variant="ghost"
+            size="sm"
+            testID={`${testID}-rows`}
           />
         ) : null}
         {count > 0 ? (

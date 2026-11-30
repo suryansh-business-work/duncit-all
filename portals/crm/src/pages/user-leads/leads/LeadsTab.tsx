@@ -8,7 +8,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { waRuleCount } from '@duncit/utils';
 import WaAiTaggingBar from '../../../components/wa-shared/WaAiTagging';
-import DeleteLeadsDialog from '../DeleteLeadsDialog';
+import DeleteLeadsDialog, { type DeleteRows } from '../DeleteLeadsDialog';
 import FilterDrawer from '../filter/FilterDrawer';
 import FilterSummary from '../filter/FilterSummary';
 import LeadsTable from '../LeadsTable';
@@ -18,10 +18,11 @@ import BulkEditDialog from './BulkEditDialog';
 import LeadBulkBar from './LeadBulkBar';
 import { quickAllowed } from './leadsView';
 import LeadsToolbar from './LeadsToolbar';
+import SelectRowsDialog from './SelectRowsDialog';
 import QuickChips from './QuickChips';
 import { useLeadsTab } from './useLeadsTab';
 
-type Panel = 'filter' | 'edit' | 'send' | null;
+type Panel = 'filter' | 'edit' | 'send' | 'rows' | null;
 
 /** The leads table with its advanced filter, quick chips and what can be done with many leads at once. */
 export default function LeadsTab({ onChanged }: Readonly<{ onChanged: () => void }>) {
@@ -31,6 +32,12 @@ export default function LeadsTab({ onChanged }: Readonly<{ onChanged: () => void
   const { view, picked, tagging } = tab;
   const [panel, setPanel] = useState<Panel>(null);
   const [deleteIds, setDeleteIds] = useState<string[]>([]);
+  const [deleteRows, setDeleteRows] = useState<DeleteRows | null>(null);
+  // Ticked rows go by id; a row range or "all matching" goes as the selection itself.
+  const askDelete = () => {
+    if (picked.range || picked.all) setDeleteRows({ selection: picked.selection, count: picked.count });
+    else setDeleteIds(picked.ids);
+  };
   const close = () => setPanel(null);
 
   const onEdit = useCallback((lead: LeadRow) => navigate(`/user-leads/${lead.id}?selectedtab=edit`), [navigate]);
@@ -68,7 +75,8 @@ export default function LeadsTab({ onChanged }: Readonly<{ onChanged: () => void
         onTag={() => fireAndForget(tagging.start({ mode: 'LEADS', selection: picked.selection }), logs.portal.crm, 'WaLeads', 'tag')}
         onSend={() => setPanel('send')}
         onExport={() => fireAndForget(tab.exportView(), logs.portal.crm, 'WaLeads', 'export')}
-        onDelete={() => setDeleteIds(picked.ids)}
+        onDelete={askDelete}
+        onSelectRows={() => setPanel('rows')}
       />
       <LeadsTable
         fetchRows={tab.fetchRows}
@@ -113,9 +121,14 @@ export default function LeadsTab({ onChanged }: Readonly<{ onChanged: () => void
           navigate(`/user-leads/broadcasts/${id}`);
         }}
       />
+      <SelectRowsDialog open={panel === 'rows'} total={picked.total} onClose={close} onSelect={picked.selectRows} />
       <DeleteLeadsDialog
         ids={deleteIds}
-        onClose={() => setDeleteIds([])}
+        rows={deleteRows}
+        onClose={() => {
+          setDeleteIds([]);
+          setDeleteRows(null);
+        }}
         onDeleted={(count) => {
           notifySuccess(t('crmWaLeads.table.deleted', { count }));
           picked.clear();

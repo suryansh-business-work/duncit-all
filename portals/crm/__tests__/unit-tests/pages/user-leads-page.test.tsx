@@ -7,7 +7,7 @@ import type { MockedResponse } from '@apollo/client/testing';
 import { logs } from '@duncit/logs';
 import type { WaSelection } from '@duncit/utils';
 import { WA_AI_JOB, WA_START_AI_TAGGING } from '@/components/wa-shared/waOps.gql';
-import { WA_CLEAN_DATA, WA_DELETE_USER_LEADS, WA_IMPORT_USER_LEADS, WA_LEAD_STATS } from '@/pages/tools/whatsapp/whatsappQueries';
+import { WA_CLEAN_DATA, WA_DELETE_SELECTED_USER_LEADS, WA_DELETE_USER_LEADS, WA_IMPORT_USER_LEADS, WA_LEAD_STATS } from '@/pages/tools/whatsapp/whatsappQueries';
 import CleanDataButton from '@/pages/user-leads/CleanDataButton';
 import UserLeadsPage from '@/pages/user-leads/UserLeadsPage';
 import { WA_BULK_UPDATE, WA_COUNT_LEADS, WA_EXPORT_LEADS, WA_LEADS_PAGE, type LeadRow } from '@/pages/user-leads/waLeads.gql';
@@ -223,7 +223,7 @@ describe('the bulk bar', () => {
       query: { search: null, filters: [], advanced: { match: 'ALL', rules: [{ field: 'has_replied', op: 'is_true' }], groups: [] }, list_id: 'm1' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'close send' }));
-    expect(bar().getByRole('button', { name: 'Delete' })).toBeDisabled();
+    expect(bar().getByRole('button', { name: 'Delete' })).toBeEnabled();
     fireEvent.click(bar().getByRole('button', { name: 'Clear selection' }));
     expect(bar().getByRole('status')).toHaveTextContent('Tick leads to act on them');
   });
@@ -309,6 +309,54 @@ describe('the bulk bar', () => {
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Deleted 2 leads.'));
     expect(deleted).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(bar().getByRole('status')).toHaveTextContent('Tick leads to act on them'));
+  });
+
+  it('deletes rows From to To of the view, counted in the order it shows', async () => {
+    const deleted = vi.fn(() => ({ data: { waDeleteSelectedUserLeads: 350 } }));
+    const selection = { query: { search: null, filters: [], advanced: null, list_id: null, sort_by: 'imported_at', sort_dir: 'desc' }, row_from: 51, row_to: 400 };
+    await renderPage([
+      leadsMock([leadRow()], 840),
+      { request: { query: WA_DELETE_SELECTED_USER_LEADS, variables: { selection, expected: 350 } }, result: deleted },
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Select rows' }));
+    const rows = within(await screen.findByRole('dialog', { name: 'Select rows' }));
+    expect(rows.getByText('Rows are counted in the order shown. This view has 840 rows.')).toBeInTheDocument();
+    fireEvent.change(rows.getByTestId('wa-row-from'), { target: { value: '51' } });
+    fireEvent.change(rows.getByTestId('wa-row-to'), { target: { value: '400' } });
+    fireEvent.click(rows.getByRole('button', { name: 'Select' }));
+    await waitFor(() => expect(bar().getByRole('status')).toHaveTextContent('350 selected: rows 51 to 400'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.click(bar().getByRole('button', { name: 'Delete' }));
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Delete 350 leads?' })).getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Deleted 350 leads.'));
+    expect(deleted).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(bar().getByRole('status')).toHaveTextContent('Tick leads to act on them'));
+  });
+
+  it('closes the row picker without picking', async () => {
+    await renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: 'Select rows' }));
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Select rows' })).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(bar().getByRole('status')).toHaveTextContent('Tick leads to act on them');
+  });
+
+  it('deletes every matching lead, and keeps the reason when the set changed meanwhile', async () => {
+    const reason = 'The selection now holds 841 leads, not 840. Nothing was deleted. Select the leads again.';
+    const selection = { all_matching: true, query: { search: null, filters: [], advanced: null, list_id: null } };
+    await renderPage([
+      leadsMock([leadRow()], 840),
+      { request: { query: WA_DELETE_SELECTED_USER_LEADS, variables: { selection, expected: 840 } }, result: { errors: [new GraphQLError(reason)] } },
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Select all 840 matching' }));
+    fireEvent.click(bar().getByRole('button', { name: 'Delete' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Delete 840 leads?' }));
+    fireEvent.click(dialog.getByRole('button', { name: 'Delete' }));
+    expect(await dialog.findByText(reason)).toBeInTheDocument();
+    expect(notifySuccess).not.toHaveBeenCalled();
+    fireEvent.click(dialog.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
   it('deletes one lead from its row, or leaves it', async () => {

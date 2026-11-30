@@ -197,6 +197,44 @@ describe('useLeadSelection', () => {
     expect(result.current.all).toBe(true);
   });
 
+  it('covers rows From to To, with the sort they are counted in', () => {
+    const { result } = renderHook(() => useLeadSelection(scope));
+    const untick = vi.fn();
+    result.current.clearRef.current = untick;
+    act(() => result.current.onQueryChange({ query: { ...query, sortBy: 'name', sortDir: 'asc' }, total: 840 }));
+    act(() => result.current.selectAll());
+    act(() => result.current.selectRows({ from: 51, to: 400 }));
+    expect(untick).toHaveBeenCalledTimes(1);
+    expect(result.current).toMatchObject({ all: false, count: 350, range: { from: 51, to: 400 } });
+    expect(result.current.selection).toEqual({
+      query: { ...leadsSetQuery(query, scope), sort_by: 'name', sort_dir: 'asc' },
+      row_from: 51,
+      row_to: 400,
+    });
+  });
+
+  it('keeps a row range over a page turn, and drops it for a new order or a tick', () => {
+    const { result } = renderHook(() => useLeadSelection(scope));
+    act(() => result.current.onQueryChange({ query, total: 840 }));
+    act(() => result.current.selectRows({ from: 1, to: 10 }));
+    act(() => result.current.onQueryChange({ query: { ...query, page: 3 }, total: 840 }));
+    act(() => result.current.onSelect([]));
+    expect(result.current.count).toBe(10);
+    act(() => result.current.onQueryChange({ query: { ...query, sortBy: 'name' }, total: 840 }));
+    expect(result.current).toMatchObject({ range: null, count: 0 });
+    act(() => result.current.selectRows({ from: 1, to: 10 }));
+    act(() => result.current.onSelect([leadRow()]));
+    expect(result.current).toMatchObject({ range: null, count: 1, selection: { ids: ['l1'] } });
+  });
+
+  it('lets "all matching" replace a row range', () => {
+    const { result } = renderHook(() => useLeadSelection(scope));
+    act(() => result.current.onQueryChange({ query, total: 840 }));
+    act(() => result.current.selectRows({ from: 1, to: 10 }));
+    act(() => result.current.selectAll());
+    expect(result.current).toMatchObject({ all: true, range: null, count: 840 });
+  });
+
   it('clears the ticks of the table too', () => {
     const { result } = renderHook(() => useLeadSelection(scope));
     const untick = vi.fn();

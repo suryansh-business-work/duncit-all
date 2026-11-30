@@ -9,6 +9,7 @@ import EditLeadDialog from '@/pages/user-leads/EditLeadDialog';
 import type { LeadIdentity } from '@/pages/user-leads/waLeads.gql';
 import {
   WA_CREATE_USER_LEAD,
+  WA_DELETE_SELECTED_USER_LEADS,
   WA_DELETE_USER_LEADS,
   WA_UPDATE_USER_LEAD,
 } from '@/pages/tools/whatsapp/whatsappQueries';
@@ -167,6 +168,17 @@ describe('DeleteLeadsDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onClose).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByText('You may not delete leads.')).toBeNull());
+  });
+
+  it('deletes a selection that is not ticked ids, telling the server how many were confirmed', async () => {
+    const onDeleted = vi.fn();
+    const rows = { selection: { query: {}, row_from: 1, row_to: 4 }, count: 4 };
+    withApollo(<DeleteLeadsDialog ids={[]} rows={rows} onClose={vi.fn()} onDeleted={onDeleted} />, [
+      { request: { query: WA_DELETE_SELECTED_USER_LEADS, variables: { selection: rows.selection, expected: 4 } }, result: { data: { waDeleteSelectedUserLeads: null } } },
+    ]);
+    const dialog = within(screen.getByRole('dialog', { name: 'Delete 4 leads?' }));
+    fireEvent.click(dialog.getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(onDeleted).toHaveBeenCalledWith(0));
   });
 
   it('closes on Cancel without deleting', () => {

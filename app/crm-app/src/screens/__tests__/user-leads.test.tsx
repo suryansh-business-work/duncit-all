@@ -411,13 +411,10 @@ describe('UserLeadsScreen — many leads at once', () => {
     expect(screen.queryByTestId('wa-ai-job')).toBeNull();
   });
 
-  it('deletes the ticked leads after a yes, never everyone at once', async () => {
+  it('deletes the ticked leads after a yes', async () => {
     answers.set(docs.CrmAppDeleteUserLeadsDocument, () => ({ waDeleteUserLeads: 2 }));
     renderWithTheme(<UserLeadsScreen />);
     await loaded();
-    await press('wa-leads-bar-all');
-    expect(screen.getByTestId('wa-leads-bar-delete')).toBeDisabled();
-    expect(screen.getByText(/All matching leads cannot be deleted at once/)).toBeOnTheScreen();
     await press('user-lead-row-u1-tick');
     await press('user-lead-row-u2-tick');
     await press('wa-leads-bar-delete');
@@ -426,6 +423,56 @@ describe('UserLeadsScreen — many leads at once', () => {
     expect(callsTo(docs.CrmAppDeleteUserLeadsDocument)[0]?.[1]).toEqual({ ids: ['u1', 'u2'] });
     expect(await screen.findByTestId('wa-leads-status')).toHaveTextContent(/Deleted 2 leads/);
     expect(screen.getByTestId('user-lead-row-u1-tick')).not.toBeChecked();
+  });
+
+  it('deletes every matching lead, telling the server how many were confirmed', async () => {
+    answers.set(docs.CrmAppDeleteSelectedUserLeadsDocument, () => ({
+      waDeleteSelectedUserLeads: 2,
+    }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('wa-leads-bar-all');
+    await press('wa-leads-bar-delete');
+    await press('wa-leads-delete-confirm');
+    const sent = callsTo(docs.CrmAppDeleteSelectedUserLeadsDocument)[0]?.[1] as {
+      selection: { all_matching?: boolean };
+      expected: number;
+    };
+    expect(sent.selection.all_matching).toBe(true);
+    // Every match, not only the rows the list has loaded.
+    expect(sent.expected).toBe(30);
+    expect(await screen.findByTestId('wa-leads-status')).toHaveTextContent(/Deleted 2 leads/);
+  });
+
+  it('selects rows From to To and deletes just those', async () => {
+    answers.set(docs.CrmAppDeleteSelectedUserLeadsDocument, () => ({
+      waDeleteSelectedUserLeads: 1,
+    }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('wa-leads-bar-rows');
+    fireEvent.changeText(screen.getByTestId('wa-row-from'), '2');
+    fireEvent.changeText(screen.getByTestId('wa-row-to'), '2');
+    await press('wa-row-apply');
+    expect(await screen.findByTestId('wa-leads-bar-status')).toHaveTextContent('Row 2 selected');
+    await press('wa-leads-bar-delete');
+    await press('wa-leads-delete-confirm');
+    expect(callsTo(docs.CrmAppDeleteSelectedUserLeadsDocument)[0]?.[1]).toMatchObject({
+      selection: { row_from: 2, row_to: 2 },
+      expected: 1,
+    });
+  });
+
+  it('refuses rows the view does not have, and closes without picking', async () => {
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('wa-leads-bar-rows');
+    fireEvent.changeText(screen.getByTestId('wa-row-from'), '1');
+    fireEvent.changeText(screen.getByTestId('wa-row-to'), '99');
+    await press('wa-row-apply');
+    expect(await screen.findByText(/The last row of this view is/)).toBeOnTheScreen();
+    await press('wa-rows-sheet-close');
+    expect(screen.queryByTestId('wa-row-from')).toBeNull();
   });
 
   it('keeps the dialog with the reason when a delete fails', async () => {

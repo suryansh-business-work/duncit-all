@@ -114,6 +114,12 @@ export const CrmAppDeleteUserLeadsDocument = gql(`
   }
 `);
 
+export const CrmAppDeleteSelectedUserLeadsDocument = gql(`
+  mutation CrmAppDeleteSelectedUserLeads($selection: WaSelectionInput!, $expected: Int!) {
+    waDeleteSelectedUserLeads(selection: $selection, expected: $expected)
+  }
+`);
+
 export const CrmAppCleanUserLeadsDocument = gql(`
   mutation CrmAppCleanUserLeads {
     waCleanData { removed_invalid removed_duplicates removed_contacts remaining }

@@ -12,14 +12,23 @@ interface Props {
   tagging: AiTagging;
   onEdit: () => void;
   onDelete: () => void;
+  onSelectRows: () => void;
 }
 
-/** What can be done with the ticked leads, or with every lead the view matches. */
-export function LeadsBulkBar({ picked, tagging, onEdit, onDelete }: Readonly<Props>) {
+/** What can be done with the ticked leads, a range of rows, or every lead the view matches. */
+export function LeadsBulkBar({ picked, tagging, onEdit, onDelete, onSelectRows }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const { count, all, total } = picked;
+  const { count, range, total } = picked;
   if (total === 0) return null;
+  const selected = () => {
+    if (range)
+      return t('crmWaLeads.bulk.rowsSelected', {
+        count,
+        vars: { from: range.from, to: range.to },
+      });
+    return count === 0 ? t('crmWaLeads.bulk.none') : t('crmWaLeads.bulk.selected', { count });
+  };
   const tag = () =>
     fireAndForget(
       tagging.start({ mode: 'LEADS', selection: picked.input() }),
@@ -48,20 +57,18 @@ export function LeadsBulkBar({ picked, tagging, onEdit, onDelete }: Readonly<Pro
       label: t('shell.common.delete'),
       icon: 'delete',
       onPress: onDelete,
-      // All matching cannot be deleted at once; the bar says so.
-      disabled: all,
       danger: true,
     },
   ];
   return (
     <BulkBar
       label={t('crmWaLeads.bulk.label')}
-      status={count === 0 ? t('crmWaLeads.bulk.none') : t('crmWaLeads.bulk.selected', { count })}
+      status={selected()}
       selection={picked}
       selectAllLabel={t('crmWaLeads.bulk.selectAll', { count: total })}
+      selectRows={{ label: t('crmWaLeads.bulk.selectRows'), onPress: onSelectRows }}
       clearLabel={t('crmWaLeads.bulk.clear')}
       actions={actions}
-      note={all ? t('crmWaLeads.bulk.deleteTicked') : undefined}
       testID="wa-leads-bar"
     />
   );

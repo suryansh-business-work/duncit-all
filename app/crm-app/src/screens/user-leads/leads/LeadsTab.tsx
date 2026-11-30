@@ -20,8 +20,9 @@ import { DeleteLeadsDialog } from './DeleteLeadsDialog';
 import { LeadRow } from './LeadRow';
 import { LeadsBulkBar } from './LeadsBulkBar';
 import { LeadsTools } from './LeadsTools';
+import { SelectRowsSheet } from './SelectRowsSheet';
 
-type Panel = 'filter' | 'edit' | 'delete' | null;
+type Panel = 'filter' | 'edit' | 'delete' | 'rows' | null;
 const SCOPE = 'crm-app/UserLeads';
 
 interface Props {
@@ -118,7 +119,18 @@ export function LeadsTab({ top, onChanged }: Readonly<Props>) {
         tagging={tagging}
         onEdit={() => setPanel('edit')}
         onDelete={() => setPanel('delete')}
+        onSelectRows={() => setPanel('rows')}
       />
+      {panel === 'rows' ? (
+        <SelectRowsSheet
+          total={picked.total}
+          onClose={close}
+          onSelect={(next) => {
+            picked.selectRows(next);
+            close();
+          }}
+        />
+      ) : null}
       {panel === 'filter' ? (
         <FilterSheet
           filter={filter}
@@ -144,6 +156,9 @@ export function LeadsTab({ top, onChanged }: Readonly<Props>) {
       {panel === 'delete' ? (
         <DeleteLeadsDialog
           ids={picked.ids}
+          rows={
+            picked.range || picked.all ? { selection: picked.input(), count: picked.count } : null
+          }
           onClose={close}
           onDeleted={(deleted) => {
             picked.clear();

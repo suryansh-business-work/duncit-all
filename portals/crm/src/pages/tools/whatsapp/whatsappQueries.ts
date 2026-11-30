@@ -241,6 +241,12 @@ export const WA_DELETE_USER_LEADS = gql`
   }
 `;
 
+export const WA_DELETE_SELECTED_USER_LEADS = gql`
+  mutation WaDeleteSelectedUserLeads($selection: WaSelectionInput!, $expected: Int!) {
+    waDeleteSelectedUserLeads(selection: $selection, expected: $expected)
+  }
+`;
+
 export const WA_IMPORT_USER_LEADS = gql`
   mutation WaImportUserLeads($file_base64: String!) {
     waImportUserLeads(file_base64: $file_base64) {

@@ -1955,7 +1955,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         description: 'The server gate, whatever the client shows.',
         steps: [
           ['Call moveCrmLeads with a MARKETING_MANAGER or CITY_ADMIN token', 'Access Denied (FORBIDDEN)'],
-          ['Open marketing.duncit.com/tools/move-leads', 'The Marketing dashboard opens; its sidebar has no Tools'],
+          ['Open marketing.duncit.com/tools/move-leads', 'The Marketing dashboard opens; its Tools section holds only Links'],
           ['In the Duncit CRM app open More > Tools > Move leads', 'The same form, list, confirm and result as the portal'],
         ],
       },
@@ -2780,7 +2780,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Sign in to marketing.duncit.com with an account lacking MARKETING_MANAGER', 'The shell refuses access and no marketing page renders'],
           ['Call reviewAdRequest with a CITY_ADMIN token', 'FORBIDDEN — ad review allows only SUPER_ADMIN and MARKETING_MANAGER'],
-          ['Sign in with a MARKETING_MANAGER account', 'The Dashboard opens with the grouped nav Overview (Dashboard, My Tasks, Approvals, Activity), Social media (Accounts), Publishing (Calendar), Campaigns (Email, Target Audience, Notifications, App Popups, Status, Mail Preferences, Occasions, Coupons, Short Links, External Links, Ads), Analytics (Member contacts) and Settings (Integrations); Settings is hidden from anyone without SUPER_ADMIN or MARKETING_MANAGER'],
+          ['Sign in with a MARKETING_MANAGER account', 'The Dashboard opens with the grouped nav Overview (Dashboard, My Tasks, Approvals, Activity), Social media (Accounts), Publishing (Calendar), Campaigns (Emails, Notifications, App Popups, Custom Status, Audiences), Ads (Ads Approval, Live Ads, Ads Settings), Tools > Links (Short Links, External Links), Analytics (Member contacts), Settings (Integrations) and Occasions at the bottom; Settings is hidden from anyone without SUPER_ADMIN or MARKETING_MANAGER'],
         ],
       },
       {
@@ -2800,36 +2800,62 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Target Audience',
-    description: 'Saved audience lists built from filters, with hand-picked additions and removals, at /audience.',
+    name: 'Marketing: Audiences',
+    description:
+      'Campaigns > Audiences at /audience: In-App lists of Duncit accounts and CRM lists of leads, how each updates after it is saved (Live, Fixed, or Live, add only), fixed copies, and sending an email or a WhatsApp message to a CRM list. A CRM list needs SUPER_ADMIN, MARKETING_MANAGER or CRM_MANAGER; its contacts are masked unless the viewer is SUPER_ADMIN or CRM_MANAGER.',
     sub_flows: [
       {
-        name: 'Create an audience list',
-        description: 'Two-step create: choose the audience with filters, then name the list.',
+        name: 'Open the two kinds of audience',
+        description: 'The hub and the lists behind each card.',
         steps: [
-          ['Open /audience and click "Create list"', 'Navigates to /audience/new with a stepper "Choose the audience" > "Name the list" and a people count chip'],
+          ['Open Campaigns > Audiences as MARKETING_MANAGER', '/audience shows "Audiences" with two cards, "In-App Audience" and "CRM Audience", each with how many lists there are, "View lists" and "Create list"'],
+          ['Click "View lists" on "In-App Audience"', 'Navigates to /audience/in-app: the saved lists of accounts with List, Owner, People, Updates, Criteria and Created'],
+          ['Go back and click "View lists" on "CRM Audience"', 'Navigates to /audience/crm: the saved lists of leads with Leads, Updates and Lead types'],
+          ['Filter the Updates column by "Fixed"', 'Only the fixed lists are shown'],
+          ['Open the old address /audience/new', 'Redirects to /audience/in-app/new'],
+        ],
+      },
+      {
+        name: 'Create an In-App list',
+        description: 'Two-step create: choose the audience with filters, then name the list and how it updates.',
+        steps: [
+          ['On /audience/in-app click "Create list"', 'Navigates to /audience/in-app/new with a stepper "Choose the audience" > "Name the list" and a people count chip'],
           ['Apply filters (e.g. City, Age, Email verified)', 'The people table and the count chip update to the matching members'],
           ['Apply filters nobody matches', 'Table empty text "No one matches these filters."'],
-          ['Click Next', 'Step 2 shows List name, List description and List owner (defaults to you)'],
+          ['Click Next', 'Step 2 shows List name, List description, List owner (defaults to you) and "How this list updates" on Live, with "You cannot change this later."'],
           ['Submit with List name empty', 'Error "Give the list a name"'],
           ['Enter a 501-character description', 'Error "Keep the description under 500 characters"'],
-          ['Fill the name and click "Save list"', 'Toast "“<name>” saved" and navigates back to /audience with the new row'],
+          ['Fill the name and click "Save list"', 'Toast "“<name>” saved" and navigates back to /audience/in-app with the new row'],
         ],
       },
       {
         name: 'Leave the create page with filters applied',
         description: 'Unsaved filters ask before discarding.',
         steps: [
-          ['On /audience/new apply two filters and press Back', 'Confirm "Leave without saving?" — "You have 2 filters applied. Leaving now discards them and no list is created."'],
-          ['Click "Discard filters"', 'Navigates to /audience and no list is created'],
-          ['Open /audience/new with no filters and press Back', 'Navigates straight to /audience without a dialog'],
+          ['On /audience/in-app/new apply two filters and press Back', 'Confirm "Leave without saving?" — "You have 2 filters applied. Leaving now discards them and no list is created."'],
+          ['Click "Discard filters"', 'Navigates to /audience/in-app and no list is created'],
+          ['Open /audience/in-app/new with no filters and press Back', 'Navigates straight to /audience/in-app without a dialog'],
+          ['On /audience/crm/new pick a second lead type and press Back', 'Confirm "Leave without saving?" — "Leaving now discards these filters and no list is created."'],
+        ],
+      },
+      {
+        name: 'How a list updates after it is saved',
+        description: 'Live follows its filters, Fixed never changes, Live, add only gains and never loses.',
+        steps: [
+          ['Save the same filter three times, as Live, Fixed and "Live, add only"', 'All three hold the same people'],
+          ['Make another account match the filter and reload each list', 'It joins the Live list; it joins the add-only list on its next sync (at most ten minutes, and always before a send); the Fixed list is unchanged'],
+          ['Make an account that was in all three stop matching', 'It leaves the Live list only'],
+          ['Open the Fixed list', 'Chips "Fixed" and "Fixed on <date>", the size reads "<N> people", and there is no "Add user" and no Remove on any row'],
+          ['Call addAudienceListMembers or removeAudienceListMember on the Fixed list', 'BAD_USER_INPUT: "A fixed list never changes: nobody can be added or removed"'],
+          ['Open the add-only list', 'Chips "Live, add only" and "New matches last added <date>"; people can still be added and removed by hand, and a removed one stays out'],
+          ['Close an account that is in the Fixed list', 'It is no longer counted or sent to'],
         ],
       },
       {
         name: 'Add and remove members by hand',
-        description: 'Manual overrides on a saved list.',
+        description: 'Manual overrides on a saved In-App list that is not fixed.',
         steps: [
-          ['Click a list row on /audience', 'Navigates to /audience/:listId showing "Owned by <owner>", "<N> people right now" and a chip per filter (or "No filters — everyone")'],
+          ['Click a list row on /audience/in-app', 'Navigates to /audience/:listId showing "Owned by <owner>", "<N> people right now" and a chip per filter (or "No filters — everyone")'],
           ['Click "Add user"', 'Dialog "Add people to this list" with search "Search by name, email or phone" and "Whoever you pick stays in this list, whether or not they match its filters."'],
           ['Search a name that is not a candidate', '"No one matches that search." shows'],
           ['Tick two people', 'Footer reads "2 selected" and Add is enabled'],
@@ -2840,11 +2866,97 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
-        name: 'Delete an audience list',
-        description: 'Deleting a list does not touch the people in it.',
+        name: 'Duplicate a list as Fixed',
+        description: 'A copy of whoever a list of either kind holds right now; the original goes on as it was.',
         steps: [
-          ['Click Delete on a list row', 'Confirm "Delete this audience list?" — "“<name>” will be removed. The people in it are not affected — a list only stores filters."'],
+          ['Click "Duplicate as Fixed" on a list row', 'Dialog "Duplicate as a Fixed list" with the name "<name> (fixed)"; the list itself does not open'],
+          ['Clear the name and click "Duplicate"', 'Error "Give the copy a name"'],
+          ['Type a name and click "Duplicate"', 'Toast "“<name>” saved" and a new row with Updates "Fixed"'],
+          ['Open the copy', 'It holds exactly who the list held: people added by hand are in it, people removed by hand are not, and it keeps the filters it was built with'],
+          ['Make somebody new match the original', 'The original gains them and the copy does not'],
+        ],
+      },
+      {
+        name: 'Delete an audience list',
+        description: 'Deleting a list does not touch the people or the leads in it.',
+        steps: [
+          ['Click Delete on a list row', 'Confirm "Delete this audience list?" — "“<name>” will be removed. Nobody in it is affected."'],
           ['Click Delete', 'Toast "“<name>” deleted" and the row disappears'],
+        ],
+      },
+      {
+        name: 'Create a CRM list',
+        description: 'Lead types, groups of filters and a preview that follows them.',
+        steps: [
+          ['On /audience/crm click "Create list"', 'Navigates to /audience/crm/new: "Venue leads" is picked, "No filters: every lead of the types you picked is in the list." and the Preview counts and lists every venue lead'],
+          ['Unpick every lead type', '"Pick at least one lead type"; the preview reads "Finish the filters to see who they match."'],
+          ['Pick "Venue leads" and "Host leads", then "Add group"', 'Group 1 appears with an empty filter; Next says "Pick a filter"'],
+          ['Pick "City", "is any of" and two cities', 'After a short pause the counts (total, per lead type, with an email, with a phone or WhatsApp number, different email addresses) and the table show only those leads'],
+          ['Add a filter "Minimum capacity" "is at least" 50', 'Caption "Only narrows Venue leads. Other lead types are not affected."; the host leads in the preview stay'],
+          ['Add a second group with "Has an email" Yes and set "A lead has to match" to "any of them"', 'The preview grows to leads that match either group'],
+          ['Click Next, name the list, choose how it updates and "Save list"', 'Toast "“<name>” saved" and navigates to /audience/crm with the new row'],
+          ['Open the list', 'Chips for the lead types and for each group in words (e.g. "City is any of Pune, Goa and Minimum capacity is at least 50"), the same counts, and the leads'],
+        ],
+      },
+      {
+        name: 'CRM filters are refused when they cannot be answered',
+        description: 'The same rules on the form, on the API and through MCP; nothing is saved.',
+        steps: [
+          ['Choose "Created" "is between" with the later date first', '"Pick both dates, earliest first"'],
+          ['Choose "Near a place" with a distance of 0.4 km', '"Pick a city and a distance from 0.5 to 50 km"'],
+          ['Add ten groups', '"Add group" is disabled; twenty filters in a group disable "Add filter"'],
+          ['Call createCrmAudienceList with a field that does not exist', 'BAD_USER_INPUT: "Group 1, filter 1: that filter no longer exists"; no list is created'],
+          ['Call it with lead_types [] or with mode "SOMETIMES"', 'Refused; no list is created'],
+          ['Switch off a custom CRM field a saved list filters by', 'The list holds nobody through that filter, rather than everybody'],
+        ],
+      },
+      {
+        name: 'Contacts are masked and other roles are refused',
+        description: 'A marketer builds lists of leads without reading their contacts; a city admin has no CRM audience.',
+        steps: [
+          ['As MARKETING_MANAGER open a CRM list', 'Email reads like "a***@example.com" and Phone like "******3210"'],
+          ['As MARKETING_MANAGER search the leads for a full email address or number', 'No lead is found: the search reads name, city and area only'],
+          ['As SUPER_ADMIN or CRM_MANAGER open the same list', 'Email and Phone are shown in full'],
+          ['As CITY_ADMIN open /audience', '"Your account does not work with CRM leads, so CRM audiences are not available to you." instead of the CRM card'],
+          ['With that token call crmAudiencePreview, crmAudienceMembersTable, createCrmAudienceList, audienceListsTable(kind: CRM) or audienceList with a CRM list id', 'FORBIDDEN each time'],
+          ['With that token call audienceLists(kinds: [CRM])', 'An empty list'],
+          ['Point a notification, an app popup or a commission offer at a CRM list id', '"This list holds CRM leads, who have no Duncit account"; a popup shows to nobody'],
+        ],
+      },
+      {
+        name: 'A CRM list follows its leads',
+        description: 'Moved, deleted and edited leads.',
+        steps: [
+          ['Edit a lead so it no longer matches a Live list', 'It leaves the list'],
+          ['In CRM > Tools move a lead that a Fixed list holds to another lead type', 'The list still holds it, counted under its new type'],
+          ['Delete a lead that a Fixed list holds', 'It is no longer counted, listed or sent to'],
+        ],
+      },
+      {
+        name: 'Send an email to a CRM list',
+        description: 'One message per lead, with its own links and its own one-click unsubscribe.',
+        steps: [
+          ['As MARKETING_MANAGER open /campaigns/email/new and pick "Saved audience list"', 'CRM lists are offered as "<name> · <N> leads"'],
+          ['Pick a CRM list and click "Send Now"', 'The campaign starts as SENDING and goes on in the background; it becomes SENT with how many were accepted'],
+          ['Open the campaign', '"Who it was sent to" lists every lead with Status, Why, Opened and Clicked; the email is masked for a MARKETING_MANAGER'],
+          ['Look at a lead that opted out of marketing email', 'Status SKIPPED, "Every recipient opted out of marketing email"; nothing was sent to them'],
+          ['Use two leads with the same address, and one whose last email check was Invalid', 'The shared address is written to once and the invalid one not at all'],
+          ['Open and click a received email', 'Opened and Clicked are stamped on that lead only; the lead’s activity in the CRM shows the email'],
+          ['Click its unsubscribe link while signed out', 'The preferences page opens for that address without signing in'],
+          ['Restart the server while a campaign is SENDING', 'It carries on with the leads not written to yet; nobody gets it twice'],
+          ['As CITY_ADMIN send a campaign to a CRM list', 'FORBIDDEN, for a new campaign and for one already saved'],
+        ],
+      },
+      {
+        name: 'Send a WhatsApp message to a CRM list',
+        description: 'From communications.duncit.com/whatsapp; each number once, whatever way it was typed.',
+        steps: [
+          ['As COMMUNICATIONS_MANAGER start a send and set "Send to" to "Saved audience list"', 'CRM lists are offered as "<name> · <N> leads"; the number of messages counts only leads with a usable number'],
+          ['Send a template that uses {{first_name}} and {{city}}', 'Each is filled from the lead; a lead with no city is SKIPPED with "No value for {{city}}"'],
+          ['Use leads whose numbers are "9876500001", "+91 98765 00001" and "098765 00001"', 'One message goes to 919876500001'],
+          ['Look at a lead whose number opted out', 'SKIPPED, "Recipient opted out of marketing WhatsApp"'],
+          ['Correct the number of a lead that was skipped and click Retry', 'That lead is sent to; leads already reached and leads added since are not'],
+          ['As CITY_ADMIN send to a CRM list, or ask how many it reaches', 'FORBIDDEN'],
         ],
       },
     ],
@@ -3116,14 +3228,15 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Mail Preferences analytics',
-    description: 'Opt-out analytics at /campaigns/mail-preferences.',
+    name: 'Communications: Mail Preferences',
+    description: 'Opt-out analytics in the Communications console at /emails/mail-preferences.',
     sub_flows: [
       {
         name: 'Read opt-out analytics',
         description: 'KPIs, breakdowns and the change log.',
         steps: [
-          ['Open /campaigns/mail-preferences', 'Header "Mail Preference Analytics" with tiles People opted out, Fully opted out, Opt-outs and Came back'],
+          ['Open marketing.duncit.com/campaigns/mail-preferences', 'The browser is sent to the Communications console'],
+          ['Open /emails/mail-preferences', 'Header "Mail Preference Analytics" with tiles People opted out, Fully opted out, Opt-outs and Came back'],
           ['Change Range to "Last 7 days"', 'Opt-outs and Came back counts recompute for the range'],
           ['Read "By category" and "Where the change was made"', 'Per-category opted-out counts and per-surface counts; "No changes in this range." when empty'],
           ['Search "Every change, per user" by email', 'Rows for that person with Category, Action (Opted out / Opted back in), Made from and When'],
@@ -3169,9 +3282,19 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Coupons',
-    description: 'Global and pod-specific discount codes at /coupons and /coupons/:couponId (shared @duncit/coupons).',
+    name: 'Loyalty: Coupons',
+    description: 'Global and pod-specific discount codes in the Loyalty console at /coupons and /coupons/:couponId (shared @duncit/coupons).',
     sub_flows: [
+      {
+        name: 'Coupons moved out of Marketing',
+        description: 'Old Marketing bookmarks and the reading seat.',
+        steps: [
+          ['Open marketing.duncit.com/coupons', 'The line "This screen moved to the Loyalty console. Taking you there…" shows and the browser lands on loyalty.duncit.com/coupons'],
+          ['Open marketing.duncit.com/coupons/<id>', 'The same coupon opens in Loyalty'],
+          ['Sign in to Loyalty as LOYALTY_MANAGER and open Coupons', 'The table shows with "New coupon" and the row actions'],
+          ['Sign in to Loyalty as FINANCE_USER and open Coupons', 'The table and each coupon open, with no New, Edit or Delete'],
+        ],
+      },
       {
         name: 'Create a coupon',
         description: 'Coupon form validation and uniqueness.',

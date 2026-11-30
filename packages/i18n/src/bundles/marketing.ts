@@ -84,6 +84,12 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       failed: 'Failed',
       language: 'Language',
       location: 'Location',
+      // Coupons moved to Loyalty and Mail Preferences to Communications; an old
+      // bookmark is sent on with one of these lines showing meanwhile.
+      movedToCommunications: 'This screen moved to the Communications console. Taking you there…',
+      movedToLoyalty: 'This screen moved to the Loyalty console. Taking you there…',
+      openCommunications: 'Open it in the Communications console',
+      openLoyalty: 'Open it in the Loyalty console',
       people: 'People',
       placement: 'Placement',
       position: 'Position',
@@ -441,7 +447,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       previewImageInvalid: 'Use a full https:// image link',
     },
     /**
-     * Marketing > Status — the statuses Duncit itself publishes into the apps'
+     * Marketing > Custom Status — the statuses Duncit itself publishes into the apps'
      * status rail. The copy the APPS render lives in `mweb.status.*`, because
      * mWeb and native show the same three words (rule 27); these are the
      * console's own.
@@ -453,10 +459,10 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       chooseMedia: 'Choose image or video',
       cities: 'Cities',
       citiesHint: 'Only people browsing one of these cities see it',
-      createStatus: 'Create status',
+      createStatus: 'Create custom status',
       deleteConfirm: 'Delete “{title}”? It leaves the status rail immediately.',
-      deleteStatus: 'Delete status',
-      editStatus: 'Edit status',
+      deleteStatus: 'Delete custom status',
+      editStatus: 'Edit custom status',
       expired: 'Expired',
       expiresAt: 'Expires at',
       expiry: 'Expiry',
@@ -467,7 +473,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       global: 'Global',
       image: 'Image',
       intro:
-        'A Duncit status opens the status rail in the apps — an image or a short video, with an optional link to tap through.',
+        'A custom status opens the status rail in the apps — an image or a short video, with an optional link to tap through.',
       link: 'Tap-through link',
       linkHint: 'Optional — an in-app path like /pod-ideas, or an https:// link',
       linkInvalid: 'Use an https:// link or an in-app path like /pod-ideas',
@@ -475,11 +481,11 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       media: 'Media',
       mediaHint: 'Image up to {image} MB, video up to {video} MB',
       mediaInvalid: 'The media has to be an uploaded http(s) link',
-      mediaPickerTitle: 'Status media',
+      mediaPickerTitle: 'Custom status media',
       mediaRequired: 'Add an image or a video',
       mediaTooLong: 'That media link is too long — upload the file instead',
-      newStatus: 'New status',
-      noStatusesYet: 'No statuses yet',
+      newStatus: 'New custom status',
+      noStatusesYet: 'No custom statuses yet',
       off: 'Off',
       pickAnExpiryDate: 'Pick the date and time it expires',
       pickAtLeastOneCity: 'Pick at least one city',
@@ -489,8 +495,8 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       scope: 'Scope',
       searchPlaceholder: 'Search title or caption',
       selectedCities: 'Selected cities',
-      statusCreated: 'Status created',
-      statusUpdated: 'Status updated',
+      statusCreated: 'Custom status created',
+      statusUpdated: 'Custom status updated',
       titleHint: 'Only your team sees this — it names the status in this table',
       titleTooLong: 'Title must be 120 characters or fewer',
       titleTooShort: 'Title must be at least 2 characters',

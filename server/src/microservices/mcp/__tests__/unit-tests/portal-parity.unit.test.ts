@@ -201,6 +201,50 @@ describe('an operation lent to a connector', () => {
   });
 });
 
+/** The operations one screen's own folders send. */
+const operationsIn = (...sources: string[]) => [
+  ...new Set(sources.flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))),
+];
+const sharedWith = (connector: string) => CONSOLE_SHARED_FIELDS.find(([category]) => category === connector)?.[1] ?? new Set<string>();
+
+describe('a screen that moved to another console', () => {
+  it('Coupons: everything the screen does is on the Loyalty connector, and Loyalty is lent nothing else', () => {
+    // The package also holds the pod page's documents, which only that page sends.
+    const podPage = new Set(['QUERY:coupons', 'QUERY:couponsForPod', 'QUERY:couponsForPodTable']);
+    const operations = operationsIn('packages/coupons/src', 'portals/loyalty/src/pages/coupons').filter(
+      (operation) => !podPage.has(operation)
+    );
+    expect(operations).toEqual(expect.arrayContaining(['QUERY:couponsTable', 'MUTATION:createCoupon', 'MUTATION:deleteCoupon']));
+    const unreachable = operations.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !tool || !isListedOn(tool, 'loyalty');
+    });
+    expect(unreachable).toEqual([]);
+    expect([...sharedWith('loyalty')].filter((operation) => !operations.includes(operation))).toEqual([]);
+  });
+
+  it('Coupons: still Finance’s tools, still reached from the Finance connector', () => {
+    const tool = graphqlTools.get('MUTATION:createCoupon');
+    expect(tool && { category: tool.category, alsoIn: tool.alsoIn }).toEqual({ category: 'finance', alsoIn: ['loyalty'] });
+  });
+
+  it('Mail Preferences: both halves are on the Communications connector and no longer lent to Marketing', () => {
+    const operations = operationsIn('portals/communications/src/pages/mail-preferences-page').sort();
+    expect(operations).toEqual([
+      'QUERY:mailPreferenceAnalytics',
+      'QUERY:mailPreferenceLogDetail',
+      'QUERY:mailPreferenceLogsTable',
+      'QUERY:whatsappPreferenceLogDetail',
+      'QUERY:whatsappPreferenceLogsTable',
+    ]);
+    const listing = operations.map((operation) => {
+      const tool = graphqlTools.get(operation);
+      return [operation, Boolean(tool && isListedOn(tool, 'communications')), Boolean(tool && isListedOn(tool, 'marketing'))];
+    });
+    expect(listing).toEqual(operations.map((operation) => [operation, true, false]));
+  });
+});
+
 describe('a console-shared operation', () => {
   it('keeps its own name and category, and is listed on both connectors', () => {
     const popups = graphqlTools.get('QUERY:appPopupsTable');

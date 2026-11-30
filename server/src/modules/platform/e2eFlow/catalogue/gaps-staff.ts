@@ -4042,14 +4042,14 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Coupons',
+    name: 'Loyalty: Coupons',
     description:
       'Platform coupons.',
     sub_flows: [
       {
         name: 'Only coupon roles can create or edit coupons',
         description:
-          'coupon.resolver.ts ADMIN_RW = SUPER_ADMIN, CITY_ADMIN, ZONAL_ADMIN, FINANCE_MANAGER, MARKETING_MANAGER, with city/zone scope for CITY_ADMIN and ZONAL_ADMIN; venue food coupons use a separate venue-owner path.',
+          'coupon.resolver.ts ADMIN_RW = SUPER_ADMIN, CITY_ADMIN, ZONAL_ADMIN, FINANCE_MANAGER, MARKETING_MANAGER, LOYALTY_MANAGER (FINANCE_USER may read), with city/zone scope for CITY_ADMIN and ZONAL_ADMIN; venue food coupons use a separate venue-owner path.',
         steps: [
           [
             'As SUPPORT_USER, COMMUNICATIONS_MANAGER or VENUE_OWNER, call createCoupon',

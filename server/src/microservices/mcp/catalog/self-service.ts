@@ -54,8 +54,9 @@ const MEMBER_CATEGORY: McpCategoryKey = 'account';
  * Operations a console's own screens send whose module is filed under ANOTHER
  * console's category, keyed `QUERY:name` / `MUTATION:name`. The Marketing
  * console manages app popups, notifications, the status page, live ads and ad
- * approvals, mail-preference reports and store occasions, and reads lookups
- * (clubs, locations, categories, users); the Uploads console runs Upload
+ * approvals and store occasions, and reads lookups (clubs, locations,
+ * categories, users); the Loyalty console manages Finance's coupons; the
+ * Uploads console runs Upload
  * Settings, the Media Organizer and the upload operations, all Platform's.
  * Filed by module alone, its connector
  * could reach none of them, so an agent on the Marketing connector could not do
@@ -85,9 +86,6 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'MUTATION:updateAdPricing',
       // Email campaigns: the AI MJML writer.
       'MUTATION:aiCreateOrUpdateMjml',
-      // Mail preference analytics (Communications).
-      'QUERY:mailPreferenceAnalytics',
-      'QUERY:mailPreferenceLogsTable',
       // Occasions also set the e-commerce store's occasion skins.
       'QUERY:storeOccasions',
       'MUTATION:storeSaveOccasions',
@@ -108,6 +106,20 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'QUERY:clubs',
       'QUERY:categories',
       'QUERY:users',
+    ]),
+  ],
+  [
+    'loyalty',
+    new Set([
+      // Coupons moved here from Marketing; the module stays Finance's.
+      'QUERY:couponsTable',
+      'QUERY:coupon',
+      'QUERY:couponStats',
+      'QUERY:couponRedemptionsTable',
+      'QUERY:pods',
+      'MUTATION:createCoupon',
+      'MUTATION:updateCoupon',
+      'MUTATION:deleteCoupon',
     ]),
   ],
   [

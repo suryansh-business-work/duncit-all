@@ -13,6 +13,18 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  // Marketing > Status became Custom Status.
+  "marketing.status.createStatus": ["Create status"],
+  "marketing.status.deleteStatus": ["Delete status"],
+  "marketing.status.editStatus": ["Edit status"],
+  "marketing.status.intro": [
+    "A Duncit status opens the status rail in the apps — an image or a short video, with an optional link to tap through.",
+  ],
+  "marketing.status.mediaPickerTitle": ["Status media"],
+  "marketing.status.newStatus": ["New status"],
+  "marketing.status.noStatusesYet": ["No statuses yet"],
+  "marketing.status.statusCreated": ["Status created"],
+  "marketing.status.statusUpdated": ["Status updated"],
   // Gift cards became one design (no category themes), with quantity and printed delivery.
   "mweb.giftCards.sidebarBuyCaption": ["For a category or the Pod Shop"],
   "mweb.giftCards.howStep1": ["Pick a theme — any category, or the Pod Shop — choose an amount, and pay."],

@@ -3461,20 +3461,28 @@ export type AudienceInterestOption = {
 };
 
 /**
- * A saved Target Audience list. It stores the filter CRITERIA, not the people —
- * opening it re-runs them, so the membership and the count are always current
- * rather than a snapshot of the day it was built. People added by hand are
- * unioned on top of whoever the criteria match, and people removed by hand are
- * subtracted from that union.
+ * A saved audience list, of Duncit accounts or of CRM leads. A LIVE list stores
+ * the filter CRITERIA, not the people — opening it re-runs them, so the
+ * membership and the count are always current. A FIXED list holds whoever
+ * matched when it was saved, and a GROWING one everybody who ever has. On an
+ * IN_APP list people added by hand are unioned on top, and people removed by
+ * hand are subtracted; a FIXED list takes neither.
  */
 export type AudienceList = {
   __typename?: 'AudienceList';
   created_at?: Maybe<Scalars['String']['output']>;
+  crm_groups: Array<CrmAudienceGroup>;
+  /** CRM only: how the groups below are joined. */
+  crm_match: AudienceRuleMatch;
   description: Scalars['String']['output'];
   /** How many people were taken out of this list by hand. */
   excluded_member_count: Scalars['Int']['output'];
   filters: Array<AudienceListFilter>;
   id: Scalars['ID']['output'];
+  /** Who it holds. Lists saved before CRM audiences are IN_APP. */
+  kind: AudienceListKind;
+  /** CRM only. */
+  lead_types: Array<CrmEntityType>;
   /** How many people were added to this list by hand. */
   manual_member_count: Scalars['Int']['output'];
   /**
@@ -3482,6 +3490,9 @@ export type AudienceList = {
    * plus everyone added by hand. Somebody who is both is counted once.
    */
   member_count: Scalars['Int']['output'];
+  /** FIXED: when its members were taken. GROWING: when new matches were last added. Null on a LIVE list. */
+  members_synced_at?: Maybe<Scalars['String']['output']>;
+  mode: AudienceListMode;
   name: Scalars['String']['output'];
   owner: Scalars['String']['output'];
   owner_user_id?: Maybe<Scalars['ID']['output']>;
@@ -3508,12 +3519,30 @@ export type AudienceListFilterInput = {
 export type AudienceListInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   filters?: InputMaybe<Array<AudienceListFilterInput>>;
+  /** LIVE by default. It cannot be changed later. */
+  mode?: InputMaybe<AudienceListMode>;
   name: Scalars['String']['input'];
   owner: Scalars['String']['input'];
   /** The account behind the owner name, when picked from the portal-access list. */
   owner_user_id?: InputMaybe<Scalars['ID']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
 };
+
+/** Who a saved audience list holds. */
+export type AudienceListKind =
+  /** Leads worked in the CRM. */
+  | 'CRM'
+  /** Duncit accounts. */
+  | 'IN_APP';
+
+/** How a list's membership moves after it is saved. Never changes later. */
+export type AudienceListMode =
+  /** Whoever matched when it was saved: nobody joins or leaves. */
+  | 'FIXED'
+  /** New matches join and nobody ever leaves. */
+  | 'GROWING'
+  /** The filters re-run on every read: matches join, non-matches leave. */
+  | 'LIVE';
 
 /** Somebody who can open the Marketing portal, and so can own a list. */
 export type AudienceListOwner = {
@@ -3570,6 +3599,10 @@ export type AudienceMember = {
   whatsapp_reachable: Scalars['Boolean']['output'];
   zone?: Maybe<Scalars['String']['output']>;
 };
+
+export type AudienceRuleMatch =
+  | 'ALL'
+  | 'ANY';
 
 /** Server-side table page for the shared table engine (audienceTable). */
 export type AudienceTablePage = {
@@ -8959,6 +8992,130 @@ export type CrmAppSettings = {
    * turned it off. The CRM web portal always asks.
    */
   security_verification: Scalars['Boolean']['output'];
+};
+
+/** How big a CRM audience is, and how many of it can be written to. */
+export type CrmAudienceCounts = {
+  __typename?: 'CrmAudienceCounts';
+  by_type: Array<CrmAudienceTypeCount>;
+  total: Scalars['Int']['output'];
+  /** Different addresses, across every contact of every lead. */
+  unique_emails: Scalars['Int']['output'];
+  with_email: Scalars['Int']['output'];
+  with_whatsapp: Scalars['Int']['output'];
+};
+
+/** Which leads a CRM audience holds. */
+export type CrmAudienceDefinitionInput = {
+  /** At most 10 groups of at most 20 filters. None means every lead of those types. */
+  groups?: InputMaybe<Array<CrmAudienceGroupInput>>;
+  /** At least one of VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD, COMMUNITY_LEAD. */
+  lead_types: Array<CrmEntityType>;
+  /** How the groups are joined. ALL by default. */
+  match?: InputMaybe<AudienceRuleMatch>;
+};
+
+/** One thing a CRM audience can be filtered by. */
+export type CrmAudienceField = {
+  __typename?: 'CrmAudienceField';
+  /** The section it is shown under: CONTACT, EMAIL_QUALITY, CONSENT, PIPELINE, LOCATION, CATEGORY, QUALITY, ACTIVITY, DATES, ACCOUNT, CAMPAIGNS, CLEANUP, VENUE, HOST, CREATOR, COMMUNITY, ECOMM or CUSTOM. */
+  group: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  /** BOOLEAN, ENUM, TEXT, NUMBER, DATE, ACTIVITY, FOLLOW_UP or NEAR. */
+  kind: Scalars['String']['output'];
+  /** Only for a custom CRM field: its own label. */
+  label: Scalars['String']['output'];
+  /** The lead types that have it. Other types in the same list are not narrowed by it. */
+  lead_types: Array<CrmEntityType>;
+  /**
+   * What it can be asked. is_true/is_false take no value; in/not_in take values;
+   * contains/not_contains, gte, lte and the *_days ops take value; between takes
+   * two values (yyyy-MM-dd for dates); near takes values [city, area, km]; set,
+   * not_set, ever, never, today and overdue take none.
+   */
+  ops: Array<Scalars['String']['output']>;
+  options: Array<CrmAudienceFieldOption>;
+};
+
+export type CrmAudienceFieldOption = {
+  __typename?: 'CrmAudienceFieldOption';
+  /** The stored name. A fixed value's label is the value itself; '__none__' means nothing is set. */
+  label: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
+export type CrmAudienceGroup = {
+  __typename?: 'CrmAudienceGroup';
+  match: AudienceRuleMatch;
+  rules: Array<CrmAudienceRule>;
+};
+
+export type CrmAudienceGroupInput = {
+  /** ALL by default. */
+  match?: InputMaybe<AudienceRuleMatch>;
+  rules: Array<CrmAudienceRuleInput>;
+};
+
+/** One lead in a CRM audience. Email and phone are masked unless the viewer may read the CRM. */
+export type CrmAudienceLead = {
+  __typename?: 'CrmAudienceLead';
+  area: Scalars['String']['output'];
+  assigned_to: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_activity_at?: Maybe<Scalars['String']['output']>;
+  lead_source: Scalars['String']['output'];
+  lead_status: Scalars['String']['output'];
+  lead_type: CrmEntityType;
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  priority: Scalars['String']['output'];
+  quality_score?: Maybe<Scalars['Float']['output']>;
+};
+
+export type CrmAudienceLeadPage = {
+  __typename?: 'CrmAudienceLeadPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CrmAudienceLead>;
+  total: Scalars['Int']['output'];
+};
+
+export type CrmAudienceListInput = {
+  definition: CrmAudienceDefinitionInput;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** LIVE by default. It cannot be changed later. */
+  mode?: InputMaybe<AudienceListMode>;
+  name: Scalars['String']['input'];
+  owner: Scalars['String']['input'];
+  /** The account behind the owner name, when picked from the portal-access list. */
+  owner_user_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** One question of a CRM audience's filters. */
+export type CrmAudienceRule = {
+  __typename?: 'CrmAudienceRule';
+  field: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  value?: Maybe<Scalars['String']['output']>;
+  values: Array<Scalars['String']['output']>;
+};
+
+export type CrmAudienceRuleInput = {
+  /** A key from crmAudienceFields. */
+  field: Scalars['String']['input'];
+  /** One of that field's ops. */
+  op: Scalars['String']['input'];
+  value?: InputMaybe<Scalars['String']['input']>;
+  values?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type CrmAudienceTypeCount = {
+  __typename?: 'CrmAudienceTypeCount';
+  count: Scalars['Int']['output'];
+  lead_type: CrmEntityType;
 };
 
 export type CrmCallAction =
@@ -18801,7 +18958,7 @@ export type MailPreferenceCategoryStat = {
   opted_out_now: Scalars['Int']['output'];
 };
 
-/** One change to one category — the row the Marketing analytics table lists. */
+/** One change to one category — the row the Communications analytics table lists. */
 export type MailPreferenceLog = {
   __typename?: 'MailPreferenceLog';
   category: Scalars['String']['output'];
@@ -18810,12 +18967,34 @@ export type MailPreferenceLog = {
   /** true = they opted back in, false = they opted out. */
   enabled: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
+  /** Why, as a PreferenceOptOutReason key. Empty when they did not say. */
+  reason: Scalars['String']['output'];
+  reason_at?: Maybe<Scalars['String']['output']>;
+  ref_id: Scalars['String']['output'];
+  /** What the link they used was in: campaign, template, or empty. */
+  ref_kind: Scalars['String']['output'];
+  /** The campaign's name, or the template's slug. */
+  ref_name: Scalars['String']['output'];
   /** Where the change was made: MWEB, NATIVE, WEBSITE, PORTAL or SERVER. */
   source: Scalars['String']['output'];
   source_detail: Scalars['String']['output'];
+  /**
+   * What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, UNSUBSCRIBE_LINK,
+   * UNSUBSCRIBE_LINK_ALL or REPLY_KEYWORD. Empty on changes made before it was recorded.
+   */
+  trigger: Scalars['String']['output'];
   user_id?: Maybe<Scalars['ID']['output']>;
   /** The account behind the address, when there is one. Empty for a contact. */
   user_name: Scalars['String']['output'];
+};
+
+/** One change in full: where, how and why, what the person receives now, and everything else they changed. */
+export type MailPreferenceLogDetail = {
+  __typename?: 'MailPreferenceLogDetail';
+  /** Newest first, up to 100 changes by the same address, this one included. */
+  history: Array<MailPreferenceLog>;
+  log: MailPreferenceLog;
+  preference: MailPreference;
 };
 
 export type MailPreferenceLogTablePage = {
@@ -19600,6 +19779,30 @@ export type MarketingCampaignPreviewInput = {
   card_type?: InputMaybe<MarketingCampaignCardType>;
   mjml: Scalars['String']['input'];
   subject: Scalars['String']['input'];
+};
+
+/** One lead a campaign was sent to. The address is masked unless the viewer may read the CRM. */
+export type MarketingCampaignRecipient = {
+  __typename?: 'MarketingCampaignRecipient';
+  clicked_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  lead_id: Scalars['ID']['output'];
+  lead_type: CrmEntityType;
+  name: Scalars['String']['output'];
+  opened_at?: Maybe<Scalars['String']['output']>;
+  reason: Scalars['String']['output'];
+  /** SENDING, SENT, SKIPPED (opted out) or FAILED. */
+  status: Scalars['String']['output'];
+};
+
+export type MarketingCampaignRecipientPage = {
+  __typename?: 'MarketingCampaignRecipientPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<MarketingCampaignRecipient>;
+  total: Scalars['Int']['output'];
 };
 
 export type MarketingCampaignRender = {
@@ -21704,6 +21907,8 @@ export type Mutation = {
   createContract: Contract;
   createCoupon: Coupon;
   createCreatorLead: CreatorLead;
+  /** Save a list of CRM leads. */
+  createCrmAudienceList: AudienceList;
   createCrmCallPrompt: CrmCallPrompt;
   createCrmDynamicField: CrmDynamicField;
   createCrmEmailTemplate: CrmEmailTemplate;
@@ -22156,6 +22361,11 @@ export type Mutation = {
   dummyGiftCardCheckout: Payment;
   /** Standalone product-cart checkout via the dummy gateway. */
   dummyProductCheckout: Payment;
+  /**
+   * A FIXED copy of a list: whoever it holds right now, for good. The original
+   * is left as it is. Works for IN_APP and CRM lists alike.
+   */
+  duplicateAudienceListAsFixed: AudienceList;
   duplicateAutomationFlow: AutomationFlow;
   /** Copies a template (inactive) to adapt for another activity. */
   duplicateChallenge: Challenge;
@@ -22555,6 +22765,18 @@ export type Mutation = {
   muteChat: ChatMuteState;
   /** Buyer: the seller's tax invoice (PDF) for one of their own pod-shop orders, once its shipment is booked. */
   myProductOrderSellerInvoice: ShipmentFile;
+  /** The same from an unsubscribe link, with no sign-in. */
+  noteMailOptOutReasonByToken: Scalars['Boolean']['output'];
+  /**
+   * Why the signed-in person just opted out. Attached to the opt-outs they made
+   * in the last half hour; false when there is none.
+   */
+  noteMyMailOptOutReason: Scalars['Boolean']['output'];
+  /**
+   * Why the signed-in person just switched WhatsApp messages off. Attached to the
+   * opt-outs they made in the last half hour; false when there is none.
+   */
+  noteMyWhatsappOptOutReason: Scalars['Boolean']['output'];
   /**
    * Send the change notice on its own, without editing anything.
    *
@@ -23490,7 +23712,10 @@ export type Mutation = {
   setMyEcommBrandActive: EcommBrand;
   /** Persist the signed-in users language. Validated against active locales. */
   setMyLocale: User;
-  /** Switch one category on or off for the signed-in person. */
+  /**
+   * Switch one category on or off for the signed-in person. ref is the r of an
+   * unsubscribe link (campaign:<id> or template:<slug>), when they came from one.
+   */
   setMyMailPreference: MailPreference;
   /**
    * Turn one-time codes on or off for one channel.
@@ -25658,6 +25883,11 @@ export type MutationCreateCreatorLeadArgs = {
 };
 
 
+export type MutationCreateCrmAudienceListArgs = {
+  input: CrmAudienceListInput;
+};
+
+
 export type MutationCreateCrmCallPromptArgs = {
   input: CreateCrmCallPromptInput;
 };
@@ -26986,6 +27216,12 @@ export type MutationDummyProductCheckoutArgs = {
 };
 
 
+export type MutationDuplicateAudienceListAsFixedArgs = {
+  id: Scalars['ID']['input'];
+  name: Scalars['String']['input'];
+};
+
+
 export type MutationDuplicateAutomationFlowArgs = {
   id: Scalars['ID']['input'];
 };
@@ -27807,6 +28043,23 @@ export type MutationMuteChatArgs = {
 
 export type MutationMyProductOrderSellerInvoiceArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationNoteMailOptOutReasonByTokenArgs = {
+  e: Scalars['String']['input'];
+  reason: PreferenceOptOutReason;
+  t: Scalars['String']['input'];
+};
+
+
+export type MutationNoteMyMailOptOutReasonArgs = {
+  reason: PreferenceOptOutReason;
+};
+
+
+export type MutationNoteMyWhatsappOptOutReasonArgs = {
+  reason: PreferenceOptOutReason;
 };
 
 
@@ -29427,6 +29680,7 @@ export type MutationSetAiFeatureEnabledArgs = {
 
 export type MutationSetAllMyMailPreferencesArgs = {
   enabled: Scalars['Boolean']['input'];
+  ref?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -29677,6 +29931,7 @@ export type MutationSetMailPreferenceByTokenArgs = {
   category: Scalars['String']['input'];
   e: Scalars['String']['input'];
   enabled: Scalars['Boolean']['input'];
+  ref?: InputMaybe<Scalars['String']['input']>;
   t: Scalars['String']['input'];
 };
 
@@ -29709,6 +29964,7 @@ export type MutationSetMyLocaleArgs = {
 export type MutationSetMyMailPreferenceArgs = {
   category: Scalars['String']['input'];
   enabled: Scalars['Boolean']['input'];
+  ref?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -31057,6 +31313,7 @@ export type MutationUnpublishCmsPageArgs = {
 
 export type MutationUnsubscribeAllByTokenArgs = {
   e: Scalars['String']['input'];
+  ref?: InputMaybe<Scalars['String']['input']>;
   t: Scalars['String']['input'];
 };
 
@@ -39096,6 +39353,19 @@ export type PostalAddressInput = {
   state?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** Why somebody stopped a kind of message, when they chose to say. */
+export type PreferenceOptOutReason =
+  /** They never asked for these. */
+  | 'NEVER_ASKED'
+  /** Not useful to them. */
+  | 'NOT_RELEVANT'
+  /** Something else. */
+  | 'OTHER'
+  /** Privacy. */
+  | 'PRIVACY'
+  /** Too many messages. */
+  | 'TOO_MANY';
+
 export type PreviewVenueFoodCouponInput = {
   coupon_code: Scalars['String']['input'];
   /** Lets the per-person limit be checked before the order is placed. */
@@ -40248,9 +40518,13 @@ export type Query = {
   audienceListMembersTable: AudienceTablePage;
   /** Everybody who can open this portal — the assignable owners for a list. */
   audienceListOwners: Array<AudienceListOwner>;
-  /** Every saved list, for the audience dropdowns. Each carries its live reach. */
+  /**
+   * Every saved list, for the audience dropdowns. Each carries its live reach.
+   * Only IN_APP lists unless kinds names more: a CRM list can be sent an email or
+   * a WhatsApp message, and nothing that needs an account.
+   */
   audienceLists: Array<AudienceList>;
-  /** Saved Target Audience lists. */
+  /** Saved audience lists of one kind. IN_APP when left out. */
   audienceListsTable: AudienceListTablePage;
   /**
    * The marketing Target Audience list. Soft-deleted accounts are always
@@ -40609,6 +40883,16 @@ export type Query = {
   crmAppSettings: CrmAppSettings;
   /** Active CRM team members matching a name / email search — the Assigned To picker and @mentions. */
   crmAssignableUsers: Array<CrmStaffUser>;
+  /** How big a saved CRM list is, and how many of it can be written to. */
+  crmAudienceCounts: CrmAudienceCounts;
+  /** Everything a CRM audience can be filtered by, with the values each can be asked for. */
+  crmAudienceFields: Array<CrmAudienceField>;
+  /** The leads a saved CRM list holds now. */
+  crmAudienceMembersTable: CrmAudienceLeadPage;
+  /** How many leads a definition would hold, before it is saved. */
+  crmAudiencePreview: CrmAudienceCounts;
+  /** The leads a definition would hold, before it is saved. */
+  crmAudiencePreviewTable: CrmAudienceLeadPage;
   /** The configured Twilio caller-ID (From) number, shown on call dialogs. */
   crmCallFromNumber?: Maybe<Scalars['String']['output']>;
   crmCallPrompt?: Maybe<CrmCallPrompt>;
@@ -41154,6 +41438,8 @@ export type Query = {
   mailAutomationThreads: Array<MailAutomationThread>;
   /** Opt-outs and opt-ins over a window. Defaults to 30 days, capped at 365. */
   mailPreferenceAnalytics: MailPreferenceAnalytics;
+  /** One preference change in full. Null when it no longer exists. */
+  mailPreferenceLogDetail?: Maybe<MailPreferenceLogDetail>;
   /** Every preference change ever made, newest first. */
   mailPreferenceLogsTable: MailPreferenceLogTablePage;
   /**
@@ -41199,6 +41485,8 @@ export type Query = {
   /** One campaign in full, including its rendered HTML — powers the View dialog. */
   marketingCampaign: MarketingCampaign;
   marketingCampaignPreviewCards: Array<MarketingCampaignPreviewCard>;
+  /** What happened to each lead a campaign to a CRM audience was sent to. Empty for every other campaign. */
+  marketingCampaignRecipientsTable: MarketingCampaignRecipientPage;
   /** Every variable a campaign may use, with a live sample of its value. */
   marketingCampaignVariables: Array<MarketingCampaignVariable>;
   marketingCampaigns: Array<MarketingCampaign>;
@@ -42782,6 +43070,10 @@ export type Query = {
   whatsappDefaultMedia: WaDefaultMedia;
   /** One send attempt in full — the detail behind a row of the merged WhatsApp log. */
   whatsappMessageLog?: Maybe<WaMessageLogRow>;
+  /** One WhatsApp preference change in full. Null when it no longer exists. */
+  whatsappPreferenceLogDetail?: Maybe<WaPreferenceLogDetail>;
+  /** Every WhatsApp opt-out and opt-in, newest first. */
+  whatsappPreferenceLogsTable: WaPreferenceLogTablePage;
   /** Every automatic message, its switch, and what AiSensy holds for it. */
   whatsappScenarios: WaScenarioBoard;
   withdrawalMinimums: WithdrawalMinimums;
@@ -43112,7 +43404,13 @@ export type QueryAudienceListMembersTableArgs = {
 };
 
 
+export type QueryAudienceListsArgs = {
+  kinds?: InputMaybe<Array<AudienceListKind>>;
+};
+
+
 export type QueryAudienceListsTableArgs = {
+  kind?: InputMaybe<AudienceListKind>;
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -43911,6 +44209,28 @@ export type QueryCreatorLeadsTableArgs = {
 export type QueryCrmAssignableUsersArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryCrmAudienceCountsArgs = {
+  list_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCrmAudienceMembersTableArgs = {
+  list_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCrmAudiencePreviewArgs = {
+  definition: CrmAudienceDefinitionInput;
+};
+
+
+export type QueryCrmAudiencePreviewTableArgs = {
+  definition: CrmAudienceDefinitionInput;
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -45126,6 +45446,11 @@ export type QueryMailPreferenceAnalyticsArgs = {
 };
 
 
+export type QueryMailPreferenceLogDetailArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryMailPreferenceLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -45209,6 +45534,12 @@ export type QueryMarketingCampaignArgs = {
 
 export type QueryMarketingCampaignPreviewCardsArgs = {
   type: MarketingCampaignCardType;
+};
+
+
+export type QueryMarketingCampaignRecipientsTableArgs = {
+  campaign_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -48249,6 +48580,16 @@ export type QueryWebsiteUpcomingPodsArgs = {
 
 export type QueryWhatsappMessageLogArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryWhatsappPreferenceLogDetailArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWhatsappPreferenceLogsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -63031,6 +63372,46 @@ export type WaPreferenceCategory = {
   category: Scalars['String']['output'];
   enabled: Scalars['Boolean']['output'];
   required: Scalars['Boolean']['output'];
+};
+
+/** One switch a number flipped — the row of the WhatsApp half of Mail Preferences. */
+export type WaPreferenceLog = {
+  __typename?: 'WaPreferenceLog';
+  category: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  /** The number, digits only, with its country code. */
+  destination: Scalars['String']['output'];
+  /** true = switched back on. */
+  enabled: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  /** Why, as a PreferenceOptOutReason key. Empty when they did not say. */
+  reason: Scalars['String']['output'];
+  reason_at?: Maybe<Scalars['String']['output']>;
+  /** The surface the change was made from. Empty on changes made before it was recorded. */
+  source: Scalars['String']['output'];
+  source_detail: Scalars['String']['output'];
+  /** What the person did: SIGNUP, SETTINGS, SETTINGS_ALL or REPLY_KEYWORD. Empty when not recorded. */
+  trigger: Scalars['String']['output'];
+  user_id?: Maybe<Scalars['ID']['output']>;
+  /** The account behind the number, when there is one. */
+  user_name: Scalars['String']['output'];
+};
+
+/** One WhatsApp switch in full, with what the number receives now and everything else it changed. */
+export type WaPreferenceLogDetail = {
+  __typename?: 'WaPreferenceLogDetail';
+  /** Newest first, up to 100 changes by the same number, this one included. */
+  history: Array<WaPreferenceLog>;
+  log: WaPreferenceLog;
+  preference: WaPreference;
+};
+
+export type WaPreferenceLogTablePage = {
+  __typename?: 'WaPreferenceLogTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WaPreferenceLog>;
+  total: Scalars['Int']['output'];
 };
 
 /** What a WhatsApp message costs, by the category Meta bills on. */

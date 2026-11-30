@@ -41,7 +41,7 @@ import { sumBy } from './aggregates';
 
 const DASHBOARD = consoleLink('marketing', '/');
 const LINKS = consoleLink('marketing', '/short-links');
-const COUPONS = consoleLink('marketing', '/coupons');
+const COUPONS = consoleLink('loyalty', '/coupons');
 const WAITLIST = consoleLink('admin', '/location-subscriptions');
 
 /**

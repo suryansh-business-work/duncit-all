@@ -125,6 +125,8 @@ const OWN_ACCOUNT = [
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   'setMyMailPreference',
+  'noteMyMailOptOutReason',
+  'noteMyWhatsappOptOutReason',
   'setMyWhatsappPreference',
   'subscribeLocationLaunch',
   'dismissAppPopup',

@@ -865,6 +865,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appPopups: 'App Popups',
       appReleases: 'App Releases',
       approvals: 'Approvals',
+      audiences: 'Audiences',
       newChat: 'New Chat',
       chats: 'Chats',
       mediaManager: 'Media Manager',
@@ -955,6 +956,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       coupons: 'Coupons',
       createAd: 'Create Ad',
       createAds: 'Create Ads',
+      customStatus: 'Custom Status',
       creatorLeads: 'Creators Leads',
       clubAdmins: 'Club Admins',
       petStore: 'Pet Store',
@@ -1059,6 +1061,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       leaderboard: 'Leaderboard',
       leads: 'Leads',
       legal: 'Legal',
+      links: 'Links',
       liveAds: 'Live Ads',
       locales: 'Locales',
       locations: 'Locations',
@@ -1199,9 +1202,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       somethingForYou: 'Something for you',
       sosAlerts: 'SOS Alerts',
       startupDashboard: 'Startup Dashboard',
-      // Marketing > Status — the statuses Duncit publishes into the apps' rail.
-      // Distinct from `statusReports`, which is the incident page.
-      status: 'Status',
       statusReports: 'Status Reports',
       storeListing: 'Store Listing',
       releases: 'Releases',
@@ -1213,7 +1213,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       surveys: 'Surveys',
       system: 'System',
       systems: 'Systems',
-      targetAudience: 'Target Audience',
       tech: 'Tech',
       telemetry: 'Telemetry',
       telemetryLogs: 'Telemetry Logs',
@@ -1314,7 +1313,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
 
     /**
      * Discount codes — @duncit/coupons, rendered by the Admin console's
-     * /coupons page and by Marketing's per-pod offer codes. The shell's
+     * /coupons page and by the pods' per-pod offer codes. The shell's
      * namespace because both consoles ship it and neither owns it (rule 40).
      */
     coupons: {

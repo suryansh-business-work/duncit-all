@@ -10,7 +10,7 @@ const drawn = (ui: React.ReactElement): string => {
   const { container, unmount } = render(ui);
   const svg = container.querySelector('svg');
   expect(svg).toHaveAttribute('aria-hidden', 'true');
-  const mark = svg?.getAttribute('data-testid') ?? '';
+  const mark = svg?.dataset.testid ?? '';
   unmount();
   return mark;
 };

@@ -26,7 +26,7 @@ const everything: AudienceFilterState = Object.fromEntries(
 describe('a saved filter in words', () => {
   it('has a name of its own for every filter the sidebar can send', () => {
     const sent = buildFilters(everything);
-    expect(sent.length).toBe(37);
+    expect(sent).toHaveLength(37);
     const unnamed = sent.filter((f) => criterionLabel(t, { field: f.field, op: f.op, value: f.value ?? null, values: f.values ?? [] }).startsWith(f.field));
     expect(unnamed).toEqual([]);
     expect(new Set(sent.map((f) => f.field)).size).toBe(sent.length);
@@ -35,7 +35,7 @@ describe('a saved filter in words', () => {
   it('is asked of a field the server filters by', () => {
     const server = (name: string) => fs.readFileSync(path.resolve(process.cwd(), '../../server/src/modules/crm/marketing', name), 'utf8');
     const answered = server('audience.service.ts') + server('audience.account.ts') + server('audience.booking.ts');
-    const unanswered = buildFilters(everything).filter((f) => !new RegExp(`\\b${f.field}\\b['"]?\\s*[:,\\]]`).test(answered));
+    const unanswered = buildFilters(everything).filter((f) => !new RegExp(String.raw`\b${f.field}\b['"]?\s*[:,\]]`).test(answered));
     expect(unanswered.map((f) => f.field)).toEqual([]);
   });
 

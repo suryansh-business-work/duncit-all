@@ -59,8 +59,8 @@ export default function ReadCard({ insights }: Readonly<Props>) {
     try {
       await refresh();
       notifySuccess(t('marketing.campaigns.social.read.done'));
-    } catch (failure) {
-      notifyError(parseApiError(failure, t('marketing.campaigns.social.read.failed')));
+    } catch (error) {
+      notifyError(parseApiError(error, t('marketing.campaigns.social.read.failed')));
     }
   };
 

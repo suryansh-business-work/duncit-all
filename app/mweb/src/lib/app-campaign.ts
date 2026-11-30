@@ -48,10 +48,11 @@ export async function reportKeptClicks(): Promise<void> {
   if (!('caches' in globalThis)) return;
   try {
     const cache = await globalThis.caches.open(CLICKS_CACHE);
-    for (const kept of await cache.keys()) {
+    const tell = async (kept: Request) => {
       const campaignId = new URL(kept.url).searchParams.get(CAMPAIGN_PARAM);
       if (await reportAppCampaign({ channel: 'NOTIFICATION', campaignId, kind: 'CLICKED' })) await cache.delete(kept);
-    }
+    };
+    await Promise.all((await cache.keys()).map((kept) => tell(kept)));
   } catch (error) {
     logs.mWeb.warn('app-campaign', 'keptClicks', { error });
   }

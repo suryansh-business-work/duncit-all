@@ -42,8 +42,10 @@ const detailOf = (channel: AppChannel, campaign: Partial<CampaignRow> = {}, over
     ...over,
   });
 
-const renderPage = (channel: AppChannel, mocks: MockedResponse[], tab = '') =>
-  renderCampaigns(<CampaignDetailPage channel={channel} />, { mocks, entry: `${CHANNEL_PATH[channel]}/c1${tab && `?selectedtab=${tab}`}`, path: `${CHANNEL_PATH[channel]}/:id` });
+const renderPage = (channel: AppChannel, mocks: MockedResponse[], tab = '') => {
+  const search = tab && `?selectedtab=${tab}`;
+  return renderCampaigns(<CampaignDetailPage channel={channel} />, { mocks, entry: `${CHANNEL_PATH[channel]}/c1${search}`, path: `${CHANNEL_PATH[channel]}/:id` });
+};
 
 const facts = () => screen.findByTestId('content-facts');
 

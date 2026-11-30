@@ -9,7 +9,7 @@ import { modeLabel } from '../../audiences-page/mode';
 import { AUDIENCE_PATHS } from '../../audiences-page/paths';
 import { leadTypeLabel } from '../../crm-audience-page/labels';
 import { CRM_AUDIENCE_FIELDS } from '../../crm-audience-page/queries';
-import { groupSummary } from '../../crm-audience-page/rule-summary';
+import { groupSummaries } from '../../crm-audience-page/rule-summary';
 import type { CrmAudienceField } from '../../crm-audience-page/types';
 import { criterionLabel } from '../../target-audience-page/criterion-label';
 import { audienceKindLabel, listKindLabel, type T } from '../labels';
@@ -41,8 +41,7 @@ function Chips({ title, labels, none }: Readonly<{ title: string; labels: readon
 
 /** The filters as they were, in the words the audience pages use: groups of rules for leads, one line each for accounts. */
 function filterLabels(t: T, audience: CampaignAudienceSnapshot, fields: ReadonlyMap<string, CrmAudienceField>): string[] {
-  const joiner = audience.crm_match === 'ANY' ? t('marketing.crmAudience.or') : t('marketing.crmAudience.and');
-  const groups = audience.crm_groups.map((group, index) => `${index > 0 ? `${joiner} ` : ''}${groupSummary(t, group, fields)}`);
+  const groups = groupSummaries(t, audience.crm_match, audience.crm_groups, fields);
   return [...groups, ...audience.filters.map((filter) => criterionLabel(t, filter))];
 }
 

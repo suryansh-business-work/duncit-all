@@ -19,6 +19,8 @@ function AccountStatus({ status }: Readonly<Pick<Row, 'status'>>) {
   return <StatusChip status={status} colorMap={STATUS_COLORS} label={t(STATUS_LABEL[status])} />;
 }
 
+const renderStatus = ({ status }: Row) => <AccountStatus status={status} />;
+
 /** The accounts it went out on: their followers then and now, and what each account itself did since. */
 export default function AccountsTable({ accounts }: Readonly<{ accounts: readonly SocialCampaignAccount[] }>) {
   const { t } = useTranslation();
@@ -28,7 +30,7 @@ export default function AccountsTable({ accounts }: Readonly<{ accounts: readonl
   const columns = useMemo<DuncitColumn<Row>[]>(
     () => [
       { field: 'name', headerName: t('marketing.social.colAccount'), type: 'text', flex: 1, minWidth: 200, valueGetter: ({ name, handle }) => [name, handle].filter(Boolean).join(' · ') },
-      { field: 'status', headerName: t('shell.common.status'), type: 'text', width: 170, cellRenderer: ({ status }) => <AccountStatus status={status} /> },
+      { field: 'status', headerName: t('shell.common.status'), type: 'text', width: 170, cellRenderer: renderStatus },
       countColumn<Row>(numbers, 'followers', t('marketing.campaigns.post.followers')),
       countColumn<Row>(numbers, 'followers_at_launch', t('marketing.campaigns.social.account.atLaunch')),
       countColumn<Row>(numbers, 'followers_gained', t('marketing.campaigns.social.account.gained')),

@@ -75,12 +75,12 @@ export const whatsappCampaignSchema = (t: T, rules: MessageRules) =>
       };
       refineTemplateFields(values, context, t);
       say(['wa_campaign_name'], rules.campaignProblem(values.wa_campaign_name));
-      values.template_params.forEach(({ value }, row) => say(['template_params', row, 'value'], valueProblem(t, value, rules)));
-      values.buttons.forEach((button, row) => {
+      for (const [row, { value }] of values.template_params.entries()) say(['template_params', row, 'value'], valueProblem(t, value, rules));
+      for (const [row, button] of values.buttons.entries()) {
         const page = takesPage(rules.isOurs(values.wa_campaign_name, button.index), button.url);
         const box = page ? 'url' : 'value';
         say(['buttons', row, box], buttonProblem(t, button[box], page));
-      });
+      }
       say(['repeat_every_days'], repeatProblem(t, values));
       say(['at'], scheduleProblem(t, values, Date.now()));
     });

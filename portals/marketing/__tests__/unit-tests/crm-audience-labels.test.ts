@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { allFallbackEntries, createTranslator } from '@duncit/app-settings';
 import { fieldLabel } from '../../src/pages/crm-audience-page/field-labels';
 import { groupLabel, leadStatus, leadTypeLabel, opLabel, optionLabel } from '../../src/pages/crm-audience-page/labels';
-import { groupSummary, ruleSummary } from '../../src/pages/crm-audience-page/rule-summary';
+import { groupSummaries, groupSummary, ruleSummary } from '../../src/pages/crm-audience-page/rule-summary';
 import { LEAD_TYPES } from '../../src/pages/crm-audience-page/types';
 import { crmFieldMap, makeCrmField } from '../mocks';
 
@@ -22,7 +22,7 @@ const waSource = serverFile('../../whatsapp/whatsapp.model.ts');
 
 /** The keys of CRM_AUDIENCE_FIELDS, as they are written there. */
 const catalogue = fieldsSource.slice(fieldsSource.indexOf('CRM_AUDIENCE_FIELDS: readonly FieldDef[] = ['));
-const fieldKeys = [...catalogue.matchAll(/(?:^\s+(?:flag|yesNo|num|pick|stored|text|seen)\('([a-z_]+)'|\{ key: '([a-z_]+)')/gm)].map((match) => match[1] ?? match[2]);
+const fieldKeys = [...catalogue.matchAll(/(?:^ +(?:flag|yesNo|num|pick|stored|text|seen)\('([a-z_]+)'|\{ key: '([a-z_]+)')/gm)].map((match) => match[1] ?? match[2]);
 const listIn = (source: string, name: string) => {
   const from = source.slice(source.indexOf(`export const ${name}`));
   return [...from.slice(0, from.indexOf(']')).matchAll(/'([A-Z_]+)'/g)].map((match) => match[1]);
@@ -131,5 +131,9 @@ describe('a saved filter in words', () => {
     const rules = [rule('has_email', 'is_true'), rule('city', 'in', null, ['Pune'])];
     expect(groupSummary(t, { match: 'ALL', rules }, fields)).toBe('Has an email Yes and City is any of Pune');
     expect(groupSummary(t, { match: 'ANY', rules }, fields)).toBe('Has an email Yes or City is any of Pune');
+    const groups = rules.map((rule) => ({ match: 'ALL' as const, rules: [rule] }));
+    expect(groupSummaries(t, 'ALL', groups, fields)).toEqual(['Has an email Yes', 'and City is any of Pune']);
+    expect(groupSummaries(t, 'ANY', groups, fields)).toEqual(['Has an email Yes', 'or City is any of Pune']);
+    expect(groupSummaries(t, 'ANY', [], fields)).toEqual([]);
   });
 });

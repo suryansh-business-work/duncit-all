@@ -28,8 +28,8 @@ const values = () => formRef.current?.getValues();
 const validate = () => act(async () => { await formRef.current?.handleSubmit(() => undefined)(); });
 
 const pickFilter = (name: string, within_ = screen as Pick<typeof screen, 'getAllByLabelText'>) => {
-  const inputs = within_.getAllByLabelText('Filter');
-  fireEvent.mouseDown(inputs[inputs.length - 1]);
+  const [newest] = within_.getAllByLabelText('Filter').reverse();
+  fireEvent.mouseDown(newest);
   fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name }));
 };
 const rule = (field: string, op: string, value = '', list: string[] = []) => ({ field, op, value, values: list });

@@ -381,7 +381,7 @@ describe('useTemplateFields', () => {
             getValues: (() => ({})) as never,
           })
         );
-        return new Set(setValue.mock.calls.map(([, , options]) => (options as { shouldValidate: boolean }).shouldValidate));
+        return new Set(setValue.mock.calls.map((call) => (call[2] as { shouldValidate: boolean }).shouldValidate));
       };
       expect(laidOut('')).toEqual(new Set([false]));
       expect(laidOut()).toEqual(new Set([true]));

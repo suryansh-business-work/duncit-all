@@ -30,7 +30,7 @@ const read = (file: string): string => readFileSync(join(marketing, file), 'utf8
 
 /** A `const NAME = [ … ] as const` list as the server writes it, without what it spreads in. */
 function serverList(file: string, name: string): string[] {
-  const found = new RegExp(`${name}(?:: [^=]+)? = \\[([\\s\\S]*?)\\](?: as const)?;`).exec(read(file));
+  const found = new RegExp(String.raw`${name}(?:: [^=]+)? = \[([\s\S]*?)\](?: as const)?;`).exec(read(file));
   if (!found) throw new Error(`${name} is not a list in ${file}`);
   return [...found[1].matchAll(/'([A-Z_]+)'/g)].map((match) => match[1]);
 }
@@ -67,7 +67,7 @@ describe('the codes of a campaign', () => {
   });
 
   it.each(Object.keys(KEYS))('every %s has words of its own', (group) => {
-    for (const key of KEYS[group]) expect(key).toMatch(new RegExp(`^campaignHistory\\.${group}\\.[a-zA-Z]+$`));
+    for (const key of KEYS[group]) expect(key).toMatch(new RegExp(String.raw`^campaignHistory\.${group}\.[a-zA-Z]+$`));
     expect(new Set(KEYS[group]).size).toBe(KEYS[group].length);
   });
 

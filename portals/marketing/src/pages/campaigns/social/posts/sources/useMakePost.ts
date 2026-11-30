@@ -29,7 +29,7 @@ export function useMakePost(onPick: (post: CampaignPostValues) => void) {
     setError(null);
     const [post, failure] = await read(client).then(
       (found) => [found, null] as const,
-      (problem: unknown) => [null, problem] as const,
+      (error_: unknown) => [null, error_] as const,
     );
     if (turn.current !== mine) return;
     setBusy(false);

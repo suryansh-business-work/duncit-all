@@ -40,8 +40,8 @@ export function useCampaignHistory(source: CampaignHistorySource, channel: Campa
         variables: { query: queryOf(after.page + 1) },
         updateQuery: (previous, { fetchMoreResult }) => ({ campaigns: joined(previous.campaigns, fetchMoreResult.campaigns) }),
       });
-    } catch (failure) {
-      setMoreError(parseApiError(failure, t('campaignHistory.moreFailed')));
+    } catch (error_) {
+      setMoreError(parseApiError(error_, t('campaignHistory.moreFailed')));
     } finally {
       setLoadingMore(false);
     }

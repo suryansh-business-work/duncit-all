@@ -75,8 +75,8 @@ export default function CreateAudienceListPage() {
           },
         },
       });
-    } catch (e) {
-      setError(parseApiError(e, 'Could not save the list'));
+    } catch (error_) {
+      setError(parseApiError(error_, 'Could not save the list'));
       return;
     }
     notifySuccess(`“${values.name}” saved`);

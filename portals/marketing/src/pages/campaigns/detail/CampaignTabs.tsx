@@ -1,4 +1,4 @@
-import { Suspense, useMemo, type ReactNode } from 'react';
+import { Suspense, useMemo } from 'react';
 import { Box } from '@mui/material';
 import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
 import { Loader } from '@duncit/ui';
@@ -14,7 +14,7 @@ import RecipientsTab from './recipients/RecipientsTab';
 type Tab = 'overview' | 'recipients' | 'links' | 'content' | 'audience';
 
 /** What a tab shows. */
-function Panel({ tab, detail }: Readonly<{ tab: Tab; detail: CampaignDetail }>): ReactNode {
+function Panel({ tab, detail }: Readonly<{ tab: Tab; detail: CampaignDetail }>) {
   const { campaign, links } = detail;
   const { Content } = screensOf(campaign.channel);
   switch (tab) {
@@ -23,13 +23,7 @@ function Panel({ tab, detail }: Readonly<{ tab: Tab; detail: CampaignDetail }>):
     case 'links':
       return <LinksTab links={links} />;
     case 'content':
-      return (
-        Content && (
-          <Suspense fallback={<Loader />}>
-            <Content campaignId={campaign.id} detail={detail} />
-          </Suspense>
-        )
-      );
+      return <Suspense fallback={<Loader />}>{Content && <Content campaignId={campaign.id} detail={detail} />}</Suspense>;
     case 'audience':
       return <AudienceTab detail={detail} />;
     default:

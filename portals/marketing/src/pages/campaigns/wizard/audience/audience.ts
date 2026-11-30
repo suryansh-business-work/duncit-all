@@ -57,9 +57,12 @@ export function toAudienceInput({ kind, list_id, exclude_list_ids, people, numbe
   }
 }
 
-const isPicked = (kind: CampaignAudienceKind): kind is PickedKind => PICKED_KINDS.some((one) => one === kind);
+const PICKED: ReadonlySet<string> = new Set(PICKED_KINDS);
+const KEPT: ReadonlySet<string> = new Set(KEPT_KINDS);
 
-export const isKept = (kind: CampaignAudienceKind | ''): kind is KeptKind => KEPT_KINDS.some((one) => one === kind);
+const isPicked = (kind: CampaignAudienceKind): kind is PickedKind => PICKED.has(kind);
+
+export const isKept = (kind: CampaignAudienceKind | ''): kind is KeptKind => KEPT.has(kind);
 
 /** A saved campaign's audience, as the form holds it. */
 export const fromChoice = ({ kind, list_id, exclude_list_ids }: CampaignAudienceChoice): AudienceValue => ({

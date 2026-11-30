@@ -18,7 +18,7 @@ import { CRM_DASH } from './crm-lead-detail';
  * Duncit CRM app, so both tell the same story.
  */
 
-type Time = string | null | undefined;
+type Time = string | null;
 
 /** The `t` of the surface. */
 export type CampaignTranslate = (key: string, options?: { count?: number; vars?: Record<string, string | number> }) => string;
@@ -293,7 +293,7 @@ const LAST_STEP = 7;
 const stepOf = (kind: string): number => STEP[kind] ?? LAST_STEP;
 
 /** The times the person's own row keeps: the first of each step. */
-const firstTimes = (recipient: CampaignRecipientLike): readonly (readonly [kind: string, at: Time])[] => [
+const firstTimes = (recipient: CampaignRecipientLike): readonly (readonly [kind: string, at: Time | undefined])[] => [
   ['SENT', recipient.sent_at],
   ['DELIVERED', recipient.delivered_at],
   ['OPENED', recipient.opened_at],

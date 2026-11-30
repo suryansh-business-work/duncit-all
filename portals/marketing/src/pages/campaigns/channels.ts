@@ -9,8 +9,11 @@ export const SOCIAL_CHANNELS = ['INSTAGRAM', 'FACEBOOK', 'THREADS', 'YOUTUBE', '
 export type AppChannel = (typeof APP_CHANNELS)[number];
 export type SocialChannel = (typeof SOCIAL_CHANNELS)[number];
 
-export const isAppChannel = (channel: CampaignChannel): channel is AppChannel => APP_CHANNELS.some((one) => one === channel);
-export const isSocialChannel = (channel: CampaignChannel): channel is SocialChannel => SOCIAL_CHANNELS.some((one) => one === channel);
+const APP: ReadonlySet<string> = new Set(APP_CHANNELS);
+const SOCIAL: ReadonlySet<string> = new Set(SOCIAL_CHANNELS);
+
+export const isAppChannel = (channel: CampaignChannel): channel is AppChannel => APP.has(channel);
+export const isSocialChannel = (channel: CampaignChannel): channel is SocialChannel => SOCIAL.has(channel);
 
 /** Shown for a time, where the others are sent. */
 export const isShownChannel = (channel: CampaignChannel | undefined): boolean => channel === 'POPUP' || channel === 'STATUS';
@@ -37,8 +40,10 @@ export const campaignPath = (channel: CampaignChannel, id: string): string => `$
 export const editCampaignPath = (channel: CampaignChannel, id: string): string => `${CHANNEL_PATH[channel]}/${id}/edit`;
 
 /** The wizard, blank or filled from another campaign. */
-export const newCampaignPath = (channel: CampaignChannel, copyOf?: string): string =>
-  `${CHANNEL_PATH[channel]}/new${copyOf ? `?from=${encodeURIComponent(copyOf)}` : ''}`;
+export function newCampaignPath(channel: CampaignChannel, copyOf?: string): string {
+  const path = `${CHANNEL_PATH[channel]}/new`;
+  return copyOf ? `${path}?from=${encodeURIComponent(copyOf)}` : path;
+}
 
 /** What a channel is drawn in: one colour for messages to an address, one for the app, one for the networks. */
 export type ChannelColor = 'primary' | 'success' | 'info' | 'secondary';

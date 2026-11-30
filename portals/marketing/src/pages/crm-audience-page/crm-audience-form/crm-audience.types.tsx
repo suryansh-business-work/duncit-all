@@ -28,10 +28,10 @@ export const crmAudienceSchema = (t: Translator['t'], fields: ReadonlyMap<string
       .array(
         groupSchema.superRefine((group, ctx) => {
           if (group.rules.length > MAX_RULES) ctx.addIssue({ code: 'custom', path: ['rules'], message: t('marketing.crmAudience.tooManyRules') });
-          group.rules.forEach((rule, r) => {
+          for (const [r, rule] of group.rules.entries()) {
             const problem = ruleProblem(rule, fields.get(rule.field));
             if (problem) ctx.addIssue({ code: 'custom', path: ['rules', r, 'value'], message: problemText(t, problem) });
-          });
+          }
         }),
       )
       .max(MAX_GROUPS, t('marketing.crmAudience.tooManyGroups')),

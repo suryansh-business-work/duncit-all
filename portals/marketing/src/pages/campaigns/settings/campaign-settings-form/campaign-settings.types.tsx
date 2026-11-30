@@ -91,5 +91,5 @@ export function toSettingsValues(settings: CampaignSettings): CampaignSettingsVa
 export function toSettingsInput(values: CampaignSettingsValues, section: SettingsSection): Partial<CampaignSettings> {
   const numbers = Object.fromEntries((Object.keys(LIMITS) as NumberSetting[]).map((name) => [name, Number(values[name])])) as Record<NumberSetting, number>;
   const all: CampaignSettings = { ...values, ...numbers, email_reply_to: values.email_reply_to.trim(), email_test_to: addressesIn(values.email_test_to) };
-  return Object.fromEntries(SECTION_FIELDS[section].map((name) => [name, all[name]])) as Partial<CampaignSettings>;
+  return Object.fromEntries(SECTION_FIELDS[section].map((name) => [name, all[name]]));
 }

@@ -27,8 +27,8 @@ export function useWhatsappCost(campaignName: string, messages: number) {
       // Read from AiSensy now: what is asked for next is set against that.
       await client.query({ query: WHATSAPP_WALLET, variables: { fresh: true }, fetchPolicy: 'no-cache' });
       await refetch();
-    } catch (failure) {
-      notifyError(parseApiError(failure, t('marketing.campaigns.whatsapp.wallet.failed')));
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('marketing.campaigns.whatsapp.wallet.failed')));
     } finally {
       setRefreshing(false);
     }

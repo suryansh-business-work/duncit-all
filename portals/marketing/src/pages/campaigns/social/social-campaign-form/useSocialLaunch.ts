@@ -51,7 +51,7 @@ export function useSocialLaunch({ channel, campaignId, setError }: Readonly<Args
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
   const savedId = useRef(campaignId);
   const [busy, setBusy] = useState(false);
-  const [error, setErrorText] = useState<string | null>(null);
+  const [errorText, setErrorText] = useState<string | null>(null);
 
   const save = async ({ values, outcome }: Launch): Promise<string> => {
     const when = outcome === 'DRAFT' ? 'DRAFT' : values.when;
@@ -93,10 +93,10 @@ export function useSocialLaunch({ channel, campaignId, setError }: Readonly<Args
       const id = await save(args);
       notifySuccess(doneText(t, outcome, time));
       navigate(campaignPath(channel, id));
-    } catch (failure) {
-      refused(failure);
+    } catch (error) {
+      refused(error);
     }
   };
 
-  return { launch, busy, error };
+  return { launch, busy, error: errorText };
 }

@@ -484,7 +484,9 @@ export const campaignRecipientMock = (recipient: CampaignRecipient = makeCampaig
 
 export const recipientsCsvMock = (csv: string, options?: CampaignMockOptions) => answer(CAMPAIGN_RECIPIENTS_CSV, { campaignRecipientsCsv: csv }, options);
 
-export const createAudienceFromCampaignMock = (list = { id: 'l9', name: 'Diwali offer: Clicked' }, options?: CampaignMockOptions) =>
+const NEW_LIST = { id: 'l9', name: 'Diwali offer: Clicked' };
+
+export const createAudienceFromCampaignMock = (list = NEW_LIST, options?: CampaignMockOptions) =>
   answer(CREATE_AUDIENCE_FROM_CAMPAIGN, { createAudienceFromCampaign: typed('AudienceList', list) }, options);
 
 /** Any of the actions that answer the campaign as it now stands. */

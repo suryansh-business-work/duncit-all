@@ -35,8 +35,10 @@ vi.mock('@mui/x-date-pickers/TimePicker', () => ({
 
 import CampaignSettingsPage from '../../src/pages/campaigns/settings/CampaignSettingsPage';
 
-const renderSettings = (mocks: MockedResponse[] = [campaignSettingsMock()], tab = '') =>
-  renderCampaigns(<CampaignSettingsPage />, { mocks, entry: `/campaigns/settings${tab && `?selectedtab=${tab}`}` });
+const renderSettings = (mocks: MockedResponse[] = [campaignSettingsMock()], tab = '') => {
+  const search = tab && `?selectedtab=${tab}`;
+  return renderCampaigns(<CampaignSettingsPage />, { mocks, entry: `/campaigns/settings${search}` });
+};
 
 const field = (name: RegExp | string) => screen.findByLabelText(name);
 const change = async (name: RegExp | string, value: string) => fireEvent.change(await field(name), { target: { value } });

@@ -18,8 +18,15 @@ export function ruleSummary(t: T, rule: Rule, fields: ReadonlyMap<string, CrmAud
   return [name, opLabel(t, rule.op), against].filter(Boolean).join(' ');
 }
 
+const joinerOf = (t: T, match: string | undefined): string => (match === 'ANY' ? t('marketing.crmAudience.or') : t('marketing.crmAudience.and'));
+
 /** A whole group in words, joined the way it is matched. */
 export const groupSummary = (t: T, group: StoredRuleGroup, fields: ReadonlyMap<string, CrmAudienceField>): string =>
-  group.rules
-    .map((rule) => ruleSummary(t, rule, fields))
-    .join(` ${group.match === 'ANY' ? t('marketing.crmAudience.or') : t('marketing.crmAudience.and')} `);
+  group.rules.map((rule) => ruleSummary(t, rule, fields)).join(` ${joinerOf(t, group.match)} `);
+
+/** Every group in words, each after the first led by how it joins the ones before it. */
+export const groupSummaries = (t: T, match: string | undefined, groups: readonly StoredRuleGroup[], fields: ReadonlyMap<string, CrmAudienceField>): string[] =>
+  groups.map((group, index) => {
+    const summary = groupSummary(t, group, fields);
+    return index > 0 ? `${joinerOf(t, match)} ${summary}` : summary;
+  });

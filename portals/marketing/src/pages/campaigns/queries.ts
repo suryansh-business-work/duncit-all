@@ -72,11 +72,14 @@ export interface CampaignAudienceChoice {
   exclude_list_ids: string[];
 }
 
+/** Who a saved list holds: Duncit accounts, or leads worked in the CRM. */
+export type AudienceListKind = 'IN_APP' | 'CRM';
+
 /** A saved list, as the audience picker offers it. */
 export interface CampaignAudienceList {
   id: string;
   name: string;
-  kind: 'IN_APP' | 'CRM';
+  kind: AudienceListKind;
   mode: AudienceMode;
   member_count: number;
 }
@@ -90,7 +93,7 @@ export interface CampaignSkipCount {
 export interface CampaignAudienceCheck {
   list_id: string | null;
   list_name: string;
-  list_kind: 'IN_APP' | 'CRM' | null;
+  list_kind: AudienceListKind | null;
   list_mode: AudienceMode | null;
   total: number;
   reachable: number;
@@ -134,7 +137,7 @@ export interface CampaignRow {
     kind: CampaignAudienceKind;
     list_id: string | null;
     name: string;
-    list_kind: 'IN_APP' | 'CRM' | null;
+    list_kind: AudienceListKind | null;
     list_mode: AudienceMode | null;
   };
   scheduled_at: string | null;
@@ -155,7 +158,7 @@ export interface CampaignRow {
 export interface CampaignAudienceSnapshot {
   list_id: string | null;
   name: string;
-  kind: 'IN_APP' | 'CRM' | null;
+  kind: AudienceListKind | null;
   mode: AudienceMode | null;
   lead_types: LeadType[];
   search: string;

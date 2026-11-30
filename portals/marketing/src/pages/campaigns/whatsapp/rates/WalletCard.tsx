@@ -70,8 +70,8 @@ export default function WalletCard({ symbol }: Readonly<{ symbol: string }>) {
     setRefreshing(true);
     try {
       await refetch({ fresh: true });
-    } catch (failure) {
-      notifyError(parseApiError(failure, t('marketing.campaigns.whatsapp.wallet.failed')));
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('marketing.campaigns.whatsapp.wallet.failed')));
     } finally {
       setRefreshing(false);
     }

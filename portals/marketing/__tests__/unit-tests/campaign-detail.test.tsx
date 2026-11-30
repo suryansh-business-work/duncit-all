@@ -48,12 +48,10 @@ import CampaignDetailPage from '../../src/pages/campaigns/detail/CampaignDetailP
 import { PAUSE_CAMPAIGN, type CampaignDetail, type CampaignRow } from '../../src/pages/campaigns/queries';
 import type { CampaignChannel } from '../../src/pages/campaigns/channels';
 
-const renderDetail = (mocks: MockedResponse[], { tab = '', channel = 'EMAIL' as CampaignChannel } = {}) =>
-  renderCampaigns(<CampaignDetailPage channel={channel} />, {
-    mocks,
-    entry: `/campaigns/email/c1${tab && `?selectedtab=${tab}`}`,
-    path: '/campaigns/email/:id',
-  });
+const renderDetail = (mocks: MockedResponse[], { tab = '', channel = 'EMAIL' as CampaignChannel } = {}) => {
+  const search = tab && `?selectedtab=${tab}`;
+  return renderCampaigns(<CampaignDetailPage channel={channel} />, { mocks, entry: `/campaigns/email/c1${search}`, path: '/campaigns/email/:id' });
+};
 
 const detailOf = (campaign: Partial<CampaignRow>, over: Partial<CampaignDetail> = {}) => makeCampaignDetail({ campaign: makeCampaign(campaign), ...over });
 const shown = () => screen.findByTestId('campaign-detail');

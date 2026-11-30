@@ -24,6 +24,8 @@ function PostLink({ text, permalink }: Readonly<Pick<Row, 'text' | 'permalink'>>
   );
 }
 
+const renderPost = ({ text, permalink }: Row) => <PostLink text={text} permalink={permalink} />;
+
 /** Every post on every account it is out on, with the figures the network gave for it. */
 export default function PostsTable({ posts }: Readonly<{ posts: readonly SocialCampaignPostInsights[] }>) {
   const { t } = useTranslation();
@@ -33,7 +35,7 @@ export default function PostsTable({ posts }: Readonly<{ posts: readonly SocialC
   const rows = useMemo(() => posts.map(withFigures), [posts]);
   const columns = useMemo<DuncitColumn<Row>[]>(
     () => [
-      { field: 'text', headerName: t('marketing.social.colPost'), type: 'text', flex: 1, minWidth: 260, cellRenderer: ({ text, permalink }) => <PostLink text={text} permalink={permalink} /> },
+      { field: 'text', headerName: t('marketing.social.colPost'), type: 'text', flex: 1, minWidth: 260, cellRenderer: renderPost },
       { field: 'account_name', headerName: t('marketing.social.colAccount'), type: 'text', width: 160 },
       dateColumn<Row>({ field: 'published_at', headerName: t('marketing.social.colPublished'), hide: false, width: 180, formatDate: formatDateTime }),
       ...figureColumns(t, format, rows),

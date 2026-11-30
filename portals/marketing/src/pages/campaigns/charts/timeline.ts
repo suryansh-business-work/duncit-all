@@ -22,7 +22,8 @@ export function fillTimeline(points: readonly CampaignPoint[], unit: string): Ca
   if (points.length === 0) return [];
   const { key, next } = unit === 'HOUR' ? HOURLY : DAILY;
   const known = new Map(points.map((point) => [point.at, point]));
-  const last = parseISO(points[points.length - 1].at);
+  const [latest] = [...points].reverse();
+  const last = parseISO(latest.at);
   const filled: CampaignPoint[] = [];
   let moment = next(parseISO(points[0].at), -1);
   while (moment <= last && filled.length < MAX_POINTS) {

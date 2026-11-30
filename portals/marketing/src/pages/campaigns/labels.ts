@@ -16,7 +16,7 @@ import {
   type CampaignState,
 } from '@duncit/utils';
 import { isShownChannel } from './channels';
-import type { CampaignAction, CampaignRecipientFilter } from './queries';
+import type { AudienceListKind, CampaignAction, CampaignRecipientFilter } from './queries';
 
 export type T = Translator['t'];
 
@@ -70,7 +70,7 @@ export const channelSummary = (t: T, channel: CampaignChannel): string => {
 };
 
 /** A list of Duncit accounts, or of CRM leads. */
-export const listKindLabel = (t: T, kind: 'IN_APP' | 'CRM'): string =>
+export const listKindLabel = (t: T, kind: AudienceListKind): string =>
   kind === 'CRM' ? t('marketing.audiences.crmTitle') : t('marketing.audiences.inAppTitle');
 
 /** What an action is called. Starting what is shown has a name of its own. */

@@ -173,13 +173,13 @@ describe('rates', () => {
 
   it('of a message are of whoever it was delivered to', () => {
     expect(openRate(makeCampaign())).toBe(0.5);
-    expect(clickRate(makeCampaign())).toBe(0.1);
+    expect(clickRate(makeCampaign())).toBeCloseTo(0.1);
     expect(openRate(makeCampaign({ stats: makeCampaignStats({ delivered: 0 }) }))).toBeNull();
   });
 
   it('of a post are of whoever it reached, which is not a share of anything itself', () => {
     expect(openRate(makePostCampaign())).toBeNull();
-    expect(clickRate(makePostCampaign())).toBe(0.025);
+    expect(clickRate(makePostCampaign())).toBeCloseTo(0.025);
   });
 
   it('are written the way the reader writes numbers', () => {

@@ -76,10 +76,10 @@ export function useCampaignLaunch(channel: CampaignChannel, onRefused?: (failure
       };
       notifySuccess(done[when]);
       navigate(campaignPath(channel, id));
-    } catch (failure) {
-      const message = parseApiError(failure, t('marketing.campaigns.launch.failed'));
+    } catch (error_) {
+      const message = parseApiError(error_, t('marketing.campaigns.launch.failed'));
       setError(message);
-      onRefused?.(failure, message);
+      onRefused?.(error_, message);
       setBusy(false);
     }
   };

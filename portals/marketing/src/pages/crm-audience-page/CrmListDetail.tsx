@@ -9,7 +9,7 @@ import CountsPanel from './CountsPanel';
 import LeadTable from './LeadTable';
 import RemovableMembers from './RemovableMembers';
 import { leadTypeLabel } from './labels';
-import { groupSummary } from './rule-summary';
+import { groupSummaries } from './rule-summary';
 import { CRM_AUDIENCE_COUNTS, CRM_AUDIENCE_FIELDS, CRM_AUDIENCE_MEMBERS_TABLE } from './queries';
 import type { CrmAudienceCounts, CrmAudienceField } from './types';
 
@@ -23,7 +23,7 @@ export default function CrmListDetail({ list }: Readonly<{ list: AudienceListRow
   const fields = useQuery<{ crmAudienceFields: CrmAudienceField[] }>(CRM_AUDIENCE_FIELDS);
   const fieldMap = useMemo(() => new Map((fields.data?.crmAudienceFields ?? []).map((field) => [field.key, field])), [fields.data]);
   const groups = list.crm_groups ?? [];
-  const joiner = list.crm_match === 'ANY' ? t('marketing.crmAudience.or') : t('marketing.crmAudience.and');
+  const summaries = groupSummaries(t, list.crm_match, groups, fieldMap);
 
   const chips = (
     <>
@@ -37,7 +37,7 @@ export default function CrmListDetail({ list }: Readonly<{ list: AudienceListRow
           key={JSON.stringify(group)}
           size="small"
           variant="outlined"
-          label={`${index > 0 ? `${joiner} ` : ''}${groupSummary(t, group, fieldMap)}`}
+          label={summaries[index]}
           sx={{ maxWidth: '100%', height: 'auto', '& .MuiChip-label': { whiteSpace: 'normal', py: 0.5 } }}
         />
       ))}

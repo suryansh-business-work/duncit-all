@@ -12,10 +12,11 @@ interface Props {
   onChange: (channel: CampaignChannel | null) => void;
 }
 
+const look = (picked: boolean) => ({ size: 'small', color: picked ? 'primary' : 'default', variant: picked ? 'filled' : 'outlined', 'aria-pressed': picked }) as const;
+
 /** Every channel the person has campaigns on, with how many; one at a time, or all. */
 export function ChannelFilter({ summary, value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
-  const look = (picked: boolean) => ({ size: 'small', color: picked ? 'primary' : 'default', variant: picked ? 'filled' : 'outlined', 'aria-pressed': picked }) as const;
   return (
     <Stack direction="row" spacing={1} useFlexGap role="group" aria-label={t('campaignHistory.filter.label')} sx={{ flexWrap: 'wrap' }}>
       <Chip

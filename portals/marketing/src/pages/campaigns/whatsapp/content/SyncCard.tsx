@@ -32,8 +32,8 @@ export default function SyncCard({ campaignId, whatsapp: { tracked, synced_at, s
       await sync({ variables: { id: campaignId } });
       // Read without an error: AiSensy can refuse half-way, and the campaign then says so itself.
       if (!(await reread())) notifySuccess(t('marketing.campaigns.whatsapp.sync.done'));
-    } catch (failure) {
-      notifyError(parseApiError(failure, t('marketing.campaigns.whatsapp.sync.failed')));
+    } catch (error) {
+      notifyError(parseApiError(error, t('marketing.campaigns.whatsapp.sync.failed')));
     }
   };
 

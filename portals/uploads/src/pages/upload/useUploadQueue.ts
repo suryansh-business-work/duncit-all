@@ -73,7 +73,7 @@ export function useUploadQueue() {
         return { id: `upload-${counter.current}`, file, folder, keep, status: 'UPLOADING', progress: 0, error: null, stored: null };
       });
       setItems((all) => [...added, ...all]);
-      return Promise.all(added.map(send));
+      return Promise.all(added.map((item) => send(item)));
     },
     [send],
   );

@@ -58,6 +58,5 @@ export const effectiveVisibility = (
 
 /** The store a file id belongs to: `vps:<name>` / `vps-private:<name>` is the VPS, anything else ImageKit. */
 export function mediaStoreOf(fileId: string | null | undefined): MediaStoreName {
-  const id = fileId ?? '';
-  return id.startsWith(VPS_FILE_ID_PREFIX) || id.startsWith(VPS_PRIVATE_FILE_ID_PREFIX) ? 'VPS' : 'IMAGEKIT';
+  return fileId?.startsWith(VPS_FILE_ID_PREFIX) || fileId?.startsWith(VPS_PRIVATE_FILE_ID_PREFIX) ? 'VPS' : 'IMAGEKIT';
 }

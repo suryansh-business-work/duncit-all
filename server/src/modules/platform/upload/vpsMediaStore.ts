@@ -44,17 +44,15 @@ export const vpsFilePath = (name: string): string | null => pathInside(vpsMediaR
 
 /** The stored name behind a `vps:<name>` file id; null for any other id. */
 export function vpsNameFromFileId(fileId: string | null | undefined): string | null {
-  const id = fileId ?? '';
-  if (!id.startsWith(VPS_FILE_ID_PREFIX)) return null;
-  const name = id.slice(VPS_FILE_ID_PREFIX.length);
+  if (!fileId?.startsWith(VPS_FILE_ID_PREFIX)) return null;
+  const name = fileId.slice(VPS_FILE_ID_PREFIX.length);
   return vpsFilePath(name) ? name : null;
 }
 
 /** The stored name behind a `vps-private:<name>` file id; null for any other id. */
 export function vpsPrivateNameFromFileId(fileId: string | null | undefined): string | null {
-  const id = fileId ?? '';
-  if (!id.startsWith(VPS_PRIVATE_FILE_ID_PREFIX)) return null;
-  const name = id.slice(VPS_PRIVATE_FILE_ID_PREFIX.length);
+  if (!fileId?.startsWith(VPS_PRIVATE_FILE_ID_PREFIX)) return null;
+  const name = fileId.slice(VPS_PRIVATE_FILE_ID_PREFIX.length);
   return vpsPrivatePath(name) ? name : null;
 }
 

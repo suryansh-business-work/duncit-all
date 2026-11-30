@@ -116,7 +116,7 @@ describe('content sent straight to the VPS', () => {
     expect(res.public_url).not.toContain('ticket');
     expect(imagekit).not.toHaveBeenCalled();
     const kept = fs.readFileSync(onDisk(res.file_id));
-    expect(kept.length).toBe(res.size_bytes);
+    expect(kept).toHaveLength(res.size_bytes);
     expect((await sharp(kept).metadata()).format).toBe('jpeg');
 
     // It is in the Uploads console, with who sent it and from where.

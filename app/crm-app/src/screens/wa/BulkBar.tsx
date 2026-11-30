@@ -28,8 +28,6 @@ interface Props {
   selectRows?: { label: string; onPress: () => void };
   clearLabel: string;
   actions: readonly BulkAction[];
-  /** Why one of the actions is off. */
-  note?: string;
   testID: string;
 }
 
@@ -42,7 +40,6 @@ export function BulkBar({
   selectRows,
   clearLabel,
   actions,
-  note,
   testID,
 }: Readonly<Props>) {
   const theme = useTheme();
@@ -118,11 +115,6 @@ export function BulkBar({
             />
           ))}
         </ScrollView>
-      ) : null}
-      {note ? (
-        <Text color="$muted" fontSize="$2" paddingHorizontal="$3">
-          {note}
-        </Text>
       ) : null}
     </YStack>
   );

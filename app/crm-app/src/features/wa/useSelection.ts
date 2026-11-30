@@ -20,7 +20,7 @@ export const selectionInput = (
   ids: readonly string[],
   all: boolean,
   query: WaPageInput,
-  range: RowRange | null = null,
+  range: RowRange | null,
 ): WaSelectionInput => waSelection(ids, all, { ...query }, range);
 
 /**

@@ -559,6 +559,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.socialSettings.linkDmsToLeadsHint": [
     "When someone in Instagram Leads or a Sequence writes in, the lead is marked Replied and its sequence stops.",
   ],
+  // A CRM audience can hold WhatsApp leads too.
+  "marketing.audiences.crmText": ["Venue, host, creator, community and ecomm leads from the CRM. Use it for emails and WhatsApp."],
   // Campaigns read a channel's figures from the YouTube Analytics API.
   "marketing.socialGuide.prompt.youtubeApi": ["In APIs & Services › Library enable YouTube Data API v3."],
   "marketing.integrations.hintYoutube": [

@@ -74,6 +74,9 @@ import { SHELL_BUNDLE } from './bundles/shell';
 import { STATUS_BUNDLE } from './bundles/status';
 import { MARKETING_BUNDLE } from './bundles/marketing';
 import { MARKETING_AUDIENCE_BUNDLE } from './bundles/marketing-audience';
+import { MARKETING_CAMPAIGNS_BUNDLE } from './bundles/marketing-campaigns';
+import { MARKETING_CAMPAIGNS_APP_BUNDLE } from './bundles/marketing-campaigns-app';
+import { MARKETING_CAMPAIGNS_SOCIAL_BUNDLE } from './bundles/marketing-campaigns-social';
 import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
 import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
 import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
@@ -159,6 +162,9 @@ export {
   STATUS_BUNDLE,
   MARKETING_BUNDLE,
   MARKETING_AUDIENCE_BUNDLE,
+  MARKETING_CAMPAIGNS_BUNDLE,
+  MARKETING_CAMPAIGNS_APP_BUNDLE,
+  MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   MARKETING_CHATS_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
@@ -335,6 +341,9 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   status: STATUS_BUNDLE,
   marketing: MARKETING_BUNDLE,
   marketingAudience: MARKETING_AUDIENCE_BUNDLE,
+  marketingCampaigns: MARKETING_CAMPAIGNS_BUNDLE,
+  marketingCampaignsApp: MARKETING_CAMPAIGNS_APP_BUNDLE,
+  marketingCampaignsSocial: MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   marketingSocialGuide: MARKETING_SOCIAL_GUIDE_BUNDLE,
   marketingChats: MARKETING_CHATS_BUNDLE,
   socialChats: SOCIAL_CHATS_BUNDLE,

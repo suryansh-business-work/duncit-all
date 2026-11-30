@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { startClusterJob } from '@utils/clusterJob';
+import { inSequence } from '@utils/in-sequence';
 import { WaUserLeadModel, type WaUserLeadDoc } from './whatsapp.model';
 import {
   WaBroadcastModel,
@@ -400,7 +401,7 @@ async function unstick(): Promise<void> {
     status: 'SENDING',
     updated_at: { $lt: new Date(Date.now() - STUCK_MS) },
   }).lean<WaRecipientDoc[]>();
-  for (const recipient of stuck) await settle(recipient, 'FAILED', 'INTERRUPTED');
+  await inSequence(stuck, (recipient) => settle(recipient, 'FAILED', 'INTERRUPTED'));
 }
 
 /** One tick of the sender. Exported for tests. */

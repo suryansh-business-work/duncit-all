@@ -33,7 +33,7 @@ export function ExtractionProvider({ children }: Readonly<{ children: React.Reac
   const { t } = useTranslation();
   const authed = !!getToken();
   const [open, setOpen] = useState(false);
-  const [onDone, setOnDoneState] = useState<(() => void) | undefined>(undefined);
+  const [onDone, setOnDone] = useState<(() => void) | undefined>(undefined);
   const { data, startPolling, stopPolling, refetch } = useQuery<{ waExtraction: WaExtraction | null }>(WA_EXTRACTION, {
     skip: !authed,
     fetchPolicy: 'network-only',
@@ -46,7 +46,7 @@ export function ExtractionProvider({ children }: Readonly<{ children: React.Reac
   const running = job?.status === 'RUNNING';
 
   // A function given to a state setter is an updater, so it is wrapped to be stored as it is.
-  const setOnDone = useCallback((cb: (() => void) | undefined) => setOnDoneState(() => cb), []);
+  const keepOnDone = useCallback((cb: (() => void) | undefined) => setOnDone(() => cb), []);
 
   useEffect(() => {
     if (running) startPolling(WA_EXTRACTION_POLL_MS);
@@ -92,8 +92,8 @@ export function ExtractionProvider({ children }: Readonly<{ children: React.Reac
   }, [cancelMut, refetch]);
 
   const value = useMemo<ExtractionCtx>(
-    () => ({ job, starting, open, setOpen, start, cancel, setOnDone }),
-    [job, starting, open, start, cancel, setOnDone],
+    () => ({ job, starting, open, setOpen, start, cancel, setOnDone: keepOnDone }),
+    [job, starting, open, start, cancel, keepOnDone],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

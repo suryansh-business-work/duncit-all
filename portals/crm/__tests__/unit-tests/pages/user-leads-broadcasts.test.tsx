@@ -200,9 +200,9 @@ describe('one bulk send', () => {
     await screen.findByText('Asha Rao');
     const reads = recipientReads.mock.calls.length;
     await waitFor(() => expect(screen.getByTestId('wa-broadcast-sent')).toHaveTextContent('11'), { timeout: WA_OPS_POLL_MS + 4_000 });
-    await waitFor(() => expect(recipientReads.mock.calls.length).toBe(reads + 1));
+    await waitFor(() => expect(recipientReads.mock.calls).toHaveLength(reads + 1));
     await waitFor(() => expect(screen.getByText('Finished', { selector: '.MuiChip-label' })).toBeInTheDocument(), { timeout: WA_OPS_POLL_MS + 4_000 });
-    expect(recipientReads.mock.calls.length).toBe(reads + 1);
+    expect(recipientReads.mock.calls).toHaveLength(reads + 1);
   }, 30_000);
 
   it('says one is gone, and why one could not be read', async () => {

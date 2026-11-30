@@ -267,6 +267,8 @@ describe('new messages on the account', () => {
     expect(toDate(1_790_000_000_000).getTime()).toBe(1_790_000_000_000);
     expect(toDate(undefined).getTime()).toBeGreaterThan(0);
     expect(isOptOut(' Stop! ', ['stop'])).toBe(true);
+    expect(isOptOut('STOP,.!!', ['stop'])).toBe(true);
+    expect(isOptOut('...', ['stop'])).toBe(false);
     expect(isOptOut('stop sending please', ['stop'])).toBe(true);
     expect(isOptOut('nonstop fun', ['stop'])).toBe(false);
     expect(isOptOut('', ['stop', ''])).toBe(false);

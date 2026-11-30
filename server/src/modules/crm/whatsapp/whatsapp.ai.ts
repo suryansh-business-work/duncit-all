@@ -4,9 +4,10 @@ import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { openaiChat } from '@services/openai/openai.client';
 import { openAiGraphQLError, openAiInvalidJsonError } from '@services/openai/openai.errors';
 import { appFormat } from '@utils/app-time';
+import { inSequence } from '@utils/in-sequence';
 import { WaGroupModel, WaUserLeadModel, type WaUserLeadDoc } from './whatsapp.model';
 import { WaAiJobModel, WaLeadMessageModel, type WaAiJobDoc, type WaGatewayLogDoc } from './whatsapp.model.ops';
-import { bulkUpdate, type BulkOp } from './whatsapp.bulk';
+import { bulkUpdate, inBatches, type BulkOp } from './whatsapp.bulk';
 import {
   compileLeadFilter,
   LEAD_FILTER_FIELDS,
@@ -144,55 +145,50 @@ async function tagGroupBatch(groups: { group_jid: string; name?: string | null; 
 
 type LeadForInherit = Pick<WaUserLeadDoc, '_id' | 'city' | 'area' | 'state' | 'user_type' | 'source_groups'>;
 
-/** Give every lead what its groups say, only where the lead has nothing yet. */
-async function inheritAll(jobId: string): Promise<number> {
-  let last: unknown = null;
-  let changed = 0;
-  for (;;) {
-    const leads: LeadForInherit[] = await WaUserLeadModel.find({
-      connection_key: KEY,
-      'source_groups.0': { $exists: true },
-      ...(last ? { _id: { $gt: last } } : {}),
-    })
-      .sort({ _id: 1 })
-      .limit(INHERIT_BATCH)
-      .select('city area state user_type source_groups')
-      .lean<LeadForInherit[]>();
-    if (leads.length === 0) return changed;
-    await checkpoint(jobId, {});
-    const facts = await inheritedFrom([...new Set(leads.flatMap((l) => (l.source_groups ?? []).map((g) => g.jid)))]);
-    const ops = leads.flatMap((lead): BulkOp[] => {
-      const got = inheritForLead((lead.source_groups ?? []).map((g) => g.jid), facts);
-      const set = Object.fromEntries(
-        (['city', 'area', 'state', 'user_type'] as const).filter((k) => !lead[k] && got[k]).map((k) => [k, got[k]])
-      );
-      if (Object.keys(set).length === 0 && got.ai_tags.length === 0) return [];
-      return [
-        {
-          updateOne: {
-            filter: { _id: lead._id },
-            update: {
-              $set: { ...set, ai_tagged_at: new Date() },
-              ...(got.ai_tags.length > 0 ? { $addToSet: { ai_tags: { $each: got.ai_tags } } } : {}),
-            },
+/** Give every lead after `last` (by id) what its groups say, only where the lead has nothing yet. */
+async function inheritAll(jobId: string, last: unknown = null): Promise<void> {
+  const leads = await WaUserLeadModel.find({
+    connection_key: KEY,
+    'source_groups.0': { $exists: true },
+    ...(last ? { _id: { $gt: last } } : {}),
+  })
+    .sort({ _id: 1 })
+    .limit(INHERIT_BATCH)
+    .select('city area state user_type source_groups')
+    .lean<LeadForInherit[]>();
+  if (leads.length === 0) return;
+  await checkpoint(jobId, {});
+  const facts = await inheritedFrom([...new Set(leads.flatMap((l) => (l.source_groups ?? []).map((g) => g.jid)))]);
+  const ops = leads.flatMap((lead): BulkOp[] => {
+    const got = inheritForLead((lead.source_groups ?? []).map((g) => g.jid), facts);
+    const set = Object.fromEntries(
+      (['city', 'area', 'state', 'user_type'] as const).filter((k) => !lead[k] && got[k]).map((k) => [k, got[k]])
+    );
+    if (Object.keys(set).length === 0 && got.ai_tags.length === 0) return [];
+    return [
+      {
+        updateOne: {
+          filter: { _id: lead._id },
+          update: {
+            $set: { ...set, ai_tagged_at: new Date() },
+            ...(got.ai_tags.length > 0 ? { $addToSet: { ai_tags: { $each: got.ai_tags } } } : {}),
           },
         },
-      ];
-    });
-    if (ops.length > 0) await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
-    changed += ops.length;
-    last = leads.at(-1)?._id;
-  }
+      },
+    ];
+  });
+  if (ops.length > 0) await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
+  await inheritAll(jobId, leads.at(-1)?._id);
 }
 
 async function runGroupTagging(jobId: string): Promise<void> {
   const groups = await WaGroupModel.find({ connection_key: KEY, name: { $ne: '' } }).select('group_jid name community_name description').lean();
   await checkpoint(jobId, { total: groups.length });
   let tagged = 0;
-  for (let i = 0; i < groups.length; i += GROUP_BATCH) {
-    await checkpoint(jobId, { processed: i, tagged });
-    tagged += await tagGroupBatch(groups.slice(i, i + GROUP_BATCH));
-  }
+  await inSequence(inBatches(groups, GROUP_BATCH), async (batch, i) => {
+    await checkpoint(jobId, { processed: i * GROUP_BATCH, tagged });
+    tagged += await tagGroupBatch(batch);
+  });
   await checkpoint(jobId, { processed: groups.length });
   await inheritAll(jobId);
   await checkpoint(jobId, { tagged });
@@ -258,10 +254,10 @@ async function runLeadTagging(jobId: string, filter: Record<string, unknown>): P
     .lean<LeadForTagging[]>();
   await checkpoint(jobId, { total: leads.length });
   let tagged = 0;
-  for (let i = 0; i < leads.length; i += LEAD_BATCH) {
-    await checkpoint(jobId, { processed: i, tagged });
-    tagged += await tagLeadBatch(leads.slice(i, i + LEAD_BATCH));
-  }
+  await inSequence(inBatches(leads, LEAD_BATCH), async (batch, i) => {
+    await checkpoint(jobId, { processed: i * LEAD_BATCH, tagged });
+    tagged += await tagLeadBatch(batch);
+  });
   await checkpoint(jobId, { processed: leads.length, tagged });
 }
 
@@ -345,13 +341,17 @@ function usableFilter(filter: WaLeadFilter): boolean {
   }
 }
 
+/** Which way a message went, and in which group when it was one. */
+const messageSide = (m: { direction: string; group_name?: string | null }): string =>
+  m.group_name ? `${m.direction} [${m.group_name}]` : m.direction;
+
 async function contextOfLead(id: string): Promise<{ lead: WaUserLeadDoc; facts: string; messages: string }> {
   const lead = await WaUserLeadModel.findOne({ _id: id, connection_key: KEY }).select('-raw').lean<WaUserLeadDoc>();
   if (!lead) throw new GraphQLError('This lead no longer exists.', { extensions: { code: 'NOT_FOUND' } });
   const rows = await WaLeadMessageModel.find({ connection_key: KEY, phone: lead.phone }).sort({ sent_at: -1 }).limit(40).lean();
   const messages = rows
     .reverse()
-    .map((m) => `${m.direction}${m.group_name ? ` [${m.group_name}]` : ''} ${appFormat(m.sent_at, 'yyyy-MM-dd HH:mm')}: ${(m.text || m.kind).slice(0, 300)}`)
+    .map((m) => `${messageSide(m)} ${appFormat(m.sent_at, 'yyyy-MM-dd HH:mm')}: ${(m.text || m.kind).slice(0, 300)}`)
     .join('\n');
   const facts = JSON.stringify({
     name: lead.name || lead.push_name,

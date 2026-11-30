@@ -190,7 +190,9 @@ describe('gateway log', () => {
     expect(code('OpenWA GET x failed (503): page')).toBe('GATEWAY_TIMEOUT');
     expect(code('The WhatsApp gateway could not be reached')).toBe('GATEWAY_UNREACHABLE');
     expect(code('boom')).toBe('GATEWAY_ERROR');
-    expect([errorText('x'), errorText(null)]).toEqual(['x', '']);
+    expect([errorText('x'), errorText(null), errorText(undefined)]).toEqual(['x', '', '']);
+    // Anything else thrown still says what it holds.
+    expect(errorText({ status: 502 })).toBe('{ status: 502 }');
   });
 
   it('never throws when a log cannot be written', async () => {

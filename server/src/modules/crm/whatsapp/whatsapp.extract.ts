@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises';
+import { inSequence } from '@utils/in-sequence';
 import {
   WaCommunityModel,
   WaContactModel,
@@ -9,7 +10,7 @@ import {
 } from './whatsapp.model';
 import { createWaClient, type GatewayHistoryMessage, type WaClient } from './whatsapp.client';
 import { whatsappService } from './whatsapp.service';
-import { bulkUpdate, type BulkOp } from './whatsapp.bulk';
+import { bulkUpdate, inBatches, type BulkOp } from './whatsapp.bulk';
 import { normalizePhone } from './whatsapp.phone';
 import { phoneCountry } from './whatsapp.country';
 import { duncitUserIds } from './whatsapp.users';
@@ -103,10 +104,12 @@ export function pickJid(obj: Raw | string | null | undefined): string {
 }
 const pickName = (obj: Raw | null | undefined): string =>
   obj?.name ?? obj?.subject ?? obj?.pushname ?? obj?.pushName ?? obj?.formattedName ?? '';
-const digits = (value: unknown): string => String(value ?? '').replaceAll(/\D/g, '');
+/** A gateway value as text; empty for anything that is not written text or a number. */
+const asText = (value: unknown): string => (typeof value === 'string' || typeof value === 'number' ? String(value) : '');
+const digits = (value: unknown): string => asText(value).replaceAll(/\D/g, '');
 /** A name that is only the number again says nothing about the person. */
 const realName = (value: unknown, phone: string): string => {
-  const name = String(value ?? '').trim();
+  const name = asText(value).trim();
   return name && digits(name) === phone && !/[a-z]/i.test(name) ? '' : name;
 };
 
@@ -248,20 +251,20 @@ async function fetchLists(client: WaClient, sessionId: string): Promise<Lists> {
 /** Ask WhatsApp for the members of the groups the page holds none for, slowly and up to a cap. */
 async function fillMissingMembers(client: WaClient, sessionId: string, groups: GroupRow[], check: () => Promise<void>): Promise<void> {
   const missing = groups.filter((g) => g.participants.length === 0).slice(0, MAX_GROUP_FETCHES);
-  for (const group of missing) {
+  await inSequence(missing, async (group) => {
     await check();
     try {
       const detail = await client.getGroup(sessionId, group.jid);
       group.participants = (detail?.participants ?? detail?.members ?? []) as Raw[];
     } catch (error) {
-      await waLogs.error('extraction', error, `Reading the members of a group failed.`, 'members');
+      await waLogs.error('extraction', error, 'Reading the members of a group failed.', 'members');
     }
     await sleep(waExtractTimings.groupFetchMs);
-  }
+  });
 }
 
 async function saveCommunities(communities: Map<string, string>, groups: GroupRow[]): Promise<void> {
-  for (const [jid, name] of communities) {
+  await inSequence([...communities], async ([jid, name]) => {
     const own = groups.filter((g) => g.community?.jid === jid);
     const members = new Set(own.flatMap((g) => g.participants.map(pickJid)));
     await WaCommunityModel.updateOne(
@@ -269,7 +272,7 @@ async function saveCommunities(communities: Map<string, string>, groups: GroupRo
       { $set: { name, groups_count: own.length, members_count: members.size } },
       { upsert: true }
     );
-  }
+  });
 }
 
 const groupSet = (g: GroupRow, at: Date) => {
@@ -428,7 +431,7 @@ function countPeople(people: Person[], counts: ExtractCounts, marks: Marks): voi
 }
 
 async function readMessages(client: WaClient, sessionId: string, groups: GroupRow[], check: () => Promise<void>): Promise<void> {
-  for (const group of groups) {
+  await inSequence(groups, async (group) => {
     await check();
     let rows: GatewayHistoryMessage[];
     try {
@@ -439,7 +442,7 @@ async function readMessages(client: WaClient, sessionId: string, groups: GroupRo
     }
     if (rows.length > 0) await recordGroupMessages(rows, { jid: group.jid, name: group.name });
     await sleep(waExtractTimings.historyMs);
-  }
+  });
 }
 
 export interface ExtractOptions {
@@ -479,13 +482,12 @@ export async function extractAll(options: ExtractOptions = {}): Promise<ExtractC
     source: conn.phone ?? '',
     at,
   };
-  for (let i = 0; i < all.length; i += BATCH) {
-    const batch = all.slice(i, i + BATCH);
+  await inSequence(inBatches(all, BATCH), async (batch) => {
     await savePeople(batch, marks);
     countPeople(batch, counts, marks);
-    counts.processed = Math.min(all.length, i + BATCH);
+    counts.processed += batch.length;
     await report('contacts');
-  }
+  });
   if (options.readMessages) {
     await report('messages');
     await readMessages(client, conn.session_id, groups, async () => report('messages'));
@@ -582,23 +584,22 @@ export async function resolveHiddenNumbers(): Promise<number> {
     .limit(HIDDEN_PER_RUN)
     .select('contact_jid groups communities')
     .lean<WaContactDoc[]>();
-  let found = 0;
-  for (const contact of hidden) {
+  const shown = await inSequence(hidden, async (contact) => {
     const raw = await client.resolvePhone(conn.session_id, contact.contact_jid).catch(async (error: unknown) => {
       await waLogs.error('extraction', error, 'Looking up a hidden number failed.', 'resolve');
       return null;
     });
     const { valid, phone } = normalizePhone(raw);
     if (valid) {
-      found += 1;
       await showNumber(contact, phone);
     } else {
       // Touched, so the next run asks about the ones not asked yet.
       await WaContactModel.updateOne({ _id: contact._id }, { $set: { number_hidden: true } });
     }
     await sleep(waResolveTimings.gapMs);
-  }
-  return found;
+    return valid;
+  });
+  return shown.filter(Boolean).length;
 }
 
 /** Run an extraction for a job in the background, saving progress and the final numbers on the job. */

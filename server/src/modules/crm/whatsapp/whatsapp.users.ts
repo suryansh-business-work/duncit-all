@@ -4,7 +4,9 @@
  */
 import { UserModel } from '@modules/access/user/user.model';
 import { toMatchedLeadUser, type MatchedLeadUser } from '@modules/crm/leadUserMatch/leadUserMatch';
+import { inSequence } from '@utils/in-sequence';
 import { loadMany, type CacheCarrier } from '@utils/request-cache';
+import { inBatches } from './whatsapp.bulk';
 import { splitPhone } from './whatsapp.country';
 
 const USER_FIELDS = 'profile.first_name profile.last_name profile.profile_photo auth.email auth.phone activity';
@@ -20,11 +22,12 @@ const digits = (value: string | null | undefined): string => String(value ?? '')
 /** An account's full number, as WhatsApp writes it. */
 const fullNumber = (row: UserRow): string => digits(row.auth?.phone?.extension) + digits(row.auth?.phone?.number);
 
-async function readUsers(numbers: string[], fields: string): Promise<UserRow[]> {
+function readUsers(numbers: string[], fields: string): Promise<UserRow[]> {
   return UserModel.find({ 'auth.phone.number': { $in: numbers }, 'metadata.deleted_at': null })
     .select(fields)
     .sort({ _id: 1 })
-    .lean<UserRow[]>();
+    .lean<UserRow[]>()
+    .exec();
 }
 
 /** Every given WhatsApp number that belongs to an account, with that account's row. */
@@ -32,13 +35,11 @@ async function usersByPhone(phones: readonly string[], fields: string): Promise<
   const numbers = [...new Set(phones.map((phone) => splitPhone(phone)?.number).filter((n): n is string => !!n))];
   const asked = new Set(phones);
   const found = new Map<string, UserRow>();
-  for (let at = 0; at < numbers.length; at += QUERY_CHUNK) {
-    const rows = await readUsers(numbers.slice(at, at + QUERY_CHUNK), fields);
-    // Oldest account first, so a number always resolves to the same account.
-    for (const row of rows) {
-      const phone = fullNumber(row);
-      if (asked.has(phone) && !found.has(phone)) found.set(phone, row);
-    }
+  const batches = await inSequence(inBatches(numbers, QUERY_CHUNK), (batch) => readUsers(batch, fields));
+  // Oldest account first, so a number always resolves to the same account.
+  for (const row of batches.flat()) {
+    const phone = fullNumber(row);
+    if (asked.has(phone) && !found.has(phone)) found.set(phone, row);
   }
   return found;
 }

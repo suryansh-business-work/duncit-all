@@ -1,3 +1,4 @@
+import { inSequence } from '@utils/in-sequence';
 import { WaContactModel, WaUserLeadModel } from './whatsapp.model';
 import {
   WaLeadMessageModel,
@@ -80,7 +81,7 @@ function phoneOf(...candidates: (string | null | undefined)[]): string {
 /** Gateway times are epoch seconds; a value already in milliseconds is left alone. */
 export function toDate(timestamp: number | undefined): Date {
   const value = Number(timestamp ?? 0);
-  if (!(value > 0)) return new Date();
+  if (Number.isNaN(value) || value <= 0) return new Date();
   return new Date(value > 1e12 ? value : value * 1000);
 }
 
@@ -293,9 +294,16 @@ async function markBroadcastReplies(messages: IncomingWaMessage[]): Promise<void
   );
 }
 
+/** A message without the full stops, exclamation marks and commas it ends with. */
+function withoutEnding(text: string): string {
+  let end = text.length;
+  while (end > 0 && '.!,'.includes(text.charAt(end - 1))) end -= 1;
+  return text.slice(0, end);
+}
+
 /** True when a short direct message is, or opens with, one of the opt-out words. */
 export function isOptOut(text: string, keywords: readonly string[]): boolean {
-  const said = text.trim().toLowerCase().replaceAll(/[.!,]+$/g, '');
+  const said = withoutEnding(text.trim().toLowerCase());
   if (!said || said.length > OPT_OUT_MAX_CHARS) return false;
   return keywords.some((word) => {
     const key = word.trim().toLowerCase();
@@ -309,7 +317,7 @@ async function applyOptOuts(messages: IncomingWaMessage[]): Promise<void> {
   const safety = await WaSafetyModel.findOne({ connection_key: KEY }).select('opt_out_keywords').lean();
   const keywords = safety?.opt_out_keywords ?? new WaSafetyModel().opt_out_keywords;
   const asked = replies.filter((m) => isOptOut(m.text, keywords));
-  for (const m of asked) {
+  await inSequence(asked, async (m) => {
     await WaUserLeadModel.updateOne(
       { connection_key: KEY, phone: m.phone },
       {
@@ -322,7 +330,7 @@ async function applyOptOuts(messages: IncomingWaMessage[]): Promise<void> {
         },
       }
     );
-  }
+  });
 }
 
 /** Store what is new and update everyone it is about. Returns how many messages were new. */
@@ -370,11 +378,18 @@ export async function syncPersonMessages(phone: string): Promise<number> {
 async function resolveUnknown(messages: IncomingWaMessage[], client: WaClient, sessionId: string): Promise<void> {
   await fillPhones(messages);
   const asked = [...new Set(messages.filter((m) => !m.phone && !m.group && m.direction === 'IN').map((m) => m.person_jid))];
-  for (const jid of asked.slice(0, 20)) {
+  await inSequence(asked.slice(0, 20), async (jid) => {
     const raw = await client.resolvePhone(sessionId, jid).catch(() => null);
     const { valid, phone } = normalizePhone(raw);
     if (valid) for (const m of messages) if (m.person_jid === jid) m.phone = phone;
-  }
+  });
+}
+
+/** Every message stored since a moment, page after page. */
+async function readStored(client: WaClient, sessionId: string, since: number, page = 0): Promise<GatewayStoredMessage[]> {
+  const batch = await client.messagesSince(sessionId, since, page * MESSAGES_PAGE);
+  if (batch.length < MESSAGES_PAGE || page + 1 >= MAX_PAGES) return batch;
+  return [...batch, ...(await readStored(client, sessionId, since, page + 1))];
 }
 
 /** Read everything new on the linked account. Returns how many messages were new. */
@@ -390,13 +405,9 @@ export async function syncNewMessages(): Promise<number> {
   const started = Date.now();
   const since = safety.message_cursor > 0 ? safety.message_cursor - OVERLAP_MS : started - FIRST_LOOKBACK_MS;
   const client = createWaClient(conn.base_url, conn.api_key);
-  const rows: GatewayStoredMessage[] = [];
+  let rows: GatewayStoredMessage[];
   try {
-    for (let page = 0; page < MAX_PAGES; page += 1) {
-      const batch = await client.messagesSince(conn.session_id, since, page * MESSAGES_PAGE);
-      rows.push(...batch);
-      if (batch.length < MESSAGES_PAGE) break;
-    }
+    rows = await readStored(client, conn.session_id, since);
   } catch (error) {
     await waLogs.error('messages', error, 'Reading new messages failed.');
     return 0;

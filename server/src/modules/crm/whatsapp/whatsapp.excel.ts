@@ -30,13 +30,16 @@ export function parseLeadsWorkbook(base64: string): ImportRow[] {
     .filter((r) => r.phone.length > 0);
 }
 
+/** A date as the database or the API gives it. */
+type ExportDate = Date | string | null;
+
 interface ExportLead {
   phone: string;
   name?: string;
   source_account?: string;
   source_communities?: { name?: string }[];
   source_groups?: { name?: string; community_name?: string }[];
-  imported_at?: Date | string | null;
+  imported_at?: ExportDate;
   city?: string;
   area?: string;
   state?: string;
@@ -47,15 +50,15 @@ interface ExportLead {
   ai_tags?: string[];
   is_duncit_user?: boolean;
   do_not_campaign?: boolean;
-  opted_out_at?: Date | string | null;
+  opted_out_at?: ExportDate;
   messages_sent?: number;
   messages_received?: number;
-  last_message_at?: Date | string | null;
+  last_message_at?: ExportDate;
   notes?: string;
 }
 
 const yesNo = (value: boolean | undefined): string => (value ? 'Yes' : 'No');
-const isoDate = (value: Date | string | null | undefined): string => (value ? new Date(value).toISOString() : '');
+const isoDate = (value: ExportDate | undefined): string => (value ? new Date(value).toISOString() : '');
 
 /** Build an .xlsx (base64) of the given user leads for download. */
 export function buildLeadsWorkbook(leads: ExportLead[]): string {

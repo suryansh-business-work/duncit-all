@@ -189,11 +189,12 @@ export interface BulkUpdateInput {
   do_not_campaign_reason?: string | null;
 }
 
-/** The do-not-campaign fields for a set or cleared flag. Clearing it never clears the person's own opt-out. */
-export function campaignFlag(on: boolean, reason: string | null | undefined, byName: string) {
-  return on
-    ? { do_not_campaign: true, do_not_campaign_reason: text(reason, LEAD_LIMITS.reason), do_not_campaign_at: new Date(), do_not_campaign_by: byName }
-    : { do_not_campaign: false, do_not_campaign_reason: '', do_not_campaign_at: null, do_not_campaign_by: '' };
+/** The do-not-campaign fields of a change; none when it leaves the flag alone. Clearing it never clears the person's own opt-out. */
+function campaignFields(input: Pick<BulkUpdateInput, 'do_not_campaign' | 'do_not_campaign_reason'>, byName: string): Record<string, unknown> {
+  if (typeof input.do_not_campaign !== 'boolean') return {};
+  if (!input.do_not_campaign) return { do_not_campaign: false, do_not_campaign_reason: '', do_not_campaign_at: null, do_not_campaign_by: '' };
+  const reason = text(input.do_not_campaign_reason, LEAD_LIMITS.reason);
+  return { do_not_campaign: true, do_not_campaign_reason: reason, do_not_campaign_at: new Date(), do_not_campaign_by: byName };
 }
 
 export function checkStage(stage: string): string {
@@ -207,8 +208,7 @@ function bulkSet(input: BulkUpdateInput, byName: string): Record<string, unknown
   for (const key of ['city', 'area', 'state', 'user_type'] as const) {
     if (input[key] !== undefined && input[key] !== null) set[key] = text(input[key]);
   }
-  if (typeof input.do_not_campaign === 'boolean') Object.assign(set, campaignFlag(input.do_not_campaign, input.do_not_campaign_reason, byName));
-  return set;
+  return Object.assign(set, campaignFields(input, byName));
 }
 
 // --- lists ---------------------------------------------------------------
@@ -303,6 +303,16 @@ async function tagFacet() {
   return [...merged].map(([value, count]) => ({ value, label: value, count })).sort((a, b) => b.count - a.count);
 }
 
+/** Add the contacts of a filter, batch after batch, starting after `last`. */
+async function addFrom(filter: Record<string, unknown>, options: AddOptions, result: AddResult, last: Types.ObjectId | null = null): Promise<void> {
+  // Walked by id, so rows this very call marks as leads cannot shift the pages of an "is not a lead" filter.
+  const page = last ? { $and: [filter, { _id: { $gt: last } }] } : filter;
+  const contacts = await WaContactModel.find(page).sort({ _id: 1 }).limit(BATCH).select('-raw').lean<WaContactDoc[]>();
+  if (contacts.length === 0) return;
+  await addBatch(contacts, options, result);
+  await addFrom(filter, options, result, contacts.at(-1)?._id ?? null);
+}
+
 export const waLeads = {
   /** Turn picked contacts into leads; a number already there is updated, never added again. */
   async addContacts(input: AddContactsInput): Promise<AddResult> {
@@ -312,15 +322,7 @@ export const waLeads = {
     if (total > LEAD_LIMITS.add) throw badInput(`Add up to ${LEAD_LIMITS.add} contacts at a time. Narrow the filter.`);
     const options: AddOptions = { tags: cleanTags(input.tags), lists: await listIds(input.list_id ? [input.list_id] : []) };
     const result: AddResult = { added: 0, already_leads: 0, skipped_hidden: 0, skipped_invalid: 0 };
-    let last: Types.ObjectId | null = null;
-    for (;;) {
-      // Walked by id, so rows this very call marks as leads cannot shift the pages of an "is not a lead" filter.
-      const page: Record<string, unknown> = last ? { $and: [filter, { _id: { $gt: last } }] } : filter;
-      const contacts: WaContactDoc[] = await WaContactModel.find(page).sort({ _id: 1 }).limit(BATCH).select('-raw').lean<WaContactDoc[]>();
-      if (contacts.length === 0) break;
-      await addBatch(contacts, options, result);
-      last = contacts.at(-1)?._id ?? null;
-    }
+    await addFrom(filter, options, result);
     return result;
   },
 
@@ -461,7 +463,7 @@ export async function leadEditSet(input: LeadEdit, byName: string): Promise<Reco
   if (input.stage) set.stage = checkStage(input.stage);
   if (typeof input.notes === 'string') set.notes = text(input.notes, LEAD_LIMITS.notes);
   if (input.list_ids) set.list_ids = await listIds(input.list_ids);
-  if (typeof input.do_not_campaign === 'boolean') Object.assign(set, campaignFlag(input.do_not_campaign, input.do_not_campaign_reason, byName));
+  Object.assign(set, campaignFields(input, byName));
   if (typeof input.phone === 'string') {
     const { valid, phone } = normalizePhone(input.phone);
     if (!valid) throw new Error('Enter a valid phone number (8–15 digits, with country code).');

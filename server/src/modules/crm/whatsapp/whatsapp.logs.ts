@@ -1,3 +1,4 @@
+import { inspect } from 'node:util';
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
@@ -43,7 +44,11 @@ export interface WaLogInput {
 }
 
 /** The readable parts of an unknown error. */
-export const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error ?? ''));
+export function errorText(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === 'string') return error;
+  return error === null || error === undefined ? '' : inspect(error);
+}
 
 /** What a gateway error means, and what to do about it. */
 export function classifyGatewayError(error: unknown): Pick<WaLogInput, 'code' | 'action' | 'level'> {

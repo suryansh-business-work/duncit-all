@@ -88,6 +88,9 @@ export interface WaLeadFilter extends WaFilterGroup {
 const badFilter = (message: string) => new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 
 type Condition = Record<string, unknown>;
+
+/** Every part of a filter, on top of `base`. */
+const together = (parts: Condition[], base: Condition): Condition => parts.reduce((all, part) => combineFilters(all, part), base);
 const EMPTY_VALUES = [null, '', []] as const;
 /** One exact, case-insensitive match: "lucknow" finds "Lucknow". */
 const exactly = (value: string): RegExp => new RegExp(`^${escapedSearchRegex(value).source}$`, 'i');
@@ -153,7 +156,7 @@ function daysCondition(field: LeadField, rule: WaFilterRule): Condition | null {
   if (rule.op !== 'last_days' && rule.op !== 'older_days') return null;
   if (field.kind !== 'date') throw badFilter(`${rule.op} only works on dates.`);
   const days = Number(valueOf(rule));
-  if (!(days > 0)) throw badFilter('Enter how many days.');
+  if (Number.isNaN(days) || days <= 0) throw badFilter('Enter how many days.');
   const edge = new Date(Date.now() - days * DAY_MS);
   return { [field.path]: rule.op === 'last_days' ? { $gte: edge } : { $lt: edge, $ne: null } };
 }
@@ -365,7 +368,7 @@ const CONTACT_SEARCH = ['display_name', 'name', 'push_name', 'phone', 'groups.na
 
 function tablePart(query: WaQuery, config: TableEntityConfig): Condition {
   const { rest, falsy } = relaxFalseFilters(query.filters, config);
-  return [buildTableFilter({ filters: rest }, config), ...falsy].reduce(combineFilters, {});
+  return together([buildTableFilter({ filters: rest }, config), ...falsy], {});
 }
 
 function searchPart(search: string | null | undefined, fields: readonly string[]): Condition {
@@ -393,7 +396,7 @@ export async function leadQueryFilter(query: WaQuery | null | undefined): Promis
     compileLeadFilter(q.advanced),
     await listPart(q.list_id),
   ];
-  return parts.reduce(combineFilters, { connection_key: KEY });
+  return together(parts, { connection_key: KEY });
 }
 
 /** The whole Mongo filter of a contacts query. */
@@ -402,7 +405,7 @@ export function contactQueryFilter(query: WaQuery | null | undefined): Condition
   const own: Condition = { connection_key: KEY };
   if (q.group_jid) own['groups.jid'] = q.group_jid;
   if (q.community_jid) own['communities.jid'] = q.community_jid;
-  return [tablePart(q, CONTACT_TABLE), searchPart(q.search, CONTACT_SEARCH)].reduce(combineFilters, own);
+  return together([tablePart(q, CONTACT_TABLE), searchPart(q.search, CONTACT_SEARCH)], own);
 }
 
 /** The filter of the groups and communities tables. */
@@ -410,7 +413,7 @@ export function groupQueryFilter(query: WaQuery | null | undefined, config: Tabl
   const q = query ?? {};
   const own: Condition = { connection_key: KEY };
   if (q.community_jid && config === GROUP_TABLE) own.community_jid = q.community_jid;
-  return [tablePart(q, config), searchPart(q.search, ['name'])].reduce(combineFilters, own);
+  return together([tablePart(q, config), searchPart(q.search, ['name'])], own);
 }
 
 /** The rows an action covers, as a filter: the ticked ids, or everything the query matches. */

@@ -1,4 +1,5 @@
 import { GraphQLError } from 'graphql';
+import { inSequence } from '@utils/in-sequence';
 import {
   WaCommunityModel,
   WaContactModel,
@@ -217,17 +218,18 @@ export const whatsappData = {
     let duplicates = 0;
     let skipped = 0;
     const phones: string[] = [];
-    for (const row of rows) {
+    // One after another: a number twice in the file is one new lead and one duplicate.
+    await inSequence(rows, async (row) => {
       const { valid, phone } = normalizePhone(row.phone);
       if (!valid) {
         skipped += 1;
-        continue;
+        return;
       }
       const { created } = await upsertLead({ phone, name: row.name ?? '', source_account: 'Excel Import' });
       phones.push(phone);
       if (created) imported += 1;
       else duplicates += 1;
-    }
+    });
     await waLeads.markNewPhones([...new Set(phones)]);
     return { imported, duplicates, skipped };
   },

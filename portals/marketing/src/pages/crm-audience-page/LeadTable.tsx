@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useApolloClient } from '@apollo/client/react';
 import type { DocumentNode } from '@apollo/client';
 import { Typography } from '@mui/material';
-import { DuncitTable, useApolloTableFetch } from '@duncit/table';
+import { DuncitTable, useApolloTableFetch, type DuncitTableSelection, type TableQuerySnapshot } from '@duncit/table';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
 import { readsLeadContacts } from '../audiences-page/paths';
@@ -15,12 +15,15 @@ interface Props {
   variables: Record<string, unknown>;
   /** Changes when the leads do, so the table asks again. */
   version: string;
+  /** Tick boxes, for a list whose members can be removed; pass stable values. */
+  selection?: DuncitTableSelection<CrmAudienceLead>;
+  onQueryChange?: (snapshot: TableQuerySnapshot) => void;
 }
 
 const getRowId = (row: CrmAudienceLead) => `${row.lead_type}:${row.id}`;
 
 /** The leads of a CRM audience, previewed or saved. */
-export default function LeadTable({ query, root, variables, version }: Readonly<Props>) {
+export default function LeadTable({ query, root, variables, version, selection, onQueryChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const client = useApolloClient();
   const { user } = useUserData();
@@ -40,6 +43,8 @@ export default function LeadTable({ query, root, variables, version }: Readonly<
         columns={columns}
         fetchRows={fetchRows}
         getRowId={getRowId}
+        selection={selection}
+        onQueryChange={onQueryChange}
         emptyText={t('marketing.crmAudience.tableEmpty')}
         searchPlaceholder={t('marketing.crmAudience.tableSearch')}
         defaultSort={{ field: 'created_at', dir: 'desc' }}

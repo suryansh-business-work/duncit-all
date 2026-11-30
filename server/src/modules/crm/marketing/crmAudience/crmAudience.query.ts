@@ -1,5 +1,5 @@
 import type { PipelineStage, Types } from 'mongoose';
-import { runTableAggregate, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { buildTableFilter, resolveSort, runTableAggregate, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { PRESENCE } from './crmAudience.contact';
 import { SOURCES } from './crmAudience.source';
 import { FILLED, allOf, anyOf, type AudienceLeadType, type Filter } from './crmAudience.types';
@@ -83,6 +83,29 @@ const TABLE: TableEntityConfig = {
 export function audiencePage(audience: CompiledAudience, input?: TableQueryInput | null) {
   const { model, stages } = union(audience, tableRow);
   return runTableAggregate<AudienceLead>(model, stages, input, TABLE);
+}
+
+/**
+ * References to every lead the members table matches for this query, or to rows `from`–`to` of it,
+ * counted from 1 in the table's own order. Page and page size are the table's, not the action's.
+ */
+export function audienceSelectionRefs(
+  audience: CompiledAudience,
+  input: TableQueryInput | null | undefined,
+  rows?: { from: number; to: number }
+): PromiseLike<Pick<AudienceLead, '_id' | 'lead_type'>[]> {
+  const q = input ?? {};
+  const { model, stages } = union(audience, tableRow);
+  const match = buildTableFilter(q, TABLE);
+  const range: PipelineStage[] = rows ? [{ $sort: resolveSort(q, TABLE) }, { $skip: rows.from - 1 }, { $limit: rows.to - rows.from + 1 }] : [];
+  return model
+    .aggregate<Pick<AudienceLead, '_id' | 'lead_type'>>([
+      ...stages,
+      ...(Object.keys(match).length > 0 ? [{ $match: match } as PipelineStage] : []),
+      ...range,
+      { $project: { lead_type: 1 } },
+    ])
+    .allowDiskUse(true);
 }
 
 export interface AudienceCounts {

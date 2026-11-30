@@ -92,6 +92,12 @@ export const CRM_AUDIENCE_MEMBERS_TABLE = gql`
   ${LEAD}
 `;
 
+export const REMOVE_CRM_AUDIENCE_MEMBERS = gql`
+  mutation RemoveCrmAudienceMembers($list_id: ID!, $selection: CrmAudienceMemberSelectionInput!, $expected: Int!) {
+    removeCrmAudienceMembers(list_id: $list_id, selection: $selection, expected: $expected)
+  }
+`;
+
 export const CREATE_CRM_AUDIENCE_LIST = gql`
   mutation CreateCrmAudienceList($input: CrmAudienceListInput!) {
     createCrmAudienceList(input: $input) {

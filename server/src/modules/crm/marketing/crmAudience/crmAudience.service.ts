@@ -13,7 +13,7 @@ import { leadEmail, leadNumber, maskEmail, maskPhone } from './crmAudience.conta
 import { pathOf } from './crmAudience.plain';
 import { audienceCounts, audienceLeads, audiencePage, audienceRefs, audienceSize, type AudienceLead, type CompiledAudience } from './crmAudience.query';
 import { SOURCES, WA_SCOPE } from './crmAudience.source';
-import { AUDIENCE_LEAD_TYPES, OPS_BY_KIND, type AudienceLeadType, type CrmAudienceDefinition, type FieldOption, type Filter } from './crmAudience.types';
+import { AUDIENCE_LEAD_TYPES, OPS_BY_KIND, allOf, type AudienceLeadType, type CrmAudienceDefinition, type FieldOption, type Filter } from './crmAudience.types';
 import { cleanDefinition, type DefinitionInput } from './crmAudience.validate';
 import { waPathsOf } from './crmAudience.wa';
 
@@ -38,9 +38,21 @@ const definitionOf = (list: CrmList): CrmAudienceDefinition => ({
   })),
 });
 
-/** Who a list holds now: its filters re-run (LIVE), or the members it stored. */
-async function compiledList(list: CrmList): Promise<CompiledAudience> {
-  if (list.mode === 'LIVE') return compileDefinition(definitionOf(list));
+/** A LIVE list's matches, without the leads removed from it by hand. */
+async function liveList(list: CrmList): Promise<CompiledAudience> {
+  const matches = await compileDefinition(definitionOf(list));
+  const kept = await Promise.all(
+    [...matches].map(async ([type, filter]): Promise<[AudienceLeadType, Filter]> => {
+      const removed = await audienceMemberService.removedIds(list._id, type);
+      return [type, removed.length > 0 ? allOf([filter, { _id: { $nin: removed } }]) : filter];
+    })
+  );
+  return new Map(kept);
+}
+
+/** Who a list holds now: its filters re-run (LIVE), or the members it stored, less the removed. */
+export async function compiledList(list: CrmList): Promise<CompiledAudience> {
+  if (list.mode === 'LIVE') return liveList(list);
   const stored = async (type: AudienceLeadType) => ({ type, ids: await audienceMemberService.ids(list._id, type) });
   const held = await Promise.all(definitionOf(list).lead_types.map(stored));
   // A lead moved to another type since is held under its new one, which the list may not draw from.

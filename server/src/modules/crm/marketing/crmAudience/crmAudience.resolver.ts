@@ -2,6 +2,7 @@ import type { GraphQLContext } from '@context';
 import type { TableQueryInput } from '@utils/table-query';
 import { audienceListService, type CrmAudienceListInput } from '../audienceList.service';
 import { readsContacts, requireCrmAudience } from './crmAudience.access';
+import { removeAudienceMembers, type MemberSelectionInput } from './crmAudience.removal';
 import { crmAudienceService } from './crmAudience.service';
 import type { DefinitionInput } from './crmAudience.validate';
 
@@ -32,6 +33,10 @@ export const crmAudienceResolvers = {
     createCrmAudienceList: (_p: unknown, args: { input: CrmAudienceListInput }, ctx: GraphQLContext) => {
       const user = requireCrmAudience(ctx);
       return audienceListService.createCrm(args.input, user.id);
+    },
+    removeCrmAudienceMembers: (_p: unknown, args: { list_id: string; selection: MemberSelectionInput; expected: number }, ctx: GraphQLContext) => {
+      const user = requireCrmAudience(ctx);
+      return removeAudienceMembers(args.list_id, args.selection, args.expected, user.id);
     },
   },
 };

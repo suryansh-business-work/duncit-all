@@ -88,6 +88,26 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
     definition: CrmAudienceDefinitionInput!
   }
 
+  "One lead of an audience, by kind and id."
+  input CrmAudienceMemberRefInput {
+    lead_type: AudienceLeadType!
+    id: ID!
+  }
+
+  "Which leads of a saved audience: ticked ones, rows of the members table, or all it matches."
+  input CrmAudienceMemberSelectionInput {
+    "The ticked leads."
+    members: [CrmAudienceMemberRefInput!]
+    "Every lead query matches."
+    all_matching: Boolean
+    "The members table's query: search, filters and sort."
+    query: TableQueryInput
+    "With row_to: rows row_from to row_to of query, counted from 1 in its sort order."
+    row_from: Int
+    "The last row of the range, itself included."
+    row_to: Int
+  }
+
   type CrmAudienceFieldOption {
     value: String!
     "The stored name. A fixed value's label is the value itself; '__none__' means nothing is set."
@@ -173,5 +193,11 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
   extend type Mutation {
     "Save a list of CRM leads."
     createCrmAudienceList(input: CrmAudienceListInput!): AudienceList!
+    """
+    Remove leads from a LIVE or GROWING CRM audience and return how many. The leads stay in the CRM;
+    the list stops holding them. expected is the number that was confirmed; when the selection no longer
+    holds exactly that many, nothing is removed. A FIXED list never changes.
+    """
+    removeCrmAudienceMembers(list_id: ID!, selection: CrmAudienceMemberSelectionInput!, expected: Int!): Int!
   }
 `;

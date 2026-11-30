@@ -450,12 +450,17 @@ describe('the whole flow, the way Claude walks it', () => {
     });
     expect(init.message?.result?.instructions).toContain('mcp_reason');
 
-    // 5. tools/list: this console's tools, nobody else's.
+    // 5. tools/list: this console's tools, and of another console's only what its own screens send.
     const listed = await rpc(app, '/pods/mcp', tokens.access_token, 'tools/list');
     const tools = listed.message?.result?.tools ?? [];
     const names = tools.map((tool) => tool.name);
     expect(names).toEqual(expect.arrayContaining(['mcp_whoami', 'mcp_search_tools', 'pods_create_pod', 'pods_pods_table', 'pods_audit_timings']));
-    expect(names.filter((name) => name.startsWith('finance_'))).toEqual([]);
+    expect(names.filter((name) => name.startsWith('finance_')).sort((a, b) => a.localeCompare(b))).toEqual([
+      'finance_complete_pod_settlement',
+      'finance_pod_settlement_preview',
+      'finance_public_finance_settings',
+    ]);
+    expect(names.filter((name) => /^(hr|crm|tech|ai|loyalty)_/.test(name))).toEqual([]);
     expect(names).not.toContain('mcp_call_tool');
     expect(tools.find((tool) => tool.name === 'pods_create_pod')?.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: false });
     expect(tools.find((tool) => tool.name === 'pods_pods_table')?.annotations).toMatchObject({ readOnlyHint: true });

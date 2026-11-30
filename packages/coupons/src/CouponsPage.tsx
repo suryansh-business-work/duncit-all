@@ -17,7 +17,12 @@ import {
   type CouponRow,
 } from './queries';
 
-export default function CouponsPage() {
+interface CouponsPageProps {
+  /** False for a seat that may only read: no create, edit or delete. */
+  canWrite?: boolean;
+}
+
+export default function CouponsPage({ canWrite = true }: Readonly<CouponsPageProps>) {
   const { t } = useTranslation();
   const client = useApolloClient();
   const refetchRef = useRef<(() => void) | null>(null);
@@ -80,12 +85,14 @@ export default function CouponsPage() {
         fetchRows={fetchRows}
         refetchRef={refetchRef}
         toolbarActions={
-          <DuncitButton size="small" variant="contained" startIcon={<AddIcon />} onClick={openCreate}>
-            {t('shell.coupons.newCta')}
-          </DuncitButton>
+          canWrite ? (
+            <DuncitButton size="small" variant="contained" startIcon={<AddIcon />} onClick={openCreate}>
+              {t('shell.coupons.newCta')}
+            </DuncitButton>
+          ) : undefined
         }
-        onEdit={openEdit}
-        onDelete={onDelete}
+        onEdit={canWrite ? openEdit : undefined}
+        onDelete={canWrite ? onDelete : undefined}
         onRowClick={openDetail}
       />
 

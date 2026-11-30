@@ -28,8 +28,13 @@ import {
 
 const getRedemptionRowId = (r: CouponRedemptionRow) => r.id;
 
+interface CouponDetailPageProps {
+  /** False for a seat that may only read: no edit or delete. */
+  canWrite?: boolean;
+}
+
 /** Everything one discount code is and everything it has done. */
-export default function CouponDetailPage() {
+export default function CouponDetailPage({ canWrite = true }: Readonly<CouponDetailPageProps>) {
   const { t } = useTranslation();
   const { couponId = '' } = useParams();
   const navigate = useNavigate();
@@ -118,7 +123,7 @@ export default function CouponDetailPage() {
         sx={{ mb: 4 }}
         onBack={goBack}
         actions={
-          row && (
+          row && canWrite && (
             <Stack direction="row" spacing={1}>
               <DuncitButton
                 variant="outlined"

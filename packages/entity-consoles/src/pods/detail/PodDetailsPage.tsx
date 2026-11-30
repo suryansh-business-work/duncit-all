@@ -57,7 +57,7 @@ const userTo = (userId: string) => `/users/${userId}`;
  *
  * The view lives in @duncit/pod-details so Club Admin renders exactly the same
  * page for the pods of the club they administer (rule 40). Offer codes stay
- * here: the coupons console itself moved to the Marketing portal, but the codes
+ * here: the coupons console itself lives in the Loyalty portal, but the codes
  * of ONE pod belong on that pod, so the section is injected as the footer
  * rather than widening the shared view. */
 export default function AdminPodDetailsPage({ backTo, backLabel }: Readonly<AdminPodDetailsProps>) {

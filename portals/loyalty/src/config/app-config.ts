@@ -79,6 +79,7 @@ export const appConfig = {
         { label: 'Pods on Offer', labelKey: 'shell.nav.commissionOfferPods', to: '/commission-offers/pods', icon: 'receipt' },
       ],
     },
+    { label: 'Coupons', labelKey: 'shell.nav.coupons', to: '/coupons', icon: 'percent' },
     {
       label: 'Cards', labelKey: 'shell.nav.cards',
       icon: 'ticket',

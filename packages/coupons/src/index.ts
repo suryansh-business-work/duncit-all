@@ -1,6 +1,6 @@
 // Discount codes, one implementation for the two consoles that touch them.
 //
-// The Marketing portal owns the subject — a coupon is a promotion — and renders
+// The Loyalty portal owns the subject — a coupon is a promotion — and renders
 // the whole `CouponsPage`. Admin still manages the offer codes of a single pod
 // from that pod's detail page, and that section is the SAME table and the SAME
 // dialog: two copies would be two answers to "what does this code do" (rule 40).

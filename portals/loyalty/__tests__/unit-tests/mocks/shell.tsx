@@ -71,5 +71,7 @@ export const setGoogleClientId = (next?: string | null) => {
 
 export const createApolloClient = (_opts: any) => ({});
 export const parseEnvRoles = (_env: unknown, def: string[]) => def;
+/** config/app-config.ts puts it first in the roles that may act here. */
+export { SUPER_ROLE } from '../../../../../packages/shell/src/lib/session';
 export const mountPortal = vi.fn();
 export const ColorModeProvider = ({ children }: any) => children;

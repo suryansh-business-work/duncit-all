@@ -54,6 +54,9 @@ const consoleReads: [string, Field][] = [
   ...pick(referralAdminResolvers.Query, ['referrals', 'referralsTable']),
 ];
 
+/** What the Loyalty console's Coupons screens read: this seat reads that console too. */
+const loyaltyReads: [string, Field][] = pick(couponResolvers.Query, ['coupons', 'couponsTable', 'couponsForPod']);
+
 /** Every write behind those screens — none of them is the analyst's. */
 const consoleWrites: [string, Field][] = [
   ...pick(financeResolvers.Mutation, [
@@ -92,7 +95,7 @@ describe('FINANCE_USER — the read-only Finance seat', () => {
   });
 
   it('every listed field exists (a renamed resolver would otherwise pass silently)', () => {
-    for (const [name, field] of [...consoleReads, ...consoleWrites]) {
+    for (const [name, field] of [...consoleReads, ...loyaltyReads, ...consoleWrites]) {
       expect({ name, type: typeof field }).toEqual({ name, type: 'function' });
     }
   });
@@ -100,6 +103,12 @@ describe('FINANCE_USER — the read-only Finance seat', () => {
   it.each(consoleReads)('reads %s, which a plain user is refused', async (name, field) => {
     // The two option lists are read one kind at a time, as the console does.
     const args = name.startsWith('expenseOptions') ? { kind: 'CATEGORY' } : {};
+    expect(await outcome(field, ctxFor(['USER']), args)).toBe('FORBIDDEN');
+    expect(await outcome(field, analyst(), args)).toBeNull();
+  });
+
+  it.each(loyaltyReads)('reads %s on the Loyalty console, which a plain user is refused', async (_name, field) => {
+    const args = { pod_id: new Types.ObjectId().toHexString() };
     expect(await outcome(field, ctxFor(['USER']), args)).toBe('FORBIDDEN');
     expect(await outcome(field, analyst(), args)).toBeNull();
   });

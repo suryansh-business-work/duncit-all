@@ -41,6 +41,7 @@ exports:
   - 'UserMenu'
   - 'ProfilePage'
   - 'AuthSplitLayout'
+  - 'MovedToConsole'
   - 'RequireAuth'
   - 'createAuthed'
   - 'PageErrorBoundary'
@@ -690,6 +691,17 @@ Every console kept a byte-identical `components/AppShell.tsx` doing exactly this
 copies of one adapter, which is the shape rule 40 exists to stop. Reach for `<AppShell>` directly
 only where a portal genuinely needs different wiring; the older portals still do, and are worth
 migrating whenever one is touched.
+
+`MovedToConsole` is the old address of a screen that moved to another console. It sends the browser
+on (query string included) and shows a link meanwhile. Pass the other console's origin, the copy
+already translated, and `to` only when the path changed there:
+
+```tsx
+<Route
+  path="/coupons/*"
+  element={<MovedToConsole origin={urlConfigs.loyaltyUrl} notice={t('…')} linkLabel={t('…')} />}
+/>
+```
 
 `deriveSearchItems` builds `HeaderSearch` entries from a nav tree — don't hand-write the item list.
 `AppIcon` resolves branding icons through the shared fallback bundle; a remote branding icon that

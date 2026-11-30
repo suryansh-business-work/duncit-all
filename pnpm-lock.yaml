@@ -6693,6 +6693,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/coupons':
+        specifier: workspace:*
+        version: link:../../packages/coupons
       '@duncit/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
@@ -6844,9 +6847,6 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
-      '@duncit/coupons':
-        specifier: workspace:*
-        version: link:../../packages/coupons
       '@duncit/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard

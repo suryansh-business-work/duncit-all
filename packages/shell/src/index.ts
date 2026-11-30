@@ -99,6 +99,8 @@ export {
 export { default as FloatingWindow, type FloatingWindowProps, type WindowRect } from './floating-window';
 export { ShellRuntimeProvider, useShellRuntime, type ShellRuntime } from './lib/runtime';
 export { UserMenu, type UserMenuProps } from './chrome/UserMenu';
+// A screen that moved to another console: sends an old bookmark on to it.
+export { MovedToConsole, type MovedToConsoleProps } from './chrome/MovedToConsole';
 export { ProfilePage } from './chrome/ProfilePage';
 // Event Requests — the partner's list (Partners portal) and staff's (Venues /
 // Hosts consoles) of what members asked for when nothing was coming up.

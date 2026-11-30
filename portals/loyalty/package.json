@@ -21,6 +21,7 @@
     "@apollo/client": "^4.3.1",
     "@duncit/app-settings": "workspace:*",
     "@duncit/buttons": "workspace:*",
+    "@duncit/coupons": "workspace:*",
     "@duncit/dashboard": "workspace:*",
     "@duncit/dialogs": "workspace:*",
     "@duncit/forms": "workspace:*",

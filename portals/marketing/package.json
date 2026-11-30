@@ -26,7 +26,6 @@
     "@duncit/app-settings": "workspace:*",
     "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
-    "@duncit/coupons": "workspace:*",
     "@duncit/dashboard": "workspace:*",
     "@duncit/dialogs": "workspace:*",
     "@duncit/fallback-icons": "workspace:*",

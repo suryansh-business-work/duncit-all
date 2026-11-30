@@ -202,7 +202,7 @@ async function venueNames(members: readonly ICommissionOfferMember[]): Promise<M
 export async function dispatchOfferMessages(offerId: string | Types.ObjectId): Promise<number> {
   try {
     const offer = await CommissionOfferModel.findById(offerId);
-    if (!offer || offer.status !== 'ACTIVE' || offer.ends_at < new Date()) return 0;
+    if (offer?.status !== 'ACTIVE' || offer.ends_at < new Date()) return 0;
     const members = await claimMembers(offer._id as Types.ObjectId);
     if (members.length === 0) return 0;
     const [users, names, { appUrl }] = await Promise.all([

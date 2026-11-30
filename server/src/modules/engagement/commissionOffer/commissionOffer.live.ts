@@ -38,7 +38,7 @@ export interface OfferParties {
 }
 
 const objectIds = (ids: readonly unknown[]): Types.ObjectId[] =>
-  [...new Set(ids.map((id) => String(id ?? '')))].filter((id) => Types.ObjectId.isValid(id)).map((id) => new Types.ObjectId(id));
+  [...new Set(ids.map(String))].filter((id) => Types.ObjectId.isValid(id)).map((id) => new Types.ObjectId(id));
 
 /** One member's hold on one campaign, as the previews and the pod snapshot carry it. */
 export function toLiveOffer(

@@ -160,6 +160,19 @@ export async function syncOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[] 
   return [...kept.map(toStoredOffer), ...claimed];
 }
 
+/** Takes one released use again; null when there is none left to take. */
+async function reclaimOne(podId: unknown, offer: PodCommissionOffer): Promise<StoredPodOffer | null> {
+  const campaign = await CommissionOfferModel.findById(offer.offer_id).select('pods_per_member').lean();
+  if (!campaign || !(await takeUse(offer.member_id, campaign.pods_per_member))) return null;
+  const row = await CommissionOfferUsageModel.updateOne(
+    { pod_id: podId, member_id: offer.member_id, status: 'RELEASED' },
+    { $set: { status: 'RESERVED', live: true, released_at: null, release_reason: '' } }
+  );
+  if (row.modifiedCount === 1) return toStoredOffer(offer);
+  await giveUseBack(offer.member_id);
+  return null;
+}
+
 /**
  * A cancelled pod coming back takes its uses again. One whose use was spent on
  * another pod meanwhile comes back at standard commission for that line.
@@ -168,18 +181,9 @@ export async function syncOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[] 
 export async function reclaimOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[]> {
   const back: StoredPodOffer[] = [];
   for (const offer of pod.commission_offers ?? []) {
-    // eslint-disable-next-line no-await-in-loop
-    const campaign = await CommissionOfferModel.findById(offer.offer_id).select('pods_per_member').lean();
-    // eslint-disable-next-line no-await-in-loop
-    if (!campaign || !(await takeUse(offer.member_id, campaign.pods_per_member))) continue;
-    // eslint-disable-next-line no-await-in-loop
-    const row = await CommissionOfferUsageModel.updateOne(
-      { pod_id: pod._id, member_id: offer.member_id, status: 'RELEASED' },
-      { $set: { status: 'RESERVED', live: true, released_at: null, release_reason: '' } }
-    );
-    // eslint-disable-next-line no-await-in-loop
-    if (row.modifiedCount === 1) back.push(toStoredOffer(offer));
-    else await giveUseBack(offer.member_id);
+    // eslint-disable-next-line no-await-in-loop -- one use at a time: two offers may share a member's last use
+    const reclaimed = await reclaimOne(pod._id, offer);
+    if (reclaimed) back.push(reclaimed);
   }
   return back;
 }

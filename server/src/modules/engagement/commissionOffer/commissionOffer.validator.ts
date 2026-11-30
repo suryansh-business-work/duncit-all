@@ -67,13 +67,15 @@ function cleanComponents(value: unknown): CommissionComponent[] {
   return known;
 }
 
-function cleanInstant(value: unknown, field: string, label: string): Date {
-  const date = new Date(String(value ?? ''));
+type TextInput = string | null | undefined;
+
+function cleanInstant(value: TextInput, field: string, label: string): Date {
+  const date = new Date(value ?? '');
   if (!value || Number.isNaN(date.getTime())) badOffer(`Pick ${label}`, field);
   return date;
 }
 
-function cleanWindow(startsAt: unknown, endsAt: unknown, now: Date): { starts_at: Date; ends_at: Date } {
+function cleanWindow(startsAt: TextInput, endsAt: TextInput, now: Date): { starts_at: Date; ends_at: Date } {
   const starts_at = cleanInstant(startsAt, 'starts_at', 'a start date');
   const ends_at = cleanInstant(endsAt, 'ends_at', 'an end date');
   if (ends_at <= starts_at) badOffer('The end must be after the start', 'ends_at');
@@ -84,16 +86,16 @@ function cleanWindow(startsAt: unknown, endsAt: unknown, now: Date): { starts_at
   return { starts_at, ends_at };
 }
 
-function cleanName(value: unknown): string {
-  const name = String(value ?? '').trim();
+function cleanName(value: TextInput): string {
+  const name = (value ?? '').trim();
   if (name.length < OFFER_LIMITS.nameMin || name.length > OFFER_LIMITS.nameMax) {
     badOffer(`The campaign name must be ${OFFER_LIMITS.nameMin} to ${OFFER_LIMITS.nameMax} characters`, 'name');
   }
   return name;
 }
 
-function cleanDescription(value: unknown): string {
-  const description = String(value ?? '').trim();
+function cleanDescription(value: TextInput): string {
+  const description = (value ?? '').trim();
   if (description.length > OFFER_LIMITS.descriptionMax) {
     badOffer(`The description must be at most ${OFFER_LIMITS.descriptionMax} characters`, 'description');
   }
@@ -127,7 +129,9 @@ export function assertEditable(
   if (stored.status === 'DRAFT') return;
   if (stored.status === 'ENDED') badOffer('This offer has ended and can no longer be edited');
   if (stored.discount_pct !== next.discount_pct) badOffer('The discount is fixed once the offer is published', 'discount_pct');
-  if ([...stored.components].sort().join() !== [...next.components].sort().join()) {
+  const sameCharges =
+    stored.components.length === next.components.length && next.components.every((component) => stored.components.includes(component));
+  if (!sameCharges) {
     badOffer('What the offer reduces is fixed once it is published', 'components');
   }
   if (stored.starts_at.getTime() !== next.starts_at.getTime()) {

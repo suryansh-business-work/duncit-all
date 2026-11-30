@@ -15,6 +15,7 @@
  * A leaf module: types and pure functions only, so finance, pods and venues
  * can all share it without an import cycle.
  */
+import type { Types } from 'mongoose';
 import type { BreakdownRates } from '@modules/finance/finance/breakdown.math';
 import {
   inclusionOf,
@@ -49,7 +50,7 @@ export interface PodCommissionOffer {
   kind: BeneficiaryKind;
   user_id: unknown;
   /** The venue the offer was given to; null on a HOST offer. */
-  venue_id?: unknown;
+  venue_id?: Types.ObjectId | string | null;
   name: string;
   discount_pct: number;
   components: CommissionComponent[];
@@ -114,9 +115,9 @@ export interface OfferedPod {
  */
 export function applicableOffers(pod: OfferedPod): PodCommissionOffer[] {
   const hosts = new Set((pod.pod_hosts_id ?? []).map(String));
-  const venueId = pod.venue_id ? String(pod.venue_id) : '';
+  const venues = new Set([pod.venue_id].filter(Boolean).map(String));
   return (pod.commission_offers ?? []).filter((offer) =>
-    offer.kind === 'HOST' ? hosts.has(String(offer.user_id)) : venueId !== '' && String(offer.venue_id) === venueId
+    offer.kind === 'HOST' ? hosts.has(String(offer.user_id)) : venues.has(String(offer.venue_id))
   );
 }
 
@@ -150,7 +151,8 @@ function plainQuote<T extends object>(quote: T): T {
  * the pod pays that much less. Settled by the same split that priced it.
  */
 export function discountedQuote<T extends QuoteParts>(quote: T, discountPct: number): T {
-  if (!(discountPct > 0) || !(quote.platform_fee_pct > 0)) return quote;
+  const reduces = discountPct > 0 && quote.platform_fee_pct > 0;
+  if (!reduces) return quote;
   const plain = plainQuote(quote);
   const feePct = reduceRate(plain.platform_fee_pct, discountPct);
   const split = splitVenuePrice(Math.round(quotedPriceOf(plain) * 100), plain.gst_pct, feePct, inclusionOf(plain));
@@ -175,7 +177,8 @@ export function discountedVenueCost(
   cost: { amount: number; commissionOnTop: number | null },
   opts: { discountPct: number; feePct: number; gstPct: number; inclusion: Readonly<PriceInclusion> }
 ): { amount: number; commissionOnTop: number | null } {
-  if (cost.commissionOnTop === null || cost.commissionOnTop <= 0 || !(opts.discountPct > 0)) return cost;
+  const reduces = opts.discountPct > 0;
+  if (cost.commissionOnTop === null || cost.commissionOnTop <= 0 || !reduces) return cost;
   const payout = Math.round(cost.amount * 100);
   const fee = Math.round(cost.commissionOnTop * 100);
   const gst = Math.max(0, opts.gstPct);

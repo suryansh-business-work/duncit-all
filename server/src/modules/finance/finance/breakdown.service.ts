@@ -396,7 +396,8 @@ async function venueCostReducer(opts: {
   standardRates: BreakdownRates;
   isOffer: boolean;
 }): Promise<(cost: VenueCost) => VenueCost> {
-  if (!opts.venueId || !(opts.discount.VENUE_COMMISSION > 0)) return (cost) => cost;
+  const reduces = opts.discount.VENUE_COMMISSION > 0;
+  if (!opts.venueId || !reduces) return (cost) => cost;
   const inclusion = await resolvePricingInclusion({ hostUserId: opts.hostUserId, venueId: opts.venueId });
   return (cost) =>
     discountedVenueCost(cost, {

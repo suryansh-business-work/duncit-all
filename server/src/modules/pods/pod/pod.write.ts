@@ -102,6 +102,22 @@ function venueStateForCreate(
   return { pending: false, approval: venueApprovalForCreate(preApprovedSlot, false) };
 }
 
+/** The Loyalty commission offers a new pod takes from its host and venue; a free pod takes none. */
+async function offersForCreate(input: { pod_type: string; pod_hosts_id: string[] }, venueId: unknown) {
+  if (isFreePod({ pod_type: input.pod_type })) return [];
+  return offersForNextPod({ hostUserIds: input.pod_hosts_id, venueId });
+}
+
+/** Books a new pod's slot. A lost slot deletes the pod it was for; its offers are free for the next one. */
+async function bookOrReleaseOffers(podDocId: Types.ObjectId, book: () => Promise<void>): Promise<void> {
+  try {
+    await book();
+  } catch (error) {
+    if (!(await PodModel.exists({ _id: podDocId }))) await releaseOffersOfPod(podDocId, 'CREATE_FAILED');
+    throw error;
+  }
+}
+
 export const podWriteMethods = {
   /**
    * The ONE funnel every pod is born through. `opts.autoPodSlot` is the Auto Pod
@@ -166,9 +182,7 @@ export const podWriteMethods = {
       : { venue_id: null, location_id: null, zone_name: null };
     // Duncit takes less on this pod when its host or venue holds a Loyalty
     // commission offer: read here, claimed below once everything else has passed.
-    const commissionOffers = isFreePod({ pod_type: input.pod_type })
-      ? []
-      : await offersForNextPod({ hostUserIds: input.pod_hosts_id, venueId: venueLocation.venue_id });
+    const commissionOffers = await offersForCreate(input, venueLocation.venue_id);
     const commissionDiscount = discountOf(commissionOffers);
     // API-side mirror of the Step-4 UI rules: a paid pod must cover the venue's
     // slot price and leave the host a positive projected payout (finance owns
@@ -285,14 +299,10 @@ export const podWriteMethods = {
       throw error;
     });
 
-    try {
+    await bookOrReleaseOffers(podDocId, async () => {
       await bookOrHoldSlotForPod(doc, slotDoc, needsVenueApproval, autoPodSlot, partnerRequestSlot);
       if (offer) await placeVenueOfferForPod(doc, offer);
-    } catch (error) {
-      // A lost slot deletes the pod it was for; its offer is free for the next one.
-      if (!(await PodModel.exists({ _id: podDocId }))) await releaseOffersOfPod(podDocId, 'CREATE_FAILED');
-      throw error;
-    }
+    });
     if (partnerRequestSlot) {
       // The pod exists and holds the slot; closing the request is bookkeeping and
       // must never undo that, so a failure here is logged, not thrown.

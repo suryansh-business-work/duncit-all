@@ -27,9 +27,19 @@ const mwebFallback = (): string => {
   return isStagingApi ? 'https://staging.mweb.duncit.com' : 'https://mweb.duncit.com';
 };
 
+/** A sibling console, following the API this build talks to: a staging Marketing never sends anyone to production. */
+const consoleUrl = (key: string, devPort: number): string => {
+  if (isDevelopment) return `http://localhost:${devPort}`;
+  return isStagingApi ? `https://staging.${key}.duncit.com` : `https://${key}.duncit.com`;
+};
+
 export const urlConfigs = {
   isDevelopment,
   graphqlUrl,
+  /** Coupons moved to the Loyalty console. */
+  loyaltyUrl: consoleUrl('loyalty', 2047),
+  /** Mail Preferences moved to the Communications console. */
+  communicationsUrl: consoleUrl('communications', 2035),
   /** The member web app — where Occasions previews a look (`/?occasion=<key>`). */
   mwebUrl: withoutTrailingSlash(import.meta.env.VITE_MWEB_URL || mwebFallback()),
   /** The ecomm storefront (it has no staging host) — where the Ecomm Store tab previews its looks. */

@@ -6,7 +6,7 @@ import SendIcon from '@mui/icons-material/Send';
 import { RhfTextField } from '@duncit/forms';
 import { FormActionsRow } from '@duncit/ui';
 import DateTimeField from '../../../components/DateTimeField';
-import { peopleCount } from '../../../lib/reach';
+import { audienceOptionLabel, peopleCount } from '../../../lib/reach';
 import CampaignMjmlEditor from './CampaignMjmlEditor';
 import CampaignVariables from './CampaignVariables';
 import {
@@ -96,12 +96,12 @@ export default function MarketingCampaignForm({
             >
               {audienceLists.length === 0 && (
                 <MenuItem disabled value="">
-                  No saved lists yet — create one under Target Audience
+                  {t('marketing.audiences.createUnderAudiences')}
                 </MenuItem>
               )}
               {audienceLists.map((list) => (
                 <MenuItem key={list.id} value={list.id}>
-                  {`${list.name} · ${list.member_count.toLocaleString()}`}
+                  {audienceOptionLabel(t, list)}
                 </MenuItem>
               ))}
             </RhfTextField>

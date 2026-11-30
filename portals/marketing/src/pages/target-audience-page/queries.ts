@@ -75,9 +75,13 @@ export const AUDIENCE_LIST_CANDIDATES = gql`
   }
 `;
 
-const AUDIENCE_LIST_FIELDS = gql`
+export const AUDIENCE_LIST_FIELDS = gql`
   fragment AudienceListFields on AudienceList {
     id
+    kind
+    mode
+    lead_types
+    members_synced_at
     name
     description
     owner
@@ -97,8 +101,8 @@ const AUDIENCE_LIST_FIELDS = gql`
 `;
 
 export const AUDIENCE_LISTS_TABLE = gql`
-  query AudienceListsTable($query: TableQueryInput) {
-    audienceListsTable(query: $query) {
+  query AudienceListsTable($query: TableQueryInput, $kind: AudienceListKind) {
+    audienceListsTable(query: $query, kind: $kind) {
       total
       rows {
         ...AudienceListFields
@@ -112,6 +116,16 @@ export const AUDIENCE_LIST = gql`
   query AudienceList($id: ID!) {
     audienceList(id: $id) {
       ...AudienceListFields
+      crm_match
+      crm_groups {
+        match
+        rules {
+          field
+          op
+          value
+          values
+        }
+      }
     }
   }
   ${AUDIENCE_LIST_FIELDS}
@@ -131,6 +145,15 @@ export const AUDIENCE_LIST_OWNERS = gql`
 export const CREATE_AUDIENCE_LIST = gql`
   mutation CreateAudienceList($input: AudienceListInput!) {
     createAudienceList(input: $input) {
+      id
+      name
+    }
+  }
+`;
+
+export const DUPLICATE_AUDIENCE_LIST = gql`
+  mutation DuplicateAudienceListAsFixed($id: ID!, $name: String!) {
+    duplicateAudienceListAsFixed(id: $id, name: $name) {
       id
       name
     }

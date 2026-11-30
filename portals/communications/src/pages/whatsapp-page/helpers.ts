@@ -27,7 +27,7 @@ export const WA_AUDIENCE_LABELS: Record<string, string> = {
  * reason there are four. */
 export const WA_AUDIENCE_HINTS: Record<string, string> = {
   ALL_USERS: 'Everyone with a usable WhatsApp number, resolved when the send runs.',
-  AUDIENCE_LIST: 'A saved Target Audience list. Membership is recomputed when you send.',
+  AUDIENCE_LIST: 'A saved audience list. Membership is recomputed when you send.',
   SPECIFIC_USERS: 'Only the people you pick. Their saved WhatsApp number is used.',
   MANUAL_NUMBERS: 'Only the numbers you type in — they need not have an account.',
 };

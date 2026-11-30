@@ -1,4 +1,5 @@
 import type { LocationDoc } from '@duncit/location';
+import type { AudienceMode } from '../audiences-page/mode';
 
 /** One targetable person, as `audienceTable` returns them. */
 export interface AudienceRow {
@@ -32,11 +33,25 @@ export interface AudienceListFilterRow {
   values: string[];
 }
 
-/** A saved Target Audience list. Stores criteria, not people, so member_count
- * is recomputed by the server every time it is read — the criteria plus anyone
- * added by hand, minus anyone removed by hand. */
+/** One group of a CRM list's filters, as stored. */
+export interface StoredRuleGroup {
+  match: 'ALL' | 'ANY';
+  rules: { field: string; op: string; value?: string | null; values: string[] }[];
+}
+
+/** A saved audience list. member_count is recomputed by the server every time it
+ * is read — on a LIVE list the criteria plus anyone added by hand, minus anyone
+ * removed by hand; on a FIXED or GROWING one, whoever it stores. */
 export interface AudienceListRow {
   id: string;
+  kind: 'IN_APP' | 'CRM';
+  mode: AudienceMode;
+  /** CRM only. */
+  lead_types: string[];
+  members_synced_at?: string | null;
+  /** CRM only, and only where one list is read. */
+  crm_match?: 'ALL' | 'ANY';
+  crm_groups?: StoredRuleGroup[];
   name: string;
   description: string;
   owner: string;

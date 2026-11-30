@@ -2,6 +2,7 @@ import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Paper, Stack, Typography } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
+import ModeField from './ModeField';
 import OwnerField from './OwnerField';
 import {
   audienceListSchema,
@@ -57,8 +58,7 @@ export default function AudienceListForm({
           <Typography variant="body2" sx={{
             color: "text.secondary"
           }}>
-            The filters you chose in step 1 are saved with the list, so it keeps matching new
-            signups after you save it.
+            The filters you chose in step 1 are saved with the list.
           </Typography>
         </Stack>
 
@@ -80,6 +80,7 @@ export default function AudienceListForm({
           hint="What this audience is for."
         />
         <OwnerField control={control} options={owners} loading={loadingOwners} />
+        <ModeField control={control} />
       </Stack>
     </Paper>
   );

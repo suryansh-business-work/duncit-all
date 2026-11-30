@@ -15,3 +15,11 @@ export function peopleCount(count: number): string {
 export function peopleLabel(count: number | null): string {
   return count === null ? 'Counting…' : peopleCount(count);
 }
+
+type Translate = (key: string, options?: { vars?: Record<string, string | number> }) => string;
+
+/** A saved list as a dropdown offers it: how many it holds, and that they are leads when they are. */
+export function audienceOptionLabel(t: Translate, list: { name: string; kind: 'IN_APP' | 'CRM'; member_count: number }): string {
+  const count = list.member_count.toLocaleString();
+  return list.kind === 'CRM' ? t('marketing.audiences.crmOption', { vars: { name: list.name, count } }) : `${list.name} · ${count}`;
+}

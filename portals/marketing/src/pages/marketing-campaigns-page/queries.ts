@@ -114,13 +114,44 @@ export const RENDER_MARKETING_CAMPAIGN = gql`
   }
 `;
 
-/** Saved Target Audience lists, each with its live reach. */
+/** Saved audience lists of both kinds, each with its live reach: an email goes to accounts and leads alike. */
 export const AUDIENCE_LISTS_FOR_CAMPAIGN = gql`
   query AudienceListsForCampaign {
-    audienceLists {
+    audienceLists(kinds: [IN_APP, CRM]) {
       id
       name
+      kind
       member_count
+    }
+  }
+`;
+
+/** One lead a campaign to a CRM audience went to. */
+export interface CampaignRecipientRow {
+  id: string;
+  name: string;
+  email: string;
+  status: string;
+  reason: string;
+  opened_at: string | null;
+  clicked_at: string | null;
+  created_at: string;
+}
+
+export const MARKETING_CAMPAIGN_RECIPIENTS_TABLE = gql`
+  query MarketingCampaignRecipientsTable($campaign_id: ID!, $query: TableQueryInput) {
+    marketingCampaignRecipientsTable(campaign_id: $campaign_id, query: $query) {
+      total
+      rows {
+        id
+        name
+        email
+        status
+        reason
+        opened_at
+        clicked_at
+        created_at
+      }
     }
   }
 `;

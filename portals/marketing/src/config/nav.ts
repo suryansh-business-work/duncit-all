@@ -3,7 +3,8 @@ import type { AppNavItem } from '@duncit/shell';
 /**
  * The sidebar, grouped by what a marketer is doing: connecting networks,
  * planning what goes out, reaching leads, running campaigns and their channels,
- * reading results, and the keys it all runs on.
+ * ads, the link tools, reading results, the keys it all runs on, and the
+ * occasion looks at the bottom.
  *
  * Every label is the shared catalogue's key; the shell always renders
  * `labelKey`, so the key stands in for the required `label` rather than
@@ -46,22 +47,26 @@ const OUTREACH = group('shell.nav.outreach', 'forum', [leaf('shell.nav.sequences
 // What runs on its own: the agents that plan with Claude and act through code.
 const AUTOMATION = group('shell.nav.automation', 'ai', [leaf('shell.nav.agents', '/automation/agents', 'ai')]);
 
-// Everything that is sent, published or promoted, and the audience it goes to.
+// Everything that is sent or published, and the audiences it goes to.
 const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
-  leaf('shell.nav.email', '/campaigns/email', 'email'),
-  leaf('shell.nav.targetAudience', '/audience', 'personSearch'),
+  leaf('shell.nav.emails', '/campaigns/email', 'email'),
   leaf('shell.nav.notifications', '/notifications', 'notifications'),
   leaf('shell.nav.appPopups', '/app-popups', 'image'),
-  leaf('shell.nav.status', '/status', 'newspaper'),
-  leaf('shell.nav.mailPreferences', '/campaigns/mail-preferences', 'markEmailRead'),
-  leaf('shell.nav.occasions', '/occasions', 'celebration'),
-  leaf('shell.nav.coupons', '/coupons', 'percent'),
-  leaf('shell.nav.shortLinks', '/short-links', 'link'),
-  leaf('shell.nav.externalLinks', '/external-links', 'language'),
-  group('shell.nav.ads', 'campaign', [
-    leaf('shell.nav.adsApproval', '/ads-approvals', 'campaign'),
-    leaf('shell.nav.liveAds', '/live-ads', 'insights'),
-    leaf('shell.nav.adsSettings', '/ads-settings', 'settings'),
+  leaf('shell.nav.customStatus', '/status', 'newspaper'),
+  leaf('shell.nav.audiences', '/audience', 'personSearch'),
+]);
+
+// Ads other people book, and what they cost.
+const ADS = group('shell.nav.ads', 'campaign', [
+  leaf('shell.nav.adsApproval', '/ads-approvals', 'campaign'),
+  leaf('shell.nav.liveAds', '/live-ads', 'insights'),
+  leaf('shell.nav.adsSettings', '/ads-settings', 'settings'),
+]);
+
+const TOOLS = group('shell.nav.tools', 'tools', [
+  group('shell.nav.links', 'link', [
+    leaf('shell.nav.shortLinks', '/short-links', 'link'),
+    leaf('shell.nav.externalLinks', '/external-links', 'language'),
   ]),
 ]);
 
@@ -78,12 +83,28 @@ const ANALYTICS = group('shell.nav.analytics', 'analytics', [
 
 const SETTINGS = group('shell.nav.settings', 'settings', [leaf('shell.nav.integrations', '/settings/integrations', 'tune')]);
 
+// The festive look every Duncit app wears: an app-wide switch, not a campaign.
+const OCCASIONS = leaf('shell.nav.occasions', '/occasions', 'celebration');
+
 /** The roles that reach Settings and Approvals — keys, app credentials and decisions are a manager's. */
 const MANAGER_ROLES = new Set(['SUPER_ADMIN', 'MARKETING_MANAGER']);
 const APPROVALS_PATH = '/approvals';
 
 /** The full sidebar, as a marketing manager sees it. */
-export const MARKETING_NAV: readonly AppNavItem[] = [OVERVIEW, SOCIAL, PUBLISHING, CREATE, OUTREACH, AUTOMATION, CAMPAIGNS, ANALYTICS, SETTINGS];
+export const MARKETING_NAV: readonly AppNavItem[] = [
+  OVERVIEW,
+  SOCIAL,
+  PUBLISHING,
+  CREATE,
+  OUTREACH,
+  AUTOMATION,
+  CAMPAIGNS,
+  ADS,
+  TOOLS,
+  ANALYTICS,
+  SETTINGS,
+  OCCASIONS,
+];
 
 /** The sidebar for one person: sections their roles cannot act on are left out, not greyed. */
 export function buildNav(roles: readonly string[]): AppNavItem[] {

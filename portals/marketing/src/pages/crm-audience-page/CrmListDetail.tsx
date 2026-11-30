@@ -1,0 +1,53 @@
+import { useMemo } from 'react';
+import { useQuery } from '@apollo/client/react';
+import { Alert, Chip, Stack } from '@mui/material';
+import { parseApiError } from '@duncit/utils';
+import { useTranslation } from '@duncit/app-settings';
+import AudienceListHeader from '../target-audience-page/AudienceListHeader';
+import type { AudienceListRow } from '../target-audience-page/helpers';
+import CountsPanel from './CountsPanel';
+import LeadTable from './LeadTable';
+import { leadTypeLabel } from './labels';
+import { groupSummary } from './rule-summary';
+import { CRM_AUDIENCE_COUNTS, CRM_AUDIENCE_FIELDS, CRM_AUDIENCE_MEMBERS_TABLE } from './queries';
+import type { CrmAudienceCounts, CrmAudienceField } from './types';
+
+/** A saved CRM list: how it was built, how big it is and who is in it. */
+export default function CrmListDetail({ list }: Readonly<{ list: AudienceListRow }>) {
+  const { t } = useTranslation();
+  const counts = useQuery<{ crmAudienceCounts: CrmAudienceCounts }>(CRM_AUDIENCE_COUNTS, {
+    variables: { list_id: list.id },
+    fetchPolicy: 'cache-and-network',
+  });
+  const fields = useQuery<{ crmAudienceFields: CrmAudienceField[] }>(CRM_AUDIENCE_FIELDS);
+  const fieldMap = useMemo(() => new Map((fields.data?.crmAudienceFields ?? []).map((field) => [field.key, field])), [fields.data]);
+  const groups = list.crm_groups ?? [];
+  const joiner = list.crm_match === 'ANY' ? t('marketing.crmAudience.or') : t('marketing.crmAudience.and');
+
+  const chips = (
+    <>
+      {list.lead_types.map((type) => (
+        <Chip key={type} size="small" variant="outlined" label={leadTypeLabel(t, type)} />
+      ))}
+      {groups.length === 0 && <Chip size="small" variant="outlined" label={t('marketing.targetAudience.noFiltersEveryone')} />}
+      {groups.map((group, index) => (
+        <Chip
+          key={JSON.stringify(group)}
+          size="small"
+          variant="outlined"
+          label={`${index > 0 ? `${joiner} ` : ''}${groupSummary(t, group, fieldMap)}`}
+          sx={{ maxWidth: '100%', height: 'auto', '& .MuiChip-label': { whiteSpace: 'normal', py: 0.5 } }}
+        />
+      ))}
+    </>
+  );
+
+  return (
+    <Stack spacing={2}>
+      <AudienceListHeader list={list} chips={chips} />
+      {counts.error && <Alert severity="error">{parseApiError(counts.error, t('marketing.crmAudience.previewFailed'))}</Alert>}
+      <CountsPanel counts={counts.data?.crmAudienceCounts ?? null} loading={counts.loading} />
+      <LeadTable query={CRM_AUDIENCE_MEMBERS_TABLE} root="crmAudienceMembersTable" variables={{ list_id: list.id }} version={list.id} />
+    </Stack>
+  );
+}

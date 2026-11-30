@@ -26,11 +26,11 @@ import {
   EMPTY_FILTERS,
   type AudienceFilterState,
 } from './audience-filters';
+import { AUDIENCE_PATHS } from '../audiences-page/paths';
 import { AUDIENCE_LIST_OWNERS, CREATE_AUDIENCE_LIST } from './queries';
 import { useTranslation } from '@duncit/app-settings';
 
 const STEPS = ['Choose the audience', 'Name the list'];
-
 
 /** Two steps: define who is in the list, then say what the list is. */
 export default function CreateAudienceListPage() {
@@ -52,7 +52,7 @@ export default function CreateAudienceListPage() {
   const defaultOwnerId = user?.user_id ?? '';
   const filterCount = activeFilterCount(filters);
 
-  const backToLists = () => navigate('/audience');
+  const backToLists = () => navigate(AUDIENCE_PATHS.inApp);
 
   /** Leaving throws away the filters, so say so before it happens. */
   const requestLeave = () => {
@@ -73,6 +73,7 @@ export default function CreateAudienceListPage() {
             owner: ownerNameFor(values.owner_user_id, owners),
             owner_user_id: values.owner_user_id,
             filters: buildFilters(filters),
+            mode: values.mode,
           },
         },
       });
@@ -97,7 +98,7 @@ export default function CreateAudienceListPage() {
           <BackHeader
             onBack={requestLeave}
             backAriaLabel="Back to audience lists"
-            eyebrow="Target Audience"
+            eyebrow={t('marketing.audiences.inAppTitle')}
             title={t('marketing.targetAudience.createList')}
           />
         </Box>
@@ -120,9 +121,7 @@ export default function CreateAudienceListPage() {
             data-testid="audience-match-count"
           />
           {step === 1 && (
-            <DuncitButton startIcon={<ArrowBackIcon />} onClick={() => setStep(0)} disabled={saving}>
-              Back
-            </DuncitButton>
+            <DuncitButton startIcon={<ArrowBackIcon />} onClick={() => setStep(0)} disabled={saving}>Back</DuncitButton>
           )}
           {step === 0 && (
             <DuncitButton
@@ -163,8 +162,8 @@ export default function CreateAudienceListPage() {
           <Typography variant="body2" sx={{
             color: "text.secondary"
           }}>
-            Filter down to the people you want. The list saves these filters, so it keeps matching
-            new signups after you save it.
+            Filter down to the people you want. On the next step you choose whether the list keeps
+            matching new signups or stays as it is now.
           </Typography>
           <AudiencePicker
             filters={filters}

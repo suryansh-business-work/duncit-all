@@ -105,6 +105,8 @@ export default function CreateCampaignPage() {
     // A server-side error means the campaign exists but did not go out — the
     // draft is saved either way, so the list is still where you belong next.
     if (created?.error) notifyError(created.error);
+    // One message per lead takes as long as the list is, so it is still going out.
+    else if (created?.status === 'SENDING') notifySuccess(t('marketing.crmAudience.campaignSending'));
     else notifySuccess(values.scheduled_at ? 'Campaign scheduled' : 'Campaign sent');
     navigate(CAMPAIGNS_PATH);
   };

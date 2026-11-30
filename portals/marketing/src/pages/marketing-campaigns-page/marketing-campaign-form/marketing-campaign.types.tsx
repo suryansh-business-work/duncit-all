@@ -6,10 +6,12 @@ import type { CampaignVariable } from '../queries';
 export type CampaignChannel = 'EMAIL';
 export type CampaignAudience = 'ALL_USERS' | 'NEWSLETTER_SUBSCRIBERS' | 'AUDIENCE_LIST';
 
-/** A saved Target Audience list, offered as a campaign audience. */
+/** A saved audience list, offered as a campaign audience. */
 export interface CampaignAudienceList {
   id: string;
   name: string;
+  /** Duncit accounts, or CRM leads — who are each written to on their own. */
+  kind: 'IN_APP' | 'CRM';
   member_count: number;
 }
 const defaultMjml = `<mjml>

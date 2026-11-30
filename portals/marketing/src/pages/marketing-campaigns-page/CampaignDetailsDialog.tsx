@@ -18,6 +18,7 @@ import { parseApiError } from '@duncit/utils';
 import CampaignHtmlFrame from './CampaignHtmlFrame';
 import CampaignSummary from './CampaignSummary';
 import CampaignEngagement from './CampaignEngagement';
+import CampaignRecipients from './CampaignRecipients';
 import { CAMPAIGN_STATUS_COLORS, canDelete, canSend } from './helpers';
 import { MARKETING_CAMPAIGN, type MarketingCampaignDetail } from './queries';
 import type { CampaignAudienceList } from './marketing-campaign-form';
@@ -53,6 +54,8 @@ export default function CampaignDetailsDialog({
   if (!campaignId) return null;
 
   const campaign = data?.marketingCampaign;
+  // Only a campaign to CRM leads keeps a row per recipient.
+  const toLeads = audienceLists.some((list) => list.kind === 'CRM' && list.id === campaign?.audience_list_id);
 
   return (
     <Dialog open fullWidth maxWidth="md" onClose={busy ? undefined : onClose}>
@@ -101,6 +104,7 @@ export default function CampaignDetailsDialog({
               formatDateTime={formatDateTime}
             />
             <CampaignEngagement campaign={campaign} formatDateTime={formatDateTime} />
+            {toLeads && <CampaignRecipients campaignId={campaign.campaign_id} formatDateTime={formatDateTime} />}
             <Box>
               <Typography component="h3"
                 variant="subtitle2"

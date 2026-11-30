@@ -54,14 +54,14 @@ export default function MarketingCampaignsPage() {
         const result = await sendCampaign({ variables: { campaign_id: row.campaign_id } });
         const sent = result.data?.sendMarketingCampaign;
         if (sent?.error) notifyError(sent.error);
-        else notifySuccess('Campaign sent');
+        else notifySuccess(sent?.status === 'SENDING' ? t('marketing.crmAudience.campaignSending') : 'Campaign sent');
       } catch (e) {
         notifyError(parseApiError(e, 'Campaign send failed'));
         return;
       }
       refetchRef.current?.();
     },
-    [sendCampaign],
+    [sendCampaign, t],
   );
 
   const confirmDelete = async (row: MarketingCampaignRow) => {

@@ -25,9 +25,10 @@ export const WA_CAMPAIGN_SETUP = gql`
       name
       description
     }
-    audienceLists {
+    audienceLists(kinds: [IN_APP, CRM]) {
       id
       name
+      kind
       member_count
     }
   }
@@ -361,6 +362,8 @@ export interface WaCampaignVariable {
 export interface WaAudienceList {
   id: string;
   name: string;
+  /** Duncit accounts, or CRM leads. */
+  kind: 'IN_APP' | 'CRM';
   member_count: number;
 }
 

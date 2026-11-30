@@ -48,18 +48,15 @@ describe('Marketing sidebar', () => {
       '/outreach/sequences',
       '/automation/agents',
       '/campaigns/email',
-      '/audience',
       '/notifications',
       '/app-popups',
       '/status',
-      '/campaigns/mail-preferences',
-      '/occasions',
-      '/coupons',
-      '/short-links',
-      '/external-links',
+      '/audience',
       '/ads-approvals',
       '/live-ads',
       '/ads-settings',
+      '/short-links',
+      '/external-links',
       '/analytics/overview',
       '/analytics/social',
       '/analytics/content',
@@ -67,7 +64,35 @@ describe('Marketing sidebar', () => {
       '/analytics/automation',
       '/analytics/contacts',
       '/settings/integrations',
+      '/occasions',
     ]);
+  });
+
+  it('keeps Campaigns to what is sent or published, and gives Ads and the link tools sections of their own', () => {
+    const labels = (key: string) => MARKETING_NAV.find((item) => item.labelKey === key)?.children?.map((child) => child.labelKey);
+    expect(labels('shell.nav.campaigns')).toEqual([
+      'shell.nav.emails',
+      'shell.nav.notifications',
+      'shell.nav.appPopups',
+      'shell.nav.customStatus',
+      'shell.nav.audiences',
+    ]);
+    expect(labels('shell.nav.ads')).toEqual(['shell.nav.adsApproval', 'shell.nav.liveAds', 'shell.nav.adsSettings']);
+    const links = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.tools')?.children?.[0];
+    expect(links?.labelKey).toBe('shell.nav.links');
+    expect(links?.children?.map((child) => child.labelKey)).toEqual(['shell.nav.shortLinks', 'shell.nav.externalLinks']);
+  });
+
+  it('ends with Occasions, below Settings, for every seat', () => {
+    const last = { label: 'shell.nav.occasions', labelKey: 'shell.nav.occasions', to: '/occasions', icon: 'celebration' };
+    expect(MARKETING_NAV.at(-1)).toEqual(last);
+    expect(MARKETING_NAV.at(-2)?.labelKey).toBe('shell.nav.settings');
+    expect(buildNav(['MARKETING_EDITOR']).at(-1)).toEqual(last);
+  });
+
+  it('lists neither Coupons nor Mail Preferences: they are Loyalty’s and Communications’', () => {
+    expect(destinations(MARKETING_NAV)).not.toContain('/coupons');
+    expect(destinations(MARKETING_NAV)).not.toContain('/campaigns/mail-preferences');
   });
 
   it('puts Create — the reel studio, banners and the Media Library — right after Publishing, as a section of its own', () => {
@@ -107,9 +132,11 @@ describe('Marketing sidebar', () => {
       'shell.nav.outreach',
       'shell.nav.automation',
       'shell.nav.campaigns',
+      'shell.nav.ads',
+      'shell.nav.tools',
       'shell.nav.analytics',
       'shell.nav.settings',
-      'shell.nav.ads',
+      'shell.nav.links',
     ]);
     for (const header of headers) expect(header.to).toBeUndefined();
   });
@@ -149,8 +176,7 @@ describe('Marketing sidebar', () => {
     expect(buildNav([])).toHaveLength(MARKETING_NAV.length - 1);
   });
 
-  it('has no Tools section: Move leads is one of the CRM portal’s tools', () => {
-    expect(MARKETING_NAV.map((item) => item.labelKey)).not.toContain('shell.nav.tools');
+  it('has no Move leads tool: it is one of the CRM portal’s tools', () => {
     expect(destinations(MARKETING_NAV).filter((to) => to.startsWith('/tools'))).toEqual([]);
   });
 

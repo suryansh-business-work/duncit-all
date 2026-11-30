@@ -46,7 +46,7 @@ export default function AudienceTargetFields({
             >
               {audienceLists.length === 0 && (
                 <MenuItem disabled value="">
-                  No saved lists yet — create one under Target Audience
+                  {t('marketing.audiences.createUnderAudiences')}
                 </MenuItem>
               )}
               {audienceLists.map((list) => (

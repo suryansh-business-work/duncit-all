@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { ProfilePage, createAuthed } from '@duncit/shell';
 import { NotifyHost } from '@duncit/dialogs';
-import { CouponDetailPage, CouponsPage } from '@duncit/coupons';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/dashboard-page/DashboardPage';
 import ContactsDashboardPage from './pages/contacts-page';
@@ -10,12 +9,13 @@ import AnalyticsSocialPage from './pages/analytics-social-page';
 import AnalyticsContentPage from './pages/analytics-content-page';
 import AnalyticsFunnelPage from './pages/analytics-funnel-page';
 import AnalyticsAutomationPage from './pages/analytics-automation-page';
+import AudiencesPage from './pages/audiences-page';
+import CreateCrmAudiencePage from './pages/crm-audience-page/CreateCrmAudiencePage';
 import AudienceListsPage from './pages/target-audience-page/AudienceListsPage';
 import CreateAudienceListPage from './pages/target-audience-page/CreateAudienceListPage';
 import AudienceListDetailPage from './pages/target-audience-page/AudienceListDetailPage';
 import MarketingCampaignsPage from './pages/marketing-campaigns-page/MarketingCampaignsPage';
 import CreateCampaignPage from './pages/marketing-campaigns-page/CreateCampaignPage';
-import MailPreferenceAnalyticsPage from './pages/mail-preference-analytics-page';
 import ShortLinksPage from './pages/short-links-page/ShortLinksPage';
 import ShortLinkDetailPage from './pages/short-links-page/ShortLinkDetailPage';
 import ExternalLinksPage from './pages/external-links-page';
@@ -44,6 +44,7 @@ import NewBannerPage from './pages/banners-page/new/NewBannerPage';
 import BannerDetailPage from './pages/banners-page/detail/BannerDetailPage';
 import MediaLibraryPage from './pages/media-library-page';
 import AppShell from './components/AppShell';
+import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
 import { getToken } from './lib/session';
 
@@ -87,26 +88,33 @@ export default function App() {
         {/* Automation: the agents that plan with Claude and act through code */}
         <Route path="/automation/agents" element={authed(<AgentsPage />)} />
         {/* Campaigns and the channels they go out on */}
-        <Route path="/audience" element={authed(<AudienceListsPage />)} />
-        <Route path="/audience/new" element={authed(<CreateAudienceListPage />)} />
+        <Route path="/audience" element={authed(<AudiencesPage />)} />
+        <Route path="/audience/in-app" element={authed(<AudienceListsPage kind="IN_APP" />)} />
+        <Route path="/audience/in-app/new" element={authed(<CreateAudienceListPage />)} />
+        <Route path="/audience/crm" element={authed(<AudienceListsPage kind="CRM" />)} />
+        <Route path="/audience/crm/new" element={authed(<CreateCrmAudiencePage />)} />
+        <Route path="/audience/new" element={<Redirect to="/audience/in-app/new" />} />
         <Route path="/audience/:listId" element={authed(<AudienceListDetailPage />)} />
         <Route path="/campaigns/email" element={authed(<MarketingCampaignsPage />)} />
         <Route path="/campaigns/email/new" element={authed(<CreateCampaignPage />)} />
-        <Route path="/campaigns/mail-preferences" element={authed(<MailPreferenceAnalyticsPage />)} />
-        <Route path="/coupons" element={authed(<CouponsPage />)} />
-        <Route path="/coupons/:couponId" element={authed(<CouponDetailPage />)} />
+        {/* Mail Preferences moved to Communications and Coupons to Loyalty: old bookmarks follow. */}
+        <Route path="/campaigns/mail-preferences" element={<MovedToCommunications to="/emails/mail-preferences" />} />
+        <Route path="/coupons/*" element={<MovedToLoyalty />} />
+        {/* Tools: the links */}
         <Route path="/short-links" element={authed(<ShortLinksPage />)} />
         <Route path="/short-links/:linkId" element={authed(<ShortLinkDetailPage />)} />
         <Route path="/external-links" element={authed(<ExternalLinksPage />)} />
         {/* The same detail page: an external link's analytics are the same
             analytics, and it reads which list to go Back to off the path. */}
         <Route path="/external-links/:linkId" element={authed(<ShortLinkDetailPage />)} />
+        {/* Occasions */}
         <Route path="/occasions" element={authed(<OccasionsPage />)} />
         <Route path="/occasions/themes/new" element={authed(<OccasionThemeEditorPage />)} />
         <Route path="/occasions/themes/:key" element={authed(<OccasionThemeEditorPage />)} />
         <Route path="/notifications" element={authed(<NotificationsPage />)} />
         <Route path="/app-popups" element={authed(<AppPopupsPage />)} />
         <Route path="/status" element={authed(<StatusPage />)} />
+        {/* Ads */}
         <Route path="/ads-approvals" element={authed(<AdsApprovalsPage />)} />
         <Route path="/live-ads" element={authed(<LiveAdsPage />)} />
         <Route path="/ads-settings" element={authed(<AdsSettingsPage />)} />

@@ -34,7 +34,7 @@ import StatusForm, {
 import StatusTable from './StatusTable';
 
 /**
- * Marketing > Status — the statuses Duncit itself publishes.
+ * Marketing > Custom Status — the statuses Duncit itself publishes.
  *
  * A status is not sent; it is published. The apps read the live ones on every
  * open, so switching one off or letting it expire takes it out of the rail
@@ -129,7 +129,7 @@ export default function StatusPage() {
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <AutoAwesomeIcon color="primary" />
           <Typography component="h1" variant="h5">
-            {t('shell.nav.status')}
+            {t('shell.nav.customStatus')}
           </Typography>
         </Stack>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>

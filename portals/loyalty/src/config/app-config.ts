@@ -71,6 +71,15 @@ export const appConfig = {
       ],
     },
     {
+      label: 'Commission Offers', labelKey: 'shell.nav.commissionOffers',
+      icon: 'handshake',
+      children: [
+        { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/commission-offers/dashboard', icon: 'insights' },
+        { label: 'All Offers', labelKey: 'shell.nav.commissionOfferList', to: '/commission-offers/all', icon: 'handshake' },
+        { label: 'Pods on Offer', labelKey: 'shell.nav.commissionOfferPods', to: '/commission-offers/pods', icon: 'receipt' },
+      ],
+    },
+    {
       label: 'Cards', labelKey: 'shell.nav.cards',
       icon: 'ticket',
       children: [

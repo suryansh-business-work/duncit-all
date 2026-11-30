@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type {
   FieldValues,
   Path,
@@ -38,6 +38,16 @@ interface Args<T extends FieldValues> {
   campaign: AisensyCampaign | null;
   setValue: UseFormSetValue<T>;
   getValues: UseFormGetValues<T>;
+  /**
+   * The AiSensy campaign a saved send was written on, '' for a new one. With it
+   * the form is a page rather than a dialog: the header asset that was saved
+   * stays until another campaign is picked, and no field is judged before
+   * somebody has been to it.
+   */
+  savedFor?: string;
+  /** What else a button's row starts with, for a form that keeps more on it than
+   * its value. Declared outside the component: a new object is a new layout. */
+  newButton?: Readonly<Record<string, unknown>>;
 }
 
 export function useTemplateFields<T extends FieldValues>({
@@ -46,7 +56,13 @@ export function useTemplateFields<T extends FieldValues>({
   campaign,
   setValue,
   getValues,
+  savedFor,
+  newButton,
 }: Readonly<Args<T>>): void {
+  const isPage = savedFor !== undefined;
+  // A dialog's asset follows the URL alone; on a page it belongs to a campaign.
+  const campaignName = isPage ? (campaign?.name ?? '') : '';
+  const assetOf = useRef(savedFor);
   const known = template !== null;
   const paramCount = template?.param_count ?? 0;
   const needsMedia = template?.needs_media === true;
@@ -60,20 +76,25 @@ export function useTemplateFields<T extends FieldValues>({
 
   useEffect(() => {
     const set = (name: string, value: unknown) => {
-      setValue(name as Path<T>, value as PathValue<T, Path<T>>, { shouldValidate: true });
+      setValue(name as Path<T>, value as PathValue<T, Path<T>>, { shouldValidate: !isPage });
     };
+    const current = getValues() as unknown as TemplateFieldValues;
     // The asset follows the CAMPAIGN, which AiSensy can answer for even when its
     // template cannot be read. Its own asset is the prefill, so the common case
     // is one glance rather than one lookup; typing over it is the override, and
-    // that survives until the campaign itself changes.
+    // that survives until the campaign itself changes. On a page it also
+    // survives AiSensy not having said which campaign that is.
+    const stays = isPage && (!campaignName || (assetOf.current === campaignName && Boolean(current.media_url)));
     set('media_required', needsMedia);
-    set('media_url', campaignUrl);
-    set('media_filename', campaignFilename);
+    if (!stays) {
+      set('media_url', campaignUrl);
+      set('media_filename', campaignFilename);
+    }
+    if (campaignName) assetOf.current = campaignName;
 
     // Rows can only be laid out from a template. With none, leave them alone —
     // that keeps a duplicated send's own values usable.
     if (!known) return;
-    const current = getValues() as unknown as TemplateFieldValues;
     set(
       'template_params',
       Array.from({ length: paramCount }, (_, index) => ({
@@ -83,10 +104,11 @@ export function useTemplateFields<T extends FieldValues>({
     const positions = positionKey ? positionKey.split(',').map(Number) : [];
     set(
       'buttons',
-      positions.map((position) => ({
-        index: position,
-        value: current.buttons?.find((row) => row.index === position)?.value ?? '',
-      }))
+      positions.map((position) => {
+        const row = current.buttons?.find((one) => one.index === position);
+        // Whatever else a form keeps on a button's row is carried with its value.
+        return { ...newButton, ...row, index: position, value: row?.value ?? '' };
+      })
     );
   }, [
     resetCount,
@@ -94,8 +116,11 @@ export function useTemplateFields<T extends FieldValues>({
     paramCount,
     positionKey,
     needsMedia,
+    campaignName,
     campaignUrl,
     campaignFilename,
+    isPage,
+    newButton,
     setValue,
     getValues,
   ]);

@@ -12,6 +12,8 @@ interface Props<T extends FieldValues> {
   /** What these params mean here — a campaign resolves variables per recipient,
    * a test send does not, so the caption is the caller's to write. */
   hint: ReactNode;
+  /** What stands at the end of a value's box: a way to put a variable in it. */
+  adornment?: (index: number) => ReactNode;
 }
 
 /**
@@ -26,6 +28,7 @@ export default function ParamsField<T extends FieldValues>({
   control,
   body,
   hint,
+  adornment,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const { fields } = useFieldArray({ control, name: 'template_params' as never });
@@ -51,6 +54,7 @@ export default function ParamsField<T extends FieldValues>({
           label={t('marketingWhatsapp.paramLabel', { vars: { n: `{{${index + 1}}}` } })}
           size="small"
           hint={paramContext(body, index + 1) || undefined}
+          slotProps={adornment && { input: { endAdornment: adornment(index) } }}
         />
       ))}
     </Stack>

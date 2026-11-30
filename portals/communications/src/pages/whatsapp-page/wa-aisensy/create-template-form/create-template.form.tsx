@@ -17,6 +17,8 @@ import {
 interface Props {
   open: boolean;
   busy: boolean;
+  /** What a new template starts as, for a screen that is for one kind of message. */
+  category?: CreateTemplateValues['category'];
   onClose: () => void;
   /** Resolves false when AiSensy refused, which keeps the draft on screen. */
   onSubmit: (input: CreateAisensyTemplateInput) => Promise<boolean>;
@@ -28,7 +30,7 @@ interface Props {
  * dialog rather than left to be discovered, because the cost of finding out
  * later is a second Meta review under a second name.
  */
-export default function CreateTemplateForm({ open, busy, onClose, onSubmit }: Readonly<Props>) {
+export default function CreateTemplateForm({ open, busy, category, onClose, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
   const schema = useMemo(() => createTemplateSchema(t), [t]);
   const {
@@ -44,8 +46,8 @@ export default function CreateTemplateForm({ open, busy, onClose, onSubmit }: Re
   });
 
   useEffect(() => {
-    if (open) reset(emptyValues());
-  }, [open, reset]);
+    if (open) reset(emptyValues(category));
+  }, [open, category, reset]);
 
   // Watched whole rather than field by field: the preview redraws from every
   // part of the draft, so there is nothing here that is not already changing.

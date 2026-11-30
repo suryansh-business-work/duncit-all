@@ -1,6 +1,7 @@
 import { Alert, Skeleton, Stack, Typography } from '@mui/material';
 import type { WaMediaRef } from '@duncit/communication';
 import { useTranslation } from '@duncit/app-settings';
+import type { AisensyButtonInput } from '../queries';
 import TemplateSample from '../wa-aisensy/TemplateSample';
 import { templateFor, useAisensyCatalogue } from '../wa-aisensy/useAisensyCatalogue';
 import SentVariables from './SentVariables';
@@ -17,9 +18,15 @@ interface Props {
    * template is itself the answer: nothing was attached, and AiSensy refused
    * the send with `Media URL Missing`. */
   media?: WaMediaRef;
+  /** What filled each dynamic CTA link, by the button's place on the template. */
+  buttons?: AisensyButtonInput[];
   /** An extra line for a campaign send, whose per-person tokens are not
    * resolved at this level. */
   note?: string;
+  /** The heading and the line under it, for a message that has not gone out:
+   * by default they say that it has. */
+  title?: string;
+  hint?: string;
 }
 
 /**
@@ -46,7 +53,10 @@ export default function SentMessage({
   params,
   labels,
   media,
+  buttons,
   note,
+  title,
+  hint,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   // The Project API is a live round trip; a send with no campaign name on it
@@ -59,12 +69,12 @@ export default function SentMessage({
       <Typography variant="overline" sx={{
         color: "text.secondary"
       }}>
-        {t('marketingWhatsapp.logs.messageTitle')}
+        {title ?? t('marketingWhatsapp.logs.messageTitle')}
       </Typography>
       <Typography variant="caption" sx={{
         color: "text.secondary"
       }}>
-        {t('marketingWhatsapp.logs.messageHint')}
+        {hint ?? t('marketingWhatsapp.logs.messageHint')}
       </Typography>
       {note && (
         <Typography variant="caption" sx={{
@@ -74,7 +84,7 @@ export default function SentMessage({
         </Typography>
       )}
 
-      {template && <TemplateSample template={template} params={params} media={media} />}
+      {template && <TemplateSample template={template} params={params} media={media} buttons={buttons} />}
       {!template && loading && <Skeleton variant="rounded" height={180} />}
       {!template && !loading && (
         <Alert severity="info">{t('marketingWhatsapp.logs.messageUnknown')}</Alert>

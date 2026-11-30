@@ -142,6 +142,27 @@ describe('ParamsField', () => {
     expect(screen.getByText('Per recipient')).toBeInTheDocument();
     expect(screen.getByLabelText('Value {{1}}')).toHaveAccessibleDescription(/Hi \{\{1\}\}/);
     expect(screen.getByLabelText('Value {{2}}')).not.toHaveAccessibleDescription(/…/);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('stands what it is given at the end of each value’s own box', () => {
+    renderWithProviders(
+      <Host
+        defaults={campaignValues({ template_params: [{ value: '' }, { value: '' }] })}
+        render={(control) => (
+          <ParamsField
+            control={control}
+            body="Hi {{1}}, in {{2}}"
+            hint="Per recipient"
+            adornment={(index) => <button type="button">{`Variable for ${index + 1}`}</button>}
+          />
+        )}
+      />
+    );
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Variable for 1',
+      'Variable for 2',
+    ]);
   });
 });
 

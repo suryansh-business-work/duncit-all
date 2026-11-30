@@ -66,9 +66,9 @@ export function createTemplateSchema(t: Translator['t']) {
 
 export type CreateTemplateValues = z.infer<ReturnType<typeof createTemplateSchema>>;
 
-export const emptyValues = (): CreateTemplateValues => ({
+export const emptyValues = (category: CreateTemplateValues['category'] = 'UTILITY'): CreateTemplateValues => ({
   name: '',
-  category: 'UTILITY',
+  category,
   language: '',
   type: 'TEXT',
   body: '',

@@ -1,5 +1,5 @@
 import { mountPortal } from '@duncit/shell';
-import { flattenCatalogue, STATUS_BUNDLE, TECH_BUNDLE } from '@duncit/app-settings';
+import { flattenCatalogue, STATUS_BUNDLE, TECH_BUNDLE, TECH_MOBILE_BUNDLE } from '@duncit/app-settings';
 import { createSessionUserLoader } from '@duncit/user-context';
 import { logs } from '@duncit/logs';
 import { urlConfigs } from './config/url-configs';
@@ -20,6 +20,7 @@ mountPortal({
   // both is what keeps the dropdown and the chip from drifting apart.
   i18nFallback: {
     ...flattenCatalogue(TECH_BUNDLE),
+    ...flattenCatalogue(TECH_MOBILE_BUNDLE),
     ...flattenCatalogue(STATUS_BUNDLE),
   },
   loadUser: createSessionUserLoader(apolloClient),

@@ -11,7 +11,7 @@ import { buildMovedLead, MOVE_LIMITS, moveProblem } from './leadMove.rules';
 
 /**
  * Move CRM leads to another lead type — a host lead filed under venue leads
- * becomes a host lead. Marketing › Tools › Move leads and the MCP tool
+ * becomes a host lead. CRM › Tools › Move leads and the MCP tool
  * move_crm_leads both land here, through the same resolver.
  *
  * Each lead moves in its own transaction: it is written into the target type

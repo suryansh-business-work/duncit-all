@@ -27,6 +27,7 @@ import { TwilioSetupScreen } from '@/screens/settings/TwilioSetupScreen';
 import { DashboardScreen } from '@/screens/dashboard/DashboardScreen';
 import { UserLeadsScreen } from '@/screens/user-leads/UserLeadsScreen';
 import { EmailVerifierScreen } from '@/screens/email-verifier/EmailVerifierScreen';
+import { MoveLeadsScreen } from '@/screens/move-leads/MoveLeadsScreen';
 import { QualityAnalyticsScreen } from '@/screens/quality-analytics/QualityAnalyticsScreen';
 import { LeadResearchScreen } from '@/screens/lead-research/LeadResearchScreen';
 import { CandidateScreen } from '@/screens/lead-research/CandidateScreen';
@@ -125,6 +126,11 @@ export function RootNavigator() {
           name="EmailVerifier"
           component={EmailVerifierScreen}
           options={{ title: t('shell.nav.emailVerifier') }}
+        />
+        <Stack.Screen
+          name="MoveLeads"
+          component={MoveLeadsScreen}
+          options={{ title: t('shell.nav.moveLeads') }}
         />
         <Stack.Screen
           name="UserLeadDetail"

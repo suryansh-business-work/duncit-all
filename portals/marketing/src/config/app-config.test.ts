@@ -66,7 +66,6 @@ describe('Marketing sidebar', () => {
       '/analytics/funnel',
       '/analytics/automation',
       '/analytics/contacts',
-      '/tools/move-leads',
       '/settings/integrations',
     ]);
   });
@@ -109,7 +108,6 @@ describe('Marketing sidebar', () => {
       'shell.nav.automation',
       'shell.nav.campaigns',
       'shell.nav.analytics',
-      'shell.nav.tools',
       'shell.nav.settings',
       'shell.nav.ads',
     ]);
@@ -148,15 +146,12 @@ describe('Marketing sidebar', () => {
     expect(buildNav(['MARKETING_MANAGER'])).toContain(settings);
     expect(buildNav(['SUPER_ADMIN', 'USER'])).toContain(settings);
     expect(buildNav(['MARKETING_READER'])).not.toContain(settings);
-    expect(buildNav([])).toHaveLength(MARKETING_NAV.length - 2);
+    expect(buildNav([])).toHaveLength(MARKETING_NAV.length - 1);
   });
 
-  it('shows Tools › Move leads to a marketing manager or super admin and to nobody else', () => {
-    const tools = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.tools');
-    expect(tools?.children).toEqual([{ label: 'shell.nav.moveLeads', labelKey: 'shell.nav.moveLeads', to: '/tools/move-leads', icon: 'compare' }]);
-    expect(buildNav(['MARKETING_MANAGER'])).toContain(tools);
-    expect(buildNav(['SUPER_ADMIN'])).toContain(tools);
-    expect(buildNav(['MARKETING_EDITOR'])).not.toContain(tools);
+  it('has no Tools section: Move leads is one of the CRM portal’s tools', () => {
+    expect(MARKETING_NAV.map((item) => item.labelKey)).not.toContain('shell.nav.tools');
+    expect(destinations(MARKETING_NAV).filter((to) => to.startsWith('/tools'))).toEqual([]);
   });
 
   it('leaves Approvals out for an editor, whose sends wait on a manager, and keeps the rest of Overview', () => {

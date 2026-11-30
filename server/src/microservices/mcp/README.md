@@ -219,16 +219,15 @@ The Social Intelligence settings and health (`marketingSocialIntelSettings`, `sa
 
 ### Move leads (`tools/crm/lead-move.tools.ts`)
 
-Marketing › Tools › Move leads as one tool, listed on the gateway, `crm` and `marketing` connectors.
-Allowed for SUPER_ADMIN, CRM_MANAGER and MARKETING_MANAGER (checked by the resolver).
+CRM › Tools › Move leads (portal and app) as one tool, listed on the gateway and the `crm` connector.
+Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 
 | Tool | Runs | Notes |
 |---|---|---|
 | `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason`. Each lead keeps its id and moves in its own transaction with its logs, reminders, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason. |
 
 Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no contact details) or
-`search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
-(`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
+`search_crm_leads`. The derived `crm_move_crm_leads` needs `mcp_confirm` too.
 
 ### Uploads (`/uploads/mcp`, derived from GraphQL)
 

@@ -1,6 +1,6 @@
 import gql from 'graphql-tag';
 
-/** Marketing › Tools › Move leads: move CRM leads from one lead type to another. */
+/** CRM › Tools › Move leads (portal and app): move CRM leads from one lead type to another. */
 export const leadMoveTypeDefs = gql`
   "How one lead came out of a move. SKIPPED: it was already of the target type."
   enum CrmLeadMoveOutcome {

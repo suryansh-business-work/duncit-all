@@ -4,8 +4,7 @@ import { GraphQLError } from 'graphql';
 import { renderWithProviders } from '../testkit';
 import { audienceListOwnersMock } from '../mocks';
 import LeadOwnerDialog from '../../src/pages/leads-shared/LeadOwnerDialog';
-import { crmLeadUrl } from '../../src/pages/leads-shared/crmLink';
-import { canMoveLeads, canPickOwner } from '../../src/pages/leads-shared/roles';
+import { canPickOwner } from '../../src/pages/leads-shared/roles';
 import { AUDIENCE_LIST_OWNERS } from '../../src/pages/target-audience-page/queries';
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
@@ -16,24 +15,6 @@ describe('roles', () => {
     expect(canPickOwner(['MARKETING_MANAGER'])).toBe(true);
     expect(canPickOwner(['MARKETING_EDITOR'])).toBe(false);
     expect(canPickOwner(undefined)).toBe(false);
-  });
-
-  it('lets the CRM’s and Marketing’s managers and super admins move CRM leads, nobody else', () => {
-    expect(canMoveLeads(['MARKETING_MANAGER'])).toBe(true);
-    expect(canMoveLeads(['CRM_MANAGER'])).toBe(true);
-    expect(canMoveLeads(['SUPER_ADMIN'])).toBe(true);
-    expect(canMoveLeads(['MARKETING_EDITOR', 'CITY_ADMIN'])).toBe(false);
-    expect(canMoveLeads(null)).toBe(false);
-  });
-});
-
-describe('crmLeadUrl', () => {
-  it('points at the CRM record of each lead type, on this build’s CRM portal', () => {
-    expect(crmLeadUrl('VENUE_LEAD', 'v1')).toBe('http://localhost:2007/venue-leads/v1/view');
-    expect(crmLeadUrl('HOST_LEAD', 'h1')).toBe('http://localhost:2007/host-leads/h1/view');
-    expect(crmLeadUrl('ECOMM_LEAD', 'e 1')).toBe('http://localhost:2007/ecomm-leads/e%201/view');
-    expect(crmLeadUrl('CREATOR_LEAD', 'c1')).toBe('http://localhost:2007/creator-leads/c1/view');
-    expect(crmLeadUrl('COMMUNITY_LEAD', 'm1')).toBe('http://localhost:2007/community-leads/m1/view');
   });
 });
 

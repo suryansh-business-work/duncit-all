@@ -22,6 +22,7 @@ export type NavTarget =
         | 'Dashboard'
         | 'UserLeads'
         | 'EmailVerifier'
+        | 'MoveLeads'
         | 'QualityAnalytics'
         | 'LeadResearch'
         | 'CallPrompts'
@@ -152,6 +153,12 @@ export const CRM_NAV: readonly NavItem[] = [
         labelKey: 'shell.nav.emailVerifier',
         icon: m('mark-email-read'),
         target: { type: 'screen', screen: 'EmailVerifier' },
+      },
+      {
+        key: 'moveLeads',
+        labelKey: 'shell.nav.moveLeads',
+        icon: m('compare-arrows'),
+        target: { type: 'screen', screen: 'MoveLeads' },
       },
     ],
   },

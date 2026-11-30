@@ -52,7 +52,7 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   cancelLeadSearchJobTool,
   retryLeadSearchJobTool,
   getLeadQualitySettingsTool,
-  // CRM leads filed under the wrong type: Marketing › Tools › Move leads.
+  // CRM leads filed under the wrong type: CRM › Tools › Move leads.
   moveCrmLeadsTool,
   // Lead Quality V2: Social Intelligence and verification diagnostics (all read-only).
   getSocialProfileIntelligenceTool,

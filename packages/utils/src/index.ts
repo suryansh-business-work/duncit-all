@@ -2660,6 +2660,14 @@ export {
   CRM_QUALIFICATION_TONE,
   type CrmTone,
 } from './crm-quality-labels';
+// CRM › Tools › Move leads labels (CRM portal + Duncit CRM app).
+export {
+  CRM_MOVE_LEAD_TYPE_KEY,
+  CRM_MOVE_OUTCOME_KEY,
+  CRM_MOVE_OUTCOME_TONE,
+  crmMoveRowDetail,
+  type CrmMoveRowDetail,
+} from './crm-lead-move';
 // CRM call line: statuses, transcript and clock (CRM portal call window + Duncit CRM app).
 export {
   CRM_CALL_STATUSES,

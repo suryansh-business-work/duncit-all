@@ -96,6 +96,10 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       cleanMessage: 'Removes invalid numbers, duplicates and contacts that are not leads. This cannot be undone.',
       cleaned: 'Removed {invalid} invalid, {duplicates} duplicates and {contacts} contacts; {remaining} leads remain.',
     },
+    // Tools → Move leads; its other copy is the portal's (crm.moveLeads.*).
+    moveLeads: {
+      selected: { one: '{count} lead ticked.', other: '{count} leads ticked.' },
+    },
     emailVerifier: {
       email: 'E-mail address',
       check: 'Check address',

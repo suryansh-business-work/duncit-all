@@ -42,6 +42,8 @@ export type AppStackParamList = {
   UserLeadEditor: { id?: string };
   /** CRM › Tools › Email Verifier. */
   EmailVerifier: undefined;
+  /** CRM › Tools › Move leads. */
+  MoveLeads: undefined;
   /** CRM › Leads › Quality Analytics. */
   QualityAnalytics: undefined;
   /** CRM › Leads › Lead Research, one candidate, and Discover leads. */

@@ -93,6 +93,7 @@ const ROUTES = [
   '/user-leads/smoke-id',
   '/tools/whatsapp',
   '/tools/email-verifier',
+  '/tools/move-leads',
   '/call-prompts',
   '/email-templates',
   '/email-templates/settings',

@@ -34,7 +34,6 @@ import AdsApprovalsPage from './pages/ads-approvals-page/AdsApprovalsPage';
 import LiveAdsPage from './pages/live-ads-page/LiveAdsPage';
 import AdsSettingsPage from './pages/ads-settings-page/AdsSettingsPage';
 import IntegrationsPage from './pages/settings-page/IntegrationsPage';
-import MoveLeadsPage from './pages/move-leads-page';
 import ActivityPage from './pages/activity-page';
 import ApprovalsPage from './pages/approvals-page';
 import TasksPage from './pages/tasks-page';
@@ -119,8 +118,6 @@ export default function App() {
         <Route path="/analytics/automation" element={authed(<AnalyticsAutomationPage />)} />
         <Route path="/analytics/contacts" element={authed(<ContactsDashboardPage />)} />
         <Route path="/contacts" element={<Redirect to="/analytics/contacts" />} />
-        {/* Tools */}
-        <Route path="/tools/move-leads" element={authed(<MoveLeadsPage />)} />
         {/* Settings */}
         <Route path="/settings/integrations" element={authed(<IntegrationsPage />)} />
         <Route path="*" element={<Navigate to="/" replace />} />

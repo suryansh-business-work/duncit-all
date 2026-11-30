@@ -415,6 +415,18 @@ export {
   type LeadDiscoveryInput,
   type LeadDiscoveryValues,
 } from './lead-discovery';
+// CRM › Tools › Move leads: file leads under another lead type (CRM portal + Duncit CRM app).
+export {
+  makeMoveLeadsSchema,
+  MOVE_LEAD_TYPES,
+  MOVE_LEADS_LIMITS,
+  moveLeadsDefaults,
+  toMoveLeadsInput,
+  type MoveLeadsInput,
+  type MoveLeadsSubmit,
+  type MoveLeadsValues,
+  type MoveLeadType,
+} from './move-leads';
 // CRM › Data › Venues: Amenities and Event Suitability entries (CRM portal + Duncit CRM app).
 export {
   makeManagedOptionSchema,

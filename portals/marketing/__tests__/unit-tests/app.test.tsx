@@ -51,7 +51,6 @@ vi.mock('../../src/pages/live-ads-page/LiveAdsPage', () => ({
 vi.mock('../../src/pages/ads-settings-page/AdsSettingsPage', () => ({
   default: () => <div>ads-settings-page</div>,
 }));
-vi.mock('../../src/pages/move-leads-page', () => ({ default: () => <div>move-leads-page</div> }));
 vi.mock('../../src/pages/settings-page/IntegrationsPage', () => ({
   default: () => <div>integrations-page</div>,
 }));
@@ -127,7 +126,6 @@ describe('App routing', () => {
     ['/studio/media', 'media-library-page'],
     ['/outreach/sequences', 'outreach-page'],
     ['/automation/agents', 'agents-page'],
-    ['/tools/move-leads', 'move-leads-page'],
     ['/settings/integrations', 'integrations-page'],
   ])('renders %s behind auth', (path, text) => {
     setToken('tok');

@@ -1879,6 +1879,45 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'CRM: Move leads',
+    description:
+      'Leads filed under the wrong lead type moved to the right one at /tools/move-leads, and in the Duncit CRM app under More › Tools. crmLeadsToMove and moveCrmLeads allow SUPER_ADMIN and CRM_MANAGER only (leadMove.resolver.ts).',
+    sub_flows: [
+      {
+        name: 'Pick the types and the leads',
+        description: 'The form and the list of the From type.',
+        steps: [
+          ['Open Tools > Move leads', 'Header "Move leads", the intro, a form with Move from (Venue leads), Move to and Reason, and the venue leads newest first with a tick box each'],
+          ['Read the rows', 'Lead, Area and city, Status, Owner, Quality and Added; no phone or email is shown'],
+          ['Choose Move from "Host leads"', 'The list shows host leads and nothing stays ticked; "Host leads" cannot be picked in Move to'],
+          ['Search by a phone number of one lead', 'Only that lead is listed'],
+          ['Press Move with leads ticked and no Move to', '"Pick the lead type to move them to." and nothing is sent'],
+          ['Type a reason over 300 characters', '"Keep the reason under 300 characters."'],
+        ],
+      },
+      {
+        name: 'Move leads and read the outcome',
+        description: 'Each lead moves on its own, keeps its id and history, and is reported.',
+        steps: [
+          ['Tick two venue leads, pick Move to "Host leads", press "Move 2 leads"', 'Dialog "Move 2 leads?" saying they leave Venue leads and become Host leads'],
+          ['Press Move', 'Toast "2 moved, 0 skipped, 0 failed."; each lead is listed as Moved with an "Open lead" link and the fields kept in its notes'],
+          ['Press "Open lead"', 'The host lead opens with its contacts, status, owner, call and email logs, reminders and images; its quality score is worked out again'],
+          ['Open Venue Leads', 'The moved leads are no longer listed there'],
+          ['Move a host lead without a city to "Venue leads"', 'Failed: "A venue lead needs a city. Add the city to this lead, then move it."; the lead stays a host lead'],
+        ],
+      },
+      {
+        name: 'Refused to everyone but CRM staff',
+        description: 'The server gate, whatever the client shows.',
+        steps: [
+          ['Call moveCrmLeads with a MARKETING_MANAGER or CITY_ADMIN token', 'Access Denied (FORBIDDEN)'],
+          ['Open marketing.duncit.com/tools/move-leads', 'The Marketing dashboard opens; its sidebar has no Tools'],
+          ['In the Duncit CRM app open More > Tools > Move leads', 'The same form, list, confirm and result as the portal'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'CRM: Reminders',
     description: 'Calendar of reminders and venue/host lead follow-ups at /reminders.',
     sub_flows: [

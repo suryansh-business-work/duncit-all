@@ -17,13 +17,13 @@ import { leadMoveResolvers } from '../../leadMove.resolver';
 import type { MoveInput, MoveResult } from '../../leadMove.service';
 
 /**
- * Marketing › Tools › Move leads, end to end on a real database: a lead
+ * CRM › Tools › Move leads, end to end on a real database: a lead
  * changes type under the same id, everything that hangs off it follows,
  * what the new type cannot hold lands in its notes, and only the right people
  * may do it.
  */
 
-const manager = makeContext({ id: new Types.ObjectId().toString(), roles: ['MARKETING_MANAGER'] });
+const manager = makeContext({ id: new Types.ObjectId().toString(), roles: ['CRM_MANAGER'] });
 const move = (input: MoveInput, ctx = manager) => leadMoveResolvers.Mutation.moveCrmLeads(null, { input }, ctx) as Promise<MoveResult>;
 const list = (entity_type: string, query: Record<string, unknown> = {}, ctx = manager) => leadMoveResolvers.Query.crmLeadsToMove(null, { entity_type, query }, ctx);
 const oid = (id: string) => new Types.ObjectId(id);
@@ -182,15 +182,20 @@ describe('moveCrmLeads', () => {
     await expect(move({ from: 'SHOP_LEAD', to: 'VENUE_LEAD', lead_ids: [id] })).rejects.toMatchObject(badInput('from: "SHOP_LEAD" is not a CRM lead type.'));
   });
 
-  it('is refused to anyone but a CRM manager, a marketing manager or a super admin', async () => {
-    const editor = makeContext({ roles: ['MARKETING_EDITOR'] });
-    await expect(move({ from: 'HOST_LEAD', to: 'VENUE_LEAD', lead_ids: ['a'] }, editor)).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
-    expect(() => list('HOST_LEAD', {}, editor)).toThrow('Access Denied');
+  it.each(['MARKETING_MANAGER', 'MARKETING_EDITOR', 'CITY_ADMIN', 'SUPPORT_USER', 'USER'])('is refused to %s: moving leads is for CRM staff', async (role) => {
+    const ctx = makeContext({ roles: [role] });
+    await expect(move({ from: 'HOST_LEAD', to: 'VENUE_LEAD', lead_ids: ['a'] }, ctx)).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+    expect(() => list('HOST_LEAD', {}, ctx)).toThrow('Access Denied');
+  });
+
+  it('is refused to a signed-out caller, and allowed to a CRM manager and a super admin', async () => {
     await expect(move({ from: 'HOST_LEAD', to: 'VENUE_LEAD', lead_ids: ['a'] }, makeContext(null))).rejects.toMatchObject({
       extensions: { code: 'UNAUTHENTICATED' },
     });
-    const crm = await move({ from: 'HOST_LEAD', to: 'VENUE_LEAD', lead_ids: ['junk'] }, makeContext({ roles: ['CRM_MANAGER'] }));
-    expect(crm.failed).toBe(1);
+    for (const role of ['CRM_MANAGER', 'SUPER_ADMIN']) {
+      const out = await move({ from: 'HOST_LEAD', to: 'VENUE_LEAD', lead_ids: ['junk'] }, makeContext({ roles: [role] }));
+      expect(out.failed).toBe(1);
+    }
   });
 });
 

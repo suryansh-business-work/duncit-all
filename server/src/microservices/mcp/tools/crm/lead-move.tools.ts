@@ -5,7 +5,7 @@ import { defineTool } from '../define';
 import { leadTypeSchema, runCrm } from './lead-tools.shared';
 
 /**
- * Move CRM leads from one lead type to another — the Marketing console's
+ * Move CRM leads from one lead type to another — the CRM console's
  * Tools › Move leads, as one tool. It runs the same moveCrmLeads mutation as
  * the console, so the same roles, limits and per-lead results apply.
  */
@@ -29,8 +29,8 @@ export const MOVE_CRM_LEADS = parse(/* GraphQL */ `
   }
 `);
 
-/** The gateway, the CRM connector, and the Marketing connector whose console hosts the tool. */
-export const MOVE_LISTING: readonly string[] = [GATEWAY_ENDPOINT, 'crm', 'marketing'];
+/** The gateway and the CRM connector, whose console hosts the tool. */
+export const MOVE_LISTING: readonly string[] = [GATEWAY_ENDPOINT, 'crm'];
 
 export const MOVE_LEADS_RULE =
   'Moving CRM leads: find the leads first (search_crm_leads, or crm_crm_leads_to_move for one lead type), show the user each lead with its current and new type, and call move_crm_leads with mcp_confirm: true only after they say yes. Never move a lead the user did not name or pick.';

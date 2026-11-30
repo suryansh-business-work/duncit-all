@@ -1335,6 +1335,21 @@ city / area within the radius. `makeLeadEvidenceSchema(t)` with `LEAD_EVIDENCE_S
 and URL limits, `leadEvidenceDefaults` and `leadEvidenceDecision`: what a person records against a
 Quality Score criterion (a source link or a note, and whether it is verified).
 
+### CRM Move leads — `move-leads`
+
+CRM › Tools › Move leads, in the CRM portal and the Duncit CRM app: `makeMoveLeadsSchema(t)` asks for
+two different lead types (`MOVE_LEAD_TYPES`) and a reason of at most `MOVE_LEADS_LIMITS.reason`
+characters; `MOVE_LEADS_LIMITS.leads` is how many leads one move takes. `toMoveLeadsInput(values, ids)`
+builds the `moveCrmLeads` input and sends a blank reason as `null`.
+
+```ts
+import { makeMoveLeadsSchema, toMoveLeadsInput } from '@duncit/forms/schemas';
+
+makeMoveLeadsSchema(t).safeParse({ from: 'HOST_LEAD', to: 'HOST_LEAD', reason: '' }).success; // false
+toMoveLeadsInput({ from: 'VENUE_LEAD', to: 'HOST_LEAD', reason: ' ' }, ['a']);
+// { from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: ['a'], reason: null }
+```
+
 ### CRM settings — `lead-quality-config`, `lead-quality-issues`, `dynamic-field`
 
 `leadQualityEditor(rules)` binds the Lead Quality Score form (Zod schema, conversions to and from

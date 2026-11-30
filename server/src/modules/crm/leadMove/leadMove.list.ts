@@ -5,9 +5,9 @@ import { LEAD_MODELS, LEAD_NAME_FIELDS } from '@modules/crm/crm/leadModels';
 
 /**
  * The leads of one type, as Move leads offers them for picking: name, where,
- * status, owner and score — never a phone or an email, so a marketing manager
- * can move a lead without reading the CRM's contact book. Search, sort,
- * filters and paging follow the CRM's own lead listings.
+ * status, owner and score — never a phone or an email, which picking a lead
+ * does not need. Search, sort, filters and paging follow the CRM's own lead
+ * listings.
  */
 
 export interface LeadToMove {

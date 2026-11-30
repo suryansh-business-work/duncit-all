@@ -10,7 +10,7 @@ import { MOVE_CRM_LEADS, MOVE_LEADS_RULE } from '../../tools/crm/lead-move.tools
 import { toolContext, type FakeContext } from './fixtures';
 
 /**
- * move_crm_leads — Marketing › Tools › Move leads as one MCP tool: it runs the
+ * move_crm_leads — CRM › Tools › Move leads as one MCP tool: it runs the
  * console's own mutation, asks for the person's yes, refuses a bad request
  * before reaching the API, and is offered wherever the console is.
  */
@@ -26,12 +26,12 @@ const run = (args: Record<string, unknown>) => {
 };
 
 beforeEach(() => {
-  context = toolContext({ endpoint: 'marketing' });
+  context = toolContext({ endpoint: 'crm' });
 });
 
 describe('move_crm_leads', () => {
-  it('is a CRM write that needs the person’s yes, on the gateway, the CRM and the Marketing connectors', () => {
-    expect(tool).toMatchObject({ category: 'crm', risk: 'WRITE', confirm: true, listedOn: [GATEWAY_ENDPOINT, 'crm', 'marketing'] });
+  it('is a CRM write that needs the person’s yes, on the gateway and the CRM connector', () => {
+    expect(tool).toMatchObject({ category: 'crm', risk: 'WRITE', confirm: true, listedOn: [GATEWAY_ENDPOINT, 'crm'] });
     expect(tool?.description).toContain('Confirm with the user first.');
   });
 
@@ -71,13 +71,13 @@ describe('the Move leads API on MCP', () => {
     expect(needsConfirmation('QUERY', 'crmLeadsToMove')).toBe(false);
   });
 
-  it('offers the picker and the move on the Marketing connector, whose console hosts the tool', () => {
-    expect(alsoInFor('crmLeadsToMove', 'QUERY', 'crm')).toEqual(['marketing']);
-    expect(alsoInFor('moveCrmLeads', 'MUTATION', 'crm')).toEqual(['marketing']);
+  it('offers the picker and the move on the CRM connector only: Marketing no longer hosts the tool', () => {
+    expect(alsoInFor('crmLeadsToMove', 'QUERY', 'crm')).toBeUndefined();
+    expect(alsoInFor('moveCrmLeads', 'MUTATION', 'crm')).toBeUndefined();
   });
 
-  it('tells gateway, CRM and Marketing clients to confirm before moving, and no one else', () => {
-    for (const endpoint of [GATEWAY_ENDPOINT, 'crm', 'marketing']) expect(instructionsFor(endpoint)).toContain(MOVE_LEADS_RULE);
-    expect(instructionsFor('pods')).not.toContain(MOVE_LEADS_RULE);
+  it('tells gateway and CRM clients to confirm before moving, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'crm']) expect(instructionsFor(endpoint)).toContain(MOVE_LEADS_RULE);
+    for (const endpoint of ['marketing', 'pods']) expect(instructionsFor(endpoint)).not.toContain(MOVE_LEADS_RULE);
   });
 });

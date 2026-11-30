@@ -1,5 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
+import type { ReleaseConfirmation } from '@modules/platform/mobileApp/releasePolicy';
+import type { AppBuildApp } from './appBuild.model';
 import type { ReleaseStore } from './storeRelease.model';
 import {
   getStoreReleaseSettings,
@@ -21,23 +23,23 @@ const RELEASES_MANAGE = ['SUPER_ADMIN', 'TECH_MANAGER'];
 
 export const storeReleaseResolvers = {
   Query: {
-    storeReleases: (_p: unknown, args: { store: ReleaseStore }, ctx: GraphQLContext) => {
+    storeReleases: (_p: unknown, args: { store: ReleaseStore; app?: AppBuildApp | null }, ctx: GraphQLContext) => {
       requireRole(ctx, RELEASES_MANAGE);
-      return storeReleases(args.store);
+      return storeReleases(args.store, args.app ?? 'DUNCIT');
     },
-    storeReleaseSettings: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    storeReleaseSettings: async (_p: unknown, args: { app?: AppBuildApp | null }, ctx: GraphQLContext) => {
       requireRole(ctx, RELEASES_MANAGE);
-      return pubSettings(await getStoreReleaseSettings());
+      return pubSettings(await getStoreReleaseSettings(args.app ?? 'DUNCIT'));
     },
   },
   Mutation: {
     updateStoreReleaseSettings: async (
       _p: unknown,
-      args: { input: StoreReleaseSettingsInput },
+      args: { input: StoreReleaseSettingsInput; app?: AppBuildApp | null },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, RELEASES_MANAGE);
-      return pubSettings(await updateStoreReleaseSettings(args.input, user.email ?? user.id));
+      return pubSettings(await updateStoreReleaseSettings(args.input, user.email ?? user.id, args.app ?? 'DUNCIT'));
     },
     logStoreRejection: async (_p: unknown, args: { input: LogRejectionInput }, ctx: GraphQLContext) => {
       const user = requireRole(ctx, RELEASES_MANAGE);
@@ -55,9 +57,13 @@ export const storeReleaseResolvers = {
       const user = requireRole(ctx, RELEASES_MANAGE);
       return pubIssue(await resolveIssue(args.id, user));
     },
-    submitLatestBuildToStore: (_p: unknown, args: { store: ReleaseStore }, ctx: GraphQLContext) => {
+    submitLatestBuildToStore: (
+      _p: unknown,
+      args: { store: ReleaseStore; app?: AppBuildApp | null; confirm?: ReleaseConfirmation | null },
+      ctx: GraphQLContext
+    ) => {
       const user = requireRole(ctx, RELEASES_MANAGE);
-      return submitLatestBuild(args.store, user);
+      return submitLatestBuild(args.store, user, args.app ?? 'DUNCIT', args.confirm);
     },
   },
 };

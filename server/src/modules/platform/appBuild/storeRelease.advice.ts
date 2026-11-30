@@ -1,7 +1,9 @@
 import { logs } from '@observability/log';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { openaiChat } from '@services/openai/openai.client';
+import { appFilter, appOf } from './appBuild.apps';
 import { getStoreListing } from './storeListing.service';
+import { MOBILE_APPS } from './appRegistry';
 import { StoreReleaseIssueModel, type IStoreReleaseAdvice, type IStoreReleaseIssue } from './storeRelease.model';
 
 /**
@@ -32,8 +34,8 @@ const list = (v: unknown, max: number): string[] =>
     : [];
 
 /** The listing as the model needs it — what is present, how long, never the secrets. */
-async function listingShape() {
-  const listing = await getStoreListing();
+async function listingShape(issue: IStoreReleaseIssue) {
+  const listing = await getStoreListing(appOf(issue.app), issue.store === 'APP_STORE' ? 'IOS' : 'ANDROID');
   return {
     name: listing.name,
     subtitle: listing.subtitle,
@@ -58,7 +60,7 @@ async function listingShape() {
 }
 
 async function recentIssues(issue: IStoreReleaseIssue) {
-  const rows = await StoreReleaseIssueModel.find({ store: issue.store, _id: { $ne: issue._id } })
+  const rows = await StoreReleaseIssueModel.find({ ...appFilter(issue.app), store: issue.store, _id: { $ne: issue._id } })
     .sort({ detected_at: -1 })
     .limit(RECENT_ISSUES)
     .lean<IStoreReleaseIssue[]>();
@@ -108,6 +110,7 @@ const emptyAdvice = (model: string, error: string): IStoreReleaseAdvice => ({
 /** Ask OpenAI what to do about this issue. Returns advice, or advice that says why there is none. */
 export async function adviseIssue(issue: IStoreReleaseIssue, userId?: string): Promise<IStoreReleaseAdvice> {
   const data = {
+    app: MOBILE_APPS[appOf(issue.app)].name,
     store: issue.store,
     kind: issue.kind,
     source: issue.source,
@@ -116,7 +119,7 @@ export async function adviseIssue(issue: IStoreReleaseIssue, userId?: string): P
     state: issue.state,
     review_state: issue.review_state,
     reviewer_message: issue.reviewer_message,
-    listing: await listingShape(),
+    listing: await listingShape(issue),
     recent_issues: await recentIssues(issue),
   };
   const [system, userTurn] = await Promise.all([

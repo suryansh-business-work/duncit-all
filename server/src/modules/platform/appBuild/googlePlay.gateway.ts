@@ -42,8 +42,8 @@ const UPLOAD_RETRY_WAIT_MS = 2_000;
 /** Google's "Resume Incomplete": the part was taken, send the next one. */
 const RESUME_INCOMPLETE = 308;
 
-/** The Play tracks the portal can release to. Lower-case is what the API names them. */
-export type PlayTrack = 'internal' | 'production';
+/** The Play tracks the portal can release to. Lower-case is what the API names them; alpha is the closed one. */
+export type PlayTrack = 'internal' | 'alpha' | 'production';
 
 /** The service account that signs in — the same key file every Google API takes. */
 export type PlayServiceAccount = GoogleServiceAccount;
@@ -263,7 +263,15 @@ export interface PlayReleaseNote {
   text: string;
 }
 
-/** Point a track at one version code as a completed (full) rollout. */
+/** How a release stands on its track: everyone (completed), a share of users, or a draft the console rolls out. */
+export interface TrackRollout {
+  status: 'completed' | 'inProgress' | 'draft';
+  userFraction?: number;
+}
+
+const FULL_ROLLOUT: TrackRollout = { status: 'completed' };
+
+/** Point a track at one version code — as a full rollout unless told otherwise. */
 export async function setTrackRelease(
   token: string,
   packageName: string,
@@ -271,7 +279,8 @@ export async function setTrackRelease(
   track: PlayTrack,
   versionCode: number,
   releaseName: string,
-  releaseNotes: PlayReleaseNote[] = []
+  releaseNotes: PlayReleaseNote[] = [],
+  rollout: TrackRollout = FULL_ROLLOUT
 ): Promise<void> {
   await call(`${API}/${packageName}/edits/${editId}/tracks/${track}`, {
     method: 'PUT',
@@ -282,7 +291,7 @@ export async function setTrackRelease(
         {
           name: releaseName,
           versionCodes: [String(versionCode)],
-          status: 'completed',
+          ...rollout,
           ...(releaseNotes.length ? { releaseNotes } : {}),
         },
       ],
@@ -295,8 +304,90 @@ export interface ReleaseExtras {
   /** Runs inside the edit, before the track is pointed at the bundle. */
   applyListing?: (token: string, editId: string) => Promise<void>;
   releaseNotes?: PlayReleaseNote[];
+  /** Start a production release with this share of users (0–1) instead of everyone. */
+  userFraction?: number;
+  /** Make the track's first ever release a draft: the console, not this server, rolls it out. */
+  draftWhenFirst?: boolean;
+  /** Told when the release was made a draft. */
+  onDraft?: () => void;
   /** Told each step as it starts, ends or fails — what the portal shows as the push's log. */
   onStep?: StepLog;
+}
+
+/** One release on a track, as Google keeps it. */
+export interface PlayTrackRelease {
+  name?: string;
+  versionCodes?: string[];
+  status?: string;
+  userFraction?: number;
+}
+
+/** A track's releases. A track nothing was ever released to has none. */
+export async function trackReleases(
+  token: string,
+  packageName: string,
+  editId: string,
+  track: PlayTrack
+): Promise<PlayTrackRelease[]> {
+  const data = await call(`${API}/${packageName}/edits/${editId}/tracks/${track}`, { headers: auth(token) });
+  return Array.isArray(data.releases) ? data.releases : [];
+}
+
+/** How this release should stand on its track, given what the caller asked and what the track holds. */
+async function rolloutOf(
+  token: string,
+  packageName: string,
+  editId: string,
+  track: PlayTrack,
+  extras: ReleaseExtras
+): Promise<TrackRollout> {
+  if (extras.draftWhenFirst && (await trackReleases(token, packageName, editId, track)).length === 0) {
+    extras.onDraft?.();
+    return { status: 'draft' };
+  }
+  if (extras.userFraction !== undefined && extras.userFraction < 1) {
+    return { status: 'inProgress', userFraction: extras.userFraction };
+  }
+  return FULL_ROLLOUT;
+}
+
+/** What can be done to a staged rollout. */
+export type RolloutAction = 'HALT' | 'RESUME' | 'SET' | 'COMPLETE';
+
+const STAGED = new Set(['inProgress', 'halted']);
+
+function changedRelease(release: PlayTrackRelease, action: RolloutAction, userFraction: number | null): PlayTrackRelease {
+  const { userFraction: current, ...rest } = release;
+  if (action === 'COMPLETE') return { ...rest, status: 'completed' };
+  if (action === 'HALT') return { ...release, status: 'halted' };
+  return { ...rest, status: 'inProgress', userFraction: (action === 'SET' ? userFraction : current) ?? current };
+}
+
+/**
+ * Halt, resume, widen or finish the production track's staged rollout. Returns
+ * the version codes it applied to. Nothing changes until the commit.
+ */
+export async function changeRollout(cfg: PlayConfig, action: RolloutAction, userFraction: number | null): Promise<string[]> {
+  const token = await playAccessToken(cfg.account);
+  const editId = await openEdit(token, cfg.packageName);
+  try {
+    const releases = await trackReleases(token, cfg.packageName, editId, 'production');
+    const staged = releases.find((r) => STAGED.has(String(r.status)));
+    if (!staged) throw new Error('There is no staged rollout on the production track.');
+    const changed = changedRelease(staged, action, userFraction);
+    // A finished rollout replaces the release it was widening over.
+    const next = action === 'COMPLETE' ? [changed] : releases.map((r) => (r === staged ? changed : r));
+    await call(`${API}/${cfg.packageName}/edits/${editId}/tracks/production`, {
+      method: 'PUT',
+      headers: { ...auth(token), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ track: 'production', releases: next }),
+    });
+    await commitEdit(token, cfg.packageName, editId);
+    return (staged.versionCodes ?? []).map(String);
+  } catch (err) {
+    await discardEdit(token, cfg.packageName, editId);
+    throw err;
+  }
 }
 
 /** Make the edit real. Everything before this was a draft Google had not applied. */
@@ -332,6 +423,7 @@ export async function releaseBundle(
     const bundle =
       known ?? (await step('uploading the bundle', () => uploadBundle(token, cfg.packageName, editId, aabPath, log)));
     if (extras.applyListing) await step('updating the store listing', async () => extras.applyListing?.(token, editId));
+    const rollout = await step('reading the track', () => rolloutOf(token, cfg.packageName, editId, track, extras));
     await step('setting the track', () =>
       setTrackRelease(
         token,
@@ -340,7 +432,8 @@ export async function releaseBundle(
         track,
         bundle.versionCode,
         releaseName,
-        extras.releaseNotes ?? []
+        extras.releaseNotes ?? [],
+        rollout
       )
     );
     await step('committing the release', () => commitEdit(token, cfg.packageName, editId));

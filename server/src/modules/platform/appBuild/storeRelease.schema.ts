@@ -63,6 +63,8 @@ export const storeReleaseTypeDefs = gql`
   """
   type StoreReleaseIssue {
     id: ID!
+    "Which app the release is of."
+    app: AppBuildApp!
     store: ReleaseStore!
     kind: ReleaseIssueKind!
     source: ReleaseIssueSource!
@@ -120,14 +122,19 @@ export const storeReleaseTypeDefs = gql`
     "Play's staged rollout percentage. Null when not staged."
     rollout_pct: Float
     store_ref: String!
-    "The DUN-BLD row this build came from, when its build number matches one."
+    "The DUN-BLD row this build came from, when its build number matches one of the same app's."
     build_no: String!
+    "The same release in the one vocabulary both stores share. RELEASED only when the store says so."
+    release_state: MobileReleaseState!
     issue: StoreReleaseIssue
   }
 
   "A store's releases, read live when asked. A store that cannot be read still answers, with its error."
   type StoreReleasePage {
+    app: AppBuildApp!
     store: ReleaseStore!
+    "Google Play's tracks as the store reports them. Empty on Apple."
+    tracks: [String!]!
     rows: [StoreReleaseRow!]!
     fetched_at: String!
     "The app's page on the store's console. Empty when the store could not be read."
@@ -161,6 +168,8 @@ export const storeReleaseTypeDefs = gql`
   }
 
   input LogStoreRejectionInput {
+    "Which app was rejected. Left out, the member app."
+    app: AppBuildApp
     store: ReleaseStore!
     version: String!
     build_number: String
@@ -169,13 +178,14 @@ export const storeReleaseTypeDefs = gql`
   }
 
   extend type Query {
-    "One store's releases, live. Reading Apple also opens an issue for any newly rejected or awaiting version. Tech/Super admin only."
-    storeReleases(store: ReleaseStore!): StoreReleasePage!
-    storeReleaseSettings: StoreReleaseSettings!
+    "One app's releases on one store, live. Reading Apple also opens an issue for any newly rejected or awaiting version. app left out, the member app. Tech/Super admin only."
+    storeReleases(store: ReleaseStore!, app: AppBuildApp): StoreReleasePage!
+    "One app's release notices. app left out, the member app. Tech/Super admin only."
+    storeReleaseSettings(app: AppBuildApp): StoreReleaseSettings!
   }
 
   extend type Mutation {
-    updateStoreReleaseSettings(input: UpdateStoreReleaseSettingsInput!): StoreReleaseSettings!
+    updateStoreReleaseSettings(input: UpdateStoreReleaseSettingsInput!, app: AppBuildApp): StoreReleaseSettings!
     """
     Record a rejection the store's API could not report, with the reviewer's
     words. The advice is written at once and the notices go out. Tech/Super
@@ -187,10 +197,12 @@ export const storeReleaseTypeDefs = gql`
     "Close an issue by hand — the reminders stop."
     resolveStoreIssue(id: ID!): StoreReleaseIssue!
     """
-    Push the newest successful production build with a stored artifact to the
-    store's review track — the same push as the Android / iOS tables, reached
-    from the rejection so the retry is one click. Tech/Super admin only.
+    Push one app's newest successful production build with a stored artifact to
+    the store's review track — the same push as the Builds tables, reached from
+    the rejection so the retry is one click. confirm says what was read and
+    agreed to, exactly as releasePreflight gave it. app left out, the member
+    app. Tech/Super admin only.
     """
-    submitLatestBuildToStore(store: ReleaseStore!): AppBuild!
+    submitLatestBuildToStore(store: ReleaseStore!, app: AppBuildApp, confirm: ReleaseConfirmationInput): AppBuild!
   }
 `;

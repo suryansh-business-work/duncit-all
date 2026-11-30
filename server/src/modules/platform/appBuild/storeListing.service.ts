@@ -1,12 +1,18 @@
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import type { AppBuildApp, AppBuildPlatform } from './appBuild.model';
+import { MOBILE_APPS, otherApp } from './appRegistry';
 import { StoreListingModel, type IStoreListing } from './storeListing.model';
 import { ascToken } from './appStoreConnect.gateway';
 import { listCategories } from './ascListing.gateway';
 import { readAscConfig } from './iosSigning.service';
 
 /**
- * The store listing: one document, read by both pushes.
+ * The store listings: one document per app and platform, each read only by its
+ * own push. The member app's first listing, from when one document served both
+ * stores, is kept under its old key: each of its platforms starts as a copy of
+ * it, and a save that names no platform (an older client) still reaches both.
  *
  * Limits are the stores' own. They are checked on SAVE, so an operator learns
  * about a 31-character name while typing it rather than twenty minutes into a
@@ -88,13 +94,38 @@ const COPYRIGHT_NO_URL = 'copyright must not contain a URL or web address — Ap
 const inputText = (value: unknown): string =>
   (typeof value === 'string' || typeof value === 'number' ? String(value) : '').trim();
 
-/** The one listing, created empty the first time anyone asks. */
-export async function getStoreListing(): Promise<IStoreListing> {
-  return StoreListingModel.findOneAndUpdate(
-    { singleton_key: 'store_listing' },
-    { $setOnInsert: { singleton_key: 'store_listing' } },
+const LEGACY_KEY = 'store_listing';
+
+const listingKey = (app: AppBuildApp, platform: AppBuildPlatform): string => `${LEGACY_KEY}:${app}:${platform}`;
+
+const upsertListing = (key: string, onInsert: Record<string, unknown>): Promise<IStoreListing> =>
+  StoreListingModel.findOneAndUpdate(
+    { singleton_key: key },
+    { $setOnInsert: { ...onInsert, singleton_key: key } },
     { new: true, upsert: true, setDefaultsOnInsert: true }
   );
+
+/** The listing's own fields, without the document's. */
+const copyOf = (doc: IStoreListing): Record<string, unknown> => {
+  const fields = [...Object.keys(TEXT_LIMITS), ...URL_FIELDS, ...LIST_FIELDS, ...PLAIN_FIELDS, 'demo_account_required', 'updated_by'];
+  return Object.fromEntries(fields.map((field) => [field, doc.get(field)]));
+};
+
+/**
+ * One app's listing on one platform, created the first time anyone asks — for
+ * the member app as a copy of the listing it already had, for Duncit CRM blank.
+ * Without a platform, the member app's original listing.
+ */
+export async function getStoreListing(app: AppBuildApp = 'DUNCIT', platform?: AppBuildPlatform | null): Promise<IStoreListing> {
+  if (!platform) {
+    if (app === 'CRM') throw badInput('Name the platform: Duncit CRM has one listing for Android and one for iOS.');
+    return upsertListing(LEGACY_KEY, {});
+  }
+  const key = listingKey(app, platform);
+  const existing = await StoreListingModel.findOne({ singleton_key: key });
+  if (existing) return existing;
+  const start = app === 'DUNCIT' ? copyOf(await upsertListing(LEGACY_KEY, {})) : {};
+  return upsertListing(key, { ...start, app, platform });
 }
 
 /**
@@ -148,9 +179,32 @@ function applyUrlFields(doc: IStoreListing, input: Record<string, unknown>): voi
   }
 }
 
-/** Apply what was sent, refuse what a store would refuse, keep the rest. */
-export async function updateStoreListing(input: Record<string, unknown>, by: string): Promise<IStoreListing> {
-  const doc = await getStoreListing();
+/** Every image a listing shows. */
+const imagesOf = (doc: IStoreListing): string[] =>
+  [...LIST_FIELDS.flatMap((field) => doc[field] ?? []), doc.android_feature_graphic, doc.android_icon].filter(Boolean);
+
+/**
+ * One app's listing must never carry the other's: the public app's screenshots
+ * on the private one (or the reverse) is how an internal app ends up described
+ * to strangers. The same image or the same description on both is refused.
+ */
+async function assertOwnContent(doc: IStoreListing, app: AppBuildApp): Promise<void> {
+  if (app === 'CRM' && doc.website_screenshots.length > 0) {
+    throw badInput('Duncit CRM has no website screens: they are shown on the public websites.');
+  }
+  const other = otherApp(app);
+  const theirs = await StoreListingModel.find(other === 'CRM' ? { app: 'CRM' } : { app: { $ne: 'CRM' } });
+  const taken = new Set(theirs.flatMap(imagesOf));
+  if (imagesOf(doc).some((url) => taken.has(url))) {
+    throw badInput(`An image here belongs to the ${MOBILE_APPS[other].name} listing. Upload this application’s own.`);
+  }
+  const description = doc.description.trim();
+  if (description && theirs.some((l) => l.description.trim() === description)) {
+    throw badInput(`This description is the ${MOBILE_APPS[other].name} listing’s. Write one for this application.`);
+  }
+}
+
+function applyListingInput(doc: IStoreListing, input: Record<string, unknown>): void {
   applyTextFields(doc, input);
   applyUrlFields(doc, input);
   for (const field of PLAIN_FIELDS) {
@@ -159,9 +213,33 @@ export async function updateStoreListing(input: Record<string, unknown>, by: str
   }
   if (input.demo_account_required !== undefined) doc.demo_account_required = Boolean(input.demo_account_required);
   if (!doc.locale) doc.locale = 'en-US';
-  doc.updated_by = by;
-  await doc.save();
-  logs.server.warn('appBuild', 'storeListingSaved', { by });
+}
+
+/** Apply what was sent, refuse what a store would refuse, keep the rest. */
+export async function updateStoreListing(
+  input: Record<string, unknown>,
+  by: string,
+  app: AppBuildApp = 'DUNCIT',
+  platform?: AppBuildPlatform | null
+): Promise<IStoreListing> {
+  const doc = await getStoreListing(app, platform);
+  const docs = [doc];
+  // A save that names no platform means what it always meant: both stores.
+  if (!platform) docs.push(...(await StoreListingModel.find({ app: 'DUNCIT' })));
+  for (const listing of docs) {
+    applyListingInput(listing, input);
+    await assertOwnContent(listing, app);
+    listing.updated_by = by;
+  }
+  for (const listing of docs) await listing.save();
+  logs.server.warn('appBuild', 'storeListingSaved', { by, app, platform: platform ?? '' });
+  await recordMobileAudit({
+    app,
+    platform: platform ?? null,
+    action: 'LISTING_SAVED',
+    summary: Object.keys(input).join(', '),
+    actor: by,
+  });
   return doc;
 }
 
@@ -202,19 +280,19 @@ export function pubStoreListing(doc: IStoreListing) {
 }
 
 /** Apple's top-level iOS categories, or nothing until the key is configured. */
-export async function appStoreCategories(): Promise<string[]> {
-  const config = await readAscConfig();
+export async function appStoreCategories(app: AppBuildApp = 'DUNCIT'): Promise<string[]> {
+  const config = await readAscConfig(app);
   if (!config) return [];
   return listCategories(ascToken(config.creds));
 }
 
 const missing = (store: string, fields: string[]) =>
   badInput(
-    `Store Listing is missing what ${store} needs: ${fields.join(', ')}. Fill it in Tech → App Builds → Store Listing.`
+    `Store Listing is missing what ${store} needs: ${fields.join(', ')}. Fill it in Tech → Mobile Applications → Store Listing.`
   );
 
-/** Everything App Review needs, or the list of what is still empty. */
-export function requireAppleListing(doc: IStoreListing): IStoreListing {
+/** What App Review needs that is still empty. iPad screenshots only for an app that runs on iPad. */
+export function appleListingGaps(doc: IStoreListing, supportsTablet = true): string[] {
   const gaps: string[] = [];
   const need = (field: keyof IStoreListing, label: string) => {
     if (!String(doc[field] ?? '').trim()) gaps.push(label);
@@ -230,17 +308,23 @@ export function requireAppleListing(doc: IStoreListing): IStoreListing {
   need('review_first_name', 'review contact first name');
   need('review_last_name', 'review contact last name');
   if ((doc.iphone_screenshots ?? []).length === 0) gaps.push('iPhone screenshots');
-  if ((doc.ipad_screenshots ?? []).length === 0) gaps.push('iPad screenshots');
+  if (supportsTablet && (doc.ipad_screenshots ?? []).length === 0) gaps.push('iPad screenshots');
   if (doc.demo_account_required && (!doc.demo_account_name || !doc.demo_account_password)) {
     gaps.push('demo account (or untick "App Review needs a demo account")');
   }
+  return gaps;
+}
+
+/** Everything App Review needs, or the list of what is still empty. */
+export function requireAppleListing(doc: IStoreListing, supportsTablet = true): IStoreListing {
+  const gaps = appleListingGaps(doc, supportsTablet);
   if (gaps.length) throw missing('the App Store', gaps);
   if (URL_LIKE.test(doc.copyright)) throw badInput(COPYRIGHT_NO_URL);
   return doc;
 }
 
-/** Everything a Play production release needs, or the list of what is still empty. */
-export function requirePlayListing(doc: IStoreListing): IStoreListing {
+/** What a Play production release needs that is still empty. */
+export function playListingGaps(doc: IStoreListing): string[] {
   const gaps: string[] = [];
   if (!doc.name) gaps.push('name');
   if (!doc.short_description) gaps.push('short description');
@@ -249,6 +333,12 @@ export function requirePlayListing(doc: IStoreListing): IStoreListing {
   if ((doc.android_phone_screenshots ?? []).length < 2) gaps.push('at least 2 Android phone screenshots');
   if (!doc.android_feature_graphic) gaps.push('feature graphic');
   if (!doc.android_icon) gaps.push('app icon');
+  return gaps;
+}
+
+/** Everything a Play production release needs, or the list of what is still empty. */
+export function requirePlayListing(doc: IStoreListing): IStoreListing {
+  const gaps = playListingGaps(doc);
   if (gaps.length) throw missing('Google Play', gaps);
   return doc;
 }

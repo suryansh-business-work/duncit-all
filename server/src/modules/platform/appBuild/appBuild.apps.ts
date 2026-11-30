@@ -43,6 +43,16 @@ export const CRM_CHANNEL_CONFIG_FIELDS: Record<AppBuildEnv, string> = {
   STAGING: 'config.crm_android_staging_builds_channel',
 };
 
+/** Where the member app's production builds and releases are announced, per platform. */
+export const MEMBER_CHANNEL_ENV_KEYS: Record<AppBuildPlatform, string> = {
+  ANDROID: 'SLACK_ANDROID_BUILDS_CHANNEL',
+  IOS: 'SLACK_IOS_BUILDS_CHANNEL',
+};
+
+/** The channels a store release may be announced in, best first: the app's own, then the member app's. */
+export const releaseChannelKeys = (app: AppBuildApp, platform: AppBuildPlatform): string | string[] =>
+  app === 'CRM' ? [CRM_CHANNEL_ENV_KEYS.PRODUCTION, MEMBER_CHANNEL_ENV_KEYS[platform]] : MEMBER_CHANNEL_ENV_KEYS[platform];
+
 /** The workflow that builds the CRM app, per platform. */
 export const CRM_WORKFLOW_FILES: Record<AppBuildPlatform, string> = {
   ANDROID: 'crm-android-build.yml',

@@ -66,7 +66,9 @@ export const appBuildTypeDefs = gql`
   enum PlayStoreTrack {
     "Only the testers listed on the app's internal testing track can install it."
     INTERNAL
-    "Rolled out to every user on Google Play."
+    "Only the testers of the app's closed testing track."
+    CLOSED
+    "Everyone the app's distribution reaches: every user for the member app, the named organizations for Duncit CRM."
     PRODUCTION
   }
 
@@ -91,6 +93,16 @@ export const appBuildTypeDefs = gql`
     status: PlayReleaseStatus!
     "The version code Google filed the bundle under. Empty until it answered."
     version_code: String!
+    "The share of users a staged rollout started at. Null when everyone got it."
+    rollout_pct: Int
+    "Made as a draft: the Play Console rolls it out (a private app's first production release)."
+    draft: Boolean!
+    "PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. Empty on a push from before it was kept."
+    distribution: String!
+    "The organization IDs a private release was for."
+    organizations: [String!]!
+    release_notes: String!
+    release_state: MobileReleaseState!
     "Why it FAILED. Empty otherwise."
     error: String!
     "Who pressed the button."
@@ -146,6 +158,12 @@ export const appBuildTypeDefs = gql`
     asc_build_id: String!
     "Apple's id for the App Store version this build was attached to. APP_STORE track only."
     version_id: String!
+    "PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. Empty on a push from before it was kept."
+    distribution: String!
+    "The organization IDs a private release was for."
+    organizations: [String!]!
+    release_notes: String!
+    release_state: MobileReleaseState!
     "Why it FAILED. Empty otherwise."
     error: String!
     by: String!
@@ -255,6 +273,8 @@ export const appBuildTypeDefs = gql`
     app_env: AppBuildEnv!
     "Which app was built."
     app: AppBuildApp!
+    "SHA-256 of the certificate an Android build was signed with. Empty when not reported."
+    signing_fingerprint: String!
     """
     What was asked for, as opposed to the artifacts list, which is what was
     actually produced.
@@ -442,6 +462,8 @@ export const appBuildTypeDefs = gql`
     "CFBundleVersion / versionCode the runner built with. Needed to upload the build to Apple."
     build_number: String
     bundle_id: String
+    "SHA-256 of the Android upload certificate the runner signed with."
+    signing_fingerprint: String
     """
     The dispatch this run is fulfilling, when the portal started it. Claims the
     QUEUED row the portal already wrote instead of creating a second one, and
@@ -619,7 +641,8 @@ export const appBuildTypeDefs = gql`
     crmAppDownload: CrmAppDownload!
     "Which Slack channels Duncit CRM builds announce to, with the channels the bot can see. CRM staff only."
     crmAppBuildSettings: CrmAppBuildSettings!
-    appBuildSettings: AppBuildSettings!
+    "app narrows the last-report evidence and the store status to one app; left out, the member app's stores."
+    appBuildSettings(app: AppBuildApp): AppBuildSettings!
     appBuildTriggerConfig: AppBuildTriggerConfig!
     "The iOS signing identity a build was signed with. Null on Android and on builds from before one existed."
     iosSigningForBuild(id: ID!): IosSigning
@@ -673,7 +696,12 @@ export const appBuildTypeDefs = gql`
     """
     deleteAppBuild(id: ID!): Boolean!
     """
-    Release a build's stored AAB to a Google Play track. Tech/Super admin only.
+    Release a build's stored AAB to a Google Play track of its own app. Tech/Super admin only.
+
+    The build must have been made under its app's package name, and a Duncit CRM
+    build goes to production only as a private app: its organizations confirmed
+    and no public Play page. PRODUCTION needs confirm, exactly as
+    releasePreflight gave it. rollout_pct starts a staged rollout (member app only).
 
     Any Android production build with a stored AAB qualifies, not only the
     newest: Google itself refuses a version code lower than what the track
@@ -682,7 +710,7 @@ export const appBuildTypeDefs = gql`
     upload and the commit happen in the background and the row says how it
     ended.
     """
-    pushAppBuildToPlayStore(id: ID!, track: PlayStoreTrack!): AppBuild!
+    pushAppBuildToPlayStore(id: ID!, track: PlayStoreTrack!, rollout_pct: Int, confirm: ReleaseConfirmationInput): AppBuild!
     """
     Upload a build's stored IPA to App Store Connect from this server — no Mac,
     no Transporter: the App Store Connect API's build upload, with the key on
@@ -692,16 +720,20 @@ export const appBuildTypeDefs = gql`
     version and submit it for review. Tech/Super admin only.
 
     Answers as soon as the push is recorded as PUSHING; the scheduler drives it
-    to RELEASED or FAILED and the row says how far it is.
+    to RELEASED or FAILED and the row says how far it is. APP_STORE needs
+    confirm, exactly as releasePreflight gave it. A Duncit CRM build goes to
+    review only as a custom app, and waits in App Store Connect after approval.
     """
-    pushAppBuildToAppStore(id: ID!, track: AppStoreTrack!): AppBuild!
+    pushAppBuildToAppStore(id: ID!, track: AppStoreTrack!, confirm: ReleaseConfirmationInput): AppBuild!
     """
     Make a new iOS signing identity at Apple with the App Store Connect key:
     registers the bundle ID and its capabilities if missing, then creates an
     Apple Distribution certificate and an App Store profile. The previous
-    identity is kept and not revoked. Tech/Super admin only.
+    identity is kept and not revoked. For Duncit CRM it makes a profile for the
+    CRM bundle ID on the current certificate. app left out, the member app.
+    Tech/Super admin only.
     """
-    generateIosSigning: IosSigning!
+    generateIosSigning(app: AppBuildApp): IosSigning!
     """
     Everything the crm-ios-build workflow signs and uploads with, for the
     Duncit CRM bundle ID on the APP_STORE_CONNECT env entry. The CRM app signs

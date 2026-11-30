@@ -1,3 +1,4 @@
+import type { AppBuildApp } from './appBuild.model';
 import { asc, ascToken, findApp } from './appStoreConnect.gateway';
 import { requireAscConfig } from './iosSigning.service';
 import { appleStatus, type StoreReleaseRow } from './storeRelease.rows';
@@ -94,8 +95,8 @@ function rowOf(version: any, builds: Map<string, string>, submissions: Map<strin
 }
 
 /** Every version, newest first. Throws with Apple's words when the key is wrong or the app is not there. */
-export async function listAppleReleases(): Promise<AppleReleases> {
-  const { creds, bundleId } = await requireAscConfig();
+export async function listAppleReleases(appKey: AppBuildApp = 'DUNCIT'): Promise<AppleReleases> {
+  const { creds, bundleId } = await requireAscConfig(appKey);
   const token = ascToken(creds);
   const app = await findApp(token, bundleId);
   if (!app) throw new Error(`App Store Connect has no app with bundle ID ${bundleId}.`);

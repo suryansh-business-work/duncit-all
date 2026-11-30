@@ -1,11 +1,12 @@
 import { Schema, model, type Document } from 'mongoose';
+import { APP_BUILD_APPS, type AppBuildApp, type AppBuildPlatform } from './appBuild.model';
 
 /**
  * What the stores ask for when an app is listed — filled once in Tech → App
  * Builds → Store Listing and applied on every push, so a release is one button
  * rather than a form on appstoreconnect.apple.com and another on the Play
- * Console. One document: there is one app, and the two stores share most of
- * its copy. Where they differ (Apple's 30-character subtitle against Play's
+ * Console. One document per app and platform, so the private Duncit CRM
+ * listing and the member app’s public one never read each other. Where the stores differ (Apple's 30-character subtitle against Play's
  * 80-character short description, Apple's keywords, Play's feature graphic),
  * both are kept and each store reads its own.
  *
@@ -15,6 +16,10 @@ import { Schema, model, type Document } from 'mongoose';
  */
 export interface IStoreListing extends Document {
   singleton_key: string;
+  /** Which app the listing is of. The document from before listings were split has none. */
+  app?: AppBuildApp;
+  /** Which platform’s store reads it. The document from before listings were split has none. */
+  platform?: AppBuildPlatform;
   /** BCP-47 tag both stores accept, e.g. en-US. The one locale the listing is written in. */
   locale: string;
   /** App name (Apple, 30) / title (Play, 30). */
@@ -75,6 +80,8 @@ const text = { type: String, default: '', trim: true };
 const storeListingSchema = new Schema<IStoreListing>(
   {
     singleton_key: { type: String, required: true, unique: true, default: 'store_listing' },
+    app: { type: String, enum: APP_BUILD_APPS },
+    platform: { type: String, enum: ['ANDROID', 'IOS'] },
     locale: { type: String, default: 'en-US', trim: true },
     name: text,
     subtitle: text,

@@ -99,6 +99,9 @@ export async function setPrimaryCategory(token: string, appInfoId: string, categ
   });
 }
 
+/** Whether Apple releases an approved version by itself, or waits for a person in App Store Connect. */
+export type AppleReleaseType = 'AFTER_APPROVAL' | 'MANUAL';
+
 export interface EnsuredVersion {
   id: string;
   /**
@@ -118,14 +121,15 @@ export async function ensureAppStoreVersion(
   token: string,
   appId: string,
   versionString: string,
-  copyright: string
+  copyright: string,
+  releaseType: AppleReleaseType = 'AFTER_APPROVAL'
 ): Promise<EnsuredVersion> {
   const query = new URLSearchParams({ 'filter[platform]': 'IOS', limit: '10' });
   const res = await asc.get(token, `/apps/${appId}/appStoreVersions?${query}`);
   const versions: any[] = Array.isArray(res.data) ? res.data : [];
   const editable = versions.find((v) => EDITABLE_STATES.has(stateOf(v)));
   const first = versions.filter((v) => v !== editable).length === 0;
-  const attributes = { versionString, copyright, releaseType: 'AFTER_APPROVAL' };
+  const attributes = { versionString, copyright, releaseType };
   if (editable) {
     await asc.patch(token, `/appStoreVersions/${editable.id}`, {
       type: 'appStoreVersions',

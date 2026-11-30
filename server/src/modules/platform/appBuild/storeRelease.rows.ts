@@ -23,6 +23,27 @@ export type StoreReleaseStatus =
   | 'REMOVED'
   | 'OTHER';
 
+/**
+ * One vocabulary for a release, whichever store it is on. RELEASED is said only
+ * when the store itself says the version is out.
+ */
+export type MobileReleaseState =
+  | 'DRAFT'
+  | 'VALIDATING'
+  | 'UPLOADING'
+  | 'PROCESSING'
+  | 'READY_FOR_TESTING'
+  | 'TESTING'
+  | 'READY_FOR_REVIEW'
+  | 'SUBMITTED'
+  | 'IN_REVIEW'
+  | 'APPROVED'
+  | 'READY_FOR_RELEASE'
+  | 'RELEASED'
+  | 'REJECTED'
+  | 'FAILED'
+  | 'HALTED';
+
 export interface StoreReleaseRow {
   /** Stable across reads: the store plus its own id for the release. */
   id: string;
@@ -70,6 +91,25 @@ const APPLE_STATUS: Record<string, StoreReleaseStatus> = {
 };
 
 export const appleStatus = (state: string): StoreReleaseStatus => APPLE_STATUS[state] ?? 'OTHER';
+
+const STATE_OF_STATUS: Record<StoreReleaseStatus, MobileReleaseState> = {
+  PREPARING: 'DRAFT',
+  WAITING: 'SUBMITTED',
+  IN_REVIEW: 'IN_REVIEW',
+  APPROVED: 'READY_FOR_RELEASE',
+  LIVE: 'RELEASED',
+  TESTING: 'TESTING',
+  ROLLING_OUT: 'RELEASED',
+  HALTED: 'HALTED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'DRAFT',
+  REPLACED: 'RELEASED',
+  REMOVED: 'HALTED',
+  OTHER: 'VALIDATING',
+};
+
+/** A store's folded status in the shared vocabulary. */
+export const releaseStateOf = (status: StoreReleaseStatus): MobileReleaseState => STATE_OF_STATUS[status];
 
 /** The one Apple state where the store is done and a person is not. */
 export const APPLE_AWAITING_RELEASE = 'PENDING_DEVELOPER_RELEASE';

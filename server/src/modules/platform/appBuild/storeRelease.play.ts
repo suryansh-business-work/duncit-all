@@ -1,4 +1,13 @@
-import { API, auth, call, discardEdit, openEdit, playAccessToken, type PlayConfig } from './googlePlay.gateway';
+import {
+  API,
+  auth,
+  call,
+  discardEdit,
+  openEdit,
+  playAccessToken,
+  type PlayConfig,
+  type PlayTrackRelease,
+} from './googlePlay.gateway';
 import { playStatus, type StoreReleaseRow } from './storeRelease.rows';
 
 /**
@@ -18,13 +27,8 @@ export interface PlayReleases {
   packageName: string;
   url: string;
   rows: StoreReleaseRow[];
-}
-
-interface PlayTrackRelease {
-  name?: string;
-  versionCodes?: string[];
-  status?: string;
-  userFraction?: number;
+  /** Every track the app has, whether or not anything was released to it. */
+  tracks: string[];
 }
 
 interface PlayTrackRecord {
@@ -63,7 +67,7 @@ export async function listPlayReleases(cfg: PlayConfig): Promise<PlayReleases> {
     const data = await call(`${API}/${cfg.packageName}/edits/${editId}/tracks`, { headers: auth(token) });
     const tracks: PlayTrackRecord[] = Array.isArray(data.tracks) ? data.tracks : [];
     tracks.sort((a, b) => Number(b.track === 'production') - Number(a.track === 'production'));
-    return { packageName: cfg.packageName, url: PLAY_CONSOLE, rows: tracks.flatMap(rowsOfTrack) };
+    return { packageName: cfg.packageName, url: PLAY_CONSOLE, rows: tracks.flatMap(rowsOfTrack), tracks: tracks.map((t) => String(t.track ?? '')).filter(Boolean) };
   } finally {
     await discardEdit(token, cfg.packageName, editId);
   }

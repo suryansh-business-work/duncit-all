@@ -2,7 +2,10 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import type { AuthUser } from '@context';
 import { isEmailAddress } from '@utils/email';
-import { AppBuildModel, type AppBuildArtifactKind, type AppBuildPlatform } from './appBuild.model';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import type { ReleaseConfirmation } from '@modules/platform/mobileApp/releasePolicy';
+import { appFilter, appOf } from './appBuild.apps';
+import { APP_BUILD_APPS, AppBuildModel, type AppBuildApp, type AppBuildArtifactKind, type AppBuildPlatform } from './appBuild.model';
 import { appBuildService } from './appBuild.service';
 import { readAscConfig } from './iosSigning.service';
 import { playStoreSettings, requirePlayConfig } from './playRelease.service';
@@ -10,13 +13,13 @@ import { listAppleReleases } from './storeRelease.apple';
 import { listPlayReleases } from './storeRelease.play';
 import { adviseIssue } from './storeRelease.advice';
 import { notifyIssue } from './storeRelease.notice';
-import { APPLE_AWAITING_RELEASE, type StoreReleaseRow } from './storeRelease.rows';
+import { APPLE_AWAITING_RELEASE, releaseStateOf, type MobileReleaseState, type StoreReleaseRow } from './storeRelease.rows';
 import {
   MAX_REMINDER_HOURS,
   MIN_REMINDER_HOURS,
-  STORE_RELEASE_SETTINGS_KEY,
   StoreReleaseIssueModel,
   StoreReleaseSettingsModel,
+  storeReleaseSettingsKey,
   type IStoreReleaseIssue,
   type IStoreReleaseSettings,
   type ReleaseIssueKind,
@@ -47,10 +50,11 @@ const ARTIFACT_OF: Record<ReleaseStore, AppBuildArtifactKind> = { APP_STORE: 'IP
 
 /* ------------------------------- settings ------------------------------- */
 
-export async function getStoreReleaseSettings(): Promise<IStoreReleaseSettings> {
+export async function getStoreReleaseSettings(app: AppBuildApp = 'DUNCIT'): Promise<IStoreReleaseSettings> {
+  const key = storeReleaseSettingsKey(app);
   return StoreReleaseSettingsModel.findOneAndUpdate(
-    { singleton_key: STORE_RELEASE_SETTINGS_KEY },
-    { $setOnInsert: { singleton_key: STORE_RELEASE_SETTINGS_KEY } },
+    { singleton_key: key },
+    { $setOnInsert: { singleton_key: key } },
     { new: true, upsert: true, setDefaultsOnInsert: true }
   );
 }
@@ -73,7 +77,7 @@ export interface StoreReleaseSettingsInput {
   reminder_hours: number;
 }
 
-export async function updateStoreReleaseSettings(input: StoreReleaseSettingsInput, by: string) {
+export async function updateStoreReleaseSettings(input: StoreReleaseSettingsInput, by: string, app: AppBuildApp = 'DUNCIT') {
   const channel = String(input.slack_channel ?? '').trim();
   if (channel && !CHANNEL_ID_RE.test(channel)) throw badInput('A Slack channel ID looks like C0123ABCD.');
   const mailTo = [...new Set(input.mail_to.map((email) => email.trim().toLowerCase()).filter(Boolean))];
@@ -82,9 +86,9 @@ export async function updateStoreReleaseSettings(input: StoreReleaseSettingsInpu
   if (!Number.isInteger(hours) || hours < MIN_REMINDER_HOURS || hours > MAX_REMINDER_HOURS) {
     throw badInput(`Reminder hours must be a whole number from ${MIN_REMINDER_HOURS} to ${MAX_REMINDER_HOURS}.`);
   }
-  await getStoreReleaseSettings();
+  await getStoreReleaseSettings(app);
   const doc = await StoreReleaseSettingsModel.findOneAndUpdate(
-    { singleton_key: STORE_RELEASE_SETTINGS_KEY },
+    { singleton_key: storeReleaseSettingsKey(app) },
     {
       $set: {
         notify_enabled: Boolean(input.notify_enabled),
@@ -97,7 +101,8 @@ export async function updateStoreReleaseSettings(input: StoreReleaseSettingsInpu
     },
     { new: true }
   );
-  logs.server.info('appBuild', 'releaseSettings', { by, channel, mail_to: mailTo.length, hours });
+  logs.server.info('appBuild', 'releaseSettings', { by, app, channel, mail_to: mailTo.length, hours });
+  await recordMobileAudit({ app, action: 'SETTINGS_SAVED', summary: 'Release notices', actor: by });
   return doc as IStoreReleaseSettings;
 }
 
@@ -105,6 +110,7 @@ export async function updateStoreReleaseSettings(input: StoreReleaseSettingsInpu
 
 export const pubIssue = (doc: IStoreReleaseIssue) => ({
   id: doc.id,
+  app: appOf(doc.app),
   store: doc.store,
   kind: doc.kind,
   source: doc.source,
@@ -139,14 +145,19 @@ export const pubIssue = (doc: IStoreReleaseIssue) => ({
   resubmitted_at: doc.resubmitted_at?.toISOString() ?? null,
 });
 
-const dedupeKey = (store: ReleaseStore, kind: ReleaseIssueKind, row: Pick<StoreReleaseRow, 'version' | 'build_number' | 'state'>) =>
-  `${store}:${kind}:${row.version}:${row.build_number}:${row.state}`;
+/** The member app's keys are the ones it has always had; Duncit CRM's carry its name. */
+const dedupeKey = (
+  app: AppBuildApp,
+  store: ReleaseStore,
+  kind: ReleaseIssueKind,
+  row: Pick<StoreReleaseRow, 'version' | 'build_number' | 'state'>
+) => `${app === 'CRM' ? 'CRM:' : ''}${store}:${kind}:${row.version}:${row.build_number}:${row.state}`;
 
 /** Advice, then the notices — in that order, so the mail carries the suggestion. */
 async function announceIssue(issue: IStoreReleaseIssue, userId?: string): Promise<void> {
   issue.advice = await adviseIssue(issue, userId);
   await issue.save();
-  const settings = await getStoreReleaseSettings();
+  const settings = await getStoreReleaseSettings(appOf(issue.app));
   if (!settings.notify_enabled) return;
   await notifyIssue(issue, settings, 'NEW');
 }
@@ -159,11 +170,12 @@ const announceLater = (issue: IStoreReleaseIssue) => {
 };
 
 /** The open issue for this exact store state, or a new one that is then announced. */
-async function ensureStoreIssue(row: StoreReleaseRow, kind: ReleaseIssueKind): Promise<void> {
-  const key = dedupeKey(row.store, kind, row);
+async function ensureStoreIssue(app: AppBuildApp, row: StoreReleaseRow, kind: ReleaseIssueKind): Promise<void> {
+  const key = dedupeKey(app, row.store, kind, row);
   const open = await StoreReleaseIssueModel.exists({ dedupe_key: key, resolved_at: null });
   if (open) return;
   const issue = await StoreReleaseIssueModel.create({
+    app,
     store: row.store,
     kind,
     source: 'STORE',
@@ -175,7 +187,7 @@ async function ensureStoreIssue(row: StoreReleaseRow, kind: ReleaseIssueKind): P
     dedupe_key: key,
     detected_at: new Date(),
   });
-  logs.server.warn('appBuild', 'releaseIssue', { store: row.store, kind, version: row.version, state: row.state });
+  logs.server.warn('appBuild', 'releaseIssue', { app, store: row.store, kind, version: row.version, state: row.state });
   announceLater(issue);
 }
 
@@ -190,15 +202,15 @@ const issueKindOf = (row: StoreReleaseRow): ReleaseIssueKind | null => {
  * every rejected or awaiting version that has none, and close every open
  * store-reported issue whose version has moved to another state.
  */
-async function syncAppleIssues(rows: StoreReleaseRow[]): Promise<void> {
+async function syncAppleIssues(app: AppBuildApp, rows: StoreReleaseRow[]): Promise<void> {
   const wanted = new Set<string>();
   for (const row of rows) {
     const kind = issueKindOf(row);
     if (!kind) continue;
-    wanted.add(dedupeKey(row.store, kind, row));
-    await ensureStoreIssue(row, kind);
+    wanted.add(dedupeKey(app, row.store, kind, row));
+    await ensureStoreIssue(app, row, kind);
   }
-  const open = await StoreReleaseIssueModel.find({ store: 'APP_STORE', source: 'STORE', resolved_at: null });
+  const open = await StoreReleaseIssueModel.find({ ...appFilter(app), store: 'APP_STORE', source: 'STORE', resolved_at: null });
   const stateNow = new Map(rows.map((row) => [row.store_ref, row.state]));
   for (const issue of open) {
     if (wanted.has(issue.dedupe_key)) continue;
@@ -213,7 +225,10 @@ async function syncAppleIssues(rows: StoreReleaseRow[]): Promise<void> {
 
 export interface StoreReleasePage {
   store: ReleaseStore;
-  rows: (StoreReleaseRow & { build_no: string; issue: ReturnType<typeof pubIssue> | null })[];
+  app: AppBuildApp;
+  rows: (StoreReleaseRow & { build_no: string; release_state: MobileReleaseState; issue: ReturnType<typeof pubIssue> | null })[];
+  /** Google Play's tracks, as the store reports them. Empty on Apple and when the store could not be read. */
+  tracks: string[];
   fetched_at: string;
   store_url: string;
   app_name: string;
@@ -224,8 +239,8 @@ export interface StoreReleasePage {
 const issueKeyOf = (issue: Pick<IStoreReleaseIssue, 'version' | 'build_number'>) => `${issue.version}|${issue.build_number}`;
 
 /** Every issue this store has had, newest first, keyed so a live row finds its own — open ones win. */
-async function issuesByRow(store: ReleaseStore): Promise<Map<string, IStoreReleaseIssue>> {
-  const issues = await StoreReleaseIssueModel.find({ store }).sort({ detected_at: -1 }).limit(MAX_ISSUES_ATTACHED);
+async function issuesByRow(app: AppBuildApp, store: ReleaseStore): Promise<Map<string, IStoreReleaseIssue>> {
+  const issues = await StoreReleaseIssueModel.find({ ...appFilter(app), store }).sort({ detected_at: -1 }).limit(MAX_ISSUES_ATTACHED);
   const map = new Map<string, IStoreReleaseIssue>();
   for (const issue of issues) {
     const key = issueKeyOf(issue);
@@ -251,17 +266,20 @@ const rowOfIssue = (issue: IStoreReleaseIssue): StoreReleaseRow => ({
   store_ref: issue.store_ref,
 });
 
-async function buildNosByNumber(platform: AppBuildPlatform, numbers: string[]): Promise<Map<string, string>> {
+async function buildNosByNumber(app: AppBuildApp, platform: AppBuildPlatform, numbers: string[]): Promise<Map<string, string>> {
   const wanted = numbers.flatMap((n) => n.split(',').map((s) => s.trim())).filter(Boolean);
   if (!wanted.length) return new Map();
-  const builds = await AppBuildModel.find({ platform, build_number: { $in: wanted } }, { build_no: 1, build_number: 1 }).lean();
+  const builds = await AppBuildModel.find(
+    { ...appFilter(app), platform, build_number: { $in: wanted } },
+    { build_no: 1, build_number: 1 }
+  ).lean();
   return new Map(builds.map((b) => [b.build_number, b.build_no]));
 }
 
-async function decorate(store: ReleaseStore, rows: StoreReleaseRow[]) {
+async function decorate(app: AppBuildApp, store: ReleaseStore, rows: StoreReleaseRow[]) {
   const [issues, buildNos] = await Promise.all([
-    issuesByRow(store),
-    buildNosByNumber(PLATFORM_OF[store], rows.map((r) => r.build_number)),
+    issuesByRow(app, store),
+    buildNosByNumber(app, PLATFORM_OF[store], rows.map((r) => r.build_number)),
   ]);
   const seen = new Set<string>();
   const out = rows.map((row) => {
@@ -269,55 +287,71 @@ async function decorate(store: ReleaseStore, rows: StoreReleaseRow[]) {
     seen.add(key);
     const issue = issues.get(key);
     const firstNumber = row.build_number.replace(/,.*$/s, '').trim();
-    return { ...row, build_no: buildNos.get(firstNumber) ?? '', issue: issue ? pubIssue(issue) : null };
+    return {
+      ...row,
+      build_no: buildNos.get(firstNumber) ?? '',
+      release_state: releaseStateOf(row.status),
+      issue: issue ? pubIssue(issue) : null,
+    };
   });
   for (const [key, issue] of issues) {
     if (seen.has(key) || issue.source !== 'MANUAL') continue;
-    out.push({ ...rowOfIssue(issue), build_no: '', issue: pubIssue(issue) });
+    const row = rowOfIssue(issue);
+    out.push({ ...row, build_no: '', release_state: releaseStateOf(row.status), issue: pubIssue(issue) });
   }
   return out;
 }
 
 const errorText = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
-async function appStorePage(): Promise<StoreReleasePage> {
-  const base = { store: 'APP_STORE' as const, fetched_at: new Date().toISOString() };
-  if (!(await readAscConfig())) {
-    return { ...base, rows: await decorate('APP_STORE', []), store_url: '', app_name: '', configured: false, error: '' };
+async function appStorePage(app: AppBuildApp): Promise<StoreReleasePage> {
+  const base = { app, store: 'APP_STORE' as const, fetched_at: new Date().toISOString(), tracks: [] };
+  if (!(await readAscConfig(app))) {
+    return { ...base, rows: await decorate(app, 'APP_STORE', []), store_url: '', app_name: '', configured: false, error: '' };
   }
   try {
-    const apple = await listAppleReleases();
-    await syncAppleIssues(apple.rows);
-    return { ...base, rows: await decorate('APP_STORE', apple.rows), store_url: apple.url, app_name: apple.appName, configured: true, error: '' };
+    const apple = await listAppleReleases(app);
+    await syncAppleIssues(app, apple.rows);
+    return { ...base, rows: await decorate(app, 'APP_STORE', apple.rows), store_url: apple.url, app_name: apple.appName, configured: true, error: '' };
   } catch (err) {
-    logs.server.error('appBuild', 'appStoreReleases', { error: err });
-    return { ...base, rows: await decorate('APP_STORE', []), store_url: '', app_name: '', configured: true, error: errorText(err) };
+    logs.server.error('appBuild', 'appStoreReleases', { error: err, app });
+    return { ...base, rows: await decorate(app, 'APP_STORE', []), store_url: '', app_name: '', configured: true, error: errorText(err) };
   }
 }
 
-async function googlePlayPage(): Promise<StoreReleasePage> {
-  const base = { store: 'GOOGLE_PLAY' as const, fetched_at: new Date().toISOString() };
-  const play = await playStoreSettings();
+async function googlePlayPage(app: AppBuildApp): Promise<StoreReleasePage> {
+  const base = { app, store: 'GOOGLE_PLAY' as const, fetched_at: new Date().toISOString(), tracks: [] as string[] };
+  const play = await playStoreSettings(app);
   if (!play.configured) {
-    return { ...base, rows: await decorate('GOOGLE_PLAY', []), store_url: '', app_name: '', configured: false, error: '' };
+    return { ...base, rows: await decorate(app, 'GOOGLE_PLAY', []), store_url: '', app_name: '', configured: false, error: '' };
   }
   try {
-    const releases = await listPlayReleases(await requirePlayConfig());
-    return { ...base, rows: await decorate('GOOGLE_PLAY', releases.rows), store_url: releases.url, app_name: play.packageName, configured: true, error: '' };
+    const releases = await listPlayReleases(await requirePlayConfig(app));
+    return {
+      ...base,
+      rows: await decorate(app, 'GOOGLE_PLAY', releases.rows),
+      tracks: releases.tracks,
+      store_url: releases.url,
+      app_name: play.packageName,
+      configured: true,
+      error: '',
+    };
   } catch (err) {
-    logs.server.error('appBuild', 'googlePlayReleases', { error: err });
-    return { ...base, rows: await decorate('GOOGLE_PLAY', []), store_url: '', app_name: play.packageName, configured: true, error: errorText(err) };
+    logs.server.error('appBuild', 'googlePlayReleases', { error: err, app });
+    return { ...base, rows: await decorate(app, 'GOOGLE_PLAY', []), store_url: '', app_name: play.packageName, configured: true, error: errorText(err) };
   }
 }
 
-/** The table for one store, read live. A store that cannot be read still answers, with its error. */
-export function storeReleases(store: ReleaseStore): Promise<StoreReleasePage> {
-  return store === 'APP_STORE' ? appStorePage() : googlePlayPage();
+/** One app's table for one store, read live. A store that cannot be read still answers, with its error. */
+export function storeReleases(store: ReleaseStore, app: AppBuildApp = 'DUNCIT'): Promise<StoreReleasePage> {
+  return store === 'APP_STORE' ? appStorePage(app) : googlePlayPage(app);
 }
 
 /* ------------------------------- operator ------------------------------- */
 
 export interface LogRejectionInput {
+  /** Left out, the member app. */
+  app?: AppBuildApp | null;
   store: ReleaseStore;
   version: string;
   build_number?: string | null;
@@ -331,7 +365,9 @@ export async function logRejection(input: LogRejectionInput, user: AuthUser): Pr
   if (!version) throw badInput('Name the version that was rejected.');
   if (!message) throw badInput('Paste what the reviewer said — the advice is written from it.');
   const by = user.email ?? user.id;
+  const app = appOf(input.app);
   const issue = await StoreReleaseIssueModel.create({
+    app,
     store: input.store,
     kind: 'REJECTION',
     source: 'MANUAL',
@@ -340,7 +376,7 @@ export async function logRejection(input: LogRejectionInput, user: AuthUser): Pr
     state: 'MANUAL',
     reviewer_message: message,
     store_ref: version,
-    dedupe_key: `${input.store}:MANUAL:${version}:${Date.now()}`,
+    dedupe_key: `${app === 'CRM' ? 'CRM:' : ''}${input.store}:MANUAL:${version}:${Date.now()}`,
     detected_at: new Date(),
     detected_by: by,
   });
@@ -378,9 +414,29 @@ export async function resolveIssue(id: string, user: AuthUser): Promise<IStoreRe
  * review track — the existing push, found from here so a rejection is one
  * click from its retry. Open issues for the store remember which build went.
  */
-export async function submitLatestBuild(store: ReleaseStore, user: AuthUser) {
+export async function submitLatestBuild(
+  store: ReleaseStore,
+  user: AuthUser,
+  app: AppBuildApp = 'DUNCIT',
+  confirm?: ReleaseConfirmation | null
+) {
+  const build = await latestReleasableBuild(app, store);
+  const pushed =
+    store === 'APP_STORE'
+      ? await appBuildService.pushToAppStore(String(build._id), 'APP_STORE', user, confirm)
+      : await appBuildService.pushToPlayStore(String(build._id), 'PRODUCTION', user, { confirm });
+  await StoreReleaseIssueModel.updateMany(
+    { ...appFilter(app), store, resolved_at: null },
+    { $set: { resubmitted_build_no: build.build_no, resubmitted_by: user.email ?? user.id, resubmitted_at: new Date() } }
+  );
+  return pushed;
+}
+
+/** One app's newest production build with the artifact this store takes — never the other app's. */
+export async function latestReleasableBuild(app: AppBuildApp, store: ReleaseStore) {
   const platform = PLATFORM_OF[store];
   const build = await AppBuildModel.findOne({
+    ...appFilter(app),
     platform,
     status: 'SUCCESS',
     app_env: 'PRODUCTION',
@@ -389,25 +445,17 @@ export async function submitLatestBuild(store: ReleaseStore, user: AuthUser) {
     .sort({ created_at: -1 })
     .lean();
   if (!build) throw badInput(`There is no successful production ${platform} build with a stored ${ARTIFACT_OF[store]} to submit.`);
-  const pushed =
-    store === 'APP_STORE'
-      ? await appBuildService.pushToAppStore(String(build._id), 'APP_STORE', user)
-      : await appBuildService.pushToPlayStore(String(build._id), 'PRODUCTION', user);
-  await StoreReleaseIssueModel.updateMany(
-    { store, resolved_at: null },
-    { $set: { resubmitted_build_no: build.build_no, resubmitted_by: user.email ?? user.id, resubmitted_at: new Date() } }
-  );
-  return pushed;
+  return build;
 }
 
 /* ------------------------------- scheduler ------------------------------ */
 
-/** Open issues nobody has been reminded about within the configured window. */
-async function sendDueReminders(): Promise<void> {
-  const settings = await getStoreReleaseSettings();
+/** One app's open issues nobody has been reminded about within its own configured window. */
+async function sendDueReminders(app: AppBuildApp): Promise<void> {
+  const settings = await getStoreReleaseSettings(app);
   if (!settings.reminders_enabled || !settings.notify_enabled) return;
   const cutoff = new Date(Date.now() - settings.reminder_hours * HOUR_MS);
-  const open = await StoreReleaseIssueModel.find({ resolved_at: null });
+  const open = await StoreReleaseIssueModel.find({ ...appFilter(app), resolved_at: null });
   for (const issue of open) {
     const lastTold = issue.last_reminded_at ?? issue.notified_at ?? issue.detected_at;
     if (lastTold > cutoff) continue;
@@ -415,15 +463,20 @@ async function sendDueReminders(): Promise<void> {
   }
 }
 
-/** The scheduler's tick: read Apple if it is connected, sync the issues, then remind. */
-export async function pollStoreReleases(): Promise<void> {
-  if (await readAscConfig()) {
+/** One app's tick: read Apple if it is connected, sync the issues, then remind. */
+async function pollApp(app: AppBuildApp): Promise<void> {
+  if (await readAscConfig(app)) {
     try {
-      const apple = await listAppleReleases();
-      await syncAppleIssues(apple.rows);
+      const apple = await listAppleReleases(app);
+      await syncAppleIssues(app, apple.rows);
     } catch (err) {
-      logs.server.error('appBuild', 'releasePoll', { error: err });
+      logs.server.error('appBuild', 'releasePoll', { error: err, app });
     }
   }
-  await sendDueReminders();
+  await sendDueReminders(app);
+}
+
+/** The scheduler's tick, one app after the other: an app that cannot be read never holds the other's notices back. */
+export async function pollStoreReleases(): Promise<void> {
+  for (const app of APP_BUILD_APPS) await pollApp(app);
 }

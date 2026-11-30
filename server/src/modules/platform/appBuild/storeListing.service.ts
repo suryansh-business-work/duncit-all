@@ -292,7 +292,7 @@ const missing = (store: string, fields: string[]) =>
   );
 
 /** What App Review needs that is still empty. iPad screenshots only for an app that runs on iPad. */
-export function appleListingGaps(doc: IStoreListing, supportsTablet = true): string[] {
+export function appleListingGaps(doc: IStoreListing, supportsTablet: boolean): string[] {
   const gaps: string[] = [];
   const need = (field: keyof IStoreListing, label: string) => {
     if (!String(doc[field] ?? '').trim()) gaps.push(label);

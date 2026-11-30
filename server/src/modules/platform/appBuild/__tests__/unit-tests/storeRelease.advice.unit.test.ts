@@ -60,6 +60,14 @@ describe('adviseIssue: what the model is told', () => {
     }));
   });
 
+  it('reads the Android listing of the issue’s own application for a Play issue', async () => {
+    arrange();
+    answer({ summary: 's' });
+    await adviseIssue({ ...(issue as object), app: 'CRM', store: 'GOOGLE_PLAY' } as never);
+    expect(getStoreListing).toHaveBeenCalledWith('CRM', 'ANDROID');
+    expect(StoreReleaseIssueModel.find).toHaveBeenCalledWith({ app: 'CRM', store: 'GOOGLE_PLAY', _id: { $ne: 'i1' } });
+  });
+
   it('reports demo_account_provided false when either credential is missing', async () => {
     arrange();
     (getStoreListing as jest.Mock).mockResolvedValue({ ...listing, demo_account_password: '' });

@@ -77,7 +77,7 @@ async function credentialCheck(app: AppBuildApp, target: MobileReleaseTarget): P
 /** The certificate an iOS build was signed with; an Android build reports its own fingerprint. */
 async function signingCheck(build: IAppBuild): Promise<{ check: ReleaseCheck; identity: string }> {
   if (build.platform === 'ANDROID') {
-    const identity = build.signing_fingerprint ?? '';
+    const identity = build.signing_fingerprint;
     return identity
       ? { check: pass('signing', identity), identity }
       : { check: warn('signing', 'This build did not report the certificate it was signed with.'), identity: '' };

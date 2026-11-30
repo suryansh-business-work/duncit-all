@@ -65,5 +65,5 @@ export const pubMobileAppState = (doc: IMobileAppState) => ({
   public_detail: doc.public_check.detail,
   public_checked_at: doc.public_check.checked_at?.toISOString() ?? null,
   updated_by: doc.updated_by,
-  updated_at: doc.updated_at?.toISOString() ?? null,
+  updated_at: doc.updated_at.toISOString(),
 });

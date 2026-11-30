@@ -91,6 +91,39 @@ describe('the app a build belongs to', () => {
   });
 });
 
+describe('a row with empty values in the newer fields', () => {
+  it('still reads: no fingerprint, no rollout and not a draft', async () => {
+    await AppBuildModel.collection.insertOne({
+      build_no: 'DUN-BLD-NULLS',
+      platform: 'ANDROID',
+      status: 'SUCCESS',
+      version: '0.2.0',
+      signing_fingerprint: null,
+      artifacts: [],
+      commits: [],
+      stages: [],
+      play_releases: [{ track: 'PRODUCTION', status: 'RELEASED', version_code: '7', rollout_pct: null, draft: null, started_at: new Date('2026-01-01T00:00:00Z') }],
+      app_store_releases: [],
+      created_at: new Date(),
+    });
+    const { rows } = await appBuildService.table('ANDROID', null, null, null);
+    expect(rows[0]).toMatchObject({ build_no: 'DUN-BLD-NULLS', signing_fingerprint: '' });
+    expect(rows[0].play_releases[0]).toMatchObject({ version_code: '7', rollout_pct: null, draft: false });
+  });
+});
+
+describe('the last report on the settings page', () => {
+  it('is the named application’s own, and the newest of both when none is named', async () => {
+    await report({ app: 'CRM' });
+    await AppBuildModel.collection.updateMany({ app: 'CRM' }, { $set: { created_at: new Date('2026-01-01T00:00:00Z'), reported_by: 'crm-ci' } });
+    await report();
+    await AppBuildModel.collection.updateMany({ app: 'DUNCIT' }, { $set: { created_at: new Date('2026-02-01T00:00:00Z'), reported_by: 'member-ci' } });
+    expect(await appBuildService.settings('CRM')).toMatchObject({ last_reported_by: 'crm-ci', last_reported_at: '2026-01-01T00:00:00.000Z' });
+    expect(await appBuildService.settings('DUNCIT')).toMatchObject({ last_reported_by: 'member-ci' });
+    expect(await appBuildService.settings()).toMatchObject({ last_reported_by: 'member-ci' });
+  });
+});
+
 describe('announcing a CRM build', () => {
   it('posts to the CRM channel under a Duncit CRM headline', async () => {
     mockEnv.SLACK_CRM_ANDROID_BUILDS_CHANNEL = 'C-CRM';

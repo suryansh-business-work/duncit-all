@@ -97,20 +97,17 @@ const isSet = async (key: string): Promise<boolean> => (await getRuntimeEnvValue
 
 async function storeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
   const items = Object.entries(STORE_FIELDS[app]).flatMap(([section, keys]) =>
-    keys.flatMap((key) => {
-      const field = categories[section]?.fields.find((f) => f.envKey === key);
-      return field ? [{ section, key, field }] : [];
-    })
+    categories[section].fields.filter((field) => keys.includes(field.envKey)).map((field) => ({ section, field }))
   );
   return Promise.all(
-    items.map(async ({ section, key, field }) => ({
-      key,
+    items.map(async ({ section, field }) => ({
+      key: field.envKey,
       label: field.label,
       description: field.description,
       kind: 'STORE_CREDENTIAL' as const,
       source: 'TECH_ENV' as const,
       platform: section === 'GOOGLE_PLAY' ? ('ANDROID' as const) : ('IOS' as const),
-      configured: await isSet(key),
+      configured: await isSet(field.envKey),
       section,
     }))
   );
@@ -118,10 +115,7 @@ async function storeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
 
 async function runtimeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
   return Promise.all(
-    RUNTIME_SECTIONS[app].flatMap((section) => {
-      const category = categories[section];
-      return category ? [{ section, category }] : [];
-    }).map(async ({ section, category }) => ({
+    RUNTIME_SECTIONS[app].map((section) => ({ section, category: categories[section] })).map(async ({ section, category }) => ({
       key: section,
       label: category.label,
       description: category.description,
@@ -135,22 +129,16 @@ async function runtimeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
 }
 
 const secretItems = (keys: readonly string[], kind: 'CI_SECRET' | 'CODE_SIGNING'): MobileConfigItem[] =>
-  keys.flatMap((key) => {
-    const secret = secrets[key];
-    if (!secret) return [];
-    return [
-      {
-        key,
-        label: secret.label,
-        description: secret.description,
-        kind,
-        source: 'GITHUB_SECRET' as const,
-        platform: kind === 'CODE_SIGNING' ? ('ANDROID' as const) : null,
-        configured: null,
-        section: '',
-      },
-    ];
-  });
+  keys.map((key) => ({
+    key,
+    label: secrets[key].label,
+    description: secrets[key].description,
+    kind,
+    source: 'GITHUB_SECRET' as const,
+    platform: kind === 'CODE_SIGNING' ? ('ANDROID' as const) : null,
+    configured: null,
+    section: '',
+  }));
 
 /** Compiled into the binary by the workflow: changing it needs a new build. */
 const buildItems = (): MobileConfigItem[] => [

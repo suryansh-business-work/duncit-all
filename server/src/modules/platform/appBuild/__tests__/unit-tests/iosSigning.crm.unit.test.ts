@@ -1,4 +1,4 @@
-import { crmIosSigningBundle } from '../../iosSigning.crm';
+import { crmIosSigningBundle, generateCrmIosSigning } from '../../iosSigning.crm';
 import { IosSigningModel } from '../../iosSigning.model';
 import { buildP12 } from '../../iosSigning.crypto';
 import { ascToken, createAppStoreProfile, ensureBundleId } from '../../appStoreConnect.gateway';
@@ -51,6 +51,30 @@ beforeEach(() => {
   setEnv();
   (buildP12 as jest.Mock).mockReturnValue('P12DATA');
   (ascToken as jest.Mock).mockReturnValue('token');
+});
+
+describe('generateCrmIosSigning', () => {
+  it('makes the CRM profile when there is none, and answers with what is safe to show', async () => {
+    lookups(member(), null);
+    (ensureBundleId as jest.Mock).mockResolvedValue('bid-crm');
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p9', uuid: 'U9', name: 'CRM App Store', contentBase64: 'TkVX' });
+    (IosSigningModel.create as jest.Mock).mockImplementation(async (fields) => ({ ...fields, _id: 'crm9', created_at: new Date('2026-11-30T00:00:00Z') }));
+
+    const out = await generateCrmIosSigning('ops@duncit.com');
+
+    expect(out).toEqual({
+      id: 'crm9', bundle_id: 'com.duncit.crm', team_id: 'TEAM1', certificate_serial: 'S1', profile_name: 'CRM App Store',
+      expires_at: '2030-01-01T00:00:00.000Z', created_by: 'ops@duncit.com', created_at: '2026-11-30T00:00:00.000Z',
+    });
+    expect(JSON.stringify(out)).not.toContain('PEM');
+  });
+
+  it('keeps the profile that already fits, without calling Apple', async () => {
+    lookups(member(), crm({ created_by: 'ops', created_at: new Date('2026-01-01T00:00:00Z') }));
+    await expect(generateCrmIosSigning('ops')).resolves.toMatchObject({ id: 'crm1', bundle_id: 'com.duncit.crm', profile_name: 'CRM' });
+    expect(createAppStoreProfile).not.toHaveBeenCalled();
+    expect(IosSigningModel.create).not.toHaveBeenCalled();
+  });
 });
 
 describe('crmIosSigningBundle', () => {

@@ -228,6 +228,12 @@ describe('requireAppleListing', () => {
     expect(requireAppleListing({ ...base, demo_account_name: 'x', demo_account_password: 'y' } as never)).toBeTruthy();
   });
 
+  it('asks for no iPad screenshots from an app that does not run on iPad', () => {
+    const doc = { ...complete(), ipad_screenshots: [] };
+    expect(requireAppleListing(doc as never, false)).toBe(doc);
+    expect(() => requireAppleListing(doc as never, true)).toThrow('iPad screenshots');
+  });
+
   it('refuses a stored copyright that carries a web address', () => {
     expect(() => requireAppleListing({ ...complete(), copyright: '2026 duncit.com' } as never)).toThrow('copyright must not contain a URL');
   });

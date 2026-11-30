@@ -103,6 +103,16 @@ describe('logRejection', () => {
     expect(m(notifyIssue).mock.calls[0][1]).toMatchObject({ notify_enabled: true });
   });
 
+  it('files a Duncit CRM rejection under its own application and key', async () => {
+    const version = { store: 'GOOGLE_PLAY' as const, version: '2.0.0', reviewer_message: 'x' };
+    const crm = await logRejection({ ...version, app: 'CRM' }, OPS);
+    const own = await logRejection(version, OPS);
+    expect(crm.app).toBe('CRM');
+    expect(crm.dedupe_key).toMatch(/^CRM:GOOGLE_PLAY:MANUAL:2\.0\.0:\d+$/);
+    expect(own.app).toBe('DUNCIT');
+    expect(own.dedupe_key).toMatch(/^GOOGLE_PLAY:MANUAL:2\.0\.0:\d+$/);
+  });
+
   it('falls back to the user id and an empty build number', async () => {
     const issue = await logRejection({ store: 'APP_STORE', version: '1.0', build_number: null, reviewer_message: 'x' }, NO_MAIL);
     expect(issue.detected_by).toBe('user-2');

@@ -1,5 +1,6 @@
 import type { AppNavItem } from '@duncit/shell';
-import { COMMENTS_PATH, DM_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
+import { APPROVALS_PATH, COMMENTS_PATH, DM_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
+import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel } from '../pages/campaigns/channels';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 
 /**
@@ -20,7 +21,7 @@ const group = (key: string, icon: string, children: AppNavItem[]): AppNavItem =>
 const OVERVIEW = group('shell.nav.overview', 'dashboard', [
   leaf('shell.nav.dashboard', '/', 'dashboard'),
   leaf('shell.nav.myTasks', '/tasks', 'survey'),
-  leaf('shell.nav.approvals', '/approvals', 'rule'),
+  leaf('shell.nav.approvals', APPROVALS_PATH, 'rule'),
   leaf('shell.nav.activity', '/activity', 'timeline'),
 ]);
 
@@ -69,14 +70,32 @@ const OUTREACH = group('shell.nav.outreach', 'forum', [leaf('shell.nav.sequences
 // What runs on its own: the agents that plan with Claude and act through code.
 const AUTOMATION = group('shell.nav.automation', 'ai', [leaf('shell.nav.agents', '/automation/agents', 'ai')]);
 
-// Everything that is sent or published, and the audiences it goes to.
-const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
-  leaf('shell.nav.emails', '/campaigns/email', 'email'),
-  leaf('shell.nav.notifications', '/notifications', 'notifications'),
-  leaf('shell.nav.appPopups', '/app-popups', 'image'),
-  leaf('shell.nav.customStatus', '/status', 'newspaper'),
-  leaf('shell.nav.audiences', '/audience', 'personSearch'),
+const SOCIALS_CAMPAIGN = group('shell.nav.socialsCampaign', 'hub', [
+  leaf('shell.nav.instagram', CHANNEL_PATH.INSTAGRAM, 'instagram'),
+  leaf('shell.nav.facebook', CHANNEL_PATH.FACEBOOK, 'facebook'),
+  leaf('shell.nav.threads', CHANNEL_PATH.THREADS, 'threads'),
+  leaf('shell.nav.youtube', CHANNEL_PATH.YOUTUBE, 'youtube'),
+  leaf('shell.nav.linkedin', CHANNEL_PATH.LINKEDIN, 'linkedin'),
+  leaf('shell.nav.x', CHANNEL_PATH.X, 'x'),
 ]);
+
+// Everything that is sent or published, the audiences it goes to, and how it runs.
+const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
+  leaf('shell.nav.dashboard', CAMPAIGNS_PATH, 'dashboard'),
+  leaf('shell.nav.audiences', '/audience', 'personSearch'),
+  leaf('shell.nav.emailsCampaign', CHANNEL_PATH.EMAIL, 'email'),
+  leaf('shell.nav.whatsappCampaign', CHANNEL_PATH.WHATSAPP, 'whatsapp'),
+  group('shell.nav.appCampaign', 'installMobile', [
+    leaf('shell.nav.notifications', CHANNEL_PATH.NOTIFICATION, 'notifications'),
+    leaf('shell.nav.appPopups', CHANNEL_PATH.POPUP, 'image'),
+    leaf('shell.nav.customStatus', CHANNEL_PATH.STATUS, 'newspaper'),
+  ]),
+  SOCIALS_CAMPAIGN,
+  leaf('shell.nav.campaignSettings', CAMPAIGN_SETTINGS_PATH, 'settings'),
+]);
+
+/** Campaigns for one person: an editor writes posts, and may not read the rest. */
+const campaignsFor = (roles: readonly string[]): AppNavItem => (mayUseChannel(roles, 'EMAIL') ? CAMPAIGNS : { ...CAMPAIGNS, children: [SOCIALS_CAMPAIGN] });
 
 // Ads other people book, and what they cost.
 const ADS = group('shell.nav.ads', 'campaign', [
@@ -111,7 +130,6 @@ const OCCASIONS = leaf('shell.nav.occasions', '/occasions', 'celebration');
 
 /** The roles that reach Integrations and Approvals — keys, app credentials and decisions are a manager's. */
 const MANAGER_ROLES = new Set(['SUPER_ADMIN', 'MARKETING_MANAGER']);
-const APPROVALS_PATH = '/approvals';
 
 /** The full sidebar, as a marketing manager sees it. */
 export const MARKETING_NAV: readonly AppNavItem[] = [
@@ -147,6 +165,7 @@ export function buildNav(roles: readonly string[], channels: readonly SocialChat
   const chats = directMessages(openNetworks(channels));
   return MARKETING_NAV.map((item) => {
     if (item === DIRECT_MESSAGES) return chats;
+    if (item === CAMPAIGNS) return campaignsFor(roles);
     return manager ? item : forEditor(item);
   });
 }

@@ -50,11 +50,20 @@ describe('Marketing sidebar', () => {
       '/studio/media',
       '/outreach/sequences',
       '/automation/agents',
-      '/campaigns/email',
-      '/notifications',
-      '/app-popups',
-      '/status',
+      '/campaigns',
       '/audience',
+      '/campaigns/email',
+      '/campaigns/whatsapp',
+      '/campaigns/app/notifications',
+      '/campaigns/app/popups',
+      '/campaigns/app/status',
+      '/campaigns/social/instagram',
+      '/campaigns/social/facebook',
+      '/campaigns/social/threads',
+      '/campaigns/social/youtube',
+      '/campaigns/social/linkedin',
+      '/campaigns/social/x',
+      '/campaigns/settings',
       '/ads-approvals',
       '/live-ads',
       '/ads-settings',
@@ -72,15 +81,50 @@ describe('Marketing sidebar', () => {
     ]);
   });
 
-  it('keeps Campaigns to what is sent or published, and gives Ads and the link tools sections of their own', () => {
-    const labels = (key: string) => MARKETING_NAV.find((item) => item.labelKey === key)?.children?.map((child) => child.labelKey);
-    expect(labels('shell.nav.campaigns')).toEqual([
-      'shell.nav.emails',
-      'shell.nav.notifications',
-      'shell.nav.appPopups',
-      'shell.nav.customStatus',
-      'shell.nav.audiences',
+  it('gives Campaigns a dashboard, the audiences, one entry per channel and its settings', () => {
+    const campaigns = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.campaigns');
+    expect(campaigns?.children?.map((child) => [child.labelKey, child.icon])).toEqual([
+      ['shell.nav.dashboard', 'dashboard'],
+      ['shell.nav.audiences', 'personSearch'],
+      ['shell.nav.emailsCampaign', 'email'],
+      ['shell.nav.whatsappCampaign', 'whatsapp'],
+      ['shell.nav.appCampaign', 'installMobile'],
+      ['shell.nav.socialsCampaign', 'hub'],
+      ['shell.nav.campaignSettings', 'settings'],
     ]);
+    const under = (key: string) => campaigns?.children?.find((child) => child.labelKey === key)?.children?.map((child) => [child.labelKey, child.icon]);
+    expect(under('shell.nav.appCampaign')).toEqual([
+      ['shell.nav.notifications', 'notifications'],
+      ['shell.nav.appPopups', 'image'],
+      ['shell.nav.customStatus', 'newspaper'],
+    ]);
+    expect(under('shell.nav.socialsCampaign')).toEqual([
+      ['shell.nav.instagram', 'instagram'],
+      ['shell.nav.facebook', 'facebook'],
+      ['shell.nav.threads', 'threads'],
+      ['shell.nav.youtube', 'youtube'],
+      ['shell.nav.linkedin', 'linkedin'],
+      ['shell.nav.x', 'x'],
+    ]);
+  });
+
+  // An editor writes posts and may read nothing else that goes out.
+  it.each([
+    ['MARKETING_EDITOR', ['shell.nav.socialsCampaign']],
+    ['MARKETING_READER', ['shell.nav.socialsCampaign']],
+    ['CITY_ADMIN', undefined],
+    ['MARKETING_MANAGER', undefined],
+    ['SUPER_ADMIN', undefined],
+  ])('shows %s the campaigns they work with', (role, only) => {
+    const of = (nav: ReadonlyArray<AppNavItem>) => nav.find((item) => item.labelKey === 'shell.nav.campaigns');
+    const all = of(MARKETING_NAV);
+    expect(of(buildNav([role]))?.children?.map((child) => child.labelKey)).toEqual(only ?? all?.children?.map((child) => child.labelKey));
+    // The shared list itself is never trimmed.
+    expect(all?.children).toHaveLength(7);
+  });
+
+  it('gives Ads and the link tools sections of their own', () => {
+    const labels = (key: string) => MARKETING_NAV.find((item) => item.labelKey === key)?.children?.map((child) => child.labelKey);
     expect(labels('shell.nav.ads')).toEqual(['shell.nav.adsApproval', 'shell.nav.liveAds', 'shell.nav.adsSettings']);
     const links = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.tools')?.children?.[0];
     expect(links?.labelKey).toBe('shell.nav.links');
@@ -140,6 +184,8 @@ describe('Marketing sidebar', () => {
       'shell.nav.tools',
       'shell.nav.analytics',
       'shell.nav.settings',
+      'shell.nav.appCampaign',
+      'shell.nav.socialsCampaign',
       'shell.nav.links',
     ]);
     for (const header of headers) expect(header.to).toBeUndefined();

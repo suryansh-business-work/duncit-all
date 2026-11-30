@@ -3,12 +3,17 @@ import { createSessionUserLoader } from '@duncit/user-context';
 import {
   AI_BUNDLE,
   ANALYTICS_BUNDLE,
+  CAMPAIGN_HISTORY_BUNDLE,
   flattenCatalogue,
   MARKETING_AUDIENCE_BUNDLE,
   MARKETING_BUNDLE,
+  MARKETING_CAMPAIGNS_APP_BUNDLE,
+  MARKETING_CAMPAIGNS_BUNDLE,
+  MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   MARKETING_CHATS_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   TECH_BUNDLE,
+  WHATSAPP_BUNDLE,
 } from '@duncit/app-settings';
 import { logs } from '@duncit/logs';
 import { urlConfigs } from './config/url-configs';
@@ -26,6 +31,13 @@ mountPortal({
     // This portal's OWN namespace, layered over the shell chrome's.
     ...flattenCatalogue(MARKETING_BUNDLE),
     ...flattenCatalogue(MARKETING_AUDIENCE_BUNDLE),
+    ...flattenCatalogue(MARKETING_CAMPAIGNS_BUNDLE),
+    ...flattenCatalogue(MARKETING_CAMPAIGNS_APP_BUNDLE),
+    ...flattenCatalogue(MARKETING_CAMPAIGNS_SOCIAL_BUNDLE),
+    // What a campaign's channels, states and reasons are called, shared with a person's campaign history.
+    ...flattenCatalogue(CAMPAIGN_HISTORY_BUNDLE),
+    // A WhatsApp campaign is written on the Communications console's own AiSensy parts, which read `marketingWhatsapp.*`.
+    ...flattenCatalogue(WHATSAPP_BUNDLE),
     ...flattenCatalogue(MARKETING_SOCIAL_GUIDE_BUNDLE),
     ...flattenCatalogue(MARKETING_CHATS_BUNDLE),
     // Contacts is the Analytics console's Contacts page.

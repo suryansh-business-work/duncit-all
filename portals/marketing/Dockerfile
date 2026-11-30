@@ -55,6 +55,7 @@ COPY packages/logs/package.json ./packages/logs/
 COPY packages/shell/package.json ./packages/shell/
 COPY packages/fallback-icons/package.json ./packages/fallback-icons/
 COPY packages/regex/package.json ./packages/regex/
+COPY packages/rich-text/package.json ./packages/rich-text/
 COPY packages/auth-tokens/package.json ./packages/auth-tokens/
 COPY packages/geo/package.json ./packages/geo/
 COPY packages/breadcrumb/package.json ./packages/breadcrumb/
@@ -79,6 +80,7 @@ COPY packages/brand/package.json ./packages/brand/
 COPY packages/communication/package.json ./packages/communication/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
+COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/verification/package.json ./packages/verification/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
@@ -93,6 +95,9 @@ COPY portals/analytics/src ./portals/analytics/src
 # Settings › Integrations mounts the Tech console's Environment Variables
 # editor for this console's keys, from that console's source the same way.
 COPY portals/tech/src ./portals/tech/src
+# An email campaign is designed on the Communications console's drag and drop
+# MJML editor, mounted from that console's source the same way.
+COPY portals/communications/src ./portals/communications/src
 RUN pnpm --filter marketing build
 
 # --- runner ---

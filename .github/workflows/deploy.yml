@@ -407,6 +407,8 @@ jobs:
               - 'portals/marketing/**'
               # Contacts is the Analytics console's Contacts page.
               - 'portals/analytics/src/**'
+              # The email designer is the Communications console's MJML editor.
+              - 'portals/communications/src/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'

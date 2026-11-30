@@ -14,14 +14,10 @@ import CreateCrmAudiencePage from './pages/crm-audience-page/CreateCrmAudiencePa
 import AudienceListsPage from './pages/target-audience-page/AudienceListsPage';
 import CreateAudienceListPage from './pages/target-audience-page/CreateAudienceListPage';
 import AudienceListDetailPage from './pages/target-audience-page/AudienceListDetailPage';
-import MarketingCampaignsPage from './pages/marketing-campaigns-page/MarketingCampaignsPage';
-import CreateCampaignPage from './pages/marketing-campaigns-page/CreateCampaignPage';
+import { campaignRoutes } from './pages/campaigns/routes';
 import ShortLinksPage from './pages/short-links-page/ShortLinksPage';
 import ShortLinkDetailPage from './pages/short-links-page/ShortLinkDetailPage';
 import ExternalLinksPage from './pages/external-links-page';
-import NotificationsPage from './pages/notifications-page/NotificationsPage';
-import AppPopupsPage from './pages/app-popups-page/AppPopupsPage';
-import StatusPage from './pages/status-page/StatusPage';
 import SocialAccountsPage from './pages/social-accounts-page';
 import SocialCalendarPage from './pages/social-calendar-page';
 import PodPromosPage from './pages/pod-promos-page';
@@ -104,8 +100,7 @@ export default function App() {
         <Route path="/audience/crm/new" element={authed(<CreateCrmAudiencePage />)} />
         <Route path="/audience/new" element={<Redirect to="/audience/in-app/new" />} />
         <Route path="/audience/:listId" element={authed(<AudienceListDetailPage />)} />
-        <Route path="/campaigns/email" element={authed(<MarketingCampaignsPage />)} />
-        <Route path="/campaigns/email/new" element={authed(<CreateCampaignPage />)} />
+        {campaignRoutes(authed)}
         {/* Mail Preferences moved to Communications and Coupons to Loyalty: old bookmarks follow. */}
         <Route path="/campaigns/mail-preferences" element={<MovedToCommunications to="/emails/mail-preferences" />} />
         <Route path="/coupons/*" element={<MovedToLoyalty />} />
@@ -120,9 +115,6 @@ export default function App() {
         <Route path="/occasions" element={authed(<OccasionsPage />)} />
         <Route path="/occasions/themes/new" element={authed(<OccasionThemeEditorPage />)} />
         <Route path="/occasions/themes/:key" element={authed(<OccasionThemeEditorPage />)} />
-        <Route path="/notifications" element={authed(<NotificationsPage />)} />
-        <Route path="/app-popups" element={authed(<AppPopupsPage />)} />
-        <Route path="/status" element={authed(<StatusPage />)} />
         {/* Ads */}
         <Route path="/ads-approvals" element={authed(<AdsApprovalsPage />)} />
         <Route path="/live-ads" element={authed(<LiveAdsPage />)} />

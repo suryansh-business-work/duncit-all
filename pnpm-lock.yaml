@@ -6920,6 +6920,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/campaign-history':
+        specifier: workspace:*
+        version: link:../../packages/campaign-history
       '@duncit/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
@@ -6944,6 +6947,9 @@ importers:
       '@duncit/regex':
         specifier: workspace:*
         version: link:../../packages/regex
+      '@duncit/rich-text':
+        specifier: workspace:*
+        version: link:../../packages/rich-text
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell

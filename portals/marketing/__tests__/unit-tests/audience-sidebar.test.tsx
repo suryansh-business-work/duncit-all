@@ -24,7 +24,7 @@ const renderSidebar = (state: AudienceFilterState = EMPTY_FILTERS) => {
 
 /** Open every accordion — only the first is expanded by default. */
 const expandAll = () => {
-  for (const title of ['Location', 'Reachability', 'Account', 'Activity']) {
+  for (const title of ['Location', 'Reachability', 'Account', 'Activity', 'Campaigns']) {
     fireEvent.click(screen.getByText(title));
   }
 };
@@ -34,7 +34,7 @@ const labelledSelect = (label: string) => screen.getByLabelText(label);
 describe('FilterSidebar', () => {
   it('shows every filter group', () => {
     renderSidebar();
-    for (const title of ['People', 'Location', 'Reachability', 'Account', 'Activity']) {
+    for (const title of ['People', 'Location', 'Reachability', 'Account', 'Activity', 'Campaigns']) {
       expect(screen.getByText(title)).toBeInTheDocument();
     }
   });
@@ -159,6 +159,78 @@ describe('FilterSidebar', () => {
     fireEvent.mouseDown(screen.getByLabelText('WhatsApp verified'));
     fireEvent.click(screen.getByRole('option', { name: 'Yes' }));
     expect(onChange).toHaveBeenCalledWith({ ...EMPTY_FILTERS, whatsapp: 'yes' });
+  });
+
+  it.each([
+    ['Has an email', 'hasEmail'],
+    ['Has a phone number', 'hasPhone'],
+    ['Has a WhatsApp number', 'hasWhatsappNumber'],
+    ['Opted out of marketing email', 'emailOptedOut'],
+    ['Opted out of marketing WhatsApp', 'whatsappOptedOut'],
+    ['Is a host', 'isHost'],
+    ['Owns a venue', 'isVenueOwner'],
+    ['Is an ecomm brand partner', 'isEcommPartner'],
+  ])('asks %s as a yes or a no', (label, key) => {
+    const onChange = renderSidebar();
+    expandAll();
+    fireEvent.mouseDown(screen.getByLabelText(label));
+    fireEvent.click(screen.getByRole('option', { name: 'No' }));
+    expect(onChange).toHaveBeenCalledWith({ ...EMPTY_FILTERS, [key]: 'no' });
+  });
+
+  it.each([
+    ['Gender', 'Female', 'gender', 'FEMALE'],
+    ['Uses Duncit on', 'iOS', 'platformsUsed', 'IOS'],
+  ])('offers %s by name and sends what is stored', (label, option, key, value) => {
+    const onChange = renderSidebar();
+    expandAll();
+    fireEvent.mouseDown(screen.getByLabelText(label));
+    fireEvent.click(screen.getByRole('option', { name: option }));
+    expect(onChange).toHaveBeenCalledWith({ ...EMPTY_FILTERS, [key]: [value] });
+  });
+
+  it('shows what is picked by its name, and a value that is no longer offered as it is', () => {
+    renderSidebar({ ...EMPTY_FILTERS, gender: ['FEMALE', 'UNKNOWN'], interests: ['c1'] });
+    expandAll();
+    for (const shown of ['Female', 'UNKNOWN', 'Live Music']) expect(screen.getByText(shown)).toBeInTheDocument();
+    expect(screen.queryByText('FEMALE')).not.toBeInTheDocument();
+  });
+
+  describe('how long ago', () => {
+    const FILTERS: [string, string, string][] = [
+      ['Last used Duncit', 'usedWhen', 'usedDays'],
+      ['Received a campaign', 'receivedWhen', 'receivedDays'],
+      ['Opened a campaign', 'openedWhen', 'openedDays'],
+      ['Clicked a campaign', 'clickedWhen', 'clickedDays'],
+    ];
+
+    it.each(FILTERS)('%s is in the last so many days, not in them, ever or never', (label, when) => {
+      const onChange = renderSidebar();
+      expandAll();
+      expect(screen.queryByLabelText(`${label}: days`)).not.toBeInTheDocument();
+      fireEvent.mouseDown(screen.getByLabelText(label));
+      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Any', 'In the last … days', 'Not in the last … days', 'Ever', 'Never']);
+      fireEvent.click(screen.getByRole('option', { name: 'Not in the last … days' }));
+      expect(onChange).toHaveBeenCalledWith({ ...EMPTY_FILTERS, [when]: 'not_within' });
+    });
+
+    it.each(FILTERS)('%s asks how many days, and says so while it has none', (label, when, days) => {
+      const onChange = renderSidebar({ ...EMPTY_FILTERS, [when]: 'within' });
+      expandAll();
+      const input = screen.getByLabelText(`${label}: days`);
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(screen.getByText('Enter a whole number of days from 1 to 3650')).toBeInTheDocument();
+      fireEvent.change(input, { target: { value: '30' } });
+      expect(onChange).toHaveBeenCalledWith({ ...EMPTY_FILTERS, [when]: 'within', [days]: '30' });
+    });
+
+    it('asks nothing more once it has its days, nor when it counts none', () => {
+      renderSidebar({ ...EMPTY_FILTERS, usedWhen: 'not_within', usedDays: '30', receivedWhen: 'never' });
+      expandAll();
+      expect(screen.getByLabelText('Last used Duncit: days')).toHaveAttribute('aria-invalid', 'false');
+      expect(screen.queryByLabelText('Received a campaign: days')).not.toBeInTheDocument();
+      expect(screen.queryByText(/Enter a whole number of days/)).not.toBeInTheDocument();
+    });
   });
 
   it('clears a single select back to Any', () => {

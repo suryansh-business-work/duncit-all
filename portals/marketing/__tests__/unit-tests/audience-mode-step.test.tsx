@@ -17,7 +17,7 @@ import { audienceListSchema, emptyAudienceList } from '../../src/pages/target-au
 
 /** How a new In-App list updates: said on the second step, and only there. */
 
-const INPUT = { name: 'Pune 25+', description: '', owner: 'Asha Rao', owner_user_id: 'me', filters: [] };
+const INPUT = { name: 'Pune 25+', description: '', owner: 'Asha Rao', owner_user_id: 'me', filters: [], search: '' };
 
 beforeEach(() => navigateMock.fn.mockClear());
 

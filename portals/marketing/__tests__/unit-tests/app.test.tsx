@@ -42,12 +42,26 @@ vi.mock('../../src/pages/target-audience-page/CreateAudienceListPage', () => ({
 vi.mock('../../src/pages/target-audience-page/AudienceListDetailPage', () => ({
   default: () => <div>audience-list-detail-page</div>,
 }));
-vi.mock('../../src/pages/marketing-campaigns-page/MarketingCampaignsPage', () => ({
-  default: () => <div>campaigns-page</div>,
-}));
-vi.mock('../../src/pages/notifications-page/NotificationsPage', () => ({
-  default: () => <div>notifications-page</div>,
-}));
+vi.mock('../../src/pages/campaigns/dashboard/CampaignDashboardPage', () => ({ default: () => <div>campaign-dashboard-page</div> }));
+vi.mock('../../src/pages/campaigns/settings/CampaignSettingsPage', () => ({ default: () => <div>campaign-settings-page</div> }));
+// One page for every channel; which channel is the route's to say.
+vi.mock('../../src/pages/campaigns/list/ChannelCampaignsPage', async () => {
+  const { useLocation } = await import('react-router');
+  return {
+    default: ({ channel }: { channel: string }) => {
+      const { search } = useLocation();
+      return <div>{`campaigns-page:${channel}${search}`}</div>;
+    },
+  };
+});
+vi.mock('../../src/pages/campaigns/detail/CampaignDetailPage', async () => {
+  const { useParams } = await import('react-router');
+  return { default: ({ channel }: { channel: string }) => <div>{`campaign-detail-page:${channel}:${useParams().id}`}</div> };
+});
+vi.mock('../../src/pages/campaigns/email/EmailWizardPage', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>{`email-wizard-page:${useParams().id ?? 'new'}`}</div> };
+});
 vi.mock('../../src/pages/ads-approvals-page/AdsApprovalsPage', () => ({
   default: () => <div>ads-approvals-page</div>,
 }));
@@ -127,8 +141,17 @@ describe('App routing', () => {
     // The wizard's old address.
     ['/audience/new', 'create-audience-list-page'],
     ['/audience/l1', 'audience-list-detail-page'],
-    ['/campaigns/email', 'campaigns-page'],
-    ['/notifications', 'notifications-page'],
+    ['/campaigns', 'campaign-dashboard-page'],
+    ['/campaigns/settings', 'campaign-settings-page'],
+    ['/campaigns/email', 'campaigns-page:EMAIL'],
+    ['/campaigns/email/c1', 'campaign-detail-page:EMAIL:c1'],
+    ['/campaigns/whatsapp', 'campaigns-page:WHATSAPP'],
+    ['/campaigns/whatsapp/c1', 'campaign-detail-page:WHATSAPP:c1'],
+    ['/campaigns/app/notifications', 'campaigns-page:NOTIFICATION'],
+    ['/campaigns/app/popups', 'campaigns-page:POPUP'],
+    ['/campaigns/app/status/c1', 'campaign-detail-page:STATUS:c1'],
+    ['/campaigns/social/instagram', 'campaigns-page:INSTAGRAM'],
+    ['/campaigns/social/x/c1', 'campaign-detail-page:X:c1'],
     ['/ads-approvals', 'ads-approvals-page'],
     ['/live-ads', 'live-ads-page'],
     ['/ads-settings', 'ads-settings-page'],
@@ -151,6 +174,17 @@ describe('App routing', () => {
     setToken('tok');
     renderWithProviders(<App />, { initialEntries: [path] });
     expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  // The wizard is fetched when it is opened.
+  it.each([
+    ['/campaigns/email/new', 'email-wizard-page:new'],
+    ['/campaigns/email/new?from=c1', 'email-wizard-page:new'],
+    ['/campaigns/email/c1/edit', 'email-wizard-page:c1'],
+  ])('opens the email wizard at %s', async (path, text) => {
+    setToken('tok');
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(await screen.findByText(text)).toBeInTheDocument();
   });
 
   it('shows the login route without auth', () => {
@@ -190,6 +224,10 @@ describe('App routing', () => {
     ['/social/inbox?channel=dms', 'dm-overview-page'],
     ['/social-calendar', 'social-calendar-page'],
     ['/contacts', 'contacts-page'],
+    ['/notifications', 'campaigns-page:NOTIFICATION'],
+    ['/app-popups', 'campaigns-page:POPUP'],
+    ['/status', 'campaigns-page:STATUS'],
+    ['/status?selectedtab=earlier', 'campaigns-page:STATUS?selectedtab=earlier'],
   ])('sends the old address %s to the page that moved', (path, text) => {
     setToken('tok');
     renderWithProviders(<App />, { initialEntries: [path] });

@@ -4,7 +4,7 @@ import { allFallbackEntries, createTranslator } from '@duncit/app-settings';
 import { AUDIENCE_MODES, modeLabel, modeOptions, modeText, syncedText } from '../../src/pages/audiences-page/mode';
 import { AUDIENCE_PATHS, canUseCrmAudience } from '../../src/pages/audiences-page/paths';
 import { audienceOptionLabel } from '../../src/lib/reach';
-import { AUDIENCE_LISTS_FOR_CAMPAIGN } from '../../src/pages/marketing-campaigns-page/queries';
+import { CAMPAIGN_AUDIENCE_LISTS } from '../../src/pages/campaigns/queries';
 import { AUDIENCE_LISTS_FOR_NOTIF } from '../../src/pages/notifications-page/queries';
 import { AUDIENCE_LISTS_FOR_POPUP } from '../../src/pages/app-popups-page/queries';
 
@@ -55,8 +55,8 @@ describe('where each kind lives', () => {
 });
 
 describe('what each dropdown is offered', () => {
-  it('an email goes to lists of either kind', () => {
-    const query = print(AUDIENCE_LISTS_FOR_CAMPAIGN);
+  it('a campaign goes to lists of either kind', () => {
+    const query = print(CAMPAIGN_AUDIENCE_LISTS);
     expect(query).toContain('audienceLists(kinds: [IN_APP, CRM])');
     expect(query).toMatch(/\bkind\b/);
   });

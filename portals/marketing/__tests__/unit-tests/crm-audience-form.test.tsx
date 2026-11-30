@@ -4,22 +4,23 @@ import { describe, expect, it } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { allFallbackEntries, createTranslator } from '@duncit/app-settings';
 import { renderWithProviders } from '../testkit';
-import { CRM_FIELDS, crmFieldMap } from '../mocks';
-import { CrmAudienceForm, MAX_GROUPS, MAX_RULES, crmAudienceSchema, emptyCrmAudience, emptyRule, type CrmAudienceValues } from '../../src/pages/crm-audience-page/crm-audience-form';
+import { CRM_FIELDS, WA_FIELDS, crmFieldMap } from '../mocks';
+import { CrmAudienceForm, MAX_GROUPS, MAX_RULES, MAX_SEARCH, crmAudienceSchema, emptyCrmAudience, emptyRule, type CrmAudienceValues } from '../../src/pages/crm-audience-page/crm-audience-form';
 
 /** The builder itself: lead types, groups, the filters in them and how they join. */
 
 const { t } = createTranslator({ locale: 'en-IN', fallback: allFallbackEntries() });
 const formRef: { current: UseFormReturn<CrmAudienceValues> | null } = { current: null };
+const FIELDS = [...CRM_FIELDS, ...WA_FIELDS];
 
 function Harness({ start }: Readonly<{ start: Partial<CrmAudienceValues> }>) {
   const form = useForm<CrmAudienceValues>({
-    resolver: zodResolver(crmAudienceSchema(t, crmFieldMap())),
+    resolver: zodResolver(crmAudienceSchema(t, crmFieldMap(FIELDS))),
     defaultValues: { ...emptyCrmAudience(), ...start },
     mode: 'onTouched',
   });
   formRef.current = form;
-  return <CrmAudienceForm form={form} fields={CRM_FIELDS} />;
+  return <CrmAudienceForm form={form} fields={FIELDS} />;
 }
 const show = (start: Partial<CrmAudienceValues> = {}) => renderWithProviders(<Harness start={start} />);
 const values = () => formRef.current?.getValues();
@@ -48,6 +49,70 @@ describe('lead types', () => {
     expect(values()?.lead_types).toEqual([]);
     await validate();
     expect(screen.getByText('Pick at least one lead type')).toBeInTheDocument();
+  });
+});
+
+describe('the search', () => {
+  it('is kept as it is typed, and says what it looks in', () => {
+    show();
+    const search = screen.getByLabelText('Search');
+    expect(screen.getByText(/in their name, a contact’s name, city, area, handle or website\. Emails and numbers are not searched\.$/)).toBeInTheDocument();
+    fireEvent.change(search, { target: { value: 'Baner cafe' } });
+    expect(values()?.search).toBe('Baner cafe');
+  });
+
+  it('too long to keep is refused where it was typed', async () => {
+    show({ search: 'x'.repeat(MAX_SEARCH + 1) });
+    await validate();
+    expect(await screen.findByText('Keep the search under 200 characters')).toBeInTheDocument();
+    expect(screen.getByLabelText('Search')).toHaveAttribute('aria-invalid', 'true');
+    fireEvent.change(screen.getByLabelText('Search'), { target: { value: 'x'.repeat(MAX_SEARCH) } });
+    await waitFor(() => expect(screen.queryByText('Keep the search under 200 characters')).not.toBeInTheDocument());
+  });
+});
+
+describe('WhatsApp leads', () => {
+  const offered = () => {
+    const input = screen.getByLabelText('Values');
+    fireEvent.mouseDown(input);
+    const names = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
+    fireEvent.keyDown(input, { key: 'Escape' });
+    return names;
+  };
+
+  it('can be drawn from, after the CRM’s own', () => {
+    show();
+    const chip = screen.getByTestId('crm-lead-type-WA_USER_LEAD');
+    expect(chip).toHaveTextContent('WhatsApp leads');
+    fireEvent.click(chip);
+    expect(values()?.lead_types).toEqual(['VENUE_LEAD', 'WA_USER_LEAD']);
+  });
+
+  it('bring their own stages to the status, named apart from the CRM’s', () => {
+    show({ groups: [{ match: 'ALL', rules: [rule('lead_status', 'in')] }] });
+    expect(offered()).toEqual(['New']);
+    fireEvent.click(screen.getByTestId('crm-lead-type-WA_USER_LEAD'));
+    expect(offered()).toEqual(['New', 'New (WhatsApp lead)', 'Not interested (WhatsApp lead)']);
+    fireEvent.click(screen.getByTestId('crm-lead-type-VENUE_LEAD'));
+    expect(offered()).toEqual(['New (WhatsApp lead)', 'Not interested (WhatsApp lead)']);
+    fireEvent.click(screen.getByTestId('crm-lead-type-WA_USER_LEAD'));
+    fireEvent.click(screen.getByTestId('crm-lead-type-HOST_LEAD'));
+    expect(offered()).toEqual(['New', 'Qualified']);
+  });
+
+  it('have filters of their own, which leave the other types alone', () => {
+    show({ groups: [{ match: 'ALL', rules: [rule('wa_stage', 'in')] }] });
+    expect(screen.getByText('Only narrows WhatsApp leads. Other lead types are not affected.')).toBeInTheDocument();
+    // Offered all the same: the type can still be added.
+    expect(offered()).toEqual(['Replied']);
+    fireEvent.click(screen.getByTestId('crm-lead-type-WA_USER_LEAD'));
+    fireEvent.click(screen.getByTestId('crm-lead-type-VENUE_LEAD'));
+    expect(screen.queryByText(/^Only narrows/)).not.toBeInTheDocument();
+  });
+
+  it('are left alone by a filter they have nothing for, and it says so', () => {
+    show({ lead_types: ['VENUE_LEAD', 'WA_USER_LEAD'], groups: [{ match: 'ALL', rules: [rule('has_email', 'is_true')] }] });
+    expect(screen.getByText('Only narrows Venue leads, Host leads, Ecomm leads, Creator leads, Community leads. Other lead types are not affected.')).toBeInTheDocument();
   });
 });
 

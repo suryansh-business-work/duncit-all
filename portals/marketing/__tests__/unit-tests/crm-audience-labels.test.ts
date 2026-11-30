@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allFallbackEntries, createTranslator } from '@duncit/app-settings';
 import { fieldLabel } from '../../src/pages/crm-audience-page/field-labels';
-import { groupLabel, leadTypeLabel, opLabel, optionLabel } from '../../src/pages/crm-audience-page/labels';
+import { groupLabel, leadStatus, leadTypeLabel, opLabel, optionLabel } from '../../src/pages/crm-audience-page/labels';
 import { groupSummary, ruleSummary } from '../../src/pages/crm-audience-page/rule-summary';
 import { LEAD_TYPES } from '../../src/pages/crm-audience-page/types';
 import { crmFieldMap, makeCrmField } from '../mocks';
@@ -18,6 +18,7 @@ const { t } = createTranslator({ locale: 'en-IN', fallback: allFallbackEntries()
 const serverFile = (name: string) => fs.readFileSync(path.resolve(process.cwd(), '../../server/src/modules/crm/marketing/crmAudience', name), 'utf8');
 const fieldsSource = serverFile('crmAudience.fields.ts');
 const typesSource = serverFile('crmAudience.types.ts');
+const waSource = serverFile('../../whatsapp/whatsapp.model.ts');
 
 /** The keys of CRM_AUDIENCE_FIELDS, as they are written there. */
 const catalogue = fieldsSource.slice(fieldsSource.indexOf('CRM_AUDIENCE_FIELDS: readonly FieldDef[] = ['));
@@ -40,7 +41,7 @@ describe('names for what the server sends', () => {
 
   it('every section has one', () => {
     const groups = listIn(typesSource, 'FIELD_GROUPS');
-    expect(groups).toHaveLength(18);
+    expect(groups).toHaveLength(19);
     expect(groups.filter((group) => groupLabel(t, group) === group)).toEqual([]);
   });
 
@@ -60,7 +61,29 @@ describe('names for what the server sends', () => {
   });
 
   it('every lead type has one', () => {
-    expect(LEAD_TYPES.map((type) => leadTypeLabel(t, type))).toEqual(['Venue leads', 'Host leads', 'Creator leads', 'Community leads', 'Ecomm leads']);
+    expect(LEAD_TYPES.map((type) => leadTypeLabel(t, type))).toEqual(['Venue leads', 'Host leads', 'Creator leads', 'Community leads', 'Ecomm leads', 'WhatsApp leads']);
+    expect(listIn(typesSource, 'AUDIENCE_LEAD_TYPES')).toEqual(['WA_USER_LEAD']);
+  });
+
+  it.each([
+    ['wa_stage', 'WA_LEAD_STAGES', 6],
+    ['wa_number_status', 'WA_NUMBER_STATUSES', 3],
+  ])('every value of %s has one, as the CRM words it', (key, list, size) => {
+    const stored = listIn(waSource, list);
+    expect(stored).toHaveLength(size);
+    const field = makeCrmField({ key });
+    expect(stored.filter((value) => optionLabel(t, field, { value, label: value }) === value)).toEqual([]);
+  });
+
+  it('a WhatsApp lead’s stage says it is one among the CRM’s statuses, and only there', () => {
+    const status = makeCrmField({ key: 'lead_status' });
+    for (const stage of listIn(waSource, 'WA_LEAD_STAGES')) {
+      const alone = optionLabel(t, makeCrmField({ key: 'wa_stage' }), { value: stage, label: stage });
+      expect(optionLabel(t, status, { value: stage, label: stage })).toBe(`${alone} (WhatsApp lead)`);
+      expect(leadStatus(t, { lead_type: 'WA_USER_LEAD', lead_status: stage })).toBe(alone);
+    }
+    expect(optionLabel(t, status, { value: 'New', label: 'New' })).toBe('New');
+    expect(leadStatus(t, { lead_type: 'HOST_LEAD', lead_status: 'NEW' })).toBe('NEW');
   });
 });
 
@@ -76,6 +99,8 @@ describe('what has no name of ours', () => {
     expect(leadTypeLabel(t, 'GHOST_LEAD')).toBe('GHOST_LEAD');
     expect(optionLabel(t, makeCrmField({ key: 'email_quality' }), { value: 'NEW', label: 'New' })).toBe('NEW');
     expect(optionLabel(t, makeCrmField({ key: 'member_platform' }), { value: 'TV', label: 'TV' })).toBe('TV');
+    expect(optionLabel(t, makeCrmField({ key: 'wa_stage' }), { value: 'LOST', label: 'Lost' })).toBe('LOST');
+    expect(optionLabel(t, makeCrmField({ key: 'wa_number_status' }), { value: 'BLOCKED', label: 'Blocked' })).toBe('BLOCKED');
   });
 
   it('a stored value is already what people call it, and “nothing set” is said', () => {

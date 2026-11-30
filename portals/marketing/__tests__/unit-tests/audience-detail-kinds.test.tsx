@@ -11,6 +11,7 @@ import {
   makeAudienceRow,
   makeCrmCounts,
   makeCrmLead,
+  WA_FIELDS,
 } from '../mocks';
 import { __setTableRows } from './table-mock';
 
@@ -80,6 +81,12 @@ describe('an In-App list', () => {
     expect(screen.queryByRole('button', { name: 'Remove from this list' })).not.toBeInTheDocument();
   });
 
+  it('saved with a search says what it was, and is not everyone', async () => {
+    renderDetail([audienceListMock(makeAudienceListRow({ search: 'asha', filters: [] }))]);
+    expect(await screen.findByText('Search: asha')).toBeInTheDocument();
+    expect(screen.queryByText('No filters — everyone')).not.toBeInTheDocument();
+  });
+
   it('that only grows can still be changed by hand, and says when it last grew', async () => {
     __setTableRows([makeAudienceRow()]);
     renderDetail([audienceListMock(makeAudienceListRow({ mode: 'GROWING', members_synced_at: SYNCED }))]);
@@ -146,6 +153,30 @@ describe('a CRM list', () => {
     renderDetail([audienceListMock(crm({ crm_groups: [], lead_types: ['CREATOR_LEAD'] })), crmAudienceFieldsMock(), crmAudienceCountsMock()]);
     expect(await screen.findByText('No filters — everyone')).toBeInTheDocument();
     expect(screen.getByText('Creator leads')).toBeInTheDocument();
+  });
+
+  it('saved with a search says what it was beside the filters, and alone is not everyone', async () => {
+    const { unmount } = renderDetail([audienceListMock(crm({ search: 'Baner cafe' })), crmAudienceFieldsMock(), crmAudienceCountsMock()]);
+    expect(await screen.findByText('Search: Baner cafe')).toBeInTheDocument();
+    expect(await screen.findByText('or Tier is any of Gold')).toBeInTheDocument();
+    unmount();
+    renderDetail([audienceListMock(crm({ search: 'Baner cafe', crm_groups: [] })), crmAudienceFieldsMock(), crmAudienceCountsMock()]);
+    expect(await screen.findByText('Search: Baner cafe')).toBeInTheDocument();
+    expect(screen.queryByText('No filters — everyone')).not.toBeInTheDocument();
+  });
+
+  it('of WhatsApp leads names their type, their stage and how they were picked', async () => {
+    __setTableRows([makeCrmLead({ lead_type: 'WA_USER_LEAD', lead_status: 'NOT_INTERESTED', lead_source: 'WhatsApp', email: '', quality_score: null })]);
+    renderDetail([
+      audienceListMock(crm({ lead_types: ['WA_USER_LEAD'], crm_groups: [{ match: 'ALL', rules: [{ field: 'wa_stage', op: 'in', value: null, values: ['REPLIED'] }] }] })),
+      crmAudienceFieldsMock(WA_FIELDS),
+      crmAudienceCountsMock('l1', makeCrmCounts({ by_type: [{ lead_type: 'WA_USER_LEAD', count: 1284 }] })),
+    ]);
+    expect(await screen.findByText('Stage is any of Replied')).toBeInTheDocument();
+    expect(await screen.findByText('WhatsApp leads · 1,284')).toBeInTheDocument();
+    const row = await screen.findByTestId('table-row');
+    expect(within(row).getByTestId('cell-lead_type')).toHaveTextContent('WhatsApp leads');
+    expect(within(row).getByTestId('cell-lead_status')).toHaveTextContent('Not interested');
   });
 
   it('joins its groups the way they are matched', async () => {

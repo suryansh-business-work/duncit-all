@@ -9,6 +9,7 @@ import {
   createCrmAudienceListMock,
   crmAudienceFieldsMock,
   crmAudiencePreviewMock,
+  makeCrmCounts,
 } from '../mocks';
 
 vi.mock('@duncit/table', () => import('./table-mock'));
@@ -29,7 +30,7 @@ import CreateCrmAudiencePage from '../../src/pages/crm-audience-page/CreateCrmAu
 
 /** Making a CRM audience: choose the leads, then name the list and how it updates. */
 
-const IN_HOSTS = { lead_types: ['VENUE_LEAD', 'HOST_LEAD'], match: 'ALL', groups: [{ match: 'ALL', rules: [{ field: 'has_email', op: 'is_true', value: null, values: [] }] }] };
+const IN_HOSTS = { lead_types: ['VENUE_LEAD', 'HOST_LEAD'], search: '', match: 'ALL', groups: [{ match: 'ALL', rules: [{ field: 'has_email', op: 'is_true', value: null, values: [] }] }] };
 const LIST = { name: 'Pune venues', description: 'For the Diwali push', owner: 'Asha Rao', owner_user_id: 'me' };
 
 const renderPage = (extra: MockedResponse[] = [], fields = crmAudienceFieldsMock()) =>
@@ -114,6 +115,21 @@ describe('CreateCrmAudiencePage', { timeout: 30_000 }, () => {
     save();
     await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('“Pune venues” saved'));
     expect(navigateMock.fn).toHaveBeenCalledWith('/audience/crm');
+  });
+
+  it('saves what is searched for with the leads, and previews it', async () => {
+    const searched = { ...ALL_VENUES, search: 'Baner cafe' };
+    renderPage([
+      crmAudiencePreviewMock(searched, makeCrmCounts({ total: 12, by_type: [{ lead_type: 'VENUE_LEAD', count: 12 }] })),
+      createCrmAudienceListMock({ ...LIST, mode: 'LIVE', definition: searched }),
+    ]);
+    await screen.findByText('1,284 leads');
+    fireEvent.change(screen.getByLabelText('Search'), { target: { value: ' Baner cafe ' } });
+    expect(await screen.findByText('12 leads', undefined, { timeout: 3000 })).toBeInTheDocument();
+    await toStepTwo();
+    nameIt();
+    save();
+    await waitFor(() => expect(navigateMock.fn).toHaveBeenCalledWith('/audience/crm'));
   });
 
   it('with nothing changed saves every venue lead, live', async () => {

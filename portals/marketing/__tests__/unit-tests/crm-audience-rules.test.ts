@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allFallbackEntries, createTranslator } from '@duncit/app-settings';
-import { MAX_GROUPS, MAX_RULES, crmAudienceSchema, emptyCrmAudience, emptyGroup, emptyRule, problemText, ruleProblem, toDefinition, type CrmRuleValues } from '../../src/pages/crm-audience-page/crm-audience-form';
+import { MAX_GROUPS, MAX_RULES, MAX_SEARCH, crmAudienceSchema, emptyCrmAudience, emptyGroup, emptyRule, problemText, ruleProblem, toDefinition, type CrmRuleValues } from '../../src/pages/crm-audience-page/crm-audience-form';
 import { CRM_FIELDS, crmFieldMap, makeCrmField } from '../mocks';
 
 /** What a filter still needs before it means something, and what the server is sent. */
@@ -75,12 +75,23 @@ describe('crmAudienceSchema', () => {
   const group = (...rules: CrmRuleValues[]) => ({ match: 'ALL' as const, rules });
 
   it('accepts every lead of one type, which is what a new audience is', () => {
-    expect(emptyCrmAudience()).toEqual({ lead_types: ['VENUE_LEAD'], match: 'ALL', groups: [] });
+    expect(emptyCrmAudience()).toEqual({ lead_types: ['VENUE_LEAD'], search: '', match: 'ALL', groups: [] });
     expect(issues(emptyCrmAudience())).toEqual([]);
   });
 
   it('needs at least one lead type', () => {
     expect(issues({ ...emptyCrmAudience(), lead_types: [] })).toEqual([['lead_types', 'Pick at least one lead type']]);
+  });
+
+  it('takes a WhatsApp lead, and no type it does not know', () => {
+    expect(issues({ ...emptyCrmAudience(), lead_types: ['WA_USER_LEAD'] })).toEqual([]);
+    expect(issues({ ...emptyCrmAudience(), lead_types: ['GHOST_LEAD'] }).map(([path]) => path)).toEqual(['lead_types.0']);
+  });
+
+  it('limits the search to what the list can keep, the spaces around it aside', () => {
+    const longest = 'x'.repeat(MAX_SEARCH);
+    expect(issues({ ...emptyCrmAudience(), search: `  ${longest}  ` })).toEqual([]);
+    expect(issues({ ...emptyCrmAudience(), search: `${longest}x` })).toEqual([['search', 'Keep the search under 200 characters']]);
   });
 
   it('names the filter that is not finished, and leaves the finished ones alone', () => {
@@ -108,6 +119,7 @@ describe('toDefinition', () => {
     expect(
       toDefinition({
         lead_types: ['VENUE_LEAD', 'HOST_LEAD'],
+        search: '  Baner cafe ',
         match: 'ANY',
         groups: [
           { match: 'ALL', rules: [] },
@@ -116,6 +128,7 @@ describe('toDefinition', () => {
       }),
     ).toEqual({
       lead_types: ['VENUE_LEAD', 'HOST_LEAD'],
+      search: 'Baner cafe',
       match: 'ANY',
       groups: [
         {

@@ -202,48 +202,6 @@ describe('toCreateNotificationInput branch completion', () => {
 });
 
 // ---------------------------------------------------------------------------
-// marketing-campaign schema + mapper — branch completion.
-// ---------------------------------------------------------------------------
-import {
-  blankMarketingCampaignValues,
-  marketingCampaignSchema,
-  toMarketingCampaignInput,
-} from '../../src/pages/marketing-campaigns-page/marketing-campaign-form';
-
-const campaignValid = {
-  ...blankMarketingCampaignValues(),
-  name: 'Weekend launch',
-  subject: 'New pods are live',
-};
-
-describe('marketingCampaignSchema branch completion', () => {
-  it('rejects an unparseable schedule string', () => {
-    const result = marketingCampaignSchema.safeParse({ ...campaignValid, scheduled_at: 'not-a-date' });
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues.map((i) => i.message).join(' ')).toMatch(/valid date/i);
-    }
-  });
-
-});
-
-describe('toMarketingCampaignInput branch completion', () => {
-  it('schedules instead of sending when a schedule is set', () => {
-    const input = toMarketingCampaignInput({
-      ...campaignValid,
-      scheduled_at: '2030-01-01T10:00:00.000Z',
-    });
-    expect(input.send_now).toBe(false);
-    expect(input.scheduled_at).toBe('2030-01-01T10:00:00.000Z');
-  });
-
-  it('defaults the channel to EMAIL and to WHATSAPP when requested', () => {
-    expect(blankMarketingCampaignValues().channel).toBe('EMAIL');
-    expect(blankMarketingCampaignValues('WHATSAPP').channel).toBe('WHATSAPP');
-  });
-});
-
-// ---------------------------------------------------------------------------
 // ads-pricing mapper — the `?? 0` fallback branch.
 // ---------------------------------------------------------------------------
 import { fromAdPricing } from '../../src/pages/ads-settings-page/ads-pricing-form';

@@ -107,6 +107,25 @@ export function actionsColumn(opts: ActionsOpts = {}): AnyColumn {
   };
 }
 
+/** Mirrors the real rowMenuColumn closely enough to press: every entry is a button in the row, without a menu to open first. */
+export function rowMenuColumn(opts: ActionsOpts): AnyColumn {
+  return {
+    field: opts.field ?? 'menu',
+    headerName: opts.headerName ?? 'Actions',
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    cellRenderer: (row: any) => (
+      <span role="group" aria-label={opts.ariaLabel?.(row)}>
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        {opts.items(row).map((item: any) => (
+          <button key={item.key} type="button" onClick={item.onClick}>
+            {item.label}
+          </button>
+        ))}
+      </span>
+    ),
+  };
+}
+
 /** A column's text: its valueGetter if it has one, otherwise the raw field —
  * except for a cellRenderer-only column, which owns its whole cell. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,17 +150,24 @@ interface MockTableProps {
   searchPlaceholder?: string;
   toolbarActions?: ReactNode;
   refetchRef?: { current: (() => void) | null };
+  /** Told what the table was asked and how many rows that has, as production is once they are known. */
+  onQueryChange?: (snapshot: { query: { search: string }; total: number }) => void;
 }
 
 export function DuncitTable(props: Readonly<MockTableProps>) {
-  const { tableId, columns, fetchRows, getRowId, onRowClick, emptyText, searchPlaceholder, toolbarActions, refetchRef } =
+  const { tableId, columns, fetchRows, getRowId, onRowClick, emptyText, searchPlaceholder, toolbarActions, refetchRef, onQueryChange } =
     props;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [rows, setRows] = useState<any[]>([]);
   const [search, setSearch] = useState('');
 
   const load = (term = search) => {
-    Promise.resolve(fetchRows({ search: term })).then((res) => setRows(res?.rows ?? [])).catch(() => setRows([]));
+    Promise.resolve(fetchRows({ search: term }))
+      .then((res) => {
+        setRows(res?.rows ?? []);
+        onQueryChange?.({ query: { search: term }, total: res?.total ?? 0 });
+      })
+      .catch(() => setRows([]));
   };
 
   useEffect(() => {

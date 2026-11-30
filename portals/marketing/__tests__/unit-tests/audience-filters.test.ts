@@ -79,6 +79,48 @@ describe('buildFilters', () => {
     });
   });
 
+  it('sends who somebody is and how they can be reached', () => {
+    expect(withState({ gender: ['FEMALE', 'OTHER'], platformsUsed: ['IOS'], hasEmail: 'yes', hasPhone: 'no', hasWhatsappNumber: 'yes' })).toEqual([
+      { field: 'gender', op: 'in', values: ['FEMALE', 'OTHER'] },
+      { field: 'has_email', op: 'is_true' },
+      { field: 'has_phone', op: 'is_false' },
+      { field: 'has_whatsapp_number', op: 'is_true' },
+      { field: 'platform_used', op: 'in', values: ['IOS'] },
+    ]);
+    expect(withState({ emailOptedOut: 'no', whatsappOptedOut: 'no', isHost: 'yes', isVenueOwner: 'no', isEcommPartner: 'yes' })).toEqual([
+      { field: 'email_opted_out', op: 'is_false' },
+      { field: 'whatsapp_opted_out', op: 'is_false' },
+      { field: 'is_host', op: 'is_true' },
+      { field: 'is_venue_owner', op: 'is_false' },
+      { field: 'is_ecomm_partner', op: 'is_true' },
+    ]);
+  });
+
+  describe('how long ago', () => {
+    it.each([
+      ['last_active', 'usedWhen', 'usedDays'],
+      ['campaign_received', 'receivedWhen', 'receivedDays'],
+      ['campaign_opened', 'openedWhen', 'openedDays'],
+      ['campaign_clicked', 'clickedWhen', 'clickedDays'],
+    ] as const)('%s is counted in days, or is ever or never', (field, when, days) => {
+      expect(withState({ [when]: 'within', [days]: '30' })).toEqual([{ field, op: 'lte', value: '30' }]);
+      expect(withState({ [when]: 'not_within', [days]: '30' })).toEqual([{ field, op: 'gte', value: '30' }]);
+      expect(withState({ [when]: 'ever', [days]: '30' })).toEqual([{ field, op: 'is_true' }]);
+      expect(withState({ [when]: 'never' })).toEqual([{ field, op: 'is_false' }]);
+      expect(withState({ [days]: '30' })).toEqual([]);
+    });
+
+    it.each(['', ' ', '0', '-1', '1.5', '3651', 'soon'])('asks nothing with %p for a number of days', (usedDays) => {
+      expect(withState({ usedWhen: 'within', usedDays })).toEqual([]);
+      expect(withState({ usedWhen: 'not_within', usedDays })).toEqual([]);
+    });
+
+    it('takes a day to ten years', () => {
+      expect(withState({ usedWhen: 'within', usedDays: '1' })).toEqual([{ field: 'last_active', op: 'lte', value: '1' }]);
+      expect(withState({ usedWhen: 'within', usedDays: '3650' })).toEqual([{ field: 'last_active', op: 'lte', value: '3650' }]);
+    });
+  });
+
   it('names the three filters the server translates rather than compares', () => {
     const fields = withState({
       ageMin: '20',

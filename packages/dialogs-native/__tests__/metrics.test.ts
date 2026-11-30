@@ -37,6 +37,32 @@ describe('dialogMetrics — anchoring', () => {
     expect(m.cardMaxWidth).toBe(CARD_MAX_WIDTH);
   });
 
+  it('a centred card clears a navigation bar taller than the notch at both ends', () => {
+    const m = at({ variant: 'center', bottomInset: 48 });
+    // (900 - 0 - 96) * 0.88 = 707.52 -> 708
+    expect(m.maxHeight).toBe(708);
+  });
+
+  it('a centred card is still capped by the notch when the navigation bar is shorter', () => {
+    expect(at({ variant: 'center', bottomInset: 16 }).maxHeight).toBe(722);
+  });
+
+  it('a full-height centred card never reaches under the navigation bar', () => {
+    // Split screen: no notch, so only the 48pt bar is left to clear.
+    const m = at({
+      variant: 'center',
+      windowHeight: 500,
+      topInset: 0,
+      bottomInset: 48,
+      maxHeightRatio: 1,
+    });
+    expect((500 - m.maxHeight) / 2).toBeGreaterThanOrEqual(48);
+  });
+
+  it('the navigation bar does not cap a sheet, which pads its own footer', () => {
+    expect(at({ bottomInset: 48 }).maxHeight).toBe(757);
+  });
+
   it('a sheet on a zero-width window still reports a positive max width', () => {
     expect(at({ windowWidth: 0 }).cardMaxWidth).toBe(1);
   });
@@ -51,6 +77,12 @@ describe('dialogMetrics — the keyboard', () => {
     expect(open.maxHeight).toBeLessThan(shut.maxHeight);
     // (900 - 320 - 40) * 0.88 = 475.2 -> 475
     expect(open.maxHeight).toBe(475);
+  });
+
+  it('does not count the navigation bar it already covers', () => {
+    const open = at({ variant: 'center', bottomInset: 48, keyboardInset: 320 });
+    // (900 - 320 - 80) * 0.88 = 440
+    expect(open.maxHeight).toBe(440);
   });
 
   it('never reports a negative lift', () => {

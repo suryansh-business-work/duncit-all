@@ -50,8 +50,8 @@ export interface DuncitDialogProps {
  *  - The body always scrolls; the header and footer never do.
  *  - The keyboard lifts the dialog AND shrinks its scroll area — lifting alone
  *    pushes the header off the top of a tall sheet.
- *  - `SafeAreaView`'s bottom strip is reserved under the footer, so a CTA is
- *    never under a gesture bar.
+ *  - A CTA is never under a gesture bar: a sheet reserves the bottom strip under
+ *    its footer, a centred card stays clear of it through its height cap.
  *
  * Keyboard handling deliberately uses {@link useKeyboardInset}, NOT RN's
  * `KeyboardAvoidingView`: since Expo SDK 54 Android runs edge-to-edge, the
@@ -82,10 +82,14 @@ export function DuncitDialog({
     windowHeight,
     windowWidth,
     topInset: insets.top,
+    bottomInset: insets.bottom,
     keyboardInset,
     maxHeightRatio,
   });
   const sheet = variant === 'sheet';
+  // Only a sheet touches the screen's bottom edge. A centred card that reserved
+  // this strip too showed it as an empty band under its buttons.
+  const bottomStrip = sheet && keyboardInset === 0 ? insets.bottom : 0;
 
   return (
     <Modal
@@ -169,12 +173,12 @@ export function DuncitDialog({
                 // The gesture-bar strip, reserved under the CTA rather than
                 // over it. Not SafeAreaView: it must collapse to 0 when the
                 // keyboard is up, or the footer floats above the keyboard.
-                paddingBottom={20 + (keyboardInset > 0 ? 0 : insets.bottom)}
+                paddingBottom={20 + bottomStrip}
               >
                 {footer}
               </YStack>
             ) : (
-              <YStack height={keyboardInset > 0 ? 0 : insets.bottom} />
+              <YStack testID={`${testID}-bottom-strip`} height={bottomStrip} />
             )}
           </YStack>
         </YStack>

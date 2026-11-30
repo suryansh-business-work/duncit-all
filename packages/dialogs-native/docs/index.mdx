@@ -51,6 +51,7 @@ const metrics = dialogMetrics({
   windowHeight: 900,     // useWindowDimensions(), so rotation re-measures
   windowWidth: 400,
   topInset: 40,          // useSafeAreaInsets().top
+  bottomInset: 48,       // useSafeAreaInsets().bottom — optional, caps a card only
   keyboardInset: 0,      // useKeyboardInset()
   maxHeightRatio: 0.88,
 });
@@ -66,6 +67,15 @@ With a 320pt keyboard open, the same call returns `maxHeight: 475` and
 available height as well as lifting the dialog, because lifting alone pushes a
 tall sheet's header off the top of the screen instead of shrinking its scroll
 area.
+
+### The navigation bar
+
+A sheet sits on the screen's bottom edge, so its view pads the footer by
+`bottomInset` and the cap ignores it. A centred card never touches that edge, so
+it must **not** pad: the strip would show as an empty band under its buttons. It
+gives up the larger of `topInset` and `bottomInset` at both ends instead, which
+keeps a full-height card clear of the bar. An open keyboard covers the bar, so
+it is not counted then.
 
 ### The floors
 
@@ -113,5 +123,6 @@ import { DuncitDialog } from '@/components/DuncitDialog';
 </DuncitDialog>
 ```
 
-The body always scrolls; the header and footer never do; the footer reserves the
-gesture-bar strip so a CTA is never under it.
+The body always scrolls; the header and footer never do; a sheet's footer
+reserves the gesture-bar strip so a CTA is never under it, while a centred card
+ends on the same 20pt it has at its sides.

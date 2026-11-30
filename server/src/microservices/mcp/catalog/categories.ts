@@ -374,6 +374,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   appBuildTypeDefs: 'tech',
   storeListingTypeDefs: 'tech',
   storeReleaseTypeDefs: 'tech',
+  mobileAppTypeDefs: 'tech',
   e2eRunTypeDefs: 'tests',
   e2eFlowTypeDefs: 'tests',
   stressTestTypeDefs: 'tests',

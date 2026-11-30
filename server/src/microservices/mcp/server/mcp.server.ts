@@ -48,6 +48,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_EXPORT_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && SOCIAL_MEDIA_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && BANNER_RULE,
+    (gateway || endpoint === TECH_ENDPOINT) && MOBILE_APPS_RULE,
     (gateway || UPLOADS_ENDPOINTS.has(endpoint)) && UPLOADS_RULE,
     (gateway || endpoint === LOYALTY_ENDPOINT) && COMMISSION_OFFERS_RULE,
     (gateway || OPENAI_MODEL_ENDPOINTS.has(endpoint)) && OPENAI_MODELS_RULE,
@@ -61,6 +62,7 @@ const MARKETING_ENDPOINT = 'marketing';
 const LOYALTY_ENDPOINT = 'loyalty';
 /** Where the OpenAI models page is (Tech › Environment) and where its module is filed. */
 const OPENAI_MODEL_ENDPOINTS: ReadonlySet<string> = new Set(['tech', 'ai']);
+const TECH_ENDPOINT = 'tech';
 /** Every connector that lists the uploads tools (catalog/endpoints.ts). */
 const UPLOADS_ENDPOINTS: ReadonlySet<string> = new Set(['uploads', 'admin', 'tech']);
 
@@ -101,6 +103,14 @@ export const REEL_EXPORT_RULE =
  */
 export const BANNER_RULE =
   "Banners: to make a banner for a pod, find the pod with marketing_pod_banner_target (a link to its page, its short link or its id) or marketing_pod_promo_candidates (search by title). Its resources are Media Library images (marketing_media_assets_table, kind LOGO, BACKGROUND, PHOTO or STICKER); add an image the user gives as a public link with marketing_add_media_asset. Then ask the user which to use — (1) a Duncit banner style: marketing_create_pod_banner with the size, style and chosen images; or (2) your own layout: read marketing_pod_banner_canvas, write design_json yourself and save it with marketing_design_pod_banner. Never choose for them. Put only words from marketing_pod_banner_target and from the user on a banner, give the user the banner's image_url, and never make up a link.";
+
+/**
+ * How an agent works on the two mobile applications. Duncit CRM is private: a
+ * release is read first, agreed to by a person, and sent with exactly what was
+ * read — and nothing here may stand in for a person looking at a store's console.
+ */
+export const MOBILE_APPS_RULE =
+  'Mobile applications: there are two, and every tool that takes app means one of them — DUNCIT is the public app, CRM is Duncit CRM, which is private and must never be released publicly. Never mix their builds, listings, credentials or releases. Read both with tech_mobile_apps, and what one depends on with tech_mobile_app_config (it lists names and whether they are set, never values). Before any release call tech_release_preflight (one build and target) or tech_latest_release_preflight (the newest build of an app on a store), show the user the application, identifier, version, organizations and every check that is not PASS, and release only after they say yes. A check that says BLOCK stops the release; the server refuses it too. A production release (PLAY_PRODUCTION or APP_REVIEW) needs confirm with the app, identifier and version exactly as the preflight gave them and a new idempotency_key; reuse that key only to retry the same release. An App Store upload is not a TestFlight release, and a submission is not a release: report the state the store gives (release_state), never a better one. For Duncit CRM, tech_update_mobile_distribution saves Organization IDs; that never sets up the store. Only a person who opened Google Play Console or App Store Connect may confirm the private distribution (tech_confirm_mobile_distribution): ask them whether they did, and never confirm it for them. tech_check_mobile_visibility can prove that a private app is public, never that it is private. Never ask for or repeat a key, certificate, password or token.';
 
 /** How to find, research and score CRM leads — given where the lead tools are listed. */
 export const LEAD_RESEARCH_RULE =

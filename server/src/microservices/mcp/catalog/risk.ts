@@ -82,6 +82,16 @@ const CONFIRM_FIELDS = new Set([
   'setOpenAiDefaultModel',
   'setOpenAiModelEnabled',
   'setOpenAiModelEffort',
+  // Mobile applications: these send an app to a store, or change who gets what is
+  // already there. The confirmation says a person checked the store themselves.
+  'pushAppBuildToPlayStore',
+  'pushAppBuildToAppStore',
+  'submitLatestBuildToStore',
+  'changePlayRollout',
+  'addTestFlightBuildToGroup',
+  'updateMobileDistribution',
+  'confirmMobileDistribution',
+  'applyMobileOwnership',
   'generatePhysicalGiftCards',
   // Gift card orders: booking spends the ShipRocket wallet and sends a courier;
   // stock and the default design change what every member can buy; "printed"

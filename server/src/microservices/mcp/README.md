@@ -422,3 +422,21 @@ name is a credential. `mcp_audit_tools` lists every skipped field with its reaso
 | `MCP_USAGE_RETENTION_DAYS` | `365` | Activity TTL |
 
 Staging sets both URLs to `https://staging.mcp.duncit.com` (deploy/docker-compose.staging.yml).
+
+## Mobile applications (tech connector)
+
+Duncit (public) and Duncit CRM (organization only) are two applications. Every tool that could mean either takes
+`app` (`DUNCIT` or `CRM`); left out where an older client never sent it, it means Duncit. The rule an agent is
+given is `MOBILE_APPS_RULE` in `server/mcp.server.ts`; `mobile-apps-tools.unit.test.ts` holds the catalog to it.
+
+| Tools | For | Needs a person |
+|---|---|---|
+| `tech_mobile_apps`, `tech_mobile_app`, `tech_mobile_app_config`, `tech_mobile_distribution` | What each application is, what it depends on (names only, never values) and its private setup | No, reads |
+| `tech_release_preflight`, `tech_latest_release_preflight` | What a release would send and every check on it. Call one before any push and show it to the person | No, reads |
+| `tech_push_app_build_to_play_store`, `tech_push_app_build_to_app_store`, `tech_submit_latest_build_to_store` | Releases. Production needs `confirm` exactly as the preflight gave it; the same `idempotency_key` is the same release | `mcp_confirm` |
+| `tech_change_play_rollout`, `tech_add_test_flight_build_to_group`, `tech_disable_test_flight_public_link` | Staged rollout (Duncit only) and TestFlight groups (internal only for Duncit CRM) | `mcp_confirm` |
+| `tech_update_mobile_distribution`, `tech_confirm_mobile_distribution`, `tech_check_mobile_visibility` | Organization access. Saving an ID sets up nothing; only a person who looked in the store's console may confirm it | `mcp_confirm` (the check does not) |
+| `tech_mobile_release_history`, `tech_test_flight`, `tech_store_releases`, `tech_mobile_app_audit_table` | What was sent, what the stores say, and who did what | No, reads |
+| `tech_mobile_ownership_report`, `tech_apply_mobile_ownership` | The dry run of which old builds are provably Duncit's, and recording exactly those | `mcp_confirm` on apply |
+
+Never tools: `iosSigningBundle`, `crmIosSigningBundle`, `downloadIosSigningFile`, `issueAppBuildCiToken`.

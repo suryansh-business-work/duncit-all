@@ -1,10 +1,8 @@
 import { Router, type Request, type Response } from 'express';
-import busboy from 'busboy';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
 import { logs } from '@observability/log';
 import { uploadSpooledFileToImagekit } from '@modules/platform/upload/upload.service';
 import { spendUploadTicket } from '@modules/platform/upload/uploadTicket';
@@ -15,12 +13,15 @@ import {
   ensureArtifactsDir,
   newArtifactDestination,
 } from '@modules/platform/upload/buildArtifactStore';
-import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
 import { backupPath, ensureBackupsDir } from '@modules/platform/dbBackup/dbBackup.store';
 import { ensureExportsDir, exportFilePath } from '@modules/ai/reel/reel.export.store';
 import { recordUploadedFile } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 import { originFromHeaders, type UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
+import { isProgramFile } from '@modules/platform/upload/fileSignature';
 import { MEDIA_FILE_SOURCES, type MediaFileSource } from '@modules/platform/uploadedFile/uploadedFile.model';
+import { buildUploadFilesRouter } from './upload.files';
+import { receiveLinkUpload } from './upload.link';
+import { queryText, spoolFilePart, type Spooled } from './upload.spool';
 
 /**
  * The one route that accepts a file — browser, native app and CI all use it.
@@ -42,76 +43,6 @@ import { MEDIA_FILE_SOURCES, type MediaFileSource } from '@modules/platform/uplo
  * concurrent uploads could then push a live process into swap. On disk, peak
  * memory is flat no matter how big the file is.
  */
-
-/** Hard ceiling, shared with nginx. Per-surface Upload Settings gate the rest. */
-const MAX_BYTES = UPLOAD_MAX_BYTES;
-
-/** A query parameter as text; a repeated or nested one (an array or object) reads as nothing. */
-const queryText = (value: unknown): string => (typeof value === 'string' ? value : '');
-
-interface Spooled {
-  fileName: string;
-  bytes: number;
-  tooLarge: boolean;
-}
-
-/**
- * Write the one `file` part to `destPath`, or resolve with nothing if the
- * request carries no file. The caller owns `destPath` so it can always be
- * cleaned up, including when this rejects part-way through.
- */
-function spoolFilePart(
-  req: Parameters<Parameters<Router['post']>[1]>[0],
-  destPath: string
-): Promise<Spooled | null> {
-  return new Promise((resolve, reject) => {
-    let parser: ReturnType<typeof busboy>;
-    try {
-      parser = busboy({ headers: req.headers, limits: { files: 1, fileSize: MAX_BYTES } });
-    } catch (err) {
-      reject(err instanceof Error ? err : new Error('Malformed upload'));
-      return;
-    }
-
-    let spooled: Spooled | null = null;
-    let writing: Promise<void> | null = null;
-
-    parser.on('file', (_name, stream, info) => {
-      const entry: Spooled = {
-        fileName: info.filename || `upload-${Date.now()}`,
-        bytes: 0,
-        tooLarge: false,
-      };
-      spooled = entry;
-      // busboy stops feeding at the limit rather than erroring, so the flag is
-      // the only way to tell a truncated file from a complete one.
-      stream.on('limit', () => {
-        entry.tooLarge = true;
-      });
-      writing = pipeline(stream, fs.createWriteStream(destPath));
-    });
-
-    parser.on('error', (err: unknown) =>
-      reject(err instanceof Error ? err : new Error('Malformed upload'))
-    );
-    parser.on('close', () => {
-      // busboy closes when the parts are parsed, which is before the write
-      // stream has flushed — the file is only whole once the pipeline settles.
-      if (!writing || !spooled) {
-        resolve(null);
-        return;
-      }
-      const entry = spooled;
-      writing
-        .then(() => {
-          entry.bytes = fs.statSync(destPath).size;
-          resolve(entry);
-        })
-        .catch(reject);
-    });
-    req.pipe(parser);
-  });
-}
 
 type UploadTicket = NonNullable<ReturnType<typeof spendUploadTicket>>;
 
@@ -232,12 +163,13 @@ function recordBuild(ticket: UploadTicket, url: string, storedName: string, file
 export function buildUploadRouter(): Router {
   const router = Router();
 
+  router.use(buildUploadFilesRouter());
+
   router.post('/', async (req, res) => {
     const ticket = spendUploadTicket(queryText(req.query.ticket));
-    // Unknown, spent and expired get the same answer on purpose: telling them
-    // apart tells someone guessing which half of the guess was right.
+    // Not a browser's pass: a one-time upload link, or nothing this server knows.
     if (!ticket) {
-      res.status(401).json({ message: 'This upload link is no longer valid. Try again.' });
+      await receiveLinkUpload(req, res);
       return;
     }
 
@@ -272,6 +204,11 @@ export function buildUploadRouter(): Router {
       }
 
       const fileName = queryText(req.query.fileName).trim() || spooled.fileName;
+      // A build is a program by definition; nothing else that comes this way may be one.
+      if (!toBuilds && !toNamedFile && (await isProgramFile(destPath))) {
+        res.status(400).json({ message: 'Programs and scripts cannot be uploaded.' });
+        return;
+      }
       try {
         if (toBuilds) {
           // Already in place. fileId is the on-disk name, which is the handle

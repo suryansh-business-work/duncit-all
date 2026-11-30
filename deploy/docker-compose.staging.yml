@@ -34,6 +34,8 @@ services:
       # Same reasoning again: uploads over ImageKit's 20 MiB ceiling land on the
       # bind mount below, not inside the container.
       VPS_MEDIA_DIR: /app/vps-media
+      # Private uploads and the parts of unfinished chunked uploads: never served by nginx.
+      VPS_PRIVATE_DIR: /app/vps-private
       # The MCP host: the OAuth issuer, every connector URL and the console
       # /authorize sends a person to. Unset, both fall back to the compiled-in
       # production host and staging would mint tokens for mcp.duncit.com.
@@ -60,6 +62,9 @@ services:
       # The VPS media store (uploads over ImageKit's 20 MiB ceiling) — same as
       # prod, on the staging stack's own directory.
       - /opt/duncit-staging/vps-media:/app/vps-media
+      # Private uploads — same as prod, on the staging stack's own directory. NOT
+      # served by nginx.
+      - /opt/duncit-staging/vps-private:/app/vps-private
       # Database backup archives. On the host rather than in the container so a
       # redeploy cannot take the backups with it. NOT served by nginx, unlike
       # app-builds above — an archive is the whole database in one file, so the

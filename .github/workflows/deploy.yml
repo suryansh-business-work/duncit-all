@@ -2751,7 +2751,7 @@ jobs:
           }
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "mkdir -p ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/nginx ${{ env.STACK_DIR }}/open-wa-data ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media"
+            "mkdir -p ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/nginx ${{ env.STACK_DIR }}/open-wa-data ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media ${{ env.STACK_DIR }}/vps-private"
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/docker-compose.yml \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/docker-compose.yml
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/server.env \
@@ -2768,7 +2768,7 @@ jobs:
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/nginx/${{ env.NGINX_SITE }}
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "chmod 600 ${{ env.STACK_DIR }}/server.env ${{ env.STACK_DIR }}/open-wa.env ${{ env.STACK_DIR }}/lite.env; chmod +x ${{ env.STACK_DIR }}/redeploy.sh ${{ env.STACK_DIR }}/configure-nginx-tls.sh; chmod 755 ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media"
+            "chmod 600 ${{ env.STACK_DIR }}/server.env ${{ env.STACK_DIR }}/open-wa.env ${{ env.STACK_DIR }}/lite.env; chmod +x ${{ env.STACK_DIR }}/redeploy.sh ${{ env.STACK_DIR }}/configure-nginx-tls.sh; chmod 755 ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media; chmod 700 ${{ env.STACK_DIR }}/vps-private"
 
       # Both environments install their vhost through scripts/configure-nginx-tls.sh.
       # Production and staging deploy to the SAME host from separate concurrency

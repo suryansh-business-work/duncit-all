@@ -29,6 +29,8 @@ services:
       # Same reasoning again: uploads over ImageKit's 20 MiB ceiling land on the
       # bind mount below, not inside the container.
       VPS_MEDIA_DIR: /app/vps-media
+      # Private uploads and the parts of unfinished chunked uploads: never served by nginx.
+      VPS_PRIVATE_DIR: /app/vps-private
     ports:
       - "127.0.0.1:2001:2001"
     volumes:
@@ -43,6 +45,9 @@ services:
       # The VPS media store: uploads over ImageKit's 20 MiB ceiling. On the host
       # so a redeploy keeps them; nginx serves them inline at server.duncit.com/media/.
       - /opt/duncit/vps-media:/app/vps-media
+      # Private uploads. NOT served by nginx: the only way out is the server's
+      # signed-link route (routes/upload.files.ts).
+      - /opt/duncit/vps-private:/app/vps-private
       # Database backup archives. On the host rather than in the container so a
       # redeploy cannot take the backups with it. NOT served by nginx, unlike
       # app-builds above — an archive is the whole database in one file, so the

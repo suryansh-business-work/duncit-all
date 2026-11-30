@@ -20083,6 +20083,8 @@ export type MediaAssetTablePage = {
 export type MediaFileAction =
   | 'BACKFILLED'
   | 'DELETED'
+  /** The same file was uploaded again and this copy was returned instead. */
+  | 'DUPLICATE'
   | 'IMPORTED'
   | 'RESCANNED'
   | 'UPLOADED';
@@ -20202,10 +20204,15 @@ export type MediaRelocationTablePage = {
   total: Scalars['Int']['output'];
 };
 
-/** Where a file is kept: the ImageKit CDN, or the VPS media store for files over ImageKit's 20 MiB ceiling. */
+/** Where a file is kept: the ImageKit CDN, or the VPS media store. */
 export type MediaStore =
   | 'IMAGEKIT'
   | 'VPS';
+
+/** Who may open a file. PUBLIC: anyone with the link. PRIVATE: nobody without a short-lived signed link. */
+export type MediaVisibility =
+  | 'PRIVATE'
+  | 'PUBLIC';
 
 /** Global onboarding-meeting availability (edited from the Onboarding portal). */
 export type MeetingAvailability = {
@@ -20840,6 +20847,8 @@ export type Mutation = {
   cancelBackgroundJob: BackgroundJob;
   /** Keep My Spot — cancel an in-process backout and restore the booking (seat must still be free). */
   cancelBackoutPod: PodMember;
+  /** Stop a chunked upload and remove the parts sent so far. UPLOADS write roles. */
+  cancelChunkedUpload: UploadSession;
   /** Stop a running discovery after its current search. Candidates found so far stay queued. */
   cancelCrmLeadDiscovery: CrmLeadDiscoveryJob;
   /** The requester withdraws their own pending ask (tapping Requested). */
@@ -20975,6 +20984,8 @@ export type Mutation = {
    * Pod Settings penalty. Any admin of the claiming club may do it.
    */
   clubWithdrawAutoPod: AutoPod;
+  /** Join the parts and store the file. Safe to call again: it answers with the same file. UPLOADS write roles. */
+  completeChunkedUpload: StoredUpload;
   /**
    * The upload finished: read the archive end to end and, if it is whole, turn
    * it into a restorable backup. Returns immediately — the read continues
@@ -21171,7 +21182,7 @@ export type Mutation = {
   createTicket: Ticket;
   createTutorial: Tutorial;
   createTutorialTopic: TutorialTopic;
-  /** Signed one-time link (10 min) to POST one file as multipart field file — for MCP clients, curl and scripts. Any signed-in user (same as getImagekitAuth). */
+  /** Signed one-time link (10 min) to POST one file as multipart field file — for curl, scripts and clients that can reach the internet. Any signed-in user for AUTO + PUBLIC (same as getImagekitAuth); choosing a store or PRIVATE needs the UPLOADS write roles. storage: AUTO | VPS | IMAGEKIT. visibility: PUBLIC | PRIVATE. */
   createUploadLink: UploadLink;
   createUser: User;
   /** Venue owner / venues console: create a food coupon for a venue. */
@@ -21733,8 +21744,8 @@ export type Mutation = {
    * keys keep their translations; only missing ones are created.
    */
   importTranslationKeys: Scalars['Int']['output'];
-  /** Server fetches a public https URL (SSRF-safe: https only, public IPs only, every redirect re-checked, size cap = Upload Settings) and stores it (ImageKit, or VPS when > 20 MiB). UPLOADS write roles. */
-  importUploadFromUrl: UploadedImage;
+  /** Server fetches a public https URL (SSRF-safe: https only, public IPs only, every redirect re-checked, size cap = Upload Settings) and stores it where storage says (AUTO by default). UPLOADS write roles. */
+  importUploadFromUrl: StoredUpload;
   incrementPodHits: Pod;
   /** Refund the captured amount not yet refunded through Razorpay, at most once. FINANCE_MANAGER / SUPER_ADMIN. */
   initiateFailedPaymentRefund: FailedPaymentDetail;
@@ -22992,6 +23003,8 @@ export type Mutation = {
    * the table's own delete mutation, as the caller.
    */
   startBulkDelete: BackgroundJob;
+  /** Open an upload that is sent in parts (up to 300 MB in all). Send each with uploadFileChunk, then completeChunkedUpload. Expires after 2 hours. UPLOADS write roles. */
+  startChunkedUpload: UploadSession;
   /** Place an outbound AI call (Servam-driven) using a Static Content prompt and Servam voice. */
   startCrmAiCall: CrmAiCallResult;
   /** Start a background discovery of new public leads (Instagram and Google Maps through Serper). Candidates go to the review queue, never straight into the CRM. */
@@ -23636,6 +23649,10 @@ export type Mutation = {
   updateWebsiteReel: WebsiteReel;
   updateWebsiteReelSettings: WebsiteReelSettings;
   updateWithdrawalMinimums: WithdrawalMinimums;
+  /** One part as base64, numbered from 0, in any order; sending a part again replaces it. Each part is decoded on its own, so cut the FILE into parts and encode each one. UPLOADS write roles. */
+  uploadFileChunk: UploadSession;
+  /** Store one file sent as base64 (up to about 10 MB decoded; startChunkedUpload for more). The content is checked against its name and type. UPLOADS write roles. */
+  uploadFileContent: StoredUpload;
   /**
    * Server-side ImageKit upload for admin/device files. This avoids browser
    * signature failures by keeping the private-key upload on the API server.
@@ -24438,6 +24455,11 @@ export type MutationCancelBackoutPodArgs = {
 };
 
 
+export type MutationCancelChunkedUploadArgs = {
+  upload_id: Scalars['ID']['input'];
+};
+
+
 export type MutationCancelCrmLeadDiscoveryArgs = {
   id: Scalars['ID']['input'];
 };
@@ -24651,6 +24673,11 @@ export type MutationClubClaimAutoPodArgs = {
 
 export type MutationClubWithdrawAutoPodArgs = {
   auto_pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationCompleteChunkedUploadArgs = {
+  upload_id: Scalars['ID']['input'];
 };
 
 
@@ -25244,9 +25271,13 @@ export type MutationCreateTutorialTopicArgs = {
 
 
 export type MutationCreateUploadLinkArgs = {
+  description?: InputMaybe<Scalars['String']['input']>;
   file_name?: InputMaybe<Scalars['String']['input']>;
   folder?: InputMaybe<Scalars['String']['input']>;
+  mime_type?: InputMaybe<Scalars['String']['input']>;
+  storage?: InputMaybe<UploadStorage>;
   surface?: InputMaybe<Scalars['String']['input']>;
+  visibility?: InputMaybe<MediaVisibility>;
 };
 
 
@@ -26657,9 +26688,12 @@ export type MutationImportTranslationKeysArgs = {
 
 
 export type MutationImportUploadFromUrlArgs = {
+  description?: InputMaybe<Scalars['String']['input']>;
   file_name?: InputMaybe<Scalars['String']['input']>;
   folder?: InputMaybe<Scalars['String']['input']>;
+  storage?: InputMaybe<UploadStorage>;
   url: Scalars['String']['input'];
+  visibility?: InputMaybe<MediaVisibility>;
 };
 
 
@@ -29254,6 +29288,18 @@ export type MutationStartBulkDeleteArgs = {
 };
 
 
+export type MutationStartChunkedUploadArgs = {
+  checksum_sha256?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  file_name: Scalars['String']['input'];
+  folder?: InputMaybe<Scalars['String']['input']>;
+  mime_type?: InputMaybe<Scalars['String']['input']>;
+  storage?: InputMaybe<UploadStorage>;
+  total_chunks: Scalars['Int']['input'];
+  visibility?: InputMaybe<MediaVisibility>;
+};
+
+
 export type MutationStartCrmAiCallArgs = {
   contact_name?: InputMaybe<Scalars['String']['input']>;
   contact_number: Scalars['String']['input'];
@@ -31233,6 +31279,24 @@ export type MutationUpdateWebsiteReelSettingsArgs = {
 
 export type MutationUpdateWithdrawalMinimumsArgs = {
   input: UpdateWithdrawalMinimumsInput;
+};
+
+
+export type MutationUploadFileChunkArgs = {
+  chunk_base64: Scalars['String']['input'];
+  chunk_index: Scalars['Int']['input'];
+  upload_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUploadFileContentArgs = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  file_base64: Scalars['String']['input'];
+  file_name: Scalars['String']['input'];
+  folder?: InputMaybe<Scalars['String']['input']>;
+  mime_type?: InputMaybe<Scalars['String']['input']>;
+  storage?: InputMaybe<UploadStorage>;
+  visibility?: InputMaybe<MediaVisibility>;
 };
 
 
@@ -41309,11 +41373,15 @@ export type Query = {
   unitTestRunsTable: UnitTestRunTablePage;
   unitTestSettings: UnitTestSettings;
   unitTestTriggerConfig: UnitTestTriggerConfig;
+  /** Your own upload link or chunked upload: its status, the parts still missing and, once COMPLETED, the stored file with its public_url. */
+  uploadSession: UploadSession;
   /** Upload rules for the calling client's surface (any signed-in user). */
   uploadSettings: UploadSetting;
   /** Uploads portal: one file with its full history. */
   uploadedFile: UploadedFileDetail;
-  /** Uploads portal: every recorded file (server-side table). Filters: store, kind, status, source, surface, folder, uploaded_by, created_at between. */
+  /** A link that opens one file: permanent for a public file, signed and good for 10 minutes for a private one. UPLOADS read roles. */
+  uploadedFileAccessLink: UploadedFileAccessLink;
+  /** Uploads portal: every recorded file (server-side table). Filters: store, kind, status, source, surface, visibility, folder, uploaded_by, created_at between. */
   uploadedFilesTable: UploadedFilesTableResult;
   /** Uploads portal: a folder view over the records. path defaults to /, limit to 200 (max 500). */
   uploadsBrowse: UploadsBrowseResult;
@@ -46335,12 +46403,22 @@ export type QueryUnitTestRunsTableArgs = {
 };
 
 
+export type QueryUploadSessionArgs = {
+  upload_id: Scalars['ID']['input'];
+};
+
+
 export type QueryUploadSettingsArgs = {
   surface: UploadSurface;
 };
 
 
 export type QueryUploadedFileArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryUploadedFileAccessLinkArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -54030,6 +54108,35 @@ export type StoreWarehouseInput = {
   state: Scalars['String']['input'];
 };
 
+/** A file stored by a managed upload: a link, content, an import or a finished chunked upload. */
+export type StoredUpload = {
+  __typename?: 'StoredUpload';
+  checksum_sha256: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  /** True when this exact file was already stored there, and that copy is the one returned. */
+  duplicate: Scalars['Boolean']['output'];
+  /** @deprecated Use file_id. */
+  fileId: Scalars['String']['output'];
+  /** Its id in the store that keeps it. */
+  file_id: Scalars['String']['output'];
+  file_name: Scalars['String']['output'];
+  folder: Scalars['String']['output'];
+  /** The file's id in the Uploads console (uploadedFile). */
+  id: Scalars['ID']['output'];
+  mime_type: Scalars['String']['output'];
+  /** The permanent https link, open to anyone: use this as the file's address. Null for a PRIVATE file. */
+  public_url?: Maybe<Scalars['String']['output']>;
+  size_bytes: Scalars['Float']['output'];
+  /** Whether Instagram and Facebook publishing can take public_url. */
+  social_media_ready: Scalars['Boolean']['output'];
+  storage: MediaStore;
+  thumbnailUrl?: Maybe<Scalars['String']['output']>;
+  /** @deprecated Use public_url. */
+  url: Scalars['String']['output'];
+  visibility: MediaVisibility;
+};
+
 /** One viewer of a STORY (Bugs 2 & 4). */
 export type StoryView = {
   __typename?: 'StoryView';
@@ -57914,9 +58021,44 @@ export type UploadLink = {
   curl_example: Scalars['String']['output'];
   expires_at: Scalars['String']['output'];
   max_bytes: Scalars['Float']['output'];
-  /** POST one file to this URL as multipart field file. Single use. */
+  storage: UploadStorage;
+  /** Ask uploadSession(upload_id) afterwards for the stored file and its public_url. */
+  upload_id: Scalars['ID']['output'];
+  /** POST one file to this URL as multipart field file. Single use. It is the way IN, never the file's address: the reply (and uploadSession) carries public_url. */
   upload_url: Scalars['String']['output'];
+  visibility: MediaVisibility;
 };
+
+/** A one-time link or a chunked upload, and what became of it. */
+export type UploadSession = {
+  __typename?: 'UploadSession';
+  error?: Maybe<Scalars['String']['output']>;
+  expires_at: Scalars['String']['output'];
+  /** The stored file, once COMPLETED. */
+  file?: Maybe<StoredUpload>;
+  file_name: Scalars['String']['output'];
+  folder: Scalars['String']['output'];
+  /** The most the whole file may weigh; the admin's Upload Settings may hold it lower. */
+  max_bytes: Scalars['Float']['output'];
+  /** The most one part may weigh once decoded. */
+  max_chunk_bytes: Scalars['Int']['output'];
+  /** Parts still to send (the first 100). */
+  missing_chunks: Array<Scalars['Int']['output']>;
+  received_bytes: Scalars['Float']['output'];
+  received_chunks: Scalars['Int']['output'];
+  status: UploadSessionStatus;
+  storage: UploadStorage;
+  total_chunks: Scalars['Int']['output'];
+  upload_id: Scalars['ID']['output'];
+  visibility: MediaVisibility;
+};
+
+export type UploadSessionStatus =
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'OPEN'
+  | 'PROCESSING';
 
 export type UploadSetting = {
   __typename?: 'UploadSetting';
@@ -57938,6 +58080,12 @@ export type UploadSetting = {
   video_max_height: Scalars['Int']['output'];
 };
 
+/** Where to keep a new file. AUTO: ImageKit up to 20 MB, the VPS above. VPS: always the VPS, whatever the size. IMAGEKIT: always ImageKit (up to 20 MB). */
+export type UploadStorage =
+  | 'AUTO'
+  | 'IMAGEKIT'
+  | 'VPS';
+
 export type UploadSurface =
   | 'MOBILE'
   | 'MWEB'
@@ -57946,11 +58094,14 @@ export type UploadSurface =
 /** One uploaded file and who put it there, when and from where. */
 export type UploadedFile = {
   __typename?: 'UploadedFile';
+  /** sha-256 of the file as it was sent; empty for files recorded before checksums were taken. */
+  checksum_sha256: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   delete_reason?: Maybe<Scalars['String']['output']>;
   deleted_at?: Maybe<Scalars['String']['output']>;
   deleted_by?: Maybe<MediaActor>;
-  /** ImageKit's fileId, or vps:<name> / app-builds/<name> / reel-exports/<name> on the VPS. */
+  description: Scalars['String']['output'];
+  /** ImageKit's fileId, or vps:<name> / vps-private:<name> / app-builds/<name> / reel-exports/<name> on the VPS. */
   file_id: Scalars['String']['output'];
   file_name: Scalars['String']['output'];
   folder: Scalars['String']['output'];
@@ -57960,6 +58111,8 @@ export type UploadedFile = {
   mime_type: Scalars['String']['output'];
   /** Host the request came from (admin.duncit.com, MOBILE app, mcp, ci); empty when unknown. */
   origin: Scalars['String']['output'];
+  /** The permanent https link; null for a private or deleted file. */
+  public_url?: Maybe<Scalars['String']['output']>;
   /** AI audit: latest AI Monitoring scan for this url (images only); null = not scanned. */
   scan?: Maybe<MediaFileScan>;
   size_bytes: Scalars['Float']['output'];
@@ -57970,7 +58123,16 @@ export type UploadedFile = {
   surface: Scalars['String']['output'];
   uploaded_by?: Maybe<MediaActor>;
   url: Scalars['String']['output'];
+  visibility: MediaVisibility;
   width?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A link that opens one file. */
+export type UploadedFileAccessLink = {
+  __typename?: 'UploadedFileAccessLink';
+  /** When a private file's link stops working; null for a public file. */
+  expires_at?: Maybe<Scalars['String']['output']>;
+  url: Scalars['String']['output'];
 };
 
 export type UploadedFileDetail = {

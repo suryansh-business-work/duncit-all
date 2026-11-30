@@ -48,9 +48,10 @@ map $http_origin $staging_cors_allow_credentials {
 }
 # VPS media store (/media/ below): inline, except HTML/SVG/XML/JS which download.
 # Mirrors the production vhost's $vps_media_disposition.
-map $uri $staging_vps_media_disposition {
+map "$arg_download$uri" $staging_vps_media_disposition {
     default                                   "inline";
     "~*\.(html?|xhtml|svgz?|xml|m?js)$"       "attachment";
+    "~^1/"                                    "attachment";
 }
 
 server {

@@ -145,11 +145,26 @@ export function videoSourceUrl(url: string): string {
 
 /**
  * The URL of a stored image as a JPEG — Instagram's publishing API refuses
- * anything else, and ImageKit converts on delivery. A non-ImageKit address,
- * or one already carrying a transformation, is returned untouched.
+ * anything else, and ImageKit converts on delivery; a picture on our own VPS
+ * store is converted by this server. Any other address, or one already
+ * carrying a transformation, is returned untouched.
  */
 export function jpegSourceUrl(url: string): string {
-  return withImageKitTr(url, 'f-jpg');
+  const own = ownJpegUrl(url.trim());
+  return own ?? withImageKitTr(url, 'f-jpg');
+}
+
+/** The route that answers a VPS-stored picture as a JPEG (routes/upload.files.ts). */
+export const OWN_JPEG_PATH = '/upload/jpeg/';
+
+const CONVERTIBLE_PICTURE = /\.(png|webp|avif|gif|bmp)$/i;
+
+/** A VPS-stored picture that is not a JPEG yet, as the address that serves it as one; null for anything else. */
+function ownJpegUrl(url: string): string | null {
+  if (!isOwnMediaUrl(url)) return null;
+  const { origin, pathname } = new URL(url);
+  if (!CONVERTIBLE_PICTURE.test(pathname)) return null;
+  return `${origin}${OWN_JPEG_PATH}${pathname.slice(OWN_MEDIA_PATH.length)}`;
 }
 
 function withImageKitTr(url: string, tr: string): string {

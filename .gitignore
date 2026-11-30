@@ -65,3 +65,4 @@ duplication-report.md
 # The VPS media store a local dev server writes to (VPS_MEDIA_DIR defaults to
 # <cwd>/vps-media). Uploaded files, never source.
 vps-media/
+vps-private/

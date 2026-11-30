@@ -33,6 +33,7 @@ import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
 import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/analytics.retention';
 import { startContactInviteRetentionScheduler } from '@modules/access/contacts/contacts.retention';
+import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/uploadSession.service';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
 import { startFailedPaymentRefundPoller } from '@modules/finance/failedPayment/failedPayment.refundPoller';
 import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewayRefund';
@@ -791,6 +792,9 @@ async function bootstrap() {
   // clickstream and daily pings for 13 months, non-members' numbers for 90 days.
   startAnalyticsRetentionScheduler();
   startContactInviteRetentionScheduler();
+
+  // Uploads: close links and chunked uploads nobody finished, and remove their parts.
+  startUploadSessionSweeper();
 
   // Payments: adopt captures Razorpay took while the client was gone, and
   // re-run finalization side effects that failed the first time round.

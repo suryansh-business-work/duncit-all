@@ -1,6 +1,6 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
 import { MEDIA_KINDS, type MediaKindName } from '@modules/platform/upload/mediaKind';
-import { MEDIA_STORES, type MediaStoreName } from '@modules/platform/upload/mediaStore';
+import { MEDIA_STORES, MEDIA_VISIBILITIES, type MediaStoreName, type MediaVisibility } from '@modules/platform/upload/mediaStore';
 
 /**
  * Every file uploaded anywhere on Duncit — images, videos, documents, reel
@@ -18,7 +18,7 @@ export type MediaFileStatus = (typeof MEDIA_FILE_STATUSES)[number];
 export const MEDIA_FILE_SOURCES = ['UPLOAD', 'IMPORT', 'REEL_EXPORT', 'APP_BUILD', 'MCP', 'BACKFILL'] as const;
 export type MediaFileSource = (typeof MEDIA_FILE_SOURCES)[number];
 
-export const MEDIA_FILE_ACTIONS = ['UPLOADED', 'IMPORTED', 'DELETED', 'BACKFILLED', 'RESCANNED'] as const;
+export const MEDIA_FILE_ACTIONS = ['UPLOADED', 'IMPORTED', 'DELETED', 'BACKFILLED', 'RESCANNED', 'DUPLICATE'] as const;
 export type MediaFileAction = (typeof MEDIA_FILE_ACTIONS)[number];
 
 export interface IMediaFile extends Document {
@@ -27,13 +27,18 @@ export interface IMediaFile extends Document {
   status: MediaFileStatus;
   source: MediaFileSource;
   url: string;
-  /** ImageKit's fileId, `vps:<name>`, `app-builds/<name>` or `reel-exports/<name>`. Unique per store. */
+  /** ImageKit's fileId, `vps:<name>`, `vps-private:<name>`, `app-builds/<name>` or `reel-exports/<name>`. Unique per store. */
   file_id: string;
   file_name: string;
   /** The resolved folder the file belongs to (the VPS store itself is flat). */
   folder: string;
   mime_type: string;
   size_bytes: number;
+  /** Who may open it. Records made before it existed have none: see effectiveVisibility. */
+  visibility?: MediaVisibility;
+  /** sha-256 of the bytes as they were sent (before any compression); '' when not taken. */
+  checksum?: string;
+  description?: string;
   width?: number | null;
   height?: number | null;
   /** PORTALS | MOBILE | MWEB | MCP | SYSTEM | '' */
@@ -60,6 +65,9 @@ const mediaFileSchema = new Schema<IMediaFile>(
     folder: { type: String, default: '' },
     mime_type: { type: String, default: '' },
     size_bytes: { type: Number, default: 0 },
+    visibility: { type: String, enum: MEDIA_VISIBILITIES, default: 'PUBLIC' },
+    checksum: { type: String, default: '' },
+    description: { type: String, default: '' },
     width: { type: Number, default: null },
     height: { type: Number, default: null },
     surface: { type: String, default: '' },
@@ -80,6 +88,8 @@ mediaFileSchema.index({ folder: 1 });
 mediaFileSchema.index({ uploaded_by_id: 1, created_at: -1 });
 mediaFileSchema.index({ url: 1 });
 mediaFileSchema.index({ deleted_at: -1 }, { partialFilterExpression: { status: 'DELETED' } });
+// Duplicate detection: only records that carry a checksum.
+mediaFileSchema.index({ checksum: 1 }, { partialFilterExpression: { checksum: { $type: 'string', $gt: '' } } });
 // One record per stored file: what makes a re-recorded upload and the backfill idempotent.
 mediaFileSchema.index(
   { store: 1, file_id: 1 },

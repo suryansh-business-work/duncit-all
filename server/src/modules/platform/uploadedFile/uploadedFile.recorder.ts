@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { logs } from '@observability/log';
 import { mediaKindOf, recordedMimeType } from '@modules/platform/upload/mediaKind';
-import type { MediaStoreName } from '@modules/platform/upload/mediaStore';
+import { effectiveVisibility, type MediaStoreName, type MediaVisibility } from '@modules/platform/upload/mediaStore';
 import {
   MediaFileEventModel,
   MediaFileModel,
@@ -28,6 +28,10 @@ export interface RecordUploadInput {
   sizeBytes: number;
   width?: number | null;
   height?: number | null;
+  visibility?: MediaVisibility;
+  /** sha-256 of the bytes as sent. */
+  checksum?: string;
+  description?: string;
   meta?: UploadRecordMeta;
   /** Set for a file that existed before it was recorded (the backfill). */
   createdAt?: Date | null;
@@ -56,6 +60,9 @@ export function recordFields(input: RecordUploadInput) {
     folder: input.folder ?? '',
     mime_type: mime,
     size_bytes: Math.max(0, Math.round(input.sizeBytes || 0)),
+    visibility: effectiveVisibility(input.folder, input.visibility),
+    checksum: input.checksum ?? '',
+    description: input.description ?? '',
     width: positiveOrNull(input.width),
     height: positiveOrNull(input.height),
     surface: normalizeRecordSurface(meta.surface),

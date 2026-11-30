@@ -19,7 +19,7 @@ import {
   vpsNameFromFileId,
   vpsPathFromUrl,
 } from '../../vpsMediaStore';
-import { chooseMediaStore, mediaStoreOf } from '../../mediaStore';
+import { chooseMediaStore, effectiveVisibility, mediaStoreOf } from '../../mediaStore';
 import { IMAGEKIT_MAX_BYTES } from '../../uploadLimits';
 
 const GB = 1024 * 1024 * 1024;
@@ -147,8 +147,24 @@ describe('chooseMediaStore', () => {
     );
   });
 
+  it('keeps an explicit choice: VPS at any size, ImageKit only up to its ceiling', () => {
+    expect(chooseMediaStore(1, resolvedPublic, 'VPS')).toBe('VPS');
+    expect(chooseMediaStore(IMAGEKIT_MAX_BYTES + 1, resolvedPrivate, 'VPS')).toBe('VPS');
+    expect(chooseMediaStore(IMAGEKIT_MAX_BYTES, resolvedPublic, 'IMAGEKIT')).toBe('IMAGEKIT');
+    expect(() => chooseMediaStore(IMAGEKIT_MAX_BYTES + 1, resolvedPublic, 'IMAGEKIT')).toThrow(
+      expect.objectContaining({ extensions: { code: 'BAD_USER_INPUT', field: 'storage' } })
+    );
+  });
+
+  it('makes a private folder private whatever was asked for', () => {
+    expect(effectiveVisibility(resolvedPrivate, 'PUBLIC')).toBe('PRIVATE');
+    expect(effectiveVisibility(resolvedPublic, 'PRIVATE')).toBe('PRIVATE');
+    expect(effectiveVisibility(resolvedPublic)).toBe('PUBLIC');
+  });
+
   it('names the store a file id belongs to', () => {
     expect(mediaStoreOf('vps:abc.mp4')).toBe('VPS');
+    expect(mediaStoreOf('vps-private:abc.pdf')).toBe('VPS');
     expect(mediaStoreOf('65aa0f')).toBe('IMAGEKIT');
     expect(mediaStoreOf(undefined)).toBe('IMAGEKIT');
   });

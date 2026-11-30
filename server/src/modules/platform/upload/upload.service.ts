@@ -11,9 +11,9 @@ import { issueUploadTicket, type UploadTicketMeta } from './uploadTicket';
 import { isPrivateUploadFolder, resolveUploadFolder } from './uploadFolder';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
-import { recordUploadedFile } from '@modules/platform/uploadedFile/uploadedFile.recorder';
+import { recordUploadedFile, type RecordUploadInput } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
-import { chooseMediaStore } from './mediaStore';
+import { chooseMediaStore, effectiveVisibility, type MediaVisibility, type UploadStorage } from './mediaStore';
 import { saveToVps } from './vpsMediaStore';
 import { mimeFromFileName } from './mediaKind';
 import { UPLOAD_MAX_BYTES } from './uploadLimits';
@@ -144,7 +144,7 @@ const SYSTEM_UPLOAD: UploadRecordMeta = { surface: 'SYSTEM', source: 'UPLOAD' };
 async function postToImagekit(
   privateKey: string,
   file: Blob,
-  opts: { fileName: string; folder?: string; tags?: string[] }
+  opts: { fileName: string; folder?: string; tags?: string[]; visibility?: MediaVisibility }
 ): Promise<ImagekitPosted> {
   if (!privateKey) {
     throw new GraphQLError('ImageKit is not configured', {
@@ -162,7 +162,8 @@ async function postToImagekit(
   form.append('folder', folder);
   // Payment evidence is an ImageKit PRIVATE file: its URL serves nothing until
   // the server signs it (privateMedia.ts), so a leaked link is not the file.
-  if (isPrivateUploadFolder(folder)) form.append('isPrivateFile', 'true');
+  // A file uploaded as PRIVATE is one too, whatever its folder.
+  if (effectiveVisibility(folder, opts.visibility) === 'PRIVATE') form.append('isPrivateFile', 'true');
   if (opts.tags?.length) form.append('tags', opts.tags.join(','));
 
   const auth = 'Basic ' + Buffer.from(privateKey + ':').toString('base64');
@@ -201,7 +202,15 @@ interface UploadSource {
   write: (destPath: string) => Promise<void>;
 }
 
-interface StoreOptions {
+/** Where a caller wants its file kept, and who may open it. Both default to what uploads have always done. */
+export interface StorePreference {
+  storage?: UploadStorage;
+  visibility?: MediaVisibility;
+  /** Takes the record instead of the fire-and-forget write — for a caller that writes it itself and waits. */
+  record?: (input: RecordUploadInput) => void;
+}
+
+interface StoreOptions extends StorePreference {
   fileName: string;
   folder?: string;
   tags?: string[];
@@ -220,19 +229,22 @@ async function storeUpload(source: UploadSource, opts: StoreOptions): Promise<Im
   // Callers resolve the owner's folder with the uploader in hand; resolving
   // again is a no-op, and the store decision needs the final one.
   const folder = resolveUploadFolder(opts.folder);
-  const store = chooseMediaStore(source.size, folder);
+  const store = chooseMediaStore(source.size, folder, opts.storage);
+  const visibility = effectiveVisibility(folder, opts.visibility);
   let result: ImagekitUploadResult;
   let posted: ImagekitPosted | null = null;
   if (store === 'VPS') {
-    const saved = await saveToVps({ fileName: opts.fileName, size: source.size, write: source.write });
+    const saved = await saveToVps({ fileName: opts.fileName, size: source.size, write: source.write, visibility });
     result = { url: saved.url, fileId: saved.fileId };
   } else {
     const { privateKey } = await getImagekitConfig();
     posted = await postToImagekit(privateKey, await source.blob(), { ...opts, folder });
     result = { url: posted.url, fileId: posted.fileId, thumbnailUrl: posted.thumbnailUrl };
   }
-  recordUploadedFile({
+  const record = opts.record ?? recordUploadedFile;
+  record({
     store,
+    ...(visibility === 'PRIVATE' ? { visibility } : {}),
     url: result.url,
     fileId: result.fileId,
     fileName: posted?.name || opts.fileName,
@@ -255,14 +267,9 @@ async function storeUpload(source: UploadSource, opts: StoreOptions): Promise<Im
  * way is a test that can pass while every real upload fails. That test always
  * reaches ImageKit itself and is not a library file, so it is not recorded.
  */
-export async function uploadToImagekit(opts: {
-  fileBytes: Buffer;
-  fileName: string;
-  folder?: string;
-  tags?: string[];
-  privateKey?: string;
-  meta?: UploadRecordMeta;
-}): Promise<ImagekitUploadResult> {
+export async function uploadToImagekit(
+  opts: StoreOptions & { fileBytes: Buffer; privateKey?: string }
+): Promise<ImagekitUploadResult> {
   const blob = () => Promise.resolve(new Blob([new Uint8Array(opts.fileBytes)]));
   if (opts.privateKey !== undefined) {
     const posted = await postToImagekit(opts.privateKey, await blob(), opts);
@@ -279,13 +286,9 @@ export async function uploadToImagekit(opts: {
  * no benefit — openAsBlob hands ImageKit a lazily-read Blob, so the bytes go
  * from disk to socket and peak memory stays flat regardless of file size.
  */
-export async function uploadFileToImagekit(opts: {
-  filePath: string;
-  fileName: string;
-  folder?: string;
-  tags?: string[];
-  meta?: UploadRecordMeta;
-}): Promise<ImagekitUploadResult> {
+export async function uploadFileToImagekit(
+  opts: StoreOptions & { filePath: string }
+): Promise<ImagekitUploadResult> {
   const { size } = await fsp.stat(opts.filePath);
   // A copy, not a rename: the spool sits in the container's tmpdir and the VPS
   // store is a bind mount, so a rename across them fails with EXDEV.
@@ -470,20 +473,16 @@ export async function uploadCapBytes(fileName: string, surface?: string): Promis
  * run through the same `processImageForUpload` the mutation uses, and uploaded
  * from the processed bytes.
  */
-export async function uploadSpooledFileToImagekit(opts: {
-  filePath: string;
-  fileName: string;
-  bytes: number;
-  folder?: string;
-  surface?: string;
-  /** Attribution for the media_files record — from the ticket that admitted the upload. */
-  meta?: UploadRecordMeta;
-}): Promise<{ uploaded: ImagekitUploadResult; fileName: string; isImage: boolean }> {
+export async function uploadSpooledFileToImagekit(
+  // `meta` is the attribution for the media_files record — from the ticket that admitted the upload.
+  opts: Omit<StoreOptions, 'tags'> & { filePath: string; bytes: number; surface?: string }
+): Promise<{ uploaded: ImagekitUploadResult; fileName: string; isImage: boolean }> {
   // Classified rather than gated: this route has always accepted whatever a
   // picker handed it, and a file the extension cannot name (a pasted blob) is
   // still a legitimate support attachment. So an unknown kind falls to the
   // document bucket and is capped there, instead of being refused outright.
   const { mimeType, ...kind } = spooledKind(opts.fileName);
+  const preference: StorePreference = { storage: opts.storage, visibility: opts.visibility, record: opts.record };
   let safeName = sanitizeUploadName(opts.fileName);
   const meta: UploadRecordMeta = { ...opts.meta, surface: opts.meta?.surface || opts.surface };
 
@@ -498,6 +497,7 @@ export async function uploadSpooledFileToImagekit(opts: {
       fileName: safeName,
       folder: opts.folder,
       meta,
+      ...preference,
     });
     return { uploaded: streamed, fileName: safeName, isImage: kind.isImage };
   }
@@ -515,6 +515,7 @@ export async function uploadSpooledFileToImagekit(opts: {
     fileName: safeName,
     folder: opts.folder,
     meta,
+    ...preference,
   });
   return { uploaded, fileName: safeName, isImage: true };
 }

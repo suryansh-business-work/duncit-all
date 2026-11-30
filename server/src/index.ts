@@ -118,6 +118,7 @@ import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.ses
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
 import { startIntelSync } from '@modules/ai/intel/sync/intelSync.queue';
+import { startOpenAiModelSync } from '@modules/ai/openaiModels/openaiModels.sync';
 import { categoryService } from '@modules/pods/category/category.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { notificationStreamHandler } from '@modules/engagement/notification/notification.stream';
@@ -757,6 +758,9 @@ async function bootstrap() {
   // Duncit Intel: the connector sync worker (BullMQ intel-sync) and the
   // reconciliation job that keeps every connector fresh. See modules/ai/intel.
   startIntelSync();
+
+  // OpenAI models: live prices, efforts and shutdown dates, twice a day.
+  startOpenAiModelSync();
 
   // GraphQL Monitor (Tech portal): fold the minute of per-operation timings the
   // plugin counted in memory into the rollups, and re-read its settings.

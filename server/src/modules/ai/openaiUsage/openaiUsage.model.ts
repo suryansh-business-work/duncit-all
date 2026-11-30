@@ -120,6 +120,8 @@ export interface IOpenAiModelPrice {
   input_per_1m: number;
   /** USD per 1,000,000 completion tokens. */
   output_per_1m: number;
+  /** MANUAL rates were typed by a person and are never overwritten by live prices. Absent on a seeded row. */
+  source?: 'LIVE' | 'MANUAL';
   updated_at: Date;
   created_at: Date;
 }
@@ -129,6 +131,7 @@ const openAiModelPriceSchema = new Schema<IOpenAiModelPrice>(
     model: { type: String, required: true, unique: true },
     input_per_1m: { type: Number, required: true, min: 0 },
     output_per_1m: { type: Number, required: true, min: 0 },
+    source: { type: String, enum: ['LIVE', 'MANUAL'] },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } },
 );

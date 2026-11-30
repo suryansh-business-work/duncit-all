@@ -1,3 +1,5 @@
+import type { OpenAiModelKind } from '@modules/ai/openaiModels/openaiModels.types';
+
 /**
  * The catalogue of every OpenAI task the product runs.
  *
@@ -15,6 +17,11 @@
  */
 
 export interface OpenAiTaskMeta {
+  /**
+   * The kind of model it needs, which decides the Tech portal default it runs
+   * on when it names no model of its own. Omitted means CHAT.
+   */
+  kind?: OpenAiModelKind;
   /** What this call does, in the words someone reading a bill would use. */
   label: string;
   /** Owning area — the dashboard's second grouping. */
@@ -81,6 +88,7 @@ export const OPENAI_TASKS = {
     when_off: 'The prompt detail view says the quality score is switched off; the prompt itself is unaffected.',
   },
   'moderation.pod': {
+    kind: 'VISION',
     label: 'Pod moderation scan',
     module: 'Moderation',
     description: "Screens a pod's text and images for policy violations when it is created or edited.",
@@ -88,6 +96,7 @@ export const OPENAI_TASKS = {
       'Pods are screened by the rule-based checks only; the AI review is skipped and never blocks the pod.',
   },
   'moderation.product': {
+    kind: 'VISION',
     label: 'Product moderation scan',
     module: 'Moderation',
     description: "Screens a product's name, variants and images for policy violations.",
@@ -107,6 +116,7 @@ export const OPENAI_TASKS = {
     when_off: REASON_ACCEPTED,
   },
   'moderation.image_scan': {
+    kind: 'VISION',
     label: 'Uploaded image scan',
     module: 'Moderation',
     description: 'Vision review of uploaded images, listed in AI Monitoring > Logs.',
@@ -137,6 +147,7 @@ export const OPENAI_TASKS = {
     when_off: 'The rendered email template is sent instead of an AI-written reply.',
   },
   'finance.payment_evidence': {
+    kind: 'VISION',
     label: 'Payment evidence check',
     module: 'Finance',
     description: 'Reads the payment id, bank reference and amount off a buyer’s payment screenshot so Finance › Failed Payments can match it to Razorpay.',
@@ -313,6 +324,7 @@ export const OPENAI_TASKS = {
     when_off: 'The bot is listed as unavailable and a question returns an error.',
   },
   'ask_duncit.chat': {
+    kind: 'VISION',
     label: 'Ask Duncit answer',
     module: 'Ask Duncit',
     description: 'The Ask Duncit assistant in the member app: streamed answers and the tool calls it makes for the person.',
@@ -331,18 +343,21 @@ export const OPENAI_TASKS = {
     when_off: 'Conversations are titled from the first question and long ones replay only their latest turns.',
   },
   'ask_duncit.transcribe': {
+    kind: 'TRANSCRIPTION',
     label: 'Ask Duncit voice input',
     module: 'Ask Duncit',
     description: 'Turns a voice message recorded in Ask Duncit into text.',
     when_off: 'The microphone button reports that voice input is unavailable.',
   },
   'ask_duncit.speak': {
+    kind: 'SPEECH',
     label: 'Ask Duncit read-aloud',
     module: 'Ask Duncit',
     description: 'Reads an Ask Duncit answer aloud.',
     when_off: 'The read-aloud button reports that voice output is unavailable.',
   },
   'intel.chat': {
+    kind: 'VISION',
     label: 'Duncit Intel answer',
     module: 'Duncit Intel',
     description: 'The Duncit Intel console (intel.duncit.com): streamed answers to staff questions and the searches, database reads and MCP calls they make.',
@@ -355,18 +370,21 @@ export const OPENAI_TASKS = {
     when_off: 'New conversations are titled from the first words of the question.',
   },
   'intel.embed': {
+    kind: 'EMBEDDING',
     label: 'Duncit Intel indexing',
     module: 'Duncit Intel',
     description: 'Embeds files, code, Slack, Gmail and database schemas for Duncit Intel search, and each search query.',
     when_off: 'Syncs and uploads fail to index and searches return an error; nothing new is searchable.',
   },
   'intel.ocr': {
+    kind: 'VISION',
     label: 'Duncit Intel image text',
     module: 'Duncit Intel',
     description: 'Reads the text in images uploaded to the Duncit Intel Media Manager so they can be searched.',
     when_off: 'Images are stored but marked as not indexed.',
   },
   'intel.transcribe': {
+    kind: 'TRANSCRIPTION',
     label: 'Duncit Intel voice input',
     module: 'Duncit Intel',
     description: 'Turns a question spoken into the Duncit Intel microphone into text.',
@@ -425,6 +443,12 @@ export const OPENAI_TASKS = {
 export type OpenAiTaskKey = keyof typeof OPENAI_TASKS;
 
 export const OPENAI_TASK_KEYS = Object.keys(OPENAI_TASKS) as OpenAiTaskKey[];
+
+/** The kind of model a task runs on. */
+export function openAiTaskKind(key: OpenAiTaskKey): OpenAiModelKind {
+  const meta: OpenAiTaskMeta = OPENAI_TASKS[key];
+  return meta.kind ?? 'CHAT';
+}
 
 /** Narrow a client-supplied key to the catalogue — an unknown key is not a feature. */
 export const isOpenAiTaskKey = (key: string): key is OpenAiTaskKey =>

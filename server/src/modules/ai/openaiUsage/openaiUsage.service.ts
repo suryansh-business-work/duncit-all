@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import {
+  DEFAULT_MODEL_PRICES,
   OpenAiModelPriceModel,
   OpenAiUsageLogModel,
   seedModelPrices,
@@ -108,11 +109,22 @@ const logPub = (d: IOpenAiUsageLog) => ({
   created_at: d.created_at.toISOString(),
 });
 
+/**
+ * A rate saved before `source` existed was typed by a person unless it is still
+ * exactly the seeded one.
+ */
+function rateSource(d: Pick<IOpenAiModelPrice, 'model' | 'input_per_1m' | 'output_per_1m' | 'source'>): 'SEED' | 'LIVE' | 'MANUAL' {
+  if (d.source) return d.source;
+  const seeded = DEFAULT_MODEL_PRICES.find((p) => p.model === d.model);
+  return seeded?.input_per_1m === d.input_per_1m && seeded.output_per_1m === d.output_per_1m ? 'SEED' : 'MANUAL';
+}
+
 const pricePub = (d: IOpenAiModelPrice) => ({
   id: d._id.toHexString(),
   model: d.model,
   input_per_1m: d.input_per_1m,
   output_per_1m: d.output_per_1m,
+  source: rateSource(d),
   updated_at: d.updated_at.toISOString(),
 });
 
@@ -335,11 +347,29 @@ export const openAiUsageService = {
     }
     const doc = await OpenAiModelPriceModel.findOneAndUpdate(
       { model },
-      { $set: { input_per_1m: input.input_per_1m, output_per_1m: input.output_per_1m } },
+      { $set: { input_per_1m: input.input_per_1m, output_per_1m: input.output_per_1m, source: 'MANUAL' } },
       { new: true, upsert: true },
     );
     priceCache = null;
     return pricePub(doc);
+  },
+
+  /**
+   * Put live prices on the rate card. A rate somebody typed stays: it may be a
+   * negotiated price, which no public page knows.
+   */
+  async applyLiveRates(rates: ReadonlyArray<{ model: string; input_per_1m: number; output_per_1m: number }>): Promise<void> {
+    if (rates.length === 0) return;
+    const existing = await OpenAiModelPriceModel.find({ model: { $in: rates.map((r) => r.model) } }).lean<IOpenAiModelPrice[]>();
+    const manual = new Set(existing.filter((d) => rateSource(d) === 'MANUAL').map((d) => d.model));
+    const writes = rates
+      .filter((rate) => !manual.has(rate.model))
+      .map(({ model, input_per_1m, output_per_1m }) => ({
+        updateOne: { filter: { model }, update: { $set: { input_per_1m, output_per_1m, source: 'LIVE' as const } }, upsert: true },
+      }));
+    if (writes.length === 0) return;
+    await OpenAiModelPriceModel.bulkWrite(writes);
+    priceCache = null;
   },
 
   /** The catalogue the Logs page filters by — task and module options come from the server. */

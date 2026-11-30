@@ -1,9 +1,11 @@
 import { describeFetchFailure } from '@utils/outboundFetch';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
-import type { OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
+import { openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { estimateTokens } from '@services/ai/token-estimate';
-import { readError, record, resolveConfig, type OpenAiFailureCode, type OpenAiMessage } from './openai.client';
+import { record, resolveConfig, type OpenAiFailureCode, type OpenAiMessage } from './openai.client';
+import { applyResponsesEvent, type WireMessage, type WireTool } from './openai.responses';
 import { applyEvent, emptyAccumulator, splitSseEvents, type StreamedToolCall, type StreamUsage } from './openai.sse';
+import { buildCall, postCall, type WireCall } from './openai.wire';
 
 /**
  * The streaming, tool-calling half of the ONE OpenAI funnel (openai.client.ts).
@@ -15,24 +17,18 @@ import { applyEvent, emptyAccumulator, splitSseEvents, type StreamedToolCall, ty
  * Duncit settings that would pick it.
  */
 
-export interface ChatToolDef {
-  type: 'function';
-  function: { name: string; description: string; parameters: Record<string, unknown> };
-}
+export type ChatToolDef = WireTool;
 
 /** A message on the wire, including tool turns. */
-export interface StreamMessage {
-  role: 'system' | 'user' | 'assistant' | 'tool';
-  content: unknown;
-  tool_calls?: Array<{ id: string; type: 'function'; function: { name: string; arguments: string } }>;
-  tool_call_id?: string;
-}
+export type StreamMessage = WireMessage;
 
 export interface StreamChatRequest {
   task: OpenAiTaskKey;
   messages: StreamMessage[];
   tools?: ChatToolDef[];
   model?: string;
+  /** The reasoning effort of this one call; the model's own setting when omitted. */
+  effort?: string;
   temperature?: number;
   max_tokens?: number;
   detail?: string;
@@ -55,22 +51,6 @@ const previewMessages = (messages: StreamMessage[]): OpenAiMessage[] =>
     content: m.role === 'tool' ? `[tool result] ${String(m.content).slice(0, 300)}` : m.content,
   }));
 
-function buildBody(req: StreamChatRequest, model: string): string {
-  const body: Record<string, unknown> = {
-    model,
-    messages: req.messages,
-    stream: true,
-    stream_options: { include_usage: true },
-  };
-  if (req.tools?.length) {
-    body.tools = req.tools;
-    body.tool_choice = 'auto';
-  }
-  if (req.temperature !== undefined) body.temperature = req.temperature;
-  if (req.max_tokens !== undefined) body.max_tokens = req.max_tokens;
-  return JSON.stringify(body);
-}
-
 /** Usage when the provider sent none (Gemini's compatible endpoint may not). */
 function estimatedUsage(req: StreamChatRequest, content: string, toolCalls: StreamedToolCall[]): StreamUsage {
   const prompt = estimateTokens(JSON.stringify(req.messages));
@@ -78,8 +58,9 @@ function estimatedUsage(req: StreamChatRequest, content: string, toolCalls: Stre
   return { prompt_tokens: prompt, completion_tokens: completion, total_tokens: prompt + completion };
 }
 
-async function readStream(res: Response, req: StreamChatRequest) {
+async function readStream(res: Response, req: StreamChatRequest, path: WireCall['path']) {
   const acc = emptyAccumulator();
+  const apply = path === '/responses' ? applyResponsesEvent : applyEvent;
   const reader = res.body?.getReader();
   if (!reader) return acc;
   const decoder = new TextDecoder();
@@ -92,7 +73,7 @@ async function readStream(res: Response, req: StreamChatRequest) {
     const { events, rest } = splitSseEvents(buffer);
     buffer = rest;
     for (const payload of events) {
-      const added = applyEvent(acc, payload);
+      const added = apply(acc, payload);
       if (added === null) done = true;
       else if (added) req.onDelta?.(added);
     }
@@ -102,7 +83,7 @@ async function readStream(res: Response, req: StreamChatRequest) {
 
 export async function openaiChatStream(req: StreamChatRequest): Promise<StreamChatResult> {
   const startedAt = Date.now();
-  const config = await resolveConfig(req.model);
+  const config = await resolveConfig(req.model, openAiTaskKind(req.task), req.effort);
   const { provider, model } = config;
   const apiKey = (provider === 'OpenAI' && req.credentials?.apiKey) || config.apiKey;
   const base = (provider === 'OpenAI' && req.credentials?.base) || config.base;
@@ -116,24 +97,21 @@ export async function openaiChatStream(req: StreamChatRequest): Promise<StreamCh
   if (provider === 'Anthropic') return fail('UPSTREAM', 0, 'Streaming tool calls need an OpenAI or Gemini model.');
   if (!apiKey) return fail('NOT_CONFIGURED', 0, `${provider} is not configured. Set the ${provider.toUpperCase()} API key in the Tech portal.`);
 
-  let res: Response;
+  const call = buildCall(base, { ...req, stream: true }, config);
+  let sent: Awaited<ReturnType<typeof postCall>>;
   try {
-    res = await fetch(`${base}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: buildBody(req, model),
-      signal: req.signal,
-    });
+    sent = await postCall(base, apiKey, call, req.signal);
   } catch (err) {
     if (req.signal?.aborted) return fail('ABORTED', 0, 'Stopped by the user');
     const detail = describeFetchFailure(err);
     return fail('NETWORK', 0, detail ? `${provider} is unreachable (${detail})` : `${provider} request failed`);
   }
-  if (!res.ok) return fail('UPSTREAM', res.status, await readError(res));
+  const { res } = sent;
+  if (!res.ok) return fail('UPSTREAM', res.status, sent.error);
 
   let acc;
   try {
-    acc = await readStream(res, req);
+    acc = await readStream(res, req, call.path);
   } catch (err) {
     if (req.signal?.aborted) return fail('ABORTED', res.status, 'Stopped by the user');
     return fail('NETWORK', res.status, err instanceof Error ? err.message : 'The stream broke off');

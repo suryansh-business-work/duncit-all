@@ -78,6 +78,10 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // What every AI feature runs on, and so what OpenAI bills from then on.
+  'setOpenAiDefaultModel',
+  'setOpenAiModelEnabled',
+  'setOpenAiModelEffort',
   'generatePhysicalGiftCards',
   // Gift card orders: booking spends the ShipRocket wallet and sends a courier;
   // stock and the default design change what every member can buy; "printed"

@@ -8,6 +8,9 @@ import { emailLogService } from '@modules/content/emailLog/emailLog.service';
 import { logs } from '@observability/log';
 import { uploadToImagekit } from '@modules/platform/upload/upload.service';
 import { UserModel } from '@modules/access/user/user.model';
+import { resolveOpenAiModel } from '@modules/ai/openaiModels/openaiModels.resolve';
+import { SEED_DEFAULTS } from '@modules/ai/openaiModels/openaiModels.types';
+import { buildCall, postCall, readAnswer } from '@services/openai/openai.wire';
 import { EnvEntryModel, type EnvCategory } from './envEntry.model';
 import {
   isConnectionTestable,
@@ -391,15 +394,11 @@ const impl = {
     const text = prompt.trim() || 'Say hello in one short sentence.';
     try {
       const base = (str(config, 'base_url') || 'https://api.openai.com/v1').replace(/\/$/, '');
-      const model = str(config, 'model') || 'gpt-4o-mini';
-      const res = await fetch(`${base}/chat/completions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], max_tokens: 64 }),
-      });
-      const json: any = await res.json().catch(() => ({}));
-      if (!res.ok) return { ok: false, message: json?.error?.message || `OpenAI error (HTTP ${res.status})` };
-      const reply = json?.choices?.[0]?.message?.content ?? '';
+      const resolved = await resolveOpenAiModel({ pinned: str(config, 'model'), kind: 'CHAT', fallback: SEED_DEFAULTS.CHAT });
+      const call = buildCall(base, { messages: [{ role: 'user', content: text }], max_tokens: 64 }, resolved);
+      const { res, error } = await postCall(base, apiKey, call);
+      if (!res.ok) return { ok: false, message: error || `OpenAI error (HTTP ${res.status})` };
+      const { content: reply } = await readAnswer(res, call.path);
       await touch(id);
       return { ok: true, message: 'OpenAI responded', data: reply };
     } catch (err: any) {

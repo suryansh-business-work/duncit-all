@@ -610,6 +610,7 @@
         "server/src/microservices/chat/support/supportChat.ai.ts",
         "server/src/modules/ai/agent/agent.service.ts",
         "server/src/modules/ai/askBot/askBot.service.ts",
+        "server/src/modules/ai/openaiModels/openaiModels.sync.ts",
         "server/src/services/openai/openai.client.ts"
       ],
       "fields": [
@@ -624,20 +625,22 @@
           },
           "usedIn": [
             "scripts/sync-localization.mjs",
+            "server/src/modules/ai/openaiModels/openaiModels.sync.ts",
             "server/src/services/openai/openai.client.ts"
           ]
         },
         {
           "name": "model",
-          "label": "Model (default gpt-4o-mini)",
-          "hint": "e.g. gpt-4o-mini",
+          "label": "Model",
+          "hint": "Used until a default text model is chosen under Models",
           "envKey": "OPENAI_MODEL",
-          "description": "Default GPT model when an AI Library prompt names none.",
+          "description": "The text model a fresh install starts from. Once a default is chosen in Environment, OpenAI, Models, that one runs instead.",
           "validation": {
             "type": "text"
           },
           "usedIn": [
             "scripts/sync-localization.mjs",
+            "server/src/modules/ai/openaiModels/openaiModels.sync.ts",
             "server/src/services/openai/openai.client.ts"
           ]
         },
@@ -657,6 +660,7 @@
             "server/src/microservices/chat/support/supportChat.ai.ts",
             "server/src/modules/ai/agent/agent.service.ts",
             "server/src/modules/ai/askBot/askBot.service.ts",
+            "server/src/modules/ai/openaiModels/openaiModels.sync.ts",
             "server/src/services/openai/openai.client.ts"
           ]
         }

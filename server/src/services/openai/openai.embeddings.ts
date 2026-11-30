@@ -29,7 +29,7 @@ export const EMBED_BATCH = 64;
 
 export async function openaiEmbed(req: EmbedRequest): Promise<EmbedResult> {
   const startedAt = Date.now();
-  const config = await resolveConfig(req.model);
+  const config = await resolveConfig(req.model, 'EMBEDDING');
   const apiKey = req.credentials?.apiKey || config.apiKey;
   const base = req.credentials?.base || config.base;
   const recordReq = { task: req.task, messages: [{ role: 'user' as const, content: `${req.inputs.length} text(s) to embed` }], detail: req.detail, user_id: req.user_id };

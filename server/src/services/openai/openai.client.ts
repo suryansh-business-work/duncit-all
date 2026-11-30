@@ -1,9 +1,14 @@
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { describeFetchFailure } from '@utils/outboundFetch';
-import { OPENAI_TASKS, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
+import { resolveOpenAiModel, type ResolvedModel } from '@modules/ai/openaiModels/openaiModels.resolve';
+import { SEED_DEFAULTS, type OpenAiModelKind } from '@modules/ai/openaiModels/openaiModels.types';
+import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { claudeMessages, isClaudeModel } from '@services/anthropic/anthropic.client';
+import { buildCall, postCall, readAnswer, readError, type OpenAiUsagePayload } from './openai.wire';
+
+export { readError };
 
 /**
  * The ONE place the product talks to OpenAI.
@@ -14,7 +19,9 @@ import { claudeMessages, isClaudeModel } from '@services/anthropic/anthropic.cli
  * reconstruct them. A call written around this funnel spends real money and
  * appears nowhere in the AI portal, which is the failure this exists to stop.
  *
- * Credentials come from the Tech-portal OPENAI env entry, as before — except a
+ * Credentials come from the Tech-portal OPENAI env entry. The model is the one
+ * the call pins, else the default chosen for its kind in Tech › Environment ›
+ * OpenAI › Models (see ai/openaiModels), called with the effort set there. A
  * model named `gemini-…` (set per prompt in the AI Library), which goes to
  * Google's OpenAI-compatible endpoint with the GEMINI entry's key, so a feature
  * can run on Gemini's free tier and still be counted here, and a model named
@@ -44,8 +51,10 @@ export interface OpenAiChatRequest {
   max_tokens?: number;
   /** Ask for `response_format: json_object`. */
   json?: boolean;
-  /** Pin a model instead of the configured default (vision needs gpt-4o). */
+  /** Pin a model instead of the default of the task's kind. */
   model?: string;
+  /** The reasoning effort of this one call; the model's own setting when omitted. */
+  effort?: string;
   /** Context for this one call — entity, template key, lead id … */
   detail?: string;
   user_id?: string;
@@ -67,21 +76,8 @@ export type OpenAiChatResult =
   | { ok: true; content: string; model: string; usage: OpenAiUsage }
   | { ok: false; code: OpenAiFailureCode; status: number; message: string; model: string };
 
-const DEFAULT_MODEL = 'gpt-4o-mini';
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/openai';
 const PREVIEW_LIMIT = 2000;
-
-interface OpenAiUsagePayload {
-  prompt_tokens?: number;
-  completion_tokens?: number;
-  total_tokens?: number;
-}
-
-interface OpenAiChatPayload {
-  choices?: Array<{ message?: { content?: string } }>;
-  usage?: OpenAiUsagePayload;
-  error?: { message?: string };
-}
 
 /** The provider's usage, whole, so a caller recording cost never reads an absent field. */
 const usageOf = (payload?: OpenAiUsagePayload): OpenAiUsage => ({
@@ -132,15 +128,27 @@ export function envCategoryOfModel(model: string): 'GEMINI' | 'ANTHROPIC' | 'OPE
   return isClaudeModel(model) ? 'ANTHROPIC' : 'OPENAI';
 }
 
-export async function resolveConfig(pinnedModel?: string) {
+/**
+ * What an unpinned call runs on while no default is chosen: the Tech portal
+ * entry's model for anything that answers in text, the shipped model for audio.
+ */
+function fallbackModel(kind: OpenAiModelKind, envModel: string): string {
+  if (kind === 'TRANSCRIPTION' || kind === 'SPEECH' || kind === 'EMBEDDING') return SEED_DEFAULTS[kind];
+  return envModel.trim() || SEED_DEFAULTS.CHAT;
+}
+
+/** A model of another provider: no OpenAI effort and no reasoning wire of its own here. */
+const plainModel = (model: string): ResolvedModel => ({ model, effort: '', reasoning: false, maxOutputTokens: null });
+
+export async function resolveConfig(pinnedModel?: string, kind: OpenAiModelKind = 'CHAT', effort?: string) {
   const pinned = pinnedModel?.trim() ?? '';
   if (isGeminiModel(pinned)) {
     const apiKey = await getRuntimeEnvValue('GEMINI_API_KEY');
-    return { provider: 'Gemini', apiKey: apiKey.trim(), base: GEMINI_BASE, model: pinned };
+    return { provider: 'Gemini', apiKey: apiKey.trim(), base: GEMINI_BASE, ...plainModel(pinned) };
   }
   if (isClaudeModel(pinned)) {
     const apiKey = await getRuntimeEnvValue('ANTHROPIC_API_KEY');
-    return { provider: 'Anthropic', apiKey: apiKey.trim(), base: '', model: pinned };
+    return { provider: 'Anthropic', apiKey: apiKey.trim(), base: '', ...plainModel(pinned) };
   }
   const [apiKey, baseUrl, envModel] = await Promise.all([
     getRuntimeEnvValue('OPENAI_API_KEY'),
@@ -151,16 +159,8 @@ export async function resolveConfig(pinnedModel?: string) {
     provider: 'OpenAI',
     apiKey: apiKey.trim(),
     base: (baseUrl.trim() || 'https://api.openai.com/v1').replace(/\/$/, ''),
-    model: pinnedModel || envModel.trim() || DEFAULT_MODEL,
+    ...(await resolveOpenAiModel({ pinned, kind, fallback: fallbackModel(kind, envModel), effort })),
   };
-}
-
-function buildBody(req: OpenAiChatRequest, model: string): string {
-  const body: Record<string, unknown> = { model, messages: req.messages };
-  if (req.temperature !== undefined) body.temperature = req.temperature;
-  if (req.max_tokens !== undefined) body.max_tokens = req.max_tokens;
-  if (req.json) body.response_format = { type: 'json_object' };
-  return JSON.stringify(body);
 }
 
 /* -------------------------------- recording ----------------------------- */
@@ -206,16 +206,6 @@ export function record(input: RecordInput): void {
 
 /* ---------------------------------- call -------------------------------- */
 
-export async function readError(res: Response): Promise<string> {
-  const text = await res.text().catch(() => '');
-  try {
-    const parsed = JSON.parse(text) as OpenAiChatPayload;
-    return parsed.error?.message ?? text.slice(0, 500);
-  } catch {
-    return text.slice(0, 500);
-  }
-}
-
 /** The same funnel on Claude's wire: the transport answers, the usage row is written here. */
 async function claudeChat(req: OpenAiChatRequest, apiKey: string, model: string, startedAt: number): Promise<OpenAiChatResult> {
   const out = await claudeMessages({ apiKey, model, messages: req.messages, max_tokens: req.max_tokens, json: req.json });
@@ -230,7 +220,7 @@ async function claudeChat(req: OpenAiChatRequest, apiKey: string, model: string,
 /** POST the chat completion, or describe why it never happened. */
 export async function openaiChat(req: OpenAiChatRequest): Promise<OpenAiChatResult> {
   const startedAt = Date.now();
-  const config = await resolveConfig(req.model);
+  const config = await resolveConfig(req.model, openAiTaskKind(req.task), req.effort);
   const { provider, model } = config;
   const apiKey = (provider === 'OpenAI' && req.credentials?.apiKey) || config.apiKey;
   const base = (provider === 'OpenAI' && req.credentials?.base) || config.base;
@@ -251,13 +241,10 @@ export async function openaiChat(req: OpenAiChatRequest): Promise<OpenAiChatResu
 
   if (provider === 'Anthropic') return claudeChat(req, apiKey, model, startedAt);
 
-  let res: Response;
+  const call = buildCall(base, req, config);
+  let sent: Awaited<ReturnType<typeof postCall>>;
   try {
-    res = await fetch(`${base}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: buildBody(req, model),
-    });
+    sent = await postCall(base, apiKey, call);
   } catch (err) {
     const detail = describeFetchFailure(err);
     const fallback = err instanceof Error ? err.message : `${provider} request failed`;
@@ -266,35 +253,18 @@ export async function openaiChat(req: OpenAiChatRequest): Promise<OpenAiChatResu
     return { ok: false, code: 'NETWORK', status: 0, message, model };
   }
 
+  const { res } = sent;
   if (!res.ok) {
-    const message = await readError(res);
-    record({ req, model, status: 'FAILED', httpStatus: res.status, error: message, startedAt });
-    return { ok: false, code: 'UPSTREAM', status: res.status, message, model };
+    record({ req, model, status: 'FAILED', httpStatus: res.status, error: sent.error, startedAt });
+    return { ok: false, code: 'UPSTREAM', status: res.status, message: sent.error, model };
   }
 
-  const json = (await res.json().catch(() => ({}))) as OpenAiChatPayload;
-  const content = String(json.choices?.[0]?.message?.content ?? '');
+  const { content, usage, problem } = await readAnswer(res, call.path);
+  const emptyReason = problem || 'OpenAI returned an empty response';
   // A refusal still burned tokens, so the usage is recorded either way.
   const status = content ? 'SUCCESS' : 'FAILED';
-  record({
-    req,
-    model,
-    status,
-    httpStatus: res.status,
-    usage: json.usage,
-    response: content,
-    error: content ? '' : 'OpenAI returned an empty response',
-    startedAt,
-  });
+  record({ req, model, status, httpStatus: res.status, usage, response: content, error: content ? '' : emptyReason, startedAt });
 
-  if (!content) {
-    return {
-      ok: false,
-      code: 'EMPTY',
-      status: res.status,
-      message: 'OpenAI returned an empty response',
-      model,
-    };
-  }
-  return { ok: true, content, model, usage: usageOf(json.usage) };
+  if (!content) return { ok: false, code: 'EMPTY', status: res.status, message: emptyReason, model };
+  return { ok: true, content, model, usage: usageOf(usage) };
 }

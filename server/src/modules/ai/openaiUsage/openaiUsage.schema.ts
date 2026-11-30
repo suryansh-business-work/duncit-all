@@ -74,6 +74,8 @@ export const openAiUsageTypeDefs = gql`
     model: String!
     input_per_1m: Float!
     output_per_1m: Float!
+    "LIVE (read from OpenAI's pricing), MANUAL (typed here; live prices never replace it) or SEED."
+    source: String!
     updated_at: String!
   }
 

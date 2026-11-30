@@ -91,7 +91,7 @@ describe('envEntry interactive tests', () => {
     const noKey = await envEntryService.create({ name: 'OAI2', category: 'OPENAI', config: cfg({}) }, { enforceRequired: false });
     expect((await envEntryTests.openai(noKey!.id, 'x')).ok).toBe(false);
     const ok = await envEntryService.create({ name: 'OAI3', category: 'OPENAI', config: cfg({ api_key: 'k' }) });
-    (global as any).fetch = jest.fn().mockResolvedValue({ ok: false, status: 401, json: async () => ({ error: { message: 'bad key' } }) });
+    (global as any).fetch = jest.fn().mockResolvedValue({ ok: false, status: 401, text: async () => JSON.stringify({ error: { message: 'bad key' } }) });
     const res = await envEntryTests.openai(ok!.id, 'x');
     expect(res.ok).toBe(false);
     expect(res.message).toMatch(/bad key/);

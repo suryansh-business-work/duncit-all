@@ -242,6 +242,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiPromptTypeDefs: 'ai',
   aiPromptLibraryTypeDefs: 'ai',
   openAiUsageTypeDefs: 'ai',
+  openAiModelTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
   aiOverviewTypeDefs: 'ai',
   aiMonitoringTypeDefs: 'ai',

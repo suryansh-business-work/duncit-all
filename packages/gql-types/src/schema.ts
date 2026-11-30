@@ -22752,7 +22752,7 @@ export type Mutation = {
   moderatePodContent: ModerationResult;
   /** Deep-analyses a product listing's content against community guidelines before submit. */
   moderateProductContent: ModerationResult;
-  /** Move CRM leads to another lead type (e.g. a host filed under venue leads becomes a host lead). Each lead keeps its id, contacts, status, owner, activity, call and email logs, reminders, media and Ask AI threads; fields the target type has no place for are written into its notes, and its quality score is worked out again under the target type's model. Each lead moves in its own transaction, so one failure leaves the others moved. */
+  /** Move CRM leads to another lead type (e.g. a host filed under venue leads becomes a host lead). Each lead keeps its id, contacts, status, owner, activity, call and email logs, reminders, audience lists, campaign messages, media and Ask AI threads; fields the target type has no place for are written into its notes, and its quality score is worked out again under the target type's model. Each lead moves in its own transaction, so one failure leaves the others moved. */
   moveCrmLeads: CrmLeadMoveResult;
   /**
    * Move a case to a column and a place in it: directly after after_id, or

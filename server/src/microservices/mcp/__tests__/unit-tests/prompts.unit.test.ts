@@ -122,10 +122,11 @@ describe('the prompts', () => {
     const text = prompt('move_crm_leads').render({ from: 'VENUE_LEAD', to: 'HOST_LEAD', leads: 'Clay Studio', reason: 'They host workshops' });
     const lines = text.split('\n');
     expect(lines[0]).toBe('Move Clay Studio from VENUE_LEAD to HOST_LEAD.');
-    expect(lines[1]).toContain('crm_crm_leads_to_move (entity_type VENUE_LEAD');
+    expect(lines[1]).toContain('list_crm_leads_to_move (from VENUE_LEAD, search)');
     expect(lines[2]).toBe('2. Ask me which of them to move. Never add a lead I did not pick.');
     expect(lines[3]).toContain('reason "They host workshops"');
     expect(lines[3]).toContain('mcp_confirm: true only after I say yes');
+    expect(lines[4]).toContain('its open_url');
     expect(prompt('move_crm_leads').render({})).toMatch(/^Move the leads I pick from VENUE_LEAD to HOST_LEAD\./);
     expect(prompt('move_crm_leads').render({})).not.toContain('reason "');
   });

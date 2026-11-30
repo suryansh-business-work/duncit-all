@@ -20,7 +20,7 @@ import {
   saveLeadCandidatesTool,
 } from './crm/lead-discovery.tools';
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
-import { moveCrmLeadsTool } from './crm/lead-move.tools';
+import { listCrmLeadsToMoveTool, moveCrmLeadsTool } from './crm/lead-move.tools';
 import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
@@ -53,6 +53,7 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   retryLeadSearchJobTool,
   getLeadQualitySettingsTool,
   // CRM leads filed under the wrong type: CRM › Tools › Move leads.
+  listCrmLeadsToMoveTool,
   moveCrmLeadsTool,
   // Lead Quality V2: Social Intelligence and verification diagnostics (all read-only).
   getSocialProfileIntelligenceTool,

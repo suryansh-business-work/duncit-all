@@ -27,12 +27,19 @@ const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 const ENTITY_CONSOLES = 'packages/entity-consoles/src';
 
 /**
+ * What the CRM app's own frame sends: who is signed in, the languages and their
+ * words, and Report an issue. A portal's frame sends the same from @duncit/shell,
+ * so they are no console's screens and lend its connector nothing.
+ */
+const APP_CHROME: ReadonlySet<string> = new Set(['QUERY:me', 'QUERY:publicLocales', 'QUERY:publicTranslations', 'MUTATION:submitAppFeedback']);
+
+/**
  * Each console checked: its connector, where its screens live, and a floor on
  * how many operations they send, so a source that moved cannot pass unread.
  * Left out: Developers, whose API keys are kept out of MCP, and Duncit Lite,
  * which has its own schema (lite.connector.unit.test.ts).
  */
-const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number }> = [
+const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   { connector: 'admin', sources: ['portals/admin/src'], atLeast: 50 },
   { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
   { connector: 'ai', sources: ['portals/ai/src'], atLeast: 25 },
@@ -41,7 +48,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
   { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`], atLeast: 6 },
   { connector: 'communications', sources: ['portals/communications/src'], atLeast: 30 },
-  { connector: 'crm', sources: ['portals/crm/src'], atLeast: 100 },
+  // The Duncit CRM app is the same console on a phone, so its operations count too.
+  { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src'], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
   { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
   { connector: 'finance', sources: ['portals/finance/src'], atLeast: 50 },
@@ -74,7 +82,7 @@ type RootKind = 'QUERY' | 'MUTATION';
 function sourceFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === '__tests__' ? [] : sourceFiles(full);
+    if (entry.isDirectory()) return entry.name === '__tests__' || entry.name === 'generated' ? [] : sourceFiles(full);
     return /\.tsx?$/.test(entry.name) && !/\.(test|cy)\.tsx?$/.test(entry.name) ? [full] : [];
   });
 }
@@ -96,12 +104,13 @@ function parseDocument(body: string): DocumentNode {
 }
 
 /**
- * Every gql document in a file. A `gql` written as inline code in a comment
- * (a backtick or a letter right before it) is not a template, so it is skipped.
+ * Every gql document in a file, tagged (a portal) or passed to `gql()` (the CRM
+ * app). A `gql` written as inline code in a comment (a backtick or a letter
+ * right before it) is not a template, so it is skipped.
  */
 function documentsIn(file: string): DocumentNode[] {
   const text = fs.readFileSync(file, 'utf8');
-  return [...text.matchAll(/(?<![\w`])gql`([\s\S]*?)`/g)].map((match) => parseDocument(match[1]));
+  return [...text.matchAll(/(?<![\w`])gql\(?`([\s\S]*?)`/g)].map((match) => parseDocument(match[1]));
 }
 
 /** The root fields of a document's queries and mutations, as `KIND:field`. */
@@ -120,7 +129,7 @@ const graphqlTools = new Map<string, GraphQLTool>(
 );
 const skipped = new Set<string>(catalog.skipped.map((entry) => `${entry.kind}:${entry.field}`));
 
-describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast }) => {
+describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast, chrome }) => {
   const operations = [
     ...new Set(sources.flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))),
   ].sort();
@@ -134,7 +143,7 @@ describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast
     const unreachable = operations.filter((operation) => {
       const tool = graphqlTools.get(operation);
       if (!tool) return !skipped.has(operation);
-      return !isListedOn(tool, connector);
+      return !isListedOn(tool, connector) && !chrome?.has(operation);
     });
     expect(unreachable).toEqual([]);
   });

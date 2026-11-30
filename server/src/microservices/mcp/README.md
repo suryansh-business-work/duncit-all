@@ -219,16 +219,17 @@ The Social Intelligence settings and health (`marketingSocialIntelSettings`, `sa
 
 ### Move leads (`tools/crm/lead-move.tools.ts`)
 
-CRM › Tools › Move leads (portal and app) as one tool, listed on the gateway and the `crm` connector.
+CRM › Tools › Move leads (portal and app) as two tools, listed on the gateway and the `crm` connector.
 Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 
 | Tool | Runs | Notes |
 |---|---|---|
 | `crm_wa_*` (generated) | `waContacts`, `waAddContactsToLeads`, `waUserLeads`, `waBulkUpdateLeads`, `waPreviewBroadcast`, `waCreateBroadcast`, `waSafety`, `waGatewayLogs`, … | CRM › WhatsApp. `waSendMessage`, `waCreateBroadcast`, `waSetBroadcastStatus`, `waSaveSafety`, `waAddContactsToLeads`, `waBulkUpdateLeads` and `waStartAiTagging` need `mcp_confirm`; `waMessageMedia` is not a tool. The server holds the limits, the opt-outs and the do-not-campaign flag whoever calls. |
-| `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason`. Each lead keeps its id and moves in its own transaction with its logs, reminders, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason. |
+| `list_crm_leads_to_move` | `crmLeadsToMove` | Read-only. The leads of one type to pick from: `from`, `search` (name, city, phone, email), `sort` (NEWEST / OLDEST / NAME / SCORE_DESC / SCORE_ASC), `page`, `page_size` (up to 100). No contact details; each lead has its CRM page as `open_url`. |
+| `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason` (300 characters); refused by field in the form's own words, with the API's own limits (`MOVE_LIMITS`). Each lead keeps its id and moves in its own transaction with its logs, reminders, audience lists, campaign messages, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason, and `open_url` for every lead that did not fail. |
 
-Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no contact details) or
-`search_crm_leads`. The derived `crm_move_crm_leads` needs `mcp_confirm` too.
+The derived `crm_crm_leads_to_move` and `crm_move_crm_leads` (which needs `mcp_confirm` too) stay on the
+`crm` connector. `search_crm_leads` finds leads across types.
 
 ### Uploads (`/uploads/mcp`, derived from GraphQL)
 

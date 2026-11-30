@@ -247,17 +247,17 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       { name: 'leads', description: 'Which leads: names, a search, or ids.' },
       { name: 'reason', description: 'Why they are moving (saved in each lead’s notes).' },
     ],
-    tools: ['crm_crm_leads_to_move', 'search_crm_leads', 'move_crm_leads'],
+    tools: ['list_crm_leads_to_move', 'search_crm_leads', 'move_crm_leads'],
     render: (args) => {
       const from = promptValue(args.from) ?? 'VENUE_LEAD';
       const reason = promptValue(args.reason);
       const withReason = reason ? ` and reason "${reason}"` : '';
       return lines(
         `Move ${promptValue(args.leads) ?? 'the leads I pick'} from ${from} to ${promptValue(args.to) ?? 'HOST_LEAD'}.`,
-        `1. Find them with crm_crm_leads_to_move (entity_type ${from}, query.search) and list each one: name, city, status, owner.`,
+        `1. Find them with list_crm_leads_to_move (from ${from}, search) and list each one: name, city, status, owner, quality score.`,
         '2. Ask me which of them to move. Never add a lead I did not pick.',
         `3. Call move_crm_leads with from, to, the picked lead_ids${withReason}, ${META_REASON}, and ${META_CONFIRM}: true only after I say yes.`,
-        '4. Report per lead whether it MOVED, was SKIPPED or FAILED and why, and which fields were kept in its notes (carried_fields).',
+        '4. Report per lead whether it MOVED, was SKIPPED or FAILED and why, which fields were kept in its notes (carried_fields), and its open_url.',
         DATA_RULE
       );
     },

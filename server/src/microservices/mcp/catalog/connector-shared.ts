@@ -85,6 +85,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:crmAppDownload',
       'QUERY:crmWebsitePages',
       'QUERY:leadSurvey',
+      // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
+      'QUERY:locations',
+      'MUTATION:getImagekitAuth',
       'MUTATION:crmDeleteWebsitePage',
       'MUTATION:crmFetchWebsitePageContent',
       'MUTATION:crmScrapeWebsitePages',

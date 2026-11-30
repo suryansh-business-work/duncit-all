@@ -107,7 +107,7 @@ export const MARKETING_SOCIAL_GUIDE_BUNDLE: NestedCatalogue = {
         // YouTube.
         youtubeProject:
           'In Google Cloud Console pick the project Duncit already uses. Only if there is none, ask me for the name and organisation and create one.',
-        youtubeApi: 'In APIs & Services › Library enable YouTube Data API v3.',
+        youtubeApi: 'In APIs & Services › Library enable YouTube Data API v3 and YouTube Analytics API.',
         youtubeConsent:
           'In Google Auth Platform fill in Branding (app name, support email I give you, website, privacy policy, terms, the top domain of the app domain above as an authorised domain), choose External under Audience, and add every permission listed above under Data access.',
         youtubeAudience:

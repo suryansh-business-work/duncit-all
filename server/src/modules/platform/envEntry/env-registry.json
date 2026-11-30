@@ -1886,7 +1886,7 @@
     },
     "SOCIAL_INSTAGRAM": {
       "label": "Instagram app",
-      "description": "Connect Instagram professional accounts through Facebook Login for Business (Unified login); read posts and comments; publish posts and reels",
+      "description": "Connect Instagram professional accounts through Facebook Login for Business (Unified login); read posts, comments and insights; publish posts and reels",
       "docUrl": "https://developers.facebook.com/apps/",
       "apiDocsUrl": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/",
       "usedIn": [
@@ -1925,7 +1925,7 @@
         {
           "name": "login_config_id",
           "label": "Login configuration ID",
-          "hint": "developers.facebook.com/apps → your app → Use cases → Instagram API → API setup with Unified login → Facebook Login for Business → Configurations → Configuration ID. The configuration must include the Facebook Page, its Instagram account and the messaging permissions",
+          "hint": "developers.facebook.com/apps → your app → Use cases → Instagram API → API setup with Unified login → Facebook Login for Business → Configurations → Configuration ID. The configuration must include the Facebook Page, its Instagram account and the messaging permissions. Campaign figures (views, reach, saves, follows, watch time) need instagram_manage_insights in it too; reconnect accounts after adding it",
           "envKey": "SOCIAL_INSTAGRAM_LOGIN_CONFIG_ID",
           "description": "Facebook Login for Business configuration the Instagram button Connect opens. Meta takes the permissions and the asset picker (Pages and Instagram accounts) from it; when empty, Connect asks for the default permission list instead.",
           "validation": {
@@ -1960,7 +1960,7 @@
     },
     "SOCIAL_FACEBOOK": {
       "label": "Facebook app",
-      "description": "Connect Facebook Pages (and their linked Instagram accounts) through Facebook Login for Business; read posts and comments; publish to Pages",
+      "description": "Connect Facebook Pages (and their linked Instagram accounts) through Facebook Login for Business; read posts, comments and Page insights; publish to Pages",
       "docUrl": "https://developers.facebook.com/apps/",
       "apiDocsUrl": "https://developers.facebook.com/docs/pages-api/",
       "usedIn": [
@@ -1976,7 +1976,7 @@
         {
           "name": "app_id",
           "label": "Meta App ID",
-          "hint": "developers.facebook.com/apps → your app → App settings → Basic → App ID. Posting to Pages needs pages_manage_posts under the Pages use case",
+          "hint": "developers.facebook.com/apps → your app → App settings → Basic → App ID. Posting to Pages needs pages_manage_posts under the Pages use case; campaign figures need read_insights and pages_read_engagement there",
           "envKey": "SOCIAL_FACEBOOK_APP_ID",
           "description": "Facebook app Pages are connected through.",
           "validation": {
@@ -2000,7 +2000,7 @@
         {
           "name": "login_config_id",
           "label": "Login configuration ID",
-          "hint": "developers.facebook.com/apps → your app → Use cases → Instagram API → API setup with Unified login → Facebook Login for Business → Configurations → Configuration ID. The configuration must include the Facebook Page, its Instagram account and the messaging permissions",
+          "hint": "developers.facebook.com/apps → your app → Use cases → Instagram API → API setup with Unified login → Facebook Login for Business → Configurations → Configuration ID. The configuration must include the Facebook Page, its Instagram account and the messaging permissions. Campaign figures need read_insights and pages_read_engagement in it too, and a video's figures pages_manage_engagement; reconnect Pages after adding them. Meta gives Page figures from 100 likes on",
           "envKey": "SOCIAL_FACEBOOK_LOGIN_CONFIG_ID",
           "description": "Facebook Login for Business configuration the Facebook button Connect opens. Meta takes the permissions and the asset picker (Pages and Instagram accounts) from it; when empty, Connect asks for the default permission list instead.",
           "validation": {
@@ -2035,7 +2035,7 @@
     },
     "SOCIAL_THREADS": {
       "label": "Threads app",
-      "description": "Connect Threads accounts; read posts and replies; publish threads",
+      "description": "Connect Threads accounts; read posts, replies and insights; publish threads",
       "docUrl": "https://developers.facebook.com/apps/",
       "apiDocsUrl": "https://developers.facebook.com/docs/threads/",
       "usedIn": [
@@ -2048,7 +2048,7 @@
         {
           "name": "app_id",
           "label": "Threads App ID",
-          "hint": "developers.facebook.com/apps → your Threads app → Use cases → Threads API → Settings → Threads App ID (differs from the Meta App ID). Add the server callback URL shown on the settings page under Redirect Callback URLs there",
+          "hint": "developers.facebook.com/apps → your Threads app → Use cases → Threads API → Settings → Threads App ID (differs from the Meta App ID). Add the server callback URL shown on the settings page under Redirect Callback URLs there. Campaign figures need threads_manage_insights under Use cases → Threads API → Permissions",
           "envKey": "SOCIAL_THREADS_APP_ID",
           "description": "Threads app accounts are connected through.",
           "validation": {
@@ -2085,7 +2085,7 @@
     },
     "SOCIAL_YOUTUBE": {
       "label": "YouTube app",
-      "description": "Connect YouTube channels; read videos and comments; upload videos",
+      "description": "Connect YouTube channels; read videos, comments and analytics; upload videos",
       "docUrl": "https://console.cloud.google.com/apis/credentials",
       "apiDocsUrl": "https://developers.google.com/youtube/v3/guides/uploading_a_video",
       "usedIn": [
@@ -2099,9 +2099,9 @@
         {
           "name": "client_id",
           "label": "YouTube (Google) OAuth Client ID",
-          "hint": "console.cloud.google.com → Credentials → OAuth client (Web). Enable the YouTube Data API v3 on the project",
+          "hint": "console.cloud.google.com → Credentials → OAuth client (Web). Enable the YouTube Data API v3 and the YouTube Analytics API on the project (APIs & Services → Library), and add yt-analytics.readonly to the scopes under Google Auth Platform → Data access. Reconnect channels connected before that",
           "envKey": "SOCIAL_YOUTUBE_CLIENT_ID",
-          "description": "Google OAuth client YouTube channels are connected through.",
+          "description": "Google OAuth client YouTube channels are connected through. The Data API counts views, likes and comments; the Analytics API gives campaigns their shares, watch time and subscribers gained.",
           "validation": {
             "type": "text"
           },
@@ -2124,7 +2124,7 @@
     },
     "SOCIAL_LINKEDIN": {
       "label": "LinkedIn app",
-      "description": "Connect LinkedIn Pages; read posts and comments; publish posts",
+      "description": "Connect LinkedIn Pages; read posts, comments and Page analytics; publish posts",
       "docUrl": "https://www.linkedin.com/developers/apps",
       "apiDocsUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api",
       "usedIn": [
@@ -2138,7 +2138,7 @@
         {
           "name": "client_id",
           "label": "LinkedIn Client ID",
-          "hint": "linkedin.com/developers/apps → your app → Auth. Needs the Community Management API product (read and post as company Pages)",
+          "hint": "linkedin.com/developers/apps → your app → Auth. Needs the Community Management API product (read and post as company Pages); its rw_organization_admin scope opens the analytics campaigns read. The Development tier allows 500 calls a day",
           "envKey": "SOCIAL_LINKEDIN_CLIENT_ID",
           "description": "LinkedIn app company Pages are connected through.",
           "validation": {
@@ -2162,9 +2162,9 @@
         {
           "name": "api_version",
           "label": "LinkedIn API Version (optional)",
-          "hint": "YYYYMM, e.g. 202509 — LinkedIn retires a version after a year; default 202509",
+          "hint": "YYYYMM, e.g. 202611 — LinkedIn retires a version after a year (202509 went on 15 September 2026); default 202611",
           "envKey": "SOCIAL_LINKEDIN_API_VERSION",
-          "description": "LinkedIn API version (YYYYMM) every call is pinned to.",
+          "description": "LinkedIn API version (YYYYMM) every call is pinned to. LinkedIn refuses a retired one, and nothing can be posted or read until it is raised.",
           "validation": {
             "type": "text"
           },
@@ -2174,7 +2174,7 @@
     },
     "SOCIAL_X": {
       "label": "X app",
-      "description": "Connect X profiles; read posts and replies; publish posts",
+      "description": "Connect X profiles; read posts, replies and post metrics; publish posts",
       "docUrl": "https://developer.x.com/en/portal/dashboard",
       "apiDocsUrl": "https://docs.x.com/x-api/posts/creation-of-a-post",
       "usedIn": [
@@ -2188,7 +2188,7 @@
         {
           "name": "client_id",
           "label": "X OAuth 2.0 Client ID",
-          "hint": "developer.x.com → your project app → Keys and tokens → OAuth 2.0 Client ID. User authentication: Read and write, Type of App: Web App (confidential client)",
+          "hint": "developer.x.com → your project app → Keys and tokens → OAuth 2.0 Client ID. User authentication: Read and write, Type of App: Web App (confidential client). Posting and reading a post's figures use API credits; link and profile clicks are given for the first 30 days",
           "envKey": "SOCIAL_X_CLIENT_ID",
           "description": "X OAuth 2.0 client profiles are connected through.",
           "validation": {

@@ -657,7 +657,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       hintThreadsSetup:
         'Threads API: the Threads profile signs in directly, with the Threads App ID and Secret from Use cases › Threads API › Settings (not the Meta App ID). Add the redirect URL below under Redirect Callback URLs there. Posting needs threads_content_publish; replies need threads_manage_replies and threads_read_replies.',
       hintYoutube:
-        'A Google OAuth client (Web) on a project with the YouTube Data API v3 enabled. Uploads need the youtube.upload scope on the consent screen.',
+        'A Google OAuth client (Web) on a project with the YouTube Data API v3 and the YouTube Analytics API enabled. Uploads need the youtube.upload scope on the consent screen, campaign figures yt-analytics.readonly.',
       hintLinkedin: 'A LinkedIn app with the Community Management API product: reads and posts as company Pages.',
       hintX: 'An X developer app with OAuth 2.0 and read and write access. Publishing needs a paid API tier.',
       hintSerper: 'Google results for research and lead discovery through serper.dev. The free credit is a one-off allowance, not monthly.',

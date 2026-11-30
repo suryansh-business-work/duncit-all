@@ -69,6 +69,8 @@ interface ClaimedPost extends PostOptionsDoc {
   targets: Target[];
   /** The approval run this post waited on, '' when it needed none. */
   approval_run_id?: string;
+  /** The social campaign it belongs to; absent on a post stored before campaigns, '' on any other post. */
+  campaign_id?: string;
 }
 
 /** What a decision handler needs of the post a run waited on. */
@@ -253,7 +255,7 @@ async function publishAsRun(post: ClaimedPost, trigger: 'SCHEDULE' | 'USER', act
       name: runName(post),
       trigger,
       actor,
-      links: { post_id: String(post._id) },
+      links: { post_id: String(post._id), ...(post.campaign_id ? { campaign_id: post.campaign_id } : {}) },
       parent_run_id: post.approval_run_id || undefined,
     },
     (run) => publishClaimed(post, run)

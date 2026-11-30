@@ -157,6 +157,7 @@ export const podPromoService = {
     return {
       pod_id: made.data.id,
       pod_title: made.data.title,
+      pod_url: made.data.url,
       banner_url: made.slides[0]?.url ?? '',
       banner_style: made.size,
       style: made.style,

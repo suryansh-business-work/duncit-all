@@ -559,6 +559,11 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.socialSettings.linkDmsToLeadsHint": [
     "When someone in Instagram Leads or a Sequence writes in, the lead is marked Replied and its sequence stops.",
   ],
+  // Campaigns read a channel's figures from the YouTube Analytics API.
+  "marketing.socialGuide.prompt.youtubeApi": ["In APIs & Services › Library enable YouTube Data API v3."],
+  "marketing.integrations.hintYoutube": [
+    "A Google OAuth client (Web) on a project with the YouTube Data API v3 enabled. Uploads need the youtube.upload scope on the consent screen.",
+  ],
   // The connected accounts moved from Social media to Settings.
   "marketing.integrations.multipleApps": [
     "Need accounts from another business or brand? Add another entry here with that app’s keys and test it. Social media › Accounts then asks which app to connect through, and those accounts post and message through that app.",

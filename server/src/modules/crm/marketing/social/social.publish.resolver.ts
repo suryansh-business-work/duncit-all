@@ -1,17 +1,16 @@
 import type { AuthUser, GraphQLContext } from '@context';
 import { hasRole, requireRole } from '@middleware/rbac';
+import { PUBLISH_ROLES } from './social.publish.roles';
 import { socialPublishService, type ScheduledPostInput, type SocialQueueView } from './social.publish.service';
 import { socialIdeasService, type SocialIdeasInput } from './social.ideas';
 import type { SocialIdeaStatus, SocialPlatform } from './social.types';
 
-/** Who may send a post out without anyone else's yes. */
-const ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'MARKETING_MANAGER'];
 /** An editor writes, schedules and retries posts too — each send goes through approval. */
-const EDITOR_ROLES = [...ROLES, 'MARKETING_EDITOR'];
+const EDITOR_ROLES = [...PUBLISH_ROLES, 'MARKETING_EDITOR'];
 
 /** An editor's post always waits for a manager; a manager's waits only when they asked. */
 const asSubmitted = (user: AuthUser, input: ScheduledPostInput): ScheduledPostInput =>
-  hasRole(user, ROLES) ? input : { ...input, needs_approval: true };
+  hasRole(user, PUBLISH_ROLES) ? input : { ...input, needs_approval: true };
 
 type Ctx = GraphQLContext;
 type IdArgs = { id: string };
@@ -51,7 +50,7 @@ export const socialPublishResolvers = {
       return socialPublishService.remove(args.id);
     },
     shareScheduledSocialPostNow: (_p: unknown, args: IdArgs, ctx: Ctx) => {
-      const user = requireRole(ctx, ROLES);
+      const user = requireRole(ctx, PUBLISH_ROLES);
       return socialPublishService.shareNow(args.id, user.id);
     },
     retryScheduledSocialPost: (_p: unknown, args: IdArgs, ctx: Ctx) => {

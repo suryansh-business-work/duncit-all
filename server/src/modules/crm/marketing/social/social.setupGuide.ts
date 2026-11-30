@@ -18,8 +18,8 @@ import type { SocialProvider } from './social.types';
  * No stored key is read: a guide says what to fill in, never what is filled in.
  */
 
-/** Messenger and the Page's webhook subscription need these beside the login's own list, on the Login configuration. */
-const META_CONFIG_EXTRAS = ['pages_messaging', 'pages_manage_metadata'];
+/** Messenger, the Page's webhook subscription and a Page video's figures need these beside the login's own list, on the Login configuration. */
+const META_CONFIG_EXTRAS = ['pages_messaging', 'pages_manage_metadata', 'pages_manage_engagement'];
 const META_PERMISSIONS = [...META_LOGIN_SCOPES, ...META_CONFIG_EXTRAS];
 
 const PERMISSIONS: Readonly<Record<SocialProvider, readonly string[]>> = {

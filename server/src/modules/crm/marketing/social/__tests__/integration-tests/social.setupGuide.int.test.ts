@@ -49,11 +49,20 @@ describe('socialSetupGuide', () => {
     expect(found.docs_url).toMatch(/^https:\/\//);
   });
 
-  it('adds to Meta’s list what direct messages and the Page webhook need on the Login configuration', async () => {
+  it('adds to Meta’s list what direct messages, the Page webhook and a video’s figures need on the Login configuration', async () => {
     const { permissions } = await guide('FACEBOOK');
-    expect(permissions).toEqual([...META_LOGIN_SCOPES, 'pages_messaging', 'pages_manage_metadata']);
+    expect(permissions).toEqual([...META_LOGIN_SCOPES, 'pages_messaging', 'pages_manage_metadata', 'pages_manage_engagement']);
     expect(permissions).toEqual(expect.arrayContaining([DM_PERMISSION.INSTAGRAM, DM_PERMISSION.FACEBOOK]));
     expect((await guide('INSTAGRAM')).permissions).toEqual(permissions);
+  });
+
+  it('asks for what the networks’ own figures need', async () => {
+    const of = async (provider: SocialProvider) => (await guide(provider)).permissions;
+    expect(await of('INSTAGRAM')).toEqual(expect.arrayContaining(['instagram_manage_insights', 'read_insights']));
+    expect(await of('THREADS')).toContain('threads_manage_insights');
+    expect(await of('YOUTUBE')).toContain('https://www.googleapis.com/auth/yt-analytics.readonly');
+    expect(await of('LINKEDIN')).toContain('rw_organization_admin');
+    expect(await of('X')).toContain('tweet.read');
   });
 
   it('gives the webhook only to the networks that have one', async () => {

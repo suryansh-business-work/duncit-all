@@ -25,6 +25,8 @@ import {
  *
  * `youtube.force-ssl` is the scope Google lists for reading comment threads
  * with a user token; `youtube.readonly` covers the channel and video reads.
+ * `yt-analytics.readonly` opens the YouTube Analytics API a campaign's figures
+ * come from; a channel connected without it works as it did, with fewer of them.
  * `access_type=offline` + `prompt=consent` are what guarantee a refresh token,
  * so the channel keeps syncing after the one-hour access token lapses.
  */
@@ -55,9 +57,11 @@ export async function probeYouTubeApp(creds: SocialAppCredentials): Promise<Prob
     ? { ok: true, message: 'Google accepted the YouTube OAuth Client ID and Secret' }
     : { ok: false, message: `Google rejected the Client ID or Secret (${detail})` };
 }
+export const YOUTUBE_ANALYTICS_SCOPE = 'https://www.googleapis.com/auth/yt-analytics.readonly';
 export const YOUTUBE_SCOPES = [
   'https://www.googleapis.com/auth/youtube.readonly',
   'https://www.googleapis.com/auth/youtube.force-ssl',
+  YOUTUBE_ANALYTICS_SCOPE,
 ];
 
 interface TokenResponse {

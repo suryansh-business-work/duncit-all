@@ -7,6 +7,8 @@ import { SocialIdeaModel, SocialScheduledPostModel } from './social.publish.mode
 import { publishContent, publishProblems } from './social.rules';
 import { postTitle, publishNow, requeueFailed } from './social.publisher';
 import type { PublishContent, PublishMedia, SocialMediaType, SocialPlatform, SocialPublishStatus } from './social.types';
+import { trackedInput } from '../campaigns/social/social.links';
+import { MarketingSocialCampaignModel } from '../campaigns/social/socialCampaign.model';
 import { cancelRun, startRun, userActor } from '../runs/marketingRun.service';
 import { normalizeCollaborators } from './social.collaborators';
 import { mediaReachProblems } from './social.media.check';
@@ -40,6 +42,8 @@ export interface ScheduledPostInput extends PostOptionsInput {
   reel_project_id?: string | null;
   /** The pod a Pod promotion made this post for. */
   pod_id?: string | null;
+  /** The social campaign this post belongs to. */
+  campaign_id?: string | null;
   /** Instagram usernames to invite; dropped when no Instagram account is picked. */
   collaborators?: string[] | null;
   /** With SCHEDULE or NOW, parks the post as PENDING_APPROVAL and opens an approval run. */
@@ -53,6 +57,7 @@ const PAST_GRACE_MS = 60_000;
 const LIST_LIMIT = 200;
 const CALENDAR_LIMIT = 1000;
 const EDITABLE = new Set<string>(['DRAFT', 'PENDING_APPROVAL', 'SCHEDULED']);
+const WAITING = new Set<string>(['PENDING_APPROVAL', 'SCHEDULED']);
 const RETRYABLE = new Set<string>(['FAILED', 'PARTIAL']);
 
 const VIEWS: Record<SocialQueueView, { filter: Record<string, unknown>; sort: Record<string, 1 | -1> }> = {
@@ -95,6 +100,13 @@ function reelLinkOf(input: ScheduledPostInput): string {
 function podLinkOf(input: ScheduledPostInput): string {
   const id = (input.pod_id ?? '').trim();
   if (id && !isValidObjectId(id)) badInput('That pod link is not valid.');
+  return id;
+}
+
+/** The social campaign this post belongs to, checked: its links are made in that campaign's name. */
+async function campaignLinkOf(input: ScheduledPostInput): Promise<string> {
+  const id = (input.campaign_id ?? '').trim();
+  if (id && !(await MarketingSocialCampaignModel.exists({ campaign_id: id }))) badInput('That campaign link is not valid.');
   return id;
 }
 
@@ -142,7 +154,20 @@ async function accountNames(ids: string[]): Promise<Map<string, string>> {
   return new Map(accounts.map((account) => [String(account._id), account.name ?? '']));
 }
 
-const pub = (o: any, names: Map<string, string>) => ({
+/** The campaign a post is part of, as its card names it. */
+interface PostCampaign {
+  id: string;
+  channel: SocialPlatform;
+  name: string;
+}
+
+async function campaignsOf(docs: readonly { campaign_id?: string | null }[]): Promise<Map<string, PostCampaign>> {
+  const ids = [...new Set(docs.flatMap((doc) => doc.campaign_id || []))];
+  const campaigns = ids.length > 0 ? await MarketingSocialCampaignModel.find({ campaign_id: { $in: ids } }).select('campaign_id channel name').lean() : [];
+  return new Map(campaigns.map(({ campaign_id, channel, name }) => [campaign_id, { id: campaign_id, channel, name }]));
+}
+
+const pub = (o: any, names: Map<string, string>, campaigns: Map<string, PostCampaign>) => ({
   id: String(o._id),
   text: o.text ?? '',
   media: (o.media ?? []).map((m: PublishMedia) => ({ url: m.url, type: m.type, width: m.width ?? null, height: m.height ?? null, duration_s: m.duration_s ?? null })),
@@ -154,6 +179,8 @@ const pub = (o: any, names: Map<string, string>) => ({
   idea_id: o.idea_id ?? '',
   reel_project_id: o.reel_project_id ?? '',
   pod_id: o.pod_id ?? '',
+  campaign_id: o.campaign_id ?? '',
+  campaign: campaigns.get(o.campaign_id) ?? null,
   collaborators: o.collaborators ?? [],
   ...pubOptions(o),
   needs_approval: !!o.needs_approval,
@@ -174,8 +201,8 @@ const pub = (o: any, names: Map<string, string>) => ({
 });
 
 async function pubMany(docs: any[]) {
-  const names = await accountNames(docs.flatMap((doc) => (doc.targets ?? []).map((t: any) => t.account_id)));
-  return docs.map((doc) => pub(doc, names));
+  const [names, campaigns] = await Promise.all([accountNames(docs.flatMap((doc) => (doc.targets ?? []).map((t: any) => t.account_id))), campaignsOf(docs)]);
+  return docs.map((doc) => pub(doc, names, campaigns));
 }
 
 async function loadPost(id: string) {
@@ -199,7 +226,7 @@ async function openApproval(doc: PostDoc, userId: string): Promise<string> {
     name: `Approve "${postTitle(doc.text)}" for ${count} network${count === 1 ? '' : 's'}`,
     trigger: 'USER',
     actor: await userActor({ id: userId }),
-    links: { post_id: String(doc._id) },
+    links: { post_id: String(doc._id), ...(doc.campaign_id ? { campaign_id: doc.campaign_id } : {}) },
     approval_required: true,
   });
 }
@@ -247,7 +274,9 @@ export const socialPublishService = {
     return (await pubMany([doc.toObject()]))[0];
   },
 
-  async create(input: ScheduledPostInput, userId: string) {
+  async create(raw: ScheduledPostInput, userId: string) {
+    const campaign_id = await campaignLinkOf(raw);
+    const input = await trackedInput(raw, campaign_id, userId);
     const content = toContent(input);
     const reel_project_id = reelLinkOf(input);
     const targets = await buildTargets(input, content);
@@ -259,6 +288,7 @@ export const socialPublishService = {
       idea_id: input.idea_id ?? '',
       reel_project_id,
       pod_id: podLinkOf(input),
+      campaign_id,
       collaborators: collaboratorsFor(input, targets),
       ...storedOptions(input, targets.map((target) => target.platform)),
       needs_approval: !!input.needs_approval,
@@ -277,9 +307,12 @@ export const socialPublishService = {
    * approval, or becomes a plain scheduled post or draft if not. A reviewer's
    * note stays on a draft until the post is submitted again.
    */
-  async update(id: string, input: ScheduledPostInput, userId: string) {
+  async update(id: string, raw: ScheduledPostInput, userId: string) {
     const doc = await loadPost(id);
     if (!EDITABLE.has(doc.status)) badInput('Only a draft, a scheduled post or one waiting for approval can be edited.');
+    // Like the pod link: an edit from the composer does not carry it.
+    const campaign_id = raw.campaign_id === undefined ? doc.campaign_id : await campaignLinkOf(raw);
+    const input = await trackedInput(raw, campaign_id, userId);
     const content = toContent(input);
     const reel_project_id = reelLinkOf(input);
     const targets = await buildTargets(input, content);
@@ -293,6 +326,7 @@ export const socialPublishService = {
       reel_project_id,
       // An edit from the composer does not carry the pod link; it keeps the one it had.
       pod_id: input.pod_id === undefined ? doc.pod_id : podLinkOf(input),
+      campaign_id,
       collaborators: collaboratorsFor(input, targets),
       ...storedOptions(input, targets.map((target) => target.platform)),
       needs_approval: !!input.needs_approval,
@@ -303,6 +337,43 @@ export const socialPublishService = {
     await doc.save();
     await dispatch(doc, input, userId);
     return (await pubMany([doc.toObject()]))[0];
+  },
+
+  /** Everything a save would refuse, found without saving: a campaign checks each of its posts before the first goes out. */
+  async check(raw: ScheduledPostInput, userId: string): Promise<void> {
+    const input = await trackedInput(raw, await campaignLinkOf(raw), userId);
+    reelLinkOf(input);
+    podLinkOf(input);
+    timingFor(input);
+    await buildTargets(input, toContent(input));
+  },
+
+  /** A social campaign's posts, oldest first. */
+  async ofCampaign(campaignId: string) {
+    return pubMany(await SocialScheduledPostModel.find({ campaign_id: campaignId }).sort({ _id: 1 }).limit(LIST_LIMIT).lean());
+  },
+
+  /**
+   * Take a waiting post back before it goes out: a draft again, with its
+   * approval closed. One that is out somewhere, and waits only to try the rest
+   * again, ends as it is. False when it was not waiting any more.
+   */
+  async withdraw(id: string, userId: string): Promise<boolean> {
+    const doc = await loadPost(id);
+    if (!WAITING.has(doc.status)) return false;
+    const out = doc.targets.some((target) => target.status === 'PUBLISHED');
+    const change = out
+      ? { status: 'PARTIAL', 'targets.$[t].status': 'FAILED', 'targets.$[t].error': 'Called off before it was tried again.' }
+      : { status: 'DRAFT', scheduled_at: null, approval_run_id: '' };
+    // Filtered by how it stood when it was read: one the publisher has claimed since is left to it.
+    const taken = await SocialScheduledPostModel.updateOne(
+      { _id: doc._id, status: doc.status },
+      { $set: { ...change, updated_by: userId } },
+      out ? { arrayFilters: [{ 't.status': 'PENDING' }] } : {}
+    );
+    if (taken.modifiedCount === 0) return false;
+    if (doc.status === 'PENDING_APPROVAL') await closeApproval(doc.approval_run_id, id);
+    return true;
   },
 
   /** Removes it from Duncit only — a post already out stays on the network. */

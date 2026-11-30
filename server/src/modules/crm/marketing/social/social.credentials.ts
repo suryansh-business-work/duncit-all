@@ -53,14 +53,15 @@ export const APP_FIELDS: Record<SocialProvider, AppFields> = {
     version: { field: 'graph_version', fallback: 'v1.0' },
   },
   YOUTUBE: { label: 'YouTube', category: 'SOCIAL_YOUTUBE', id: 'client_id', secret: 'client_secret' },
-  // LinkedIn sunsets an API version about a year after release; it is bumped
-  // from the settings page rather than waiting on a deploy.
+  // LinkedIn sunsets an API version about a year after release (202509 went on
+  // 15 September 2026); it is bumped from the settings page rather than waiting
+  // on a deploy.
   LINKEDIN: {
     label: 'LinkedIn',
     category: 'SOCIAL_LINKEDIN',
     id: 'client_id',
     secret: 'client_secret',
-    version: { field: 'api_version', fallback: '202509' },
+    version: { field: 'api_version', fallback: '202611' },
   },
   X: { label: 'X', category: 'SOCIAL_X', id: 'client_id', secret: 'client_secret' },
 };

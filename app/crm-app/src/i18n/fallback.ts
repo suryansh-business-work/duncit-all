@@ -1,4 +1,5 @@
 import {
+  CAMPAIGN_HISTORY_BUNDLE,
   CRM_APP_BUNDLE,
   CRM_BUNDLE,
   CRM_WA_BUNDLE,
@@ -29,6 +30,7 @@ const session = SESSION_BUNDLE.session as NestedCatalogue;
 export const CRM_FALLBACK: NestedCatalogue = {
   ...CRM_APP_BUNDLE,
   ...CRM_BUNDLE,
+  ...CAMPAIGN_HISTORY_BUNDLE,
   ...CRM_WA_BUNDLE,
   ...CRM_WA_GEN_BUNDLE,
   ...CRM_WA_LEADS_BUNDLE,

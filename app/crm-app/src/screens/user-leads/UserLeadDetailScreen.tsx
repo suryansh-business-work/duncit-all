@@ -22,6 +22,7 @@ import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useReturnFocus } from '@/hooks/useReturnFocus';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
+import { CampaignsPane } from '@/screens/campaigns/CampaignsPane';
 import { SocialChats } from '@/screens/lead/tabs/chats/SocialChats';
 import { WaChat } from '@/screens/wa/chat/WaChat';
 import { gqlRequest } from '@/services/graphql.client';
@@ -36,6 +37,7 @@ const TABS = [
   { key: 'overview', labelKey: 'crmWaLeads.detail.tabOverview' },
   { key: 'messages', labelKey: 'crmWaLeads.detail.messages' },
   { key: 'insight', labelKey: 'crmWaLeads.detail.tabInsight' },
+  { key: 'campaigns', labelKey: 'crm.common.campaigns' },
   { key: 'edit', labelKey: 'shell.common.edit' },
   { key: 'chats', labelKey: 'socialChats.tab' },
 ] as const;
@@ -107,6 +109,9 @@ function LeadBody({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
             setTab('messages');
           }}
         />
+      ) : null}
+      {tab === 'campaigns' ? (
+        <CampaignsPane person={{ lead_type: 'WA_USER_LEAD', lead_id: lead.id }} />
       ) : null}
       {tab === 'edit' ? <EditTab lead={lead} onChanged={onChanged} /> : null}
       {tab === 'chats' ? (

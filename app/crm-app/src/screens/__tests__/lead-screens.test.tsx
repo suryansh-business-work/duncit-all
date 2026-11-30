@@ -108,6 +108,7 @@ describe('LeadDetailScreen', () => {
         'linked-hosts',
         'custom-fields',
         'manual-logs',
+        'campaigns',
         'communications',
         'chats',
         'ask-ai',

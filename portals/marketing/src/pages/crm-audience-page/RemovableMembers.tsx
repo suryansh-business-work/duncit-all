@@ -59,9 +59,9 @@ export default function RemovableMembers({ listId }: Readonly<{ listId: string }
       setReload((value) => value + 1);
       // The list's header and counts are other queries of this page.
       await client.refetchQueries({ include: 'active' });
-    } catch (caught) {
-      logs.portal.marketing.error('CrmAudienceMembers', 'remove', { error: caught });
-      setError(parseApiError(caught, t('marketing.crmAudience.remove.failed')));
+    } catch (error_) {
+      logs.portal.marketing.error('CrmAudienceMembers', 'remove', { error: error_ });
+      setError(parseApiError(error_, t('marketing.crmAudience.remove.failed')));
     }
   };
 

@@ -79,7 +79,7 @@ describe('removing leads from a CRM audience', () => {
 
     await expect(removeAudienceMembers(listId, { all_matching: true }, 3, 'u1')).rejects.toMatchObject(badInput);
 
-    expect((await names(listId)).length).toBe(4);
+    expect(await names(listId)).toHaveLength(4);
   });
 
   it.each([
@@ -94,7 +94,7 @@ describe('removing leads from a CRM audience', () => {
     const { listId } = await seed();
 
     await expect(removeAudienceMembers(listId, selection, 1, 'u1')).rejects.toMatchObject(badInput);
-    expect((await names(listId)).length).toBe(4);
+    expect(await names(listId)).toHaveLength(4);
   });
 
   it('refuses a fixed list, an in-app list and a list that is gone', async () => {

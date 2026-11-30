@@ -8,6 +8,8 @@ import { Route } from 'react-router';
 import { OfferDashboardPage, OfferPage, OfferPodsPage, OffersPage } from '../../src/pages/commission-offers';
 import {
   ADD_COMMISSION_OFFER_MEMBERS,
+  COMMISSION_OFFER,
+  COMMISSION_OFFER_GROUPS,
   CREATE_COMMISSION_OFFER,
   DELETE_COMMISSION_OFFER,
   REMOVE_COMMISSION_OFFER_MEMBER,
@@ -34,7 +36,12 @@ import {
   writeMock,
 } from '../mocks/commission-offer.mock';
 
-/** What a confirmation answers — declined in one test. */
+/** What a slice's tooltip is drawn with. */
+interface DoughnutOptions {
+  plugins: { tooltip: { callbacks: { label: (item: { label: string; raw: number }) => string } } };
+}
+
+/** What a confirmation answers — declined where a test says so. */
 const confirmAnswer = vi.hoisted(() => ({ value: true }));
 vi.mock('@duncit/dialogs', async (orig) => ({
   ...(await orig<object>()),
@@ -50,13 +57,20 @@ vi.mock('react-chartjs-2', () => ({
       ))}
     </div>
   ),
-  Doughnut: ({ data }: { data: { labels: string[]; datasets: { data: number[] }[] } }) => (
-    <span data-testid="doughnut">{data.labels.map((label, i) => `${label}=${data.datasets[0].data[i]}`).join(' ')}</span>
+  Doughnut: ({ data, options }: { data: { labels: string[]; datasets: { data: number[] }[] }; options: DoughnutOptions }) => (
+    <div>
+      <span data-testid="doughnut">{data.labels.map((label, i) => `${label}=${data.datasets[0].data[i]}`).join(' ')}</span>
+      <span data-testid="doughnut-tip">{options.plugins.tooltip.callbacks.label({ label: data.labels[0], raw: data.datasets[0].data[0] })}</span>
+    </div>
   ),
 }));
 
 // Under coverage a page with three tables renders slowly.
 configure({ asyncUtilTimeout: 5000 });
+
+const SAVE_ERROR = 'This could not be saved. Please try again.';
+const GROUPS_ERROR = 'The groups could not be loaded. Close this and try again.';
+const RETRY = 'Try again';
 
 const asWriter = () => {
   userContextControls.user = { roles: ['LOYALTY_MANAGER'] };
@@ -268,6 +282,101 @@ describe('OfferPage', { timeout: 20_000 }, () => {
     expect(screen.queryByTestId('cell-offer_name')).toBeNull();
   });
 
+  it('deletes nothing when the question is answered no', async () => {
+    asWriter();
+    confirmAnswer.value = false;
+    page('off-1', [offerMock()]);
+    await clickWhenReady('offer-delete');
+    await waitFor(() => expect(screen.getByTestId('offer-delete')).toBeEnabled());
+    expect(screen.queryByTestId('offers-list')).toBeNull();
+    expect(notifySuccess).not.toHaveBeenCalled();
+  });
+
+  it('keeps a running campaign running when ending it is declined', async () => {
+    asWriter();
+    confirmAnswer.value = false;
+    page('off-1', [offerMock(makeOffer({ status: 'ACTIVE', state: 'RUNNING' }))]);
+    await clickWhenReady('offer-end');
+    await waitFor(() => expect(screen.getByTestId('offer-end')).toBeEnabled());
+    expect(screen.getByText('Running')).toBeInTheDocument();
+    expect(notifySuccess).not.toHaveBeenCalled();
+  });
+
+  it('goes back to the list from a new offer that is not kept', async () => {
+    asWriter();
+    page('new', []);
+    expect(await screen.findByRole('heading', { name: 'New commission offer' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(await screen.findByTestId('offers-list')).toBeInTheDocument();
+  });
+
+  it('stays on the form when the saved offer does not come back', async () => {
+    asWriter();
+    page('new', [
+      {
+        request: { query: CREATE_COMMISSION_OFFER, variables: (vars: { input: { name: string } }) => vars.input.name === 'Lost' },
+        result: { data: null },
+      },
+    ]);
+    expect(await screen.findByRole('heading', { name: 'New commission offer' })).toBeInTheDocument();
+    typeName('Lost');
+    fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2030-12-01T06:00:00.000Z' } });
+    fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2030-12-20T06:00:00.000Z' } });
+    fireEvent.click(screen.getByTestId('offer-save'));
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalled());
+    expect(screen.getByRole('heading', { name: 'New commission offer' })).toBeInTheDocument();
+  });
+
+  it('says a change was not saved when the connection drops, in the form and on a member', async () => {
+    asWriter();
+    const offer = makeOffer({ status: 'ACTIVE', state: 'RUNNING' });
+    tableControls.rowsByKey = { commissionOfferMembersTable: [makeMember()] };
+    const input = { ...toOfferInput(toOfferValues(offer), offer), name: 'Renamed' };
+    page('off-1', [
+      offerMock(offer),
+      { request: { query: UPDATE_COMMISSION_OFFER, variables: { id: 'off-1', input } }, error: new Error('') },
+      { request: { query: RESEND_COMMISSION_OFFER_MESSAGES, variables: { member_id: 'mem-1' } }, error: new Error('') },
+    ]);
+    expect(await screen.findByRole('heading', { name: 'Diwali zero commission' })).toBeInTheDocument();
+    typeName('Renamed');
+    await clickWhenReady('offer-save');
+    expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Send the messages to Asha Host again' }));
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith(SAVE_ERROR));
+  });
+
+  it('says the groups could not be read, and counts nobody when an add answers nothing', async () => {
+    asWriter();
+    const input = { groups: ['ALL_HOSTS'], audience_list_ids: [], host_user_ids: [], venue_ids: [] };
+    page('off-1', [
+      offerMock(),
+      { request: { query: COMMISSION_OFFER_GROUPS }, error: new Error('down') },
+      offerGroupsMock(),
+      { request: { query: ADD_COMMISSION_OFFER_MEMBERS, variables: { id: 'off-1', input } }, result: { data: null } },
+    ]);
+    fireEvent.click(await screen.findByTestId('offer-add-members'));
+    expect(await screen.findByText(GROUPS_ERROR)).toBeInTheDocument();
+    fireEvent.click(within(screen.getByTestId('add-members-form')).getByText('Cancel'));
+    await waitFor(() => expect(screen.queryByTestId('add-members-form')).toBeNull());
+    await clickWhenReady('offer-add-members');
+    fireEvent.click(await screen.findByLabelText('All hosts (12)'));
+    await clickWhenReady('add-members-confirm');
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('0 added, out of 0 matched'));
+  });
+
+  it('reads the campaign again when the first read fails', async () => {
+    asWriter();
+    const failed = { request: { query: COMMISSION_OFFER, variables: { id: 'off-1' } }, error: new Error('down') };
+    page('off-1', [failed, offerMock()]);
+    fireEvent.click(await screen.findByRole('button', { name: RETRY }));
+    expect(await screen.findByRole('heading', { name: 'Diwali zero commission' })).toBeInTheDocument();
+  });
+
+  it('has no campaign to show at an address without one', async () => {
+    renderWithProviders(<OfferPage />, { mocks: [], path: '/commission-offers', entry: '/commission-offers' });
+    expect(await screen.findByText('This record does not exist, or it was removed.')).toBeInTheDocument();
+  });
+
   it('says so when the campaign is gone', async () => {
     renderWithProviders(<OfferPage />, {
       mocks: [offerMissingMock('gone')],
@@ -312,9 +421,16 @@ describe('OfferDashboardPage', () => {
     expect(screen.getByTestId('bar-Pods')).toHaveTextContent('0,6');
     // A charge that grew because another was waived is not money given up.
     expect(screen.getByTestId('doughnut')).toHaveTextContent('Platform fee=2400 Host commission=4000 Venue commission=0 Club admin cut=900');
+    expect(screen.getByTestId('doughnut-tip')).toHaveTextContent('Platform fee: ₹2,400');
     expect(screen.getByText('1. Diwali zero commission')).toHaveAttribute('href', '/commission-offers/off-1');
     expect(screen.getByText(/Running · No commission · 4 of 10 used it \(40%\) · 6 pods · ₹6,400 not earned/)).toBeInTheDocument();
     expect(screen.getByText('2. Arena')).toBeInTheDocument();
+  });
+
+  it('ranks a member with no name left by their id', async () => {
+    const stats = makeStats({ top_members: [{ ...makeStats().top_members[0], name: '' }] });
+    renderWithProviders(<OfferDashboardPage />, { mocks: [layout, offerCurrencyMock(), offerStatsMock({ offer_id: null, months: 12 }, stats)], path: '/', entry: '/' });
+    expect(await screen.findByText('1. u1')).toBeInTheDocument();
   });
 
   it('says when nothing was given yet, and when it could not be read', async () => {

@@ -178,7 +178,7 @@ async function messageGroup(offer: ICommissionOffer, group: Group, facts: SendFa
     ...finalStates(offer, group, outcomeStates(outcome, !!facts.user?.auth?.email)),
   };
   const finished = Object.values(states).every((state) => state !== 'FAILED');
-  const reasons = [states.whatsapp_state === 'FAILED' ? outcome.wa.reason : '', states.email_state === 'FAILED' ? (outcome.mail?.reason ?? '') : ''];
+  const reasons = [states.whatsapp_state === 'FAILED' ? outcome.wa.reason : '', states.email_state === 'FAILED' ? outcome.mail?.reason : ''];
   await CommissionOfferMemberModel.updateMany(
     { _id: { $in: ids } },
     {
@@ -195,7 +195,7 @@ async function venueNames(members: readonly ICommissionOfferMember[]): Promise<M
   const ids = members.map((m) => m.venue_id).filter((id): id is Types.ObjectId => !!id);
   if (ids.length === 0) return new Map();
   const venues = await VenueModel.find({ _id: { $in: ids } }).select('venue_name').lean();
-  return new Map(venues.map((venue) => [String(venue._id), venue.venue_name ?? '']));
+  return new Map(venues.map((venue) => [String(venue._id), venue.venue_name]));
 }
 
 /** Sends what one campaign still owes its members. Never throws. */

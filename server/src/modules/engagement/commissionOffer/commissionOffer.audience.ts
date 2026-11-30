@@ -135,10 +135,10 @@ export async function offerGroups() {
       { group: 'EXISTING_HOSTS', count: existing },
       { group: 'ALL_VENUES', count: venues },
     ],
-    audience_lists: lists.map((list: { id: string; name: string; member_count?: number | null }) => ({
+    audience_lists: lists.map((list: { id: string; name: string; member_count: number }) => ({
       id: list.id,
       name: list.name,
-      count: list.member_count ?? 0,
+      count: list.member_count,
     })),
   };
 }
@@ -165,7 +165,7 @@ export async function searchHosts(term: string, offerId?: string | null) {
   return users.map((user) => ({
     id: String(user._id),
     kind: 'HOST' as const,
-    name: `${user.profile?.first_name ?? ''} ${user.profile?.last_name ?? ''}`.trim(),
+    name: [user.profile?.first_name, user.profile?.last_name].filter(Boolean).join(' '),
     detail: user.auth?.email ?? '',
     already_added: added.has(String(user._id)),
   }));
@@ -186,7 +186,7 @@ export async function searchVenues(term: string, offerId?: string | null) {
   return venues.map((venue) => ({
     id: String(venue._id),
     kind: 'VENUE' as const,
-    name: venue.venue_name ?? '',
+    name: venue.venue_name,
     detail: [venue.city, venue.owner_name].filter(Boolean).join(' · '),
     already_added: added.has(String(venue._id)),
   }));

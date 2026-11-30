@@ -52,13 +52,13 @@ export function toLiveOffer(
     user_id: String(member.user_id),
     venue_id: member.venue_id ? String(member.venue_id) : null,
     name: offer.name,
-    description: offer.description ?? '',
+    description: offer.description,
     discount_pct: offer.discount_pct,
     components: [...offer.components],
     starts_at: offer.starts_at,
     ends_at: offer.ends_at,
     pods_limit: offer.pods_per_member,
-    pods_used: member.pods_used ?? 0,
+    pods_used: member.pods_used,
   };
 }
 

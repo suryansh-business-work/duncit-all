@@ -15,15 +15,11 @@ import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { computePodSettlement } from '@modules/finance/finance/settlement.service';
 import { paymentReleaseService } from '@modules/finance/finance/paymentRelease.service';
 import { PaymentReleaseModel } from '@modules/finance/finance/paymentRelease.model';
-import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { podService } from '@modules/pods/pod/pod.service';
 import { resyncCommissionOffers, restoreCommissionOffers } from '@modules/pods/pod/pod.commissionOffers';
-import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
-import { TicketModel } from '@modules/pods/ticket/ticket.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { HostModel } from '@modules/venues/host/host.model';
-import { VenueModel } from '@modules/venues/venue/venue.model';
 import { AudienceListModel } from '@modules/crm/marketing/audienceList.model';
 import { makeContext } from '@test/harness';
 import { commissionOfferAdminResolvers } from '../../commissionOffer.admin.resolver';
@@ -36,99 +32,7 @@ import { dispatchOfferMessages, runOfferMessageSweep } from '../../commissionOff
 import { reconcileSettledOffers } from '../../commissionOffer.reconcile';
 import { claimOffersForPod, releaseOffersOfPod, releaseOffersQuietly } from '../../commissionOffer.usage';
 import { CommissionOfferMemberModel, CommissionOfferModel, CommissionOfferUsageModel } from '../../commissionOffer.model';
-
-const ACTOR = String(new Types.ObjectId());
-const DAY = 86_400_000;
-let seq = 0;
-
-const input = (over: Record<string, unknown> = {}) => ({
-  name: 'Diwali zero commission',
-  description: 'A <b>thank you</b>',
-  discount_pct: 100,
-  components: ['PLATFORM_FEE', 'HOST_COMMISSION', 'VENUE_COMMISSION', 'CLUB_ADMIN'],
-  pods_per_member: 1,
-  starts_at: new Date(Date.now() - DAY).toISOString(),
-  ends_at: new Date(Date.now() + 30 * DAY).toISOString(),
-  ...over,
-});
-
-async function seedHost(name = 'Asha') {
-  const user = await UserModel.create({
-    auth: { email: `co-host${++seq}@x.com` },
-    profile: { first_name: name, last_name: 'Host' },
-    finance: { host_commission_pct: 10 },
-    metadata: { role_keys: ['HOST'] },
-  });
-  return user._id as Types.ObjectId;
-}
-
-async function seedVenue(owner: Types.ObjectId, name = 'Sunset Cafe') {
-  const venue = await VenueModel.create({
-    owner_user_id: owner,
-    venue_name: name,
-    owner_email: `co-venue${++seq}@x.com`,
-    owner_name: 'Meera',
-    city: 'Noida',
-    venue_commission_pct: 20,
-    status: 'APPROVED',
-    is_active: true,
-  });
-  return venue._id as Types.ObjectId;
-}
-
-/** A published campaign given to one host. */
-async function runningOffer(host: Types.ObjectId, over: Record<string, unknown> = {}) {
-  const draft = await commissionOfferService.create(input(over), ACTOR);
-  await commissionOfferService.addMembers(draft.id, { host_user_ids: [String(host)] }, ACTOR);
-  await CommissionOfferModel.updateOne({ _id: draft.id }, { $set: { status: 'ACTIVE' } });
-  return draft.id;
-}
-
-async function seedPod(host: Types.ObjectId, over: Record<string, unknown> = {}) {
-  return PodModel.create({
-    pod_id: `co-pod-${++seq}`,
-    pod_title: 'Sunset Pod',
-    pod_hosts_id: [host],
-    club_id: new Types.ObjectId(),
-    pod_description: 'desc',
-    // Already over: a host may complete it.
-    pod_date_time: new Date(Date.now() - 5 * 3_600_000),
-    pod_type: 'PAID',
-    ...over,
-  });
-}
-
-/** A paid booking whose guest was marked present — what a pod settles on. */
-async function seedPayment(podId: Types.ObjectId, total: number) {
-  const payment = await PaymentModel.create({
-    payment_id: `co-pay-${++seq}`,
-    user_id: new Types.ObjectId(),
-    user_name: 'Buyer',
-    user_email: 'buyer@x.com',
-    subtotal: total,
-    total,
-    status: 'SUCCESS',
-    pod_id: podId,
-  });
-  const member = await PodMemberModel.create({ pod_id: podId, user_id: payment.user_id, status: 'JOINED', payment_id: payment._id });
-  await TicketModel.create({
-    ticket_code: `CO-${seq}`,
-    membership_id: member._id,
-    pod_id: podId,
-    user_id: payment.user_id,
-    status: 'CHECKED_IN',
-    checked_in_at: new Date(),
-  });
-}
-
-/** A pod created while the host held the offer, as podService.create leaves it. */
-async function podOnOffer(host: Types.ObjectId, over: Record<string, unknown> = {}) {
-  const id = new Types.ObjectId();
-  const commission_offers = await claimOffersForPod(id, 'Sunset Pod', await offersForNextPod({ hostUserIds: [host], venueId: over.venue_id }));
-  return seedPod(host, { _id: id, commission_offers, ...over });
-}
-
-const memberOf = (host: Types.ObjectId) => CommissionOfferMemberModel.findOne({ user_id: host }).lean();
+import { ACTOR, DAY, input, memberOf, next, podOnOffer, runningOffer, seedHost, seedPayment, seedPod, seedVenue } from './commissionOffer.seed';
 
 beforeAll(async () => {
   await Promise.all([CommissionOfferMemberModel.createIndexes(), CommissionOfferUsageModel.createIndexes()]);
@@ -192,7 +96,7 @@ describe('who a campaign is given to', () => {
     const host = await seedHost();
     const owner = await seedHost('Owner');
     const venue = await seedVenue(owner);
-    const stranger = (await UserModel.create({ auth: { email: `co-s${++seq}@x.com` }, profile: { first_name: 'Not', last_name: 'AHost' } }))._id as Types.ObjectId;
+    const stranger = (await UserModel.create({ auth: { email: `co-s${next()}@x.com` }, profile: { first_name: 'Not', last_name: 'AHost' } }))._id as Types.ObjectId;
     const list = await AudienceListModel.create({ name: 'VIP', owner: 'Riya', manual_user_ids: [owner], filters: [{ field: 'email', op: 'eq', value: 'nobody@x.com', values: [] }] });
     const draft = await commissionOfferService.create(input(), ACTOR);
     const first = await commissionOfferService.addMembers(
@@ -266,8 +170,9 @@ describe('who a campaign is given to', () => {
     const host = await seedHost('Yamini');
     const owner = await seedHost('Owner');
     const venue = await seedVenue(owner, 'Yellow House');
-    const id = await runningOffer(host);
-    await commissionOfferService.addMembers(id, { venue_ids: [String(venue)] }, ACTOR);
+    // A draft: adding to a published one would message them while this reads.
+    const { id } = await commissionOfferService.create(input(), ACTOR);
+    await commissionOfferService.addMembers(id, { host_user_ids: [String(host)], venue_ids: [String(venue)] }, ACTOR);
     const all = await commissionOfferService.membersTable(id);
     expect(all.total).toBe(2);
     const byName = await commissionOfferService.membersTable(id, { search: 'yamini' });
@@ -399,7 +304,7 @@ describe('a pod taking its use', () => {
     const host = await seedHost();
     await runningOffer(host);
     const created = await podService.create({
-      pod_title: `Offer pod ${++seq}`,
+      pod_title: `Offer pod ${next()}`,
       club_id: String(new Types.ObjectId()),
       pod_hosts_id: [String(host)],
       pod_mode: 'VIRTUAL',
@@ -422,7 +327,7 @@ describe('a pod taking its use', () => {
     await runningOffer(host);
     await podService
       .create({
-        pod_title: `Free pod ${++seq}`,
+        pod_title: `Free pod ${next()}`,
         club_id: String(new Types.ObjectId()),
         pod_hosts_id: [String(host)],
         pod_mode: 'VIRTUAL',
@@ -546,7 +451,7 @@ describe('the money', () => {
     await PodModel.updateOne({ _id: manual._id }, { $set: { completed_at: new Date() } });
     await PodModel.updateOne({ _id: cancelled._id }, { $set: { deleted_at: new Date() } });
     await PaymentReleaseModel.create({
-      release_id: `rel-${++seq}`,
+      release_id: `rel-${next()}`,
       kind: 'HOST_PAYMENT',
       pod_id: settled._id,
       pod_title: 'Sunset Pod',

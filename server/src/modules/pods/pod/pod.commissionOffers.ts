@@ -18,7 +18,7 @@ const synced = (pod: OfferedDoc) => ({
   _id: pod._id,
   pod_title: pod.pod_title,
   // Named field by field: a hydrated subdocument spreads to nothing.
-  commission_offers: (pod.commission_offers ?? []).map((offer) => ({
+  commission_offers: pod.commission_offers.map((offer) => ({
     offer_id: offer.offer_id,
     member_id: offer.member_id,
     kind: offer.kind,
@@ -50,7 +50,7 @@ export async function resyncCommissionOffers(pod: OfferedDoc): Promise<void> {
 
 /** A cancelled pod coming back takes its offers again, where they are still there to take. */
 export async function restoreCommissionOffers(pod: OfferedDoc): Promise<void> {
-  if ((pod.commission_offers ?? []).length === 0) return;
+  if (!pod.commission_offers?.length) return;
   try {
     await store(pod._id, await reclaimOffersOfPod(synced(pod)));
   } catch (error) {

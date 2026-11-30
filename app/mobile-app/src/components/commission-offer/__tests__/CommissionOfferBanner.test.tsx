@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react-native';
+import { act, screen, waitFor } from '@testing-library/react-native';
 
 import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -9,6 +9,12 @@ jest.mock('@/hooks/useDateFormat', () => ({
   useDateFormat: () => ({ formatDate: (iso: string) => iso.slice(0, 10) }),
 }));
 const mockRequest = graphqlRequest as jest.Mock;
+
+/** What the banner registers to run on pull-to-refresh: the latest handler is the live one. */
+const mockRegistered: (() => void)[] = [];
+jest.mock('@/components/PullToRefresh', () => ({
+  useRefreshRegistration: (handler: () => void) => mockRegistered.push(handler),
+}));
 
 const offer = (over: Record<string, unknown> = {}) => ({
   id: 'm1',
@@ -28,7 +34,10 @@ const offer = (over: Record<string, unknown> = {}) => ({
 });
 const answer = (rows: unknown[]) => mockRequest.mockResolvedValue({ myCommissionOffers: rows });
 
-beforeEach(() => mockRequest.mockReset());
+beforeEach(() => {
+  mockRequest.mockReset();
+  mockRegistered.length = 0;
+});
 
 describe('CommissionOfferBanner', () => {
   it('tells a host what Duncit does not charge, on how many pods and until when', async () => {
@@ -64,6 +73,19 @@ describe('CommissionOfferBanner', () => {
       screen.getByText(/40% off Duncit’s venue commission on the next pod at Arena/),
     ).toBeOnTheScreen();
     expect(screen.getByText(/Starts 2026-12-01/)).toBeOnTheScreen();
+  });
+
+  it('reads the offers again on pull-to-refresh, so one just given shows without reopening', async () => {
+    answer([]);
+    renderWithProviders(<CommissionOfferBanner kind="HOST" />);
+    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(1));
+    expect(screen.queryByTestId('commission-offer-banner')).toBeNull();
+
+    answer([offer()]);
+    const refresh = mockRegistered.at(-1);
+    await act(async () => refresh?.());
+    expect(await screen.findByText('Diwali zero commission')).toBeOnTheScreen();
+    expect(mockRequest).toHaveBeenCalledTimes(2);
   });
 
   it('shows nothing without an offer, and nothing when the read fails', async () => {

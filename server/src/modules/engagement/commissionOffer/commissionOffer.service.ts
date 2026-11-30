@@ -142,7 +142,7 @@ function offerPub(doc: ICommissionOffer, counts: OfferCounts = NO_COUNTS) {
   return {
     id: String(doc._id),
     name: doc.name,
-    description: doc.description ?? '',
+    description: doc.description,
     status: doc.status,
     state: offerState(doc),
     discount_pct: doc.discount_pct,
@@ -171,7 +171,7 @@ async function venueNameMap(ids: readonly (Types.ObjectId | null | undefined)[])
   const unique = [...new Set(ids.filter(Boolean).map(String))];
   if (unique.length === 0) return new Map();
   const venues = await VenueModel.find({ _id: { $in: unique } }).select('venue_name').lean();
-  return new Map(venues.map((venue) => [String(venue._id), venue.venue_name ?? '']));
+  return new Map(venues.map((venue) => [String(venue._id), venue.venue_name]));
 }
 
 /** What a search term names: people and venues, as filters on a row that only holds their ids. */
@@ -213,7 +213,7 @@ async function upsertMembers(offerId: Types.ObjectId, targets: readonly OfferTar
       }),
       { ordered: true }
     );
-    added += (result.upsertedCount ?? 0) + (result.modifiedCount ?? 0);
+    added += result.upsertedCount + result.modifiedCount;
   }
   return added;
 }
@@ -352,7 +352,7 @@ export const commissionOfferService = {
         email_state: d.email_state,
         whatsapp_state: d.whatsapp_state,
         in_app_state: d.in_app_state,
-        message_error: d.message_error ?? '',
+        message_error: d.message_error,
         messaged_at: iso(d.messaged_at),
         added_at: d.added_at.toISOString(),
       };
@@ -386,7 +386,7 @@ export const commissionOfferService = {
       status: d.status,
       reserved_at: d.reserved_at.toISOString(),
       settled_at: iso(d.settled_at),
-      release_reason: d.release_reason ?? '',
+      release_reason: d.release_reason,
       pod_revenue: d.pod_revenue,
       host_receives: d.host_receives,
       venue_receives: d.venue_receives,

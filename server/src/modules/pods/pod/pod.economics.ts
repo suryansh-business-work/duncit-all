@@ -47,10 +47,10 @@ export function venueCostForCreate(
   offer: Pick<GuardOffer, 'quote'> | null,
   slotDoc: CostSlot | null,
   spots: number,
-  discount?: Readonly<CommissionDiscount> | null
+  discount: Readonly<CommissionDiscount>
 ): number {
   const agreed = offer?.quote ?? slotDoc?.price_snapshot;
-  if (agreed) return discountedQuote(agreed, discount?.VENUE_COMMISSION ?? 0).total;
+  if (agreed) return discountedQuote(agreed, discount.VENUE_COMMISSION).total;
   return slotDoc ? slotVenueCharge(slotDoc, { pax: spots }).total : 0;
 }
 
@@ -150,7 +150,7 @@ export function editedPodView(
     pod_date_time: pick('pod_date_time', doc.pod_date_time ?? null),
     pod_end_date_time: pick('pod_end_date_time', doc.pod_end_date_time ?? null),
     source_auto_pod_id: doc.source_auto_pod_id ?? null,
-    commission_offers: doc.commission_offers ?? [],
+    commission_offers: doc.commission_offers,
   };
 }
 
@@ -234,8 +234,8 @@ export async function venueInputsForStandingBooking(
       venue_slot_id: pod.venue_slot_id ?? null,
       pod_type: pod.pod_type ?? null,
       no_of_spots: spots,
-      commission_offers: pod.commission_offers ?? [],
-      pod_hosts_id: pod.pod_hosts_id ?? [],
+      commission_offers: pod.commission_offers,
+      pod_hosts_id: pod.pod_hosts_id,
     }),
     // Judged with every spot filled, like the rest of the guard.
     bookedPodMinimum(pod, spots),

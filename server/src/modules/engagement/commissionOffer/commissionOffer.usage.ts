@@ -123,8 +123,8 @@ export async function claimOffersForPod(
 /** The pod as the re-check reads and writes it. */
 export interface SyncedPod extends OfferedPod {
   _id: unknown;
-  pod_title?: string;
-  commission_offers?: PodCommissionOffer[] | null;
+  pod_title: string;
+  commission_offers: PodCommissionOffer[];
   is_free: boolean;
 }
 
@@ -136,7 +136,7 @@ export interface SyncedPod extends OfferedPod {
  * when nothing changed.
  */
 export async function syncOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[] | null> {
-  const held = pod.commission_offers ?? [];
+  const held = pod.commission_offers;
   const kept = pod.is_free ? [] : applicableOffers(pod);
   const keptKinds = new Set(kept.map((offer) => offer.kind));
   const dropped = held.filter((offer) => !keptKinds.has(offer.kind));
@@ -154,7 +154,7 @@ export async function syncOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[] 
   const claimed: StoredPodOffer[] = [];
   for (const offer of joining) {
     // eslint-disable-next-line no-await-in-loop
-    if (await claimOne(new Types.ObjectId(String(pod._id)), pod.pod_title ?? '', offer)) claimed.push(toStoredOffer(offer));
+    if (await claimOne(new Types.ObjectId(String(pod._id)), pod.pod_title, offer)) claimed.push(toStoredOffer(offer));
   }
   if (dropped.length === 0 && claimed.length === 0) return null;
   return [...kept.map(toStoredOffer), ...claimed];
@@ -180,7 +180,7 @@ async function reclaimOne(podId: unknown, offer: PodCommissionOffer): Promise<St
  */
 export async function reclaimOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[]> {
   const back: StoredPodOffer[] = [];
-  for (const offer of pod.commission_offers ?? []) {
+  for (const offer of pod.commission_offers) {
     // eslint-disable-next-line no-await-in-loop -- one use at a time: two offers may share a member's last use
     const reclaimed = await reclaimOne(pod._id, offer);
     if (reclaimed) back.push(reclaimed);
@@ -205,7 +205,7 @@ export interface SettledOffers {
 export async function settleOffersOfPod(podId: unknown, settled: SettledOffers): Promise<void> {
   const shares = shareWaived(settled.offers, settled.waived);
   for (const [index, offer] of settled.offers.entries()) {
-    const share = shares[index] ?? NOTHING_WAIVED;
+    const share = shares[index];
     // eslint-disable-next-line no-await-in-loop
     await CommissionOfferUsageModel.updateOne(
       { pod_id: podId, member_id: offer.member_id, live: true },

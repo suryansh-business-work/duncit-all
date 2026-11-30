@@ -40,6 +40,12 @@ describe('cleanOffer', () => {
     });
   });
 
+  it('takes a missing description as none, and a missing name as no name', () => {
+    expect(cleanOffer(input({ description: null }), NOW).description).toBe('');
+    expect(fieldOf(() => cleanOffer(input({ name: undefined }), NOW))).toBe('name');
+    expect(fieldOf(() => cleanOffer(input({ name: null }), NOW))).toBe('name');
+  });
+
   it('keeps a channel switched off', () => {
     expect(cleanOffer(input({ notify_email: false, notify_whatsapp: false }), NOW)).toMatchObject({
       notify_email: false,

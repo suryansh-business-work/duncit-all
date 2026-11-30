@@ -80,13 +80,13 @@ function moneyTotals(settled: readonly Usage[]) {
   };
 }
 
-const monthOf = (date: Date | null | undefined) => (date ? date.toISOString().slice(0, 7) : '');
+const monthOf = (date: Date | null) => date?.toISOString().slice(0, 7);
 
 /** Every month of the window: the pods that took an offer, and the money given up on the ones that settled. */
 function monthlySeries(keys: readonly string[], live: readonly Usage[], settled: readonly Usage[]) {
   const pods = new Map<string, Set<string>>();
   for (const row of live) {
-    const month = monthOf(row.reserved_at);
+    const month = row.reserved_at.toISOString().slice(0, 7);
     pods.set(month, (pods.get(month) ?? new Set()).add(String(row.pod_id)));
   }
   return keys.map((month) => ({
@@ -138,7 +138,7 @@ async function topMembers(live: readonly Usage[]) {
       .select('venue_name')
       .lean(),
   ]);
-  const venueName = new Map(venues.map((venue) => [String(venue._id), venue.venue_name ?? '']));
+  const venueName = new Map(venues.map((venue) => [String(venue._id), venue.venue_name]));
   return ranked.map(({ first, pods, waived }) => ({
     kind: first.kind,
     user_id: String(first.user_id),

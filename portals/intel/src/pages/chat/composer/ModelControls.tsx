@@ -23,7 +23,6 @@ interface Props {
 const selectSx = { minWidth: 0, maxWidth: { xs: '100%', sm: 220 }, '& .MuiSelect-select': { py: 0.75, fontSize: '0.8125rem' } };
 
 const modelOf = (models: readonly IntelModel[], id: string) => models.find((m) => m.id === id);
-const thinks = (models: readonly IntelModel[], id: string): boolean => Boolean(modelOf(models, id)?.details?.reasoning);
 
 /**
  * What answers the question: the model, Deep think (a reasoning model, for hard
@@ -33,8 +32,11 @@ const thinks = (models: readonly IntelModel[], id: string): boolean => Boolean(m
 export default function ModelControls({ value, onChange, models, deepThinkModel, defaultModel, disabled }: Readonly<Props>) {
   const { t } = useTranslation();
   const picked = modelOf(models, value.model) ?? modelOf(models, defaultModel);
+  // Both empty until the models arrive.
+  const id = picked?.id ?? '';
+  const label = picked?.label ?? '';
   const details = picked?.details;
-  const deep = thinks(models, picked?.id ?? '');
+  const deep = Boolean(details?.reasoning);
   const plain = models.find((m) => m.id === defaultModel && !m.details?.reasoning) ?? models.find((m) => !m.details?.reasoning);
   // Off goes back to a model that does not reason; with none on offer Deep think stays on.
   const target = deep ? (plain?.id ?? '') : deepThinkModel;
@@ -44,9 +46,9 @@ export default function ModelControls({ value, onChange, models, deepThinkModel,
     <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
       <Select
         size="small"
-        value={picked?.id ?? ''}
+        value={id}
         onChange={(e) => onChange({ model: e.target.value, effort: '' })}
-        renderValue={() => t('intel.composer.modelValue', { vars: { model: picked?.label ?? '' } })}
+        renderValue={() => t('intel.composer.modelValue', { vars: { model: label } })}
         disabled={disabled}
         sx={selectSx}
         inputProps={{ 'aria-label': t('intel.composer.model') }}
@@ -79,7 +81,7 @@ export default function ModelControls({ value, onChange, models, deepThinkModel,
           automatic={details.effort || details.default_effort}
           ariaLabel={t('intel.composer.effort')}
           disabled={disabled}
-          onChange={(effort) => onChange({ model: picked?.id ?? '', effort })}
+          onChange={(effort) => onChange({ model: id, effort })}
           sx={selectSx}
         />
       ) : null}

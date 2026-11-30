@@ -156,7 +156,7 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
                 name={`config.${field.name}`}
                 defaultValue=""
                 render={({ field: rhfField, fieldState }) => isOpenAiModel(def, field) ? (
-                  <ModelSelect kind="CHAT" allowCustom value={rhfField.value ?? ''} label={field.label} hint={fieldHelper(field)} error={fieldState.error?.message} onChange={rhfField.onChange} onBlur={rhfField.onBlur} />
+                  <ModelSelect kind="CHAT" allowCustom value={rhfField.value} label={field.label} hint={fieldHelper(field)} error={fieldState.error?.message} onChange={rhfField.onChange} onBlur={rhfField.onBlur} />
                 ) : (
                   <ConfigField
                     field={field}

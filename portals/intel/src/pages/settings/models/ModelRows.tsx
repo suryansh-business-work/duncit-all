@@ -17,7 +17,7 @@ export default function ModelRows({ control, details, setDefault }: Readonly<Pro
   const { t } = useTranslation();
   const models = useWatch({ control, name: 'models' });
   const { errors } = useFormState({ control, name: 'models' });
-  const listError = errors.models?.root?.message ?? errors.models?.message;
+  const listError = errors.models?.root?.message;
   return (
     <Stack spacing={1}>
       {listError ? <Alert severity="error">{listError}</Alert> : null}

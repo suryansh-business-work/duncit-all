@@ -142,6 +142,17 @@ describe('Settings sections', () => {
     await waitFor(() => expect(state.save).toHaveBeenCalledWith('models', [SETTINGS.models[0], { id: 'gpt-6.2-sol', label: 'gpt-6.2-sol', enabled: true, is_default: false }]));
   });
 
+  it('AI Models refuses to leave the chat without a model and says so above the list', async () => {
+    renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', 'gpt-4o', [modelView({ id: 'gpt-4o' })])] });
+    for (const toggle of await screen.findAllByRole('switch', { name: 'intel.settings.models.enabled' })) {
+      if ((toggle as HTMLInputElement).checked) fireEvent.click(toggle);
+    }
+    state.save.mockClear();
+    fireEvent.click(screen.getAllByRole('button', { name: 'intel.common.save' })[0]);
+    expect(await screen.findByText(/intel.settings.models.(oneDefault|atLeastOne)/)).toBeInTheDocument();
+    expect(state.save).not.toHaveBeenCalled();
+  });
+
   it('AI Models keeps the saved list when the models cannot be loaded, and says when none is on', async () => {
     const failing = { request: { query: OPENAI_MODEL_OPTIONS, variables: { kind: 'CHAT' as const } }, error: new Error('offline') };
     const { unmount } = renderWithProviders(<ModelsSection />, { mocks: [failing] });

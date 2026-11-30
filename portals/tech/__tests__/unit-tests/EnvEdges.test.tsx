@@ -64,6 +64,16 @@ describe('EnvEntryForm / the OpenAI model', () => {
     await waitFor(() => expect(screen.getByRole('combobox', { name: 'Model' })).toHaveValue('gpt-6.2-sol'));
   });
 
+  it('says what is wrong with it beside it, and does not save', async () => {
+    const onSubmit = vi.fn();
+    const required = [makeEnvFieldDef({ name: 'model', label: 'Model', validation: { type: 'text', required: true } })];
+    renderWithProviders(<EnvEntryForm open def={makeEnvCategoryDef({ category: 'OPENAI', label: 'OpenAI', fields: required })} initial={null} onSubmit={onSubmit} onClose={vi.fn()} />, { mocks: [options] });
+    fireEvent.change(screen.getByRole('textbox', { name: /Name|shell.common.name/ }), { target: { value: 'Main' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Model' })).toHaveAttribute('aria-invalid', 'true'));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('stays a plain field for any other provider', () => {
     renderWithProviders(<EnvEntryForm open def={makeEnvCategoryDef({ category: 'GEMINI', label: 'Gemini', fields })} initial={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
     expect(screen.queryByRole('combobox', { name: 'Model' })).not.toBeInTheDocument();

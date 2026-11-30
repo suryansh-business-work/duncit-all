@@ -1,6 +1,9 @@
 import {
   CRM_APP_BUNDLE,
   CRM_BUNDLE,
+  CRM_WA_BUNDLE,
+  CRM_WA_GEN_BUNDLE,
+  CRM_WA_LEADS_BUNDLE,
   MWEB_BUNDLE,
   SESSION_BUNDLE,
   SHELL_BUNDLE,
@@ -25,6 +28,9 @@ const session = SESSION_BUNDLE.session as NestedCatalogue;
 export const CRM_FALLBACK: NestedCatalogue = {
   ...CRM_APP_BUNDLE,
   ...CRM_BUNDLE,
+  ...CRM_WA_BUNDLE,
+  ...CRM_WA_GEN_BUNDLE,
+  ...CRM_WA_LEADS_BUNDLE,
   ...SHELL_BUNDLE,
   ...UI_BUNDLE,
   mweb: { auth: mweb.auth as NestedCatalogue, signup: mweb.signup as NestedCatalogue },

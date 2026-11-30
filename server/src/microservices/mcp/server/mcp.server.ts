@@ -43,6 +43,7 @@ export function instructionsFor(endpoint: string): string {
     'Lists are paged: pass query.page and query.page_size (max 100). Dates are ISO 8601.',
     (gateway || endpoint === CRM_ENDPOINT) && LEAD_RESEARCH_RULE,
     (gateway || endpoint === CRM_ENDPOINT) && MOVE_LEADS_RULE,
+    (gateway || endpoint === CRM_ENDPOINT) && WHATSAPP_LEADS_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_ENGINE_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && REEL_EXPORT_RULE,
     (gateway || endpoint === MARKETING_ENDPOINT) && SOCIAL_MEDIA_RULE,
@@ -99,6 +100,10 @@ export const BANNER_RULE =
 /** How to find, research and score CRM leads — given where the lead tools are listed. */
 export const LEAD_RESEARCH_RULE =
   'CRM leads: search existing ones with search_crm_leads; find new ones with discover_external_leads and follow it with get_lead_search_job_status, or research them yourself and queue them with save_lead_candidates; record what you verified with verify_lead_evidence; add to the CRM only with add_qualified_leads after the user says yes. Scores come only from the published Lead Quality Score model (get_lead_quality_settings) and evidence with public source links — never invent leads, contacts, scores or evidence. Before reverifying, read get_lead_verification_diagnostics and preview the change with preview_lead_quality_recalculation; an API diagnostic is never a lead-quality finding.';
+
+/** WhatsApp leads: nothing reaches a person, and nobody becomes a lead, without the user choosing it. */
+export const WHATSAPP_LEADS_RULE =
+  'WhatsApp leads: extracted people are crm_wa_contacts (with their groups); nobody is a lead until the user picks them — filter first, show how many match, then crm_wa_add_contacts_to_leads. Filter leads with crm_wa_user_leads (input.advanced) or crm_wa_ai_filter. Before any bulk send call crm_wa_preview_broadcast and show the user who is left out and the warnings; create it with crm_wa_create_broadcast (start false unless the user says start) and start it only after they say yes. Read crm_wa_safety first: when health is STOP do not send. Never raise the sending limits to get a send through, never write to someone who opted out or is flagged do_not_campaign, and report crm_wa_gateway_logs errors instead of retrying.';
 
 export function createMcpServer(session: CallSession): Server {
   const label = findEndpoint(session.endpoint)?.label ?? 'Gateway';

@@ -277,7 +277,11 @@ describe('paged gateway lists', () => {
     const res = await whatsappData.sync();
     expect(res.valid).toBe(1);
     expect(res.invalid).toBe(1);
-    expect((await whatsappData.listUserLeads()).items.map((l) => l.phone)).toEqual(['919811112222']);
+    const contacts = (await whatsappData.listContacts()).items;
+    expect(contacts.map((c: { phone: string; number_hidden: boolean }) => [c.phone, c.number_hidden])).toEqual([
+      ['919811112222', false],
+      ['', true],
+    ]);
   });
 
   const contactPage = (n: number, offset: number) =>

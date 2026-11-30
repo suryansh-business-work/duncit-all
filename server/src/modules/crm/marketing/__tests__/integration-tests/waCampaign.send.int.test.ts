@@ -14,6 +14,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { INVALID_NUMBER_REASON, isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
 import { listCampaigns, listTemplates } from '@modules/platform/aisensy/aisensy.project';
 import { aisensyService } from '@modules/platform/aisensy/aisensy.service';
+import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignNameModel } from '../../waCampaignName.model';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
@@ -219,6 +220,30 @@ describe('waCampaignService.send — the walk', () => {
     const page = await waCampaignService.recipients(out.campaign_id, { filters: [{ field: 'status', op: 'eq', value: 'SKIPPED' }] });
     expect(page.total).toBe(4);
     expect(page.rows.every((r) => r.status === 'SKIPPED' && r.attempts === 1)).toBe(true);
+  });
+
+  it('leaves out a person flagged do-not-campaign, or who asked to stop, in CRM › WhatsApp Leads', async () => {
+    await seedUser({ first_name: 'Asha', last_name: 'Rao', city: 'Pune' });
+    await seedUser({ first_name: 'Bina', city: 'Pune' });
+    await seedUser({ first_name: 'Chitra', city: 'Pune' });
+    const numbers = (await UserModel.find().sort({ _id: 1 }).lean()).map((u) => `91${u.auth?.phone?.number}`);
+    await WaUserLeadModel.create({ connection_key: 'default', phone: numbers[1], do_not_campaign: true });
+    await WaUserLeadModel.create({ connection_key: 'default', phone: numbers[2], opted_out_at: new Date() });
+    const send = sendSpy().mockResolvedValue({ ok: true, submitted_message_id: 'm', message: 'ok' } as never);
+
+    const out = await waCampaignService.send(
+      { name: 'Diwali blast', wa_campaign_name: 'diwali_offer', template_params: ['{{first_name}}', 'from {{city}}'] },
+      new Types.ObjectId().toHexString()
+    );
+    await finished(out.campaign_id);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    const rows = await WaCampaignRecipientModel.find({ campaign_id: out.campaign_id }).sort({ name: 1 }).lean();
+    expect(rows.map((r) => [r.name, r.status, r.reason])).toEqual([
+      ['Asha Rao', 'SENT', ''],
+      ['Bina', 'SKIPPED', 'Flagged do not include in campaigns in the CRM'],
+      ['Chitra', 'SKIPPED', 'Flagged do not include in campaigns in the CRM'],
+    ]);
   });
 
   it('fails a send that reached nobody, naming the first reason', async () => {

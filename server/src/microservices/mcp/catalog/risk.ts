@@ -97,6 +97,17 @@ const CONFIRM_FIELDS = new Set([
   'decideWithdrawal',
   'reviewWithdrawal',
   'sendMoney',
+  // CRM WhatsApp: a message or a bulk send reaches real people from the company's
+  // own number, the limits are what keeps that number from being restricted, and
+  // the bulk changes cover every lead a filter matches. (A list is deleted by the
+  // word "delete"; pausing is always safe.)
+  'waSendMessage',
+  'waCreateBroadcast',
+  'waSetBroadcastStatus',
+  'waSaveSafety',
+  'waAddContactsToLeads',
+  'waBulkUpdateLeads',
+  'waStartAiTagging',
   // Rescores every CRM lead of a type with the new scoring model.
   'publishCrmLeadQualityConfig',
   // Takes leads out of one CRM list and files them under another lead type.

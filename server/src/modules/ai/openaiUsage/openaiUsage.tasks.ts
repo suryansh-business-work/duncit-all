@@ -173,6 +173,18 @@ export const OPENAI_TASKS = {
     when_off:
       'The call ends politely: the person is told the assistant is unavailable and will be called back.',
   },
+  'crm.wa_tagging': {
+    label: 'WhatsApp lead tagging',
+    module: 'CRM',
+    description: 'Tags WhatsApp groups and leads by place, kind of person and interests, in the background, when an agent starts it.',
+    when_off: 'The tagging run stops with a message saying the AI feature is switched off; tags, places and lists are set by hand.',
+  },
+  'crm.wa_assistant': {
+    label: 'WhatsApp lead assistant',
+    module: 'CRM',
+    description: 'Turns words into lead filters, suggests lists, drafts messages, reads a lead’s chat and explains gateway logs in CRM › WhatsApp.',
+    when_off: 'These buttons say the AI feature is switched off; filters, messages and logs work by hand as before.',
+  },
   'crm.lead_research_plan': {
     label: 'Lead research search plan',
     module: 'CRM',

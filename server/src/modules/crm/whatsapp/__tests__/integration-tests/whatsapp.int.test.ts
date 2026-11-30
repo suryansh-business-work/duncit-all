@@ -1,5 +1,6 @@
 import { whatsappService } from '../../whatsapp.service';
 import { mapSessionStatus } from '../../whatsapp.client';
+import { waExtractTimings } from '../../whatsapp.extract';
 
 type Handler = (url: string, init: { method?: string }) => { status: number; body: unknown };
 
@@ -206,6 +207,14 @@ describe('whatsappService integration (bug WA-LeadGen P3)', () => {
   });
 });
 
+/** The background runner is fire-and-forget; wait until its job has ended. */
+async function waitForJob(data: { extractionStatus: () => Promise<{ status?: string } | null> }) {
+  for (let i = 0; i < 100; i += 1) {
+    if ((await data.extractionStatus())?.status !== 'RUNNING') return;
+    await new Promise((r) => setTimeout(r, 30));
+  }
+}
+
 describe('whatsappData sync + cache + leads (WA-LeadGen P4/P5)', () => {
   const groups = [
     { id: 'comm1@g.us', name: 'Pune Community' },
@@ -230,32 +239,30 @@ describe('whatsappData sync + cache + leads (WA-LeadGen P4/P5)', () => {
 
   // Collections are wiped per-test, so configure + (re)fetch each time.
   beforeEach(async () => {
+    Object.assign(waExtractTimings, { groupFetchMs: 0, historyMs: 0 });
     await whatsappService.saveConfig({ base_url: 'https://wa.test', api_key: 'k' });
     syncFetch();
   });
 
-  it('syncs communities/groups, validates phones, dedupes + counts leads', async () => {
+  it('syncs communities, groups and contacts without creating a single lead', async () => {
     const { whatsappData } = await import('../../whatsapp.data');
     const res = await whatsappData.sync();
     expect(res.communities).toBe(1);
     expect(res.groups).toBe(2); // g1 + g2 (comm1 is a community parent, not a group)
-    expect(res.valid).toBe(2); // Asha + Bob
+    expect(res.valid).toBe(3); // Asha + Bob + a member read from a group the page held none for
     expect(res.invalid).toBe(2); // the 5-digit number + the @g.us entry
-    expect(res.leads_created).toBe(2);
+    expect(res.leads_created).toBe(0);
 
     expect((await whatsappData.listCommunities()).items).toHaveLength(1);
     expect((await whatsappData.listGroups()).items).toHaveLength(2);
     expect((await whatsappData.listGroups({ community_jid: 'comm1@g.us' })).items).toHaveLength(1);
-    expect((await whatsappData.listContacts()).items).toHaveLength(2);
-    const leadsPage = await whatsappData.listUserLeads();
-    expect(leadsPage.items).toHaveLength(2);
-    expect(leadsPage.total).toBe(2);
+    expect((await whatsappData.listContacts()).items).toHaveLength(3);
+    expect((await whatsappData.listUserLeads()).total).toBe(0);
 
-    // Re-sync: nothing new, every existing number counts as a duplicate.
-    const res2 = await whatsappData.sync();
-    expect(res2.leads_created).toBe(0);
-    expect(res2.duplicates).toBe(2);
-    expect((await whatsappData.listUserLeads()).items).toHaveLength(2);
+    // Re-sync: the same people, never twice.
+    await whatsappData.sync();
+    expect((await whatsappData.listContacts()).total).toBe(3);
+    expect((await whatsappData.listUserLeads()).total).toBe(0);
   });
 
   it('sync() throws a combined error when both groups and contacts fail', async () => {
@@ -320,21 +327,23 @@ describe('whatsappData sync + cache + leads (WA-LeadGen P4/P5)', () => {
     expect(job?.status).toBe('CANCELLED');
   });
 
-  it('imports group members as leads tagged with the group + community', async () => {
+  it('keeps a live-read group member as a contact of the group and its community, not as a lead', async () => {
     const { whatsappData } = await import('../../whatsapp.data');
     await whatsappData.sync(); // populate the group + community first
     const members = await whatsappData.groupMembers('g1@g.us');
     expect(members.map((m) => m.phone).sort()).toEqual(['919811112222', '919855556666']);
-    const leads = (await whatsappData.listUserLeads({ search: '919855556666' })).items;
-    expect(leads[0]?.source_groups?.[0]?.jid).toBe('g1@g.us');
-    expect(leads[0]?.source_communities?.[0]?.jid).toBe('comm1@g.us');
+    const [member] = (await whatsappData.listContacts({ search: '919855556666' })).items;
+    expect(member.groups).toContainEqual({ jid: 'g1@g.us', name: 'Runners', is_admin: false });
+    expect(member.communities[0].jid).toBe('comm1@g.us');
+    expect((await whatsappData.listUserLeads()).total).toBe(0);
   });
 
   it('searches leads by name/phone', async () => {
     const { whatsappData } = await import('../../whatsapp.data');
-    await whatsappData.sync();
-    const byName = (await whatsappData.listUserLeads({ search: 'Asha' })).items;
-    expect(byName.some((l) => l.phone === '919811112222')).toBe(true);
+    await whatsappData.createLead({ phone: '919811112222', name: 'Asha' });
+    await whatsappData.createLead({ phone: '919833334444', name: 'Bob' });
+    expect((await whatsappData.listUserLeads({ search: 'asha' })).items.map((l: { phone: string }) => l.phone)).toEqual(['919811112222']);
+    expect((await whatsappData.listUserLeads({ search: '3333' })).total).toBe(1);
   });
 
   it('runs a background extraction job and reports progress + stats', async () => {
@@ -342,13 +351,13 @@ describe('whatsappData sync + cache + leads (WA-LeadGen P4/P5)', () => {
     const job = await whatsappData.startExtraction();
     expect(String((job as { status?: string }).status)).toBe('RUNNING');
     // The runner is fire-and-forget; wait for it to settle, then check the job.
-    await new Promise((r) => setTimeout(r, 150));
+    await waitForJob(whatsappData);
     const done = await whatsappData.extractionStatus();
     expect(done?.status).toBe('DONE');
-    expect(done?.valid).toBe(2);
-    expect(done?.leads_created).toBe(2);
+    expect(done?.valid).toBe(3);
+    expect(done?.leads_created).toBe(0);
     const stats = await whatsappData.stats();
-    expect(stats.total_leads).toBe(2);
+    expect(stats.total_leads).toBe(0);
     expect(stats.total_communities).toBe(1);
   });
 });

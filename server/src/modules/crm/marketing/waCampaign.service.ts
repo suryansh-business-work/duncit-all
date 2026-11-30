@@ -9,10 +9,12 @@ import {
 } from '@modules/platform/aisensy/aisensy.gateway';
 import { isWhatsappDestination } from '@utils/phone';
 import { waPreferenceAllows } from '@modules/platform/whatsapp/whatsapp.service';
+import { campaignExcluded } from '@modules/crm/whatsapp/whatsapp.leads';
 import { CAPPED_REASON, marketingWeeklyCap, overMarketingCap } from './waMarketingCap';
 import { scheduleNextInSeries, seriesSeen, SERIES_SEEN_REASON } from './waCampaign.series';
 
 const OPTED_OUT_REASON = 'Recipient opted out of marketing WhatsApp';
+const LEAD_EXCLUDED_REASON = 'Flagged do not include in campaigns in the CRM';
 import {
   recordManualSend,
   WA_MANUAL_EVENT_KEY,
@@ -402,6 +404,10 @@ async function deliver(doc: any, user: Record<string, any>, opts: DeliverOptions
   // person's own opt-out is checked against the number it would reach.
   if (!(await waPreferenceAllows(base.destination, 'marketing'))) {
     return { ...base, status: 'SKIPPED', reason: OPTED_OUT_REASON };
+  }
+  // The CRM's own flag on a WhatsApp lead holds here too, whichever way the message goes out.
+  if (await campaignExcluded(base.destination)) {
+    return { ...base, status: 'SKIPPED', reason: LEAD_EXCLUDED_REASON };
   }
   // Too many promotions to one phone is how a number gets reported and a
   // WhatsApp account rated down; past the cap the person is skipped this time.

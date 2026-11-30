@@ -508,6 +508,40 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: the gateway URL + API key step (CRM portal + Duncit CRM app).
 export { makeWaGatewaySchema, WA_API_KEY_MAX, type WaGatewayValues } from './wa-gateway';
+// WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
+export {
+  makeWaAddLeadsSchema,
+  makeWaAiFilterSchema,
+  makeWaAiMessageSchema,
+  makeWaBroadcastSchema,
+  makeWaBulkEditSchema,
+  makeWaLeadEditSchema,
+  makeWaLeadListSchema,
+  makeWaMessageSchema,
+  makeWaResolveLogSchema,
+  makeWaSafetySchema,
+  toWaBulkUpdate,
+  WA_FORM_LIMITS,
+  WA_LEAD_STAGES,
+  WA_SAFETY_CAPS,
+  WA_SEND_KINDS,
+  waAddLeadsDefaults,
+  waAiMessageDefaults,
+  waBroadcastDefaults,
+  waBulkEditDefaults,
+  waLeadListDefaults,
+  waMessageDefaults,
+  type WaAddLeadsValues,
+  type WaAiFilterValues,
+  type WaAiMessageValues,
+  type WaBroadcastValues,
+  type WaBulkEditValues,
+  type WaLeadEditValues,
+  type WaLeadListValues,
+  type WaMessageValues,
+  type WaResolveLogValues,
+  type WaSafetyValues,
+} from './wa-leads';
 // CRM: naming an uploaded image or file (lead Logos & Images, Email Templates library).
 export { makeMediaNameSchema, MEDIA_NAME_MAX, type MediaNameValues } from './media-name';
 // CRM › Email Templates: theme, prompt injection, new template, test send, AI writer

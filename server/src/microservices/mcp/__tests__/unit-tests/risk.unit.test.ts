@@ -46,6 +46,16 @@ describe('needsConfirmation', () => {
     expect(reachesOutside('MUTATION', 'controlCrmCall')).toBe(true);
   });
 
+  it('asks a person before WhatsApp messages go out, limits change or many leads change', () => {
+    for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging']) {
+      expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
+    }
+    // Pausing is always safe, and reading is never confirmed.
+    expect(needsConfirmation('MUTATION', 'waPauseAllBroadcasts')).toBe(false);
+    expect(needsConfirmation('QUERY', 'waPreviewBroadcast')).toBe(false);
+    expect(riskOf('MUTATION', 'waDeleteLeadList')).toBe('DESTRUCTIVE');
+  });
+
   it('treats the AI Library prompt tools by what they do to the prompt', () => {
     // Publishing a prompt to anyone with the link needs a person's yes...
     expect(needsConfirmation('MUTATION', 'enableAiPromptPublicShare')).toBe(true);

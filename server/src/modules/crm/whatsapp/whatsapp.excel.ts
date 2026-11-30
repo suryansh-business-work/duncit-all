@@ -37,7 +37,25 @@ interface ExportLead {
   source_communities?: { name?: string }[];
   source_groups?: { name?: string }[];
   imported_at?: Date | string | null;
+  city?: string;
+  area?: string;
+  state?: string;
+  country?: string;
+  user_type?: string;
+  stage?: string;
+  tags?: string[];
+  ai_tags?: string[];
+  is_duncit_user?: boolean;
+  do_not_campaign?: boolean;
+  opted_out_at?: Date | string | null;
+  messages_sent?: number;
+  messages_received?: number;
+  last_message_at?: Date | string | null;
+  notes?: string;
 }
+
+const yesNo = (value: boolean | undefined): string => (value ? 'Yes' : 'No');
+const isoDate = (value: Date | string | null | undefined): string => (value ? new Date(value).toISOString() : '');
 
 /** Build an .xlsx (base64) of the given user leads for download. */
 export function buildLeadsWorkbook(leads: ExportLead[]): string {
@@ -47,7 +65,21 @@ export function buildLeadsWorkbook(leads: ExportLead[]): string {
     'Source Account': l.source_account ?? '',
     Communities: (l.source_communities ?? []).map((c) => c.name).filter(Boolean).join('; '),
     Groups: (l.source_groups ?? []).map((g) => g.name).filter(Boolean).join('; '),
-    'Imported At': l.imported_at ? new Date(l.imported_at).toISOString() : '',
+    'Imported At': isoDate(l.imported_at),
+    City: l.city ?? '',
+    Area: l.area ?? '',
+    State: l.state ?? '',
+    Country: l.country ?? '',
+    'User Type': l.user_type ?? '',
+    Stage: l.stage ?? '',
+    Tags: [...(l.tags ?? []), ...(l.ai_tags ?? [])].join('; '),
+    'Uses Duncit': yesNo(l.is_duncit_user),
+    'Do Not Campaign': yesNo(l.do_not_campaign),
+    'Opted Out At': isoDate(l.opted_out_at),
+    'Messages Sent': l.messages_sent ?? 0,
+    'Messages Received': l.messages_received ?? 0,
+    'Last Message At': isoDate(l.last_message_at),
+    Notes: l.notes ?? '',
   }));
   const sheet = XLSX.utils.json_to_sheet(rows);
   const wb = XLSX.utils.book_new();

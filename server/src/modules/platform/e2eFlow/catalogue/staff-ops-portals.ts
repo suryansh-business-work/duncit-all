@@ -1825,26 +1825,41 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'CRM: WhatsApp Leads',
-    description: 'WhatsApp user leads at /user-leads and /user-leads/:id with create, import, export, clean, edit and delete.',
+    description: 'WhatsApp user leads at /user-leads and /user-leads/:id: advanced filters, lists, bulk edits, messages, bulk sends, AI, import, export and delete.',
     sub_flows: [
       {
         name: 'Manage WhatsApp user leads',
         description: 'List actions.',
         steps: [
-          ['Open /user-leads', 'Cards Total Leads, Communities, Groups, Contacts and a table Name, Phone, Community, Groups, Imported'],
+          ['Open /user-leads', 'Cards Total Leads, Communities, Groups, Contacts, tabs Leads, Lists and Bulk sends, and the leads table'],
           ['Click New and enter phone "123"', 'Error "Enter a valid phone number (8–15 digits, with country code)."'],
           ['Enter a valid phone with name and Create', 'The lead appears and Total Leads increases'],
-          ['Click Import and choose an .xlsx with phone and name columns', 'Toast "Imported X new · Y duplicates · Z invalid skipped."'],
-          ['Click Clean and "Clean now"', 'Toast "Cleaned: X invalid + Y duplicate leads removed · Z remain."'],
-          ['Click Export', 'whatsapp-leads.xlsx downloads'],
-          ['Delete a lead', 'Confirm "Delete lead?"; toast "Deleted 1 lead(s)."'],
+          ['Click Import and choose an .xlsx with phone and name columns', 'Toast "Imported X new, Y already there, Z with no valid number."'],
+          ['Click Clean and "Clean now"', 'Toast "Removed X invalid and Y duplicate leads. Z remain."'],
+          ['Click Export', 'whatsapp-leads.xlsx downloads with the leads the view matches'],
+          ['Delete a lead', 'Confirm "Delete this lead?"; toast "Deleted 1 lead."'],
+        ],
+      },
+      {
+        name: 'Filter, group and write to WhatsApp leads',
+        description: 'Advanced filter, lists, bulk edits and bulk sends.',
+        steps: [
+          ['Click Filters, add "City is any of Lucknow" and a group "Match any" with two tags, and Apply', 'The match count is shown before Apply and the table holds exactly that many leads'],
+          ['Type "people who replied last week" and click Ask AI', 'The rules are filled in and explained; nothing changes until Apply'],
+          ['Click "Save as list" and name it', 'The list appears on the Lists tab with its leads and how many can be messaged'],
+          ['Tick two leads and edit them: add a tag, leave them out of campaigns with a reason', 'Both rows show the tag and "Left out of campaigns"'],
+          ['Start a bulk send to the list', 'The check step says who is left out and why, the warnings, and how many days it takes; the last step needs a tick'],
+          ['Start it with a flagged and an opted-out lead in the list', 'Both are "Left out" with the reason and get no message'],
+          ['Pause, resume and cancel the bulk send', 'The status and counters follow; a cancelled send cannot be resumed'],
         ],
       },
       {
         name: 'View a WhatsApp lead',
         description: 'Detail page.',
         steps: [
-          ['Click a row', '/user-leads/:id shows +phone, Source WhatsApp account, Imported, Contact JID, Communities and Groups'],
+          ['Click a row', '/user-leads/:id shows the person, whether they already use Duncit, their groups, place, tags, flags and message counts'],
+          ['Open Messages and send a text, then an image with a caption', 'Both appear as sent; a reply is read in with Refresh'],
+          ['Open Edit and switch on the do-not-campaign flag with a reason', 'The flag, who set it and when are shown'],
           ['Open an unknown id', 'Warning "Lead not found."'],
         ],
       },
@@ -1852,7 +1867,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'CRM: WhatsApp Lead Generator',
-    description: 'Connect a WhatsApp gateway, browse communities, groups and users, and extract leads at /tools/whatsapp.',
+    description: 'Connect a WhatsApp gateway, extract people with their groups, filter them, add the picked ones to leads, and handle the gateway logs at /tools/whatsapp.',
     sub_flows: [
       {
         name: 'Connect the WhatsApp gateway',
@@ -1869,11 +1884,23 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Extract leads from WhatsApp',
         description: 'Background extraction with a global widget.',
         steps: [
-          ['Click Extract', '"Extraction in progress — data updates automatically." and the bottom-right widget "Extracting data…" with progress'],
-          ['Navigate to /venue-leads', 'The extraction widget stays visible with Valid, Invalid, Duplicates, New leads chips'],
+          ['Click Extract', 'The bottom-right widget "Extracting data…" with progress; no lead is created'],
+          ['Navigate to /venue-leads', 'The extraction widget stays visible with its counts'],
           ['Click Details on the widget', 'Dialog "Extraction summary" with communities, groups and counts'],
           ['Click "Cancel extraction"', 'The widget reads "Extraction cancelled"'],
-          ['Open a group on the Groups tab', 'The members dialog lists members and they are saved as user leads'],
+          ['Open the Users tab', 'A table with name, number (or "Number hidden by WhatsApp"), groups, communities, messages, already a lead and already on Duncit'],
+          ['Click a group on the Groups tab', 'The Users tab opens filtered to that group'],
+          ['Filter to "Not yet a lead", tick two people and click "Add to leads" with a tag', 'The result says how many were added, were leads already, or hide their number; they appear once each in /user-leads'],
+        ],
+      },
+      {
+        name: 'Sending limits and gateway logs',
+        description: 'What protects the linked number, and the errors it raised.',
+        steps: [
+          ['Open Sending limits and enter a daily limit of 501', 'Error "Enter a number from 1 to 500."'],
+          ['Save valid limits', 'Toast "Sending limits saved"; today’s use is shown beside them'],
+          ['Open Logs and pick an open error', 'Its detail and the suggested action; "Restart the connection" and "Pause all bulk sends" can be run from here'],
+          ['Mark it as handled with a note', 'It moves to the handled logs with who and when, and the badge count drops'],
         ],
       },
     ],

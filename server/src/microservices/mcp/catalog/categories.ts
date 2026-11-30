@@ -294,6 +294,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   deviceCallTypeDefs: 'crm',
   leadAiTypeDefs: 'crm',
   waLeadsTypeDefs: 'crm',
+  waLeadOpsTypeDefs: 'crm',
   prospectLeadTypeDefs: 'crm',
   leadQualityTypeDefs: 'crm',
   crmAppSettingsTypeDefs: 'crm',

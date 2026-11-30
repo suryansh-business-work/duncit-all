@@ -224,6 +224,7 @@ Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 
 | Tool | Runs | Notes |
 |---|---|---|
+| `crm_wa_*` (generated) | `waContacts`, `waAddContactsToLeads`, `waUserLeads`, `waBulkUpdateLeads`, `waPreviewBroadcast`, `waCreateBroadcast`, `waSafety`, `waGatewayLogs`, … | CRM › WhatsApp. `waSendMessage`, `waCreateBroadcast`, `waSetBroadcastStatus`, `waSaveSafety`, `waAddContactsToLeads`, `waBulkUpdateLeads` and `waStartAiTagging` need `mcp_confirm`; `waMessageMedia` is not a tool. The server holds the limits, the opt-outs and the do-not-campaign flag whoever calls. |
 | `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason`. Each lead keeps its id and moves in its own transaction with its logs, reminders, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason. |
 
 Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no contact details) or

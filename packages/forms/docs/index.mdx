@@ -1381,6 +1381,14 @@ CRM › Tools › WhatsApp Lead Generator, step 1 in the portal and the app: `ma
 asks for the gateway URL and an API key up to `WA_API_KEY_MAX` characters (the key may stay blank when
 one is already saved, `hasKey`).
 
+### WhatsApp leads — `wa-leads`
+
+CRM › WhatsApp in the portal and the app. `makeWaMessageSchema(t)` (text, or one file with a caption),
+`makeWaBroadcastSchema(t)` (the same with a name), `makeWaSafetySchema(t)` (sending limits, never past
+`WA_SAFETY_CAPS`), `makeWaLeadListSchema(t)`, `makeWaLeadEditSchema(t)`, `makeWaAddLeadsSchema(t)`,
+`makeWaBulkEditSchema(t)` with `toWaBulkUpdate(values)` (only what was chosen), and the AI forms
+`makeWaAiMessageSchema(t)` and `makeWaAiFilterSchema(t)`.
+
 ### Console sign-in — `makeConsoleLoginSchema`
 
 The portal login card's rules, shared with the Duncit CRM app's sign-in: an e-mail address

@@ -23724,19 +23724,38 @@ export type Mutation = {
   voidPodChallengeScore: PodChallenge;
   /** Thumbs up/down a review. vote: 1 up, -1 down, 0 clears. */
   voteProductReview: ProductReview;
+  /** Turn the picked extracted contacts into leads. Numbers already in the leads are updated, never duplicated. */
+  waAddContactsToLeads: WaAddLeadsResult;
+  /** Turn a sentence into a lead filter. */
+  waAiFilter: WaAiFilter;
+  /** AI's reading of one lead's messages: what they want and what to do next. */
+  waAiLeadInsight: WaLeadInsight;
+  /** Suggest ready-made lead lists by place, kind of person and activity. */
+  waAiSuggestLists: Array<WaAiGroupSuggestion>;
+  waAiWriteMessage: WaAiMessage;
+  /** Tags, lists, stage, place, user type or the do-not-campaign flag on many leads; returns how many changed. */
+  waBulkUpdateLeads: Scalars['Int']['output'];
+  waCancelAiTagging?: Maybe<WaAiJob>;
   /** Cancel the running extraction job. */
   waCancelExtraction?: Maybe<WaExtraction>;
+  /** Check whether a lead's number is on WhatsApp. */
+  waCheckNumber?: Maybe<WaUserLead>;
   /** Database cleanup: drop invalid-phone records + de-duplicate leads. */
   waCleanData: WaCleanResult;
   /** Create/start the session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR). */
   waConnect: WaConnection;
+  /** Prepare a bulk send to the selected leads; start: true begins sending within the limits. */
+  waCreateBroadcast: WaBroadcast;
   /** Manually create (or upsert) a single user lead. */
   waCreateUserLead: WaUserLead;
+  waDeleteLeadList: Scalars['Boolean']['output'];
   /** Delete a single user lead. */
   waDeleteUserLead: Scalars['Boolean']['output'];
   /** Bulk-delete user leads by id; returns the number removed. */
   waDeleteUserLeads: Scalars['Int']['output'];
   waDisconnect: WaConnection;
+  /** Explain a gateway log in plain words, with the steps to fix it. */
+  waExplainGatewayLog: WaGatewayLog;
   /**
    * Mint a dedicated gateway API key and save it. Both arguments are optional: with no
    * master_key the server's own gateway master key is used, so nobody copies a key by hand.
@@ -23744,12 +23763,30 @@ export type Mutation = {
   waGenerateApiKey: WaGeneratedKey;
   /** Import user leads from an uploaded .xlsx/.csv (base64). */
   waImportUserLeads: WaImportResult;
+  /** Pause every running bulk send; returns how many were paused. */
+  waPauseAllBroadcasts: Scalars['Int']['output'];
   /** Synchronous pull of latest communities/groups/contacts into the cache. */
   waRefresh: WaSyncResult;
+  /** Mark gateway logs as handled; returns how many were open. */
+  waResolveGatewayLogs: Scalars['Int']['output'];
+  /** Ask WhatsApp for the numbers of contacts that hide them; returns how many were found. */
+  waResolveHiddenNumbers: Scalars['Int']['output'];
   /** Save the gateway URL / API key. The URL must be http(s) and a new key must be accepted by the gateway. */
   waSaveConfig: WaConnection;
-  /** Start a non-blocking background extraction; poll waExtraction for progress. */
+  waSaveLeadList: WaLeadList;
+  waSaveSafety: WaSafety;
+  /** Send one message from the linked WhatsApp number. */
+  waSendMessage: WaLeadMessage;
+  /** START, PAUSE, RESUME or CANCEL a bulk send. */
+  waSetBroadcastStatus: WaBroadcast;
+  /** Tag groups or leads with AI in the background; poll waAiJob. */
+  waStartAiTagging: WaAiJob;
+  /** Start a non-blocking background extraction; poll waExtraction for progress. No lead is created by it. */
   waStartExtraction: WaExtraction;
+  /** Read a group's members again from WhatsApp; returns how many it has. */
+  waSyncGroupMembers: Scalars['Int']['output'];
+  /** Read a person's chat from WhatsApp into the CRM; returns how many messages were new. */
+  waSyncMessages: Scalars['Int']['output'];
   /** Edit a single user lead's name and/or phone. */
   waUpdateUserLead?: Maybe<WaUserLead>;
   /** Partner: withdraw an open request — the item goes back on sale. */
@@ -31464,13 +31501,53 @@ export type MutationVoteProductReviewArgs = {
 };
 
 
+export type MutationWaAddContactsToLeadsArgs = {
+  input: WaAddContactsInput;
+};
+
+
+export type MutationWaAiFilterArgs = {
+  prompt: Scalars['String']['input'];
+};
+
+
+export type MutationWaAiLeadInsightArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationWaAiWriteMessageArgs = {
+  input: WaAiMessageInput;
+};
+
+
+export type MutationWaBulkUpdateLeadsArgs = {
+  input: WaBulkLeadUpdateInput;
+};
+
+
+export type MutationWaCheckNumberArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationWaConnectArgs = {
   restart?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
+export type MutationWaCreateBroadcastArgs = {
+  input: WaBroadcastInput;
+};
+
+
 export type MutationWaCreateUserLeadArgs = {
   input: WaCreateUserLeadInput;
+};
+
+
+export type MutationWaDeleteLeadListArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -31481,6 +31558,11 @@ export type MutationWaDeleteUserLeadArgs = {
 
 export type MutationWaDeleteUserLeadsArgs = {
   ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationWaExplainGatewayLogArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -31495,8 +31577,56 @@ export type MutationWaImportUserLeadsArgs = {
 };
 
 
+export type MutationWaResolveGatewayLogsArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationWaSaveConfigArgs = {
   input: WaConfigInput;
+};
+
+
+export type MutationWaSaveLeadListArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: WaLeadListInput;
+};
+
+
+export type MutationWaSaveSafetyArgs = {
+  input: WaSafetyInput;
+};
+
+
+export type MutationWaSendMessageArgs = {
+  input: WaSendMessageInput;
+};
+
+
+export type MutationWaSetBroadcastStatusArgs = {
+  action: Scalars['String']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationWaStartAiTaggingArgs = {
+  input: WaAiTagInput;
+};
+
+
+export type MutationWaStartExtractionArgs = {
+  input?: InputMaybe<WaExtractionInput>;
+};
+
+
+export type MutationWaSyncGroupMembersArgs = {
+  group_jid: Scalars['String']['input'];
+};
+
+
+export type MutationWaSyncMessagesArgs = {
+  phone: Scalars['String']['input'];
 };
 
 
@@ -41522,6 +41652,11 @@ export type Query = {
   venuesTable: VenueTablePage;
   /** Poll a running FFmpeg compression job for its real progress percentage. */
   videoCompressionJob: VideoCompressionJob;
+  /** Latest AI tagging job. */
+  waAiJob?: Maybe<WaAiJob>;
+  waBroadcast?: Maybe<WaBroadcast>;
+  waBroadcastRecipients: WaBroadcastRecipientPage;
+  waBroadcasts: WaBroadcastPage;
   /** One campaign in full — the detail view behind a table row. */
   waCampaign: WaCampaign;
   /** Whether the Tech portal's AiSensy API key is configured. */
@@ -41545,24 +41680,45 @@ export type Query = {
   waCommunities: WaCommunityPage;
   /** Stored gateway config + last-known status (no network call). */
   waConnection: WaConnection;
+  /** One extracted contact. */
+  waContact?: Maybe<WaContact>;
+  /** Groups, communities and countries of the extracted contacts, with counts. */
+  waContactFacets: WaContactFacets;
   /** Cached contacts (paginated + searchable). */
   waContacts: WaContactPage;
-  /** Export user leads as a base64 .xlsx (optionally filtered by search). */
+  /** How many leads an advanced filter matches. */
+  waCountLeads: Scalars['Int']['output'];
+  /** Export user leads as a base64 .xlsx: every lead, those matching search, or those matching query. */
   waExportUserLeads: Scalars['String']['output'];
   /** Latest background extraction job (for progress polling). */
   waExtraction?: Maybe<WaExtraction>;
-  /** Live-fetch a group's members (also imports them as leads). */
+  waGatewayLogs: WaGatewayLogPage;
+  /** Live-fetch a group's members. Nothing becomes a lead until it is picked (waAddContactsToLeads). */
   waGroupMembers: Array<WaMember>;
   /** Cached groups (paginated, searchable, filterable by community). */
   waGroups: WaGroupPage;
+  /** What the WhatsApp leads hold (cities, tags, groups…) with counts, for filter pickers. */
+  waLeadFacets: WaLeadFacets;
+  waLeadLists: Array<WaLeadList>;
   /** Dashboard counters (leads / communities / groups / contacts). */
   waLeadStats: WaLeadStats;
+  waLogSummary: WaLogSummary;
   /** Every WhatsApp send in one feed: campaign sends and the messages the platform sent on its own. */
   waLogs: WaLogPage;
+  /** The file of a received message, when the gateway still holds it. */
+  waMessageMedia?: Maybe<WaMessageMedia>;
+  /** A person's messages with the linked account, newest first; scope DIRECT (default), GROUPS or ALL. */
+  waMessages: WaLeadMessagePage;
+  /** Who a bulk send would reach, who is left out and why, and how long it takes at the current limits. */
+  waPreviewBroadcast: WaBroadcastPreview;
   /** What a WhatsApp message costs, by category. */
   waPricing: WaPricing;
+  /** A contact's WhatsApp profile picture link, read live; null when there is none. */
+  waProfilePicture?: Maybe<Scalars['String']['output']>;
   /** Current QR data URL to scan + session status. */
   waQr: WaQr;
+  /** Sending limits, today's use and the number's health. */
+  waSafety: WaSafety;
   /** How many messages each AiSensy campaign has produced — the count beside a campaign or template row. */
   waSendCounts: Array<WaSendCount>;
   /** Refreshes the session status from the gateway, then returns it. */
@@ -46770,6 +46926,22 @@ export type QueryVideoCompressionJobArgs = {
 };
 
 
+export type QueryWaBroadcastArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWaBroadcastRecipientsArgs = {
+  id: Scalars['ID']['input'];
+  input?: InputMaybe<WaPageInput>;
+};
+
+
+export type QueryWaBroadcastsArgs = {
+  input?: InputMaybe<WaPageInput>;
+};
+
+
 export type QueryWaCampaignArgs = {
   campaign_id: Scalars['ID']['input'];
 };
@@ -46815,13 +46987,29 @@ export type QueryWaCommunitiesArgs = {
 };
 
 
+export type QueryWaContactArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryWaContactsArgs = {
   input?: InputMaybe<WaPageInput>;
 };
 
 
+export type QueryWaCountLeadsArgs = {
+  query?: InputMaybe<WaPageInput>;
+};
+
+
 export type QueryWaExportUserLeadsArgs = {
+  query?: InputMaybe<WaPageInput>;
   search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWaGatewayLogsArgs = {
+  input?: InputMaybe<WaPageInput>;
 };
 
 
@@ -46837,6 +47025,30 @@ export type QueryWaGroupsArgs = {
 
 export type QueryWaLogsArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWaMessageMediaArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWaMessagesArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  phone: Scalars['String']['input'];
+  scope?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWaPreviewBroadcastArgs = {
+  selection: WaSelectionInput;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWaProfilePictureArgs = {
+  phone: Scalars['String']['input'];
 };
 
 
@@ -60752,6 +60964,172 @@ export type VideoCompressionJob = {
   url?: Maybe<Scalars['String']['output']>;
 };
 
+export type WaAddContactsInput = {
+  list_id?: InputMaybe<Scalars['ID']['input']>;
+  selection: WaSelectionInput;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type WaAddLeadsResult = {
+  __typename?: 'WaAddLeadsResult';
+  added: Scalars['Int']['output'];
+  already_leads: Scalars['Int']['output'];
+  skipped_hidden: Scalars['Int']['output'];
+  skipped_invalid: Scalars['Int']['output'];
+};
+
+export type WaAiFilter = {
+  __typename?: 'WaAiFilter';
+  /** What the filter means, in one sentence. */
+  explanation: Scalars['String']['output'];
+  filter: WaLeadFilter;
+  matches: Scalars['Int']['output'];
+};
+
+export type WaAiGroupSuggestion = {
+  __typename?: 'WaAiGroupSuggestion';
+  description: Scalars['String']['output'];
+  filter: WaLeadFilter;
+  leads_count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type WaAiJob = {
+  __typename?: 'WaAiJob';
+  error?: Maybe<Scalars['String']['output']>;
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  /** GROUPS or LEADS */
+  mode: Scalars['String']['output'];
+  processed: Scalars['Int']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  tagged: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type WaAiMessage = {
+  __typename?: 'WaAiMessage';
+  text: Scalars['String']['output'];
+};
+
+export type WaAiMessageInput = {
+  goal: Scalars['String']['input'];
+  language?: InputMaybe<Scalars['String']['input']>;
+  /** A lead to write to personally; without it the text uses {{name}} and {{group}}. */
+  lead_id?: InputMaybe<Scalars['ID']['input']>;
+  tone?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WaAiTagInput = {
+  /** GROUPS: read group names once and let every member inherit. LEADS: read each picked lead. */
+  mode: Scalars['String']['input'];
+  selection?: InputMaybe<WaSelectionInput>;
+};
+
+export type WaBroadcast = {
+  __typename?: 'WaBroadcast';
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by_name: Scalars['String']['output'];
+  /** Days left at today's limits, rounded up. */
+  days_left: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  file_name?: Maybe<Scalars['String']['output']>;
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  kind: Scalars['String']['output'];
+  media_url?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  next_send_at?: Maybe<Scalars['String']['output']>;
+  pause_reason?: Maybe<Scalars['String']['output']>;
+  pending: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type WaBroadcastInput = {
+  file_name?: InputMaybe<Scalars['String']['input']>;
+  kind: Scalars['String']['input'];
+  media_url?: InputMaybe<Scalars['String']['input']>;
+  mime_type?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  selection: WaSelectionInput;
+  start?: InputMaybe<Scalars['Boolean']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WaBroadcastPage = {
+  __typename?: 'WaBroadcastPage';
+  items: Array<WaBroadcast>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** Who a bulk send would reach, and who is left out and why. */
+export type WaBroadcastPreview = {
+  __typename?: 'WaBroadcastPreview';
+  blocked: Scalars['Int']['output'];
+  cooldown: Scalars['Int']['output'];
+  days: Scalars['Int']['output'];
+  do_not_campaign: Scalars['Int']['output'];
+  eligible: Scalars['Int']['output'];
+  first_contacts: Scalars['Int']['output'];
+  matched: Scalars['Int']['output'];
+  not_on_whatsapp: Scalars['Int']['output'];
+  opted_out: Scalars['Int']['output'];
+  per_day: Scalars['Int']['output'];
+  sample: Array<WaBroadcastSample>;
+  warnings: Array<Scalars['String']['output']>;
+};
+
+export type WaBroadcastRecipient = {
+  __typename?: 'WaBroadcastRecipient';
+  id: Scalars['ID']['output'];
+  lead_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  reason?: Maybe<Scalars['String']['output']>;
+  replied_at?: Maybe<Scalars['String']['output']>;
+  sent_at?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+};
+
+export type WaBroadcastRecipientPage = {
+  __typename?: 'WaBroadcastRecipientPage';
+  items: Array<WaBroadcastRecipient>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type WaBroadcastSample = {
+  __typename?: 'WaBroadcastSample';
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type WaBulkLeadUpdateInput = {
+  add_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  add_tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  area?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  do_not_campaign?: InputMaybe<Scalars['Boolean']['input']>;
+  do_not_campaign_reason?: InputMaybe<Scalars['String']['input']>;
+  remove_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  remove_tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  selection: WaSelectionInput;
+  stage?: InputMaybe<Scalars['String']['input']>;
+  state?: InputMaybe<Scalars['String']['input']>;
+  user_type?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type WaCampaign = {
   __typename?: 'WaCampaign';
   audience: WaCampaignAudience;
@@ -60884,6 +61262,7 @@ export type WaCommunity = {
   community_jid: Scalars['String']['output'];
   groups_count: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
+  members_count: Scalars['Int']['output'];
   name: Scalars['String']['output'];
 };
 
@@ -60915,12 +61294,41 @@ export type WaConnection = {
 
 export type WaContact = {
   __typename?: 'WaContact';
+  admin_of: Scalars['Int']['output'];
+  communities: Array<WaSourceRef>;
   contact_jid: Scalars['String']['output'];
+  country?: Maybe<Scalars['String']['output']>;
+  /** The best of the names above; empty when WhatsApp shows none. */
+  display_name: Scalars['String']['output'];
+  /** The Duncit account with this number, or null. */
+  duncit_user?: Maybe<CrmMatchedUser>;
+  extracted_at?: Maybe<Scalars['String']['output']>;
+  groups: Array<WaMemberRef>;
+  groups_count: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
+  is_blocked: Scalars['Boolean']['output'];
   is_business: Scalars['Boolean']['output'];
+  is_duncit_user: Scalars['Boolean']['output'];
+  is_lead: Scalars['Boolean']['output'];
+  is_my_contact: Scalars['Boolean']['output'];
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  last_message_text?: Maybe<Scalars['String']['output']>;
+  messages_count: Scalars['Int']['output'];
   name: Scalars['String']['output'];
+  /** WhatsApp hides this member's number; phone is empty. */
+  number_hidden: Scalars['Boolean']['output'];
   phone: Scalars['String']['output'];
   push_name?: Maybe<Scalars['String']['output']>;
+  short_name?: Maybe<Scalars['String']['output']>;
+  source_account?: Maybe<Scalars['String']['output']>;
+  verified_name?: Maybe<Scalars['String']['output']>;
+};
+
+export type WaContactFacets = {
+  __typename?: 'WaContactFacets';
+  communities: Array<WaFacetValue>;
+  countries: Array<WaFacetValue>;
+  groups: Array<WaFacetValue>;
 };
 
 export type WaContactPage = {
@@ -60989,20 +61397,86 @@ export type WaDefaultMedia = {
 /** Background extraction job — live progress + quality breakdown. */
 export type WaExtraction = {
   __typename?: 'WaExtraction';
+  already_leads: Scalars['Int']['output'];
   communities: Scalars['Int']['output'];
+  duncit_users: Scalars['Int']['output'];
   duplicates: Scalars['Int']['output'];
   error?: Maybe<Scalars['String']['output']>;
   finished_at?: Maybe<Scalars['String']['output']>;
   groups: Scalars['Int']['output'];
+  /** Members whose number WhatsApp hides. */
+  hidden: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   invalid: Scalars['Int']['output'];
   leads_created: Scalars['Int']['output'];
+  /** Group memberships read. */
+  members: Scalars['Int']['output'];
+  /** Contacts with a name. */
+  named: Scalars['Int']['output'];
   phase: Scalars['String']['output'];
   processed: Scalars['Int']['output'];
   started_at?: Maybe<Scalars['String']['output']>;
   status: Scalars['String']['output'];
   total: Scalars['Int']['output'];
   valid: Scalars['Int']['output'];
+};
+
+/** What an extraction also reads. */
+export type WaExtractionInput = {
+  /** Read each group's recent messages too, for members' names and what they wrote. Slower. */
+  read_messages?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type WaFacetValue = {
+  __typename?: 'WaFacetValue';
+  count: Scalars['Int']['output'];
+  label: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
+export type WaFilterRule = {
+  __typename?: 'WaFilterRule';
+  field: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  value?: Maybe<Scalars['String']['output']>;
+  values?: Maybe<Array<Scalars['String']['output']>>;
+};
+
+/** One advanced filter rule on a lead field. last_days / older_days compare a date with today. */
+export type WaFilterRuleInput = {
+  field: Scalars['String']['input'];
+  /** eq, ne, contains, not_contains, in, not_in, gte, lte, between, is_true, is_false, is_empty, is_not_empty, last_days, older_days */
+  op: Scalars['String']['input'];
+  value?: InputMaybe<Scalars['String']['input']>;
+  values?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type WaGatewayLog = {
+  __typename?: 'WaGatewayLog';
+  /** RECONNECT, RELINK, PAUSE_SENDING, WAIT, CHECK_NUMBER, CHECK_GATEWAY or NONE */
+  action: Scalars['String']['output'];
+  ai_advice?: Maybe<Scalars['String']['output']>;
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  detail: Scalars['String']['output'];
+  first_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_at: Scalars['String']['output'];
+  /** INFO, WARNING or ERROR */
+  level: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  resolved_at?: Maybe<Scalars['String']['output']>;
+  resolved_by_name?: Maybe<Scalars['String']['output']>;
+  resolved_note?: Maybe<Scalars['String']['output']>;
+  source: Scalars['String']['output'];
+};
+
+export type WaGatewayLogPage = {
+  __typename?: 'WaGatewayLogPage';
+  items: Array<WaGatewayLog>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
 };
 
 /** Result of generating a fresh gateway API key (the key is returned once). */
@@ -61014,11 +61488,26 @@ export type WaGeneratedKey = {
 
 export type WaGroup = {
   __typename?: 'WaGroup';
+  ai_area?: Maybe<Scalars['String']['output']>;
+  ai_city?: Maybe<Scalars['String']['output']>;
+  ai_tags: Array<Scalars['String']['output']>;
+  ai_topic?: Maybe<Scalars['String']['output']>;
+  ai_user_type?: Maybe<Scalars['String']['output']>;
   community_jid?: Maybe<Scalars['String']['output']>;
+  community_name?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  group_created_at?: Maybe<Scalars['String']['output']>;
   group_jid: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  /** The linked account is an admin. */
+  is_admin: Scalars['Boolean']['output'];
+  /** Only admins can post. */
+  is_announce: Scalars['Boolean']['output'];
   members_count: Scalars['Int']['output'];
   name: Scalars['String']['output'];
+  synced_at?: Maybe<Scalars['String']['output']>;
+  /** Members whose number WhatsApp shows the linked account. */
+  visible_members: Scalars['Int']['output'];
 };
 
 export type WaGroupPage = {
@@ -61034,6 +61523,106 @@ export type WaImportResult = {
   duplicates: Scalars['Int']['output'];
   imported: Scalars['Int']['output'];
   skipped: Scalars['Int']['output'];
+};
+
+/** What the leads hold right now, for the filter pickers. */
+export type WaLeadFacets = {
+  __typename?: 'WaLeadFacets';
+  areas: Array<WaFacetValue>;
+  cities: Array<WaFacetValue>;
+  communities: Array<WaFacetValue>;
+  countries: Array<WaFacetValue>;
+  groups: Array<WaFacetValue>;
+  languages: Array<WaFacetValue>;
+  stages: Array<WaFacetValue>;
+  states: Array<WaFacetValue>;
+  tags: Array<WaFacetValue>;
+  user_types: Array<WaFacetValue>;
+};
+
+export type WaLeadFilter = {
+  __typename?: 'WaLeadFilter';
+  groups: Array<WaLeadFilterGroup>;
+  match: Scalars['String']['output'];
+  rules: Array<WaFilterRule>;
+};
+
+export type WaLeadFilterGroup = {
+  __typename?: 'WaLeadFilterGroup';
+  match: Scalars['String']['output'];
+  rules: Array<WaFilterRule>;
+};
+
+export type WaLeadFilterGroupInput = {
+  match: Scalars['String']['input'];
+  rules: Array<WaFilterRuleInput>;
+};
+
+/** Rules that must all match, or of which any may; up to 20 rules, plus up to 5 nested groups. */
+export type WaLeadFilterInput = {
+  groups?: InputMaybe<Array<WaLeadFilterGroupInput>>;
+  /** ALL or ANY */
+  match: Scalars['String']['input'];
+  rules: Array<WaFilterRuleInput>;
+};
+
+export type WaLeadInsight = {
+  __typename?: 'WaLeadInsight';
+  intent: Scalars['String']['output'];
+  next_step: Scalars['String']['output'];
+  suggested_reply: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+};
+
+export type WaLeadList = {
+  __typename?: 'WaLeadList';
+  description: Scalars['String']['output'];
+  filter?: Maybe<WaLeadFilter>;
+  id: Scalars['ID']['output'];
+  /** MANUAL, SMART (a saved filter) or AI */
+  kind: Scalars['String']['output'];
+  leads_count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  /** Leads of the list a bulk send may write to. */
+  sendable_count: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type WaLeadListInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<WaLeadFilterInput>;
+  kind?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+};
+
+export type WaLeadMessage = {
+  __typename?: 'WaLeadMessage';
+  broadcast_id?: Maybe<Scalars['ID']['output']>;
+  chat_jid: Scalars['String']['output'];
+  /** IN or OUT */
+  direction: Scalars['String']['output'];
+  error?: Maybe<Scalars['String']['output']>;
+  file_name?: Maybe<Scalars['String']['output']>;
+  group_jid?: Maybe<Scalars['String']['output']>;
+  group_name?: Maybe<Scalars['String']['output']>;
+  has_media: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  kind: Scalars['String']['output'];
+  media_url?: Maybe<Scalars['String']['output']>;
+  mime_type?: Maybe<Scalars['String']['output']>;
+  phone: Scalars['String']['output'];
+  sent_at: Scalars['String']['output'];
+  sent_by_name?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type WaLeadMessagePage = {
+  __typename?: 'WaLeadMessagePage';
+  items: Array<WaLeadMessage>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
 };
 
 /** Top-of-page dashboard counters. */
@@ -61087,6 +61676,13 @@ export type WaLogRow = {
   target: Scalars['String']['output'];
 };
 
+export type WaLogSummary = {
+  __typename?: 'WaLogSummary';
+  last_error_at?: Maybe<Scalars['String']['output']>;
+  open_errors: Scalars['Int']['output'];
+  open_warnings: Scalars['Int']['output'];
+};
+
 /** One typed-in recipient. The country code is its own field so it is never guessed. */
 export type WaManualContact = {
   __typename?: 'WaManualContact';
@@ -61119,6 +61715,14 @@ export type WaMember = {
   phone: Scalars['String']['output'];
 };
 
+/** A group a contact belongs to. */
+export type WaMemberRef = {
+  __typename?: 'WaMemberRef';
+  is_admin: Scalars['Boolean']['output'];
+  jid: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+};
+
 export type WaMessageLogRow = {
   __typename?: 'WaMessageLogRow';
   audience: Scalars['String']['output'];
@@ -61148,11 +61752,23 @@ export type WaMessageLogRow = {
   template_category: Scalars['String']['output'];
 };
 
+export type WaMessageMedia = {
+  __typename?: 'WaMessageMedia';
+  base64: Scalars['String']['output'];
+  mime_type: Scalars['String']['output'];
+};
+
 /** Server-side pagination / search / sort options for the cache lists. */
 export type WaPageInput = {
+  /** Nested AND / OR rules on top of the column filters (waUserLeads). */
+  advanced?: InputMaybe<WaLeadFilterInput>;
   community_jid?: InputMaybe<Scalars['String']['input']>;
-  /** Column filters — honoured by waUserLeads. */
+  /** Column filters — honoured by waUserLeads, waContacts, waGroups, waBroadcasts and waGatewayLogs. */
   filters?: InputMaybe<Array<TableFilterInput>>;
+  /** Only contacts of this group (waContacts). */
+  group_jid?: InputMaybe<Scalars['String']['input']>;
+  /** Only leads of this list: its manual members, or what its saved filter matches (waUserLeads). */
+  list_id?: InputMaybe<Scalars['ID']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
@@ -61201,6 +61817,50 @@ export type WaRecipientStatus =
   | 'FAILED'
   | 'SENT'
   | 'SKIPPED';
+
+export type WaSafety = {
+  __typename?: 'WaSafety';
+  auto_pause: Scalars['Boolean']['output'];
+  check_numbers: Scalars['Boolean']['output'];
+  consecutive_failures: Scalars['Int']['output'];
+  cooldown_days: Scalars['Int']['output'];
+  daily_limit: Scalars['Int']['output'];
+  /** OK, CAUTION or STOP */
+  health: Scalars['String']['output'];
+  hourly_limit: Scalars['Int']['output'];
+  max_consecutive_failures: Scalars['Int']['output'];
+  max_gap_seconds: Scalars['Int']['output'];
+  min_gap_seconds: Scalars['Int']['output'];
+  new_contacts_daily_limit: Scalars['Int']['output'];
+  new_contacts_today: Scalars['Int']['output'];
+  next_send_at?: Maybe<Scalars['String']['output']>;
+  opt_out_footer: Scalars['String']['output'];
+  opt_out_keywords: Array<Scalars['String']['output']>;
+  /** Reason codes: NOT_CONNECTED, RESTRICTED, FAILING, DAILY_LIMIT, HOURLY_LIMIT, NEW_CONTACTS_LIMIT, OUTSIDE_HOURS, NEAR_DAILY_LIMIT, OPEN_ERRORS, HIGH_OPT_OUT */
+  reasons: Array<Scalars['String']['output']>;
+  send_from: Scalars['String']['output'];
+  send_until: Scalars['String']['output'];
+  sent_last_hour: Scalars['Int']['output'];
+  sent_today: Scalars['Int']['output'];
+  sync_messages: Scalars['Boolean']['output'];
+};
+
+export type WaSafetyInput = {
+  auto_pause: Scalars['Boolean']['input'];
+  check_numbers: Scalars['Boolean']['input'];
+  cooldown_days: Scalars['Int']['input'];
+  daily_limit: Scalars['Int']['input'];
+  hourly_limit: Scalars['Int']['input'];
+  max_consecutive_failures: Scalars['Int']['input'];
+  max_gap_seconds: Scalars['Int']['input'];
+  min_gap_seconds: Scalars['Int']['input'];
+  new_contacts_daily_limit: Scalars['Int']['input'];
+  opt_out_footer: Scalars['String']['input'];
+  opt_out_keywords: Array<Scalars['String']['input']>;
+  send_from: Scalars['String']['input'];
+  send_until: Scalars['String']['input'];
+  sync_messages: Scalars['Boolean']['input'];
+};
 
 /** One automatic WhatsApp message, and whether AiSensy can actually deliver it. */
 export type WaScenario = {
@@ -61264,6 +61924,13 @@ export type WaScenarioBoard = {
   rows: Array<WaScenario>;
 };
 
+/** Which rows an action covers: the ticked ids, or every row the query matches. */
+export type WaSelectionInput = {
+  all_matching?: InputMaybe<Scalars['Boolean']['input']>;
+  ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  query?: InputMaybe<WaPageInput>;
+};
+
 /** What one AiSensy campaign name has produced, counting both records. */
 export type WaSendCount = {
   __typename?: 'WaSendCount';
@@ -61273,6 +61940,16 @@ export type WaSendCount = {
   campaign: Scalars['String']['output'];
   /** Messages AiSensy accepted. */
   sent: Scalars['Int']['output'];
+};
+
+export type WaSendMessageInput = {
+  file_name?: InputMaybe<Scalars['String']['input']>;
+  /** TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT */
+  kind: Scalars['String']['input'];
+  media_url?: InputMaybe<Scalars['String']['input']>;
+  mime_type?: InputMaybe<Scalars['String']['input']>;
+  phone: Scalars['String']['input'];
+  text?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type WaSourceRef = {
@@ -61307,20 +61984,68 @@ export type WaTestSendResult = {
 };
 
 export type WaUpdateUserLeadInput = {
+  area?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  do_not_campaign?: InputMaybe<Scalars['Boolean']['input']>;
+  do_not_campaign_reason?: InputMaybe<Scalars['String']['input']>;
+  language?: InputMaybe<Scalars['String']['input']>;
+  list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   name?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
+  stage?: InputMaybe<Scalars['String']['input']>;
+  state?: InputMaybe<Scalars['String']['input']>;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  user_type?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type WaUserLead = {
   __typename?: 'WaUserLead';
+  ai_confidence: Scalars['Float']['output'];
+  ai_summary?: Maybe<Scalars['String']['output']>;
+  ai_tagged_at?: Maybe<Scalars['String']['output']>;
+  ai_tags: Array<Scalars['String']['output']>;
+  area?: Maybe<Scalars['String']['output']>;
+  city?: Maybe<Scalars['String']['output']>;
   contact_jid?: Maybe<Scalars['String']['output']>;
+  country?: Maybe<Scalars['String']['output']>;
+  do_not_campaign: Scalars['Boolean']['output'];
+  do_not_campaign_at?: Maybe<Scalars['String']['output']>;
+  do_not_campaign_by?: Maybe<Scalars['String']['output']>;
+  do_not_campaign_reason?: Maybe<Scalars['String']['output']>;
+  /** The Duncit account with this number, or null. */
+  duncit_user?: Maybe<CrmMatchedUser>;
+  group_messages: Scalars['Int']['output'];
+  has_replied: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
   imported_at?: Maybe<Scalars['String']['output']>;
+  is_business: Scalars['Boolean']['output'];
+  is_duncit_user: Scalars['Boolean']['output'];
+  is_group_admin: Scalars['Boolean']['output'];
+  is_my_contact: Scalars['Boolean']['output'];
+  language?: Maybe<Scalars['String']['output']>;
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  last_message_text?: Maybe<Scalars['String']['output']>;
+  last_received_at?: Maybe<Scalars['String']['output']>;
+  last_sent_at?: Maybe<Scalars['String']['output']>;
+  list_ids: Array<Scalars['ID']['output']>;
+  messages_received: Scalars['Int']['output'];
+  messages_sent: Scalars['Int']['output'];
   name: Scalars['String']['output'];
+  notes?: Maybe<Scalars['String']['output']>;
+  number_checked_at?: Maybe<Scalars['String']['output']>;
+  /** UNKNOWN, ON_WHATSAPP or NOT_ON_WHATSAPP */
+  number_status: Scalars['String']['output'];
+  opted_out_at?: Maybe<Scalars['String']['output']>;
   phone: Scalars['String']['output'];
+  push_name?: Maybe<Scalars['String']['output']>;
   source_account?: Maybe<Scalars['String']['output']>;
   source_communities: Array<WaSourceRef>;
   source_groups: Array<WaSourceRef>;
+  stage: Scalars['String']['output'];
+  state?: Maybe<Scalars['String']['output']>;
+  tags: Array<Scalars['String']['output']>;
+  user_type?: Maybe<Scalars['String']['output']>;
 };
 
 export type WaUserLeadPage = {

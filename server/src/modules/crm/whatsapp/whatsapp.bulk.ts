@@ -1,0 +1,18 @@
+import type { Model } from 'mongoose';
+
+interface BulkUpdate {
+  filter: Record<string, unknown>;
+  update: Record<string, unknown>;
+  upsert?: boolean;
+}
+export type BulkOp = { updateOne: BulkUpdate } | { updateMany: BulkUpdate };
+
+/**
+ * One bulk write of updates built in code. Mongoose's own operation type is derived from the schema
+ * and refuses dotted paths and nullable filters that MongoDB takes, so the operations are typed here.
+ */
+export async function bulkUpdate(model: unknown, ops: BulkOp[], options: { ordered: boolean } = { ordered: false }) {
+  if (ops.length === 0) return { upsertedCount: 0, upsertedIds: {} as Record<string, unknown> };
+  const res = await (model as Model<Record<string, unknown>>).bulkWrite(ops as Parameters<Model<Record<string, unknown>>['bulkWrite']>[0], options);
+  return { upsertedCount: res.upsertedCount ?? 0, upsertedIds: (res.upsertedIds ?? {}) as Record<string, unknown> };
+}

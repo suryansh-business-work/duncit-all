@@ -44,8 +44,14 @@ export const waLeadsTypeDefs = gql`
     sort_by: String
     sort_dir: String
     community_jid: String
-    "Column filters — honoured by waUserLeads."
+    "Only contacts of this group (waContacts)."
+    group_jid: String
+    "Column filters — honoured by waUserLeads, waContacts, waGroups, waBroadcasts and waGatewayLogs."
     filters: [TableFilterInput!]
+    "Nested AND / OR rules on top of the column filters (waUserLeads)."
+    advanced: WaLeadFilterInput
+    "Only leads of this list: its manual members, or what its saved filter matches (waUserLeads)."
+    list_id: ID
   }
 
   type WaCommunity {
@@ -53,6 +59,7 @@ export const waLeadsTypeDefs = gql`
     community_jid: String!
     name: String!
     groups_count: Int!
+    members_count: Int!
   }
   type WaCommunityPage {
     items: [WaCommunity!]!
@@ -66,7 +73,22 @@ export const waLeadsTypeDefs = gql`
     group_jid: String!
     name: String!
     community_jid: String
+    community_name: String
     members_count: Int!
+    "Members whose number WhatsApp shows the linked account."
+    visible_members: Int!
+    description: String
+    "Only admins can post."
+    is_announce: Boolean!
+    "The linked account is an admin."
+    is_admin: Boolean!
+    group_created_at: String
+    synced_at: String
+    ai_city: String
+    ai_area: String
+    ai_topic: String
+    ai_tags: [String!]!
+    ai_user_type: String
   }
   type WaGroupPage {
     items: [WaGroup!]!
@@ -82,6 +104,34 @@ export const waLeadsTypeDefs = gql`
     name: String!
     push_name: String
     is_business: Boolean!
+    short_name: String
+    verified_name: String
+    "The best of the names above; empty when WhatsApp shows none."
+    display_name: String!
+    is_my_contact: Boolean!
+    is_blocked: Boolean!
+    "WhatsApp hides this member's number; phone is empty."
+    number_hidden: Boolean!
+    country: String
+    groups: [WaMemberRef!]!
+    communities: [WaSourceRef!]!
+    groups_count: Int!
+    admin_of: Int!
+    messages_count: Int!
+    last_message_at: String
+    last_message_text: String
+    source_account: String
+    is_lead: Boolean!
+    is_duncit_user: Boolean!
+    extracted_at: String
+    "The Duncit account with this number, or null."
+    duncit_user: CrmMatchedUser
+  }
+  "A group a contact belongs to."
+  type WaMemberRef {
+    jid: String!
+    name: String!
+    is_admin: Boolean!
   }
   type WaContactPage {
     items: [WaContact!]!
@@ -111,6 +161,43 @@ export const waLeadsTypeDefs = gql`
     source_communities: [WaSourceRef!]!
     source_groups: [WaSourceRef!]!
     imported_at: String
+    push_name: String
+    is_business: Boolean!
+    is_my_contact: Boolean!
+    is_group_admin: Boolean!
+    country: String
+    city: String
+    area: String
+    state: String
+    user_type: String
+    language: String
+    tags: [String!]!
+    ai_tags: [String!]!
+    ai_summary: String
+    ai_confidence: Float!
+    ai_tagged_at: String
+    stage: String!
+    notes: String
+    list_ids: [ID!]!
+    do_not_campaign: Boolean!
+    do_not_campaign_reason: String
+    do_not_campaign_at: String
+    do_not_campaign_by: String
+    opted_out_at: String
+    "UNKNOWN, ON_WHATSAPP or NOT_ON_WHATSAPP"
+    number_status: String!
+    number_checked_at: String
+    is_duncit_user: Boolean!
+    messages_sent: Int!
+    messages_received: Int!
+    group_messages: Int!
+    last_sent_at: String
+    last_received_at: String
+    last_message_at: String
+    last_message_text: String
+    has_replied: Boolean!
+    "The Duncit account with this number, or null."
+    duncit_user: CrmMatchedUser
   }
   type WaUserLeadPage {
     items: [WaUserLead!]!
@@ -150,6 +237,14 @@ export const waLeadsTypeDefs = gql`
     communities: Int!
     groups: Int!
     leads_created: Int!
+    "Group memberships read."
+    members: Int!
+    "Members whose number WhatsApp hides."
+    hidden: Int!
+    "Contacts with a name."
+    named: Int!
+    already_leads: Int!
+    duncit_users: Int!
     error: String
     started_at: String
     finished_at: String
@@ -178,6 +273,23 @@ export const waLeadsTypeDefs = gql`
   input WaUpdateUserLeadInput {
     name: String
     phone: String
+    city: String
+    area: String
+    state: String
+    user_type: String
+    language: String
+    tags: [String!]
+    stage: String
+    notes: String
+    list_ids: [ID!]
+    do_not_campaign: Boolean
+    do_not_campaign_reason: String
+  }
+
+  "What an extraction also reads."
+  input WaExtractionInput {
+    "Read each group's recent messages too, for members' names and what they wrote. Slower."
+    read_messages: Boolean
   }
 
   extend type Query {
@@ -198,10 +310,10 @@ export const waLeadsTypeDefs = gql`
     "Generated user leads (paginated, searchable, sortable)."
     waUserLeads(input: WaPageInput): WaUserLeadPage!
     waUserLead(id: ID!): WaUserLead
-    "Live-fetch a group's members (also imports them as leads)."
+    "Live-fetch a group's members. Nothing becomes a lead until it is picked (waAddContactsToLeads)."
     waGroupMembers(group_jid: String!): [WaMember!]!
-    "Export user leads as a base64 .xlsx (optionally filtered by search)."
-    waExportUserLeads(search: String): String!
+    "Export user leads as a base64 .xlsx: every lead, those matching search, or those matching query."
+    waExportUserLeads(search: String, query: WaPageInput): String!
     "Latest background extraction job (for progress polling)."
     waExtraction: WaExtraction
   }
@@ -219,8 +331,8 @@ export const waLeadsTypeDefs = gql`
     waDisconnect: WaConnection!
     "Synchronous pull of latest communities/groups/contacts into the cache."
     waRefresh: WaSyncResult!
-    "Start a non-blocking background extraction; poll waExtraction for progress."
-    waStartExtraction: WaExtraction!
+    "Start a non-blocking background extraction; poll waExtraction for progress. No lead is created by it."
+    waStartExtraction(input: WaExtractionInput): WaExtraction!
     "Cancel the running extraction job."
     waCancelExtraction: WaExtraction
     "Database cleanup: drop invalid-phone records + de-duplicate leads."

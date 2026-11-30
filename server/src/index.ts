@@ -74,6 +74,7 @@ import { buildGmailOAuthRouter } from '@modules/platform/mailAutomation/mailAuto
 import { buildAutomationRouter } from '@modules/ai/automation/automation.router';
 import { startAutomationScheduler } from '@modules/ai/automation/automation.scheduler';
 import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach.runner';
+import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
 import { buildSocialOAuthRouter } from '@modules/crm/marketing/social/social.router';
 import { buildAppleRelayRouter } from '@modules/access/auth/apple.relay';
@@ -768,6 +769,9 @@ async function bootstrap() {
   startAutomationScheduler();
   // Marketing › Outreach: walk due sequence enrollments every five minutes.
   startOutreachScheduler();
+  // CRM WhatsApp: send running bulk messages one at a time within their limits,
+  // watch the linked number and read its new messages every minute.
+  startWaLeadSchedulers();
 
   // Social Accounts (Marketing): re-read each connected Page, channel and
   // profile every few hours — posts, numbers, new comments — and send the new

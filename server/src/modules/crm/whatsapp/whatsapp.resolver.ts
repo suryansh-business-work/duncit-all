@@ -5,27 +5,13 @@ import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import type { WaConnectionDoc } from './whatsapp.model';
-import type { TableFilterInput } from '@utils/table-query';
+import type { WaQuery } from './whatsapp.filters';
+import type { LeadEdit } from './whatsapp.leads';
+import { toCommunity, toContact, toExtraction, toGroup, toUserLead } from './whatsapp.map';
+import { matchedUserForPhone } from './whatsapp.users';
+import { actor } from './whatsapp.ops.resolver';
 
 const RW = [...CRM_RW];
-
-type PageInput = {
-  search?: string | null;
-  page?: number | null;
-  page_size?: number | null;
-  sort_by?: string | null;
-  sort_dir?: string | null;
-  community_jid?: string | null;
-  filters?: TableFilterInput[] | null;
-};
-
-const id = (d: any) => ({ ...d, id: String(d._id) });
-const toUserLead = (d: any) => ({
-  ...id(d),
-  source_communities: d.source_communities ?? [],
-  source_groups: d.source_groups ?? [],
-  imported_at: d.imported_at ? new Date(d.imported_at).toISOString() : null,
-});
 
 type Page = { items: any[]; total: number; page: number; page_size: number };
 const toPage = (p: Page, mapFn: (d: any) => any) => ({
@@ -53,16 +39,6 @@ const toSyncResult = (c: {
   duplicates: c.duplicates,
 });
 
-const toExtraction = (j: any) =>
-  j
-    ? {
-        ...j,
-        id: String(j._id),
-        started_at: j.started_at ? new Date(j.started_at).toISOString() : null,
-        finished_at: j.finished_at ? new Date(j.finished_at).toISOString() : null,
-      }
-    : null;
-
 /** Public-safe view of the connection — never leak the raw API key. */
 function toConnection(conn: WaConnectionDoc) {
   return {
@@ -76,7 +52,14 @@ function toConnection(conn: WaConnectionDoc) {
   };
 }
 
+const matchedUser = (parent: { phone?: string | null }, _a: unknown, ctx: GraphQLContext) => {
+  requireRole(ctx, RW);
+  return matchedUserForPhone(ctx.req, parent.phone);
+};
+
 export const waLeadsResolvers = {
+  WaUserLead: { duncit_user: matchedUser },
+  WaContact: { duncit_user: matchedUser },
   Query: {
     waConnection: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
@@ -94,19 +77,19 @@ export const waLeadsResolvers = {
       requireRole(ctx, RW);
       return whatsappData.stats();
     },
-    waCommunities: async (_p: unknown, args: { input?: PageInput }, ctx: GraphQLContext) => {
+    waCommunities: async (_p: unknown, args: { input?: WaQuery }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
-      return toPage(await whatsappData.listCommunities(args.input ?? {}), id);
+      return toPage(await whatsappData.listCommunities(args.input ?? {}), toCommunity);
     },
-    waGroups: async (_p: unknown, args: { input?: PageInput }, ctx: GraphQLContext) => {
+    waGroups: async (_p: unknown, args: { input?: WaQuery }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
-      return toPage(await whatsappData.listGroups(args.input ?? {}), id);
+      return toPage(await whatsappData.listGroups(args.input ?? {}), toGroup);
     },
-    waContacts: async (_p: unknown, args: { input?: PageInput }, ctx: GraphQLContext) => {
+    waContacts: async (_p: unknown, args: { input?: WaQuery }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
-      return toPage(await whatsappData.listContacts(args.input ?? {}), id);
+      return toPage(await whatsappData.listContacts(args.input ?? {}), toContact);
     },
-    waUserLeads: async (_p: unknown, args: { input?: PageInput }, ctx: GraphQLContext) => {
+    waUserLeads: async (_p: unknown, args: { input?: WaQuery }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
       return toPage(await whatsappData.listUserLeads(args.input ?? {}), toUserLead);
     },
@@ -119,9 +102,9 @@ export const waLeadsResolvers = {
       requireRole(ctx, RW);
       return whatsappData.groupMembers(args.group_jid);
     },
-    waExportUserLeads: async (_p: unknown, args: { search?: string | null }, ctx: GraphQLContext) => {
+    waExportUserLeads: async (_p: unknown, args: { search?: string | null; query?: WaQuery | null }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
-      const leads = await whatsappData.allUserLeads(args.search ?? null);
+      const leads = await whatsappData.allUserLeads(args.query ?? { search: args.search ?? null });
       return buildLeadsWorkbook(leads as any);
     },
     waExtraction: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
@@ -155,9 +138,13 @@ export const waLeadsResolvers = {
       requireRole(ctx, RW);
       return toSyncResult(await whatsappData.sync());
     },
-    waStartExtraction: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    waStartExtraction: async (
+      _p: unknown,
+      args: { input?: { read_messages?: boolean | null } | null },
+      ctx: GraphQLContext
+    ) => {
       requireRole(ctx, RW);
-      return toExtraction(await whatsappData.startExtraction());
+      return toExtraction(await whatsappData.startExtraction({ readMessages: args.input?.read_messages === true }));
     },
     waCancelExtraction: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
@@ -173,15 +160,17 @@ export const waLeadsResolvers = {
       ctx: GraphQLContext
     ) => {
       requireRole(ctx, RW);
-      return toUserLead(await whatsappData.createLead(args.input));
+      const lead = await whatsappData.createLead(args.input);
+      if (!lead) throw new Error('The lead could not be saved.');
+      return toUserLead(lead);
     },
     waUpdateUserLead: async (
       _p: unknown,
-      args: { id: string; input: { name?: string; phone?: string } },
+      args: { id: string; input: LeadEdit },
       ctx: GraphQLContext
     ) => {
-      requireRole(ctx, RW);
-      const lead = await whatsappData.updateLead(args.id, args.input ?? {});
+      const user = requireRole(ctx, RW);
+      const lead = await whatsappData.updateLead(args.id, args.input ?? {}, (await actor(user)).name);
       return lead ? toUserLead(lead) : null;
     },
     waDeleteUserLead: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {

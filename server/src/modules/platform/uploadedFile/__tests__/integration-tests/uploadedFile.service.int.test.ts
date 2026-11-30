@@ -11,6 +11,7 @@ import { MediaScanLogModel, type IMediaScanLog } from '@modules/ai/aiMonitoring/
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
 import { mediaLibraryService } from '@modules/platform/upload/mediaLibrary.service';
 import { spendUploadTicket } from '@modules/platform/upload/uploadTicket';
+import { privateEvidenceFolder } from '@modules/platform/upload/uploadFolder';
 import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
 import { importUploadFromUrl } from '../../uploadedFile.import';
 import { uploadedFileResolvers } from '../../uploadedFile.resolver';
@@ -220,7 +221,7 @@ describe('rescanUploadedFile', () => {
   it('refuses anything that is not a live, public image', async () => {
     const rescan = jest.spyOn(mediaScanService, 'rescan');
     const pdf = await seed({ fileName: 'a.pdf' });
-    const secret = await seed({ folder: '/production/payment_evidence/u1/evidence' });
+    const secret = await seed({ folder: privateEvidenceFolder('u1') });
     const gone = await seed();
     await MediaFileModel.updateOne({ _id: gone }, { $set: { status: 'DELETED' } });
     const admin = ctxFor(['UPLOADS_MANAGER']);

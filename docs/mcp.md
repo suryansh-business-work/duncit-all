@@ -100,6 +100,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `explain_pod_money` | Explains where one pod's money goes, in the five rows its screens show, with GST apart from Duncit's commission |
 | `create_pod` | Step by step: club → venue/slot → details → your yes → create → verify history |
 | `join_free_pod` | Join a free pod as yourself |
+| `check_pod` | What a pod’s page shows now; once it is over, how many joined and what was on offer |
 | `my_activity` | Your calls, tools, errors, tokens and cost |
 | `run_self_test` | Proves every tool and API operation is valid on the live server |
 | `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, shows how many that reaches, and publishes (which emails and messages them) only after your yes |

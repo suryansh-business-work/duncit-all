@@ -22,6 +22,7 @@ import {
   UPLOADS_RULE,
 } from '../../server/mcp.server';
 import { findPrompt, MCP_PROMPTS } from '../../server/prompts';
+import { POD_PAGE_RULE } from '../../tools/pods/pod-page.tool';
 import { recordToolCall } from '../../usage/usage.recorder';
 import { buildFixtureCatalog, caller, PODS_STAFF, PUBLIC_URL, READ_ONLY, READ_WRITE, settings } from './fixtures';
 
@@ -95,6 +96,15 @@ describe('instructionsFor', () => {
     expect(text).toContain('Find tools with mcp_list_tools or mcp_search_tools');
     expect(text).not.toContain('mcp_call_tool');
     expect(text).not.toContain('This is the gateway');
+  });
+
+  it('tells the gateway and every connector with the pod tools how a pod that is over is described, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'app', 'partners', 'pods', 'admin', 'regional-club-admin']) {
+      expect(instructionsFor(endpoint)).toContain(POD_PAGE_RULE);
+    }
+    for (const endpoint of ['finance', 'crm', 'venues']) expect(instructionsFor(endpoint)).not.toContain('pods_page_state');
+    expect(POD_PAGE_RULE).toContain('never that they attended');
+    expect(POD_PAGE_RULE).toContain('(ONGOING) is not over');
   });
 
   it('tells the gateway and the Marketing connector to ask who pays for a reel’s AI, and no one else', () => {
@@ -263,7 +273,7 @@ describe('tools/list', () => {
 
   it('lists only the curated tools on the gateway', async () => {
     const { result } = await rpc('tools/list', {}, session({ endpoint: GATEWAY_ENDPOINT }));
-    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || tool.name === 'pods_audit_timings' || /^pods_(\w+_)?money_split$/.test(tool.name))).toBe(true);
+    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || ['pods_audit_timings', 'pods_page_state'].includes(tool.name) || /^pods_(\w+_)?money_split$/.test(tool.name))).toBe(true);
   });
 });
 

@@ -707,8 +707,14 @@ export const podTypeDefs = /* GraphQL */ `
     myHostPods(from: String, to: String): [Pod!]!
     "Table page over the caller's own hosted pods (myHostPods rows)."
     myHostPodsTable(query: TableQueryInput): PodTablePage!
-    "include_deleted opens a cancelled pod too — honored for admin reviewers only."
+    """
+    One pod. Past its end it takes no booking and the apps sell nothing on it:
+    seats_taken is then how many joined, never how many attended, and
+    seats_available and product stock are not on offer.
+    include_deleted opens a cancelled pod too — honored for admin reviewers only.
+    """
     pod(pod_doc_id: ID!, include_deleted: Boolean): Pod
+    "One pod by the two slugs of its page link, read the way pod is."
     podBySlugs(club_slug: String!, pod_slug: String!): Pod
     podComments(pod_doc_id: ID!): [PodComment!]!
     "Location ids that currently have at least one live (active, not-yet-passed) pod."

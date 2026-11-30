@@ -4,6 +4,7 @@ import { describeToolTool, listToolsTool, searchToolsTool } from './meta/catalog
 import { selfTestTool } from './meta/self-test.tool';
 import { myUsageTool } from './meta/usage.tool';
 import { whoamiTool } from './meta/whoami.tool';
+import { podPageTool } from './pods/pod-page.tool';
 import { POD_MONEY_TOOLS } from './pods/pod-money.tools';
 import { podTimingAuditTool } from './pods/pod-timing.tool';
 import {
@@ -40,6 +41,8 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   myUsageTool,
   selfTestTool,
   podTimingAuditTool,
+  // A pod's details page as mWeb and the app show it, the past state included.
+  podPageTool,
   // A pod’s money in the five rows its screens show, one tool per screen (all read-only).
   ...POD_MONEY_TOOLS,
   // CRM lead quality & research (PRD 31): search, discover, verify, score, de-duplicate, queue, add.

@@ -13,7 +13,7 @@ export const venueRentalTypeDefs = gql`
     rent_refundable_on_backout: Boolean!
     "Whether Duncit refunds the deposit (less any damage) to the guest through Razorpay once the item comes back. Off: the venue keeps it."
     deposit_refundable: Boolean!
-    "Renting for a pod closes this many hours before it starts."
+    "Renting for a pod closes this many hours before it starts; 0 closes it when the pod starts."
     booking_cutoff_hours: Int!
     "An unmarked rental is closed as returned this many days after the pod ends, and its deposit refunded to the guest through Razorpay."
     deposit_auto_release_days: Int!
@@ -26,6 +26,7 @@ export const venueRentalTypeDefs = gql`
     terms_html: String!
     rent_refundable_on_backout: Boolean!
     deposit_refundable: Boolean!
+    "Renting for a pod closes this many hours before it starts; 0 closes it when the pod starts."
     booking_cutoff_hours: Int!
   }
 
@@ -284,6 +285,7 @@ export const venueRentalTypeDefs = gql`
     commission_pct: Float
     rent_refundable_on_backout: Boolean
     deposit_refundable: Boolean
+    "Renting for a pod closes this many hours before it starts; 0 closes it when the pod starts."
     booking_cutoff_hours: Int
     deposit_auto_release_days: Int
   }
@@ -293,7 +295,7 @@ export const venueRentalTypeDefs = gql`
     rentalSettings: RentalSettings!
     "Anyone: the rental terms and refund rules."
     publicRentalSettings: PublicRentalSettings!
-    "Anyone: what the pod's venue rents out, and how much is left for this pod."
+    "Anyone: what the pod's venue rents out, and how much is left for this pod. Once the pod is over it is only what was on offer: nothing can be rented, and what is left and the deposits no longer apply."
     podRentals(pod_id: ID!): PodRentalCatalogue!
     "Anyone: upcoming pods a guest can still rent items for, soonest first."
     rentablePods(limit: Int): [RentablePod!]!

@@ -174,7 +174,7 @@ export const chatTypeDefs = /* GraphQL */ `
     "One club's chat room header, for members only."
     clubChatRoom(club_id: ID!): ClubChatRoom!
     clubMessages(club_id: ID!, limit: Int, before: String): [PodMessage!]!
-    "A pod's (pod_id) or club's (club_id) chat history for its details page — any signed-in viewer."
+    "A pod's (pod_id) or club's (club_id) chat history for its details page — any signed-in viewer. closed is true once the pod is over: its members can still read, and nobody can join or post any more."
     chatPreview(pod_id: ID, club_id: ID, limit: Int, before: String): ChatPreview!
     "A club room's members whose name starts with search, for the @ list (members only)."
     clubChatMembers(club_id: ID!, search: String, limit: Int): [ChatUser!]!

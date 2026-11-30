@@ -76,7 +76,7 @@ describe('mcp_whoami', () => {
       expect(connector.tools).toBe(listTools(context.catalog, connector.key, { user: PODS_STAFF, scopes: context.scopes, settings: context.settings }).length);
       expect(connector.url).toBe(`${PUBLIC_URL}/${connector.key}/mcp`);
     }
-    expect(result.connectors.find((c) => c.key === 'pods')?.tools).toBe(19);
+    expect(result.connectors.find((c) => c.key === 'pods')?.tools).toBe(20);
   });
 
   it('takes no arguments', async () => {

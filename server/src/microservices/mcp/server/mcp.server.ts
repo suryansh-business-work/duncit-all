@@ -16,6 +16,7 @@ import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
 import { MOVE_LEADS_RULE } from '../tools/crm/lead-move.tools';
 import { POD_MONEY_RULE, podMoneySplitTool } from '../tools/pods/pod-money.tools';
 import { SOCIAL_MEDIA_RULE } from '../tools/marketing/social-media.shared';
+import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
 import { findPrompt, MCP_PROMPTS } from './prompts';
 
 /**
@@ -55,6 +56,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === LOYALTY_ENDPOINT) && COMMISSION_OFFERS_RULE,
     (gateway || HOSTING_ENDPOINTS.has(endpoint)) && HOST_OFFERS_RULE,
     (gateway || OPENAI_MODEL_ENDPOINTS.has(endpoint)) && OPENAI_MODELS_RULE,
+    POD_PAGE_LISTING.includes(endpoint) && POD_PAGE_RULE,
   ]
     .filter(Boolean)
     .join('\n');

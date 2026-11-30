@@ -160,13 +160,29 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     title: 'Join a free pod',
     description: 'Join a free pod as yourself (paid pods are booked through checkout in the app).',
     arguments: [{ name: 'pod', description: 'The pod title or id.' }],
-    tools: ['pods_pods_table', 'pods_pod', 'pods_join_free_pod'],
+    tools: ['pods_pods_table', 'pods_page_state', 'pods_join_free_pod'],
     render: (args) =>
       lines(
         `Join a free pod for me${promptValue(args.pod) ? `: "${promptValue(args.pod)}"` : ''}.`,
-        '1. Find it with pods_pods_table (search) and read it with pods_pod. Check it is free, not over yet (upcoming, or ongoing and before its end time) and has seats. If it has already started, tell me so before asking for my yes.',
+        '1. Find it with pods_pods_table (search) and read it with pods_page_state. Check it is free (type FREE), still open (booking_open) and has seats (spots_left is not 0). If it is over (is_expired), tell me how many joined and stop. If it has already started (phase ONGOING), tell me so before asking for my yes.',
         '2. If it is paid, stop and tell me to book it through checkout in the Duncit app.',
         `3. Tell me what will happen and wait for my yes, then call pods_join_free_pod with ${META_REASON}.`,
+        DATA_RULE
+      ),
+  },
+  {
+    name: 'check_pod',
+    title: 'Check a pod',
+    description: 'What a pod’s page shows now and what can still be done on it, or, once it is over, how many joined and what was on offer.',
+    arguments: [{ name: 'pod', description: 'The pod title, id or page link.' }],
+    tools: ['pods_pods_table', 'pods_page_state'],
+    render: (args) =>
+      lines(
+        `Check a pod for me${promptValue(args.pod) ? `: "${promptValue(args.pod)}"` : ''}.`,
+        '1. A page link carries both slugs (/club/<club_slug>/pod/<pod_slug>): pass them to pods_page_state. Otherwise find the pod with pods_pods_table (search), confirm which one I mean, and pass its id.',
+        '2. Not over: tell me its phase, how many people are in, the spots left (spots_left null means no limit), what its shop sells and rents with prices and what is left, any note, and its chat. A pod that has started can still be booked while booking_open is true.',
+        '3. Over (is_expired): give the stats text as it is ("Joined — 1 of 15") and never call it attendance, list what was on offer with prices only, and give the notes. Offer no booking, purchase or rental.',
+        '4. Name every part in unavailable with its reason; a part that was not read is not an empty one.',
         DATA_RULE
       ),
   },

@@ -40306,6 +40306,7 @@ export type PublicProfile = {
 /** What a guest needs before renting: the terms and the rules that apply to them. */
 export type PublicRentalSettings = {
   __typename?: 'PublicRentalSettings';
+  /** Renting for a pod closes this many hours before it starts; 0 closes it when the pod starts. */
   booking_cutoff_hours: Scalars['Int']['output'];
   deposit_refundable: Scalars['Boolean']['output'];
   enabled: Scalars['Boolean']['output'];
@@ -40670,7 +40671,7 @@ export type Query = {
   chatMuteState: ChatMuteState;
   /** Host(s) and participants of a pod's chat (members only). */
   chatParticipants: ChatParticipants;
-  /** A pod's (pod_id) or club's (club_id) chat history for its details page — any signed-in viewer. */
+  /** A pod's (pod_id) or club's (club_id) chat history for its details page — any signed-in viewer. closed is true once the pod is over: its members can still read, and nobody can join or post any more. */
   chatPreview: ChatPreview;
   /** Unread lines across the viewer's pod and club rooms, muted rooms left out. */
   chatUnreadTotal: Scalars['Int']['output'];
@@ -42012,7 +42013,12 @@ export type Query = {
   physicalGiftCardsTable: PhysicalGiftCardAdminCardTablePage;
   /** Everything pinned on this line, newest pin first. */
   pinnedStaffMessages: Array<StaffMessage>;
-  /** include_deleted opens a cancelled pod too — honored for admin reviewers only. */
+  /**
+   * One pod. Past its end it takes no booking and the apps sell nothing on it:
+   * seats_taken is then how many joined, never how many attended, and
+   * seats_available and product stock are not on offer.
+   * include_deleted opens a cancelled pod too — honored for admin reviewers only.
+   */
   pod?: Maybe<Pod>;
   /**
    * The pod's attendance roster. Readable by the pod's host/co-host and by an
@@ -42043,6 +42049,7 @@ export type Query = {
    * created_at; search matches the banner name, the pod title and the club.
    */
   podBannersTable: PodBannerTablePage;
+  /** One pod by the two slugs of its page link, read the way pod is. */
   podBySlugs?: Maybe<Pod>;
   podCalculator?: Maybe<PodCalculator>;
   /** The saved calculation as a PDF report, base64-encoded for the browser to save. */
@@ -42141,7 +42148,7 @@ export type Query = {
    * city_id, scheduled_at, pod_start; search matches the pod title and club.
    */
   podPromosTable: PodPromoTablePage;
-  /** Anyone: what the pod's venue rents out, and how much is left for this pod. */
+  /** Anyone: what the pod's venue rents out, and how much is left for this pod. Once the pod is over it is only what was on offer: nothing can be rented, and what is left and the deposits no longer apply. */
   podRentals: PodRentalCatalogue;
   /** What revoking this pod's cancellation would cost, and whether it is allowed. */
   podRevokePreview: PodRevokePreview;
@@ -50354,7 +50361,7 @@ export type RentalRefundAttempt = {
 /** Finance > Rented Items > Settings — the rules every venue rental runs under. */
 export type RentalSettings = {
   __typename?: 'RentalSettings';
-  /** Renting for a pod closes this many hours before it starts. */
+  /** Renting for a pod closes this many hours before it starts; 0 closes it when the pod starts. */
   booking_cutoff_hours: Scalars['Int']['output'];
   /** Duncit's commission on rent (never on the deposit), percent. */
   commission_pct: Scalars['Float']['output'];
@@ -50372,6 +50379,7 @@ export type RentalSettings = {
 };
 
 export type RentalSettingsInput = {
+  /** Renting for a pod closes this many hours before it starts; 0 closes it when the pod starts. */
   booking_cutoff_hours?: InputMaybe<Scalars['Int']['input']>;
   commission_pct?: InputMaybe<Scalars['Float']['input']>;
   deposit_auto_release_days?: InputMaybe<Scalars['Int']['input']>;

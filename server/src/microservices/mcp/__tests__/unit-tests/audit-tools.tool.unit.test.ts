@@ -33,9 +33,10 @@ describe('mcp_audit_tools — the catalog', () => {
     // + 3 read-only social media tools (post pictures, batch, video frames)
     // + 4 pod money tools (read-only)
     // + tech_mobile_release_readiness + uploads_upload_file (a write that can fetch a link) are curated.
-    expect(report.total_tools).toBe(49);
-    expect(report.by_kind).toEqual({ CURATED: 36, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 33, WRITE: 13, DESTRUCTIVE: 3 });
+    // pods_page_state, a read, is one of them.
+    expect(report.total_tools).toBe(50);
+    expect(report.by_kind).toEqual({ CURATED: 37, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 34, WRITE: 13, DESTRUCTIVE: 3 });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -55,8 +56,8 @@ describe('mcp_audit_tools — the catalog', () => {
     expect(report.categories.find((entry) => entry.category === 'pods')).toEqual({
       category: 'pods',
       label: 'Pods',
-      tools: 12,
-      by_risk: { READ: 8, WRITE: 3, DESTRUCTIVE: 1 },
+      tools: 13,
+      by_risk: { READ: 9, WRITE: 3, DESTRUCTIVE: 1 },
       served_on: endpointsForCategory('pods'),
     });
     expect(report.categories.find((entry) => entry.category === 'hr')).toMatchObject({ tools: 0, by_risk: {} });
@@ -66,8 +67,8 @@ describe('mcp_audit_tools — the catalog', () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
     const byKey = Object.fromEntries(report.connectors.map((connector) => [connector.key, connector]));
     expect(report.connectors).toHaveLength(MCP_ENDPOINTS.length);
-    expect(byKey.pods).toMatchObject({ tools: 8, url: `${PUBLIC_URL}/pods/mcp`, label: 'Pods console' });
-    expect(byKey.admin.tools).toBe(9);
+    expect(byKey.pods).toMatchObject({ tools: 9, url: `${PUBLIC_URL}/pods/mcp`, label: 'Pods console' });
+    expect(byKey.admin.tools).toBe(10);
     expect(byKey.finance.tools).toBe(3);
     expect(byKey.mcp.tools).toBe(0);
   });
@@ -115,7 +116,7 @@ describe('mcp_audit_tools — scope "mine"', () => {
 
   it('says how many tools the person can use and why each of the rest is hidden', async () => {
     const { mine } = await audit();
-    expect(mine?.usable_tools).toBe(23);
+    expect(mine?.usable_tools).toBe(24);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
     expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 26 });
@@ -136,9 +137,9 @@ describe('mcp_audit_tools — scope "mine"', () => {
   it('lists the person’s own connectors with what each would list', async () => {
     const { mine } = await audit();
     expect(mine?.connectors).toEqual([
-      { key: 'app', url: `${PUBLIC_URL}/app/mcp`, tools: 19 },
-      { key: 'partners', url: `${PUBLIC_URL}/partners/mcp`, tools: 19 },
-      { key: 'pods', url: `${PUBLIC_URL}/pods/mcp`, tools: 19 },
+      { key: 'app', url: `${PUBLIC_URL}/app/mcp`, tools: 20 },
+      { key: 'partners', url: `${PUBLIC_URL}/partners/mcp`, tools: 20 },
+      { key: 'pods', url: `${PUBLIC_URL}/pods/mcp`, tools: 20 },
       { key: 'mcp', url: `${PUBLIC_URL}/mcp/mcp`, tools: 7 },
       // Duncit Lite is open to every MCP user (its own resolvers decide what each may do).
       { key: 'lite', url: `${PUBLIC_URL}/lite/mcp`, tools: 7 },

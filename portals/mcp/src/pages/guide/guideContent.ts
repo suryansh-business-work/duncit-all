@@ -24,6 +24,7 @@ export const PROMPTS: readonly GuideTerm[] = [
   { name: 'explain_pod_money', descriptionKey: 'mcp.guide.promptExplainPodMoney' },
   { name: 'create_pod', descriptionKey: 'mcp.guide.promptCreatePod' },
   { name: 'join_free_pod', descriptionKey: 'mcp.guide.promptJoinFreePod' },
+  { name: 'check_pod', descriptionKey: 'mcp.guide.promptCheckPod' },
   { name: 'my_activity', descriptionKey: 'mcp.guide.promptMyActivity' },
   { name: 'run_self_test', descriptionKey: 'mcp.guide.promptRunSelfTest' },
   { name: 'find_tool', descriptionKey: 'mcp.guide.promptFindTool' },

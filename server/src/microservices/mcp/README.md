@@ -174,7 +174,26 @@ and accounts, so its tools are not built from this API's schema:
 
 `mcp_whoami`, `mcp_list_tools`, `mcp_search_tools`, `mcp_describe_tool`,
 `mcp_audit_tools`, `mcp_call_tool` (gateway), `mcp_my_usage`, `mcp_self_test`,
-`pods_audit_timings`.
+`pods_audit_timings`, `pods_page_state`.
+
+### A pod's page (`tools/pods/pod-page.*.ts`)
+
+`pods_page_state` is what one pod's details page shows right now, the same on mWeb and in the app. It takes
+`pod_doc_id`, or `club_slug` with `pod_slug` (the two parts of the page link), runs `pod` / `podBySlugs`,
+`podRentals`, `publicRentalSettings`, `publicFeatureFlags` and `chatPreview` (its counts, never a message) as the
+person, and never writes. Listed on the gateway and on every connector that serves the `pods` category, so a
+member can read Pod Rent, whose own tools are filed under `venues`.
+
+| It answers | Live pod (UPCOMING, ONGOING) | Over (PREVIOUS, `is_expired`) |
+|---|---|---|
+| `stats` | `people_in`, `spots_left` (null: no limit) | `joined`, `capacity` and `text` ("Joined — 1 of 15"); never "attended" |
+| `shop`, `rent` | price, stock, deposit, `open` | headed "What was on offer": name and price only |
+| `rent.note` | the cut-off; 0 hours reads "Renting closes when the pod starts" | the same |
+| `chat` | `OPEN` or `BOOK_POD` | `OPEN` for a member, else `POD_ENDED` ("Chat closed when the pod ended") |
+
+Over means past its end (`podLiveEnd`), not merely started. A part that cannot be read is null and named in
+`unavailable`. The words are the apps' own copy, held equal by `pod-page.state.unit.test.ts`. Every connector that
+lists the tool carries `POD_PAGE_RULE`; the `check_pod` and `join_free_pod` prompts use it.
 
 ### Pod money (`tools/pods/pod-money.tools.ts`)
 
@@ -398,7 +417,7 @@ The `review_social_creatives` prompt scores each creative on a weighted visual r
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `explain_pod_money`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `check_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `find_tool`.
 
 `make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
 

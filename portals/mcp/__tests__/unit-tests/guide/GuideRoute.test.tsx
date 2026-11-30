@@ -79,6 +79,7 @@ describe('GuidePage content', () => {
       'explain_pod_money',
       'create_pod',
       'join_free_pod',
+      'check_pod',
       'my_activity',
       'run_self_test',
       'find_tool',

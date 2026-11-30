@@ -39,7 +39,26 @@ describe('lead types', () => {
 
   it('are kept once each, in the CRM’s own order', async () => {
     const clean = await cleanDefinition({ lead_types: ['COMMUNITY_LEAD', 'VENUE_LEAD', 'COMMUNITY_LEAD'] });
-    expect(clean).toEqual({ lead_types: ['VENUE_LEAD', 'COMMUNITY_LEAD'], match: 'ALL', groups: [] });
+    expect(clean).toEqual({ lead_types: ['VENUE_LEAD', 'COMMUNITY_LEAD'], search: '', match: 'ALL', groups: [] });
+  });
+
+  it('may be the CRM’s WhatsApp leads, which come last', async () => {
+    expect((await cleanDefinition({ lead_types: ['WA_USER_LEAD', 'HOST_LEAD'] })).lead_types).toEqual(['HOST_LEAD', 'WA_USER_LEAD']);
+  });
+});
+
+describe('the search', () => {
+  const search = async (text?: string | null) => (await cleanDefinition({ lead_types: ['VENUE_LEAD'], search: text })).search;
+
+  it('is trimmed, and nothing when there is none', async () => {
+    expect(await search('  Baner cafe ')).toBe('Baner cafe');
+    for (const none of [undefined, null, '', '   ']) expect(await search(none)).toBe('');
+  });
+
+  it('is at most two hundred characters once trimmed', async () => {
+    const longest = 'x'.repeat(LIMITS.text);
+    expect(await search(` ${longest} `)).toBe(longest);
+    await expect(search(`${longest}x`)).rejects.toMatchObject(refusal('Keep the search under 200 characters', 'search'));
   });
 });
 

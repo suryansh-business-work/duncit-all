@@ -6,14 +6,12 @@ import { CommunicationLogModel } from '@modules/crm/communicationLog/communicati
 import { leadMoveResolvers } from '@modules/crm/leadMove/leadMove.resolver';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { offerGroups, resolveTargets } from '@modules/engagement/commissionOffer/commissionOffer.audience';
-import { recipientsFor } from '../../../marketing.service';
 import { audienceListService, type CrmAudienceListInput } from '../../../audienceList.service';
 import { AudienceListModel } from '../../../audienceList.model';
 import { AudienceMemberModel } from '../../../audienceMember.model';
-import { EmailCampaignRecipientModel } from '../../../emailCampaignRecipient.model';
 import { WaCampaignRecipientModel } from '../../../waCampaignRecipient.model';
 import type { CrmAudienceRule } from '../../crmAudience.types';
-import { contact, creator, define, holds, host, isIn, rewrite, rule, venue, yes } from '../fixtures';
+import { campaignEmail, contact, creator, define, holds, host, isIn, rewrite, rule, venue, yes } from '../fixtures';
 
 /**
  * A saved list of CRM leads: what is stored, how LIVE, FIXED and GROWING each
@@ -169,7 +167,7 @@ describe('a FIXED list', () => {
     await audienceListService.growAll();
     // A lead that no longer exists is not one, and a send cannot reach it.
     expect(await names(list.id)).toEqual(['Renamed']);
-    expect((await audienceListService.emailLeads(list.id)).map((lead) => lead.email)).toEqual(['changed@x.com']);
+    expect((await audienceListService.leads(list.id)).flatMap((lead) => lead.contacts ?? []).map((one) => one.email)).toEqual(['changed@x.com']);
   });
 
   it('keeps holding a lead that moved to another type, under its new one', async () => {
@@ -186,7 +184,7 @@ describe('a FIXED list', () => {
       { lead_type: 'VENUE_LEAD', count: 1 },
       { lead_type: 'HOST_LEAD', count: 1 },
     ]);
-    expect((await audienceListService.emailLeads(list.id)).map((lead) => [lead.lead_type, lead.email]).sort()).toEqual([
+    expect((await audienceListService.leads(list.id)).map((lead) => [lead.lead_type, lead.contacts?.[0]?.email]).sort()).toEqual([
       ['HOST_LEAD', 'moved@x.com'],
       ['VENUE_LEAD', 'stays@x.com'],
     ]);
@@ -208,12 +206,12 @@ describe('a GROWING list', () => {
   it('looks again before every send, and on the hourly job', async () => {
     const list = await save({ mode: 'GROWING' });
     await high('Mail');
-    expect((await audienceListService.emailLeads(list.id)).map((lead) => lead.email)).toEqual(['mail@x.com']);
+    expect((await audienceListService.leads(list.id)).flatMap((lead) => lead.contacts ?? []).map((one) => one.email)).toEqual(['mail@x.com']);
 
     const brief = await venue('Brief', { priority: 'High', contacts: [contact({ mobile_number: '9876500001' })] });
     await audienceListService.growAll();
     await cool(brief._id);
-    expect((await audienceListService.numberLeads(list.id)).map((lead) => lead.number)).toEqual(['9876500001']);
+    expect((await audienceListService.leads(list.id)).flatMap((lead) => lead.contacts ?? []).map((one) => one.mobile_number).filter(Boolean)).toEqual(['9876500001']);
     expect(await names(list.id)).toEqual(['Brief', 'Mail']);
   });
 
@@ -267,7 +265,7 @@ describe('deleting one', () => {
 describe('everything that needs an account', () => {
   const refused = { message: 'This list holds CRM leads, who have no Duncit account', extensions: { code: 'BAD_USER_INPUT' } };
 
-  it('refuses it: members, hand-picking, notifications, commission offers and a member campaign', async () => {
+  it('refuses it: members, hand-picking, notifications and commission offers', async () => {
     await high('One');
     const list = await save();
     const someone = String(new Types.ObjectId());
@@ -278,7 +276,6 @@ describe('everything that needs an account', () => {
     await expect(audienceListService.removeMember(list.id, someone)).rejects.toMatchObject(refused);
     await expect(notificationService.resolveTargetUsers({ scope: 'AUDIENCE_LIST', audience_list_id: list.id })).rejects.toMatchObject(refused);
     await expect(resolveTargets({ audience_list_ids: [list.id] } as never)).rejects.toMatchObject(refused);
-    await expect(recipientsFor('AUDIENCE_LIST', list.id)).rejects.toMatchObject(refused);
   });
 
   it('holds no account, so a popup aimed at one shows to nobody', async () => {
@@ -298,7 +295,7 @@ describe('a lead’s campaign history', () => {
   it('follows it when it moves to another type', async () => {
     const lead = await high('One');
     const sent = { lead_type: 'VENUE_LEAD', lead_id: lead._id, status: 'SENT' };
-    await EmailCampaignRecipientModel.create({ ...sent, campaign_id: 'c1', key: 'k1', email: 'one@x.com', clicked_at: new Date() });
+    await campaignEmail('VENUE_LEAD', lead._id, { clicked_at: new Date() });
     await WaCampaignRecipientModel.create({ ...sent, campaign_id: 'w1', destination: '919876500001' });
     await leadMoveResolvers.Mutation.moveCrmLeads(null, { input: { from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: [String(lead._id)] } }, makeContext({ roles: ['CRM_MANAGER'] }));
 

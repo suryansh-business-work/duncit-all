@@ -13,24 +13,21 @@ import mongoose, { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
 import { UserModel } from '@modules/access/user/user.model';
 import { leadMoveResolvers } from '@modules/crm/leadMove/leadMove.resolver';
-import { isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
+import { INVALID_NUMBER_REASON, isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
 import { listCampaigns, listTemplates } from '@modules/platform/aisensy/aisensy.project';
 import { aisensyService } from '@modules/platform/aisensy/aisensy.service';
 import { WaPreferenceModel } from '@modules/platform/whatsapp/waPreference.model';
 import { audienceListService } from '../../audienceList.service';
-import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
 import { waCampaignService } from '../../waCampaign.service';
 import { contact, creator, define, host, rewrite, venue } from '../../crmAudience/__tests__/fixtures';
+import { runWhatsapp as finished } from '../../campaigns/__tests__/helpers';
 
 /**
  * A WhatsApp campaign to a list of CRM leads: whatever way an operator typed a
  * number, it is written to once and in full; what happened is kept against the
  * lead; and a retry goes back to the same leads as they are now.
  */
-
-const realSetTimeout = globalThis.setTimeout;
-const pause = (ms: number) => new Promise((resolve) => realSetTimeout(resolve, ms));
 
 beforeAll(() => Promise.all(Object.values(mongoose.models).map((model) => model.init())), 60_000);
 beforeEach(() => {
@@ -62,14 +59,6 @@ const listOf = () => audienceListService.createCrm({ name: 'Leads', owner: 'Asha
 const blast = async (audience_list_id: string) =>
   waCampaignService.send({ name: 'Venue blast', wa_campaign_name: 'venue_offer', audience: 'AUDIENCE_LIST', audience_list_id, template_params: ['{{first_name}}', '{{city}}'] });
 
-async function finished(campaignId: string) {
-  for (let i = 0; i < 250; i += 1) {
-    const doc = await WaCampaignModel.findOne({ campaign_id: campaignId }).lean();
-    if (doc && doc.status !== 'SENDING') return doc;
-    await pause(20);
-  }
-  throw new Error(`campaign ${campaignId} never finished`);
-}
 const rows = (campaign_id: string) => WaCampaignRecipientModel.find({ campaign_id }).sort({ name: 1 }).lean();
 const byPhone = (name: string, mobile_number: string, over: Record<string, unknown> = {}) => venue(name, { contacts: [contact({ name, mobile_number })], ...over });
 
@@ -112,12 +101,12 @@ describe('the numbers', () => {
     expect(done).toMatchObject({ status: 'SENT', sent_count: 1 });
     expect(sends().map((input) => input.destination)).toEqual(['919876500001']);
     const short = (await rows(out.campaign_id)).find((row) => row.name === 'Short');
-    expect(short).toMatchObject({ status: 'SKIPPED', reason: 'No WhatsApp number with a country code' });
+    expect(short).toMatchObject({ status: 'SKIPPED', reason: INVALID_NUMBER_REASON });
   });
 });
 
 describe('a send', () => {
-  it('writes to each number once, however many leads share it, and keeps the lead it was for', async () => {
+  it('writes to each number once, however many leads share it, and keeps a row for every lead, with why when it was left out', async () => {
     const first = await byPhone('First', '+91 98765 00001');
     await host('Same Number', { contacts: [contact({ whatsapp_number: '098765-00001' })] });
     const other = await creator('Other', { contacts: [contact({ name: 'Other', mobile_number: '9876500002' })] });
@@ -126,10 +115,15 @@ describe('a send', () => {
     expect(await waCampaignService.reach('AUDIENCE_LIST', { audience_list_id: id })).toBe(2);
 
     const out = await blast(id);
-    expect(await finished(out.campaign_id)).toMatchObject({ status: 'SENT', recipient_count: 2, sent_count: 2 });
-    expect((await rows(out.campaign_id)).map(({ name, destination, status, user_id, lead_type, lead_id }) => ({ name, destination, status, user_id, lead_type, lead_id }))).toEqual([
-      { name: 'First', destination: '919876500001', status: 'SENT', user_id: null, lead_type: 'VENUE_LEAD', lead_id: first._id },
-      { name: 'Other', destination: '919876500002', status: 'SENT', user_id: null, lead_type: 'CREATOR_LEAD', lead_id: other._id },
+    expect(await finished(out.campaign_id)).toMatchObject({ status: 'SENT', recipient_count: 4, sent_count: 2, skipped_count: 2 });
+    const all = await rows(out.campaign_id);
+    expect(all.filter((row) => row.status === 'SENT').map(({ name, destination, user_id, lead_type, lead_id }) => ({ name, destination, user_id, lead_type, lead_id }))).toEqual([
+      { name: 'First', destination: '919876500001', user_id: null, lead_type: 'VENUE_LEAD', lead_id: first._id },
+      { name: 'Other', destination: '919876500002', user_id: null, lead_type: 'CREATOR_LEAD', lead_id: other._id },
+    ]);
+    expect(all.filter((row) => row.status === 'SKIPPED').map(({ lead_type, reason }) => [lead_type, reason]).sort()).toEqual([
+      ['HOST_LEAD', 'Somebody else in this audience has the same number'],
+      ['VENUE_LEAD', 'No WhatsApp number with a country code'],
     ]);
   });
 
@@ -202,9 +196,9 @@ describe('a retry', () => {
     const after = await rows(out.campaign_id);
     // Still one row per lead it walked: nobody who joined since is pulled in.
     expect(after.map(({ name, status, attempts }) => [name, status, attempts])).toEqual([
-      ['Deleted', 'SKIPPED', 1],
+      ['Deleted', 'SKIPPED', 0],
       ['Right', 'SENT', 1],
-      ['Wrong', 'SENT', 2],
+      ['Wrong', 'SENT', 1],
     ]);
     expect(after[2].destination).toBe('919876500007');
   });

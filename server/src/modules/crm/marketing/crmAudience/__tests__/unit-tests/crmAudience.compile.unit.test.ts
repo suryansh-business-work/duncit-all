@@ -16,7 +16,8 @@ import { ANSWERS } from '../../crmAudience.conditions';
 import { compileDefinition } from '../../crmAudience.compile';
 import { CRM_AUDIENCE_FIELDS } from '../../crmAudience.fields';
 import { LookupCache } from '../../crmAudience.lookups';
-import { FIELD_GROUPS, OPS_BY_KIND, type CrmAudienceDefinition, type CrmAudienceRule } from '../../crmAudience.types';
+import { AUDIENCE_LEAD_TYPES, EVERYTHING, FIELD_GROUPS, NOTHING, OPS_BY_KIND, type AudienceLeadType, type CrmAudienceDefinition, type CrmAudienceRule } from '../../crmAudience.types';
+import { WA_ANSWERS } from '../../crmAudience.wa';
 import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
 
 /** How filters join inside a group, how groups join, and which lead types each one touches. */
@@ -31,7 +32,8 @@ const IS_NEW = { lead_status: { $in: ['New'] } };
 const IN_PUNE = { city: { $in: ['Pune'] } };
 const BIG = { capacity_min: { $gte: 50 } };
 
-const define = (over: Partial<CrmAudienceDefinition>): CrmAudienceDefinition => ({ lead_types: ['VENUE_LEAD'], match: 'ALL', groups: [], ...over });
+const define = (over: Partial<CrmAudienceDefinition>): CrmAudienceDefinition => ({ lead_types: ['VENUE_LEAD'], search: '', match: 'ALL', groups: [], ...over });
+const compiled = async (type: AudienceLeadType, over: Partial<CrmAudienceDefinition>) => (await compileDefinition(define({ lead_types: [type], ...over }))).get(type);
 
 describe('joining', () => {
   it('no filters is every lead of those types', async () => {
@@ -103,6 +105,89 @@ describe('a filter only some lead types have', () => {
   });
 });
 
+describe('a search', () => {
+  const asked = async (type: AudienceLeadType) => JSON.stringify(await compiled(type, { search: 'Baner (West)' }), (_key, value) => (value instanceof RegExp ? String(value) : value));
+
+  it('is needed beside the groups, however they are joined', async () => {
+    const groups: CrmAudienceDefinition['groups'] = [
+      { match: 'ALL', rules: [STATUS] },
+      { match: 'ALL', rules: [CITY] },
+    ];
+    const any = await compiled('HOST_LEAD', { search: 'asha', match: 'ANY', groups });
+    expect(any).toEqual({ $and: [await compiled('HOST_LEAD', { search: 'asha' }), { $or: [IS_NEW, IN_PUNE] }] });
+  });
+
+  it('looks in names and places, and in a handle or a website where there is one', async () => {
+    const found = String(/Baner \(West\)/i);
+    const at = (path: string) => `{"${path}":${JSON.stringify(found)}}`;
+    const venue = await asked('VENUE_LEAD');
+    for (const path of ['venue_name', 'city', 'area', 'website']) expect(venue).toContain(at(path));
+    expect(venue).toContain('"contacts":{"$elemMatch":{"$and":[{"name"');
+    expect(venue).not.toContain('handle');
+    expect(await asked('CREATOR_LEAD')).toContain(at('handle'));
+    const wa = await asked('WA_USER_LEAD');
+    for (const path of ['name', 'push_name', 'city', 'area']) expect(wa).toContain(at(path));
+    expect(wa).not.toContain('website');
+  });
+
+  it.each(AUDIENCE_LEAD_TYPES)('of %s never looks in an address or a number', async (type) => {
+    const paths = new Set<string>();
+    JSON.stringify(await compiled(type, { search: 'asha' }), (key, value) => {
+      if (key && !key.startsWith('$') && Number.isNaN(Number(key))) paths.add(key);
+      return value;
+    });
+    expect(paths.size).toBeGreaterThanOrEqual(4);
+    expect([...paths].filter((path) => /email|phone|mobile|whatsapp/.test(path))).toEqual([]);
+  });
+
+  it('takes the text literally', async () => {
+    const wa = (await compiled('WA_USER_LEAD', { search: 'a.c' })) as { $or: Record<string, RegExp>[] };
+    const city = wa.$or.find((part) => part.city)?.city;
+    expect(city?.test('xA.Cx')).toBe(true);
+    expect(city?.test('abc')).toBe(false);
+  });
+});
+
+describe('a WhatsApp lead', () => {
+  const WA_ONLY = rule('wa_stage', 'in', { values: ['NEW'] });
+
+  it('is asked of its own fields only, and the CRM’s leads are not asked of them', async () => {
+    const groups: CrmAudienceDefinition['groups'] = [{ match: 'ALL', rules: [CITY, WA_ONLY, CAPACITY] }];
+    const both = await compileDefinition(define({ lead_types: ['VENUE_LEAD', 'WA_USER_LEAD'], groups }));
+    expect(both.get('VENUE_LEAD')).toEqual({ $and: [IN_PUNE, BIG] });
+    expect(both.get('WA_USER_LEAD')).toEqual({ $and: [IN_PUNE, { stage: { $in: ['NEW', '', null] } }] });
+  });
+
+  it('keeps some fields under another name, and some it has only one value for', async () => {
+    const only = (one: CrmAudienceRule) => compiled('WA_USER_LEAD', { groups: [{ match: 'ALL', rules: [one] }] });
+    expect(await only(rule('lead_status', 'in', { values: ['CONTACTED'] }))).toEqual({ stage: { $in: ['CONTACTED'] } });
+    expect(await only(rule('lead_status', 'not_in', { values: ['NEW'] }))).toEqual({ $nor: [{ stage: { $in: ['NEW', '', null] } }] });
+    expect(await only(rule('created_at', 'set'))).toEqual({ imported_at: { $ne: null } });
+    expect(await only(rule('updated_at', 'set'))).toEqual({ updated_at: { $ne: null } });
+    expect(await only(rule('area', 'set'))).toEqual({ area: { $nin: ['', null] } });
+    expect(await only(rule('lead_source', 'in', { values: ['Referral', 'WhatsApp'] }))).toEqual(EVERYTHING);
+    expect(await only(rule('lead_source', 'in', { values: ['Referral'] }))).toEqual(NOTHING);
+    expect(await only(rule('lead_source', 'not_in', { values: ['WhatsApp'] }))).toEqual({ $nor: [EVERYTHING] });
+    expect(await only(rule('lead_source', 'not_in', { values: ['Referral'] }))).toEqual({ $nor: [NOTHING] });
+  });
+
+  it('asked for one of no values at all is not one of them', async () => {
+    expect(await compiled('WA_USER_LEAD', { groups: [{ match: 'ALL', rules: [rule('tags', 'in')] }] })).toEqual({ $or: [{ tags: { $in: [] } }, { ai_tags: { $in: [] } }] });
+  });
+
+  // A path it does not have is blank on every one of them: "is not set" would hold them all.
+  it('is left alone by every field it has no place for, whatever is asked', async () => {
+    const without = CRM_AUDIENCE_FIELDS.filter((def) => def.lead_types && !def.lead_types.includes('WA_USER_LEAD'));
+    expect(without.length).toBeGreaterThan(40);
+    for (const def of without) {
+      for (const op of OPS_BY_KIND[def.kind]) {
+        const one = rule(def.key, op, { value: '1', values: ['1', '2'] });
+        expect([def.key, op, await compiled('WA_USER_LEAD', { groups: [{ match: 'ALL', rules: [one] }] })]).toEqual([def.key, op, EVERYTHING]);
+      }
+    }
+  });
+});
+
 describe('a custom field switched off since the list was saved', () => {
   it('matches nobody, rather than everybody', async () => {
     const gone = rule('custom:gone', 'set');
@@ -113,14 +198,15 @@ describe('a custom field switched off since the list was saved', () => {
 });
 
 describe('the catalogue', () => {
-  it('offers no field the compiler cannot answer', () => {
-    const unanswered = CRM_AUDIENCE_FIELDS.filter((def) => !def.path && !ANSWERS[def.key]).map((def) => def.key);
-    expect(unanswered).toEqual([]);
-  });
+  const isAsked = (type: AudienceLeadType) => CRM_AUDIENCE_FIELDS.filter((def) => !def.lead_types || def.lead_types.includes(type));
 
-  it('answers nothing it does not offer', () => {
-    const offered = new Set(CRM_AUDIENCE_FIELDS.map((def) => def.key));
-    expect(Object.keys(ANSWERS).filter((key) => !offered.has(key))).toEqual([]);
+  it.each([
+    ['a CRM lead', CRM_LEAD_ENTITY_TYPES.flatMap(isAsked), ANSWERS],
+    ['a WhatsApp lead', isAsked('WA_USER_LEAD'), WA_ANSWERS],
+  ])('offers no field that cannot be answered of %s, and answers none it does not offer', (_what, fields, answers) => {
+    expect(fields.filter((def) => !def.path && !answers[def.key]).map((def) => def.key)).toEqual([]);
+    const offered = new Set(fields.map((def) => def.key));
+    expect(Object.keys(answers).filter((key) => !offered.has(key))).toEqual([]);
   });
 
   it('names each field once, in a section that exists, with a kind that can be asked something', () => {
@@ -134,8 +220,9 @@ describe('the catalogue', () => {
 
   it('gives every list field its values from somewhere, and every restricted field a lead type that exists', () => {
     for (const def of CRM_AUDIENCE_FIELDS) {
-      if (def.kind === 'ENUM') expect(Boolean(def.options?.length) !== Boolean(def.optionsFrom)).toBe(true);
-      for (const type of def.lead_types ?? []) expect(CRM_LEAD_ENTITY_TYPES).toContain(type);
+      const sources = [def.options?.length, def.optionsByType, def.optionsFrom].filter(Boolean);
+      if (def.kind === 'ENUM') expect([def.key, sources.length]).toEqual([def.key, 1]);
+      for (const type of def.lead_types ?? []) expect(AUDIENCE_LEAD_TYPES).toContain(type);
     }
   });
 });

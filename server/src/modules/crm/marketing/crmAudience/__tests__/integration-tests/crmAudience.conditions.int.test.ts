@@ -12,10 +12,9 @@ import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 import { logs } from '@observability/log';
 import type { CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { audienceListService } from '../../../audienceList.service';
-import { EmailCampaignRecipientModel } from '../../../emailCampaignRecipient.model';
 import { WaCampaignRecipientModel } from '../../../waCampaignRecipient.model';
 import { NONE_OPTION } from '../../crmAudience.types';
-import { ALL_TYPES, account, community, contact, creator, daysAgo, define, holds, host, isIn, no, notIn, rewrite, rule, seller, venue, yes } from '../fixtures';
+import { ALL_TYPES, account, campaignEmail, community, contact, creator, daysAgo, define, holds, host, isIn, no, notIn, rewrite, rule, seller, venue, yes } from '../fixtures';
 
 /**
  * Each question that a plain comparison cannot answer, asked of real leads: the
@@ -260,16 +259,7 @@ describe('the Duncit account behind a lead', () => {
 });
 
 describe('campaigns', () => {
-  const emailed = (lead: { _id: Types.ObjectId }, over: Record<string, unknown> = {}) =>
-    EmailCampaignRecipientModel.create({
-      campaign_id: 'c1',
-      key: new Types.ObjectId().toHexString(),
-      email: `${lead._id.toHexString()}@x.com`,
-      lead_type: 'VENUE_LEAD',
-      lead_id: lead._id,
-      status: 'SENT',
-      ...over,
-    });
+  const emailed = (lead: { _id: Types.ObjectId }, over: Record<string, unknown> = {}) => campaignEmail('VENUE_LEAD', lead._id, over);
 
   it('only a message that really went out was a campaign', async () => {
     const sent = await venue('Sent');
@@ -277,7 +267,8 @@ describe('campaigns', () => {
     const skipped = await venue('Skipped');
     const failed = await venue('Failed');
     await venue('Never');
-    await emailed(sent);
+    // Lined up long before it went out: what counts is when it did.
+    await emailed(sent, { created_at: daysAgo(60), sent_at: daysAgo(1) });
     await emailed(old, { created_at: daysAgo(60) });
     await emailed(skipped, { status: 'SKIPPED' });
     await emailed(failed, { status: 'FAILED' });

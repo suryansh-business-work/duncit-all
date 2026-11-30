@@ -4,12 +4,12 @@ import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { LocationModel } from '@modules/platform/location/location.model';
-import { CrmDynamicFieldModel } from '@modules/crm/crm/crm.model';
-import { EmailVerificationModel } from '@modules/crm/emailVerification/emailVerification.model';
+import { CrmDynamicFieldModel, VenueLeadModel } from '@modules/crm/crm/crm.model';
+import { WaLeadListModel } from '@modules/crm/whatsapp/whatsapp.model.ops';
 import { crmAudienceService, type CrmList } from '../../crmAudience.service';
 import { CRM_AUDIENCE_FIELDS } from '../../crmAudience.fields';
 import { NONE_OPTION } from '../../crmAudience.types';
-import { ALL_TYPES, community, contact, creator, daysAgo, define, host, isIn, rewrite, rule, seller, venue, yes } from '../fixtures';
+import { ALL_TYPES, EVERY_TYPE, community, contact, creator, daysAgo, define, host, isIn, rewrite, rule, seller, venue, waLead, yes } from '../fixtures';
 
 /** A CRM audience read as one list: how many, who, what of them is shown, and who a send goes to. */
 
@@ -162,6 +162,31 @@ describe('a page of leads', () => {
   });
 });
 
+describe('a lead stored with next to nothing', () => {
+  it('reads as blanks, and is still written to', async () => {
+    const { insertedId } = await VenueLeadModel.collection.insertOne({ contacts: [{ email: 'a@x.com', mobile_number: '9876500001' }] } as never);
+    expect((await crmAudienceService.previewTable(define(['VENUE_LEAD']), true)).rows).toEqual([
+      {
+        id: String(insertedId),
+        lead_type: 'VENUE_LEAD',
+        name: '',
+        city: '',
+        area: '',
+        lead_status: '',
+        priority: '',
+        lead_source: '',
+        assigned_to: '',
+        quality_score: null,
+        email: 'a@x.com',
+        phone: '9876500001',
+        last_activity_at: null,
+        created_at: null,
+      },
+    ]);
+    expect(await crmAudienceService.leads(list(['VENUE_LEAD']))).toMatchObject([{ lead_type: 'VENUE_LEAD', _id: insertedId, contacts: [{ email: 'a@x.com', mobile_number: '9876500001' }] }]);
+  });
+});
+
 describe('what the filter builder offers', () => {
   it('every built-in field, with its ops and the lead types that have it', async () => {
     const fields = await crmAudienceService.fields();
@@ -170,8 +195,46 @@ describe('what the filter builder offers', () => {
     expect(byKey.get('has_email')).toEqual({ key: 'has_email', group: 'CONTACT', kind: 'BOOLEAN', ops: ['is_true', 'is_false'], lead_types: ALL_TYPES, label: '', options: [] });
     expect(byKey.get('capacity_min')).toMatchObject({ kind: 'NUMBER', lead_types: ['VENUE_LEAD'], ops: ['between', 'gte', 'lte', 'set', 'not_set'] });
     expect(byKey.get('member_platform')?.options.map((option) => option.value)).toEqual(['ANDROID', 'IOS', 'WEB']);
-    // "Qualified" is a host status only, and is offered once.
-    expect(byKey.get('lead_status')?.options.map((option) => option.value)).toEqual(['New', 'Contacted', 'Follow-up', 'Negotiation', 'Won', 'Lost', 'Qualified']);
+  });
+
+  it('each status once, with the lead types it is one of', async () => {
+    const status = (await crmAudienceService.fields()).find((field) => field.key === 'lead_status');
+    expect(status?.lead_types).toEqual(EVERY_TYPE);
+    const crm = ['New', 'Contacted', 'Follow-up', 'Negotiation', 'Won', 'Lost'];
+    const stages = ['NEW', 'CONTACTED', 'REPLIED', 'INTERESTED', 'CONVERTED', 'NOT_INTERESTED'];
+    expect(status?.options).toEqual([
+      ...crm.map((value) => ({ value, label: value, lead_types: ALL_TYPES })),
+      { value: 'Qualified', label: 'Qualified', lead_types: ['HOST_LEAD', 'ECOMM_LEAD', 'CREATOR_LEAD', 'COMMUNITY_LEAD'] },
+      ...stages.map((value) => ({ value, label: value, lead_types: ['WA_USER_LEAD'] })),
+    ]);
+  });
+
+  it('what a WhatsApp lead holds beside the CRM’s own, and its lists by name', async () => {
+    await venue('V', { city: 'Pune', tags: ['vip'] });
+    await waLead('919876500001', { city: 'Goa', tags: ['runner'], ai_tags: ['vip', 'cyclist'], user_type: 'Host', language: 'Hindi', country: 'IN', state: 'Goa', source_groups: [{ jid: 'g1', name: 'Runners' }, { jid: 'g2', name: 'Runners' }], source_communities: [{ jid: 'c1', name: 'Goa Life' }] });
+    // Another linked account's leads are nobody here.
+    await waLead('919876500002', { connection_key: 'other', city: 'Delhi', tags: ['stranger'] });
+    const list = await WaLeadListModel.create({ name: 'Runners of Goa' });
+    await WaLeadListModel.create({ name: 'All of Goa', kind: 'SMART', filter: { match: 'ALL', rules: [{ field: 'city', op: 'eq', value: 'Goa' }] } });
+    await WaLeadListModel.create({ name: 'Not ours', connection_key: 'other' });
+
+    const fields = new Map((await crmAudienceService.fields()).map((field) => [field.key, field]));
+    const offered = (key: string) => fields.get(key)?.options.map((option) => option.value);
+    expect(offered('city')).toEqual(['Goa', 'Pune']);
+    expect(offered('tags')).toEqual(['cyclist', 'runner', 'vip']);
+    expect(offered('wa_tags')).toEqual(['runner']);
+    expect(offered('wa_ai_tags')).toEqual(['cyclist', 'vip']);
+    expect(offered('wa_user_type')).toEqual(['Host']);
+    expect(offered('wa_language')).toEqual(['Hindi']);
+    expect(offered('wa_country')).toEqual(['IN']);
+    expect(offered('wa_state')).toEqual(['Goa']);
+    expect(offered('wa_source_group')).toEqual(['Runners']);
+    expect(offered('wa_source_community')).toEqual(['Goa Life']);
+    expect(offered('wa_stage')).toEqual(['NEW', 'CONTACTED', 'REPLIED', 'INTERESTED', 'CONVERTED', 'NOT_INTERESTED']);
+    expect(offered('wa_number_status')).toEqual(['UNKNOWN', 'ON_WHATSAPP', 'NOT_ON_WHATSAPP']);
+    expect(fields.get('wa_list')?.options.map((option) => option.label)).toEqual(['All of Goa', 'Runners of Goa']);
+    expect(fields.get('wa_list')?.options[1]).toEqual({ value: String(list._id), label: 'Runners of Goa' });
+    expect([...fields.values()].filter((field) => field.group === 'WHATSAPP').every((field) => field.lead_types.join() === 'WA_USER_LEAD')).toBe(true);
   });
 
   it('the values really stored, once each and in order, from the lead types that have the field', async () => {
@@ -244,44 +307,13 @@ describe('what the filter builder offers', () => {
   });
 });
 
-describe('who an email goes to', () => {
-  it('one address per lead, each address once, and none the last check found does not exist', async () => {
-    const first = await venue('Shared Venue', { contacts: [contact({ name: '', email: '' }), contact({ name: 'Asha', email: 'Shared@X.com' }), contact({ email: 'second@x.com' })] });
-    await host('Shared Host', { contacts: [contact({ name: 'Other', email: 'shared@x.com' })] });
-    await venue('Dead', { contacts: [contact({ email: 'dead@x.com' })] });
-    await venue('Recovered', { contacts: [contact({ name: '', email: 'back@x.com' })] });
-    await venue('No Mail', { contacts: [contact({ mobile_number: '9876500001' })] });
-    const check = (email: string, status: string, created_at: Date) => EmailVerificationModel.create({ email, status, source: 'SINGLE', checked_by: { id: 'u' }, created_at });
-    await check('dead@x.com', 'VERIFIED', daysAgo(10));
-    await check('dead@x.com', 'INVALID', daysAgo(1));
-    await check('back@x.com', 'INVALID', daysAgo(10));
-    await check('back@x.com', 'RISKY', daysAgo(1));
-
-    const leads = await crmAudienceService.emailLeads(list(['VENUE_LEAD', 'HOST_LEAD']));
-    expect(leads).toHaveLength(2);
-    expect(leads.find((lead) => lead.email === 'shared@x.com')).toEqual({ email: 'shared@x.com', name: 'Asha', lead_type: 'VENUE_LEAD', lead_id: first._id });
-    // A contact with no name is written to under the lead's.
-    expect(leads.find((lead) => lead.email === 'back@x.com')).toMatchObject({ name: 'Recovered' });
-  });
-
-  it('follows the list’s filters', async () => {
-    await venue('In', { priority: 'High', contacts: [contact({ email: 'in@x.com' })] });
+describe('who a campaign goes to', () => {
+  it('every lead, with every contact it has, following the list’s filters', async () => {
+    const both = await venue('Both', { city: 'Goa', priority: 'High', contacts: [contact({ name: 'Mobile', mobile_number: '9876500001' }), contact({ name: 'Wa', whatsapp_number: '9876500002', email: 'wa@x.com' })] });
     await venue('Out', { contacts: [contact({ email: 'out@x.com' })] });
     const high = list(['VENUE_LEAD'], { crm_groups: [{ match: 'ALL', rules: [isIn('priority', 'High')] }] });
-    expect((await crmAudienceService.emailLeads(high)).map((lead) => lead.email)).toEqual(['in@x.com']);
-  });
-});
-
-describe('who a WhatsApp message goes to', () => {
-  it('one number per lead, WhatsApp before mobile, with the city the message may fill in', async () => {
-    const both = await venue('Both', { city: 'Goa', contacts: [contact({ name: 'Mobile', mobile_number: '9876500001' }), contact({ name: 'Wa', whatsapp_number: '9876500002' })] });
-    await host('Unnamed', { contacts: [contact({ name: '', mobile_number: '9876500003' })] });
-    await host('Mail Only', { contacts: [contact({ email: 'a@x.com' })] });
-
-    const leads = await crmAudienceService.numberLeads(list(['VENUE_LEAD', 'HOST_LEAD']));
-    expect(leads).toEqual([
-      { number: '9876500002', name: 'Wa', city: 'Goa', lead_type: 'VENUE_LEAD', lead_id: both._id },
-      expect.objectContaining({ number: '9876500003', name: 'Unnamed', lead_type: 'HOST_LEAD' }),
+    expect(await crmAudienceService.leads(high)).toMatchObject([
+      { lead_type: 'VENUE_LEAD', _id: both._id, name: 'Both', city: 'Goa', contacts: [{ name: 'Mobile', mobile_number: '9876500001' }, { name: 'Wa', whatsapp_number: '9876500002', email: 'wa@x.com' }] },
     ]);
   });
 
@@ -292,12 +324,12 @@ describe('who a WhatsApp message goes to', () => {
     await rewrite('VENUE_LEAD', asha._id, { 'contacts.0.mobile_number': '9876599999' });
     await gone.deleteOne();
 
-    const found = await crmAudienceService.numbersFor([
+    const found = await crmAudienceService.leadsByRef([
       { lead_type: 'VENUE_LEAD', lead_id: asha._id },
       { lead_type: 'HOST_LEAD', lead_id: gone._id },
     ]);
-    expect(found.map((lead) => lead.number)).toEqual(['9876599999']);
-    expect(await crmAudienceService.numbersFor([])).toEqual([]);
+    expect(found.map((lead) => lead.contacts?.[0]?.mobile_number)).toEqual(['9876599999']);
+    expect(await crmAudienceService.leadsByRef([])).toEqual([]);
   });
 });
 

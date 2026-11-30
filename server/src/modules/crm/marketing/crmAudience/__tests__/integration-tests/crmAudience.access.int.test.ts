@@ -15,7 +15,7 @@ import { WaCampaignRecipientModel } from '../../../waCampaignRecipient.model';
 import { waCampaignResolvers } from '../../../waCampaign.resolver';
 import { waCampaignService } from '../../../waCampaign.service';
 import { crmAudienceResolvers } from '../../crmAudience.resolver';
-import { contact, define, host, venue } from '../fixtures';
+import { contact, define, host, venue, waLead } from '../fixtures';
 
 /**
  * Who may do what with CRM audiences. A lead's contacts are the CRM's: a
@@ -118,10 +118,51 @@ describe('the contacts', () => {
     ['SUPER_ADMIN', 'asha@example.com'],
     ['CRM_MANAGER', 'asha@example.com'],
     ['MARKETING_MANAGER', 'a***@example.com'],
-  ])('%s sees %s among a campaign’s recipients', async (role, email) => {
-    await EmailCampaignRecipientModel.create({ campaign_id: 'c1', key: 'k1', email: 'asha@example.com', name: 'Asha', lead_type: 'VENUE_LEAD', lead_id: new Types.ObjectId(), status: 'SENT' });
+  ])('%s sees %s among a campaign’s leads, as consoles from before campaigns ask for them', async (role, email) => {
+    const asha = { lead_type: 'VENUE_LEAD' as const, lead_id: new Types.ObjectId() };
+    const row = (key: string, over: Record<string, unknown> = {}) =>
+      EmailCampaignRecipientModel.create({ campaign_id: 'c1', key, slot: key, email: 'asha@example.com', name: 'Asha', person_type: 'VENUE_LEAD', person_id: asha.lead_id, ...asha, status: 'SENT', ...over });
+    await row('sent', { opened_at: new Date('2026-11-30T10:00:00Z'), clicked_at: new Date('2026-11-30T11:00:00Z') });
+    // Still waiting, an account, and another campaign's.
+    await row('waiting', { status: 'PENDING' });
+    await row('account', { person_type: 'USER', lead_type: null, lead_id: null });
+    await row('other', { campaign_id: 'c2' });
     const page = await Query.marketingCampaignRecipientsTable(null, { campaign_id: 'c1' }, as(role));
-    expect(page.rows.map((row) => row.email)).toEqual([email]);
+    expect(page).toMatchObject({
+      total: 1,
+      rows: [{ name: 'Asha', email, lead_type: 'VENUE_LEAD', lead_id: String(asha.lead_id), status: 'SENT', reason: '', opened_at: '2026-11-30T10:00:00.000Z', clicked_at: '2026-11-30T11:00:00.000Z' }],
+    });
+    await row('left', { status: 'SKIPPED', reason_code: 'OPTED_OUT' });
+    const left = await Query.marketingCampaignRecipientsTable(null, { campaign_id: 'c1', query: { filters: [{ field: 'status', op: 'eq', value: 'SKIPPED' }] } }, as(role));
+    expect(left.rows).toEqual([expect.objectContaining({ status: 'SKIPPED', reason: 'OPTED_OUT', opened_at: null, clicked_at: null })]);
+  });
+
+  it.each([
+    ['SUPER_ADMIN', '+919876543210'],
+    ['CRM_MANAGER', '+919876543210'],
+    ['MARKETING_MANAGER', '******3210'],
+  ])('%s sees a WhatsApp lead’s number as %s, before and after a list is saved', async (role, phone) => {
+    await waLead('919876543210', { name: 'Ravi' });
+    const definition = define(['WA_USER_LEAD']);
+    const { id } = await audienceListService.createCrm({ ...crmInput, definition });
+    for (const page of [
+      await Crm.Query.crmAudiencePreviewTable(null, { definition }, as(role)),
+      await Crm.Query.crmAudienceMembersTable(null, { list_id: id }, as(role)),
+    ]) {
+      expect(page.rows.map((row) => [row.name, row.email, row.phone])).toEqual([['Ravi', '', phone]]);
+    }
+  });
+
+  it('cannot be searched for, saved with the list or in its table, by a marketer who sees them masked', async () => {
+    await host('One', { contacts: [contact({ email: 'asha@example.com', mobile_number: '9876543210' })] });
+    await waLead('919876543210', { name: 'Ravi' });
+    const everybody = define(['HOST_LEAD', 'WA_USER_LEAD']);
+    for (const search of ['asha@', '98765', '919876543210']) {
+      const saved = await Crm.Query.crmAudiencePreviewTable(null, { definition: { ...everybody, search } }, as('MARKETING_MANAGER'));
+      const table = await Crm.Query.crmAudiencePreviewTable(null, { definition: everybody, query: { search } }, as('MARKETING_MANAGER'));
+      expect([search, saved.total, table.total]).toEqual([search, 0, 0]);
+    }
+    expect((await Crm.Query.crmAudiencePreviewTable(null, { definition: everybody }, as('MARKETING_MANAGER'))).total).toBe(2);
   });
 
   it('are never in full for a marketer who is also something else that may not read the CRM', async () => {

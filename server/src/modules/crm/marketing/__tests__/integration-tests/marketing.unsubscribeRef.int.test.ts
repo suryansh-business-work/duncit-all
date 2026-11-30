@@ -1,8 +1,3 @@
-// SMTP is the one outside call a campaign makes; everything else runs for real.
-jest.mock('@services/email/email.service', () => {
-  const actual = jest.requireActual('@services/email/email.service');
-  return { ...actual, sendHtmlEmail: jest.fn() };
-});
 // Deterministic site URLs: every other key reads blank and falls back to its built-in default.
 jest.mock('@config/runtimeEnv', () => ({
   getRuntimeEnvValue: jest.fn(async (key: string) => (key === 'MWEB_BASE_URL' ? 'https://m.duncit.test' : '')),
@@ -12,15 +7,13 @@ jest.mock('@config/runtimeEnv', () => ({
  * The unsubscribe link in a campaign says which campaign it was in, so the
  * change log can name the message that made somebody leave.
  */
-import { sendHtmlEmail } from '@services/email/email.service';
-import { settingsService } from '@modules/platform/settings/settings.service';
 import { mailPreferenceAnalytics } from '@modules/content/mailPreference/mailPreference.analytics';
 import { mailPreferenceService } from '@modules/content/mailPreference/mailPreference.service';
 import { NewsletterSubscriberModel } from '@modules/crm/newsletter/newsletter.model';
+import { mailServer, runEmail } from '../../campaigns/__tests__/helpers';
+import { forgetCampaignSettings } from '../../campaigns/campaignSettings.service';
 import { MarketingCampaignModel } from '../../marketing.model';
 import { marketingService } from '../../marketing.service';
-
-const mockSend = jest.mocked(sendHtmlEmail);
 
 const input = {
   name: 'Diwali pods',
@@ -34,18 +27,20 @@ const campaigns = () => MarketingCampaignModel.find({}).lean();
 const unsubscribeLinks = (html: string) =>
   [...html.matchAll(/href="([^"]*\/unsubscribe[^"]*)"/g)].map(([, href]) => new URL(href.replaceAll('&amp;', '&')));
 
-let brandingSpy: jest.SpyInstance;
+let mail: ReturnType<typeof mailServer>;
 beforeEach(() => {
-  brandingSpy = jest.spyOn(settingsService, 'getBranding').mockResolvedValue({ app_name: 'PetPals' } as never);
-  mockSend.mockImplementation(async (opts: { bcc?: string[] }) => ({ accepted: opts.bcc ?? [], rejected: [] }) as never);
+  forgetCampaignSettings();
+  mail = mailServer();
 });
-// Only the spy is restored: the module mocks above keep their implementations.
-afterEach(() => brandingSpy.mockRestore());
+afterEach(() => mail.restore());
+
+/** One campaign, sent. */
+const sent = async () => runEmail((await marketingService.create(input)).campaign_id);
 
 describe('a campaign’s unsubscribe link', () => {
-  it('names the campaign it was sent in, and nobody in particular', async () => {
+  it('names the campaign it was sent in; whose it is, only the key of the copy they got says', async () => {
     await NewsletterSubscriberModel.insertMany([{ email: 'a@x.com' }, { email: 'b@x.com' }]);
-    await marketingService.create(input);
+    await sent();
 
     const [campaign] = await campaigns();
     expect(campaign).toMatchObject({ status: 'SENT', error: null });
@@ -60,7 +55,7 @@ describe('a campaign’s unsubscribe link', () => {
 
   it('is what the change log names the campaign by', async () => {
     await NewsletterSubscriberModel.insertMany([{ email: 'a@x.com' }]);
-    await marketingService.create(input);
+    await sent();
     const [campaign] = await campaigns();
     const ref = unsubscribeLinks(campaign.rendered_html ?? '')[0].searchParams.get('r');
 

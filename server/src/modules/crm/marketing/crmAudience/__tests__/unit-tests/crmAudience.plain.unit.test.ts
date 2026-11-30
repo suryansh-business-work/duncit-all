@@ -20,6 +20,21 @@ const ask = (kind: FieldKind, op: string, rest: Partial<CrmAudienceRule> = {}, o
 const PATH = 'stored.path';
 const FILLED = { $nin: ['', null] };
 
+describe('a stored comparison with nothing to compare with', () => {
+  it.each<[FieldKind, string]>([
+    ['TEXT', 'contains'],
+    ['TEXT', 'not_contains'],
+    ['DATE', 'between'],
+    ['FOLLOW_UP', 'between'],
+  ])('%s %s matches nobody rather than everybody', (kind, op) => {
+    expect(ask(kind, op)).toEqual({ _id: { $in: [] } });
+  });
+
+  it('one end of a range is not a range', () => {
+    expect(ask('DATE', 'between', { values: ['2026-11-01'] })).toEqual({ _id: { $in: [] } });
+  });
+});
+
 describe('ENUM', () => {
   it('in / not_in compare against every picked value', () => {
     expect(ask('ENUM', 'in', { values: ['New', 'Won'] })).toEqual({ [PATH]: { $in: ['New', 'Won'] } });
@@ -37,12 +52,24 @@ describe('ENUM', () => {
     });
   });
 
+  it('asked for nothing matches nobody, and its opposite everybody', () => {
+    expect(ask('ENUM', 'in')).toEqual({ _id: { $in: [] } });
+    expect(ask('ENUM', 'not_in')).toEqual({ $nor: [{ _id: { $in: [] } }] });
+  });
+
   it('casts ids to ObjectIds for a field that stores them, leaving "nothing set" alone', () => {
     const id = new Types.ObjectId();
     const filter = ask('ENUM', 'in', { values: [id.toHexString(), NONE_OPTION] }, { objectId: true });
     expect(filter).toEqual({ $or: [{ [PATH]: { $in: [id] } }, { [PATH]: { $in: ['', null] } }] });
     const [first] = (filter.$or as Record<string, { $in: unknown[] }>[])[0][PATH].$in;
     expect(first).toBeInstanceOf(Types.ObjectId);
+  });
+
+  it('nothing stored counts as the value the field starts on, and as no other', () => {
+    const started = { blank: 'NEW' };
+    expect(ask('ENUM', 'in', { values: ['NEW', 'WON'] }, started)).toEqual({ [PATH]: { $in: ['NEW', 'WON', '', null] } });
+    expect(ask('ENUM', 'not_in', { values: ['NEW'] }, started)).toEqual({ $nor: [{ [PATH]: { $in: ['NEW', '', null] } }] });
+    expect(ask('ENUM', 'in', { values: ['WON'] }, started)).toEqual({ [PATH]: { $in: ['WON'] } });
   });
 
   it('reads a field with no path of its own by its key', () => {
@@ -84,6 +111,18 @@ describe('NUMBER', () => {
   it('set / not_set ask whether anything is stored', () => {
     expect(ask('NUMBER', 'set')).toEqual({ [PATH]: FILLED });
     expect(ask('NUMBER', 'not_set')).toEqual({ $nor: [{ [PATH]: FILLED }] });
+  });
+
+  it.each([
+    ['gte', { value: '0' }, { $gte: 0 }, true],
+    ['lte', { value: '5' }, { $lte: 5 }, true],
+    ['between', { values: ['0', '5'] }, { $gte: 0, $lte: 5 }, true],
+    ['gte', { value: '1' }, { $gte: 1 }, false],
+    ['lte', { value: '-1' }, { $lte: -1 }, false],
+    ['between', { values: ['1', '5'] }, { $gte: 1, $lte: 5 }, false],
+  ])('nothing stored counts as none: %s %p takes it in: %p', (op, rest, bounds, takesBlank) => {
+    const held = { [PATH]: bounds };
+    expect(ask('NUMBER', op, rest, { blank: 0 })).toEqual(takesBlank ? { $or: [held, { [PATH]: null }] } : held);
   });
 
   it('a custom number is read as a number however the form stored it', () => {

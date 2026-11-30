@@ -1,39 +1,24 @@
 import { leadEmail, leadNumber, maskEmail, maskPhone, presence, PRESENCE } from '../../crmAudience.contact';
 
-/** Whose address and number a lead is written to on, and how little of it is shown. */
+/** The address and number a lead is listed with, and how little of it is shown. */
 
 describe('leadEmail', () => {
-  it('is the first contact’s address, lower-cased and trimmed, with that contact’s name', () => {
+  it('is the first address there is, lower-cased and trimmed', () => {
     expect(
       leadEmail([
         { name: 'No Mail', email: '' },
         { name: '  Asha Rao ', email: '  Asha@Example.COM ' },
         { name: 'Later', email: 'later@example.com' },
       ])
-    ).toEqual({ email: 'asha@example.com', name: 'Asha Rao' });
+    ).toBe('asha@example.com');
   });
 
   it('is nothing when no contact has one, or there are no contacts', () => {
-    expect(leadEmail([{ name: 'Asha', email: '   ' }, { email: null }])).toBeNull();
-    expect(leadEmail([])).toBeNull();
-    expect(leadEmail(null)).toBeNull();
-    expect(leadEmail(undefined)).toBeNull();
-  });
-
-  it('has no name when the contact has none', () => {
-    expect(leadEmail([{ email: 'a@b.co' }])).toEqual({ email: 'a@b.co', name: '' });
-  });
-
-  it('passes over an address that is not usable, asking about it lower-cased', () => {
-    const contacts = [{ name: 'Dead', email: 'Dead@x.com' }, { name: 'Live', email: 'live@x.com' }];
-    const asked: string[] = [];
-    const usable = (email: string) => {
-      asked.push(email);
-      return email !== 'dead@x.com';
-    };
-    expect(leadEmail(contacts, usable)).toEqual({ email: 'live@x.com', name: 'Live' });
-    expect(asked).toEqual(['dead@x.com', 'live@x.com']);
-    expect(leadEmail(contacts, () => false)).toBeNull();
+    expect(leadEmail([{ name: 'Asha', email: '   ' }, { email: null }])).toBe('');
+    expect(leadEmail([null as never])).toBe('');
+    expect(leadEmail([])).toBe('');
+    expect(leadEmail(null)).toBe('');
+    expect(leadEmail(undefined)).toBe('');
   });
 });
 

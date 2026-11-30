@@ -1,0 +1,312 @@
+jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn(async () => '') }));
+jest.mock('@modules/platform/aisensy/aisensy.project', () => ({
+  ...jest.requireActual('@modules/platform/aisensy/aisensy.project'),
+  isProjectApiConfigured: jest.fn(),
+}));
+jest.mock('@modules/platform/aisensy/aisensy.insights', () => ({
+  ...jest.requireActual('@modules/platform/aisensy/aisensy.insights'),
+  campaignOutcome: jest.fn(),
+}));
+
+import mongoose, { Types } from 'mongoose';
+import express from 'express';
+import request from 'supertest';
+import { campaignOutcome, type AisensyContactOutcome, type AisensyOutcome } from '@modules/platform/aisensy/aisensy.insights';
+import { isProjectApiConfigured } from '@modules/platform/aisensy/aisensy.project';
+import { WaPreferenceEventModel } from '@modules/platform/whatsapp/waPreference.model';
+import { WaCampaignModel, type WaCampaignDoc } from '../../../waCampaign.model';
+import { WaCampaignRecipientModel, type WaCampaignRecipientDoc } from '../../../waCampaignRecipient.model';
+import { buildCampaignTrackingRouter } from '../../../tracking.router';
+import { UNDELIVERED, parseReceipt, recordOutcome, refreshOutcomes, syncCampaign, syncOutcomes, takeReceipt } from '../../whatsapp/whatsapp.outcomes';
+import { LinkCodeModel, codeFor } from '../../whatsapp/whatsapp.links';
+import { CRAWLER, PHONE, ago, events } from '../helpers';
+
+/**
+ * What happened to a WhatsApp message after AiSensy took it, whichever way it
+ * was heard: asked of AiSensy, posted by it, or the person's own address
+ * followed. A thing is only ever recorded once.
+ */
+
+beforeAll(() => Promise.all(Object.values(mongoose.models).map((model) => model.init())), 60_000);
+beforeEach(() => {
+  jest.mocked(isProjectApiConfigured).mockResolvedValue(true);
+  jest.mocked(campaignOutcome).mockReset().mockResolvedValue([]);
+});
+
+const MINUTE = 60_000;
+const DAY = 24 * 60 * MINUTE;
+const CAMPAIGN = 'wa-campaign-1';
+
+const campaignDoc = (over: Record<string, unknown> = {}) =>
+  WaCampaignModel.create({
+    campaign_id: CAMPAIGN,
+    name: 'Diwali',
+    wa_campaign_name: 'diwali_offer',
+    aisensy_campaign_id: 'as1',
+    audience: 'ALL_USERS',
+    status: 'SENT',
+    engine: 2,
+    started_at: ago(30 * MINUTE),
+    sent_count: 1,
+    msg_rate: 1,
+    tracked_links: [{ url: 'https://duncit.com/diwali', kind: 'TEXT' }],
+    utm: { source: 'whatsapp', medium: 'campaign', campaign: 'diwali-x' },
+    ...over,
+  });
+
+let seq = 0;
+const recipient = (over: Partial<WaCampaignRecipientDoc> = {}) => {
+  seq += 1;
+  const destination = `9198765${String(seq).padStart(5, '0')}`;
+  return WaCampaignRecipientModel.create({
+    campaign_id: CAMPAIGN,
+    slot: destination,
+    destination,
+    name: 'Ana',
+    person_type: 'USER',
+    person_id: new Types.ObjectId(),
+    status: 'SENT',
+    sent_at: ago(20 * MINUTE),
+    submitted_message_id: `msg-${seq}`,
+    cost: 1,
+    ...over,
+  });
+};
+
+const rowNow = async (row: { _id: Types.ObjectId }) => (await WaCampaignRecipientModel.findById(row._id).lean<WaCampaignRecipientDoc>()) as WaCampaignRecipientDoc;
+const now = async () => (await WaCampaignModel.findOne({ campaign_id: CAMPAIGN }).lean<WaCampaignDoc>()) as WaCampaignDoc;
+const heard = (by: Partial<Record<AisensyOutcome, Partial<AisensyContactOutcome>[]>>) =>
+  jest.mocked(campaignOutcome).mockImplementation(async (_id, outcome) => (by[outcome] ?? []).map((one) => ({ number: '', sent_at: null, delivered_at: null, read_at: null, ...one })));
+
+describe('asked of AiSensy', () => {
+  it('who it was delivered to, read by, answered by and followed by, with the times AiSensy has', async () => {
+    const doc = await campaignDoc();
+    const [a, b, c] = [await recipient(), await recipient(), await recipient()];
+    const delivered_at = ago(18 * MINUTE);
+    const read_at = ago(10 * MINUTE);
+    heard({
+      DELIVERED: [{ number: a.destination, delivered_at }, { number: '910000000000' }],
+      READ: [{ number: b.destination, read_at }],
+      REPLIED: [{ number: a.destination }],
+      CLICKED: [{ number: c.destination }],
+    });
+    const at = new Date();
+    await syncCampaign(doc, at);
+    expect(await rowNow(a)).toMatchObject({ delivered_at, replied_at: at, read_at: null });
+    // Read, so it was delivered, whether or not that was heard.
+    expect(await rowNow(b)).toMatchObject({ delivered_at: read_at, read_at });
+    expect(await rowNow(c)).toMatchObject({ delivered_at: at, clicked_at: at });
+    expect(await now()).toMatchObject({ delivered_count: 3, read_count: 1, replied_count: 1, unique_click_count: 1, sent_count: 3, synced_at: at, sync_error: '' });
+    expect((await events(CAMPAIGN)).map((event) => [event.kind, event.source, event.channel]).sort()).toEqual([
+      ['CLICKED', 'AISENSY', 'WHATSAPP'],
+      ['DELIVERED', 'AISENSY', 'WHATSAPP'],
+      ['OPENED', 'AISENSY', 'WHATSAPP'],
+      ['REPLIED', 'AISENSY', 'WHATSAPP'],
+    ]);
+    // Asked again, nothing is recorded twice.
+    await syncCampaign(doc);
+    expect(await events(CAMPAIGN)).toHaveLength(4);
+  });
+
+  it('delivered or read with no time of its own is now', async () => {
+    const doc = await campaignDoc();
+    const row = await recipient();
+    heard({ DELIVERED: [{ number: row.destination }], READ: [{ number: row.destination }] });
+    const at = new Date();
+    await syncCampaign(doc, at);
+    expect(await rowNow(row)).toMatchObject({ delivered_at: at, read_at: at });
+  });
+
+  it('one WhatsApp could not deliver is failed and costs nothing; one it did is never failed', async () => {
+    const doc = await campaignDoc();
+    const [lost, got] = [await recipient(), await recipient({ delivered_at: ago(MINUTE) })];
+    heard({ FAILED: [{ number: lost.destination }, { number: got.destination }] });
+    await syncCampaign(doc);
+    expect(await rowNow(lost)).toMatchObject({ status: 'FAILED', reason: UNDELIVERED, cost: 0 });
+    expect(await rowNow(got)).toMatchObject({ status: 'SENT', cost: 1 });
+    expect(await now()).toMatchObject({ sent_count: 1, failed_count: 1 });
+  });
+
+  it('a figure belongs to the message sent nearest to when AiSensy says it was', async () => {
+    const doc = await campaignDoc();
+    const row = await recipient();
+    const other = await recipient({ sent_at: null });
+    heard({ READ: [{ number: row.destination, sent_at: ago(5 * 60 * MINUTE) }, { number: other.destination, sent_at: ago(5 * 60 * MINUTE) }] });
+    await syncCampaign(doc);
+    expect((await rowNow(row)).read_at).toBeNull();
+    expect((await rowNow(other)).read_at).not.toBeNull();
+    heard({ READ: [{ number: row.destination, sent_at: ago(21 * MINUTE) }] });
+    await syncCampaign(doc);
+    expect((await rowNow(row)).read_at).not.toBeNull();
+  });
+
+  it('an answer it cannot give is kept as why, and what was heard before it is kept too', async () => {
+    const doc = await campaignDoc();
+    const row = await recipient();
+    jest.mocked(campaignOutcome).mockImplementation(async (_id, outcome) => {
+      if (outcome === 'DELIVERED') return [{ number: row.destination, sent_at: null, delivered_at: null, read_at: null }];
+      throw new Error('HTTP 500');
+    });
+    await syncCampaign(doc);
+    expect(await now()).toMatchObject({ delivered_count: 1, sync_error: 'HTTP 500', synced_at: expect.any(Date) });
+    jest.mocked(campaignOutcome).mockRejectedValue('nothing');
+    await syncCampaign(doc);
+    expect((await now()).sync_error).toBe('AiSensy did not answer');
+  });
+
+  it('a campaign with no id at AiSensy, or no start, still hears of whoever left', async () => {
+    const doc = await campaignDoc({ aisensy_campaign_id: '', started_at: null });
+    await recipient();
+    await syncCampaign(doc);
+    expect(campaignOutcome).not.toHaveBeenCalled();
+    expect(await now()).toMatchObject({ sync_error: '', synced_at: expect.any(Date) });
+  });
+
+  it('a number nobody was written to has nothing to count', async () => {
+    await campaignDoc();
+    await refreshOutcomes(CAMPAIGN);
+    expect(await now()).toMatchObject({ delivered_count: 0, sent_count: 0 });
+  });
+
+  it('an older row, which says nothing of who they were, is stamped with no event', async () => {
+    await campaignDoc();
+    const row = await recipient({ person_type: null, person_id: null });
+    expect(await recordOutcome(row.toObject() as WaCampaignRecipientDoc, 'DELIVERED', new Date())).toBe(true);
+    expect(await events(CAMPAIGN)).toMatchObject([{ kind: 'DELIVERED', recipient_id: null }]);
+  });
+});
+
+describe('whoever asked to stop', () => {
+  const stop = (destination: string, created_at: Date, over = {}) =>
+    WaPreferenceEventModel.collection.insertOne({ destination, category: 'marketing', enabled: false, created_at, ...over } as never);
+
+  it('soon after the message left because of it, once', async () => {
+    const doc = await campaignDoc({ started_at: ago(4 * DAY) });
+    const early = await recipient({ sent_at: ago(4 * DAY) });
+    const soon = await recipient({ sent_at: ago(4 * DAY) });
+    const before = await recipient({ sent_at: ago(DAY) });
+    const unsent = await recipient({ sent_at: null });
+    const nameless = await recipient({ sent_at: ago(4 * DAY), person_type: null });
+    const at = ago(3 * DAY);
+    await stop(soon.destination, at);
+    await stop(early.destination, ago(MINUTE));
+    await stop(before.destination, ago(2 * DAY));
+    await stop(unsent.destination, at);
+    await stop(nameless.destination, at);
+    await stop(soon.destination, ago(2 * DAY), { enabled: true });
+    await syncCampaign(doc);
+    await syncCampaign(doc);
+    expect((await rowNow(soon)).unsubscribed_at).toEqual(at);
+    expect((await rowNow(nameless)).unsubscribed_at).toEqual(at);
+    for (const row of [early, before, unsent]) expect((await rowNow(row)).unsubscribed_at).toBeNull();
+    expect(await now()).toMatchObject({ unsubscribe_count: 2 });
+    expect((await events(CAMPAIGN)).map((event) => [event.kind, event.source, String(event.recipient_id)])).toEqual([['UNSUBSCRIBED', 'PAGE', String(soon._id)]]);
+  });
+});
+
+describe('when it is asked', () => {
+  it('every few minutes on the first day, hourly after it, and no more once it is old', async () => {
+    const young = (campaign_id: string, synced_at: Date | null) => campaignDoc({ campaign_id, started_at: ago(2 * 60 * MINUTE), synced_at });
+    const old = (campaign_id: string, synced_at: Date | null, started_at = ago(3 * DAY)) => campaignDoc({ campaign_id, started_at, synced_at });
+    await young('young-new', null);
+    await young('young-due', ago(6 * MINUTE));
+    await young('young-just', ago(MINUTE));
+    await old('old-due', ago(61 * MINUTE));
+    await old('old-just', ago(6 * MINUTE));
+    await old('old-never', null);
+    await old('over', null, ago(11 * DAY));
+    await campaignDoc({ campaign_id: 'nobody', sent_count: 0 });
+    await campaignDoc({ campaign_id: 'older-engine', engine: null });
+    expect(await syncOutcomes()).toBe(4);
+    const asked = await WaCampaignModel.find({ synced_at: { $gte: ago(MINUTE / 2) } }).sort({ campaign_id: 1 }).lean<WaCampaignDoc[]>();
+    expect(asked.map((doc) => doc.campaign_id)).toEqual(['old-due', 'old-never', 'young-due', 'young-new']);
+    expect(await syncOutcomes()).toBe(0);
+  });
+
+  it('not at all with no key, and one that breaks holds up no other', async () => {
+    await campaignDoc({ campaign_id: 'a' });
+    await campaignDoc({ campaign_id: 'b' });
+    jest.mocked(isProjectApiConfigured).mockResolvedValueOnce(false);
+    expect(await syncOutcomes()).toBe(0);
+    const find = jest.spyOn(WaCampaignRecipientModel, 'find').mockImplementationOnce(() => {
+      throw new Error('no database');
+    });
+    expect(await syncOutcomes()).toBe(2);
+    find.mockRestore();
+    expect(await WaCampaignModel.countDocuments({ synced_at: { $ne: null } })).toBe(1);
+  });
+});
+
+describe('a receipt AiSensy posts by itself', () => {
+  it.each([
+    [{ status: 'delivered', messageId: 'm1', delivered_at: '2026-11-30T10:00:00Z' }, { message_id: 'm1', outcome: 'DELIVERED', at: new Date('2026-11-30T10:00:00Z') }],
+    [{ data: { message: { message_status: 'READ', submitted_message_id: 'm2', readAt: '2026-11-30T10:00:00Z' } } }, { message_id: 'm2', outcome: 'READ', at: new Date('2026-11-30T10:00:00Z') }],
+    [{ topic: 'message.status.updated', data: { messageStatus: 'undelivered', message_id: 'm3' } }, { message_id: 'm3', outcome: 'FAILED', at: null }],
+    [{ status: 'FAILED', submittedMessageId: 'm4', delivered_at: 'whenever' }, { message_id: 'm4', outcome: 'FAILED', at: null }],
+    [{ status: 'SENT', messageId: 'm5' }, null],
+    [{ status: 'READ' }, null],
+    [{ a: { b: { c: { d: { status: 'READ', messageId: 'deep' } } } } }, null],
+    [{ list: [{ status: 'READ', messageId: 'm6' }] }, null],
+    ['READ', null],
+    [null, null],
+  ])('%j', (body, receipt) => {
+    expect(parseReceipt(body)).toEqual(receipt);
+  });
+
+  it('is taken once, and only for a message a campaign sent', async () => {
+    await campaignDoc();
+    const row = await recipient();
+    const receipt = { message_id: row.submitted_message_id, outcome: 'READ' as const, at: ago(MINUTE) };
+    expect(await takeReceipt(receipt)).toBe(true);
+    expect(await rowNow(row)).toMatchObject({ read_at: receipt.at, delivered_at: receipt.at });
+    expect(await now()).toMatchObject({ read_count: 1 });
+    expect(await takeReceipt(receipt)).toBe(true);
+    expect(await events(CAMPAIGN)).toHaveLength(1);
+    expect(await takeReceipt({ ...receipt, message_id: 'somebody-else' })).toBe(false);
+    const other = await recipient();
+    const at = new Date();
+    await takeReceipt({ message_id: other.submitted_message_id, outcome: 'DELIVERED', at: null }, at);
+    expect((await rowNow(other)).delivered_at).toEqual(at);
+  });
+});
+
+describe('a person’s own address', () => {
+  const follow = (code: string, agent = PHONE) => request(express().use('/t', buildCampaignTrackingRouter())).get(`/t/w/${code}`).set('user-agent', agent);
+
+  it('goes where the campaign said with its tags, counted for them, the link and the campaign, and proves it was read', async () => {
+    await campaignDoc();
+    const row = await recipient();
+    const code = await codeFor(CAMPAIGN, row._id, 0, 'https://duncit.com/diwali');
+    expect(await codeFor(CAMPAIGN, row._id, 0, 'https://duncit.com/diwali')).toBe(code);
+    const answer = await follow(code);
+    expect([answer.status, answer.headers.location]).toEqual([302, 'https://duncit.com/diwali?utm_source=whatsapp&utm_medium=campaign&utm_campaign=diwali-x']);
+    await follow(code);
+    expect(await rowNow(row)).toMatchObject({ delivered_at: expect.any(Date), read_at: expect.any(Date), clicked_at: expect.any(Date), last_clicked_at: expect.any(Date), click_count: 2 });
+    const doc = await now();
+    expect(doc).toMatchObject({ click_count: 2, unique_click_count: 1, read_count: 1 });
+    expect(doc.tracked_links[0].click_count).toBe(2);
+    expect((await events(CAMPAIGN)).map(({ kind, source, link_index, url, device_type, machine }) => ({ kind, source, link_index, url, device_type, machine }))).toEqual(
+      Array.from({ length: 2 }, () => ({ kind: 'CLICKED', source: 'LINK', link_index: 0, url: 'https://duncit.com/diwali', device_type: 'MOBILE', machine: false }))
+    );
+  });
+
+  it('read by WhatsApp itself to draw a preview is kept and never counted', async () => {
+    await campaignDoc();
+    const row = await recipient();
+    const code = await codeFor(CAMPAIGN, row._id, 0, 'https://duncit.com/diwali');
+    expect((await follow(code, CRAWLER)).status).toBe(302);
+    expect(await rowNow(row)).toMatchObject({ clicked_at: null, read_at: null });
+    expect(await events(CAMPAIGN)).toMatchObject([{ machine: true }]);
+  });
+
+  it('of somebody whose row or campaign is gone still goes where it says, and one that is nobody’s goes nowhere', async () => {
+    const gone = await codeFor(CAMPAIGN, new Types.ObjectId(), 0, 'https://duncit.com/diwali');
+    expect((await follow(gone)).headers.location).toBe('https://duncit.com/diwali');
+    const older = await recipient({ person_type: null });
+    expect((await follow(await codeFor(CAMPAIGN, older._id, 0, 'https://duncit.com/a'))).status).toBe(302);
+    expect(await events(CAMPAIGN)).toEqual([]);
+    const answer = await follow('nothing');
+    expect([answer.status, answer.text]).toEqual([404, 'This link has expired.']);
+    expect(await LinkCodeModel.countDocuments()).toBe(2);
+  });
+});

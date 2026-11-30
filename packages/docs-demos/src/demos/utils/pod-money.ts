@@ -10,12 +10,15 @@ import {
   payingSeats,
   podSeatsTaken,
   MWEB_POD_VIABILITY_KEYS,
+  appliedCommissionOfferNote,
+  describeCommissionOffer,
   formatStatementMoney,
   offerBookingArgs,
   paidPodSubmitBlocked,
   podViabilityNotice,
   placeChargesTicketDraft,
   placeChargesTotal,
+  type MyCommissionOffer,
   type PodPlaceCharge,
 } from '@duncit/utils';
 import { defineDemo, type PackageDemo } from '../../types';
@@ -135,6 +138,40 @@ export const podMoneyDemos: PackageDemo[] = [
         'Taxed on (GST extracted from this)': formatMoney(bill.taxable, { decimals: 2 }),
         'Round off row': bill.roundOff > 0 ? `+ ${formatMoney(bill.roundOff, { decimals: 2 })}` : 'hidden',
         'Total payable': formatMoney(bill.payable, { decimals: 2 }),
+      };
+    },
+  }),
+
+  defineDemo<MyCommissionOffer & { commission_saving: number }>({
+    id: 'commission-offer',
+    title: 'A commission offer, in the words both apps print',
+    note:
+      'Set discount_pct below 100, take charges out of components, or make it a VENUE offer: the banner on Create a Pod and the studios says it, and the earnings panel says what the host gains.',
+    mock: {
+      id: 'demo',
+      kind: 'HOST',
+      venue_id: null,
+      venue_name: 'Sector 62 Arena',
+      name: 'Diwali zero commission',
+      description: 'Our thank-you for hosting with us.',
+      discount_pct: 100,
+      components: ['PLATFORM_FEE', 'HOST_COMMISSION', 'VENUE_COMMISSION', 'CLUB_ADMIN'],
+      pods_limit: 5,
+      pods_left: 4,
+      starts_at: '2026-12-01T00:00:00.000Z',
+      ends_at: '2026-12-31T00:00:00.000Z',
+      state: 'RUNNING',
+      commission_saving: 512.5,
+    },
+    compute: (mock) => {
+      const copy = describeCommissionOffer(mock, mwebT, (iso) => iso.slice(0, 10));
+      const projection = { commission_offers: [{ name: mock.name }], commission_saving: mock.commission_saving };
+      return {
+        'Banner title': copy.title,
+        'What it gives': copy.benefit,
+        'Pods left': copy.remaining,
+        When: copy.when,
+        'Earnings panel': appliedCommissionOfferNote(projection, mwebT, (value) => formatStatementMoney(value, '₹')) ?? 'hidden',
       };
     },
   }),

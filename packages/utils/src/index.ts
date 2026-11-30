@@ -874,6 +874,17 @@ export {
   type StatementSection,
 } from './earnings-statement';
 export {
+  COMMISSION_OFFER_CHARGES,
+  appliedCommissionOfferNote,
+  commissionOffersFor,
+  describeCommissionOffer,
+  type CommissionOfferCharge,
+  type CommissionOfferCopy,
+  type CommissionOfferKind,
+  type CommissionOfferProjection,
+  type MyCommissionOffer,
+} from './commission-offer';
+export {
   buildEarningsSplit,
   type EarningsBucket,
   type EarningsBucketKey,

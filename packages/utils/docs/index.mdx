@@ -282,6 +282,15 @@ exports:
   - 'SmartIncentiveFieldProps'
   - 'buildEarningsStatement'
   - 'formatStatementMoney'
+  - 'describeCommissionOffer'
+  - 'commissionOffersFor'
+  - 'appliedCommissionOfferNote'
+  - 'COMMISSION_OFFER_CHARGES'
+  - 'CommissionOfferCharge'
+  - 'CommissionOfferCopy'
+  - 'CommissionOfferKind'
+  - 'CommissionOfferProjection'
+  - 'MyCommissionOffer'
   - 'buildEarningsSplit'
   - 'EarningsSplit'
   - 'EarningsSplitOptions'
@@ -873,6 +882,18 @@ carries the club admin cut — showing that beside a separate club row would cou
 
 A venue offer's commission is charged beside what the venue is paid (`venue_receives` equals
 `venue_amount`), so the venue bucket is then the one amount the venue gets, with nothing taken off.
+
+Loyalty's commission offers, in the words both apps print — the banner on Create a Pod and the
+Host and Venue Studio (`commissionOffersFor` picks a host's own, or one venue's, out of
+`myCommissionOffers`), and the note on the earnings panel. Every figure is the server's:
+
+```ts
+import { appliedCommissionOfferNote, commissionOffersFor, describeCommissionOffer } from '@duncit/utils';
+
+commissionOffersFor(offers, 'HOST').map((offer) => describeCommissionOffer(offer, t, formatDate));
+// [{ title, benefit, remaining, when, description }]
+appliedCommissionOfferNote(projection, t, money); // null when no offer is on the pod
+```
 
 The partner studio OPTIONS — one catalogue mWeb, the native app and the Partner console all render. Switching into a studio puts ONE highlighted entry in the sidebar (`studioOptionsEntryFor`); it opens the studio's Options page, which lists `studioOptionsFor(mode, roles, { autoPods })` — each option with a title, a hint, an icon, and its mWeb `path`, native `route` and Partner console `portal` path (an app with no screen for an option opens the console).
 

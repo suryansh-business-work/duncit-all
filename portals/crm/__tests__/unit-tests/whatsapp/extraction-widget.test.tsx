@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
+import { NotifyHost } from '@duncit/dialogs';
 import { logs } from '@duncit/logs';
 import { ExtractionProvider, ExtractionWidget, useExtraction } from '@/pages/tools/whatsapp/extraction';
 import { WA_CANCEL_EXTRACTION, WA_EXTRACTION, WA_START_EXTRACTION, type WaExtraction } from '@/pages/tools/whatsapp/whatsappQueries';
@@ -19,7 +20,7 @@ const jobMock = (job: WaExtraction | null, uses = 1): MockedResponse => ({
 function DoneListener({ onFinish }: Readonly<{ onFinish: () => void }>) {
   const { setOnDone } = useExtraction();
   useEffect(() => {
-    setOnDone(() => onFinish);
+    setOnDone(onFinish);
   }, [setOnDone, onFinish]);
   return null;
 }
@@ -27,13 +28,17 @@ function DoneListener({ onFinish }: Readonly<{ onFinish: () => void }>) {
 /** Drives the context the way the WhatsApp browser does, and prints what it exposes. */
 function Controls({ onSettled }: Readonly<{ onSettled: (action: string) => void }>) {
   const { job, open, start, cancel } = useExtraction();
+  const settle = (action: string) => () => onSettled(action);
   return (
     <div>
       <output data-testid="extraction-state">{`${job?.status ?? 'none'}|${open ? 'open' : 'closed'}`}</output>
-      <button type="button" onClick={() => start().then(() => onSettled('start'))}>
+      <button type="button" onClick={() => start().then(settle('start'))}>
         start
       </button>
-      <button type="button" onClick={() => cancel().then(() => onSettled('cancel'))}>
+      <button type="button" onClick={() => start(true).then(settle('startWithMessages'))}>
+        start with messages
+      </button>
+      <button type="button" onClick={() => cancel().then(settle('cancel'))}>
         cancel
       </button>
     </div>
@@ -80,7 +85,8 @@ describe('ExtractionWidget', () => {
     expect(screen.getByText('Extracting data…')).toBeInTheDocument();
     expect(screen.getByText('0 / … contacts (0%)')).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow');
-    expect(screen.getByText('New leads: 0')).toBeInTheDocument();
+    expect(screen.getByText('Memberships: 0')).toBeInTheDocument();
+    expect(screen.queryByText(/New leads/)).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Minimize' }));
     expect(await screen.findByText('Extracting 0%')).toBeInTheDocument();
@@ -89,7 +95,7 @@ describe('ExtractionWidget', () => {
   it('shows real progress once the contact total is known, with a full summary on demand', async () => {
     renderWidget([
       jobMock(
-        extractionJob({ status: 'RUNNING', total: 200, processed: 50, valid: 40, invalid: 6, duplicates: 4, communities: 3, groups: 12, leads_created: 38 }),
+        extractionJob({ status: 'RUNNING', total: 200, processed: 50, valid: 40, members: 310, hidden: 6, named: 33, already_leads: 21, duncit_users: 9, communities: 3, groups: 12 }),
         5,
       ),
     ]);
@@ -97,12 +103,22 @@ describe('ExtractionWidget', () => {
     fireEvent.click(await screen.findByText('Extracting 25%'));
     expect(screen.getByText('50 / 200 contacts (25%)')).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
-    expect(screen.getByText('Valid: 40')).toBeInTheDocument();
+    for (const chip of ['Memberships: 310', 'Named: 33', 'Hidden: 6', 'Already leads: 21', 'On Duncit: 9']) {
+      expect(screen.getByText(chip)).toBeInTheDocument();
+    }
 
     fireEvent.click(screen.getByRole('button', { name: 'Details' }));
     const summary = within(await screen.findByRole('dialog', { name: 'Extraction summary' }));
     expect(summary.getByText('50 / 200')).toBeInTheDocument();
-    expect(summary.getByText('38')).toBeInTheDocument();
+    const value = (label: string) => summary.getByText(label).nextElementSibling?.textContent;
+    expect(value('Status')).toBe('Extracting data…');
+    expect(value('Group memberships')).toBe('310');
+    expect(value('With a number')).toBe('40');
+    expect(value('Number hidden by WhatsApp')).toBe('6');
+    expect(value('With a name')).toBe('33');
+    expect(value('Already leads')).toBe('21');
+    expect(value('Already on Duncit')).toBe('9');
+    expect(summary.getByText(/Extracting never creates leads/)).toBeInTheDocument();
     expect(summary.queryByRole('alert')).toBeNull();
 
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
@@ -147,11 +163,11 @@ describe('ExtractionWidget', () => {
 
   it('reports a finished job once to the registered listener and can be dismissed', async () => {
     const onFinish = vi.fn();
-    renderWidget([jobMock(extractionJob({ status: 'DONE', total: 20, processed: 20, leads_created: 7 }), 5)], onFinish);
+    renderWidget([jobMock(extractionJob({ status: 'DONE', total: 20, processed: 20, named: 7 }), 5)], onFinish);
 
     fireEvent.click(await screen.findByText('Extraction finished'));
     expect(screen.getByText('20 contacts processed')).toBeInTheDocument();
-    expect(screen.getByText('New leads: 7')).toBeInTheDocument();
+    expect(screen.getByText('Named: 7')).toBeInTheDocument();
     await waitFor(() => expect(onFinish).toHaveBeenCalledTimes(1));
 
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
@@ -183,6 +199,7 @@ describe('useExtraction', () => {
     renderWithApollo(
       <ExtractionProvider>
         <Controls onSettled={onSettled} />
+        <NotifyHost />
       </ExtractionProvider>,
       mocks,
     );
@@ -196,7 +213,7 @@ describe('useExtraction', () => {
     renderControls(
       [
         jobMock(null),
-        { request: { query: WA_START_EXTRACTION }, result: startCalled },
+        { request: { query: WA_START_EXTRACTION, variables: { input: { read_messages: false } } }, result: startCalled },
         jobMock(running),
         { request: { query: WA_CANCEL_EXTRACTION }, result: cancelCalled },
         jobMock(cancelled, 5),
@@ -218,12 +235,13 @@ describe('useExtraction', () => {
     expect(state).toHaveTextContent('CANCELLED|open');
   });
 
-  it('still refreshes the job when the server refuses to start one', async () => {
+  it('still refreshes the job when the server refuses to start one, and says why', async () => {
+    const logError = vi.spyOn(logs.portal.crm, 'error').mockImplementation(() => undefined);
     const onSettled = vi.fn();
     renderControls(
       [
         jobMock(null),
-        { request: { query: WA_START_EXTRACTION }, error: new Error('Session not connected') },
+        { request: { query: WA_START_EXTRACTION, variables: { input: { read_messages: false } } }, error: new Error('Session not connected') },
         jobMock(extractionJob({ status: 'FAILED', error: 'Session not connected' }), 5),
       ],
       onSettled,
@@ -234,6 +252,42 @@ describe('useExtraction', () => {
     fireEvent.click(screen.getByRole('button', { name: 'start' }));
     await waitFor(() => expect(onSettled).toHaveBeenCalledWith('start'));
     expect(state).toHaveTextContent('FAILED|open');
+    expect(screen.getByTestId('notify-error')).toHaveTextContent('Session not connected');
+    expect(logError).toHaveBeenCalledWith('ExtractionProvider', 'start', expect.objectContaining({ error: expect.any(Error) }));
+  });
+
+  it('asks for the recent messages too when told to', async () => {
+    const onSettled = vi.fn();
+    const startCalled = vi.fn(() => ({ data: { waStartExtraction: extractionJob() } }));
+    renderControls(
+      [
+        jobMock(null),
+        { request: { query: WA_START_EXTRACTION, variables: { input: { read_messages: true } } }, result: startCalled },
+        jobMock(extractionJob(), 5),
+      ],
+      onSettled,
+    );
+    await waitFor(() => expect(screen.getByTestId('extraction-state')).toHaveTextContent('none|closed'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'start with messages' }));
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith('startWithMessages'));
+    expect(startCalled).toHaveBeenCalledTimes(1);
+  });
+
+  it('says why a running job could not be stopped', async () => {
+    vi.spyOn(logs.portal.crm, 'error').mockImplementation(() => undefined);
+    const onSettled = vi.fn();
+    renderControls(
+      [
+        jobMock(extractionJob({ total: 10, processed: 1 }), 5),
+        { request: { query: WA_CANCEL_EXTRACTION }, error: new Error('Gateway went away') },
+      ],
+      onSettled,
+    );
+    await waitFor(() => expect(screen.getByTestId('extraction-state')).toHaveTextContent('RUNNING|closed'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'cancel' }));
+    expect(await screen.findByTestId('notify-error')).toHaveTextContent('Gateway went away');
   });
 
   it('refuses to run outside its provider', () => {

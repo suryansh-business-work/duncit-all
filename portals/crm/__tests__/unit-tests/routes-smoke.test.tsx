@@ -90,6 +90,7 @@ const ROUTES = [
   '/community-leads/smoke-id/view',
   '/community-leads/smoke-id',
   '/user-leads',
+  '/user-leads/broadcasts/smoke-id',
   '/user-leads/smoke-id',
   '/tools/whatsapp',
   '/tools/email-verifier',

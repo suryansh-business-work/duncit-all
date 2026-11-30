@@ -56,10 +56,11 @@ export function ProgressSection({ job, running, pct }: Readonly<{ job: WaExtract
 export function StatRow({ job }: Readonly<{ job: WaExtraction }>) {
   const { t } = useTranslation();
   const stats: [string, string][] = [
-    [t('crm.tools.validCount', { count: job.valid }), 'success.main'],
-    [t('crm.tools.invalidCount', { count: job.invalid }), 'error.main'],
-    [t('crm.tools.duplicatesCount', { count: job.duplicates }), 'warning.main'],
-    [t('crm.tools.newLeadsCount', { count: job.leads_created }), 'primary.main'],
+    [t('crmWaGen.job.membersCount', { vars: { count: job.members } }), 'success.main'],
+    [t('crmWaGen.job.namedCount', { vars: { count: job.named } }), 'primary.main'],
+    [t('crmWaGen.job.hiddenCount', { vars: { count: job.hidden } }), 'warning.main'],
+    [t('crmWaGen.job.alreadyLeadsCount', { vars: { count: job.already_leads } }), 'text.secondary'],
+    [t('crmWaGen.job.duncitCount', { vars: { count: job.duncit_users } }), 'text.secondary'],
   ];
   return (
     <Stack

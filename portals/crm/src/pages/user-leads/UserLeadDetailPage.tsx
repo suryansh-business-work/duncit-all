@@ -1,136 +1,131 @@
-import {
-  Box,
-  Card,
-  CardContent,
-  Chip,
-  Divider,
-  Stack,
-  Typography,
-} from '@mui/material';
-import { useQuery } from '@apollo/client/react';
+import { useState } from 'react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate, useParams } from 'react-router';
-import { BackHeader, InfoRow, QueryGuard } from '@duncit/ui';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { WA_USER_LEAD } from '../tools/whatsapp/whatsappQueries';
-import { formatDateTime } from '@duncit/app-settings';
+import { Box, Stack } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { DuncitButton } from '@duncit/buttons';
+import { notifySuccess } from '@duncit/dialogs';
+import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
+import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
+import { BackHeader, QueryGuard } from '@duncit/ui';
+import { waPersonName } from '@duncit/utils';
+import { reasonText } from '../../components/wa-shared/reasonText';
+import { useWaAction } from '../../components/wa-shared/useWaAction';
+import WaConversation from '../../components/wa-shared/WaConversation';
+import DeleteLeadsDialog from './DeleteLeadsDialog';
+import EditTab from './detail/EditTab';
+import InsightTab from './detail/InsightTab';
+import LeadHeader from './detail/LeadHeader';
+import { isOptedOut } from './detail/leadRules';
+import OverviewTab from './detail/OverviewTab';
+import { WA_LEAD_DETAIL, WA_LEAD_INSIGHT, type LeadDetail, type LeadInsight } from './waLeads.gql';
 
-function Field({ label, value }: Readonly<{ label: string; value?: string | null }>) {
-  return <InfoRow label={label} value={value || '—'} />;
+type Tab = 'overview' | 'messages' | 'insight' | 'edit';
+const PREFIX = 'wa-lead';
+
+function LeadTabs({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: () => void }>) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState('');
+  const { run, saving, error } = useWaAction('WaLeadInsight');
+  const [read, { data }] = useMutation<{ waAiLeadInsight: LeadInsight }, { id: string }>(WA_LEAD_INSIGHT);
+  const tabs = useTabParam<Tab>({
+    items: [
+      { value: 'overview', label: t('crmWaLeads.detail.tabOverview') },
+      { value: 'messages', label: t('crmWaLeads.detail.messages') },
+      { value: 'insight', label: t('crmWaLeads.detail.tabInsight') },
+      { value: 'edit', label: t('shell.common.edit') },
+    ],
+    fallback: 'overview',
+  });
+
+  const takeReply = (text: string) => {
+    setDraft(text);
+    tabs.onChange('messages');
+  };
+
+  return (
+    <Stack spacing={2}>
+      <DuncitTabs {...tabs} idPrefix={PREFIX} variant="scrollable" aria-label={t('crmWaLeads.detail.tabsLabel')} />
+      <Box {...tabPanelProps(PREFIX, tabs.value)}>
+        {tabs.value === 'overview' && <OverviewTab lead={lead} />}
+        {tabs.value === 'messages' && (
+          <WaConversation
+            phone={lead.phone}
+            name={waPersonName(lead, t('crmWa.common.hiddenNumber'))}
+            leadId={lead.id}
+            blockedReason={isOptedOut(lead) ? reasonText(t, 'OPTED_OUT') : null}
+            initialText={draft || undefined}
+          />
+        )}
+        {tabs.value === 'insight' && (
+          <InsightTab
+            insight={data?.waAiLeadInsight ?? null}
+            busy={saving}
+            error={error}
+            onAsk={() => run('ask', () => read({ variables: { id: lead.id } }))}
+            onUse={takeReply}
+          />
+        )}
+        {tabs.value === 'edit' && <EditTab lead={lead} onChanged={onChanged} />}
+      </Box>
+    </Stack>
+  );
 }
 
-/** User Lead detail — mirrors the Venue/Host detail layout. Shows the imported
- * number, source WhatsApp account, and the communities/groups it came from. */
+/** One WhatsApp lead: who they are, their messages, what AI reads in them, and everything that can be changed. */
 export default function UserLeadDetailPage() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
   const navigate = useNavigate();
-  const { data, loading, error } = useQuery<any>(WA_USER_LEAD, { variables: { id } });
-  const lead = data?.waUserLead;
-
-  const body = (
-    <QueryGuard
-      loading={loading && !lead}
-      error={error}
-      errorText={error?.message}
-      notFound={!lead}
-      notFoundText="Lead not found."
-      notFoundSeverity="warning"
-    >
-      {() => (
-      <Stack spacing={2}>
-        <Card variant="outlined" sx={{ borderRadius: 3 }}>
-          <CardContent>
-            <Stack direction="row" spacing={1.5} sx={{
-              alignItems: "center"
-            }}>
-              <WhatsAppIcon sx={{ color: '#25D366' }} />
-              <Box>
-                <Typography component="h2" variant="h6" sx={{
-                  fontWeight: 800
-                }}>
-                  {lead.name || `+${lead.phone}`}
-                </Typography>
-                <Typography variant="body2" sx={{
-                  color: "text.secondary"
-                }}>
-                  +{lead.phone}
-                </Typography>
-              </Box>
-            </Stack>
-            <Divider sx={{ my: 2 }} />
-            <Stack spacing={1.5}>
-              <Field label={t('crm.userLeads.sourceWhatsappAccount')} value={lead.source_account ? `+${lead.source_account}` : null} />
-              <Field
-                label={t('crm.userLeads.imported')}
-                value={lead.imported_at ? formatDateTime(lead.imported_at) : null}
-              />
-              <Field label={t('crm.userLeads.contactJid')} value={lead.contact_jid} />
-            </Stack>
-          </CardContent>
-        </Card>
-
-        <Card variant="outlined" sx={{ borderRadius: 3 }}>
-          <CardContent>
-            <Typography
-              sx={{
-                fontWeight: 800,
-                mb: 1
-              }}>
-              Communities ({lead.source_communities?.length ?? 0})
-            </Typography>
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{
-              flexWrap: "wrap"
-            }}>
-              {(lead.source_communities ?? []).map((c: any) => (
-                <Chip key={c.jid} label={c.name || c.jid} color="primary" variant="outlined" />
-              ))}
-              {(lead.source_communities ?? []).length === 0 && (
-                <Typography variant="body2" sx={{
-                  color: "text.secondary"
-                }}>None</Typography>
-              )}
-            </Stack>
-            <Typography
-              sx={{
-                fontWeight: 800,
-                mt: 2,
-                mb: 1
-              }}>
-              Groups ({lead.source_groups?.length ?? 0})
-            </Typography>
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{
-              flexWrap: "wrap"
-            }}>
-              {(lead.source_groups ?? []).map((g: any) => (
-                <Chip key={g.jid} label={g.name || g.jid} />
-              ))}
-              {(lead.source_groups ?? []).length === 0 && (
-                <Typography variant="body2" sx={{
-                  color: "text.secondary"
-                }}>None</Typography>
-              )}
-            </Stack>
-          </CardContent>
-        </Card>
-      </Stack>
-      )}
-    </QueryGuard>
-  );
+  const [deleteIds, setDeleteIds] = useState<string[]>([]);
+  const { data, loading, error, refetch } = useQuery<{ waUserLead: LeadDetail | null }>(WA_LEAD_DETAIL, {
+    variables: { id },
+    fetchPolicy: 'cache-and-network',
+  });
+  const lead = data?.waUserLead ?? null;
 
   return (
-    <Box sx={{ p: { xs: 2, md: 3 }, maxWidth: 760, mx: 'auto' }}>
+    <Stack spacing={2} data-testid="wa-lead-page">
       <BackHeader
         onBack={() => navigate(-1)}
-        backAriaLabel="Go back"
+        backAriaLabel={t('crmWaLeads.detail.back')}
         backSize="medium"
         title={t('crm.userLeads.whatsappLead')}
         titleVariant="h6"
         titleWeight={800}
-        sx={{ mb: 2 }}
+        actions={
+          lead && (
+            <DuncitButton size="small" color="error" variant="outlined" startIcon={<DeleteIcon />} onClick={() => setDeleteIds([lead.id])}>
+              {t('shell.common.delete')}
+            </DuncitButton>
+          )
+        }
       />
-
-      {body}
-    </Box>
+      <QueryGuard
+        loading={loading && !lead}
+        error={lead ? undefined : error}
+        notFound={!lead}
+        notFoundText={t('crmWaLeads.detail.notFound')}
+        notFoundSeverity="warning"
+      >
+        {() =>
+          lead && (
+            <Stack spacing={2}>
+              <LeadHeader lead={lead} />
+              <LeadTabs lead={lead} onChanged={() => fireAndForget(refetch(), logs.portal.crm, 'WaLead', 'refetch')} />
+            </Stack>
+          )
+        }
+      </QueryGuard>
+      <DeleteLeadsDialog
+        ids={deleteIds}
+        onClose={() => setDeleteIds([])}
+        onDeleted={(count) => {
+          notifySuccess(t('crmWaLeads.table.deleted', { count }));
+          navigate('/user-leads', { replace: true });
+        }}
+      />
+    </Stack>
   );
 }

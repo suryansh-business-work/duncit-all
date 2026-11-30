@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { fireAndForget, logs } from '@duncit/logs';
 import { WA_UPDATE_USER_LEAD } from '../tools/whatsapp/whatsappQueries';
-import type { LeadRow } from './LeadsTable';
+import type { LeadIdentity } from './waLeads.gql';
 import { useTranslation } from '@duncit/shell';
 
 interface Props {
-  lead: LeadRow | null;
+  lead: LeadIdentity | null;
   onClose: () => void;
   onSaved: () => void;
 }
@@ -17,7 +18,7 @@ export default function EditLeadDialog({ lead, onClose, onSaved }: Readonly<Prop
   const { t } = useTranslation();
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
-  const [update, { loading, error, reset }] = useMutation<any>(WA_UPDATE_USER_LEAD);
+  const [update, { loading, error, reset }] = useMutation(WA_UPDATE_USER_LEAD);
 
   useEffect(() => {
     if (lead) {
@@ -66,8 +67,8 @@ export default function EditLeadDialog({ lead, onClose, onSaved }: Readonly<Prop
         <DuncitButton onClick={onClose} disabled={loading}>
           {t('shell.common.cancel')}
         </DuncitButton>
-        <DuncitButton variant="contained" onClick={submit} disabled={loading || !phone.trim()}>
-          {loading ? 'Saving…' : t('shell.common.save')}
+        <DuncitButton variant="contained" onClick={() => fireAndForget(submit(), logs.portal.crm, 'user-leads', 'edit')} disabled={loading || !phone.trim()}>
+          {loading ? t('shell.common.saving') : t('shell.common.save')}
         </DuncitButton>
       </DialogActions>
     </Dialog>

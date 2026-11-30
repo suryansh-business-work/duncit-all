@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { logs } from '@duncit/logs';
-import { commissionOffersFor, type CommissionOfferKind, type MyCommissionOffer } from '@duncit/utils';
+import {
+  commissionOffersFor,
+  type CommissionOfferKind,
+  type MyCommissionOffer,
+} from '@duncit/utils';
 
 import { MyCommissionOffersDocument } from '@/graphql/commission-offer';
 import { graphqlRequest } from '@/services/graphql.client';

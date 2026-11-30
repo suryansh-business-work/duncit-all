@@ -98,6 +98,7 @@ describe('appliedCommissionOfferNote', () => {
 
   it('claims no gain when there is none, and says nothing without an offer', () => {
     expect(appliedCommissionOfferNote({ commission_offers: [{ name: 'Arena week' }], commission_saving: 0 }, t, money)).toBe('Offer applied: Arena week');
+    expect(appliedCommissionOfferNote({ commission_offers: [{ name: 'Arena week' }] }, t, money)).toBe('Offer applied: Arena week');
     expect(appliedCommissionOfferNote({ commission_offers: [], commission_saving: 10 }, t, money)).toBeNull();
     expect(appliedCommissionOfferNote({}, t, money)).toBeNull();
   });

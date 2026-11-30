@@ -57,7 +57,7 @@ const CHARGE_KEYS: Record<CommissionOfferCharge, string> = {
 function chargeList(components: readonly string[], t: CommissionOfferTranslate): string {
   const names = COMMISSION_OFFER_CHARGES.filter((charge) => components.includes(charge)).map((charge) => t(CHARGE_KEYS[charge]));
   if (names.length < 2) return names.join('');
-  return t('mweb.commissionOffer.listAnd', { vars: { list: names.slice(0, -1).join(', '), last: names.at(-1) ?? '' } });
+  return t('mweb.commissionOffer.listAnd', { vars: { list: names.slice(0, -1).join(', '), last: names.slice(-1).join('') } });
 }
 
 /** Where the pods it covers are: the host's own next ones, or those at the venue. */

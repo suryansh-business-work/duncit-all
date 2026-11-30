@@ -152,7 +152,13 @@ describe('usePodPricing', () => {
 
   it('says which commission offer the pod uses and what it adds, and nothing without one', () => {
     const answer = (over: Record<string, unknown>) => ({
-      projection: { total_spots: 2, payable_spots: 1, ...viableVerdict, ...over, waterfall: healthy },
+      projection: {
+        total_spots: 2,
+        payable_spots: 1,
+        ...viableVerdict,
+        ...over,
+        waterfall: healthy,
+      },
       waterfall: healthy,
       isLoading: false,
       failed: false,

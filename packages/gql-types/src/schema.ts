@@ -24464,6 +24464,8 @@ export type Mutation = {
   sendWaCampaign: WaCampaign;
   /** Send one test message to one number, through the same path a campaign uses. */
   sendWaTestMessage: WaTestSendResult;
+  /** Send one message to one number to see it first, as a campaign would send it, with sample names. It is paid for like any other message; its links open their pages, and nothing is tracked or started. */
+  sendWhatsappCampaignTest: Scalars['Boolean']['output'];
   /** Switch one AI feature on or off. Audited in the table change log. */
   setAiFeatureEnabled: AiFeature;
   /** Switch off everything the signed-in person is allowed to switch off. */
@@ -30669,6 +30671,11 @@ export type MutationSendWaCampaignArgs = {
 
 export type MutationSendWaTestMessageArgs = {
   input: SendWaTestInput;
+};
+
+
+export type MutationSendWhatsappCampaignTestArgs = {
+  input: WhatsappTestInput;
 };
 
 
@@ -66207,6 +66214,17 @@ export type WhatsappRatesInput = {
   service_per_msg?: InputMaybe<Scalars['Float']['input']>;
   tax_percent?: InputMaybe<Scalars['Float']['input']>;
   utility_per_msg?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** One message, and the number it goes to. */
+export type WhatsappTestInput = {
+  buttons?: InputMaybe<Array<WhatsappCampaignButtonInput>>;
+  media?: InputMaybe<AisensyMediaInput>;
+  /** In order, as in WhatsappCampaignInput. A variable is filled with a sample. */
+  template_params?: InputMaybe<Array<Scalars['String']['input']>>;
+  to: CampaignContactInput;
+  /** The AiSensy campaign whose template is sent. It has to be live, and its template approved. */
+  wa_campaign_name: Scalars['String']['input'];
 };
 
 /** The AiSensy wallet and number, read live. */

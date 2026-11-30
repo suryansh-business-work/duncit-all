@@ -3404,29 +3404,6 @@
       "count": 2
     }
   },
-  "portals/marketing/src/pages/marketing-campaigns-page/CampaignTable.tsx": {
-    "react-hooks/exhaustive-deps": {
-      "count": 1
-    }
-  },
-  "portals/marketing/src/pages/marketing-campaigns-page/CreateCampaignPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    },
-    "react-hooks/exhaustive-deps": {
-      "count": 1
-    }
-  },
-  "portals/marketing/src/pages/marketing-campaigns-page/MarketingCampaignsPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "portals/marketing/src/pages/marketing-campaigns-page/marketing-campaign-form/marketing-campaign.form.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "portals/marketing/src/pages/notifications-page/NotificationFormDialog/AudienceTargetFields.tsx": {
     "no-restricted-syntax": {
       "count": 4

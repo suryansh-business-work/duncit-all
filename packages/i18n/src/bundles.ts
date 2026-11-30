@@ -219,7 +219,8 @@ export const LOYALTY_CONSOLE_CATALOGUE: NestedCatalogue = {
 };
 
 const adminBranch = (key: string) => catalogueBranch(catalogueBranch(ADMIN_BUNDLE, 'admin'), key);
-const adminCategories = adminBranch('categories');
+/** The crop preset's labels, by their key under `admin.categories`. */
+const CROP_PRESET_LABELS = new Set(['iconWidth', 'iconHeight']);
 
 /**
  * What the Uploads console ships: its own `uploads` namespace, plus the keys of
@@ -232,7 +233,9 @@ export const UPLOADS_CONSOLE_CATALOGUE: NestedCatalogue = {
   ...UPLOADS_BUNDLE,
   admin: {
     uploads: adminBranch('uploads'),
-    categories: { iconWidth: adminCategories.iconWidth ?? '', iconHeight: adminCategories.iconHeight ?? '' },
+    categories: Object.fromEntries(
+      Object.entries(adminBranch('categories')).filter(([key]) => CROP_PRESET_LABELS.has(key)),
+    ),
   },
   tech: { mediaOrganizer: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'mediaOrganizer') },
 };

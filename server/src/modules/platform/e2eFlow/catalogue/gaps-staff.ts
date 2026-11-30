@@ -1684,9 +1684,9 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
-        name: 'MARKETING_MANAGER cannot use WhatsApp; COMMUNICATIONS_MANAGER cannot send email campaigns',
+        name: 'MARKETING_MANAGER cannot use the Communications WhatsApp pages; COMMUNICATIONS_MANAGER cannot send email campaigns',
         description:
-          'waCampaign.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, COMMUNICATIONS_MANAGER; marketing.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, so cross-console calls fail both ways.',
+          'waCampaign.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, COMMUNICATIONS_MANAGER; marketing.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, so cross-console calls fail both ways. MARKETING_MANAGER runs WhatsApp campaigns from the Marketing console (campaign.access.ts) and reads AiSensy’s campaigns and templates, makes new ones and sends a test of its own (sendWhatsappCampaignTest).',
         steps: [
           [
             'As MARKETING_MANAGER, call sendWaCampaign',
@@ -1695,6 +1695,10 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           [
             'As MARKETING_MANAGER, query waCampaignsTable',
             'FORBIDDEN "Access Denied"',
+          ],
+          [
+            'As MARKETING_MANAGER, query aisensyCampaigns and aisensyTemplates',
+            'Both return data: the campaign wizard is built on them',
           ],
           [
             'As COMMUNICATIONS_MANAGER, call sendMarketingCampaign(campaign_id)',

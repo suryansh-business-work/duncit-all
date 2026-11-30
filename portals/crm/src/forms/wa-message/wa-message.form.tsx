@@ -8,7 +8,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import WaAiWriteDialog from '../../components/wa-shared/WaAiWriteDialog';
 import WaMediaField, { type WaMediaValue } from '../../components/wa-shared/WaMediaField';
-import { WA_FORM_LIMITS, WA_SEND_KINDS, waMessageDefaults, waMessageSchema } from './wa-message.schema';
+import { WA_FORM_LIMITS, waMessageDefaults, waMessageSchema } from './wa-message.schema';
 import type { WaMessageFormProps, WaMessageFormValues } from './wa-message.types';
 
 /** The composer of one message: text or a caption, one file, Write with AI for a lead. */
@@ -33,7 +33,7 @@ export default function WaMessageForm({ disabled = false, sending = false, error
   }, [initialText, setValue]);
 
   const setMedia = (next: WaMediaValue) => {
-    setValue('kind', WA_SEND_KINDS.find((item) => item === next.kind) ?? 'TEXT');
+    setValue('kind', next.kind);
     setValue('file_name', next.file_name);
     setValue('mime_type', next.mime_type);
     setValue('media_url', next.media_url);

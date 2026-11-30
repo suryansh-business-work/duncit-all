@@ -46,16 +46,16 @@ export function ShortChips({ items }: Readonly<{ items: readonly ChipItem[] }>) 
   );
 }
 
-export function SourceChips({ refs }: Readonly<{ refs: readonly SourceRef[] | null | undefined }>) {
+export function SourceChips({ refs }: Readonly<{ refs: readonly SourceRef[] }>) {
   const { t } = useTranslation();
-  return <ShortChips items={(refs ?? []).map((ref) => ({ key: ref.jid, label: sourceName(ref, t) }))} />;
+  return <ShortChips items={refs.map((ref) => ({ key: ref.jid, label: sourceName(ref, t) }))} />;
 }
 
 /** A person's tags first, then AI's that no one set by hand. */
 export function leadTagItems(lead: Pick<LeadRow, 'tags' | 'ai_tags'>): ChipItem[] {
-  const own = lead.tags ?? [];
+  const own = lead.tags;
   const seen = new Set(own.map((tag) => tag.toLowerCase()));
-  const byAi = (lead.ai_tags ?? []).filter((tag) => !seen.has(tag.toLowerCase()));
+  const byAi = lead.ai_tags.filter((tag) => !seen.has(tag.toLowerCase()));
   return [...own.map((tag) => ({ key: `own-${tag}`, label: tag })), ...byAi.map((tag) => ({ key: `ai-${tag}`, label: tag, ai: true }))];
 }
 

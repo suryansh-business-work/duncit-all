@@ -175,6 +175,15 @@ describe('WaLogsScreen', () => {
     );
   });
 
+  it('says so when it is not known who handled a log', async () => {
+    rows = [log({ resolved_at: '2026-11-30T11:00:00.000Z', resolved_note: 'Relinked' })];
+    renderWithTheme(<WaLogsScreen />);
+    await open('g1');
+    expect(screen.getByTestId('wa-log-handled')).toHaveTextContent(
+      /Handled by Unknown on .* Relinked/,
+    );
+  });
+
   it('marks the ticked open logs as handled with a note', async () => {
     rows = [LOST, RESTRICTED, log({ id: 'g4', resolved_at: '2026-11-30T11:00:00.000Z' })];
     answers.set(ops.CrmAppWaResolveLogsDocument, () => ({ waResolveGatewayLogs: 2 }));

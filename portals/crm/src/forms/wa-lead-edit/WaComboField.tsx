@@ -23,7 +23,7 @@ export default function WaComboField<T extends FieldValues>({ control, name, lab
           fullWidth
           disabled={disabled}
           options={[...suggestions]}
-          inputValue={(field.value as string) ?? ''}
+          inputValue={field.value as string}
           // MUI also reports its own resets here, which would empty a field the person never touched.
           onInputChange={(_, next, reason) => {
             if (reason !== 'reset') field.onChange(next);

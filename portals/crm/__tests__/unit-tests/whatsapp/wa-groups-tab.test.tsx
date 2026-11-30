@@ -51,6 +51,27 @@ describe('tagging groups with AI', () => {
     expect(tagButton()).toBeDisabled();
   });
 
+  describe('of a job that ended before it was read', () => {
+    const endedMock = () => vi.fn(() => ({ data: { waAiJob: aiJob({ status: 'DONE', processed: 40, tagged: 31 }) } }));
+
+    it('says how many it tagged', async () => {
+      const start = recordingMock(WA_START_AI_TAGGING, { data: { waStartAiTagging: aiJob() } });
+      await renderGroups([aiJobMock(null, 1), start.mock, { request: { query: WA_AI_JOB }, result: endedMock(), maxUsageCount: 5 }]);
+      fireEvent.click(tagButton());
+      expect(await screen.findByText('AI tagged 31 rows')).toBeInTheDocument();
+    });
+
+    it('claims nothing when the server did not say which job it started', async () => {
+      const start = recordingMock(WA_START_AI_TAGGING, { data: null });
+      const ended = endedMock();
+      await renderGroups([aiJobMock(null, 1), start.mock, { request: { query: WA_AI_JOB }, result: ended, maxUsageCount: 5 }]);
+      fireEvent.click(tagButton());
+      await waitFor(() => expect(ended).toHaveBeenCalled());
+      await waitFor(() => expect(tagButton()).toBeEnabled());
+      expect(screen.queryByText('AI tagged 31 rows')).toBeNull();
+    });
+  });
+
   it('says it is starting until the total is known', async () => {
     await renderGroups([aiJobMock(aiJob({ mode: 'LEADS', total: 0 }))]);
     expect(await screen.findByText('AI is reading leads')).toBeInTheDocument();
@@ -139,6 +160,12 @@ describe('reading a group’s members again', () => {
     expect(await screen.findByTestId('notify-success')).toHaveTextContent('118 members read');
     expect(sync.seen).toHaveBeenCalledWith({ group_jid: 'g1@g.us' });
     await waitFor(() => expect(groups.inputs().length).toBeGreaterThan(before));
+  });
+
+  it('claims no member when the server answers without a count', async () => {
+    await renderGroups([aiJobMock(null), recordingMock(WA_SYNC_GROUP_MEMBERS, { data: { waSyncGroupMembers: null } }).mock]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Refresh members of Bandra Brunch Club' }));
+    expect(await screen.findByTestId('notify-success')).toHaveTextContent('0 members read');
   });
 
   it('says why they could not be read, and can be tried again', async () => {

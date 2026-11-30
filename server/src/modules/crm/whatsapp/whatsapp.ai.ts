@@ -17,7 +17,7 @@ import {
   type WaSelection,
 } from './whatsapp.filters';
 import { cleanTags, inheritedFrom, inheritForLead, waLeads } from './whatsapp.leads';
-import { errorText, waLogs } from './whatsapp.logs';
+import { errorText, inBackground, waLogs } from './whatsapp.logs';
 
 /**
  * AI for the WhatsApp leads. Groups are read once, by name, and every member inherits what their
@@ -139,7 +139,7 @@ async function tagGroupBatch(groups: { group_jid: string; name?: string | null; 
       },
     ];
   });
-  if (ops.length > 0) await bulkUpdate(WaGroupModel, ops, { ordered: false });
+  await bulkUpdate(WaGroupModel, ops, { ordered: false });
   return ops.length;
 }
 
@@ -158,9 +158,9 @@ async function inheritAll(jobId: string, last: unknown = null): Promise<void> {
     .lean<LeadForInherit[]>();
   if (leads.length === 0) return;
   await checkpoint(jobId, {});
-  const facts = await inheritedFrom([...new Set(leads.flatMap((l) => (l.source_groups ?? []).map((g) => g.jid)))]);
+  const facts = await inheritedFrom([...new Set(leads.flatMap((l) => l.source_groups.map((g) => g.jid)))]);
   const ops = leads.flatMap((lead): BulkOp[] => {
-    const got = inheritForLead((lead.source_groups ?? []).map((g) => g.jid), facts);
+    const got = inheritForLead(lead.source_groups.map((g) => g.jid), facts);
     const set = Object.fromEntries(
       (['city', 'area', 'state', 'user_type'] as const).filter((k) => !lead[k] && got[k]).map((k) => [k, got[k]])
     );
@@ -177,7 +177,7 @@ async function inheritAll(jobId: string, last: unknown = null): Promise<void> {
       },
     ];
   });
-  if (ops.length > 0) await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
+  await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
   await inheritAll(jobId, leads.at(-1)?._id);
 }
 
@@ -242,7 +242,7 @@ async function tagLeadBatch(leads: LeadForTagging[]): Promise<number> {
       },
     ];
   });
-  if (ops.length > 0) await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
+  await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
   return ops.length;
 }
 
@@ -285,7 +285,7 @@ const toJob = (job: WaAiJobDoc) => ({
   processed: job.processed,
   tagged: job.tagged,
   error: job.error ?? null,
-  started_at: job.started_at ? new Date(job.started_at).toISOString() : null,
+  started_at: new Date(job.started_at).toISOString(),
   finished_at: job.finished_at ? new Date(job.finished_at).toISOString() : null,
 });
 
@@ -392,7 +392,7 @@ export const waAi = {
     const filter = mode === 'LEADS' ? await selectionFilter(selection ?? {}, leadQueryFilter) : {};
     const job = await WaAiJobModel.create({ connection_key: KEY, mode, started_by: userId });
     const id = String(job._id);
-    runJob(id, () => (mode === 'GROUPS' ? runGroupTagging(id) : runLeadTagging(id, filter))).catch(() => undefined);
+    inBackground(runJob(id, () => (mode === 'GROUPS' ? runGroupTagging(id) : runLeadTagging(id, filter))), 'aiTagging');
     return toJob(job.toObject());
   },
 

@@ -62,7 +62,7 @@ COPY . .
 RUN npm run build && npm run dashboard:ci -- --include=dev && npm run dashboard:build && rm -f dist/*.tsbuildinfo
 
 # Duncit: no workflow runs this gateway's own specs, so the image build runs the ones covering the
-# code Duncit patched (the group list read and the list details, src/engine/adapters) and refuses to build
+# code Duncit patched (the group list read and the list details) and refuses to build
 # when one fails. From the whole-adapter spec only its group list tests run: other tests there read
 # whatsapp-web.js as the patchers leave it, and this stage installs it before the patchers are copied.
 # This stage never ships, so the run leaves nothing in the production image.
@@ -72,6 +72,8 @@ RUN npx jest --ci \
       src/engine/adapters/wwebjs-protocol-timeout.spec.ts \
       src/engine/adapters/wwebjs-navigation-error.spec.ts \
       src/engine/adapters/wwebjs-duncit-lists.spec.ts \
+      src/engine/adapters/wwebjs-contacts-read.spec.ts \
+      src/modules/session/session-duncit-groups.spec.ts \
   && npx jest --ci src/engine/adapters/whatsapp-web-js.adapter.spec.ts -t getGroups
 
 # ===== Stage 2: Production =====

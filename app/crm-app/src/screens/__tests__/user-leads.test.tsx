@@ -2,6 +2,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { useLeadsView } from '@/features/wa-leads/viewStore';
 import * as docs from '@/graphql/userLeads';
+import { CrmAppWaBroadcastsDocument } from '@/graphql/waBroadcasts';
 import * as ops from '@/graphql/waOps';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
@@ -146,6 +147,17 @@ describe('UserLeadsScreen — the leads', () => {
     expect(mockNav.navigate).toHaveBeenCalledWith('UserLeadEditor', {});
   });
 
+  it('marks someone who asked to stop, which says more than being left out of campaigns', async () => {
+    const asked = lead({ opted_out_at: '2026-11-25T10:00:00.000Z', do_not_campaign: true });
+    answers.set(docs.CrmAppUserLeadsDocument, () => ({
+      waUserLeads: { total: 1, items: [asked] },
+    }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    expect(screen.getByText('Asked to stop')).toBeOnTheScreen();
+    expect(screen.queryByText('Left out of campaigns')).toBeNull();
+  });
+
   it('searches, narrows with the chips, and reads the next page', async () => {
     renderWithTheme(<UserLeadsScreen />);
     await loaded();
@@ -206,6 +218,16 @@ describe('UserLeadsScreen — the leads', () => {
     expect(await screen.findByTestId('wa-list-l1')).toBeOnTheScreen();
     await press('user-leads-tab-leads');
     expect(await loaded()).toBeOnTheScreen();
+  });
+
+  it('shows the bulk sends in their own section, without the lead counts', async () => {
+    answers.set(CrmAppWaBroadcastsDocument, () => ({ waBroadcasts: { total: 0, items: [] } }));
+    renderWithTheme(<UserLeadsScreen />);
+    expect(await screen.findByTestId('kpi-communities')).toBeOnTheScreen();
+    await press('user-leads-tab-broadcasts');
+    expect(await screen.findByText('No bulk sends yet.', {}, SLOW)).toBeOnTheScreen();
+    expect(screen.queryByTestId('kpi-communities')).toBeNull();
+    expect(screen.queryByTestId('user-leads-list')).toBeNull();
   });
 });
 
@@ -341,6 +363,52 @@ describe('UserLeadsScreen — many leads at once', () => {
     await press('wa-ai-error-close');
     await press('wa-leads-bar-tag');
     expect(await screen.findByText('AI tagging stopped.')).toBeOnTheScreen();
+  });
+
+  it('says nothing about a job that had ended before the screen opened', async () => {
+    answers.set(ops.CrmAppWaAiJobDocument, () => ({
+      waAiJob: {
+        id: 'j0',
+        mode: 'LEADS',
+        status: 'DONE',
+        total: 9,
+        processed: 9,
+        tagged: 9,
+        error: null,
+      },
+    }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    expect(callsTo(ops.CrmAppWaAiJobDocument)).toHaveLength(1);
+    expect(screen.queryByTestId('wa-ai-result')).toBeNull();
+    expect(screen.queryByTestId('wa-ai-job')).toBeNull();
+  });
+
+  it('shows a job that is only starting, and the reason when it failed', async () => {
+    const job = {
+      id: 'j3',
+      mode: 'LEADS',
+      status: 'RUNNING',
+      total: 0,
+      processed: 0,
+      tagged: 0,
+      error: null as string | null,
+    };
+    let current = job;
+    answers.set(ops.CrmAppWaAiJobDocument, () => ({ waAiJob: current }));
+    answers.set(ops.CrmAppWaCancelAiTaggingDocument, () => {
+      // It failed before the stop reached it.
+      current = { ...job, status: 'FAILED', error: 'Out of credit' };
+      return { waCancelAiTagging: current };
+    });
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    expect(screen.getByText('AI is reading leads')).toBeOnTheScreen();
+    expect(screen.getByText('Starting')).toBeOnTheScreen();
+    expect(screen.queryByText(/of 0 read/)).toBeNull();
+    await press('wa-ai-cancel');
+    expect(await screen.findByText('AI tagging stopped: Out of credit')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-ai-job')).toBeNull();
   });
 
   it('deletes the ticked leads after a yes, never everyone at once', async () => {

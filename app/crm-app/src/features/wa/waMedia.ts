@@ -1,12 +1,12 @@
 import { getDocumentAsync } from 'expo-document-picker';
 import { launchImageLibraryAsync } from 'expo-image-picker';
-import { WA_MEDIA_RULES, waKindOfFile } from '@duncit/utils';
+import { WA_MEDIA_RULES, waKindOfFile, type WaSendKind } from '@duncit/utils';
 
 import { uploadFile } from '@/services/upload';
 
 /** A message's one file, as the form keeps it. No file means a text message. */
 export interface WaMediaValue {
-  kind: string;
+  kind: WaSendKind;
   media_url: string;
   file_name: string;
   mime_type: string;

@@ -33,11 +33,12 @@ export default function WaBroadcastForm({ formId, defaultValues, onSubmit }: Rea
 
   /** Puts a placeholder where the cursor is, replacing what is selected. */
   const insert = (token: string) => {
-    const now = getValues('text');
-    const from = textRef.current?.selectionStart ?? now.length;
-    const to = textRef.current?.selectionEnd ?? from;
-    setText(`${now.slice(0, from)}${token}${now.slice(to)}`);
-    textRef.current?.focus();
+    const box = textRef.current;
+    if (box) {
+      const now = getValues('text');
+      setText(`${now.slice(0, box.selectionStart)}${token}${now.slice(box.selectionEnd)}`);
+      box.focus();
+    }
   };
 
   const setMedia = (next: { kind: string; media_url: string; file_name: string; mime_type: string }) => {

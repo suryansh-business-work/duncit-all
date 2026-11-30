@@ -20,6 +20,7 @@ import {
   type WaQuery,
 } from './whatsapp.filters';
 import { leadEditSet, waLeads, type LeadEdit } from './whatsapp.leads';
+import { inBackground } from './whatsapp.logs';
 import type { TableEntityConfig } from '@utils/table-query';
 
 const KEY = 'default';
@@ -63,7 +64,7 @@ async function upsertLead(args: { phone: string; name: string; source_account: s
     },
     { upsert: true }
   );
-  return { created: (res.upsertedCount ?? 0) > 0 };
+  return { created: res.upsertedCount > 0 };
 }
 
 async function failStaleJobs(): Promise<void> {
@@ -129,7 +130,7 @@ export const whatsappData = {
       phase: 'starting',
       read_messages: options.readMessages === true,
     });
-    whatsappData.runExtraction(String(job._id), options).catch(() => undefined);
+    inBackground(whatsappData.runExtraction(String(job._id), options), 'extraction');
     return job.toObject();
   },
 

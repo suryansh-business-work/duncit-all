@@ -1,13 +1,19 @@
 import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
+import type { AuthUser } from '@context';
 import { UserModel } from '@modules/access/user/user.model';
+import { openaiChat } from '@services/openai/openai.client';
 import { sends, startFakeGateway, stopFakeGateway, type FakeGateway } from '../fakeGateway';
 import { WaContactModel, WaGroupModel, WaUserLeadModel } from '../../whatsapp.model';
 import { WaBroadcastModel, WaGatewayLogModel } from '../../whatsapp.model.ops';
 import { splitPhone, phoneCountry } from '../../whatsapp.country';
 import { toContact, toExtraction, toUserLead } from '../../whatsapp.map';
-import { waLeadOpsResolvers } from '../../whatsapp.ops.resolver';
+import { waLogs } from '../../whatsapp.logs';
+import { actor, waLeadOpsResolvers } from '../../whatsapp.ops.resolver';
 import { waLeadsResolvers } from '../../whatsapp.resolver';
+import { whatsappData } from '../../whatsapp.data';
+
+jest.mock('@services/openai/openai.client', () => ({ ...jest.requireActual('@services/openai/openai.client'), openaiChat: jest.fn() }));
 
 /** The GraphQL surface: who may call it, and that each operation reaches what it names. */
 let gw: FakeGateway;
@@ -99,6 +105,43 @@ describe('operations', () => {
     expect((await WaGatewayLogModel.findById(log._id).lean())?.resolved_by_name).toBe('agent@example.com');
   });
 
+  it('lists communities, groups and contacts, with a query or without one', async () => {
+    await WaGroupModel.create({ connection_key: 'default', group_jid: 'g1@g.us', name: 'Runners', community_jid: 'c1', community_name: 'Lucknow' });
+    await WaContactModel.create({ connection_key: 'default', contact_jid: '919811112222@c.us', phone: '919811112222', display_name: 'Asha' });
+    const { WaCommunityModel } = await import('../../whatsapp.model');
+    await WaCommunityModel.create({ connection_key: 'default', community_jid: 'c1', name: 'Lucknow' });
+
+    for (const args of [{}, { input: { page: 1 } }]) {
+      expect((await LQ.waCommunities(null, args, manager)).items).toEqual([expect.objectContaining({ name: 'Lucknow' })]);
+      expect((await LQ.waGroups(null, args, manager)).items).toEqual([expect.objectContaining({ name: 'Runners', community_name: 'Lucknow' })]);
+      expect((await LQ.waContacts(null, args, manager)).items).toEqual([expect.objectContaining({ display_name: 'Asha' })]);
+    }
+    expect((await LQ.waContacts(null, { input: { search: 'nobody' } }, manager)).items).toEqual([]);
+  });
+
+  it('starts an extraction that reads messages only when asked to', async () => {
+    const ended = async () => {
+      for (let i = 0; i < 100 && (await LQ.waExtraction(null, {}, manager))?.status === 'RUNNING'; i += 1) await new Promise((r) => setTimeout(r, 20));
+      return LQ.waExtraction(null, {}, manager);
+    };
+    expect(await LM.waStartExtraction(null, {}, manager)).toMatchObject({ status: 'RUNNING', read_messages: false });
+    expect(await ended()).toMatchObject({ status: 'DONE' });
+    expect(await LM.waStartExtraction(null, { input: { read_messages: true } }, manager)).toMatchObject({ read_messages: true });
+    expect(await ended()).toMatchObject({ status: 'DONE', read_messages: true });
+  });
+
+  it('checks a lead’s number, previews with no text yet, and says when a lead could not be saved', async () => {
+    const lead = await WaUserLeadModel.create({ connection_key: 'default', phone: '919811112222' });
+    expect(await M.waCheckNumber(null, { id: String(lead._id) }, manager)).toMatchObject({ phone: '919811112222', number_status: 'ON_WHATSAPP' });
+    const preview = await Q.waPreviewBroadcast(null, { selection: { ids: [String(lead._id)] } }, manager);
+    expect(preview.sample[0].text).toBe('Reply STOP to not get these messages.');
+    const { parseLeadsWorkbook } = await import('../../whatsapp.excel');
+    expect(parseLeadsWorkbook(await LQ.waExportUserLeads(null, {}, manager))).toEqual([{ phone: '919811112222', name: '' }]);
+
+    jest.spyOn(whatsappData, 'createLead').mockResolvedValueOnce(null);
+    await expect(LM.waCreateUserLead(null, { input: { phone: '919811113333' } }, manager)).rejects.toThrow('The lead could not be saved.');
+  });
+
   it('shows the Duncit account behind a lead’s number, and only to the CRM', async () => {
     await UserModel.collection.insertOne({
       profile: { first_name: 'Asha', last_name: 'R' },
@@ -122,6 +165,43 @@ describe('operations', () => {
     expect(parseLeadsWorkbook(none)).toEqual([]);
     expect(await LM.waDeleteUserLeads(null, { ids: [lead.id] }, manager)).toBe(1);
     expect(sends(gw)).toHaveLength(0);
+  });
+});
+
+describe('the assistant', () => {
+  const answer = (body: unknown) => (openaiChat as jest.Mock).mockResolvedValueOnce({ ok: true, content: JSON.stringify(body), model: 'm' });
+  const rules = { match: 'ALL', rules: [{ field: 'city', op: 'in', values: ['Lucknow'] }] };
+
+  it('is asked what the person asked, and its answer is handed back', async () => {
+    const lead = await WaUserLeadModel.create({ connection_key: 'default', phone: '919811112222', name: 'Asha', city: 'Lucknow' });
+    await waLogs.add({ level: 'ERROR', source: 'session', code: 'SESSION_LOST', message: 'Lost' });
+    const [log] = (await waLogs.list({})).items;
+
+    answer({ filter: rules, explanation: 'In Lucknow' });
+    expect(await M.waAiFilter(null, { prompt: 'Lucknow ke log' }, manager)).toMatchObject({ matches: 1, explanation: 'In Lucknow' });
+    answer({ lists: [{ name: 'Lucknow', filter: rules }] });
+    expect(await M.waAiSuggestLists(null, {}, manager)).toEqual([expect.objectContaining({ name: 'Lucknow', leads_count: 1 })]);
+    answer({ text: 'Come run with us' });
+    expect(await M.waAiWriteMessage(null, { input: { goal: 'Invite' } }, manager)).toEqual({ text: 'Come run with us' });
+    answer({ summary: 'Runs', intent: '', next_step: '', suggested_reply: '' });
+    expect(await M.waAiLeadInsight(null, { id: String(lead._id) }, manager)).toMatchObject({ summary: 'Runs' });
+    answer({ advice: 'Restart the connection.' });
+    expect(await M.waExplainGatewayLog(null, { id: log.id }, manager)).toMatchObject({ id: log.id, ai_advice: 'Restart the connection.' });
+  });
+
+  it('tags groups in the background for whoever asked', async () => {
+    await WaGroupModel.create({ connection_key: 'default', group_jid: 'g1@g.us', name: 'Runners' });
+    answer({ groups: [] });
+    const started = await M.waStartAiTagging(null, { input: { mode: 'GROUPS' } }, manager);
+    expect(started).toMatchObject({ mode: 'GROUPS', status: 'RUNNING' });
+    for (let i = 0; i < 100 && (await Q.waAiJob(null, {}, manager)).status === 'RUNNING'; i += 1) await new Promise((r) => setTimeout(r, 20));
+    expect(await Q.waAiJob(null, {}, manager)).toMatchObject({ id: started.id, status: 'DONE', total: 1, tagged: 0 });
+  });
+
+  it('names an actor with no profile by their email, and leaves the name empty without one', async () => {
+    const id = new Types.ObjectId().toString();
+    expect(await actor({ id, email: 'agent@example.com' } as AuthUser)).toEqual({ id, name: 'agent@example.com' });
+    expect(await actor({ id } as AuthUser)).toEqual({ id, name: '' });
   });
 });
 

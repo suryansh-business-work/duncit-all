@@ -1,6 +1,7 @@
 import {
   useController,
   type Control,
+  type FieldError,
   type FieldPathByValue,
   type FieldValues,
 } from 'react-hook-form';
@@ -18,13 +19,12 @@ interface Props<T extends FieldValues> {
   testID: string;
 }
 
+/** What a list field holds: its own error, or one per value that is wrong. */
+type ListError = FieldError | (FieldError | undefined)[] | undefined;
+
 /** The message of a list field: its own, or that of the first value that is wrong. */
-function listError(error: unknown): string | undefined {
-  if (Array.isArray(error)) return error.map(listError).find(Boolean);
-  if (error && typeof error === 'object' && 'message' in error)
-    return typeof error.message === 'string' ? error.message : undefined;
-  return undefined;
-}
+const listError = (error: ListError): string | undefined =>
+  Array.isArray(error) ? error.map(listError).find(Boolean) : error?.message;
 
 /** A form's list of words (tags, opt-out words), with the field's or a word's error under it. */
 export function TagsField<T extends FieldValues>({

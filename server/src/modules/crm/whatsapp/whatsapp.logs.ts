@@ -43,6 +43,11 @@ export interface WaLogInput {
   key?: string;
 }
 
+/** Work a request starts and does not wait for; a failure nobody else catches is logged. */
+export function inBackground(work: Promise<unknown>, operation: string): void {
+  work.catch((error: unknown) => logs.server.error('crm.whatsapp', operation, { error }));
+}
+
 /** The readable parts of an unknown error. */
 export function errorText(error: unknown): string {
   if (error instanceof Error) return error.message;
@@ -69,9 +74,9 @@ const toLog = (doc: WaGatewayLogDoc) => ({
   source: doc.source,
   code: doc.code,
   message: doc.message,
-  detail: doc.detail ?? '',
-  action: doc.action ?? 'NONE',
-  count: doc.count ?? 1,
+  detail: doc.detail,
+  action: doc.action,
+  count: doc.count,
   first_at: new Date(doc.first_at).toISOString(),
   last_at: new Date(doc.last_at).toISOString(),
   ai_advice: doc.ai_advice ?? null,
@@ -151,7 +156,7 @@ export const waLogs = {
       { _id: { $in: ids }, connection_key: KEY, resolved_at: null },
       { $set: { resolved_at: new Date(), resolved_by: by.id, resolved_by_name: by.name, resolved_note: (note ?? '').slice(0, 500) } }
     );
-    return res.modifiedCount ?? 0;
+    return res.modifiedCount;
   },
 
   /** Close every open log of a code, e.g. once the session is connected again. */

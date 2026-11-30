@@ -2,11 +2,7 @@ import { Controller, type Control, type FieldError, type FieldValues, type Path 
 import ChipsInput from '../../components/wa-shared/WaChipsField';
 
 /** A list's own message, or that of its first wrong item. */
-function chipsError(error: FieldError | undefined): string | undefined {
-  if (!error) return undefined;
-  if (error.message) return error.message;
-  return Array.isArray(error) ? (error as (FieldError | undefined)[]).find(Boolean)?.message : undefined;
-}
+const chipsError = (error: FieldError | undefined): string | undefined => [error].flat().find(Boolean)?.message;
 
 interface Props<T extends FieldValues> {
   control: Control<T>;
@@ -30,7 +26,7 @@ export default function WaChipsField<T extends FieldValues>({ control, name, lab
           helperText={hint}
           options={suggestions}
           disabled={disabled}
-          value={(field.value as string[]) ?? []}
+          value={field.value as string[]}
           onChange={field.onChange}
           onBlur={field.onBlur}
           inputRef={field.ref}

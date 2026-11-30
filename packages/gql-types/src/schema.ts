@@ -24626,9 +24626,11 @@ export type Mutation = {
   waAiLeadInsight: WaLeadInsight;
   /** Suggest ready-made lead lists by place, kind of person and activity. */
   waAiSuggestLists: Array<WaAiGroupSuggestion>;
+  /** Write a message with AI, for one lead or with placeholders for many. Nothing is sent. */
   waAiWriteMessage: WaAiMessage;
   /** Tags, lists, stage, place, user type or the do-not-campaign flag on many leads; returns how many changed. */
   waBulkUpdateLeads: Scalars['Int']['output'];
+  /** Stop the AI tagging that is running; what it already read stays. */
   waCancelAiTagging?: Maybe<WaAiJob>;
   /** Cancel the running extraction job. */
   waCancelExtraction?: Maybe<WaExtraction>;
@@ -24642,11 +24644,13 @@ export type Mutation = {
   waCreateBroadcast: WaBroadcast;
   /** Manually create (or upsert) a single user lead. */
   waCreateUserLead: WaUserLead;
+  /** Delete a lead list; its leads stay. */
   waDeleteLeadList: Scalars['Boolean']['output'];
   /** Delete a single user lead. */
   waDeleteUserLead: Scalars['Boolean']['output'];
   /** Bulk-delete user leads by id; returns the number removed. */
   waDeleteUserLeads: Scalars['Int']['output'];
+  /** Stop the WhatsApp session; nothing is sent or read until it is connected again. */
   waDisconnect: WaConnection;
   /** Explain a gateway log in plain words, with the steps to fix it. */
   waExplainGatewayLog: WaGatewayLog;
@@ -24667,11 +24671,13 @@ export type Mutation = {
   waResolveHiddenNumbers: Scalars['Int']['output'];
   /** Save the gateway URL / API key. The URL must be http(s) and a new key must be accepted by the gateway. */
   waSaveConfig: WaConnection;
+  /** Create a lead list, or change the one with this id. */
   waSaveLeadList: WaLeadList;
+  /** Save the sending limits that protect the linked number. */
   waSaveSafety: WaSafety;
-  /** Send one message from the linked WhatsApp number. */
+  /** Send one message from the linked WhatsApp number to a person, now. Refused for someone who opted out and past the daily limit. */
   waSendMessage: WaLeadMessage;
-  /** START, PAUSE, RESUME or CANCEL a bulk send. */
+  /** Start, pause, resume or cancel a bulk send. START and RESUME send real messages. */
   waSetBroadcastStatus: WaBroadcast;
   /** Tag groups or leads with AI in the background; poll waAiJob. */
   waStartAiTagging: WaAiJob;
@@ -24681,7 +24687,7 @@ export type Mutation = {
   waSyncGroupMembers: Scalars['Int']['output'];
   /** Read a person's chat from WhatsApp into the CRM; returns how many messages were new. */
   waSyncMessages: Scalars['Int']['output'];
-  /** Edit a single user lead's name and/or phone. */
+  /** Edit one lead: its name, phone, place, tags, stage, notes, lists or do-not-campaign flag. Only the fields given change. */
   waUpdateUserLead?: Maybe<WaUserLead>;
   /** Partner: withdraw an open request — the item goes back on sale. */
   withdrawCatalogDeletion: CatalogDeletionRequest;
@@ -43053,8 +43059,11 @@ export type Query = {
   videoCompressionJob: VideoCompressionJob;
   /** Latest AI tagging job. */
   waAiJob?: Maybe<WaAiJob>;
+  /** One bulk send. */
   waBroadcast?: Maybe<WaBroadcast>;
+  /** The people of one bulk send, with what happened to each. */
   waBroadcastRecipients: WaBroadcastRecipientPage;
+  /** Bulk sends, newest first, with what each sent, failed and skipped. */
   waBroadcasts: WaBroadcastPage;
   /** One campaign in full — the detail view behind a table row. */
   waCampaign: WaCampaign;
@@ -43091,6 +43100,7 @@ export type Query = {
   waExportUserLeads: Scalars['String']['output'];
   /** Latest background extraction job (for progress polling). */
   waExtraction?: Maybe<WaExtraction>;
+  /** What went wrong on the gateway, the session and the sends, with what to do about each; the is_open filter picks those not handled yet. */
   waGatewayLogs: WaGatewayLogPage;
   /** Live-fetch a group's members. Nothing becomes a lead until it is picked (waAddContactsToLeads). */
   waGroupMembers: Array<WaMember>;
@@ -43098,9 +43108,11 @@ export type Query = {
   waGroups: WaGroupPage;
   /** What the WhatsApp leads hold (cities, tags, groups…) with counts, for filter pickers. */
   waLeadFacets: WaLeadFacets;
+  /** Every lead list, with how many leads it holds and how many of them a bulk send may write to. */
   waLeadLists: Array<WaLeadList>;
   /** Dashboard counters (leads / communities / groups / contacts). */
   waLeadStats: WaLeadStats;
+  /** How many gateway errors and warnings are still open. */
   waLogSummary: WaLogSummary;
   /** Every WhatsApp send in one feed: campaign sends and the messages the platform sent on its own. */
   waLogs: WaLogPage;
@@ -43122,6 +43134,7 @@ export type Query = {
   waSendCounts: Array<WaSendCount>;
   /** Refreshes the session status from the gateway, then returns it. */
   waStatus: WaConnection;
+  /** One WhatsApp lead with everything known about it. */
   waUserLead?: Maybe<WaUserLead>;
   /** Generated user leads (paginated, searchable, sortable). */
   waUserLeads: WaUserLeadPage;
@@ -62668,8 +62681,11 @@ export type VideoCompressionJob = {
 };
 
 export type WaAddContactsInput = {
+  /** A MANUAL list from waLeadLists to put them in. */
   list_id?: InputMaybe<Scalars['ID']['input']>;
+  /** The extracted contacts to add: their ids from waContacts, or every one a query matches. */
   selection: WaSelectionInput;
+  /** Tags put on every lead this adds or updates. */
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
@@ -62717,16 +62733,20 @@ export type WaAiMessage = {
 };
 
 export type WaAiMessageInput = {
+  /** What the message is for, in a sentence. */
   goal: Scalars['String']['input'];
+  /** English unless given, such as Hindi or Hinglish. */
   language?: InputMaybe<Scalars['String']['input']>;
   /** A lead to write to personally; without it the text uses {{name}} and {{group}}. */
   lead_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Such as friendly (default) or formal. */
   tone?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type WaAiTagInput = {
   /** GROUPS: read group names once and let every member inherit. LEADS: read each picked lead. */
   mode: Scalars['String']['input'];
+  /** The leads to read; needed for LEADS, ignored for GROUPS. */
   selection?: InputMaybe<WaSelectionInput>;
 };
 
@@ -62744,12 +62764,14 @@ export type WaBroadcast = {
   media_url?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
   next_send_at?: Maybe<Scalars['String']['output']>;
+  /** Why it paused by itself; null when a person paused it. */
   pause_reason?: Maybe<Scalars['String']['output']>;
   pending: Scalars['Int']['output'];
   replied: Scalars['Int']['output'];
   sent: Scalars['Int']['output'];
   skipped: Scalars['Int']['output'];
   started_at?: Maybe<Scalars['String']['output']>;
+  /** DRAFT, RUNNING, PAUSED, DONE or CANCELLED */
   status: Scalars['String']['output'];
   text: Scalars['String']['output'];
   total: Scalars['Int']['output'];
@@ -62757,12 +62779,17 @@ export type WaBroadcast = {
 
 export type WaBroadcastInput = {
   file_name?: InputMaybe<Scalars['String']['input']>;
+  /** TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT */
   kind: Scalars['String']['input'];
+  /** A public https link WhatsApp downloads the file from; needed for every kind but TEXT. */
   media_url?: InputMaybe<Scalars['String']['input']>;
   mime_type?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
+  /** The leads to write to: their ids from waUserLeads, or every one a query matches. Opted-out, flagged and recently messaged people are left out. */
   selection: WaSelectionInput;
+  /** true starts sending at once, within the limits; otherwise it waits as a DRAFT. */
   start?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The message, or the caption of a file; needed for TEXT. {{name|there}}, {{first_name}}, {{city}}, {{area}} and {{group}} are filled in per person. */
   text?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -62797,9 +62824,11 @@ export type WaBroadcastRecipient = {
   lead_id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   phone: Scalars['String']['output'];
+  /** Why it was left out (OPTED_OUT, DO_NOT_CAMPAIGN, COOLDOWN, NOT_ON_WHATSAPP, LEAD_DELETED) or why it failed. */
   reason?: Maybe<Scalars['String']['output']>;
   replied_at?: Maybe<Scalars['String']['output']>;
   sent_at?: Maybe<Scalars['String']['output']>;
+  /** PENDING, SENDING, SENT, FAILED or SKIPPED */
   status: Scalars['String']['output'];
 };
 
@@ -62818,18 +62847,26 @@ export type WaBroadcastSample = {
   text: Scalars['String']['output'];
 };
 
+/** Only the fields given are changed, and at least one is needed. */
 export type WaBulkLeadUpdateInput = {
+  /** MANUAL lists only. */
   add_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   add_tags?: InputMaybe<Array<Scalars['String']['input']>>;
   area?: InputMaybe<Scalars['String']['input']>;
   city?: InputMaybe<Scalars['String']['input']>;
+  /** true keeps the lead out of every campaign and bulk send. false clears the flag, never the person's own opt-out. */
   do_not_campaign?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Why, kept with the flag. */
   do_not_campaign_reason?: InputMaybe<Scalars['String']['input']>;
   remove_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Taken off the lead's own tags and off the tags AI gave it. */
   remove_tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** The leads to change: their ids from waUserLeads, or every one a query matches. */
   selection: WaSelectionInput;
+  /** NEW, CONTACTED, REPLIED, INTERESTED, CONVERTED or NOT_INTERESTED */
   stage?: InputMaybe<Scalars['String']['input']>;
   state?: InputMaybe<Scalars['String']['input']>;
+  /** Who the person is, such as Resident, Student, Host or Business; any word is accepted. */
   user_type?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -63147,6 +63184,7 @@ export type WaFilterRule = {
 
 /** One advanced filter rule on a lead field. last_days / older_days compare a date with today. */
 export type WaFilterRuleInput = {
+  /** The lead field, one of: name, push_name, phone, country, city, area, state, user_type, language, stage, number_status, source_account, notes, ai_summary, last_message_text, tags, ai_tags, source_groups, source_group_jids, source_communities, is_business, is_my_contact, is_group_admin, is_duncit_user, do_not_campaign, has_replied, messages_sent, messages_received, group_messages, ai_confidence, imported_at, last_sent_at, last_received_at, last_message_at, opted_out_at, ai_tagged_at. */
   field: Scalars['String']['input'];
   /** eq, ne, contains, not_contains, in, not_in, gte, lte, between, is_true, is_false, is_empty, is_not_empty, last_days, older_days */
   op: Scalars['String']['input'];
@@ -63293,8 +63331,11 @@ export type WaLeadList = {
 
 export type WaLeadListInput = {
   description?: InputMaybe<Scalars['String']['input']>;
+  /** The rules of a SMART or AI list, at least one; ignored for MANUAL. */
   filter?: InputMaybe<WaLeadFilterInput>;
+  /** MANUAL (default: people are put in one by one), SMART (a saved filter, read again every time) or AI (a saved filter AI suggested). */
   kind?: InputMaybe<Scalars['String']['input']>;
+  /** One of its kind: two lists never share a name. */
   name: Scalars['String']['input'];
 };
 
@@ -63590,20 +63631,35 @@ export type WaSafety = {
   sync_messages: Scalars['Boolean']['output'];
 };
 
+/** Every field is needed: read waSafety first and send back what should stay. The server refuses limits past its own ceilings. */
 export type WaSafetyInput = {
+  /** Pause a bulk send by itself when the account is restricted, disconnected or keeps failing. */
   auto_pause: Scalars['Boolean']['input'];
+  /** Ask WhatsApp whether a number exists before the first message to it. */
   check_numbers: Scalars['Boolean']['input'];
+  /** Days before a bulk send may write to the same person again. */
   cooldown_days: Scalars['Int']['input'];
+  /** Messages sent from the linked number in a day. */
   daily_limit: Scalars['Int']['input'];
+  /** Messages sent in any hour. */
   hourly_limit: Scalars['Int']['input'];
+  /** Failures in a row after which a bulk send pauses itself. */
   max_consecutive_failures: Scalars['Int']['input'];
+  /** Longest wait; never shorter than min_gap_seconds. Each wait is picked at random between the two. */
   max_gap_seconds: Scalars['Int']['input'];
+  /** Shortest wait between two bulk messages. */
   min_gap_seconds: Scalars['Int']['input'];
+  /** People written to for the first time in a day; never more than daily_limit, 0 for none. */
   new_contacts_daily_limit: Scalars['Int']['input'];
+  /** The line added under every bulk message; empty for none. */
   opt_out_footer: Scalars['String']['input'];
+  /** A short reply that is, or starts with, one of these opts the person out; at least one is kept. */
   opt_out_keywords: Array<Scalars['String']['input']>;
+  /** HH:mm on the app's clock: bulk sends start no earlier. */
   send_from: Scalars['String']['input'];
+  /** HH:mm on the app's clock, after send_from: bulk sends stop then. */
   send_until: Scalars['String']['input'];
+  /** Read new messages into the CRM every minute. */
   sync_messages: Scalars['Boolean']['input'];
 };
 
@@ -63691,9 +63747,12 @@ export type WaSendMessageInput = {
   file_name?: InputMaybe<Scalars['String']['input']>;
   /** TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT */
   kind: Scalars['String']['input'];
+  /** A public https link WhatsApp downloads the file from; needed for every kind but TEXT. */
   media_url?: InputMaybe<Scalars['String']['input']>;
   mime_type?: InputMaybe<Scalars['String']['input']>;
+  /** With the country code, digits only, such as 919811112222. */
   phone: Scalars['String']['input'];
+  /** The message, or the caption of a file; needed for TEXT. {{name|there}}, {{first_name}}, {{city}}, {{area}} and {{group}} are filled in from the lead. */
   text?: InputMaybe<Scalars['String']['input']>;
 };
 

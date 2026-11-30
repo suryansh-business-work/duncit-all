@@ -1647,8 +1647,10 @@ export class SessionService implements OnModuleDestroy, OnModuleInit, OnApplicat
     return this.engines.require(id);
   }
 
-  /** Every group for a session WITHOUT the response window, for callers that filter before paging. */
-  /** `participants` (Duncit): each group also carries its members and settings, from what the page already holds. */
+  /**
+   * Every group for a session WITHOUT the response window, for callers that filter before paging.
+   * `participants` (Duncit): each group also carries its members and settings, from what the page already holds.
+   */
   async listGroups(id: string, options: GroupListOptions = {}): Promise<SessionGroup[]> {
     await this.findOne(id); // Verify session exists
     const engine = this.requireEngine(id);

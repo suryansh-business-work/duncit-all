@@ -7,11 +7,11 @@ import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useImagekitDirectUpload } from '@duncit/media-picker';
 import { useTranslation } from '@duncit/shell';
-import { parseApiError, waFileProblem, waKindKey, waKindOfFile, WA_MEDIA_ACCEPT } from '@duncit/utils';
+import { parseApiError, waFileProblem, waKindKey, waKindOfFile, WA_MEDIA_ACCEPT, type WaSendKind } from '@duncit/utils';
 import MediaPreview from './MediaPreview';
 
 export interface WaMediaValue {
-  kind: string;
+  kind: WaSendKind;
   media_url: string;
   file_name: string;
   mime_type: string;
@@ -36,13 +36,14 @@ export default function WaMediaField({ value, onChange, error, disabled = false 
   const [problem, setProblem] = useState<string | null>(null);
 
   const send = async (file: File) => {
+    const kind = waKindOfFile(file.type);
     const reason = waFileProblem(file);
     setProblem(reason ? t(reason) : null);
-    if (reason) return;
+    if (!kind || reason) return;
     setPct(0);
     try {
       const media_url = await upload(file, FOLDER, setPct);
-      onChange({ kind: waKindOfFile(file.type) ?? 'DOCUMENT', media_url, file_name: file.name, mime_type: file.type });
+      onChange({ kind, media_url, file_name: file.name, mime_type: file.type });
     } catch (err) {
       logs.portal.crm.error('WaMediaField', 'upload', { error: err });
       setProblem(parseApiError(err, t('crmWaGen.media.failed')));

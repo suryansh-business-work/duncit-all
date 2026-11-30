@@ -7,6 +7,7 @@ import * as ops from '@/graphql/waOps';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
 import { UserLeadsScreen } from '../user-leads/UserLeadsScreen';
+import { FilterRule } from '../user-leads/filter/FilterRule';
 import { dayEdge } from '../user-leads/filter/RuleValue';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
@@ -172,6 +173,80 @@ describe('The lead filter', () => {
     expect(dayEdge(new Date(2026, 10, 20, 15), 'start')).toBe(new Date(2026, 10, 20).toISOString());
   });
 
+  it('keeps what was picked when the new condition takes the same', async () => {
+    await openFilter();
+    fireEvent.press(screen.getByTestId('wa-rule-values-option-Lucknow'));
+    await choose('wa-filter-root-rule-0-op', 'not_in');
+    expect(screen.getByTestId('wa-rule-values-picked-Lucknow')).toBeOnTheScreen();
+    await press('wa-filter-apply');
+    await waitFor(
+      () =>
+        expect(lastAdvanced()).toMatchObject({
+          rules: [{ field: 'city', op: 'not_in', values: ['Lucknow'] }],
+        }),
+      SLOW,
+    );
+    expect(screen.getByText('City is none of Lucknow')).toBeOnTheScreen();
+  });
+
+  it('offers nothing to pick where no values are known, and takes typed text instead', async () => {
+    answers.set(docs.CrmAppUserLeadFacetsDocument, () => {
+      throw new Error('facets down');
+    });
+    await openFilter();
+    // The city's values could not be read.
+    expect(screen.queryByTestId(/^wa-rule-values-option-/)).toBeNull();
+    // A name has no list of values at all.
+    await choose('wa-filter-root-rule-0-field', 'name');
+    expect(screen.queryByTestId(/^wa-rule-values-option-/)).toBeNull();
+    fireEvent.changeText(screen.getByTestId('wa-rule-values-input'), 'Asha');
+    await press('wa-rule-values-add');
+    await press('wa-filter-apply');
+    await waitFor(
+      () =>
+        expect(lastAdvanced()).toMatchObject({
+          rules: [{ field: 'name', op: 'in', values: ['Asha'] }],
+        }),
+      SLOW,
+    );
+  });
+
+  it('draws nothing for a rule on a field this build does not know', () => {
+    renderWithTheme(
+      <FilterRule
+        rule={{ id: 'r1', field: 'made_up', op: 'in' }}
+        facets={null}
+        onChange={jest.fn()}
+        onRemove={jest.fn()}
+        testID="rule"
+      />,
+    );
+    expect(screen.queryByTestId('rule')).toBeNull();
+    expect(screen.queryByTestId('rule-remove')).toBeNull();
+  });
+
+  it('keeps the count of the filter on screen when an older count answers late', async () => {
+    const asked: { resolve: (value: unknown) => void; reject: (reason: Error) => void }[] = [];
+    answers.set(
+      docs.CrmAppCountUserLeadsDocument,
+      () => new Promise((resolve, reject) => asked.push({ resolve, reject })),
+    );
+    const counted = (times: number) => waitFor(() => expect(asked).toHaveLength(times), SLOW);
+    await openFilter();
+    fireEvent.press(screen.getByTestId('wa-rule-values-option-Lucknow'));
+    await counted(1);
+    fireEvent.press(screen.getByTestId('wa-rule-values-option-Pune'));
+    await counted(2);
+    fireEvent.press(screen.getByTestId('wa-rule-values-picked-Lucknow'));
+    await counted(3);
+    await act(async () => asked[2]?.resolve({ waCountLeads: 3 }));
+    expect(screen.getByTestId('wa-filter-count')).toHaveTextContent('3 leads match.');
+    await act(async () => asked[0]?.resolve({ waCountLeads: 99 }));
+    await act(async () => asked[1]?.reject(new Error('Too slow')));
+    expect(screen.getByTestId('wa-filter-count')).toHaveTextContent('3 leads match.');
+    expect(screen.queryByTestId('wa-filter-count-error')).toBeNull();
+  });
+
   it('keeps typed text, finds a group by name, and nests groups up to the limit', async () => {
     await openFilter();
     fireEvent.changeText(screen.getByTestId('wa-rule-values-input'), 'Kanpur');
@@ -298,6 +373,18 @@ describe('The lead filter', () => {
       /List “Pune people” saved/,
     );
     await press('wa-filter-sheet-close');
+  });
+
+  it('goes back to the filter when saving it as a list is cancelled', async () => {
+    await openFilter();
+    fireEvent.press(screen.getByTestId('wa-rule-values-option-Pune'));
+    await press('wa-filter-save');
+    expect(screen.getByTestId('wa-list-dialog')).toBeOnTheScreen();
+    await press('wa-list-dialog-cancel');
+    expect(screen.queryByTestId('wa-list-dialog')).toBeNull();
+    expect(screen.queryByTestId('wa-filter-saved')).toBeNull();
+    expect(screen.getByTestId('wa-rule-values-picked-Pune')).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppSaveUserLeadListDocument)).toHaveLength(0);
   });
 
   it('counts inside the open list, names it, and closes it', async () => {

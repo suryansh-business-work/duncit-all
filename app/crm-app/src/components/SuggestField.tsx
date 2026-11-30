@@ -29,7 +29,7 @@ export function SuggestField<T extends FieldValues>({
   testID,
 }: Readonly<Props<T>>) {
   const { field } = useController({ control, name });
-  const typed = String(field.value ?? '');
+  const typed = String(field.value);
   const needle = typed.trim().toLowerCase();
   const shown = suggestions
     .filter((item) => item !== typed && item.toLowerCase().includes(needle))

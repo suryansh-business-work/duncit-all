@@ -142,6 +142,17 @@ describe('BroadcastsTab', () => {
     );
   });
 
+  it('is read again when pulled down, and names the next message only when there is one', async () => {
+    renderWithTheme(<BroadcastsTab top={<></>} />);
+    expect(await screen.findByText(/^Next message: /, {}, SLOW)).toBeOnTheScreen();
+    current = broadcast({ name: 'Monday run', status: 'DRAFT', next_send_at: null });
+    await act(async () => fireEvent(screen.getByTestId('wa-broadcasts'), 'refresh'));
+    expect(await screen.findByText('Monday run')).toBeOnTheScreen();
+    expect(screen.queryByText('Sunday football')).toBeNull();
+    expect(screen.queryByText(/Next message/)).toBeNull();
+    expect(callsTo(docs.CrmAppWaBroadcastsDocument)).toHaveLength(2);
+  });
+
   it('reads the list again while one is going out, and stops when none is', async () => {
     jest.useFakeTimers();
     renderWithTheme(<BroadcastsTab top={<></>} />);
@@ -196,6 +207,23 @@ describe('BroadcastScreen', () => {
           },
         }),
       SLOW,
+    );
+  });
+
+  it('names a file without a name by its kind, and an unknown sender as that', async () => {
+    const bare = { file_name: null, text: '', created_by_name: null };
+    current = broadcast({ ...bare, kind: 'DOCUMENT', media_url: 'https://cdn.duncit.com/f' });
+    const { unmount } = renderWithTheme(<BroadcastScreen />);
+    expect(await screen.findByTestId('wa-document')).toHaveTextContent(/Document$/);
+    expect(screen.getByText('Message (Document)')).toBeOnTheScreen();
+    expect(screen.getByText('Unknown')).toBeOnTheScreen();
+    expect(screen.queryByText(/Join us/)).toBeNull();
+    unmount();
+    current = broadcast({ ...bare, kind: 'IMAGE' });
+    renderWithTheme(<BroadcastScreen />);
+    expect(await screen.findByTestId('wa-image')).toHaveProp(
+      'accessibilityLabel',
+      'File of this bulk send: Image',
     );
   });
 

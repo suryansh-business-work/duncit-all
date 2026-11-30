@@ -17,7 +17,7 @@ interface Props {
   value: readonly string[];
   onChange: (value: string[]) => void;
   /** What can be picked; typing narrows it. */
-  options?: readonly ChipsOption[];
+  options: readonly ChipsOption[];
   /** Typed text that is not an option is kept too. */
   free?: boolean;
   /** One value only: picking another replaces it. */
@@ -31,7 +31,6 @@ interface Props {
 
 /** How many matches show at once; typing finds the rest. */
 const SHOWN = 12;
-const NO_OPTIONS: readonly ChipsOption[] = [];
 
 /** One picked value; pressing it takes it out. */
 function PickedChip({
@@ -72,7 +71,7 @@ export function ChipsInput({
   label,
   value,
   onChange,
-  options = NO_OPTIONS,
+  options,
   free = false,
   single = false,
   placeholder,

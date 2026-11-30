@@ -18,7 +18,7 @@ export const selectionInput = (
   ids: readonly string[],
   all: boolean,
   query: WaPageInput,
-): WaSelectionInput => waSelection(ids, all, { ...query }) as WaSelectionInput;
+): WaSelectionInput => waSelection(ids, all, { ...query });
 
 /**
  * Which rows an action covers: the ticked ones, or every row the view matches.

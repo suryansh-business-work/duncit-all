@@ -176,6 +176,18 @@ describe('UserLeadDetailScreen — overview', () => {
     expect(screen.getByText(/AI has not read this lead yet/)).toBeOnTheScreen();
   });
 
+  it('says what is not known: the account, a reply, and who left them out when', async () => {
+    current = lead({ source_account: null, has_replied: false, do_not_campaign: true });
+    renderWithTheme(<UserLeadDetailScreen />);
+    await opened();
+    expect(screen.getByTestId('wa-no-campaign')).toHaveTextContent(
+      /Left out of campaigns by Unknown on Unknown\.$/,
+    );
+    expect(screen.queryByText('+919800000000')).toBeNull();
+    expect(screen.getByText('No')).toBeOnTheScreen();
+    expect(screen.queryByText('Yes')).toBeNull();
+  });
+
   it('checks the number and reads the lead again, or says why it could not', async () => {
     current = lead({ number_status: 'UNKNOWN' });
     answers.set(docs.CrmAppCheckUserLeadNumberDocument, () => {
@@ -211,6 +223,17 @@ describe('UserLeadDetailScreen — overview', () => {
     await press('user-lead-delete-dialog-confirm');
     expect(callsTo(docs.CrmAppDeleteUserLeadDocument).at(-1)?.[1]).toEqual({ id: 'u1' });
     expect(mockNav.goBack).toHaveBeenCalled();
+  });
+
+  it('keeps the lead when the delete is cancelled', async () => {
+    renderWithTheme(<UserLeadDetailScreen />);
+    await opened();
+    await press('user-lead-delete');
+    expect(screen.getByTestId('user-lead-delete-dialog')).toBeOnTheScreen();
+    await press('user-lead-delete-dialog-cancel');
+    expect(screen.queryByTestId('user-lead-delete-dialog')).toBeNull();
+    expect(callsTo(docs.CrmAppDeleteUserLeadDocument)).toHaveLength(0);
+    expect(mockNav.goBack).not.toHaveBeenCalled();
   });
 
   it('says so when the lead is gone, and retries a failed read', async () => {

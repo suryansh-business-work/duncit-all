@@ -4,6 +4,7 @@ import { useLeadsView } from '@/features/wa-leads/viewStore';
 import * as docs from '@/graphql/userLeads';
 import * as ops from '@/graphql/waOps';
 import { gqlRequest } from '@/services/graphql.client';
+import { useLocaleStore } from '@/stores/locale.store';
 import { renderWithTheme } from '@/test-utils';
 import { UserLeadsScreen } from '../user-leads/UserLeadsScreen';
 
@@ -71,6 +72,8 @@ beforeEach(() => {
     return answer(vars);
   });
 });
+
+afterEach(() => useLocaleStore.setState({ catalogue: {} }));
 
 describe('The lead lists', () => {
   it('shows how each list is made, how many it holds and how many can be written to', async () => {
@@ -196,6 +199,19 @@ describe('Suggest with AI', () => {
     await press('wa-list-dialog-cancel');
     await press('wa-suggest-sheet-close');
     expect(screen.queryByTestId('wa-suggest-sheet')).toBeNull();
+  });
+
+  it('does not pay for a second answer when the translations arrive meanwhile', async () => {
+    answers.set(docs.CrmAppSuggestUserLeadListsDocument, () => ({ waAiSuggestLists: [] }));
+    renderWithTheme(<UserLeadsScreen />);
+    await screen.findByText('Campaign');
+    await press('wa-lists-suggest');
+    expect(await screen.findByText(/AI found no useful list yet/)).toBeOnTheScreen();
+    await act(async () =>
+      useLocaleStore.setState({ catalogue: { 'crmWaLeads.lists.suggestAgain': 'Once more' } }),
+    );
+    expect(screen.getByText('Once more')).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppSuggestUserLeadListsDocument)).toHaveLength(1);
   });
 
   it('says when AI found nothing or failed, and can ask again', async () => {

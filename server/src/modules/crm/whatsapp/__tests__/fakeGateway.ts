@@ -1,5 +1,5 @@
 import { WaConnectionModel } from '../whatsapp.model';
-import { waClientTimings } from '../whatsapp.client';
+import { MESSAGES_PAGE, waClientTimings } from '../whatsapp.client';
 import { waExtractTimings, waResolveTimings } from '../whatsapp.extract';
 
 /** A stand-in for the OpenWA gateway: each route answers what the test put there. */
@@ -16,6 +16,8 @@ export interface FakeGateway {
   sendError: { status: number; message: string } | null;
   session: Record<string, unknown>;
   media: { status: number; type: string; bytes: string };
+  /** Routes that answer 500, by a part of their path. */
+  failing: string[];
   calls: { method: string; path: string; body: Record<string, unknown> | null }[];
 }
 
@@ -32,6 +34,7 @@ function answerSend(gw: FakeGateway): Response {
 }
 
 function answerGet(gw: FakeGateway, path: string): Response {
+  if (gw.failing.some((part) => path.includes(part))) return json(500, { message: 'boom' });
   if (path.includes('/groups?')) return json(200, gw.groups);
   if (path.includes('/contacts?')) return json(200, path.includes('offset=0') ? gw.contacts : []);
   if (/\/contacts\/check\//.test(path)) return json(200, { exists: gw.onWhatsapp[last(path)] ?? true });
@@ -39,7 +42,10 @@ function answerGet(gw: FakeGateway, path: string): Response {
   if (path.endsWith('/profile-picture')) return json(200, { url: gw.picture });
   if (path.includes('/history?')) return json(200, gw.history[last(path, 2)] ?? []);
   if (path.endsWith('/media')) return new Response(gw.media.bytes, { status: gw.media.status, headers: { 'content-type': gw.media.type } });
-  if (path.includes('/messages?')) return json(200, { messages: path.includes('offset=0') ? gw.messages : [] });
+  if (path.includes('/messages?')) {
+    const offset = Number(new URL(path).searchParams.get('offset'));
+    return json(200, { messages: gw.messages.slice(offset, offset + MESSAGES_PAGE) });
+  }
   if (/\/groups\/[^/?]+$/.test(path)) return json(200, gw.groupDetail[last(path)] ?? {});
   if (/\/sessions\/[^/]+$/.test(path)) return json(200, gw.session);
   return json(200, {});
@@ -62,6 +68,7 @@ export async function startFakeGateway(): Promise<FakeGateway> {
     sendError: null,
     session: { status: 'ready', engineLoaded: true, phone: '918791234693' },
     media: { status: 200, type: 'image/jpeg', bytes: 'jpeg-bytes' },
+    failing: [],
     calls: [],
   };
   global.fetch = jest.fn(async (url: unknown, init?: { method?: string; body?: string }) => {

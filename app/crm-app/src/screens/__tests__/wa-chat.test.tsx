@@ -1,7 +1,9 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Linking } from 'react-native';
+import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
+import { useVideoPlayer } from 'expo-video';
 
 import { uniqueMessages } from '@/features/wa/useWaChat';
 import * as ops from '@/graphql/waOps';
@@ -20,6 +22,8 @@ const request = gqlRequest as jest.Mock;
 const upload = uploadFile as jest.Mock;
 const pickImage = ImagePicker.launchImageLibraryAsync as jest.Mock;
 const pickFile = DocumentPicker.getDocumentAsync as jest.Mock;
+const player = { play: jest.fn(), pause: jest.fn() };
+let playing: boolean;
 const message = (o: Record<string, unknown> = {}) => ({
   id: 'm1',
   direction: 'IN',
@@ -49,6 +53,9 @@ const chat = (props: Partial<Parameters<typeof WaChat>[0]> = {}) =>
 
 beforeEach(() => {
   jest.clearAllMocks();
+  playing = false;
+  (useAudioPlayer as jest.Mock).mockReturnValue(player);
+  (useAudioPlayerStatus as jest.Mock).mockImplementation(() => ({ playing }));
   items = [message()];
   total = 1;
   answers = new Map<unknown, Handler>([
@@ -99,6 +106,13 @@ describe('WaChat — reading', () => {
       page: 1,
       page_size: 25,
     });
+  });
+
+  it('shows a sent message with a status this build does not know as unknown', async () => {
+    items = [message({ direction: 'OUT', text: 'On its way', status: 'QUEUED' })];
+    chat();
+    expect(await screen.findByText('On its way', {}, SLOW)).toBeOnTheScreen();
+    expect(screen.getByText('Unknown')).toBeOnTheScreen();
   });
 
   it('switches to what they wrote in groups, where there is no composer', async () => {
@@ -177,6 +191,52 @@ describe('WaChat — files', () => {
     expect(openURL).toHaveBeenCalledWith('https://cdn.duncit.com/p.jpg');
   });
 
+  it('plays a sent video, and names a sent file without a name by its kind', async () => {
+    items = [
+      message({
+        direction: 'OUT',
+        kind: 'VIDEO',
+        text: '',
+        media_url: 'https://cdn.duncit.com/v.mp4',
+        status: 'SENT',
+      }),
+      message({
+        id: 'm2',
+        direction: 'OUT',
+        kind: 'DOCUMENT',
+        text: '',
+        media_url: 'https://cdn.duncit.com/f',
+        status: 'SENT',
+      }),
+    ];
+    chat();
+    // Called what it is, never an image.
+    expect(await screen.findByTestId('video-view', {}, SLOW)).toHaveProp(
+      'accessibilityLabel',
+      'Video',
+    );
+    expect(useVideoPlayer).toHaveBeenCalledWith('https://cdn.duncit.com/v.mp4');
+    expect(screen.getByTestId('wa-document')).toHaveTextContent(/Document$/);
+  });
+
+  it('pauses a voice note that is playing', async () => {
+    playing = true;
+    items = [
+      message({
+        direction: 'OUT',
+        kind: 'AUDIO',
+        text: '',
+        media_url: 'https://cdn.duncit.com/n.ogg',
+        status: 'SENT',
+      }),
+    ];
+    chat();
+    fireEvent.press(await screen.findByLabelText('Pause audio', {}, SLOW));
+    expect(useAudioPlayer).toHaveBeenCalledWith({ uri: 'https://cdn.duncit.com/n.ogg' });
+    expect(player.pause).toHaveBeenCalledTimes(1);
+    expect(player.play).not.toHaveBeenCalled();
+  });
+
   it('opens a received file when the gateway still holds it, and says when it does not', async () => {
     let media: { mime_type: string; base64: string } | null = {
       mime_type: 'audio/ogg',
@@ -195,6 +255,8 @@ describe('WaChat — files', () => {
     await press('wa-media-open-m1');
     expect(await screen.findByLabelText('Play audio')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('wa-audio'));
+    expect(player.play).toHaveBeenCalledTimes(1);
+    expect(player.pause).not.toHaveBeenCalled();
     media = { mime_type: 'application/pdf', base64: 'AAAA' };
     await press('wa-media-open-m2');
     expect(await screen.findByText('Open this file in the CRM portal.')).toBeOnTheScreen();
@@ -206,6 +268,20 @@ describe('WaChat — files', () => {
     });
     await press('wa-media-open-m4');
     expect(await screen.findByText('Gateway timeout')).toBeOnTheScreen();
+  });
+
+  it('shows a received photo as whose it is', async () => {
+    answers.set(ops.CrmAppWaMessageMediaDocument, () => ({
+      waMessageMedia: { mime_type: 'image/jpeg', base64: 'AAAA' },
+    }));
+    items = [message({ kind: 'IMAGE', text: '', has_media: true })];
+    chat();
+    await screen.findByTestId('wa-media-open-m1', {}, SLOW);
+    await press('wa-media-open-m1');
+    expect(await screen.findByTestId('wa-image')).toHaveProp(
+      'accessibilityLabel',
+      'Image from Ravi',
+    );
   });
 
   it('names the kind of a received file by its type', () => {
@@ -307,6 +383,41 @@ describe('WaChat — sending', () => {
     expect(screen.queryByTestId('wa-media-attached')).toBeNull();
   });
 
+  it('sends a photo without a caption', async () => {
+    pickImage.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///p.jpg', fileName: 'p.jpg', mimeType: 'image/jpeg' }],
+    });
+    upload.mockResolvedValue('https://cdn.duncit.com/p.jpg');
+    chat();
+    await screen.findByText('Hello there', {}, SLOW);
+    await press('wa-message-attach');
+    // The library did not say how large it is.
+    await press('wa-media-sheet-photo');
+    expect(await screen.findByText('Image: p.jpg')).toBeOnTheScreen();
+    await press('wa-message-send');
+    expect(callsTo(ops.CrmAppWaSendMessageDocument)[0]?.[1].input).toMatchObject({
+      kind: 'IMAGE',
+      text: null,
+      media_url: 'https://cdn.duncit.com/p.jpg',
+    });
+  });
+
+  it('refuses a file the phone knows nothing about', async () => {
+    pickFile.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///notes', name: 'notes' }],
+    });
+    chat();
+    await screen.findByText('Hello there', {}, SLOW);
+    await press('wa-message-attach');
+    await press('wa-media-sheet-file');
+    expect(await screen.findByTestId('wa-message-error')).toHaveTextContent(
+      'WhatsApp does not take this kind of file.',
+    );
+    expect(upload).not.toHaveBeenCalled();
+  });
+
   it('refuses a file WhatsApp would not take, before it is uploaded', async () => {
     const pick = (mimeType: string | undefined, fileSize: number) =>
       pickImage.mockResolvedValue({
@@ -372,6 +483,22 @@ describe('WaChat — sending', () => {
     fireEvent.changeText(screen.getByTestId('wa-ai-goal'), 'Again');
     await press('wa-ai-write');
     expect(await screen.findByTestId('wa-ai-write-error')).toHaveTextContent('AI is off');
+  });
+
+  it('lets AI choose the language, and keeps the box as it was when its sheet is closed', async () => {
+    answers.set(ops.CrmAppWaAiWriteDocument, () => ({ waAiWriteMessage: { text: 'Hi Ravi!' } }));
+    chat();
+    await screen.findByText('Hello there', {}, SLOW);
+    fireEvent.changeText(screen.getByTestId('wa-message-text'), 'My own words');
+    await press('wa-message-ai');
+    fireEvent.changeText(screen.getByTestId('wa-ai-goal'), 'Invite');
+    fireEvent.changeText(screen.getByTestId('wa-ai-language'), '');
+    await press('wa-ai-write');
+    expect(callsTo(ops.CrmAppWaAiWriteDocument)[0]?.[1].input).toMatchObject({ language: null });
+    expect(await screen.findByTestId('wa-ai-result-text')).toHaveProp('value', 'Hi Ravi!');
+    await press('wa-ai-sheet-close');
+    expect(screen.queryByTestId('wa-ai-sheet')).toBeNull();
+    expect(screen.getByTestId('wa-message-text')).toHaveProp('value', 'My own words');
   });
 
   it('starts from a given text, has no AI without a lead, and is off for someone who opted out', async () => {

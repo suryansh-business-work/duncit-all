@@ -7,7 +7,8 @@ import type { MockedResponse } from '@apollo/client/testing';
 import { formatDateTime } from '@duncit/app-settings';
 import { WA_OPS_POLL_MS } from '@duncit/utils';
 import BroadcastDetailPage from '@/pages/user-leads/broadcasts/BroadcastDetailPage';
-import BroadcastsTab from '@/pages/user-leads/broadcasts/BroadcastsTab';
+import BroadcastsTab, { buildBroadcastColumns } from '@/pages/user-leads/broadcasts/BroadcastsTab';
+import { buildRecipientColumns } from '@/pages/user-leads/broadcasts/RecipientsTable';
 import {
   WA_BROADCAST,
   WA_BROADCAST_RECIPIENTS,
@@ -17,6 +18,7 @@ import {
   type RecipientRow,
 } from '@/pages/user-leads/waLeads.gql';
 import { broadcastRow, opsMock } from '../fixtures/waLeads';
+import { englishT } from '../helpers/englishT';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 
 const { notifySuccess, grid } = vi.hoisted(() => ({ notifySuccess: vi.fn(), grid: { openRow: null as ((row: unknown) => void) | null } }));
@@ -68,6 +70,12 @@ describe('Bulk sends', () => {
     const reads = listInputs.mock.calls.length;
     await waitFor(() => expect(listInputs.mock.calls.length).toBeGreaterThan(reads), { timeout: WA_OPS_POLL_MS + 4_000 });
   }, 20_000);
+
+  it('dashes who made one whose maker was not kept', () => {
+    const madeBy = buildBroadcastColumns(englishT()).find((column) => column.field === 'created_by_name');
+    expect(madeBy?.valueGetter?.(broadcastRow())).toBe('Ravi');
+    expect(madeBy?.valueGetter?.(broadcastRow({ created_by_name: '' }))).toBe('—');
+  });
 
   it('says how to make the first one', async () => {
     renderWithApollo(<BroadcastsTab />, [listMock([])]);
@@ -135,6 +143,28 @@ describe('one bulk send', () => {
   it('shows the file it sends', async () => {
     openPage([oneMock(broadcastRow({ kind: 'IMAGE', media_url: 'https://cdn.test/walk.jpg', file_name: 'walk.jpg', text: '' }))]);
     expect(await screen.findByRole('img', { name: 'File of this bulk send: walk.jpg' })).toHaveAttribute('src', 'https://cdn.test/walk.jpg');
+  });
+
+  it('names a file without a name after its kind, and its maker as unknown when none was kept', async () => {
+    openPage([oneMock(broadcastRow({ kind: 'IMAGE', media_url: 'https://cdn.test/walk.jpg', file_name: null, text: '', created_by_name: '' }))]);
+    expect(await screen.findByRole('img', { name: 'File of this bulk send: Image' })).toHaveAttribute('src', 'https://cdn.test/walk.jpg');
+    expect(screen.getByText('Created by').parentElement).toHaveTextContent(/^Created byUnknown$/);
+  });
+
+  it('says it covers nobody when the server answers with no page of people', async () => {
+    openPage([
+      oneMock(broadcastRow()),
+      { request: { query: WA_BROADCAST_RECIPIENTS, variables: () => true }, ...FOREVER, result: { data: { waBroadcastRecipients: null } } },
+    ]);
+    expect(await screen.findByText('Nobody in this bulk send.')).toBeInTheDocument();
+  });
+
+  it('dashes a person without a name, and the reason of one who got it', () => {
+    const columns = buildRecipientColumns(englishT());
+    const value = (field: string, row: RecipientRow) => columns.find((column) => column.field === field)?.valueGetter?.(row);
+    expect(value('name', recipient({ name: '' }))).toBe('—');
+    expect(value('reason', recipient({ status: 'SENT', reason: null }))).toBe('—');
+    expect(value('reason', recipient())).toBe('Written to recently');
   });
 
   it('says why it is paused, by code or in the words the server gave', async () => {

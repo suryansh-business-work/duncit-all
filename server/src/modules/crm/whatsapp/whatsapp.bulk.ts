@@ -18,5 +18,5 @@ export const inBatches = <T>(rows: readonly T[], size: number): T[][] =>
 export async function bulkUpdate(model: unknown, ops: BulkOp[], options: { ordered: boolean }) {
   if (ops.length === 0) return { upsertedCount: 0, upsertedIds: {} as Record<string, unknown> };
   const res = await (model as Model<Record<string, unknown>>).bulkWrite(ops as Parameters<Model<Record<string, unknown>>['bulkWrite']>[0], options);
-  return { upsertedCount: res.upsertedCount ?? 0, upsertedIds: (res.upsertedIds ?? {}) as Record<string, unknown> };
+  return { upsertedCount: res.upsertedCount, upsertedIds: res.upsertedIds as Record<string, unknown> };
 }

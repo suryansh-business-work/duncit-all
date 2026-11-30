@@ -313,6 +313,7 @@ export const waLeadsTypeDefs = gql`
     waContacts(input: WaPageInput): WaContactPage!
     "Generated user leads (paginated, searchable, sortable)."
     waUserLeads(input: WaPageInput): WaUserLeadPage!
+    "One WhatsApp lead with everything known about it."
     waUserLead(id: ID!): WaUserLead
     "Live-fetch a group's members. Nothing becomes a lead until it is picked (waAddContactsToLeads)."
     waGroupMembers(group_jid: String!): [WaMember!]!
@@ -332,6 +333,7 @@ export const waLeadsTypeDefs = gql`
     waGenerateApiKey(base_url: String, master_key: String): WaGeneratedKey!
     "Create/start the session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR)."
     waConnect(restart: Boolean): WaConnection!
+    "Stop the WhatsApp session; nothing is sent or read until it is connected again."
     waDisconnect: WaConnection!
     "Synchronous pull of latest communities/groups/contacts into the cache."
     waRefresh: WaSyncResult!
@@ -343,7 +345,7 @@ export const waLeadsTypeDefs = gql`
     waCleanData: WaCleanResult!
     "Manually create (or upsert) a single user lead."
     waCreateUserLead(input: WaCreateUserLeadInput!): WaUserLead!
-    "Edit a single user lead's name and/or phone."
+    "Edit one lead: its name, phone, place, tags, stage, notes, lists or do-not-campaign flag. Only the fields given change."
     waUpdateUserLead(id: ID!, input: WaUpdateUserLeadInput!): WaUserLead
     "Delete a single user lead."
     waDeleteUserLead(id: ID!): Boolean!

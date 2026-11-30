@@ -24,7 +24,7 @@ export default function BroadcastSummary({ broadcast }: Readonly<{ broadcast: Br
     { key: 'started', label: t('crmWaLeads.broadcast.startedAt'), at: broadcast.started_at },
     { key: 'next', label: t('crmWaLeads.broadcast.nextSend'), at: broadcast.next_send_at },
     { key: 'finished', label: t('crmWaLeads.broadcast.finishedAt'), at: broadcast.finished_at },
-  ].filter((item) => item.at);
+  ].flatMap(({ at, ...item }) => (at ? [{ ...item, at }] : []));
 
   return (
     <Stack spacing={2}>
@@ -59,7 +59,7 @@ export default function BroadcastSummary({ broadcast }: Readonly<{ broadcast: Br
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <InfoRow label={t('crmWaLeads.broadcast.createdBy')} value={broadcast.created_by_name || t('crmWa.common.unknown')} />
             {times.map((item) => (
-              <InfoRow key={item.key} label={item.label} value={formatDateTime(item.at ?? '')} />
+              <InfoRow key={item.key} label={item.label} value={formatDateTime(item.at)} />
             ))}
           </Stack>
         </Stack>

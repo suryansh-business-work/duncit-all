@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
-/** Where a parent keeps its open child's reload. */
+/** Where a parent keeps its open child's reload; empty until the child is on screen. */
 export interface ReloadRef {
-  current: () => void;
+  current: (() => void) | null;
 }
 
 /** Hands a list's reload to the parent that holds the actions above it. */

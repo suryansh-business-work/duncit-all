@@ -129,6 +129,44 @@ describe('FilterDrawer', () => {
     expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ rules: [{ ...cityRule, values: ['Kanpur'] }] }));
   });
 
+  it('takes any text for a field whose known values are not listed or not read yet', async () => {
+    const { onApply } = open({ facets: null });
+    const type = (text: string) => {
+      const values = within(rules()[0]).getByRole('combobox', { name: 'Values' });
+      fireEvent.mouseDown(values);
+      expect(screen.queryByRole('option')).toBeNull();
+      fireEvent.change(values, { target: { value: text } });
+      fireEvent.blur(values);
+      fireEvent.click(apply());
+    };
+    type('Pune');
+    expect(onApply.mock.lastCall?.[0].rules).toEqual([{ ...cityRule, values: ['Pune'] }]);
+    await setField(rules()[0], 'Notes');
+    type('likes treks');
+    expect(onApply.mock.lastCall?.[0].rules).toEqual([{ field: 'notes', op: 'in', value: null, values: ['likes treks'] }]);
+  });
+
+  it('looks for a part of a text field', async () => {
+    const { onApply } = open();
+    await setField(rules()[0], 'Name');
+    await setCondition(rules()[0], 'contains');
+    const box = within(rules()[0]).getByRole('textbox', { name: 'Value' });
+    expect(box).toHaveAttribute('type', 'text');
+    fireEvent.change(box, { target: { value: 'asha' } });
+    fireEvent.click(apply());
+    expect(onApply.mock.calls[0][0].rules).toEqual([{ field: 'name', op: 'contains', value: 'asha', values: [] }]);
+  });
+
+  it('cannot apply a rule on a field that is gone, until another field is picked', async () => {
+    const { onApply } = open({ filter: { match: 'ALL', rules: [{ field: 'retired', op: 'in', value: null, values: ['x'] }], groups: [] } });
+    expect(within(rules()[0]).getByRole('combobox', { name: 'Field' })).toHaveValue('City');
+    expect(within(rules()[0]).queryByRole('combobox', { name: 'Values' })).toBeNull();
+    expect(apply()).toBeDisabled();
+    await setField(rules()[0], 'Uses Duncit');
+    fireEvent.click(apply());
+    expect(onApply.mock.calls[0][0].rules).toEqual([{ field: 'is_duncit_user', op: 'is_true', value: null, values: [] }]);
+  });
+
   it('asks nothing more of a yes or no field', async () => {
     const { onApply } = open();
     await setField(rules()[0], 'Uses Duncit');
@@ -329,6 +367,12 @@ describe('FilterSummary', () => {
     expect(onChange).toHaveBeenLastCalledWith({ ...whole, groups: [] });
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(onClear).toHaveBeenCalledTimes(1);
+  });
+
+  it('says that all of several rules must match', () => {
+    show({ filter: { ...filter, rules: [cityRule, { field: 'has_replied', op: 'is_true', value: null, values: [] }] } });
+    expect(screen.getByText('Match all')).toBeInTheDocument();
+    expect(screen.queryByText('Match any')).toBeNull();
   });
 
   it('does not say "match all" of a single rule', () => {

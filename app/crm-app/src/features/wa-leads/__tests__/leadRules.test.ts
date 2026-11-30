@@ -114,5 +114,8 @@ describe('a filter in words', () => {
         null,
       ),
     ).toBe('Match any: Has replied is yes / All of: Business account is no');
+    expect(filterText({ match: 'ALL', rules: [rule, other], groups: [] }, fallbackT, null)).toBe(
+      'Match all: Has replied is yes / Business account is no',
+    );
   });
 });

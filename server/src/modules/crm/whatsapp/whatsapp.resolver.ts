@@ -170,7 +170,7 @@ export const waLeadsResolvers = {
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, RW);
-      const lead = await whatsappData.updateLead(args.id, args.input ?? {}, (await actor(user)).name);
+      const lead = await whatsappData.updateLead(args.id, args.input, (await actor(user)).name);
       return lead ? toUserLead(lead) : null;
     },
     waDeleteUserLead: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {

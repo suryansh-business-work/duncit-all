@@ -63,20 +63,21 @@ export type WaSafetyInput = z.infer<typeof safetySchema>;
 
 /** The settings document, created with its defaults the first time. */
 export async function getSafety(): Promise<WaSafetyDoc> {
-  const doc = await WaSafetyModel.findOneAndUpdate(
+  return WaSafetyModel.findOneAndUpdate(
     { connection_key: KEY },
     { $setOnInsert: { connection_key: KEY } },
     { upsert: true, returnDocument: 'after' }
-  ).lean<WaSafetyDoc>();
-  return doc ?? new WaSafetyModel().toObject();
+  )
+    .orFail()
+    .lean<WaSafetyDoc>();
 }
 
 /** When today started, on the app's clock. */
-export const startOfAppDay = (now = new Date()): Date =>
+export const startOfAppDay = (now: Date): Date =>
   fromZonedTime(`${appFormat(now, 'yyyy-MM-dd')}T00:00:00`, getAppTimeZone());
 
 /** Whether bulk sends may run at this time of day. */
-export const insideSendHours = (safety: Pick<WaSafetyDoc, 'send_from' | 'send_until'>, now = new Date()): boolean => {
+export const insideSendHours = (safety: Pick<WaSafetyDoc, 'send_from' | 'send_until'>, now: Date): boolean => {
   const time = appFormat(now, 'HH:mm');
   return time >= safety.send_from && time < safety.send_until;
 };
@@ -170,8 +171,8 @@ export const waSafety = {
       cooldown_days: safety.cooldown_days,
       max_consecutive_failures: safety.max_consecutive_failures,
       check_numbers: safety.check_numbers,
-      opt_out_keywords: safety.opt_out_keywords ?? [],
-      opt_out_footer: safety.opt_out_footer ?? '',
+      opt_out_keywords: safety.opt_out_keywords,
+      opt_out_footer: safety.opt_out_footer,
       auto_pause: safety.auto_pause,
       sync_messages: safety.sync_messages,
       ...usage,
@@ -208,8 +209,10 @@ export const waSafety = {
       { connection_key: KEY },
       { $inc: { consecutive_failures: 1 } },
       { upsert: true, returnDocument: 'after' }
-    ).lean<WaSafetyDoc>();
-    return doc?.consecutive_failures ?? 1;
+    )
+      .orFail()
+      .lean<WaSafetyDoc>();
+    return doc.consecutive_failures;
   },
 
   /** Book the earliest time of the next bulk message. */

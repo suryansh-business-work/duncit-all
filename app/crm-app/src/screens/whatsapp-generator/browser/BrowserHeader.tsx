@@ -16,10 +16,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { gqlRequest } from '@/services/graphql.client';
 
-export const WA_TABS = ['users', 'groups', 'communities'] as const;
-export type WaTab = (typeof WA_TABS)[number];
+const WA_TABS = ['users', 'groups', 'communities'] as const;
 
-const TAB_LABEL_KEY: Record<WaTab, string> = {
+const TAB_LABEL_KEY: Record<(typeof WA_TABS)[number], string> = {
   users: 'crmWaGen.tabs.users',
   groups: 'crmWaGen.tabs.groups',
   communities: 'crmWaGen.tabs.communities',
@@ -27,8 +26,8 @@ const TAB_LABEL_KEY: Record<WaTab, string> = {
 const SCOPE = 'crm-app/WhatsAppBrowser';
 
 interface Props {
-  tab: WaTab;
-  onTab: (tab: WaTab) => void;
+  tab: string;
+  onTab: (tab: string) => void;
   connected: boolean;
   /** The contacts changed, so the open list reads them again. */
   onChanged: () => void;
@@ -142,10 +141,7 @@ export function BrowserHeader({ tab, onTab, connected, onChanged }: Readonly<Pro
       <TabBar
         tabs={WA_TABS.map((key) => ({ key, label: t(TAB_LABEL_KEY[key]) }))}
         active={tab}
-        onChange={(key) => {
-          const next = WA_TABS.find((k) => k === key);
-          if (next) onTab(next);
-        }}
+        onChange={onTab}
         testID="wa-tab"
       />
     </YStack>

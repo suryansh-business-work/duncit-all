@@ -8,6 +8,7 @@ import { logs } from '@duncit/logs';
 import type { WaSelection } from '@duncit/utils';
 import { WA_AI_JOB, WA_START_AI_TAGGING } from '@/components/wa-shared/waOps.gql';
 import { WA_CLEAN_DATA, WA_DELETE_USER_LEADS, WA_IMPORT_USER_LEADS, WA_LEAD_STATS } from '@/pages/tools/whatsapp/whatsappQueries';
+import CleanDataButton from '@/pages/user-leads/CleanDataButton';
 import UserLeadsPage from '@/pages/user-leads/UserLeadsPage';
 import { WA_BULK_UPDATE, WA_COUNT_LEADS, WA_EXPORT_LEADS, WA_LEADS_PAGE, type LeadRow } from '@/pages/user-leads/waLeads.gql';
 import { facetsMock, leadRow, listsMock, opsMock } from '../fixtures/waLeads';
@@ -242,6 +243,16 @@ describe('the bulk bar', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
+  it('claims no change when the server answers without a count', async () => {
+    await renderPage([{ request: { query: WA_BULK_UPDATE, variables: () => true }, result: { data: { waBulkUpdateLeads: null } } }]);
+    tick();
+    fireEvent.click(bar().getByRole('button', { name: 'Edit' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Edit 1 lead' }));
+    fireEvent.change(dialog.getByRole('combobox', { name: 'City' }), { target: { value: 'Pune' } });
+    fireEvent.click(dialog.getByRole('button', { name: 'Change 1 lead' }));
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('0 leads changed.'));
+  });
+
   it('keeps the edit open with the reason when the server refuses it', async () => {
     await renderPage([{ request: { query: WA_BULK_UPDATE, variables: () => true }, result: { errors: [new GraphQLError('No lead matches this selection.')] } }]);
     tick();
@@ -360,6 +371,19 @@ describe('New, Import and Clean', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clean' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Clean now' }));
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Removed 2 invalid and 3 duplicate leads. 95 remain.'));
+  });
+
+  it('claims no cleaning when the server answers with nothing', async () => {
+    const cleaned = vi.fn(() => ({ data: { waCleanData: null } }));
+    const onCleaned = vi.fn();
+    renderWithApollo(<CleanDataButton onCleaned={onCleaned} />, [{ request: { query: WA_CLEAN_DATA }, result: cleaned }]);
+    fireEvent.click(screen.getByRole('button', { name: 'Clean' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Clean now' }));
+    await waitFor(() => expect(cleaned).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Clean' })).toBeEnabled());
+    expect(notifySuccess).not.toHaveBeenCalled();
+    expect(notifyError).not.toHaveBeenCalled();
+    expect(onCleaned).not.toHaveBeenCalled();
   });
 
   it('does not clean on Cancel, and says why a clean failed', async () => {

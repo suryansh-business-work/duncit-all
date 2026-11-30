@@ -49,6 +49,42 @@ function SummaryChip({
   );
 }
 
+/** Each rule and each group of the filter, every one removable. */
+function FilterChips({
+  filter,
+  facets,
+  onChange,
+}: Readonly<{ filter: WaLeadFilter } & Pick<Props, 'facets' | 'onChange'>>) {
+  const { t } = useTranslation();
+  const { rules, groups } = filter;
+  const joiner = filter.match === 'ANY' ? t('crmWaLeads.filter.any') : t('crmWaLeads.filter.all');
+  return (
+    <>
+      {rules.length + groups.length > 1 ? (
+        <Text color="$muted" fontSize="$2">
+          {joiner}
+        </Text>
+      ) : null}
+      {rules.map((rule, index) => (
+        <SummaryChip
+          key={JSON.stringify(rule)}
+          label={ruleText(rule, t, facets)}
+          onRemove={() => onChange({ ...filter, rules: rules.filter((item) => item !== rule) })}
+          testID={`wa-summary-rule-${index}`}
+        />
+      ))}
+      {groups.map((group, index) => (
+        <SummaryChip
+          key={JSON.stringify(group)}
+          label={groupText(group, t, facets)}
+          onRemove={() => onChange({ ...filter, groups: groups.filter((item) => item !== group) })}
+          testID={`wa-summary-group-${index}`}
+        />
+      ))}
+    </>
+  );
+}
+
 /** What the list is limited to, in words: the open list, each rule and each group, every one removable. */
 export function FilterSummary({
   filter,
@@ -60,12 +96,6 @@ export function FilterSummary({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   if (!filter && !listName) return null;
-  const rules = filter?.rules ?? [];
-  const groups = filter?.groups ?? [];
-  const joiner = filter?.match === 'ANY' ? t('crmWaLeads.filter.any') : t('crmWaLeads.filter.all');
-  const replace = (next: Partial<WaLeadFilter>) => {
-    if (filter) onChange({ ...filter, ...next });
-  };
   return (
     <XStack gap="$2" flexWrap="wrap" alignItems="center" testID="wa-filter-summary">
       {listName ? (
@@ -75,27 +105,7 @@ export function FilterSummary({
           testID="wa-summary-list"
         />
       ) : null}
-      {rules.length + groups.length > 1 ? (
-        <Text color="$muted" fontSize="$2">
-          {joiner}
-        </Text>
-      ) : null}
-      {rules.map((rule, index) => (
-        <SummaryChip
-          key={JSON.stringify(rule)}
-          label={ruleText(rule, t, facets)}
-          onRemove={() => replace({ rules: rules.filter((item) => item !== rule) })}
-          testID={`wa-summary-rule-${index}`}
-        />
-      ))}
-      {groups.map((group, index) => (
-        <SummaryChip
-          key={JSON.stringify(group)}
-          label={groupText(group, t, facets)}
-          onRemove={() => replace({ groups: groups.filter((item) => item !== group) })}
-          testID={`wa-summary-group-${index}`}
-        />
-      ))}
+      {filter ? <FilterChips filter={filter} facets={facets} onChange={onChange} /> : null}
       <DuncitButton
         label={t('crmWaLeads.filter.clear')}
         onPress={onClear}

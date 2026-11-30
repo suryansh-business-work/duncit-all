@@ -14,8 +14,6 @@ interface Props {
   onRemove: () => void;
 }
 
-const FIELD_KEYS = WA_FILTER_FIELDS.map((field) => field.key);
-
 /** One rule: the field, how it compares, and what with. */
 export default function FilterRuleRow({ rule, facets, onChange, onRemove }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -42,10 +40,11 @@ export default function FilterRuleRow({ rule, facets, onChange, onRemove }: Read
       <Autocomplete
         disableClearable
         size="small"
-        options={FIELD_KEYS}
-        getOptionLabel={(key) => t(waFilterField(key)?.labelKey ?? 'crmWa.common.unknown')}
-        value={field.key}
-        onChange={(_, key) => onChange({ ...newWaRule(key), id: rule.id })}
+        options={WA_FILTER_FIELDS}
+        getOptionKey={(option) => option.key}
+        getOptionLabel={(option) => t(option.labelKey)}
+        value={field}
+        onChange={(_, next) => onChange({ ...newWaRule(next.key), id: rule.id })}
         sx={{ width: { xs: '100%', sm: 220 }, flexShrink: 0 }}
         renderInput={(params) => <TextField {...params} label={t('crmWaLeads.filter.field')} />}
       />

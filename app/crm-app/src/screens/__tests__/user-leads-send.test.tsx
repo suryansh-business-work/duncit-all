@@ -213,6 +213,21 @@ describe('BulkSendScreen', () => {
     });
   });
 
+  it('starts an empty message with a placeholder, and keeps it when the AI sheet is closed', async () => {
+    renderWithTheme(<BulkSendScreen />);
+    await press('wa-broadcast-insert-{{city}}');
+    expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', '{{city}}');
+    fireEvent.changeText(screen.getByTestId('wa-broadcast-text'), 'Hello ');
+    await press('wa-broadcast-insert-{{area}}');
+    expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', 'Hello {{area}}');
+    await press('wa-broadcast-ai');
+    expect(screen.getByTestId('wa-ai-sheet')).toBeOnTheScreen();
+    await press('wa-ai-sheet-close');
+    expect(screen.queryByTestId('wa-ai-sheet')).toBeNull();
+    expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', 'Hello {{area}}');
+    expect(callsTo(ops.CrmAppWaAiWriteDocument)).toHaveLength(0);
+  });
+
   it('says why a file was not attached', async () => {
     (ImagePicker.launchImageLibraryAsync as jest.Mock).mockRejectedValue(new Error('No access'));
     renderWithTheme(<BulkSendScreen />);

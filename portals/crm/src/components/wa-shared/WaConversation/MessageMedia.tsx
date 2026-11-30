@@ -29,9 +29,10 @@ function kindOfMime(mime: string): string {
 function SentMedia({ message, name, url }: Readonly<Props & { url: string }>) {
   const { t } = useTranslation();
   const file = message.file_name || t(waKindKey(message.kind));
+  const sentTo = t('crmWaGen.chat.mediaAltSent', { vars: { name } });
   return (
     <Stack spacing={0.5}>
-      <MediaPreview kind={message.kind} src={url} name={file} alt={t('crmWaGen.chat.mediaAltSent', { vars: { name } })} />
+      <MediaPreview kind={message.kind} src={url} name={file} alt={message.kind === 'IMAGE' ? sentTo : file} />
       <Link href={url} target="_blank" rel="noopener noreferrer" variant="caption">
         {t('crmWaGen.chat.open', { vars: { kind: t(waKindKey(message.kind)) } })}
       </Link>
@@ -65,14 +66,11 @@ function GatewayMedia({ message, name }: Readonly<Props>) {
   }
   if (media) {
     const file = message.file_name || t(waKindKey(message.kind));
+    const kind = kindOfMime(media.mime_type);
+    const sentBy = t('crmWaGen.chat.mediaAlt', { vars: { name } });
     return (
       <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-        <MediaPreview
-          kind={kindOfMime(media.mime_type)}
-          src={`data:${media.mime_type};base64,${media.base64}`}
-          name={file}
-          alt={t('crmWaGen.chat.mediaAlt', { vars: { name } })}
-        />
+        <MediaPreview kind={kind} src={`data:${media.mime_type};base64,${media.base64}`} name={file} alt={kind === 'IMAGE' ? sentBy : file} />
         <DuncitButton size="small" startIcon={<DownloadIcon />} onClick={() => downloadBase64File(media.base64, message.file_name || `whatsapp-${message.id}`, media.mime_type)}>
           {t('crmWaGen.chat.download')}
         </DuncitButton>

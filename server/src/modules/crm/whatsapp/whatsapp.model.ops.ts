@@ -70,7 +70,7 @@ const leadListSchema = new Schema(
   STAMPS
 );
 leadListSchema.index({ connection_key: 1, name: 1 }, { unique: true });
-export type WaLeadListDoc = InferSchemaType<typeof leadListSchema> & { _id: Types.ObjectId };
+export type WaLeadListDoc = InferSchemaType<typeof leadListSchema> & { _id: Types.ObjectId; updated_at: Date };
 export const WaLeadListModel = model('WaLeadList', leadListSchema);
 
 export const WA_BROADCAST_STATUSES = ['DRAFT', 'RUNNING', 'PAUSED', 'DONE', 'CANCELLED'] as const;

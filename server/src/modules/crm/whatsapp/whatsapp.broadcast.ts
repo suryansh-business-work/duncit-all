@@ -137,7 +137,7 @@ async function toBroadcast(doc: WaBroadcastDoc) {
     status: doc.status,
     pause_reason: doc.pause_reason ?? null,
     kind: doc.kind,
-    text: doc.text ?? '',
+    text: doc.text,
     media_url: doc.media_url ?? null,
     file_name: doc.file_name ?? null,
     total: doc.total,
@@ -146,7 +146,7 @@ async function toBroadcast(doc: WaBroadcastDoc) {
     skipped: doc.skipped,
     pending,
     replied,
-    created_by_name: doc.created_by_name ?? '',
+    created_by_name: doc.created_by_name,
     created_at: toIso((doc as { created_at?: Date }).created_at),
     started_at: toIso(doc.started_at),
     finished_at: toIso(doc.finished_at),
@@ -159,7 +159,7 @@ const toRecipient = (r: WaRecipientDoc) => ({
   id: String(r._id),
   lead_id: String(r.lead_id),
   phone: r.phone,
-  name: r.name ?? '',
+  name: r.name,
   status: r.status,
   reason: r.reason ?? null,
   sent_at: toIso(r.sent_at),
@@ -192,7 +192,7 @@ async function assertCanRun(): Promise<void> {
 }
 
 export const waBroadcasts = {
-  async preview(selection: WaSelection, text = '') {
+  async preview(selection: WaSelection, text: string) {
     const [leads, safety, conn] = await Promise.all([selectedLeads(selection), getSafety(), whatsappService.getConnection()]);
     const reasons = leads.map((lead) => skipReason(lead, safety));
     const eligible = leads.filter((_, i) => reasons[i] === null);
@@ -280,7 +280,7 @@ export const waBroadcasts = {
 
   async pauseAll(reason: string | null = null): Promise<number> {
     const res = await WaBroadcastModel.updateMany({ connection_key: KEY, status: 'RUNNING' }, { $set: { status: 'PAUSED', pause_reason: reason } });
-    return res.modifiedCount ?? 0;
+    return res.modifiedCount;
   },
 
   async list(query: WaQuery | null | undefined) {
@@ -382,17 +382,17 @@ async function sendOne(broadcast: WaBroadcastDoc, safety: WaSafetyDoc): Promise<
     {
       phone: recipient.phone,
       kind: broadcast.kind,
-      text: broadcastText(broadcast.text ?? '', lead, safety.opt_out_footer),
+      text: broadcastText(broadcast.text, lead, safety.opt_out_footer),
       media_url: broadcast.media_url ?? null,
       file_name: broadcast.file_name ?? null,
       mime_type: broadcast.mime_type ?? null,
     },
-    { id: broadcast.created_by ? String(broadcast.created_by) : null, name: broadcast.created_by_name ?? '' },
+    { id: broadcast.created_by ? String(broadcast.created_by) : null, name: broadcast.created_by_name },
     broadcast._id
   );
-  await settle(recipient, result.ok ? 'SENT' : 'FAILED', result.ok ? null : (result.message.error ?? result.code ?? null));
+  await settle(recipient, result.ok ? 'SENT' : 'FAILED', result.ok ? null : result.reason);
   await waSafety.bookNext(safety);
-  if (!result.ok) await reactToFailure(broadcast, safety, result.code ?? '', result.streak ?? 0);
+  if (!result.ok) await reactToFailure(broadcast, safety, result.code, result.streak);
 }
 
 async function unstick(): Promise<void> {
@@ -440,12 +440,13 @@ async function noteStatusChange(): Promise<void> {
     return;
   }
   if (fresh.status === 'CONNECTING' || safety.last_status === null) return;
+  const problem = fresh.last_error ?? '';
   await waLogs.add({
     level: 'ERROR',
     source: 'session',
-    code: /restrict/i.test(fresh.last_error ?? '') ? 'ACCOUNT_RESTRICTED' : 'SESSION_LOST',
+    code: /restrict/i.test(problem) ? 'ACCOUNT_RESTRICTED' : 'SESSION_LOST',
     message: 'The linked WhatsApp number is no longer connected.',
-    detail: fresh.last_error ?? '',
+    detail: problem,
     action: 'RECONNECT',
   });
 }

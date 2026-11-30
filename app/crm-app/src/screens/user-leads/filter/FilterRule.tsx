@@ -20,7 +20,7 @@ interface Props {
 /** One rule: the field, how it compares, and what with. */
 export function FilterRule({ rule, facets, onChange, onRemove, testID }: Readonly<Props>) {
   const { t } = useTranslation();
-  const field = waFilterField(rule.field) ?? WA_FILTER_FIELDS[0];
+  const field = waFilterField(rule.field);
   if (!field) return null;
   const ops = waFilterOps(field.kind);
   const current = waFilterOp(field.kind, rule.op);
@@ -57,7 +57,7 @@ export function FilterRule({ rule, facets, onChange, onRemove, testID }: Readonl
           onChange={changeOp}
           testID={`${testID}-op`}
         />
-        <RuleValue rule={rule} facets={facets} onChange={onChange} />
+        <RuleValue rule={rule} field={field} facets={facets} onChange={onChange} />
       </YStack>
       <IconButton
         icon={{ name: 'delete' }}

@@ -13,15 +13,14 @@ import { formResolver } from '@/utils/form-resolver';
 import {
   makeWaMessageSchema,
   WA_FORM_LIMITS,
-  WA_SEND_KINDS,
   waMessageDefaults,
   type WaMessageValues,
 } from './wa-message.types';
 
 interface Props {
   /** Why the person cannot be written to now; turns the box off. */
-  disabled?: boolean;
-  sending?: boolean;
+  disabled: boolean;
+  sending: boolean;
   /** Why the last message was refused, already worded. */
   error?: string | null;
   /** Enables Write with AI. */
@@ -34,8 +33,8 @@ interface Props {
 
 /** The composer of one message: text or a caption, one file, Write with AI, Send. */
 export function WaMessageForm({
-  disabled = false,
-  sending = false,
+  disabled,
+  sending,
   error,
   leadId,
   initialText,
@@ -61,7 +60,7 @@ export function WaMessageForm({
   }, [initialText, setValue]);
 
   const setMedia = (next: WaMediaValue) => {
-    setValue('kind', WA_SEND_KINDS.find((item) => item === next.kind) ?? 'TEXT');
+    setValue('kind', next.kind);
     setValue('file_name', next.file_name);
     setValue('mime_type', next.mime_type);
     setValue('media_url', next.media_url);

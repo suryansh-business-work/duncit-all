@@ -204,10 +204,11 @@ function addMember(people: Map<string, Person>, participant: Raw, group: GroupRo
 /** The gateway's group rows, with each group's community named. Community parents are not groups. */
 export function readGroups(raws: Raw[]): { groups: GroupRow[]; communities: Map<string, string> } {
   const names = new Map<string, string>(raws.map((g) => [pickJid(g), pickName(g)]));
+  const nameOf = (jid: string): string => names.get(jid) || jid;
   const communities = new Map<string, string>();
   for (const g of raws) {
     const parent = g.linkedParentJID;
-    if (parent) communities.set(parent, names.get(parent) || parent);
+    if (parent) communities.set(parent, nameOf(parent));
   }
   const groups = raws
     .filter((g) => pickJid(g) && !communities.has(pickJid(g)))
@@ -216,7 +217,7 @@ export function readGroups(raws: Raw[]): { groups: GroupRow[]; communities: Map<
       return {
         jid: pickJid(g),
         name: pickName(g),
-        community: parent ? { jid: parent, name: communities.get(parent) ?? '' } : null,
+        community: parent ? { jid: parent, name: nameOf(parent) } : null,
         participants: Array.isArray(g.participants) ? g.participants : [],
         raw: g,
       };
@@ -363,8 +364,8 @@ export function leadEnrichment(contact: Pick<WaContactDoc, 'push_name' | 'is_bus
       is_my_contact: !!contact.is_my_contact,
       is_duncit_user: !!contact.is_duncit_user,
       duncit_user_id: contact.duncit_user_id ?? null,
-      is_group_admin: (contact.admin_of ?? 0) > 0,
-      country: contact.country ?? '',
+      is_group_admin: contact.admin_of > 0,
+      country: contact.country,
       ...(contact.push_name ? { push_name: contact.push_name } : {}),
     },
   };
@@ -400,11 +401,10 @@ async function enrichLeads(people: Person[], marks: Marks): Promise<void> {
       ? [{ updateOne: { filter: { connection_key: KEY, phone: c.phone, name: { $in: ['', null] } }, update: { $set: { name: c.display_name } } } }]
       : []),
   ]);
-  if (ops.length > 0) await bulkUpdate(WaUserLeadModel, ops, { ordered: true });
+  await bulkUpdate(WaUserLeadModel, ops, { ordered: true });
 }
 
 async function savePeople(people: Person[], marks: Marks): Promise<void> {
-  if (people.length === 0) return;
   await bulkUpdate(
     WaContactModel,
     people.map((p) => ({
@@ -603,7 +603,7 @@ export async function resolveHiddenNumbers(): Promise<number> {
 }
 
 /** Run an extraction for a job in the background, saving progress and the final numbers on the job. */
-export async function runExtractionJob(jobId: string, options: { readMessages?: boolean } = {}): Promise<void> {
+export async function runExtractionJob(jobId: string, options: { readMessages?: boolean }): Promise<void> {
   const save = (patch: Record<string, unknown>) => WaExtractionJobModel.updateOne({ _id: jobId }, { $set: patch });
   try {
     await save({ phase: 'fetching' });

@@ -78,6 +78,11 @@ describe('PersonDrawer', () => {
     expect(screen.getByTestId('wa-conversation')).toBeInTheDocument();
   });
 
+  it('dashes a country WhatsApp did not give', async () => {
+    renderDrawer([contactMock(contactDetail({ country: null })), pictureMock(null)]);
+    expect((await screen.findByText('Country')).parentElement).toHaveTextContent(/^Country—$/);
+  });
+
   it('folds a long list of groups', async () => {
     const groups = Array.from({ length: 14 }, (_item, index) => ({ jid: `g${index}`, name: `Group ${index}`, is_admin: false }));
     renderDrawer([contactMock(contactDetail({ groups })), pictureMock(null)]);
@@ -111,6 +116,23 @@ describe('PersonDrawer', () => {
     expect(await screen.findByText('This person is already a lead.')).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Open the lead' })).toHaveAttribute('href', '/user-leads/l7');
     expect(screen.getByRole('button', { name: 'Write with AI' })).toBeInTheDocument();
+  });
+
+  it('leaves the person as they are when adding is cancelled', async () => {
+    const add = recordingMock(WA_ADD_CONTACTS_TO_LEADS, { data: null });
+    const { onAdded } = renderDrawer([
+      contactMock(contactDetail()),
+      pictureMock(null),
+      { request: { query: WA_LEAD_LISTS }, result: { data: { waLeadLists: [] } } },
+      add.mock,
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add to leads' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Add 1 person to leads' }));
+    fireEvent.click(dialog.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add 1 person to leads' })).toBeNull());
+    expect(screen.getByRole('button', { name: 'Add to leads' })).toBeInTheDocument();
+    expect(add.seen).not.toHaveBeenCalled();
+    expect(onAdded).not.toHaveBeenCalled();
   });
 
   it('says when the lead it was is gone', async () => {

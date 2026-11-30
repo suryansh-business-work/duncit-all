@@ -26,7 +26,6 @@ interface Props {
   /** The list to name and save; the dialog is open while there is one. */
   draft: ListDraft | null;
   onClose: () => void;
-  onSaved?: (id: string) => void;
 }
 
 const titleKey = (draft: ListDraft): string => {
@@ -35,7 +34,7 @@ const titleKey = (draft: ListDraft): string => {
 };
 
 /** Names a list and saves it: a new manual one, a filter kept as a list, or changes to one. */
-export default function ListDialog({ draft, onClose, onSaved }: Readonly<Props>) {
+export default function ListDialog({ draft, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   const formId = useId();
   const { run, saving, error, clearError } = useWaAction('WaLeadLists');
@@ -50,12 +49,11 @@ export default function ListDialog({ draft, onClose, onSaved }: Readonly<Props>)
 
   const submit = (list: ListDraft, values: WaLeadListValues) =>
     run('save', async () => {
-      const { data } = await save({
+      await save({
         variables: { id: list.id ?? null, input: { name: values.name, description: values.description, kind: list.kind, filter: list.filter } },
       });
       notifySuccess(t('crmWaLeads.lists.saved', { vars: { name: values.name } }));
       close();
-      if (data?.waSaveLeadList) onSaved?.(data.waSaveLeadList.id);
     });
 
   return (

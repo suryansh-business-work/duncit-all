@@ -86,9 +86,9 @@ export async function readLeanContacts(): Promise<LeanContactRead> {
         number: m.userid,
         isMyContact: m.isMyContact,
         isBlocked: m.isBlocked,
-        isBusiness: Boolean(m.isBusiness || m.isEnterprise),
-        verifiedName: m.verifiedName,
-        shortName: m.shortName,
+        ...(m.isBusiness || m.isEnterprise ? { isBusiness: true } : {}),
+        ...(m.verifiedName ? { verifiedName: m.verifiedName } : {}),
+        ...(m.shortName ? { shortName: m.shortName } : {}),
       });
     } catch (error) {
       failed++;
@@ -102,7 +102,9 @@ export async function readLeanContacts(): Promise<LeanContactRead> {
 }
 
 /** Duncit: the optional business details of a contact, each left out when WhatsApp Web holds none. */
-function businessDetail(c: LeanContact): Pick<Contact, 'isBusiness' | 'verifiedName' | 'shortName'> {
+function businessDetail(
+  c: Pick<LeanContact, 'isBusiness' | 'verifiedName' | 'shortName'>,
+): Pick<Contact, 'isBusiness' | 'verifiedName' | 'shortName'> {
   return {
     ...(c.isBusiness ? { isBusiness: true } : {}),
     ...(c.verifiedName ? { verifiedName: c.verifiedName } : {}),
@@ -195,9 +197,11 @@ export class WwebjsContacts {
               pushName: first.pushName ?? c.pushName,
               isMyContact: first.isMyContact || c.isMyContact,
               isBlocked: first.isBlocked || c.isBlocked,
-              ...(first.isBusiness || c.isBusiness ? { isBusiness: true } : {}),
-              ...(first.verifiedName || c.verifiedName ? { verifiedName: first.verifiedName ?? c.verifiedName } : {}),
-              ...(first.shortName || c.shortName ? { shortName: first.shortName ?? c.shortName } : {}),
+              ...businessDetail({
+                isBusiness: first.isBusiness || c.isBusiness,
+                verifiedName: first.verifiedName ?? c.verifiedName,
+                shortName: first.shortName ?? c.shortName,
+              }),
             }
           : c,
       );

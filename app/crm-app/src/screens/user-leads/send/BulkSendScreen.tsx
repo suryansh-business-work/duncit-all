@@ -22,6 +22,7 @@ const STEPS = [
   'crmWaLeads.send.stepCheck',
   'crmWaLeads.send.stepConfirm',
 ] as const;
+type Step = 0 | 1 | 2;
 const SCOPE = 'crm-app/WaBulkSend';
 
 /** Writes one message to many leads: the message, who gets it and who does not, then a clear yes. */
@@ -32,7 +33,7 @@ export function BulkSendScreen() {
   const { selection, count } = useRoute<RouteProp<AppStackParamList, 'WaBulkSend'>>().params;
   const form = useWaBroadcastForm();
   const ops = useWaOps();
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState<Step>(0);
   // As the schema parsed them, so what was checked is what is sent.
   const [values, setValues] = useState(waBroadcastDefaults);
   const [eligible, setEligible] = useState(0);
@@ -66,7 +67,7 @@ export function BulkSendScreen() {
       {step > 0 ? (
         <DuncitButton
           label={t('crmWaLeads.send.back')}
-          onPress={() => setStep(step - 1)}
+          onPress={() => setStep(step === 2 ? 1 : 0)}
           variant="ghost"
           disabled={busy !== null}
           testID="wa-send-back"
@@ -111,7 +112,7 @@ export function BulkSendScreen() {
         {t('crmApp.survey.step', { vars: { step: step + 1, total: STEPS.length } })}
       </Text>
       <Text fontSize="$6" fontWeight="800" role="heading">
-        {t(STEPS[step] ?? STEPS[0])}
+        {t(STEPS[step])}
       </Text>
       {step === 0 ? <WaBroadcastForm form={form} /> : null}
       {step === 1 ? (

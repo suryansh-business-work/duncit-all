@@ -2,7 +2,6 @@
 export {
   makeWaMessageSchema,
   WA_FORM_LIMITS,
-  WA_SEND_KINDS,
   waMessageDefaults,
   type WaMessageValues,
 } from '@duncit/forms/schemas';

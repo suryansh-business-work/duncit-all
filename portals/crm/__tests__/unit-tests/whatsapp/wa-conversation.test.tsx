@@ -15,10 +15,14 @@ import {
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import { chatMessage, opsMock, recordingMock } from './fixtures';
 
-const { download } = vi.hoisted(() => ({ download: vi.fn() }));
+const { download, upload } = vi.hoisted(() => ({ download: vi.fn(), upload: vi.fn() }));
 vi.mock('@duncit/utils', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/utils')>()),
   downloadBase64File: download,
+}));
+vi.mock('@duncit/media-picker', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/media-picker')>()),
+  useImagekitDirectUpload: () => ({ upload, uploading: false }),
 }));
 
 const PHONE = '919000000001';
@@ -64,6 +68,14 @@ describe('WaConversation, reading', () => {
     expect(within(bubbles[2]).getByText('Sent by Asha Rao')).toBeInTheDocument();
     expect(within(bubbles[0]).queryByText('Received')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Load older messages' })).toBeNull();
+  });
+
+  it('shows a status it does not know as unknown, with a plain tick', async () => {
+    renderChat([pageOf([chatMessage({ id: 'm1', direction: 'OUT', status: 'PLAYED', text: 'Voice note' })])]);
+    await screen.findByText('Voice note');
+    const bubble = within(chatLog().getByRole('article', { name: 'You wrote' }));
+    expect(bubble.getByText('Unknown')).toBeInTheDocument();
+    expect(bubble.getByTestId('DoneIcon')).toBeInTheDocument();
   });
 
   it('loads older messages above the ones shown, each once', async () => {
@@ -113,8 +125,8 @@ describe('WaConversation, reading', () => {
     expect(await screen.findByText('Just wrote')).toBeInTheDocument();
   });
 
-  it('says when there was nothing new', async () => {
-    renderChat([pageOf([], { uses: 5 }), { request: { query: WA_SYNC_MESSAGES, variables: () => true }, result: { data: { waSyncMessages: 0 } } }]);
+  it.each([0, null])('says when there was nothing new: %s', async (waSyncMessages) => {
+    renderChat([pageOf([], { uses: 5 }), { request: { query: WA_SYNC_MESSAGES, variables: () => true }, result: { data: { waSyncMessages } } }]);
     fireEvent.click(screen.getByRole('button', { name: 'Refresh from WhatsApp' }));
     expect(await screen.findByTestId('notify-success')).toHaveTextContent('No new messages');
   });
@@ -141,6 +153,14 @@ describe('WaConversation, files', () => {
     expect(screen.getByText('plan.pdf')).toBeInTheDocument();
   });
 
+  it('names a sent file that came without a name after its kind', async () => {
+    renderChat([
+      pageOf([chatMessage({ id: 'm1', direction: 'OUT', status: 'SENT', kind: 'DOCUMENT', text: '', media_url: 'https://ik.example.test/d.pdf', has_media: true })]),
+    ]);
+    expect(await screen.findByRole('link', { name: 'Open Document' })).toHaveAttribute('href', 'https://ik.example.test/d.pdf');
+    expect(chatLog().getByText('Document')).toBeInTheDocument();
+  });
+
   const received = (over: Partial<WaChatMessage> = {}) => chatMessage({ id: 'm9', kind: 'IMAGE', text: '', has_media: true, ...over });
   const mediaMock = (mime_type: string): MockedResponse => ({
     request: { query: WA_MESSAGE_MEDIA, variables: { id: 'm9' } },
@@ -156,12 +176,13 @@ describe('WaConversation, files', () => {
   });
 
   it.each([
-    ['VIDEO', 'video/mp4', 'video'],
-    ['AUDIO', 'audio/ogg; codecs=opus', 'audio'],
-  ])('plays a received %s', async (kind, mime, tag) => {
+    ['VIDEO', 'video/mp4', 'video', 'Video'],
+    ['AUDIO', 'audio/ogg; codecs=opus', 'audio', 'Audio'],
+  ])('plays a received %s, and calls it what it is', async (kind, mime, tag, label) => {
     const { container } = renderChat([pageOf([received({ kind })]), mediaMock(mime)]);
     fireEvent.click(await screen.findByRole('button', { name: /^Open/ }));
     await waitFor(() => expect(container.querySelector(tag)).toHaveAttribute('src', `data:${mime};base64,aGk=`));
+    expect(container.querySelector(tag)).toHaveAttribute('aria-label', label);
   });
 
   it('offers any other received file as a download named after the message', async () => {
@@ -201,6 +222,19 @@ describe('WaConversation, writing', () => {
     });
     expect(await chatLog().findByText('Hi Ravi')).toBeInTheDocument();
     expect(screen.getByTestId('wa-message-text')).toHaveValue('');
+  });
+
+  it('sends a photo on its own, without a caption', async () => {
+    upload.mockResolvedValue('https://ik.example.test/poster.jpg');
+    const send = recordingMock(WA_SEND_MESSAGE, { data: { waSendMessage: chatMessage({ id: 'm6', direction: 'OUT', status: 'SENT', kind: 'IMAGE', text: '' }) } });
+    renderChat([pageOf([], { uses: 2 }), send.mock]);
+    fireEvent.change(screen.getByTestId('wa-media-input'), { target: { files: [new File(['x'], 'poster.jpg', { type: 'image/jpeg' })] } });
+    await screen.findByRole('img', { name: 'Preview of poster.jpg' });
+    fireEvent.click(screen.getByTestId('wa-message-send'));
+    expect(await screen.findByTestId('notify-success')).toHaveTextContent('Message sent');
+    expect(send.seen).toHaveBeenCalledWith({
+      input: { phone: PHONE, kind: 'IMAGE', text: null, media_url: 'https://ik.example.test/poster.jpg', file_name: 'poster.jpg', mime_type: 'image/jpeg' },
+    });
   });
 
   it('keeps the text and shows the gateway’s reason when it did not go out', async () => {

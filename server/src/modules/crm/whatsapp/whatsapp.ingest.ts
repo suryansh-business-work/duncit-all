@@ -174,7 +174,7 @@ async function storeNew(messages: IncomingWaMessage[]): Promise<IncomingWaMessag
     })),
     { ordered: false }
   );
-  const created = new Set(Object.keys(res.upsertedIds ?? {}).map(Number));
+  const created = new Set(Object.keys(res.upsertedIds).map(Number));
   return usable.filter((_, index) => created.has(index));
 }
 

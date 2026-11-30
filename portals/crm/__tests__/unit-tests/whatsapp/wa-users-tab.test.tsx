@@ -5,6 +5,7 @@ import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@te
 import type { MockedResponse } from '@apollo/client/testing';
 import type { TableQueryState } from '@duncit/table';
 import UsersTab from '@/pages/tools/whatsapp/browser/users/UsersTab';
+import FacetPicker from '@/pages/tools/whatsapp/browser/users/FacetPicker';
 import { useQuickFilters } from '@/pages/tools/whatsapp/browser/users/quickFilters';
 import { useContactSelection } from '@/pages/tools/whatsapp/browser/users/useContactSelection';
 import { buildContactColumns } from '@/pages/tools/whatsapp/browser/users/contactColumns';
@@ -208,6 +209,19 @@ describe('selecting people', () => {
     await waitFor(() => expect(addButton()).toBeDisabled());
   });
 
+  it('claims no result when the server answers without one', async () => {
+    const add = recordingMock(WA_ADD_CONTACTS_TO_LEADS, { data: { waAddContactsToLeads: null } });
+    await renderUsers([add.mock]);
+    tick([contactRow()]);
+    fireEvent.click(addButton());
+    const dialog = within(await screen.findByRole('dialog', { name: 'Add 1 person to leads' }));
+    fireEvent.click(dialog.getByTestId('wa-add-submit'));
+    await waitFor(() => expect(add.seen).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(dialog.getByTestId('wa-add-submit')).toBeEnabled());
+    expect(screen.queryByTestId('wa-add-result')).toBeNull();
+    expect(dialog.queryByRole('alert')).toBeNull();
+  });
+
   it('keeps the selection and the dialog when adding fails', async () => {
     await renderUsers([
       { request: { query: WA_ADD_CONTACTS_TO_LEADS, variables: () => true }, error: new Error('You can add up to 20,000 people at once.') },
@@ -220,6 +234,46 @@ describe('selecting people', () => {
     fireEvent.click(dialog.getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getByText('1 selected')).toBeInTheDocument();
+  });
+});
+
+describe('FacetPicker', () => {
+  const options = [
+    { value: 'g1@g.us', label: 'Bandra Brunch Club', count: 80 },
+    { value: 'g9@g.us', label: '', count: 4 },
+  ];
+  const renderPicker = (value: Parameters<typeof FacetPicker>[0]['value'] = null) => {
+    const onChange = vi.fn();
+    render(<FacetPicker label="Group" placeholder="Any group" options={options} value={value} onChange={onChange} />);
+    return { onChange, box: screen.getByRole('combobox', { name: 'Group' }) };
+  };
+  const listed = async (box: HTMLElement) => {
+    fireEvent.mouseDown(box);
+    return within(await screen.findByRole('listbox')).getAllByRole('option');
+  };
+
+  it('offers a nameless group by its id, and picks it by that id', async () => {
+    const { onChange, box } = renderPicker();
+    const shown = await listed(box);
+    expect(shown.map((option) => option.textContent)).toEqual(['Bandra Brunch Club80', 'g9@g.us4']);
+    fireEvent.click(shown[1]);
+    expect(onChange).toHaveBeenCalledWith({ jid: 'g9@g.us', name: 'g9@g.us' });
+  });
+
+  it('shows a chosen nameless group by its id', () => {
+    expect(renderPicker({ jid: 'g9@g.us', name: '' }).box).toHaveValue('g9@g.us');
+  });
+
+  it('offers a chosen group the list is too short for, without a count', async () => {
+    const { box } = renderPicker({ jid: 'g7@g.us', name: 'Pune Runners' });
+    expect(box).toHaveValue('Pune Runners');
+    expect((await listed(box)).map((option) => option.textContent)).toEqual(['Pune Runners', 'Bandra Brunch Club80', 'g9@g.us4']);
+  });
+
+  it('goes back to any group when it is cleared', () => {
+    const { onChange, box } = renderPicker({ jid: 'g1@g.us', name: 'Bandra Brunch Club' });
+    fireEvent.change(box, { target: { value: '' } });
+    expect(onChange).toHaveBeenCalledWith(null);
   });
 });
 

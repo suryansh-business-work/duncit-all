@@ -77,7 +77,7 @@ export function UserLeadsScreen() {
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const { params } = useRoute<RouteProp<AppStackParamList, 'UserLeads'>>();
   const asked = params?.tab;
-  const [tab, setTab] = useState<UserLeadsTab>(asked ?? 'leads');
+  const [tab, setTab] = useState<string>(asked ?? 'leads');
   const ops = useWaOps();
   const stats = useGqlQuery(CrmAppUserLeadStatsDocument, NO_VARS);
   const { refetch } = stats;
@@ -96,7 +96,7 @@ export function UserLeadsScreen() {
       <TabBar
         tabs={USER_LEADS_TABS.map((key) => ({ key, label: t(TAB_LABEL[key]) }))}
         active={tab}
-        onChange={(key) => setTab(USER_LEADS_TABS.find((item) => item === key) ?? 'leads')}
+        onChange={setTab}
         testID="user-leads-tab"
       />
       {tab === 'leads' && stats.data ? <KpiGrid items={kpis(t, stats.data.waLeadStats)} /> : null}

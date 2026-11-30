@@ -119,6 +119,13 @@ describe('a WhatsApp lead', () => {
     expect(screen.getByTestId('duncit-user-box')).toHaveTextContent('asha@example.test');
   });
 
+  it('names the lead when the account of a saved Duncit user is not found', async () => {
+    openPage(leadDetail({ is_duncit_user: true, duncit_user: null }));
+    await heading('Asha Rao');
+    expect(screen.getByTestId('wa-already-duncit')).toHaveTextContent('Asha Rao already uses Duncit. No need to invite them again.');
+    expect(chips().getByText('Uses Duncit')).toBeInTheDocument();
+  });
+
   it('says who left them out of campaigns, when and why', async () => {
     openPage(leadDetail({ do_not_campaign: true, do_not_campaign_by: 'Ravi', do_not_campaign_at: '2026-11-25T10:00:00.000Z', do_not_campaign_reason: 'Competitor' }));
     await heading('Asha Rao');

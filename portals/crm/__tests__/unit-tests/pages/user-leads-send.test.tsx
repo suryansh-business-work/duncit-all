@@ -163,6 +163,18 @@ describe('the bulk send wizard', () => {
     expect(onCreated).not.toHaveBeenCalled();
   });
 
+  it('stays open and claims nothing when the server answers with nothing', async () => {
+    const answer = vi.fn(() => ({ data: null }));
+    const { onClose, onCreated } = open([previewMock(), createMock(false, answer)]);
+    await toConfirm();
+    fireEvent.click(screen.getByRole('button', { name: 'Save as draft' }));
+    await waitFor(() => expect(answer).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Save as draft' })).toBeEnabled());
+    expect(notifySuccess).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(onCreated).not.toHaveBeenCalled();
+  });
+
   it('keeps the message on the way back, and asks for the word again after a change', async () => {
     open();
     await toConfirm();
@@ -192,6 +204,12 @@ describe('the bulk send wizard', () => {
     fireEvent.click(backdrop);
     expect(onClose).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('closes on Escape', () => {
+    const { onClose } = open();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

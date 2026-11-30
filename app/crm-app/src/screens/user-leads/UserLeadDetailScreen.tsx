@@ -34,7 +34,6 @@ const TABS = [
   { key: 'insight', labelKey: 'crmWaLeads.detail.tabInsight' },
   { key: 'edit', labelKey: 'shell.common.edit' },
 ] as const;
-type Tab = (typeof TABS)[number]['key'];
 
 /** What AI reads in one lead's messages, kept while the lead is open. */
 function useInsight(leadId: string) {
@@ -58,7 +57,7 @@ function useInsight(leadId: string) {
 function LeadBody({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: () => void }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const [tab, setTab] = useState<Tab>('overview');
+  const [tab, setTab] = useState<string>('overview');
   const [draft, setDraft] = useState('');
   const ai = useInsight(lead.id);
   const name = waPersonName(lead, t('crmWa.common.hiddenNumber'));
@@ -67,7 +66,7 @@ function LeadBody({ lead, onChanged }: Readonly<{ lead: LeadDetail; onChanged: (
       <TabBar
         tabs={TABS.map(({ key, labelKey }) => ({ key, label: t(labelKey) }))}
         active={tab}
-        onChange={(key) => setTab(TABS.find((item) => item.key === key)?.key ?? 'overview')}
+        onChange={setTab}
         testID="user-lead-tab"
       />
       {tab === 'overview' ? (

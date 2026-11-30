@@ -64,11 +64,11 @@ export async function inheritedFrom(groupJids: string[]): Promise<Map<string, Pi
     groups.map((g) => [
       g.group_jid,
       {
-        city: g.ai_city ?? '',
-        area: g.ai_area ?? '',
-        state: g.ai_state ?? '',
-        user_type: g.ai_user_type ?? '',
-        ai_tags: cleanTags([...(g.ai_tags ?? []), g.ai_topic ?? '']),
+        city: g.ai_city,
+        area: g.ai_area,
+        state: g.ai_state,
+        user_type: g.ai_user_type,
+        ai_tags: cleanTags([...g.ai_tags, g.ai_topic]),
       },
     ])
   );
@@ -163,8 +163,8 @@ async function addBatch(contacts: WaContactDoc[], options: AddOptions, result: A
   ]);
   // In order: a lead must exist before its groups are put on it.
   const res = await bulkUpdate(WaUserLeadModel, ops, { ordered: true });
-  result.added += res.upsertedCount ?? 0;
-  result.already_leads += byPhone.size - (res.upsertedCount ?? 0);
+  result.added += res.upsertedCount;
+  result.already_leads += byPhone.size - res.upsertedCount;
   await WaContactModel.updateMany({ connection_key: KEY, phone: { $in: [...byPhone.keys()] } }, { $set: { is_lead: true } });
 }
 
@@ -230,12 +230,12 @@ async function toList(doc: WaLeadListDoc) {
   return {
     id: String(doc._id),
     name: doc.name,
-    description: doc.description ?? '',
+    description: doc.description,
     kind: doc.kind,
     filter: saved ? { match: saved.match, rules: saved.rules, groups: saved.groups ?? [] } : null,
     leads_count,
     sendable_count,
-    updated_at: (doc as { updated_at?: Date }).updated_at?.toISOString() ?? null,
+    updated_at: doc.updated_at.toISOString(),
   };
 }
 
@@ -304,13 +304,13 @@ async function tagFacet() {
 }
 
 /** Add the contacts of a filter, batch after batch, starting after `last`. */
-async function addFrom(filter: Record<string, unknown>, options: AddOptions, result: AddResult, last: Types.ObjectId | null = null): Promise<void> {
+async function addFrom(filter: Record<string, unknown>, options: AddOptions, result: AddResult, last?: Types.ObjectId): Promise<void> {
   // Walked by id, so rows this very call marks as leads cannot shift the pages of an "is not a lead" filter.
   const page = last ? { $and: [filter, { _id: { $gt: last } }] } : filter;
   const contacts = await WaContactModel.find(page).sort({ _id: 1 }).limit(BATCH).select('-raw').lean<WaContactDoc[]>();
   if (contacts.length === 0) return;
   await addBatch(contacts, options, result);
-  await addFrom(filter, options, result, contacts.at(-1)?._id ?? null);
+  await addFrom(filter, options, result, contacts.at(-1)?._id);
 }
 
 export const waLeads = {
@@ -407,7 +407,7 @@ export const waLeads = {
     if (phones.length === 0) return;
     const users = await duncitUserIds(phones);
     await bulkUpdate(
-    WaUserLeadModel,
+      WaUserLeadModel,
       phones.map((phone) => ({
         updateOne: {
           filter: { connection_key: KEY, phone },

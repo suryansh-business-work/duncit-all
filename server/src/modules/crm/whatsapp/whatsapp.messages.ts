@@ -79,7 +79,7 @@ function variable(key: string, lead: Vars | null): string {
   const name = (lead?.name || lead?.push_name || '').trim();
   const values: Record<string, string> = {
     name,
-    first_name: name.split(/\s+/)[0] ?? '',
+    first_name: name.split(/\s+/)[0],
     city: lead?.city ?? '',
     area: lead?.area ?? '',
     group: lead?.source_groups?.[0]?.name ?? '',
@@ -103,7 +103,7 @@ export const toMessage = (m: WaLeadMessageDoc) => ({
   group_name: m.group_name || null,
   direction: m.direction,
   kind: m.kind,
-  text: m.text ?? '',
+  text: m.text,
   media_url: m.media_url ?? null,
   file_name: m.file_name ?? null,
   mime_type: m.mime_type ?? null,
@@ -122,7 +122,7 @@ function callGateway(client: WaClient, sessionId: string, send: ReadySend): Prom
   if (send.kind === 'TEXT') return client.sendText(sessionId, chatId, send.text);
   return client.sendMedia(sessionId, GATEWAY_KIND[send.kind], {
     chatId,
-    url: send.media_url ?? '',
+    url: send.media_url,
     ...(send.mime_type ? { mimetype: send.mime_type } : {}),
     ...(send.file_name ? { filename: send.file_name } : {}),
     ...(send.text ? { caption: send.text } : {}),
@@ -157,14 +157,8 @@ export interface Sender {
   name: string;
 }
 
-export interface SendResult {
-  ok: boolean;
-  message: WaLeadMessageDoc;
-  /** The log code of a failure. */
-  code?: string;
-  /** Failures in a row, this one included. */
-  streak?: number;
-}
+/** A failure carries its reason, its log code and how many sends failed in a row, this one included. */
+export type SendResult = { message: WaLeadMessageDoc } & ({ ok: true } | { ok: false; reason: string; code: string; streak: number });
 
 /** Send one checked message and record it, whatever happens. Never throws for a gateway failure. */
 export async function deliver(send: ReadySend, by: Sender, broadcastId: Types.ObjectId | null = null): Promise<SendResult> {
@@ -206,7 +200,7 @@ export async function deliver(send: ReadySend, by: Sender, broadcastId: Types.Ob
     }
     await waLogs.error('send', error, 'A message could not be sent.');
     const streak = await waSafety.noteFailure();
-    return { ok: false, message: { ...doc.toObject(), status: 'FAILED', error: reason }, code, streak };
+    return { ok: false, message: { ...doc.toObject(), status: 'FAILED', error: reason }, reason, code, streak };
   }
 }
 

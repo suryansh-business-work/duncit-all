@@ -6,7 +6,7 @@ import type { WaSelection } from '@duncit/utils';
 import { WA_LEAD_LISTS } from '@/components/wa-shared/waOps.gql';
 import ListsTab from '@/pages/user-leads/lists/ListsTab';
 import { WA_DELETE_LIST, WA_SAVE_LIST, WA_SUGGEST_LISTS } from '@/pages/user-leads/waLeads.gql';
-import { facetsMock, listsMock, smartList } from '../fixtures/waLeads';
+import { facetsMock, listsMock, manualList, smartList } from '../fixtures/waLeads';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 
 const { notifySuccess, sent } = vi.hoisted(() => ({ notifySuccess: vi.fn(), sent: { selection: null as unknown, count: 0 } }));
@@ -61,6 +61,17 @@ describe('Lists', () => {
     expect(smart.getByText('1 lead')).toBeInTheDocument();
   });
 
+  it('says any of several rules is enough, and a single rule as it is', async () => {
+    const city = { field: 'city', op: 'in', value: null, values: ['Lucknow'] };
+    const replied = { field: 'has_replied', op: 'is_true', value: null, values: [] };
+    await render([], listsMock([
+      { ...smartList, filter: { match: 'ANY', rules: [city, replied], groups: [] } },
+      { ...smartList, id: 's2', filter: { match: 'ALL', rules: [city], groups: [] } },
+    ]));
+    expect((await card('s1')).getByText('Match any: City is any of Lucknow / Has replied is yes')).toBeInTheDocument();
+    expect((await card('s2')).getByText('City is any of Lucknow')).toBeInTheDocument();
+  });
+
   it('opens a list with all of its leads, forgetting the filter of the last visit', async () => {
     window.sessionStorage.setItem('crm.whatsapp-leads.view', JSON.stringify({ filter: null, quick: ['replied'] }));
     await render();
@@ -104,6 +115,23 @@ describe('Lists', () => {
     fireEvent.change(nameBox(dialog), { target: { value: 'Parents' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(answer).toHaveBeenCalledTimes(1));
+  });
+
+  it.each(['MANUAL', 'IMPORTED'])('keeps a %s list without a filter one that is filled by hand', async (kind) => {
+    const answer = saved('Walkers');
+    await render(
+      [saveMock('m1', { name: 'Walkers', description: 'People from the walk', kind: 'MANUAL', filter: null }, answer)],
+      listsMock([{ ...manualList, kind }]),
+    );
+    const shown = await card('m1');
+    expect(shown.getByText(kind === 'MANUAL' ? 'By hand' : 'Unknown')).toBeInTheDocument();
+    fireEvent.click(shown.getByRole('button', { name: 'Edit list Sunday walkers' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Edit list' });
+    expect(dialog).toHaveTextContent('You choose who is in this list.');
+    fireEvent.change(nameBox(dialog), { target: { value: 'Walkers' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('List “Walkers” saved.'));
+    expect(answer).toHaveBeenCalledTimes(1);
   });
 
   it('shows why a list was refused, and keeps what was typed', async () => {

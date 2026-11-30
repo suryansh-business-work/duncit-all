@@ -72,7 +72,7 @@ const groupingColumns = (t: Translate): DuncitColumn<LeadRow>[] => [
     type: 'text',
     minWidth: 220,
     cellRenderer: renderGroups,
-    valueGetter: (lead) => (lead.source_groups ?? []).map((ref) => sourceName(ref, t)).join(', '),
+    valueGetter: (lead) => lead.source_groups.map((ref) => sourceName(ref, t)).join(', '),
   },
   {
     field: 'source_communities',
@@ -80,7 +80,7 @@ const groupingColumns = (t: Translate): DuncitColumn<LeadRow>[] => [
     type: 'text',
     minWidth: 180,
     cellRenderer: renderCommunities,
-    valueGetter: (lead) => (lead.source_communities ?? []).map((ref) => sourceName(ref, t)).join(', '),
+    valueGetter: (lead) => lead.source_communities.map((ref) => sourceName(ref, t)).join(', '),
   },
   {
     field: 'is_duncit_user',

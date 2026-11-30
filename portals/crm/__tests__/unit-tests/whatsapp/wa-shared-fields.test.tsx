@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import type { MockedResponse } from '@apollo/client/testing';
+import { WA_FORM_LIMITS } from '@duncit/forms/schemas';
 import DuncitUserBox from '@/components/wa-shared/DuncitUserBox';
 import WaAiWriteDialog from '@/components/wa-shared/WaAiWriteDialog';
 import WaChipsField, { cleanChips } from '@/components/wa-shared/WaChipsField';
@@ -106,7 +107,7 @@ describe('WaMediaField', () => {
   it.each([
     ['VIDEO', 'video'],
     ['AUDIO', 'audio'],
-  ])('previews a %s', (kind, tag) => {
+  ] as const)('previews a %s', (kind, tag) => {
     const { container } = renderMedia({ kind, media_url: 'https://ik.example.test/m', file_name: 'm', mime_type: '' });
     expect(container.querySelector(tag)).toHaveAttribute('src', 'https://ik.example.test/m');
   });
@@ -151,16 +152,20 @@ describe('WaAiWriteDialog', () => {
     );
     return onUse;
   };
-  const ask = () => {
-    fireEvent.change(screen.getByTestId('wa-ai-goal'), { target: { value: 'Invite' } });
-    fireEvent.change(screen.getByLabelText('Tone'), { target: { value: '' } });
+  const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  const ask = (goal = 'Invite') => {
+    fireEvent.change(screen.getByTestId('wa-ai-goal'), { target: { value: goal } });
     fireEvent.click(screen.getByTestId('wa-ai-submit'));
+  };
+  const askPlainly = () => {
+    fill('Tone', '');
+    ask();
   };
 
   it('writes for nobody in particular without a lead, and hands over the edited text', async () => {
     const onUse = renderDialog([answer('Hi {{name}}', null)]);
     expect(screen.getByRole('button', { name: 'Use this message' })).toBeDisabled();
-    ask();
+    askPlainly();
     const result = await screen.findByTestId('wa-ai-result');
     expect(result).toHaveValue('Hi {{name}}');
     fireEvent.change(result, { target: { value: ' Hi {{name|there}} ' } });
@@ -170,8 +175,40 @@ describe('WaAiWriteDialog', () => {
 
   it('writes personally for a lead', async () => {
     renderDialog([answer('Hi Ravi', 'l1')], 'l1');
-    ask();
+    askPlainly();
     expect(await screen.findByTestId('wa-ai-result')).toHaveValue('Hi Ravi');
+  });
+
+  it('leaves the language to AI when it is emptied', async () => {
+    const asked = vi.fn((_variables: Record<string, unknown>) => true);
+    renderDialog([
+      { request: { query: WA_AI_WRITE_MESSAGE, variables: asked }, result: { data: { waAiWriteMessage: { __typename: 'WaAiMessage', text: 'Namaste' } } } },
+    ]);
+    fill('Language', '');
+    ask();
+    expect(await screen.findByTestId('wa-ai-result')).toHaveValue('Namaste');
+    expect(asked).toHaveBeenCalledWith({ input: { goal: 'Invite', tone: 'friendly', language: null, lead_id: null } });
+  });
+
+  it('offers no draft to use when AI answers with nothing', async () => {
+    const answered = vi.fn(() => ({ data: null }));
+    renderDialog([{ request: { query: WA_AI_WRITE_MESSAGE, variables: () => true }, result: answered }]);
+    ask();
+    await waitFor(() => expect(answered).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.getByTestId('wa-ai-submit')).toBeEnabled());
+    expect(screen.queryByTestId('wa-ai-result')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Write' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Use this message' })).toBeDisabled();
+  });
+
+  it.each(['Tone', 'Language'])('says which of its fields is too long and does not ask: %s', async (label) => {
+    const asked = vi.fn((_variables: Record<string, unknown>) => true);
+    renderDialog([{ request: { query: WA_AI_WRITE_MESSAGE, variables: asked }, result: { data: null } }]);
+    fill(label, 'a'.repeat(WA_FORM_LIMITS.field + 1));
+    ask();
+    await waitFor(() => expect(screen.getByLabelText(label)).toBeInvalid());
+    expect(screen.getByLabelText(label)).toHaveAccessibleDescription('This is too long.');
+    expect(asked).not.toHaveBeenCalled();
   });
 
   it('says why AI could not write, and starts clean when opened again', async () => {

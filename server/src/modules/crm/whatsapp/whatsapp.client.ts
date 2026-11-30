@@ -83,7 +83,8 @@ export interface GatewayStoredMessage {
 /** A picture, video, audio or document to send; the gateway downloads `url`. */
 export interface GatewayMediaInput {
   chatId: string;
-  url: string;
+  /** Only a file has one; the gateway refuses a file without it. */
+  url: string | null;
   mimetype?: string;
   filename?: string;
   caption?: string;
@@ -213,16 +214,19 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
     return sendThrottled(method, path, body, retriesLeft - 1);
   }
 
+  /** What a refused call says, as an error. */
+  async function refusal(method: Method, path: string, res: Response): Promise<Error> {
+    const text = await res.text().catch(() => '');
+    return new Error(`OpenWA ${method} ${path} failed (${res.status}): ${parseGatewayError(text)}`);
+  }
+
   /** Parsed JSON body; the gateway's response shapes are documented by the interfaces above. */
   async function req<T = unknown>(method: Method, path: string, body?: unknown): Promise<T | null> {
     if (!effective || keys.length === 0) {
       throw new Error('WhatsApp gateway is not configured. Set the base URL and API key first.');
     }
     const res = await sendThrottled(method, path, body, MAX_THROTTLE_RETRIES);
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      throw new Error(`OpenWA ${method} ${path} failed (${res.status}): ${parseGatewayError(text)}`);
-    }
+    if (!res.ok) throw await refusal(method, path, res);
     if (res.status === 204) return null;
     return (await res.json().catch(() => null)) as T | null;
   }
@@ -230,10 +234,7 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
   /** The bytes of a stored file, as base64; refused past the size a browser is handed. */
   async function reqMedia(path: string): Promise<{ mime_type: string; base64: string }> {
     const res = await sendThrottled('GET', path, undefined, MAX_THROTTLE_RETRIES);
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      throw new Error(`OpenWA GET ${path} failed (${res.status}): ${parseGatewayError(text)}`);
-    }
+    if (!res.ok) throw await refusal('GET', path, res);
     const bytes = Buffer.from(await res.arrayBuffer());
     if (bytes.length > MEDIA_MAX_BYTES) throw new Error('This file is too large to open here.');
     return { mime_type: res.headers.get('content-type') ?? 'application/octet-stream', base64: bytes.toString('base64') };

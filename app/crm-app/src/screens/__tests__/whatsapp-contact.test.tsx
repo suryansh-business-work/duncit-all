@@ -159,6 +159,37 @@ describe('WaContactScreen', () => {
     expect(callsTo(docs.CrmAppWhatsappLeadOfPhoneDocument)).toHaveLength(0);
   });
 
+  it('shows only what is known of someone who never wrote', async () => {
+    answers.set(docs.CrmAppWhatsappContactDocument, () => ({
+      waContact: {
+        ...CONTACT,
+        is_business: true,
+        is_my_contact: false,
+        is_blocked: true,
+        admin_of: 0,
+        last_message_at: null,
+        source_account: null,
+      },
+    }));
+    renderWithTheme(<WaContactScreen />);
+    expect(await screen.findByText('Business account, Blocked')).toBeOnTheScreen();
+    expect(screen.queryByText(/See you Sunday/)).toBeNull();
+    expect(screen.queryByText('+919812345678')).toBeNull();
+  });
+
+  it('adds nobody when the sheet is closed', async () => {
+    answers.set(docs.CrmAppWhatsappContactDocument, () => ({
+      waContact: { ...CONTACT, is_lead: false },
+    }));
+    renderWithTheme(<WaContactScreen />);
+    await screen.findByTestId('wa-contact-add');
+    await press('wa-contact-add');
+    expect(screen.getByTestId('wa-add-sheet')).toBeOnTheScreen();
+    await press('wa-add-sheet-close');
+    expect(screen.queryByTestId('wa-add-sheet')).toBeNull();
+    expect(callsTo(docs.CrmAppWhatsappAddToLeadsDocument)).toHaveLength(0);
+  });
+
   it('says when the lead of the number is gone', async () => {
     answers.set(docs.CrmAppWhatsappLeadOfPhoneDocument, () => ({ waUserLeads: { items: [] } }));
     renderWithTheme(<WaContactScreen />);

@@ -14,7 +14,6 @@ import { formResolver } from '@/utils/form-resolver';
 import {
   makeWaBroadcastSchema,
   WA_FORM_LIMITS,
-  WA_SEND_KINDS,
   waBroadcastDefaults,
   type WaBroadcastValues,
 } from './wa-broadcast.types';
@@ -51,7 +50,7 @@ export function WaBroadcastForm({ form }: Readonly<{ form: Form }>) {
     setText(now && !now.endsWith(' ') ? `${now} ${token}` : `${now}${token}`);
   };
   const setMedia = (next: WaMediaValue) => {
-    setValue('kind', WA_SEND_KINDS.find((item) => item === next.kind) ?? 'TEXT');
+    setValue('kind', next.kind);
     setValue('file_name', next.file_name);
     setValue('mime_type', next.mime_type);
     setValue('media_url', next.media_url, { shouldDirty: true, shouldValidate });

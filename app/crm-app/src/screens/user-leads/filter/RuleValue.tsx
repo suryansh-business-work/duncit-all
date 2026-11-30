@@ -1,6 +1,6 @@
 import { Input, Label, YStack } from 'tamagui';
 import { endOfDay, startOfDay } from 'date-fns';
-import { waFilterField, waFilterOp, type WaFilterField } from '@duncit/utils';
+import { waFilterOp, type WaFilterField } from '@duncit/utils';
 
 import { ChipsInput, type ChipsOption } from '@/components/ChipsInput';
 import { DateField } from '@/components/DateField';
@@ -11,6 +11,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
   rule: DraftRule;
+  field: WaFilterField;
   facets: LeadFacets | null;
   onChange: (rule: DraftRule) => void;
 }
@@ -37,7 +38,7 @@ function useChoices(field: WaFilterField, facets: LeadFacets | null): ChipsOptio
   }));
 }
 
-function ManyValues({ rule, facets, onChange, field }: Readonly<Props & { field: WaFilterField }>) {
+function ManyValues({ rule, field, facets, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const free = takesAnyText(field);
   return (
@@ -121,14 +122,13 @@ function TextValue({ label, value, numeric, onChange, testID }: Readonly<TextPro
 }
 
 /** The editor a rule's operator needs: nothing, one value, several, two, or a number of days. */
-export function RuleValue({ rule, facets, onChange }: Readonly<Props>) {
+export function RuleValue({ rule, field, facets, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
-  const field = waFilterField(rule.field);
-  const input = field ? waFilterOp(field.kind, rule.op)?.input : undefined;
-  if (!field || !input || input === 'none') return null;
+  const input = waFilterOp(field.kind, rule.op)?.input;
+  if (!input || input === 'none') return null;
   if (input === 'many')
     return (
-      <ManyValues key={field.key} rule={rule} facets={facets} onChange={onChange} field={field} />
+      <ManyValues key={field.key} rule={rule} field={field} facets={facets} onChange={onChange} />
     );
   if (input === 'days')
     return (

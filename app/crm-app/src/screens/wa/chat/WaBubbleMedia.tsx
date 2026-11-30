@@ -31,13 +31,15 @@ export function kindOfMime(mime: string): string {
 function SentMedia({ message, name, url }: Readonly<Props & { url: string }>) {
   const { t } = useTranslation();
   const kind = t(waKindKey(message.kind));
+  const file = message.file_name || kind;
+  const sentTo = t('crmWaGen.chat.mediaAltSent', { vars: { name } });
   return (
     <YStack gap="$1">
       <WaMediaPreview
         kind={message.kind}
         src={url}
-        name={message.file_name || kind}
-        alt={t('crmWaGen.chat.mediaAltSent', { vars: { name } })}
+        name={file}
+        alt={message.kind === 'IMAGE' ? sentTo : file}
       />
       <DuncitButton
         label={t('crmWaGen.chat.open', { vars: { kind } })}
@@ -65,13 +67,15 @@ function GatewayMedia({ message, name }: Readonly<Props>) {
   if (media === null) return <Text color="$muted">{t('crmWaGen.chat.mediaGone')}</Text>;
   if (media) {
     const shown = kindOfMime(media.mime_type);
+    const file = message.file_name || kind;
+    const sentBy = t('crmWaGen.chat.mediaAlt', { vars: { name } });
     return (
       <YStack gap="$1">
         <WaMediaPreview
           kind={shown}
           src={`data:${media.mime_type};base64,${media.base64}`}
-          name={message.file_name || kind}
-          alt={t('crmWaGen.chat.mediaAlt', { vars: { name } })}
+          name={file}
+          alt={shown === 'IMAGE' ? sentBy : file}
         />
         {shown === 'DOCUMENT' ? (
           <Text color="$muted" fontSize="$2">

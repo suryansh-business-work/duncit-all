@@ -3,7 +3,7 @@ import { useCallback, useRef, useState, type ReactElement } from 'react';
 import type { WaRef } from '@/features/wa/types';
 import { useContactFilters } from '@/features/whatsapp-generator/contactFilters';
 import type { ReloadRef } from '@/hooks/useReloadRef';
-import { BrowserHeader, type WaTab } from './BrowserHeader';
+import { BrowserHeader } from './BrowserHeader';
 import { CommunitiesTab } from './CommunitiesTab';
 import { GroupsTab } from './GroupsTab';
 import { UsersTab } from './UsersTab';
@@ -21,11 +21,11 @@ interface Props {
  * its people — the portal's browser on the phone.
  */
 export function WhatsAppBrowser({ top, connected }: Readonly<Props>) {
-  const [tab, setTab] = useState<WaTab>('users');
+  const [tab, setTab] = useState('users');
   const [community, setCommunity] = useState<WaRef | null>(null);
   const filters = useContactFilters();
-  const reloadRef = useRef<ReloadRef['current']>(() => undefined);
-  const reload = useCallback(() => reloadRef.current(), []);
+  const reloadRef = useRef<ReloadRef['current']>(null);
+  const reload = useCallback(() => reloadRef.current?.(), []);
 
   const { showGroup } = filters;
   const openGroup = useCallback(

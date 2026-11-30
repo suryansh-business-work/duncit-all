@@ -94,6 +94,22 @@ describe('the gateway log table', () => {
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Mark 2 logs as handled' })).toBeNull());
   });
 
+  it('claims no log when the server answers without a count', async () => {
+    const { dialog } = await renderLogs([gatewayLog()], [recordingMock(WA_RESOLVE_GATEWAY_LOGS, { data: { waResolveGatewayLogs: null } }).mock]);
+    act(() => grid.selection?.onChange([gatewayLog()]));
+    fireEvent.click(dialog.getByRole('button', { name: 'Mark 1 as handled' }));
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Mark 1 log as handled' })).getByTestId('wa-resolve-submit'));
+    expect(await screen.findByTestId('notify-success')).toHaveTextContent('0 logs marked as handled');
+  });
+
+  it('says there are no logs when the server answers with no page', async () => {
+    renderWithApollo(<WaLogsDialog open onClose={vi.fn()} />, [
+      opsMock(),
+      { request: { query: WA_GATEWAY_LOGS, variables: () => true }, result: { data: { waGatewayLogs: null } }, maxUsageCount: Number.POSITIVE_INFINITY },
+    ]);
+    expect(await screen.findByText('No logs here. That is good news.')).toBeInTheDocument();
+  });
+
   it('keeps the note open with the reason when marking fails, and forgets the reason on Cancel', async () => {
     const { dialog } = await renderLogs([gatewayLog()], [
       { request: { query: WA_RESOLVE_GATEWAY_LOGS, variables: () => true }, error: new Error('This log is no longer here.') },
@@ -134,6 +150,14 @@ describe('one gateway log', () => {
     const detail = await openRow(log);
     fireEvent.click(detail.getByRole('button', { name: 'Pause all bulk sends now' }));
     expect(await screen.findByTestId('notify-success')).toHaveTextContent('1 bulk send paused');
+  });
+
+  it('claims no paused send when the server answers without a count', async () => {
+    const log = gatewayLog({ action: 'PAUSE_SENDING', code: 'ACCOUNT_RESTRICTED', message: 'WhatsApp restricted this number.' });
+    await renderLogs([log], [recordingMock(WA_PAUSE_ALL_BROADCASTS, { data: { waPauseAllBroadcasts: null } }).mock]);
+    const detail = await openRow(log);
+    fireEvent.click(detail.getByRole('button', { name: 'Pause all bulk sends now' }));
+    expect(await screen.findByTestId('notify-success')).toHaveTextContent('0 bulk sends paused');
   });
 
   it('only advises when there is nothing a button can do', async () => {
@@ -190,6 +214,16 @@ describe('one gateway log', () => {
     const second = await openRow(auto);
     expect(second.getByText(/Closed by itself on/)).toBeInTheDocument();
     expect(second.getByText('The problem went away.')).toBeInTheDocument();
+  });
+
+  it('closes on Escape, with the table still open behind it', async () => {
+    const { onClose } = await renderLogs([gatewayLog()]);
+    const name = gatewayLog().message;
+    await openRow(gatewayLog());
+    fireEvent.keyDown(screen.getByRole('dialog', { name }), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog', { name })).toBeNull());
+    expect(await screen.findByRole('dialog', { name: 'Gateway logs' })).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('names an unknown person when the server kept no name', async () => {

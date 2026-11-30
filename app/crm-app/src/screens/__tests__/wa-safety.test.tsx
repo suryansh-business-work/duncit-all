@@ -4,6 +4,7 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import * as ops from '@/graphql/waOps';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
+import { crmTheme } from '../../../tamagui.config';
 import { WaSafetyScreen } from '../wa/safety/WaSafetyScreen';
 
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
@@ -71,6 +72,34 @@ describe('WaSafetyScreen', () => {
     // A code this build does not know is shown as it came.
     expect(screen.getByText('SOMETHING_NEW')).toBeOnTheScreen();
     expect(screen.getByText(/start small/)).toBeOnTheScreen();
+  });
+
+  it('warns in amber when sending is only limited, and names no failures or next message', async () => {
+    const limited = { health: 'CAUTION', consecutive_failures: 0, next_send_at: null };
+    const { unmount } = renderWithTheme(<WaSafetyScreen />);
+    expect(await screen.findByTestId('wa-safety-warnings')).toHaveStyle({
+      backgroundColor: crmTheme('light').dangerSoft,
+    });
+    unmount();
+    answers.set(ops.CrmAppWaSafetyDocument, () => ({ waSafety: { ...SAFETY, ...limited } }));
+    renderWithTheme(<WaSafetyScreen />);
+    expect(await screen.findByTestId('wa-safety-warnings')).toHaveStyle({
+      backgroundColor: crmTheme('light').warningSoft,
+    });
+    expect(screen.getByText('Today’s limit is reached')).toBeOnTheScreen();
+    expect(screen.queryByText(/failed in a row/)).toBeNull();
+    expect(screen.queryByText(/Next bulk message/)).toBeNull();
+  });
+
+  it('shows a dash for a time that is not set, and asks for it before saving', async () => {
+    answers.set(ops.CrmAppWaSafetyDocument, () => ({ waSafety: { ...SAFETY, send_from: '' } }));
+    renderWithTheme(<WaSafetyScreen />);
+    expect(await screen.findByTestId('wa-safety-send_from')).toHaveTextContent(/—$/);
+    expect(screen.getByText('Bulk sends run only between these hours.')).toBeOnTheScreen();
+    await press('wa-safety-save');
+    expect(await screen.findByText('Enter a time like 09:00.')).toBeOnTheScreen();
+    expect(screen.queryByText('Bulk sends run only between these hours.')).toBeNull();
+    expect(callsTo(ops.CrmAppWaSaveSafetyDocument)).toHaveLength(0);
   });
 
   it('saves every limit and shows the use the server answered with', async () => {

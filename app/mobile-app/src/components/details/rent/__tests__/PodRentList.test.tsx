@@ -146,6 +146,58 @@ describe('PodRentList', () => {
     expect(screen.queryByTestId('pod-rent-shoes-decrease')).toBeNull();
   });
 
+  it('says a cut-off of 0 hours is the start of the pod', () => {
+    const atStart = rentals({
+      catalogue: catalogue({ open: false, closed_reason: 'CUTOFF' }),
+      settings: {
+        enabled: true,
+        terms_html: '',
+        rent_refundable_on_backout: true,
+        deposit_refundable: true,
+        booking_cutoff_hours: 0,
+      },
+    });
+    renderWithProviders(<PodRentList rentals={atStart} picks={picksOf()} seats={1} />);
+    expect(screen.getByTestId('pod-rent-closed')).toHaveTextContent(
+      'Renting closes when the pod starts',
+    );
+    expect(screen.queryByText(/0 hours/)).toBeNull();
+  });
+
+  it('prints no made-up cut-off while the settings are still loading', () => {
+    const noSettings = rentals({
+      catalogue: catalogue({ open: false, closed_reason: 'CUTOFF' }),
+    });
+    renderWithProviders(<PodRentList rentals={noSettings} picks={picksOf()} seats={1} />);
+    expect(screen.getByTestId('pod-rent-row-shoes')).toBeOnTheScreen();
+    expect(screen.queryByTestId('pod-rent-closed')).toBeNull();
+  });
+
+  it('lists what an expired pod rented out, with its rate and nothing left to pick or pay', () => {
+    // Open in a stale catalogue, and one item sold out: neither may show.
+    const past = rentals({
+      catalogue: catalogue({
+        items: [
+          item('racket', { unit: 'HOUR', rate: 50, deposit: 200 }),
+          item('tent', { available: 0 }),
+        ],
+      }),
+    });
+    renderWithProviders(
+      <PodRentList rentals={past} picks={picksOf({ racket: 2 })} seats={1} isExpired />,
+    );
+    expect(screen.getByText('Item racket')).toBeOnTheScreen();
+    expect(screen.getByText(/₹\s?50 per hour/)).toBeOnTheScreen();
+    expect(screen.queryByText(/left/)).toBeNull();
+    expect(screen.queryByText(/Deposit/)).toBeNull();
+    expect(screen.queryByText('Sold out')).toBeNull();
+    expect(screen.queryByTestId('pod-rent-racket-add')).toBeNull();
+    expect(screen.queryByTestId('pod-rent-racket-decrease')).toBeNull();
+    expect(screen.queryByTestId('pod-rent-max-racket')).toBeNull();
+    expect(screen.queryByTestId('pod-rent-math-racket')).toBeNull();
+    expect(screen.queryByTestId('pod-rent-total')).toBeNull();
+  });
+
   it('says renting is off when Finance disabled it', () => {
     const off = rentals({ catalogue: catalogue({ open: false, closed_reason: 'DISABLED' }) });
     renderWithProviders(<PodRentList rentals={off} picks={picksOf()} seats={1} />);

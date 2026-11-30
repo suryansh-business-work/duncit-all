@@ -212,6 +212,35 @@ describe('ChatPreviewCard', () => {
     expect(screen.queryByTestId('chat-preview-count')).toBeNull();
   });
 
+  it('tells a visitor of an expired pod its chat is closed, with nothing to book or join', async () => {
+    mockRequest.mockResolvedValue(
+      preview({
+        messages: [line('a', 'Great game')],
+        total_count: 1,
+        is_member: false,
+        closed: true,
+      }),
+    );
+    renderWithProviders(<ChatPreviewCard kind="POD" id="p1" onOpen={jest.fn()} isExpired />);
+    expect(await screen.findByText('Great game')).toBeOnTheScreen();
+    expect(screen.getByTestId('chat-preview-ended')).toHaveTextContent(
+      'Chat closed when the pod ended',
+    );
+    expect(screen.queryByTestId('chat-preview-locked')).toBeNull();
+    expect(screen.queryByTestId('chat-preview-locked-hint')).toBeNull();
+    expect(screen.queryByTestId('chat-preview-open')).toBeNull();
+  });
+
+  it('keeps an expired pod’s room open to its members, and invites nobody to an empty one', async () => {
+    mockRequest.mockResolvedValue(preview({ closed: true }));
+    renderWithProviders(<ChatPreviewCard kind="POD" id="p1" onOpen={jest.fn()} isExpired />);
+    expect(await screen.findByTestId('chat-preview-empty')).toHaveTextContent(
+      'No messages were sent in this chat.',
+    );
+    expect(screen.getByTestId('chat-preview-open')).toBeOnTheScreen();
+    expect(screen.queryByTestId('chat-preview-ended')).toBeNull();
+  });
+
   it('says the chat could not load, and Try again asks again', async () => {
     mockRequest
       .mockRejectedValueOnce(new Error('offline'))

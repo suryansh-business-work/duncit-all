@@ -57,6 +57,27 @@ describe('PodInfo', () => {
     expect(screen.getByTestId('pod-info-spots-left-stat')).toHaveTextContent(/2$/);
   });
 
+  it('says how many joined, out of the capacity, once the pod is over', () => {
+    const pod = { ...overviewPod, pod_attendees: ['u1'], no_of_spots: 15 } as never;
+    renderWithProviders(<PodInfo pod={pod} categoryCrumbs={[]} isExpired />);
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined1 of 15');
+    expect(screen.queryByTestId('pod-info-attendees-stat')).toBeNull();
+    expect(screen.queryByTestId('pod-info-spots-left-stat')).toBeNull();
+    // Nobody is checked in here, so the word is never "attended".
+    expect(screen.queryByText(/attended/i)).toBeNull();
+  });
+
+  it('never claims a capacity smaller than the seats taken, nor one the pod did not have', () => {
+    const crowded = { ...overviewPod, no_of_spots: 4, seats_taken: 6 } as never;
+    const { rerender } = renderWithProviders(
+      <PodInfo pod={crowded} categoryCrumbs={[]} isExpired />,
+    );
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined6 of 6');
+    const uncapped = { ...overviewPod, no_of_spots: 0 } as never;
+    rerender(<PodInfo pod={uncapped} categoryCrumbs={[]} isExpired />);
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined2');
+  });
+
   it('handles free + host-less + spots-less pods with a future date', () => {
     const pod = {
       ...overviewPod,
@@ -379,6 +400,44 @@ describe('PodShop', () => {
     expect(screen.getByTestId('pod-shop-empty')).toBeOnTheScreen();
     expect(screen.getByText('Closed')).toBeOnTheScreen();
     expect(screen.queryByTestId('pod-shop-total')).toBeNull();
+  });
+
+  it('becomes a read-only "What was on offer" once the pod is over', () => {
+    renderWithProviders(
+      <PodShop
+        pod={podWith()}
+        selectedProducts={{ '1': 3 }}
+        onSelectionChange={jest.fn()}
+        isExpired
+      />,
+    );
+    expect(screen.getByText('What was on offer')).toBeOnTheScreen();
+    expect(screen.queryByText('Pod Shop')).toBeNull();
+    // Names and the price of one stay; the details are still there to read.
+    expect(screen.getByText('Tee')).toBeOnTheScreen();
+    expect(screen.getByText('₹100')).toBeOnTheScreen();
+    expect(screen.queryByText('+₹300')).toBeNull();
+    expect(screen.getByTestId('pod-shop-info-1')).toBeOnTheScreen();
+    // No stock, no open/closed chip, nothing to add or take out, no total.
+    expect(screen.queryByText(/Available/)).toBeNull();
+    expect(screen.queryByText('Closed')).toBeNull();
+    expect(screen.queryByTestId('pod-shop-add-2')).toBeNull();
+    expect(screen.queryByTestId('pod-shop-dec-1')).toBeNull();
+    expect(screen.queryByTestId('pod-shop-total')).toBeNull();
+    expect(screen.queryByText('Selected product total')).toBeNull();
+  });
+
+  it('does not call a past pod’s shop "currently closed"', () => {
+    renderWithProviders(
+      <PodShop
+        pod={podWith()}
+        selectedProducts={{}}
+        onSelectionChange={jest.fn()}
+        readOnly
+        isExpired
+      />,
+    );
+    expect(screen.queryByTestId('pod-shop-closed-note')).toBeNull();
   });
 
   it('is read-only when the shop is closed (no selecting, no steppers, closed note)', () => {

@@ -23,7 +23,7 @@ export function AttendeesSection({
   spots: number;
   /** Occupancy from the server (people + the seats they bought beyond their own). */
   seatsTaken?: number;
-  /** Past pods show "attended" instead of "going". */
+  /** Past pods say "joined" instead of "going" — booked seats, not check-ins. */
   expired?: boolean;
   /** Filled Backout seats — old attendee struck through, filler named. */
   spotFills?: PodSpotFill[];
@@ -39,11 +39,9 @@ export function AttendeesSection({
   const going = seatsTaken ?? attendeeSeatCount(people);
   const pct = spots > 0 ? Math.min(100, Math.round((going / spots) * 100)) : 0;
   const fillRows = buildSpotFillRows(spotFills, t);
-  const withTotal = expired
-    ? 'mweb.podDetails.attendeesAttended'
-    : 'mweb.podDetails.attendeesGoing';
+  const withTotal = expired ? 'mweb.podDetails.attendeesJoined' : 'mweb.podDetails.attendeesGoing';
   const withoutTotal = expired
-    ? 'mweb.podDetails.attendeesAttendedNoTotal'
+    ? 'mweb.podDetails.attendeesJoinedNoTotal'
     : 'mweb.podDetails.attendeesGoingNoTotal';
   const countLine =
     spots > 0
@@ -64,7 +62,7 @@ export function AttendeesSection({
       ) : null}
       {going === 0 ? (
         <Text fontSize={12} color="$muted">
-          {t('mweb.podDetails.beFirstToJoin')}
+          {t(expired ? 'mweb.podDetails.nobodyJoined' : 'mweb.podDetails.beFirstToJoin')}
         </Text>
       ) : (
         <AttendeeAvatarGroup people={people} going={going} onOpen={() => setOpen(true)} />

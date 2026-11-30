@@ -22,6 +22,11 @@ interface Props {
   chat: ReturnType<typeof useChatPreview>;
 }
 
+interface BodyProps extends Props {
+  /** The pod is over: an empty room states it, rather than inviting a first line. */
+  isExpired?: boolean;
+}
+
 /**
  * The lines of a chat preview in a fixed-height box, oldest first. Scrolling
  * up to its top loads the earlier page; the control at the top asks for the
@@ -69,7 +74,7 @@ function ChatPreviewList({ chat }: Readonly<Props>) {
 }
 
 /** What the chat preview card shows inside its surface: loading, error, empty or the lines. */
-export function ChatPreviewBody({ chat }: Readonly<Props>) {
+export function ChatPreviewBody({ chat, isExpired = false }: Readonly<BodyProps>) {
   const { t } = useTranslation();
 
   if (chat.loading) return <ListSkeleton count={3} testID="chat-preview-loading" />;
@@ -92,7 +97,7 @@ export function ChatPreviewBody({ chat }: Readonly<Props>) {
   if (chat.messages.length === 0) {
     return (
       <Text role="status" fontSize={13} color="$muted" testID="chat-preview-empty">
-        {t('mweb.chat.noMessagesYet')}
+        {t(isExpired ? 'mweb.chat.noMessagesEnded' : 'mweb.chat.noMessagesYet')}
       </Text>
     );
   }

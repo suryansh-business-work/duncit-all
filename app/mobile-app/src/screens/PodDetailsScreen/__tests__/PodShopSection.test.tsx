@@ -11,6 +11,7 @@ jest.mock('@/hooks/usePodRentals', () => ({ usePodRentals: jest.fn() }));
 type ShopProps = {
   embedded: boolean;
   readOnly: boolean;
+  isExpired: boolean;
   onVariantQuantity: (row: unknown, variant: unknown, quantity: number) => void;
 };
 const mockShopProps: ShopProps[] = [];
@@ -77,7 +78,12 @@ const pod = (over: Record<string, unknown> = {}) =>
     ...over,
   }) as unknown as PodDetail;
 
-const renderSection = (podValue: PodDetail, showProducts = true, onVariantQuantity = jest.fn()) =>
+const renderSection = (
+  podValue: PodDetail,
+  showProducts = true,
+  onVariantQuantity = jest.fn(),
+  past: { joined?: boolean; isExpired?: boolean } = {},
+) =>
   renderWithProviders(
     <PodShopSection
       pod={podValue}
@@ -87,6 +93,7 @@ const renderSection = (podValue: PodDetail, showProducts = true, onVariantQuanti
       selectedTotal={0}
       onVariantQuantity={onVariantQuantity}
       seats={1}
+      {...past}
     />,
   );
 
@@ -183,6 +190,25 @@ describe('PodShopSection', () => {
       expect.objectContaining({ image_url: 'v.jpg', free_delivery_above: 999 }),
       1,
     );
+  });
+
+  it('tells the shop the pod is over, and leaves it live until then', () => {
+    withItems([]);
+    renderSection(pod());
+    expect(firstShop().isExpired).toBe(false);
+    mockShopProps.length = 0;
+    renderSection(pod(), true, jest.fn(), { isExpired: true });
+    expect(firstShop().isExpired).toBe(true);
+  });
+
+  it('points a member to the venue for rentals only while the pod is still to come', () => {
+    withItems([ITEM]);
+    const { unmount } = renderSection(pod(), false, jest.fn(), { joined: true });
+    expect(screen.getByTestId('pod-rent-joined')).toBeOnTheScreen();
+    unmount();
+    renderSection(pod(), false, jest.fn(), { joined: true, isExpired: true });
+    expect(screen.getByText('What was on offer')).toBeOnTheScreen();
+    expect(screen.queryByTestId('pod-rent-joined')).toBeNull();
   });
 
   it('lists the shop read-only once the host turned products off for the pod', () => {

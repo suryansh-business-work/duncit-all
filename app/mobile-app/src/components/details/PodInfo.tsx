@@ -3,9 +3,9 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { CategoryBreadcrumb } from '@/components/CategoryBreadcrumb';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { PodHostStatus } from '@/components/details/PodHostStatus';
 import { PodMetaRow } from '@/components/details/PodMetaRow';
+import { PodQuickStats } from '@/components/details/PodQuickStats';
 import { TourAnchor } from '@/tours/TourAnchor';
 import type { PodDetail } from '@/hooks/useDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -22,9 +22,6 @@ const TIME_ICONS: Record<TimeTone, IconName> = {
   warning: 'hourglass-bottom',
   info: 'hourglass-bottom',
 };
-
-/** A spot count this low is worth a second look before booking. */
-const FEW_SPOTS = 3;
 
 /** A 12% tint of a token colour, for a calm tonal pill (hex tokens only). */
 const tint = (hex: string) => `${hex}1f`;
@@ -63,47 +60,29 @@ function Chip({
   );
 }
 
-function Stat({
-  label,
-  value,
-  warn,
-  testID,
-}: Readonly<{ label: string; value: number; warn?: boolean; testID?: string }>) {
-  return (
-    <YStack flex={1} testID={testID}>
-      <Text fontSize={12} fontWeight="500" color="$muted">
-        {label}
-      </Text>
-      <Text fontSize={20} fontWeight="600" color={warn ? '$warning' : '$color'}>
-        {value}
-      </Text>
-    </YStack>
-  );
-}
-
 /** The pod's title block — title, who hosts it, what kind of pod it is, the
  * facts the tour's first step names (price · mode · when) and how full it is.
- * Sits on the page ground rather than in a card. RN twin of mWeb's PodOverview
- * + PodQuickStats. Detailed sections live in PodAccordions. */
+ * Sits on the page ground rather than in a card. RN twin of mWeb's PodOverview.
+ * Detailed sections live in PodAccordions. */
 export function PodInfo({
   pod,
   categoryCrumbs,
   isHost = false,
   onStatusAdded,
+  isExpired = false,
 }: Readonly<{
   pod: PodDetail;
   categoryCrumbs: readonly string[];
   /** The viewer is one of this pod's hosts — only they get "Add status". */
   isHost?: boolean;
   onStatusAdded?: () => Promise<void>;
+  /** The pod is over: its stats say how many joined, not what is left. */
+  isExpired?: boolean;
 }>) {
   const { t } = useTranslation();
   const { color, danger, warning, info, success } = useThemeColors();
   const host = pod.host_names.join(', ');
   const isVirtual = pod.pod_mode === 'VIRTUAL';
-  const attendees = podSeatsTaken(pod);
-  const hasSpots = pod.no_of_spots > 0;
-  const remaining = hasSpots ? Math.max(pod.no_of_spots - attendees, 0) : 0;
   const time = podTimeChip(pod.pod_date_time, pod.pod_end_date_time, t);
   const tone: Record<TimeTone, string> = { error: danger, warning, info, success };
   const timeTone = time ? tone[time.tone] : color;
@@ -162,23 +141,11 @@ export function PodInfo({
           ) : null}
         </XStack>
       </TourAnchor>
-      <SurfaceCard flexDirection="row" gap={16} paddingVertical={12}>
-        <Stat
-          testID="pod-info-attendees-stat"
-          label={t('mweb.podDetails.peopleIn')}
-          value={attendees}
-        />
-        <YStack width={1} alignSelf="stretch" backgroundColor="$borderColor" />
-        {/* Half of a two-stat row, so the wrapper has to carry the flex on. */}
-        <TourAnchor tour="pod-details" anchor="pod-spots" style={{ flex: 1 }}>
-          <Stat
-            testID="pod-info-spots-left-stat"
-            label={t('mweb.podDetails.spotsLeft')}
-            value={remaining}
-            warn={hasSpots && remaining <= FEW_SPOTS}
-          />
-        </TourAnchor>
-      </SurfaceCard>
+      <PodQuickStats
+        spotsTaken={podSeatsTaken(pod)}
+        spotsTotal={pod.no_of_spots}
+        isExpired={isExpired}
+      />
     </YStack>
   );
 }

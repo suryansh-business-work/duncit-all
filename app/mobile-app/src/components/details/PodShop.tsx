@@ -19,9 +19,11 @@ interface PodShopProps {
   selectedTotal?: number;
   /** A variant line change from the detail sheet (row + picked variant + qty). */
   onVariantQuantity?: (row: any, variant: VariantPick, quantity: number) => void;
-  /** Read-only when the pod owner closed the shop (products_enabled === false) —
-   * add-to-cart works in every other pod state (member/expired/etc). */
+  /** The pod owner closed the shop (products_enabled === false). Add-to-cart works
+   * for members and visitors alike until the pod is over. */
   readOnly?: boolean;
+  /** The pod is over: a read-only "What was on offer" — names and prices, no stock, cart or total. */
+  isExpired?: boolean;
   /** Inside the Pod Shop | Pod Rent card (or its sheet): no card or header of its own. */
   embedded?: boolean;
 }
@@ -35,18 +37,28 @@ function productCountLabel(count: number): string {
   return `${count} product${count === 1 ? '' : 's'} selected`;
 }
 
-/** The standalone shop's title and its open/closed chip. */
-function PodShopHeader({ title, open }: Readonly<{ title: string; open: boolean }>) {
+/** The standalone shop's title and its open/closed chip — no chip once the pod is over. */
+function PodShopHeader({ isExpired, open }: Readonly<{ isExpired: boolean; open: boolean }>) {
+  const { t } = useTranslation();
   return (
     <XStack alignItems="center" justifyContent="space-between" gap={12}>
       <YStack flex={1}>
-        <SectionHeader title={title} />
+        <SectionHeader
+          title={t(isExpired ? 'mweb.podDetails.whatWasOnOffer' : 'mweb.shop.title')}
+        />
       </YStack>
-      <XStack paddingHorizontal={10} paddingVertical={5} borderRadius={999} backgroundColor="$soft">
-        <Text fontSize={12} fontWeight="600" color="$color">
-          {open ? 'Available' : 'Closed'}
-        </Text>
-      </XStack>
+      {isExpired ? null : (
+        <XStack
+          paddingHorizontal={10}
+          paddingVertical={5}
+          borderRadius={999}
+          backgroundColor="$soft"
+        >
+          <Text fontSize={12} fontWeight="600" color="$color">
+            {open ? 'Available' : 'Closed'}
+          </Text>
+        </XStack>
+      )}
     </XStack>
   );
 }
@@ -89,10 +101,11 @@ export function PodShop({
   selectedTotal,
   onVariantQuantity,
   readOnly = false,
+  isExpired = false,
   embedded = false,
 }: Readonly<PodShopProps>) {
   const { muted } = useThemeColors();
-  const { t } = useTranslation();
+  const listingOnly = readOnly || isExpired;
   const [infoProductId, setInfoProductId] = useState<string | null>(null);
   const products = pod.product_requests ?? [];
   const baseTotal = products.reduce(
@@ -130,9 +143,7 @@ export function PodShop({
       testID="pod-shop"
       {...(embedded ? EMBEDDED_CARD : {})}
     >
-      {embedded ? null : (
-        <PodShopHeader title={t('mweb.shop.title')} open={!!pod.products_enabled} />
-      )}
+      {embedded ? null : <PodShopHeader isExpired={isExpired} open={!!pod.products_enabled} />}
 
       {products.length === 0 ? (
         <XStack gap={8} alignItems="center" testID="pod-shop-empty">
@@ -152,14 +163,15 @@ export function PodShop({
                 quantity={selectedProducts[product.product_id] ?? 0}
                 onUpdate={updateQuantity}
                 onInfo={setInfoProductId}
-                readOnly={readOnly}
+                readOnly={listingOnly}
+                isExpired={isExpired}
               />
             ))}
           </YStack>
         </ScrollView>
       )}
 
-      {products.length > 0 ? (
+      {products.length > 0 && !isExpired ? (
         <PodShopFooter readOnly={readOnly} selectedCount={selectedCount} total={shownTotal} />
       ) : null}
 
@@ -168,7 +180,7 @@ export function PodShop({
         onClose={() => setInfoProductId(null)}
         selection={selectedProducts}
         maxQuantity={infoMax}
-        readOnly={readOnly}
+        readOnly={listingOnly}
         onUpdateLine={onUpdateInfoLine}
       />
     </SurfaceCard>

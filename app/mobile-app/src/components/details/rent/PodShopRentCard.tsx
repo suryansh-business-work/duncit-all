@@ -32,6 +32,8 @@ interface Props {
   seats: number;
   /** The viewer already holds this pod: Pod Rent is a listing with a note. */
   joined?: boolean;
+  /** The pod is over: the card is a read-only "What was on offer". */
+  isExpired?: boolean;
 }
 
 /**
@@ -47,12 +49,17 @@ export function PodShopRentCard({
   picks,
   seats,
   joined = false,
+  isExpired = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<ShopRentTab>(hasProducts ? 'shop' : 'rent');
   const [sheetOpen, setSheetOpen] = useState(false);
   const shown = hasProducts ? tab : 'rent';
-  const title = hasProducts ? t('mweb.shop.title') : t('venueRentals.guest.rentTab');
+  const liveTitle = hasProducts ? t('mweb.shop.title') : t('venueRentals.guest.rentTab');
+  const title = isExpired ? t('mweb.podDetails.whatWasOnOffer') : liveTitle;
+  const sheetTitle = isExpired
+    ? title
+    : t('venueRentals.guest.sheetTitle', { vars: { pod: podTitle } });
   return (
     <SurfaceCard marginHorizontal={16} marginTop={20} gap={14} testID="pod-shop-rent">
       <XStack alignItems="center" justifyContent="space-between" gap={12}>
@@ -91,13 +98,14 @@ export function PodShopRentCard({
           seats={seats}
           limit={PREVIEW_ROWS}
           joined={joined}
+          isExpired={isExpired}
         />
       )}
       <DuncitDialog
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
         testID="pod-shop-rent-sheet"
-        title={t('venueRentals.guest.sheetTitle', { vars: { pod: podTitle } })}
+        title={sheetTitle}
         closeLabel={t('mweb.common.close')}
       >
         <YStack gap={16}>
@@ -110,7 +118,13 @@ export function PodShopRentCard({
           <YStack gap={8}>
             {/* A rent-only sheet needs no sub-heading: the card already says Pod Rent. */}
             {hasProducts ? <SectionHeader title={t('venueRentals.guest.rentTab')} /> : null}
-            <PodRentList rentals={rentals} picks={picks} seats={seats} joined={joined} />
+            <PodRentList
+              rentals={rentals}
+              picks={picks}
+              seats={seats}
+              joined={joined}
+              isExpired={isExpired}
+            />
           </YStack>
         </YStack>
       </DuncitDialog>

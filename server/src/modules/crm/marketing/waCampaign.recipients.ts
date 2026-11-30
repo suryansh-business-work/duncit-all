@@ -1,9 +1,5 @@
 import { GraphQLError } from 'graphql';
 import { UserModel } from '@modules/access/user/user.model';
-import { defaultDialCode, toE164 } from '@modules/crm/call/phone';
-import { isWhatsappDestination } from '@utils/phone';
-import type { NumberLead } from './crmAudience/crmAudience.service';
-import type { WaCampaignAudience } from './waCampaign.model';
 
 /**
  * Who a WhatsApp campaign reaches, and what fills its template variables.
@@ -92,8 +88,6 @@ export function fillParams(raw: string[], user: UserLike): FilledParams {
  * 13-digit number that AiSensy accepts and bills for.
  */
 export function destinationFor(user: UserLike): string {
-  // A lead's number was completed when it was read, so its length says nothing about its country.
-  if (user.lead) return str(user.lead.number);
   const whatsapp = user.communication?.whatsapp;
   const source = digits(whatsapp?.number) ? whatsapp : user.auth?.phone;
   const number = digits(source?.number).replace(/^0+/, '');
@@ -138,52 +132,6 @@ export interface ManualContact {
   number: string;
 }
 
-/** A lead as the send loop sees a person, with the lead it is. Each number once. */
-async function leadUsers(leads: readonly NumberLead[]) {
-  const dial = await defaultDialCode();
-  const seen = new Set<string>();
-  return leads.flatMap((lead) => {
-    const number = digits(toE164(lead.number, dial));
-    if (!number || seen.has(number)) return [];
-    seen.add(number);
-    const [first = '', ...rest] = str(lead.name).split(/\s+/);
-    return [
-      {
-        _id: null,
-        lead: { type: lead.lead_type, id: lead.lead_id, number: isWhatsappDestination(number) ? number : '' },
-        profile: { first_name: first, last_name: rest.join(' '), city: lead.city },
-      },
-    ];
-  });
-}
-
-/** The leads of a CRM audience as the send loop sees people, or null when the list holds accounts. */
-async function leadRecipients(audience: WaCampaignAudience, scope: RecipientScope) {
-  if (audience !== 'AUDIENCE_LIST') return null;
-  const { audienceListService } = await import('./audienceList.service');
-  const listId = String(scope.audience_list_id ?? '');
-  if ((await audienceListService.kindOf(listId)) !== 'CRM') return null;
-  return leadUsers(await audienceListService.numberLeads(listId));
-}
-
-/** The same people for leads a campaign already walked — what a retry re-reads. */
-export async function leadUsersByRef(refs: readonly Pick<NumberLead, 'lead_type' | 'lead_id'>[]) {
-  const { crmAudienceService } = await import('./crmAudience/crmAudience.service');
-  return leadUsers(await crmAudienceService.numbersFor(refs));
-}
-
-async function recipientFilter(audience: WaCampaignAudience, scope: RecipientScope) {
-  if (audience === 'AUDIENCE_LIST') {
-    const { audienceListService } = await import('./audienceList.service');
-    const ids = await audienceListService.memberIds(String(scope.audience_list_id ?? ''));
-    return { ...HAS_A_NUMBER, _id: { $in: ids } };
-  }
-  if (audience === 'SPECIFIC_USERS') {
-    return { ...HAS_A_NUMBER, _id: { $in: [...(scope.user_ids ?? [])] } };
-  }
-  return HAS_A_NUMBER;
-}
-
 /**
  * A typed-in contact as the send loop sees a person. Shaped like the slice of a
  * user document `destinationFor` and `fillParams` read, so one delivery path
@@ -205,34 +153,10 @@ export function manualUsers(contacts: readonly ManualContact[]) {
   });
 }
 
-/** Typed-in contacts that carry a number WhatsApp can actually be given. */
-const reachableContacts = (contacts: readonly ManualContact[]) =>
-  manualUsers(contacts).filter((user) => destinationFor(user)).length;
-
-/** How many people this audience reaches right now. */
-export async function countReachable(audience: WaCampaignAudience, scope: RecipientScope = {}) {
-  if (audience === 'MANUAL_NUMBERS') return reachableContacts(scope.contacts ?? []);
-  const leads = await leadRecipients(audience, scope);
-  if (leads) return leads.filter((lead) => destinationFor(lead)).length;
-  return UserModel.countDocuments(await recipientFilter(audience, scope));
-}
-
 /** Only the fields a send reads — a campaign has no business loading whole
  * user documents for an audience of thousands. */
 const SEND_FIELDS =
   'profile.first_name profile.last_name profile.city profile.state communication.whatsapp auth.phone';
-
-/** The recipients themselves, with only the fields a send needs. Typed-in
- * contacts never touch the database — they ARE the recipients. */
-export async function recipientUsers(audience: WaCampaignAudience, scope: RecipientScope = {}) {
-  if (audience === 'MANUAL_NUMBERS') return manualUsers(scope.contacts ?? []);
-  const leads = await leadRecipients(audience, scope);
-  if (leads) return leads;
-  return UserModel.find(await recipientFilter(audience, scope))
-    .select(SEND_FIELDS)
-    .lean()
-    .exec();
-}
 
 /** The accounts a "send to these people" picker offers: live users who carry a
  * number WhatsApp can be given, matched on name, email or number. Capped —
@@ -266,14 +190,4 @@ export async function searchReachableUsers(search: string, limit = 20) {
       destination: destinationFor(user),
     }))
     .filter((option) => option.destination);
-}
-
-/** The same slim rows for a known set of people. A retry works from the
- * campaign's own recipient rows, not from the audience — re-resolving the
- * audience could pull in people the original send never touched. */
-export async function usersByIds(ids: readonly unknown[]) {
-  return UserModel.find({ _id: { $in: ids } })
-    .select(SEND_FIELDS)
-    .lean()
-    .exec();
 }

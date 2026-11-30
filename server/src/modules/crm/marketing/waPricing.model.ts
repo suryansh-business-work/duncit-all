@@ -19,6 +19,13 @@ export interface IWaPricing extends Document {
   utility_per_msg: number;
   authentication_per_msg: number;
   service_per_msg: number;
+  /** Charged on top of Meta's rate for every paid message. 0 when nothing is. */
+  platform_fee_per_msg: number;
+  /** Tax on what a campaign costs, for its estimate. */
+  tax_percent: number;
+  /** When the rates were last changed, and whether they were read from AiSensy or typed. */
+  rates_updated_at: Date | null;
+  rates_source: 'MANUAL' | 'AISENSY';
   currency_symbol: string;
   /** The most marketing WhatsApp messages one number may get in 7 days,
    * campaigns and automatic marketing scenarios together. 0 is no cap. */
@@ -36,6 +43,10 @@ const waPricingSchema = new Schema<IWaPricing>(
     // Service conversations are free — kept as a field anyway so a rate that
     // stops being free is a settings edit rather than a migration.
     service_per_msg: { type: Number, default: 0, min: 0 },
+    platform_fee_per_msg: { type: Number, default: 0, min: 0 },
+    tax_percent: { type: Number, default: 0, min: 0, max: 100 },
+    rates_updated_at: { type: Date, default: null },
+    rates_source: { type: String, enum: ['MANUAL', 'AISENSY'], default: 'MANUAL' },
     currency_symbol: { type: String, default: '₹' },
     // Off until Marketing sets it: a cap is a policy somebody decides, not
     // something a deploy should start doing to live campaigns.
@@ -73,5 +84,7 @@ export function toTemplateCategory(raw: unknown): WaTemplateCategory | null {
 export function ratePerMessage(pricing: IWaPricing, rawCategory: unknown): number {
   const category = toTemplateCategory(rawCategory);
   if (!category) return 0;
-  return Number(pricing[RATE_FIELD[category]] ?? 0);
+  const rate = Number(pricing[RATE_FIELD[category]] ?? 0);
+  // What is charged on top is charged on paid messages; a free kind stays free.
+  return rate > 0 ? Math.round((rate + Number(pricing.platform_fee_per_msg)) * 10_000) / 10_000 : 0;
 }

@@ -26,7 +26,9 @@ function matchFor(range: WaDashboardRange) {
   const to = range.to ? new Date(range.to) : null;
   if (from && !Number.isNaN(from.getTime())) created.$gte = from;
   if (to && !Number.isNaN(to.getTime())) created.$lte = to;
-  return Object.keys(created).length > 0 ? { created_at: created } : {};
+  // A draft was never sent.
+  const launched = { status: { $ne: 'DRAFT' } };
+  return Object.keys(created).length > 0 ? { ...launched, created_at: created } : launched;
 }
 
 interface CategoryRow {
@@ -78,7 +80,8 @@ async function topCampaigns(match: Record<string, unknown>) {
     template_category: row.template_category ?? '',
     messages: row.sent_count ?? 0,
     cost: row.cost ?? 0,
-    status: row.status,
+    // This API has no word for a pause: it is still going.
+    status: row.status === 'PAUSED' ? 'SENDING' : row.status,
     sent_at: row.sent_at ? new Date(row.sent_at).toISOString() : null,
   }));
 }

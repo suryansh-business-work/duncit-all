@@ -43,6 +43,24 @@ describe('table', () => {
     ]);
   });
 
+  it('reads what was stored as nothing as empty', async () => {
+    await WaPreferenceEventModel.collection.insertOne({
+      _id: new Types.ObjectId(),
+      destination: DESTINATION,
+      user_id: null,
+      category: 'marketing',
+      enabled: true,
+      source: null,
+      source_detail: null,
+      trigger: null,
+      reason: null,
+      reason_at: null,
+      created_at: null,
+    });
+    const [row] = (await log.table()).rows;
+    expect(row).toMatchObject({ user_id: null, user_name: '', source: '', source_detail: '', trigger: '', reason: '', reason_at: null, created_at: null });
+  });
+
   it('reads a row from before any of this was recorded, and a deleted account, as empty', async () => {
     await WaPreferenceEventModel.collection.insertOne({
       _id: new Types.ObjectId(),

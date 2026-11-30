@@ -25,6 +25,8 @@ const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'COMMUNICATIONS_MANAGER'];
 const LOG_READ = [...ADMIN_ROLES, LOGS_READER];
 // Who stopped WhatsApp messages and why: the same readers as the mail half of the page.
 const PREFERENCE_LOG_READ = [...ADMIN_ROLES, 'MARKETING_MANAGER'];
+// A campaign is written in the Marketing console too, with a template of its own when it needs one.
+const TEMPLATE_WRITERS = [...ADMIN_ROLES, 'MARKETING_MANAGER'];
 
 export const waAutomationResolvers = {
   Query: {
@@ -125,7 +127,7 @@ export const waAutomationResolvers = {
     // straight through and store nothing locally, which is why there is no
     // "draft" collection and no sync job to drift.
     createAisensyTemplate: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
+      requireRole(ctx, TEMPLATE_WRITERS);
       return createTemplate({
         name: args.input.name,
         category: args.input.category,
@@ -138,7 +140,7 @@ export const waAutomationResolvers = {
       });
     },
     createAisensyCampaign: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
+      requireRole(ctx, TEMPLATE_WRITERS);
       return createCampaign(args.input.template_name, args.input.campaign_name);
     },
     deleteAisensyTemplate: (_p: unknown, args: { template_id: string }, ctx: GraphQLContext) => {

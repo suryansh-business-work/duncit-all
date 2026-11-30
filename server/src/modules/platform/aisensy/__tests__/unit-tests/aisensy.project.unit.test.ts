@@ -324,6 +324,7 @@ describe('listCampaigns', () => {
 
     await expect(listCampaigns()).resolves.toEqual([
       {
+        id: 'c1',
         name: 'welcome',
         status: 'LIVE',
         template_name: 'welcome_v2',
@@ -331,7 +332,7 @@ describe('listCampaigns', () => {
         media_url: 'https://cdn.example.com/w.jpg',
         media_filename: 'w.jpg',
       },
-      { name: 'promo', status: 'STOPPED', template_name: 'promo_tpl', type: 'BROADCAST', media_url: '', media_filename: '' },
+      { id: 'c2', name: 'promo', status: 'STOPPED', template_name: 'promo_tpl', type: 'BROADCAST', media_url: '', media_filename: '' },
     ]);
   });
 

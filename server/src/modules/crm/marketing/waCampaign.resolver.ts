@@ -3,6 +3,7 @@ import { waLogService } from './waLog.service';
 import type { WaCampaignAudience } from './waCampaign.model';
 import type { ManualContact } from './waCampaign.recipients';
 import { audienceListService } from './audienceList.service';
+import { WHATSAPP_CAMPAIGN_ROLES } from './campaigns/campaign.access';
 import { CRM_AUDIENCE_SEND_ROLES, readsContacts } from './crmAudience/crmAudience.access';
 import type { GraphQLContext } from '@context';
 import { LOGS_READER, requireRole } from '@middleware/rbac';
@@ -13,6 +14,8 @@ const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'COMMUNICATIONS_MANAGER'];
 // recipients, the rate card's currency and the AiSensy template the message was
 // drawn from — are read from the Logs console too. Sending never is.
 const LOG_READ = [...ADMIN_ROLES, LOGS_READER];
+// A campaign is written in the Marketing console too: what AiSensy has to send, and trying it out.
+const CATALOGUE_READ = [...WHATSAPP_CAMPAIGN_ROLES, LOGS_READER];
 
 /** A send to CRM leads, or the count of one, needs a seat that works with them. */
 async function requireSendAccess(ctx: GraphQLContext, listId?: string | null) {
@@ -34,7 +37,7 @@ async function requireCampaignAccess(ctx: GraphQLContext, campaignId: string, ro
 export const waCampaignResolvers = {
   Query: {
     waCampaignConfigured: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
+      requireRole(ctx, WHATSAPP_CAMPAIGN_ROLES);
       return waCampaignService.configured();
     },
     waCampaignNames: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
@@ -42,7 +45,7 @@ export const waCampaignResolvers = {
       return waCampaignService.names();
     },
     waCampaignVariables: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
+      requireRole(ctx, WHATSAPP_CAMPAIGN_ROLES);
       return waCampaignService.variables();
     },
     waCampaignReach: async (
@@ -107,15 +110,15 @@ export const waCampaignResolvers = {
       return waCampaignService.recipientsCsv(args.campaign_id, readsContacts(ctx));
     },
     aisensyProjectConfigured: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, LOG_READ);
+      requireRole(ctx, CATALOGUE_READ);
       return waCampaignService.projectConfigured();
     },
     aisensyCampaigns: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, LOG_READ);
+      requireRole(ctx, CATALOGUE_READ);
       return waCampaignService.aisensyCampaigns();
     },
     aisensyTemplates: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, LOG_READ);
+      requireRole(ctx, CATALOGUE_READ);
       return waCampaignService.aisensyTemplates();
     },
   },
@@ -142,7 +145,7 @@ export const waCampaignResolvers = {
       return waCampaignService.retry(args.campaign_id);
     },
     sendWaTestMessage: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
+      requireRole(ctx, WHATSAPP_CAMPAIGN_ROLES);
       return waCampaignService.testSend(args.input);
     },
     deleteWaCampaign: (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {

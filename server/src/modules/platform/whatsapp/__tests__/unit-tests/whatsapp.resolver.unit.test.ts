@@ -103,6 +103,16 @@ describe('AiSensy templates and campaigns', () => {
     expect(() => M.createAisensyCampaign({}, { input: {} }, member)).toThrow();
     expect(() => M.deleteAisensyTemplate({}, { template_id: 'x' }, member)).toThrow();
   });
+
+  it('lets a marketing manager make what a WhatsApp campaign needs, and delete nothing', () => {
+    const marketing = makeContext({ id: 'mk1', roles: ['MARKETING_MANAGER'] });
+    M.createAisensyTemplate({}, { input }, marketing);
+    M.createAisensyCampaign({}, { input: { template_name: 't', campaign_name: 'c' } }, marketing);
+    expect(createTemplate).toHaveBeenCalledTimes(1);
+    expect(createCampaign).toHaveBeenCalledWith('t', 'c');
+    expect(() => M.deleteAisensyTemplate({}, { template_id: 'x' }, marketing)).toThrow();
+    expect(() => Q.whatsappScenarios({}, {}, marketing)).toThrow();
+  });
 });
 
 describe('a person’s own switches', () => {

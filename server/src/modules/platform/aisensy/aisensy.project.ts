@@ -65,7 +65,10 @@ const badProjectId = () =>
     { extensions: { code: 'BAD_REQUEST' } }
   );
 
-async function projectRequest(
+/** Longer than any answer takes; a hung read must not hold up whatever waits on it. */
+const TIMEOUT_MS = 30_000;
+
+export async function projectRequest(
   path: string,
   postBody?: Record<string, unknown>,
   /** Only for verbs that carry no body — DELETE. A body always means POST. */
@@ -74,12 +77,13 @@ async function projectRequest(
   const config = await projectConfig();
   if (!config) throw notConfigured();
   if (!PROJECT_ID_RE.test(config.projectId)) throw badProjectId();
-  const url = `${config.baseUrl}/project-apis/v1/project/${config.projectId}/${path}`;
+  // The project itself is the bare address: a trailing slash there is a 404.
+  const url = `${config.baseUrl}/project-apis/v1/project/${config.projectId}${path ? `/${path}` : ''}`;
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'X-AiSensy-Project-API-Pwd': config.key,
   };
-  const init: RequestInit = { headers };
+  const init: RequestInit = { headers, signal: AbortSignal.timeout(TIMEOUT_MS) };
   if (bodylessMethod) init.method = bodylessMethod;
   if (postBody) {
     init.method = 'POST';
@@ -131,6 +135,8 @@ function toArray(payload: unknown): Record<string, any>[] {
 }
 
 export interface AisensyCampaign {
+  /** AiSensy's own id, which its delivery figures are read by. */
+  id?: string;
   name: string;
   status: string;
   template_name: string;
@@ -476,6 +482,7 @@ export async function listCampaigns(): Promise<AisensyCampaign[]> {
     (row) => str(row, '_id', 'id') || str(row, 'name', 'campaignName')
   );
   return rows.map((row) => ({
+    id: str(row, '_id', 'id'),
     name: str(row, 'name', 'campaignName'),
     status: str(row, 'status', 'state'),
     template_name:

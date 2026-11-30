@@ -1157,6 +1157,40 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Tech: Mobile Applications',
+    description:
+      'The two applications this repository builds, each with its own builds, testing, releases, store listing, credentials, signing and distribution. Duncit is public; Duncit CRM is organization only.',
+    sub_flows: [
+      {
+        name: 'Switch applications without losing the place',
+        description: 'Every page of one application opens as the same page of the other, with its own records.',
+        steps: [
+          ['Open /mobile-apps', 'Two cards, "Duncit" with "Public application" and "Duncit CRM" with "Organization only"'],
+          ['Open Duncit > Android > Builds and switch to Duncit CRM', 'Address becomes /mobile-apps/duncit-crm/android/builds and only CRM builds are listed'],
+          ['Open an old address such as /app-builds/crm-ios?env=staging', 'Redirects to /mobile-apps/duncit-crm/ios/builds?env=staging'],
+        ],
+      },
+      {
+        name: 'A private application cannot go to production before its organizations are confirmed',
+        description: 'releasePreflight blocks Duncit CRM while no organization is set, the setup is not confirmed or the store shows a public page; the push refuses the same.',
+        steps: [
+          ['On Duncit CRM > Android > Builds press "Private production"', 'The release check opens; "Distribution" is Blocked and the button is disabled'],
+          ['In Settings > Distribution save an Organization ID and press "Verify organization"', 'Refused while a setup step is not Done; confirmed once all are, as "A person, in the store’s console"'],
+          ['Save a package name or a Team ID as the Organization ID', 'Refused, saying what it is'],
+          ['Open the release check again', '"Distribution" is Passed and names the organizations'],
+        ],
+      },
+      {
+        name: 'One application’s artifact or listing never goes out as the other’s',
+        description: 'A build is released only under the identifier it was built with, "Submit latest build" takes only the same application’s builds, and a listing refuses the other’s images and description.',
+        steps: [
+          ['Submit the latest build from Duncit CRM > iOS > Releases while a newer Duncit build exists', 'The release check shows the Duncit CRM build'],
+          ['Save a Duncit screenshot on the Duncit CRM listing', '"An image here belongs to the Duncit listing. Upload this application’s own."'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Tech: App Builds',
     description:
       'Android and iOS CI builds, store pushes, store listing and store releases.',
@@ -1164,10 +1198,10 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Generate iOS signing and push a build to TestFlight / App Review',
         description:
-          'generateIosSigning creates the Distribution certificate and profile on /app-builds/settings; pushAppBuildToAppStore uploads the IPA and the row shows each App Store step.',
+          'generateIosSigning creates the Distribution certificate and profile on /mobile-apps/duncit/settings; pushAppBuildToAppStore uploads the IPA and the row shows each App Store step.',
         steps: [
           [
-            'Open /app-builds/settings with App Store Connect connected',
+            'Open /mobile-apps/duncit/settings with App Store Connect connected',
             'Card "App Store Connect" — "Connected for <bundle>. No signing files yet…"',
           ],
           [
@@ -1175,7 +1209,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'Confirm "Generate iOS signing files?"; toast "Signing files generated. The next iOS build signs with them."',
           ],
           [
-            'On /app-builds/ios hover TestFlight on a staging build',
+            'On /mobile-apps/duncit/ios/builds hover TestFlight on a staging build',
             '"Only a successful production build with a stored IPA and a build number can go to App Store Connect."',
           ],
           [
@@ -1198,7 +1232,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'A STAGING build announces in its staging Slack channel (falling back to production); the Play upload is resumable within one push (parts retried after asking Google how far it got), and the step log is shown only for a failed push.',
         steps: [
           [
-            'On /app-builds/settings set "Android staging builds channel" and Save',
+            'On /mobile-apps/duncit/settings set "Android staging builds channel" and Save',
             'Toast "Build channels saved."',
           ],
           [
@@ -1225,7 +1259,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'updateStoreListing saves ONE listing shared by both stores (not per store, unlike the premise); appStoreCategories fills the Primary category picker; lengths, URLs and image counts are validated.',
         steps: [
           [
-            'Open /app-builds/store-listing',
+            'Open /mobile-apps/duncit/android/store-listing',
             '"Store Listing" with tabs Copy & links, Screenshots, Review & contact, One-time setup',
           ],
           [
@@ -1256,7 +1290,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'logStoreRejection records the reason with AI advice and sends mail and Slack per release-notice settings; resolveStoreIssue closes it and stops reminders.',
         steps: [
           [
-            'Open /app-builds/releases and the Google Play tab',
+            'Open /mobile-apps/duncit/android/releases',
             'Info that Play’s API never reports a review outcome and to press Log rejection',
           ],
           [

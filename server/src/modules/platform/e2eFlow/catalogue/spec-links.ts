@@ -1129,6 +1129,7 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
   'Tech: MSG91 OTP': [
     'support/__tests__/e2e/specs/communications/msg91-otp.cy.ts',
   ],
+  'Tech: Mobile Applications': ['mweb/__tests__/e2e/specs/api/staff/tech-releases-and-accounts.cy.ts'],
   'Tech: Package Updates': ['mweb/__tests__/e2e/specs/api/staff/tech-releases-and-accounts.cy.ts', 'mweb/__tests__/e2e/specs/api/staff/access-and-role-gates.cy.ts'],
   'Tech: Rate Limiting': ['mweb/__tests__/e2e/specs/api/staff/tech-platform-controls.cy.ts'],
   'Tech: Security': ['mweb/__tests__/e2e/specs/api/staff/tech-infrastructure.cy.ts'],

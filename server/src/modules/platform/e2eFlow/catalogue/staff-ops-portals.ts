@@ -970,19 +970,19 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Tech: App Builds',
     description:
-      'Android and iOS CI builds at /app-builds/android and /app-builds/ios: create a build, watch it, download artifacts, push to Google Play and delete. Server resolvers allow SUPER_ADMIN and TECH_MANAGER.',
+      'Android and iOS CI builds at /mobile-apps/duncit/android/builds and /mobile-apps/duncit/ios/builds: create a build, watch it, download artifacts, push to Google Play and delete. Server resolvers allow SUPER_ADMIN and TECH_MANAGER.',
     sub_flows: [
       {
         name: 'Browse builds and open build details',
         description: 'Per-platform build table with live polling.',
         steps: [
-          ['Open /app-builds', 'Redirects to /app-builds/android with header "Android Builds"'],
+          ['Open /app-builds', 'Redirects to /mobile-apps/duncit/android/builds with header "Android Builds"'],
           ['Look at the table', 'Columns When, Status, Version, File, Commit, Changes, Size, Took, Environment, Started by, Slack, Google Play, Links; empty text "No builds yet — they appear here after the next merge to main."'],
           ['Search a commit SHA', 'Only builds with that commit are listed'],
           ['Hover the status of a QUEUED/RUNNING row', 'Tooltip "<stage> — Running for N min"; the table refetches every 15 s while it is live'],
           ['Hover a row stuck QUEUED for over 130 minutes', 'Warning tooltip "This build never reported an outcome..."'],
           ['Click a row', 'Build details dialog with Version, Environment, Started by, Size, Took, Progress stages, Artifacts, Google Play pushes and Commits'],
-          ['Switch to /app-builds/ios', 'Header "iOS Builds"; rows are IPA builds and no Google Play column is shown'],
+          ['Switch to /mobile-apps/duncit/ios/builds', 'Header "iOS Builds"; rows are IPA builds and no Google Play column is shown'],
         ],
       },
       {

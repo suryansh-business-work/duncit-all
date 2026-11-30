@@ -28,7 +28,7 @@ const SERVER_ADVICE_SITE = {
 
 const STORE_RELEASE_SITE = {
   file: 'server/src/modules/platform/appBuild/storeRelease.advice.ts',
-  surface: 'Tech · App Builds > Releases',
+  surface: 'Tech · Mobile Applications > Releases',
   trigger: 'A store rejects a version (seen on App Store Connect or logged from Google Play), or an operator adds the reviewer’s message',
 } as const;
 
@@ -40,7 +40,7 @@ const ANALYTICS_SUMMARY_SITE = {
 
 const CHANGELOG_SITE = {
   file: 'server/src/modules/platform/appRelease/appRelease.changelog.ts',
-  surface: 'Tech · App Builds',
+  surface: 'Tech · Mobile Applications',
   trigger: 'An Android/iOS build finishes and its release mail is written',
 } as const;
 

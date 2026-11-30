@@ -1017,8 +1017,6 @@
       "usedIn": [
         "server/src/modules/platform/appBuild/appBuild.apps.ts",
         "server/src/modules/platform/appBuild/appBuild.service.ts",
-        "server/src/modules/platform/appBuild/appStoreRelease.service.ts",
-        "server/src/modules/platform/appBuild/playRelease.service.ts",
         "server/src/modules/platform/e2eRun/e2eRun.service.ts",
         "server/src/modules/platform/slack/slack.gateway.ts",
         "server/src/modules/platform/slack/slack.service.ts",
@@ -1108,35 +1106,33 @@
         {
           "name": "android_builds_channel",
           "label": "Android Builds Channel (optional)",
-          "hint": "Channel ID CI Android builds announce to (Tech → App Builds → Settings)",
+          "hint": "Channel ID CI Android builds announce to (Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_ANDROID_BUILDS_CHANNEL",
           "description": "Channel production Android builds announce to.",
           "validation": {
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appBuild.service.ts",
-            "server/src/modules/platform/appBuild/playRelease.service.ts"
+            "server/src/modules/platform/appBuild/appBuild.apps.ts"
           ]
         },
         {
           "name": "ios_builds_channel",
           "label": "iOS Builds Channel (optional)",
-          "hint": "Channel ID CI iOS builds announce to (Tech → App Builds → Settings)",
+          "hint": "Channel ID CI iOS builds announce to (Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_IOS_BUILDS_CHANNEL",
           "description": "Channel production iOS builds announce to.",
           "validation": {
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appBuild.service.ts",
-            "server/src/modules/platform/appBuild/appStoreRelease.service.ts"
+            "server/src/modules/platform/appBuild/appBuild.apps.ts"
           ]
         },
         {
           "name": "android_staging_builds_channel",
           "label": "Android Staging Builds Channel (optional)",
-          "hint": "Channel ID staging Android builds announce to; blank uses the Android builds channel (Tech → App Builds → Settings)",
+          "hint": "Channel ID staging Android builds announce to; blank uses the Android builds channel (Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_ANDROID_STAGING_BUILDS_CHANNEL",
           "description": "Channel staging Android builds announce to.",
           "validation": {
@@ -1149,7 +1145,7 @@
         {
           "name": "ios_staging_builds_channel",
           "label": "iOS Staging Builds Channel (optional)",
-          "hint": "Channel ID staging iOS builds announce to; blank uses the iOS builds channel (Tech → App Builds → Settings)",
+          "hint": "Channel ID staging iOS builds announce to; blank uses the iOS builds channel (Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_IOS_STAGING_BUILDS_CHANNEL",
           "description": "Channel staging iOS builds announce to.",
           "validation": {
@@ -1162,7 +1158,7 @@
         {
           "name": "crm_android_builds_channel",
           "label": "Duncit CRM Production Builds Channel (optional)",
-          "hint": "Channel ID production Duncit CRM APKs announce to; blank uses the Android builds channel (CRM portal → Download CRM App → Settings, or Tech → App Builds → Settings)",
+          "hint": "Channel ID production Duncit CRM APKs announce to; blank uses the Android builds channel (CRM portal → Download CRM App → Settings, or Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_CRM_ANDROID_BUILDS_CHANNEL",
           "description": "Channel the internal Duncit CRM app's production CI builds announce to, so sales staff get each new APK without the member app's build noise.",
           "validation": {
@@ -1175,7 +1171,7 @@
         {
           "name": "crm_android_staging_builds_channel",
           "label": "Duncit CRM Staging Builds Channel (optional)",
-          "hint": "Channel ID staging Duncit CRM APKs announce to; blank uses the Duncit CRM production builds channel (CRM portal → Download CRM App → Settings, or Tech → App Builds → Settings)",
+          "hint": "Channel ID staging Duncit CRM APKs announce to; blank uses the Duncit CRM production builds channel (CRM portal → Download CRM App → Settings, or Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_CRM_ANDROID_STAGING_BUILDS_CHANNEL",
           "description": "Channel the internal Duncit CRM app's staging CI builds announce to, so testers get each staging APK apart from production releases.",
           "validation": {
@@ -1390,7 +1386,8 @@
       "docUrl": "https://play.google.com/console/developers",
       "usedIn": [
         "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-        "server/src/modules/platform/appBuild/playRelease.service.ts",
+        "server/src/modules/platform/appBuild/appRegistry.ts",
+        "server/src/modules/platform/mobileApp/mobileApp.config.ts",
         "server/src/modules/platform/settings/settings.service.ts"
       ],
       "fields": [
@@ -1407,7 +1404,8 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/playRelease.service.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
           ]
         },
         {
@@ -1421,7 +1419,37 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/playRelease.service.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
+          "name": "crm_package_name",
+          "label": "Duncit CRM Package Name",
+          "hint": "The Duncit CRM app id on Google Play (app/crm-app/app.json → android.package), e.g. com.duncit.crm. Must differ from the Package Name above",
+          "envKey": "GOOGLE_PLAY_CRM_PACKAGE_NAME",
+          "description": "App id of the internal Duncit CRM app on Google Play. CRM builds release under it as a private app, never under the member app.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
+          "name": "crm_service_account_json",
+          "label": "Duncit CRM Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Duncit CRM with the key above. Fill it when the CRM app is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_CRM_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Duncit CRM app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
           ]
         },
         {
@@ -1613,8 +1641,10 @@
       "apiDocsUrl": "https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api",
       "usedIn": [
         "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-        "server/src/modules/platform/appBuild/iosSigning.crm.ts",
-        "server/src/modules/platform/appBuild/iosSigning.service.ts"
+        "server/src/modules/platform/appBuild/appRegistry.ts",
+        "server/src/modules/platform/appBuild/iosSigning.service.ts",
+        "server/src/modules/platform/mobileApp/mobileApp.config.ts",
+        "server/src/modules/platform/mobileApp/mobileApp.service.ts"
       ],
       "fields": [
         {
@@ -1628,7 +1658,9 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/iosSigning.service.ts"
+            "server/src/modules/platform/appBuild/iosSigning.service.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.service.ts"
           ]
         },
         {
@@ -1642,7 +1674,9 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/iosSigning.service.ts"
+            "server/src/modules/platform/appBuild/iosSigning.service.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.service.ts"
           ]
         },
         {
@@ -1658,7 +1692,9 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/iosSigning.service.ts"
+            "server/src/modules/platform/appBuild/iosSigning.service.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.service.ts"
           ]
         },
         {
@@ -1672,7 +1708,8 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/iosSigning.service.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
           ]
         },
         {
@@ -1685,7 +1722,8 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/iosSigning.crm.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
           ]
         }
       ]

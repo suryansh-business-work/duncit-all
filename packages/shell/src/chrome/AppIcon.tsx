@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { SvgIconProps } from '@mui/material';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
+import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
 import AnalyticsIcon from '@mui/icons-material/Analytics';
 import AndroidIcon from '@mui/icons-material/Android';
 import AppleIcon from '@mui/icons-material/Apple';
@@ -30,6 +31,7 @@ import StorageIcon from '@mui/icons-material/Storage';
 import EmailIcon from '@mui/icons-material/Email';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import FacebookIcon from '@mui/icons-material/Facebook';
 import FlagIcon from '@mui/icons-material/Flag';
 import ForumIcon from '@mui/icons-material/Forum';
 import GavelIcon from '@mui/icons-material/Gavel';
@@ -41,8 +43,10 @@ import HubIcon from '@mui/icons-material/Hub';
 import ImageIcon from '@mui/icons-material/Image';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import InsightsIcon from '@mui/icons-material/Insights';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 import LanguageIcon from '@mui/icons-material/Language';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import LockIcon from '@mui/icons-material/Lock';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
@@ -80,6 +84,8 @@ import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import WidgetsIcon from '@mui/icons-material/Widgets';
 import WorkIcon from '@mui/icons-material/Work';
+import XIcon from '@mui/icons-material/X';
+import YouTubeIcon from '@mui/icons-material/YouTube';
 
 /** Union of every per-portal AppIcon map so one component serves all consoles. */
 const ICONS: Record<string, ComponentType<SvgIconProps>> = {
@@ -180,6 +186,14 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   'user-search': PersonSearchIcon,
   whatsapp: WhatsAppIcon,
   work: WorkIcon,
+  // The social networks.
+  facebook: FacebookIcon,
+  instagram: InstagramIcon,
+  linkedin: LinkedInIcon,
+  // Material has no Threads mark; the @ glyph is how Threads names a profile.
+  threads: AlternateEmailIcon,
+  x: XIcon,
+  youtube: YouTubeIcon,
 };
 
 type AppIconProps = { name?: string } & SvgIconProps;

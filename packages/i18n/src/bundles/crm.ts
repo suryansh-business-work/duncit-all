@@ -874,6 +874,7 @@ export const CRM_BUNDLE: NestedCatalogue = {
       area: 'Area',
       assignedTo: 'Assigned to',
       brand: 'Brand',
+      campaigns: 'Campaigns',
       category: 'Category',
       city: 'City',
       communications: 'Communications',

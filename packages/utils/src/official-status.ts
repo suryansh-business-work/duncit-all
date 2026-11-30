@@ -14,6 +14,8 @@ export interface OfficialStatusSource {
   expires_at?: string | null;
   is_active?: boolean | null;
   seen_by_me?: boolean | null;
+  /** The app campaign that shows it, when one does. */
+  campaign_id?: string | null;
 }
 
 /**
@@ -34,6 +36,8 @@ export interface OfficialStatusSlide {
   /** Already watched — the group's ring only lights while a slide is unseen. */
   seen: boolean;
   expiresAt: string | null;
+  /** The app campaign to tell when its link is followed. Absent on a status made on its own. */
+  campaignId?: string;
 }
 
 /**
@@ -72,6 +76,7 @@ export function buildOfficialStatusSlides(
         linkInternal: linkUrl.startsWith('/'),
         seen: status.seen_by_me === true,
         expiresAt: status.expires_at ?? null,
+        ...(status.campaign_id ? { campaignId: status.campaign_id } : {}),
       };
     });
 }

@@ -31,6 +31,10 @@ const NO_E2E_SURFACE = new Map([
   ['@duncit/auth-tokens', 'zero-dep token helpers, no DOM'],
   ['@duncit/availability-calendar', 'library — rendered end-to-end by admin + partners-app'],
   ['@duncit/breadcrumb', 'library — rendered end-to-end by the portal shell'],
+  [
+    '@duncit/campaign-history',
+    'library — the Campaigns tab is rendered end-to-end by admin user details and the CRM lead pages',
+  ],
   ['@duncit/category', 'library — rendered end-to-end by admin + mWeb'],
   ['@duncit/club-form', 'library — rendered end-to-end by admin + partners-app'],
   [

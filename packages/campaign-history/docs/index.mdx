@@ -1,0 +1,158 @@
+---
+name: '@duncit/campaign-history'
+summary: 'Marketing campaigns on a person''s page — the figures, the channel filter, one accordion per campaign and everything the person did with it — shared by Admin user details, the CRM lead pages and the Marketing console.'
+category: 'domain'
+zeroDeps: false
+frameworkFree: false
+coverageGate: true
+consumers:
+  - 'portals/admin'
+  - 'portals/crm'
+  - 'portals/marketing'
+exports:
+  - 'CampaignHistory'
+  - 'CampaignHistoryView'
+  - 'CampaignList'
+  - 'CampaignRow'
+  - 'CampaignRowStory'
+  - 'CampaignSummaryStrip'
+  - 'ChannelFilter'
+  - 'CampaignRecipientFacts'
+  - 'CampaignRecipientNotice'
+  - 'CampaignStory'
+  - 'CampaignClickedLinks'
+  - 'CampaignEventTimeline'
+  - 'CampaignAbout'
+  - 'CampaignLink'
+  - 'ChannelIcon'
+  - 'EventIcon'
+  - 'StateChip'
+  - 'RecipientStatusChip'
+  - 'OutcomeChip'
+  - 'DetailSection'
+  - 'useCampaignHistory'
+  - 'useCampaignWords'
+  - 'useSkipReasonText'
+  - 'PERSON_CAMPAIGN_PAGE_FIELDS'
+  - 'PERSON_CAMPAIGN_SUMMARY_FIELDS'
+  - 'CAMPAIGN_RECIPIENT_FIELDS'
+  - 'CAMPAIGN_EVENT_FIELDS'
+  - 'CAMPAIGN_PAGE_SIZE'
+---
+
+A person is written to on many channels: email, WhatsApp, notifications, app popups, the app's
+status. Their page shows all of it in one place — which campaigns, whether each reached them and if
+not why, what they opened, every link they clicked and when, on which device and where, and what
+came of it. This package is that screen. The Duncit CRM app has its own in Tamagui, and both say the
+same thing because what is said comes from `@duncit/utils` (`campaign-codes`, `campaign-history`) and
+the `campaignHistory.*` copy.
+
+## The whole screen
+
+Give it the console's own documents and who they are about:
+
+```tsx
+import { CampaignHistory } from '@duncit/campaign-history';
+
+<CampaignHistory source={userCampaignSource(userId)} />;
+```
+
+An account and a CRM lead have queries of their own, with their own permissions, so each console
+writes its documents, with the selections this package exports. Every document answers under the same
+name (`campaigns`, `summary`, `events`), which is all the screen reads:
+
+```ts
+import { gql } from '@apollo/client';
+import {
+  CAMPAIGN_EVENT_FIELDS,
+  PERSON_CAMPAIGN_PAGE_FIELDS,
+  PERSON_CAMPAIGN_SUMMARY_FIELDS,
+  type CampaignHistorySource,
+} from '@duncit/campaign-history';
+
+const USER_CAMPAIGNS = gql`
+  query AdminUserCampaigns($user_id: ID!, $channels: [CampaignChannel!], $query: TableQueryInput) {
+    campaigns: userCampaigns(user_id: $user_id, channels: $channels, query: $query) { ${PERSON_CAMPAIGN_PAGE_FIELDS} }
+  }
+`;
+// … USER_CAMPAIGN_SUMMARY answers `summary`, USER_CAMPAIGN_EVENTS takes recipient_id and answers `events`.
+
+export const userCampaignSource = (userId: string): CampaignHistorySource => ({
+  campaigns: USER_CAMPAIGNS,
+  summary: USER_CAMPAIGN_SUMMARY,
+  events: USER_CAMPAIGN_EVENTS,
+  person: { user_id: userId },
+});
+```
+
+What it does, and when it asks:
+
+| Part | When it is read |
+| --- | --- |
+| The figures (`CampaignSummaryStrip`) and the channels (`ChannelFilter`) | Once. They are of every channel, whichever one the list shows. |
+| A page of 20 campaigns (`CampaignList`) | At once, and again for each channel picked. "Load more" brings the next page; a campaign that slid onto it is not shown twice. |
+| What the person did with one campaign (`CampaignRowStory`) | Only when that campaign is opened. Somebody who was left out did nothing, so nothing is asked. |
+
+It has its loading, empty, error (with Try again) and refused states. A viewer the server refuses
+(`FORBIDDEN`: somebody else's city, or a role without access) is told so instead of being shown an error.
+
+## Without the network
+
+`CampaignHistoryView` is the same screen on plain data, for a page that already has it (and for the
+demo). `renderStory` is called with a campaign when it is opened, unless they were left out of it: then
+there is nothing they could have done.
+
+```tsx
+<CampaignHistoryView
+  summary={summary}
+  summaryFailed={false}
+  rows={rows}
+  total={rows.length}
+  loading={false}
+  refused={false}
+  error={null}
+  hasMore={false}
+  loadingMore={false}
+  moreError={null}
+  onLoadMore={loadMore}
+  onRetry={retry}
+  channel={channel}
+  onChannel={setChannel}
+  renderStory={(row) => <CampaignStory recipient={row.recipient} events={eventsOf(row)} channel={row.channel} />}
+/>
+```
+
+## The parts, one recipient at a time
+
+The Marketing console shows one recipient of a campaign with the same facts, words and timeline.
+Each part takes the row the API answers:
+
+```tsx
+<RecipientStatusChip status={recipient.status} />
+<CampaignRecipientNotice recipient={recipient} />
+<CampaignRecipientFacts recipient={recipient} channel="EMAIL" currency={campaign.stats.currency} />
+<CampaignClickedLinks events={events} />
+<CampaignEventTimeline recipient={recipient} events={events} channel="EMAIL" />
+```
+
+| Export | What it shows |
+| --- | --- |
+| `ChannelIcon`, `EventIcon` | A channel's or a step's mark, in the surrounding ink. Decorative: name it in text beside it. |
+| `StateChip`, `RecipientStatusChip`, `OutcomeChip` | Where a campaign is, where one person of it is, and the furthest they got (nothing when they did nothing). |
+| `CampaignRecipientNotice` | Why it did not reach them, or that it has not yet; nothing once it was sent. |
+| `CampaignRecipientFacts` | The email or number it went to and what kind of person they are, when each thing first happened, how often, and the money. What the channel cannot do is left out. |
+| `CampaignClickedLinks` | Every link they followed, how often and when last. |
+| `CampaignEventTimeline` | Every step in order: the time, the device, the place, the link, and how an open or an unsubscribe is known. Steps only their own row remembers are told too. |
+| `CampaignAbout` | The campaign itself: where it is, who it was for, when it ran, who made it. |
+| `useSkipReasonText()` | `(code) => sentence` for a `CampaignSkipReason`, for a table cell. |
+| `useCampaignWords(currency)` | The console's `t`, its dates (the admin's format and zone) and its money, as the `@duncit/utils` helpers take them. |
+
+A list of every code, for a filter's options, is in `@duncit/utils`: `CAMPAIGN_CHANNELS` with
+`campaignChannelKey`, `CAMPAIGN_STATES` with `campaignStateView`, `CAMPAIGN_SKIP_REASONS` with
+`campaignReasonKey`, `CAMPAIGN_PERSON_TYPES` with `campaignPersonKey`, and so on.
+
+## Copy
+
+Everything it says is `campaignHistory.*` in `@duncit/i18n` (`CAMPAIGN_HISTORY_BUNDLE`). The package
+layers that bundle under the console's own, so it reads right before the console loads it; the consoles
+load it anyway, because they show the codes too.

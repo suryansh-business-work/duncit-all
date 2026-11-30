@@ -4,6 +4,7 @@ import { ADS_BUNDLE } from './bundles/ads';
 import { ANALYTICS_BUNDLE } from './bundles/analytics';
 import { AI_BUNDLE } from './bundles/ai';
 import { AI_MONITORING_BUNDLE } from './bundles/ai-monitoring';
+import { CAMPAIGN_HISTORY_BUNDLE } from './bundles/campaign-history';
 import { CAPTCHA_BUNDLE } from './bundles/captcha';
 import { CHALLENGE_BUNDLE } from './bundles/challenge';
 import { CHANGE_REQUEST_BUNDLE } from './bundles/change-request';
@@ -115,6 +116,7 @@ export {
   ANALYTICS_BUNDLE,
   AI_BUNDLE,
   AI_MONITORING_BUNDLE,
+  CAMPAIGN_HISTORY_BUNDLE,
   CAPTCHA_BUNDLE,
   AD_REQUEST_BUNDLE,
   CHALLENGE_BUNDLE,
@@ -263,6 +265,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   analytics: ANALYTICS_BUNDLE,
   ai: AI_BUNDLE,
   aiMonitoring: AI_MONITORING_BUNDLE,
+  campaignHistory: CAMPAIGN_HISTORY_BUNDLE,
   captcha: CAPTCHA_BUNDLE,
   challenge: CHALLENGE_BUNDLE,
   changeRequest: CHANGE_REQUEST_BUNDLE,

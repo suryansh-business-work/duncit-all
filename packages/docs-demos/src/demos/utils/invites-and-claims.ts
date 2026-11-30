@@ -130,7 +130,7 @@ export const invitesAndClaimsDemos: PackageDemo[] = [
     id: 'official-status',
     title: 'The pinned Duncit tile in both status rails',
     note:
-      'Push now past the second status\'s expires_at and it leaves the group — the third has expires_at null, so it never does. Switch the first link_url to https://duncit.com/blog and linkInternal flips to false: mWeb opens a new tab and the app opens the browser instead of navigating. Mark every seen_by_me true and the Duncit ring greys.',
+      'Push now past the second status\'s expires_at and it leaves the group — the third has expires_at null, so it never does. Switch the first link_url to https://duncit.com/blog and linkInternal flips to false: mWeb opens a new tab and the app opens the browser instead of navigating. Mark every seen_by_me true and the Duncit ring greys. Take the campaign_id off the first one and following its link is reported to nobody.',
     mock: {
       now: '2026-09-16T12:00:00.000Z',
       statuses: [
@@ -143,6 +143,7 @@ export const invitesAndClaimsDemos: PackageDemo[] = [
           expires_at: '2026-09-17T12:00:00.000Z',
           is_active: true,
           seen_by_me: false,
+          campaign_id: 'monsoon-campaign',
         },
         {
           id: 'official-2',
@@ -181,6 +182,7 @@ export const invitesAndClaimsDemos: PackageDemo[] = [
           const how = slide.linkInternal ? 'in-app path' : 'external URL';
           return `${slide.id} — ${slide.linkUrl} (${how})`;
         }),
+        'A followed link is reported to': slides.map((slide) => `${slide.id} — ${slide.campaignId ?? 'nobody'}`),
         'Each status still live': mock.statuses.map(
           (status) => `${status.id}: ${isOfficialStatusLive(status, now)}`,
         ),

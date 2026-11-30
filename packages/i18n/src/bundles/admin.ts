@@ -112,6 +112,7 @@ export const ADMIN_BUNDLE: NestedCatalogue = {
       access: 'Access',
       activity: 'Activity',
       badges: 'Badges',
+      campaigns: 'Campaigns',
       health: 'Health',
       interests: 'Interests',
       surveys: 'Surveys',

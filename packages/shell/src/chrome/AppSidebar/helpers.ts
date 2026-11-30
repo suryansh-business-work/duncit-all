@@ -36,23 +36,28 @@ export const matches = (pathname: string, to?: string): boolean => {
 export const groupActive = (pathname: string, item: AppNavItem): boolean =>
   Boolean(item.children?.some((child) => matches(pathname, child.to) || groupActive(pathname, child)));
 
+/** The longest address on an entry, or on anything under it, that the pathname is at; -1 for none. */
+const reach = (pathname: string, { to, children = [] }: AppNavItem): number =>
+  Math.max(to && matches(pathname, to) ? to.length : -1, ...children.map((child) => reach(pathname, child)));
+
 /**
- * Returns the child whose `to` is the longest prefix of pathname, or null.
+ * Returns the child whose `to` — or, for a group, the `to` of something in it —
+ * is the longest prefix of pathname, or null.
  *
- * Used to disambiguate sibling leaves: `/host-leads` vs `/host-leads/services`
- * both prefix-match for `/host-leads/services`, but only the latter is the
- * "real" selection — this returns the latter so the parent leaf isn't
- * highlighted alongside the actual destination.
+ * Used to disambiguate siblings: `/host-leads` vs `/host-leads/services` both
+ * prefix-match for `/host-leads/services`, but only the latter is the "real"
+ * selection — this returns the latter so the parent leaf isn't highlighted
+ * alongside the actual destination. A leaf at `/campaigns` beside a group that
+ * holds `/campaigns/app/popups` is the same case.
  */
 export function bestChild(pathname: string, children: AppNavItem[]): AppNavItem | null {
   let winner: AppNavItem | null = null;
   let winnerLen = -1;
   for (const child of children) {
-    if (!child.to) continue;
-    if (!matches(pathname, child.to)) continue;
-    if (child.to.length > winnerLen) {
+    const length = reach(pathname, child);
+    if (length > winnerLen) {
       winner = child;
-      winnerLen = child.to.length;
+      winnerLen = length;
     }
   }
   return winner;

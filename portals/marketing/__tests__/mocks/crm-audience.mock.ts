@@ -7,7 +7,6 @@ import {
   CRM_AUDIENCE_PREVIEW,
 } from '../../src/pages/crm-audience-page/queries';
 import type { CrmAudienceCounts, CrmAudienceField, CrmAudienceLead, LeadType } from '../../src/pages/crm-audience-page/types';
-import type { CampaignRecipientRow } from '../../src/pages/marketing-campaigns-page/queries';
 
 /** CRM audience mocks: the filters the server offers, the counts it answers with and the leads it lists. */
 const ALL: LeadType[] = ['VENUE_LEAD', 'HOST_LEAD', 'ECOMM_LEAD', 'CREATOR_LEAD', 'COMMUNITY_LEAD'];
@@ -25,6 +24,22 @@ export const makeCrmField = (over: Partial<CrmAudienceField> = {}): CrmAudienceF
   ],
   ...over,
 });
+
+/** What only a WhatsApp lead has, and the one list of values that is not the same for every lead type. */
+export const WA_FIELDS: CrmAudienceField[] = [
+  makeCrmField({
+    key: 'lead_status',
+    group: 'PIPELINE',
+    lead_types: [...ALL, 'WA_USER_LEAD'],
+    options: [
+      { value: 'New', label: 'New', lead_types: ALL },
+      { value: 'Qualified', label: 'Qualified', lead_types: ['HOST_LEAD'] },
+      { value: 'NEW', label: 'NEW', lead_types: ['WA_USER_LEAD'] },
+      { value: 'NOT_INTERESTED', label: 'NOT_INTERESTED', lead_types: ['WA_USER_LEAD'] },
+    ],
+  }),
+  makeCrmField({ key: 'wa_stage', group: 'WHATSAPP', lead_types: ['WA_USER_LEAD'], options: [{ value: 'REPLIED', label: 'REPLIED' }] }),
+];
 
 /** One field of each kind a filter row can take. */
 export const CRM_FIELDS: CrmAudienceField[] = [
@@ -81,18 +96,6 @@ export const makeCrmLead = (over: Partial<CrmAudienceLead> = {}): CrmAudienceLea
   ...over,
 });
 
-export const makeCampaignRecipient = (over: Partial<CampaignRecipientRow> = {}): CampaignRecipientRow => ({
-  id: 'r1',
-  name: 'Asha Rao',
-  email: 'a***@example.com',
-  status: 'SENT',
-  reason: '',
-  opened_at: '2026-11-05T00:00:00.000Z',
-  clicked_at: null,
-  created_at: '2026-11-05T00:00:00.000Z',
-  ...over,
-});
-
 const rejection = (message: string) => ({ result: { errors: [new GraphQLError(message)] } });
 
 const gqlCounts = (counts: CrmAudienceCounts) => ({
@@ -111,7 +114,7 @@ export const crmAudienceFieldsMock = (fields = CRM_FIELDS, failWith?: string): M
             crmAudienceFields: fields.map((field) => ({
               __typename: 'CrmAudienceField',
               ...field,
-              options: field.options.map((option) => ({ __typename: 'CrmAudienceFieldOption', ...option })),
+              options: field.options.map((option) => ({ __typename: 'CrmAudienceFieldOption', lead_types: null, ...option })),
             })),
           },
         },
@@ -137,4 +140,4 @@ export const createCrmAudienceListMock = (input: Record<string, unknown>, failWi
 });
 
 /** Every lead of the type a new CRM audience starts on. */
-export const ALL_VENUES = { lead_types: ['VENUE_LEAD'], match: 'ALL', groups: [] };
+export const ALL_VENUES = { lead_types: ['VENUE_LEAD'], search: '', match: 'ALL', groups: [] };

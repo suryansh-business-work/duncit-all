@@ -187,16 +187,18 @@ export const makeSocialScheduledPost = (over: Partial<SocialScheduledPost> = {})
   post_type: 'FEED',
   captions: [],
   first_comment: '',
+  campaign: null,
   targets: [makeSocialPublishTarget()],
   ...over,
 });
 
-/** The post as the server returns it: `__typename` on it, its media rows and its targets. */
+/** The post as the server returns it: `__typename` on it, its media rows, its campaign and its targets. */
 export const gqlSocialScheduledPost = (post: SocialScheduledPost) => ({
   __typename: 'SocialScheduledPost',
   ...post,
   media: post.media.map((item) => ({ __typename: 'SocialPostMedia', width: null, height: null, duration_s: null, ...item })),
   captions: post.captions.map((caption) => ({ __typename: 'SocialPostCaption', ...caption })),
+  campaign: post.campaign && { __typename: 'SocialPostCampaign', ...post.campaign },
   targets: post.targets.map((target) => ({ __typename: 'SocialPublishTarget', ...target })),
 });
 

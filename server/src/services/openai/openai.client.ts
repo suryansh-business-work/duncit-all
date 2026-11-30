@@ -6,9 +6,9 @@ import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/op
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { claudeMessages, isClaudeModel } from '@services/anthropic/anthropic.client';
-import { buildCall, postCall, readAnswer, readError, type OpenAiUsagePayload } from './openai.wire';
+import { buildCall, postCall, readAnswer, type OpenAiUsagePayload } from './openai.wire';
 
-export { readError };
+export { readError } from './openai.wire';
 
 /**
  * The ONE place the product talks to OpenAI.

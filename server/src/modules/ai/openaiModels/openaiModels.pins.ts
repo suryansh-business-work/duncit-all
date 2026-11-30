@@ -53,11 +53,13 @@ const SHIPPED_INTEL_VISION = 'gpt-4o-mini';
 
 async function clearPromptPins(): Promise<void> {
   const rows = await AiPromptModel.find({ kind: 'CODE', target_model: { $in: SHIPPED_PROMPT_PINS } });
-  // Saved one by one so each keeps its entry in the prompt's version history.
-  for (const row of rows) {
-    row.target_model = '';
-    await row.save();
-  }
+  // Saved as documents, not with one update, so each keeps its entry in the prompt's version history.
+  await Promise.all(
+    rows.map((row) => {
+      row.target_model = '';
+      return row.save();
+    }),
+  );
 }
 
 async function clearAskDuncitPins(): Promise<void> {

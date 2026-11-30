@@ -65,9 +65,9 @@ export function useModelActions(refreshTable: () => void): ModelActions {
 
   /** Asks when the model is marked high cost. True when it may go on. */
   const acceptCost = useCallback(
-    async (model: ModelView) => {
+    (model: ModelView): Promise<boolean> => {
       const high = model.warnings.find((w) => w.code === 'HIGH_COST');
-      if (!high) return true;
+      if (!high) return Promise.resolve(true);
       return confirm({ title: t('tech.openAiModels.costTitle', { vars: { model: model.id } }), message: warningText(high, model, t), confirmLabel: t('tech.openAiModels.costConfirm'), destructive: true });
     },
     [confirm, t]

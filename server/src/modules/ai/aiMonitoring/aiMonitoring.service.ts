@@ -234,7 +234,6 @@ export async function reviewImageWithAi(log: IMediaScanLog): Promise<void> {
       resolvePrompt(IMAGE_SCAN_PROMPT_KEY),
       resolvePrompt(IMAGE_SCAN_USER_PROMPT_KEY, { folder: log.folder || '/' }),
     ]);
-    scanModel = system.model;
     const res = await openaiChat({
       task: 'moderation.image_scan',
       detail: log.file_name || log.folder || '',

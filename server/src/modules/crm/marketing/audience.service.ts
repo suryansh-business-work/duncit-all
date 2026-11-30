@@ -1,6 +1,8 @@
 import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
+import { ACCOUNT_CONDITIONS, type Condition } from './audience.account';
 import { BOOKING_FIELDS, bookingCondition } from './audience.booking';
+import { EVERYTHING, allOf, type Filter } from './crmAudience/crmAudience.types';
 import { UserInterestModel } from '@modules/access/user/relations/userInterest.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import {
@@ -25,11 +27,13 @@ import {
  * soft-deleted accounts — which must never end up in a send list. This query
  * returns a slim row and hard-excludes deleted users.
  *
- * Three of the filters cannot be expressed as a plain field comparison, so the
+ * Some of the filters cannot be expressed as a plain field comparison, so the
  * service translates them before the shared table engine runs:
  *   - age            -> a date range on profile.dob
  *   - whatsapp       -> presence of a verification timestamp
  *   - push_platform  -> a user-id set resolved from the push-token collections
+ *   - bookings       -> audience.booking.ts
+ *   - reach, consent, last use, partners, campaigns -> audience.account.ts
  */
 
 /** Field-comparison filters, handled entirely by the shared engine. */
@@ -76,12 +80,12 @@ const AUDIENCE_TABLE_CONFIG: TableEntityConfig = {
     survey_completed: { path: 'metadata.onboarding_survey_completed', type: 'boolean' },
     first_time_user: { path: 'metadata.is_first_time_user', type: 'boolean' },
     profile_visibility: { path: 'metadata.profile_visibility', type: 'enum' },
+    gender: { path: 'profile.gender', type: 'enum' },
+    // Every platform the account was ever used on, whichever of them still takes a push.
+    platform_used: { path: 'activity.platforms', type: 'enum' },
   },
   defaultSort: { 'metadata.created_at': -1 },
 };
-
-/** Fields this service resolves itself; stripped before the engine sees them. */
-const TRANSLATED = new Set(['age', 'whatsapp', 'push_platform', 'interest_category', ...BOOKING_FIELDS]);
 
 /** The birthdate of somebody turning exactly `years` old today. */
 function dobForAge(years: number): Date {
@@ -179,81 +183,58 @@ async function interestCondition(f: TableFilterInput): Promise<IdCondition | und
   return { $in: users };
 }
 
-type BaseFilter = Record<string, unknown>;
 type IdCondition = { $in?: Types.ObjectId[]; $nin?: Types.ObjectId[] };
 
-const intersect = (a: Types.ObjectId[], b: Types.ObjectId[]) => {
-  const keep = new Set(b.map((id) => id.toHexString()));
-  return a.filter((id) => keep.has(id.toHexString()));
-};
+const byId = (ids: IdCondition | undefined): Filter | undefined => ids && { _id: ids };
 
-/**
- * AND-merge two `_id` conditions (push reachability and interest are both
- * resolved to id sets). Two `$in`s must INTERSECT: spreading them would let the
- * second silently replace the first and widen a two-axis segment back to one
- * axis. `$in` and `$nin` are different keys and simply coexist.
- */
-function mergeId(target: BaseFilter, cond: IdCondition) {
-  const existing = target._id as IdCondition | undefined;
-  if (!existing) {
-    target._id = cond;
-    return;
-  }
-  const merged: IdCondition = { ...existing, ...cond };
-  if (existing.$in && cond.$in) merged.$in = intersect(existing.$in, cond.$in);
-  target._id = merged;
-}
-
-function applyAge(base: BaseFilter, f: TableFilterInput) {
+const ageFilter: Condition = (f) => {
   const { min, max } = ageBounds(f);
   const range = dobRange(min, max);
-  if (range) base['profile.dob'] = range;
-}
+  return range && { 'profile.dob': range };
+};
 
-function applyWhatsapp(base: BaseFilter, f: TableFilterInput) {
-  if (f.op === 'is_true') base['communication.whatsapp.verified_at'] = { $ne: null };
-  else if (f.op === 'is_false') base['communication.whatsapp.verified_at'] = null;
-}
+const whatsappFilter: Condition = (f) => {
+  if (f.op === 'is_true') return { 'communication.whatsapp.verified_at': { $ne: null } };
+  return f.op === 'is_false' ? { 'communication.whatsapp.verified_at': null } : undefined;
+};
 
-async function applyPush(base: BaseFilter, f: TableFilterInput) {
+const pushFilter: Condition = async (f) => {
   const raw = f.op === 'in' ? (f.values ?? []) : [f.value];
   const values = raw.filter((v): v is string => !!v);
-  if (values.length === 0) return;
-  const cond = await pushCondition(values);
-  if (cond) mergeId(base, cond);
-}
+  return values.length > 0 ? byId(await pushCondition(values)) : undefined;
+};
 
-async function applyInterest(base: BaseFilter, f: TableFilterInput) {
-  const cond = await interestCondition(f);
-  if (cond) mergeId(base, cond);
-}
+const interestFilter: Condition = async (f) => byId(await interestCondition(f));
+const bookingFilter: Condition = async (f) => byId(await bookingCondition(f));
 
-async function applyBooking(base: BaseFilter, f: TableFilterInput) {
-  const cond = await bookingCondition(f);
-  if (cond) mergeId(base, cond);
-}
-
-async function applyTranslated(base: BaseFilter, f: TableFilterInput): Promise<void> {
-  if (BOOKING_FIELDS.has(f.field)) return applyBooking(base, f);
-  if (f.field === 'age') return applyAge(base, f);
-  if (f.field === 'whatsapp') return applyWhatsapp(base, f);
-  if (f.field === 'push_platform') return applyPush(base, f);
-  return applyInterest(base, f);
-}
+/** Fields this service resolves itself; stripped before the engine sees them. */
+const TRANSLATED: Readonly<Record<string, Condition>> = {
+  age: ageFilter,
+  whatsapp: whatsappFilter,
+  push_platform: pushFilter,
+  interest_category: interestFilter,
+  ...Object.fromEntries([...BOOKING_FIELDS].map((field) => [field, bookingFilter])),
+  ...ACCOUNT_CONDITIONS,
+};
+const isTranslated = (f: TableFilterInput): boolean => Object.hasOwn(TRANSLATED, f.field);
 
 /**
- * Turn the translated filters into a base-filter fragment and return the
- * remaining filters for the shared engine.
+ * Turn the translated filters into one fragment and return the remaining
+ * filters for the shared engine.
+ *
+ * The fragments stand beside each other under one `$and`, never merged into one
+ * object: several of them name ids, and a second `_id` would silently replace
+ * the first and widen a two-axis segment back to one axis.
  */
 async function translate(input?: TableQueryInput | null) {
   const all = input?.filters ?? [];
-  const base: BaseFilter = {};
-
-  for (const f of all.filter((x) => TRANSLATED.has(x.field))) {
-    await applyTranslated(base, f);
+  const parts: Filter[] = [];
+  for (const f of all.filter(isTranslated)) {
+    const part = await TRANSLATED[f.field](f);
+    if (part) parts.push(part);
   }
-
-  const passthrough = all.filter((f) => !TRANSLATED.has(f.field));
+  const base = parts.length > 0 ? allOf(parts) : EVERYTHING;
+  const passthrough = all.filter((f) => !isTranslated(f));
   return { base, query: { ...input, ...ageSort(input), filters: passthrough } };
 }
 
@@ -326,12 +307,12 @@ async function pushPlatformsFor(ids: string[]): Promise<Map<string, string[]>> {
  * held apart from the criteria so it can stay an AND across the union below:
  * adding somebody by hand must never put a closed account back in a send list.
  */
-const NOT_DELETED: BaseFilter = { 'metadata.deleted_at': null };
+const NOT_DELETED: Filter = { 'metadata.deleted_at': null };
 
 /** The removed-by-hand people as a filter fragment, or nothing when a list has
  * removed nobody — an empty `$nin` is a clause every read would carry for no
  * reason. */
-const exclusion = (excludedIds?: Types.ObjectId[] | null): BaseFilter =>
+const exclusion = (excludedIds?: Types.ObjectId[] | null): Filter =>
   excludedIds?.length ? { _id: { $nin: excludedIds } } : {};
 
 /**
@@ -353,7 +334,7 @@ export async function audienceFilter(
   input?: TableQueryInput | null,
   manualIds?: Types.ObjectId[] | null,
   excludedIds?: Types.ObjectId[] | null
-): Promise<BaseFilter> {
+): Promise<Filter> {
   const { base, query } = await translate(input);
   const criteria = combineFilters(base, buildTableFilter(query, AUDIENCE_TABLE_CONFIG));
   const eligible = combineFilters(NOT_DELETED, exclusion(excludedIds));
@@ -365,15 +346,15 @@ export async function audienceFilter(
 
 /** Exactly these accounts, minus anybody removed by hand or since closed — what a
  * list that stores its members holds. */
-export function storedAudienceFilter(ids: Types.ObjectId[], excludedIds?: Types.ObjectId[] | null): BaseFilter {
+export function storedAudienceFilter(ids: Types.ObjectId[], excludedIds?: Types.ObjectId[] | null): Filter {
   return combineFilters(combineFilters(NOT_DELETED, exclusion(excludedIds)), { _id: { $in: ids } });
 }
 
 /** How many accounts a membership filter holds. */
-export const countMembers = (membership: BaseFilter): Promise<number> => UserModel.countDocuments(membership).exec();
+export const countMembers = (membership: Filter): Promise<number> => UserModel.countDocuments(membership).exec();
 
 /** The accounts a membership filter holds. */
-export async function memberIdsOf(membership: BaseFilter): Promise<Types.ObjectId[]> {
+export async function memberIdsOf(membership: Filter): Promise<Types.ObjectId[]> {
   const users = await UserModel.find(membership).select('_id').lean<{ _id: Types.ObjectId }[]>();
   return users.map((user) => user._id);
 }
@@ -407,7 +388,7 @@ export async function audienceMatchesUser(
  * `$nor` negates the whole membership filter, including its NOT_DELETED half,
  * so closed accounts come back out as "not members"; the AND puts them back.
  */
-export function notInAudience(membership: BaseFilter): BaseFilter {
+export function notInAudience(membership: Filter): Filter {
   return combineFilters(NOT_DELETED, { $nor: [membership] });
 }
 
@@ -417,7 +398,7 @@ export function notInAudience(membership: BaseFilter): BaseFilter {
  * sort and paging. Both the directory and a list's detail page render through
  * here, so the row shape and the push-platform lookup exist once.
  */
-export async function audienceTablePage(membership: BaseFilter, input?: TableQueryInput | null) {
+export async function audienceTablePage(membership: Filter, input?: TableQueryInput | null) {
   const { base, query } = await translate(input);
   const { docs, total, page, page_size } = await runTableQuery<any>(
     UserModel,

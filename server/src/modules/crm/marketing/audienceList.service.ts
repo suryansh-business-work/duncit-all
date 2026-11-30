@@ -13,7 +13,7 @@ import {
 import { audienceMemberService, type MemberRef } from './audienceMember.service';
 import { crmAudienceService } from './crmAudience/crmAudience.service';
 import { AUDIENCE_MODES, type AudienceKind, type AudienceMode } from './crmAudience/crmAudience.types';
-import type { DefinitionInput } from './crmAudience/crmAudience.validate';
+import { cleanSearch, type DefinitionInput } from './crmAudience/crmAudience.validate';
 import { UserModel } from '@modules/access/user/user.model';
 import { PORTAL_ROLE_REQUIREMENTS } from '@modules/portals';
 import { logs } from '@observability/log';
@@ -273,14 +273,9 @@ export const audienceListService = {
     return memberIdsOf(await membershipFilter(doc));
   },
 
-  /** The addresses an email to a CRM list goes to, one per lead. */
-  async emailLeads(id: string) {
-    return crmAudienceService.emailLeads(await crmList(await loadList(id), true));
-  },
-
-  /** The numbers a WhatsApp message to a CRM list goes to, one per lead. */
-  async numberLeads(id: string) {
-    return crmAudienceService.numberLeads(await crmList(await loadList(id), true));
+  /** Every lead a CRM list holds now — what a campaign to it reads. */
+  async leads(id: string) {
+    return crmAudienceService.leads(await crmList(await loadList(id), true));
   },
 
   /**
@@ -363,7 +358,7 @@ export const audienceListService = {
       owner: input.owner.trim(),
       owner_user_id: toObjectId(input.owner_user_id),
       filters: input.filters ?? [],
-      search: input.search?.trim() ?? '',
+      search: cleanSearch(input.search),
       mode: cleanMode(input.mode),
       created_by: toObjectId(createdBy),
     });
@@ -384,6 +379,7 @@ export const audienceListService = {
       owner: input.owner.trim(),
       owner_user_id: toObjectId(input.owner_user_id),
       lead_types: definition.lead_types,
+      search: definition.search,
       crm_match: definition.match,
       crm_groups: definition.groups,
       created_by: toObjectId(createdBy),

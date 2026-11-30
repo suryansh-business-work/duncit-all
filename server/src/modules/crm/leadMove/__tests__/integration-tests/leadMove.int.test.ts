@@ -13,6 +13,8 @@ import { LeadQualityModel } from '@modules/crm/leadQuality/leadQuality.model';
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
 import { MarketingLeadModel } from '@modules/crm/marketing/leads/marketingLead.model';
 import { marketingLeadService } from '@modules/crm/marketing/leads/marketingLead.service';
+import { EmailCampaignRecipientModel } from '@modules/crm/marketing/emailCampaignRecipient.model';
+import { WaCampaignRecipientModel } from '@modules/crm/marketing/waCampaignRecipient.model';
 import { leadMoveResolvers } from '../../leadMove.resolver';
 import type { MoveInput, MoveResult } from '../../leadMove.service';
 
@@ -65,6 +67,24 @@ async function venueWithHistory() {
 }
 
 describe('moveCrmLeads', () => {
+  it('takes its campaigns with it: every row of theirs says what the lead is now', async () => {
+    const { id } = await venueWithHistory();
+    const lead = { person_type: 'VENUE_LEAD', person_id: oid(id), lead_type: 'VENUE_LEAD', lead_id: oid(id) } as const;
+    const other = { person_type: 'VENUE_LEAD', person_id: oid(String(new Types.ObjectId())), lead_type: 'VENUE_LEAD' } as const;
+    await EmailCampaignRecipientModel.create([
+      { ...lead, campaign_id: 'c1', key: 'k1', slot: 'a@x.com', status: 'SENT' },
+      { ...other, lead_id: other.person_id, campaign_id: 'c1', key: 'k2', slot: 'b@x.com', status: 'SENT' },
+    ]);
+    await WaCampaignRecipientModel.create({ ...lead, campaign_id: 'c2', slot: '919876500001', destination: '919876500001', status: 'SENT' });
+
+    expect(await move({ from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: [id] })).toMatchObject({ moved: 1 });
+
+    const now = { person_type: 'HOST_LEAD', lead_type: 'HOST_LEAD', person_id: oid(id), lead_id: oid(id) };
+    expect(await EmailCampaignRecipientModel.findOne({ key: 'k1' }).lean()).toMatchObject(now);
+    expect(await WaCampaignRecipientModel.findOne({ campaign_id: 'c2' }).lean()).toMatchObject(now);
+    expect(await EmailCampaignRecipientModel.findOne({ key: 'k2' }).lean()).toMatchObject({ person_type: 'VENUE_LEAD', lead_type: 'VENUE_LEAD' });
+  });
+
   it('moves a venue lead to host leads under the same id, with everything that hangs off it', async () => {
     const { id, marketingId } = await venueWithHistory();
     const before = await VenueLeadModel.findById(id).lean();

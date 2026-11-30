@@ -22,6 +22,17 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
     ANY
   }
 
+  "A kind of lead a CRM audience can hold."
+  enum AudienceLeadType {
+    VENUE_LEAD
+    HOST_LEAD
+    ECOMM_LEAD
+    CREATOR_LEAD
+    COMMUNITY_LEAD
+    "A WhatsApp lead, from CRM › User Leads. It has a number and no email address."
+    WA_USER_LEAD
+  }
+
   "One question of a CRM audience's filters."
   type CrmAudienceRule {
     field: String!
@@ -52,8 +63,14 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
 
   "Which leads a CRM audience holds."
   input CrmAudienceDefinitionInput {
-    "At least one of VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD, COMMUNITY_LEAD."
-    lead_types: [CrmEntityType!]!
+    "At least one of VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD, COMMUNITY_LEAD, WA_USER_LEAD."
+    lead_types: [AudienceLeadType!]!
+    """
+    Free text, up to 200 characters, a lead has to carry besides matching the
+    groups: in its name, a contact's name, its city or area, or its handle or
+    website where it has one. Never in an email address or a number.
+    """
+    search: String
     "How the groups are joined. ALL by default."
     match: AudienceRuleMatch
     "At most 10 groups of at most 20 filters. None means every lead of those types."
@@ -75,12 +92,14 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
     value: String!
     "The stored name. A fixed value's label is the value itself; '__none__' means nothing is set."
     label: String!
+    "The lead types that can have it. Null when every lead type of the field can."
+    lead_types: [AudienceLeadType!]
   }
 
   "One thing a CRM audience can be filtered by."
   type CrmAudienceField {
     key: String!
-    "The section it is shown under: CONTACT, EMAIL_QUALITY, CONSENT, PIPELINE, LOCATION, CATEGORY, QUALITY, ACTIVITY, DATES, ACCOUNT, CAMPAIGNS, CLEANUP, VENUE, HOST, CREATOR, COMMUNITY, ECOMM or CUSTOM."
+    "The section it is shown under: CONTACT, EMAIL_QUALITY, CONSENT, PIPELINE, LOCATION, CATEGORY, QUALITY, ACTIVITY, DATES, ACCOUNT, CAMPAIGNS, CLEANUP, VENUE, HOST, CREATOR, COMMUNITY, ECOMM, WHATSAPP or CUSTOM."
     group: String!
     "BOOLEAN, ENUM, TEXT, NUMBER, DATE, ACTIVITY, FOLLOW_UP or NEAR."
     kind: String!
@@ -92,14 +111,14 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
     """
     ops: [String!]!
     "The lead types that have it. Other types in the same list are not narrowed by it."
-    lead_types: [CrmEntityType!]!
+    lead_types: [AudienceLeadType!]!
     "Only for a custom CRM field: its own label."
     label: String!
     options: [CrmAudienceFieldOption!]!
   }
 
   type CrmAudienceTypeCount {
-    lead_type: CrmEntityType!
+    lead_type: AudienceLeadType!
     count: Int!
   }
 
@@ -116,7 +135,7 @@ export const crmAudienceTypeDefs = /* GraphQL */ `
   "One lead in a CRM audience. Email and phone are masked unless the viewer may read the CRM."
   type CrmAudienceLead {
     id: ID!
-    lead_type: CrmEntityType!
+    lead_type: AudienceLeadType!
     name: String!
     city: String!
     area: String!

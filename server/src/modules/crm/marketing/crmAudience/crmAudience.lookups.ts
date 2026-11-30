@@ -11,6 +11,7 @@ import { logs } from '@observability/log';
 import { phoneKey } from '../leads/marketingLead.keys';
 import { EmailCampaignRecipientModel } from '../emailCampaignRecipient.model';
 import { WaCampaignRecipientModel } from '../waCampaignRecipient.model';
+import type { AudienceLeadType, Filter } from './crmAudience.types';
 
 /**
  * The answers the filters need that are not on the lead itself: the last check
@@ -57,13 +58,15 @@ export async function latestEmailChecks(): Promise<Map<string, EmailCheck>> {
 /** Addresses that refused marketing email. */
 export const emailsOptedOut = async (): Promise<string[]> => MailPreferenceModel.distinct('email', { opted_out: 'marketing' });
 
-/** Numbers that refused marketing WhatsApp, by their last ten digits. */
+/** Numbers that refused marketing WhatsApp: country code and number, digits only. */
+export const whatsappOptOuts = async (): Promise<string[]> => WaPreferenceModel.distinct('destination', { opted_out: 'marketing' });
+
+/** The same numbers by their last ten digits, for one somebody typed. */
 export async function phonesOptedOut(): Promise<Set<string>> {
-  const destinations: string[] = await WaPreferenceModel.distinct('destination', { opted_out: 'marketing' });
-  return new Set(destinations.map(phoneKey).filter(Boolean));
+  return new Set((await whatsappOptOuts()).map(phoneKey).filter(Boolean));
 }
 
-const asText = (values: readonly unknown[]): string[] => values.filter((value): value is string => typeof value === 'string' && value !== '');
+export const asText = (values: readonly unknown[]): string[] => values.filter((value): value is string => typeof value === 'string' && value !== '');
 
 /** Every phone or WhatsApp number this kind of lead holds, exactly as typed. */
 export async function leadNumbers(type: CrmLeadEntityType): Promise<string[]> {
@@ -96,11 +99,14 @@ export async function leadsWithLog(
   return ids as Types.ObjectId[];
 }
 
+/** Sent from a moment on. A row an older send wrote says only when it was written. */
+export const sentSince = (from: Date): Filter => ({ $or: [{ sent_at: { $gte: from } }, { sent_at: null, created_at: { $gte: from } }] });
+
 /** Leads of this kind a campaign message was really sent to. */
 export async function leadsReached(
   channel: 'EMAIL' | 'WHATSAPP',
-  type: CrmLeadEntityType,
-  match: Record<string, unknown> = {}
+  type: AudienceLeadType,
+  match: Filter
 ): Promise<Types.ObjectId[]> {
   const filter = { lead_type: type, status: 'SENT', lead_id: { $ne: null }, ...match };
   const ids: unknown[] =

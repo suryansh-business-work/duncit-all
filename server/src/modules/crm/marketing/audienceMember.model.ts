@@ -1,8 +1,8 @@
 import { Schema, model, type Types } from 'mongoose';
-import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
+import { AUDIENCE_LEAD_TYPES } from './crmAudience/crmAudience.types';
 
-/** What a stored member is: a Duncit account, or a CRM lead of one kind. */
-export const AUDIENCE_MEMBER_TYPES = ['USER', ...CRM_LEAD_ENTITY_TYPES] as const;
+/** What a stored member is: a Duncit account, or a lead of one kind. */
+export const AUDIENCE_MEMBER_TYPES = ['USER', ...AUDIENCE_LEAD_TYPES] as const;
 export type AudienceMemberType = (typeof AUDIENCE_MEMBER_TYPES)[number];
 
 export interface IAudienceMember {

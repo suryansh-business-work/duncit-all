@@ -14,13 +14,15 @@ import {
   leadsReached,
   leadsWithLog,
   phonesOptedOut,
+  sentSince,
   type LookupCache,
 } from './crmAudience.lookups';
-import { NOTHING, anyOf, daysAgo, not, type CrmAudienceRule, type Filter } from './crmAudience.types';
+import { DATED, NOTHING, anyOf, daysAgo, not, type AudienceLeadType, type CrmAudienceRule, type Filter } from './crmAudience.types';
 
 /**
  * The questions a plain comparison cannot answer, each by its field's key. One
- * answer is one Mongo fragment for one lead type.
+ * answer is one Mongo fragment for one of the CRM's lead types; a WhatsApp
+ * lead's own are in crmAudience.wa.ts.
  */
 export interface ConditionContext {
   type: CrmLeadEntityType;
@@ -29,10 +31,12 @@ export interface ConditionContext {
 
 type Answer = (rule: CrmAudienceRule, ctx: ConditionContext) => Filter | Promise<Filter>;
 
-const values = (rule: CrmAudienceRule): string[] => rule.values ?? [];
+export const values = (rule: CrmAudienceRule): string[] => rule.values ?? [];
 const days = (rule: CrmAudienceRule): number => Number(rule.value);
 /** A yes/no question answered by the filter that means yes. */
-const yesNo = (rule: CrmAudienceRule, yes: Filter): Filter => (rule.op === 'is_true' ? yes : not(yes));
+export const yesNo = (rule: CrmAudienceRule, yes: Filter): Filter => (rule.op === 'is_true' ? yes : not(yes));
+/** "Is any of" answered by the filter that means one of them. */
+export const picks = (rule: CrmAudienceRule, any: Filter): Filter => (rule.op === 'in' ? any : not(any));
 
 async function emailQuality(rule: CrmAudienceRule, { cache }: ConditionContext): Promise<Filter> {
   const checks = await cache.once('emailChecks', latestEmailChecks);
@@ -43,8 +47,7 @@ async function emailQuality(rule: CrmAudienceRule, { cache }: ConditionContext):
   const matches: Filter[] = [];
   if (emails.length > 0) matches.push({ 'contacts.email': { $in: emails } });
   if (asked.has('NOT_CHECKED')) matches.push({ contacts: { $elemMatch: { email: { $nin: ['', null, ...checks.keys()] } } } });
-  const any = matches.length > 0 ? anyOf(matches) : NOTHING;
-  return rule.op === 'in' ? any : not(any);
+  return picks(rule, matches.length > 0 ? anyOf(matches) : NOTHING);
 }
 
 async function emailOptedOut(rule: CrmAudienceRule, { cache }: ConditionContext): Promise<Filter> {
@@ -65,30 +68,33 @@ async function whatsappOptedOut(rule: CrmAudienceRule, { cache, type }: Conditio
 /** LEAD_MODELS is a union of five models; the two reads made here are the same on each. */
 const modelOf = (type: CrmLeadEntityType) => LEAD_MODELS[type] as unknown as Pick<Model<unknown>, 'distinct'>;
 
-const member = (ctx: ConditionContext, account: Record<string, unknown>): Promise<Filter> =>
+const member = (ctx: ConditionContext, account: Filter): Promise<Filter> =>
   ctx.cache.once(`member:${ctx.type}:${JSON.stringify(account)}`, () => leadMemberFilter(modelOf(ctx.type), account));
 
-async function memberPlatform(rule: CrmAudienceRule, ctx: ConditionContext): Promise<Filter> {
-  const on = await member(ctx, { 'activity.platforms': { $in: values(rule) } });
-  return rule.op === 'in' ? on : not(on);
-}
-
-/** When the Duncit account behind the lead was last used. A lead with no account is never in these. */
-function memberLastActive(rule: CrmAudienceRule, ctx: ConditionContext): Promise<Filter> {
-  switch (rule.op) {
-    case 'last_days':
-      return member(ctx, { 'activity.last_at': { $gte: daysAgo(days(rule)) } });
-    case 'not_last_days':
-      return member(ctx, { $or: [{ 'activity.last_at': { $lt: daysAgo(days(rule)) } }, { 'activity.last_at': null }] });
-    case 'ever':
-      return member(ctx, { 'activity.last_at': { $ne: null } });
-    default:
-      return member(ctx, { 'activity.last_at': null });
-  }
+/** The questions about the Duncit account behind a lead, for whoever finds the leads that accounts like this are behind. */
+export function accountAnswers<C>(membersLike: (ctx: C, account: Filter) => Promise<Filter>) {
+  return {
+    is_member: async (rule: CrmAudienceRule, ctx: C): Promise<Filter> => yesNo(rule, await membersLike(ctx, {})),
+    member_platform: async (rule: CrmAudienceRule, ctx: C): Promise<Filter> =>
+      picks(rule, await membersLike(ctx, { 'activity.platforms': { $in: values(rule) } })),
+    /** A lead with no account is never in these. */
+    member_last_active: (rule: CrmAudienceRule, ctx: C): Promise<Filter> => {
+      switch (rule.op) {
+        case 'last_days':
+          return membersLike(ctx, { 'activity.last_at': { $gte: daysAgo(days(rule)) } });
+        case 'not_last_days':
+          return membersLike(ctx, { $or: [{ 'activity.last_at': { $lt: daysAgo(days(rule)) } }, { 'activity.last_at': null }] });
+        case 'ever':
+          return membersLike(ctx, { 'activity.last_at': DATED });
+        default:
+          return membersLike(ctx, { 'activity.last_at': null });
+      }
+    },
+  };
 }
 
 /** Turn "since when" into the four things an activity can be asked. */
-async function since(rule: CrmAudienceRule, happened: (from?: Date) => Promise<Filter>): Promise<Filter> {
+export async function since(rule: CrmAudienceRule, happened: (from?: Date) => Promise<Filter>): Promise<Filter> {
   switch (rule.op) {
     case 'last_days':
       return happened(daysAgo(days(rule)));
@@ -125,15 +131,19 @@ const logged =
 const inbound: Answer = (rule, { type }) =>
   since(rule, async (from) => ({ _id: { $in: await leadsWithLog(type, { direction: 'INBOUND' }, from) } }));
 
+/** When a campaign message last really went to a lead of this type. */
+export const reachedBy = (channel: 'EMAIL' | 'WHATSAPP', type: AudienceLeadType, rule: CrmAudienceRule): Promise<Filter> =>
+  since(rule, async (from) => ({ _id: { $in: await leadsReached(channel, type, from ? sentSince(from) : {}) } }));
+
 const reached =
   (channel: 'EMAIL' | 'WHATSAPP'): Answer =>
   (rule, { type }) =>
-    since(rule, async (from) => ({ _id: { $in: await leadsReached(channel, type, from ? { created_at: { $gte: from } } : {}) } }));
+    reachedBy(channel, type, rule);
 
 const engaged =
   (field: 'opened_at' | 'clicked_at'): Answer =>
   async (rule, { type }) =>
-    yesNo(rule, { _id: { $in: await leadsReached('EMAIL', type, { [field]: { $ne: null } }) } });
+    yesNo(rule, { _id: { $in: await leadsReached('EMAIL', type, { [field]: DATED }) } });
 
 async function duplicate(rule: CrmAudienceRule, { cache }: ConditionContext): Promise<Filter> {
   return yesNo(rule, { _id: { $in: await cache.once('duplicates', duplicateLeadIds) } });
@@ -157,6 +167,7 @@ const presenceAnswers: Record<string, Answer> = Object.fromEntries(
 
 export const ANSWERS: Readonly<Record<string, Answer>> = {
   ...presenceAnswers,
+  ...accountAnswers(member),
   email_quality: emailQuality,
   email_opted_out: emailOptedOut,
   whatsapp_opted_out: whatsappOptedOut,
@@ -166,9 +177,6 @@ export const ANSWERS: Readonly<Record<string, Answer>> = {
   last_email: logged('last_email'),
   last_note: logged('last_note'),
   last_inbound: inbound,
-  is_member: async (rule, ctx) => yesNo(rule, await member(ctx, {})),
-  member_platform: memberPlatform,
-  member_last_active: memberLastActive,
   campaign_email: reached('EMAIL'),
   campaign_whatsapp: reached('WHATSAPP'),
   campaign_opened: engaged('opened_at'),

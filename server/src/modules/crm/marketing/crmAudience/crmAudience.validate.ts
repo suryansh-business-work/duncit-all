@@ -1,15 +1,16 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
-import { CRM_LEAD_ENTITY_TYPES, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { NEARBY_RADIUS_KM } from '@modules/crm/leadGeo/leadGeo.nearby';
 import { CRM_AUDIENCE_FIELDS, type FieldDef } from './crmAudience.fields';
 import { customFields } from './crmAudience.custom';
 import { areaCentre } from './crmAudience.lookups';
 import {
+  AUDIENCE_LEAD_TYPES,
   LIMITS,
   NONE_OPTION,
   OPS_BY_KIND,
   RULE_MATCHES,
+  type AudienceLeadType,
   type CrmAudienceDefinition,
   type CrmAudienceRule,
   type RuleMatch,
@@ -23,6 +24,7 @@ import {
 
 export interface DefinitionInput {
   lead_types?: readonly string[] | null;
+  search?: string | null;
   match?: string | null;
   groups?: readonly ({ match?: string | null; rules?: readonly CrmAudienceRule[] | null } | null)[] | null;
 }
@@ -42,17 +44,24 @@ function matchOf(raw: string | null | undefined): RuleMatch {
   return RULE_MATCHES.find((match) => match === value) ?? refuse('Match must be ALL or ANY');
 }
 
-function leadTypes(raw: readonly string[] | null | undefined): CrmLeadEntityType[] {
-  const picked = CRM_LEAD_ENTITY_TYPES.filter((type) => raw?.includes(type));
+function leadTypes(raw: readonly string[] | null | undefined): AudienceLeadType[] {
+  const picked = AUDIENCE_LEAD_TYPES.filter((type) => raw?.includes(type));
   if (picked.length === 0) refuse('Pick at least one lead type', 'lead_types');
-  if (raw?.some((type) => !CRM_LEAD_ENTITY_TYPES.some((known) => known === type))) refuse('Unknown lead type', 'lead_types');
+  if (raw?.some((type) => !AUDIENCE_LEAD_TYPES.some((known) => known === type))) refuse('Unknown lead type', 'lead_types');
   return picked;
+}
+
+/** The free text a list is narrowed by, of either kind. */
+export function cleanSearch(raw: string | null | undefined): string {
+  const search = raw?.trim() ?? '';
+  if (search.length > LIMITS.text) refuse(`Keep the search under ${LIMITS.text} characters`, 'search');
+  return search;
 }
 
 const isNumber = (raw: string | null | undefined): boolean => Boolean(raw?.trim()) && Number.isFinite(Number(raw));
 /** A day as the comparison reads it: yyyy-MM-dd, alone or at the start of a timestamp. */
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
-const isDate = (raw: string | null | undefined): boolean => ISO_DAY.test(raw ?? '') && !Number.isNaN(new Date(raw ?? '').getTime());
+const isDate = (raw: string | undefined): boolean => raw !== undefined && ISO_DAY.test(raw) && !Number.isNaN(new Date(raw).getTime());
 
 /** What is wrong with the value a rule carries, or '' when it is usable. */
 function valueProblem(def: FieldDef, rule: CrmAudienceRule): string {
@@ -106,8 +115,8 @@ function nearProblem([city, , km]: readonly string[]): string {
 async function assertPlaces(groups: CrmAudienceDefinition['groups']): Promise<void> {
   for (const [g, group] of groups.entries()) {
     for (const [r, rule] of group.rules.entries()) {
-      if (rule.op !== 'near') continue;
-      const [city = '', area] = rule.values ?? [];
+      if (rule.op !== 'near' || !rule.values) continue;
+      const [city, area] = rule.values;
       if (!(await areaCentre(city, area))) {
         refuse(`Group ${g + 1}, filter ${r + 1}: that place cannot be put on the map yet`, 'groups');
       }
@@ -118,12 +127,13 @@ async function assertPlaces(groups: CrmAudienceDefinition['groups']): Promise<vo
 /** A definition every part of which the compiler can answer. */
 export async function cleanDefinition(input: DefinitionInput): Promise<CrmAudienceDefinition> {
   const fields = await fieldMap();
-  const groups = (input.groups ?? []).filter((group): group is NonNullable<typeof group> => Boolean(group?.rules?.length));
+  const groups = (input.groups ?? []).flatMap((group) => (group?.rules?.length ? [{ match: group.match, rules: group.rules }] : []));
   if (groups.length > LIMITS.groups) refuse(`Use at most ${LIMITS.groups} groups of filters`, 'groups');
   const definition: CrmAudienceDefinition = {
     lead_types: leadTypes(input.lead_types),
+    search: cleanSearch(input.search),
     match: matchOf(input.match),
-    groups: groups.map((group, g) => ({ match: matchOf(group.match), rules: cleanRules(group.rules ?? [], g, fields) })),
+    groups: groups.map(({ match, rules }, g) => ({ match: matchOf(match), rules: cleanRules(rules, g, fields) })),
   };
   await assertPlaces(definition.groups);
   return definition;

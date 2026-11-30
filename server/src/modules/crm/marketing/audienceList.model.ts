@@ -1,10 +1,12 @@
 import { Schema, model, type Types } from 'mongoose';
-import { CRM_LEAD_ENTITY_TYPES, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import {
   AUDIENCE_KINDS,
+  AUDIENCE_LEAD_TYPES,
   AUDIENCE_MODES,
+  LIMITS,
   RULE_MATCHES,
   type AudienceKind,
+  type AudienceLeadType,
   type AudienceMode,
   type RuleMatch,
 } from './crmAudience/crmAudience.types';
@@ -21,7 +23,7 @@ export interface IAudienceList {
   _id: Types.ObjectId;
   kind: AudienceKind;
   mode: AudienceMode;
-  lead_types: CrmLeadEntityType[];
+  lead_types: AudienceLeadType[];
   crm_match: RuleMatch;
   crm_groups: { match: RuleMatch; rules: StoredFilter[] }[];
   members_synced_at: Date | null;
@@ -91,7 +93,7 @@ const audienceListSchema = new Schema<IAudienceList>(
     /** How its membership moves after it is saved. Never changed later. */
     mode: { type: String, enum: AUDIENCE_MODES, default: 'LIVE' },
     /** CRM only: the lead types it draws from, and its filters. */
-    lead_types: { type: [String], enum: CRM_LEAD_ENTITY_TYPES, default: [] },
+    lead_types: { type: [String], enum: AUDIENCE_LEAD_TYPES, default: [] },
     crm_match: { type: String, enum: RULE_MATCHES, default: 'ALL' },
     crm_groups: { type: [crmGroupSchema], default: [] },
     /** FIXED: when its members were taken. GROWING: when new matches were last added. */
@@ -106,8 +108,8 @@ const audienceListSchema = new Schema<IAudienceList>(
     owner_user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     /** The saved criteria, in the shared table-filter shape. */
     filters: { type: [audienceFilterSchema], default: [] },
-    /** The free-text search that was active alongside the filters. */
-    search: { type: String, default: '', trim: true, maxlength: 200 },
+    /** The free-text search saved with the filters. Whoever is in the list matches it as well. */
+    search: { type: String, default: '', trim: true, maxlength: LIMITS.text },
     /** People added to this list by hand, on top of whoever the criteria match. */
     manual_user_ids: { type: [Schema.Types.ObjectId], ref: 'User', default: [] },
     /** People taken out of this list by hand. Held as a set rather than a row

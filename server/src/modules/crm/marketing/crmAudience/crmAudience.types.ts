@@ -1,4 +1,12 @@
-import type { CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
+import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
+
+/**
+ * Every kind of lead an audience can hold: the CRM's five, and the WhatsApp
+ * leads of CRM › User Leads. A list of its own, because a WhatsApp lead has no
+ * quality score, no assignee and no page among the CRM's leads.
+ */
+export const AUDIENCE_LEAD_TYPES = [...CRM_LEAD_ENTITY_TYPES, 'WA_USER_LEAD'] as const;
+export type AudienceLeadType = (typeof AUDIENCE_LEAD_TYPES)[number];
 
 /** Who a saved list holds: Duncit accounts, or leads worked in the CRM. */
 export const AUDIENCE_KINDS = ['IN_APP', 'CRM'] as const;
@@ -50,6 +58,7 @@ export const FIELD_GROUPS = [
   'CREATOR',
   'COMMUNITY',
   'ECOMM',
+  'WHATSAPP',
   'CUSTOM',
 ] as const;
 export type FieldGroup = (typeof FIELD_GROUPS)[number];
@@ -68,7 +77,9 @@ export interface CrmAudienceGroup {
 
 /** Everything that decides who a CRM list holds. */
 export interface CrmAudienceDefinition {
-  lead_types: CrmLeadEntityType[];
+  lead_types: AudienceLeadType[];
+  /** Free text a lead's name or place has to carry as well; '' asks for nothing. */
+  search: string;
   match: RuleMatch;
   groups: CrmAudienceGroup[];
 }
@@ -95,9 +106,12 @@ export const daysAhead = (days: number, from: Date): Date => new Date(from.getTi
 
 /** Matches nothing, and everything. */
 export const NOTHING: Filter = { _id: { $in: [] } };
+export const EVERYTHING: Filter = {};
 export const not = (filter: Filter): Filter => ({ $nor: [filter] });
 export const anyOf = (filters: readonly Filter[]): Filter => (filters.length === 1 ? filters[0] : { $or: [...filters] });
 export const allOf = (filters: readonly Filter[]): Filter => (filters.length === 1 ? filters[0] : { $and: [...filters] });
 
 /** A stored text that holds something. */
 export const FILLED = { $nin: ['', null] };
+/** A stored date, whenever it was. */
+export const DATED = { $ne: null };

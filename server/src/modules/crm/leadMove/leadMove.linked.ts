@@ -5,6 +5,7 @@ import { CommunicationLogModel } from '@modules/crm/communicationLog/communicati
 import { LeadAiThreadModel } from '@modules/crm/leadAi/leadAi.model';
 import { CrmLeadMediaModel } from '@modules/crm/leadMedia/leadMedia.model';
 import { AudienceMemberModel } from '@modules/crm/marketing/audienceMember.model';
+import { AppRecipientModel } from '@modules/crm/marketing/campaigns/app/appCampaignRecipient.model';
 import { EmailCampaignRecipientModel } from '@modules/crm/marketing/emailCampaignRecipient.model';
 import { MarketingLeadModel } from '@modules/crm/marketing/leads/marketingLead.model';
 import { WaCampaignRecipientModel } from '@modules/crm/marketing/waCampaignRecipient.model';
@@ -32,6 +33,8 @@ interface LinkedRecords {
   typeField: string;
   /** The field holding the lead id. */
   idField: string;
+  /** A second field that says the same, on records kept for people of every kind. */
+  alsoField?: string;
   /** What these records are, for the moved lead's note. */
   label: string;
   /** The lead types these records exist for; absent = all five. */
@@ -42,8 +45,9 @@ const LINKED: readonly LinkedRecords[] = [
   { model: CommunicationLogModel as unknown as Repointable, typeField: 'entity_type', idField: 'entity_id', label: 'call and email logs' },
   { model: ReminderModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'reminders' },
   { model: AudienceMemberModel as unknown as Repointable, typeField: 'entity_type', idField: 'entity_id', label: 'audience lists' },
-  { model: EmailCampaignRecipientModel as unknown as Repointable, typeField: 'lead_type', idField: 'lead_id', label: 'campaign emails' },
-  { model: WaCampaignRecipientModel as unknown as Repointable, typeField: 'lead_type', idField: 'lead_id', label: 'campaign WhatsApp messages' },
+  { model: EmailCampaignRecipientModel as unknown as Repointable, typeField: 'lead_type', idField: 'lead_id', alsoField: 'person_type', label: 'campaign emails' },
+  { model: WaCampaignRecipientModel as unknown as Repointable, typeField: 'lead_type', idField: 'lead_id', alsoField: 'person_type', label: 'campaign WhatsApp messages' },
+  { model: AppRecipientModel as unknown as Repointable, typeField: 'person_type', idField: 'person_id', label: 'app campaigns' },
   { model: CrmLeadMediaModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'logos and images' },
   { model: LeadAiThreadModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'Ask AI threads' },
   {
@@ -71,7 +75,8 @@ const canFollow = (records: LinkedRecords, from: CrmLeadEntityType, to: CrmLeadE
 export async function repointLinkedRecords(from: CrmLeadEntityType, to: CrmLeadEntityType, leadId: Types.ObjectId, session?: ClientSession): Promise<void> {
   for (const records of LINKED) {
     if (!canFollow(records, from, to)) continue;
-    await records.model.updateMany({ [records.typeField]: from, [records.idField]: leadId }, { $set: { [records.typeField]: to } }, { session });
+    const set = { [records.typeField]: to, ...(records.alsoField ? { [records.alsoField]: to } : {}) };
+    await records.model.updateMany({ [records.typeField]: from, [records.idField]: leadId }, { $set: set }, { session });
   }
   // The Marketing lead it was promoted from links to the CRM record by its type.
   await MarketingLeadModel.updateMany({ 'crm_ref.id': String(leadId) }, { $set: { 'crm_ref.lead_type': to } }, { session });

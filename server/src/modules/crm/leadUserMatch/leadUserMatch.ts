@@ -173,7 +173,7 @@ export const leadPlatformFilter = (
  */
 export async function leadMemberFilter(
   LeadModel: Pick<Model<unknown>, 'distinct'>,
-  account: Record<string, unknown> = {},
+  account: Record<string, unknown>,
 ): Promise<Record<string, unknown>> {
   const [emails, mobiles, whatsapps] = await Promise.all([
     LeadModel.distinct('contacts.email'),

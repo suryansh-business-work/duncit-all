@@ -51,17 +51,9 @@ interface StoredContact {
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
-/** The first address among a lead's contacts that is usable, with whose it is. One lead is written to once. */
-export function leadEmail(
-  contacts: readonly StoredContact[] | null | undefined,
-  usable: (email: string) => boolean = () => true
-): { email: string; name: string } | null {
-  for (const contact of contacts ?? []) {
-    const email = text(contact?.email).toLowerCase();
-    if (email && usable(email)) return { email, name: text(contact?.name) };
-  }
-  return null;
-}
+/** The first address among a lead's contacts, or ''. */
+export const leadEmail = (contacts: readonly StoredContact[] | null | undefined): string =>
+  (contacts ?? []).map((contact) => text(contact?.email).toLowerCase()).find(Boolean) ?? '';
 
 /** The first WhatsApp number among a lead's contacts, or else the first mobile. */
 export function leadNumber(contacts: readonly StoredContact[] | null | undefined): { number: string; name: string } | null {

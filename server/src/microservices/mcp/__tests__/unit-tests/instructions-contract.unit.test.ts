@@ -11,7 +11,7 @@ import { MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { categoryPrefix } from '../../catalog/naming';
 import { isListedOn } from '../../catalog/visibility';
 import { GATEWAY_ENDPOINT, META_PARAMS } from '../../mcp.constants';
-import { instructionsFor } from '../../server/mcp.server';
+import { instructionsFor, SOCIAL_CHATS_RULE } from '../../server/mcp.server';
 import { MCP_PROMPTS } from '../../server/prompts';
 
 registerCatalogSource({ typeDefsByModule, resolvers });
@@ -19,7 +19,7 @@ const tools = new Map(getCatalog().tools.map((tool) => [tool.name, tool]));
 
 /** Every tool-shaped word in a text: a category prefix followed by snake words. */
 const TOOL_WORD = new RegExp(`\\b(?:${MCP_CATEGORIES.map((category) => categoryPrefix(category.key)).join('|')})_[a-z0-9_]+\\b`, 'g');
-const NOT_TOOLS = new Set<string>([...META_PARAMS, 'social_media_ready']);
+const NOT_TOOLS = new Set<string>([...META_PARAMS, 'social_media_ready', 'chat_label', 'chat_score']);
 const toolsNamedIn = (text: string) => [...new Set(text.match(TOOL_WORD) ?? [])].filter((word) => !NOT_TOOLS.has(word));
 
 describe('the instructions each connector gives', () => {
@@ -35,6 +35,32 @@ describe('the instructions each connector gives', () => {
       return !tool || !isListedOn(tool, endpoint);
     });
     expect(unlisted).toEqual([]);
+  });
+});
+
+describe('direct messages', () => {
+  const of = (name: string) => tools.get(name);
+
+  it('are tools of the marketing connector, every operation of the console’s chats', () => {
+    const named = [
+      'marketing_social_chat_channels',
+      'marketing_social_chat_link_insights',
+      'marketing_social_chat_summaries',
+      'marketing_create_social_chat_summary',
+      'marketing_send_social_chat_message',
+      'marketing_delete_social_message',
+      'marketing_score_social_conversation',
+      'marketing_export_social_chats',
+    ];
+    expect(named.filter((name) => of(name)?.category !== 'marketing')).toEqual([]);
+    expect(instructionsFor('marketing')).toContain(SOCIAL_CHATS_RULE);
+    expect(instructionsFor('crm')).not.toContain(SOCIAL_CHATS_RULE);
+  });
+
+  it('lend the Chats tab’s two reads to the CRM and Admin connectors, and nothing else of the chats', () => {
+    const lent = [...tools.values()].filter((tool) => /social_(chat|message|conversation)/.test(tool.name) && ['crm', 'admin'].some((endpoint) => isListedOn(tool, endpoint)));
+    expect(lent.map((tool) => tool.name).sort()).toEqual(['marketing_social_chat_history', 'marketing_social_chat_history_thread']);
+    for (const endpoint of ['crm', 'admin']) expect(lent.every((tool) => isListedOn(tool, endpoint))).toBe(true);
   });
 });
 

@@ -85,6 +85,12 @@ describe('sendPageMessage', () => {
     expect(formOf(1).recipient).toBe('{"comment_id":"c-9"}');
   });
 
+  it('sends a file by its address in place of the words', async () => {
+    queue({ message_id: 'mid.f' });
+    await sendPageMessage(instagram, { id: 'igsid-1' }, { text: '', attachment: { type: 'audio', url: 'https://cdn/a.m4a' }, messaging_type: 'RESPONSE', tag: '' }, CREDS);
+    expect(formOf(0).message).toBe('{"attachment":{"type":"audio","payload":{"url":"https://cdn/a.m4a"}}}');
+  });
+
   it('refuses, without calling Meta, for an account with no Page to send from', async () => {
     await expect(sendPageMessage(handle({ meta: {} }), { id: 'x' }, { text: 'Hi', messaging_type: 'RESPONSE', tag: '' }, CREDS)).rejects.toThrow(
       'not linked to a Facebook Page'

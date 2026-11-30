@@ -4,7 +4,7 @@
  * automation never past the first 24 hours. Plus the messaging permission
  * each network needs.
  */
-import { DM_LIMIT, HUMAN_AGENT_WINDOW_MS, STANDARD_WINDOW_MS, messagingWindow, missingDmPermission, sendTerms } from '../../social.window';
+import { DM_LIMIT, HUMAN_AGENT_WINDOW_MS, STANDARD_WINDOW_MS, isWindowed, messagingWindow, missingDmPermission, sendTerms, windowOn } from '../../social.window';
 
 const NOW = Date.UTC(2026, 10, 24, 12, 0, 0);
 const HOUR = 3_600_000;
@@ -71,7 +71,18 @@ describe('missingDmPermission', () => {
   });
 
   it('refuses a network Duncit does not message on', () => {
-    expect(missingDmPermission({ platform: 'X', scopes: ['dm.write'] })).toBe('messaging');
-    expect(DM_LIMIT).toEqual({ INSTAGRAM: 1000, FACEBOOK: 2000 });
+    expect(missingDmPermission({ platform: 'THREADS', scopes: ['threads_basic'] })).toBe('messaging');
+    expect(DM_LIMIT).toEqual({ INSTAGRAM: 1000, FACEBOOK: 2000, X: 10_000 });
+  });
+});
+
+describe('windowOn', () => {
+  it('is Meta’s window on Instagram and Facebook, and always open on X, which has none', () => {
+    expect(['INSTAGRAM', 'FACEBOOK', 'X', 'THREADS'].map((platform) => isWindowed(platform as 'X'))).toEqual([true, true, false, false]);
+    expect(windowOn('INSTAGRAM', ago(HOUR), NOW)).toEqual(messagingWindow(ago(HOUR), NOW));
+    expect(windowOn('FACEBOOK', null).state).toBe('CLOSED');
+    expect(windowOn('X', null)).toEqual({ state: 'OPEN', closes_at: null });
+    expect(missingDmPermission({ platform: 'X', scopes: ['dm.read', 'dm.write'] })).toBeNull();
+    expect(missingDmPermission({ platform: 'X', scopes: ['tweet.read'] })).toBe('dm.write');
   });
 });

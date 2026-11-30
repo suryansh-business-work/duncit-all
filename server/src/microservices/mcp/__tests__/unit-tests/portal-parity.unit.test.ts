@@ -42,7 +42,8 @@ const APP_CHROME: ReadonlySet<string> = new Set(['QUERY:me', 'QUERY:publicLocale
  * which has its own schema (lite.connector.unit.test.ts).
  */
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
-  { connector: 'admin', sources: ['portals/admin/src'], atLeast: 50 },
+  // A user's Chats tab is the CRM console's own section, mounted from its source.
+  { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats'], atLeast: 50 },
   { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
   { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS], atLeast: 25 },
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },

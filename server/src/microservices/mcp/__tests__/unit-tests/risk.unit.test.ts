@@ -215,17 +215,26 @@ describe('Reel Studio AI calls', () => {
 });
 
 describe('social Inbox replies', () => {
-  it.each(['sendSocialMessage', 'sendNewSocialMessage', 'replyToSocialComment'])('%s writes to a real person as the brand, so the person must say yes first', (field) => {
+  it.each(['sendSocialMessage', 'sendNewSocialMessage', 'sendSocialChatMessage', 'replyToSocialComment'])('%s writes to a real person as the brand, so the person must say yes first', (field) => {
     expect(needsConfirmation('MUTATION', field)).toBe(true);
   });
 
   it('flags a direct message as reaching outside Duncit, and lets the queue be worked without asking', () => {
     expect(reachesOutside('MUTATION', 'sendSocialMessage')).toBe(true);
     expect(reachesOutside('MUTATION', 'sendNewSocialMessage')).toBe(true);
+    expect(reachesOutside('MUTATION', 'sendSocialChatMessage')).toBe(true);
     for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead']) {
       expect(needsConfirmation('MUTATION', field)).toBe(false);
     }
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);
+  });
+
+  it('asks before a sent message is taken back or people’s messages leave as a file, and not before a chat is read, scored or reviewed', () => {
+    expect(riskOf('MUTATION', 'deleteSocialMessage')).toBe('DESTRUCTIVE');
+    expect(needsConfirmation('MUTATION', 'deleteSocialMessage')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'exportSocialChats')).toBe(true);
+    for (const field of ['scoreSocialConversation', 'createSocialChatSummary']) expect(needsConfirmation('MUTATION', field)).toBe(false);
+    for (const field of ['socialChatChannels', 'socialChatHistory', 'socialChatLinkInsights', 'socialChatSummaries']) expect(needsConfirmation('QUERY', field)).toBe(false);
   });
 });
 

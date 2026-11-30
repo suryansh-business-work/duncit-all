@@ -135,8 +135,8 @@ export function statusFor(to: CrmLeadEntityType, status: unknown): string {
   const allowed = STATUSES[to];
   const current = text(status);
   if (allowed.includes(current)) return current;
-  const earlier = HOST_LEAD_STATUSES.slice(0, Math.max(HOST_LEAD_STATUSES.indexOf(current), 0));
-  return earlier.reduce<string>((kept, stage) => (allowed.includes(stage) ? stage : kept), allowed[0]);
+  const nearestFirst = HOST_LEAD_STATUSES.slice(0, Math.max(HOST_LEAD_STATUSES.indexOf(current), 0)).reverse();
+  return nearestFirst.find((stage) => allowed.includes(stage)) ?? allowed[0];
 }
 
 /** Why a lead cannot become a lead of the target type, or null when it can. */

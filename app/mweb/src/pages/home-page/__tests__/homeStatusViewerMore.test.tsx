@@ -176,6 +176,18 @@ describe('destinations', () => {
     expect(spies.onClose).toHaveBeenCalled();
   });
 
+  it('says which slide’s link was followed, before it goes there', () => {
+    const order: string[] = [];
+    h.navigate.mockImplementation(() => order.push('gone'));
+    const onOpenLink = vi.fn((_shown: HomeStatusViewerSlide) => { order.push('told'); });
+    const slides = [slide({ linkUrl: '/a', linkInternal: true, campaignId: 'c1' }), slide({ id: 'p2', linkUrl: '/b', linkInternal: true, campaignId: 'c2' })];
+    mount({ item: item({ kind: 'official', slides }), startIndex: 1, onOpenLink });
+    fireEvent.click(screen.getByTestId('status-official-link'));
+    expect(onOpenLink.mock.calls).toEqual([[slides[1]]]);
+    expect(order).toEqual(['told', 'gone']);
+    expect(h.navigate).toHaveBeenCalledWith('/b');
+  });
+
   it('opens the author profile from the name, with Enter or Space, or the avatar', () => {
     const { spies } = mount({ item: item({ authorId: 'u7', avatarUrl: 'https://img/a.png' }) });
     const author = screen.getByTestId('status-author');

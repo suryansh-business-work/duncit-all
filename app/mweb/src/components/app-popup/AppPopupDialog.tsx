@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { Dialog } from '@mui/material';
@@ -12,6 +12,7 @@ import {
   type AppPopupSize,
 } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { reportAppCampaign } from '../../lib/app-campaign';
 import { ACTIVE_APP_POPUP, DISMISS_APP_POPUP, type ActiveAppPopup } from './queries';
 import { useAppPopupDismissal } from './useAppPopupDismissal';
 import AppPopupCard from './AppPopupCard';
@@ -60,19 +61,31 @@ export default function AppPopupDialog() {
   });
   const [dismissOnServer] = useMutation<any>(DISMISS_APP_POPUP);
 
-  const popup = data?.activeAppPopup ?? null;
-  if (!popup || closed || !ready || isPopupDismissed(dismissed, popup.id)) return null;
+  const offered = data?.activeAppPopup ?? null;
+  const popup = closed || !ready || isPopupDismissed(dismissed, offered?.id) ? null : offered;
+  const campaignId = popup?.campaign_id;
+  useEffect(() => {
+    reportAppCampaign({ channel: 'POPUP', campaignId, kind: 'VIEWED' });
+  }, [campaignId]);
+  if (!popup) return null;
 
-  const close = () => {
+  const hide = () => {
     setClosed(true);
     dismiss(popup.id);
-    // A failed write only costs the popup showing once more on another device —
-    // never worth an error toast over a marketing image already dismissed here.
-    dismissOnServer({ variables: { id: popup.id } }).catch(() => undefined);
+  };
+  // A failed write only costs the popup showing once more on another device —
+  // never worth an error toast over a marketing image already dismissed here.
+  const tellServer = () => dismissOnServer({ variables: { id: popup.id } }).catch(() => undefined);
+
+  const close = () => {
+    hide();
+    tellServer();
   };
 
   const onCta = () => {
-    close();
+    hide();
+    // Its button first: the close that follows it is then not somebody turning it away.
+    reportAppCampaign({ channel: 'POPUP', campaignId, kind: 'CLICKED', url: popup.cta_url }).finally(tellServer);
     if (popup.cta_url.startsWith('http')) {
       globalThis.open(popup.cta_url, '_blank', 'noopener');
       return;

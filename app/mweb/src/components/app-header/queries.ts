@@ -75,6 +75,7 @@ export const MY_NOTIFS = gql`
         action_status
         action_actor_id
         follow_back_status
+        campaign_id
         created_at
       }
     }

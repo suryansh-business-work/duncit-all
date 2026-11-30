@@ -132,6 +132,7 @@ export const OFFICIAL_STATUSES = gql`
       expires_at
       is_active
       seen_by_me
+      campaign_id
     }
   }
 `;

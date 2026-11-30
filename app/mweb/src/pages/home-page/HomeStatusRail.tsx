@@ -181,6 +181,7 @@ export default function HomeStatusRail({
         onViewers={activeKind === 'mine' ? setViewersStoryId : undefined}
         onToggleLike={activeKind === 'user' ? handleLike : undefined}
         onRecordView={recordViewOf}
+        onOpenLink={activeKind === 'official' ? official.recordLink : undefined}
       />
       <StoryViewersDialog storyId={viewersStoryId} onClose={() => setViewersStoryId(null)} />
       <ConfirmDialog

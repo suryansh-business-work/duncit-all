@@ -10,6 +10,7 @@ import { useHeaderPushNotifications } from './useHeaderPushNotifications';
 import { useNotificationsSse } from './useNotificationsSse';
 import { useNavigate } from 'react-router';
 import { useTranslation } from '../../i18n/useTranslation';
+import { reportAppCampaign } from '../../lib/app-campaign';
 
 interface HeaderNotificationsBellProps {
   onToast: (toast: { title?: string; body?: string } | null) => void;
@@ -65,6 +66,7 @@ export default function HeaderNotificationsBell({ onToast }: Readonly<HeaderNoti
     const link: string | null | undefined = n.notification?.link_url;
     setNotificationsOpen(false);
     if (!link) return;
+    reportAppCampaign({ channel: 'NOTIFICATION', campaignId: n.notification.campaign_id, kind: 'CLICKED', url: link });
     // A full URL (a short link, the Partners portal) is not a route here —
     // the router would land it on NotFound.
     if (link.startsWith('http')) window.open(link, '_blank', 'noopener,noreferrer');

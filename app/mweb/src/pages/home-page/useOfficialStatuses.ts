@@ -2,6 +2,8 @@ import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { buildOfficialStatusSlides } from '@duncit/utils';
 import { useAppLocation } from '../../app/AppLocationContext';
+import { reportAppCampaign } from '../../lib/app-campaign';
+import type { HomeStatusViewerSlide } from './HomeStatusViewer';
 import { buildOfficialEntry, type HomeStatusEntry } from './homeStatusItems';
 import { OFFICIAL_STATUSES, RECORD_OFFICIAL_STATUS_VIEW } from './queries';
 
@@ -10,7 +12,13 @@ export interface OfficialStatusRail {
   entry: HomeStatusEntry | null;
   /** Marks one Duncit slide watched — the same moment a story view is recorded. */
   recordView: (statusId: string) => void;
+  /** Tells the campaign behind a slide, when there is one, that its link was followed. */
+  recordLink: (slide: HomeStatusViewerSlide) => void;
 }
+
+const recordLink = ({ campaignId, linkUrl }: HomeStatusViewerSlide) => {
+  reportAppCampaign({ channel: 'STATUS', campaignId, kind: 'CLICKED', url: linkUrl });
+};
 
 /**
  * The Duncit statuses for the city the viewer has SELECTED in the header, which
@@ -47,5 +55,5 @@ export function useOfficialStatuses(name: string, tileLabel: string): OfficialSt
     [recordOfficialView],
   );
 
-  return { entry, recordView };
+  return { entry, recordView, recordLink };
 }

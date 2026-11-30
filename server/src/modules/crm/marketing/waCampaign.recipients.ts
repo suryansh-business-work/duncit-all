@@ -1,5 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { UserModel } from '@modules/access/user/user.model';
+import { defaultDialCode, toE164 } from '@modules/crm/call/phone';
+import { isWhatsappDestination } from '@utils/phone';
+import type { NumberLead } from './crmAudience/crmAudience.service';
 import type { WaCampaignAudience } from './waCampaign.model';
 
 /**
@@ -89,6 +92,8 @@ export function fillParams(raw: string[], user: UserLike): FilledParams {
  * 13-digit number that AiSensy accepts and bills for.
  */
 export function destinationFor(user: UserLike): string {
+  // A lead's number was completed when it was read, so its length says nothing about its country.
+  if (user.lead) return str(user.lead.number);
   const whatsapp = user.communication?.whatsapp;
   const source = digits(whatsapp?.number) ? whatsapp : user.auth?.phone;
   const number = digits(source?.number).replace(/^0+/, '');
@@ -133,6 +138,40 @@ export interface ManualContact {
   number: string;
 }
 
+/** A lead as the send loop sees a person, with the lead it is. Each number once. */
+async function leadUsers(leads: readonly NumberLead[]) {
+  const dial = await defaultDialCode();
+  const seen = new Set<string>();
+  return leads.flatMap((lead) => {
+    const number = digits(toE164(lead.number, dial));
+    if (!number || seen.has(number)) return [];
+    seen.add(number);
+    const [first = '', ...rest] = str(lead.name).split(/\s+/);
+    return [
+      {
+        _id: null,
+        lead: { type: lead.lead_type, id: lead.lead_id, number: isWhatsappDestination(number) ? number : '' },
+        profile: { first_name: first, last_name: rest.join(' '), city: lead.city },
+      },
+    ];
+  });
+}
+
+/** The leads of a CRM audience as the send loop sees people, or null when the list holds accounts. */
+async function leadRecipients(audience: WaCampaignAudience, scope: RecipientScope) {
+  if (audience !== 'AUDIENCE_LIST') return null;
+  const { audienceListService } = await import('./audienceList.service');
+  const listId = String(scope.audience_list_id ?? '');
+  if ((await audienceListService.kindOf(listId)) !== 'CRM') return null;
+  return leadUsers(await audienceListService.numberLeads(listId));
+}
+
+/** The same people for leads a campaign already walked — what a retry re-reads. */
+export async function leadUsersByRef(refs: readonly Pick<NumberLead, 'lead_type' | 'lead_id'>[]) {
+  const { crmAudienceService } = await import('./crmAudience/crmAudience.service');
+  return leadUsers(await crmAudienceService.numbersFor(refs));
+}
+
 async function recipientFilter(audience: WaCampaignAudience, scope: RecipientScope) {
   if (audience === 'AUDIENCE_LIST') {
     const { audienceListService } = await import('./audienceList.service');
@@ -173,6 +212,8 @@ const reachableContacts = (contacts: readonly ManualContact[]) =>
 /** How many people this audience reaches right now. */
 export async function countReachable(audience: WaCampaignAudience, scope: RecipientScope = {}) {
   if (audience === 'MANUAL_NUMBERS') return reachableContacts(scope.contacts ?? []);
+  const leads = await leadRecipients(audience, scope);
+  if (leads) return leads.filter((lead) => destinationFor(lead)).length;
   return UserModel.countDocuments(await recipientFilter(audience, scope));
 }
 
@@ -185,6 +226,8 @@ const SEND_FIELDS =
  * contacts never touch the database — they ARE the recipients. */
 export async function recipientUsers(audience: WaCampaignAudience, scope: RecipientScope = {}) {
   if (audience === 'MANUAL_NUMBERS') return manualUsers(scope.contacts ?? []);
+  const leads = await leadRecipients(audience, scope);
+  if (leads) return leads;
   return UserModel.find(await recipientFilter(audience, scope))
     .select(SEND_FIELDS)
     .lean()

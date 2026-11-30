@@ -2,6 +2,8 @@ import { waCampaignService } from './waCampaign.service';
 import { waLogService } from './waLog.service';
 import type { WaCampaignAudience } from './waCampaign.model';
 import type { ManualContact } from './waCampaign.recipients';
+import { audienceListService } from './audienceList.service';
+import { CRM_AUDIENCE_SEND_ROLES, readsContacts } from './crmAudience/crmAudience.access';
 import type { GraphQLContext } from '@context';
 import { LOGS_READER, requireRole } from '@middleware/rbac';
 
@@ -11,6 +13,23 @@ const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'COMMUNICATIONS_MANAGER'];
 // recipients, the rate card's currency and the AiSensy template the message was
 // drawn from — are read from the Logs console too. Sending never is.
 const LOG_READ = [...ADMIN_ROLES, LOGS_READER];
+
+/** A send to CRM leads, or the count of one, needs a seat that works with them. */
+async function requireSendAccess(ctx: GraphQLContext, listId?: string | null) {
+  const user = requireRole(ctx, ADMIN_ROLES);
+  if (listId && (await audienceListService.kindOf(listId)) === 'CRM') requireRole(ctx, CRM_AUDIENCE_SEND_ROLES);
+  return user;
+}
+
+// What happened to CRM leads is read by whoever may write to them, and from the logs.
+const LEAD_LOG_READ = [...CRM_AUDIENCE_SEND_ROLES, LOGS_READER];
+
+/** A campaign that went to CRM leads is worked with by a seat that works with them. */
+async function requireCampaignAccess(ctx: GraphQLContext, campaignId: string, roles: string[], leadRoles: string[]) {
+  const user = requireRole(ctx, roles);
+  if (await waCampaignService.wentToLeads(campaignId)) requireRole(ctx, leadRoles);
+  return user;
+}
 
 export const waCampaignResolvers = {
   Query: {
@@ -26,7 +45,7 @@ export const waCampaignResolvers = {
       requireRole(ctx, ADMIN_ROLES);
       return waCampaignService.variables();
     },
-    waCampaignReach: (
+    waCampaignReach: async (
       _p: unknown,
       args: {
         audience: WaCampaignAudience;
@@ -36,7 +55,7 @@ export const waCampaignResolvers = {
       },
       ctx: GraphQLContext
     ) => {
-      requireRole(ctx, ADMIN_ROLES);
+      await requireSendAccess(ctx, args.audience_list_id);
       return waCampaignService.reach(args.audience, {
         audience_list_id: args.audience_list_id,
         user_ids: args.user_ids ?? [],
@@ -75,17 +94,17 @@ export const waCampaignResolvers = {
       requireRole(ctx, LOG_READ);
       return waCampaignService.byId(args.campaign_id);
     },
-    waCampaignRecipients: (
+    waCampaignRecipients: async (
       _p: unknown,
       args: { campaign_id: string; query?: any },
       ctx: GraphQLContext
     ) => {
-      requireRole(ctx, LOG_READ);
-      return waCampaignService.recipients(args.campaign_id, args.query);
+      await requireCampaignAccess(ctx, args.campaign_id, LOG_READ, LEAD_LOG_READ);
+      return waCampaignService.recipients(args.campaign_id, args.query, readsContacts(ctx));
     },
-    waCampaignRecipientsCsv: (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, LOG_READ);
-      return waCampaignService.recipientsCsv(args.campaign_id);
+    waCampaignRecipientsCsv: async (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {
+      await requireCampaignAccess(ctx, args.campaign_id, LOG_READ, LEAD_LOG_READ);
+      return waCampaignService.recipientsCsv(args.campaign_id, readsContacts(ctx));
     },
     aisensyProjectConfigured: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
@@ -110,16 +129,16 @@ export const waCampaignResolvers = {
       requireRole(ctx, ADMIN_ROLES);
       return waCampaignService.removeName(args.id);
     },
-    sendWaCampaign: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      const user = requireRole(ctx, ADMIN_ROLES);
+    sendWaCampaign: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+      const user = await requireSendAccess(ctx, args.input?.audience_list_id);
       return waCampaignService.send(args.input, user.id);
     },
     cancelWaCampaign: (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);
       return waCampaignService.cancel(args.campaign_id);
     },
-    retryWaCampaign: (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
+    retryWaCampaign: async (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {
+      await requireCampaignAccess(ctx, args.campaign_id, ADMIN_ROLES, CRM_AUDIENCE_SEND_ROLES);
       return waCampaignService.retry(args.campaign_id);
     },
     sendWaTestMessage: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {

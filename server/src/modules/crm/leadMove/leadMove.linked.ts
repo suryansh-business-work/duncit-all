@@ -4,7 +4,10 @@ import { HostLeadModel, VenueLeadModel } from '@modules/crm/crm/crm.model';
 import { CommunicationLogModel } from '@modules/crm/communicationLog/communicationLog.model';
 import { LeadAiThreadModel } from '@modules/crm/leadAi/leadAi.model';
 import { CrmLeadMediaModel } from '@modules/crm/leadMedia/leadMedia.model';
+import { AudienceMemberModel } from '@modules/crm/marketing/audienceMember.model';
+import { EmailCampaignRecipientModel } from '@modules/crm/marketing/emailCampaignRecipient.model';
 import { MarketingLeadModel } from '@modules/crm/marketing/leads/marketingLead.model';
+import { WaCampaignRecipientModel } from '@modules/crm/marketing/waCampaignRecipient.model';
 import { ReminderModel } from '@modules/crm/reminder/reminder.model';
 import { WebsitePageModel } from '@modules/crm/websitePage/websitePage.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
@@ -13,8 +16,8 @@ import { LeadSurveyEntryModel } from '@modules/survey/leadSurveyEntry.model';
 /**
  * The records that hang off a CRM lead by (lead type, lead id). A moved lead
  * keeps its id, so each only needs its lead type changed — the call and email
- * logs, reminders, logos and images, Ask AI threads, website pages, survey
- * answers and the Marketing lead it was promoted from all follow it.
+ * logs, reminders, the audience lists it is stored in, the campaign messages it
+ * was sent, logos and images, Ask AI threads, website pages, survey answers and the Marketing lead it was promoted from all follow it.
  */
 
 /** The write used to re-point records; each model's own generic signature differs only in its document type. */
@@ -38,6 +41,9 @@ interface LinkedRecords {
 const LINKED: readonly LinkedRecords[] = [
   { model: CommunicationLogModel as unknown as Repointable, typeField: 'entity_type', idField: 'entity_id', label: 'call and email logs' },
   { model: ReminderModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'reminders' },
+  { model: AudienceMemberModel as unknown as Repointable, typeField: 'entity_type', idField: 'entity_id', label: 'audience lists' },
+  { model: EmailCampaignRecipientModel as unknown as Repointable, typeField: 'lead_type', idField: 'lead_id', label: 'campaign emails' },
+  { model: WaCampaignRecipientModel as unknown as Repointable, typeField: 'lead_type', idField: 'lead_id', label: 'campaign WhatsApp messages' },
   { model: CrmLeadMediaModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'logos and images' },
   { model: LeadAiThreadModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'Ask AI threads' },
   {

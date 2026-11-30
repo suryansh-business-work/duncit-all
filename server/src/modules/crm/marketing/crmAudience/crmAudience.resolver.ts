@@ -1,0 +1,37 @@
+import type { GraphQLContext } from '@context';
+import type { TableQueryInput } from '@utils/table-query';
+import { audienceListService, type CrmAudienceListInput } from '../audienceList.service';
+import { readsContacts, requireCrmAudience } from './crmAudience.access';
+import { crmAudienceService } from './crmAudience.service';
+import type { DefinitionInput } from './crmAudience.validate';
+
+export const crmAudienceResolvers = {
+  Query: {
+    crmAudienceFields: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireCrmAudience(ctx);
+      return crmAudienceService.fields();
+    },
+    crmAudiencePreview: (_p: unknown, args: { definition: DefinitionInput }, ctx: GraphQLContext) => {
+      requireCrmAudience(ctx);
+      return crmAudienceService.preview(args.definition);
+    },
+    crmAudiencePreviewTable: (_p: unknown, args: { definition: DefinitionInput; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      requireCrmAudience(ctx);
+      return crmAudienceService.previewTable(args.definition, readsContacts(ctx), args.query);
+    },
+    crmAudienceMembersTable: (_p: unknown, args: { list_id: string; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      requireCrmAudience(ctx);
+      return audienceListService.crmMembersTable(args.list_id, readsContacts(ctx), args.query);
+    },
+    crmAudienceCounts: (_p: unknown, args: { list_id: string }, ctx: GraphQLContext) => {
+      requireCrmAudience(ctx);
+      return audienceListService.crmCounts(args.list_id);
+    },
+  },
+  Mutation: {
+    createCrmAudienceList: (_p: unknown, args: { input: CrmAudienceListInput }, ctx: GraphQLContext) => {
+      const user = requireCrmAudience(ctx);
+      return audienceListService.createCrm(args.input, user.id);
+    },
+  },
+};

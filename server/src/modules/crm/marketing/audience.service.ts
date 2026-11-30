@@ -363,15 +363,19 @@ export async function audienceFilter(
   return combineFilters(eligible, { $or: [criteria, { _id: { $in: manualIds } }] });
 }
 
-/** How many people a saved list holds right now — its criteria plus anybody
- * added by hand. A live segment stores no membership, so this is recomputed on
- * every read rather than kept as a column. */
-export async function countAudience(
-  input?: TableQueryInput | null,
-  manualIds?: Types.ObjectId[] | null,
-  excludedIds?: Types.ObjectId[] | null
-): Promise<number> {
-  return UserModel.countDocuments(await audienceFilter(input, manualIds, excludedIds));
+/** Exactly these accounts, minus anybody removed by hand or since closed — what a
+ * list that stores its members holds. */
+export function storedAudienceFilter(ids: Types.ObjectId[], excludedIds?: Types.ObjectId[] | null): BaseFilter {
+  return combineFilters(combineFilters(NOT_DELETED, exclusion(excludedIds)), { _id: { $in: ids } });
+}
+
+/** How many accounts a membership filter holds. */
+export const countMembers = (membership: BaseFilter): Promise<number> => UserModel.countDocuments(membership).exec();
+
+/** The accounts a membership filter holds. */
+export async function memberIdsOf(membership: BaseFilter): Promise<Types.ObjectId[]> {
+  const users = await UserModel.find(membership).select('_id').lean<{ _id: Types.ObjectId }[]>();
+  return users.map((user) => user._id);
 }
 
 /**
@@ -392,19 +396,6 @@ export async function audienceMatchesUser(
   const filter = await audienceFilter(input, manualIds, excludedIds);
   const match = await UserModel.exists({ $and: [filter, { _id: new Types.ObjectId(userId) }] });
   return !!match;
-}
-
-/** Who matches right now — the recipients a campaign or notification sends to.
- * Recomputed per send, so a list built last month reaches this month's people. */
-export async function audienceUserIds(
-  input?: TableQueryInput | null,
-  manualIds?: Types.ObjectId[] | null,
-  excludedIds?: Types.ObjectId[] | null
-): Promise<Types.ObjectId[]> {
-  const users = await UserModel.find(await audienceFilter(input, manualIds, excludedIds)).select(
-    '_id'
-  );
-  return users.map((u: any) => u._id);
 }
 
 /**

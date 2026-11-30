@@ -214,14 +214,25 @@ export const marketingTypeDefs = /* GraphQL */ `
   }
 
   """
-  A saved Target Audience list. It stores the filter CRITERIA, not the people —
-  opening it re-runs them, so the membership and the count are always current
-  rather than a snapshot of the day it was built. People added by hand are
-  unioned on top of whoever the criteria match, and people removed by hand are
-  subtracted from that union.
+  A saved audience list, of Duncit accounts or of CRM leads. A LIVE list stores
+  the filter CRITERIA, not the people — opening it re-runs them, so the
+  membership and the count are always current. A FIXED list holds whoever
+  matched when it was saved, and a GROWING one everybody who ever has. On an
+  IN_APP list people added by hand are unioned on top, and people removed by
+  hand are subtracted; a FIXED list takes neither.
   """
   type AudienceList {
     id: ID!
+    "Who it holds. Lists saved before CRM audiences are IN_APP."
+    kind: AudienceListKind!
+    mode: AudienceListMode!
+    "CRM only."
+    lead_types: [CrmEntityType!]!
+    "CRM only: how the groups below are joined."
+    crm_match: AudienceRuleMatch!
+    crm_groups: [CrmAudienceGroup!]!
+    "FIXED: when its members were taken. GROWING: when new matches were last added. Null on a LIVE list."
+    members_synced_at: String
     name: String!
     description: String!
     owner: String!
@@ -249,6 +260,8 @@ export const marketingTypeDefs = /* GraphQL */ `
     owner_user_id: ID
     filters: [AudienceListFilterInput!]
     search: String
+    "LIVE by default. It cannot be changed later."
+    mode: AudienceListMode
   }
 
   "Somebody who can open the Marketing portal, and so can own a list."
@@ -263,6 +276,28 @@ export const marketingTypeDefs = /* GraphQL */ `
   "Server-side table page for the shared table engine (audienceListsTable)."
   type AudienceListTablePage {
     rows: [AudienceList!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  "One lead a campaign was sent to. The address is masked unless the viewer may read the CRM."
+  type MarketingCampaignRecipient {
+    id: ID!
+    name: String!
+    email: String!
+    lead_type: CrmEntityType!
+    lead_id: ID!
+    "SENDING, SENT, SKIPPED (opted out) or FAILED."
+    status: String!
+    reason: String!
+    opened_at: String
+    clicked_at: String
+    created_at: String!
+  }
+
+  type MarketingCampaignRecipientPage {
+    rows: [MarketingCampaignRecipient!]!
     total: Int!
     page: Int!
     page_size: Int!
@@ -419,8 +454,8 @@ export const marketingTypeDefs = /* GraphQL */ `
     audienceTable(query: TableQueryInput): AudienceTablePage!
     "Dropdown values for the audience filters that are driven by data."
     audienceFilterOptions: AudienceFilterOptions!
-    "Saved Target Audience lists."
-    audienceListsTable(query: TableQueryInput): AudienceListTablePage!
+    "Saved audience lists of one kind. IN_APP when left out."
+    audienceListsTable(query: TableQueryInput, kind: AudienceListKind): AudienceListTablePage!
     """
     Who is in one saved list right now — the criteria re-run, plus everyone
     added by hand. The union is resolved here so a list's detail page can never
@@ -437,8 +472,12 @@ export const marketingTypeDefs = /* GraphQL */ `
     audienceList(id: ID!): AudienceList
     "Everybody who can open this portal — the assignable owners for a list."
     audienceListOwners: [AudienceListOwner!]!
-    "Every saved list, for the audience dropdowns. Each carries its live reach."
-    audienceLists: [AudienceList!]!
+    """
+    Every saved list, for the audience dropdowns. Each carries its live reach.
+    Only IN_APP lists unless kinds names more: a CRM list can be sent an email or
+    a WhatsApp message, and nothing that needs an account.
+    """
+    audienceLists(kinds: [AudienceListKind!]): [AudienceList!]!
     marketingCampaigns: [MarketingCampaign!]!
     "One campaign in full, including its rendered HTML — powers the View dialog."
     marketingCampaign(campaign_id: ID!): MarketingCampaign!
@@ -447,10 +486,17 @@ export const marketingTypeDefs = /* GraphQL */ `
     marketingCampaignsTable(query: TableQueryInput): MarketingCampaignTablePage!
     marketingCampaignPreviewCards(type: MarketingCampaignCardType!): [MarketingCampaignPreviewCard!]!
     renderMarketingCampaign(input: MarketingCampaignPreviewInput!): MarketingCampaignRender!
+    "What happened to each lead a campaign to a CRM audience was sent to. Empty for every other campaign."
+    marketingCampaignRecipientsTable(campaign_id: ID!, query: TableQueryInput): MarketingCampaignRecipientPage!
   }
 
   extend type Mutation {
     createAudienceList(input: AudienceListInput!): AudienceList!
+    """
+    A FIXED copy of a list: whoever it holds right now, for good. The original
+    is left as it is. Works for IN_APP and CRM lists alike.
+    """
+    duplicateAudienceListAsFixed(id: ID!, name: String!): AudienceList!
     """
     Add hand-picked people to a saved list, on top of its criteria. Adding
     somebody already in the list is a no-op, and ids of closed accounts are

@@ -17,6 +17,10 @@ import {
   renderTemplateBody,
 } from '@modules/content/emailTemplate/emailTemplate.service';
 import { emailPreviewVars, sendHtmlEmail } from '@services/email/email.service';
+import { REF_CAMPAIGN } from '@modules/content/mailPreference/preferenceChange';
+import { EmailCampaignRecipientModel, type EmailCampaignRecipientDoc } from './emailCampaignRecipient.model';
+import { maskEmail } from './crmAudience/crmAudience.contact';
+import { releaseFailedLeads, sendToLeads, type LeadSendCounts } from './emailCampaign.leads';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { getMailConfigs, getUrlConfigs } from '@config/url-configs';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
@@ -227,6 +231,8 @@ async function renderCampaign(input: {
   mjml: string;
   card_type?: 'POD' | 'CLUB' | null;
   card_ref_id?: string | null;
+  /** Set when this is the send itself, so the unsubscribe link says which campaign it was in. */
+  campaign_id?: string;
 }) {
   const card = await findPreviewCard(input.card_type, input.card_ref_id);
   // The fragment's own variables first — the logo, the support address, the
@@ -234,7 +240,8 @@ async function renderCampaign(input: {
   // supplies these on every templated send; a campaign does not go through it,
   // so without them the marketing footer renders its own `{{ }}` placeholders
   // as text. `emailPreviewVars` is that exact set, already assembled.
-  const vars = { ...(await emailPreviewVars()), ...(await campaignVars(card)) };
+  const ref = input.campaign_id ? `${REF_CAMPAIGN}:${input.campaign_id}` : undefined;
+  const vars = { ...(await emailPreviewVars({ ref })), ...(await campaignVars(card)) };
   // Wrapped in the MARKETING fragment — the one that carries the unsubscribe
   // line. Campaigns rendered bare, which is the one category where a missing
   // footer is a compliance problem rather than a cosmetic one.
@@ -309,6 +316,53 @@ function chunk<T>(items: T[], size: number) {
   return out;
 }
 
+/** Whether a campaign goes to CRM leads, who are written to one at a time. */
+async function goesToLeads(doc: Pick<IMarketingCampaign, 'audience' | 'audience_list_id'>): Promise<boolean> {
+  if (doc.audience !== 'AUDIENCE_LIST' || !doc.audience_list_id) return false;
+  const { audienceListService } = await import('./audienceList.service');
+  return (await audienceListService.kindOf(String(doc.audience_list_id))) === 'CRM';
+}
+
+async function leadsFor(doc: IMarketingCampaign) {
+  const { audienceListService } = await import('./audienceList.service');
+  return audienceListService.emailLeads(String(doc.audience_list_id));
+}
+
+function finishLeadSend(doc: IMarketingCampaign, counts: LeadSendCounts) {
+  doc.delivery = { accepted: counts.sent, rejected: counts.failed, rejected_addresses: [] };
+  doc.status = counts.sent > 0 ? 'SENT' : 'FAILED';
+  doc.error = counts.sent > 0 ? null : 'No message could be delivered';
+  doc.sent_at = new Date();
+}
+
+/**
+ * Write to every lead of a CRM campaign. Runs on after the request that started
+ * it — one message per lead takes as long as the list is — and again after a
+ * restart, when the recipients already claimed are skipped.
+ */
+async function runLeadSend(doc: IMarketingCampaign, html: string): Promise<void> {
+  try {
+    const leads = await leadsFor(doc);
+    doc.recipient_count = leads.length;
+    // Filled here rather than handed over: a send resumed after a restart has only the stored HTML.
+    const card = await findPreviewCard(doc.card?.type, doc.card?.ref_id);
+    const subject = applyVars(doc.subject, { ...(await emailPreviewVars()), ...(await campaignVars(card)) });
+    const counts = await sendToLeads({ campaign_id: doc.campaign_id, name: doc.name, subject, html }, leads);
+    finishLeadSend(doc, counts);
+  } catch (e) {
+    doc.status = 'FAILED';
+    doc.error = (e instanceof Error && e.message) || 'Campaign send failed';
+  }
+  await doc.save();
+}
+
+/** Start {@link runLeadSend} without holding the caller for it. */
+function startLeadSend(doc: IMarketingCampaign, html: string): void {
+  runLeadSend(doc, html).catch((error) =>
+    logs.server.error('marketing', 'runLeadSend', { error, campaign_id: doc.campaign_id })
+  );
+}
+
 async function sendCampaign(campaign_id: string) {
   const doc = await MarketingCampaignModel.findOne({ campaign_id }).exec();
   if (!doc) throw new GraphQLError('Campaign not found', { extensions: { code: 'NOT_FOUND' } });
@@ -324,9 +378,13 @@ async function sendCampaign(campaign_id: string) {
       mjml: doc.mjml,
       card_type: doc.card?.type ?? null,
       card_ref_id: doc.card?.ref_id ?? null,
+      campaign_id: doc.campaign_id,
     });
     if (rendered.errors.length) throw new Error(rendered.errors.join('; '));
-    const recipients = await recipientsFor(doc.audience, doc.audience_list_id);
+    const toLeads = await goesToLeads(doc);
+    const recipients = toLeads
+      ? (await leadsFor(doc)).map((lead) => lead.email)
+      : await recipientsFor(doc.audience, doc.audience_list_id);
     if (!recipients.length) throw new Error('No recipients found for selected audience');
     const mailConfigs = await getMailConfigs();
     const campaignTo =
@@ -338,6 +396,14 @@ async function sendCampaign(campaign_id: string) {
     const tracked = instrumentCampaignHtml(rendered.html, doc.campaign_id, serverUrl);
     doc.tracked_links = tracked.links.map((link) => ({ ...link, click_count: 0 }));
     doc.tracked_images = tracked.images.map((image) => ({ ...image, load_count: 0 }));
+    if (toLeads) {
+      doc.rendered_html = rendered.html;
+      doc.recipient_count = recipients.length;
+      await doc.save();
+      await releaseFailedLeads(doc.campaign_id);
+      startLeadSend(doc, tracked.html);
+      return toPub(doc);
+    }
     // What the SMTP server accepted and refused at handover. It is the only
     // delivery signal plain SMTP gives us — a later bounce never comes back
     // here, it goes to the envelope sender's mailbox.
@@ -395,6 +461,27 @@ function scheduleDoc(doc: IMarketingCampaign) {
   }, Math.max(0, Math.min(delay, MAX_TIMER_DELAY)));
   timers.set(doc.campaign_id, timer);
 }
+
+const RECIPIENT_TABLE_CONFIG: TableEntityConfig = {
+  searchFields: ['name'],
+  sortFields: {
+    name: 'name',
+    lead_type: 'lead_type',
+    status: 'status',
+    opened_at: 'opened_at',
+    clicked_at: 'clicked_at',
+    created_at: 'created_at',
+  },
+  filterFields: {
+    name: { type: 'string' },
+    lead_type: { type: 'enum' },
+    status: { type: 'enum' },
+    opened_at: { type: 'date' },
+    clicked_at: { type: 'date' },
+    created_at: { type: 'date' },
+  },
+  defaultSort: { created_at: -1 },
+};
 
 /** Allowlists for the shared table engine (marketingCampaignsTable — DUNCIT TABLE CONTRACT v1). */
 const MARKETING_TABLE_CONFIG: TableEntityConfig = {
@@ -534,5 +621,46 @@ export const marketingService = {
   async resumeSchedules() {
     const docs = await MarketingCampaignModel.find({ status: 'SCHEDULED' }).exec();
     docs.forEach(scheduleDoc);
+    // A send to CRM leads that a restart cut short carries on where it stopped.
+    const sending = await MarketingCampaignModel.find({ status: 'SENDING', audience: 'AUDIENCE_LIST' }).exec();
+    const { serverUrl } = await getUrlConfigs();
+    for (const doc of sending) {
+      if (doc.rendered_html && (await goesToLeads(doc))) {
+        startLeadSend(doc, instrumentCampaignHtml(doc.rendered_html, doc.campaign_id, serverUrl).html);
+      }
+    }
+  },
+
+  /** The list a campaign goes to, when it goes to one — who may send it depends on what the list holds. */
+  async audienceListId(campaignId: string): Promise<string | null> {
+    const doc = await MarketingCampaignModel.findOne({ campaign_id: campaignId }).select('audience_list_id').lean();
+    return doc?.audience_list_id ? String(doc.audience_list_id) : null;
+  },
+
+  /** What happened to each lead a CRM campaign was sent to. Empty for every other campaign. */
+  async recipientsTable(campaignId: string, full: boolean, input?: TableQueryInput | null) {
+    const { docs, total, page, page_size } = await runTableQuery<EmailCampaignRecipientDoc>(
+      EmailCampaignRecipientModel,
+      { campaign_id: campaignId },
+      input,
+      RECIPIENT_TABLE_CONFIG
+    );
+    return {
+      rows: docs.map((row) => ({
+        id: String(row._id),
+        name: row.name ?? '',
+        email: full ? row.email : maskEmail(row.email),
+        lead_type: row.lead_type,
+        lead_id: String(row.lead_id),
+        status: row.status,
+        reason: row.reason ?? '',
+        opened_at: row.opened_at?.toISOString() ?? null,
+        clicked_at: row.clicked_at?.toISOString() ?? null,
+        created_at: row.created_at.toISOString(),
+      })),
+      total,
+      page,
+      page_size,
+    };
   },
 };

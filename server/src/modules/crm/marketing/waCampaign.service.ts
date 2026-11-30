@@ -34,6 +34,7 @@ import { getWaPricing, WaPricingModel, type IWaPricing } from './waPricing.model
 import { resolveCampaign, sendExtras } from './waCampaign.template';
 import { waDashboard, type WaDashboardRange } from './waCampaign.dashboard';
 import { WaCampaignNameModel } from './waCampaignName.model';
+import { maskPhone } from './crmAudience/crmAudience.contact';
 import {
   WaCampaignRecipientModel,
   type WaRecipientStatus,
@@ -44,6 +45,7 @@ import {
   destinationFor,
   fillParams,
   manualUsers,
+  leadUsersByRef,
   recipientUsers,
   searchReachableUsers,
   userNameFor,
@@ -185,10 +187,21 @@ const RECIPIENT_TABLE_CONFIG: TableEntityConfig = {
   defaultSort: { created_at: 1 },
 };
 
-const toRecipient = (doc: any) => ({
+/** The same table for a seat that does not see a lead's number: it cannot be looked up by one either. */
+const MASKED_RECIPIENT_TABLE_CONFIG: TableEntityConfig = {
+  ...RECIPIENT_TABLE_CONFIG,
+  searchFields: RECIPIENT_TABLE_CONFIG.searchFields.filter((field) => field !== 'destination'),
+  sortFields: Object.fromEntries(Object.entries(RECIPIENT_TABLE_CONFIG.sortFields).filter(([field]) => field !== 'destination')),
+};
+
+/** The number a row went to, hidden when it is a lead's and the reader may not read the CRM. */
+const destinationOf = (row: any, full: boolean): string =>
+  row.lead_id && !full ? maskPhone(row.destination ?? '') : (row.destination ?? '');
+
+const toRecipient = (doc: any, full: boolean) => ({
   id: String(doc._id),
   name: doc.name ?? '',
-  destination: doc.destination ?? '',
+  destination: destinationOf(doc, full),
   status: doc.status,
   reason: doc.reason ?? '',
   submitted_message_id: doc.submitted_message_id ?? '',
@@ -353,6 +366,9 @@ const scopeOf = (doc: any): RecipientScope => ({
 interface RecipientRow {
   campaign_id: string;
   user_id: unknown;
+  /** The CRM lead it went to, for a send to a CRM audience. */
+  lead_type: string | null;
+  lead_id: unknown;
   name: string;
   destination: string;
   status: WaRecipientStatus;
@@ -384,10 +400,15 @@ interface DeliverOptions {
   seen?: ReadonlySet<string>;
 }
 
-async function deliver(doc: any, user: Record<string, any>, opts: DeliverOptions = {}): Promise<RecipientRow> {
+/** One person or lead, in the slice of a user document a send reads. */
+type DeliverTarget = Parameters<typeof destinationFor>[0];
+
+async function deliver(doc: any, user: DeliverTarget, opts: DeliverOptions = {}): Promise<RecipientRow> {
   const base = {
     campaign_id: doc.campaign_id,
     user_id: user._id ?? null,
+    lead_type: user.lead?.type ?? null,
+    lead_id: user.lead?.id ?? null,
     name: userNameFor(user),
     destination: destinationFor(user),
     submitted_message_id: '',
@@ -539,9 +560,12 @@ async function refreshCounters(doc: any) {
   await doc.save();
 }
 
-/** A recipient row's identity for a retry: the account it belongs to, or — for
- * a typed-in contact, which has no account — the number itself. */
-const retryKey = (row: any) => String(row.user_id ?? '') || `#${row.destination ?? ''}`;
+/** A recipient row's identity for a retry: the account or the lead it belongs to,
+ * or — for a typed-in contact, which is neither — the number itself. */
+const retryKey = (row: { lead_id?: unknown; user_id?: unknown; destination?: string | null }) => {
+  if (row.lead_id) return `lead:${String(row.lead_id)}`;
+  return String(row.user_id ?? '') || `#${row.destination ?? ''}`;
+};
 
 /**
  * Who a retry re-attempts against, keyed the same way the rows are. Accounts
@@ -552,10 +576,16 @@ const retryKey = (row: any) => String(row.user_id ?? '') || `#${row.destination 
 async function retryTargets(doc: any, rows: readonly any[]) {
   if (doc.audience === 'MANUAL_NUMBERS') {
     const users = manualUsers(doc.contacts ?? []);
-    return new Map(users.map((user) => [`#${destinationFor(user)}`, user as Record<string, any>]));
+    return new Map(users.map((user): [string, DeliverTarget] => [`#${destinationFor(user)}`, user]));
   }
-  const users = await usersByIds(rows.map((row) => row.user_id).filter(Boolean));
-  return new Map(users.map((user: any) => [String(user._id), user as Record<string, any>]));
+  const leadRows = rows.filter((row) => row.lead_id);
+  const [users, leads] = await Promise.all([
+    usersByIds(rows.map((row) => row.user_id).filter(Boolean)),
+    leadUsersByRef(leadRows.map((row) => ({ lead_type: row.lead_type, lead_id: row.lead_id }))),
+  ]);
+  const targets = new Map<string, DeliverTarget>(users.map((user) => [String(user._id), user]));
+  for (const lead of leads) targets.set(`lead:${String(lead.lead.id)}`, lead);
+  return targets;
 }
 
 /**
@@ -740,7 +770,7 @@ export const waCampaignService = {
    * caps a page at 100 and a send is not: paging a 20,000-person campaign
    * through the client to make a spreadsheet is 200 round trips for one file.
    */
-  async recipientsCsv(campaignId: string) {
+  async recipientsCsv(campaignId: string, full = true) {
     const rows = await WaCampaignRecipientModel.find({ campaign_id: campaignId })
       .sort({ created_at: 1 })
       .lean()
@@ -748,7 +778,7 @@ export const waCampaignService = {
     const lines = rows.map((row: any) =>
       [
         row.name,
-        row.destination,
+        destinationOf(row, full),
         row.status,
         row.reason,
         (row.template_params ?? []).join(' | '),
@@ -763,14 +793,23 @@ export const waCampaignService = {
   },
 
   /** Who the send reached and who it did not, one row per person. */
-  async recipients(campaignId: string, input?: TableQueryInput | null) {
+  async recipients(campaignId: string, input?: TableQueryInput | null, full = true) {
     const { docs, total, page, page_size } = await runTableQuery<any>(
       WaCampaignRecipientModel,
       { campaign_id: campaignId },
       input,
-      RECIPIENT_TABLE_CONFIG
+      full ? RECIPIENT_TABLE_CONFIG : MASKED_RECIPIENT_TABLE_CONFIG
     );
-    return { rows: docs.map(toRecipient), total, page, page_size };
+    return { rows: docs.map((row) => toRecipient(row, full)), total, page, page_size };
+  },
+
+  /** Whether this campaign goes, or went, to CRM leads — who may work with it depends on that. */
+  async wentToLeads(campaignId: string): Promise<boolean> {
+    const doc = await WaCampaignModel.findOne({ campaign_id: campaignId }).select('audience_list_id').lean<{ audience_list_id?: unknown }>();
+    const { audienceListService } = await import('./audienceList.service');
+    if (doc?.audience_list_id && (await audienceListService.kindOf(String(doc.audience_list_id))) === 'CRM') return true;
+    // The list may be gone since: the rows still say who they were.
+    return Boolean(await WaCampaignRecipientModel.exists({ campaign_id: campaignId, lead_id: { $ne: null } }));
   },
 
   /**

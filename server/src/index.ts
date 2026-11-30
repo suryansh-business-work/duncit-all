@@ -75,6 +75,7 @@ import { buildGmailOAuthRouter } from '@modules/platform/mailAutomation/mailAuto
 import { buildAutomationRouter } from '@modules/ai/automation/automation.router';
 import { startAutomationScheduler } from '@modules/ai/automation/automation.scheduler';
 import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach.runner';
+import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
 import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
 import { buildSocialOAuthRouter } from '@modules/crm/marketing/social/social.router';
@@ -105,6 +106,7 @@ import {
   surfaceFromOrigin,
   withEmailSource,
 } from '@modules/content/emailLog/emailLog.service';
+import { platformFromRequest } from '@modules/access/user/user.activity';
 import { rbacService } from '@modules/access/role/rbac.service';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { occasionService } from '@modules/crm/marketing/occasions/occasion.service';
@@ -774,6 +776,8 @@ async function bootstrap() {
   startAutomationScheduler();
   // Marketing › Outreach: walk due sequence enrollments every five minutes.
   startOutreachScheduler();
+  // Growing audience lists: new matches join every hour.
+  startAudienceListScheduler();
   // CRM WhatsApp: send running bulk messages one at a time within their limits,
   // watch the linked number and read its new messages every minute.
   startWaLeadSchedulers();
@@ -1061,7 +1065,7 @@ async function bootstrap() {
     // no request to thread it from; anything outside a request is SERVER, which
     // is exactly what it is.
     (req, _res, next) => {
-      withEmailSource(surfaceFromOrigin(req.headers.origin), next);
+      withEmailSource(surfaceFromOrigin(req.headers.origin, platformFromRequest(req)), next);
     },
     expressMiddleware(apollo, { context: buildContext })
   );

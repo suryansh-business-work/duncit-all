@@ -1,4 +1,5 @@
 import { Schema, model, InferSchemaType, type Types } from 'mongoose';
+import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
 
 /** What happened to one person in a send. SKIPPED means nothing was attempted
  * (no usable number, or a template variable was empty for them) — nobody was
@@ -17,6 +18,9 @@ const waCampaignRecipientSchema = new Schema(
   {
     campaign_id: { type: String, required: true, index: true },
     user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    /** The CRM lead it went to, for a send to a CRM audience. */
+    lead_type: { type: String, enum: [...CRM_LEAD_ENTITY_TYPES, null], default: null },
+    lead_id: { type: Schema.Types.ObjectId, default: null },
     name: { type: String, default: '', trim: true },
     /** Country code + number, exactly as AiSensy was given it. */
     destination: { type: String, default: '', trim: true },
@@ -37,6 +41,8 @@ const waCampaignRecipientSchema = new Schema(
 
 waCampaignRecipientSchema.index({ campaign_id: 1, status: 1 });
 waCampaignRecipientSchema.index({ campaign_id: 1, created_at: 1 });
+// "Was this lead ever sent a WhatsApp campaign?" Sparse: only lead sends carry one.
+waCampaignRecipientSchema.index({ lead_id: 1, status: 1, created_at: -1 }, { sparse: true });
 // The weekly marketing cap counts a number's recent sends across campaigns.
 waCampaignRecipientSchema.index({ destination: 1, status: 1, created_at: -1 });
 

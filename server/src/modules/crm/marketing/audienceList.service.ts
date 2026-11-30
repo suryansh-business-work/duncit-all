@@ -1,17 +1,23 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
-import { AudienceListModel } from './audienceList.model';
+import { AudienceListModel, type IAudienceList } from './audienceList.model';
 import {
   audienceFilter,
   audienceMatchesUser,
   audienceTablePage,
-  audienceUserIds,
-  countAudience,
+  countMembers,
+  memberIdsOf,
   notInAudience,
+  storedAudienceFilter,
 } from './audience.service';
+import { audienceMemberService, type MemberRef } from './audienceMember.service';
+import { crmAudienceService } from './crmAudience/crmAudience.service';
+import { AUDIENCE_MODES, type AudienceKind, type AudienceMode } from './crmAudience/crmAudience.types';
+import type { DefinitionInput } from './crmAudience/crmAudience.validate';
 import { UserModel } from '@modules/access/user/user.model';
 import { PORTAL_ROLE_REQUIREMENTS } from '@modules/portals';
-import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { logs } from '@observability/log';
+import { runTableQuery, type TableEntityConfig, type TableFilterOp, type TableQueryInput } from '@utils/table-query';
 
 const LIST_TABLE_CONFIG: TableEntityConfig = {
   searchFields: ['name', 'description', 'owner'],
@@ -20,10 +26,13 @@ const LIST_TABLE_CONFIG: TableEntityConfig = {
     owner: 'owner',
     created_at: 'created_at',
     updated_at: 'updated_at',
+    mode: 'mode',
   },
   filterFields: {
     name: { type: 'string' },
     owner: { type: 'string' },
+    mode: { type: 'enum' },
+    lead_types: { type: 'enum' },
     created_at: { type: 'date' },
   },
   defaultSort: { created_at: -1 },
@@ -36,6 +45,16 @@ export interface AudienceListInput {
   owner_user_id?: string | null;
   filters?: { field: string; op: string; value?: string | null; values?: string[] | null }[] | null;
   search?: string | null;
+  mode?: string | null;
+}
+
+export interface CrmAudienceListInput {
+  name: string;
+  description?: string | null;
+  owner: string;
+  owner_user_id?: string | null;
+  mode?: string | null;
+  definition: DefinitionInput;
 }
 
 /** A usable ObjectId, or null — a malformed id is never persisted. */
@@ -54,34 +73,114 @@ const bad = (message: string) =>
  * conversion is a stored null `value` back to `undefined`, which is what the
  * shared filter engine treats as "not supplied".
  */
-const toQueryInput = (doc: any): TableQueryInput => ({
+const toQueryInput = (doc: IAudienceList): TableQueryInput => ({
   search: doc.search,
-  filters: doc.filters.map((f: any) => ({
+  filters: doc.filters.map((f) => ({
     field: f.field,
-    op: f.op,
+    // Stored as the API took it; the filter engine drops an op it does not know.
+    op: f.op as TableFilterOp,
     value: f.value ?? undefined,
     values: f.values,
   })),
 });
 
 /** The people this list holds by hand, as ids the audience filter can use. */
-const manualIds = (doc: any): Types.ObjectId[] => doc.manual_user_ids ?? [];
+const manualIds = (doc: IAudienceList): Types.ObjectId[] => doc.manual_user_ids ?? [];
 
 /** The people taken out of this list by hand, subtracted from the union. */
-const excludedIds = (doc: any): Types.ObjectId[] => doc.excluded_user_ids ?? [];
+const excludedIds = (doc: IAudienceList): Types.ObjectId[] => doc.excluded_user_ids ?? [];
 
-/** Every id argument `audienceFilter` takes for one list, in one place — the
- * count, the members page, the send list and the popup check all read the same
- * membership, so none of them can forget the subtraction. */
-const membershipOf = (doc: any) => [toQueryInput(doc), manualIds(doc), excludedIds(doc)] as const;
+/** How old a GROWING list's stored members may be before a read adds new matches. */
+const SYNC_AFTER_MS = 10 * 60 * 1000;
 
-const toPub = (doc: any, memberCount: number) => ({
+/** Lists saved before CRM audiences carry no kind, and are IN_APP. */
+function ofKinds(kinds: readonly AudienceKind[]): Record<string, unknown> {
+  if (kinds.includes('IN_APP')) return kinds.includes('CRM') ? {} : { kind: { $ne: 'CRM' } };
+  // No kind at all is no list: a seat that may not see CRM lists is left with none when it asks for those alone.
+  return kinds.length > 0 ? { kind: 'CRM' } : { _id: { $in: [] } };
+}
+
+const modeOf = (doc: IAudienceList): AudienceMode => doc.mode ?? 'LIVE';
+const kindOf = (doc: IAudienceList): AudienceKind => doc.kind ?? 'IN_APP';
+
+/** Who the filters of a list match right now, whatever it stores. */
+async function matchesNow(doc: IAudienceList): Promise<MemberRef[]> {
+  if (kindOf(doc) === 'CRM') return crmAudienceService.matches(doc);
+  const ids = await memberIdsOf(await audienceFilter(toQueryInput(doc), manualIds(doc), excludedIds(doc)));
+  return ids.map((entity_id) => ({ entity_type: 'USER' as const, entity_id }));
+}
+
+/** Store whoever matches now, and when. Members already stored stay. */
+async function storeMatches(doc: IAudienceList): Promise<void> {
+  await audienceMemberService.add(doc._id, await matchesNow(doc));
+  const synced = new Date();
+  await AudienceListModel.updateOne({ _id: doc._id }, { $set: { members_synced_at: synced } }, { timestamps: false });
+  doc.members_synced_at = synced;
+}
+
+/** Add a GROWING list's new matches when its stored members are old, or always when `now`. */
+async function grow(doc: IAudienceList, now = false): Promise<void> {
+  if (modeOf(doc) !== 'GROWING') return;
+  const age = doc.members_synced_at ? Date.now() - doc.members_synced_at.getTime() : Infinity;
+  if (now || age > SYNC_AFTER_MS) await storeMatches(doc);
+}
+
+/**
+ * The accounts an IN_APP list holds, as one filter — the count, the members
+ * page, the send list and the popup check all read the same membership, so none
+ * of them can forget the subtraction or the mode.
+ */
+async function membershipFilter(doc: IAudienceList) {
+  if (modeOf(doc) === 'LIVE') return audienceFilter(toQueryInput(doc), manualIds(doc), excludedIds(doc));
+  await grow(doc);
+  const stored = await audienceMemberService.ids(doc._id, 'USER');
+  // A FIXED list takes nobody by hand, before or after.
+  if (modeOf(doc) === 'FIXED') return storedAudienceFilter(stored);
+  return storedAudienceFilter([...stored, ...manualIds(doc)], excludedIds(doc));
+}
+
+/** A CRM list, refreshed if it grows. */
+async function crmList(doc: IAudienceList, now = false) {
+  await grow(doc, now);
+  return doc;
+}
+
+const sizeOf = async (doc: IAudienceList): Promise<number> =>
+  kindOf(doc) === 'CRM' ? crmAudienceService.size(await crmList(doc)) : countMembers(await membershipFilter(doc));
+
+/** The accounts' side of a list: refused on one that holds leads. */
+function assertInApp(doc: IAudienceList) {
+  if (kindOf(doc) === 'CRM') throw bad('This list holds CRM leads, who have no Duncit account');
+}
+
+function assertChangeable(doc: IAudienceList) {
+  if (modeOf(doc) === 'FIXED') throw bad('A fixed list never changes: nobody can be added or removed');
+}
+
+function cleanMode(raw?: string | null): AudienceMode {
+  const picked = AUDIENCE_MODES.find((mode) => mode === (raw ?? 'LIVE'));
+  if (!picked) throw bad('Pick how the list updates');
+  return picked;
+}
+
+const toGroup = (group: IAudienceList['crm_groups'][number]) => ({
+  match: group.match,
+  rules: group.rules.map(({ field, op, value, values }) => ({ field, op, value, values })),
+});
+
+const toPub = (doc: IAudienceList, memberCount: number) => ({
   id: String(doc._id),
+  kind: kindOf(doc),
+  mode: modeOf(doc),
+  lead_types: doc.lead_types ?? [],
+  crm_match: doc.crm_match ?? 'ALL',
+  crm_groups: (doc.crm_groups ?? []).map(toGroup),
+  members_synced_at: doc.members_synced_at?.toISOString() ?? null,
   name: doc.name,
   description: doc.description,
   owner: doc.owner,
   owner_user_id: doc.owner_user_id ? String(doc.owner_user_id) : null,
-  filters: doc.filters.map((f: any) => ({
+  filters: doc.filters.map((f) => ({
     field: f.field,
     op: f.op,
     value: f.value,
@@ -100,11 +199,18 @@ function assertInput(input: AudienceListInput) {
   if (!input.owner.trim()) throw bad('List owner is required');
 }
 
+/** The size shown beside a list among others: one that cannot be counted shows none, and is logged. */
+const sizeInList = (doc: IAudienceList): Promise<number> =>
+  sizeOf(doc).catch((error) => {
+    logs.server.error('audienceList', 'size', { error, list_id: String(doc._id) });
+    return 0;
+  });
+
 /** Counting is one query per list. The lists page is small (a page of 25), but
  * this is the thing to revisit first if it ever gets big. */
-const withCounts = (docs: any[]) =>
+const withCounts = (docs: readonly IAudienceList[]) =>
   Promise.all(
-    docs.map(async (doc) => toPub(doc, await countAudience(...membershipOf(doc))))
+    docs.map(async (doc) => toPub(doc, await sizeInList(doc)))
   );
 
 /** The list, or a NOT_FOUND. `matchesUser` deliberately does not use it: a
@@ -141,20 +247,40 @@ export const audienceListService = {
     }));
   },
 
-  /** Every saved list, newest first — the audience dropdowns are short lists,
-   * so they take the whole set rather than a page. */
-  async list() {
-    const docs = await AudienceListModel.find().sort({ created_at: -1 });
+  /** Every saved list of these kinds, newest first — the audience dropdowns are
+   * short lists, so they take the whole set rather than a page. */
+  async list(kinds: readonly AudienceKind[] = ['IN_APP']) {
+    const docs = await AudienceListModel.find(ofKinds(kinds)).sort({ created_at: -1 });
     return withCounts(docs);
   },
 
+  /** What a list holds, or null when there is no such list. */
+  async kindOf(id: string): Promise<AudienceKind | null> {
+    if (!Types.ObjectId.isValid(id)) return null;
+    const doc = await AudienceListModel.findById(id).select('kind').lean<{ kind?: AudienceKind | null }>();
+    return doc ? (doc.kind ?? 'IN_APP') : null;
+  },
+
   /**
-   * Who is in a saved list right now. Recomputed on every send: the list stores
-   * criteria, so a campaign built last month reaches this month's matches.
+   * Who is in a saved list right now. Recomputed on every send: a LIVE list
+   * stores criteria, so a campaign built last month reaches this month's
+   * matches. Refused on a list of CRM leads: there are no accounts in it.
    */
   async memberIds(id: string) {
     const doc = await loadList(id);
-    return audienceUserIds(...membershipOf(doc));
+    assertInApp(doc);
+    await grow(doc, true);
+    return memberIdsOf(await membershipFilter(doc));
+  },
+
+  /** The addresses an email to a CRM list goes to, one per lead. */
+  async emailLeads(id: string) {
+    return crmAudienceService.emailLeads(await crmList(await loadList(id), true));
+  },
+
+  /** The numbers a WhatsApp message to a CRM list goes to, one per lead. */
+  async numberLeads(id: string) {
+    return crmAudienceService.numberLeads(await crmList(await loadList(id), true));
   },
 
   /**
@@ -165,14 +291,23 @@ export const audienceListService = {
   async matchesUser(id: string, userId: string) {
     if (!Types.ObjectId.isValid(id)) return false;
     const doc = await AudienceListModel.findById(id);
-    if (!doc) return false;
-    return audienceMatchesUser(toQueryInput(doc), userId, manualIds(doc), excludedIds(doc));
+    if (!doc || kindOf(doc) === 'CRM' || !Types.ObjectId.isValid(userId)) return false;
+    if (modeOf(doc) === 'LIVE') {
+      return audienceMatchesUser(toQueryInput(doc), userId, manualIds(doc), excludedIds(doc));
+    }
+    // Asked on every app launch, so one index read rather than the whole list.
+    await grow(doc);
+    const user = new Types.ObjectId(userId);
+    if (await audienceMemberService.holds(doc._id, 'USER', user)) {
+      return modeOf(doc) === 'FIXED' || !excludedIds(doc).some((out) => out.equals(user));
+    }
+    return modeOf(doc) === 'GROWING' && manualIds(doc).some((added) => added.equals(user));
   },
 
-  async table(input?: TableQueryInput | null) {
-    const { docs, total, page, page_size } = await runTableQuery<any>(
+  async table(input?: TableQueryInput | null, kind: AudienceKind = 'IN_APP') {
+    const { docs, total, page, page_size } = await runTableQuery<IAudienceList>(
       AudienceListModel,
-      {},
+      ofKinds([kind]),
       input,
       LIST_TABLE_CONFIG
     );
@@ -183,7 +318,7 @@ export const audienceListService = {
     if (!Types.ObjectId.isValid(id)) return null;
     const doc = await AudienceListModel.findById(id);
     if (!doc) return null;
-    return toPub(doc, await countAudience(...membershipOf(doc)));
+    return toPub(doc, await sizeOf(doc));
   },
 
   /**
@@ -194,7 +329,18 @@ export const audienceListService = {
    */
   async membersTable(listId: string, input?: TableQueryInput | null) {
     const doc = await loadList(listId);
-    return audienceTablePage(await audienceFilter(...membershipOf(doc)), input);
+    assertInApp(doc);
+    return audienceTablePage(await membershipFilter(doc), input);
+  },
+
+  /** The leads a CRM list holds now. */
+  async crmMembersTable(listId: string, full: boolean, input?: TableQueryInput | null) {
+    return crmAudienceService.membersTable(await crmList(await loadList(listId)), full, input);
+  },
+
+  /** How big a CRM list is, and how many of it can be written to. */
+  async crmCounts(listId: string) {
+    return crmAudienceService.counts(await crmList(await loadList(listId)));
   },
 
   /**
@@ -205,7 +351,8 @@ export const audienceListService = {
    */
   async candidatesTable(listId: string, input?: TableQueryInput | null) {
     const doc = await loadList(listId);
-    return audienceTablePage(notInAudience(await audienceFilter(...membershipOf(doc))), input);
+    assertInApp(doc);
+    return audienceTablePage(notInAudience(await membershipFilter(doc)), input);
   },
 
   async create(input: AudienceListInput, createdBy?: string | null) {
@@ -217,9 +364,86 @@ export const audienceListService = {
       owner_user_id: toObjectId(input.owner_user_id),
       filters: input.filters ?? [],
       search: input.search?.trim() ?? '',
+      mode: cleanMode(input.mode),
       created_by: toObjectId(createdBy),
     });
-    return toPub(doc, await countAudience(...membershipOf(doc)));
+    if (modeOf(doc) !== 'LIVE') await storeMatches(doc);
+    return toPub(doc, await sizeOf(doc));
+  },
+
+  /** Save a list of CRM leads. */
+  async createCrm(input: CrmAudienceListInput, createdBy?: string | null) {
+    assertInput(input);
+    const mode = cleanMode(input.mode);
+    const definition = await crmAudienceService.clean(input.definition);
+    const doc = await AudienceListModel.create({
+      kind: 'CRM',
+      mode,
+      name: input.name.trim(),
+      description: input.description?.trim() ?? '',
+      owner: input.owner.trim(),
+      owner_user_id: toObjectId(input.owner_user_id),
+      lead_types: definition.lead_types,
+      crm_match: definition.match,
+      crm_groups: definition.groups,
+      created_by: toObjectId(createdBy),
+    });
+    if (mode !== 'LIVE') await storeMatches(doc);
+    return toPub(doc, await sizeOf(doc));
+  },
+
+  /**
+   * A FIXED copy of a list: whoever it holds at this moment, hand-picked people
+   * included and removed ones left out. It keeps the filters as the record of
+   * how it was built; nothing re-runs them.
+   */
+  async duplicateAsFixed(id: string, name: string, createdBy?: string | null) {
+    const source = await loadList(id);
+    const title = name.trim();
+    if (!title) throw bad('List name is required');
+    await grow(source, true);
+    const members: MemberRef[] =
+      kindOf(source) === 'CRM'
+        ? await crmAudienceService.members(source)
+        : (await memberIdsOf(await membershipFilter(source))).map((entity_id) => ({ entity_type: 'USER' as const, entity_id }));
+    const copy = await AudienceListModel.create({
+      kind: kindOf(source),
+      mode: 'FIXED',
+      name: title,
+      description: source.description,
+      owner: source.owner,
+      owner_user_id: source.owner_user_id,
+      filters: source.filters,
+      search: source.search,
+      lead_types: source.lead_types,
+      crm_match: source.crm_match,
+      crm_groups: source.crm_groups,
+      members_synced_at: new Date(),
+      created_by: toObjectId(createdBy),
+    });
+    await audienceMemberService.add(copy._id, members);
+    return toPub(copy, await sizeOf(copy));
+  },
+
+  /** Say on every list saved before kinds and modes what it always was, so both can be filtered by. Idempotent. */
+  async backfill(): Promise<void> {
+    await AudienceListModel.updateMany({ kind: { $exists: false } }, { $set: { kind: 'IN_APP' } }, { timestamps: false });
+    await AudienceListModel.updateMany({ mode: { $exists: false } }, { $set: { mode: 'LIVE' } }, { timestamps: false });
+  },
+
+  /** Add every GROWING list's new matches — the hourly job behind a list nobody opens. How many grew. */
+  async growAll(): Promise<number> {
+    const docs = await AudienceListModel.find({ mode: 'GROWING' });
+    let grown = 0;
+    for (const doc of docs) {
+      try {
+        await storeMatches(doc);
+        grown += 1;
+      } catch (error) {
+        logs.server.error('audienceList', 'grow', { error, list_id: String(doc._id) });
+      }
+    }
+    return grown;
   },
 
   /**
@@ -233,7 +457,9 @@ export const audienceListService = {
    * exclusion, or the list would accept the add and still not hold them.
    */
   async addMembers(id: string, userIds: string[]) {
-    if (!Types.ObjectId.isValid(id)) throw notFound();
+    const list = await loadList(id);
+    assertInApp(list);
+    assertChangeable(list);
     const candidates = userIds.filter((raw) => Types.ObjectId.isValid(raw));
     if (candidates.length === 0) throw bad('Select at least one person to add');
 
@@ -250,7 +476,7 @@ export const audienceListService = {
       { new: true }
     );
     if (!doc) throw notFound();
-    return toPub(doc, await countAudience(...membershipOf(doc)));
+    return toPub(doc, await sizeOf(doc));
   },
 
   /**
@@ -266,8 +492,10 @@ export const audienceListService = {
    * asked for them to be out, and they are.
    */
   async removeMember(id: string, userId: string) {
-    if (!Types.ObjectId.isValid(id)) throw notFound();
+    const list = await loadList(id);
     if (!Types.ObjectId.isValid(userId)) throw bad('That is not a person we can remove');
+    assertInApp(list);
+    assertChangeable(list);
 
     const memberId = new Types.ObjectId(userId);
     const doc = await AudienceListModel.findByIdAndUpdate(
@@ -276,13 +504,14 @@ export const audienceListService = {
       { new: true }
     );
     if (!doc) throw notFound();
-    return toPub(doc, await countAudience(...membershipOf(doc)));
+    return toPub(doc, await sizeOf(doc));
   },
 
   async remove(id: string) {
     if (!Types.ObjectId.isValid(id)) throw notFound();
     const deleted = await AudienceListModel.findByIdAndDelete(id);
     if (!deleted) throw notFound();
+    await audienceMemberService.clear(deleted._id);
     return true;
   },
 };

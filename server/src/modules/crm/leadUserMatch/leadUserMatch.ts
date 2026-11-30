@@ -158,14 +158,22 @@ export function splitPlatformFilter(input: TableQueryInput | null | undefined): 
 }
 
 /**
- * The lead filter for "matched to an account that uses any of these
- * platforms". Read lead-first: the collection's own contact values, then one
- * indexed user query over just those values — it grows with the leads, never
- * with every account on Duncit.
+ * The lead filter for "matched to an account that uses any of these platforms".
  */
-export async function leadPlatformFilter(
+export const leadPlatformFilter = (
   LeadModel: Pick<Model<unknown>, 'distinct'>,
   platforms: readonly UserPlatform[],
+): Promise<Record<string, unknown>> => leadMemberFilter(LeadModel, { 'activity.platforms': { $in: platforms } });
+
+/**
+ * The lead filter for "matched to an account that also satisfies this". Read
+ * lead-first: the collection's own contact values, then one indexed user query
+ * over just those values — it grows with the leads, never with every account
+ * on Duncit.
+ */
+export async function leadMemberFilter(
+  LeadModel: Pick<Model<unknown>, 'distinct'>,
+  account: Record<string, unknown> = {},
 ): Promise<Record<string, unknown>> {
   const [emails, mobiles, whatsapps] = await Promise.all([
     LeadModel.distinct('contacts.email'),
@@ -177,7 +185,7 @@ export async function leadPlatformFilter(
   const users =
     or.length === 0
       ? []
-      : await UserModel.find({ $or: or, 'metadata.deleted_at': null, 'activity.platforms': { $in: platforms } })
+      : await UserModel.find({ $and: [{ $or: or }, { 'metadata.deleted_at': null }, account] })
           .select('auth.email auth.phone.number')
           .lean<UserRow[]>();
   const userEmails = users.map((user) => user.auth?.email).filter((value): value is string => Boolean(value));
@@ -187,6 +195,6 @@ export async function leadPlatformFilter(
   if (userPhones.length > 0) {
     match.push({ 'contacts.mobile_number': { $in: userPhones } }, { 'contacts.whatsapp_number': { $in: userPhones } });
   }
-  // No account on those platforms: a filter that matches no lead, not "no filter".
+  // No such account: a filter that matches no lead, not "no filter".
   return match.length > 0 ? { $or: match } : { _id: { $in: [] } };
 }

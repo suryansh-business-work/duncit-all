@@ -2,6 +2,9 @@ import { Router } from 'express';
 import { TRACKING_PIXEL, campaignTrackingService } from './tracking.service';
 import { logs } from '@observability/log';
 
+/** A CRM recipient's links carry their own key; everybody else's carry none. */
+const keyOf = (raw: unknown): string | undefined => (typeof raw === 'string' && raw.length <= 64 ? raw : undefined);
+
 /**
  * Public campaign-tracking endpoints, hit by mail clients rather than by our
  * own apps: no auth, no CORS, and never an error page — a broken pixel or a
@@ -15,7 +18,7 @@ export function buildCampaignTrackingRouter() {
   // are being counted, which is not the pixel's business to announce.
   router.get('/o/:campaignId', async (req, res) => {
     try {
-      await campaignTrackingService.recordOpen(String(req.params.campaignId));
+      await campaignTrackingService.recordOpen(String(req.params.campaignId), new Date(), keyOf(req.query.r));
     } catch (error) {
       logs.server.error('campaignTracking', 'recordOpen', { error });
     }
@@ -34,7 +37,7 @@ export function buildCampaignTrackingRouter() {
   // the email we sent.
   router.get('/c/:campaignId/:index', async (req, res) => {
     const index = Number.parseInt(String(req.params.index), 10);
-    const url = await campaignTrackingService.resolveClick(String(req.params.campaignId), index);
+    const url = await campaignTrackingService.resolveClick(String(req.params.campaignId), index, new Date(), keyOf(req.query.r));
     if (!url) {
       res.status(404).type('text/plain').send('This link has expired.');
       return;
@@ -50,7 +53,7 @@ export function buildCampaignTrackingRouter() {
     const index = Number.parseInt(String(req.params.index), 10);
     let url: string | null = null;
     try {
-      url = await campaignTrackingService.recordImageLoad(String(req.params.campaignId), index);
+      url = await campaignTrackingService.recordImageLoad(String(req.params.campaignId), index, new Date(), keyOf(req.query.r));
     } catch (error) {
       logs.server.error('campaignTracking', 'recordImageLoad', { error });
     }

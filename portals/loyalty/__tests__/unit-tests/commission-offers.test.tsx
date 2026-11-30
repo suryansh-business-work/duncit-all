@@ -2,6 +2,7 @@
  * Loyalty > Commission Offers — the campaigns list, one campaign's page (draft,
  * publish, members, pods), the pods that used an offer and the dashboard.
  */
+import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { configure, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route } from 'react-router';
@@ -47,6 +48,19 @@ vi.mock('@duncit/dialogs', async (orig) => ({
   ...(await orig<object>()),
   useConfirm: () => async () => confirmAnswer.value,
 }));
+/** How long a campaign's page takes to render once it has asked for the campaign: past React's 5 ms slice on a slow device. */
+const device = vi.hoisted(() => ({ renderMs: 0 }));
+vi.mock('../../src/components/detail/DetailPageState', async (orig) => {
+  const actual = await orig<typeof import('../../src/components/detail/DetailPageState')>();
+  return {
+    ...actual,
+    default: (props: ComponentProps<typeof actual.default>) => {
+      const until = performance.now() + device.renderMs;
+      while (performance.now() < until);
+      return <actual.default {...props} />;
+    },
+  };
+});
 vi.mock('react-chartjs-2', () => ({
   Bar: ({ data }: { data: { datasets: { label: string; data: number[] }[] } }) => (
     <div>
@@ -80,6 +94,7 @@ beforeEach(() => {
   resetTableControls();
   resetUserContext();
   confirmAnswer.value = true;
+  device.renderMs = 0;
   vi.mocked(notifySuccess).mockClear();
   vi.mocked(notifyError).mockClear();
 });
@@ -135,15 +150,20 @@ describe('OfferPage', { timeout: 20_000 }, () => {
   const typeName = (value: string) =>
     fireEvent.change(screen.getByTestId('offer-name').querySelector('input') as HTMLInputElement, { target: { value } });
 
-  it('creates a draft and opens it', async () => {
+  it.each([
+    ['', 0],
+    [' on a slow device too', 10],
+  ])('creates a draft and opens it%s', async (_where, renderMs) => {
     asWriter();
+    device.renderMs = renderMs;
     const created = makeOffer({ id: 'off-9', name: 'New one' });
+    const read = vi.fn(() => ({ data: { commissionOffer: created } }));
     page('new', [
       {
         request: { query: CREATE_COMMISSION_OFFER, variables: (vars: { input: { name: string } }) => vars.input.name === 'New one' },
         result: { data: { createCommissionOffer: created } },
       },
-      offerMock(created),
+      { ...offerMock(created), result: read },
       offerStatsMock({ offer_id: 'off-9', months: 12 }),
     ]);
     expect(await screen.findByRole('heading', { name: 'New commission offer' })).toBeInTheDocument();
@@ -153,6 +173,8 @@ describe('OfferPage', { timeout: 20_000 }, () => {
     fireEvent.click(screen.getByTestId('offer-save'));
     expect(await screen.findByRole('heading', { name: 'New one' })).toBeInTheDocument();
     expect(notifySuccess).toHaveBeenCalledWith('Draft saved. Add hosts and venues, then publish it.');
+    // The page it was written on is not turned into it, which read it again and again and never opened it.
+    expect(read).toHaveBeenCalledTimes(1);
   });
 
   it('saves changes, and shows why the server refused', async () => {

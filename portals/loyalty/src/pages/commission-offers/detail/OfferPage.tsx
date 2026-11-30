@@ -46,11 +46,9 @@ function OfferResults({ offer, canWrite }: Readonly<{ offer: CommissionOffer; ca
   );
 }
 
-/** Loyalty > Commission Offers > one campaign: create it, edit it, publish it, and see what came of it. */
-export default function OfferPage() {
+function OfferEditor({ id }: Readonly<{ id: string }>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { id = '' } = useParams<{ id: string }>();
   const isNew = id === 'new';
   const canWrite = useCanWrite();
   const editor = useOfferEditor(isNew ? null : id, OFFERS_PATH);
@@ -93,4 +91,15 @@ export default function OfferPage() {
       {offer && page}
     </DetailPageState>
   );
+}
+
+/**
+ * Loyalty > Commission Offers > one campaign: create it, edit it, publish it, and see what came of it.
+ * Keyed, so a new campaign's page opens fresh once it is saved. Turned into it instead, the page that
+ * was skipping the read starts it while React Router still holds the move to it as a transition, is
+ * re-rendered as the page that skips it, and on a slow device never gets there.
+ */
+export default function OfferPage() {
+  const { id = '' } = useParams<{ id: string }>();
+  return <OfferEditor key={id} id={id} />;
 }

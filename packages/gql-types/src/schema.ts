@@ -2186,6 +2186,133 @@ export type AppBuildUploadAuth = {
   upload_url: Scalars['String']['output'];
 };
 
+export type AppCampaignChannel =
+  /** A push and a row in the inbox. */
+  | 'NOTIFICATION'
+  /** The picture shown over the app when it opens. */
+  | 'POPUP'
+  /** A slide of the Duncit status on the home screen. */
+  | 'STATUS';
+
+/** What an app campaign says and to which devices: only its own channel's part is set. */
+export type AppCampaignContent = {
+  __typename?: 'AppCampaignContent';
+  audience: CampaignAudienceChoice;
+  channel: AppCampaignChannel;
+  devices: Array<CampaignDevice>;
+  /** When a popup or a status stops being shown. */
+  ends_at?: Maybe<Scalars['String']['output']>;
+  ignore_quiet: Scalars['Boolean']['output'];
+  notification?: Maybe<AppCampaignNotification>;
+  /** What the apps read, once it has gone out. */
+  notification_id?: Maybe<Scalars['ID']['output']>;
+  /** Shown until somebody ends it. */
+  open_ended: Scalars['Boolean']['output'];
+  popup?: Maybe<AppCampaignPopup>;
+  popup_id?: Maybe<Scalars['ID']['output']>;
+  /** Devices that took the push, and that refused it. */
+  push_delivered: Scalars['Int']['output'];
+  push_failed: Scalars['Int']['output'];
+  status?: Maybe<AppCampaignStatus>;
+  status_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AppCampaignEventInput = {
+  campaign_id: Scalars['ID']['input'];
+  channel: AppCampaignChannel;
+  kind: AppCampaignEventKind;
+  /** For CLICKED: the link that was followed, which has to be the campaign's. Left out, it is the campaign's own link. */
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** What a member did with an app campaign, as their app reports it. */
+export type AppCampaignEventKind =
+  /** They followed its link, or tapped its push. */
+  | 'CLICKED'
+  /** They closed it. */
+  | 'DISMISSED'
+  /** It was drawn on their screen. */
+  | 'VIEWED';
+
+export type AppCampaignInput = {
+  /** LIST or ALL_USERS. Only the people in it with a Duncit account are reached. */
+  audience: CampaignAudienceInput;
+  channel: AppCampaignChannel;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** The devices it is for; the settings' own when none is given. */
+  devices?: InputMaybe<Array<CampaignDevice>>;
+  /** A popup or a status: an ISO time to stop showing it. Left out, it is shown for the settings' number of days. */
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  /** Set to change a saved campaign that has not started. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Push inside quiet hours too. */
+  ignore_quiet?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  /** For NOTIFICATION. */
+  notification?: InputMaybe<AppCampaignNotificationInput>;
+  /** A popup or a status: show it until somebody ends it. ends_at is then ignored. */
+  open_ended?: InputMaybe<Scalars['Boolean']['input']>;
+  /** For POPUP. */
+  popup?: InputMaybe<AppCampaignPopupInput>;
+  schedule: CampaignScheduleInput;
+  /** For STATUS. */
+  status?: InputMaybe<AppCampaignStatusInput>;
+};
+
+export type AppCampaignNotification = {
+  __typename?: 'AppCampaignNotification';
+  body: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+  link_url: Scalars['String']['output'];
+  /** In the inbox only, with no push. */
+  silent: Scalars['Boolean']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type AppCampaignNotificationInput = {
+  body?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  /** An app path such as /earn, or a web address. */
+  link_url?: InputMaybe<Scalars['String']['input']>;
+  /** In the inbox only, with no push. */
+  silent?: InputMaybe<Scalars['Boolean']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AppCampaignPopup = {
+  __typename?: 'AppCampaignPopup';
+  close_button_enabled: Scalars['Boolean']['output'];
+  cta_label: Scalars['String']['output'];
+  cta_url: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+};
+
+export type AppCampaignPopupInput = {
+  /** Draw the close button. Tapping outside the picture always closes it. */
+  close_button_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** With cta_url, or neither. */
+  cta_label?: InputMaybe<Scalars['String']['input']>;
+  /** An app path such as /earn, or a web address. */
+  cta_url?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AppCampaignStatus = {
+  __typename?: 'AppCampaignStatus';
+  caption: Scalars['String']['output'];
+  link_url: Scalars['String']['output'];
+  media_type: CategoryMediaType;
+  media_url: Scalars['String']['output'];
+};
+
+export type AppCampaignStatusInput = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  /** An app path such as /pod-ideas, or an https address. */
+  link_url?: InputMaybe<Scalars['String']['input']>;
+  media_type?: InputMaybe<CategoryMediaType>;
+  media_url?: InputMaybe<Scalars['String']['input']>;
+};
+
 /**
  * One product-analytics event from mWeb or the native app. event_name follows the snake_case
  * taxonomy (screen_view, element_click, app_open, app_background, search_performed, …).
@@ -2363,6 +2490,8 @@ export type AppPopup = {
   /** Set only for AUDIENCE_LIST — membership is recomputed on every app open. */
   audience_list_id?: Maybe<Scalars['ID']['output']>;
   audience_type: AppPopupAudience;
+  /** The app campaign that shows it. Report what the member does with it through recordAppCampaignEvent. */
+  campaign_id?: Maybe<Scalars['ID']['output']>;
   /** Whether the ✕ is drawn. Tapping outside the image always closes it. */
   close_button_enabled: Scalars['Boolean']['output'];
   created_at: Scalars['String']['output'];
@@ -3465,6 +3594,16 @@ export type AudienceInterestOption = {
   name: Scalars['String']['output'];
 };
 
+/** A kind of lead a CRM audience can hold. */
+export type AudienceLeadType =
+  | 'COMMUNITY_LEAD'
+  | 'CREATOR_LEAD'
+  | 'ECOMM_LEAD'
+  | 'HOST_LEAD'
+  | 'VENUE_LEAD'
+  /** A WhatsApp lead, from CRM › User Leads. It has a number and no email address. */
+  | 'WA_USER_LEAD';
+
 /**
  * A saved audience list, of Duncit accounts or of CRM leads. A LIVE list stores
  * the filter CRITERIA, not the people — opening it re-runs them, so the
@@ -3487,7 +3626,7 @@ export type AudienceList = {
   /** Who it holds. Lists saved before CRM audiences are IN_APP. */
   kind: AudienceListKind;
   /** CRM only. */
-  lead_types: Array<CrmEntityType>;
+  lead_types: Array<AudienceLeadType>;
   /** How many people were added to this list by hand. */
   manual_member_count: Scalars['Int']['output'];
   /**
@@ -3501,6 +3640,7 @@ export type AudienceList = {
   name: Scalars['String']['output'];
   owner: Scalars['String']['output'];
   owner_user_id?: Maybe<Scalars['ID']['output']>;
+  /** The free text saved with the filters; whoever is in the list matches it as well. Empty when there is none. */
   search: Scalars['String']['output'];
   updated_at?: Maybe<Scalars['String']['output']>;
 };
@@ -3530,6 +3670,7 @@ export type AudienceListInput = {
   owner: Scalars['String']['input'];
   /** The account behind the owner name, when picked from the portal-access list. */
   owner_user_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Free text, up to 200 characters: what audienceTable was searched for. Saved with the filters. */
   search?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -5156,6 +5297,199 @@ export type BusyWindow = {
   start: Scalars['String']['output'];
 };
 
+/** A campaign of any channel, as the tables list it. */
+export type Campaign = {
+  __typename?: 'Campaign';
+  actions: Array<CampaignAction>;
+  audience: CampaignAudience;
+  channel: CampaignChannel;
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  error?: Maybe<Scalars['String']['output']>;
+  /** QUIET_HOURS when it waits for them to end, APPROVAL when a reviewer must say yes first. */
+  hold_reason: Scalars['String']['output'];
+  /** Waiting until then. */
+  hold_until?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  scheduled_at?: Maybe<Scalars['String']['output']>;
+  /** When it finished. */
+  sent_at?: Maybe<Scalars['String']['output']>;
+  started_at?: Maybe<Scalars['String']['output']>;
+  state: CampaignState;
+  stats: CampaignStats;
+  updated_at: Scalars['String']['output'];
+};
+
+/** What can be done with a campaign as it stands. */
+export type CampaignAction =
+  | 'CANCEL'
+  | 'DELETE'
+  | 'DUPLICATE'
+  | 'EDIT'
+  | 'END'
+  | 'LAUNCH'
+  | 'PAUSE'
+  | 'RESUME'
+  | 'RETRY';
+
+export type CampaignAudience = {
+  __typename?: 'CampaignAudience';
+  kind: CampaignAudienceKind;
+  list_id?: Maybe<Scalars['ID']['output']>;
+  list_kind?: Maybe<AudienceListKind>;
+  list_mode?: Maybe<AudienceListMode>;
+  /** The list's name when the campaign launched. */
+  name: Scalars['String']['output'];
+};
+
+/** What one channel makes of an audience, before anything is sent. The send is made from the same plan. */
+export type CampaignAudienceCheck = {
+  __typename?: 'CampaignAudienceCheck';
+  /** App campaigns: how many different Duncit accounts are in the audience. */
+  accounts: Scalars['Int']['output'];
+  checked_at: Scalars['String']['output'];
+  list_id?: Maybe<Scalars['ID']['output']>;
+  list_kind?: Maybe<AudienceListKind>;
+  list_mode?: Maybe<AudienceListMode>;
+  list_name: Scalars['String']['output'];
+  /** App campaigns: how many people in it have no account, and are never touched. */
+  no_account: Scalars['Int']['output'];
+  /** App campaigns: how many of the people reached each chosen device can push to. */
+  push: Array<CampaignDeviceCount>;
+  /** Whoever this channel will reach. */
+  reachable: Scalars['Int']['output'];
+  skips: Array<CampaignSkipCount>;
+  /** Everybody in the audience. */
+  total: Scalars['Int']['output'];
+  /** App campaigns: reached without a push, when they open the app. */
+  without_push: Scalars['Int']['output'];
+};
+
+/** The audience a saved campaign is set to. */
+export type CampaignAudienceChoice = {
+  __typename?: 'CampaignAudienceChoice';
+  exclude_list_ids: Array<Scalars['ID']['output']>;
+  kind: CampaignAudienceKind;
+  list_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type CampaignAudienceInput = {
+  /** Saved audiences whose people are left out, at most 20. */
+  exclude_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  kind: CampaignAudienceKind;
+  /** For LIST: the saved audience. */
+  list_id?: InputMaybe<Scalars['ID']['input']>;
+  /** For NUMBERS: at most what one WhatsApp send allows. */
+  numbers?: InputMaybe<Array<CampaignContactInput>>;
+  /** For PEOPLE: the accounts. */
+  people?: InputMaybe<Array<Scalars['ID']['input']>>;
+};
+
+export type CampaignAudienceKind =
+  /** Every active Duncit account. */
+  | 'ALL_USERS'
+  /** Whoever follows the account a post is published on. */
+  | 'FOLLOWERS'
+  /** A saved audience list. */
+  | 'LIST'
+  /** Typed-in numbers, which may belong to nobody. */
+  | 'NUMBERS'
+  /** Accounts picked one by one. */
+  | 'PEOPLE'
+  /** Everybody subscribed to the newsletter. */
+  | 'SUBSCRIBERS';
+
+/** The audience as it was when the campaign launched, filters and all. */
+export type CampaignAudienceSnapshot = {
+  __typename?: 'CampaignAudienceSnapshot';
+  crm_groups: Array<CrmAudienceGroup>;
+  crm_match: AudienceRuleMatch;
+  excluded: Array<CampaignExcludedList>;
+  filters: Array<CrmAudienceRule>;
+  kind?: Maybe<AudienceListKind>;
+  lead_types: Array<AudienceLeadType>;
+  list_id?: Maybe<Scalars['ID']['output']>;
+  mode?: Maybe<AudienceListMode>;
+  name: Scalars['String']['output'];
+  search: Scalars['String']['output'];
+};
+
+/** How a campaign goes out. */
+export type CampaignChannel =
+  | 'EMAIL'
+  | 'FACEBOOK'
+  | 'INSTAGRAM'
+  | 'LINKEDIN'
+  | 'NOTIFICATION'
+  | 'POPUP'
+  | 'STATUS'
+  | 'THREADS'
+  | 'WHATSAPP'
+  | 'X'
+  | 'YOUTUBE';
+
+export type CampaignChannelCount = {
+  __typename?: 'CampaignChannelCount';
+  channel: CampaignChannel;
+  count: Scalars['Int']['output'];
+};
+
+export type CampaignChannelFigures = {
+  __typename?: 'CampaignChannelFigures';
+  campaigns: Scalars['Int']['output'];
+  channel: CampaignChannel;
+  click_rate: Scalars['Float']['output'];
+  clicked: Scalars['Int']['output'];
+  conversion_rate: Scalars['Float']['output'];
+  conversions: Scalars['Int']['output'];
+  cost: Scalars['Float']['output'];
+  delivered: Scalars['Int']['output'];
+  delivery_rate: Scalars['Float']['output'];
+  failed: Scalars['Int']['output'];
+  open_rate: Scalars['Float']['output'];
+  opened: Scalars['Int']['output'];
+  reachable: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  unsubscribe_rate: Scalars['Float']['output'];
+  unsubscribed: Scalars['Int']['output'];
+};
+
+export type CampaignContact = {
+  __typename?: 'CampaignContact';
+  extension: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  number: Scalars['String']['output'];
+};
+
+export type CampaignContactInput = {
+  extension: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  number: Scalars['String']['input'];
+};
+
+export type CampaignDashboard = {
+  __typename?: 'CampaignDashboard';
+  /** Paused or failed: waiting for somebody. */
+  attention: Array<Campaign>;
+  by_channel: Array<CampaignChannelFigures>;
+  currency: Scalars['String']['output'];
+  drafts: Scalars['Int']['output'];
+  heatmap: Array<CampaignHeatCell>;
+  /** The same length of time just before. */
+  previous: CampaignFigures;
+  running: Array<Campaign>;
+  timeline: Array<CampaignPoint>;
+  top: Array<Campaign>;
+  totals: CampaignFigures;
+  upcoming: Array<Campaign>;
+};
+
 /**
  * What the SMTP server said at handover. Acceptance, not inbox delivery — a
  * mailbox that accepts and then bounces is invisible from here.
@@ -5165,6 +5499,391 @@ export type CampaignDelivery = {
   accepted: Scalars['Int']['output'];
   rejected: Scalars['Int']['output'];
   rejected_addresses: Array<Scalars['String']['output']>;
+};
+
+export type CampaignDetail = {
+  __typename?: 'CampaignDetail';
+  /** Set for a notification, a popup or a status. */
+  app?: Maybe<AppCampaignContent>;
+  /** Null for a campaign sent before audiences were kept with it. */
+  audience?: Maybe<CampaignAudienceSnapshot>;
+  campaign: Campaign;
+  email?: Maybe<EmailCampaignContent>;
+  heatmap: Array<CampaignHeatCell>;
+  links: Array<CampaignLink>;
+  skips: Array<CampaignSkipCount>;
+  social?: Maybe<SocialCampaignContent>;
+  timeline: Array<CampaignPoint>;
+  /** HOUR or DAY. */
+  timeline_unit: Scalars['String']['output'];
+  whatsapp?: Maybe<WhatsappCampaignContent>;
+  where: CampaignWhere;
+};
+
+/** A device an app campaign is shown on. WEB is the mobile website. */
+export type CampaignDevice =
+  | 'ANDROID'
+  | 'IOS'
+  | 'WEB';
+
+export type CampaignDeviceCount = {
+  __typename?: 'CampaignDeviceCount';
+  count: Scalars['Int']['output'];
+  device: CampaignDevice;
+};
+
+/** One thing one person did with a campaign. */
+export type CampaignEvent = {
+  __typename?: 'CampaignEvent';
+  at: Scalars['String']['output'];
+  browser: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  country: Scalars['String']['output'];
+  device_type: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: CampaignEventKind;
+  link_index?: Maybe<Scalars['Int']['output']>;
+  os: Scalars['String']['output'];
+  /** WEB, ANDROID or IOS for an app campaign. */
+  platform: Scalars['String']['output'];
+  recipient_id?: Maybe<Scalars['ID']['output']>;
+  region: Scalars['String']['output'];
+  /** PIXEL, IMAGE, LINK, APP, AISENSY, MAIL_APP or PAGE. */
+  source: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type CampaignEventKind =
+  | 'CLICKED'
+  | 'DELIVERED'
+  | 'DISMISSED'
+  | 'OPENED'
+  | 'REPLIED'
+  | 'UNSUBSCRIBED'
+  | 'VIEWED';
+
+export type CampaignExcludedList = {
+  __typename?: 'CampaignExcludedList';
+  list_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type CampaignFigures = {
+  __typename?: 'CampaignFigures';
+  campaigns: Scalars['Int']['output'];
+  click_rate: Scalars['Float']['output'];
+  clicked: Scalars['Int']['output'];
+  conversion_rate: Scalars['Float']['output'];
+  conversions: Scalars['Int']['output'];
+  cost: Scalars['Float']['output'];
+  delivered: Scalars['Int']['output'];
+  /** Each rate is 0 to 1, of the people written to. Posts on a network are seen rather than sent: they are left out of the rates, or on their own have a click_rate of whoever they reached. */
+  delivery_rate: Scalars['Float']['output'];
+  failed: Scalars['Int']['output'];
+  open_rate: Scalars['Float']['output'];
+  opened: Scalars['Int']['output'];
+  reachable: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  unsubscribe_rate: Scalars['Float']['output'];
+  unsubscribed: Scalars['Int']['output'];
+};
+
+/** When people open and click: weekday 1 is Sunday. */
+export type CampaignHeatCell = {
+  __typename?: 'CampaignHeatCell';
+  count: Scalars['Int']['output'];
+  hour: Scalars['Int']['output'];
+  weekday: Scalars['Int']['output'];
+};
+
+export type CampaignLabelCount = {
+  __typename?: 'CampaignLabelCount';
+  count: Scalars['Int']['output'];
+  label: Scalars['String']['output'];
+};
+
+export type CampaignLink = {
+  __typename?: 'CampaignLink';
+  clicks: Scalars['Int']['output'];
+  index: Scalars['Int']['output'];
+  /** LINK, CTA, UNSUBSCRIBE, BUTTON or TEXT. */
+  kind: Scalars['String']['output'];
+  last_at?: Maybe<Scalars['String']['output']>;
+  /** Different people who followed it. */
+  people: Scalars['Int']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type CampaignPage = {
+  __typename?: 'CampaignPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<Campaign>;
+  total: Scalars['Int']['output'];
+};
+
+/** Who a recipient is. */
+export type CampaignPersonType =
+  | 'COMMUNITY_LEAD'
+  /** A typed-in number. */
+  | 'CONTACT'
+  | 'CREATOR_LEAD'
+  | 'ECOMM_LEAD'
+  | 'HOST_LEAD'
+  /** A newsletter address with no account behind it. */
+  | 'SUBSCRIBER'
+  | 'USER'
+  | 'VENUE_LEAD'
+  | 'WA_USER_LEAD';
+
+/** One hour or day of a campaign, in the admin's time zone. */
+export type CampaignPoint = {
+  __typename?: 'CampaignPoint';
+  at: Scalars['String']['output'];
+  clicked: Scalars['Int']['output'];
+  delivered: Scalars['Int']['output'];
+  opened: Scalars['Int']['output'];
+};
+
+/** One person a campaign was for. A lead's address is masked unless the viewer may read the CRM. */
+export type CampaignRecipient = {
+  __typename?: 'CampaignRecipient';
+  address: Scalars['String']['output'];
+  campaign_id: Scalars['ID']['output'];
+  click_count: Scalars['Int']['output'];
+  clicked_at?: Maybe<Scalars['String']['output']>;
+  conversions: Scalars['Int']['output'];
+  cost: Scalars['Float']['output'];
+  created_at: Scalars['String']['output'];
+  delivered_at?: Maybe<Scalars['String']['output']>;
+  dismissed_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  open_count: Scalars['Int']['output'];
+  opened_at?: Maybe<Scalars['String']['output']>;
+  person_id?: Maybe<Scalars['ID']['output']>;
+  person_type: CampaignPersonType;
+  /** App campaigns: the devices that took the push. */
+  push_devices?: Maybe<Array<CampaignDevice>>;
+  reason: Scalars['String']['output'];
+  reason_code?: Maybe<CampaignSkipReason>;
+  replied_at?: Maybe<Scalars['String']['output']>;
+  revenue: Scalars['Float']['output'];
+  sent_at?: Maybe<Scalars['String']['output']>;
+  status: CampaignRecipientStatus;
+  unsubscribed_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type CampaignRecipientDetail = {
+  __typename?: 'CampaignRecipientDetail';
+  /** Everything they did, oldest first. */
+  events: Array<CampaignEvent>;
+  recipient: CampaignRecipient;
+};
+
+/** Which of a campaign's people are asked for. */
+export type CampaignRecipientFilter =
+  | 'ALL'
+  | 'CLICKED'
+  | 'CONVERTED'
+  | 'DELIVERED'
+  | 'DISMISSED'
+  | 'FAILED'
+  | 'NOT_CLICKED'
+  | 'NOT_OPENED'
+  | 'OPENED'
+  | 'PENDING'
+  | 'REPLIED'
+  | 'SENT'
+  | 'SKIPPED'
+  | 'UNSUBSCRIBED';
+
+export type CampaignRecipientPage = {
+  __typename?: 'CampaignRecipientPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CampaignRecipient>;
+  total: Scalars['Int']['output'];
+};
+
+export type CampaignRecipientStatus =
+  | 'FAILED'
+  | 'PENDING'
+  | 'SENDING'
+  | 'SENT'
+  /** In the audience, and left out for the reason given. */
+  | 'SKIPPED';
+
+export type CampaignScheduleInput = {
+  /** For LATER: an ISO time in the future. */
+  at?: InputMaybe<Scalars['String']['input']>;
+  when: CampaignWhen;
+};
+
+export type CampaignSettings = {
+  __typename?: 'CampaignSettings';
+  app_devices: Array<CampaignDevice>;
+  app_per_minute: Scalars['Int']['output'];
+  /** How many days after a click a booking, payment or sign-up still counts. */
+  attribution_days: Scalars['Int']['output'];
+  /** At most this many campaign emails per address in email_cap_days; 0 is no limit. */
+  email_cap_count: Scalars['Int']['output'];
+  email_cap_days: Scalars['Int']['output'];
+  email_per_minute: Scalars['Int']['output'];
+  email_reply_to: Scalars['String']['output'];
+  email_test_to: Array<Scalars['String']['output']>;
+  /** How many days a popup or a status is shown unless the campaign says otherwise. */
+  popup_days: Scalars['Int']['output'];
+  /** Hold marketing messages between these times, in the admin's time zone. */
+  quiet_enabled: Scalars['Boolean']['output'];
+  quiet_from: Scalars['String']['output'];
+  quiet_to: Scalars['String']['output'];
+  /** How many days after publishing a post's figures keep being read. */
+  social_insight_days: Scalars['Int']['output'];
+  social_sync_hours: Scalars['Int']['output'];
+  /** Tag links to Duncit pages with utm_source, utm_medium and utm_campaign. */
+  utm_enabled: Scalars['Boolean']['output'];
+  /** Refuse to start a send the AiSensy wallet cannot pay for. */
+  whatsapp_block_low_wallet: Scalars['Boolean']['output'];
+  /** Warn when the wallet is at or below this; 0 is no warning. */
+  whatsapp_low_wallet: Scalars['Float']['output'];
+  whatsapp_per_minute: Scalars['Int']['output'];
+};
+
+/** Every field is optional: one left out keeps its value. */
+export type CampaignSettingsInput = {
+  app_devices?: InputMaybe<Array<CampaignDevice>>;
+  app_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  attribution_days?: InputMaybe<Scalars['Int']['input']>;
+  email_cap_count?: InputMaybe<Scalars['Int']['input']>;
+  email_cap_days?: InputMaybe<Scalars['Int']['input']>;
+  email_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  email_reply_to?: InputMaybe<Scalars['String']['input']>;
+  email_test_to?: InputMaybe<Array<Scalars['String']['input']>>;
+  popup_days?: InputMaybe<Scalars['Int']['input']>;
+  quiet_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  quiet_from?: InputMaybe<Scalars['String']['input']>;
+  quiet_to?: InputMaybe<Scalars['String']['input']>;
+  social_insight_days?: InputMaybe<Scalars['Int']['input']>;
+  social_sync_hours?: InputMaybe<Scalars['Int']['input']>;
+  utm_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  whatsapp_block_low_wallet?: InputMaybe<Scalars['Boolean']['input']>;
+  whatsapp_low_wallet?: InputMaybe<Scalars['Float']['input']>;
+  whatsapp_per_minute?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type CampaignSkipCount = {
+  __typename?: 'CampaignSkipCount';
+  count: Scalars['Int']['output'];
+  reason: CampaignSkipReason;
+};
+
+/** Why somebody in the audience is left out. */
+export type CampaignSkipReason =
+  | 'ACCOUNT_INACTIVE'
+  /** The campaign was cancelled before their turn. */
+  | 'CANCELLED'
+  /** Flagged in the CRM as not to be put in campaigns. */
+  | 'DO_NOT_CAMPAIGN'
+  /** Somebody else in the audience has the same address, number or account. */
+  | 'DUPLICATE'
+  /** Reached by an earlier run of a repeating campaign. */
+  | 'EARLIER_RUN'
+  /** In a list this campaign leaves out. */
+  | 'EXCLUDED'
+  | 'INVALID_EMAIL'
+  | 'INVALID_NUMBER'
+  /** A variable of the message would be empty for them. */
+  | 'MISSING_VARIABLE'
+  | 'NOT_ON_WHATSAPP'
+  /** Has no Duncit account, and an app campaign only reaches accounts. */
+  | 'NO_ACCOUNT'
+  /** Uses none of the chosen devices. */
+  | 'NO_DEVICE'
+  | 'NO_EMAIL'
+  | 'NO_NAME'
+  | 'NO_NUMBER'
+  | 'OPTED_OUT'
+  /** Already had as many campaign emails as the settings allow. */
+  | 'RECENTLY_MESSAGED'
+  /** Already had this week's marketing messages. */
+  | 'WEEKLY_CAP';
+
+export type CampaignState =
+  | 'CANCELLED'
+  | 'DRAFT'
+  /** A popup or a status that is no longer shown. */
+  | 'ENDED'
+  /** Reached nobody. */
+  | 'FAILED'
+  /** A popup or a status that is being shown. */
+  | 'LIVE'
+  /** A post that went out on some accounts only. */
+  | 'PARTIAL'
+  /** Stopped part-way; whoever is left can still be reached. */
+  | 'PAUSED'
+  | 'SCHEDULED'
+  /** Going out now. */
+  | 'SENDING'
+  | 'SENT';
+
+export type CampaignStats = {
+  __typename?: 'CampaignStats';
+  /** People who followed a link. */
+  clicked: Scalars['Int']['output'];
+  /** Times a link was followed, by everybody together. */
+  clicks: Scalars['Int']['output'];
+  /** Bookings, payments and sign-ups by people who followed a link, inside the attribution window. */
+  conversions: Scalars['Int']['output'];
+  cost: Scalars['Float']['output'];
+  currency: Scalars['String']['output'];
+  delivered: Scalars['Int']['output'];
+  dismissed: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  /** Opened by a mail server on its own; never counted as a person. */
+  machine_opens: Scalars['Int']['output'];
+  /** People who opened, read or saw it. */
+  opened: Scalars['Int']['output'];
+  /** Times it was opened, by everybody together. */
+  opens: Scalars['Int']['output'];
+  /** Not written to yet. */
+  pending: Scalars['Int']['output'];
+  reachable: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  /** Everybody in the audience when it was prepared. */
+  total: Scalars['Int']['output'];
+  unsubscribed: Scalars['Int']['output'];
+};
+
+export type CampaignVariable = {
+  __typename?: 'CampaignVariable';
+  name: Scalars['String']['output'];
+  sample: Scalars['String']['output'];
+};
+
+export type CampaignWhen =
+  /** Keep it as a draft. */
+  | 'DRAFT'
+  /** Start at the time given. */
+  | 'LATER'
+  /** Start now. */
+  | 'NOW';
+
+/** Where and on what a campaign was opened and clicked, by people. */
+export type CampaignWhere = {
+  __typename?: 'CampaignWhere';
+  browsers: Array<CampaignLabelCount>;
+  cities: Array<CampaignLabelCount>;
+  countries: Array<CampaignLabelCount>;
+  devices: Array<CampaignLabelCount>;
+  platforms: Array<CampaignLabelCount>;
+  systems: Array<CampaignLabelCount>;
 };
 
 /**
@@ -9028,16 +9747,22 @@ export type CrmAudienceCounts = {
 export type CrmAudienceDefinitionInput = {
   /** At most 10 groups of at most 20 filters. None means every lead of those types. */
   groups?: InputMaybe<Array<CrmAudienceGroupInput>>;
-  /** At least one of VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD, COMMUNITY_LEAD. */
-  lead_types: Array<CrmEntityType>;
+  /** At least one of VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD, COMMUNITY_LEAD, WA_USER_LEAD. */
+  lead_types: Array<AudienceLeadType>;
   /** How the groups are joined. ALL by default. */
   match?: InputMaybe<AudienceRuleMatch>;
+  /**
+   * Free text, up to 200 characters, a lead has to carry besides matching the
+   * groups: in its name, a contact's name, its city or area, or its handle or
+   * website where it has one. Never in an email address or a number.
+   */
+  search?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** One thing a CRM audience can be filtered by. */
 export type CrmAudienceField = {
   __typename?: 'CrmAudienceField';
-  /** The section it is shown under: CONTACT, EMAIL_QUALITY, CONSENT, PIPELINE, LOCATION, CATEGORY, QUALITY, ACTIVITY, DATES, ACCOUNT, CAMPAIGNS, CLEANUP, VENUE, HOST, CREATOR, COMMUNITY, ECOMM or CUSTOM. */
+  /** The section it is shown under: CONTACT, EMAIL_QUALITY, CONSENT, PIPELINE, LOCATION, CATEGORY, QUALITY, ACTIVITY, DATES, ACCOUNT, CAMPAIGNS, CLEANUP, VENUE, HOST, CREATOR, COMMUNITY, ECOMM, WHATSAPP or CUSTOM. */
   group: Scalars['String']['output'];
   key: Scalars['String']['output'];
   /** BOOLEAN, ENUM, TEXT, NUMBER, DATE, ACTIVITY, FOLLOW_UP or NEAR. */
@@ -9045,7 +9770,7 @@ export type CrmAudienceField = {
   /** Only for a custom CRM field: its own label. */
   label: Scalars['String']['output'];
   /** The lead types that have it. Other types in the same list are not narrowed by it. */
-  lead_types: Array<CrmEntityType>;
+  lead_types: Array<AudienceLeadType>;
   /**
    * What it can be asked. is_true/is_false take no value; in/not_in take values;
    * contains/not_contains, gte, lte and the *_days ops take value; between takes
@@ -9060,6 +9785,8 @@ export type CrmAudienceFieldOption = {
   __typename?: 'CrmAudienceFieldOption';
   /** The stored name. A fixed value's label is the value itself; '__none__' means nothing is set. */
   label: Scalars['String']['output'];
+  /** The lead types that can have it. Null when every lead type of the field can. */
+  lead_types?: Maybe<Array<AudienceLeadType>>;
   value: Scalars['String']['output'];
 };
 
@@ -9087,7 +9814,7 @@ export type CrmAudienceLead = {
   last_activity_at?: Maybe<Scalars['String']['output']>;
   lead_source: Scalars['String']['output'];
   lead_status: Scalars['String']['output'];
-  lead_type: CrmEntityType;
+  lead_type: AudienceLeadType;
   name: Scalars['String']['output'];
   phone: Scalars['String']['output'];
   priority: Scalars['String']['output'];
@@ -9134,7 +9861,7 @@ export type CrmAudienceRuleInput = {
 export type CrmAudienceTypeCount = {
   __typename?: 'CrmAudienceTypeCount';
   count: Scalars['Int']['output'];
-  lead_type: CrmEntityType;
+  lead_type: AudienceLeadType;
 };
 
 export type CrmCallAction =
@@ -12389,6 +13116,59 @@ export type EditAdjustmentInput = {
   remark?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type EmailBodyMode =
+  /** MJML, typed or designed. */
+  | 'MJML'
+  /** Rich text from the editor. */
+  | 'RICH'
+  /** Plain text. */
+  | 'TEXT';
+
+export type EmailCampaignContent = {
+  __typename?: 'EmailCampaignContent';
+  audience: CampaignAudienceChoice;
+  /** What was typed, in its own mode. */
+  body: Scalars['String']['output'];
+  body_mode: EmailBodyMode;
+  /** The email as it was sent; empty until it is. */
+  html: Scalars['String']['output'];
+  ignore_quiet: Scalars['Boolean']['output'];
+  preheader: Scalars['String']['output'];
+  reply_to: Scalars['String']['output'];
+  subject: Scalars['String']['output'];
+};
+
+export type EmailCampaignInput = {
+  audience: CampaignAudienceInput;
+  /** May use {{first_name}}, {{full_name}}, {{city}} and the others from emailCampaignVariables, with a fallback as {{first_name|there}}. */
+  body?: InputMaybe<Scalars['String']['input']>;
+  /** MJML by default. */
+  body_mode?: InputMaybe<EmailBodyMode>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Set to change a saved campaign that has not started. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Send inside quiet hours too. */
+  ignore_quiet?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  /** What a mail app shows after the subject. */
+  preheader?: InputMaybe<Scalars['String']['input']>;
+  reply_to?: InputMaybe<Scalars['String']['input']>;
+  schedule: CampaignScheduleInput;
+  subject?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type EmailCampaignPreview = {
+  __typename?: 'EmailCampaignPreview';
+  errors: Array<Scalars['String']['output']>;
+  html: Scalars['String']['output'];
+  size_kb: Scalars['Float']['output'];
+  subject: Scalars['String']['output'];
+  /** Variables nothing fills: they would be sent as they are. */
+  unknown_variables: Array<Scalars['String']['output']>;
+  /** The variables it uses. */
+  variables: Array<Scalars['String']['output']>;
+};
+
 /** Why an email is being sent. The nine fragments that ship map one-to-one onto these. */
 export type EmailCategory =
   | 'authentication'
@@ -12578,6 +13358,14 @@ export type EmailLogTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<EmailLog>;
   total: Scalars['Int']['output'];
+};
+
+export type EmailPreviewInput = {
+  body?: InputMaybe<Scalars['String']['input']>;
+  body_mode?: InputMaybe<EmailBodyMode>;
+  preheader?: InputMaybe<Scalars['String']['input']>;
+  reply_to?: InputMaybe<Scalars['String']['input']>;
+  subject?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type EmailTemplate = {
@@ -19822,11 +20610,11 @@ export type MarketingCampaignRecipient = {
   email: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   lead_id: Scalars['ID']['output'];
-  lead_type: CrmEntityType;
+  lead_type: AudienceLeadType;
   name: Scalars['String']['output'];
   opened_at?: Maybe<Scalars['String']['output']>;
   reason: Scalars['String']['output'];
-  /** SENDING, SENT, SKIPPED (opted out) or FAILED. */
+  /** SENDING, SENT, SKIPPED (left out) or FAILED. */
   status: Scalars['String']['output'];
 };
 
@@ -21548,6 +22336,8 @@ export type Mutation = {
   applyMediaOrganizerRun: BackgroundJob;
   /** Write the member app on the old builds that can be shown to be its own. Running it again changes nothing. Tech/Super admin only. */
   applyMobileOwnership: MobileOwnershipReport;
+  /** Set the rates to what AiSensy really billed in the last days. A kind nothing was sent of keeps its rate. */
+  applyObservedWhatsappRates: WhatsappRates;
   /**
    * Lay a script on the timeline, one scene per script scene: footage whose name
    * matches the scene's asset_query, else — with auto_media — the first portrait
@@ -21693,6 +22483,8 @@ export type Mutation = {
   cancelBackgroundJob: BackgroundJob;
   /** Keep My Spot — cancel an in-process backout and restore the booking (seat must still be free). */
   cancelBackoutPod: PodMember;
+  /** Call a campaign off: whoever has not been reached never is. */
+  cancelCampaign: Campaign;
   /** Stop a chunked upload and remove the parts sent so far. UPLOADS write roles. */
   cancelChunkedUpload: UploadSession;
   /** Stop a running discovery after its current search. Candidates found so far stay queued. */
@@ -21926,6 +22718,8 @@ export type Mutation = {
   createApiKey: CreatedApiKey;
   createAppPopup: AppPopup;
   createAskDuncitKnowledge: AskDuncitKnowledgeArticle;
+  /** Save a fixed audience out of a campaign's people, such as everybody who clicked or did not open it. */
+  createAudienceFromCampaign: AudienceList;
   createAudienceList: AudienceList;
   /**
    * Opens an Auto Pod for the marketplace. A Duncit admin opens one for every
@@ -22147,6 +22941,8 @@ export type Mutation = {
   deleteBrandPickupLocation: Scalars['Boolean']['output'];
   /** Delete the given bugs. Returns how many actually went. */
   deleteBugs: Scalars['Int']['output'];
+  /** Delete a draft, or a campaign that reached nobody. */
+  deleteCampaign: Scalars['Boolean']['output'];
   deleteCategory: Scalars['Boolean']['output'];
   deleteChallenge: Scalars['Boolean']['output'];
   /** Removes one record from Cloudflare. GoDaddy is untouched. */
@@ -22459,6 +23255,8 @@ export type Mutation = {
   enableAiPromptPublicShare: AiPromptShare;
   /** Auth-required: prove the scan with a code from the app, and turn it on. */
   enableTwoFactor: TwoFactorEnableResult;
+  /** Stop showing a popup or a status that is live. */
+  endCampaign: Campaign;
   /** Enroll the given leads, or every lead matching the filter. A lead already in the sequence is left as it is. Managers only. */
   enrollLeads: OutreachEnrollResult;
   /** Erase every recorded click for one link. The link and its lifetime count stay. */
@@ -22703,6 +23501,8 @@ export type Mutation = {
    */
   joinSlackChannel: SlackChannel;
   judgePodChallengeCompetitor: PodChallenge;
+  /** Start a saved campaign now, or at the time given. */
+  launchCampaign: Campaign;
   /**
    * Grant Apple sign-in to an existing email/password account, then sign in —
    * the "allow" half of the consent step loginWithApple triggers with
@@ -22841,6 +23641,8 @@ export type Mutation = {
   notifyPolicyAcceptedUsers: Scalars['Int']['output'];
   /** Admin: offer the place to one matching partner. Nothing on the pod moves yet. */
   offerPodChange: PodChangeRequest;
+  /** Stop a campaign that is going out; it can be resumed. */
+  pauseCampaign: Campaign;
   pauseEnrollment: OutreachEnrollment;
   /** Finance: pay a salary HR held, once its reason is fixed. Reads the bank account fresh from the HR record. */
   payHeldHrPayrollLine: HrPayrollLine;
@@ -22963,6 +23765,8 @@ export type Mutation = {
   recordActivePing: Scalars['Boolean']['output'];
   /** Record a portal interaction (a view, a copy, a script copy) for the prompt's analytics. */
   recordAiPromptEvent: Scalars['Boolean']['output'];
+  /** Report what the signed-in member did with an app campaign they were sent. Writes only their own row; false when the campaign or the link is not theirs. */
+  recordAppCampaignEvent: Scalars['Boolean']['output'];
   recordAppEvent: Scalars['Boolean']['output'];
   /** Stores a batch of up to 50 product-analytics events; answers how many were new. Needs the analytics consent; works signed out. */
   recordAppEvents: Scalars['Int']['output'];
@@ -23003,6 +23807,8 @@ export type Mutation = {
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
   refreshProductOrderTracking: ProductOrder;
+  /** Ask the network about a campaign's posts now, and bring its links and its state up to date. */
+  refreshSocialCampaignInsights: SocialCampaignInsights;
   refundPayment: Payment;
   /**
    * Send one owed refund back to the payment's own source, with a note on record.
@@ -23387,8 +24193,12 @@ export type Mutation = {
   restoreReelVersion: ReelProject;
   /** Answer a test run that is waiting for the contact, or let it time out. */
   resumeAutomationTest: AutomationRun;
+  /** Carry on with a paused campaign's remaining people. */
+  resumeCampaign: Campaign;
   /** Carry on a paused enrollment, or retry the step a failed one stopped on. */
   resumeEnrollment: OutreachEnrollment;
+  /** Try the people a finished campaign failed to reach again. Nobody is written to twice. */
+  retryCampaign: Campaign;
   /** Run a finished, failed or cancelled discovery again with the same request. */
   retryCrmLeadDiscovery: CrmLeadDiscoveryJob;
   /** Finance: get one salary's payout moving again — a new attempt if it failed, a resend or status check if it is in flight. */
@@ -23491,6 +24301,8 @@ export type Mutation = {
   runDbBackup: DbBackup;
   /** Run one agent now, as the signed-in person. Answers with the marketing run's id; the work goes on in the background. */
   runMarketingAgent: Scalars['ID']['output'];
+  /** Save a notification, popup or status campaign, and start it now, schedule it or keep it as a draft. It reaches only people with a Duncit account, on the devices chosen. */
+  saveAppCampaign: Campaign;
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
   saveAutomationFlow: AutomationFlow;
   saveBrandPickupLocation: BrandPickupLocation;
@@ -23515,6 +24327,8 @@ export type Mutation = {
   saveDbBackupSettings: DbBackupSettings;
   /** Partner: create a new brand (omit brand_doc_id) or update an owned draft. */
   saveEcommBrand: EcommBrand;
+  /** Save an email campaign, and start it now, schedule it or keep it as a draft. */
+  saveEmailCampaign: Campaign;
   /** Register a native (Expo) push token for the signed-in device. */
   saveExpoPushToken: Scalars['Boolean']['output'];
   /** Save a founder setting (constant / manual metric value). */
@@ -23567,11 +24381,15 @@ export type Mutation = {
    * unrelated preferences.
    */
   saveShellWorkspaceState: ShellWorkspaceState;
+  /** Save a campaign of posts on one network, and publish it now, schedule it or keep it as a draft. A marketing editor's posts wait for approval. */
+  saveSocialCampaign: Campaign;
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
   saveTeamStructure: TeamStructure;
   /** Saves one site's Earn section and pill. */
   saveWebsiteEarnSection: WebsiteEarnSection;
+  /** Save a WhatsApp campaign, and start it now, schedule it or keep it as a draft. Starting is refused when the wallet cannot pay for it, unless the settings allow it. */
+  saveWhatsappCampaign: Campaign;
   /** Record an exit. A past last working day exits now and removes the Employee console; otherwise notice is served. */
   scheduleHrEmployeeExit: HrEmployee;
   /**
@@ -23591,6 +24409,8 @@ export type Mutation = {
   sendAisensyCampaign: AisensySendResult;
   /** Build and send one subscriber's report now, whatever the schedule says. */
   sendAnalyticsMailNow: AnalyticsMailSendResult;
+  /** Send a notification to the caller's own account and devices only, to see it first. Nothing is tracked and no campaign is started. */
+  sendAppCampaignTest: Scalars['Boolean']['output'];
   /**
    * Emails the mobile-app release distribution list an APK download link plus an
    * OpenAI-summarised changelog built from the supplied git commits. Tech/Super
@@ -23602,6 +24422,8 @@ export type Mutation = {
   /** Write to the reporter or to the content's owner about this report. */
   sendContentReportMail: ContentReport;
   sendCrmTestEmail: CrmEmailTestResult;
+  /** Send an email to a few addresses to see it first. Nothing is tracked and the campaign is not started. Answers how many went out. */
+  sendEmailCampaignTest: Scalars['Int']['output'];
   /** Admin. Sends the WhatsApp launch message to the city's subscribers who are not SENT yet. The city must be launched. */
   sendLocationLaunchMessage: LocationLaunchSendResult;
   sendMarketingCampaign: MarketingCampaign;
@@ -24216,6 +25038,8 @@ export type Mutation = {
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
   syncStagingDns: DnsSyncResult;
+  /** Read from AiSensy now what happened to a WhatsApp campaign's messages. */
+  syncWhatsappCampaign: Campaign;
   /**
    * Remove the reported content for everyone and close every open report on it
    * as ACTIONED. Cannot be undone.
@@ -24344,6 +25168,8 @@ export type Mutation = {
   updateBadge: Badge;
   updateBranding: Branding;
   updateBugStatus: Bug;
+  /** Change how campaigns run. */
+  updateCampaignSettings: CampaignSettings;
   /** Products team: change the notice window (whole days, 1–365, min ≤ max). */
   updateCatalogDeletionWindow: CatalogDeletionWindow;
   updateCategory: Category;
@@ -24573,6 +25399,8 @@ export type Mutation = {
   updateWebsiteNavItem: WebsiteNavItem;
   updateWebsiteReel: WebsiteReel;
   updateWebsiteReelSettings: WebsiteReelSettings;
+  /** Change what WhatsApp messages cost. Past campaigns keep what they cost. */
+  updateWhatsappRates: WhatsappRates;
   updateWithdrawalMinimums: WithdrawalMinimums;
   /** One part as base64, numbered from 0, in any order; sending a part again replaces it. Each part is decoded on its own, so cut the FILE into parts and encode each one. UPLOADS write roles. */
   uploadFileChunk: UploadSession;
@@ -25133,6 +25961,11 @@ export type MutationApplyMediaOrganizerRunArgs = {
 };
 
 
+export type MutationApplyObservedWhatsappRatesArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type MutationApplyReelStoryboardArgs = {
   auto_media?: InputMaybe<Scalars['Boolean']['input']>;
   project_id: Scalars['ID']['input'];
@@ -25433,6 +26266,12 @@ export type MutationCancelBackgroundJobArgs = {
 export type MutationCancelBackoutPodArgs = {
   backout_id?: InputMaybe<Scalars['ID']['input']>;
   pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationCancelCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -25841,6 +26680,14 @@ export type MutationCreateAppPopupArgs = {
 
 export type MutationCreateAskDuncitKnowledgeArgs = {
   input: AskDuncitKnowledgeInput;
+};
+
+
+export type MutationCreateAudienceFromCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+  name: Scalars['String']['input'];
+  which: CampaignRecipientFilter;
 };
 
 
@@ -26515,6 +27362,12 @@ export type MutationDeleteBrandPickupLocationArgs = {
 
 export type MutationDeleteBugsArgs = {
   ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationDeleteCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -27430,6 +28283,12 @@ export type MutationEnableTwoFactorArgs = {
 };
 
 
+export type MutationEndCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationEnrollLeadsArgs = {
   filter?: InputMaybe<OutreachLeadFilter>;
   lead_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -27931,6 +28790,13 @@ export type MutationJudgePodChallengeCompetitorArgs = {
 };
 
 
+export type MutationLaunchCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+  schedule: CampaignScheduleInput;
+};
+
+
 export type MutationLinkAppleAccountArgs = {
   input: AppleAuthInput;
 };
@@ -28136,6 +29002,12 @@ export type MutationNotifyPolicyAcceptedUsersArgs = {
 
 export type MutationOfferPodChangeArgs = {
   input: OfferPodChangeInput;
+};
+
+
+export type MutationPauseCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -28396,6 +29268,11 @@ export type MutationRecordAiPromptEventArgs = {
 };
 
 
+export type MutationRecordAppCampaignEventArgs = {
+  input: AppCampaignEventInput;
+};
+
+
 export type MutationRecordAppEventArgs = {
   input: RecordAppEventInput;
 };
@@ -28478,6 +29355,11 @@ export type MutationRefreshGiftCardOrderTrackingArgs = {
 
 
 export type MutationRefreshProductOrderTrackingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRefreshSocialCampaignInsightsArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -29146,7 +30028,19 @@ export type MutationResumeAutomationTestArgs = {
 };
 
 
+export type MutationResumeCampaignArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationResumeEnrollmentArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRetryCampaignArgs = {
+  channel: CampaignChannel;
   id: Scalars['ID']['input'];
 };
 
@@ -29371,6 +30265,11 @@ export type MutationRunMarketingAgentArgs = {
 };
 
 
+export type MutationSaveAppCampaignArgs = {
+  input: AppCampaignInput;
+};
+
+
 export type MutationSaveAutomationFlowArgs = {
   input: SaveAutomationFlowInput;
 };
@@ -29429,6 +30328,11 @@ export type MutationSaveDbBackupSettingsArgs = {
 export type MutationSaveEcommBrandArgs = {
   brand_doc_id?: InputMaybe<Scalars['ID']['input']>;
   input: EcommBrandInput;
+};
+
+
+export type MutationSaveEmailCampaignArgs = {
+  input: EmailCampaignInput;
 };
 
 
@@ -29547,6 +30451,11 @@ export type MutationSaveShellWorkspaceStateArgs = {
 };
 
 
+export type MutationSaveSocialCampaignArgs = {
+  input: SocialCampaignInput;
+};
+
+
 export type MutationSaveStaffChatStateArgs = {
   input: StaffChatStateInput;
 };
@@ -29562,6 +30471,11 @@ export type MutationSaveTeamStructureArgs = {
 
 export type MutationSaveWebsiteEarnSectionArgs = {
   input: WebsiteEarnSectionInput;
+};
+
+
+export type MutationSaveWhatsappCampaignArgs = {
+  input: WhatsappCampaignInput;
 };
 
 
@@ -29601,6 +30515,11 @@ export type MutationSendAnalyticsMailNowArgs = {
 };
 
 
+export type MutationSendAppCampaignTestArgs = {
+  input: AppCampaignNotificationInput;
+};
+
+
 export type MutationSendAppReleaseEmailArgs = {
   input: SendAppReleaseEmailInput;
 };
@@ -29631,6 +30550,12 @@ export type MutationSendCrmTestEmailArgs = {
   template_id: Scalars['ID']['input'];
   to: Scalars['String']['input'];
   vars?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationSendEmailCampaignTestArgs = {
+  input: EmailPreviewInput;
+  to?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 
@@ -31191,6 +32116,11 @@ export type MutationSyncStagingDnsArgs = {
 };
 
 
+export type MutationSyncWhatsappCampaignArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationTakeDownReportedContentArgs = {
   id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
@@ -31505,6 +32435,11 @@ export type MutationUpdateBrandingArgs = {
 export type MutationUpdateBugStatusArgs = {
   bug_id: Scalars['ID']['input'];
   status: Scalars['String']['input'];
+};
+
+
+export type MutationUpdateCampaignSettingsArgs = {
+  input: CampaignSettingsInput;
 };
 
 
@@ -32422,6 +33357,11 @@ export type MutationUpdateWebsiteReelSettingsArgs = {
 };
 
 
+export type MutationUpdateWhatsappRatesArgs = {
+  input: WhatsappRatesInput;
+};
+
+
 export type MutationUpdateWithdrawalMinimumsArgs = {
   input: UpdateWithdrawalMinimumsInput;
 };
@@ -33052,6 +33992,8 @@ export type Notification = {
   /** AUDIENCE_LIST scope only — members are recomputed at send time. */
   audience_list_id?: Maybe<Scalars['ID']['output']>;
   body: Scalars['String']['output'];
+  /** The app campaign it was sent by. Report what the member does with it through recordAppCampaignEvent. */
+  campaign_id?: Maybe<Scalars['ID']['output']>;
   created_at: Scalars['String']['output'];
   delivered_count: Scalars['Int']['output'];
   failed_count: Scalars['Int']['output'];
@@ -33498,6 +34440,8 @@ export type OfferPodChangeInput = {
  */
 export type OfficialStatus = {
   __typename?: 'OfficialStatus';
+  /** The app campaign that shows it. Report what the member does with it through recordAppCampaignEvent. */
+  campaign_id?: Maybe<Scalars['ID']['output']>;
   /** Shown over the slide; empty when there is none. */
   caption: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
@@ -35340,6 +36284,43 @@ export type PayslipStatus =
   | 'PAID'
   | 'PROCESSING'
   | 'SCHEDULED';
+
+/** One campaign one person was part of. */
+export type PersonCampaign = {
+  __typename?: 'PersonCampaign';
+  /** Null for a campaign since deleted, or a message sent before there were campaigns. */
+  campaign?: Maybe<Campaign>;
+  campaign_id: Scalars['ID']['output'];
+  channel: CampaignChannel;
+  /** Everything they did with it, oldest first: each open and each link, with the time and the device. */
+  events: Array<CampaignEvent>;
+  /** The person's own row in the campaign. */
+  id: Scalars['ID']['output'];
+  recipient: CampaignRecipient;
+  title: Scalars['String']['output'];
+};
+
+export type PersonCampaignPage = {
+  __typename?: 'PersonCampaignPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PersonCampaign>;
+  total: Scalars['Int']['output'];
+};
+
+/** A person's campaigns in a few figures. */
+export type PersonCampaignSummary = {
+  __typename?: 'PersonCampaignSummary';
+  by_channel: Array<CampaignChannelCount>;
+  campaigns: Scalars['Int']['output'];
+  clicked: Scalars['Int']['output'];
+  conversions: Scalars['Int']['output'];
+  last_at?: Maybe<Scalars['String']['output']>;
+  opened: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  sent: Scalars['Int']['output'];
+  unsubscribed: Scalars['Int']['output'];
+};
 
 export type PetProfile = {
   __typename?: 'PetProfile';
@@ -38096,6 +39077,8 @@ export type PodPromoPreview = {
   ineligible_reason: Scalars['String']['output'];
   pod_id: Scalars['ID']['output'];
   pod_title: Scalars['String']['output'];
+  /** The pod's page. */
+  pod_url: Scalars['String']['output'];
   /** When the post would go out with the current settings; null when the pod is too close to promote. */
   scheduled_at?: Maybe<Scalars['String']['output']>;
   slides: Array<PodBannerSlide>;
@@ -40627,9 +41610,16 @@ export type Query = {
   audienceListsTable: AudienceListTablePage;
   /**
    * The marketing Target Audience list. Soft-deleted accounts are always
-   * excluded. Beyond the plain field filters, three filter fields are resolved
-   * server-side: 'age' (translated to a date-of-birth range), 'whatsapp', and
-   * 'push_platform' / 'interest_category' (resolved to a user-id set).
+   * excluded. Besides the account's plain fields ('gender' and 'platform_used'
+   * among them), these are resolved server-side: 'age' (a date-of-birth range),
+   * 'whatsapp', 'push_platform', 'interest_category', 'has_booked',
+   * 'last_booked_at' and 'pods_attended'.
+   * is_true / is_false: 'has_email', 'has_phone', 'has_whatsapp_number',
+   * 'email_opted_out', 'whatsapp_opted_out' (marketing), 'is_host',
+   * 'is_venue_owner', 'is_ecomm_partner'.
+   * How long ago, in days: 'last_active', 'campaign_received',
+   * 'campaign_opened', 'campaign_clicked' — lte N (in the last N days), gte N
+   * (not in them, or never), is_true (ever), is_false (never).
    */
   audienceTable: AudienceTablePage;
   /** One Auto Pod. Admins, and any partner who can act on or has enrolled in it. */
@@ -40699,6 +41689,22 @@ export type Query = {
   bugsTable: BugTablePage;
   /** The <name>Table queries the caller is offered bulk delete on. */
   bulkDeletableTables: Array<Scalars['String']['output']>;
+  /** What a channel makes of an audience before anything is sent: how many it reaches, how many it leaves out and why. */
+  campaignAudienceCheck: CampaignAudienceCheck;
+  /** What campaigns did between two ISO times, against the same length of time before, and what needs somebody now. */
+  campaignDashboard: CampaignDashboard;
+  /** One campaign in full: its audience as it was, its links, when and on what it was opened, and its content. */
+  campaignDetail: CampaignDetail;
+  /** One person of a campaign, with every open, click and reply of theirs. */
+  campaignRecipient: CampaignRecipientDetail;
+  /** Everybody a campaign was for, as a CSV file's text. */
+  campaignRecipientsCsv: Scalars['String']['output'];
+  /** One page of the people a campaign was for, with what each of them did. */
+  campaignRecipientsTable: CampaignRecipientPage;
+  /** How campaigns run: quiet hours, speeds, limits, attribution and link tags. */
+  campaignSettings: CampaignSettings;
+  /** One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience. */
+  campaignsTable: CampaignPage;
   /**
    * PUBLIC. Every form anyone on the internet can post asks for one of these
    * first, so this cannot itself require a session.
@@ -41161,6 +42167,8 @@ export type Query = {
   ecommLeadsTable: EcommLeadTablePage;
   /** Either side: an edit of its own latest counter, priced before it is saved. */
   editCounterQuote: VenueOfferQuoteResult;
+  /** Everything an email campaign may say about the person it is written to, and about Duncit. */
+  emailCampaignVariables: Array<CampaignVariable>;
   emailFragment?: Maybe<EmailFragment>;
   /** Every fragment — the nine first, then the custom ones. */
   emailFragments: Array<EmailFragment>;
@@ -41469,6 +42477,12 @@ export type Query = {
   jobApplicationsTable: JobApplicationTablePage;
   /** The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only. */
   latestReleasePreflight: ReleasePreflight;
+  /** Everything a CRM lead did with one campaign of theirs, oldest first. recipient_id is the id of its row in leadCampaigns. */
+  leadCampaignEvents: Array<CampaignEvent>;
+  /** A CRM lead's campaigns in a few figures. */
+  leadCampaignSummary: PersonCampaignSummary;
+  /** Every campaign a CRM lead was part of, newest first, on every channel or the ones asked for. */
+  leadCampaigns: PersonCampaignPage;
   /** Optional category_id/sub_category_id resolve the survey for a chosen scope (multi-category leads). */
   leadSurvey: LeadSurvey;
   /** Public — resolve a survey from a share token (no auth). */
@@ -41588,7 +42602,10 @@ export type Query = {
   /** One campaign in full, including its rendered HTML — powers the View dialog. */
   marketingCampaign: MarketingCampaign;
   marketingCampaignPreviewCards: Array<MarketingCampaignPreviewCard>;
-  /** What happened to each lead a campaign to a CRM audience was sent to. Empty for every other campaign. */
+  /**
+   * What happened to each lead a campaign to a CRM audience was sent to. Empty for every other campaign.
+   * @deprecated Use campaignRecipientsTable, which has everybody a campaign was for.
+   */
   marketingCampaignRecipientsTable: MarketingCampaignRecipientPage;
   /** Every variable a campaign may use, with a live sample of its value. */
   marketingCampaignVariables: Array<MarketingCampaignVariable>;
@@ -42332,6 +43349,8 @@ export type Query = {
   previewCrmLeadQuality: CrmLeadQualityPreview;
   /** Preview the published or draft model over many leads of one type, from stored evidence and stored Instagram reads only. */
   previewCrmLeadQualityBulk: CrmLeadQualityBulkPreview;
+  /** An email as somebody would read it, with what it uses and what nothing fills. */
+  previewEmailCampaign: EmailCampaignPreview;
   /** Public: what a coupon code would do to a cart. Places nothing and counts nothing. */
   previewVenueFoodCoupon: VenueFoodCouponPreview;
   /** Public: the apps read it to time the cart nudge. */
@@ -42660,6 +43679,10 @@ export type Query = {
   socialAutoReplyRulesTable: SocialAutoReplyRuleTablePage;
   /** Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network. */
   socialCalendar: Array<SocialCalendarItem>;
+  /** Everything known of a campaign of posts: its totals, each post, each day, each link and each account, and for every missing figure why. */
+  socialCampaignInsights: SocialCampaignInsights;
+  /** Each social network: whether posts can go out on it, how many accounts are connected, which of its own figures can be read, and what to put right. */
+  socialCampaignNetworks: Array<SocialCampaignNetwork>;
   /** Every network's direct messages: supported or not, connected or not, and what a chat there can carry. */
   socialChatChannels: Array<SocialChatChannel>;
   /** The social chats of a lead or user: matched by handle, by a phone or email they wrote, or through their Marketing lead. */
@@ -43003,6 +44026,12 @@ export type Query = {
   userBadges: Array<UserBadge>;
   /** Legal-only: every block members have made, newest first. */
   userBlocksTable: UserBlockTablePage;
+  /** Everything a Duncit account did with one campaign of theirs, oldest first. recipient_id is the id of its row in userCampaigns. */
+  userCampaignEvents: Array<CampaignEvent>;
+  /** A Duncit account's campaigns in a few figures. */
+  userCampaignSummary: PersonCampaignSummary;
+  /** Every campaign a Duncit account was part of, newest first, on every channel or the ones asked for. */
+  userCampaigns: PersonCampaignPage;
   /** Admin: one half of a user's profile change history, newest first. */
   userChangeLogsTable: UserChangeLogTablePage;
   userClickstream: Array<AppAnalyticsEvent>;
@@ -43231,14 +44260,24 @@ export type Query = {
   websiteUpcomingPods: Array<WebsitePod>;
   /** The default header assets every media-header scenario falls back to. Cheap: no AiSensy read. */
   whatsappDefaultMedia: WaDefaultMedia;
+  /** What sending this many messages of an AiSensy campaign's template would cost, against the wallet. */
+  whatsappEstimate: WhatsappEstimate;
   /** One send attempt in full — the detail behind a row of the merged WhatsApp log. */
   whatsappMessageLog?: Maybe<WaMessageLogRow>;
+  /** What each kind of message was really billed at in the last days, read from AiSensy. Nothing is changed. */
+  whatsappObservedRates: Array<WhatsappObservedRate>;
   /** One WhatsApp preference change in full. Null when it no longer exists. */
   whatsappPreferenceLogDetail?: Maybe<WaPreferenceLogDetail>;
   /** Every WhatsApp opt-out and opt-in, newest first. */
   whatsappPreferenceLogsTable: WaPreferenceLogTablePage;
+  /** What each kind of WhatsApp message costs, as the settings hold it. */
+  whatsappRates: WhatsappRates;
   /** Every automatic message, its switch, and what AiSensy holds for it. */
   whatsappScenarios: WaScenarioBoard;
+  /** Where a template's button must point for its presses to be known per person. */
+  whatsappTrackedBase: Scalars['String']['output'];
+  /** What is left in the AiSensy wallet, with the number's daily limit and quality. fresh reads it again instead of the last minute's answer. */
+  whatsappWallet: WhatsappWallet;
   withdrawalMinimums: WithdrawalMinimums;
   withdrawalRequests: Array<WalletWithdrawal>;
   withdrawalRequestsTable: WalletWithdrawalTablePage;
@@ -43766,6 +44805,57 @@ export type QueryBugOccurrencesArgs = {
 
 
 export type QueryBugsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCampaignAudienceCheckArgs = {
+  audience: CampaignAudienceInput;
+  campaign_id?: InputMaybe<Scalars['ID']['input']>;
+  channel: CampaignChannel;
+  devices?: InputMaybe<Array<CampaignDevice>>;
+  template_params?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type QueryCampaignDashboardArgs = {
+  channels?: InputMaybe<Array<CampaignChannel>>;
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+};
+
+
+export type QueryCampaignDetailArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryCampaignRecipientArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+  recipient_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCampaignRecipientsCsvArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+  which?: InputMaybe<CampaignRecipientFilter>;
+};
+
+
+export type QueryCampaignRecipientsTableArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+  which?: InputMaybe<CampaignRecipientFilter>;
+};
+
+
+export type QueryCampaignsTableArgs = {
+  channels?: InputMaybe<Array<CampaignChannel>>;
+  list_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -45506,6 +46596,27 @@ export type QueryLatestReleasePreflightArgs = {
 };
 
 
+export type QueryLeadCampaignEventsArgs = {
+  lead_id: Scalars['ID']['input'];
+  lead_type: AudienceLeadType;
+  recipient_id: Scalars['ID']['input'];
+};
+
+
+export type QueryLeadCampaignSummaryArgs = {
+  lead_id: Scalars['ID']['input'];
+  lead_type: AudienceLeadType;
+};
+
+
+export type QueryLeadCampaignsArgs = {
+  channels?: InputMaybe<Array<CampaignChannel>>;
+  lead_id: Scalars['ID']['input'];
+  lead_type: AudienceLeadType;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryLeadSurveyArgs = {
   category_id?: InputMaybe<Scalars['ID']['input']>;
   entity: LeadSurveyEntity;
@@ -47021,6 +48132,11 @@ export type QueryPreviewCrmLeadQualityBulkArgs = {
 };
 
 
+export type QueryPreviewEmailCampaignArgs = {
+  input: EmailPreviewInput;
+};
+
+
 export type QueryPreviewVenueFoodCouponArgs = {
   input: PreviewVenueFoodCouponInput;
 };
@@ -47570,6 +48686,12 @@ export type QuerySocialCalendarArgs = {
   from: Scalars['String']['input'];
   platform?: InputMaybe<SocialPlatform>;
   to: Scalars['String']['input'];
+};
+
+
+export type QuerySocialCampaignInsightsArgs = {
+  channel: CampaignChannel;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -48304,6 +49426,24 @@ export type QueryUserBlocksTableArgs = {
 };
 
 
+export type QueryUserCampaignEventsArgs = {
+  recipient_id: Scalars['ID']['input'];
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryUserCampaignSummaryArgs = {
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryUserCampaignsArgs = {
+  channels?: InputMaybe<Array<CampaignChannel>>;
+  query?: InputMaybe<TableQueryInput>;
+  user_id: Scalars['ID']['input'];
+};
+
+
 export type QueryUserChangeLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   scope: UserChangeLogScope;
@@ -48772,8 +49912,19 @@ export type QueryWebsiteUpcomingPodsArgs = {
 };
 
 
+export type QueryWhatsappEstimateArgs = {
+  messages: Scalars['Int']['input'];
+  wa_campaign_name: Scalars['String']['input'];
+};
+
+
 export type QueryWhatsappMessageLogArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryWhatsappObservedRatesArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -48784,6 +49935,11 @@ export type QueryWhatsappPreferenceLogDetailArgs = {
 
 export type QueryWhatsappPreferenceLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWhatsappWalletArgs = {
+  fresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -52291,6 +53447,242 @@ export type SocialCalendarKind =
   | 'PLANNED'
   | 'PUBLISHED';
 
+export type SocialCampaignAccount = {
+  __typename?: 'SocialCampaignAccount';
+  account_id: Scalars['ID']['output'];
+  avatar_url: Scalars['String']['output'];
+  days: Array<SocialCampaignAccountDay>;
+  /** Its days since the campaign started, added up. */
+  figures: Array<SocialCampaignFigure>;
+  followers?: Maybe<Scalars['Int']['output']>;
+  followers_at_launch?: Maybe<Scalars['Int']['output']>;
+  followers_gained?: Maybe<Scalars['Int']['output']>;
+  handle: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Null once it is no longer connected. */
+  status?: Maybe<SocialAccountStatus>;
+};
+
+/** What an account itself did on one day. Reach is that day's people: somebody reached on two days is in both. */
+export type SocialCampaignAccountDay = {
+  __typename?: 'SocialCampaignAccountDay';
+  day: Scalars['String']['output'];
+  engagement?: Maybe<Scalars['Float']['output']>;
+  follows?: Maybe<Scalars['Float']['output']>;
+  link_clicks?: Maybe<Scalars['Float']['output']>;
+  profile_visits?: Maybe<Scalars['Float']['output']>;
+  reach?: Maybe<Scalars['Float']['output']>;
+  views?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Whether a figure can be read with the accounts that are connected now. */
+export type SocialCampaignAvailability = {
+  __typename?: 'SocialCampaignAvailability';
+  available: Scalars['Boolean']['output'];
+  gap?: Maybe<SocialMetricGap>;
+  metric: SocialMetric;
+  /** What to do about it, in plain words; empty when it can be read. */
+  why: Scalars['String']['output'];
+};
+
+/** What a campaign of posts holds, beside what every campaign has. */
+export type SocialCampaignContent = {
+  __typename?: 'SocialCampaignContent';
+  account_ids: Array<Scalars['ID']['output']>;
+  goal: Scalars['String']['output'];
+  /** When the network was last asked about it. */
+  insights_at?: Maybe<Scalars['String']['output']>;
+  /** A reviewer must say yes to each post before it goes out. */
+  needs_approval: Scalars['Boolean']['output'];
+  /** Its posts in order, each with a time of its own or none. */
+  plan: Array<SocialCampaignPlan>;
+  /** Its posts as Publishing has them: a draft with the links as they were typed, anything else with the campaign's own. */
+  posts: Array<SocialScheduledPost>;
+};
+
+/** One figure: its value, or why there is none and what to do about it. */
+export type SocialCampaignFigure = {
+  __typename?: 'SocialCampaignFigure';
+  gap?: Maybe<SocialMetricGap>;
+  metric: SocialMetric;
+  /** How many of the posts (or days of an account) it was read from. */
+  posts: Scalars['Int']['output'];
+  /** Null when the network gives none. */
+  value?: Maybe<Scalars['Float']['output']>;
+  /** In plain words; empty when the value is there. */
+  why: Scalars['String']['output'];
+};
+
+/** Something to put right on a network. */
+export type SocialCampaignFix = {
+  __typename?: 'SocialCampaignFix';
+  /** The accounts it is about, by name; empty when it is the whole network. */
+  accounts: Array<Scalars['String']['output']>;
+  gap: SocialMetricGap;
+  why: Scalars['String']['output'];
+};
+
+export type SocialCampaignInput = {
+  /** Connected accounts of the network. */
+  account_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** The network. A campaign stays on it. */
+  channel: CampaignChannel;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** What it is meant to bring in, in a few words. */
+  goal?: InputMaybe<Scalars['String']['input']>;
+  /** Set to change a saved campaign nothing of which is out. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  name: Scalars['String']['input'];
+  /** A reviewer must say yes to each post. Always so for a marketing editor's. */
+  needs_approval?: InputMaybe<Scalars['Boolean']['input']>;
+  /** In order. A saved post left out is deleted. */
+  posts?: InputMaybe<Array<SocialCampaignPostInput>>;
+  schedule: CampaignScheduleInput;
+};
+
+/** Everything the network, the links and the accounts say of a campaign of posts. */
+export type SocialCampaignInsights = {
+  __typename?: 'SocialCampaignInsights';
+  accounts: Array<SocialCampaignAccount>;
+  channel: CampaignChannel;
+  engagement_rate?: Maybe<Scalars['Float']['output']>;
+  /** All of its posts together. Somebody who saw two of them is in the reach of both. */
+  figures: Array<SocialCampaignFigure>;
+  id: Scalars['ID']['output'];
+  link_totals: SocialCampaignLinkTotals;
+  links: Array<SocialCampaignLink>;
+  /** When it is asked again; null once its posts are too old for that. */
+  next_read_at?: Maybe<Scalars['String']['output']>;
+  posts: Array<SocialCampaignPostInsights>;
+  /** When the network was last asked; null before the first time. */
+  read_at?: Maybe<Scalars['String']['output']>;
+  /** Being read now. */
+  reading: Scalars['Boolean']['output'];
+  /** How the comments on its posts read, once the accounts' sync has brought them in. */
+  sentiment: SocialSentimentSummary;
+  trend: Array<SocialCampaignTrendPoint>;
+};
+
+/** A tracked link of the campaign and everything it brought. */
+export type SocialCampaignLink = {
+  __typename?: 'SocialCampaignLink';
+  /** Pods joined after following it, inside the attribution window. */
+  bookings: Scalars['Int']['output'];
+  checkouts: Scalars['Int']['output'];
+  clicks: Scalars['Int']['output'];
+  label: Scalars['String']['output'];
+  last_at?: Maybe<Scalars['String']['output']>;
+  /** Payments credited to it. */
+  payments: Scalars['Int']['output'];
+  /** Different people who followed it. */
+  people: Scalars['Int']['output'];
+  pod_views: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  short_link_id: Scalars['ID']['output'];
+  /** What the posts say instead. */
+  short_url: Scalars['String']['output'];
+  signups: Scalars['Int']['output'];
+  /** Where it leads. */
+  url: Scalars['String']['output'];
+};
+
+export type SocialCampaignLinkTotals = {
+  __typename?: 'SocialCampaignLinkTotals';
+  clicks: Scalars['Int']['output'];
+  /** Sign-ups, bookings and other payments. */
+  conversions: Scalars['Int']['output'];
+  /** Different people over all of its links. */
+  people: Scalars['Int']['output'];
+  read_at?: Maybe<Scalars['String']['output']>;
+  revenue: Scalars['Float']['output'];
+};
+
+/** One network, as the campaign pages need to know it. */
+export type SocialCampaignNetwork = {
+  __typename?: 'SocialCampaignNetwork';
+  /** What can be read of an account, by the day. */
+  account_figures: Array<SocialCampaignAvailability>;
+  /** Connected accounts that work. */
+  accounts: Scalars['Int']['output'];
+  can_publish: Scalars['Boolean']['output'];
+  /** The Tech portal's category of that app. */
+  category: Scalars['String']['output'];
+  channel: CampaignChannel;
+  /** Its app is set up in the Tech portal. */
+  configured: Scalars['Boolean']['output'];
+  /** Accounts that have to be connected again. */
+  expired: Scalars['Int']['output'];
+  /** What can be read of a post. */
+  figures: Array<SocialCampaignAvailability>;
+  missing: Array<SocialCampaignFix>;
+};
+
+/** When a post of a campaign goes out: at its own time, or with the campaign when it has none. */
+export type SocialCampaignPlan = {
+  __typename?: 'SocialCampaignPlan';
+  post_id: Scalars['ID']['output'];
+  scheduled_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** One post of a campaign. Every link in it becomes the campaign's own tracked one when it goes out. */
+export type SocialCampaignPostInput = {
+  /** Instagram usernames to invite, at most 3. */
+  collaborators?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Posted under an Instagram post once it is out. */
+  first_comment?: InputMaybe<Scalars['String']['input']>;
+  /** Set to change a post of this campaign that has not gone out. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** The idea it was written from. */
+  idea_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Every piece of media in order; two or more make a carousel. */
+  media?: InputMaybe<Array<SocialPostMediaInput>>;
+  /** The pod it promotes. */
+  pod_id?: InputMaybe<Scalars['ID']['input']>;
+  /** FEED when omitted. REEL and STORY are Instagram's alone. */
+  post_type?: InputMaybe<SocialPostType>;
+  /** The Reel Studio project its reel was cut in. */
+  reel_project_id?: InputMaybe<Scalars['ID']['input']>;
+  /** A time of its own, ISO; without one it goes out when the campaign does. */
+  scheduled_at?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** One post on one account. */
+export type SocialCampaignPostInsights = {
+  __typename?: 'SocialCampaignPostInsights';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  /** Engagement over reach, or over views where the network gives no reach, in percent. */
+  engagement_rate?: Maybe<Scalars['Float']['output']>;
+  figures: Array<SocialCampaignFigure>;
+  media_url: Scalars['String']['output'];
+  permalink: Scalars['String']['output'];
+  post_id: Scalars['ID']['output'];
+  published_at: Scalars['String']['output'];
+  read_at?: Maybe<Scalars['String']['output']>;
+  text: Scalars['String']['output'];
+};
+
+/** What one day added, in the admin's time zone. A figure is null on a day the network was not heard from. */
+export type SocialCampaignTrendPoint = {
+  __typename?: 'SocialCampaignTrendPoint';
+  /** How often the campaign's links were followed that day, counted by Duncit. */
+  clicks: Scalars['Int']['output'];
+  comments?: Maybe<Scalars['Float']['output']>;
+  day: Scalars['String']['output'];
+  engagement?: Maybe<Scalars['Float']['output']>;
+  /** Followers of the campaign's accounts together; null before any count. */
+  followers?: Maybe<Scalars['Int']['output']>;
+  likes?: Maybe<Scalars['Float']['output']>;
+  link_clicks?: Maybe<Scalars['Float']['output']>;
+  reach?: Maybe<Scalars['Float']['output']>;
+  saves?: Maybe<Scalars['Float']['output']>;
+  shares?: Maybe<Scalars['Float']['output']>;
+  views?: Maybe<Scalars['Float']['output']>;
+  /** By how many people. */
+  visitors: Scalars['Int']['output'];
+};
+
 export type SocialChatAccount = {
   __typename?: 'SocialChatAccount';
   avatar_url: Scalars['String']['output'];
@@ -52985,6 +54377,63 @@ export type SocialMessageStatus =
   | 'RECEIVED'
   | 'SENT';
 
+/** A figure a network keeps about a post or an account. Every one is a count, except the two watch times, which are seconds. */
+export type SocialMetric =
+  | 'AVG_WATCH_S'
+  | 'COMMENTS'
+  /** Likes, comments, shares and saves together, or the network's own total. */
+  | 'ENGAGEMENT'
+  | 'FOLLOWS'
+  | 'LIKES'
+  /** Taps on a link, as the network counts them. The campaign's own links are counted by Duncit. */
+  | 'LINK_CLICKS'
+  /** Taps anywhere on the post. */
+  | 'POST_CLICKS'
+  | 'PROFILE_VISITS'
+  /** People who saw it. */
+  | 'REACH'
+  | 'SAVES'
+  | 'SHARES'
+  | 'VIDEO_VIEWS'
+  /** How often it was seen. */
+  | 'VIEWS'
+  | 'WATCH_TIME_S';
+
+/** Why a figure is not there. A figure nobody gave is never a zero. */
+export type SocialMetricGap =
+  /** The app's plan does not include it, or its credits ran out. */
+  | 'ACCESS_LEVEL'
+  /** The API it comes from is switched off in the network's developer console. */
+  | 'API_NOT_ENABLED'
+  /** The API version the app is pinned to was retired. */
+  | 'API_VERSION'
+  /** The account is no longer connected. */
+  | 'DISCONNECTED'
+  /** The connection was not given the permission: reconnect the account to see it. */
+  | 'MISSING_PERMISSION'
+  /** The network's app is not set up in the Tech portal. */
+  | 'NOT_CONFIGURED'
+  /** Too few people saw it for the network to say. */
+  | 'NOT_ENOUGH_DATA'
+  /** The network does not count it for this kind of post. */
+  | 'NOT_SUPPORTED'
+  /** Not reported yet. */
+  | 'NOT_YET'
+  /** No account of the network is connected. */
+  | 'NO_ACCOUNT'
+  /** The network never said which post this became. */
+  | 'NO_POST_ID'
+  /** The network no longer has the post. */
+  | 'POST_NOT_FOUND'
+  /** The network was asked too often; it is asked again later. */
+  | 'RATE_LIMITED'
+  /** The account's access has expired. */
+  | 'RECONNECT'
+  /** The network keeps it for a while, and that has passed. */
+  | 'TOO_OLD'
+  /** The network could not be reached. */
+  | 'UNAVAILABLE';
+
 /** One account a grant found. */
 export type SocialPendingAccount = {
   __typename?: 'SocialPendingAccount';
@@ -53072,6 +54521,15 @@ export type SocialPostAverage = {
   posts: Scalars['Int']['output'];
   shares: Scalars['Float']['output'];
   views: Scalars['Float']['output'];
+};
+
+/** The social campaign a post is part of, as the post's card names it. */
+export type SocialPostCampaign = {
+  __typename?: 'SocialPostCampaign';
+  /** The network: a campaign stays on one. */
+  channel: SocialPlatform;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
 };
 
 /** One network's own caption, in place of the post's text there. */
@@ -53274,6 +54732,10 @@ export type SocialScheduledPost = {
   __typename?: 'SocialScheduledPost';
   /** The marketing run that waits for (or recorded) the decision. */
   approval_run_id?: Maybe<Scalars['String']['output']>;
+  /** That campaign, by name; null for any other post. */
+  campaign?: Maybe<SocialPostCampaign>;
+  /** The social campaign this post belongs to; empty for any other post. */
+  campaign_id?: Maybe<Scalars['String']['output']>;
   /** Per-network captions in place of text; empty when every network gets the same text. */
   captions: Array<SocialPostCaption>;
   /** Instagram usernames invited as collaborators; the other networks ignore them. */
@@ -53307,6 +54769,8 @@ export type SocialScheduledPost = {
 
 export type SocialScheduledPostInput = {
   account_ids: Array<Scalars['ID']['input']>;
+  /** The social campaign this post belongs to. Every link in it is then swapped for the campaign's own tracked one, unless it is saved as a draft. An edit that leaves it out keeps the one it had. */
+  campaign_id?: InputMaybe<Scalars['ID']['input']>;
   /** A caption per network in place of text; one per network, and only those the post goes to are kept. */
   captions?: InputMaybe<Array<SocialPostCaptionInput>>;
   /** Instagram usernames to invite as collaborators, at most 3 (the Instagram API limit); only Instagram uses them. */
@@ -64619,6 +66083,158 @@ export type WhatsAppOtpRequestResult = {
   __typename?: 'WhatsAppOtpRequestResult';
   dev_otp?: Maybe<Scalars['String']['output']>;
   ok: Scalars['Boolean']['output'];
+};
+
+export type WhatsappCampaignButton = {
+  __typename?: 'WhatsappCampaignButton';
+  /** Where the button sits on the template, counting from zero. */
+  index: Scalars['Int']['output'];
+  /** The page a button of ours opens. Its link is then each person's own, so every press is known. */
+  url: Scalars['String']['output'];
+  /** What fills its link, when the button is not one of ours. */
+  value: Scalars['String']['output'];
+};
+
+export type WhatsappCampaignButtonInput = {
+  index: Scalars['Int']['input'];
+  url?: InputMaybe<Scalars['String']['input']>;
+  value?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WhatsappCampaignContent = {
+  __typename?: 'WhatsappCampaignContent';
+  audience: CampaignAudienceChoice;
+  buttons: Array<WhatsappCampaignButton>;
+  ignore_quiet: Scalars['Boolean']['output'];
+  media?: Maybe<AisensyMedia>;
+  /** What one message costs, frozen when it launched. */
+  msg_rate: Scalars['Float']['output'];
+  numbers: Array<CampaignContact>;
+  people: Array<Scalars['ID']['output']>;
+  /** Days between runs; 0 sends once. */
+  repeat_every_days: Scalars['Int']['output'];
+  /** Shared by every run of one repeating campaign. */
+  series_id: Scalars['String']['output'];
+  sync_error: Scalars['String']['output'];
+  /** When it was last asked. */
+  synced_at?: Maybe<Scalars['String']['output']>;
+  template_category: Scalars['String']['output'];
+  template_name: Scalars['String']['output'];
+  template_params: Array<Scalars['String']['output']>;
+  /** Whether AiSensy can be asked what happened to its messages. */
+  tracked: Scalars['Boolean']['output'];
+  wa_campaign_name: Scalars['String']['output'];
+  /** What the AiSensy wallet held when it started; null when it could not be read. */
+  wallet_before?: Maybe<Scalars['Float']['output']>;
+};
+
+export type WhatsappCampaignInput = {
+  audience: CampaignAudienceInput;
+  buttons?: InputMaybe<Array<WhatsappCampaignButtonInput>>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Set to change a saved campaign that has not started. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Send inside quiet hours too. */
+  ignore_quiet?: InputMaybe<Scalars['Boolean']['input']>;
+  media?: InputMaybe<AisensyMediaInput>;
+  name: Scalars['String']['input'];
+  /** Days between runs, 0 to 90, for a saved audience only. */
+  repeat_every_days?: InputMaybe<Scalars['Int']['input']>;
+  schedule: CampaignScheduleInput;
+  /** In order. May use {{first_name}}, {{last_name}}, {{full_name}}, {{city}} and {{state}}; an address in one becomes each person's own. */
+  template_params?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** The AiSensy campaign whose template is sent. */
+  wa_campaign_name?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** What a WhatsApp campaign is about to cost, against the wallet. */
+export type WhatsappEstimate = {
+  __typename?: 'WhatsappEstimate';
+  balance_after?: Maybe<Scalars['Float']['output']>;
+  /** MARKETING, UTILITY, AUTHENTICATION or SERVICE; empty when AiSensy could not say. */
+  category: Scalars['String']['output'];
+  currency: Scalars['String']['output'];
+  /** Whether the wallet covers it; null when the wallet could not be read. */
+  enough?: Maybe<Scalars['Boolean']['output']>;
+  messages: Scalars['Int']['output'];
+  /** More people than the number may write to in a day. */
+  over_daily_limit: Scalars['Boolean']['output'];
+  /** Per message, with what is charged on top of Meta's rate. */
+  rate: Scalars['Float']['output'];
+  subtotal: Scalars['Float']['output'];
+  tax: Scalars['Float']['output'];
+  tax_percent: Scalars['Float']['output'];
+  template_name: Scalars['String']['output'];
+  total: Scalars['Float']['output'];
+  wallet: WhatsappWallet;
+};
+
+/** What one kind of message was really billed at lately, read from AiSensy. */
+export type WhatsappObservedRate = {
+  __typename?: 'WhatsappObservedRate';
+  category: Scalars['String']['output'];
+  messages: Scalars['Float']['output'];
+  per_message: Scalars['Float']['output'];
+  spent: Scalars['Float']['output'];
+};
+
+/** What each kind of WhatsApp message costs, and how that was learned. */
+export type WhatsappRates = {
+  __typename?: 'WhatsappRates';
+  authentication_per_msg: Scalars['Float']['output'];
+  currency_symbol: Scalars['String']['output'];
+  marketing_per_msg: Scalars['Float']['output'];
+  /** The most marketing messages one number may get in 7 days; 0 is no limit. */
+  marketing_weekly_cap: Scalars['Int']['output'];
+  /** Charged on top of Meta's rate for every paid message. */
+  platform_fee_per_msg: Scalars['Float']['output'];
+  service_per_msg: Scalars['Float']['output'];
+  /** MANUAL, or AISENSY when they were read from its bills. */
+  source: Scalars['String']['output'];
+  /** Added to a campaign's estimate. */
+  tax_percent: Scalars['Float']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  utility_per_msg: Scalars['Float']['output'];
+};
+
+/** Every field is optional: one left out keeps its value. */
+export type WhatsappRatesInput = {
+  authentication_per_msg?: InputMaybe<Scalars['Float']['input']>;
+  currency_symbol?: InputMaybe<Scalars['String']['input']>;
+  marketing_per_msg?: InputMaybe<Scalars['Float']['input']>;
+  marketing_weekly_cap?: InputMaybe<Scalars['Int']['input']>;
+  platform_fee_per_msg?: InputMaybe<Scalars['Float']['input']>;
+  service_per_msg?: InputMaybe<Scalars['Float']['input']>;
+  tax_percent?: InputMaybe<Scalars['Float']['input']>;
+  utility_per_msg?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** The AiSensy wallet and number, read live. */
+export type WhatsappWallet = {
+  __typename?: 'WhatsappWallet';
+  active_users: Scalars['Float']['output'];
+  active_users_quota: Scalars['Float']['output'];
+  balance: Scalars['Float']['output'];
+  checked_at: Scalars['String']['output'];
+  /** Whether the Tech portal holds the AiSensy Project ID and Project API Key. */
+  configured: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  /** How many people the number may start a conversation with in a day; null when there is no limit or none is known. */
+  daily_limit?: Maybe<Scalars['Int']['output']>;
+  /** Why it could not be read: NOT_CONFIGURED, or what AiSensy said. Empty when it could. */
+  error: Scalars['String']['output'];
+  /** At or below the amount Campaign Settings warns at. */
+  low: Scalars['Boolean']['output'];
+  low_at: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  number: Scalars['String']['output'];
+  plan: Scalars['String']['output'];
+  plan_renews_on: Scalars['String']['output'];
+  /** GREEN, YELLOW or RED. */
+  quality: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  /** Meta's messaging limit for the number, e.g. TIER_1K. */
+  tier: Scalars['String']['output'];
 };
 
 /**

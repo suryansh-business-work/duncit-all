@@ -49,7 +49,7 @@ export const MCP_CATEGORIES = [
   { key: 'analytics', label: 'Analytics', description: 'Product and entity analytics, App Insights (Google Play and App Store statistics), analytics mails, alerts and Google Analytics.' },
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
-  { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, app builds and releases and rate limits.' },
+  { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
   { key: 'tests', label: 'Testing & quality', description: 'The confidence dashboard, unit, E2E, stress and regression runs, E2E flows and the manual test board.' },
   { key: 'ads', label: 'Ads', description: 'Ad requests and campaigns.' },
   { key: 'chat', label: 'Chat', description: 'Pod chats and staff chat.' },

@@ -90,8 +90,11 @@ const CONFIRM_FIELDS = new Set([
   'changePlayRollout',
   'addTestFlightBuildToGroup',
   'updateMobileDistribution',
-  'confirmMobileDistribution',
   'applyMobileOwnership',
+  // A new Apple certificate, of which an account holds only a few; and a CI run
+  // that can also send its AAB to Google Play internal testing.
+  'generateIosSigning',
+  'triggerAppBuild',
   'generatePhysicalGiftCards',
   // Gift card orders: booking spends the ShipRocket wallet and sends a courier;
   // stock and the default design change what every member can buy; "printed"
@@ -252,7 +255,21 @@ const OUTWARD_WORDS = new Set([
  * a commission offer, or adding to a published one, emails, WhatsApps and
  * notifies everybody on it.
  */
-const OUTWARD_FIELDS = new Set(['setCommissionOfferStatus', 'addCommissionOfferMembers', 'resendCommissionOfferMessages']);
+const OUTWARD_FIELDS = new Set([
+  'setCommissionOfferStatus',
+  'addCommissionOfferMembers',
+  'resendCommissionOfferMessages',
+  // Mobile applications: these reach Google or Apple, and a logged rejection
+  // goes out on Slack and email.
+  'submitLatestBuildToStore',
+  'changePlayRollout',
+  'addTestFlightBuildToGroup',
+  'disableTestFlightPublicLink',
+  'generateIosSigning',
+  'testMobileConnection',
+  'checkMobileVisibility',
+  'logStoreRejection',
+]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {
   if (kind === 'QUERY') return 'READ';

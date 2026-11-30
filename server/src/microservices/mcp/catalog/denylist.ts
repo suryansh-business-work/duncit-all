@@ -17,6 +17,14 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // password and the App Store Connect key. CI fetches them; nobody else may.
   ['iosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['crmIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
+  // App builds: a build row is what a runner produced, and its artifact is what a
+  // release sends. An agent that could write either could pass any file off as
+  // a checked build of an application.
+  ['reportAppBuild', 'called by CI, not a person: a build row records what a runner produced'],
+  ['appBuildUploadAuth', 'called by CI, not a person: returns a one-shot upload ticket for a build artifact'],
+  // "I opened the store's console and it is private" is a person's own word, and
+  // what lets Duncit CRM out. An agent saving the setup must never also vouch for it.
+  ['confirmMobileDistribution', 'only a person who checked the store console confirms that Duncit CRM is private'],
   ['requestDbBackupDownload', 'returns a link to a full database archive'],
   ['startE2eRun', 'hands the E2E workflow its test credentials; CI only'],
   // The unit-test reporter's writes: a CI run records what it ran, not a person.

@@ -1,8 +1,11 @@
 import { useCallback, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { logs } from '@duncit/logs';
+import type { OptOutReason } from '@duncit/utils';
+import { useOptOutReason } from '../../components/opt-out-reason';
 import {
   MY_WHATSAPP_PREFERENCE,
+  NOTE_MY_WHATSAPP_OPT_OUT_REASON,
   SET_ALL_MY_WHATSAPP_PREFERENCES,
   SET_MY_WHATSAPP_PREFERENCE,
   type WhatsAppPreference,
@@ -28,6 +31,11 @@ export function useWhatsAppPreferences() {
 
   const [setOne] = useMutation<any>(SET_MY_WHATSAPP_PREFERENCE);
   const [setEvery] = useMutation<any>(SET_ALL_MY_WHATSAPP_PREFERENCES);
+  const [noteReason] = useMutation<Record<string, boolean>>(NOTE_MY_WHATSAPP_OPT_OUT_REASON);
+  const reason = useOptOutReason(
+    useCallback((picked: OptOutReason) => noteReason({ variables: { reason: picked } }), [noteReason]),
+  );
+  const { afterSave } = reason;
 
   const preference = data?.myWhatsappPreference ?? null;
 
@@ -46,6 +54,7 @@ export function useWhatsAppPreferences() {
       try {
         await work();
         setSaved(true);
+        afterSave(enabled);
       } catch (error) {
         setSaveFailed(true);
         logs.mWeb.error('useWhatsAppPreferences', 'save', { error, category, enabled });
@@ -53,7 +62,7 @@ export function useWhatsAppPreferences() {
         setBusyCategory(null);
       }
     },
-    [],
+    [afterSave],
   );
 
   /** Toggle one category. The mutation returns the whole sheet, so the cache
@@ -80,5 +89,6 @@ export function useWhatsAppPreferences() {
     busyCategory,
     setCategory,
     setAll,
+    reason,
   };
 }

@@ -37,6 +37,13 @@ export const MobileSetWhatsappPreferenceDocument = gql(`
   }
 `);
 
+/** Why they switched messages off, once the switch itself is saved. */
+export const MobileNoteWhatsappOptOutReasonDocument = gql(`
+  mutation MobileNoteWhatsappOptOutReason($reason: PreferenceOptOutReason!) {
+    noteMyWhatsappOptOutReason(reason: $reason)
+  }
+`);
+
 export const MobileSetAllWhatsappPreferencesDocument = gql(`
   mutation MobileSetAllWhatsappPreferences($enabled: Boolean!) {
     setAllMyWhatsappPreferences(enabled: $enabled) {

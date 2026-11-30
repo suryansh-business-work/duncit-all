@@ -53,3 +53,10 @@ export const SET_ALL_MY_WHATSAPP_PREFERENCES = gql`
     setAllMyWhatsappPreferences(enabled: $enabled) { ${FIELDS} }
   }
 `;
+
+/** Why they switched messages off, once the switch itself is saved. */
+export const NOTE_MY_WHATSAPP_OPT_OUT_REASON = gql`
+  mutation NoteMyWhatsappOptOutReason($reason: PreferenceOptOutReason!) {
+    noteMyWhatsappOptOutReason(reason: $reason)
+  }
+`;

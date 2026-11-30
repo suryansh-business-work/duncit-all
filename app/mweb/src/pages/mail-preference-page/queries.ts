@@ -39,14 +39,14 @@ export const MY_MAIL_PREFERENCES = gql`
 `;
 
 export const SET_MY_MAIL_PREFERENCE = gql`
-  mutation SetMyMailPreference($category: String!, $enabled: Boolean!) {
-    setMyMailPreference(category: $category, enabled: $enabled) { ${FIELDS} }
+  mutation SetMyMailPreference($category: String!, $enabled: Boolean!, $ref: String) {
+    setMyMailPreference(category: $category, enabled: $enabled, ref: $ref) { ${FIELDS} }
   }
 `;
 
 export const SET_ALL_MY_MAIL_PREFERENCES = gql`
-  mutation SetAllMyMailPreferences($enabled: Boolean!) {
-    setAllMyMailPreferences(enabled: $enabled) { ${FIELDS} }
+  mutation SetAllMyMailPreferences($enabled: Boolean!, $ref: String) {
+    setAllMyMailPreferences(enabled: $enabled, ref: $ref) { ${FIELDS} }
   }
 `;
 
@@ -63,13 +63,27 @@ export const SET_MAIL_PREFERENCE_BY_TOKEN = gql`
     $t: String!
     $category: String!
     $enabled: Boolean!
+    $ref: String
   ) {
-    setMailPreferenceByToken(e: $e, t: $t, category: $category, enabled: $enabled) { ${FIELDS} }
+    setMailPreferenceByToken(e: $e, t: $t, category: $category, enabled: $enabled, ref: $ref) { ${FIELDS} }
   }
 `;
 
 export const UNSUBSCRIBE_ALL_BY_TOKEN = gql`
-  mutation UnsubscribeAllByToken($e: String!, $t: String!) {
-    unsubscribeAllByToken(e: $e, t: $t) { ${FIELDS} }
+  mutation UnsubscribeAllByToken($e: String!, $t: String!, $ref: String) {
+    unsubscribeAllByToken(e: $e, t: $t, ref: $ref) { ${FIELDS} }
+  }
+`;
+
+/** Why they opted out, once the opt-out itself is saved. */
+export const NOTE_MY_MAIL_OPT_OUT_REASON = gql`
+  mutation NoteMyMailOptOutReason($reason: PreferenceOptOutReason!) {
+    noteMyMailOptOutReason(reason: $reason)
+  }
+`;
+
+export const NOTE_MAIL_OPT_OUT_REASON_BY_TOKEN = gql`
+  mutation NoteMailOptOutReasonByToken($e: String!, $t: String!, $reason: PreferenceOptOutReason!) {
+    noteMailOptOutReasonByToken(e: $e, t: $t, reason: $reason)
   }
 `;

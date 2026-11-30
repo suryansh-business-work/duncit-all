@@ -1,9 +1,13 @@
 import { useCallback, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { logs } from '@duncit/logs';
+import type { OptOutReason } from '@duncit/utils';
+import { useOptOutReason } from '../../components/opt-out-reason';
 import {
   MAIL_PREFERENCES_BY_TOKEN,
   MY_MAIL_PREFERENCES,
+  NOTE_MAIL_OPT_OUT_REASON_BY_TOKEN,
+  NOTE_MY_MAIL_OPT_OUT_REASON,
   SET_ALL_MY_MAIL_PREFERENCES,
   SET_MAIL_PREFERENCE_BY_TOKEN,
   SET_MY_MAIL_PREFERENCE,
@@ -24,8 +28,11 @@ export interface MailPreferenceToken {
  * link with no session at all. The difference is four GraphQL documents and
  * nothing else, so it is resolved here rather than in two near-identical pages —
  * the second copy is where the two would start behaving differently.
+ *
+ * `ref` is the campaign or template the link they came through was in, recorded
+ * beside whatever they change.
  */
-export function useMailPreferences(token: MailPreferenceToken | null) {
+export function useMailPreferences(token: MailPreferenceToken | null, ref: string | null = null) {
   const byToken = token !== null;
   const [saveFailed, setSaveFailed] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -43,6 +50,11 @@ export function useMailPreferences(token: MailPreferenceToken | null) {
 
   const [setOne] = useMutation<any>(byToken ? SET_MAIL_PREFERENCE_BY_TOKEN : SET_MY_MAIL_PREFERENCE);
   const [setEvery] = useMutation<any>(byToken ? UNSUBSCRIBE_ALL_BY_TOKEN : SET_ALL_MY_MAIL_PREFERENCES);
+  const [noteReason] = useMutation<Record<string, boolean>>(byToken ? NOTE_MAIL_OPT_OUT_REASON_BY_TOKEN : NOTE_MY_MAIL_OPT_OUT_REASON);
+  const reason = useOptOutReason(
+    useCallback((picked: OptOutReason) => noteReason({ variables: { ...token, reason: picked } }), [noteReason, token]),
+  );
+  const { afterSave } = reason;
 
   const active = byToken ? linked : mine;
   const preference = byToken
@@ -67,6 +79,7 @@ export function useMailPreferences(token: MailPreferenceToken | null) {
         // The server confirms by email on the way OUT only — confirming an
         // opt-in would be another email somebody just asked for fewer of.
         setConfirmationSent(!enabled);
+        afterSave(enabled);
       } catch (error) {
         setSaveFailed(true);
         logs.mWeb.error('useMailPreferences', 'save', { error, category, enabled });
@@ -74,15 +87,15 @@ export function useMailPreferences(token: MailPreferenceToken | null) {
         setBusyCategory(null);
       }
     },
-    [],
+    [afterSave],
   );
 
   /** Toggle one category. The mutation returns the whole sheet, so the cache
    * lands on the same shape the query wrote and nothing needs refetching. */
   const setCategory = useCallback(
     (category: string, enabled: boolean) =>
-      run(category, enabled, () => setOne({ variables: { ...token, category, enabled } })),
-    [run, setOne, token],
+      run(category, enabled, () => setOne({ variables: { ...token, category, enabled, ref } })),
+    [ref, run, setOne, token],
   );
 
   /**
@@ -94,8 +107,8 @@ export function useMailPreferences(token: MailPreferenceToken | null) {
    */
   const setAll = useCallback(
     (enabled: boolean) =>
-      run('__all__', enabled, () => setEvery({ variables: byToken ? token : { enabled } })),
-    [byToken, run, setEvery, token],
+      run('__all__', enabled, () => setEvery({ variables: byToken ? { ...token, ref } : { enabled, ref } })),
+    [byToken, ref, run, setEvery, token],
   );
 
   return {
@@ -111,6 +124,7 @@ export function useMailPreferences(token: MailPreferenceToken | null) {
     dismissSaved: () => setSaved(false),
     busyCategory,
     canResubscribeAll: !byToken,
+    reason,
     setCategory,
     setAll,
   };

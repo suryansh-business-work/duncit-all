@@ -5,6 +5,7 @@ import { alpha } from '@mui/material/styles';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import { OptOutReasonCard } from '../../components/opt-out-reason';
 import { AuthMessagesCard } from '../account-page/comm-preference';
 import MailPreferenceSection from './MailPreferenceSection';
 import { useMailPreferences, type MailPreferenceToken } from './useMailPreferences';
@@ -36,7 +37,8 @@ export default function MailPreferencePage({ fromLink = false }: Readonly<Props>
   const [params] = useSearchParams();
   const token = fromLink ? tokenFrom(params) : null;
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const state = useMailPreferences(token);
+  const ref = params.get('r');
+  const state = useMailPreferences(token, ref);
 
   // A link with no signature at all, or one the server would not accept.
   if (fromLink && (token === null || state.linkInvalid)) {
@@ -52,7 +54,7 @@ export default function MailPreferencePage({ fromLink = false }: Readonly<Props>
         <DuncitButton
           data-testid="mail-preference-page-sign-in-button"
           component={RouterLink}
-          to="/account/mail-preference"
+          to={`/account/mail-preference${ref ? `?r=${encodeURIComponent(ref)}` : ''}`}
           variant="contained"
         >
           {t('mailPreference.signIn')}
@@ -139,6 +141,8 @@ export default function MailPreferencePage({ fromLink = false }: Readonly<Props>
           {t('mailPreference.saveFailed')}
         </Alert>
       )}
+
+      <OptOutReasonCard state={state.reason} />
 
       {/* Signed-in only: `/unsubscribe` is read by somebody in their inbox
           who has no session, and the sheet this card writes needs one. */}

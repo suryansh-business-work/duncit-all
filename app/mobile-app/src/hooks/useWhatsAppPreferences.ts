@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { logs } from '@duncit/logs';
+import type { OptOutReason } from '@duncit/utils';
 
 import {
+  MobileNoteWhatsappOptOutReasonDocument,
   MobileSetAllWhatsappPreferencesDocument,
   MobileSetWhatsappPreferenceDocument,
   MobileWhatsappPreferenceDocument,
 } from '@/graphql/whatsapp-preference';
+import type { PreferenceOptOutReason } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useOptOutReason } from '@/hooks/useOptOutReason';
 import { useRefreshRegistration } from '@/components/PullToRefresh';
 
 export type WhatsAppPreference = ResultOf<
@@ -34,6 +38,19 @@ export function useWhatsAppPreferences() {
   const [saveFailed, setSaveFailed] = useState(false);
   const [saved, setSaved] = useState(false);
   const [busyCategory, setBusyCategory] = useState<string | null>(null);
+
+  const reason = useOptOutReason(
+    useCallback(
+      (picked: OptOutReason) =>
+        graphqlRequest(
+          MobileNoteWhatsappOptOutReasonDocument,
+          { reason: picked as PreferenceOptOutReason },
+          { auth: true },
+        ),
+      [],
+    ),
+  );
+  const { afterSave } = reason;
 
   const [attempt, setAttempt] = useState(0);
   const refetch = useCallback(() => setAttempt((value) => value + 1), []);
@@ -64,6 +81,7 @@ export function useWhatsAppPreferences() {
       try {
         setPreference(await work());
         setSaved(true);
+        afterSave(enabled);
       } catch (error) {
         setSaveFailed(true);
         logs.mobileApp.error('useWhatsAppPreferences', 'save', { error, category: key, enabled });
@@ -71,7 +89,7 @@ export function useWhatsAppPreferences() {
         setBusyCategory(null);
       }
     },
-    [busyCategory],
+    [afterSave, busyCategory],
   );
 
   const setCategory = useCallback(
@@ -106,5 +124,6 @@ export function useWhatsAppPreferences() {
     busyCategory,
     setCategory,
     setAll,
+    reason,
   };
 }

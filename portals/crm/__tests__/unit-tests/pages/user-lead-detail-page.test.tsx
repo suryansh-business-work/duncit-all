@@ -81,7 +81,8 @@ describe('a WhatsApp lead', () => {
     expect(screen.getByText(/82% sure/)).toBeInTheDocument();
     expect(screen.getByText('Met at the Sunday walk')).toBeInTheDocument();
     expect(screen.getByText('Groups (1)')).toBeInTheDocument();
-    expect(screen.getByText('Weekend Treks')).toBeInTheDocument();
+    // The group with its community, and the community by itself.
+    expect(screen.getByText('Weekend Treks · Community: Mumbai Foodies')).toBeInTheDocument();
     expect(screen.getByText('Communities (1)')).toBeInTheDocument();
     expect(screen.getByTestId('duncit-user-none')).toBeInTheDocument();
     expect(screen.queryByTestId('wa-already-duncit')).toBeNull();

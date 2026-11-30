@@ -9242,6 +9242,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "crmWa.broadcast.draft": "Draft",
   "crmWa.broadcast.paused": "Paused",
   "crmWa.broadcast.running": "Sending",
+  "crmWa.common.groupInCommunity": "{group} · Community: {community}",
   "crmWa.common.hiddenNumber": "Number hidden by WhatsApp",
   "crmWa.common.no": "No",
   "crmWa.common.unknown": "Unknown",

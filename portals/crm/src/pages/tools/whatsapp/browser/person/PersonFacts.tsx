@@ -6,7 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation, type Translate } from '@duncit/shell';
 import { EM_DASH } from '@duncit/table';
 import { InfoRow } from '@duncit/ui';
-import { waPhoneLabel } from '@duncit/utils';
+import { waGroupLabel, waPhoneLabel } from '@duncit/utils';
 import type { ContactDetail } from '../browser.gql';
 
 /** Chips shown before "Show more": a person in hundreds of groups should not fill the drawer. */
@@ -15,6 +15,7 @@ const CHIPS_SHOWN = 12;
 interface RefItem {
   jid: string;
   name: string;
+  community_name?: string | null;
   is_admin?: boolean;
 }
 
@@ -38,7 +39,7 @@ function RefList({ title, refs }: Readonly<{ title: string; refs: readonly RefIt
             variant="outlined"
             color={ref.is_admin ? 'primary' : 'default'}
             icon={ref.is_admin ? <AdminPanelSettingsIcon titleAccess={t('crmWaGen.common.groupAdmin')} /> : undefined}
-            label={ref.name || ref.jid}
+            label={waGroupLabel(ref, t)}
           />
         ))}
       </Stack>

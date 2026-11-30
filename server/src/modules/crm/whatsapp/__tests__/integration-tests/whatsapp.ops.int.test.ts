@@ -47,7 +47,7 @@ describe('operations', () => {
       metadata: { deleted_at: null },
     } as never);
 
-    expect(await Q.waContact(null, { id: String(contact._id) }, manager)).toMatchObject({ display_name: 'Asha', is_lead: false, groups: [{ jid: 'g1', name: 'Runners', is_admin: false }] });
+    expect(await Q.waContact(null, { id: String(contact._id) }, manager)).toMatchObject({ display_name: 'Asha', is_lead: false, groups: [{ jid: 'g1', name: 'Runners', is_admin: false, community_name: null }] });
     expect(await M.waAddContactsToLeads(null, { input: { selection: { ids: [String(contact._id)] } } }, manager)).toMatchObject({ added: 1 });
     expect(await Q.waCountLeads(null, {}, manager)).toBe(1);
 
@@ -131,6 +131,11 @@ describe('rows and numbers', () => {
     expect(lead).toMatchObject({ stage: 'NEW', tags: [], ai_tags: [], list_ids: [], number_status: 'UNKNOWN', messages_sent: 0, do_not_campaign: false, has_replied: false });
     const contact = toContact({ _id: 'x', contact_jid: 'j', push_name: 'p' });
     expect(contact).toMatchObject({ phone: '', number_hidden: true, display_name: 'p', groups: [], groups_count: 0 });
+    const both = toUserLead({ _id: 'x', phone: '1', source_groups: [{ jid: 'g', name: 'Runners', community_name: 'Lucknow' }, { jid: 'h', name: 'Old' }] as never });
+    expect(both.source_groups).toEqual([
+      { jid: 'g', name: 'Runners', community_name: 'Lucknow' },
+      { jid: 'h', name: 'Old', community_name: null },
+    ]);
     expect(toExtraction({ _id: 'x', status: 'DONE' })).toMatchObject({ members: 0, hidden: 0, duncit_users: 0 });
     expect(toExtraction(null)).toBeNull();
   });

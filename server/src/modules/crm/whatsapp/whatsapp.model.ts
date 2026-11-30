@@ -84,10 +84,21 @@ const sourceRefSchema = new Schema(
   { _id: false }
 );
 
+/** A group a person is in, with the community it belongs to (empty for a standalone group). */
+const groupRefSchema = new Schema(
+  {
+    jid: { type: String, default: '' },
+    name: { type: String, default: '' },
+    community_name: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
 const memberRefSchema = new Schema(
   {
     jid: { type: String, default: '' },
     name: { type: String, default: '' },
+    community_name: { type: String, default: '' },
     is_admin: { type: Boolean, default: false },
   },
   { _id: false }
@@ -148,7 +159,7 @@ const userLeadSchema = new Schema(
     // Provenance — which WhatsApp account/community/group(s) this number came from.
     source_account: { type: String, default: '' },
     source_communities: { type: [sourceRefSchema], default: [] },
-    source_groups: { type: [sourceRefSchema], default: [] },
+    source_groups: { type: [groupRefSchema], default: [] },
     imported_at: { type: Date, default: Date.now },
     push_name: { type: String, default: '' },
     is_business: { type: Boolean, default: false },

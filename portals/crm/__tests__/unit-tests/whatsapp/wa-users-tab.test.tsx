@@ -351,7 +351,7 @@ describe('buildContactColumns', () => {
   });
 
   it('exports lists as text and empty values as a dash', () => {
-    expect(column('groups')?.valueGetter?.(contactRow())).toBe('Bandra Brunch Club');
+    expect(column('groups')?.valueGetter?.(contactRow())).toBe('Bandra Brunch Club · Community: Mumbai Foodies');
     expect(column('communities')?.valueGetter?.(contactRow({ communities: [{ jid: 'x@g.us', name: '' }] }))).toBe('x@g.us');
     expect(column('country')?.valueGetter?.(contactRow({ country: null }))).toBe('—');
     expect(column('last_message_text')?.valueGetter?.(contactRow({ last_message_text: null }))).toBe('—');
@@ -369,7 +369,7 @@ describe('buildContactColumns', () => {
     );
     expect(screen.getByTestId('is_business')).toHaveTextContent('Yes');
     expect(screen.getByTestId('is_blocked')).toHaveTextContent('No');
-    expect(screen.getByTestId('groups')).toHaveTextContent('Bandra Brunch Club');
+    expect(screen.getByTestId('groups')).toHaveTextContent('Bandra Brunch Club · Community: Mumbai Foodies');
     expect(screen.getByTestId('is_duncit_user')).toHaveTextContent('Not on Duncit');
   });
 });

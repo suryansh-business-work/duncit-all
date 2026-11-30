@@ -1,6 +1,12 @@
 import { memo } from 'react';
 import { Text, XStack } from 'tamagui';
-import { waNumberStatusView, waPersonName, waStageView, type CrmTone } from '@duncit/utils';
+import {
+  waGroupLabel,
+  waNumberStatusView,
+  waPersonName,
+  waStageView,
+  type CrmTone,
+} from '@duncit/utils';
 
 import { ToneChip } from '@/components/ToneChip';
 import { leadTags } from '@/features/wa-leads/leadRules';
@@ -48,7 +54,7 @@ function flagsOf(t: Translate, lead: LeadRowData): Flag[] {
 /** Who, where and what kind of person, then their tags, groups and messages. */
 function detailLines(t: Translate, lead: LeadRowData): { key: string; text: string }[] {
   const tags = leadTags(lead).map((tag) => tag.label);
-  const groups = lead.source_groups.map((group) => group.name || group.jid);
+  const groups = lead.source_groups.map((group) => waGroupLabel(group, t));
   const counts = [
     `${t('crmWa.field.messagesSent')}: ${lead.messages_sent}`,
     `${t('crmWa.field.messagesReceived')}: ${lead.messages_received}`,

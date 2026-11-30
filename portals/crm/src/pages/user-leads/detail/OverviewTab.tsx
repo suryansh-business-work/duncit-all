@@ -39,7 +39,7 @@ function SourceList({ title, refs }: Readonly<{ title: string; refs: readonly So
       ) : (
         <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {refs.map((ref) => (
-            <Chip key={ref.jid} size="small" variant="outlined" label={sourceName(ref)} />
+            <Chip key={ref.jid} size="small" variant="outlined" label={sourceName(ref, t)} />
           ))}
         </Stack>
       )}

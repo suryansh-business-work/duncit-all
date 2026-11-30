@@ -95,7 +95,7 @@ export const CrmAppWhatsappContactsDocument = gql(`
         verified_name
         number_hidden
         country
-        groups { jid name is_admin }
+        groups { jid name community_name is_admin }
         admin_of
         messages_count
         last_message_at
@@ -124,7 +124,7 @@ export const CrmAppWhatsappContactDocument = gql(`
       verified_name
       country
       source_account
-      groups { jid name is_admin }
+      groups { jid name community_name is_admin }
       communities { jid name }
       admin_of
       messages_count

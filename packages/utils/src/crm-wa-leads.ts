@@ -145,6 +145,15 @@ export function waPersonName(
   return person.display_name || person.name || person.push_name || waPhoneLabel(person.phone, hidden);
 }
 
+/** A group with its community when it has one, e.g. "Runners · Community: Duncit Lucknow". */
+export function waGroupLabel(
+  group: { jid: string; name: string; community_name?: string | null },
+  t: (key: string, options?: { vars?: Record<string, string | number> }) => string,
+): string {
+  const name = group.name || group.jid;
+  return group.community_name ? t('crmWa.common.groupInCommunity', { vars: { group: name, community: group.community_name } }) : name;
+}
+
 export const waInitials = (name: string): string =>
   name
     .replace('+', '')

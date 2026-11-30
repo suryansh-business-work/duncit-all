@@ -10,6 +10,7 @@ export const CRM_WA_BUNDLE: NestedCatalogue = {
     common: {
       unknown: 'Unknown',
       hiddenNumber: 'Number hidden by WhatsApp',
+      groupInCommunity: '{group} · Community: {community}',
       yes: 'Yes',
       no: 'No',
     },

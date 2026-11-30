@@ -318,7 +318,12 @@ export const displayNameOf = (p: Pick<Person, 'name' | 'verified_name' | 'push_n
   p.name || p.verified_name || p.push_name || p.short_name;
 
 function contactSet(p: Person, marks: Marks) {
-  const groups = uniqueByJid(p.memberships).map(({ jid, name, is_admin }) => ({ jid, name, is_admin }));
+  const groups = uniqueByJid(p.memberships).map(({ jid, name, is_admin, community }) => ({
+    jid,
+    name,
+    is_admin,
+    community_name: community?.name ?? '',
+  }));
   const display = displayNameOf(p);
   const userId = p.phone ? (marks.users.get(p.phone) ?? null) : null;
   return {
@@ -348,7 +353,7 @@ function contactSet(p: Person, marks: Marks) {
 }
 
 /** What an existing lead learns from an extraction: where it came from and who it is, never less than before. */
-export function leadEnrichment(contact: Pick<WaContactDoc, 'display_name' | 'push_name' | 'is_business' | 'is_my_contact' | 'is_duncit_user' | 'duncit_user_id' | 'admin_of' | 'groups' | 'communities' | 'country'>) {
+export function leadEnrichment(contact: Pick<WaContactDoc, 'push_name' | 'is_business' | 'is_my_contact' | 'is_duncit_user' | 'duncit_user_id' | 'admin_of' | 'country'>) {
   return {
     $set: {
       is_business: !!contact.is_business,
@@ -359,11 +364,25 @@ export function leadEnrichment(contact: Pick<WaContactDoc, 'display_name' | 'pus
       country: contact.country ?? '',
       ...(contact.push_name ? { push_name: contact.push_name } : {}),
     },
-    $addToSet: {
-      source_groups: { $each: (contact.groups ?? []).map((g) => ({ jid: g.jid, name: g.name })) },
-      source_communities: { $each: (contact.communities ?? []).map((c) => ({ jid: c.jid, name: c.name })) },
-    },
   };
+}
+
+type Sources = Pick<WaContactDoc, 'groups' | 'communities'>;
+
+/**
+ * Put a person's groups and communities on their lead. Each is taken out by its id and added back, so a
+ * renamed group, or one whose community is now known, replaces its old entry instead of standing beside it.
+ */
+export function leadSourceOps(phone: string, contact: Sources): BulkOp[] {
+  const groups = (contact.groups ?? []).map((g) => ({ jid: g.jid, name: g.name, community_name: g.community_name ?? '' }));
+  const communities = (contact.communities ?? []).map((c) => ({ jid: c.jid, name: c.name }));
+  if (groups.length === 0 && communities.length === 0) return [];
+  const filter = { connection_key: KEY, phone };
+  const jids = (refs: { jid: string }[]) => ({ jid: { $in: refs.map((ref) => ref.jid) } });
+  return [
+    { updateOne: { filter, update: { $pull: { source_groups: jids(groups), source_communities: jids(communities) } } } },
+    { updateOne: { filter, update: { $push: { source_groups: { $each: groups }, source_communities: { $each: communities } } } } },
+  ];
 }
 
 async function enrichLeads(people: Person[], marks: Marks): Promise<void> {
@@ -372,6 +391,7 @@ async function enrichLeads(people: Person[], marks: Marks): Promise<void> {
   const contacts = await WaContactModel.find({ connection_key: KEY, contact_jid: { $in: known.map((p) => p.jid) } }).lean<WaContactDoc[]>();
   const ops: BulkOp[] = contacts.flatMap((c) => [
     { updateOne: { filter: { connection_key: KEY, phone: c.phone }, update: leadEnrichment(c) } },
+    ...leadSourceOps(c.phone, c),
     // A lead a person named keeps that name; one with none takes the best known.
     ...(c.display_name
       ? [{ updateOne: { filter: { connection_key: KEY, phone: c.phone, name: { $in: ['', null] } }, update: { $set: { name: c.display_name } } } }]
@@ -498,7 +518,12 @@ export async function syncGroupMembers(groupJid: string): Promise<Person[]> {
 /** Add one group to contacts already known, without dropping the other groups a full run found. */
 async function saveMembership(members: Person[], group: GroupRow): Promise<void> {
   if (members.length === 0) return;
-  const ref = (p: Person) => ({ jid: group.jid, name: group.name, is_admin: p.memberships.some((m) => m.is_admin) });
+  const ref = (p: Person) => ({
+    jid: group.jid,
+    name: group.name,
+    community_name: group.community?.name ?? '',
+    is_admin: p.memberships.some((m) => m.is_admin),
+  });
   const filter = (p: Person) => ({ connection_key: KEY, contact_jid: p.jid });
   await bulkUpdate(
     WaContactModel,

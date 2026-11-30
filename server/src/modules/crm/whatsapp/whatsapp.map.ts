@@ -10,7 +10,12 @@ const iso = (value: Date | string | null | undefined): string | null => (value ?
 type Stored<T> = { [K in keyof T]?: T[K] | null };
 type Ref = { jid?: string | null; name?: string | null };
 
+type GroupRef = Ref & { community_name?: string | null };
+
 const ref = (r: Ref) => ({ jid: r.jid ?? '', name: r.name ?? '' });
+
+/** A group with its community; null when it stands alone, or was stored before communities were kept beside it. */
+const groupRef = (r: GroupRef) => ({ ...ref(r), community_name: r.community_name || null });
 
 export const toCommunity = (d: Stored<WaCommunityDoc>) => ({
   id: String(d._id),
@@ -54,7 +59,7 @@ export const toContact = (d: Stored<WaContactDoc>) => ({
   is_blocked: !!d.is_blocked,
   number_hidden: !!d.number_hidden || !d.phone,
   country: d.country || null,
-  groups: (d.groups ?? []).map((g) => ({ ...ref(g), is_admin: !!g.is_admin })),
+  groups: (d.groups ?? []).map((g) => ({ ...groupRef(g), is_admin: !!g.is_admin })),
   communities: (d.communities ?? []).map(ref),
   groups_count: d.groups_count ?? 0,
   admin_of: d.admin_of ?? 0,
@@ -74,7 +79,7 @@ export const toUserLead = (d: Stored<WaUserLeadDoc>) => ({
   contact_jid: d.contact_jid ?? '',
   source_account: d.source_account ?? '',
   source_communities: (d.source_communities ?? []).map(ref),
-  source_groups: (d.source_groups ?? []).map(ref),
+  source_groups: (d.source_groups ?? []).map(groupRef),
   imported_at: iso(d.imported_at),
   push_name: d.push_name || null,
   is_business: !!d.is_business,

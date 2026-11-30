@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Text, XStack } from 'tamagui';
-import { waPersonName, waPhoneLabel, type CrmTone } from '@duncit/utils';
+import { waGroupLabel, waPersonName, waPhoneLabel, type CrmTone } from '@duncit/utils';
 
 import { ToneChip } from '@/components/ToneChip';
 import type { ContactRowData } from '@/features/whatsapp-generator/types';
@@ -31,7 +31,7 @@ function otherNames(t: Translate, row: ContactRowData): string[] {
 /** The first groups, an admin's marked, and how many more. */
 function groupsLine(t: Translate, row: ContactRowData): string {
   const shown = row.groups.slice(0, GROUPS_SHOWN).map((group) => {
-    const name = group.name || group.jid;
+    const name = waGroupLabel(group, t);
     return group.is_admin ? `${name} (${t('crmWaGen.common.groupAdmin')})` : name;
   });
   const rest = row.groups.length - shown.length;

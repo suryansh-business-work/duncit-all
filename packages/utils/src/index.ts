@@ -2843,6 +2843,7 @@ export {
   WA_USER_TYPES,
   waBroadcastStatusView,
   waFileProblem,
+  waGroupLabel,
   waHealthView,
   waInitials,
   waKindKey,

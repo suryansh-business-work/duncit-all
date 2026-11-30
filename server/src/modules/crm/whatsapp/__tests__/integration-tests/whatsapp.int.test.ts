@@ -333,7 +333,7 @@ describe('whatsappData sync + cache + leads (WA-LeadGen P4/P5)', () => {
     const members = await whatsappData.groupMembers('g1@g.us');
     expect(members.map((m) => m.phone).sort()).toEqual(['919811112222', '919855556666']);
     const [member] = (await whatsappData.listContacts({ search: '919855556666' })).items;
-    expect(member.groups).toContainEqual({ jid: 'g1@g.us', name: 'Runners', is_admin: false });
+    expect(member.groups).toContainEqual({ jid: 'g1@g.us', name: 'Runners', community_name: 'Pune Community', is_admin: false });
     expect(member.communities[0].jid).toBe('comm1@g.us');
     expect((await whatsappData.listUserLeads()).total).toBe(0);
   });

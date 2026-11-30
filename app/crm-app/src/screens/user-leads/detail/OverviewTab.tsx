@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { waGroupLabel } from '@duncit/utils';
 
 import { Card } from '@/components/Card';
 import { ToneChip } from '@/components/ToneChip';
@@ -8,6 +9,7 @@ import { MOBILE } from '@/constants/design';
 import { leadTags, type LeadDetail } from '@/features/wa-leads/leadRules';
 import { waWhen } from '@/features/wa/when';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { Translate } from '@/i18n/fallback';
 import { DuncitUserCard } from '@/screens/wa/DuncitUserCard';
 import { FactRow } from '@/screens/wa/FactRow';
 import { LeadHeader } from './LeadHeader';
@@ -41,8 +43,10 @@ function Chips({
   );
 }
 
-const sources = (refs: readonly { jid: string; name?: string | null }[]) =>
-  refs.map((ref) => ({ key: ref.jid, label: ref.name || ref.jid }));
+const sources = (
+  refs: readonly { jid: string; name: string; community_name?: string | null }[],
+  t: Translate,
+) => refs.map((ref) => ({ key: ref.jid, label: waGroupLabel(ref, t) }));
 
 function PersonCard({ lead, onChanged }: Readonly<Omit<Props, 'actions'>>) {
   const { t } = useTranslation();
@@ -124,13 +128,13 @@ export function OverviewTab({ lead, actions, onChanged }: Readonly<Props>) {
       <YStack gap="$3">
         <Chips
           title={t('crmWaLeads.detail.groups', { vars: { total: lead.source_groups.length } })}
-          items={sources(lead.source_groups)}
+          items={sources(lead.source_groups, t)}
         />
         <Chips
           title={t('crmWaLeads.detail.communities', {
             vars: { total: lead.source_communities.length },
           })}
-          items={sources(lead.source_communities)}
+          items={sources(lead.source_communities, t)}
         />
       </YStack>
     </ScrollView>

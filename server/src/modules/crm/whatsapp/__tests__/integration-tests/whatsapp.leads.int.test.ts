@@ -19,7 +19,7 @@ async function contact(extra: Record<string, unknown> = {}) {
     display_name: `Person ${seq}`,
     has_name: true,
     country: 'IN',
-    groups: [{ jid: 'g1@g.us', name: 'Runners', is_admin: false }],
+    groups: [{ jid: 'g1@g.us', name: 'Runners', community_name: 'Lucknow', is_admin: false }],
     communities: [{ jid: 'c1@g.us', name: 'Lucknow' }],
     groups_count: 1,
     ...extra,
@@ -48,7 +48,9 @@ describe('adding contacts to leads', () => {
     expect(again).toEqual({ added: 0, already_leads: 1, skipped_hidden: 0, skipped_invalid: 0 });
     const row = await WaUserLeadModel.findOne({ phone: a.phone }).lean();
     expect(row).toMatchObject({ name: a.display_name, stage: 'NEW', country: 'IN', tags: ['Yoga', 'Runner', 'VIP'] });
-    expect(row?.source_groups).toEqual([{ jid: 'g1@g.us', name: 'Runners' }]);
+    // Added twice, kept once: the group with its community, and the community itself.
+    expect(row?.source_groups).toEqual([{ jid: 'g1@g.us', name: 'Runners', community_name: 'Lucknow' }]);
+    expect(row?.source_communities).toEqual([{ jid: 'c1@g.us', name: 'Lucknow' }]);
     expect(await WaUserLeadModel.countDocuments()).toBe(2);
     expect(await WaContactModel.findById(a._id).lean()).toMatchObject({ is_lead: true });
   });
@@ -120,7 +122,8 @@ describe('contacts table', () => {
     await contact();
     await contact({ country: 'US' });
     const facets = await waLeads.contactFacets();
-    expect(facets.groups).toEqual([{ value: 'g1@g.us', label: 'Runners', count: 2 }]);
+    expect(facets.groups).toEqual([{ value: 'g1@g.us', label: 'Runners · Lucknow', count: 2 }]);
+    expect(facets.communities).toEqual([{ value: 'c1@g.us', label: 'Lucknow', count: 2 }]);
     expect(facets.countries).toEqual([{ value: 'IN', label: 'IN', count: 1 }, { value: 'US', label: 'US', count: 1 }]);
   });
 });

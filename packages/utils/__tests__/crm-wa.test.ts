@@ -15,6 +15,7 @@ import {
   WA_MEDIA_RULES,
   waBroadcastStatusView,
   waFileProblem,
+  waGroupLabel,
   waFilterField,
   waFilterOp,
   waFilterOps,
@@ -81,6 +82,14 @@ describe('WhatsApp people and files', () => {
     expect(waInitials('Asha  Rao Iyer')).toBe('AR');
     expect(waInitials('+9198')).toBe('9');
     expect(waInitials('')).toBe('');
+  });
+
+  it('names a group together with its community, when it has one', () => {
+    const t = (key: string, options?: { vars?: Record<string, string | number> }) => `${key}|${String(options?.vars?.group)}|${String(options?.vars?.community)}`;
+    expect(waGroupLabel({ jid: 'g1', name: 'Runners', community_name: 'Duncit Lucknow' }, t)).toBe('crmWa.common.groupInCommunity|Runners|Duncit Lucknow');
+    expect(waGroupLabel({ jid: 'g1', name: '', community_name: 'Duncit Lucknow' }, t)).toBe('crmWa.common.groupInCommunity|g1|Duncit Lucknow');
+    expect(waGroupLabel({ jid: 'g1', name: 'Runners', community_name: null }, t)).toBe('Runners');
+    expect(waGroupLabel({ jid: 'g1', name: '' }, t)).toBe('g1');
   });
 
   it('takes only what WhatsApp takes', () => {

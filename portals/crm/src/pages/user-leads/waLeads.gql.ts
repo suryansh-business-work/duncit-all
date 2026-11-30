@@ -21,6 +21,8 @@ type Plain<T, Extra extends keyof T = never> = Omit<T, '__typename' | Extra>;
 export interface SourceRef {
   jid: string;
   name: string;
+  /** For a group: the community it belongs to. */
+  community_name?: string | null;
 }
 interface Sources {
   source_groups: SourceRef[];
@@ -84,6 +86,7 @@ export const WA_LEADS_PAGE = gql`
         source_groups {
           jid
           name
+          community_name
         }
         source_communities {
           jid
@@ -139,6 +142,7 @@ const LEAD_FACTS = gql`
     source_groups {
       jid
       name
+      community_name
     }
     source_communities {
       jid

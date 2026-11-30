@@ -18,6 +18,7 @@ export const WA_CONTACTS = gql`
         groups {
           jid
           name
+          community_name
           is_admin
         }
         communities {
@@ -61,6 +62,7 @@ export const WA_CONTACT = gql`
       groups {
         jid
         name
+        community_name
         is_admin
       }
       communities {

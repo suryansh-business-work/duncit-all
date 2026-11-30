@@ -131,6 +131,8 @@ export const waLeadsTypeDefs = gql`
   type WaMemberRef {
     jid: String!
     name: String!
+    "The community the group belongs to; null when it stands alone."
+    community_name: String
     is_admin: Boolean!
   }
   type WaContactPage {
@@ -150,6 +152,8 @@ export const waLeadsTypeDefs = gql`
   type WaSourceRef {
     jid: String!
     name: String!
+    "For a group: the community it belongs to; null when it stands alone."
+    community_name: String
   }
 
   type WaUserLead {

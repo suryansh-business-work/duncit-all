@@ -4,6 +4,7 @@ import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import { EM_DASH } from '@duncit/table';
+import { waGroupLabel } from '@duncit/utils';
 import type { ContactRow } from '../browser.gql';
 
 const CHIPS_SHOWN = 2;
@@ -38,6 +39,7 @@ export function NameCell({ row }: Readonly<{ row: ContactRow }>) {
 interface RefChip {
   jid: string;
   name: string;
+  community_name?: string | null;
   is_admin?: boolean;
 }
 
@@ -55,7 +57,7 @@ export function RefChips({ refs }: Readonly<{ refs: readonly RefChip[] }>) {
           variant="outlined"
           color={ref.is_admin ? 'primary' : 'default'}
           icon={ref.is_admin ? <AdminPanelSettingsIcon titleAccess={t('crmWaGen.common.groupAdmin')} /> : undefined}
-          label={ref.name || ref.jid}
+          label={waGroupLabel(ref, t)}
         />
       ))}
       {rest > 0 ? <Chip size="small" label={t('crmWaGen.common.more', { vars: { count: rest } })} /> : null}

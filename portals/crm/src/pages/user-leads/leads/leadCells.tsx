@@ -3,12 +3,13 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { EM_DASH } from '@duncit/table';
 import { useTranslation, type Translate } from '@duncit/shell';
+import { waGroupLabel } from '@duncit/utils';
 import type { LeadRow, SourceRef } from '../waLeads.gql';
 
 const waWebUrl = (phone: string) => `https://web.whatsapp.com/send?phone=${phone}`;
 
-/** What a source is called: its name, or its id when WhatsApp gives none. */
-export const sourceName = (ref: SourceRef): string => ref.name || ref.jid;
+/** What a source is called: its name (its id when WhatsApp gives none), and a group's community with it. */
+export const sourceName = (ref: SourceRef, t: Translate): string => waGroupLabel(ref, t);
 
 const SHOWN_CHIPS = 2;
 
@@ -46,7 +47,8 @@ export function ShortChips({ items }: Readonly<{ items: readonly ChipItem[] }>) 
 }
 
 export function SourceChips({ refs }: Readonly<{ refs: readonly SourceRef[] | null | undefined }>) {
-  return <ShortChips items={(refs ?? []).map((ref) => ({ key: ref.jid, label: sourceName(ref) }))} />;
+  const { t } = useTranslation();
+  return <ShortChips items={(refs ?? []).map((ref) => ({ key: ref.jid, label: sourceName(ref, t) }))} />;
 }
 
 /** A person's tags first, then AI's that no one set by hand. */

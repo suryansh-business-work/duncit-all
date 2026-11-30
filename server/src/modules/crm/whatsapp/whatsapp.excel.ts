@@ -35,7 +35,7 @@ interface ExportLead {
   name?: string;
   source_account?: string;
   source_communities?: { name?: string }[];
-  source_groups?: { name?: string }[];
+  source_groups?: { name?: string; community_name?: string }[];
   imported_at?: Date | string | null;
   city?: string;
   area?: string;
@@ -64,7 +64,7 @@ export function buildLeadsWorkbook(leads: ExportLead[]): string {
     Name: l.name ?? '',
     'Source Account': l.source_account ?? '',
     Communities: (l.source_communities ?? []).map((c) => c.name).filter(Boolean).join('; '),
-    Groups: (l.source_groups ?? []).map((g) => g.name).filter(Boolean).join('; '),
+    Groups: (l.source_groups ?? []).map((g) => [g.name, g.community_name].filter(Boolean).join(' · ')).filter(Boolean).join('; '),
     'Imported At': isoDate(l.imported_at),
     City: l.city ?? '',
     Area: l.area ?? '',

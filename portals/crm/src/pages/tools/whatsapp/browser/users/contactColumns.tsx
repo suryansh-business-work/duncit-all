@@ -1,6 +1,6 @@
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import type { Translate } from '@duncit/shell';
-import { waPhoneLabel } from '@duncit/utils';
+import { waGroupLabel, waPhoneLabel } from '@duncit/utils';
 import type { ContactRow, Facet } from '../browser.gql';
 import { DuncitCell, LastMessageCell, LeadCell, NameCell, RefChips, YesNoCell } from './contactCells';
 
@@ -59,7 +59,7 @@ export function buildContactColumns(t: Translate, countries: readonly Facet[]): 
       type: 'text',
       minWidth: 240,
       cellRenderer: (row) => <RefChips refs={row.groups} />,
-      valueGetter: (row) => row.groups.map((item) => item.name || item.jid).join(', '),
+      valueGetter: (row) => row.groups.map((item) => waGroupLabel(item, t)).join(', '),
     },
     {
       field: 'communities',

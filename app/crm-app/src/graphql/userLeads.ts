@@ -35,7 +35,7 @@ export const CrmAppUserLeadsDocument = gql(`
         group_messages
         last_message_at
         last_message_text
-        source_groups { jid name }
+        source_groups { jid name community_name }
       }
     }
   }
@@ -84,7 +84,7 @@ export const CrmAppUserLeadDocument = gql(`
       last_message_text
       has_replied
       source_communities { jid name }
-      source_groups { jid name }
+      source_groups { jid name community_name }
       duncit_user { user_id full_name email phone profile_photo }
     }
   }

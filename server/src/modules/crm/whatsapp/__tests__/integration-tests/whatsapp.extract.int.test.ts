@@ -54,9 +54,9 @@ describe('extraction', () => {
       source_account: '918791234693',
       communities: [{ jid: 'c1@g.us', name: 'Duncit Lucknow' }],
     });
-    expect((await contact('919811112222@c.us'))?.groups.map((g) => [g.name, g.is_admin])).toEqual([
-      ['Runners | Gomti Nagar', true],
-      ['Foodies', false],
+    expect((await contact('919811112222@c.us'))?.groups.map((g) => [g.name, g.community_name, g.is_admin])).toEqual([
+      ['Runners | Gomti Nagar', 'Duncit Lucknow', true],
+      ['Foodies', '', false],
     ]);
     expect(await contact('919844445555@c.us')).toMatchObject({ display_name: 'Cafe Mocha', is_business: true, groups_count: 0 });
   });
@@ -118,11 +118,27 @@ describe('extraction', () => {
     const asha = await WaUserLeadModel.findOne({ phone: '919811112222' }).lean();
     expect(asha).toMatchObject({ name: 'Asha Rao (VIP)', is_group_admin: true, country: 'IN' });
     expect(asha?.source_groups).toEqual([
-      { jid: 'g1@g.us', name: 'Runners | Gomti Nagar' },
-      { jid: 'g2@g.us', name: 'Foodies' },
+      { jid: 'g1@g.us', name: 'Runners | Gomti Nagar', community_name: 'Duncit Lucknow' },
+      { jid: 'g2@g.us', name: 'Foodies', community_name: '' },
     ]);
+    expect(asha?.source_communities).toEqual([{ jid: 'c1@g.us', name: 'Duncit Lucknow' }]);
     expect(await WaUserLeadModel.findOne({ phone: '919844445555' }).lean()).toMatchObject({ name: 'Cafe Mocha', is_business: true });
     expect(await WaUserLeadModel.countDocuments()).toBe(2);
+  });
+
+  it('replaces a renamed group on the lead, and keeps a group the person has left', async () => {
+    await whatsappData.createLead({ phone: '919811112222' });
+    await whatsappData.sync();
+    gw.groups = [{ id: 'c1@g.us', name: 'Duncit Awadh' }, { ...runners, name: 'Early Runners' }];
+
+    await whatsappData.sync();
+
+    const lead = await WaUserLeadModel.findOne({ phone: '919811112222' }).lean();
+    expect(lead?.source_groups).toEqual([
+      { jid: 'g2@g.us', name: 'Foodies', community_name: '' },
+      { jid: 'g1@g.us', name: 'Early Runners', community_name: 'Duncit Awadh' },
+    ]);
+    expect(lead?.source_communities).toEqual([{ jid: 'c1@g.us', name: 'Duncit Awadh' }]);
   });
 
   it('reads recent group messages for names and what members wrote when asked to', async () => {

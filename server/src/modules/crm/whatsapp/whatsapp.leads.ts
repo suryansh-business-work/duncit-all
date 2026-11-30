@@ -9,7 +9,8 @@ import {
   type WaUserLeadDoc,
 } from './whatsapp.model';
 import { WA_LIST_KINDS, WaLeadListModel, type WaLeadListDoc, type WaListKind } from './whatsapp.model.ops';
-import { bulkUpdate } from './whatsapp.bulk';
+import { bulkUpdate, type BulkOp } from './whatsapp.bulk';
+import { leadSourceOps } from './whatsapp.extract';
 import { normalizePhone } from './whatsapp.phone';
 import { phoneCountry } from './whatsapp.country';
 import { duncitUserIds } from './whatsapp.users';
@@ -93,10 +94,10 @@ interface AddOptions {
   lists: Types.ObjectId[];
 }
 
-function leadUpsert(contact: WaContactDoc, phone: string, inherited: ReturnType<typeof inheritForLead>, options: AddOptions) {
-  const sources = {
-    source_groups: { $each: (contact.groups ?? []).map((g) => ({ jid: g.jid, name: g.name })) },
-    source_communities: { $each: (contact.communities ?? []).map((c) => ({ jid: c.jid, name: c.name })) },
+function leadUpsert(contact: WaContactDoc, phone: string, inherited: ReturnType<typeof inheritForLead>, options: AddOptions): BulkOp {
+  const addToSet = {
+    ...(options.tags.length > 0 ? { tags: { $each: options.tags } } : {}),
+    ...(options.lists.length > 0 ? { list_ids: { $each: options.lists } } : {}),
   };
   return {
     updateOne: {
@@ -126,11 +127,7 @@ function leadUpsert(contact: WaContactDoc, phone: string, inherited: ReturnType<
           user_type: inherited.user_type,
           ai_tags: inherited.ai_tags,
         },
-        $addToSet: {
-          ...sources,
-          ...(options.tags.length > 0 ? { tags: { $each: options.tags } } : {}),
-          ...(options.lists.length > 0 ? { list_ids: { $each: options.lists } } : {}),
-        },
+        ...(Object.keys(addToSet).length > 0 ? { $addToSet: addToSet } : {}),
       },
       upsert: true,
     },
@@ -160,10 +157,12 @@ async function addBatch(contacts: WaContactDoc[], options: AddOptions, result: A
   const byPhone = usable(contacts, result);
   if (byPhone.size === 0) return;
   const facts = await inheritedFrom([...new Set(contacts.flatMap((c) => (c.groups ?? []).map((g) => g.jid)))]);
-  const ops = [...byPhone].map(([phone, contact]) =>
-    leadUpsert(contact, phone, inheritForLead((contact.groups ?? []).map((g) => g.jid), facts), options)
-  );
-  const res = await bulkUpdate(WaUserLeadModel, ops, { ordered: false });
+  const ops = [...byPhone].flatMap(([phone, contact]) => [
+    leadUpsert(contact, phone, inheritForLead((contact.groups ?? []).map((g) => g.jid), facts), options),
+    ...leadSourceOps(phone, contact),
+  ]);
+  // In order: a lead must exist before its groups are put on it.
+  const res = await bulkUpdate(WaUserLeadModel, ops, { ordered: true });
   result.added += res.upsertedCount ?? 0;
   result.already_leads += byPhone.size - (res.upsertedCount ?? 0);
   await WaContactModel.updateMany({ connection_key: KEY, phone: { $in: [...byPhone.keys()] } }, { $set: { is_lead: true } });
@@ -264,7 +263,7 @@ async function saveList(id: string | null | undefined, input: ListInput, byId: s
 
 // --- facets --------------------------------------------------------------
 
-type FacetModel = { aggregate: (pipeline: PipelineStage[]) => Promise<{ _id: unknown; n: number; label?: string }[]> };
+type FacetModel = { aggregate: (pipeline: PipelineStage[]) => Promise<{ _id: unknown; n: number; label?: string; community?: string | null }[]> };
 
 /** How often each value of a field occurs, most common first. */
 async function facet(model: FacetModel, path: string, unwind = false) {
@@ -283,11 +282,14 @@ async function refFacet(model: FacetModel, path: string) {
   const rows = await model.aggregate([
     { $match: { connection_key: KEY } },
     { $unwind: `$${path}` },
-    { $group: { _id: `$${path}.jid`, label: { $last: `$${path}.name` }, n: { $sum: 1 } } },
+    { $group: { _id: `$${path}.jid`, label: { $last: `$${path}.name` }, community: { $last: `$${path}.community_name` }, n: { $sum: 1 } } },
     { $sort: { n: -1, _id: 1 } },
     { $limit: FACET_LIMIT },
   ]);
-  return rows.filter((r) => r._id).map((r) => ({ value: String(r._id), label: r.label || String(r._id), count: r.n }));
+  // Two groups of one name are told apart by their community.
+  const label = (r: { _id: unknown; label?: string; community?: string | null }) =>
+    [r.label || String(r._id), r.community].filter(Boolean).join(' · ');
+  return rows.filter((r) => r._id).map((r) => ({ value: String(r._id), label: label(r), count: r.n }));
 }
 
 const LeadFacets = WaUserLeadModel as unknown as FacetModel;

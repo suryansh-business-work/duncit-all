@@ -62389,6 +62389,8 @@ export type WaMember = {
 /** A group a contact belongs to. */
 export type WaMemberRef = {
   __typename?: 'WaMemberRef';
+  /** The community the group belongs to; null when it stands alone. */
+  community_name?: Maybe<Scalars['String']['output']>;
   is_admin: Scalars['Boolean']['output'];
   jid: Scalars['String']['output'];
   name: Scalars['String']['output'];
@@ -62625,6 +62627,8 @@ export type WaSendMessageInput = {
 
 export type WaSourceRef = {
   __typename?: 'WaSourceRef';
+  /** For a group: the community it belongs to; null when it stands alone. */
+  community_name?: Maybe<Scalars['String']['output']>;
   jid: Scalars['String']['output'];
   name: Scalars['String']['output'];
 };

@@ -22,6 +22,7 @@ const request = gqlRequest as jest.Mock;
 const groups = Array.from({ length: 14 }, (_, i) => ({
   jid: `g${i}`,
   name: i === 1 ? '' : `Group ${i}`,
+  community_name: i === 2 ? 'Duncit Lucknow' : null,
   is_admin: i === 0,
 }));
 const CONTACT = {
@@ -108,6 +109,8 @@ describe('WaContactScreen', () => {
     expect(screen.getByText('+919812345678')).toBeOnTheScreen();
     expect(screen.getByText('In 14 groups')).toBeOnTheScreen();
     expect(screen.getByText('Group 0 (Admin)')).toBeOnTheScreen();
+    // A group of a community names both.
+    expect(screen.getByText('Group 2 · Community: Duncit Lucknow')).toBeOnTheScreen();
     expect(screen.queryByText('Group 13')).toBeNull();
     fireEvent.press(screen.getByText('+2 more'));
     expect(screen.getByText('Group 13')).toBeOnTheScreen();

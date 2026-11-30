@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
-import { waPhoneLabel } from '@duncit/utils';
+import { waGroupLabel, waPhoneLabel } from '@duncit/utils';
 
 import { Card } from '@/components/Card';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -17,6 +17,7 @@ const CHIPS_SHOWN = 12;
 interface RefItem {
   jid: string;
   name: string;
+  community_name?: string | null;
   is_admin?: boolean;
 }
 
@@ -28,8 +29,8 @@ function RefCard({ title, refs }: Readonly<{ title: string; refs: readonly RefIt
   const shown = open ? refs : refs.slice(0, CHIPS_SHOWN);
   const label = (ref: RefItem) =>
     ref.is_admin
-      ? `${ref.name || ref.jid} (${t('crmWaGen.common.groupAdmin')})`
-      : ref.name || ref.jid;
+      ? `${waGroupLabel(ref, t)} (${t('crmWaGen.common.groupAdmin')})`
+      : waGroupLabel(ref, t);
   return (
     <Card title={title}>
       {refs.length === 0 ? <Text color="$muted">{t('crmWaGen.common.none')}</Text> : null}

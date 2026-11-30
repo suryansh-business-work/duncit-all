@@ -33,7 +33,7 @@ export const leadRow = (over: Partial<LeadRow> = {}): LeadRow => ({
   last_message_at: '2026-11-20T10:00:00.000Z',
   last_message_text: 'See you there',
   last_received_at: '2026-11-20T10:00:00.000Z',
-  source_groups: [{ jid: 'g1@g.us', name: 'Weekend Treks' }],
+  source_groups: [{ jid: 'g1@g.us', name: 'Weekend Treks', community_name: 'Mumbai Foodies' }],
   source_communities: [{ jid: 'c1@g.us', name: 'Mumbai Foodies' }],
   ...over,
 });

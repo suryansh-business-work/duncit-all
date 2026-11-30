@@ -47,7 +47,7 @@ const lead = (o: Record<string, unknown> = {}) => ({
   last_message_at: '2026-11-20T10:00:00.000Z',
   last_message_text: 'Sounds good',
   source_groups: [
-    { jid: 'g1', name: 'Runners' },
+    { jid: 'g1', name: 'Runners', community_name: 'Duncit Lucknow' },
     { jid: 'g2', name: '' },
     { jid: 'g3', name: 'Foodies' },
   ],
@@ -136,7 +136,7 @@ describe('UserLeadsScreen — the leads', () => {
     expect(screen.getByText('+919811000001')).toBeOnTheScreen();
     expect(screen.getByText('Baner · Pune · Parent')).toBeOnTheScreen();
     expect(screen.getByText('VIP, a, b, +1')).toBeOnTheScreen();
-    expect(screen.getByText('Runners, g2, +1')).toBeOnTheScreen();
+    expect(screen.getByText('Runners · Community: Duncit Lucknow, g2, +1')).toBeOnTheScreen();
     expect(screen.getByText('On WhatsApp')).toBeOnTheScreen();
     expect(screen.getAllByText('No name')).toHaveLength(2);
     expect(screen.getByText('Left out of campaigns')).toBeOnTheScreen();

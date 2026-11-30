@@ -23,13 +23,15 @@
 export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> = new Map<string, ReadonlySet<string>>([
   [
     'admin',
-    // User, location and Something For You pages read and write other consoles’ modules.
+    // User (its Chats tab included), location and Something For You pages read and write other consoles’ modules.
     new Set([
       'QUERY:coinTransactionsTable',
       'QUERY:contactSubmissions',
       'QUERY:dashboardTotals',
       'QUERY:me',
       'QUERY:paymentsTable',
+      'QUERY:socialChatHistory',
+      'QUERY:socialChatHistoryThread',
       'QUERY:somethingForYouItems',
       'QUERY:userActivityYear',
       'QUERY:userClickstream',
@@ -156,7 +158,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'crm',
-    // Lead surveys (Onboarding), website page scraping (Website), the CRM app’s builds (Tech) and lookups.
+    // Chats tabs (Marketing), lead surveys (Onboarding), website page scraping (Website), the CRM app’s builds (Tech) and lookups.
     new Set([
       'QUERY:branding',
       'QUERY:categories',
@@ -164,6 +166,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:crmAppDownload',
       'QUERY:crmWebsitePages',
       'QUERY:leadSurvey',
+      'QUERY:socialChatHistory',
+      'QUERY:socialChatHistoryThread',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
       'QUERY:locations',
       'MUTATION:getImagekitAuth',

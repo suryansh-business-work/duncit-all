@@ -329,6 +329,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialPublishTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
+  // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.
+  socialChatTypeDefs: 'marketing',
   igLeadTypeDefs: 'marketing',
   socialIntelTypeDefs: 'marketing',
   // The one lead pipeline every source feeds, and its hand-over to the CRM.

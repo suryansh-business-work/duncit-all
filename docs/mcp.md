@@ -110,6 +110,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `release_mobile_app` | Sends a build to testing or production, after you read its release check and say yes |
 | `handle_store_rejection` | Goes through store rejections and prepares the next submission |
 | `set_up_crm_distribution` | Goes through what Google and Apple need before Duncit CRM reaches its organizations |
+| `review_social_chats` | Reviews the social direct messages of a day or any dates: what people asked, the chats worth acting on and what to do tomorrow |
 | `find_tool` | Finds the right tool for a task and explains it |
 
 Or just ask: *"audit which MCP tools exist"*, *"list all tools"*, *"audit all pod

@@ -2792,7 +2792,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
           ['Check "Where clicks came from" with no link traffic', 'Empty text "No clicks recorded yet."'],
           ['Read "What is set up"', 'Counts for Active short links, Short links in total, Saved audience lists, Campaigns scheduled and Campaigns failed'],
           ['Read "Engagement by network", "Leads by stage" and "Automation"', 'Engagement per connected network (empty text "No engagement recorded yet."), the lead pipeline by stage in pipeline order ("No leads found yet."), and the automation runs waiting, running, completed and failed in the window — the Automation title carries the AI spend in dollars, the unit of the AI rate card ("Automation · $N AI spend") when any was spent, and reads "Nothing has run yet." when none ran'],
-          ['Click Connected accounts, Posts published or Leads found', 'Navigates to /social/accounts, /publish/calendar or /leads/instagram'],
+          ['Click Connected accounts, Posts published or Leads found', 'Navigates to /settings/social-accounts, /publish/calendar or /leads/instagram'],
           ['Count an account that failed its daily health check', 'It is still a connected account, and it is counted under "need attention" beside the expired ones'],
           ['Click a link in the top links card', 'Navigates to /short-links/:linkId'],
         ],

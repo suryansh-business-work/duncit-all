@@ -29,6 +29,7 @@ export const PROMPTS: readonly GuideTerm[] = [
   { name: 'release_mobile_app', descriptionKey: 'mcp.guide.promptReleaseMobileApp' },
   { name: 'handle_store_rejection', descriptionKey: 'mcp.guide.promptHandleStoreRejection' },
   { name: 'set_up_crm_distribution', descriptionKey: 'mcp.guide.promptSetUpCrmDistribution' },
+  { name: 'review_social_chats', descriptionKey: 'mcp.guide.promptReviewSocialChats' },
   { name: 'my_activity', descriptionKey: 'mcp.guide.promptMyActivity' },
   { name: 'run_self_test', descriptionKey: 'mcp.guide.promptRunSelfTest' },
   { name: 'find_tool', descriptionKey: 'mcp.guide.promptFindTool' },

@@ -210,6 +210,11 @@ const CONFIRM_FIELDS = new Set([
   'replyToSocialComment',
   // A direct message to a person found by their ID or @username: the same write to a real person as the brand.
   'sendNewSocialMessage',
+  // Words, a file or a place into somebody's chat, and taking a sent message back.
+  'sendSocialChatMessage',
+  'deleteSocialMessage',
+  // A file of people's private messages leaves the system.
+  'exportSocialChats',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
   'createSocialAutoReplyRule',

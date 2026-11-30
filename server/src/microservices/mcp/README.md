@@ -391,6 +391,27 @@ The input `VenuePricingInclusionInput` writes each field that is sent — `true`
 with neither is refused (`BAD_USER_INPUT`). `venueOfferQuote` takes an optional `host_user_id` (the
 caller, or any host for pod staff) so a preview is priced with that host's switches.
 
+### Direct messages (derived, `marketing` connector)
+
+Every operation of Marketing › Direct Messages is a derived tool with the console's own checks (roles
+SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; deleting and exporting SUPER_ADMIN and
+MARKETING_MANAGER — `social.chat.resolver.ts`). `SOCIAL_CHATS_RULE` tells an agent how to use them.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_chat_channels` | `socialChatChannels` | Every network: supported by its API, enabled (a connected account that may message), what a chat can carry, unread and open. |
+| `marketing_social_conversations_table`, `marketing_social_conversation` | `socialConversationsTable`, `socialConversation` | Now with `chat_score`, `chat_label`, the place, files, tracked links and deleted state of each message; filter by `platform`, `chat_label`, `chat_score`, `unread_count`. |
+| `marketing_send_social_chat_message` | `sendSocialChatMessage` | Words, a file from the Duncit media store or a place. Confirmed: it reaches a real person as the brand. Meta's window, the network's file rules and the messaging permission are checked on the server. |
+| `marketing_delete_social_message` | `deleteSocialMessage` | Destructive, confirmed; X only (`NOT_SUPPORTED` elsewhere). |
+| `marketing_score_social_conversation` | `scoreSocialConversation` | The AI reads a chat again. |
+| `marketing_create_social_chat_summary`, `marketing_social_chat_summaries` | `createSocialChatSummary`, `socialChatSummaries` | An AI review of a day or any dates, kept; `period` CUSTOM needs `from` and `to` as yyyy-MM-dd. |
+| `marketing_export_social_chats` | `exportSocialChats` | CSV, JSON or TXT of people's private messages. Confirmed, and logged with who took it; a file over the result limit is cut, so narrow the dates. |
+| `marketing_social_chat_link_insights` | `socialChatLinkInsights` | Who opened the tracked links of one message. |
+| `marketing_social_chat_history`, `marketing_social_chat_history_thread` | `socialChatHistory`, `socialChatHistoryThread` | The Chats tab of a lead or user; also listed on the `crm` and `admin` connectors (`CONNECTOR_SHARED_FIELDS`). A lead needs SUPER_ADMIN or CRM_MANAGER, a user the user page's roles and place scope. |
+| `marketing_update_social_settings` | `updateSocialSettings` | Takes `x_direct_messages` (optional; omitted keeps it). |
+
+The `review_social_chats` prompt reviews a period with them and sends nothing.
+
 ### Social post pictures (`tools/marketing/`)
 
 The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`
@@ -433,7 +454,7 @@ The `review_social_creatives` prompt scores each creative on a weighted visual r
 
 `audit_tools`, `list_all_tools`, `audit_pod_timings`, `explain_pod_money`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`move_crm_leads`, `join_free_pod`, `check_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `review_openai_models`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `check_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `review_social_chats`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `review_openai_models`, `find_tool`.
 
 `make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
 

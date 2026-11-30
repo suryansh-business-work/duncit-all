@@ -327,6 +327,7 @@ export const MCP_BUNDLE: NestedCatalogue = {
       promptReleaseMobileApp: 'Send a build of one of the apps to testing or production, after you have read its release check and said yes.',
       promptHandleStoreRejection: 'Go through the App Store and Google Play rejections and prepare the next submission.',
       promptSetUpCrmDistribution: 'Go through what Google and Apple need before Duncit CRM reaches its organizations, without ever making it public.',
+      promptReviewSocialChats: 'Review the social direct messages of a day or any dates: what people asked, the chats worth acting on and what to do tomorrow.',
       promptMyActivity: 'What you have done through MCP lately: calls, tools, errors, tokens and cost.',
       promptRunSelfTest: 'Prove every tool is well formed and every API operation is valid on the live server.',
       promptFindTool: 'Find the right tool for a task and explain how to call it.',

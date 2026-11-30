@@ -1830,7 +1830,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Social Accounts',
     description:
-      'marketing /social/accounts (old /social-accounts redirects) with tabs Accounts, Publish, Posts, Analytics, Monitoring and Ideas: Instagram, Facebook, Threads, YouTube, LinkedIn and X accounts, each connected by OAuth through its own app set up under Settings › Integrations. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (social.resolver.ts).',
+      'marketing /settings/social-accounts (old /social/accounts and /social-accounts redirect) with tabs Accounts, Publish, Posts, Analytics, Monitoring and Ideas: Instagram, Facebook, Threads, YouTube, LinkedIn and X accounts, each connected by OAuth through its own app set up under Settings › Integrations. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (social.resolver.ts).',
     sub_flows: [
       {
         name: 'Connect, sync and disconnect a social account',
@@ -1838,7 +1838,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'Connect calls socialConnectUrl and sends the marketer to the provider consent screen; the callback lands back with the outcome. Sync now (syncSocialAccount) pulls the account; Disconnect (disconnectSocialAccount) removes it and its posts, comments and history from Duncit.',
         steps: [
           [
-            'Open /social/accounts with a network whose app is not set up under Settings › Integrations',
+            'Open /settings/social-accounts with a network whose app is not set up under Settings › Integrations',
             'Its card says "Not set up yet — add this network’s app under Settings › Integrations." with an Open Integrations link',
           ],
           [
@@ -1895,15 +1895,15 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Inbox',
     description:
-      'marketing /social/inbox over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; Facebook and Instagram-through-a-Page-token are refused NOT_CONFIGURED naming the permission). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.inbox.resolver.ts).',
+      'marketing /dms/comments (old /social/inbox redirects) over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; Facebook and Instagram-through-a-Page-token are refused NOT_CONFIGURED naming the permission). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.inbox.resolver.ts).',
     sub_flows: [
       {
         name: 'Triage, assign and answer a comment',
         description:
           'The cards pin ?view=; a row opens the drawer; Suggest reply fills the box with a draft the person edits; Send posts it on the network and marks the comment Replied; every reply and draft is a run on Activity.',
         steps: [
-          ['Open /social/inbox', 'Header "Inbox" with its intro and tour; cards Open, Flagged, Unassigned, Mine; a table with Comment, Network, Account, Author, Sentiment, Severity, Status, Assignee, Posted'],
-          ['Press the Flagged card', 'The URL is /social/inbox?view=FLAGGED and only open comments the AI flagged are listed'],
+          ['Open /dms/comments', 'Header "Comments" with its intro and tour; cards Open, Flagged, Unassigned, Mine; a table with Comment, Network, Account, Author, Sentiment, Severity, Status, Assignee, Posted'],
+          ['Press the Flagged card', 'The URL is /dms/comments?view=FLAGGED and only open comments the AI flagged are listed'],
           ['Open a comment and press "Assign to me"', 'Toast "Assignee saved."; the Assignee reads your name and the Mine card counts it'],
           ['Press "Suggest reply"', 'Toast "Draft ready. Edit it, then press Send."; the Reply box holds the draft; Activity shows an Inbox reply run "Suggest a reply to …"'],
           ['Press Send with an empty box', '"Write the reply first." under the box; nothing is sent'],
@@ -1911,6 +1911,48 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Open a Facebook comment', 'Send is disabled and its info tip says replying needs the pages_manage_engagement permission, which this integration does not have yet'],
           ['Press "Mark spam", then "Reopen"', 'Toast "Status saved." each time; the comment leaves the open views and comes back'],
           ['As a CLUB_ADMIN call socialInboxTable', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: Direct Messages',
+    description:
+      'marketing /dms lists every network (socialChatChannels): supported by its API or not, connected or not, and what a chat there can carry. /dms/instagram, /dms/facebook and /dms/x open that network’s chats only when it is enabled (a connected account with the messaging permission). sendSocialChatMessage sends words, a file or a place and turns links into tracked duncit.com links; socialChatLinkInsights reads who opened them; deleteSocialMessage works on X only; scoreSocialConversation, createSocialChatSummary and exportSocialChats (managers). The Chats tab on a CRM lead, a WhatsApp lead and a user reads socialChatHistory. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.chat.resolver.ts); lead tabs CRM_RW, the user tab the roles of the user page in their own city or zone.',
+    sub_flows: [
+      {
+        name: 'Chat with a person on a connected network',
+        description: 'The sidebar lists a network’s DMs only while it is enabled; a closed messaging window replaces the composer.',
+        steps: [
+          ['Open /dms with only Instagram connected', 'Instagram says Connected with Open chat; Facebook and X say what to connect; Threads, YouTube and LinkedIn say their API has no direct messages; the sidebar lists Instagram DMs only'],
+          ['Open /dms/instagram and pick a chat whose person wrote today', 'Bubbles oldest first with date separators, the score chip and the composer with emoji, attach, location and Send'],
+          ['Send "See https://duncit.com/pods"', 'The bubble shows a duncit.com short link and 0 opens; Short Links lists it with source Instagram and medium Messaging'],
+          ['Right-click that bubble and press Link insights', 'Opens, unique visitors, countries, devices and platforms of that link'],
+          ['Right-click one of our bubbles on Instagram', 'Edit and Delete are there but off, saying Instagram’s API does not allow them'],
+          ['Attach a .zip on Instagram', 'Refused with the types Instagram takes; nothing is sent'],
+          ['Send a location', 'A map link goes out and the bubble shows the place'],
+          ['Open a chat whose person last wrote three days ago', 'The messages are slightly faded and the composer is replaced by why the window is closed and when they last wrote'],
+          ['On X, right-click a sent message and press Delete', 'Asks first; the bubble then reads Message deleted'],
+          ['As a CLUB_ADMIN call socialChatChannels', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+      {
+        name: 'Review, score and export the chats',
+        description: 'AI reviews are kept; an export is logged with who took it.',
+        steps: [
+          ['Press AI review, pick Yesterday', 'An overview, questions, complaints, hot chats, follow-ups and a plan for tomorrow; it stays in the list of reviews'],
+          ['Pick a day with no messages', 'There are no messages to review for these dates.'],
+          ['Press Score again in a chat', 'The score, label and reason are read again'],
+          ['Press Export, pick this network, Last 7 days and CSV as a manager', 'A file of one row per message downloads; an editor has no Export'],
+        ],
+      },
+      {
+        name: 'Chats on a lead and a user',
+        description: 'Matched by handle, by a phone or email written in the chat, or through the Marketing lead; never by name.',
+        steps: [
+          ['Open a host lead whose Instagram link is the handle of a chat and press Chats', 'The chat is listed with Matched on: handle, its score and its messages, read-only'],
+          ['Open a user whose phone was written in a chat and press Chats', 'The chat is listed with Matched on: phone'],
+          ['As a ZONAL_ADMIN call socialChatHistory for a user of another zone', 'FORBIDDEN'],
         ],
       },
     ],

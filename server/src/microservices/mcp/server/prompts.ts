@@ -611,6 +611,26 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       ),
   },
   {
+    name: 'review_social_chats',
+    title: 'Review the social chats',
+    description: 'Review the direct messages of a day or any dates: what people asked, the chats worth acting on and what to do tomorrow.',
+    arguments: [
+      { name: 'period', description: 'TODAY, YESTERDAY, LAST_7_DAYS, LAST_30_DAYS, or two dates. Leave empty for today.' },
+      { name: 'platform', description: 'INSTAGRAM, FACEBOOK or X. Leave empty for every network.' },
+    ],
+    tools: ['marketing_social_chat_channels', 'marketing_social_chat_summaries', 'marketing_create_social_chat_summary', 'marketing_social_conversation', 'marketing_suggest_social_message'],
+    render: (args) =>
+      lines(
+        `Review Duncit's direct messages for ${promptValue(args.period) ?? 'TODAY'} on ${promptValue(args.platform) ?? 'every connected network'}.`,
+        '1. Read marketing_social_chat_channels and use only networks whose enabled is true.',
+        `2. Look in marketing_social_chat_summaries for a review of these dates; when there is none, make one with marketing_create_social_chat_summary (two dates are period CUSTOM with from and to as yyyy-MM-dd), ${META_REASON} included.`,
+        '3. Open each hot chat with marketing_social_conversation and check it says what the review says.',
+        '4. Report the overview, the questions, the complaints, the hot chats with why, what is owed and the plan for tomorrow. Do not repeat phone numbers or email addresses.',
+        '5. Offer a draft (marketing_suggest_social_message) for each hot chat. Send nothing.',
+        DATA_RULE
+      ),
+  },
+  {
     name: 'find_tool',
     title: 'Find the right tool',
     description: 'Find the tool for a task and explain how to call it.',

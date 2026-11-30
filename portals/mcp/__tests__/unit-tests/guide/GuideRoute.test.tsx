@@ -84,6 +84,7 @@ describe('GuidePage content', () => {
       'release_mobile_app',
       'handle_store_rejection',
       'set_up_crm_distribution',
+      'review_social_chats',
       'my_activity',
       'run_self_test',
       'find_tool',

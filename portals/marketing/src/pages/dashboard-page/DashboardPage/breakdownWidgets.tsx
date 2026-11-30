@@ -3,7 +3,6 @@ import type { useTranslation } from '@duncit/app-settings';
 import { formatMoney } from '@duncit/utils';
 import BreakdownCard from '../../short-links-page/detail/BreakdownCard';
 import { PLATFORM_LABEL } from '../../social-accounts-page/copy';
-import { LEAD_STATUS_LABEL } from '../../instagram-leads-page/copy';
 import type { DashboardPoint, MarketingDashboard } from '../queries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
@@ -26,13 +25,13 @@ const automationRows = (runs: MarketingDashboard['runs'], t: Translate): Dashboa
     { label: t('marketing.dashboard.runsFailed'), count: runs.failed },
   ].filter((row) => row.count > 0);
 
-/** The two breakdown rows under the charts: where traffic came from, and what social, leads and automation did. */
+/** The two breakdown rows under the charts: where traffic came from, and what social and automation did. */
 export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWidget[] {
-  const { links, campaigns, audience, social, leads, runs } = board;
-  const card = (id: string, x: number, y: number, content: DashboardWidget['content']): DashboardWidget => ({
+  const { links, campaigns, audience, social, runs } = board;
+  const card = (id: string, x: number, y: number, content: DashboardWidget['content'], w = 4): DashboardWidget => ({
     id,
     bare: true,
-    defaultLayout: { x, y, w: 4, h: 5 },
+    defaultLayout: { x, y, w, h: 5 },
     minW: 3,
     minH: 3,
     content,
@@ -77,20 +76,11 @@ export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWi
         rows={labelled(social.by_platform, PLATFORM_LABEL, t)}
         emptyText={t('marketing.dashboard.noEngagementYet')}
       />,
-    ),
-    card(
-      'lead-pipeline',
-      4,
-      32,
-      <BreakdownCard
-        title={t('marketing.dashboard.leadsByStage')}
-        rows={labelled(leads.by_status, LEAD_STATUS_LABEL, t)}
-        emptyText={t('marketing.dashboard.noLeadsYet')}
-      />,
+      6,
     ),
     card(
       'automation',
-      8,
+      6,
       32,
       <BreakdownCard
         title={
@@ -101,6 +91,7 @@ export function buildBreakdownWidgets({ board, t }: Readonly<Deps>): DashboardWi
         rows={automationRows(runs, t)}
         emptyText={t('marketing.dashboard.nothingHasRunYet')}
       />,
+      6,
     ),
   ];
 }

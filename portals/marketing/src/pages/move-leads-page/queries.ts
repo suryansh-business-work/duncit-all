@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { CrmLeadType } from '../leads-page/queries';
+import type { CrmLeadType } from '../leads-shared/types';
 
 /** A lead offered for moving: enough to pick it, no contact details. */
 export interface CrmLeadToMove {

@@ -26,8 +26,6 @@ import SocialAccountsPage from './pages/social-accounts-page';
 import SocialCalendarPage from './pages/social-calendar-page';
 import PodPromosPage from './pages/pod-promos-page';
 import InboxPage from './pages/inbox-page';
-import LeadsPage from './pages/leads-page';
-import InstagramLeadsPage from './pages/instagram-leads-page';
 import OutreachPage from './pages/outreach-page';
 import AgentsPage from './pages/agents-page';
 import OccasionsPage from './pages/occasions-page';
@@ -54,7 +52,7 @@ const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> 
 
 /**
  * The route table. Pages live under the section that owns them (Social,
- * Publishing, Leads, Campaigns, Analytics, Settings); the old flat addresses
+ * Publishing, Outreach, Campaigns, Analytics, Settings); the old flat addresses
  * redirect, query string included, so bookmarks and the OAuth callback keep
  * landing.
  */
@@ -85,10 +83,6 @@ export default function App() {
         <Route path="/studio/banners/new" element={authed(<NewBannerPage />)} />
         <Route path="/studio/banners/:bannerId" element={authed(<BannerDetailPage />)} />
         <Route path="/studio/media" element={authed(<MediaLibraryPage />)} />
-        {/* Leads */}
-        <Route path="/leads" element={authed(<LeadsPage />)} />
-        <Route path="/leads/instagram" element={authed(<InstagramLeadsPage />)} />
-        <Route path="/instagram-leads" element={<Redirect to="/leads/instagram" />} />
         {/* Outreach: multi-step sequences to the leads */}
         <Route path="/outreach/sequences" element={authed(<OutreachPage />)} />
         {/* Automation: the agents that plan with Claude and act through code */}

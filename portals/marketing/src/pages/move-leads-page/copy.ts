@@ -1,5 +1,5 @@
 import type { StatusChipColor } from '@duncit/ui';
-import type { CrmLeadType } from '../leads-page/queries';
+import type { CrmLeadType } from '../leads-shared/types';
 import type { CrmLeadMoveOutcome } from './queries';
 
 /**

@@ -2655,7 +2655,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Sign in to marketing.duncit.com with an account lacking MARKETING_MANAGER', 'The shell refuses access and no marketing page renders'],
           ['Call reviewAdRequest with a CITY_ADMIN token', 'FORBIDDEN — ad review allows only SUPER_ADMIN and MARKETING_MANAGER'],
-          ['Sign in with a MARKETING_MANAGER account', 'The Dashboard opens with the grouped nav Overview (Dashboard, My Tasks, Approvals, Activity), Social media (Accounts), Publishing (Calendar), Leads (Instagram Leads), Campaigns (Email, Target Audience, Notifications, App Popups, Status, Mail Preferences, Occasions, Coupons, Short Links, External Links, Ads), Analytics (Member contacts) and Settings (Integrations); Settings is hidden from anyone without SUPER_ADMIN or MARKETING_MANAGER'],
+          ['Sign in with a MARKETING_MANAGER account', 'The Dashboard opens with the grouped nav Overview (Dashboard, My Tasks, Approvals, Activity), Social media (Accounts), Publishing (Calendar), Campaigns (Email, Target Audience, Notifications, App Popups, Status, Mail Preferences, Occasions, Coupons, Short Links, External Links, Ads), Analytics (Member contacts) and Settings (Integrations); Settings is hidden from anyone without SUPER_ADMIN or MARKETING_MANAGER'],
         ],
       },
       {

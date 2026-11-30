@@ -7,7 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { SectionCard, StatusChip } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
-import { PIPELINE_LABEL } from '../../leads-page/copy';
+import { PIPELINE_LABEL } from '../../leads-shared/copy';
 import { STEP_KIND_LABEL } from '../copy';
 import type { OutreachSequence } from '../queries';
 

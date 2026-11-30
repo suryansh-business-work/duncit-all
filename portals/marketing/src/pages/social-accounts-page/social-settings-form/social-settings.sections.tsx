@@ -5,7 +5,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { SectionCard } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
-import LeadOwnerDialog from '../../leads-page/drawer/LeadOwnerDialog';
+import LeadOwnerDialog from '../../leads-shared/LeadOwnerDialog';
 import type { SocialSettingsFormValues } from './social-settings.types';
 
 type FormControl = Control<SocialSettingsFormValues, unknown, SocialSettingsFormValues>;

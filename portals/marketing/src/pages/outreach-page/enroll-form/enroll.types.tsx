@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { fallbackT, type Translate } from '@duncit/shell';
 import { OUTREACH_LIMITS } from '../copy';
-import type { MarketingLeadPipeline, MarketingLeadStage } from '../../leads-page/queries';
+import type { MarketingLeadPipeline, MarketingLeadStage } from '../../leads-shared/types';
 import type { OutreachLeadFilter, OutreachSequence } from '../queries';
 
 /** Which leads to enroll: '' in a select takes any. */

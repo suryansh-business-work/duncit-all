@@ -45,8 +45,6 @@ describe('Marketing sidebar', () => {
       '/studio/reels',
       '/studio/banners',
       '/studio/media',
-      '/leads',
-      '/leads/instagram',
       '/outreach/sequences',
       '/automation/agents',
       '/campaigns/email',
@@ -107,7 +105,6 @@ describe('Marketing sidebar', () => {
       'shell.nav.socialMedia',
       'shell.nav.publishing',
       'shell.nav.create',
-      'shell.nav.leads',
       'shell.nav.outreach',
       'shell.nav.automation',
       'shell.nav.campaigns',
@@ -119,9 +116,14 @@ describe('Marketing sidebar', () => {
     for (const header of headers) expect(header.to).toBeUndefined();
   });
 
-  it('puts Outreach — the sequences — right after Leads, open to every seat', () => {
-    const outreach = MARKETING_NAV[5];
-    expect(MARKETING_NAV[4].labelKey).toBe('shell.nav.leads');
+  it('has no Leads section: leads are worked in the CRM portal', () => {
+    expect(MARKETING_NAV.map((item) => item.labelKey)).not.toContain('shell.nav.leads');
+    expect(destinations(MARKETING_NAV).filter((to) => to.startsWith('/leads'))).toEqual([]);
+  });
+
+  it('puts Outreach — the sequences — right after Create, open to every seat', () => {
+    const outreach = MARKETING_NAV[4];
+    expect(MARKETING_NAV[3].labelKey).toBe('shell.nav.create');
     expect(outreach.labelKey).toBe('shell.nav.outreach');
     expect(outreach.icon).toBe('forum');
     expect(outreach.children).toEqual([
@@ -132,8 +134,8 @@ describe('Marketing sidebar', () => {
   });
 
   it('puts Automation — the agents — right after Outreach, on the AI icon', () => {
-    const automation = MARKETING_NAV[6];
-    expect(MARKETING_NAV[5].labelKey).toBe('shell.nav.outreach');
+    const automation = MARKETING_NAV[5];
+    expect(MARKETING_NAV[4].labelKey).toBe('shell.nav.outreach');
     expect(automation.labelKey).toBe('shell.nav.automation');
     expect(automation.icon).toBe('ai');
     expect(automation.children).toEqual([{ label: 'shell.nav.agents', labelKey: 'shell.nav.agents', to: '/automation/agents', icon: 'ai' }]);

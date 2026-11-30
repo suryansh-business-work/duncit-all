@@ -8,7 +8,6 @@ export const DASHBOARD_LINKS = {
   accounts: '/social/accounts',
   emailCampaigns: '/campaigns/email',
   shortLinks: '/short-links',
-  igLeads: '/leads/instagram',
   analyticsOverview: '/analytics/overview',
   analyticsSocial: '/analytics/social',
   analyticsAutomation: '/analytics/automation',

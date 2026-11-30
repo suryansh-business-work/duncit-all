@@ -29,7 +29,7 @@ mountPortal({
     ...flattenCatalogue(MAIL_PREFERENCE_BUNDLE),
     // Contacts is the Analytics console's Contacts page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
-    // Instagram Leads › Settings edits the Serper key with the Tech console's
+    // Settings › Integrations edits this console's keys with the Tech console's
     // own Environment Variables editor, which reads `tech.*`.
     ...flattenCatalogue(TECH_BUNDLE),
     // Reel Studio moved here from the AI console and kept its `ai.reels.*`

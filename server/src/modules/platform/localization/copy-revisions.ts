@@ -532,4 +532,11 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Where the file is filed, for example marketing/banners. Files over 20 MB go to the VPS store.",
   ],
   "uploads.upload.deviceHint": ["Images, videos, audio, documents and archives, within the Portals upload limits."],
+  // Marketing's Leads pages were removed; leads are worked in the CRM.
+  "marketing.socialSettings.sectionLeadsBody": [
+    "Closing the loop with Instagram Leads and Sequences, and who picks up new conversations.",
+  ],
+  "marketing.socialSettings.linkDmsToLeadsHint": [
+    "When someone in Instagram Leads or a Sequence writes in, the lead is marked Replied and its sequence stops.",
+  ],
 };

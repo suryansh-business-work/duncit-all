@@ -84,8 +84,6 @@ const ROUTES = [
   '/approvals',
   '/activity',
   '/social/inbox',
-  '/leads',
-  '/leads?stage=QUALIFIED&pipeline=VENUE',
   '/audience',
   '/audience/new',
   '/audience/smoke-id',
@@ -122,7 +120,6 @@ const ROUTES = [
   // Old addresses that redirect, query string included.
   '/social-accounts?connected=LINKEDIN&count=1',
   '/social-calendar',
-  '/instagram-leads',
   '/contacts',
 ];
 

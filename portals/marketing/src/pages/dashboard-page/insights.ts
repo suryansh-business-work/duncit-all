@@ -27,7 +27,6 @@ export const INSIGHT_COPY = {
   linkConversion: 'marketing.dashboard.insights.linkConversion',
   emailRates: 'marketing.dashboard.insights.emailRates',
   bestNetwork: 'marketing.dashboard.insights.bestNetwork',
-  qualifiedLeads: 'marketing.dashboard.insights.qualifiedLeads',
   aiSpend: 'marketing.dashboard.insights.aiSpend',
 } as const;
 
@@ -60,8 +59,6 @@ export interface InsightInput {
 export const MAX_INSIGHTS = 6;
 /** Clicks or recipients below this make a rate noise, not a finding. */
 export const MIN_SAMPLE = 50;
-/** Leads found below this make a share noise. */
-export const MIN_LEADS = 10;
 /** A week-on-week move smaller than this, in percent, is ordinary wobble. */
 export const MIN_WEEKLY_CHANGE = 10;
 const WEEK = 7;
@@ -152,17 +149,6 @@ const bestNetwork: Rule = ({ board, figures, networkLabel }) => {
   };
 };
 
-const qualifiedLeads: Rule = ({ board, figures }) => {
-  const { found, qualified, qualified_score: score } = board.leads;
-  if (found < MIN_LEADS) return null;
-  return {
-    id: 'qualifiedLeads',
-    severity: 'info',
-    vars: { share: figures.percent(share(qualified, found)), found: figures.count(found), score: figures.count(score) },
-    to: DASHBOARD_LINKS.igLeads,
-  };
-};
-
 const aiSpend: Rule = ({ board, figures }) =>
   board.runs.spend > 0
     ? { id: 'aiSpend', severity: 'info', vars: { spend: figures.usd(board.runs.spend), days: figures.count(board.days) }, to: DASHBOARD_LINKS.analyticsAutomation }
@@ -182,7 +168,6 @@ const RULES: readonly Rule[] = [
   linkConversion,
   emailRates,
   bestNetwork,
-  qualifiedLeads,
   aiSpend,
 ];
 

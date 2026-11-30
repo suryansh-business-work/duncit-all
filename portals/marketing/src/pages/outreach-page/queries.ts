@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { MarketingLeadPipeline, MarketingLeadStage } from '../leads-page/queries';
+import type { MarketingLeadPipeline, MarketingLeadStage } from '../leads-shared/types';
 
 export type OutreachStepKind = 'EMAIL' | 'WHATSAPP' | 'DM_TASK' | 'WAIT';
 export type OutreachEnrollmentStatus = 'ACTIVE' | 'REPLIED' | 'OPTED_OUT' | 'DONE' | 'FAILED' | 'PAUSED';

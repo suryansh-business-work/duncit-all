@@ -5,7 +5,7 @@ import { Alert, DialogActions, MenuItem, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
-import { PIPELINES, PIPELINE_LABEL, STAGE_LABEL } from '../../leads-page/copy';
+import { PIPELINES, PIPELINE_LABEL, STAGE_LABEL } from '../../leads-shared/copy';
 import { ENROLLABLE_STAGES, blankEnrollValues, enrollSchema, toLeadFilter, type EnrollFormProps, type EnrollFormValues } from './enroll.types';
 
 export { ENROLLABLE_STAGES, blankEnrollValues, enrollSchema, toLeadFilter } from './enroll.types';

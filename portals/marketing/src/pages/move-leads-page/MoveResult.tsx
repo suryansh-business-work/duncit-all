@@ -2,7 +2,7 @@ import { Alert, AlertTitle, Link, List, ListItem, ListItemText, Stack, Typograph
 import { StatusChip } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
 import type { Translate } from '@duncit/shell';
-import { crmLeadUrl } from '../leads-page/crmLink';
+import { crmLeadUrl } from '../leads-shared/crmLink';
 import { OUTCOME_COLORS, OUTCOME_LABEL } from './copy';
 import type { CrmLeadMoveResult, CrmLeadMoveRow } from './queries';
 

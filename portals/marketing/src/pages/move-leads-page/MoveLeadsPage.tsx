@@ -2,7 +2,7 @@ import { Alert, Stack } from '@mui/material';
 import { PageHeader } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
-import { canMoveLeads } from '../leads-page/roles';
+import { canMoveLeads } from '../leads-shared/roles';
 import MoveLeadsWorkspace from './MoveLeadsWorkspace';
 
 /**

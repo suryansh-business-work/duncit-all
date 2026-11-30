@@ -9,7 +9,7 @@ import { introSteps, kpi, kpiLabel } from '../analytics-shared/copy';
 import { MARKETING_ANALYTICS_FUNNEL, type AnalyticsFunnel } from '../analytics-shared/queries';
 import LineTrendChart from '../social-accounts-page/analytics/LineTrendChart';
 import BarBreakdownChart from '../social-accounts-page/analytics/BarBreakdownChart';
-import { PIPELINES, PIPELINE_LABEL, SOURCE_LABEL, STAGE_LABEL } from '../leads-page/copy';
+import { PIPELINES, PIPELINE_LABEL, SOURCE_LABEL, STAGE_LABEL } from '../leads-shared/copy';
 
 const ALL = 'ALL';
 

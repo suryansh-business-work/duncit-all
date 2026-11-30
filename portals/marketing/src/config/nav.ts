@@ -2,7 +2,7 @@ import type { AppNavItem } from '@duncit/shell';
 
 /**
  * The sidebar, grouped by what a marketer is doing: connecting networks,
- * planning what goes out, finding leads, running campaigns and their channels,
+ * planning what goes out, reaching leads, running campaigns and their channels,
  * reading results, and the keys it all runs on.
  *
  * Every label is the shared catalogue's key; the shell always renders
@@ -38,12 +38,6 @@ const CREATE = group('shell.nav.create', 'movie', [
   leaf('shell.nav.reelStudio', '/studio/reels', 'movie'),
   leaf('shell.nav.banners', '/studio/banners', 'image'),
   leaf('shell.nav.mediaLibrary', '/studio/media', 'upload'),
-]);
-
-// The one pipeline every source feeds comes first; the Instagram search is one way into it.
-const LEADS = group('shell.nav.leads', 'handshake', [
-  leaf('shell.nav.allLeads', '/leads', 'handshake'),
-  leaf('shell.nav.instagramLeads', '/leads/instagram', 'handshake'),
 ]);
 
 // Reaching the leads: sequences of emails, WhatsApp messages and hand-sent DMs.
@@ -92,7 +86,7 @@ const MANAGER_ROLES = new Set(['SUPER_ADMIN', 'MARKETING_MANAGER']);
 const APPROVALS_PATH = '/approvals';
 
 /** The full sidebar, as a marketing manager sees it. */
-export const MARKETING_NAV: readonly AppNavItem[] = [OVERVIEW, SOCIAL, PUBLISHING, CREATE, LEADS, OUTREACH, AUTOMATION, CAMPAIGNS, ANALYTICS, TOOLS, SETTINGS];
+export const MARKETING_NAV: readonly AppNavItem[] = [OVERVIEW, SOCIAL, PUBLISHING, CREATE, OUTREACH, AUTOMATION, CAMPAIGNS, ANALYTICS, TOOLS, SETTINGS];
 
 /** The sidebar for one person: sections their roles cannot act on are left out, not greyed. */
 export function buildNav(roles: readonly string[]): AppNavItem[] {

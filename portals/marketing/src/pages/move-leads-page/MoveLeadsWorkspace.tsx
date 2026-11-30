@@ -7,7 +7,7 @@ import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import type { Translate } from '@duncit/shell';
 import RunsGuide from '../activity-page/RunsGuide';
-import type { CrmLeadType } from '../leads-page/queries';
+import type { CrmLeadType } from '../leads-shared/types';
 import { LEAD_TYPE_LABEL } from './copy';
 import MoveLeadsForm, { toMoveInput, type MoveLeadsSubmit } from './move-leads-form';
 import MoveLeadsTable from './MoveLeadsTable';

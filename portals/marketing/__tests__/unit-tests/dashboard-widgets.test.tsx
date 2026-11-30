@@ -123,7 +123,6 @@ describe('Dashboard › Insights', () => {
           links: { ...board.links, total_clicks: 0, conversions: 0 },
           campaigns: { ...board.campaigns, failed: 0, recipients: 0 },
           social: { ...board.social, failed: 0, attention: 0, by_platform: [] },
-          leads: { ...board.leads, found: 0 },
           runs: { awaiting_approval: 0, running: 0, completed: 0, failed: 0, spend: 0 },
           inbox: { open: 0, flagged: 0, unassigned: 0, mine: 0, open_dms: 0 },
         },

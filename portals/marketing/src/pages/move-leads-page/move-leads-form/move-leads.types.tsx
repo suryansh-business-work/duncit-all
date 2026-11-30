@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { fallbackT, type Translate } from '@duncit/shell';
-import type { CrmLeadType } from '../../leads-page/queries';
+import type { CrmLeadType } from '../../leads-shared/types';
 import { MOVE_LIMITS } from '../copy';
 import type { CrmLeadMoveInput } from '../queries';
 

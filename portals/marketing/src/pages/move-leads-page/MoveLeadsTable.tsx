@@ -3,7 +3,7 @@ import { useApolloClient } from '@apollo/client/react';
 import { DuncitTable, EM_DASH, dateColumn, useApolloTableFetch, type DuncitColumn } from '@duncit/table';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import type { Translate } from '@duncit/shell';
-import type { CrmLeadType } from '../leads-page/queries';
+import type { CrmLeadType } from '../leads-shared/types';
 import { CRM_LEADS_TO_MOVE, type CrmLeadToMove } from './queries';
 
 type FormatDateTime = (value: Date) => string;

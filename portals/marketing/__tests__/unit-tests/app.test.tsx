@@ -69,10 +69,6 @@ vi.mock('../../src/pages/social-calendar-page', () => ({
   default: () => <div>social-calendar-page</div>,
 }));
 vi.mock('../../src/pages/pod-promos-page', () => ({ default: () => <div>pod-promos-page</div> }));
-vi.mock('../../src/pages/leads-page', () => ({ default: () => <div>leads-page</div> }));
-vi.mock('../../src/pages/instagram-leads-page', () => ({
-  default: () => <div>instagram-leads-page</div>,
-}));
 vi.mock('../../src/pages/outreach-page', () => ({ default: () => <div>outreach-page</div> }));
 vi.mock('../../src/pages/agents-page', () => ({ default: () => <div>agents-page</div> }));
 vi.mock('../../src/pages/activity-page', () => ({ default: () => <div>activity-page</div> }));
@@ -129,8 +125,6 @@ describe('App routing', () => {
     ['/studio/banners/new', 'new-banner-page'],
     ['/studio/banners/b1', 'banner-detail-page:b1'],
     ['/studio/media', 'media-library-page'],
-    ['/leads', 'leads-page'],
-    ['/leads/instagram', 'instagram-leads-page'],
     ['/outreach/sequences', 'outreach-page'],
     ['/automation/agents', 'agents-page'],
     ['/tools/move-leads', 'move-leads-page'],
@@ -163,10 +157,16 @@ describe('App routing', () => {
     expect(screen.getByText('welcome-page')).toBeInTheDocument();
   });
 
+  // Leads are worked in the CRM now; a bookmark of a removed page must not land on a blank one.
+  it.each(['/leads', '/leads?stage=QUALIFIED', '/leads/instagram', '/instagram-leads'])('sends the removed address %s to the dashboard', (path) => {
+    setToken('tok');
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(screen.getByText('welcome-page')).toBeInTheDocument();
+  });
+
   it.each([
     ['/social-accounts', 'social-accounts-page'],
     ['/social-calendar', 'social-calendar-page'],
-    ['/instagram-leads', 'instagram-leads-page'],
     ['/contacts', 'contacts-page'],
   ])('sends the old address %s to the page that moved', (path, text) => {
     setToken('tok');

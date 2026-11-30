@@ -6,6 +6,7 @@ import SectionHeader from '../../../../components/SectionHeader';
 import { usePricing } from '../../../../hooks/usePricing';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import type { EarningsPreview } from './useEarningsPreview';
+import CommissionOfferNote from './CommissionOfferNote';
 import EarningsRange from './EarningsRange';
 
 export { POTENTIAL_POD_EARNINGS, SUGGESTED_TICKET_PRICES } from './queries';
@@ -90,6 +91,7 @@ export default function PricePanel({ preview }: Readonly<Props>) {
             {statement.collection.included_gst_note}
           </Typography>
         </Stack>
+        <CommissionOfferNote projection={projection} money={fmt} />
         <EarningsRange projection={projection} money={fmt} />
         <EarningsSplitView
           waterfall={w}

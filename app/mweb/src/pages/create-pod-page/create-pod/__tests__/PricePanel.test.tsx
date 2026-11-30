@@ -86,6 +86,8 @@ const projection = {
   viability_reason: null,
   minimum_viable_ticket_price: 12,
   venue_min_business: 0,
+  commission_saving: 0,
+  commission_offers: [],
   minimum: null,
   waterfall,
 };
@@ -107,6 +109,52 @@ function setup(podAmount: number, noOfSpots = 0) {
     </MockedProvider>,
   );
 }
+
+describe('PricePanel (the commission offer this pod would use)', () => {
+  const withOffer = (commission_saving: number) =>
+    render(
+      <MockedProvider
+        mockLinkDefaultOptions={{ delay: 0 }}
+        mocks={[
+          financeMock,
+          {
+            request: { query: POTENTIAL_POD_EARNINGS, variables: venueVariables },
+            result: {
+              data: {
+                potentialPodEarnings: {
+                  ...projection,
+                  commission_saving,
+                  commission_offers: [{ offer_id: 'o1', name: 'Diwali zero commission' }],
+                },
+              },
+            },
+          },
+        ]}
+      >
+        <Harness slotPrice={300} podAmount={1000} noOfSpots={30} venueId="v1" isPhysical />
+      </MockedProvider>,
+    );
+
+  it('names the offer and what the host earns more because of it', async () => {
+    withOffer(2304.75);
+    expect(await screen.findByTestId('price-panel-commission-offer')).toHaveTextContent(
+      'Offer applied: Diwali zero commission. You earn ₹2,304.75 more on this pod because Duncit takes less.',
+    );
+  });
+
+  it('claims no gain when the offer gives the host none', async () => {
+    withOffer(0);
+    expect(await screen.findByTestId('price-panel-commission-offer')).toHaveTextContent(
+      'Offer applied: Diwali zero commission. Duncit’s charges below are already reduced.',
+    );
+  });
+
+  it('says nothing about offers on a pod without one', async () => {
+    setup(1000, 30);
+    expect(await screen.findByText('Total collection (₹1,000.00 × 29)')).toBeInTheDocument();
+    expect(screen.queryByTestId('price-panel-commission-offer')).toBeNull();
+  });
+});
 
 describe('PricePanel (five-way earnings split, host first)', () => {
   it('renders the header as a section heading and the free-spot message', () => {

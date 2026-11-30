@@ -6,6 +6,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import StudioPageHeader from '../components/StudioPageHeader';
+import CommissionOfferBanner from '../components/commission-offer/CommissionOfferBanner';
 import HostDraftsCard from './HostDraftsCard';
 import HostPodActionsBridge from './host-manage-page/HostPodActionsBridge';
 import HostPodSections from './host-manage-page/HostPodSections';
@@ -95,6 +96,8 @@ export default function HostManagePage() {
           </DuncitButton>
         }
       />
+
+      <CommissionOfferBanner kind="HOST" />
 
       <HostDraftsCard />
 

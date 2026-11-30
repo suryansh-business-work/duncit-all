@@ -6,6 +6,7 @@ import { logs } from '@duncit/logs';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { StackScreen } from '@/components/StackScreen';
+import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { DraftDeleteConfirm } from '@/components/host-manage/DraftDeleteConfirm';
 import { HostDraftsSection } from '@/components/host-manage/HostDraftsSection';
 import { HostPodsSection } from '@/components/host-manage/HostPodsSection';
@@ -61,6 +62,8 @@ export function HostManageScreen() {
             label={t('mweb.hostManage.createAPod')}
             onPress={() => navigation.navigate('CreatePod')}
           />
+
+          <CommissionOfferBanner kind="HOST" />
 
           <HostPodsSection />
 

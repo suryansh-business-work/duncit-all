@@ -15,6 +15,14 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, navigate: mockNavigate, goBack: jest.fn() }),
 }));
 jest.mock('@/hooks/useHostDrafts', () => ({ useHostDrafts: jest.fn() }));
+// The offer banner reads the server on its own; its suite covers what it shows.
+jest.mock('@/components/commission-offer/CommissionOfferBanner', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { View: V } = require('react-native');
+  return {
+    CommissionOfferBanner: ({ kind }: { kind: string }) => <V testID={`offer-banner-${kind}`} />,
+  };
+});
 jest.mock('@/hooks/useAppSettings', () => ({
   useAppSettings: () => ({ draftRetentionDays: 3 }),
 }));

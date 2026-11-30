@@ -1920,7 +1920,7 @@ export type AppBuild = {
   workflow_run_url: Scalars['String']['output'];
 };
 
-/** Which app a build is of. Builds from before the CRM app existed are DUNCIT. */
+/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. Builds from before the CRM app existed are DUNCIT. */
 export type AppBuildApp =
   /** The internal Duncit CRM app (app/crm-app). */
   | 'CRM'
@@ -2027,6 +2027,7 @@ export type AppBuildEnv =
   | 'PRODUCTION'
   | 'STAGING';
 
+/** ANDROID is Google Play (an APK and an AAB). IOS is Apple: TestFlight and the App Store (an IPA). */
 export type AppBuildPlatform =
   | 'ANDROID'
   | 'IOS';
@@ -2556,7 +2557,7 @@ export type AppStoreReleaseStep =
   | 'SUBMIT'
   | 'UPLOAD';
 
-/** Where a stored IPA can go from the portal. */
+/** TESTFLIGHT uploads the IPA and waits for Apple to process it. APP_STORE also applies the store listing and submits the version to App Review. */
 export type AppStoreTrack =
   /** Uploaded, the store listing applied from Store Listing, and submitted to App Review. */
   | 'APP_STORE'
@@ -18758,10 +18759,12 @@ export type LocationZoneInput = {
 export type LogStoreRejectionInput = {
   /** Which app was rejected. Left out, the member app. */
   app?: InputMaybe<AppBuildApp>;
+  /** Its build number (iOS) or version code (Android), when it is known. */
   build_number?: InputMaybe<Scalars['String']['input']>;
-  /** What the reviewer said, pasted from the store's mail or console. */
+  /** What the reviewer said, pasted from the store's mail or console. Never made up or reworded. */
   reviewer_message: Scalars['String']['input'];
   store: ReleaseStore;
+  /** The version that was rejected, such as 1.4.0. */
   version: Scalars['String']['input'];
 };
 
@@ -21109,10 +21112,15 @@ export type MobileDistribution = {
   verification_source: Scalars['String']['output'];
 };
 
+/** Replaces what was saved: read it first with mobileDistribution and send every field back. */
 export type MobileDistributionInput = {
+  /** Android: the app restricted to these organizations in the Play Console. iOS: the Private distribution method in App Store Connect. */
   distribution_status: MobileSetupStatus;
+  /** Android: the organization's Managed Google Play account. iOS: its Apple Business account. */
   enrollment_status: MobileSetupStatus;
+  /** Android: managed testing. iOS: device management. Optional for a release. */
   management_status: MobileSetupStatus;
+  /** Every organization that may install it, up to 1000. Changing them clears the confirmation. */
   organizations: Array<MobileOrganizationInput>;
 };
 
@@ -21141,9 +21149,13 @@ export type MobileOrganization = {
   organization_id: Scalars['String']['output'];
 };
 
+/** One organization that may install the private application. */
 export type MobileOrganizationInput = {
+  /** What it is for, up to 200 characters. */
   description?: InputMaybe<Scalars['String']['input']>;
+  /** What the organization is called, up to 200 characters. */
   name?: InputMaybe<Scalars['String']['input']>;
+  /** Android: the Managed Google Play Organization ID, a capital letter then 5 to 19 letters or digits (LC0123abcd). iOS: the Apple Business Organization ID, 4 to 20 letters or digits. Never a package name, bundle ID, Team ID, Key ID or Issuer ID. */
   organization_id: Scalars['String']['input'];
 };
 
@@ -21218,7 +21230,7 @@ export type MobileReleaseState =
   | 'UPLOADING'
   | 'VALIDATING';
 
-/** Where a stored artifact can be sent. Open testing is deliberately not one of them. */
+/** Where a stored artifact can be sent. Testing: PLAY_INTERNAL, PLAY_CLOSED and TESTFLIGHT. Production: PLAY_PRODUCTION and APP_REVIEW. Open testing is deliberately not one of them. */
 export type MobileReleaseTarget =
   | 'APP_REVIEW'
   | 'PLAY_CLOSED'
@@ -21226,7 +21238,7 @@ export type MobileReleaseTarget =
   | 'PLAY_PRODUCTION'
   | 'TESTFLIGHT';
 
-/** How far a person has got with one setting that lives in a store's console. */
+/** How far a person has got with one setting that lives in a store's console. CONFIRMED is that person's word, after looking. */
 export type MobileSetupStatus =
   | 'CONFIRMED'
   | 'IN_PROGRESS'
@@ -21418,7 +21430,7 @@ export type Mutation = {
   addRegionClubAdmin: Region;
   /** Finance, or the rental's venue owner / venues console: attach optional evidence (a note and/or up to 6 photos uploaded through Duncit). */
   addRentalBookingProof: RentalBookingDetail;
-  /** Give a processed TestFlight build to a tester group. Tech/Super admin only. */
+  /** Give a processed TestFlight build to a tester group: its testers can install it from then on. An external group is refused for Duncit CRM. Tech/Super admin only. */
   addTestFlightBuildToGroup: TestFlightPage;
   addTutorialComment: TutorialComment;
   addUserRole: User;
@@ -21723,7 +21735,7 @@ export type Mutation = {
   /** Asks Cloudflare to re-check the domain's nameservers now. */
   checkCloudflareActivation: Scalars['Boolean']['output'];
   checkInEventTicket: EventTicket;
-  /** Read the store's public page for the application and keep the answer. Tech/Super admin only. */
+  /** Read the store's public page for the application and keep the answer: YES is proof that it is public, NO is not proof that it is private. Tech/Super admin only. */
   checkMobileVisibility: MobileDistribution;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
@@ -22320,7 +22332,7 @@ export type Mutation = {
    */
   designPodBanner: PodBanner;
   disableAiPromptPublicShare: AiPromptShare;
-  /** Turn a tester group's public invitation link off. Tech/Super admin only. */
+  /** Turn a tester group's public invitation link off: nobody can join by it any more. Tech/Super admin only. */
   disableTestFlightPublicLink: TestFlightPage;
   /**
    * Auth-required: turn the authenticator app off. Needs a current code (or a
@@ -22859,33 +22871,19 @@ export type Mutation = {
   /** Run the retention sweep now instead of waiting for the daily one. Returns how many clicks went. */
   purgeShortLinkClicks: Scalars['Int']['output'];
   /**
-   * Upload a build's stored IPA to App Store Connect from this server — no Mac,
-   * no Transporter: the App Store Connect API's build upload, with the key on
-   * the APP_STORE_CONNECT env entry. TESTFLIGHT stops once Apple has processed
-   * the build. APP_STORE goes on to apply Store Listing (name, description,
-   * keywords, screenshots, review contact), attach the build to the App Store
-   * version and submit it for review. Tech/Super admin only.
-   *
-   * Answers as soon as the push is recorded as PUSHING; the scheduler drives it
-   * to RELEASED or FAILED and the row says how far it is. APP_STORE needs
-   * confirm, exactly as releasePreflight gave it. A Duncit CRM build goes to
-   * review only as a custom app, and waits in App Store Connect after approval.
+   * Upload a build's stored IPA to App Store Connect from this server. Answers as soon as the push is recorded as
+   * PUSHING; the build's row says which step it is on and how it ended. TESTFLIGHT ends once Apple has processed the
+   * build. APP_STORE then applies the store listing and submits the version to App Review; it needs confirm, exactly as
+   * releasePreflight gave it. A Duncit CRM build goes to review only as a custom app, and after approval it waits in App
+   * Store Connect for someone to release it. Tech/Super admin only.
    */
   pushAppBuildToAppStore: AppBuild;
   /**
-   * Release a build's stored AAB to a Google Play track of its own app. Tech/Super admin only.
-   *
-   * The build must have been made under its app's package name, and a Duncit CRM
-   * build goes to production only as a private app: its organizations confirmed
-   * and no public Play page. PRODUCTION needs confirm, exactly as
-   * releasePreflight gave it. rollout_pct starts a staged rollout (member app only).
-   *
-   * Any Android production build with a stored AAB qualifies, not only the
-   * newest: Google itself refuses a version code lower than what the track
-   * already has, and that refusal is reported on the row rather than second-
-   * guessed here. Answers as soon as the push is recorded as PUSHING — the
-   * upload and the commit happen in the background and the row says how it
-   * ended.
+   * Release a build's stored AAB to a Google Play track of its own app. Answers as soon as the push is recorded as
+   * PUSHING; the build's row says how it ended. PRODUCTION needs confirm, exactly as releasePreflight gave it. A Duncit
+   * CRM build goes to production only as a private app (its organizations confirmed, no public Play page), and its first
+   * one is a draft that someone rolls out in the Play Console. Any production build with a stored AAB qualifies; Google
+   * refuses a version code lower than the track has, and the row says so. Tech/Super admin only.
    */
   pushAppBuildToPlayStore: AppBuild;
   raiseBouncerSos: BouncerSosAlert;
@@ -23305,7 +23303,7 @@ export type Mutation = {
   resolveBouncerSos: BouncerSosAlert;
   /** Close a request once the club's venues have published slots. */
   resolveClubSlotRequest: ClubSlotRequest;
-  /** Close an issue by hand — the reminders stop. */
+  /** Close an issue by hand: its reminders stop. The store is not told. Tech/Super admin only. */
   resolveStoreIssue: StoreReleaseIssue;
   /** The user (or an agent) marks the chat resolved — same as close, owner-allowed. */
   resolveSupportChat: SupportChatSession;
@@ -23780,7 +23778,7 @@ export type Mutation = {
   setSocialCommentStatus: SocialComment;
   setSocialConversationStatus: SocialConversationThread;
   setSocialIdeaStatus: SocialIdea;
-  /** Keep the reviewer's message on an issue and write the advice again with it. */
+  /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
   setVenueActive: Venue;
   /** Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded. */
@@ -24088,10 +24086,9 @@ export type Mutation = {
   submitJobApplication: JobApplicationResult;
   /**
    * Push one app's newest successful production build with a stored artifact to
-   * the store's review track — the same push as the Builds tables, reached from
-   * the rejection so the retry is one click. confirm says what was read and
-   * agreed to, exactly as releasePreflight gave it. app left out, the member
-   * app. Tech/Super admin only.
+   * the store's production track (Google Play production, or App Review): the
+   * same push as the Builds tables. Read latestReleasePreflight first; confirm
+   * is what it gave. Tech/Super admin only.
    */
   submitLatestBuildToStore: AppBuild;
   /** Public — submit answers via a share token (no auth). */
@@ -24215,7 +24212,7 @@ export type Mutation = {
   testEnvOpenai: EnvTestRichResult;
   testEnvPexels: EnvTestRichResult;
   testEnvTwilioCall: EnvTestRichResult;
-  /** Ask the store whether this application's credentials reach this application's record. Tech/Super admin only. */
+  /** Ask the store whether this application's credentials reach this application's record, and keep the answer. Releases nothing. Tech/Super admin only. */
   testMobileConnection: MobileConnectionResult;
   toggleCrmReminderDone: CrmReminder;
   /** Like/unlike a pod comment — returns the updated comment (explore item 4). */
@@ -24228,16 +24225,13 @@ export type Mutation = {
   /** SCHEDULE, UNSCHEDULE, START, PAUSE, RESUME, COMPLETE, CANCEL or ARCHIVE. */
   transitionPodChallenge: PodChallenge;
   /**
-   * Start a build from the portal. Tech/Super admin only.
+   * Start a build of one application on GitHub Actions. Tech/Super admin only.
    *
-   * Writes a QUEUED row, then dispatches the platform's workflow with the
-   * operator's choices as inputs. The row is written FIRST and deleted again if
-   * GitHub refuses the dispatch, so a build the operator can see always
-   * corresponds to a run GitHub accepted.
-   *
-   * The run reports back to THIS server whatever env its app is pointed at, so
-   * a build started here is visible here. That also means a staging portal needs
-   * its own CI token in the repo secrets.
+   * Writes a QUEUED row, then dispatches the platform's workflow; the row is
+   * deleted again if GitHub refuses, so a row always has a run. The run reports
+   * back to THIS server whichever server its app talks to, so a staging portal
+   * needs its own CI token in the repo secrets. With submit_to_play_store it
+   * also sends the finished AAB to Google Play internal testing.
    */
   triggerAppBuild: TriggerAppBuildResult;
   /**
@@ -24283,6 +24277,7 @@ export type Mutation = {
   updateAnalyticsAlert: AnalyticsAlert;
   updateAnalyticsMailSettings: AnalyticsMailSettings;
   updateAnalyticsMailSubscription: AnalyticsMailSubscription;
+  /** Choose the Slack channels builds of both applications are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only. */
   updateAppBuildSettings: AppBuildSettings;
   updateAppPopup: AppPopup;
   updateAppSettings: AppSettings;
@@ -24496,6 +24491,7 @@ export type Mutation = {
    * a platform, both of the member app's listings. Tech/Super admin only.
    */
   updateStoreListing: StoreListing;
+  /** Choose who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only. */
   updateStoreReleaseSettings: StoreReleaseSettings;
   updateStressSettings: StressSettings;
   updateSurvey: Survey;
@@ -35613,6 +35609,7 @@ export type PlayReleaseStatus =
   | 'PUSHING'
   | 'RELEASED';
 
+/** HALT stops offering the staged release to more users, RESUME carries on, SET offers it to another share (rollout_pct), COMPLETE offers it to everyone. */
 export type PlayRolloutAction =
   /** Offer it to everyone. */
   | 'COMPLETE'
@@ -35623,7 +35620,7 @@ export type PlayRolloutAction =
   /** Offer it to a different share of users. */
   | 'SET';
 
-/** The Google Play tracks a stored AAB can be released to from the portal. */
+/** INTERNAL reaches the internal testers, CLOSED the closed testing track, PRODUCTION everyone the app's distribution reaches (every user of the member app; the named organizations of Duncit CRM). */
 export type PlayStoreTrack =
   /** Only the testers of the app's closed testing track. */
   | 'CLOSED'
@@ -40444,10 +40441,14 @@ export type Query = {
   analyticsCities: Array<AnalyticsCity>;
   analyticsMailSettings: AnalyticsMailSettings;
   analyticsMailSubscriptions: Array<AnalyticsMailSubscription>;
-  /** app narrows the last-report evidence and the store status to one app; left out, the member app's stores. */
+  /** Where builds are announced, when CI last reported one, whether each store is connected and what the next iOS build signs with. Tech/Super admin only. */
   appBuildSettings: AppBuildSettings;
+  /** Whether builds can be started from here (GitHub is connected), the repository, and the branch each environment builds from. Tech/Super admin only. */
   appBuildTriggerConfig: AppBuildTriggerConfig;
-  /** CI builds of one platform, newest first (Tech portal App Builds tables). app_env narrows them to one environment; left out lists both. app picks which app; left out, the member app. */
+  /**
+   * CI builds of one application on one platform, newest first, with every artifact, stage and store push of each
+   * (Tech portal Builds tables). A row's id is what the pushes and releasePreflight take.
+   */
   appBuildsTable: AppBuildTablePage;
   /** The stored history for one store over a range of at most a year (yyyy-MM-dd, inclusive). */
   appInsightsDaily: Array<AppInsightDailyRow>;
@@ -41364,7 +41365,7 @@ export type Query = {
   iosSigningForBuild?: Maybe<IosSigning>;
   jobApplications: Array<JobApplication>;
   jobApplicationsTable: JobApplicationTablePage;
-  /** The same, for the application's newest releasable build on this store. Tech/Super admin only. */
+  /** The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only. */
   latestReleasePreflight: ReleasePreflight;
   /** Optional category_id/sub_category_id resolve the survey for a chosen scope (multi-category leads). */
   leadSurvey: LeadSurvey;
@@ -41565,18 +41566,28 @@ export type Query = {
   membershipPlansTable: MembershipPlanTablePage;
   /** The membership pricing screen — mWeb and the native app render this. */
   membershipPricing: MembershipPricing;
+  /** One mobile application, as mobileApps shows it. Tech/Super admin only. */
   mobileApp: MobileApp;
-  /** One application's audit trail. Tech/Super admin only. */
+  /** One application's audit trail, newest first: builds, releases, rollouts, testing, listings, distribution, connections, signing and settings. Tech/Super admin only. */
   mobileAppAuditTable: MobileAppAuditPage;
-  /** Every setting one application depends on, as references. Tech/Super admin only. */
+  /**
+   * Every setting one application depends on: store credentials, signing, CI secrets, build-time values, organizations
+   * and runtime sections. Names, where each lives and whether it is set. Never a value. Tech/Super admin only.
+   */
   mobileAppConfig: Array<MobileConfigItem>;
-  /** Both mobile applications, with each platform's latest build, release and configuration. Tech/Super admin only. */
+  /**
+   * Both mobile applications. For each platform: its identifier, distribution, whether the store is set up and what the
+   * last connection test answered, the latest build and release, open rejections and signing. Tech/Super admin only.
+   */
   mobileApps: Array<MobileApp>;
-  /** Organization access for a private application on one store. Tech/Super admin only. */
+  /**
+   * Organization access for a private application on one store: the organizations, how far the setup has got, what a
+   * person confirmed and whether the store shows a public page. NOT_REQUIRED for the public app. Tech/Super admin only.
+   */
   mobileDistribution: MobileDistribution;
-  /** Which old records can be shown to be the member app's. Reads only. Tech/Super admin only. */
+  /** A dry run: which old builds can be shown to be the member app's, and which a person has to look at. Reads only. Tech/Super admin only. */
   mobileOwnershipReport: MobileOwnershipReport;
-  /** Every push of one application on one platform, newest first. Tech/Super admin only. */
+  /** Every push this server made of one application on one platform, newest first: what was sent, for whom, by whom and how it ended. Tech/Super admin only. */
   mobileReleaseHistory: Array<MobileReleaseEntry>;
   /** Whether the default MSG91 entry holds both a widget ID and an auth key. */
   msg91Configured: Scalars['Boolean']['output'];
@@ -42380,7 +42391,10 @@ export type Query = {
   regressionReportItemsTable: RegressionItemTablePage;
   /** Every regression report, newest first. Filter on kind, status, branch. Tests/Tech managers. */
   regressionReportsTable: RegressionReportTablePage;
-  /** What a release would send and everything in its way. The same rules run again inside the push. Tech/Super admin only. */
+  /**
+   * Exactly what a release would send (application, identifier, version, organizations, release notes, signing) and
+   * every check on it. BLOCK stops the release, WARN does not; the push runs the same rules again. Tech/Super admin only.
+   */
   releasePreflight: ReleasePreflight;
   /** Render MJML with sample vars for the editor preview (CRM store). */
   renderCrmEmailTemplate: CrmEmailTemplateRender;
@@ -42672,7 +42686,7 @@ export type Query = {
   storeProductReviews: Array<ProductReview>;
   storeProductsByIds: Array<StoreProductCard>;
   storeRelatedProducts: Array<StoreProductCard>;
-  /** One app's release notices. app left out, the member app. Tech/Super admin only. */
+  /** Who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only. */
   storeReleaseSettings: StoreReleaseSettings;
   /** One app's releases on one store, live. Reading Apple also opens an issue for any newly rejected or awaiting version. app left out, the member app. Tech/Super admin only. */
   storeReleases: StoreReleasePage;
@@ -42777,7 +42791,7 @@ export type Query = {
   telemetryLogsExport: Array<TelemetryLog>;
   telemetryLogsTable: TelemetryLogTablePage;
   telemetrySettings: TelemetrySettings;
-  /** TestFlight builds and tester groups, live from Apple. Tech/Super admin only. */
+  /** An application's TestFlight builds and tester groups, live from Apple, and which groups it may use. Tech/Super admin only. */
   testFlight: TestFlightPage;
   /** Every unit, E2E and stress run that is queued or going right now, with how long each should take. Read-only. */
   testsLiveRuns: TestsLiveRuns;
@@ -50032,9 +50046,13 @@ export type ReleaseCheckStatus =
  * idempotency_key never releases twice.
  */
 export type ReleaseConfirmationInput = {
+  /** The application, exactly as the preflight gave it. */
   app: AppBuildApp;
+  /** A new unique value for this release, up to 100 characters. The same one again is the same release, never a second. */
   idempotency_key: Scalars['String']['input'];
+  /** The package name or bundle ID, exactly as the preflight gave it. */
   identifier: Scalars['String']['input'];
+  /** The version, exactly as the preflight gave it. */
   version: Scalars['String']['input'];
 };
 
@@ -50075,7 +50093,7 @@ export type ReleasePreflight = {
   version: Scalars['String']['output'];
 };
 
-/** Which store a release row or issue belongs to. */
+/** APP_STORE is Apple (iOS). GOOGLE_PLAY is Google (Android). */
 export type ReleaseStore =
   | 'APP_STORE'
   | 'GOOGLE_PLAY';
@@ -54499,33 +54517,61 @@ export type StoreListing = {
 
 /** Every field is optional: what is sent replaces what was stored, what is left out stays. */
 export type StoreListingInput = {
+  /** One https image link (1024 x 500). */
   android_feature_graphic?: InputMaybe<Scalars['String']['input']>;
+  /** One https image link (512 x 512). */
   android_icon?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 8 https image links, in order; Google Play needs at least 2. Replaces the whole list. */
   android_phone_screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Up to 8 https image links, in order. Replaces the whole list. */
   android_tablet_7_screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Up to 8 https image links, in order. Replaces the whole list. */
   android_tablet_10_screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Shown on Google Play, and given to Apple's reviewers. */
   contact_email?: InputMaybe<Scalars['String']['input']>;
+  /** With its country code. Given to Apple's reviewers. */
   contact_phone?: InputMaybe<Scalars['String']['input']>;
+  /** Apple only: up to 100 characters, with no web address in it. */
   copyright?: InputMaybe<Scalars['String']['input']>;
+  /** The account Apple's reviewers sign in with. */
   demo_account_name?: InputMaybe<Scalars['String']['input']>;
+  /** Typed by a person in the Tech portal's Store Listing. Never asked for, or sent, in a chat. */
   demo_account_password?: InputMaybe<Scalars['String']['input']>;
+  /** Whether the reviewers need an account to use the app. */
   demo_account_required?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Up to 4000 characters. Never the other application's description. */
   description?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 10 https image links, in order. Replaces the whole list. Duncit CRM does not run on iPad. */
   ipad_screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Up to 10 https image links, in order. Replaces the whole list. */
   iphone_screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Apple only: comma-separated, up to 100 characters in all. */
   keywords?: InputMaybe<Scalars['String']['input']>;
+  /** The listing's language, such as en-US. Left empty, en-US. */
   locale?: InputMaybe<Scalars['String']['input']>;
+  /** An https link. Optional on both stores. */
   marketing_url?: InputMaybe<Scalars['String']['input']>;
+  /** The app's name on the store, up to 30 characters. */
   name?: InputMaybe<Scalars['String']['input']>;
+  /** Apple only: a category id that appStoreCategories lists, such as SOCIAL_NETWORKING. */
   primary_category?: InputMaybe<Scalars['String']['input']>;
+  /** An https link. */
   privacy_policy_url?: InputMaybe<Scalars['String']['input']>;
+  /** Who Apple's reviewers ask for. */
   review_first_name?: InputMaybe<Scalars['String']['input']>;
+  /** Who Apple's reviewers ask for. */
   review_last_name?: InputMaybe<Scalars['String']['input']>;
+  /** What the reviewers should know, up to 4000 characters. */
   review_notes?: InputMaybe<Scalars['String']['input']>;
+  /** Google Play only: up to 80 characters. */
   short_description?: InputMaybe<Scalars['String']['input']>;
+  /** Apple only: the line under the name, up to 30 characters. */
   subtitle?: InputMaybe<Scalars['String']['input']>;
+  /** An https link. */
   support_url?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 8 https image links of raw app screens, shown on the public websites. Never on Duncit CRM. */
   website_screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** What's new in this version (Google Play's release notes), up to 500 characters. */
   whats_new?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -59693,11 +59739,17 @@ export type UpdateRoleInput = {
   name?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** Replaces the whole set: read it first with storeReleaseSettings and send every field back. */
 export type UpdateStoreReleaseSettingsInput = {
+  /** The email addresses told. Empty, no email. */
   mail_to: Array<Scalars['String']['input']>;
+  /** Whether a rejection or an approved version waiting to be released is announced at all. */
   notify_enabled: Scalars['Boolean']['input'];
+  /** How often, in whole hours from 1 to 168. */
   reminder_hours: Scalars['Int']['input'];
+  /** Whether an issue still open is raised again. */
   reminders_enabled: Scalars['Boolean']['input'];
+  /** A Slack channel ID such as C0123ABCD. Empty, no Slack post. */
   slack_channel: Scalars['String']['input'];
 };
 

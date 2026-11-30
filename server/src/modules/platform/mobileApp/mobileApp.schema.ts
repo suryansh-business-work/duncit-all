@@ -16,7 +16,7 @@ export const mobileAppTypeDefs = gql`
     APPLE_CUSTOM_APP
   }
 
-  "Where a stored artifact can be sent. Open testing is deliberately not one of them."
+  "Where a stored artifact can be sent. Testing: PLAY_INTERNAL, PLAY_CLOSED and TESTFLIGHT. Production: PLAY_PRODUCTION and APP_REVIEW. Open testing is deliberately not one of them."
   enum MobileReleaseTarget {
     PLAY_INTERNAL
     PLAY_CLOSED
@@ -47,7 +47,7 @@ export const mobileAppTypeDefs = gql`
     HALTED
   }
 
-  "How far a person has got with one setting that lives in a store's console."
+  "How far a person has got with one setting that lives in a store's console. CONFIRMED is that person's word, after looking."
   enum MobileSetupStatus {
     NOT_STARTED
     IN_PROGRESS
@@ -173,16 +173,25 @@ export const mobileAppTypeDefs = gql`
     updated_at: String
   }
 
+  "One organization that may install the private application."
   input MobileOrganizationInput {
+    "Android: the Managed Google Play Organization ID, a capital letter then 5 to 19 letters or digits (LC0123abcd). iOS: the Apple Business Organization ID, 4 to 20 letters or digits. Never a package name, bundle ID, Team ID, Key ID or Issuer ID."
     organization_id: String!
+    "What the organization is called, up to 200 characters."
     name: String
+    "What it is for, up to 200 characters."
     description: String
   }
 
+  "Replaces what was saved: read it first with mobileDistribution and send every field back."
   input MobileDistributionInput {
+    "Every organization that may install it, up to 1000. Changing them clears the confirmation."
     organizations: [MobileOrganizationInput!]!
+    "Android: the organization's Managed Google Play account. iOS: its Apple Business account."
     enrollment_status: MobileSetupStatus!
+    "Android: the app restricted to these organizations in the Play Console. iOS: the Private distribution method in App Store Connect."
     distribution_status: MobileSetupStatus!
+    "Android: managed testing. iOS: device management. Optional for a release."
     management_status: MobileSetupStatus!
   }
 
@@ -235,9 +244,13 @@ export const mobileAppTypeDefs = gql`
   idempotency_key never releases twice.
   """
   input ReleaseConfirmationInput {
+    "The application, exactly as the preflight gave it."
     app: AppBuildApp!
+    "The package name or bundle ID, exactly as the preflight gave it."
     identifier: String!
+    "The version, exactly as the preflight gave it."
     version: String!
+    "A new unique value for this release, up to 100 characters. The same one again is the same release, never a second."
     idempotency_key: String!
   }
 
@@ -262,6 +275,7 @@ export const mobileAppTypeDefs = gql`
     finished_at: String
   }
 
+  "HALT stops offering the staged release to more users, RESUME carries on, SET offers it to another share (rollout_pct), COMPLETE offers it to everyone."
   enum PlayRolloutAction {
     "Stop offering the staged release to more users."
     HALT
@@ -340,24 +354,68 @@ export const mobileAppTypeDefs = gql`
   }
 
   extend type Query {
-    "Both mobile applications, with each platform's latest build, release and configuration. Tech/Super admin only."
+    """
+    Both mobile applications. For each platform: its identifier, distribution, whether the store is set up and what the
+    last connection test answered, the latest build and release, open rejections and signing. Tech/Super admin only.
+    """
     mobileApps: [MobileApp!]!
-    mobileApp(app: AppBuildApp!): MobileApp!
-    "Every setting one application depends on, as references. Tech/Super admin only."
-    mobileAppConfig(app: AppBuildApp!): [MobileConfigItem!]!
-    "Organization access for a private application on one store. Tech/Super admin only."
-    mobileDistribution(app: AppBuildApp!, platform: AppBuildPlatform!): MobileDistribution!
-    "What a release would send and everything in its way. The same rules run again inside the push. Tech/Super admin only."
-    releasePreflight(build_id: ID!, target: MobileReleaseTarget!): ReleasePreflight!
-    "The same, for the application's newest releasable build on this store. Tech/Super admin only."
-    latestReleasePreflight(app: AppBuildApp!, store: ReleaseStore!): ReleasePreflight!
-    "Every push of one application on one platform, newest first. Tech/Super admin only."
-    mobileReleaseHistory(app: AppBuildApp!, platform: AppBuildPlatform!): [MobileReleaseEntry!]!
-    "TestFlight builds and tester groups, live from Apple. Tech/Super admin only."
-    testFlight(app: AppBuildApp!): TestFlightPage!
-    "One application's audit trail. Tech/Super admin only."
-    mobileAppAuditTable(app: AppBuildApp!, query: TableQueryInput): MobileAppAuditPage!
-    "Which old records can be shown to be the member app's. Reads only. Tech/Super admin only."
+    "One mobile application, as mobileApps shows it. Tech/Super admin only."
+    mobileApp(
+      "Which application: DUNCIT or CRM."
+      app: AppBuildApp!
+    ): MobileApp!
+    """
+    Every setting one application depends on: store credentials, signing, CI secrets, build-time values, organizations
+    and runtime sections. Names, where each lives and whether it is set. Never a value. Tech/Super admin only.
+    """
+    mobileAppConfig(
+      "Whose settings: DUNCIT or CRM."
+      app: AppBuildApp!
+    ): [MobileConfigItem!]!
+    """
+    Organization access for a private application on one store: the organizations, how far the setup has got, what a
+    person confirmed and whether the store shows a public page. NOT_REQUIRED for the public app. Tech/Super admin only.
+    """
+    mobileDistribution(
+      "Whose access: CRM. DUNCIT is public and has none."
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+    ): MobileDistribution!
+    """
+    Exactly what a release would send (application, identifier, version, organizations, release notes, signing) and
+    every check on it. BLOCK stops the release, WARN does not; the push runs the same rules again. Tech/Super admin only.
+    """
+    releasePreflight(
+      "The build's id, as appBuildsTable lists it. Not its DUN-BLD number."
+      build_id: ID!
+      "PLAY_* takes an Android build; TESTFLIGHT and APP_REVIEW take an iOS one."
+      target: MobileReleaseTarget!
+    ): ReleasePreflight!
+    "The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only."
+    latestReleasePreflight(
+      "Whose build: DUNCIT or CRM."
+      app: AppBuildApp!
+      store: ReleaseStore!
+    ): ReleasePreflight!
+    "Every push this server made of one application on one platform, newest first: what was sent, for whom, by whom and how it ended. Tech/Super admin only."
+    mobileReleaseHistory(
+      "Whose pushes: DUNCIT or CRM."
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+    ): [MobileReleaseEntry!]!
+    "An application's TestFlight builds and tester groups, live from Apple, and which groups it may use. Tech/Super admin only."
+    testFlight(
+      "Whose TestFlight: DUNCIT or CRM."
+      app: AppBuildApp!
+    ): TestFlightPage!
+    "One application's audit trail, newest first: builds, releases, rollouts, testing, listings, distribution, connections, signing and settings. Tech/Super admin only."
+    mobileAppAuditTable(
+      "Whose trail: DUNCIT or CRM."
+      app: AppBuildApp!
+      "Searches the summary, the person and the action. Sorts by created_at (newest first), action, actor, platform or summary. Filters on action, platform, actor, summary or created_at."
+      query: TableQueryInput
+    ): MobileAppAuditPage!
+    "A dry run: which old builds can be shown to be the member app's, and which a person has to look at. Reads only. Tech/Super admin only."
     mobileOwnershipReport: MobileOwnershipReport!
   }
 
@@ -367,23 +425,60 @@ export const mobileAppTypeDefs = gql`
     Saving an Organization ID never counts as the store's own setting being
     done. Changing the organizations clears the confirmation. Tech/Super admin only.
     """
-    updateMobileDistribution(app: AppBuildApp!, platform: AppBuildPlatform!, input: MobileDistributionInput!): MobileDistribution!
+    updateMobileDistribution(
+      "Whose access: CRM. Refused for DUNCIT, which is public."
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+      input: MobileDistributionInput!
+    ): MobileDistribution!
     """
     Say that the store's console was checked and the application reaches these
     organizations only. Refused while anything is missing and when the store
     shows a public page. Tech/Super admin only.
     """
-    confirmMobileDistribution(app: AppBuildApp!, platform: AppBuildPlatform!, note: String): MobileDistribution!
-    "Read the store's public page for the application and keep the answer. Tech/Super admin only."
-    checkMobileVisibility(app: AppBuildApp!, platform: AppBuildPlatform!): MobileDistribution!
-    "Ask the store whether this application's credentials reach this application's record. Tech/Super admin only."
-    testMobileConnection(app: AppBuildApp!, platform: AppBuildPlatform!): MobileConnectionResult!
+    confirmMobileDistribution(
+      "Whose access: CRM."
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+      "What was checked, up to 500 characters."
+      note: String
+    ): MobileDistribution!
+    "Read the store's public page for the application and keep the answer: YES is proof that it is public, NO is not proof that it is private. Tech/Super admin only."
+    checkMobileVisibility(
+      "Which application: DUNCIT or CRM."
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+    ): MobileDistribution!
+    "Ask the store whether this application's credentials reach this application's record, and keep the answer. Releases nothing. Tech/Super admin only."
+    testMobileConnection(
+      "Whose credentials: DUNCIT or CRM."
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+    ): MobileConnectionResult!
     "Halt, resume, widen or finish a staged Google Play rollout (member app only). Returns the version codes. Tech/Super admin only."
-    changePlayRollout(app: AppBuildApp!, action: PlayRolloutAction!, rollout_pct: Int): [String!]!
-    "Give a processed TestFlight build to a tester group. Tech/Super admin only."
-    addTestFlightBuildToGroup(app: AppBuildApp!, build_id: ID!, group_id: ID!): TestFlightPage!
-    "Turn a tester group's public invitation link off. Tech/Super admin only."
-    disableTestFlightPublicLink(app: AppBuildApp!, group_id: ID!): TestFlightPage!
+    changePlayRollout(
+      "DUNCIT. Refused for CRM, which has no staged rollout."
+      app: AppBuildApp!
+      action: PlayRolloutAction!
+      "The new share of users for SET, a whole percentage from 1 to 99. Left out for the others."
+      rollout_pct: Int
+    ): [String!]!
+    "Give a processed TestFlight build to a tester group: its testers can install it from then on. An external group is refused for Duncit CRM. Tech/Super admin only."
+    addTestFlightBuildToGroup(
+      "Whose TestFlight: DUNCIT or CRM."
+      app: AppBuildApp!
+      "Apple's build id, from testFlight builds. Not a DUN-BLD build."
+      build_id: ID!
+      "Apple's group id, from testFlight groups whose allowed is true."
+      group_id: ID!
+    ): TestFlightPage!
+    "Turn a tester group's public invitation link off: nobody can join by it any more. Tech/Super admin only."
+    disableTestFlightPublicLink(
+      "Whose TestFlight: DUNCIT or CRM."
+      app: AppBuildApp!
+      "Apple's group id, from testFlight groups."
+      group_id: ID!
+    ): TestFlightPage!
     "Write the member app on the old builds that can be shown to be its own. Running it again changes nothing. Tech/Super admin only."
     applyMobileOwnership: MobileOwnershipReport!
   }

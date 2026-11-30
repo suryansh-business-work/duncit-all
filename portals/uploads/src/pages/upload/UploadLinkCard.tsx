@@ -9,14 +9,26 @@ import { SectionCard } from '@duncit/ui';
 import { formatBytes } from '@duncit/utils';
 import CodeBlock from '../../components/CodeBlock';
 import { errorMessage } from '../../lib/format';
-import { CREATE_UPLOAD_LINK, PORTALS_SURFACE, type CreateUploadLinkData, type CreateUploadLinkVars } from './queries';
+import {
+  CREATE_UPLOAD_LINK,
+  keepVariables,
+  PORTALS_SURFACE,
+  type CreateUploadLinkData,
+  type CreateUploadLinkVars,
+  type KeepOptions,
+} from './queries';
+
+interface UploadLinkCardProps {
+  folder: string;
+  keep: KeepOptions;
+}
 
 /**
  * A signed, one-time link to upload one file into the chosen folder without
  * signing in — for an MCP client, curl or a script. It lasts ten minutes; the
  * card shows the link, when it expires, the size cap and a ready curl command.
  */
-export default function UploadLinkCard({ folder }: Readonly<{ folder: string }>) {
+export default function UploadLinkCard({ folder, keep }: Readonly<UploadLinkCardProps>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const [failure, setFailure] = useState<string | null>(null);
@@ -26,7 +38,7 @@ export default function UploadLinkCard({ folder }: Readonly<{ folder: string }>)
   const create = async () => {
     setFailure(null);
     try {
-      await createLink({ variables: { folder, file_name: null, surface: PORTALS_SURFACE } });
+      await createLink({ variables: { folder, file_name: null, surface: PORTALS_SURFACE, mime_type: null, ...keepVariables(keep) } });
     } catch (error: unknown) {
       setFailure(errorMessage(error, t('uploads.upload.linkFailed')));
     }

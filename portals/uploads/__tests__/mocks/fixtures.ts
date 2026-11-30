@@ -42,6 +42,7 @@ export function fileRow(over: Record<string, unknown> = {}) {
     status: 'ACTIVE',
     source: 'UPLOAD',
     url: 'https://ik.imagekit.io/duncit/production/pods/p1/cover.jpg',
+    visibility: 'PUBLIC',
     file_name: 'cover.jpg',
     folder: '/production/pods/p1',
     mime_type: 'image/jpeg',
@@ -60,6 +61,9 @@ export function fileDetail(over: Record<string, unknown> = {}, events?: unknown[
     __typename: 'UploadedFileDetail',
     file: {
       ...fileRow(),
+      public_url: 'https://ik.imagekit.io/duncit/production/pods/p1/cover.jpg',
+      description: 'Launch cover',
+      checksum_sha256: 'abc123',
       file_id: 'ik-123',
       width: 1600,
       height: 800,

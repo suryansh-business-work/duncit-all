@@ -13,6 +13,7 @@ export const UPLOADED_FILE_ROW = gql`
     status
     source
     url
+    visibility
     file_name
     folder
     mime_type
@@ -73,6 +74,7 @@ export type FileRow = Pick<
   | 'status'
   | 'source'
   | 'url'
+  | 'visibility'
   | 'file_name'
   | 'folder'
   | 'mime_type'
@@ -84,6 +86,9 @@ export type FileRow = Pick<
   uploaded_by?: Pick<MediaActor, 'id' | 'name'> | null;
   scan?: Pick<MediaFileScan, 'risk'> | null;
 };
+
+/** Whether a file can be drawn from its URL: a deleted one is gone, and a private one's URL opens nothing on its own. */
+export const isOpenPicture = (row: Pick<FileRow, 'status' | 'visibility'>): boolean => row.status === 'ACTIVE' && row.visibility === 'PUBLIC';
 
 export type BrowseFolder = Pick<UploadsFolder, 'name' | 'path' | 'files' | 'bytes'>;
 

@@ -6,7 +6,7 @@ import { formatBytes } from '@duncit/utils';
 import FileThumb from '../../components/FileThumb';
 import { formatCount } from '../../lib/format';
 import { MEDIA_STORE, vocabularyColors, vocabularyLabel } from '../../lib/labels';
-import type { BrowseFolder, FileRow } from './queries';
+import { isOpenPicture, type BrowseFolder, type FileRow } from './queries';
 
 const STORE_COLORS = vocabularyColors(MEDIA_STORE);
 const TILE_SIZE = { xs: 12, sm: 6, md: 4, lg: 3 } as const;
@@ -46,7 +46,7 @@ export function FileCard({ file, onOpen }: Readonly<{ file: FileRow; onOpen: (ro
         <CardActionArea onClick={() => onOpen(file)} data-testid={`uploads-file-${file.id}`}>
           <CardContent>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-              <FileThumb kind={file.kind} url={file.url} size={6} showImage={file.status === 'ACTIVE'} />
+              <FileThumb kind={file.kind} url={file.url} size={6} showImage={isOpenPicture(file)} />
               <Stack spacing={0.5} sx={{ minWidth: 0 }}>
                 <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
                   {file.file_name}

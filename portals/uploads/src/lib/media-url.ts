@@ -1,18 +1,19 @@
-import type { MediaStore } from '@duncit/gql-types';
+/** The query an ImageKit URL takes to answer as a download rather than open. */
+const IMAGEKIT_ATTACHMENT = 'ik-attachment';
+/** The same for our own server and its VPS store. */
+const OWN_ATTACHMENT = 'download';
 
 /**
- * Which store a freshly uploaded file landed in, read from its URL. The VPS
- * store serves every file from the API server's own origin under `/media/`
- * (`${serverUrl}/media/<storedName>`); everything else is an ImageKit URL.
- * The upload reply carries only the URL, and the API origin is the one this
- * console already talks to.
+ * A file's link, made to download instead of opening in the tab. Each store has
+ * its own switch for it; every other parameter (a signature) is kept.
  */
-export function storeOfUrl(url: string, graphqlUrl: string): MediaStore {
+export function downloadUrl(url: string, store: string): string {
   try {
-    const file = new URL(url);
-    const api = new URL(graphqlUrl);
-    return file.origin === api.origin && file.pathname.startsWith('/media/') ? 'VPS' : 'IMAGEKIT';
+    const link = new URL(url);
+    if (store === 'VPS') link.searchParams.set(OWN_ATTACHMENT, '1');
+    else link.searchParams.set(IMAGEKIT_ATTACHMENT, 'true');
+    return link.toString();
   } catch {
-    return 'IMAGEKIT';
+    return url;
   }
 }

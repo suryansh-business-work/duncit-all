@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { MediaActor, MediaFileScan, UploadedFile, UploadedFileEvent } from '@duncit/gql-types';
+import type { MediaActor, MediaFileScan, UploadedFile, UploadedFileAccessLink, UploadedFileEvent } from '@duncit/gql-types';
 
 /** The details drawer: every field of one file, its AI audit and its history. */
 export const UPLOADED_FILE = gql`
@@ -12,6 +12,10 @@ export const UPLOADED_FILE = gql`
         status
         source
         url
+        public_url
+        visibility
+        description
+        checksum_sha256
         file_id
         file_name
         folder
@@ -58,6 +62,16 @@ export const UPLOADED_FILE = gql`
   }
 `;
 
+/** A link that opens one file: signed and short-lived for a private one. UPLOADS read roles. */
+export const UPLOADED_FILE_ACCESS = gql`
+  query UploadedFileAccess($id: ID!) {
+    uploadedFileAccessLink(id: $id) {
+      url
+      expires_at
+    }
+  }
+`;
+
 /** Delete one file (from its store too), with the reason the history keeps. UPLOADS write roles. */
 export const DELETE_UPLOADED_FILE = gql`
   mutation DeleteUploadedFile($id: ID!, $reason: String!) {
@@ -89,6 +103,10 @@ export type FileDetail = Pick<
   | 'status'
   | 'source'
   | 'url'
+  | 'public_url'
+  | 'visibility'
+  | 'description'
+  | 'checksum_sha256'
   | 'file_id'
   | 'file_name'
   | 'folder'
@@ -113,6 +131,10 @@ export type FileEvent = Pick<UploadedFileEvent, 'id' | 'action' | 'origin' | 'su
 
 export interface FileDetailData {
   uploadedFile: { file: FileDetail; events: FileEvent[] } | null;
+}
+
+export interface FileAccessData {
+  uploadedFileAccessLink: Pick<UploadedFileAccessLink, 'url' | 'expires_at'>;
 }
 
 export interface DeleteFileVars {

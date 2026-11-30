@@ -8,6 +8,7 @@ import {
   MEDIA_STATUS,
   MEDIA_STORE,
   MEDIA_SURFACE,
+  MEDIA_VISIBILITY,
   SCAN_RISK,
   vocabularyColors,
   vocabularyLabel,
@@ -15,14 +16,14 @@ import {
   type Translate,
   type Vocabulary,
 } from '../../lib/labels';
-import type { FileRow } from './queries';
+import { isOpenPicture, type FileRow } from './queries';
 
 interface FileColumnOptions {
   t: Translate;
   formatDateTime: (date: Date) => string;
 }
 
-type RowField = 'store' | 'kind' | 'status' | 'source' | 'surface';
+type RowField = 'store' | 'kind' | 'status' | 'source' | 'surface' | 'visibility';
 
 /** A filterable vocabulary column — the server matches the raw value, the grid shows the reader's word. */
 function vocabularyColumn(
@@ -48,7 +49,7 @@ function vocabularyColumn(
 
 const RISK_COLORS = vocabularyColors(SCAN_RISK);
 
-const renderThumb = (row: FileRow) => <FileThumb kind={row.kind} url={row.url} size={4} showImage={row.status === 'ACTIVE'} />;
+const renderThumb = (row: FileRow) => <FileThumb kind={row.kind} url={row.url} size={4} showImage={isOpenPicture(row)} />;
 
 /**
  * Every recorded file as the Table view lists it. Sort and filter flags follow
@@ -67,6 +68,7 @@ export function buildFileColumns({ t, formatDateTime }: FileColumnOptions): Dunc
     },
     { field: 'file_name', headerName: t('uploads.files.columnName'), type: 'text', flex: 1, minWidth: 220 },
     vocabularyColumn('store', t('uploads.files.columnStore'), MEDIA_STORE, t, true),
+    vocabularyColumn('visibility', t('uploads.files.columnVisibility'), MEDIA_VISIBILITY, t, true),
     vocabularyColumn('kind', t('uploads.files.columnKind'), MEDIA_KIND, t, false),
     {
       field: 'size_bytes',

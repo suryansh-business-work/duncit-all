@@ -527,4 +527,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "intel.settings.connectors.connectionHint.MCP": [
     "Duncit MCP is this server’s own: no token, and tools run as each person with their own permissions.",
   ],
+  // Uploads: the store became a choice, and the kinds a file may be are named.
+  "uploads.upload.folderHint": [
+    "Where the file is filed, for example marketing/banners. Files over 20 MB go to the VPS store.",
+  ],
+  "uploads.upload.deviceHint": ["Images, videos, audio, documents and archives, within the Portals upload limits."],
 };

@@ -17,6 +17,8 @@ interface Props {
   /** On the Pod Shop the city pill gives way to the "Deliver to" address pill. */
   deliveryAddress?: boolean;
   signedIn?: boolean;
+  /** Where a pod is created the city pill is left out: the page sets the pod's own place. */
+  hideLocation?: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export default function HeaderLeading({
   onOpenLocation,
   deliveryAddress = false,
   signedIn = false,
+  hideLocation = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   if (minimal) return <Stack data-testid="header-leading" sx={{ flex: 1, minWidth: 0 }} />;
@@ -65,9 +68,8 @@ export default function HeaderLeading({
           }}
         />
       )}
-      {deliveryAddress ? (
-        <HeaderDeliveryAddress signedIn={signedIn} />
-      ) : (
+      {deliveryAddress && <HeaderDeliveryAddress signedIn={signedIn} />}
+      {!deliveryAddress && !hideLocation && (
         <HeaderLocationRow
           selectedLocationName={selectedLocationName}
           selectedZoneName={selectedZoneName}

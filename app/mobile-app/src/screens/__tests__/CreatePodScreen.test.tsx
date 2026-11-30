@@ -124,6 +124,14 @@ describe('CreatePodScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('BecomeHost');
   });
 
+  it('offers no header city switch — the pod sets its own city in step 1', () => {
+    mockedUse.mockReturnValue(api());
+    renderWithProviders(<CreatePodScreen />);
+    expect(screen.getByTestId('create-pod-screen-title')).toBeOnTheScreen();
+    expect(screen.queryByTestId('app-header')).toBeNull();
+    expect(screen.queryByTestId('header-location')).toBeNull();
+  });
+
   it('publishes, refreshes the feed and lands on Hosts Management', async () => {
     const screenApi = api();
     mockedUse.mockReturnValue(screenApi);

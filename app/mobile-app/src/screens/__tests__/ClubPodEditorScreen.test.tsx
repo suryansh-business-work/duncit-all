@@ -20,15 +20,18 @@ jest.mock('@/components/StackScreen', () => ({
     title,
     testID,
     children,
+    header = false,
   }: {
     title: string;
     testID: string;
     children: unknown;
+    header?: boolean;
   }) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { Text, View } = require('react-native');
     return (
       <View testID={testID}>
+        {header ? <View testID="app-header" /> : null}
         <Text testID="screen-title">{title}</Text>
         {children}
       </View>
@@ -101,6 +104,12 @@ describe('ClubPodEditorScreen', () => {
   it('titles the screen for a new pod and for an edit', () => {
     mount();
     expect(screen.getByTestId('screen-title')).toHaveTextContent('clubAdmin.pods.newPod');
+  });
+
+  it('asks for no app header, so it offers no city switch', () => {
+    mount();
+    expect(screen.getByTestId('club-pod-editor-screen')).toBeOnTheScreen();
+    expect(screen.queryByTestId('app-header')).toBeNull();
   });
 
   it('titles an edit as editing', () => {

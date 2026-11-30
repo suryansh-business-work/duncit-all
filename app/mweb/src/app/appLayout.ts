@@ -14,6 +14,13 @@ const BOTTOM_NAV_HEIGHT = 'var(--duncit-bottom-nav-height, 64px)';
  * needs the breathing gap. */
 export const isFullHeightRoute = (pathname: string) => /^\/(chats|venue-chat)\/.+/.test(pathname);
 
+/** A page that creates a pod: the host's (with its draft id or before it has
+ * one) and the Club Admin's New Pod, ordinary or Auto Pod. The pod's place is
+ * set on the page itself, so the header offers no city switch here. Native
+ * twins: CreatePodScreen and ClubPodEditorScreen, which have no app header. */
+export const isCreatePodRoute = (pathname: string) =>
+  /^\/(create-pod|clubs\/[^/]+\/(auto-)?pods\/new)(\/|$)/.test(pathname);
+
 /** What the page region reserves for the bottom bar on this route. */
 export function bottomNavReserve(showBottomNav: boolean, pathname: string): string {
   if (!showBottomNav) return '0px';

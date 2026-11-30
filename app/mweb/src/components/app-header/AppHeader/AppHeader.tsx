@@ -13,6 +13,7 @@ import SuperCategoryTabs from '../SuperCategoryTabs';
 import { useComingSoonPage } from '../../city-launch/useComingSoonPage';
 import { useHeaderLocation } from '../useHeaderLocation';
 import { useHeaderQueries } from '../useHeaderQueries';
+import { isCreatePodRoute } from '../../../app/appLayout';
 import SurveyHeaderActions from '../SurveyHeaderActions';
 import { useStudioMode } from '../../../StudioModeContext';
 import { useAutoPodCounts } from '../../../hooks/useAutoPodCounts';
@@ -128,6 +129,7 @@ export default function AppHeader({
           onOpenLocation={loc.openLocationPicker}
           deliveryAddress={onShop}
           signedIn={!!me}
+          hideLocation={isCreatePodRoute(pathname)}
         />
 
         {minimal ? (

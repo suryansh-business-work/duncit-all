@@ -72,6 +72,14 @@ describe('HeaderLeading', () => {
     expect(handlers.onOpenStudioSwitch).toHaveBeenCalledTimes(1);
   });
 
+  it('leaves the city pill out where a pod is created, keeping the studio badge', () => {
+    const handlers = lead({ hideLocation: true, studio: 'HOST', selectedLocationName: 'Pune' });
+    expect(screen.queryByTestId('header-location')).not.toBeInTheDocument();
+    expect(screen.queryByText('Pune')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('header-studio-badge'));
+    expect(handlers.onOpenStudioSwitch).toHaveBeenCalledTimes(1);
+  });
+
   it('swaps the city pill for the delivery address on the Pod Shop, passing the sign-in state', () => {
     lead({ deliveryAddress: true, signedIn: true });
     expect(screen.getByTestId('delivery')).toHaveAttribute('data-signed', 'true');

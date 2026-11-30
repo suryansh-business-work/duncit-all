@@ -149,7 +149,7 @@ const WRITES: [string, Op, unknown, jest.Mock][] = [
   ['checkInEventTicket', op(eventTicketResolvers, 'Mutation', 'checkInEventTicket'), { input: {} }, ticketCheckIn],
   ['createCoupon', op(couponResolvers, 'Mutation', 'createCoupon'), { input: {} }, couponCreate],
   ['deleteCoupon', op(couponResolvers, 'Mutation', 'deleteCoupon'), { id: 'c-1' }, couponRemove],
-  // The coupon console's own reads are Marketing's and Finance's, not the pod page's.
+  // The coupon console's own reads are Loyalty's, Marketing's and Finance's, not the pod page's.
   ['couponsTable', op(couponResolvers, 'Query', 'couponsTable'), { query: {} }, couponTable],
   ['couponsForPod', op(couponResolvers, 'Query', 'couponsForPod'), { pod_id: 'pod-1' }, couponListForPod],
 ];

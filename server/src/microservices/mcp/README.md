@@ -412,6 +412,34 @@ MARKETING_MANAGER — `social.chat.resolver.ts`). `SOCIAL_CHATS_RULE` tells an a
 
 The `review_social_chats` prompt reviews a period with them and sends nothing.
 
+### Campaigns (derived, `marketing` connector)
+
+Every operation of Marketing › Campaigns is a derived tool that runs the console's own resolver, so
+the roles, the audience rules, the limits and the launch checks are the same
+(`modules/crm/marketing/campaigns/campaign.access.ts`): email and app campaigns SUPER_ADMIN, CITY_ADMIN,
+MARKETING_MANAGER; WhatsApp also COMMUNICATIONS_MANAGER; social also MARKETING_EDITOR, whose posts wait
+for a manager; a list of CRM leads also a seat that works with leads. `CAMPAIGNS_RULE` tells an agent
+how to run one, and the arguments are documented in `catalog/docs/campaigns*.docs.ts` from the same
+limits the server checks (`campaign.limits.ts`).
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_campaign_audience_check` | `campaignAudienceCheck` | Who a channel reaches in an audience, who it leaves out and why, before anything is sent. |
+| `marketing_save_email_campaign`, `marketing_preview_email_campaign`, `marketing_email_campaign_variables`, `marketing_send_email_campaign_test` | `saveEmailCampaign`, `previewEmailCampaign`, `emailCampaignVariables`, `sendEmailCampaignTest` | MJML, rich text or plain text. Saving and the test are confirmed. |
+| `marketing_save_whatsapp_campaign`, `marketing_whatsapp_estimate`, `marketing_whatsapp_wallet`, `marketing_send_whatsapp_campaign_test`, `marketing_sync_whatsapp_campaign` | `saveWhatsappCampaign`, `whatsappEstimate`, `whatsappWallet`, `sendWhatsappCampaignTest`, `syncWhatsappCampaign` | On a live AiSensy campaign whose template Meta approved; never started when the wallet cannot pay for it and the settings say so. |
+| `marketing_whatsapp_rates`, `marketing_whatsapp_observed_rates`, `marketing_update_whatsapp_rates`, `marketing_apply_observed_whatsapp_rates` | `whatsappRates`, `whatsappObservedRates`, `updateWhatsappRates`, `applyObservedWhatsappRates` | What messages cost; changing it is confirmed. |
+| `communications_aisensy_*`, `communications_create_aisensy_template`, `communications_create_aisensy_campaign` | `aisensyCampaigns`, `aisensyTemplates`, … | Filed under Communications and lent to this connector (`CONSOLE_SHARED_FIELDS`), because the campaign wizard uses them. |
+| `marketing_save_app_campaign`, `marketing_send_app_campaign_test` | `saveAppCampaign`, `sendAppCampaignTest` | Notification, popup or status, for people with a Duncit account. |
+| `marketing_save_social_campaign`, `marketing_social_campaign_networks`, `marketing_social_campaign_insights`, `marketing_refresh_social_campaign_insights` | `saveSocialCampaign`, `socialCampaignNetworks`, `socialCampaignInsights`, `refreshSocialCampaignInsights` | Organic posts on six networks; a figure a network withholds comes with its reason, never as 0. |
+| `marketing_launch_campaign`, `marketing_pause_campaign`, `marketing_resume_campaign`, `marketing_cancel_campaign`, `marketing_end_campaign`, `marketing_retry_campaign`, `marketing_delete_campaign` | `launchCampaign`, … | Only what the campaign's `actions` allow. Starting, resuming, trying again, ending and deleting are confirmed. |
+| `marketing_campaigns_table`, `marketing_campaign_detail`, `marketing_campaign_recipients_table`, `marketing_campaign_recipient`, `marketing_campaign_dashboard`, `marketing_campaign_settings` | `campaignsTable`, … | A lead's address is masked unless the caller may read the CRM. The CSV is not a tool. |
+| `marketing_user_campaigns`, `marketing_user_campaign_summary`, `marketing_user_campaign_events` | `userCampaigns`, … | Also on the `admin` connector. |
+| `marketing_lead_campaigns`, `marketing_lead_campaign_summary`, `marketing_lead_campaign_events` | `leadCampaigns`, … | Also on the `crm` connector. |
+
+The `run_campaign`, `campaign_report` and `what_somebody_was_sent` prompts walk an agent through them.
+`recordAppCampaignEvent` (a member's own app reporting an open or a click) and
+`campaignRecipientsCsv` are kept out of MCP on purpose (`catalog/denylist.ts`).
+
 ### Social post pictures (`tools/marketing/`)
 
 The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`

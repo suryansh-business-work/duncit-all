@@ -111,6 +111,9 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `handle_store_rejection` | Goes through store rejections and prepares the next submission |
 | `set_up_crm_distribution` | Goes through what Google and Apple need before Duncit CRM reaches its organizations |
 | `review_social_chats` | Reviews the social direct messages of a day or any dates: what people asked, the chats worth acting on and what to do tomorrow |
+| `run_campaign` | From the audience to the launch of an email, WhatsApp, app or social campaign, stopping where you decide |
+| `campaign_report` | How one campaign, or all of them over some days, did: reached, left out, opened, clicked, booked |
+| `what_somebody_was_sent` | Every campaign a user or a lead was part of, and what they opened and followed |
 | `find_tool` | Finds the right tool for a task and explains it |
 
 Or just ask: *"audit which MCP tools exist"*, *"list all tools"*, *"audit all pod

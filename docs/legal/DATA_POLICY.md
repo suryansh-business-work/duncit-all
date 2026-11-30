@@ -64,7 +64,7 @@ The following is a complete, category-by-category inventory of the personal and 
 - **(S)** user contact actions and CRM communication logs — call recordings/URLs, transcripts, email bodies, external ids, notes.
 - **(P)** WhatsApp cached contacts (phone, name), groups, and materialised user-leads; **(S)** gateway API key.
 - **(P)** CRM leads (venue/host/e-commerce): embedded contacts (name/role/mobile/WhatsApp/email), addresses, map/social links, activity logs; host requests; interviews and onboarding meetings (applicant name/email/phone, business details, meeting link, feedback); lead-survey answers; **(P)** job applications (name/email/phone, résumé/portfolio, cover note).
-- Marketing campaigns (audience targeting, rendered content, recipient counts).
+- Marketing campaigns (audience targeting, rendered content, recipient counts); **(P)** per person: whether a message reached them, opens, clicks and replies with their time, device type, operating system, browser and approximate place (country, region, city), unsubscribes, and the bookings and payments that followed a click. No IP address and no raw user-agent is kept.
 - Notifications: target user ids; **(S)** push delivery — Web Push subscription (endpoint/keys/user-agent), Expo push token, and a Web-Push signing key.
 
 ### 3.8 Engagement & social graph

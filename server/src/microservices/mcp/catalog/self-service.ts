@@ -54,8 +54,8 @@ const MEMBER_CATEGORY: McpCategoryKey = 'account';
  * Operations a console's own screens send whose module is filed under ANOTHER
  * console's category, keyed `QUERY:name` / `MUTATION:name`. The Marketing
  * console manages app popups, notifications, the status page, live ads and ad
- * approvals and store occasions, and reads lookups (clubs, locations,
- * categories, users); the Loyalty console manages Finance's coupons; the
+ * approvals and store occasions, writes WhatsApp campaigns on AiSensy's
+ * templates, and reads lookups (clubs, locations, categories, users); the Loyalty console manages Finance's coupons; the
  * Uploads console runs Upload
  * Settings, the Media Organizer and the upload operations, all Platform's.
  * Filed by module alone, its connector
@@ -86,6 +86,14 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'MUTATION:updateAdPricing',
       // Email campaigns: the AI MJML writer.
       'MUTATION:aiCreateOrUpdateMjml',
+      // WhatsApp campaigns: AiSensy's catalogue, what a message may say of whoever reads it, and what its forms make there (Communications).
+      'QUERY:waCampaignConfigured',
+      'QUERY:waCampaignVariables',
+      'QUERY:aisensyProjectConfigured',
+      'QUERY:aisensyCampaigns',
+      'QUERY:aisensyTemplates',
+      'MUTATION:createAisensyTemplate',
+      'MUTATION:createAisensyCampaign',
       // Occasions also set the e-commerce store's occasion skins.
       'QUERY:storeOccasions',
       'MUTATION:storeSaveOccasions',

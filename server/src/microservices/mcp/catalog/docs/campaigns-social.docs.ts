@@ -12,13 +12,17 @@ export const CAMPAIGN_SOCIAL_DOCS: FieldDocs = {
     args: { channel: CHANNEL, id: CAMPAIGN_ID },
   },
   'MUTATION:saveSocialCampaign': {
-    summary: "Marketing: save a campaign of posts on one network. With schedule DRAFT nothing is published; NOW publishes as the brand and LATER books it, so only on a yes. Organic posts only: paid ads are not made here.",
+    summary: "Marketing: save a campaign of posts on one network. With schedule DRAFT nothing is published; NOW publishes as the brand and LATER books it, so only on a yes. Organic posts only: paid ads are not made here. A marketing editor's posts always wait for approval. A refused NOW or LATER keeps the campaign as a draft: the error names it, and the field to put right.",
     args: {
-      input: 'The whole campaign. A saved post left out is deleted.',
+      input: 'The whole campaign. A saved post left out is deleted. After a refusal, send the id the error gave as input.id to go on with the same draft.',
       ...nameArgs,
       'input.channel': 'INSTAGRAM, FACEBOOK, THREADS, YOUTUBE, LINKEDIN or X. It cannot be changed later.',
       'input.account_ids': 'Connected accounts of that network, at most 20. Ask the user which.',
       'input.posts': 'Its posts in order, at most 30.',
+      'input.posts[].id': 'The id of a saved post of this campaign, to change it; left out, a new post is made.',
+      'input.posts[].idea_id': 'For a new post: the content idea it was made from.',
+      'input.posts[].reel_project_id': 'For a new post: the Reel Studio project it was made from.',
+      'input.posts[].pod_id': 'For a new post: the pod it is about.',
       'input.posts[].text': "What the post says. A link in it becomes the campaign's own tracked one when it goes out.",
       'input.posts[].media[].url': 'A file in the Duncit media store, never one from another site.',
       'input.posts[].media[].type': 'What the file is.',
@@ -28,5 +32,5 @@ export const CAMPAIGN_SOCIAL_DOCS: FieldDocs = {
       ...scheduleArgs('input.schedule'),
     },
   },
-  'MUTATION:refreshSocialCampaignInsights': { summary: "Marketing: ask the network now about a social campaign's posts. Nothing is published.", args: { id: CAMPAIGN_ID } },
+  'MUTATION:refreshSocialCampaignInsights': { summary: "Marketing: ask the network now about a social campaign's posts, at most once a minute. Nothing is published.", args: { id: CAMPAIGN_ID } },
 };

@@ -149,6 +149,7 @@ const CONFIRM_FIELDS = new Set([
   // A real email to whoever is named, and a real push to the caller's phone.
   'sendEmailCampaignTest',
   'sendAppCampaignTest',
+  'sendWhatsappCampaignTest',
   // How every campaign runs from then on, and what a WhatsApp message is costed at.
   'updateCampaignSettings',
   'updateWhatsappRates',

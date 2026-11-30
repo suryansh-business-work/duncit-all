@@ -56,6 +56,7 @@ describe('MCP_PROMPTS', () => {
       'move_crm_leads.from',
       'move_crm_leads.to',
       'export_reel.reel',
+      'what_somebody_was_sent.person',
       'find_tool.task',
     ]);
   });

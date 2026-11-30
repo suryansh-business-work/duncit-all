@@ -64,7 +64,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'localization', sources: ['portals/localization/src'], atLeast: 5 },
   { connector: 'logs', sources: ['portals/logs/src'], atLeast: 1 },
   { connector: 'loyalty', sources: ['portals/loyalty/src'], atLeast: 30 },
-  { connector: 'marketing', sources: ['portals/marketing/src'], atLeast: 100 },
+  // Its WhatsApp campaigns mount the Communications console's own pickers and forms.
+  { connector: 'marketing', sources: ['portals/marketing/src', 'portals/communications/src/pages/whatsapp-page/aisensy.queries.ts'], atLeast: 100 },
   { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
   { connector: 'onboarding', sources: ['portals/onboarding/src'], atLeast: 40 },
   { connector: 'partners', sources: ['portals/partners-app/src'], atLeast: 65 },
@@ -82,9 +83,10 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
 
 type RootKind = 'QUERY' | 'MUTATION';
 
-function sourceFiles(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
+function sourceFiles(source: string): string[] {
+  if (fs.statSync(source).isFile()) return [source];
+  return fs.readdirSync(source, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(source, entry.name);
     if (entry.isDirectory()) return entry.name === '__tests__' || entry.name === 'generated' ? [] : sourceFiles(full);
     return /\.tsx?$/.test(entry.name) && !/\.(test|cy)\.tsx?$/.test(entry.name) ? [full] : [];
   });

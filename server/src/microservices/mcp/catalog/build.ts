@@ -15,6 +15,7 @@ import type { GraphQLTool, SkippedField } from '../tools/tool.types';
 import { categoryLabel, MODULE_CATEGORY, type McpCategoryKey, type ModuleName } from './categories';
 import { alsoOnFor } from './connector-shared';
 import { deniedReason } from './denylist';
+import { fieldDocOf, withFieldDoc } from './field-docs';
 import { clip, objectSchema } from './json-schema';
 import { ARG_LIMITS, withArgLimits } from './limits';
 import { withMetaParams } from './meta-params';
@@ -102,7 +103,7 @@ function describe(
   risk: ToolRisk,
   confirm: boolean
 ): string {
-  const summary = clip(field.description, 700) ?? `${titleOf(field.name)}.`;
+  const summary = fieldDocOf(kind, field.name)?.summary ?? clip(field.description, 700) ?? `${titleOf(field.name)}.`;
   const parts = [`[${categoryLabel(category)} · ${RISK_LABEL[risk]}] ${summary}`];
   parts.push(
     `Runs the Duncit GraphQL ${kind === 'QUERY' ? 'query' : 'mutation'} \`${field.name}\` with the signed-in person's own permissions, exactly as their console would.`
@@ -133,6 +134,7 @@ function toolFor(
   const alsoIn = alsoInFor(field.name, kind, category);
   const alsoOn = alsoOnFor(field.name, kind);
   const limits = ARG_LIMITS.get(field.name);
+  const inputSchema = withFieldDoc(withMetaParams(objectSchema(field.args, 0), risk, confirm), fieldDocOf(kind, field.name));
   return {
     source: 'graphql',
     name: toolNameFor(category, field.name),
@@ -145,7 +147,7 @@ function toolFor(
     risk,
     confirm,
     outward: reachesOutside(kind, field.name),
-    inputSchema: withArgLimits(withMetaParams(objectSchema(field.args, 0), risk, confirm), limits),
+    inputSchema: withArgLimits(inputSchema, limits),
     ...(limits ? { limits } : {}),
     field: field.name,
     module,

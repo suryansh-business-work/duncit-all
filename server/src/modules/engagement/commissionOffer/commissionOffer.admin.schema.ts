@@ -237,6 +237,18 @@ export const commissionOfferAdminTypeDefs = /* GraphQL */ `
     added: Int!
   }
 
+  "Who an add would reach, before it is made."
+  type CommissionOfferAddPreview {
+    "Approved hosts and venues the request names."
+    matched: Int!
+    "Of those, how many are on the offer already."
+    already_members: Int!
+    new_hosts: Int!
+    new_venues: Int!
+    "Whether the new ones would be emailed and messaged at once."
+    messaged_now: Boolean!
+  }
+
   input CommissionOfferInput {
     "3 to 80 characters."
     name: String!
@@ -277,6 +289,8 @@ export const commissionOfferAdminTypeDefs = /* GraphQL */ `
     commissionOfferCandidates(kind: CommissionOfferKind!, term: String!, offer_id: ID): [CommissionOfferCandidate!]!
     "Loyalty: the ready-made groups with how many each holds, and Marketing's saved audience lists."
     commissionOfferGroups: CommissionOfferGroups!
+    "Loyalty: who adding these would reach, without adding anybody: how many match, are on it already, would be new, and whether they would be messaged at once."
+    commissionOfferAddPreview(id: ID!, input: CommissionOfferAddMembersInput!): CommissionOfferAddPreview!
     "Loyalty: who was given an offer, who used it and what it cost Duncit — every campaign, or one. months bounds the month-by-month series."
     commissionOfferStats(offer_id: ID, months: Int): CommissionOfferStats!
   }

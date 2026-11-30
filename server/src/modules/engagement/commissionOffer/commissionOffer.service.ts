@@ -4,7 +4,7 @@
  */
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
-import { escapedSearchRegex, runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { escapedSearchRegex, runTableQuery, type TableQueryInput } from '@utils/table-query';
 import { loadUserMap, userNameOrDeleted } from '@utils/admin-ledger';
 import { userSearchFilter } from '@utils/user-search';
 import { UserModel } from '@modules/access/user/user.model';
@@ -20,70 +20,10 @@ import {
 } from './commissionOffer.model';
 import { offerState, type CommissionOfferStatus } from './commissionOffer.rules';
 import { assertEditable, assertStatusMove, badOffer, cleanOffer, type CommissionOfferInput } from './commissionOffer.validator';
-import { resolveTargets, type AddMembersInput, type OfferTarget } from './commissionOffer.audience';
+import { resolveTargets, targetKey, type AddMembersInput, type OfferTarget } from './commissionOffer.audience';
 import { dispatchInBackground } from './commissionOffer.notify';
 import { toLiveOffer } from './commissionOffer.live';
-
-const OFFER_TABLE: TableEntityConfig = {
-  searchFields: ['name', 'description'],
-  sortFields: {
-    name: 'name',
-    status: 'status',
-    discount_pct: 'discount_pct',
-    pods_per_member: 'pods_per_member',
-    starts_at: 'starts_at',
-    ends_at: 'ends_at',
-    created_at: 'created_at',
-  },
-  filterFields: {
-    name: { type: 'string' },
-    status: { type: 'enum' },
-    discount_pct: { type: 'number' },
-    pods_per_member: { type: 'number' },
-    starts_at: { type: 'date' },
-    ends_at: { type: 'date' },
-    created_at: { type: 'date' },
-  },
-  defaultSort: { created_at: -1 },
-};
-
-const MEMBER_TABLE: TableEntityConfig = {
-  searchFields: [],
-  sortFields: { kind: 'kind', pods_used: 'pods_used', added_at: 'added_at', status: 'status' },
-  filterFields: {
-    kind: { type: 'enum' },
-    status: { type: 'enum' },
-    pods_used: { type: 'number' },
-    email_state: { type: 'enum' },
-    whatsapp_state: { type: 'enum' },
-    added_at: { type: 'date' },
-  },
-  defaultSort: { added_at: -1 },
-};
-
-const USAGE_TABLE: TableEntityConfig = {
-  searchFields: ['pod_title'],
-  sortFields: {
-    pod_title: 'pod_title',
-    status: 'status',
-    discount_pct: 'discount_pct',
-    reserved_at: 'reserved_at',
-    settled_at: 'settled_at',
-    pod_revenue: 'pod_revenue',
-    waived_duncit: 'waived_duncit',
-  },
-  filterFields: {
-    pod_title: { type: 'string' },
-    kind: { type: 'enum' },
-    status: { type: 'enum' },
-    discount_pct: { type: 'number' },
-    reserved_at: { type: 'date' },
-    settled_at: { type: 'date' },
-    pod_revenue: { type: 'number' },
-    waived_duncit: { type: 'number' },
-  },
-  defaultSort: { reserved_at: -1 },
-};
+import { OFFER_MEMBER_TABLE, OFFER_TABLE, OFFER_USAGE_TABLE } from './commissionOffer.tables';
 
 /** People or venues one search term may stand for. */
 const NAMED_LIMIT = 200;
@@ -281,6 +221,24 @@ export const commissionOfferService = {
     return true;
   },
 
+  /** Who an add would reach, before it is made: on a published campaign the new ones are messaged at once. */
+  async addPreview(id: string, input: AddMembersInput) {
+    const doc = await loadOffer(id);
+    const targets = await resolveTargets(input);
+    const held = await CommissionOfferMemberModel.find({ offer_id: doc._id, status: 'ACTIVE' })
+      .select('kind user_id venue_id')
+      .lean<ICommissionOfferMember[]>();
+    const onIt = new Set(held.map(targetKey));
+    const fresh = targets.filter((target) => !onIt.has(targetKey(target)));
+    return {
+      matched: targets.length,
+      already_members: targets.length - fresh.length,
+      new_hosts: fresh.filter((target) => target.kind === 'HOST').length,
+      new_venues: fresh.filter((target) => target.kind === 'VENUE').length,
+      messaged_now: doc.status === 'ACTIVE' && fresh.length > 0,
+    };
+  },
+
   /** Give the campaign to more hosts and venues — at any time until it ends. */
   async addMembers(id: string, input: AddMembersInput, actorId: string) {
     const doc = await loadOffer(id);
@@ -330,7 +288,7 @@ export const commissionOfferService = {
       CommissionOfferMemberModel,
       { offer_id: offer._id, ...(named ? { $or: named } : {}) },
       input,
-      MEMBER_TABLE
+      OFFER_MEMBER_TABLE
     );
     const [users, venues] = await Promise.all([
       loadUserMap(docs.map((d) => String(d.user_id))),
@@ -362,7 +320,7 @@ export const commissionOfferService = {
 
   async usagesTable(offerId: string | null | undefined, input?: TableQueryInput | null) {
     const base = offerId ? { offer_id: (await loadOffer(offerId))._id } : {};
-    const { docs, total, page, page_size } = await runTableQuery<ICommissionOfferUsage>(CommissionOfferUsageModel, base, input, USAGE_TABLE, {
+    const { docs, total, page, page_size } = await runTableQuery<ICommissionOfferUsage>(CommissionOfferUsageModel, base, input, OFFER_USAGE_TABLE, {
       searchAlso: (await namedBy(input?.search)) ?? [],
     });
     const [users, venues, offers] = await Promise.all([

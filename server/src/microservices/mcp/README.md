@@ -57,7 +57,7 @@ execute/pipeline.ts
 
 | Folder | What |
 |---|---|
-| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, store occasions and lookups; the Loyalty console's coupons; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach), `connector-shared.ts` (`CONNECTOR_SHARED_FIELDS`: the same for every other console, keyed by connector so a category the member and partner apps also serve is never widened; a tool lent this way carries `alsoOn`) |
+| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, store occasions and lookups; the Loyalty console's coupons; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach), `connector-shared.ts` (`CONNECTOR_SHARED_FIELDS`: the same for every other console, keyed by connector so a category the member and partner apps also serve is never widened; a tool lent this way carries `alsoOn`; the member app is lent what mWeb and the native app send, less `APP_PERSON_ONLY` — paying, gift card codes, identity documents, leaving Duncit, the assistant's own chat and the app's plumbing), `field-docs.ts` + `docs/*.docs.ts` (what a tool and each argument mean, and the limits the form enforces, where GraphQL cannot say it; merged over the derived schema, so a value the form refuses is refused before anything runs), `input-docs.ts` (the inputs many tools share, described once) |
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
@@ -307,6 +307,7 @@ host or venue owner reads about their own (`commissionOfferTypeDefs`) is `pods`,
 | `loyalty_create_commission_offer` | `createCommissionOffer` | Saves a draft; nobody is told. |
 | `loyalty_update_commission_offer` | `updateCommissionOffer` | Needs `mcp_confirm`. Once published, the discount, charges and start are fixed. |
 | `loyalty_commission_offer_candidates`, `loyalty_commission_offer_groups` | `commissionOfferCandidates`, `commissionOfferGroups` | Who can be added: by name, email, phone or city; ready-made groups; saved audience lists. |
+| `loyalty_commission_offer_add_preview` | `commissionOfferAddPreview` | Who an add would reach, without adding: matched, already on it, new hosts and venues, and whether they would be messaged at once. |
 | `loyalty_add_commission_offer_members` | `addCommissionOfferMembers` | Needs `mcp_confirm`; reaches outside (a published offer messages them at once). |
 | `loyalty_set_commission_offer_status` | `setCommissionOfferStatus` | Needs `mcp_confirm`; reaches outside (publishing messages every member). |
 | `loyalty_resend_commission_offer_messages` | `resendCommissionOfferMessages` | Needs `mcp_confirm`; reaches outside. |
@@ -314,8 +315,11 @@ host or venue owner reads about their own (`commissionOfferTypeDefs`) is `pods`,
 | `loyalty_commission_offer_stats`, `loyalty_commission_offer_members_table`, `loyalty_commission_offer_usages_table` | `commissionOfferStats`, … | What Duncit did not earn, who used it, who is free, every pod on an offer. |
 | `pods_my_commission_offers` | `myCommissionOffers` | The caller's own, as a host or a venue owner. |
 
-The gateway and `loyalty` instructions carry `COMMISSION_OFFERS_RULE`; the `give_commission_offer`
-prompt walks an agent through it.
+The gateway and `loyalty` instructions carry `COMMISSION_OFFERS_RULE`, and the gateway, `app`, `partners`
+and `pods` carry `HOST_OFFERS_RULE` (a host's own offers apply on their own). The `give_commission_offer`
+prompt walks an agent through a campaign and `commission_offer_report` reads what one has done. Every
+argument is described and limited in `docs/commission-offers.docs.ts`, from the validator's own
+`OFFER_LIMITS` and the tables' own column lists.
 
 ### OpenAI models (derived from GraphQL)
 

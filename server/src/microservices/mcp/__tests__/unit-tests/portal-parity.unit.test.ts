@@ -12,7 +12,7 @@ import path from 'node:path';
 import { Kind, parse, type DocumentNode } from 'graphql';
 import { resolvers, typeDefsByModule } from '@modules/index';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
-import { alsoOnFor, CONNECTOR_SHARED_FIELDS } from '../../catalog/connector-shared';
+import { alsoOnFor, APP_PERSON_ONLY, CONNECTOR_SHARED_FIELDS } from '../../catalog/connector-shared';
 import { findEndpoint } from '../../catalog/endpoints';
 import { CONSOLE_SHARED_FIELDS, categoriesOf } from '../../catalog/self-service';
 import { isListedOn, refusalFor } from '../../catalog/visibility';
@@ -164,9 +164,63 @@ describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast
   });
 });
 
+describe('the member apps', () => {
+  const operations = [
+    ...new Set(
+      ['app/mweb/src', 'app/mobile-app/src'].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
+    ),
+  ];
+  const lent = [...(CONNECTOR_SHARED_FIELDS.get('app') ?? [])];
+
+  it('were read: both send GraphQL operations', () => {
+    expect(operations.length).toBeGreaterThanOrEqual(400);
+  });
+
+  it('do nothing a member cannot do on the member or partner connector, less what only the person may do', () => {
+    const unreachable = operations.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      if (!tool) return !skipped.has(operation);
+      return !APP_PERSON_ONLY.has(operation) && !isListedOn(tool, 'app') && !isListedOn(tool, 'partners');
+    });
+    expect(unreachable).toEqual([]);
+  });
+
+  it('are lent only what they send and their categories do not already list', () => {
+    const own = findEndpoint('app')?.categories ?? [];
+    const wrong = lent.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !operations.includes(operation) || !tool || categoriesOf(tool).some((category) => own.includes(category));
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it('keep what only the person may do with the person, each with a reason and each still sent by an app', () => {
+    for (const [operation, reason] of APP_PERSON_ONLY) {
+      expect({ operation, sent: operations.includes(operation), lent: lent.includes(operation) }).toEqual({ operation, sent: true, lent: false });
+      expect(reason.length).toBeGreaterThan(10);
+    }
+  });
+
+  it('give a plain member the host’s preview and their message preferences, and never a payment or a card’s code', () => {
+    const member = { user: { id: '64b7f0c2a1e4c9d3f0a1b2c9', email: 'm@duncit.test', roles: ['USER', 'MCP_USER'] }, scopes: READ_WRITE, settings: settings() };
+    const refusals = (keys: string[]) => keys.map((key) => [key, graphqlTools.has(key) ? refusalFor(graphqlTools.get(key) as GraphQLTool, member) : 'no tool']);
+    expect(refusals(['QUERY:potentialPodEarnings', 'QUERY:myCommissionOffers', 'MUTATION:setMyWhatsappPreference', 'QUERY:podChallenge']).map(([, refusal]) => refusal)).toEqual([
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect(refusals(['MUTATION:createRazorpayOrder', 'MUTATION:redeemGiftCard', 'MUTATION:setCommissionOfferStatus']).map(([, refusal]) => refusal)).toEqual([
+      'NO_PORTAL_ACCESS',
+      'NO_PORTAL_ACCESS',
+      'NO_PORTAL_ACCESS',
+    ]);
+  });
+});
+
 describe('an operation lent to a connector', () => {
   it('covers every connector it names, each of them a real one that is checked above', () => {
-    const checked = new Set(CONSOLES.map(({ connector }) => connector));
+    const checked = new Set([...CONSOLES.map(({ connector }) => connector), 'app']);
     expect([...CONNECTOR_SHARED_FIELDS.keys()].filter((connector) => !findEndpoint(connector) || !checked.has(connector))).toEqual([]);
   });
 
@@ -181,8 +235,7 @@ describe('an operation lent to a connector', () => {
     expect(models && ['tech', 'ai', 'finance'].map((connector) => isListedOn(models, connector))).toEqual([true, true, false]);
   });
 
-  it('is never lent to the member app, so a console tool is not offered to every member', () => {
-    expect(CONNECTOR_SHARED_FIELDS.has('app')).toBe(false);
+  it('is lent to the member app only when the app sends it, so a console tool is not offered to every member', () => {
     const takeDown = graphqlTools.get('MUTATION:takeDownReportedContent');
     expect(takeDown && ['legal', 'app'].map((connector) => isListedOn(takeDown, connector))).toEqual([true, false]);
   });

@@ -1,0 +1,83 @@
+import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
+import { HOST_MONEY_DOCS } from './docs/host-money.docs';
+import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
+import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
+import type { JsonSchema, ToolInputSchema } from './json-schema';
+import type { OperationKind } from './risk';
+
+/**
+ * What a tool and each of its arguments mean, and the limits a form enforces,
+ * where the GraphQL schema does not say it: an Int has no range in GraphQL, an
+ * id names no tool it comes from. Merged over the schema derived from GraphQL,
+ * so a wrong value is answered by schema-check with the field and the rule —
+ * exactly what the console's form would have said — before anything runs.
+ *
+ * A limit here is the server's own (imported, or held equal by
+ * field-docs.unit.test.ts), never a stricter one. The same test proves every
+ * documented tool and argument exists, and that the features documented whole
+ * leave no argument undescribed.
+ */
+
+export interface ArgDoc {
+  /** Left out, the GraphQL description stays. */
+  text?: string;
+  minimum?: number;
+  maximum?: number;
+  minLength?: number;
+  maxLength?: number;
+}
+
+export interface FieldDoc {
+  /** What the tool does, over the GraphQL field's own description. */
+  summary?: string;
+  /** By path: `id`, `input.name`, `input.ids[]` for each item of a list. */
+  args?: Readonly<Record<string, string | ArgDoc>>;
+}
+
+/** Keyed `QUERY:name` / `MUTATION:name`. */
+export type FieldDocs = Readonly<Record<string, FieldDoc>>;
+
+export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
+  Object.entries({
+    ...COMMISSION_OFFER_DOCS,
+    ...HOST_MONEY_DOCS,
+    ...OPENAI_MODEL_DOCS,
+    ...UPLOAD_PART_DOCS,
+  })
+);
+
+export const fieldDocOf = (kind: OperationKind, fieldName: string): FieldDoc | undefined => FIELD_DOCS.get(`${kind}:${fieldName}`);
+
+/** `input.ids[]` → input, ids, [] */
+const stepsOf = (path: string): string[] => path.replaceAll('[]', '.[]').split('.');
+
+/** The schema with the doc at the end of `steps`; as it was when they lead nowhere. */
+function describeAt(schema: JsonSchema, steps: readonly string[], doc: ArgDoc): JsonSchema {
+  const [step, ...rest] = steps;
+  if (step === undefined) {
+    const { text, ...limits } = doc;
+    return { ...schema, ...limits, ...(text ? { description: text } : {}) };
+  }
+  if (step === '[]') return schema.items ? { ...schema, items: describeAt(schema.items, rest, doc) } : schema;
+  const property = schema.properties?.[step];
+  return property ? { ...schema, properties: { ...schema.properties, [step]: describeAt(property, rest, doc) } } : schema;
+}
+
+/** A tool's schema with its documented arguments described and limited. */
+export function withFieldDoc(schema: ToolInputSchema, doc: FieldDoc | undefined): ToolInputSchema {
+  let described: JsonSchema = schema;
+  for (const [path, arg] of Object.entries(doc?.args ?? {})) {
+    described = describeAt(described, stepsOf(path), typeof arg === 'string' ? { text: arg } : arg);
+  }
+  return { ...schema, ...described, type: 'object', properties: { ...schema.properties, ...described.properties } };
+}
+
+/** The documented paths a schema does not have. */
+export function missingPaths(schema: JsonSchema, doc: FieldDoc): string[] {
+  const at = (from: JsonSchema | undefined, steps: readonly string[]): JsonSchema | undefined => {
+    const [step, ...rest] = steps;
+    if (step === undefined || !from) return from;
+    return at(step === '[]' ? from.items : from.properties?.[step], rest);
+  };
+  return Object.keys(doc.args ?? {}).filter((path) => !at(schema, stepsOf(path)));
+}

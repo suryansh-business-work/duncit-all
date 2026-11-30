@@ -95,7 +95,8 @@ function assertGroups(groups: readonly string[]): asserts groups is OfferGroup[]
   }
 }
 
-const targetKey = (target: OfferTarget) => `${target.kind}:${String(target.user_id)}:${String(target.venue_id ?? '')}`;
+/** One beneficiary: a host, or one venue of an owner. */
+export const targetKey = (target: Pick<OfferTarget, 'kind' | 'user_id' | 'venue_id'>) => `${target.kind}:${String(target.user_id)}:${String(target.venue_id ?? '')}`;
 
 /** Everybody an add names, each once. */
 export async function resolveTargets(input: AddMembersInput): Promise<OfferTarget[]> {

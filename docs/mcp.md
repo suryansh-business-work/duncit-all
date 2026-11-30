@@ -41,6 +41,9 @@ imports, deletes; also on `admin` and `tech`), `ai`, `intel` (Duncit Intel),
 Each connector can do everything its console's screens do, including what a
 screen borrows from another console (Tech's OpenAI models page, Onboarding's
 venue approvals, Finance's payroll runs). Your role still decides what runs.
+`app` can do what the member app does (pod challenges, a host's earnings preview,
+message preferences), but never pays, redeems a gift card, sends identity
+documents or asks for an account to be deleted: those stay with you in the app.
 
 The MCP console's **Connect** page lists the ones you can open, with copy buttons.
 
@@ -99,7 +102,8 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `join_free_pod` | Join a free pod as yourself |
 | `my_activity` | Your calls, tools, errors, tokens and cost |
 | `run_self_test` | Proves every tool and API operation is valid on the live server |
-| `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, and publishes (which emails and messages them) only after your yes |
+| `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, shows how many that reaches, and publishes (which emails and messages them) only after your yes |
+| `commission_offer_report` | What a commission offer (or all of them) has done: who used it, what Duncit did not earn and which messages failed |
 | `find_tool` | Finds the right tool for a task and explains it |
 
 Or just ask: *"audit which MCP tools exist"*, *"list all tools"*, *"audit all pod

@@ -112,6 +112,8 @@ const CONFIRM_FIELDS = new Set([
   // withdrawal, a pod settled, an expense claim decided, a pay revision, and the
   // commissions and deductions every later settlement uses.
   'adjustUserCoins',
+  // Asks for an account to be deleted: the person's own, but not to be undone.
+  'submitAccountDeletionRequest',
   'requestWithdrawal',
   'completePodSettlement',
   'reviewEmployeeExpense',

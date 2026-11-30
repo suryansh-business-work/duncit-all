@@ -147,9 +147,19 @@ describe('the prompts', () => {
     const lines = text.split('\n');
     expect(lines[0]).toBe('Set up a Duncit commission offer for all new hosts: zero commission, 5 pods.');
     expect(lines[2]).toMatch(/^2\. Save it as a draft .*Nobody is told yet\.$/);
-    expect(lines[4]).toContain('mcp_confirm: true after I say yes');
+    expect(lines[4]).toMatch(/^4\. Show me loyalty_commission_offer_add_preview for exactly those, then .*mcp_confirm: true after I say yes/);
     expect(lines[5]).toMatch(/status ACTIVE and mcp_confirm: true, only after I say yes\.$/);
     expect(prompt('give_commission_offer').render({})).toMatch(/^Set up a Duncit commission offer\.\n/);
+  });
+
+  it('commission_offer_report reads one campaign or all of them, and changes nothing', () => {
+    const one = prompt('commission_offer_report').render({ offer: 'Diwali' });
+    expect(one).toMatch(/^Report on the commission offer "Diwali"\.\n1\. Find it with loyalty_commission_offers_table/);
+    expect(one).toContain('email_state FAILED');
+    const all = prompt('commission_offer_report').render({});
+    expect(all).toMatch(/^Report on Duncit’s commission offers\.\n2\. Read loyalty_commission_offer_stats/);
+    expect(all).not.toContain('email_state FAILED');
+    for (const text of [one, all]) expect(text).toContain('Change nothing and send nothing.');
   });
 
   it('keeps an argument on its own line, however it is written', () => {

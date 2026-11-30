@@ -11,7 +11,8 @@
  *
  * Keyed by connector, never by category: some categories are also served to the
  * member and partner apps (`legal`, `support`, `pods`…), and lending a console
- * tool to the whole category would list it there too. `CONSOLE_SHARED_FIELDS`
+ * tool to the whole category would list it there too. The member app (`app`) is
+ * lent only what its own screens send, less APP_PERSON_ONLY. `CONSOLE_SHARED_FIELDS`
  * (self-service.ts) is the older, category-keyed list; the consoles in it own
  * their category.
  *
@@ -43,6 +44,84 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:deleteUserActivityYear',
       'MUTATION:updateMyProfile',
       'MUTATION:updateSomethingForYouItem',
+    ]),
+  ],
+  [
+    'app',
+    // What the member app and mWeb send that no connector of a plain member
+    // reached: pod challenges, a host's previews, message preferences, uploads
+    // and the member's own bookings and lookups.
+    new Set([
+      'QUERY:accountDeletionSettings',
+      'QUERY:activeSurveyFor',
+      'QUERY:availableCouponsForPod',
+      'QUERY:giftCardStorefront',
+      'QUERY:locationLaunchStatus',
+      'QUERY:meetingSlots',
+      'QUERY:myHostPayouts',
+      'QUERY:myMeeting',
+      'QUERY:mySurveyResponse',
+      'QUERY:myVenueHealth',
+      'QUERY:myVenuePricingInclusion',
+      'QUERY:officialStatuses',
+      'QUERY:pexelsSearch',
+      'QUERY:podChallenge',
+      'QUERY:podChallengeCheckpointLinks',
+      'QUERY:podChallengeNotifications',
+      'QUERY:podChallengeScoreLog',
+      'QUERY:podChallengeSetup',
+      'QUERY:podChallenges',
+      'QUERY:podSettlementPreview',
+      'QUERY:potentialPodEarnings',
+      'QUERY:previewCoupon',
+      'QUERY:productShippingQuote',
+      'QUERY:publicFinanceSettings',
+      'QUERY:publicSomethingForYou',
+      'QUERY:smartIncentiveSettings',
+      'QUERY:suggestedTicketPrices',
+      'QUERY:venuePricingInclusionDefaults',
+      'QUERY:videoCompressionJob',
+      'MUTATION:answerPodChallengeQuiz',
+      'MUTATION:buzzPodChallenge',
+      'MUTATION:cancelMyAccountDeletionRequest',
+      'MUTATION:castPodChallengePoll',
+      'MUTATION:castPodChallengeVote',
+      'MUTATION:completePodSettlement',
+      'MUTATION:controlPodChallengeBuzzer',
+      'MUTATION:controlPodChallengeClock',
+      'MUTATION:controlPodChallengeQuiz',
+      'MUTATION:createPodChallenge',
+      'MUTATION:importRemoteImageToImagekit',
+      'MUTATION:judgePodChallengeCompetitor',
+      'MUTATION:moderatePodContent',
+      'MUTATION:noteMyMailOptOutReason',
+      'MUTATION:noteMyWhatsappOptOutReason',
+      'MUTATION:pickPodChallengeRandom',
+      'MUTATION:publishPodChallengeResult',
+      'MUTATION:ratePodChallengeCompetitor',
+      'MUTATION:reachPodChallengeCheckpoint',
+      'MUTATION:recordPodChallengeScore',
+      'MUTATION:removePodChallengeEntry',
+      'MUTATION:requestMeeting',
+      'MUTATION:sendPodChallengeNotice',
+      'MUTATION:setAllMyMailPreferences',
+      'MUTATION:setAllMyWhatsappPreferences',
+      'MUTATION:setMyMailPreference',
+      'MUTATION:setMyVenuePricingInclusion',
+      'MUTATION:setMyWhatsappPreference',
+      'MUTATION:setPodChallengeItem',
+      'MUTATION:setPodChallengeRoster',
+      'MUTATION:setPodChallengeRound',
+      'MUTATION:setPodChallengeVoting',
+      'MUTATION:startVideoCompression',
+      'MUTATION:submitPaymentDeductionClaim',
+      'MUTATION:submitPodChallengeEntry',
+      'MUTATION:submitSurveyResponse',
+      'MUTATION:subscribeLocationLaunch',
+      'MUTATION:transitionPodChallenge',
+      'MUTATION:updatePodChallengeSettings',
+      'MUTATION:uploadImageToImagekit',
+      'MUTATION:voidPodChallengeScore',
     ]),
   ],
   [
@@ -429,6 +508,80 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     ]),
   ],
 ]);
+
+/**
+ * What the member apps send that their connector is not lent, with why: an
+ * agent must not do it, or it is the app's own plumbing and would only fill the
+ * list. Read by portal-parity.unit.test.ts beside the operations themselves.
+ */
+export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
+  (
+    [
+      [
+        'paying happens in the app’s own payment sheet',
+        [
+          'MUTATION:createRazorpayGiftCardOrder',
+          'MUTATION:createRazorpayOrder',
+          'MUTATION:createRazorpayProductOrder',
+          'MUTATION:dummyCheckout',
+          'MUTATION:dummyGiftCardCheckout',
+          'MUTATION:dummyProductCheckout',
+          'MUTATION:reportPaymentFailure',
+          'MUTATION:verifyRazorpayPayment',
+        ],
+      ],
+      ['a gift card’s code is the card’s value', ['MUTATION:redeemGiftCard', 'MUTATION:redeemPhysicalGiftCard', 'QUERY:giftCardByCode']],
+      ['identity documents are the person’s to send', ['MUTATION:submitAddressVerification', 'MUTATION:submitVerification']],
+      ['leaving Duncit is asked for in the app', ['MUTATION:submitAccountDeletionRequest']],
+      [
+        'the assistant’s own chat with the member',
+        [
+          'MUTATION:deleteAskDuncitConversation',
+          'MUTATION:forgetAskDuncitFact',
+          'MUTATION:handOverAskDuncitConversation',
+          'MUTATION:rateAskDuncitMessage',
+          'MUTATION:rollbackAskDuncitAction',
+          'MUTATION:sendAskDuncitMessage',
+          'MUTATION:stopAskDuncitMessage',
+          'QUERY:askDuncitBootstrap',
+          'QUERY:askDuncitConversations',
+          'QUERY:askDuncitMemory',
+          'QUERY:askDuncitMessage',
+          'QUERY:askDuncitMessages',
+        ],
+      ],
+      [
+        'reported by the app as it is used',
+        [
+          'MUTATION:dismissAppPopup',
+          'MUTATION:recordActivePing',
+          'MUTATION:recordAppEvents',
+          'MUTATION:recordOfficialStatusView',
+          'MUTATION:recordShortLinkJourney',
+        ],
+      ],
+      [
+        'what the app itself runs on',
+        [
+          'MUTATION:getImagekitAuth',
+          'QUERY:activeAds',
+          'QUERY:activeAppPopup',
+          'QUERY:aiMonitoringConfig',
+          'QUERY:appVersionInfo',
+          'QUERY:branding',
+          'QUERY:occasionLive',
+          'QUERY:onboardingIntro',
+          'QUERY:publicClientConfig',
+          'QUERY:publicFeatureFlags',
+          'QUERY:publicLocales',
+          'QUERY:publicRoles',
+          'QUERY:publicTranslations',
+          'QUERY:uploadSettings',
+        ],
+      ],
+    ] as const
+  ).flatMap(([reason, operations]) => operations.map((operation) => [operation, reason] as const))
+);
 
 /** The extra connectors a tool is listed on, besides those serving its categories. */
 export function alsoOnFor(fieldName: string, kind: 'QUERY' | 'MUTATION'): string[] | undefined {

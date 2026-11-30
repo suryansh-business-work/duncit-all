@@ -11,6 +11,7 @@ import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import {
   BANNER_RULE,
   COMMISSION_OFFERS_RULE,
+  HOST_OFFERS_RULE,
   instructionsFor,
   MCP_SERVER_VERSION,
   mcpServerFactory,
@@ -151,12 +152,20 @@ describe('instructionsFor', () => {
 
   it('tells the gateway and the Loyalty connector how to run a commission offer, and no one else', () => {
     for (const endpoint of [GATEWAY_ENDPOINT, 'loyalty']) expect(instructionsFor(endpoint)).toContain(COMMISSION_OFFERS_RULE);
-    for (const endpoint of ['finance', 'pods', 'partners']) expect(instructionsFor(endpoint)).not.toContain('Commission offers');
+    for (const endpoint of ['finance', 'pods', 'partners']) expect(instructionsFor(endpoint)).not.toContain(COMMISSION_OFFERS_RULE);
+  });
+
+  it('tells a host and a venue owner about their own offers where they plan a pod, and promises nothing', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'app', 'partners', 'pods']) expect(instructionsFor(endpoint)).toContain(HOST_OFFERS_RULE);
+    for (const endpoint of ['finance', 'loyalty', 'crm']) expect(instructionsFor(endpoint)).not.toContain(HOST_OFFERS_RULE);
+    expect(HOST_OFFERS_RULE).toContain('pods_my_commission_offers');
+    expect(HOST_OFFERS_RULE).toContain('there is nothing to apply');
+    expect(HOST_OFFERS_RULE).toContain('Never promise an offer the tools did not return.');
   });
 
   it('makes the commission offer rule draft first, publish on a yes and invent nothing', () => {
     expect(COMMISSION_OFFERS_RULE).toMatch(
-      /loyalty_create_commission_offer.*loyalty_add_commission_offer_members.*loyalty_set_commission_offer_status.*loyalty_commission_offer_stats/
+      /loyalty_create_commission_offer.*loyalty_add_commission_offer_members.*loyalty_commission_offer_add_preview.*loyalty_set_commission_offer_status.*loyalty_commission_offer_stats/
     );
     expect(COMMISSION_OFFERS_RULE).toContain('nobody is told yet');
     expect(COMMISSION_OFFERS_RULE).toContain('how many people it reaches, and wait for a yes');

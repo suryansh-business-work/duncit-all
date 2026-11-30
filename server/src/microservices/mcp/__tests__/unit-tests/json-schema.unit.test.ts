@@ -4,6 +4,21 @@ import { clip, objectSchema, schemaForType } from '../../catalog/json-schema';
 
 const SDL = /* GraphQL */ `
   scalar JSON
+  enum Meant {
+    "The first."
+    ONE
+    TWO
+  }
+  input TableFilterInput {
+    "Our own words."
+    field: String!
+    op: String!
+    untold: String
+  }
+  input TableQueryInput {
+    page: Int
+    filters: [TableFilterInput!]
+  }
   "Where a pod stands."
   enum PodStatus {
     LIVE
@@ -53,6 +68,7 @@ const SDL = /* GraphQL */ `
     deep(input: L1): Int
     recursive(filter: Filter): Int
     defaults(page: Int! = 1, flag: Boolean = true, nothing: String = null): Int
+    meanings(one: Meant, status: PodStatus, query: TableQueryInput): Int
   }
 `;
 
@@ -80,6 +96,28 @@ describe('clip', () => {
     expect(cut).toHaveLength(400);
     expect(cut?.endsWith('…')).toBe(true);
     expect(clip('abcdef', 4)).toBe('abc…');
+  });
+});
+
+describe('what values and shared inputs mean', () => {
+  const props = objectSchema(args('meanings'), 0).properties ?? {};
+
+  it('says what each value of an enum means where the schema does', () => {
+    expect(props.one).toEqual({ type: 'string', enum: ['ONE', 'TWO'], description: 'ONE: The first.' });
+    expect(props.status?.description).toBe('Where a pod stands.');
+  });
+
+  it('describes the query every table takes, and its filters, once for all of them', () => {
+    expect(props.query?.description).toMatch(/^Which rows/);
+    expect(props.query?.properties?.page.description).toBe('Which page, from 1. Default 1.');
+    const filter = props.query?.properties?.filters.items?.properties;
+    expect(filter?.op.description).toMatch(/between takes two values/);
+  });
+
+  it('never says it over the schema’s own words, nor for a field it does not know', () => {
+    const filter = props.query?.properties?.filters.items?.properties;
+    expect(filter?.field.description).toBe('Our own words.');
+    expect(filter?.untold.description).toBeUndefined();
   });
 });
 

@@ -116,6 +116,10 @@ describe('consequential writes whose names do not say so', () => {
     }
   );
 
+  it('asks before an account is put up for deletion', () => {
+    expect(needsConfirmation('MUTATION', 'submitAccountDeletionRequest')).toBe(true);
+  });
+
   it.each(['assignUserRoles', 'addUserRole', 'updateRole'])('%s hands powers to a person', (field) => {
     expect(needsConfirmation('MUTATION', field)).toBe(true);
   });

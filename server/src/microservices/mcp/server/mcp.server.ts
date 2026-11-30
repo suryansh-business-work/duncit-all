@@ -53,6 +53,7 @@ export function instructionsFor(endpoint: string): string {
     (gateway || endpoint === TECH_ENDPOINT) && MOBILE_APPS_RULE,
     (gateway || UPLOADS_ENDPOINTS.has(endpoint)) && UPLOADS_RULE,
     (gateway || endpoint === LOYALTY_ENDPOINT) && COMMISSION_OFFERS_RULE,
+    (gateway || HOSTING_ENDPOINTS.has(endpoint)) && HOST_OFFERS_RULE,
     (gateway || OPENAI_MODEL_ENDPOINTS.has(endpoint)) && OPENAI_MODELS_RULE,
   ]
     .filter(Boolean)
@@ -62,6 +63,8 @@ export function instructionsFor(endpoint: string): string {
 const CRM_ENDPOINT = 'crm';
 const MARKETING_ENDPOINT = 'marketing';
 const LOYALTY_ENDPOINT = 'loyalty';
+/** Where a host plans a pod and a venue owner reads their offers. */
+const HOSTING_ENDPOINTS: ReadonlySet<string> = new Set(['app', 'partners', 'pods']);
 /** Where the OpenAI models page is (Tech › Environment) and where its module is filed. */
 const OPENAI_MODEL_ENDPOINTS: ReadonlySet<string> = new Set(['tech', 'ai']);
 const TECH_ENDPOINT = 'tech';
@@ -127,7 +130,11 @@ export const WHATSAPP_LEADS_RULE =
  * messages real people, so it is drafted first and published only on a yes.
  */
 export const COMMISSION_OFFERS_RULE =
-  "Commission offers (Loyalty) lower or remove Duncit's charges on the next pods of chosen hosts and venues. Ask the user for the name, the description, the discount (1 to 100 percent), which charges it covers (PLATFORM_FEE, HOST_COMMISSION, VENUE_COMMISSION, CLUB_ADMIN), the pods per member and the start and end, then save a draft with loyalty_create_commission_offer; nobody is told yet. Find people with loyalty_commission_offer_candidates (by name, email, phone or city) or whole groups and saved audience lists with loyalty_commission_offer_groups, and add them with loyalty_add_commission_offer_members, also while the offer runs. loyalty_set_commission_offer_status publishes (ACTIVE), pauses, resumes or ends it. Publishing, and adding people to a published offer, emails, WhatsApps and notifies every one of them: say what the offer is and how many people it reaches, and wait for a yes. Once published, its discount, charges and start cannot change. Report results from loyalty_commission_offer_stats (what Duncit did not earn, who used it, who is free), loyalty_commission_offer_members_table and loyalty_commission_offer_usages_table. Never invent a person, a discount or a date.";
+  "Commission offers (Loyalty) lower or remove Duncit's charges on the next pods of chosen hosts and venues. Ask the user for the name, the description, the discount (1 to 100 percent), which charges it covers (PLATFORM_FEE, HOST_COMMISSION, VENUE_COMMISSION, CLUB_ADMIN), the pods per member and the start and end, then save a draft with loyalty_create_commission_offer; nobody is told yet. Find people with loyalty_commission_offer_candidates (by name, email, phone or city) or whole groups and saved audience lists with loyalty_commission_offer_groups, and add them with loyalty_add_commission_offer_members, also while the offer runs; loyalty_commission_offer_add_preview says first how many that reaches and whether they are messaged at once. loyalty_set_commission_offer_status publishes (ACTIVE), pauses, resumes or ends it. Publishing, and adding people to a published offer, emails, WhatsApps and notifies every one of them: say what the offer is and how many people it reaches, and wait for a yes. Once published, its discount, charges and start cannot change. Report results from loyalty_commission_offer_stats (what Duncit did not earn, who used it, who is free), loyalty_commission_offer_members_table and loyalty_commission_offer_usages_table. Never invent a person, a discount or a date.";
+
+/** A host's or a venue's own commission offers: nothing to switch on, and never a promise of their own. */
+export const HOST_OFFERS_RULE =
+  'Commission offers on a pod: pods_my_commission_offers lists the ones the signed-in host or venue owner still has (what Duncit does not charge, on how many pods, until when). A pod takes them on its own when it is created, paid pods only, and keeps them; there is nothing to apply. Say what a pod would earn only from a preview tool: commission_offers names the offers in it and commission_saving what the host gains. Never promise an offer the tools did not return.';
 
 /** OpenAI models: what every AI feature runs on, and so what OpenAI bills. */
 export const OPENAI_MODELS_RULE =

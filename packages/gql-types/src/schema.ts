@@ -7251,6 +7251,19 @@ export type CommissionOfferAddMembersInput = {
   venue_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
+/** Who an add would reach, before it is made. */
+export type CommissionOfferAddPreview = {
+  __typename?: 'CommissionOfferAddPreview';
+  /** Of those, how many are on the offer already. */
+  already_members: Scalars['Int']['output'];
+  /** Approved hosts and venues the request names. */
+  matched: Scalars['Int']['output'];
+  /** Whether the new ones would be emailed and messaged at once. */
+  messaged_now: Scalars['Boolean']['output'];
+  new_hosts: Scalars['Int']['output'];
+  new_venues: Scalars['Int']['output'];
+};
+
 export type CommissionOfferAddResult = {
   __typename?: 'CommissionOfferAddResult';
   /** Of those, how many were not on the offer already. */
@@ -40820,6 +40833,8 @@ export type Query = {
   coinUserSearch: Array<CoinUserOption>;
   /** Loyalty: one commission offer campaign. */
   commissionOffer: CommissionOffer;
+  /** Loyalty: who adding these would reach, without adding anybody: how many match, are on it already, would be new, and whether they would be messaged at once. */
+  commissionOfferAddPreview: CommissionOfferAddPreview;
   /** Loyalty: approved hosts (or venues) to add, by name, email, phone or city. Empty for a term under two characters. */
   commissionOfferCandidates: Array<CommissionOfferCandidate>;
   /** Loyalty: the ready-made groups with how many each holds, and Marketing's saved audience lists. */
@@ -44079,6 +44094,12 @@ export type QueryCoinUserSearchArgs = {
 
 export type QueryCommissionOfferArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryCommissionOfferAddPreviewArgs = {
+  id: Scalars['ID']['input'];
+  input: CommissionOfferAddMembersInput;
 };
 
 

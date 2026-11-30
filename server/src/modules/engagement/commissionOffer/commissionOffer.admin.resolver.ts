@@ -48,6 +48,10 @@ export const commissionOfferAdminResolvers = {
       requireRole(ctx, LOYALTY_ADMIN_WRITE);
       return offerGroups();
     },
+    commissionOfferAddPreview: async (_p: unknown, args: { id: string; input: AddMembersInput }, ctx: GraphQLContext) => {
+      requireRole(ctx, LOYALTY_ADMIN_WRITE);
+      return commissionOfferService.addPreview(args.id, args.input);
+    },
     commissionOfferStats: async (
       _p: unknown,
       args: { offer_id?: string | null; months?: number | null },

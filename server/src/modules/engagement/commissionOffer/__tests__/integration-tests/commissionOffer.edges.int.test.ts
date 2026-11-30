@@ -87,6 +87,39 @@ describe('who a campaign is given to', () => {
   });
 });
 
+describe('what an add would reach', () => {
+  it('counts the new, the ones on it already and nobody twice, and adds nobody', async () => {
+    const [host, other] = [await seedHost('On it'), await seedHost('New')];
+    const venue = await seedVenue(other, 'New venue');
+    const draft = await commissionOfferService.create(input(), ACTOR);
+    await commissionOfferService.addMembers(draft.id, { host_user_ids: [String(host)] }, ACTOR);
+    const asked = { host_user_ids: [String(host), String(other)], venue_ids: [String(venue)], groups: ['ALL_HOSTS'] };
+    expect(await commissionOfferService.addPreview(draft.id, asked)).toEqual({
+      matched: 3,
+      already_members: 1,
+      new_hosts: 1,
+      new_venues: 1,
+      messaged_now: false,
+    });
+    expect(await CommissionOfferMemberModel.countDocuments({ offer_id: draft.id })).toBe(1);
+  });
+
+  it('says they would be messaged at once on a published campaign, and not when nobody is new', async () => {
+    const [host, other] = [await seedHost(), await seedHost('Other')];
+    const id = await runningOffer(host);
+    const writer = makeContext({ id: ACTOR, roles: ['LOYALTY_MANAGER'] });
+    const preview = (ids: Types.ObjectId[]) =>
+      commissionOfferAdminResolvers.Query.commissionOfferAddPreview(null, { id, input: { host_user_ids: ids.map(String) } }, writer);
+    await expect(preview([host, other])).resolves.toMatchObject({ new_hosts: 1, messaged_now: true });
+    await expect(preview([host])).resolves.toMatchObject({ already_members: 1, new_hosts: 0, messaged_now: false });
+    const reader = makeContext({ id: ACTOR, roles: ['FINANCE_USER'] });
+    await expect(
+      commissionOfferAdminResolvers.Query.commissionOfferAddPreview(null, { id, input: { groups: ['ALL_HOSTS'] } }, reader)
+    ).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+    expect(notify).not.toHaveBeenCalled();
+  });
+});
+
 describe('a campaign two people change at once', () => {
   it('refuses the second status change with a conflict', async () => {
     const draft = await commissionOfferService.create(input(), ACTOR);

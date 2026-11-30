@@ -292,6 +292,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       'loyalty_create_commission_offer',
       'loyalty_commission_offer_candidates',
       'loyalty_commission_offer_groups',
+      'loyalty_commission_offer_add_preview',
       'loyalty_add_commission_offer_members',
       'loyalty_set_commission_offer_status',
       'loyalty_commission_offer_members_table',
@@ -306,9 +307,33 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         '1. Ask me for whatever is missing: name, description, discount (1 to 100 percent), charges (PLATFORM_FEE, HOST_COMMISSION, VENUE_COMMISSION, CLUB_ADMIN), pods per member, start and end, and whether to email and WhatsApp them.',
         `2. Save it as a draft with loyalty_create_commission_offer (${META_REASON}). Nobody is told yet.`,
         '3. Find who gets it with loyalty_commission_offer_candidates or loyalty_commission_offer_groups, show me each name or group with its count, and let me choose.',
-        `4. Add only those with loyalty_add_commission_offer_members (${META_CONFIRM}: true after I say yes) and tell me how many matched and how many were added.`,
+        `4. Show me loyalty_commission_offer_add_preview for exactly those, then add them with loyalty_add_commission_offer_members (${META_CONFIRM}: true after I say yes) and tell me how many matched and how many were added.`,
         `5. Show me the whole offer and how many people will be emailed and messaged. Publish it with loyalty_set_commission_offer_status, status ACTIVE and ${META_CONFIRM}: true, only after I say yes.`,
         '6. Report who was told and any message that failed, from loyalty_commission_offer_members_table.',
+        DATA_RULE
+      );
+    },
+  },
+  {
+    name: 'commission_offer_report',
+    title: 'Commission offer report',
+    description: 'What a Loyalty commission offer (or all of them) has done: who used it, what Duncit did not earn and which messages failed.',
+    arguments: [{ name: 'offer', description: 'The campaign’s name or id. Leave it out for every campaign.' }],
+    tools: [
+      'loyalty_commission_offers_table',
+      'loyalty_commission_offer_stats',
+      'loyalty_commission_offer_members_table',
+      'loyalty_commission_offer_usages_table',
+    ],
+    render: (args) => {
+      const offer = promptValue(args.offer);
+      return lines(
+        `Report on ${offer ? `the commission offer "${offer}"` : 'Duncit’s commission offers'}.`,
+        offer && '1. Find it with loyalty_commission_offers_table (query.search) and use its id as offer_id below. Ask me when more than one matches.',
+        '2. Read loyalty_commission_offer_stats: who was given it, who used it, who hosted free, and what Duncit did not earn (settled pods only; pods in progress have no money yet).',
+        '3. Read loyalty_commission_offer_usages_table for the pods, and say which still have to settle.',
+        offer && '4. Read loyalty_commission_offer_members_table filtered by email_state FAILED, then by whatsapp_state FAILED, and list who was not reached and why.',
+        'Use only figures the tools returned. Change nothing and send nothing.',
         DATA_RULE
       );
     },

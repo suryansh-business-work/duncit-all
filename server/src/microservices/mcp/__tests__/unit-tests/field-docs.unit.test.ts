@@ -1,0 +1,174 @@
+/**
+ * The MCP argument docs against the REAL catalog: every documented tool and
+ * argument exists, a documented feature leaves nothing undescribed, and a limit
+ * is the server's own — so a value the console's form refuses is refused here
+ * with the same rule, and one it accepts is never refused.
+ */
+import { resolvers, typeDefsByModule } from '@modules/index';
+import { OFFER_LIMITS } from '@modules/engagement/commissionOffer/commissionOffer.validator';
+import { OFFER_TABLE } from '@modules/engagement/commissionOffer/commissionOffer.tables';
+import { MAX_CHUNKS } from '@modules/platform/uploadedFile/uploadSession.service';
+import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
+import { FIELD_DOCS, fieldDocOf, missingPaths, withFieldDoc } from '../../catalog/field-docs';
+import type { JsonSchema, ToolInputSchema } from '../../catalog/json-schema';
+import { tableText } from '../../catalog/docs/table-text';
+import { checkArguments } from '../../execute/schema-check';
+import { META_PARAMS } from '../../mcp.constants';
+import type { GraphQLTool } from '../../tools/tool.types';
+
+registerCatalogSource({ typeDefsByModule, resolvers });
+const tools = new Map<string, GraphQLTool>(
+  getCatalog().tools.flatMap((tool) => (tool.source === 'graphql' ? [[`${tool.kind}:${tool.field}`, tool] as const] : []))
+);
+const tool = (key: string): GraphQLTool => {
+  const found = tools.get(key);
+  if (!found) throw new Error(`no tool ${key}`);
+  return found;
+};
+
+/** Every argument path of a schema with no description, shared meta parameters left out. */
+function undescribed(schema: JsonSchema, path = ''): string[] {
+  return Object.entries(schema.properties ?? {}).flatMap(([name, property]) => {
+    if ((META_PARAMS as readonly string[]).includes(name)) return [];
+    const here = `${path}${name}`;
+    const inner = [...undescribed(property, `${here}.`), ...(property.items ? undescribed(property.items, `${here}[].`) : [])];
+    return property.description ? inner : [here, ...inner];
+  });
+}
+
+describe('every documented field', () => {
+  it.each([...FIELD_DOCS.keys()])('%s is a tool, with every argument it documents', (key) => {
+    const doc = FIELD_DOCS.get(key);
+    expect(doc && missingPaths(tool(key).inputSchema, doc)).toEqual([]);
+  });
+
+  it('is shown with its own summary', () => {
+    for (const [key, doc] of FIELD_DOCS) {
+      if (doc.summary) expect(tool(key).description).toContain(doc.summary);
+    }
+  });
+});
+
+describe('a feature documented whole', () => {
+  const MODULES = new Set(['commissionOfferTypeDefs', 'commissionOfferAdminTypeDefs']);
+  const documented = [...tools.values()].filter((each) => MODULES.has(each.module));
+
+  it('is every tool of it', () => {
+    expect(documented.map((each) => each.name).sort((a, b) => a.localeCompare(b))).toEqual([
+      'loyalty_add_commission_offer_members',
+      'loyalty_commission_offer',
+      'loyalty_commission_offer_add_preview',
+      'loyalty_commission_offer_candidates',
+      'loyalty_commission_offer_groups',
+      'loyalty_commission_offer_members_table',
+      'loyalty_commission_offer_stats',
+      'loyalty_commission_offer_usages_table',
+      'loyalty_commission_offers_table',
+      'loyalty_create_commission_offer',
+      'loyalty_delete_commission_offer',
+      'loyalty_remove_commission_offer_member',
+      'loyalty_resend_commission_offer_messages',
+      'loyalty_set_commission_offer_status',
+      'loyalty_update_commission_offer',
+      'pods_my_commission_offers',
+    ]);
+  });
+
+  it.each(documented.map((each) => [each.name, each] as const))('%s leaves no argument undescribed', (_name, each) => {
+    expect(undescribed(each.inputSchema)).toEqual([]);
+  });
+
+  it('says what every charge and group means', () => {
+    const input = tool('MUTATION:createCommissionOffer').inputSchema.properties.input;
+    expect(input.properties?.components.items?.description).toContain("CLUB_ADMIN: The club admin's cut");
+    const groups = tool('MUTATION:addCommissionOfferMembers').inputSchema.properties.input.properties?.groups;
+    expect(groups?.items?.description).toContain('NEW_HOSTS: Approved hosts who have never hosted a pod.');
+  });
+});
+
+describe('the limits', () => {
+  const offer = (over: Record<string, unknown> = {}) => ({
+    name: 'Diwali',
+    discount_pct: 100,
+    components: ['PLATFORM_FEE'],
+    pods_per_member: 5,
+    starts_at: '2030-12-01T00:00:00+05:30',
+    ends_at: '2030-12-31T00:00:00+05:30',
+    ...over,
+  });
+  const problems = (over: Record<string, unknown>) =>
+    checkArguments(tool('MUTATION:createCommissionOffer').inputSchema, { input: offer(over), mcp_reason: 'a test' }, true).map(({ path, message }) => [path, message]);
+
+  it('accept exactly what the form accepts', () => {
+    expect(problems({})).toEqual([]);
+    expect(problems({ discount_pct: OFFER_LIMITS.discountMin, pods_per_member: OFFER_LIMITS.podsMax })).toEqual([]);
+    expect(problems({ name: 'x'.repeat(OFFER_LIMITS.nameMax), description: 'x'.repeat(OFFER_LIMITS.descriptionMax) })).toEqual([]);
+  });
+
+  it.each([
+    ['input.discount_pct', { discount_pct: OFFER_LIMITS.discountMax + 1 }],
+    ['input.discount_pct', { discount_pct: 0 }],
+    ['input.discount_pct', { discount_pct: 12.5 }],
+    ['input.pods_per_member', { pods_per_member: OFFER_LIMITS.podsMax + 1 }],
+    ['input.pods_per_member', { pods_per_member: 0 }],
+    ['input.name', { name: 'ab' }],
+    ['input.name', { name: 'x'.repeat(OFFER_LIMITS.nameMax + 1) }],
+    ['input.description', { description: 'x'.repeat(OFFER_LIMITS.descriptionMax + 1) }],
+    ['input.components[0]', { components: ['GST'] }],
+  ])('refuse %s naming the field, before anything runs: %j', (path, over) => {
+    expect(problems(over).map(([at]) => at)).toContain(path);
+  });
+
+  it('are the server’s own for a file sent in parts', () => {
+    const { total_chunks, chunk_index } = {
+      ...tool('MUTATION:startChunkedUpload').inputSchema.properties,
+      ...tool('MUTATION:uploadFileChunk').inputSchema.properties,
+    };
+    expect([total_chunks.minimum, total_chunks.maximum]).toEqual([1, MAX_CHUNKS]);
+    expect([chunk_index.minimum, chunk_index.maximum]).toEqual([0, MAX_CHUNKS - 1]);
+  });
+
+  it('keep the schema’s own description when the doc only limits', () => {
+    const { properties } = tool('MUTATION:updateOpenAiModelLimits').inputSchema.properties.input;
+    expect([properties?.shutdown_warn_days.minimum, properties?.shutdown_warn_days.maximum]).toEqual([1, 365]);
+  });
+});
+
+describe('withFieldDoc', () => {
+  const schema: ToolInputSchema = {
+    type: 'object',
+    properties: { ids: { type: 'array', items: { type: 'string' } }, plain: { type: 'string', description: 'As it was.' } },
+  };
+
+  it('describes an argument, and each item of a list', () => {
+    const described = withFieldDoc(schema, { args: { ids: 'Which ones.', 'ids[]': { text: 'One id.', minLength: 3 } } });
+    expect(described.properties.ids).toEqual({ type: 'array', description: 'Which ones.', items: { type: 'string', description: 'One id.', minLength: 3 } });
+    expect(described.properties.plain).toBe(schema.properties.plain);
+  });
+
+  it('adds limits and leaves the description alone when the doc has none', () => {
+    expect(withFieldDoc(schema, { args: { plain: { maxLength: 5 } } }).properties.plain).toEqual({ type: 'string', description: 'As it was.', maxLength: 5 });
+  });
+
+  it('changes nothing for a path that leads nowhere, or with no doc', () => {
+    const lost = { args: { gone: 'x', 'plain[]': 'y', 'ids[].deeper': 'z' } };
+    expect(withFieldDoc(schema, lost).properties).toEqual(schema.properties);
+    expect(missingPaths(schema, lost)).toEqual(['gone', 'plain[]', 'ids[].deeper']);
+    expect(withFieldDoc(schema, undefined)).toEqual(schema);
+    expect(missingPaths(schema, {})).toEqual([]);
+  });
+
+  it('knows no doc for a field nobody documented', () => {
+    expect(fieldDocOf('QUERY', 'podsTable')).toBeUndefined();
+    expect(fieldDocOf('MUTATION', 'myCommissionOffers')).toBeUndefined();
+  });
+});
+
+describe('tableText', () => {
+  it('names the columns a table really has', () => {
+    expect(tableText(OFFER_TABLE, 'name and description')).toBe(
+      'Search matches name and description. Sort by name, status, discount_pct, pods_per_member, starts_at, ends_at, created_at. ' +
+        'Filter by name (string), status (enum), discount_pct (number), pods_per_member (number), starts_at (date), ends_at (date), created_at (date).'
+    );
+  });
+});

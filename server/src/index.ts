@@ -145,7 +145,7 @@ import { buildShortLinkRouter } from '@modules/crm/marketing/shortLink.router';
 import { startNgrokTunnel } from '@config/ngrok';
 import { websiteContentService } from '@modules/content/websiteContent/websiteContent.service';
 import { buildRecordingWebhookRouter } from '@modules/crm/call/recordingWebhook';
-import { marketingService } from '@modules/crm/marketing/marketing.service';
+import { startCampaignJobs } from '@modules/crm/marketing/campaigns/campaignTick';
 import { crmService } from '@modules/crm/crm/crm.service';
 import { surveyService } from '@modules/survey/survey.service';
 
@@ -398,15 +398,10 @@ async function bootstrap() {
     const { websiteNavService } = await import('@modules/content/websiteNav/websiteNav.service');
     await websiteNavService.seedDefaults();
   });
-  await safeSeed('marketing', () => marketingService.resumeSchedules());
   // Every Instagram lead saved before the one lead pipeline existed gets a pipeline lead, once.
   await safeSeed('marketingLeadsPipeline', async () => {
     const { migrateIgLeadsToPipeline } = await import('@modules/crm/marketing/leads/marketingLead.pipeline');
     await migrateIgLeadsToPipeline();
-  });
-  await safeSeed('waCampaigns', async () => {
-    const { waCampaignService } = await import('@modules/crm/marketing/waCampaign.service');
-    await waCampaignService.resumeSchedules();
   });
   await safeSeed('venueAutoExtend', async () => {
     const { autoExtendService } = await import('@modules/venues/autoExtend/autoExtend.service');
@@ -781,6 +776,9 @@ async function bootstrap() {
   startOutreachScheduler();
   // Growing audience lists: new matches join every hour.
   startAudienceListScheduler();
+
+  // Campaigns: what is due starts, what was launched is prepared, and a batch goes out.
+  startCampaignJobs();
   // CRM WhatsApp: send running bulk messages one at a time within their limits,
   // watch the linked number and read its new messages every minute.
   startWaLeadSchedulers();

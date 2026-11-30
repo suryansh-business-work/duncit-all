@@ -64,6 +64,17 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   //     can resend/retry from, which would reach those people from staging ---
   'emaillogs',
   'communicationlogs',
+  // Campaigns of every channel and who they are for: a cloned one that is
+  // scheduled or half sent would be picked up and sent by staging.
+  'marketingcampaigns',
+  'campaign_email_recipients',
+  'marketingwacampaigns',
+  'marketingwacampaignrecipients',
+  'campaign_link_codes',
+  'campaign_app_campaigns',
+  'campaign_app_recipients',
+  'campaign_social_campaigns',
+  'campaign_social_insights',
   // Analytics report subscribers and their schedule: a cloned list would have
   // staging mail real people staging's numbers on production's timetable.
   'analyticsmailsubscriptions',
@@ -78,6 +89,7 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   'activeuserpings',
   'appevents',
   'shortlinkclicks',
+  'campaign_events',
 
   // --- This feature's own bookkeeping. The running job document lives in the
   //     SOURCE database and is written to on every batch, so copying it would

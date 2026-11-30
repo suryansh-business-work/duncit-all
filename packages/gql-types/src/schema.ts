@@ -1895,6 +1895,8 @@ export type AppBuild = {
    * An APK that was requested and never appeared is a gap you can see.
    */
   requested_artifacts: Array<AppBuildArtifactKind>;
+  /** SHA-256 of the certificate an Android build was signed with. Empty when not reported. */
+  signing_fingerprint: Scalars['String']['output'];
   size_mb?: Maybe<Scalars['Float']['output']>;
   slack_channel?: Maybe<Scalars['String']['output']>;
   /** Why the Slack post did not happen, when it did not. */
@@ -1936,9 +1938,15 @@ export type AppBuildAppStoreRelease = {
   /** Apple's id for the processed build. Empty until processing finished. */
   asc_build_id: Scalars['String']['output'];
   by: Scalars['String']['output'];
+  /** PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. Empty on a push from before it was kept. */
+  distribution: Scalars['String']['output'];
   /** Why it FAILED. Empty otherwise. */
   error: Scalars['String']['output'];
   finished_at?: Maybe<Scalars['String']['output']>;
+  /** The organization IDs a private release was for. */
+  organizations: Array<Scalars['String']['output']>;
+  release_notes: Scalars['String']['output'];
+  release_state: MobileReleaseState;
   /** What the push is doing right now. */
   stage: Scalars['String']['output'];
   started_at: Scalars['String']['output'];
@@ -2032,11 +2040,21 @@ export type AppBuildPlayRelease = {
   __typename?: 'AppBuildPlayRelease';
   /** Who pressed the button. */
   by: Scalars['String']['output'];
+  /** PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. Empty on a push from before it was kept. */
+  distribution: Scalars['String']['output'];
+  /** Made as a draft: the Play Console rolls it out (a private app's first production release). */
+  draft: Scalars['Boolean']['output'];
   /** Why it FAILED. Empty otherwise. */
   error: Scalars['String']['output'];
   finished_at?: Maybe<Scalars['String']['output']>;
   /** What each step of the push did, in order, each line stamped with its time. Empty on a push made before logs were kept. */
   log: Array<Scalars['String']['output']>;
+  /** The organization IDs a private release was for. */
+  organizations: Array<Scalars['String']['output']>;
+  release_notes: Scalars['String']['output'];
+  release_state: MobileReleaseState;
+  /** The share of users a staged rollout started at. Null when everyone got it. */
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
   started_at: Scalars['String']['output'];
   status: PlayReleaseStatus;
   track: PlayStoreTrack;
@@ -18581,6 +18599,8 @@ export type LocationZoneInput = {
 };
 
 export type LogStoreRejectionInput = {
+  /** Which app was rejected. Left out, the member app. */
+  app?: InputMaybe<AppBuildApp>;
   build_number?: InputMaybe<Scalars['String']['input']>;
   /** What the reviewer said, pasted from the store's mail or console. */
   reviewer_message: Scalars['String']['input'];
@@ -20756,6 +20776,259 @@ export type MembershipStatus =
   | 'BACKOUT_IN_PROCESS'
   | 'JOINED';
 
+/** One of the two mobile applications. */
+export type MobileApp = {
+  __typename?: 'MobileApp';
+  android: MobileAppPlatform;
+  app: AppBuildApp;
+  audience: MobileAppAudience;
+  ios: MobileAppPlatform;
+  name: Scalars['String']['output'];
+  /** Its address in the Tech portal: /mobile-apps/<slug>. */
+  slug: Scalars['String']['output'];
+  staged_rollout: Scalars['Boolean']['output'];
+  supports_tablet: Scalars['Boolean']['output'];
+};
+
+/** Who an application is for. */
+export type MobileAppAudience =
+  /** Only named organizations and their people. */
+  | 'ORGANIZATION'
+  /** Anyone may install it. */
+  | 'PUBLIC';
+
+export type MobileAppAuditEntry = {
+  __typename?: 'MobileAppAuditEntry';
+  action: Scalars['String']['output'];
+  actor: Scalars['String']['output'];
+  app: AppBuildApp;
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  platform?: Maybe<AppBuildPlatform>;
+  summary: Scalars['String']['output'];
+};
+
+export type MobileAppAuditPage = {
+  __typename?: 'MobileAppAuditPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<MobileAppAuditEntry>;
+  total: Scalars['Int']['output'];
+};
+
+export type MobileAppPlatform = {
+  __typename?: 'MobileAppPlatform';
+  connection_checked_at?: Maybe<Scalars['String']['output']>;
+  connection_checked_by: Scalars['String']['output'];
+  connection_message: Scalars['String']['output'];
+  /** What the last connection test answered. Null when none was made. */
+  connection_ok?: Maybe<Scalars['Boolean']['output']>;
+  distribution: MobileDistributionMode;
+  distribution_state: MobileDistributionState;
+  /** The package name or bundle ID set for this application. Empty when it is not set. */
+  identifier: Scalars['String']['output'];
+  latest_build?: Maybe<MobileBuildRef>;
+  latest_production_build?: Maybe<MobileBuildRef>;
+  latest_release?: Maybe<MobileReleaseRef>;
+  /** Rejections and approved versions still waiting on a person. */
+  open_issues: Scalars['Int']['output'];
+  platform: AppBuildPlatform;
+  release_targets: Array<MobileReleaseTarget>;
+  /** Whether it is released with the same provider account as the other application. */
+  shared_account: Scalars['Boolean']['output'];
+  /** What the next iOS build signs with. Null on Android, and until there is one. */
+  signing?: Maybe<IosSigning>;
+  /** SHA-256 of the upload certificate the newest Android build reported. Empty until one does. */
+  signing_fingerprint: Scalars['String']['output'];
+  signing_fingerprint_build_no: Scalars['String']['output'];
+  /** Whether a key and an identifier are set. Not whether the store accepts them: test the connection for that. */
+  store_configured: Scalars['Boolean']['output'];
+};
+
+export type MobileBuildRef = {
+  __typename?: 'MobileBuildRef';
+  app_env: AppBuildEnv;
+  build_no: Scalars['String']['output'];
+  build_number: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  status: AppBuildStatus;
+  version: Scalars['String']['output'];
+};
+
+/** One setting an application depends on: what it is, where it lives, whether it is there. Never its value. */
+export type MobileConfigItem = {
+  __typename?: 'MobileConfigItem';
+  /** Null when this server cannot know (a GitHub secret, a file in the repository). */
+  configured?: Maybe<Scalars['Boolean']['output']>;
+  description: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  /** RUNTIME, BUILD_TIME, CI_SECRET, STORE_CREDENTIAL, CODE_SIGNING or ORGANIZATION. */
+  kind: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  platform?: Maybe<AppBuildPlatform>;
+  /** The Environment Variables section that holds it. Empty when it is not there. */
+  section: Scalars['String']['output'];
+  /** TECH_ENV, GITHUB_SECRET, APP_FILE, WORKFLOW or DISTRIBUTION. */
+  source: Scalars['String']['output'];
+};
+
+export type MobileConnectionResult = {
+  __typename?: 'MobileConnectionResult';
+  details: Array<Scalars['String']['output']>;
+  message: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+};
+
+/** Who a private application may be installed by on one store, and what a person has confirmed about it. */
+export type MobileDistribution = {
+  __typename?: 'MobileDistribution';
+  app: AppBuildApp;
+  confirmation_note: Scalars['String']['output'];
+  confirmed_at?: Maybe<Scalars['String']['output']>;
+  confirmed_by: Scalars['String']['output'];
+  /** The Managed Google Play restriction, or Apple's Private distribution method. */
+  distribution_status: MobileSetupStatus;
+  /** Android Enterprise enrollment, or the Apple Business account's verification. */
+  enrollment_status: MobileSetupStatus;
+  /** Managed testing on Google, device management on Apple. */
+  management_status: MobileSetupStatus;
+  organizations: Array<MobileOrganization>;
+  platform: AppBuildPlatform;
+  public_checked_at?: Maybe<Scalars['String']['output']>;
+  public_detail: Scalars['String']['output'];
+  /** Whether the store shows a public page: YES, NO or UNKNOWN. */
+  public_visibility: Scalars['String']['output'];
+  state: MobileDistributionState;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by: Scalars['String']['output'];
+  /** OPERATOR when a person confirmed it, NONE otherwise. Never the store: no store API reports it. */
+  verification_source: Scalars['String']['output'];
+};
+
+export type MobileDistributionInput = {
+  distribution_status: MobileSetupStatus;
+  enrollment_status: MobileSetupStatus;
+  management_status: MobileSetupStatus;
+  organizations: Array<MobileOrganizationInput>;
+};
+
+/** How a store hands an application out. A production build does not mean a public one. */
+export type MobileDistributionMode =
+  | 'APPLE_CUSTOM_APP'
+  | 'MANAGED_GOOGLE_PLAY_PRIVATE'
+  | 'PUBLIC';
+
+/**
+ * Where a private application's distribution stands. CONFIRMED is a person's
+ * word: no store API reports the setting. PUBLICLY_VISIBLE is the store's: it
+ * shows a public page for an application that must not have one.
+ */
+export type MobileDistributionState =
+  | 'CONFIRMED'
+  | 'NEEDS_CONFIRMATION'
+  | 'NOT_CONFIGURED'
+  | 'NOT_REQUIRED'
+  | 'PUBLICLY_VISIBLE';
+
+export type MobileOrganization = {
+  __typename?: 'MobileOrganization';
+  description: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  organization_id: Scalars['String']['output'];
+};
+
+export type MobileOrganizationInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  organization_id: Scalars['String']['input'];
+};
+
+export type MobileOwnershipRecord = {
+  __typename?: 'MobileOwnershipRecord';
+  id: Scalars['ID']['output'];
+  label: Scalars['String']['output'];
+  /** OTHER_IDENTIFIER or NO_IDENTIFIER. */
+  reason: Scalars['String']['output'];
+};
+
+/** A dry run: which old records can be shown to be the member app's, and which a person has to look at. */
+export type MobileOwnershipReport = {
+  __typename?: 'MobileOwnershipReport';
+  ambiguous_builds: Scalars['Int']['output'];
+  mismatched_builds: Scalars['Int']['output'];
+  needs_review: Array<MobileOwnershipRecord>;
+  provable_builds: Scalars['Int']['output'];
+  unowned_issues: Scalars['Int']['output'];
+  unowned_signing: Scalars['Int']['output'];
+};
+
+/** One push this server made, with what it was for and how it ended. */
+export type MobileReleaseEntry = {
+  __typename?: 'MobileReleaseEntry';
+  build_id: Scalars['ID']['output'];
+  build_no: Scalars['String']['output'];
+  build_number: Scalars['String']['output'];
+  by: Scalars['String']['output'];
+  distribution: Scalars['String']['output'];
+  error: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  organizations: Array<Scalars['String']['output']>;
+  /** What the store filed it under. Empty until it answered. */
+  provider_id: Scalars['String']['output'];
+  release_notes: Scalars['String']['output'];
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
+  started_at: Scalars['String']['output'];
+  state: MobileReleaseState;
+  target: MobileReleaseTarget;
+  version: Scalars['String']['output'];
+};
+
+/** The newest production push that reached a store. Whether it is out is on the Releases table. */
+export type MobileReleaseRef = {
+  __typename?: 'MobileReleaseRef';
+  at?: Maybe<Scalars['String']['output']>;
+  build_no: Scalars['String']['output'];
+  build_number: Scalars['String']['output'];
+  version: Scalars['String']['output'];
+};
+
+/**
+ * One vocabulary for a release, whichever store it is on. RELEASED is said only
+ * when the store itself says the version is out.
+ */
+export type MobileReleaseState =
+  | 'APPROVED'
+  | 'DRAFT'
+  | 'FAILED'
+  | 'HALTED'
+  | 'IN_REVIEW'
+  | 'PROCESSING'
+  | 'READY_FOR_RELEASE'
+  | 'READY_FOR_REVIEW'
+  | 'READY_FOR_TESTING'
+  | 'REJECTED'
+  | 'RELEASED'
+  | 'SUBMITTED'
+  | 'TESTING'
+  | 'UPLOADING'
+  | 'VALIDATING';
+
+/** Where a stored artifact can be sent. Open testing is deliberately not one of them. */
+export type MobileReleaseTarget =
+  | 'APP_REVIEW'
+  | 'PLAY_CLOSED'
+  | 'PLAY_INTERNAL'
+  | 'PLAY_PRODUCTION'
+  | 'TESTFLIGHT';
+
+/** How far a person has got with one setting that lives in a store's console. */
+export type MobileSetupStatus =
+  | 'CONFIRMED'
+  | 'IN_PROGRESS'
+  | 'NOT_STARTED';
+
 export type ModeratePodContentInput = {
   /** Uploaded cover-image URLs, screened by GPT-4o for nudity / unwanted imagery. */
   image_urls?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -20942,6 +21215,8 @@ export type Mutation = {
   addRegionClubAdmin: Region;
   /** Finance, or the rental's venue owner / venues console: attach optional evidence (a note and/or up to 6 photos uploaded through Duncit). */
   addRentalBookingProof: RentalBookingDetail;
+  /** Give a processed TestFlight build to a tester group. Tech/Super admin only. */
+  addTestFlightBuildToGroup: TestFlightPage;
   addTutorialComment: TutorialComment;
   addUserRole: User;
   /** Correct a design's printed stock by delta (+ after a print run, − for damaged cards), with the reason. */
@@ -21026,6 +21301,8 @@ export type Mutation = {
   applyLeave: HrLeaveRequest;
   /** Carry out a dry run's findings without scanning again. */
   applyMediaOrganizerRun: BackgroundJob;
+  /** Write the member app on the old builds that can be shown to be its own. Running it again changes nothing. Tech/Super admin only. */
+  applyMobileOwnership: MobileOwnershipReport;
   /**
    * Lay a script on the timeline, one scene per script scene: footage whose name
    * matches the scene's asset_query, else — with auto_media — the first portrait
@@ -21236,11 +21513,15 @@ export type Mutation = {
   changeHrEmployeeJob: HrEmployee;
   /** Auth-required: confirm the OTP and set the new password. */
   changePasswordWithOtp: Scalars['Boolean']['output'];
+  /** Halt, resume, widen or finish a staged Google Play rollout (member app only). Returns the version codes. Tech/Super admin only. */
+  changePlayRollout: Array<Scalars['String']['output']>;
   /** Check one alert now; a tripped one tells its people straight away. */
   checkAnalyticsAlertNow: AnalyticsAlertCheckResult;
   /** Asks Cloudflare to re-check the domain's nameservers now. */
   checkCloudflareActivation: Scalars['Boolean']['output'];
   checkInEventTicket: EventTicket;
+  /** Read the store's public page for the application and keep the answer. Tech/Super admin only. */
+  checkMobileVisibility: MobileDistribution;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -21352,6 +21633,12 @@ export type Mutation = {
    * whole reason it was sent there rather than to the address being replaced.
    */
   confirmEmailChange: User;
+  /**
+   * Say that the store's console was checked and the application reaches these
+   * organizations only. Refused while anything is missing and when the store
+   * shows a public page. Tech/Super admin only.
+   */
+  confirmMobileDistribution: MobileDistribution;
   /** Partner: save the brand's Razorpay keys and check them against Razorpay right away. */
   connectBrandRazorpay: BrandIntegrationStatus;
   /** Partner: save the brand's ShipRocket API user and check it against ShipRocket right away. */
@@ -21828,6 +22115,8 @@ export type Mutation = {
    */
   designPodBanner: PodBanner;
   disableAiPromptPublicShare: AiPromptShare;
+  /** Turn a tester group's public invitation link off. Tech/Super admin only. */
+  disableTestFlightPublicLink: TestFlightPage;
   /**
    * Auth-required: turn the authenticator app off. Needs a current code (or a
    * recovery code), so a session left open somewhere cannot remove it.
@@ -21940,7 +22229,9 @@ export type Mutation = {
    * Make a new iOS signing identity at Apple with the App Store Connect key:
    * registers the bundle ID and its capabilities if missing, then creates an
    * Apple Distribution certificate and an App Store profile. The previous
-   * identity is kept and not revoked. Tech/Super admin only.
+   * identity is kept and not revoked. For Duncit CRM it makes a profile for the
+   * CRM bundle ID on the current certificate. app left out, the member app.
+   * Tech/Super admin only.
    */
   generateIosSigning: IosSigning;
   generateLeadSurveyLink: LeadSurveyEntry;
@@ -22354,11 +22645,18 @@ export type Mutation = {
    * version and submit it for review. Tech/Super admin only.
    *
    * Answers as soon as the push is recorded as PUSHING; the scheduler drives it
-   * to RELEASED or FAILED and the row says how far it is.
+   * to RELEASED or FAILED and the row says how far it is. APP_STORE needs
+   * confirm, exactly as releasePreflight gave it. A Duncit CRM build goes to
+   * review only as a custom app, and waits in App Store Connect after approval.
    */
   pushAppBuildToAppStore: AppBuild;
   /**
-   * Release a build's stored AAB to a Google Play track. Tech/Super admin only.
+   * Release a build's stored AAB to a Google Play track of its own app. Tech/Super admin only.
+   *
+   * The build must have been made under its app's package name, and a Duncit CRM
+   * build goes to production only as a private app: its organizations confirmed
+   * and no public Play page. PRODUCTION needs confirm, exactly as
+   * releasePreflight gave it. rollout_pct starts a staged rollout (member app only).
    *
    * Any Android production build with a stored AAB qualifies, not only the
    * newest: Google itself refuses a version code lower than what the track
@@ -23564,9 +23862,11 @@ export type Mutation = {
   /** Public: apply to an open role from the careers page. */
   submitJobApplication: JobApplicationResult;
   /**
-   * Push the newest successful production build with a stored artifact to the
-   * store's review track — the same push as the Android / iOS tables, reached
-   * from the rejection so the retry is one click. Tech/Super admin only.
+   * Push one app's newest successful production build with a stored artifact to
+   * the store's review track — the same push as the Builds tables, reached from
+   * the rejection so the retry is one click. confirm says what was read and
+   * agreed to, exactly as releasePreflight gave it. app left out, the member
+   * app. Tech/Super admin only.
    */
   submitLatestBuildToStore: AppBuild;
   /** Public — submit answers via a share token (no auth). */
@@ -23690,6 +23990,8 @@ export type Mutation = {
   testEnvOpenai: EnvTestRichResult;
   testEnvPexels: EnvTestRichResult;
   testEnvTwilioCall: EnvTestRichResult;
+  /** Ask the store whether this application's credentials reach this application's record. Tech/Super admin only. */
+  testMobileConnection: MobileConnectionResult;
   toggleCrmReminderDone: CrmReminder;
   /** Like/unlike a pod comment — returns the updated comment (explore item 4). */
   togglePodCommentLike: PodComment;
@@ -23897,6 +24199,12 @@ export type Mutation = {
   updateMeetingAvailability: MeetingAvailability;
   updateMembershipBenefit: MembershipBenefit;
   updateMembershipPlan: MembershipPlan;
+  /**
+   * Save a private application's organizations and setup progress on one store.
+   * Saving an Organization ID never counts as the store's own setting being
+   * done. Changing the organizations clears the confirmation. Tech/Super admin only.
+   */
+  updateMobileDistribution: MobileDistribution;
   /** Employee console: change your own contact details and emergency contact. */
   updateMyHrContact: MyHrProfile;
   updateMyInterests: User;
@@ -23957,8 +24265,10 @@ export type Mutation = {
    */
   updateStatusReport: StatusReport;
   /**
-   * Save the store listing. Lengths are checked here so a push never fails on a
-   * limit the form could have shown. Tech/Super admin only.
+   * Save one app's store listing on one platform. Lengths are checked here so a
+   * push never fails on a limit the form could have shown, and an image or a
+   * description that belongs to the other app's listing is refused. Left without
+   * a platform, both of the member app's listings. Tech/Super admin only.
    */
   updateStoreListing: StoreListing;
   updateStoreReleaseSettings: StoreReleaseSettings;
@@ -24329,6 +24639,13 @@ export type MutationAddRegionClubAdminArgs = {
 export type MutationAddRentalBookingProofArgs = {
   id: Scalars['ID']['input'];
   input: RentalProofInput;
+};
+
+
+export type MutationAddTestFlightBuildToGroupArgs = {
+  app: AppBuildApp;
+  build_id: Scalars['ID']['input'];
+  group_id: Scalars['ID']['input'];
 };
 
 
@@ -24966,6 +25283,13 @@ export type MutationChangePasswordWithOtpArgs = {
 };
 
 
+export type MutationChangePlayRolloutArgs = {
+  action: PlayRolloutAction;
+  app: AppBuildApp;
+  rollout_pct?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type MutationCheckAnalyticsAlertNowArgs = {
   id: Scalars['ID']['input'];
 };
@@ -24973,6 +25297,12 @@ export type MutationCheckAnalyticsAlertNowArgs = {
 
 export type MutationCheckInEventTicketArgs = {
   input: CheckInEventTicketInput;
+};
+
+
+export type MutationCheckMobileVisibilityArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -25118,6 +25448,13 @@ export type MutationConfirmContactPhoneChangeArgs = {
 export type MutationConfirmEmailChangeArgs = {
   email: Scalars['String']['input'];
   otp: Scalars['String']['input'];
+};
+
+
+export type MutationConfirmMobileDistributionArgs = {
+  app: AppBuildApp;
+  note?: InputMaybe<Scalars['String']['input']>;
+  platform: AppBuildPlatform;
 };
 
 
@@ -26574,6 +26911,12 @@ export type MutationDisableAiPromptPublicShareArgs = {
 };
 
 
+export type MutationDisableTestFlightPublicLinkArgs = {
+  app: AppBuildApp;
+  group_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDisableTwoFactorArgs = {
   code: Scalars['String']['input'];
 };
@@ -26859,6 +27202,11 @@ export type MutationForwardStaffMessageArgs = {
 
 export type MutationGenerateCrmEmailMjmlArgs = {
   input: CrmEmailAiInput;
+};
+
+
+export type MutationGenerateIosSigningArgs = {
+  app?: InputMaybe<AppBuildApp>;
 };
 
 
@@ -27616,13 +27964,16 @@ export type MutationPurgeMediaCacheArgs = {
 
 
 export type MutationPushAppBuildToAppStoreArgs = {
+  confirm?: InputMaybe<ReleaseConfirmationInput>;
   id: Scalars['ID']['input'];
   track: AppStoreTrack;
 };
 
 
 export type MutationPushAppBuildToPlayStoreArgs = {
+  confirm?: InputMaybe<ReleaseConfirmationInput>;
   id: Scalars['ID']['input'];
+  rollout_pct?: InputMaybe<Scalars['Int']['input']>;
   track: PlayStoreTrack;
 };
 
@@ -30338,6 +30689,8 @@ export type MutationSubmitJobApplicationArgs = {
 
 
 export type MutationSubmitLatestBuildToStoreArgs = {
+  app?: InputMaybe<AppBuildApp>;
+  confirm?: InputMaybe<ReleaseConfirmationInput>;
   store: ReleaseStore;
 };
 
@@ -30590,6 +30943,12 @@ export type MutationTestEnvPexelsArgs = {
 export type MutationTestEnvTwilioCallArgs = {
   id: Scalars['ID']['input'];
   to: Scalars['String']['input'];
+};
+
+
+export type MutationTestMobileConnectionArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -31342,6 +31701,13 @@ export type MutationUpdateMembershipPlanArgs = {
 };
 
 
+export type MutationUpdateMobileDistributionArgs = {
+  app: AppBuildApp;
+  input: MobileDistributionInput;
+  platform: AppBuildPlatform;
+};
+
+
 export type MutationUpdateMyHrContactArgs = {
   expected_revision: Scalars['Int']['input'];
   input: HrContactInput;
@@ -31575,11 +31941,14 @@ export type MutationUpdateStatusReportArgs = {
 
 
 export type MutationUpdateStoreListingArgs = {
+  app?: InputMaybe<AppBuildApp>;
   input: StoreListingInput;
+  platform?: InputMaybe<AppBuildPlatform>;
 };
 
 
 export type MutationUpdateStoreReleaseSettingsArgs = {
+  app?: InputMaybe<AppBuildApp>;
   input: UpdateStoreReleaseSettingsInput;
 };
 
@@ -34987,11 +35356,23 @@ export type PlayReleaseStatus =
   | 'PUSHING'
   | 'RELEASED';
 
+export type PlayRolloutAction =
+  /** Offer it to everyone. */
+  | 'COMPLETE'
+  /** Stop offering the staged release to more users. */
+  | 'HALT'
+  /** Carry on with a halted one. */
+  | 'RESUME'
+  /** Offer it to a different share of users. */
+  | 'SET';
+
 /** The Google Play tracks a stored AAB can be released to from the portal. */
 export type PlayStoreTrack =
+  /** Only the testers of the app's closed testing track. */
+  | 'CLOSED'
   /** Only the testers listed on the app's internal testing track can install it. */
   | 'INTERNAL'
-  /** Rolled out to every user on Google Play. */
+  /** Everyone the app's distribution reaches: every user for the member app, the named organizations for Duncit CRM. */
   | 'PRODUCTION';
 
 export type Pod = {
@@ -39793,6 +40174,7 @@ export type Query = {
   analyticsCities: Array<AnalyticsCity>;
   analyticsMailSettings: AnalyticsMailSettings;
   analyticsMailSubscriptions: Array<AnalyticsMailSubscription>;
+  /** app narrows the last-report evidence and the store status to one app; left out, the member app's stores. */
   appBuildSettings: AppBuildSettings;
   appBuildTriggerConfig: AppBuildTriggerConfig;
   /** CI builds of one platform, newest first (Tech portal App Builds tables). app_env narrows them to one environment; left out lists both. app picks which app; left out, the member app. */
@@ -40698,6 +41080,8 @@ export type Query = {
   iosSigningForBuild?: Maybe<IosSigning>;
   jobApplications: Array<JobApplication>;
   jobApplicationsTable: JobApplicationTablePage;
+  /** The same, for the application's newest releasable build on this store. Tech/Super admin only. */
+  latestReleasePreflight: ReleasePreflight;
   /** Optional category_id/sub_category_id resolve the survey for a chosen scope (multi-category leads). */
   leadSurvey: LeadSurvey;
   /** Public — resolve a survey from a share token (no auth). */
@@ -40893,6 +41277,19 @@ export type Query = {
   membershipPlansTable: MembershipPlanTablePage;
   /** The membership pricing screen — mWeb and the native app render this. */
   membershipPricing: MembershipPricing;
+  mobileApp: MobileApp;
+  /** One application's audit trail. Tech/Super admin only. */
+  mobileAppAuditTable: MobileAppAuditPage;
+  /** Every setting one application depends on, as references. Tech/Super admin only. */
+  mobileAppConfig: Array<MobileConfigItem>;
+  /** Both mobile applications, with each platform's latest build, release and configuration. Tech/Super admin only. */
+  mobileApps: Array<MobileApp>;
+  /** Organization access for a private application on one store. Tech/Super admin only. */
+  mobileDistribution: MobileDistribution;
+  /** Which old records can be shown to be the member app's. Reads only. Tech/Super admin only. */
+  mobileOwnershipReport: MobileOwnershipReport;
+  /** Every push of one application on one platform, newest first. Tech/Super admin only. */
+  mobileReleaseHistory: Array<MobileReleaseEntry>;
   /** Whether the default MSG91 entry holds both a widget ID and an auth key. */
   msg91Configured: Scalars['Boolean']['output'];
   /** Per-day OTP widget traffic between two dates (yyyy-MM-dd, at most 5 days). */
@@ -41695,6 +42092,8 @@ export type Query = {
   regressionReportItemsTable: RegressionItemTablePage;
   /** Every regression report, newest first. Filter on kind, status, branch. Tests/Tech managers. */
   regressionReportsTable: RegressionReportTablePage;
+  /** What a release would send and everything in its way. The same rules run again inside the push. Tech/Super admin only. */
+  releasePreflight: ReleasePreflight;
   /** Render MJML with sample vars for the editor preview (CRM store). */
   renderCrmEmailTemplate: CrmEmailTemplateRender;
   /** Render a template (the starter by default) under an unsaved theme, for the settings preview. */
@@ -41949,7 +42348,11 @@ export type Query = {
   storeHome: Array<StoreHomeSection>;
   /** The order's tax invoice as base64 PDF. */
   storeInvoicePdf: Scalars['String']['output'];
-  /** The one store listing. Tech/Super admin only. */
+  /**
+   * One app's store listing on one platform. Left without a platform, the member
+   * app's original listing that served both stores. Duncit CRM always names the
+   * platform. Tech/Super admin only.
+   */
   storeListing: StoreListing;
   /** The signed-in buyer's pet-store orders. */
   storeMyOrders: Array<StoreOrder>;
@@ -41981,8 +42384,9 @@ export type Query = {
   storeProductReviews: Array<ProductReview>;
   storeProductsByIds: Array<StoreProductCard>;
   storeRelatedProducts: Array<StoreProductCard>;
+  /** One app's release notices. app left out, the member app. Tech/Super admin only. */
   storeReleaseSettings: StoreReleaseSettings;
-  /** One store's releases, live. Reading Apple also opens an issue for any newly rejected or awaiting version. Tech/Super admin only. */
+  /** One app's releases on one store, live. Reading Apple also opens an issue for any newly rejected or awaiting version. app left out, the member app. Tech/Super admin only. */
   storeReleases: StoreReleasePage;
   storeReturnsForOrder: Array<StoreReturn>;
   storeReturnsTable: StoreReturnTablePage;
@@ -42085,6 +42489,8 @@ export type Query = {
   telemetryLogsExport: Array<TelemetryLog>;
   telemetryLogsTable: TelemetryLogTablePage;
   telemetrySettings: TelemetrySettings;
+  /** TestFlight builds and tester groups, live from Apple. Tech/Super admin only. */
+  testFlight: TestFlightPage;
   /** Every unit, E2E and stress run that is queued or going right now, with how long each should take. Read-only. */
   testsLiveRuns: TestsLiveRuns;
   /** The confidence score, coverage, scenario coverage and the latest of every kind of run. */
@@ -42551,6 +42957,11 @@ export type QueryAiTranslationPendingArgs = {
 };
 
 
+export type QueryAppBuildSettingsArgs = {
+  app?: InputMaybe<AppBuildApp>;
+};
+
+
 export type QueryAppBuildsTableArgs = {
   app?: InputMaybe<AppBuildApp>;
   app_env?: InputMaybe<AppBuildEnv>;
@@ -42575,6 +42986,11 @@ export type QueryAppInsightsSyncLogsArgs = {
 
 export type QueryAppPopupsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryAppStoreCategoriesArgs = {
+  app?: InputMaybe<AppBuildApp>;
 };
 
 
@@ -44595,6 +45011,12 @@ export type QueryJobApplicationsTableArgs = {
 };
 
 
+export type QueryLatestReleasePreflightArgs = {
+  app: AppBuildApp;
+  store: ReleaseStore;
+};
+
+
 export type QueryLeadSurveyArgs = {
   category_id?: InputMaybe<Scalars['ID']['input']>;
   entity: LeadSurveyEntity;
@@ -44954,6 +45376,34 @@ export type QueryMembershipNewsSubscribersTableArgs = {
 
 export type QueryMembershipPlansTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryMobileAppArgs = {
+  app: AppBuildApp;
+};
+
+
+export type QueryMobileAppAuditTableArgs = {
+  app: AppBuildApp;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryMobileAppConfigArgs = {
+  app: AppBuildApp;
+};
+
+
+export type QueryMobileDistributionArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+};
+
+
+export type QueryMobileReleaseHistoryArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -46424,6 +46874,12 @@ export type QueryRegressionReportsTableArgs = {
 };
 
 
+export type QueryReleasePreflightArgs = {
+  build_id: Scalars['ID']['input'];
+  target: MobileReleaseTarget;
+};
+
+
 export type QueryRenderCrmEmailTemplateArgs = {
   mjml: Scalars['String']['input'];
   vars?: InputMaybe<Scalars['String']['input']>;
@@ -46840,6 +47296,12 @@ export type QueryStoreInvoicePdfArgs = {
 };
 
 
+export type QueryStoreListingArgs = {
+  app?: InputMaybe<AppBuildApp>;
+  platform?: InputMaybe<AppBuildPlatform>;
+};
+
+
 export type QueryStoreOrderArgs = {
   access_key?: InputMaybe<Scalars['String']['input']>;
   order_no: Scalars['String']['input'];
@@ -46915,7 +47377,13 @@ export type QueryStoreRelatedProductsArgs = {
 };
 
 
+export type QueryStoreReleaseSettingsArgs = {
+  app?: InputMaybe<AppBuildApp>;
+};
+
+
 export type QueryStoreReleasesArgs = {
+  app?: InputMaybe<AppBuildApp>;
   store: ReleaseStore;
 };
 
@@ -47132,6 +47600,11 @@ export type QueryTelemetryLogsExportArgs = {
 
 export type QueryTelemetryLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryTestFlightArgs = {
+  app: AppBuildApp;
 };
 
 
@@ -49198,6 +49671,32 @@ export type RegressionSuiteDelta = {
   tests_before?: Maybe<Scalars['Int']['output']>;
 };
 
+export type ReleaseCheck = {
+  __typename?: 'ReleaseCheck';
+  detail: Scalars['String']['output'];
+  /** build, environment, identity, distribution, artifact, version, credentials, signing, listing, notes, testing or conflict. */
+  key: Scalars['String']['output'];
+  status: ReleaseCheckStatus;
+};
+
+export type ReleaseCheckStatus =
+  /** The server refuses the release while this stands. */
+  | 'BLOCK'
+  | 'PASS'
+  | 'WARN';
+
+/**
+ * What a person read and agreed to before a production release, sent back with
+ * the press. It must match the build exactly; a repeat of the same
+ * idempotency_key never releases twice.
+ */
+export type ReleaseConfirmationInput = {
+  app: AppBuildApp;
+  idempotency_key: Scalars['String']['input'];
+  identifier: Scalars['String']['input'];
+  version: Scalars['String']['input'];
+};
+
 /** Why a release needed a person. */
 export type ReleaseIssueKind =
   /** Approved, and waiting for someone here to press release. */
@@ -49210,6 +49709,30 @@ export type ReleaseIssueSource =
   | 'MANUAL'
   /** Read off the store's API — App Store Connect reports rejected states. */
   | 'STORE';
+
+/** Exactly what a release would send, where, and everything in its way. */
+export type ReleasePreflight = {
+  __typename?: 'ReleasePreflight';
+  app: AppBuildApp;
+  app_env: AppBuildEnv;
+  app_name: Scalars['String']['output'];
+  build_id: Scalars['ID']['output'];
+  build_no: Scalars['String']['output'];
+  build_number: Scalars['String']['output'];
+  can_release: Scalars['Boolean']['output'];
+  checks: Array<ReleaseCheck>;
+  distribution: MobileDistributionMode;
+  identifier: Scalars['String']['output'];
+  organizations: Array<Scalars['String']['output']>;
+  /** A production release needs confirm on the push. */
+  production: Scalars['Boolean']['output'];
+  release_notes: Scalars['String']['output'];
+  signing_identity: Scalars['String']['output'];
+  staged_rollout: Scalars['Boolean']['output'];
+  store: ReleaseStore;
+  target: MobileReleaseTarget;
+  version: Scalars['String']['output'];
+};
 
 /** Which store a release row or issue belongs to. */
 export type ReleaseStore =
@@ -49508,6 +50031,8 @@ export type ReportAppBuildInput = {
   files_changed?: InputMaybe<Scalars['Int']['input']>;
   insertions?: InputMaybe<Scalars['Int']['input']>;
   platform: AppBuildPlatform;
+  /** SHA-256 of the Android upload certificate the runner signed with. */
+  signing_fingerprint?: InputMaybe<Scalars['String']['input']>;
   size_mb?: InputMaybe<Scalars['Float']['input']>;
   /**
    * What the runner is doing right now, e.g. "Compiling with Gradle". Sent with
@@ -53588,8 +54113,8 @@ export type StoreLinkTargetGroup =
   | 'PET_TYPE';
 
 /**
- * Everything the stores ask for when the app is listed, kept once and applied on
- * every push from Tech → App Builds. Apple reads name, subtitle, description,
+ * Everything a store asks for when an app is listed, kept once per app and
+ * platform and applied on every push from Tech → Mobile Applications. Apple reads name, subtitle, description,
  * keywords, what's new, URLs, copyright, category, review contact and the
  * iPhone/iPad screenshots; Google Play reads name (title), short description,
  * description, what's new (release notes), contact details and the phone/tablet
@@ -54287,6 +54812,8 @@ export type StoreReleaseAdvice = {
 export type StoreReleaseIssue = {
   __typename?: 'StoreReleaseIssue';
   advice?: Maybe<StoreReleaseAdvice>;
+  /** Which app the release is of. */
+  app: AppBuildApp;
   build_number: Scalars['String']['output'];
   detected_at: Scalars['String']['output'];
   /** Who logged it, for a MANUAL issue. */
@@ -54324,6 +54851,7 @@ export type StoreReleaseIssue = {
 /** A store's releases, read live when asked. A store that cannot be read still answers, with its error. */
 export type StoreReleasePage = {
   __typename?: 'StoreReleasePage';
+  app: AppBuildApp;
   /** The app's name on Apple; the package name on Play. */
   app_name: Scalars['String']['output'];
   /** Whether the store's credentials are configured on the Environment page. */
@@ -54335,6 +54863,8 @@ export type StoreReleasePage = {
   store: ReleaseStore;
   /** The app's page on the store's console. Empty when the store could not be read. */
   store_url: Scalars['String']['output'];
+  /** Google Play's tracks as the store reports them. Empty on Apple. */
+  tracks: Array<Scalars['String']['output']>;
 };
 
 /**
@@ -54344,13 +54874,15 @@ export type StoreReleasePage = {
  */
 export type StoreReleaseRow = {
   __typename?: 'StoreReleaseRow';
-  /** The DUN-BLD row this build came from, when its build number matches one. */
+  /** The DUN-BLD row this build came from, when its build number matches one of the same app's. */
   build_no: Scalars['String']['output'];
   /** CFBundleVersion on Apple; the version code(s) on Play. */
   build_number: Scalars['String']['output'];
   created_at?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   issue?: Maybe<StoreReleaseIssue>;
+  /** The same release in the one vocabulary both stores share. RELEASED only when the store says so. */
+  release_state: MobileReleaseState;
   /** Apple's review-submission state. Empty on Play. */
   review_state: Scalars['String']['output'];
   /** Play's staged rollout percentage. Null when not staged. */
@@ -56695,6 +57227,41 @@ export type TelemetryUserImportInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
   roles?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type TestFlightBuild = {
+  __typename?: 'TestFlightBuild';
+  build_number: Scalars['String']['output'];
+  expired: Scalars['Boolean']['output'];
+  expires_at?: Maybe<Scalars['String']['output']>;
+  external_state: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  internal_state: Scalars['String']['output'];
+  /** PROCESSING, FAILED, INVALID or VALID. */
+  processing_state: Scalars['String']['output'];
+  uploaded_at?: Maybe<Scalars['String']['output']>;
+  version: Scalars['String']['output'];
+};
+
+export type TestFlightGroup = {
+  __typename?: 'TestFlightGroup';
+  /** Whether this application may give builds to the group. An external group never may for Duncit CRM. */
+  allowed: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  internal: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  public_link_enabled: Scalars['Boolean']['output'];
+};
+
+/** TestFlight as App Store Connect shows it now. An application Apple could not be asked about still answers, with why. */
+export type TestFlightPage = {
+  __typename?: 'TestFlightPage';
+  app: AppBuildApp;
+  builds: Array<TestFlightBuild>;
+  configured: Scalars['Boolean']['output'];
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  groups: Array<TestFlightGroup>;
 };
 
 /** Where a confidence score falls against the bands in Tests → Settings. UNKNOWN: no signal has data yet. */

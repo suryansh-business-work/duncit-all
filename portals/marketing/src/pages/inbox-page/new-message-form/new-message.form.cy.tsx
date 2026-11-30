@@ -49,15 +49,16 @@ describe('newMessageSchema', () => {
 });
 
 describe('the accounts New message offers', () => {
-  it('are connected Instagram and Facebook accounts holding the messaging permission', () => {
+  it('are connected Instagram, Facebook and X accounts holding the messaging permission, never a network without messages', () => {
     const accounts = [
       IG,
       FB,
       makeInboxAccount({ id: 'x', platform: 'X' }),
+      makeInboxAccount({ id: 'threads', platform: 'THREADS' }),
       makeInboxAccount({ id: 'expired', status: 'EXPIRED' }),
       makeInboxAccount({ id: 'noperm', messaging_missing_permission: 'instagram_manage_messages' }),
     ];
-    expect(messagingAccounts(accounts).map((account) => account.id)).toEqual(['ig', 'fb']);
+    expect(messagingAccounts(accounts).map((account) => account.id)).toEqual(['ig', 'fb', 'x']);
   });
 
   it('start on the first account, or none when there is none, and fall back to Instagram’s limit', () => {
@@ -65,7 +66,8 @@ describe('the accounts New message offers', () => {
     expect(blankNewMessageValues([])).toEqual({ account_id: '', recipient: '', text: '' });
     expect(newMessageMax(ACCOUNTS, 'fb')).toBe(2000);
     expect(newMessageMax(ACCOUNTS, '')).toBe(1000);
-    expect(newMessageMax([makeInboxAccount({ id: 'x', platform: 'X' })], 'x')).toBe(1000);
+    expect(newMessageMax([makeInboxAccount({ id: 'x', platform: 'X' })], 'x')).toBe(10_000);
+    expect(newMessageMax([makeInboxAccount({ id: 't', platform: 'THREADS' })], 't')).toBe(1000);
   });
 });
 
@@ -126,7 +128,7 @@ describe('NewMessageDialog', () => {
   const input = { account_id: 'ig', recipient: '1784140001', text: 'Hi' };
   const renderDialog = (mocks: MockedResponse[]) => {
     const onSent = vi.fn();
-    renderWithProviders(<NewMessageDialog accounts={[IG, makeInboxAccount({ id: 'x', name: 'Duncit X', platform: 'X' })]} onClose={vi.fn()} onSent={onSent} />, { mocks });
+    renderWithProviders(<NewMessageDialog accounts={[IG, makeInboxAccount({ id: 'li', name: 'Duncit LinkedIn', platform: 'LINKEDIN' })]} onClose={vi.fn()} onSent={onSent} />, { mocks });
     return onSent;
   };
   const send = () => {

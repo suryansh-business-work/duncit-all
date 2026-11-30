@@ -78,6 +78,12 @@ vi.mock('../../src/pages/outreach-page', () => ({ default: () => <div>outreach-p
 vi.mock('../../src/pages/agents-page', () => ({ default: () => <div>agents-page</div> }));
 vi.mock('../../src/pages/activity-page', () => ({ default: () => <div>activity-page</div> }));
 vi.mock('../../src/pages/inbox-page', () => ({ default: () => <div>inbox-page</div> }));
+vi.mock('../../src/pages/direct-messages/overview', () => ({ default: () => <div>dm-overview-page</div> }));
+// The network it opens is read off the path.
+vi.mock('../../src/pages/direct-messages/chat', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>dm-chat-page:{useParams().network}</div> };
+});
 vi.mock('../../src/pages/approvals-page', () => ({ default: () => <div>approvals-page</div> }));
 vi.mock('../../src/pages/tasks-page', () => ({ default: () => <div>tasks-page</div> }));
 vi.mock('../../src/pages/reels/projects-list', () => ({ default: () => <div>reel-projects-page</div> }));
@@ -126,8 +132,10 @@ describe('App routing', () => {
     ['/ads-approvals', 'ads-approvals-page'],
     ['/live-ads', 'live-ads-page'],
     ['/ads-settings', 'ads-settings-page'],
-    ['/social/accounts', 'social-accounts-page'],
-    ['/social/inbox', 'inbox-page'],
+    ['/dms', 'dm-overview-page'],
+    ['/dms/comments', 'inbox-page'],
+    ['/dms/instagram', 'dm-chat-page:instagram'],
+    ['/settings/social-accounts', 'social-accounts-page'],
     ['/publish/calendar', 'social-calendar-page'],
     ['/publish/pod-promos', 'pod-promos-page'],
     ['/studio/reels', 'reel-projects-page'],
@@ -176,6 +184,10 @@ describe('App routing', () => {
 
   it.each([
     ['/social-accounts', 'social-accounts-page'],
+    ['/social/accounts', 'social-accounts-page'],
+    ['/social/inbox', 'inbox-page'],
+    ['/social/inbox?channel=comments&view=FLAGGED', 'inbox-page'],
+    ['/social/inbox?channel=dms', 'dm-overview-page'],
     ['/social-calendar', 'social-calendar-page'],
     ['/contacts', 'contacts-page'],
   ])('sends the old address %s to the page that moved', (path, text) => {

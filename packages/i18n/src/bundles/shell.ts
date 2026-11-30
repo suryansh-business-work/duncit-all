@@ -1098,12 +1098,17 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // Marketing > Occasions — the festive looks every Duncit app wears.
       occasions: 'Occasions',
       // Marketing's sidebar sections, grouped by what a marketer is doing.
-      socialMedia: 'Social media',
       publishing: 'Publishing',
       // What is made before it is published — Reel Studio lives here.
       create: 'Create',
-      accounts: 'Accounts',
-      inbox: 'Inbox',
+      socialAccounts: 'Social accounts',
+      // Marketing › Direct Messages: one chat page per network, and the comments.
+      directMessages: 'Direct Messages (DMs)',
+      dmAll: 'All networks',
+      dmInstagram: 'Instagram DMs',
+      dmFacebook: 'Facebook DMs',
+      dmX: 'X DMs',
+      dmComments: 'Comments',
       // Marketing › Analytics, the pages built on the window aggregates.
       analyticsOverview: 'Overview',
       analyticsSocial: 'Social',

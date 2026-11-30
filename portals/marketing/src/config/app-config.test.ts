@@ -38,8 +38,11 @@ describe('Marketing sidebar', () => {
       '/tasks',
       '/approvals',
       '/activity',
-      '/social/accounts',
-      '/social/inbox',
+      '/dms',
+      '/dms/instagram',
+      '/dms/facebook',
+      '/dms/x',
+      '/dms/comments',
       '/publish/calendar',
       '/publish/pod-promos',
       '/studio/reels',
@@ -63,6 +66,7 @@ describe('Marketing sidebar', () => {
       '/analytics/funnel',
       '/analytics/automation',
       '/analytics/contacts',
+      '/settings/social-accounts',
       '/settings/integrations',
       '/occasions',
     ]);
@@ -126,7 +130,7 @@ describe('Marketing sidebar', () => {
     const headers = [...groups(MARKETING_NAV), ...groups(MARKETING_NAV.flatMap((item) => item.children ?? []))];
     expect(headers.map((g) => g.labelKey)).toEqual([
       'shell.nav.overview',
-      'shell.nav.socialMedia',
+      'shell.nav.directMessages',
       'shell.nav.publishing',
       'shell.nav.create',
       'shell.nav.outreach',
@@ -168,12 +172,31 @@ describe('Marketing sidebar', () => {
     expect(buildNav(['MARKETING_EDITOR'])).toContain(automation);
   });
 
-  it('shows Settings to a marketing manager or super admin and to nobody else', () => {
-    const settings = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.settings');
-    expect(buildNav(['MARKETING_MANAGER'])).toContain(settings);
-    expect(buildNav(['SUPER_ADMIN', 'USER'])).toContain(settings);
-    expect(buildNav(['MARKETING_READER'])).not.toContain(settings);
-    expect(buildNav([])).toHaveLength(MARKETING_NAV.length - 1);
+  it('shows the keys to a marketing manager or super admin, and only the social accounts to everybody else', () => {
+    const settingsOf = (roles: string[]) =>
+      buildNav(roles)
+        .find((item) => item.labelKey === 'shell.nav.settings')
+        ?.children?.map((child) => child.to);
+    const all = ['/settings/social-accounts', '/settings/integrations'];
+    expect(settingsOf(['MARKETING_MANAGER'])).toEqual(all);
+    expect(settingsOf(['SUPER_ADMIN', 'USER'])).toEqual(all);
+    expect(settingsOf(['MARKETING_EDITOR'])).toEqual(['/settings/social-accounts']);
+    expect(settingsOf([])).toEqual(['/settings/social-accounts']);
+  });
+
+  it('has Direct Messages right after Overview, with a network’s chat only while it can be opened', () => {
+    expect(MARKETING_NAV[1].labelKey).toBe('shell.nav.directMessages');
+    const chats = (channels?: Parameters<typeof buildNav>[1]) => buildNav(['MARKETING_EDITOR'], channels)[1].children ?? [];
+    // Nothing is read yet, or nobody is connected: no network is offered.
+    expect(chats().map((child) => child.to)).toEqual(['/dms', '/dms/comments']);
+    const open = chats([
+      { platform: 'X', enabled: true, unread: 0 },
+      { platform: 'INSTAGRAM', enabled: true, unread: 3 },
+      { platform: 'FACEBOOK', enabled: false, unread: 9 },
+    ]);
+    expect(open.map((child) => child.to)).toEqual(['/dms', '/dms/instagram', '/dms/x', '/dms/comments']);
+    expect(open[1].badge).toEqual({ count: 3, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' });
+    expect(open[2].badge?.count).toBe(0);
   });
 
   it('has no Move leads tool: it is one of the CRM portal’s tools', () => {

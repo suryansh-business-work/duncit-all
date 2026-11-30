@@ -1,4 +1,4 @@
-import type { InboxChannel, SocialInboxItemKind, SocialWindowState } from './dm.queries';
+import type { InboxChannel, SocialInboxItemKind } from './dm.queries';
 import type { SocialInboxStatus, SocialInboxView } from './queries';
 import type { SocialPlatform } from '../social-accounts-page/queries';
 
@@ -39,29 +39,19 @@ export const inboxViewOf = (params: URLSearchParams): SocialInboxView => {
  * (social.window.ts) is the truth and checks every send; this mirrors it for
  * the New message counter, before a conversation (and its max_length) is open.
  */
-export const DM_MAX_LENGTH = { INSTAGRAM: 1000, FACEBOOK: 2000 } as const satisfies Partial<Record<SocialPlatform, number>>;
+export const DM_MAX_LENGTH = { INSTAGRAM: 1000, FACEBOOK: 2000, X: 10_000 } as const satisfies Partial<Record<SocialPlatform, number>>;
 
 /** The longest reply a network takes; what to show while the capabilities are loading. */
 export const FALLBACK_REPLY_MAX = 280;
 
-/** The channel tabs, in tab order: everything, DMs, comments, Threads replies. */
-export const INBOX_CHANNELS: readonly InboxChannel[] = ['all', 'dms', 'comments', 'threads'];
+/** The channel tabs, in tab order: everything, comments, Threads replies. */
+export const INBOX_CHANNELS: readonly InboxChannel[] = ['all', 'comments', 'threads'];
 
 export const INBOX_CHANNEL_LABEL: Record<InboxChannel, string> = {
   all: 'marketing.inbox.channelAll',
-  dms: 'marketing.inbox.channelDms',
   comments: 'marketing.inbox.channelComments',
   threads: 'marketing.inbox.channelThreads',
 };
-
-/** Meta's messaging window, as a conversation shows it. */
-export const WINDOW_LABEL: Record<SocialWindowState, string> = {
-  OPEN: 'marketing.inbox.windowOpen',
-  HUMAN_AGENT: 'marketing.inbox.windowHumanAgent',
-  CLOSED: 'marketing.inbox.windowClosed',
-};
-
-export const WINDOW_COLORS = { OPEN: 'success', HUMAN_AGENT: 'warning', CLOSED: 'default' } as const;
 
 /** What a row of the All tab is. */
 export const ITEM_KIND_LABEL: Record<SocialInboxItemKind, string> = {

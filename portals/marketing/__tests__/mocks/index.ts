@@ -23,6 +23,7 @@ export * from './agents.mock';
 export * from './outreach.mock';
 export * from './inbox.mock';
 export * from './dm.mock';
+export * from './chats.mock';
 export * from './analytics.mock';
 export * from './podPromo.mock';
 export * from './auto-reply.mock';

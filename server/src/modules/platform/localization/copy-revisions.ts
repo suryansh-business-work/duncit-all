@@ -517,6 +517,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // A social network can now have several apps, so "one app per network" is no longer true.
   "marketing.integrations.subtitle": [
     "One app per network. Add each app’s ID and secret here, test the connection, then connect accounts under Social media › Accounts.",
+    "Add each network’s app ID and secret here, test the connection, then connect accounts under Social media › Accounts.",
   ],
   // Employees can now ask for a salary-account change themselves (Employee › Bank account).
   "hrEmployee.self.bankHint": ["To change your bank details, contact HR."],
@@ -557,5 +558,12 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   ],
   "marketing.socialSettings.linkDmsToLeadsHint": [
     "When someone in Instagram Leads or a Sequence writes in, the lead is marked Replied and its sequence stops.",
+  ],
+  // The connected accounts moved from Social media to Settings.
+  "marketing.integrations.multipleApps": [
+    "Need accounts from another business or brand? Add another entry here with that app’s keys and test it. Social media › Accounts then asks which app to connect through, and those accounts post and message through that app.",
+  ],
+  "marketing.inbox.newMessageNoAccounts": [
+    "No connected Instagram or Facebook account can send messages yet. Connect one, or reconnect it to grant messaging, under Social media › Accounts.",
   ],
 };

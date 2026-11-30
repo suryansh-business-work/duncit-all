@@ -6,6 +6,7 @@ import {
   flattenCatalogue,
   MARKETING_AUDIENCE_BUNDLE,
   MARKETING_BUNDLE,
+  MARKETING_CHATS_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   TECH_BUNDLE,
 } from '@duncit/app-settings';
@@ -26,6 +27,7 @@ mountPortal({
     ...flattenCatalogue(MARKETING_BUNDLE),
     ...flattenCatalogue(MARKETING_AUDIENCE_BUNDLE),
     ...flattenCatalogue(MARKETING_SOCIAL_GUIDE_BUNDLE),
+    ...flattenCatalogue(MARKETING_CHATS_BUNDLE),
     // Contacts is the Analytics console's Contacts page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
     // Settings › Integrations edits this console's keys with the Tech console's

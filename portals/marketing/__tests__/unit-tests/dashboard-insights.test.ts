@@ -69,7 +69,7 @@ describe('buildInsights', () => {
 
   it.each([
     ['failedPosts', { social: { failed: 2 } }, '/publish/calendar'],
-    ['accountsAttention', { social: { attention: 1 } }, '/social/accounts'],
+    ['accountsAttention', { social: { attention: 1 } }, '/settings/social-accounts'],
     ['campaignsFailed', { campaigns: { failed: 3 } }, '/campaigns/email'],
   ] as const)('flags %s as urgent, with its count and where to fix it', (id, changes, to) => {
     const count = Object.values(Object.values(changes)[0])[0];
@@ -83,9 +83,9 @@ describe('buildInsights', () => {
   });
 
   it.each([
-    ['inboxFlagged', { flagged: 4 }, '/social/inbox?channel=all&view=FLAGGED'],
-    ['inboxUnassigned', { unassigned: 2 }, '/social/inbox?channel=all&view=UNASSIGNED'],
-    ['inboxMine', { mine: 1 }, '/social/inbox?channel=all&view=MINE'],
+    ['inboxFlagged', { flagged: 4 }, '/dms/comments?channel=all&view=FLAGGED'],
+    ['inboxUnassigned', { unassigned: 2 }, '/dms/comments?channel=all&view=UNASSIGNED'],
+    ['inboxMine', { mine: 1 }, '/dms/comments?channel=all&view=MINE'],
   ] as const)('opens the Inbox on the slice behind %s', (id, inbox, to) => {
     const insight = only(boardWith({ inbox: { open: 9, ...inbox } }));
     expect(insight).toMatchObject({ id, severity: 'warning', to });
@@ -96,7 +96,7 @@ describe('buildInsights', () => {
       id: 'connectAccount',
       severity: 'info',
       vars: {},
-      to: '/social/accounts',
+      to: '/settings/social-accounts',
     });
     expect(only(boardWith({ social: { upcoming: 0 } }))).toEqual({
       id: 'nothingScheduled',

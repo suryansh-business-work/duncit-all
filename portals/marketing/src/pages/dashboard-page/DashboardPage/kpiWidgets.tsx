@@ -9,6 +9,7 @@ import type { DashboardWidget } from '@duncit/dashboard';
 import type { useTranslation } from '@duncit/app-settings';
 import { formatINR } from '@duncit/utils';
 import KpiCard from '../KpiCard';
+import { DASHBOARD_LINKS } from '../links';
 import type { MarketingDashboard } from '../queries';
 
 interface KpiDeps {
@@ -104,7 +105,7 @@ export function buildKpiWidgets({ board, t, go }: Readonly<KpiDeps>): DashboardW
         value={n(social.connected)}
         hint={accountsHint(social, t)}
         icon={<ShareIcon />}
-        onOpen={go('/social/accounts')}
+        onOpen={go(DASHBOARD_LINKS.accounts)}
       />,
       4,
     ),
@@ -117,7 +118,7 @@ export function buildKpiWidgets({ board, t, go }: Readonly<KpiDeps>): DashboardW
         value={n(social.engagement)}
         hint={t('marketing.dashboard.postsAndViews', { vars: { posts: n(social.posts), views: n(social.views) } })}
         icon={<FavoriteIcon />}
-        onOpen={go('/social/accounts')}
+        onOpen={go(DASHBOARD_LINKS.accounts)}
       />,
       4,
     ),

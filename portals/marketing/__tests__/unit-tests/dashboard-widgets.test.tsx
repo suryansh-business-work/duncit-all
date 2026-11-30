@@ -50,7 +50,8 @@ const renderDashboard = (mocks = [marketingDashboardMock()]) =>
       <>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/publish/calendar" element={<Where />} />
-        <Route path="/social/inbox" element={<Where />} />
+        <Route path="/dms/comments" element={<Where />} />
+        <Route path="/dms" element={<Where />} />
         <Route path="/approvals" element={<Where />} />
         <Route path="/activity" element={<Where />} />
         <Route path="/analytics/overview" element={<Where />} />
@@ -143,13 +144,13 @@ describe('Dashboard › Inbox workload', () => {
     expect(within(card).getByTestId('dashboard-inbox-MINE')).toHaveTextContent('Mine2');
     expect(within(card).getByTestId('dashboard-inbox-DMS')).toHaveTextContent('Open DMs6');
     fireEvent.click(within(card).getByTestId('dashboard-inbox-UNASSIGNED'));
-    expect(await where()).toBe('/social/inbox?channel=all&view=UNASSIGNED');
+    expect(await where()).toBe('/dms/comments?channel=all&view=UNASSIGNED');
   });
 
   it('opens the open DMs on the DMs tab', async () => {
     renderDashboard();
     fireEvent.click(await screen.findByTestId('dashboard-inbox-DMS'));
-    expect(await where()).toBe('/social/inbox?channel=dms&view=OPEN');
+    expect(await where()).toBe('/dms');
   });
 
   it('says the Inbox is clear instead of drawing empty bars', async () => {

@@ -1,10 +1,12 @@
 import type { AppNavItem } from '@duncit/shell';
+import { COMMENTS_PATH, DM_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
+import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 
 /**
- * The sidebar, grouped by what a marketer is doing: connecting networks,
+ * The sidebar, grouped by what a marketer is doing: answering people,
  * planning what goes out, reaching leads, running campaigns and their channels,
- * ads, the link tools, reading results, the keys it all runs on, and the
- * occasion looks at the bottom.
+ * ads, the link tools, reading results, the accounts and keys it all runs on,
+ * and the occasion looks at the bottom.
  *
  * Every label is the shared catalogue's key; the shell always renders
  * `labelKey`, so the key stands in for the required `label` rather than
@@ -22,10 +24,30 @@ const OVERVIEW = group('shell.nav.overview', 'dashboard', [
   leaf('shell.nav.activity', '/activity', 'timeline'),
 ]);
 
-const SOCIAL = group('shell.nav.socialMedia', 'hub', [
-  leaf('shell.nav.accounts', '/social/accounts', 'hub'),
-  leaf('shell.nav.inbox', '/social/inbox', 'forum'),
-]);
+/** The networks whose API gives Duncit direct messages, in the order the sidebar lists them. */
+const DM_LEAVES: readonly { platform: SocialChatNavChannel['platform']; item: AppNavItem }[] = [
+  { platform: 'INSTAGRAM', item: leaf('shell.nav.dmInstagram', dmPath('INSTAGRAM'), 'forum') },
+  { platform: 'FACEBOOK', item: leaf('shell.nav.dmFacebook', dmPath('FACEBOOK'), 'forum') },
+  { platform: 'X', item: leaf('shell.nav.dmX', dmPath('X'), 'forum') },
+];
+
+/** Every network's messages, one chat page per network, then the comments on posts. */
+const directMessages = (networks: readonly AppNavItem[]): AppNavItem =>
+  group('shell.nav.directMessages', 'forum', [
+    leaf('shell.nav.dmAll', DM_PATH, 'hub'),
+    ...networks,
+    leaf('shell.nav.dmComments', COMMENTS_PATH, 'forum'),
+  ]);
+
+const DIRECT_MESSAGES = directMessages(DM_LEAVES.map(({ item }) => item));
+
+/** The chats this team can open: a network is listed only once an account on it is connected and may message. */
+function openNetworks(channels: readonly SocialChatNavChannel[]): AppNavItem[] {
+  return DM_LEAVES.flatMap(({ platform, item }) => {
+    const channel = channels.find((one) => one.platform === platform);
+    return channel?.enabled ? [{ ...item, badge: { count: channel.unread, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' } }] : [];
+  });
+}
 
 // The calendar of every post, then the pods promoted on it automatically.
 const PUBLISHING = group('shell.nav.publishing', 'calendar', [
@@ -81,19 +103,20 @@ const ANALYTICS = group('shell.nav.analytics', 'analytics', [
   leaf('shell.nav.memberContacts', '/analytics/contacts', 'contacts'),
 ]);
 
-const SETTINGS = group('shell.nav.settings', 'settings', [leaf('shell.nav.integrations', '/settings/integrations', 'tune')]);
+const INTEGRATIONS = leaf('shell.nav.integrations', INTEGRATIONS_PATH, 'tune');
+const SETTINGS = group('shell.nav.settings', 'settings', [leaf('shell.nav.socialAccounts', SOCIAL_ACCOUNTS_PATH, 'hub'), INTEGRATIONS]);
 
 // The festive look every Duncit app wears: an app-wide switch, not a campaign.
 const OCCASIONS = leaf('shell.nav.occasions', '/occasions', 'celebration');
 
-/** The roles that reach Settings and Approvals — keys, app credentials and decisions are a manager's. */
+/** The roles that reach Integrations and Approvals — keys, app credentials and decisions are a manager's. */
 const MANAGER_ROLES = new Set(['SUPER_ADMIN', 'MARKETING_MANAGER']);
 const APPROVALS_PATH = '/approvals';
 
 /** The full sidebar, as a marketing manager sees it. */
 export const MARKETING_NAV: readonly AppNavItem[] = [
   OVERVIEW,
-  SOCIAL,
+  DIRECT_MESSAGES,
   PUBLISHING,
   CREATE,
   OUTREACH,
@@ -106,11 +129,24 @@ export const MARKETING_NAV: readonly AppNavItem[] = [
   OCCASIONS,
 ];
 
-/** The sidebar for one person: sections their roles cannot act on are left out, not greyed. */
-export function buildNav(roles: readonly string[]): AppNavItem[] {
-  if (roles.some((role) => MANAGER_ROLES.has(role))) return [...MARKETING_NAV];
-  // An editor's sends wait on a manager, so the queue of decisions is not theirs to open.
-  return MARKETING_NAV.filter((item) => item !== SETTINGS).map((item) =>
-    item === OVERVIEW ? { ...item, children: item.children?.filter((child) => child.to !== APPROVALS_PATH) } : item,
-  );
+const without = (item: AppNavItem, path: string): AppNavItem => ({ ...item, children: item.children?.filter((child) => child.to !== path) });
+
+/** One section as an editor sees it: their sends wait on a manager, and the keys are a manager's. */
+function forEditor(item: AppNavItem): AppNavItem {
+  if (item === OVERVIEW) return without(item, APPROVALS_PATH);
+  return item === SETTINGS ? without(item, INTEGRATIONS_PATH) : item;
+}
+
+/**
+ * The sidebar for one person: what their roles cannot act on is left out, not
+ * greyed, and a network's chat is listed only while it can be opened
+ * (`channels`, none until they are read).
+ */
+export function buildNav(roles: readonly string[], channels: readonly SocialChatNavChannel[] = []): AppNavItem[] {
+  const manager = roles.some((role) => MANAGER_ROLES.has(role));
+  const chats = directMessages(openNetworks(channels));
+  return MARKETING_NAV.map((item) => {
+    if (item === DIRECT_MESSAGES) return chats;
+    return manager ? item : forEditor(item);
+  });
 }

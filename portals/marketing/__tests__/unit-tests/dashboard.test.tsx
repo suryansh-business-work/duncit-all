@@ -37,7 +37,7 @@ const renderDashboard = (mocks = [marketingDashboardMock()]) =>
         <Route path="/campaigns/email" element={<div>campaigns-page</div>} />
         <Route path="/ads-approvals" element={<div>ads-approvals</div>} />
         <Route path="/live-ads" element={<div>live-ads</div>} />
-        <Route path="/social/accounts" element={<div>accounts-page</div>} />
+        <Route path="/settings/social-accounts" element={<div>accounts-page</div>} />
         <Route path="/publish/calendar" element={<div>calendar-page</div>} />
       </>
     ),

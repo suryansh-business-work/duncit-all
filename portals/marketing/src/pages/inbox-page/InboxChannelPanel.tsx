@@ -1,11 +1,12 @@
 import type { ReactNode, RefObject } from 'react';
+import { useNavigate } from 'react-router';
 import { useApolloClient } from '@apollo/client/react';
 import { notify } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
+import { dmPath } from '../../lib/routes';
 import InboxAllTable from './all/InboxAllTable';
 import { COMMENT_CHANNEL } from './copy';
 import type { InboxChannel, SocialInboxItem } from './dm.queries';
-import ConversationTable from './dms/ConversationTable';
 import InboxTable from './InboxTable';
 import { SOCIAL_INBOX_COMMENT, type InboxAccount, type InboxComment, type SocialInboxView } from './queries';
 
@@ -14,19 +15,19 @@ interface Props {
   view: SocialInboxView;
   accounts: readonly InboxAccount[];
   onOpenComment: (comment: InboxComment) => void;
-  onOpenConversation: (id: string) => void;
   refetchRef: RefObject<(() => void) | null>;
   toolbarActions: ReactNode;
 }
 
-/** The queue for the tab the URL names: everything, DMs, comments, or Threads replies. */
-export default function InboxChannelPanel({ channel, view, accounts, onOpenComment, onOpenConversation, refetchRef, toolbarActions }: Readonly<Props>) {
+/** The queue for the tab the URL names: everything, comments, or Threads replies. */
+export default function InboxChannelPanel({ channel, view, accounts, onOpenComment, refetchRef, toolbarActions }: Readonly<Props>) {
   const client = useApolloClient();
+  const navigate = useNavigate();
 
-  // A row of the All tab is a conversation (opened by id) or a comment (read in full, then opened in its drawer).
+  // A row of the All tab is a conversation (opened in its network's chat) or a comment (read in full, then opened in its drawer).
   const openItem = (item: SocialInboxItem) => {
     if (item.kind === 'DM') {
-      onOpenConversation(item.id);
+      navigate(dmPath(item.platform, item.id));
       return;
     }
     client.query<{ socialInboxComment: InboxComment }>({ query: SOCIAL_INBOX_COMMENT, variables: { id: item.id }, fetchPolicy: 'network-only' }).then(
@@ -38,9 +39,6 @@ export default function InboxChannelPanel({ channel, view, accounts, onOpenComme
   };
 
   if (channel === 'all') return <InboxAllTable view={view} onOpen={openItem} refetchRef={refetchRef} toolbarActions={toolbarActions} />;
-  if (channel === 'dms') {
-    return <ConversationTable view={view} accounts={accounts} onOpen={(row) => onOpenConversation(row.id)} refetchRef={refetchRef} toolbarActions={toolbarActions} />;
-  }
   return (
     <InboxTable view={view} channel={COMMENT_CHANNEL[channel]} accounts={accounts} onOpen={onOpenComment} refetchRef={refetchRef} toolbarActions={toolbarActions} />
   );

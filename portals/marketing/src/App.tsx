@@ -26,6 +26,8 @@ import SocialAccountsPage from './pages/social-accounts-page';
 import SocialCalendarPage from './pages/social-calendar-page';
 import PodPromosPage from './pages/pod-promos-page';
 import InboxPage from './pages/inbox-page';
+import DmOverviewPage from './pages/direct-messages/overview';
+import DmChatPage from './pages/direct-messages/chat';
 import OutreachPage from './pages/outreach-page';
 import AgentsPage from './pages/agents-page';
 import OccasionsPage from './pages/occasions-page';
@@ -46,12 +48,14 @@ import MediaLibraryPage from './pages/media-library-page';
 import AppShell from './components/AppShell';
 import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
+import InboxRedirect from './components/InboxRedirect';
+import { COMMENTS_PATH, DM_PATH, SOCIAL_ACCOUNTS_PATH } from './lib/routes';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> });
 
 /**
- * The route table. Pages live under the section that owns them (Social,
+ * The route table. Pages live under the section that owns them (Direct messages,
  * Publishing, Outreach, Campaigns, Analytics, Settings); the old flat addresses
  * redirect, query string included, so bookmarks and the OAuth callback keep
  * landing.
@@ -67,10 +71,15 @@ export default function App() {
         <Route path="/tasks" element={authed(<TasksPage />)} />
         <Route path="/approvals" element={authed(<ApprovalsPage />)} />
         <Route path="/activity" element={authed(<ActivityPage />)} />
-        {/* Social media */}
-        <Route path="/social/accounts" element={authed(<SocialAccountsPage />)} />
-        <Route path="/social/inbox" element={authed(<InboxPage />)} />
-        <Route path="/social-accounts" element={<Redirect to="/social/accounts" />} />
+        {/* Direct messages: every network, one network's chat, and the comments on posts */}
+        <Route path={DM_PATH} element={authed(<DmOverviewPage />)} />
+        <Route path={COMMENTS_PATH} element={authed(<InboxPage />)} />
+        <Route path={`${DM_PATH}/:network`} element={authed(<DmChatPage />)} />
+        <Route path="/social/inbox" element={<InboxRedirect />} />
+        {/* Social accounts moved to Settings; the OAuth callback still lands on the old address */}
+        <Route path={SOCIAL_ACCOUNTS_PATH} element={authed(<SocialAccountsPage />)} />
+        <Route path="/social/accounts" element={<Redirect to={SOCIAL_ACCOUNTS_PATH} />} />
+        <Route path="/social-accounts" element={<Redirect to={SOCIAL_ACCOUNTS_PATH} />} />
         {/* Publishing */}
         <Route path="/publish/calendar" element={authed(<SocialCalendarPage />)} />
         <Route path="/publish/pod-promos" element={authed(<PodPromosPage />)} />

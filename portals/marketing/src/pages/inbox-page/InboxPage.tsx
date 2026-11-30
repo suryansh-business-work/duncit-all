@@ -2,7 +2,6 @@ import { useCallback, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack } from '@mui/material';
-import AddCommentOutlinedIcon from '@mui/icons-material/AddCommentOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { PageHeader, type PortalTourStep } from '@duncit/ui';
@@ -12,11 +11,9 @@ import type { Translate } from '@duncit/shell';
 import RunsGuide from '../activity-page/RunsGuide';
 import { INBOX_CHANNELS, INBOX_CHANNEL_LABEL, inboxViewOf } from './copy';
 import type { InboxChannel } from './dm.queries';
-import ConversationDrawer from './dms/ConversationDrawer';
 import InboxChannelPanel from './InboxChannelPanel';
 import InboxSummaryCards from './InboxSummaryCards';
 import InboxDrawer from './drawer/InboxDrawer';
-import { NewMessageDialog } from './new-message-form';
 import { SOCIAL_INBOX_SETUP, type InboxAccount, type InboxComment, type SocialReplyCapability } from './queries';
 
 const TOUR_ID = 'marketing.inbox';
@@ -31,13 +28,12 @@ const tourSteps = (t: Translate): PortalTourStep[] => [
 const channelTabs = (t: Translate): DuncitTabItem<InboxChannel>[] => INBOX_CHANNELS.map((value) => ({ value, label: t(INBOX_CHANNEL_LABEL[value]) }));
 
 /**
- * Marketing → Social → Inbox: every comment, Threads reply and direct message
- * from every connected account, worked as one queue. `?channel=` picks the
- * tab (all, dms, comments, threads); `?view=FLAGGED` (OPEN, UNASSIGNED, MINE)
- * pins the slice a card opens — everything otherwise. The Flagged view is the
- * AI review the Monitoring tab shows, so the two read the same verdicts.
- * New message writes to someone by their ID or @username (only a person who
- * wrote first, inside Meta's window) and opens the conversation it went into.
+ * Direct messages → Comments: every comment and Threads reply from every
+ * connected account, worked as one queue; the All tab lists the DMs beside
+ * them and opens each in its network's chat. `?channel=` picks the tab (all,
+ * comments, threads); `?view=FLAGGED` (OPEN, UNASSIGNED, MINE) pins the slice
+ * a card opens — everything otherwise. The Flagged view is the AI review the
+ * Monitoring tab shows, so the two read the same verdicts.
  */
 export default function InboxPage() {
   const { t } = useTranslation();
@@ -45,8 +41,6 @@ export default function InboxPage() {
   const view = inboxViewOf(params);
   const tabs = useTabParam<InboxChannel>({ items: channelTabs(t), fallback: 'all', param: 'channel' });
   const [openComment, setOpenComment] = useState<InboxComment | null>(null);
-  const [openConversation, setOpenConversation] = useState<string | null>(null);
-  const [composing, setComposing] = useState(false);
   const tableRefetch = useRef<(() => void) | null>(null);
   const cardsRefetch = useRef<(() => void) | null>(null);
   const { data, error } = useQuery<{ socialAccounts: InboxAccount[]; socialReplyCapabilities: SocialReplyCapability[] }>(SOCIAL_INBOX_SETUP);
@@ -58,14 +52,6 @@ export default function InboxPage() {
   const commentChanged = useCallback(
     (comment: InboxComment) => {
       setOpenComment(comment);
-      refresh();
-    },
-    [refresh]
-  );
-  const messageSent = useCallback(
-    (conversationId: string) => {
-      setComposing(false);
-      setOpenConversation(conversationId);
       refresh();
     },
     [refresh]
@@ -83,18 +69,10 @@ export default function InboxPage() {
 
   return (
     <Stack spacing={2} sx={{ p: 2 }} data-testid="inbox-page">
-      <PageHeader
-        title={t('marketing.inbox.title')}
-        subtitle={t('marketing.inbox.unifiedSubtitle')}
-        actions={
-          <DuncitButton variant="contained" startIcon={<AddCommentOutlinedIcon />} onClick={() => setComposing(true)} disabled={!data} data-testid="inbox-new-message">
-            {t('marketing.inbox.newMessage')}
-          </DuncitButton>
-        }
-      />
+      <PageHeader title={t('marketing.chats.commentsTitle')} subtitle={t('marketing.chats.commentsSubtitle')} />
       <RunsGuide
         id={TOUR_ID}
-        summary={t('marketing.inbox.unifiedIntroSummary')}
+        summary={t('marketing.chats.commentsIntroSummary')}
         steps={[t('marketing.inbox.unifiedIntroStep1'), t('marketing.inbox.unifiedIntroStep2'), t('marketing.inbox.unifiedIntroStep3')]}
         tour={tourSteps(t)}
       />
@@ -107,7 +85,6 @@ export default function InboxPage() {
           view={view}
           accounts={data?.socialAccounts ?? NO_ACCOUNTS}
           onOpenComment={setOpenComment}
-          onOpenConversation={setOpenConversation}
           refetchRef={tableRefetch}
           toolbarActions={toggle}
         />
@@ -118,9 +95,6 @@ export default function InboxPage() {
         onClose={() => setOpenComment(null)}
         onChanged={commentChanged}
       />
-      <ConversationDrawer conversationId={openConversation} onClose={() => setOpenConversation(null)} onChanged={refresh} />
-      {/* New message opens only once the accounts it can send from are read. */}
-      {composing && data && <NewMessageDialog accounts={data.socialAccounts} onClose={() => setComposing(false)} onSent={messageSent} />}
     </Stack>
   );
 }

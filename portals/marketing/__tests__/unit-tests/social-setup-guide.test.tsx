@@ -97,7 +97,7 @@ describe('the setup prompt', () => {
     expect(prompt).toContain('- Developer console: https://console.test/apps');
     expect(prompt).toContain('- Official guide: https://docs.test/threads');
     expect(prompt).toContain(`${ORIGIN}/settings/integrations?selectedtab=SOCIAL_THREADS`);
-    expect(prompt).toContain(`(where accounts are connected): ${ORIGIN}/social/accounts\n`);
+    expect(prompt).toContain(`(where accounts are connected): ${ORIGIN}/settings/social-accounts\n`);
     expect(prompt).toContain('- OAuth redirect (callback) URL: https://server.duncit.test/social/callback\n');
     expect(prompt).toContain('- App domain: server.duncit.test\n');
     expect(prompt).toContain('- Permissions: threads_basic, threads_content_publish\n');
@@ -120,7 +120,7 @@ describe('the setup prompt', () => {
     expect(prompt).toContain('- Webhook callback URL: https://server.duncit.test/social/webhook');
     expect(prompt).toContain('- Webhook fields for instagram: messages, comments');
     expect(prompt).toContain('- Webhook fields for page: messages, feed');
-    expect(prompt).toContain(`- Duncit Webhooks: ${ORIGIN}/social/accounts?selectedtab=webhooks`);
+    expect(prompt).toContain(`- Duncit Webhooks: ${ORIGIN}/settings/social-accounts?selectedtab=webhooks`);
   });
 
   it.each(PLATFORMS)('%s has its own numbered steps, every rule, and no unfilled placeholder or bare key', (platform) => {
@@ -213,7 +213,7 @@ describe('the Setup guide sidebar', () => {
     await waitFor(() => expect(mocks.notify).toHaveBeenCalledWith('Prompt copied. Paste it into Claude Cowork.', 'success'));
     const copied: string = mocks.copyToClipboard.mock.calls[0][0];
     expect(screen.getByTestId('social-guide-prompt').textContent).toBe(copied);
-    expect(copied).toContain(`${globalThis.location.origin}/social/accounts`);
+    expect(copied).toContain(`${globalThis.location.origin}/settings/social-accounts`);
   });
 
   it('never claims a copy the clipboard refused', async () => {

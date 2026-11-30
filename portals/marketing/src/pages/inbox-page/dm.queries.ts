@@ -2,9 +2,11 @@ import { gql } from '@apollo/client';
 import type { SocialPlatform, SocialSentiment, SocialSeverity } from '../social-accounts-page/queries';
 import type { SocialInboxStatus } from './queries';
 
-/** The Inbox's channel tabs, as the `?channel=` URL names them. */
-export type InboxChannel = 'all' | 'dms' | 'comments' | 'threads';
+/** The Comments page's channel tabs, as the `?channel=` URL names them. */
+export type InboxChannel = 'all' | 'comments' | 'threads';
 export type SocialWindowState = 'OPEN' | 'HUMAN_AGENT' | 'CLOSED';
+/** What the AI read a chat as; its 0-100 score sits beside it. */
+export type SocialChatLabel = 'HOT_LEAD' | 'INTERESTED' | 'SUPPORT' | 'COMPLAINT' | 'GENERAL' | 'SPAM';
 export type SocialInboxItemKind = 'COMMENT' | 'THREADS_REPLY' | 'DM';
 
 export interface SocialConversation {
@@ -23,6 +25,10 @@ export interface SocialConversation {
   assigned_name: string | null;
   ai_sentiment: SocialSentiment | null;
   ai_severity: SocialSeverity | null;
+  chat_score: number | null;
+  chat_label: SocialChatLabel | null;
+  chat_score_reason: string;
+  chat_scored_at: string | null;
   opted_out: boolean;
   ig_lead_id: string | null;
   marketing_lead_id: string | null;
@@ -30,17 +36,31 @@ export interface SocialConversation {
   window_closes_at: string | null;
 }
 
+/** A tracked duncit.com link in a message we sent, and how often it was opened. */
+export interface SocialChatLink {
+  id: string;
+  url: string;
+  short_url: string;
+  clicks: number;
+  last_clicked_at: string | null;
+}
+
 export interface SocialMessage {
   id: string;
   direction: 'IN' | 'OUT';
   text: string;
-  attachments: { type: string; url: string }[];
+  attachments: { type: string; url: string; name: string }[];
   sent_at: string | null;
   status: 'RECEIVED' | 'SENT' | 'FAILED';
   error: string;
   sent_by_name: string;
   automated: boolean;
   tag: string;
+  location: { latitude: number; longitude: number; label: string } | null;
+  links: SocialChatLink[];
+  /** When our copy was deleted on the network; the words are gone from here too. */
+  deleted_at: string | null;
+  can_delete: boolean;
 }
 
 export interface SocialConversationThread {
@@ -87,6 +107,10 @@ const CONVERSATION_FIELDS = gql`
     assigned_name
     ai_sentiment
     ai_severity
+    chat_score
+    chat_label
+    chat_score_reason
+    chat_scored_at
     opted_out
     ig_lead_id
     marketing_lead_id
@@ -107,6 +131,7 @@ const THREAD_FIELDS = gql`
       attachments {
         type
         url
+        name
       }
       sent_at
       status
@@ -114,6 +139,20 @@ const THREAD_FIELDS = gql`
       sent_by_name
       automated
       tag
+      location {
+        latitude
+        longitude
+        label
+      }
+      links {
+        id
+        url
+        short_url
+        clicks
+        last_clicked_at
+      }
+      deleted_at
+      can_delete
     }
     missing_permission
     max_length
@@ -189,9 +228,29 @@ export const MARK_SOCIAL_CONVERSATION_READ = gql`
   ${THREAD_FIELDS}
 `;
 
-export const SEND_SOCIAL_MESSAGE = gql`
-  mutation SendSocialMessage($id: ID!, $text: String!) {
-    sendSocialMessage(id: $id, text: $text) {
+/** Words, a file, a place, or any of them together, into a chat. */
+export const SEND_SOCIAL_CHAT_MESSAGE = gql`
+  mutation SendSocialChatMessage($input: SendSocialChatMessageInput!) {
+    sendSocialChatMessage(input: $input) {
+      ...ConversationThreadFields
+    }
+  }
+  ${THREAD_FIELDS}
+`;
+
+/** Only on a network whose API lets a sent message be deleted (X). */
+export const DELETE_SOCIAL_MESSAGE = gql`
+  mutation DeleteSocialMessage($id: ID!) {
+    deleteSocialMessage(id: $id) {
+      ...ConversationThreadFields
+    }
+  }
+  ${THREAD_FIELDS}
+`;
+
+export const SCORE_SOCIAL_CONVERSATION = gql`
+  mutation ScoreSocialConversation($id: ID!) {
+    scoreSocialConversation(id: $id) {
       ...ConversationThreadFields
     }
   }

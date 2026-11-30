@@ -74,6 +74,8 @@ import { STATUS_BUNDLE } from './bundles/status';
 import { MARKETING_BUNDLE } from './bundles/marketing';
 import { MARKETING_AUDIENCE_BUNDLE } from './bundles/marketing-audience';
 import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
+import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
+import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
 import { CLUB_FORM_BUNDLE } from './bundles/club-form';
@@ -156,6 +158,8 @@ export {
   MARKETING_BUNDLE,
   MARKETING_AUDIENCE_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
+  MARKETING_CHATS_BUNDLE,
+  SOCIAL_CHATS_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
   CLUB_FORM_BUNDLE,
@@ -329,6 +333,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketing: MARKETING_BUNDLE,
   marketingAudience: MARKETING_AUDIENCE_BUNDLE,
   marketingSocialGuide: MARKETING_SOCIAL_GUIDE_BUNDLE,
+  marketingChats: MARKETING_CHATS_BUNDLE,
+  socialChats: SOCIAL_CHATS_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,
   clubForm: CLUB_FORM_BUNDLE,

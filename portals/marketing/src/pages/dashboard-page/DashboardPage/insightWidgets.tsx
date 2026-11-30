@@ -20,7 +20,7 @@ interface Deps {
 /** The Inbox's own All-tab cards, opening the same slices, then the DMs on their tab. */
 export const inboxRows = (inbox: MarketingDashboard['inbox'], t: Translate): WorkloadRow[] => [
   ...INBOX_CARDS.map((card) => ({ key: card.view, label: t(card.label), count: inbox[card.field], to: inboxPath(card.view) })),
-  { key: 'DMS', label: t('marketing.dashboard.inboxOpenDms'), count: inbox.open_dms, to: inboxPath('OPEN', 'dms') },
+  { key: 'DMS', label: t('marketing.dashboard.inboxOpenDms'), count: inbox.open_dms, to: DASHBOARD_LINKS.directMessages },
 ];
 
 /** Posts in the order they move: waiting for a yes, queued, out, and the ones that did not make it. */

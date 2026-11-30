@@ -62,6 +62,7 @@ export const releaseRow = (over: Partial<StoreReleaseRow> = {}): StoreReleaseRow
 });
 
 export const releasePage = (over: Partial<StoreReleasePage> = {}): StoreReleasePage => ({
+  tracks: [],
   store: 'APP_STORE',
   rows: [releaseRow()],
   fetched_at: '2026-01-02T10:00:00.000Z',

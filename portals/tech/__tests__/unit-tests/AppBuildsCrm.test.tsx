@@ -38,12 +38,12 @@ beforeEach(() => {
 });
 
 describe('Duncit CRM builds', () => {
-  it('lists only CRM Android builds, under its own title, with no store column', async () => {
+  it('lists only CRM Android builds, under its own title, with a store column that says production is private', async () => {
     renderWithProviders(<AppBuildsPage platform="ANDROID" app="CRM" />);
     expect(await screen.findByRole('heading', { name: 'Duncit CRM Android Builds' })).toBeInTheDocument();
     expect(fetchArgs.document).toBe(APP_BUILDS_TABLE_CRM);
     expect(fetchArgs.variables).toEqual({ platform: 'ANDROID', app_env: null });
-    expect(screen.queryByRole('columnheader', { name: /Google Play/i })).toBeNull();
+    expect(await screen.findByTestId('app-builds-play-production-push')).toHaveTextContent('Private production');
   });
 
   it('creates a CRM Android build of the APK and the AAB, never for a store', async () => {
@@ -84,7 +84,7 @@ describe('Duncit CRM builds', () => {
     expect(await screen.findByRole('heading', { name: 'Duncit CRM iOS Builds' })).toBeInTheDocument();
     expect(fetchArgs.document).toBe(APP_BUILDS_TABLE_CRM);
     expect(fetchArgs.variables).toEqual({ platform: 'IOS', app_env: null });
-    expect(screen.queryByRole('columnheader', { name: /App Store/i })).toBeNull();
+    expect(await screen.findByTestId('app-builds-app-store-app_store-push')).toHaveTextContent('Custom app review');
 
     fireEvent.click(screen.getByRole('button', { name: 'Create build' }));
     const dialog = await screen.findByRole('dialog');

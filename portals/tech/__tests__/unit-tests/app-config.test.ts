@@ -27,12 +27,38 @@ describe('appConfig', () => {
   });
 });
 
+describe('the sidebar', () => {
+  it('opens on three entries, with everything it ever held still in it', async () => {
+    const { appConfig } = await import('../../src/config/app-config');
+    expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'Mobile Applications']);
+    const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
+    const kept = infrastructure && 'children' in infrastructure ? infrastructure.children.map((child) => child.label) : [];
+    expect(kept).toEqual([
+      'Maintenance', 'Feature Flags', 'Authentication', 'Table API', 'Server', 'Database', 'Domain', 'Security', 'Google Analytics',
+      'MSG91 OTP Logs', 'Rate Limiting', 'Status Reports', 'Account Deletions', 'Package Documentation', 'Package Updates',
+    ]);
+  });
+
+  it('has one entry per mobile application, saying who each is for', async () => {
+    const { appConfig } = await import('../../src/config/app-config');
+    const mobile = appConfig.nav.find((item) => item.label === 'Mobile Applications');
+    const children = mobile && 'children' in mobile ? mobile.children : [];
+    expect(children.map((child) => [child.label, child.to, 'caption' in child ? child.caption : undefined])).toEqual([
+      ['Overview', '/mobile-apps', undefined],
+      ['Duncit', '/mobile-apps/duncit', 'Public application'],
+      ['Duncit CRM', '/mobile-apps/duncit-crm', 'Organization only'],
+    ]);
+  });
+});
+
 describe('the Security group in the sidebar', () => {
   it('links the two verification pages beside SSL and Cloudflare, each named by a shipped translation key', async () => {
     const { SHELL_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
     const { appConfig } = await import('../../src/config/app-config');
     const shipped = flattenCatalogue(SHELL_BUNDLE);
-    const security = appConfig.nav.find((item) => 'labelKey' in item && item.labelKey === 'shell.nav.security');
+    const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
+    const modules = infrastructure && 'children' in infrastructure ? infrastructure.children : [];
+    const security = modules.find((item) => item.labelKey === 'shell.nav.security');
     const children = security && 'children' in security ? security.children : [];
 
     expect(children.map((child) => child.to)).toEqual([

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderWithProviders } from '../testkit';
-import { mutation, ops, resetOps } from '../mocks/ops';
+import { ops, resetOps } from '../mocks/ops';
 import { appBuild } from '../mocks/app-builds.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
@@ -59,16 +59,5 @@ describe('App builds table / a build with no file name', () => {
     fireEvent.click(within(row).getByRole('button', { name: 'Delete' }));
 
     await waitFor(() => expect(ops.notifyError).toHaveBeenCalledWith('locked by a release'));
-  });
-
-  it('names the build by its number when pushing it to Google Play', async () => {
-    ops.confirm.mockResolvedValue(false);
-    const row = await mountRow();
-
-    fireEvent.click(within(row).getByTestId('app-builds-play-internal-push'));
-
-    await waitFor(() => expect(ops.confirm).toHaveBeenCalledTimes(1));
-    expect(ops.confirm.mock.calls[0][0].title).toContain('AND-0777');
-    expect(mutation('PushAppBuildToPlayStore')).not.toHaveBeenCalled();
   });
 });

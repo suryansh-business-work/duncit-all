@@ -4,11 +4,21 @@ import { releaseBundle } from '../../googlePlay.gateway';
 import { applyPlayListing, playListingOf } from '../../googlePlayListing';
 import { getStoreListing, requirePlayListing } from '../../storeListing.service';
 import { announceRelease, releasableBuild, storedArtifactPath } from '../../releaseGuards';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import { assertConfirmed, assertReleasePolicy, releaseRecord } from '@modules/platform/mobileApp/releasePolicy';
+import { acquireReleaseLock, freeReleaseLock } from '@modules/platform/mobileApp/releaseLock';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { parseServiceAccount } from '@utils/googleServiceAccount';
 import { logs } from '@observability/log';
 
-jest.mock('../../appBuild.model', () => ({ AppBuildModel: { updateOne: jest.fn() } }));
+jest.mock('@modules/platform/mobileApp/mobileApp.audit', () => ({ recordMobileAudit: jest.fn() }));
+jest.mock('@modules/platform/mobileApp/releasePolicy', () => ({
+  assertConfirmed: jest.fn(),
+  assertReleasePolicy: jest.fn(),
+  releaseRecord: jest.fn(),
+}));
+jest.mock('@modules/platform/mobileApp/releaseLock', () => ({ acquireReleaseLock: jest.fn(), freeReleaseLock: jest.fn() }));
+jest.mock('../../appBuild.model', () => ({ AppBuildModel: { updateOne: jest.fn(), findOneAndUpdate: jest.fn() } }));
 jest.mock('../../googlePlay.gateway', () => ({ releaseBundle: jest.fn() }));
 jest.mock('../../googlePlayListing', () => ({ applyPlayListing: jest.fn(), playListingOf: jest.fn() }));
 jest.mock('../../storeListing.service', () => ({ getStoreListing: jest.fn(), requirePlayListing: jest.fn((doc) => doc) }));
@@ -75,6 +85,14 @@ describe('pushBuildToPlayStore', () => {
     (getStoreListing as jest.Mock).mockResolvedValue({});
     (playListingOf as jest.Mock).mockReturnValue(listing);
     (releaseBundle as jest.Mock).mockResolvedValue(77);
+    (assertConfirmed as jest.Mock).mockResolvedValue('');
+    (assertReleasePolicy as jest.Mock).mockResolvedValue(undefined);
+    (acquireReleaseLock as jest.Mock).mockResolvedValue(undefined);
+    (releaseRecord as jest.Mock).mockResolvedValue({ idempotency_key: '', distribution: 'PUBLIC', organizations: [], release_notes: '' });
+    (AppBuildModel.findOneAndUpdate as jest.Mock).mockImplementation(async (_filter, update) => {
+      build.play_releases.push(update.$push.play_releases);
+      return build;
+    });
   };
 
   it('records PUSHING and answers at once, then writes the outcome and tells Slack', async () => {
@@ -87,7 +105,9 @@ describe('pushBuildToPlayStore', () => {
     expect(requirePlayListing).toHaveBeenCalled();
     expect(build.play_releases).toHaveLength(1);
     expect(build.play_releases[0]).toMatchObject({ track: 'PRODUCTION', status: 'PUSHING', by: 'ops@duncit.com', finished_at: null });
-    expect(build.save).toHaveBeenCalledTimes(1);
+    expect(assertReleasePolicy).toHaveBeenCalledWith(build, 'PLAY_PRODUCTION');
+    expect(acquireReleaseLock).toHaveBeenCalledWith('DUNCIT', 'ANDROID', 'b1:play:0', expect.any(Number));
+    expect(getStoreListing).toHaveBeenCalledWith('DUNCIT', 'ANDROID');
 
     await settle();
     const [cfg, aab, track, releaseName, extras] = (releaseBundle as jest.Mock).mock.calls[0];
@@ -105,6 +125,7 @@ describe('pushBuildToPlayStore', () => {
       'play_releases.0.status': 'RELEASED', 'play_releases.0.version_code': '77', 'play_releases.0.error': '',
     });
     expect(update[1].$set['play_releases.0.finished_at']).toBeInstanceOf(Date);
+    expect(freeReleaseLock).toHaveBeenCalledWith('DUNCIT', 'ANDROID', 'b1:play:0');
     expect(announceRelease).toHaveBeenCalledWith(
       'SLACK_ANDROID_BUILDS_CHANNEL',
       ':rocket: Android v1.2.0 (B-45) is on Google Play production as version code 77 — pushed by ops@duncit.com',
@@ -123,6 +144,8 @@ describe('pushBuildToPlayStore', () => {
     expect(track).toBe('internal');
     expect(extras.applyListing).toBeUndefined();
     expect(extras.releaseNotes).toBeUndefined();
+    expect(extras.draftWhenFirst).toBe(false);
+    expect(acquireReleaseLock).not.toHaveBeenCalled();
     expect((announceRelease as jest.Mock).mock.calls[0][1]).toContain('Google Play internal testing');
   });
 
@@ -174,7 +197,7 @@ describe('pushBuildToPlayStore', () => {
     const build = buildDoc({ play_releases: [{ status: 'PUSHING', started_at: new Date() }] });
     arrange(build);
     await expect(pushBuildToPlayStore('b1', 'INTERNAL', 'u')).rejects.toMatchObject({ message: 'A push to Google Play is already in progress for B-45.' });
-    expect(build.save).not.toHaveBeenCalled();
+    expect(AppBuildModel.findOneAndUpdate).not.toHaveBeenCalled();
   });
 
   it('refuses in the request, before recording anything, when the listing is incomplete', async () => {
@@ -184,8 +207,78 @@ describe('pushBuildToPlayStore', () => {
       throw new Error('Store Listing is missing what Google Play needs: name');
     });
     await expect(pushBuildToPlayStore('b1', 'PRODUCTION', 'u')).rejects.toThrow('Store Listing is missing');
-    expect(build.save).not.toHaveBeenCalled();
+    expect(AppBuildModel.findOneAndUpdate).not.toHaveBeenCalled();
     expect(releaseBundle).not.toHaveBeenCalled();
+  });
+
+  it('refuses a second press that lost the race, and gives the lock back', async () => {
+    arrange(buildDoc());
+    (AppBuildModel.findOneAndUpdate as jest.Mock).mockResolvedValue(null);
+    await expect(pushBuildToPlayStore('b1', 'PRODUCTION', 'u')).rejects.toThrow('A push to Google Play is already in progress for B-45.');
+    expect(freeReleaseLock).toHaveBeenCalledWith('DUNCIT', 'ANDROID', 'b1:play:0');
+    expect(releaseBundle).not.toHaveBeenCalled();
+  });
+
+  it('answers with the same build when the same press arrives twice, pushing nothing', async () => {
+    const build = buildDoc({ play_releases: [{ idempotency_key: 'k-1', status: 'RELEASED', started_at: new Date() }] });
+    arrange(build);
+    (assertConfirmed as jest.Mock).mockResolvedValue('k-1');
+    await expect(pushBuildToPlayStore('b1', 'PRODUCTION', 'u', { confirm: { idempotency_key: 'k-1' } as never })).resolves.toBe(build);
+    expect(AppBuildModel.findOneAndUpdate).not.toHaveBeenCalled();
+    expect(releaseBundle).not.toHaveBeenCalled();
+  });
+
+  it('refuses in the request, before recording anything, when a release rule is broken', async () => {
+    arrange(buildDoc());
+    (assertReleasePolicy as jest.Mock).mockRejectedValue(new Error('No organization is set.'));
+    await expect(pushBuildToPlayStore('b1', 'PRODUCTION', 'u')).rejects.toThrow('No organization is set.');
+    expect(AppBuildModel.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('starts a staged rollout at the share asked for, and takes 100% as everyone', async () => {
+    arrange(buildDoc());
+    await pushBuildToPlayStore('b1', 'PRODUCTION', 'u', { rolloutPct: 20 });
+    await settle();
+    expect((releaseBundle as jest.Mock).mock.calls[0][4].userFraction).toBe(0.2);
+    arrange(buildDoc());
+    await pushBuildToPlayStore('b1', 'PRODUCTION', 'u', { rolloutPct: 100 });
+    await settle();
+    expect((releaseBundle as jest.Mock).mock.calls[1][4].userFraction).toBeUndefined();
+  });
+
+  it.each([[0], [101], [12.5]])('refuses a staged rollout of %p per cent', async (pct) => {
+    arrange(buildDoc());
+    await expect(pushBuildToPlayStore('b1', 'PRODUCTION', 'u', { rolloutPct: pct })).rejects.toThrow('from 1 to 100');
+  });
+
+  it('refuses a staged rollout on a testing track, and for Duncit CRM', async () => {
+    arrange(buildDoc());
+    await expect(pushBuildToPlayStore('b1', 'INTERNAL', 'u', { rolloutPct: 20 })).rejects.toThrow('cannot be rolled out in stages');
+    arrange(buildDoc({ app: 'CRM' }));
+    await expect(pushBuildToPlayStore('b1', 'PRODUCTION', 'u', { rolloutPct: 20 })).rejects.toThrow('Duncit CRM cannot be rolled out in stages');
+  });
+
+  it('pushes a Duncit CRM build to its own package, as a draft when it is the first, and says so', async () => {
+    const build = buildDoc({ app: 'CRM' });
+    arrange(build, { language: 'en-US', releaseNotes: '' });
+    (getRuntimeEnvValue as jest.Mock).mockImplementation(async (key: string) => {
+      const values: Record<string, string> = { GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: '{"a":1}', GOOGLE_PLAY_CRM_PACKAGE_NAME: 'com.duncit.crm', GOOGLE_PLAY_PACKAGE_NAME: 'com.duncit.app' };
+      return values[key] ?? '';
+    });
+    (releaseBundle as jest.Mock).mockImplementation(async (_c, _p, _t, _n, extras) => {
+      extras.onDraft();
+      return 9;
+    });
+    await pushBuildToPlayStore('b1', 'PRODUCTION', 'u');
+    await settle();
+    const [cfg, , , , extras] = (releaseBundle as jest.Mock).mock.calls[0];
+    expect(cfg.packageName).toBe('com.duncit.crm');
+    expect(extras.draftWhenFirst).toBe(true);
+    expect((AppBuildModel.updateOne as jest.Mock).mock.calls[0][1].$set['play_releases.0.draft']).toBe(true);
+    const [channels, text] = (announceRelease as jest.Mock).mock.calls[0];
+    expect(channels).toEqual(['SLACK_CRM_ANDROID_BUILDS_CHANNEL', 'SLACK_ANDROID_BUILDS_CHANNEL']);
+    expect(text).toContain('Duncit CRM Android v1.2.0 (B-45) is on Google Play production as a draft');
+    expect(recordMobileAudit).toHaveBeenCalledWith(expect.objectContaining({ app: 'CRM', action: 'RELEASE_FINISHED' }));
   });
 
   it('logs a failure of the background bookkeeping itself', async () => {

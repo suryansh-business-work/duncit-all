@@ -14,7 +14,8 @@ import { listCategories } from '../../ascListing.gateway';
 import { readAscConfig } from '../../iosSigning.service';
 import { logs } from '@observability/log';
 
-jest.mock('../../storeListing.model', () => ({ StoreListingModel: { findOneAndUpdate: jest.fn(), findOne: jest.fn() } }));
+jest.mock('@modules/platform/mobileApp/mobileApp.audit', () => ({ recordMobileAudit: jest.fn() }));
+jest.mock('../../storeListing.model', () => ({ StoreListingModel: { findOneAndUpdate: jest.fn(), findOne: jest.fn(), find: jest.fn() } }));
 jest.mock('../../appStoreConnect.gateway', () => ({ ascToken: jest.fn() }));
 jest.mock('../../ascListing.gateway', () => ({ listCategories: jest.fn() }));
 jest.mock('../../iosSigning.service', () => ({ readAscConfig: jest.fn() }));
@@ -23,7 +24,7 @@ jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn() } } }
 /** A listing document: plain fields plus mongoose's `set` and `save`. */
 function fakeDoc(over: Record<string, unknown> = {}) {
   const doc: Record<string, any> = {
-    locale: 'en-US', copyright: '', demo_account_required: false, ...over,
+    locale: 'en-US', copyright: '', description: '', website_screenshots: [], demo_account_required: false, ...over,
     set(field: string, value: unknown) {
       doc[field] = value;
     },
@@ -32,6 +33,7 @@ function fakeDoc(over: Record<string, unknown> = {}) {
   return doc as any;
 }
 const withDoc = (doc: unknown) => (StoreListingModel.findOneAndUpdate as jest.Mock).mockResolvedValue(doc);
+beforeEach(() => (StoreListingModel.find as jest.Mock).mockResolvedValue([]));
 const rejection = (code = 'BAD_USER_INPUT') => ({ extensions: { code } });
 
 describe('getStoreListing', () => {
@@ -73,7 +75,7 @@ describe('updateStoreListing: text fields', () => {
     expect(saved).toBe(doc);
     expect(doc).toMatchObject({ name: 'Duncit', whats_new: '5', description: '', subtitle: 'Keep', locale: 'en-US', updated_by: 'admin@duncit.com' });
     expect(doc.save).toHaveBeenCalledTimes(1);
-    expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'storeListingSaved', { by: 'admin@duncit.com' });
+    expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'storeListingSaved', { by: 'admin@duncit.com', app: 'DUNCIT', platform: '' });
   });
 
   it('keeps an existing locale', async () => {
@@ -215,7 +217,7 @@ describe('requireAppleListing', () => {
 
   it('names every empty required field, treating whitespace as empty', () => {
     expect(() => requireAppleListing({ name: '   ', demo_account_required: false } as never)).toThrow(
-      'Store Listing is missing what the App Store needs: name, description, privacy policy URL, support URL, copyright, primary category, contact email, contact phone, review contact first name, review contact last name, iPhone screenshots, iPad screenshots. Fill it in Tech → App Builds → Store Listing.'
+      'Store Listing is missing what the App Store needs: name, description, privacy policy URL, support URL, copyright, primary category, contact email, contact phone, review contact first name, review contact last name, iPhone screenshots, iPad screenshots. Fill it in Tech → Mobile Applications → Store Listing.'
     );
   });
 

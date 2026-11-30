@@ -40,7 +40,8 @@ describe('adviseIssue: what the model is told', () => {
     answer({ summary: 's' });
     await adviseIssue(issue, 'u1');
 
-    expect(StoreReleaseIssueModel.find).toHaveBeenCalledWith({ store: 'APP_STORE', _id: { $ne: 'i1' } });
+    expect(StoreReleaseIssueModel.find).toHaveBeenCalledWith({ app: { $ne: 'CRM' }, store: 'APP_STORE', _id: { $ne: 'i1' } });
+    expect(getStoreListing).toHaveBeenCalledWith('DUNCIT', 'IOS');
     const data = sentData();
     expect(data).toMatchObject({ store: 'APP_STORE', kind: 'REJECTION', version: '1.2.0', reviewer_message: 'Guideline 4.3' });
     expect(data.listing).toEqual({

@@ -296,7 +296,7 @@ describe('storeReleases(APP_STORE)', () => {
     m(listAppleReleases).mockRejectedValue(thrown);
     const page = await storeReleases('APP_STORE');
     expect(page).toMatchObject({ configured: true, error: message, rows: [], store_url: '' });
-    expect(error).toHaveBeenCalledWith('appBuild', 'appStoreReleases', { error: thrown });
+    expect(error).toHaveBeenCalledWith('appBuild', 'appStoreReleases', { app: 'DUNCIT', error: thrown });
     error.mockRestore();
   });
 });

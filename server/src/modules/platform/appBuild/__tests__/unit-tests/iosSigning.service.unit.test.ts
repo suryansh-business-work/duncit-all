@@ -21,6 +21,7 @@ import {
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 
+jest.mock('@modules/platform/mobileApp/mobileApp.audit', () => ({ recordMobileAudit: jest.fn() }));
 jest.mock('../../appBuild.model', () => ({ AppBuildModel: { findById: jest.fn() } }));
 jest.mock('../../iosSigning.model', () => ({ IosSigningModel: { findOne: jest.fn(), findById: jest.fn(), create: jest.fn() } }));
 jest.mock('../../iosSigning.crypto', () => ({ buildP12: jest.fn(), certificateTeamId: jest.fn(), newSigningRequest: jest.fn() }));

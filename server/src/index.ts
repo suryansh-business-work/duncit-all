@@ -48,6 +48,7 @@ import { startWhatsappScheduler } from '@modules/platform/whatsapp/whatsapp.sche
 import { startMeetingReminderScheduler } from '@modules/survey/meeting.reminder';
 import { startCheckoutNudgeScheduler } from '@modules/finance/payment/payment.checkoutNudge';
 import { startCoinExpiryReminderScheduler } from '@modules/finance/coin/coin.expiryReminder';
+import { startCommissionOfferScheduler } from '@modules/engagement/commissionOffer/commissionOffer.notify';
 import { startEmployeeTargetReminderScheduler } from '@modules/targets/employeeTarget/employeeTarget.reminder';
 import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
@@ -885,6 +886,9 @@ async function bootstrap() {
   startCheckoutNudgeScheduler();
   // A reminder a few days before a member's coins lapse (Loyalty > Duncit Coin).
   startCoinExpiryReminderScheduler();
+  // Loyalty commission offers: messages still owed to members, and the usage
+  // records of pods that settled or were cancelled meanwhile.
+  startCommissionOfferScheduler();
   // Month-end reminders to employees who have not reported on their monthly
   // target yet (Targets > Settings sets the window).
   startEmployeeTargetReminderScheduler();

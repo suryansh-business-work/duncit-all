@@ -43,6 +43,7 @@ import {
 } from '@modules/finance/finance/settlement.service';
 import { bookedPodMinimum } from '@modules/finance/finance/bookingMinimum';
 import { minBusinessCheck } from '@modules/finance/finance/podViability';
+import { discountForPod } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { notifyEach, type NotifyInput } from '@services/notify/notify.service';
 import { emailTranslationVars, recipientLocale } from '@services/email/email-i18n';
@@ -110,6 +111,8 @@ export async function podFinanceNow(pod: any): Promise<PodFinanceNow> {
     resolveEffectiveRates({
       hostUserId: pod.pod_hosts_id?.[0] ?? null,
       venueId: pod.venue_id ?? null,
+      // The pod's own commission offers: it settles at their reduced rates.
+      discount: discountForPod(pod),
     }),
     bookedPodMinimum(pod, peopleBooked(pod)),
   ]);
@@ -267,7 +270,7 @@ export const podCancelAt = (pod: any, leadHours: number): Date =>
 const RISK_POD_FIELDS =
   'pod_id pod_title pod_hosts_id venue_id venue_slot_id club_id pod_date_time pod_end_date_time completed_at deleted_at ' +
   'is_active pod_attendees extra_seats no_of_spots pod_type pod_amount pod_images_and_videos cancellation_risk ' +
-  'source_auto_pod_id';
+  'source_auto_pod_id commission_offers';
 
 /** An empty waterfall for the states that never ran one, so the GraphQL type
  * can stay non-null and the client never branches on a missing object. */

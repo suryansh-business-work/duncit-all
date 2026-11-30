@@ -33,6 +33,7 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   'myGiftCards',
   'myGiftCardOrders',
   'myGiftCardOrder',
+  'myCommissionOffers',
   // Hosting
   'myHostRequest',
   'myHostRequests',

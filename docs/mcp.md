@@ -30,7 +30,7 @@ finance role). Removing your MCP role ends every connection at its next call.
 
 Consoles: `admin`, `app` (member features: join a pod, profile…), `partners`,
 `pods`, `clubs`, `club-admins`, `regional-club-admin`, `venues`, `hosts`,
-`finance`, `loyalty` (Duncit Coin, virtual and printed gift cards), `employee`,
+`finance`, `loyalty` (Duncit Coin, commission offers, gift cards), `employee`,
 `hr`, `products` (partner brands), `ecomm-portal` (pet store), `crm`,
 `onboarding`, `communications`, `marketing`, `analytics`, `logs`, `tech`,
 `uploads` (every uploaded file: dashboard, folders, history, upload links,

@@ -283,6 +283,10 @@ export const financeTypeDefs = /* GraphQL */ `
     the pod paid its way (and on older releases).
     """
     funding_shortfall: Float!
+    "The commission offers this pod settled with, frozen at completion. Empty without one and on older releases."
+    commission_offers: [PodCommissionOffer!]!
+    "What those offers took off Duncit's lines. Null without one and on older releases."
+    commission_waived: CommissionWaived
   }
 
   # The complete GST-inclusive money waterfall for one pod (engine v2):
@@ -364,6 +368,13 @@ export const financeTypeDefs = /* GraphQL */ `
     Spend) that the ticket money was held to. 0 when the venue set none.
     """
     venue_min_business: Float!
+    """
+    The Loyalty commission offers this pod would be created with. Every figure
+    of this projection is already at their reduced rates. Empty without one.
+    """
+    commission_offers: [PodCommissionOffer!]!
+    "What the host earns more than at the standard rates, with every spot sold. 0 without an offer."
+    commission_saving: Float!
   }
 
   "Why a paid pod's money does not work (PodEarningsProjection.viability_reason)."
@@ -433,6 +444,10 @@ export const financeTypeDefs = /* GraphQL */ `
     the platform, so the waterfall is all zeros — hide the breakdown.
     """
     is_free: Boolean!
+    "The Loyalty commission offers on this pod; the waterfall is already at their reduced rates."
+    commission_offers: [PodCommissionOffer!]!
+    "What those offers take off Duncit's lines: live so far, or frozen once the pod settled. All 0 without one."
+    commission_waived: CommissionWaived!
   }
 
   type EarningsSummary {
@@ -637,6 +652,10 @@ export const financeTypeDefs = /* GraphQL */ `
     saying who funds it.
     """
     funding_shortfall: Float!
+    "The Loyalty commission offers on this pod; every figure is already settled at their reduced rates."
+    commission_offers: [PodCommissionOffer!]!
+    "What those offers take off Duncit's lines. All 0 without one."
+    commission_waived: CommissionWaived!
   }
 
   """

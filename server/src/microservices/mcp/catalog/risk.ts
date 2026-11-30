@@ -85,6 +85,12 @@ const CONFIRM_FIELDS = new Set([
   'bookGiftCardOrderShipment',
   'adjustGiftCardDesignStock',
   'setDefaultGiftCardDesign',
+  // Commission offers give Duncit's own revenue away, and publishing one (or
+  // adding to a published one) emails and messages everybody on it.
+  'setCommissionOfferStatus',
+  'addCommissionOfferMembers',
+  'updateCommissionOffer',
+  'resendCommissionOfferMessages',
   'markGiftCardOrderPrinted',
   'controlCrmCall',
   'enableAiPromptPublicShare',

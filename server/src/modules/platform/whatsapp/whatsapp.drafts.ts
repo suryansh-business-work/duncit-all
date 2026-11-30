@@ -886,6 +886,31 @@ export const WA_TEMPLATE_DRAFTS: Readonly<Record<string, WaTemplateDraft>> = {
       'Hi Aarav, your refund of Rs 200.00 for UNO Cards × 1 rented for Sunday Chess Meetup is taking longer than usual. ' +
       'Our Finance team is looking into it and will send it again, so nothing is needed from you. View your rented items: https://mweb.duncit.com/rented-items Team Duncit',
   },
+  /* Loyalty's commission offers. MARKETING: a promotion, whoever it goes to. */
+  HOST_COMMISSION_OFFER: {
+    category: 'MARKETING',
+    language: 'English',
+    body:
+      'Hi {{1}}, you have a Duncit offer: {{2}}. {{3}} on {{4}}. ' +
+      'It starts {{5}} and ends {{6}}, and is applied on its own when you create a pod. ' +
+      'Create your pod here: {{7}} Team Duncit',
+    sample:
+      'Hi Rohit Sharma, you have a Duncit offer: Diwali zero commission. No Duncit platform fee and host commission on your next 5 pods. ' +
+      'It starts 1 Dec 2026, 12:00 AM and ends 31 Dec 2026, 11:59 PM, and is applied on its own when you create a pod. ' +
+      'Create your pod here: https://mweb.duncit.com/create-pod Team Duncit',
+  },
+  VENUE_COMMISSION_OFFER: {
+    category: 'MARKETING',
+    language: 'English',
+    body:
+      'Hi {{1}}, your venue {{2}} has a Duncit offer: {{3}}. {{4}} on {{5}}. ' +
+      'It starts {{6}} and ends {{7}}, and is applied on its own when a host creates a pod there. ' +
+      'Open your Venue Studio: {{8}} Team Duncit',
+    sample:
+      'Hi Meera Nair, your venue Sector 62 Sports Arena has a Duncit offer: Diwali zero commission. No Duncit venue commission on the next 5 pods at your venue. ' +
+      'It starts 1 Dec 2026, 12:00 AM and ends 31 Dec 2026, 11:59 PM, and is applied on its own when a host creates a pod there. ' +
+      'Open your Venue Studio: https://mweb.duncit.com/venues/manage Team Duncit',
+  },
 };
 
 /** Highest `{{n}}` in a body — what the registry's param count has to equal. */

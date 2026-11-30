@@ -32,6 +32,7 @@ import {
   podTimeLabel,
 } from './pod.shared';
 import { applyProductDeltas } from './pod.products';
+import { releaseOffersQuietly } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { notifyPartnersOfCancellation } from './pod.cancelPartners';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
@@ -100,6 +101,8 @@ export async function softDeletePod(
       msg: 'releasing the slot or reserved inventory failed',
     });
   }
+  // The cancelled pod's commission offers are free for the host's next one.
+  await releaseOffersQuietly(doc!._id, 'POD_CANCELLED');
   await podAuditService.record({
     pod: claimed,
     action: 'DELETE',

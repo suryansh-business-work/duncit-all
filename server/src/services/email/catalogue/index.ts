@@ -23,6 +23,7 @@ import { CRM_EMAILS } from './catalogue.crm';
 import { PAYOUT_EMAILS } from './catalogue.payouts';
 import { RENTAL_EMAILS } from './catalogue.rentals';
 import { GIFT_CARD_ORDER_EMAILS } from './catalogue.giftCardOrders';
+import { COMMISSION_OFFER_EMAILS } from './catalogue.commissionOffers';
 
 export * from './catalogue.types';
 export * from './mjml';
@@ -65,6 +66,7 @@ export const EMAIL_CATALOGUE: readonly EmailDef[] = [
   ...PAYOUT_EMAILS,
   ...RENTAL_EMAILS,
   ...GIFT_CARD_ORDER_EMAILS,
+  ...COMMISSION_OFFER_EMAILS,
   ...EXISTING_EMAILS,
 ];
 

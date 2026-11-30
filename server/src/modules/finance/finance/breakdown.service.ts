@@ -13,6 +13,7 @@ import {
   resolveEffectiveRates,
   venueCapacityCostForPod,
   venueTermsForPod,
+  waivedOnLivePod,
   waterfallForAmount,
   SETTLEMENT_ENGINE_VERSION,
   type SettlementWaterfall,
@@ -23,6 +24,18 @@ import { evaluatePodViability, type PodViability, type PodViabilityReason, type 
 import { hoursBetween, slotBasisOf, venueMinimumFor } from './bookingMinimum';
 import { resolvePricingInclusion } from './pricingInclusion';
 import { splitVenuePrice, type PriceInclusion } from '@modules/venues/venuePricing/venuePricing.split';
+import {
+  applicableOffers,
+  applyDiscount,
+  discountedVenueCost,
+  discountOf,
+  hasDiscount,
+  NOTHING_WAIVED,
+  type CommissionDiscount,
+  type CommissionWaived,
+  type PodCommissionOffer,
+} from '@modules/engagement/commissionOffer/commissionOffer.rules';
+import { discountForNextPod, offersForNextPod } from '@modules/engagement/commissionOffer/commissionOffer.live';
 
 const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
@@ -55,6 +68,11 @@ export interface PodEarningsProjection {
   /** The venue's minimum business for this booking (Partners > Fees & Minimum
    * Spend) that the ticket money was held to; 0 = none. */
   venue_min_business: number;
+  /** The Loyalty commission offers this pod would be created with — every figure
+   * above is already at their reduced rates. */
+  commission_offers: PodCommissionOffer[];
+  /** What the host earns more than at the standard rates, with every spot sold. */
+  commission_saving: number;
 }
 
 /**
@@ -99,6 +117,8 @@ function projectionFor(
     viability_reason: verdict.reason,
     minimum_viable_ticket_price: verdict.minimum_viable_ticket_price,
     venue_min_business: verdict.min_business?.minimum ?? 0,
+    commission_offers: [],
+    commission_saving: 0,
   };
 }
 
@@ -136,6 +156,28 @@ function freeProjection(noOfSpots: number): PodEarningsProjection {
     viability_reason: null,
     minimum_viable_ticket_price: null,
     venue_min_business: 0,
+    commission_offers: [],
+    commission_saving: 0,
+  };
+}
+
+/** The same projection at the offers' rates, saying what the host gains by them. */
+function withOffers(
+  discounted: PodEarningsProjection,
+  standardVenue: VenueCost,
+  standardRates: BreakdownRates,
+  offers: readonly PodCommissionOffer[]
+): PodEarningsProjection {
+  if (offers.length === 0) return discounted;
+  const before = waterfallForAmount(discounted.waterfall.amount, standardVenue.amount, standardRates, {
+    clampVenueToPool: false,
+    venueCommissionOnTopPaise:
+      standardVenue.commissionOnTop === null ? null : Math.round(standardVenue.commissionOnTop * 100),
+  });
+  return {
+    ...discounted,
+    commission_offers: [...offers],
+    commission_saving: round2(discounted.waterfall.host_receives - before.host_receives),
   };
 }
 
@@ -155,7 +197,8 @@ export async function venueSlotProjections(input: {
 }): Promise<
   { venue_receives: number; venue_commission_pct: number; host_receives: number; viable: boolean }[]
 > {
-  const rates = await resolveEffectiveRates({ hostUserId: input.hostUserId, venueId: input.venueId });
+  const discount = await discountForNextPod({ hostUserIds: [input.hostUserId], venueId: input.venueId });
+  const rates = await resolveEffectiveRates({ hostUserId: input.hostUserId, venueId: input.venueId, discount });
   return input.slotPrices.map((price) => {
     const { waterfall } = projectionFor(input.podAmount, input.noOfSpots, price, rates);
     return {
@@ -204,6 +247,9 @@ export interface PodFinanceBreakdownView {
   waterfall: SettlementWaterfall;
   /** True for a free pod — the waterfall is all zeros and is not to be drawn. */
   is_free: boolean;
+  /** The commission offers on this pod, and what they take off Duncit's lines. */
+  commission_offers: PodCommissionOffer[];
+  commission_waived: CommissionWaived;
 }
 
 export interface EarningsSummary {
@@ -337,6 +383,43 @@ function openSlotCost(price: number, rates: BreakdownRates, inclusion: PriceIncl
   return { amount: split.payoutPaise / 100, commissionOnTop: split.feePaise / 100 };
 }
 
+/**
+ * Reduces a quoted venue cost by the venue-commission discount, the way the
+ * settlement re-splits the frozen quote. Identity without one, so a preview with
+ * no offer reads nothing more than it did. GST belongs to an offer's quote only:
+ * an open slot's price carries no GST line of its own.
+ */
+async function venueCostReducer(opts: {
+  hostUserId: string | null;
+  venueId?: string | null;
+  discount: CommissionDiscount;
+  standardRates: BreakdownRates;
+  isOffer: boolean;
+}): Promise<(cost: VenueCost) => VenueCost> {
+  if (!opts.venueId || !(opts.discount.VENUE_COMMISSION > 0)) return (cost) => cost;
+  const inclusion = await resolvePricingInclusion({ hostUserId: opts.hostUserId, venueId: opts.venueId });
+  return (cost) =>
+    discountedVenueCost(cost, {
+      discountPct: opts.discount.VENUE_COMMISSION,
+      feePct: opts.standardRates.venue_commission_percent,
+      gstPct: opts.isOffer ? opts.standardRates.gst_percent : 0,
+      inclusion,
+    });
+}
+
+/** The fewest-guests end of a preview with its venue cost reduced the same way. */
+function reducedMinimum(
+  atMinimum: { spots: number; venueAmount: number | null; commissionOnTop: number | null },
+  full: VenueCost,
+  reduce: (cost: VenueCost) => VenueCost
+) {
+  const venue = reduce({
+    amount: atMinimum.venueAmount ?? full.amount,
+    commissionOnTop: atMinimum.commissionOnTop ?? full.commissionOnTop,
+  });
+  return { spots: atMinimum.spots, venueAmount: venue.amount, commissionOnTop: venue.commissionOnTop };
+}
+
 /** What the create/edit economics guard is told about a pod. */
 export interface ViabilityGuardInput {
   hostUserId: string | null;
@@ -355,6 +438,9 @@ export interface ViabilityGuardInput {
   /** The venue's minimum business for this booking (bookingMinimum), in
    * rupees; the ticket money less Duncit's venue commission must be MORE. */
   minBusiness?: number | null;
+  /** What the pod's commission offers take off Duncit's lines. Left out, the
+   * offers this host and venue would create a pod with right now; null = none. */
+  discount?: Readonly<CommissionDiscount> | null;
 }
 
 export const breakdownService = {
@@ -372,7 +458,7 @@ export const breakdownService = {
     // needs explaining — seats were sold and then refunded. Opt in, like the
     // admin pod page itself does with include_deleted.
     const pod = await PodModel.findById(podDocId)
-      .select('pod_title pod_hosts_id venue_id venue_slot_id completed_at pod_type')
+      .select('pod_title pod_hosts_id venue_id venue_slot_id completed_at pod_type commission_offers')
       .setOptions({ includeDeleted: true });
     if (!pod) throw new GraphQLError('Pod not found', { extensions: { code: 'NOT_FOUND' } });
 
@@ -431,6 +517,8 @@ export const breakdownService = {
     const frozen =
       !free && !!hostRelease?.breakdown && hostRelease.breakdown.version >= SETTLEMENT_ENGINE_VERSION;
     let waterfall: SettlementWaterfall;
+    let waived: CommissionWaived = { ...NOTHING_WAIVED };
+    const offers = free ? [] : applicableOffers(pod);
     if (free) {
       waterfall = freePodWaterfall();
     } else if (frozen) {
@@ -440,11 +528,13 @@ export const breakdownService = {
         status: { $in: ['PENDING', 'APPROVED'] },
       }).sort({ created_at: -1 });
       waterfall = waterfallFromSnapshot(hostRelease, venueRelease);
+      waived = hostRelease.breakdown?.commission_waived ?? waived;
     } else {
-      const rates = await resolveEffectiveRates({
+      const standardRates = await resolveEffectiveRates({
         hostUserId: pod.pod_hosts_id?.[0] ?? null,
         venueId: pod.venue_id ?? null,
       });
+      const rates = applyDiscount(standardRates, discountOf(offers));
       // Live view: the venue side is its booked slot price (Partners portal);
       // no bill has been entered yet, so legacy pods without a slot show 0.
       // Unclamped like settlement itself — the venue is owed its booked price,
@@ -452,6 +542,7 @@ export const breakdownService = {
       // (a shortfall shows as a negative host amount here too).
       const venue = await venueTermsForPod(pod);
       waterfall = waterfallForAmount(collected, venue.amount, rates, venue.options);
+      waived = await waivedOnLivePod(pod, collected, waterfall, standardRates);
     }
 
     return {
@@ -471,6 +562,8 @@ export const breakdownService = {
       completed_at: (pod as any).completed_at?.toISOString?.() ?? null,
       waterfall,
       is_free: free,
+      commission_offers: offers,
+      commission_waived: waived,
     };
   },
 
@@ -505,7 +598,10 @@ export const breakdownService = {
     /** How the booking pays the venue (an offer's model) and for how many hours —
      * what the venue's minimum business is worked out from. Left out (an app
      * from before it was sent): only the venue's minimum spend applies. */
-    venueBooking?: { model?: string | null; hours?: number | null } | null
+    venueBooking?: { model?: string | null; hours?: number | null } | null,
+    /** The offers an EXISTING pod already holds. Left out, the ones this host and
+     * venue would create their next pod with. */
+    heldOffers?: readonly PodCommissionOffer[]
   ): Promise<PodEarningsProjection> {
     if (!Number.isFinite(podAmount) || podAmount < 0) {
       throw new GraphQLError('Amount must be 0 or more', { extensions: { code: 'BAD_USER_INPUT' } });
@@ -514,8 +610,9 @@ export const breakdownService = {
     // Only an explicit FREE answers free — a caller that names no type gets the
     // paid projection exactly as before.
     if (isFreePod({ pod_type: podType })) return freeProjection(noOfSpots);
-    const [rates, minBusiness] = await Promise.all([
+    const [standardRates, offers, minBusiness] = await Promise.all([
       resolveEffectiveRates({ hostUserId, venueId: venueId ?? null }),
+      heldOffers ?? offersForNextPod({ hostUserIds: [hostUserId], venueId }),
       venueMinimumFor(venueId, {
         model: venueBooking?.model ?? null,
         guests: noOfSpots,
@@ -527,15 +624,29 @@ export const breakdownService = {
     // the real gap. Settlement runs the same unclamped branch. An instant
     // booking previews exactly as it will settle: commission on top (v3).
     const onTop = Number(venueCommissionOnTop);
-    const atMost = projectionFor(
-      podAmount,
-      noOfSpots,
-      venuePrice,
-      rates,
-      Number.isFinite(onTop) && onTop >= 0 ? onTop : null,
-      minBusiness
+    const quoted: VenueCost = { amount: venuePrice, commissionOnTop: Number.isFinite(onTop) && onTop >= 0 ? onTop : null };
+    const discount = discountOf(offers);
+    const rates = applyDiscount(standardRates, discount);
+    // The offers the pod would be created with, applied to what the client
+    // quoted for the venue exactly as the settlement will apply them.
+    const reduce = await venueCostReducer({
+      hostUserId,
+      venueId,
+      discount,
+      standardRates,
+      isOffer: !!venueBooking?.model,
+    });
+    const venue = reduce(quoted);
+    const atMost = withOffers(
+      projectionFor(podAmount, noOfSpots, venue.amount, rates, venue.commissionOnTop, minBusiness),
+      quoted,
+      standardRates,
+      offers
     );
-    const fewest = minimumProjection(podAmount, noOfSpots, venueId, rates, atMinimum, venuePrice, venueCommissionOnTop);
+    const minimum = atMinimum
+      ? reducedMinimum(atMinimum, { amount: venuePrice, commissionOnTop: quoted.commissionOnTop }, reduce)
+      : null;
+    const fewest = minimumProjection(podAmount, noOfSpots, venueId, rates, minimum, venue.amount, venue.commissionOnTop);
     return fewest ? { ...atMost, minimum: fewest } : atMost;
   },
 
@@ -572,8 +683,20 @@ export const breakdownService = {
     }
     if (isFreePod({ pod_type: input.podType })) return freeProjection(noOfSpots);
     const venueId = input.venueId ?? null;
-    const rates = await resolveEffectiveRates({ hostUserId, venueId });
-    if (!venueId) return projectionFor(podAmount, noOfSpots, 0, rates);
+    const [standardRates, offers] = await Promise.all([
+      resolveEffectiveRates({ hostUserId, venueId }),
+      offersForNextPod({ hostUserIds: [hostUserId], venueId }),
+    ]);
+    const discount = discountOf(offers);
+    const rates = applyDiscount(standardRates, discount);
+    if (!venueId) {
+      return withOffers(
+        projectionFor(podAmount, noOfSpots, 0, rates),
+        { amount: 0, commissionOnTop: null },
+        standardRates,
+        offers
+      );
+    }
     // Priced as the pod settles: a frozen booking's own commission ON TOP of
     // the venue's money. Leaving it out is what showed an Admin −₹11.89 for a
     // pod that settled at −₹15.89. A slot with no frozen price yet freezes with
@@ -589,11 +712,18 @@ export const breakdownService = {
       guests: noOfSpots,
       hours: hoursBetween(slot?.start_at, slot?.end_at),
     });
-    const venue =
-      cost.commissionOnTop == null && slotId
-        ? openSlotCost(cost.amount, rates, await resolvePricingInclusion({ hostUserId, venueId }))
-        : { amount: cost.amount, commissionOnTop: cost.commissionOnTop };
-    return projectionFor(podAmount, noOfSpots, venue.amount, rates, venue.commissionOnTop, minBusiness);
+    const openSlot = cost.commissionOnTop == null && !!slotId;
+    const inclusion = openSlot || hasDiscount(discount) ? await resolvePricingInclusion({ hostUserId, venueId }) : null;
+    const booked: VenueCost = { amount: cost.amount, commissionOnTop: cost.commissionOnTop };
+    const standardVenue = openSlot && inclusion ? openSlotCost(cost.amount, standardRates, inclusion) : booked;
+    const reduce = await venueCostReducer({ hostUserId, venueId, discount, standardRates, isOffer: !openSlot });
+    const venue = openSlot && inclusion ? openSlotCost(cost.amount, rates, inclusion) : reduce(booked);
+    return withOffers(
+      projectionFor(podAmount, noOfSpots, venue.amount, rates, venue.commissionOnTop, minBusiness),
+      standardVenue,
+      standardRates,
+      offers
+    );
   },
 
   /**
@@ -647,7 +777,8 @@ export const breakdownService = {
     const venuePrice = assertPreviewInputs(noOfSpots, venueId, venueAmount);
     const billable = payableSpots(noOfSpots);
     if (billable <= 0) return [];
-    const rates = await resolveEffectiveRates({ hostUserId, venueId: venueId ?? null });
+    const discount = await discountForNextPod({ hostUserIds: [hostUserId], venueId });
+    const rates = await resolveEffectiveRates({ hostUserId, venueId: venueId ?? null, discount });
     const rows: SuggestedTicketPrice[] = [];
     for (
       let price = SUGGESTED_PRICE_FIRST;
@@ -711,9 +842,14 @@ export const breakdownService = {
    * rates; every figure comes from the one waterfall (podViability.ts).
    */
   async podViability(input: ViabilityGuardInput): Promise<PodViability> {
+    const discount =
+      input.discount === undefined
+        ? await discountForNextPod({ hostUserIds: [input.hostUserId], venueId: input.venueId })
+        : input.discount;
     const rates = await resolveEffectiveRates({
       hostUserId: input.hostUserId,
       venueId: input.venueId ?? null,
+      discount,
     });
     const venueAmount = input.venueId ? Math.max(0, Number(input.venueAmount) || 0) : 0;
     let venue: VenueCost;

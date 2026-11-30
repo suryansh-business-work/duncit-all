@@ -22,6 +22,7 @@ import { loadClubSlugMap, notFound, podOwnerId, toPub } from './pod.shared';
 import { findHostedPod } from './pod.validation';
 import { assertOwnedVenue } from './pod.venue';
 import { applyProductDeltas } from './pod.products';
+import { restoreCommissionOffers } from './pod.commissionOffers';
 import {
   emailHostAutoCancelled,
   refundAndNotifyCancellation,
@@ -395,6 +396,7 @@ export const podCancellationMethods = {
     // that were actually paid out stay paid — the console names them as the
     // loss before the admin presses the button.
     // Rentals ride the same held refunds: the ones being dropped go back out.
+    await restoreCommissionOffers(restored);
     const held = await PaymentModel.find({ pod_id: restored._id, 'metadata.refund_hold': true }).select('_id').lean();
     await cancelHeldRefundsForPod(restored._id);
     await rentalLifecycleService.restoreForPayments(held.map((p) => p._id));

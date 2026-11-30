@@ -7,7 +7,7 @@ import { randomInt } from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { assertSpotsWithinLimits, resolveSpotLimits, type PodSpotLimits } from './pod.capacity';
-import { PodModel, type PodVenueApproval } from './pod.model';
+import { isFreePod, PodModel, type PodVenueApproval } from './pod.model';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { assertPortalEditEconomics, editedPodView, minBusinessForBooking, venueCostForCreate } from './pod.economics';
 import { sendPodUpdatedEmail } from '@services/email/email.service';
@@ -52,6 +52,10 @@ import {
 } from './pod.products';
 import { insertPodWithFreeSlug, resolvePodSlugForCreate } from './pod.slug';
 import { freePodJustification } from './pod.free';
+import { resyncCommissionOffers } from './pod.commissionOffers';
+import { offersForNextPod } from '@modules/engagement/commissionOffer/commissionOffer.live';
+import { claimOffersForPod, releaseOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
+import { discountForPod, discountOf } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { assertPodMinAdvance } from './pod.minAdvance';
 import {
   assertRequestReadyForPod,
@@ -160,6 +164,12 @@ export const podWriteMethods = {
     const venueLocation = podMode === 'PHYSICAL'
       ? await resolveVenueLocation(input)
       : { venue_id: null, location_id: null, zone_name: null };
+    // Duncit takes less on this pod when its host or venue holds a Loyalty
+    // commission offer: read here, claimed below once everything else has passed.
+    const commissionOffers = isFreePod({ pod_type: input.pod_type })
+      ? []
+      : await offersForNextPod({ hostUserIds: input.pod_hosts_id, venueId: venueLocation.venue_id });
+    const commissionDiscount = discountOf(commissionOffers);
     // API-side mirror of the Step-4 UI rules: a paid pod must cover the venue's
     // slot price and leave the host a positive projected payout (finance owns
     // the math). Free pods are exempt; the slot price is the venue's money.
@@ -168,7 +178,8 @@ export const podWriteMethods = {
       podAmount: input.pod_amount ?? 0,
       noOfSpots: input.no_of_spots ?? 0,
       venueId: venueLocation.venue_id,
-      venueAmount: venueCostForCreate(offer, slotDoc, input.no_of_spots ?? 0),
+      discount: commissionDiscount,
+      venueAmount: venueCostForCreate(offer, slotDoc, input.no_of_spots ?? 0, commissionDiscount),
       // An open slot freezes with the commission on top; an offer's quote, and a
       // held booking's agreed price, already include it. A held slot from before
       // agreed prices (no snapshot) settles as it always did.
@@ -211,8 +222,17 @@ export const podWriteMethods = {
         )
       : [];
 
+    const podDocId = new Types.ObjectId();
+    const claimedOffers = await claimOffersForPod(podDocId, input.pod_title.trim(), commissionOffers).catch(
+      async (error: unknown) => {
+        await applyProductDeltas(productRequests, []);
+        throw error;
+      }
+    );
     const doc = await insertPodWithFreeSlug(
       {
+        _id: podDocId,
+        commission_offers: claimedOffers,
         pod_id,
         pod_title: input.pod_title.trim(),
         pod_hosts_id: input.pod_hosts_id,
@@ -260,10 +280,19 @@ export const podWriteMethods = {
       },
       input.club_id,
       slugBase
-    );
+    ).catch(async (error: unknown) => {
+      await releaseOffersOfPod(podDocId, 'CREATE_FAILED');
+      throw error;
+    });
 
-    await bookOrHoldSlotForPod(doc, slotDoc, needsVenueApproval, autoPodSlot, partnerRequestSlot);
-    if (offer) await placeVenueOfferForPod(doc, offer);
+    try {
+      await bookOrHoldSlotForPod(doc, slotDoc, needsVenueApproval, autoPodSlot, partnerRequestSlot);
+      if (offer) await placeVenueOfferForPod(doc, offer);
+    } catch (error) {
+      // A lost slot deletes the pod it was for; its offer is free for the next one.
+      if (!(await PodModel.exists({ _id: podDocId }))) await releaseOffersOfPod(podDocId, 'CREATE_FAILED');
+      throw error;
+    }
     if (partnerRequestSlot) {
       // The pod exists and holds the slot; closing the request is bookkeeping and
       // must never undo that, so a failure here is logged, not thrown.
@@ -372,6 +401,7 @@ export const podWriteMethods = {
     if (reroute) applyRerouteState(doc, input, reroute);
     await doc.save();
     if (reroute && booking) await claimRerouteSlot(doc, reroute, booking, source);
+    await resyncCommissionOffers(doc);
     // A portal moving a live pod's time or venue used to tell nobody, so guests
     // turned up at the old place. A cancelled pod has nobody left to tell.
     if (!doc.deleted_at && podWhenWhereChanged(was, doc)) await notifyPodRescheduled(doc);
@@ -465,12 +495,19 @@ export const podWriteMethods = {
     // leave the host a positive projected payout.
     const docVenueId = doc.venue_id ? String(doc.venue_id) : null;
     const resubmitVenueId = nextMode === 'PHYSICAL' ? (input.venue_id ?? docVenueId) : null;
+    // On the offers the pod already holds and still would after this resubmit.
+    const resubmitDiscount = discountForPod({
+      commission_offers: doc.commission_offers,
+      pod_hosts_id: doc.pod_hosts_id,
+      venue_id: resubmitVenueId,
+    });
     await breakdownService.assertViablePodEconomics({
       hostUserId: userId,
       podAmount: input.pod_amount ?? doc.pod_amount ?? 0,
       noOfSpots: input.no_of_spots ?? doc.no_of_spots ?? 0,
       venueId: resubmitVenueId,
-      venueAmount: venueCostForCreate(offer, slotDoc, input.no_of_spots ?? doc.no_of_spots ?? 0),
+      discount: resubmitDiscount,
+      venueAmount: venueCostForCreate(offer, slotDoc, input.no_of_spots ?? doc.no_of_spots ?? 0, resubmitDiscount),
       commissionOnTop: !offer && !!slotDoc,
       minBusiness: await minBusinessForBooking(
         resubmitVenueId,
@@ -504,6 +541,7 @@ export const podWriteMethods = {
     await doc.save();
     if (slotDoc) await holdOrBookForResubmit(doc, slotDoc, needsVenueApproval);
     if (offer) await placeOfferForResubmit(doc, offer);
+    await resyncCommissionOffers(doc);
     await podAuditService.record({
       pod: doc,
       action: 'RESUBMIT',

@@ -7149,6 +7149,318 @@ export type CommPreference = {
   updated_at?: Maybe<Scalars['String']['output']>;
 };
 
+/** A Duncit charge a commission offer can reduce. */
+export type CommissionComponent =
+  /** The club admin's cut, taken with Duncit's revenue. */
+  | 'CLUB_ADMIN'
+  /** Duncit's commission on what the host is left with. */
+  | 'HOST_COMMISSION'
+  /** Duncit's platform fee on the net ticket money. */
+  | 'PLATFORM_FEE'
+  /** Duncit's commission on what the venue is paid. */
+  | 'VENUE_COMMISSION';
+
+export type CommissionOffer = {
+  __typename?: 'CommissionOffer';
+  components: Array<CommissionComponent>;
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  /** Percent off each charge in components; 100 = Duncit takes none of it. */
+  discount_pct: Scalars['Float']['output'];
+  ends_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  members_count: Scalars['Int']['output'];
+  /** Members who have used it on at least one pod. */
+  members_used_count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  notify_email: Scalars['Boolean']['output'];
+  notify_whatsapp: Scalars['Boolean']['output'];
+  /** Pods carrying it, settled or still to run. */
+  pods_count: Scalars['Int']['output'];
+  /** How many pods each host or venue may use it on. */
+  pods_per_member: Scalars['Int']['output'];
+  published_at?: Maybe<Scalars['String']['output']>;
+  starts_at: Scalars['String']['output'];
+  state: CommissionOfferState;
+  status: CommissionOfferStatus;
+  updated_at: Scalars['String']['output'];
+  /** What Duncit has not earned on the pods that settled (rupees). */
+  waived_total: Scalars['Float']['output'];
+};
+
+/** At least one of these must name somebody. */
+export type CommissionOfferAddMembersInput = {
+  /** Marketing's saved audience lists. */
+  audience_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  groups?: InputMaybe<Array<CommissionOfferGroup>>;
+  host_user_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  venue_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+};
+
+export type CommissionOfferAddResult = {
+  __typename?: 'CommissionOfferAddResult';
+  /** Of those, how many were not on the offer already. */
+  added: Scalars['Int']['output'];
+  /** Approved hosts and venues the request matched. */
+  matched: Scalars['Int']['output'];
+  offer: CommissionOffer;
+};
+
+/** One of Marketing's saved audience lists. */
+export type CommissionOfferAudienceList = {
+  __typename?: 'CommissionOfferAudienceList';
+  /** Everybody on it; its hosts, and the venues its members own, are who is added. */
+  count: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type CommissionOfferCampaignStats = {
+  __typename?: 'CommissionOfferCampaignStats';
+  adoption_pct: Scalars['Float']['output'];
+  discount_pct: Scalars['Float']['output'];
+  members: Scalars['Int']['output'];
+  members_used: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  offer_id: Scalars['ID']['output'];
+  pods: Scalars['Int']['output'];
+  state: CommissionOfferState;
+  waived: Scalars['Float']['output'];
+};
+
+/** A host or a venue that can be added to an offer. */
+export type CommissionOfferCandidate = {
+  __typename?: 'CommissionOfferCandidate';
+  already_added: Scalars['Boolean']['output'];
+  /** The host's email, or the venue's city and owner. */
+  detail: Scalars['String']['output'];
+  /** The host's user id, or the venue's id. */
+  id: Scalars['ID']['output'];
+  kind: CommissionOfferKind;
+  name: Scalars['String']['output'];
+};
+
+/** A ready-made group of hosts or venues. */
+export type CommissionOfferGroup =
+  /** Every approved host. */
+  | 'ALL_HOSTS'
+  /** Every approved venue. */
+  | 'ALL_VENUES'
+  /** Approved hosts who have hosted at least one pod. */
+  | 'EXISTING_HOSTS'
+  /** Approved hosts who have never hosted a pod. */
+  | 'NEW_HOSTS';
+
+export type CommissionOfferGroupCount = {
+  __typename?: 'CommissionOfferGroupCount';
+  count: Scalars['Int']['output'];
+  group: CommissionOfferGroup;
+};
+
+export type CommissionOfferGroups = {
+  __typename?: 'CommissionOfferGroups';
+  audience_lists: Array<CommissionOfferAudienceList>;
+  groups: Array<CommissionOfferGroupCount>;
+};
+
+export type CommissionOfferInput = {
+  /** At least one Duncit charge to reduce. */
+  components: Array<CommissionComponent>;
+  /** At most 600 characters; members read it in their email. */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** A whole percent, 1 to 100. 100 = Duncit takes nothing. */
+  discount_pct: Scalars['Int']['input'];
+  ends_at: Scalars['String']['input'];
+  /** 3 to 80 characters. */
+  name: Scalars['String']['input'];
+  notify_email?: InputMaybe<Scalars['Boolean']['input']>;
+  notify_whatsapp?: InputMaybe<Scalars['Boolean']['input']>;
+  /** How many pods each member may use it on, 1 to 100. */
+  pods_per_member: Scalars['Int']['input'];
+  /** ISO instants. Pods created between them use the offer. */
+  starts_at: Scalars['String']['input'];
+};
+
+/** Who a commission offer was given to. */
+export type CommissionOfferKind =
+  | 'HOST'
+  | 'VENUE';
+
+export type CommissionOfferMember = {
+  __typename?: 'CommissionOfferMember';
+  added_at: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  email_state: CommissionOfferMessageState;
+  id: Scalars['ID']['output'];
+  in_app_state: CommissionOfferMessageState;
+  kind: CommissionOfferKind;
+  message_error: Scalars['String']['output'];
+  messaged_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  pods_limit: Scalars['Int']['output'];
+  pods_used: Scalars['Int']['output'];
+  /** ACTIVE, or REMOVED: pods already created with the offer keep it. */
+  status: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  venue_id?: Maybe<Scalars['ID']['output']>;
+  venue_name: Scalars['String']['output'];
+  whatsapp_state: CommissionOfferMessageState;
+};
+
+export type CommissionOfferMemberTablePage = {
+  __typename?: 'CommissionOfferMemberTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CommissionOfferMember>;
+  total: Scalars['Int']['output'];
+};
+
+/** How a message to one member went. */
+export type CommissionOfferMessageState =
+  | 'FAILED'
+  | 'PENDING'
+  | 'SENT'
+  /** The channel is off, or the member has no address, or opted out. */
+  | 'SKIPPED';
+
+export type CommissionOfferMessageStats = {
+  __typename?: 'CommissionOfferMessageStats';
+  email_failed: Scalars['Int']['output'];
+  email_sent: Scalars['Int']['output'];
+  whatsapp_failed: Scalars['Int']['output'];
+  whatsapp_sent: Scalars['Int']['output'];
+};
+
+export type CommissionOfferMonth = {
+  __typename?: 'CommissionOfferMonth';
+  /** YYYY-MM */
+  month: Scalars['String']['output'];
+  /** Pods created with an offer that month. */
+  pods: Scalars['Int']['output'];
+  /** What Duncit did not earn on pods that settled that month. */
+  waived: Scalars['Float']['output'];
+};
+
+/** A campaign's status and dates together. */
+export type CommissionOfferState =
+  | 'DRAFT'
+  | 'ENDED'
+  | 'PAUSED'
+  | 'RUNNING'
+  | 'SCHEDULED';
+
+export type CommissionOfferStats = {
+  __typename?: 'CommissionOfferStats';
+  adoption_pct: Scalars['Float']['output'];
+  campaigns: Array<CommissionOfferCampaignStats>;
+  currency_symbol: Scalars['String']['output'];
+  free_members: Scalars['Int']['output'];
+  /** With a 100% offer. */
+  free_pods: Scalars['Int']['output'];
+  host_earned: Scalars['Float']['output'];
+  hosts_invited: Scalars['Int']['output'];
+  members_invited: Scalars['Int']['output'];
+  /** Hosts and venues with at least one pod on an offer. */
+  members_used: Scalars['Int']['output'];
+  messages: CommissionOfferMessageStats;
+  monthly: Array<CommissionOfferMonth>;
+  offers_running: Scalars['Int']['output'];
+  offers_total: Scalars['Int']['output'];
+  /** Ticket money the settled pods were settled on. */
+  pod_revenue: Scalars['Float']['output'];
+  /** Created with an offer and not settled yet: no money is counted for them. */
+  pods_in_progress: Scalars['Int']['output'];
+  /** Gave their offer back: cancelled, turned free, or no longer the member's. */
+  pods_released: Scalars['Int']['output'];
+  pods_settled: Scalars['Int']['output'];
+  pods_total: Scalars['Int']['output'];
+  reduced_members: Scalars['Int']['output'];
+  reduced_pods: Scalars['Int']['output'];
+  top_members: Array<CommissionOfferTopMember>;
+  venue_earned: Scalars['Float']['output'];
+  venues_invited: Scalars['Int']['output'];
+  /** The club admins' cut that was not taken. */
+  waived_club_admin: Scalars['Float']['output'];
+  /** What Duncit did not earn: platform fee plus both commissions. */
+  waived_duncit: Scalars['Float']['output'];
+  waived_host_commission: Scalars['Float']['output'];
+  waived_platform_fee: Scalars['Float']['output'];
+  waived_venue_commission: Scalars['Float']['output'];
+};
+
+export type CommissionOfferStatus =
+  | 'ACTIVE'
+  | 'DRAFT'
+  | 'ENDED'
+  | 'PAUSED';
+
+export type CommissionOfferTablePage = {
+  __typename?: 'CommissionOfferTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CommissionOffer>;
+  total: Scalars['Int']['output'];
+};
+
+export type CommissionOfferTopMember = {
+  __typename?: 'CommissionOfferTopMember';
+  kind: CommissionOfferKind;
+  name: Scalars['String']['output'];
+  pods: Scalars['Int']['output'];
+  user_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+  waived: Scalars['Float']['output'];
+};
+
+/** One pod's use of one offer, and — once it settled — what it cost Duncit. */
+export type CommissionOfferUsage = {
+  __typename?: 'CommissionOfferUsage';
+  components: Array<CommissionComponent>;
+  discount_pct: Scalars['Float']['output'];
+  host_receives: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  kind: CommissionOfferKind;
+  name: Scalars['String']['output'];
+  offer_id: Scalars['ID']['output'];
+  offer_name: Scalars['String']['output'];
+  pod_id: Scalars['ID']['output'];
+  pod_revenue: Scalars['Float']['output'];
+  pod_title: Scalars['String']['output'];
+  release_reason: Scalars['String']['output'];
+  reserved_at: Scalars['String']['output'];
+  settled_at?: Maybe<Scalars['String']['output']>;
+  /** RESERVED: the pod has it. REDEEMED: the pod settled. RELEASED: given back. */
+  status: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+  venue_receives: Scalars['Float']['output'];
+  waived_club_admin: Scalars['Float']['output'];
+  /** Platform fee plus both commissions. */
+  waived_duncit: Scalars['Float']['output'];
+  waived_host_commission: Scalars['Float']['output'];
+  waived_platform_fee: Scalars['Float']['output'];
+  waived_venue_commission: Scalars['Float']['output'];
+};
+
+export type CommissionOfferUsageTablePage = {
+  __typename?: 'CommissionOfferUsageTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CommissionOfferUsage>;
+  total: Scalars['Int']['output'];
+};
+
+/** What a pod's commission offers took off Duncit's charges, against the standard rates (rupees). */
+export type CommissionWaived = {
+  __typename?: 'CommissionWaived';
+  club_admin: Scalars['Float']['output'];
+  /** Platform fee plus both commissions: what Duncit itself did not earn. */
+  duncit_total: Scalars['Float']['output'];
+  host_commission: Scalars['Float']['output'];
+  platform_fee: Scalars['Float']['output'];
+  venue_commission: Scalars['Float']['output'];
+};
+
 export type CommsCallSentiment =
   | 'MIXED'
   | 'NEGATIVE'
@@ -20584,6 +20896,8 @@ export type Mutation = {
   addBrandDeliveryPincodes: BrandDeliveryPincodeAddResult;
   /** Submit or update a star rating (1-5) on a club. Requires authentication. */
   addClubRating: Club;
+  /** Loyalty: give a campaign to more hosts and venues. On a published campaign they are emailed and messaged at once. */
+  addCommissionOfferMembers: CommissionOfferAddResult;
   addCrmEmailBrandAssets: CrmEmailSettings;
   /** Append an uploaded image to the template's library (persists immediately). */
   addCrmEmailTemplateImage: CrmEmailTemplate;
@@ -21086,6 +21400,8 @@ export type Mutation = {
   createCmsFragment: CmsFragment;
   createCmsPage: CmsPage;
   createCmsSite: CmsSite;
+  /** Loyalty: save a new campaign as a draft. Nobody is told until it is published. */
+  createCommissionOffer: CommissionOffer;
   createCommsProvider: CommsProvider;
   createCommunityLead: CommunityLead;
   createContract: Contract;
@@ -21296,6 +21612,8 @@ export type Mutation = {
   deleteCmsFragment: Scalars['Boolean']['output'];
   deleteCmsPage: Scalars['Boolean']['output'];
   deleteCmsSite: Scalars['Boolean']['output'];
+  /** Loyalty: delete a campaign that is still a draft. */
+  deleteCommissionOffer: Scalars['Boolean']['output'];
   deleteCommsProvider: Scalars['Boolean']['output'];
   deleteCommunityLead: Scalars['Boolean']['output'];
   deleteContract: Scalars['Boolean']['output'];
@@ -22170,6 +22488,8 @@ export type Mutation = {
   removeBrandDeliveryPincodes: Scalars['Int']['output'];
   /** Primary host withdraws an invite / removes a co-host. */
   removeCoHost: Pod;
+  /** Loyalty: take a host or a venue off a campaign. Pods they already created with it keep it. */
+  removeCommissionOfferMember: Scalars['Boolean']['output'];
   removeCrmEmailBrandAsset: CrmEmailSettings;
   removeCrmEmailTemplateImage: CrmEmailTemplate;
   /** Take the lead out of the sequence; what was sent stays on record. */
@@ -22417,6 +22737,8 @@ export type Mutation = {
   rescanUploadedFile: UploadedFile;
   /** Move the caller's own meeting to a new open slot (one-time; keeps contact details, resets staff scheduling). */
   rescheduleMyMeeting: OnboardingMeeting;
+  /** Loyalty: send a member whichever of the offer's messages has not reached them. */
+  resendCommissionOfferMessages: Scalars['Boolean']['output'];
   /** Restore a code prompt's shipped default body. */
   resetAiPrompt: AiPrompt;
   resetAskDuncitRolePolicy: AskDuncitSettings;
@@ -22794,6 +23116,8 @@ export type Mutation = {
   setClubHostEngagement: ClubHostEngagementResult;
   /** Adds or repoints an A record for one of the website's own hostnames (Tech managers). */
   setCmsSiteARecord: Scalars['Boolean']['output'];
+  /** Loyalty: publish (ACTIVE, which emails and messages every member), pause, resume or end a campaign. Pods already created with it keep it. */
+  setCommissionOfferStatus: CommissionOffer;
   /**
    * Store this account's contact number, with no code behind it.
    *
@@ -23448,6 +23772,8 @@ export type Mutation = {
   updateCmsSiteDesign: CmsSite;
   /** Finance: set what a pod join, a shop order, a referral and a pod rating each pay, and how long a grant lasts. */
   updateCoinSettings: CoinSettings;
+  /** Loyalty: edit a campaign. Once published its discount, charges and start are fixed and its pods can only be raised. */
+  updateCommissionOffer: CommissionOffer;
   updateCommsProvider: CommsProvider;
   updateCommunityLead: CommunityLead;
   updateContactStatus: ContactSubmission;
@@ -23850,6 +24176,12 @@ export type MutationAddClubRatingArgs = {
   club_doc_id: Scalars['ID']['input'];
   comment?: InputMaybe<Scalars['String']['input']>;
   stars: Scalars['Int']['input'];
+};
+
+
+export type MutationAddCommissionOfferMembersArgs = {
+  id: Scalars['ID']['input'];
+  input: CommissionOfferAddMembersInput;
 };
 
 
@@ -24939,6 +25271,11 @@ export type MutationCreateCmsSiteArgs = {
 };
 
 
+export type MutationCreateCommissionOfferArgs = {
+  input: CommissionOfferInput;
+};
+
+
 export type MutationCreateCommsProviderArgs = {
   input: CreateCommsProviderInput;
 };
@@ -25583,6 +25920,11 @@ export type MutationDeleteCmsPageArgs = {
 
 export type MutationDeleteCmsSiteArgs = {
   site_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteCommissionOfferArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -27599,6 +27941,11 @@ export type MutationRemoveCoHostArgs = {
 };
 
 
+export type MutationRemoveCommissionOfferMemberArgs = {
+  member_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRemoveCrmEmailBrandAssetArgs = {
   id: Scalars['ID']['input'];
 };
@@ -27956,6 +28303,11 @@ export type MutationRescheduleMyMeetingArgs = {
   kind: SurveyKind;
   reason?: InputMaybe<Scalars['String']['input']>;
   requested_at: Scalars['String']['input'];
+};
+
+
+export type MutationResendCommissionOfferMessagesArgs = {
+  member_id: Scalars['ID']['input'];
 };
 
 
@@ -28806,6 +29158,12 @@ export type MutationSetClubHostEngagementArgs = {
 export type MutationSetCmsSiteARecordArgs = {
   input: CmsSiteARecordInput;
   site_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetCommissionOfferStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: CommissionOfferStatus;
 };
 
 
@@ -30503,6 +30861,12 @@ export type MutationUpdateCoinSettingsArgs = {
 };
 
 
+export type MutationUpdateCommissionOfferArgs = {
+  id: Scalars['ID']['input'];
+  input: CommissionOfferInput;
+};
+
+
 export type MutationUpdateCommsProviderArgs = {
   id: Scalars['ID']['input'];
   input: UpdateCommsProviderInput;
@@ -31678,6 +32042,30 @@ export type MyBankAccount = {
   history: Array<HrBankChangeRequest>;
   /** Your change still waiting for HR. */
   pending?: Maybe<HrBankChangeRequest>;
+};
+
+/** An offer the signed-in host or venue owner holds. */
+export type MyCommissionOffer = {
+  __typename?: 'MyCommissionOffer';
+  components: Array<CommissionComponent>;
+  description: Scalars['String']['output'];
+  discount_pct: Scalars['Float']['output'];
+  ends_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: CommissionOfferKind;
+  name: Scalars['String']['output'];
+  offer_id: Scalars['ID']['output'];
+  pods_left: Scalars['Int']['output'];
+  /** How many pods it may be used on, and how many it has been. */
+  pods_limit: Scalars['Int']['output'];
+  pods_used: Scalars['Int']['output'];
+  /** Pods created between these two instants use it (ISO). */
+  starts_at: Scalars['String']['output'];
+  /** RUNNING now, or SCHEDULED to start. */
+  state: CommissionOfferState;
+  /** The venue it was given to; null on a host's offer. */
+  venue_id?: Maybe<Scalars['ID']['output']>;
+  venue_name: Scalars['String']['output'];
 };
 
 /** The signed-in member's own open request to one host or venue. */
@@ -33583,7 +33971,11 @@ export type PaymentReleaseBreakdown = {
   booked_seats: Scalars['Int']['output'];
   collected_total: Scalars['Float']['output'];
   commission_amount: Scalars['Float']['output'];
+  /** The commission offers this pod settled with, frozen at completion. Empty without one and on older releases. */
+  commission_offers: Array<PodCommissionOffer>;
   commission_pct: Scalars['Float']['output'];
+  /** What those offers took off Duncit's lines. Null without one and on older releases. */
+  commission_waived?: Maybe<CommissionWaived>;
   duncit_amount: Scalars['Float']['output'];
   duncit_pct: Scalars['Float']['output'];
   duncit_revenue: Scalars['Float']['output'];
@@ -35696,6 +36088,18 @@ export type PodComment = {
   text: Scalars['String']['output'];
 };
 
+/** A commission offer on a pod, frozen when the pod was created. */
+export type PodCommissionOffer = {
+  __typename?: 'PodCommissionOffer';
+  components: Array<CommissionComponent>;
+  /** Percent off each charge in components; 100 = Duncit takes none of it. */
+  discount_pct: Scalars['Float']['output'];
+  kind: CommissionOfferKind;
+  /** The campaign's name, as it was when the pod took it. */
+  name: Scalars['String']['output'];
+  offer_id: Scalars['ID']['output'];
+};
+
 /** One extra person admitted on someone else's booking, recorded at the door. */
 export type PodCompanion = {
   __typename?: 'PodCompanion';
@@ -35820,6 +36224,13 @@ export type PodDraftInput = {
 
 export type PodEarningsProjection = {
   __typename?: 'PodEarningsProjection';
+  /**
+   * The Loyalty commission offers this pod would be created with. Every figure
+   * of this projection is already at their reduced rates. Empty without one.
+   */
+  commission_offers: Array<PodCommissionOffer>;
+  /** What the host earns more than at the standard rates, with every spot sold. 0 without an offer. */
+  commission_saving: Scalars['Float']['output'];
   /**
    * True when the projection was asked for a FREE pod (pod_type: FREE): every
    * figure is 0 and there is no calculation to show — hide it rather than print
@@ -36026,6 +36437,10 @@ export type PodFinanceBreakdown = {
    */
   coins_redeemed_total: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
+  /** The Loyalty commission offers on this pod; the waterfall is already at their reduced rates. */
+  commission_offers: Array<PodCommissionOffer>;
+  /** What those offers take off Duncit's lines: live so far, or frozen once the pod settled. All 0 without one. */
+  commission_waived: CommissionWaived;
   completed_at?: Maybe<Scalars['String']['output']>;
   currency_symbol: Scalars['String']['output'];
   frozen: Scalars['Boolean']['output'];
@@ -37157,6 +37572,10 @@ export type PodSettlement = {
   /** Seats booked on the pod, attended or not — the denominator beside it. */
   booked_seats: Scalars['Int']['output'];
   collected_total: Scalars['Float']['output'];
+  /** The Loyalty commission offers on this pod; every figure is already settled at their reduced rates. */
+  commission_offers: Array<PodCommissionOffer>;
+  /** What those offers take off Duncit's lines. All 0 without one. */
+  commission_waived: CommissionWaived;
   /** When the host's window to complete this pod runs out (ISO). Null when the pod has no usable start time. */
   complete_deadline?: Maybe<Scalars['String']['output']>;
   /** True once that window has passed with the pod still uncompleted — the host can no longer mark attendance and their share of this pod is nil. */
@@ -39539,6 +39958,20 @@ export type Query = {
   coinTransactionsTable: CoinAdminTransactionTablePage;
   /** Name, email or phone search for the member pickers. Under two characters returns nothing. */
   coinUserSearch: Array<CoinUserOption>;
+  /** Loyalty: one commission offer campaign. */
+  commissionOffer: CommissionOffer;
+  /** Loyalty: approved hosts (or venues) to add, by name, email, phone or city. Empty for a term under two characters. */
+  commissionOfferCandidates: Array<CommissionOfferCandidate>;
+  /** Loyalty: the ready-made groups with how many each holds, and Marketing's saved audience lists. */
+  commissionOfferGroups: CommissionOfferGroups;
+  /** Loyalty: the hosts and venues a campaign was given to, with how their messages went. */
+  commissionOfferMembersTable: CommissionOfferMemberTablePage;
+  /** Loyalty: who was given an offer, who used it and what it cost Duncit — every campaign, or one. months bounds the month-by-month series. */
+  commissionOfferStats: CommissionOfferStats;
+  /** Loyalty: the pods that used an offer — one campaign's, or every one's. */
+  commissionOfferUsagesTable: CommissionOfferUsageTablePage;
+  /** Loyalty: the commission offer campaigns. */
+  commissionOffersTable: CommissionOfferTablePage;
   commsProvider?: Maybe<CommsProvider>;
   /**
    * Lightweight selector for portals that need to pick a provider when
@@ -40348,6 +40781,12 @@ export type Query = {
   myCoHostedPods: Array<Pod>;
   myCoinBalance: CoinBalance;
   myCoinTransactions: Array<CoinTransaction>;
+  /**
+   * The commission offers the signed-in host or venue owner holds with a pod
+   * left on them, running or about to. The next pod they create (or that is
+   * created at their venue) uses them on its own.
+   */
+  myCommissionOffers: Array<MyCommissionOffer>;
   /** Every channel, whether it can reach this account, and its code switch. */
   myCommunicationPreference: CommPreference;
   /**
@@ -42677,6 +43116,41 @@ export type QueryCoinTransactionsTableArgs = {
 
 export type QueryCoinUserSearchArgs = {
   term: Scalars['String']['input'];
+};
+
+
+export type QueryCommissionOfferArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryCommissionOfferCandidatesArgs = {
+  kind: CommissionOfferKind;
+  offer_id?: InputMaybe<Scalars['ID']['input']>;
+  term: Scalars['String']['input'];
+};
+
+
+export type QueryCommissionOfferMembersTableArgs = {
+  offer_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCommissionOfferStatsArgs = {
+  months?: InputMaybe<Scalars['Int']['input']>;
+  offer_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryCommissionOfferUsagesTableArgs = {
+  offer_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCommissionOffersTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 

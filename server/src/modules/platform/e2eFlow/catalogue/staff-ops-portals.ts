@@ -2577,6 +2577,48 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Loyalty: Commission Offers',
+    description: 'Campaigns that lower Duncit\'s charges on chosen hosts\' and venues\' next pods, at loyalty.duncit.com/commission-offers/*.',
+    sub_flows: [
+      {
+        name: 'Create, publish and end an offer',
+        description: 'Draft, members, publish with messages, end.',
+        steps: [
+          ['Open /commission-offers/new and click "Save draft" with no name', 'Errors under the name and both dates'],
+          ['Enter a discount of 0 or 101', 'Error "Enter a whole number from 1 to 100."'],
+          ['Enter a name, 100%, 1 pod, today to next week and save', 'Toast "Draft saved. Add hosts and venues, then publish it." and the offer opens as Draft'],
+          ['Click "Add hosts and venues" and confirm with nobody chosen', 'Error "Choose at least one group, list, host or venue."'],
+          ['Search a host by name, pick them and confirm', 'The host is listed with Email and WhatsApp "Waiting"'],
+          ['Click "Publish" and confirm', 'Status Running; the host gets the email, the WhatsApp message and the in-app notice once each'],
+          ['Edit the discount', 'The field is disabled; only the name, description, end date and more pods can change'],
+          ['Add another host while it runs', 'They are messaged straight away'],
+          ['Click "End offer" and confirm', 'Status Ended; new pods are charged as usual and pods already created keep the offer'],
+        ],
+      },
+      {
+        name: 'A host uses the offer on a pod',
+        description: 'mWeb and the app, from Create a Pod to settlement.',
+        steps: [
+          ['Open Create a Pod as a host on the offer (mWeb and the app)', 'A banner names the offer, what Duncit does not charge, the pods left and the end date'],
+          ['Enter a price and spots', '"Offer applied" with what the host earns more; the Duncit lines below are 0 on the charges it covers'],
+          ['Create the pod', 'The offer\'s pods used goes up by one and the next pod is quoted without it once none are left'],
+          ['Cancel the pod', 'The use is given back and can be used on the next pod'],
+          ['Complete a pod on the offer', 'The payout request settles at the reduced charges; Pods on Offer shows it Settled with what Duncit did not earn'],
+        ],
+      },
+      {
+        name: 'Read the dashboard',
+        description: 'Figures and access.',
+        steps: [
+          ['Open /commission-offers/dashboard', 'Tiles Not earned by Duncit, Used the offer, Hosted free of commission, Pods on an offer, Given an offer, Ticket money, Earned by hosts, Emails sent'],
+          ['Change Period to "Last 24 months"', 'URL gets ?months=24 and the charts re-render'],
+          ['Click a campaign', 'Its page opens with its own figures, members and pods'],
+          ['Open an offer with a read-only seat', 'No New offer, Publish, Add or Remove buttons; the server refuses the writes'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Loyalty: Duncit Coin',
     description: 'Coin dashboard, transactions ledger, payout rules, expiry and manual grants at loyalty.duncit.com/duncit-coin/*.',
     sub_flows: [

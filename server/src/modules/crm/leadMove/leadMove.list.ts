@@ -42,7 +42,8 @@ export function moveTableConfig(type: CrmLeadEntityType): TableEntityConfig {
   });
 }
 
-type PageDoc = StoredRow & { toObject?: () => StoredRow };
+/** runTableQuery pages hydrated documents; their fields are read off a plain copy. */
+type PageDoc = { toObject: () => StoredRow };
 
 export function toLeadToMove(type: CrmLeadEntityType, doc: StoredRow): LeadToMove {
   const score = doc.quality?.score;
@@ -70,5 +71,5 @@ export async function leadsToMove(type: CrmLeadEntityType, input?: TableQueryInp
     created_at: 1,
   };
   const { docs, total, page, page_size } = await runTableQuery<PageDoc>(LEAD_MODELS[type], {}, input, moveTableConfig(type), { projection });
-  return { total, page, page_size, rows: docs.map((doc) => toLeadToMove(type, doc.toObject ? doc.toObject() : doc)) };
+  return { total, page, page_size, rows: docs.map((doc) => toLeadToMove(type, doc.toObject())) };
 }

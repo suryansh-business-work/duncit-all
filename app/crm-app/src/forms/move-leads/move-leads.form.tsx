@@ -22,12 +22,15 @@ import {
  */
 export function useMoveLeadsForm(onSubmit: (values: MoveLeadsSubmit) => void) {
   const { t } = useTranslation();
-  const resolver = useMemo(() => formResolver<MoveLeadsValues>(makeMoveLeadsSchema(t)), [t]);
+  const resolver = useMemo(
+    () => formResolver<MoveLeadsValues, MoveLeadsSubmit>(makeMoveLeadsSchema(t)),
+    [t],
+  );
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { control, handleSubmit, getValues, setValue } = useForm<
     MoveLeadsValues,
     any,
-    MoveLeadsValues
+    MoveLeadsSubmit
   >({ defaultValues: moveLeadsDefaults, resolver, mode: 'onTouched' });
   const from = useWatch({ control, name: 'from' });
 
@@ -36,10 +39,7 @@ export function useMoveLeadsForm(onSubmit: (values: MoveLeadsSubmit) => void) {
     if (getValues('to') === from) setValue('to', '');
   }, [from, getValues, setValue]);
 
-  const submit = handleSubmit(({ to, ...values }) => {
-    if (to) onSubmit({ ...values, to });
-  });
-  return { control, from, submit };
+  return { control, from, submit: handleSubmit((values) => onSubmit(values)) };
 }
 
 interface Props {

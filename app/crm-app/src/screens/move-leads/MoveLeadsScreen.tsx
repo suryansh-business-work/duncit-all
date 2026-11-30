@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Text, XStack, YStack } from 'tamagui';
@@ -13,7 +13,12 @@ import { SearchBar } from '@/components/mobile/SearchBar';
 import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
 import { useLeadsToMove, useMoveLeads, type LeadToMove } from '@/features/lead-move/useMoveLeads';
-import { MOVE_LEADS_LIMITS, MoveLeadsForm, useMoveLeadsForm } from '@/forms/move-leads';
+import {
+  MOVE_LEADS_LIMITS,
+  MoveLeadsForm,
+  useMoveLeadsForm,
+  type MoveLeadsSubmit,
+} from '@/forms/move-leads';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { MoveLeadRow } from './MoveLeadRow';
@@ -30,21 +35,19 @@ export function MoveLeadsScreen() {
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const listRef = useRef<FlatList<LeadToMove>>(null);
   const [search, setSearch] = useState('');
-  const reload = useRef<() => Promise<void>>(async () => undefined);
-  const onMoved = useCallback(() => {
-    // The result is at the top of the list; the Move button is under the thumb.
-    listRef.current?.scrollToOffset({ offset: 0, animated: true });
-    fireAndForget(reload.current(), logs.crmApp, 'crm-app/MoveLeads', 'reload');
-  }, []);
-  const moves = useMoveLeads(onMoved);
+  const moves = useMoveLeads();
   const { ticked, toggle, clear, pending, result } = moves;
   const form = useMoveLeadsForm(moves.ask);
   const leads = useLeadsToMove(form.from, search);
-  useEffect(() => {
-    reload.current = leads.refresh;
-  }, [leads.refresh]);
   // Ticks belong to the type they were made in.
   useEffect(() => clear(), [form.from, clear]);
+
+  const move = async (values: MoveLeadsSubmit) => {
+    if (!(await moves.move(values))) return;
+    // The result is at the top of the list; the Move button is under the thumb.
+    listRef.current?.scrollToOffset({ offset: 0, animated: true });
+    await leads.refresh();
+  };
 
   const count = ticked.size;
   const tooMany = count > MOVE_LEADS_LIMITS.leads;
@@ -140,7 +143,7 @@ export function MoveLeadsScreen() {
           cancelLabel={t('shell.common.cancel')}
           busy={moves.busy}
           error={moves.error}
-          onConfirm={moves.confirm}
+          onConfirm={() => fireAndForget(move(pending), logs.crmApp, 'crm-app/MoveLeads', 'move')}
           onCancel={moves.cancel}
           testID="move-dialog"
         />

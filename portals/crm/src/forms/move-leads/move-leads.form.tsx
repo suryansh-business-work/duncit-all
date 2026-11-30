@@ -7,8 +7,7 @@ import { RhfTextField } from '@duncit/forms';
 import { MOVE_LEAD_TYPES, MOVE_LEADS_LIMITS } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/shell';
 import { CRM_MOVE_LEAD_TYPE_KEY } from '@duncit/utils';
-import { moveLeadsDefaults, moveLeadsSchema } from './move-leads.schema';
-import type { MoveLeadsFormProps, MoveLeadsSubmit, MoveLeadsValues } from './move-leads.types';
+import { moveLeadsDefaults, moveLeadsSchema, type MoveLeadsFormProps, type MoveLeadsSubmit, type MoveLeadsValues } from './move-leads.types';
 
 /** Tools → Move leads: which lead type the ticked leads leave, which they become, and why. */
 export default function MoveLeadsForm({ busy, selectedCount, onFromChange, onSubmit }: Readonly<MoveLeadsFormProps>) {

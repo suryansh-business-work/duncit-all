@@ -203,6 +203,19 @@ describe('CRM › Tools › Move leads', () => {
     expect(submit()).toHaveTextContent('Move 1 lead');
   });
 
+  it('says so when the server answers without a result, and keeps the ticked leads', async () => {
+    const input: CrmLeadMoveInput = { from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: ['l1'], reason: null };
+    await renderPage([{ request: { query: MOVE_CRM_LEADS, variables: { input } }, result: { data: null } }]);
+    tick([lead()]);
+    await pickTo('Host leads');
+    fireEvent.click(submit());
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Move' }));
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith('An unexpected error occurred. Try again or reload the page.'));
+    expect(notify).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('move-result')).toBeNull();
+    expect(submit()).toHaveTextContent('Move 1 lead');
+  });
+
   it('can be called off from the confirmation', async () => {
     await renderPage();
     tick([lead()]);

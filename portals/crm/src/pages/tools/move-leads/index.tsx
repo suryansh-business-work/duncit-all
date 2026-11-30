@@ -44,7 +44,7 @@ export default function MoveLeadsPage() {
     try {
       const { data } = await moveLeads({ variables: { input: toMoveLeadsInput(values, selected.map((row) => row.id)) } });
       const outcome = data?.moveCrmLeads;
-      if (!outcome) return;
+      if (!outcome) throw new Error(t('crm.components.unexpectedError'));
       setResult(outcome);
       notify(
         t('crm.moveLeads.result', { vars: { moved: String(outcome.moved), skipped: String(outcome.skipped), failed: String(outcome.failed) } }),

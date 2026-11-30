@@ -11,16 +11,19 @@ import { zodResolver } from '@hookform/resolvers/zod';
  * `raw` hands the submit handler the values as typed instead of the schema's
  * parsed output — for a form whose shared schema checks only some of its
  * fields (the lead editor), so the rest are not stripped on the way out.
+ *
+ * `Output` is named by a form whose schema refuses a value the fields can hold
+ * (Move leads: no target picked yet), so its submit handler gets the narrower type.
  */
 /** Any Zod object schema a form here validates with. */
 export type FormSchema = Parameters<typeof zodResolver>[0];
 
-export const formResolver = <Values extends FieldValues>(
+export const formResolver = <Values extends FieldValues, Output extends FieldValues = Values>(
   schema: FormSchema,
   options: { raw?: boolean } = {},
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-): Resolver<Values, any, Values> =>
+): Resolver<Values, any, Output> =>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (options.raw
     ? zodResolver(schema, undefined, { raw: true })
-    : zodResolver(schema)) as unknown as Resolver<Values, any, Values>;
+    : zodResolver(schema)) as unknown as Resolver<Values, any, Output>;

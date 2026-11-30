@@ -105,7 +105,7 @@ export function checkMoveInput(input: MoveInput): MovePlan {
 
 const nameOf = (lead: StoredLead, type: CrmLeadEntityType) => String(lead[LEAD_NAME_FIELDS[type]] ?? '');
 const plural = (type: CrmLeadEntityType) => `${LEAD_LABELS[type].toLowerCase()}s`;
-const row = (lead_id: string, name: string, outcome: MoveOutcome, reason = '', carried_fields: string[] = []): MoveRow => ({
+const row = (lead_id: string, name: string, outcome: MoveOutcome, reason: string, carried_fields: string[] = []): MoveRow => ({
   lead_id,
   name,
   outcome,

@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
-import { fireAndForget, logs } from '@duncit/logs';
 
 import { toMoveLeadsInput, type MoveLeadsSubmit, type MoveLeadType } from '@/forms/move-leads';
 import { CrmAppLeadsToMoveDocument, CrmAppMoveLeadsDocument } from '@/graphql/leadMove';
@@ -44,9 +43,9 @@ export function useLeadsToMove(from: MoveLeadType, search: string) {
 
 /**
  * Which leads are ticked, the move waiting for a yes, and how the last one
- * went. `onMoved` runs once the server has answered, so the list can reload.
+ * went. `move` says whether the server answered, so the screen can reload.
  */
-export function useMoveLeads(onMoved: () => void) {
+export function useMoveLeads() {
   const { t } = useTranslation();
   const [ticked, setTicked] = useState(NONE);
   const [pending, setPending] = useState<MoveLeadsSubmit | null>(null);
@@ -70,7 +69,7 @@ export function useMoveLeads(onMoved: () => void) {
   const cancel = useCallback(() => setPending(null), []);
   const closeResult = useCallback(() => setResult(null), []);
 
-  const move = async (values: MoveLeadsSubmit) => {
+  const move = async (values: MoveLeadsSubmit): Promise<boolean> => {
     setBusy(true);
     setError(null);
     try {
@@ -82,16 +81,14 @@ export function useMoveLeads(onMoved: () => void) {
       clear();
       if (moveCrmLeads.failed > 0) haptics.error();
       else haptics.success();
-      onMoved();
+      return true;
     } catch (err) {
       setError(errorMessage(err, t('crmApp.common.saveFailed')));
+      return false;
     } finally {
       setBusy(false);
     }
   };
-  const confirm = () => {
-    if (pending) fireAndForget(move(pending), logs.crmApp, 'crm-app/MoveLeads', 'move');
-  };
 
-  return { ticked, toggle, clear, pending, ask, cancel, confirm, busy, error, result, closeResult };
+  return { ticked, toggle, clear, pending, ask, cancel, move, busy, error, result, closeResult };
 }

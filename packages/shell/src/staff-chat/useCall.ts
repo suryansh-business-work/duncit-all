@@ -143,6 +143,9 @@ export function useCall(
   const stopRing = useRef<(() => void) | null>(null);
   const startedAt = useRef<Date | null>(null);
   const answered = useRef(false);
+  /** Still known after teardown: the row arrives once the call is already over. */
+  const lastPeer = useRef<string | null>(null);
+  if (peerId) lastPeer.current = peerId;
   const pendingOffer = useRef<RTCSessionDescriptionInit | null>(null);
 
   const teardown = useCallback(() => {
@@ -428,6 +431,7 @@ export function useCall(
       // a call button that does nothing at all. It opens, then it fills in.
       setKind(callKind);
       setPeerId(otherId);
+      setLastCallId(null);
       setPhase('ringing');
       try {
         const stream = await openMedia(callKind);
@@ -526,6 +530,7 @@ export function useCall(
       setKind(signal.kind ?? 'AUDIO');
       setPeerId(signal.from);
       setPeerName(signal.from_name ?? 'Coworker');
+      setLastCallId(null);
       setPhase('incoming');
       stopRing.current = startRinging();
     };
@@ -577,6 +582,11 @@ export function useCall(
       teardown();
     };
 
+    /** The other end hung up, so they wrote the row a recording made here belongs to. */
+    const onSaved = (saved: { from: string; call_id: string; outcome: string }) => {
+      if (saved.outcome === 'ANSWERED' && saved.from === lastPeer.current) setLastCallId(saved.call_id);
+    };
+
     /** The server refused the call outright — say so instead of vanishing. */
     const onCallError = (payload: { reason?: string }) => {
       setError(
@@ -609,6 +619,7 @@ export function useCall(
     socket.on('call_ice', onIce);
     socket.on('call_decline', onDecline);
     socket.on('call_end', onEnd);
+    socket.on('call_saved', onSaved);
     return () => {
       socket.off('connect', onConnect);
       socket.off('call_error', onCallError);
@@ -617,6 +628,7 @@ export function useCall(
       socket.off('call_ice', onIce);
       socket.off('call_decline', onDecline);
       socket.off('call_end', onEnd);
+      socket.off('call_saved', onSaved);
     };
   }, [socket, phase, peerId, kind, record, teardown]);
 

@@ -180,6 +180,8 @@ export const staffChatTypeDefs = /* GraphQL */ `
     ended_at: String
     "The mp4 this call was recorded to, once FFmpeg has produced it."
     recording_url: String
+    "When the other person allowed the recording; null when nobody was asked, and then it is never transcribed. The words: speechForSource, integration staff_call, source_id the call."
+    recording_consent_at: String
   }
 
   "A conversation you already have, for the list down the side."

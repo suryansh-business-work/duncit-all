@@ -3,7 +3,9 @@ import { useTranslation } from '../i18n/useTranslation';
 import CallPanel from './call-panel';
 import type { Coworker } from './queries';
 import type { useCall } from './useCall';
+import RecordingNotice from './RecordingNotice';
 import type { useCallRecorder } from './useCallRecorder';
+import type { useRecordingConsent } from './useRecordingConsent';
 
 type Call = ReturnType<typeof useCall>;
 type Recorder = ReturnType<typeof useCallRecorder>;
@@ -13,6 +15,7 @@ interface Props {
   peer: Coworker | null;
   call: Call;
   recorder: Recorder;
+  consent: ReturnType<typeof useRecordingConsent>;
   onSendRecording: (url: string) => void;
 }
 
@@ -38,6 +41,7 @@ export default function CallWindow({
   peer,
   call,
   recorder,
+  consent,
   onSendRecording,
 }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -108,9 +112,10 @@ export default function CallWindow({
         recordPct={recorder.pct}
         recordUrl={recorder.url}
         recordError={recorder.error}
-        onToggleRecord={recorder.toggle}
+        onToggleRecord={consent.toggle}
         onSendRecording={onSendRecording}
         onDismissRecording={recorder.reset}
+        recordNotice={<RecordingNotice consent={consent} peerName={name} />}
       />
     </FloatingWindow>
   );

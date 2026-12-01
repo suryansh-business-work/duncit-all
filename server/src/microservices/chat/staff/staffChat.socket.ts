@@ -2,6 +2,8 @@ import { logs } from '@observability/log';
 import { getIo, type AuthedSocket } from '@realtime/io';
 import { staffChatService } from './staffChat.service';
 import type { CallKind, CallOutcome } from './staffCall.model';
+import { callConnected, callOver, callResumed, takeConsent } from './staffCallConsent';
+import { attachRecordingRelay } from './staffCallRecording.socket';
 import {
   addSocket,
   lastSeenOf,
@@ -167,8 +169,10 @@ function attachCallRelay(socket: AuthedSocket) {
         pair(me, payload.to);
       } else if (ENDING.has(event)) {
         unpair(me);
+        callOver(me, payload.to);
         cancelPendingEnd(me);
       }
+      if (event === 'call_answer') callConnected(me, payload.to);
 
       // The offer carries the caller's NAME. Whoever is being rung may have the
       // chat closed and nothing loaded, so resolving the name in the browser
@@ -242,13 +246,20 @@ export function attachStaffChatHandlers() {
             outcome: payload.outcome,
             durationSeconds: Number(payload.durationSeconds ?? 0),
             startedAt: payload.startedAt ? new Date(payload.startedAt) : new Date(),
+            consent: payload.outcome === 'ANSWERED' ? takeConsent(userId, payload.peerId) : null,
           })
-          .then((callId) => ack?.(callId))
+          .then((callId) => {
+            ack?.(callId);
+            // Whoever did not hang up has no other way to know which row their
+            // recording belongs to.
+            socket.to(room(payload.peerId as string)).emit('call_saved', { from: userId, call_id: callId, outcome: payload.outcome });
+          })
           .catch(() => ack?.(null));
       }
     );
 
     attachCallRelay(socket);
+    attachRecordingRelay(socket, userId, room);
 
     /*
       "I reconnected and the call is still running."
@@ -261,6 +272,7 @@ export function attachStaffChatHandlers() {
       if (!payload?.to) return;
       cancelPendingEnd(userId);
       pair(userId, payload.to);
+      callResumed(userId, payload.to);
     });
 
     socket.on('disconnect', () => {
@@ -284,6 +296,7 @@ export function attachStaffChatHandlers() {
             pendingEnd.delete(userId);
             const partner = unpair(userId);
             if (partner) {
+              callOver(userId, partner);
               getIo().to(room(partner)).emit('call_end', { from: userId, reason: 'DISCONNECTED' });
             }
           }, DISCONNECT_GRACE_MS)

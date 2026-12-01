@@ -3,11 +3,13 @@ import RecordingPlayer from './RecordingPlayer';
 import type { Coworker } from './queries';
 import type { useCall } from './useCall';
 import type { useCallRecorder } from './useCallRecorder';
+import type { useRecordingConsent } from './useRecordingConsent';
 
 interface Props {
   peer: Coworker | null;
   call: ReturnType<typeof useCall>;
   recorder: ReturnType<typeof useCallRecorder>;
+  consent: ReturnType<typeof useRecordingConsent>;
   callOpen: boolean;
   playingRecording: string | null;
   onClosePlayer: () => void;
@@ -25,6 +27,7 @@ export default function ChatWindows({
   peer,
   call,
   recorder,
+  consent,
   callOpen,
   playingRecording,
   onClosePlayer,
@@ -39,6 +42,7 @@ export default function ChatWindows({
         peer={peer}
         call={call}
         recorder={recorder}
+        consent={consent}
         onSendRecording={onSendRecording}
       />
     </>

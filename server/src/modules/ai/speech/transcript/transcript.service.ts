@@ -22,8 +22,9 @@ const notFound = () => new GraphQLError('That transcript does not exist.', { ext
  * its feature says. Running the service is not a reason to read private calls.
  */
 export async function canReadJob(user: AuthUser, job: LeanSpeechJob): Promise<boolean> {
-  if (hasRole(user, ['SUPER_ADMIN']) || (job.requested_by !== '' && job.requested_by === user.id)) return true;
   const integration = speechIntegration(job.integration);
+  const overseen = hasRole(user, ['SUPER_ADMIN']) && !integration?.participants_only;
+  if (overseen || (job.requested_by !== '' && job.requested_by === user.id)) return true;
   if (!integration) return false;
   if (integration.canRead) return integration.canRead(user, viewOf(job));
   return hasRole(user, integration.read_roles);

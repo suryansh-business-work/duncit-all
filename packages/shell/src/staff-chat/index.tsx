@@ -88,7 +88,7 @@ export function StaffChatPanel({
     chat.setOpenPeerId(next?.id ?? null);
   };
 
-  const { call, recorder, callWindowOpen, busyStage } = useChatCall({
+  const { call, recorder, consent, callWindowOpen, busyStage } = useChatCall({
     meId,
     data,
     chat,
@@ -112,6 +112,7 @@ export function StaffChatPanel({
         peer={peer}
         call={call}
         recorder={recorder}
+        consent={consent}
         callOpen={callWindowOpen}
         playingRecording={playingRecording}
         onClosePlayer={() => setPlayingRecording(null)}

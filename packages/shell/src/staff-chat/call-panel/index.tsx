@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Box, Stack } from '@mui/material';
 import CallWaveform from '../CallWaveform';
 import CallControls from '../call-controls';
@@ -51,6 +51,8 @@ interface Props {
   onToggleRecord: () => void;
   onSendRecording: (url: string) => void;
   onDismissRecording: () => void;
+  /** The question before a recording, and the notice while one runs. */
+  recordNotice: ReactNode;
 }
 
 /**
@@ -91,6 +93,7 @@ export default function CallPanel({
   onToggleRecord,
   onSendRecording,
   onDismissRecording,
+  recordNotice,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -126,6 +129,8 @@ export default function CallPanel({
       {phase !== 'idle' && (
         <CallHeader phase={phase} kind={kind} peerName={peerName} peerPhoto={peerPhoto} sharing={sharing} />
       )}
+
+      {connected && recordNotice}
 
       {/* The one part that grows. Everything else keeps its natural height. */}
       <Box

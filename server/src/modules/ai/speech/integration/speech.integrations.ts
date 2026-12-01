@@ -46,6 +46,8 @@ export interface SpeechIntegration {
   read_roles: readonly string[];
   /** A closer rule than a role: a call's two people, a file's own visibility. */
   canRead?: (user: AuthUser, job: SpeechJobView) => Promise<boolean>;
+  /** Read by nobody but the people `canRead` names: being a Super Admin is not enough. */
+  participants_only?: boolean;
   /** What the owner does with a finished transcript. Run again until it succeeds. */
   onCompleted?: (job: SpeechJobView, transcript: CompletedTranscript) => Promise<void>;
   /** What the owner does when a person corrected the words afterwards. */

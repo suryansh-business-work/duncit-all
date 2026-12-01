@@ -2,7 +2,8 @@
  * A call, in the thread where it happened: whether it connected, how long it
  * ran, and whether there is a recording to play or download.
  */
-import { fireEvent, render } from '@testing-library/react';
+import { MockedProvider } from '@apollo/client/testing/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import CallRow from '../src/staff-chat/CallRow';
@@ -63,5 +64,22 @@ describe('CallRow', () => {
   it('offers neither a play chip nor a download with no recording at all', () => {
     const { container } = render(<CallRow call={CALL} meId="u-1" formats={FORMATS} onPlay={vi.fn()} />);
     expect(container.querySelector('.MuiChip-root')).toBeNull();
+  });
+
+  it('offers the transcript only of a recording the other person allowed, and opens it', async () => {
+    const recorded = { ...CALL, recording_url: 'https://ik.duncit.com/call.mp4' };
+    const row = (call: StaffCall) => (
+      <MockedProvider mocks={[]}>
+        <CallRow call={call} meId="u-1" formats={FORMATS} onPlay={vi.fn()} />
+      </MockedProvider>
+    );
+    const { rerender, queryByLabelText, getByLabelText, findByText, queryByText, getByText } = render(row(recorded));
+    expect(queryByLabelText('Read the transcript')).toBeNull();
+
+    rerender(row({ ...recorded, recording_consent_at: '2026-12-01T10:00:00.000Z' }));
+    fireEvent.click(getByLabelText('Read the transcript'));
+    expect(await findByText('Call transcript')).toBeTruthy();
+    fireEvent.click(getByText('Close'));
+    await waitFor(() => expect(queryByText('Call transcript')).toBeNull());
   });
 });

@@ -905,6 +905,18 @@ localStorage would mean "per portal you happen to have open". The position is st
 of the available travel, not a pixel offset, so a tab placed on a 4K monitor is still reachable on a
 laptop.
 
+## Recording a staff call
+
+Nobody is recorded without being asked. The record button asks the other person
+(`useRecordingConsent`), and the recorder starts only on their Allow. While it runs their call
+window says who is recording, with a Stop recording button (`RecordingNotice`). Every take asks
+again. A browser tab from before this change cannot answer, so nothing is recorded.
+
+The server relays the question and keeps the answer on the call (`recording_consent_at`). Only a
+recording with one is turned into text, and the call row then offers Read the transcript. Only the
+two people on the call can read it; being a Super Admin is not enough. A recording is attached to the call it was taken
+on (`useTakeCall`), also when another call starts before it is ready.
+
 ## Chat theme
 
 How a person's own messages look in a console's chats. One choice per person, kept on the server

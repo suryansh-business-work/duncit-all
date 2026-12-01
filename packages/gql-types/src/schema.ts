@@ -63073,6 +63073,8 @@ export type StaffCall = {
   kind: Scalars['String']['output'];
   /** ANSWERED, MISSED, DECLINED or CANCELLED. */
   outcome: Scalars['String']['output'];
+  /** When the other person allowed the recording; null when nobody was asked, and then it is never transcribed. The words: speechForSource, integration staff_call, source_id the call. */
+  recording_consent_at?: Maybe<Scalars['String']['output']>;
   /** The mp4 this call was recorded to, once FFmpeg has produced it. */
   recording_url?: Maybe<Scalars['String']['output']>;
   started_at?: Maybe<Scalars['String']['output']>;

@@ -111,6 +111,7 @@ const panel = (over: Partial<PanelProps> = {}) => {
           recordPct={0}
           recordUrl={null}
           recordError={null}
+          recordNotice={null}
           {...handlers}
           {...over}
         />
@@ -245,5 +246,12 @@ describe('CallPanel', () => {
     }
 
     expect(container.innerHTML).not.toBe('');
+  });
+
+  it('shows the recording notice while the call is up and never before', async () => {
+    const notice = <p>They want to record</p>;
+    expect(panel({ phase: 'incoming', recordNotice: notice }).container.textContent).not.toContain('They want to record');
+    expect(panel({ phase: 'connected', recordNotice: notice }).container.textContent).toContain('They want to record');
+    await settle();
   });
 });

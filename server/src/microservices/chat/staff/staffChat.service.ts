@@ -2,6 +2,8 @@ import { GraphQLError } from 'graphql';
 import { UserModel } from '@modules/access/user/user.model';
 import { escapedSearchRegex } from '@utils/table-query';
 import { StaffCallModel, type CallKind, type CallOutcome } from './staffCall.model';
+import { transcribeStaffCall } from './staffCall.speech';
+import type { RecordingConsent } from './staffCallConsent';
 import { STAFF_ROLES, StaffMessageModel, reactionEmoji, threadKey } from './staffChat.model';
 import { StaffChatStateModel } from './staffChatState.model';
 
@@ -577,6 +579,7 @@ export const staffChatService = {
       started_at: doc.started_at?.toISOString() ?? null,
       ended_at: doc.ended_at?.toISOString() ?? null,
       recording_url: doc.recording_url ?? null,
+      recording_consent_at: doc.recording_consent?.granted_at?.toISOString() ?? null,
     }));
   },
 
@@ -599,6 +602,7 @@ export const staffChatService = {
     if (!doc) {
       throw new GraphQLError('That call is not yours', { extensions: { code: 'NOT_FOUND' } });
     }
+    await transcribeStaffCall(callId, doc.recording_consent ?? null, meId, url);
     return true;
   },
 
@@ -610,11 +614,13 @@ export const staffChatService = {
     outcome: CallOutcome;
     durationSeconds: number;
     startedAt: Date;
+    consent?: RecordingConsent | null;
   }) {
     const doc = await StaffCallModel.create({
       thread_key: threadKey(input.meId, input.peerId),
       from_user_id: input.meId,
       to_user_id: input.peerId,
+      recording_consent: input.consent ?? null,
       kind: input.kind,
       outcome: input.outcome,
       duration_seconds: Math.max(0, Math.round(input.durationSeconds)),

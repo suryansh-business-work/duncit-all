@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { Box, Chip, Link, Stack, Tooltip, Typography } from '@mui/material';
 import CallIcon from '@mui/icons-material/Call';
 import CallMissedIcon from '@mui/icons-material/CallMissed';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined';
 import DownloadIcon from '@mui/icons-material/Download';
+import NotesIcon from '@mui/icons-material/Notes';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../i18n/useTranslation';
+import CallTranscriptDialog from './CallTranscriptDialog';
 import { callDuration } from './timeline';
 import type { StaffCall } from './queries';
 import type { ChatFormats } from './useChatSettings';
@@ -54,6 +57,7 @@ const OUTCOME_KEY: Record<StaffCall['outcome'], string> = {
  */
 export default function CallRow({ call, meId, formats, onPlay }: Readonly<Props>) {
   const { t } = useTranslation();
+  const [reading, setReading] = useState(false);
   const outgoing = call.from_user_id === meId;
   const answered = call.outcome === 'ANSWERED';
   const when = call.started_at ? formats.full.format(new Date(call.started_at)) : '';
@@ -130,7 +134,15 @@ export default function CallRow({ call, meId, formats, onPlay }: Readonly<Props>
             </DuncitIconButton>
           </Tooltip>
         )}
+        {call.recording_url && call.recording_consent_at && (
+          <Tooltip title={t('shell.chat.callRow.transcript')}>
+            <DuncitIconButton size="small" aria-label={t('shell.chat.callRow.transcript')} onClick={() => setReading(true)}>
+              <NotesIcon fontSize="small" />
+            </DuncitIconButton>
+          </Tooltip>
+        )}
       </Stack>
+      {reading && <CallTranscriptDialog callId={call.id} onClose={() => setReading(false)} />}
     </Stack>
   );
 }

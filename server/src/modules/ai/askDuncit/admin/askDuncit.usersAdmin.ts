@@ -92,7 +92,7 @@ const plain = <T>(doc: T): T => {
 const blankUser = (userId: string, name: string, role: string): IAskDuncitUser =>
   ({ _id: new Types.ObjectId(), user_id: userId, user_name: name, role_key: role, access: 'ROLE', customized: false }) as unknown as IAskDuncitUser;
 
-const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+const escapeRegex = (text: string) => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 interface Account {
   _id: Types.ObjectId;

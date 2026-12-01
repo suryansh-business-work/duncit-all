@@ -190,6 +190,16 @@ const HIDDEN_TOOLS: ReadonlySet<string> = new Set(['find_tools', 'describe_tool'
 /** What the assistant did for this answer, as the person may see it. */
 export const visibleToolCalls = (calls: readonly AskDuncitToolCallView[]): AskDuncitToolCallView[] => calls.filter((call) => !HIDDEN_TOOLS.has(call.name));
 
+/** A key for each line of a list whose names repeat: the name and how many of it came before, so a line keeps its key as others are added. */
+export function repeatKeys(names: readonly string[]): string[] {
+  const seen = new Map<string, number>();
+  return names.map((name) => {
+    const before = seen.get(name) ?? 0;
+    seen.set(name, before + 1);
+    return `${name}:${before}`;
+  });
+}
+
 /** What it is doing right now ("Find pods"), or null while it is only thinking. */
 export const runningToolTitle = (calls: readonly AskDuncitToolCallView[]): string | null =>
   visibleToolCalls(calls)

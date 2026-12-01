@@ -36,8 +36,8 @@ export default function UserAccessPanel({ user, onChanged }: Readonly<Props>) {
       await save({ variables: { userId: user.user_id, input: userAccessInput(values) } });
       notifySuccess(t('ai.askDuncit.saved'));
       onChanged();
-    } catch (e) {
-      notifyError(parseApiError(e) || t('ai.askDuncit.saveFailed'));
+    } catch (error) {
+      notifyError(parseApiError(error) || t('ai.askDuncit.saveFailed'));
     }
   };
   const onReset = async () => {
@@ -47,8 +47,8 @@ export default function UserAccessPanel({ user, onChanged }: Readonly<Props>) {
       await reset({ variables: { userId: user.user_id } });
       notifySuccess(t('ai.askDuncit.saved'));
       onChanged();
-    } catch (e) {
-      notifyError(parseApiError(e) || t('ai.askDuncit.saveFailed'));
+    } catch (error) {
+      notifyError(parseApiError(error) || t('ai.askDuncit.saveFailed'));
     }
   };
 

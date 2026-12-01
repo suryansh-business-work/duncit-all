@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
+import { repeatKeys } from '@duncit/utils';
 import type { TurnDetail } from '../shared/accessTypes';
 import { sourceKey } from '../shared/labels';
 
@@ -34,12 +35,14 @@ export default function TurnTrace({ detail }: Readonly<{ detail: TurnDetail }>) 
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const traced = detail.trace_context.length > 0;
+  const callKeys = repeatKeys(detail.tool_calls.map((call) => call.name));
+  const searchKeys = repeatKeys(detail.trace_searches.map((search) => search.query));
   return (
     <Stack sx={{ gap: 2.5 }}>
       <Section title={t('ai.askDuncit.turn.toolCalls')}>
         {detail.tool_calls.length === 0 && <Quiet>{t('ai.askDuncit.turn.noTools')}</Quiet>}
         {detail.tool_calls.map((call, i) => (
-          <Stack key={`${call.name}-${i}`} direction="row" sx={{ flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
+          <Stack key={callKeys[i]} direction="row" sx={{ flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
             <Chip size="small" color={STATUS_COLOR[call.status] ?? 'default'} label={call.status} />
             <Typography variant="body2">{call.title}</Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -51,7 +54,7 @@ export default function TurnTrace({ detail }: Readonly<{ detail: TurnDetail }>) 
       <Section title={t('ai.askDuncit.turn.searches')}>
         {detail.trace_searches.length === 0 && <Quiet>{t(traced ? 'ai.askDuncit.turn.noSearches' : 'ai.askDuncit.turn.noTrace')}</Quiet>}
         {detail.trace_searches.map((search, i) => (
-          <Typography key={`${search.query}-${i}`} variant="body2" sx={{ wordBreak: 'break-word' }}>
+          <Typography key={searchKeys[i]} variant="body2" sx={{ wordBreak: 'break-word' }}>
             {t('ai.askDuncit.turn.searchLine', { vars: { query: search.query, found: search.found.join(', ') || t('ai.askDuncit.turn.nothingFound') } })}
           </Typography>
         ))}

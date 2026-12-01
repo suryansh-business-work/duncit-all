@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import {
   errorKey,
+  repeatKeys,
   runningToolTitle,
   toolStatusKey,
   visibleToolCalls,
@@ -31,11 +32,12 @@ function ToolSteps({ calls }: Readonly<{ calls: AskDuncitMessageView['tool_calls
   const { t } = useTranslation();
   const shown = visibleToolCalls(calls).filter((call) => call.status !== 'RUNNING');
   if (!shown.length) return null;
+  const keys = repeatKeys(shown.map((call) => call.name));
   return (
     <XStack flexWrap="wrap" gap={6} marginBottom={8}>
       {shown.map((call, i) => (
         <XStack
-          key={`${call.name}-${i}`}
+          key={keys[i]}
           alignItems="center"
           borderWidth={1}
           borderColor="$borderColor"

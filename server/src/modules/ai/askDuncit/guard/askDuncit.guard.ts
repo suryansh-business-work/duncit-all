@@ -189,14 +189,14 @@ export function sanitizeAnswer(text: string, rules: AnswerRules = {}): { text: s
     removed += 1;
     return replacement;
   };
-  let out = text.replace(LEAKY_IMAGE, (match, url: string) => {
+  let out = text.replaceAll(LEAKY_IMAGE, (match, url: string) => {
     const query = url.split('?')[1];
     return query && LEAKY_QUERY.test(query) ? drop('') : match;
   });
   if (rules.blockExternalLinks) {
     const hosts = rules.allowedHosts ?? [];
-    out = out.replace(MARKDOWN_LINK, (match, label: string, url: string) => (isAllowedLink(url, hosts) ? match : drop(label)));
-    out = out.replace(BARE_URL, (url) => (isAllowedLink(url, hosts) ? url : drop('')));
+    out = out.replaceAll(MARKDOWN_LINK, (match, label: string, url: string) => (isAllowedLink(url, hosts) ? match : drop(label)));
+    out = out.replaceAll(BARE_URL, (url) => (isAllowedLink(url, hosts) ? url : drop('')));
   }
   return { text: out, removed };
 }

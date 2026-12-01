@@ -80,7 +80,7 @@ export const askDuncitContextBlocks = {
   table: (query: TableQueryInput | null | undefined) => runTableQuery<IAskDuncitContextBlock>(AskDuncitContextBlockModel, {}, query, TABLE),
 
   async get(id: string): Promise<IAskDuncitContextBlock | null> {
-    return Types.ObjectId.isValid(id) ? AskDuncitContextBlockModel.findById(id).lean<IAskDuncitContextBlock>() : null;
+    return Types.ObjectId.isValid(id) ? await AskDuncitContextBlockModel.findById(id).lean<IAskDuncitContextBlock>() : null;
   },
 
   /** The blocks for this turn, most important first. */

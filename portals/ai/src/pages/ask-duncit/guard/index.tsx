@@ -32,8 +32,8 @@ export default function AskDuncitGuardPage() {
       await save({ variables: { input: guardInput(values) } });
       await refetch();
       notifySuccess(t('ai.askDuncit.saved'));
-    } catch (e) {
-      notifyError(parseApiError(e) || t('ai.askDuncit.saveFailed'));
+    } catch (error_) {
+      notifyError(parseApiError(error_) || t('ai.askDuncit.saveFailed'));
     }
   };
 

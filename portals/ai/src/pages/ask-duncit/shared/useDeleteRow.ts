@@ -18,8 +18,8 @@ export function useDeleteRow(mutation: DocumentNode, question: string, onDeleted
       try {
         await remove({ variables: { id: row.id } });
         onDeleted();
-      } catch (e) {
-        notifyError(parseApiError(e) || t('ai.askDuncit.saveFailed'));
+      } catch (error) {
+        notifyError(parseApiError(error) || t('ai.askDuncit.saveFailed'));
       }
     },
     [confirm, remove, question, onDeleted, t]

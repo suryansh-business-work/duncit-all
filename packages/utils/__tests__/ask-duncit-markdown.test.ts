@@ -44,6 +44,8 @@ describe('appPathOf', () => {
     expect(appPathOf('https://mweb.duncit.com.evil.io/x', hosts)).toBeNull();
     expect(appPathOf('https://evil.io/mweb.duncit.com', hosts)).toBeNull();
     expect(appPathOf('mailto:hi@duncit.com', hosts)).toBeNull();
+    expect(appPathOf('https://mweb.duncit.com@evil.io/x', hosts)).toBeNull();
+    expect(appPathOf('https://mweb.duncit.com/a b', hosts)).toBeNull();
   });
 });
 

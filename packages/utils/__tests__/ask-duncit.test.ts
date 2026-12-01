@@ -31,6 +31,7 @@ import {
   voiceErrorKey,
   type AskDuncitActionView,
   type AskDuncitMessageView,
+  repeatKeys,
   visibleToolCalls,
   runningToolTitle,
   streamingIdOf,
@@ -165,6 +166,7 @@ describe('what the assistant is doing', () => {
   it('shows what it did for the person and never its own plumbing', () => {
     const calls = [call('find_tools', 'OK'), call('call_tool', 'RUNNING'), call('search_knowledge', 'OK'), call('find_pods', 'OK', 'Find pods'), call('remember_fact', 'OK')];
     expect(visibleToolCalls(calls).map((c) => c.title)).toEqual(['Find pods']);
+    expect(repeatKeys(['find_pods', 'my_bookings', 'find_pods'])).toEqual(['find_pods:0', 'my_bookings:0', 'find_pods:1']);
   });
 
   it('names the latest tool still running, or nothing while it only thinks', () => {

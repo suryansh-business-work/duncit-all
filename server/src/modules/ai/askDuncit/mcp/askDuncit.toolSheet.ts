@@ -42,7 +42,8 @@ export function compactParameters(tool: McpTool): string {
 
 /** One line for the model: name, what it does, how it is approved, its parameters. */
 export function toolSheet(tool: McpTool, needsApproval: boolean): string {
-  const effect = tool.risk === 'READ' ? 'reads' : `changes data${needsApproval ? ', needs their approval' : ''}`;
+  const approval = needsApproval ? ', needs their approval' : '';
+  const effect = tool.risk === 'READ' ? 'reads' : `changes data${approval}`;
   // The catalog's description ends with how the tool runs, which the model does not need to pick it.
   const [summary] = summaryOf(tool.description).split(' Runs the Duncit GraphQL');
   return `- ${tool.name} (${effect}): ${summary} | ${compactParameters(tool)}`;

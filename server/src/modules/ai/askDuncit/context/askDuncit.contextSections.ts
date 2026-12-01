@@ -32,7 +32,7 @@ export interface ContextSection {
   body: string;
 }
 
-type Build = (ctx: TurnContext, question: string) => Promise<string>;
+type Build = (ctx: TurnContext, question: string) => string | Promise<string>;
 
 const readAs = async (ctx: TurnContext, document: DocumentNode, field: string): Promise<unknown> => {
   const { data } = await readAsPerson(ctx, document);
@@ -80,7 +80,7 @@ const upcomingBookings: Build = async (ctx) => {
   return JSON.stringify({ upcoming_count, next: upcoming });
 };
 
-const currentPage: Build = async (ctx) => {
+const currentPage: Build = (ctx) => {
   if (ctx.page.entity_type === 'POD') return 'The person is on a pod page. “This pod” is that pod: call pod_details with no arguments to read it.';
   if (ctx.page.entity_type) return `The person is on a ${ctx.page.entity_type.toLowerCase()} page (${ctx.page.entity_id || ctx.page.route}). “This” means that page.`;
   return '';
@@ -93,7 +93,7 @@ const appGuide: Build = async (ctx, question) => {
   return topics.length ? `${guideText(topics, mwebUrl)}\n${overview}` : overview;
 };
 
-const likelyTools: Build = async (ctx, question) => {
+const likelyTools: Build = (ctx, question) => {
   const quick = quickToolsFor(ctx.policy).map((tool) => `- ${tool.name}: ${tool.summary}`);
   const ranked = rankTools(ctx.caps.tools, question, ctx.settings.context.likely_tool_count).map(({ tool }) => toolSheet(tool, ctx.caps.requiresApproval(tool)));
   const lines: string[] = [];

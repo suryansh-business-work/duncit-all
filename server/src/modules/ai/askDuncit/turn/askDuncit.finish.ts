@@ -34,9 +34,9 @@ export interface FinishInput {
 }
 
 /** The articles for this question, within what the operators switched on. */
-async function turnKnowledge(ctx: TurnContext, question: string) {
+function turnKnowledge(ctx: TurnContext, question: string): ReturnType<typeof searchKnowledge> {
   const { knowledge_passages, faqs } = ctx.settings.context;
-  if (!ctx.settings.features.knowledge_base || knowledge_passages === 0) return [];
+  if (!ctx.settings.features.knowledge_base || knowledge_passages === 0) return Promise.resolve([]);
   return searchKnowledge(question, ctx.role, knowledge_passages, { faqs });
 }
 

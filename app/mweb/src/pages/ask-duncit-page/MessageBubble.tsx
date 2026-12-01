@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Box, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
-import { errorKey, runningToolTitle, toolStatusKey, visibleToolCalls } from '@duncit/utils';
+import { errorKey, repeatKeys, runningToolTitle, toolStatusKey, visibleToolCalls } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { bubbleRadiusSx } from '../support-chat/calmStyles';
 import ActionCard from './ActionCard';
@@ -25,10 +25,11 @@ function ToolSteps({ calls }: Readonly<{ calls: Message['tool_calls'] }>) {
   const { t } = useTranslation();
   const shown = visibleToolCalls(calls).filter((call) => call.status !== 'RUNNING');
   if (!shown.length) return null;
+  const keys = repeatKeys(shown.map((call) => call.name));
   return (
     <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mb: 1 }}>
       {shown.map((call, i) => (
-        <Chip key={`${call.name}-${i}`} size="small" variant="outlined" label={`${call.title} · ${t(toolStatusKey(call.status))}`} sx={{ maxWidth: '100%', color: 'text.secondary' }} />
+        <Chip key={keys[i]} size="small" variant="outlined" label={`${call.title} · ${t(toolStatusKey(call.status))}`} sx={{ maxWidth: '100%', color: 'text.secondary' }} />
       ))}
     </Stack>
   );

@@ -39,8 +39,8 @@ export default function ContextBlockDialog({ block, onClose, onSaved }: Readonly
       notifySuccess(t('ai.askDuncit.saved'));
       onSaved();
       onClose();
-    } catch (e) {
-      notifyError(parseApiError(e) || t('ai.askDuncit.saveFailed'));
+    } catch (error) {
+      notifyError(parseApiError(error) || t('ai.askDuncit.saveFailed'));
     }
   };
 

@@ -76,7 +76,7 @@ const overridesOf = (row: Partial<IAskDuncitUser> | null) => {
 
 export const askDuncitUsers = {
   async get(userId: string): Promise<IAskDuncitUser | null> {
-    return AskDuncitUserModel.findOne({ user_id: userId }).lean<IAskDuncitUser>();
+    return await AskDuncitUserModel.findOne({ user_id: userId }).lean<IAskDuncitUser>();
   },
 
   /** Set (some of) one person's overrides. */

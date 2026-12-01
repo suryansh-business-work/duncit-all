@@ -53,9 +53,9 @@ export function parseInline(line: string): MdSpan[] {
  * (`https://<app host>/club/a/pod/b` → `/club/a/pod/b`); null for any other site.
  */
 export function appPathOf(href: string, appHosts: readonly string[]): string | null {
-  const match = /^https?:\/\/([^/?#]+)([^\s]*)$/i.exec(href);
+  const match = /^https?:\/\/([^/?#\s]+)([/?#]\S*)?$/i.exec(href);
   if (!match) return null;
-  /* v8 ignore next 2 -- defensive: the pattern matched, so its capture groups exist */
+  /* v8 ignore next -- defensive: the pattern matched, so its first group exists */
   const host = (match[1] ?? '').toLowerCase();
   const path = match[2] ?? '';
   if (!appHosts.some((known) => known.toLowerCase() === host)) return null;

@@ -67,6 +67,30 @@ export type SocialChatAttachmentKind = (typeof SOCIAL_CHAT_ATTACHMENT_KINDS)[num
 export const SOCIAL_CHAT_LABELS = ['HOT_LEAD', 'INTERESTED', 'SUPPORT', 'COMPLAINT', 'GENERAL', 'SPAM'] as const;
 export type SocialChatLabel = (typeof SOCIAL_CHAT_LABELS)[number];
 
+/** The leads a chat can be mapped to: the five CRM lead kinds and the CRM's WhatsApp leads. */
+export const SOCIAL_CHAT_LEAD_TYPES = ['VENUE_LEAD', 'HOST_LEAD', 'ECOMM_LEAD', 'CREATOR_LEAD', 'COMMUNITY_LEAD', 'WA_LEAD'] as const;
+export type SocialChatLeadType = (typeof SOCIAL_CHAT_LEAD_TYPES)[number];
+
+/** The overall feeling of a chat; its 0-100 score sits beside it (0 very unhappy, 50 neutral, 100 very happy). */
+export const SOCIAL_CHAT_MOODS = ['POSITIVE', 'NEUTRAL', 'NEGATIVE', 'MIXED'] as const;
+export type SocialChatMood = (typeof SOCIAL_CHAT_MOODS)[number];
+
+/** Which way the feeling is going over the chat. */
+export const SOCIAL_CHAT_TRENDS = ['UP', 'STEADY', 'DOWN'] as const;
+export type SocialChatTrend = (typeof SOCIAL_CHAT_TRENDS)[number];
+
+export const SOCIAL_CHAT_EMOTIONS = ['HAPPY', 'EXCITED', 'CURIOUS', 'GRATEFUL', 'CALM', 'CONFUSED', 'WORRIED', 'DISAPPOINTED', 'FRUSTRATED', 'ANGRY'] as const;
+export type SocialChatEmotion = (typeof SOCIAL_CHAT_EMOTIONS)[number];
+
+/**
+ * Why the AI stopped answering a chat until a person looks: they asked for a
+ * person, they tried to change the AI's rules, the matter is sensitive, the
+ * facts do not answer it, its draft broke a rule, it answered as often as it
+ * may, or the AI or the network failed.
+ */
+export const SOCIAL_AI_PAUSES = ['HUMAN_ASKED', 'INJECTION', 'SENSITIVE', 'UNSURE', 'UNSAFE_REPLY', 'LIMIT', 'FAILED'] as const;
+export type SocialAiPause = (typeof SOCIAL_AI_PAUSES)[number];
+
 /** The slices of the Inbox its summary cards open. */
 export const SOCIAL_INBOX_VIEWS = ['OPEN', 'FLAGGED', 'UNASSIGNED', 'MINE', 'ALL'] as const;
 export type SocialInboxView = (typeof SOCIAL_INBOX_VIEWS)[number];

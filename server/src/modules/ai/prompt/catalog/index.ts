@@ -14,6 +14,7 @@ import { AGENT_PROMPTS } from './agents.prompts';
 import { OUTREACH_PROMPTS } from './outreach.prompts';
 import { INBOX_PROMPTS } from './inbox.prompts';
 import { SOCIAL_CHAT_PROMPTS } from './socialChat.prompts';
+import { SOCIAL_AUTOMATION_PROMPTS } from './socialAutomation.prompts';
 import { POD_PROMO_PROMPTS } from './podPromo.prompts';
 import { LIBRARY_PROMPTS } from './library.prompts';
 import { ASK_DUNCIT_PROMPTS } from './askDuncit.prompts';
@@ -50,6 +51,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...OUTREACH_PROMPTS,
   ...INBOX_PROMPTS,
   ...SOCIAL_CHAT_PROMPTS,
+  ...SOCIAL_AUTOMATION_PROMPTS,
   ...POD_PROMO_PROMPTS,
   ...LIBRARY_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,

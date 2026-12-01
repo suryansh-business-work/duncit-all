@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
+import { assertFilled, blanksIn } from './social.chat.blanks';
 import { socialWebhookUrl } from './social.credentials';
 import { conversationThread, createLeadFromConversation, socialConversations } from './social.conversations';
 import { inboxComment } from './social.inbox';
@@ -8,6 +9,7 @@ import { sendDirectMessage } from './social.dm.send';
 import { startDirectMessage, type NewDirectMessage } from './social.dm.start';
 import { loadSocialSettings, saveSocialSettings, type SocialSettings } from './social.settings';
 import { ownerNamesOf } from '../userNames';
+import { detectLanguage } from './social.reply.language';
 import type { SocialInboxStatus, SocialInboxView } from './social.types';
 
 /**
@@ -48,14 +50,16 @@ export const socialConversationQueries = {
 };
 
 export const socialConversationMutations = {
-  sendSocialMessage: async (_p: unknown, args: { id: string; text: string }, ctx: Ctx) => {
+  sendSocialMessage: async (_p: unknown, args: { id: string; text: string; allow_placeholders?: boolean | null }, ctx: Ctx) => {
     const user = requireRole(ctx, DM_ROLES);
+    assertFilled(args.text, args.allow_placeholders);
     await sendDirectMessage(args.id, args.text, { user });
     return conversationThread(args.id);
   },
   /** A message to a person by ID or @username — only one who wrote first, inside Meta's window (social.dm.start.ts). */
-  sendNewSocialMessage: async (_p: unknown, args: { input: NewDirectMessage }, ctx: Ctx) => {
+  sendNewSocialMessage: async (_p: unknown, args: { input: NewDirectMessage & { allow_placeholders?: boolean | null } }, ctx: Ctx) => {
     const user = requireRole(ctx, DM_ROLES);
+    assertFilled(args.input.text, args.input.allow_placeholders);
     const id = await startDirectMessage(args.input, { user });
     return conversationThread(id);
   },
@@ -83,6 +87,11 @@ export const socialConversationMutations = {
 
 /** Field resolvers of the types these operations return. */
 export const socialConversationTypes = {
+  SocialReplySuggestion: { placeholders: ({ text }: { text: string }) => blanksIn(text) },
+  SocialConversationThread: {
+    detected_language: (thread: { messages: readonly { direction: string; text: string }[] }) =>
+      detectLanguage(thread.messages.filter((message) => message.direction === 'IN').map((message) => message.text)),
+  },
   SocialSettings: {
     default_assignee_name: async (settings: SocialSettings) => {
       if (!settings.default_assignee_user_id) return null;

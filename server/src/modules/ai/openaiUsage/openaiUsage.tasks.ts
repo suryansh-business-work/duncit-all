@@ -267,7 +267,7 @@ export const OPENAI_TASKS = {
   'marketing.inbox_reply': {
     label: 'Inbox reply draft',
     module: 'Marketing',
-    description: 'Drafts an answer to one comment in Social › Inbox with Claude; a person edits it and presses Send — nothing is sent on its own.',
+    description: 'Drafts an answer to one comment in Social › Inbox, or a direct message from the chat or a marketer’s prompt, with Claude; a person edits it and presses Send — nothing is sent on its own.',
     when_off: 'Suggest reply shows an error saying AI is unavailable; replies can still be written and sent by hand.',
   },
   'marketing.chat_score': {
@@ -281,6 +281,18 @@ export const OPENAI_TASKS = {
     module: 'Marketing',
     description: 'Reviews the direct messages of a day or any dates in Marketing › Direct Messages: what was talked about, what is owed and what to do tomorrow.',
     when_off: MARKETING_ERROR,
+  },
+  'marketing.chat_auto_reply': {
+    label: 'Social chat auto-reply',
+    module: 'Marketing',
+    description: 'Answers a direct-message chat by itself where a marketer turned auto-reply on, from public facts only; a draft that breaks a rule is never sent and the chat goes to a person.',
+    when_off: 'No chat is answered by the AI: each one with auto-reply on is paused for a person.',
+  },
+  'marketing.chat_sentiment': {
+    label: 'Social chat sentiment',
+    module: 'Marketing',
+    description: 'Reads how the person in a direct-message chat feels: a 0-100 score, the mood, its trend, how urgent it is and what to do.',
+    when_off: 'Chats keep their last sentiment; Analyse again says AI is unavailable.',
   },
   'marketing.outreach_draft': {
     label: 'Outreach step draft',

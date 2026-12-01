@@ -4,8 +4,12 @@ import { logs } from '@observability/log';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { marketingLeadService } from '../leads/marketingLead.service';
 import { allUsersExist, ownerNamesOf } from '../userNames';
+import { leadUrl, mappedLeads, profileUrl, type MappedLead } from './social.chat.leadNames';
+import { pipelineLeads, type PipelineLead } from './social.chat.pipeline';
 import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc, type SocialMessageDoc } from './social.conversation.model';
 import { viewFilter } from './social.inbox';
+import { answersChat } from './social.aiReply.scope';
+import { loadDmAutomation, type DmAutomation } from './social.automation.settings';
 import { SocialAccountModel } from './social.model';
 import { loadSocialSettings } from './social.settings';
 import type { SocialInboxStatus, SocialInboxView, SocialPlatform } from './social.types';
@@ -50,13 +54,55 @@ function notFound(): never {
 interface Context {
   accounts: Map<string, string>;
   people: Map<string, string>;
+  mapped: Map<string, MappedLead>;
+  pipeline: Map<string, PipelineLead>;
   /** Settings' human_agent_replies: whether the 24 h – 7 day human agent reply is offered at all. */
   humanAgent: boolean;
+  automation: DmAutomation;
+}
+
+/** The lead a chat is mapped to; null when it is to none, or to one that is gone. */
+function pubMap(o: SocialConversationDoc, ctx: Context) {
+  const map = o.lead_map;
+  const lead = map ? ctx.mapped.get(`${map.type}:${String(map.id)}`) : undefined;
+  if (!map || !lead) return null;
+  const id = String(map.id);
+  return { type: map.type, lead_id: id, name: lead.name, image_url: lead.image_url, url: leadUrl(map.type, id), auto: map.auto, by_name: map.by_name, at: iso(map.at) };
+}
+
+/** Whether the AI answers the chat. A chat from before this existed never had it on. */
+function pubAiReply({ ai_reply: ai }: SocialConversationDoc, ctx: Context) {
+  return {
+    enabled: answersChat(ai, ctx.automation),
+    options: ai?.options ?? null,
+    by_name: ai?.by_name ?? '',
+    at: iso(ai?.at),
+    paused: Boolean(ai?.paused_at),
+    paused_at: iso(ai?.paused_at),
+    pause_reason: ai?.pause_reason ?? null,
+    waiting: Boolean(ai?.due_at),
+  };
+}
+
+function pubSentiment({ sentiment }: SocialConversationDoc) {
+  if (!sentiment) return null;
+  return {
+    score: sentiment.score,
+    mood: sentiment.mood,
+    trend: sentiment.trend,
+    urgency: sentiment.urgency,
+    emotions: [...sentiment.emotions],
+    reason: sentiment.reason,
+    advice: [...sentiment.advice],
+    read_at: iso(sentiment.read_at),
+    history: sentiment.history.map((point) => ({ score: point.score, at: iso(point.at) })),
+  };
 }
 
 function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now()) {
   const window = windowOn(o.platform, o.last_inbound_at, now, ctx.humanAgent);
   const assignee = idOrNull(o.assigned_user_id);
+  const marketingLead = idOrNull(o.marketing_lead_id);
   return {
     id: String(o._id),
     account_id: o.account_id,
@@ -67,6 +113,7 @@ function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now(
       username: o.participant?.username ?? '',
       name: o.participant?.name ?? '',
       avatar_url: o.participant?.avatar_url ?? '',
+      profile_url: profileUrl(o.platform, o.participant?.username ?? ''),
     },
     last_message_at: iso(o.last_message_at),
     last_inbound_at: iso(o.last_inbound_at),
@@ -84,7 +131,11 @@ function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now(
     chat_scored_at: iso(o.chat_scored_at),
     opted_out: Boolean(o.opted_out),
     ig_lead_id: idOrNull(o.ig_lead_id),
-    marketing_lead_id: idOrNull(o.marketing_lead_id),
+    marketing_lead_id: marketingLead,
+    mapped_lead: pubMap(o, ctx),
+    pipeline_lead: marketingLead ? ctx.pipeline.get(marketingLead) ?? null : null,
+    ai_reply: pubAiReply(o, ctx),
+    sentiment: pubSentiment(o),
     window_state: window.state,
     window_closes_at: iso(window.closes_at),
   };
@@ -92,12 +143,15 @@ function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now(
 
 async function context(docs: SocialConversationDoc[]): Promise<Context> {
   const ids = [...new Set(docs.map((doc) => doc.account_id))];
-  const [accounts, people, settings] = await Promise.all([
+  const [accounts, people, settings, automation, mapped, pipeline] = await Promise.all([
     SocialAccountModel.find({ _id: { $in: ids } }).select('name handle').lean(),
     ownerNamesOf(docs.map((doc) => ({ owner_user_id: doc.assigned_user_id }))),
     loadSocialSettings(),
+    loadDmAutomation(),
+    mappedLeads(docs),
+    pipelineLeads(docs.map((doc) => idOrNull(doc.marketing_lead_id))),
   ]);
-  return { accounts: new Map(accounts.map((a) => [String(a._id), a.name || a.handle || ''])), people, humanAgent: settings.human_agent_replies };
+  return { accounts: new Map(accounts.map((a) => [String(a._id), a.name || a.handle || ''])), people, mapped, pipeline, humanAgent: settings.human_agent_replies, automation };
 }
 
 type StoredMessage = Pick<SocialMessageDoc, 'text' | 'attachments' | 'links' | 'location'>;
@@ -162,9 +216,17 @@ async function update(id: string, set: Record<string, unknown>) {
   return conversationThread(id);
 }
 
+/** The Inbox's slices, where a chat the AI gave to a person is flagged beside those it flagged. */
+function chatView(view: SocialInboxView | null | undefined, userId: string): Record<string, unknown> {
+  const filter = viewFilter(view, userId);
+  if (view !== 'FLAGGED') return filter;
+  const { ai_status, ...rest } = filter;
+  return { ...rest, $or: [{ ai_status }, { 'ai_reply.paused_at': { $ne: null } }] };
+}
+
 export const socialConversations = {
   async table(input: TableQueryInput | null | undefined, view: SocialInboxView | null | undefined, userId: string) {
-    const { docs, total, page, page_size } = await runTableQuery<SocialConversationDoc>(SocialConversationModel, viewFilter(view, userId), input, CONVERSATION_TABLE);
+    const { docs, total, page, page_size } = await runTableQuery<SocialConversationDoc>(SocialConversationModel, chatView(view, userId), input, CONVERSATION_TABLE);
     const ctx = await context(docs);
     return { rows: docs.map((doc) => pubConversation(doc, ctx)), total, page, page_size };
   },
@@ -172,7 +234,7 @@ export const socialConversations = {
   /** The same four counts as the comment queue, for DMs. */
   async summary(userId: string) {
     const [open, flagged, unassigned, mine] = await Promise.all(
-      (['OPEN', 'FLAGGED', 'UNASSIGNED', 'MINE'] as const).map((view) => SocialConversationModel.countDocuments(viewFilter(view, userId)))
+      (['OPEN', 'FLAGGED', 'UNASSIGNED', 'MINE'] as const).map((view) => SocialConversationModel.countDocuments(chatView(view, userId)))
     );
     return { open, flagged, unassigned, mine };
   },

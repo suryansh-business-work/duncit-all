@@ -6,6 +6,7 @@ import { socialConversationMutations, socialConversationQueries, socialConversat
 import { socialInbox, type SocialInboxChannel } from './social.inbox';
 import { inboxItemsTable } from './social.inbox.items';
 import { suggestDirectMessage, suggestReply } from './social.inbox.ai';
+import { assertFilled } from './social.chat.blanks';
 import { replyCapabilities, replyToComment } from './social.replies';
 import { socialWebhookMutations, socialWebhookQueries } from './social.webhook.resolver';
 import type { SocialInboxStatus, SocialInboxView } from './social.types';
@@ -57,13 +58,14 @@ export const socialInboxResolvers = {
       const user = requireRole(ctx, INBOX_ROLES);
       return suggestReply(args.id, user);
     },
-    replyToSocialComment: (_p: unknown, args: { id: string; text: string }, ctx: Ctx) => {
+    replyToSocialComment: (_p: unknown, args: { id: string; text: string; allow_placeholders?: boolean | null }, ctx: Ctx) => {
       const user = requireRole(ctx, INBOX_ROLES);
+      assertFilled(args.text, args.allow_placeholders);
       return replyToComment(args.id, args.text, user);
     },
-    suggestSocialMessage: (_p: unknown, args: { id: string }, ctx: Ctx) => {
+    suggestSocialMessage: (_p: unknown, args: { id: string; options?: unknown }, ctx: Ctx) => {
       const user = requireRole(ctx, INBOX_ROLES);
-      return suggestDirectMessage(args.id, user);
+      return suggestDirectMessage(args.id, user, args.options);
     },
     ...socialConversationMutations,
     ...autoReplyMutations,

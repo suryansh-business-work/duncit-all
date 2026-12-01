@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { isValidObjectId } from 'mongoose';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { fenceUntrusted } from '@modules/ai/askDuncit/guard/askDuncit.guard';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { claudeDefaultModel, isClaudeModel } from '@services/anthropic/anthropic.client';
 import { openaiChat } from '@services/openai/openai.client';
@@ -8,6 +9,10 @@ import { recordPlanCost } from '../agents/agent.cost';
 import { userActor, withRun, type RunLinks } from '../runs/marketingRun.service';
 import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc } from './social.conversation.model';
 import { SocialAccountModel, SocialCommentModel, SocialPostModel } from './social.model';
+import { factsFor } from './social.aiReply.facts';
+import { loadDmAutomation } from './social.automation.settings';
+import { MESSAGES_READ, writtenIn, type ReplyLanguage, type SpokenLanguage, type WrittenIn } from './social.reply.language';
+import { readReplyOptions } from './social.reply.options';
 import { REPLY_LIMIT } from './social.replies';
 import { loadSocialSettings } from './social.settings';
 import { DM_LIMIT } from './social.window';
@@ -15,7 +20,9 @@ import { DM_LIMIT } from './social.window';
 /**
  * "Suggest reply" in the Inbox, for a comment and for a DM: the AI reads what
  * the person wrote (and the post, or the latest messages of the conversation)
- * and drafts an answer a person edits before sending. Nothing here sends.
+ * and drafts an answer a person edits before sending. A DM's draft goes by the
+ * chat or by what the marketer asks for, in the language they pick or the one
+ * the person writes in (social.reply.options.ts). Nothing here sends.
  * Both turns come from the AI Library; Social Settings' reply guidelines are
  * added to the system turn. The model is the one the AI Library pins, else
  * Claude when an Anthropic key is set, else the OpenAI default — so drafts
@@ -23,8 +30,11 @@ import { DM_LIMIT } from './social.window';
  * MarketingRun (INBOX_REPLY) with its tokens and cost.
  */
 const MAX_TOKENS = 800;
-/** How many of a conversation's latest messages the draft reads. */
+/** How many of a conversation's latest messages the draft reads, and how much of each. */
 const DM_CONTEXT_MESSAGES = 12;
+const DM_CONTEXT_CHARS = 500;
+/** The person's latest messages the facts are looked up for. */
+const DM_ASKED_MESSAGES = 3;
 
 function fail(code: string, message: string, runId = ''): never {
   throw new GraphQLError(message, { extensions: { code, ...(runId ? { run_id: runId } : {}) } });
@@ -64,10 +74,18 @@ interface DraftRequest {
   limit: number;
   detail: string;
   summary: string;
+  /** The user turn the variables fill; a comment's unless said otherwise. */
+  turn_key?: 'social.chat.reply.user';
   variables: Record<string, string>;
 }
 
-async function draft(request: DraftRequest, user: { id: string; email?: string | null }): Promise<{ text: string; run_id: string }> {
+type Person = { id: string; email?: string | null };
+
+async function draft(
+  request: DraftRequest,
+  user: Person,
+  system_key: 'social.inbox.reply' | 'social.chat.reply' = 'social.inbox.reply'
+): Promise<{ text: string; run_id: string }> {
   const [actor, settings] = await Promise.all([userActor(user), loadSocialSettings()]);
   let runId = '';
   try {
@@ -78,8 +96,8 @@ async function draft(request: DraftRequest, user: { id: string; email?: string |
         'Draft a reply with AI',
         async () => {
           const [system, turn] = await Promise.all([
-            resolvePrompt('social.inbox.reply'),
-            resolvePrompt('social.inbox.reply.user', { ...request.variables, limit: String(request.limit) }),
+            resolvePrompt(system_key),
+            resolvePrompt(request.turn_key ?? 'social.inbox.reply.user', { ...request.variables, limit: String(request.limit) }),
           ]);
           const res = await openaiChat({
             task: 'marketing.inbox_reply',
@@ -108,7 +126,7 @@ async function draft(request: DraftRequest, user: { id: string; email?: string |
   }
 }
 
-export async function suggestReply(id: string, user: { id: string; email?: string | null }): Promise<{ text: string; run_id: string }> {
+export async function suggestReply(id: string, user: Person): Promise<{ text: string; run_id: string }> {
   const comment = isValidObjectId(id) ? await SocialCommentModel.findById(id).lean() : null;
   if (!comment) fail('NOT_FOUND', 'Comment not found');
   const [post, account] = await Promise.all([
@@ -136,35 +154,61 @@ export async function suggestReply(id: string, user: { id: string; email?: strin
   );
 }
 
-/** A draft for a direct message: the conversation's latest messages are what it answers. */
-export async function suggestDirectMessage(id: string, user: { id: string; email?: string | null }): Promise<{ text: string; run_id: string }> {
+export interface DirectMessageDraft {
+  text: string;
+  run_id: string;
+  /** The language it was written in; null when none was picked and the messages do not say. */
+  language: SpokenLanguage | null;
+}
+
+/** One message as the model reads it; a file or sticker has no words of its own. */
+const lineOf = (message: { direction: string; text?: string | null }): string =>
+  JSON.stringify({ from: message.direction === 'IN' ? 'person' : 'duncit', text: (message.text || '[a file]').slice(0, DM_CONTEXT_CHARS) });
+
+/** What a message into a chat is written in: the language picked, or the one the person's own messages are in. */
+async function chatLanguage(id: string, picked: ReplyLanguage): Promise<WrittenIn> {
+  if (picked !== 'AUTO') return writtenIn(picked, []);
+  const theirs = await SocialMessageModel.find({ conversation_id: id, direction: 'IN' }).sort({ sent_at: -1 }).limit(MESSAGES_READ).select('text').lean();
+  return writtenIn(picked, theirs.map((message) => message.text ?? '').reverse());
+}
+
+/** A draft for a direct message, by the chat or by the marketer's prompt, in the language picked or the person's own. */
+export async function suggestDirectMessage(id: string, user: Person, input?: unknown): Promise<DirectMessageDraft> {
+  const options = readReplyOptions(input);
   const conversation = isValidObjectId(id) ? await SocialConversationModel.findById(id).lean<SocialConversationDoc>() : null;
   if (!conversation) fail('NOT_FOUND', 'Conversation not found');
-  const [account, latest] = await Promise.all([
+  const [account, latest, language, settings] = await Promise.all([
     SocialAccountModel.findById(conversation.account_id).select('name').lean(),
     SocialMessageModel.find({ conversation_id: id }).sort({ sent_at: -1 }).limit(DM_CONTEXT_MESSAGES).select('direction text').lean(),
+    chatLanguage(id, options.language),
+    loadDmAutomation(),
   ]);
+  // The same public facts the auto-reply answers from: what they say is not left blank.
+  const asked = latest.filter((message) => message.direction === 'IN').slice(0, DM_ASKED_MESSAGES);
+  const facts = await factsFor([...asked.map((message) => message.text ?? ''), options.prompt].join('\n'), settings);
   const who = conversation.participant.name || conversation.participant.username || 'a person';
-  const transcript = [...latest]
-    .reverse()
-    .map((message) => `${message.direction === 'IN' ? who : 'Us'}: ${message.text ?? ''}`)
-    .join('\n');
-  return draft(
+  const drafted = await draft(
     {
       name: `Suggest a message to ${who} on ${conversation.platform}`,
       links: { account_id: conversation.account_id },
       limit: DM_LIMIT[conversation.platform] ?? 1000,
       detail: `conversation:${id}`,
       summary: conversation.last_message_text ?? '',
+      turn_key: 'social.chat.reply.user',
       variables: {
-        platform: `${conversation.platform} direct message`,
+        network: conversation.platform,
         account: account?.name ?? '',
-        post: '',
-        author: who,
-        comment: transcript.slice(-3000),
+        person: who,
+        basis: options.basis,
+        prompt: options.prompt || 'none',
+        language: language.words,
+        facts: fenceUntrusted('facts', facts.text),
+        chat: fenceUntrusted('chat', [...latest].reverse().map(lineOf).join('\n')),
         verdict: [conversation.ai_sentiment, conversation.ai_severity, conversation.ai_reason].filter(Boolean).join(' · '),
       },
     },
-    user
+    user,
+    'social.chat.reply'
   );
+  return { ...drafted, language: language.language };
 }

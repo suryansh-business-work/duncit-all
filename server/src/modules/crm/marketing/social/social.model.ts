@@ -177,6 +177,8 @@ const commentSchema = new Schema(
   { timestamps }
 );
 commentSchema.index({ account_id: 1, external_id: 1 }, { unique: true });
+// The bell reads what people wrote lately, on whichever account (alerts/alert.sources.ts).
+commentSchema.index({ created_at: -1 });
 
 export type SocialAccountDoc = InferSchemaType<typeof accountSchema> & { _id: any };
 export type SocialPostDoc = InferSchemaType<typeof postSchema> & { _id: any };

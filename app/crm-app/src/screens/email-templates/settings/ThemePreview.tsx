@@ -4,6 +4,11 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { HtmlPreview } from '@/components/email-templates/HtmlPreview';
 import { Notice } from '@/components/email-templates/Notice';
+import {
+  PreviewWidth,
+  previewHtml,
+  type PreviewWidthKind,
+} from '@/components/email-templates/PreviewWidth';
 import type { EmailThemeValues } from '@/forms/email-template-theme';
 import { CrmAppEmailTemplateThemePreviewDocument } from '@/graphql/emailTemplates';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -15,10 +20,11 @@ export const THEME_PREVIEW_DEBOUNCE_MS = 450;
 
 /**
  * The shared starter email rendered by the server under the theme being
- * edited — the same render path a lead's email takes.
+ * edited — the same render path a lead's email takes — at desktop or phone width.
  */
 export function ThemePreview({ theme }: Readonly<{ theme: EmailThemeValues | null }>) {
   const { t } = useTranslation();
+  const [width, setWidth] = useState<PreviewWidthKind>('phone');
   const [html, setHtml] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -60,13 +66,14 @@ export function ThemePreview({ theme }: Readonly<{ theme: EmailThemeValues | nul
         </Text>
         {loading ? <Spinner color="$accentText" testID="theme-preview-loading" /> : null}
       </XStack>
+      <PreviewWidth value={width} onChange={setWidth} testID="theme-preview-width" />
       {error ? (
         <Notice tone="error" testID="theme-preview-error">
           {error}
         </Notice>
       ) : null}
       <HtmlPreview
-        html={html}
+        html={previewHtml(html, width)}
         label={t('crm.emailSettings.livePreview')}
         testID="theme-preview-frame"
       />

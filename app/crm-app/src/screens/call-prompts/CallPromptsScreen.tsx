@@ -1,133 +1,128 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FlatList } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Input, Text, XStack, YStack, useTheme } from 'tamagui';
-import { fireAndForget, logs } from '@duncit/logs';
+import { YStack, useTheme } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { ListControls, useServerList } from '@/components/list-controls';
 import { StateView } from '@/components/StateView';
-import { SURFACE } from '@/components/surface';
-import { ToneChip } from '@/components/ToneChip';
-import { CALL_PROMPT_LANGUAGES } from '@/forms/call-prompt';
+import { useTableSettled } from '@/features/background-jobs/useBackgroundJobs';
+import { ListToolsButton, TickBar, useRowTicks } from '@/features/list-tools';
+import type { TableQueryInput } from '@/generated/graphql/graphql';
 import { CrmAppCallPromptsDocument } from '@/graphql/callPrompts';
-import { usePagedSearch } from '@/hooks/usePagedSearch';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { gqlRequest } from '@/services/graphql.client';
+import { PromptCard } from './PromptCard';
+import { PromptDeleteDialog } from './PromptDeleteDialog';
+import { promptColumns, promptFields, type PromptRow } from './promptFields';
+import { usePromptDelete } from './usePromptDelete';
 
-type Row = {
-  id: string;
-  name: string;
-  description?: string | null;
-  language: string;
-  is_active: boolean;
+const TABLE = 'crmCallPromptsTable';
+
+const fetchPrompts = async (query: TableQueryInput) => {
+  const { crmCallPromptsTable } = await gqlRequest(CrmAppCallPromptsDocument, { query });
+  return { rows: crmCallPromptsTable.rows, total: crmCallPromptsTable.total };
 };
 
-/** CRM › AI Call Prompts › Static Content: every prompt, newest first, searchable; tap one to edit it. */
+/**
+ * CRM › AI Call Prompts › Static Content: every prompt, searched, sorted and
+ * filtered on the server; tap one to edit it, delete it from its row, or tick
+ * several and delete them together.
+ */
 export function CallPromptsScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const [search, setSearch] = useState('');
-  const fetchPage = useCallback(
-    async (page: number, pageSize: number) => {
-      const { crmCallPromptsTable } = await gqlRequest(CrmAppCallPromptsDocument, {
-        query: {
-          search: search.trim() || null,
-          page,
-          page_size: pageSize,
-          sort_by: 'updated_at',
-          sort_dir: 'desc',
-        },
-      });
-      return { rows: crmCallPromptsTable.rows, total: crmCallPromptsTable.total };
-    },
-    [search],
-  );
-  const prompts = usePagedSearch<Row>(fetchPage, {
-    fallbackError: t('crmApp.common.loadFailed'),
+  const fields = useMemo(() => promptFields(t), [t]);
+  const columns = useMemo(() => promptColumns(t), [t]);
+  const label = t('shell.nav.staticContent');
+  const prompts = useServerList<PromptRow>({
+    id: 'crm-call-prompts',
+    label,
+    table: TABLE,
+    fetchRows: fetchPrompts,
+    columns,
     scope: 'crm-app/CallPromptsScreen',
   });
-  const languageLabel = (value: string) => {
-    const known = CALL_PROMPT_LANGUAGES.find((l) => l.value === value);
-    return known ? t(known.labelKey) : value;
-  };
+  const { reload } = prompts;
+  const ticks = useRowTicks(prompts.viewKey);
+  const removal = usePromptDelete(reload);
+  useTableSettled(TABLE, reload);
 
   useEffect(() => {
-    navigation.setOptions({ title: t('shell.nav.staticContent') });
-  }, [navigation, t]);
+    navigation.setOptions({ title: label });
+  }, [navigation, label]);
   // Back from the editor: show what was saved or deleted.
-  const { refresh } = prompts;
-  useFocusEffect(
-    useCallback(
-      () => fireAndForget(refresh(), logs.crmApp, 'crm-app/CallPromptsScreen', 'focus'),
-      [refresh],
-    ),
-  );
+  useFocusEffect(useCallback(() => reload(), [reload]));
 
   return (
-    <FlatList
-      style={{ flex: 1, backgroundColor: theme.background?.val }}
-      data={prompts.rows}
-      keyExtractor={(row) => row.id}
-      onEndReached={prompts.loadMore}
-      onEndReachedThreshold={0.4}
-      contentContainerStyle={{ padding: 16, gap: 8 }}
-      ListHeaderComponent={
-        <YStack gap="$3" marginBottom="$2">
-          <Input
-            value={search}
-            onChangeText={setSearch}
-            placeholder={t('crm.callPrompts.search')}
-            aria-label={t('crm.callPrompts.search')}
-            placeholderTextColor="$muted"
-            borderColor="$inputBorder"
-            testID="prompts-search"
-          />
-          <DuncitButton
-            label={t('crm.callPrompts.add')}
-            onPress={() => navigation.navigate('CallPromptEditor', {})}
-            icon={<MaterialIcons name="add" size={20} color={theme.onPrimary?.val} />}
-            testID="prompts-add"
-          />
-        </YStack>
-      }
-      renderItem={({ item }) => (
-        <YStack
-          {...SURFACE}
-          role="button"
-          aria-label={t('crm.common.editNamed', { vars: { name: item.name } })}
-          onPress={() => navigation.navigate('CallPromptEditor', { id: item.id })}
-          pressStyle={{ backgroundColor: '$soft' }}
-          gap="$1"
-          testID={`prompt-row-${item.id}`}
-        >
-          <XStack alignItems="center" gap="$2">
-            <Text flex={1} fontWeight="700" numberOfLines={1}>
-              {item.name}
-            </Text>
-            <ToneChip
-              label={item.is_active ? t('crm.common.active') : t('crm.common.inactive')}
-              tone={item.is_active ? 'success' : 'default'}
+    <YStack flex={1} backgroundColor="$background">
+      <FlatList
+        data={prompts.rows}
+        keyExtractor={(row) => row.id}
+        onEndReached={prompts.loadMore}
+        onEndReachedThreshold={0.4}
+        {...prompts.pull}
+        contentContainerStyle={{ padding: 16, gap: 8 }}
+        keyboardShouldPersistTaps="handled"
+        testID="prompts-list"
+        ListHeaderComponent={
+          <YStack gap="$3" marginBottom="$2">
+            <ListControls
+              fields={fields}
+              controls={prompts.controls}
+              searchPlaceholder={t('crm.callPrompts.search')}
+              trailing={
+                <ListToolsButton
+                  source={prompts.source}
+                  onChanged={reload}
+                  testID="prompts-tools"
+                />
+              }
+              testID="prompts"
             />
-          </XStack>
-          <Text color="$muted" fontSize="$2" numberOfLines={2}>
-            {[languageLabel(item.language), item.description].filter(Boolean).join(' · ')}
-          </Text>
-        </YStack>
-      )}
-      ListEmptyComponent={
-        <StateView
-          loading={prompts.loading}
-          error={prompts.error}
-          empty={t('crm.callPrompts.empty')}
-          onRetry={prompts.refresh}
-        />
-      }
-      ListFooterComponent={
-        prompts.rows.length > 0 && prompts.loading ? <StateView loading inline /> : null
-      }
-    />
+            <DuncitButton
+              label={t('crm.callPrompts.add')}
+              onPress={() => navigation.navigate('CallPromptEditor', {})}
+              icon={<MaterialIcons name="add" size={20} color={theme.onPrimary?.val} />}
+              testID="prompts-add"
+            />
+          </YStack>
+        }
+        renderItem={({ item }) => (
+          <PromptCard
+            row={item}
+            ticked={ticks.has(item.id)}
+            onTick={() => ticks.toggle(item.id)}
+            onOpen={() => navigation.navigate('CallPromptEditor', { id: item.id })}
+            onDelete={() => removal.ask(item)}
+          />
+        )}
+        ListEmptyComponent={
+          <StateView
+            loading={prompts.loading}
+            error={prompts.error}
+            empty={t('crm.callPrompts.empty')}
+            onRetry={reload}
+          />
+        }
+        ListFooterComponent={
+          prompts.rows.length > 0 ? (
+            <StateView loading={prompts.loading} error={prompts.error} onRetry={reload} inline />
+          ) : null
+        }
+      />
+      <TickBar
+        ticks={ticks}
+        loadedIds={prompts.rows.map((row) => row.id)}
+        table={{ name: TABLE, variables: prompts.source.table?.variables ?? {} }}
+        label={label}
+        onStarted={reload}
+        testID="prompts-ticks"
+      />
+      <PromptDeleteDialog removal={removal} />
+    </YStack>
   );
 }

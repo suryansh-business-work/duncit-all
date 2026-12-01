@@ -1,65 +1,71 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Input, Text, XStack, YStack, useTheme } from 'tamagui';
+import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { Notice } from '@/components/email-templates/Notice';
+import { ListControls, activeText, toListColumns, useServerList } from '@/components/list-controls';
 import { StateView } from '@/components/StateView';
+import { targetLabel } from '@/features/email-templates/targets';
+import { ListToolsButton } from '@/features/list-tools';
+import type { TableQueryInput } from '@/generated/graphql/graphql';
 import {
   CrmAppEmailTemplateDeleteDocument,
   CrmAppEmailTemplateListDocument,
 } from '@/graphql/emailTemplates';
-import { usePagedSearch } from '@/hooks/usePagedSearch';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
 import type { AppStackParamList } from '@/navigation/types';
+import { templateFields } from './templateFields';
 import { TemplateRow, type TemplateRowData } from './TemplateRow';
 
 const SCOPE = 'crm-app/EmailTemplatesScreen';
+const BY_NAME = { field: 'name', dir: 'asc' } as const;
 
-/** CRM › Email Templates: the CRM's MJML templates by name, searchable; open one to edit, or delete it. */
+const fetchTemplates = async (query: TableQueryInput) => {
+  const { crmEmailTemplatesTable } = await gqlRequest(CrmAppEmailTemplateListDocument, { query });
+  return { rows: crmEmailTemplatesTable.rows, total: crmEmailTemplatesTable.total };
+};
+
+/** CRM › Email Templates: the CRM's MJML templates, searched, sorted and filtered; open one to edit, or delete it. */
 export function EmailTemplatesScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const [search, setSearch] = useState('');
   const [removing, setRemoving] = useState<TemplateRowData | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [deleted, setDeleted] = useState(false);
-  const fetchPage = useCallback(
-    async (page: number, pageSize: number) => {
-      const { crmEmailTemplatesTable } = await gqlRequest(CrmAppEmailTemplateListDocument, {
-        query: {
-          search: search.trim() || null,
-          page,
-          page_size: pageSize,
-          sort_by: 'name',
-          sort_dir: 'asc',
-        },
-      });
-      return { rows: crmEmailTemplatesTable.rows, total: crmEmailTemplatesTable.total };
-    },
-    [search],
+  const fields = useMemo(() => templateFields(t), [t]);
+  const columns = useMemo(
+    () =>
+      toListColumns<TemplateRowData>(fields, {
+        target: (row) => targetLabel(t, row.target),
+        is_active: (row) => activeText(t, row.is_active),
+      }),
+    [fields, t],
   );
-  const list = usePagedSearch<TemplateRowData>(fetchPage, {
-    fallbackError: t('crmApp.common.loadFailed'),
+  const list = useServerList<TemplateRowData>({
+    id: 'crm-email-templates',
+    label: t('shell.nav.emailTemplates'),
+    table: 'crmEmailTemplatesTable',
+    fetchRows: fetchTemplates,
+    columns,
+    defaultSort: BY_NAME,
     scope: SCOPE,
   });
-  const { refresh } = list;
+  const { refresh, reload } = list;
 
   useEffect(() => {
     navigation.setOptions({ title: t('shell.nav.emailTemplates') });
   }, [navigation, t]);
   // Back from the editor or a new template: show what changed.
-  useFocusEffect(
-    useCallback(() => fireAndForget(refresh(), logs.crmApp, SCOPE, 'focus'), [refresh]),
-  );
+  useFocusEffect(useCallback(() => reload(), [reload]));
 
   const confirmDelete = async (row: TemplateRowData) => {
     setDeleting(true);
@@ -83,6 +89,8 @@ export function EmailTemplatesScreen() {
         keyExtractor={(row) => row.template_id}
         onEndReached={list.loadMore}
         onEndReachedThreshold={0.4}
+        {...list.pull}
+        testID="templates-list"
         contentContainerStyle={{ padding: 16, gap: 8 }}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
@@ -93,14 +101,14 @@ export function EmailTemplatesScreen() {
                 {t('crm.emailTemplates.templateDeleted')}
               </Notice>
             ) : null}
-            <Input
-              value={search}
-              onChangeText={setSearch}
-              placeholder={t('crm.emailTemplates.searchTemplates')}
-              aria-label={t('crm.emailTemplates.searchTemplates')}
-              placeholderTextColor="$muted"
-              borderColor="$inputBorder"
-              testID="templates-search"
+            <ListControls
+              fields={fields}
+              controls={list.controls}
+              searchPlaceholder={t('crm.emailTemplates.searchTemplates')}
+              trailing={
+                <ListToolsButton source={list.source} onChanged={reload} testID="templates-tools" />
+              }
+              testID="templates"
             />
             <XStack gap="$2" flexWrap="wrap">
               <DuncitButton
@@ -134,11 +142,13 @@ export function EmailTemplatesScreen() {
             loading={list.loading}
             error={list.error}
             empty={t('crm.emailTemplates.noTemplatesYet')}
-            onRetry={list.refresh}
+            onRetry={reload}
           />
         }
         ListFooterComponent={
-          list.rows.length > 0 && list.loading ? <StateView loading inline /> : null
+          list.rows.length > 0 ? (
+            <StateView loading={list.loading} error={list.error} onRetry={reload} inline />
+          ) : null
         }
       />
       {removing ? (

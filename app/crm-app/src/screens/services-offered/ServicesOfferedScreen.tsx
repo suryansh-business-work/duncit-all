@@ -1,44 +1,53 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FlatList } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Input, Text, YStack, useTheme } from 'tamagui';
+import { Text, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
+import { ListControls } from '@/components/list-controls';
 import { StateView } from '@/components/StateView';
+import { useTableSettled } from '@/features/background-jobs/useBackgroundJobs';
+import { ListToolsButton, TickBar, useRowTicks } from '@/features/list-tools';
 import { toEditableService } from '@/features/services-offered/serviceOffered';
-import { useServicesOffered } from '@/features/services-offered/useServicesOffered';
+import { SERVICES_TABLE, useServicesOffered } from '@/features/services-offered/useServicesOffered';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
+import { serviceColumns, serviceFields } from './serviceFields';
 import { ServiceOfferedCard } from './ServiceOfferedCard';
-import { ServiceSortBar } from './ServiceSortBar';
 
 const SCOPE = 'crm-app/ServicesOfferedScreen';
 
 /**
  * CRM › Data › Services Offered — the portal page on a phone: service titles
- * filed under Super → Category → Sub, searched and sorted on the server, read
- * page by page; add (several titles at once), edit, and delete after a confirm.
+ * filed under Super → Category → Sub, searched, sorted and filtered on the
+ * server, read page by page; add (several titles at once), edit, delete after
+ * a confirm, and tick several to delete together.
  */
 export function ServicesOfferedScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
+  const label = t('shell.nav.servicesOffered');
+  const fields = useMemo(() => serviceFields(t), [t]);
+  const columns = useMemo(() => serviceColumns(t), [t]);
   const list = useServicesOffered({
-    loadFailed: t('crmApp.common.loadFailed'),
+    label,
+    columns,
     saveFailed: t('crmApp.common.saveFailed'),
   });
-  const { refresh, removing } = list;
+  const { reload, removing, controls } = list;
+  const ticks = useRowTicks(list.viewKey);
+  const narrowed = controls.search.trim() !== '' || controls.filters.length > 0;
+  useTableSettled(SERVICES_TABLE, reload);
 
   useEffect(() => {
-    navigation.setOptions({ title: t('shell.nav.servicesOffered') });
-  }, [navigation, t]);
+    navigation.setOptions({ title: label });
+  }, [navigation, label]);
   // Back from add or edit: show what was saved.
-  useFocusEffect(
-    useCallback(() => fireAndForget(refresh(), logs.crmApp, SCOPE, 'focus'), [refresh]),
-  );
+  useFocusEffect(useCallback(() => reload(), [reload]));
 
   return (
     <YStack flex={1} backgroundColor="$background">
@@ -48,21 +57,21 @@ export function ServicesOfferedScreen() {
         keyExtractor={(row) => row.id}
         onEndReached={list.loadMore}
         onEndReachedThreshold={0.4}
+        {...list.pull}
         contentContainerStyle={{ padding: 16, gap: 8 }}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <YStack gap="$3" marginBottom="$2">
             <Text color="$muted">{t('crm.data.servicesOfferedIntro')}</Text>
-            <Input
-              value={list.search}
-              onChangeText={list.setSearch}
-              placeholder={t('crm.data.searchServices')}
-              aria-label={t('crm.data.searchServices')}
-              placeholderTextColor="$muted"
-              borderColor="$inputBorder"
-              testID="services-search"
+            <ListControls
+              fields={fields}
+              controls={controls}
+              searchPlaceholder={t('crm.data.searchServices')}
+              trailing={
+                <ListToolsButton source={list.source} onChanged={reload} testID="services-tools" />
+              }
+              testID="services"
             />
-            <ServiceSortBar sort={list.sort} onChange={list.setSort} />
             <DuncitButton
               label={t('crm.data.addServiceOffered')}
               onPress={() => navigation.navigate('ServiceOfferedEditor', {})}
@@ -74,6 +83,8 @@ export function ServicesOfferedScreen() {
         renderItem={({ item }) => (
           <ServiceOfferedCard
             row={item}
+            ticked={ticks.has(item.id)}
+            onTick={() => ticks.toggle(item.id)}
             onEdit={() =>
               navigation.navigate('ServiceOfferedEditor', { service: toEditableService(item) })
             }
@@ -84,17 +95,23 @@ export function ServicesOfferedScreen() {
           <StateView
             loading={list.loading}
             error={list.error}
-            empty={
-              list.search.trim()
-                ? t('crm.data.noMatchesForYourSearch')
-                : t('crm.data.noServicesYet')
-            }
-            onRetry={list.refresh}
+            empty={narrowed ? t('crm.data.noMatchesForYourSearch') : t('crm.data.noServicesYet')}
+            onRetry={reload}
           />
         }
         ListFooterComponent={
-          list.rows.length > 0 && list.loading ? <StateView loading inline /> : null
+          list.rows.length > 0 ? (
+            <StateView loading={list.loading} error={list.error} onRetry={reload} inline />
+          ) : null
         }
+      />
+      <TickBar
+        ticks={ticks}
+        loadedIds={list.rows.map((row) => row.id)}
+        table={{ name: SERVICES_TABLE, variables: list.source.table?.variables ?? {} }}
+        label={label}
+        onStarted={reload}
+        testID="services-ticks"
       />
       {removing ? (
         <ConfirmDialog

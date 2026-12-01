@@ -1,8 +1,7 @@
-import { ScrollView, Share } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack, useTheme } from 'tamagui';
-import { fireAndForget, logs } from '@duncit/logs';
+import { ScrollView } from 'react-native';
+import { Text, XStack, YStack } from 'tamagui';
 
+import { CopyButton } from '@/components/email-templates/CopyButton';
 import { RADII } from '@/constants/design';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -23,9 +22,8 @@ interface Props {
   testID: string;
 }
 
-/** Hand text (a `{{ slug }}`, an image URL) to the phone's share sheet, from where it can be copied. */
-export const shareText = (message: string) =>
-  fireAndForget(Share.share({ message }), logs.crmApp, 'crm-app/EmailTemplateEditor', 'share');
+/** A variable as it is written in the MJML. */
+export const placeholderOf = (slug: string) => `{{ ${slug} }}`;
 
 /** Declared chips are filled; only placeholders the audience does not offer are red. */
 function chipLook(selected: boolean, foreign: boolean) {
@@ -44,7 +42,6 @@ interface ChipProps {
 
 function VariableChip({ item, selected, foreign, onToggle, testID }: Readonly<ChipProps>) {
   const { t } = useTranslation();
-  const theme = useTheme();
   const look = chipLook(selected, foreign);
   const text = item.label ? `${item.label} · ${item.slug}` : item.slug;
   const selectedTip = selected
@@ -71,26 +68,20 @@ function VariableChip({ item, selected, foreign, onToggle, testID }: Readonly<Ch
       <Text color={look.ink} fontSize="$2" fontWeight="600">
         {text}
       </Text>
-      <YStack
-        role="button"
-        aria-label={t('crmApp.emailTemplates.shareVariable', { vars: { key: item.slug } })}
-        onPress={() => shareText(`{{ ${item.slug} }}`)}
-        hitSlop={14}
-        testID={`${testID}-share`}
-      >
-        <MaterialIcons
-          name="share"
-          size={16}
-          color={selected ? theme.onPrimary?.val : theme.muted?.val}
-        />
-      </YStack>
+      <CopyButton
+        text={placeholderOf(item.slug)}
+        label={t('crmApp.emailTemplates.copyVariable', { vars: { key: item.slug } })}
+        size="chip"
+        onPrimary={selected}
+        testID={`${testID}-copy`}
+      />
     </XStack>
   );
 }
 
 /**
  * A row of variable chips, as the portal's. Tap a chip to add it to the
- * template or take it off; its share icon hands out `{{ slug }}`.
+ * template or take it off; its copy icon puts `{{ slug }}` on the clipboard.
  */
 export function VariableChips({
   title,

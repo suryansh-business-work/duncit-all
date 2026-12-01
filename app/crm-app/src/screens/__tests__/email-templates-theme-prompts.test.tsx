@@ -46,8 +46,9 @@ const settingsDoc = (theme: Record<string, unknown> = THEME) => ({
   theme,
   defaults: { ...THEME, primary_color: '#4F46E5' },
   fonts: [
-    { key: 'inter', label: 'Inter' },
-    { key: 'poppins', label: 'Poppins' },
+    { key: 'inter', label: 'Inter', stack: 'Inter, sans-serif' },
+    { key: 'poppins', label: 'Poppins', stack: 'Poppins, sans-serif' },
+    { key: 'georgia', label: 'Georgia', stack: "Georgia, 'Times New Roman', serif" },
   ],
 });
 const PROMPTS = [
@@ -106,6 +107,58 @@ beforeEach(() => {
   jest.clearAllMocks();
   settings = settingsDoc();
   serve();
+});
+
+describe('Theme Configuration — picking by eye', () => {
+  it('opens the colours from the swatch: the theme’s own first, then every hue, and takes one', async () => {
+    await openTab('theme');
+    await screen.findByTestId('theme-primary_color');
+    fireEvent.press(screen.getByTestId('theme-pick-primary_color'));
+    const own = screen.getByTestId('theme-picker-primary_color-theme-#D92D2D');
+    expect(own).toBeChecked();
+    expect(own).toHaveProp('aria-label', '#D92D2D');
+    // Every swatch is a six-digit code; the last row runs from white to black.
+    expect(screen.getByTestId('theme-picker-primary_color-grid-#FFFFFF')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('theme-picker-primary_color-grid-#000000'));
+    expect(screen.getByTestId('theme-primary_color').props.value).toBe('#000000');
+    expect(screen.queryByTestId('theme-picker-primary_color')).toBeNull();
+    await waitFor(
+      () =>
+        expect(screen.getByTestId('theme-preview-frame').props.source.html).toBe('<p>#000000</p>'),
+      SLOW,
+    );
+  });
+
+  it('shows a font in its own face only where the phone has it', async () => {
+    await openTab('theme');
+    const georgia = await screen.findByTestId('theme-heading_font-georgia-label');
+    expect(georgia).toHaveStyle({ fontFamily: 'Georgia' });
+    expect(screen.getByTestId('theme-heading_font-inter-label')).not.toHaveStyle({
+      fontFamily: 'Inter',
+    });
+    fireEvent.press(screen.getByTestId('theme-heading_font-georgia'));
+    expect(screen.getByTestId('theme-heading_font-georgia')).toBeChecked();
+    await waitFor(() => expect(screen.getByTestId('email-theme-save')).not.toBeDisabled());
+    await press('email-theme-save');
+    expect(callsTo(docs.CrmAppEmailTemplateUpdateThemeDocument)[0]?.[1].input).toMatchObject({
+      heading_font: 'georgia',
+    });
+  });
+
+  it('previews the theme at the desktop width and back', async () => {
+    await openTab('theme');
+    await waitFor(
+      () =>
+        expect(screen.getByTestId('theme-preview-frame').props.source.html).toBe('<p>#D92D2D</p>'),
+      SLOW,
+    );
+    fireEvent.press(screen.getByTestId('theme-preview-width-desktop'));
+    expect(screen.getByTestId('theme-preview-frame').props.source.html).toBe(
+      '<meta name="viewport" content="width=640"><p>#D92D2D</p>',
+    );
+    fireEvent.press(screen.getByTestId('theme-preview-width-phone'));
+    expect(screen.getByTestId('theme-preview-frame').props.source.html).toBe('<p>#D92D2D</p>');
+  });
 });
 
 describe('Theme Configuration', () => {
@@ -240,6 +293,10 @@ describe('Prompt Injection', () => {
     expect(await screen.findByText('Instructions for the AI')).toBeOnTheScreen();
     expect(screen.getByText('Request format')).toBeOnTheScreen();
     expect(screen.getByText('{{instruction}}')).toBeOnTheScreen();
+    // What each placeholder is: its description, or its name when there is none.
+    expect(screen.getByText('What to write')).toBeOnTheScreen();
+    expect(screen.getByText('Current MJML')).toBeOnTheScreen();
+    expect(screen.getByText('Images')).toBeOnTheScreen();
     expect(screen.queryByText('Unaddressable')).toBeNull();
     expect(screen.getByText('52 / 8000 characters')).toBeOnTheScreen();
     expect(screen.getByTestId('email-prompt-save-crm.email_mjml')).toBeDisabled();

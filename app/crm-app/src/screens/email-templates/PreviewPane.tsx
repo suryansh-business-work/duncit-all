@@ -5,6 +5,11 @@ import { Text, XStack, YStack } from 'tamagui';
 import { HtmlPreview } from '@/components/email-templates/HtmlPreview';
 import { IconButton } from '@/components/email-templates/IconButton';
 import { Notice } from '@/components/email-templates/Notice';
+import {
+  PreviewWidth,
+  previewHtml,
+  type PreviewWidthKind,
+} from '@/components/email-templates/PreviewWidth';
 import { ModalPage } from '@/components/ModalPage';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -17,13 +22,16 @@ interface Props {
 /** How many render warnings the preview lists, as the portal's (the rest are in Verify MJML's count). */
 const SHOWN_ERRORS = 3;
 
-/** The live render with each variable's default value, and the same render full screen. */
+/** The live render with each variable's default value, at desktop or phone width, and the same full screen. */
 export function PreviewPane({ name, html, errors }: Readonly<Props>) {
   const { t } = useTranslation();
   const [fullscreen, setFullscreen] = useState(false);
+  const [width, setWidth] = useState<PreviewWidthKind>('phone');
+  const shown = previewHtml(html, width);
   return (
     <YStack gap="$2">
-      <XStack alignItems="center" justifyContent="flex-end">
+      <XStack alignItems="center" justifyContent="space-between">
+        <PreviewWidth value={width} onChange={setWidth} testID="preview-width" />
         <IconButton
           icon="fullscreen"
           label={t('crm.emailTemplates.fullScreenPreview')}
@@ -37,7 +45,7 @@ export function PreviewPane({ name, html, errors }: Readonly<Props>) {
         </Notice>
       ) : null}
       <HtmlPreview
-        html={html}
+        html={shown}
         label={t('crm.emailTemplates.previewFrame')}
         testID="preview-frame"
       />
@@ -63,7 +71,7 @@ export function PreviewPane({ name, html, errors }: Readonly<Props>) {
           </XStack>
           <YStack flex={1} padding="$4">
             <HtmlPreview
-              html={html}
+              html={shown}
               label={t('crm.emailTemplates.previewFrameFullscreen')}
               fill
               testID="preview-frame-fullscreen"

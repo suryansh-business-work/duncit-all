@@ -9,6 +9,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { IconButton } from '@/components/email-templates/IconButton';
 import { Notice } from '@/components/email-templates/Notice';
 import { SURFACE } from '@/components/surface';
+import { AiMonitoringChip } from '@/features/ai-monitoring/AiMonitoringChip';
 import { assetLabel, type EmailAsset } from '@/features/email-templates/draft';
 import { EMAIL_MEDIA_FOLDERS, pickMedia, uploadPicked } from '@/features/email-templates/pickMedia';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -62,6 +63,7 @@ export function AttachmentsCard({ attachments, onAdd, onRemove }: Readonly<Props
       <Text color="$muted" fontSize="$2">
         {t('crm.emailTemplates.imageOrVideoSentWithEvery')}
       </Text>
+      <AiMonitoringChip />
       {error ? (
         <Notice tone="error" onClose={() => setError(null)} testID="attachments-error">
           {error}

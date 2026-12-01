@@ -5,11 +5,13 @@ import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { CopyButton } from '@/components/email-templates/CopyButton';
 import { IconButton } from '@/components/email-templates/IconButton';
 import { Notice } from '@/components/email-templates/Notice';
 import { ModalPage } from '@/components/ModalPage';
 import { SURFACE } from '@/components/surface';
 import { RADII } from '@/constants/design';
+import { AiMonitoringChip } from '@/features/ai-monitoring/AiMonitoringChip';
 import { assetLabel, type EmailAsset } from '@/features/email-templates/draft';
 import { EMAIL_MEDIA_FOLDERS, pickMedia, uploadPicked } from '@/features/email-templates/pickMedia';
 import {
@@ -18,10 +20,11 @@ import {
 } from '@/graphql/emailTemplates';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
+import { imageCapMb } from '@/screens/lead/tabs/MediaUpload';
 import { errorMessage } from '@/utils/errors';
-import { shareText } from './VariableChips';
 
 const SCOPE = 'crm-app/EmailTemplateImages';
+const MB = 1024 * 1024;
 
 interface Props {
   open: boolean;
@@ -33,7 +36,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** The template's image library: upload (saved at once), insert, share the URL, or remove. */
+/** The template's image library: upload (saved at once), insert, copy the URL, or remove. It stays open until closed. */
 export function ImageLibraryModal({
   open,
   templateId,
@@ -46,6 +49,8 @@ export function ImageLibraryModal({
   const theme = useTheme();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** The image last added to the MJML, named above the library. */
+  const [inserted, setInserted] = useState<string | null>(null);
 
   const run = async (work: () => Promise<EmailAsset[] | null>) => {
     setError(null);
@@ -64,6 +69,11 @@ export function ImageLibraryModal({
     run(async () => {
       const [file] = await pickMedia();
       if (!file) return null;
+      const max = await imageCapMb();
+      if (max !== null && (file.sizeBytes ?? 0) > max * MB) {
+        setError(t('crm.emailTemplates.maxSizeCompressAndTryAgain', { vars: { max } }));
+        return null;
+      }
       const url = await uploadPicked(file, EMAIL_MEDIA_FOLDERS.templateImages);
       const { addCrmEmailTemplateImage } = await gqlRequest(CrmAppEmailTemplateAddImageDocument, {
         id: templateId,
@@ -110,6 +120,7 @@ export function ImageLibraryModal({
           contentContainerStyle={{ padding: 16, gap: 8 }}
           ListHeaderComponent={
             <YStack gap="$3" marginBottom="$2">
+              <AiMonitoringChip />
               <Text color="$muted">
                 {t('crm.emailTemplates.imageLibraryIntro', {
                   vars: { insert: t('crm.emailTemplates.insert') },
@@ -118,6 +129,11 @@ export function ImageLibraryModal({
               {error ? (
                 <Notice tone="error" onClose={() => setError(null)} testID="images-error">
                   {error}
+                </Notice>
+              ) : null}
+              {inserted ? (
+                <Notice tone="success" onClose={() => setInserted(null)} testID="images-inserted">
+                  {t('crmApp.emailTemplates.inserted', { vars: { name: inserted } })}
                 </Notice>
               ) : null}
               <DuncitButton
@@ -150,15 +166,14 @@ export function ImageLibraryModal({
                 label={t('crm.emailTemplates.insertImage')}
                 onPress={() => {
                   onInsert(item.url);
-                  onClose();
+                  setInserted(assetLabel(item));
                 }}
                 testID={`image-insert-${index}`}
               />
-              <IconButton
-                icon="share"
-                label={t('crmApp.emailTemplates.shareUrl')}
-                onPress={() => shareText(item.url)}
-                testID={`image-share-${index}`}
+              <CopyButton
+                text={item.url}
+                label={t('crm.emailTemplates.copyUrl')}
+                testID={`image-copy-${index}`}
               />
               <IconButton
                 icon="delete-outline"

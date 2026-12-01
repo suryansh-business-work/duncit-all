@@ -5,6 +5,7 @@ import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
 import { DynamicFieldEditorScreen } from '../dynamic-fields/DynamicFieldEditorScreen';
 import { DynamicFieldsScreen } from '../dynamic-fields/DynamicFieldsScreen';
+import { dropIndex } from '@/features/dynamic-fields/useRowDrag';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
@@ -90,6 +91,18 @@ beforeEach(() => {
   serve();
 });
 
+describe('dropIndex', () => {
+  const heights = [80, 120, 80, 60];
+  it('passes a row once over half of it, up or down, and stops at either end', () => {
+    expect(dropIndex(heights, 8, 0, 60)).toBe(0);
+    expect(dropIndex(heights, 8, 0, 70)).toBe(1);
+    expect(dropIndex(heights, 8, 0, 9999)).toBe(3);
+    expect(dropIndex(heights, 8, 3, -50)).toBe(2);
+    expect(dropIndex(heights, 8, 3, -9999)).toBe(0);
+    expect(dropIndex(heights, 8, 1, 0)).toBe(1);
+  });
+});
+
 describe('DynamicFieldsScreen', () => {
   it('lists every field in order with its chips, type and lead kinds, and opens the editor', async () => {
     renderWithTheme(<DynamicFieldsScreen />);
@@ -128,6 +141,55 @@ describe('DynamicFieldsScreen', () => {
       ids: ['f1', 'f2', 'f3'],
     });
     expect(await screen.findByText('Order is stale')).toBeOnTheScreen();
+  });
+
+  it('moves a field by its handle to where it is dropped, saved at once', async () => {
+    renderWithTheme(<DynamicFieldsScreen />);
+    await screen.findByText('Region');
+    for (const [name, height] of [
+      ['region', 80],
+      ['budget_band', 120],
+      ['zone', 80],
+    ] as const)
+      fireEvent(screen.getByTestId(`dynamic-field-slot-${name}`), 'layout', {
+        nativeEvent: { layout: { x: 0, y: 0, width: 300, height } },
+      });
+    const handle = (name: string) =>
+      screen.getByTestId(`dynamic-field-drag-${name}`, { includeHiddenElements: true });
+    const touch = (pageY: number) => ({ nativeEvent: { pageY } });
+    expect(handle('region').props.onStartShouldSetResponder()).toBe(true);
+    // The list must not take the touch back while a row is dragged.
+    expect(handle('region').props.onResponderTerminationRequest()).toBe(false);
+
+    // Barely moved: it goes back where it was.
+    await act(async () => handle('region').props.onResponderGrant(touch(100)));
+    expect(screen.getByTestId('dynamic-fields-list').props.scrollEnabled).toBe(false);
+    await act(async () => handle('region').props.onResponderMove(touch(140)));
+    await act(async () => handle('region').props.onResponderRelease(touch(140)));
+    expect(screen.getByTestId('dynamic-fields-list').props.scrollEnabled).toBe(true);
+    expect(callsTo(docs.CrmAppReorderDynamicFieldsDocument)).toHaveLength(0);
+
+    // Taken away mid-drag: nothing moves.
+    await act(async () => handle('region').props.onResponderGrant(touch(100)));
+    await act(async () => handle('region').props.onResponderTerminate());
+    expect(callsTo(docs.CrmAppReorderDynamicFieldsDocument)).toHaveLength(0);
+
+    // Past the next one (120 tall) and half of the last (80): it lands at the end.
+    await act(async () => handle('region').props.onResponderGrant(touch(100)));
+    await act(async () => handle('region').props.onResponderRelease(touch(280)));
+    expect(callsTo(docs.CrmAppReorderDynamicFieldsDocument)[0]?.[1]).toEqual({
+      ids: ['f1', 'f3', 'f2'],
+    });
+  });
+
+  it('reads the fields again when pulled down', async () => {
+    renderWithTheme(<DynamicFieldsScreen />);
+    await screen.findByText('Region');
+    const before = callsTo(docs.CrmAppDynamicFieldsDocument).length;
+    await act(async () =>
+      screen.getByTestId('dynamic-fields-list').props.refreshControl.props.onRefresh(),
+    );
+    expect(callsTo(docs.CrmAppDynamicFieldsDocument).length).toBe(before + 1);
   });
 
   it('switches a field off with its whole input, and refuses a stored Select with no options', async () => {

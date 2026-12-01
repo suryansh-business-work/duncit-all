@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react';
-import { ScrollView } from 'react-native';
 import { useForm, useWatch } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 
@@ -72,17 +71,25 @@ export function EmailPromptForm({ prompt, working, onSubmit, onReset }: Readonly
         {isSystem ? t('crm.emailSettings.systemPromptHint') : t('crm.emailSettings.userPromptHint')}
       </Text>
       {prompt.variables.length > 0 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <XStack gap="$2">
-            {prompt.variables.map((variable) => (
+        <YStack gap="$2" role="list">
+          {prompt.variables.map((variable) => (
+            <XStack
+              key={variable.name}
+              role="listitem"
+              alignItems="center"
+              gap="$2"
+              testID={`email-prompt-variable-${variable.name}`}
+            >
               <ToneChip
-                key={variable.name}
                 label={`{{${variable.name}}}`}
                 tone={variable.required ? 'info' : 'default'}
               />
-            ))}
-          </XStack>
-        </ScrollView>
+              <Text flex={1} color="$muted" fontSize="$2">
+                {variable.description || variable.label}
+              </Text>
+            </XStack>
+          ))}
+        </YStack>
       ) : null}
       <TextField
         control={control}

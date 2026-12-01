@@ -3,17 +3,24 @@ import { RefreshControl, ScrollView } from 'react-native';
 import { useTheme } from 'tamagui';
 import type { CrmDashboardRange, CrmDateWindow } from '@duncit/utils';
 
-import { StateView } from '@/components/StateView';
-import { useDashboard } from '@/features/dashboard/useDashboard';
-import { useTranslation } from '@/hooks/useTranslation';
 import { BarChartCard } from '@/components/BarChartCard';
 import { KpiGrid } from '@/components/KpiGrid';
-import { DashboardRangePicker } from './DashboardRangePicker';
+import { usePullRefresh } from '@/components/list-controls';
+import { StateView } from '@/components/StateView';
+import { dashboardCsv } from '@/features/dashboard/dashboardCsv';
+import { useDashboard } from '@/features/dashboard/useDashboard';
+import { useDashboardOrder } from '@/features/dashboard/useDashboardOrder';
+import { useTranslation } from '@/hooks/useTranslation';
+import { DASHBOARD_RANGE_KEY, DashboardRangePicker } from './DashboardRangePicker';
+import { DashboardSection } from './DashboardSection';
+import { DashboardTools } from './DashboardTools';
+import { useDashboardSections } from './useDashboardSections';
 
 /**
  * The CRM portal's Dashboard: venue and host leads for a date range — the KPI
  * tiles, leads by stage, by priority, by super category and the services mix,
- * counted by the same shared functions as the portal.
+ * counted by the same shared functions as the portal, in the order the person
+ * arranged them here or there.
  */
 export function DashboardScreen() {
   const { t } = useTranslation();
@@ -28,121 +35,61 @@ export function DashboardScreen() {
     },
     custom,
   );
-  const venueColor = theme.accentText?.val ?? '';
-  const hostColor = theme.info?.val ?? '';
-  const legend = [
-    { label: t('crmApp.dashboard.venue'), color: venueColor },
-    { label: t('crmApp.dashboard.host'), color: hostColor },
-  ];
-  const split = (venue: number, host: number) =>
-    t('crmApp.dashboard.split', { vars: { venue, host } });
+  const order = useDashboardOrder();
+  const { kpis, charts } = useDashboardSections(d);
+  const pull = usePullRefresh(d.refetch, 'crm-app/Dashboard');
+  const ready = !d.loading && !d.error;
+
+  const bodyOf = (id: string) => {
+    if (id === kpis.id) return { title: kpis.title, body: <KpiGrid items={kpis.kpis} /> };
+    const chart = charts.find((entry) => entry.id === id);
+    if (!chart) return null;
+    return {
+      title: chart.title,
+      body: (
+        <BarChartCard
+          title={chart.title}
+          caption={chart.caption}
+          legend={chart.legend}
+          empty={t('crmApp.dashboard.empty')}
+          testID={chart.testID}
+          rows={chart.bars}
+        />
+      ),
+    };
+  };
 
   return (
     <ScrollView
       contentContainerStyle={{ padding: 16, gap: 12 }}
-      refreshControl={<RefreshControl refreshing={false} onRefresh={d.refetch} />}
+      refreshControl={<RefreshControl {...pull} tintColor={theme.accentText?.val} />}
+      testID="dashboard-scroll"
     >
       <DashboardRangePicker range={range} onRange={setRange} custom={custom} onCustom={setCustom} />
-      {d.loading || d.error ? (
-        <StateView loading={d.loading} error={d.error} onRetry={d.refetch} />
+      <DashboardTools
+        order={order}
+        csv={ready ? () => dashboardCsv(t, t(DASHBOARD_RANGE_KEY[range]), [kpis, ...charts]) : null}
+      />
+      {ready ? (
+        order.order.map((id, index) => {
+          const section = bodyOf(id);
+          if (!section) return null;
+          return (
+            <DashboardSection
+              key={id}
+              id={id}
+              title={section.title}
+              editing={order.editing}
+              first={index === 0}
+              last={index === order.order.length - 1}
+              onMove={(step) => order.move(id, step)}
+            >
+              {section.body}
+            </DashboardSection>
+          );
+        })
       ) : (
-        <>
-          <KpiGrid
-            items={[
-              {
-                key: 'venue',
-                label: t('shell.nav.venueLeads'),
-                value: String(d.totals.venue),
-                icon: 'location-on',
-                tone: 'accentText',
-              },
-              {
-                key: 'host',
-                label: t('shell.nav.hostLeads'),
-                value: String(d.totals.host),
-                icon: 'groups',
-                tone: 'info',
-              },
-              {
-                key: 'total',
-                label: t('crm.common.totalLeads'),
-                value: String(d.totals.total),
-                icon: 'assessment',
-                tone: 'success',
-              },
-              {
-                key: 'won',
-                label: t('crm.dashboard.won'),
-                value: `${d.totals.conversionRate.toFixed(0)}%`,
-                icon: 'trending-up',
-                tone: 'warning',
-              },
-              {
-                key: 'services',
-                label: t('shell.nav.servicesOffered'),
-                value: String(d.services.serviceTotals.uniqueServices),
-                icon: 'contacts',
-                tone: 'accentText',
-              },
-            ]}
-          />
-          <BarChartCard
-            title={t('crm.dashboard.leadsByStage')}
-            caption={t('crmApp.dashboard.stageCaption')}
-            legend={legend}
-            empty={t('crmApp.dashboard.empty')}
-            testID="chart-stage"
-            rows={d.stages.map((s) => ({
-              key: s.stage,
-              label: s.stage,
-              segments: [
-                { key: 'venue', value: s.venue, color: venueColor },
-                { key: 'host', value: s.host, color: hostColor },
-              ],
-              description: `${s.stage}: ${split(s.venue, s.host)}`,
-            }))}
-          />
-          <BarChartCard
-            title={t('crm.dashboard.leadsByPriority')}
-            caption={t('crmApp.dashboard.priorityCaption')}
-            empty={t('crmApp.dashboard.empty')}
-            testID="chart-priority"
-            rows={d.priorities.map((p) => ({
-              key: p.label,
-              label: p.label,
-              segments: [{ key: 'count', value: p.count, color: theme.warning?.val ?? '' }],
-              description: `${p.label}: ${p.count}`,
-            }))}
-          />
-          <BarChartCard
-            title={t('crm.dashboard.leadsBySuperCategory')}
-            caption={t('crmApp.dashboard.categoryCaption')}
-            legend={legend}
-            empty={t('crmApp.dashboard.empty')}
-            testID="chart-category"
-            rows={d.superCategories.map((c) => ({
-              key: c.super_category_id,
-              label: c.label,
-              segments: [
-                { key: 'venue', value: c.venue, color: venueColor },
-                { key: 'host', value: c.host, color: hostColor },
-              ],
-              description: `${c.label}: ${split(c.venue, c.host)}`,
-            }))}
-          />
-          <BarChartCard
-            title={t('crm.dashboard.servicesMix')}
-            caption={t('crmApp.dashboard.servicesCaption')}
-            empty={t('crmApp.dashboard.empty')}
-            testID="chart-services"
-            rows={d.services.services.map((s) => ({
-              key: s.label,
-              label: s.label,
-              segments: [{ key: 'count', value: s.count, color: theme.success?.val ?? '' }],
-              description: `${s.label}: ${s.count}`,
-            }))}
-          />
-        </>
+        <StateView loading={d.loading} error={d.error} onRetry={d.refetch} />
       )}
     </ScrollView>
   );

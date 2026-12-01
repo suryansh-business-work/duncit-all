@@ -1,5 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
+import { useJobsStore } from '@/features/background-jobs/jobsStore';
+import * as jobDocs from '@/graphql/backgroundJobs';
 import * as docs from '@/graphql/servicesOffered';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
@@ -35,6 +37,7 @@ const SOUND = {
   applies_to_venue: true,
   applies_to_host: true,
   is_active: true,
+  sort_order: 4,
   created_at: '2026-03-09T08:00:00.000Z',
 };
 const CATERING = {
@@ -49,6 +52,7 @@ const CATERING = {
   applies_to_creator: true,
   applies_to_community: true,
   is_active: false,
+  sort_order: 7,
   created_at: null,
 };
 const COACHING = {
@@ -69,6 +73,9 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
     if (handler) return handler(vars);
     if (doc === docs.CrmAppServicesOfferedTableDocument) return page([SOUND, CATERING, COACHING]);
     if (doc === docs.CrmAppDeleteServiceOfferedDocument) return { deleteCrmServiceOffered: true };
+    if (doc === jobDocs.CrmAppStartBulkDeleteDocument)
+      return { startBulkDelete: { id: 'job1', status: 'RUNNING' } };
+    if (doc === jobDocs.CrmAppBackgroundJobsDocument) return { myBackgroundJobs: [] };
     throw new Error('unexpected operation');
   });
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
@@ -76,6 +83,11 @@ const lastQuery = () => callsTo(docs.CrmAppServicesOfferedTableDocument).at(-1)?
 
 beforeEach(() => {
   jest.clearAllMocks();
+  useJobsStore.setState({
+    deletable: new Set(['crmServicesOfferedTable']),
+    jobs: [],
+    notice: null,
+  });
   serve();
 });
 
@@ -86,8 +98,16 @@ describe('ServicesOfferedScreen — the list', () => {
     expect(mockNav.setOptions).toHaveBeenCalledWith({ title: 'Services Offered' });
     expect(screen.getByText(/Service titles filed under Super/)).toBeOnTheScreen();
     expect(lastQuery()).toEqual({
-      query: { search: null, page: 1, page_size: 25, sort_by: null, sort_dir: 'asc' },
+      query: {
+        search: null,
+        page: 1,
+        page_size: 25,
+        sort_by: null,
+        sort_dir: null,
+        filters: [],
+      },
     });
+    expect(within(screen.getByTestId('service-s1')).getByText('Order 4')).toBeOnTheScreen();
     // The two kinds that are on, every kind as "All lead types", none as a dash.
     expect(screen.getByText('Venue')).toBeOnTheScreen();
     expect(screen.getByText('Host')).toBeOnTheScreen();
@@ -108,42 +128,112 @@ describe('ServicesOfferedScreen — the list', () => {
     serve(new Map<unknown, Handler>([[docs.CrmAppServicesOfferedTableDocument, () => page([])]]));
     fireEvent.changeText(screen.getByTestId('services-search'), '  pa system ');
     expect(await screen.findByText('No matches for your search.')).toBeOnTheScreen();
-    expect(lastQuery()).toEqual({
-      query: { search: 'pa system', page: 1, page_size: 25, sort_by: null, sort_dir: 'asc' },
-    });
+    expect(lastQuery().query).toMatchObject({ search: 'pa system', page: 1, sort_by: null });
   });
 
-  it('sorts by a column, flips it on a second tap, and goes back to the portal order', async () => {
+  it('sorts by any column the server orders, and goes back to the portal order', async () => {
     renderWithTheme(<ServicesOfferedScreen />);
     await screen.findByText('Sound System');
-    expect(screen.getByText('Sort by')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Order, sorted ascending')).toBeOnTheScreen();
+    expect(screen.getByTestId('services-sort')).toHaveProp('aria-label', 'Sort by');
+    fireEvent.press(screen.getByTestId('services-sort'));
+    // The category names are read per row: there is nothing to order them by.
+    expect(screen.queryByTestId('services-sort-sheet-category_name')).toBeNull();
 
-    fireEvent.press(screen.getByTestId('service-sort-title'));
-    await waitFor(() =>
-      expect(lastQuery()).toMatchObject({ query: { sort_by: 'title', sort_dir: 'asc' } }),
+    for (const field of ['title', 'is_active', 'applies_to_creator']) {
+      fireEvent.press(screen.getByTestId(`services-sort-sheet-${field}`));
+      await waitFor(() =>
+        expect(lastQuery()).toMatchObject({ query: { sort_by: field, sort_dir: 'asc' } }),
+      );
+    }
+    for (const field of ['sort_order', 'created_at']) {
+      fireEvent.press(screen.getByTestId(`services-sort-sheet-${field}`));
+      await waitFor(() =>
+        expect(lastQuery()).toMatchObject({ query: { sort_by: field, sort_dir: 'desc' } }),
+      );
+    }
+    expect(screen.getByTestId('services-sort')).toHaveProp(
+      'aria-label',
+      'Sorted by Created, descending',
     );
-    expect(screen.getByLabelText('Title, sorted ascending')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('services-sort-sheet-default'));
+    await waitFor(() =>
+      expect(lastQuery()).toMatchObject({ query: { sort_by: null, sort_dir: null } }),
+    );
+  });
 
-    fireEvent.press(screen.getByTestId('service-sort-title'));
-    await waitFor(() =>
-      expect(lastQuery()).toMatchObject({ query: { sort_by: 'title', sort_dir: 'desc' } }),
-    );
-    expect(screen.getByLabelText('Title, sorted descending')).toBeOnTheScreen();
+  it('filters by category name, lead type, state and place, and says when nothing matches', async () => {
+    renderWithTheme(<ServicesOfferedScreen />);
+    await screen.findByText('Sound System');
+    fireEvent.press(screen.getByTestId('services-filters'));
+    fireEvent.changeText(screen.getByTestId('services-filter-category_name-value'), 'audio');
+    fireEvent.press(screen.getByTestId('services-filter-applies_to_host-true'));
+    fireEvent.press(screen.getByTestId('services-filter-sort_order-op-between'));
+    fireEvent.changeText(screen.getByTestId('services-filter-sort_order-value'), '9');
+    fireEvent.changeText(screen.getByTestId('services-filter-sort_order-value-to'), '2');
+    await act(async () => fireEvent.press(screen.getByTestId('services-filter-apply')));
+    // The range is the wrong way round: nothing is asked until it is put right.
+    expect(screen.getByTestId('services-filter-sort_order-value-to-error')).toBeOnTheScreen();
+    expect(lastQuery().query.filters).toEqual([]);
+    serve(new Map<unknown, Handler>([[docs.CrmAppServicesOfferedTableDocument, () => page([])]]));
+    fireEvent.changeText(screen.getByTestId('services-filter-sort_order-value-to'), '12');
+    await act(async () => fireEvent.press(screen.getByTestId('services-filter-apply')));
+    expect(await screen.findByText('No matches for your search.')).toBeOnTheScreen();
+    expect(lastQuery().query.filters).toEqual([
+      { field: 'category_name', op: 'contains', value: 'audio' },
+      { field: 'applies_to_host', op: 'is_true' },
+      { field: 'sort_order', op: 'between', values: ['9', '12'] },
+    ]);
+  });
 
-    fireEvent.press(screen.getByTestId('service-sort-created_at'));
+  it('ticks services and hands them to the server to delete together, then reads the list when it is done', async () => {
+    renderWithTheme(<ServicesOfferedScreen />);
+    fireEvent.press(await screen.findByTestId('service-tick-s1'));
+    fireEvent.press(screen.getByTestId('services-ticks-all'));
+    expect(screen.getByText('3 selected')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('services-ticks-delete'));
+    await act(async () => fireEvent.press(screen.getByTestId('bulk-delete-dialog-confirm')));
+    expect(callsTo(jobDocs.CrmAppStartBulkDeleteDocument)[0]?.[1].input).toMatchObject({
+      table: 'crmServicesOfferedTable',
+      mode: 'SELECTED',
+      ids: ['s1', 's2', 's3'],
+    });
+    const before = callsTo(docs.CrmAppServicesOfferedTableDocument).length;
+    request.mockImplementation(async (doc: unknown) => {
+      if (doc === jobDocs.CrmAppBackgroundJobsDocument)
+        return {
+          myBackgroundJobs: [
+            {
+              id: 'job1',
+              kind: 'BULK_DELETE',
+              table: 'crmServicesOfferedTable',
+              label: 'Services Offered',
+              status: 'COMPLETED',
+              total: 3,
+              processed: 3,
+              succeeded: 3,
+              failed: 0,
+              failures: [],
+              error_message: '',
+              url: '',
+              created_at: '2026-12-01T10:00:00.000Z',
+              finished_at: '2026-12-01T10:01:00.000Z',
+            },
+          ],
+        };
+      return page([]);
+    });
+    await act(async () => useJobsStore.getState().load());
     await waitFor(() =>
-      expect(lastQuery()).toMatchObject({ query: { sort_by: 'created_at', sort_dir: 'asc' } }),
+      expect(callsTo(docs.CrmAppServicesOfferedTableDocument).length).toBeGreaterThan(before),
     );
+  });
 
-    fireEvent.press(screen.getByTestId('service-sort-sort_order'));
-    await waitFor(() =>
-      expect(lastQuery()).toMatchObject({ query: { sort_by: null, sort_dir: 'asc' } }),
-    );
-    fireEvent.press(screen.getByTestId('service-sort-sort_order'));
-    await waitFor(() =>
-      expect(lastQuery()).toMatchObject({ query: { sort_by: 'sort_order', sort_dir: 'desc' } }),
-    );
+  it('reads the list again when it is pulled down', async () => {
+    renderWithTheme(<ServicesOfferedScreen />);
+    await screen.findByText('Sound System');
+    const before = callsTo(docs.CrmAppServicesOfferedTableDocument).length;
+    await act(async () => screen.getByTestId('services-list').props.onRefresh());
+    expect(callsTo(docs.CrmAppServicesOfferedTableDocument).length).toBe(before + 1);
   });
 
   it('reads the next page at the end of the list', async () => {

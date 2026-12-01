@@ -3,7 +3,8 @@ import { Text, XStack } from 'tamagui';
 import { RADII } from '@/constants/design';
 import { useTranslation } from '@/hooks/useTranslation';
 
-type Status = 'VERIFIED' | 'RISKY' | 'INVALID' | 'UNKNOWN';
+export const EMAIL_STATUSES = ['VERIFIED', 'RISKY', 'INVALID', 'UNKNOWN'] as const;
+type Status = (typeof EMAIL_STATUSES)[number];
 
 /** The portal chip's colour per verdict, as theme keys (success, warning, danger, muted). */
 const TONE: Record<Status, string> = {
@@ -14,7 +15,7 @@ const TONE: Record<Status, string> = {
 };
 
 /** Literal keys per verdict — the portal's own (crm.emailVerifier.status*). */
-const COPY: Record<Status, string> = {
+export const EMAIL_STATUS_COPY: Record<Status, string> = {
   VERIFIED: 'crm.emailVerifier.statusVerified',
   RISKY: 'crm.emailVerifier.statusRisky',
   INVALID: 'crm.emailVerifier.statusInvalid',
@@ -33,7 +34,7 @@ export function EmailStatusChip({ status }: Readonly<{ status: Status }>) {
       paddingVertical="$1"
     >
       <Text color={TONE[status]} fontSize="$2" fontWeight="700">
-        {t(COPY[status])}
+        {t(EMAIL_STATUS_COPY[status])}
       </Text>
     </XStack>
   );

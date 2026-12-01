@@ -10,7 +10,7 @@ export const CrmAppEmailTemplateListDocument = gql(`
   query CrmAppEmailTemplateList($query: TableQueryInput) {
     crmEmailTemplatesTable(query: $query) {
       total
-      rows { template_id slug name subject target is_active updated_at }
+      rows { template_id slug name subject target is_active updated_at created_at }
     }
   }
 `);
@@ -95,7 +95,7 @@ export const CrmAppEmailTemplateSettingsDocument = gql(`
     primary_logo_id
     theme { ...CrmAppEmailTemplateTheme }
     defaults { ...CrmAppEmailTemplateTheme }
-    fonts { key label }
+    fonts { key label stack }
   }
 `);
 

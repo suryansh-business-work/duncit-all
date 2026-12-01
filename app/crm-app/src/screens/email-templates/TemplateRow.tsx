@@ -15,6 +15,7 @@ export interface TemplateRowData {
   target: string;
   is_active: boolean;
   updated_at?: string | null;
+  created_at?: string | null;
 }
 
 interface Props {
@@ -23,10 +24,13 @@ interface Props {
   onDelete: () => void;
 }
 
-/** One template as the portal's table row shows it: name, slug, audience, subject, Active and when it changed. */
+/** One template as the portal's table row shows it: name, slug, audience, subject, Active, when it changed and when it was made. */
 export function TemplateRow({ row, onOpen, onDelete }: Readonly<Props>) {
   const { t } = useTranslation();
-  const updated = row.updated_at ? formatDate(row.updated_at) : '';
+  const dates = [
+    row.updated_at ? `${t('shell.common.updated')} ${formatDate(row.updated_at)}` : '',
+    row.created_at ? `${t('shell.common.created')} ${formatDate(row.created_at)}` : '',
+  ].filter(Boolean);
   return (
     <XStack
       {...SURFACE}
@@ -54,11 +58,11 @@ export function TemplateRow({ row, onOpen, onDelete }: Readonly<Props>) {
         <Text numberOfLines={2}>{row.subject}</Text>
         <XStack alignItems="center" gap="$2" flexWrap="wrap">
           <ToneChip label={targetLabel(t, row.target)} tone="info" />
-          {updated ? (
-            <Text color="$muted" fontSize="$2">
-              {`${t('shell.common.updated')} ${updated}`}
+          {dates.map((date) => (
+            <Text key={date} color="$muted" fontSize="$2">
+              {date}
             </Text>
-          ) : null}
+          ))}
         </XStack>
       </YStack>
       <IconButton

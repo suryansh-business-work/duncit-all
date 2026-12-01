@@ -2,7 +2,7 @@ import { gql } from '@/generated/graphql';
 
 /**
  * CRM › Data › Services Offered — the portal page's own operations: the
- * server-side list (search, sort, pages), the Super → Category → Sub pickers,
+ * server-side list (search, sort, filters, pages), the Super → Category → Sub pickers,
  * and add (several titles at once), edit and delete.
  */
 export const CrmAppServicesOfferedTableDocument = gql(`
@@ -12,7 +12,7 @@ export const CrmAppServicesOfferedTableDocument = gql(`
       rows {
         id title super_category_name category_name sub_category_name
         applies_to_venue applies_to_host applies_to_ecomm applies_to_creator applies_to_community
-        is_active created_at
+        is_active sort_order created_at
       }
     }
   }

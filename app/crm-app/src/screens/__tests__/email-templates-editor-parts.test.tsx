@@ -1,7 +1,10 @@
-import { Linking, Share } from 'react-native';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Linking } from 'react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import * as Clipboard from 'expo-clipboard';
 import * as ImagePicker from 'expo-image-picker';
 
+import { CrmAppAiMonitoringDocument } from '@/graphql/aiMonitoring';
+import { CrmAppUploadCapsDocument } from '@/graphql/comms';
 import * as docs from '@/graphql/emailTemplates';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
@@ -61,6 +64,9 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
       return { addCrmEmailTemplateImage: { template_id: 't1', images: [HERO, vars.image] } };
     if (doc === docs.CrmAppEmailTemplateRemoveImageDocument)
       return { removeCrmEmailTemplateImage: { template_id: 't1', images: [] } };
+    if (doc === CrmAppAiMonitoringDocument) return { aiMonitoringConfig: null };
+    if (doc === CrmAppUploadCapsDocument)
+      return { uploadSettings: { max_image_mb: 5, max_video_mb: 50 } };
     throw new Error('unexpected operation');
   });
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
@@ -73,7 +79,7 @@ const picked = (asset: Record<string, unknown>) =>
   });
 const openVariables = async () => {
   renderWithTheme(<EmailTemplateEditorScreen />);
-  await screen.findByTestId('template-name');
+  await screen.findByTestId('template-name', {}, SLOW);
   await waitFor(
     () => expect(callsTo(docs.CrmAppEmailTemplateRenderDocument).length).toBeGreaterThan(0),
     SLOW,
@@ -86,7 +92,7 @@ beforeEach(() => {
   template = BASE;
   detected = ['venue_name', 'coupon'];
   upload.mockResolvedValue('https://ik.duncit.com/new.png');
-  jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+  (Clipboard.setStringAsync as jest.Mock).mockResolvedValue(true);
   jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   serve();
 });
@@ -134,12 +140,32 @@ describe('Variables tab', () => {
     expect(screen.getByText('Unsaved changes')).toBeOnTheScreen();
   });
 
-  it('shares a placeholder from a chip or a declared variable', async () => {
+  it('copies a placeholder from a chip or a declared variable, and says so for a moment', async () => {
     await openVariables();
-    fireEvent.press(await screen.findByTestId('detected-chip-coupon-share'));
-    expect(Share.share).toHaveBeenCalledWith({ message: '{{ coupon }}' });
-    fireEvent.press(screen.getByTestId('variable-share-0'));
-    expect(Share.share).toHaveBeenCalledWith({ message: '{{ venue_name }}' });
+    await screen.findByTestId('detected-chip-coupon-copy');
+    await press('detected-chip-coupon-copy');
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith('{{ coupon }}');
+    expect(screen.getByTestId('detected-chip-coupon-copy')).toHaveProp('aria-label', 'Copied!');
+    // Copying is not toggling: the template's variables stay as they were.
+    expect(screen.queryByTestId('variable-key-1')).toBeNull();
+    await press('variable-copy-0');
+    expect(Clipboard.setStringAsync).toHaveBeenLastCalledWith('{{ venue_name }}');
+    await waitFor(
+      () =>
+        expect(screen.getByTestId('detected-chip-coupon-copy')).toHaveProp(
+          'aria-label',
+          'Copy {{ coupon }}',
+        ),
+      SLOW,
+    );
+  });
+
+  it('does not say Copied when the phone refused', async () => {
+    (Clipboard.setStringAsync as jest.Mock).mockResolvedValue(false);
+    await openVariables();
+    await screen.findByTestId('variable-copy-0');
+    await press('variable-copy-0');
+    expect(screen.getByTestId('variable-copy-0')).toHaveProp('aria-label', 'Copy {{ venue_name }}');
   });
 
   it('expects no lead variables in a static template, and offers host fields to a host one', async () => {
@@ -172,18 +198,22 @@ describe('Variables tab', () => {
 });
 
 describe('Image library', () => {
-  it('inserts an image into the MJML, shares its URL and removes it', async () => {
+  it('inserts an image into the MJML and stays open, copies its URL and removes it', async () => {
     renderWithTheme(<EmailTemplateEditorScreen />);
     await screen.findByTestId('template-name');
     fireEvent.press(screen.getByTestId('mjml-images'));
     expect(screen.getByText('hero.png')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('image-share-0'));
-    expect(Share.share).toHaveBeenCalledWith({ message: HERO.url });
+    await press('image-copy-0');
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith(HERO.url);
+    expect(screen.getByTestId('image-copy-0')).toHaveProp('aria-label', 'Copied!');
     fireEvent.press(screen.getByTestId('image-insert-0'));
-    expect(screen.getByTestId('mjml-source').props.value).toContain(
-      `<mj-image src="${HERO.url}" alt="" />`,
-    );
-    fireEvent.press(screen.getByTestId('mjml-images'));
+    expect(
+      screen.getByTestId('mjml-source', { includeHiddenElements: true }).props.value,
+    ).toContain(`<mj-image src="${HERO.url}" alt="" />`);
+    // Still open, to insert another or tidy up; it says what was added.
+    expect(screen.getByTestId('images-inserted')).toHaveTextContent(/hero\.png was added/);
+    fireEvent.press(screen.getByTestId('images-inserted-close'));
+    expect(screen.queryByTestId('images-inserted')).toBeNull();
     await press('image-remove-0');
     expect(callsTo(docs.CrmAppEmailTemplateRemoveImageDocument)[0]?.[1]).toEqual({
       id: 't1',
@@ -192,6 +222,44 @@ describe('Image library', () => {
     expect(await screen.findByText('No images yet. Click "Upload".')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('images-close'));
     expect(screen.queryByText('No images yet. Click "Upload".')).toBeNull();
+  });
+
+  it('refuses an image over the admin’s cap before uploading it', async () => {
+    renderWithTheme(<EmailTemplateEditorScreen />);
+    await screen.findByTestId('template-name');
+    fireEvent.press(screen.getByTestId('mjml-images'));
+    picked({ fileName: 'huge.png', mimeType: 'image/png', fileSize: 6 * 1024 * 1024 });
+    await press('images-upload');
+    expect(screen.getByTestId('images-error')).toHaveTextContent(
+      /Max 5 MB\. Compress and try again\./,
+    );
+    expect(upload).not.toHaveBeenCalled();
+  });
+
+  it('uploads when the cap cannot be read: the server still applies it', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [CrmAppUploadCapsDocument, () => Promise.reject(new Error('offline'))],
+      ]),
+    );
+    renderWithTheme(<EmailTemplateEditorScreen />);
+    await screen.findByTestId('template-name');
+    fireEvent.press(screen.getByTestId('mjml-images'));
+    picked({ fileName: 'big.png', mimeType: 'image/png', fileSize: 60 * 1024 * 1024 });
+    await press('images-upload');
+    expect(upload).toHaveBeenCalledTimes(1);
+  });
+
+  it('carries the AI Monitoring notice in the library and beside the attachments', async () => {
+    renderWithTheme(<EmailTemplateEditorScreen />);
+    await screen.findByTestId('template-name');
+    expect(
+      within(screen.getByTestId('attachments-card')).getByTestId('ai-monitoring-chip'),
+    ).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('mjml-images'));
+    expect(
+      screen.getAllByTestId('ai-monitoring-chip', { includeHiddenElements: true }),
+    ).toHaveLength(2);
   });
 
   it('uploads a picked image to the library at once, and says when it could not', async () => {
@@ -264,6 +332,29 @@ describe('Attachments', () => {
     expect(await screen.findByText('Network down')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('attachments-error-close'));
     expect(screen.queryByText('Network down')).toBeNull();
+  });
+});
+
+describe('Preview width', () => {
+  it('lays the email out at the desktop width, in the pane and full screen, and back at the phone’s', async () => {
+    renderWithTheme(<EmailTemplateEditorScreen />);
+    await screen.findByTestId('template-name');
+    await waitFor(
+      () =>
+        expect(screen.getByTestId('preview-frame').props.source.html).toBe(
+          '<p>{"venue_name":"Grand Hall"}</p>',
+        ),
+      SLOW,
+    );
+    expect(screen.getByTestId('preview-width-phone')).toBeChecked();
+    fireEvent.press(screen.getByTestId('preview-width-desktop'));
+    const wide = '<meta name="viewport" content="width=640"><p>{"venue_name":"Grand Hall"}</p>';
+    expect(screen.getByTestId('preview-frame').props.source.html).toBe(wide);
+    fireEvent.press(screen.getByTestId('preview-fullscreen'));
+    expect(screen.getByTestId('preview-frame-fullscreen').props.source.html).toBe(wide);
+    fireEvent.press(screen.getByTestId('preview-fullscreen-close'));
+    fireEvent.press(screen.getByTestId('preview-width-phone'));
+    expect(screen.getByTestId('preview-frame').props.source.html).not.toContain('viewport');
   });
 });
 

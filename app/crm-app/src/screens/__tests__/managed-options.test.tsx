@@ -59,6 +59,14 @@ describe('ManagedOptionsScreen', () => {
     expect(screen.getByText('No matches for your search.')).toBeOnTheScreen();
   });
 
+  it('reads the list again when it is pulled down', async () => {
+    renderWithTheme(<ManagedOptionsScreen />);
+    const list = await screen.findByTestId('options-list');
+    const before = request.mock.calls.length;
+    await act(async () => list.props.onRefresh());
+    expect(request.mock.calls.length).toBe(before + 1);
+  });
+
   it('adds an entry after the last one, refusing a blank name', async () => {
     renderWithTheme(<ManagedOptionsScreen />);
     fireEvent.press(await screen.findByTestId('options-add'));

@@ -7,16 +7,13 @@ import {
   type RouteProp,
 } from '@react-navigation/native';
 import { YStack } from 'tamagui';
-import { fireAndForget, logs } from '@duncit/logs';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { StateView } from '@/components/StateView';
 import { CallPromptForm, callPromptDefaults, type CallPromptValues } from '@/forms/call-prompt';
 import {
   CrmAppCallPromptDocument,
   CrmAppCreateCallPromptDocument,
-  CrmAppDeleteCallPromptDocument,
   CrmAppUpdateCallPromptDocument,
 } from '@/graphql/callPrompts';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
@@ -25,8 +22,8 @@ import type { AppStackParamList } from '@/navigation/types';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
-
-const SCOPE = 'crm-app/CallPromptEditorScreen';
+import { PromptDeleteDialog } from './PromptDeleteDialog';
+import { usePromptDelete } from './usePromptDelete';
 
 /** Add or edit one Static Content prompt, and delete it — the portal's dialog as a screen. */
 export function CallPromptEditorScreen() {
@@ -40,8 +37,7 @@ export function CallPromptEditorScreen() {
     { skip: !id, fallbackError: t('crmApp.common.loadFailed') },
   );
   const [error, setError] = useState<string | null>(null);
-  const [confirming, setConfirming] = useState(false);
-  const [deleting, setDeleting] = useState(false);
+  const removal = usePromptDelete(() => navigation.goBack());
   const prompt = saved.data?.crmCallPrompt ?? null;
 
   useEffect(() => {
@@ -56,21 +52,6 @@ export function CallPromptEditorScreen() {
       navigation.goBack();
     } catch (err) {
       setError(errorMessage(err, t('crmApp.common.saveFailed')));
-    }
-  };
-
-  const remove = async () => {
-    if (!id) return;
-    setDeleting(true);
-    try {
-      await gqlRequest(CrmAppDeleteCallPromptDocument, { id });
-      setConfirming(false);
-      navigation.goBack();
-    } catch (err) {
-      setError(errorMessage(err, t('crmApp.common.saveFailed')));
-      setConfirming(false);
-    } finally {
-      setDeleting(false);
     }
   };
 
@@ -103,10 +84,10 @@ export function CallPromptEditorScreen() {
           submitLabel={id ? t('crm.callPrompts.saveChanges') : t('crm.common.add')}
           onSubmit={save}
         />
-        {id ? (
+        {prompt ? (
           <DuncitButton
             label={t('shell.common.delete')}
-            onPress={() => setConfirming(true)}
+            onPress={() => removal.ask(prompt)}
             variant="outline"
             tone="danger"
             fullWidth
@@ -114,18 +95,7 @@ export function CallPromptEditorScreen() {
           />
         ) : null}
       </ScrollView>
-      <ConfirmDialog
-        open={confirming}
-        title={t('crm.callPrompts.deleteStaticContent')}
-        message={t('crm.callPrompts.deleteMessage', { vars: { name: prompt?.name ?? '' } })}
-        confirmLabel={t('shell.common.delete')}
-        cancelLabel={t('shell.common.cancel')}
-        danger
-        busy={deleting}
-        onConfirm={() => fireAndForget(remove(), logs.crmApp, SCOPE, 'delete')}
-        onCancel={() => setConfirming(false)}
-        testID="prompt-delete-dialog"
-      />
+      <PromptDeleteDialog removal={removal} />
     </YStack>
   );
 }

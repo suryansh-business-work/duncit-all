@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 import { DYNAMIC_FIELD_APPLIES, DYNAMIC_FIELD_KIND_KEY } from '@duncit/forms/schemas';
 
@@ -14,6 +15,8 @@ interface Props {
   count: number;
   /** A change is running: every action waits. */
   busy: boolean;
+  /** The grip the row is dragged by. */
+  handle: ReactNode;
   onMove: (from: number, to: number) => void;
   onToggle: () => void;
   onEdit: () => void;
@@ -22,14 +25,15 @@ interface Props {
 
 /**
  * One field as the portal's table row shows it: its label (Required, Multi),
- * hint, type and the lead kinds it applies to, the on/off switch, move up /
- * down, edit and delete.
+ * hint, type and the lead kinds it applies to, its drag handle, the on/off
+ * switch, move up / down, edit and delete.
  */
 export function DynamicFieldRow({
   row,
   index,
   count,
   busy,
+  handle,
   onMove,
   onToggle,
   onEdit,
@@ -40,6 +44,7 @@ export function DynamicFieldRow({
   return (
     <YStack {...SURFACE} gap="$2" testID={`dynamic-field-${row.name}`}>
       <XStack alignItems="center" gap="$2">
+        {handle}
         <YStack flex={1} gap="$1">
           <XStack alignItems="center" gap="$2" flexWrap="wrap">
             <Text fontWeight="600">{row.label}</Text>

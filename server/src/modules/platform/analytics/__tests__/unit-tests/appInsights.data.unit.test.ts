@@ -34,6 +34,20 @@ describe('windowDays', () => {
       previous: { from: '2026-04-24', to: '2026-04-30' },
     });
   });
+
+  it('counts a day the two periods share once, in the period itself', () => {
+    // Ending at 15:30 IST, so the period starts half-way through 04-30.
+    const midDay = windowDays(resolvePeriod({ days: 7 }, new Date('2026-05-07T10:00:00Z')));
+    expect(midDay).toEqual({
+      current: { from: '2026-04-30', to: '2026-05-07' },
+      previous: { from: '2026-04-23', to: '2026-04-29' },
+    });
+  });
+
+  it('keeps the same dates of last year whole', () => {
+    const lastYear = windowDays(resolvePeriod({ days: 7, compare: 'YEAR' }, new Date('2026-05-07T10:00:00Z')));
+    expect(lastYear.previous).toEqual({ from: '2025-04-30', to: '2025-05-07' });
+  });
 });
 
 describe('reading the history', () => {

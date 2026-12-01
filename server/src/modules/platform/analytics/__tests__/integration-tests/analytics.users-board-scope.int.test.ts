@@ -32,6 +32,11 @@ async function member(city: string, tag: string) {
   return user;
 }
 
+// The page registers every dashboard's models, and their indexes build in the background on first use.
+beforeAll(async () => {
+  await Promise.all([UserModel.init(), ActiveUserPingModel.init()]);
+}, 60_000);
+
 beforeEach(async () => {
   await member('Pune', 'pune-1');
   await member('Pune', 'pune-2');

@@ -302,7 +302,8 @@ describe('petStoreAnalytics — breakdowns and leaderboard', () => {
     expect(busy).toEqual(['1', '6', '15', '21']);
   });
 
-  it('ranks products by units then revenue, ignoring cancelled orders', async () => {
+  it('ranks the store’s own products by units then revenue, ignoring cancelled orders', async () => {
+    // p4 was sold before the store had its own catalogue, so it is not one of its best sellers.
     const out = await petStoreAnalytics(WINDOW);
     expect(out.leaderboard).toEqual({
       key: 'top_store_products',
@@ -312,7 +313,6 @@ describe('petStoreAnalytics — breakdowns and leaderboard', () => {
       ],
       rows: [
         { id: 'p1', name: 'Kibble', caption: null, values: [3, 1500] },
-        { id: 'p4', name: 'Crate', caption: null, values: [1, 6000] },
         { id: 'p2', name: 'Toy', caption: null, values: [1, 200] },
       ],
     });
@@ -321,6 +321,8 @@ describe('petStoreAnalytics — breakdowns and leaderboard', () => {
   it('caps the leaderboard at ten products', async () => {
     const lines = Array.from({ length: 12 }, (_v, i) => ({ product_id: `p${i}`, name: `P${i}`, qty: i + 1, gross: 10 }));
     m(loadStoreOrders).mockResolvedValue([order({ lines })]);
+    const filed = { brand: 'duncit', brandName: '', petTypes: [], categories: [] };
+    m(filingOf).mockResolvedValue({ ...FILING, filing: new Map(lines.map((line) => [line.product_id, filed])) });
     const out = await petStoreAnalytics(WINDOW);
     expect(out.leaderboard?.rows).toHaveLength(10);
     expect(out.leaderboard?.rows[0]).toMatchObject({ id: 'p11', values: [12, 10] });

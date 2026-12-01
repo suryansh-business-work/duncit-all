@@ -58,6 +58,8 @@ exports:
   - 'makeProfileBioSchema'
   - 'PROFILE_BIO_MAX_LENGTH'
   - 'makeProfileNameSchemas'
+  - 'makeProfileDetailsSchema'
+  - 'makeCrmAppChannelsSchema'
   - 'makeProfileLinksSchema'
   - 'cleanProfileLinks'
   - 'PROFILE_NAME_MAX_LENGTH'
@@ -728,6 +730,7 @@ directly.
 | `makeTwoFactorCodeSchema` | authenticator-app code | `OTP_6`; with `{ allowRecovery: true }` also an 8-character recovery code (`ABCD-EFGH`, dash/spaces/case ignored). Setup passes `false` — only the app can prove the scan. Portals' Profile > Security and the console sign-in's second step |
 | `makeProfileBioSchema` | a profile's bio | trimmed, ≤ `PROFILE_BIO_MAX_LENGTH` (500, the server's `updateMyProfile` ceiling) — mWeb Edit profile, mWeb /profile, native Edit profile and the portals' `/profile`; the hint reads the same constant |
 | `makeProfileNameSchemas` | first + last name | spread into an object: first required, both ≤ `PROFILE_NAME_MAX_LENGTH` (60) and the PERSON_NAME shape signup runs — mWeb Edit profile and the portals' `/profile` |
+| `makeProfileDetailsSchema` | the whole profile edit form | the names, bio and links above plus the photo (an uploaded URL, or `''`) — the portals' `/profile` and the Duncit CRM app's Profile screen. `profileDetailsDefaults(user, details)` fills it and `buildProfileDetailsInput(values)` makes the `updateMyProfile` input |
 | `makeProfileLinksSchema` | profile links / social accounts | ≤ `PROFILE_LINKS_MAX` (5) rows of label (≤ 40) + URL; a fully blank row passes, a half-filled one does not. Save through `cleanProfileLinks`, which drops the blank rows |
 | `makeContactValueSchema` | email/phone/WhatsApp change | built PER CHANNEL — see below |
 | `makeContactOtpSchema` | the code proving it | six digits, nothing else |
@@ -1172,8 +1175,7 @@ makePodRequestOverrideSchema(t).safeParse({ limit: '' });   // { success: true, 
 
 `pricingInclusionSchema` is the one rule set for every form that edits whether a venue offer's
 price includes the venue's GST and Duncit's commission: Finance's defaults (Default Deductions), a
-venue's own (its owner, the Venues console) and a host's own (the host, the Hosts console), on
-the web and in the native app. Each switch is a position (`included`) and whether it follows the
+venue's own (the Venues console) and a host's own (the Hosts console). Each switch is a position (`included`) and whether it follows the
 level above (`follow`) — two booleans, nothing a person can type wrong, so the schema guards the
 shape a caller sends and drops any key it does not know. `@duncit/utils`
 `pricingInclusionFormValues` builds the values from what a level stores and
@@ -1305,7 +1307,8 @@ The CRM portal's lead forms (`portals/crm/src/forms/*-lead`) and the Duncit CRM 
 editor (`app/crm-app/src/forms/lead`) validate with the same rules, so a lead the phone saves is one
 the portal would accept, with the same sentences. One factory per kind:
 `makeVenueLeadSchema`, `makeHostLeadSchema`, `makeEcommLeadSchema`, `makeCreatorLeadSchema`,
-`makeCommunityLeadSchema`. They share the field rules `contactsSchemaFor(t)` (every contact row
+`makeCommunityLeadSchema`.
+They share the field rules `contactsSchemaFor(t)` (every contact row
 optional; a phone, by its last ten digits, or an email repeated on the same lead is refused with
 `crm.duplicates.phoneRepeated` / `crm.duplicates.emailRepeated`), `numeric`, `phone`, `urlish`,
 `serviceOfferedSchema` and `socialLinksSchema` / `withSocialLinks` (at most `SOCIAL_LINK_MAX` (20)
@@ -1349,6 +1352,16 @@ CRM › AI Call Prompts › Static Content, in the CRM portal and the Duncit CRM
 `makeCallPromptSchema(t)` with `CALL_PROMPT_LIMITS` (name 2–80, description up to 200, context
 10–5000 characters, all trimmed; a language is required) and `CALL_PROMPT_LANGUAGES` (`auto` first, then
 the Indian languages the AI agent speaks, each with its label key). Messages are `crm.callPrompts.*`.
+
+Placing an AI Call uses `makeAiCallSchema(t)` and `aiCallDefaults`: a Static Content prompt is required
+(`crm.aiCall.promptRequired`), the voice is optional (`''` is the Tech portal's default; the list is
+`CRM_AI_CALL_VOICES` of `@duncit/utils`).
+
+```ts
+import { aiCallDefaults, makeAiCallSchema } from '@duncit/forms/schemas';
+
+makeAiCallSchema(t).parse({ ...aiCallDefaults, prompt_id: 'p1' }); // { prompt_id: 'p1', voice: '' }
+```
 
 ### CRM lead pages — `nearby-leads`, `lead-evidence`
 
@@ -1397,6 +1410,12 @@ the shared email rule) and `makeEmailAiRequestSchema(t)` for the AI writer. `ema
 `makeEmailThemeSchema(t)` with the colour fields, `EMAIL_THEME_RANGES`, the field copy and
 `emailThemeToValues`. `email-prompt`: `makeEmailPromptSchema(t)` with `EMAIL_PROMPT_MAX` and the
 placeholders a prompt may use.
+
+### CRM app build channels — `crm-app-channels`
+
+CRM Mobile App › Settings in the CRM portal and the Duncit CRM app: `makeCrmAppChannelsSchema(t, channelIds)`
+takes a Slack channel the Duncit bot can see for production and for staging builds, or none (the server then
+falls back). `toCrmAppChannelsForm(settings)` opens the form on the stored ones.
 
 ### Linking WhatsApp with a number — `wa-pairing`
 

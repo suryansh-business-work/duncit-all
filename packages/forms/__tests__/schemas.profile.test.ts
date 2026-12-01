@@ -5,14 +5,17 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  buildProfileDetailsInput,
   cleanProfileLinks,
   makeProfileBioSchema,
+  makeProfileDetailsSchema,
   makeProfileLinksSchema,
   makeProfileNameSchemas,
   PROFILE_BIO_MAX_LENGTH,
   PROFILE_LINK_LABEL_MAX_LENGTH,
   PROFILE_LINKS_MAX,
   PROFILE_NAME_MAX_LENGTH,
+  profileDetailsDefaults,
 } from '../src/schemas';
 
 const t = (key: string, options?: { vars?: Record<string, string | number> }) =>
@@ -131,5 +134,65 @@ describe('cleanProfileLinks', () => {
         { label: 'Orphan', url: '  ' },
       ]),
     ).toEqual([{ label: 'Site', url: 'https://duncit.com' }]);
+  });
+});
+
+describe('the profile details form', () => {
+  const values = {
+    first_name: 'Asha',
+    last_name: '',
+    profile_photo: '',
+    bio: ' Runs the desk ',
+    profile_links: [
+      { label: '', url: '' },
+      { label: 'Site', url: 'https://duncit.com' },
+    ],
+  };
+
+  it('checks every field by the shared rules', () => {
+    const schema = makeProfileDetailsSchema(t);
+    expect(schema.parse(values)).toMatchObject({ first_name: 'Asha', bio: 'Runs the desk' });
+    expect(
+      messages(schema.safeParse({ ...values, first_name: ' ', profile_links: [{ label: 'Site', url: '' }] })),
+    ).toEqual(
+      expect.arrayContaining([
+        ['first_name', 'mweb.accountEdit.validation.firstNameRequired:'],
+        ['profile_links.0.url', 'mweb.accountEdit.validation.linkUrlRequired:'],
+      ]),
+    );
+  });
+
+  it('starts from the account, with one blank link row when there are none', () => {
+    expect(
+      profileDetailsDefaults(
+        { first_name: 'Asha', last_name: 'Rao', profile_photo: 'https://ik.imagekit.io/a.png' },
+        { bio: 'Hi', profile_links: [{ label: 'Site', url: 'https://duncit.com' }] },
+      ),
+    ).toEqual({
+      first_name: 'Asha',
+      last_name: 'Rao',
+      profile_photo: 'https://ik.imagekit.io/a.png',
+      bio: 'Hi',
+      profile_links: [{ label: 'Site', url: 'https://duncit.com' }],
+    });
+    expect(profileDetailsDefaults(null, undefined)).toEqual({
+      first_name: '',
+      last_name: '',
+      profile_photo: '',
+      bio: '',
+      profile_links: [{ label: '', url: '' }],
+    });
+  });
+
+  it('saves without the blank link rows, and clears the photo when there is none', () => {
+    expect(buildProfileDetailsInput(values)).toEqual({
+      first_name: 'Asha',
+      last_name: '',
+      bio: ' Runs the desk ',
+      profile_photo: null,
+      profile_links: [{ label: 'Site', url: 'https://duncit.com' }],
+    });
+    const photo = 'https://ik.imagekit.io/a.png';
+    expect(buildProfileDetailsInput({ ...values, profile_photo: photo }).profile_photo).toBe(photo);
   });
 });

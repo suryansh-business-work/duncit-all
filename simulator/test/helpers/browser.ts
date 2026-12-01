@@ -108,6 +108,7 @@ export class FakeContext extends EventEmitter {
 
   readonly setDefaultNavigationTimeout = vi.fn((_ms: number) => undefined);
   readonly setOffline = vi.fn(async (_offline: boolean) => undefined);
+  readonly addCookies = vi.fn(async (_cookies: unknown[]): Promise<void> => undefined);
   readonly exposeBinding = vi.fn(async (name: string, binding: Binding) => {
     this.bindings.set(name, binding);
   });

@@ -17,6 +17,7 @@ Docker network, with a shared secret on every request. It has no public port.
 - **Credentials** are arguments of one sign-in (`auth/login.ts`): never stored, logged, put in an event or echoed.
 - No step runs script in the page, reads a caller's path, or types into a password, code or card field.
 - The browsers’ sandboxes stay on (`deploy/simulator-seccomp.json` allows the user namespaces and the `chroot` they need, and nothing that reaches the host).
+- Every session starts with the tracking question answered “Reject all” (`browser/consent.ts`): the sheet covers no button, and no visit is counted.
 
 ## Develop
 

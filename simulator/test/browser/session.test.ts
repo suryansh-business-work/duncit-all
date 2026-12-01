@@ -23,6 +23,7 @@ describe('opening a session', () => {
     expect(launch).toHaveBeenCalledExactlyOnceWith(spec, expect.stringMatching(/^http:\/\/127\.0\.0\.1:\d+$/));
     expect(browser.newContext).toHaveBeenCalledExactlyOnceWith(contextOptions(spec));
     expect(browser.context.setDefaultNavigationTimeout).toHaveBeenCalledExactlyOnceWith(30_000);
+    expect(browser.context.addCookies).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ name: 'duncit_consent', domain: 'app.duncit.test', secure: true })]);
     expect([...browser.context.bindings.keys()]).toEqual([GUARD_BINDING]);
     expect(browser.context.scripts).toHaveLength(1);
     expect(browser.context.scripts[0]).toContain('{"maskPersonalText":false,"selectors":[".salary"],"binding":"__duncitSimReport"}');

@@ -2,9 +2,11 @@ import type { DuncitColumn } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import type { Translate } from '@duncit/shell';
 import { PlatformCell } from '../social-accounts-page/SocialCells';
-import { EnumChip } from '../social-accounts-page/monitoring/CommentCells';
-import { PLATFORMS, PLATFORM_LABEL, SENTIMENT_COLORS, SENTIMENT_LABEL, enumOptions } from '../social-accounts-page/copy';
+import { PLATFORMS, PLATFORM_LABEL, SENTIMENT_LABEL, enumOptions } from '../social-accounts-page/copy';
 import type { SocialPlatform, SocialSentiment } from '../social-accounts-page/queries';
+import { AutomationCell, SentimentCell } from './CommentOutcome';
+import { AUTOMATION_STATES, REMOVED_LABEL, STATE_FILTER_LABEL, automationLabel } from './comment-copy';
+import type { SocialCommentAutomation, SocialCommentRemoval } from './comments.queries';
 import { INBOX_STATUSES, INBOX_STATUS_COLORS, INBOX_STATUS_LABEL } from './copy';
 import type { InboxAccount, SocialInboxStatus } from './queries';
 
@@ -49,20 +51,41 @@ export function accountColumn<T extends { account_name: string }>(accounts: read
   };
 }
 
-export function sentimentColumn<T extends { ai_sentiment: SocialSentiment | null }>(t: Translate, { filterable = true }: KitOptions = {}): DuncitColumn<T> {
+/** How the AI read it, with why it flagged it under it. */
+export function sentimentColumn<T extends { ai_sentiment: SocialSentiment | null; ai_reason: string | null }>(t: Translate, { filterable = true }: KitOptions = {}): DuncitColumn<T> {
   return {
     field: 'ai_sentiment',
-    headerName: t('marketing.inbox.colSentiment'),
+    headerName: t('marketing.comments.colSentiment'),
     type: filterable ? 'enum' : 'text',
-    width: 140,
+    width: 190,
     sortable: false,
     filterable,
     options: enumOptions(SENTIMENTS, SENTIMENT_LABEL, t),
-    cellRenderer: (row) => <EnumChip value={row.ai_sentiment} colors={SENTIMENT_COLORS} labels={SENTIMENT_LABEL} t={t} />,
+    cellRenderer: (row) => <SentimentCell sentiment={row.ai_sentiment} reason={row.ai_reason} t={t} />,
+    valueGetter: (row) => (row.ai_sentiment ? t(SENTIMENT_LABEL[row.ai_sentiment]) : t('marketing.comments.notRead')),
   };
 }
 
-export function statusColumn<T extends { status: SocialInboxStatus }>(t: Translate, { filterable = true }: KitOptions = {}): DuncitColumn<T> {
+/** What the automation did with a comment, and why. */
+export function automationColumn<T extends { automation: SocialCommentAutomation | null }>(t: Translate, { filterable = true }: KitOptions = {}): DuncitColumn<T> {
+  return {
+    field: 'automation_state',
+    headerName: t('marketing.comments.colAction'),
+    type: filterable ? 'enum' : 'text',
+    width: 200,
+    sortable: false,
+    filterable,
+    options: enumOptions(AUTOMATION_STATES, STATE_FILTER_LABEL, t),
+    cellRenderer: (row) => <AutomationCell automation={row.automation} t={t} />,
+    valueGetter: (row) => (row.automation ? t(automationLabel(row.automation)) : ''),
+  };
+}
+
+/** Where it stands, or that it was taken down, which outlasts any status. */
+const statusText = (row: { status: SocialInboxStatus; removed_how?: SocialCommentRemoval | null }, t: Translate): string =>
+  t(row.removed_how ? REMOVED_LABEL[row.removed_how] : INBOX_STATUS_LABEL[row.status]);
+
+export function statusColumn<T extends { status: SocialInboxStatus; removed_how?: SocialCommentRemoval | null }>(t: Translate, { filterable = true }: KitOptions = {}): DuncitColumn<T> {
   return {
     field: 'status',
     headerName: t('marketing.inbox.colStatus'),
@@ -71,8 +94,8 @@ export function statusColumn<T extends { status: SocialInboxStatus }>(t: Transla
     sortable: false,
     filterable,
     options: enumOptions(INBOX_STATUSES, INBOX_STATUS_LABEL, t),
-    cellRenderer: (row) => <StatusChip status={row.status} colorMap={INBOX_STATUS_COLORS} label={t(INBOX_STATUS_LABEL[row.status])} />,
-    valueGetter: (row) => t(INBOX_STATUS_LABEL[row.status]),
+    cellRenderer: (row) => <StatusChip status={row.status} colorMap={INBOX_STATUS_COLORS} label={statusText(row, t)} />,
+    valueGetter: (row) => statusText(row, t),
   };
 }
 

@@ -7,7 +7,7 @@ import {
   SOCIAL_INBOX_SETUP,
   SOCIAL_INBOX_SUMMARY,
   SUGGEST_SOCIAL_REPLY,
-  type InboxAccount,
+  type CommentAccount,
   type InboxComment,
   type SocialCommentReply,
   type SocialInboxStatus,
@@ -50,14 +50,19 @@ export const makeInboxComment = (over: Partial<InboxComment> = {}): InboxComment
   assigned_name: null,
   replies: [],
   last_activity_at: null,
+  removed_at: null,
+  removed_how: null,
+  removed_by_name: '',
+  automation: null,
   ...over,
 });
 
 /** The comment as GraphQL sends it, typenames on every object. */
-const gqlComment = (comment: InboxComment) => ({
+export const gqlComment = (comment: InboxComment) => ({
   __typename: 'SocialComment',
   ...comment,
   replies: comment.replies.map((reply) => ({ __typename: 'SocialCommentReply', ...reply })),
+  automation: comment.automation ? { __typename: 'SocialCommentAutomation', ...comment.automation } : null,
 });
 
 export const makeInboxSummary = (over: Partial<SocialInboxSummary> = {}): SocialInboxSummary => ({
@@ -73,16 +78,19 @@ export const inboxSummaryMock = (summary: SocialInboxSummary = makeInboxSummary(
   result: { data: { socialInboxSummary: { __typename: 'SocialInboxSummary', ...summary } } },
 });
 
-export const makeInboxAccount = (over: Partial<InboxAccount> = {}): InboxAccount => ({
+export const makeInboxAccount = (over: Partial<CommentAccount> = {}): CommentAccount => ({
   id: 'sa1',
   name: 'Duncit Pages',
   platform: 'INSTAGRAM',
   status: 'CONNECTED',
   messaging_missing_permission: null,
+  comment_reply_missing_permission: null,
+  comment_removal_missing_permission: null,
+  comment_removal: 'DELETE',
   ...over,
 });
 
-export const INBOX_ACCOUNTS: InboxAccount[] = [makeInboxAccount()];
+export const INBOX_ACCOUNTS: CommentAccount[] = [makeInboxAccount()];
 
 export const makeReplyCapabilities = (): SocialReplyCapability[] => [
   { platform: 'INSTAGRAM', can_reply: true, missing_permission: null, max_length: 2200 },
@@ -90,12 +98,13 @@ export const makeReplyCapabilities = (): SocialReplyCapability[] => [
   { platform: 'X', can_reply: true, missing_permission: null, max_length: 280 },
 ];
 
-export const inboxSetupMock = (capabilities: SocialReplyCapability[] = makeReplyCapabilities(), accounts: InboxAccount[] = INBOX_ACCOUNTS): MockedResponse => ({
+export const inboxSetupMock = (capabilities: SocialReplyCapability[] = makeReplyCapabilities(), accounts: CommentAccount[] = INBOX_ACCOUNTS, automated = false): MockedResponse => ({
   request: { query: SOCIAL_INBOX_SETUP },
   result: {
     data: {
       socialAccounts: accounts.map((account) => ({ __typename: 'SocialAccount', ...account })),
       socialReplyCapabilities: capabilities.map((capability) => ({ __typename: 'SocialReplyCapability', ...capability })),
+      socialCommentSettings: { __typename: 'SocialCommentSettings', enabled: automated },
     },
   },
 });

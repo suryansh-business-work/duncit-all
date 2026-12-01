@@ -267,9 +267,13 @@ export const makeInboxItem = (over: Partial<SocialInboxItem> = {}): SocialInboxI
   status: 'OPEN',
   ai_sentiment: 'NEUTRAL',
   ai_severity: null,
+  ai_reason: '',
   assigned_name: null,
   at: '2026-11-24T10:00:00.000Z',
   unread_count: 2,
+  removed_at: null,
+  removed_how: null,
+  automation: null,
   ...over,
 });
 

@@ -2,6 +2,7 @@ import { gql } from '@apollo/client';
 import type { MarketingLeadPipeline, MarketingLeadSource, MarketingLeadStage } from '../leads-shared/types';
 import type { SocialPlatform, SocialSentiment, SocialSeverity } from '../social-accounts-page/queries';
 import type { SocialReplyLanguage, SocialReplyOptions } from '../direct-messages/reply-options-form/reply-options.types';
+import type { SocialCommentOutcome } from './comments.queries';
 import type { SocialInboxStatus } from './queries';
 
 /** The Comments page's channel tabs, as the `?channel=` URL names them. */
@@ -140,7 +141,7 @@ export interface SocialConversationThread {
   ai_replies_today: number;
 }
 
-export interface SocialInboxItem {
+export interface SocialInboxItem extends SocialCommentOutcome {
   id: string;
   kind: SocialInboxItemKind;
   platform: SocialPlatform;
@@ -151,6 +152,7 @@ export interface SocialInboxItem {
   status: SocialInboxStatus;
   ai_sentiment: SocialSentiment | null;
   ai_severity: SocialSeverity | null;
+  ai_reason: string;
   assigned_name: string | null;
   at: string | null;
   unread_count: number;
@@ -310,9 +312,22 @@ export const SOCIAL_INBOX_ITEMS_TABLE = gql`
         status
         ai_sentiment
         ai_severity
+        ai_reason
         assigned_name
         at
         unread_count
+        removed_at
+        removed_how
+        automation {
+          action
+          state
+          reason
+          text
+          error
+          due_at
+          at
+          run_id
+        }
       }
       total
       page

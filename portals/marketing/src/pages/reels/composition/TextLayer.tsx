@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { ReelTextPosition, ReelTextStyle } from '@duncit/gql-types';
 import type { ReelCaptionStyle, ReelText } from '../types';
 import { captionBlockStyle, highlightStyle, highlightedWordIndex } from './captions';
+import { FONT_FAMILY } from './fonts';
 import { entranceStyle, typedText } from './motion';
 
 /**
@@ -28,8 +29,6 @@ const PLACE: Record<ReelTextPosition, CSSProperties> = {
   CENTER: { justifyContent: 'center' },
   BOTTOM: { justifyContent: 'flex-end', paddingBottom: '20%' },
 };
-
-const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
 interface Props {
   text: ReelText;

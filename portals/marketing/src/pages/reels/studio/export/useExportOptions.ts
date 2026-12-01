@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { logs, fireAndForget } from '@duncit/logs';
 import { toRenderOptions, type ReelExportFormValues } from '../../../../forms/reel-export';
-import { reelDurationInFrames, sceneTimings } from '../../composition/timing';
+import { videoDurationInFrames } from '../../composition/timing';
 import type { ReelSpec } from '../../types';
 import type { ReelExport } from './useReelExport';
 
@@ -13,7 +13,7 @@ import type { ReelExport } from './useReelExport';
 export function useExportOptions(exporter: ReelExport, spec: ReelSpec) {
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<ReelExportFormValues | undefined>(undefined);
-  const durationInFrames = useMemo(() => reelDurationInFrames(sceneTimings(spec)), [spec]);
+  const durationInFrames = useMemo(() => videoDurationInFrames(spec), [spec]);
   const durationS = durationInFrames / spec.fps;
 
   const submit = useCallback(

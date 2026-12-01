@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Translate } from '@duncit/shell';
-import { ASPECT_LABEL, CAPTION_STYLE_LABEL, CORNER_LABEL, valuesOf } from '../../pages/reels/editor/labels';
+import { ASPECT_LABEL, CAPTION_STYLE_LABEL, CORNER_LABEL, LOGO_ANIMATION_LABEL, valuesOf } from '../../pages/reels/editor/labels';
 import { REEL_EDIT_LIMITS } from '../../pages/reels/editor/limits';
 import type { ReelSettingsPatch } from '../../pages/reels/editor/specEdits';
 import type { ReelSpec } from '../../pages/reels/types';
@@ -18,6 +18,7 @@ export const buildReelSettingsSchema = (t: Translate) =>
     watermark_corner: z.enum(valuesOf(CORNER_LABEL)),
     watermark_width_pct: numberIn(t, REEL_EDIT_LIMITS.minOverlayWidth, MAX_WATERMARK_PCT),
     primary_color: optionalHexColor(t),
+    watermark_animation: z.enum(valuesOf(LOGO_ANIMATION_LABEL)),
     voiceover_volume_pct: numberIn(t, 0, 100),
   });
 
@@ -30,6 +31,7 @@ export const settingsToForm = (spec: ReelSpec): ReelSettingsFormValues => ({
   watermark_corner: spec.brand.watermark_corner,
   watermark_width_pct: spec.brand.watermark_width_pct,
   primary_color: spec.brand.primary_color,
+  watermark_animation: spec.brand.watermark_animation,
   voiceover_volume_pct: toPercent(spec.voiceover?.volume ?? 1),
 });
 
@@ -49,6 +51,7 @@ export const formToSettings = (values: ReelSettingsFormValues): ReelSettingsChan
       watermark_corner: values.watermark_corner,
       watermark_width_pct: Math.round(values.watermark_width_pct),
       primary_color: values.primary_color.toUpperCase(),
+      watermark_animation: values.watermark_animation,
     },
   },
   voiceover_volume: toShare(values.voiceover_volume_pct),

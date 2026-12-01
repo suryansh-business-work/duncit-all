@@ -1,10 +1,10 @@
 import { Composition, staticFile } from 'remotion';
-import { ReelComposition } from '../ReelComposition';
+import { MarketingVideoComposition } from '../MarketingVideoComposition';
 import { EMPTY_CLOUD_PROPS, cloudMetadata, type CloudRenderProps } from './cloudRender';
 
 /** The reel, drawn by the one composition the studio's player and browser export also mount. */
 export function CloudReel({ spec, assets }: Readonly<CloudRenderProps>) {
-  return <ReelComposition spec={spec} assets={assets} />;
+  return <MarketingVideoComposition spec={spec} assets={assets} />;
 }
 
 /**

@@ -5,6 +5,7 @@ import { ReelSettingsForm, type ReelSettingsChange } from '../../../../forms/ree
 import { updateSettings, updateVoiceover } from '../../editor/specEdits';
 import type { SpecEditor } from '../../editor/useSpecEditor';
 import type { ReelAsset, ReelSpec } from '../../types';
+import EndingSection from './EndingSection';
 
 interface Props {
   spec: ReelSpec;
@@ -31,14 +32,17 @@ export default function ReelSettingsSection({ spec, assets, apply }: Readonly<Pr
   );
 
   return (
-    <Stack spacing={1.5} sx={{ p: 2 }} data-testid="reel-settings-section">
-      <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
-        {t('ai.reels.settings.title')}
-      </Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t('ai.reels.settings.hint')}
-      </Typography>
-      <ReelSettingsForm spec={spec} pictures={pictures} onChange={onChange} />
-    </Stack>
+    <>
+      <Stack spacing={1.5} sx={{ p: 2 }} data-testid="reel-settings-section">
+        <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
+          {t('ai.reels.settings.title')}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('ai.reels.settings.hint')}
+        </Typography>
+        <ReelSettingsForm spec={spec} pictures={pictures} onChange={onChange} />
+      </Stack>
+      <EndingSection spec={spec} pictures={pictures} apply={apply} />
+    </>
   );
 }

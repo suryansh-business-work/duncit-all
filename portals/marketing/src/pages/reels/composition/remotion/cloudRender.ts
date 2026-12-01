@@ -1,6 +1,6 @@
 import type { ReelAsset, ReelSpec } from '../../types';
 import { FRAME, frameOf } from '../aspect';
-import { reelDurationInFrames, sceneTimings } from '../timing';
+import { videoDurationInFrames } from '../timing';
 
 /**
  * What a cloud render is handed (scripts/reel-render/render.mjs): the reel as
@@ -34,8 +34,10 @@ export const EMPTY_CLOUD_PROPS: CloudRenderProps = {
     scenes: [],
     music: null,
     voiceover: null,
-    brand: { watermark_asset_id: '', watermark_corner: 'BOTTOM_RIGHT', watermark_width_pct: 0, primary_color: '' },
+    brand: { watermark_asset_id: '', watermark_corner: 'BOTTOM_RIGHT', watermark_width_pct: 0, primary_color: '', watermark_animation: 'NONE' },
     captions: { style: 'PLAIN' },
+    lower_thirds: [],
+    end_card: null,
   },
   assets: [],
   localFiles: {},
@@ -60,7 +62,7 @@ export function cloudMetadata(props: CloudRenderProps, toUrl: (file: string) => 
     width: frame.width,
     height: frame.height,
     fps: props.spec.fps,
-    durationInFrames: reelDurationInFrames(sceneTimings(props.spec)),
+    durationInFrames: videoDurationInFrames(props.spec),
     props: { ...props, assets: withLocalFiles(props.assets, props.localFiles, toUrl) },
   };
 }

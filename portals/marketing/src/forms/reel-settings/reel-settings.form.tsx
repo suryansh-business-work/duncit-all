@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { Stack } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
-import { ASPECT_LABEL, CAPTION_STYLE_LABEL, CORNER_LABEL, optionsOf } from '../../pages/reels/editor/labels';
+import { ASPECT_LABEL, CAPTION_STYLE_LABEL, CORNER_LABEL, LOGO_ANIMATION_LABEL, optionsOf } from '../../pages/reels/editor/labels';
 import { REEL_EDIT_LIMITS } from '../../pages/reels/editor/limits';
 import { RhfSelectField, useLiveForm } from '../reel-live';
 import {
@@ -50,6 +50,7 @@ export default function ReelSettingsForm({ spec, pictures, onChange }: Readonly<
             label={t('ai.reels.settings.fieldWatermarkCorner')}
             options={optionsOf(CORNER_LABEL, t)}
           />
+          <RhfSelectField control={control} name="watermark_animation" label={t('marketing.videoGen.ending.animation')} options={optionsOf(LOGO_ANIMATION_LABEL, t)} />
           <RhfTextField
             control={control}
             name="watermark_width_pct"

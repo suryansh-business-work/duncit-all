@@ -243,6 +243,11 @@ const CONFIRM_FIELDS = new Set([
   // Words, a file or a place into somebody's chat, and taking a sent message back.
   'sendSocialChatMessage',
   'deleteSocialMessage',
+  // Competitors: an internet search and a comparison spend search credits and AI,
+  // and the settings decide how often both happen by themselves.
+  'startCompetitorSearch',
+  'runCompetitorAnalysis',
+  'updateCompetitorSettings',
   // A file of people's private messages leaves the system.
   'exportSocialChats',
   // Followers: a message to one, or queued for several; a paid read of X's list;
@@ -319,6 +324,11 @@ const OUTWARD_FIELDS = new Set([
   'testMobileConnection',
   'checkMobileVisibility',
   'logStoreRejection',
+  // Competitors: these ask Google, the networks and public websites.
+  'startCompetitorSearch',
+  'runCompetitorAnalysis',
+  'createCompetitor',
+  'addCompetitorCandidate',
   // Followers: asks the network for its list, or queues messages that go out on it.
   'readSocialFollowers',
   'queueSocialFollowerMessages',

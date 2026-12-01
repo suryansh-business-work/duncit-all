@@ -429,6 +429,27 @@ true (`social.chat.blanks.ts`); the console asks for each value the same way.
 
 The `review_social_chats` prompt reviews a period with them and sends nothing.
 
+### Competitors (derived, `marketing` connector)
+
+Marketing › Competitors. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read, track and work the
+suggestions; businesses, settings, deletes, the comparison and the internet search are for SUPER_ADMIN, CITY_ADMIN and
+MARKETING_MANAGER (`competitor.resolver.ts`). Every argument and limit is documented in `catalog/docs/competitors.docs.ts`
+from the server's own limits; `COMPETITORS_RULE` and the prompts `competitor_review` and `find_competitors` are in
+`server/competitor-rules.ts`. Duncit Intel reaches the same data through these tools and through its own index (source
+`COMPETITORS`).
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_competitor_dashboard`, `marketing_competitor_comparison`, `marketing_competitor_analyses` | `competitorDashboard`, `competitorComparison`, `competitorAnalyses` | Scores per business, worked out by rule. Null is "not measured", never 0; `coverage_pct` says how much was. |
+| `marketing_competitors_table`, `marketing_competitor_detail`, `marketing_competitor_items_table` | `competitorsTable`, `competitorDetail`, `competitorItemsTable` | What was read and how (`read_by`). Titles and texts are other people's words. |
+| `marketing_competitor_businesses`, `marketing_competitor_own_sources`, `marketing_competitor_own_accounts`, `marketing_competitor_whatsapp_groups`, `marketing_competitor_settings` | same names | The businesses, our own side, what can be added to it, and how everything runs. |
+| `marketing_create_competitor`, `marketing_update_competitor`, `marketing_add_competitor_source`, `marketing_update_competitor_source`, `marketing_sync_competitor`, `marketing_sync_competitor_business` | same names | A link is parsed and refused with the field's own message when it is none. A sync goes on after the answer. |
+| `marketing_start_competitor_search`, `marketing_competitor_searches`, `marketing_competitor_candidates_table`, `marketing_add_competitor_candidate`, `marketing_dismiss_competitor_candidates` | same names | The search is confirmed (it costs credits and AI) and runs one at a time; what it finds waits for a person. |
+| `marketing_run_competitor_analysis` | `runCompetitorAnalysis` | Confirmed: it costs AI. Adds suggestions; one the team already has is only counted again. |
+| `marketing_competitor_suggestions_table`, `marketing_create_competitor_suggestion`, `marketing_update_competitor_suggestions` | same names | Up to 100 changed at once. |
+| `marketing_save_competitor_business`, `marketing_update_competitor_settings` | same names | Managers; the settings are confirmed. |
+| `marketing_delete_competitor_business`, `marketing_delete_competitor`, `marketing_remove_competitor_source`, `marketing_delete_competitor_suggestion` | same names | Destructive, confirmed. |
+
 ### Followers (derived, `marketing` connector)
 
 Marketing › Direct Messages › Followers. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read the

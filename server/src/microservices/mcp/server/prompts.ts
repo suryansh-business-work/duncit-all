@@ -2,6 +2,7 @@ import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
 import { CREATIVE_RUBRIC } from '../tools/marketing/social-media.shared';
 import { AI_LIMIT_PROMPTS } from './ai-limits';
 import { CAMPAIGN_PROMPTS } from './campaign-prompts';
+import { COMPETITOR_PROMPTS } from './competitor-rules';
 import { DATA_RULE, lines, promptValue, type McpPrompt } from './prompt-kit';
 
 /**
@@ -608,6 +609,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       ),
   },
   ...CAMPAIGN_PROMPTS,
+  ...COMPETITOR_PROMPTS,
   ...AI_LIMIT_PROMPTS,
   {
     name: 'find_tool',

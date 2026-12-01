@@ -5,6 +5,7 @@ import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
 import { CAMPAIGN_DOCS } from './docs/campaigns.docs';
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
+import { COMPETITOR_DOCS } from './docs/competitors.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
 import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
@@ -58,6 +59,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CAMPAIGN_APP_DOCS,
     ...CAMPAIGN_SOCIAL_DOCS,
     ...COMMISSION_OFFER_DOCS,
+    ...COMPETITOR_DOCS,
     ...HOST_MONEY_DOCS,
     ...MARKETING_ALERT_DOCS,
     ...MOBILE_APP_DOCS,

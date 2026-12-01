@@ -19,6 +19,7 @@ import { SOCIAL_MEDIA_RULE } from '../tools/marketing/social-media.shared';
 import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
 import { AI_LIMITS_RULE, MY_AI_USAGE_RULE } from './ai-limits';
 import { CAMPAIGNS_RULE, LEAD_CAMPAIGNS_RULE, USER_CAMPAIGNS_RULE } from './campaign-rules';
+import { COMPETITORS_RULE } from './competitor-rules';
 import { findPrompt, MCP_PROMPTS } from './prompts';
 
 /**
@@ -160,6 +161,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: SOCIAL_COMMENTS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: BANNER_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: CAMPAIGNS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
+  { rule: COMPETITORS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: USER_CAMPAIGNS_RULE, endpoints: [GATEWAY_ENDPOINT, 'admin'] },
   { rule: LEAD_CAMPAIGNS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: MOBILE_APPS_RULE, endpoints: [GATEWAY_ENDPOINT, 'tech'] },

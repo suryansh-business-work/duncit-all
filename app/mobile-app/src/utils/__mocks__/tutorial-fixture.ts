@@ -40,7 +40,7 @@ export function fakePlayer() {
     play: jest.fn(),
     pause: jest.fn(),
     replay: jest.fn(),
-    replaceAsync: jest.fn(async () => undefined),
+    replaceAsync: jest.fn(() => Promise.resolve()),
     addListener: jest.fn((name: string, listener: Listener) => {
       const set = listeners.get(name) ?? new Set<Listener>();
       set.add(listener);

@@ -54,7 +54,7 @@ describe('TutorialInsightsPage', () => {
     expect(asked.at(-1)).toMatchObject({ ...rangeOf(28, new Date()), tutorial_id: null });
     fireEvent.change(screen.getByTestId('tutorial-insights-days'), { target: { value: '90' } });
     await waitFor(() => expect(asked.at(-1)).toMatchObject(rangeOf(90, new Date())));
-    await waitFor(() => fireEvent.change(screen.getByTestId('tutorial-insights-learning'), { target: { value: 't1' } }));
+    fireEvent.change(await screen.findByTestId('tutorial-insights-learning'), { target: { value: 't1' } });
     await waitFor(() => expect(asked.at(-1)).toMatchObject({ tutorial_id: 't1' }));
     fireEvent.change(screen.getByTestId('tutorial-insights-learning'), { target: { value: 'ALL' } });
     await waitFor(() => expect(asked.at(-1)).toMatchObject({ tutorial_id: null }));

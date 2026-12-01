@@ -35,7 +35,7 @@ describe('remotionRenderer', () => {
       codec: 'h264',
       crf: 21,
       outputLocation: '/work/raw.mp4',
-      concurrency: 2,
+      concurrency: null,
       onProgress: expect.any(Function),
       cancelSignal,
       ...browser,

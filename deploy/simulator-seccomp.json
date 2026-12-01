@@ -51,8 +51,9 @@
 	],
 	"syscalls": [
 		{
-			"comment": "Allow create user namespaces",
+			"comment": "What Chromium and Firefox build their sandbox from: user namespaces, and chroot inside one (the kernel still asks for CAP_SYS_CHROOT there)",
 			"names": [
+				"chroot",
 				"clone",
 				"setns",
 				"unshare"

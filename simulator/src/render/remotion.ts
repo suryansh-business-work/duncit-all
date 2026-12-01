@@ -6,7 +6,6 @@ import type { VideoRenderer } from './renderManager.ts';
 export const COMPOSITION_ID = 'simulator';
 
 const TIMEOUT_MS = 120_000;
-const CONCURRENCY = 2;
 
 /** Renders the bundled composition to an H.264 MP4. */
 export function remotionRenderer(config: Pick<WorkerConfig, 'compositionDir' | 'renderBrowser'>): VideoRenderer {
@@ -29,7 +28,8 @@ export function remotionRenderer(config: Pick<WorkerConfig, 'compositionDir' | '
         codec: 'h264',
         crf,
         outputLocation: out,
-        concurrency: CONCURRENCY,
+        // Half the cores this container has, and at least one: a fixed number above that is refused outright.
+        concurrency: null,
         onProgress: ({ progress }) => onProgress(progress),
         cancelSignal,
         ...browser,

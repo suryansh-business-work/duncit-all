@@ -16,7 +16,7 @@ Docker network, with a shared secret on every request. It has no public port.
 - **Privacy guard** (`browser/pageGuard.ts`) hides passwords, codes, cards, contacts and account numbers before a frame is painted. While it does not answer for the page on screen no frame is kept, shown or recorded; after 3 seconds the recording pauses itself.
 - **Credentials** are arguments of one sign-in (`auth/login.ts`): never stored, logged, put in an event or echoed.
 - No step runs script in the page, reads a caller's path, or types into a password, code or card field.
-- Chromium's sandbox stays on (`deploy/simulator-seccomp.json` allows the user namespaces it needs).
+- The browsers’ sandboxes stay on (`deploy/simulator-seccomp.json` allows the user namespaces and the `chroot` they need, and nothing that reaches the host).
 
 ## Develop
 

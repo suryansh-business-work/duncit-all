@@ -53,6 +53,8 @@ export const PORTALS = [
   'intel',
   // Every uploaded file (ImageKit and the VPS store), upload settings and the media organizer.
   'uploads',
+  // Workflows: a shell-only console, awaiting its first screens.
+  'workflows',
 ] as const;
 export type PortalKey = (typeof PORTALS)[number];
 

@@ -57,6 +57,8 @@ export const ROLES = [
   'INTEL_MANAGER',
   // The Uploads console (uploads.duncit.com): every uploaded file and its history.
   'UPLOADS_MANAGER',
+  // The Workflows console (workflows.duncit.com).
+  'WORKFLOWS_MANAGER',
 ] as const;
 
 export type UserRole = (typeof ROLES)[number];
@@ -134,6 +136,7 @@ export const ROLE_CATALOG: RoleDefinition[] = [
   { key: 'INTEL_USER', name: 'Intel User', description: 'Duncit Intel — intel.duncit.com: chat with company knowledge (files, code, Slack, Gmail, databases), private chat history and own uploads. Staging only by default.' },
   { key: 'INTEL_MANAGER', name: 'Intel Manager', description: 'Duncit Intel admin — intel.duncit.com: everything an Intel User can do, plus settings, connectors, sync, indexes and approving changes.' },
   { key: 'UPLOADS_MANAGER', name: 'Uploads Manager', description: 'Uploads console — uploads.duncit.com: every uploaded file (ImageKit and the VPS store) with who, when and from where, deleting and AI re-scans, the dashboard, Upload Settings and the Media Organizer.' },
+  { key: 'WORKFLOWS_MANAGER', name: 'Workflows Manager', description: 'Workflows console — workflows.duncit.com.' },
 ];
 
 // The portal login gate (PORTAL_ROLE_REQUIREMENTS / PORTAL_GATE_EXEMPT_KEYS /

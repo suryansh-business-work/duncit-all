@@ -147,6 +147,12 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
   { surface: 'uploads', path: '/profile', label: 'Profile',
     description: 'View and edit your own account — name and profile photo, display language and assigned roles — and sign out.' },
 
+  // ---- Workflows (workflows) ------------------------------------------
+  { surface: 'workflows', path: '/', label: 'Dashboard',
+    description: 'The welcome page of the new Workflows console. It has no workflow screens yet.' },
+  { surface: 'workflows', path: '/profile', label: 'Profile',
+    description: 'View and edit your own account — name and profile photo, display language and assigned roles — and sign out.' },
+
   // ---- Tests (tests) --------------------------------------------------
   { surface: 'tests', path: '/', label: 'Dashboard',
     description: 'Read the confidence score and the seven signals behind it (unit and E2E pass rates, code coverage, scenario coverage, stress health, regressions, manual pass rate), code coverage with its trend, the latest unit, E2E and stress run, regressions and the manual board at a glance.' },

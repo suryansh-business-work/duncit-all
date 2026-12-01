@@ -635,6 +635,11 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoTitle: 'Every upload, one place',
         promoText: 'Browse every image, video and document across ImageKit and the VPS store, with its AI audit and full history.',
       },
+      workflows: {
+        tagline: 'Duncit workflows, in one place.',
+        promoTitle: 'Every workflow, one console',
+        promoText: 'The home of Duncit’s workflows. Its first screens are on the way.',
+      },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
         promoTitle: 'Ask anything about Duncit',
@@ -2574,6 +2579,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         tests: 'Tests',
         intel: 'Duncit Intel',
         uploads: 'Uploads',
+        workflows: 'Workflows',
       },
       header: {
         back: 'Back to coworkers',

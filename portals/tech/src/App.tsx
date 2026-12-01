@@ -43,6 +43,7 @@ import SpeechJobsPage from './pages/speech/JobsPage';
 import SpeechIntegrationsPage from './pages/speech/IntegrationsPage';
 import SpeechMonitoringPage from './pages/speech/MonitoringPage';
 import SpeechSettingsPage from './pages/speech/speech-settings';
+import { simulatorRoutes } from './pages/app-web-simulator/routes';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -139,6 +140,8 @@ export default function App() {
         <Route path="/app-builds/settings" element={<MovedTo to={appPath('duncit', 'settings', 'general')} />} />
         <Route path="/app-builds/store-listing" element={<MovedTo to={appPath('duncit', 'android', 'store-listing')} />} />
         <Route path="/app-builds/releases" element={<MovedTo to={appPath('duncit', 'ios', 'releases')} />} />
+        {/* App Web Simulator: real browsers on real Duncit applications. */}
+        {simulatorRoutes(authed)}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <NotifyHost />

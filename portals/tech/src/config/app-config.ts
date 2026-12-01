@@ -1,4 +1,5 @@
 import { parseEnvRoles, type AppConfig } from '@duncit/shell';
+import { SIMULATOR_NAV } from './simulator-nav';
 
 /**
  * Per-app configuration. Single source of truth for the shared shell
@@ -20,7 +21,7 @@ export const appConfig = {
   loginImage:
     import.meta.env.VITE_LOGIN_IMAGE ||
     'https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg',
-  requiredRoles: parseEnvRoles(import.meta.env.VITE_REQUIRED_ROLES, ['TECH_MANAGER']),
+  requiredRoles: parseEnvRoles(import.meta.env.VITE_REQUIRED_ROLES, ['TECH_MANAGER', 'SIMULATOR_USER']),
   tokenKey: 'tech_token',
   colorModeKey: 'tech_color_mode',
   accent: { light: '#94a3b8', main: '#0ea5e9', hover: '#0284c7', active: '#0369a1' },
@@ -141,6 +142,7 @@ export const appConfig = {
       ],
     },
     { label: 'Environment Variables', labelKey: 'shell.nav.environmentVariables', to: '/', icon: 'settings' },
+    SIMULATOR_NAV,
     {
       // The self-hosted speech-to-text service, for every console and app.
       label: 'Speech Intelligence', labelKey: 'speech.nav.title',

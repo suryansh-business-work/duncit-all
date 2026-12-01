@@ -150,6 +150,8 @@ export const makeCampaignRecipient = (over: Partial<CampaignRecipient> = {}): Ca
   person_id: 'u1',
   name: 'Asha Rao',
   address: 'asha@example.com',
+  found_via: null,
+  found_source: null,
   status: 'SENT',
   reason_code: null,
   reason: '',
@@ -198,6 +200,7 @@ export const makeAudienceCheck = (over: Partial<CampaignAudienceCheck> = {}): Ca
     { reason: 'OPTED_OUT', count: 300 },
     { reason: 'NO_EMAIL', count: 72 },
   ],
+  found: [],
   accounts: 0,
   no_account: 0,
   push: [],
@@ -403,6 +406,7 @@ const typedDetail = (detail: CampaignDetail) => ({
 const typedCheck = (check: CampaignAudienceCheck) => ({
   ...typed('CampaignAudienceCheck', check),
   skips: typedList('CampaignSkipCount', check.skips),
+  found: typedList('FoundContactSourceCount', check.found),
   push: typedList('CampaignDeviceCount', check.push),
   variables: typedList('CampaignVariableCount', check.variables),
 });

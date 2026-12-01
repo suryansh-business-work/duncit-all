@@ -328,6 +328,7 @@ describe('the audience check', () => {
       total: 2,
       reachable: 1,
       skips: [{ reason: 'NO_EMAIL', count: 1 }],
+      found: [],
       accounts: 0,
       no_account: 0,
       push: [],

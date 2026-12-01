@@ -325,7 +325,7 @@ describe('the hourly job', () => {
     expect(await audienceMemberService.ids(new Types.ObjectId(fixed.id), 'USER')).toEqual([]);
   });
 
-  it('says how many lists it grew, and nothing when there are none', async () => {
+  it('says how many lists it grew and mapped the contacts of, and nothing when there are none', async () => {
     const said = jest.spyOn(logs.server, 'info').mockImplementation(() => undefined);
     const grown = () => said.mock.calls.filter(([component]) => component === 'audienceList');
     try {
@@ -333,7 +333,10 @@ describe('the hourly job', () => {
       expect(grown()).toEqual([]);
       await pune('GROWING');
       await growAudienceLists();
-      expect(grown()).toEqual([['audienceList', 'grow', { lists: 1 }]]);
+      expect(grown()).toEqual([
+        ['audienceList', 'grow', { lists: 1 }],
+        ['audienceList', 'mapContacts', { lists: 1 }],
+      ]);
     } finally {
       said.mockRestore();
     }

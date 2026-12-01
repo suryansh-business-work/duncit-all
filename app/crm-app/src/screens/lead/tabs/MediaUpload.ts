@@ -1,7 +1,10 @@
 import * as ImagePicker from 'expo-image-picker';
+import { logs } from '@duncit/logs';
 import { CRM_LEAD_MEDIA_TYPES } from '@duncit/utils';
 
+import { CrmAppUploadCapsDocument } from '@/graphql/comms';
 import type { Translate } from '@/i18n/fallback';
+import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
 import { errorMessage } from '@/utils/errors';
 
@@ -17,11 +20,32 @@ export interface UploadedImage {
 
 type Asset = ImagePicker.ImagePickerAsset;
 
-/** Pictures chosen from the phone's library (none when the person backs out). */
+/** Where a lead's pictures go: the portal's folder, under the lead. */
+export interface MediaPlace {
+  folder: string;
+  leadId: string;
+}
+
+/** A lead's pictures obey the portals' Upload Settings, whichever of the two they are uploaded from. */
+const SURFACE = 'PORTALS';
+const MB = 1024 * 1024;
+
+/** The largest picture allowed, in MB; null when the rules cannot be read (the server still applies them). */
+export async function imageCapMb(): Promise<number | null> {
+  try {
+    const { uploadSettings } = await gqlRequest(CrmAppUploadCapsDocument, { surface: SURFACE });
+    return uploadSettings.max_image_mb;
+  } catch (error) {
+    logs.crmApp.warn('crm-app/MediaUpload', 'caps', { error });
+    return null;
+  }
+}
+
+/** Pictures chosen from the phone's library as they are, never compressed again (none when the person backs out). */
 export async function pickImages(multiple: boolean): Promise<Asset[]> {
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
-    quality: 0.8,
+    quality: 1,
     allowsMultipleSelection: multiple,
   });
   return result.canceled ? [] : (result.assets ?? []);
@@ -33,15 +57,16 @@ const fileNameOf = (asset: Asset): string =>
 
 /**
  * Upload picked pictures the way the portal does: refuse a type the lead's
- * library does not take (naming the file), upload the rest one by one through
- * the app's ImageKit route, and report each stored URL with its type, size and
- * dimensions. A file that fails does not stop the others.
+ * library does not take or a file over the size cap (naming the file), upload
+ * the rest one by one through the app's ImageKit route, and report each stored
+ * URL with its type, size and dimensions. A file that fails does not stop the others.
  */
 export async function uploadImages(
   assets: readonly Asset[],
-  folder: string,
+  { folder, leadId }: MediaPlace,
   t: Translate,
 ): Promise<{ uploaded: UploadedImage[]; errors: string[] }> {
+  const max = assets.length > 0 ? await imageCapMb() : null;
   const uploaded: UploadedImage[] = [];
   const errors: string[] = [];
   for (const asset of assets) {
@@ -51,8 +76,15 @@ export async function uploadImages(
       errors.push(t('crm.media.wrongType', { vars: { name } }));
       continue;
     }
+    if (max !== null && (asset.fileSize ?? 0) > max * MB) {
+      errors.push(t('crm.media.tooLarge', { vars: { name, max } }));
+      continue;
+    }
     try {
-      const url = await uploadFile({ uri: asset.uri, name, type }, folder);
+      const url = await uploadFile({ uri: asset.uri, name, type }, folder, {
+        entityId: leadId,
+        surface: SURFACE,
+      });
       uploaded.push({
         url,
         name,

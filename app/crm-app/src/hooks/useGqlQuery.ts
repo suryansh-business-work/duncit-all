@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
+import { RefreshSignal, useOnRefreshSignal } from './refreshSignal';
 
 export interface QueryState<T> {
   data: T | null;
@@ -16,7 +17,8 @@ export interface QueryState<T> {
  * Run a typed query and keep its result, loading flag and worded error. Runs
  * again whenever `variables` change (compared by value), never goes back to an
  * answer older than the one shown, and never sets state after the screen has
- * gone. `skip` holds it until its inputs are ready.
+ * gone. `skip` holds it until its inputs are ready. A bumped RefreshSignal
+ * around it reads it again (the screen came back to the front).
  */
 export function useGqlQuery<TResult, TVars extends object>(
   document: TypedDocumentNode<TResult, TVars>,
@@ -59,6 +61,11 @@ export function useGqlQuery<TResult, TVars extends object>(
       mounted.current = false;
     };
   }, [run, options.skip]);
+
+  const refresh = useCallback(() => {
+    if (!options.skip) fireAndForget(run(), logs.crmApp, 'crm-app/useGqlQuery', 'refresh');
+  }, [run, options.skip]);
+  useOnRefreshSignal(useContext(RefreshSignal), refresh);
 
   return { data, loading, error, refetch: run };
 }

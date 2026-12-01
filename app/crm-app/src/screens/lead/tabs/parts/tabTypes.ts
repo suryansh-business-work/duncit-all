@@ -6,6 +6,8 @@ export interface LeadTabProps {
   kind: LeadKind;
   id: string;
   lead: Lead;
+  /** The lead's values by slug (venue and host leads), for the email composer's templates. */
+  leadValues?: Readonly<Record<string, string>>;
   /** Re-read the lead card after the tab changed something on it. */
   onChanged: () => void;
 }

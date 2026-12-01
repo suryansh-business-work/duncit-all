@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { Translator } from '@duncit/i18n';
+import { crmSocialCount } from '@duncit/utils';
 
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { Lead } from '@/features/leads/useLead';
@@ -104,6 +105,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'contacts',
     'services',
     'media',
+    'survey',
     'custom-fields',
     'reminders',
     'manual-logs',
@@ -127,13 +129,15 @@ const LABELS: Record<LeadTabKey, (t: Translate, lead: Lead) => string> = {
   contacts: (t, lead) => t('crm.prospectLeads.contactsCount', { count: lead.contacts.length }),
   commercial: (t) => t('crm.venueLeads.commercial'),
   plans: (t) => t('crm.hostLeads.plansAndTimeline2'),
-  social: (t) => t('crm.common.social'),
-  services: (t) => t('crm.common.services'),
+  social: (t, lead) => t('crm.social.tabLabel', { vars: { count: crmSocialCount(lead) } }),
+  services: (t, lead) =>
+    t('crm.services.tabLabel', { vars: { count: lead.services_offered?.length ?? 0 } }),
   media: (t) => t('crm.media.tabLabel'),
   survey: (t) => t('crm.common.survey'),
   website: (t) => t('crm.common.website'),
   reminders: (t) => t('shell.nav.reminders'),
-  'linked-hosts': (t) => t('crm.venueLeads.linkedHosts'),
+  'linked-hosts': (t, lead) =>
+    t('crm.leadDetail.linkedHostsCount', { count: lead.linked_hosts?.length ?? 0 }),
   'custom-fields': (t) => t('crm.common.customFields2'),
   'manual-logs': (t) => t('crm.common.manualLogs'),
   campaigns: (t) => t('crm.common.campaigns'),

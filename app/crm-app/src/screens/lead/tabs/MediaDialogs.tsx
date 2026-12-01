@@ -7,6 +7,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { MediaNameForm } from '@/forms/media-name';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { LeadMediaItem } from './MediaState';
+import { LinkText } from './parts/LinkText';
 import { MediaPicture } from './MediaTile';
 import { TabSheet } from './TabSheet';
 
@@ -103,9 +104,16 @@ export function MediaDialogs(props: Readonly<Props>) {
         testID="media-preview"
       >
         {preview ? (
-          <YStack aspectRatio={1} width="100%" backgroundColor="$soft">
-            <MediaPicture item={preview} fit="contain" />
-          </YStack>
+          <>
+            <YStack aspectRatio={1} width="100%" backgroundColor="$soft">
+              <MediaPicture item={preview} fit="contain" />
+            </YStack>
+            <LinkText
+              href={preview.url}
+              label={t('crm.media.openOriginal')}
+              testID="media-open-original"
+            />
+          </>
         ) : null}
       </TabSheet>
       <TabSheet

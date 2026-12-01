@@ -4,7 +4,7 @@ import type { LeadKind } from '@/features/leads/leadKinds';
 export type { LeadTabProps } from './parts/tabTypes';
 
 /** The lead kinds whose portal page has a Survey tab the API serves (LeadSurveyEntity). */
-export const SURVEY_KINDS = ['VENUE_LEAD', 'HOST_LEAD'] as const;
+export const SURVEY_KINDS = ['VENUE_LEAD', 'HOST_LEAD', 'ECOMM_LEAD'] as const;
 export type SurveyKind = (typeof SURVEY_KINDS)[number];
 
 export const isSurveyKind = (kind: LeadKind): kind is SurveyKind =>

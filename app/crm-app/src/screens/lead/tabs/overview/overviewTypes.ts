@@ -41,14 +41,14 @@ export interface HeroModel {
   tags: string[];
 }
 
-/** One overview card: its title and icon, its rows, and the venue's map link under them. */
+/** One overview card: its title and icon, its rows, and the venue's map under them. */
 export interface SectionModel {
   key: string;
   title: string;
   icon: IconName;
   rows: { label: string; value: RowValue }[];
-  /** Only the venue's Location card: the Google Maps link, or null when there is no address. */
-  map?: { url: string | null };
+  /** Only the venue's Location card: the address on the map and its Google Maps link, null when there is none. */
+  map?: { address: string; url: string | null };
 }
 
 /** The Lead tracking card. */

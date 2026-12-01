@@ -1,7 +1,10 @@
+import { Linking } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as ImagePicker from 'expo-image-picker';
+import { logs } from '@duncit/logs';
 
 import type { Lead } from '@/features/leads/useLead';
+import { CrmAppUploadCapsDocument } from '@/graphql/comms';
 import * as docs from '@/graphql/leadTabsB';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
@@ -57,6 +60,7 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
     const handler = overrides.get(doc);
     if (handler) return handler(vars);
     if (doc === docs.CrmAppLeadMediaDocument) return { crmLeadMedia: ITEMS };
+    if (doc === CrmAppUploadCapsDocument) return { uploadSettings: { max_image_mb: 5 } };
     if (doc === docs.CrmAppAddLeadMediaDocument) return { addCrmLeadMedia: [{ id: 'm3' }] };
     if (doc === docs.CrmAppUpdateLeadMediaDocument)
       return { updateCrmLeadMedia: { id: vars.id, kind: 'LOGO', name: 'x' } };
@@ -119,12 +123,14 @@ describe('MediaTab', () => {
     await act(async () => fireEvent.press(screen.getByTestId('lead-media-upload-IMAGE')));
     expect(pick).toHaveBeenCalledWith({
       mediaTypes: ['images'],
-      quality: 0.8,
+      quality: 1,
       allowsMultipleSelection: true,
     });
+    // Filed under the lead, by the portals' own upload rules.
     expect(upload).toHaveBeenCalledWith(
       { uri: 'file:///p/one.png', name: 'one.png', type: 'image/png' },
       'crm/leads/host_lead',
+      { entityId: 'h1', surface: 'PORTALS' },
     );
     expect(callsTo(docs.CrmAppAddLeadMediaDocument)[0]?.[1]).toEqual({
       entity_type: 'HOST_LEAD',
@@ -148,6 +154,44 @@ describe('MediaTab', () => {
     expect(screen.queryByText(/not supported/)).toBeNull();
   });
 
+  it('refuses a picture over the portals’ size cap, naming it, and uploads the rest', async () => {
+    renderTab();
+    await screen.findByText('Dark logo');
+    const asset = { uri: 'file:///p/a.png', mimeType: 'image/png', width: 10, height: 10 };
+    pick.mockResolvedValueOnce({
+      canceled: false,
+      assets: [
+        { ...asset, fileName: 'huge.png', fileSize: 5 * 1024 * 1024 + 1 },
+        { ...asset, fileName: 'fits.png', fileSize: 5 * 1024 * 1024 },
+        { ...asset, fileName: 'unknown.png', fileSize: undefined },
+      ],
+    });
+    await act(async () => fireEvent.press(screen.getByTestId('lead-media-upload-IMAGE')));
+    expect(callsTo(CrmAppUploadCapsDocument)[0]?.[1]).toEqual({ surface: 'PORTALS' });
+    expect(
+      await screen.findByText('huge.png is over 5 MB. Compress it and try again.'),
+    ).toBeOnTheScreen();
+    expect(upload.mock.calls.map(([file]) => file.name)).toEqual(['fits.png', 'unknown.png']);
+  });
+
+  it('leaves the size to the server when the caps cannot be read, and asks for none when nothing is picked', async () => {
+    const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
+    serve(
+      new Map<unknown, Handler>([
+        [CrmAppUploadCapsDocument, () => Promise.reject(new Error('down'))],
+      ]),
+    );
+    renderTab();
+    await screen.findByText('Dark logo');
+    await act(async () => fireEvent.press(screen.getByTestId('lead-media-upload-LOGO')));
+    expect(callsTo(CrmAppUploadCapsDocument)).toHaveLength(0);
+    picked({ fileName: 'big.png', mimeType: 'image/png', fileSize: 90 * 1024 * 1024 });
+    await act(async () => fireEvent.press(screen.getByTestId('lead-media-upload-LOGO')));
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith('crm-app/MediaUpload', 'caps', expect.anything());
+    warn.mockRestore();
+  });
+
   it('attaches nothing when the library is closed or every upload fails', async () => {
     renderTab();
     await screen.findByText('Dark logo');
@@ -167,7 +211,7 @@ describe('MediaTab', () => {
     await act(async () => fireEvent.press(screen.getByTestId('media-menu-replace')));
     expect(pick).toHaveBeenLastCalledWith({
       mediaTypes: ['images'],
-      quality: 0.8,
+      quality: 1,
       allowsMultipleSelection: false,
     });
     expect(callsTo(docs.CrmAppUpdateLeadMediaDocument)[0]?.[1]).toEqual({
@@ -192,6 +236,10 @@ describe('MediaTab', () => {
     fireEvent.press(screen.getByTestId('media-actions-m2'));
     fireEvent.press(screen.getByTestId('media-menu-preview'));
     expect(screen.getByTestId('media-preview')).toBeOnTheScreen();
+    jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    expect(screen.getByText('Open original')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('media-open-original'));
+    expect(Linking.openURL).toHaveBeenCalledWith('https://ik.duncit.com/hall.jpg');
     fireEvent.press(screen.getByTestId('media-preview-close'));
     fireEvent.press(screen.getByTestId('media-preview-m1'));
     // The sheet repeats the tile's name and details.

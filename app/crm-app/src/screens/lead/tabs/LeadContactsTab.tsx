@@ -6,6 +6,7 @@ import type { LeadContact } from '@/features/leads/useLead';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
+import { ContactCallSheet, type CallTarget } from './contacts/ContactCallSheet';
 import { ContactCard } from './contacts/ContactCard';
 import { EmailComposeModal, type ComposeTarget } from './contacts/EmailComposeModal';
 import { ResultNote } from './contacts/ResultNote';
@@ -13,10 +14,15 @@ import { useEmailStatuses } from './contacts/useEmailStatuses';
 import { DetailCard } from './parts/DetailCard';
 import type { LeadTabProps } from './parts/tabTypes';
 
+/** Who is being called: the number on the sheet, and the contact's own name for the call line. */
+interface Calling extends CallTarget {
+  contactName?: string;
+}
+
 /**
- * The portal's Contacts tab: every contact as a card. Call opens the app's
- * call screen (the CRM call line, recorded), WhatsApp opens the chat, and
- * Email opens the composer with the contact's address.
+ * The portal's Contacts tab: every contact as a card. Call opens the call sheet
+ * (a provider and the number, or the CRM call line's screen), WhatsApp opens
+ * the chat, and Email opens the composer with the contact's address.
  */
 export function LeadContactsTab({ kind, id, lead }: Readonly<LeadTabProps>) {
   const { t } = useTranslation();
@@ -25,16 +31,17 @@ export function LeadContactsTab({ kind, id, lead }: Readonly<LeadTabProps>) {
   const statuses = useEmailStatuses(
     contacts.flatMap((contact) => (contact.email ? [contact.email] : [])),
   );
+  const [calling, setCalling] = useState<Calling | null>(null);
   const [composing, setComposing] = useState<ComposeTarget | null>(null);
   const [result, setResult] = useState<{ message: string; ok: boolean } | null>(null);
+  const showResult = (message: string, ok: boolean) => setResult({ message, ok });
 
   const call = (contact: LeadContact) => {
     if (!contact.mobile_number) return;
-    navigation.navigate('Call', {
-      kind,
-      id,
+    setResult(null);
+    setCalling({
+      displayName: contact.name || lead.name,
       to: contact.mobile_number,
-      leadName: lead.name,
       contactName: contact.name || undefined,
     });
   };
@@ -43,6 +50,14 @@ export function LeadContactsTab({ kind, id, lead }: Readonly<LeadTabProps>) {
     setResult(null);
     setComposing({ displayName: contact.name || lead.name, email: contact.email });
   };
+  const callLine = (to: string) =>
+    navigation.navigate('Call', {
+      kind,
+      id,
+      to,
+      leadName: lead.name,
+      contactName: calling?.contactName,
+    });
 
   return (
     <DetailCard title={t('crm.common.contacts')} icon="contacts" testID="lead-contacts-tab">
@@ -67,12 +82,20 @@ export function LeadContactsTab({ kind, id, lead }: Readonly<LeadTabProps>) {
           />
         ))}
       </YStack>
+      <ContactCallSheet
+        kind={kind}
+        id={id}
+        target={calling}
+        onClose={() => setCalling(null)}
+        onResult={showResult}
+        onCallLine={callLine}
+      />
       <EmailComposeModal
         kind={kind}
         id={id}
         target={composing}
         onClose={() => setComposing(null)}
-        onResult={(message, ok) => setResult({ message, ok })}
+        onResult={showResult}
       />
     </DetailCard>
   );

@@ -15,7 +15,7 @@ export const CrmAppLeadOverviewDocument = gql(`
     creator: creatorLead(id: $id) @include(if: $creator) { id ...LeadTabCreatorOverview }
     community: communityLead(id: $id) @include(if: $community) { id ...LeadTabCommunityOverview }
   }
-  fragment LeadTabMatchedUser on CrmMatchedUser { full_name email phone matched_on platforms_used last_activity_at }
+  fragment LeadTabMatchedUser on CrmMatchedUser { full_name email phone profile_photo matched_on platforms_used last_activity_at }
   fragment LeadTabVenueOverview on VenueLead {
     logo_url venue_types tags super_category { name } matched_user { ...LeadTabMatchedUser }
     capacity_min capacity_max space_type services_offered { service custom_name }

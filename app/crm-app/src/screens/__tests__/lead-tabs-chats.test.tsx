@@ -215,6 +215,27 @@ describe('ChatRow', () => {
     expect(row).not.toHaveTextContent(/Score|@|2026/);
   });
 
+  it('shows the person’s picture, or their initials without one or when it will not load', () => {
+    const HIDDEN = { includeHiddenElements: true };
+    const face = { ...nameless, name: 'Asha K', avatar_url: 'https://cdn.example/asha.jpg' };
+    const { unmount } = renderWithTheme(
+      <ChatRow chat={chat({ participant: face })} onOpen={jest.fn()} />,
+    );
+    const picture = screen.getByTestId('lead-avatar-image', HIDDEN);
+    expect(picture.props.source).toEqual({ uri: 'https://cdn.example/asha.jpg' });
+    act(() => picture.props.onError());
+    expect(screen.getByTestId('lead-avatar-initials', HIDDEN)).toHaveTextContent('AK');
+    unmount();
+    renderWithTheme(
+      <ChatRow
+        chat={chat({ participant: { ...face, avatar_url: 'javascript:alert(1)' } })}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('lead-avatar-image', HIDDEN)).toBeNull();
+    expect(screen.getByTestId('lead-avatar-initials', HIDDEN)).toBeOnTheScreen();
+  });
+
   it('says a chat is mapped to the lead first, before what it matched on', () => {
     const { unmount } = renderWithTheme(
       <ChatRow chat={chat({ mapped: true })} onOpen={jest.fn()} />,

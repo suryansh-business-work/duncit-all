@@ -1,6 +1,8 @@
 import { Share } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import * as Clipboard from 'expo-clipboard';
 
+import type { LeadKind } from '@/features/leads/leadKinds';
 import type { Lead } from '@/features/leads/useLead';
 import * as docs from '@/graphql/leadTabsB';
 import { gqlRequest } from '@/services/graphql.client';
@@ -14,6 +16,7 @@ jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 
 const request = gqlRequest as jest.Mock;
 const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+const copy = Clipboard.setStringAsync as jest.Mock;
 const q = (qid: string, type: string, over: Record<string, unknown> = {}) => ({
   qid,
   type,
@@ -109,11 +112,12 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
     throw new Error('unexpected operation');
   });
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
-const renderTab = (kind: 'VENUE_LEAD' | 'ECOMM_LEAD' = 'VENUE_LEAD') =>
+const renderTab = (kind: LeadKind = 'VENUE_LEAD') =>
   renderWithTheme(<SurveyTab kind={kind} id="v1" lead={LEAD} onChanged={jest.fn()} />);
 
 beforeEach(() => {
   jest.clearAllMocks();
+  copy.mockResolvedValue(true);
   serve();
 });
 
@@ -205,7 +209,7 @@ describe('SurveyTab', () => {
     expect(screen.queryByTestId('survey-fill')).toBeNull();
   });
 
-  it('generates a share link and offers it, shares and revokes a live link, and deletes after confirming', async () => {
+  it('generates a link and copies it, copies and shares a live one, revokes it, and deletes after confirming', async () => {
     renderTab();
     // Find outside act: inside it, the first read's render would not flush until act ends.
     const generate = await screen.findByTestId('survey-generate-link');
@@ -215,7 +219,16 @@ describe('SurveyTab', () => {
       lead_id: 'v1',
       survey_id: 's1',
     });
-    expect(share).toHaveBeenCalledWith({ message: expect.stringMatching(/\/s\/tok8$/) });
+    expect(copy).toHaveBeenCalledWith(expect.stringMatching(/\/s\/tok8$/));
+    expect(await screen.findByText('Link generated & copied to clipboard')).toBeOnTheScreen();
+    expect(share).not.toHaveBeenCalled();
+
+    // Only the live link can be copied again, from its own entry.
+    expect(screen.queryByTestId('survey-copy-e3')).toBeNull();
+    expect(screen.getByLabelText('Copy link')).toBeOnTheScreen();
+    await act(async () => fireEvent.press(screen.getByTestId('survey-copy-e2')));
+    expect(copy).toHaveBeenLastCalledWith(expect.stringMatching(/\/s\/tok2$/));
+    expect(screen.getByText('Link copied')).toBeOnTheScreen();
     await act(async () => fireEvent.press(screen.getByTestId('survey-share-e2')));
     expect(share).toHaveBeenLastCalledWith({ message: expect.stringMatching(/\/s\/tok2$/) });
     await act(async () => fireEvent.press(screen.getByTestId('survey-revoke-e2')));
@@ -227,6 +240,65 @@ describe('SurveyTab', () => {
     fireEvent.press(screen.getByTestId('survey-delete-e3'));
     await act(async () => fireEvent.press(screen.getByTestId('survey-delete-confirm')));
     expect(callsTo(docs.CrmAppDeleteSurveyEntryDocument)[0]?.[1]).toEqual({ entry_id: 'e3' });
+  });
+
+  it('opens the share sheet when the phone refuses the clipboard, and says nothing was copied', async () => {
+    copy.mockResolvedValue(false);
+    renderTab();
+    const generate = await screen.findByTestId('survey-generate-link');
+    await act(async () => fireEvent.press(generate));
+    expect(share).toHaveBeenCalledWith({ message: expect.stringMatching(/\/s\/tok8$/) });
+    await act(async () => fireEvent.press(screen.getByTestId('survey-copy-e2')));
+    expect(share).toHaveBeenLastCalledWith({ message: expect.stringMatching(/\/s\/tok2$/) });
+    expect(screen.queryByTestId('survey-saved')).toBeNull();
+  });
+
+  it('copies nothing when the link could not be generated', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [docs.CrmAppGenerateSurveyLinkDocument, () => Promise.reject(new Error('Survey closed'))],
+      ]),
+    );
+    renderTab();
+    const generate = await screen.findByTestId('survey-generate-link');
+    await act(async () => fireEvent.press(generate));
+    expect(await screen.findByText('Survey closed')).toBeOnTheScreen();
+    expect(copy).not.toHaveBeenCalled();
+    expect(share).not.toHaveBeenCalled();
+  });
+
+  it('keeps an ecomm lead’s survey as its own kind, with the pickers when it is in several categories', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppLeadSurveyDocument,
+          () =>
+            result({
+              categories: [
+                { id: 'c1', name: 'Tea' },
+                { id: 'c2', name: 'Crafts' },
+              ],
+            }),
+        ],
+      ]),
+    );
+    renderTab('ECOMM_LEAD');
+    expect(await screen.findByText('Venue onboarding')).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppLeadSurveyDocument)[0]?.[1]).toMatchObject({
+      entity: 'ECOMM_LEAD',
+      lead_id: 'v1',
+    });
+    fireEvent.press(screen.getByTestId('survey-category-c2'));
+    await waitFor(() =>
+      expect(callsTo(docs.CrmAppLeadSurveyDocument).at(-1)?.[1]).toMatchObject({
+        entity: 'ECOMM_LEAD',
+        category_id: 'c2',
+      }),
+    );
+    await act(async () => fireEvent.press(screen.getByTestId('survey-generate-link')));
+    expect(callsTo(docs.CrmAppGenerateSurveyLinkDocument)[0]?.[1]).toMatchObject({
+      entity: 'ECOMM_LEAD',
+    });
   });
 
   it('says when no survey matches, lets a lead in several categories pick one, and shows an empty log', async () => {
@@ -305,7 +377,7 @@ describe('SurveyTab', () => {
   });
 
   it('has no Survey for a kind the API keeps no surveys for', () => {
-    renderTab('ECOMM_LEAD');
+    renderTab('CREATOR_LEAD');
     expect(screen.queryByTestId('survey-tab')).toBeNull();
     expect(request).not.toHaveBeenCalled();
   });

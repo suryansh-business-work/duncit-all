@@ -32,7 +32,7 @@ export function useLeadMedia(kind: LeadKind, id: string) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [uploadErrors, setUploadErrors] = useState<string[]>([]);
-  const folder = `crm/leads/${kind.toLowerCase()}`;
+  const place = { folder: `crm/leads/${kind.toLowerCase()}`, leadId: id };
 
   const run = async (work: () => Promise<unknown>): Promise<boolean> => {
     setBusy(true);
@@ -54,7 +54,7 @@ export function useLeadMedia(kind: LeadKind, id: string) {
     setBusy(true);
     try {
       const assets = await pickImages(multiple);
-      const { uploaded, errors } = await uploadImages(assets, folder, t);
+      const { uploaded, errors } = await uploadImages(assets, place, t);
       setUploadErrors(errors);
       return uploaded;
     } catch (err) {

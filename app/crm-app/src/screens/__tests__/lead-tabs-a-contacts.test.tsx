@@ -4,7 +4,9 @@ import { logs } from '@duncit/logs';
 
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { Lead } from '@/features/leads/useLead';
+import { clearComposeDrafts } from '@/forms/lead-email';
 import { CrmAppVerifyEmailDocument } from '@/graphql/emailVerification';
+import * as calls from '@/graphql/call';
 import * as docs from '@/graphql/leadTabs';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
@@ -76,6 +78,14 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
           },
         ],
       };
+    if (doc === calls.CrmAppCallVenueContactDocument)
+      return { callVenueLeadContact: { ok: true, message: 'Calling Meera' } };
+    if (doc === calls.CrmAppCallHostContactDocument)
+      return { callHostLeadContact: { ok: true, message: '' } };
+    if (doc === calls.CrmAppCallEcommContactDocument)
+      return { callEcommLeadContact: { ok: false, message: 'Twilio refused the number' } };
+    if (doc === calls.CrmAppCallProspectContactDocument)
+      return { callCrmLeadContact: { ok: true, message: 'Calling' } };
     if (doc === docs.CrmAppComposeProvidersDocument)
       return {
         commsProviderOptions: [
@@ -110,6 +120,11 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
 const renderTab = (kind: LeadKind = 'VENUE_LEAD', cardLead: Lead = lead) =>
   renderWithTheme(<LeadContactsTab kind={kind} id="v1" lead={cardLead} onChanged={jest.fn()} />);
+const openCall = async () => {
+  fireEvent.press(await screen.findByTestId('lead-contact-0-call'));
+  return screen.findByTestId('contact-call-provider-p2');
+};
+const startCall = () => act(async () => fireEvent.press(screen.getByTestId('contact-call-start')));
 const openCompose = async () => {
   fireEvent.press(await screen.findByTestId('lead-contact-0-compose'));
   return screen.findByTestId('compose-email');
@@ -117,6 +132,7 @@ const openCompose = async () => {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  clearComposeDrafts();
   jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   serve();
 });
@@ -139,6 +155,10 @@ describe('LeadContactsTab', () => {
   it('calls on the CRM call line and opens WhatsApp; a contact without details has the actions off', async () => {
     renderTab();
     fireEvent.press(screen.getByTestId('lead-contact-0-mobile'));
+    expect(screen.getByText('Call · Meera')).toBeOnTheScreen();
+    expect(mockNav.navigate).not.toHaveBeenCalled();
+    await act(async () => fireEvent.press(screen.getByTestId('contact-call-line')));
+    expect(screen.queryByTestId('contact-call')).toBeNull();
     expect(mockNav.navigate).toHaveBeenCalledWith('Call', {
       kind: 'VENUE_LEAD',
       id: 'v1',
@@ -207,6 +227,109 @@ describe('LeadContactsTab', () => {
     expect(screen.getByText('Meera@GrandHall.in')).toBeOnTheScreen();
     expect(screen.queryByTestId('email-status-invalid')).toBeNull();
     expect(screen.queryByTestId('email-status-not_checked')).toBeNull();
+  });
+});
+
+describe('ContactCallSheet', () => {
+  it('calls through the default provider, and shows the server’s answer once it has closed', async () => {
+    renderTab();
+    expect(await openCall()).toBeChecked();
+    expect(screen.getByText('SES · default')).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppComposeProvidersDocument)[0]?.[1]).toEqual({ type: 'TWILIO_CALL' });
+    expect(screen.getByTestId('contact-call-to').props.value).toBe('9812345678');
+    await startCall();
+    expect(callsTo(calls.CrmAppCallVenueContactDocument)[0]?.[1]).toEqual({
+      id: 'v1',
+      contact_number: '9812345678',
+      provider_id: 'p2',
+    });
+    expect(screen.queryByTestId('contact-call')).toBeNull();
+    expect(screen.getByTestId('compose-result')).toHaveTextContent('Calling Meera');
+    expect(mockNav.navigate).not.toHaveBeenCalled();
+  });
+
+  it('calls another number through another provider, and sends the edited number to the call line', async () => {
+    renderTab();
+    await openCall();
+    fireEvent.press(screen.getByTestId('contact-call-provider-p1'));
+    fireEvent.changeText(screen.getByTestId('contact-call-to'), ' +919800000000 ');
+    await startCall();
+    expect(callsTo(calls.CrmAppCallVenueContactDocument)[0]?.[1]).toEqual({
+      id: 'v1',
+      contact_number: '+919800000000',
+      provider_id: 'p1',
+    });
+    // Opened again, it starts from the contact's own number.
+    await openCall();
+    expect(screen.getByTestId('contact-call-to').props.value).toBe('9812345678');
+    fireEvent.changeText(screen.getByTestId('contact-call-to'), '9800011111');
+    await act(async () => fireEvent.press(screen.getByTestId('contact-call-line')));
+    expect(mockNav.navigate).toHaveBeenCalledWith(
+      'Call',
+      expect.objectContaining({ to: '9800011111', contactName: 'Meera' }),
+    );
+  });
+
+  it('will not call without a number, either way', async () => {
+    renderTab();
+    await openCall();
+    fireEvent.changeText(screen.getByTestId('contact-call-to'), '   ');
+    await startCall();
+    expect(screen.getByTestId('contact-call-to-error')).toHaveTextContent(
+      'Enter the number to call.',
+    );
+    await act(async () => fireEvent.press(screen.getByTestId('contact-call-line')));
+    expect(callsTo(calls.CrmAppCallVenueContactDocument)).toHaveLength(0);
+    expect(mockNav.navigate).not.toHaveBeenCalled();
+  });
+
+  it('uses each kind’s own call, and says when it did not go through', async () => {
+    const call = async (kind: LeadKind) => {
+      const view = renderTab(kind);
+      await openCall();
+      await startCall();
+      return view;
+    };
+    const host = await call('HOST_LEAD');
+    expect(callsTo(calls.CrmAppCallHostContactDocument)).toHaveLength(1);
+    // The server said nothing: the portal's own word for it.
+    expect(screen.getByTestId('compose-result')).toHaveTextContent('Done');
+    host.unmount();
+    const ecomm = await call('ECOMM_LEAD');
+    expect(screen.getByTestId('compose-result')).toHaveTextContent('Twilio refused the number');
+    ecomm.unmount();
+    await call('COMMUNITY_LEAD');
+    expect(callsTo(calls.CrmAppCallProspectContactDocument)[0]?.[1]).toEqual({
+      entity_type: 'COMMUNITY_LEAD',
+      id: 'v1',
+      contact_number: '9812345678',
+      provider_id: 'p2',
+    });
+  });
+
+  it('stays open with the reason when the call fails, and calls with the server’s default without providers', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [docs.CrmAppComposeProvidersDocument, () => ({ commsProviderOptions: [] })],
+        [
+          calls.CrmAppCallVenueContactDocument,
+          () => Promise.reject(new Error('Number not allowed')),
+        ],
+      ]),
+    );
+    renderTab();
+    fireEvent.press(await screen.findByTestId('lead-contact-0-call'));
+    expect(await screen.findByTestId('contact-call-no-providers')).toBeOnTheScreen();
+    await startCall();
+    expect(callsTo(calls.CrmAppCallVenueContactDocument)[0]?.[1]).toMatchObject({
+      provider_id: null,
+    });
+    expect(screen.getByTestId('contact-call-error')).toHaveTextContent(/Number not allowed/);
+    fireEvent.press(screen.getByTestId('contact-call-close'));
+    expect(screen.queryByTestId('contact-call')).toBeNull();
+    // The reason does not linger on the next contact's sheet.
+    fireEvent.press(screen.getByTestId('lead-contact-0-call'));
+    expect(screen.queryByTestId('contact-call-error')).toBeNull();
   });
 });
 

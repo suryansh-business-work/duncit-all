@@ -42,7 +42,7 @@ export function ReminderForm({
   const resolver = useMemo(() => formResolver<ReminderValues>(makeReminderSchema(t)), [t]);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { control, handleSubmit, formState } = useForm<ReminderValues, any, ReminderValues>({
-    defaultValues: { ...reminderDefaults, title: initialTitle ?? '', ...initialValues },
+    defaultValues: { ...reminderDefaults(), title: initialTitle ?? '', ...initialValues },
     resolver,
     mode: 'onTouched',
   });

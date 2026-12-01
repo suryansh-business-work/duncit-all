@@ -3,9 +3,6 @@ import { addDays, addHours } from 'date-fns';
 
 import type { Translate } from '@/i18n/fallback';
 
-export const REMINDER_TITLE_MAX = 200;
-export const REMINDER_NOTES_MAX = 2000;
-
 /** When a reminder from the phone is due, relative to now — the choices a thumb can make in one tap. */
 export const DUE_CHOICES = ['hour', 'threeHours', 'tomorrow', 'threeDays', 'week'] as const;
 export type DueChoice = (typeof DUE_CHOICES)[number];
@@ -31,18 +28,11 @@ export const CUSTOM_DUE = 'custom';
 export const makeReminderSchema = (t: Translate) =>
   z
     .object({
-      title: z
-        .string()
-        .trim()
-        .min(1, t('crmApp.reminder.titleRequired'))
-        .max(REMINDER_TITLE_MAX, t('crmApp.note.tooLong', { vars: { max: REMINDER_TITLE_MAX } })),
+      title: z.string().trim().min(1, t('crmApp.reminder.titleRequired')),
       due: z.enum([...DUE_CHOICES, CUSTOM_DUE], { error: t('crmApp.reminder.dueRequired') }),
       /** The picked date and time, when the due choice is custom. */
       at: z.date().nullable().optional(),
-      notes: z
-        .string()
-        .trim()
-        .max(REMINDER_NOTES_MAX, t('crmApp.note.tooLong', { vars: { max: REMINDER_NOTES_MAX } })),
+      notes: z.string().trim(),
     })
     .refine((v) => v.due !== CUSTOM_DUE || Boolean(v.at), {
       path: ['at'],
@@ -51,7 +41,13 @@ export const makeReminderSchema = (t: Translate) =>
 
 export type ReminderValues = z.infer<ReturnType<typeof makeReminderSchema>>;
 
-export const reminderDefaults: ReminderValues = { title: '', due: 'tomorrow', at: null, notes: '' };
+/** A new reminder is due now until another time is picked, as in the portal's dialog. */
+export const reminderDefaults = (now: Date = new Date()): ReminderValues => ({
+  title: '',
+  due: CUSTOM_DUE,
+  at: now,
+  notes: '',
+});
 
 /** When the reminder is due: the picked date and time, or the quick choice from now. */
 export function reminderDueDate(

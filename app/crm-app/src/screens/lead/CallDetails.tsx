@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { Text, XStack, YStack, useTheme } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 import { crmCallHasTranscript } from '@duncit/utils';
 
@@ -13,31 +11,7 @@ import { CommsSummary } from './tabs/CommsSummary';
 import { CommsTranscript, CommsTranscriptState } from './tabs/CommsTranscript';
 import { TabAlert } from './tabs/TabAlert';
 import type { CommLog } from './CommLogItem';
-
-function Recording({ url }: Readonly<{ url: string }>) {
-  const { t } = useTranslation();
-  const theme = useTheme();
-  const player = useAudioPlayer({ uri: url });
-  const status = useAudioPlayerStatus(player);
-  const label = status.playing ? t('crmApp.activity.pause') : t('crmApp.activity.play');
-  return (
-    <XStack
-      role="button"
-      aria-label={label}
-      onPress={() => (status.playing ? player.pause() : player.play())}
-      alignItems="center"
-      gap="$2"
-      testID="comm-play"
-    >
-      <MaterialIcons
-        name={status.playing ? 'pause-circle' : 'play-circle'}
-        size={30}
-        color={theme.accentText?.val}
-      />
-      <Text color="$accent">{label}</Text>
-    </XStack>
-  );
-}
+import { RecordingPlayer } from './RecordingPlayer';
 
 type Busy = 'transcript' | 'summary' | null;
 
@@ -82,7 +56,9 @@ export function CallDetails({
           {t('crm.call.fromNumber', { vars: { number: log.from_number } })}
         </Text>
       ) : null}
-      {log.recording_url ? <Recording url={log.recording_url} /> : null}
+      {log.recording_url ? (
+        <RecordingPlayer id={log.id} url={log.recording_url} seconds={log.duration_seconds} />
+      ) : null}
       {hasTranscript ? (
         <CommsTranscript transcript={log.transcript} segments={segments} />
       ) : (

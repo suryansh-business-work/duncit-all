@@ -2,7 +2,9 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { CRM_DASH } from '@duncit/utils';
 
+import { LeadAvatar } from '@/components/LeadAvatar';
 import { ToneChip } from '@/components/ToneChip';
+import { MOBILE } from '@/constants/design';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { useTranslation } from '@/hooks/useTranslation';
 import { EmailStatusBadge } from '../contacts/EmailStatusBadge';
@@ -61,6 +63,7 @@ function PlatformIcons({ used }: Readonly<{ used: readonly string[] }>) {
 export function MatchedUserCard({ matched }: Readonly<{ matched: MatchedUser }>) {
   const { t } = useTranslation();
   const statuses = useEmailStatuses(matched.email ? [matched.email] : []);
+  const name = matched.full_name || t('crm.leadDetail.duncitUser');
   const contact = [matched.email, matched.phone].filter(Boolean).join(' · ') || CRM_DASH;
   return (
     <YStack
@@ -72,9 +75,17 @@ export function MatchedUserCard({ matched }: Readonly<{ matched: MatchedUser }>)
       backgroundColor="$surface"
       testID="matched-user-box"
     >
-      <XStack alignItems="center" gap="$2" flexWrap="wrap">
-        <Text fontWeight="800">{matched.full_name || t('crm.leadDetail.duncitUser')}</Text>
-        <MatchedUserChip matched={matched} />
+      <XStack alignItems="center" gap="$2">
+        <LeadAvatar
+          name={name}
+          photo={matched.profile_photo}
+          size={MOBILE.avatar}
+          testID="matched-user-photo"
+        />
+        <XStack flex={1} alignItems="center" gap="$2" flexWrap="wrap">
+          <Text fontWeight="800">{name}</Text>
+          <MatchedUserChip matched={matched} />
+        </XStack>
       </XStack>
       <XStack alignItems="center" gap="$2" flexWrap="wrap">
         <Text color="$muted" fontSize="$2">

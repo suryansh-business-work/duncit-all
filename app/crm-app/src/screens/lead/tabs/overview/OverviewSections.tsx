@@ -4,20 +4,7 @@ import type { CardLead, SectionModel, TrackingModel } from './overviewTypes';
 import { useTranslation } from '@/hooks/useTranslation';
 import { DetailCard } from '../parts/DetailCard';
 import { DetailRow, isEmptyValue } from '../parts/DetailRow';
-import { LinkText } from '../parts/LinkText';
-
-/** The venue's map: the Google Maps link for its address, or a nudge to add one. */
-function MapLink({ url }: Readonly<{ url: string | null }>) {
-  const { t } = useTranslation();
-  if (!url) {
-    return (
-      <Text color="$muted" testID="lead-map-empty">
-        {t('crm.leadDetail.mapEmpty')}
-      </Text>
-    );
-  }
-  return <LinkText href={url} label={t('crm.leadDetail.openInMaps')} testID="lead-map-link" />;
-}
+import { LeadMap } from './LeadMap';
 
 /**
  * The kind's overview cards, each a titled list of rows. Only filled fields
@@ -48,7 +35,7 @@ export function OverviewSections({ sections }: Readonly<{ sections: readonly Sec
                 })}
               </Text>
             ) : null}
-            {section.map ? <MapLink url={section.map.url} /> : null}
+            {section.map ? <LeadMap {...section.map} /> : null}
           </DetailCard>
         );
       })}

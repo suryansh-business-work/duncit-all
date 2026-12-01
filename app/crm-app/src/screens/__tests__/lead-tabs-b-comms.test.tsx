@@ -6,15 +6,11 @@ import * as tabsA from '@/graphql/leadTabs';
 import * as docs from '@/graphql/leadTabsB';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
-import { LeadActivity } from '../lead/LeadActivity';
+import { COMMS_POLL_MS, LeadActivity } from '../lead/LeadActivity';
 import { CommsTab } from '../lead/tabs/CommsTab';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
-jest.mock('@react-navigation/native', () => ({
-  useFocusEffect: (fn: () => void) =>
-    jest.requireActual<typeof import('react')>('react').useEffect(fn, [fn]),
-}));
 
 /** Lead › Communications: filter and search the calls and emails, and each call's transcript and AI summary. */
 
@@ -235,6 +231,36 @@ describe('LeadActivity (Communications)', () => {
     expect(screen.getByText('Summary failed · Quota')).toBeOnTheScreen();
     await act(async () => fireEvent.press(screen.getByTestId('comm-summarize')));
     expect(callsTo(docs.CrmAppSummarizeCallDocument)[0]?.[1]).toEqual({ id: 'c4' });
+  });
+
+  it('reads the log again while a call is on its way, and stops once everything has arrived', async () => {
+    jest.useFakeTimers();
+    const ringing = item({ id: 'c9', status: 'RINGING', created_at: new Date().toISOString() });
+    const answer = (items: unknown[]) =>
+      serve(
+        new Map<unknown, Handler>([
+          [docs.CrmAppLeadCommsDocument, () => ({ communicationLogs: { total: 1, items } })],
+        ]),
+      );
+    const wait = () =>
+      act(async () => {
+        await jest.advanceTimersByTimeAsync(COMMS_POLL_MS);
+      });
+    const reads = () => callsTo(docs.CrmAppLeadCommsDocument).length;
+    answer([ringing]);
+    renderWithTheme(<LeadActivity kind="VENUE_LEAD" id="v1" />);
+    expect(await screen.findByText('Ringing')).toBeOnTheScreen();
+    expect(reads()).toBe(1);
+    answer([{ ...ringing, status: 'COMPLETED', summary: { ...NONE, status: 'PENDING' } }]);
+    await wait();
+    expect(screen.getByText('Connected')).toBeOnTheScreen();
+    answer([{ ...ringing, status: 'COMPLETED' }]);
+    await wait();
+    expect(reads()).toBe(3);
+    await wait();
+    await wait();
+    expect(reads()).toBe(3);
+    jest.useRealTimers();
   });
 
   it('says when there is nothing yet, and retries a failed read', async () => {

@@ -1,5 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import { useCallback, useMemo, useState } from 'react';
 import { YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 import { crmCommsTypeCounts, type CrmCommsFilter } from '@duncit/utils';
@@ -7,7 +6,9 @@ import { crmCommsTypeCounts, type CrmCommsFilter } from '@duncit/utils';
 import { StateView } from '@/components/StateView';
 import { CrmAppLeadCommsDocument } from '@/graphql/leadTabsB';
 import type { LeadKind } from '@/features/leads/leadKinds';
+import { isCommPending } from '@/features/calls/pendingComms';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
+import { usePoll } from '@/hooks/usePoll';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CommLogItem } from './CommLogItem';
 import { EmailStatusBadge } from './tabs/contacts/EmailStatusBadge';
@@ -18,11 +19,14 @@ import { useDebouncedValue } from './tabs/TabsBDebounce';
 
 /** The portal log's page: the newest hundred matching the filter and search. */
 const LIMIT = 100;
+/** How often the log is read again while a call, transcript or summary is on its way (the portal hears it live). */
+export const COMMS_POLL_MS = 5000;
 
 /**
  * The lead's calls (portal Twilio calls and phone calls alike) and emails —
  * the portal's Communications tab: filter by kind, search, and per call its
  * recording, transcript and AI summary with their Get / Generate / Retry.
+ * Anything still on its way there is followed until it arrives.
  */
 export function LeadActivity({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
   const { t } = useTranslation();
@@ -53,13 +57,11 @@ export function LeadActivity({ kind, id }: Readonly<{ kind: LeadKind; id: string
     () => fireAndForget(refetch(), logs.crmApp, 'crm-app/LeadActivity', 'refetch'),
     [refetch],
   );
-  // Back from a call: the new call (and its summary) is in the log. The first focus is the first load.
-  const focused = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      if (focused.current) reload();
-      focused.current = true;
-    }, [reload]),
+  usePoll(
+    refetch,
+    COMMS_POLL_MS,
+    items.some((log) => isCommPending(log)),
+    'crm-app/LeadActivity',
   );
 
   return (

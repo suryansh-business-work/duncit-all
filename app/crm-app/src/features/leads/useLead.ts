@@ -6,8 +6,18 @@ import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { LEAD_QUERY_FIELD, leadQueryFlags, type LeadKind } from './leadKinds';
 
 type LeadResult = ResultOf<typeof CrmAppLeadDocument>;
+type LeadOfAnyKind = NonNullable<LeadResult[Exclude<keyof LeadResult, '__typename'>]>;
+
+/** The lists the tab row counts; not every kind has each of them. */
+interface LeadLists {
+  services_offered?: readonly unknown[];
+  instagram_link?: string | null;
+  social_links?: readonly unknown[];
+  linked_hosts?: readonly unknown[];
+}
+
 /** Any of the five kinds — each reads the same card fields, so every field below is common to all. */
-export type Lead = NonNullable<LeadResult[Exclude<keyof LeadResult, '__typename'>]>;
+export type Lead = Omit<LeadOfAnyKind, keyof LeadLists> & LeadLists;
 export type LeadContact = Lead['contacts'][number];
 
 /** One entry of a lead's timeline, as every kind returns it. */

@@ -3,10 +3,10 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
-import { crmDueUrgency, type CrmDueUrgency } from '@duncit/utils';
 
 import { CrmAppToggleReminderDocument } from '@/graphql/reminders';
 import { displayDateTime } from '@/features/reminders/reminderTime';
+import { dueUrgency } from '@/features/reminders/urgency';
 import { isLeadKind } from '@/features/leads/leadKinds';
 import { gqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -22,23 +22,15 @@ export interface ReminderItem {
   status: string;
 }
 
-/**
- * How a due time reads, by urgency (@duncit/utils, the portal calendar's
- * rule): overdue in red, due within a day in amber — in words too, so the
- * colour is never the only cue.
- */
-const URGENCY: Record<CrmDueUrgency, { color: string; key: string | null }> = {
-  overdue: { color: '$danger', key: 'crmApp.reminder.overdue' },
-  soon: { color: '$warning', key: 'crm.a11y.dueSoon' },
-  later: { color: '$muted', key: null },
-  done: { color: '$muted', key: null },
-};
-
 interface Props {
   reminder: ReminderItem;
   onChanged: () => void;
   /** Opens the reminder's details (edit, delete, done) — the calendar's drawer. */
   onDetails?: () => void;
+  /** What a tap on the reminder does instead of opening its lead (that lead's page is already open). */
+  onOpen?: () => void;
+  /** Its notes under the due time (the portal's Reminders tab of a lead). */
+  showNotes?: boolean;
 }
 
 /** The round tick: marks the reminder done, or pending again. */
@@ -72,15 +64,21 @@ function ReminderCheck({
   );
 }
 
-/** One reminder: tick it done (or not), open its lead. */
-export function ReminderRow({ reminder, onChanged, onDetails }: Readonly<Props>) {
+/** One reminder: tick it done (or not), open its lead or its details. */
+export function ReminderRow({
+  reminder,
+  onChanged,
+  onDetails,
+  onOpen,
+  showNotes = false,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const done = reminder.status === 'DONE';
-  const urgency = URGENCY[crmDueUrgency(new Date(reminder.due_at), done)];
+  const urgency = dueUrgency(new Date(reminder.due_at), done, t);
 
   const toggle = async () => {
     setBusy(true);
@@ -102,6 +100,9 @@ export function ReminderRow({ reminder, onChanged, onDetails }: Readonly<Props>)
     isLeadKind(kind) && leadId
       ? () => navigation.navigate('LeadDetail', { kind, id: leadId })
       : undefined;
+  let bodyRole: 'button' | 'link' | undefined;
+  if (onOpen) bodyRole = 'button';
+  else if (openLead) bodyRole = 'link';
 
   return (
     <XStack gap="$3" paddingVertical="$2" alignItems="center" testID={`reminder-${reminder.id}`}>
@@ -110,14 +111,18 @@ export function ReminderRow({ reminder, onChanged, onDetails }: Readonly<Props>)
         busy={busy}
         onToggle={() => fireAndForget(toggle(), logs.crmApp, 'crm-app/ReminderRow', 'toggle')}
       />
-      <YStack flex={1} onPress={openLead} role={openLead ? 'link' : undefined}>
+      <YStack flex={1} onPress={onOpen ?? openLead} role={bodyRole}>
         <Text fontWeight="600" textDecorationLine={done ? 'line-through' : 'none'}>
           {reminder.title}
         </Text>
         <Text color={urgency.color} fontSize="$2">
-          {urgency.key ? `${t(urgency.key)} · ` : ''}
-          {displayDateTime(reminder.due_at)}
+          {`${urgency.label} · ${displayDateTime(reminder.due_at)}`}
         </Text>
+        {showNotes && reminder.notes ? (
+          <Text color="$muted" fontSize="$2" testID={`reminder-notes-${reminder.id}`}>
+            {reminder.notes}
+          </Text>
+        ) : null}
         {failed ? (
           <Text color="$danger" fontSize="$2">
             {t('crmApp.common.saveFailed')}

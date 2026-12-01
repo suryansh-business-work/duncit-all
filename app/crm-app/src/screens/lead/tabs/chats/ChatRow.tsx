@@ -34,7 +34,7 @@ export function ChatRow({ chat, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const name = personOf(chat) || t('socialChats.unknownPerson');
-  const { username } = chat.participant;
+  const { username, avatar_url } = chat.participant;
   const network = NETWORK[chat.platform];
   const when = displayDateTime(chat.last_message_at);
   return (
@@ -46,7 +46,7 @@ export function ChatRow({ chat, onOpen }: Readonly<Props>) {
       gap="$3"
       testID={`social-chat-${chat.conversation_id}`}
     >
-      <LeadAvatar name={name} />
+      <LeadAvatar name={name} photo={avatar_url} />
       <YStack flex={1} gap="$1">
         <Text fontWeight="700" numberOfLines={1}>
           {name}

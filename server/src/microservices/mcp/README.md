@@ -95,7 +95,7 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 |---|---|
 | `mcp_reason` | Why the call is made (3–500 chars). **Required** for anything that writes. Saved in the activity log. |
 | `mcp_guard` | `block` (default from Settings) refuses arguments that look like injected instructions; `warn` lets them through and flags them. |
-| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do): must be `true`, after the person agreed. |
+| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do, content take-downs, account health, venue and brand switches): must be `true`, after the person agreed. |
 
 ## Validation — a tool is held to its form's rules
 

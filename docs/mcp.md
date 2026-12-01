@@ -128,8 +128,10 @@ uploads and who uploaded the biggest files"* (Uploads console).
 - **Risky actions need your yes** — delete, cancel, refund, approve, pay, payout,
   release… refuse to run until the AI passes `mcp_confirm: true` after asking you.
   So do changing commissions or finance settings, adjusting coins, giving roles,
-  sending a campaign, publishing a commission offer, running a server command and
-  changing what an AI may do.
+  sending a campaign, publishing a commission offer, running a server command,
+  changing what an AI may do, taking reported content down or mailing about it,
+  turning a pickup address down, adjusting an account's health, switching a venue
+  or a brand on or off, and changing how long a deleted account is kept.
 - **An AI cannot approve an AI** — deciding a change Duncit Intel or Ask Duncit
   proposed is done by a person in that app, never through MCP.
 - **Read-only connections** cannot run any tool that changes data.

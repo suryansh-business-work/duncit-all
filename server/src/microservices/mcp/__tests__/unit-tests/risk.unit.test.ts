@@ -164,6 +164,30 @@ describe('consequential writes whose names do not say so', () => {
   });
 });
 
+describe('console writes the keyword rules miss', () => {
+  it.each([
+    'takeDownReportedContent',
+    'sendContentReportMail',
+    'denyWarehouseRequest',
+    'adjustHealth',
+    'setVenueActive',
+    'setEcommBrandActive',
+    'updateAccountDeletionSettings',
+  ])('%s waits for a yes, and is still an ordinary write', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+    expect(riskOf('MUTATION', field)).toBe('WRITE');
+  });
+
+  it('leaves the reads beside them, and the writes that take nothing away, unconfirmed', () => {
+    for (const field of ['contentReportsTable', 'warehouseApprovalRequests', 'userAccountHealth', 'venueHealth', 'accountDeletionSettings']) {
+      expect([field, needsConfirmation('QUERY', field)]).toEqual([field, false]);
+    }
+    for (const field of ['updateContentReportStatus', 'markReportedContentOk', 'setVenueHostRequestLimit']) {
+      expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, false]);
+    }
+  });
+});
+
 describe('reachesOutside', () => {
   it('flags mutations that message people or move money outside Duncit', () => {
     expect(reachesOutside('MUTATION', 'sendCampaign')).toBe(true);

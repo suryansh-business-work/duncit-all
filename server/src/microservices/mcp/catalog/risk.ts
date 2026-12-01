@@ -328,6 +328,20 @@ const CONFIRM_FIELDS = new Set([
   // offer costs a pod and pays the venue — so a person agrees first.
   'setVenuePricingInclusion',
   'setHostPricingInclusion',
+  // Reported content: taking it down removes it for everyone and writes to the
+  // reporters and the owner; the mail is Legal writing to one of them.
+  'takeDownReportedContent',
+  'sendContentReportMail',
+  // "deny" is none of the words above: a seller's pickup address is turned down.
+  'denyWarehouseRequest',
+  // A person's or a venue's standing.
+  'adjustHealth',
+  // A venue or a brand shown or hidden for everyone, and its owner told by email
+  // and WhatsApp.
+  'setVenueActive',
+  'setEcommBrandActive',
+  // How long every later deletion request keeps an account before it is erased.
+  'updateAccountDeletionSettings',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

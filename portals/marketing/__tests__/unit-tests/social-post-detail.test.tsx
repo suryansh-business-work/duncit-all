@@ -4,6 +4,7 @@ import { GraphQLError } from 'graphql';
 import type { MockedResponse } from '@apollo/client/testing';
 import { flush, renderWithProviders } from '../testkit';
 import { makeSocialAccount } from '../mocks';
+import { makePostInsight, postInsightsMock } from '../mocks/post-insights.mock';
 import { fetchRowsFrom } from './table-mock';
 
 vi.mock('@duncit/table', () => import('./table-mock'));
@@ -332,6 +333,8 @@ describe('PostComments', () => {
 });
 
 describe('PostDetailDrawer', () => {
+  const insights = () => postInsightsMock({ kind: 'PUBLISHED', id: 'p1' }, [makePostInsight()]);
+
   it('stays closed and asks for nothing without a post', () => {
     const resultFn = vi.fn();
     renderWithProviders(<PostDetailDrawer postId={null} onClose={vi.fn()} />, {
@@ -354,14 +357,18 @@ describe('PostDetailDrawer', () => {
   it('opens the post with its numbers, analysis and comments, titled by account and network', async () => {
     const onClose = vi.fn();
     renderWithProviders(<PostDetailDrawer postId="p1" onClose={onClose} />, {
-      mocks: [postMock('p1', makeDetail({}, makeAnalysis()))],
+      mocks: [postMock('p1', makeDetail({}, makeAnalysis())), insights()],
     });
     const heading = await screen.findByRole('heading', { level: 2, name: 'Duncit Pages · Instagram' });
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-labelledby', heading.id);
     const drawer = screen.getByTestId('social-post-detail');
-    // The loading bar is gone; the only bar left is the AI score.
+    // What Instagram itself says of it, above the numbers the sync brought.
+    expect(within(await within(drawer).findByTestId('post-insight-reach')).getByText('9,000')).toBeInTheDocument();
+    expect(within(drawer).getByText('Numbers from the account’s last sync.')).toBeInTheDocument();
+    // The loading bars are gone; the only bar left is the AI score.
     expect(within(drawer).getAllByRole('progressbar').map((bar) => bar.getAttribute('aria-label'))).toEqual(['AI score']);
-    expect(within(drawer).getByTestId('InstagramIcon')).toBeInTheDocument();
+    // In the title, and over the figures Instagram gave.
+    expect(within(drawer).getAllByTestId('InstagramIcon')).toHaveLength(2);
     expect(within(drawer).getByText('fmt:2026-09-01T10:00:00.000Z')).toBeInTheDocument();
     expect(within(drawer).getByRole('link', { name: 'Open post' })).toHaveAttribute('href', 'https://instagram.com/p/p1');
     expect(drawer.querySelector('img')).toHaveAttribute('src', 'https://cdn.example/p1.jpg');
@@ -376,7 +383,7 @@ describe('PostDetailDrawer', () => {
 
   it('leaves out the picture, date and link a post does not have', async () => {
     renderWithProviders(<PostDetailDrawer postId="p1" onClose={vi.fn()} />, {
-      mocks: [postMock('p1', makeDetail({ media_url: null, published_at: null, permalink: null }))],
+      mocks: [postMock('p1', makeDetail({ media_url: null, published_at: null, permalink: null })), insights()],
     });
     expect(await screen.findByRole('heading', { level: 2, name: 'Duncit Pages · Instagram' })).toBeInTheDocument();
     const drawer = screen.getByTestId('social-post-detail');
@@ -388,7 +395,7 @@ describe('PostDetailDrawer', () => {
 
   it('shows the analysis the AI returns in place', async () => {
     renderWithProviders(<PostDetailDrawer postId="p1" onClose={vi.fn()} />, {
-      mocks: [postMock('p1', makeDetail()), analyzeMock('p1', makeDetail({}, makeAnalysis({ score: 81 })))],
+      mocks: [postMock('p1', makeDetail()), insights(), analyzeMock('p1', makeDetail({}, makeAnalysis({ score: 81 })))],
     });
     fireEvent.click(await screen.findByTestId('social-post-analyse'));
     expect(await screen.findByText('Score 81 / 100')).toBeInTheDocument();

@@ -22,10 +22,12 @@ interface Props {
   onEdit: (post: SocialScheduledPost) => void;
   /** Called after the post is deleted, so a dialog around the card can close. */
   onRemoved?: () => void;
+  /** In a row above the post, rather than a column beside its card. */
+  inline?: boolean;
 }
 
 /** What can be done with a post in its current state, as a column of buttons beside its card. */
-export default function ScheduledPostActions({ post, onEdit, onRemoved }: Readonly<Props>) {
+export default function ScheduledPostActions({ post, onEdit, onRemoved, inline = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const actions = usePublishActions();
   const planner = usePlanner();
@@ -42,7 +44,7 @@ export default function ScheduledPostActions({ post, onEdit, onRemoved }: Readon
   };
 
   return (
-    <Stack direction={{ xs: 'row', sm: 'column' }} spacing={1} useFlexGap sx={{ flexShrink: 0, flexWrap: 'wrap', alignItems: 'stretch' }}>
+    <Stack direction={inline ? 'row' : { xs: 'row', sm: 'column' }} spacing={1} useFlexGap sx={{ flexShrink: 0, flexWrap: 'wrap', alignItems: 'stretch' }}>
       {post.status === 'PENDING_APPROVAL' && (
         <DuncitButton size="small" variant="outlined" startIcon={<RuleIcon />} component={RouterLink} to="/approvals" data-testid="social-open-approvals">
           {t('marketing.social.openApprovals')}

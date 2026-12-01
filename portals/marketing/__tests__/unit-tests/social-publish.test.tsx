@@ -14,6 +14,7 @@ import {
   socialScheduledPostMock,
   socialScheduledPostsMock,
 } from '../mocks';
+import { makePostInsight, postInsightsMock } from '../mocks/post-insights.mock';
 
 // The admin-zone clock: a fixed "now", a day key read off the ISO instant and
 // a readable stamp, so dates in the cards and the calendar are deterministic.
@@ -59,7 +60,7 @@ import {
 import { gridRange, monthWeeks } from '../../src/pages/social-accounts-page/publish/calendar-grid';
 import ScheduledPostCard from '../../src/pages/social-accounts-page/publish/ScheduledPostCard';
 import QueueList from '../../src/pages/social-accounts-page/publish/QueueList';
-import PlannedPostDialog from '../../src/pages/social-accounts-page/publish/PlannedPostDialog';
+import PlannedPostDrawer from '../../src/pages/social-accounts-page/publish/PlannedPostDrawer';
 import PublishTab from '../../src/pages/social-accounts-page/publish/PublishTab';
 import ComposerDialog from '../../src/pages/social-accounts-page/publish/ComposerDialog';
 
@@ -414,44 +415,110 @@ describe('QueueList', () => {
   });
 });
 
-describe('PlannedPostDialog', () => {
+describe('PlannedPostDrawer', () => {
   it('stays closed and asks for nothing without a post', () => {
-    renderWithProviders(<PlannedPostDialog postId={null} onEdit={vi.fn()} onClose={vi.fn()} />);
+    renderWithProviders(<PlannedPostDrawer postId={null} onEdit={vi.fn()} onClose={vi.fn()} />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('loads the picked post into a card and hands it to the composer on Edit', async () => {
+  it('opens the picked post whole and hands it to the composer on Edit', async () => {
     const post = makeSocialScheduledPost();
     const onEdit = vi.fn();
     const onClose = vi.fn();
-    renderWithProviders(<PlannedPostDialog postId="sp1" onEdit={onEdit} onClose={onClose} />, { mocks: [socialScheduledPostMock(post)] });
+    renderWithProviders(<PlannedPostDrawer postId="sp1" onEdit={onEdit} onClose={onClose} />, { mocks: [socialScheduledPostMock(post)] });
     const dialog = screen.getByRole('dialog', { name: t('marketing.social.plannedPost') });
     expect(within(dialog).getByRole('progressbar')).toBeInTheDocument();
     const card = await within(dialog).findByTestId('social-scheduled-sp1');
     expect(within(dialog).queryByRole('progressbar')).not.toBeInTheDocument();
-    expect(within(dialog).queryByTestId('social-media-strip')).not.toBeInTheDocument();
+    expect(within(dialog).getByText('Goes out on 2026-09-20 10:00')).toBeInTheDocument();
+    expect(within(card).getByText(t('marketing.social.publishScheduled'))).toBeInTheDocument();
+    expect(within(card).getByText('Duncit Pages · Waiting')).toBeInTheDocument();
+    expect(within(dialog).queryByTestId('social-media-gallery')).not.toBeInTheDocument();
+    // Nothing to be told of a post that is not out yet.
+    expect(within(dialog).getByTestId('post-insights-later')).toHaveTextContent(t('marketing.postInsights.later'));
+    expect(within(dialog).queryByTestId('post-insights')).not.toBeInTheDocument();
     fireEvent.click(within(card).getByRole('button', { name: t('shell.common.edit') }));
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onEdit).toHaveBeenCalledWith(expect.objectContaining({ id: 'sp1', text: 'Run club this Sunday' }));
   });
 
-  it('shows every item of a carousel under its card, in order', async () => {
+  it('shows every item of a carousel in order, each video ready to play', async () => {
     const post = makeSocialScheduledPost({ media: CAROUSEL, media_url: IMAGE_URL, media_type: 'IMAGE' });
-    renderWithProviders(<PlannedPostDialog postId="sp1" onEdit={vi.fn()} onClose={vi.fn()} />, { mocks: [socialScheduledPostMock(post)] });
-    const strip = await screen.findByTestId('social-media-strip');
-    expect(strip).toHaveAccessibleName(t('marketing.social.mediaStripLabel'));
-    const items = within(strip).getAllByRole('listitem');
+    renderWithProviders(<PlannedPostDrawer postId="sp1" onEdit={vi.fn()} onClose={vi.fn()} />, { mocks: [socialScheduledPostMock(post)] });
+    const gallery = await screen.findByTestId('social-media-gallery');
+    expect(gallery).toHaveAccessibleName(t('marketing.social.mediaStripLabel'));
+    const items = within(gallery).getAllByRole('listitem');
     expect(items).toHaveLength(3);
-    expect(items[0].querySelector('img')).toHaveAttribute('src', IMAGE_URL);
-    expect(within(items[1]).getByTestId('social-media-video')).toBeInTheDocument();
-    expect(items[2].querySelector('img')).toHaveAttribute('src', SECOND_URL);
+    expect(within(items[0]).getByRole('img', { name: 'Media 1 of 3' })).toHaveAttribute('src', IMAGE_URL);
+    const video = within(items[1]).getByLabelText('Media 2 of 3');
+    expect(video).toHaveAttribute('src', VIDEO_URL);
+    expect(video).toHaveAttribute('controls');
+    expect(within(items[2]).getByRole('img', { name: 'Media 3 of 3' })).toHaveAttribute('src', SECOND_URL);
+  });
+
+  it('shows all that a post says: its whole text, each network’s own caption, the first comment, its labels and its reviewer’s note', async () => {
+    const text = Array.from({ length: 8 }, (_, line) => `Line ${line + 1}`).join('\n');
+    const post = makeSocialScheduledPost({
+      text,
+      status: 'DRAFT',
+      scheduled_at: null,
+      review_note: 'Say where we meet',
+      captions: [
+        { platform: 'INSTAGRAM', text: 'Run with us' },
+        { platform: 'X', text: 'Run, short' },
+      ],
+      first_comment: '#runclub',
+      collaborators: ['priya.runs'],
+      labels: ['Festival'],
+      media: [{ url: IMAGE_URL, type: 'IMAGE' }],
+    });
+    renderWithProviders(<PlannedPostDrawer postId="sp1" onEdit={vi.fn()} onClose={vi.fn()} />, { mocks: [socialScheduledPostMock(post)] });
+    const body = await screen.findByTestId('social-scheduled-sp1');
+    expect(screen.getByText(t('marketing.social.noDateYet'))).toBeInTheDocument();
+    expect(body).toHaveTextContent('Line 8');
+    expect(within(body).getByRole('heading', { name: 'Caption for Instagram' }).parentElement).toHaveTextContent('Run with us');
+    expect(within(body).getByRole('heading', { name: 'Caption for X' }).parentElement).toHaveTextContent('Run, short');
+    expect(within(body).getByRole('heading', { name: t('marketing.social.firstComment') }).parentElement).toHaveTextContent('#runclub');
+    expect(within(body).getByTestId('social-post-collaborators-line')).toHaveTextContent('With @priya.runs');
+    expect(within(body).getByTestId('social-post-label')).toHaveTextContent('Festival');
+    expect(within(body).getByTestId('social-post-review-note')).toHaveTextContent('Sent back: Say where we meet');
+    expect(within(body).getByRole('img', { name: 'Media 1 of 1' })).toHaveAttribute('src', IMAGE_URL);
+  });
+
+  it('stands in a dash for a post without text', async () => {
+    renderWithProviders(<PlannedPostDrawer postId="sp1" onEdit={vi.fn()} onClose={vi.fn()} />, { mocks: [socialScheduledPostMock(makeSocialScheduledPost({ text: '' }))] });
+    expect(within(await screen.findByTestId('social-scheduled-sp1')).getByText('—')).toBeInTheDocument();
+  });
+
+  it('follows a post that is going out until it lands, and then shows what its network says of it', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const landed = makeSocialScheduledPost({
+      status: 'PUBLISHED',
+      published_at: '2026-09-15T08:00:05.000Z',
+      targets: [makeSocialPublishTarget({ status: 'PUBLISHED', permalink: 'https://linkedin.com/p/1' })],
+    });
+    renderWithProviders(<PlannedPostDrawer postId="sp1" onEdit={vi.fn()} onClose={vi.fn()} />, {
+      mocks: [
+        socialScheduledPostMock(makeSocialScheduledPost({ status: 'PUBLISHING' })),
+        socialScheduledPostMock(landed),
+        postInsightsMock({ kind: 'PLANNED', id: 'sp1' }, [makePostInsight({ account_id: 'sa1', platform: 'LINKEDIN' })]),
+      ],
+    });
+    const body = await screen.findByTestId('social-scheduled-sp1');
+    expect(within(body).getByText(t('marketing.social.publishPublishing'))).toBeInTheDocument();
+    expect(screen.getByTestId('post-insights-later')).toBeInTheDocument();
+
+    await act(() => vi.advanceTimersByTimeAsync(5_000));
+    expect(await screen.findByText(t('marketing.social.publishPublished'))).toBeInTheDocument();
+    expect(await screen.findByTestId('post-insights-sa1')).toBeInTheDocument();
+    expect(screen.queryByTestId('post-insights-later')).not.toBeInTheDocument();
   });
 
   it('closes after the post is deleted, and from its Close button', async () => {
     dialogsMock.confirm.mockResolvedValue(true);
     const remove = idMutation(DELETE_SCHEDULED_SOCIAL_POST, 'sp1', 'deleteScheduledSocialPost', true);
     const onClose = vi.fn();
-    renderWithProviders(<PlannedPostDialog postId="sp1" onEdit={vi.fn()} onClose={onClose} />, {
+    renderWithProviders(<PlannedPostDrawer postId="sp1" onEdit={vi.fn()} onClose={onClose} />, {
       mocks: [socialScheduledPostMock(makeSocialScheduledPost()), remove.mock],
     });
     const card = await screen.findByTestId('social-scheduled-sp1');
@@ -463,7 +530,7 @@ describe('PlannedPostDialog', () => {
   });
 
   it('shows the server error when the post cannot load', async () => {
-    renderWithProviders(<PlannedPostDialog postId="sp9" onEdit={vi.fn()} onClose={vi.fn()} />, {
+    renderWithProviders(<PlannedPostDrawer postId="sp9" onEdit={vi.fn()} onClose={vi.fn()} />, {
       mocks: [{ request: { query: SOCIAL_SCHEDULED_POST, variables: { id: 'sp9' } }, ...rejection('Post not found') }],
     });
     expect(await screen.findByText('Post not found')).toBeInTheDocument();
@@ -487,7 +554,7 @@ describe('PublishTab', () => {
     expect(onCompose).toHaveBeenLastCalledWith({ scheduled_at: new Date(2026, 8, 20, 10).toISOString() });
   });
 
-  it('opens a network post by id and a Duncit post in the planned-post dialog, whose Edit composes it', async () => {
+  it('opens a network post by id and a Duncit post in its drawer, whose Edit composes it', async () => {
     const onCompose = vi.fn();
     const onOpenPost = vi.fn();
     renderWithProviders(<PublishTab onCompose={onCompose} onOpenPost={onOpenPost} />, {
@@ -561,7 +628,7 @@ describe('PublishTab', () => {
     expect(onCompose).toHaveBeenCalledWith({
       post: expect.objectContaining({ id: 'c1', text: 'Changed since the calendar loaded', media: [expect.objectContaining(CAROUSEL[0]), expect.objectContaining(CAROUSEL[1]), expect.objectContaining(CAROUSEL[2])] }),
     });
-    // Straight to the composer: the planned-post dialog is not opened on the way.
+    // Straight to the composer: the post’s drawer is not opened on the way.
     expect(screen.queryByRole('dialog', { name: t('marketing.social.plannedPost') })).not.toBeInTheDocument();
     expect(dialogsMock.notify).not.toHaveBeenCalled();
   });

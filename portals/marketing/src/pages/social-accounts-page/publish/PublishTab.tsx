@@ -15,7 +15,7 @@ import { usePlannerState } from '../planner/usePlannerState';
 import type { ComposerRequest } from './ComposerDialog';
 import CalendarView from './CalendarView';
 import QueueList from './QueueList';
-import PlannedPostDialog from './PlannedPostDialog';
+import PlannedPostDrawer from './PlannedPostDrawer';
 import PublishToolbar, { type PublishView } from './PublishToolbar';
 import { suggestedTime } from './calendar-grid';
 
@@ -84,7 +84,7 @@ export default function PublishTab({ onCompose, onOpenPost, platform }: Readonly
         )}
         {planner.picked && <BulkBar planner={planner} picked={planner.picked} shown={shown} onPickAll={selection.pickAll} onClear={selection.clear} />}
         {body()}
-        <PlannedPostDialog postId={plannedId} onEdit={editPost} onClose={() => setPlannedId(null)} />
+        <PlannedPostDrawer postId={plannedId} onEdit={editPost} onClose={() => setPlannedId(null)} />
         <PlannerDialogs state={state} />
       </Stack>
     </PlannerContext.Provider>

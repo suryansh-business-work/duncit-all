@@ -85,6 +85,7 @@ import { MARKETING_COMPETITORS_BUNDLE } from './bundles/marketing-competitors';
 import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
 import { MARKETING_FOLLOWERS_BUNDLE } from './bundles/marketing-followers';
 import { MARKETING_PLANNER_BUNDLE } from './bundles/marketing-planner';
+import { MARKETING_POST_INSIGHTS_BUNDLE } from './bundles/marketing-post-insights';
 import { MARKETING_REPLY_OPTIONS_BUNDLE } from './bundles/marketing-reply-options';
 import { MARKETING_COMMENTS_BUNDLE } from './bundles/marketing-comments';
 import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
@@ -181,6 +182,7 @@ export {
   MARKETING_FOLLOWERS_BUNDLE,
   MARKETING_COMPETITORS_BUNDLE,
   MARKETING_PLANNER_BUNDLE,
+  MARKETING_POST_INSIGHTS_BUNDLE,
   MARKETING_REPLY_OPTIONS_BUNDLE,
   MARKETING_ALERTS_BUNDLE,
   MARKETING_COMMENTS_BUNDLE,
@@ -379,6 +381,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingFollowers: MARKETING_FOLLOWERS_BUNDLE,
   marketingCompetitors: MARKETING_COMPETITORS_BUNDLE,
   marketingPlanner: MARKETING_PLANNER_BUNDLE,
+  marketingPostInsights: MARKETING_POST_INSIGHTS_BUNDLE,
   marketingReplyOptions: MARKETING_REPLY_OPTIONS_BUNDLE,
   marketingAlerts: MARKETING_ALERTS_BUNDLE,
   marketingComments: MARKETING_COMMENTS_BUNDLE,

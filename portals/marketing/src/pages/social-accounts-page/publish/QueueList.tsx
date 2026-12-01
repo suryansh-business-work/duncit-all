@@ -9,9 +9,7 @@ import { SOCIAL_SCHEDULED_POSTS, platformVariables, type SocialQueueView, type S
 import { passes, type PlannerFilters } from '../planner/filters/filters';
 import { plannerPostOf, usePlanner, type PlannerPost } from '../planner/planner';
 import ScheduledPostCard from './ScheduledPostCard';
-
-/** A post going out right now is followed until it lands — every few seconds, and only while one is. */
-const FOLLOW_MS = 5_000;
+import { useFollowSending } from './useFollowSending';
 
 const EMPTY: Record<SocialQueueView, string> = {
   QUEUE: 'marketing.social.emptyQueue',
@@ -46,11 +44,7 @@ export default function QueueList({ view, onEdit, platform, filters, onShown }: 
   const publishing = all.some((post) => post.status === 'PUBLISHING');
   useEffect(() => onShown?.(posts.map(plannerPostOf)), [onShown, posts]);
 
-  useEffect(() => {
-    if (!publishing) return undefined;
-    startPolling(FOLLOW_MS);
-    return () => stopPolling();
-  }, [publishing, startPolling, stopPolling]);
+  useFollowSending(publishing, { startPolling, stopPolling });
 
   if (loading && !data) return <LinearProgress />;
   if (error) return <Alert severity="error">{parseApiError(error)}</Alert>;

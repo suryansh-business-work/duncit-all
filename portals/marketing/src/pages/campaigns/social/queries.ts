@@ -243,7 +243,7 @@ export const SOCIAL_CAMPAIGN_NETWORKS = gql`
   }
 `;
 
-const SOCIAL_FIGURE_FIELDS = gql`
+export const SOCIAL_FIGURE_FIELDS = gql`
   fragment SocialCampaignFigureFields on SocialCampaignFigure {
     metric
     value

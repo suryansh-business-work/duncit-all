@@ -1,8 +1,9 @@
-import { colorWithAlpha, type OccasionDrawOp, type OccasionVectorLayer } from '@duncit/utils';
+import { colorWithAlpha, type OccasionVectorLayer } from './occasion-design';
+import type { OccasionDrawOp } from './occasion-frame';
 
 /**
- * Paints the occasion engine's draw operations (`occasionFrame` in
- * @duncit/utils) onto a 2D canvas. The engine decides what goes where; this
+ * Paints the occasion engine's draw operations (`occasionFrame`)
+ * onto a 2D canvas. The engine decides what goes where; this
  * file only knows how a canvas draws a path, a picture, a dot or a glow.
  */
 
@@ -10,7 +11,7 @@ import { colorWithAlpha, type OccasionDrawOp, type OccasionVectorLayer } from '@
 export interface PaintCache {
   paths: Map<string, Path2D>;
   images: Map<string, HTMLImageElement>;
-  /** Called once a picture finishes loading — a still frame repaints to show it. */
+  /** Called once a picture finishes loading, so a still frame repaints to show it. */
   onImageReady: () => void;
 }
 

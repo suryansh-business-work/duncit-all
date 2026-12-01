@@ -1255,8 +1255,8 @@ import { OccasionEffects, OccasionLayer } from '@duncit/ui';
 ```
 
 `runOccasionCanvas(canvas, decoration, options)` is the loop under it: sized to the window or its
-parent box, at most 2× density, re-laid-out on resize, paused while the tab is hidden. The engine it
-draws is `@duncit/utils` `occasionScene` / `occasionFrame`.
+parent box, at most 2× density, re-laid-out on resize, paused while the tab is hidden. It lives in
+`@duncit/utils` with the engine it draws (`occasionScene` / `occasionFrame`); this package re-exports it.
 
 ## Guide kit — `PageIntro`, `HelpTip`, `EmptyState`, `PortalTour`
 

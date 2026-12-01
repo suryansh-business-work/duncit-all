@@ -1861,6 +1861,8 @@ export {
   type OccasionScene,
   type RadialOp,
 } from './occasion-frame';
+export { createPaintCache, paintOp, type PaintCache } from './occasion-paint';
+export { runOccasionCanvas, type OccasionCanvasOptions } from './occasion-canvas';
 export {
   BRAND_CONSENT_POLICY_SLUG,
   BRAND_WIZARD_STEPS,

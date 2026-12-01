@@ -96,103 +96,12 @@ const id = `captcha-${Math.random().toString(36).slice(2, 9)}`;
 </div>
 
 <script>
-  import { CAPTCHA_RELOAD_EVENT, requestCaptchaChallenge } from '@duncit/captcha';
+  import { mountCaptcha } from '@duncit/captcha';
 
   // Every instance wires itself from its own data attributes, so one script
   // serves a contact form and a footer newsletter without either knowing
   // about the other.
-  for (const root of document.querySelectorAll<HTMLElement>('[data-captcha-root]')) {
-    const image = root.querySelector<HTMLImageElement>('[data-captcha-image]');
-    const token = root.querySelector<HTMLInputElement>('[data-captcha-token]');
-    const answer = root.querySelector<HTMLInputElement>('[name="captcha_answer"]');
-    const error = root.querySelector<HTMLElement>('[data-captcha-error]');
-    const refresh = root.querySelector<HTMLButtonElement>('[data-captcha-refresh]');
-    const graphqlUrl = root.dataset.graphql ?? '';
-    if (!image || !token || !answer || !error || !refresh) continue;
-
-    const say = (message: string) => {
-      error.textContent = message;
-    };
-    const unavailable = () => say(root.dataset.msgUnavailable ?? '');
-
-    // `defaultValue` tracks `value` throughout, so a form calling `reset()`
-    // after a successful send keeps the code we just fetched instead of
-    // restoring the empty one this input was rendered with.
-    const setToken = (value: string) => {
-      token.value = value;
-      token.defaultValue = value;
-    };
-
-    let inFlight = false;
-    const load = async () => {
-      if (inFlight) return;
-      inFlight = true;
-      refresh.disabled = true;
-      setToken('');
-      try {
-        const challenge = await requestCaptchaChallenge(graphqlUrl);
-        if (challenge) {
-          image.src = challenge.image;
-          setToken(challenge.token);
-        } else {
-          unavailable();
-        }
-      } finally {
-        inFlight = false;
-        refresh.disabled = false;
-      }
-    };
-    const reload = () => {
-      load().catch(unavailable);
-    };
-
-    refresh.addEventListener('click', () => {
-      say('');
-      answer.value = '';
-      answer.focus();
-      reload();
-    });
-
-    // `required` is only ever set on a VISIBLE control: the browser refuses to
-    // report a validity error it cannot focus, which would deadlock the form.
-    const reveal = () => {
-      root.hidden = false;
-      answer.required = true;
-    };
-
-    // The form asks for a new code after every attempt — a code is spent
-    // whether the answer was right or wrong — and says why when it knows.
-    root.addEventListener(CAPTCHA_RELOAD_EVENT, (event) => {
-      const code = (event as CustomEvent<{ code?: string | null }>).detail?.code;
-      const messages: Record<string, string | undefined> = {
-        required: root.dataset.msgRequired,
-        wrong: root.dataset.msgWrong,
-        expired: root.dataset.msgExpired,
-      };
-      say((code && messages[code]) || '');
-      answer.value = '';
-      // A deferred widget that never revealed itself — an address filled in by
-      // a password manager, say — must appear NOW, or the server's refusal
-      // lands on a form with nothing on it to explain the refusal.
-      reveal();
-      reload();
-    });
-
-    if (root.dataset.defer) {
-      // Revealed on the first keystroke anywhere in the form, and only once.
-      root.closest('form')?.addEventListener(
-        'input',
-        () => {
-          reveal();
-          reload();
-        },
-        { once: true }
-      );
-    } else {
-      reveal();
-      reload();
-    }
-  }
+  for (const root of document.querySelectorAll<HTMLElement>('[data-captcha-root]')) mountCaptcha(root);
 </script>
 
 <style>

@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { OccasionDecoration, OccasionDrawOp } from '@duncit/utils';
-import { createPaintCache, paintOp } from '../src/occasion/paint';
-import { runOccasionCanvas } from '../src/occasion/runOccasionCanvas';
+import { createPaintCache, paintOp, runOccasionCanvas, type OccasionDecoration, type OccasionDrawOp } from '../src';
 
 /** A 2D context that records every call, so a test can read what was painted. */
 function fakeContext() {
@@ -264,6 +262,17 @@ describe('runOccasionCanvas', () => {
 
     expect(frames).toHaveLength(1);
     stop();
+  });
+
+  it('picks up at the instant it is told to start from', () => {
+    const moved = (startAt?: number) => {
+      const ctx = fakeContext();
+      runOccasionCanvas(canvasWith(ctx), SNOW, { startAt })();
+      return ctx.calls.filter((call) => call.name === 'translate').map((call) => call.args);
+    };
+
+    expect(moved(5)).toEqual(moved(5));
+    expect(moved(5)).not.toEqual(moved());
   });
 
   it('waits for the page to be shown before it starts', () => {

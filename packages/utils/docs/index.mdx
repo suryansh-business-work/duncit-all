@@ -67,6 +67,9 @@ exports:
   - 'burstSparks'
   - 'occasionScene'
   - 'occasionFrame'
+  - 'runOccasionCanvas'
+  - 'createPaintCache'
+  - 'paintOp'
   - 'fitScale'
   - 'fitSize'
   - 'PROFILE_MENU_ITEMS'
@@ -3910,6 +3913,13 @@ const scene = occasionScene(look, innerWidth, innerHeight); // seed swarms, plac
 const ops = occasionFrame(scene, seconds); // overlays → particles → fireworks → flyers → garland
 // ops: { op: 'mark' | 'art' | 'image' | 'dot' | 'radial' | 'linear', … } — a renderer paints them.
 ```
+
+On the web `runOccasionCanvas(canvas, look, options)` is that renderer: sized to the window (or its
+parent box with `contained`), at most 2x density, re-laid-out on resize, paused while the tab is
+hidden. `still` paints one frame (`stillAt` seconds in), `startAt` picks an animation up where it was
+paused, and the returned function releases every listener and frame. `paintOp(ctx, op, cache, width)`
+paints one operation, with a `createPaintCache()` that keeps parsed paths between frames. mWeb
+(`@duncit/ui`) and the websites (`@duncit/brand`) both draw with it.
 
 Shape and artwork names are a server enum too (`server/src/modules/crm/marketing/occasions`); a name
 this build does not know is skipped, never thrown on.

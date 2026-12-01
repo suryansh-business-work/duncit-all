@@ -5,6 +5,7 @@ export {
   reloadCaptcha,
   showCaptchaFailure,
 } from './dom';
+export { mountCaptcha } from './widget';
 export type {
   CaptchaChallenge,
   CaptchaErrorCode,

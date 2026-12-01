@@ -31,7 +31,8 @@ import { column } from './aggregates';
 
 /**
  * Analytics > Money > Revenue & Finance — what came in, what went back, what
- * Duncit kept and what it owes partners. Payments count by when they were
+ * Duncit earned and what it owes partners. GST is the government's, so it is
+ * never part of what Duncit earned. Payments count by when they were
  * made, refunds by when they were paid back, releases by when Finance
  * approved them and withdrawals by when they were transferred.
  */
@@ -43,8 +44,16 @@ const RELEASES = consoleLink('finance', '/payment-release');
 const WITHDRAWALS = consoleLink('finance', '/withdrawals');
 const POD_FINANCE = consoleLink('finance', '/pod-finance');
 
-const PURPOSES = ['POD', 'PRODUCT', 'GIFT_CARD', 'OTHER'] as const;
-const PAYOUT_PARTIES = ['DUNCIT', 'HOST_PAYMENT', 'VENUE_BILLING', 'CLUB_ADMIN', 'ECOMM_PAYMENT'] as const;
+const PURPOSES = ['POD', 'PRODUCT', 'PET_STORE', 'GIFT_CARD', 'OTHER'] as const;
+const PAYOUT_PARTIES = [
+  'HOST_PAYMENT',
+  'VENUE_BILLING',
+  'CLUB_ADMIN',
+  'DUNCIT',
+  'GOVT_GST',
+  'VENUE_RENTAL',
+  'ECOMM_PAYMENT',
+] as const;
 const OWED = ['releases_pending', 'wallet_balance', 'withdrawals_pending'] as const;
 const MONEY: AnalyticsFormat = 'CURRENCY';
 
@@ -107,6 +116,10 @@ function revenueTrends(window: AnalyticsWindow, days: Awaited<ReturnType<typeof 
   ];
 }
 
+/** The pet store is its own shop: its payments are PRODUCT ones, told apart by the channel they froze. */
+const purposeOf = (id: { target: string | null; shop: string | null }) =>
+  id.shop === 'PET_STORE' ? 'PET_STORE' : (id.target ?? 'OTHER');
+
 function moneyBreakdowns(
   mix: Awaited<ReturnType<typeof loadPaymentMix>>,
   current: RevenuePeriod,
@@ -116,10 +129,10 @@ function moneyBreakdowns(
   const purposes = new Map<string, number>();
   for (const row of mix) {
     add(methods, row._id.gateway ?? 'none', row.count);
-    add(purposes, row._id.target ?? 'OTHER', Math.round(row.amount));
+    add(purposes, purposeOf(row._id), Math.round(row.amount));
   }
-  // Duncit's cut sits beside the partners' releases, so one chart shows who the settled money went to.
-  const parties = new Map(current.byKind).set('DUNCIT', current.duncit);
+  // Duncit's own row and the GST sit beside the partners' releases, so one chart shows who the settled money went to.
+  const parties = new Map(current.byKind).set('DUNCIT', current.duncit).set('GOVT_GST', current.settled_gst);
   const owedSlices = OWED.map((key) => ({ key, label: null, value: owed[key] }));
   return [
     breakdown('fin_by_method', topSlices(methods, new Map()), { link: LOGS }),

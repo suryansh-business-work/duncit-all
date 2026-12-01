@@ -47,6 +47,64 @@ export const entityAnalyticsTypeDefs = /* GraphQL */ `
     APP_INSIGHTS_IOS
     "One Duncit website's traffic, read live from its GA4 property (Analytics > Google Analytics)."
     GOOGLE_ANALYTICS
+    "What venues sell beyond slots: rentals, food, offers, event requests and venue kits."
+    VENUE_SERVICES
+    "Commission offers, smart incentives and physical gift cards (Loyalty)."
+    INCENTIVES
+    "Pod challenges, their participants and the points ledger (Challenges console)."
+    CHALLENGES
+    "Gig jobs posted and the freelancers interested in them."
+    GIG_JOBS
+    "Ad requests: submitted, reviewed and live."
+    ADS
+    "Every lead type in the CRM, their quality and where they came from."
+    CRM_LEADS
+    "Calls, messages and reminders the CRM team works through."
+    CRM_OUTREACH
+    "Lead surveys, onboarding meetings and partner requests."
+    ONBOARDING
+    "Money going out: withdrawals, payouts and Send Money. Payroll is not included."
+    PAYOUTS
+    "What Duncit spends: the ledger, pod expenses and employee claims."
+    EXPENSES
+    "Whether payments go through: attempts, failures, webhooks and refunds."
+    PAYMENT_HEALTH
+    "Marketing campaigns on every channel."
+    CAMPAIGNS
+    "Connected social accounts: posts, direct messages, comments and followers."
+    SOCIAL
+    "What Marketing makes: reels, banners, media and occasions."
+    CONTENT_STUDIO
+    "Newsletter sign-ups, contact submissions and job applications from the websites."
+    WEBSITE_FORMS
+    "Learnings videos: who watches them and how far they get."
+    LEARNINGS
+    "Account deletions, account health, appeals, blocks and verification."
+    TRUST_SAFETY
+    "Headcount, joiners, leavers and leave, as counts. No pay or personal data."
+    HR
+    "Employee targets and how many are met."
+    STAFF_TARGETS
+    "AI usage limits: blocked requests, people near their limit and limit requests."
+    AI_LIMITS
+    "The Ask Duncit assistant: conversations, tool calls and refusals. Never any message text."
+    ASK_DUNCIT
+    "What people do through the Duncit MCP connectors."
+    MCP_USAGE
+    "Duncit Intel: indexed documents, sync runs, chats and approvals."
+    INTEL
+    "Speech Intelligence: transcription jobs and the audio they covered."
+    SPEECH
+    "Uploaded files: how many, how big, and where they are stored."
+    UPLOADS
+    "Background jobs, database backups and data clones."
+    BACKGROUND_JOBS
+    "Sign-ins, one-time codes and console security checks, as counts."
+    SIGN_IN_SECURITY
+    "Unit test runs recorded in the Tests console."
+    UNIT_TESTS
+    "Manual test cases and regression reports."
+    MANUAL_TESTS
   }
 
   "What kind of number a value is, so the console formats it."

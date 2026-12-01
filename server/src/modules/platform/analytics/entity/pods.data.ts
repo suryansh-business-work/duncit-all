@@ -35,6 +35,13 @@ export interface PodPeriod {
   returning_guests: number;
 }
 
+/** A cancelled spot on a free pod leaves the same date but is not a backout: no request, no attempt, no refund. */
+const backedOutIn = (from: Date, to: Date, scope: CityScope) => ({
+  backed_out_at: inRange(from, to),
+  spot_cancelled_at: null,
+  ...scope.pods,
+});
+
 /** Every booking made in the period, whatever became of it later. */
 const loadBookings = (from: Date, to: Date, scope: CityScope) =>
   PodMemberModel.find({ joined_at: inRange(from, to), ...scope.pods })
@@ -66,7 +73,7 @@ export async function loadPodPeriod(from: Date, to: Date, scope: CityScope = NO_
     // Created counts every pod made in the period, including ones cancelled since.
     PodModel.countDocuments({ created_at: inRange(from, to), ...scope.location }).setOptions({ includeDeleted: true }),
     PodModel.countDocuments({ deleted_at: inRange(from, to), ...scope.location }),
-    PodMemberModel.countDocuments({ backed_out_at: inRange(from, to), ...scope.pods }),
+    PodMemberModel.countDocuments(backedOutIn(from, to, scope)),
     PaymentModel.aggregate<SumRow>([
       { $match: { target_type: 'POD', status: 'SUCCESS', created_at: inRange(from, to), ...scope.pods } },
       { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } },
@@ -108,7 +115,7 @@ export async function loadPodDays(from: Date, to: Date, zone: string, scope: Cit
       { $group: { _id: dayKeyExpr('deleted_at', zone), value: { $sum: 1 } } },
     ]).option({ includeDeleted: true }),
     PodMemberModel.aggregate<DayRow>([
-      { $match: { backed_out_at: inRange(from, to), ...scope.pods } },
+      { $match: backedOutIn(from, to, scope) },
       { $group: { _id: dayKeyExpr('backed_out_at', zone), value: { $sum: 1 } } },
     ]),
     PaymentModel.aggregate<DayRow>([

@@ -35,6 +35,35 @@ import { appInsightsOverviewAnalytics } from './appInsightsOverview.analytics';
 import { appInsightsAndroidAnalytics } from './appInsightsAndroid.analytics';
 import { appInsightsIosAnalytics } from './appInsightsIos.analytics';
 import { googleAnalyticsAnalytics } from './googleAnalytics.analytics';
+import { venueServicesAnalytics } from './venueServices.analytics';
+import { incentivesAnalytics } from './incentives.analytics';
+import { challengesAnalytics } from './challenges.analytics';
+import { gigJobsAnalytics } from './gigJobs.analytics';
+import { adsAnalytics } from './ads.analytics';
+import { crmLeadsAnalytics } from './crmLeads.analytics';
+import { crmOutreachAnalytics } from './crmOutreach.analytics';
+import { onboardingAnalytics } from './onboarding.analytics';
+import { payoutsAnalytics } from './payouts.analytics';
+import { expensesAnalytics } from './expenses.analytics';
+import { paymentHealthAnalytics } from './paymentHealth.analytics';
+import { campaignsAnalytics } from './campaigns.analytics';
+import { socialAnalytics } from './social.analytics';
+import { contentStudioAnalytics } from './contentStudio.analytics';
+import { websiteFormsAnalytics } from './websiteForms.analytics';
+import { learningsAnalytics } from './learnings.analytics';
+import { trustSafetyAnalytics } from './trustSafety.analytics';
+import { hrAnalytics } from './hr.analytics';
+import { staffTargetsAnalytics } from './staffTargets.analytics';
+import { aiLimitsAnalytics } from './aiLimits.analytics';
+import { askDuncitAnalytics } from './askDuncit.analytics';
+import { mcpUsageAnalytics } from './mcpUsage.analytics';
+import { intelAnalytics } from './intel.analytics';
+import { speechAnalytics } from './speech.analytics';
+import { uploadsAnalytics } from './uploads.analytics';
+import { backgroundJobsAnalytics } from './backgroundJobs.analytics';
+import { signInSecurityAnalytics } from './signInSecurity.analytics';
+import { unitTestsAnalytics } from './unitTests.analytics';
+import { manualTestsAnalytics } from './manualTests.analytics';
 import type { Environment } from '@modules/ai/askBot/askBot.links';
 import { DEFAULT_WEBSITE } from '@modules/platform/googleAnalytics/googleAnalytics.model';
 import { analyticsTargetService } from '../goals/analyticsTarget.service';
@@ -81,6 +110,35 @@ const LOADERS: Record<
   APP_INSIGHTS_ANDROID: appInsightsAndroidAnalytics,
   APP_INSIGHTS_IOS: appInsightsIosAnalytics,
   GOOGLE_ANALYTICS: googleAnalyticsAnalytics,
+  VENUE_SERVICES: venueServicesAnalytics,
+  INCENTIVES: incentivesAnalytics,
+  CHALLENGES: challengesAnalytics,
+  GIG_JOBS: gigJobsAnalytics,
+  ADS: adsAnalytics,
+  CRM_LEADS: crmLeadsAnalytics,
+  CRM_OUTREACH: crmOutreachAnalytics,
+  ONBOARDING: onboardingAnalytics,
+  PAYOUTS: payoutsAnalytics,
+  EXPENSES: expensesAnalytics,
+  PAYMENT_HEALTH: paymentHealthAnalytics,
+  CAMPAIGNS: campaignsAnalytics,
+  SOCIAL: socialAnalytics,
+  CONTENT_STUDIO: contentStudioAnalytics,
+  WEBSITE_FORMS: websiteFormsAnalytics,
+  LEARNINGS: learningsAnalytics,
+  TRUST_SAFETY: trustSafetyAnalytics,
+  HR: hrAnalytics,
+  STAFF_TARGETS: staffTargetsAnalytics,
+  AI_LIMITS: aiLimitsAnalytics,
+  ASK_DUNCIT: askDuncitAnalytics,
+  MCP_USAGE: mcpUsageAnalytics,
+  INTEL: intelAnalytics,
+  SPEECH: speechAnalytics,
+  UPLOADS: uploadsAnalytics,
+  BACKGROUND_JOBS: backgroundJobsAnalytics,
+  SIGN_IN_SECURITY: signInSecurityAnalytics,
+  UNIT_TESTS: unitTestsAnalytics,
+  MANUAL_TESTS: manualTestsAnalytics,
 };
 
 /**
@@ -91,7 +149,7 @@ const LOADERS: Record<
  */
 const PAGE_LINKS: Partial<Record<AnalyticsEntity, ConsoleLink>> = {
   USERS: consoleLink('admin', '/users'),
-  PODS: consoleLink('admin', '/pods'),
+  PODS: consoleLink('pods', '/pods'),
   CLUBS: consoleLink('clubs', '/clubs'),
   CLUB_ADMINS: consoleLink('club-admins', '/club-admins'),
   HOSTS: consoleLink('hosts', '/hosts'),
@@ -100,6 +158,7 @@ const PAGE_LINKS: Partial<Record<AnalyticsEntity, ConsoleLink>> = {
   STRESS_TESTS: consoleLink('tests', '/stress-testing/runs'),
   E2E_TESTS: consoleLink('tests', '/e2e/runs'),
   PET_STORE: consoleLink('ecomm-portal', '/'),
+  PRODUCT: consoleLink('analytics', '/product/users'),
 };
 
 /** The pages whose every number can be narrowed to one city (see city.ts). */

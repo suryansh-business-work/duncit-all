@@ -1,4 +1,6 @@
 import { appDate, appDateTime } from '@utils/app-time';
+import { chunks } from '@utils/chunks';
+import { inSequence } from '@utils/in-sequence';
 import { entityAnalyticsService } from '../entity/entityAnalytics.service';
 import type { AnalyticsEntity, AnalyticsLeaderboard } from '../entity/shapes';
 import { ANALYTICS_ENTITIES, ANALYTICS_MAIL_PAGES, analyticsConsoleUrl } from './analyticsMail.pages';
@@ -70,6 +72,8 @@ interface ReportInput {
 
 const RANKING_ROWS = 10;
 const DAY_MS = 86_400_000;
+/** Each dashboard runs several queries, so a report of every one of them is read a few at a time. */
+const DASHBOARDS_AT_ONCE = 6;
 
 function tableOf(board: AnalyticsLeaderboard, input: ReportInput): ReportTable {
   return {
@@ -113,7 +117,10 @@ async function sectionFor(entity: AnalyticsEntity, input: ReportInput): Promise<
 export async function buildReport(input: ReportInput): Promise<AnalyticsReport> {
   const chosen = new Set(input.pages);
   const ordered = ANALYTICS_ENTITIES.filter((entity) => chosen.has(entity));
-  const sections = await Promise.all(ordered.map((entity) => sectionFor(entity, input)));
+  const batches = await inSequence(chunks(ordered, DASHBOARDS_AT_ONCE), (batch) =>
+    Promise.all(batch.map((entity) => sectionFor(entity, input)))
+  );
+  const sections = batches.flat();
   const from = new Date(input.now.getTime() - input.days * DAY_MS);
   return {
     title: input.title,

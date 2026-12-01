@@ -18,7 +18,7 @@ import {
   type EntityAnalyticsSections,
 } from './shapes';
 import { dayTotals, seriesFromDays, type AnalyticsWindow } from './window';
-import { filingOf, firstOrderByEmail, loadStoreOrders, type StoreOrderRow } from './petStore.data';
+import { filingOf, firstOrderByEmail, loadStoreOrders, type ProductFiling, type StoreOrderRow } from './petStore.data';
 
 /**
  * The Pet Store page of the Analytics console: sales, customers, what sells and
@@ -152,10 +152,10 @@ function revenueBy(rows: StoreOrderRow[], keysOf: (productId: string) => string[
   return totals;
 }
 
-async function breakdownsOf(cur: StoreOrderRow[], window: AnalyticsWindow) {
+type Filing = Awaited<ReturnType<typeof filingOf>>;
+
+function breakdownsOf(cur: StoreOrderRow[], window: AnalyticsWindow, { filing, petNames, categoryNames }: Filing) {
   const live = cur.filter((r) => !r.cancelled);
-  const productIds = [...new Set(live.flatMap((r) => r.lines.map((l) => l.product_id)))];
-  const { filing, petNames, categoryNames } = await filingOf(productIds);
   const brandNames = new Map([...filing.values()].map((f) => [f.brand, f.brandName]));
   const cities = tally(cur.map((r) => r.city).filter(Boolean));
   const cityNames = new Map([...cities.keys()].map((c) => [c, c]));
@@ -184,10 +184,11 @@ async function breakdownsOf(cur: StoreOrderRow[], window: AnalyticsWindow) {
   ];
 }
 
-function topProducts(cur: StoreOrderRow[]) {
+/** Best sellers of the store's own catalogue, as its console ranks them; an order from before it carries other ids. */
+function topProducts(cur: StoreOrderRow[], filing: ReadonlyMap<string, ProductFiling>) {
   const byProduct = new Map<string, { name: string; units: number; revenue: number }>();
   for (const row of cur.filter((r) => !r.cancelled)) {
-    for (const line of row.lines) {
+    for (const line of row.lines.filter((l) => filing.has(l.product_id))) {
       const entry = byProduct.get(line.product_id) ?? { name: line.name, units: 0, revenue: 0 };
       entry.units += line.qty;
       entry.revenue += line.gross;
@@ -216,10 +217,12 @@ export async function petStoreAnalytics(window: AnalyticsWindow): Promise<Entity
     now: newBuyers(firsts, window.from, window.to),
     before: newBuyers(firsts, window.prevFrom, window.prevTo),
   };
+  const sold = cur.filter((o) => !o.cancelled).flatMap((o) => o.lines.map((line) => line.product_id));
+  const filed = await filingOf([...new Set(sold)]);
   return {
     kpis: kpisOf(statsOf(cur), statsOf(prev), fresh, live),
     trends: trendsOf(cur, firsts, window),
-    breakdowns: await breakdownsOf(cur, window),
-    leaderboard: cur.length > 0 ? topProducts(cur) : null,
+    breakdowns: breakdownsOf(cur, window, filed),
+    leaderboard: cur.length > 0 ? topProducts(cur, filed.filing) : null,
   };
 }

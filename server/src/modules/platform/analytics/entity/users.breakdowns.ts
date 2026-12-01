@@ -1,16 +1,18 @@
 import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
+import { USER_PLATFORMS } from '@modules/access/user/user.activity';
 import { AppEventModel } from '../appEvent.model';
 import { inRange, type AnalyticsWindow } from './window';
 import { locationNames } from './lookups';
 import { LIVE_USERS, byMembersOf, usersIn, type UserPlace } from './users.data';
-import { bandSlices, breakdown, fixedSlices, topSlices, type AnalyticsBreakdown, type Band } from './shapes';
+import { bandSlices, breakdown, countMap, fixedSlices, topSlices, type AnalyticsBreakdown, type Band } from './shapes';
 
 /** The Users page's charts: who the members are, and how they use the app. */
 
 const GENDERS = ['FEMALE', 'MALE', 'OTHER', 'none'] as const;
 const PET_OWNER = ['yes', 'no', 'none'] as const;
-const SIGN_IN = ['GOOGLE', 'EMAIL', 'OTP', 'none'] as const;
+const SIGN_IN = ['GOOGLE', 'APPLE', 'TRUECALLER', 'EMAIL', 'OTP', 'none'] as const;
+const PLATFORMS = [...USER_PLATFORMS, 'none'] as const;
 const AGES = ['age_under_18', 'age_18_24', 'age_25_34', 'age_35_44', 'age_45_54', 'age_55_plus', 'none'] as const;
 
 /** How many different days a member was seen in the period. */
@@ -88,6 +90,16 @@ async function ageBands(place: UserPlace | null): Promise<Map<string, number>> {
   return counts;
 }
 
+/** Live members by every platform they have used Duncit from; 'none' until one is recorded. Two platforms count in both. */
+async function platformsUsed(place: UserPlace | null): Promise<Map<string, number>> {
+  const rows = await UserModel.aggregate<{ _id: string; count: number }>([
+    { $match: { ...LIVE_USERS, ...usersIn(place) } },
+    { $unwind: { path: '$activity.platforms', preserveNullAndEmptyArrays: true } },
+    { $group: { _id: { $ifNull: ['$activity.platforms', 'none'] }, count: { $sum: 1 } } },
+  ]);
+  return countMap(rows);
+}
+
 /** The screens people opened most in the period, by route (or path when no route was sent). */
 async function topScreens(window: AnalyticsWindow, place: UserPlace | null) {
   const placed = place ? byMembersOf(place) : {};
@@ -106,12 +118,13 @@ export async function userBreakdowns(
   activeDays: ReadonlyMap<string, number>,
   place: UserPlace | null = null
 ): Promise<AnalyticsBreakdown[]> {
-  const [cities, genders, pets, locales, signIns, ages, screens] = await Promise.all([
+  const [cities, genders, pets, locales, signIns, platforms, ages, screens] = await Promise.all([
     groupLive('profile.selected_location_id', place),
     groupLive('profile.gender', place),
     groupLive('profile.is_pet_owner', place),
     groupLive('profile.locale', place),
     groupLive('auth.last_login_provider', place),
+    platformsUsed(place),
     ageBands(place),
     topScreens(window, place),
   ]);
@@ -126,5 +139,6 @@ export async function userBreakdowns(
     breakdown('pet_owners', fixedSlices(PET_OWNER, rekey(pets, petKey)), allTime),
     breakdown('user_language', topSlices(locales, new Map()), allTime),
     breakdown('sign_in_method', fixedSlices(SIGN_IN, signIns), allTime),
+    breakdown('user_platforms', fixedSlices(PLATFORMS, platforms), allTime),
   ];
 }

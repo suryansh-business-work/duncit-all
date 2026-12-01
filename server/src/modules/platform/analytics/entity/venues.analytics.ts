@@ -40,14 +40,14 @@ import {
  */
 
 const VENUES = consoleLink('venues', '/venues');
-const PODS = consoleLink('admin', '/pods');
-// Every venue answer is a row in the pod audit trail, which Pod Monitoring lists.
-const ANSWERS = consoleLink('admin', '/pod-monitoring');
+const PODS = consoleLink('pods', '/pods');
+// Every answer to a slot request is a row in the pod audit trail, which Pod Monitoring lists.
+const ANSWERS = consoleLink('pods', '/pod-monitoring');
 
 const VENUE_STATUSES = ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED'] as const;
-const OUTCOMES: readonly RequestOutcome[] = ['APPROVED', 'DECLINED', 'EXPIRED'];
+const OUTCOMES: readonly RequestOutcome[] = ['APPROVED', 'DECLINED', 'HOST_DECLINED', 'EXPIRED'];
 const SLOT_STATUSES = ['AVAILABLE', 'PENDING', 'BOOKED', 'BLOCKED'] as const;
-const TURNED_DOWN = new Set<RequestOutcome>(['DECLINED', 'EXPIRED']);
+const TURNED_DOWN = new Set<RequestOutcome>(['DECLINED', 'HOST_DECLINED', 'EXPIRED']);
 
 interface KpiInput {
   venues: readonly VenueRow[];

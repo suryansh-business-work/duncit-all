@@ -2,7 +2,7 @@ import { OpenAiUsageLogModel } from '@modules/ai/openaiUsage/openaiUsage.model';
 import type { OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { MediaScanLogModel } from '@modules/ai/aiMonitoring/aiMonitoring.model';
 import { inRange, type AnalyticsWindow } from './window';
-import { perDay, tallyOf, type PeriodDayKey, type Tally } from './aggregates';
+import { named, perDay, tallyOf, whenTrue, type PeriodDayKey, type Tally } from './aggregates';
 
 /**
  * What the AI usage analytics page reads: the OpenAI call log (one row per
@@ -21,10 +21,7 @@ const AGENT_TASK: OpenAiTaskKey = 'agent.console';
  */
 const CENTS = { $multiply: ['$cost_usd', 100] };
 const ANSWERED = { $eq: ['$status', 'SUCCESS'] };
-const whenTrue = (condition: object, value: number | string) => ({ $sum: { $cond: [condition, value, 0] } });
-
-/** A blank field is one bucket, "not recorded", rather than a nameless slice. */
-const named = (field: string) => ({ $cond: [{ $eq: [{ $ifNull: [field, ''] }, ''] }, 'none', field] });
+const NO_TOKENS = { $lte: [{ $ifNull: ['$total_tokens', 0] }, 0] };
 
 export interface UsageDayRow {
   _id: PeriodDayKey;
@@ -38,7 +35,11 @@ export interface UsageDayRow {
   answer_ms: number;
   ask_bot: number;
   agent: number;
-  /** Answered calls on a model with no rate — counted at zero, so the spend beside them is short. */
+  /**
+   * Answered calls whose cost is unknown and counted at zero, so the spend
+   * beside them is short: a model with no rate, or a call that records no tokens
+   * because it is billed by the minute or the character (voice).
+   */
   unpriced: number;
 }
 
@@ -53,7 +54,7 @@ export const loadUsageDays = (window: AnalyticsWindow) =>
       answer_ms: whenTrue(ANSWERED, '$duration_ms'),
       ask_bot: whenTrue({ $eq: ['$task', ASK_BOT_TASK] }, 1),
       agent: whenTrue({ $eq: ['$task', AGENT_TASK] }, 1),
-      unpriced: whenTrue({ $and: [ANSWERED, { $ne: ['$priced', true] }] }, 1),
+      unpriced: whenTrue({ $and: [ANSWERED, { $or: [{ $ne: ['$priced', true] }, NO_TOKENS] }] }, 1),
     })
   );
 

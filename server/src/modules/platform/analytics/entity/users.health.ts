@@ -4,7 +4,7 @@ import { USER_DATA_ISSUES } from '@modules/access/user/user.data-issues';
 import { countDataIssues } from '@modules/access/user/user.data-issues.query';
 import { ActiveUserPingModel } from '../activeUser.model';
 import { consoleLink } from './links';
-import { byMembersOf, usersIn, type UserPlace } from './users.data';
+import { LIVE_USERS, byMembersOf, usersIn, type UserPlace } from './users.data';
 import { breakdown, fixedSlices, kpi, type AnalyticsBreakdown, type AnalyticsKpi, type AnalyticsLeaderboard } from './shapes';
 
 /**
@@ -42,8 +42,10 @@ const LAST_SEEN_BANDS = [
   { key: 'seen_31_90', max: LAST_SEEN_DAYS },
 ] as const;
 
+type SeenScope = { from: string; place: UserPlace | null } | { ids: Types.ObjectId[] };
+
 /** The latest ping day per signed-in account — every one (of the place) seen since `from`, or just `ids`, ever. */
-async function lastPingDays(scope: { from: string; place: UserPlace | null } | { ids: Types.ObjectId[] }) {
+function lastPingDays(scope: SeenScope) {
   const match =
     'from' in scope ? { date_ymd: { $gte: scope.from }, ...byMembersOf(scope.place) } : { user_id: { $in: scope.ids } };
   return ActiveUserPingModel.aggregate<{ _id: Types.ObjectId; day: string }>([
@@ -52,17 +54,41 @@ async function lastPingDays(scope: { from: string; place: UserPlace | null } | {
   ]);
 }
 
+/** The day of each account's Last Activity, as Admin > Users lists it. */
+async function lastActivityDays(scope: SeenScope) {
+  const match =
+    'from' in scope
+      ? { ...LIVE_USERS, ...usersIn(scope.place), 'activity.last_at': { $gte: new Date(`${scope.from}T00:00:00.000Z`) } }
+      : { _id: { $in: scope.ids }, 'activity.last_at': { $type: 'date' } };
+  const users = await UserModel.find(match)
+    .select('activity.last_at')
+    .lean<Array<{ _id: Types.ObjectId; activity: { last_at: Date } }>>();
+  return users.map((user) => ({ _id: user._id, day: user.activity.last_at.toISOString().slice(0, 10) }));
+}
+
+/** The last day each account was seen: its Last Activity or its latest ping, whichever is later. Pings reach further back. */
+async function lastSeenDays(scope: SeenScope): Promise<Map<string, string>> {
+  const [pings, activity] = await Promise.all([lastPingDays(scope), lastActivityDays(scope)]);
+  const days = new Map<string, string>();
+  for (const row of [...pings, ...activity]) {
+    const id = row._id.toHexString();
+    const known = days.get(id);
+    if (!known || row.day > known) days.set(id, row.day);
+  }
+  return days;
+}
+
 /**
  * When every live member was last seen — today, this week, this month, this
- * quarter, or longer ago (never included). Read over the last 90 days of pings
- * only: anything older lands in the last band either way.
+ * quarter, or longer ago (never included). Read over the last 90 days only:
+ * anything older lands in the last band either way.
  */
 export async function lastSeenBreakdown(liveTotal: number, place: UserPlace | null = null): Promise<AnalyticsBreakdown> {
   const since = new Date(Date.now() - LAST_SEEN_DAYS * DAY_MS).toISOString().slice(0, 10);
-  const rows = await lastPingDays({ from: since, place });
+  const seenDays = await lastSeenDays({ from: since, place });
   const counts = new Map<string, number>();
-  for (const row of rows) {
-    const days = daysSince(row.day);
+  for (const day of seenDays.values()) {
+    const days = daysSince(day);
     const band = LAST_SEEN_BANDS.find((b) => days <= b.max);
     if (band) counts.set(band.key, (counts.get(band.key) ?? 0) + 1);
   }
@@ -80,7 +106,7 @@ export async function mostActiveMembers(activeDays: ReadonlyMap<string, number>)
     UserModel.find({ _id: { $in: ids } })
       .select('profile.first_name profile.last_name')
       .lean<Array<{ _id: Types.ObjectId; profile?: { first_name?: string; last_name?: string } }>>(),
-    ids.length ? lastPingDays({ ids }) : [],
+    ids.length ? lastSeenDays({ ids }) : new Map<string, string>(),
   ]);
   const names = new Map(
     users.map((u) => {
@@ -89,7 +115,6 @@ export async function mostActiveMembers(activeDays: ReadonlyMap<string, number>)
       return [id, name || id] as const;
     })
   );
-  const last = new Map(lastDays.map((row) => [row._id.toHexString(), row.day]));
   return {
     key: 'most_active_members',
     columns: [
@@ -97,7 +122,7 @@ export async function mostActiveMembers(activeDays: ReadonlyMap<string, number>)
       { key: 'days_since_seen', format: 'DAYS' },
     ],
     rows: top.map(([id, days]) => {
-      const day = last.get(id);
+      const day = lastDays.get(id);
       return {
         id,
         name: names.get(id) ?? id,

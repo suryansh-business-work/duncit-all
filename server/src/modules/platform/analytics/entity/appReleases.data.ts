@@ -1,26 +1,30 @@
 import {
   AppBuildModel,
+  type AppBuildApp,
   type AppBuildEnv,
   type AppBuildPlatform,
   type AppBuildStatus,
   type AppBuildTrigger,
+  type IAppBuildAppStoreRelease,
   type IAppBuildPlayRelease,
 } from '@modules/platform/appBuild/appBuild.model';
+import { appFilter, appOf } from '@modules/platform/appBuild/appBuild.apps';
 import { BrandingModel } from '@modules/platform/settings/settings.model';
 import { TelemetryLogModel } from '@modules/platform/telemetry/telemetry.model';
 import { dayKeyExpr, inEitherPeriod, inRange, type AnalyticsWindow } from './window';
 import { average, pct, type AnalyticsLeaderboard } from './shapes';
 
 /**
- * What the App releases analytics page reads: the build rows Tech > App Builds
- * records for every Android and iOS build, the Google Play pushes made from
- * them, the version Admin > Branding says is current, and the native app's
- * error logs by the app version that wrote them.
+ * What the App releases analytics page reads: the build rows Tech > Mobile
+ * Applications records for every Android and iOS build, the pushes to Google
+ * Play and the App Store made from them, the version Admin > Branding says is
+ * current, and the native app's error logs by the app version that wrote them.
  *
- * Neither the active-user pings nor the app events carry an app version or a
- * platform, so "who is on an old version" is answered from error logs — the
- * only record that names the version a device runs.
+ * Duncit CRM is built from the same workflows and has versions and stores of
+ * its own, so everything but the count of its builds is the member app's.
  */
+
+const MEMBER_APP = appFilter('DUNCIT');
 
 export const PLATFORMS: AppBuildPlatform[] = ['ANDROID', 'IOS'];
 
@@ -31,17 +35,22 @@ export interface BuildRow {
   duration_seconds: number | null;
   trigger_source: AppBuildTrigger;
   app_env: AppBuildEnv;
-  // Absent on rows written before builds could be pushed to Google Play.
+  // Absent on rows from before the CRM app existed, every one the member app's.
+  app?: AppBuildApp;
+  // Absent on rows written before builds could be pushed to a store.
   play_releases?: Array<Pick<IAppBuildPlayRelease, 'status'>>;
+  app_store_releases?: Array<Pick<IAppBuildAppStoreRelease, 'status'>>;
   created_at: Date;
 }
 
 /** Builds started in a period. Naming both platforms lets the platform + created_at index serve the range. */
 export const loadBuilds = (from: Date, to: Date) =>
   AppBuildModel.find({ platform: { $in: PLATFORMS }, created_at: inRange(from, to) })
-    .select('platform status version duration_seconds trigger_source app_env play_releases.status created_at')
+    .select('platform status version duration_seconds trigger_source app_env app play_releases.status app_store_releases.status created_at')
     .sort({ created_at: 1 })
     .lean<BuildRow[]>();
+
+export const onApp = (rows: readonly BuildRow[], app: AppBuildApp) => rows.filter((row) => appOf(row.app) === app);
 
 const FINISHED = new Set<AppBuildStatus>(['SUCCESS', 'FAILED']);
 
@@ -75,22 +84,19 @@ export interface ReleaseDay {
   count: number;
 }
 
-/**
- * Google Play pushes that went through, by the day they finished. Only Play
- * pushes are recorded on a build, so App Store deliveries are not counted.
- */
-export function releaseDays(window: AnalyticsWindow) {
-  const finished = inEitherPeriod('play_releases.finished_at', window);
+/** The member app's pushes to one store that went through, by the day they finished. */
+export function releaseDays(window: AnalyticsWindow, store: 'play_releases' | 'app_store_releases') {
+  const finished = inEitherPeriod(`${store}.finished_at`, window);
   return AppBuildModel.aggregate<ReleaseDay>([
-    { $match: finished },
-    { $unwind: '$play_releases' },
-    { $match: { ...finished, 'play_releases.status': 'RELEASED' } },
+    { $match: { ...MEMBER_APP, ...finished } },
+    { $unwind: `$${store}` },
+    { $match: { ...finished, [`${store}.status`]: 'RELEASED' } },
     {
       $group: {
         _id: {
-          day: dayKeyExpr('play_releases.finished_at', window.zone),
-          track: '$play_releases.track',
-          period: { $cond: [{ $gte: ['$play_releases.finished_at', window.from] }, 'now', 'before'] },
+          day: dayKeyExpr(`${store}.finished_at`, window.zone),
+          track: `$${store}.track`,
+          period: { $cond: [{ $gte: [`$${store}.finished_at`, window.from] }, 'now', 'before'] },
         },
         count: { $sum: 1 },
       },
@@ -100,9 +106,9 @@ export function releaseDays(window: AnalyticsWindow) {
 
 /**
  * How far the version Admin > Branding calls latest has got: successful builds
- * of it, and how many of those reached Google Play. The version moves on every
+ * of it, and how many of those reached a store. The version moves on every
  * deploy (synced from app.json) while a store build ships separately, so these
- * say whether what is deployed has reached the store yet. Null when no version
+ * say whether what is deployed has reached the stores yet. Null when no version
  * is set.
  */
 export async function latestVersion() {
@@ -110,11 +116,19 @@ export async function latestVersion() {
   const version = branding?.app_latest_version?.trim() ?? '';
   if (!version) return null;
   const [builds, released] = await Promise.all([
-    AppBuildModel.countDocuments({ version, status: 'SUCCESS' }),
-    AppBuildModel.countDocuments({ version, play_releases: { $elemMatch: { status: 'RELEASED' } } }),
+    AppBuildModel.countDocuments({ ...MEMBER_APP, version, status: 'SUCCESS' }),
+    AppBuildModel.countDocuments({
+      ...MEMBER_APP,
+      version,
+      $or: [{ 'play_releases.status': 'RELEASED' }, { 'app_store_releases.status': 'RELEASED' }],
+    }),
   ]);
   return { builds, released };
 }
+
+/** Whether a build reached Google Play, TestFlight or the App Store. */
+const reachedStore = (row: BuildRow) =>
+  [...(row.play_releases ?? []), ...(row.app_store_releases ?? [])].some((push) => push.status === 'RELEASED');
 
 /** Native builds report themselves as `mobileApp` or `mobileApp:<os>`. */
 const NATIVE_SOURCE = /^mobileApp/;
@@ -166,7 +180,7 @@ export function versionLeaderboard(rows: readonly BuildRow[], errors: ReadonlyMa
     ],
     rows: versions.map((version) => {
       const own = rows.filter((row) => row.version === version);
-      const released = own.filter((row) => row.play_releases?.some((push) => push.status === 'RELEASED'));
+      const released = own.filter(reachedStore);
       return {
         id: version,
         name: version,

@@ -50,16 +50,19 @@ const QUALITIES = ['SECURITY', 'RELIABILITY', 'MAINTAINABILITY'] as const;
 const SEVERITIES = ['BLOCKER', 'HIGH', 'MEDIUM', 'LOW', 'INFO'] as const;
 const TOP = 10;
 
-/** One tile per metric the scan measured; a metric it did not is left out, never shown as zero. */
+/**
+ * One tile per metric the scan measured; a metric it did not is left out, never shown as zero.
+ * A standing value is compared with the one standing when the comparison period ended.
+ */
 function metricKpis(
   now: ReadonlyMap<string, number>,
   history: ReadonlyMap<string, HistoryPoint[]>,
-  from: Date
+  comparedAt: Date
 ): AnalyticsKpi[] {
   return TILES.flatMap((tile) => {
     const value = now.get(tile.metric);
     if (value === undefined) return [];
-    const previous = valueAt(history.get(tile.metric), from);
+    const previous = valueAt(history.get(tile.metric), comparedAt);
     return [kpi(tile.key, value, previous, { format: tile.format, higherIsBetter: tile.higherIsBetter })];
   });
 }
@@ -107,7 +110,7 @@ export async function sonarAnalytics(window: AnalyticsWindow): Promise<EntityAna
 
   const sections: EntityAnalyticsSections = {
     kpis: [
-      ...metricKpis(now, history, window.from),
+      ...metricKpis(now, history, window.prevTo),
       kpi('sonar_gate_failing', failing, null, { higherIsBetter: false }),
     ],
     trends: [

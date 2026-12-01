@@ -162,9 +162,9 @@ function absoluteImage(raw: string | null, page: URL): string | null {
 /** What the page's `<title>` says, null when it has none. */
 function titleOf(html: string): string | null {
   for (const { end } of openTags(html, TITLE_START)) {
-    const text = new RegExp(TITLE_TEXT);
-    text.lastIndex = end;
-    const title = text.exec(html)?.[1]?.trim();
+    // Sticky: read from where this tag ends, set before every read.
+    TITLE_TEXT.lastIndex = end;
+    const title = TITLE_TEXT.exec(html)?.[1]?.trim();
     if (title !== undefined) return title;
   }
   return null;

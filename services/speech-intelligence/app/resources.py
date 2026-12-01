@@ -12,6 +12,10 @@ import psutil
 from .config import RuntimeConfig
 
 MEGABYTE = 1024 * 1024
+CGROUP_LIMIT = Path("/sys/fs/cgroup/memory.max")
+# Left alone when a model is loaded only to be tested.
+HOST_RESERVE_MB = 2048
+CONTAINER_RESERVE_MB = 512
 
 
 @dataclass(frozen=True)
@@ -71,6 +75,22 @@ def snapshot(data_dir: Path) -> Snapshot:
         disk_free_mb=round(disk.free / MEGABYTE),
         disk_percent=disk.percent,
     )
+
+
+def container_limit_mb(path: Path = CGROUP_LIMIT) -> int | None:
+    """The memory this container may use; None when it has no limit or runs outside one."""
+    try:
+        return int(path.read_text("utf-8").strip()) // MEGABYTE
+    except (OSError, ValueError):
+        return None
+
+
+def memory_room_mb(state: Snapshot, limit_mb: int | None) -> int:
+    """What one more model may take: inside the container's limit, and leaving the host its reserve."""
+    on_host = state.memory_available_mb - HOST_RESERVE_MB
+    if limit_mb is None:
+        return on_host
+    return min(on_host, limit_mb - CONTAINER_RESERVE_MB - state.process_memory_mb)
 
 
 def pressure_of(state: Snapshot, config: RuntimeConfig) -> str:

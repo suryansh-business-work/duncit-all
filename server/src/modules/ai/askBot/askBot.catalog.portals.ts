@@ -100,6 +100,8 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
     description: 'Whether the self-hosted speech-to-text service is working, its active model, recordings and minutes processed, failures, queue length and the paid API cost avoided.' },
   { surface: 'tech', path: '/speech/studio', label: 'Transcription Studio', group: 'Speech Intelligence',
     description: 'Upload an audio or video file, transcribe it in Hindi, English or Hinglish, play it beside the transcript, correct it, export TXT, JSON, SRT or VTT, and read the conversation analysis.' },
+  { surface: 'tech', path: '/speech/live', label: 'Live Test', group: 'Speech Intelligence',
+    description: 'Speak into the microphone and read what one or all of the downloaded Whisper models hear as you speak, side by side, with their speed and confidence. Nothing is kept.' },
   { surface: 'tech', path: '/speech/models', label: 'Model Management', group: 'Speech Intelligence',
     description: 'Download, activate, benchmark or remove Whisper models.' },
   { surface: 'tech', path: '/speech/jobs', label: 'Job Queue', group: 'Speech Intelligence',

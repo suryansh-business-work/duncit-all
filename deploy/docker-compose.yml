@@ -559,8 +559,9 @@ services:
       - /opt/duncit/whisper-models:/models
     cpus: 4.0
     cpu_shares: 256
-    mem_limit: 4g
-    memswap_limit: 4g
+    # Room for the largest model beside the active one while somebody tests it (Tech > Live Test).
+    mem_limit: 8g
+    memswap_limit: 8g
     # Long enough to stop between two lines of a recording and answer what is asked.
     stop_grace_period: 45s
 

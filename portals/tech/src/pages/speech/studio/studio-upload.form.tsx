@@ -7,7 +7,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfSelect, RhfSwitch } from '@duncit/forms';
 import { formatBytes } from '@duncit/media-picker';
-import type { Translate } from '../shared';
+import { languageLabel } from '../shared';
 import { ACCEPT, EMPTY, LANGUAGES, makeStudioSchema, MODELS, TASKS, type StudioDraft, type StudioValues } from './studio-upload.types';
 
 interface Props {
@@ -16,11 +16,6 @@ interface Props {
   /** 0 to 100 while the file is on its way; null when nothing is. */
   progress: number | null;
   onSubmit: (values: StudioValues) => void;
-}
-
-function languageLabel(language: string, t: Translate): string {
-  const labels: Record<string, string> = { auto: t('speech.studio.languageAuto'), hinglish: t('speech.studio.languageHinglish'), hi: t('speech.studio.languageHi'), en: t('speech.studio.languageEn') };
-  return labels[language];
 }
 
 const HALF = { xs: 12, sm: 6, lg: 4 } as const;

@@ -100,6 +100,8 @@ class JobManager:
         self.totals = Totals()
         self.events: deque[dict[str, Any]] = deque(maxlen=MAX_EVENTS)
         self.deferred = ""
+        # Called every minute, for whoever else holds something idle.
+        self.on_sweep: Callable[[], None] = lambda: None
         for folder in (self.inbox, self.results):
             folder.mkdir(parents=True, exist_ok=True)
 
@@ -363,3 +365,4 @@ class JobManager:
         while not self._stopping.wait(60):
             self.purge()
             self._engine.unload_if_idle(self._configs.current.idle_unload_minutes)
+            self.on_sweep()

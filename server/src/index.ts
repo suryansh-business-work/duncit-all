@@ -126,6 +126,7 @@ import { buildMcpRouter } from '@microservices/mcp/http/mcp.router';
 import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.session';
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
+import { buildSpeechLiveRouter } from '@modules/ai/speech/live/speech.live.router';
 import { startIntelSync } from '@modules/ai/intel/sync/intelSync.queue';
 import { startWorkflows } from '@modules/ai/workflow/engine/dispatch';
 import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
@@ -1196,6 +1197,9 @@ async function bootstrap() {
 
   // Duncit Intel's binary routes: file upload/download, voice, GitHub webhook.
   app.use('/intel', buildIntelRouter());
+
+  // Tech > Speech Intelligence > Live Test: the microphone, in pieces.
+  app.use('/speech', buildSpeechLiveRouter());
 
   // Branded notice at the API root instead of Express's default "Cannot GET /".
   app.get('/', (_req, res) => res.type('html').send(LANDING_HTML));

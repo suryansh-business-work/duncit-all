@@ -16,6 +16,12 @@ whisper:8000 (this service)    FFmpeg → pieces cut at silence → Faster-Whisp
   fenced to local files and a list of containers.
 - Two lanes: recordings wait while the machine is busy; a voice message never does.
 - Settings arrive from the Tech portal (`PUT /v1/config`) and survive a restart.
+- Live test (`POST /v1/models/{name}/live`, Tech > Speech Intelligence > Live Test): up to
+  30 seconds of raw 16 kHz 16-bit mono sound in, what that model heard out, nothing kept.
+  The active model is the one already loaded; any other downloaded one is held beside it
+  while there is memory for both, gives way to real work, and is dropped after two idle
+  minutes. One piece is read at a time. The container's 8 GB limit is what lets the largest
+  model be tested beside the active one.
 - The first key is made on the host by the deploy (`whisper.env`); the server then
   replaces it with its own. Only hashes are stored.
 

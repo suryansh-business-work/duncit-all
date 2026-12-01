@@ -189,6 +189,7 @@ export const appConfig = {
       children: [
         { label: 'Overview', labelKey: 'speech.nav.overview', to: '/speech', icon: 'dashboard' },
         { label: 'Transcription Studio', labelKey: 'speech.nav.studio', to: '/speech/studio', icon: 'hearing' },
+        { label: 'Live Test', labelKey: 'speech.nav.live', to: '/speech/live', icon: 'speed' },
         { label: 'Model Management', labelKey: 'speech.nav.models', to: '/speech/models', icon: 'widgets' },
         { label: 'Job Queue', labelKey: 'speech.nav.jobs', to: '/speech/jobs', icon: 'article' },
         { label: 'Provider Integrations', labelKey: 'speech.nav.integrations', to: '/speech/integrations', icon: 'hub' },

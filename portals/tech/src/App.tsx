@@ -38,6 +38,7 @@ import Msg91MovedPage from './pages/moved/Msg91MovedPage';
 import StatusReportsPage from './pages/status-reports-page';
 import SpeechOverviewPage from './pages/speech/OverviewPage';
 import SpeechStudioPage from './pages/speech/studio';
+import SpeechLivePage from './pages/speech/live';
 import SpeechModelsPage from './pages/speech/ModelsPage';
 import SpeechJobsPage from './pages/speech/JobsPage';
 import SpeechIntegrationsPage from './pages/speech/IntegrationsPage';
@@ -120,6 +121,7 @@ export default function App() {
         {/* Speech Intelligence: the self-hosted speech-to-text service. */}
         <Route path="/speech" element={authed(<SpeechOverviewPage />)} />
         <Route path="/speech/studio" element={authed(<SpeechStudioPage />)} />
+        <Route path="/speech/live" element={authed(<SpeechLivePage />)} />
         <Route path="/speech/models" element={authed(<SpeechModelsPage />)} />
         <Route path="/speech/jobs" element={authed(<SpeechJobsPage />)} />
         <Route path="/speech/integrations" element={authed(<SpeechIntegrationsPage />)} />

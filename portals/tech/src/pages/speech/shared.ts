@@ -33,6 +33,11 @@ export function providerLabel(provider: string | null | undefined, t: Translate)
   return labels[provider ?? ''] ?? provider ?? '';
 }
 
+export function languageLabel(language: string, t: Translate): string {
+  const labels: Record<string, string> = { auto: t('speech.studio.languageAuto'), hinglish: t('speech.studio.languageHinglish'), hi: t('speech.studio.languageHi'), en: t('speech.studio.languageEn') };
+  return labels[language];
+}
+
 /** What the service's health means, and whether it is fine. */
 export function healthText(health: HealthView, t: Translate): string {
   switch (health.problem) {

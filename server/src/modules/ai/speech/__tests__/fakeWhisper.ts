@@ -17,6 +17,8 @@ export interface FakeWhisper {
   url: string;
   key: string;
   jobs: FakeJob[];
+  /** Every live piece sent, with the options it came with. */
+  pieces: { model: string; bytes: number; options: Record<string, unknown> }[];
   config: Record<string, unknown>;
   calls: string[];
   /** What the next jobs end as. */
@@ -53,6 +55,7 @@ export async function startFakeWhisper(): Promise<FakeWhisper> {
     url: '',
     key: KEY,
     jobs: [],
+    pieces: [],
     config: { model: 'small', device: 'cpu' },
     calls: [],
     outcome: { state: 'COMPLETED' },
@@ -94,6 +97,12 @@ export async function startFakeWhisper(): Promise<FakeWhisper> {
         events: [{ at: 1_764_500_000, reason: 'CPU' }],
         uptime_seconds: 9,
       });
+    }
+    if (req.url?.endsWith('/live')) {
+      if (fake.refuse) return send(fake.refuse.status, { code: fake.refuse.code, message: fake.refuse.message });
+      const model = req.url.split('/')[3];
+      fake.pieces.push({ model, bytes: raw.length, options: JSON.parse(Buffer.from(String(req.headers['x-speech-options']), 'base64').toString()) as Record<string, unknown> });
+      return send(200, { model, language: 'hi', language_probability: 0.9, audio_ms: 1000, load_ms: 0, run_ms: 300, segments: [{ start_ms: 0, end_ms: 900, text: 'Namaste ji', confidence: 0.9 }] });
     }
     if (req.url?.startsWith('/v1/models/')) {
       if (req.url.endsWith('/benchmark')) return send(200, { model: 'small', audio_ms: 4000, load_ms: 10, run_ms: 800, real_time_factor: 0.2, memory_mb: 900, text: 'Namaste' });

@@ -119,6 +119,8 @@ class Engine:
         self._name: str | None = None
         self._used_at = 0.0
         self._in_use = 0
+        # Called before a model is loaded, so whatever else holds memory can let go of it.
+        self.before_load: Callable[[], None] = lambda: None
 
     @property
     def loaded(self) -> str | None:
@@ -132,6 +134,7 @@ class Engine:
                 if not self._library.is_installed(name):
                     raise SpeechError("MODEL_NOT_INSTALLED", f"The {name} model is not downloaded.", 409)
                 self._drop()
+                self.before_load()
                 self._model = self._loader(str(self._library.path_of(name)), config)
                 self._key, self._name = key, name
             self._in_use += 1

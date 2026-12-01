@@ -17,10 +17,11 @@ from .diarize import Diarizer
 from .engine import Engine, transcribe_samples
 from .errors import SpeechError, too_large
 from .jobs import Job, JobManager
+from .live import MAX_BYTES, LiveTester
 from .logs import configure_logging
 from .models import MODEL_NAMES, ModelLibrary
 from .options import JobOptions, parse_options
-from .resources import read_gpus, snapshot
+from .resources import container_limit_mb, memory_room_mb, read_gpus, snapshot
 from .security import KeyRing
 
 BLOCK = 1024 * 1024
@@ -30,7 +31,7 @@ STOP_SECONDS = 25.0
 class Services:
     """Everything the routes share, built once. Tests build their own with fakes."""
 
-    def __init__(self, boot: BootConfig, *, library: ModelLibrary | None = None, engine: Engine | None = None, diarizer: Diarizer | None = None, pressure: Any = None) -> None:
+    def __init__(self, boot: BootConfig, *, library: ModelLibrary | None = None, engine: Engine | None = None, diarizer: Diarizer | None = None, pressure: Any = None, tester: LiveTester | None = None) -> None:
         self.boot = boot
         self.started_at = time.time()
         self.configs = ConfigStore(boot.data_dir / "config.json", MODEL_NAMES)
@@ -39,6 +40,13 @@ class Services:
         self.engine = engine or Engine(self.library)
         self.diarizer = diarizer or Diarizer(boot.hf_token)
         self.jobs = JobManager(boot.data_dir, self.configs, self.engine, self.diarizer, pressure=pressure)
+        self.tester = tester or LiveTester(self.library, self.engine, self.configs, self._memory_room)
+        # Real work comes first: a model loaded only to be tested gives way to it.
+        self.engine.before_load = self.tester.clear
+        self.jobs.on_sweep = self.tester.drop_idle
+
+    def _memory_room(self) -> int:
+        return memory_room_mb(snapshot(self.boot.data_dir), container_limit_mb())
 
     def start(self) -> None:
         self.jobs.start()
@@ -89,6 +97,16 @@ async def receive(request: Request, target: Path, limit_mb: int) -> int:
         target.unlink(missing_ok=True)
         raise SpeechError("EMPTY_FILE", "The file is empty.", 400)
     return size
+
+
+async def read_piece(request: Request) -> bytes:
+    """The request's body in memory. A piece of live sound is small, and is never written down."""
+    body = bytearray()
+    async for block in request.stream():
+        body.extend(block)
+        if len(body) > MAX_BYTES:
+            raise SpeechError("AUDIO_TOO_LONG", "Send at most 30 seconds at a time.", 413)
+    return bytes(body)
 
 
 def benchmark(services: Services, source: Path, name: str, options: JobOptions) -> dict[str, Any]:
@@ -228,6 +246,7 @@ def create_app(services: Services) -> FastAPI:
     def remove(name: str) -> dict[str, bool]:
         services.library.remove(name, services.configs.current.model)
         services.engine.forget(name)
+        services.tester.forget(name)
         return {"removed": True}
 
     @app.post("/v1/models/{name}/benchmark", dependencies=[Depends(authorised)])
@@ -237,6 +256,12 @@ def create_app(services: Services) -> FastAPI:
         target = services.jobs.new_path()
         await receive(request, target, services.configs.current.max_file_size_mb)
         return await run_in_threadpool(benchmark, services, target, name, options)
+
+    @app.post("/v1/models/{name}/live", dependencies=[Depends(authorised)])
+    async def live(name: str, request: Request, options: Annotated[JobOptions, Depends(options_of)]) -> dict[str, Any]:
+        from starlette.concurrency import run_in_threadpool
+
+        return await run_in_threadpool(services.tester.run, name, await read_piece(request), options)
 
     @app.post("/v1/jobs", status_code=202, dependencies=[Depends(authorised)])
     async def submit(request: Request, options: Annotated[JobOptions, Depends(options_of)]) -> dict[str, Any]:

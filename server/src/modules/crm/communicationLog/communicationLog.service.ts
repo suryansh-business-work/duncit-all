@@ -9,7 +9,7 @@ import {
   type CommunicationLogDoc,
   type SummaryStatus,
 } from './communicationLog.model';
-import { servamService } from '@services/servam/servam.service';
+import { requestCallTranscript } from '@modules/crm/call/call.speech.request';
 
 const iso = (v: unknown): string | null => {
   if (v instanceof Date) return v.toISOString();
@@ -371,15 +371,18 @@ export const communicationLogService = {
     }
     doc.transcript_status = 'PENDING';
     await doc.save();
-    const result = await servamService.fetchTranscript({ recording_url: doc.recording_url });
-    if (result.ok && result.transcript) {
-      doc.transcript = result.transcript;
-      doc.transcript_status = 'READY';
-    } else {
+    const refused = await requestCallTranscript({
+      log_id: String(doc._id),
+      recording_url: doc.recording_url,
+      mode: metaText((doc.metadata as Meta | null) ?? {}, 'mode'),
+      requested_by: doc.created_by ?? '',
+      force: true,
+    });
+    if (refused) {
       doc.transcript_status = 'FAILED';
-      doc.error_message = result.message;
+      doc.error_message = refused;
+      await doc.save();
     }
-    await doc.save();
     return pub(doc);
   },
 };

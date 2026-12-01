@@ -3,6 +3,8 @@ import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { readError, resolveConfig } from '@services/openai/openai.client';
+import { ASK_DUNCIT_VOICE, INTEL_VOICE } from '@modules/ai/speech/integration/voice.integrations';
+import { transcribeVoice, type VoiceOutcome } from '@modules/ai/speech/speech.interactive';
 import { HARD_LIMITS } from '../askDuncit.constants';
 
 /**
@@ -65,12 +67,26 @@ async function ready(task: OpenAiTaskKey, model: string, userId: string) {
   return { ok: true as const, config };
 }
 
+/** The self-hosted engine's answer in this module's own words. */
+function localOutcome(outcome: Extract<VoiceOutcome, { handled: true }>): VoiceResult<string> {
+  if (outcome.ok) return { ok: true, value: outcome.text };
+  return { ok: false, code: outcome.code === 'NOTHING_HEARD' ? 'EMPTY' : 'UPSTREAM', message: outcome.message };
+}
+
 export async function transcribe(audio: Buffer, mime: string, opts: { model: string; userId: string; language?: string; task?: OpenAiTaskKey }): Promise<VoiceResult<string>> {
   const startedAt = Date.now();
   // Duncit Intel reuses this under its own AI Features switch and usage label.
   const task: OpenAiTaskKey = opts.task ?? 'ask_duncit.transcribe';
   if (audio.byteLength === 0) return { ok: false, code: 'EMPTY', message: 'No audio was recorded' };
   if (audio.byteLength > HARD_LIMITS.maxAudioBytes) return { ok: false, code: 'TOO_LARGE', message: 'The recording is too long' };
+  if (!(await isAiFeatureEnabled(task))) {
+    await track(task, opts.model, 'SKIPPED', startedAt, 'voice message', opts.userId, 'Voice is switched off');
+    return { ok: false, code: 'DISABLED', message: 'Voice is switched off' };
+  }
+  // Our own engine first. It answers "not mine" while it is off, and OpenAI does it as before.
+  const integration = task === 'intel.transcribe' ? INTEL_VOICE : ASK_DUNCIT_VOICE;
+  const local = await transcribeVoice({ integration, audio, mimeType: mime, language: opts.language, userId: opts.userId });
+  if (local.handled) return localOutcome(local);
   const gate = await ready(task, opts.model, opts.userId);
   if (!gate.ok) {
     await track(task, opts.model, 'SKIPPED', startedAt, 'voice message', opts.userId, gate.message);

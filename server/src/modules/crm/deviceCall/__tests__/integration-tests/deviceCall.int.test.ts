@@ -3,11 +3,12 @@ import { crmService } from '@modules/crm/crm/crm.service';
 import { prospectLeadService } from '@modules/crm/prospectLead/prospectLead.service';
 import { CommunicationLogModel } from '@modules/crm/communicationLog/communicationLog.model';
 import { VenueLeadModel } from '@modules/crm/crm/crm.model';
-import { servamService } from '@services/servam/servam.service';
-import { summarizeCallInBackground } from '@modules/crm/call/call.summary';
+import { requestCallTranscript } from '@modules/crm/call/call.speech.request';
 import { deviceCallResolvers } from '../../deviceCall.resolver';
 
-jest.mock('@modules/crm/call/call.summary', () => ({ summarizeCallInBackground: jest.fn() }));
+jest.mock('@modules/crm/call/call.speech.request', () => ({ ...jest.requireActual('@modules/crm/call/call.speech.request'), requestCallTranscript: jest.fn() }));
+
+const request = requestCallTranscript as jest.Mock;
 
 /**
  * The Duncit CRM app's server half: caller ID lookups, the offline directory,
@@ -50,9 +51,7 @@ const callInput = (entity_id: string, over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-const flush = () => new Promise((resolve) => setImmediate(resolve));
-
-afterEach(() => jest.restoreAllMocks());
+beforeEach(() => request.mockResolvedValue(''));
 
 describe('crmPhoneLookup', () => {
   it('finds the lead behind a number however it was typed, by mobile or WhatsApp', async () => {
@@ -180,8 +179,7 @@ describe('attachCrmDeviceCallRecording', () => {
     return (await Mutation.logCrmDeviceCall({}, { input: callInput(venue.id) }, crm))!;
   };
 
-  it('stores the recording, transcribes it in the background and asks for the summary', async () => {
-    const transcribe = jest.spyOn(servamService, 'transcribe').mockResolvedValue({ ok: true, message: 'ok', transcript: 'Agent: Hello' });
+  it('stores the recording and puts it on the transcription queue as its caller', async () => {
     const log = await logCall();
 
     const attached = await Mutation.attachCrmDeviceCallRecording(
@@ -191,34 +189,25 @@ describe('attachCrmDeviceCallRecording', () => {
     );
     expect(attached).toMatchObject({ recording_url: RECORDING, transcript_status: 'PENDING' });
 
-    await flush();
-    await flush();
-    expect(transcribe).toHaveBeenCalledWith({ audioUrl: RECORDING, fileName: 'call.m4a', contentType: 'audio/mp4', withTimestamps: false });
+    expect(request).toHaveBeenCalledWith({ log_id: log.id, recording_url: RECORDING, file_name: 'call.m4a', content_type: 'audio/mp4', mode: 'DEVICE', requested_by: 'crm-1' });
     const stored = await CommunicationLogModel.findById(log.id).lean();
-    expect(stored).toMatchObject({ transcript: 'Agent: Hello', transcript_status: 'READY' });
-    expect(summarizeCallInBackground).toHaveBeenCalledWith(log.id);
+    expect(stored).toMatchObject({ transcript_status: 'PENDING', error_message: '' });
   });
 
-  it('records why there is no transcript when speech-to-text fails', async () => {
-    jest.spyOn(servamService, 'transcribe').mockResolvedValue({ ok: false, message: 'Servam AI is not configured' });
+  it('records why there is no transcript when nothing can transcribe it', async () => {
+    request.mockResolvedValue('No speech-to-text provider is available.');
     const log = await logCall();
 
     await Mutation.attachCrmDeviceCallRecording({}, { input: { log_id: log.id, recording_url: RECORDING } }, crm);
-    await flush();
-    await flush();
-
     const stored = await CommunicationLogModel.findById(log.id).lean();
-    expect(stored).toMatchObject({ transcript_status: 'FAILED', error_message: 'Servam AI is not configured' });
+    expect(stored).toMatchObject({ transcript_status: 'FAILED', error_message: 'No speech-to-text provider is available.' });
   });
 
   it('does nothing new when the same recording is attached twice', async () => {
-    const transcribe = jest.spyOn(servamService, 'transcribe').mockResolvedValue({ ok: true, message: 'ok', transcript: 'x' });
     const log = await logCall();
     await Mutation.attachCrmDeviceCallRecording({}, { input: { log_id: log.id, recording_url: RECORDING } }, crm);
-    await flush();
     await Mutation.attachCrmDeviceCallRecording({}, { input: { log_id: log.id, recording_url: RECORDING } }, crm);
-    await flush();
-    expect(transcribe).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledTimes(1);
   });
 
   it('refuses a recording that was not uploaded through Duncit', async () => {
@@ -229,7 +218,6 @@ describe('attachCrmDeviceCallRecording', () => {
   });
 
   it('lets only the caller or a super admin attach it', async () => {
-    jest.spyOn(servamService, 'transcribe').mockResolvedValue({ ok: false, message: 'off' });
     const log = await logCall();
     await expect(
       Mutation.attachCrmDeviceCallRecording({}, { input: { log_id: log.id, recording_url: RECORDING } }, otherCrm)

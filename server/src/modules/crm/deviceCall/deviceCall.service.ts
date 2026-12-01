@@ -1,13 +1,12 @@
 import { GraphQLError } from 'graphql';
-import { logs } from '@observability/log';
 import type { AuthUser } from '@context';
 import { hasRole } from '@middleware/rbac';
 import { isTrustedMediaUrl } from '@utils/url';
-import { servamService } from '@services/servam/servam.service';
+import { requestCallTranscript } from '@modules/crm/call/call.speech.request';
+import '@modules/crm/call/call.speech';
 import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 import { CommunicationLogModel } from '@modules/crm/communicationLog/communicationLog.model';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
-import { summarizeCallInBackground } from '@modules/crm/call/call.summary';
 import {
   deviceCallInputSchema,
   deviceCallRecordingSchema,
@@ -115,19 +114,13 @@ export async function logDeviceCall(raw: unknown, user: AuthUser) {
 }
 
 /**
- * Transcribe an uploaded recording and summarise it. Runs after the mutation
- * has answered: the app never waits on speech-to-text, and a failure is stored
- * on the log (transcript_status FAILED) where the portal and the app show it.
+ * Put an uploaded recording on the transcription queue. The app never waits on
+ * speech-to-text: the transcript, its summary or the reason there is none
+ * arrive on the log (call.speech.ts), where the portal and the app show it.
  */
-export async function transcribeDeviceRecording(logId: string, url: string, fileName?: string | null, contentType?: string | null) {
-  const result = await servamService.transcribe({
-    audioUrl: url,
-    fileName: fileName ?? undefined,
-    contentType: contentType ?? undefined,
-    withTimestamps: false,
-  });
-  await communicationLogService.saveTranscript(logId, result.ok ? { transcript: result.transcript } : { error: result.message });
-  if (result.ok) summarizeCallInBackground(logId);
+export async function transcribeDeviceRecording(input: { log_id: string; recording_url: string; file_name?: string | null; content_type?: string | null }, userId: string) {
+  const refused = await requestCallTranscript({ ...input, mode: MODE, requested_by: userId });
+  if (refused) await communicationLogService.saveTranscript(input.log_id, { error: refused });
 }
 
 /** Attach the phone's own recording of a device call, then transcribe and summarise it in the background. */
@@ -150,18 +143,6 @@ export async function attachDeviceCallRecording(raw: unknown, user: AuthUser) {
   doc.recording_url = input.recording_url;
   doc.transcript_status = 'PENDING';
   await doc.save();
-  transcribeOrMarkFailed(input).catch((error: unknown) =>
-    logs.server.error('crm', 'device-call-transcript', { error, log_id: input.log_id }),
-  );
+  await transcribeDeviceRecording(input, user.id);
   return communicationLogService.get(input.log_id);
-}
-
-/** Transcribe and summarise the recording; when that fails, say so on the call. */
-async function transcribeOrMarkFailed(input: { log_id: string; recording_url: string; file_name?: string | null; content_type?: string | null }) {
-  try {
-    await transcribeDeviceRecording(input.log_id, input.recording_url, input.file_name, input.content_type);
-  } catch (error) {
-    logs.server.error('crm', 'device-call-transcript', { error, log_id: input.log_id, msg: 'Device call transcription failed' });
-    await communicationLogService.saveTranscript(input.log_id, { error: 'The recording could not be transcribed' });
-  }
 }

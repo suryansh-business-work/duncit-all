@@ -19,7 +19,10 @@ jest.mock('../../reel.drive', () => ({
   driveContent: jest.fn(),
 }));
 
+jest.mock('@modules/ai/speech/speech.interactive', () => ({ transcribeInline: jest.fn() }));
+
 import { Types } from 'mongoose';
+import { transcribeInline } from '@modules/ai/speech/speech.interactive';
 import { servamService } from '@services/servam/servam.service';
 import { importRemoteMedia, pexelsSearch, uploadToImagekit } from '@modules/platform/upload/upload.service';
 import { SocialPostModel } from '@modules/crm/marketing/social/social.model';
@@ -33,7 +36,7 @@ import { PEXELS_LICENCE } from '../../reel.stock';
 import { VOICE_FOLDER } from '../../reel.voice';
 
 const tts = servamService.tts as jest.Mock;
-const transcribe = servamService.transcribe as jest.Mock;
+const transcribe = transcribeInline as jest.Mock;
 const upload = uploadToImagekit as jest.Mock;
 const photos = pexelsSearch as jest.Mock;
 const drive = driveContent as jest.Mock;
@@ -308,6 +311,8 @@ describe('generateReelSubtitles', () => {
   const poster = { id: 'po', kind: 'IMAGE', source: 'UPLOAD', name: 'poster.png', mime_type: 'image/png', url: PHOTO };
   const onDrive = { id: 'dr', kind: 'VIDEO', source: 'DRIVE', name: 'shoot.mov', mime_type: 'video/quicktime', drive_file_id: 'drive-1', duration_ms: 8000 };
 
+  const heard = (cues: ReturnType<typeof cue>[]) => ({ ok: true, provider: 'LOCAL_WHISPER', timed: cues.length > 0, message: '', segments: cues.map((row) => ({ ...row, speaker: null, confidence: null, words: [] })) });
+
   async function reelWith(assets: unknown[], spec: Record<string, unknown>) {
     const reel = await newReel();
     await ReelProjectModel.updateOne({ _id: reel.id }, { $set: { assets, spec: { ...emptySpec(), ...spec } } });
@@ -316,7 +321,7 @@ describe('generateReelSubtitles', () => {
 
   it('transcribes the voiceover and lays the lines as captions on the scenes under it, timed from each scene’s start', async () => {
     const reel = await reelWith([voice], { voiceover: { asset_id: 'vo', volume: 1 }, scenes: [{ duration_ms: 2000, texts: [{ text: 'Title', style: 'TITLE' }] }, { duration_ms: 3000 }] });
-    transcribe.mockResolvedValue({ ok: true, message: 'Transcript ready', transcript: 'Hello there friends', cues: [cue(0, 900, 'Hello'), cue(900, 1800, 'there'), cue(2100, 3500, 'friends')] });
+    transcribe.mockResolvedValue(heard([cue(0, 900, 'Hello'), cue(900, 1800, 'there'), cue(2100, 3500, 'friends')]));
 
     const after = await reelService.generateSubtitles(reel.id, 'vo', 'en-IN', ACTOR);
 
@@ -327,32 +332,32 @@ describe('generateReelSubtitles', () => {
       ['there', 'CAPTION', 900, 900],
     ]);
     expect(two.texts.map((text) => [text.text, text.style, text.start_ms, text.duration_ms])).toEqual([['friends', 'CAPTION', 100, 1400]]);
-    expect(transcribe).toHaveBeenCalledWith({ audioUrl: VOICE_URL, fileName: 'Voiceover — hi', contentType: 'audio/wav', language: 'en-IN', withTimestamps: true });
+    expect(transcribe).toHaveBeenCalledWith({ integration: 'reel_subtitles', bytes: undefined, url: VOICE_URL, fileName: 'Voiceover — hi', mimeType: 'audio/wav', language: 'en-IN', userId: ACTOR.id });
     const run = await lastRun();
     expect(run).toMatchObject({ workflow: 'REEL', name: 'Subtitles for "Jam night recap" from Voiceover — hi', status: 'COMPLETED', links: { reel_id: reel.id } });
     expect(stepsOf(run)).toEqual([
-      ['transcribe', 'OK', 'sarvam.transcribe'],
+      ['transcribe', 'OK', 'speech.transcribe'],
       ['spec', 'OK', ''],
     ]);
     expect(run?.steps.map((step) => step.output_summary)).toEqual(['3 cues', '3 captions']);
-    expect(run?.api_log).toEqual([expect.objectContaining({ service: 'Sarvam', url: 'speech-to-text', status: 200, summary: '3 cues' })]);
+    expect(run?.api_log).toEqual([expect.objectContaining({ service: 'LOCAL_WHISPER', url: 'speech-to-text', status: 200, summary: '3 cues' })]);
   });
 
   it('maps a clip’s transcript through the scene’s trim, replacing captions made earlier', async () => {
     const reel = await reelWith([talk], { scenes: [{ asset_id: 'tk', duration_ms: 3000, trim_start_ms: 2000, texts: [{ text: 'old caption', style: 'CAPTION' }] }] });
-    transcribe.mockResolvedValue({ ok: true, message: 'ok', transcript: 't', cues: [cue(500, 1500, 'early'), cue(2500, 3200, 'middle')] });
+    transcribe.mockResolvedValue(heard([cue(500, 1500, 'early'), cue(2500, 3200, 'middle')]));
     const after = await reelService.generateSubtitles(reel.id, 'tk', null, ACTOR);
     expect(after.spec.scenes[0].texts.map((text) => [text.text, text.start_ms, text.duration_ms])).toEqual([['middle', 500, 700]]);
-    expect(transcribe).toHaveBeenCalledWith(expect.objectContaining({ audioUrl: VIDEO_URL, contentType: 'video/mp4', language: null }));
+    expect(transcribe).toHaveBeenCalledWith(expect.objectContaining({ url: VIDEO_URL, mimeType: 'video/mp4', language: '' }));
   });
 
   it('downloads a Drive clip whole and sends its bytes', async () => {
     const reel = await reelWith([onDrive], { scenes: [{ asset_id: 'dr', duration_ms: 3000 }] });
     drive.mockResolvedValue(new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { 'content-length': '3' } }));
-    transcribe.mockResolvedValue({ ok: true, message: 'ok', transcript: 't', cues: [cue(0, 500, 'hi')] });
+    transcribe.mockResolvedValue(heard([cue(0, 500, 'hi')]));
     await reelService.generateSubtitles(reel.id, 'dr', null, ACTOR);
     expect(drive).toHaveBeenCalledWith('drive-1', '', expect.any(AbortSignal));
-    expect(transcribe).toHaveBeenCalledWith({ bytes: Buffer.from([1, 2, 3]), fileName: 'shoot.mov', contentType: 'video/quicktime', language: null, withTimestamps: true });
+    expect(transcribe).toHaveBeenCalledWith(expect.objectContaining({ bytes: Buffer.from([1, 2, 3]), url: undefined, fileName: 'shoot.mov', mimeType: 'video/quicktime' }));
   });
 
   it('refuses a Drive clip Drive will not send, or one too large to transcribe', async () => {
@@ -377,11 +382,11 @@ describe('generateReelSubtitles', () => {
 
   it('records a transcript that failed, or came without timing, as a failed run and leaves the reel as it was', async () => {
     const reel = await reelWith([voice], { voiceover: { asset_id: 'vo', volume: 1 }, scenes: [{ duration_ms: 2000 }] });
-    transcribe.mockResolvedValueOnce({ ok: false, message: 'Servam transcription failed (HTTP 429): slow down' });
+    transcribe.mockResolvedValueOnce({ ok: false, provider: 'speech', timed: false, segments: [], message: 'Transcription failed (HTTP 429): slow down' });
     await expect(reelService.generateSubtitles(reel.id, 'vo', null, ACTOR)).rejects.toMatchObject({ ...UPSTREAM, message: expect.stringContaining('HTTP 429') });
     expect((await lastRun())?.steps[0]).toMatchObject({ key: 'transcribe', status: 'FAILED', error: expect.stringContaining('HTTP 429') });
-    transcribe.mockResolvedValueOnce({ ok: true, message: 'ok', transcript: 'words', cues: [] });
-    await expect(reelService.generateSubtitles(reel.id, 'vo', null, ACTOR)).rejects.toMatchObject({ ...UPSTREAM, message: expect.stringContaining('no timing') });
+    transcribe.mockResolvedValueOnce(heard([]));
+    await expect(reelService.generateSubtitles(reel.id, 'vo', null, ACTOR)).rejects.toMatchObject({ ...UPSTREAM, message: expect.stringContaining('without timing') });
     expect((await reelService.get(reel.id))?.spec.scenes[0].texts).toEqual([]);
   });
 });

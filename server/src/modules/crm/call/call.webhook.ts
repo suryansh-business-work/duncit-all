@@ -29,16 +29,11 @@ async function handleAgentLegStatus(logId: string, callStatus: string) {
   if (creds) await endCustomerLeg(creds, logId, `The agent phone did not join the call (${callStatus}).`);
 }
 
-/** Servam transcript of the recording, then the AI summary — for calls with no live transcript. */
+/** The recording goes on the transcription queue, and its summary follows — for calls with no live transcript. */
 function transcribeRecordingInBackground(logId: string) {
-  communicationLogService
-    .requestTranscript(logId)
-    .then((log) => {
-      if (log?.transcript_status === 'READY') summarizeCallInBackground(logId);
-    })
-    .catch((error: unknown) => {
-      logs.server.error('crm', 'call-transcript', { error, log_id: logId, msg: 'Recording transcript failed' });
-    });
+  communicationLogService.requestTranscript(logId).catch((error: unknown) => {
+    logs.server.error('crm', 'call-transcript', { error, log_id: logId, msg: 'Recording transcript failed' });
+  });
 }
 
 /**

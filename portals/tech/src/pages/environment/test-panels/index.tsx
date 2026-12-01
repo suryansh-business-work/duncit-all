@@ -52,6 +52,7 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
     case 'SOCIAL_X':
     case 'SERPER':
     case 'ANTHROPIC':
+    case 'WHISPER':
       return <ConnectionTestPanel entry={entry} />;
     // Its own panel: the widget is four calls that wait on a person between
     // them, and the connection check above is only the first of them.

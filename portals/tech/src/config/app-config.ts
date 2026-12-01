@@ -142,6 +142,20 @@ export const appConfig = {
     },
     { label: 'Environment Variables', labelKey: 'shell.nav.environmentVariables', to: '/', icon: 'settings' },
     {
+      // The self-hosted speech-to-text service, for every console and app.
+      label: 'Speech Intelligence', labelKey: 'speech.nav.title',
+      icon: 'hearing',
+      children: [
+        { label: 'Overview', labelKey: 'speech.nav.overview', to: '/speech', icon: 'dashboard' },
+        { label: 'Transcription Studio', labelKey: 'speech.nav.studio', to: '/speech/studio', icon: 'hearing' },
+        { label: 'Model Management', labelKey: 'speech.nav.models', to: '/speech/models', icon: 'widgets' },
+        { label: 'Job Queue', labelKey: 'speech.nav.jobs', to: '/speech/jobs', icon: 'article' },
+        { label: 'Provider Integrations', labelKey: 'speech.nav.integrations', to: '/speech/integrations', icon: 'hub' },
+        { label: 'Monitoring', labelKey: 'speech.nav.monitoring', to: '/speech/monitoring', icon: 'timeline' },
+        { label: 'Settings', labelKey: 'speech.nav.settings', to: '/speech/settings', icon: 'tune' },
+      ],
+    },
+    {
       // The two applications this repository builds. One entry each: builds,
       // testing, releases, listing and settings are tabs inside.
       label: 'Mobile Applications', labelKey: 'techMobile.navTitle',

@@ -36,6 +36,13 @@ import VerificationRequestsPage from './pages/security/verification-requests';
 import GoogleAnalyticsMovedPage from './pages/moved/GoogleAnalyticsMovedPage';
 import Msg91MovedPage from './pages/moved/Msg91MovedPage';
 import StatusReportsPage from './pages/status-reports-page';
+import SpeechOverviewPage from './pages/speech/OverviewPage';
+import SpeechStudioPage from './pages/speech/studio';
+import SpeechModelsPage from './pages/speech/ModelsPage';
+import SpeechJobsPage from './pages/speech/JobsPage';
+import SpeechIntegrationsPage from './pages/speech/IntegrationsPage';
+import SpeechMonitoringPage from './pages/speech/MonitoringPage';
+import SpeechSettingsPage from './pages/speech/speech-settings';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -109,6 +116,14 @@ export default function App() {
         <Route path="/rate-limiting/settings" element={authed(<RateLimitSettingsPage />)} />
         {/* What people reported by hand on status.duncit.com — the breakage the
             probes on that page cannot see. */}
+        {/* Speech Intelligence: the self-hosted speech-to-text service. */}
+        <Route path="/speech" element={authed(<SpeechOverviewPage />)} />
+        <Route path="/speech/studio" element={authed(<SpeechStudioPage />)} />
+        <Route path="/speech/models" element={authed(<SpeechModelsPage />)} />
+        <Route path="/speech/jobs" element={authed(<SpeechJobsPage />)} />
+        <Route path="/speech/integrations" element={authed(<SpeechIntegrationsPage />)} />
+        <Route path="/speech/monitoring" element={authed(<SpeechMonitoringPage />)} />
+        <Route path="/speech/settings" element={authed(<SpeechSettingsPage />)} />
         <Route path="/status-reports" element={authed(<StatusReportsPage />)} />
         <Route path="/account-deletions" element={authed(<AccountDeletionsPage />)} />
         {/* Mobile Applications: the two apps, each a workspace of its own — builds,

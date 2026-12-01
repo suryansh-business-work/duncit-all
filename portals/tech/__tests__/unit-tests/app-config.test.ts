@@ -30,7 +30,7 @@ describe('appConfig', () => {
 describe('the sidebar', () => {
   it('opens on three entries, with the platform modules under Infrastructure', async () => {
     const { appConfig } = await import('../../src/config/app-config');
-    expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'Mobile Applications']);
+    expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'Speech Intelligence', 'Mobile Applications']);
     const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
     const kept = infrastructure && 'children' in infrastructure ? infrastructure.children.map((child) => child.label) : [];
     expect(kept).toEqual([

@@ -95,6 +95,7 @@ import { POD_DETAILS_BUNDLE } from './bundles/pod-details';
 import { SUPPORT_BUNDLE } from './bundles/support';
 import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
+import { SPEECH_BUNDLE } from './bundles/speech';
 import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
 import { WEBSITE_BUNDLE } from './bundles/website';
 import { WEBSITE_APP_BUNDLE } from './bundles/website-app';
@@ -191,6 +192,7 @@ export {
   SUPPORT_BUNDLE,
   TABS_BUNDLE,
   TECH_BUNDLE,
+  SPEECH_BUNDLE,
   TECH_MOBILE_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
@@ -389,6 +391,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   tabs: TABS_BUNDLE,
   tech: TECH_BUNDLE,
   techMobile: TECH_MOBILE_BUNDLE,
+  speech: SPEECH_BUNDLE,
   website: WEBSITE_BUNDLE,
   websiteApp: WEBSITE_APP_BUNDLE,
   whatsapp: WHATSAPP_BUNDLE,

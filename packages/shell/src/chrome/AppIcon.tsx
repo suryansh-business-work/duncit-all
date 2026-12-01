@@ -72,6 +72,7 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import StarRateIcon from '@mui/icons-material/StarRate';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import HearingIcon from '@mui/icons-material/Hearing';
 import TerminalIcon from '@mui/icons-material/Terminal';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import TuneIcon from '@mui/icons-material/Tune';
@@ -95,6 +96,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   android: AndroidIcon,
   apple: AppleIcon,
   installMobile: InstallMobileIcon,
+  hearing: HearingIcon,
   article: ArticleIcon,
   block: BlockIcon,
   bug: BugReportIcon,

@@ -19,11 +19,14 @@ export type IntelEnvironment = (typeof INTEL_ENVIRONMENTS)[number];
 export const INTEL_ENV_CHOICES = ['STAGING', 'PRODUCTION', 'BOTH'] as const;
 export type IntelEnvChoice = (typeof INTEL_ENV_CHOICES)[number];
 
-/** Knowledge sources. MEDIA is the uploaded-file library; ALL is a conversation-level shorthand. */
-export const INTEL_SOURCES = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA'] as const;
+/**
+ * Knowledge sources. MEDIA is the uploaded-file library and COMPETITORS what Marketing › Competitors
+ * read and compared; both are built in. ALL is a conversation-level shorthand.
+ */
+export const INTEL_SOURCES = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA', 'COMPETITORS'] as const;
 export type IntelSource = (typeof INTEL_SOURCES)[number];
 
-/** Connector kinds — every source except MEDIA, which is built in. */
+/** Connector kinds — every source except MEDIA and COMPETITORS, which are built in. */
 export const INTEL_CONNECTOR_KINDS = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL'] as const;
 export type IntelConnectorKind = (typeof INTEL_CONNECTOR_KINDS)[number];
 

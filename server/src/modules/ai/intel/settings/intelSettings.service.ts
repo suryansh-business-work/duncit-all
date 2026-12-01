@@ -3,6 +3,7 @@ import { Types } from 'mongoose';
 import { validate } from '@utils/validate';
 import { writeAudit } from '../audit/intelAudit.service';
 import type { IntelActor } from '../access/intel.access';
+import { INTEL_SOURCES } from '../intel.constants';
 import { INTEL_SETTINGS_DEFAULTS } from './intelSettings.defaults';
 import { IntelSettingsModel } from './intelSettings.model';
 import { SECTION_SCHEMAS, SUPER_ADMIN_SECTIONS, isSettingsSection } from './intelSettings.schema';
@@ -73,7 +74,7 @@ export const intelSettingsService = {
   /** The policy for a level. SUPER_ADMIN gets everything. */
   policyFor(settings: IntelSettings, level: IntelActor['level']): IntelRolePolicy {
     if (level === 'SUPER_ADMIN') {
-      return { environments: ['STAGING', 'PRODUCTION'], sources: ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA'], can_request_writes: true, messages_per_day: 100_000 };
+      return { environments: ['STAGING', 'PRODUCTION'], sources: [...INTEL_SOURCES], can_request_writes: true, messages_per_day: 100_000 };
     }
     return level === 'ADMIN' ? settings.access.admin : settings.access.employee;
   },

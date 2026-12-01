@@ -4,7 +4,7 @@ import { intField, type Translate } from '../fields';
 /** Settings › Access & Permissions (Super Admin only) — what Employees and Admins may reach. */
 
 export const ENVIRONMENTS = ['STAGING', 'PRODUCTION'] as const;
-export const SOURCES = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA'] as const;
+export const SOURCES = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA', 'COMPETITORS'] as const;
 
 const policy = (t: Translate) =>
   z.object({

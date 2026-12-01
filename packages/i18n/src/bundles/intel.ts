@@ -41,6 +41,7 @@ export const INTEL_BUNDLE: NestedCatalogue = {
       SLACK: 'Slack',
       GMAIL: 'Gmail',
       MEDIA: 'Media',
+      COMPETITORS: 'Competitors',
       QDRANT: 'Qdrant',
       OPENAI: 'OpenAI',
       detail: {

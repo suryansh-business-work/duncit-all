@@ -11,7 +11,7 @@ export interface ModelOption {
 }
 
 export type Env = 'STAGING' | 'PRODUCTION';
-export type Source = 'MONGODB' | 'MCP' | 'GITHUB' | 'SLACK' | 'GMAIL' | 'MEDIA';
+export type Source = 'MONGODB' | 'MCP' | 'GITHUB' | 'SLACK' | 'GMAIL' | 'MEDIA' | 'COMPETITORS';
 export type Visibility = 'PRIVATE' | 'TEAM' | 'ADMINS';
 export type MediaType = 'application/pdf' | 'image/png' | 'image/jpeg' | 'image/webp' | 'text/plain' | 'text/markdown' | 'text/csv';
 

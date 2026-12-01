@@ -6,6 +6,7 @@ import HexagonOutlinedIcon from '@mui/icons-material/HexagonOutlined';
 import HubIcon from '@mui/icons-material/Hub';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import PermMediaIcon from '@mui/icons-material/PermMedia';
+import QueryStatsIcon from '@mui/icons-material/QueryStats';
 import StorageIcon from '@mui/icons-material/Storage';
 import TagIcon from '@mui/icons-material/Tag';
 
@@ -15,7 +16,7 @@ import TagIcon from '@mui/icons-material/Tag';
  * Icons come from @mui/icons-material (no brand marks are bundled).
  */
 
-export const SOURCE_KEYS = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA'] as const;
+export const SOURCE_KEYS = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA', 'COMPETITORS'] as const;
 export type SourceKey = (typeof SOURCE_KEYS)[number];
 
 const ICONS: Record<string, () => ReactElement> = {
@@ -25,6 +26,7 @@ const ICONS: Record<string, () => ReactElement> = {
   SLACK: () => <TagIcon fontSize="small" />,
   GMAIL: () => <EmailOutlinedIcon fontSize="small" />,
   MEDIA: () => <PermMediaIcon fontSize="small" />,
+  COMPETITORS: () => <QueryStatsIcon fontSize="small" />,
   QDRANT: () => <HexagonOutlinedIcon fontSize="small" />,
   OPENAI: () => <AutoAwesomeIcon fontSize="small" />,
 };
@@ -39,6 +41,7 @@ export const SOURCE_LABEL_KEYS: Record<string, string> = {
   SLACK: 'intel.sources.SLACK',
   GMAIL: 'intel.sources.GMAIL',
   MEDIA: 'intel.sources.MEDIA',
+  COMPETITORS: 'intel.sources.COMPETITORS',
   QDRANT: 'intel.sources.QDRANT',
   OPENAI: 'intel.sources.OPENAI',
 };

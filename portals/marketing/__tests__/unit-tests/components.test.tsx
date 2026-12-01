@@ -270,8 +270,8 @@ describe('AppShell adapter', () => {
     expect(navKeys()).toContain('shell.nav.settings');
     const chats = () => (shellProbe.props.nav as { children?: { to: string }[] }[])[1].children?.map((child) => child.to);
     // Until the server answers, no network's chat is offered.
-    expect(chats()).toEqual(['/dms', '/dms/comments', '/dms/automation']);
-    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments', '/dms/automation']));
+    expect(chats()).toEqual(['/dms', '/dms/comments', '/dms/followers', '/dms/automation']);
+    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments', '/dms/followers', '/dms/automation']));
   });
 
   it('keeps only the social accounts in Settings for a role that cannot change keys', () => {

@@ -11,7 +11,7 @@ import { MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { categoryPrefix } from '../../catalog/naming';
 import { isListedOn } from '../../catalog/visibility';
 import { GATEWAY_ENDPOINT, META_PARAMS } from '../../mcp.constants';
-import { instructionsFor, SOCIAL_CHATS_RULE } from '../../server/mcp.server';
+import { instructionsFor, SOCIAL_CHATS_RULE, SOCIAL_FOLLOWERS_RULE } from '../../server/mcp.server';
 import { MCP_PROMPTS } from '../../server/prompts';
 
 registerCatalogSource({ typeDefsByModule, resolvers });
@@ -73,6 +73,30 @@ describe('direct messages', () => {
     const lent = [...tools.values()].filter((tool) => /social_(chat|message|conversation)/.test(tool.name) && ['crm', 'admin'].some((endpoint) => isListedOn(tool, endpoint)));
     expect(lent.map((tool) => tool.name).sort()).toEqual(['marketing_social_chat_history', 'marketing_social_chat_history_thread']);
     for (const endpoint of ['crm', 'admin']) expect(lent.every((tool) => isListedOn(tool, endpoint))).toBe(true);
+  });
+});
+
+describe('followers', () => {
+  it('are worked from the marketing connector, every operation of the page a tool its rule or its docs name', () => {
+    const named = [
+      'marketing_social_follower_accounts',
+      'marketing_social_followers_table',
+      'marketing_social_follower_messages_table',
+      'marketing_social_follower_reads_table',
+      'marketing_social_follower_bulk_preview',
+      'marketing_social_follower_settings',
+      'marketing_read_social_followers',
+      'marketing_import_social_followers',
+      'marketing_send_social_follower_message',
+      'marketing_record_social_follower_message',
+      'marketing_queue_social_follower_messages',
+      'marketing_cancel_social_follower_messages',
+      'marketing_set_social_followers_do_not_message',
+      'marketing_update_social_follower_settings',
+    ];
+    expect(named.filter((name) => tools.get(name)?.category !== 'marketing')).toEqual([]);
+    expect(instructionsFor('marketing')).toContain(SOCIAL_FOLLOWERS_RULE);
+    expect(instructionsFor('crm')).not.toContain(SOCIAL_FOLLOWERS_RULE);
   });
 });
 

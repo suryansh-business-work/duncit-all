@@ -229,6 +229,15 @@ describe('social Inbox replies', () => {
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);
   });
 
+  it('asks before a follower is written to, a paid list is read, a file is added or the limits change, and not before the list is looked at', () => {
+    for (const field of ['sendSocialFollowerMessage', 'queueSocialFollowerMessages', 'readSocialFollowers', 'importSocialFollowers', 'updateSocialFollowerSettings', 'cancelSocialFollowerMessages']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+    }
+    for (const field of ['sendSocialFollowerMessage', 'queueSocialFollowerMessages', 'readSocialFollowers']) expect(reachesOutside('MUTATION', field)).toBe(true);
+    for (const field of ['recordSocialFollowerMessage', 'setSocialFollowersDoNotMessage']) expect(needsConfirmation('MUTATION', field)).toBe(false);
+    for (const field of ['socialFollowersTable', 'socialFollowerBulkPreview', 'socialFollowerSettings']) expect(needsConfirmation('QUERY', field)).toBe(false);
+  });
+
   it('asks before the AI may answer people by itself, and not before a chat is mapped, read for sentiment or its photo refreshed', () => {
     for (const field of ['setSocialAutoReply', 'updateSocialDmAutomation']) expect(needsConfirmation('MUTATION', field)).toBe(true);
     for (const field of ['mapSocialConversation', 'analyseSocialConversation', 'refreshSocialParticipant', 'saveChatTheme']) {

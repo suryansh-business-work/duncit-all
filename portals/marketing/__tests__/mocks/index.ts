@@ -24,6 +24,7 @@ export * from './outreach.mock';
 export * from './inbox.mock';
 export * from './dm.mock';
 export * from './dm-automation.mock';
+export * from './followers.mock';
 export * from './chats.mock';
 export * from './analytics.mock';
 export * from './podPromo.mock';

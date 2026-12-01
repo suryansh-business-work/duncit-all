@@ -36,7 +36,7 @@ export default function CalendarSettingsDrawer({ open, onClose }: Readonly<Props
   };
 
   return (
-    <DetailsDrawer open={open} title={t('marketing.planner.settingsTitle')} closeLabel={t('shell.common.close')} size="lg" onClose={onClose}>
+    <DetailsDrawer open={open} title={t('marketing.planner.settingsTitle')} closeLabel={t('shell.common.close')} onClose={onClose}>
       <Stack spacing={2} data-testid="calendar-settings-drawer">
         {!settings && !error && <LinearProgress />}
         {error && <Alert severity="error">{parseApiError(error)}</Alert>}

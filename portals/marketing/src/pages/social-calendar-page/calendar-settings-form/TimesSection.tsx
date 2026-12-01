@@ -56,7 +56,7 @@ export default function TimesSection({ control, disabled }: Readonly<Props>) {
         )}
         {fields.map((row, index) => (
           <Grid key={row.id} container spacing={1} data-testid="settings-time-row">
-            <Grid size={{ xs: 12, sm: 4 }}>
+            <Grid size={6}>
               <RhfSelect
                 control={control}
                 name={`posting_times.${index}.weekday`}
@@ -66,7 +66,7 @@ export default function TimesSection({ control, disabled }: Readonly<Props>) {
                 disabled={disabled}
               />
             </Grid>
-            <Grid size={{ xs: 5, sm: 3 }}>
+            <Grid size={6}>
               <Controller
                 control={control}
                 name={`posting_times.${index}.time`}
@@ -81,7 +81,7 @@ export default function TimesSection({ control, disabled }: Readonly<Props>) {
                 )}
               />
             </Grid>
-            <Grid size={{ xs: 5, sm: 4 }}>
+            <Grid size={10}>
               <RhfSelect
                 control={control}
                 name={`posting_times.${index}.platform`}
@@ -92,7 +92,7 @@ export default function TimesSection({ control, disabled }: Readonly<Props>) {
                 disabled={disabled}
               />
             </Grid>
-            <Grid size={{ xs: 2, sm: 1 }}>
+            <Grid size={2}>
               <DuncitIconButton aria-label={t('marketing.planner.removeItem', { vars: { item: `${t(WEEKDAYS[Number(row.weekday) - 1])} ${row.time}` } })} disabled={disabled} onClick={() => remove(index)}>
                 <DeleteOutlineIcon />
               </DuncitIconButton>

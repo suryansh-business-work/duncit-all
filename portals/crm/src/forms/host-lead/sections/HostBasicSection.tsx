@@ -16,7 +16,7 @@ export default function HostBasicSection({ config }: Readonly<{ config: CrmOptio
         name="super_category_id"
         label={t('crm.common.superCategory')}
         required
-        hint="Which super category is this host being added under? Managed via admin."
+        hint={t('crm.forms.hostSuperCategoryHint')}
       />
       <CategorySelectors />
       <FieldGrid>

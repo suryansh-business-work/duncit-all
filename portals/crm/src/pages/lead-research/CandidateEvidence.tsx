@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
+import { crmCandidateItemNames } from '@duncit/utils';
 import type { LeadCandidate } from '../../api/leadResearch.gql';
 import ExternalLink from '../../components/ExternalLink';
 import { STATUS_COLOR, STATUS_KEY, VIA_KEY } from '../../components/lead-quality/qualityLabels';
@@ -15,14 +16,7 @@ import CandidateSection from './CandidateSection';
  */
 export default function CandidateEvidence({ candidate }: Readonly<{ candidate: LeadCandidate }>) {
   const { t } = useTranslation();
-  const itemNames = useMemo(() => {
-    const names = new Map<string, string>();
-    for (const criterion of candidate.result?.criteria ?? []) {
-      names.set(criterion.key, criterion.name);
-      for (const item of criterion.items) names.set(item.key, item.name);
-    }
-    return names;
-  }, [candidate.result]);
+  const itemNames = useMemo(() => crmCandidateItemNames(candidate.result?.criteria), [candidate.result]);
 
   return (
     <CandidateSection title={t('crm.leadResearch.evidence')} testId="candidate-evidence">

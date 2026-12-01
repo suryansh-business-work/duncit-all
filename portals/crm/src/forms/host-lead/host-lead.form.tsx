@@ -39,26 +39,26 @@ interface Props {
   leadId?: string;
 }
 
-const SECTIONS: Array<{ title: string; titleKey?: string; expanded?: boolean; paths: string[] }> = [
-  { title: '1. Basic Details', expanded: true, paths: ['super_category_id', 'host_name', 'host_type', 'organization_name', 'city', 'area'] },
-  { title: '2. Contact Details', paths: ['contacts'] },
+const SECTIONS: Array<{ titleKey: string; expanded?: boolean; paths: string[] }> = [
+  { titleKey: 'crm.forms.sections.basicDetails', expanded: true, paths: ['super_category_id', 'host_name', 'host_type', 'organization_name', 'city', 'area'] },
+  { titleKey: 'crm.forms.sections.contactDetails', paths: ['contacts'] },
   {
-    title: '3. Event Preferences',
+    titleKey: 'crm.forms.sections.eventPreferences',
     paths: ['interests', 'expected_audience_size', 'frequency', 'need_venue', 'need_vendor'],
   },
-  { title: '4. Budget & Revenue', paths: ['budget_range', 'revenue_models'] },
-  { title: '5. Timeline', paths: ['preferred_event_date', 'preferred_day', 'preferred_time_slot'] },
-  { title: '6.', titleKey: 'crm.common.social', paths: ['instagram_link', 'social_links'] },
+  { titleKey: 'crm.forms.sections.budgetRevenue', paths: ['budget_range', 'revenue_models'] },
+  { titleKey: 'crm.forms.sections.timeline', paths: ['preferred_event_date', 'preferred_day', 'preferred_time_slot'] },
+  { titleKey: 'crm.common.social', paths: ['instagram_link', 'social_links'] },
   {
-    title: '7. Reach',
+    titleKey: 'crm.forms.sections.reach',
     paths: ['community_link', 'community_size', 'previous_events_hosted', 'past_attendees', 'host_intent_scores'],
   },
-  { title: '8. Website', paths: ['website'] },
-  { title: '9. Services Offered', paths: ['services_offered'] },
-  { title: '10. Photo & Tags', paths: ['profile_photo_url', 'tags'] },
-  { title: '11. Custom Fields', paths: ['dynamic_values_json'] },
+  { titleKey: 'crm.common.website', paths: ['website'] },
+  { titleKey: 'shell.nav.servicesOffered', paths: ['services_offered'] },
+  { titleKey: 'crm.forms.sections.photoTags', paths: ['profile_photo_url', 'tags'] },
+  { titleKey: 'crm.common.customFields2', paths: ['dynamic_values_json'] },
   {
-    title: '12. Internal Tracking',
+    titleKey: 'crm.forms.sections.internalTracking',
     paths: ['lead_source', 'assigned_to', 'lead_status', 'priority', 'next_follow_up_date', 'notes'],
   },
 ];
@@ -146,8 +146,8 @@ function HostSections({ config }: Readonly<{ config: CrmOptionGroup }>) {
     <>
       {SECTIONS.map((section, idx) => (
         <FormAccordion
-          key={section.title}
-          title={section.titleKey ? `${section.title} ${t(section.titleKey)}` : section.title}
+          key={section.titleKey}
+          title={t('crm.forms.sections.numbered', { vars: { n: idx + 1, title: t(section.titleKey) } })}
           defaultExpanded={section.expanded}
           fieldPaths={section.paths}
         >

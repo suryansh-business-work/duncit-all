@@ -4,6 +4,7 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import EastIcon from '@mui/icons-material/East';
 import CallWave from './CallWave';
 import { useTranslation } from '@duncit/shell';
+import { crmCallNumber } from '@duncit/utils';
 
 interface Props {
   /** Caller-ID (From) — the Tech-portal Twilio number. */
@@ -16,14 +17,6 @@ interface Props {
   active: boolean;
   ai?: boolean;
 }
-
-const fmt = (raw: string): string => {
-  const s = String(raw || '').trim();
-  if (!s) return '—';
-  if (s.startsWith('+')) return s;
-  const digits = s.replace(/\D/g, '').replace(/^0+/, '');
-  return `+91 ${digits}`;
-};
 
 function Leg({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
@@ -68,14 +61,14 @@ export default function CallStage({ fromNumber, toNumber, statusLabel, tone, act
           justifyContent: "center",
           width: '100%'
         }}>
-        <Leg label={t('crm.components.callFrom')} value={fmt(fromNumber)} />
+        <Leg label={t('crm.components.callFrom')} value={crmCallNumber(fromNumber)} />
         <Stack spacing={0.25} sx={{
           alignItems: "center"
         }}>
           <EastIcon fontSize="small" color="disabled" />
-          {ai && <Chip size="small" color="primary" icon={<SmartToyIcon />} label="AI" sx={{ height: 22 }} />}
+          {ai && <Chip size="small" color="primary" icon={<SmartToyIcon />} label={t('crm.aiCall.badge')} sx={{ height: 22 }} />}
         </Stack>
-        <Leg label={t('crm.components.callTo')} value={fmt(toNumber)} />
+        <Leg label={t('crm.components.callTo')} value={crmCallNumber(toNumber)} />
       </Stack>
 
       <Box
@@ -110,7 +103,7 @@ export default function CallStage({ fromNumber, toNumber, statusLabel, tone, act
             fontWeight: 700,
             letterSpacing: 0.4
           }}>
-          {ai ? 'AI VOICE' : 'LIVE CALL'}
+          {ai ? t('crm.aiCall.voiceHeading') : t('crm.aiCall.liveHeading')}
         </Typography>
         <CallWave active={active} color={ai ? '#10b981' : '#6366f1'} />
       </Box>

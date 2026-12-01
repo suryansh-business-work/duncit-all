@@ -21,7 +21,7 @@ export default function VenueDetailsSection({ config }: Readonly<{ config: CrmOp
         name="super_category_id"
         label={t('crm.common.superCategory')}
         required
-        hint="Which super category is this venue being added under? Managed via admin."
+        hint={t('crm.forms.venueSuperCategoryHint')}
       />
       <CategorySelectors />
       <FieldGrid>
@@ -35,7 +35,7 @@ export default function VenueDetailsSection({ config }: Readonly<{ config: CrmOp
           label={t('crm.forms.otherVenueTypePleaseSpecify')}
           required
           size="small"
-          hint="You selected Other; describe the venue type."
+          hint={t('crm.forms.otherVenueTypeHint')}
         />
       )}
       <FormField name="venue_description" label={t('crm.forms.venueDescription')} size="small" multiline minRows={2} />

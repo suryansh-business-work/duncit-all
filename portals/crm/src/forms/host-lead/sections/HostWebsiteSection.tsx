@@ -11,7 +11,7 @@ export default function HostWebsiteSection() {
         label={t('crm.common.website')}
         size="small"
         placeholder="https://example.com"
-        hint="Host's personal or organization website."
+        hint={t('crm.forms.hostWebsiteHint')}
       />
     </Stack>
   );

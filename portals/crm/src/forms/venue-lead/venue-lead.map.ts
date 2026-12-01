@@ -1,30 +1,12 @@
-import type { CrmContact, VenueLead } from '../../api/crm.types';
+import { crmCleanContacts as cleanContacts, crmNumberOrNull as toNum, crmNumberText as numToStr } from '@duncit/utils';
+import type { VenueLead } from '../../api/crm.types';
 import { emptyContact } from '../fields/ContactsField';
 import { cleanSocialLinks, socialLinksToForm } from '../validation/socialLinks';
 import { cleanServices, servicesToForm } from '../validation/services';
 import { venueLeadInitialValues, type VenueLeadFormValues } from './venue-lead.types';
 
-const toNum = (value: string): number | null => {
-  const trimmed = value.trim();
-  if (trimmed === '') return null;
-  const parsed = Number(trimmed);
-  return Number.isNaN(parsed) ? null : parsed;
-};
-
-const numToStr = (value?: number | null): string => (value === null || value === undefined ? '' : String(value));
 const linesToArray = (value: string): string[] => value.split(/\r?\n|,/).map((item) => item.trim()).filter(Boolean);
 const arrayToLines = (value: string[]): string => value.join('\n');
-
-const cleanContacts = (contacts: CrmContact[]) =>
-  contacts
-    .filter((c) => c.name || c.mobile_number || c.email || c.whatsapp_number)
-    .map((c) => ({
-      name: c.name.trim(),
-      role: c.role.trim(),
-      mobile_number: c.mobile_number.trim(),
-      whatsapp_number: c.whatsapp_number.trim(),
-      email: c.email.trim(),
-    }));
 
 /** Form values → GraphQL VenueLeadInput. */
 export function toVenueLeadInput(v: VenueLeadFormValues) {

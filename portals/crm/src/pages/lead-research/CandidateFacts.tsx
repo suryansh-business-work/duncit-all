@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router';
 import { Box, Link, Stack, Typography } from '@mui/material';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
+import { crmCandidateInstagram } from '@duncit/utils';
 import type { LeadCandidate } from '../../api/leadResearch.gql';
 import ExternalLink from '../../components/ExternalLink';
 import { leadDetailPath } from '../../lib/leadKinds';
@@ -26,7 +27,7 @@ function Fact({ label, value }: Readonly<{ label: string; value: ReactNode }>) {
 export function CandidateFacts({ candidate }: Readonly<{ candidate: LeadCandidate }>) {
   const { t } = useTranslation();
   const place = [candidate.address, candidate.area, candidate.city].filter(Boolean).join(', ');
-  const instagram = candidate.instagram_url || candidate.instagram_handle;
+  const instagram = crmCandidateInstagram(candidate);
   return (
     <CandidateSection title={t('crm.leadResearch.details')}>
       <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)', columnGap: 2, rowGap: 0.75 }}>
@@ -35,7 +36,7 @@ export function CandidateFacts({ candidate }: Readonly<{ candidate: LeadCandidat
         {candidate.phones.length > 0 ? <Fact label={t('shell.common.phone')} value={candidate.phones.join(', ')} /> : null}
         {candidate.emails.length > 0 ? <Fact label={t('shell.common.email')} value={candidate.emails.join(', ')} /> : null}
         {candidate.website ? <Fact label={t('crm.common.website')} value={<ExternalLink href={candidate.website} />} /> : null}
-        {instagram ? <Fact label={t('crm.common.instagram')} value={<ExternalLink href={instagram} />} /> : null}
+        {instagram ? <Fact label={t('crm.common.instagram')} value={<ExternalLink href={instagram.href} />} /> : null}
       </Box>
       {candidate.description ? (
         <Typography variant="body2" sx={{ mt: 1.5, whiteSpace: 'pre-line' }}>

@@ -35,14 +35,14 @@ interface Props {
 }
 
 const SECTIONS = [
-  { title: '1. Basic Details', expanded: true, paths: ['super_category_id', 'seller_name', 'brand_name', 'business_type', 'city', 'area'] },
-  { title: '2. Contact Details', paths: ['contacts'] },
-  { title: '3. Products & Catalogue', paths: ['product_categories', 'catalog_size', 'price_range', 'fulfilment_mode', 'monthly_orders'] },
-  { title: '4. Tax & Online Presence', paths: ['gst_number', 'gst_applicable', 'website', 'instagram_link', 'social_links', 'marketplace_links'] },
-  { title: '5. Services Offered', paths: ['services_offered'] },
-  { title: '6. Photo, Tags & Custom Fields', paths: ['profile_photo_url', 'tags', 'dynamic_values_json'] },
+  { titleKey: 'crm.forms.sections.basicDetails', expanded: true, paths: ['super_category_id', 'seller_name', 'brand_name', 'business_type', 'city', 'area'] },
+  { titleKey: 'crm.forms.sections.contactDetails', paths: ['contacts'] },
+  { titleKey: 'crm.forms.sections.productsCatalogue', paths: ['product_categories', 'catalog_size', 'price_range', 'fulfilment_mode', 'monthly_orders'] },
+  { titleKey: 'crm.forms.sections.taxPresence', paths: ['gst_number', 'gst_applicable', 'website', 'instagram_link', 'social_links', 'marketplace_links'] },
+  { titleKey: 'shell.nav.servicesOffered', paths: ['services_offered'] },
+  { titleKey: 'crm.forms.sections.photoTagsCustom', paths: ['profile_photo_url', 'tags', 'dynamic_values_json'] },
   {
-    title: '7. Internal Tracking',
+    titleKey: 'crm.forms.sections.internalTracking',
     paths: ['lead_source', 'assigned_to', 'lead_status', 'priority', 'next_follow_up_date', 'notes'],
   },
 ];
@@ -111,6 +111,7 @@ export default function EcommLeadForm({
 }
 
 function EcommSections({ config }: Readonly<{ config: CrmOptionGroup }>) {
+  const { t } = useTranslation();
   const components = [
     <EcommBasicSection key="basic" />,
     <EcommContactsSection key="contacts" />,
@@ -124,8 +125,8 @@ function EcommSections({ config }: Readonly<{ config: CrmOptionGroup }>) {
     <>
       {SECTIONS.map((section, idx) => (
         <FormAccordion
-          key={section.title}
-          title={section.title}
+          key={section.titleKey}
+          title={t('crm.forms.sections.numbered', { vars: { n: idx + 1, title: t(section.titleKey) } })}
           defaultExpanded={section.expanded}
           fieldPaths={section.paths}
         >

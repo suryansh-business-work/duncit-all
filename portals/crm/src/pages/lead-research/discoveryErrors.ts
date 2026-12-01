@@ -1,5 +1,5 @@
 import type { Translate } from '@duncit/shell';
-import { firstGraphQLError, parseApiError } from '@duncit/utils';
+import { crmDiscoveryErrorKey, firstGraphQLError, parseApiError } from '@duncit/utils';
 
 /** The server refuses a discovery with NOT_CONFIGURED while the Serper key is missing. */
 export const isNotConfigured = (error: unknown): boolean => firstGraphQLError(error)?.extensions?.code === 'NOT_CONFIGURED';
@@ -10,7 +10,6 @@ export const isNotConfigured = (error: unknown): boolean => firstGraphQLError(er
  * reason for everything else (limits, a job still running).
  */
 export function discoveryErrorMessage(error: unknown, t: Translate): string {
-  if (isNotConfigured(error)) return t('crm.leadResearch.notConfiguredBody');
-  if (firstGraphQLError(error)?.extensions?.code === 'FORBIDDEN') return t('crm.leadResearch.cancelForbidden');
-  return parseApiError(error);
+  const key = crmDiscoveryErrorKey(firstGraphQLError(error)?.extensions?.code);
+  return key ? t(key) : parseApiError(error);
 }

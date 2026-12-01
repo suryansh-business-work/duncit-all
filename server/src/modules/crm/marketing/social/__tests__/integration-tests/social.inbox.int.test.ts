@@ -439,7 +439,8 @@ describe('suggestReply', () => {
     const draft = await suggestDirectMessage(id, SOMEONE);
     expect(draft.text).toHaveLength(1000);
     const turn = m(openaiChat).mock.calls[0][0].messages[1].content as string;
-    expect(turn).toContain('Asha: Is Sunday full?\nUs: Two spots left');
+    expect(turn).toContain('PERSON: Asha');
+    expect(turn).toContain('{"from":"person","text":"Is Sunday full?"}\n{"from":"duncit","text":"Two spots left"}');
     expect(m(openaiChat).mock.calls[0][0].detail).toBe(`conversation:${id}`);
     await expect(suggestDirectMessage('nope', SOMEONE)).rejects.toMatchObject({ extensions: { code: 'NOT_FOUND' } });
   });

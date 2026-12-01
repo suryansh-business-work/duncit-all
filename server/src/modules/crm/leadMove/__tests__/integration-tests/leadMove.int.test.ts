@@ -14,6 +14,9 @@ import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service
 import { MarketingLeadModel } from '@modules/crm/marketing/leads/marketingLead.model';
 import { marketingLeadService } from '@modules/crm/marketing/leads/marketingLead.service';
 import { EmailCampaignRecipientModel } from '@modules/crm/marketing/emailCampaignRecipient.model';
+import { chatHistory } from '@modules/crm/marketing/social/social.chat.match';
+import { SocialConversationModel } from '@modules/crm/marketing/social/social.conversation.model';
+import { conversationThread } from '@modules/crm/marketing/social/social.conversations';
 import { WaCampaignRecipientModel } from '@modules/crm/marketing/waCampaignRecipient.model';
 import { leadMoveResolvers } from '../../leadMove.resolver';
 import type { MoveInput, MoveResult } from '../../leadMove.service';
@@ -31,6 +34,12 @@ const list = (entity_type: string, query: Record<string, unknown> = {}, ctx = ma
 const oid = (id: string) => new Types.ObjectId(id);
 
 const badInput = (message: string) => ({ message, extensions: { code: 'BAD_USER_INPUT' } });
+
+/** The first use of a collection builds its indexes, which a slow machine takes its time over. */
+beforeAll(
+  () => Promise.all([VenueLeadModel.init(), HostLeadModel.init(), CommunityLeadModel.init(), LeadQualityModel.init(), MarketingLeadModel.init(), SocialConversationModel.init()]),
+  60_000
+);
 
 async function venueWithHistory() {
   const venue = await crmService.createVenueLead({
@@ -83,6 +92,25 @@ describe('moveCrmLeads', () => {
     expect(await EmailCampaignRecipientModel.findOne({ key: 'k1' }).lean()).toMatchObject(now);
     expect(await WaCampaignRecipientModel.findOne({ campaign_id: 'c2' }).lean()).toMatchObject(now);
     expect(await EmailCampaignRecipientModel.findOne({ key: 'k2' }).lean()).toMatchObject({ person_type: 'VENUE_LEAD', lead_type: 'VENUE_LEAD' });
+  });
+
+  it('takes the social chats mapped to it with it, and no other lead’s', async () => {
+    const { id } = await venueWithHistory();
+    const otherId = new Types.ObjectId();
+    const chat = (person: string, lead_map: Record<string, unknown>) =>
+      SocialConversationModel.create({ account_id: String(otherId), platform: 'INSTAGRAM', participant: { external_id: person, username: person }, lead_map: { auto: false, at: new Date(), ...lead_map } });
+    const own = await chat('own', { type: 'VENUE_LEAD', id: oid(id) });
+    const others = await chat('other', { type: 'VENUE_LEAD', id: otherId });
+    const whatsapp = await chat('whatsapp', { type: 'WA_LEAD', id: oid(id) });
+
+    expect(await move({ from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: [id] })).toMatchObject({ moved: 1 });
+
+    expect((await SocialConversationModel.findById(own._id).lean())?.lead_map).toMatchObject({ type: 'HOST_LEAD', id: oid(id), auto: false });
+    expect((await SocialConversationModel.findById(others._id).lean())?.lead_map).toMatchObject({ type: 'VENUE_LEAD', id: otherId });
+    expect((await SocialConversationModel.findById(whatsapp._id).lean())?.lead_map).toMatchObject({ type: 'WA_LEAD' });
+    // The lead's own Chats tab and the chat both know where it is now.
+    expect((await chatHistory('HOST_LEAD', id)).map((one) => [one.conversation_id, one.mapped])).toEqual([[String(own._id), true]]);
+    expect((await conversationThread(String(own._id))).conversation.mapped_lead).toMatchObject({ type: 'HOST_LEAD', lead_id: id, name: 'Clay Studio', image_url: 'https://cdn.example.com/logo.png' });
   });
 
   it('moves a venue lead to host leads under the same id, with everything that hangs off it', async () => {

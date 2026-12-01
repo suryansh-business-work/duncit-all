@@ -5,7 +5,8 @@ import { CHAT_THEME, ChatThemeContext, SAVE_CHAT_THEME, useChatBubble, type Chat
 import { CHAT_THEMES } from '@duncit/theme';
 import { renderWithProviders } from '../testkit';
 import { answerQuery, mutationOf, resetApollo } from '../mocks/reel-apollo-mock';
-import { makeChannel, makeChatActions, makeDmMessage, makeInsight, makeThread } from '../mocks';
+import { makeChannel, makeChatActions, makeChatClick, makeDmMessage, makeInsight, makeThread } from '../mocks';
+import { __setTableRows, tableById } from './table-mock';
 import type { SocialMessage } from '../../src/pages/inbox-page/dm.queries';
 
 const dialogsMock = vi.hoisted(() => ({ notify: vi.fn(), confirm: vi.fn(async () => true) }));
@@ -14,6 +15,11 @@ vi.mock('@duncit/dialogs', async (importOriginal) => ({
   notify: dialogsMock.notify,
   useConfirm: () => dialogsMock.confirm,
 }));
+const tableFetch = vi.hoisted(() => vi.fn());
+vi.mock('@duncit/table', async () => {
+  const mock = await import('./table-mock');
+  return { ...mock, useApolloTableFetch: (...args: unknown[]) => (tableFetch(...args), mock.useApolloTableFetch()) };
+});
 vi.mock('@apollo/client/react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@apollo/client/react')>()),
   ...(await import('../mocks/reel-apollo-mock')).hooks,
@@ -37,7 +43,7 @@ const clipboard = vi.hoisted(() => vi.fn(async () => true));
 vi.mock('@duncit/utils', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/utils')>()), copyToClipboard: clipboard }));
 
 import ThreadPane from '../../src/pages/direct-messages/thread/ThreadPane';
-import { SOCIAL_CHAT_LINK_INSIGHTS } from '../../src/pages/direct-messages/queries';
+import { SOCIAL_CHAT_LINK_CLICKS, SOCIAL_CHAT_LINK_INSIGHTS } from '../../src/pages/direct-messages/queries';
 
 type PaneProps = Parameters<typeof ThreadPane>[0];
 
@@ -56,6 +62,7 @@ const menuOf = (id: string) => {
 
 beforeEach(() => {
   resetApollo();
+  __setTableRows([]);
   vi.clearAllMocks();
   userCtx.user = { user_id: 'u1', roles: ['MARKETING_MANAGER'] };
 });
@@ -189,6 +196,38 @@ describe('a message’s menu', () => {
     expect(within(dialog).getByTestId('chat-insight-sl2')).toHaveTextContent('Not opened yet.');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByTestId('chat-insights')).not.toBeInTheDocument());
+  });
+
+  it('opens from the clicks on the bubble: each click with who made it, when and how many times', async () => {
+    answerQuery(SOCIAL_CHAT_LINK_INSIGHTS, { data: { socialChatLinkInsights: [makeInsight()] } });
+    __setTableRows([
+      makeChatClick({ id: 'k1', visitor_name: 'Asha K', visitor_no: 1, visitor_clicks: 3, clicked_at: '2026-11-30T10:00:00.000Z' }),
+      makeChatClick({ id: 'k2', visitor_no: 2, visitor_clicks: 1 }),
+      makeChatClick({ id: 'k3', visitor_no: null, visitor_clicks: null, consent_signal: 'NO_CONSENT' }),
+    ]);
+    renderPane({ thread: withMessages({ id: 'm', direction: 'OUT', status: 'SENT', links: [{ ...makeInsight().link, clicks: 1 }] }) });
+    const chip = within(bubble('m')).getByRole('button', { name: '1 link click' });
+    expect(chip).toHaveAttribute('aria-haspopup', 'dialog');
+    fireEvent.click(chip);
+    const dialog = await screen.findByTestId('chat-insights');
+    expect(within(dialog).getByRole('heading', { name: 'Who clicked, and when' })).toBeInTheDocument();
+    expect(tableFetch).toHaveBeenCalledWith(expect.anything(), SOCIAL_CHAT_LINK_CLICKS, 'socialChatLinkClicks', { extraVariables: { message_id: 'm', link_id: 'sl1' } }, ['m', 'sl1']);
+    await waitFor(() => expect(tableById('marketing-chat-link-clicks')).toHaveTextContent('Asha K'));
+    const table = tableById('marketing-chat-link-clicks');
+    expect(table).toHaveTextContent('Asha K3');
+    expect(table).toHaveTextContent('Visitor 21');
+    expect(table).toHaveTextContent('Not identified—');
+    expect(table).toHaveTextContent('2026-11-30T10:00:00.000Z');
+    expect(table).toHaveTextContent('Pune, MH, IN');
+  });
+
+  it('keeps the clicks readable on our coloured bubble', () => {
+    answerQuery(CHAT_THEME, { data: { chatTheme: 'BRAND' } });
+    renderPane({ thread: withMessages({ id: 'm', direction: 'OUT', status: 'SENT', links: [{ ...makeInsight().link }] }) });
+    const chip = getComputedStyle(within(bubble('m')).getByTestId('chat-clicks'));
+    // The chip sits on the page's own surface, so its words are the page's ink and not the bubble's.
+    expect(chip.color).not.toBe(getComputedStyle(bubble('m')).color);
+    expect(chip.color).toBe(getComputedStyle(document.body).color);
   });
 
   it('says when the insights cannot be read', async () => {

@@ -2,12 +2,14 @@ import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
 import { assertScope, requireRole } from '@middleware/rbac';
 import { userService } from '@modules/access/user/user.service';
+import type { TableQueryInput } from '@utils/table-query';
 import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import { conversationThread } from './social.conversations';
 import { assertFilled } from './social.chat.blanks';
 import { chatChannels } from './social.chat.channels';
 import type { ChatContent } from './social.chat.content';
 import { exportChats, type ChatExportInput } from './social.chat.export';
+import { messageLinkClicks } from './social.chat.clicks';
 import { messageLinkInsights } from './social.chat.links';
 import { chatHistory, chatHistoryThread, type ChatSubject } from './social.chat.match';
 import { socialAutomationMutations, socialAutomationQueries, socialAutomationTypes } from './social.automation.resolver';
@@ -53,6 +55,10 @@ export const socialChatResolvers = {
     socialChatLinkInsights: (_p: unknown, args: { message_id: string }, ctx: Ctx) => {
       requireRole(ctx, DM_ROLES);
       return messageLinkInsights(args.message_id);
+    },
+    socialChatLinkClicks: (_p: unknown, args: { message_id: string; link_id: string; query?: TableQueryInput | null }, ctx: Ctx) => {
+      requireRole(ctx, DM_ROLES);
+      return messageLinkClicks(args.message_id, args.link_id, args.query);
     },
     socialChatSummaries: (_p: unknown, args: { platform?: SocialPlatform | null; conversation_id?: string | null; limit?: number | null }, ctx: Ctx) => {
       requireRole(ctx, DM_ROLES);

@@ -44089,6 +44089,8 @@ export type Query = {
   socialChatHistoryThread: Array<SocialMessage>;
   /** Leads a chat can be mapped to (at most 20): those that already are this person first, then what was searched for, or the newest. Leave type out for every kind. */
   socialChatLeadOptions: Array<SocialChatLeadOption>;
+  /** Every click on one tracked link of a message, newest first: who opened it, when and how many times. link_id is a link id of socialChatLinkInsights; refused with NOT_FOUND when the message does not carry it. */
+  socialChatLinkClicks: SocialChatLinkClickTablePage;
   /** Who opened the links in one message: each tracked link with its clicks, countries, devices and platforms. */
   socialChatLinkInsights: Array<SocialChatLinkInsight>;
   /** The AI reviews kept, newest first: one chat's when conversation_id is given, else a network's (at most 50). */
@@ -49157,6 +49159,13 @@ export type QuerySocialChatLeadOptionsArgs = {
   conversation_id: Scalars['ID']['input'];
   search?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<SocialChatLeadType>;
+};
+
+
+export type QuerySocialChatLinkClicksArgs = {
+  link_id: Scalars['ID']['input'];
+  message_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -54436,6 +54445,38 @@ export type SocialChatLink = {
   last_clicked_at?: Maybe<Scalars['String']['output']>;
   short_url: Scalars['String']['output'];
   url: Scalars['String']['output'];
+};
+
+/** One click on a tracked link of a message: who, when, how often they opened it, from where and on what. */
+export type SocialChatLinkClick = {
+  __typename?: 'SocialChatLinkClick';
+  browser: Scalars['String']['output'];
+  city?: Maybe<Scalars['String']['output']>;
+  click_id: Scalars['String']['output'];
+  clicked_at: Scalars['String']['output'];
+  /** GPC, DNT or NO_CONSENT when the visitor was recorded without anything identifying, else null. */
+  consent_signal?: Maybe<Scalars['String']['output']>;
+  country?: Maybe<Scalars['String']['output']>;
+  device_type: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  os: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+  referrer_host?: Maybe<Scalars['String']['output']>;
+  region?: Maybe<Scalars['String']['output']>;
+  /** How many times this visitor opened the link in all; null when they did not allow tracking. */
+  visitor_clicks?: Maybe<Scalars['Int']['output']>;
+  /** The Duncit member who opened it, when they were signed in and allowed tracking; else null. Never guess a name. */
+  visitor_name?: Maybe<Scalars['String']['output']>;
+  /** Which visitor of this link, numbered in the order they first opened it; null when they did not allow tracking. */
+  visitor_no?: Maybe<Scalars['Int']['output']>;
+};
+
+export type SocialChatLinkClickTablePage = {
+  __typename?: 'SocialChatLinkClickTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialChatLinkClick>;
+  total: Scalars['Int']['output'];
 };
 
 export type SocialChatLinkInsight = {

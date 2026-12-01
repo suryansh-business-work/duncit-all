@@ -58,7 +58,7 @@ export default function MessageBubble({ message, actions }: Readonly<Props>) {
           })}
           data-testid={`chat-bubble-${message.id}`}
         >
-          <BubbleContent message={message} />
+          <BubbleContent message={message} onInsights={actions.onInsights} />
         </Box>
         <DuncitIconButton size="small" aria-label={t('marketing.chats.messageActions')} aria-haspopup="menu" onClick={openHere} data-testid={`chat-more-${message.id}`}>
           <MoreVertIcon fontSize="small" />

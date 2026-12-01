@@ -1,7 +1,8 @@
 import type { MockedResponse } from '@apollo/client/testing';
 import { vi } from 'vitest';
 import type { useConversationActions } from '../../src/pages/inbox-page/dms/useConversationActions';
-import { SOCIAL_CHAT_NAV, type SocialChatAccount, type SocialChatChannel, type SocialChatLeadOption, type SocialChatLinkInsight, type SocialChatNavChannel, type SocialChatSummary } from '../../src/pages/direct-messages/queries';
+import { makeShortLinkClickRow } from './short-links.mock';
+import { SOCIAL_CHAT_NAV, type SocialChatAccount, type SocialChatChannel, type SocialChatLeadOption, type SocialChatLinkClick, type SocialChatLinkInsight, type SocialChatNavChannel, type SocialChatSummary } from '../../src/pages/direct-messages/queries';
 
 export const chatNavMock = (channels: SocialChatNavChannel[]): MockedResponse => ({
   request: { query: SOCIAL_CHAT_NAV },
@@ -70,6 +71,14 @@ export const makeChatSummary = (over: Partial<SocialChatSummary> = {}): SocialCh
   tomorrow_plan: ['Post the slots'],
   created_by_name: 'Dee Em',
   created_at: '2026-11-30T10:00:00.000Z',
+  ...over,
+});
+
+export const makeChatClick = (over: Partial<SocialChatLinkClick> = {}): SocialChatLinkClick => ({
+  ...makeShortLinkClickRow(),
+  visitor_name: null,
+  visitor_no: 1,
+  visitor_clicks: 2,
   ...over,
 });
 

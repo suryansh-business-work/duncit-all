@@ -1,5 +1,6 @@
 import { Box, Chip, Link, Stack, Typography } from '@mui/material';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
+import InsightsIcon from '@mui/icons-material/Insights';
 import PlaceIcon from '@mui/icons-material/Place';
 import { useTranslation } from '@duncit/app-settings';
 import type { SocialMessage } from '../../inbox-page/dm.queries';
@@ -53,8 +54,23 @@ function PlaceView({ place }: Readonly<{ place: NonNullable<SocialMessage['locat
   );
 }
 
+interface Props {
+  message: SocialMessage;
+  /** Shows who opened the message's links. */
+  onInsights: (message: SocialMessage) => void;
+}
+
+/** The chip keeps the page's surface and ink, so it reads the same on our coloured bubble in light and dark. */
+const CLICKS_CHIP = {
+  alignSelf: 'flex-start',
+  bgcolor: 'background.paper',
+  color: 'text.primary',
+  '& .MuiChip-icon': { color: 'inherit' },
+  '&.MuiChip-clickable:hover, &.MuiChip-clickable.Mui-focusVisible': { bgcolor: 'background.paper', textDecoration: 'underline' },
+} as const;
+
 /** What a message says: its words, its files, its place, and how often its tracked links were opened. */
-export default function BubbleContent({ message }: Readonly<{ message: SocialMessage }>) {
+export default function BubbleContent({ message, onInsights }: Readonly<Props>) {
   const { t } = useTranslation();
   if (message.deleted_at) {
     return (
@@ -79,7 +95,16 @@ export default function BubbleContent({ message }: Readonly<{ message: SocialMes
         <AttachmentView key={attachment.url} attachment={attachment} />
       ))}
       {message.links.length > 0 && (
-        <Chip size="small" variant="outlined" label={t('marketing.chats.linkClicks', { count: clicks })} sx={{ alignSelf: 'flex-start', color: 'inherit' }} data-testid="chat-clicks" />
+        <Chip
+          size="small"
+          variant="outlined"
+          icon={<InsightsIcon />}
+          label={t('marketing.chats.linkClicks', { count: clicks })}
+          onClick={() => onInsights(message)}
+          aria-haspopup="dialog"
+          sx={CLICKS_CHIP}
+          data-testid="chat-clicks"
+        />
       )}
     </Stack>
   );

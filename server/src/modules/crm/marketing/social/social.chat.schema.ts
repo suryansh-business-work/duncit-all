@@ -312,6 +312,36 @@ export const socialChatTypeDefs = gql`
     stats: ShortLinkStats!
   }
 
+  "One click on a tracked link of a message: who, when, how often they opened it, from where and on what."
+  type SocialChatLinkClick {
+    id: ID!
+    click_id: String!
+    clicked_at: String!
+    "The Duncit member who opened it, when they were signed in and allowed tracking; else null. Never guess a name."
+    visitor_name: String
+    "Which visitor of this link, numbered in the order they first opened it; null when they did not allow tracking."
+    visitor_no: Int
+    "How many times this visitor opened the link in all; null when they did not allow tracking."
+    visitor_clicks: Int
+    platform: String!
+    referrer_host: String
+    device_type: String!
+    os: String!
+    browser: String!
+    country: String
+    region: String
+    city: String
+    "GPC, DNT or NO_CONSENT when the visitor was recorded without anything identifying, else null."
+    consent_signal: String
+  }
+
+  type SocialChatLinkClickTablePage {
+    rows: [SocialChatLinkClick!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
   type SocialChatLocation {
     latitude: Float!
     longitude: Float!
@@ -514,6 +544,8 @@ export const socialChatTypeDefs = gql`
     socialChatChannels: [SocialChatChannel!]!
     "Who opened the links in one message: each tracked link with its clicks, countries, devices and platforms."
     socialChatLinkInsights(message_id: ID!): [SocialChatLinkInsight!]!
+    "Every click on one tracked link of a message, newest first: who opened it, when and how many times. link_id is a link id of socialChatLinkInsights; refused with NOT_FOUND when the message does not carry it."
+    socialChatLinkClicks(message_id: ID!, link_id: ID!, query: TableQueryInput): SocialChatLinkClickTablePage!
     "The AI reviews kept, newest first: one chat's when conversation_id is given, else a network's (at most 50)."
     socialChatSummaries(platform: SocialPlatform, conversation_id: ID, limit: Int): [SocialChatSummary!]!
     "The social chats of a lead or user: matched by handle, by a phone or email they wrote, or through their Marketing lead."

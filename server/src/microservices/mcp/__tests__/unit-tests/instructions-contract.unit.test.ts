@@ -45,6 +45,7 @@ describe('direct messages', () => {
     const named = [
       'marketing_social_chat_channels',
       'marketing_social_chat_link_insights',
+      'marketing_social_chat_link_clicks',
       'marketing_social_chat_summaries',
       'marketing_create_social_chat_summary',
       'marketing_send_social_chat_message',

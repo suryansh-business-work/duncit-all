@@ -251,7 +251,7 @@ describe('social Inbox replies', () => {
     expect(needsConfirmation('MUTATION', 'deleteSocialMessage')).toBe(true);
     expect(needsConfirmation('MUTATION', 'exportSocialChats')).toBe(true);
     for (const field of ['scoreSocialConversation', 'createSocialChatSummary']) expect(needsConfirmation('MUTATION', field)).toBe(false);
-    for (const field of ['socialChatChannels', 'socialChatHistory', 'socialChatLinkInsights', 'socialChatSummaries']) expect(needsConfirmation('QUERY', field)).toBe(false);
+    for (const field of ['socialChatChannels', 'socialChatHistory', 'socialChatLinkInsights', 'socialChatLinkClicks', 'socialChatSummaries']) expect(needsConfirmation('QUERY', field)).toBe(false);
   });
 });
 

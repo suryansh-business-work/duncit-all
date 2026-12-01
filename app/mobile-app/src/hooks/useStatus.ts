@@ -29,6 +29,8 @@ export interface StatusSlide {
   /** Duncit's own status only — where its "See more" leads (an in-app path or
    * an https URL). Absent on member, club and sponsored slides. */
   linkUrl?: string | null;
+  /** Duncit's own status only — the campaign it belongs to, when one shows it. */
+  campaignId?: string;
 }
 
 export interface StatusGroup {

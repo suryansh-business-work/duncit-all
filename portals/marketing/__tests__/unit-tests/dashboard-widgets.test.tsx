@@ -50,7 +50,8 @@ const renderDashboard = (mocks = [marketingDashboardMock()]) =>
       <>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/publish/calendar" element={<Where />} />
-        <Route path="/social/inbox" element={<Where />} />
+        <Route path="/dms/comments" element={<Where />} />
+        <Route path="/dms" element={<Where />} />
         <Route path="/approvals" element={<Where />} />
         <Route path="/activity" element={<Where />} />
         <Route path="/analytics/overview" element={<Where />} />
@@ -123,7 +124,6 @@ describe('Dashboard › Insights', () => {
           links: { ...board.links, total_clicks: 0, conversions: 0 },
           campaigns: { ...board.campaigns, failed: 0, recipients: 0 },
           social: { ...board.social, failed: 0, attention: 0, by_platform: [] },
-          leads: { ...board.leads, found: 0 },
           runs: { awaiting_approval: 0, running: 0, completed: 0, failed: 0, spend: 0 },
           inbox: { open: 0, flagged: 0, unassigned: 0, mine: 0, open_dms: 0 },
         },
@@ -144,13 +144,13 @@ describe('Dashboard › Inbox workload', () => {
     expect(within(card).getByTestId('dashboard-inbox-MINE')).toHaveTextContent('Mine2');
     expect(within(card).getByTestId('dashboard-inbox-DMS')).toHaveTextContent('Open DMs6');
     fireEvent.click(within(card).getByTestId('dashboard-inbox-UNASSIGNED'));
-    expect(await where()).toBe('/social/inbox?channel=all&view=UNASSIGNED');
+    expect(await where()).toBe('/dms/comments?channel=all&view=UNASSIGNED');
   });
 
   it('opens the open DMs on the DMs tab', async () => {
     renderDashboard();
     fireEvent.click(await screen.findByTestId('dashboard-inbox-DMS'));
-    expect(await where()).toBe('/social/inbox?channel=dms&view=OPEN');
+    expect(await where()).toBe('/dms');
   });
 
   it('says the Inbox is clear instead of drawing empty bars', async () => {

@@ -268,4 +268,9 @@ describe('buildOfficialEntry', () => {
       linkInternal: true,
     });
   });
+
+  it('says which campaign shows a slide, and nothing for one made on its own', () => {
+    const entry = buildOfficialEntry([slide({ campaignId: 'c1' }), slide({ id: 's2' })] as any, 'Duncit', 'Duncit');
+    expect(entry?.viewer.slides?.map((shown) => shown.campaignId)).toEqual(['c1', undefined]);
+  });
 });

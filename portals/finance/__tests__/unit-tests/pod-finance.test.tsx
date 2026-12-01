@@ -90,12 +90,15 @@ describe('PodFinanceDetailPage', () => {
     mount(podBreakdownMock());
     expect(await screen.findByRole('heading', { name: 'Yoga' })).toBeInTheDocument();
     expect(screen.getByText('Frozen snapshot')).toBeInTheDocument();
-    // The shared four-way split, host first: GST 150 + fee 42 + host
-    // commission 40 + venue commission 40 = 272 to Duncit & govt.
+    // The shared five-way split, host first: fee 42 + host commission 40 +
+    // venue commission 40 = 122 to Duncit, and GST 150 in the govt row.
     expect(screen.getByRole('button', { name: 'Host Earning' })).toBeInTheDocument();
     expect(screen.getByText('₹368.00')).toBeInTheDocument();
     expect(screen.getByText('₹360.00')).toBeInTheDocument();
-    expect(screen.getByText('₹272.00')).toBeInTheDocument();
+    expect(screen.getByText('₹122.00')).toBeInTheDocument();
+    expect(
+      within(screen.getByTestId('earnings-split-govt')).getByText('₹150.00'),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId('earnings-split-reconcile-warning')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /back to pod finance/i }));
     expect(screen.getByTestId('list-probe')).toBeInTheDocument();

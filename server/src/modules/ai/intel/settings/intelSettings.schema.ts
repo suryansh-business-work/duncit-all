@@ -9,6 +9,7 @@ import type { IntelSettings, IntelSettingsSection } from './intelSettings.types'
  */
 
 const modelId = z.string().trim().min(1).max(80).regex(/^[A-Za-z0-9._:-]+$/, 'Letters, digits, dot, dash, colon or underscore only');
+const modelOrDefault = z.union([z.literal(''), modelId]);
 const hostName = z.string().trim().toLowerCase().min(1).max(253).regex(/^[a-z0-9.-]+$/, 'A host name such as mcp.duncit.com');
 
 const policy = z.object({
@@ -27,9 +28,10 @@ export const SECTION_SCHEMAS: { [K in IntelSettingsSection]: z.ZodType<IntelSett
   }),
   models: z
     .array(z.object({ id: modelId, label: z.string().trim().min(1).max(60), enabled: z.boolean(), is_default: z.boolean() }))
-    .min(1)
-    .max(30)
-    .refine((list) => list.filter((m) => m.is_default && m.enabled).length === 1, 'Exactly one enabled model must be the default')
+    .max(100)
+    .refine((list) => list.filter((m) => m.is_default).length <= 1, 'Only one model can be the default')
+    .refine((list) => list.every((m) => m.enabled || !m.is_default), 'The default model must be switched on')
+    .refine((list) => list.length === 0 || list.some((m) => m.enabled), 'At least one model must be switched on')
     .refine((list) => new Set(list.map((m) => m.id)).size === list.length, 'Each model id can be listed once'),
   chat: z.object({
     temperature: z.number().min(0).max(2),
@@ -54,7 +56,7 @@ export const SECTION_SCHEMAS: { [K in IntelSettingsSection]: z.ZodType<IntelSett
     ocr_images: z.boolean(),
     extract_pdf: z.boolean(),
     default_visibility: z.enum(MEDIA_VISIBILITY),
-    vision_model: modelId,
+    vision_model: modelOrDefault,
   }),
   sync: z.object({
     paused: z.boolean(),

@@ -23,11 +23,13 @@ const job = (o: Record<string, unknown> = {}) => ({
   total: 0,
   processed: 0,
   valid: 0,
-  invalid: 0,
-  duplicates: 0,
   communities: 0,
   groups: 0,
-  leads_created: 0,
+  members: 0,
+  hidden: 0,
+  named: 0,
+  already_leads: 0,
+  duncit_users: 0,
   error: null,
   ...o,
 });
@@ -71,7 +73,7 @@ describe('WaExtractionBanner', () => {
     expect(screen.getByText('Extracting data…')).toBeOnTheScreen();
     expect(screen.getByText('0 / … contacts (0%)')).toBeOnTheScreen();
     expect(screen.getByTestId('wa-extraction-bar').props.accessibilityValue).toBeUndefined();
-    expect(screen.getByText('New leads: 0')).toBeOnTheScreen();
+    expect(screen.getByText('Memberships: 0')).toBeOnTheScreen();
     await press('wa-extraction-minimize');
     expect(await screen.findByText('Extracting 0%')).toBeOnTheScreen();
     expect(screen.queryByTestId('wa-extraction-card')).toBeNull();
@@ -82,11 +84,13 @@ describe('WaExtractionBanner', () => {
       total: 200,
       processed: 50,
       valid: 40,
-      invalid: 6,
-      duplicates: 4,
       communities: 3,
       groups: 12,
-      leads_created: 38,
+      members: 61,
+      hidden: 9,
+      named: 33,
+      already_leads: 7,
+      duncit_users: 5,
     });
     renderWithTheme(<WaExtractionBanner />);
     await openCard('Extracting 25%');
@@ -94,16 +98,24 @@ describe('WaExtractionBanner', () => {
     expect(screen.getByTestId('wa-extraction-bar').props.accessibilityValue).toMatchObject({
       now: 25,
     });
-    expect(screen.getByText('Valid: 40')).toBeOnTheScreen();
-    expect(screen.getByText('Invalid: 6')).toBeOnTheScreen();
-    expect(screen.getByText('Duplicates: 4')).toBeOnTheScreen();
+    expect(screen.getByText('Memberships: 61')).toBeOnTheScreen();
+    expect(screen.getByText('Named: 33')).toBeOnTheScreen();
+    expect(screen.getByText('Hidden: 9')).toBeOnTheScreen();
+    expect(screen.getByText('Already leads: 7')).toBeOnTheScreen();
+    expect(screen.getByText('On Duncit: 5')).toBeOnTheScreen();
     expect(screen.getByLabelText('Cancel extraction')).toBeOnTheScreen();
 
     await press('wa-extraction-details');
     expect(screen.getByText('Extraction summary')).toBeOnTheScreen();
     expect(screen.getByText('50 / 200')).toBeOnTheScreen();
-    expect(screen.getByText('38')).toBeOnTheScreen();
-    expect(screen.getByText('RUNNING')).toBeOnTheScreen();
+    expect(screen.getByText('With a number')).toBeOnTheScreen();
+    expect(screen.getByText('40')).toBeOnTheScreen();
+    expect(screen.getByText('61')).toBeOnTheScreen();
+    // The state in words, not the code, and that an extraction makes no leads.
+    expect(screen.queryByText('RUNNING')).toBeNull();
+    expect(
+      screen.getByText('Extracting never creates leads. Filter, select people and add them.'),
+    ).toBeOnTheScreen();
     expect(screen.queryByTestId('wa-extraction-summary-error')).toBeNull();
     await press('wa-extraction-leads');
     expect(navigationRef.navigate).toHaveBeenCalledWith('UserLeads');
@@ -133,11 +145,11 @@ describe('WaExtractionBanner', () => {
   });
 
   it('dismisses a finished job until the next one', async () => {
-    current = job({ status: 'DONE', total: 20, processed: 20, leads_created: 7 });
+    current = job({ status: 'DONE', total: 20, processed: 20, members: 7 });
     renderWithTheme(<WaExtractionBanner />);
     await openCard('Extraction finished');
     expect(screen.getByText('20 contacts processed')).toBeOnTheScreen();
-    expect(screen.getByText('New leads: 7')).toBeOnTheScreen();
+    expect(screen.getByText('Memberships: 7')).toBeOnTheScreen();
     expect(screen.getByLabelText('Dismiss')).toBeOnTheScreen();
     await press('wa-extraction-close');
     expect(screen.queryByTestId('wa-extraction-banner')).toBeNull();

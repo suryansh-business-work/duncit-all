@@ -28,7 +28,7 @@ import { APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRou
 import { useActivePing } from './app/useActivePing';
 import { useClickstreamTracking } from './app/useClickstreamTracking';
 import { useHapticFeedback } from './app/useHapticFeedback';
-import { useShortLinkJourney } from './app/useShortLinkJourney';
+import { useArrivals } from './app/useArrivals';
 import { useBrandingAssets } from './hooks/useBrandingAssets';
 import { useDynamicFavicon } from './hooks/useDynamicFavicon';
 import { StatusUploadProvider } from './components/status-upload/StatusUploadProvider';
@@ -83,8 +83,8 @@ export default function App() {
     superCategory,
   });
   useHapticFeedback(isAuthed);
-  // Only does anything for a visitor who arrived through a duncit.com link.
-  useShortLinkJourney(isAuthed);
+  // Only does anything for a visitor a duncit.com link or a campaign's push brought here.
+  useArrivals(isAuthed);
 
   return (
     <TabSearchDefaultProvider searchable={false}>

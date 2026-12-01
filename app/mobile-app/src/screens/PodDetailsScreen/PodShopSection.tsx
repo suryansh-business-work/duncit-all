@@ -18,6 +18,8 @@ interface PodShopSectionProps {
   seats: number;
   /** The viewer already holds this pod, so nothing more can be rented on it. */
   joined?: boolean;
+  /** The pod is over: both lists become a read-only "What was on offer". */
+  isExpired?: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export function PodShopSection({
   onVariantQuantity,
   seats,
   joined = false,
+  isExpired = false,
 }: Readonly<PodShopSectionProps>) {
   // The generated PodMode is a TS enum; compared as the string the server sends.
   const rentable = String(pod.pod_mode) !== 'VIRTUAL' && Boolean(pod.venue_id);
@@ -71,6 +74,7 @@ export function PodShopSection({
         )
       }
       readOnly={pod.products_enabled === false}
+      isExpired={isExpired}
     />
   );
 
@@ -84,7 +88,9 @@ export function PodShopSection({
         rentals={rentals}
         picks={picks}
         seats={seats}
-        joined={joined}
+        // Its note sends the guest to the venue to rent something — not once the pod is over.
+        joined={joined && !isExpired}
+        isExpired={isExpired}
       />
     </Reveal>
   );

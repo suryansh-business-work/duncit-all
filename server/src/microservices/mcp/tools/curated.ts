@@ -4,6 +4,8 @@ import { describeToolTool, listToolsTool, searchToolsTool } from './meta/catalog
 import { selfTestTool } from './meta/self-test.tool';
 import { myUsageTool } from './meta/usage.tool';
 import { whoamiTool } from './meta/whoami.tool';
+import { podPageTool } from './pods/pod-page.tool';
+import { POD_MONEY_TOOLS } from './pods/pod-money.tools';
 import { podTimingAuditTool } from './pods/pod-timing.tool';
 import {
   checkLeadDuplicatesTool,
@@ -20,10 +22,12 @@ import {
   saveLeadCandidatesTool,
 } from './crm/lead-discovery.tools';
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
-import { moveCrmLeadsTool } from './crm/lead-move.tools';
+import { listCrmLeadsToMoveTool, moveCrmLeadsTool } from './crm/lead-move.tools';
 import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
+import { mobileReleaseReadinessTool } from './tech/mobile-release.tool';
+import { uploadFileTool } from './uploads/upload-file.tool';
 import type { CuratedTool } from './tool.types';
 
 /** Every hand-written tool. The rest of the catalog is derived from the API (catalog/build.ts). */
@@ -37,6 +41,10 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   myUsageTool,
   selfTestTool,
   podTimingAuditTool,
+  // A pod's details page as mWeb and the app show it, the past state included.
+  podPageTool,
+  // A pod’s money in the five rows its screens show, one tool per screen (all read-only).
+  ...POD_MONEY_TOOLS,
   // CRM lead quality & research (PRD 31): search, discover, verify, score, de-duplicate, queue, add.
   searchCrmLeadsTool,
   discoverExternalLeadsTool,
@@ -51,7 +59,8 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   cancelLeadSearchJobTool,
   retryLeadSearchJobTool,
   getLeadQualitySettingsTool,
-  // CRM leads filed under the wrong type: Marketing › Tools › Move leads.
+  // CRM leads filed under the wrong type: CRM › Tools › Move leads.
+  listCrmLeadsToMoveTool,
   moveCrmLeadsTool,
   // Lead Quality V2: Social Intelligence and verification diagnostics (all read-only).
   getSocialProfileIntelligenceTool,
@@ -61,4 +70,8 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialPostMediaTool,
   getSocialPostsMediaBatchTool,
   getSocialVideoFramesTool,
+  // Tech › Mobile Applications: what can be released now, and what stops the rest (read-only).
+  mobileReleaseReadinessTool,
+  // Uploads: one file from this chat, a link or base64, into the store the person chose.
+  uploadFileTool,
 ];

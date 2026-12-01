@@ -4,7 +4,10 @@ import { logs } from '@observability/log';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { applePrivateKeyPem } from '@modules/access/auth/auth.apple';
 import { AppBuildModel } from './appBuild.model';
+import type { AppBuildApp } from './appBuild.model';
 import { appFilter } from './appBuild.apps';
+import { configuredIdentifier, MOBILE_APPS } from './appRegistry';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
 import { IosSigningModel, type IIosSigning } from './iosSigning.model';
 import { buildP12, certificateTeamId, newSigningRequest } from './iosSigning.crypto';
 import {
@@ -31,13 +34,13 @@ export type IosSigningFileKind = 'CERTIFICATE' | 'PROFILE' | 'P12' | 'API_KEY';
 
 export const badInput = (msg: string) => new GraphQLError(msg, { extensions: { code: 'BAD_USER_INPUT' } });
 
-const notConfigured = () =>
+const notConfigured = (app: AppBuildApp) =>
   badInput(
-    'App Store Connect is not connected. Add the API key and bundle ID in Environment Variables → App Store Connect.'
+    `App Store Connect is not connected for ${MOBILE_APPS[app].name}. Add the API key and bundle ID in Environment Variables → App Store Connect.`
   );
 
 export const noSigning = () =>
-  badInput('No iOS signing files yet — generate them in Tech → App Builds → Settings → App Store Connect.');
+  badInput('No iOS signing files yet — generate them in Tech → Mobile Applications → Settings → Signing.');
 
 export const expiredSigning = () =>
   badInput('The iOS signing certificate has expired. Generate new signing files.');
@@ -51,28 +54,28 @@ interface AscConfig {
   bundleId: string;
 }
 
-/** The App Store Connect key and bundle ID, or null while any part is missing. Shared with the release and listing services. */
-export async function readAscConfig(): Promise<AscConfig | null> {
+/** The App Store Connect key and one app's bundle ID, or null while any part is missing. Shared with the release and listing services. */
+export async function readAscConfig(app: AppBuildApp = 'DUNCIT'): Promise<AscConfig | null> {
   const [issuerId, keyId, privateKey, bundleId] = await Promise.all([
     getRuntimeEnvValue('APP_STORE_CONNECT_ISSUER_ID'),
     getRuntimeEnvValue('APP_STORE_CONNECT_KEY_ID'),
     getRuntimeEnvValue('APP_STORE_CONNECT_PRIVATE_KEY'),
-    getRuntimeEnvValue('APP_STORE_CONNECT_BUNDLE_ID'),
+    configuredIdentifier(app, 'IOS'),
   ]);
   const creds = { issuerId: issuerId.trim(), keyId: keyId.trim(), privateKey: privateKey.trim() };
-  if (!creds.issuerId || !creds.keyId || !creds.privateKey || !bundleId.trim()) return null;
-  return { creds, bundleId: bundleId.trim() };
+  if (!creds.issuerId || !creds.keyId || !creds.privateKey || !bundleId) return null;
+  return { creds, bundleId };
 }
 
 /** The App Store Connect key and bundle ID, or a thrown error naming where to configure them. */
-export async function requireAscConfig(): Promise<AscConfig> {
-  const config = await readAscConfig();
-  if (!config) throw notConfigured();
+export async function requireAscConfig(app: AppBuildApp = 'DUNCIT'): Promise<AscConfig> {
+  const config = await readAscConfig(app);
+  if (!config) throw notConfigured(app);
   return config;
 }
 
 /** What the portal may know about an identity. Never the key or the files. */
-function pubSigning(doc: IIosSigning) {
+export function pubSigning(doc: IIosSigning) {
   return {
     id: String(doc._id),
     bundle_id: doc.bundle_id,
@@ -88,14 +91,16 @@ function pubSigning(doc: IIosSigning) {
 /** The member app's newest identity. Duncit CRM profiles are kept beside it and never count here. */
 export const newest = () => IosSigningModel.findOne(appFilter('DUNCIT')).sort({ created_at: -1 });
 
-/** The settings card: whether the key is there, for which app, and the current identity. */
-export async function appStoreSettings() {
-  const [config, current] = await Promise.all([readAscConfig(), newest()]);
-  return {
-    configured: Boolean(config),
-    bundleId: config?.bundleId ?? '',
-    signing: current ? pubSigning(current) : null,
-  };
+/** The newest profile made for one app, as the portal may see it. Null until there is one. */
+export async function currentSigning(app: AppBuildApp) {
+  const doc = await IosSigningModel.findOne(appFilter(app)).sort({ created_at: -1 });
+  return doc ? pubSigning(doc) : null;
+}
+
+/** The settings card: whether the key is there, for which app, and its current identity. */
+export async function appStoreSettings(app: AppBuildApp = 'DUNCIT') {
+  const [config, signing] = await Promise.all([readAscConfig(app), currentSigning(app)]);
+  return { configured: Boolean(config), bundleId: config?.bundleId ?? '', signing };
 }
 
 /** A password for one .p12. Made per download, so none is ever stored. */
@@ -152,6 +157,13 @@ export async function generateIosSigning(by: string) {
       certificate_serial: cert.serialNumber,
       profile_uuid: profile.uuid,
     });
+    await recordMobileAudit({
+      app: 'DUNCIT',
+      platform: 'IOS',
+      action: 'SIGNING_GENERATED',
+      summary: `${bundleId} · certificate ${cert.serialNumber}`,
+      actor: by,
+    });
     return pubSigning(doc);
   } catch (err) {
     throw badInput(err instanceof Error ? err.message : String(err));
@@ -176,6 +188,13 @@ export async function iosSigningFile(id: string, kind: IosSigningFileKind, by: s
   const doc = await IosSigningModel.findById(id).select('+private_key_pem');
   if (!doc) throw badInput('Those signing files no longer exist.');
   logs.server.warn('appBuild', 'iosSigningDownload', { by, kind, certificate_serial: doc.certificate_serial });
+  await recordMobileAudit({
+    app: doc.app === 'CRM' ? 'CRM' : 'DUNCIT',
+    platform: 'IOS',
+    action: 'SIGNING_DOWNLOADED',
+    summary: `${kind} · certificate ${doc.certificate_serial}`,
+    actor: by,
+  });
   const base = doc.bundle_id;
   switch (kind) {
     case 'CERTIFICATE':

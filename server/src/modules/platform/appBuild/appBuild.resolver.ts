@@ -11,7 +11,8 @@ import {
   iosSigningForBuild,
   type IosSigningFileKind,
 } from './iosSigning.service';
-import { crmIosSigningBundle } from './iosSigning.crm';
+import { crmIosSigningBundle, generateCrmIosSigning } from './iosSigning.crm';
+import type { ReleaseConfirmation } from '@modules/platform/mobileApp/releasePolicy';
 import type { TableQueryInput } from '@utils/table-query';
 
 // App builds are a Tech-portal capability. The CI workflows authenticate with
@@ -44,9 +45,9 @@ export const appBuildResolvers = {
       requireRole(ctx, [...CRM_RW]);
       return crmAppBuildSettings();
     },
-    appBuildSettings: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    appBuildSettings: (_p: unknown, args: { app?: AppBuildApp | null }, ctx: GraphQLContext) => {
       requireRole(ctx, BUILDS_MANAGE);
-      return appBuildService.settings();
+      return appBuildService.settings(args.app);
     },
     appBuildTriggerConfig: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, BUILDS_MANAGE);
@@ -91,28 +92,32 @@ export const appBuildResolvers = {
       return appBuildService.updateSettings(args.input);
     },
     deleteAppBuild: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, BUILDS_MANAGE);
-      return appBuildService.remove(args.id);
+      const user = requireRole(ctx, BUILDS_MANAGE);
+      return appBuildService.remove(args.id, user.email ?? user.id);
     },
     pushAppBuildToPlayStore: (
       _p: unknown,
-      args: { id: string; track: PlayStoreTrack },
+      args: { id: string; track: PlayStoreTrack; rollout_pct?: number | null; confirm?: ReleaseConfirmation | null },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, BUILDS_MANAGE);
-      return appBuildService.pushToPlayStore(args.id, args.track, user);
+      return appBuildService.pushToPlayStore(args.id, args.track, user, {
+        rolloutPct: args.rollout_pct,
+        confirm: args.confirm,
+      });
     },
     pushAppBuildToAppStore: (
       _p: unknown,
-      args: { id: string; track: AppStoreTrack },
+      args: { id: string; track: AppStoreTrack; confirm?: ReleaseConfirmation | null },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, BUILDS_MANAGE);
-      return appBuildService.pushToAppStore(args.id, args.track, user);
+      return appBuildService.pushToAppStore(args.id, args.track, user, args.confirm);
     },
-    generateIosSigning: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    generateIosSigning: (_p: unknown, args: { app?: AppBuildApp | null }, ctx: GraphQLContext) => {
       const user = requireRole(ctx, BUILDS_MANAGE);
-      return generateIosSigning(user.email ?? user.id);
+      const by = user.email ?? user.id;
+      return args.app === 'CRM' ? generateCrmIosSigning(by) : generateIosSigning(by);
     },
     crmIosSigningBundle: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireRole(ctx, BUILDS_MANAGE);

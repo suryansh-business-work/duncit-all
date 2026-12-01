@@ -1,6 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { WA_EXTRACTION_POLL_MS } from '@duncit/utils';
+import type { MutationWaStartExtractionArgs } from '@duncit/gql-types';
+import { notifyError } from '@duncit/dialogs';
+import { logs } from '@duncit/logs';
+import { useTranslation } from '@duncit/shell';
+import { parseApiError, WA_EXTRACTION_POLL_MS } from '@duncit/utils';
 import {
   WA_CANCEL_EXTRACTION,
   WA_EXTRACTION,
@@ -14,9 +18,10 @@ interface ExtractionCtx {
   starting: boolean;
   open: boolean;
   setOpen: (v: boolean) => void;
-  start: () => Promise<void>;
+  /** Pull contacts and groups; `readMessages` reads each group's recent messages too, which is slower. */
+  start: (readMessages?: boolean) => Promise<void>;
   cancel: () => Promise<void>;
-  onDone?: () => void;
+  /** What to do when a job finishes, e.g. read the tables again; undefined when the page leaves. */
   setOnDone: (cb: (() => void) | undefined) => void;
 }
 
@@ -25,24 +30,30 @@ const Ctx = createContext<ExtractionCtx | null>(null);
 /** App-wide WhatsApp extraction state: starts a background job and polls its
  * progress so the floating widget persists across navigation. */
 export function ExtractionProvider({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { t } = useTranslation();
   const authed = !!getToken();
   const [open, setOpen] = useState(false);
   const [onDone, setOnDone] = useState<(() => void) | undefined>(undefined);
-  const { data, startPolling, stopPolling, refetch } = useQuery<any>(WA_EXTRACTION, {
+  const { data, startPolling, stopPolling, refetch } = useQuery<{ waExtraction: WaExtraction | null }>(WA_EXTRACTION, {
     skip: !authed,
     fetchPolicy: 'network-only',
   });
-  const [startMut, { loading: starting }] = useMutation<any>(WA_START_EXTRACTION);
-  const [cancelMut] = useMutation<any>(WA_CANCEL_EXTRACTION);
+  // Until the job itself is read back, so the buttons never come alive in between.
+  const [starting, setStarting] = useState(false);
+  const [startMut] = useMutation<{ waStartExtraction: WaExtraction }, MutationWaStartExtractionArgs>(WA_START_EXTRACTION);
+  const [cancelMut] = useMutation<{ waCancelExtraction: WaExtraction | null }>(WA_CANCEL_EXTRACTION);
   const job: WaExtraction | null = data?.waExtraction ?? null;
   const running = job?.status === 'RUNNING';
+
+  // A function given to a state setter is an updater, so it is wrapped to be stored as it is.
+  const keepOnDone = useCallback((cb: (() => void) | undefined) => setOnDone(() => cb), []);
 
   useEffect(() => {
     if (running) startPolling(WA_EXTRACTION_POLL_MS);
     else stopPolling();
   }, [running, startPolling, stopPolling]);
 
-  // Fire the completion callback (e.g. refetch the leads table) once per finish.
+  // Fire the completion callback (e.g. refetch the contacts table) once per finish.
   const [lastDone, setLastDone] = useState<string | null>(null);
   useEffect(() => {
     if (job?.status === 'DONE' && job.id !== lastDone) {
@@ -51,21 +62,38 @@ export function ExtractionProvider({ children }: Readonly<{ children: React.Reac
     }
   }, [job, lastDone, onDone]);
 
-  const start = useCallback(async () => {
-    setOpen(true);
-    await startMut().catch(() => undefined);
-    await refetch();
-    startPolling(WA_EXTRACTION_POLL_MS);
-  }, [startMut, refetch, startPolling]);
+  const start = useCallback(
+    async (readMessages = false) => {
+      setOpen(true);
+      setStarting(true);
+      try {
+        await startMut({ variables: { input: { read_messages: readMessages } } });
+      } catch (error) {
+        logs.portal.crm.error('ExtractionProvider', 'start', { error });
+        notifyError(parseApiError(error, t('crmWaGen.extract.startFailed')));
+      }
+      try {
+        await refetch();
+      } finally {
+        setStarting(false);
+      }
+    },
+    [startMut, refetch, t],
+  );
 
   const cancel = useCallback(async () => {
-    await cancelMut().catch(() => undefined);
+    try {
+      await cancelMut();
+    } catch (error) {
+      logs.portal.crm.error('ExtractionProvider', 'cancel', { error });
+      notifyError(parseApiError(error));
+    }
     await refetch();
   }, [cancelMut, refetch]);
 
   const value = useMemo<ExtractionCtx>(
-    () => ({ job, starting, open, setOpen, start, cancel, onDone, setOnDone }),
-    [job, starting, open, start, cancel, onDone]
+    () => ({ job, starting, open, setOpen, start, cancel, setOnDone: keepOnDone }),
+    [job, starting, open, start, cancel, keepOnDone],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

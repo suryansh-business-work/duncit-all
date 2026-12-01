@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router';
+import { CouponDetailPage, CouponsPage } from './pages/coupons';
 import { createAuthed, ProfilePage } from '@duncit/shell';
 import LoyaltyAppShell from './components/LoyaltyAppShell';
 import DashboardPage from './pages/dashboard/DashboardPage';
@@ -10,6 +11,7 @@ import {
 } from './pages/duncit-coin';
 import { ReferralDashboardPage, ReferralHistoryPage, ReferralSettingsPage } from './pages/referrals';
 import { SmartIncentiveDashboardPage, SmartIncentiveSettingsPage } from './pages/smart-incentive';
+import { OfferDashboardPage, OfferPage, OfferPodsPage, OffersPage } from './pages/commission-offers';
 import {
   GiftCardCardsPage,
   GiftCardDashboardPage,
@@ -59,6 +61,14 @@ export default function App() {
 
       <Route path="/smart-incentive/dashboard" element={authed(<SmartIncentiveDashboardPage />)} />
       <Route path="/smart-incentive/settings" element={authed(<SmartIncentiveSettingsPage />)} />
+
+      <Route path="/commission-offers/dashboard" element={authed(<OfferDashboardPage />)} />
+      <Route path="/commission-offers/all" element={authed(<OffersPage />)} />
+      <Route path="/commission-offers/pods" element={authed(<OfferPodsPage />)} />
+      <Route path="/commission-offers/:id" element={authed(<OfferPage />)} />
+
+      <Route path="/coupons" element={authed(<CouponsPage />)} />
+      <Route path="/coupons/:couponId" element={authed(<CouponDetailPage />)} />
 
       <Route path="/gift-cards/virtual/dashboard" element={authed(<GiftCardDashboardPage />)} />
       <Route path="/gift-cards/virtual/cards" element={authed(<GiftCardCardsPage cardPath={virtualCardPath} />)} />

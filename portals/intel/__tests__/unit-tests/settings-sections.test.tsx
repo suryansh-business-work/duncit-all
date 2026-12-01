@@ -8,9 +8,10 @@ import ModelsSection from '../../src/pages/settings/models';
 import OpenAiSection from '../../src/pages/settings/openai';
 import SecuritySection from '../../src/pages/settings/security';
 import SyncSection from '../../src/pages/settings/sync';
+import { OPENAI_MODEL_OPTIONS } from '@duncit/shell';
 import { INTEL_ENTRY_OPTIONS } from '../../src/graphql/admin';
 import type { IntelSettingsValue } from '../../src/pages/settings/settings.types';
-import { bootstrap, renderWithProviders } from '../testkit';
+import { bootstrap, modelOptions, modelView, renderWithProviders } from '../testkit';
 
 const state = vi.hoisted(() => ({ save: vi.fn(), value: null as unknown, saveError: null as string | null, loading: false, error: null as Error | null }));
 vi.mock('../../src/pages/settings/useIntelSettings', () => ({
@@ -122,20 +123,56 @@ describe('Settings sections', () => {
   });
 
   it('AI Models moves the default with the radio and saves the list; answer settings save separately', async () => {
-    renderWithProviders(<ModelsSection />);
-    fireEvent.click(screen.getByRole('radio', { name: 'intel.settings.models.defaultFor:mini' }));
+    renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', 'gpt-4o', [modelView({ id: 'gpt-4o' }), modelView({ id: 'gpt-4o-mini' })])] });
+    fireEvent.click(await screen.findByRole('radio', { name: 'intel.settings.models.defaultFor:mini' }));
     save();
     await waitFor(() => expect(state.save).toHaveBeenCalledWith('models', [expect.objectContaining({ id: 'gpt-4o', is_default: false }), expect.objectContaining({ id: 'gpt-4o-mini', is_default: true })]));
     fireEvent.click(screen.getAllByRole('button', { name: 'intel.common.save' })[1] as HTMLElement);
     await waitFor(() => expect(state.save).toHaveBeenCalledWith('chat', SETTINGS.chat));
   });
 
-  it('AI Models adds and removes rows', () => {
-    renderWithProviders(<ModelsSection />);
-    fireEvent.click(screen.getByRole('button', { name: 'intel.settings.models.add' }));
-    expect(screen.getAllByRole('button', { name: 'intel.settings.models.remove' })).toHaveLength(3);
-    fireEvent.click(screen.getAllByRole('button', { name: 'intel.settings.models.remove' })[2] as HTMLElement);
-    expect(screen.getAllByRole('button', { name: 'intel.settings.models.remove' })).toHaveLength(2);
+  it('AI Models lists what the Tech portal switched on, with its price, and drops what it switched off', async () => {
+    renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', 'gpt-4o', [modelView({ id: 'gpt-4o' }), modelView({ id: 'gpt-6.2-sol', high_cost: true, warnings: [{ code: 'HIGH_COST', date: null, successor: null, days: null }] })])] });
+    expect(await screen.findByText('gpt-6.2-sol')).toBeInTheDocument();
+    expect(screen.getByText('gpt-4o')).toBeInTheDocument();
+    expect(screen.queryByText('gpt-4o-mini')).not.toBeInTheDocument();
+    expect(screen.getAllByTestId('model-notice')).toHaveLength(2);
+    expect(screen.getAllByRole('alert')).toHaveLength(1);
+    save();
+    await waitFor(() => expect(state.save).toHaveBeenCalledWith('models', [SETTINGS.models[0], { id: 'gpt-6.2-sol', label: 'gpt-6.2-sol', enabled: true, is_default: false }]));
+  });
+
+  it('AI Models refuses to leave the chat without a model and says so above the list', async () => {
+    renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', 'gpt-4o', [modelView({ id: 'gpt-4o' })])] });
+    for (const toggle of await screen.findAllByRole('switch', { name: 'intel.settings.models.enabled' })) {
+      if ((toggle as HTMLInputElement).checked) fireEvent.click(toggle);
+    }
+    state.save.mockClear();
+    fireEvent.click(screen.getAllByRole('button', { name: 'intel.common.save' })[0]);
+    expect(await screen.findByText(/intel.settings.models.(oneDefault|atLeastOne)/)).toBeInTheDocument();
+    expect(state.save).not.toHaveBeenCalled();
+  });
+
+  it('AI Models keeps the saved list when the models cannot be loaded, and says when none is on', async () => {
+    const failing = { request: { query: OPENAI_MODEL_OPTIONS, variables: { kind: 'CHAT' as const } }, error: new Error('offline') };
+    const { unmount } = renderWithProviders(<ModelsSection />, { mocks: [failing] });
+    expect(await screen.findByText(/intel.settings.models.modelsFailed/)).toBeInTheDocument();
+    expect(screen.getByText('gpt-4o-mini')).toBeInTheDocument();
+    unmount();
+    state.value = { ...structuredClone(SETTINGS), models: [] };
+    renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', '', [])] });
+    expect(await screen.findByText('intel.settings.models.none')).toBeInTheDocument();
+  });
+
+  it('Media follows the Tech portal default for reading images until a model is picked', async () => {
+    state.value = { ...structuredClone(SETTINGS), media: { ...SETTINGS.media, vision_model: '' } };
+    renderWithProviders(<MediaSection />, { mocks: [modelOptions('VISION', 'gpt-4o', [modelView({ id: 'gpt-4o' }), modelView({ id: 'gpt-6-luna' })])] });
+    const field = () => screen.getByRole('combobox', { name: /intel.settings.media.visionModel/ });
+    await waitFor(() => expect(field()).toHaveValue('shell.aiModels.defaultIs:gpt-4o'));
+    fireEvent.mouseDown(field());
+    fireEvent.click(await screen.findByRole('option', { name: /gpt-6-luna/ }));
+    save();
+    await waitFor(() => expect(state.save).toHaveBeenCalledWith('media', expect.objectContaining({ vision_model: 'gpt-6-luna' })));
   });
 
   it('OpenAI picks an entry by name from the Tech portal', async () => {

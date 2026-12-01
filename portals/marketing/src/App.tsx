@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { ProfilePage, createAuthed } from '@duncit/shell';
 import { NotifyHost } from '@duncit/dialogs';
-import { CouponDetailPage, CouponsPage } from '@duncit/coupons';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/dashboard-page/DashboardPage';
 import ContactsDashboardPage from './pages/contacts-page';
@@ -10,24 +9,21 @@ import AnalyticsSocialPage from './pages/analytics-social-page';
 import AnalyticsContentPage from './pages/analytics-content-page';
 import AnalyticsFunnelPage from './pages/analytics-funnel-page';
 import AnalyticsAutomationPage from './pages/analytics-automation-page';
+import AudiencesPage from './pages/audiences-page';
+import CreateCrmAudiencePage from './pages/crm-audience-page/CreateCrmAudiencePage';
 import AudienceListsPage from './pages/target-audience-page/AudienceListsPage';
 import CreateAudienceListPage from './pages/target-audience-page/CreateAudienceListPage';
 import AudienceListDetailPage from './pages/target-audience-page/AudienceListDetailPage';
-import MarketingCampaignsPage from './pages/marketing-campaigns-page/MarketingCampaignsPage';
-import CreateCampaignPage from './pages/marketing-campaigns-page/CreateCampaignPage';
-import MailPreferenceAnalyticsPage from './pages/mail-preference-analytics-page';
+import { campaignRoutes } from './pages/campaigns/routes';
 import ShortLinksPage from './pages/short-links-page/ShortLinksPage';
 import ShortLinkDetailPage from './pages/short-links-page/ShortLinkDetailPage';
 import ExternalLinksPage from './pages/external-links-page';
-import NotificationsPage from './pages/notifications-page/NotificationsPage';
-import AppPopupsPage from './pages/app-popups-page/AppPopupsPage';
-import StatusPage from './pages/status-page/StatusPage';
 import SocialAccountsPage from './pages/social-accounts-page';
 import SocialCalendarPage from './pages/social-calendar-page';
 import PodPromosPage from './pages/pod-promos-page';
 import InboxPage from './pages/inbox-page';
-import LeadsPage from './pages/leads-page';
-import InstagramLeadsPage from './pages/instagram-leads-page';
+import DmOverviewPage from './pages/direct-messages/overview';
+import DmChatPage from './pages/direct-messages/chat';
 import OutreachPage from './pages/outreach-page';
 import AgentsPage from './pages/agents-page';
 import OccasionsPage from './pages/occasions-page';
@@ -36,7 +32,6 @@ import AdsApprovalsPage from './pages/ads-approvals-page/AdsApprovalsPage';
 import LiveAdsPage from './pages/live-ads-page/LiveAdsPage';
 import AdsSettingsPage from './pages/ads-settings-page/AdsSettingsPage';
 import IntegrationsPage from './pages/settings-page/IntegrationsPage';
-import MoveLeadsPage from './pages/move-leads-page';
 import ActivityPage from './pages/activity-page';
 import ApprovalsPage from './pages/approvals-page';
 import TasksPage from './pages/tasks-page';
@@ -47,14 +42,17 @@ import NewBannerPage from './pages/banners-page/new/NewBannerPage';
 import BannerDetailPage from './pages/banners-page/detail/BannerDetailPage';
 import MediaLibraryPage from './pages/media-library-page';
 import AppShell from './components/AppShell';
+import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
+import InboxRedirect from './components/InboxRedirect';
+import { COMMENTS_PATH, DM_PATH, SOCIAL_ACCOUNTS_PATH } from './lib/routes';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> });
 
 /**
- * The route table. Pages live under the section that owns them (Social,
- * Publishing, Leads, Campaigns, Analytics, Settings); the old flat addresses
+ * The route table. Pages live under the section that owns them (Direct messages,
+ * Publishing, Outreach, Campaigns, Analytics, Settings); the old flat addresses
  * redirect, query string included, so bookmarks and the OAuth callback keep
  * landing.
  */
@@ -69,10 +67,15 @@ export default function App() {
         <Route path="/tasks" element={authed(<TasksPage />)} />
         <Route path="/approvals" element={authed(<ApprovalsPage />)} />
         <Route path="/activity" element={authed(<ActivityPage />)} />
-        {/* Social media */}
-        <Route path="/social/accounts" element={authed(<SocialAccountsPage />)} />
-        <Route path="/social/inbox" element={authed(<InboxPage />)} />
-        <Route path="/social-accounts" element={<Redirect to="/social/accounts" />} />
+        {/* Direct messages: every network, one network's chat, and the comments on posts */}
+        <Route path={DM_PATH} element={authed(<DmOverviewPage />)} />
+        <Route path={COMMENTS_PATH} element={authed(<InboxPage />)} />
+        <Route path={`${DM_PATH}/:network`} element={authed(<DmChatPage />)} />
+        <Route path="/social/inbox" element={<InboxRedirect />} />
+        {/* Social accounts moved to Settings; the OAuth callback still lands on the old address */}
+        <Route path={SOCIAL_ACCOUNTS_PATH} element={authed(<SocialAccountsPage />)} />
+        <Route path="/social/accounts" element={<Redirect to={SOCIAL_ACCOUNTS_PATH} />} />
+        <Route path="/social-accounts" element={<Redirect to={SOCIAL_ACCOUNTS_PATH} />} />
         {/* Publishing */}
         <Route path="/publish/calendar" element={authed(<SocialCalendarPage />)} />
         <Route path="/publish/pod-promos" element={authed(<PodPromosPage />)} />
@@ -85,35 +88,34 @@ export default function App() {
         <Route path="/studio/banners/new" element={authed(<NewBannerPage />)} />
         <Route path="/studio/banners/:bannerId" element={authed(<BannerDetailPage />)} />
         <Route path="/studio/media" element={authed(<MediaLibraryPage />)} />
-        {/* Leads */}
-        <Route path="/leads" element={authed(<LeadsPage />)} />
-        <Route path="/leads/instagram" element={authed(<InstagramLeadsPage />)} />
-        <Route path="/instagram-leads" element={<Redirect to="/leads/instagram" />} />
         {/* Outreach: multi-step sequences to the leads */}
         <Route path="/outreach/sequences" element={authed(<OutreachPage />)} />
         {/* Automation: the agents that plan with Claude and act through code */}
         <Route path="/automation/agents" element={authed(<AgentsPage />)} />
         {/* Campaigns and the channels they go out on */}
-        <Route path="/audience" element={authed(<AudienceListsPage />)} />
-        <Route path="/audience/new" element={authed(<CreateAudienceListPage />)} />
+        <Route path="/audience" element={authed(<AudiencesPage />)} />
+        <Route path="/audience/in-app" element={authed(<AudienceListsPage kind="IN_APP" />)} />
+        <Route path="/audience/in-app/new" element={authed(<CreateAudienceListPage />)} />
+        <Route path="/audience/crm" element={authed(<AudienceListsPage kind="CRM" />)} />
+        <Route path="/audience/crm/new" element={authed(<CreateCrmAudiencePage />)} />
+        <Route path="/audience/new" element={<Redirect to="/audience/in-app/new" />} />
         <Route path="/audience/:listId" element={authed(<AudienceListDetailPage />)} />
-        <Route path="/campaigns/email" element={authed(<MarketingCampaignsPage />)} />
-        <Route path="/campaigns/email/new" element={authed(<CreateCampaignPage />)} />
-        <Route path="/campaigns/mail-preferences" element={authed(<MailPreferenceAnalyticsPage />)} />
-        <Route path="/coupons" element={authed(<CouponsPage />)} />
-        <Route path="/coupons/:couponId" element={authed(<CouponDetailPage />)} />
+        {campaignRoutes(authed)}
+        {/* Mail Preferences moved to Communications and Coupons to Loyalty: old bookmarks follow. */}
+        <Route path="/campaigns/mail-preferences" element={<MovedToCommunications to="/emails/mail-preferences" />} />
+        <Route path="/coupons/*" element={<MovedToLoyalty />} />
+        {/* Tools: the links */}
         <Route path="/short-links" element={authed(<ShortLinksPage />)} />
         <Route path="/short-links/:linkId" element={authed(<ShortLinkDetailPage />)} />
         <Route path="/external-links" element={authed(<ExternalLinksPage />)} />
         {/* The same detail page: an external link's analytics are the same
             analytics, and it reads which list to go Back to off the path. */}
         <Route path="/external-links/:linkId" element={authed(<ShortLinkDetailPage />)} />
+        {/* Occasions */}
         <Route path="/occasions" element={authed(<OccasionsPage />)} />
         <Route path="/occasions/themes/new" element={authed(<OccasionThemeEditorPage />)} />
         <Route path="/occasions/themes/:key" element={authed(<OccasionThemeEditorPage />)} />
-        <Route path="/notifications" element={authed(<NotificationsPage />)} />
-        <Route path="/app-popups" element={authed(<AppPopupsPage />)} />
-        <Route path="/status" element={authed(<StatusPage />)} />
+        {/* Ads */}
         <Route path="/ads-approvals" element={authed(<AdsApprovalsPage />)} />
         <Route path="/live-ads" element={authed(<LiveAdsPage />)} />
         <Route path="/ads-settings" element={authed(<AdsSettingsPage />)} />
@@ -125,8 +127,6 @@ export default function App() {
         <Route path="/analytics/automation" element={authed(<AnalyticsAutomationPage />)} />
         <Route path="/analytics/contacts" element={authed(<ContactsDashboardPage />)} />
         <Route path="/contacts" element={<Redirect to="/analytics/contacts" />} />
-        {/* Tools */}
-        <Route path="/tools/move-leads" element={authed(<MoveLeadsPage />)} />
         {/* Settings */}
         <Route path="/settings/integrations" element={authed(<IntegrationsPage />)} />
         <Route path="*" element={<Navigate to="/" replace />} />

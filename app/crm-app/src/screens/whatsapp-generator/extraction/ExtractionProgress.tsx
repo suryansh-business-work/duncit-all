@@ -44,14 +44,21 @@ export function ExtractionProgress({ job }: Readonly<{ job: WaJob }>) {
   );
 }
 
-/** The quality breakdown as chips: valid, invalid, duplicates and the new leads. */
+/** What the extraction read, as chips. It creates no leads: people are picked and added. */
 export function ExtractionStats({ job }: Readonly<{ job: WaJob }>) {
   const { t } = useTranslation();
   const stats: { label: string; tone: CrmTone }[] = [
-    { label: t('crm.tools.validCount', { count: job.valid }), tone: 'success' },
-    { label: t('crm.tools.invalidCount', { count: job.invalid }), tone: 'error' },
-    { label: t('crm.tools.duplicatesCount', { count: job.duplicates }), tone: 'warning' },
-    { label: t('crm.tools.newLeadsCount', { count: job.leads_created }), tone: 'info' },
+    { label: t('crmWaGen.job.membersCount', { vars: { count: job.members } }), tone: 'success' },
+    { label: t('crmWaGen.job.namedCount', { vars: { count: job.named } }), tone: 'info' },
+    { label: t('crmWaGen.job.hiddenCount', { vars: { count: job.hidden } }), tone: 'warning' },
+    {
+      label: t('crmWaGen.job.alreadyLeadsCount', { vars: { count: job.already_leads } }),
+      tone: 'default',
+    },
+    {
+      label: t('crmWaGen.job.duncitCount', { vars: { count: job.duncit_users } }),
+      tone: 'default',
+    },
   ];
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false}>

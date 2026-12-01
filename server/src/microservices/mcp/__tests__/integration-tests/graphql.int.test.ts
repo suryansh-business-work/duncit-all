@@ -7,7 +7,8 @@ import { mcpConnectionService } from '../../auth/connections.service';
 import { mcpConsentService } from '../../auth/consent.service';
 import { McpClientModel } from '../../auth/oauth.models';
 import { registerCatalogSource } from '../../catalog/catalog';
-import { MCP_ENDPOINTS } from '../../catalog/endpoints';
+import { CONNECTOR_SHARED_FIELDS } from '../../catalog/connector-shared';
+import { accessibleEndpoints, MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { toolNameFor } from '../../catalog/naming';
 import { MEMBER_SELF_SERVICE_FIELDS } from '../../catalog/self-service';
 import { mcpSettingsService } from '../../settings/settings.service';
@@ -290,22 +291,30 @@ describe('mcpCatalog', () => {
   it('filters by category across the whole catalog and says why a tool is out of reach', async () => {
     const { mcpCatalog } = await read<Catalog>(podsLead, CATALOG, { category: 'finance' });
     // The member's own reads filed under Finance (wallet, payments) reach every
-    // member through the app; nothing else of Finance does.
-    const ownReads = new Set([...MEMBER_SELF_SERVICE_FIELDS].map((field) => toolNameFor('finance', field)));
+    // member through the app, and what a console of theirs sends itself (the pods
+    // console previews and completes a settlement); nothing else of Finance does.
+    const lent = accessibleEndpoints(podsLead.roles).flatMap(({ key }) => [...(CONNECTOR_SHARED_FIELDS.get(key) ?? [])]);
+    const reachable = new Set(
+      [...MEMBER_SELF_SERVICE_FIELDS, ...lent.map((operation) => operation.slice(operation.indexOf(':') + 1))].map((field) => toolNameFor('finance', field))
+    );
 
     expect(mcpCatalog.total).toBeGreaterThan(0);
     expect(mcpCatalog.categories).toEqual([{ category: 'finance', label: 'Finance', tools: mcpCatalog.total }]);
     expect(mcpCatalog.tools.filter((tool) => tool.available).map((tool) => tool.name)).toEqual(
-      expect.arrayContaining(['finance_my_wallet', 'finance_my_payments'])
+      expect.arrayContaining(['finance_my_wallet', 'finance_my_payments', 'finance_pod_settlement_preview'])
     );
     for (const tool of mcpCatalog.tools) {
-      const own = ownReads.has(tool.name);
+      const open = reachable.has(tool.name);
       expect(tool).toMatchObject({
         category: 'finance',
-        available: own,
-        unavailable_reason: own ? null : 'Your account has no console that includes this tool.',
+        available: open,
+        unavailable_reason: open ? null : 'Your account has no console that includes this tool.',
       });
     }
+    // Paying people out, refunding and setting Duncit's rates stay with Finance.
+    const closed = ['finance_approve_pod_payment_release', 'finance_send_money', 'finance_decide_withdrawal', 'finance_update_finance_settings'];
+    const available = new Map(mcpCatalog.tools.map((tool) => [tool.name, tool.available]));
+    expect(closed.map((name) => [name, available.get(name)])).toEqual(closed.map((name) => [name, false]));
   });
 
   it('lists nothing for a connector the person cannot open', async () => {

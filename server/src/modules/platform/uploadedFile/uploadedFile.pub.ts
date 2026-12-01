@@ -1,5 +1,6 @@
 import { mediaScanService, resolveEntities } from '@modules/ai/aiMonitoring/aiMonitoring.service';
 import type { IMediaScanLog } from '@modules/ai/aiMonitoring/aiMonitoring.model';
+import { effectiveVisibility } from '@modules/platform/upload/mediaStore';
 import type { IMediaFile, IMediaFileEvent } from './uploadedFile.model';
 
 /**
@@ -26,6 +27,9 @@ type FileRow = Pick<
   | 'folder'
   | 'mime_type'
   | 'size_bytes'
+  | 'visibility'
+  | 'checksum'
+  | 'description'
   | 'width'
   | 'height'
   | 'surface'
@@ -62,6 +66,7 @@ function scanOf(log: IMediaScanLog | undefined) {
 }
 
 export function toPubFile(doc: FileRow, names: Map<string, string>, scans: Map<string, IMediaScanLog>) {
+  const visibility = effectiveVisibility(doc.folder, doc.visibility);
   return {
     id: String(doc._id),
     store: doc.store,
@@ -69,6 +74,11 @@ export function toPubFile(doc: FileRow, names: Map<string, string>, scans: Map<s
     status: doc.status,
     source: doc.source,
     url: doc.url,
+    // A private file has an address but no public link; a deleted one has neither.
+    public_url: visibility === 'PUBLIC' && doc.status === 'ACTIVE' ? doc.url : null,
+    visibility,
+    checksum_sha256: doc.checksum ?? '',
+    description: doc.description ?? '',
     file_id: doc.file_id,
     file_name: doc.file_name,
     folder: doc.folder,

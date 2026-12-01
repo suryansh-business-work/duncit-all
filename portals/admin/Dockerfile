@@ -87,6 +87,7 @@ COPY packages/brand/package.json ./packages/brand/
 COPY packages/communication/package.json ./packages/communication/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
+COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/verification/package.json ./packages/verification/
 COPY packages/entity-consoles/package.json ./packages/entity-consoles/
 COPY packages/venue-food/package.json ./packages/venue-food/
@@ -99,6 +100,8 @@ COPY portals/admin ./portals/admin
 # User Management → Users Dashboard is the Analytics console's own Users page,
 # mounted from its source. Its package.json is copied above, so its dependencies are installed.
 COPY portals/analytics/src ./portals/analytics/src
+# A user's Chats tab is the CRM console's own section, mounted from its source.
+COPY portals/crm/src ./portals/crm/src
 RUN pnpm --filter admin build
 
 # --- runner ---

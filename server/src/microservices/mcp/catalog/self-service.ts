@@ -33,6 +33,7 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   'myGiftCards',
   'myGiftCardOrders',
   'myGiftCardOrder',
+  'myCommissionOffers',
   // Hosting
   'myHostRequest',
   'myHostRequests',
@@ -53,8 +54,9 @@ const MEMBER_CATEGORY: McpCategoryKey = 'account';
  * Operations a console's own screens send whose module is filed under ANOTHER
  * console's category, keyed `QUERY:name` / `MUTATION:name`. The Marketing
  * console manages app popups, notifications, the status page, live ads and ad
- * approvals, mail-preference reports and store occasions, and reads lookups
- * (clubs, locations, categories, users); the Uploads console runs Upload
+ * approvals and store occasions, writes WhatsApp campaigns on AiSensy's
+ * templates, and reads lookups (clubs, locations, categories, users); the Loyalty console manages Finance's coupons; the
+ * Uploads console runs Upload
  * Settings, the Media Organizer and the upload operations, all Platform's.
  * Filed by module alone, its connector
  * could reach none of them, so an agent on the Marketing connector could not do
@@ -84,9 +86,14 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'MUTATION:updateAdPricing',
       // Email campaigns: the AI MJML writer.
       'MUTATION:aiCreateOrUpdateMjml',
-      // Mail preference analytics (Communications).
-      'QUERY:mailPreferenceAnalytics',
-      'QUERY:mailPreferenceLogsTable',
+      // WhatsApp campaigns: AiSensy's catalogue, what a message may say of whoever reads it, and what its forms make there (Communications).
+      'QUERY:waCampaignConfigured',
+      'QUERY:waCampaignVariables',
+      'QUERY:aisensyProjectConfigured',
+      'QUERY:aisensyCampaigns',
+      'QUERY:aisensyTemplates',
+      'MUTATION:createAisensyTemplate',
+      'MUTATION:createAisensyCampaign',
       // Occasions also set the e-commerce store's occasion skins.
       'QUERY:storeOccasions',
       'MUTATION:storeSaveOccasions',
@@ -102,14 +109,25 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'MUTATION:updateOccasionalIcons',
       'QUERY:branding',
       'QUERY:publicClientConfig',
-      // Tools › Move leads: CRM leads filed under the wrong lead type.
-      'QUERY:crmLeadsToMove',
-      'MUTATION:moveCrmLeads',
       // Lookups the console's pickers and audience filters read.
       'QUERY:locations',
       'QUERY:clubs',
       'QUERY:categories',
       'QUERY:users',
+    ]),
+  ],
+  [
+    'loyalty',
+    new Set([
+      // Coupons moved here from Marketing; the module stays Finance's.
+      'QUERY:couponsTable',
+      'QUERY:coupon',
+      'QUERY:couponStats',
+      'QUERY:couponRedemptionsTable',
+      'QUERY:pods',
+      'MUTATION:createCoupon',
+      'MUTATION:updateCoupon',
+      'MUTATION:deleteCoupon',
     ]),
   ],
   [

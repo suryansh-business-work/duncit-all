@@ -78,8 +78,8 @@ interface ModerationCall {
  * BOTH turns come from the library, and so does the model. The user turn used to
  * be a template literal here, which meant an operator could rewrite "you are the
  * content-safety reviewer" but not "Review this pod:" — half a prompt they could
- * not see. The catalogue pins gpt-4o for vision; changing it in the AI portal
- * changes it here.
+ * not see. A prompt that names no model runs on the Tech portal's default for
+ * reading images.
  */
 async function callAiModeration(call: ModerationCall): Promise<ModerationViolation[]> {
   try {

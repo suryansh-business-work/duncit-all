@@ -63,10 +63,13 @@ const TOKEN_MEASURE_WORDS = new Set([
   'estimated',
 ]);
 
+/** How much a model can read at once. Only in the plural: a `context_token` is a credential. */
+const isContextSize = (word: string, words: readonly string[]): boolean => word === 'tokens' && words.includes('context');
+
 function isSensitiveWord(word: string, words: readonly string[]): boolean {
   if (!SENSITIVE_WORDS.has(word)) return false;
   if (word !== 'token' && word !== 'tokens') return true;
-  return !words.some((other) => TOKEN_MEASURE_WORDS.has(other));
+  return !isContextSize(word, words) && !words.some((other) => TOKEN_MEASURE_WORDS.has(other));
 }
 
 export function isSensitiveName(name: string): boolean {

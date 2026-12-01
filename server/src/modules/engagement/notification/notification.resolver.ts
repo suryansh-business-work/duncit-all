@@ -1,6 +1,7 @@
 import { notificationService } from './notification.service';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
+import { deviceOf } from '@modules/crm/marketing/campaigns/app/app.viewer';
 
 const ADMIN_WRITE = ['SUPER_ADMIN', 'CITY_ADMIN', 'MARKETING_MANAGER'];
 
@@ -118,13 +119,13 @@ export const notificationResolvers = {
       ctx: GraphQLContext
     ) => {
       const u = requireAuth(ctx);
-      const rows = await notificationService.listForUser(u.id, args.limit ?? 50, !!args.unreadOnly);
+      const rows = await notificationService.listForUser(u.id, args.limit ?? 50, !!args.unreadOnly, deviceOf(ctx));
       await primeInbox(rows, String(u.id));
       return rows;
     },
     myUnreadNotificationCount: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);
-      return notificationService.unreadCountForUser(u.id);
+      return notificationService.unreadCountForUser(u.id, deviceOf(ctx));
     },
     pushConfig: async () => {
       const publicKey = await notificationService.getPublicKey();
@@ -162,11 +163,11 @@ export const notificationResolvers = {
       ctx: GraphQLContext
     ) => {
       const u = requireAuth(ctx);
-      return notificationService.markRead(u.id, args.user_notification_doc_id);
+      return notificationService.markRead(u.id, args.user_notification_doc_id, deviceOf(ctx));
     },
     markAllNotificationsRead: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);
-      return notificationService.markAllRead(u.id);
+      return notificationService.markAllRead(u.id, deviceOf(ctx));
     },
   },
 };

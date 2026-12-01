@@ -3,18 +3,20 @@ import { useTranslation } from '@duncit/app-settings';
 import { usePromptCopy } from '../../i18n/useCopy';
 import { useDetailCopy } from '../../i18n/useDetailCopy';
 import { PromptDialog } from '../PromptDialog';
+import type { PromptModelField } from '../PromptForm';
 import type { LibraryActions } from './useLibraryActions';
 import { runInBackground } from '../../log';
 
 interface Props {
   actions: LibraryActions;
   apiOrigin: string;
+  modelField?: PromptModelField;
   /** The editor saved: the list and any open detail view should re-read. */
   onSaved: () => void;
 }
 
 /** The editor and the three confirmations that stand in front of a destructive write. */
-export function LibraryDialogs({ actions, apiOrigin, onSaved }: Readonly<Props>) {
+export function LibraryDialogs({ actions, apiOrigin, modelField, onSaved }: Readonly<Props>) {
   const copy = usePromptCopy();
   const more = useDetailCopy();
   const { t } = useTranslation();
@@ -22,7 +24,7 @@ export function LibraryDialogs({ actions, apiOrigin, onSaved }: Readonly<Props>)
 
   return (
     <>
-      <PromptDialog open={editor.open} prompt={editor.prompt} apiOrigin={apiOrigin} onClose={editor.close} onSaved={onSaved} />
+      <PromptDialog open={editor.open} prompt={editor.prompt} apiOrigin={apiOrigin} modelField={modelField} onClose={editor.close} onSaved={onSaved} />
       <ConfirmDialog
         open={!!confirmDelete.prompt}
         title={copy.deleteTitle}

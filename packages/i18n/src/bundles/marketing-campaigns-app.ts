@@ -1,0 +1,101 @@
+import type { NestedCatalogue } from '../catalogue';
+
+/**
+ * Marketing › Campaigns › App: what only a notification, a popup or a status
+ * campaign says. Everything the channels share is in `marketing-campaigns.ts`.
+ *
+ * Where a key has `.one` and `.other`, the count picks one of them and `{n}` is
+ * the number as the reader's language writes it.
+ */
+export const MARKETING_CAMPAIGNS_APP_BUNDLE: NestedCatalogue = {
+  marketing: {
+    campaigns: {
+      app: {
+        preview: 'How it looks',
+        picture: 'Picture',
+        pictureAlt: 'The picture as people see it',
+        length: '{min} to {max} characters',
+        linkHint: 'An app path such as /earn, or a web address. Leave it empty for no link.',
+        tracked: 'The link is tracked, so you see who followed it and when.',
+        utm: 'One to a Duncit web page also carries {tags}. An app path stays as it is.',
+        notWritten: 'This campaign has not been written yet.',
+        endTitle: 'When it stops',
+        endText: 'After that nobody sees it. You can also end it yourself at any time.',
+        endDays: {
+          one: 'After {n} day',
+          other: 'After {n} days',
+        },
+        endSettings: 'After the days Campaign Settings say',
+        endAt: 'On a date and time',
+        endOpen: 'When somebody ends it',
+        endsAt: 'Stops on',
+        endsTooSoon: 'It has to stop after it starts',
+        onAir: 'On air until',
+        onAirHint: 'You can end it sooner',
+        untilEnded: 'Somebody ends it',
+        shownTo: 'Shown to',
+        shownToHint: 'People who see it when they open the app',
+        show: {
+          when: 'When to show it',
+          now: 'Show now',
+          nowTitle: 'Show to {people}?',
+          nowText: '“{name}” goes on air now for {people}.',
+          laterText: '“{name}” goes on air on {time} for {people}.',
+          started: 'The campaign is going on air.',
+          launchTitle: 'Show this campaign now?',
+          launchText: '“{name}” goes on air right away.',
+          cancelText: '“{name}” is never shown. This cannot be undone.',
+        },
+      },
+      notification: {
+        content: 'The notification',
+        message: 'Message',
+        pictureHint: 'Optional. Phones show it with the message.',
+        silent: 'Inbox only, no push',
+        silentHint: 'People find it in their notifications. Their phone makes no sound.',
+        push: 'Push',
+        pushed: 'Get a push',
+        pushDevices: 'Push taken on',
+        lockScreen: 'On a locked screen',
+        inbox: 'In their notifications',
+        noPush: 'No push is sent. It waits in their notifications.',
+        now: 'now',
+        noTitle: 'Your title',
+        noMessage: 'Your message',
+        test: 'Send me a test',
+        testText: 'It goes to your own account and devices only. Nothing is counted.',
+        testSent: 'Test sent. Look at your phone, or at your notifications in the app.',
+        inInbox: 'In their notifications',
+        inInboxHint: 'People who have it in the app',
+        pushDelivered: 'Push delivered',
+        pushDeliveredHint: 'Devices that took it',
+        pushRefused: 'Push refused',
+        pushRefusedHint: 'Devices that did not. It is in the app all the same.',
+      },
+      popup: {
+        content: 'The popup',
+        pictureHint: 'It covers the screen when the app opens. A tall picture works best.',
+        pictureRequired: 'Add the picture',
+        button: 'Button text',
+        buttonHint: 'Optional. Up to {max} characters, with a link below.',
+        buttonLink: 'Button link',
+        close: 'Show a close button',
+        closeHint: 'Tapping outside the picture always closes it.',
+        noPicture: 'The picture shows here.',
+        previewLabel: 'The popup on a phone',
+        tapAnywhere: 'Tap anywhere to close',
+        closed: 'Closed it',
+        closedHint: 'Without following the link',
+      },
+      status: {
+        content: 'The status',
+        captionHint: 'Optional. Shown over the slide, up to {max} characters.',
+        linkHint: 'Optional. An app path such as /pod-ideas, or an https:// address.',
+        seeMore: 'See more',
+        noMedia: 'The picture or video shows here.',
+        previewLabel: 'The status on a phone',
+        videoLabel: 'The video as people see it',
+      },
+    },
+  },
+};

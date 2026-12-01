@@ -4,8 +4,8 @@ import { SettlementSummary } from '@/components/host-manage/SettlementSummary';
 import { renderWithProviders } from '@/utils/test-utils';
 
 // The engine's split of ₹1,000 @ GST 18 / fee 5 / both commissions 10, a ₹300
-// slot: host 454.58 + venue 270 + Duncit & govt 275.42 (GST 152.54 + fee 42.37
-// + host commission 50.51 + venue commission 30) = 1,000.
+// slot: host 454.58 + venue 270 + Duncit 122.88 (fee 42.37 + host commission
+// 50.51 + venue commission 30) + GST 152.54 = 1,000.
 const waterfall = {
   amount: 1000,
   gst_pct: 18,
@@ -70,7 +70,7 @@ describe('SettlementSummary', () => {
     expect(screen.getByTestId('settlement-loading')).toBeOnTheScreen();
   });
 
-  it('splits the money four ways with the host’s own earning first', () => {
+  it('splits the money five ways with the host’s own earning first', () => {
     renderWithProviders(<SettlementSummary settlement={settlement} isLoading={false} />);
     // The head count behind the money — a completed pod settles on who actually
     // paid, not on the spots the host planned for.
@@ -81,7 +81,8 @@ describe('SettlementSummary', () => {
       'Your Earning (Host)',
       'Venue Take',
       'Club Admin Take',
-      'Duncit Commission & Govt Charges',
+      'Duncit Commission & Fees',
+      'Govt Charges (GST)',
     ];
     const order = screen
       .getAllByRole('button')
@@ -90,7 +91,8 @@ describe('SettlementSummary', () => {
     expect(order).toEqual(rows);
     expect(screen.getByText('₹454.58')).toBeOnTheScreen();
     expect(screen.getByText('₹270.00')).toBeOnTheScreen();
-    expect(screen.getByText('₹275.42')).toBeOnTheScreen();
+    expect(screen.getByText('₹122.88')).toBeOnTheScreen();
+    expect(screen.getByText('₹152.54')).toBeOnTheScreen();
     expect(screen.queryByTestId('price-panel-reconcile-warning')).toBeNull();
     expect(
       screen.getByText('Your share (credited to your wallet once Finance approves)'),
@@ -247,13 +249,18 @@ describe('SettlementSummary', () => {
     expectBillLine('venue-total', 'Venue total', '₹450.00');
   });
 
-  it('opens the Duncit & govt row onto its four charges', () => {
+  it('opens the Duncit row onto its three charges, GST in the govt row alone', () => {
     renderWithProviders(<SettlementSummary settlement={settlement} isLoading={false} />);
     fireEvent.press(screen.getByTestId('price-panel-split-duncit'));
     expect(screen.getByText('Commission from host @10%')).toBeOnTheScreen();
     expect(screen.getByText('₹505.09 × 10%')).toBeOnTheScreen();
-    expect(screen.getByText('GST @18% (paid to Govt.)')).toBeOnTheScreen();
+    expect(screen.getByText('Commission from venue @10%')).toBeOnTheScreen();
     expect(screen.getByText('Platform fee @5%')).toBeOnTheScreen();
+    expect(screen.queryByText('GST @18% (paid to Govt.)')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('price-panel-split-govt'));
+    expect(screen.getByText('GST @18% (paid to Govt.)')).toBeOnTheScreen();
+    expect(screen.getByText('₹1,000.00 (total collection) × 18 ÷ 118')).toBeOnTheScreen();
   });
 
   it('reads naturally when exactly one guest paid', () => {

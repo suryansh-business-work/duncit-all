@@ -2,6 +2,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useTranslation } from '@duncit/app-settings';
 import EnvAccessGate from './access-gate';
+import EnvironmentSwitch from './EnvironmentSwitch';
 import EnvWorkspace from './workspace';
 
 /**
@@ -24,6 +25,7 @@ export default function EnvironmentPage() {
             {t('tech.environment.pageSubtitle')}
           </Typography>
         </Box>
+        <EnvironmentSwitch />
       </Stack>
 
       <EnvAccessGate>

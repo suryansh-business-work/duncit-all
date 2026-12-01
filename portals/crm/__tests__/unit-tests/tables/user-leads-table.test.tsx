@@ -1,122 +1,185 @@
 import '../helpers/agGridEnv';
+import type { ComponentProps, MutableRefObject } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
-import { formatDateCell } from '@duncit/table';
-import type { MutableRefObject } from 'react';
-import LeadsTable, { type LeadRow } from '@/pages/user-leads/LeadsTable';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { formatDateCell, type DuncitColumn } from '@duncit/table';
+import LeadsTable from '@/pages/user-leads/LeadsTable';
+import { buildLeadColumns } from '@/pages/user-leads/leads/leadColumns';
+import type { LeadRow } from '@/pages/user-leads/waLeads.gql';
+import { leadFacets, leadRow } from '../fixtures/waLeads';
+import { englishT } from '../helpers/englishT';
 
-const lead: LeadRow = {
-  id: 'l1',
-  name: 'Asha Rao',
-  phone: '919876543210',
-  source_communities: [{ jid: 'c1@g.us', name: 'Mumbai Foodies' }],
-  source_groups: [
-    { jid: 'g1@g.us', name: 'Weekend Pods' },
-    { jid: 'g2@g.us', name: '' },
-  ],
-  imported_at: '2026-05-02T10:20:00.000Z',
-};
+const { grid } = vi.hoisted(() => ({ grid: { onRowClick: null as ((row: unknown) => void) | null } }));
+// The real table; rowClicked cannot fire in jsdom, so the handler is kept to call directly.
+vi.mock('@duncit/table', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@duncit/table')>();
+  const DuncitTable = (props: ComponentProps<typeof actual.DuncitTable>) => {
+    grid.onRowClick = props.onRowClick as typeof grid.onRowClick;
+    return <actual.DuncitTable {...props} />;
+  };
+  return { ...actual, DuncitTable };
+});
 
-function renderTable(rows: LeadRow[]) {
+function renderTable(rows: LeadRow[], filtered = false) {
+  const handlers = { onRowClick: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn(), onSelect: vi.fn(), onQueryChange: vi.fn() };
   const fetchRows = vi.fn(async () => ({ rows, total: rows.length }));
-  const onRowClick = vi.fn();
-  const onEdit = vi.fn();
-  const onDelete = vi.fn();
   const refetchRef: MutableRefObject<(() => void) | null> = { current: null };
+  const clearRef: MutableRefObject<(() => void) | null> = { current: null };
   render(
     <LeadsTable
       fetchRows={fetchRows}
       refetchRef={refetchRef}
+      clearRef={clearRef}
+      facets={leadFacets}
+      filtered={filtered}
       toolbarActions={<button type="button">New</button>}
-      onRowClick={onRowClick}
-      onEdit={onEdit}
-      onDelete={onDelete}
+      {...handlers}
     />,
   );
-  return { fetchRows, onRowClick, onEdit, onDelete };
+  return { fetchRows, refetchRef, ...handlers };
 }
 
 beforeEach(() => {
   window.localStorage.clear();
 });
 
-describe('LeadsTable (WhatsApp user leads)', () => {
-  it('renders the name and a WhatsApp deep link for the phone number', async () => {
-    renderTable([lead]);
-
-    expect(await screen.findByText('Asha Rao')).toBeTruthy();
+describe('LeadsTable (WhatsApp leads)', () => {
+  it('renders the name, the name used on WhatsApp and a WhatsApp deep link', async () => {
+    renderTable([leadRow()]);
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(screen.getByText('on WhatsApp: asha')).toBeInTheDocument();
     const link = screen.getByRole('link', { name: /919876543210/ });
-    expect(link.getAttribute('href')).toBe('https://web.whatsapp.com/send?phone=919876543210');
-    expect(link.getAttribute('target')).toBe('_blank');
-    expect(link.textContent).toContain('+919876543210');
+    expect(link).toHaveAttribute('href', 'https://web.whatsapp.com/send?phone=919876543210');
+    expect(link).toHaveAttribute('target', '_blank');
   });
 
-  it('renders a chip per community and per group, using the jid when a group is unnamed', async () => {
-    renderTable([lead]);
-
-    expect(await screen.findByText('Mumbai Foodies')).toBeTruthy();
-    expect(screen.getByText('Weekend Pods')).toBeTruthy();
-    expect(screen.getByText('g2@g.us')).toBeTruthy();
-  });
-
-  it('falls back to em dashes for a nameless lead with no community or group', async () => {
-    renderTable([{ id: 'l2', name: '', phone: '911112223334', source_groups: [] }]);
-
-    expect(await screen.findByRole('link', { name: /911112223334/ })).toBeTruthy();
-    // blank name cell + both empty provenance cells + the missing Imported date
-    expect(screen.getAllByText('—')).toHaveLength(4);
-  });
-
-  it('formats the Imported date in the admin-configured pattern', async () => {
-    // The Imported column is a shared `dateColumn`, whose pattern comes from
-    // the admin display settings — assert through that same formatter.
-    const imported = formatDateCell(lead.imported_at);
-    renderTable([lead]);
-    expect(await screen.findByText(imported)).toBeTruthy();
-  });
-
-  it('shows an em dash in Imported when the lead was never imported', async () => {
-    const imported = formatDateCell(lead.imported_at);
-    renderTable([{ ...lead, imported_at: null }]);
+  it('asks the server for the newest leads first, reports the query behind the table, and wires the toolbar', async () => {
+    const { fetchRows, onQueryChange } = renderTable([leadRow()]);
     await screen.findByText('Asha Rao');
-    expect(screen.getByText('—')).toBeTruthy();
-    expect(screen.queryByText(imported)).toBeNull();
+    expect(fetchRows).toHaveBeenCalledWith(expect.objectContaining({ search: '', page: 1, pageSize: 25, sortBy: 'imported_at', sortDir: 'desc' }));
+    expect(onQueryChange).toHaveBeenLastCalledWith(expect.objectContaining({ total: 1 }));
+    expect(screen.getByPlaceholderText('Search by name or phone…')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'New' })).toBeInTheDocument();
   });
 
-  // Row-click → onRowClick(lead.id) goes through AG Grid's rowClicked event, which
-  // never fires in jsdom; the cypress user-leads flow covers it in a browser.
-  it('fires the edit and delete handlers with the row', async () => {
-    const { onRowClick, onEdit, onDelete } = renderTable([lead]);
+  it('opens a lead from its row, and edits and deletes it from its buttons', async () => {
+    const { onRowClick, onEdit, onDelete } = renderTable([leadRow()]);
     await screen.findByText('Asha Rao');
-
+    grid.onRowClick?.(leadRow());
+    expect(onRowClick).toHaveBeenCalledWith('l1');
     fireEvent.click(screen.getByLabelText('Edit lead'));
     fireEvent.click(screen.getByLabelText('Delete lead'));
-
     expect(onEdit).toHaveBeenCalledWith(expect.objectContaining({ id: 'l1' }));
     expect(onDelete).toHaveBeenCalledWith(expect.objectContaining({ id: 'l1' }));
-    // Deliberately no `expect(onRowClick).not.toHaveBeenCalled()`: rowClicked
-    // cannot fire in jsdom at all, so that assertion could never fail (S5914).
   });
 
-  it('asks the server for the newest imports first and wires the toolbar', async () => {
-    const { fetchRows } = renderTable([lead]);
-    await screen.findByText('Asha Rao');
-
-    expect(fetchRows).toHaveBeenCalledWith(
-      expect.objectContaining({
-        search: '',
-        page: 1,
-        pageSize: 25,
-        sortBy: 'imported_at',
-        sortDir: 'desc',
-      }),
-    );
-    expect(screen.getByPlaceholderText('Search by name or phone…')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'New' })).toBeTruthy();
-  });
-
-  it('shows the WhatsApp leads empty state when the server returns nothing', async () => {
+  it('tells an empty table apart from one its filters emptied', async () => {
     renderTable([]);
-    expect(await screen.findByText(/No WhatsApp leads yet/i)).toBeTruthy();
+    expect(await screen.findByText(/No WhatsApp leads yet/)).toBeInTheDocument();
+  });
+
+  it('says a filter is why nothing shows', async () => {
+    renderTable([], true);
+    expect(await screen.findByText(/No lead matches/)).toBeInTheDocument();
+  });
+});
+
+describe('the leads columns', () => {
+  const t = englishT();
+  const columns = buildLeadColumns(t, { facets: leadFacets, onEdit: vi.fn(), onDelete: vi.fn() });
+  const column = (field: string) => columns.find((item) => item.field === field) as DuncitColumn<LeadRow>;
+  const cell = (field: string, row: LeadRow) => render(<div>{column(field).cellRenderer?.(row)}</div>).container;
+  const text = (field: string, row: LeadRow) => column(field).valueGetter?.(row);
+
+  it('has every fact a person filters by, each with the type its filter needs', () => {
+    const types = Object.fromEntries(columns.map((item) => [item.field, item.type]));
+    expect(types).toEqual({
+      name: 'text',
+      phone: 'text',
+      stage: 'enum',
+      city: 'text',
+      area: 'text',
+      country: 'enum',
+      user_type: 'text',
+      tags: 'text',
+      source_groups: 'text',
+      source_communities: 'text',
+      is_duncit_user: 'boolean',
+      do_not_campaign: 'boolean',
+      number_status: 'enum',
+      messages_sent: 'number',
+      messages_received: 'number',
+      group_messages: 'number',
+      last_message_text: 'text',
+      last_message_at: 'date',
+      last_received_at: 'date',
+      imported_at: 'date',
+      actions: 'actions',
+    });
+    const country = column('country');
+    expect(country.type === 'enum' && country.options).toEqual([{ value: 'IN', label: 'IN' }]);
+  });
+
+  it('offers no countries until they are read', () => {
+    const country = buildLeadColumns(t, { facets: null, onEdit: vi.fn(), onDelete: vi.fn() }).find((item) => item.field === 'country');
+    expect(country?.type === 'enum' && country.options).toEqual([]);
+  });
+
+  it('shows own tags before AI ones, each tag once, and counts what does not fit', () => {
+    const tags = cell('tags', leadRow({ tags: ['VIP', 'Runner'], ai_tags: ['Foodie', 'vip'] }));
+    expect(within(tags).getByText('VIP')).toBeInTheDocument();
+    expect(within(tags).getByText('Runner')).toBeInTheDocument();
+    expect(within(tags).queryByText('Foodie')).toBeNull();
+    expect(within(tags).getByText('+1')).toBeInTheDocument();
+    expect(text('tags', leadRow({ tags: ['VIP'], ai_tags: ['Foodie', 'vip'] }))).toBe('VIP, Foodie');
+  });
+
+  it('marks a tag AI set', () => {
+    expect(within(cell('tags', leadRow({ tags: [], ai_tags: ['Foodie'] }))).getByTitle('Set by AI')).toBeInTheDocument();
+  });
+
+  it('names groups and communities, by id when WhatsApp gives no name, and dashes a lead with none', () => {
+    const groups = cell('source_groups', leadRow({ source_groups: [{ jid: 'g2@g.us', name: '' }] }));
+    expect(groups).toHaveTextContent('g2@g.us');
+    expect(text('source_groups', leadRow({ source_groups: [{ jid: 'g2@g.us', name: '' }] }))).toBe('g2@g.us');
+    expect(text('source_communities', leadRow())).toBe('Mumbai Foodies');
+  });
+
+  it('dashes a lead without groups, tags or place', () => {
+    const bare = leadRow({ source_groups: [], tags: [], ai_tags: [], city: null, area: null, country: null, user_type: null, last_message_text: null });
+    expect(cell('source_groups', bare)).toHaveTextContent('—');
+    for (const field of ['city', 'area', 'country', 'user_type', 'last_message_text']) expect(text(field, bare)).toBe('—');
+  });
+
+  it('says a person has no name rather than leaving the cell blank', () => {
+    expect(cell('name', leadRow({ name: '', push_name: null }))).toHaveTextContent('No name');
+    expect(text('name', leadRow({ name: '', push_name: null }))).toBe('—');
+  });
+
+  it('uses the WhatsApp name alone when there is no other', () => {
+    expect(cell('name', leadRow({ name: '', push_name: 'asha' }))).toHaveTextContent(/^asha$/);
+  });
+
+  it('does not repeat a WhatsApp name that is the same', () => {
+    expect(cell('name', leadRow({ push_name: 'Asha Rao' }))).toHaveTextContent(/^Asha Rao$/);
+  });
+
+  it('says in words who is left out of campaigns and why', () => {
+    expect(text('do_not_campaign', leadRow())).toBe('No');
+    expect(text('do_not_campaign', leadRow({ do_not_campaign: true }))).toBe('Yes');
+    expect(cell('do_not_campaign', leadRow({ opted_out_at: '2026-11-01T10:00:00.000Z' }))).toHaveTextContent('Asked to stop');
+  });
+
+  it('shows the stage, the number and the Duncit account as words', () => {
+    expect(cell('stage', leadRow({ stage: 'INTERESTED' }))).toHaveTextContent('Interested');
+    expect(text('stage', leadRow())).toBe('New');
+    expect(text('number_status', leadRow({ number_status: 'NOT_ON_WHATSAPP' }))).toBe('Not on WhatsApp');
+    expect(text('is_duncit_user', leadRow({ is_duncit_user: true }))).toBe('Yes');
+    expect(text('is_duncit_user', leadRow())).toBe('No');
+    expect(text('phone', leadRow())).toBe('+919876543210');
+  });
+
+  it('formats dates in the admin pattern', () => {
+    expect(text('imported_at', leadRow())).toBe(formatDateCell('2026-05-02T10:20:00.000Z'));
   });
 });

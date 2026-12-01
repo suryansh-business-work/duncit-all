@@ -38,6 +38,11 @@ export const POTENTIAL_POD_EARNINGS = gql`
       viability_reason
       minimum_viable_ticket_price
       venue_min_business
+      commission_saving
+      commission_offers {
+        offer_id
+        name
+      }
       minimum {
         total_spots
         waterfall {
@@ -89,6 +94,9 @@ export interface EarningsProjection extends PodViabilityVerdict {
   waterfall: import('@duncit/utils').EarningsWaterfall;
   /** The take-home at the venue's minimum guests; null when no minimum was asked. */
   minimum?: { total_spots: number; waterfall: { host_receives: number } } | null;
+  /** The Loyalty commission offers the pod would be created with, and what the host gains by them. */
+  commission_offers?: { offer_id: string; name: string }[] | null;
+  commission_saving?: number | null;
 }
 
 export interface SuggestedTicketPrice {

@@ -10,6 +10,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { contactNumber } from '@utils/contact';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
+import { applicableOffers } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 
 const joinParts = (parts: Array<string | null | undefined>) =>
   parts
@@ -105,7 +106,12 @@ async function expectedEarnings(doc: IPod): Promise<number> {
     slot?.price ?? null,
     // A free pod earns its host nothing on the platform — never a negative
     // figure off a slot price the host settles with the venue directly.
-    doc.pod_type
+    doc.pod_type,
+    null,
+    null,
+    null,
+    // This pod's own commission offers, never the host's next pod's.
+    applicableOffers(doc)
   );
   return projection.waterfall.host_receives;
 }

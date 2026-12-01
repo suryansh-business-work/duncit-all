@@ -1,4 +1,5 @@
 import { Schema, model, InferSchemaType, type Types } from 'mongoose';
+import { POPUP_CTA_LABEL_MAX, POPUP_CTA_URL_MAX } from './appPopup.validator';
 
 /** Which app builds a popup is aimed at. BOTH reaches every client. */
 export const APP_POPUP_PLATFORMS = ['IOS', 'ANDROID', 'BOTH'] as const;
@@ -33,11 +34,14 @@ const appPopupSchema = new Schema(
      * turning this off makes the popup harder to dismiss, never inescapable. */
     close_button_enabled: { type: Boolean, default: true },
     /** Optional call to action. Both are set together or the button is absent. */
-    cta_label: { type: String, default: '', trim: true, maxlength: 60 },
-    cta_url: { type: String, default: '', trim: true, maxlength: 500 },
+    cta_label: { type: String, default: '', trim: true, maxlength: POPUP_CTA_LABEL_MAX },
+    cta_url: { type: String, default: '', trim: true, maxlength: POPUP_CTA_URL_MAX },
     audience_type: { type: String, enum: APP_POPUP_AUDIENCES, default: 'ALL_USERS' },
     audience_list_id: { type: Schema.Types.ObjectId, ref: 'AudienceList', default: null },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    /** The app campaign that shows it, which then decides who sees it and on which of these devices. */
+    campaign_id: { type: String },
+    devices: { type: [String], default: undefined },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
@@ -45,6 +49,8 @@ const appPopupSchema = new Schema(
 // The app-open read filters on the window and the switch together.
 appPopupSchema.index({ enabled: 1, start_at: 1, end_at: 1 });
 appPopupSchema.index({ created_at: -1 });
+// A campaign has one popup, whichever process writes it down first.
+appPopupSchema.index({ campaign_id: 1 }, { unique: true, partialFilterExpression: { campaign_id: { $type: 'string' } } });
 
 export type AppPopupDoc = InferSchemaType<typeof appPopupSchema> & { _id: Types.ObjectId };
 export const AppPopupModel = model('AppPopup', appPopupSchema);

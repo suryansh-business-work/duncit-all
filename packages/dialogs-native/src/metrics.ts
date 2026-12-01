@@ -12,6 +12,9 @@ export interface DialogMetricsInput {
   windowWidth: number;
   /** Safe-area inset at the top (notch / status bar). */
   topInset: number;
+  /** Safe-area inset at the bottom (gesture pill / navigation bar). Only a
+   *  centred card is capped by it — a sheet pads its own footer instead. */
+  bottomInset?: number;
   /** How far the keyboard is covering the screen right now, 0 when closed. */
   keyboardInset: number;
   /** Share of the usable height the dialog may take. */
@@ -51,9 +54,12 @@ export const DEFAULT_MAX_HEIGHT_RATIO = 0.88;
 export function dialogMetrics(input: Readonly<DialogMetricsInput>): DialogMetrics {
   const { variant, windowHeight, windowWidth, topInset, keyboardInset, maxHeightRatio } = input;
 
+  // An open keyboard already covers the navigation bar, so it is not counted twice.
+  const navBar = keyboardInset > 0 ? 0 : (input.bottomInset ?? 0);
   // A sheet is anchored to the bottom, so only the keyboard eats into it; a
-  // centred card also has to clear the notch at the top.
-  const chrome = variant === 'center' ? topInset * 2 : topInset;
+  // centred card has to clear the notch and the navigation bar, and being
+  // centred it gives up the larger of the two at both ends.
+  const chrome = variant === 'center' ? Math.max(topInset, navBar) * 2 : topInset;
   const usable = Math.max(windowHeight - keyboardInset - chrome, MIN_HEIGHT);
   const ratio = Math.min(Math.max(maxHeightRatio, 0.2), 1);
 

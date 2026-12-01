@@ -5,8 +5,8 @@ import type { NestedCatalogue } from '../catalogue';
  *
  * Its own namespace, like the media picker's and the pod product picker's,
  * because three surfaces render the same nine names: mWeb and the native app on
- * the Mail Preferences screen (rule 27), and the Marketing portal on the Mail
- * Preference Analytics page. A second copy inside SHELL_BUNDLE is exactly the
+ * the Mail Preferences screen (rule 27), and the Communications portal on the
+ * Mail Preferences page. A second copy inside SHELL_BUNDLE is exactly the
  * drift rules 27 and 40 exist to stop — "Activity" and "Notifications" meaning
  * the same category on two screens is a support ticket waiting to happen.
  *
@@ -43,6 +43,19 @@ export const MAIL_PREFERENCE_BUNDLE: NestedCatalogue = {
     linkInvalid:
       'This unsubscribe link is no longer valid. Sign in and open Mail Preference from your profile instead.',
     signIn: 'Sign in to manage preferences',
+    // Asked AFTER an opt-out is saved, on both apps and for both channels, and
+    // never in front of it. The Communications console reads the answers back.
+    reason: {
+      title: 'Why are you stopping these?',
+      hint: 'Optional. Your choice is already saved.',
+      tooMany: 'Too many messages',
+      notRelevant: 'Not useful to me',
+      neverAsked: 'I never asked for these',
+      privacy: 'Privacy',
+      other: 'Something else',
+      skip: 'Skip',
+      thanks: 'Thanks for telling us.',
+    },
     // The nine categories, keyed by what the server sends.
     categories: {
       marketing: {
@@ -82,7 +95,7 @@ export const MAIL_PREFERENCE_BUNDLE: NestedCatalogue = {
         description: 'Staff-only mail. Never sent to members.',
       },
     },
-    // The Marketing portal's analytics page.
+    // The Communications portal's Mail Preferences page.
     analytics: {
       title: 'Mail Preference Analytics',
       subtitle:
@@ -111,6 +124,58 @@ export const MAIL_PREFERENCE_BUNDLE: NestedCatalogue = {
       columnWhen: 'When',
       actionOptOut: 'Opted out',
       actionOptIn: 'Opted back in',
+      channelEmail: 'Email',
+      channelWhatsapp: 'WhatsApp',
+      columnHow: 'How',
+      columnReason: 'Why',
+      columnNumber: 'Number',
+      whatsappSubtitle:
+        'Who has switched WhatsApp messages off or back on, from where, and why.',
+      whatsappLogTitle: 'Every WhatsApp change, per number',
+      whatsappLogEmpty: 'Nobody has changed their WhatsApp preferences yet.',
+      whatsappLogSearch: 'Search by number, category or surface',
+      notRecorded: 'Not recorded',
+      notGiven: 'Not given',
+      // What the person did, keyed by the trigger the server sends.
+      trigger: {
+        signup: 'The box on the sign-up form',
+        settings: 'One switch in settings',
+        settingsAll: 'The switch for everything in settings',
+        unsubscribeLink: 'The unsubscribe link in an email',
+        unsubscribeLinkAll: 'Unsubscribe from everything, from an email',
+        replyKeyword: 'A STOP or START reply on WhatsApp',
+      },
+      // Where, keyed by the source the server sends.
+      sources: {
+        mweb: 'Mobile web',
+        native: 'Mobile app',
+        nativeAndroid: 'Android app',
+        nativeIos: 'iOS app',
+        website: 'Website',
+        portal: 'Staff console',
+        crm: 'CRM',
+        server: 'Duncit server',
+      },
+      details: {
+        title: 'Preference change',
+        close: 'Close details',
+        notFound: 'This change no longer exists.',
+        loadFailed: 'Could not load this change.',
+        what: 'What changed',
+        who: 'Who',
+        when: 'When',
+        where: 'Where',
+        how: 'How',
+        why: 'Why',
+        message: 'Came from',
+        campaign: 'Campaign “{name}”',
+        template: 'Email template “{name}”',
+        receivesNow: 'What they receive now',
+        on: 'On',
+        off: 'Off',
+        history: 'Every change they made',
+        thisChange: 'This change',
+      },
     },
   },
 };

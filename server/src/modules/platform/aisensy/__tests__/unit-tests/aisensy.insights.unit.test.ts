@@ -1,0 +1,145 @@
+jest.mock('@config/runtimeEnv', () => ({
+  getRuntimeEnvValue: jest.fn(async (key: string) => ({ AISENSY_PROJECT_ID: '65e000000000000000000001', AISENSY_PROJECT_API_KEY: 'key' })[key] ?? ''),
+}));
+
+import { aisensyWallet, campaignOutcome, campaignUsage, tierLimit } from '../../aisensy.insights';
+
+/**
+ * What AiSensy knows after a message was handed over, read exactly as its
+ * Project API documents it: credit in hundred-thousandths, outcomes a page at a
+ * time, and the bill of each kind of message.
+ */
+
+const ROOT = 'https://apis.aisensy.com/project-apis/v1/project/65e000000000000000000001';
+const FROM = new Date('2026-11-01T00:00:00.000Z');
+const TO = new Date('2026-11-30T00:00:00.000Z');
+
+const fetchMock = jest.fn();
+const answer = (body: unknown) => fetchMock.mockResolvedValueOnce({ ok: true, status: 200, text: async () => JSON.stringify(body) });
+const calls = () => fetchMock.mock.calls.map(([url, init]) => ({ url: String(url), init }));
+
+beforeEach(() => {
+  fetchMock.mockReset();
+  globalThis.fetch = fetchMock as never;
+});
+
+describe('the wallet', () => {
+  it('is the project’s own page: the credit, the number and what it may send in a day', async () => {
+    answer({
+      credit: 12_345_678,
+      billing_currency: 'INR',
+      wa_messaging_tier: 'TIER_10K',
+      wa_quality_rating: 'GREEN',
+      status: 'CONNECTED',
+      active_plan: 'PRO',
+      plan_renewal_on: '2026-12-01',
+      mau_usage: 12,
+      mau_quota: 100,
+      wa_number: 919999999999,
+      wa_display_name: ' Duncit ',
+    });
+    expect(await aisensyWallet()).toEqual({
+      balance: 123.46,
+      currency: 'INR',
+      tier: 'TIER_10K',
+      daily_limit: 10_000,
+      quality: 'GREEN',
+      status: 'CONNECTED',
+      plan: 'PRO',
+      plan_renews_on: '2026-12-01',
+      active_users: 12,
+      active_users_quota: 100,
+      number: '919999999999',
+      name: 'Duncit',
+    });
+    const [{ url, init }] = calls();
+    expect(url).toBe(ROOT);
+    expect(init.headers['X-AiSensy-Project-API-Pwd']).toBe('key');
+    expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('inside an envelope, or with nothing in it, is still an answer', async () => {
+    answer({ data: { credit: '500000', billing_currency: 'USD' } });
+    expect(await aisensyWallet()).toMatchObject({ balance: 5, currency: 'USD', daily_limit: null });
+    answer(['odd']);
+    expect(await aisensyWallet()).toMatchObject({ balance: 0, currency: 'INR', tier: '', name: '' });
+    answer({ credit: 'lots', wa_number: { a: 1 } });
+    expect(await aisensyWallet()).toMatchObject({ balance: 0, number: '' });
+  });
+
+  it.each([
+    ['TIER_1K', 1_000],
+    ['tier_100k', 100_000],
+    ['TIER250', 250],
+    ['50', 50],
+    ['2000', 2_000],
+    ['TIER_UNLIMITED', null],
+    ['', null],
+  ])('a limit of %p is %p', (tier, limit) => {
+    expect(tierLimit(tier)).toBe(limit);
+  });
+});
+
+describe('what happened to a campaign’s messages', () => {
+  const page = (count: number, after?: string) => ({
+    data: Array.from({ length: count }, (_v, index) => ({ userNumber: `+91 98765 ${String(index).padStart(5, '0')}`, sentAt: '2026-11-10T10:00:00Z' })),
+    paging: { cursors: after ? { after } : {} },
+  });
+
+  it('is asked for by outcome and window, one page after another until there is no more', async () => {
+    answer(page(1_000, 'c1'));
+    answer(page(3));
+    const rows = await campaignOutcome('as 1', 'READ', FROM, TO);
+    expect(rows).toHaveLength(1_003);
+    expect(rows[0]).toEqual({ number: '919876500000', sent_at: new Date('2026-11-10T10:00:00Z'), delivered_at: null, read_at: null });
+    const window = 'category=READ&startDate=2026-11-01T00%3A00%3A00.000Z&endDate=2026-11-30T00%3A00%3A00.000Z&limit=1000';
+    expect(calls().map(({ url }) => url)).toEqual([`${ROOT}/campaign/audience/as%201?${window}`, `${ROOT}/campaign/audience/as%201?${window}&after=c1`]);
+  });
+
+  it('stops at a full page that says nothing comes after it, or the same again', async () => {
+    answer(page(1_000));
+    await campaignOutcome('a', 'SENT' as never, FROM, TO);
+    answer(page(1_000, 'same'));
+    answer(page(1_000, 'same'));
+    await campaignOutcome('a', 'READ', FROM, TO);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('never asks for more than fifty pages', async () => {
+    for (let index = 0; index < 60; index += 1) answer(page(1_000, `c${index}`));
+    await campaignOutcome('a', 'READ', FROM, TO);
+    expect(fetchMock).toHaveBeenCalledTimes(50);
+  });
+
+  it('leaves out a row with no number, and a time that is not one', async () => {
+    answer({ data: [{ userNumber: '' }, { userNumber: 919876500001, deliveredAt: 'soon', readAt: '2026-11-10T10:05:00Z' }, 'odd'] });
+    expect(await campaignOutcome('a', 'DELIVERED', FROM, TO)).toEqual([{ number: '919876500001', sent_at: null, delivered_at: null, read_at: new Date('2026-11-10T10:05:00Z') }]);
+    answer({ data: 'nothing' });
+    expect(await campaignOutcome('a', 'DELIVERED', FROM, TO)).toEqual([]);
+  });
+
+  it('that AiSensy refuses is an error that says what was asked', async () => {
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 401, text: async () => 'Unauthorized' });
+    await expect(campaignOutcome('a', 'READ', FROM, TO)).rejects.toThrow(/campaign\/audience\/a.* → HTTP 401 Unauthorized/);
+  });
+});
+
+describe('what its messages were billed', () => {
+  it('is added up over the days, a kind with none left out', async () => {
+    answer({
+      chats: [
+        { mcCount: 10, mcCreditUsage: 1_090_000, ucCount: 2, ucCreditUsage: 29_000, acCount: 0, scCount: 0 },
+        { mcCount: 5, mcCreditUsage: 545_000, ucCount: 'x' },
+      ],
+    });
+    expect(await campaignUsage('as1', FROM, TO)).toEqual([
+      { category: 'MARKETING', messages: 15, credit: 16.35 },
+      { category: 'UTILITY', messages: 2, credit: 0.29 },
+    ]);
+    const [{ url, init }] = calls();
+    expect(url).toBe(`${ROOT}/campaign/analytics/as1`);
+    expect([init.method, JSON.parse(init.body)]).toEqual(['POST', { startDate: FROM.toISOString(), endDate: TO.toISOString() }]);
+    answer({});
+    expect(await campaignUsage('as1', FROM, TO)).toEqual([]);
+  });
+});

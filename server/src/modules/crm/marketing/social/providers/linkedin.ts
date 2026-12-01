@@ -24,8 +24,15 @@ const SERVICE = LINKEDIN_SERVICE;
 const AUTH = 'https://www.linkedin.com/oauth/v2';
 export const LINKEDIN_API = 'https://api.linkedin.com/rest';
 const API = LINKEDIN_API;
-/** Read the Page, its posts and comments, and post as the Page. */
-const SCOPES = ['r_organization_social', 'w_organization_social', 'r_organization_admin'];
+/**
+ * Read the Page, its posts and comments, post as the Page, and read its analytics.
+ * The Community Management API grants `rw_organization_admin` for the last; its
+ * read-only sibling belongs to the Advertising API, and connections made with it
+ * go on reading (LINKEDIN_ANALYTICS_SCOPES).
+ */
+export const LINKEDIN_SCOPES = ['r_organization_social', 'w_organization_social', 'rw_organization_admin'];
+/** Either opens a Page's post, follower and visitor analytics. */
+export const LINKEDIN_ANALYTICS_SCOPES = ['rw_organization_admin', 'r_organization_admin'];
 /** The share-statistics call takes every post's URN in its query string; 50 keeps it short. */
 const POST_LIMIT = 50;
 const COMMENT_LIMIT = 50;
@@ -76,7 +83,7 @@ const toTokens = (res: TokenResponse, previousRefresh = ''): SocialTokens => ({
   access_token: res.access_token,
   refresh_token: res.refresh_token ?? previousRefresh,
   expires_at: expiresAt(res.expires_in),
-  scopes: (res.scope ?? SCOPES.join(',')).split(/[ ,]/).filter(Boolean),
+  scopes: (res.scope ?? LINKEDIN_SCOPES.join(',')).split(/[ ,]/).filter(Boolean),
 });
 
 async function followerCount(orgId: string, token: string, version: string): Promise<number> {
@@ -120,7 +127,7 @@ export const linkedinConnector: SocialConnector = {
       client_id: creds.clientId,
       redirect_uri: creds.redirectUri,
       state,
-      scope: SCOPES.join(' '),
+      scope: LINKEDIN_SCOPES.join(' '),
     }),
 
   async connect({ code, creds }) {
@@ -151,14 +158,24 @@ interface LinkedInPost {
   createdAt?: number;
 }
 
+/** A post's organic numbers, or a Page's over a day. */
+export interface ShareCounts {
+  likeCount?: number;
+  commentCount?: number;
+  shareCount?: number;
+  impressionCount?: number;
+  uniqueImpressionsCount?: number;
+  clickCount?: number;
+}
+
 interface ShareStatistics {
   share?: string;
   ugcPost?: string;
-  totalShareStatistics?: { likeCount?: number; commentCount?: number; shareCount?: number; impressionCount?: number };
+  totalShareStatistics?: ShareCounts;
 }
 
-/** One call for every post's numbers, split by the two URN kinds LinkedIn keeps. */
-async function shareStatistics(account: SocialAccountHandle, ids: string[], version: string) {
+/** One call for every post's numbers, split by the two URN kinds LinkedIn keeps. One nobody has seen yet is left out of the answer. */
+export async function shareStatistics(account: SocialAccountHandle, ids: string[], version: string): Promise<Map<string, ShareCounts>> {
   const list = (prefix: string) =>
     ids
       .filter((id) => id.startsWith(prefix))

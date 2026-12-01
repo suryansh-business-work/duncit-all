@@ -5,11 +5,11 @@ import CampaignIcon from '@mui/icons-material/Campaign';
 import ShareIcon from '@mui/icons-material/Share';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import SendIcon from '@mui/icons-material/Send';
-import PersonSearchIcon from '@mui/icons-material/PersonSearch';
 import type { DashboardWidget } from '@duncit/dashboard';
 import type { useTranslation } from '@duncit/app-settings';
 import { formatINR } from '@duncit/utils';
 import KpiCard from '../KpiCard';
+import { DASHBOARD_LINKS } from '../links';
 import type { MarketingDashboard } from '../queries';
 
 interface KpiDeps {
@@ -27,9 +27,9 @@ const accountsHint = (social: MarketingDashboard['social'], t: KpiDeps['t']) => 
   return t('marketing.dashboard.everyAccountHealthy');
 };
 
-/** The eight headline KPI widgets, one per tile so each can be dragged on its own. */
+/** The seven headline KPI widgets, one per tile so each can be dragged on its own. */
 export function buildKpiWidgets({ board, t, go }: Readonly<KpiDeps>): DashboardWidget[] {
-  const { links, campaigns, ads, social, leads } = board;
+  const { links, campaigns, ads, social } = board;
   // The KPIs are separate widgets so the one this team actually watches
   // can be dragged to the front; the cards below already own their surface.
   const kpi = (
@@ -37,10 +37,11 @@ export function buildKpiWidgets({ board, t, go }: Readonly<KpiDeps>): DashboardW
     x: number,
     y: number,
     content: DashboardWidget['content'],
+    w = 3,
   ): DashboardWidget => ({
     id,
     bare: true,
-    defaultLayout: { x, y, w: 3, h: 2 },
+    defaultLayout: { x, y, w, h: 2 },
     minW: 2,
     minH: 2,
     content,
@@ -104,24 +105,26 @@ export function buildKpiWidgets({ board, t, go }: Readonly<KpiDeps>): DashboardW
         value={n(social.connected)}
         hint={accountsHint(social, t)}
         icon={<ShareIcon />}
-        onOpen={go('/social/accounts')}
+        onOpen={go(DASHBOARD_LINKS.accounts)}
       />,
+      4,
     ),
     kpi(
       'kpi-engagement',
-      3,
+      4,
       2,
       <KpiCard
         label={t('marketing.dashboard.engagement')}
         value={n(social.engagement)}
         hint={t('marketing.dashboard.postsAndViews', { vars: { posts: n(social.posts), views: n(social.views) } })}
         icon={<FavoriteIcon />}
-        onOpen={go('/social/accounts')}
+        onOpen={go(DASHBOARD_LINKS.accounts)}
       />,
+      4,
     ),
     kpi(
       'kpi-posts-published',
-      6,
+      8,
       2,
       <KpiCard
         label={t('marketing.dashboard.postsPublished')}
@@ -132,20 +135,7 @@ export function buildKpiWidgets({ board, t, go }: Readonly<KpiDeps>): DashboardW
         icon={<SendIcon />}
         onOpen={go('/publish/calendar')}
       />,
-    ),
-    kpi(
-      'kpi-leads',
-      9,
-      2,
-      <KpiCard
-        label={t('marketing.dashboard.leadsFound')}
-        value={n(leads.found)}
-        hint={t('marketing.dashboard.leadsQualified', {
-          vars: { qualified: n(leads.qualified), score: leads.qualified_score },
-        })}
-        icon={<PersonSearchIcon />}
-        onOpen={go('/leads/instagram')}
-      />,
+      4,
     ),
   ];
 }

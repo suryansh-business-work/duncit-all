@@ -4,6 +4,7 @@ import {
   Group,
   GroupInfo,
   GroupJoinInfo,
+  GroupListOptions,
   GroupMemberAddMode,
   GroupMembershipRequest,
   GroupMembershipRequestMethod,
@@ -47,6 +48,38 @@ export function extractLinkedParentJID(groupMetadata?: GroupMetadataRaw): string
   }
 
   return readWid(candidate) ?? null;
+}
+
+/** A group member as the gateway returns it; null when its id cannot be read. */
+function toGroupParticipant(p: GroupChat['participants'][number]): GroupParticipant | null {
+  const id = readWid(p.id);
+  if (!id) return null;
+  return {
+    id,
+    number: parseWaId(id).kind === 'user' ? userPart(id) : String(p.id.user),
+    name: p.name ? String(p.name) : undefined,
+    isAdmin: Boolean(p.isAdmin),
+    isSuperAdmin: Boolean(p.isSuperAdmin),
+  };
+}
+
+/**
+ * Duncit: what the group list adds when the caller asks for members. All of it is metadata the page already
+ * holds (readLocalGroupModels resolved the members' privacy ids to phone ids where it could), so a list of
+ * hundreds of groups with members sends nothing to WhatsApp.
+ */
+export function localGroupDetail(
+  groupChat: GroupChat,
+): Pick<Group, 'participants' | 'announce' | 'description' | 'createdAt'> {
+  const creation = (groupChat.groupMetadata as { creation?: unknown } | undefined)?.creation;
+  return {
+    participants: (groupChat.participants ?? [])
+      .map(toGroupParticipant)
+      .filter((p): p is GroupParticipant => p !== null),
+    announce: Boolean(groupChat.groupMetadata?.announce),
+    description: groupChat.description ? String(groupChat.description) : undefined,
+    createdAt: typeof creation === 'number' ? creation : undefined,
+  };
 }
 
 /**
@@ -475,7 +508,7 @@ export class WwebjsGroups {
     return selfIds;
   }
 
-  async getGroups(): Promise<Group[]> {
+  async getGroups(options: GroupListOptions = {}): Promise<Group[]> {
     this.host.ensureReady();
     const client = this.client();
     // Duncit: the groups WhatsApp Web already holds, without a server refresh per group (see
@@ -519,6 +552,7 @@ export class WwebjsGroups {
           p => (p.isAdmin || p.isSuperAdmin) && matchesSelfId(readWid(p.id), selfIds),
         ),
         linkedParentJID: extractLinkedParentJID(groupChat.groupMetadata),
+        ...(options.participants ? localGroupDetail(groupChat) : {}),
       });
     }
     return results;

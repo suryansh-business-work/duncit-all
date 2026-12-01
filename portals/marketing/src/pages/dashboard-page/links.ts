@@ -1,14 +1,14 @@
 import { buildNav } from '../../config/nav';
-import type { InboxChannel } from '../inbox-page/dm.queries';
+import { COMMENTS_PATH, DM_PATH, SOCIAL_ACCOUNTS_PATH } from '../../lib/routes';
 import type { SocialInboxView } from '../inbox-page/queries';
 
 /** The pages the dashboard's cards and insights open — every one a route in App.tsx. */
 export const DASHBOARD_LINKS = {
   calendar: '/publish/calendar',
-  accounts: '/social/accounts',
+  accounts: SOCIAL_ACCOUNTS_PATH,
+  directMessages: DM_PATH,
   emailCampaigns: '/campaigns/email',
   shortLinks: '/short-links',
-  igLeads: '/leads/instagram',
   analyticsOverview: '/analytics/overview',
   analyticsSocial: '/analytics/social',
   analyticsAutomation: '/analytics/automation',
@@ -16,8 +16,8 @@ export const DASHBOARD_LINKS = {
 
 const APPROVALS_PATH = '/approvals';
 
-/** The Inbox on one slice, the way its own summary cards open it (`?channel=all&view=FLAGGED`). */
-export const inboxPath = (view: SocialInboxView, channel: InboxChannel = 'all') => `/social/inbox?channel=${channel}&view=${view}`;
+/** The comments queue on one slice, the way its own summary cards open it (`?channel=all&view=FLAGGED`). */
+export const inboxPath = (view: SocialInboxView) => `${COMMENTS_PATH}?channel=all&view=${view}`;
 
 /**
  * Runs waiting on a person: Approvals for whoever decides them, otherwise

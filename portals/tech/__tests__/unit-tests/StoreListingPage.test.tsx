@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '../testkit';
 import { mutation, ops, resetOps } from '../mocks/ops';
+import { crmApp, memberApp, mobilePlatform } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -77,25 +78,27 @@ const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
 
 describe('Store listing page', () => {
   it('shows the saved listing and who saved it', async () => {
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await screen.findByLabelText(/^App name/)).toHaveValue('Duncit');
     expect(screen.getByTestId('store-listing-last-saved')).toHaveTextContent('Last saved by ops@example.test');
   });
 
   it('saves the whole listing and reports success', async () => {
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     fireEvent.change(await screen.findByLabelText(/^App name/), { target: { value: 'Duncit Social' } });
     save();
     await waitFor(() => expect(mutation('UpdateStoreListing')).toHaveBeenCalled());
     const input = mutation('UpdateStoreListing').mock.calls[0][0].variables.input;
+    expect(mutation('UpdateStoreListing').mock.calls[0][0].variables).toMatchObject({ app: 'DUNCIT', platform: 'IOS' });
     expect(input).toMatchObject({ name: 'Duncit Social', primary_category: 'SOCIAL_NETWORKING' });
+    expect(input).not.toHaveProperty('website_screenshots');
     expect(input).not.toHaveProperty('updated_by');
     await waitFor(() => expect(ops.notifySuccess).toHaveBeenCalledWith('Store listing saved.'));
   });
 
   it('reports a failed save', async () => {
     ops.mut.UpdateStoreListing = vi.fn().mockRejectedValue(new Error('apple said no'));
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     await screen.findByLabelText(/^App name/);
     save();
     await waitFor(() => expect(ops.notifyError).toHaveBeenCalled());
@@ -103,7 +106,7 @@ describe('Store listing page', () => {
   });
 
   it('refuses a URL in the copyright line and a too-long name', async () => {
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     fireEvent.change(await screen.findByLabelText(/^App name/), { target: { value: 'x'.repeat(31) } });
     fireEvent.change(screen.getByLabelText(/^Copyright/), { target: { value: 'duncit.com' } });
     save();
@@ -114,7 +117,7 @@ describe('Store listing page', () => {
 
   it('jumps to the Review tab when the only invalid field lives there', async () => {
     seed({ contact_email: 'not-an-email' });
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     await screen.findByLabelText(/^App name/);
     save();
     expect(await screen.findByTestId('store-listing-review')).toBeInTheDocument();
@@ -122,7 +125,7 @@ describe('Store listing page', () => {
   });
 
   it('requires demo credentials only when App Review needs an account', async () => {
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     await screen.findByLabelText(/^App name/);
     tab('Review & contact');
     fireEvent.click(await screen.findByTestId('store-listing-demo-account-required'));
@@ -141,7 +144,7 @@ describe('Store listing page', () => {
 
   it('enforces the minimum screenshots and takes new uploads', async () => {
     seed({ android_phone_screenshots: ['https://img.example.test/c.png'], android_icon: '' });
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="ANDROID" />);
     await screen.findByLabelText(/^App name/);
     save();
     expect(await screen.findByTestId('store-listing-screenshots')).toBeInTheDocument();
@@ -158,17 +161,17 @@ describe('Store listing page', () => {
 
   it('falls back to a free-text category when Apple categories cannot be loaded', async () => {
     seed({}, []);
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await screen.findByText(/Connect App Store Connect under Environment Variables/)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Primary category/)).toHaveValue('SOCIAL_NETWORKING');
   });
 
   it('shows the one-time checklist tab', async () => {
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     await screen.findByLabelText(/^App name/);
     tab('One-time setup');
     expect(await screen.findByTestId('store-listing-checklist-apple')).toBeInTheDocument();
-    expect(screen.getByTestId('store-listing-checklist-play')).toBeInTheDocument();
+    expect(screen.queryByTestId('store-listing-checklist-play')).not.toBeInTheDocument();
   });
 
   it('shows load errors for the listing and for the categories', async () => {
@@ -176,9 +179,75 @@ describe('Store listing page', () => {
       StoreListing: { error: new Error('listing unreadable') },
       AppStoreCategories: { error: new Error('categories unreadable') },
     };
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await screen.findByText(/listing unreadable/)).toBeInTheDocument();
     expect(screen.getByText(/categories unreadable/)).toBeInTheDocument();
     expect(screen.queryByTestId('store-listing-form')).not.toBeInTheDocument();
+  });
+
+  it('asks Google Play’s fields only on Android, and shows its own checklist', async () => {
+    seed({ copyright: '', primary_category: '', privacy_policy_url: '', support_url: '', contact_phone: '', review_first_name: '', review_last_name: '', iphone_screenshots: [], ipad_screenshots: [], demo_account_required: true });
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="ANDROID" />);
+    await screen.findByLabelText(/^App name/);
+    expect(screen.queryByLabelText(/^Copyright/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/^Short description/)).toBeInTheDocument();
+    tab('Review & contact');
+    expect(screen.queryByTestId('store-listing-demo-account-required')).not.toBeInTheDocument();
+    tab('One-time setup');
+    expect(await screen.findByTestId('store-listing-checklist-play')).toBeInTheDocument();
+    save();
+    await waitFor(() => expect(mutation('UpdateStoreListing')).toHaveBeenCalled());
+    expect(mutation('UpdateStoreListing').mock.calls[0][0].variables).toMatchObject({ app: 'DUNCIT', platform: 'ANDROID' });
+  });
+
+  it('names the private application’s listing and distribution, and asks for no iPad screenshots', async () => {
+    seed({ iphone_screenshots: [], ipad_screenshots: [] });
+    renderWithProviders(<StoreListingPage app={crmApp()} platform="IOS" />);
+    expect(await screen.findByText('Duncit CRM · Apple custom app')).toBeInTheDocument();
+    tab('Screenshots');
+    expect(await screen.findByText('iPhone screenshots: 0')).toBeInTheDocument();
+    expect(screen.queryByText(/iPad/)).not.toBeInTheDocument();
+  });
+
+  it('asks an application that runs on iPad for its own iPad set', async () => {
+    seed({ ipad_screenshots: [] });
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
+    await screen.findByLabelText(/^App name/);
+    save();
+    expect(await screen.findByText('iPad screenshots: 0')).toBeInTheDocument();
+    expect(screen.getByText('At least 1 images.')).toBeInTheDocument();
+    expect(mutation('UpdateStoreListing')).not.toHaveBeenCalled();
+  });
+
+  it('says what was last sent to the store, and nothing when nothing was', async () => {
+    const { unmount } = renderWithProviders(<StoreListingPage app={memberApp()} platform="ANDROID" />);
+    expect(await screen.findByTestId('store-listing-synced')).toHaveTextContent('1.1.0 (DUN-BLD-1)');
+    unmount();
+    renderWithProviders(<StoreListingPage app={memberApp({ android: mobilePlatform({ latest_release: null }) })} platform="ANDROID" />);
+    await screen.findByLabelText(/^App name/);
+    expect(screen.queryByTestId('store-listing-synced')).not.toBeInTheDocument();
+  });
+
+  it('says there are unsaved changes, and previews them', async () => {
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="ANDROID" />);
+    expect(screen.queryByTestId('store-listing-unsaved')).not.toBeInTheDocument();
+    fireEvent.change(await screen.findByLabelText(/^App name/), { target: { value: 'Duncit Next' } });
+    expect(await screen.findByTestId('store-listing-unsaved')).toBeInTheDocument();
+    tab('Preview');
+    const preview = await screen.findByTestId('store-listing-preview');
+    expect(preview).toHaveTextContent('Duncit Next');
+    expect(preview).toHaveTextContent('Meet people, do things');
+    expect(screen.getByAltText('Screenshot 2')).toHaveAttribute('src', 'https://img.example.test/d.png');
+  });
+
+  it('previews the App Store’s own line and screenshots, and a listing with no name yet', async () => {
+    seed({ name: '', subtitle: 'Real people' });
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
+    await screen.findByLabelText(/^App name/);
+    tab('Preview');
+    const preview = await screen.findByTestId('store-listing-preview');
+    expect(preview).toHaveTextContent('None');
+    expect(preview).toHaveTextContent('Real people');
+    expect(screen.getByAltText('Screenshot 1')).toHaveAttribute('src', 'https://img.example.test/a.png');
   });
 });

@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { OPENAI_MODEL_FIELDS, type ModelView } from '@duncit/shell';
 import type { IntelBootstrap, IntelConversation, IntelConversationCounts, IntelConversationPage, IntelMessage, IntelSendResult } from '@duncit/gql-types';
 
 /** Chat documents. Fragments keep every list and detail selecting the same fields. */
@@ -10,6 +11,7 @@ export const CONVERSATION_FIELDS = gql`
     pinned
     archived
     model
+    effort
     environment
     sources
     message_count
@@ -64,6 +66,7 @@ export const INTEL_BOOTSTRAP = gql`
       description
       default_environment
       default_model
+      deep_think_model
       pending_approvals
       upload_max_mb
       upload_types
@@ -81,6 +84,9 @@ export const INTEL_BOOTSTRAP = gql`
         label
         enabled
         is_default
+        details {
+          ...OpenAiModelFields
+        }
       }
       sources {
         source
@@ -92,7 +98,17 @@ export const INTEL_BOOTSTRAP = gql`
       }
     }
   }
+  ${OPENAI_MODEL_FIELDS}
 `;
+
+/** One model of the composer, with what the Tech portal knows about it. */
+export interface IntelModel {
+  id: string;
+  label: string;
+  enabled: boolean;
+  is_default: boolean;
+  details?: ModelView | null;
+}
 
 export const INTEL_CONVERSATIONS = gql`
   query IntelConversations($view: String, $sort: String, $search: String, $page: Int, $page_size: Int) {

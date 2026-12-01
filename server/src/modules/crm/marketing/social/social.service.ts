@@ -15,7 +15,8 @@ import { readConnectState, startConnect } from './social.oauth';
 import { handleOf, syncSocialAccount, type AccountWithTokens } from './social.sync';
 import { holdDiscovered } from './social.connect.pending';
 import { tokenExpiresInDays } from './social.health';
-import { missingDmPermission } from './social.window';
+import { loadSocialSettings } from './social.settings';
+import { isWindowed, missingDmPermission } from './social.window';
 import { analyzePendingComments } from './social.ai';
 import { sentimentCounts, socialAnalytics } from './social.analytics';
 import { accountAverage, analyzePost, periodInsights } from './social.insights';
@@ -102,7 +103,7 @@ const pubAccount = (o: any, flaggedOpen: number, ownerNames: Map<string, string>
     health_ok: typeof o.health_ok === 'boolean' ? o.health_ok : null,
     health_message: o.health_message ?? '',
     // Messaging: what the Accounts card warns about (Reconnect to enable messaging).
-    messaging_missing_permission: o.platform === 'INSTAGRAM' || o.platform === 'FACEBOOK' ? missingDmPermission(o) : null,
+    messaging_missing_permission: isWindowed(o.platform) ? missingDmPermission(o) : null,
     dm_error: o.dm_error ?? '',
     webhook_error: o.webhook_error ?? '',
     webhook_subscribed_at: iso(o.webhook_subscribed_at),
@@ -313,7 +314,8 @@ export const socialService = {
       throw new GraphQLError(message, { extensions: { code: 'SOCIAL_APP_NOT_CONFIGURED' } });
     }
     const { state, challenge } = startConnect(provider, userId, returnTo, app, reconnect);
-    return CONNECTORS[provider].authorizeUrl({ creds, state, challenge, reauth: reconnect });
+    const { x_direct_messages: directMessages } = await loadSocialSettings();
+    return CONNECTORS[provider].authorizeUrl({ creds, state, challenge, reauth: reconnect, directMessages });
   },
 
   /**

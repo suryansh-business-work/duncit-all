@@ -16,7 +16,7 @@ export default defineDemos('dialogs-native', [
     id: 'metrics',
     title: 'How tall a native dialog is allowed to be',
     note:
-      "Raise keyboard_height to 336 — a sheet loses only that, a centred card also has to clear the notch twice. Switch variant to see it. The package is pure arithmetic; the Tamagui view lives in the app.",
+      "Raise keyboard_height to 336 — a sheet loses only that, a centred card also has to clear the notch or the navigation bar, whichever is taller, twice. Switch variant to see it. The package is pure arithmetic; the Tamagui view lives in the app.",
     mock: {
       variant: 'sheet',
       window_height: 844,
@@ -33,6 +33,7 @@ export default defineDemos('dialogs-native', [
         windowHeight: mock.window_height,
         windowWidth: mock.window_width,
         topInset: mock.top_inset,
+        bottomInset: mock.bottom_inset,
         keyboardInset: lift,
         maxHeightRatio: mock.max_height_ratio,
       });

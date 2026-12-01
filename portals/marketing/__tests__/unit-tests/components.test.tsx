@@ -101,6 +101,7 @@ import DateTimeField from '../../src/components/DateTimeField';
 import MediaPickerField from '../../src/components/MediaPickerField';
 import MjmlAiButton from '../../src/components/MjmlAiButton';
 import AppShell from '../../src/components/AppShell';
+import { chatNavMock } from '../mocks';
 import { getToken, setToken, clearToken } from '../../src/lib/session';
 
 afterEach(() => {
@@ -234,6 +235,7 @@ describe('AppShell adapter', () => {
   const renderShell = () =>
     renderWithProviders(<></>, {
       initialEntries: ['/'],
+      mocks: [chatNavMock([{ platform: 'INSTAGRAM', enabled: true, unread: 2 }])],
       routes: (
         <>
           <Route path="/" element={<AppShell>child-content</AppShell>} />
@@ -259,25 +261,33 @@ describe('AppShell adapter', () => {
     expect(getToken()).toBeNull();
   });
 
-  it('builds the sidebar for the signed-in roles: a manager sees Settings', () => {
+  it('builds the sidebar for the signed-in roles, with the chats the server says can be opened', async () => {
     userCtxMock.value = { user: { first_name: 'Alex', roles: ['MARKETING_MANAGER'] }, loading: false, logout: vi.fn() };
     setToken('tok');
     renderShell();
     expect(navKeys()).toContain('shell.nav.settings');
+    const chats = () => (shellProbe.props.nav as { children?: { to: string }[] }[])[1].children?.map((child) => child.to);
+    // Until the server answers, no network's chat is offered.
+    expect(chats()).toEqual(['/dms', '/dms/comments']);
+    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments']));
   });
 
-  it('leaves Settings out for a role that cannot change keys', () => {
+  it('keeps only the social accounts in Settings for a role that cannot change keys', () => {
     userCtxMock.value = { user: { first_name: 'Sam', roles: ['MARKETING_READER'] }, loading: false, logout: vi.fn() };
     setToken('tok');
     renderShell();
-    expect(navKeys()).not.toContain('shell.nav.settings');
+    const settings = (shellProbe.props.nav as { labelKey: string; children?: { to: string }[] }[]).find((item) => item.labelKey === 'shell.nav.settings');
+    expect(settings?.children?.map((child) => child.to)).toEqual(['/settings/social-accounts']);
     expect(navKeys()).toContain('shell.nav.overview');
   });
 
   it('builds the narrowest sidebar while the user is still unknown', () => {
     userCtxMock.value = { user: null, loading: true, logout: vi.fn() };
     renderShell();
-    expect(navKeys()).not.toContain('shell.nav.settings');
+    expect(navKeys()).toContain('shell.nav.settings');
+    const leaves = (shellProbe.props.nav as { children?: { to: string }[] }[]).flatMap((item) => item.children?.map((child) => child.to) ?? []);
+    expect(leaves).not.toContain('/settings/integrations');
+    expect(leaves).not.toContain('/approvals');
     expect(navKeys()).toContain('shell.nav.overview');
   });
 });

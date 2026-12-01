@@ -49,6 +49,7 @@ export const OPENAI_USAGE_DASHBOARD = gql`
         model
         input_per_1m
         output_per_1m
+        source
         updated_at
       }
     }
@@ -97,6 +98,8 @@ export interface ModelPrice {
   model: string;
   input_per_1m: number;
   output_per_1m: number;
+  /** LIVE, MANUAL or SEED. */
+  source?: string;
   updated_at: string;
 }
 

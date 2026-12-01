@@ -11,7 +11,9 @@ import { ConfirmProvider, NotifyHost } from '@duncit/dialogs';
 import { createDateFormatter, DuncitLocalizationProvider } from '@duncit/app-settings';
 import UserDetailsPage from '../UserDetailsPage';
 import { USER, USER_ACTIVITY_YEAR, USER_HOST_PROFILE } from '../queries';
+import { USER_CAMPAIGN_SUMMARY, USER_CAMPAIGNS } from '../UserCampaignsSection/queries';
 import { USER_ACCOUNT_HEALTH } from '../UserHealthSection/queries';
+import { SOCIAL_CHAT_HISTORY } from '../../../../../crm/src/components/social-chats/socialChats.gql';
 import { __setTableRows, tableFetchCalls } from './table-mock';
 
 vi.mock('@duncit/table', () => import('./table-mock'));
@@ -197,6 +199,25 @@ const activityMock = (): MockedResponse => ({
   maxUsageCount: Number.POSITIVE_INFINITY,
 });
 
+const campaignMocks = (): MockedResponse[] => [
+  {
+    request: { query: USER_CAMPAIGNS, variables: { user_id: USER_ID, channels: null, query: { page: 1, page_size: 20 } } },
+    result: { data: { campaigns: { __typename: 'PersonCampaignPage', rows: [], total: 0, page: 1, page_size: 20 } } },
+    maxUsageCount: Number.POSITIVE_INFINITY,
+  },
+  {
+    request: { query: USER_CAMPAIGN_SUMMARY, variables: { user_id: USER_ID } },
+    result: {
+      data: {
+        summary: {
+          __typename: 'PersonCampaignSummary', campaigns: 0, sent: 0, opened: 0, clicked: 0, unsubscribed: 0, conversions: 0, revenue: 0, last_at: null, by_channel: [],
+        },
+      },
+    },
+    maxUsageCount: Number.POSITIVE_INFINITY,
+  },
+];
+
 const fullMocks = () => [
   userMock(),
   hostProfileMock(),
@@ -204,6 +225,7 @@ const fullMocks = () => [
   surveysMock(),
   healthMock(),
   activityMock(),
+  ...campaignMocks(),
 ];
 
 afterEach(() => {
@@ -378,9 +400,27 @@ describe('UserDetailsPage — tab switching', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Call & Email Logs' }));
     await waitFor(() => expect(tableFetchCalls.extraVariables).toEqual({ user_id: USER_ID }));
 
+    fireEvent.click(screen.getByRole('tab', { name: 'Campaigns' }));
+    await waitFor(() => expect(screen.getByText('No campaigns yet')).toBeInTheDocument());
+
     // This tab lists the account's own changes, so its fetch carries the USER scope.
     fireEvent.click(screen.getByRole('tab', { name: 'User Change Logs' }));
     await waitFor(() => expect(tableFetchCalls.extraVariables).toEqual({ user_id: USER_ID, scope: 'USER' }));
+  });
+
+  it('ends with Chats, the social messages matched to this user', async () => {
+    const chats = { request: { query: SOCIAL_CHAT_HISTORY, variables: { subject: 'USER', id: USER_ID } }, result: { data: { socialChatHistory: [] } } };
+    renderPage(<UserDetailsPage />, {
+      path: '/users/:user_id',
+      initialEntries: [`/users/${USER_ID}`],
+      mocks: [...fullMocks(), chats],
+    });
+
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Riya Sharma' })).toBeInTheDocument());
+
+    expect(screen.getAllByRole('tab').at(-1)).toHaveTextContent('Chats');
+    fireEvent.click(screen.getByRole('tab', { name: 'Chats' }));
+    expect(await screen.findByTestId('social-chats-empty')).toHaveTextContent('No social chats match');
   });
 });
 

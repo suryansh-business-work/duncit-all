@@ -7,6 +7,8 @@ import { AskDuncitConversationModel, type IAskDuncitConversation } from '../conv
 import { AskDuncitMessageModel } from '../conversation/askDuncitMessage.model';
 import { prepareAttachments, type AttachmentInput, type PreparedAttachments } from '../files/askDuncit.files';
 import { flagIds, inspectUserInput } from '../guard/askDuncit.guard';
+import { openAiTaskKind } from '@modules/ai/openaiUsage/openaiUsage.tasks';
+import { resolveConfig } from '@services/openai/openai.client';
 import { supportsAttachments } from '../llm/askDuncit.providers';
 import { askDuncitQuota, type QuotaRefusal } from '../quota/askDuncit.quota';
 import { buildTurnContext, unavailableReason, type ContextInput, type TurnContext } from './askDuncit.context';
@@ -79,14 +81,14 @@ async function claimConversation(ctx: TurnContext, conversationId: string | null
   return doc.toObject() as IAskDuncitConversation;
 }
 
-function validateInput(ctx: TurnContext, message: string, attachments: readonly AttachmentInput[]) {
+async function validateInput(ctx: TurnContext, message: string, attachments: readonly AttachmentInput[]) {
   const text = String(message ?? '').trim();
   if (!text && !attachments.length) throw fail('BAD_USER_INPUT', 'Type a message');
   if (text.length > ctx.settings.max_input_chars) {
     throw fail('BAD_USER_INPUT', `Keep the message under ${ctx.settings.max_input_chars} characters`, { reason: 'TOO_LONG' });
   }
   if (attachments.length && !ctx.settings.features.uploads) throw fail('FEATURE_DISABLED', 'Attachments are switched off');
-  const model = ctx.policy.model || ctx.settings.default_model;
+  const { model } = await resolveConfig(ctx.policy.model || ctx.settings.default_model, openAiTaskKind('ask_duncit.chat'));
   if (attachments.length && !supportsAttachments(model)) throw fail('BAD_USER_INPUT', 'This assistant cannot read files right now');
   return { text, model };
 }
@@ -99,7 +101,7 @@ export async function startTurn(input: StartTurnInput): Promise<StartTurnResult>
     await violation(ctx, 'PRIVILEGE_ESCALATION', { severity: 'CRITICAL', status: 'DENIED', reason: `Asked for role ${ctx.roleResolution.requested}` });
   }
   const attachmentsIn = input.attachments ?? [];
-  const { text, model } = validateInput(ctx, input.message, attachmentsIn);
+  const { text, model } = await validateInput(ctx, input.message, attachmentsIn);
 
   const quota = await askDuncitQuota.admit(ctx.user.id, ctx.policy);
   if (quota) {

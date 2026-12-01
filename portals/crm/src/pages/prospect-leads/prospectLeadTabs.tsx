@@ -14,11 +14,13 @@ import type { ProspectLead } from '../../api/prospectLeads.types';
 import { LeadDetailCard, LeadDetailRow } from '../../components/LeadDetailCard';
 import ContactsTab from '../../components/contacts-tab';
 import CommsLogsSection from '../../components/CommsLogsSection';
+import { socialChatsTab } from '../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../components/ManualLogsTab';
 import { remindersTab } from '../../components/reminders-tab/remindersTab';
 import ExternalLink from '../../components/ExternalLink';
 import DynamicValuesView from '../../components/DynamicValuesView';
 import type { LeadTab } from '../../components/LeadTabs';
+import { leadCampaignsTab } from '../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../components/leadServicesTab';
 import { leadSocialTab } from '../../components/leadSocialTab';
 import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
@@ -127,11 +129,13 @@ export function buildProspectLeadTabs(
       icon: <EventNoteIcon fontSize="small" />,
       render: () => <ManualLogsTab entityType={entity} entityId={lead.id} activities={lead.activity_log} />,
     },
+    leadCampaignsTab(entity, lead.id, t),
     {
       value: 'communications',
       label: t('crm.common.communications'),
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType={entity} entityId={lead.id} />,
     },
+    socialChatsTab(entity, lead.id, t),
   ];
 }

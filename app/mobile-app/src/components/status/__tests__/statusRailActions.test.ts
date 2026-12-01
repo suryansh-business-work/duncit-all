@@ -9,6 +9,7 @@ import {
   pickSlideSeen,
 } from '@/components/status/statusRailActions';
 import type { StoryTarget } from '@/hooks/useStoryRail';
+import { reportAppCampaign } from '@/services/app-campaign';
 
 // statusRailActions only touches `Linking.openURL` from react-native and
 // `createURL` from expo-linking at runtime. The rest of react-native stays real:
@@ -24,6 +25,7 @@ jest.mock('react-native', () => {
 jest.mock('expo-linking', () => ({
   createURL: jest.fn((path: string) => `duncit://app${path}`),
 }));
+jest.mock('@/services/app-campaign', () => ({ reportAppCampaign: jest.fn() }));
 jest.mock('@duncit/logs', () => ({
   logs: { mobileApp: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() } },
 }));
@@ -31,11 +33,13 @@ jest.mock('@duncit/logs', () => ({
 const mockedOpenURL = Linking.openURL as jest.Mock;
 const mockedCreateURL = ExpoLinking.createURL as jest.Mock;
 const mockedLogError = logs.mobileApp.error as jest.Mock;
+const mockedReport = reportAppCampaign as jest.Mock;
 
 beforeEach(() => {
   mockedOpenURL.mockClear();
   mockedCreateURL.mockClear();
   mockedLogError.mockClear();
+  mockedReport.mockReset().mockResolvedValue(true);
 });
 
 describe('openStoryTarget', () => {
@@ -71,15 +75,30 @@ describe('openStoryTarget', () => {
 
 describe('openOfficialLink', () => {
   it('resolves an in-app path through the deep link before opening it', () => {
-    openOfficialLink('/pods/abc');
+    openOfficialLink('/pods/abc', {});
     expect(mockedCreateURL).toHaveBeenCalledWith('/pods/abc');
     expect(mockedOpenURL).toHaveBeenCalledWith('duncit://app/pods/abc');
   });
 
   it('opens an external url as-is, with no deep-link resolution', () => {
-    openOfficialLink('https://duncit.com/blog');
+    openOfficialLink('https://duncit.com/blog', {});
     expect(mockedCreateURL).not.toHaveBeenCalled();
     expect(mockedOpenURL).toHaveBeenCalledWith('https://duncit.com/blog');
+  });
+
+  it('tells the campaign behind the slide that its link was followed', () => {
+    openOfficialLink('/pods/abc', { campaignId: 'c1' });
+    expect(mockedReport.mock.calls).toEqual([
+      [{ channel: 'STATUS', campaignId: 'c1', kind: 'CLICKED', url: '/pods/abc' }],
+    ]);
+    expect(mockedOpenURL).toHaveBeenCalledWith('duncit://app/pods/abc');
+  });
+
+  it('names no campaign for a slide that has none', () => {
+    openOfficialLink('https://duncit.com/blog', {});
+    expect(mockedReport.mock.calls).toEqual([
+      [expect.objectContaining({ campaignId: undefined, url: 'https://duncit.com/blog' })],
+    ]);
   });
 });
 

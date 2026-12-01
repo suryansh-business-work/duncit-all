@@ -261,11 +261,12 @@ describe('HostLeadDetailPage', () => {
     expect(screen.getByText('Arjun Rao')).toBeInTheDocument();
   });
 
-  it('switches to the survey, website, reminders and communications tabs through the URL', async () => {
+  it('switches to the survey, website, reminders, communications and chats tabs through the URL', async () => {
     renderPage(fullLead);
     await screen.findByRole('heading', { level: 1, name: 'Pune Runners' });
 
-    for (const value of ['survey', 'website', 'reminders', 'communications']) {
+    expect(screen.getAllByRole('tab').at(-1)).toHaveTextContent('Chats');
+    for (const value of ['survey', 'website', 'reminders', 'communications', 'chats']) {
       expect(openTab(value)).toBeInTheDocument();
       expect(screen.getByTestId(`lead-tab-${value}`)).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByTestId('location')).toHaveTextContent(`tab=${value}`);

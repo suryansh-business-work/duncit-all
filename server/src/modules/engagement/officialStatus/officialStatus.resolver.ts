@@ -3,6 +3,7 @@ import { officialStatusInputSchema } from './officialStatus.validator';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import { userDisplayOf } from '@modules/access/user/user.display';
+import { deviceOf } from '@modules/crm/marketing/campaigns/app/app.viewer';
 import { validate } from '@utils/validate';
 
 /** Who publishes a status — the same roles that own the rest of marketing. */
@@ -32,7 +33,7 @@ export const officialStatusResolvers = {
       _p: unknown,
       args: { location_doc_id?: string | null },
       ctx: GraphQLContext
-    ) => officialStatusService.liveFor(args.location_doc_id, ctx.user?.id ?? null),
+    ) => officialStatusService.liveFor(args.location_doc_id, ctx.user?.id ?? null, deviceOf(ctx)),
   },
   Mutation: {
     createOfficialStatus: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
@@ -59,7 +60,7 @@ export const officialStatusResolvers = {
       ctx: GraphQLContext
     ) => {
       const user = requireAuth(ctx);
-      return officialStatusService.markSeen(user.id, args.status_doc_id);
+      return officialStatusService.markSeen(user.id, args.status_doc_id, deviceOf(ctx));
     },
   },
 };

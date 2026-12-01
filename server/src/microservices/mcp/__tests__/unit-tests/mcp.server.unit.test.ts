@@ -10,15 +10,19 @@ import type { CallSession } from '../../execute/pipeline';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import {
   BANNER_RULE,
+  COMMISSION_OFFERS_RULE,
+  HOST_OFFERS_RULE,
   instructionsFor,
   MCP_SERVER_VERSION,
   mcpServerFactory,
+  OPENAI_MODELS_RULE,
   REEL_ENGINE_RULE,
   REEL_EXPORT_RULE,
   sessionOf,
   UPLOADS_RULE,
 } from '../../server/mcp.server';
 import { findPrompt, MCP_PROMPTS } from '../../server/prompts';
+import { POD_PAGE_RULE } from '../../tools/pods/pod-page.tool';
 import { recordToolCall } from '../../usage/usage.recorder';
 import { buildFixtureCatalog, caller, PODS_STAFF, PUBLIC_URL, READ_ONLY, READ_WRITE, settings } from './fixtures';
 
@@ -94,6 +98,15 @@ describe('instructionsFor', () => {
     expect(text).not.toContain('This is the gateway');
   });
 
+  it('tells the gateway and every connector with the pod tools how a pod that is over is described, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'app', 'partners', 'pods', 'admin', 'regional-club-admin']) {
+      expect(instructionsFor(endpoint)).toContain(POD_PAGE_RULE);
+    }
+    for (const endpoint of ['finance', 'crm', 'venues']) expect(instructionsFor(endpoint)).not.toContain('pods_page_state');
+    expect(POD_PAGE_RULE).toContain('never that they attended');
+    expect(POD_PAGE_RULE).toContain('(ONGOING) is not over');
+  });
+
   it('tells the gateway and the Marketing connector to ask who pays for a reel’s AI, and no one else', () => {
     expect(instructionsFor(GATEWAY_ENDPOINT)).toContain(REEL_ENGINE_RULE);
     expect(instructionsFor('marketing')).toContain(REEL_ENGINE_RULE);
@@ -135,14 +148,44 @@ describe('instructionsFor', () => {
     for (const endpoint of ['marketing', 'finance', 'pods']) expect(instructionsFor(endpoint)).not.toContain('Uploads:');
   });
 
-  it('makes the uploads rule start from the dashboard, send big files by link and ask before deleting', () => {
+  it('makes the uploads rule start from the dashboard, send the file in the call before a link, and ask before deleting', () => {
     expect(UPLOADS_RULE).toMatch(/uploads_uploads_dashboard.*uploads_uploads_browse.*uploads_uploaded_files_table.*uploads_uploaded_file\b/);
     expect(UPLOADS_RULE).toContain('uploads_import_upload_from_url');
-    expect(UPLOADS_RULE).toContain('platform_upload_image_to_imagekit (fileBase64, up to about 10 MB)');
-    expect(UPLOADS_RULE).toContain('uploads_create_upload_link, then give the user its upload_url and curl_example');
-    expect(UPLOADS_RULE).toContain('Files over 20 MB go to the VPS store');
+    expect(UPLOADS_RULE).toMatch(/uploads_upload_file with exactly one source: file .*file_url .*file_base64/);
+    expect(UPLOADS_RULE).toMatch(/uploads_start_chunked_upload, uploads_upload_file_chunk .*uploads_complete_chunked_upload/);
+    expect(UPLOADS_RULE).toMatch(/Only when none of these works: uploads_create_upload_link/);
+    expect(UPLOADS_RULE).toContain("An upload_url is the way in, never the file's address");
+    expect(UPLOADS_RULE).toContain('files over 20 MB go to the VPS store');
     expect(UPLOADS_RULE).toContain("uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user's OK every time");
     expect(UPLOADS_RULE).toContain('Never make up a file, a URL or a link.');
+  });
+
+  it('tells the gateway and the Loyalty connector how to run a commission offer, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'loyalty']) expect(instructionsFor(endpoint)).toContain(COMMISSION_OFFERS_RULE);
+    for (const endpoint of ['finance', 'pods', 'partners']) expect(instructionsFor(endpoint)).not.toContain(COMMISSION_OFFERS_RULE);
+  });
+
+  it('tells a host and a venue owner about their own offers where they plan a pod, and promises nothing', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'app', 'partners', 'pods']) expect(instructionsFor(endpoint)).toContain(HOST_OFFERS_RULE);
+    for (const endpoint of ['finance', 'loyalty', 'crm']) expect(instructionsFor(endpoint)).not.toContain(HOST_OFFERS_RULE);
+    expect(HOST_OFFERS_RULE).toContain('pods_my_commission_offers');
+    expect(HOST_OFFERS_RULE).toContain('there is nothing to apply');
+    expect(HOST_OFFERS_RULE).toContain('Never promise an offer the tools did not return.');
+  });
+
+  it('makes the commission offer rule draft first, publish on a yes and invent nothing', () => {
+    expect(COMMISSION_OFFERS_RULE).toMatch(
+      /loyalty_create_commission_offer.*loyalty_add_commission_offer_members.*loyalty_commission_offer_add_preview.*loyalty_set_commission_offer_status.*loyalty_commission_offer_stats/
+    );
+    expect(COMMISSION_OFFERS_RULE).toContain('nobody is told yet');
+    expect(COMMISSION_OFFERS_RULE).toContain('how many people it reaches, and wait for a yes');
+    expect(COMMISSION_OFFERS_RULE).toContain('Never invent a person, a discount or a date.');
+  });
+
+  it('tells the gateway, Tech and AI connectors to read prices before changing an OpenAI model, and no one else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'tech', 'ai']) expect(instructionsFor(endpoint)).toContain(OPENAI_MODELS_RULE);
+    for (const endpoint of ['marketing', 'intel', 'loyalty']) expect(instructionsFor(endpoint)).not.toContain('OpenAI models');
+    expect(OPENAI_MODELS_RULE).toContain('show the user the price and every warning, and wait for a yes');
   });
 
   it('gives every client the rules on reasons, confirmation and untrusted results', () => {
@@ -230,7 +273,7 @@ describe('tools/list', () => {
 
   it('lists only the curated tools on the gateway', async () => {
     const { result } = await rpc('tools/list', {}, session({ endpoint: GATEWAY_ENDPOINT }));
-    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || tool.name === 'pods_audit_timings')).toBe(true);
+    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || ['pods_audit_timings', 'pods_page_state'].includes(tool.name) || /^pods_(\w+_)?money_split$/.test(tool.name))).toBe(true);
   });
 });
 

@@ -67,6 +67,7 @@ COPY packages/brand/package.json ./packages/brand/
 COPY packages/breadcrumb/package.json ./packages/breadcrumb/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
+COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/captcha/package.json ./packages/captcha/
 COPY packages/category/package.json ./packages/category/
 COPY packages/club-form/package.json ./packages/club-form/

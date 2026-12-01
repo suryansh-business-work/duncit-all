@@ -9,6 +9,8 @@ import { intelConversations, type ConversationSort, type ConversationView } from
 import { sourceCards } from '../health/intel.health';
 import type { MediaVisibility } from '../intel.constants';
 import { intelMediaService, type MediaView } from '../media/intelMedia.service';
+import { openAiModelService } from '@modules/ai/openaiModels/openaiModels.service';
+import { defaultIntelModel, intelDeepThinkModel, intelModels } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
 import { intelAdminResolvers } from './intelAdmin.resolver';
 import { dateFields } from './intel.dates';
@@ -26,7 +28,8 @@ const userQueries = {
     const actor = requireIntel(ctx);
     const settings = await intelSettingsService.get();
     const policy = intelSettingsService.policyFor(settings, actor.level);
-    const [sources, pending] = await Promise.all([sourceCards(actor), intelApprovalService.pendingCount(actor)]);
+    const models = await intelModels(settings);
+    const [sources, pending, details] = await Promise.all([sourceCards(actor), intelApprovalService.pendingCount(actor), openAiModelService.describe(models.map((m) => m.id))]);
     return {
       me: {
         user_id: actor.user.id,
@@ -40,8 +43,9 @@ const userQueries = {
       app_title: settings.general.app_title,
       description: settings.general.description,
       default_environment: settings.general.default_environment,
-      default_model: intelSettingsService.defaultModel(settings),
-      models: intelSettingsService.enabledModels(settings),
+      default_model: defaultIntelModel(models),
+      models: models.map((m) => ({ ...m, details: details.get(m.id) ?? null })),
+      deep_think_model: (await intelDeepThinkModel(models)) || null,
       sources,
       pending_approvals: pending,
       upload_max_mb: settings.media.max_file_mb,

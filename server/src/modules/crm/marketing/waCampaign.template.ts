@@ -17,8 +17,12 @@ import { getWaPricing, ratePerMessage, toTemplateCategory } from './waPricing.mo
 const badInput = (msg: string) => new GraphQLError(msg, { extensions: { code: 'BAD_USER_INPUT' } });
 
 export interface ResolvedCampaign {
+  /** Whether AiSensy could be asked at all. */
+  readable: boolean;
   /** Whether AiSensy itself returned a campaign by that name. */
   known: boolean;
+  /** What AiSensy says of it, e.g. LIVE; empty when it is not known. */
+  status: string;
   template_name: string;
   template_category: string;
   msg_rate: number;
@@ -45,7 +49,9 @@ export async function resolveCampaign(waCampaignName: string): Promise<ResolvedC
     const template = templates.find((row) => row.name === campaign?.template_name) ?? null;
     const category = toTemplateCategory(template?.category) ?? '';
     return {
+      readable: true,
       known: !!campaign,
+      status: campaign?.status ?? '',
       template_name: template?.name ?? campaign?.template_name ?? '',
       template_category: category,
       msg_rate: ratePerMessage(pricing, category),
@@ -62,7 +68,7 @@ export async function resolveCampaign(waCampaignName: string): Promise<ResolvedC
       error: e,
       wa_campaign_name: waCampaignName,
     });
-    return { known: false, template_name: '', template_category: '', msg_rate: 0, template: null, media: null };
+    return { readable: false, known: false, status: '', template_name: '', template_category: '', msg_rate: 0, template: null, media: null };
   }
 }
 

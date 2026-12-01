@@ -11,6 +11,8 @@ export interface ActiveAppPopup {
   close_button_enabled: boolean;
   cta_label: string;
   cta_url: string;
+  /** The campaign that shows it; null for a popup made on its own. */
+  campaign_id: string | null;
 }
 
 /**
@@ -26,6 +28,7 @@ export const ACTIVE_APP_POPUP = gql`
       close_button_enabled
       cta_label
       cta_url
+      campaign_id
     }
   }
 `;

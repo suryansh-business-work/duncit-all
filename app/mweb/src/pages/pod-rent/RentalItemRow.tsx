@@ -19,11 +19,13 @@ interface Props {
   readOnly: boolean;
   /** Renting is open, but not to this viewer: the picker shows, greyed out. */
   disabled?: boolean;
+  /** The pod is over: the item and its rate, with no stock or deposit to report. */
+  isExpired?: boolean;
   onQuantity: (itemId: string, quantity: number) => void;
 }
 
 /** One thing the venue rents: photo, name, rate per slot or hour, deposit, what is left, and the picker. */
-export default function RentalItemRow({ item, catalogue, quantity, max, readOnly, disabled = false, onQuantity }: Readonly<Props>) {
+export default function RentalItemRow({ item, catalogue, quantity, max, readOnly, disabled = false, isExpired = false, onQuantity }: Readonly<Props>) {
   const { t } = useTranslation();
   const currency = catalogue.currency_symbol;
   const labels = useCartControlLabels()(item.name);
@@ -46,10 +48,12 @@ export default function RentalItemRow({ item, catalogue, quantity, max, readOnly
         <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
           {item.name}
         </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }} noWrap>
-          {soldOut ? t('venueRentals.guest.soldOut') : t('venueRentals.guest.left', { vars: { count: item.available } })}
-          {item.deposit > 0 && ` · ${t('venueRentals.guest.deposit', { vars: { amount: rentalMoney(currency, item.deposit) } })}`}
-        </Typography>
+        {!isExpired && (
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }} noWrap>
+            {soldOut ? t('venueRentals.guest.soldOut') : t('venueRentals.guest.left', { vars: { count: item.available } })}
+            {item.deposit > 0 && ` · ${t('venueRentals.guest.deposit', { vars: { amount: rentalMoney(currency, item.deposit) } })}`}
+          </Typography>
+        )}
         {!readOnly && (!soldOut || quantity > 0) && (
           <Box sx={{ mt: 0.75 }}>
             <CartQuantityControl

@@ -46,6 +46,16 @@ describe('needsConfirmation', () => {
     expect(reachesOutside('MUTATION', 'controlCrmCall')).toBe(true);
   });
 
+  it('asks a person before WhatsApp messages go out, limits change or many leads change', () => {
+    for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging']) {
+      expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
+    }
+    // Pausing is always safe, and reading is never confirmed.
+    expect(needsConfirmation('MUTATION', 'waPauseAllBroadcasts')).toBe(false);
+    expect(needsConfirmation('QUERY', 'waPreviewBroadcast')).toBe(false);
+    expect(riskOf('MUTATION', 'waDeleteLeadList')).toBe('DESTRUCTIVE');
+  });
+
   it('treats the AI Library prompt tools by what they do to the prompt', () => {
     // Publishing a prompt to anyone with the link needs a person's yes...
     expect(needsConfirmation('MUTATION', 'enableAiPromptPublicShare')).toBe(true);
@@ -68,6 +78,81 @@ describe('needsConfirmation', () => {
     expect(needsConfirmation('QUERY', 'podsTable')).toBe(false);
     expect(needsConfirmation('QUERY', 'approvalsPending')).toBe(false);
     expect(needsConfirmation('QUERY', 'payoutSummary')).toBe(false);
+  });
+});
+
+describe('commission offers', () => {
+  it.each(['setCommissionOfferStatus', 'addCommissionOfferMembers', 'resendCommissionOfferMessages'])(
+    '%s messages real people, so it waits for a yes and is flagged as reaching outside',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(true);
+    }
+  );
+
+  it('lets a draft be saved without asking, and takes a person off only on a yes', () => {
+    expect(needsConfirmation('MUTATION', 'createCommissionOffer')).toBe(false);
+    expect(reachesOutside('MUTATION', 'createCommissionOffer')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'updateCommissionOffer')).toBe(true);
+    expect(riskOf('MUTATION', 'removeCommissionOfferMember')).toBe('DESTRUCTIVE');
+    expect(riskOf('MUTATION', 'deleteCommissionOffer')).toBe('DESTRUCTIVE');
+  });
+
+  it('never flags a read, whatever it is called', () => {
+    expect(reachesOutside('QUERY', 'setCommissionOfferStatus')).toBe(false);
+    expect(needsConfirmation('QUERY', 'commissionOfferStats')).toBe(false);
+  });
+});
+
+describe('consequential writes whose names do not say so', () => {
+  it.each(['adjustUserCoins', 'requestWithdrawal', 'completePodSettlement', 'reviewEmployeeExpense', 'addHrCompensation'])('%s moves or promises money', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['updateFinanceSettings', 'setHostDeductions', 'setVenueDeductions', 'setClubAdminCommission', 'setBrandCommission'])(
+    '%s changes what every later settlement takes',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+    }
+  );
+
+  it('asks before an account is put up for deletion', () => {
+    expect(needsConfirmation('MUTATION', 'submitAccountDeletionRequest')).toBe(true);
+  });
+
+  it.each(['assignUserRoles', 'addUserRole', 'updateRole'])('%s hands powers to a person', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['techExec', 'techRestartContainer'])('%s acts on the server itself', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['createMarketingCampaign', 'sendMarketingCampaign', 'sendWaCampaign', 'sendAisensyCampaign', 'sendLocationLaunchMessage', 'shareScheduledSocialPostNow'])(
+    '%s reaches many people at once',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(true);
+    }
+  );
+
+  it.each([
+    'decideMarketingRun',
+    'setAskDuncitKillSwitch',
+    'setAskDuncitToolAccess',
+    'updateAskDuncitControl',
+    'updateAskDuncitRolePolicy',
+    'intelSetToolClass',
+    'intelUpdateSettings',
+  ])('%s changes what an AI may do', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it('asks before any OpenAI model change, and reads the catalogue freely', () => {
+    for (const field of ['setOpenAiDefaultModel', 'setOpenAiModelEnabled', 'setOpenAiModelEffort']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+    }
+    expect(needsConfirmation('QUERY', 'openAiModelCatalog')).toBe(false);
   });
 });
 
@@ -130,17 +215,26 @@ describe('Reel Studio AI calls', () => {
 });
 
 describe('social Inbox replies', () => {
-  it.each(['sendSocialMessage', 'sendNewSocialMessage', 'replyToSocialComment'])('%s writes to a real person as the brand, so the person must say yes first', (field) => {
+  it.each(['sendSocialMessage', 'sendNewSocialMessage', 'sendSocialChatMessage', 'replyToSocialComment'])('%s writes to a real person as the brand, so the person must say yes first', (field) => {
     expect(needsConfirmation('MUTATION', field)).toBe(true);
   });
 
   it('flags a direct message as reaching outside Duncit, and lets the queue be worked without asking', () => {
     expect(reachesOutside('MUTATION', 'sendSocialMessage')).toBe(true);
     expect(reachesOutside('MUTATION', 'sendNewSocialMessage')).toBe(true);
+    expect(reachesOutside('MUTATION', 'sendSocialChatMessage')).toBe(true);
     for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead']) {
       expect(needsConfirmation('MUTATION', field)).toBe(false);
     }
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);
+  });
+
+  it('asks before a sent message is taken back or people’s messages leave as a file, and not before a chat is read, scored or reviewed', () => {
+    expect(riskOf('MUTATION', 'deleteSocialMessage')).toBe('DESTRUCTIVE');
+    expect(needsConfirmation('MUTATION', 'deleteSocialMessage')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'exportSocialChats')).toBe(true);
+    for (const field of ['scoreSocialConversation', 'createSocialChatSummary']) expect(needsConfirmation('MUTATION', field)).toBe(false);
+    for (const field of ['socialChatChannels', 'socialChatHistory', 'socialChatLinkInsights', 'socialChatSummaries']) expect(needsConfirmation('QUERY', field)).toBe(false);
   });
 });
 

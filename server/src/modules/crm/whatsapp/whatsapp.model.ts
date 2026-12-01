@@ -35,6 +35,8 @@ const communitySchema = new Schema(
     community_jid: { type: String, required: true },
     name: { type: String, default: '' },
     groups_count: { type: Number, default: 0 },
+    /** Distinct members across the community's groups, from the last extraction. */
+    members_count: { type: Number, default: 0 },
     raw: { type: Schema.Types.Mixed, default: {} },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -50,7 +52,25 @@ const groupSchema = new Schema(
     name: { type: String, default: '' },
     // Parent community JID (OpenWA `linkedParentJID`); null for standalone groups.
     community_jid: { type: String, default: null, index: true },
+    community_name: { type: String, default: '' },
     members_count: { type: Number, default: 0 },
+    /** Members whose phone number WhatsApp shares with the linked account. */
+    visible_members: { type: Number, default: 0 },
+    description: { type: String, default: '' },
+    /** Only admins can post. */
+    is_announce: { type: Boolean, default: false },
+    /** The linked account is an admin. */
+    is_admin: { type: Boolean, default: false },
+    group_created_at: { type: Date, default: null },
+    synced_at: { type: Date, default: null },
+    // Read off the group's name and description by AI; members inherit them.
+    ai_city: { type: String, default: '' },
+    ai_area: { type: String, default: '' },
+    ai_state: { type: String, default: '' },
+    ai_topic: { type: String, default: '' },
+    ai_tags: { type: [String], default: [] },
+    ai_user_type: { type: String, default: '' },
+    ai_tagged_at: { type: Date, default: null },
     raw: { type: Schema.Types.Mixed, default: {} },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -59,6 +79,31 @@ groupSchema.index({ connection_key: 1, group_jid: 1 }, { unique: true });
 export type WaGroupDoc = InferSchemaType<typeof groupSchema> & { _id: Types.ObjectId };
 export const WaGroupModel = model('WaGroup', groupSchema);
 
+const sourceRefSchema = new Schema(
+  { jid: { type: String, default: '' }, name: { type: String, default: '' } },
+  { _id: false }
+);
+
+/** A group a person is in, with the community it belongs to (empty for a standalone group). */
+const groupRefSchema = new Schema(
+  {
+    jid: { type: String, default: '' },
+    name: { type: String, default: '' },
+    community_name: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const memberRefSchema = new Schema(
+  {
+    jid: { type: String, default: '' },
+    name: { type: String, default: '' },
+    community_name: { type: String, default: '' },
+    is_admin: { type: Boolean, default: false },
+  },
+  { _id: false }
+);
+
 const contactSchema = new Schema(
   {
     connection_key: { type: String, required: true, default: 'default' },
@@ -66,19 +111,44 @@ const contactSchema = new Schema(
     phone: { type: String, default: '', index: true },
     name: { type: String, default: '' },
     push_name: { type: String, default: '' },
+    short_name: { type: String, default: '' },
+    verified_name: { type: String, default: '' },
+    /** Any of the names above, for searching, sorting and the has-name filter. */
+    display_name: { type: String, default: '' },
+    has_name: { type: Boolean, default: false },
     is_business: { type: Boolean, default: false },
+    is_my_contact: { type: Boolean, default: false },
+    is_blocked: { type: Boolean, default: false },
+    /** WhatsApp hides this member's number (a privacy id); it cannot become a lead until it shows. */
+    number_hidden: { type: Boolean, default: false },
+    /** ISO country of the number's dial code, e.g. IN. */
+    country: { type: String, default: '' },
+    groups: { type: [memberRefSchema], default: [] },
+    communities: { type: [sourceRefSchema], default: [] },
+    groups_count: { type: Number, default: 0 },
+    admin_of: { type: Number, default: 0 },
+    messages_count: { type: Number, default: 0 },
+    last_message_at: { type: Date, default: null },
+    last_message_text: { type: String, default: '' },
+    source_account: { type: String, default: '' },
+    is_lead: { type: Boolean, default: false },
+    duncit_user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    is_duncit_user: { type: Boolean, default: false },
+    extracted_at: { type: Date, default: null },
     raw: { type: Schema.Types.Mixed, default: {} },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 contactSchema.index({ connection_key: 1, contact_jid: 1 }, { unique: true });
+contactSchema.index({ connection_key: 1, 'groups.jid': 1 });
+contactSchema.index({ connection_key: 1, display_name: 1 });
 export type WaContactDoc = InferSchemaType<typeof contactSchema> & { _id: Types.ObjectId };
 export const WaContactModel = model('WaContact', contactSchema);
 
-const sourceRefSchema = new Schema(
-  { jid: { type: String, default: '' }, name: { type: String, default: '' } },
-  { _id: false }
-);
+export const WA_LEAD_STAGES = ['NEW', 'CONTACTED', 'REPLIED', 'INTERESTED', 'CONVERTED', 'NOT_INTERESTED'] as const;
+export type WaLeadStage = (typeof WA_LEAD_STAGES)[number];
+export const WA_NUMBER_STATUSES = ['UNKNOWN', 'ON_WHATSAPP', 'NOT_ON_WHATSAPP'] as const;
+export type WaNumberStatus = (typeof WA_NUMBER_STATUSES)[number];
 
 const userLeadSchema = new Schema(
   {
@@ -89,13 +159,56 @@ const userLeadSchema = new Schema(
     // Provenance — which WhatsApp account/community/group(s) this number came from.
     source_account: { type: String, default: '' },
     source_communities: { type: [sourceRefSchema], default: [] },
-    source_groups: { type: [sourceRefSchema], default: [] },
+    source_groups: { type: [groupRefSchema], default: [] },
     imported_at: { type: Date, default: Date.now },
+    push_name: { type: String, default: '' },
+    is_business: { type: Boolean, default: false },
+    is_my_contact: { type: Boolean, default: false },
+    /** Admin of at least one of the groups it came from. */
+    is_group_admin: { type: Boolean, default: false },
+    country: { type: String, default: '' },
+    city: { type: String, default: '' },
+    area: { type: String, default: '' },
+    state: { type: String, default: '' },
+    /** Who this person is (Resident, Student, Host…), set by AI or by hand. */
+    user_type: { type: String, default: '' },
+    language: { type: String, default: '' },
+    tags: { type: [String], default: [] },
+    ai_tags: { type: [String], default: [] },
+    ai_summary: { type: String, default: '' },
+    ai_confidence: { type: Number, default: 0 },
+    ai_tagged_at: { type: Date, default: null },
+    stage: { type: String, enum: WA_LEAD_STAGES, default: 'NEW' },
+    notes: { type: String, default: '' },
+    list_ids: { type: [Schema.Types.ObjectId], default: [] },
+    do_not_campaign: { type: Boolean, default: false },
+    do_not_campaign_reason: { type: String, default: '' },
+    do_not_campaign_at: { type: Date, default: null },
+    do_not_campaign_by: { type: String, default: '' },
+    /** Set when the person asked to stop by message; only they set it, never a form. */
+    opted_out_at: { type: Date, default: null },
+    number_status: { type: String, enum: WA_NUMBER_STATUSES, default: 'UNKNOWN' },
+    number_checked_at: { type: Date, default: null },
+    is_duncit_user: { type: Boolean, default: false },
+    duncit_user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    messages_sent: { type: Number, default: 0 },
+    messages_received: { type: Number, default: 0 },
+    group_messages: { type: Number, default: 0 },
+    last_sent_at: { type: Date, default: null },
+    last_received_at: { type: Date, default: null },
+    last_message_at: { type: Date, default: null },
+    last_message_text: { type: String, default: '' },
+    has_replied: { type: Boolean, default: false },
     raw: { type: Schema.Types.Mixed, default: {} },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 userLeadSchema.index({ connection_key: 1, phone: 1 }, { unique: true });
+userLeadSchema.index({ connection_key: 1, imported_at: -1 });
+userLeadSchema.index({ connection_key: 1, city: 1 });
+userLeadSchema.index({ connection_key: 1, tags: 1 });
+userLeadSchema.index({ connection_key: 1, list_ids: 1 });
+userLeadSchema.index({ connection_key: 1, 'source_groups.jid': 1 });
 export type WaUserLeadDoc = InferSchemaType<typeof userLeadSchema> & { _id: Types.ObjectId };
 export const WaUserLeadModel = model('WaUserLead', userLeadSchema);
 
@@ -120,6 +233,12 @@ const extractionJobSchema = new Schema(
     communities: { type: Number, default: 0 },
     groups: { type: Number, default: 0 },
     leads_created: { type: Number, default: 0 },
+    members: { type: Number, default: 0 },
+    hidden: { type: Number, default: 0 },
+    named: { type: Number, default: 0 },
+    already_leads: { type: Number, default: 0 },
+    duncit_users: { type: Number, default: 0 },
+    read_messages: { type: Boolean, default: false },
     error: { type: String, default: null },
     started_at: { type: Date, default: Date.now },
     finished_at: { type: Date, default: null },

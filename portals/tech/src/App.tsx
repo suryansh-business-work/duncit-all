@@ -20,10 +20,10 @@ import RateLimitSystemsPage from './pages/rate-limiting/systems';
 import RateLimitRulesPage from './pages/rate-limiting/rules';
 import RateLimitBlockedPage from './pages/rate-limiting/blocked';
 import RateLimitSettingsPage from './pages/rate-limiting/settings';
-import AppBuildsPage from './pages/app-builds';
-import AppBuildSettingsPage from './pages/app-builds/AppBuildSettingsPage';
-import StoreListingPage from './pages/app-builds/store-listing';
-import ReleasesPage from './pages/app-builds/releases';
+import MobileAppsPage from './pages/mobile-apps';
+import AppWorkspacePage from './pages/mobile-apps/AppWorkspace';
+import { appPath } from './pages/mobile-apps/apps';
+import MovedTo from './components/MovedTo';
 import TableApiSettingsPage from './pages/table-api-settings';
 import DomainOverviewPage from './pages/domain/overview';
 import DnsRecordsPage from './pages/domain/dns-records';
@@ -121,32 +121,19 @@ export default function App() {
             probes on that page cannot see. */}
         <Route path="/status-reports" element={authed(<StatusReportsPage />)} />
         <Route path="/account-deletions" element={authed(<AccountDeletionsPage />)} />
-        <Route path="/app-builds" element={<Navigate to="/app-builds/android" replace />} />
-        {/* Keyed per platform: the two routes render the same component shape, so
-            without a key React reconciles in place and the table would keep the
-            other platform's rows, prefs and query state. */}
-        <Route
-          path="/app-builds/android"
-          element={authed(<AppBuildsPage key="android" platform="ANDROID" />)}
-        />
-        <Route
-          path="/app-builds/ios"
-          element={authed(<AppBuildsPage key="ios" platform="IOS" />)}
-        />
-        {/* The internal Duncit CRM app (app/crm-app): same table, its own rows, one route per platform. */}
-        <Route
-          path="/app-builds/crm"
-          element={authed(<AppBuildsPage key="crm" platform="ANDROID" app="CRM" />)}
-        />
-        <Route
-          path="/app-builds/crm-ios"
-          element={authed(<AppBuildsPage key="crm-ios" platform="IOS" app="CRM" />)}
-        />
-        <Route path="/app-builds/settings" element={authed(<AppBuildSettingsPage />)} />
-        <Route path="/app-builds/store-listing" element={authed(<StoreListingPage />)} />
-        {/* What the stores say about every version — read live — with the
-            rejections this server recorded, advised on and announced. */}
-        <Route path="/app-builds/releases" element={authed(<ReleasesPage />)} />
+        {/* Mobile Applications: the two apps, each a workspace of its own — builds,
+            testing, releases, store listing and settings, per platform. */}
+        <Route path="/mobile-apps" element={authed(<MobileAppsPage />)} />
+        <Route path="/mobile-apps/:slug/:tab?/:section?" element={authed(<AppWorkspacePage />)} />
+        {/* App Builds' old addresses, kept for bookmarks and the links in mails already sent. */}
+        <Route path="/app-builds" element={<MovedTo to={appPath('duncit', 'android', 'builds')} />} />
+        <Route path="/app-builds/android" element={<MovedTo to={appPath('duncit', 'android', 'builds')} />} />
+        <Route path="/app-builds/ios" element={<MovedTo to={appPath('duncit', 'ios', 'builds')} />} />
+        <Route path="/app-builds/crm" element={<MovedTo to={appPath('duncit-crm', 'android', 'builds')} />} />
+        <Route path="/app-builds/crm-ios" element={<MovedTo to={appPath('duncit-crm', 'ios', 'builds')} />} />
+        <Route path="/app-builds/settings" element={<MovedTo to={appPath('duncit', 'settings', 'general')} />} />
+        <Route path="/app-builds/store-listing" element={<MovedTo to={appPath('duncit', 'android', 'store-listing')} />} />
+        <Route path="/app-builds/releases" element={<MovedTo to={appPath('duncit', 'ios', 'releases')} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <NotifyHost />

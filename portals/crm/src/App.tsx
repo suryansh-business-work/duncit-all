@@ -26,8 +26,10 @@ import RemindersPage from './pages/reminders';
 import ServicesOfferedPage from './pages/data/services-offered';
 import UserLeadsPage from './pages/user-leads/UserLeadsPage';
 import UserLeadDetailPage from './pages/user-leads/UserLeadDetailPage';
+import WaBroadcastDetailPage from './pages/user-leads/broadcasts/BroadcastDetailPage';
 import WhatsAppLeadGeneratorPage from './pages/tools/whatsapp/WhatsAppLeadGeneratorPage';
 import EmailVerifierPage from './pages/tools/email-verifier';
+import MoveLeadsPage from './pages/tools/move-leads';
 import PublicSurveyPage from './pages/public-survey';
 import AmenitiesPage from './pages/data/venues/AmenitiesPage';
 import EventSuitabilityPage from './pages/data/venues/EventSuitabilityPage';
@@ -79,9 +81,11 @@ export default function App() {
       <Route path="/community-leads/:id/view" element={authed(<ProspectLeadDetailPage entity="COMMUNITY_LEAD" />)} />
       <Route path="/community-leads/:id" element={authed(<ProspectLeadEditorPage entity="COMMUNITY_LEAD" />)} />
       <Route path="/user-leads" element={authed(<UserLeadsPage />)} />
+      <Route path="/user-leads/broadcasts/:id" element={authed(<WaBroadcastDetailPage />)} />
       <Route path="/user-leads/:id" element={authed(<UserLeadDetailPage />)} />
       <Route path="/tools/whatsapp" element={authed(<WhatsAppLeadGeneratorPage />)} />
       <Route path="/tools/email-verifier" element={authed(<EmailVerifierPage />)} />
+      <Route path="/tools/move-leads" element={authed(<MoveLeadsPage />)} />
       <Route path="/call-prompts" element={authed(<CallPromptsPage />)} />
       <Route path="/email-templates" element={authed(<EmailTemplatesPage />)} />
       <Route path="/email-templates/settings" element={authed(<EmailTemplateSettingsPage />)} />

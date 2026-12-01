@@ -50,6 +50,15 @@ export class ContactDto {
     example: 'https://pps.whatsapp.net/v/...',
   })
   profilePicUrl?: string;
+
+  @ApiPropertyOptional({ description: 'true for a WhatsApp Business account (whatsapp-web.js).', example: true })
+  isBusiness?: boolean;
+
+  @ApiPropertyOptional({ description: 'The name WhatsApp verified for a business account (whatsapp-web.js).' })
+  verifiedName?: string;
+
+  @ApiPropertyOptional({ description: 'The short name WhatsApp Web shows for the contact (whatsapp-web.js).' })
+  shortName?: string;
 }
 
 export class ProfilePictureResponseDto {

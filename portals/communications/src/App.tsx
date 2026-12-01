@@ -6,6 +6,7 @@ import EmailTemplatesPage from './pages/email-templates-page/EmailTemplatesPage'
 import EmailFragmentsPage from './pages/email-fragments-page';
 import EmailLogsPage from './pages/email-logs-page';
 import MailAutomationPage from './pages/mail-automation';
+import MailPreferencesPage from './pages/mail-preferences-page';
 import WhatsappPage from './pages/whatsapp-page';
 import SlackSettingsPage from './pages/slack/SlackSettingsPage';
 import Msg91LogsPage from './pages/msg91-otp/logs';
@@ -31,6 +32,7 @@ export default function App() {
       <Route path="/emails/templates" element={authed(<EmailTemplatesPage />)} />
       <Route path="/emails/fragments" element={authed(<EmailFragmentsPage />)} />
       <Route path="/emails/logs" element={authed(<EmailLogsPage />)} />
+      <Route path="/emails/mail-preferences" element={authed(<MailPreferencesPage />)} />
       {/* Connecting a mailbox only. What it replies with lives in Support. */}
       <Route path="/mail-automation" element={authed(<MailAutomationPage />)} />
       <Route path="/whatsapp" element={authed(<WhatsappPage />)} />

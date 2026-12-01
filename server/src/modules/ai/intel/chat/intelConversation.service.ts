@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
+import { isEffort } from '@modules/ai/openaiModels/openaiModels.types';
 import { escapeRegexLiteral } from '@utils/vet-regex';
 import { INTEL_ENV_CHOICES, INTEL_SOURCES, type IntelEnvChoice } from '../intel.constants';
 import { IntelConversationModel, IntelMessageModel, type IIntelConversation, type IIntelMessage } from './intelChat.models';
@@ -22,6 +23,8 @@ export const toConversationDto = (c: IIntelConversation) => ({
   pinned: c.pinned,
   archived: c.archived,
   model: c.model,
+  // Absent on a conversation started before efforts could be chosen.
+  effort: c.effort ?? '',
   environment: c.environment,
   sources: c.sources,
   message_count: c.message_count,
@@ -62,6 +65,9 @@ const SORTS: Record<ConversationSort, Record<string, 1 | -1>> = {
 
 export const sanitizeSources = (sources: readonly string[] | null | undefined): string[] =>
   [...new Set((sources ?? []).filter((s) => (INTEL_SOURCES as readonly string[]).includes(s)))];
+
+/** An effort OpenAI has, else '' — the model's own setting. Whether the model takes it is checked per call. */
+export const sanitizeEffort = (effort: string | null | undefined): string => (effort && isEffort(effort) ? effort : '');
 
 export const sanitizeEnvironment = (env: string | null | undefined, fallback: IntelEnvChoice): IntelEnvChoice =>
   (INTEL_ENV_CHOICES as readonly string[]).includes(env ?? '') ? (env as IntelEnvChoice) : fallback;
@@ -112,18 +118,19 @@ export const intelConversations = {
     return rows.map(toMessageDto);
   },
 
-  async create(ownerId: string, init: { model: string; environment: IntelEnvChoice; sources: string[] }) {
+  async create(ownerId: string, init: { model: string; effort: string; environment: IntelEnvChoice; sources: string[] }) {
     const created = await IntelConversationModel.create({ owner_id: oid(ownerId), ...init });
     return created.toObject();
   },
 
-  async update(ownerId: string, id: string, patch: { title?: string | null; pinned?: boolean | null; archived?: boolean | null; model?: string | null; environment?: string | null; sources?: string[] | null }) {
+  async update(ownerId: string, id: string, patch: { title?: string | null; pinned?: boolean | null; archived?: boolean | null; model?: string | null; effort?: string | null; environment?: string | null; sources?: string[] | null }) {
     const c = await this.own(ownerId, id);
     const set: Record<string, unknown> = {};
     if (patch.title?.trim()) Object.assign(set, { title: patch.title.trim().slice(0, 120), title_generated: true });
     if (typeof patch.pinned === 'boolean') set.pinned = patch.pinned;
     if (typeof patch.archived === 'boolean') set.archived = patch.archived;
     if (patch.model?.trim()) set.model = patch.model.trim().slice(0, 80);
+    if (typeof patch.effort === 'string') set.effort = sanitizeEffort(patch.effort);
     if (patch.environment) set.environment = sanitizeEnvironment(patch.environment, c.environment);
     if (patch.sources) set.sources = sanitizeSources(patch.sources);
     const updated = await IntelConversationModel.findOneAndUpdate({ _id: c._id, owner_id: oid(ownerId) }, { $set: set }, { new: true }).lean();

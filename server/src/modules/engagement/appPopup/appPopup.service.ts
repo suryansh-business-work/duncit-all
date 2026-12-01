@@ -4,11 +4,15 @@ import {
   AppPopupModel,
   AppPopupSeenModel,
   type AppPopupClientPlatform,
+  type AppPopupDoc,
   type AppPopupPlatform,
 } from './appPopup.model';
+import { popupCtaProblem, popupImageProblem, type PopupProblem } from './appPopup.validator';
 import { audienceListService } from '@modules/crm/marketing/audienceList.service';
+import { isShownTo } from '@modules/crm/marketing/campaigns/app/app.gate';
+import { notePopupClosed } from '@modules/crm/marketing/campaigns/app/app.tracking';
+import type { Viewer } from '@modules/crm/marketing/campaigns/app/app.viewer';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { isPathOrWebLink } from '@utils/url';
 
 const TABLE_CONFIG: TableEntityConfig = {
   searchFields: ['name', 'cta_label'],
@@ -55,6 +59,17 @@ const bad = (message: string) =>
 
 const notFound = () => new GraphQLError('Popup not found', { extensions: { code: 'NOT_FOUND' } });
 
+function assertNone(problem: PopupProblem | null) {
+  if (problem) throw bad(problem.message);
+}
+
+/** A campaign's popup is changed and ended with its campaign, so what it showed and what it did stay together. */
+async function assertNotCampaign(id: string) {
+  if (await AppPopupModel.exists({ _id: id, campaign_id: { $type: 'string' } })) {
+    throw bad('This popup belongs to a campaign. End or delete it from Campaigns.');
+  }
+}
+
 /** A usable ObjectId, or null — a malformed id is never persisted. */
 const toObjectId = (raw?: string | null) =>
   raw && Types.ObjectId.isValid(raw) ? new Types.ObjectId(raw) : null;
@@ -80,6 +95,7 @@ const toPub = (doc: any) => ({
   cta_url: doc.cta_url,
   audience_type: doc.audience_type,
   audience_list_id: doc.audience_list_id ? String(doc.audience_list_id) : null,
+  campaign_id: doc.campaign_id ?? null,
   created_at: doc.created_at.toISOString(),
   updated_at: doc.updated_at.toISOString(),
 });
@@ -91,7 +107,7 @@ const toPub = (doc: any) => ({
  */
 function toDoc(input: AppPopupInput) {
   if (!input.name.trim()) throw bad('Name is required');
-  if (!input.image_url.trim()) throw bad('Popup image is required');
+  assertNone(popupImageProblem(input.image_url));
 
   const start = parseDate(input.start_at, 'Start date');
   const end = parseDate(input.end_at, 'End date');
@@ -105,10 +121,7 @@ function toDoc(input: AppPopupInput) {
 
   const ctaUrl = input.cta_url?.trim() ?? '';
   const ctaLabel = input.cta_label?.trim() ?? '';
-  if (ctaUrl && !ctaLabel) throw bad('A CTA link needs a button label');
-  // Both apps open http(s) outside and route paths inside; any other scheme
-  // (javascript:, intent:) is refused here rather than trusted to each client.
-  if (ctaUrl && !isPathOrWebLink(ctaUrl)) throw bad('A CTA link must be an app path such as /earn or a web address (https://…)');
+  assertNone(popupCtaProblem({ cta_label: ctaLabel, cta_url: ctaUrl }));
 
   return {
     name: input.name.trim(),
@@ -134,6 +147,21 @@ function platformTargets(client: AppPopupClientPlatform): AppPopupPlatform[] {
   return ['BOTH', client];
 }
 
+type Candidate = Pick<AppPopupDoc, 'campaign_id' | 'audience_type' | 'audience_list_id'>;
+
+/** Whether a popup that is on now is this member's to see. */
+async function isFor(doc: Candidate, viewer: Viewer): Promise<boolean> {
+  if (doc.campaign_id) return await isShownTo(doc.campaign_id, viewer);
+  if (doc.audience_type === 'ALL_USERS') return true;
+  return await audienceListService.matchesUser(doc.audience_list_id?.toHexString() ?? '', viewer.user_id);
+}
+
+/** The first of them that is; the ones after it are not looked into. */
+async function firstFor<T extends Candidate>([doc, ...rest]: readonly T[], viewer: Viewer): Promise<T | null> {
+  if (!doc) return null;
+  return (await isFor(doc, viewer)) ? doc : await firstFor(rest, viewer);
+}
+
 export const appPopupService = {
   async table(input?: TableQueryInput | null) {
     const { docs, total, page, page_size } = await runTableQuery<any>(
@@ -152,6 +180,7 @@ export const appPopupService = {
 
   async update(id: string, input: AppPopupInput) {
     if (!Types.ObjectId.isValid(id)) throw notFound();
+    await assertNotCampaign(id);
     const doc = await AppPopupModel.findByIdAndUpdate(id, toDoc(input), { new: true });
     if (!doc) throw notFound();
     return toPub(doc);
@@ -159,6 +188,7 @@ export const appPopupService = {
 
   async remove(id: string) {
     if (!Types.ObjectId.isValid(id)) throw notFound();
+    await assertNotCampaign(id);
     const deleted = await AppPopupModel.findByIdAndDelete(id);
     if (!deleted) throw notFound();
     return true;
@@ -171,8 +201,11 @@ export const appPopupService = {
    * platform, and the popups this user already closed. Only the audience-list
    * test needs a second read, so the candidates are walked newest-first and the
    * first match wins: two overlapping campaigns show one popup, not two.
+   *
+   * A popup an app campaign shows is the campaign's to give: `device` is where
+   * this member is, as the server tells it.
    */
-  async activeFor(userId: string, client: AppPopupClientPlatform) {
+  async activeFor(userId: string, client: AppPopupClientPlatform, device: Viewer['device'] = null) {
     if (!Types.ObjectId.isValid(userId)) return null;
     const now = new Date();
     const seen = await AppPopupSeenModel.find({ user_id: new Types.ObjectId(userId) }).select(
@@ -187,23 +220,20 @@ export const appPopupService = {
       _id: { $nin: seen.map((row: any) => row.popup_id) },
     }).sort({ created_at: -1 });
 
-    for (const doc of candidates) {
-      if (doc.audience_type === 'ALL_USERS') return toPub(doc);
-      const listId = doc.audience_list_id?.toHexString() ?? '';
-      const inList = await audienceListService.matchesUser(listId, userId);
-      if (inList) return toPub(doc);
-    }
-    return null;
+    const mine = await firstFor(candidates, { user_id: userId, device });
+    return mine ? toPub(mine) : null;
   },
 
   /**
    * Remember that this user closed this popup. Idempotent by the unique index:
    * closing twice (or from two devices) writes the row once.
    */
-  async markSeen(userId: string, popupId: string) {
+  async markSeen(userId: string, popupId: string, device: Viewer['device'] = null) {
     if (!Types.ObjectId.isValid(popupId)) throw notFound();
     const row = { user_id: new Types.ObjectId(userId), popup_id: new Types.ObjectId(popupId) };
     await AppPopupSeenModel.updateOne(row, { $setOnInsert: row }, { upsert: true });
+    const popup = await AppPopupModel.findById(row.popup_id).select('campaign_id').lean();
+    if (popup?.campaign_id) await notePopupClosed(popup.campaign_id, { user_id: userId, device });
     return true;
   },
 };

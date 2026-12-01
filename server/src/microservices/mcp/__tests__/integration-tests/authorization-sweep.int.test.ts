@@ -125,6 +125,8 @@ const OWN_ACCOUNT = [
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   'setMyMailPreference',
+  'noteMyMailOptOutReason',
+  'noteMyWhatsappOptOutReason',
   'setMyWhatsappPreference',
   'subscribeLocationLaunch',
   'dismissAppPopup',
@@ -189,7 +191,6 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     [
       'sendAskDuncitMessage',
       'stopAskDuncitMessage',
-      'decideAskDuncitAction',
       'rollbackAskDuncitAction',
       'rateAskDuncitMessage',
       'handOverAskDuncitConversation',

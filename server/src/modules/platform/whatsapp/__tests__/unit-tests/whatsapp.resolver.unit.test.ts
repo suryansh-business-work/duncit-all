@@ -1,6 +1,7 @@
 import { waAutomationResolvers } from '../../whatsapp.resolver';
 import { whatsappAdminService } from '../../whatsapp.admin';
 import { whatsappPreferenceService } from '../../whatsapp.preference.service';
+import { whatsappPreferenceLog } from '../../whatsapp.preference.log';
 import { createCampaign, createTemplate, deleteTemplate } from '@modules/platform/aisensy/aisensy.project';
 import { LOGS_READER } from '@middleware/rbac';
 import { makeContext } from '@test/harness';
@@ -12,7 +13,10 @@ jest.mock('../../whatsapp.admin', () => ({
   },
 }));
 jest.mock('../../whatsapp.preference.service', () => ({
-  whatsappPreferenceService: { mine: jest.fn(), setMine: jest.fn(), setAllMine: jest.fn() },
+  whatsappPreferenceService: { mine: jest.fn(), setMine: jest.fn(), setAllMine: jest.fn(), noteReason: jest.fn() },
+}));
+jest.mock('../../whatsapp.preference.log', () => ({
+  whatsappPreferenceLog: { table: jest.fn(), detail: jest.fn() },
 }));
 jest.mock('@modules/platform/aisensy/aisensy.project', () => ({
   createCampaign: jest.fn(), createTemplate: jest.fn(), deleteTemplate: jest.fn(),
@@ -20,6 +24,7 @@ jest.mock('@modules/platform/aisensy/aisensy.project', () => ({
 
 const admin = whatsappAdminService as unknown as Record<string, jest.Mock>;
 const prefs = whatsappPreferenceService as unknown as Record<string, jest.Mock>;
+const preferenceLog = whatsappPreferenceLog as unknown as Record<string, jest.Mock>;
 const Q = waAutomationResolvers.Query as Record<string, (...a: any[]) => any>;
 const M = waAutomationResolvers.Mutation as Record<string, (...a: any[]) => any>;
 const comms = makeContext({ id: 'c1', roles: ['COMMUNICATIONS_MANAGER'] });
@@ -98,6 +103,16 @@ describe('AiSensy templates and campaigns', () => {
     expect(() => M.createAisensyCampaign({}, { input: {} }, member)).toThrow();
     expect(() => M.deleteAisensyTemplate({}, { template_id: 'x' }, member)).toThrow();
   });
+
+  it('lets a marketing manager make what a WhatsApp campaign needs, and delete nothing', () => {
+    const marketing = makeContext({ id: 'mk1', roles: ['MARKETING_MANAGER'] });
+    M.createAisensyTemplate({}, { input }, marketing);
+    M.createAisensyCampaign({}, { input: { template_name: 't', campaign_name: 'c' } }, marketing);
+    expect(createTemplate).toHaveBeenCalledTimes(1);
+    expect(createCampaign).toHaveBeenCalledWith('t', 'c');
+    expect(() => M.deleteAisensyTemplate({}, { template_id: 'x' }, marketing)).toThrow();
+    expect(() => Q.whatsappScenarios({}, {}, marketing)).toThrow();
+  });
 });
 
 describe('a person’s own switches', () => {
@@ -105,6 +120,8 @@ describe('a person’s own switches', () => {
     Q.myWhatsappPreference({}, {}, member);
     M.setMyWhatsappPreference({}, { category: 'marketing', enabled: false }, member);
     M.setAllMyWhatsappPreferences({}, { enabled: true }, member);
+    M.noteMyWhatsappOptOutReason({}, { reason: 'PRIVACY' }, member);
+    expect(prefs.noteReason).toHaveBeenCalledWith('m1', 'PRIVACY');
     expect(prefs.mine).toHaveBeenCalledWith('m1');
     expect(prefs.setMine).toHaveBeenCalledWith('m1', 'marketing', false);
     expect(prefs.setAllMine).toHaveBeenCalledWith('m1', true);
@@ -114,6 +131,33 @@ describe('a person’s own switches', () => {
     expect(() => Q.myWhatsappPreference({}, {}, anonymous)).toThrow();
     expect(() => M.setMyWhatsappPreference({}, { category: 'marketing', enabled: false }, anonymous)).toThrow();
     expect(() => M.setAllMyWhatsappPreferences({}, { enabled: true }, anonymous)).toThrow();
+    expect(() => M.noteMyWhatsappOptOutReason({}, { reason: 'OTHER' }, anonymous)).toThrow('Not authenticated');
     expect(prefs.mine).not.toHaveBeenCalled();
+    expect(prefs.noteReason).not.toHaveBeenCalled();
+  });
+});
+
+describe('the WhatsApp preference log', () => {
+  const query = { page: 2, page_size: 10 };
+
+  it.each(['SUPER_ADMIN', 'CITY_ADMIN', 'COMMUNICATIONS_MANAGER', 'MARKETING_MANAGER'])('is read by %s', (role) => {
+    const ctx = makeContext({ roles: [role] });
+    Q.whatsappPreferenceLogsTable({}, { query }, ctx);
+    Q.whatsappPreferenceLogDetail({}, { id: 'r1' }, ctx);
+    expect(preferenceLog.table).toHaveBeenCalledWith(query);
+    expect(preferenceLog.detail).toHaveBeenCalledWith('r1');
+  });
+
+  it.each(['USER', 'SUPPORT_USER', 'HOST', 'FINANCE_MANAGER', LOGS_READER])('is refused to %s', (role) => {
+    const ctx = makeContext({ roles: [role] });
+    expect(() => Q.whatsappPreferenceLogsTable({}, { query }, ctx)).toThrow('Access Denied');
+    expect(() => Q.whatsappPreferenceLogDetail({}, { id: 'r1' }, ctx)).toThrow('Access Denied');
+    expect(preferenceLog.table).not.toHaveBeenCalled();
+    expect(preferenceLog.detail).not.toHaveBeenCalled();
+  });
+
+  it('is refused to nobody signed in', () => {
+    expect(() => Q.whatsappPreferenceLogsTable({}, { query }, anonymous)).toThrow('Not authenticated');
+    expect(() => Q.whatsappPreferenceLogDetail({}, { id: 'r1' }, anonymous)).toThrow('Not authenticated');
   });
 });

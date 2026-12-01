@@ -150,6 +150,7 @@ const EMAIL_SPREAD_FILES = {
   RENTAL_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.rentals.ts",
   CRM_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.crm.ts",
   GIFT_CARD_ORDER_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.giftCardOrders.ts",
+  COMMISSION_OFFER_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.commissionOffers.ts",
 };
 
 /** Turns a backslash escape into the character it stands for. */

@@ -71,12 +71,14 @@ export default function RecipientFields({
         >
           {audienceLists.length === 0 && (
             <MenuItem disabled value="">
-              No saved lists yet — create one under Target Audience
+              {t('marketing.audiences.createUnderAudiences')}
             </MenuItem>
           )}
           {audienceLists.map((list) => (
             <MenuItem key={list.id} value={list.id}>
-              {`${list.name} · ${list.member_count.toLocaleString()}`}
+              {list.kind === 'CRM'
+                ? t('marketing.audiences.crmOption', { vars: { name: list.name, count: list.member_count.toLocaleString() } })
+                : `${list.name} · ${list.member_count.toLocaleString()}`}
             </MenuItem>
           ))}
         </RhfTextField>

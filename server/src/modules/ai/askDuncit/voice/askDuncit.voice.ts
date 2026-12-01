@@ -1,6 +1,6 @@
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
-import { OPENAI_TASKS, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
+import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { readError, resolveConfig } from '@services/openai/openai.client';
 import { HARD_LIMITS } from '../askDuncit.constants';
 
@@ -55,7 +55,7 @@ async function track(task: OpenAiTaskKey, model: string, status: 'SUCCESS' | 'FA
 
 async function ready(task: OpenAiTaskKey, model: string) {
   if (!(await isAiFeatureEnabled(task))) return { ok: false as const, code: 'DISABLED' as const, message: 'Voice is switched off' };
-  const config = await resolveConfig(model);
+  const config = await resolveConfig(model, openAiTaskKind(task));
   if (!config.apiKey || config.provider !== 'OpenAI') {
     return { ok: false as const, code: 'NOT_CONFIGURED' as const, message: 'Voice needs an OpenAI key' };
   }

@@ -9,8 +9,10 @@ import {
   AUDIENCE_LIST_OWNERS,
   CREATE_AUDIENCE_LIST,
   DELETE_AUDIENCE_LIST,
+  DUPLICATE_AUDIENCE_LIST,
   REMOVE_AUDIENCE_LIST_MEMBER,
 } from '../../src/pages/target-audience-page/queries';
+import { AUDIENCE_KIND_COUNT } from '../../src/pages/audiences-page/queries';
 import type { AudienceListRow, AudienceRow } from '../../src/pages/target-audience-page/helpers';
 
 /**
@@ -70,6 +72,10 @@ export const makeSparseAudienceRow = (): AudienceRow =>
 
 export const makeAudienceListRow = (over: Partial<AudienceListRow> = {}): AudienceListRow => ({
   id: 'l1',
+  kind: 'IN_APP',
+  mode: 'LIVE',
+  lead_types: [],
+  members_synced_at: null,
   name: 'Pune regulars',
   description: 'Everyone browsing Pune',
   owner: 'Asha Rao',
@@ -122,7 +128,7 @@ export const audienceListOwnersMock: MockedResponse = {
 /** The audienceLists dropdown feed, shared by the campaign and notification
  * pages. Both query the same document. */
 export const audienceListsFeedMock = (query: any, lists = [
-  { __typename: 'AudienceList', id: 'a1', name: 'Pune regulars', member_count: 1284 },
+  { __typename: 'AudienceList', id: 'a1', name: 'Pune regulars', kind: 'IN_APP', member_count: 1284 },
 ]): MockedResponse => ({
   request: { query },
   result: { data: { audienceLists: lists } },
@@ -137,6 +143,12 @@ const toGqlList = (row: AudienceListRow) => ({
   __typename: 'AudienceList',
   ...row,
   filters: row.filters.map((f) => ({ __typename: 'AudienceListFilter', ...f })),
+  crm_match: row.crm_match ?? 'ALL',
+  crm_groups: (row.crm_groups ?? []).map((group) => ({
+    __typename: 'CrmAudienceGroup',
+    ...group,
+    rules: group.rules.map((rule) => ({ __typename: 'CrmAudienceRule', ...rule })),
+  })),
 });
 
 export const audienceListMock = (row = makeAudienceListRow()): MockedResponse => ({
@@ -171,6 +183,21 @@ export const createAudienceListMock = (
 export const deleteAudienceListMock = (id = 'l1', failWith?: string): MockedResponse => ({
   request: { query: DELETE_AUDIENCE_LIST, variables: { id } },
   ...(failWith ? rejection(failWith) : { result: { data: { deleteAudienceList: true } } }),
+});
+
+/** How many lists of one kind there are, for its card on the hub. */
+export const audienceKindCountMock = (kind: 'IN_APP' | 'CRM', total: number, failWith?: string): MockedResponse => ({
+  request: { query: AUDIENCE_KIND_COUNT, variables: { kind } },
+  ...(failWith
+    ? rejection(failWith)
+    : { result: { data: { audienceListsTable: { __typename: 'AudienceListTablePage', total } } } }),
+});
+
+export const duplicateAudienceListMock = (name: string, { id = 'l1', failWith = '' } = {}): MockedResponse => ({
+  request: { query: DUPLICATE_AUDIENCE_LIST, variables: { id, name } },
+  ...(failWith
+    ? rejection(failWith)
+    : { result: { data: { duplicateAudienceListAsFixed: { __typename: 'AudienceList', id: 'l2', name } } } }),
 });
 
 /** Somebody the Add-user picker may still offer — the server has already taken

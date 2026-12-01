@@ -15,6 +15,7 @@ import { PromptsTable } from '../PromptsTable';
 import type { PromptRowActions } from '../PromptsTable/rowMenu';
 import { FeedUrlBar } from '../FeedUrlBar';
 import { PromptDetailDialog, type DetailTab } from '../PromptDetail';
+import type { PromptModelField } from '../PromptForm';
 import { QuickViewDialog } from '../QuickView';
 import { useCopyText } from '../shared/useCopyText';
 import { usePromptEvent } from '../shared/usePromptEvent';
@@ -32,6 +33,8 @@ export interface PromptLibraryViewProps {
   onPromptClose?: () => void;
   /** Called to open a prompt's details, so the page can put its key in the URL. Without it, the view opens them itself. */
   onPromptOpen?: (key: string, tab?: DetailTab) => void;
+  /** Draws the model field of the editor; without it the model name is typed. */
+  modelField?: PromptModelField;
   /** The AI portal's own origin, for share links. Defaults to the page's. */
   portalOrigin?: string;
 }
@@ -44,7 +47,7 @@ export interface PromptLibraryViewProps {
  * The whole list of a tab arrives on one query and the table filters it in
  * memory (`clientTableFetch`): this is configuration, a few dozen rows.
  */
-export function PromptLibraryView({ apiOrigin, openPromptKey, onPromptClose, onPromptOpen, portalOrigin }: Readonly<PromptLibraryViewProps>) {
+export function PromptLibraryView({ apiOrigin, openPromptKey, onPromptClose, onPromptOpen, modelField, portalOrigin }: Readonly<PromptLibraryViewProps>) {
   const copy = usePromptCopy();
   const more = useDetailCopy();
   const { t } = useTranslation();
@@ -163,7 +166,7 @@ export function PromptLibraryView({ apiOrigin, openPromptKey, onPromptClose, onP
         onChanged={library.refresh}
       />
       <QuickViewDialog prompt={glance} onClose={() => setGlance(null)} onOpenDetails={(prompt) => open(prompt)} />
-      <LibraryDialogs actions={library} apiOrigin={apiOrigin} onSaved={saved} />
+      <LibraryDialogs actions={library} apiOrigin={apiOrigin} modelField={modelField} onSaved={saved} />
     </Stack>
   );
 }

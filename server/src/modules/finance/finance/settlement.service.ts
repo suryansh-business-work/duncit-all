@@ -19,6 +19,19 @@ import {
   type BreakdownRates,
   type PodFinanceBreakdown,
 } from './breakdown.math';
+import {
+  applicableOffers,
+  applyDiscount,
+  discountForPod,
+  discountedQuote,
+  discountOf,
+  hasDiscount,
+  NOTHING_WAIVED,
+  waivedBetween,
+  type CommissionDiscount,
+  type CommissionWaived,
+  type PodCommissionOffer,
+} from '@modules/engagement/commissionOffer/commissionOffer.rules';
 
 const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
@@ -142,6 +155,12 @@ export interface PodSettlement {
    * Finance names who funds it before approving. 0 when the pod paid its way.
    */
   funding_shortfall: number;
+  /** The Loyalty commission offers the pod was created with and still carries.
+   * Every figure above is already settled at their reduced rates. */
+  commission_offers: PodCommissionOffer[];
+  /** What those offers took off Duncit's lines, against the standard rates. All
+   * 0 without an offer. */
+  commission_waived: CommissionWaived;
 }
 
 /** Engine version stamped on new settlement snapshots — v2 = venue slot price
@@ -343,10 +362,13 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
  * commission overrides first (User.finance.host_commission_pct,
  * Venue.venue_commission_pct — 0 means "inherit"), falling back to the
  * FinanceSettings "Default Deductions". GST % and platform fee % are global.
+ * `discount` is what the pod's commission offers take off Duncit's lines
+ * (engagement/commissionOffer): left out, the standard rates come back.
  */
 export async function resolveEffectiveRates(options: {
   hostUserId?: string | Types.ObjectId | null;
   venueId?: string | Types.ObjectId | null;
+  discount?: Readonly<CommissionDiscount> | null;
 }): Promise<BreakdownRates> {
   const fs = await getFinanceSettings();
   const hostUser = options.hostUserId
@@ -356,7 +378,7 @@ export async function resolveEffectiveRates(options: {
     ? await VenueModel.findById(options.venueId).select('venue_commission_pct')
     : null;
 
-  return {
+  const standard: BreakdownRates = {
     gst_percent: clampPct(fs.gst_pct),
     platform_fee_percent: clampPct(fs.platform_fee_pct),
     host_commission_percent: clampPct(
@@ -367,6 +389,18 @@ export async function resolveEffectiveRates(options: {
       : 0,
     club_admin_percent: clampPct(fs.default_club_admin_pct),
   };
+  return applyDiscount(standard, options.discount);
+}
+
+/** The offers a pod settles under, and its rates with and without them. A free pod has none. */
+async function settlementRates(
+  pod: Parameters<typeof applicableOffers>[0],
+  party: { free: boolean; hostUserId?: string | Types.ObjectId | null; venueId?: string | Types.ObjectId | null }
+) {
+  const commissionOffers = party.free ? [] : applicableOffers(pod);
+  const discount = discountOf(commissionOffers);
+  const standardRates = await resolveEffectiveRates({ hostUserId: party.hostUserId, venueId: party.venueId });
+  return { commissionOffers, discount, standardRates, rates: applyDiscount(standardRates, discount) };
 }
 
 /** What a pod owes its venue, and the two figures that answer was built from. */
@@ -425,6 +459,9 @@ export interface VenueChargePod {
   pod_attendees?: readonly unknown[] | null;
   extra_seats?: number | null;
   no_of_spots?: number | null;
+  /** The pod's frozen commission offers, and the hosts they are checked against. */
+  commission_offers?: readonly PodCommissionOffer[] | null;
+  pod_hosts_id?: readonly unknown[] | null;
 }
 
 /** What the pod actually used, entered at completion: people at a PER_PAX
@@ -524,6 +561,9 @@ function defaultPaxOf(pod: VenueChargePod): number {
  * venue's bill (`usage.extra`) are paid ON TOP of whatever the venue is owed,
  * with the same commission on top — Finance approves them against the bill.
  *
+ * A commission offer on the pod that reduces the venue commission re-splits the
+ * agreed price here (discountedQuote): the price stands, Duncit's part shrinks.
+ *
  * `includeSlotPrice` left out (null / undefined) is how a caller says it does
  * not know about any of this: app builds from before the bill could move money
  * REQUIRED an amount and sent it as evidence only, with no document behind it.
@@ -580,7 +620,8 @@ export async function venueChargeForPod(
           getAppTimeZone()
         )
       : null;
-  const priced = perGuest ?? snapshot;
+  const agreedQuote = perGuest ?? snapshot;
+  const priced = agreedQuote ? discountedQuote(agreedQuote, discountForPod(pod).VENUE_COMMISSION) : null;
   // An instant booking settles on the price frozen when it was confirmed; only
   // overtime (entered at completion) is still priced off the slot.
   let slotCharge: ReturnType<typeof slotVenueCharge> | null = null;
@@ -683,11 +724,18 @@ export interface VenueCostAt {
  * top included.
  */
 export async function venueCapacityCostForPod(
-  pod: Pick<VenueChargePod, 'venue_id' | 'venue_slot_id' | 'pod_type' | 'no_of_spots'>
+  pod: Pick<VenueChargePod, 'venue_id' | 'venue_slot_id' | 'pod_type' | 'no_of_spots' | 'commission_offers' | 'pod_hosts_id'>
 ): Promise<VenueCostAt> {
   const spots = Math.max(0, Math.floor(Number(pod.no_of_spots) || 0));
   const charge = await venueChargeForPod(
-    { venue_id: pod.venue_id, venue_slot_id: pod.venue_slot_id, pod_type: pod.pod_type, no_of_spots: spots },
+    {
+      venue_id: pod.venue_id,
+      venue_slot_id: pod.venue_slot_id,
+      pod_type: pod.pod_type,
+      no_of_spots: spots,
+      commission_offers: pod.commission_offers,
+      pod_hosts_id: pod.pod_hosts_id,
+    },
     0,
     null,
     { attended: spots, pax: spots }
@@ -817,17 +865,16 @@ export async function computePodSettlement(
   // bill is asked for), an all-zero waterfall and a zero host payout.
   const free = isFreePod(pod);
   const hasVenue = !free && !!pod.venue_id;
-  const rates = await resolveEffectiveRates({
+  const { commissionOffers, discount, standardRates, rates } = await settlementRates(pod, {
+    free,
     hostUserId: hostUserId ?? pod.pod_hosts_id?.[0] ?? null,
     venueId: hasVenue ? pod.venue_id : null,
   });
   // An agreed per-guest venue booking is paid for the people who actually came
   // (never fewer than its minimum) — counted here, from the roster, never taken
   // from whoever completes the pod.
-  const charge = await venueChargeForPod(pod, venueBillAmount, includeSlotPrice, {
-    ...usage,
-    attended: peopleWhoCame(pod.pod_hosts_id, roster),
-  });
+  const venueUsage: VenueUsage = { ...usage, attended: peopleWhoCame(pod.pod_hosts_id, roster) };
+  const charge = await venueChargeForPod(pod, venueBillAmount, includeSlotPrice, venueUsage);
   const venueBill = charge.bill;
   const venueAmount = charge.amount;
   // The venue is owed its BOOKED slot price whatever the pod took at the door —
@@ -844,6 +891,9 @@ export async function computePodSettlement(
         computePodFinanceBreakdown(toPaise(basis), Math.max(0, toPaise(venueAmount)), rates, venueChargeOptions(charge)),
         engineVersion
       );
+  const commissionWaived = await settlementWaived(discount, waterfall, () =>
+    standardWaterfall(pod, { basis, bill: venueBillAmount, includeSlotPrice, usage: venueUsage, rates: standardRates })
+  );
 
   // Legacy party lines, derived from the waterfall so older consumers keep a
   // coherent statement: the host line carries the pod-level GST; the venue line
@@ -921,5 +971,60 @@ export async function computePodSettlement(
     is_free: free,
     venue_bill_applied: charge.bill_applied,
     funding_shortfall: free ? 0 : round2(Math.max(0, -waterfall.host_receives)),
+    commission_offers: commissionOffers,
+    commission_waived: commissionWaived,
   };
+}
+
+/** What the offers cost: the same pod settled at the standard rates, less this. */
+async function settlementWaived(
+  discount: Readonly<CommissionDiscount>,
+  discounted: SettlementWaterfall,
+  standard: () => Promise<SettlementWaterfall>
+): Promise<CommissionWaived> {
+  return hasDiscount(discount) ? waivedBetween(await standard(), discounted) : { ...NOTHING_WAIVED };
+}
+
+/** The waterfall this pod would settle on without its commission offers. */
+async function standardWaterfall(
+  pod: VenueChargePod,
+  input: {
+    basis: number;
+    bill: number;
+    includeSlotPrice?: boolean | null;
+    usage: VenueUsage;
+    rates: BreakdownRates;
+  }
+): Promise<SettlementWaterfall> {
+  // Named field by field: `pod` is a hydrated document, which spreads to nothing.
+  const charge = await venueChargeForPod(
+    {
+      venue_id: pod.venue_id,
+      venue_slot_id: pod.venue_slot_id,
+      pod_type: pod.pod_type,
+      pod_attendees: pod.pod_attendees,
+      extra_seats: pod.extra_seats,
+      no_of_spots: pod.no_of_spots,
+      commission_offers: [],
+    },
+    input.bill,
+    input.includeSlotPrice,
+    input.usage
+  );
+  return waterfallForAmount(input.basis, charge.amount, input.rates, venueChargeOptions(charge));
+}
+
+/** The same question for a live, unsettled pod: what its offers take off Duncit's
+ * lines on the `amount` collected so far. `standardRates` are the undiscounted ones. */
+export async function waivedOnLivePod(
+  pod: VenueChargePod,
+  amount: number,
+  discounted: SettlementWaterfall,
+  standardRates: BreakdownRates
+): Promise<CommissionWaived> {
+  if (!hasDiscount(discountForPod(pod))) return { ...NOTHING_WAIVED };
+  return waivedBetween(
+    await standardWaterfall(pod, { basis: amount, bill: 0, usage: {}, rates: standardRates }),
+    discounted
+  );
 }

@@ -19,7 +19,7 @@ import { call, expectOutsidersRefused, expectRead, expectRolesRefused, NO_ID } f
  * (and a deletion window the service would refuse), so nothing is built,
  * pushed, purged or deleted even if a gate broke. Neither Tech role can be
  * granted to a run account, so the allowed half is not automated. Scenario map:
- * Staff › Tech: App Builds, Tech: Package Updates, Tech: Account Deletions,
+ * Staff › Tech: App Builds, Tech: Mobile Applications, Tech: Package Updates, Tech: Account Deletions,
  * Tech: Status Reports.
  */
 
@@ -42,6 +42,27 @@ const APP_BUILDS = [
   call('storeReleases', `query E2eStoreReleases { storeReleases(store: GOOGLE_PLAY) { __typename } }`),
   call('resolveStoreIssue', `mutation E2eResolveIssue($id: ID!) { resolveStoreIssue(id: $id) { __typename } }`, byId),
   call('submitLatestBuildToStore', `mutation E2eSubmitLatest { submitLatestBuildToStore(store: GOOGLE_PLAY) { __typename } }`),
+];
+
+const MOBILE_APPS = [
+  call('mobileApps', `query E2eMobileApps { mobileApps { __typename } }`),
+  call('mobileApp', `query E2eMobileApp { mobileApp(app: CRM) { __typename } }`),
+  call('mobileAppConfig', `query E2eMobileConfig { mobileAppConfig(app: CRM) { __typename } }`),
+  call('mobileDistribution', `query E2eMobileDistribution { mobileDistribution(app: CRM, platform: IOS) { __typename } }`),
+  call('releasePreflight', `query E2ePreflight($id: ID!) { releasePreflight(build_id: $id, target: APP_REVIEW) { __typename } }`, byId),
+  call('latestReleasePreflight', `query E2eLatestPreflight { latestReleasePreflight(app: CRM, store: GOOGLE_PLAY) { __typename } }`),
+  call('mobileReleaseHistory', `query E2eReleaseHistory { mobileReleaseHistory(app: CRM, platform: ANDROID) { __typename } }`),
+  call('testFlight', `query E2eTestFlight { testFlight(app: CRM) { __typename } }`),
+  call('mobileAppAuditTable', `query E2eMobileAudit { mobileAppAuditTable(app: CRM, query: { page_size: 1 }) { total } }`),
+  call('mobileOwnershipReport', `query E2eOwnership { mobileOwnershipReport { __typename } }`),
+  call('updateMobileDistribution', `mutation E2eSaveDistribution { updateMobileDistribution(app: CRM, platform: IOS, input: { organizations: [], enrollment_status: NOT_STARTED, distribution_status: NOT_STARTED, management_status: NOT_STARTED }) { __typename } }`),
+  call('confirmMobileDistribution', `mutation E2eConfirmDistribution { confirmMobileDistribution(app: CRM, platform: IOS) { __typename } }`),
+  call('checkMobileVisibility', `mutation E2eVisibility { checkMobileVisibility(app: CRM, platform: IOS) { __typename } }`),
+  call('testMobileConnection', `mutation E2eMobileConnection { testMobileConnection(app: CRM, platform: IOS) { __typename } }`),
+  call('changePlayRollout', `mutation E2eRollout { changePlayRollout(app: DUNCIT, action: HALT) }`),
+  call('addTestFlightBuildToGroup', `mutation E2eTestFlightAdd($id: ID!) { addTestFlightBuildToGroup(app: CRM, build_id: $id, group_id: $id) { __typename } }`, byId),
+  call('disableTestFlightPublicLink', `mutation E2eTestFlightLink($id: ID!) { disableTestFlightPublicLink(app: CRM, group_id: $id) { __typename } }`, byId),
+  call('applyMobileOwnership', `mutation E2eApplyOwnership { applyMobileOwnership { __typename } }`),
 ];
 
 const PACKAGE_UPDATES = [
@@ -90,6 +111,11 @@ describe('API · Builds, package updates, deletions and status reports are Tech-
   it('TR-01 builds, store pushes, signing, the store listing and releases refuse outsiders and other consoles', () => {
     expectOutsidersRefused(memberToken, APP_BUILDS);
     expectRolesRefused(ROLES, APP_BUILDS);
+  });
+
+  it('TR-01b the mobile applications, their distribution, testing, releases and audit trail refuse outsiders and other consoles', () => {
+    expectOutsidersRefused(memberToken, MOBILE_APPS);
+    expectRolesRefused(ROLES, MOBILE_APPS);
   });
 
   it('TR-02 the app screenshots the websites show are public, and every one is an https URL', () => {

@@ -1,4 +1,6 @@
 import { Schema, model, type Document } from 'mongoose';
+import { APP_BUILD_APPS, type AppBuildApp } from './appBuild.model';
+import { REMINDER_HOURS } from './store.limits';
 
 /**
  * What the stores said about our releases, and what we did about it.
@@ -38,6 +40,8 @@ export interface IStoreReleaseAdvice {
 }
 
 export interface IStoreReleaseIssue extends Document {
+  /** Which app the release is of. Issues from before the CRM app had none, and every one is the member app’s. */
+  app?: AppBuildApp;
   store: ReleaseStore;
   kind: ReleaseIssueKind;
   source: ReleaseIssueSource;
@@ -93,6 +97,7 @@ const adviceSchema = new Schema<IStoreReleaseAdvice>(
 
 const storeReleaseIssueSchema = new Schema<IStoreReleaseIssue>(
   {
+    app: { type: String, enum: APP_BUILD_APPS },
     store: { type: String, enum: ['APP_STORE', 'GOOGLE_PLAY'], required: true, index: true },
     kind: { type: String, enum: ['REJECTION', 'AWAITING_RELEASE'], required: true },
     source: { type: String, enum: ['STORE', 'MANUAL'], required: true },
@@ -121,11 +126,12 @@ const storeReleaseIssueSchema = new Schema<IStoreReleaseIssue>(
 
 // The Releases page reads a store's issues newest first.
 storeReleaseIssueSchema.index({ store: 1, detected_at: -1 });
+storeReleaseIssueSchema.index({ app: 1, store: 1, detected_at: -1 });
 
 export const StoreReleaseIssueModel = model<IStoreReleaseIssue>('StoreReleaseIssue', storeReleaseIssueSchema);
 
 /**
- * Where the notices go. One document, edited on Tech → App Builds → Settings.
+ * Where the notices go. One document per app, edited on Tech → App Builds → Settings.
  * `mail_to` starts with the platform's admin address so a rejection is never
  * silent before anyone has opened the settings.
  */
@@ -144,11 +150,15 @@ export interface IStoreReleaseSettings extends Document {
 }
 
 export const STORE_RELEASE_SETTINGS_KEY = 'store_release_settings';
+
+/** Each app’s notices are its own; the member app keeps the document it has always had. */
+export const storeReleaseSettingsKey = (app: AppBuildApp): string =>
+  app === 'CRM' ? `${STORE_RELEASE_SETTINGS_KEY}:CRM` : STORE_RELEASE_SETTINGS_KEY;
 /** The address every rejection notice starts out going to. */
 export const DEFAULT_RELEASE_MAIL_TO = 'admin@duncit.com';
 export const DEFAULT_REMINDER_HOURS = 24;
-export const MIN_REMINDER_HOURS = 1;
-export const MAX_REMINDER_HOURS = 168;
+export const MIN_REMINDER_HOURS = REMINDER_HOURS.min;
+export const MAX_REMINDER_HOURS = REMINDER_HOURS.max;
 
 const storeReleaseSettingsSchema = new Schema<IStoreReleaseSettings>(
   {

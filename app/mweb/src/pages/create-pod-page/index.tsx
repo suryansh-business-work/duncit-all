@@ -25,6 +25,7 @@ import {
 import { usePartnerRequestPrefill } from './usePartnerRequestPrefill';
 import { useHostAgainPrefill } from './useHostAgainPrefill';
 import HostAgainNotice from './HostAgainNotice';
+import CommissionOfferBanner from '../../components/commission-offer/CommissionOfferBanner';
 import CreatePodNotHost from './CreatePodNotHost';
 import { usePickedVenue } from './usePickedVenue';
 import CreatePodHeader from './CreatePodHeader';
@@ -155,6 +156,7 @@ export default function CreatePodPage() {
   } else if (isHost) {
     body = (
       <>
+        <CommissionOfferBanner kind="HOST" />
         {hostAgain.prefill && (
           <HostAgainNotice prefill={hostAgain.prefill} otherCityName={otherCity ? clubCityName(otherCity) : null} />
         )}

@@ -78,14 +78,6 @@ export const intelSettingsService = {
     return level === 'ADMIN' ? settings.access.admin : settings.access.employee;
   },
 
-  enabledModels(settings: IntelSettings) {
-    return settings.models.filter((m) => m.enabled);
-  },
-
-  defaultModel(settings: IntelSettings): string {
-    return settings.models.find((m) => m.enabled && m.is_default)?.id ?? settings.models.find((m) => m.enabled)?.id ?? 'gpt-4o';
-  },
-
   /** For tests: forget the cached document. */
   resetCache() {
     cache = null;

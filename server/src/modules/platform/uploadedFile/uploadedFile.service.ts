@@ -1,24 +1,28 @@
 import mongoose from 'mongoose';
 import { GraphQLError } from 'graphql';
-import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { trimTrailingSlash } from '@utils/url';
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
 import { mediaLibraryService } from '@modules/platform/upload/mediaLibrary.service';
-import { isPrivateUploadFolder, resolveUploadFolder } from '@modules/platform/upload/uploadFolder';
-import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
-import { UPLOAD_TICKET_TTL_MS, issueUploadTicket } from '@modules/platform/upload/uploadTicket';
-import { deleteVpsFile, vpsNameFromFileId } from '@modules/platform/upload/vpsMediaStore';
+import { effectiveVisibility } from '@modules/platform/upload/mediaStore';
+import { signedPrivateUrl } from '@modules/platform/upload/privateMedia';
+import { isPrivateUploadFolder } from '@modules/platform/upload/uploadFolder';
+import {
+  PRIVATE_LINK_TTL_MS,
+  deleteVpsFile,
+  deleteVpsPrivateFile,
+  signedVpsPrivateUrl,
+  vpsNameFromFileId,
+  vpsPrivateNameFromFileId,
+} from '@modules/platform/upload/vpsMediaStore';
 import { MediaFileEventModel, MediaFileModel, type IMediaFile, type MediaFileSource } from './uploadedFile.model';
 import { appendFileEvent, markRecordDeleted, type DeleteAttribution } from './uploadedFile.recorder';
-import type { UploadRecordMeta } from './uploadedFile.origin';
 import { namesFor, toPubEvent, toPubFiles } from './uploadedFile.pub';
 
 /**
  * The Uploads portal's reads and acts on one file: the table, a file with its
- * history, deleting it from its store, re-running its AI check, and handing an
- * MCP client or a script a one-time link to upload through.
+ * history, deleting it from its store, opening a private one and re-running its
+ * AI check.
  */
 
 const MAX_REASON = 500;
@@ -28,7 +32,7 @@ const badInput = (field: string, message: string) =>
 
 /** Allowlists for the shared table engine (DUNCIT TABLE CONTRACT v1). */
 const TABLE_CONFIG: TableEntityConfig = {
-  searchFields: ['file_name', 'folder', 'url', 'file_id', 'origin', 'mime_type'],
+  searchFields: ['file_name', 'folder', 'url', 'file_id', 'origin', 'mime_type', 'description', 'checksum'],
   sortFields: {
     created_at: 'created_at',
     size_bytes: 'size_bytes',
@@ -39,6 +43,7 @@ const TABLE_CONFIG: TableEntityConfig = {
     status: 'status',
     source: 'source',
     surface: 'surface',
+    visibility: 'visibility',
     origin: 'origin',
     deleted_at: 'deleted_at',
   },
@@ -48,6 +53,7 @@ const TABLE_CONFIG: TableEntityConfig = {
     status: { type: 'enum' },
     source: { type: 'enum' },
     surface: { type: 'enum' },
+    visibility: { type: 'enum' },
     folder: { type: 'string' },
     origin: { type: 'string' },
     mime_type: { type: 'string' },
@@ -85,6 +91,11 @@ async function deleteStoredCopy(doc: IMediaFile): Promise<void> {
   if (owner) throw badInput('id', owner);
   if (doc.store === 'IMAGEKIT') {
     if (doc.file_id) await mediaLibraryService.removeOne(doc.file_id);
+    return;
+  }
+  const privateName = vpsPrivateNameFromFileId(doc.file_id);
+  if (privateName) {
+    await deleteVpsPrivateFile(privateName);
     return;
   }
   const name = vpsNameFromFileId(doc.file_id);
@@ -127,7 +138,9 @@ export const uploadedFileService = {
     const doc = await loadRecord(id);
     if (doc.kind !== 'IMAGE') throw badInput('id', 'Only images are checked by AI Monitoring.');
     if (doc.status === 'DELETED') throw badInput('id', 'This file was deleted.');
-    if (isPrivateUploadFolder(doc.folder)) throw badInput('id', 'Private files are never sent to AI Monitoring.');
+    if (effectiveVisibility(doc.folder, doc.visibility) === 'PRIVATE') {
+      throw badInput('id', 'Private files are never sent to AI Monitoring.');
+    }
     await mediaScanService.rescan({
       url: doc.url,
       fileName: doc.file_name,
@@ -140,36 +153,20 @@ export const uploadedFileService = {
   },
 
   /**
-   * A one-time link (10 minutes) to POST one file as multipart field `file` —
-   * for MCP clients, curl and scripts. The folder is fixed on the pass like the
-   * browser's, and the upload is attributed to whoever asked for the link.
+   * A link that opens one file: the permanent one for a public file, a signed
+   * one good for minutes for a private one. Payment evidence and bank proof are
+   * opened only by the features that own them, so they are refused here.
    */
-  async createUploadLink(input: {
-    userId: string;
-    folder?: string | null;
-    fileName?: string | null;
-    surface?: string | null;
-    meta: UploadRecordMeta;
-  }) {
-    const folder = resolveUploadFolder(input.folder, { userId: input.userId });
-    const asked = (input.surface ?? '').trim().toUpperCase();
-    // Upload Settings know three surfaces; a link asked for by a tool is a staff upload.
-    const settingsSurface = ['PORTALS', 'MOBILE', 'MWEB'].includes(asked) ? asked : 'PORTALS';
-    const ticket = issueUploadTicket(input.userId, folder, 'imagekit', settingsSurface, '', {
-      origin: input.meta.origin,
-      source: input.meta.source,
-      surface: input.meta.surface || settingsSurface,
-    });
-    const params = new URLSearchParams({ ticket });
-    const fileName = (input.fileName ?? '').trim().slice(0, 120);
-    if (fileName) params.set('fileName', fileName);
-    const { serverUrl } = await getUrlConfigs();
-    const uploadUrl = `${trimTrailingSlash(serverUrl)}/upload?${params.toString()}`;
-    return {
-      upload_url: uploadUrl,
-      expires_at: new Date(Date.now() + UPLOAD_TICKET_TTL_MS).toISOString(),
-      max_bytes: UPLOAD_MAX_BYTES,
-      curl_example: `curl -F "file=@<path>" "${uploadUrl}"`,
-    };
+  async accessLink(id: string, actorId: string) {
+    const doc = await loadRecord(id);
+    if (doc.status === 'DELETED') throw badInput('id', 'This file was deleted.');
+    if (effectiveVisibility(doc.folder, doc.visibility) === 'PUBLIC') return { url: doc.url, expires_at: null };
+    if (isPrivateUploadFolder(doc.folder)) {
+      throw new GraphQLError('This private file is opened from the screen it was sent to, not from here.', { extensions: { code: 'FORBIDDEN' } });
+    }
+    logs.server.info('uploadedFile', 'accessLink', { userId: actorId, id });
+    const name = vpsPrivateNameFromFileId(doc.file_id);
+    const link = name ? await signedVpsPrivateUrl(name) : await signedPrivateUrl(doc.url, PRIVATE_LINK_TTL_MS / 1000);
+    return { url: link.url, expires_at: link.expiresAt.toISOString() };
   },
 };

@@ -272,6 +272,12 @@ export interface Contact {
   isMyContact: boolean;
   isBlocked: boolean;
   profilePicUrl?: string;
+  /** Duncit: a WhatsApp Business account. whatsapp-web.js only; absent when it is not one. */
+  isBusiness?: boolean;
+  /** Duncit: the name WhatsApp verified for a business account. whatsapp-web.js only. */
+  verifiedName?: string;
+  /** Duncit: the short name WhatsApp Web shows for the contact. whatsapp-web.js only. */
+  shortName?: string;
 }
 
 export interface Group {
@@ -281,6 +287,20 @@ export interface Group {
   isAdmin?: boolean;
   /** JID of the parent community this group is linked to, or null if standalone. */
   linkedParentJID?: string | null;
+  /** Duncit: the members WhatsApp Web already holds, only when asked for ({@link GroupListOptions}). */
+  participants?: GroupParticipant[];
+  /** Duncit: sent with {@link participants}: only admins can post. */
+  announce?: boolean;
+  /** Duncit: sent with {@link participants}: the group's description. */
+  description?: string;
+  /** Duncit: sent with {@link participants}: Unix seconds the group was created. */
+  createdAt?: number;
+}
+
+/** Duncit: what {@link IWhatsAppEngine.getGroups} adds to each group. */
+export interface GroupListOptions {
+  /** Add the members, the announce flag, the description and the creation time to each group. */
+  participants?: boolean;
 }
 
 export interface GroupParticipant {
@@ -1489,7 +1509,7 @@ export interface ContactCapability {
 
 /** Groups: reads, membership writes, settings mutations, invites, and join approvals. */
 export interface GroupCapability {
-  getGroups(): Promise<Group[]>;
+  getGroups(options?: GroupListOptions): Promise<Group[]>;
 
   getGroupInfo(groupId: string): Promise<GroupInfo | null>;
 

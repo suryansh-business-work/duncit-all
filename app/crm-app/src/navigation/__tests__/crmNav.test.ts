@@ -23,12 +23,21 @@ describe('CRM_NAV — the portal sidebar', () => {
 
   it('gives every page a destination and a shell.nav label, each page once', () => {
     const pages = leaves(CRM_NAV);
-    expect(pages).toHaveLength(20);
+    expect(pages).toHaveLength(21);
     for (const page of pages) {
       expect(page.target).toBeDefined();
       expect(page.labelKey).toMatch(/^shell\.nav\./);
     }
     expect(new Set(pages.map((page) => page.key)).size).toBe(pages.length);
+  });
+
+  it('lists the portal’s three tools in its order', () => {
+    const tools = CRM_NAV.find((item) => item.key === 'tools');
+    expect(tools?.children?.map((page) => page.labelKey)).toEqual([
+      'shell.nav.whatsappLeadGenerator',
+      'shell.nav.emailVerifier',
+      'shell.nav.moveLeads',
+    ]);
   });
 
   it('sends the five lead pages to their own kind’s lead list', () => {
@@ -108,6 +117,8 @@ describe('openNavTarget', () => {
     expect(nav.navigate).toHaveBeenLastCalledWith('LeadList', { kind: 'CREATOR_LEAD' });
     openNavTarget(nav as never, item('amenities').target);
     expect(nav.navigate).toHaveBeenLastCalledWith('ManagedOptions', { group: 'AMENITY' });
+    openNavTarget(nav as never, item('moveLeads').target);
+    expect(nav.navigate).toHaveBeenLastCalledWith('MoveLeads');
     openNavTarget(nav as never, item('templates').target);
     expect(nav.navigate).toHaveBeenLastCalledWith('EmailTemplates');
   });

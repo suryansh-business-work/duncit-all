@@ -1,172 +1,192 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import '../helpers/agGridEnv';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
-import WhatsAppBrowser from '@/pages/tools/whatsapp/WhatsAppBrowser';
+import { NotifyHost } from '@duncit/dialogs';
+import { WA_EXTRACTION_POLL_MS } from '@duncit/utils';
+import WhatsAppBrowser from '@/pages/tools/whatsapp/browser';
 import { ExtractionProvider } from '@/pages/tools/whatsapp/extraction';
-import {
-  WA_COMMUNITIES,
-  WA_CONTACTS,
-  WA_EXTRACTION,
-  WA_GROUPS,
-  WA_GROUP_MEMBERS,
-  WA_START_EXTRACTION,
-} from '@/pages/tools/whatsapp/whatsappQueries';
+import { WA_EXTRACTION, WA_START_EXTRACTION, type WaExtraction } from '@/pages/tools/whatsapp/whatsappQueries';
+import { WA_COMMUNITIES, WA_CONTACTS, WA_GROUPS, WA_RESOLVE_HIDDEN_NUMBERS } from '@/pages/tools/whatsapp/browser/browser.gql';
 import { clearToken, setToken } from '@/lib/session';
 import { renderWithApollo } from '../helpers/renderWithApollo';
-import { extractionJob } from './fixtures';
+import { aiJobMock, contactRow, extractionJob, facetsMock, groupRow, pageMock, recordingMock } from './fixtures';
+import { clickRow } from './gridMock';
 
-type PageInput = { search: string | null; page: number; page_size: number; community_jid?: string };
-
-const firstPage: PageInput = { search: null, page: 1, page_size: 25 };
-
-const pageMock = (
-  query: MockedResponse['request']['query'],
-  root: string,
-  input: PageInput,
-  items: Record<string, unknown>[],
-  total = items.length,
-): MockedResponse => ({
-  request: { query, variables: { input } },
-  result: { data: { [root]: { total, page: input.page, page_size: input.page_size, items } } },
-  maxUsageCount: 10,
+vi.mock('@duncit/table', async (importOriginal) => {
+  const { recordGrid } = await import('./gridMock');
+  return recordGrid(await importOriginal<typeof import('@duncit/table')>());
 });
 
-const community = { id: 'c1', community_jid: 'c1@g.us', name: 'Mumbai Foodies', groups_count: 4 };
-const group = { id: 'g1', group_jid: 'g1@g.us', name: 'Bandra Brunch Club', community_jid: 'c1@g.us', members_count: 30 };
-const contacts = [
-  { id: 'u1', contact_jid: 'u1@c.us', phone: '919000000001', name: 'Ravi Kumar', push_name: 'Ravi', is_business: true },
-  { id: 'u2', contact_jid: 'u2@c.us', phone: '919000000002', name: null, push_name: null, is_business: false },
-];
-
-const noJobMock = (uses = 10): MockedResponse => ({
+const community = { id: 'c1', community_jid: 'c1@g.us', name: 'Mumbai Foodies', groups_count: 4, members_count: 310 };
+const jobMock = (job: WaExtraction | null, uses = Number.POSITIVE_INFINITY): MockedResponse => ({
   request: { query: WA_EXTRACTION },
-  result: { data: { waExtraction: null } },
+  result: { data: { waExtraction: job } },
   maxUsageCount: uses,
 });
-const noJob = noJobMock();
 
-const renderBrowser = (mocks: MockedResponse[], route = '/tools/whatsapp') =>
+interface BrowserOptions {
+  route?: string;
+  connected?: boolean;
+  job?: MockedResponse[];
+  communityName?: string;
+}
+
+const renderBrowser = (mocks: MockedResponse[] = [], options: BrowserOptions = {}) => {
+  const contacts = pageMock(WA_CONTACTS, 'waContacts', [contactRow()]);
+  const groups = pageMock(WA_GROUPS, 'waGroups', [groupRow()]);
+  const communities = pageMock(WA_COMMUNITIES, 'waCommunities', [{ ...community, name: options.communityName ?? community.name }]);
   renderWithApollo(
     <ExtractionProvider>
-      <WhatsAppBrowser />
+      <WhatsAppBrowser connected={options.connected ?? true} />
+      <NotifyHost />
     </ExtractionProvider>,
-    mocks,
-    { route },
+    [...(options.job ?? [jobMock(null)]), facetsMock(), aiJobMock(null), contacts.mock, groups.mock, communities.mock, ...mocks],
+    { route: options.route ?? '/tools/whatsapp' },
   );
+  return { contacts, groups, communities };
+};
 
 beforeEach(() => {
+  // The session token lives in the same store, so it is set after the clear.
+  window.localStorage.clear();
   setToken('fixture-session');
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   clearToken();
 });
 
-describe('WhatsAppBrowser', () => {
-  it('drills from a community into its groups and a group into its members', async () => {
-    renderBrowser([
-      noJob,
-      pageMock(WA_COMMUNITIES, 'waCommunities', firstPage, [community]),
-      pageMock(WA_GROUPS, 'waGroups', { ...firstPage, community_jid: 'c1@g.us' }, [group]),
-      pageMock(WA_GROUPS, 'waGroups', firstPage, []),
-      {
-        request: { query: WA_GROUP_MEMBERS, variables: { group_jid: 'g1@g.us' } },
-        result: {
-          data: {
-            waGroupMembers: [
-              { jid: 'm1', phone: '919000000011', name: 'Asha Rao', is_business: false },
-              { jid: 'm2', phone: '919000000012', name: '', is_business: true },
-            ],
-          },
-        },
-      },
-    ]);
+describe('WhatsAppBrowser tabs', () => {
+  it('opens on Users and keeps the open tab in the address', async () => {
+    renderBrowser();
+    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['Users', 'Groups', 'Communities']);
+    expect(await screen.findByText('Ravi Kumar')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Groups' }));
+    expect(await screen.findByText('Bandra Brunch Club')).toBeInTheDocument();
+    expect(screen.getByTestId('location')).toHaveTextContent('/tools/whatsapp?selectedtab=groups');
+    expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Groups');
+  });
 
+  it('drills from a community to its groups and from a group to its people', async () => {
+    const { contacts, groups } = renderBrowser([], { route: '/tools/whatsapp?selectedtab=communities' });
     expect(await screen.findByText('Mumbai Foodies')).toBeInTheDocument();
-    expect(screen.getByText('4 groups')).toBeInTheDocument();
+    expect(screen.getByText('310')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('Mumbai Foodies'));
+    clickRow(community);
     expect(await screen.findByText('Bandra Brunch Club')).toBeInTheDocument();
     expect(screen.getByText('Community: Mumbai Foodies')).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Groups' })).toHaveAttribute('aria-selected', 'true');
+    expect(groups.inputs().at(-1)).toMatchObject({ community_jid: 'c1@g.us', page: 1 });
 
-    fireEvent.click(screen.getByText('Bandra Brunch Club'));
-    const dialog = within(await screen.findByRole('dialog', { name: 'Bandra Brunch Club' }));
-    expect(await dialog.findByText('Asha Rao')).toBeInTheDocument();
-    expect(dialog.getByText('+919000000012')).toBeInTheDocument();
-    expect(dialog.getByText('+919000000012 · Business')).toBeInTheDocument();
+    clickRow(groupRow());
+    expect(await screen.findByText('Ravi Kumar')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Group' })).toHaveValue('Bandra Brunch Club');
+    expect(contacts.inputs().at(-1)).toMatchObject({ group_jid: 'g1@g.us' });
+  });
 
-    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  it('dashes a community without a name', async () => {
+    renderBrowser([], { route: '/tools/whatsapp?selectedtab=communities', communityName: '' });
+    await screen.findByText('310');
+    expect(screen.getByText('—')).toBeInTheDocument();
+  });
 
-    // Clearing the community chip widens the list back to every group.
-    fireEvent.click(within(screen.getByText('Community: Mumbai Foodies').parentElement as HTMLElement).getByTestId('CancelIcon'));
-    expect(await screen.findByText('No data yet. Tap Extract to pull from WhatsApp.')).toBeInTheDocument();
+  it('widens the groups again when the community is cleared', async () => {
+    const { groups } = renderBrowser([], { route: '/tools/whatsapp?selectedtab=communities' });
+    await screen.findByText('Mumbai Foodies');
+    clickRow(community);
+    const chip = (await screen.findByText('Community: Mumbai Foodies')).parentElement as HTMLElement;
+    fireEvent.click(within(chip).getByTestId('CancelIcon'));
+    await waitFor(() => expect(groups.inputs().at(-1)).not.toHaveProperty('community_jid'));
     expect(screen.queryByText('Community: Mumbai Foodies')).toBeNull();
   });
 
-  it('lists users by name, falling back to the number, and flags business accounts', async () => {
-    renderBrowser([noJob, pageMock(WA_CONTACTS, 'waContacts', firstPage, contacts)], '/tools/whatsapp?selectedtab=users');
-
+  it('still shows the last extraction when the number is not connected, with extracting off', async () => {
+    renderBrowser([], { connected: false });
     expect(await screen.findByText('Ravi Kumar')).toBeInTheDocument();
-    expect(screen.getByText('+919000000001 · Business')).toBeInTheDocument();
-    expect(screen.getAllByText('+919000000002')).toHaveLength(2);
+    expect(screen.getByText('The number is not connected. You see the contacts of the last extraction.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Extract contacts and groups' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Find hidden numbers' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'More ways to extract' })).toBeDisabled();
+  });
+});
+
+describe('extracting', () => {
+  const startMock = (read_messages: boolean) => {
+    const started = vi.fn(() => ({ data: { waStartExtraction: extractionJob() } }));
+    const mock: MockedResponse = { request: { query: WA_START_EXTRACTION, variables: { input: { read_messages } } }, result: started };
+    return { started, mock };
+  };
+
+  it('starts from the main button and cannot be started twice', async () => {
+    const { started, mock } = startMock(false);
+    renderBrowser([mock], { job: [jobMock(null, 1), jobMock(extractionJob())] });
+    await screen.findByText('Ravi Kumar');
+    fireEvent.click(screen.getByRole('button', { name: 'Extract contacts and groups' }));
+    expect(await screen.findByRole('button', { name: 'Extracting' })).toBeDisabled();
+    expect(started).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'More ways to extract' })).toBeDisabled();
   });
 
-  it('searches server-side once typing settles', async () => {
-    renderBrowser([
-      noJob,
-      pageMock(WA_COMMUNITIES, 'waCommunities', firstPage, [community]),
-      pageMock(WA_COMMUNITIES, 'waCommunities', { ...firstPage, search: 'pune' }, [
-        { id: 'c2', community_jid: 'c2@g.us', name: 'Pune Runners', groups_count: 2 },
-      ]),
-    ]);
-    await screen.findByText('Mumbai Foodies');
-
-    fireEvent.change(screen.getByLabelText('Search…'), { target: { value: '  pune ' } });
-
-    expect(await screen.findByText('Pune Runners')).toBeInTheDocument();
+  it('reads recent messages too when that is picked', async () => {
+    const { started, mock } = startMock(true);
+    renderBrowser([mock], { job: [jobMock(null, 1), jobMock(extractionJob())] });
+    await screen.findByText('Ravi Kumar');
+    fireEvent.click(screen.getByRole('button', { name: 'More ways to extract' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Extract and read recent group messages (slower)' }));
+    await waitFor(() => expect(started).toHaveBeenCalledTimes(1));
   });
 
-  it('pages through a long list and changes the page size', async () => {
-    renderBrowser([
-      noJob,
-      pageMock(WA_COMMUNITIES, 'waCommunities', firstPage, [community], 60),
-      pageMock(WA_COMMUNITIES, 'waCommunities', { ...firstPage, page: 2 }, [
-        { id: 'c26', community_jid: 'c26@g.us', name: 'Delhi Readers', groups_count: 1 },
-      ], 60),
-      pageMock(WA_COMMUNITIES, 'waCommunities', { ...firstPage, page_size: 50 }, [community], 60),
-    ]);
-    await screen.findByText('Mumbai Foodies');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Go to next page' }));
-    expect(await screen.findByText('Delhi Readers')).toBeInTheDocument();
-
-    fireEvent.mouseDown(screen.getByRole('combobox'));
-    fireEvent.click(within(await screen.findByRole('listbox')).getByRole('option', { name: '50' }));
-    expect(await screen.findByText('Mumbai Foodies')).toBeInTheDocument();
+  it('offers the plain extraction in the menu too', async () => {
+    const { started, mock } = startMock(false);
+    renderBrowser([mock], { job: [jobMock(null, 1), jobMock(extractionJob())] });
+    await screen.findByText('Ravi Kumar');
+    fireEvent.click(screen.getByRole('button', { name: 'More ways to extract' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Extract contacts and groups' }));
+    await waitFor(() => expect(started).toHaveBeenCalledTimes(1));
   });
 
-  it('starts an extraction and shows it running', async () => {
-    renderBrowser([
-      noJobMock(1),
-      pageMock(WA_COMMUNITIES, 'waCommunities', firstPage, []),
-      {
-        request: { query: WA_START_EXTRACTION },
-        result: { data: { waStartExtraction: extractionJob({ status: 'RUNNING' }) } },
-      },
-      {
-        request: { query: WA_EXTRACTION },
-        result: { data: { waExtraction: extractionJob({ status: 'RUNNING' }) } },
-        maxUsageCount: 10,
-      },
-    ]);
-    expect(await screen.findByText('No data yet. Tap Extract to pull from WhatsApp.')).toBeInTheDocument();
+  it('closes the menu on Escape without starting anything', async () => {
+    const { started, mock } = startMock(false);
+    renderBrowser([mock]);
+    await screen.findByText('Ravi Kumar');
+    fireEvent.click(screen.getByRole('button', { name: 'More ways to extract' }));
+    fireEvent.keyDown(await screen.findByRole('menu'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(started).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Extract contacts and groups' })).toBeEnabled();
+  });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Extract' }));
+  it('reads the open table again when a job finishes', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { contacts } = renderBrowser([], { job: [jobMock(extractionJob(), 1), jobMock(extractionJob({ status: 'DONE' }))] });
+    await screen.findByText('Ravi Kumar');
+    const before = contacts.inputs().length;
+    await vi.advanceTimersByTimeAsync(WA_EXTRACTION_POLL_MS + 100);
+    await waitFor(() => expect(contacts.inputs().length).toBeGreaterThan(before));
+  });
+});
 
-    expect(await screen.findByRole('button', { name: 'Extracting…' })).toBeDisabled();
-    expect(screen.getByText('Extraction in progress — data updates automatically.')).toBeInTheDocument();
-    expect(screen.getByText('Extracting from WhatsApp…')).toBeInTheDocument();
+describe('finding hidden numbers', () => {
+  it('says how many were found and reads the table again', async () => {
+    const { mock } = recordingMock(WA_RESOLVE_HIDDEN_NUMBERS, { data: { waResolveHiddenNumbers: 12 } });
+    const { contacts } = renderBrowser([mock]);
+    await screen.findByText('Ravi Kumar');
+    const before = contacts.inputs().length;
+    fireEvent.click(screen.getByRole('button', { name: 'Find hidden numbers' }));
+    expect(await screen.findByTestId('notify-success')).toHaveTextContent('12 hidden numbers found');
+    await waitFor(() => expect(contacts.inputs().length).toBeGreaterThan(before));
+  });
+
+  it.each([0, null])('says when there were none: %s', async (waResolveHiddenNumbers) => {
+    renderBrowser([recordingMock(WA_RESOLVE_HIDDEN_NUMBERS, { data: { waResolveHiddenNumbers } }).mock]);
+    fireEvent.click(screen.getByRole('button', { name: 'Find hidden numbers' }));
+    expect(await screen.findByTestId('notify-info')).toHaveTextContent('WhatsApp did not show any more numbers.');
+  });
+
+  it('says why it failed', async () => {
+    renderBrowser([{ request: { query: WA_RESOLVE_HIDDEN_NUMBERS, variables: () => true }, error: new Error('The gateway could not be reached') }]);
+    fireEvent.click(screen.getByRole('button', { name: 'Find hidden numbers' }));
+    expect(await screen.findByTestId('notify-error')).toHaveTextContent('The gateway could not be reached');
   });
 });

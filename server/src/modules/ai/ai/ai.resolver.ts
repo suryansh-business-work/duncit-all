@@ -20,6 +20,7 @@ const RICH_TEXT_ROLES = [
   'SUPPORT_USER',
   'LEGAL_MANAGER',
   'CRM_MANAGER',
+  'MARKETING_MANAGER',
 ];
 const UNSAFE_TAG = /<(?:script|style|iframe|object|embed)\b/i;
 const UNSAFE_EVENT_HANDLER = /\son\w+\s*=/i;
@@ -551,9 +552,10 @@ export const aiResolvers = {
       return adminAiChat(args.prompt);
     },
     aiCreateOrUpdateMjml: async (_: unknown, args: { input: AiMjmlTemplateInput }, ctx: GraphQLContext) => {
-      // Email templates are composed in the Communications console, and CRM
-      // managers compose their own from the CRM portal.
-      requireRole(ctx, [...ADMIN_ROLES, 'COMMUNICATIONS_MANAGER', 'CRM_MANAGER']);
+      // Email templates are composed in the Communications console, email
+      // campaigns in the Marketing one, and CRM managers compose their own from
+      // the CRM portal.
+      requireRole(ctx, [...ADMIN_ROLES, 'COMMUNICATIONS_MANAGER', 'CRM_MANAGER', 'MARKETING_MANAGER']);
       return createOrUpdateMjml(args.input);
     },
     aiImproveRichText: async (

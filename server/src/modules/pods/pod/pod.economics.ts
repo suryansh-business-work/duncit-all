@@ -13,17 +13,24 @@ import { breakdownService, type ViabilityGuardInput } from '@modules/finance/fin
 import { venueCapacityCostForPod } from '@modules/finance/finance/settlement.service';
 import { bookedPodMinimum, hoursBetween, slotBasisOf, venueMinimumFor } from '@modules/finance/finance/bookingMinimum';
 import { slotVenueCharge } from '@modules/venues/venueSlot/slotCharge';
+import {
+  discountedQuote,
+  discountForPod,
+  type CommissionDiscount,
+  type PodCommissionOffer,
+  type QuoteParts,
+} from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { isFreePod } from './pod.model';
 
 type CostSlot = Parameters<typeof slotVenueCharge>[0] & {
-  price_snapshot?: { total: number } | null;
+  price_snapshot?: QuoteParts | null;
   price_basis?: { model?: string | null } | null;
   pricing_mode?: string | null;
 };
 
 /** An offer as the guard reads it: what it costs and how it pays the venue. */
 interface GuardOffer {
-  quote: { total: number };
+  quote: QuoteParts;
   request: { model?: string | null };
 }
 
@@ -32,11 +39,18 @@ interface GuardOffer {
  * or a held booking whose price was already agreed (an Auto Pod or Pod Request
  * window), its whole quote — venue price + Duncit's commission on top, both off
  * the host's side; any other slot by its pricing mode, a per-person slot at a
- * full pod.
+ * full pod. `discount` is what the pod's commission offers take off Duncit's
+ * lines: an agreed price re-splits at the reduced venue commission, as it will
+ * settle (an open slot's is reduced by its rates).
  */
-export function venueCostForCreate(offer: { quote: { total: number } } | null, slotDoc: CostSlot | null, spots: number): number {
-  if (offer) return offer.quote.total;
-  if (slotDoc?.price_snapshot) return slotDoc.price_snapshot.total;
+export function venueCostForCreate(
+  offer: Pick<GuardOffer, 'quote'> | null,
+  slotDoc: CostSlot | null,
+  spots: number,
+  discount: Readonly<CommissionDiscount>
+): number {
+  const agreed = offer?.quote ?? slotDoc?.price_snapshot;
+  if (agreed) return discountedQuote(agreed, discount.VENUE_COMMISSION).total;
   return slotDoc ? slotVenueCharge(slotDoc, { pax: spots }).total : 0;
 }
 
@@ -103,6 +117,8 @@ export interface EditedPod {
   pod_end_date_time?: Date | string | null;
   /** Set on a pod an Auto Pod materialised — a venue-named window, exempt from its minimum business. */
   source_auto_pod_id?: Types.ObjectId | null;
+  /** The commission offers the pod was created with. */
+  commission_offers?: readonly PodCommissionOffer[] | null;
 }
 
 /** What a stored pod would read after `input` is applied — the money fields,
@@ -134,6 +150,7 @@ export function editedPodView(
     pod_date_time: pick('pod_date_time', doc.pod_date_time ?? null),
     pod_end_date_time: pick('pod_end_date_time', doc.pod_end_date_time ?? null),
     source_auto_pod_id: doc.source_auto_pod_id ?? null,
+    commission_offers: doc.commission_offers,
   };
 }
 
@@ -159,7 +176,10 @@ export async function assertPortalEditEconomics(
   if (!reroute && !editChangesMoney(stored, input)) return;
   const spots = Math.max(0, Math.floor(Number(pod.no_of_spots) || 0));
   const hostId = pod.pod_hosts_id?.[0];
+  // Judged on the offers the pod already holds and would still hold after this edit.
+  const discount = discountForPod(pod);
   const base = {
+    discount,
     hostUserId: hostId ? String(hostId) : null,
     podAmount: isFreePod({ pod_type: pod.pod_type }) ? 0 : Number(pod.pod_amount) || 0,
     noOfSpots: spots,
@@ -169,7 +189,7 @@ export async function assertPortalEditEconomics(
   if (reroute?.offer) {
     await breakdownService.assertViablePodEconomics({
       ...base,
-      venueAmount: venueCostForCreate(reroute.offer, null, spots),
+      venueAmount: venueCostForCreate(reroute.offer, null, spots, discount),
       minBusiness: await minBusinessForBooking(base.venueId, { offer: reroute.offer, ...window }, spots),
     });
     return;
@@ -177,7 +197,7 @@ export async function assertPortalEditEconomics(
   if (reroute?.slotDoc) {
     await breakdownService.assertViablePodEconomics({
       ...base,
-      venueAmount: venueCostForCreate(null, reroute.slotDoc, spots),
+      venueAmount: venueCostForCreate(null, reroute.slotDoc, spots, discount),
       commissionOnTop: !reroute.slotDoc.price_snapshot,
       minBusiness: await minBusinessForBooking(base.venueId, { slot: reroute.slotDoc, ...window }, spots),
     });
@@ -195,7 +215,15 @@ export async function assertPortalEditEconomics(
 export async function venueInputsForStandingBooking(
   pod: Pick<
     EditedPod,
-    'venue_id' | 'venue_slot_id' | 'pod_type' | 'no_of_spots' | 'pod_date_time' | 'pod_end_date_time' | 'source_auto_pod_id'
+    | 'venue_id'
+    | 'venue_slot_id'
+    | 'pod_type'
+    | 'no_of_spots'
+    | 'pod_date_time'
+    | 'pod_end_date_time'
+    | 'source_auto_pod_id'
+    | 'commission_offers'
+    | 'pod_hosts_id'
   >
 ): Promise<Pick<ViabilityGuardInput, 'venueAmount' | 'commissionOnTopAmount' | 'minBusiness'>> {
   if (!pod.venue_id) return { venueAmount: 0, minBusiness: 0 };
@@ -206,6 +234,8 @@ export async function venueInputsForStandingBooking(
       venue_slot_id: pod.venue_slot_id ?? null,
       pod_type: pod.pod_type ?? null,
       no_of_spots: spots,
+      commission_offers: pod.commission_offers,
+      pod_hosts_id: pod.pod_hosts_id,
     }),
     // Judged with every spot filled, like the rest of the guard.
     bookedPodMinimum(pod, spots),

@@ -1,5 +1,9 @@
 /* Duncit Service Worker */
 const CACHE_NAME = 'duncit-shell-v2';
+// The two names src/lib/app-campaign.ts reads: a push's campaign on an address
+// of ours, and where one whose link left the app is kept.
+const CAMPAIGN_PARAM = 'dcn';
+const CLICKS_CACHE = 'duncit-campaign-clicks';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -16,7 +20,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== CLICKS_CACHE).map((k) => caches.delete(k)))
       )
       .then(() => globalThis.clients.claim())
   );
@@ -82,7 +86,7 @@ self.addEventListener('push', (event) => {
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-192.png',
     image: data.image || undefined,
-    data: { link: data.link || '/', id: data.id || null },
+    data: { link: data.link || '/', id: data.id || null, campaign_id: data.campaign_id || null },
     vibrate: [120, 60, 120],
     requireInteraction: false,
     // A tagged push (a chat room) replaces the room's last one and still alerts.
@@ -104,18 +108,52 @@ self.addEventListener('push', (event) => {
   );
 });
 
+/** The page of ours a link opens, or null for one that leaves the app. */
+function ownPage(link) {
+  try {
+    const url = new URL(link, self.location.origin);
+    return url.origin === self.location.origin ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A campaign's link on one of our own pages says which campaign it is, so the
+ * page can report that it was followed. Any other link is opened as it is. */
+function campaignLink(link, campaignId) {
+  const url = campaignId && ownPage(link);
+  if (!url) return link;
+  url.searchParams.set(CAMPAIGN_PARAM, campaignId);
+  return url.pathname + url.search + url.hash;
+}
+
+/** One that leaves the app has no page of ours to report it: kept until the app
+ * is next open. Opening the link never fails over it. */
+function keepClick(link, campaignId) {
+  if (!campaignId || ownPage(link)) return undefined;
+  return caches
+    .open(CLICKS_CACHE)
+    .then((c) => c.put(`/?${CAMPAIGN_PARAM}=${encodeURIComponent(campaignId)}`, new Response('')))
+    .catch(() => undefined);
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const link = event.notification.data?.link || '/';
+  const { link: sent, campaign_id: campaignId } = event.notification.data ?? {};
+  const link = sent || '/';
+  const target = campaignLink(link, campaignId);
   event.waitUntil(
-    globalThis.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsArr) => {
-      for (const c of clientsArr) {
-        if ('focus' in c) {
-          c.navigate(link).catch(() => undefined);
-          return c.focus();
+    Promise.all([
+      keepClick(link, campaignId),
+      globalThis.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsArr) => {
+        for (const c of clientsArr) {
+          if ('focus' in c) {
+            c.navigate(target).catch(() => undefined);
+            return c.focus();
+          }
         }
-      }
-      if (globalThis.clients.openWindow) return globalThis.clients.openWindow(link);
-    })
+        if (globalThis.clients.openWindow) return globalThis.clients.openWindow(target);
+      }),
+    ])
   );
 });

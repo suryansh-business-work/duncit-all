@@ -1,124 +1,149 @@
+import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Input, Text, XStack, YStack, useTheme } from 'tamagui';
+import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
+import { ActionSheet } from '@/components/ActionSheet';
 import { DuncitButton } from '@/components/DuncitButton';
+import { IconButton } from '@/components/mobile/IconButton';
+import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { TabBar } from '@/components/TabBar';
-import { RADII } from '@/constants/design';
+import { MOBILE } from '@/constants/design';
+import { useWaAction } from '@/features/wa/useWaAction';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
-import { WA_TABS, type WaBrowser, type WaTab } from '@/features/whatsapp-generator/useWaBrowser';
+import { CrmAppWhatsappFindHiddenDocument } from '@/graphql/whatsappGenerator';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
+import { gqlRequest } from '@/services/graphql.client';
 
-const TAB_LABEL_KEY: Record<WaTab, string> = {
-  communities: 'crm.common.communities',
-  groups: 'crm.common.groups',
-  users: 'crm.tools.users',
+const WA_TABS = ['users', 'groups', 'communities'] as const;
+
+const TAB_LABEL_KEY: Record<(typeof WA_TABS)[number], string> = {
+  users: 'crmWaGen.tabs.users',
+  groups: 'crmWaGen.tabs.groups',
+  communities: 'crmWaGen.tabs.communities',
 };
+const SCOPE = 'crm-app/WhatsAppBrowser';
 
-/** The community the Groups list is narrowed to, with a way back to every group. */
-function CommunityChip({ name, onClear }: Readonly<{ name: string; onClear: () => void }>) {
-  const { t } = useTranslation();
-  const theme = useTheme();
-  return (
-    <XStack
-      alignSelf="flex-start"
-      alignItems="center"
-      gap="$1"
-      paddingLeft="$3"
-      borderRadius={RADII.pill}
-      backgroundColor="$soft"
-      testID="wa-community-chip"
-    >
-      <Text fontSize="$2" fontWeight="600">
-        {t('crm.tools.communityFilter', { vars: { name } })}
-      </Text>
-      <XStack
-        role="button"
-        aria-label={t('shell.common.clear')}
-        onPress={onClear}
-        padding="$2"
-        hitSlop={6}
-        testID="wa-community-clear"
-      >
-        <MaterialIcons name="cancel" size={18} color={theme.muted?.val} />
-      </XStack>
-    </XStack>
-  );
+interface Props {
+  tab: string;
+  onTab: (tab: string) => void;
+  connected: boolean;
+  /** The contacts changed, so the open list reads them again. */
+  onChanged: () => void;
 }
 
-/**
- * Above the browser list: the Communities / Groups / Users tabs, Extract, the
- * server-side search, the community filter and the extraction notice.
- */
-export function BrowserHeader({ browser }: Readonly<{ browser: WaBrowser }>) {
+/** Extract (with or without recent messages) and looking up the numbers WhatsApp hides. */
+function ExtractButtons({
+  connected,
+  onChanged,
+}: Readonly<Pick<Props, 'connected' | 'onChanged'>>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const running = useWaExtraction((s) => s.job?.status === 'RUNNING');
   const starting = useWaExtraction((s) => s.starting);
   const error = useWaExtraction((s) => s.error);
-  const { tab, community, list } = browser;
-  const extract = () =>
+  const [menu, setMenu] = useState(false);
+  const [found, setFound] = useState<string | null>(null);
+  const { run, busy, error: hiddenError } = useWaAction('WhatsAppBrowser');
+  const off = !connected || running;
+
+  const extract = (readMessages: boolean) =>
     fireAndForget(
-      useWaExtraction.getState().start(t('crmApp.common.saveFailed')),
+      useWaExtraction.getState().start(t('crmWaGen.extract.startFailed'), readMessages),
       logs.crmApp,
-      'crm-app/WhatsAppBrowser',
+      SCOPE,
       'startExtraction',
     );
+  const findHidden = () =>
+    run('hidden', async () => {
+      setFound(null);
+      const { waResolveHiddenNumbers: count } = await gqlRequest(
+        CrmAppWhatsappFindHiddenDocument,
+        {},
+      );
+      setFound(
+        count > 0 ? t('crmWaGen.extract.hiddenFound', { count }) : t('crmWaGen.extract.hiddenNone'),
+      );
+      onChanged();
+    });
+  const problem = error ?? hiddenError;
 
   return (
-    <YStack gap="$3" marginBottom="$1">
+    <YStack gap="$2">
+      <XStack alignItems="center" gap="$1">
+        <YStack flex={1}>
+          <DuncitButton
+            label={running ? t('crmWaGen.extract.running') : t('crmWaGen.extract.main')}
+            icon={<MaterialIcons name="bolt" size={MOBILE.iconSm} color={theme.accentText?.val} />}
+            onPress={() => extract(false)}
+            variant="outline"
+            loading={starting || busy === 'hidden'}
+            disabled={off}
+            fullWidth
+            testID="wa-extract"
+          />
+        </YStack>
+        <IconButton
+          icon={{ name: 'more-vert' }}
+          label={t('crmWaGen.extract.more')}
+          onPress={() => setMenu(true)}
+          disabled={off || starting || busy !== null}
+          testID="wa-extract-more"
+        />
+      </XStack>
+      <Text color="$muted" fontSize="$2">
+        {connected ? t('crmWaGen.extract.noLeads') : t('crmWaGen.common.notConnected')}
+      </Text>
+      {problem ? <AuthAlert message={problem} testID="wa-extract-error" /> : null}
+      {found ? <StatusBox tone="success" message={found} testID="wa-hidden-found" /> : null}
+      <ActionSheet
+        open={menu}
+        title={t('crmWaGen.extract.more')}
+        actions={[
+          {
+            key: 'messages',
+            label: t('crmWaGen.extract.withMessages'),
+            icon: 'forum',
+            onPress: () => extract(true),
+          },
+          {
+            key: 'hidden',
+            label: t('crmWaGen.extract.hidden'),
+            icon: 'manage-search',
+            onPress: () => fireAndForget(findHidden(), logs.crmApp, SCOPE, 'findHidden'),
+          },
+        ]}
+        onClose={() => setMenu(false)}
+        testID="wa-extract-sheet"
+      />
+    </YStack>
+  );
+}
+
+/** Above each of the browser's lists: Extract, its progress notice, and the three tabs. */
+export function BrowserHeader({ tab, onTab, connected, onChanged }: Readonly<Props>) {
+  const { t } = useTranslation();
+  const running = useWaExtraction((s) => s.job?.status === 'RUNNING');
+  return (
+    <YStack gap="$3">
+      {connected ? null : (
+        <StatusBox tone="info" message={t('crmWaGen.page.cachedHint')} testID="wa-cached" />
+      )}
+      <ExtractButtons connected={connected} onChanged={onChanged} />
+      {running ? (
+        <StatusBox
+          tone="info"
+          message={t('crm.tools.extractionInProgressDataUpdatesAutomatically')}
+          testID="wa-extract-running"
+        />
+      ) : null}
       <TabBar
         tabs={WA_TABS.map((key) => ({ key, label: t(TAB_LABEL_KEY[key]) }))}
         active={tab}
-        onChange={(key) => {
-          const next = WA_TABS.find((k) => k === key);
-          if (next) browser.setTab(next);
-        }}
+        onChange={onTab}
         testID="wa-tab"
       />
-      <DuncitButton
-        label={running ? t('crm.tools.extracting') : t('crm.tools.extract')}
-        icon={<MaterialIcons name="bolt" size={18} color={theme.accentText?.val} />}
-        onPress={extract}
-        variant="outline"
-        loading={starting}
-        disabled={running}
-        fullWidth
-        testID="wa-extract"
-      />
-      <Input
-        value={browser.search}
-        onChangeText={browser.setSearch}
-        placeholder={t('shell.table.search')}
-        aria-label={t('shell.table.search')}
-        placeholderTextColor="$muted"
-        borderColor="$inputBorder"
-        autoCorrect={false}
-        testID="wa-search"
-      />
-      {tab === 'groups' && community ? (
-        <CommunityChip name={community.name} onClear={browser.clearCommunity} />
-      ) : null}
-      {error ? <AuthAlert message={error} testID="wa-extract-error" /> : null}
-      {running ? (
-        <Text
-          role="status"
-          aria-live="polite"
-          color="$info"
-          backgroundColor="$infoSoft"
-          borderRadius={RADII.sm}
-          padding="$3"
-          testID="wa-extract-running"
-        >
-          {t('crm.tools.extractionInProgressDataUpdatesAutomatically')}
-        </Text>
-      ) : null}
-      {list.total > 0 ? (
-        <Text color="$muted" fontSize="$2" aria-live="polite">
-          {t('crmApp.whatsappGenerator.results', { count: list.total })}
-        </Text>
-      ) : null}
     </YStack>
   );
 }

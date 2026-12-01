@@ -240,4 +240,36 @@ describe('PodOverview', () => {
 
     expect(container.textContent).toContain('Sunday Badminton');
   });
+
+  it('counts people in and spots left while the pod can still be booked', () => {
+    const { getByTestId, queryByTestId } = overview({ pod: pod({ no_of_spots: 15 }) });
+
+    expect(getByTestId('pod-info-attendees-stat')).toHaveTextContent(/^People in1$/);
+    expect(getByTestId('pod-info-spots-left-stat')).toHaveTextContent(/^Spots left14$/);
+    expect(queryByTestId('pod-info-joined-stat')).toBeNull();
+  });
+
+  it('says how many joined, out of the capacity, once the pod is over', () => {
+    const { getByTestId, queryByTestId, container } = overview({ pod: pod({ no_of_spots: 15 }), isExpired: true });
+
+    expect(getByTestId('pod-info-joined-stat')).toHaveTextContent(/^Joined1 of 15$/);
+    expect(queryByTestId('pod-info-attendees-stat')).toBeNull();
+    expect(queryByTestId('pod-info-spots-left-stat')).toBeNull();
+    // Nobody is checked in here, so the word is never "attended".
+    expect(container.textContent).not.toMatch(/attended/i);
+    // The tour's spots step still has something to point at.
+    expect(container.querySelector('[data-tour="pod-spots"]')).not.toBeNull();
+  });
+
+  it('never claims a capacity smaller than the seats that were taken', () => {
+    const { getByTestId } = overview({ pod: pod({ no_of_spots: 4, seats_taken: 6 }), isExpired: true });
+
+    expect(getByTestId('pod-info-joined-stat')).toHaveTextContent(/^Joined6 of 6$/);
+  });
+
+  it('gives just the count when an expired pod had no seat cap', () => {
+    const { getByTestId } = overview({ pod: pod({ no_of_spots: 0 }), isExpired: true });
+
+    expect(getByTestId('pod-info-joined-stat')).toHaveTextContent(/^Joined1$/);
+  });
 });

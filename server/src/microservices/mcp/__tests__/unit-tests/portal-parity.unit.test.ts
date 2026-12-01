@@ -12,24 +12,82 @@ import path from 'node:path';
 import { Kind, parse, type DocumentNode } from 'graphql';
 import { resolvers, typeDefsByModule } from '@modules/index';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
-import { CONSOLE_SHARED_FIELDS } from '../../catalog/self-service';
-import { isListedOn } from '../../catalog/visibility';
+import { alsoOnFor, APP_PERSON_ONLY, CONNECTOR_SHARED_FIELDS } from '../../catalog/connector-shared';
+import { findEndpoint } from '../../catalog/endpoints';
+import { CONSOLE_SHARED_FIELDS, categoriesOf } from '../../catalog/self-service';
+import { isListedOn, refusalFor } from '../../catalog/visibility';
 import type { GraphQLTool } from '../../tools/tool.types';
+import { READ_WRITE, settings } from './fixtures';
 
 registerCatalogSource({ typeDefsByModule, resolvers });
 const catalog = getCatalog();
 
 const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 
-/** Each console checked, by its connector and where its screens live. */
-const CONSOLES = [{ connector: 'marketing', source: 'portals/marketing/src' }] as const;
+const ENTITY_CONSOLES = 'packages/entity-consoles/src';
+/** The model picker the AI, Intel and Tech consoles share, with its own query. */
+const MODEL_PICKERS = 'packages/shell/src/ai-models';
+
+/**
+ * What the CRM app's own frame sends: who is signed in, the languages and their
+ * words, and Report an issue. A portal's frame sends the same from @duncit/shell,
+ * so they are no console's screens and lend its connector nothing.
+ */
+const APP_CHROME: ReadonlySet<string> = new Set(['QUERY:me', 'QUERY:publicLocales', 'QUERY:publicTranslations', 'MUTATION:submitAppFeedback']);
+
+/**
+ * Each console checked: its connector, where its screens live, and a floor on
+ * how many operations they send, so a source that moved cannot pass unread.
+ * Left out: Developers, whose API keys are kept out of MCP, and Duncit Lite,
+ * which has its own schema (lite.connector.unit.test.ts).
+ */
+const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
+  // A user's Chats tab is the CRM console's own section, mounted from its source.
+  { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats'], atLeast: 50 },
+  { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
+  { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS], atLeast: 25 },
+  { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
+  { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
+  { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
+  { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`], atLeast: 6 },
+  { connector: 'communications', sources: ['portals/communications/src'], atLeast: 30 },
+  // The Duncit CRM app is the same console on a phone, so its operations count too.
+  { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src'], atLeast: 150, chrome: APP_CHROME },
+  { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
+  { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
+  { connector: 'finance', sources: ['portals/finance/src'], atLeast: 50 },
+  { connector: 'gig-jobs', sources: ['portals/gig-jobs/src'], atLeast: 5 },
+  { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`], atLeast: 5 },
+  { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
+  { connector: 'intel', sources: ['portals/intel/src', MODEL_PICKERS], atLeast: 25 },
+  { connector: 'legal', sources: ['portals/legal/src'], atLeast: 25 },
+  { connector: 'localization', sources: ['portals/localization/src'], atLeast: 5 },
+  { connector: 'logs', sources: ['portals/logs/src'], atLeast: 1 },
+  { connector: 'loyalty', sources: ['portals/loyalty/src'], atLeast: 30 },
+  // Its WhatsApp campaigns mount the Communications console's own pickers and forms.
+  { connector: 'marketing', sources: ['portals/marketing/src', 'portals/communications/src/pages/whatsapp-page/aisensy.queries.ts'], atLeast: 100 },
+  { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
+  { connector: 'onboarding', sources: ['portals/onboarding/src'], atLeast: 40 },
+  { connector: 'partners', sources: ['portals/partners-app/src'], atLeast: 65 },
+  { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
+  { connector: 'products', sources: ['portals/products/src'], atLeast: 35 },
+  { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
+  { connector: 'support', sources: ['portals/support/src'], atLeast: 30 },
+  { connector: 'targets', sources: ['portals/targets/src'], atLeast: 7 },
+  { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
+  { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
+  { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
+  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`], atLeast: 10 },
+  { connector: 'website-app', sources: ['portals/website-app/src'], atLeast: 30 },
+];
 
 type RootKind = 'QUERY' | 'MUTATION';
 
-function sourceFiles(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === '__tests__' ? [] : sourceFiles(full);
+function sourceFiles(source: string): string[] {
+  if (fs.statSync(source).isFile()) return [source];
+  return fs.readdirSync(source, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(source, entry.name);
+    if (entry.isDirectory()) return entry.name === '__tests__' || entry.name === 'generated' ? [] : sourceFiles(full);
     return /\.tsx?$/.test(entry.name) && !/\.(test|cy)\.tsx?$/.test(entry.name) ? [full] : [];
   });
 }
@@ -51,12 +109,13 @@ function parseDocument(body: string): DocumentNode {
 }
 
 /**
- * Every gql document in a file. A `gql` written as inline code in a comment
- * (a backtick or a letter right before it) is not a template, so it is skipped.
+ * Every gql document in a file, tagged (a portal) or passed to `gql()` (the CRM
+ * app). A `gql` written as inline code in a comment (a backtick or a letter
+ * right before it) is not a template, so it is skipped.
  */
 function documentsIn(file: string): DocumentNode[] {
   const text = fs.readFileSync(file, 'utf8');
-  return [...text.matchAll(/(?<![\w`])gql`([\s\S]*?)`/g)].map((match) => parseDocument(match[1]));
+  return [...text.matchAll(/(?<![\w`])gql\(?`([\s\S]*?)`/g)].map((match) => parseDocument(match[1]));
 }
 
 /** The root fields of a document's queries and mutations, as `KIND:field`. */
@@ -75,25 +134,181 @@ const graphqlTools = new Map<string, GraphQLTool>(
 );
 const skipped = new Set<string>(catalog.skipped.map((entry) => `${entry.kind}:${entry.field}`));
 
-describe.each(CONSOLES)('the $connector console', ({ connector, source }) => {
-  const operations = [...new Set(sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))].sort();
+describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast, chrome }) => {
+  const operations = [
+    ...new Set(sources.flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))),
+  ].sort();
+  const lent = [...(CONNECTOR_SHARED_FIELDS.get(connector) ?? [])];
 
   it('was read: its screens send GraphQL operations', () => {
-    expect(operations.length).toBeGreaterThan(100);
+    expect(operations.length).toBeGreaterThanOrEqual(atLeast);
   });
 
   it('can do on its MCP connector everything its screens do', () => {
     const unreachable = operations.filter((operation) => {
       const tool = graphqlTools.get(operation);
       if (!tool) return !skipped.has(operation);
-      return !isListedOn(tool, connector);
+      return !isListedOn(tool, connector) && !chrome?.has(operation);
     });
     expect(unreachable).toEqual([]);
   });
 
-  it('shares only operations its screens really send, so the list cannot rot', () => {
-    const shared = CONSOLE_SHARED_FIELDS.find(([category]) => category === connector)?.[1] ?? new Set<string>();
-    expect([...shared].filter((operation) => !operations.includes(operation))).toEqual([]);
+  it('is lent only operations its screens really send, so the list cannot rot', () => {
+    // Uploads and Loyalty are lent whole pages whose screens live in shared packages; those have their own tests.
+    const shared = connector === 'marketing' ? (CONSOLE_SHARED_FIELDS.find(([category]) => category === connector)?.[1] ?? []) : [];
+    expect([...shared, ...lent].filter((operation) => !operations.includes(operation))).toEqual([]);
+  });
+
+  it('is lent only tools its own categories do not already list', () => {
+    const own = findEndpoint(connector)?.categories ?? [];
+    const redundant = lent.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !tool || categoriesOf(tool).some((category) => own.includes(category));
+    });
+    expect(redundant).toEqual([]);
+  });
+});
+
+describe('the member apps', () => {
+  const operations = [
+    ...new Set(
+      ['app/mweb/src', 'app/mobile-app/src'].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
+    ),
+  ];
+  const lent = [...(CONNECTOR_SHARED_FIELDS.get('app') ?? [])];
+
+  it('were read: both send GraphQL operations', () => {
+    expect(operations.length).toBeGreaterThanOrEqual(400);
+  });
+
+  it('do nothing a member cannot do on the member or partner connector, less what only the person may do', () => {
+    const unreachable = operations.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      if (!tool) return !skipped.has(operation);
+      return !APP_PERSON_ONLY.has(operation) && !isListedOn(tool, 'app') && !isListedOn(tool, 'partners');
+    });
+    expect(unreachable).toEqual([]);
+  });
+
+  it('are lent only what they send and their categories do not already list', () => {
+    const own = findEndpoint('app')?.categories ?? [];
+    const wrong = lent.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !operations.includes(operation) || !tool || categoriesOf(tool).some((category) => own.includes(category));
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it('keep what only the person may do with the person, each with a reason and each still sent by an app', () => {
+    for (const [operation, reason] of APP_PERSON_ONLY) {
+      expect({ operation, sent: operations.includes(operation), lent: lent.includes(operation) }).toEqual({ operation, sent: true, lent: false });
+      expect(reason.length).toBeGreaterThan(10);
+    }
+  });
+
+  it('give a plain member the host’s preview and their message preferences, and never a payment or a card’s code', () => {
+    const member = { user: { id: '64b7f0c2a1e4c9d3f0a1b2c9', email: 'm@duncit.test', roles: ['USER', 'MCP_USER'] }, scopes: READ_WRITE, settings: settings() };
+    const refusals = (keys: string[]) => keys.map((key) => [key, graphqlTools.has(key) ? refusalFor(graphqlTools.get(key) as GraphQLTool, member) : 'no tool']);
+    expect(refusals(['QUERY:potentialPodEarnings', 'QUERY:myCommissionOffers', 'MUTATION:setMyWhatsappPreference', 'QUERY:podChallenge']).map(([, refusal]) => refusal)).toEqual([
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect(refusals(['MUTATION:createRazorpayOrder', 'MUTATION:redeemGiftCard', 'MUTATION:setCommissionOfferStatus']).map(([, refusal]) => refusal)).toEqual([
+      'NO_PORTAL_ACCESS',
+      'NO_PORTAL_ACCESS',
+      'NO_PORTAL_ACCESS',
+    ]);
+  });
+});
+
+describe('an operation lent to a connector', () => {
+  it('covers every connector it names, each of them a real one that is checked above', () => {
+    const checked = new Set([...CONSOLES.map(({ connector }) => connector), 'app']);
+    expect([...CONNECTOR_SHARED_FIELDS.keys()].filter((connector) => !findEndpoint(connector) || !checked.has(connector))).toEqual([]);
+  });
+
+  it('is listed on that connector and keeps its own name, category and connectors', () => {
+    const models = graphqlTools.get('MUTATION:setOpenAiDefaultModel');
+    expect(models && { name: models.name, category: models.category, alsoOn: models.alsoOn, confirm: models.confirm }).toEqual({
+      name: 'ai_set_open_ai_default_model',
+      category: 'ai',
+      alsoOn: ['tech'],
+      confirm: true,
+    });
+    expect(models && ['tech', 'ai', 'finance'].map((connector) => isListedOn(models, connector))).toEqual([true, true, false]);
+  });
+
+  it('is lent to the member app only when the app sends it, so a console tool is not offered to every member', () => {
+    const takeDown = graphqlTools.get('MUTATION:takeDownReportedContent');
+    expect(takeDown && ['legal', 'app'].map((connector) => isListedOn(takeDown, connector))).toEqual([true, false]);
+  });
+
+  it('matches the kind as well as the name, and adds nothing for an operation no console borrows', () => {
+    expect(alsoOnFor('podsTable', 'QUERY')).toEqual(['clubs', 'hosts', 'loyalty', 'onboarding']);
+    expect(alsoOnFor('podsTable', 'MUTATION')).toBeUndefined();
+    expect(alsoOnFor('commissionOfferStats', 'QUERY')).toBeUndefined();
+  });
+
+  it('opens for a person whose only console borrows it, and for nobody else', () => {
+    const tool = graphqlTools.get('MUTATION:approveVenue');
+    const viewer = (roles: string[]) => ({
+      user: { id: '64b7f0c2a1e4c9d3f0a1b2c9', email: 'someone@duncit.test', roles },
+      scopes: READ_WRITE,
+      settings: settings(),
+    });
+    const intel = graphqlTools.get('QUERY:intelSettings');
+    expect(intel && refusalFor(intel, viewer(['INTEL_USER']))).toBeNull();
+    expect(intel && refusalFor(intel, viewer(['LOYALTY_MANAGER']))).toBe('NO_PORTAL_ACCESS');
+    expect(tool && isListedOn(tool, 'onboarding')).toBe(true);
+    // The rest of the AI console stays closed to an Intel user.
+    const models = graphqlTools.get('QUERY:openAiModelCatalog');
+    expect(models && refusalFor(models, viewer(['INTEL_USER']))).toBe('NO_PORTAL_ACCESS');
+  });
+});
+
+/** The operations one screen's own folders send. */
+const operationsIn = (...sources: string[]) => [
+  ...new Set(sources.flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))),
+];
+const sharedWith = (connector: string) => CONSOLE_SHARED_FIELDS.find(([category]) => category === connector)?.[1] ?? new Set<string>();
+
+describe('a screen that moved to another console', () => {
+  it('Coupons: everything the screen does is on the Loyalty connector, and Loyalty is lent nothing else', () => {
+    // The package also holds the pod page's documents, which only that page sends.
+    const podPage = new Set(['QUERY:coupons', 'QUERY:couponsForPod', 'QUERY:couponsForPodTable']);
+    const operations = operationsIn('packages/coupons/src', 'portals/loyalty/src/pages/coupons').filter(
+      (operation) => !podPage.has(operation)
+    );
+    expect(operations).toEqual(expect.arrayContaining(['QUERY:couponsTable', 'MUTATION:createCoupon', 'MUTATION:deleteCoupon']));
+    const unreachable = operations.filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !tool || !isListedOn(tool, 'loyalty');
+    });
+    expect(unreachable).toEqual([]);
+    expect([...sharedWith('loyalty')].filter((operation) => !operations.includes(operation))).toEqual([]);
+  });
+
+  it('Coupons: still Finance’s tools, still reached from the Finance connector', () => {
+    const tool = graphqlTools.get('MUTATION:createCoupon');
+    expect(tool && { category: tool.category, alsoIn: tool.alsoIn }).toEqual({ category: 'finance', alsoIn: ['loyalty'] });
+  });
+
+  it('Mail Preferences: both halves are on the Communications connector and no longer lent to Marketing', () => {
+    const operations = operationsIn('portals/communications/src/pages/mail-preferences-page').sort();
+    expect(operations).toEqual([
+      'QUERY:mailPreferenceAnalytics',
+      'QUERY:mailPreferenceLogDetail',
+      'QUERY:mailPreferenceLogsTable',
+      'QUERY:whatsappPreferenceLogDetail',
+      'QUERY:whatsappPreferenceLogsTable',
+    ]);
+    const listing = operations.map((operation) => {
+      const tool = graphqlTools.get(operation);
+      return [operation, Boolean(tool && isListedOn(tool, 'communications')), Boolean(tool && isListedOn(tool, 'marketing'))];
+    });
+    expect(listing).toEqual(operations.map((operation) => [operation, true, false]));
   });
 });
 

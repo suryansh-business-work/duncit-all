@@ -282,6 +282,15 @@ exports:
   - 'SmartIncentiveFieldProps'
   - 'buildEarningsStatement'
   - 'formatStatementMoney'
+  - 'describeCommissionOffer'
+  - 'commissionOffersFor'
+  - 'appliedCommissionOfferNote'
+  - 'COMMISSION_OFFER_CHARGES'
+  - 'CommissionOfferCharge'
+  - 'CommissionOfferCopy'
+  - 'CommissionOfferKind'
+  - 'CommissionOfferProjection'
+  - 'MyCommissionOffer'
   - 'buildEarningsSplit'
   - 'EarningsSplit'
   - 'EarningsSplitOptions'
@@ -852,9 +861,9 @@ import { buildEarningsStatement, formatStatementMoney } from '@duncit/utils';
 const statement = buildEarningsStatement(waterfall, { has_venue: !!slotId, symbol, t });
 ```
 
-And the four-way split every surface shows a pod's money as — the host's earning first, then
-Venue Take, Club Admin Take and Duncit Commission & Govt Charges, adding back to the collection
-exactly (the engine's own invariant). `viewer: 'host'` titles the first bucket "Your Earning
+And the five-way split every surface shows a pod's money as — the host's earning first, then
+Venue Take, Club Admin Take, Duncit Commission & Fees and Govt Charges (GST), adding back to the
+collection exactly (the engine's own invariant). `viewer: 'host'` titles the first bucket "Your Earning
 (Host)"; `'staff'` titles it "Host Earning". Rendered by `@duncit/ui`'s `EarningsSplitView`
 on the web and `EarningsSplitAccordion` in the native app:
 
@@ -863,13 +872,28 @@ import { buildEarningsSplit } from '@duncit/utils';
 
 const split = buildEarningsSplit(waterfall, { symbol: '₹', t, viewer: 'staff' });
 split.buckets.map((b) => [b.key, b.amount]);
-// [['host', …], ['venue', …], ['club', …], ['duncit', …]] — always sums to waterfall.amount
+// [['host', …], ['venue', …], ['club', …], ['duncit', …], ['govt', …]] — always sums to waterfall.amount
 split.reconciled; // true
 ```
 
-The Duncit bucket is GST + platform fee + both commissions. It is NOT the server's
-`duncit_revenue`, which also carries the club admin cut — showing that beside a separate club
-row would count the cut twice.
+The Duncit bucket is the platform fee + both commissions, and the govt bucket is GST alone; each
+carries a one-sentence `note`. The Duncit bucket is NOT the server's `duncit_revenue`, which also
+carries the club admin cut — showing that beside a separate club row would count the cut twice.
+
+A venue offer's commission is charged beside what the venue is paid (`venue_receives` equals
+`venue_amount`), so the venue bucket is then the one amount the venue gets, with nothing taken off.
+
+Loyalty's commission offers, in the words both apps print — the banner on Create a Pod and the
+Host and Venue Studio (`commissionOffersFor` picks a host's own, or one venue's, out of
+`myCommissionOffers`), and the note on the earnings panel. Every figure is the server's:
+
+```ts
+import { appliedCommissionOfferNote, commissionOffersFor, describeCommissionOffer } from '@duncit/utils';
+
+commissionOffersFor(offers, 'HOST').map((offer) => describeCommissionOffer(offer, t, formatDate));
+// [{ title, benefit, remaining, when, description }]
+appliedCommissionOfferNote(projection, t, money); // null when no offer is on the pod
+```
 
 The partner studio OPTIONS — one catalogue mWeb, the native app and the Partner console all render. Switching into a studio puts ONE highlighted entry in the sidebar (`studioOptionsEntryFor`); it opens the studio's Options page, which lists `studioOptionsFor(mode, roles, { autoPods })` — each option with a title, a hint, an icon, and its mWeb `path`, native `route` and Partner console `portal` path (an app with no screen for an option opens the console).
 
@@ -1555,7 +1579,7 @@ offerBookingArgs({ model: 'PER_HOUR', start_at: '…T18:00Z', end_at: '…T19:20
 | `nationalPhoneDigits` | `(raw, length = 10) => string` | — | Display-only local digits: "+91 9876543210" → "9876543210". |
 | `isStoryLive` | `(expiresAt, now = Date.now()) => boolean` | — | Client half of the 24h story expiry; `null` = permanent post. |
 | `isOfficialStatusLive` | `(status, now = Date.now()) => boolean` | — | Whether a Duncit status (Marketing > Status) still belongs in the rail. `is_active: false` never shows; `expires_at: null` never expires. |
-| `buildOfficialStatusSlides` | `(statuses, now = Date.now()) => OfficialStatusSlide[]` | — | The live statuses as the slides the pinned Duncit group renders — media, caption, and the "See more" link with `linkInternal` saying whether the router or the browser opens it. mWeb and the native app share this derivation and nothing else. |
+| `buildOfficialStatusSlides` | `(statuses, now = Date.now()) => OfficialStatusSlide[]` | — | The live statuses as the slides the pinned Duncit group renders — media, caption, and the "See more" link with `linkInternal` saying whether the router or the browser opens it. A status an app campaign shows also carries `campaignId`, the campaign to tell when its link is followed. mWeb and the native app share this derivation and nothing else. |
 | `hasUnseenOfficialStatus` | `(slides) => boolean` | — | Whether the Duncit ring is lit — true while one slide is unwatched. |
 | `videoSourceUrl` | `(url) => string` | — | The URL to hand a video player: our ImageKit addresses ask for the stored file, everything else is unchanged. |
 | `imageSourceUrl` | `(url, width) => string` | — | The URL to paint an image `width` pixels wide: our ImageKit addresses ask for a resized copy (`tr=w-<width>`), everything else — and a URL already carrying a `tr=` — is unchanged. A card's photo drops 3-4x in bytes. |
@@ -2291,6 +2315,7 @@ re-exports it under its old names.
 | `crm-dashboard` | `crmRangeToWindow`, `crmLeadsInWindow`, `crmAggregateStages / Priorities / Services / SuperCategories / Totals` — the Dashboard's counts (super categories: most leads first, then by name). |
 | `crm-quality-analytics` | `crmSumCounts`, `crmFormatScore`, `crmShareOf`, `crmIsEmptyAnalytics`, `crmIsoWeekMonday`. |
 | `crm-quality-labels` | Copy keys and tones for qualification and Lead Research candidate statuses (`CrmTone`). |
+| `crm-lead-move` | Tools › Move leads: the lead type names (`CRM_MOVE_LEAD_TYPE_KEY`), the outcome keys and tones (`CRM_MOVE_OUTCOME_KEY`, `CRM_MOVE_OUTCOME_TONE`) and `crmMoveRowDetail` (why a lead did not move, or the fields kept in its notes). |
 | `crm-service-targets` | Services Offered: `CRM_SERVICE_TARGETS` (the lead kinds a service applies to), `crmDefaultServiceTargets`, `crmPickServiceTargets`, `crmHasAnyServiceTarget` (at least one must be on), `crmAllServiceTargets` (All on/off), `crmServiceTargetLabelKeys` (the "Applies to" labels), `crmNormalizeServiceTitles` (trimmed, de-duplicated titles). |
 | `crm-lead-lists` | The per-kind lead pages and the reminders calendar: Fill with AI rows (`crmAiParseRecords`, `crmAiRecordToRow`, `crmAiRowError`, `crmAiRowToInput`), Excel import (`CRM_VENUE_IMPORT_FIELDS` / `CRM_HOST_IMPORT_FIELDS`, `crmImportFieldsFor`, `crmImportAutoMatch`, `crmImportReady`, `crmImportMappingInput`), Nearby leads (`crmFormatKm`, `CRM_GEO_PRECISION_KEY`), `crmDueUrgency` (overdue / due soon / later) and `crmCalendarEvents` (reminders and lead follow-ups as one filtered, sorted list). |
 | `crm-lead-detail` | A lead page's values: `CRM_DASH`, `crmJoinList`, `crmFormatCapacity`, `crmFormatCount`, `crmSafeHref` (http/https only), the status / priority tones and `crmToneOf`, `crmSocialCount`, `crmServicesHint`, `crmWhatsappDigits`, `crmMapsUrl`, and the custom field values (`crmParseDynamicValues`, `crmDynamicValueText`). |
@@ -2305,6 +2330,11 @@ re-exports it under its old names.
 | `crm-website-pages` | The lead Website tab: page status tones, the scrape limit, `crmUnfetchedPages`. |
 | `crm-lead-ai` | The lead Ask AI assistant: suggestions, source labels and action headings, `crmLeadAiKb`, `crmLeadAiReminderUpdate`, `crmTextPreview`. |
 | `crm-email-templates` | Email Templates: the venue / host variable catalogue with label keys (`crmEmailVariablesFor`, `crmForeignEmailVariables`), `crmEmailTemplateSlug`, `crmInsertMjmlImage`, `crmEmailVarsJson`, `crmMergeDetectedVariables`, the brand shelves and email image types. |
+| `crm-wa-leads` | WhatsApp leads, messages, bulk sends, limits and logs: label key + tone per server code (`waStageView`, `waBroadcastStatusView`, `waHealthView`, `waLogLevelView`, …), `waReasonKey`, log actions, media rules (`WA_MEDIA_RULES`, `waFileProblem`), `WA_PLACEHOLDERS`, `waSelection` (ticked ids, every match, or a `RowRange` of the view; `rowRangeCount` sizes it), `waGroupLabel` (a group with its community). |
+| `crm-wa-filters` | The advanced lead filter: `WA_FILTER_FIELDS`, operators per kind, `toWaFilterInput` (drops unfinished rules), `fromWaFilter`, `describeWaRule`. |
+| `crm-wa-view` | What a screen does with a lead filter: edit it as a draft (`toWaDraft` / `fromWaDraft`, rules and groups with ids), the quick chips (`WA_QUICK_FILTERS`, `withWaQuick`), say it in words (`waRuleText`, `waGroupText`), and `isWaOptedOut`. |
+| `campaign-codes` | Marketing campaigns, in words: every code the server answers as a label key, with a tone where it is shown as a chip. Lists (`CAMPAIGN_CHANNELS`, `CAMPAIGN_STATES`, `CAMPAIGN_RECIPIENT_STATUSES`, `CAMPAIGN_SKIP_REASONS`, `CAMPAIGN_EVENT_KINDS`, `CAMPAIGN_EVENT_SOURCES`, `CAMPAIGN_DEVICES`, `CAMPAIGN_PERSON_TYPES`, `CAMPAIGN_AUDIENCE_KINDS`) and their words (`campaignChannelKey`, `campaignStateView`, `campaignRecipientStatusView`, `campaignReasonKey`, `campaignEventView`, `campaignEventSourceKey`, `campaignDeviceKey`, `campaignDeviceTypeKey`, `campaignPersonKey`, `campaignAudienceKey`); `campaignOpenKeys` says "opened", "read" or "seen" as the channel does. Also used by `@duncit/campaign-history` in Admin and Marketing. |
+| `campaign-history` | One person's part in a campaign: `campaignRecipientFacts` (what its channel cannot do is left out), `campaignAboutFacts` and `campaignFactText`, `campaignOutcome` (the furthest they got), `campaignNotice` (why it did not reach them), `campaignRowLine`, `campaignStory` (every step in order, with the ones only their own row remembers), `campaignClickedLinks`, `campaignEventDevice` / `campaignEventPlace` / `campaignEventSource` (how it is known), and `campaignSummaryTiles` (the figures over the list). A surface passes its own `CampaignWords`: `t`, dates and money. |
 | `crm-whatsapp` | Tools › WhatsApp Lead Generator: the poll, stuck-restart and extraction-poll timings (`WA_*`), `waConnectionStatusView` / `waExtractionView` (label key + tone), `waExtractionPercent`, `waInitialConnectStep`, `waFirstStatusAction`, `waShouldRetryError`. |
 | `crm-managed-options` | The Amenities / Event Suitability lists: `crmSortManagedOptions` (by place, then name), `crmFilterManagedOptions` (name search), `crmNextManagedOrder` (after the last entry). |
 | `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. |
@@ -2837,6 +2867,9 @@ commRowState({ channel: 'EMAIL', reachable: true, destination: 'ravi@duncit.com'
 bug, so `authMessageCardState` puts `labels.authLocked` in `note` whenever it is true. The
 server decides `otp_can_disable`, because it is the only side that can see all three channels
 at once — an account with nowhere to receive a code cannot sign in.
+
+`OPT_OUT_REASONS` and `optOutReasonLabels(t)` are why somebody stopped a kind of message: what mWeb
+and the native app offer once an opt-out is saved, and what the Communications console reads back.
 
 `findCommChannel(channels, channel)` is the one lookup both apps use, so a screen that wants
 one channel out of the sheet never writes its own `.find`.
@@ -4334,7 +4367,7 @@ stays members-only, and the button says what the viewer has to do first.
 
 | Export | Meaning |
 | --- | --- |
-| `chatPreviewAction(kind, isMember)` | `OPEN` for a member; a visitor gets `JOIN_CLUB` (following is joining) or `BOOK_POD`. |
+| `chatPreviewAction(kind, isMember, podExpired?)` | `OPEN` for a member; a visitor gets `JOIN_CLUB` (following is joining), `BOOK_POD`, or `POD_ENDED` once the pod is over. |
 | `chatRoomPath(kind, id)` | mWeb's room: `/chats/<pod id>` or `/chats/club/<club id>`. |
 | `hasEarlierMessages(loaded, total)` | Whether "Show earlier messages" has anything left to load. |
 | `mergeEarlierMessages(earlier, current)` | An older page in front of the shown lines, each line once. |
@@ -4342,9 +4375,27 @@ stays members-only, and the button says what the viewer has to do first.
 
 ```ts
 chatPreviewAction('POD', false)               // 'BOOK_POD' — "Book a spot to join the pod chat."
+chatPreviewAction('POD', false, true)         // 'POD_ENDED' — "Chat closed when the pod ended", no button
 chatPreviewAction('CLUB', false)              // 'JOIN_CLUB' — the button follows the club
 chatRoomPath('CLUB', 'c1')                    // '/chats/club/c1'
 mergeEarlierMessages([{ id: 'a' }], [{ id: 'a' }, { id: 'b' }]) // a, b
+```
+
+## The Pod Rent list on pod details — `podRentalList`
+
+What a pod's venue rents out, as mWeb and the app both list it. An expired pod is a listing only:
+every row is read-only, picks count for nothing, and the rows show no stock and no deposit.
+
+| Export | Meaning |
+| --- | --- |
+| `podRentalList(catalogue, input)` | The `rows`, the `closedKey` and the `totals`. `input` is `picks`, `seats`, `limit?`, `joined`, `isExpired` and `cutoffHours`. |
+| `rentalClosedKey(catalogue, cutoffHours, expired?)` | Why renting is closed, or `null`: renting is open, or the cut-off is not known yet. A cut-off of 0 hours reads as the start of the pod. |
+
+```ts
+const closed = { open: false, closed_reason: 'CUTOFF' };
+rentalClosedKey(closed, 2)         // 'venueRentals.guest.closedCutoff' — "Renting closed 2 hours before the pod starts"
+rentalClosedKey(closed, 0)         // 'venueRentals.guest.closedAtStart' — "Renting closes when the pod starts"
+rentalClosedKey(closed, undefined) // null — the settings are still loading
 ```
 
 ## The venue ↔ host chat of a venue booking — `venue-chat`

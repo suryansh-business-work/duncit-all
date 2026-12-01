@@ -10,6 +10,7 @@ import { INDEX_SCOPES, INTEL_CONNECTOR_KINDS, type IntelSource, type SourceState
 import { intelOpenAiCredentials } from '../index/intel.openai';
 import { collectionOf, qdrant, qdrantUrl } from '../index/qdrant.client';
 import { IntelMediaModel } from '../media/intelMedia.model';
+import { intelModels } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
 import { IntelSyncRunModel } from '../sync/intelSyncRun.model';
 
@@ -96,9 +97,12 @@ export async function sourceCards(actor: IntelActor): Promise<SourceCard[]> {
   else if (!index.up) [mediaState, mediaDetail] = ['ERROR', 'index_down'];
   else if (failed > 0) [mediaState, mediaDetail] = ['ERROR', 'index_failed'];
   else if (indexing > 0) mediaState = 'SYNCING';
-  cards.push({ source: 'MEDIA', state: mediaState, connectors: 1, indexed: files, last_sync_at: lastIndexed?.indexed_at ?? null, detail: mediaDetail });
-  cards.push({ source: 'QDRANT', state: index.up ? 'CONNECTED' : 'ERROR', connectors: 1, indexed: 0, last_sync_at: null, detail: index.detail });
-  cards.push({ source: 'OPENAI', state: openAiKey ? 'CONNECTED' : 'DISCONNECTED', connectors: 1, indexed: intelSettingsService.enabledModels(settings).length, last_sync_at: null, detail: 'models' });
+  const models = await intelModels(settings);
+  cards.push(
+    { source: 'MEDIA', state: mediaState, connectors: 1, indexed: files, last_sync_at: lastIndexed?.indexed_at ?? null, detail: mediaDetail },
+    { source: 'QDRANT', state: index.up ? 'CONNECTED' : 'ERROR', connectors: 1, indexed: 0, last_sync_at: null, detail: index.detail },
+    { source: 'OPENAI', state: openAiKey ? 'CONNECTED' : 'DISCONNECTED', connectors: 1, indexed: models.length, last_sync_at: null, detail: 'models' }
+  );
   return cards;
 }
 

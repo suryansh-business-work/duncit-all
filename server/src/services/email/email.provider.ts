@@ -62,6 +62,8 @@ export interface PreparedEmail {
   subject: string;
   html: string;
   attachments?: PreparedAttachment[];
+  /** Extra headers, such as the one behind a mail app's own unsubscribe button. */
+  headers?: Record<string, string>;
 }
 
 export interface EmailDelivery {
@@ -160,6 +162,7 @@ export class SmtpProvider implements EmailProvider {
       subject: email.subject,
       html: email.html,
       attachments: email.attachments,
+      headers: email.headers,
     });
     return {
       messageId: String(info.messageId ?? ''),

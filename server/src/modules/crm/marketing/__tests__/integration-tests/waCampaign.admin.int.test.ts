@@ -21,6 +21,8 @@ import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignNameModel } from '../../waCampaignName.model';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
 import { waCampaignService } from '../../waCampaign.service';
+import { runWhatsappTick } from '../../campaigns/campaignTick';
+import { runWhatsapp } from '../../campaigns/__tests__/helpers';
 
 /**
  * The WhatsApp console around a send: the saved campaign names, the rate card,
@@ -30,10 +32,7 @@ import { waCampaignService } from '../../waCampaign.service';
 const mockConfigured = jest.mocked(isAisensyConfigured);
 const mockCampaigns = jest.mocked(listCampaigns);
 const mockTemplates = jest.mocked(listTemplates);
-const realSetTimeout = globalThis.setTimeout;
-const pause = (ms: number) => new Promise((resolve) => realSetTimeout(resolve, ms));
 const DAY = 86_400_000;
-const MAX_TIMER_DELAY = 2_147_483_647;
 
 const CAMPAIGN = {
   name: 'welcome_back',
@@ -58,32 +57,6 @@ const TEMPLATE = {
   buttons: ['Open'],
   cta_buttons: [{ type: 'URL', text: 'Open', url: 'https://duncit.com/{{2}}', url_param: 2 }],
 };
-
-/**
- * The scheduler arms a real setTimeout for a send days away. Those calls (and
- * only those — nothing else in the process asks for a timer of 11+ days) are
- * captured so a test can fire them on demand instead of waiting for them.
- */
-function captureLongTimers() {
-  const captured: { fire: () => void; ms: number }[] = [];
-  jest.spyOn(globalThis, 'setTimeout').mockImplementation(((handler: () => void, ms?: number, ...args: unknown[]) => {
-    if ((ms ?? 0) > 1_000_000_000) {
-      captured.push({ fire: handler, ms: ms ?? 0 });
-      return realSetTimeout(() => undefined, 0);
-    }
-    return realSetTimeout(handler, ms, ...args);
-  }) as unknown as typeof setTimeout);
-  return captured;
-}
-
-async function settledStatus(campaignId: string, from = 'SENDING') {
-  for (let i = 0; i < 250; i++) {
-    const doc = await WaCampaignModel.findOne({ campaign_id: campaignId }).lean();
-    if (doc && doc.status !== from) return doc;
-    await pause(20);
-  }
-  throw new Error(`campaign ${campaignId} stayed ${from}`);
-}
 
 const scheduledInput = (inMs: number) => ({
   name: 'Weekend nudge',
@@ -301,7 +274,6 @@ describe('waCampaignService.testSend', () => {
 
 describe('waCampaignService scheduling', () => {
   it('stores a future send as SCHEDULED with the campaign asset frozen, and cancels it', async () => {
-    captureLongTimers();
     const send = jest.spyOn(aisensyService, 'send');
 
     const out = await waCampaignService.send(scheduledInput(15 * DAY));
@@ -324,65 +296,28 @@ describe('waCampaignService scheduling', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it('re-arms a schedule beyond the timer limit in hops, without sending early', async () => {
-    const timers = captureLongTimers();
-    const send = jest.spyOn(aisensyService, 'send');
-
+  it('is not sent before its time, however far that is, and is sent once it comes', async () => {
+    const send = jest.spyOn(aisensyService, 'send').mockResolvedValue({ ok: true, submitted_message_id: 'm-1', message: 'ok' });
     const out = await waCampaignService.send(scheduledInput(40 * DAY));
-    expect(timers).toHaveLength(1);
-    expect(timers[0].ms).toBe(MAX_TIMER_DELAY);
 
-    timers[0].fire();
-    expect(timers).toHaveLength(2);
-    expect(timers[1].ms).toBe(MAX_TIMER_DELAY);
+    await runWhatsappTick();
     expect((await WaCampaignModel.findOne({ campaign_id: out.campaign_id }).lean())!.status).toBe('SCHEDULED');
     expect(send).not.toHaveBeenCalled();
 
-    await waCampaignService.cancel(out.campaign_id);
-  });
-
-  it('sends when the timer fires', async () => {
-    const timers = captureLongTimers();
-    const send = jest.spyOn(aisensyService, 'send').mockResolvedValue({ ok: true, submitted_message_id: 'm-1', message: 'ok' });
-
-    const out = await waCampaignService.send(scheduledInput(15 * DAY));
-    timers[0].fire();
-
-    const done = await settledStatus(out.campaign_id, 'SCHEDULED').then((d) =>
-      d.status === 'SENDING' ? settledStatus(out.campaign_id) : d
-    );
-    expect(done).toMatchObject({ status: 'SENT', sent_count: 1 });
+    expect(await runWhatsapp(out.campaign_id, new Date(Date.now() + 40 * DAY + 1_000))).toMatchObject({ status: 'SENT', sent_count: 1 });
     expect(send).toHaveBeenCalledTimes(1);
   });
 
-  it('does not resurrect a send cancelled after its timer was armed', async () => {
-    const timers = captureLongTimers();
+  it('is never sent once it is cancelled, nor with no time to send it at', async () => {
     const send = jest.spyOn(aisensyService, 'send');
     const out = await waCampaignService.send(scheduledInput(15 * DAY));
-    await WaCampaignModel.updateOne({ campaign_id: out.campaign_id }, { $set: { status: 'CANCELLED' } });
+    await waCampaignService.cancel(out.campaign_id);
+    await WaCampaignModel.collection.insertOne({ name: 'No time', wa_campaign_name: 'welcome_back', audience: 'ALL_USERS', campaign_id: 'c-no-time', status: 'SCHEDULED', scheduled_at: null });
 
-    timers[0].fire();
-    await pause(150);
+    await runWhatsappTick(new Date(Date.now() + 16 * DAY));
 
-    expect((await WaCampaignModel.findOne({ campaign_id: out.campaign_id }).lean())!.status).toBe('CANCELLED');
+    expect((await WaCampaignModel.find().sort({ campaign_id: 1 }).lean()).map((doc) => doc.status).sort()).toEqual(['CANCELLED', 'SCHEDULED']);
     expect(send).not.toHaveBeenCalled();
-  });
-
-  it('re-arms every scheduled campaign after a restart, and only those', async () => {
-    const timers = captureLongTimers();
-    const base = { name: 'Restart', wa_campaign_name: 'welcome_back', audience: 'ALL_USERS' };
-    await WaCampaignModel.create({ ...base, campaign_id: 'c-resume-1', status: 'SCHEDULED', scheduled_at: new Date(Date.now() + 20 * DAY) });
-    await WaCampaignModel.create({ ...base, campaign_id: 'c-resume-2', status: 'SCHEDULED', scheduled_at: new Date(Date.now() + 21 * DAY) });
-    await WaCampaignModel.create({ ...base, campaign_id: 'c-sent', status: 'SENT' });
-    // A SCHEDULED row with no time is never armed.
-    await WaCampaignModel.collection.insertOne({ ...base, campaign_id: 'c-no-time', status: 'SCHEDULED', scheduled_at: null });
-
-    await waCampaignService.resumeSchedules();
-
-    expect(timers).toHaveLength(2);
-    await waCampaignService.remove('c-resume-1');
-    await waCampaignService.remove('c-resume-2');
-    expect(await WaCampaignModel.countDocuments({ status: 'SCHEDULED' })).toBe(1);
   });
 });
 

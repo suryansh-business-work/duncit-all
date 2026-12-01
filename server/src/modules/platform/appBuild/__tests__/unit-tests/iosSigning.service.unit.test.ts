@@ -20,7 +20,9 @@ import {
 } from '../../appStoreConnect.gateway';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
 
+jest.mock('@modules/platform/mobileApp/mobileApp.audit', () => ({ recordMobileAudit: jest.fn() }));
 jest.mock('../../appBuild.model', () => ({ AppBuildModel: { findById: jest.fn() } }));
 jest.mock('../../iosSigning.model', () => ({ IosSigningModel: { findOne: jest.fn(), findById: jest.fn(), create: jest.fn() } }));
 jest.mock('../../iosSigning.crypto', () => ({ buildP12: jest.fn(), certificateTeamId: jest.fn(), newSigningRequest: jest.fn() }));
@@ -224,6 +226,17 @@ describe('iosSigningFile', () => {
     await expect(iosSigningFile('sig1', 'CERTIFICATE', 'ops')).resolves.toEqual({ file_name: 'com.duncit.app-distribution.cer', content_base64: 'Q0VSVA==', password: '' });
     await expect(iosSigningFile('sig1', 'PROFILE', 'ops')).resolves.toEqual({ file_name: 'com.duncit.app-app-store.mobileprovision', content_base64: 'UFJPRg==', password: '' });
     expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'iosSigningDownload', { by: 'ops', kind: 'CERTIFICATE', certificate_serial: 'S1' });
+  });
+
+  it('records the download under the application the files belong to', async () => {
+    found(doc());
+    await iosSigningFile('sig1', 'CERTIFICATE', 'ops');
+    expect(recordMobileAudit).toHaveBeenLastCalledWith({
+      app: 'DUNCIT', platform: 'IOS', action: 'SIGNING_DOWNLOADED', summary: 'CERTIFICATE · certificate S1', actor: 'ops',
+    });
+    found(doc({ app: 'CRM', bundle_id: 'com.duncit.crm', certificate_serial: 'S2' }));
+    await iosSigningFile('crm1', 'PROFILE', 'ops');
+    expect(recordMobileAudit).toHaveBeenLastCalledWith(expect.objectContaining({ app: 'CRM', summary: 'PROFILE · certificate S2' }));
   });
 
   it('builds a .p12 with a fresh password each time', async () => {

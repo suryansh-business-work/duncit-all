@@ -1446,6 +1446,12 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       peopleIn: 'People in',
       spotsLeft: 'Spots left',
       spotsLeftCount: '{count} spots left',
+      // A pod that is over: one stat instead of People in / Spots left. "Joined",
+      // never "attended" — these are booked seats, not check-ins.
+      joinedStat: 'Joined',
+      joinedOfCapacity: '{count} of {total}',
+      // Pod Shop and Pod Rent on a pod that is over: a read-only listing.
+      whatWasOnOffer: 'What was on offer',
       // Time & venue.
       timeAndVenue: 'Time & Venue',
       when: 'When',
@@ -1507,9 +1513,14 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // is not the same in every language.
       attendeesGoing: '{count} / {total} going',
       attendeesGoingNoTotal: '{count} going',
+      // No longer rendered: the number is booked seats, not check-ins. Kept
+      // because older app builds still read them.
       attendeesAttended: '{count} / {total} attended',
       attendeesAttendedNoTotal: '{count} attended',
+      attendeesJoined: '{count} / {total} joined',
+      attendeesJoinedNoTotal: '{count} joined',
       beFirstToJoin: 'Be the first to join!',
+      nobodyJoined: 'Nobody joined this pod.',
       viewAll: 'View all',
       viewAllAttendees: 'View all attendees',
       attendeesCount: 'Attendees ({count})',
@@ -2435,6 +2446,27 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       infoChange:
         'You can change the discount or switch it off anytime by editing the pod. Switching it off withdraws offers members have not used yet.',
       gotIt: 'Got it',
+    },
+    // Loyalty's commission offers: the banner on Create a Pod, the Host and Venue
+    // Studio, and the note on the earnings panel. Both surfaces, through
+    // describeCommissionOffer / appliedCommissionOfferNote in @duncit/utils.
+    commissionOffer: {
+      chargePlatformFee: 'platform fee',
+      chargeHostCommission: 'host commission',
+      chargeVenueCommission: 'venue commission',
+      chargeClubAdmin: 'club admin cut',
+      listAnd: '{list} and {last}',
+      nextPod: 'your next pod',
+      nextPods: 'your next {count} pods',
+      nextVenuePod: 'the next pod at {venue}',
+      nextVenuePods: 'the next {count} pods at {venue}',
+      free: 'No Duncit commission: no {charges} on {pods}. It is applied on its own.',
+      off: '{pct}% off Duncit’s {charges} on {pods}. It is applied on its own.',
+      left: '{left} of {limit} pods left',
+      starts: 'Starts {date}',
+      ends: 'Ends {date}',
+      applied: 'Offer applied: {name}. Duncit’s charges below are already reduced.',
+      appliedSaving: 'Offer applied: {name}. You earn {amount} more on this pod because Duncit takes less.',
     },
     // Creating a pod — the host's 4-step stepper (Basics → Location/Category/
     // Club → Venue & Slot → Pricing & Publish), its fields, its cover picker
@@ -4289,6 +4321,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       openChat: 'Open chat',
       podChat: 'Pod chat',
       podChatLocked: 'Book a spot to join the pod chat.',
+      // A pod that is over: its chat takes no new lines from anyone.
+      podChatEnded: 'Chat closed when the pod ended',
+      noMessagesEnded: 'No messages were sent in this chat.',
       liveNow: 'Live now',
       messageCount: {
         one: '{count} message',

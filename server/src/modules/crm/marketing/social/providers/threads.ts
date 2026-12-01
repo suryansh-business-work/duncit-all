@@ -29,7 +29,7 @@ export const THREADS_API = 'https://graph.threads.net';
 const API = THREADS_API;
 const TOKEN_URL = `${API}/oauth/access_token`;
 /** Read the profile, posts and replies; post; read insights. */
-const SCOPES = [
+export const THREADS_SCOPES = [
   'threads_basic',
   'threads_content_publish',
   'threads_manage_replies',
@@ -118,7 +118,7 @@ const toTokens = (res: TokenResponse): SocialTokens => ({
   access_token: res.access_token,
   refresh_token: '',
   expires_at: expiresAt(res.expires_in),
-  scopes: SCOPES,
+  scopes: THREADS_SCOPES,
 });
 
 const insightValue = (item: Insight): number => count(item.values?.[0]?.value ?? item.total_value?.value);
@@ -152,7 +152,7 @@ export const threadsConnector: SocialConnector = {
     withQuery('https://threads.net/oauth/authorize', {
       client_id: creds.clientId,
       redirect_uri: creds.redirectUri,
-      scope: SCOPES.join(','),
+      scope: THREADS_SCOPES.join(','),
       response_type: 'code',
       state,
     }),

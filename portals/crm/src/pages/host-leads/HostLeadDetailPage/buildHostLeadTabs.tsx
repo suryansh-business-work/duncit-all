@@ -10,10 +10,12 @@ import type { HostLead } from '../../../api/crm.types';
 import { LeadDetailCard, LeadDetailRow } from '../../../components/LeadDetailCard';
 import ContactsTab from '../../../components/contacts-tab';
 import type { LeadTab } from '../../../components/LeadTabs';
+import { leadCampaignsTab } from '../../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../../components/leadServicesTab';
 import { leadSocialTab } from '../../../components/leadSocialTab';
 import { leadMediaTab } from '../../../components/lead-media/leadMediaTab';
 import CommsLogsSection from '../../../components/CommsLogsSection';
+import { socialChatsTab } from '../../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../../components/ManualLogsTab';
 import WebsitePagesTab from '../../../components/website-pages-tab';
 import RemindersTab from '../../../components/reminders-tab';
@@ -116,11 +118,15 @@ export function buildHostLeadTabs({ lead, t, followUpLabel, preferredDate }: Bui
       ),
     },
 
+    leadCampaignsTab('HOST_LEAD', lead.id, t),
+
     {
       value: 'communications',
       label: t('crm.common.communications'),
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType="HOST_LEAD" entityId={lead.id} />,
     },
+
+    socialChatsTab('HOST_LEAD', lead.id, t),
   ];
 }

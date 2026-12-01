@@ -44,17 +44,21 @@ export async function releasableBuild(id: string, platform: AppBuildPlatform, st
   if (build.app_env !== 'PRODUCTION') {
     throw badInput(`Only a production build can go to ${store} — this one talks to staging.`);
   }
-  // The store listings belong to the member app. The internal CRM app is
-  // installed from its APK and must never be uploaded under the member app.
-  if (build.app === 'CRM') {
-    throw badInput(`Duncit CRM builds are installed from their APK and cannot go to ${store}.`);
-  }
   return build;
 }
 
-/** Best-effort line on the platform's builds channel. The row already holds the outcome; Slack only repeats it. */
-export async function announceRelease(channelKey: string, text: string, buildNo: string): Promise<void> {
-  const channel = (await getRuntimeEnvValue(channelKey)).trim();
+/** The first of these channels that is chosen. Empty when none is. */
+async function firstChannel(keys: string[]): Promise<string> {
+  for (const key of keys) {
+    const channel = (await getRuntimeEnvValue(key)).trim();
+    if (channel) return channel;
+  }
+  return '';
+}
+
+/** Best-effort line on the app's builds channel. The row already holds the outcome; Slack only repeats it. */
+export async function announceRelease(channelKeys: string | string[], text: string, buildNo: string): Promise<void> {
+  const channel = await firstChannel([channelKeys].flat());
   if (!channel) return;
   try {
     await postMessage({ channel, text: escapeMrkdwn(text) });

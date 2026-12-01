@@ -95,13 +95,16 @@ vi.mock('../pod-details-page/PodHero', () => ({
   ),
 }));
 vi.mock('../pod-details-page/PodOverview', () => ({
-  default: ({ onAddStatus }: any) => (
-    <button onClick={onAddStatus}>add-status</button>
+  default: ({ onAddStatus, isExpired }: any) => (
+    <button onClick={onAddStatus} data-expired={String(isExpired)}>
+      add-status
+    </button>
   ),
 }));
 vi.mock('../pod-details-page/PodCommercePreview', () => ({
-  default: ({ onVariantQuantity }: any) => (
+  default: ({ onVariantQuantity, isExpired }: any) => (
     <button
+      data-expired={String(isExpired)}
       onClick={() =>
         onVariantQuantity(
           { product_id: 'prod1', product_name: 'Widget', image_url: 'img' },
@@ -127,7 +130,9 @@ vi.mock('../pod-details-page/PodDetailAccordions', () => ({
   default: () => <div data-testid="accordions" />,
 }));
 vi.mock('../../components/chat-preview/ChatPreviewCard', () => ({
-  default: ({ kind, id }: { kind: string; id: string }) => <div>{`chat:${kind}:${id}`}</div>,
+  default: ({ kind, id, isExpired }: { kind: string; id: string; isExpired?: boolean }) => (
+    <div data-expired={String(isExpired)}>{`chat:${kind}:${id}`}</div>
+  ),
 }));
 vi.mock('../pod-details-page/PodSocialBar', () => ({
   default: () => <div data-testid="social" />,
@@ -255,6 +260,25 @@ describe('PodDetailsPage', () => {
     expect(screen.getByText('commerce')).toBeInTheDocument();
     // The pod's chat sits at the foot of its details, for this pod's room.
     expect(screen.getByText('chat:POD:pod1')).toBeInTheDocument();
+  });
+
+  it.each([
+    // Started an hour ago, still running: it can be booked, so nothing reads as past.
+    ['ongoing', -1, 1, 'false'],
+    ['ended', -3, -1, 'true'],
+  ])('tells the stats, the shop and the chat whether the pod is over (%s)', async (_label, startHours, endHours, expected) => {
+    const at = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
+    const timed = {
+      ...detailsMock,
+      result: {
+        data: { ...podData, pod: { ...podData.pod, pod_date_time: at(startHours), pod_end_date_time: at(endHours) } },
+      },
+    };
+    setup([slugMock('pod1'), timed, peopleMock]);
+    expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
+    expect(screen.getByText('add-status')).toHaveAttribute('data-expired', expected);
+    expect(screen.getByText('commerce')).toHaveAttribute('data-expired', expected);
+    expect(screen.getByText('chat:POD:pod1')).toHaveAttribute('data-expired', expected);
   });
 
   it('wires hero + panel + overview callbacks', async () => {

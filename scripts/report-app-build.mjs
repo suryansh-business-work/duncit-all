@@ -36,6 +36,8 @@
  *   APP                      CRM for the Duncit CRM app (app/crm-app); unset for the
  *                            member app (app/mobile-app). Picks the app.json read and
  *                            the server's app field, and so its table and Slack channel.
+ *   SIGNING_FINGERPRINT      SHA-256 of the certificate an Android build was signed
+ *                            with, read by the signing step. Empty on iOS.
  *   APP_ENV                  production | staging — which server the built app
  *                            talks to. Recorded on the build; a staging build is
  *                            never recorded as anything else.
@@ -521,6 +523,9 @@ try {
     version: readVersion(),
     build_number: buildNumber(),
     bundle_id: readBundleId(platform),
+    // Android only, set by the signing step. Left out when it was not read, so
+    // a server never records a build as signed with nothing.
+    ...(process.env.SIGNING_FINGERPRINT ? { signing_fingerprint: process.env.SIGNING_FINGERPRINT } : {}),
     // The stage is the answer on a RUNNING report and part of the reason on a
     // FAILED one, where failureMessage() already names it. A finished build is
     // not in a stage, and the server clears it.

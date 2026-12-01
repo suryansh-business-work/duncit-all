@@ -11,7 +11,7 @@ import { buildMovedLead, MOVE_LIMITS, moveProblem } from './leadMove.rules';
 
 /**
  * Move CRM leads to another lead type — a host lead filed under venue leads
- * becomes a host lead. Marketing › Tools › Move leads and the MCP tool
+ * becomes a host lead. CRM › Tools › Move leads and the MCP tool
  * move_crm_leads both land here, through the same resolver.
  *
  * Each lead moves in its own transaction: it is written into the target type
@@ -105,7 +105,7 @@ export function checkMoveInput(input: MoveInput): MovePlan {
 
 const nameOf = (lead: StoredLead, type: CrmLeadEntityType) => String(lead[LEAD_NAME_FIELDS[type]] ?? '');
 const plural = (type: CrmLeadEntityType) => `${LEAD_LABELS[type].toLowerCase()}s`;
-const row = (lead_id: string, name: string, outcome: MoveOutcome, reason = '', carried_fields: string[] = []): MoveRow => ({
+const row = (lead_id: string, name: string, outcome: MoveOutcome, reason: string, carried_fields: string[] = []): MoveRow => ({
   lead_id,
   name,
   outcome,

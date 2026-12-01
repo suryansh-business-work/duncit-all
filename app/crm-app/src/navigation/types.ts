@@ -4,6 +4,8 @@ import type { ManagedOptionGroup } from '@/features/data/useManagedOptions';
 import type { EmailSettingsTab } from '@/screens/email-templates/routes';
 import type { EditableService } from '@/features/services-offered/serviceOffered';
 import type { LeadKind } from '@/features/leads/leadKinds';
+import type { UserLeadsTab } from '@/features/wa-leads/tabs';
+import type { WaSelectionInput } from '@/generated/graphql/graphql';
 
 export type TabParamList = {
   Home: undefined;
@@ -36,12 +38,20 @@ export type AppStackParamList = {
   TwilioSetup: undefined;
   /** The portal's Dashboard: KPIs and charts for venue and host leads. */
   Dashboard: undefined;
-  /** CRM › User Leads › WhatsApp Leads, one lead, and adding or editing one. */
-  UserLeads: undefined;
+  /** CRM › User Leads › WhatsApp Leads (leads, lists, bulk sends), one lead, and adding one or changing its number. */
+  UserLeads: { tab?: UserLeadsTab } | undefined;
   UserLeadDetail: { id: string };
   UserLeadEditor: { id?: string };
+  /** A bulk send being written to the picked leads, and one bulk send. */
+  WaBulkSend: { selection: WaSelectionInput; count: number };
+  WaBroadcast: { id: string };
+  /** WhatsApp: sending limits and the gateway log. */
+  WaSafety: undefined;
+  WaLogs: undefined;
   /** CRM › Tools › Email Verifier. */
   EmailVerifier: undefined;
+  /** CRM › Tools › Move leads. */
+  MoveLeads: undefined;
   /** CRM › Leads › Quality Analytics. */
   QualityAnalytics: undefined;
   /** CRM › Leads › Lead Research, one candidate, and Discover leads. */
@@ -61,8 +71,9 @@ export type AppStackParamList = {
   EmailTemplateCreate: undefined;
   EmailTemplateEditor: { id: string };
   EmailTemplateSettings: { tab?: EmailSettingsTab } | undefined;
-  /** CRM › Tools › WhatsApp Lead Generator. */
+  /** CRM › Tools › WhatsApp Lead Generator, and one extracted person. */
   WhatsAppGenerator: undefined;
+  WaContact: { id: string };
   /** CRM › Settings › Lead Quality Score, opened on one lead type or the first. */
   LeadQualitySettings: { leadType?: LeadKind } | undefined;
   /** CRM › Settings › Dynamic Fields, and adding (no id) or editing one field. */

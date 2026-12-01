@@ -808,7 +808,7 @@ describe('VenueContactCard', () => {
 });
 
 describe('PricePanel', () => {
-  it('runs the waterfall on the full collection and splits it four ways', () => {
+  it('runs the waterfall on the full collection and splits it five ways', () => {
     mockedEarnings.mockReturnValue({ projection, waterfall, isLoading: false });
     renderWithProviders(
       <PriceHarness
@@ -834,17 +834,20 @@ describe('PricePanel', () => {
       'Includes GST ₹4,423.73 — prices are GST-inclusive',
     );
     expect(screen.getByText('Where the rest goes')).toBeOnTheScreen();
-    // Venue keeps its ₹300 slot less Duncit's 10% (₹270); Duncit & Govt =
-    // GST 4,423.73 + fee 1,228.81 + host commission 2,304.75 + venue commission 30.
+    // Venue keeps its ₹300 slot less Duncit's 10% (₹270); Duncit = fee 1,228.81
+    // + host commission 2,304.75 + venue commission 30; GST 4,423.73 is govt's.
     expect(screen.getByText('Venue Take')).toBeOnTheScreen();
     expect(screen.getByText('₹270.00')).toBeOnTheScreen();
     expect(screen.getByText('0.93% of collection')).toBeOnTheScreen();
     expect(screen.getByText('Club Admin Take')).toBeOnTheScreen();
     expect(screen.getByText('₹0.00')).toBeOnTheScreen();
     expect(screen.getByText('0% of collection')).toBeOnTheScreen();
-    expect(screen.getByText('Duncit Commission & Govt Charges')).toBeOnTheScreen();
-    expect(screen.getByText('₹7,987.29')).toBeOnTheScreen();
-    expect(screen.getByText('27.54% of collection')).toBeOnTheScreen();
+    expect(screen.getByText('Duncit Commission & Fees')).toBeOnTheScreen();
+    expect(screen.getByText('₹3,563.56')).toBeOnTheScreen();
+    expect(screen.getByText('12.29% of collection')).toBeOnTheScreen();
+    expect(screen.getByText('Govt Charges (GST)')).toBeOnTheScreen();
+    expect(screen.getByText('₹4,423.73')).toBeOnTheScreen();
+    expect(screen.getByText('15.25% of collection')).toBeOnTheScreen();
     expect(screen.getByText('Your Earning (Host)')).toBeOnTheScreen();
     expect(screen.getByText('₹20,742.71')).toBeOnTheScreen();
     expect(screen.getByText('71.53% of collection')).toBeOnTheScreen();
@@ -866,7 +869,7 @@ describe('PricePanel', () => {
         isPhysical
       />,
     );
-    for (const key of ['venue', 'club', 'duncit', 'host']) {
+    for (const key of ['venue', 'club', 'duncit', 'govt', 'host']) {
       expect(screen.getByTestId(`price-panel-split-${key}`)).toHaveProp('aria-expanded', false);
     }
     expect(screen.queryByText('Commission from host @10%')).toBeNull();
@@ -877,12 +880,24 @@ describe('PricePanel', () => {
     expect(screen.getByText('₹2,304.75')).toBeOnTheScreen();
     expect(screen.getByText('₹23,047.46 × 10%')).toBeOnTheScreen();
     expect(screen.getByText('Commission from venue @10%')).toBeOnTheScreen();
-    expect(screen.getByText('GST @18% (paid to Govt.)')).toBeOnTheScreen();
-    expect(screen.getByText('₹29,000.00 (total collection) × 18 ÷ 118')).toBeOnTheScreen();
     expect(screen.getByText('Platform fee @5%')).toBeOnTheScreen();
     expect(screen.getByText('₹24,576.27 × 5%')).toBeOnTheScreen();
+    expect(screen.getByTestId('price-panel-split-note-duncit')).toHaveTextContent(
+      'What Duncit charges to run the platform. No GST is counted here.',
+    );
+    // GST is never inside Duncit's row.
+    expect(screen.queryByText('GST @18% (paid to Govt.)')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('price-panel-split-govt'));
+    expect(screen.getByTestId('price-panel-split-note-govt')).toHaveTextContent(
+      'Tax already inside the ticket price. It goes to the government, not to Duncit.',
+    );
+    expect(screen.getByText('GST @18% (paid to Govt.)')).toBeOnTheScreen();
+    expect(screen.getByText('₹29,000.00 (total collection) × 18 ÷ 118')).toBeOnTheScreen();
+    expect(screen.getAllByText('₹4,423.73')).toHaveLength(2); // row header + breakdown
 
     fireEvent.press(screen.getByTestId('price-panel-split-venue'));
+    expect(screen.queryByTestId('price-panel-split-note-venue')).toBeNull();
     expect(screen.getByText('Venue slot price')).toBeOnTheScreen();
     expect(screen.getByText('₹300.00')).toBeOnTheScreen();
     expect(screen.getByText('Less: Duncit commission from venue @10%')).toBeOnTheScreen();
@@ -892,7 +907,9 @@ describe('PricePanel', () => {
     fireEvent.press(screen.getByTestId('price-panel-split-host'));
     expect(screen.getByText('You will receive')).toBeOnTheScreen();
     expect(
-      screen.getByText('₹29,000.00 − ₹270.00 venue − ₹0.00 club admin − ₹7,987.29 Duncit & Govt.'),
+      screen.getByText(
+        '₹29,000.00 − ₹270.00 venue − ₹0.00 club admin − ₹3,563.56 Duncit − ₹4,423.73 GST',
+      ),
     ).toBeOnTheScreen();
 
     // Pressing again closes the row.
@@ -915,14 +932,16 @@ describe('PricePanel', () => {
     );
     expect(screen.getByLabelText('Venue Take')).toHaveProp('role', 'button');
     expect(screen.getByLabelText('Club Admin Take')).toHaveProp('role', 'button');
-    expect(screen.getByLabelText('Duncit Commission & Govt Charges')).toHaveProp('role', 'button');
+    expect(screen.getByLabelText('Duncit Commission & Fees')).toHaveProp('role', 'button');
+    expect(screen.getByLabelText('Govt Charges (GST)')).toHaveProp('role', 'button');
     expect(screen.getByLabelText('Your Earning (Host)')).toHaveProp('role', 'button');
     // Read in order, the host's own earning comes before where the rest goes.
     const rows = [
       'Your Earning (Host)',
       'Venue Take',
       'Club Admin Take',
-      'Duncit Commission & Govt Charges',
+      'Duncit Commission & Fees',
+      'Govt Charges (GST)',
     ];
     const order = screen
       .getAllByRole('button')
@@ -967,7 +986,7 @@ describe('PricePanel', () => {
   });
 
   it('warns when the server figures do not add back to the collection', () => {
-    // A club cut the payout was never reduced by — the four rows over-state.
+    // A club cut the payout was never reduced by — the five rows over-state.
     const drifted = { ...waterfall, club_admin_pct: 3, club_admin_amount: 700.42 };
     mockedEarnings.mockReturnValue({
       projection: { ...projection, waterfall: drifted },
@@ -1089,7 +1108,7 @@ describe('PricePanel', () => {
     );
     expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null);
     // No venue money: the Venue Take reads ₹0 and Duncit's host commission
-    // sits in the Duncit & Govt row.
+    // sits in the Duncit row.
     expect(screen.getByText('Venue Take')).toBeOnTheScreen();
     expect(screen.getAllByText('₹0.00')).toHaveLength(2); // venue + club
     fireEvent.press(screen.getByTestId('price-panel-split-duncit'));

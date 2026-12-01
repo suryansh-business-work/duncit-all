@@ -125,11 +125,25 @@ describe('AttendeesSection', () => {
     expect(screen.getByText('0 going')).toBeOnTheScreen();
   });
 
-  it('shows "attended" instead of "going" for an expired pod', () => {
-    renderWithProviders(
-      <AttendeesSection people={[]} spots={0} expired onOpenProfile={jest.fn()} />,
+  it('says "joined" for an expired pod — booked seats are not check-ins', () => {
+    const { rerender } = renderWithProviders(
+      <AttendeesSection people={[]} spots={0} seatsTaken={3} expired onOpenProfile={jest.fn()} />,
     );
-    expect(screen.getByText('0 attended')).toBeOnTheScreen();
+    expect(screen.getByText('3 joined')).toBeOnTheScreen();
+    rerender(
+      <AttendeesSection people={[]} spots={10} seatsTaken={3} expired onOpenProfile={jest.fn()} />,
+    );
+    expect(screen.getByText('3 / 10 joined')).toBeOnTheScreen();
+    expect(screen.queryByText(/attended/i)).toBeNull();
+  });
+
+  it('never invites a reader to join an expired pod nobody joined', () => {
+    renderWithProviders(
+      <AttendeesSection people={[]} spots={10} expired onOpenProfile={jest.fn()} />,
+    );
+    expect(screen.getByText('0 / 10 joined')).toBeOnTheScreen();
+    expect(screen.getByText('Nobody joined this pod.')).toBeOnTheScreen();
+    expect(screen.queryByText('Be the first to join!')).toBeNull();
   });
 
   it('opens the dialog from the avatar group and forwards profile taps', () => {

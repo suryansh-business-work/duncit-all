@@ -2,9 +2,11 @@ import { logs } from '@observability/log';
 import { DIGITS, escapeRegExp } from '@utils/regex';
 import { isSocialHandle } from '@utils/social-handle';
 import { READERS } from './providers';
-import { conversationWith, type FetchedConversation } from './providers/meta.messaging';
+import { chatWith } from './providers/messaging';
+import type { FetchedConversation } from './providers/meta.messaging';
 import { SocialConversationModel } from './social.conversation.model';
-import { checkDmText, messagingAccount, refuse, sendDirectMessage, sendFailure } from './social.dm.send';
+import { checkDmText } from './social.chat.content';
+import { messagingAccount, refuse, sendDirectMessage, sendFailure } from './social.dm.send';
 import { storeConversation } from './social.dm.sync';
 import { freshHandle, type AccountWithTokens } from './social.sync';
 import type { SocialAppCredentials } from './social.types';
@@ -53,7 +55,7 @@ async function storedConversation(accountId: string, recipient: Recipient): Prom
 async function askMeta(account: AccountWithTokens, creds: SocialAppCredentials, id: string): Promise<FetchedConversation | null> {
   try {
     const handle = await freshHandle(account, READERS[account.platform], creds);
-    return await conversationWith(handle, id, creds);
+    return await chatWith(handle, id, creds);
   } catch (error) {
     const message = await sendFailure(account, error);
     logs.server.warn('social-inbox', 'startDirectMessage', { error, account_id: String(account._id), msg: 'reading the conversation from Meta failed' });

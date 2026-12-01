@@ -143,13 +143,13 @@ describe('StatusViewerFooter', () => {
   });
 
   describe('see more link button', () => {
-    it('renders only when the slide carries a link and onOpenLink is given, and fires with the url', () => {
+    it('renders only when the slide carries a link and onOpenLink is given, and fires with the url and its slide', () => {
       const onOpenLink = jest.fn();
       renderWithProviders(
         <StatusViewerFooter {...baseProps} slide={slide} onOpenLink={onOpenLink} />,
       );
       fireEvent.press(screen.getByTestId('status-official-link'));
-      expect(onOpenLink).toHaveBeenCalledWith('/deal');
+      expect(onOpenLink).toHaveBeenCalledWith('/deal', slide);
     });
 
     it('stays hidden without onOpenLink', () => {

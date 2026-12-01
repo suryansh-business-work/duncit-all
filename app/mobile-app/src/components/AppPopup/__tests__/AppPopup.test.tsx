@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
 import { AppPopup } from '@/components/AppPopup';
+import { RecordAppCampaignEventDocument } from '@/graphql/app-campaign';
 import { DismissAppPopupDocument } from '@/graphql/app-popup';
 import { navigationRef } from '@/navigation/navigationRef';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -36,6 +37,12 @@ function seed(data: unknown, token: string | null = 'tok') {
   } as never);
   useAuthStore.setState({ token } as never);
 }
+
+/** What the campaign was told, in the order it was. */
+const told = () =>
+  mockRequest.mock.calls
+    .filter(([document]) => document === RecordAppCampaignEventDocument)
+    .map(([, variables]) => variables.input);
 
 beforeEach(() => {
   mockRequest.mockReset().mockResolvedValue({});
@@ -125,6 +132,67 @@ describe('AppPopup', () => {
     } else {
       expect((navigationRef.navigate as jest.Mock).mock.calls[0]).toEqual(expected);
     }
+  });
+
+  it('tells the campaign that shows it that it was seen, once', async () => {
+    seed(popup({ campaign_id: 'c1' }));
+    const { rerender } = renderWithProviders(<AppPopup />);
+    rerender(<AppPopup />);
+    await act(async () => undefined);
+    expect(told()).toEqual([{ channel: 'POPUP', campaign_id: 'c1', kind: 'VIEWED', url: null }]);
+  });
+
+  it('tells it nothing of one that is not drawn, or while nobody is signed in', async () => {
+    mockDismissal = { ready: true, dismissed: ['pop-1'], dismiss: mockDismiss };
+    seed(popup({ campaign_id: 'c1' }));
+    const first = renderWithProviders(<AppPopup />);
+    await act(async () => undefined);
+    first.unmount();
+
+    mockDismissal = { ready: true, dismissed: [], dismiss: mockDismiss };
+    seed(popup({ campaign_id: 'c1' }), null);
+    renderWithProviders(<AppPopup />);
+    await act(async () => undefined);
+    expect(mockRequest).not.toHaveBeenCalled();
+  });
+
+  it('tells the campaign its button was pressed before the close that follows it', async () => {
+    seed(popup({ campaign_id: 'c1' }));
+    renderWithProviders(<AppPopup />);
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('app-popup-cta'));
+    });
+    expect(told()).toEqual([
+      { channel: 'POPUP', campaign_id: 'c1', kind: 'VIEWED', url: null },
+      { channel: 'POPUP', campaign_id: 'c1', kind: 'CLICKED', url: '/earn' },
+    ]);
+    expect(mockRequest.mock.calls.at(-1)?.[0]).toBe(DismissAppPopupDocument);
+    expect((navigationRef.navigate as jest.Mock).mock.calls[0]).toEqual(['Earn']);
+  });
+
+  it('closes a campaign popup the way any popup is closed, whatever becomes of the report', async () => {
+    mockRequest.mockRejectedValueOnce(new Error('offline'));
+    seed(popup({ campaign_id: 'c1' }));
+    renderWithProviders(<AppPopup />);
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('app-popup-close'));
+    });
+    expect(told().map((event) => event.kind)).toEqual(['VIEWED']);
+    expect(mockRequest.mock.calls.at(-1)?.slice(0, 2)).toEqual([
+      DismissAppPopupDocument,
+      { id: 'pop-1' },
+    ]);
+    expect(screen.queryByTestId('app-popup')).toBeNull();
+  });
+
+  it('reports nothing for a popup made on its own, shown or pressed', async () => {
+    seed(popup({ campaign_id: null }));
+    renderWithProviders(<AppPopup />);
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('app-popup-cta'));
+    });
+    expect(told()).toEqual([]);
+    expect(mockRequest.mock.calls.map(([document]) => document)).toEqual([DismissAppPopupDocument]);
   });
 
   it('dismisses but navigates nowhere while the navigator is not ready, or for an unknown link', async () => {

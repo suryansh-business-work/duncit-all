@@ -1,7 +1,7 @@
 import { Alert, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
-import { rentalClosedKey, rentalMaxQuantity, rentalMoney, rentalSelectionTotals } from '@duncit/utils';
+import { podRentalList, rentalMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import RentalItemRow from './RentalItemRow';
 import type { PodRentalPicks } from './usePodRentalPicks';
@@ -19,12 +19,12 @@ interface Props {
    * stay a listing with the picker greyed out and a note points to the venue.
    */
   joined?: boolean;
+  /** The pod is over: what was rented out and for how much, and nothing to pick. */
+  isExpired?: boolean;
 }
 
-const NONE_PICKED: Record<string, number> = {};
-
 /** What a guest can rent for this pod, with their picks and the running rental total. */
-export default function PodRentList({ rentals, picks, seats, limit, joined = false }: Readonly<Props>) {
+export default function PodRentList({ rentals, picks, seats, limit, joined = false, isExpired = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const { catalogue, loading, error, refetch } = rentals;
   if (loading) return <Loader size={20} />;
@@ -50,30 +50,17 @@ export default function PodRentList({ rentals, picks, seats, limit, joined = fal
       </Typography>
     );
   }
-  // A booked viewer's note explains the rows on its own, and picks left over
-  // from before they joined can no longer be paid for.
-  const closedKey = joined ? null : rentalClosedKey(catalogue);
-  const chosen = joined ? NONE_PICKED : picks.picks;
-  const shown = limit ? catalogue.items.slice(0, limit) : catalogue.items;
-  const totals = rentalSelectionTotals(catalogue.items, chosen, catalogue.hours);
+  const cutoffHours = rentals.settings?.booking_cutoff_hours;
+  const { rows, closedKey, totals } = podRentalList(catalogue, { picks: picks.picks, seats, limit, joined, isExpired, cutoffHours });
   return (
     <Stack spacing={0.9} data-testid="pod-rent-list">
       {closedKey && (
         <Alert severity="info" data-testid="pod-rent-closed">
-          {t(closedKey, { vars: { hours: rentals.settings?.booking_cutoff_hours ?? 0 } })}
+          {t(closedKey, { vars: { hours: cutoffHours ?? 0 } })}
         </Alert>
       )}
-      {shown.map((item) => (
-        <RentalItemRow
-          key={item.id}
-          item={item}
-          catalogue={catalogue}
-          quantity={chosen[item.id] ?? 0}
-          max={rentalMaxQuantity(item, seats)}
-          readOnly={!catalogue.open}
-          disabled={joined}
-          onQuantity={picks.setQuantity}
-        />
+      {rows.map((row) => (
+        <RentalItemRow key={row.item.id} {...row} catalogue={catalogue} onQuantity={picks.setQuantity} />
       ))}
       {totals.count > 0 && (
         <Stack spacing={0.25} sx={{ pt: 0.5 }} data-testid="pod-rent-total">

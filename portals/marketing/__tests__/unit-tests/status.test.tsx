@@ -199,12 +199,12 @@ describe('StatusPage', () => {
 
   it('says so when there are no statuses yet, and opens the create dialog', async () => {
     renderPage();
-    expect(await screen.findByTestId('table-empty')).toHaveTextContent('No statuses yet');
+    expect(await screen.findByTestId('table-empty')).toHaveTextContent('No custom statuses yet');
 
     fireEvent.click(screen.getByTestId('status-new'));
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText('New status')).toBeInTheDocument();
-    expect(screen.getByTestId('form-actions-row-submit')).toHaveTextContent('Create status');
+    expect(within(dialog).getByText('New custom status')).toBeInTheDocument();
+    expect(screen.getByTestId('form-actions-row-submit')).toHaveTextContent('Create custom status');
   });
 
   it('creates a global status, switched off, and shows the created toast', async () => {
@@ -225,7 +225,7 @@ describe('StatusPage', () => {
     await waitFor(() => expect(screen.getByTestId('form-actions-row-submit')).toBeEnabled());
     fireEvent.click(screen.getByTestId('form-actions-row-submit'));
 
-    expect(await screen.findByText('Status created')).toBeInTheDocument();
+    expect(await screen.findByText('Custom status created')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
@@ -236,10 +236,10 @@ describe('StatusPage', () => {
     await pickImage();
     await waitFor(() => expect(screen.getByTestId('form-actions-row-submit')).toBeEnabled());
     fireEvent.click(screen.getByTestId('form-actions-row-submit'));
-    expect(await screen.findByText('Status created')).toBeInTheDocument();
+    expect(await screen.findByText('Custom status created')).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByText('Status created')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Custom status created')).not.toBeInTheDocument());
   });
 
   it('previews a picked video and disables Cancel while the create request is in flight', async () => {
@@ -256,7 +256,7 @@ describe('StatusPage', () => {
     fireEvent.click(screen.getByTestId('form-actions-row-submit'));
     await waitFor(() => expect(screen.getByTestId('status-form-cancel')).toBeDisabled());
 
-    expect(await screen.findByText('Status created')).toBeInTheDocument();
+    expect(await screen.findByText('Custom status created')).toBeInTheDocument();
   });
 
   it('closes the media picker without changing the media', async () => {
@@ -365,7 +365,7 @@ describe('StatusPage', () => {
     await waitFor(() => expect(screen.getByTestId('form-actions-row-submit')).toBeEnabled());
     fireEvent.click(screen.getByTestId('form-actions-row-submit'));
 
-    expect(await screen.findByText('Status created')).toBeInTheDocument();
+    expect(await screen.findByText('Custom status created')).toBeInTheDocument();
   });
 
   it('surfaces a create error inside the dialog instead of closing it', async () => {
@@ -402,7 +402,7 @@ describe('StatusPage', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText('Edit status')).toBeInTheDocument();
+    expect(within(dialog).getByText('Edit custom status')).toBeInTheDocument();
     expect(screen.getByTestId('form-actions-row-submit')).toHaveTextContent('Save changes');
     expect(screen.getByLabelText(/^Title/)).toHaveValue('Old title');
 
@@ -410,7 +410,7 @@ describe('StatusPage', () => {
     await waitFor(() => expect(screen.getByTestId('form-actions-row-submit')).toBeEnabled());
     fireEvent.click(screen.getByTestId('form-actions-row-submit'));
 
-    expect(await screen.findByText('Status updated')).toBeInTheDocument();
+    expect(await screen.findByText('Custom status updated')).toBeInTheDocument();
   });
 
   // A city can be retired after a status was published to it; the edit dialog
@@ -433,7 +433,7 @@ describe('StatusPage', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Delete' }));
     expect(dialogsMock.confirm).toHaveBeenCalledWith(
       expect.objectContaining({
-        title: 'Delete status',
+        title: 'Delete custom status',
         message: 'Delete “Diwali sale is live”? It leaves the status rail immediately.',
         destructive: true,
         confirmLabel: 'Delete',

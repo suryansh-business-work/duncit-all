@@ -1,10 +1,13 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { AppLocationProvider } from '../../../app/AppLocationContext';
 import { OFFICIAL_STATUSES, RECORD_OFFICIAL_STATUS_VIEW } from '../queries';
 import { useOfficialStatuses } from '../useOfficialStatuses';
+
+const h = vi.hoisted(() => ({ report: vi.fn() }));
+vi.mock('../../../lib/app-campaign', () => ({ reportAppCampaign: h.report }));
 
 const STATUSES = [
   {
@@ -16,6 +19,7 @@ const STATUSES = [
     expires_at: new Date(Date.now() + 3_600_000).toISOString(),
     is_active: true,
     seen_by_me: false,
+    campaign_id: 'c1',
   },
   {
     id: 'os2',
@@ -26,6 +30,7 @@ const STATUSES = [
     expires_at: null,
     is_active: true,
     seen_by_me: true,
+    campaign_id: null,
   },
 ];
 
@@ -48,6 +53,8 @@ function wrapperWith(mocks: unknown[], locationId = 'loc9') {
     </MockedProvider>
   );
 }
+
+beforeEach(() => h.report.mockClear());
 
 describe('useOfficialStatuses', () => {
   it('returns a null entry before data resolves and once nothing is live for the city', async () => {
@@ -90,6 +97,21 @@ describe('useOfficialStatuses', () => {
       result.current.recordView('os1');
     });
     expect(result.current.entry?.active).toBe(false);
+  });
+
+  it('tells the campaign behind a slide that its link was followed, and knows which slides have none', async () => {
+    const { result } = renderHook(() => useOfficialStatuses('Duncit', 'Duncit'), {
+      wrapper: wrapperWith([officialStatusesMock('loc9', STATUSES)], 'loc9'),
+    });
+    await waitFor(() => expect(result.current.entry).not.toBeNull());
+    const slides = result.current.entry?.viewer.slides ?? [];
+    expect(slides.map((slide) => slide.campaignId)).toEqual(['c1', undefined]);
+
+    slides.forEach(result.current.recordLink);
+    expect(h.report.mock.calls).toEqual([
+      [{ channel: 'STATUS', campaignId: 'c1', kind: 'CLICKED', url: '/promo' }],
+      [{ channel: 'STATUS', campaignId: undefined, kind: 'CLICKED', url: '' }],
+    ]);
   });
 
   it('swallows a mutation failure so a lost network call never surfaces to the caller', async () => {

@@ -293,6 +293,9 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'refund-processed',
   // Gift card orders (confirmed, dispatched, out for delivery, failed attempt,
   // delivered), first shipped 2026-11-23.
+  // Loyalty commission offers, first shipped 2026-11-30.
+  'host-commission-offer',
+  'venue-commission-offer',
   'gift-card-order-confirmed',
   'gift-card-order-shipped',
   'gift-card-order-out-for-delivery',

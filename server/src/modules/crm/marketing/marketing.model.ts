@@ -1,4 +1,6 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
+import { campaignCommonFields, type CampaignCommon } from './campaigns/campaignCommon';
+import { EMAIL_BODY_MODES, type EmailBodyMode } from './campaigns/email/email.content';
 
 /** Email is the only channel. WhatsApp campaigns were removed outright —
  * see scripts/migrate-drop-whatsapp-campaigns.ts for the stored rows. */
@@ -7,7 +9,8 @@ export type MarketingCampaignAudience =
   | 'ALL_USERS'
   | 'NEWSLETTER_SUBSCRIBERS'
   | 'AUDIENCE_LIST';
-export type MarketingCampaignStatus = 'DRAFT' | 'SCHEDULED' | 'SENDING' | 'SENT' | 'FAILED';
+/** PAUSED and CANCELLED are the campaign screens' own; the older API has no word for them. */
+export type MarketingCampaignStatus = 'DRAFT' | 'SCHEDULED' | 'SENDING' | 'PAUSED' | 'SENT' | 'FAILED' | 'CANCELLED';
 export type MarketingCampaignCardType = 'POD' | 'CLUB';
 
 /** A CTA is a link MJML rendered as a button; UNSUBSCRIBE is an opt-out, kept
@@ -42,23 +45,32 @@ export interface IMarketingCampaignCard {
   cta_url?: string | null;
 }
 
-export interface IMarketingCampaign extends Document {
+export interface IMarketingCampaign extends Document<Types.ObjectId>, CampaignCommon {
   campaign_id: string;
   name: string;
   channel: MarketingCampaignChannel;
   audience: MarketingCampaignAudience;
   audience_list_id?: Types.ObjectId | null;
   subject: string;
+  /** What a mail app shows after the subject. */
+  preheader: string;
+  reply_to: string;
+  /** How the body was written, and what was typed; `mjml` is the document it makes. */
+  body_mode: EmailBodyMode;
+  body: string;
   mjml: string;
   rendered_html?: string | null;
+  rendered_subject: string;
   card?: IMarketingCampaignCard | null;
   scheduled_at?: Date | null;
   sent_at?: Date | null;
   status: MarketingCampaignStatus;
   recipient_count: number;
-  /** Totals, not headcounts: campaigns go out BCC'd in batches, so there is
-   * no per-recipient copy to attribute an open to. */
+  /** Totals, not headcounts. Who opened it is on the recipient rows. */
   open_count: number;
+  /** People who opened it, and mail servers that fetched it before anybody did. */
+  unique_open_count: number;
+  machine_open_count: number;
   image_load_count: number;
   click_count: number;
   first_opened_at?: Date | null;
@@ -126,20 +138,28 @@ const marketingCampaignSchema = new Schema<IMarketingCampaign>(
     /** AUDIENCE_LIST audience only: the saved list to send to. Its members are
      * recomputed at send time, never frozen onto the campaign. */
     audience_list_id: { type: Schema.Types.ObjectId, ref: 'AudienceList', default: null },
-    subject: { type: String, required: true, trim: true, maxlength: 180 },
-    mjml: { type: String, required: true },
+    // A draft may have neither yet; launching asks for both.
+    subject: { type: String, default: '', trim: true, maxlength: 180 },
+    preheader: { type: String, default: '', trim: true, maxlength: 200 },
+    reply_to: { type: String, default: '', trim: true },
+    body_mode: { type: String, enum: EMAIL_BODY_MODES, default: 'MJML' },
+    body: { type: String, default: '' },
+    mjml: { type: String, default: '' },
     rendered_html: { type: String, default: null },
+    rendered_subject: { type: String, default: '' },
     card: { type: cardSchema, default: null },
     scheduled_at: { type: Date, default: null, index: true },
     sent_at: { type: Date, default: null },
     status: {
       type: String,
-      enum: ['DRAFT', 'SCHEDULED', 'SENDING', 'SENT', 'FAILED'],
+      enum: ['DRAFT', 'SCHEDULED', 'SENDING', 'PAUSED', 'SENT', 'FAILED', 'CANCELLED'],
       default: 'DRAFT',
       index: true,
     },
     recipient_count: { type: Number, default: 0, min: 0 },
     open_count: { type: Number, default: 0, min: 0 },
+    unique_open_count: { type: Number, default: 0, min: 0 },
+    machine_open_count: { type: Number, default: 0, min: 0 },
     image_load_count: { type: Number, default: 0, min: 0 },
     click_count: { type: Number, default: 0, min: 0 },
     first_opened_at: { type: Date, default: null },
@@ -149,6 +169,7 @@ const marketingCampaignSchema = new Schema<IMarketingCampaign>(
     delivery: { type: deliverySchema, default: null },
     error: { type: String, default: null },
     created_by: { type: String, default: null, trim: true },
+    ...campaignCommonFields,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

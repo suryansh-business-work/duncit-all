@@ -4,6 +4,7 @@ import { alpha } from '@mui/material/styles';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import { OptOutReasonCard } from '../../components/opt-out-reason';
 import { AuthMessagesCard } from '../account-page/comm-preference';
 import NoWhatsAppNumberCard from './NoWhatsAppNumberCard';
 import WhatsAppPreferenceSection from './WhatsAppPreferenceSection';
@@ -93,6 +94,8 @@ export default function WhatsAppPreferencePage() {
       {!reachable && <NoWhatsAppNumberCard />}
 
       {state.saveFailed && <Alert severity="error" data-testid="whatsapp-preference-save-error">{t('whatsappPreference.saveFailed')}</Alert>}
+
+      <OptOutReasonCard state={state.reason} />
 
       <AuthMessagesCard channel="WHATSAPP" />
 

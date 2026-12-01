@@ -9,14 +9,12 @@ interface Props {
   onClose: () => void;
   /** Who wrote it — the drawer is named for screen readers by it. */
   title: string;
-  /** Where it came from, under the title; nothing when empty. */
-  subtitle?: string;
   testId: string;
   children: ReactNode;
 }
 
-/** The Inbox's right-hand drawer — a comment or a conversation, opened: titled, closable, the content below. */
-export default function InboxDrawerShell({ open, onClose, title, subtitle, testId, children }: Readonly<Props>) {
+/** The Inbox's right-hand drawer — a comment, opened: titled, closable, the content below. */
+export default function InboxDrawerShell({ open, onClose, title, testId, children }: Readonly<Props>) {
   const { t } = useTranslation();
   const titleId = useId();
   return (
@@ -27,11 +25,6 @@ export default function InboxDrawerShell({ open, onClose, title, subtitle, testI
             <Typography id={titleId} variant="h6" component="h2" sx={{ wordBreak: 'break-word' }}>
               {title}
             </Typography>
-            {subtitle && (
-              <Typography variant="body2" color="text.secondary">
-                {subtitle}
-              </Typography>
-            )}
           </Box>
           <Tooltip title={t('shell.common.close')}>
             <DuncitIconButton onClick={onClose}>

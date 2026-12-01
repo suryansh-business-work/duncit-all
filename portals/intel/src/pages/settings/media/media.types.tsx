@@ -16,7 +16,8 @@ export const makeMediaSchema = (t: Translate) =>
     ocr_images: z.boolean(),
     extract_pdf: z.boolean(),
     default_visibility: z.enum(VISIBILITIES),
-    vision_model: z.string().trim().regex(AI_MODEL_ID, t('intel.settings.common.modelId')),
+    // Empty follows the Tech portal's default for reading images.
+    vision_model: z.union([z.literal(''), z.string().trim().regex(AI_MODEL_ID, t('intel.settings.common.modelId'))]),
   });
 
 export type MediaValues = z.input<ReturnType<typeof makeMediaSchema>>;

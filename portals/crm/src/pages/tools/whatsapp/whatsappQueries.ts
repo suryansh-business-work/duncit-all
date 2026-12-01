@@ -92,15 +92,6 @@ export interface WaConnection {
   connected_at?: string | null;
 }
 
-export interface WaPageInput {
-  search?: string | null;
-  page?: number | null;
-  page_size?: number | null;
-  sort_by?: string | null;
-  sort_dir?: 'asc' | 'desc' | null;
-  community_jid?: string | null;
-}
-
 export const WA_LEAD_STATS = gql`
   query WaLeadStats {
     waLeadStats {
@@ -108,114 +99,6 @@ export const WA_LEAD_STATS = gql`
       total_communities
       total_groups
       total_contacts
-    }
-  }
-`;
-
-export const WA_COMMUNITIES = gql`
-  query WaCommunities($input: WaPageInput) {
-    waCommunities(input: $input) {
-      total
-      page
-      page_size
-      items {
-        id
-        community_jid
-        name
-        groups_count
-      }
-    }
-  }
-`;
-
-export const WA_GROUPS = gql`
-  query WaGroups($input: WaPageInput) {
-    waGroups(input: $input) {
-      total
-      page
-      page_size
-      items {
-        id
-        group_jid
-        name
-        community_jid
-        members_count
-      }
-    }
-  }
-`;
-
-export const WA_CONTACTS = gql`
-  query WaContacts($input: WaPageInput) {
-    waContacts(input: $input) {
-      total
-      page
-      page_size
-      items {
-        id
-        contact_jid
-        phone
-        name
-        push_name
-        is_business
-      }
-    }
-  }
-`;
-
-export const WA_GROUP_MEMBERS = gql`
-  query WaGroupMembers($group_jid: String!) {
-    waGroupMembers(group_jid: $group_jid) {
-      jid
-      phone
-      name
-      is_business
-    }
-  }
-`;
-
-export const WA_USER_LEADS = gql`
-  query WaUserLeads($input: WaPageInput) {
-    waUserLeads(input: $input) {
-      total
-      page
-      page_size
-      items {
-        id
-        phone
-        name
-        source_account
-        source_communities {
-          jid
-          name
-        }
-        source_groups {
-          jid
-          name
-        }
-        imported_at
-      }
-    }
-  }
-`;
-
-export const WA_USER_LEAD = gql`
-  query WaUserLead($id: ID!) {
-    waUserLead(id: $id) {
-      id
-      phone
-      name
-      contact_jid
-      source_account
-      source_communities {
-        jid
-        name
-      }
-      source_groups {
-        jid
-        name
-      }
-      imported_at
     }
   }
 `;
@@ -246,7 +129,11 @@ const EXTRACTION_FIELDS = gql`
     duplicates
     communities
     groups
-    leads_created
+    members
+    hidden
+    named
+    already_leads
+    duncit_users
     error
     started_at
     finished_at
@@ -264,8 +151,8 @@ export const WA_EXTRACTION = gql`
 
 export const WA_START_EXTRACTION = gql`
   ${EXTRACTION_FIELDS}
-  mutation WaStartExtraction {
-    waStartExtraction {
+  mutation WaStartExtraction($input: WaExtractionInput) {
+    waStartExtraction(input: $input) {
       ...WaExtractionFields
     }
   }
@@ -302,7 +189,14 @@ export interface WaExtraction {
   duplicates: number;
   communities: number;
   groups: number;
-  leads_created: number;
+  /** Group memberships read. */
+  members: number;
+  /** People whose number WhatsApp hides. */
+  hidden: number;
+  /** People with a name. */
+  named: number;
+  already_leads: number;
+  duncit_users: number;
   error?: string | null;
   started_at?: string | null;
   finished_at?: string | null;
@@ -347,6 +241,12 @@ export const WA_DELETE_USER_LEADS = gql`
   }
 `;
 
+export const WA_DELETE_SELECTED_USER_LEADS = gql`
+  mutation WaDeleteSelectedUserLeads($selection: WaSelectionInput!, $expected: Int!) {
+    waDeleteSelectedUserLeads(selection: $selection, expected: $expected)
+  }
+`;
+
 export const WA_IMPORT_USER_LEADS = gql`
   mutation WaImportUserLeads($file_base64: String!) {
     waImportUserLeads(file_base64: $file_base64) {
@@ -354,11 +254,5 @@ export const WA_IMPORT_USER_LEADS = gql`
       duplicates
       skipped
     }
-  }
-`;
-
-export const WA_EXPORT_USER_LEADS = gql`
-  query WaExportUserLeads($search: String) {
-    waExportUserLeads(search: $search)
   }
 `;

@@ -9,8 +9,8 @@ import { INBOX_STATUSES, INBOX_STATUS_COLORS, INBOX_STATUS_LABEL } from './copy'
 import type { InboxAccount, SocialInboxStatus } from './queries';
 
 /**
- * The columns every Inbox queue shares — comments, DMs and the All tab — so
- * the three read the same and are written once. `filterable: false` is for
+ * The columns every Inbox queue shares — comments and the All tab — so the
+ * two read the same and are written once. `filterable: false` is for
  * the All tab, whose mix of rows has no common filters.
  */
 interface KitOptions {

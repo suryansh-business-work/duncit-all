@@ -17,6 +17,13 @@ describe('chatPreviewAction', () => {
     expect(chatPreviewAction('CLUB', false)).toBe('JOIN_CLUB');
     expect(chatPreviewAction('POD', false)).toBe('BOOK_POD');
   });
+
+  it('offers a visitor nothing on a pod that is over, while its members keep their room', () => {
+    expect(chatPreviewAction('POD', false, true)).toBe('POD_ENDED');
+    expect(chatPreviewAction('POD', true, true)).toBe('OPEN');
+    // A club's room never closes.
+    expect(chatPreviewAction('CLUB', false, true)).toBe('JOIN_CLUB');
+  });
 });
 
 describe('chatRoomPath', () => {

@@ -204,10 +204,10 @@ describe('SettlementPreview', () => {
     expect(screen.getByText(/200\.00/)).toBeInTheDocument();
   });
 
-  // The same four-way split as Create Pod and every portal, the host's own
-  // earning first: host 438 · venue keeps 285 of its 300 · Duncit & govt =
-  // GST 180 + fee 82 + venue commission 15 — adding back to the ₹1,000 basis.
-  it('splits the settled money four ways with the host’s earning first', async () => {
+  // The same five-way split as Create Pod and every portal, the host's own
+  // earning first: host 438 · venue keeps 285 of its 300 · Duncit =
+  // fee 82 + venue commission 15 · GST 180 — adding back to the ₹1,000 basis.
+  it('splits the settled money five ways with the host’s earning first', async () => {
     preview([previewMock()]);
     await settle();
 
@@ -218,11 +218,13 @@ describe('SettlementPreview', () => {
       'Your Earning (Host)',
       'Venue Take',
       'Club Admin Take',
-      'Duncit Commission & Govt Charges',
+      'Duncit Commission & Fees',
+      'Govt Charges (GST)',
     ]);
     expect(screen.getByText('₹438.00')).toBeInTheDocument();
     expect(screen.getByText('₹285.00')).toBeInTheDocument();
-    expect(screen.getByText('₹277.00')).toBeInTheDocument();
+    expect(screen.getByText('₹97.00')).toBeInTheDocument();
+    expect(screen.getByText('₹180.00')).toBeInTheDocument();
     expect(screen.queryByTestId('earnings-split-reconcile-warning')).not.toBeInTheDocument();
   });
 

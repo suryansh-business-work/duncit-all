@@ -96,6 +96,10 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       cleanMessage: 'Removes invalid numbers, duplicates and contacts that are not leads. This cannot be undone.',
       cleaned: 'Removed {invalid} invalid, {duplicates} duplicates and {contacts} contacts; {remaining} leads remain.',
     },
+    // Tools → Move leads; its other copy is the portal's (crm.moveLeads.*).
+    moveLeads: {
+      selected: { one: '{count} lead ticked.', other: '{count} leads ticked.' },
+    },
     emailVerifier: {
       email: 'E-mail address',
       check: 'Check address',
@@ -537,6 +541,23 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       shareUrl: 'Share URL',
       decrease: 'Decrease {name}',
       increase: 'Increase {name}',
+    },
+    // WhatsApp: the phone's own words; the rest of these screens is the portal's copy (crmWa, crmWaGen, crmWaLeads).
+    wa: {
+      select: 'Select {name}',
+      addValue: 'Add to {label}',
+      removeValue: 'Remove {value}',
+      pickPhoto: 'Photo or video',
+      pickFile: 'Audio, document or other file',
+      uploading: 'Uploading…',
+      playAudio: 'Play audio',
+      pauseAudio: 'Pause audio',
+      fileInPortal: 'Open this file in the CRM portal.',
+      shareReply: 'Share the reply',
+      filtersOn: {
+        one: 'Filters, {count} on',
+        other: 'Filters, {count} on',
+      },
     },
   },
 };

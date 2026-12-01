@@ -12,7 +12,7 @@ import { isProtocolTimeout } from './wwebjs-lifecycle';
 /** The raw whatsapp-web.js contact element type, kept local so the wwebjs `Contact` type never leaks. */
 type RawWwebjsContact = Awaited<ReturnType<Client['getContacts']>>[number];
 
-/** The six fields {@link WwebjsContacts.toContact} reads, projected in-page by {@link readLeanContacts}. */
+/** The fields {@link WwebjsContacts.toContact} reads, projected in-page by {@link readLeanContacts}. */
 interface LeanContact {
   id: SerializedWid | string;
   name?: string;
@@ -20,6 +20,10 @@ interface LeanContact {
   number: string;
   isMyContact: boolean;
   isBlocked: boolean;
+  /** Duncit: business and short-name details, in the page already like the fields above. */
+  isBusiness?: boolean;
+  verifiedName?: string;
+  shortName?: string;
 }
 
 /** What {@link readLeanContacts} returns: the readable rows, and how many models threw instead. */
@@ -55,6 +59,10 @@ export async function readLeanContacts(): Promise<LeanContactRead> {
         userid: string;
         isMyContact: boolean;
         isBlocked: boolean;
+        isBusiness?: boolean;
+        isEnterprise?: boolean;
+        verifiedName?: string;
+        shortName?: string;
       };
     };
   };
@@ -78,6 +86,9 @@ export async function readLeanContacts(): Promise<LeanContactRead> {
         number: m.userid,
         isMyContact: m.isMyContact,
         isBlocked: m.isBlocked,
+        ...(m.isBusiness || m.isEnterprise ? { isBusiness: true } : {}),
+        ...(m.verifiedName ? { verifiedName: m.verifiedName } : {}),
+        ...(m.shortName ? { shortName: m.shortName } : {}),
       });
     } catch (error) {
       failed++;
@@ -88,6 +99,17 @@ export async function readLeanContacts(): Promise<LeanContactRead> {
     if ((i & 0xff) === 0xff) await new Promise(resolve => setTimeout(resolve));
   }
   return { rows, failed, firstError };
+}
+
+/** Duncit: the optional business details of a contact, each left out when WhatsApp Web holds none. */
+function businessDetail(
+  c: Pick<LeanContact, 'isBusiness' | 'verifiedName' | 'shortName'>,
+): Pick<Contact, 'isBusiness' | 'verifiedName' | 'shortName'> {
+  return {
+    ...(c.isBusiness ? { isBusiness: true } : {}),
+    ...(c.verifiedName ? { verifiedName: c.verifiedName } : {}),
+    ...(c.shortName ? { shortName: c.shortName } : {}),
+  };
 }
 
 /**
@@ -152,6 +174,7 @@ export class WwebjsContacts {
       number: parseWaId(id).kind === 'user' ? userPart(id) : c.number,
       isMyContact: c.isMyContact,
       isBlocked: c.isBlocked,
+      ...businessDetail(c as unknown as LeanContact),
     };
   }
 
@@ -174,6 +197,11 @@ export class WwebjsContacts {
               pushName: first.pushName ?? c.pushName,
               isMyContact: first.isMyContact || c.isMyContact,
               isBlocked: first.isBlocked || c.isBlocked,
+              ...businessDetail({
+                isBusiness: first.isBusiness || c.isBusiness,
+                verifiedName: first.verifiedName ?? c.verifiedName,
+                shortName: first.shortName ?? c.shortName,
+              }),
             }
           : c,
       );

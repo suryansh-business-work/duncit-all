@@ -22,12 +22,15 @@ interface ChatPreviewCardProps {
   onJoinClub?: () => Promise<void>;
   /** Changes when the viewer's access may have changed (a booking), so the card re-reads. */
   reloadKey?: string;
+  /** The pod is over: nobody can book into its chat, or write in it, any more. */
+  isExpired?: boolean;
 }
 
 /**
  * The chat at the bottom of a pod's or a club's details: everything said in the
  * room, newest at the bottom, readable by anyone signed in. A member opens the
- * room to post; a visitor is told what to do first. mWeb twin:
+ * room to post; a visitor is told what to do first, or that a past pod's chat
+ * is closed. mWeb twin:
  * components/chat-preview/ChatPreviewCard.
  */
 export function ChatPreviewCard({
@@ -36,6 +39,7 @@ export function ChatPreviewCard({
   onOpen,
   onJoinClub,
   reloadKey,
+  isExpired = false,
 }: Readonly<ChatPreviewCardProps>) {
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
@@ -44,7 +48,7 @@ export function ChatPreviewCard({
   // show what was said there without a manual refresh.
   useRefetchOnFocus(chat.retry, 'ChatPreview');
 
-  const action = chatPreviewAction(kind, !!chat.preview?.is_member);
+  const action = chatPreviewAction(kind, !!chat.preview?.is_member, isExpired);
   const lockedHint = kind === 'POD' ? t('mweb.chat.podChatLocked') : t('mweb.chatRoom.joinToChat');
 
   return (
@@ -82,7 +86,7 @@ export function ChatPreviewCard({
         ) : null}
       </XStack>
       <SurfaceCard gap={14}>
-        <ChatPreviewBody chat={chat} />
+        <ChatPreviewBody chat={chat} isExpired={isExpired} />
         {chat.preview && action === 'OPEN' ? (
           <DuncitButton
             testID="chat-preview-open"
@@ -92,7 +96,12 @@ export function ChatPreviewCard({
             onPress={onOpen}
           />
         ) : null}
-        {chat.preview && action !== 'OPEN' ? (
+        {chat.preview && action === 'POD_ENDED' ? (
+          <Text fontSize={13} color="$muted" textAlign="center" testID="chat-preview-ended">
+            {t('mweb.chat.podChatEnded')}
+          </Text>
+        ) : null}
+        {chat.preview && (action === 'JOIN_CLUB' || action === 'BOOK_POD') ? (
           <ChatPreviewJoin lockedHint={lockedHint} onJoinClub={onJoinClub} onJoined={chat.retry} />
         ) : null}
       </SurfaceCard>

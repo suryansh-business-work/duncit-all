@@ -46,11 +46,21 @@ export function sendTerms(window: MessagingWindow, byAutomation: boolean): SendT
 }
 
 /** The longest direct message each network takes, and the permission sending one needs. */
-export const DM_LIMIT: Readonly<Partial<Record<SocialPlatform, number>>> = { INSTAGRAM: 1000, FACEBOOK: 2000 };
+export const DM_LIMIT: Readonly<Partial<Record<SocialPlatform, number>>> = { INSTAGRAM: 1000, FACEBOOK: 2000, X: 10_000 };
 export const DM_PERMISSION: Readonly<Partial<Record<SocialPlatform, string>>> = {
   INSTAGRAM: 'instagram_manage_messages',
   FACEBOOK: 'pages_messaging',
+  X: 'dm.write',
 };
+
+/** The networks whose replies close a set time after the person last wrote — Meta's rule; X has none. */
+const WINDOWED = new Set<SocialPlatform>(['INSTAGRAM', 'FACEBOOK']);
+export const isWindowed = (platform: SocialPlatform): boolean => WINDOWED.has(platform);
+
+/** The window of a conversation on its network: Meta's, or always open on a network that has none (X). */
+export function windowOn(platform: SocialPlatform, lastInboundAt: Date | string | null | undefined, now = Date.now(), humanAgent = true): MessagingWindow {
+  return isWindowed(platform) ? messagingWindow(lastInboundAt, now, humanAgent) : { state: 'OPEN', closes_at: null };
+}
 
 /** The account's missing messaging permission, or null. A Facebook Login token always reports its scopes, so an empty list is a missing one. */
 export function missingDmPermission(account: { platform: SocialPlatform; scopes?: string[] | null }): string | null {

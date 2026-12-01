@@ -1,45 +1,35 @@
-import { useState } from 'react';
-import { Stack, Typography } from '@mui/material';
-import { ATTACHMENT_ACCEPT_ALL, AttachmentUploadField } from '@duncit/media-picker';
+import { Stack } from '@mui/material';
+import { fireAndForget } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { SectionCard } from '@duncit/ui';
-import { storeOfUrl } from '../../lib/media-url';
-import { graphqlUrl } from '../../runtime';
-import StoreResult from './StoreResult';
+import { uploadsLog } from '../../lib/logger';
+import type { KeepOptions } from './queries';
+import UploadDropZone from './UploadDropZone';
+import UploadQueue from './UploadQueue';
+import { useUploadQueue } from './useUploadQueue';
 
-/** Every kind a person may send from here: the support set, plus audio and archives. */
-const ANY_FILE = `${ATTACHMENT_ACCEPT_ALL},audio/*,.zip`;
-/** How many files one visit keeps on screen. */
-const MAX_FILES = 10;
+interface DeviceUploadCardProps {
+  folder: string;
+  keep: KeepOptions;
+}
 
 /**
- * Upload from this device into the chosen folder, through the shared streaming
- * uploader (@duncit/media-picker, direct strategy) — the same path every portal
- * uses, with the admin's caps for the Portals surface. Each file then shows the
- * store it landed in: ImageKit, or the VPS store for files over its ceiling.
+ * Upload from this device into the chosen folder and store: drop or choose any
+ * number of files, watch each go up, retry one that failed. The admin's caps
+ * for the Portals surface apply, like everywhere in the consoles.
  */
-export default function DeviceUploadCard({ folder }: Readonly<{ folder: string }>) {
+export default function DeviceUploadCard({ folder, keep }: Readonly<DeviceUploadCardProps>) {
   const { t } = useTranslation();
-  const [urls, setUrls] = useState<string[]>([]);
+  const queue = useUploadQueue();
   return (
     <SectionCard title={t('uploads.upload.deviceTitle')}>
-      <Stack spacing={1.5}>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('uploads.upload.deviceHint')}
-        </Typography>
-        <AttachmentUploadField
-          value={urls}
-          onChange={setUrls}
-          folder={folder}
-          strategy="direct"
-          accept={ANY_FILE}
-          max={MAX_FILES}
-          label={t('uploads.upload.deviceLabel')}
-          buttonLabel={t('uploads.upload.deviceButton')}
+      <Stack spacing={2}>
+        <UploadDropZone onFiles={(files) => fireAndForget(queue.add(files, folder, keep), uploadsLog, 'DeviceUploadCard', 'add')} />
+        <UploadQueue
+          items={queue.items}
+          onRetry={(item) => fireAndForget(queue.retry(item), uploadsLog, 'DeviceUploadCard', 'retry')}
+          onClear={queue.clearFinished}
         />
-        {urls.map((url) => (
-          <StoreResult key={url} url={url} store={storeOfUrl(url, graphqlUrl)} />
-        ))}
       </Stack>
     </SectionCard>
   );

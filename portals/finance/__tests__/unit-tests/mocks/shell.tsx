@@ -14,6 +14,9 @@ import { vi } from 'vitest';
 export { useTranslation } from '../../../../../packages/shell/src/i18n/useTranslation';
 export { fallbackT } from '../../../../../packages/shell/src/i18n/fallback';
 
+/** The real redirect: where an old bookmark is sent is what MovedToLoyalty is for. */
+export { MovedToConsole } from '../../../../../packages/shell/src/chrome/MovedToConsole';
+
 export const AppIcon = ({ name }: any) => <span data-testid="app-icon">{name}</span>;
 
 export const WelcomeDashboard = ({ name, tagline, children }: any) => (

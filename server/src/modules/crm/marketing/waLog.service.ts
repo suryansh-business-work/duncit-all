@@ -101,7 +101,8 @@ const CAMPAIGN_PROJECTION = {
   name: TEXT('$name'),
   reference: TEXT('$wa_campaign_name'),
   target: TEXT('$audience'),
-  status: '$status',
+  // The log has no word for a pause: it is still going.
+  status: { $cond: [{ $eq: ['$status', 'PAUSED'] }, 'SENDING', '$status'] },
   category: TEXT('$template_category'),
   recipient_count: NUMBER('$recipient_count'),
   sent_count: NUMBER('$sent_count'),
@@ -254,7 +255,8 @@ export const waLogService = {
     const kind = kindFilter(input);
 
     const campaignStages: BranchStage[] = [
-      { $match: buildTableFilter(input, CAMPAIGN_CONFIG) },
+      // A draft was never sent.
+      { $match: { $and: [{ status: { $ne: 'DRAFT' } }, buildTableFilter(input, CAMPAIGN_CONFIG)] } },
       { $project: CAMPAIGN_PROJECTION },
     ];
     const automaticStages: BranchStage[] = [

@@ -40,7 +40,8 @@ describe('adviseIssue: what the model is told', () => {
     answer({ summary: 's' });
     await adviseIssue(issue, 'u1');
 
-    expect(StoreReleaseIssueModel.find).toHaveBeenCalledWith({ store: 'APP_STORE', _id: { $ne: 'i1' } });
+    expect(StoreReleaseIssueModel.find).toHaveBeenCalledWith({ app: { $ne: 'CRM' }, store: 'APP_STORE', _id: { $ne: 'i1' } });
+    expect(getStoreListing).toHaveBeenCalledWith('DUNCIT', 'IOS');
     const data = sentData();
     expect(data).toMatchObject({ store: 'APP_STORE', kind: 'REJECTION', version: '1.2.0', reviewer_message: 'Guideline 4.3' });
     expect(data.listing).toEqual({
@@ -57,6 +58,14 @@ describe('adviseIssue: what the model is told', () => {
       task: 'platform.store_release_advice', detail: 'APP_STORE 1.2.0 (45)', json: true, temperature: 0.2, user_id: 'u1',
       messages: [{ role: 'system', content: 'prompt:tech.store_release_advice' }, { role: 'user', content: 'prompt:tech.store_release_advice.user' }],
     }));
+  });
+
+  it('reads the Android listing of the issue’s own application for a Play issue', async () => {
+    arrange();
+    answer({ summary: 's' });
+    await adviseIssue({ ...(issue as object), app: 'CRM', store: 'GOOGLE_PLAY' } as never);
+    expect(getStoreListing).toHaveBeenCalledWith('CRM', 'ANDROID');
+    expect(StoreReleaseIssueModel.find).toHaveBeenCalledWith({ app: 'CRM', store: 'GOOGLE_PLAY', _id: { $ne: 'i1' } });
   });
 
   it('reports demo_account_provided false when either credential is missing', async () => {

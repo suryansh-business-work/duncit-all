@@ -179,6 +179,11 @@ export const PotentialPodEarningsDocument = gql(`
       viability_reason
       minimum_viable_ticket_price
       venue_min_business
+      commission_saving
+      commission_offers {
+        offer_id
+        name
+      }
       minimum {
         total_spots
         waterfall {

@@ -76,6 +76,8 @@ const scheduledPostSchema = new Schema(
     reel_project_id: { type: String, default: '', index: true },
     /** The pod a Pod promotion made this post for; its tracking figures read back through it. */
     pod_id: { type: String, default: '', index: true },
+    /** The social campaign this post belongs to; its links are that campaign's, and its figures read back through it. */
+    campaign_id: { type: String, default: '', index: true },
     /** Instagram usernames invited as collaborators (Instagram only, at most 3). */
     collaborators: { type: [String], default: [] },
     /** FEED, REEL or STORY; absent on posts written before post types, which are feed posts. */
@@ -99,6 +101,8 @@ const scheduledPostSchema = new Schema(
 scheduledPostSchema.index({ status: 1, scheduled_at: 1 });
 // The dashboard and Marketing › Analytics count what went out in a window.
 scheduledPostSchema.index({ status: 1, published_at: -1 });
+// Social campaigns follow whichever of their posts changed last, every minute.
+scheduledPostSchema.index({ updated_at: -1 });
 
 /** An AI-suggested post, kept so the team can pick it up later — Buffer's Ideas board. */
 const ideaSchema = new Schema(

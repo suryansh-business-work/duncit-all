@@ -27,7 +27,7 @@ export default function ChatPage() {
   const busy = chat.sending || chat.streaming;
 
   const send = (input: Parameters<typeof chat.send>[0]) =>
-    chat.send({ model: settings.model, environment: settings.environment, sources: settings.sources, ...input }).catch((err) => notifyError(parseApiError(err, t('intel.chat.sendFailed'))));
+    chat.send({ model: settings.model, effort: settings.effort, environment: settings.environment, sources: settings.sources, ...input }).catch((err) => notifyError(parseApiError(err, t('intel.chat.sendFailed'))));
   const streamingId = chat.messages.find((m) => m.status === 'STREAMING')?.id;
   const empty = !conversationId && !chat.pendingText;
 
@@ -68,6 +68,8 @@ export default function ChatPage() {
             settings={settings}
             onSettings={change}
             models={boot?.models ?? []}
+            defaultModel={boot?.default_model ?? ''}
+            deepThinkModel={boot?.deep_think_model ?? ''}
             environments={boot?.me.environments ?? ['STAGING']}
             allowedSources={boot?.me.sources ?? []}
             busy={chat.sending}

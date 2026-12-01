@@ -51,9 +51,11 @@ map $http_origin $cors_allow_credentials {
 # VPS media store (/media/ below): files open inline, except types a browser
 # would run as a page on this origin (HTML, SVG, XML, JS) — those download.
 # An <img src="….svg"> still renders: Content-Disposition only affects navigation.
-map $uri $vps_media_disposition {
+# ?download=1 (the Uploads console's Download button) saves any of them.
+map "$arg_download$uri" $vps_media_disposition {
     default                                   "inline";
     "~*\.(html?|xhtml|svgz?|xml|m?js)$"       "attachment";
+    "~^1/"                                    "attachment";
 }
 
 server {

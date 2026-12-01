@@ -25,6 +25,8 @@ interface ToolBase {
   category: McpCategoryKey;
   /** Further categories it is offered under — a member's own reads filed under a console (catalog/self-service.ts). */
   alsoIn?: readonly McpCategoryKey[];
+  /** Further connectors that list it, because their console sends the same operation (catalog/connector-shared.ts). */
+  alsoOn?: readonly string[];
   kind: ToolKind;
   risk: ToolRisk;
   /** Refuses to run until `mcp_confirm: true` says the person agreed. */
@@ -62,6 +64,8 @@ export interface CuratedTool extends ToolBase {
   listedOn: readonly string[];
   /** When the derived MCP annotations would mislead (a tool that calls other tools). */
   annotations?: ToolAnnotationOverrides;
+  /** Sent as the tool's `_meta`: hints one AI client understands and the others ignore. */
+  meta?: Readonly<Record<string, unknown>>;
   /** Validates its own arguments (meta parameters already removed), then does the work. */
   run(context: ToolContext, args: Record<string, unknown>): Promise<unknown>;
 }

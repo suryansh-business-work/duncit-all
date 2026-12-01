@@ -1,10 +1,13 @@
+import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { MAIL_PREFERENCE_CATEGORIES, OPTIONAL_MAIL_CATEGORIES } from './mailPreference.categories';
-import { MailPreferenceEventModel, MailPreferenceModel } from './mailPreference.model';
+import { MailPreferenceEventModel, MailPreferenceModel, type IMailPreferenceEvent } from './mailPreference.model';
+import { mailPreferenceService } from './mailPreference.service';
+import { REF_CAMPAIGN, parsePreferenceRef } from './preferenceChange';
 
 /**
- * What the opt-out log says, for the Marketing portal.
+ * What the opt-out log says, for the Communications portal.
  *
  * Two different questions, and they need two different sources. "How many people
  * are unreachable right now" is the state — the preference documents. "What
@@ -22,12 +25,16 @@ const MAIL_PREFERENCE_LOG_CONFIG: TableEntityConfig = {
     category: 'category',
     enabled: 'enabled',
     source: 'source',
+    trigger: 'trigger',
+    reason: 'reason',
     created_at: 'created_at',
   },
   filterFields: {
     category: { type: 'enum' },
     enabled: { type: 'boolean' },
     source: { type: 'string' },
+    trigger: { type: 'enum' },
+    reason: { type: 'enum' },
     email: { type: 'string' },
     created_at: { type: 'date' },
   },
@@ -59,6 +66,57 @@ async function currentByCategory(): Promise<Map<string, number>> {
     { $group: { _id: '$opted_out', count: { $sum: 1 } } },
   ]);
   return new Map(rows.map((row) => [row._id, row.count]));
+}
+
+/** How many of one person's changes their details list. */
+const HISTORY_LIMIT = 100;
+
+type EventDoc = Pick<
+  IMailPreferenceEvent,
+  'email' | 'user_id' | 'category' | 'enabled' | 'source' | 'source_detail' | 'trigger' | 'reason' | 'reason_at' | 'ref' | 'created_at'
+> & { _id: unknown };
+
+/**
+ * What each ref on this page is called: the campaign's or the template's name.
+ * A message that was deleted since keeps its id, which still says it was one.
+ */
+async function refNames(refs: readonly (string | null | undefined)[]): Promise<Map<string, string>> {
+  const parsed = [...new Set(refs)].map((ref) => [ref ?? '', parsePreferenceRef(ref)] as const);
+  const ids = (kind: string) => parsed.flatMap(([, ref]) => (ref?.kind === kind ? [ref.id] : []));
+  const campaigns = ids(REF_CAMPAIGN);
+  if (campaigns.length === 0) return new Map();
+  // Late, like every read from content into marketing: the campaign service reads the email stack.
+  const { MarketingCampaignModel } = await import('@modules/crm/marketing/marketing.model');
+  const rows = await MarketingCampaignModel.find({ campaign_id: { $in: campaigns } }).select('campaign_id name').lean();
+  return new Map(rows.map((row) => [`${REF_CAMPAIGN}:${row.campaign_id}`, row.name]));
+}
+
+/** Event rows as the API returns them, each with its person and its message named. */
+async function toLogs(docs: readonly EventDoc[]) {
+  const [names, refs] = await Promise.all([
+    namesFor(docs.map((doc) => (doc.user_id ? String(doc.user_id) : '')).filter(Boolean)),
+    refNames(docs.map((doc) => doc.ref)),
+  ]);
+  return docs.map((doc) => {
+    const ref = parsePreferenceRef(doc.ref);
+    return {
+      id: String(doc._id),
+      email: doc.email,
+      user_id: doc.user_id ? String(doc.user_id) : null,
+      user_name: names.get(String(doc.user_id)) ?? '',
+      category: doc.category,
+      enabled: doc.enabled,
+      source: doc.source,
+      source_detail: doc.source_detail ?? '',
+      trigger: doc.trigger ?? '',
+      reason: doc.reason ?? '',
+      reason_at: doc.reason_at?.toISOString() ?? null,
+      ref_kind: ref?.kind ?? '',
+      ref_id: ref?.id ?? '',
+      ref_name: refs.get(doc.ref ?? '') ?? ref?.id ?? '',
+      created_at: doc.created_at?.toISOString() ?? null,
+    };
+  });
 }
 
 /** The name behind each address on this page, so the table reads as people. */
@@ -129,30 +187,31 @@ export const mailPreferenceAnalytics = {
 
   /** Every change anyone has ever made, newest first. */
   async logsTable(input?: TableQueryInput | null) {
-    const { docs, total, page, page_size } = await runTableQuery(
+    const { docs, total, page, page_size } = await runTableQuery<EventDoc>(
       MailPreferenceEventModel,
       {},
       input,
       MAIL_PREFERENCE_LOG_CONFIG
     );
-    const names = await namesFor(
-      docs.map((doc: any) => (doc.user_id ? String(doc.user_id) : '')).filter(Boolean)
-    );
-    return {
-      rows: docs.map((doc: any) => ({
-        id: String(doc._id),
-        email: doc.email,
-        user_id: doc.user_id ? String(doc.user_id) : null,
-        user_name: names.get(String(doc.user_id)) ?? '',
-        category: doc.category,
-        enabled: doc.enabled,
-        source: doc.source,
-        source_detail: doc.source_detail ?? '',
-        created_at: doc.created_at?.toISOString() ?? null,
-      })),
-      total,
-      page,
-      page_size,
-    };
+    return { rows: await toLogs(docs), total, page, page_size };
+  },
+
+  /**
+   * One change in full: the row itself, what that person receives today, and
+   * every other change they ever made. Null when the row is gone.
+   */
+  async logDetail(id: string) {
+    if (!Types.ObjectId.isValid(id)) return null;
+    const doc = await MailPreferenceEventModel.findById(id).lean<EventDoc>();
+    if (!doc) return null;
+    const [preference, history] = await Promise.all([
+      mailPreferenceService.forEmail(doc.email),
+      MailPreferenceEventModel.find({ email: doc.email })
+        .sort({ created_at: -1, _id: -1 })
+        .limit(HISTORY_LIMIT)
+        .lean<EventDoc[]>(),
+    ]);
+    const [log] = await toLogs([doc]);
+    return { log, preference, history: await toLogs(history) };
   },
 };

@@ -22,7 +22,7 @@ interface Props {
 
 /** Per-pod offer codes — server-paged list of global + pod-scoped coupons, with
  * create/edit/delete locked to this pod. The table and the dialog are the ones
- * the Marketing portal's /coupons page renders, from @duncit/coupons (rule 40);
+ * the Loyalty portal's /coupons page renders, from @duncit/coupons (rule 40);
  * only the pod filter and the locked pod are this page's own. */
 export default function PodCouponsSection({ podId, podTitle }: Readonly<Props>) {
   const { t } = useTranslation();

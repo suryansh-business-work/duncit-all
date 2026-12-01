@@ -20,7 +20,7 @@ beforeEach(() => {
 describe('listPlayReleases', () => {
   it('reads the tracks inside an edit and throws the edit away afterwards', async () => {
     (call as jest.Mock).mockResolvedValue({ tracks: [] });
-    await expect(listPlayReleases(cfg)).resolves.toEqual({ packageName: 'com.duncit.app', url: 'https://play.google.com/console/', rows: [] });
+    await expect(listPlayReleases(cfg)).resolves.toEqual({ packageName: 'com.duncit.app', url: 'https://play.google.com/console/', rows: [], tracks: [] });
     expect(playAccessToken).toHaveBeenCalledWith(cfg.account);
     expect(openEdit).toHaveBeenCalledWith('tok', 'com.duncit.app');
     expect(call).toHaveBeenCalledWith('https://play.api/apps/com.duncit.app/edits/edit1/tracks', { headers: { Authorization: 'Bearer tok' } });

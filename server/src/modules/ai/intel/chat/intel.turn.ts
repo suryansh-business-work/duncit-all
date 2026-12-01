@@ -6,15 +6,16 @@ import type { IntelActor } from '../access/intel.access';
 import { writeAudit } from '../audit/intelAudit.service';
 import type { IntelHttp } from '../connectors/mcp/mcp.builtin';
 import { INTEL_LIMITS } from '../intel.constants';
+import { pickModel } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
-import { buildTurnContext, pickModel } from './intel.context';
+import { buildTurnContext } from './intel.context';
 import { resolveAttachments } from './intel.attachments';
 import { allowMinute, underDailyCap } from './intel.limits';
 import { runLoop, usedCitations } from './intel.loop';
 import { emitIntel, intelTurns } from './intel.stream';
 import { generateTitle } from './intel.title';
 import { IntelConversationModel, IntelMessageModel, type IIntelConversation } from './intelChat.models';
-import { intelConversations, sanitizeEnvironment, sanitizeSources } from './intelConversation.service';
+import { intelConversations, sanitizeEffort, sanitizeEnvironment, sanitizeSources } from './intelConversation.service';
 
 /**
  * Starting a turn: checks (length, injection guard, rate limits, access),
@@ -26,6 +27,8 @@ export interface SendInput {
   conversation_id?: string | null;
   message?: string | null;
   model?: string | null;
+  /** The reasoning effort for this conversation; '' leaves it to the model's own setting. */
+  effort?: string | null;
   environment?: string | null;
   sources?: string[] | null;
   /** Edit this earlier user message and answer again from there. */
@@ -55,13 +58,14 @@ async function checks(actor: IntelActor, text: string) {
 async function resolveConversation(actor: IntelActor, input: SendInput, settings: Awaited<ReturnType<typeof intelSettingsService.get>>): Promise<IIntelConversation> {
   if (!input.conversation_id) {
     return intelConversations.create(actor.user.id, {
-      model: pickModel(input.model ?? '', settings),
+      model: await pickModel(input.model ?? '', settings),
+      effort: sanitizeEffort(input.effort),
       environment: sanitizeEnvironment(input.environment, settings.general.default_environment),
       sources: sanitizeSources(input.sources),
     });
   }
   const current = await intelConversations.own(actor.user.id, input.conversation_id);
-  await intelConversations.update(actor.user.id, input.conversation_id, { model: input.model ? pickModel(input.model, settings) : null, environment: input.environment, sources: input.sources });
+  await intelConversations.update(actor.user.id, input.conversation_id, { model: input.model ? await pickModel(input.model, settings) : null, effort: input.effort, environment: input.environment, sources: input.sources });
   return (await IntelConversationModel.findById(current._id).lean()) ?? current;
 }
 

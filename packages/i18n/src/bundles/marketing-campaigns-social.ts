@@ -1,0 +1,190 @@
+import type { NestedCatalogue } from '../catalogue';
+
+/**
+ * Marketing › Campaigns › Socials: what only a campaign of posts on a network
+ * says. Everything the channels share is in `marketing-campaigns.ts`, and what
+ * the composer and the calendar say of a post is `marketing.social.*`.
+ *
+ * Where a key has `.one` and `.other`, the count picks one of them and `{n}` is
+ * the number as the reader's language writes it.
+ */
+export const MARKETING_CAMPAIGNS_SOCIAL_BUNDLE: NestedCatalogue = {
+  marketing: {
+    campaigns: {
+      social: {
+        partOf: 'Campaign: {name}',
+        accounts: {
+          text: 'Every post goes to each account you pick.',
+          followers: {
+            one: '{n} follower',
+            other: '{n} followers',
+          },
+          noneBody: 'Connect {network} first. What you write here can be kept as a draft until then.',
+          open: 'Open Social Accounts (opens in a new tab)',
+          expired: 'Its access has expired, so nothing can be posted to it. Reconnect it, then check again.',
+          syncFailed: 'It could not be read the last time. Posts can still go out.',
+          gone: {
+            one: 'One account of this campaign is not connected any more.',
+            other: '{n} accounts of this campaign are not connected any more.',
+          },
+          takeOut: 'Take out',
+          tooMany: 'Pick at most {max} accounts',
+          unusable: 'Reconnect or take out the accounts that cannot be posted to',
+        },
+        goal: {
+          label: 'Goal',
+          hint: 'What it should bring in, such as more bookings in Pune. Up to {max} characters.',
+        },
+        posts: {
+          text: 'Up to {max}. Each goes out with the campaign, or at a time of its own.',
+          tracked: 'Every link in a post becomes a short link of this campaign when it goes out, so you see who followed it and what they booked.',
+          textHint: 'Links become tracked short links when it goes out.',
+          none: 'No posts yet',
+          noneBody: 'Write one, or start from an idea, a reel or a pod.',
+          required: 'Write at least one post',
+          tooMany: 'A campaign takes at most {max} posts',
+          unfinished: 'Finish the posts that are not ready first',
+          number: 'Post {n}',
+          ready: 'Ready',
+          notReady: 'Not ready',
+          withCampaign: 'Goes out with the campaign',
+          links: {
+            one: '{n} tracked link',
+            other: '{n} tracked links',
+          },
+          addReel: 'Add the video you exported from Reel Studio',
+          actionsOf: 'Actions for post {n}',
+          editOf: 'Edit post {n}',
+          duplicateOf: 'Duplicate post {n}',
+          earlierOf: 'Move post {n} up',
+          laterOf: 'Move post {n} down',
+          removeOf: 'Remove post {n}',
+          remove: 'Remove',
+          removeTitle: 'Remove post {n}?',
+          removeText: 'What is written in it is lost. This cannot be undone.',
+          added: 'Post {n} added.',
+          changed: 'Post {n} changed.',
+          duplicated: 'Copied as post {n}. The copy goes out with the campaign.',
+          moved: 'Moved to place {n} of {total}.',
+          removed: 'Post {n} removed.',
+          ownTime: 'Its own date and time',
+          ownTimeHint: 'Leave it empty to go out with the campaign.',
+          keep: 'Keep post',
+        },
+        source: {
+          idea: 'From an idea',
+          reel: 'From a reel',
+          pod: 'From a pod',
+          pickIdea: 'Start from an idea',
+          ideaText: 'Its caption and hashtags are taken over. You can change everything before you keep it.',
+          noIdeas: 'No new ideas',
+          noIdeasBody: 'Generate some in Social Accounts, on the Ideas tab.',
+          pickReel: 'Start from a reel',
+          reelText: 'What was written for it is taken over. Export the video in Reel Studio and add it yourself.',
+          reels: 'Reels',
+          noReels: 'No reels yet',
+          pickPod: 'Start from a pod',
+          podText: 'Its banners and caption are made when you pick it, which can take a few seconds. This does not promote the pod.',
+          gone: 'That could not be read. Pick it again, or pick another one.',
+        },
+        review: {
+          postsOut: 'Posts on all accounts',
+          links: 'Tracked links',
+        },
+        approval: {
+          title: 'Approval',
+          hint: 'A manager says yes to each post before it goes out.',
+          always: 'A manager says yes to each of your posts before it goes out.',
+        },
+        launch: {
+          nowTitle: {
+            one: 'Publish {n} post now?',
+            other: 'Publish {n} posts now?',
+          },
+          nowText: '“{name}” goes out now on {accounts}. A post with a time of its own waits for it.',
+          laterTitle: {
+            one: 'Schedule {n} post?',
+            other: 'Schedule {n} posts?',
+          },
+          laterText: '“{name}” goes out on {accounts}. The first post goes out on {time}.',
+          approvalTitle: {
+            one: 'Send {n} post for approval?',
+            other: 'Send {n} posts for approval?',
+          },
+          approvalText: 'Nothing of “{name}” goes out before a manager says yes.',
+          draftNeeds: 'A draft needs a name.',
+        },
+        content: {
+          failed: 'Some posts did not go out everywhere. Each says why.',
+        },
+        read: {
+          title: 'What {network} says',
+          last: 'Read {time}.',
+          never: 'Not read yet.',
+          next: 'Next read {time}.',
+          soon: 'Read again in a few minutes.',
+          over: 'Its posts are too old to be read again.',
+          reading: 'Being read now.',
+          fresh: 'Read less than a minute ago. Wait a moment before you ask again.',
+          refresh: 'Refresh now',
+          done: 'The latest figures are in.',
+          failed: 'The figures could not be read.',
+        },
+        figure: {
+          none: 'Not available',
+          partly: 'From {n} of {total} posts',
+          rateHint: 'Engagement out of reach, or out of views where there is no reach',
+        },
+        metric: {
+          reachHint: 'People who saw a post, once for each post they saw',
+          engagementHint: 'Likes, comments, shares and saves together',
+          saves: 'Saves',
+          linkClicksHint: 'As the network counts them',
+          postClicks: 'Post clicks',
+          postClicksHint: 'Clicks anywhere on a post',
+          profileVisits: 'Profile visits',
+          profileVisitsHint: 'Visits that came from a post',
+          follows: 'New followers',
+          followsHint: 'People who followed from a post',
+          videoViews: 'Video views',
+          videoViewsHint: 'How often its videos were played',
+          watchTime: 'Watch time',
+          watchTimeHint: 'How long its videos were watched in all',
+          averageWatch: 'Average watch time',
+          averageWatchHint: 'How long a video was watched each time',
+        },
+        trend: {
+          seen: 'Views and reach by day',
+          seenHelp: 'What each day added, in the admin’s time zone. Somebody who saw two posts is in the reach of both.',
+          did: 'Engagement and link clicks by day',
+          didHelp: 'What each day added. Engagement is the network’s figure. Clicks on the campaign’s own links are counted by Duncit.',
+          followersHelp: 'Followers of the campaign’s accounts together.',
+          days: 'Day by day',
+        },
+        account: {
+          text: 'Followers now and when the campaign started, and what each account did since.',
+          atLaunch: 'At launch',
+          gained: 'Gained',
+          gone: 'Not connected any more',
+        },
+        link: {
+          peopleHint: 'Different people who followed its links',
+          conversionsHint: 'Sign-ups, bookings and other payments',
+          signups: 'Sign-ups',
+          podViews: 'Pod views',
+          checkouts: 'Checkouts',
+        },
+        sentiment: {
+          none: 'No comments read yet',
+          rest: 'Flagged: {flagged}. Not read yet: {pending}.',
+        },
+        fix: {
+          title: 'What to fix on {network}',
+          accounts: 'Accounts: {names}',
+          tech: 'In the Tech portal it is under Environment Variables, {category}.',
+          openAccounts: 'Open Social Accounts',
+        },
+      },
+    },
+  },
+};

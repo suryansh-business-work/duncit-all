@@ -88,7 +88,11 @@ async function assertRentingOpen(pod: RentalPod): Promise<void> {
   if (pod.pod_mode === 'VIRTUAL' || !pod.venue_id) bad('This pod has no venue to rent items from');
   const start = pod.pod_date_time ? new Date(pod.pod_date_time).getTime() : Number.NaN;
   if (!Number.isNaN(start) && start - settings.booking_cutoff_hours * HOUR_MS <= Date.now()) {
-    bad(`Renting for this pod closed ${settings.booking_cutoff_hours} hours before it starts`);
+    bad(
+      settings.booking_cutoff_hours > 0
+        ? `Renting for this pod closed ${settings.booking_cutoff_hours} hours before it starts`
+        : 'Renting closes when the pod starts'
+    );
   }
 }
 

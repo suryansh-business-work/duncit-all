@@ -17,13 +17,16 @@ export const CHAT_PREVIEW_PAGE = 50;
  * What the card's button does:
  *  - OPEN       a member opens the full room to post;
  *  - JOIN_CLUB  a club visitor joins (follows) the club, which is joining its room;
- *  - BOOK_POD   a pod visitor must book a spot first — the card says so.
+ *  - BOOK_POD   a pod visitor must book a spot first — the card says so;
+ *  - POD_ENDED  a visitor of a pod that is over: there is no spot left to book
+ *               and no chat left to join, so the card has no button at all.
  */
-export type ChatPreviewAction = 'OPEN' | 'JOIN_CLUB' | 'BOOK_POD';
+export type ChatPreviewAction = 'OPEN' | 'JOIN_CLUB' | 'BOOK_POD' | 'POD_ENDED';
 
-export function chatPreviewAction(kind: ChatPreviewKind, isMember: boolean): ChatPreviewAction {
+export function chatPreviewAction(kind: ChatPreviewKind, isMember: boolean, podExpired = false): ChatPreviewAction {
   if (isMember) return 'OPEN';
-  return kind === 'CLUB' ? 'JOIN_CLUB' : 'BOOK_POD';
+  if (kind === 'CLUB') return 'JOIN_CLUB';
+  return podExpired ? 'POD_ENDED' : 'BOOK_POD';
 }
 
 /** mWeb's room for a pod or a club — both keyed by the document id. */

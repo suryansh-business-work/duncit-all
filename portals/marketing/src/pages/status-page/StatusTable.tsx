@@ -163,7 +163,7 @@ export default function StatusTable({
 
   return (
     <DuncitTable<OfficialStatusRow>
-      ariaLabel={t('shell.nav.status')}
+      ariaLabel={t('shell.nav.customStatus')}
       tableId="marketing-official-statuses"
       columns={columns}
       fetchRows={fetchRows}

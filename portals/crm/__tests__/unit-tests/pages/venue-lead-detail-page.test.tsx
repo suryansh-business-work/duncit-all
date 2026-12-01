@@ -255,12 +255,13 @@ describe('VenueLeadDetailPage', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/venue-leads\/venue-1$/);
   });
 
-  it('switches to the survey, website, reminders, linked hosts and communications tabs through the URL', async () => {
+  it('switches to the survey, website, reminders, linked hosts, communications and chats tabs through the URL', async () => {
     renderPage(venueLead());
     await heading();
 
     expect(screen.getByTestId('lead-tab-linked-hosts')).toHaveTextContent('Linked Hosts (0)');
-    for (const value of ['survey', 'website', 'reminders', 'linked-hosts', 'communications']) {
+    expect(screen.getAllByRole('tab').at(-1)).toHaveTextContent('Chats');
+    for (const value of ['survey', 'website', 'reminders', 'linked-hosts', 'communications', 'chats']) {
       expect(openTab(value)).toBeInTheDocument();
       expect(screen.getByTestId(`lead-tab-${value}`)).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByTestId('location')).toHaveTextContent(`tab=${value}`);

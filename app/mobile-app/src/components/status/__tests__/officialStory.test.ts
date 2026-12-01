@@ -73,6 +73,17 @@ describe('buildOfficialStory', () => {
     ]);
   });
 
+  it('says which campaign shows a slide, and nothing for one made on its own', () => {
+    const result = buildOfficialStory(
+      [
+        { ...videoStatus, campaign_id: 'c1' },
+        { ...imageStatus, campaign_id: null },
+      ],
+      'Duncit',
+    );
+    expect(result?.slides.map((slide) => slide.campaignId)).toEqual(['c1', undefined]);
+  });
+
   it('falls back to no photo when every live status is a video', () => {
     const result = buildOfficialStory([videoStatus], 'Duncit');
     expect(result?.photo).toBeNull();

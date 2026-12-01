@@ -61,7 +61,10 @@ const mount = (over: Record<string, unknown> = {}) => {
       open
       busy={false}
       names={[]}
-      audienceLists={[{ id: 'L1', name: 'VIP', member_count: 1200 } as never]}
+      audienceLists={[
+        { id: 'L1', name: 'VIP', kind: 'IN_APP', member_count: 1200 },
+        { id: 'L2', name: 'Pune venues', kind: 'CRM', member_count: 40 },
+      ]}
       variables={[{ name: 'first_name' } as never]}
       {...h}
       {...over}
@@ -145,6 +148,15 @@ describe('WaCampaignForm', () => {
     await pick(/Send to/, 'Saved audience list');
     fireEvent.mouseDown(screen.getByRole('combobox', { name: /Saved audience list/ }));
     expect(await screen.findByRole('option', { name: 'VIP · 1,200' })).toBeInTheDocument();
+    // A list of CRM leads is offered too, and says that is what it holds.
+    expect(screen.getByRole('option', { name: 'Pune venues · 40 leads' })).toBeInTheDocument();
+  });
+
+  it('sends to the CRM list that was picked', async () => {
+    mount();
+    await pick(/Send to/, 'Saved audience list');
+    await pick(/Saved audience list/, 'Pune venues · 40 leads');
+    expect(screen.getByRole('combobox', { name: /Saved audience list/ })).toHaveTextContent('Pune venues · 40 leads');
   });
 
   it('offers a repeat only for a saved audience list', async () => {
@@ -158,7 +170,7 @@ describe('WaCampaignForm', () => {
     mount({ audienceLists: [] });
     await pick(/Send to/, 'Saved audience list');
     fireEvent.mouseDown(screen.getByRole('combobox', { name: /Saved audience list/ }));
-    expect(await screen.findByText(/No saved lists yet/)).toBeInTheDocument();
+    expect(await screen.findByText('No saved lists yet — create one under Audiences')).toBeInTheDocument();
   });
 
   it('says so when there are no campaign names at all', async () => {

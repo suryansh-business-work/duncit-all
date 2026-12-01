@@ -260,11 +260,46 @@ describe('PodCommercePreview', () => {
     expect(screen.getByTestId('detail-viewonly')).toHaveTextContent('true');
   });
 
-  it('stays interactive for a booked/expired viewer (add-to-cart works in any pod state)', () => {
+  it('stays interactive for a booked viewer until the pod is over', () => {
     // products_enabled defaults to true → the shop is open regardless of membership.
     const { onSelectionChange } = renderPreview({ selectedProducts: {} });
     fireEvent.click(screen.getByRole('button', { name: 'Add Mug' }));
     expect(onSelectionChange).toHaveBeenCalledWith({ p1: 1 });
     expect(screen.getByTestId('detail-viewonly')).toHaveTextContent('false');
+  });
+
+  describe('once the pod is over', () => {
+    it('becomes a read-only "What was on offer": names and prices, nothing to buy', () => {
+      renderPreview({ isExpired: true });
+      expect(screen.getByTestId('pod-shop-header')).toHaveTextContent('What was on offer');
+      expect(screen.queryByText('Pod Shop')).not.toBeInTheDocument();
+      expect(screen.getByText('Mug')).toBeInTheDocument();
+      expect(screen.getByText('₹100')).toBeInTheDocument();
+      expect(screen.getByText('₹40')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Add Mug' })).not.toBeInTheDocument();
+      // The details are still worth reading, but only to read.
+      expect(screen.getByTestId('pod-shop-info-p1')).toBeInTheDocument();
+      expect(screen.getByTestId('detail-viewonly')).toHaveTextContent('true');
+    });
+
+    it('drops the stock counts, the Available chip and the selected total', () => {
+      renderPreview({ isExpired: true });
+      expect(screen.queryByText(/Available/)).not.toBeInTheDocument();
+      expect(screen.queryByTestId('pod-shop-total')).not.toBeInTheDocument();
+      expect(screen.queryByText('Selected product total')).not.toBeInTheDocument();
+    });
+
+    it('prices one of each, even when the cart still holds some', () => {
+      renderPreview({ isExpired: true, selectedProducts: { p1: 3 } });
+      expect(screen.getByText('₹100')).toBeInTheDocument();
+      expect(screen.queryByText('+₹300')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Remove one Mug' })).not.toBeInTheDocument();
+    });
+
+    it('does not call a past pod’s shop "currently closed"', () => {
+      renderPreview({ isExpired: true, pod: makePod({ products_enabled: false }) });
+      expect(screen.queryByTestId('pod-shop-closed-note')).not.toBeInTheDocument();
+      expect(screen.queryByText('Closed')).not.toBeInTheDocument();
+    });
   });
 });

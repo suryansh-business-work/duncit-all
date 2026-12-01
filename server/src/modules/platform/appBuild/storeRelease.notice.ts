@@ -6,6 +6,8 @@ import { reportCopy, type ReportCopy } from '@modules/platform/analytics/mail/an
 import { getUrlConfigs } from '@config/url-configs';
 import { appDate, appTime } from '@utils/app-time';
 import { clip, escapeMrkdwn } from '@utils/slack-blocks';
+import { appLabel, appOf } from './appBuild.apps';
+import { MOBILE_APPS } from './appRegistry';
 import type { IStoreReleaseIssue, IStoreReleaseSettings, ReleaseStore } from './storeRelease.model';
 
 /**
@@ -21,7 +23,10 @@ import type { IStoreReleaseIssue, IStoreReleaseSettings, ReleaseStore } from './
 
 export type NoticeMode = 'NEW' | 'REMINDER';
 
-const RELEASES_PATH = '/app-builds/releases';
+/** The app's own Releases tab for the store the issue is on. */
+const releasesPath = (issue: IStoreReleaseIssue): string =>
+  `/mobile-apps/${MOBILE_APPS[appOf(issue.app)].slug}/${issue.store === 'APP_STORE' ? 'ios' : 'android'}/releases`;
+
 const HOUR_MS = 3_600_000;
 
 const STORE_KEY: Record<ReleaseStore, string> = {
@@ -75,7 +80,8 @@ function adviceHtml(issue: IStoreReleaseIssue, copy: ReportCopy): string {
 function noticeVars(issue: IStoreReleaseIssue, copy: ReportCopy, releasesUrl: string) {
   const detected = issue.detected_at;
   return {
-    store_label: copy.t(STORE_KEY[issue.store]),
+    // The member app reads as it always has; Duncit CRM names itself first.
+    store_label: `${appLabel(issue.app)}${copy.t(STORE_KEY[issue.store])}`,
     version: issue.version || '—',
     build_number: issue.build_number || '—',
     state_label: humanState(issue.state),
@@ -140,7 +146,7 @@ export async function notifyIssue(
   settings: IStoreReleaseSettings,
   mode: NoticeMode
 ): Promise<void> {
-  const releasesUrl = `${(await getUrlConfigs()).techUrl}${RELEASES_PATH}`;
+  const releasesUrl = `${(await getUrlConfigs()).techUrl}${releasesPath(issue)}`;
   const sends = settings.mail_to.map((to) => mailOne(to, issue, mode, releasesUrl));
   if (settings.slack_channel) sends.push(postSlack(settings.slack_channel, issue, mode, releasesUrl));
   const results = await Promise.allSettled(sends);

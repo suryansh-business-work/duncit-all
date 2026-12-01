@@ -88,7 +88,7 @@ describe('actionForResult', () => {
 
 describe('reviewImageWithAi', () => {
   it('records the verdict, the derived action and the model that actually ran', async () => {
-    mockOpenaiChat.mockResolvedValue(ok('{"risk":"MEDIUM","summary":"borderline"}'));
+    mockOpenaiChat.mockResolvedValue({ ...ok('{"risk":"MEDIUM","summary":"borderline"}'), model: 'gpt-6-luna' });
     const log = makeLog();
 
     await reviewImageWithAi(log);
@@ -97,8 +97,8 @@ describe('reviewImageWithAi', () => {
     expect(log.status).toBe('COMPLETED');
     expect(log.summary).toBe('borderline');
     expect(log.action).toBe('FLAGGED');
-    // The row reports the library's model, not the module default.
-    expect(log.ai_model).toBe('gpt-4o-mini-tuned');
+    // What the funnel ran it on, which is the Tech portal default when the prompt's own model is off.
+    expect(log.ai_model).toBe('gpt-6-luna');
     expect(log.checked_at).toBeInstanceOf(Date);
     expect(typeof log.duration_ms).toBe('number');
     expect(log.save).toHaveBeenCalledTimes(1);

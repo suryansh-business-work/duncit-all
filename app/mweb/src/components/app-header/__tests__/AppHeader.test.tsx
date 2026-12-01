@@ -187,11 +187,15 @@ function seedCart(quantity: number) {
   localStorage.setItem('mweb_cart_lines', JSON.stringify([line]));
 }
 
-function renderHeader(props: Partial<typeof baseProps> & { minimal?: boolean } = {}, mocks: any[] = [...headerMocks(), policiesMock, flagsMock(true)]) {
+function renderHeader(
+  props: Partial<typeof baseProps> & { minimal?: boolean } = {},
+  mocks: any[] = [...headerMocks(), policiesMock, flagsMock(true)],
+  path = '/',
+) {
   const merged = { ...baseProps, onSuperCategoryChange: vi.fn(), onLocationChange: vi.fn(), onZoneChange: vi.fn(), ...props };
   const utils = render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={[path]}>
         <CartProvider>
           <AppHeader {...merged} />
         </CartProvider>
@@ -226,6 +230,35 @@ describe('AppHeader', () => {
     expect(screen.getByTestId('tabs')).toHaveTextContent('tabs:all');
     // is_email_verified === false -> alert shown
     expect(await screen.findByText('Verify your email')).toBeInTheDocument();
+  });
+
+  it.each([
+    '/create-pod',
+    '/create-pod/',
+    '/create-pod/aaaaaaaaaaaaaaaaaaaaaaaa',
+    '/clubs/c1/pods/new',
+    '/clubs/c1/auto-pods/new',
+  ])('offers no city switch where a pod is created (%s)', async (path) => {
+    studioModeValue = 'HOST';
+    renderHeader({}, undefined, path);
+    // The header has loaded: its studio badge and account button are up.
+    await screen.findByText('Host Studio');
+    expect(screen.getByTestId('account-button')).toBeInTheDocument();
+    expect(screen.queryByTestId('header-location')).toBeNull();
+  });
+
+  it.each([
+    '/host/manage',
+    '/create-pod-ideas',
+    '/clubs/c1/pods',
+    '/clubs/c1/pods/newest-pod',
+    '/clubs/c1/pods/p9/edit',
+    '/clubs/auto-pods',
+  ])('keeps the city switch on other pages (%s)', async (path) => {
+    renderHeader({}, undefined, path);
+    // The pill is a skeleton until the city has loaded, so wait for its text.
+    await screen.findByText('Delhi · North');
+    expect(screen.getByTestId('header-location')).toHaveTextContent('Delhi · North');
   });
 
   it('navigates to profile verify page when the alert is clicked', async () => {
@@ -307,6 +340,16 @@ describe('AppHeader', () => {
     expect(mockSetMode).toHaveBeenCalledWith('HOST');
     // A role switch lands on the role's Studio page, not its dashboard.
     expect(mockNavigate).toHaveBeenCalledWith('/host/options');
+  });
+
+  it('closes the switch dialog without changing the role when it is dismissed', async () => {
+    studioModeValue = 'HOST';
+    renderHeader();
+    fireEvent.click(await screen.findByText('Host Studio'));
+    fireEvent.click(await screen.findByText('close-switch'));
+    expect(screen.queryByTestId('studio-switch')).toBeNull();
+    expect(mockSetMode).not.toHaveBeenCalled();
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('falls back to USER when the persisted studio mode is not in the user roles', async () => {

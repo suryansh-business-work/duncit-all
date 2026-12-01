@@ -3,11 +3,14 @@ import * as ExpoLinking from 'expo-linking';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { ComponentProps } from 'react';
 
+import { AppCampaignChannel, AppCampaignEventKind } from '@/generated/graphql/graphql';
 import type { RootStackParamList } from '@/navigation/types';
+import type { StatusSlide } from '@/hooks/useStatus';
 import type { StoryTarget } from '@/hooks/useStoryRail';
 import type { AdStory } from '@/components/status/adStory';
 import type { OfficialStory } from '@/components/status/officialStory';
 import type { StatusViewer } from '@/components/status/StatusViewer';
+import { reportAppCampaign } from '@/services/app-campaign';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
 /** What the full-screen viewer can show — a rail item, the sponsored story or
@@ -38,8 +41,17 @@ export function openStoryTarget(
  * never a second copy here that would drift the first time a route moved (the
  * leading slash is what marks it in-app, matching OfficialStatusSlide's
  * `linkInternal`). An https link is handed to the browser, which leaves the app.
+ * The campaign behind the slide, when there is one, is told it was followed.
  */
-export function openOfficialLink(url: string) {
+export function openOfficialLink(url: string, { campaignId }: Pick<StatusSlide, 'campaignId'>) {
+  fireAndForget(
+    reportAppCampaign({
+      channel: AppCampaignChannel.Status,
+      campaignId,
+      kind: AppCampaignEventKind.Clicked,
+      url,
+    }),
+  );
   fireAndForget(Linking.openURL(url.startsWith('/') ? ExpoLinking.createURL(url) : url));
 }
 

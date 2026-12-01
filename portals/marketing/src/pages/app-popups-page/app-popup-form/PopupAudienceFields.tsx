@@ -16,7 +16,7 @@ interface Props {
 /**
  * Who sees the popup, and where it sends them.
  *
- * The audience is a saved Target Audience list rather than filters typed in
+ * The audience is a saved audience list rather than filters typed in
  * here: the list is a live segment, so a popup aimed at one keeps reaching the
  * people who match it today, not the ones who matched when it was written.
  */
@@ -59,7 +59,7 @@ export default function PopupAudienceFields({ control, audienceLists }: Readonly
             label={t('marketing.common.audienceList')}
             select
             required
-            hint="Built in Target Audience"
+            hint="Built in Audiences"
           >
             {audienceLists.map((list) => (
               <MenuItem key={list.id} value={list.id}>

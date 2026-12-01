@@ -1,5 +1,6 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
+import type { AppBuildApp, AppBuildPlatform } from './appBuild.model';
 import {
   appStoreCategories,
   getStoreListing,
@@ -11,15 +12,21 @@ import {
 // The listing feeds the store pushes, which are a Tech-portal capability.
 const LISTING_MANAGE = ['SUPER_ADMIN', 'TECH_MANAGER'];
 
+/** Which listing: left out, the member app's original one, as every older client means. */
+interface ListingScope {
+  app?: AppBuildApp | null;
+  platform?: AppBuildPlatform | null;
+}
+
 export const storeListingResolvers = {
   Query: {
-    storeListing: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    storeListing: async (_p: unknown, args: ListingScope, ctx: GraphQLContext) => {
       requireRole(ctx, LISTING_MANAGE);
-      return pubStoreListing(await getStoreListing());
+      return pubStoreListing(await getStoreListing(args.app ?? 'DUNCIT', args.platform));
     },
-    appStoreCategories: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    appStoreCategories: (_p: unknown, args: Pick<ListingScope, 'app'>, ctx: GraphQLContext) => {
       requireRole(ctx, LISTING_MANAGE);
-      return appStoreCategories();
+      return appStoreCategories(args.app ?? 'DUNCIT');
     },
     // Public: the websites read it at build time, and the stores already show these images.
     appScreenshots: () => publicAppScreenshots(),
@@ -27,11 +34,13 @@ export const storeListingResolvers = {
   Mutation: {
     updateStoreListing: async (
       _p: unknown,
-      args: { input: Record<string, unknown> },
+      args: ListingScope & { input: Record<string, unknown> },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, LISTING_MANAGE);
-      return pubStoreListing(await updateStoreListing(args.input, user.email ?? user.id));
+      return pubStoreListing(
+        await updateStoreListing(args.input, user.email ?? user.id, args.app ?? 'DUNCIT', args.platform)
+      );
     },
   },
 };

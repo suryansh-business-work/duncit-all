@@ -6,6 +6,7 @@ import SectionHeader from '../../../../components/SectionHeader';
 import { usePricing } from '../../../../hooks/usePricing';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import type { EarningsPreview } from './useEarningsPreview';
+import CommissionOfferNote from './CommissionOfferNote';
 import EarningsRange from './EarningsRange';
 
 export { POTENTIAL_POD_EARNINGS, SUGGESTED_TICKET_PRICES } from './queries';
@@ -21,7 +22,7 @@ interface Props {
  * The host's final calculation for a pod. The server owns every number: it
  * bills PAYABLE spots (total − 1, because the host's own seat is free) and
  * deducts the venue's fixed slot price once for the pod — not once per booking —
- * matching how the pod is actually settled. The collection is split four ways
+ * matching how the pod is actually settled. The collection is split five ways
  * with the host's own earning first — the same view as the native twin and
  * every portal's pod page.
  */
@@ -90,6 +91,7 @@ export default function PricePanel({ preview }: Readonly<Props>) {
             {statement.collection.included_gst_note}
           </Typography>
         </Stack>
+        <CommissionOfferNote projection={projection} money={fmt} />
         <EarningsRange projection={projection} money={fmt} />
         <EarningsSplitView
           waterfall={w}

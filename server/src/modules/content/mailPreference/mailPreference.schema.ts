@@ -28,7 +28,21 @@ export const mailPreferenceTypeDefs = /* GraphQL */ `
     updated_at: String
   }
 
-  "One change to one category — the row the Marketing analytics table lists."
+  "Why somebody stopped a kind of message, when they chose to say."
+  enum PreferenceOptOutReason {
+    "Too many messages."
+    TOO_MANY
+    "Not useful to them."
+    NOT_RELEVANT
+    "They never asked for these."
+    NEVER_ASKED
+    "Privacy."
+    PRIVACY
+    "Something else."
+    OTHER
+  }
+
+  "One change to one category — the row the Communications analytics table lists."
   type MailPreferenceLog {
     id: ID!
     email: String!
@@ -41,7 +55,28 @@ export const mailPreferenceTypeDefs = /* GraphQL */ `
     "Where the change was made: MWEB, NATIVE, WEBSITE, PORTAL or SERVER."
     source: String!
     source_detail: String!
+    """
+    What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, UNSUBSCRIBE_LINK,
+    UNSUBSCRIBE_LINK_ALL or REPLY_KEYWORD. Empty on changes made before it was recorded.
+    """
+    trigger: String!
+    "Why, as a PreferenceOptOutReason key. Empty when they did not say."
+    reason: String!
+    reason_at: String
+    "What the link they used was in: campaign, template, or empty."
+    ref_kind: String!
+    ref_id: String!
+    "The campaign's name, or the template's slug."
+    ref_name: String!
     created_at: String
+  }
+
+  "One change in full: where, how and why, what the person receives now, and everything else they changed."
+  type MailPreferenceLogDetail {
+    log: MailPreferenceLog!
+    preference: MailPreference!
+    "Newest first, up to 100 changes by the same address, this one included."
+    history: [MailPreferenceLog!]!
   }
 
   type MailPreferenceLogTablePage {
@@ -101,20 +136,33 @@ export const mailPreferenceTypeDefs = /* GraphQL */ `
     mailPreferenceAnalytics(range_days: Int): MailPreferenceAnalytics!
     "Every preference change ever made, newest first."
     mailPreferenceLogsTable(query: TableQueryInput): MailPreferenceLogTablePage!
+    "One preference change in full. Null when it no longer exists."
+    mailPreferenceLogDetail(id: ID!): MailPreferenceLogDetail
   }
 
   extend type Mutation {
-    "Switch one category on or off for the signed-in person."
-    setMyMailPreference(category: String!, enabled: Boolean!): MailPreference!
+    """
+    Switch one category on or off for the signed-in person. ref is the r of an
+    unsubscribe link (campaign:<id> or template:<slug>), when they came from one.
+    """
+    setMyMailPreference(category: String!, enabled: Boolean!, ref: String): MailPreference!
     "Switch off everything the signed-in person is allowed to switch off."
-    setAllMyMailPreferences(enabled: Boolean!): MailPreference!
+    setAllMyMailPreferences(enabled: Boolean!, ref: String): MailPreference!
     "The same two actions from an unsubscribe link, with no sign-in."
     setMailPreferenceByToken(
       e: String!
       t: String!
       category: String!
       enabled: Boolean!
+      ref: String
     ): MailPreference!
-    unsubscribeAllByToken(e: String!, t: String!): MailPreference!
+    unsubscribeAllByToken(e: String!, t: String!, ref: String): MailPreference!
+    """
+    Why the signed-in person just opted out. Attached to the opt-outs they made
+    in the last half hour; false when there is none.
+    """
+    noteMyMailOptOutReason(reason: PreferenceOptOutReason!): Boolean!
+    "The same from an unsubscribe link, with no sign-in."
+    noteMailOptOutReasonByToken(e: String!, t: String!, reason: PreferenceOptOutReason!): Boolean!
   }
 `;

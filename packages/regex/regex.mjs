@@ -452,6 +452,26 @@ export const MONTH_KEY = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 export const isMonthKey = (v) => MONTH_KEY.test(v);
 
 /**
+ * A managed Google Play Organization ID such as `LC0123abcd`: a capital letter,
+ * then 5 to 19 letters or digits. Digits alone (a Play Console developer account
+ * ID) and anything dotted (a package name) are refused. One class, bounded — linear.
+ */
+export const PLAY_ORGANIZATION_ID = /^[A-Z][A-Za-z0-9]{5,19}$/;
+
+/** PLAY_ORGANIZATION_ID shape check. Trim before calling it. */
+export const isPlayOrganizationId = (v) => PLAY_ORGANIZATION_ID.test(v);
+
+/**
+ * An Apple Business Organization ID: 4 to 20 letters or digits. Apple publishes
+ * no format, so this only refuses what it cannot be: a bundle ID (dots) or an
+ * App Store Connect Issuer ID (a dashed UUID). One class, bounded — linear.
+ */
+export const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
+
+/** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
+export const isAppleOrganizationId = (v) => APPLE_ORGANIZATION_ID.test(v);
+
+/**
  * A fully-qualified hostname such as `ns1.example.com`: at least two labels,
  * each a {@link HOSTNAME_LABEL}, 253 characters at most. A trailing dot (the
  * root) is accepted. Case-insensitive, as DNS is.

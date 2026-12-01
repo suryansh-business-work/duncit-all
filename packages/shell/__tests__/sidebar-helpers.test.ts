@@ -54,6 +54,22 @@ describe('bestChild', () => {
   it('returns null when nothing matches', () => {
     expect(bestChild('/nope', children)).toBeNull();
   });
+
+  // A dashboard at /campaigns beside a group of /campaigns/… pages.
+  const campaigns: AppNavItem[] = [
+    { label: 'Dashboard', to: '/campaigns' },
+    { label: 'App', children: [{ label: 'Popups', to: '/campaigns/app/popups' }] },
+    { label: 'Settings', to: '/campaigns/settings' },
+  ];
+
+  it('prefers the group that holds the page over a sibling leaf above it', () => {
+    expect(bestChild('/campaigns/app/popups/p1', campaigns)?.label).toBe('App');
+  });
+
+  it('still picks the leaf for its own pages', () => {
+    expect(bestChild('/campaigns', campaigns)?.label).toBe('Dashboard');
+    expect(bestChild('/campaigns/settings', campaigns)?.label).toBe('Settings');
+  });
 });
 
 describe('filterNav', () => {

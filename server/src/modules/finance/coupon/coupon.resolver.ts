@@ -3,23 +3,22 @@ import { createCouponSchema, updateCouponSchema, couponPreviewSchema } from './c
 import { loadPodSummary } from '@modules/pods/pod/pod.loaders';
 import type { IdLike } from '@utils/request-cache';
 import type { GraphQLContext } from '@context';
-import { requireAuth, requireRole } from '@middleware/rbac';
+import { LOYALTY_ADMIN_READ, LOYALTY_ADMIN_WRITE, requireAuth, requireRole } from '@middleware/rbac';
 import { validate } from '@utils/validate';
 import { assertPodFinanceScope } from '../financeScope';
 import { financeTargets } from '../financeScope.targets';
 import { consoleReaders } from '@modules/portals/console-access';
 
-/** MARKETING_MANAGER is here because the coupons console lives in the Marketing
- * portal — a discount code is a promotion. The admin roles stay because Admin
- * still manages the offer codes of a single pod from that pod's detail page,
- * and Finance keeps read/write because a coupon is money off an order. */
+/** The coupons console lives in the Loyalty portal, so its writers write here.
+ * The admin roles stay because Admin still manages the offer codes of a single
+ * pod from that pod's detail page, Finance because a coupon is money off an
+ * order, and MARKETING_MANAGER because campaigns are built on these codes. */
 const ADMIN_RW = [
-  'SUPER_ADMIN',
-  'CITY_ADMIN',
-  'ZONAL_ADMIN',
-  'FINANCE_MANAGER',
-  'MARKETING_MANAGER',
+  ...new Set([...LOYALTY_ADMIN_WRITE, 'CITY_ADMIN', 'ZONAL_ADMIN', 'MARKETING_MANAGER']),
 ];
+
+/** The same people, plus the Loyalty console's reading seats. */
+const ADMIN_READ = [...new Set([...ADMIN_RW, ...LOYALTY_ADMIN_READ])];
 
 /** The pod page's Offer codes table is a READ the Pods console makes too (see
  * `console-access.ts`). Like every coupon read it is not city-scoped; writes
@@ -32,19 +31,19 @@ export const couponResolvers = {
   },
   Query: {
     coupons: (_p: unknown, args: { filter?: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
+      requireRole(ctx, ADMIN_READ);
       return couponService.list(args.filter);
     },
     couponsTable: (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
+      requireRole(ctx, ADMIN_READ);
       return couponService.table(args.query);
     },
     coupon: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
+      requireRole(ctx, ADMIN_READ);
       return couponService.getById(args.id);
     },
     couponStats: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
+      requireRole(ctx, ADMIN_READ);
       return couponService.stats(args.id);
     },
     couponRedemptionsTable: (
@@ -52,11 +51,11 @@ export const couponResolvers = {
       args: { id: string; query?: any },
       ctx: GraphQLContext
     ) => {
-      requireRole(ctx, ADMIN_RW);
+      requireRole(ctx, ADMIN_READ);
       return couponService.redemptionsTable(args.id, args.query);
     },
     couponsForPod: (_p: unknown, args: { pod_id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
+      requireRole(ctx, ADMIN_READ);
       return couponService.listForPod(args.pod_id);
     },
     couponsForPodTable: (_p: unknown, args: { pod_id: string; query?: any }, ctx: GraphQLContext) => {

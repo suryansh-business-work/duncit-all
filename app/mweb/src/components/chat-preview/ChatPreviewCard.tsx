@@ -18,15 +18,21 @@ interface ChatPreviewCardProps {
   id: string;
   /** A club visitor joins the room by following the club; the card re-reads after. */
   onJoinClub?: () => Promise<void>;
+  /** The pod is over: nobody can book into its chat, or write in it, any more. */
+  isExpired?: boolean;
 }
+
+/** A room nobody wrote in: an invitation while it is open, a plain fact once the pod is over. */
+const emptyKey = (isExpired: boolean) => (isExpired ? 'mweb.chat.noMessagesEnded' : 'mweb.chat.noMessagesYet');
 
 /**
  * The chat at the bottom of a pod's or a club's details: everything said in the
  * room, newest at the bottom, readable by anyone signed in. A member opens the
- * room to post; a visitor is told what to do first. App twin:
+ * room to post; a visitor is told what to do first, or that a past pod's chat
+ * is closed. App twin:
  * components/chat-preview/ChatPreviewCard.
  */
-export default function ChatPreviewCard({ kind, id, onJoinClub }: Readonly<ChatPreviewCardProps>) {
+export default function ChatPreviewCard({ kind, id, onJoinClub, isExpired = false }: Readonly<ChatPreviewCardProps>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const chat = useChatPreview(kind, id);
@@ -47,7 +53,7 @@ export default function ChatPreviewCard({ kind, id, onJoinClub }: Readonly<ChatP
     if (list) list.scrollTop = list.scrollHeight;
   }, [newestId]);
 
-  const action = chatPreviewAction(kind, !!chat.preview?.is_member);
+  const action = chatPreviewAction(kind, !!chat.preview?.is_member, isExpired);
   const lockedHint = kind === 'POD' ? t('mweb.chat.podChatLocked') : t('mweb.chatRoom.joinToChat');
 
   // One height whatever the card holds, so the details page never jumps.
@@ -74,7 +80,7 @@ export default function ChatPreviewCard({ kind, id, onJoinClub }: Readonly<ChatP
     body = (
       <Box sx={{ ...FIXED_PANEL_SX, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Typography variant="body2" color="text.secondary" role="status" data-testid="chat-preview-empty">
-          {t('mweb.chat.noMessagesYet')}
+          {t(emptyKey(isExpired))}
         </Typography>
       </Box>
     );
@@ -138,7 +144,12 @@ export default function ChatPreviewCard({ kind, id, onJoinClub }: Readonly<ChatP
               {t('mweb.chat.openChat')}
             </DuncitButton>
           )}
-          {chat.preview && action !== 'OPEN' && (
+          {chat.preview && action === 'POD_ENDED' && (
+            <Typography variant="body2" color="text.secondary" data-testid="chat-preview-ended" sx={{ textAlign: 'center' }}>
+              {t('mweb.chat.podChatEnded')}
+            </Typography>
+          )}
+          {chat.preview && (action === 'JOIN_CLUB' || action === 'BOOK_POD') && (
             <Stack spacing={1}>
               <DuncitButton
                 variant="contained"

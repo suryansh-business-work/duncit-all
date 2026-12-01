@@ -1,7 +1,8 @@
 import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
 import { isFacebookLogin } from './providers/meta';
-import { PAGE_WEBHOOK_FIELDS, recentConversations, subscribePageWebhooks } from './providers/meta.messaging';
+import { recentChats } from './providers/messaging';
+import { PAGE_WEBHOOK_FIELDS, subscribePageWebhooks, type FetchedConversation } from './providers/meta.messaging';
 import { SocialConversationModel } from './social.conversation.model';
 import { recordDm } from './social.dm.ingest';
 import { SocialAccountModel } from './social.model';
@@ -10,8 +11,8 @@ import { missingDmPermission } from './social.window';
 import type { DiscoveredAccount, SocialAccountHandle, SocialAppCredentials, SocialPlatform } from './social.types';
 
 /**
- * The fallback and the backfill for direct messages: the Page's conversations
- * updated since this account's cursor (`dm_synced_at`), stored through the same
+ * The fallback and the backfill for direct messages (and, on X, the only way
+ * they arrive): the Page's or the account's conversations updated since this account's cursor (`dm_synced_at`), stored through the same
  * door as a webhook (recordDm), so a message both brought is kept once. The
  * first pass reaches back `backfill_days` (Settings). An account without the
  * messaging permission, or an Instagram account not linked to a Page, is left
@@ -26,14 +27,12 @@ export interface SyncAccount {
 
 const DAY_MS = 86_400_000;
 
-type Conversation = Awaited<ReturnType<typeof recentConversations>>[number];
-
 /**
  * One conversation's messages, oldest first, so its latest message is the one
  * left as its preview. Resolves to how many were new. Also the door a new
  * message uses for a conversation read from Meta on the spot (social.dm.start.ts).
  */
-export async function storeConversation(account: SyncAccount, accountId: string, conversation: Conversation): Promise<number> {
+export async function storeConversation(account: SyncAccount, accountId: string, conversation: FetchedConversation): Promise<number> {
   const messages = [...conversation.messages].sort((a, b) => a.sent_at.getTime() - b.sent_at.getTime());
   const recorded = await inSequence(messages, (message) =>
     recordDm({
@@ -65,7 +64,7 @@ export async function syncConversations(account: SyncAccount, handle: SocialAcco
   const startedAt = new Date();
   const settings = await loadSocialSettings();
   const since = account.dm_synced_at ?? new Date(startedAt.getTime() - settings.backfill_days * DAY_MS);
-  const conversations = await recentConversations(handle, since, creds);
+  const conversations = await recentChats(handle, since, creds);
   const stored = await inSequence(conversations, (conversation) => storeConversation(account, accountId, conversation));
   await SocialAccountModel.updateOne({ _id: accountId }, { $set: { dm_synced_at: startedAt } });
   return stored.reduce((sum, count) => sum + count, 0);

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { fireAndForget, logs } from '@duncit/logs';
 import { WA_CREATE_USER_LEAD } from '../tools/whatsapp/whatsappQueries';
 import { useTranslation } from '@duncit/shell';
 
@@ -16,7 +17,7 @@ export default function CreateLeadDialog({ open, onClose, onCreated }: Readonly<
   const { t } = useTranslation();
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
-  const [create, { loading, error }] = useMutation<any>(WA_CREATE_USER_LEAD);
+  const [create, { loading, error }] = useMutation(WA_CREATE_USER_LEAD);
 
   const submit = async () => {
     if (!phone.replace(/[^\d]/g, '')) return;
@@ -58,8 +59,8 @@ export default function CreateLeadDialog({ open, onClose, onCreated }: Readonly<
         <DuncitButton onClick={onClose} disabled={loading}>
           {t('shell.common.cancel')}
         </DuncitButton>
-        <DuncitButton variant="contained" onClick={submit} disabled={loading || !phone.trim()}>
-          {loading ? 'Saving…' : 'Create'}
+        <DuncitButton variant="contained" onClick={() => fireAndForget(submit(), logs.portal.crm, 'user-leads', 'create')} disabled={loading || !phone.trim()}>
+          {loading ? t('shell.common.saving') : t('crmWaLeads.toolbar.create')}
         </DuncitButton>
       </DialogActions>
     </Dialog>

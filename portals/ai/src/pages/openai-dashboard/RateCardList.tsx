@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Chip, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
@@ -16,9 +16,11 @@ interface RateRowProps {
   onEdit: (p: ModelPrice) => void;
   rateLine: string;
   editAria: string;
+  /** Where the rate came from; left out for one seeded with the product. */
+  source?: string;
 }
 
-function RateRow({ price, onEdit, rateLine, editAria }: Readonly<RateRowProps>) {
+function RateRow({ price, onEdit, rateLine, editAria, source }: Readonly<RateRowProps>) {
   return (
     <Stack
       direction="row"
@@ -39,6 +41,7 @@ function RateRow({ price, onEdit, rateLine, editAria }: Readonly<RateRowProps>) 
           {rateLine}
         </Typography>
       </Box>
+      {source ? <Chip size="small" variant="outlined" label={source} sx={{ ml: 'auto' }} /> : null}
       <DuncitIconButton size="small" aria-label={editAria} onClick={() => onEdit(price)}>
         <EditIcon fontSize="small" />
       </DuncitIconButton>
@@ -53,6 +56,10 @@ function RateRow({ price, onEdit, rateLine, editAria }: Readonly<RateRowProps>) 
  */
 export default function RateCardList({ prices, onEdit }: Readonly<Props>) {
   const { t } = useTranslation();
+  const sourceOf = (price: ModelPrice) => {
+    if (price.source === 'LIVE') return t('ai.rateCard.sourceLive');
+    return price.source === 'MANUAL' ? t('ai.rateCard.sourceManual') : undefined;
+  };
   return (
     <Stack spacing={1.5}>
       <DuncitButton size="small" startIcon={<AddIcon />} onClick={() => onEdit(null)} sx={{ alignSelf: 'flex-start' }}>
@@ -68,6 +75,7 @@ export default function RateCardList({ prices, onEdit }: Readonly<Props>) {
               vars: { input: price.input_per_1m, output: price.output_per_1m },
             })}
             editAria={t('ai.rateCard.editAria', { vars: { model: price.model } })}
+            source={sourceOf(price)}
           />
         ))}
       </Stack>

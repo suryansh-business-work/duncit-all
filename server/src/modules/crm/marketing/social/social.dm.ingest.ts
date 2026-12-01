@@ -6,6 +6,7 @@ import { CLOSED_STATUSES, type IgLeadStatus } from '../igLeads/igLead.types';
 import { handleKey } from '../leads/marketingLead.keys';
 import { MarketingLeadModel } from '../leads/marketingLead.model';
 import { outreachInstagramReply } from '../outreach/outreach.inbound';
+import { rememberContacts } from './social.chat.contacts';
 import { SocialConversationModel, SocialMessageModel } from './social.conversation.model';
 import { isKeyword, loadSocialSettings, type SocialSettings } from './social.settings';
 import type { SocialMessageDirection, SocialPlatform } from './social.types';
@@ -27,7 +28,7 @@ export interface IncomingDm {
   direction: SocialMessageDirection;
   external_id: string;
   text: string;
-  attachments?: { type: string; url: string }[];
+  attachments?: { type: string; url: string; name?: string }[];
   sent_at: Date;
   external_thread_id?: string;
   /** Who sent an outbound message from Duncit; empty for one sent in the network's own app. */
@@ -35,6 +36,8 @@ export interface IncomingDm {
   sent_by_name?: string;
   automation_rule_id?: string;
   tag?: string;
+  links?: { url: string; short_url: string; short_link_id: string }[];
+  location?: { latitude: number; longitude: number; label: string } | null;
 }
 
 export interface RecordedDm {
@@ -78,6 +81,8 @@ async function storeMessage(conversationId: string, dm: IncomingDm): Promise<boo
       sent_by_name: dm.sent_by_name ?? '',
       automation_rule_id: dm.automation_rule_id ?? '',
       tag: dm.tag ?? '',
+      links: dm.links ?? [],
+      location: dm.location ?? null,
     });
     return true;
   } catch (error) {
@@ -98,6 +103,7 @@ async function touch(conversationId: string, dm: IncomingDm, settings: SocialSet
   const triage = settings.auto_triage ? { ai_status: 'PENDING' } : {};
   await SocialConversationModel.updateOne({ _id: id }, { $max: { last_inbound_at: dm.sent_at }, $inc: { unread_count: 1 }, $set: triage });
   await SocialConversationModel.updateOne({ _id: id, status: { $in: ['REPLIED', 'DONE'] } }, { $set: { status: 'OPEN' } });
+  await rememberContacts(conversationId, dm.text);
 }
 
 /** STOP / START, exactly as the settings list them. */

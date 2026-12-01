@@ -1,5 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
+// The selection and query helpers are plain logic: the real ones, so a spec proves what is sent.
+export { useRowSelection } from '../../../../packages/table/src/useRowSelection';
+export { tableQueryToGql } from '../../../../packages/table/src/gql';
+
 /**
  * Lightweight stand-in for `@duncit/table` used by the marketing-portal table
  * pages. It renders each column's `valueGetter` AND `cellRenderer` against the
@@ -107,6 +111,25 @@ export function actionsColumn(opts: ActionsOpts = {}): AnyColumn {
   };
 }
 
+/** Mirrors the real rowMenuColumn closely enough to press: every entry is a button in the row, without a menu to open first. */
+export function rowMenuColumn(opts: ActionsOpts): AnyColumn {
+  return {
+    field: opts.field ?? 'menu',
+    headerName: opts.headerName ?? 'Actions',
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    cellRenderer: (row: any) => (
+      <span role="group" aria-label={opts.ariaLabel?.(row)}>
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        {opts.items(row).map((item: any) => (
+          <button key={item.key} type="button" onClick={item.onClick}>
+            {item.label}
+          </button>
+        ))}
+      </span>
+    ),
+  };
+}
+
 /** A column's text: its valueGetter if it has one, otherwise the raw field —
  * except for a cellRenderer-only column, which owns its whole cell. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,18 +154,38 @@ interface MockTableProps {
   searchPlaceholder?: string;
   toolbarActions?: ReactNode;
   refetchRef?: { current: (() => void) | null };
+  /** Told what the table was asked and how many rows that has, as production is once they are known. */
+  onQueryChange?: (snapshot: {
+    query: { search: string; page: number; pageSize: number; sortBy: string | null; sortDir: 'asc' | 'desc'; filters: never[] };
+    total: number;
+  }) => void;
+  /** Tick boxes, as production draws them: one per row, reporting the rows ticked. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  selection?: { onChange: (rows: any[]) => void; clearRef?: { current: (() => void) | null } };
 }
 
 export function DuncitTable(props: Readonly<MockTableProps>) {
-  const { tableId, columns, fetchRows, getRowId, onRowClick, emptyText, searchPlaceholder, toolbarActions, refetchRef } =
+  const { tableId, columns, fetchRows, getRowId, onRowClick, emptyText, searchPlaceholder, toolbarActions, refetchRef, onQueryChange, selection } =
     props;
+  const [ticked, setTicked] = useState<number[]>([]);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [rows, setRows] = useState<any[]>([]);
   const [search, setSearch] = useState('');
 
   const load = (term = search) => {
-    Promise.resolve(fetchRows({ search: term })).then((res) => setRows(res?.rows ?? [])).catch(() => setRows([]));
+    Promise.resolve(fetchRows({ search: term }))
+      .then((res) => {
+        setRows(res?.rows ?? []);
+        onQueryChange?.({ query: { search: term, page: 1, pageSize: 25, sortBy: null, sortDir: 'asc', filters: [] }, total: res?.total ?? 0 });
+      })
+      .catch(() => setRows([]));
   };
+
+  const tick = (next: number[]) => {
+    setTicked(next);
+    selection?.onChange(next.map((index) => rows[index]));
+  };
+  if (selection?.clearRef) selection.clearRef.current = () => tick([]);
 
   useEffect(() => {
     if (refetchRef) refetchRef.current = () => load();
@@ -176,6 +219,14 @@ export function DuncitTable(props: Readonly<MockTableProps>) {
               {column.cellRenderer ? column.cellRenderer(row) : null}
             </span>
           ))}
+          {selection ? (
+            <input
+              type="checkbox"
+              aria-label={`tick-${index}`}
+              checked={ticked.includes(index)}
+              onChange={() => tick(ticked.includes(index) ? ticked.filter((item) => item !== index) : [...ticked, index])}
+            />
+          ) : null}
           {onRowClick ? (
             <button type="button" onClick={() => onRowClick(row)}>{`rowclick-${index}`}</button>
           ) : null}

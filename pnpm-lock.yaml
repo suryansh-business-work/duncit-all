@@ -1192,6 +1192,70 @@ importers:
         specifier: 3.2.4
         version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.3)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@1.8.0))(lightningcss@1.33.0)(sass@1.105.1)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
 
+  packages/campaign-history:
+    dependencies:
+      '@duncit/app-settings':
+        specifier: workspace:*
+        version: link:../app-settings
+      '@duncit/buttons':
+        specifier: workspace:*
+        version: link:../buttons
+      '@duncit/logs':
+        specifier: workspace:*
+        version: link:../logs
+      '@duncit/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
+    devDependencies:
+      '@apollo/client':
+        specifier: 4.2.12
+        version: 4.2.12(graphql-ws@6.0.8(crossws@0.3.5)(graphql@16.14.2)(ws@8.20.1))(graphql@16.14.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(rxjs@7.8.2)
+      '@mui/icons-material':
+        specifier: ^9.4.0
+        version: 9.4.0(@mui/material@9.4.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1))(@types/react@19.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.3.0)(react@19.2.8)
+      '@mui/material':
+        specifier: ^9.4.0
+        version: 9.4.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1))(@types/react@19.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.3)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@1.8.0))(lightningcss@1.33.0)(sass@1.105.1)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.3)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@1.8.0))(lightningcss@1.33.0)(sass@1.105.1)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      graphql:
+        specifier: 16.14.2
+        version: 16.14.2
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@1.8.0)
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: ^19.2.8
+        version: 19.2.8(react@19.2.8)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.3)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@1.8.0))(lightningcss@1.33.0)(sass@1.105.1)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
+
   packages/captcha:
     dependencies:
       '@duncit/i18n':
@@ -1722,6 +1786,9 @@ importers:
       '@duncit/buttons-native':
         specifier: workspace:*
         version: link:../buttons-native
+      '@duncit/campaign-history':
+        specifier: workspace:*
+        version: link:../campaign-history
       '@duncit/captcha':
         specifier: workspace:*
         version: link:../captcha
@@ -3862,6 +3929,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/campaign-history':
+        specifier: workspace:*
+        version: link:../../packages/campaign-history
       '@duncit/category':
         specifier: workspace:*
         version: link:../../packages/category
@@ -5073,6 +5143,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/campaign-history':
+        specifier: workspace:*
+        version: link:../../packages/campaign-history
       '@duncit/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
@@ -6693,6 +6766,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/coupons':
+        specifier: workspace:*
+        version: link:../../packages/coupons
       '@duncit/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
@@ -6844,9 +6920,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
-      '@duncit/coupons':
+      '@duncit/campaign-history':
         specifier: workspace:*
-        version: link:../../packages/coupons
+        version: link:../../packages/campaign-history
       '@duncit/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
@@ -6871,6 +6947,9 @@ importers:
       '@duncit/regex':
         specifier: workspace:*
         version: link:../../packages/regex
+      '@duncit/rich-text':
+        specifier: workspace:*
+        version: link:../../packages/rich-text
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell

@@ -3,16 +3,22 @@ import { storeListingResolvers } from '../../storeListing.resolver';
 import { storeReleaseResolvers } from '../../storeRelease.resolver';
 import { appBuildService } from '../../appBuild.service';
 import { generateIosSigning, iosSigningBundle, iosSigningFile } from '../../iosSigning.service';
-import { crmIosSigningBundle } from '../../iosSigning.crm';
-import { updateStoreListing, pubStoreListing } from '../../storeListing.service';
-import { pubSettings, updateStoreReleaseSettings } from '../../storeRelease.service';
+import { crmIosSigningBundle, generateCrmIosSigning } from '../../iosSigning.crm';
+import { appStoreCategories, getStoreListing, updateStoreListing, pubStoreListing } from '../../storeListing.service';
+import { getStoreReleaseSettings, pubSettings, storeReleases, submitLatestBuild, updateStoreReleaseSettings } from '../../storeRelease.service';
 import { makeContext } from '@test/harness';
 
-jest.mock('../../appBuild.service', () => ({ appBuildService: { report: jest.fn() } }));
+jest.mock('../../appBuild.service', () => ({ appBuildService: { report: jest.fn(), pushToPlayStore: jest.fn(), pushToAppStore: jest.fn(), settings: jest.fn(), remove: jest.fn() } }));
 jest.mock('../../iosSigning.service', () => ({ generateIosSigning: jest.fn(), iosSigningBundle: jest.fn(), iosSigningFile: jest.fn(), iosSigningForBuild: jest.fn() }));
-jest.mock('../../iosSigning.crm', () => ({ crmIosSigningBundle: jest.fn() }));
-jest.mock('../../storeListing.service', () => ({ updateStoreListing: jest.fn(), pubStoreListing: jest.fn((doc) => ({ pub: doc })) }));
-jest.mock('../../storeRelease.service', () => ({ updateStoreReleaseSettings: jest.fn(), pubSettings: jest.fn((doc) => ({ pub: doc })) }));
+jest.mock('../../iosSigning.crm', () => ({ crmIosSigningBundle: jest.fn(), generateCrmIosSigning: jest.fn() }));
+jest.mock('../../storeListing.service', () => ({ appStoreCategories: jest.fn(), getStoreListing: jest.fn(), updateStoreListing: jest.fn(), pubStoreListing: jest.fn((doc) => ({ pub: doc })) }));
+jest.mock('../../storeRelease.service', () => ({
+  getStoreReleaseSettings: jest.fn(),
+  storeReleases: jest.fn(),
+  submitLatestBuild: jest.fn(),
+  updateStoreReleaseSettings: jest.fn(),
+  pubSettings: jest.fn((doc) => ({ pub: doc })),
+}));
 
 type Resolver = Record<string, (...args: any[]) => any>;
 const withEmail = makeContext({ id: 'u1', email: 'ops@duncit.com', roles: ['TECH_MANAGER'] });
@@ -62,17 +68,101 @@ describe('the actor recorded by the build resolvers is the email, else the id', 
   });
 });
 
+describe('pushes and signing by application', () => {
+  const M = appBuildResolvers.Mutation as Resolver;
+  const Q = appBuildResolvers.Query as Resolver;
+  const confirm = { app: 'CRM' as const, identifier: 'com.duncit.crm', version: '1.0.0', idempotency_key: 'k' };
+
+  it('pass the rollout and the confirmation on', async () => {
+    await M.pushAppBuildToPlayStore({}, { id: 'b1', track: 'PRODUCTION', rollout_pct: 20, confirm }, withEmail);
+    expect(appBuildService.pushToPlayStore).toHaveBeenLastCalledWith('b1', 'PRODUCTION', withEmail.user, { rolloutPct: 20, confirm });
+    await M.pushAppBuildToAppStore({}, { id: 'b1', track: 'APP_STORE', confirm }, withEmail);
+    expect(appBuildService.pushToAppStore).toHaveBeenLastCalledWith('b1', 'APP_STORE', withEmail.user, confirm);
+  });
+
+  it('make the signing files of the application named, the member app’s otherwise', async () => {
+    await M.generateIosSigning({}, { app: 'CRM' }, withEmail);
+    expect(generateCrmIosSigning).toHaveBeenCalledWith('ops@duncit.com');
+    expect(generateIosSigning).not.toHaveBeenCalled();
+    await M.generateIosSigning({}, {}, withEmail);
+    expect(generateIosSigning).toHaveBeenCalledWith('ops@duncit.com');
+    await expect((async () => M.generateIosSigning({}, { app: 'CRM' }, outsider))()).rejects.toThrow('Access Denied');
+  });
+
+  it('read one application’s settings, and delete as the person who asked', async () => {
+    await Q.appBuildSettings({}, { app: 'CRM' }, withEmail);
+    expect(appBuildService.settings).toHaveBeenLastCalledWith('CRM');
+    await M.deleteAppBuild({}, { id: 'b1' }, withoutEmail);
+    expect(appBuildService.remove).toHaveBeenLastCalledWith('b1', withoutEmail.user?.id);
+  });
+});
+
 describe('storeListing.updateStoreListing', () => {
   const M = storeListingResolvers.Mutation as Resolver;
 
   it('saves as the email, else the id, and returns the public shape', async () => {
     (updateStoreListing as jest.Mock).mockResolvedValue({ saved: true });
     await expect(M.updateStoreListing({}, { input: { name: 'N' } }, withEmail)).resolves.toEqual({ pub: { saved: true } });
-    expect(updateStoreListing).toHaveBeenLastCalledWith({ name: 'N' }, 'ops@duncit.com');
-    await M.updateStoreListing({}, { input: {} }, withoutEmail);
-    expect(updateStoreListing).toHaveBeenLastCalledWith({}, withoutEmail.user?.id);
+    expect(updateStoreListing).toHaveBeenLastCalledWith({ name: 'N' }, 'ops@duncit.com', 'DUNCIT', undefined);
+    await M.updateStoreListing({}, { input: {}, app: 'CRM', platform: 'IOS' }, withoutEmail);
+    expect(updateStoreListing).toHaveBeenLastCalledWith({}, withoutEmail.user?.id, 'CRM', 'IOS');
     await expect(M.updateStoreListing({}, { input: {} }, outsider)).rejects.toThrow('Access Denied');
     expect(pubStoreListing).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('the store listing is read for one application, the member app’s for a client that names none', () => {
+  const Q = storeListingResolvers.Query as Resolver;
+
+  it('storeListing', async () => {
+    (getStoreListing as jest.Mock).mockResolvedValue({ name: 'L' });
+    await expect(Q.storeListing({}, {}, withEmail)).resolves.toEqual({ pub: { name: 'L' } });
+    expect(getStoreListing).toHaveBeenLastCalledWith('DUNCIT', undefined);
+    await Q.storeListing({}, { app: 'CRM', platform: 'ANDROID' }, withEmail);
+    expect(getStoreListing).toHaveBeenLastCalledWith('CRM', 'ANDROID');
+    await expect(Q.storeListing({}, { app: 'CRM', platform: 'ANDROID' }, outsider)).rejects.toThrow('Access Denied');
+    expect(getStoreListing).toHaveBeenCalledTimes(2);
+  });
+
+  it('appStoreCategories', () => {
+    Q.appStoreCategories({}, {}, withEmail);
+    expect(appStoreCategories).toHaveBeenLastCalledWith('DUNCIT');
+    Q.appStoreCategories({}, { app: 'CRM' }, withEmail);
+    expect(appStoreCategories).toHaveBeenLastCalledWith('CRM');
+    expect(() => Q.appStoreCategories({}, { app: 'CRM' }, outsider)).toThrow('Access Denied');
+    expect(appStoreCategories).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('store releases are read and submitted for one application, the member app’s for a client that names none', () => {
+  const Q = storeReleaseResolvers.Query as Resolver;
+  const M = storeReleaseResolvers.Mutation as Resolver;
+
+  it('storeReleases', () => {
+    Q.storeReleases({}, { store: 'APP_STORE' }, withEmail);
+    expect(storeReleases).toHaveBeenLastCalledWith('APP_STORE', 'DUNCIT');
+    Q.storeReleases({}, { store: 'GOOGLE_PLAY', app: 'CRM' }, withEmail);
+    expect(storeReleases).toHaveBeenLastCalledWith('GOOGLE_PLAY', 'CRM');
+    expect(() => Q.storeReleases({}, { store: 'APP_STORE' }, outsider)).toThrow('Access Denied');
+  });
+
+  it('storeReleaseSettings', async () => {
+    (getStoreReleaseSettings as jest.Mock).mockResolvedValue({ reminder_hours: 24 });
+    await expect(Q.storeReleaseSettings({}, {}, withEmail)).resolves.toEqual({ pub: { reminder_hours: 24 } });
+    expect(getStoreReleaseSettings).toHaveBeenLastCalledWith('DUNCIT');
+    await Q.storeReleaseSettings({}, { app: 'CRM' }, withEmail);
+    expect(getStoreReleaseSettings).toHaveBeenLastCalledWith('CRM');
+    await expect(Q.storeReleaseSettings({}, {}, outsider)).rejects.toThrow('Access Denied');
+  });
+
+  it('submitLatestBuildToStore passes the confirmation on, and never runs for an outsider', () => {
+    const confirm = { app: 'CRM' as const, identifier: 'com.duncit.crm', version: '1.0.0', idempotency_key: 'k' };
+    M.submitLatestBuildToStore({}, { store: 'APP_STORE' }, withEmail);
+    expect(submitLatestBuild).toHaveBeenLastCalledWith('APP_STORE', withEmail.user, 'DUNCIT', undefined);
+    M.submitLatestBuildToStore({}, { store: 'GOOGLE_PLAY', app: 'CRM', confirm }, withEmail);
+    expect(submitLatestBuild).toHaveBeenLastCalledWith('GOOGLE_PLAY', withEmail.user, 'CRM', confirm);
+    expect(() => M.submitLatestBuildToStore({}, { store: 'APP_STORE' }, outsider)).toThrow('Access Denied');
+    expect(submitLatestBuild).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -82,9 +172,9 @@ describe('storeRelease.updateStoreReleaseSettings', () => {
   it('saves as the email, else the id, and returns the public shape', async () => {
     (updateStoreReleaseSettings as jest.Mock).mockResolvedValue({ saved: true });
     await expect(M.updateStoreReleaseSettings({}, { input: { reminder_hours: 24 } }, withEmail)).resolves.toEqual({ pub: { saved: true } });
-    expect(updateStoreReleaseSettings).toHaveBeenLastCalledWith({ reminder_hours: 24 }, 'ops@duncit.com');
-    await M.updateStoreReleaseSettings({}, { input: {} }, withoutEmail);
-    expect(updateStoreReleaseSettings).toHaveBeenLastCalledWith({}, withoutEmail.user?.id);
+    expect(updateStoreReleaseSettings).toHaveBeenLastCalledWith({ reminder_hours: 24 }, 'ops@duncit.com', 'DUNCIT');
+    await M.updateStoreReleaseSettings({}, { input: {}, app: 'CRM' }, withoutEmail);
+    expect(updateStoreReleaseSettings).toHaveBeenLastCalledWith({}, withoutEmail.user?.id, 'CRM');
     await expect(M.updateStoreReleaseSettings({}, { input: {} }, outsider)).rejects.toThrow('Access Denied');
     expect(pubSettings).toHaveBeenCalledTimes(2);
   });

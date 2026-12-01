@@ -57,9 +57,9 @@ describe('composer defaults', () => {
     expect(defaultEnvironment(null)).toBe('STAGING');
   });
   it('takes a saved conversation’s own model, environment and sources', () => {
-    const conv = { model: 'gpt-4o-mini', environment: 'PRODUCTION', sources: ['GITHUB'] } as never;
-    expect(initialSettings(conv, bootstrap())).toEqual({ model: 'gpt-4o-mini', environment: 'PRODUCTION', sources: ['GITHUB'] });
-    expect(initialSettings(null, bootstrap())).toEqual({ model: 'gpt-4o', environment: 'STAGING', sources: [] });
+    const conv = { model: 'gpt-4o-mini', effort: 'high', environment: 'PRODUCTION', sources: ['GITHUB'] } as never;
+    expect(initialSettings(conv, bootstrap())).toEqual({ model: 'gpt-4o-mini', effort: 'high', environment: 'PRODUCTION', sources: ['GITHUB'] });
+    expect(initialSettings(null, bootstrap())).toEqual({ model: 'gpt-4o', effort: '', environment: 'STAGING', sources: [] });
   });
 });
 

@@ -1,6 +1,8 @@
 import { gql } from '@apollo/client';
 import type { WaMediaRef } from '@duncit/communication';
 
+export { AISENSY_CATALOGUE, CREATE_AISENSY_CAMPAIGN, CREATE_AISENSY_TEMPLATE } from './aisensy.queries';
+
 const WA_CAMPAIGN_FIELDS = `
   campaign_id name wa_campaign_name audience audience_list_id template_params
   user_ids contacts { name extension number }
@@ -25,50 +27,11 @@ export const WA_CAMPAIGN_SETUP = gql`
       name
       description
     }
-    audienceLists {
+    audienceLists(kinds: [IN_APP, CRM]) {
       id
       name
+      kind
       member_count
-    }
-  }
-`;
-
-/**
- * The AiSensy side, read live through its Project API — campaigns and their
- * templates in one round trip. One query rather than one per section, because
- * the campaign form needs both together: a campaign names its template, and the
- * template says how many params a send must fill.
- */
-export const AISENSY_CATALOGUE = gql`
-  query AisensyCatalogue {
-    aisensyProjectConfigured
-    aisensyCampaigns {
-      name
-      status
-      template_name
-      type
-      media_url
-      media_filename
-    }
-    aisensyTemplates {
-      id
-      name
-      status
-      category
-      language
-      body
-      param_count
-      header
-      header_format
-      needs_media
-      footer
-      buttons
-      cta_buttons {
-        type
-        text
-        url
-        url_param
-      }
     }
   }
 `;
@@ -300,31 +263,11 @@ export const DELETE_WA_CAMPAIGN = gql`
 `;
 
 /**
- * The three writes that go straight to AiSensy — nothing they touch is stored
- * here. AiSensy has no update endpoint for a template or a campaign, which is
- * why there is no update mutation to import: replacing a template means
- * deleting it and submitting a new name.
+ * With the two in aisensy.queries.ts, the writes that go straight to AiSensy —
+ * nothing they touch is stored here. AiSensy has no update endpoint for a
+ * template or a campaign, which is why there is no update mutation to import:
+ * replacing a template means deleting it and submitting a new name.
  */
-export const CREATE_AISENSY_TEMPLATE = gql`
-  mutation CreateAisensyTemplate($input: CreateAisensyTemplateInput!) {
-    createAisensyTemplate(input: $input) {
-      name
-      status
-      reason
-    }
-  }
-`;
-
-export const CREATE_AISENSY_CAMPAIGN = gql`
-  mutation CreateAisensyCampaign($input: CreateAisensyCampaignInput!) {
-    createAisensyCampaign(input: $input) {
-      name
-      status
-      template_name
-    }
-  }
-`;
-
 export const DELETE_AISENSY_TEMPLATE = gql`
   mutation DeleteAisensyTemplate($template_id: ID!) {
     deleteAisensyTemplate(template_id: $template_id)
@@ -361,6 +304,8 @@ export interface WaCampaignVariable {
 export interface WaAudienceList {
   id: string;
   name: string;
+  /** Duncit accounts, or CRM leads. */
+  kind: 'IN_APP' | 'CRM';
   member_count: number;
 }
 

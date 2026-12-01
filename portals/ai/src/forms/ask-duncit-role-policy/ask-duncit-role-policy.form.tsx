@@ -5,7 +5,7 @@ import { Card, CardContent, Chip, FormControlLabel, Stack, Switch, Typography } 
 import Grid from '@mui/material/Grid';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
-import { useTranslation } from '@duncit/shell';
+import { RhfModelSelect, useTranslation } from '@duncit/shell';
 import { buildAskDuncitRolePolicySchema, type AskDuncitRolePolicyFormProps, type AskDuncitRolePolicyValues } from './ask-duncit-role-policy.types';
 
 type PolicyResolver = Resolver<AskDuncitRolePolicyValues, unknown, AskDuncitRolePolicyValues>;
@@ -38,7 +38,7 @@ export default function AskDuncitRolePolicyForm({ initialValues, categories, dis
           </Stack>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <RhfTextField control={control} name="model" label={t('ai.askDuncit.control.model')} hint={t('ai.askDuncit.control.modelHint')} fullWidth disabled={disabled} />
+              <RhfModelSelect control={control} name="model" kind="VISION" allowCustom label={t('ai.askDuncit.control.model')} hint={t('ai.askDuncit.control.modelHint')} disabled={disabled} />
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
               <RhfTextField control={control} name="max_output_tokens" type="number" label={t('ai.askDuncit.control.maxTokens')} fullWidth disabled={disabled} />

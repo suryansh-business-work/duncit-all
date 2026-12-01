@@ -56,6 +56,7 @@ import { getUrlConfigs } from '@config/url-configs';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { loadPodClubSlugMap, podNotificationLink } from '@modules/pods/pod/pod.service';
 import { ClubModel } from '@modules/clubs/club/club.model';
+import { NO_DISCOUNT } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { PodModel } from '../../pod.model';
@@ -195,7 +196,7 @@ describe('podFinanceNow', () => {
 
     const finance = await podFinanceNow(pod);
 
-    expect(rates).toHaveBeenCalledWith({ hostUserId: host, venueId: venue });
+    expect(rates).toHaveBeenCalledWith({ hostUserId: host, venueId: venue, discount: NO_DISCOUNT });
     expect(waterfall).toHaveBeenCalledWith(400, VENUE_COST, RATES, LEGACY_TERMS);
     expect(finance).toEqual({
       collected: 400,
@@ -215,7 +216,7 @@ describe('podFinanceNow', () => {
     const pod = { _id: oid(), venue_id: oid() };
     collectedByPod.set(String(pod._id), VENUE_COST);
     const finance = await podFinanceNow(pod);
-    expect(rates).toHaveBeenCalledWith({ hostUserId: null, venueId: pod.venue_id });
+    expect(rates).toHaveBeenCalledWith({ hostUserId: null, venueId: pod.venue_id, discount: NO_DISCOUNT });
     expect(finance.negative).toBe(false);
   });
 });

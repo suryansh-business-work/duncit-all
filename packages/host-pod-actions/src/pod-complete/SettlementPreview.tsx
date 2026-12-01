@@ -111,7 +111,7 @@ export default function SettlementPreview({
         {/* What the venue's side comes to: the agreed terms, the bill entered
             above, any extra charges and the total the split below takes off the pool. */}
         {settlement.has_venue && <VenueSettlementSummary settlement={settlement} />}
-        {/* The same four-way split (the host's earning first) as Create Pod
+        {/* The same five-way split (the host's earning first) as Create Pod
             and every portal. Where the release pays less than the engine's
             host figure — an expired window, or a host side below zero — the
             two notes below say so. */}

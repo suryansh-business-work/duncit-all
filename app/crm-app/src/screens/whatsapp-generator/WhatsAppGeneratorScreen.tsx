@@ -5,19 +5,31 @@ import { YStack } from 'tamagui';
 import { waInitialConnectStep } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
+import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { StateView } from '@/components/StateView';
+import { MOBILE } from '@/constants/design';
+import { useWaOps } from '@/features/wa/useWaOps';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
 import { useWaConnect } from '@/features/whatsapp-generator/useWaConnect';
+import { CrmAppUserLeadStatsDocument } from '@/graphql/userLeads';
 import { CrmAppWhatsappConnectionDocument } from '@/graphql/whatsappGenerator';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
+import { WaOpsBar } from '@/screens/wa/WaOpsBar';
 import { WhatsAppBrowser } from './browser/WhatsAppBrowser';
 import { ConnectCard } from './connect/ConnectCard';
 import type { WaConnection } from './connect/types';
 
 const SCOPE = 'crm-app/WhatsAppGenerator';
 const NO_VARS = {};
+
+/** True when contacts of an earlier extraction are still there to show. */
+function useHasCache(connected: boolean): boolean {
+  const { data } = useGqlQuery(CrmAppUserLeadStatsDocument, NO_VARS, { skip: connected });
+  const stats = data?.waLeadStats;
+  return Boolean(stats && stats.total_contacts + stats.total_groups + stats.total_communities > 0);
+}
 
 /**
  * The connect state machine and the stepper's step live here, above the two
@@ -31,22 +43,29 @@ function GeneratorBody({
   const { t } = useTranslation();
   const wa = useWaConnect(connection, onChanged, t('crmApp.common.saveFailed'));
   const [step, setStep] = useState(() => waInitialConnectStep(connection));
-  const card = (
-    <ConnectCard
-      connection={connection}
-      wa={wa}
-      step={step}
-      onStep={setStep}
-      onChanged={onChanged}
-    />
+  const ops = useWaOps();
+  const connected = connection.status === 'CONNECTED';
+  const hasCache = useHasCache(connected);
+  const top = (
+    <YStack gap="$3">
+      <WaOpsBar ops={ops} />
+      <ConnectCard
+        connection={connection}
+        wa={wa}
+        step={step}
+        onStep={setStep}
+        onChanged={onChanged}
+      />
+    </YStack>
   );
-  if (connection.status === 'CONNECTED') return <WhatsAppBrowser top={card} />;
+  if (connected || hasCache) return <WhatsAppBrowser top={top} connected={connected} />;
   return (
     <ScrollView
-      contentContainerStyle={{ padding: 16, gap: 12 }}
+      contentContainerStyle={{ padding: MOBILE.gutter, gap: 12 }}
       keyboardShouldPersistTaps="handled"
     >
-      {card}
+      {top}
+      <StatusBox tone="info" message={t('crmWaGen.page.connectHint')} testID="wa-connect-hint" />
     </ScrollView>
   );
 }
@@ -54,8 +73,8 @@ function GeneratorBody({
 /**
  * CRM › Tools › WhatsApp Lead Generator — the portal page on the phone: link a
  * WhatsApp account through the OpenWA gateway (gateway URL + API key typed in,
- * then Connect and scan the QR), then browse its Communities / Groups / Users
- * and extract them into the WhatsApp Leads.
+ * then Connect and scan the QR), then browse its people, groups and
+ * communities. Nothing becomes a lead until a person filters, selects and adds it.
  */
 export function WhatsAppGeneratorScreen() {
   const { t } = useTranslation();

@@ -13,6 +13,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import {
+  MobileNoteWhatsappOptOutReasonDocument,
   MobileSetAllWhatsappPreferencesDocument,
   MobileSetWhatsappPreferenceDocument,
   MobileWhatsappPreferenceDocument,
@@ -203,5 +204,81 @@ describe('useWhatsAppPreferences — saving', () => {
       result.current.dismissSaved();
     });
     expect(result.current.saved).toBe(false);
+  });
+});
+
+/** The question is asked once the opt-out is saved, so it is never in front of it. */
+describe('useWhatsAppPreferences — why they stopped', () => {
+  it('asks after an opt-out is saved, not before, and not after an opt-in', async () => {
+    loaded();
+    const { result } = renderHook(() => useWhatsAppPreferences());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.reason.step).toBe('hidden');
+
+    mockRequest.mockResolvedValueOnce({ setMyWhatsappPreference: sheet() });
+    await act(async () => {
+      await result.current.setCategory('MARKETING', false);
+    });
+    expect(result.current.reason.step).toBe('asking');
+
+    mockRequest.mockResolvedValueOnce({ setMyWhatsappPreference: sheet() });
+    await act(async () => {
+      await result.current.setCategory('MARKETING', true);
+    });
+    expect(result.current.reason.step).toBe('hidden');
+  });
+
+  it('asks once for everything switched off together, and sends the reason picked', async () => {
+    loaded();
+    const { result } = renderHook(() => useWhatsAppPreferences());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    mockRequest.mockResolvedValueOnce({ setAllMyWhatsappPreferences: allOff() });
+    await act(async () => {
+      await result.current.setAll(false);
+    });
+    expect(result.current.reason.step).toBe('asking');
+
+    mockRequest.mockResolvedValueOnce({ noteMyWhatsappOptOutReason: true });
+    await act(async () => {
+      await result.current.reason.pick('TOO_MANY');
+    });
+    expect(mockRequest).toHaveBeenLastCalledWith(
+      MobileNoteWhatsappOptOutReasonDocument,
+      { reason: 'TOO_MANY' },
+      { auth: true },
+    );
+    expect(result.current.reason.step).toBe('thanked');
+  });
+
+  it('asks nothing about a change that did not save', async () => {
+    loaded();
+    const { result } = renderHook(() => useWhatsAppPreferences());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    mockRequest.mockRejectedValueOnce(new Error('offline'));
+    await act(async () => {
+      await result.current.setCategory('MARKETING', false);
+    });
+    expect(result.current.saveFailed).toBe(true);
+    expect(result.current.reason.step).toBe('hidden');
+  });
+
+  it('keeps the opt-out when the reason does not save', async () => {
+    loaded();
+    const { result } = renderHook(() => useWhatsAppPreferences());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    mockRequest.mockResolvedValueOnce({ setAllMyWhatsappPreferences: allOff() });
+    await act(async () => {
+      await result.current.setAll(false);
+    });
+    mockRequest.mockRejectedValueOnce(new Error('offline'));
+    await act(async () => {
+      await result.current.reason.pick('OTHER');
+    });
+    expect(result.current.reason.failed).toBe(true);
+    expect(result.current.saveFailed).toBe(false);
+    expect(result.current.preference?.categories.every((row) => !row.enabled)).toBe(true);
   });
 });

@@ -1,5 +1,6 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
+import { podPhase } from '@duncit/utils';
 
 import { Reveal } from '@/animations/Reveal';
 import { AdSlot } from '@/components/ads/AdSlot';
@@ -65,6 +66,8 @@ interface PodDetailsContentProps extends Pick<
 export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
   const { pod, navigation, actions, saved } = props;
   const { t } = useTranslation();
+  // Over, not merely started: an ongoing pod can still be booked, so it reads as a live one.
+  const isExpired = podPhase(pod.pod_date_time, pod.pod_end_date_time) === 'PREVIOUS';
   return (
     <RefreshScrollView
       flex={1}
@@ -92,6 +95,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
           categoryCrumbs={props.categoryCrumbs}
           isHost={props.isPodHost}
           onStatusAdded={props.refetch}
+          isExpired={isExpired}
         />
       </Reveal>
       <Reveal index={1}>
@@ -127,6 +131,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
         joined={Boolean(
           props.membershipState?.is_member || props.membershipState?.backout_in_process,
         )}
+        isExpired={isExpired}
       />
       <Reveal index={4}>
         <PodAccordions
@@ -152,6 +157,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
         kind="POD"
         id={pod.id}
         reloadKey={props.membershipState?.status ?? undefined}
+        isExpired={isExpired}
         onOpen={() =>
           navigation.navigate('ChatRoom', {
             podId: pod.id,

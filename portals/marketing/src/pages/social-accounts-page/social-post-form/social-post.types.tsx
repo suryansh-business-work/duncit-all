@@ -88,7 +88,10 @@ function addScheduleIssue(values: SocialPostFormValues, ctx: Ctx, t: Translate) 
   }
 }
 
-function addPlatformIssues(values: SocialPostFormValues, ctx: Ctx, t: Translate, accounts: SocialAccount[]) {
+/** All that is judged of an account: the network it is on. */
+export type PostAccount = Pick<SocialAccount, 'id' | 'platform'>;
+
+function addPlatformIssues(values: SocialPostFormValues, ctx: Ctx, t: Translate, accounts: readonly PostAccount[]) {
   const chosen = new Set(values.account_ids);
   const platforms = new Set(accounts.filter((account) => chosen.has(account.id)).map((account) => account.platform));
   const options = { post_type: values.post_type, captions: values.captions, first_comment: values.first_comment };
@@ -108,7 +111,7 @@ function addPlatformIssues(values: SocialPostFormValues, ctx: Ctx, t: Translate,
  * A draft only needs something in it. Publishing now also needs accounts
  * that can each take it; scheduling needs all that and a time ahead.
  */
-export const socialPostSchema = (t: Translate, accounts: SocialAccount[]) =>
+export const socialPostSchema = (t: Translate, accounts: readonly PostAccount[]) =>
   z
     .object({
       account_ids: z.array(z.string()),

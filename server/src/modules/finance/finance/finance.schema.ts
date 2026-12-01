@@ -283,35 +283,48 @@ export const financeTypeDefs = /* GraphQL */ `
     the pod paid its way (and on older releases).
     """
     funding_shortfall: Float!
+    "The commission offers this pod settled with, frozen at completion. Empty without one and on older releases."
+    commission_offers: [PodCommissionOffer!]!
+    "What those offers took off Duncit's lines. Null without one and on older releases."
+    commission_waived: CommissionWaived
   }
 
-  # The complete GST-inclusive money waterfall for one pod (engine v2):
-  # payment -> GST extraction -> platform fee -> pool -> the venue's booked
-  # slot price (Partners portal) comes off the pool -> the HOST keeps the
-  # remainder -> Duncit commission out of each side; duncit_revenue = fee +
-  # both commissions.
+  """
+  The complete GST-inclusive money waterfall for one pod (engine v2): payment,
+  GST extraction, platform fee, pool, the venue's booked amount off the pool,
+  the HOST keeps the remainder, and Duncit's commission out of each side.
+
+  Every screen shows it as five rows that add back to amount: host_receives,
+  venue_receives, club_admin_amount, Duncit Commission & Fees
+  (platform_fee_amount + host_commission_amount + venue_commission_amount) and
+  Govt Charges (gst_amount). GST is the government's, never Duncit's.
+  """
   type PodFinanceWaterfall {
     version: Int!
+    "The total collection, GST included."
     amount: Float!
     gst_pct: Float!
+    "The GST inside amount. It goes to the government."
     gst_amount: Float!
     net_amount: Float!
     platform_fee_pct: Float!
     platform_fee_amount: Float!
     pool_amount: Float!
-    # Club-admin cut (% + amount) off the pool after GST + platform fee.
+    "Club-admin cut (% and amount) off the pool after GST and the platform fee."
     club_admin_pct: Float!
     club_admin_amount: Float!
-    # The venue's fixed booked slot price, clamped to the pool.
+    "The venue's fixed booked amount, clamped to the pool."
     venue_amount: Float!
     venue_commission_pct: Float!
+    "Duncit's commission from the venue. On an agreed venue offer it is charged beside venue_amount, so venue_receives equals venue_amount."
     venue_commission_amount: Float!
     venue_receives: Float!
-    # The host's remainder: pool - venue_amount.
+    "The host's remainder, before Duncit's commission."
     host_amount: Float!
     host_commission_pct: Float!
     host_commission_amount: Float!
     host_receives: Float!
+    "The platform fee, both commissions and the club admin cut: more than the Duncit Commission & Fees row, which leaves the club admin cut out."
     duncit_revenue: Float!
     host_earn_pct: Float!
   }
@@ -364,6 +377,13 @@ export const financeTypeDefs = /* GraphQL */ `
     Spend) that the ticket money was held to. 0 when the venue set none.
     """
     venue_min_business: Float!
+    """
+    The Loyalty commission offers this pod would be created with. Every figure
+    of this projection is already at their reduced rates. Empty without one.
+    """
+    commission_offers: [PodCommissionOffer!]!
+    "What the host earns more than at the standard rates, with every spot sold. 0 without an offer."
+    commission_saving: Float!
   }
 
   "Why a paid pod's money does not work (PodEarningsProjection.viability_reason)."
@@ -433,6 +453,10 @@ export const financeTypeDefs = /* GraphQL */ `
     the platform, so the waterfall is all zeros — hide the breakdown.
     """
     is_free: Boolean!
+    "The Loyalty commission offers on this pod; the waterfall is already at their reduced rates."
+    commission_offers: [PodCommissionOffer!]!
+    "What those offers take off Duncit's lines: live so far, or frozen once the pod settled. All 0 without one."
+    commission_waived: CommissionWaived!
   }
 
   type EarningsSummary {
@@ -637,6 +661,10 @@ export const financeTypeDefs = /* GraphQL */ `
     saying who funds it.
     """
     funding_shortfall: Float!
+    "The Loyalty commission offers on this pod; every figure is already settled at their reduced rates."
+    commission_offers: [PodCommissionOffer!]!
+    "What those offers take off Duncit's lines. All 0 without one."
+    commission_waived: CommissionWaived!
   }
 
   """
@@ -812,11 +840,14 @@ export const financeTypeDefs = /* GraphQL */ `
     podPaymentReleasesTable(query: TableQueryInput): PodPaymentReleaseTablePage!
     "One pod request with every payout on it (finance roles only)."
     podPaymentRelease(id: ID!): PodPaymentReleaseDetail!
-    # Live preview of the host/venue split for a pod given a venue bill.
-    # host_user_id picks which co-host's commission override prices it
-    # (default: the primary host) — must match the completion input, as must
-    # include_slot_price (true: the bill on top of the slot price; false: instead
-    # of it; left out: the bill is evidence only — see CompletePodInput).
+    """
+    Live preview of how completing a pod would share its money, given a venue
+    bill. host_user_id picks which co-host's commission override prices it
+    (default: the primary host) and must match the completion input, as must
+    include_slot_price (true: the bill on top of the slot price; false: instead
+    of it; left out: the bill is evidence only). In the waterfall, GST
+    (gst_amount) is the government's and is never Duncit's.
+    """
     podSettlementPreview(
       pod_id: ID!
       venue_bill_amount: Float!
@@ -830,14 +861,21 @@ export const financeTypeDefs = /* GraphQL */ `
     myHostPayouts: [PaymentReleaseRequest!]!
     # A venue owner's payouts across every venue they own (Venue Earnings).
     myVenuePayouts: [PaymentReleaseRequest!]!
-    # Complete financial breakdown for one pod — frozen snapshot once settled,
-    # live at current dynamic rates otherwise. Pod host, venue owner, or admin.
+    """
+    Complete financial breakdown for one pod: the frozen snapshot once settled,
+    live at current rates otherwise. Pod host, venue owner, or admin. In the
+    waterfall, GST (gst_amount) is the government's and is never Duncit's;
+    Duncit's own part is the platform fee and the two commissions.
+    """
     podFinanceBreakdown(pod_id: ID!): PodFinanceBreakdown!
-    # Potential-earnings preview for Create-a-Pod, using the signed-in host's
-    # effective rates. pod_amount is the GST-inclusive ticket price PER SPOT and
-    # no_of_spots the total capacity — the server bills (no_of_spots - 1) because
-    # the host's own spot is free. venue_id resolves the venue's commission %;
-    # venue_amount is the picked slot's price (Partners portal).
+    """
+    Potential-earnings preview for Create-a-Pod, using the signed-in host's
+    effective rates. pod_amount is the GST-inclusive ticket price PER SPOT and
+    no_of_spots the total capacity; the server bills (no_of_spots - 1) because
+    the host's own spot is free. venue_id resolves the venue's commission %;
+    venue_amount is the picked slot's price (Partners portal). In the waterfall,
+    GST (gst_amount) is the government's and is never Duncit's.
+    """
     potentialPodEarnings(
       pod_amount: Float!
       no_of_spots: Int!
@@ -928,8 +966,10 @@ export const financeTypeDefs = /* GraphQL */ `
     every release approved.
     """
     approvePodPaymentRelease(id: ID!, shortfall_funding_note: String): PodPaymentReleaseDetail!
-    # Host (or admin) completes a pod: enter venue bill + party media, create
-    # the reconciled payout releases for Finance to approve.
+    """
+    Host (or admin) completes a pod: enter the venue bill and party media, and
+    create the reconciled payout releases for Finance to approve.
+    """
     completePodSettlement(input: CompletePodInput!): PodSettlementResult!
     # Per-host commission override (0 = inherit the global default).
     setHostDeductions(user_id: ID!, host_commission_pct: Float!): Boolean!

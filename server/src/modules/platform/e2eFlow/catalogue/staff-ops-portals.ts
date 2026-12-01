@@ -385,6 +385,23 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Choose OpenAI models',
+        description: 'Environment > OpenAI > Models: the live model list, switches, defaults, efforts, prices and warnings (openAiModelCatalog, openAiModelsTable).',
+        steps: [
+          ['Open the OpenAI category and click the Models tab', 'URL gets ?selectedtab_openai=models; "N switched on of M models this key can use", when models and prices were read, six default pickers and the model table'],
+          ['Click "Fetch from OpenAI"', 'Toast "Models, prices and efforts are up to date"; the read times move to now'],
+          ['Open the Models tab with no OpenAI key', 'Warning "Add an OpenAI API key under Keys to load its models." and "Fetch from OpenAI" is disabled'],
+          ['Switch on a model with no High cost chip', 'Toast "<model> is switched on"; the model is offered in the pickers of the AI portal and Duncit Intel'],
+          ['Switch on a model with the High cost chip', 'Confirm "<model> is a high cost model" with its price and how many times the default it costs; Cancel leaves it off'],
+          ['Try to switch off a default model', 'Its switch is disabled with the tooltip "A default model stays on. Choose another default to switch it off."'],
+          ['Switch off a model that prompts name', 'Confirm "N places name this model. They will run on the default model instead."'],
+          ['Set the effort of a reasoning model to High', 'Confirm that OpenAI bills the thinking as output; on "Raise it" toast "Effort saved for <model>"'],
+          ['Pick another model in the Text default', 'Toast "<model> is now the default" and its row shows "Default: Text"'],
+          ['Open the "Deep thinking" tab of the table', 'Only reasoning models are listed, each with an effort select'],
+          ['Set "High output price" to 0 and Save', 'The field shows "Between 0.01 and 10000" and nothing is saved'],
+        ],
+      },
+      {
         name: 'Export and import entries',
         description: 'JSON export with secrets and overwrite-by-name import.',
         steps: [
@@ -953,19 +970,19 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Tech: App Builds',
     description:
-      'Android and iOS CI builds at /app-builds/android and /app-builds/ios: create a build, watch it, download artifacts, push to Google Play and delete. Server resolvers allow SUPER_ADMIN and TECH_MANAGER.',
+      'Android and iOS CI builds at /mobile-apps/duncit/android/builds and /mobile-apps/duncit/ios/builds: create a build, watch it, download artifacts, push to Google Play and delete. Server resolvers allow SUPER_ADMIN and TECH_MANAGER.',
     sub_flows: [
       {
         name: 'Browse builds and open build details',
         description: 'Per-platform build table with live polling.',
         steps: [
-          ['Open /app-builds', 'Redirects to /app-builds/android with header "Android Builds"'],
+          ['Open /app-builds', 'Redirects to /mobile-apps/duncit/android/builds with header "Android Builds"'],
           ['Look at the table', 'Columns When, Status, Version, File, Commit, Changes, Size, Took, Environment, Started by, Slack, Google Play, Links; empty text "No builds yet — they appear here after the next merge to main."'],
           ['Search a commit SHA', 'Only builds with that commit are listed'],
           ['Hover the status of a QUEUED/RUNNING row', 'Tooltip "<stage> — Running for N min"; the table refetches every 15 s while it is live'],
           ['Hover a row stuck QUEUED for over 130 minutes', 'Warning tooltip "This build never reported an outcome..."'],
           ['Click a row', 'Build details dialog with Version, Environment, Started by, Size, Took, Progress stages, Artifacts, Google Play pushes and Commits'],
-          ['Switch to /app-builds/ios', 'Header "iOS Builds"; rows are IPA builds and no Google Play column is shown'],
+          ['Switch to /mobile-apps/duncit/ios/builds', 'Header "iOS Builds"; rows are IPA builds and no Google Play column is shown'],
         ],
       },
       {
@@ -1825,26 +1842,41 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'CRM: WhatsApp Leads',
-    description: 'WhatsApp user leads at /user-leads and /user-leads/:id with create, import, export, clean, edit and delete.',
+    description: 'WhatsApp user leads at /user-leads and /user-leads/:id: advanced filters, lists, bulk edits, messages, bulk sends, AI, import, export and delete.',
     sub_flows: [
       {
         name: 'Manage WhatsApp user leads',
         description: 'List actions.',
         steps: [
-          ['Open /user-leads', 'Cards Total Leads, Communities, Groups, Contacts and a table Name, Phone, Community, Groups, Imported'],
+          ['Open /user-leads', 'Cards Total Leads, Communities, Groups, Contacts, tabs Leads, Lists and Bulk sends, and the leads table'],
           ['Click New and enter phone "123"', 'Error "Enter a valid phone number (8–15 digits, with country code)."'],
           ['Enter a valid phone with name and Create', 'The lead appears and Total Leads increases'],
-          ['Click Import and choose an .xlsx with phone and name columns', 'Toast "Imported X new · Y duplicates · Z invalid skipped."'],
-          ['Click Clean and "Clean now"', 'Toast "Cleaned: X invalid + Y duplicate leads removed · Z remain."'],
-          ['Click Export', 'whatsapp-leads.xlsx downloads'],
-          ['Delete a lead', 'Confirm "Delete lead?"; toast "Deleted 1 lead(s)."'],
+          ['Click Import and choose an .xlsx with phone and name columns', 'Toast "Imported X new, Y already there, Z with no valid number."'],
+          ['Click Clean and "Clean now"', 'Toast "Removed X invalid and Y duplicate leads. Z remain."'],
+          ['Click Export', 'whatsapp-leads.xlsx downloads with the leads the view matches'],
+          ['Delete a lead', 'Confirm "Delete this lead?"; toast "Deleted 1 lead."'],
+        ],
+      },
+      {
+        name: 'Filter, group and write to WhatsApp leads',
+        description: 'Advanced filter, lists, bulk edits and bulk sends.',
+        steps: [
+          ['Click Filters, add "City is any of Lucknow" and a group "Match any" with two tags, and Apply', 'The match count is shown before Apply and the table holds exactly that many leads'],
+          ['Type "people who replied last week" and click Ask AI', 'The rules are filled in and explained; nothing changes until Apply'],
+          ['Click "Save as list" and name it', 'The list appears on the Lists tab with its leads and how many can be messaged'],
+          ['Tick two leads and edit them: add a tag, leave them out of campaigns with a reason', 'Both rows show the tag and "Left out of campaigns"'],
+          ['Start a bulk send to the list', 'The check step says who is left out and why, the warnings, and how many days it takes; the last step needs a tick'],
+          ['Start it with a flagged and an opted-out lead in the list', 'Both are "Left out" with the reason and get no message'],
+          ['Pause, resume and cancel the bulk send', 'The status and counters follow; a cancelled send cannot be resumed'],
         ],
       },
       {
         name: 'View a WhatsApp lead',
         description: 'Detail page.',
         steps: [
-          ['Click a row', '/user-leads/:id shows +phone, Source WhatsApp account, Imported, Contact JID, Communities and Groups'],
+          ['Click a row', '/user-leads/:id shows the person, whether they already use Duncit, their groups, place, tags, flags and message counts'],
+          ['Open Messages and send a text, then an image with a caption', 'Both appear as sent; a reply is read in with Refresh'],
+          ['Open Edit and switch on the do-not-campaign flag with a reason', 'The flag, who set it and when are shown'],
           ['Open an unknown id', 'Warning "Lead not found."'],
         ],
       },
@@ -1852,7 +1884,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'CRM: WhatsApp Lead Generator',
-    description: 'Connect a WhatsApp gateway, browse communities, groups and users, and extract leads at /tools/whatsapp.',
+    description: 'Connect a WhatsApp gateway, extract people with their groups, filter them, add the picked ones to leads, and handle the gateway logs at /tools/whatsapp.',
     sub_flows: [
       {
         name: 'Connect the WhatsApp gateway',
@@ -1869,11 +1901,62 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Extract leads from WhatsApp',
         description: 'Background extraction with a global widget.',
         steps: [
-          ['Click Extract', '"Extraction in progress — data updates automatically." and the bottom-right widget "Extracting data…" with progress'],
-          ['Navigate to /venue-leads', 'The extraction widget stays visible with Valid, Invalid, Duplicates, New leads chips'],
+          ['Click Extract', 'The bottom-right widget "Extracting data…" with progress; no lead is created'],
+          ['Navigate to /venue-leads', 'The extraction widget stays visible with its counts'],
           ['Click Details on the widget', 'Dialog "Extraction summary" with communities, groups and counts'],
           ['Click "Cancel extraction"', 'The widget reads "Extraction cancelled"'],
-          ['Open a group on the Groups tab', 'The members dialog lists members and they are saved as user leads'],
+          ['Open the Users tab', 'A table with name, number (or "Number hidden by WhatsApp"), groups, communities, messages, already a lead and already on Duncit'],
+          ['Click a group on the Groups tab', 'The Users tab opens filtered to that group'],
+          ['Filter to "Not yet a lead", tick two people and click "Add to leads" with a tag', 'The result says how many were added, were leads already, or hide their number; they appear once each in /user-leads'],
+        ],
+      },
+      {
+        name: 'Sending limits and gateway logs',
+        description: 'What protects the linked number, and the errors it raised.',
+        steps: [
+          ['Open Sending limits and enter a daily limit of 501', 'Error "Enter a number from 1 to 500."'],
+          ['Save valid limits', 'Toast "Sending limits saved"; today’s use is shown beside them'],
+          ['Open Logs and pick an open error', 'Its detail and the suggested action; "Restart the connection" and "Pause all bulk sends" can be run from here'],
+          ['Mark it as handled with a note', 'It moves to the handled logs with who and when, and the badge count drops'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'CRM: Move leads',
+    description:
+      'Leads filed under the wrong lead type moved to the right one at /tools/move-leads, and in the Duncit CRM app under More › Tools. crmLeadsToMove and moveCrmLeads allow SUPER_ADMIN and CRM_MANAGER only (leadMove.resolver.ts).',
+    sub_flows: [
+      {
+        name: 'Pick the types and the leads',
+        description: 'The form and the list of the From type.',
+        steps: [
+          ['Open Tools > Move leads', 'Header "Move leads", the intro, a form with Move from (Venue leads), Move to and Reason, and the venue leads newest first with a tick box each'],
+          ['Read the rows', 'Lead, Area and city, Status, Owner, Quality and Added; no phone or email is shown'],
+          ['Choose Move from "Host leads"', 'The list shows host leads and nothing stays ticked; "Host leads" cannot be picked in Move to'],
+          ['Search by a phone number of one lead', 'Only that lead is listed'],
+          ['Press Move with leads ticked and no Move to', '"Pick the lead type to move them to." and nothing is sent'],
+          ['Type a reason over 300 characters', '"Keep the reason under 300 characters."'],
+        ],
+      },
+      {
+        name: 'Move leads and read the outcome',
+        description: 'Each lead moves on its own, keeps its id and history, and is reported.',
+        steps: [
+          ['Tick two venue leads, pick Move to "Host leads", press "Move 2 leads"', 'Dialog "Move 2 leads?" saying they leave Venue leads and become Host leads'],
+          ['Press Move', 'Toast "2 moved, 0 skipped, 0 failed."; each lead is listed as Moved with an "Open lead" link and the fields kept in its notes'],
+          ['Press "Open lead"', 'The host lead opens with its contacts, status, owner, call and email logs, reminders and images; its quality score is worked out again'],
+          ['Open Venue Leads', 'The moved leads are no longer listed there'],
+          ['Move a host lead without a city to "Venue leads"', 'Failed: "A venue lead needs a city. Add the city to this lead, then move it."; the lead stays a host lead'],
+        ],
+      },
+      {
+        name: 'Refused to everyone but CRM staff',
+        description: 'The server gate, whatever the client shows.',
+        steps: [
+          ['Call moveCrmLeads with a MARKETING_MANAGER or CITY_ADMIN token', 'Access Denied (FORBIDDEN)'],
+          ['Open marketing.duncit.com/tools/move-leads', 'The Marketing dashboard opens; its Tools section holds only Links'],
+          ['In the Duncit CRM app open More > Tools > Move leads', 'The same form, list, confirm and result as the portal'],
         ],
       },
     ],
@@ -2511,6 +2594,48 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Loyalty: Commission Offers',
+    description: 'Campaigns that lower Duncit\'s charges on chosen hosts\' and venues\' next pods, at loyalty.duncit.com/commission-offers/*.',
+    sub_flows: [
+      {
+        name: 'Create, publish and end an offer',
+        description: 'Draft, members, publish with messages, end.',
+        steps: [
+          ['Open /commission-offers/new and click "Save draft" with no name', 'Errors under the name and both dates'],
+          ['Enter a discount of 0 or 101', 'Error "Enter a whole number from 1 to 100."'],
+          ['Enter a name, 100%, 1 pod, today to next week and save', 'Toast "Draft saved. Add hosts and venues, then publish it." and the offer opens as Draft'],
+          ['Click "Add hosts and venues" and confirm with nobody chosen', 'Error "Choose at least one group, list, host or venue."'],
+          ['Search a host by name, pick them and confirm', 'The host is listed with Email and WhatsApp "Waiting"'],
+          ['Click "Publish" and confirm', 'Status Running; the host gets the email, the WhatsApp message and the in-app notice once each'],
+          ['Edit the discount', 'The field is disabled; only the name, description, end date and more pods can change'],
+          ['Add another host while it runs', 'They are messaged straight away'],
+          ['Click "End offer" and confirm', 'Status Ended; new pods are charged as usual and pods already created keep the offer'],
+        ],
+      },
+      {
+        name: 'A host uses the offer on a pod',
+        description: 'mWeb and the app, from Create a Pod to settlement.',
+        steps: [
+          ['Open Create a Pod as a host on the offer (mWeb and the app)', 'A banner names the offer, what Duncit does not charge, the pods left and the end date'],
+          ['Enter a price and spots', '"Offer applied" with what the host earns more; the Duncit lines below are 0 on the charges it covers'],
+          ['Create the pod', 'The offer\'s pods used goes up by one and the next pod is quoted without it once none are left'],
+          ['Cancel the pod', 'The use is given back and can be used on the next pod'],
+          ['Complete a pod on the offer', 'The payout request settles at the reduced charges; Pods on Offer shows it Settled with what Duncit did not earn'],
+        ],
+      },
+      {
+        name: 'Read the dashboard',
+        description: 'Figures and access.',
+        steps: [
+          ['Open /commission-offers/dashboard', 'Tiles Not earned by Duncit, Used the offer, Hosted free of commission, Pods on an offer, Given an offer, Ticket money, Earned by hosts, Emails sent'],
+          ['Change Period to "Last 24 months"', 'URL gets ?months=24 and the charts re-render'],
+          ['Click a campaign', 'Its page opens with its own figures, members and pods'],
+          ['Open an offer with a read-only seat', 'No New offer, Publish, Add or Remove buttons; the server refuses the writes'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Loyalty: Duncit Coin',
     description: 'Coin dashboard, transactions ledger, payout rules, expiry and manual grants at loyalty.duncit.com/duncit-coin/*.',
     sub_flows: [
@@ -2655,7 +2780,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Sign in to marketing.duncit.com with an account lacking MARKETING_MANAGER', 'The shell refuses access and no marketing page renders'],
           ['Call reviewAdRequest with a CITY_ADMIN token', 'FORBIDDEN — ad review allows only SUPER_ADMIN and MARKETING_MANAGER'],
-          ['Sign in with a MARKETING_MANAGER account', 'The Dashboard opens with the grouped nav Overview (Dashboard, My Tasks, Approvals, Activity), Social media (Accounts), Publishing (Calendar), Leads (Instagram Leads), Campaigns (Email, Target Audience, Notifications, App Popups, Status, Mail Preferences, Occasions, Coupons, Short Links, External Links, Ads), Analytics (Member contacts) and Settings (Integrations); Settings is hidden from anyone without SUPER_ADMIN or MARKETING_MANAGER'],
+          ['Sign in with a MARKETING_MANAGER account', 'The Dashboard opens with the grouped nav Overview (Dashboard, My Tasks, Approvals, Activity), Direct Messages, Publishing (Calendar, Pod promotions), Create, Outreach, Automation, Campaigns (Dashboard, Audiences, Emails Campaign, WhatsApp Campaign, App Campaign, Socials Campaign, Campaign Settings), Ads (Ads Approval, Live Ads, Ads Settings), Tools > Links (Short Links, External Links), Analytics, Settings (Social Accounts, Integrations) and Occasions at the bottom; Integrations and Approvals are hidden from anyone without SUPER_ADMIN or MARKETING_MANAGER'],
         ],
       },
       {
@@ -2667,7 +2792,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
           ['Check "Where clicks came from" with no link traffic', 'Empty text "No clicks recorded yet."'],
           ['Read "What is set up"', 'Counts for Active short links, Short links in total, Saved audience lists, Campaigns scheduled and Campaigns failed'],
           ['Read "Engagement by network", "Leads by stage" and "Automation"', 'Engagement per connected network (empty text "No engagement recorded yet."), the lead pipeline by stage in pipeline order ("No leads found yet."), and the automation runs waiting, running, completed and failed in the window — the Automation title carries the AI spend in dollars, the unit of the AI rate card ("Automation · $N AI spend") when any was spent, and reads "Nothing has run yet." when none ran'],
-          ['Click Connected accounts, Posts published or Leads found', 'Navigates to /social/accounts, /publish/calendar or /leads/instagram'],
+          ['Click Connected accounts, Posts published or Leads found', 'Navigates to /settings/social-accounts, /publish/calendar or /leads/instagram'],
           ['Count an account that failed its daily health check', 'It is still a connected account, and it is counted under "need attention" beside the expired ones'],
           ['Click a link in the top links card', 'Navigates to /short-links/:linkId'],
         ],
@@ -2675,36 +2800,160 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Target Audience',
-    description: 'Saved audience lists built from filters, with hand-picked additions and removals, at /audience.',
+    name: 'Marketing: Campaigns',
+    description:
+      'Campaigns in the Marketing console: the dashboard at /campaigns, a list and a page per channel, Campaign Settings at /campaigns/settings, and the actions on a campaign. Email and app campaigns need SUPER_ADMIN, CITY_ADMIN or MARKETING_MANAGER; WhatsApp also COMMUNICATIONS_MANAGER; social also MARKETING_EDITOR; settings are changed by SUPER_ADMIN and MARKETING_MANAGER. A campaign to a CRM list also needs a seat that works with leads.',
     sub_flows: [
       {
-        name: 'Create an audience list',
-        description: 'Two-step create: choose the audience with filters, then name the list.',
+        name: 'Who sees which channel',
+        description: 'The menu and the server agree on it.',
         steps: [
-          ['Open /audience and click "Create list"', 'Navigates to /audience/new with a stepper "Choose the audience" > "Name the list" and a people count chip'],
+          ['Sign in as MARKETING_MANAGER', 'Campaigns holds Dashboard, Audiences, Emails Campaign, WhatsApp Campaign, App Campaign (Notifications, App Popups, Custom Status), Socials Campaign (Instagram, Facebook, Threads, YouTube, LinkedIn, X) and Campaign Settings'],
+          ['Sign in as MARKETING_EDITOR', 'Campaigns holds Socials Campaign only'],
+          ['As MARKETING_EDITOR call campaignsTable(channels: [EMAIL])', 'FORBIDDEN "Access Denied"'],
+          ['As COMMUNICATIONS_MANAGER call campaignsTable(channels: [WHATSAPP]), then [EMAIL]', 'WhatsApp campaigns are returned; email is FORBIDDEN'],
+          ['As CITY_ADMIN call updateCampaignSettings', 'FORBIDDEN; campaignSettings itself is readable'],
+          ['As a member call campaignsTable, campaignDashboard, campaignDetail or campaignRecipientsTable', 'FORBIDDEN each time'],
+        ],
+      },
+      {
+        name: 'Read the campaigns dashboard',
+        description: 'What went out in a window, against the same time before it.',
+        steps: [
+          ['Open Campaigns > Dashboard', '"Campaigns dashboard" with the Messages tiles (Campaigns, Sent, Delivered, Opened, Clicked, Unsubscribed, Failed, Conversions, Revenue, Cost), each with how it moved ("Up 12%", "Down 3%", "No change" or "Nothing before to compare with")'],
+          ['Look at "Socials"', 'Posts out, Reached, Link clicks, Clicked, Comments, Failed, Conversions and Revenue of posts, never added to the messages'],
+          ['Pause or fail a campaign and reload', '"1 campaign needs you." and the campaign under "Needs attention"'],
+          ['Schedule one, start one and read the lists', '"Coming up" has the scheduled one with its time, "Running now" the other with "N of M sent", "Top campaigns" the ones people opened'],
+          ['Read "By channel"', 'A bar and a table row per channel; a row opens that channel’s list'],
+          ['Call campaignDashboard with a range of more than 366 days', 'BAD_USER_INPUT "Pick a range of at most 366 days"'],
+        ],
+      },
+      {
+        name: 'One campaign’s page',
+        description: 'Everything that happened, a tab at a time.',
+        steps: [
+          ['Click a campaign in any list', 'Its page opens with Overview, Recipients, Links, Content and Audience; a social campaign has no Recipients and no Audience'],
+          ['Read Overview', '"How far it got" (sent, delivered, opened, clicked), the figures, opens and clicks over time, "Best hours", devices, operating systems, browsers, cities and countries'],
+          ['Open the email in Gmail or Apple Mail without reading it', 'The machine’s open is under "Opened by machines" and never under Opened'],
+          ['On Recipients pick "Not opened" under Show', 'Only the people who got it and did not open it'],
+          ['Click a person', 'A drawer with their address, status and reason, and every open and click with its time, place and device'],
+          ['Read Links', 'Each tracked link with its clicks, the people who followed it and its last click'],
+          ['Read Audience', 'The audience as it was when the campaign went out: its name, kind, filters in words and the lists left out'],
+          ['Read a lead’s address as MARKETING_MANAGER', 'Masked like "a***@example.com"; in full for SUPER_ADMIN and CRM_MANAGER'],
+        ],
+      },
+      {
+        name: 'Save people out of a campaign',
+        description: 'A fixed audience and a file.',
+        steps: [
+          ['On Recipients pick "Clicked" and press "Save as audience"', '"Save as a fixed audience" says who is saved'],
+          ['Type a name and save', 'A Fixed list with exactly those people; the campaign is untouched'],
+          ['Press "Download CSV"', 'A file of the people shown, masked where the page masks'],
+          ['Call createAudienceFromCampaign with a filter nobody fits', 'BAD_USER_INPUT "Nobody in this campaign fits that"'],
+        ],
+      },
+      {
+        name: 'Act on a campaign',
+        description: 'Only what its state allows, each asked first.',
+        steps: [
+          ['Pause one that is going out', '"Pause this campaign?" says how many are still waiting; after it the state is Paused and nobody else gets it'],
+          ['Resume it', 'It carries on with whoever is left; nobody gets it twice'],
+          ['Cancel one part-way', 'Whoever was not reached never is, and is listed under Left out with "Cancelled"'],
+          ['Try failed again on one with failures', 'Only the people it failed to reach are tried; somebody who was being written to when a server stopped is not, since they may have it'],
+          ['Duplicate one', 'The wizard opens filled from it as "Copy of <name>"; saving makes a new draft'],
+          ['Delete a draft', '"“<name>” deleted."'],
+          ['Call deleteCampaign on one that reached somebody', 'BAD_USER_INPUT "A campaign that reached somebody is kept. Only one that reached nobody can be deleted."'],
+          ['Stop the server while a campaign is going out and start it again', 'It goes on by itself; each person is written to once'],
+        ],
+      },
+      {
+        name: 'Campaign settings',
+        description: 'How every campaign runs.',
+        steps: [
+          ['Open Campaign Settings as MARKETING_MANAGER', 'Tabs General, Email, WhatsApp, App and Social, filled with what is stored'],
+          ['Type "25:00" as the start of quiet hours', '"Enter a time such as 21:00"'],
+          ['Type 0 emails a minute', '"Enter a number from 1 to …" and nothing is saved'],
+          ['Switch quiet hours on from 21:00 to 09:00 and start a campaign at 22:00', 'It waits: "Waiting for quiet hours to end, at …", and goes out after them'],
+          ['Limit campaign emails per person to 1 in 7 days and send two campaigns to the same people', 'The second leaves them out as already messaged'],
+          ['Open it as CITY_ADMIN', 'Everything is read-only with "Only a marketing manager can change these."'],
+        ],
+      },
+      {
+        name: 'The campaigns of one audience',
+        description: 'On the page of a saved list.',
+        steps: [
+          ['Open a saved audience that was sent a campaign', 'A Campaigns table with each campaign of every channel that went to it; a row opens the campaign'],
+          ['Open one that never was', '"No campaign has been sent to this audience."'],
+        ],
+      },
+      {
+        name: 'Old addresses still work',
+        description: 'Bookmarks from before campaigns.',
+        steps: [
+          ['Open /notifications, /app-popups and /status', 'Campaigns > App Campaign > Notifications, App Popups and Custom Status open; what was made before is on the Earlier tab'],
+          ['Open /campaigns/email/new', 'The email wizard opens on its first step'],
+          ['Call createMarketingCampaign and sendMarketingCampaign as an older console does', 'They work as before, on the new engine'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: Audiences',
+    description:
+      'Campaigns > Audiences at /audience: In-App lists of Duncit accounts and CRM lists of leads, how each updates after it is saved (Live, Fixed, or Live, add only), fixed copies, and sending an email or a WhatsApp message to a CRM list. A CRM list needs SUPER_ADMIN, MARKETING_MANAGER or CRM_MANAGER; its contacts are masked unless the viewer is SUPER_ADMIN or CRM_MANAGER.',
+    sub_flows: [
+      {
+        name: 'Open the two kinds of audience',
+        description: 'The hub and the lists behind each card.',
+        steps: [
+          ['Open Campaigns > Audiences as MARKETING_MANAGER', '/audience shows "Audiences" with two cards, "In-App Audience" and "CRM Audience", each with how many lists there are, "View lists" and "Create list"'],
+          ['Click "View lists" on "In-App Audience"', 'Navigates to /audience/in-app: the saved lists of accounts with List, Owner, People, Updates, Criteria and Created'],
+          ['Go back and click "View lists" on "CRM Audience"', 'Navigates to /audience/crm: the saved lists of leads with Leads, Updates and Lead types'],
+          ['Filter the Updates column by "Fixed"', 'Only the fixed lists are shown'],
+          ['Open the old address /audience/new', 'Redirects to /audience/in-app/new'],
+        ],
+      },
+      {
+        name: 'Create an In-App list',
+        description: 'Two-step create: choose the audience with filters, then name the list and how it updates.',
+        steps: [
+          ['On /audience/in-app click "Create list"', 'Navigates to /audience/in-app/new with a stepper "Choose the audience" > "Name the list" and a people count chip'],
           ['Apply filters (e.g. City, Age, Email verified)', 'The people table and the count chip update to the matching members'],
           ['Apply filters nobody matches', 'Table empty text "No one matches these filters."'],
-          ['Click Next', 'Step 2 shows List name, List description and List owner (defaults to you)'],
+          ['Click Next', 'Step 2 shows List name, List description, List owner (defaults to you) and "How this list updates" on Live, with "You cannot change this later."'],
           ['Submit with List name empty', 'Error "Give the list a name"'],
           ['Enter a 501-character description', 'Error "Keep the description under 500 characters"'],
-          ['Fill the name and click "Save list"', 'Toast "“<name>” saved" and navigates back to /audience with the new row'],
+          ['Fill the name and click "Save list"', 'Toast "“<name>” saved" and navigates back to /audience/in-app with the new row'],
         ],
       },
       {
         name: 'Leave the create page with filters applied',
         description: 'Unsaved filters ask before discarding.',
         steps: [
-          ['On /audience/new apply two filters and press Back', 'Confirm "Leave without saving?" — "You have 2 filters applied. Leaving now discards them and no list is created."'],
-          ['Click "Discard filters"', 'Navigates to /audience and no list is created'],
-          ['Open /audience/new with no filters and press Back', 'Navigates straight to /audience without a dialog'],
+          ['On /audience/in-app/new apply two filters and press Back', 'Confirm "Leave without saving?" — "You have 2 filters applied. Leaving now discards them and no list is created."'],
+          ['Click "Discard filters"', 'Navigates to /audience/in-app and no list is created'],
+          ['Open /audience/in-app/new with no filters and press Back', 'Navigates straight to /audience/in-app without a dialog'],
+          ['On /audience/crm/new pick a second lead type and press Back', 'Confirm "Leave without saving?" — "Leaving now discards these filters and no list is created."'],
+        ],
+      },
+      {
+        name: 'How a list updates after it is saved',
+        description: 'Live follows its filters, Fixed never changes, Live, add only gains and never loses.',
+        steps: [
+          ['Save the same filter three times, as Live, Fixed and "Live, add only"', 'All three hold the same people'],
+          ['Make another account match the filter and reload each list', 'It joins the Live list; it joins the add-only list on its next sync (at most ten minutes, and always before a send); the Fixed list is unchanged'],
+          ['Make an account that was in all three stop matching', 'It leaves the Live list only'],
+          ['Open the Fixed list', 'Chips "Fixed" and "Fixed on <date>", the size reads "<N> people", and there is no "Add user" and no Remove on any row'],
+          ['Call addAudienceListMembers or removeAudienceListMember on the Fixed list', 'BAD_USER_INPUT: "A fixed list never changes: nobody can be added or removed"'],
+          ['Open the add-only list', 'Chips "Live, add only" and "New matches last added <date>"; people can still be added and removed by hand, and a removed one stays out'],
+          ['Close an account that is in the Fixed list', 'It is no longer counted or sent to'],
         ],
       },
       {
         name: 'Add and remove members by hand',
-        description: 'Manual overrides on a saved list.',
+        description: 'Manual overrides on a saved In-App list that is not fixed.',
         steps: [
-          ['Click a list row on /audience', 'Navigates to /audience/:listId showing "Owned by <owner>", "<N> people right now" and a chip per filter (or "No filters — everyone")'],
+          ['Click a list row on /audience/in-app', 'Navigates to /audience/:listId showing "Owned by <owner>", "<N> people right now" and a chip per filter (or "No filters — everyone")'],
           ['Click "Add user"', 'Dialog "Add people to this list" with search "Search by name, email or phone" and "Whoever you pick stays in this list, whether or not they match its filters."'],
           ['Search a name that is not a candidate', '"No one matches that search." shows'],
           ['Tick two people', 'Footer reads "2 selected" and Add is enabled'],
@@ -2715,63 +2964,155 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
-        name: 'Delete an audience list',
-        description: 'Deleting a list does not touch the people in it.',
+        name: 'Duplicate a list as Fixed',
+        description: 'A copy of whoever a list of either kind holds right now; the original goes on as it was.',
         steps: [
-          ['Click Delete on a list row', 'Confirm "Delete this audience list?" — "“<name>” will be removed. The people in it are not affected — a list only stores filters."'],
+          ['Click "Duplicate as Fixed" on a list row', 'Dialog "Duplicate as a Fixed list" with the name "<name> (fixed)"; the list itself does not open'],
+          ['Clear the name and click "Duplicate"', 'Error "Give the copy a name"'],
+          ['Type a name and click "Duplicate"', 'Toast "“<name>” saved" and a new row with Updates "Fixed"'],
+          ['Open the copy', 'It holds exactly who the list held: people added by hand are in it, people removed by hand are not, and it keeps the filters it was built with'],
+          ['Make somebody new match the original', 'The original gains them and the copy does not'],
+        ],
+      },
+      {
+        name: 'Delete an audience list',
+        description: 'Deleting a list does not touch the people or the leads in it.',
+        steps: [
+          ['Click Delete on a list row', 'Confirm "Delete this audience list?" — "“<name>” will be removed. Nobody in it is affected."'],
           ['Click Delete', 'Toast "“<name>” deleted" and the row disappears'],
+        ],
+      },
+      {
+        name: 'Create a CRM list',
+        description: 'Lead types, groups of filters and a preview that follows them.',
+        steps: [
+          ['On /audience/crm click "Create list"', 'Navigates to /audience/crm/new: "Venue leads" is picked, "No filters: every lead of the types you picked is in the list." and the Preview counts and lists every venue lead'],
+          ['Unpick every lead type', '"Pick at least one lead type"; the preview reads "Finish the filters to see who they match."'],
+          ['Pick "Venue leads" and "Host leads", then "Add group"', 'Group 1 appears with an empty filter; Next says "Pick a filter"'],
+          ['Pick "City", "is any of" and two cities', 'After a short pause the counts (total, per lead type, with an email, with a phone or WhatsApp number, different email addresses) and the table show only those leads'],
+          ['Add a filter "Minimum capacity" "is at least" 50', 'Caption "Only narrows Venue leads. Other lead types are not affected."; the host leads in the preview stay'],
+          ['Add a second group with "Has an email" Yes and set "A lead has to match" to "any of them"', 'The preview grows to leads that match either group'],
+          ['Click Next, name the list, choose how it updates and "Save list"', 'Toast "“<name>” saved" and navigates to /audience/crm with the new row'],
+          ['Open the list', 'Chips for the lead types and for each group in words (e.g. "City is any of Pune, Goa and Minimum capacity is at least 50"), the same counts, and the leads'],
+        ],
+      },
+      {
+        name: 'CRM filters are refused when they cannot be answered',
+        description: 'The same rules on the form, on the API and through MCP; nothing is saved.',
+        steps: [
+          ['Choose "Created" "is between" with the later date first', '"Pick both dates, earliest first"'],
+          ['Choose "Near a place" with a distance of 0.4 km', '"Pick a city and a distance from 0.5 to 50 km"'],
+          ['Add ten groups', '"Add group" is disabled; twenty filters in a group disable "Add filter"'],
+          ['Call createCrmAudienceList with a field that does not exist', 'BAD_USER_INPUT: "Group 1, filter 1: that filter no longer exists"; no list is created'],
+          ['Call it with lead_types [] or with mode "SOMETIMES"', 'Refused; no list is created'],
+          ['Switch off a custom CRM field a saved list filters by', 'The list holds nobody through that filter, rather than everybody'],
+        ],
+      },
+      {
+        name: 'Contacts are masked and other roles are refused',
+        description: 'A marketer builds lists of leads without reading their contacts; a city admin has no CRM audience.',
+        steps: [
+          ['As MARKETING_MANAGER open a CRM list', 'Email reads like "a***@example.com" and Phone like "******3210"'],
+          ['As MARKETING_MANAGER search the leads for a full email address or number', 'No lead is found: the search reads name, city and area only'],
+          ['As SUPER_ADMIN or CRM_MANAGER open the same list', 'Email and Phone are shown in full'],
+          ['As CITY_ADMIN open /audience', '"Your account does not work with CRM leads, so CRM audiences are not available to you." instead of the CRM card'],
+          ['With that token call crmAudiencePreview, crmAudienceMembersTable, createCrmAudienceList, audienceListsTable(kind: CRM) or audienceList with a CRM list id', 'FORBIDDEN each time'],
+          ['With that token call audienceLists(kinds: [CRM])', 'An empty list'],
+          ['Point a notification, an app popup or a commission offer at a CRM list id', '"This list holds CRM leads, who have no Duncit account"; a popup shows to nobody'],
+        ],
+      },
+      {
+        name: 'A CRM list follows its leads',
+        description: 'Moved, deleted and edited leads.',
+        steps: [
+          ['Pick "WhatsApp leads" as a lead type', 'The list holds user leads of the CRM with a number; their contacts are masked like every lead’s'],
+          ['Edit a lead so it no longer matches a Live list', 'It leaves the list'],
+          ['In CRM > Tools move a lead that a Fixed list holds to another lead type', 'The list still holds it, counted under its new type'],
+          ['Delete a lead that a Fixed list holds', 'It is no longer counted, listed or sent to'],
+        ],
+      },
+      {
+        name: 'Send an email to a CRM list',
+        description: 'One message per lead, with its own links and its own one-click unsubscribe.',
+        steps: [
+          ['As MARKETING_MANAGER open /campaigns/email/new and pick a CRM list', 'The audience check says how many leads can get the email and why the rest are left out'],
+          ['Write it and press "Send now"', 'The campaign goes out in the background and becomes Sent with how many were accepted'],
+          ['Open its Recipients', 'Every lead with its status, reason, opens and clicks; the email is masked for a MARKETING_MANAGER'],
+          ['Look at a lead that opted out of marketing email', 'Left out with "Opted out"; nothing was sent to them'],
+          ['Use two leads with the same address, and one whose last email check was Invalid', 'The shared address is written to once and the invalid one not at all'],
+          ['Open and click a received email', 'Opened and Clicked are stamped on that lead only; the lead’s activity in the CRM shows the email'],
+          ['Click its unsubscribe link while signed out', 'The preferences page opens for that address without signing in'],
+          ['Restart the server while a campaign is SENDING', 'It carries on with the leads not written to yet; nobody gets it twice'],
+          ['As CITY_ADMIN send a campaign to a CRM list', 'FORBIDDEN, for a new campaign and for one already saved'],
+        ],
+      },
+      {
+        name: 'Send a WhatsApp message to a CRM list',
+        description: 'From communications.duncit.com/whatsapp; each number once, whatever way it was typed.',
+        steps: [
+          ['As COMMUNICATIONS_MANAGER start a send and set "Send to" to "Saved audience list"', 'CRM lists are offered as "<name> · <N> leads"; the number of messages counts only leads with a usable number'],
+          ['Send a template that uses {{first_name}} and {{city}}', 'Each is filled from the lead; a lead with no city is SKIPPED with "No value for {{city}}"'],
+          ['Use leads whose numbers are "9876500001", "+91 98765 00001" and "098765 00001"', 'One message goes to 919876500001'],
+          ['Look at a lead whose number opted out', 'SKIPPED, "Recipient opted out of marketing WhatsApp"'],
+          ['Correct the number of a lead that was skipped and click Retry', 'That lead is sent to; leads already reached and leads added since are not'],
+          ['As CITY_ADMIN send to a CRM list, or ask how many it reaches', 'FORBIDDEN'],
         ],
       },
     ],
   },
   {
     name: 'Marketing: Email campaigns',
-    description: 'MJML email campaigns at /campaigns/email: compose with live preview, send now or schedule, resend, view and delete.',
+    description:
+      'Email campaigns at /campaigns/email: audience first with its check, details, content in four editors, review, then send now, schedule or keep as a draft. Every open and click is per person and every email has a one-click unsubscribe.',
     sub_flows: [
       {
-        name: 'Compose and send a campaign now',
-        description: 'New campaign form with Zod validation and a debounced server-rendered preview.',
+        name: 'Pick the audience and see who it reaches',
+        description: 'Before anything is written.',
         steps: [
-          ['Open /campaigns/email and click "New campaign"', 'Navigates to /campaigns/email/new with the form on the left and "Live Preview" on the right'],
-          ['Type a 2-character Campaign name', 'Error "Campaign name must be at least 3 characters"'],
-          ['Type a 2-character Email subject', 'Error "Subject must be at least 3 characters"'],
-          ['Replace the MJML with text lacking an <mjml> root', 'Error "MJML must include an <mjml> root element" and the submit button is disabled'],
-          ['Restore valid MJML using a {{app_name}} variable', 'The preview renders the email after a short pause; the variables panel lists known variables'],
-          ['Use an unknown {{foo}} variable', 'The variables panel flags foo as unknown'],
-          ['Leave "Schedule at" empty', 'The submit button reads "Send Now"'],
-          ['Click "Send Now"', 'Toast "Campaign sent"; navigates to /campaigns/email where the row shows status SENT with recipient count'],
+          ['On /campaigns/email press "New campaign"', '/campaigns/email/new opens on "Audience" with "Who gets it"'],
+          ['Press Next with nothing picked', '"Pick an audience" and the step stays'],
+          ['Pick a saved list of 100 people of whom 10 have an email', '"You picked 100 people. 10 can get this email. 90 will be left out." with the reasons and how many of each'],
+          ['Press Next', '"Tick the box to continue without the people who are left out."'],
+          ['Tick "Continue with 10 and leave out the rest" and press Next', 'Details opens'],
+          ['Pick a list in "Leave out these lists"', 'The check runs again and those people are counted as left out'],
+          ['Pick a list nobody of whom has an email', '"Nobody in this audience can be reached, so there is nothing to send. Pick another one." and Next stays closed'],
+          ['Pick a list of CRM leads as CITY_ADMIN', 'CRM lists are not offered, and saveEmailCampaign with one is FORBIDDEN'],
         ],
       },
       {
-        name: 'Target a saved audience list and schedule',
-        description: 'Audience list reach and scheduling.',
+        name: 'Name it and write it',
+        description: 'Details, then one of four editors.',
         steps: [
-          ['Set Audience to "Saved audience list"', 'An "Audience list" select appears with hint "Membership is recomputed when the campaign sends."'],
-          ['Pick a list with members', 'Info "This campaign reaches N people."'],
-          ['Pick a list with zero members', 'Warning "This campaign reaches nobody right now."'],
-          ['Pick a future date and time in "Schedule at"', 'The submit button reads "Schedule Campaign"'],
-          ['Click "Schedule Campaign"', 'Toast "Campaign scheduled"; the row shows status SCHEDULED with the schedule time'],
+          ['Type a 2-letter campaign name', '"Use at least 3 characters"'],
+          ['Type a 2-letter subject', '"Use at least 3 characters"'],
+          ['Write it as "MJML code" without an <mjml> root', '"Write MJML with an <mjml> root element"'],
+          ['Switch to "Design", "Rich text" and "Simple text" and back', 'Each keeps its own text; Code and Design share theirs'],
+          ['Use {{first_name|there}} in the subject and the body', 'The preview reads a sample name; somebody with no name reads "there"'],
+          ['Use {{frist_name}}', 'The preview says it is not a variable we know and would be sent as it is'],
+          ['Press "Send a test" and send it to one address', 'The test arrives as written with sample names; nothing is tracked and the campaign does not start'],
+          ['Press "Save as draft"', '"Draft saved." and the campaign is listed as a draft'],
         ],
       },
       {
-        name: 'Leave a dirty draft',
-        description: 'Back from a changed form asks first.',
+        name: 'Review and send',
+        description: 'Now, later, or not yet.',
         steps: [
-          ['Change the name on /campaigns/email/new and click "Campaigns"', 'Confirm "Leave without sending?" — "This campaign has not been saved. Going back discards the draft, including everything written in the editor."'],
-          ['Click "Discard draft"', 'Navigates to /campaigns/email and nothing is created'],
+          ['Open Review', 'The audience, people who get it, left out, subject, reply-to and about how long it takes'],
+          ['Pick "Schedule" with a time that has passed', '"That time has passed. Pick a later one, or send it now."'],
+          ['Pick "Send now" and confirm "Send to 10 people?"', '"The campaign is going out." and it counts up on its page without a reload'],
+          ['Pick "Schedule" with a time in the future', '"Scheduled for <time>."; editing it before then turns it back into a draft until it is scheduled again'],
+          ['Reach a wizard step, then press the page’s Back with something typed', '"Leave without saving?" with Leave and Stay'],
         ],
       },
       {
-        name: 'View, resend and delete a campaign',
-        description: 'Row actions on the campaigns table.',
+        name: 'What each person did',
+        description: 'Opens, clicks, unsubscribes and what came of it.',
         steps: [
-          ['Click a row', 'The campaign details dialog opens with the email as it went out, links and images tracking and engagement counts'],
-          ['Hover Send on a SENT row', 'The button is disabled with tooltip "Already sent"'],
-          ['Click "Send campaign now" on a SCHEDULED or FAILED row', 'Toast "Campaign sent" (or the server error, e.g. "Campaign send failed") and the table refreshes'],
-          ['Click Delete on a SCHEDULED campaign', 'Confirm "Delete this campaign?" — "“<name>” is scheduled and has not gone out yet. Deleting it cancels that send — nobody will receive it."'],
-          ['Click Delete on a SENT campaign', 'Message says it was delivered to N recipients and deleting only removes the record'],
-          ['Confirm delete', 'Toast "“<name>” deleted" and the row disappears'],
-          ['Hover Delete on a SENDING row', 'Disabled with tooltip "Sending right now — wait for it to finish"'],
+          ['Open a received email and follow a link', 'Opened and Clicked are on that person only, with the time, the device and the place'],
+          ['Follow a link to a Duncit page', 'It carries utm_source=email, utm_medium=campaign and the campaign’s name while tags are on'],
+          ['Press the mail app’s own unsubscribe', 'The person is opted out of marketing email at once, counted as Unsubscribed, and left out of the next campaign'],
+          ['Book a pod within the attribution days of a click', 'The campaign shows one conversion and its revenue; a booking after that is not counted'],
+          ['Open /t/c/<campaign>/99', '404 "This link has expired."'],
         ],
       },
     ],
@@ -2867,14 +3208,224 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Marketing: WhatsApp campaign wizard',
+    description:
+      'WhatsApp campaigns in the Marketing console at /campaigns/whatsapp: audience, details, message on an AiSensy campaign, review with its cost against the live wallet. Communications keeps its own WhatsApp pages.',
+    sub_flows: [
+      {
+        name: 'Audience and message',
+        description: 'An AiSensy campaign, its values, media and buttons.',
+        steps: [
+          ['Open /campaigns/whatsapp/new and pick a list', '"N can get this WhatsApp message." and why the rest are left out (no number, opted out, weekly limit and others)'],
+          ['On Message open "AiSensy campaign"', 'Every campaign of the project; one that is not Live is shown and cannot be picked'],
+          ['Press "Create campaign" and make one on an approved template', 'It is picked as soon as AiSensy takes it'],
+          ['Press "Create template"', 'A template starts as MARKETING; a note follows it through review, approval or rejection'],
+          ['Leave "Value {{1}}" empty and press Next', 'The value is asked for'],
+          ['Put a variable in a value with "Add a variable to Value {{1}}"', 'The audience is checked again: whoever has nothing for it is left out'],
+          ['Type {{ first_name }} with spaces', 'It is refused in the form, and saveWhatsappCampaign answers "Write a variable as {{first_name}}, with nothing else between the braces"'],
+          ['Use a template whose button opens our tracked address', '"Page “<text>” opens" asks for the page; each person gets a link of their own'],
+          ['Use a template with a header picture and no media', 'The media is asked for'],
+          ['Press "Send a test" while something is missing', 'It is said on its field and nothing is sent'],
+          ['Press "Send a test", type a name and a number and press "Send test"', 'It says it is a real message and what it costs, then "Test sent to <number>."; the message arrives with sample names, its links open their pages and no campaign counts them'],
+        ],
+      },
+      {
+        name: 'Cost, wallet and sending',
+        description: 'Nothing is paid for that the wallet cannot cover.',
+        steps: [
+          ['Open Review', '"Cost and wallet": messages, rate, fee, tax and total, what is in the wallet and what is left after'],
+          ['Pick a list that costs more than the wallet holds, with "Stop a send the wallet cannot pay for" on', 'Send now is closed with how much is short; Schedule and Save as draft stay open'],
+          ['Pick more people than the number’s daily limit', 'A warning says how many it may write to in a day'],
+          ['Send now and confirm', 'The question names the cost; the campaign goes out at the speed of the settings'],
+          ['Let the wallet run low while it goes out', 'It pauses with what is missing; after adding credit Resume carries on'],
+          ['Launch with an AiSensy campaign that is paused there, or a template in review', 'BAD_USER_INPUT on wa_campaign_name: only a live campaign on an approved template can be sent'],
+          ['Set "Repeat every (days)" on a list', 'Each run reaches only people earlier runs did not'],
+        ],
+      },
+      {
+        name: 'What became of each message',
+        description: 'Deliveries, reads, replies and presses.',
+        steps: [
+          ['Open the campaign’s Overview', 'Cost so far, cost per message, per click and per conversion, the wallet when it started and still to pay'],
+          ['Press "Read latest figures" on Content', '"The latest figures are in." and deliveries, reads and replies from AiSensy on each person'],
+          ['Follow the link of a received message', 'The click is on that person, with its time, device and place'],
+          ['Open /t/w/<unknown code>', '404 "This link has expired."'],
+        ],
+      },
+      {
+        name: 'Rates and wallet in Campaign Settings',
+        description: 'Typed, or read from AiSensy’s own bills.',
+        steps: [
+          ['Open Campaign Settings > WhatsApp', 'The live wallet, the number’s quality and limit, and the rate of each kind of message with fee and tax'],
+          ['Change the marketing rate and press "Save rates"', '"Rates saved. Past campaigns keep what they cost." and "Set by hand, <time>."'],
+          ['Change only the tax and save', 'The rates keep when and how they were set'],
+          ['Press "Read the bills" for 30 days', 'A table of kind, messages, billed per message, saved rate and difference; nothing changes'],
+          ['Press "Apply these rates" and confirm', '"Rates set from AiSensy’s bills." and the fee on top becomes 0'],
+          ['Open it as CITY_ADMIN', 'Read-only with "Only a marketing or communications manager can change the rates."'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: App campaigns',
+    description:
+      'Notification, popup and status campaigns under Campaigns > App Campaign, for people of a saved audience who have a Duncit account, on mWeb, Android and iOS. Members’ apps report what they saw, followed and closed.',
+    sub_flows: [
+      {
+        name: 'Audience, accounts and devices',
+        description: 'Only people with a Duncit account are ever touched.',
+        steps: [
+          ['Open /campaigns/app/notifications/new and pick a list of 100 leads of whom 20 have an account', '"20 people have a Duncit account. 80 do not, and will not be touched."'],
+          ['Look at "Shown on"', 'mWeb, Android and iOS with their icons, on as Campaign Settings say'],
+          ['Switch iOS off', 'The check runs again and says how many get a push on each device left, and how many get none and see it when they open the app'],
+          ['Switch every device off', '"Pick at least one device"'],
+          ['Pick a list nobody of whom has an account', '"Nobody in this audience can be reached, so there is nothing to send. Pick another one."'],
+          ['Call saveAppCampaign for a list of leads as CITY_ADMIN', 'FORBIDDEN'],
+        ],
+      },
+      {
+        name: 'A notification campaign',
+        description: 'A push and a row in the inbox.',
+        steps: [
+          ['Type a 2-letter title or a 4-letter message', '"3 to 120 characters" and "5 to 1000 characters" are asked for'],
+          ['Type the link "ftp://x"', 'It is refused: an app path such as /earn, or a web address'],
+          ['Write it and look at "How it looks"', 'It is shown on a locked screen and in their notifications, for mWeb, Android and iOS'],
+          ['Press "Send me a test"', '"Test sent. Look at your phone, or at your notifications in the app."; nothing is counted'],
+          ['Switch on "Inbox only, no push"', 'The preview says "No push is sent. It waits in their notifications."'],
+          ['Send it now to an account signed in on Android and mWeb', 'A push arrives on both and a row in the inbox; Push delivered counts the devices'],
+          ['Tap the push on Android', 'The link opens in the app, and the campaign shows one Opened and one Clicked for that account, on ANDROID, at that time'],
+          ['Open it again', 'Opened stays at one person'],
+          ['Open the inbox on iOS of a campaign sent to Android only', 'It is not there, and is not counted in the unread badge'],
+          ['Tap a push of it in a browser where mWeb was closed', 'mWeb opens on the link and the click is counted once'],
+        ],
+      },
+      {
+        name: 'An app popup campaign',
+        description: 'A picture over the app until it stops.',
+        steps: [
+          ['Open /campaigns/app/popups/new and go to the popup without a picture', '"Add the picture"'],
+          ['Type a button text without a link, then a link without a text', 'Both are asked for together'],
+          ['Look at the preview', 'The popup on a phone, with or without its close button; "Tap anywhere to close" when it has none'],
+          ['On Review pick "On a date and time" before it starts', '"It has to stop after it starts"'],
+          ['Press "Show now" and confirm "Show to N people?"', '"The campaign is going on air."; it is Live'],
+          ['Open the app as somebody in the audience on a chosen device', 'The popup shows once; following its button counts Clicked, closing it counts Closed it'],
+          ['Open the app as somebody else, or on another device', 'No popup'],
+          ['Press "End now" and confirm', 'It is Ended and nobody sees it any more'],
+        ],
+      },
+      {
+        name: 'A custom status campaign',
+        description: 'A slide of the Duncit status on Home.',
+        steps: [
+          ['Open /campaigns/app/status/new, add a video and a caption', 'The slide is previewed on a phone with "See more" when it has a link'],
+          ['Type the link "http://duncit.com"', 'It is refused: an app path, or an https:// address'],
+          ['Show it to a list', 'Only its people see it in the Duncit ring, on mWeb and in the app'],
+          ['Watch it, and follow "See more"', 'Opened and Clicked on that account, once per person'],
+          ['Leave "When it stops" on "After N days"', 'It stops after the days of Campaign Settings; "On air until" says when'],
+          ['Pick "When somebody ends it"', 'It stays until End now'],
+        ],
+      },
+      {
+        name: 'Older app versions',
+        description: 'Nothing breaks for an app from before campaigns.',
+        steps: [
+          ['Open a build from before campaigns as somebody in an all-device notification campaign', 'The notification is in the inbox and opens its link; nothing else changes'],
+          ['Open it as somebody in an Android-only campaign', 'It does not show: a build that does not say its device sees only what is for every device'],
+          ['Call updateAppPopup or deleteOfficialStatus on one that a campaign made', 'Refused: it is changed and ended from its campaign'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: Social campaigns',
+    description:
+      'Campaigns of organic posts on Instagram, Facebook, Threads, YouTube, LinkedIn and X under Campaigns > Socials Campaign: accounts, posts with tracked links, approval, publishing through the queue, and figures read straight from each network. SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR; an editor’s posts always wait for a manager. Paid ads are not made here.',
+    sub_flows: [
+      {
+        name: 'Write a campaign of posts',
+        description: 'Accounts, details, posts, review.',
+        steps: [
+          ['Open /campaigns/social/instagram/new with no Instagram account connected', '"Connect Instagram first. What you write here can be kept as a draft until then." with the way to Social Accounts'],
+          ['Pick an account whose access has expired and press Next', '"Reconnect or take out the accounts that cannot be posted to"'],
+          ['Add a post with text only on Instagram', 'It is "Not ready": the network needs a picture or a video'],
+          ['Add one "From an idea", one "From a reel" and one "From a pod"', 'Each brings its text and media; a reel’s video is exported in Reel Studio and added by hand'],
+          ['Move a post up, duplicate one and remove one with the keyboard', '"Moved to place 1 of 3.", "Copied as post 4. …" and "Post 2 removed." are announced'],
+          ['Add a 31st post', '"A campaign takes at most 30 posts"'],
+          ['Give one post its own date and time', 'It goes out then; the others go out with the campaign'],
+          ['Press "Save as draft"', '"Draft saved."'],
+        ],
+      },
+      {
+        name: 'Approval and publishing',
+        description: 'Who may publish, and what a refusal leaves.',
+        steps: [
+          ['As MARKETING_EDITOR launch it', '"Send N posts for approval?"; it waits: "Waiting for a reviewer to say yes."'],
+          ['As MARKETING_MANAGER approve each post in Approvals', 'They go out at their times'],
+          ['As MARKETING_MANAGER press "Send now" and confirm "Publish N posts now?"', 'Each post goes out on each account; Content shows every one with its status and link'],
+          ['Let the network refuse one', 'The campaign is Partial, the post says why, and "Try failed again" tries only that one'],
+          ['Launch one whose media cannot be read', 'It is refused and stays a draft to go on with'],
+          ['Call saveSocialCampaign with an account of another network', 'BAD_USER_INPUT on account_ids'],
+        ],
+      },
+      {
+        name: 'Figures straight from the network',
+        description: 'Views, reach, engagement, followers, links and sentiment.',
+        steps: [
+          ['Open a published campaign’s Overview', '"What Instagram says" with when it was read and when it is read next, the figures, views and reach by day, engagement and link clicks by day, each account’s followers at launch, now and gained'],
+          ['Read a figure the network does not give', '"Not available" with its reason, never 0'],
+          ['Press "Refresh now"', '"The latest figures are in."; pressed again within a minute it says to wait'],
+          ['Follow a post’s short link, sign up and book a pod', 'The campaign’s links show the click, the sign-up, the booking and the revenue'],
+          ['Open the comments’ sentiment', 'Positive, neutral and negative, how many are flagged and how many are not read yet'],
+        ],
+      },
+      {
+        name: 'What to fix',
+        description: 'A missing permission, key or API is said where it matters.',
+        steps: [
+          ['Open the YouTube list with a channel connected before yt-analytics.readonly', '"What to fix on YouTube" names the permission and the account, with "Open Social Accounts"'],
+          ['Remove the X app’s keys in the Tech portal', '"What to fix on X" names the entry under Environment Variables'],
+          ['Connect everything', 'The notice is gone'],
+        ],
+      },
+      {
+        name: 'A campaign’s posts elsewhere',
+        description: 'In the calendar and the queue.',
+        steps: [
+          ['Open Publishing > Calendar', 'A campaign’s post carries "Campaign: <name>", which opens the campaign'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Campaign history of a user and a lead',
+    description:
+      'The Campaigns tab of a user in Admin, of every kind of lead in the CRM, and of a lead in the Duncit CRM app: each campaign they were part of on every channel, with what they opened and followed and when.',
+    sub_flows: [
+      {
+        name: 'Read somebody’s campaigns',
+        description: 'The same in Admin, the CRM and the CRM app.',
+        steps: [
+          ['Open a user in Admin and the Campaigns tab', 'Figures (campaigns, sent, opened, clicked, unsubscribed, conversions) and a row per campaign, newest first'],
+          ['Open a row', 'An accordion with when it reached them, every open and click in order with its time, device and place, and the links they followed'],
+          ['Filter by a channel', 'Only that channel’s campaigns'],
+          ['Open a venue, host, ecomm, creator, community or WhatsApp lead in the CRM and its Campaigns tab', 'The same for that lead'],
+          ['Open the same lead in the Duncit CRM app', 'The same rows, words and order'],
+          ['Look at a campaign that left them out', 'It says why'],
+          ['Call userCampaigns as CRM_MANAGER, or leadCampaigns as a member', 'FORBIDDEN each time'],
+          ['Delete the account', 'Its rows go with it'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Marketing: Notifications',
-    description: 'Push and in-app notifications at /notifications, targeted globally, by location, zone, users or a saved list.',
+    description: 'Push and in-app notifications sent outside campaigns, on the Earlier tab of Campaigns > App Campaign > Notifications (/campaigns/app/notifications?selectedtab=earlier; /notifications opens it): globally, by location, zone, users or a saved list.',
     sub_flows: [
       {
         name: 'Send a notification',
         description: 'New Notification dialog with scope-dependent validation.',
         steps: [
-          ['Open /notifications and click "New Notification"', 'Dialog with Title, Body, Image URL (optional), Link URL (optional, e.g. /pods/abc), audience scope and "Silent (in-app only — no push alert)"'],
+          ['Open the Earlier tab and click "New Notification"', 'Dialog with Title, Body, Image URL (optional), Link URL (optional, e.g. /pods/abc), audience scope and "Silent (in-app only — no push alert)"'],
           ['Submit a 2-character title', 'Error "Title must be at least 3 characters"'],
           ['Submit a 4-character body', 'Error "Body must be at least 5 characters"'],
           ['Pick "By Location" without a location', 'Error "Pick a location"'],
@@ -2897,13 +3448,13 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Status',
     description:
-      'The Duncit statuses published at /status: media, caption and an optional link, sent to everyone or to chosen cities, kept for 24 hours, for ever or until a picked date. They ride at the front of the apps\' status rail.',
+      'The Duncit statuses published outside campaigns, on the Earlier tab of Campaigns > App Campaign > Custom Status (/status opens it): media, caption and an optional link, sent to everyone or to chosen cities, kept for 24 hours, for ever or until a picked date. They ride at the front of the apps\' status rail.',
     sub_flows: [
       {
         name: 'Publish a global status',
         description: 'The simplest status: everyone sees it for 24 hours.',
         steps: [
-          ['Open Marketing > Status', 'The table lists published statuses with their scope, expiry, Live chip and view count'],
+          ['Open the Earlier tab of Custom Status', 'The table lists published statuses with their scope, expiry, Live chip and view count'],
           ['Press New status', 'The dialog asks for a title, media, caption, link, scope and expiry'],
           ['Upload an image, add a caption, leave the link empty, keep scope Global and expiry 24 hours, then save', 'A toast confirms it and the row shows "Global", an expiry 24 hours from now and a Live chip'],
           ['Open the customer app in any city', 'A Duncit ring sits first in the status rail; opening it shows the image and caption'],
@@ -2955,20 +3506,20 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
           ['Open the app as a member who has not seen it', 'The Duncit ring shows unseen'],
           ['Watch the status, then go back to Home', 'The ring is greyed out, on both mWeb and the app'],
           ['Reload the app and look again', 'It stays greyed'],
-          ['Open Marketing > Status', 'The Views count for that status went up by one; watching it twice does not count twice'],
+          ['Open the Earlier tab of Custom Status', 'The Views count for that status went up by one; watching it twice does not count twice'],
         ],
       },
     ],
   },
   {
     name: 'Marketing: App Popups',
-    description: 'Full-screen image popups shown once per person when the app opens, at /app-popups.',
+    description: 'Full-screen image popups made outside campaigns, shown once per person when the app opens, on the Earlier tab of Campaigns > App Campaign > App Popups (/app-popups opens it).',
     sub_flows: [
       {
         name: 'Create a popup',
         description: 'Popup form (RHF + Zod).',
         steps: [
-          ['Open /app-popups and click "New Popup"', 'Dialog "New popup" with Name, Popup image, Starts/Ends (default a 7-day window), Enabled, Target platform, "Show ✕ close button", CTA button label, CTA link and Audience'],
+          ['Open the Earlier tab and click "New Popup"', 'Dialog "New popup" with Name, Popup image, Starts/Ends (default a 7-day window), Enabled, Target platform, "Show ✕ close button", CTA button label, CTA link and Audience'],
           ['Submit without an image', 'Error "Upload the popup image"'],
           ['Set Ends before Starts', 'Error "End date must be after the start date"'],
           ['Enter a CTA link without a label', 'Error "Give the button a label"'],
@@ -2991,14 +3542,15 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Mail Preferences analytics',
-    description: 'Opt-out analytics at /campaigns/mail-preferences.',
+    name: 'Communications: Mail Preferences',
+    description: 'Opt-out analytics in the Communications console at /emails/mail-preferences.',
     sub_flows: [
       {
         name: 'Read opt-out analytics',
         description: 'KPIs, breakdowns and the change log.',
         steps: [
-          ['Open /campaigns/mail-preferences', 'Header "Mail Preference Analytics" with tiles People opted out, Fully opted out, Opt-outs and Came back'],
+          ['Open marketing.duncit.com/campaigns/mail-preferences', 'The browser is sent to the Communications console'],
+          ['Open /emails/mail-preferences', 'Header "Mail Preference Analytics" with tiles People opted out, Fully opted out, Opt-outs and Came back'],
           ['Change Range to "Last 7 days"', 'Opt-outs and Came back counts recompute for the range'],
           ['Read "By category" and "Where the change was made"', 'Per-category opted-out counts and per-surface counts; "No changes in this range." when empty'],
           ['Search "Every change, per user" by email', 'Rows for that person with Category, Action (Opted out / Opted back in), Made from and When'],
@@ -3044,9 +3596,19 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Coupons',
-    description: 'Global and pod-specific discount codes at /coupons and /coupons/:couponId (shared @duncit/coupons).',
+    name: 'Loyalty: Coupons',
+    description: 'Global and pod-specific discount codes in the Loyalty console at /coupons and /coupons/:couponId (shared @duncit/coupons).',
     sub_flows: [
+      {
+        name: 'Coupons moved out of Marketing',
+        description: 'Old Marketing bookmarks and the reading seat.',
+        steps: [
+          ['Open marketing.duncit.com/coupons', 'The line "This screen moved to the Loyalty console. Taking you there…" shows and the browser lands on loyalty.duncit.com/coupons'],
+          ['Open marketing.duncit.com/coupons/<id>', 'The same coupon opens in Loyalty'],
+          ['Sign in to Loyalty as LOYALTY_MANAGER and open Coupons', 'The table shows with "New coupon" and the row actions'],
+          ['Sign in to Loyalty as FINANCE_USER and open Coupons', 'The table and each coupon open, with no New, Edit or Delete'],
+        ],
+      },
       {
         name: 'Create a coupon',
         description: 'Coupon form validation and uniqueness.',

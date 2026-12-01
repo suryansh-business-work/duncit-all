@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router';
-import { DETAIL_TAB_PARAM, PromptLibraryView } from '@duncit/ai-prompts/mui';
+import { DETAIL_TAB_PARAM, PromptLibraryView, type PromptModelField } from '@duncit/ai-prompts/mui';
+import { RhfModelSelect, useTranslation } from '@duncit/shell';
 import { apiOriginFromGraphqlUrl } from '@duncit/ai-prompts';
 import { urlConfigs } from '../../config/url-configs';
 
@@ -14,6 +15,7 @@ import { urlConfigs } from '../../config/url-configs';
 const apiOrigin = apiOriginFromGraphqlUrl(urlConfigs.graphqlUrl);
 
 export default function PromptLibraryPage() {
+  const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const openPrompt = useCallback(
     (key: string, tab?: string) =>
@@ -44,9 +46,15 @@ export default function PromptLibraryPage() {
       ),
     [setParams]
   );
+  // Typed names stay allowed: a prompt may run on Gemini or Claude, which the OpenAI switches do not cover.
+  const modelField = useCallback<PromptModelField>(
+    (control, kind) => <RhfModelSelect control={control} name="target_model" kind={kind} label={t('ai.library.fields.model')} hint={t('ai.library.hints.model')} allowCustom />,
+    [t]
+  );
   return (
     <PromptLibraryView
       apiOrigin={apiOrigin}
+      modelField={modelField}
       openPromptKey={params.get('prompt')}
       onPromptOpen={openPrompt}
       onPromptClose={closePrompt}

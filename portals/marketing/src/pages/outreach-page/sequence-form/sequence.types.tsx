@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { fallbackT, type Translate } from '@duncit/shell';
 import { OUTREACH_LIMITS } from '../copy';
-import type { MarketingLeadPipeline } from '../../leads-page/queries';
+import type { MarketingLeadPipeline } from '../../leads-shared/types';
 import type { OutreachSequence, OutreachSequenceInput, OutreachStep, OutreachStepInput, OutreachStepKind, OutreachWaTemplate } from '../queries';
 
 /** One step as the fields hold it: counts as typed text, the WhatsApp values one per line. */

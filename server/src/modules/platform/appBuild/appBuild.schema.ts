@@ -1,6 +1,7 @@
 import gql from 'graphql-tag';
 
 export const appBuildTypeDefs = gql`
+  "ANDROID is Google Play (an APK and an AAB). IOS is Apple: TestFlight and the App Store (an IPA)."
   enum AppBuildPlatform {
     ANDROID
     IOS
@@ -24,7 +25,7 @@ export const appBuildTypeDefs = gql`
     FAILED
   }
 
-  "Which app a build is of. Builds from before the CRM app existed are DUNCIT."
+  "DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. Builds from before the CRM app existed are DUNCIT."
   enum AppBuildApp {
     "The member app (app/mobile-app)."
     DUNCIT
@@ -62,11 +63,13 @@ export const appBuildTypeDefs = gql`
     author: String!
   }
 
-  "The Google Play tracks a stored AAB can be released to from the portal."
+  "INTERNAL reaches the internal testers, CLOSED the closed testing track, PRODUCTION everyone the app's distribution reaches (every user of the member app; the named organizations of Duncit CRM)."
   enum PlayStoreTrack {
     "Only the testers listed on the app's internal testing track can install it."
     INTERNAL
-    "Rolled out to every user on Google Play."
+    "Only the testers of the app's closed testing track."
+    CLOSED
+    "Everyone the app's distribution reaches: every user for the member app, the named organizations for Duncit CRM."
     PRODUCTION
   }
 
@@ -91,6 +94,16 @@ export const appBuildTypeDefs = gql`
     status: PlayReleaseStatus!
     "The version code Google filed the bundle under. Empty until it answered."
     version_code: String!
+    "The share of users a staged rollout started at. Null when everyone got it."
+    rollout_pct: Int
+    "Made as a draft: the Play Console rolls it out (a private app's first production release)."
+    draft: Boolean!
+    "PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. Empty on a push from before it was kept."
+    distribution: String!
+    "The organization IDs a private release was for."
+    organizations: [String!]!
+    release_notes: String!
+    release_state: MobileReleaseState!
     "Why it FAILED. Empty otherwise."
     error: String!
     "Who pressed the button."
@@ -101,7 +114,7 @@ export const appBuildTypeDefs = gql`
     finished_at: String
   }
 
-  "Where a stored IPA can go from the portal."
+  "TESTFLIGHT uploads the IPA and waits for Apple to process it. APP_STORE also applies the store listing and submits the version to App Review."
   enum AppStoreTrack {
     "Uploaded to App Store Connect and processed for TestFlight testers."
     TESTFLIGHT
@@ -146,6 +159,12 @@ export const appBuildTypeDefs = gql`
     asc_build_id: String!
     "Apple's id for the App Store version this build was attached to. APP_STORE track only."
     version_id: String!
+    "PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. Empty on a push from before it was kept."
+    distribution: String!
+    "The organization IDs a private release was for."
+    organizations: [String!]!
+    release_notes: String!
+    release_state: MobileReleaseState!
     "Why it FAILED. Empty otherwise."
     error: String!
     by: String!
@@ -255,6 +274,8 @@ export const appBuildTypeDefs = gql`
     app_env: AppBuildEnv!
     "Which app was built."
     app: AppBuildApp!
+    "SHA-256 of the certificate an Android build was signed with. Empty when not reported."
+    signing_fingerprint: String!
     """
     What was asked for, as opposed to the artifacts list, which is what was
     actually produced.
@@ -442,6 +463,8 @@ export const appBuildTypeDefs = gql`
     "CFBundleVersion / versionCode the runner built with. Needed to upload the build to Apple."
     build_number: String
     bundle_id: String
+    "SHA-256 of the Android upload certificate the runner signed with."
+    signing_fingerprint: String
     """
     The dispatch this run is fulfilling, when the portal started it. Claims the
     QUEUED row the portal already wrote instead of creating a second one, and
@@ -613,23 +636,45 @@ export const appBuildTypeDefs = gql`
   }
 
   extend type Query {
-    "CI builds of one platform, newest first (Tech portal App Builds tables). app_env narrows them to one environment; left out lists both. app picks which app; left out, the member app."
-    appBuildsTable(platform: AppBuildPlatform!, query: TableQueryInput, app_env: AppBuildEnv, app: AppBuildApp): AppBuildTablePage!
+    """
+    CI builds of one application on one platform, newest first, with every artifact, stage and store push of each
+    (Tech portal Builds tables). A row's id is what the pushes and releasePreflight take.
+    """
+    appBuildsTable(
+      platform: AppBuildPlatform!
+      "Searches build number, version, file name, commit, branch, commit subject and who triggered it. Sorts by created_at (newest first), version, status, build_name, size_mb, duration_seconds, branch, app_env, triggered_by or reported_by. Filters on status, version, branch, app_env, created_at, build_name, commit_sha, size_mb, duration_seconds, triggered_by or reported_by."
+      query: TableQueryInput
+      "Only builds that talk to this server. Left out, both."
+      app_env: AppBuildEnv
+      "Whose builds: DUNCIT or CRM. Left out, DUNCIT."
+      app: AppBuildApp
+    ): AppBuildTablePage!
     "The newest downloadable Duncit CRM Android and iOS builds per environment, for the CRM portal's Download app page. CRM staff only."
     crmAppDownload: CrmAppDownload!
     "Which Slack channels Duncit CRM builds announce to, with the channels the bot can see. CRM staff only."
     crmAppBuildSettings: CrmAppBuildSettings!
-    appBuildSettings: AppBuildSettings!
+    "Where builds are announced, when CI last reported one, whether each store is connected and what the next iOS build signs with. Tech/Super admin only."
+    appBuildSettings(
+      "Narrows the last report and the store status to one application: DUNCIT or CRM. Left out, the newest report of either and the member app's stores."
+      app: AppBuildApp
+    ): AppBuildSettings!
+    "Whether builds can be started from here (GitHub is connected), the repository, and the branch each environment builds from. Tech/Super admin only."
     appBuildTriggerConfig: AppBuildTriggerConfig!
     "The iOS signing identity a build was signed with. Null on Android and on builds from before one existed."
-    iosSigningForBuild(id: ID!): IosSigning
+    iosSigningForBuild(
+      "The build's id, as appBuildsTable lists it. Not its DUN-BLD number."
+      id: ID!
+    ): IosSigning
     "The newest iOS signing identity with its files and the upload key, for the ios-build workflow."
     iosSigningBundle: IosSigningBundle!
   }
 
   extend type Mutation {
     "Choose the Slack channels Duncit CRM builds announce to (each must be one the bot can see, or empty). CRM staff only."
-    updateCrmAppBuildSettings(input: UpdateCrmAppBuildSettingsInput!): CrmAppBuildSettings!
+    updateCrmAppBuildSettings(
+      "The channels to announce on. A field left out stays as it is."
+      input: UpdateCrmAppBuildSettingsInput!
+    ): CrmAppBuildSettings!
     """
     Record a CI build (and, once it finishes, announce it on the platform's
     Slack channel, best-effort). Tech/Super admin only — the workflow
@@ -642,18 +687,18 @@ export const appBuildTypeDefs = gql`
     """
     reportAppBuild(input: ReportAppBuildInput!): AppBuild!
     """
-    Start a build from the portal. Tech/Super admin only.
+    Start a build of one application on GitHub Actions. Tech/Super admin only.
 
-    Writes a QUEUED row, then dispatches the platform's workflow with the
-    operator's choices as inputs. The row is written FIRST and deleted again if
-    GitHub refuses the dispatch, so a build the operator can see always
-    corresponds to a run GitHub accepted.
-
-    The run reports back to THIS server whatever env its app is pointed at, so
-    a build started here is visible here. That also means a staging portal needs
-    its own CI token in the repo secrets.
+    Writes a QUEUED row, then dispatches the platform's workflow; the row is
+    deleted again if GitHub refuses, so a row always has a run. The run reports
+    back to THIS server whichever server its app talks to, so a staging portal
+    needs its own CI token in the repo secrets. With submit_to_play_store it
+    also sends the finished AAB to Google Play internal testing.
     """
-    triggerAppBuild(input: TriggerAppBuildInput!): TriggerAppBuildResult!
+    triggerAppBuild(
+      "What to build."
+      input: TriggerAppBuildInput!
+    ): TriggerAppBuildResult!
     "Authorise one build-artifact upload through the server. Tech/Super admin only."
     appBuildUploadAuth: AppBuildUploadAuth!
     """
@@ -663,7 +708,11 @@ export const appBuildTypeDefs = gql`
     knowing the origin of. Tech/Super admin only.
     """
     issueAppBuildCiToken: AppBuildCiToken!
-    updateAppBuildSettings(input: UpdateAppBuildSettingsInput!): AppBuildSettings!
+    "Choose the Slack channels builds of both applications are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only."
+    updateAppBuildSettings(
+      "The channels to change."
+      input: UpdateAppBuildSettingsInput!
+    ): AppBuildSettings!
     """
     Delete a build and the artifact it points at. Tech/Super admin only.
 
@@ -671,37 +720,52 @@ export const appBuildTypeDefs = gql`
     artifacts nothing links to. An artifact that is already gone is not an
     error: the row must always be removable.
     """
-    deleteAppBuild(id: ID!): Boolean!
+    deleteAppBuild(
+      "The build's id, as appBuildsTable lists it. Not its DUN-BLD number."
+      id: ID!
+    ): Boolean!
     """
-    Release a build's stored AAB to a Google Play track. Tech/Super admin only.
-
-    Any Android production build with a stored AAB qualifies, not only the
-    newest: Google itself refuses a version code lower than what the track
-    already has, and that refusal is reported on the row rather than second-
-    guessed here. Answers as soon as the push is recorded as PUSHING — the
-    upload and the commit happen in the background and the row says how it
-    ended.
+    Release a build's stored AAB to a Google Play track of its own app. Answers as soon as the push is recorded as
+    PUSHING; the build's row says how it ended. PRODUCTION needs confirm, exactly as releasePreflight gave it. A Duncit
+    CRM build goes to production only as a private app (its organizations confirmed, no public Play page), and its first
+    one is a draft that someone rolls out in the Play Console. Any production build with a stored AAB qualifies; Google
+    refuses a version code lower than the track has, and the row says so. Tech/Super admin only.
     """
-    pushAppBuildToPlayStore(id: ID!, track: PlayStoreTrack!): AppBuild!
+    pushAppBuildToPlayStore(
+      "The Android build's id, as appBuildsTable lists it. Not its DUN-BLD number."
+      id: ID!
+      track: PlayStoreTrack!
+      "Start a staged rollout at this whole percentage of users, 1 to 100. PRODUCTION of the member app only. Left out or 100, everyone."
+      rollout_pct: Int
+      "Required for PRODUCTION. Left out for INTERNAL and CLOSED."
+      confirm: ReleaseConfirmationInput
+    ): AppBuild!
     """
-    Upload a build's stored IPA to App Store Connect from this server — no Mac,
-    no Transporter: the App Store Connect API's build upload, with the key on
-    the APP_STORE_CONNECT env entry. TESTFLIGHT stops once Apple has processed
-    the build. APP_STORE goes on to apply Store Listing (name, description,
-    keywords, screenshots, review contact), attach the build to the App Store
-    version and submit it for review. Tech/Super admin only.
-
-    Answers as soon as the push is recorded as PUSHING; the scheduler drives it
-    to RELEASED or FAILED and the row says how far it is.
+    Upload a build's stored IPA to App Store Connect from this server. Answers as soon as the push is recorded as
+    PUSHING; the build's row says which step it is on and how it ended. TESTFLIGHT ends once Apple has processed the
+    build. APP_STORE then applies the store listing and submits the version to App Review; it needs confirm, exactly as
+    releasePreflight gave it. A Duncit CRM build goes to review only as a custom app, and after approval it waits in App
+    Store Connect for someone to release it. Tech/Super admin only.
     """
-    pushAppBuildToAppStore(id: ID!, track: AppStoreTrack!): AppBuild!
+    pushAppBuildToAppStore(
+      "The iOS build's id, as appBuildsTable lists it. Not its DUN-BLD number."
+      id: ID!
+      track: AppStoreTrack!
+      "Required for APP_STORE. Left out for TESTFLIGHT."
+      confirm: ReleaseConfirmationInput
+    ): AppBuild!
     """
     Make a new iOS signing identity at Apple with the App Store Connect key:
     registers the bundle ID and its capabilities if missing, then creates an
     Apple Distribution certificate and an App Store profile. The previous
-    identity is kept and not revoked. Tech/Super admin only.
+    identity is kept and not revoked. For Duncit CRM it makes a profile for the
+    CRM bundle ID on the current certificate. app left out, the member app.
+    Tech/Super admin only.
     """
-    generateIosSigning: IosSigning!
+    generateIosSigning(
+      "Whose signing files: DUNCIT or CRM. Left out, DUNCIT."
+      app: AppBuildApp
+    ): IosSigning!
     """
     Everything the crm-ios-build workflow signs and uploads with, for the
     Duncit CRM bundle ID on the APP_STORE_CONNECT env entry. The CRM app signs

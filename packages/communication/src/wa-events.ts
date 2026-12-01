@@ -1277,6 +1277,22 @@ export const WA_EVENTS: readonly WaEvent[] = [
     fires: 'Razorpay did not accept a rental refund after every retry; Finance is reviewing it',
     params: ['Recipient name', 'Amount', 'Item', 'Pod title', 'Rentals link'],
   },
+  {
+    key: 'HOST_COMMISSION_OFFER',
+    campaign: 'host_commission_offer',
+    audience: 'HOST',
+    category: 'notification',
+    fires: 'A Loyalty commission offer is published, or a host is added to one',
+    params: ['Recipient name', 'Offer name', 'Benefit', 'Pods covered', 'Starts', 'Ends', 'Create a Pod link'],
+  },
+  {
+    key: 'VENUE_COMMISSION_OFFER',
+    campaign: 'venue_commission_offer',
+    audience: 'VENUE',
+    category: 'notification',
+    fires: 'A Loyalty commission offer is published, or a venue is added to one',
+    params: ['Recipient name', 'Venue name', 'Offer name', 'Benefit', 'Pods covered', 'Starts', 'Ends', 'Venue Studio link'],
+  },
 ];
 
 /** Lookup by event key. */

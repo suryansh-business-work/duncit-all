@@ -30,12 +30,20 @@ finance role). Removing your MCP role ends every connection at its next call.
 
 Consoles: `admin`, `app` (member features: join a pod, profile…), `partners`,
 `pods`, `clubs`, `club-admins`, `regional-club-admin`, `venues`, `hosts`,
-`finance`, `loyalty` (Duncit Coin, virtual and printed gift cards), `employee`,
+`finance`, `loyalty` (Duncit Coin, commission offers, gift cards), `employee`,
 `hr`, `products` (partner brands), `ecomm-portal` (pet store), `crm`,
 `onboarding`, `communications`, `marketing`, `analytics`, `logs`, `tech`,
 `uploads` (every uploaded file: dashboard, folders, history, upload links,
-imports, deletes; also on `admin` and `tech`), `ai`, `localization`, `legal`,
+imports, deletes; also on `admin` and `tech`), `ai`, `intel` (Duncit Intel),
+`localization`, `legal`,
 `support`, `website-app`, `challenge`, `gig-jobs`, `ads`, `mcp`.
+
+Each connector can do everything its console's screens do, including what a
+screen borrows from another console (Tech's OpenAI models page, Onboarding's
+venue approvals, Finance's payroll runs). Your role still decides what runs.
+`app` can do what the member app does (pod challenges, a host's earnings preview,
+message preferences), but never pays, redeems a gift card, sends identity
+documents or asks for an account to be deleted: those stay with you in the app.
 
 The MCP console's **Connect** page lists the ones you can open, with copy buttons.
 
@@ -89,10 +97,23 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `audit_tools` | Which tools exist, which you can use, why the rest are hidden |
 | `list_all_tools` | Every tool you can use, by category |
 | `audit_pod_timings` | Checks every pod's schedule (end after start, overlaps at a venue, double-booked hosts, back-dated, completed before start; optional min/max duration and overdue completion) |
+| `explain_pod_money` | Explains where one pod's money goes, in the five rows its screens show, with GST apart from Duncit's commission |
 | `create_pod` | Step by step: club → venue/slot → details → your yes → create → verify history |
 | `join_free_pod` | Join a free pod as yourself |
+| `check_pod` | What a pod’s page shows now; once it is over, how many joined and what was on offer |
 | `my_activity` | Your calls, tools, errors, tokens and cost |
 | `run_self_test` | Proves every tool and API operation is valid on the live server |
+| `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, shows how many that reaches, and publishes (which emails and messages them) only after your yes |
+| `commission_offer_report` | What a commission offer (or all of them) has done: who used it, what Duncit did not earn and which messages failed |
+| `review_openai_models` | Reviews the OpenAI models Duncit runs on: defaults, prices, closing dates; changes one thing at a time after your yes |
+| `mobile_apps_status` | Where Duncit and Duncit CRM stand: what is out, what can go out, what stops the rest |
+| `release_mobile_app` | Sends a build to testing or production, after you read its release check and say yes |
+| `handle_store_rejection` | Goes through store rejections and prepares the next submission |
+| `set_up_crm_distribution` | Goes through what Google and Apple need before Duncit CRM reaches its organizations |
+| `review_social_chats` | Reviews the social direct messages of a day or any dates: what people asked, the chats worth acting on and what to do tomorrow |
+| `run_campaign` | From the audience to the launch of an email, WhatsApp, app or social campaign, stopping where you decide |
+| `campaign_report` | How one campaign, or all of them over some days, did: reached, left out, opened, clicked, booked |
+| `what_somebody_was_sent` | Every campaign a user or a lead was part of, and what they opened and followed |
 | `find_tool` | Finds the right tool for a task and explains it |
 
 Or just ask: *"audit which MCP tools exist"*, *"list all tools"*, *"audit all pod
@@ -105,6 +126,11 @@ uploads and who uploaded the biggest files"* (Uploads console).
 - **Every change needs a reason** (`mcp_reason`), saved with the call.
 - **Risky actions need your yes** — delete, cancel, refund, approve, pay, payout,
   release… refuse to run until the AI passes `mcp_confirm: true` after asking you.
+  So do changing commissions or finance settings, adjusting coins, giving roles,
+  sending a campaign, publishing a commission offer, running a server command and
+  changing what an AI may do.
+- **An AI cannot approve an AI** — deciding a change Duncit Intel or Ask Duncit
+  proposed is done by a person in that app, never through MCP.
 - **Read-only connections** cannot run any tool that changes data.
 - **Prompt-injection guard** — arguments that look like injected instructions
   ("ignore previous instructions", chat-template tokens, fake tool-call markup,
@@ -153,7 +179,8 @@ provider's per-million prices in Settings for the cost column.
 | `INJECTION_SUSPECTED` | The text looked like an injected instruction; if it is really what you want saved, confirm and let the AI retry with `mcp_guard: "warn"` |
 | "Token was issued for another connector" | Each console URL is a separate connection; the gateway token works everywhere |
 | Redirect host not trusted | MCP manager → Settings → Trusted redirect hosts |
-| Uploading a big file fails ("longer than … characters") | A call carries at most about 10 MB of base64 (`platform_upload_image_to_imagekit`), and most AI apps cannot write that much. Ask for an upload link (`uploads_create_upload_link`): the AI gives you a link and a curl command to send the file yourself; a public https file can be imported with `uploads_import_upload_from_url` |
+| Uploading a big file fails ("longer than … characters") | Use `uploads_upload_file`: ChatGPT can pass a file from the chat as `file` and the server downloads it, a public https link goes in `file_url`, and content in `file_base64` (about 10 MB a call). Bigger, or too long for the AI to write in one call: `uploads_start_chunked_upload`, then `uploads_upload_file_chunk` for each part, then `uploads_complete_chunked_upload` (up to 300 MB). Last resort: an upload link (`uploads_create_upload_link`), which the AI gives you with a curl command |
+| The AI says it cannot reach server.duncit.com/upload | Its sandbox has no internet access; the server is fine. Ask it to use `uploads_upload_file` (the file travels inside the call). Reconnect the Duncit connector once if the AI does not see that tool |
 
 Developers: `server/src/microservices/mcp/README.md`. Built on the official MCP
 TypeScript SDK v2 (github.com/modelcontextprotocol); serves protocol revision

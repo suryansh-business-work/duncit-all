@@ -212,6 +212,7 @@ describe('ProspectLeadDetailPage', () => {
     // Services and Logos & Images are tabs on the creator page too.
     expect(screen.getByTestId('lead-tab-services')).toHaveTextContent('Services (1)');
     expect(screen.getByTestId('lead-tab-media')).toHaveTextContent('Logos & Images');
+    expect(screen.getAllByRole('tab').at(-1)).toHaveTextContent('Chats');
     fireEvent.click(screen.getByTestId('lead-tab-services'));
     const services = screen.getByTestId('lead-tabpanel-services');
     expect(within(services).getByText('1 service')).toBeInTheDocument();

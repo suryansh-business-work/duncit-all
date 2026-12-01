@@ -83,20 +83,51 @@ const ROUTES = [
   '/tasks',
   '/approvals',
   '/activity',
-  '/social/inbox',
-  '/leads',
-  '/leads?stage=QUALIFIED&pipeline=VENUE',
+  '/dms',
+  '/dms/comments',
+  '/dms/instagram',
+  '/dms/instagram?chat=smoke-id',
+  '/settings/social-accounts',
   '/audience',
+  '/audience/in-app',
+  '/audience/in-app/new',
+  '/audience/crm',
+  '/audience/crm/new',
   '/audience/new',
   '/audience/smoke-id',
+  '/campaigns',
+  '/campaigns/settings',
+  '/campaigns/settings?selectedtab=email',
+  '/campaigns/settings?selectedtab=whatsapp',
+  '/campaigns/settings?selectedtab=app',
+  '/campaigns/settings?selectedtab=social',
   '/campaigns/email',
   '/campaigns/email/new',
-  '/campaigns/mail-preferences',
-  '/coupons',
   '/short-links',
   '/short-links/smoke-id',
+  '/campaigns/email/smoke-id',
+  '/campaigns/email/smoke-id?selectedtab=recipients',
+  '/campaigns/email/smoke-id?selectedtab=links',
+  '/campaigns/email/smoke-id?selectedtab=content',
+  '/campaigns/email/smoke-id?selectedtab=audience',
+  '/campaigns/email/smoke-id/edit',
+  '/campaigns/whatsapp',
+  '/campaigns/app/notifications',
+  '/campaigns/app/notifications?selectedtab=earlier',
+  '/campaigns/app/notifications/new',
+  '/campaigns/app/notifications/smoke-id/edit',
+  '/campaigns/app/popups?selectedtab=earlier',
+  '/campaigns/app/popups/new',
+  '/campaigns/app/popups/smoke-id/edit',
+  '/campaigns/app/status?selectedtab=earlier',
+  '/campaigns/app/status/new',
+  '/campaigns/app/status/smoke-id/edit',
+  '/campaigns/social/instagram',
+  '/campaigns/social/instagram/smoke-id',
+  // What these were called before they were campaigns.
   '/notifications',
   '/app-popups',
+  '/status',
   '/ads-approvals',
   '/live-ads',
   '/ads-settings',
@@ -121,8 +152,9 @@ const ROUTES = [
   '/outreach/sequences?selectedtab=tasks',
   // Old addresses that redirect, query string included.
   '/social-accounts?connected=LINKEDIN&count=1',
+  '/social/accounts?connected=LINKEDIN&count=1',
+  '/social/inbox?channel=dms',
   '/social-calendar',
-  '/instagram-leads',
   '/contacts',
 ];
 
@@ -252,12 +284,14 @@ const smokeTheme = createTheme();
  * silently stops opening the dialogs that the later presses would have opened.
  * admin lost 2,673 covered lines to exactly that before the timeout was raised.
  *
- * Thirty seconds, and fourteen presses a wave. The ceiling has to clear the
- * slowest page, but it also has to stay well under the 60-minute budget the
- * coverage job gives each workspace — blowing THAT writes no lcov at all, which
- * would cost far more than a cut-off test.
+ * A minute, and fourteen presses a wave: the in-app audience builder alone took
+ * 24 of the thirty seconds this used to be, under coverage on CI's two-core
+ * runner (2026-11-30). The ceiling has to clear the slowest page, but it also
+ * has to stay well under the 60-minute budget the coverage job gives each
+ * workspace — blowing THAT writes no lcov at all, which would cost far more than
+ * a cut-off test. The whole file takes about 17 of those minutes.
  */
-vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
 const settle = async () => {
   await act(async () => {

@@ -57,6 +57,8 @@ export const notificationTypeDefs = /* GraphQL */ `
     sent_by: ID
     delivered_count: Int!
     failed_count: Int!
+    "The app campaign it was sent by. Report what the member does with it through recordAppCampaignEvent."
+    campaign_id: ID
     created_at: String!
     updated_at: String!
   }

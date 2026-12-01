@@ -16,6 +16,7 @@ import {
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ScienceIcon from '@mui/icons-material/Science';
 import { DuncitButton } from '@duncit/buttons';
+import { ModelSelect } from '@duncit/shell';
 import type { EnvCategoryDef, EnvEntry, EnvFieldDef } from '../queries';
 import {
   emptyValues,
@@ -38,6 +39,9 @@ interface Props {
   onSubmit: (values: EnvEntryFormValues) => Promise<void> | void;
   onTest?: (entry: EnvEntry) => void;
 }
+
+/** The OpenAI entry's model is picked from the models switched on under Models. */
+const isOpenAiModel = (def: EnvCategoryDef, field: EnvFieldDef) => def.category === 'OPENAI' && field.name === 'model';
 
 export default function EnvEntryForm({ open, def, initial, busy, testing, onClose, onSubmit, onTest }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -151,7 +155,9 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
                 control={control}
                 name={`config.${field.name}`}
                 defaultValue=""
-                render={({ field: rhfField, fieldState }) => (
+                render={({ field: rhfField, fieldState }) => isOpenAiModel(def, field) ? (
+                  <ModelSelect kind="CHAT" allowCustom value={rhfField.value} label={field.label} hint={fieldHelper(field)} error={fieldState.error?.message} onChange={rhfField.onChange} onBlur={rhfField.onBlur} />
+                ) : (
                   <ConfigField
                     field={field}
                     value={rhfField.value}

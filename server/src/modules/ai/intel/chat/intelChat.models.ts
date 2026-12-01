@@ -17,6 +17,8 @@ export interface IIntelConversation {
   archived: boolean;
   deleted_at: Date | null;
   model: string;
+  /** Reasoning effort; '' is the model's own setting. */
+  effort: string;
   environment: IntelEnvChoice;
   /** Empty = all sources the person may use. */
   sources: string[];
@@ -35,6 +37,7 @@ const conversationSchema = new Schema<IIntelConversation>(
     archived: { type: Boolean, default: false },
     deleted_at: { type: Date, default: null },
     model: { type: String, default: '' },
+    effort: { type: String, default: '' },
     environment: { type: String, enum: INTEL_ENV_CHOICES, default: 'STAGING' },
     sources: { type: [String], default: [] },
     message_count: { type: Number, default: 0 },

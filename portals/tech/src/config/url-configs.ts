@@ -21,8 +21,16 @@ function siblingUploadsUrl(): string {
   return graphqlUrl.includes('://staging.') ? 'https://staging.uploads.duncit.com' : 'https://uploads.duncit.com';
 }
 
+/** Which environment's values this console edits: it talks to one server, and that server keeps one store. */
+const environment = graphqlUrl.includes('://staging.') ? ('STAGING' as const) : ('PRODUCTION' as const);
+
+/** The same console for the other environment. Its values are never reachable from here. */
+const otherTechUrl = environment === 'STAGING' ? 'https://tech.duncit.com' : 'https://staging.tech.duncit.com';
+
 export const urlConfigs = {
   isDevelopment,
   graphqlUrl,
   uploadsUrl: siblingUploadsUrl(),
+  environment,
+  otherTechUrl,
 };

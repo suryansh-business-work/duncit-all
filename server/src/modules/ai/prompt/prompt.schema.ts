@@ -59,8 +59,10 @@ export const aiPromptTypeDefs = gql`
     description: String
     content: String!
     category: String!
-    "Model this prompt is sent to; empty means the configured default."
+    "Model this prompt is sent to; empty means the default model chosen in the Tech portal."
     target_model: String!
+    "The kind of model its features need: VISION when they read images, else CHAT."
+    model_kind: OpenAiModelKind!
     variables: [AiPromptVariable!]!
     "Usage-log task keys this prompt bills to, for joining spend back to it."
     tasks: [String!]!
@@ -144,6 +146,7 @@ export const aiPromptTypeDefs = gql`
     description: String
     content: String!
     category: String
+    "A model switched on in the Tech portal (openAiModelOptions), or a gemini- or claude- model. Empty follows the Tech portal default."
     target_model: String
     is_active: Boolean
   }
@@ -153,6 +156,7 @@ export const aiPromptTypeDefs = gql`
     description: String
     content: String
     category: String
+    "A model switched on in the Tech portal (openAiModelOptions, of the prompt's model_kind), or a gemini- or claude- model. Empty follows the Tech portal default."
     target_model: String
     is_active: Boolean
   }

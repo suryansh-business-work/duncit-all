@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useApolloClient, useQuery } from '@apollo/client/react';
 import { Box, Stack } from '@mui/material';
-import { useApolloTableFetch } from '@duncit/table';
+import { useApolloTableFetch, type TableQuerySnapshot } from '@duncit/table';
 import { useDateFormat } from '@duncit/app-settings';
 import { useAdminLocations } from '@duncit/location';
 import AudienceTable from './AudienceTable';
@@ -21,6 +21,8 @@ interface Props {
   onFiltersChange: (next: AudienceFilterState) => void;
   /** How many people the current filters match, reported after each fetch. */
   onCountChange?: (total: number) => void;
+  /** What the table is searched for, reported as it is applied. */
+  onSearchChange?: (search: string) => void;
 }
 
 /**
@@ -32,6 +34,7 @@ export default function AudiencePicker({
   filters,
   onFiltersChange,
   onCountChange,
+  onSearchChange,
 }: Readonly<Props>) {
   const client = useApolloClient();
   const { formatDateTime } = useDateFormat();
@@ -54,6 +57,11 @@ export default function AudiencePicker({
     },
     [baseFetch],
   );
+
+  const reportSearch = useRef(onSearchChange);
+  reportSearch.current = onSearchChange;
+  // Stable: the table reports again whenever this is a new function.
+  const onQueryChange = useCallback(({ query }: TableQuerySnapshot) => reportSearch.current?.(query.search), []);
 
   const interests = data?.audienceFilterOptions?.interests ?? [];
   const roles = data?.audienceFilterOptions?.roles ?? [];
@@ -98,6 +106,7 @@ export default function AudiencePicker({
           fetchRows={fetchRows}
           columnDeps={columnDeps}
           externalFilters={externalFilters}
+          onQueryChange={onQueryChange}
         />
       </Box>
     </Stack>

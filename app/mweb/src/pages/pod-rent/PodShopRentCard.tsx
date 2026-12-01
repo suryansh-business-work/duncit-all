@@ -24,6 +24,8 @@ interface Props {
   seats: number;
   /** The viewer already holds this pod: Pod Rent is a listing with a note. */
   joined?: boolean;
+  /** The pod is over: the card is a read-only "What was on offer". */
+  isExpired?: boolean;
 }
 
 /**
@@ -31,18 +33,17 @@ interface Props {
  * named for this pod with everything it sells and rents, on the same tab. The
  * card's panel scrolls inside a capped height, so it never stretches the page.
  */
-export default function PodShopRentCard({ podTitle, hasProducts, renderShop, rentals, picks, seats, joined = false }: Readonly<Props>) {
+export default function PodShopRentCard({ podTitle, hasProducts, renderShop, rentals, picks, seats, joined = false, isExpired = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const [sheetOpen, setSheetOpen] = useState(false);
-  const rentList = (limit?: number) => <PodRentList rentals={rentals} picks={picks} seats={seats} limit={limit} joined={joined} />;
+  const rentList = (limit?: number) => <PodRentList rentals={rentals} picks={picks} seats={seats} limit={limit} joined={joined} isExpired={isExpired} />;
+  const liveTitle = hasProducts ? t('mweb.shop.title') : t('venueRentals.guest.rentTab');
+  const title = isExpired ? t('mweb.podDetails.whatWasOnOffer') : liveTitle;
 
   return (
     <Box data-testid="pod-shop-rent" sx={{ ...SURFACE_SX, p: 2, overflow: 'hidden' }}>
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-        <SectionHeader
-          testId="pod-shop-rent-header"
-          title={hasProducts ? t('mweb.shop.title') : t('venueRentals.guest.rentTab')}
-        />
+        <SectionHeader testId="pod-shop-rent-header" title={title} />
         <DuncitButton size="small" onClick={() => setSheetOpen(true)} data-testid="pod-shop-rent-see-all">
           {t('venueRentals.guest.seeAll')}
         </DuncitButton>
@@ -56,7 +57,7 @@ export default function PodShopRentCard({ podTitle, hasProducts, renderShop, ren
       <ResponsiveDialog
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
-        title={t('venueRentals.guest.sheetTitle', { vars: { pod: podTitle } })}
+        title={isExpired ? title : t('venueRentals.guest.sheetTitle', { vars: { pod: podTitle } })}
         bottomSheetOnly
         testId="pod-shop-rent-sheet"
       >

@@ -1,4 +1,6 @@
+import type { Translator } from '@duncit/app-settings';
 import type { LocationDoc } from '@duncit/location';
+import type { AudienceMode } from '../audiences-page/mode';
 
 /** One targetable person, as `audienceTable` returns them. */
 export interface AudienceRow {
@@ -32,11 +34,25 @@ export interface AudienceListFilterRow {
   values: string[];
 }
 
-/** A saved Target Audience list. Stores criteria, not people, so member_count
- * is recomputed by the server every time it is read — the criteria plus anyone
- * added by hand, minus anyone removed by hand. */
+/** One group of a CRM list's filters, as stored. */
+export interface StoredRuleGroup {
+  match: 'ALL' | 'ANY';
+  rules: { field: string; op: string; value?: string | null; values: string[] }[];
+}
+
+/** A saved audience list. member_count is recomputed by the server every time it
+ * is read — on a LIVE list the criteria plus anyone added by hand, minus anyone
+ * removed by hand; on a FIXED or GROWING one, whoever it stores. */
 export interface AudienceListRow {
   id: string;
+  kind: 'IN_APP' | 'CRM';
+  mode: AudienceMode;
+  /** CRM only. */
+  lead_types: string[];
+  members_synced_at?: string | null;
+  /** CRM only, and only where one list is read. */
+  crm_match?: 'ALL' | 'ANY';
+  crm_groups?: StoredRuleGroup[];
   name: string;
   description: string;
   owner: string;
@@ -80,6 +96,19 @@ export const PUSH_OPTIONS: Option[] = [
   { value: 'IOS', label: 'iOS' },
   { value: 'WEB', label: 'Web' },
   { value: 'NONE', label: 'Not reachable' },
+];
+
+/** Every platform an account was ever used on, whether or not it still takes a push. */
+export const platformOptions = (t: Translator['t']): Option[] => [
+  { value: 'ANDROID', label: t('marketing.crmAudience.platform.android') },
+  { value: 'IOS', label: t('marketing.crmAudience.platform.ios') },
+  { value: 'WEB', label: t('marketing.crmAudience.platform.web') },
+];
+
+export const genderOptions = (t: Translator['t']): Option[] => [
+  { value: 'FEMALE', label: t('marketing.targetAudience.genderFemale') },
+  { value: 'MALE', label: t('marketing.targetAudience.genderMale') },
+  { value: 'OTHER', label: t('marketing.targetAudience.genderOther') },
 ];
 
 export const VISIBILITY_OPTIONS: Option[] = [

@@ -11,6 +11,7 @@ import { CRM_EMAIL_FALLBACK } from "./catalogue/catalogue.crm";
 import { PAYOUT_EMAIL_FALLBACK } from "./catalogue/catalogue.payouts";
 import { RENTAL_EMAIL_FALLBACK } from "./catalogue/catalogue.rentals";
 import { GIFT_CARD_ORDER_EMAIL_FALLBACK } from "./catalogue/catalogue.giftCardOrders";
+import { COMMISSION_OFFER_EMAIL_FALLBACK } from "./catalogue/catalogue.commissionOffers";
 
 /**
  * Localized copy for MJML emails (CLAUDE.md rule 38).
@@ -45,6 +46,7 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   ...PAYOUT_EMAIL_FALLBACK,
   ...RENTAL_EMAIL_FALLBACK,
   ...GIFT_CARD_ORDER_EMAIL_FALLBACK,
+  ...COMMISSION_OFFER_EMAIL_FALLBACK,
   "email.common.greeting": "Hi",
   "email.common.regards": "Thanks",
   "email.common.supportNote":

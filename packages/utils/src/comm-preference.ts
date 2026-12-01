@@ -29,6 +29,21 @@ export type CommTranslate = (
   options?: { vars?: Record<string, string | number> },
 ) => string;
 
+/** Why somebody stopped a kind of message — the server's PreferenceOptOutReason, in the order every surface offers it. */
+export const OPT_OUT_REASONS = ['TOO_MANY', 'NOT_RELEVANT', 'NEVER_ASKED', 'PRIVACY', 'OTHER'] as const;
+export type OptOutReason = (typeof OPT_OUT_REASONS)[number];
+
+/** Each reason in the reader's language: what both apps offer and the Communications console reads back. */
+export function optOutReasonLabels(t: CommTranslate): Record<OptOutReason, string> {
+  return {
+    TOO_MANY: t('mailPreference.reason.tooMany'),
+    NOT_RELEVANT: t('mailPreference.reason.notRelevant'),
+    NEVER_ASKED: t('mailPreference.reason.neverAsked'),
+    PRIVACY: t('mailPreference.reason.privacy'),
+    OTHER: t('mailPreference.reason.other'),
+  };
+}
+
 /** One channel exactly as `myCommunicationPreference` returns it. */
 export interface CommChannelState {
   channel: CommChannel;

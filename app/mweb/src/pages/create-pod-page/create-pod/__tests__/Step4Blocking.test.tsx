@@ -47,6 +47,8 @@ const projectionOf = (verdict: Verdict, hostReceives = 120) => ({
   viability_reason: verdict.viability_reason ?? null,
   minimum_viable_ticket_price: verdict.minimum_viable_ticket_price ?? null,
   venue_min_business: verdict.venue_min_business ?? 0,
+  commission_saving: 0,
+  commission_offers: [],
   minimum: null,
   waterfall: waterfall(hostReceives),
 });

@@ -8,9 +8,13 @@
  * A failed item rejects the whole run and stops the items after it, so callers
  * that must keep going catch inside `work`.
  */
-export function inSequence<T, R>(items: readonly T[], work: (item: T, index: number) => Promise<R>): Promise<R[]> {
-  return items.reduce<Promise<R[]>>(
-    (done, item, index) => done.then(async (results) => [...results, await work(item, index)]),
-    Promise.resolve([])
-  );
+export async function inSequence<T, R>(items: readonly T[], work: (item: T, index: number) => Promise<R>): Promise<R[]> {
+  const results: R[] = [];
+  const runFrom = async (index: number): Promise<void> => {
+    if (index === items.length) return;
+    results.push(await work(items[index], index));
+    await runFrom(index + 1);
+  };
+  await runFrom(0);
+  return results;
 }

@@ -8,7 +8,16 @@ import { releaseAdvice, releaseIssue, releasePage, releaseRow } from '../mocks/r
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
 
-import ReleasesPage from '../../src/pages/app-builds/releases';
+import { useSearchParams } from 'react-router';
+import ReleasesPanel from '../../src/pages/app-builds/releases/ReleasesPanel';
+import { memberApp } from '../mocks/mobile-apps.mock';
+
+/** The panel as a workspace mounts it: one application, one store, named by the address. */
+function ReleasesPage() {
+  const [params] = useSearchParams();
+  const store = params.get('store') === 'play' ? 'GOOGLE_PLAY' : 'APP_STORE';
+  return <ReleasesPanel app={memberApp()} store={store} />;
+}
 import ReleaseAdvice from '../../src/pages/app-builds/releases/ReleaseAdvice';
 import ReleaseDetailsDialog from '../../src/pages/app-builds/releases/ReleaseDetailsDialog';
 import ReleaseIssueFacts from '../../src/pages/app-builds/releases/ReleaseIssueFacts';
@@ -16,9 +25,9 @@ import LogRejectionDialog from '../../src/pages/app-builds/releases/log-rejectio
 import { makeReleaseColumns } from '../../src/pages/app-builds/releases/releaseColumns';
 import type { ReleaseActions } from '../../src/pages/app-builds/releases/useReleaseActions';
 
-const mount = () =>
+const mount = (entry = '/releases') =>
   renderWithProviders(<></>, {
-    initialEntries: ['/releases'],
+    initialEntries: [entry],
     routes: <Route path="/releases" element={<ReleasesPage />} />,
   });
 
@@ -122,7 +131,7 @@ describe('ReleaseDetailsDialog', () => {
     resolve: vi.fn(),
     saveReviewerMessage: vi.fn(),
     logRejection: vi.fn(),
-    busy: { submitting: false, resolving: false, savingMessage: false, logging: false },
+    busy: { resolving: false, savingMessage: false, logging: false },
   };
   const show = (row: ReturnType<typeof releaseRow> | null, storeUrl = '') =>
     render(<ReleaseDetailsDialog row={row} storeUrl={storeUrl} actions={actions} onClose={vi.fn()} onLogRejection={vi.fn()} />);
@@ -177,8 +186,7 @@ describe('Releases page / states', () => {
 
   it('says the store is not connected, with no app name, for an unconfigured Play tab', async () => {
     seed(releasePage({ store: 'GOOGLE_PLAY', configured: false, rows: [], store_url: '' }));
-    mount();
-    fireEvent.click(await screen.findByTestId('releases-tab-play'));
+    mount('/releases?store=play');
     expect(await screen.findByText(/Google Play is not connected/)).toBeInTheDocument();
   });
 
@@ -222,16 +230,6 @@ describe('Releases page / states', () => {
     fireEvent.click(within(log).getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(mutation('LogStoreRejection')).not.toHaveBeenCalled();
-  });
-
-  it('names a submitted build even when the server omitted it', async () => {
-    ops.confirm.mockResolvedValue(true);
-    ops.mut.SubmitLatestBuildToStore = vi.fn().mockResolvedValue({ data: {} });
-    mount();
-    fireEvent.click(await screen.findByRole('button', { name: 'Submit latest build' }));
-
-    await waitFor(() => expect(ops.notifySuccess).toHaveBeenCalledTimes(1));
-    expect(ops.notifySuccess).toHaveBeenCalledWith('Push started for  (v). Follow it on the Android or iOS table.');
   });
 
   it('leaves an open issue open when the operator declines to resolve it', async () => {

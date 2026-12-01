@@ -150,6 +150,33 @@ describe('usePodPricing', () => {
     isFree: false,
   };
 
+  it('says which commission offer the pod uses and what it adds, and nothing without one', () => {
+    const answer = (over: Record<string, unknown>) => ({
+      projection: {
+        total_spots: 2,
+        payable_spots: 1,
+        ...viableVerdict,
+        ...over,
+        waterfall: healthy,
+      },
+      waterfall: healthy,
+      isLoading: false,
+      failed: false,
+      retry: jest.fn(),
+    });
+    mockedEarnings.mockReturnValue(
+      answer({ commission_saving: 50.5, commission_offers: [{ offer_id: 'o1', name: 'Diwali' }] }),
+    );
+    const { unmount } = renderWithProviders(<PricingHarness initial={paidPod} />);
+    expect(screen.getByTestId('price-panel-commission-offer')).toHaveTextContent(
+      /Offer applied: Diwali\. You earn ₹50\.50 more/,
+    );
+    unmount();
+    mockedEarnings.mockReturnValue(answer({ commission_saving: 0, commission_offers: [] }));
+    renderWithProviders(<PricingHarness initial={paidPod} />);
+    expect(screen.queryByTestId('price-panel-commission-offer')).toBeNull();
+  });
+
   it.each([
     ['BELOW_MIN_BUSINESS', { viability_reason: 'BELOW_MIN_BUSINESS', venue_min_business: 1000 }],
     ['VENUE_NOT_COVERED', { viability_reason: 'VENUE_NOT_COVERED' }],

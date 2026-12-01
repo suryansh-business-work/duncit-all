@@ -7,9 +7,11 @@ import { useTranslation } from '@duncit/shell';
 import { useConfirm, notifyError, notifySuccess } from '@duncit/dialogs';
 import { formatDateTime } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
-import { GENERATE_IOS_SIGNING, type AppBuildSettings } from '../queries';
+import { GENERATE_IOS_SIGNING, type AppBuildApp, type AppBuildSettings } from '../queries';
 
 interface Props {
+  /** Whose signing: Duncit CRM signs with the same certificate and a profile of its own. */
+  app: AppBuildApp;
   settings: AppBuildSettings;
   /** Re-reads the settings so the card shows the identity just made. */
   onGenerated: () => Promise<unknown>;
@@ -49,7 +51,7 @@ function SigningStatus({ settings }: Readonly<{ settings: AppBuildSettings }>) {
  * Distribution certificate and an App Store profile — that every iOS build
  * then fetches from the server.
  */
-export default function AppStoreCard({ settings, onGenerated }: Readonly<Props>) {
+export default function AppStoreCard({ app, settings, onGenerated }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const confirm = useConfirm();
@@ -64,7 +66,7 @@ export default function AppStoreCard({ settings, onGenerated }: Readonly<Props>)
     });
     if (!ok) return;
     try {
-      await generate();
+      await generate({ variables: { app } });
       notifySuccess(t('tech.appBuilds.iosSigningGenerated'));
       await onGenerated();
     } catch (err) {
@@ -73,7 +75,7 @@ export default function AppStoreCard({ settings, onGenerated }: Readonly<Props>)
   };
 
   return (
-    <Card sx={{ maxWidth: 640, mt: 2 }}>
+    <Card data-testid="signing-ios">
       <CardContent>
         <Stack spacing={1.5}>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
@@ -83,6 +85,7 @@ export default function AppStoreCard({ settings, onGenerated }: Readonly<Props>)
             </Typography>
           </Stack>
           <SigningStatus settings={settings} />
+          {app === 'CRM' && <Alert severity="info">{t('techMobile.signingSharedCertificate')}</Alert>}
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {t('tech.appBuilds.appStoreHint')}
           </Typography>
@@ -96,7 +99,7 @@ export default function AppStoreCard({ settings, onGenerated }: Readonly<Props>)
             >
               {t(actionKey)}
             </DuncitButton>
-            <DuncitButton variant="outlined" size="small" onClick={() => navigate('/')}>
+            <DuncitButton variant="outlined" size="small" onClick={() => navigate('/?section=APP_STORE_CONNECT')}>
               {t('tech.appBuilds.playOpenEnvironment')}
             </DuncitButton>
           </Stack>

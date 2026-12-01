@@ -1,33 +1,14 @@
 import crypto from 'node:crypto';
 import { z } from 'zod';
 import { GraphQLError } from 'graphql';
-import {
-  MarketingCampaignModel,
-  type IMarketingCampaign,
-  type MarketingCampaignAudience,
-} from './marketing.model';
-import { UserModel } from '@modules/access/user/user.model';
-import { NewsletterSubscriberModel } from '@modules/crm/newsletter/newsletter.model';
-import { PodModel } from '@modules/pods/pod/pod.model';
-import { ClubModel } from '@modules/clubs/club/club.model';
-import { settingsService } from '@modules/platform/settings/settings.service';
-import {
-  applyVars,
-  detectVariables,
-  renderTemplateBody,
-} from '@modules/content/emailTemplate/emailTemplate.service';
-import { emailPreviewVars, sendHtmlEmail } from '@services/email/email.service';
-import { getRuntimeEnvValue } from '@config/runtimeEnv';
-import { getMailConfigs, getUrlConfigs } from '@config/url-configs';
+import { MarketingCampaignModel, type IMarketingCampaign } from './marketing.model';
+import { EmailCampaignRecipientModel, type EmailCampaignRecipientDoc } from './emailCampaignRecipient.model';
+import { maskEmail } from './crmAudience/crmAudience.contact';
+import { CampaignEventModel } from './campaigns/campaignEvent.model';
+import { CAMPAIGN_VARIABLES, campaignVars, previewCards, renderCampaign } from './campaigns/email/email.render';
+import { launchEmail, retryEmail } from './campaigns/email/email.service';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { instrumentCampaignHtml } from './tracking.service';
-import { logs } from '@observability/log';
-import { appDateTime } from '@utils/app-time';
 import { bool, filled, maxLen, messagesOf, minLen, mixed, obj, shape, str, trim } from '@utils/zod-fields';
-import { CLUB_VISIBLE_FILTER, POD_VISIBLE_FILTER } from '@utils/hidden';
-
-const MAX_TIMER_DELAY = 2_147_483_647;
-const timers = new Map<string, NodeJS.Timeout>();
 
 const CHANNELS = ['EMAIL'] as const;
 const AUDIENCES = ['ALL_USERS', 'NEWSLETTER_SUBSCRIBERS', 'AUDIENCE_LIST'] as const;
@@ -74,6 +55,12 @@ const previewSchema = obj(
   })
 );
 
+/** This API's own words for the states it was not built with: still going, and over. */
+const statusOf = ({ status }: IMarketingCampaign) => {
+  if (status === 'PAUSED') return 'SENDING';
+  return status === 'CANCELLED' ? 'FAILED' : status;
+};
+
 function toPub(doc: IMarketingCampaign) {
   return {
     campaign_id: doc.campaign_id,
@@ -87,7 +74,7 @@ function toPub(doc: IMarketingCampaign) {
     card: doc.card ?? null,
     scheduled_at: doc.scheduled_at ? doc.scheduled_at.toISOString() : null,
     sent_at: doc.sent_at ? doc.sent_at.toISOString() : null,
-    status: doc.status,
+    status: statusOf(doc),
     recipient_count: doc.recipient_count,
     open_count: doc.open_count,
     image_load_count: doc.image_load_count,
@@ -100,151 +87,6 @@ function toPub(doc: IMarketingCampaign) {
     error: doc.error ?? null,
     created_at: doc.created_at.toISOString(),
     updated_at: doc.updated_at.toISOString(),
-  };
-}
-
-function stripText(value?: string | null, max = 220) {
-  const text = String(value || '').replaceAll(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
-}
-
-function escapeXml(value?: string | null) {
-  return String(value || '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-async function mwebUrl(pathname: string) {
-  const base =
-    (await getRuntimeEnvValue('MWEB_BASE_URL')) ||
-    (await getRuntimeEnvValue('PUBLIC_APP_URL')) ||
-    (await getRuntimeEnvValue('PUBLIC_SITE_URL')) ||
-    '';
-  return base ? `${base.replace(/\/+$/, '')}${pathname}` : pathname;
-}
-
-async function podCards() {
-  const pods = await PodModel.find({ is_active: true, ...POD_VISIBLE_FILTER })
-    .sort({ pod_date_time: -1 })
-    .limit(100)
-    .lean()
-    .exec();
-  const clubIds = [...new Set(pods.map((pod) => String(pod.club_id)).filter(Boolean))];
-  const clubs = await ClubModel.find({ _id: { $in: clubIds } }).select('club_id').lean().exec();
-  const clubSlugById = new Map<string, string>(clubs.map((club: any) => [String(club._id), club.club_id]));
-  return Promise.all(
-    pods.map(async (pod: any) => {
-      const clubSlug = clubSlugById.get(String(pod.club_id)) || '';
-      return {
-        id: String(pod._id),
-        type: 'POD' as const,
-        title: pod.pod_title,
-        description: stripText(pod.pod_description),
-        image_url: pod.pod_images_and_videos?.find((m: any) => m.type === 'IMAGE')?.url ?? null,
-        cta_url: clubSlug ? await mwebUrl(`/club/${clubSlug}/pod/${pod.pod_id}`) : null,
-        meta: appDateTime(pod.pod_date_time) || null,
-      };
-    })
-  );
-}
-
-async function clubCards() {
-  const clubs = await ClubModel.find({ is_active: true, ...CLUB_VISIBLE_FILTER })
-    .sort({ club_name: 1 })
-    .limit(100)
-    .lean()
-    .exec();
-  return Promise.all(
-    clubs.map(async (club: any) => ({
-      id: String(club._id),
-      type: 'CLUB' as const,
-      title: club.club_name,
-      description: stripText(club.club_description),
-      image_url: club.club_feature_images_and_videos?.find((m: any) => m.type === 'IMAGE')?.url ?? null,
-      cta_url: await mwebUrl(`/club/${club.club_id}`),
-      meta: club.club_id,
-    }))
-  );
-}
-
-async function previewCards(type: 'POD' | 'CLUB') {
-  return type === 'POD' ? podCards() : clubCards();
-}
-
-async function findPreviewCard(type?: 'POD' | 'CLUB' | null, refId?: string | null) {
-  if (!type || !refId) return null;
-  const cards = await previewCards(type);
-  return cards.find((card) => card.id === refId) ?? null;
-}
-
-function cardMjml(card: Awaited<ReturnType<typeof findPreviewCard>>) {
-  if (!card) return '';
-  const image = card.image_url
-    ? `<mj-image src="${escapeXml(card.image_url)}" alt="${escapeXml(card.title)}" border-radius="12px" />`
-    : '';
-  const button = card.cta_url
-    ? `<mj-button href="${escapeXml(card.cta_url)}" background-color="#ff5757" border-radius="8px">View details</mj-button>`
-    : '';
-  return `
-    <mj-section background-color="#ffffff" border-radius="14px" padding="18px">
-      <mj-column>
-        ${image}
-        <mj-text font-size="22px" line-height="30px" font-weight="700" color="#111827">${escapeXml(card.title)}</mj-text>
-        <mj-text font-size="15px" line-height="23px" color="#4b5563">${escapeXml(card.description)}</mj-text>
-        ${button}
-      </mj-column>
-    </mj-section>
-  `;
-}
-
-async function campaignVars(card: Awaited<ReturnType<typeof findPreviewCard>>) {
-  const branding = await settingsService.getBranding().catch(() => null);
-  return {
-    app_name: branding?.app_name || 'Duncit',
-    content_card: cardMjml(card),
-    content_title: card?.title || '',
-    content_description: card?.description || '',
-    content_url: card?.cta_url || '',
-    content_image: card?.image_url || '',
-  };
-}
-
-/**
- * The variables a campaign author can rely on, with what each one means.
- * `content_*` are deliberately not advertised: they only ever held dynamic
- * card content, and the card picker was removed — they now always render
- * empty, so offering them would be a lie. They are still SUBSTITUTED (see
- * campaignVars) so older campaigns re-render as they always did.
- */
-const CAMPAIGN_VARIABLES: { name: keyof Awaited<ReturnType<typeof campaignVars>>; description: string }[] = [
-  { name: 'app_name', description: 'Your app name, as set in Branding.' },
-];
-
-async function renderCampaign(input: {
-  subject: string;
-  mjml: string;
-  card_type?: 'POD' | 'CLUB' | null;
-  card_ref_id?: string | null;
-}) {
-  const card = await findPreviewCard(input.card_type, input.card_ref_id);
-  // The fragment's own variables first — the logo, the support address, the
-  // year, the unsubscribe link and the translated footer copy. `sendEmail`
-  // supplies these on every templated send; a campaign does not go through it,
-  // so without them the marketing footer renders its own `{{ }}` placeholders
-  // as text. `emailPreviewVars` is that exact set, already assembled.
-  const vars = { ...(await emailPreviewVars()), ...(await campaignVars(card)) };
-  // Wrapped in the MARKETING fragment — the one that carries the unsubscribe
-  // line. Campaigns rendered bare, which is the one category where a missing
-  // footer is a compliance problem rather than a cosmetic one.
-  const rendered = await renderTemplateBody({ mjml: input.mjml, fragment_key: 'marketing', vars });
-  return {
-    subject: applyVars(input.subject, vars),
-    html: rendered.html,
-    errors: rendered.errors,
-    detected_variables: detectVariables(input.mjml),
-    card,
   };
 }
 
@@ -272,128 +114,6 @@ function parseSchedule(value?: string | null) {
     throw new GraphQLError('Schedule date is invalid', { extensions: { code: 'BAD_USER_INPUT' } });
   }
   return date;
-}
-
-/** The email addresses a campaign sends to. A saved list resolves through its
- * criteria at send time, so the recipients are always current. */
-export async function recipientsFor(audience: MarketingCampaignAudience, audienceListId?: any) {
-  const emailable = { 'metadata.status': 'ACTIVE', 'auth.email': { $exists: true, $ne: '' } };
-  let docs: any[];
-  if (audience === 'AUDIENCE_LIST') {
-    const { audienceListService } = await import('./audienceList.service');
-    const ids = await audienceListService.memberIds(String(audienceListId ?? ''));
-    docs = await UserModel.find({ ...emailable, _id: { $in: ids } })
-      .select('auth.email')
-      .lean()
-      .exec();
-  } else if (audience === 'ALL_USERS') {
-    docs = await UserModel.find(emailable).select('auth.email').lean().exec();
-  } else {
-    docs = await NewsletterSubscriberModel.find({ unsubscribed_at: null })
-      .select('email')
-      .lean()
-      .exec();
-  }
-  return [
-    ...new Set(
-      docs
-        .map((doc: any) => String(doc?.auth?.email ?? doc?.email ?? '').toLowerCase().trim())
-        .filter(Boolean)
-    ),
-  ];
-}
-
-function chunk<T>(items: T[], size: number) {
-  const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
-  return out;
-}
-
-async function sendCampaign(campaign_id: string) {
-  const doc = await MarketingCampaignModel.findOne({ campaign_id }).exec();
-  if (!doc) throw new GraphQLError('Campaign not found', { extensions: { code: 'NOT_FOUND' } });
-  if (doc.status === 'SENT' || doc.status === 'SENDING') return toPub(doc);
-
-  doc.status = 'SENDING';
-  doc.error = null;
-  await doc.save();
-
-  try {
-    const rendered = await renderCampaign({
-      subject: doc.subject,
-      mjml: doc.mjml,
-      card_type: doc.card?.type ?? null,
-      card_ref_id: doc.card?.ref_id ?? null,
-    });
-    if (rendered.errors.length) throw new Error(rendered.errors.join('; '));
-    const recipients = await recipientsFor(doc.audience, doc.audience_list_id);
-    if (!recipients.length) throw new Error('No recipients found for selected audience');
-    const mailConfigs = await getMailConfigs();
-    const campaignTo =
-      (await getRuntimeEnvValue('CAMPAIGN_TO')) ||
-      mailConfigs.from;
-    // Instrument once, right before sending: the stored link table has to be
-    // the one the delivered email actually points at.
-    const { serverUrl } = await getUrlConfigs();
-    const tracked = instrumentCampaignHtml(rendered.html, doc.campaign_id, serverUrl);
-    doc.tracked_links = tracked.links.map((link) => ({ ...link, click_count: 0 }));
-    doc.tracked_images = tracked.images.map((image) => ({ ...image, load_count: 0 }));
-    // What the SMTP server accepted and refused at handover. It is the only
-    // delivery signal plain SMTP gives us — a later bounce never comes back
-    // here, it goes to the envelope sender's mailbox.
-    const delivery = { accepted: 0, rejected: 0, rejected_addresses: [] as string[] };
-    const batches = chunk(recipients, 50);
-    for (const [index, batch] of batches.entries()) {
-      const info = await sendHtmlEmail({
-        to: campaignTo,
-        bcc: batch,
-        subject: rendered.subject,
-        html: tracked.html,
-        category: 'marketing',
-        // Named in the log. A campaign is the one send with no template slug,
-        // so without this its rows say only "marketing" and nobody can tell
-        // which campaign — or which batch of it — a refusal came from.
-        source_detail: `${doc.name || doc.campaign_id} (batch ${index + 1}/${batches.length})`,
-      });
-      delivery.accepted += info.accepted?.length ?? 0;
-      delivery.rejected += info.rejected?.length ?? 0;
-      delivery.rejected_addresses.push(...(info.rejected ?? []).map(String));
-    }
-    doc.delivery = delivery;
-    doc.status = 'SENT';
-    // The CLEAN render is what gets stored: the View dialog renders this in an
-    // iframe, and an instrumented copy would fire the open pixel — every admin
-    // looking at a campaign would inflate its own open count.
-    doc.rendered_html = rendered.html;
-    doc.recipient_count = recipients.length;
-    doc.sent_at = new Date();
-    doc.error = null;
-  } catch (e: any) {
-    doc.status = 'FAILED';
-    doc.error = e.message || 'Campaign send failed';
-  }
-  await doc.save();
-  return toPub(doc);
-}
-
-function scheduleDoc(doc: IMarketingCampaign) {
-  if (!doc.scheduled_at || doc.status !== 'SCHEDULED') return;
-  const existing = timers.get(doc.campaign_id);
-  if (existing) clearTimeout(existing);
-  const delay = doc.scheduled_at.getTime() - Date.now();
-  const timer = setTimeout(() => {
-    timers.delete(doc.campaign_id);
-    if (delay > MAX_TIMER_DELAY) scheduleDoc(doc);
-    else
-      sendCampaign(doc.campaign_id).catch((e) =>
-        logs.server.error('marketing', 'scheduleDoc', {
-          error: e,
-          msg: 'Campaign send failed',
-          campaign_id: doc.campaign_id,
-        })
-      );
-  }, Math.max(0, Math.min(delay, MAX_TIMER_DELAY)));
-  timers.set(doc.campaign_id, timer);
 }
 
 /** Allowlists for the shared table engine (marketingCampaignsTable — DUNCIT TABLE CONTRACT v1). */
@@ -428,6 +148,27 @@ const MARKETING_TABLE_CONFIG: TableEntityConfig = {
   defaultSort: { created_at: -1 },
 };
 
+const RECIPIENT_TABLE_CONFIG: TableEntityConfig = {
+  searchFields: ['name'],
+  sortFields: {
+    name: 'name',
+    lead_type: 'lead_type',
+    status: 'status',
+    opened_at: 'opened_at',
+    clicked_at: 'clicked_at',
+    created_at: 'created_at',
+  },
+  filterFields: {
+    name: { type: 'string' },
+    lead_type: { type: 'enum' },
+    status: { type: 'enum' },
+    opened_at: { type: 'date' },
+    clicked_at: { type: 'date' },
+    created_at: { type: 'date' },
+  },
+  defaultSort: { created_at: -1 },
+};
+
 export const marketingService = {
   async list() {
     const docs = await MarketingCampaignModel.find().sort({ created_at: -1 }).exec();
@@ -444,12 +185,7 @@ export const marketingService = {
   },
 
   /**
-   * Delete a campaign.
-   *
-   * A SCHEDULED campaign owns a live setTimeout in this process. Dropping the
-   * document without clearing it leaves a timer that fires at the scheduled
-   * hour and tries to send a campaign that no longer exists — so cancelling
-   * the timer is the delete, as much as removing the row is.
+   * Delete a campaign, and what it kept about the people it was for.
    *
    * SENDING is refused: it is mid-flight, and the send would carry on writing
    * to a document that had been removed underneath it.
@@ -462,12 +198,11 @@ export const marketingService = {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
-    const timer = timers.get(campaignId);
-    if (timer) {
-      clearTimeout(timer);
-      timers.delete(campaignId);
-    }
     await doc.deleteOne();
+    await Promise.all([
+      EmailCampaignRecipientModel.deleteMany({ campaign_id: campaignId }),
+      CampaignEventModel.deleteMany({ campaign_id: campaignId }),
+    ]);
     return true;
   },
 
@@ -479,6 +214,33 @@ export const marketingService = {
       MARKETING_TABLE_CONFIG
     );
     return { rows: docs.map(toPub), total, page, page_size };
+  },
+
+  /** The leads a campaign was for, as consoles from before campaignRecipientsTable ask: whoever is still waiting had no row then. */
+  async recipientsTable(campaignId: string, full: boolean, input?: TableQueryInput | null) {
+    const { docs, total, page, page_size } = await runTableQuery<EmailCampaignRecipientDoc>(
+      EmailCampaignRecipientModel,
+      { campaign_id: campaignId, lead_id: { $ne: null }, status: { $ne: 'PENDING' } },
+      input,
+      RECIPIENT_TABLE_CONFIG
+    );
+    return {
+      rows: docs.map((row) => ({
+        id: String(row._id),
+        name: row.name,
+        email: full ? row.email : maskEmail(row.email),
+        lead_type: row.lead_type,
+        lead_id: String(row.lead_id),
+        status: row.status,
+        reason: row.reason || row.reason_code,
+        opened_at: row.opened_at?.toISOString() ?? null,
+        clicked_at: row.clicked_at?.toISOString() ?? null,
+        created_at: row.created_at.toISOString(),
+      })),
+      total,
+      page,
+      page_size,
+    };
   },
   previewCards,
   /** What you may write in the subject or the MJML, with a live sample of
@@ -511,7 +273,6 @@ export const marketingService = {
     if (rendered.errors.length) {
       throw new GraphQLError(rendered.errors.join('; '), { extensions: { code: 'BAD_USER_INPUT' } });
     }
-    const sendNow = payload.send_now || !scheduleAt || scheduleAt.getTime() <= Date.now();
     const doc = await MarketingCampaignModel.create({
       campaign_id: crypto.randomUUID(),
       name: payload.name,
@@ -519,20 +280,36 @@ export const marketingService = {
       audience: payload.audience,
       audience_list_id: payload.audience === 'AUDIENCE_LIST' ? payload.audience_list_id : null,
       subject: payload.subject,
+      body: payload.mjml,
       mjml: payload.mjml,
       rendered_html: rendered.html,
       card: rendered.card,
-      scheduled_at: sendNow ? null : scheduleAt,
-      status: sendNow ? 'DRAFT' : 'SCHEDULED',
+      status: 'DRAFT',
       created_by: userId ?? null,
     });
-    if (sendNow) return sendCampaign(doc.campaign_id);
-    scheduleDoc(doc);
-    return toPub(doc);
+    return toPub(await launchEmail(doc, payload.send_now ? null : scheduleAt));
   },
-  send: sendCampaign,
-  async resumeSchedules() {
-    const docs = await MarketingCampaignModel.find({ status: 'SCHEDULED' }).exec();
-    docs.forEach(scheduleDoc);
+
+  /** Start a campaign, or try a failed one again. One that is going out, or has, is left as it is. */
+  async send(campaignId: string) {
+    const doc = await MarketingCampaignModel.findOne({ campaign_id: campaignId }).exec();
+    if (!doc) throw new GraphQLError('Campaign not found', { extensions: { code: 'NOT_FOUND' } });
+    if (doc.status === 'CANCELLED') {
+      throw new GraphQLError('That campaign was cancelled', { extensions: { code: 'BAD_USER_INPUT' } });
+    }
+    if (doc.status === 'DRAFT' || doc.status === 'SCHEDULED') return toPub(await launchEmail(doc, null));
+    if (doc.status !== 'FAILED') return toPub(doc);
+    const reached = await EmailCampaignRecipientModel.exists({ campaign_id: campaignId });
+    // Nobody was written down: it failed before it began, so it begins again.
+    if (reached) return toPub(await retryEmail(doc));
+    doc.status = 'DRAFT';
+    await doc.save();
+    return toPub(await launchEmail(doc, null));
+  },
+
+  /** The list a campaign goes to, when it goes to one — who may send it depends on what the list holds. */
+  async audienceListId(campaignId: string): Promise<string | null> {
+    const doc = await MarketingCampaignModel.findOne({ campaign_id: campaignId }).select('audience_list_id').lean();
+    return doc?.audience_list_id ? String(doc.audience_list_id) : null;
   },
 };

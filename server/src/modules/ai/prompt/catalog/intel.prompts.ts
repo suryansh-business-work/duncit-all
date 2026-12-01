@@ -16,7 +16,7 @@ export const INTEL_PROMPTS = [
     category: PLATFORM,
     role: 'SYSTEM',
     tasks: ['intel.chat'],
-    target_model: 'gpt-4o',
+    target_model: '',
     variables: [
       required('user_name', 'Name', 'The staff member’s first name.', 'Suryansh'),
       required('level', 'Access level', 'Employee, Admin or Super Admin.', 'Admin'),
@@ -52,7 +52,7 @@ export const INTEL_PROMPTS = [
     category: PLATFORM,
     role: 'SYSTEM',
     tasks: ['intel.title'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [required('question', 'Question', 'The first message of the conversation.', 'Why is the host earning negative in the last test pod?')],
     usage: [{ file: 'server/src/modules/ai/intel/chat/intel.title.ts', surface: 'Intel console · Chat history', trigger: 'The first answer of a new conversation finishes' }],
     content: [
@@ -71,7 +71,7 @@ export const INTEL_PROMPTS = [
     category: PLATFORM,
     role: 'SYSTEM',
     tasks: ['intel.ocr'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [{ file: 'server/src/modules/ai/intel/media/intelMedia.extract.ts', surface: 'Intel console · Media Manager', trigger: 'An image is uploaded or re-indexed' }],
     content:

@@ -35,6 +35,8 @@ export const appConfig = {
         { label: 'Templates', labelKey: 'shell.nav.templates', to: '/emails/templates', icon: 'description' },
         { label: 'Fragments', labelKey: 'shell.nav.fragments', to: '/emails/fragments', icon: 'widgets' },
         { label: 'Logs', labelKey: 'shell.nav.logs', to: '/emails/logs', icon: 'article' },
+        // Who switched which email off or back on, from where, when and why.
+        { label: 'Mail Preferences', labelKey: 'shell.nav.mailPreferences', to: '/emails/mail-preferences', icon: 'rule' },
         // Connecting the mailbox only — the reply and the queue are Support's,
         // so the rest of this feature is in the Support portal.
         { label: 'Mail Automation', labelKey: 'shell.nav.mailAutomation', to: '/mail-automation', icon: 'markEmailRead' },

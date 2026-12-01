@@ -1,5 +1,6 @@
 import { logs } from '@observability/log';
-import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import { configuredIdentifier } from './appRegistry';
 import { IosSigningModel, type IIosSigning } from './iosSigning.model';
 import { createAppStoreProfile, ensureBundleId } from './appStoreConnect.gateway';
 import {
@@ -9,6 +10,7 @@ import {
   isExpired,
   newest,
   noSigning,
+  pubSigning,
   requireAscConfig,
   signingBundle,
 } from './iosSigning.service';
@@ -24,11 +26,9 @@ import {
  * member identity moves to a new certificate.
  */
 
-const CRM_BUNDLE_KEY = 'APP_STORE_CONNECT_CRM_BUNDLE_ID';
-
 /** The CRM bundle ID from the APP_STORE_CONNECT env entry, refused when missing or the member app's own. */
 async function crmBundleId(memberBundleId: string): Promise<string> {
-  const id = (await getRuntimeEnvValue(CRM_BUNDLE_KEY)).trim();
+  const id = await configuredIdentifier('CRM', 'IOS');
   if (!id) {
     throw badInput('Add the Duncit CRM bundle ID in Environment Variables → App Store Connect.');
   }
@@ -76,6 +76,13 @@ async function createCrmProfile(
       certificate_serial: current.certificate_serial,
       profile_uuid: profile.uuid,
     });
+    await recordMobileAudit({
+      app: 'CRM',
+      platform: 'IOS',
+      action: 'SIGNING_GENERATED',
+      summary: `${bundleId} · certificate ${current.certificate_serial}`,
+      actor: by,
+    });
     return doc;
   } catch (err) {
     throw badInput(err instanceof Error ? err.message : String(err));
@@ -83,11 +90,11 @@ async function createCrmProfile(
 }
 
 /**
- * Everything the crm-ios-build workflow signs and uploads with. Refuses before
- * any build time is spent when the CRM bundle ID is not set, when no member
- * identity exists yet, or when its certificate has expired.
+ * The CRM app's profile on the current certificate, made if there is none yet.
+ * Refuses when the CRM bundle ID is not set, when no member identity exists
+ * yet, or when its certificate has expired.
  */
-export async function crmIosSigningBundle(by: string) {
+async function ensureCrmSigning(by: string) {
   const { creds, bundleId: memberBundleId } = await requireAscConfig();
   const bundleId = await crmBundleId(memberBundleId);
   const current = await newest().select('+private_key_pem');
@@ -102,6 +109,17 @@ export async function crmIosSigningBundle(by: string) {
     .sort({ created_at: -1 })
     .select('+private_key_pem');
   const doc = existing ?? (await createCrmProfile(ascTokenOrThrow(creds), bundleId, current, by));
+  return { doc, creds };
+}
+
+/** Make the CRM app's signing ready from the portal, without waiting for a build to ask. */
+export async function generateCrmIosSigning(by: string) {
+  return pubSigning((await ensureCrmSigning(by)).doc);
+}
+
+/** Everything the crm-ios-build workflow signs and uploads with, refused before any build time is spent. */
+export async function crmIosSigningBundle(by: string) {
+  const { doc, creds } = await ensureCrmSigning(by);
   logs.server.warn('appBuild', 'iosSigningBundle', { by, app: 'CRM', certificate_serial: doc.certificate_serial });
   return signingBundle(doc, creds);
 }

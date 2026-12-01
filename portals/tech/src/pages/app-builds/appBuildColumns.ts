@@ -13,14 +13,14 @@ import {
 } from './cells';
 import { makePlayStoreColumn } from './playStoreCells';
 import { makeAppStoreColumn } from './appStoreCells';
-import type { PushToPlay } from './usePlayStorePush';
-import type { PushToAppStore } from './useAppStorePush';
 import {
   changesLabel,
   durationLabel,
   sizeLabel,
   type AppBuildPlatform,
   type AppBuildRow,
+  type PushToAppStore,
+  type PushToPlay,
 } from './queries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
@@ -32,12 +32,11 @@ export function makeAppBuildColumns(
   onDelete: (row: AppBuildRow) => void,
   onPush: PushToPlay,
   onPushAppStore: PushToAppStore,
-  /** False for the Duncit CRM tables: their builds never go to a store from here. */
-  withStore = true
+  /** Whether the application reaches named organizations only: its production buttons say so. */
+  isPrivate = false
 ): DuncitColumn<AppBuildRow>[] {
-  const storeColumns = withStore
-    ? [platform === 'ANDROID' ? makePlayStoreColumn(t, onPush) : makeAppStoreColumn(t, onPushAppStore)]
-    : [];
+  const storeColumn =
+    platform === 'ANDROID' ? makePlayStoreColumn(t, onPush, isPrivate) : makeAppStoreColumn(t, onPushAppStore, isPrivate);
   const statusLabels = {
     QUEUED: t('tech.appBuilds.statusQueued'),
     RUNNING: t('tech.appBuilds.statusRunning'),
@@ -165,7 +164,7 @@ export function makeAppBuildColumns(
     },
     // Only an AAB can go to Google Play and only an IPA to App Store Connect,
     // so each table offers its own store.
-    ...storeColumns,
+    storeColumn,
     {
       field: 'artifact_url',
       headerName: t('tech.appBuilds.colLinks'),

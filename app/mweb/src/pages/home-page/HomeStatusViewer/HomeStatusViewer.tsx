@@ -23,6 +23,7 @@ export default function HomeStatusViewer({
   onViewers,
   onToggleLike,
   onRecordView,
+  onOpenLink,
   startIndex = 0,
 }: Readonly<HomeStatusViewerProps>) {
   const { t } = useTranslation();
@@ -74,6 +75,7 @@ export default function HomeStatusViewer({
   const openTarget = targetUrl
     ? () => {
         onClose();
+        onOpenLink?.(current);
         if (targetInternal) navigate(targetUrl);
         else window.open(targetUrl, '_blank', 'noreferrer');
       }

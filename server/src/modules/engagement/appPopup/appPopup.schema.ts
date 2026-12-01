@@ -39,6 +39,8 @@ export const appPopupTypeDefs = /* GraphQL */ `
     audience_type: AppPopupAudience!
     "Set only for AUDIENCE_LIST — membership is recomputed on every app open."
     audience_list_id: ID
+    "The app campaign that shows it. Report what the member does with it through recordAppCampaignEvent."
+    campaign_id: ID
     created_at: String!
     updated_at: String!
   }

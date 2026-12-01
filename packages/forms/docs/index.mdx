@@ -1335,6 +1335,21 @@ city / area within the radius. `makeLeadEvidenceSchema(t)` with `LEAD_EVIDENCE_S
 and URL limits, `leadEvidenceDefaults` and `leadEvidenceDecision`: what a person records against a
 Quality Score criterion (a source link or a note, and whether it is verified).
 
+### CRM Move leads — `move-leads`
+
+CRM › Tools › Move leads, in the CRM portal and the Duncit CRM app: `makeMoveLeadsSchema(t)` asks for
+two different lead types (`MOVE_LEAD_TYPES`) and a reason of at most `MOVE_LEADS_LIMITS.reason`
+characters; `MOVE_LEADS_LIMITS.leads` is how many leads one move takes. `toMoveLeadsInput(values, ids)`
+builds the `moveCrmLeads` input and sends a blank reason as `null`.
+
+```ts
+import { makeMoveLeadsSchema, toMoveLeadsInput } from '@duncit/forms/schemas';
+
+makeMoveLeadsSchema(t).safeParse({ from: 'HOST_LEAD', to: 'HOST_LEAD', reason: '' }).success; // false
+toMoveLeadsInput({ from: 'VENUE_LEAD', to: 'HOST_LEAD', reason: ' ' }, ['a']);
+// { from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: ['a'], reason: null }
+```
+
 ### CRM settings — `lead-quality-config`, `lead-quality-issues`, `dynamic-field`
 
 `leadQualityEditor(rules)` binds the Lead Quality Score form (Zod schema, conversions to and from
@@ -1365,6 +1380,22 @@ placeholders a prompt may use.
 CRM › Tools › WhatsApp Lead Generator, step 1 in the portal and the app: `makeWaGatewaySchema(t, hasKey)`
 asks for the gateway URL and an API key up to `WA_API_KEY_MAX` characters (the key may stay blank when
 one is already saved, `hasKey`).
+
+### WhatsApp leads — `wa-leads`
+
+CRM › WhatsApp in the portal and the app. `makeWaMessageSchema(t)` (text, or one file with a caption),
+`makeWaBroadcastSchema(t)` (the same with a name), `makeWaSafetySchema(t)` (sending limits, never past
+`WA_SAFETY_CAPS`), `makeWaLeadListSchema(t)`, `makeWaLeadEditSchema(t)`, `makeWaAddLeadsSchema(t)`,
+`makeWaBulkEditSchema(t)` with `toWaBulkUpdate(values)` (only what was chosen), `toWaLeadEditValues(lead)` /
+`toWaLeadEditInput(values, lead, lists)` (what one lead save sends), and the AI forms
+`makeWaAiMessageSchema(t)` and `makeWaAiFilterSchema(t)`.
+
+### Select rows From – To — `row-range`
+
+`makeRowRangeSchema(t, total)` takes whole row numbers from 1, none past the last row of a view of `total`
+rows, the last not before the first; `toRowRange(values)` turns the typed text into `{ from, to }`. The
+portals use `<SelectRowsDialog open total t onClose onSelect />` from `@duncit/forms`; the Duncit CRM app
+renders the same schema with its own fields. Pair it with `useRowSelection` of `@duncit/table`.
 
 ### Console sign-in — `makeConsoleLoginSchema`
 

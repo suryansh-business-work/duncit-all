@@ -415,6 +415,18 @@ export {
   type LeadDiscoveryInput,
   type LeadDiscoveryValues,
 } from './lead-discovery';
+// CRM › Tools › Move leads: file leads under another lead type (CRM portal + Duncit CRM app).
+export {
+  makeMoveLeadsSchema,
+  MOVE_LEAD_TYPES,
+  MOVE_LEADS_LIMITS,
+  moveLeadsDefaults,
+  toMoveLeadsInput,
+  type MoveLeadsInput,
+  type MoveLeadsSubmit,
+  type MoveLeadsValues,
+  type MoveLeadType,
+} from './move-leads';
 // CRM › Data › Venues: Amenities and Event Suitability entries (CRM portal + Duncit CRM app).
 export {
   makeManagedOptionSchema,
@@ -496,6 +508,43 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: the gateway URL + API key step (CRM portal + Duncit CRM app).
 export { makeWaGatewaySchema, WA_API_KEY_MAX, type WaGatewayValues } from './wa-gateway';
+// WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
+export {
+  makeWaAddLeadsSchema,
+  makeWaAiFilterSchema,
+  makeWaAiMessageSchema,
+  makeWaBroadcastSchema,
+  makeWaBulkEditSchema,
+  makeWaLeadEditSchema,
+  makeWaLeadListSchema,
+  makeWaMessageSchema,
+  makeWaResolveLogSchema,
+  makeWaSafetySchema,
+  toWaBulkUpdate,
+  toWaLeadEditInput,
+  toWaLeadEditValues,
+  WA_FORM_LIMITS,
+  WA_LEAD_STAGES,
+  WA_SAFETY_CAPS,
+  WA_SEND_KINDS,
+  waAddLeadsDefaults,
+  waAiMessageDefaults,
+  waBroadcastDefaults,
+  waBulkEditDefaults,
+  waLeadListDefaults,
+  waMessageDefaults,
+  type WaAddLeadsValues,
+  type WaAiFilterValues,
+  type WaAiMessageValues,
+  type WaBroadcastValues,
+  type WaBulkEditValues,
+  type WaEditableLead,
+  type WaLeadEditValues,
+  type WaLeadListValues,
+  type WaMessageValues,
+  type WaResolveLogValues,
+  type WaSafetyValues,
+} from './wa-leads';
 // CRM: naming an uploaded image or file (lead Logos & Images, Email Templates library).
 export { makeMediaNameSchema, MEDIA_NAME_MAX, type MediaNameValues } from './media-name';
 // CRM › Email Templates: theme, prompt injection, new template, test send, AI writer
@@ -581,3 +630,5 @@ export {
   type PayrollReleaseValues,
   type PayrollSettingsValues,
 } from './hr-payroll';
+// "Select rows From to To" of a table's view (portals + Duncit CRM app).
+export { makeRowRangeSchema, rowRangeDefaults, toRowRange, type RowRangeValues } from './row-range';

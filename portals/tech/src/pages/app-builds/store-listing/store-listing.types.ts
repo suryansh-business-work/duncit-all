@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { AppBuildPlatform } from '../queries';
 
 /** Character and count limits, the stores' own. The server checks the same numbers on save. */
 export const LISTING_LIMITS = {
@@ -49,57 +50,69 @@ const neededImages = (min: number, max: number, m: StoreListingMessages) =>
 
 const DEMO_ACCOUNT_FIELDS = ['demo_account_name', 'demo_account_password'] as const;
 
+/** Which listing the form edits: one store's, and whether the application runs on iPad. */
+export interface ListingScope {
+  platform: AppBuildPlatform;
+  supportsTablet: boolean;
+}
+
 /**
  * Required here is what a push needs — the same fields the server names when
  * it refuses a push — so the gap shows on the field, at save, rather than as
  * a list twenty minutes into a push. The demo account is required only while
  * App Review is told it needs one.
  */
-export const storeListingSchema = (m: StoreListingMessages) =>
-  z
+export const storeListingSchema = (m: StoreListingMessages, { platform, supportsTablet }: ListingScope) => {
+  // Each store asks for its own fields; the other store's stay as they are stored.
+  const apple = platform === 'IOS';
+  const play = !apple;
+  return z
     .object({
       locale: plain(),
       name: needed(LISTING_LIMITS.name, m),
       subtitle: text(LISTING_LIMITS.subtitle, m),
-      short_description: needed(LISTING_LIMITS.short_description, m),
+      short_description: play ? needed(LISTING_LIMITS.short_description, m) : text(LISTING_LIMITS.short_description, m),
       description: needed(LISTING_LIMITS.description, m),
       keywords: text(LISTING_LIMITS.keywords, m),
       whats_new: text(LISTING_LIMITS.whats_new, m),
-      copyright: needed(LISTING_LIMITS.copyright, m).refine((v) => !URL_LIKE.test(v), m.copyrightNoUrl),
-      primary_category: neededPlain(m),
-      privacy_policy_url: neededHttpsUrl(m),
-      support_url: neededHttpsUrl(m),
+      copyright: (apple ? needed(LISTING_LIMITS.copyright, m) : text(LISTING_LIMITS.copyright, m)).refine((v) => !URL_LIKE.test(v), m.copyrightNoUrl),
+      primary_category: apple ? neededPlain(m) : plain(),
+      privacy_policy_url: apple ? neededHttpsUrl(m) : httpsUrl(m),
+      support_url: apple ? neededHttpsUrl(m) : httpsUrl(m),
       marketing_url: httpsUrl(m),
       contact_email: neededPlain(m).refine((v) => EMAIL.safeParse(v).success, m.invalidEmail),
-      contact_phone: neededPlain(m),
-      review_first_name: neededPlain(m),
-      review_last_name: neededPlain(m),
+      contact_phone: apple ? neededPlain(m) : plain(),
+      review_first_name: apple ? neededPlain(m) : plain(),
+      review_last_name: apple ? neededPlain(m) : plain(),
       demo_account_name: plain(),
       demo_account_password: plain(),
       demo_account_required: z.boolean(),
       review_notes: text(LISTING_LIMITS.review_notes, m),
-      iphone_screenshots: neededImages(1, LISTING_LIMITS.screenshots, m),
-      ipad_screenshots: neededImages(1, LISTING_LIMITS.screenshots, m),
-      android_phone_screenshots: neededImages(MIN_PLAY_PHONE_SCREENSHOTS, LISTING_LIMITS.play_screenshots, m),
+      iphone_screenshots: neededImages(apple ? 1 : 0, LISTING_LIMITS.screenshots, m),
+      ipad_screenshots: neededImages(apple && supportsTablet ? 1 : 0, LISTING_LIMITS.screenshots, m),
+      android_phone_screenshots: neededImages(play ? MIN_PLAY_PHONE_SCREENSHOTS : 0, LISTING_LIMITS.play_screenshots, m),
       android_tablet_7_screenshots: images(LISTING_LIMITS.play_screenshots, m),
       android_tablet_10_screenshots: images(LISTING_LIMITS.play_screenshots, m),
-      // Never sent to a store: the websites' app phone plays these, so they are raw screens.
-      website_screenshots: images(LISTING_LIMITS.play_screenshots, m),
-      android_feature_graphic: neededHttpsUrl(m),
-      android_icon: neededHttpsUrl(m),
+      android_feature_graphic: play ? neededHttpsUrl(m) : httpsUrl(m),
+      android_icon: play ? neededHttpsUrl(m) : httpsUrl(m),
     })
     .superRefine((values, ctx) => {
-      if (!values.demo_account_required) return;
+      if (play || !values.demo_account_required) return;
       for (const field of DEMO_ACCOUNT_FIELDS) {
         if (values[field] === '') ctx.addIssue({ code: 'custom', path: [field], message: m.required });
       }
     });
+};
 
 export type StoreListingSchema = ReturnType<typeof storeListingSchema>;
 export type StoreListingValues = z.infer<StoreListingSchema>;
 
-/** The server's record: the editable fields plus who saved them last. */
-export type StoreListing = StoreListingValues & { updated_by: string; updated_at: string | null };
+/** The server’s record: the editable fields, the websites’ screens (edited in Settings) and who saved them last. */
+export type StoreListing = StoreListingValues & {
+  website_screenshots: string[];
+  updated_by: string;
+  updated_at: string | null;
+};
 
 /**
  * The form's values from the server's record — exactly the schema's fields, so
@@ -111,7 +124,7 @@ export const toFormValues = (listing: StoreListing, schema: StoreListingSchema):
   ) as StoreListingValues;
 
 /** Which tab a field lives on, so a failed save can open the tab that holds the error. */
-export type ListingSection = 'copy' | 'screenshots' | 'review' | 'checklist';
+export type ListingSection = 'copy' | 'screenshots' | 'review' | 'preview' | 'checklist';
 
 const REVIEW_FIELDS = new Set<keyof StoreListingValues>([
   'contact_email',

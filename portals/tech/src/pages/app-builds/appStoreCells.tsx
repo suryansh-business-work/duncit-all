@@ -11,12 +11,12 @@ import {
   type AppBuildRow,
   type AppStoreTrack,
 } from './queries';
-import type { PushToAppStore } from './useAppStorePush';
+import type { PushToAppStore } from './queries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 /** The App Store column — iOS tables only, since only an IPA can go there. */
-export const makeAppStoreColumn = (t: Translate, onPush: PushToAppStore): DuncitColumn<AppBuildRow> => {
+export const makeAppStoreColumn = (t: Translate, onPush: PushToAppStore, isPrivate: boolean): DuncitColumn<AppBuildRow> => {
   const track: Record<AppStoreTrack, string> = {
     TESTFLIGHT: t('tech.appBuilds.appStoreTrackTestflight'),
     APP_STORE: t('tech.appBuilds.appStoreTrackReview'),
@@ -32,7 +32,8 @@ export const makeAppStoreColumn = (t: Translate, onPush: PushToAppStore): Duncit
     tracks: APP_STORE_TRACKS,
     short: {
       TESTFLIGHT: t('tech.appBuilds.appStoreTestflight'),
-      APP_STORE: t('tech.appBuilds.appStoreReview'),
+      // Duncit CRM goes to review as a custom app, and its button says so.
+      APP_STORE: t(isPrivate ? 'techMobile.customAppReviewShort' : 'tech.appBuilds.appStoreReview'),
     },
     // App Review is the one that reaches every user, so its button says so in colour.
     color: { TESTFLIGHT: 'primary', APP_STORE: 'warning' },

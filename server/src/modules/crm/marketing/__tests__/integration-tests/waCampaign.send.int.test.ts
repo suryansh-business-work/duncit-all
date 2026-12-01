@@ -14,22 +14,23 @@ import { UserModel } from '@modules/access/user/user.model';
 import { INVALID_NUMBER_REASON, isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
 import { listCampaigns, listTemplates } from '@modules/platform/aisensy/aisensy.project';
 import { aisensyService } from '@modules/platform/aisensy/aisensy.service';
+import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignNameModel } from '../../waCampaignName.model';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
 import { waCampaignService } from '../../waCampaign.service';
+import { runWhatsapp as finished } from '../../campaigns/__tests__/helpers';
 
 /**
  * A WhatsApp campaign is billed per message, so who it reaches, who it skips
  * and why, what it costs and what a retry may touch are all pinned here — with
- * AiSensy itself mocked and every other read against the real database.
+ * AiSensy itself mocked and every other read against the real database. Sent
+ * from the Communications console; the campaign engine carries it out.
  */
 
 const mockConfigured = jest.mocked(isAisensyConfigured);
 const mockCampaigns = jest.mocked(listCampaigns);
 const mockTemplates = jest.mocked(listTemplates);
-const realSetTimeout = globalThis.setTimeout;
-const pause = (ms: number) => new Promise((resolve) => realSetTimeout(resolve, ms));
 
 const CAMPAIGN = {
   name: 'diwali_offer',
@@ -66,16 +67,6 @@ const seedUser = (profile: Record<string, unknown>, over: Record<string, unknown
     metadata: ACTIVE,
     ...over,
   });
-
-/** The send walks in the background — wait for it to land. */
-async function finished(campaignId: string) {
-  for (let i = 0; i < 250; i++) {
-    const doc = await WaCampaignModel.findOne({ campaign_id: campaignId }).lean();
-    if (doc && doc.status !== 'SENDING') return doc;
-    await pause(20);
-  }
-  throw new Error(`campaign ${campaignId} never finished`);
-}
 
 const sendSpy = () => jest.spyOn(aisensyService, 'send');
 
@@ -207,7 +198,7 @@ describe('waCampaignService.send — the walk', () => {
     expect(byName.get('Chetan')).toMatchObject({ status: 'SKIPPED', reason: INVALID_NUMBER_REASON, destination: '911234567890' });
     expect(byName.get('')).toMatchObject({ status: 'SKIPPED', reason: 'No name on the account' });
     expect(byName.get('Fail Case')).toMatchObject({ status: 'FAILED', reason: 'AiSensy error: "Unauthorized", retry' });
-    expect(byName.get('Short')).toMatchObject({ status: 'SKIPPED', reason: 'No WhatsApp number with a country code', destination: '' });
+    expect(byName.get('Short')).toMatchObject({ status: 'SKIPPED', reason: INVALID_NUMBER_REASON, destination: '' });
 
     const csv = await waCampaignService.recipientsCsv(out.campaign_id);
     const lines = csv.split('\n');
@@ -218,10 +209,35 @@ describe('waCampaignService.send — the walk', () => {
 
     const page = await waCampaignService.recipients(out.campaign_id, { filters: [{ field: 'status', op: 'eq', value: 'SKIPPED' }] });
     expect(page.total).toBe(4);
-    expect(page.rows.every((r) => r.status === 'SKIPPED' && r.attempts === 1)).toBe(true);
+    // Left out before anything was tried.
+    expect(page.rows.every((r) => r.status === 'SKIPPED' && r.attempts === 0)).toBe(true);
   });
 
-  it('fails a send that reached nobody, naming the first reason', async () => {
+  it('leaves out a person flagged do-not-campaign, or who asked to stop, in CRM › WhatsApp Leads', async () => {
+    await seedUser({ first_name: 'Asha', last_name: 'Rao', city: 'Pune' });
+    await seedUser({ first_name: 'Bina', city: 'Pune' });
+    await seedUser({ first_name: 'Chitra', city: 'Pune' });
+    const numbers = (await UserModel.find().sort({ _id: 1 }).lean()).map((u) => `91${u.auth?.phone?.number}`);
+    await WaUserLeadModel.create({ connection_key: 'default', phone: numbers[1], do_not_campaign: true });
+    await WaUserLeadModel.create({ connection_key: 'default', phone: numbers[2], opted_out_at: new Date() });
+    const send = sendSpy().mockResolvedValue({ ok: true, submitted_message_id: 'm', message: 'ok' } as never);
+
+    const out = await waCampaignService.send(
+      { name: 'Diwali blast', wa_campaign_name: 'diwali_offer', template_params: ['{{first_name}}', 'from {{city}}'] },
+      new Types.ObjectId().toHexString()
+    );
+    await finished(out.campaign_id);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    const rows = await WaCampaignRecipientModel.find({ campaign_id: out.campaign_id }).sort({ name: 1 }).lean();
+    expect(rows.map((r) => [r.name, r.status, r.reason])).toEqual([
+      ['Asha Rao', 'SENT', ''],
+      ['Bina', 'SKIPPED', 'Flagged do not include in campaigns in the CRM'],
+      ['Chitra', 'SKIPPED', 'Flagged do not include in campaigns in the CRM'],
+    ]);
+  });
+
+  it('fails a send that would reach nobody, and its rows say why', async () => {
     await seedUser({ first_name: 'Bina' });
     const send = sendSpy();
 
@@ -232,12 +248,13 @@ describe('waCampaignService.send — the walk', () => {
     });
 
     const done = await finished(out.campaign_id);
-    expect(done).toMatchObject({ status: 'FAILED', sent_count: 0, skipped_count: 1, error: 'No message could be delivered: No value for {{city}}' });
+    expect(done).toMatchObject({ status: 'FAILED', sent_count: 0, skipped_count: 1, error: 'Nobody in this audience can be reached' });
+    expect((await waCampaignService.recipients(out.campaign_id)).rows.map((row) => row.reason)).toEqual(['No value for {{city}}']);
     expect(send).not.toHaveBeenCalled();
     expect((await waCampaignService.byId(out.campaign_id)).cost).toBe(0);
   });
 
-  it('fails a send with no one in its audience without a reason to quote', async () => {
+  it('fails a send with no one in its audience, saying so', async () => {
     const out = await waCampaignService.send({
       name: 'Empty list',
       wa_campaign_name: 'diwali_offer',
@@ -246,7 +263,7 @@ describe('waCampaignService.send — the walk', () => {
       user_ids: [new Types.ObjectId().toHexString()],
     });
     const done = await finished(out.campaign_id);
-    expect(done).toMatchObject({ status: 'FAILED', recipient_count: 0, error: 'No message could be delivered' });
+    expect(done).toMatchObject({ status: 'FAILED', recipient_count: 0, error: 'There is nobody in this audience' });
   });
 
   it('records the reason when the audience itself cannot be read', async () => {
@@ -258,7 +275,7 @@ describe('waCampaignService.send — the walk', () => {
     expect(done).toMatchObject({ status: 'FAILED', error: 'Mongo is not answering' });
   });
 
-  it('writes progress in batches on a long send, keeping one row per person', async () => {
+  it('goes out in batches on a long send, keeping one row per person', async () => {
     const people = Array.from({ length: 21 }, (_, i) => ({
       name: `Guest ${i + 1}`,
       extension: '91',
@@ -294,7 +311,7 @@ describe('waCampaignService.retry', () => {
 
     await expect(waCampaignService.retry('c-sending')).rejects.toThrow('That campaign is sending right now — wait for it to finish');
     await expect(waCampaignService.retry('c-scheduled')).rejects.toThrow('That campaign has not run yet');
-    await expect(waCampaignService.retry('c-done')).rejects.toThrow('Nothing to retry — this campaign reached everyone it walked over');
+    await expect(waCampaignService.retry('c-done')).rejects.toThrow('Nothing to retry: nobody it did not reach can be reached now');
   });
 
   it('re-reads an account that was skipped and updates its one row in place', async () => {
@@ -324,14 +341,14 @@ describe('waCampaignService.retry', () => {
     expect(rows).toHaveLength(2);
     expect(rows.find((r) => String(r.user_id) === String(bina._id))).toMatchObject({
       status: 'SENT',
-      attempts: 2,
+      attempts: 1,
       reason: '',
       submitted_message_id: 'msg-retry',
       template_params: ['Bina', 'Pune'],
     });
     expect(rows.find((r) => String(r.user_id) === String(gone._id))).toMatchObject({
       status: 'SKIPPED',
-      attempts: 1,
+      attempts: 0,
       reason: 'No value for {{city}}',
     });
   });
@@ -359,15 +376,15 @@ describe('waCampaignService.retry', () => {
     expect(row).toMatchObject({ status: 'SENT', attempts: 3, destination: '919876543210', user_id: null });
   });
 
-  it('records the reason when the retry itself breaks', async () => {
+  it('says so when the people cannot be read again, and leaves the campaign as it was', async () => {
     await WaCampaignModel.create({ campaign_id: 'c-broken', name: 'Broken', wa_campaign_name: 'diwali_offer', audience: 'ALL_USERS', status: 'FAILED' });
     await WaCampaignRecipientModel.create({ campaign_id: 'c-broken', status: 'FAILED', user_id: new Types.ObjectId(), name: 'A' });
     jest.spyOn(UserModel, 'find').mockImplementation(() => {
       throw new Error('Users unreadable');
     });
 
-    await waCampaignService.retry('c-broken');
-
-    expect(await finished('c-broken')).toMatchObject({ status: 'FAILED', error: 'Users unreadable' });
+    await expect(waCampaignService.retry('c-broken')).rejects.toThrow('Users unreadable');
+    expect(await WaCampaignModel.findOne({ campaign_id: 'c-broken' }).lean()).toMatchObject({ status: 'FAILED' });
+    expect(await WaCampaignRecipientModel.findOne({ campaign_id: 'c-broken' }).lean()).toMatchObject({ status: 'FAILED' });
   });
 });

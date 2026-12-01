@@ -3,6 +3,7 @@ import SimpleBarChart, { buildMonthlyCounts } from '../components/SimpleBarChart
 import { MY_VENUE_HEALTH, type HealthScore } from '../components/health/queries';
 import { Alert, Card, CardContent, CircularProgress, Stack } from '@mui/material';
 import SectionHeader from '../components/SectionHeader';
+import CommissionOfferBanner from '../components/commission-offer/CommissionOfferBanner';
 import { emptyVenueOwnerStats, type VenueOwnerStats } from '@duncit/utils';
 import { UpcomingBookings } from '@duncit/availability-calendar';
 import VenueEarningsLinkCard from './venue-earnings-page/VenueEarningsLinkCard';
@@ -74,6 +75,8 @@ export default function VenueManagePage() {
       {data && !venue && <NoVenuesAlert message={t('mweb.studioOptions.noVenuesYet')} />}
 
       <VenueSwitcher venues={venues} venueId={venue?.id ?? null} onChange={selectVenue} />
+
+      {venue?.id && <CommissionOfferBanner kind="VENUE" venueId={venue.id} />}
 
       <VenueStatTiles listed={venues.length} capacity={capacity} status={venue?.status ?? 'New'} />
 

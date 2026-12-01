@@ -13,7 +13,11 @@ vi.mock('@duncit/utils', async (io) => ({
   copyToClipboard: copy,
 }));
 
-import AppBuildSettingsPage from '../../src/pages/app-builds/AppBuildSettingsPage';
+import GeneralSettings from '../../src/pages/mobile-apps/settings/GeneralSettings';
+import NotificationSettings from '../../src/pages/mobile-apps/settings/NotificationSettings';
+import SigningSettings from '../../src/pages/mobile-apps/settings/SigningSettings';
+import { crmApp, memberApp } from '../mocks/mobile-apps.mock';
+import type { AppBuildSettings } from '../../src/pages/app-builds/queries';
 import { toAppBuildSettingsForm, appBuildSettingsSchema } from '../../src/pages/app-builds/settings/app-build-settings.types';
 import {
   MAX_REMINDER_HOURS,
@@ -66,11 +70,23 @@ const noticeSettings = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-function Where() {
-  return <span data-testid="where">{useLocation().pathname}</span>;
+/** The settings pages that show these cards, side by side. */
+function AppBuildSettingsPage({ app = memberApp() }: Readonly<{ app?: ReturnType<typeof memberApp> }>) {
+  return (
+    <>
+      <NotificationSettings app={app} />
+      <GeneralSettings app={app} />
+      <SigningSettings app={app} />
+    </>
+  );
 }
 
-const mount = () =>
+function Where() {
+  const location = useLocation();
+  return <span data-testid="where">{`${location.pathname}${location.search}`}</span>;
+}
+
+const mount = (app = memberApp()) =>
   renderWithProviders(<></>, {
     routes: (
       <>
@@ -78,7 +94,7 @@ const mount = () =>
           path="/"
           element={
             <>
-              <AppBuildSettingsPage />
+              <AppBuildSettingsPage app={app} />
               <Where />
             </>
           }
@@ -93,6 +109,7 @@ const seed = (settings: Record<string, unknown> | null = appSettings(), slack = 
     SlackChannels: { data: { slackChannels: [{ __typename: 'SlackChannel', id: 'C0ANDROID', name: 'android-builds', is_private: false }] } },
     AppBuildSettings: settings ? { data: { appBuildSettings: settings } } : {},
     StoreReleaseSettings: { data: { storeReleaseSettings: noticeSettings() } },
+    MobileAppConfig: { data: { mobileAppConfig: [] } },
   };
 };
 
@@ -119,13 +136,20 @@ describe('App build settings page / channels', () => {
             ios_channel: 'C0IOS12345',
             android_staging_channel: '',
             ios_staging_channel: '',
-            crm_channel: '',
-            crm_staging_channel: 'C0CRMQA',
           },
         },
       }),
     );
-    await waitFor(() => expect(ops.notify).toHaveBeenCalledWith('Build channels saved.', 'success'));
+    await waitFor(() => expect(ops.notifySuccess).toHaveBeenCalledWith('Build channels saved.'));
+  });
+
+  it('shows Duncit CRM its own channels only, and saves only those', async () => {
+    mount(crmApp());
+    expect(screen.queryByRole('combobox', { name: 'Android builds channel' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
+    await waitFor(() =>
+      expect(mutation('UpdateAppBuildSettings')).toHaveBeenCalledWith({ variables: { input: { crm_channel: '', crm_staging_channel: 'C0CRMQA' } } }),
+    );
   });
 
   it('refuses a malformed channel id and sends nothing', async () => {
@@ -137,8 +161,8 @@ describe('App build settings page / channels', () => {
     expect(mutation('UpdateAppBuildSettings')).not.toHaveBeenCalled();
   });
 
-  it('reports a failed save, whether it throws an Error or text', async () => {
-    ops.mut.UpdateAppBuildSettings = vi.fn().mockRejectedValueOnce(new Error('forbidden')).mockRejectedValueOnce('boom');
+  it('reports a failed save, whatever shape the refusal has', async () => {
+    ops.mut.UpdateAppBuildSettings = vi.fn().mockRejectedValueOnce(new Error('forbidden')).mockRejectedValueOnce({ graphQLErrors: [{ message: 'boom' }] });
     mount();
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
@@ -244,16 +268,14 @@ describe('App build settings page / CI credential', () => {
 });
 
 describe('App build settings page / stores', () => {
-  it('says Google Play is connected or not, and opens Environment Variables', () => {
+  it('opens the section that holds the App Store Connect key, and says whose certificate Duncit CRM signs with', () => {
     const { unmount } = mount();
-    expect(screen.getByText(/Connected\. A push from the Android table releases to test\.example\.app/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Environment Variables' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/?section=APP_STORE_CONNECT');
+    expect(screen.queryByText(/a provisioning profile of its own/)).not.toBeInTheDocument();
     unmount();
-
-    seed(appSettings({ play_store_configured: false }));
-    mount();
-    expect(screen.getAllByText(/Google Play is not connected/).length).toBeGreaterThan(0);
-    for (const button of screen.getAllByRole('button', { name: 'Open Environment Variables' })) fireEvent.click(button);
-    expect(screen.getByTestId('where')).toHaveTextContent('/');
+    mount(crmApp());
+    expect(screen.getByText(/a provisioning profile of its own/)).toBeInTheDocument();
   });
 
   it('says App Store Connect is not connected and disables generating', () => {
@@ -290,6 +312,7 @@ describe('App build settings page / stores', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Generate new signing files' }));
     await waitFor(() => expect(ops.notifySuccess).toHaveBeenCalledWith(expect.stringContaining('Signing files generated')));
+    expect(ops.mut.GenerateIosSigning).toHaveBeenCalledWith({ variables: { app: 'DUNCIT' } });
     expect(refetch).toHaveBeenCalled();
   });
 
@@ -350,6 +373,7 @@ describe('App build settings page / release notices', () => {
             reminders_enabled: true,
             reminder_hours: 48,
           },
+          app: 'DUNCIT',
         },
       }),
     );
@@ -389,23 +413,20 @@ describe('App build settings page / release notices', () => {
 });
 
 describe('settings schemas and mappers', () => {
-  it('opens the channel form with empty text for a channel that was never set', () => {
-    expect(
-      toAppBuildSettingsForm({ android_channel: 'C0A', ios_channel: null, android_staging_channel: null, ios_staging_channel: 'C0B', crm_channel: 'C0CRM', crm_staging_channel: null }),
-    ).toEqual({ android_channel: 'C0A', ios_channel: '', android_staging_channel: '', ios_staging_channel: 'C0B', crm_channel: 'C0CRM', crm_staging_channel: '' });
-    expect(
-      toAppBuildSettingsForm({ android_channel: null, ios_channel: 'C0I', android_staging_channel: 'C0S', ios_staging_channel: null, crm_channel: null, crm_staging_channel: 'C0Q' }),
-    ).toEqual({ android_channel: '', ios_channel: 'C0I', android_staging_channel: 'C0S', ios_staging_channel: '', crm_channel: '', crm_staging_channel: 'C0Q' });
+  it('opens each application’s channel form with its own channels, empty text for one never set', () => {
+    const stored = appSettings() as unknown as AppBuildSettings;
+    expect(toAppBuildSettingsForm('DUNCIT', stored)).toEqual({ android_channel: 'C0ANDROID', ios_channel: '', android_staging_channel: '', ios_staging_channel: '' });
+    expect(toAppBuildSettingsForm('CRM', stored)).toEqual({ crm_channel: '', crm_staging_channel: 'C0CRMQA' });
   });
 
   it('accepts an empty channel and a channel id, and refuses anything else', () => {
-    const schema = appBuildSettingsSchema({ channelFormat: 'bad' });
-    const base = { android_channel: '', ios_channel: 'C0123ABCD', android_staging_channel: ' G0123ABCD ', ios_staging_channel: '', crm_channel: 'C0CRM1234', crm_staging_channel: '' };
+    const schema = appBuildSettingsSchema('DUNCIT', { channelFormat: 'bad' });
+    const base = { android_channel: '', ios_channel: 'C0123ABCD', android_staging_channel: ' G0123ABCD ', ios_staging_channel: '' };
 
     expect(schema.safeParse(base).success).toBe(true);
     expect(schema.safeParse({ ...base, ios_channel: 'c0123abcd' }).success).toBe(false);
     expect(schema.safeParse({ ...base, ios_channel: 'C01' }).success).toBe(false);
-    expect(schema.safeParse({ ...base, crm_staging_channel: 'not-a-channel' }).success).toBe(false);
+    expect(appBuildSettingsSchema('CRM', { channelFormat: 'bad' }).safeParse({ crm_channel: 'C0CRM1234', crm_staging_channel: 'not-a-channel' }).success).toBe(false);
   });
 
   it('splits addresses on newlines, commas and semicolons, lower-cased and de-duplicated', () => {

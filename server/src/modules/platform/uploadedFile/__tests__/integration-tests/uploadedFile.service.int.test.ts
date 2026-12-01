@@ -10,7 +10,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { MediaScanLogModel, type IMediaScanLog } from '@modules/ai/aiMonitoring/aiMonitoring.model';
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
 import { mediaLibraryService } from '@modules/platform/upload/mediaLibrary.service';
-import { spendUploadTicket } from '@modules/platform/upload/uploadTicket';
+import { uploadSessionService } from '../../uploadSession.service';
 import { privateEvidenceFolder } from '@modules/platform/upload/uploadFolder';
 import { UPLOAD_MAX_BYTES } from '@modules/platform/upload/uploadLimits';
 import { importUploadFromUrl } from '../../uploadedFile.import';
@@ -241,20 +241,23 @@ describe('createUploadLink', () => {
     expect(url.searchParams.get('fileName')).toBe('my clip.mp4');
     expect(link.curl_example).toBe(`curl -F "file=@<path>" "${link.upload_url}"`);
     expect(new Date(link.expires_at).getTime()).toBeGreaterThan(Date.now() + 9 * 60 * 1000);
-    expect(spendUploadTicket(url.searchParams.get('ticket') ?? '')).toMatchObject({
-      userId: 'u8',
-      store: 'imagekit',
+    expect(await uploadSessionService.claimLink(url.searchParams.get('ticket') ?? '')).toMatchObject({
+      user_id: 'u8',
+      storage: 'AUTO',
+      visibility: 'PUBLIC',
       folder: expect.stringMatching(/\/users\/u8\/posts$/),
+      settings_surface: 'MWEB',
+      origin: 'mweb.duncit.com',
+      source: 'UPLOAD',
       surface: 'MWEB',
-      meta: { origin: 'mweb.duncit.com', source: 'UPLOAD', surface: 'MWEB' },
     });
   });
 
   it('files a link an AI client asked for under MCP, on the staff Upload Settings', async () => {
     const link = await Mutation.createUploadLink({}, { surface: 'MCP' }, viaMcp(ctxFor(['USER'], 'u6')));
-    const ticket = spendUploadTicket(new URL(link.upload_url).searchParams.get('ticket') ?? '');
+    const session = await uploadSessionService.claimLink(new URL(link.upload_url).searchParams.get('ticket') ?? '');
     expect(new URL(link.upload_url).searchParams.has('fileName')).toBe(false);
-    expect(ticket).toMatchObject({ surface: 'PORTALS', meta: { origin: 'mcp', source: 'MCP', surface: 'MCP' } });
+    expect(session).toMatchObject({ settings_surface: 'PORTALS', origin: 'mcp', source: 'MCP', surface: 'MCP' });
   });
 });
 

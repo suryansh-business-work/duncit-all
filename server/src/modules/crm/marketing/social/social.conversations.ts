@@ -8,8 +8,10 @@ import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc
 import { viewFilter } from './social.inbox';
 import { SocialAccountModel } from './social.model';
 import { loadSocialSettings } from './social.settings';
-import type { SocialInboxStatus, SocialInboxView } from './social.types';
-import { DM_LIMIT, messagingWindow, missingDmPermission } from './social.window';
+import type { SocialInboxStatus, SocialInboxView, SocialPlatform } from './social.types';
+import { canDeleteMessage } from './social.chat.channels';
+import { linkClicks, type LinkClicks } from './social.chat.links';
+import { DM_LIMIT, missingDmPermission, windowOn } from './social.window';
 
 /**
  * Marketing → Social → Inbox, the DM half: conversations listed, opened,
@@ -18,7 +20,7 @@ import { DM_LIMIT, messagingWindow, missingDmPermission } from './social.window'
  */
 const CONVERSATION_TABLE: TableEntityConfig = {
   searchFields: ['participant.username', 'participant.name', 'last_message_text'],
-  sortFields: { last_message_at: 'last_message_at', unread_count: 'unread_count' },
+  sortFields: { last_message_at: 'last_message_at', unread_count: 'unread_count', chat_score: 'chat_score' },
   filterFields: {
     account_id: { type: 'enum' },
     platform: { type: 'enum' },
@@ -27,6 +29,9 @@ const CONVERSATION_TABLE: TableEntityConfig = {
     ai_sentiment: { type: 'enum' },
     ai_severity: { type: 'enum' },
     assigned_user_id: { type: 'string' },
+    unread_count: { type: 'number' },
+    chat_score: { type: 'number' },
+    chat_label: { type: 'enum' },
     last_message_at: { type: 'date' },
   },
   defaultSort: { last_message_at: -1 },
@@ -50,7 +55,7 @@ interface Context {
 }
 
 function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now()) {
-  const window = messagingWindow(o.last_inbound_at, now, ctx.humanAgent);
+  const window = windowOn(o.platform, o.last_inbound_at, now, ctx.humanAgent);
   const assignee = idOrNull(o.assigned_user_id);
   return {
     id: String(o._id),
@@ -73,6 +78,10 @@ function pubConversation(o: SocialConversationDoc, ctx: Context, now = Date.now(
     ai_status: o.ai_status,
     ai_sentiment: o.ai_sentiment ?? null,
     ai_severity: o.ai_severity ?? null,
+    chat_score: o.chat_score ?? null,
+    chat_label: o.chat_label ?? null,
+    chat_score_reason: o.chat_score_reason ?? '',
+    chat_scored_at: iso(o.chat_scored_at),
     opted_out: Boolean(o.opted_out),
     ig_lead_id: idOrNull(o.ig_lead_id),
     marketing_lead_id: idOrNull(o.marketing_lead_id),
@@ -91,18 +100,43 @@ async function context(docs: SocialConversationDoc[]): Promise<Context> {
   return { accounts: new Map(accounts.map((a) => [String(a._id), a.name || a.handle || ''])), people, humanAgent: settings.human_agent_replies };
 }
 
-const pubMessage = (o: SocialMessageDoc) => ({
-  id: String(o._id),
-  direction: o.direction,
+type StoredMessage = Pick<SocialMessageDoc, 'text' | 'attachments' | 'links' | 'location'>;
+
+/** A message's words, files, place and tracked links. */
+const contentOf = (o: StoredMessage, clicks: LinkClicks) => ({
   text: o.text ?? '',
-  attachments: (o.attachments ?? []).map((item) => ({ type: item.type ?? '', url: item.url ?? '' })),
-  sent_at: iso(o.sent_at),
-  status: o.status,
-  error: o.error ?? '',
-  sent_by_name: o.sent_by_name ?? '',
-  automated: Boolean(o.automation_rule_id),
-  tag: o.tag ?? '',
+  attachments: (o.attachments ?? []).map((item) => ({ type: item.type ?? '', url: item.url ?? '', name: item.name ?? '' })),
+  location: o.location ? { latitude: o.location.latitude, longitude: o.location.longitude, label: o.location.label ?? '' } : null,
+  links: (o.links ?? []).map((link) => {
+    const opened = clicks.get(link.short_link_id);
+    return { id: link.short_link_id, url: link.url, short_url: link.short_url, clicks: opened?.clicks ?? 0, last_clicked_at: iso(opened?.last_clicked_at) };
+  }),
 });
+
+const NOTHING: StoredMessage = { text: '', attachments: [] as never, links: [] as never, location: null };
+
+/** A message as the chat shows it; one deleted on the network keeps its row but not its words. */
+function pubMessage(o: SocialMessageDoc, platform: SocialPlatform, clicks: LinkClicks) {
+  return {
+    id: String(o._id),
+    direction: o.direction,
+    ...contentOf(o.deleted_at ? NOTHING : o, clicks),
+    sent_at: iso(o.sent_at),
+    status: o.status,
+    error: o.error ?? '',
+    sent_by_name: o.sent_by_name ?? '',
+    automated: Boolean(o.automation_rule_id),
+    tag: o.tag ?? '',
+    deleted_at: iso(o.deleted_at),
+    can_delete: canDeleteMessage(platform, o),
+  };
+}
+
+/** Messages as the chat shows them, with the clicks of the links in them, in the order given. */
+export async function pubMessages(messages: readonly SocialMessageDoc[], platform: SocialPlatform) {
+  const clicks = await linkClicks(messages);
+  return messages.map((message) => pubMessage(message, platform, clicks));
+}
 
 /** One conversation with its thread, and what would stop a reply before it is typed. */
 export async function conversationThread(id: string) {
@@ -116,7 +150,7 @@ export async function conversationThread(id: string) {
   return {
     conversation: pubConversation(doc, ctx),
     // Read newest first to keep the latest; shown oldest first like any chat.
-    messages: [...messages].reverse().map((message) => pubMessage(message)),
+    messages: await pubMessages([...messages].reverse(), doc.platform),
     missing_permission: account ? missingDmPermission(account) : 'messaging',
     max_length: DM_LIMIT[doc.platform] ?? 1000,
   };

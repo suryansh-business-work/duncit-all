@@ -19,7 +19,7 @@ export const MARKETING_PROMPTS = [
     category: MARKETING,
     role: 'SYSTEM',
     tasks: ['marketing.social_post_analysis'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [{ file: USAGE_FILE, surface: `${SURFACE} → Posts`, trigger: 'A marketer presses Analyse with AI on a post' }],
     content: [
@@ -37,7 +37,7 @@ export const MARKETING_PROMPTS = [
     category: MARKETING,
     role: 'USER',
     tasks: ['marketing.social_post_analysis'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required(
         'post',
@@ -56,7 +56,7 @@ export const MARKETING_PROMPTS = [
     category: MARKETING,
     role: 'SYSTEM',
     tasks: ['marketing.social_insights'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [{ file: USAGE_FILE, surface: `${SURFACE} → Analytics`, trigger: 'A marketer presses Get AI insights' }],
     content: [
@@ -74,7 +74,7 @@ export const MARKETING_PROMPTS = [
     category: MARKETING,
     role: 'USER',
     tasks: ['marketing.social_insights'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required(
         'period',
@@ -93,7 +93,7 @@ export const MARKETING_PROMPTS = [
     category: MARKETING,
     role: 'SYSTEM',
     tasks: ['marketing.social_ideas'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [],
     usage: [{ file: IDEAS_FILE, surface: `${SURFACE} → Ideas`, trigger: 'A marketer presses Generate ideas' }],
     content: [
@@ -111,7 +111,7 @@ export const MARKETING_PROMPTS = [
     category: MARKETING,
     role: 'USER',
     tasks: ['marketing.social_ideas'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       optional('brief', 'Brief', 'What the marketer wants ideas about; empty for anything on-brand.', 'Monsoon indoor pods in Bengaluru'),
       required('platforms', 'Networks', 'The networks the ideas are for, comma separated.', 'INSTAGRAM, LINKEDIN'),

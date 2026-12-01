@@ -200,6 +200,27 @@ describe('ScheduledPostCard', () => {
     expect(screen.queryByTestId('social-post-collaborators-line')).not.toBeInTheDocument();
   });
 
+  it('names the campaign a post is part of, with the way to it', () => {
+    const campaign = { id: 'c1', channel: 'LINKEDIN' as const, name: 'Weekend runs' };
+    renderWithProviders(<ScheduledPostCard post={makeSocialScheduledPost({ campaign })} onEdit={vi.fn()} />);
+    expect(screen.getByRole('link', { name: 'Campaign: Weekend runs' })).toHaveAttribute('href', '/campaigns/social/linkedin/c1');
+  });
+
+  it('only shows a post where nothing is to be done with it, under a heading and with when it goes in the page’s own words', () => {
+    renderWithProviders(<ScheduledPostCard post={makeSocialScheduledPost()} when="Goes out with the campaign" heading={<h3>Post 1</h3>} />);
+    const card = screen.getByTestId('social-scheduled-sp1');
+    expect(within(card).getByRole('heading', { name: 'Post 1' })).toBeInTheDocument();
+    expect(within(card).getByText('Goes out with the campaign')).toBeInTheDocument();
+    expect(within(card).queryByText('Goes out on 2026-09-20 10:00')).not.toBeInTheDocument();
+    expect(within(card).queryByRole('link')).not.toBeInTheDocument();
+    expect(within(card).queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('says how a post shows when that is not in the feed', () => {
+    renderWithProviders(<ScheduledPostCard post={makeSocialScheduledPost({ post_type: 'REEL' })} />);
+    expect(screen.getByText(t('marketing.social.postTypeReel'))).toBeInTheDocument();
+  });
+
   it('lists why each failed network failed and offers a retry, but not targets that failed without a reason', () => {
     const post = makeSocialScheduledPost({
       status: 'PARTIAL',

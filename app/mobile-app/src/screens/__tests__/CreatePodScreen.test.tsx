@@ -39,6 +39,14 @@ jest.mock('@react-navigation/native', () => ({
 }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => '0123abcd-ef45-4678-9abc-def012345678' }));
 jest.mock('@/hooks/useCreatePod', () => ({ useCreatePod: jest.fn() }));
+// The offer banner reads the server on its own; its suite covers what it shows.
+jest.mock('@/components/commission-offer/CommissionOfferBanner', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { View: V } = require('react-native');
+  return {
+    CommissionOfferBanner: ({ kind }: { kind: string }) => <V testID={`offer-banner-${kind}`} />,
+  };
+});
 // Whether the pod's category requires a challenge is a server answer; each
 // test says which one it is exercising.
 const mockChallengeRequired = jest.fn().mockResolvedValue(false);
@@ -114,6 +122,14 @@ describe('CreatePodScreen', () => {
     expect(screen.getByTestId('create-pod-not-host')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('create-pod-become-host'));
     expect(mockNavigate).toHaveBeenCalledWith('BecomeHost');
+  });
+
+  it('offers no header city switch — the pod sets its own city in step 1', () => {
+    mockedUse.mockReturnValue(api());
+    renderWithProviders(<CreatePodScreen />);
+    expect(screen.getByTestId('create-pod-screen-title')).toBeOnTheScreen();
+    expect(screen.queryByTestId('app-header')).toBeNull();
+    expect(screen.queryByTestId('header-location')).toBeNull();
   });
 
   it('publishes, refreshes the feed and lands on Hosts Management', async () => {

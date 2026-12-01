@@ -181,12 +181,6 @@ export const INTEL_PICKERS_REPOS = gql`
   }
 `;
 
-export const INTEL_OPENAI_MODELS = gql`
-  query IntelOpenAiModels {
-    intelOpenAiModels
-  }
-`;
-
 export const INTEL_GMAIL_ACCOUNTS = gql`
   query IntelGmailAccounts {
     intelGmailAccounts {
@@ -367,9 +361,6 @@ export interface TestConnectorData {
 }
 export interface GithubReposData {
   intelGithubRepos: IntelGithubRepo[];
-}
-export interface OpenAiModelsData {
-  intelOpenAiModels: string[];
 }
 export interface GmailAccountsData {
   intelGmailAccounts: IntelGmailAccount[];

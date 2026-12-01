@@ -33,6 +33,7 @@ import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
 import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/analytics.retention';
 import { startContactInviteRetentionScheduler } from '@modules/access/contacts/contacts.retention';
+import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/uploadSession.service';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
 import { startFailedPaymentRefundPoller } from '@modules/finance/failedPayment/failedPayment.refundPoller';
 import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewayRefund';
@@ -47,6 +48,7 @@ import { startWhatsappScheduler } from '@modules/platform/whatsapp/whatsapp.sche
 import { startMeetingReminderScheduler } from '@modules/survey/meeting.reminder';
 import { startCheckoutNudgeScheduler } from '@modules/finance/payment/payment.checkoutNudge';
 import { startCoinExpiryReminderScheduler } from '@modules/finance/coin/coin.expiryReminder';
+import { startCommissionOfferScheduler } from '@modules/engagement/commissionOffer/commissionOffer.notify';
 import { startEmployeeTargetReminderScheduler } from '@modules/targets/employeeTarget/employeeTarget.reminder';
 import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
@@ -73,6 +75,8 @@ import { buildGmailOAuthRouter } from '@modules/platform/mailAutomation/mailAuto
 import { buildAutomationRouter } from '@modules/ai/automation/automation.router';
 import { startAutomationScheduler } from '@modules/ai/automation/automation.scheduler';
 import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach.runner';
+import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
+import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
 import { buildSocialOAuthRouter } from '@modules/crm/marketing/social/social.router';
 import { buildAppleRelayRouter } from '@modules/access/auth/apple.relay';
@@ -102,6 +106,7 @@ import {
   surfaceFromOrigin,
   withEmailSource,
 } from '@modules/content/emailLog/emailLog.service';
+import { platformFromRequest } from '@modules/access/user/user.activity';
 import { rbacService } from '@modules/access/role/rbac.service';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { occasionService } from '@modules/crm/marketing/occasions/occasion.service';
@@ -115,6 +120,7 @@ import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.ses
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
 import { startIntelSync } from '@modules/ai/intel/sync/intelSync.queue';
+import { startOpenAiModelSync } from '@modules/ai/openaiModels/openaiModels.sync';
 import { categoryService } from '@modules/pods/category/category.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { notificationStreamHandler } from '@modules/engagement/notification/notification.stream';
@@ -139,7 +145,7 @@ import { buildShortLinkRouter } from '@modules/crm/marketing/shortLink.router';
 import { startNgrokTunnel } from '@config/ngrok';
 import { websiteContentService } from '@modules/content/websiteContent/websiteContent.service';
 import { buildRecordingWebhookRouter } from '@modules/crm/call/recordingWebhook';
-import { marketingService } from '@modules/crm/marketing/marketing.service';
+import { startCampaignJobs } from '@modules/crm/marketing/campaigns/campaignTick';
 import { crmService } from '@modules/crm/crm/crm.service';
 import { surveyService } from '@modules/survey/survey.service';
 
@@ -392,15 +398,10 @@ async function bootstrap() {
     const { websiteNavService } = await import('@modules/content/websiteNav/websiteNav.service');
     await websiteNavService.seedDefaults();
   });
-  await safeSeed('marketing', () => marketingService.resumeSchedules());
   // Every Instagram lead saved before the one lead pipeline existed gets a pipeline lead, once.
   await safeSeed('marketingLeadsPipeline', async () => {
     const { migrateIgLeadsToPipeline } = await import('@modules/crm/marketing/leads/marketingLead.pipeline');
     await migrateIgLeadsToPipeline();
-  });
-  await safeSeed('waCampaigns', async () => {
-    const { waCampaignService } = await import('@modules/crm/marketing/waCampaign.service');
-    await waCampaignService.resumeSchedules();
   });
   await safeSeed('venueAutoExtend', async () => {
     const { autoExtendService } = await import('@modules/venues/autoExtend/autoExtend.service');
@@ -534,6 +535,9 @@ async function bootstrap() {
   await safeSeed('socialInbox', async () => {
     const { migrateSocialInbox } = await import('@modules/crm/marketing/social/social.inbox');
     await migrateSocialInbox();
+    // Chats stored before the Chats tabs get the emails and phones written in them.
+    const { migrateChatContacts } = await import('@modules/crm/marketing/social/social.chat.contacts');
+    await migrateChatContacts();
   });
   // Builds the share-key unique index that makes an automatically minted share
   // link one per thing shared. Without it two people sharing the same pod at
@@ -755,6 +759,9 @@ async function bootstrap() {
   // reconciliation job that keeps every connector fresh. See modules/ai/intel.
   startIntelSync();
 
+  // OpenAI models: live prices, efforts and shutdown dates, twice a day.
+  startOpenAiModelSync();
+
   // GraphQL Monitor (Tech portal): fold the minute of per-operation timings the
   // plugin counted in memory into the rollups, and re-read its settings.
   startGraphqlMonitorFlusher();
@@ -767,6 +774,14 @@ async function bootstrap() {
   startAutomationScheduler();
   // Marketing › Outreach: walk due sequence enrollments every five minutes.
   startOutreachScheduler();
+  // Growing audience lists: new matches join every hour.
+  startAudienceListScheduler();
+
+  // Campaigns: what is due starts, what was launched is prepared, and a batch goes out.
+  startCampaignJobs();
+  // CRM WhatsApp: send running bulk messages one at a time within their limits,
+  // watch the linked number and read its new messages every minute.
+  startWaLeadSchedulers();
 
   // Social Accounts (Marketing): re-read each connected Page, channel and
   // profile every few hours — posts, numbers, new comments — and send the new
@@ -791,6 +806,9 @@ async function bootstrap() {
   // clickstream and daily pings for 13 months, non-members' numbers for 90 days.
   startAnalyticsRetentionScheduler();
   startContactInviteRetentionScheduler();
+
+  // Uploads: close links and chunked uploads nobody finished, and remove their parts.
+  startUploadSessionSweeper();
 
   // Payments: adopt captures Razorpay took while the client was gone, and
   // re-run finalization side effects that failed the first time round.
@@ -877,6 +895,9 @@ async function bootstrap() {
   startCheckoutNudgeScheduler();
   // A reminder a few days before a member's coins lapse (Loyalty > Duncit Coin).
   startCoinExpiryReminderScheduler();
+  // Loyalty commission offers: messages still owed to members, and the usage
+  // records of pods that settled or were cancelled meanwhile.
+  startCommissionOfferScheduler();
   // Month-end reminders to employees who have not reported on their monthly
   // target yet (Targets > Settings sets the window).
   startEmployeeTargetReminderScheduler();
@@ -1045,7 +1066,7 @@ async function bootstrap() {
     // no request to thread it from; anything outside a request is SERVER, which
     // is exactly what it is.
     (req, _res, next) => {
-      withEmailSource(surfaceFromOrigin(req.headers.origin), next);
+      withEmailSource(surfaceFromOrigin(req.headers.origin, platformFromRequest(req)), next);
     },
     expressMiddleware(apollo, { context: buildContext })
   );

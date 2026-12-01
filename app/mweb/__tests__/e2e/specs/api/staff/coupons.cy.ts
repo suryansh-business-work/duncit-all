@@ -5,17 +5,18 @@ import { call, CALLS, expectRolesRefused, NO_ID } from '../../../support/api-sta
 
 /**
  * Coupons — the platform's offer codes are read and written by SUPER_ADMIN,
- * CITY_ADMIN, ZONAL_ADMIN, FINANCE_MANAGER and MARKETING_MANAGER
- * (finance/coupon/coupon.resolver.ts ADMIN_RW, before input validation and any
- * lookup). Venue-owned food coupons are a separate venue-owner path and are not
+ * CITY_ADMIN, ZONAL_ADMIN, FINANCE_MANAGER, MARKETING_MANAGER and
+ * LOYALTY_MANAGER, and read by FINANCE_USER, Loyalty's reading seat
+ * (finance/coupon/coupon.resolver.ts ADMIN_RW and ADMIN_READ, before input
+ * validation and any lookup). Venue-owned food coupons are a separate venue-owner path and are not
  * covered here. Scenario map: Staff › Coupons "Only coupon roles can create or
  * edit coupons".
  */
 
-const REFUSED: readonly E2eStaffRole[] = ['SUPPORT_USER', 'COMMUNICATIONS_MANAGER', 'FINANCE_USER'];
+const REFUSED: readonly E2eStaffRole[] = ['SUPPORT_USER', 'COMMUNICATIONS_MANAGER'];
+const READER: readonly E2eStaffRole[] = ['FINANCE_USER'];
 
-const COUPON_CALLS = [
-  call('couponsTable', `query E2eCoupons { couponsTable(query: { page_size: 1 }) { total } }`),
+const COUPON_WRITES = [
   call(
     'createCoupon',
     `mutation E2eCreateCoupon { createCoupon(input: { code: "E2ENEVER", discount_pct: 1, scope: GLOBAL }) { __typename } }`,
@@ -25,6 +26,10 @@ const COUPON_CALLS = [
   }),
   CALLS.deleteCoupon,
 ];
+const COUPON_CALLS = [
+  call('couponsTable', `query E2eCoupons { couponsTable(query: { page_size: 1 }) { total } }`),
+  ...COUPON_WRITES,
+];
 
 describe('API · Coupons are for the coupon roles', { testIsolation: false }, () => {
   before(() => {
@@ -32,10 +37,14 @@ describe('API · Coupons are for the coupon roles', { testIsolation: false }, ()
   });
 
   after(() => {
-    revokeRunRoles(REFUSED);
+    revokeRunRoles([...REFUSED, ...READER]);
   });
 
-  it('CP-01 SUPPORT_USER, COMMUNICATIONS_MANAGER and FINANCE_USER are refused listing, creating, editing and deleting coupons', () => {
+  it('CP-01 SUPPORT_USER and COMMUNICATIONS_MANAGER are refused listing, creating, editing and deleting coupons', () => {
     expectRolesRefused(REFUSED, COUPON_CALLS);
+  });
+
+  it('CP-02 FINANCE_USER, Loyalty’s reading seat, is refused creating, editing and deleting coupons', () => {
+    expectRolesRefused(READER, COUPON_WRITES);
   });
 });

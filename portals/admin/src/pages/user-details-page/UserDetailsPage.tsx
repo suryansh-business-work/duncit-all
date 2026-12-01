@@ -23,9 +23,11 @@ import DeleteUserDialog from './DeleteUserDialog';
 import UserHealthSection from './UserHealthSection';
 import UserVerificationsSection from './UserVerificationsSection';
 import UserSurveysSection from './UserSurveysSection';
+import UserCampaignsSection from './UserCampaignsSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
 import UserFinanceSection from './UserFinanceSection';
 import UserShopOrders from './UserShopOrders';
+import SocialChatsSection from '../../../../crm/src/components/social-chats/SocialChatsSection';
 import { useUserDetailsState } from './useUserDetailsState';
 import { useTranslation } from '@duncit/shell';
 
@@ -119,6 +121,7 @@ export default function UserDetailsPage() {
             label: t('admin.tabs.callEmailLogs'),
             content: <ContactActionsSection userId={userId} refreshToken={contactRefresh} />,
           },
+          { value: 'campaigns', label: t('admin.tabs.campaigns'), content: <UserCampaignsSection userId={userId} /> },
           {
             value: 'payment-refund-logs',
             label: t('admin.tabs.paymentRefundLogs'),
@@ -138,6 +141,11 @@ export default function UserDetailsPage() {
             value: 'admin-change-logs',
             label: t('admin.profile.adminChangeLogs'),
             content: <UserChangeLogsSection userId={userId} scope="ADMIN" />,
+          },
+          {
+            value: 'chats',
+            label: t('socialChats.tab'),
+            content: <SocialChatsSection subject="USER" id={userId} />,
           },
         ]}
       />

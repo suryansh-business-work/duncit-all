@@ -1,4 +1,4 @@
-import { act } from 'react';
+import { act, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
@@ -18,6 +18,7 @@ const view = vi.hoisted(() => ({
     openPromptKey?: string | null;
     onPromptClose?: () => void;
     onPromptOpen?: (key: string, tab?: string) => void;
+    modelField?: (control: unknown, kind: 'CHAT' | 'VISION') => ReactNode;
   },
 }));
 vi.mock('@duncit/ai-prompts/mui', () => ({
@@ -26,6 +27,11 @@ vi.mock('@duncit/ai-prompts/mui', () => ({
     view.props = props;
     return <div>LIBRARY VIEW</div>;
   },
+}));
+
+vi.mock('@duncit/shell', async (io) => ({
+  ...(await io<typeof import('@duncit/shell')>()),
+  RhfModelSelect: (props: { name: string; kind: string; label: string; allowCustom?: boolean }) => <div>{`${props.label}:${props.name}:${props.kind}:${String(props.allowCustom)}`}</div>,
 }));
 
 function LocationProbe() {
@@ -50,6 +56,12 @@ const mount = (url: string) =>
   });
 
 describe('PromptLibraryPage', () => {
+  it('draws the model field as the picker of what the prompt needs, and lets a Gemini or Claude name be typed', () => {
+    mount('/library');
+    renderWithProviders(<>{view.props.modelField?.({}, 'VISION')}</>);
+    expect(screen.getByText('Model:target_model:VISION:true')).toBeInTheDocument();
+  });
+
   it('hands the library the prompt the link names, and the API origin', () => {
     mount('/library?selectedtab=CODE&prompt=moderation.pod');
 

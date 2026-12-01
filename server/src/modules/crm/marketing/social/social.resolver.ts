@@ -4,6 +4,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { completePending, pendingConnection } from './social.connect.pending';
 import { socialService } from './social.service';
 import { socialPostsMedia } from './social.postMedia';
+import { socialSetupGuide } from './social.setupGuide';
 import type { SocialAnalyticsInput } from './social.analytics';
 import type { SocialConnectReturn, SocialProvider, SocialReviewStatus } from './social.types';
 
@@ -24,6 +25,11 @@ export const socialResolvers = {
     socialRedirectUri: (_p: unknown, _a: unknown, ctx: Ctx) => {
       requireRole(ctx, ROLES);
       return socialService.redirectUri();
+    },
+    // Whoever connects accounts; it names the callback URL, as socialRedirectUri does.
+    socialSetupGuide: (_p: unknown, args: { provider: SocialProvider }, ctx: Ctx) => {
+      requireRole(ctx, ROLES);
+      return socialSetupGuide(args.provider);
     },
     socialAccounts: (_p: unknown, _a: unknown, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);

@@ -24,8 +24,10 @@ interface Props {
   item: PodShopItem;
   /** How many of the base product the cart holds for this pod. */
   quantity: number;
-  /** The owner closed the shop: the row is a listing only. */
+  /** The owner closed the shop, or the pod is over: the row is a listing only. */
   readOnly: boolean;
+  /** The pod is over: the product and its price, with no stock left to report. */
+  isExpired?: boolean;
   priceFormat: (amount: number) => string;
   onQuantity: (productId: string, quantity: number) => void;
   onInfo: (productId: string) => void;
@@ -34,7 +36,7 @@ interface Props {
 /** One product of the pod's shop: thumb, name, stock, the cart control under
  * the name, the way into its details and the line's price. The "Item added" /
  * "Item removed" notice lies on the row — the thumb is too small to hold it. */
-export default function PodShopRow({ item, quantity, readOnly, priceFormat, onQuantity, onInfo }: Readonly<Props>) {
+export default function PodShopRow({ item, quantity, readOnly, isExpired = false, priceFormat, onQuantity, onInfo }: Readonly<Props>) {
   const { t } = useTranslation();
   const labels = useCartControlLabels()(item.product_name);
   const notice = useCartControlNotice(quantity);
@@ -43,6 +45,9 @@ export default function PodShopRow({ item, quantity, readOnly, priceFormat, onQu
   // A closed shop is read-only — no re-selecting. Selected styling stays
   // as the in-cart indicator.
   const selected = !readOnly && quantity > 0;
+  const unitCost = Number(item.unit_cost ?? 0);
+  // Over: what one cost. Before that, what the line adds to the booking.
+  const priceLabel = isExpired ? priceFormat(unitCost) : `+${priceFormat(unitCost * Math.max(quantity, 1))}`;
   const imageUrl = item.image_url || item.images?.[0] || '';
   return (
     <Stack direction="row" spacing={1} data-testid={`pod-shop-row-${item.product_id}`} sx={rowSx(selected)}>
@@ -56,7 +61,9 @@ export default function PodShopRow({ item, quantity, readOnly, priceFormat, onQu
       </Box>
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{item.product_name}</Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>{t('mweb.podDetails.shopAvailable', { vars: { count: maxQuantity } })}</Typography>
+        {!isExpired && (
+          <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>{t('mweb.podDetails.shopAvailable', { vars: { count: maxQuantity } })}</Typography>
+        )}
         {/* Sold out takes the "+" away, but what is already in the cart can still be taken out. */}
         {!readOnly && (maxQuantity > 0 || quantity > 0) && (
           <Box sx={{ mt: 0.75 }}>
@@ -81,7 +88,7 @@ export default function PodShopRow({ item, quantity, readOnly, priceFormat, onQu
         <InfoOutlinedIcon fontSize="small" />
       </DuncitIconButton>
       <Typography variant="body2" sx={{ fontWeight: 700 }}>
-        +{priceFormat(Number(item.unit_cost ?? 0) * Math.max(quantity, 1))}
+        {priceLabel}
       </Typography>
     </Stack>
   );

@@ -1,5 +1,4 @@
 import { GraphQLError } from 'graphql';
-import webpush from 'web-push';
 import { Types } from 'mongoose';
 import {
   NotificationModel,
@@ -12,31 +11,15 @@ import {
   PushKeyModel,
 } from './notification.model';
 import { UserModel } from '@modules/access/user/user.model';
+import type { UserPlatform } from '@modules/access/user/user.activity';
+import { noteNotificationsOpened } from '@modules/crm/marketing/campaigns/app/app.tracking';
 import { emitNotifyForUsers } from './notification.events';
+import { shownOn, writeInbox } from './notification.inbox';
+import { ensureVapid, pushToBrowsers, pushToPhones, tallyPushes, type PushMessage } from './notification.push';
+import { notificationTextProblem } from './notification.validator';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { outboundFetch } from '@utils/outboundFetch';
-import { logs } from '@observability/log';
 
-let vapidReady = false;
-
-/** What a push needs: a stored notification, or a push-only message such as a
- * new chat line (its `_id` is then whatever identifies the message). */
-export type PushMessage = Pick<INotification, 'title' | 'body' | 'image_url' | 'link_url'> & {
-  _id: unknown;
-  /** Pushes sharing a tag replace each other on the device (one per chat room). */
-  tag?: string;
-};
-
-/**
- * How Expo groups a tagged push on the device: Android `tag` replaces the
- * room's last notification, iOS `threadId` groups them under the room, and
- * `collapseId` (FCM collapse_key / apns-collapse-id) coalesces pushes still in
- * transit and, on iOS, replaces the shown one. Untagged pushes stack as before.
- */
-export function expoGrouping(tag: string | undefined | null) {
-  if (!tag) return {};
-  return { tag, threadId: tag, collapseId: tag };
-}
+export { expoGrouping, type PushMessage } from './notification.push';
 
 const toPub = (n: INotification) => ({
   id: String(n._id),
@@ -61,6 +44,7 @@ const toPub = (n: INotification) => ({
   sent_by: n.sent_by ? String(n.sent_by) : null,
   delivered_count: n.delivered_count ?? 0,
   failed_count: n.failed_count ?? 0,
+  campaign_id: n.campaign_id ?? null,
   created_at: n.created_at.toISOString(),
   updated_at: n.updated_at.toISOString(),
 });
@@ -102,56 +86,10 @@ const NOTIFICATION_TABLE_CONFIG: TableEntityConfig = {
   defaultSort: { created_at: -1 },
 };
 
-interface ExpoMessage {
-  to: string;
-  sound: string;
-  title: string;
-  body: string;
-  data: { id: string; link: string };
-}
-
-/** POST one chunk (≤100) of Expo messages and tally its receipts. */
-async function sendExpoChunk(chunk: ExpoMessage[]): Promise<{ delivered: number; failed: number }> {
-  let delivered = 0;
-  let failed = 0;
-  try {
-    // Through outboundFetch like every other outbound call: a handshake that
-    // never landed is retried once (nothing was delivered, so no push is sent
-    // twice), and what does fail says "Expo push did not respond in time"
-    // rather than undici's bare "fetch failed".
-    const res = await outboundFetch('Expo push', 'https://exp.host/--/api/v2/push/send', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify(chunk),
-    });
-    const json: any = await res.json().catch(() => ({}));
-    const receipts: any[] = Array.isArray(json?.data) ? json.data : [];
-    for (const [idx, receipt] of receipts.entries()) {
-      if (receipt?.status === 'ok') {
-        delivered++;
-      } else {
-        failed++;
-        // Drop tokens Expo reports as no longer registered.
-        if (receipt?.details?.error === 'DeviceNotRegistered' && chunk[idx]?.to) {
-          ExpoPushTokenModel.deleteOne({ token: chunk[idx].to }).catch(() => undefined);
-        }
-      }
-    }
-  } catch (err) {
-    failed += chunk.length;
-    logs.server.error('notification', 'sendExpoChunk', {
-      error: err,
-      msg: 'expo push failed',
-      chunk_size: chunk.length,
-    });
-  }
-  return { delivered, failed };
-}
-
 /** Rejects a create() payload that is missing what its scope needs (BAD_USER_INPUT). */
 function assertCreateInput(input: any) {
-  if (!input.title?.trim()) throw new GraphQLError('Title required', { extensions: { code: 'BAD_USER_INPUT' } });
-  if (!input.body?.trim()) throw new GraphQLError('Body required', { extensions: { code: 'BAD_USER_INPUT' } });
+  const problem = notificationTextProblem(input);
+  if (problem) throw new GraphQLError(problem.message, { extensions: { code: 'BAD_USER_INPUT' } });
   if (input.scope === 'LOCATION' && !input.location_id)
     throw new GraphQLError('location_id required for LOCATION scope', { extensions: { code: 'BAD_USER_INPUT' } });
   if (input.scope === 'ZONE' && (!input.location_id || !input.zone_name))
@@ -187,24 +125,7 @@ function toNotificationCreateDoc(input: any, sentBy?: string) {
 }
 
 export const notificationService = {
-  async ensureVapid() {
-    if (vapidReady) return;
-    let key = await PushKeyModel.findOne({ key: 'default' });
-    if (!key) {
-      const { publicKey, privateKey } = webpush.generateVAPIDKeys();
-      key = await PushKeyModel.create({
-        key: 'default',
-        publicKey,
-        privateKey,
-        subject: process.env.VAPID_SUBJECT || 'mailto:admin@duncit.app',
-      });
-      logs.server.info('notification', 'ensureVapid', {
-        msg: 'Generated new VAPID keys',
-      });
-    }
-    webpush.setVapidDetails(key.subject, key.publicKey, key.privateKey);
-    vapidReady = true;
-  },
+  ensureVapid,
 
   async getPublicKey() {
     await this.ensureVapid();
@@ -258,69 +179,16 @@ export const notificationService = {
 
   async fanOutPush(notif: PushMessage, userIds: string[]) {
     await this.ensureVapid();
-    let delivered = 0;
-    let failed = 0;
-    if (userIds.length === 0) return { delivered, failed };
-
-    const subs = await PushSubscriptionModel.find({
-      user_id: { $in: userIds.map((id) => new Types.ObjectId(id)) },
-    });
-
-    const payload = JSON.stringify({
-      id: String(notif._id),
-      title: notif.title,
-      body: notif.body,
-      image: notif.image_url ?? undefined,
-      link: notif.link_url ?? '/',
-      tag: notif.tag,
-    });
-
-    await Promise.all(
-      subs.map(async (sub) => {
-        try {
-          await webpush.sendNotification(
-            { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
-            payload
-          );
-          delivered++;
-        } catch (e: any) {
-          failed++;
-          if (e?.statusCode === 404 || e?.statusCode === 410) {
-            await PushSubscriptionModel.deleteOne({ _id: sub._id });
-          }
-        }
-      })
-    );
-
+    if (userIds.length === 0) return { delivered: 0, failed: 0 };
+    const web = tallyPushes(await pushToBrowsers(notif, userIds));
     const expo = await this.fanOutExpoPush(notif, userIds);
-    return { delivered: delivered + expo.delivered, failed: failed + expo.failed };
+    return { delivered: web.delivered + expo.delivered, failed: web.failed + expo.failed };
   },
 
   /** Deliver to native devices via Expo's push service (chunks of 100). */
   async fanOutExpoPush(notif: PushMessage, userIds: string[]) {
-    let delivered = 0;
-    let failed = 0;
-    if (userIds.length === 0) return { delivered, failed };
-    const tokens = await ExpoPushTokenModel.find({
-      user_id: { $in: userIds.map((id) => new Types.ObjectId(id)) },
-    }).lean();
-    if (tokens.length === 0) return { delivered, failed };
-
-    const messages = tokens.map((t: any) => ({
-      to: t.token as string,
-      sound: 'default',
-      title: notif.title,
-      body: notif.body,
-      data: { id: String(notif._id), link: notif.link_url ?? '/', tag: notif.tag ?? null },
-      ...expoGrouping(notif.tag),
-    }));
-
-    for (let i = 0; i < messages.length; i += 100) {
-      const res = await sendExpoChunk(messages.slice(i, i + 100));
-      delivered += res.delivered;
-      failed += res.failed;
-    }
-    return { delivered, failed };
+    if (userIds.length === 0) return { delivered: 0, failed: 0 };
+    return tallyPushes(await pushToPhones(notif, userIds));
   },
 
   async create(input: any, sentBy?: string) {
@@ -337,22 +205,7 @@ export const notificationService = {
       inboxUserIds = all.map((u) => String(u._id));
     }
 
-    if (inboxUserIds.length > 0) {
-      const ops = inboxUserIds.map((uid) => ({
-        updateOne: {
-          filter: { user_id: new Types.ObjectId(uid), notification_id: doc._id },
-          update: { $setOnInsert: { user_id: new Types.ObjectId(uid), notification_id: doc._id, read_at: null } },
-          upsert: true,
-        },
-      }));
-      await UserNotificationModel.bulkWrite(ops);
-      // Real-time SSE fan-out (no client polling required)
-      emitNotifyForUsers(inboxUserIds, {
-        kind: 'new',
-        notification_id: String(doc._id),
-        unread_count: -1,
-      });
-    }
+    await writeInbox(doc._id, inboxUserIds);
 
     // Push fan-out (background but we await to record counts).
     // Silent notifications skip web-push entirely — they appear in the
@@ -459,8 +312,8 @@ export const notificationService = {
     return true;
   },
 
-  async listForUser(userId: string, limit = 50, unreadOnly = false) {
-    const q: any = { user_id: new Types.ObjectId(userId) };
+  async listForUser(userId: string, limit = 50, unreadOnly = false, device?: UserPlatform | null) {
+    const q: any = { user_id: new Types.ObjectId(userId), ...shownOn(device) };
     if (unreadOnly) q.read_at = null;
     const docs = await UserNotificationModel.find(q)
       .sort({ created_at: -1 })
@@ -473,28 +326,32 @@ export const notificationService = {
       .filter((d) => d.notification && (d.notification.title.trim() !== '' || d.notification.body.trim() !== ''));
   },
 
-  async unreadCountForUser(userId: string) {
+  unreadCountForUser(userId: string, device?: UserPlatform | null): Promise<number> {
     return UserNotificationModel.countDocuments({
       user_id: new Types.ObjectId(userId),
       read_at: null,
-    });
+      ...shownOn(device),
+    }).exec();
   },
 
-  async markRead(userId: string, userNotificationId: string) {
-    await UserNotificationModel.updateOne(
+  async markRead(userId: string, userNotificationId: string, device: UserPlatform | null = null) {
+    const before = await UserNotificationModel.findOneAndUpdate(
       { _id: userNotificationId, user_id: new Types.ObjectId(userId) },
       { $set: { read_at: new Date() } }
-    );
+    ).lean<Pick<IUserNotification, 'campaign_id' | 'read_at'>>();
     emitNotifyForUsers([userId], { kind: 'read', unread_count: -1 });
+    if (before?.campaign_id && !before.read_at) {
+      await noteNotificationsOpened([before.campaign_id], { user_id: userId, device });
+    }
     return true;
   },
 
-  async markAllRead(userId: string) {
-    await UserNotificationModel.updateMany(
-      { user_id: new Types.ObjectId(userId), read_at: null },
-      { $set: { read_at: new Date() } }
-    );
+  async markAllRead(userId: string, device: UserPlatform | null) {
+    const unread = { user_id: new Types.ObjectId(userId), read_at: null, ...shownOn(device) };
+    const campaigns = await UserNotificationModel.distinct('campaign_id', { ...unread, campaign_id: { $ne: null } });
+    await UserNotificationModel.updateMany(unread, { $set: { read_at: new Date() } });
     emitNotifyForUsers([userId], { kind: 'read_all', unread_count: 0 });
+    await noteNotificationsOpened(campaigns.map(String), { user_id: userId, device });
     return true;
   },
 };

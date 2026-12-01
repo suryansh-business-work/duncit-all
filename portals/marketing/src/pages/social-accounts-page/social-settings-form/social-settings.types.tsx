@@ -27,6 +27,7 @@ export interface SocialSettingsFormValues {
   auto_reply_requires_approval: boolean;
   ai_reply_guidelines: string;
   human_agent_replies: boolean;
+  x_direct_messages: boolean;
 }
 
 /** "stop, Unsubscribe ,stop" → ["STOP", "UNSUBSCRIBE"]: trimmed, upper-cased, once each — as the server stores them. */
@@ -53,6 +54,7 @@ export const settingsFormValues = (settings: SocialSettings): SocialSettingsForm
   auto_reply_requires_approval: settings.auto_reply_requires_approval,
   ai_reply_guidelines: settings.ai_reply_guidelines,
   human_agent_replies: settings.human_agent_replies,
+  x_direct_messages: settings.x_direct_messages,
 });
 
 export const settingsInput = (values: SocialSettingsFormValues): SocialSettingsInput => ({
@@ -96,6 +98,7 @@ export const socialSettingsSchema = (t: Translate) =>
         .string()
         .max(SETTINGS_LIMITS.ai_reply_guidelines.max, t('marketing.socialSettings.guidelinesTooLong', { vars: { max: SETTINGS_LIMITS.ai_reply_guidelines.max } })),
       human_agent_replies: z.boolean(),
+      x_direct_messages: z.boolean(),
     })
     .superRefine((values, ctx) => {
       const out = new Set(keywordList(values.opt_out_keywords));

@@ -1,3 +1,7 @@
+import { CampaignEventModel } from '../../campaigns/campaignEvent.model';
+import { promoteDue } from '../../campaigns/campaignEngine';
+import { emailEngine } from '../../campaigns/email/email.engine';
+import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
 import { marketingService } from '../../marketing.service';
 import { MarketingCampaignModel } from '../../marketing.model';
 
@@ -98,11 +102,7 @@ describe('marketingService integration', () => {
     expect(await MarketingCampaignModel.findOne({ campaign_id: 'c1' }).exec()).not.toBeNull();
   });
 
-  // A scheduled campaign owns a live setTimeout. Deleting the document without
-  // clearing it leaves a timer that fires at the scheduled hour against a
-  // campaign that no longer exists.
-  it('cancels the pending send when a scheduled campaign is deleted', async () => {
-    const clearSpy = jest.spyOn(globalThis, 'clearTimeout');
+  it('a scheduled campaign that is deleted is never sent, and what it kept goes with it', async () => {
     const scheduled = await marketingService.create({
       name: 'Next week',
       channel: 'EMAIL',
@@ -112,11 +112,13 @@ describe('marketingService integration', () => {
       scheduled_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
     });
     expect(scheduled.status).toBe('SCHEDULED');
-    clearSpy.mockClear();
+    await EmailCampaignRecipientModel.create({ campaign_id: scheduled.campaign_id, key: 'k1', slot: 'a@x.com', email: 'a@x.com', person_type: 'SUBSCRIBER', status: 'PENDING' });
+    await CampaignEventModel.create({ channel: 'EMAIL', campaign_id: scheduled.campaign_id, kind: 'OPENED', source: 'PIXEL', at: new Date() });
 
     expect(await marketingService.remove(scheduled.campaign_id)).toBe(true);
-    expect(clearSpy).toHaveBeenCalled();
-    clearSpy.mockRestore();
+    expect(await promoteDue(emailEngine, new Date(Date.now() + 2 * 60 * 60 * 1000))).toBe(0);
+    expect(await EmailCampaignRecipientModel.countDocuments({})).toBe(0);
+    expect(await CampaignEventModel.countDocuments({})).toBe(0);
   });
 
   it('lists every variable a campaign may use, with what it renders to', async () => {

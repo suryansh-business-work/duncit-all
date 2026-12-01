@@ -1,14 +1,18 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
 import { NotificationsBell } from '@/components/notifications/NotificationsBell';
 import { NotificationRow } from '@/components/notifications/NotificationRow';
 import { NotificationsScreen } from '@/components/notifications/NotificationsScreen';
 import { useNotifications, type UserNotification } from '@/hooks/useNotifications';
+import { reportAppCampaign } from '@/services/app-campaign';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useNotifications', () => ({ useNotifications: jest.fn() }));
 const mockedUseNotifications = useNotifications as jest.Mock;
+
+jest.mock('@/services/app-campaign', () => ({ reportAppCampaign: jest.fn() }));
+const mockReport = reportAppCampaign as jest.Mock;
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -151,6 +155,7 @@ describe('NotificationsBell', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockReport.mockResolvedValue(true);
     markRead.mockResolvedValue(undefined);
     mockedUseNotifications.mockReturnValue({
       notifs: [notif()],
@@ -211,6 +216,51 @@ describe('NotificationsBell', () => {
     fireEvent.press(screen.getByTestId('notification-n1'));
     await waitFor(() => expect(markRead).toHaveBeenCalled());
     await waitFor(() => expect(openURL).toHaveBeenCalledWith('http://x'));
+  });
+
+  /** A bell whose one row is this notification, tapped. */
+  const tapRow = async (notification: Record<string, unknown>) => {
+    jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined as never);
+    mockedUseNotifications.mockReturnValue({
+      notifs: [notif({ notification: { id: 'a', title: 'T', body: 'B', ...notification } })],
+      unreadCount: 1,
+      refetch,
+      markRead,
+      markAll,
+    });
+    renderWithProviders(<NotificationsBell />);
+    fireEvent.press(screen.getByTestId('notifications-bell'));
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('notification-n1'));
+    });
+    expect(markRead).toHaveBeenCalled();
+  };
+
+  it('tells a campaign its notification’s link was followed, once it is marked read', async () => {
+    const order: string[] = [];
+    markRead.mockImplementation(async () => order.push('read'));
+    mockReport.mockImplementation(async () => order.push('told'));
+    await tapRow({ link_url: '/post/post42', campaign_id: 'c1' });
+    expect(mockReport).toHaveBeenCalledWith({
+      channel: 'NOTIFICATION',
+      campaignId: 'c1',
+      kind: 'CLICKED',
+      url: '/post/post42',
+    });
+    expect(order).toEqual(['read', 'told']);
+    expect(mockNavigate).toHaveBeenCalledWith('PostDetail', { postId: 'post42' });
+  });
+
+  it('names no campaign for a notification that has none, and opens its link all the same', async () => {
+    await tapRow({ link_url: '/post/post42', campaign_id: null });
+    expect(mockReport.mock.calls).toEqual([[expect.objectContaining({ campaignId: null })]]);
+    expect(mockNavigate).toHaveBeenCalledWith('PostDetail', { postId: 'post42' });
+  });
+
+  it('reports nothing when there is no link to follow', async () => {
+    await tapRow({ link_url: null, campaign_id: 'c1' });
+    expect(mockReport).not.toHaveBeenCalled();
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('deep-links a /post/:id activity notification to the PostDetail screen', async () => {

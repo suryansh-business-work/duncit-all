@@ -1,117 +1,45 @@
-import { useMemo, type MutableRefObject, type ReactNode } from 'react';
-import { Chip, Link, Stack } from '@mui/material';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import {
-  DuncitTable,
-  actionsColumn,
-  dateColumn,
-  type DuncitColumn,
-  type TableFetch,
-} from '@duncit/table';
+import { useMemo, type MutableRefObject, type ReactNode, type RefObject } from 'react';
+import { DuncitTable, type TableFetch, type TableQuerySnapshot } from '@duncit/table';
 import { useTranslation } from '@duncit/shell';
-
-export interface SourceRef {
-  jid: string;
-  name: string;
-}
-export interface LeadRow {
-  id: string;
-  name: string;
-  phone: string;
-  source_communities?: SourceRef[];
-  source_groups?: SourceRef[];
-  imported_at?: string | null;
-}
+import { buildLeadColumns } from './leads/leadColumns';
+import type { LeadFacets, LeadRow } from './waLeads.gql';
 
 interface Props {
   fetchRows: TableFetch<LeadRow>;
   refetchRef: MutableRefObject<(() => void) | null>;
+  facets: LeadFacets | null;
   toolbarActions?: ReactNode;
+  /** True when filters narrow the table, so an empty one says so. */
+  filtered: boolean;
+  onSelect: (rows: LeadRow[]) => void;
+  clearRef: RefObject<(() => void) | null>;
+  /** The query behind the table and how many leads match it; pass a stable callback. */
+  onQueryChange: (snapshot: TableQuerySnapshot) => void;
   onRowClick: (id: string) => void;
   onEdit: (lead: LeadRow) => void;
   onDelete: (lead: LeadRow) => void;
 }
 
 const getLeadRowId = (lead: LeadRow) => lead.id;
-const waWebUrl = (phone: string) => `https://web.whatsapp.com/send?phone=${phone}`;
-const sourceNames = (refs?: SourceRef[]) => (refs ?? []).map((r) => r.name || r.jid).join(', ');
+const NEWEST_FIRST = { field: 'imported_at', dir: 'desc' } as const;
 
-/** Names from a community/group provenance list, as chips (or an em dash). */
-function SourceChips({ refs }: Readonly<{ refs?: SourceRef[] }>) {
-  if (!refs || refs.length === 0) {
-    return <span>—</span>;
-  }
-  return (
-    <Stack direction="row" spacing={0.5} useFlexGap component="span" sx={{
-      flexWrap: "wrap"
-    }}>
-      {refs.map((r) => (
-        <Chip key={r.jid} size="small" variant="outlined" label={r.name || r.jid} />
-      ))}
-    </Stack>
-  );
-}
-
-const renderPhone = (lead: LeadRow) => (
-  <Link
-    href={waWebUrl(lead.phone)}
-    target="_blank"
-    rel="noopener"
-    underline="hover"
-    sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: 'success.dark', fontWeight: 600 }}
-  >
-    <WhatsAppIcon sx={{ fontSize: 16, color: 'success.main' }} />
-    +{lead.phone}
-  </Link>
-);
-
-const renderCommunities = (lead: LeadRow) => <SourceChips refs={lead.source_communities} />;
-const renderGroups = (lead: LeadRow) => <SourceChips refs={lead.source_groups} />;
-
-/** WhatsApp user leads on @duncit/table — search/sort/paging stay server-side (waUserLeads). */
+/** WhatsApp leads on @duncit/table: search, sorting, column filters, paging and ticks stay server-side (waUserLeads). */
 export default function LeadsTable({
   fetchRows,
   refetchRef,
+  facets,
   toolbarActions,
+  filtered,
+  onSelect,
+  clearRef,
+  onQueryChange,
   onRowClick,
   onEdit,
   onDelete,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const columns = useMemo<DuncitColumn<LeadRow>[]>(
-    () => [
-      { field: 'name', headerName: t('shell.common.name'), type: 'text', flex: 1, minWidth: 160, valueGetter: (lead) => lead.name || '—' },
-      { field: 'phone', headerName: t('shell.common.phone'), type: 'text', minWidth: 170, cellRenderer: renderPhone, valueGetter: (lead) => `+${lead.phone}` },
-      {
-        field: 'source_communities',
-        headerName: t('crm.common.community'),
-        type: 'text',
-        minWidth: 160,
-        cellRenderer: renderCommunities,
-        valueGetter: (lead) => sourceNames(lead.source_communities),
-      },
-      {
-        field: 'source_groups',
-        headerName: t('crm.common.groups'),
-        type: 'text',
-        minWidth: 160,
-        cellRenderer: renderGroups,
-        valueGetter: (lead) => sourceNames(lead.source_groups),
-      },
-      dateColumn<LeadRow>({
-        field: 'imported_at',
-        headerName: t('crm.userLeads.imported'),
-        hide: false,
-      }),
-      actionsColumn<LeadRow>({
-        onEdit,
-        onDelete,
-        edit: { ariaLabel: 'Edit lead' },
-        delete: { ariaLabel: 'Delete lead' },
-      }),
-    ],
-    [onEdit, onDelete],
-  );
+  const columns = useMemo(() => buildLeadColumns(t, { facets, onEdit, onDelete }), [t, facets, onEdit, onDelete]);
+  const selection = useMemo(() => ({ onChange: onSelect, clearRef }), [onSelect, clearRef]);
 
   return (
     <DuncitTable<LeadRow>
@@ -121,10 +49,12 @@ export default function LeadsTable({
       fetchRows={fetchRows}
       getRowId={getLeadRowId}
       onRowClick={(lead) => onRowClick(lead.id)}
+      selection={selection}
+      onQueryChange={onQueryChange}
       toolbarActions={toolbarActions}
-      emptyText='No WhatsApp leads yet. Add one with "New", or "Import" an Excel/CSV.'
-      defaultSort={{ field: 'imported_at', dir: 'desc' }}
-      searchPlaceholder="Search by name or phone…"
+      emptyText={filtered ? t('crmWaLeads.table.emptyFiltered') : t('crmWaLeads.table.empty')}
+      defaultSort={NEWEST_FIRST}
+      searchPlaceholder={t('crmWaLeads.table.search')}
       refetchRef={refetchRef}
     />
   );

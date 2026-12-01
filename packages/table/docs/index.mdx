@@ -580,6 +580,26 @@ an anchor held inside one would be gone before the second click of the range arr
 anchor moves on a range too; leaving it pinned would make a second Shift-click re-sweep from
 the original row and untick what the first one just took.
 
+### Ticks, a row range or everything — `useRowSelection`
+
+A bulk action that has to reach past one page keeps all three choices in one hook. Wire
+`onSelect` and `clearRef` into `selection`, and keep the latest `onQueryChange` snapshot:
+
+```tsx
+const [snapshot, setSnapshot] = useState<TableQuerySnapshot>(NO_QUERY);
+const setQuery = useMemo(() => leadsSetQuery(snapshot.query, scope), [snapshot.query, scope]);
+const picked = useRowSelection({ setQuery, snapshot, getRowId });
+
+picked.selectAll();                    // every row the view matches
+picked.selectRows({ from: 51, to: 400 }); // rows of the view, in the order it shows
+// picked.ids | picked.all | picked.range, and picked.count for the confirm
+```
+
+"Every row" is dropped when the set changes; a row range also when the order changes; ticking
+a row replaces either. `rowsQuery` is the set plus its sort, which is what the server needs to
+find rows From – To. The server must resolve and re-count them: the count here is what the
+person confirmed, not proof of what is still there.
+
 ## Acting on rows the grid does not have
 
 `selection` can only ever hand back rows the grid HAS — one page. "Delete every row matching

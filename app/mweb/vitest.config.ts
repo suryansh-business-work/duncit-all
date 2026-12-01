@@ -24,7 +24,8 @@ export default defineConfig({
       // lcov is what SonarQube reads (sonar.javascript.lcov.reportPaths).
       reporter: ['text-summary', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['src/**/*.{ts,tsx}'],
+      // The service worker is the one script outside src that carries logic.
+      include: ['src/**/*.{ts,tsx}', 'public/sw.js'],
       exclude: ['src/**/*.d.ts', 'src/vite-env.d.ts'],
     },
     environment: 'jsdom',

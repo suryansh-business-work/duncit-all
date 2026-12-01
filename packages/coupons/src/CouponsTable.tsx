@@ -18,8 +18,9 @@ interface Props {
   fetchRows: TableFetch<CouponRow>;
   refetchRef: MutableRefObject<(() => void) | null>;
   toolbarActions?: ReactNode;
-  onEdit: (c: CouponRow) => void;
-  onDelete: (c: CouponRow) => void;
+  /** Left out together for a seat that may only read: the row then has no actions. */
+  onEdit?: (c: CouponRow) => void;
+  onDelete?: (c: CouponRow) => void;
   /** Opens the coupon's detail page. Omitted where there is none to open —
    * Admin renders this table inside a pod, which has no coupons route. */
   onRowClick?: (c: CouponRow) => void;
@@ -132,16 +133,20 @@ export default function CouponsTable({
       { field: 'used_count', headerName: t('shell.coupons.colUsed'), type: 'number', width: 100, valueGetter: usedValue },
       activeChipColumn<CouponRow>(),
       dateColumn<CouponRow>({ formatDate: localeDate }),
-      actionsColumn<CouponRow>({
-        onEdit,
-        onDelete,
-        edit: { ariaLabel: t('shell.coupons.editAria') },
-        delete: {
-          ariaLabel: t('shell.coupons.deleteAria'),
-          color: 'default',
-          icon: <DeleteOutlineIcon fontSize="small" />,
-        },
-      }),
+      ...(onEdit && onDelete
+        ? [
+            actionsColumn<CouponRow>({
+              onEdit,
+              onDelete,
+              edit: { ariaLabel: t('shell.coupons.editAria') },
+              delete: {
+                ariaLabel: t('shell.coupons.deleteAria'),
+                color: 'default',
+                icon: <DeleteOutlineIcon fontSize="small" />,
+              },
+            }),
+          ]
+        : []),
     ];
   }, [onEdit, onDelete, t]);
 

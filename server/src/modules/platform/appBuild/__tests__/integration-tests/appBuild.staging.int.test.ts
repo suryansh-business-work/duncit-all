@@ -168,8 +168,8 @@ describe('store push history on a row', () => {
     });
     const { rows } = await appBuildService.table('ANDROID');
     expect(rows[0].play_releases).toEqual([
-      { track: 'INTERNAL', status: 'RELEASED', version_code: '77', error: '', by: 'ops', log: ['signed in'], started_at: started.toISOString(), finished_at: finished.toISOString() },
-      { track: 'PRODUCTION', status: 'PUSHING', version_code: '', error: '', by: '', log: [], started_at: started.toISOString(), finished_at: null },
+      { track: 'INTERNAL', status: 'RELEASED', version_code: '77', rollout_pct: null, draft: false, distribution: '', organizations: [], release_notes: '', release_state: 'TESTING', error: '', by: 'ops', log: ['signed in'], started_at: started.toISOString(), finished_at: finished.toISOString() },
+      { track: 'PRODUCTION', status: 'PUSHING', version_code: '', rollout_pct: null, draft: false, distribution: '', organizations: [], release_notes: '', release_state: 'UPLOADING', error: '', by: '', log: [], started_at: started.toISOString(), finished_at: null },
     ]);
     expect(rows[0].app_store_releases[0]).toMatchObject({ track: 'TESTFLIGHT', step: 'DONE', stage: 'Done', asc_build_id: 'b1', version_id: 'v1', by: 'ops', finished_at: finished.toISOString() });
     expect(rows[0].app_store_releases[1]).toMatchObject({ track: 'APP_STORE', step: 'UPLOAD', stage: '', asc_build_id: '', finished_at: null });
@@ -181,9 +181,9 @@ describe('store pushes', () => {
     const doc = await AppBuildModel.create({ build_no: 'DUN-BLD-9', platform: 'ANDROID', status: 'SUCCESS', version: '1' });
     (pushBuildToPlayStore as jest.Mock).mockResolvedValue(doc);
     await appBuildService.pushToPlayStore(doc.id, 'INTERNAL', { id: 'u1', email: 'ops@example.com' } as never);
-    expect(pushBuildToPlayStore).toHaveBeenLastCalledWith(doc.id, 'INTERNAL', 'ops@example.com');
+    expect(pushBuildToPlayStore).toHaveBeenLastCalledWith(doc.id, 'INTERNAL', 'ops@example.com', {});
     await appBuildService.pushToPlayStore(doc.id, 'INTERNAL', { id: 'u1' } as never);
-    expect(pushBuildToPlayStore).toHaveBeenLastCalledWith(doc.id, 'INTERNAL', 'u1');
+    expect(pushBuildToPlayStore).toHaveBeenLastCalledWith(doc.id, 'INTERNAL', 'u1', {});
   });
 });
 

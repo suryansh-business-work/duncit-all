@@ -3,6 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderWithProviders } from '../testkit';
 import { mutation, ops, resetOps } from '../mocks/ops';
 import { appBuild, appStoreRelease, playRelease } from '../mocks/app-builds.mock';
+import { preflight } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -81,31 +82,35 @@ describe('App builds table', () => {
 });
 
 describe('Store push cells', () => {
-  it('pushes to Google Play after confirming, and marks the destructive production track', async () => {
-    ops.confirm.mockResolvedValue(true);
+  it('opens the release check for the build and track pressed, and pushes only from there', async () => {
+    ops.q.ReleasePreflight = { data: { releasePreflight: preflight({ target: 'PLAY_INTERNAL' }) } };
     const row = await mount();
-    fireEvent.click(within(row).getByTestId('app-builds-play-production-push'));
-    await waitFor(() => expect(ops.confirm).toHaveBeenCalled());
-    expect(ops.confirm.mock.calls[0][0]).toMatchObject({ destructive: true, title: expect.stringContaining('duncit-2.4.0.apk') });
-    await waitFor(() =>
-      expect(mutation('PushAppBuildToPlayStore')).toHaveBeenCalledWith({
-        variables: { id: 'b1', track: 'PRODUCTION' },
-      }),
-    );
-    expect(ops.notifySuccess).toHaveBeenCalled();
+    fireEvent.click(within(row).getByTestId('app-builds-play-internal-push'));
+    const dialog = await screen.findByTestId('release-dialog');
+    expect(mutation('PushAppBuildToPlayStore')).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByTestId('release-confirm'));
+    await waitFor(() => expect(mutation('PushAppBuildToPlayStore')).toHaveBeenCalled());
+    expect(mutation('PushAppBuildToPlayStore').mock.calls[0][0].variables).toMatchObject({ id: 'b1', track: 'INTERNAL' });
+    await waitFor(() => expect(screen.queryByTestId('release-dialog')).not.toBeInTheDocument());
   });
 
-  it('does not push when the confirmation is declined, and reports a failed push', async () => {
-    ops.confirm.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
-    const row = await mount();
-    const internal = within(row).getByTestId('app-builds-play-internal-push');
-    fireEvent.click(internal);
-    await waitFor(() => expect(ops.confirm).toHaveBeenCalledTimes(1));
-    expect(mutation('PushAppBuildToPlayStore')).not.toHaveBeenCalled();
-    expect(ops.confirm.mock.calls[0][0].destructive).toBe(false);
-    mutation('PushAppBuildToPlayStore').mockRejectedValueOnce(new Error('quota'));
-    fireEvent.click(internal);
-    await waitFor(() => expect(ops.notifyError).toHaveBeenCalled());
+  it('opens the release check for an iOS track too, and closes without pushing', async () => {
+    ops.q.ReleasePreflight = { data: { releasePreflight: preflight({ target: 'TESTFLIGHT', store: 'APP_STORE' }) } };
+    ops.tableRows = [
+      appBuild({
+        id: 'i2',
+        platform: 'IOS',
+        build_number: '50',
+        build_name: 'duncit-2.4.0.ipa',
+        artifacts: [{ kind: 'IPA', name: 'a.ipa', url: 'https://files.example.test/a.ipa', file_id: 'f', size_mb: 80, error: '' }],
+      }),
+    ];
+    const row = await mount('IOS', 'duncit-2.4.0.ipa');
+    fireEvent.click(within(row).getByTestId('app-builds-app-store-testflight-push'));
+    const dialog = await screen.findByTestId('release-dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByTestId('release-dialog')).not.toBeInTheDocument());
+    expect(mutation('PushAppBuildToAppStore')).not.toHaveBeenCalled();
   });
 
   it('shows pushed, pushing and failed tracks and opens the failure log', async () => {

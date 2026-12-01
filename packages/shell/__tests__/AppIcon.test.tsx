@@ -8,6 +8,18 @@ describe('AppIcon', () => {
     expect(screen.getByTestId('DashboardIcon')).toBeInTheDocument();
   });
 
+  it.each([
+    ['instagram', 'InstagramIcon'],
+    ['facebook', 'FacebookIcon'],
+    ['threads', 'AlternateEmailIcon'],
+    ['youtube', 'YouTubeIcon'],
+    ['linkedin', 'LinkedInIcon'],
+    ['x', 'XIcon'],
+  ])('draws the mark of %s', (name, testId) => {
+    render(<AppIcon name={name} />);
+    expect(screen.getByTestId(testId)).toBeInTheDocument();
+  });
+
   it('falls back to the neutral glyph for an unknown name', () => {
     render(<AppIcon name="totally-unknown" />);
     expect(screen.getByTestId('WidgetsIcon')).toBeInTheDocument();

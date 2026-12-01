@@ -17,6 +17,8 @@ export interface HomeStatusViewerSlide {
   linkUrl?: string;
   /** True when linkUrl is an in-app path; false leaves the app. */
   linkInternal?: boolean;
+  /** The campaign the slide belongs to, when one shows it. */
+  campaignId?: string;
 }
 
 export interface HomeStatusViewerItem {
@@ -57,6 +59,8 @@ export interface HomeStatusViewerProps {
   onToggleLike?: (slideId: string) => void;
   /** Record that a slide was shown so its ring greys (Bug 2). */
   onRecordView?: (slideId: string) => void;
+  /** The shown slide's "See more" was followed (the pinned Duncit group). */
+  onOpenLink?: (slide: HomeStatusViewerSlide) => void;
   /** Slide to open on. A per-story rail (a member's profile) opens the tapped
    * story; author rails open at the start. */
   startIndex?: number;

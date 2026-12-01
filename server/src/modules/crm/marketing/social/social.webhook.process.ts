@@ -4,6 +4,7 @@ import { READERS } from './providers';
 import { participantProfile } from './providers/meta.messaging';
 import { analyzePendingComments } from './social.ai';
 import { autoReplyToComment, autoReplyToDm } from './social.autoReply';
+import { scorePendingChats } from './social.chat.score';
 import { SocialConversationModel } from './social.conversation.model';
 import { socialCredentials } from './social.credentials';
 import { linkDmToLeads, recordDm } from './social.dm.ingest';
@@ -128,6 +129,7 @@ async function triage(): Promise<void> {
   triaging = true;
   try {
     await analyzePendingComments();
+    await scorePendingChats();
   } finally {
     triaging = false;
   }
@@ -174,7 +176,7 @@ export async function processMetaWebhookOutcome(payload: unknown): Promise<Deliv
     }
   });
   const result = tally(outcomes);
-  if (result.comments > 0 && (await loadSocialSettings()).auto_triage) {
+  if (result.comments + result.dms > 0 && (await loadSocialSettings()).auto_triage) {
     triage().catch((error: unknown) => logs.server.error(COMPONENT, 'triage', { error }));
   }
   return result;

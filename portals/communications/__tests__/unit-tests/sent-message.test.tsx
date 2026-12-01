@@ -143,6 +143,32 @@ describe('SentMessage', () => {
     expect(container.textContent).toContain('Per person');
   });
 
+  it('can be shown before it goes out, under its own heading and with its links filled', async () => {
+    const withButton = {
+      ...template,
+      buttons: ['Open'],
+      cta_buttons: [
+        { __typename: 'AisensyTemplateButton', type: 'URL', text: 'Open', url: 'https://duncit.com/{{3}}', url_param: 3 },
+      ],
+    };
+    const { container } = renderWithProviders(
+      <SentMessage
+        campaignName="pod_reminder_live"
+        params={['Meera', 'Court 2']}
+        buttons={[{ index: 0, value: 'pods' }]}
+        title="The message"
+        hint="As it would go out now"
+      />,
+      { mocks: [catalogue({ templates: [withButton] })] }
+    );
+    await flush();
+
+    expect(container.textContent).toContain('The message');
+    expect(container.textContent).toContain('As it would go out now');
+    expect(container.textContent).toContain('https://duncit.com/pods');
+    expect(container.textContent).not.toContain('The message that went out');
+  });
+
   it('says the wording is unavailable when AiSensy has no template for the campaign', async () => {
     const { container } = renderWithProviders(
       <SentMessage campaignName="deleted_campaign" params={['Meera']} />,

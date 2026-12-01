@@ -57,7 +57,7 @@ execute/pipeline.ts
 
 | Folder | What |
 |---|---|
-| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, mail-preference reports, store occasions and lookups; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach) |
+| `catalog/` | `categories.ts` (every typeDefs module → category; typed against the module list, so a new module must be filed or the server does not compile), `endpoints.ts` (connectors), `build.ts` (field → tool), `denylist.ts`, `sensitivity.ts`, `risk.ts`, `json-schema.ts`, `meta-params.ts`, `limits.ts` (the few arguments allowed past the input limits — see Validation), `visibility.ts`, `console.service.ts`, `self-service.ts` (a member's own reads filed under a console — wallet, payments, coins, account health — are also offered under `account`, so the member app reaches them; the tool keeps its name and category; and `CONSOLE_SHARED_FIELDS`: operations a console's own screens send from another console's module — the Marketing console's app popups, notifications, status page, live ads and ad approvals, store occasions and lookups; the Loyalty console's coupons; the Uploads console's Upload Settings, Media Organizer and upload operations — are also listed on that console's connector, so an agent there can do everything the console does. `portal-parity.unit.test.ts` reads every operation the console source sends and fails on one its connector cannot reach), `connector-shared.ts` (`CONNECTOR_SHARED_FIELDS`: the same for every other console, keyed by connector so a category the member and partner apps also serve is never widened; a tool lent this way carries `alsoOn`; the member app is lent what mWeb and the native app send, less `APP_PERSON_ONLY` — paying, gift card codes, identity documents, leaving Duncit, the assistant's own chat and the app's plumbing), `field-docs.ts` + `docs/*.docs.ts` (what a tool and each argument mean, and the limits the form enforces, where GraphQL cannot say it; merged over the derived schema, so a value the form refuses is refused before anything runs), `input-docs.ts` (the inputs many tools share, described once) |
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
@@ -95,7 +95,7 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 |---|---|
 | `mcp_reason` | Why the call is made (3–500 chars). **Required** for anything that writes. Saved in the activity log. |
 | `mcp_guard` | `block` (default from Settings) refuses arguments that look like injected instructions; `warn` lets them through and flags them. |
-| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…): must be `true`, after the person agreed. |
+| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do): must be `true`, after the person agreed. |
 
 ## Validation — a tool is held to its form's rules
 
@@ -123,13 +123,16 @@ Every call: at most **256 KB** of arguments, **20,000 characters** per string
 | Tool | Exception |
 |---|---|
 | `platform_upload_image_to_imagekit` | `fileBase64` up to **14,000,000 characters** (a file of about 10 MB) in a call of up to 15 MB. Only the base64 alphabet, `=` padding at the end, optionally after `data:<mime>;base64,` — anything else is refused. The injection guard skips it (it is decoded into a file, never kept as text); every other argument of the same call keeps the usual limits and the guard. The schema the model sees carries the real `maxLength`. |
+| `uploads_upload_file` | `file_base64`, the same way. |
+| `uploads_upload_file_chunk` | `chunk_base64`, the same way: one part of a chunked upload. |
 | `mcp_call_tool` (gateway) | Its `arguments` are measured by the tool it calls, which runs the whole pipeline again under its own limits; the call itself is held to 16 MB. So the gateway carries a 10 MB file to the upload tool and still refuses 20,001 characters or 257 KB to every other tool. |
 
 The HTTP body may be 17 MB (`MAX_REQUEST_BYTES`; nginx on the MCP host allows
 25 MB). The bearer token is checked before the body is parsed, so nobody
 without a token gets a body of that size read. A file bigger than about 10 MB,
-or one the AI cannot write out as base64, goes up through an upload link
-(`uploads_create_upload_link`) instead.
+or one the AI cannot write out in one call, is sent in parts
+(`uploads_start_chunked_upload`); an upload link
+(`uploads_create_upload_link`) is the last resort.
 
 ## Rate limits
 
@@ -171,7 +174,46 @@ and accounts, so its tools are not built from this API's schema:
 
 `mcp_whoami`, `mcp_list_tools`, `mcp_search_tools`, `mcp_describe_tool`,
 `mcp_audit_tools`, `mcp_call_tool` (gateway), `mcp_my_usage`, `mcp_self_test`,
-`pods_audit_timings`.
+`pods_audit_timings`, `pods_page_state`.
+
+### A pod's page (`tools/pods/pod-page.*.ts`)
+
+`pods_page_state` is what one pod's details page shows right now, the same on mWeb and in the app. It takes
+`pod_doc_id`, or `club_slug` with `pod_slug` (the two parts of the page link), runs `pod` / `podBySlugs`,
+`podRentals`, `publicRentalSettings`, `publicFeatureFlags` and `chatPreview` (its counts, never a message) as the
+person, and never writes. Listed on the gateway and on every connector that serves the `pods` category, so a
+member can read Pod Rent, whose own tools are filed under `venues`.
+
+| It answers | Live pod (UPCOMING, ONGOING) | Over (PREVIOUS, `is_expired`) |
+|---|---|---|
+| `stats` | `people_in`, `spots_left` (null: no limit) | `joined`, `capacity` and `text` ("Joined — 1 of 15"); never "attended" |
+| `shop`, `rent` | price, stock, deposit, `open` | headed "What was on offer": name and price only |
+| `rent.note` | the cut-off; 0 hours reads "Renting closes when the pod starts" | the same |
+| `chat` | `OPEN` or `BOOK_POD` | `OPEN` for a member, else `POD_ENDED` ("Chat closed when the pod ended") |
+
+Over means past its end (`podLiveEnd`), not merely started. A part that cannot be read is null and named in
+`unavailable`. The words are the apps' own copy, held equal by `pod-page.state.unit.test.ts`. Every connector that
+lists the tool carries `POD_PAGE_RULE`; the `check_pod` and `join_free_pod` prompts use it.
+
+### Pod money (`tools/pods/pod-money.tools.ts`)
+
+Where a pod's money goes, in the five rows every Duncit screen shows: host, venue, club admin, Duncit
+Commission & Fees, Govt Charges (GST). One tool per screen, all read-only. Each runs that screen's own
+query as the person, so permissions, rates and figures are the console's. `pod-money.split.ts` groups
+the waterfall and is the server twin of `buildEarningsSplit` (`packages/utils/src/earnings-split.ts`);
+`pod-money.split.unit.test.ts` holds the two to the same rows, figures and words.
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `pods_money_split` | `podFinanceBreakdown` | Gateway, `finance`, `pods`, `admin`, `regional-club-admin`, `app`, `partners`. One pod: live rates, frozen figures after settlement. The pod's host, its venue owner, or pod and finance staff. |
+| `pods_potential_money_split` | `potentialPodEarnings` | Gateway, `app`, `partners`. The last step of Create a Pod, at the signed-in host's rates; with `min_spots`, at the fewest guests too. |
+| `pods_settlement_money_split` | `podSettlementPreview` | Gateway, `pods`, `admin`, `regional-club-admin`, `app`, `partners`. The Complete Pod preview for a venue bill. The guest roster is never selected. |
+| `pods_risk_money_split` | `podCancellationRisk` | Gateway, `pods`, `admin`, `regional-club-admin`. Today's collections, the shortfall and when the pod would be cancelled. |
+
+GST is the government's and never sits in Duncit's row; a raw waterfall's `duncit_revenue` also holds the
+club admin cut, so it is not the Duncit row. A free pod, or one nothing has been collected on, answers
+`money_split: null` with `no_split_reason`. The connectors that list `pods_money_split` carry the same
+rule (`POD_MONEY_RULE`), and the `explain_pod_money` prompt walks through it.
 
 ### CRM lead quality & research (`tools/crm/`, PRD 31)
 
@@ -216,16 +258,17 @@ The Social Intelligence settings and health (`marketingSocialIntelSettings`, `sa
 
 ### Move leads (`tools/crm/lead-move.tools.ts`)
 
-Marketing › Tools › Move leads as one tool, listed on the gateway, `crm` and `marketing` connectors.
-Allowed for SUPER_ADMIN, CRM_MANAGER and MARKETING_MANAGER (checked by the resolver).
+CRM › Tools › Move leads (portal and app) as two tools, listed on the gateway and the `crm` connector.
+Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 
 | Tool | Runs | Notes |
 |---|---|---|
-| `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason`. Each lead keeps its id and moves in its own transaction with its logs, reminders, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason. |
+| `crm_wa_*` (generated) | `waContacts`, `waAddContactsToLeads`, `waUserLeads`, `waBulkUpdateLeads`, `waPreviewBroadcast`, `waCreateBroadcast`, `waSafety`, `waGatewayLogs`, … | CRM › WhatsApp. `waSendMessage`, `waCreateBroadcast`, `waSetBroadcastStatus`, `waSaveSafety`, `waAddContactsToLeads`, `waBulkUpdateLeads` and `waStartAiTagging` need `mcp_confirm`; `waMessageMedia` is not a tool. The server holds the limits, the opt-outs and the do-not-campaign flag whoever calls. |
+| `list_crm_leads_to_move` | `crmLeadsToMove` | Read-only. The leads of one type to pick from: `from`, `search` (name, city, phone, email), `sort` (NEWEST / OLDEST / NAME / SCORE_DESC / SCORE_ASC), `page`, `page_size` (up to 100). No contact details; each lead has its CRM page as `open_url`. |
+| `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason` (300 characters); refused by field in the form's own words, with the API's own limits (`MOVE_LIMITS`). Each lead keeps its id and moves in its own transaction with its logs, reminders, audience lists, campaign messages, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason, and `open_url` for every lead that did not fail. |
 
-Leads to pick from: `crm_crm_leads_to_move` (`crmLeadsToMove`, one type, no contact details) or
-`search_crm_leads` for CRM staff. Both API fields are also offered on the `marketing` connector
-(`CONSOLE_SHARED_FIELDS`), and the derived `crm_move_crm_leads` needs `mcp_confirm` too.
+The derived `crm_crm_leads_to_move` and `crm_move_crm_leads` (which needs `mcp_confirm` too) stay on the
+`crm` connector. `search_crm_leads` finds leads across types.
 
 ### Uploads (`/uploads/mcp`, derived from GraphQL)
 
@@ -243,7 +286,10 @@ UPLOADS_MANAGER, the backfill SUPER_ADMIN).
 | `uploads_uploads_browse` | `uploadsBrowse` | Folders and files under a `path` (default `/`), `store` IMAGEKIT / VPS, `search`, `limit` up to 500. |
 | `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
 | `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
-| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`). |
+| `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url`, `file_base64`, or `signed_url: true`. Listed on the gateway itself, because a client passes a file only to a tool it sees directly. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
+| `uploads_start_chunked_upload`, `uploads_upload_file_chunk`, `uploads_complete_chunked_upload`, `uploads_cancel_chunked_upload` | `startChunkedUpload`, … | A file in parts, up to 300 MB in 2 hours. Parts in any order; completing twice answers with the same file. |
+| `uploads_upload_session` | `uploadSession` | Your own link or chunked upload: status, missing parts and, once done, the stored file. |
+| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`) for AUTO + PUBLIC; choosing a store or PRIVATE needs the write roles. |
 | `uploads_import_upload_from_url` | `importUploadFromUrl` | The server fetches a public https file (SSRF-safe) and stores it. |
 | `uploads_delete_uploaded_file` | `deleteUploadedFile` | Destructive: needs `reason` and `mcp_confirm`. |
 | `uploads_rescan_uploaded_file` | `rescanUploadedFile` | Runs the AI image scan again. |
@@ -258,12 +304,72 @@ Media Organizer (`platform_media_organizer_runs`, `platform_media_organizer_file
 `platform_import_remote_media_to_imagekit`, `platform_start_video_compression`,
 `platform_video_compression_job`).
 
-Putting a file up: a public https file → `uploads_import_upload_from_url`; base64 the AI really holds →
-`platform_upload_image_to_imagekit` (up to about 10 MB, see Input limits); anything bigger, or a file the
-AI cannot write out (a chat model rarely manages more than ~15 KB of base64 in one call) →
-`uploads_create_upload_link`. Files over ImageKit's 20 MiB go to the VPS store by themselves (`fileId`
-`vps:…`, `thumbnailUrl` null). The gateway and the `uploads`, `admin` and `tech` connector instructions
-carry the same guidance (`UPLOADS_RULE`).
+Putting a file up: `uploads_upload_file` first. An upload link asks the client to POST to
+server.duncit.com, and a chat's own sandbox usually has no internet (30 Nov 2026: ChatGPT was handed a
+valid link and no request ever reached nginx), so it is the last resort. `storage` is AUTO (ImageKit up
+to 20 MiB, the VPS above), VPS (always) or IMAGEKIT; `visibility` is PUBLIC or PRIVATE. Every managed
+upload is checked against its real bytes (`upload/fileSignature.ts`), de-duplicated by sha-256 and
+recorded before it is answered (`uploadedFile/uploadedFile.store.ts`), and answers `public_url`, the
+permanent address. `uploadFileContent` and `uploadedFileAccessLink` (a signed link to a private file) are
+not tools of their own (`denylist.ts`). The gateway and the `uploads`, `admin` and `tech` connector
+instructions carry the same guidance (`UPLOADS_RULE`).
+
+### Commission offers (Loyalty, derived from GraphQL)
+
+Campaigns that lower or remove Duncit's own charges on the next pods of chosen hosts and venues
+(Loyalty › Commission Offers). Module `commissionOfferAdminTypeDefs` is the `loyalty` category; what a
+host or venue owner reads about their own (`commissionOfferTypeDefs`) is `pods`, also under `account`.
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `loyalty_commission_offers_table`, `loyalty_commission_offer` | `commissionOffersTable`, `commissionOffer` | The campaigns. |
+| `loyalty_create_commission_offer` | `createCommissionOffer` | Saves a draft; nobody is told. |
+| `loyalty_update_commission_offer` | `updateCommissionOffer` | Needs `mcp_confirm`. Once published, the discount, charges and start are fixed. |
+| `loyalty_commission_offer_candidates`, `loyalty_commission_offer_groups` | `commissionOfferCandidates`, `commissionOfferGroups` | Who can be added: by name, email, phone or city; ready-made groups; saved audience lists. |
+| `loyalty_commission_offer_add_preview` | `commissionOfferAddPreview` | Who an add would reach, without adding: matched, already on it, new hosts and venues, and whether they would be messaged at once. |
+| `loyalty_add_commission_offer_members` | `addCommissionOfferMembers` | Needs `mcp_confirm`; reaches outside (a published offer messages them at once). |
+| `loyalty_set_commission_offer_status` | `setCommissionOfferStatus` | Needs `mcp_confirm`; reaches outside (publishing messages every member). |
+| `loyalty_resend_commission_offer_messages` | `resendCommissionOfferMessages` | Needs `mcp_confirm`; reaches outside. |
+| `loyalty_remove_commission_offer_member`, `loyalty_delete_commission_offer` | `removeCommissionOfferMember`, `deleteCommissionOffer` | Destructive. Only a draft can be deleted. |
+| `loyalty_commission_offer_stats`, `loyalty_commission_offer_members_table`, `loyalty_commission_offer_usages_table` | `commissionOfferStats`, … | What Duncit did not earn, who used it, who is free, every pod on an offer. |
+| `pods_my_commission_offers` | `myCommissionOffers` | The caller's own, as a host or a venue owner. |
+
+The gateway and `loyalty` instructions carry `COMMISSION_OFFERS_RULE`, and the gateway, `app`, `partners`
+and `pods` carry `HOST_OFFERS_RULE` (a host's own offers apply on their own). The `give_commission_offer`
+prompt walks an agent through a campaign and `commission_offer_report` reads what one has done. Every
+argument is described and limited in `docs/commission-offers.docs.ts`, from the validator's own
+`OFFER_LIMITS` and the tables' own column lists.
+
+### OpenAI models (derived from GraphQL)
+
+Tech › Environment › OpenAI › Models. Module `openAiModelTypeDefs` is the `ai` category, also listed on
+`tech` (`connector-shared.ts`): `ai_open_ai_model_catalog`, `ai_open_ai_models_table`,
+`ai_open_ai_model_options`, `ai_sync_open_ai_models`, `ai_update_open_ai_model_limits`, and — all three
+needing `mcp_confirm` — `ai_set_open_ai_default_model`, `ai_set_open_ai_model_effort`,
+`ai_set_open_ai_model_enabled`. The gateway, `tech` and `ai` instructions carry `OPENAI_MODELS_RULE`.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `ai_open_ai_model_catalog` | `openAiModelCatalog` | Each kind's default and what it runs on now, the cost marks, when models and prices were last read and which source failed. Reads OpenAI again first when the list is older than an hour. |
+| `ai_open_ai_models_table` | `openAiModelsTable` | Every model the key can call, with switch, efforts, live USD price, warnings, shutdown date and replacement. |
+| `ai_open_ai_model_options` | `openAiModelOptions` | What a picker of one kind offers, and the default it starts on. Also on `intel` and `tech`, whose screens use the shared picker (`packages/shell/src/ai-models`). |
+| `ai_sync_open_ai_models` | `syncOpenAiModels` | Outward: reads OpenAI and the public price sources. Switches, efforts and defaults never change. |
+| `ai_set_open_ai_default_model`, `ai_set_open_ai_model_enabled`, `ai_set_open_ai_model_effort` | same names | Confirmed: they change what every AI feature runs on and what OpenAI bills. SUPER_ADMIN and TECH_MANAGER, checked by the resolver. |
+| `ai_update_open_ai_model_limits` | `updateOpenAiModelLimits` | When a model counts as high cost and how early a shutdown is warned about. |
+| `ai_intel_open_ai_models` | `intelOpenAiModels` | Deprecated, kept for older consoles: use `ai_open_ai_model_options`. |
+
+Argument texts are the GraphQL descriptions (`openaiModels.schema.ts`, `intel.schema.ts`,
+`prompt.schema.ts`, `askDuncitAdmin.schema.ts`), so the console, the API and MCP say the same. The gateway
+and `intel` instructions carry `INTEL_MODELS_RULE` (how an agent picks the model and effort of a question).
+The `review_openai_models` prompt reviews defaults, costs and closing dates and changes one thing at a time,
+each after a yes. Held by `openai-models-tools.unit.test.ts`.
+
+### Duncit Intel (`/intel/mcp`)
+
+The connector serves no category: Intel's operations are filed under `ai` and lent to it one by one, so
+an Intel user never gets the AI console's other tools. Approving what Intel proposed
+(`intelDecideApproval`) is not a tool; a person does it in Intel. The same holds for Ask Duncit
+(`decideAskDuncitAction`).
 
 ### Venue-offer pricing switches (derived from GraphQL)
 
@@ -284,6 +390,55 @@ The input `VenuePricingInclusionInput` writes each field that is sent — `true`
 `false` (on top) or `null` (follow the next level) — and leaves an omitted one unchanged; an input
 with neither is refused (`BAD_USER_INPUT`). `venueOfferQuote` takes an optional `host_user_id` (the
 caller, or any host for pod staff) so a preview is priced with that host's switches.
+
+### Direct messages (derived, `marketing` connector)
+
+Every operation of Marketing › Direct Messages is a derived tool with the console's own checks (roles
+SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; deleting and exporting SUPER_ADMIN and
+MARKETING_MANAGER — `social.chat.resolver.ts`). `SOCIAL_CHATS_RULE` tells an agent how to use them.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_chat_channels` | `socialChatChannels` | Every network: supported by its API, enabled (a connected account that may message), what a chat can carry, unread and open. |
+| `marketing_social_conversations_table`, `marketing_social_conversation` | `socialConversationsTable`, `socialConversation` | Now with `chat_score`, `chat_label`, the place, files, tracked links and deleted state of each message; filter by `platform`, `chat_label`, `chat_score`, `unread_count`. |
+| `marketing_send_social_chat_message` | `sendSocialChatMessage` | Words, a file from the Duncit media store or a place. Confirmed: it reaches a real person as the brand. Meta's window, the network's file rules and the messaging permission are checked on the server. |
+| `marketing_delete_social_message` | `deleteSocialMessage` | Destructive, confirmed; X only (`NOT_SUPPORTED` elsewhere). |
+| `marketing_score_social_conversation` | `scoreSocialConversation` | The AI reads a chat again. |
+| `marketing_create_social_chat_summary`, `marketing_social_chat_summaries` | `createSocialChatSummary`, `socialChatSummaries` | An AI review of a day or any dates, kept; `period` CUSTOM needs `from` and `to` as yyyy-MM-dd. |
+| `marketing_export_social_chats` | `exportSocialChats` | CSV, JSON or TXT of people's private messages. Confirmed, and logged with who took it; a file over the result limit is cut, so narrow the dates. |
+| `marketing_social_chat_link_insights` | `socialChatLinkInsights` | Who opened the tracked links of one message. |
+| `marketing_social_chat_history`, `marketing_social_chat_history_thread` | `socialChatHistory`, `socialChatHistoryThread` | The Chats tab of a lead or user; also listed on the `crm` and `admin` connectors (`CONNECTOR_SHARED_FIELDS`). A lead needs SUPER_ADMIN or CRM_MANAGER, a user the user page's roles and place scope. |
+| `marketing_update_social_settings` | `updateSocialSettings` | Takes `x_direct_messages` (optional; omitted keeps it). |
+
+The `review_social_chats` prompt reviews a period with them and sends nothing.
+
+### Campaigns (derived, `marketing` connector)
+
+Every operation of Marketing › Campaigns is a derived tool that runs the console's own resolver, so
+the roles, the audience rules, the limits and the launch checks are the same
+(`modules/crm/marketing/campaigns/campaign.access.ts`): email and app campaigns SUPER_ADMIN, CITY_ADMIN,
+MARKETING_MANAGER; WhatsApp also COMMUNICATIONS_MANAGER; social also MARKETING_EDITOR, whose posts wait
+for a manager; a list of CRM leads also a seat that works with leads. `CAMPAIGNS_RULE` tells an agent
+how to run one, and the arguments are documented in `catalog/docs/campaigns*.docs.ts` from the same
+limits the server checks (`campaign.limits.ts`).
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_campaign_audience_check` | `campaignAudienceCheck` | Who a channel reaches in an audience, who it leaves out and why, before anything is sent. |
+| `marketing_save_email_campaign`, `marketing_preview_email_campaign`, `marketing_email_campaign_variables`, `marketing_send_email_campaign_test` | `saveEmailCampaign`, `previewEmailCampaign`, `emailCampaignVariables`, `sendEmailCampaignTest` | MJML, rich text or plain text. Saving and the test are confirmed. |
+| `marketing_save_whatsapp_campaign`, `marketing_whatsapp_estimate`, `marketing_whatsapp_wallet`, `marketing_send_whatsapp_campaign_test`, `marketing_sync_whatsapp_campaign` | `saveWhatsappCampaign`, `whatsappEstimate`, `whatsappWallet`, `sendWhatsappCampaignTest`, `syncWhatsappCampaign` | On a live AiSensy campaign whose template Meta approved; never started when the wallet cannot pay for it and the settings say so. |
+| `marketing_whatsapp_rates`, `marketing_whatsapp_observed_rates`, `marketing_update_whatsapp_rates`, `marketing_apply_observed_whatsapp_rates` | `whatsappRates`, `whatsappObservedRates`, `updateWhatsappRates`, `applyObservedWhatsappRates` | What messages cost; changing it is confirmed. |
+| `communications_aisensy_*`, `communications_create_aisensy_template`, `communications_create_aisensy_campaign` | `aisensyCampaigns`, `aisensyTemplates`, … | Filed under Communications and lent to this connector (`CONSOLE_SHARED_FIELDS`), because the campaign wizard uses them. |
+| `marketing_save_app_campaign`, `marketing_send_app_campaign_test` | `saveAppCampaign`, `sendAppCampaignTest` | Notification, popup or status, for people with a Duncit account. |
+| `marketing_save_social_campaign`, `marketing_social_campaign_networks`, `marketing_social_campaign_insights`, `marketing_refresh_social_campaign_insights` | `saveSocialCampaign`, `socialCampaignNetworks`, `socialCampaignInsights`, `refreshSocialCampaignInsights` | Organic posts on six networks; a figure a network withholds comes with its reason, never as 0. |
+| `marketing_launch_campaign`, `marketing_pause_campaign`, `marketing_resume_campaign`, `marketing_cancel_campaign`, `marketing_end_campaign`, `marketing_retry_campaign`, `marketing_delete_campaign` | `launchCampaign`, … | Only what the campaign's `actions` allow. Starting, resuming, trying again, ending and deleting are confirmed. |
+| `marketing_campaigns_table`, `marketing_campaign_detail`, `marketing_campaign_recipients_table`, `marketing_campaign_recipient`, `marketing_campaign_dashboard`, `marketing_campaign_settings` | `campaignsTable`, … | A lead's address is masked unless the caller may read the CRM. The CSV is not a tool. |
+| `marketing_user_campaigns`, `marketing_user_campaign_summary`, `marketing_user_campaign_events` | `userCampaigns`, … | Also on the `admin` connector. |
+| `marketing_lead_campaigns`, `marketing_lead_campaign_summary`, `marketing_lead_campaign_events` | `leadCampaigns`, … | Also on the `crm` connector. |
+
+The `run_campaign`, `campaign_report` and `what_somebody_was_sent` prompts walk an agent through them.
+`recordAppCampaignEvent` (a member's own app reporting an open or a click) and
+`campaignRecipientsCsv` are kept out of MCP on purpose (`catalog/denylist.ts`).
 
 ### Social post pictures (`tools/marketing/`)
 
@@ -325,9 +480,9 @@ The `review_social_creatives` prompt scores each creative on a weighted visual r
 
 ## Prompts (ready-made commands)
 
-`audit_tools`, `list_all_tools`, `audit_pod_timings`, `create_pod`,
+`audit_tools`, `list_all_tools`, `audit_pod_timings`, `explain_pod_money`, `create_pod`,
 `review_free_arrangements`, `find_crm_leads`, `review_lead_quality`, `recalculate_lead_scores`,
-`move_crm_leads`, `join_free_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `find_tool`.
+`move_crm_leads`, `join_free_pod`, `check_pod`, `my_activity`, `run_self_test`, `make_reel`, `export_reel`, `make_banner`, `review_social_creatives`, `review_social_chats`, `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`, `review_openai_models`, `find_tool`.
 
 `make_banner` makes a pod banner for Marketing › Create › Banners. The pod comes from `marketing_pod_banner_target` (a link to its page, its short link or its id; only a published, public pod) or a title search with `marketing_pod_promo_candidates`. Logos, photos, backgrounds and stickers are Media Library images (`marketing_media_assets_table`); an image the person gives as a public https link is copied onto the CDN with `marketing_add_media_asset` (SSRF rules of link previews, PNG/JPEG/WebP/GIF up to 10 MB). The person then picks the designer: a Duncit banner style (`marketing_create_pod_banner`, the server fills the style with the pod's details and the chosen images) or the chat's own layout (`marketing_pod_banner_canvas` for the size, fonts and brand colours, then `marketing_design_pod_banner` with `design_json`, validated field by field and drawn by the server). Neither spends Duncit's AI keys. The answer carries the banner's `image_url` and the pod's `tracking_url`; `marketing_update_pod_banner` / `marketing_update_pod_banner_design` redraw the same banner. Deleting a banner or an image is destructive and needs `mcp_confirm`. The gateway and `marketing` connector instructions carry the same rule (`BANNER_RULE`).
 
@@ -376,3 +531,31 @@ name is a credential. `mcp_audit_tools` lists every skipped field with its reaso
 | `MCP_USAGE_RETENTION_DAYS` | `365` | Activity TTL |
 
 Staging sets both URLs to `https://staging.mcp.duncit.com` (deploy/docker-compose.staging.yml).
+
+## Mobile applications (tech connector)
+
+Duncit (public) and Duncit CRM (organization only) are two applications. Every tool that could mean either takes
+`app` (`DUNCIT` or `CRM`); left out where an older client never sent it, it means Duncit. The rule an agent is
+given is `MOBILE_APPS_RULE` in `server/mcp.server.ts`; `mobile-apps-tools.unit.test.ts` holds the catalog to it, and
+requires every tool of the four modules to describe itself and every parameter (what it is, its format and limits,
+which tool gives the value).
+
+| Tools | For | Needs a person |
+|---|---|---|
+| `tech_mobile_release_readiness` (hand-written, `tools/tech/mobile-release.tool.ts`) | One call: the newest production build of each application and platform, put through the release check for every place it could go. What can go out, and what stops the rest | No, reads |
+| `tech_mobile_apps`, `tech_mobile_app`, `tech_mobile_app_config`, `tech_mobile_distribution` | What each application is, what it depends on (names only, never values) and its private setup | No, reads |
+| `tech_release_preflight`, `tech_latest_release_preflight` | What a release would send and every check on it. Call one before any push and show it to the person | No, reads |
+| `tech_push_app_build_to_play_store`, `tech_push_app_build_to_app_store`, `tech_submit_latest_build_to_store` | Releases. Production needs `confirm` exactly as the preflight gave it; the same `idempotency_key` is the same release | `mcp_confirm` |
+| `tech_change_play_rollout`, `tech_add_test_flight_build_to_group`, `tech_disable_test_flight_public_link` | Staged rollout (Duncit only) and TestFlight groups (internal only for Duncit CRM) | `mcp_confirm` |
+| `tech_update_mobile_distribution`, `tech_check_mobile_visibility` | Organization access. Saving an ID sets up nothing; a person who looked in the store's console confirms it in the portal | `mcp_confirm` (the check does not) |
+| `tech_store_listing`, `tech_update_store_listing`, `tech_app_store_categories` | Store listings per application and platform. The other application's text and images are refused; a demo password is typed in the portal | No |
+| `tech_log_store_rejection`, `tech_set_store_issue_reviewer_message`, `tech_resolve_store_issue`, `tech_store_release_settings`, `tech_update_store_release_settings` | Rejections, the reviewer's own words, and who is told | `mcp_confirm` on the settings |
+| `tech_trigger_app_build`, `tech_generate_ios_signing`, `tech_test_mobile_connection`, `tech_update_app_build_settings` | A CI build, new signing files, a connection test, announcement channels | `mcp_confirm` on the first two |
+| `tech_mobile_release_history`, `tech_test_flight`, `tech_store_releases`, `tech_mobile_app_audit_table` | What was sent, what the stores say, and who did what | No, reads |
+| `tech_mobile_ownership_report`, `tech_apply_mobile_ownership` | The dry run of which old builds are provably Duncit's, and recording exactly those | `mcp_confirm` on apply |
+
+Never tools: `iosSigningBundle`, `crmIosSigningBundle`, `downloadIosSigningFile`, `issueAppBuildCiToken` (credentials);
+`reportAppBuild`, `appBuildUploadAuth` (CI only: an agent could otherwise pass any file off as a checked build);
+`confirmMobileDistribution` (a person's own word that the store's console shows Duncit CRM as private).
+
+Prompts: `mobile_apps_status`, `release_mobile_app`, `handle_store_rejection`, `set_up_crm_distribution`.

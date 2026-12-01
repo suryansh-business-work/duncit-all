@@ -78,6 +78,7 @@ COPY packages/rich-text/package.json ./packages/rich-text/
 COPY packages/category/package.json ./packages/category/
 COPY packages/venue-rentals/package.json ./packages/venue-rentals/
 COPY packages/venue-food/package.json ./packages/venue-food/
+COPY packages/coupons/package.json ./packages/coupons/
 
 # Type-only, but `tsc -b` runs inside the image, so it must be linked at install.
 COPY packages/gql-types/package.json ./packages/gql-types/

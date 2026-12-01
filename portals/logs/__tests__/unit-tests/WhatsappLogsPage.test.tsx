@@ -1,3 +1,4 @@
+import { print } from 'graphql';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -61,13 +62,23 @@ describe('WhatsappLogsPage', () => {
     expect(seen.queryOptions).toEqual({ fetchPolicy: 'cache-first' });
   });
 
+  // Asked for accounts alone, a send to a list of CRM leads would have no name in the log.
+  it('asks for both kinds of list, and which kind each is', () => {
+    const query = print(LOGS_WA_AUDIENCE_LISTS);
+    expect(query).toContain('audienceLists(kinds: [IN_APP, CRM])');
+    expect(query).toMatch(/\bkind\b/);
+  });
+
   it('gives the log no lists until they arrive', () => {
     renderToStaticMarkup(<WhatsappLogsPage />);
     expect(seen.logProps?.audienceLists).toEqual([]);
   });
 
   it('gives the log the lists once they have arrived', () => {
-    const lists = [{ id: 'l1', name: 'Hosts', member_count: 4 }];
+    const lists = [
+      { id: 'l1', name: 'Hosts', kind: 'IN_APP', member_count: 4 },
+      { id: 'l2', name: 'Pune venues', kind: 'CRM', member_count: 40 },
+    ];
     seen.query.data = { audienceLists: lists };
     renderToStaticMarkup(<WhatsappLogsPage />);
     expect(seen.logProps?.audienceLists).toBe(lists);

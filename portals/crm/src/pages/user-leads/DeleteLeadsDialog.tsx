@@ -1,51 +1,70 @@
 import { useMutation } from '@apollo/client/react';
-import {
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-} from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
-import { WA_DELETE_USER_LEADS } from '../tools/whatsapp/whatsappQueries';
+import { Alert, DialogContentText, Stack } from '@mui/material';
+import { ConfirmDialog } from '@duncit/dialogs';
+import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
+import type { WaSelection } from '@duncit/utils';
+import { useWaAction } from '../../components/wa-shared/useWaAction';
+import { WA_DELETE_SELECTED_USER_LEADS, WA_DELETE_USER_LEADS } from '../tools/whatsapp/whatsappQueries';
+
+/** A row range or every matching lead, with how many that is. */
+export interface DeleteRows {
+  selection: WaSelection;
+  count: number;
+}
 
 interface Props {
-  /** Ids to delete; the dialog is open whenever this is non-empty. */
+  /** Ids to delete; the dialog is open whenever this is non-empty, or `rows` is given. */
   ids: readonly string[];
+  rows?: DeleteRows | null;
   onClose: () => void;
   onDeleted: (count: number) => void;
 }
 
 /** Confirm + run a database delete of one or many user leads (MUI, no window.confirm). */
-export default function DeleteLeadsDialog({ ids, onClose, onDeleted }: Readonly<Props>) {
+export default function DeleteLeadsDialog({ ids, rows, onClose, onDeleted }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [del, { loading }] = useMutation<any>(WA_DELETE_USER_LEADS);
-  const count = ids.length;
+  const { run, saving, error, clearError } = useWaAction('WaLeadsDelete');
+  const [del] = useMutation<{ waDeleteUserLeads: number | null }>(WA_DELETE_USER_LEADS);
+  const [delSelected] = useMutation<{ waDeleteSelectedUserLeads: number }>(WA_DELETE_SELECTED_USER_LEADS);
+  const count = rows ? rows.count : ids.length;
 
-  const run = async () => {
-    const res = await del({ variables: { ids: [...ids] } });
-    onDeleted(res.data?.waDeleteUserLeads ?? 0);
+  const close = () => {
+    clearError();
     onClose();
   };
 
-  const noun = count === 1 ? 'this lead' : `these ${count} leads`;
+  const deleted = async (): Promise<number> => {
+    if (rows) {
+      const res = await delSelected({ variables: { selection: rows.selection, expected: rows.count } });
+      return res.data?.waDeleteSelectedUserLeads ?? 0;
+    }
+    const res = await del({ variables: { ids: [...ids] } });
+    return res.data?.waDeleteUserLeads ?? 0;
+  };
+
+  const remove = () =>
+    run('delete', async () => {
+      onDeleted(await deleted());
+      close();
+    });
+
   return (
-    <Dialog open={count > 0} onClose={onClose}>
-      <DialogTitle>Delete {count === 1 ? 'lead' : 'leads'}?</DialogTitle>
-      <DialogContent>
-        <DialogContentText>
-          Permanently delete {noun} from the database. This cannot be undone.
-        </DialogContentText>
-      </DialogContent>
-      <DialogActions>
-        <DuncitButton onClick={onClose} disabled={loading}>
-          {t('shell.common.cancel')}
-        </DuncitButton>
-        <DuncitButton color="error" variant="contained" onClick={run} disabled={loading}>
-          {loading ? 'Deleting…' : t('shell.common.delete')}
-        </DuncitButton>
-      </DialogActions>
-    </Dialog>
+    <ConfirmDialog
+      open={count > 0}
+      destructive
+      title={t('crmWaLeads.remove.title', { count })}
+      message={
+        <Stack spacing={1.5}>
+          <DialogContentText>{t('crmWaLeads.remove.body', { count })}</DialogContentText>
+          {error && <Alert severity="error">{error}</Alert>}
+        </Stack>
+      }
+      confirmLabel={t('shell.common.delete')}
+      busyLabel={t('shell.common.deleting')}
+      loading={saving}
+      onClose={close}
+      onConfirm={() => fireAndForget(remove(), logs.portal.crm, 'WaLeadsDelete', 'delete')}
+    />
   );
 }

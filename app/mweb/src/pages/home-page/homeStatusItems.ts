@@ -197,6 +197,7 @@ export function buildOfficialEntry(
         expiresAt: slide.expiresAt,
         linkUrl: slide.linkUrl,
         linkInternal: slide.linkInternal,
+        campaignId: slide.campaignId,
       })),
     },
   };

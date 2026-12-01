@@ -4,12 +4,16 @@ import { ADS_BUNDLE } from './bundles/ads';
 import { ANALYTICS_BUNDLE } from './bundles/analytics';
 import { AI_BUNDLE } from './bundles/ai';
 import { AI_MONITORING_BUNDLE } from './bundles/ai-monitoring';
+import { CAMPAIGN_HISTORY_BUNDLE } from './bundles/campaign-history';
 import { CAPTCHA_BUNDLE } from './bundles/captcha';
 import { CHALLENGE_BUNDLE } from './bundles/challenge';
 import { CHANGE_REQUEST_BUNDLE } from './bundles/change-request';
 import { CONTENT_REPORT_BUNDLE } from './bundles/content-report';
 import { CRM_BUNDLE } from './bundles/crm';
 import { CRM_APP_BUNDLE } from './bundles/crm-app';
+import { CRM_WA_BUNDLE } from './bundles/crm-wa';
+import { CRM_WA_GEN_BUNDLE } from './bundles/crm-wa-gen';
+import { CRM_WA_LEADS_BUNDLE } from './bundles/crm-wa-leads';
 import { DEVELOPERS_BUNDLE } from './bundles/developers';
 import { ECOMM_PORTAL_BUNDLE } from './bundles/ecomm-portal';
 import { ECOMM_STORE_BUNDLE } from './bundles/ecomm-store';
@@ -69,6 +73,13 @@ import { PRODUCTS_BUNDLE } from './bundles/products';
 import { SHELL_BUNDLE } from './bundles/shell';
 import { STATUS_BUNDLE } from './bundles/status';
 import { MARKETING_BUNDLE } from './bundles/marketing';
+import { MARKETING_AUDIENCE_BUNDLE } from './bundles/marketing-audience';
+import { MARKETING_CAMPAIGNS_BUNDLE } from './bundles/marketing-campaigns';
+import { MARKETING_CAMPAIGNS_APP_BUNDLE } from './bundles/marketing-campaigns-app';
+import { MARKETING_CAMPAIGNS_SOCIAL_BUNDLE } from './bundles/marketing-campaigns-social';
+import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
+import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
+import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
 import { CLUB_FORM_BUNDLE } from './bundles/club-form';
@@ -76,6 +87,7 @@ import { POD_DETAILS_BUNDLE } from './bundles/pod-details';
 import { SUPPORT_BUNDLE } from './bundles/support';
 import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
+import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
 import { WEBSITE_BUNDLE } from './bundles/website';
 import { WEBSITE_APP_BUNDLE } from './bundles/website-app';
 import { WHATSAPP_BUNDLE } from './bundles/whatsapp';
@@ -107,12 +119,16 @@ export {
   ANALYTICS_BUNDLE,
   AI_BUNDLE,
   AI_MONITORING_BUNDLE,
+  CAMPAIGN_HISTORY_BUNDLE,
   CAPTCHA_BUNDLE,
   AD_REQUEST_BUNDLE,
   CHALLENGE_BUNDLE,
   CONTENT_REPORT_BUNDLE,
   CRM_BUNDLE,
   CRM_APP_BUNDLE,
+  CRM_WA_BUNDLE,
+  CRM_WA_GEN_BUNDLE,
+  CRM_WA_LEADS_BUNDLE,
   CHANGE_REQUEST_BUNDLE,
   DEVELOPERS_BUNDLE,
   ECOMM_PORTAL_BUNDLE,
@@ -145,6 +161,13 @@ export {
   SHELL_BUNDLE,
   STATUS_BUNDLE,
   MARKETING_BUNDLE,
+  MARKETING_AUDIENCE_BUNDLE,
+  MARKETING_CAMPAIGNS_BUNDLE,
+  MARKETING_CAMPAIGNS_APP_BUNDLE,
+  MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
+  MARKETING_SOCIAL_GUIDE_BUNDLE,
+  MARKETING_CHATS_BUNDLE,
+  SOCIAL_CHATS_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
   CLUB_FORM_BUNDLE,
@@ -152,6 +175,7 @@ export {
   SUPPORT_BUNDLE,
   TABS_BUNDLE,
   TECH_BUNDLE,
+  TECH_MOBILE_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
   WITHDRAW_BUNDLE,
@@ -247,12 +271,16 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   analytics: ANALYTICS_BUNDLE,
   ai: AI_BUNDLE,
   aiMonitoring: AI_MONITORING_BUNDLE,
+  campaignHistory: CAMPAIGN_HISTORY_BUNDLE,
   captcha: CAPTCHA_BUNDLE,
   challenge: CHALLENGE_BUNDLE,
   changeRequest: CHANGE_REQUEST_BUNDLE,
   contentReport: CONTENT_REPORT_BUNDLE,
   crm: CRM_BUNDLE,
   crmApp: CRM_APP_BUNDLE,
+  crmWa: CRM_WA_BUNDLE,
+  crmWaGen: CRM_WA_GEN_BUNDLE,
+  crmWaLeads: CRM_WA_LEADS_BUNDLE,
   developers: DEVELOPERS_BUNDLE,
   ecommPortal: ECOMM_PORTAL_BUNDLE,
   ecommStore: ECOMM_STORE_BUNDLE,
@@ -312,6 +340,13 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   shell: SHELL_BUNDLE,
   status: STATUS_BUNDLE,
   marketing: MARKETING_BUNDLE,
+  marketingAudience: MARKETING_AUDIENCE_BUNDLE,
+  marketingCampaigns: MARKETING_CAMPAIGNS_BUNDLE,
+  marketingCampaignsApp: MARKETING_CAMPAIGNS_APP_BUNDLE,
+  marketingCampaignsSocial: MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
+  marketingSocialGuide: MARKETING_SOCIAL_GUIDE_BUNDLE,
+  marketingChats: MARKETING_CHATS_BUNDLE,
+  socialChats: SOCIAL_CHATS_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,
   clubForm: CLUB_FORM_BUNDLE,
@@ -319,6 +354,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   support: SUPPORT_BUNDLE,
   tabs: TABS_BUNDLE,
   tech: TECH_BUNDLE,
+  techMobile: TECH_MOBILE_BUNDLE,
   website: WEBSITE_BUNDLE,
   websiteApp: WEBSITE_APP_BUNDLE,
   whatsapp: WHATSAPP_BUNDLE,

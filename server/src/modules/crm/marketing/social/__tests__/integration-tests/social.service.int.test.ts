@@ -295,7 +295,7 @@ describe('connectUrl', () => {
     // No app chosen: the default app's keys, and an empty app in the signed state.
     expect(socialCredentials).toHaveBeenCalledWith('YOUTUBE', '');
     expect(startConnect).toHaveBeenCalledWith('YOUTUBE', USER, 'CALENDAR', '', false);
-    expect(CONNECTORS.YOUTUBE.authorizeUrl).toHaveBeenCalledWith({ creds: CREDS, state: 'signed', challenge: 'pkce', reauth: false });
+    expect(CONNECTORS.YOUTUBE.authorizeUrl).toHaveBeenCalledWith({ creds: CREDS, state: 'signed', challenge: 'pkce', reauth: false, directMessages: false });
   });
 
   it('connects through the app the marketer chose, carrying it in the signed state', async () => {
@@ -324,7 +324,7 @@ describe('connectUrl on a Reconnect', () => {
     m(CONNECTORS.FACEBOOK.authorizeUrl).mockReturnValue('https://facebook/dialog');
     expect(await svc.connectUrl('FACEBOOK', USER, 'ACCOUNTS', null, true)).toBe('https://facebook/dialog');
     expect(startConnect).toHaveBeenCalledWith('FACEBOOK', USER, 'ACCOUNTS', '', true);
-    expect(CONNECTORS.FACEBOOK.authorizeUrl).toHaveBeenCalledWith({ creds: CREDS, state: 'signed', challenge: 'pkce', reauth: true });
+    expect(CONNECTORS.FACEBOOK.authorizeUrl).toHaveBeenCalledWith({ creds: CREDS, state: 'signed', challenge: 'pkce', reauth: true, directMessages: false });
   });
 });
 

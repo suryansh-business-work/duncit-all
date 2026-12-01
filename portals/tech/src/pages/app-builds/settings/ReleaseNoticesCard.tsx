@@ -8,6 +8,7 @@ import { formatDateTime } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import { SLACK_CHANNELS, SLACK_CONFIGURED, type SlackChannel } from '../../../lib/slack-queries';
 import { STORE_RELEASE_SETTINGS, UPDATE_STORE_RELEASE_SETTINGS, type StoreReleaseSettings } from '../releases/queries';
+import type { AppBuildApp } from '../queries';
 import { ReleaseNoticesForm, toSettingsInput, type ReleaseNoticesValues } from './release-notices';
 
 /**
@@ -16,12 +17,13 @@ import { ReleaseNoticesForm, toSettingsInput, type ReleaseNoticesValues } from '
  * still goes out on an install with no bot, and the channel field simply has
  * no list to pick from.
  */
-export default function ReleaseNoticesCard() {
+export default function ReleaseNoticesCard({ app }: Readonly<{ app: AppBuildApp }>) {
   const { t } = useTranslation();
   const configured = useQuery<{ slackConfigured: boolean }>(SLACK_CONFIGURED, { fetchPolicy: 'cache-and-network' });
   const isConfigured = configured.data?.slackConfigured === true;
   const channelsQuery = useQuery<{ slackChannels: SlackChannel[] }>(SLACK_CHANNELS, { skip: !isConfigured });
   const settingsQuery = useQuery<{ storeReleaseSettings: StoreReleaseSettings }>(STORE_RELEASE_SETTINGS, {
+    variables: { app },
     fetchPolicy: 'cache-and-network',
   });
   const [save, saving] = useMutation<any>(UPDATE_STORE_RELEASE_SETTINGS);
@@ -29,20 +31,20 @@ export default function ReleaseNoticesCard() {
   const onSubmit = useCallback(
     async (values: ReleaseNoticesValues) => {
       try {
-        await save({ variables: { input: toSettingsInput(values) } });
+        await save({ variables: { input: toSettingsInput(values), app } });
         notifySuccess(t('tech.appBuilds.saved'));
         await settingsQuery.refetch();
       } catch (err) {
         notifyError(parseApiError(err));
       }
     },
-    [save, settingsQuery, t]
+    [app, save, settingsQuery, t]
   );
 
   const settings = settingsQuery.data?.storeReleaseSettings;
 
   return (
-    <Card sx={{ maxWidth: 640, mt: 2 }} data-testid="release-notices-card">
+    <Card data-testid="release-notices-card">
       <CardContent>
         <Stack spacing={1.5}>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>

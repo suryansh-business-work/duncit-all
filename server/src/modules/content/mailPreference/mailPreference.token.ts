@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { cleanPreferenceRef } from './preferenceChange';
 
 /**
  * The identity an unsubscribe link carries.
@@ -69,9 +70,20 @@ export function verifyMailPreferenceToken(encodedEmail: string, token: string): 
  * sign-in, which is all a CAMPAIGN can offer: a campaign goes out as one HTML
  * body per batch of fifty bcc'd recipients, so there is no per-person link to
  * put in it. Every templated email has a real recipient and gets the real thing.
+ *
+ * `ref` names the campaign or template the link is in, so the change log can say
+ * which message made somebody leave. It is not signed: it says where a click
+ * came from and grants nothing.
  */
-export function mailPreferenceUrl(appUrl: string, email?: string): string {
+export function mailPreferenceUrl(appUrl: string, email?: string, ref?: string): string {
   const base = `${appUrl.replace(/\/+$/, '')}/unsubscribe`;
-  if (!email?.trim()) return base;
-  return `${base}?e=${encodeMailPreferenceEmail(email)}&t=${mailPreferenceToken(email)}`;
+  const params = new URLSearchParams();
+  if (email?.trim()) {
+    params.set('e', encodeMailPreferenceEmail(email));
+    params.set('t', mailPreferenceToken(email));
+  }
+  const source = cleanPreferenceRef(ref);
+  if (source) params.set('r', source);
+  const query = params.toString();
+  return query ? `${base}?${query}` : base;
 }

@@ -15,6 +15,8 @@ import { openToken, sealToken } from './social.tokens';
 import { analyzePendingComments } from './social.ai';
 import { syncConversations } from './social.dm.sync';
 import { loadSocialSettings } from './social.settings';
+import { scorePendingChats } from './social.chat.score';
+import { DM_PERMISSION } from './social.window';
 import type {
   FetchedComment,
   FetchedPost,
@@ -144,7 +146,7 @@ async function syncComments(
 
 /** DMs are read on their own: a missing messaging permission or a Meta refusal is noted on the account, never a failed sync. */
 async function syncDms(doc: AccountWithTokens, handle: SocialAccountHandle, creds: SocialAppCredentials): Promise<void> {
-  if (doc.platform !== 'INSTAGRAM' && doc.platform !== 'FACEBOOK') return;
+  if (!DM_PERMISSION[doc.platform]) return;
   try {
     await syncConversations(doc, handle, creds);
     await SocialAccountModel.updateOne({ _id: doc._id, dm_error: { $ne: '' } }, { $set: { dm_error: '' } });
@@ -203,6 +205,7 @@ export async function syncSocialAccount(accountId: string): Promise<void> {
   if (analysis?.error) {
     logs.server.warn('social-accounts', 'analyze', { account_id: accountId, msg: analysis.error });
   }
+  await scorePendingChats();
 }
 
 /** The scheduler's pass: every account not synced for a while, one at a time. */

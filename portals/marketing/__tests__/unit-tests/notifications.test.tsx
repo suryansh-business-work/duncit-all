@@ -227,13 +227,13 @@ describe('NotificationFormDialog', () => {
       expect(onSubmit).not.toHaveBeenCalled();
     });
 
-    it('points at Target Audience when there are no lists yet', async () => {
+    it('points at Audiences when there are no lists yet', async () => {
       const form = { ...blankForm, scope: 'AUDIENCE_LIST' as const };
       renderWithProviders(
         <NotificationFormDialog {...baseProps} form={form} audienceLists={[]} />,
       );
       fireEvent.mouseDown(screen.getByLabelText('Audience list'));
-      expect(await screen.findByText(/create one under Target Audience/)).toBeInTheDocument();
+      expect(await screen.findByText(/create one under Audiences/)).toBeInTheDocument();
     });
   });
 

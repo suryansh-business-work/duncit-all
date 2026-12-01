@@ -635,30 +635,39 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
   'Loyalty: Virtual Gift Cards': [
     'support/__tests__/e2e/specs/finance/gift-cards.cy.ts',
   ],
+  'Loyalty: Coupons': [
+    'mweb/__tests__/e2e/specs/api/staff/coupons.cy.ts',
+  ],
+  'Communications: Mail Preferences': ['mweb/__tests__/e2e/specs/api/staff/marketing-mail-preferences.cy.ts'],
   'Marketing: Access and dashboard': [
     'mweb/__tests__/e2e/specs/api/staff/access-and-dashboard.cy.ts',
   ],
   'Marketing: Ads': [
     'mweb/__tests__/e2e/specs/api/staff/ads.cy.ts',
   ],
+  'Marketing: App campaigns': ['mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts'],
   'Marketing: App Popups': ['mweb/__tests__/e2e/specs/api/staff/marketing-notifications-popups.cy.ts'],
-  'Marketing: Coupons': [
-    'mweb/__tests__/e2e/specs/api/staff/coupons.cy.ts',
-  ],
+  'Marketing: Campaigns': ['mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts'],
   'Marketing: Email campaigns': [
+    'mweb/__tests__/e2e/specs/api/other/campaign-tracking.cy.ts',
+    'mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts',
     'mweb/__tests__/e2e/specs/api/staff/ownership-move.cy.ts',
   ],
-  'Marketing: Mail Preferences analytics': ['mweb/__tests__/e2e/specs/api/staff/marketing-mail-preferences.cy.ts'],
   'Marketing: Notifications': ['mweb/__tests__/e2e/specs/api/staff/marketing-notifications-popups.cy.ts'],
   'Marketing: Occasions': ['mweb/__tests__/e2e/specs/api/staff/marketing-occasions.cy.ts'],
   'Marketing: Reel Studio': ['mweb/__tests__/e2e/specs/api/other/reel-studio-media.cy.ts', 'mweb/__tests__/e2e/specs/api/staff/ai-console.cy.ts'],
   'Marketing: Short Links': [
     'mweb/__tests__/e2e/specs/api/staff/short-links.cy.ts',
   ],
+  'Marketing: Social campaigns': ['mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts'],
   'Marketing: Social Accounts': ['mweb/__tests__/e2e/specs/api/staff/marketing-social.cy.ts'],
   'Marketing: Social Calendar': ['mweb/__tests__/e2e/specs/api/staff/marketing-social.cy.ts'],
   'Marketing: Status': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
-  'Marketing: Target Audience': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
+  'Marketing: Audiences': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
+  'Marketing: WhatsApp campaign wizard': [
+    'mweb/__tests__/e2e/specs/api/other/campaign-tracking.cy.ts',
+    'mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts',
+  ],
   'Marketing: WhatsApp campaigns': ['mweb/__tests__/e2e/specs/api/staff/ownership-move.cy.ts', 'mweb/__tests__/e2e/specs/api/staff/whatsapp-send-counts.cy.ts', 'support/__tests__/e2e/specs/communications/whatsapp-campaigns.cy.ts'],
   'Onboarding: Dashboard': [
     'support/__tests__/e2e/specs/onboarding/onboarding-dashboard.cy.ts',
@@ -1129,6 +1138,7 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
   'Tech: MSG91 OTP': [
     'support/__tests__/e2e/specs/communications/msg91-otp.cy.ts',
   ],
+  'Tech: Mobile Applications': ['mweb/__tests__/e2e/specs/api/staff/tech-releases-and-accounts.cy.ts'],
   'Tech: Package Updates': ['mweb/__tests__/e2e/specs/api/staff/tech-releases-and-accounts.cy.ts', 'mweb/__tests__/e2e/specs/api/staff/access-and-role-gates.cy.ts'],
   'Tech: Rate Limiting': ['mweb/__tests__/e2e/specs/api/staff/tech-platform-controls.cy.ts'],
   'Tech: Security': ['mweb/__tests__/e2e/specs/api/staff/tech-infrastructure.cy.ts'],

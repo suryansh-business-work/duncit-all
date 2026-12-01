@@ -98,6 +98,14 @@ export const socialPublishTypeDefs = gql`
     duration_s: Float
   }
 
+  "The social campaign a post is part of, as the post's card names it."
+  type SocialPostCampaign {
+    id: ID!
+    "The network: a campaign stays on one."
+    channel: SocialPlatform!
+    name: String!
+  }
+
   type SocialScheduledPost {
     id: ID!
     text: String!
@@ -114,6 +122,10 @@ export const socialPublishTypeDefs = gql`
     reel_project_id: String
     "The pod promotion this post was made for; empty for any other post."
     pod_id: String
+    "The social campaign this post belongs to; empty for any other post."
+    campaign_id: String
+    "That campaign, by name; null for any other post."
+    campaign: SocialPostCampaign
     "Instagram usernames invited as collaborators; the other networks ignore them."
     collaborators: [String!]!
     post_type: SocialPostType!
@@ -186,6 +198,8 @@ export const socialPublishTypeDefs = gql`
     reel_project_id: ID
     "The pod this post promotes (Publishing › Pod promotions)."
     pod_id: ID
+    "The social campaign this post belongs to. Every link in it is then swapped for the campaign's own tracked one, unless it is saved as a draft. An edit that leaves it out keeps the one it had."
+    campaign_id: ID
     "Instagram usernames to invite as collaborators, at most 3 (the Instagram API limit); only Instagram uses them."
     collaborators: [String!]
     "With SCHEDULE or NOW, parks the post as PENDING_APPROVAL and opens an approval run."

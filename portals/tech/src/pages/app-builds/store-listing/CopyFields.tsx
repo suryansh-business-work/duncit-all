@@ -2,10 +2,12 @@ import { MenuItem, Stack, Typography } from '@mui/material';
 import type { Control } from 'react-hook-form';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
+import type { AppBuildPlatform } from '../queries';
 import { LISTING_LIMITS, type StoreListingValues } from './store-listing.types';
 
 interface Props {
   control: Control<StoreListingValues>;
+  platform: AppBuildPlatform;
   /** Apple's category ids. Empty until App Store Connect is connected. */
   categories: string[];
   /** What is stored now, so an id Apple no longer lists still shows. */
@@ -27,7 +29,7 @@ const SectionTitle = ({ label }: Readonly<{ label: string }>) => (
 );
 
 /** Apple's categories as a picker when they are known, a plain field to hold the id otherwise. */
-function CategoryField({ control, categories, currentCategory }: Readonly<Props>) {
+function CategoryField({ control, categories, currentCategory }: Readonly<Omit<Props, 'platform'>>) {
   const { t } = useTranslation();
   const label = t('tech.storeListing.primaryCategory');
   if (categories.length === 0) {
@@ -60,12 +62,12 @@ function CategoryField({ control, categories, currentCategory }: Readonly<Props>
   );
 }
 
-/** The copy and links: what both stores share first, then each store's own. */
-export default function CopyFields({ control, categories, currentCategory }: Readonly<Props>) {
+/** What both stores ask for. */
+function SharedFields({ control, platform }: Readonly<Pick<Props, 'control' | 'platform'>>) {
   const { t } = useTranslation();
+  const apple = platform === 'IOS';
   return (
-    <Stack spacing={2} data-testid="store-listing-copy">
-      <SectionTitle label={t('tech.storeListing.sectionShared')} />
+    <>
       <RhfTextField control={control} name="locale" label={t('tech.storeListing.locale')} hint={t('tech.storeListing.localeHint')} />
       <RhfTextField
         control={control}
@@ -97,7 +99,7 @@ export default function CopyFields({ control, categories, currentCategory }: Rea
         label={t('tech.storeListing.privacyPolicyUrl')}
         hint={t('tech.storeListing.privacyPolicyUrlHint')}
         type="url"
-        required
+        required={apple}
       />
       <RhfTextField
         control={control}
@@ -105,8 +107,17 @@ export default function CopyFields({ control, categories, currentCategory }: Rea
         label={t('tech.storeListing.supportUrl')}
         hint={t('tech.storeListing.supportUrlHint')}
         type="url"
-        required
+        required={apple}
       />
+    </>
+  );
+}
+
+/** What only App Store Connect asks for. */
+function AppleFields({ control, categories, currentCategory }: Readonly<Omit<Props, 'platform'>>) {
+  const { t } = useTranslation();
+  return (
+    <>
       <SectionTitle label={t('tech.storeListing.sectionApple')} />
       <RhfTextField
         control={control}
@@ -135,6 +146,15 @@ export default function CopyFields({ control, categories, currentCategory }: Rea
         hint={t('tech.storeListing.marketingUrlHint')}
         type="url"
       />
+    </>
+  );
+}
+
+/** What only Google Play asks for. */
+function PlayFields({ control }: Readonly<Pick<Props, 'control'>>) {
+  const { t } = useTranslation();
+  return (
+    <>
       <SectionTitle label={t('tech.storeListing.sectionPlay')} />
       <RhfTextField
         control={control}
@@ -143,6 +163,20 @@ export default function CopyFields({ control, categories, currentCategory }: Rea
         hint={t('tech.storeListing.shortDescriptionHint', { vars: max(LISTING_LIMITS.short_description) })}
         required
       />
+    </>
+  );
+}
+
+/** The copy and links one store asks for. */
+export default function CopyFields({ control, platform, categories, currentCategory }: Readonly<Props>) {
+  return (
+    <Stack spacing={2} data-testid="store-listing-copy">
+      <SharedFields control={control} platform={platform} />
+      {platform === 'IOS' ? (
+        <AppleFields control={control} categories={categories} currentCategory={currentCategory} />
+      ) : (
+        <PlayFields control={control} />
+      )}
     </Stack>
   );
 }

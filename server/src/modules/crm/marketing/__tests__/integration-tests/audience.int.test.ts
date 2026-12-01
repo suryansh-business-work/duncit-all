@@ -157,6 +157,15 @@ describe('audienceService.table', () => {
       expect(await namesOf([{ field: 'push_platform', op: 'eq', value: 'NONE' }])).toEqual(['Push None']);
     });
 
+    it('filters by several at once, the unreachable among them', async () => {
+      const push = (values?: string[]) => namesOf([{ field: 'push_platform', op: 'in', ...(values ? { values } : {}) }]);
+      expect(await push(['ANDROID', 'WEB'])).toEqual(['Push Android', 'Push Web']);
+      expect(await push(['ANDROID', 'NONE'])).toEqual(['Push Android', 'Push None']);
+      expect(await push(['BLACKBERRY', 'IOS'])).toEqual(['Push Ios']);
+      expect(await push([])).toHaveLength(4);
+      expect(await push()).toHaveLength(4);
+    });
+
     it('ignores an unknown platform and a missing value', async () => {
       expect(await namesOf([{ field: 'push_platform', op: 'eq', value: 'BLACKBERRY' }])).toHaveLength(4);
       expect(await namesOf([{ field: 'push_platform', op: 'eq' }])).toHaveLength(4);

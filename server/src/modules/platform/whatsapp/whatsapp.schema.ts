@@ -116,6 +116,43 @@ export const waAutomationTypeDefs = gql`
     updated_at: String
   }
 
+  "One switch a number flipped — the row of the WhatsApp half of Mail Preferences."
+  type WaPreferenceLog {
+    id: ID!
+    "The number, digits only, with its country code."
+    destination: String!
+    user_id: ID
+    "The account behind the number, when there is one."
+    user_name: String!
+    category: String!
+    "true = switched back on."
+    enabled: Boolean!
+    "The surface the change was made from. Empty on changes made before it was recorded."
+    source: String!
+    source_detail: String!
+    "What the person did: SIGNUP, SETTINGS, SETTINGS_ALL or REPLY_KEYWORD. Empty when not recorded."
+    trigger: String!
+    "Why, as a PreferenceOptOutReason key. Empty when they did not say."
+    reason: String!
+    reason_at: String
+    created_at: String
+  }
+
+  type WaPreferenceLogTablePage {
+    rows: [WaPreferenceLog!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  "One WhatsApp switch in full, with what the number receives now and everything else it changed."
+  type WaPreferenceLogDetail {
+    log: WaPreferenceLog!
+    preference: WaPreference!
+    "Newest first, up to 100 changes by the same number, this one included."
+    history: [WaPreferenceLog!]!
+  }
+
   "A template submitted to Meta. It comes back PENDING; Meta decides."
   type AisensyTemplateDraft {
     name: String!
@@ -181,6 +218,10 @@ export const waAutomationTypeDefs = gql`
     whatsappDefaultMedia: WaDefaultMedia!
     "The signed-in person's own WhatsApp switches."
     myWhatsappPreference: WaPreference!
+    "Every WhatsApp opt-out and opt-in, newest first."
+    whatsappPreferenceLogsTable(query: TableQueryInput): WaPreferenceLogTablePage!
+    "One WhatsApp preference change in full. Null when it no longer exists."
+    whatsappPreferenceLogDetail(id: ID!): WaPreferenceLogDetail
   }
 
   extend type Mutation {
@@ -196,6 +237,11 @@ export const waAutomationTypeDefs = gql`
     setWhatsappDefaultMedia(kind: WaMediaKind!, url: String!, filename: String): WaScenarioBoard!
     setMyWhatsappPreference(category: String!, enabled: Boolean!): WaPreference!
     setAllMyWhatsappPreferences(enabled: Boolean!): WaPreference!
+    """
+    Why the signed-in person just switched WhatsApp messages off. Attached to the
+    opt-outs they made in the last half hour; false when there is none.
+    """
+    noteMyWhatsappOptOutReason(reason: PreferenceOptOutReason!): Boolean!
     "Submit a new WhatsApp template straight to AiSensy. Nothing is stored here."
     createAisensyTemplate(input: CreateAisensyTemplateInput!): AisensyTemplateDraft!
     "Bind an approved template to a campaign name, which is what a send addresses."

@@ -1,35 +1,26 @@
-// SMTP is the one outside call a campaign makes; everything else (rendering,
-// recipient resolution, link instrumentation, the stored outcome) runs for real.
-jest.mock('@services/email/email.service', () => {
-  const actual = jest.requireActual('@services/email/email.service');
-  return { ...actual, sendHtmlEmail: jest.fn() };
-});
 // Deterministic site URLs for the content cards; every other key reads blank,
 // so URL/mail config falls back to its built-in defaults.
 jest.mock('@config/runtimeEnv', () => ({
   getRuntimeEnvValue: jest.fn(async (key: string) => (key === 'MWEB_BASE_URL' ? 'https://m.duncit.test/' : '')),
 }));
-jest.mock('../../audienceList.service', () => ({ audienceListService: { memberIds: jest.fn() } }));
 
 import { Types } from 'mongoose';
-import { sendHtmlEmail } from '@services/email/email.service';
 import { settingsService } from '@modules/platform/settings/settings.service';
-import { UserModel } from '@modules/access/user/user.model';
 import { NewsletterSubscriberModel } from '@modules/crm/newsletter/newsletter.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
-import { marketingService, recipientsFor } from '../../marketing.service';
+import { mailServer, runEmail } from '../../campaigns/__tests__/helpers';
+import { forgetCampaignSettings } from '../../campaigns/campaignSettings.service';
+import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
+import { marketingService } from '../../marketing.service';
 import { MarketingCampaignModel } from '../../marketing.model';
-import { audienceListService } from '../../audienceList.service';
 
 /**
- * Creating and sending a campaign: who it reaches, how it is batched, what is
- * recorded about the handover, and how every failure is stored on the campaign
- * instead of being thrown away. A sent campaign is never sent twice.
+ * The older campaign API, which consoles and tools from before the campaign
+ * screens still call: creating and sending a campaign answers in the words it
+ * always did, and the campaign engine carries it out. A campaign that has gone
+ * out is never sent twice.
  */
-
-const mockSend = jest.mocked(sendHtmlEmail);
-const mockMembers = audienceListService.memberIds as jest.Mock;
 
 const VALID_MJML =
   '<mjml><mj-body><mj-section><mj-column><mj-text>Hello from {{app_name}}</mj-text></mj-column></mj-section></mj-body></mjml>';
@@ -46,50 +37,12 @@ const input = (over: Record<string, unknown> = {}) => ({
 const subscribe = (emails: string[]) => NewsletterSubscriberModel.insertMany(emails.map((email) => ({ email })));
 
 let seq = 0;
-const seedUser = (email: string | undefined, status = 'ACTIVE') => {
-  seq += 1;
-  return UserModel.create({
-    auth: email === undefined ? {} : { email },
-    profile: { first_name: `U${seq}` },
-    metadata: { status },
-  });
-};
-
-let brandingSpy: jest.SpyInstance;
+let mail: ReturnType<typeof mailServer>;
 beforeEach(() => {
-  brandingSpy = jest.spyOn(settingsService, 'getBranding').mockResolvedValue({ app_name: 'PetPals' } as never);
-  mockSend.mockImplementation(async (opts: { bcc?: string[] }) => ({ accepted: opts.bcc ?? [], rejected: [] }) as never);
+  forgetCampaignSettings();
+  mail = mailServer();
 });
-// Only the spy is restored: the module mocks above keep their implementations.
-afterEach(() => brandingSpy.mockRestore());
-
-describe('recipientsFor', () => {
-  it('ALL_USERS is every ACTIVE account with an email, lower-cased', async () => {
-    await seedUser('Active@X.com');
-    await seedUser('blocked@x.com', 'SUSPENDED');
-    await seedUser(undefined);
-
-    expect(await recipientsFor('ALL_USERS')).toEqual(['active@x.com']);
-  });
-
-  it('NEWSLETTER_SUBSCRIBERS skips anyone who unsubscribed', async () => {
-    await subscribe(['a@x.com', 'b@x.com']);
-    await NewsletterSubscriberModel.updateOne({ email: 'b@x.com' }, { $set: { unsubscribed_at: new Date() } });
-
-    expect(await recipientsFor('NEWSLETTER_SUBSCRIBERS')).toEqual(['a@x.com']);
-  });
-
-  it('AUDIENCE_LIST resolves the list at send time and still drops inactive members', async () => {
-    const keep = await seedUser('keep@x.com');
-    const gone = await seedUser('gone@x.com', 'INACTIVE');
-    await seedUser('outsider@x.com');
-    const listId = new Types.ObjectId();
-    mockMembers.mockResolvedValue([keep._id, gone._id]);
-
-    expect(await recipientsFor('AUDIENCE_LIST', listId)).toEqual(['keep@x.com']);
-    expect(mockMembers).toHaveBeenCalledWith(String(listId));
-  });
-});
+afterEach(() => mail.restore());
 
 describe('create — validation', () => {
   it.each([
@@ -116,75 +69,54 @@ describe('create — validation', () => {
 });
 
 describe('create + send', () => {
-  it('sends at once when there is no schedule: SENT, counts, delivery and a clean stored render', async () => {
-    await subscribe(['a@x.com', 'b@x.com', 'c@x.com']);
-    mockSend.mockResolvedValueOnce({ accepted: ['a@x.com', 'b@x.com'], rejected: ['c@x.com'] } as never);
+  it('with no schedule is going out at once, and is sent by the engine: counts, delivery and a clean stored render', async () => {
+    await subscribe(['a@x.com', 'b@x.com']);
+    const created = await marketingService.create(input(), new Types.ObjectId().toHexString());
+    expect(created).toMatchObject({ status: 'SENDING', recipient_count: 0, error: null, scheduled_at: null, sent_at: null });
+    expect(mail.outbox).toEqual([]);
 
-    const sent = await marketingService.create(input(), new Types.ObjectId().toHexString());
-
-    expect(sent).toMatchObject({
-      status: 'SENT',
-      recipient_count: 3,
-      error: null,
-      scheduled_at: null,
-      delivery: { accepted: 2, rejected: 1, rejected_addresses: ['c@x.com'] },
-    });
+    await runEmail(created.campaign_id);
+    const sent = await marketingService.byId(created.campaign_id);
+    expect(sent).toMatchObject({ status: 'SENT', recipient_count: 2, delivery: { accepted: 2, rejected: 0, rejected_addresses: [] } });
     expect(sent.sent_at).not.toBeNull();
-    expect(mockSend).toHaveBeenCalledTimes(1);
-    const call = mockSend.mock.calls[0][0];
-    expect(call).toMatchObject({
-      bcc: ['a@x.com', 'b@x.com', 'c@x.com'],
-      subject: 'News from PetPals',
-      category: 'marketing',
-      source_detail: 'October drop (batch 1/1)',
-    });
-    expect(call.to).toBeTruthy();
+    expect(mail.to().sort()).toEqual(['a@x.com', 'b@x.com']);
+    expect(mail.outbox[0].subject).toBe('News from PetPals');
     // The stored render is the un-instrumented one an admin can view safely.
     expect(sent.rendered_html).toContain('Hello from PetPals');
+    expect(sent.rendered_html).not.toContain('/t/o/');
   });
 
-  it('a schedule already in the past, or send_now, sends immediately', async () => {
-    await subscribe(['a@x.com']);
+  it('a schedule already in the past, or send_now, is now', async () => {
     const past = await marketingService.create(input({ scheduled_at: new Date(Date.now() - 60_000).toISOString() }));
     const now = await marketingService.create(
       input({ name: 'Second', send_now: true, scheduled_at: new Date(Date.now() + 3_600_000).toISOString() })
     );
-    expect(past.status).toBe('SENT');
-    expect(now).toMatchObject({ status: 'SENT', scheduled_at: null });
+    expect(past.status).toBe('SENDING');
+    expect(now).toMatchObject({ status: 'SENDING', scheduled_at: null });
   });
 
-  it('bcc-batches recipients 50 at a time and sums the handover across batches', async () => {
-    await subscribe(Array.from({ length: 120 }, (_v, i) => `r${i}@x.com`));
-    mockSend.mockImplementation(async (opts: { bcc?: string[] }) => {
-      const bcc = opts.bcc ?? [];
-      return { accepted: bcc.slice(1), rejected: bcc.slice(0, 1) } as never;
-    });
-
-    const sent = await marketingService.create(input());
-
-    expect(mockSend.mock.calls.map((c) => c[0].bcc?.length)).toEqual([50, 50, 20]);
-    expect(mockSend.mock.calls.map((c) => c[0].source_detail)).toEqual([
-      'October drop (batch 1/3)',
-      'October drop (batch 2/3)',
-      'October drop (batch 3/3)',
-    ]);
-    expect(sent.recipient_count).toBe(120);
-    expect(sent.delivery).toMatchObject({ accepted: 117, rejected: 3 });
-    expect(sent.delivery?.rejected_addresses).toHaveLength(3);
+  it('an audience with nobody in it ends FAILED with the reason, and nothing is mailed', async () => {
+    const created = await marketingService.create(input());
+    await runEmail(created.campaign_id);
+    expect(await marketingService.byId(created.campaign_id)).toMatchObject({ status: 'FAILED', error: 'There is nobody in this audience' });
+    expect(mail.outbox).toEqual([]);
   });
 
-  it('an audience with nobody in it is stored FAILED with the reason, and nothing is mailed', async () => {
-    const failed = await marketingService.create(input());
-    expect(failed).toMatchObject({ status: 'FAILED', error: 'No recipients found for selected audience', sent_at: null });
-    expect(mockSend).not.toHaveBeenCalled();
-  });
-
-  it('an SMTP failure is stored FAILED with its message', async () => {
+  it('a mailbox that takes nothing ends FAILED with what it said, and who was refused', async () => {
     await subscribe(['a@x.com']);
-    mockSend.mockRejectedValueOnce(new Error('SMTP auth failed'));
-    const failed = await marketingService.create(input());
-    expect(failed).toMatchObject({ status: 'FAILED', error: 'SMTP auth failed' });
-    expect((await MarketingCampaignModel.findOne({ campaign_id: failed.campaign_id }).lean())?.status).toBe('FAILED');
+    mail.smtp.mockRejectedValue(new Error('SMTP auth failed'));
+    const created = await marketingService.create(input());
+    await runEmail(created.campaign_id);
+    expect(await marketingService.byId(created.campaign_id)).toMatchObject({
+      status: 'FAILED',
+      error: expect.stringContaining('SMTP auth failed'),
+      delivery: { accepted: 0, rejected: 1, rejected_addresses: ['a@x.com'] },
+    });
+  });
+
+  it('a body that does not render is refused before anything is stored', async () => {
+    await expect(marketingService.create(input({ mjml: '<mjml><mj-body><mj-wrong></mj-body></mjml>' }))).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+    expect(await MarketingCampaignModel.countDocuments({})).toBe(0);
   });
 
   it('a future schedule stores SCHEDULED without sending', async () => {
@@ -192,9 +124,17 @@ describe('create + send', () => {
     const at = new Date(Date.now() + 2 * 3_600_000);
     const scheduled = await marketingService.create(input({ scheduled_at: at.toISOString() }));
     expect(scheduled).toMatchObject({ status: 'SCHEDULED', scheduled_at: at.toISOString(), recipient_count: 0 });
-    expect(mockSend).not.toHaveBeenCalled();
-    // Do not leave the live timer behind for later suites.
-    await marketingService.remove(scheduled.campaign_id);
+    expect(mail.outbox).toEqual([]);
+  });
+
+  it('a list keeps its id, which is who may send it', async () => {
+    const list = String(new Types.ObjectId());
+    const doc = await MarketingCampaignModel.create({ campaign_id: 'to-a-list', name: 'List', audience: 'AUDIENCE_LIST', audience_list_id: list, subject: 'Hi', mjml: VALID_MJML, status: 'DRAFT' });
+    expect(await marketingService.audienceListId(doc.campaign_id)).toBe(list);
+    expect(await marketingService.byId(doc.campaign_id)).toMatchObject({ audience_list_id: list });
+    const all = await marketingService.create(input());
+    expect(await marketingService.audienceListId(all.campaign_id)).toBeNull();
+    expect(await marketingService.audienceListId('missing')).toBeNull();
   });
 });
 
@@ -205,30 +145,52 @@ describe('send', () => {
       name: 'Seeded',
       channel: 'EMAIL',
       audience: 'NEWSLETTER_SUBSCRIBERS',
-      subject: 'Hi',
+      subject: 'Hello',
       mjml: VALID_MJML,
       status,
     });
 
-  it('never re-sends a campaign that is SENT or SENDING', async () => {
+  it('never re-sends a campaign that is out, going out, or paused, and has a word of its own for that', async () => {
     await subscribe(['a@x.com']);
-    for (const status of ['SENT', 'SENDING']) {
+    for (const [status, said] of [['SENT', 'SENT'], ['SENDING', 'SENDING'], ['PAUSED', 'SENDING']]) {
       const doc = await seed(status);
-      expect((await marketingService.send(doc.campaign_id)).status).toBe(status);
+      expect((await marketingService.send(doc.campaign_id)).status).toBe(said);
+      expect(await MarketingCampaignModel.findById(doc._id).lean()).toMatchObject({ status });
     }
-    expect(mockSend).not.toHaveBeenCalled();
+    expect(mail.outbox).toEqual([]);
   });
 
-  it('retries a FAILED campaign, clearing the old error', async () => {
+  it('starts one that was saved, or is waiting for its time', async () => {
+    await subscribe(['a@x.com']);
+    for (const status of ['DRAFT', 'SCHEDULED']) {
+      const doc = await seed(status);
+      expect((await marketingService.send(doc.campaign_id)).status).toBe('SENDING');
+      expect(await runEmail(doc.campaign_id)).toMatchObject({ status: 'SENT', sent_count: 1 });
+    }
+  });
+
+  it('begins again one that failed before anybody was written down, clearing the old error', async () => {
     await subscribe(['a@x.com']);
     const doc = await seed('FAILED');
     await MarketingCampaignModel.updateOne({ _id: doc._id }, { $set: { error: 'old failure' } });
-
-    const sent = await marketingService.send(doc.campaign_id);
-    expect(sent).toMatchObject({ status: 'SENT', error: null, recipient_count: 1 });
+    expect(await marketingService.send(doc.campaign_id)).toMatchObject({ status: 'SENDING', error: null });
+    expect(await runEmail(doc.campaign_id)).toMatchObject({ status: 'SENT', error: null, recipient_count: 1 });
   });
 
-  it('refuses an unknown campaign', async () => {
+  it('goes back to only the people it failed to reach', async () => {
+    await subscribe(['a@x.com']);
+    mail.smtp.mockRejectedValueOnce(new Error('Try later'));
+    const created = await marketingService.create(input());
+    expect(await runEmail(created.campaign_id)).toMatchObject({ status: 'FAILED' });
+    expect(await marketingService.send(created.campaign_id)).toMatchObject({ status: 'SENDING' });
+    expect(await runEmail(created.campaign_id)).toMatchObject({ status: 'SENT', sent_count: 1 });
+    expect(await EmailCampaignRecipientModel.countDocuments({ campaign_id: created.campaign_id })).toBe(1);
+  });
+
+  it('refuses one that was cancelled, which this API calls failed, and an unknown one', async () => {
+    const doc = await seed('CANCELLED');
+    expect((await marketingService.byId(doc.campaign_id)).status).toBe('FAILED');
+    await expect(marketingService.send(doc.campaign_id)).rejects.toThrow('That campaign was cancelled');
     await expect(marketingService.send('missing')).rejects.toThrow('Campaign not found');
   });
 });

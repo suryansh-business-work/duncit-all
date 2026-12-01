@@ -2,6 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { logs } from '@observability/log';
 import { clip } from '@utils/slack-blocks';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import {
+  assertConfirmed,
+  assertReleasePolicy,
+  releaseRecord,
+  type ReleaseConfirmation,
+} from '@modules/platform/mobileApp/releasePolicy';
+import { acquireReleaseLock, freeReleaseLock } from '@modules/platform/mobileApp/releaseLock';
+import { appLabel, appOf, releaseChannelKeys } from './appBuild.apps';
+import { appleTarget, isProductionTarget, MOBILE_APPS } from './appRegistry';
 import {
   AppBuildModel,
   type AppStoreReleaseStep,
@@ -94,13 +104,16 @@ function appleListingOf(doc: IStoreListing): listings.AppleListing {
 }
 
 function outcomeText(build: IAppBuild, entry: IAppBuildAppStoreRelease, error: string): string {
-  const who = `iOS v${build.version} build ${build.build_number} (${build.build_no})`;
+  const who = `${appLabel(build.app)}iOS v${build.version} build ${build.build_number} (${build.build_no})`;
   if (error) return `:x: ${who} could not be pushed to ${TRACK_LABEL[entry.track]} — ${clip(error, 300)}`;
   if (entry.track === 'TESTFLIGHT') return `:rocket: ${who} is processed and on TestFlight — pushed by ${entry.by}`;
   return `:rocket: ${who} was submitted to App Review — pushed by ${entry.by}`;
 }
 
+const lockOwner = (build: IAppBuild, index: number): string => `${String(build._id)}:apple:${index}`;
+
 async function finish(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, error: string): Promise<void> {
+  const app = appOf(build.app);
   await patch(build.id, index, {
     status: error ? 'FAILED' : 'RELEASED',
     ...(error ? {} : { step: 'DONE' }),
@@ -115,7 +128,16 @@ async function finish(build: IAppBuild, index: number, entry: IAppBuildAppStoreR
     asc_build_id: entry.asc_build_id,
     error,
   });
-  await announceRelease('SLACK_IOS_BUILDS_CHANNEL', outcomeText(build, entry, error), build.build_no);
+  if (isProductionTarget(appleTarget(entry.track))) await freeReleaseLock(app, 'IOS', lockOwner(build, index));
+  const outcome = error ? `: ${clip(error, 200)}` : '';
+  await recordMobileAudit({
+    app,
+    platform: 'IOS',
+    action: error ? 'RELEASE_FAILED' : 'RELEASE_FINISHED',
+    summary: `${build.build_no} v${build.version} → ${TRACK_LABEL[entry.track]}${outcome}`,
+    actor: entry.by,
+  });
+  await announceRelease(releaseChannelKeys(app, 'IOS'), outcomeText(build, entry, error), build.build_no);
 }
 
 // --- the steps ---------------------------------------------------------------
@@ -168,24 +190,32 @@ async function stepProcessing(build: IAppBuild, index: number, entry: IAppBuildA
 }
 
 async function stepListing(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, token: string): Promise<Next> {
-  const doc = requireAppleListing(await getStoreListing());
+  const app = appOf(build.app);
+  const doc = requireAppleListing(await getStoreListing(app, 'IOS'), MOBILE_APPS[app].supportsTablet);
   const listing = appleListingOf(doc);
   const appInfoId = await listings.editableAppInfo(token, entry.asc_app_id);
   await listings.upsertAppInfoLocalization(token, appInfoId, listing);
   await listings.setPrimaryCategory(token, appInfoId, listing.primaryCategory);
-  const version = await listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright);
+  // A private app waits for a person after approval: they check in App Store
+  // Connect who it reaches, then release it. The member app goes out by itself.
+  const releaseType = app === 'CRM' ? 'MANUAL' : 'AFTER_APPROVAL';
+  const version = await listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright, releaseType);
   await patch(build.id, index, { version_id: version.id });
   // Apple refuses "What's New" on an app's first version; the field stays on the listing for the next one.
   const copy = version.first ? { ...listing, whatsNew: '' } : listing;
   const localizationId = await listings.upsertVersionLocalization(token, version.id, copy);
   await syncScreenshotSet(token, localizationId, 'APP_IPHONE_67', await fetchStoreAssets(doc.iphone_screenshots));
-  await syncScreenshotSet(token, localizationId, 'APP_IPAD_PRO_3GEN_129', await fetchStoreAssets(doc.ipad_screenshots));
+  if (doc.ipad_screenshots.length > 0) {
+    await syncScreenshotSet(token, localizationId, 'APP_IPAD_PRO_3GEN_129', await fetchStoreAssets(doc.ipad_screenshots));
+  }
   await listings.upsertReviewDetail(token, version.id, listing.review);
   await listings.attachBuild(token, version.id, entry.asc_build_id);
   return 'SUBMIT';
 }
 
 async function stepSubmit(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, token: string): Promise<Next> {
+  // Half an hour may have passed since the press; the rules are read again before review.
+  await assertReleasePolicy(build, 'APP_REVIEW');
   const submissionId = entry.submission_id || (await openReviewSubmission(token, entry.asc_app_id));
   await patch(build.id, index, { submission_id: submissionId });
   await addVersionToSubmission(token, submissionId, entry.version_id);
@@ -194,7 +224,7 @@ async function stepSubmit(build: IAppBuild, index: number, entry: IAppBuildAppSt
 }
 
 async function runStep(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease): Promise<Next> {
-  const { creds, bundleId } = await requireAscConfig();
+  const { creds, bundleId } = await requireAscConfig(appOf(build.app));
   const token = ascToken(creds);
   switch (entry.step) {
     case 'UPLOAD':
@@ -279,8 +309,18 @@ async function drive(buildId: string, index: number): Promise<void> {
  * the outcome arrives on the row. What Store Listing still lacks is refused
  * HERE, at the click, not twenty minutes later after Apple processed the build.
  */
-export async function pushBuildToAppStore(id: string, track: AppStoreTrack, by: string): Promise<IAppBuild> {
+export async function pushBuildToAppStore(
+  id: string,
+  track: AppStoreTrack,
+  by: string,
+  confirm?: ReleaseConfirmation | null
+): Promise<IAppBuild> {
   const build = await releasableBuild(id, 'IOS', STORE);
+  const app = appOf(build.app);
+  const target = appleTarget(track);
+  const key = await assertConfirmed(build, target, confirm);
+  // The same press arriving twice (a retry after a dropped connection) is one release.
+  if (key && build.app_store_releases.some((r) => r.idempotency_key === key)) return build;
   if (!build.build_number) {
     throw badInput(
       'This build was reported before the runner sent its build number, which App Store Connect needs up front. Make a new build.'
@@ -290,10 +330,17 @@ export async function pushBuildToAppStore(id: string, track: AppStoreTrack, by: 
     throw badInput(`A push to ${STORE} is already in progress for ${build.build_no}.`);
   }
   await storedArtifactPath(build, 'IPA', STORE);
-  await requireAscConfig();
-  if (track === 'APP_STORE') requireAppleListing(await getStoreListing());
+  await requireAscConfig(app);
+  await assertReleasePolicy(build, target);
+  let notes = '';
+  if (track === 'APP_STORE') {
+    notes = requireAppleListing(await getStoreListing(app, 'IOS'), MOBILE_APPS[app].supportsTablet).whats_new;
+  }
   const now = new Date();
-  build.app_store_releases.push({
+  const owner = lockOwner(build, build.app_store_releases.length);
+  if (isProductionTarget(target)) await acquireReleaseLock(app, 'IOS', owner, GIVE_UP_MS);
+  const entry: IAppBuildAppStoreRelease = {
+    ...(await releaseRecord(app, target, notes, key)),
     track,
     status: 'PUSHING',
     step: 'UPLOAD',
@@ -308,13 +355,29 @@ export async function pushBuildToAppStore(id: string, track: AppStoreTrack, by: 
     started_at: now,
     heartbeat_at: now,
     finished_at: null,
+  };
+  // One atomic write, so two presses in the same second cannot both open a push.
+  const opened = await AppBuildModel.findOneAndUpdate(
+    { _id: build._id, app_store_releases: { $not: { $elemMatch: { status: 'PUSHING' } } } },
+    { $push: { app_store_releases: entry } },
+    { new: true }
+  );
+  if (!opened) {
+    await freeReleaseLock(app, 'IOS', owner);
+    throw badInput(`A push to ${STORE} is already in progress for ${build.build_no}.`);
+  }
+  await recordMobileAudit({
+    app,
+    platform: 'IOS',
+    action: 'RELEASE_STARTED',
+    summary: `${build.build_no} v${build.version} → ${TRACK_LABEL[track]}`,
+    actor: by,
   });
-  await build.save();
-  const index = build.app_store_releases.length - 1;
-  drive(build.id, index).catch((err) =>
+  const index = opened.app_store_releases.length - 1;
+  drive(opened.id, index).catch((err) =>
     logs.server.error('appBuild', 'appStoreRelease', { error: err, build_no: build.build_no })
   );
-  return build;
+  return opened;
 }
 
 /** The scheduler's tick: carry on every PUSHING entry nobody has touched lately. */

@@ -59,6 +59,14 @@ export type SocialMessageStatus = (typeof SOCIAL_MESSAGE_STATUSES)[number];
 export const SOCIAL_WINDOW_STATES = ['OPEN', 'HUMAN_AGENT', 'CLOSED'] as const;
 export type SocialWindowState = (typeof SOCIAL_WINDOW_STATES)[number];
 
+/** What a file sent in a chat is; which kinds a network takes is in social.chat.channels.ts. */
+export const SOCIAL_CHAT_ATTACHMENT_KINDS = ['IMAGE', 'VIDEO', 'AUDIO', 'FILE'] as const;
+export type SocialChatAttachmentKind = (typeof SOCIAL_CHAT_ATTACHMENT_KINDS)[number];
+
+/** What the AI read a chat as; its 0-100 score sits beside it. */
+export const SOCIAL_CHAT_LABELS = ['HOT_LEAD', 'INTERESTED', 'SUPPORT', 'COMPLAINT', 'GENERAL', 'SPAM'] as const;
+export type SocialChatLabel = (typeof SOCIAL_CHAT_LABELS)[number];
+
 /** The slices of the Inbox its summary cards open. */
 export const SOCIAL_INBOX_VIEWS = ['OPEN', 'FLAGGED', 'UNASSIGNED', 'MINE', 'ALL'] as const;
 export type SocialInboxView = (typeof SOCIAL_INBOX_VIEWS)[number];
@@ -183,7 +191,8 @@ export interface PostRef {
 /** The OAuth half of a provider: the consent screen, the code exchange, and letting go. */
 export interface SocialConnector {
   /** `reauth`: a Reconnect — ask again for permissions the person once declined (Meta skips them silently otherwise). */
-  authorizeUrl(input: { creds: SocialAppCredentials; state: string; challenge: string; reauth?: boolean }): string;
+  /** `directMessages`: also ask for the DM permissions, on a network whose app has them only when set up so (X). */
+  authorizeUrl(input: { creds: SocialAppCredentials; state: string; challenge: string; reauth?: boolean; directMessages?: boolean }): string;
   connect(input: { code: string; creds: SocialAppCredentials; verifier: string }): Promise<DiscoveredAccount[]>;
   /**
    * Tell the network the token is no longer wanted, so a disconnect here is a

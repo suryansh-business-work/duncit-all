@@ -4,7 +4,7 @@ import { notify } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
-import { canPickOwner } from '../../leads-page/roles';
+import { canPickOwner } from '../../leads-shared/roles';
 import WebhookUrlCard from '../../settings-page/WebhookUrlCard';
 import { SocialSettingsForm } from '../social-settings-form';
 import { SOCIAL_SETTINGS, UPDATE_SOCIAL_SETTINGS, type SocialSettings, type SocialSettingsInput } from './settings.queries';

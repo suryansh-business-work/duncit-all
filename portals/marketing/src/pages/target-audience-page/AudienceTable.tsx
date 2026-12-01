@@ -1,5 +1,5 @@
 import { useMemo, type MutableRefObject } from 'react';
-import { DuncitTable, type TableFetch, type TableFilterValue } from '@duncit/table';
+import { DuncitTable, type TableFetch, type TableFilterValue, type TableQuerySnapshot } from '@duncit/table';
 import { getAudienceColumns, type AudienceColumnDeps } from './columns';
 import type { AudienceRow } from './helpers';
 import { useTranslation } from '@duncit/app-settings';
@@ -15,6 +15,8 @@ interface Props {
    * by a saved list's detail page, whose membership the server already
    * resolved. */
   externalFilters?: TableFilterValue[];
+  /** What the table was last asked, its search included. Memoized by the page. */
+  onQueryChange?: (snapshot: TableQuerySnapshot) => void;
 }
 
 const getRowId = (row: AudienceRow) => row.id;
@@ -24,6 +26,7 @@ export default function AudienceTable({
   refetchRef,
   columnDeps,
   externalFilters,
+  onQueryChange,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const columns = useMemo(() => getAudienceColumns(columnDeps, t), [t, columnDeps]);
@@ -36,6 +39,7 @@ export default function AudienceTable({
       getRowId={getRowId}
       refetchRef={refetchRef}
       externalFilters={externalFilters}
+      onQueryChange={onQueryChange}
       emptyText={t('marketing.targetAudience.noOneMatchesTheseFilters')}
       searchPlaceholder="Search by name, email or phone"
       defaultSort={{ field: 'created_at', dir: 'desc' }}

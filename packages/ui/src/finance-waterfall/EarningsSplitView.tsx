@@ -12,6 +12,7 @@ import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import GroupsIcon from '@mui/icons-material/Groups';
+import PercentIcon from '@mui/icons-material/Percent';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import type { SvgIconComponent } from '@mui/icons-material';
 import {
@@ -27,7 +28,8 @@ const BUCKET_ICON: Record<EarningsBucketKey, SvgIconComponent> = {
   host: AccountBalanceWalletIcon,
   venue: StorefrontIcon,
   club: GroupsIcon,
-  duncit: AccountBalanceIcon,
+  duncit: PercentIcon,
+  govt: AccountBalanceIcon,
 };
 
 export interface EarningsSplitViewProps {
@@ -45,7 +47,7 @@ export interface EarningsSplitViewProps {
  * The one way a pod's money is shown on the web — mWeb Create Pod, Pod
  * Details in every portal, Finance and the complete-pod preview: the host's
  * earning first and strongest, then where the rest of the collection goes
- * (venue, club admin, Duncit & govt), each row opening its own breakdown.
+ * (venue, club admin, Duncit, govt), each row opening its own breakdown.
  * Native twin: app/mobile-app create-pod/price-panel/EarningsSplitAccordion.
  */
 export default function EarningsSplitView({
@@ -134,6 +136,15 @@ function BucketRow({
       </AccordionSummary>
       <AccordionDetails sx={{ bgcolor: 'background.paper', mx: 0.5, mb: 0.5, borderRadius: 1.5 }}>
         <Stack spacing={1}>
+          {bucket.note && (
+            <Typography
+              variant="caption"
+              data-testid={`earnings-split-note-${bucket.key}`}
+              sx={{ color: 'text.secondary' }}
+            >
+              {bucket.note}
+            </Typography>
+          )}
           {bucket.lines.map((line) => (
             <Stack key={line.key} spacing={0.25} data-testid={`earnings-split-line-${line.key}`}>
               <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>

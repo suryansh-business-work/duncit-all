@@ -17,6 +17,7 @@ const STATUS_COLOR: Record<PlayReleaseStatus, 'info' | 'success' | 'error'> = {
 
 const TRACK_KEY: Record<PlayStoreTrack, string> = {
   INTERNAL: 'tech.appBuilds.playTrackInternal',
+  CLOSED: 'techMobile.closedTesting',
   PRODUCTION: 'tech.appBuilds.playTrackProduction',
 };
 

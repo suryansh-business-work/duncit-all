@@ -266,11 +266,11 @@ describe('store pushes and the CI token', () => {
     (pushBuildToAppStore as jest.Mock).mockResolvedValue(doc);
 
     const play = await appBuildService.pushToPlayStore(doc.id, 'INTERNAL' as any, user);
-    expect(pushBuildToPlayStore).toHaveBeenCalledWith(doc.id, 'INTERNAL', 'ops@example.com');
+    expect(pushBuildToPlayStore).toHaveBeenCalledWith(doc.id, 'INTERNAL', 'ops@example.com', {});
     expect(play).toMatchObject({ id: doc.id, build_no: 'DUN-BLD-777', version: '2.0.0' });
 
     await appBuildService.pushToAppStore(doc.id, 'TESTFLIGHT' as any, { ...user, email: undefined });
-    expect(pushBuildToAppStore).toHaveBeenCalledWith(doc.id, 'TESTFLIGHT', user.id);
+    expect(pushBuildToAppStore).toHaveBeenCalledWith(doc.id, 'TESTFLIGHT', user.id, undefined);
   });
 
   it('ciToken re-signs exactly the caller identity', async () => {

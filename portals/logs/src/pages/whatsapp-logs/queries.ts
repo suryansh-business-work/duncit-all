@@ -4,9 +4,10 @@ import { gql } from '@apollo/client';
  * the Communications console, which reads them with its send setup. */
 export const LOGS_WA_AUDIENCE_LISTS = gql`
   query LogsWaAudienceLists {
-    audienceLists {
+    audienceLists(kinds: [IN_APP, CRM]) {
       id
       name
+      kind
       member_count
     }
   }

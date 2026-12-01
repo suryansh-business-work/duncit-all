@@ -194,6 +194,8 @@ export const socialInboxTypeDefs = gql`
     ai_reply_guidelines: String!
     "A person may reply from 24 hours to 7 days on Meta's human agent tag. Off: every reply stops 24 hours after the person's last message. Turn on only once Meta has approved the app's Human Agent feature."
     human_agent_replies: Boolean!
+    "Connect asks X for the DM permissions too. Turn on only once the X app is allowed Read and write and Direct message, then reconnect the account."
+    x_direct_messages: Boolean!
   }
 
   input SocialSettingsInput {
@@ -211,6 +213,8 @@ export const socialInboxTypeDefs = gql`
     ai_reply_guidelines: String!
     "Omitted (older clients) keeps the saved value."
     human_agent_replies: Boolean
+    "Omitted (older clients) keeps the saved value."
+    x_direct_messages: Boolean
   }
 
   "A tab of the comment queue: every network's comments, or Threads replies on their own."

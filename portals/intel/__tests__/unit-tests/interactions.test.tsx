@@ -186,13 +186,13 @@ describe('filters, uploads, controls and markdown', () => {
 
   it('changes model, environment and sources (picking every source means all)', () => {
     const onChange = vi.fn();
-    renderWithProviders(<ComposerControls value={{ model: 'gpt-4o', environment: 'STAGING', sources: ['GITHUB'] }} onChange={onChange} models={(boot.value as ReturnType<typeof bootstrap>).models} environments={['STAGING']} allowedSources={['GITHUB', 'MEDIA']} onVoice={vi.fn()} />);
+    renderWithProviders(<ComposerControls value={{ model: 'gpt-4o', effort: '', environment: 'STAGING', sources: ['GITHUB'] }} onChange={onChange} models={(boot.value as ReturnType<typeof bootstrap>).models} defaultModel="gpt-4o" deepThinkModel="" environments={['STAGING']} allowedSources={['GITHUB', 'MEDIA']} onVoice={vi.fn()} />);
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'intel.composer.model' }));
-    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'intel.composer.modelValue:GPT-4o mini' }));
-    expect(onChange).toHaveBeenLastCalledWith({ model: 'gpt-4o-mini', environment: 'STAGING', sources: ['GITHUB'] });
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'GPT-4o mini' }));
+    expect(onChange).toHaveBeenLastCalledWith({ model: 'gpt-4o-mini', effort: '', environment: 'STAGING', sources: ['GITHUB'] });
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'intel.composer.sources' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'intel.sources.MEDIA' }));
-    expect(onChange).toHaveBeenLastCalledWith({ model: 'gpt-4o', environment: 'STAGING', sources: [] });
+    expect(onChange).toHaveBeenLastCalledWith({ model: 'gpt-4o', effort: '', environment: 'STAGING', sources: [] });
   });
 
   it('renders code, tables and external links safely', () => {

@@ -7,6 +7,7 @@ import { Reveal } from '@/animations/Reveal';
 import { clubCityName, type DraftAutosaveHandle } from '@duncit/utils';
 
 import { CreatePodStepper } from '@/components/create-pod';
+import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DraftSaveIndicator } from '@/components/create-pod/DraftSaveIndicator';
 import { HostAgainNotice } from '@/components/create-pod/HostAgainNotice';
@@ -131,6 +132,7 @@ export function CreatePodScreen() {
       {ready && isHost && hostAgain !== 'failed' ? (
         <RefreshScrollView showsVerticalScrollIndicator={false}>
           <Reveal>
+            <CommissionOfferBanner kind="HOST" inset />
             {copied ? (
               <YStack paddingHorizontal={16} paddingTop={12}>
                 <HostAgainNotice

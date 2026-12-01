@@ -1,4 +1,9 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import {
+  commissionWaivedSchema,
+  podCommissionOfferSchema,
+} from '@modules/engagement/commissionOffer/commissionOffer.snapshot.model';
+import type { CommissionWaived, PodCommissionOffer } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 
 /** VENUE_RENTAL: a venue's rented-item money (rent less Duncit's rental
  * commission, plus deposits it kept) — raised by the rentals sweep, never by a
@@ -85,6 +90,10 @@ export interface IPaymentReleaseBreakdown {
   /** Payouts beyond what the pod's takings fund (the host remainder below
    * zero), frozen at completion. 0 on older releases. */
   funding_shortfall?: number;
+  /** The commission offers this pod settled with, and what they took off
+   * Duncit's lines. Absent on older releases and on a pod without one. */
+  commission_offers?: PodCommissionOffer[];
+  commission_waived?: CommissionWaived | null;
 }
 
 export interface IPaymentRelease extends Document {
@@ -174,6 +183,8 @@ const releaseBreakdownSchema = new Schema<IPaymentReleaseBreakdown>(
     venue_commission_inclusive: { type: Boolean, default: false },
     venue_bill_applied: { type: Boolean, default: null },
     funding_shortfall: { type: Number, default: 0, min: 0 },
+    commission_offers: { type: [podCommissionOfferSchema], default: [] },
+    commission_waived: { type: commissionWaivedSchema, default: null },
   },
   { _id: false }
 );

@@ -71,7 +71,7 @@ function PodFinanceDetail({ breakdown }: Readonly<{ breakdown: PodFinanceBreakdo
         </Box>
       </Stack>
 
-      {/* The same four-way split (host first) every surface shows for a pod,
+      {/* The same five-way split (host first) every surface shows for a pod,
           read straight off the server waterfall that settles it. */}
       <Card variant="outlined" sx={{ borderRadius: 3, maxWidth: 720 }}>
         <CardContent>

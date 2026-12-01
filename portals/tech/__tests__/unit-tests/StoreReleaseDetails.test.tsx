@@ -8,7 +8,16 @@ import { releaseAdvice, releaseIssue, releasePage, releaseRow } from '../mocks/r
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
 
-import ReleasesPage from '../../src/pages/app-builds/releases';
+import { useSearchParams } from 'react-router';
+import ReleasesPanel from '../../src/pages/app-builds/releases/ReleasesPanel';
+import { memberApp } from '../mocks/mobile-apps.mock';
+
+/** The panel as a workspace mounts it: one application, one store, named by the address. */
+function ReleasesPage() {
+  const [params] = useSearchParams();
+  const store = params.get('store') === 'play' ? 'GOOGLE_PLAY' : 'APP_STORE';
+  return <ReleasesPanel app={memberApp()} store={store} />;
+}
 
 const mount = (entry = '/releases') =>
   renderWithProviders(<></>, {
@@ -16,7 +25,7 @@ const mount = (entry = '/releases') =>
     routes: (
       <>
         <Route path="/releases" element={<ReleasesPage />} />
-        <Route path="/app-builds/settings" element={<p>build settings</p>} />
+        <Route path="/mobile-apps/duncit/settings/credentials" element={<p>build settings</p>} />
       </>
     ),
   });

@@ -5,9 +5,9 @@ import { LEAD_MODELS, LEAD_NAME_FIELDS } from '@modules/crm/crm/leadModels';
 
 /**
  * The leads of one type, as Move leads offers them for picking: name, where,
- * status, owner and score — never a phone or an email, so a marketing manager
- * can move a lead without reading the CRM's contact book. Search, sort,
- * filters and paging follow the CRM's own lead listings.
+ * status, owner and score — never a phone or an email, which picking a lead
+ * does not need. Search, sort, filters and paging follow the CRM's own lead
+ * listings.
  */
 
 export interface LeadToMove {
@@ -42,7 +42,8 @@ export function moveTableConfig(type: CrmLeadEntityType): TableEntityConfig {
   });
 }
 
-type PageDoc = StoredRow & { toObject?: () => StoredRow };
+/** runTableQuery pages hydrated documents; their fields are read off a plain copy. */
+type PageDoc = { toObject: () => StoredRow };
 
 export function toLeadToMove(type: CrmLeadEntityType, doc: StoredRow): LeadToMove {
   const score = doc.quality?.score;
@@ -70,5 +71,5 @@ export async function leadsToMove(type: CrmLeadEntityType, input?: TableQueryInp
     created_at: 1,
   };
   const { docs, total, page, page_size } = await runTableQuery<PageDoc>(LEAD_MODELS[type], {}, input, moveTableConfig(type), { projection });
-  return { total, page, page_size, rows: docs.map((doc) => toLeadToMove(type, doc.toObject ? doc.toObject() : doc)) };
+  return { total, page, page_size, rows: docs.map((doc) => toLeadToMove(type, doc.toObject())) };
 }

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithProviders } from '../testkit';
 import { ops, resetOps } from '../mocks/ops';
+import { memberApp } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -64,39 +65,39 @@ const categoryField = () => screen.findByRole('combobox', { name: /^Primary cate
 describe('Store listing page / states', () => {
   it('shows a placeholder until the listing arrives', () => {
     ops.q = { StoreListing: { loading: true }, AppStoreCategories: { data: { appStoreCategories: [] } } };
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(screen.queryByTestId('store-listing-form')).not.toBeInTheDocument();
     expect(screen.queryByTestId('store-listing-last-saved')).not.toBeInTheDocument();
   });
 
   it('shows the form with a free-text category while Apple categories are still loading', async () => {
     ops.q.AppStoreCategories = { loading: true };
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await screen.findByLabelText(/^Primary category/)).toHaveValue('SOCIAL_NETWORKING');
   });
 
   it('shows a busy save button while saving', async () => {
     ops.mutLoading.UpdateStoreListing = true;
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await screen.findByTestId('store-listing-save')).toBeDisabled();
   });
 });
 
 describe('Store listing page / primary category', () => {
   it('lists Apple categories by readable name', async () => {
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await categoryField()).toHaveTextContent('Social networking');
   });
 
   it('keeps showing a stored category Apple no longer lists', async () => {
     seed({ primary_category: 'GAMES_OLD' });
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await categoryField()).toHaveTextContent('Games old');
   });
 
   it('offers the picker with nothing chosen for a listing with no category yet', async () => {
     seed({ primary_category: '' });
-    renderWithProviders(<StoreListingPage />);
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     expect(await categoryField()).not.toHaveTextContent(/\w/);
   });
 });

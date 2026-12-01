@@ -77,9 +77,9 @@ export async function applySignupMarketingChoice(
     import('@modules/platform/whatsapp/whatsapp.preference.service'),
   ]);
   const writes: Promise<unknown>[] = [
-    whatsappPreferenceService.setMine(userId, 'marketing', optIn),
+    whatsappPreferenceService.setMine(userId, 'marketing', optIn, 'SIGNUP'),
   ];
-  if (email) writes.push(mailPreferenceService.apply(email, ['marketing'], optIn, false));
+  if (email) writes.push(mailPreferenceService.apply(email, ['marketing'], optIn, { trigger: 'SIGNUP', confirm: false }));
   const results = await Promise.allSettled(writes);
   for (const result of results) {
     if (result.status === 'rejected') {

@@ -174,7 +174,10 @@ describe('AudiencePicker', () => {
 
 describe('audience list columns', () => {
   const cols = () =>
-    getAudienceListColumns({ formatDate: (d) => d.toISOString(), onDelete: vi.fn() }, t);
+    getAudienceListColumns(
+      { kind: 'IN_APP', formatDate: (d) => d.toISOString(), onDelete: vi.fn(), onDuplicate: vi.fn() },
+      t,
+    );
   const cell = (field: string, row: ReturnType<typeof makeAudienceListRow>) =>
     render(<>{cols().find((c) => c.field === field)?.cellRenderer?.(row)}</>);
 
@@ -221,6 +224,10 @@ describe('audience list columns', () => {
     expect(screen.getByText('2 filters')).toBeInTheDocument();
     many.unmount();
 
+    const searched = cell('criteria', makeAudienceListRow({ filters: [], search: 'asha' }));
+    expect(screen.getByText('1 filter')).toBeInTheDocument();
+    searched.unmount();
+
     cell('criteria', makeAudienceListRow({ filters: [] }));
     expect(screen.getByText('Everyone')).toBeInTheDocument();
   });
@@ -229,8 +236,9 @@ describe('audience list columns', () => {
 describe('AudienceListsPage', () => {
   it('lists saved lists and opens one on click', async () => {
     __setTableRows([makeAudienceListRow()]);
-    renderWithProviders(<AudienceListsPage />, { mocks: [] });
-    expect(await screen.findByText('Target Audience')).toBeInTheDocument();
+    renderWithProviders(<AudienceListsPage kind="IN_APP" />, { mocks: [] });
+    expect(await screen.findByText('In-App Audience')).toBeInTheDocument();
+    expect(screen.getByText('Saved lists of people on Duncit.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Create list/ })).toBeInTheDocument();
     const row = await screen.findByTestId('table-row');
     // The mock renders the valueGetter text and the cellRenderer, so the name
@@ -243,19 +251,19 @@ describe('AudienceListsPage', () => {
   });
 
   it('says so when there are no lists yet', async () => {
-    renderWithProviders(<AudienceListsPage />, { mocks: [] });
+    renderWithProviders(<AudienceListsPage kind="IN_APP" />, { mocks: [] });
     expect(await screen.findByTestId('table-empty')).toHaveTextContent('No audience lists yet');
   });
 
   it('starts the create wizard', async () => {
-    renderWithProviders(<AudienceListsPage />, { mocks: [] });
+    renderWithProviders(<AudienceListsPage kind="IN_APP" />, { mocks: [] });
     fireEvent.click(await screen.findByRole('button', { name: /Create list/ }));
-    expect(navigateMock.fn).toHaveBeenCalledWith('/audience/new');
+    expect(navigateMock.fn).toHaveBeenCalledWith('/audience/in-app/new');
   });
 
   it('deletes a list after confirming', async () => {
     __setTableRows([makeAudienceListRow()]);
-    renderWithProviders(<AudienceListsPage />, { mocks: [deleteAudienceListMock('l1')] });
+    renderWithProviders(<AudienceListsPage kind="IN_APP" />, { mocks: [deleteAudienceListMock('l1')] });
     await screen.findByTestId('table-row');
     fireEvent.click(screen.getByRole('button', { name: 'Delete list' }));
     expect(await screen.findByText('Delete this audience list?')).toBeInTheDocument();
@@ -265,7 +273,7 @@ describe('AudienceListsPage', () => {
 
   it('surfaces a failed delete instead of closing silently', async () => {
     __setTableRows([makeAudienceListRow()]);
-    renderWithProviders(<AudienceListsPage />, {
+    renderWithProviders(<AudienceListsPage kind="IN_APP" />, {
       mocks: [deleteAudienceListMock('l1', 'nope')],
     });
     await screen.findByTestId('table-row');
@@ -276,7 +284,7 @@ describe('AudienceListsPage', () => {
 
   it('closes the confirm without deleting', async () => {
     __setTableRows([makeAudienceListRow()]);
-    renderWithProviders(<AudienceListsPage />, { mocks: [] });
+    renderWithProviders(<AudienceListsPage kind="IN_APP" />, { mocks: [] });
     await screen.findByTestId('table-row');
     fireEvent.click(screen.getByRole('button', { name: 'Delete list' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
@@ -299,10 +307,10 @@ describe('AudienceListDetailPage', () => {
     expect(screen.getByText('Owned by Asha Rao')).toBeInTheDocument();
     expect(screen.getByText('Everyone browsing Pune')).toBeInTheDocument();
     expect(screen.getByText('1,284 people right now')).toBeInTheDocument();
-    expect(screen.getByText('city: Pune')).toBeInTheDocument();
+    expect(screen.getByText('City: Pune')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Back to audience lists' }));
-    expect(navigateMock.fn).toHaveBeenCalledWith('/audience');
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Audiences' }));
+    expect(navigateMock.fn).toHaveBeenCalledWith('/audience/in-app');
   });
 
   it('surfaces a failed load instead of an endless spinner', async () => {
@@ -324,7 +332,7 @@ describe('AudienceListDetailPage', () => {
         makeAudienceListRow({ filters: [{ field: 'status', op: 'eq', value: 'ACTIVE', values: [] }] }),
       ),
     ]);
-    expect(await screen.findByText('status: ACTIVE')).toBeInTheDocument();
+    expect(await screen.findByText('Status: Active')).toBeInTheDocument();
   });
 
   it('renders a bare criterion that carries neither a value nor values', async () => {
@@ -333,7 +341,7 @@ describe('AudienceListDetailPage', () => {
         makeAudienceListRow({ filters: [{ field: 'whatsapp', op: 'is_true', value: null, values: [] }] }),
       ),
     ]);
-    expect(await screen.findByText('whatsapp')).toBeInTheDocument();
+    expect(await screen.findByText('WhatsApp verified: Yes')).toBeInTheDocument();
   });
 
   it('says so when the list is gone', async () => {
@@ -510,6 +518,8 @@ describe('CreateAudienceListPage', { timeout: 30_000 }, () => {
     owner: 'Asha Rao',
     owner_user_id: 'me',
     filters: [],
+    search: '',
+    mode: 'LIVE',
   };
 
   const renderPage = (mocks: Parameters<typeof renderWithProviders>[1]['mocks']) =>
@@ -647,7 +657,23 @@ describe('CreateAudienceListPage', { timeout: 30_000 }, () => {
     await waitFor(() =>
       expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('“Pune 25+” saved'),
     );
-    expect(navigateMock.fn).toHaveBeenCalledWith('/audience');
+    expect(navigateMock.fn).toHaveBeenCalledWith('/audience/in-app');
+  });
+
+  it('saves what the table is searched for with the filters', async () => {
+    renderPage([
+      audienceFilterOptionsMock,
+      audienceListOwnersMock,
+      createAudienceListMock({ ...listInput, search: 'asha' }),
+    ]);
+    fireEvent.change(await screen.findByLabelText('table-search'), { target: { value: ' asha ' } });
+    expect(await screen.findByText('Search: asha')).toBeInTheDocument();
+    await goToStepTwo();
+    expect(screen.getByText('Search: asha')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText(/List owner/)).toHaveValue('Asha Rao'));
+    fillNameAndDescription();
+    fireEvent.click(screen.getByRole('button', { name: /Save list/ }));
+    await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('“Pune 25+” saved'));
   });
 
   it('shows how many people match, before Next', async () => {
@@ -683,7 +709,7 @@ describe('CreateAudienceListPage', { timeout: 30_000 }, () => {
     it('goes straight back when no filter is applied', async () => {
       renderPage([audienceFilterOptionsMock, audienceListOwnersMock]);
       fireEvent.click(await screen.findByRole('button', { name: 'Back to audience lists' }));
-      expect(navigateMock.fn).toHaveBeenCalledWith('/audience');
+      expect(navigateMock.fn).toHaveBeenCalledWith('/audience/in-app');
     });
 
     it('warns before discarding applied filters', async () => {
@@ -696,7 +722,16 @@ describe('CreateAudienceListPage', { timeout: 30_000 }, () => {
       expect(navigateMock.fn).not.toHaveBeenCalled();
 
       fireEvent.click(screen.getByRole('button', { name: 'Discard filters' }));
-      expect(navigateMock.fn).toHaveBeenCalledWith('/audience');
+      expect(navigateMock.fn).toHaveBeenCalledWith('/audience/in-app');
+    });
+
+    it('warns before discarding a search, which narrows the list as a filter does', async () => {
+      renderPage([audienceFilterOptionsMock, audienceListOwnersMock]);
+      fireEvent.change(await screen.findByLabelText('table-search'), { target: { value: 'asha' } });
+      expect(await screen.findByText('Search: asha')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Back to audience lists' }));
+      expect(await screen.findByText(/1 filter applied/)).toBeInTheDocument();
+      expect(navigateMock.fn).not.toHaveBeenCalled();
     });
 
     it('pluralises the warning and lets you stay', async () => {

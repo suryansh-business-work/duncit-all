@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { useEffect, useMemo, type ReactNode } from 'react';
+import { Controller, useForm, type Control, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Chip, FormControlLabel, Stack, Switch } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
@@ -9,6 +9,9 @@ import { usePromptCopy } from '../i18n/useCopy';
 import { estimateTokens } from '../render';
 import { promptFormSchema, promptInitialValues, type PromptFormValues } from '../schema';
 import type { PromptVariable } from '../types';
+
+/** Draws the model field. A console with a model catalogue passes its picker; without one the name is typed. */
+export type PromptModelField = (control: Control<PromptFormValues, unknown, PromptFormValues>, kind: 'CHAT' | 'VISION') => ReactNode;
 
 export interface PromptFormProps {
   initialValues?: Partial<PromptFormValues>;
@@ -22,6 +25,9 @@ export interface PromptFormProps {
   code?: boolean;
   /** Editing an existing row: the key is fixed, because the feed addresses it. */
   editing?: boolean;
+  modelField?: PromptModelField;
+  /** What the prompt's features need the model for. */
+  modelKind?: 'CHAT' | 'VISION';
   /** Placeholders this prompt must keep, checked by the schema as you type. */
   variables?: readonly PromptVariable[];
   onSubmit: (values: PromptFormValues) => Promise<void> | void;
@@ -41,6 +47,8 @@ export function PromptForm({
   submitLabel,
   code = false,
   editing = false,
+  modelField,
+  modelKind = 'CHAT',
   variables = [],
   onSubmit,
   onCancel,
@@ -49,9 +57,9 @@ export function PromptForm({
   const copy = usePromptCopy();
   const { t } = useTranslation();
   const schema = useMemo(() => promptFormSchema(t, variables), [t, variables]);
-  const { control, handleSubmit, watch, formState } = useForm<PromptFormValues, any, PromptFormValues>({
+  const { control, handleSubmit, watch, formState } = useForm<PromptFormValues, unknown, PromptFormValues>({
     defaultValues: { ...promptInitialValues, ...initialValues },
-    resolver: zodResolver(schema) as unknown as Resolver<PromptFormValues, any, PromptFormValues>,
+    resolver: zodResolver(schema) as unknown as Resolver<PromptFormValues, unknown, PromptFormValues>,
     mode: 'onChange',
   });
 
@@ -98,13 +106,16 @@ export function PromptForm({
             disabled={code}
             hint={copy.hints.category}
           />
-          <RhfTextField
-            control={control}
-            name="target_model"
-            label={copy.fields.model}
-            hint={copy.hints.model}
-          />
+          {modelField ? null : (
+            <RhfTextField
+              control={control}
+              name="target_model"
+              label={copy.fields.model}
+              hint={copy.hints.model}
+            />
+          )}
         </Stack>
+        {modelField?.(control, modelKind)}
         <RhfTextField
           control={control}
           name="content"

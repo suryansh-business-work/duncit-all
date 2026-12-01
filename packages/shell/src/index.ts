@@ -99,6 +99,8 @@ export {
 export { default as FloatingWindow, type FloatingWindowProps, type WindowRect } from './floating-window';
 export { ShellRuntimeProvider, useShellRuntime, type ShellRuntime } from './lib/runtime';
 export { UserMenu, type UserMenuProps } from './chrome/UserMenu';
+// A screen that moved to another console: sends an old bookmark on to it.
+export { MovedToConsole, type MovedToConsoleProps } from './chrome/MovedToConsole';
 export { ProfilePage } from './chrome/ProfilePage';
 // Event Requests — the partner's list (Partners portal) and staff's (Venues /
 // Hosts consoles) of what members asked for when nothing was coming up.
@@ -190,3 +192,24 @@ export {
   type BrandChangeLogRow,
   type BrandTopProduct,
 } from './brand';
+
+// The OpenAI models switched on in the Tech portal: the picker every console uses, with live price and warnings.
+export {
+  EffortSelect,
+  ModelNotice,
+  ModelSelect,
+  OPENAI_MODEL_FIELDS,
+  OPENAI_MODEL_OPTIONS,
+  RhfModelSelect,
+  effortLabel,
+  modelUsd,
+  priceText,
+  warningLabel,
+  warningSeverity,
+  warningText,
+  type EffortSelectProps,
+  type ModelSelectProps,
+  type ModelView,
+  type OpenAiModelOptionsData,
+  type RhfModelSelectProps,
+} from './ai-models';

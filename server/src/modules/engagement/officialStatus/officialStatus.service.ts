@@ -8,6 +8,9 @@ import {
 } from './officialStatus.model';
 import type { OfficialStatusDTO } from './officialStatus.validator';
 import { LocationModel } from '@modules/platform/location/location.model';
+import { shownTo } from '@modules/crm/marketing/campaigns/app/app.gate';
+import { noteStatusWatched } from '@modules/crm/marketing/campaigns/app/app.tracking';
+import type { Viewer } from '@modules/crm/marketing/campaigns/app/app.viewer';
 import { validateMediaUrl } from '@utils/media';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 
@@ -34,6 +37,13 @@ const bad = (message: string) =>
   new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 
 const notFound = () => new GraphQLError('Status not found', { extensions: { code: 'NOT_FOUND' } });
+
+/** A campaign's status is changed and ended with its campaign, so what it showed and what it did stay together. */
+async function assertNotCampaign(id: string) {
+  if (await OfficialStatusModel.exists({ _id: id, campaign_id: { $type: 'string' } })) {
+    throw bad('This status belongs to a campaign. End or delete it from Campaigns.');
+  }
+}
 
 /**
  * What the marketer picked, as the date the rail compares against.
@@ -130,10 +140,15 @@ const toPub = (doc: any, seen: ReadonlySet<string>) => {
     is_live: Boolean(doc.is_active) && (!expiresAt || expiresAt > new Date()),
     seen_by_me: seen.has(id),
     created_by_id: doc.created_by ? String(doc.created_by) : '',
+    campaign_id: doc.campaign_id ?? null,
     created_at: doc.created_at.toISOString(),
     updated_at: doc.updated_at.toISOString(),
   };
 };
+
+/** The campaigns, of these statuses', that this viewer is shown. A signed-out one is shown none. */
+const campaignsShown = async (docs: readonly { campaign_id?: string | null }[], viewerId: string | null | undefined, device: Viewer['device']) =>
+  viewerId ? await shownTo(docs.flatMap((doc) => doc.campaign_id ?? []), { user_id: viewerId, device }) : new Set<string>();
 
 export const officialStatusService = {
   /** Marketing > Status. Every row, expired ones included — this is where an
@@ -156,6 +171,7 @@ export const officialStatusService = {
 
   async update(id: string, input: OfficialStatusDTO) {
     if (!Types.ObjectId.isValid(id)) throw notFound();
+    await assertNotCampaign(id);
     const doc = await OfficialStatusModel.findByIdAndUpdate(id, await toDoc(input), { new: true });
     if (!doc) throw notFound();
     return toPub(doc, new Set<string>());
@@ -163,6 +179,7 @@ export const officialStatusService = {
 
   async remove(id: string) {
     if (!Types.ObjectId.isValid(id)) throw notFound();
+    await assertNotCampaign(id);
     const deleted = await OfficialStatusModel.findByIdAndDelete(id);
     if (!deleted) throw notFound();
     // The watch rows have nothing left to point at, and one row per viewer per
@@ -179,18 +196,23 @@ export const officialStatusService = {
    * matches on its own. Signing in only adds the seen flags — the list itself
    * is the same for everybody browsing one city, and a signed-out viewer gets
    * it with every ring unseen.
+   *
+   * A status an app campaign shows is the exception: it is the campaign's to
+   * give, to the members it is for and on the devices it was made for.
    */
-  async liveFor(locationDocId?: string | null, viewerId?: string | null) {
+  async liveFor(locationDocId?: string | null, viewerId?: string | null, device: Viewer['device'] = null) {
     const now = new Date();
-    const audience: Record<string, unknown>[] = [{ scope: 'GLOBAL' }];
+    const audience: Record<string, unknown>[] = [{ scope: 'GLOBAL' }, { campaign_id: { $type: 'string' } }];
     if (locationDocId && Types.ObjectId.isValid(locationDocId)) {
       audience.push({ scope: 'LOCATION', location_ids: new Types.ObjectId(locationDocId) });
     }
 
-    const docs = await OfficialStatusModel.find({
+    const live = await OfficialStatusModel.find({
       is_active: true,
       $and: [{ $or: [{ expires_at: null }, { expires_at: { $gt: now } }] }, { $or: audience }],
     }).sort({ created_at: -1 });
+    const shown = await campaignsShown(live, viewerId, device);
+    const docs = live.filter((doc) => !doc.campaign_id || shown.has(doc.campaign_id));
 
     const seen = await seenIdsFor(
       viewerId,
@@ -204,13 +226,15 @@ export const officialStatusService = {
    * index: a rail that reports the same slide twice writes the row once, so
    * `view_count` stays people rather than replays.
    */
-  async markSeen(userId: string, statusId: string) {
+  async markSeen(userId: string, statusId: string, device: Viewer['device'] = null) {
     if (!Types.ObjectId.isValid(statusId)) throw notFound();
     const row = {
       user_id: new Types.ObjectId(userId),
       status_doc_id: new Types.ObjectId(statusId),
     };
     await OfficialStatusSeenModel.updateOne(row, { $setOnInsert: row }, { upsert: true });
+    const status = await OfficialStatusModel.findById(row.status_doc_id).select('campaign_id').lean();
+    if (status?.campaign_id) await noteStatusWatched(status.campaign_id, { user_id: userId, device });
     return true;
   },
 

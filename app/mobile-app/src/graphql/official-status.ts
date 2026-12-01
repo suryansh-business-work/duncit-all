@@ -18,6 +18,7 @@ export const OfficialStatusesDocument = gql(`
       link_url
       expires_at
       seen_by_me
+      campaign_id
     }
   }
 `);

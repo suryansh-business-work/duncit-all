@@ -69,6 +69,10 @@ describe('mcp_search_tools', () => {
       ['venues_venue', 14],
       ['mcp_search_tools', 1],
       ['pods_audit_timings', 1],
+      ['pods_money_split', 1],
+      ['pods_potential_money_split', 1],
+      ['pods_risk_money_split', 1],
+      ['pods_settlement_money_split', 1],
     ]);
   });
 

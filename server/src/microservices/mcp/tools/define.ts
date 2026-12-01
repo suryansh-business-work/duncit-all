@@ -25,6 +25,8 @@ export interface ToolSpec<S extends z.ZodObject> {
   annotations?: ToolAnnotationOverrides;
   /** Only for a tool that must take more than the usual input limits (catalog/limits.ts). */
   limits?: ArgLimits;
+  /** Client-specific hints, e.g. OpenAI's file parameters (tools/list `_meta`). */
+  meta?: Readonly<Record<string, unknown>>;
   schema: S;
   run(context: ToolContext, args: z.infer<S>): Promise<unknown>;
 }
@@ -60,6 +62,7 @@ export function defineTool<S extends z.ZodObject>(spec: ToolSpec<S>): CuratedToo
     annotations: spec.annotations,
     inputSchema: withMetaParams(jsonSchemaOf(spec.schema), risk, confirm),
     ...(spec.limits ? { limits: spec.limits } : {}),
+    ...(spec.meta ? { meta: spec.meta } : {}),
     async run(context, args) {
       const parsed = spec.schema.safeParse(args);
       if (!parsed.success) throw new ToolInputError('INVALID_ARGUMENTS', issuesText(parsed.error));

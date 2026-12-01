@@ -9,7 +9,8 @@ type Translate = ReturnType<typeof useTranslation>['t'];
  * would; the server also refuses a chat model it cannot stream with.
  */
 export const buildAskDuncitModelsSchema = (t: Translate) => {
-  const model = z.string().trim().min(1, t('ai.askDuncit.validation.modelRequired')).max(80, t('ai.askDuncit.validation.modelMax'));
+  // Empty follows the default chosen in the Tech portal.
+  const model = z.string().trim().max(80, t('ai.askDuncit.validation.modelMax'));
   const int = (min: number, max: number) =>
     z.coerce.number().int(t('ai.askDuncit.validation.whole')).min(min, t('ai.askDuncit.validation.min', { vars: { min } })).max(max, t('ai.askDuncit.validation.max', { vars: { max } }));
   return z.object({

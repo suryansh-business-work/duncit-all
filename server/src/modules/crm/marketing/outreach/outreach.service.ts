@@ -1,6 +1,5 @@
 import { isValidObjectId, type Types } from 'mongoose';
-import { fromZonedTime } from 'date-fns-tz';
-import { appFormat, getAppTimeZone } from '@utils/app-time';
+import { startOfAppDay } from '@utils/app-time';
 import { escapedSearchRegex, runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { MarketingLeadModel, type MarketingLeadDoc } from '../leads/marketingLead.model';
 import { ownerNamesOf } from '../userNames';
@@ -25,10 +24,8 @@ const DAY_MS = 86_400_000;
 const iso = (value: unknown) => (value instanceof Date ? value.toISOString() : null);
 const id = (value: unknown) => String(value);
 
-/** Midnight today in the admin's zone — the daily limit resets then. */
-export function startOfAppDay(now = new Date()): Date {
-  return fromZonedTime(`${appFormat(now, 'yyyy-MM-dd')}T00:00:00`, getAppTimeZone());
-}
+/** The daily limit resets at midnight in the admin's zone. */
+export { startOfAppDay };
 
 /** Sends and DM tasks this sequence made today: every claim that did not come back skipped or failed. */
 export const sentToday = (sequenceId: Types.ObjectId | string, now = new Date()) =>

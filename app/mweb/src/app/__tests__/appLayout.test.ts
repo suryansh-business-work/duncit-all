@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { bottomNavReserve, isCreatePodRoute, isFullHeightRoute } from '../appLayout';
+
+describe('isCreatePodRoute', () => {
+  it.each([
+    '/create-pod',
+    '/create-pod/',
+    '/create-pod/aaaaaaaaaaaaaaaaaaaaaaaa',
+    '/clubs/c1/pods/new',
+    '/clubs/c1/pods/new/',
+    '/clubs/c1/auto-pods/new',
+  ])('is true where a pod is created (%s)', (pathname) => {
+    expect(isCreatePodRoute(pathname)).toBe(true);
+  });
+
+  it.each([
+    '/',
+    '/create-pod-ideas',
+    '/host/create-pod',
+    '/clubs/c1/pods',
+    '/clubs/c1/pods/newest-pod',
+    '/clubs/c1/pods/p9/edit',
+    '/clubs/auto-pods',
+    '/clubs/pods/new',
+  ])('is false anywhere else (%s)', (pathname) => {
+    expect(isCreatePodRoute(pathname)).toBe(false);
+  });
+});
+
+describe('bottomNavReserve', () => {
+  it('reserves nothing while the bottom bar is hidden, even on a chat room', () => {
+    expect(bottomNavReserve(false, '/')).toBe('0px');
+    expect(bottomNavReserve(false, '/chats/room-1')).toBe('0px');
+  });
+
+  it('reserves only the bar itself on a full-height chat room', () => {
+    expect(isFullHeightRoute('/chats/room-1')).toBe(true);
+    expect(bottomNavReserve(true, '/chats/room-1')).toBe('var(--duncit-bottom-nav-height, 64px)');
+    expect(bottomNavReserve(true, '/venue-chat/v1')).toBe('var(--duncit-bottom-nav-height, 64px)');
+  });
+
+  it('adds the breathing gap on a scrolling page, the chat list included', () => {
+    expect(isFullHeightRoute('/chats')).toBe(false);
+    expect(bottomNavReserve(true, '/chats')).toBe('var(--duncit-bottom-nav-content-offset, 148px)');
+    expect(bottomNavReserve(true, '/')).toBe('var(--duncit-bottom-nav-content-offset, 148px)');
+  });
+});

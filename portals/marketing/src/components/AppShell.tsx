@@ -1,20 +1,33 @@
 import { useMemo, type ReactNode } from 'react';
+import { useQuery } from '@apollo/client/react';
 import { useUserData } from '@duncit/user-context';
 import { PortalAppShell } from '@duncit/shell';
 import { appConfig } from '../config/app-config';
 import { buildNav } from '../config/nav';
 import { clearToken, hasAppAccess } from '../lib/session';
+import { isTabHidden } from '../lib/visibility';
+import { SOCIAL_CHAT_NAV, type SocialChatNavChannel } from '../pages/direct-messages/queries';
+
+/** How often the sidebar reads which chats can be opened and what waits in them. */
+const NAV_POLL_MS = 60_000;
 
 /**
  * The shared console chrome, with one thing of this portal's own: the sidebar
- * is built for the signed-in person's roles, so a section they cannot act on
- * is not shown at all. Everything else — the session gate, sign-out, the
+ * is built for the signed-in person's roles and for the networks whose chats
+ * can be opened, so what they cannot act on is not shown at all. Everything else — the session gate, sign-out, the
  * header, sidebar and breadcrumbs — is the shell's PortalAppShell.
  */
 export default function AppShell({ children }: Readonly<{ children: ReactNode }>) {
   const { user } = useUserData();
   const roles = user?.roles;
-  const nav = useMemo(() => buildNav(roles ?? []), [roles]);
+  // Only for the sidebar: while it loads, or when it fails, the chats' own pages are still a press away on All networks.
+  const { data } = useQuery<{ socialChatChannels: SocialChatNavChannel[] }>(SOCIAL_CHAT_NAV, {
+    skip: !user,
+    pollInterval: NAV_POLL_MS,
+    skipPollAttempt: isTabHidden,
+  });
+  const channels = data?.socialChatChannels;
+  const nav = useMemo(() => buildNav(roles ?? [], channels), [roles, channels]);
 
   return (
     <PortalAppShell config={appConfig} nav={nav} clearToken={clearToken} hasAppAccess={hasAppAccess} profileTo="/profile">

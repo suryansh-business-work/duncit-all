@@ -13,10 +13,23 @@ export interface Vocabulary {
   color: StatusChipColor;
 }
 
-/** Where a file lives: ImageKit, or the VPS store for files over ImageKit's ceiling. */
+/** Where a file lives: ImageKit, or the VPS store. */
 export const MEDIA_STORE: Readonly<Record<string, Vocabulary>> = {
   IMAGEKIT: { key: 'uploads.store.imagekit', color: 'info' },
   VPS: { key: 'uploads.store.vps', color: 'warning' },
+};
+
+/** Where a new file may be sent. */
+export const UPLOAD_STORAGE: Readonly<Record<string, Vocabulary>> = {
+  AUTO: { key: 'uploads.store.auto', color: 'default' },
+  IMAGEKIT: { key: 'uploads.store.imagekit', color: 'info' },
+  VPS: { key: 'uploads.store.vps', color: 'warning' },
+};
+
+/** Who may open a file. */
+export const MEDIA_VISIBILITY: Readonly<Record<string, Vocabulary>> = {
+  PUBLIC: { key: 'uploads.visibility.public', color: 'success' },
+  PRIVATE: { key: 'uploads.visibility.private', color: 'error' },
 };
 
 /** What a file is. */
@@ -61,6 +74,7 @@ export const MEDIA_ACTION: Readonly<Record<string, Vocabulary>> = {
   DELETED: { key: 'uploads.action.deleted', color: 'error' },
   BACKFILLED: { key: 'uploads.action.backfilled', color: 'default' },
   RESCANNED: { key: 'uploads.action.rescanned', color: 'info' },
+  DUPLICATE: { key: 'uploads.action.duplicate', color: 'default' },
 };
 
 /** The AI audit's risk for an image (AI Monitoring's levels). */

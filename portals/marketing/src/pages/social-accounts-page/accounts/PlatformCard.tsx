@@ -6,6 +6,7 @@ import { PROVIDER_ADDS, PROVIDER_LABEL } from '../copy';
 import type { SocialAccount, SocialApp, SocialPlatform, SocialProvider } from '../queries';
 import AccountRow, { type AccountApp } from './AccountRow';
 import ConnectButton, { type ConnectOption } from './ConnectButton';
+import SetupGuide from '../setup-guide/SetupGuide';
 
 interface Props {
   platform: SocialPlatform;
@@ -100,6 +101,9 @@ export default function PlatformCard({ platform, options, appsByProvider, accoun
             ))}
           </Stack>
         )}
+
+        <Divider sx={{ mt: 2, mb: 1 }} />
+        <SetupGuide platform={platform} />
       </CardContent>
     </Card>
   );

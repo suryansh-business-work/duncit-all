@@ -5,18 +5,24 @@ import { Card, CardContent, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
-import { useTranslation } from '@duncit/shell';
+import { RhfModelSelect, useTranslation } from '@duncit/shell';
 import { buildAskDuncitModelsSchema, type AskDuncitModelsFormProps, type AskDuncitModelsValues } from './ask-duncit-models.types';
 
 type ModelsResolver = Resolver<AskDuncitModelsValues, unknown, AskDuncitModelsValues>;
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
-const TEXT_FIELDS = ['default_model', 'evaluator_model', 'transcription_model', 'speech_model', 'speech_voice'] as const;
+/** Each model field, and the kind of work it must be able to do. */
+const MODEL_FIELDS = [
+  { name: 'default_model', kind: 'VISION', allowCustom: true },
+  { name: 'evaluator_model', kind: 'CHAT', allowCustom: true },
+  { name: 'transcription_model', kind: 'TRANSCRIPTION', allowCustom: false },
+  { name: 'speech_model', kind: 'SPEECH', allowCustom: false },
+] as const;
 const NUMBER_FIELDS = ['temperature', 'max_output_tokens', 'max_tool_rounds', 'history_turns', 'low_confidence_threshold'] as const;
 
 /** Every key written out once, so the translation gate can see it. */
-const copy = (t: Translate): Record<(typeof TEXT_FIELDS)[number] | (typeof NUMBER_FIELDS)[number], { label: string; hint: string }> => ({
+const copy = (t: Translate): Record<keyof AskDuncitModelsValues, { label: string; hint: string }> => ({
   default_model: { label: t('ai.askDuncit.models.defaultModel'), hint: t('ai.askDuncit.models.defaultModelHint') },
   evaluator_model: { label: t('ai.askDuncit.models.evaluatorModel'), hint: t('ai.askDuncit.models.evaluatorModelHint') },
   transcription_model: { label: t('ai.askDuncit.models.transcriptionModel'), hint: t('ai.askDuncit.models.transcriptionModelHint') },
@@ -49,11 +55,14 @@ export default function AskDuncitModelsForm({ initialValues, submitting, onSubmi
             {t('ai.askDuncit.models.section')}
           </Typography>
           <Grid container spacing={2}>
-            {TEXT_FIELDS.map((name) => (
+            {MODEL_FIELDS.map(({ name, kind, allowCustom }) => (
               <Grid key={name} size={{ xs: 12, sm: 6 }}>
-                <RhfTextField control={control} name={name} label={labels[name].label} hint={labels[name].hint} fullWidth />
+                <RhfModelSelect control={control} name={name} kind={kind} allowCustom={allowCustom} label={labels[name].label} hint={labels[name].hint} />
               </Grid>
             ))}
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <RhfTextField control={control} name="speech_voice" label={labels.speech_voice.label} hint={labels.speech_voice.hint} fullWidth />
+            </Grid>
             {NUMBER_FIELDS.map((name) => (
               <Grid key={name} size={{ xs: 12, sm: 6, md: 4 }}>
                 <RhfTextField control={control} name={name} type="number" label={labels[name].label} hint={labels[name].hint} fullWidth />

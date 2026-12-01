@@ -94,6 +94,24 @@ describe('CreateTemplateForm', () => {
     await waitFor(() => expect(h.onClose).toHaveBeenCalled());
   });
 
+  it('starts as a utility template', () => {
+    mount();
+    expect(screen.getByRole('combobox', { name: /Meta category/ })).toHaveTextContent('UTILITY');
+  });
+
+  it('starts as the kind of message the screen it is on is for', async () => {
+    const h = mount({ category: 'MARKETING' });
+    await waitFor(() => expect(screen.getByRole('combobox', { name: /Meta category/ })).toHaveTextContent('MARKETING'));
+    type('Template name *', 'diwali_offer');
+    type('Language *', 'English');
+    type('Message body *', 'Happy Diwali');
+    type('Sample message *', 'Happy Diwali');
+    const submit = screen.getByRole('button', { name: 'Submit for review' });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
+    await waitFor(() => expect(h.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ name: 'diwali_offer', category: 'MARKETING' })));
+  });
+
   it('keeps the draft open when AiSensy refused', async () => {
     const onSubmit = vi.fn().mockResolvedValue(false);
     const h = { ...mount({ onSubmit }), onSubmit };

@@ -13,6 +13,7 @@ import { venueLocalYmd } from '@modules/venues/autoExtend/slotGenerator';
 import { podAuditService, snapshotPod } from '@modules/pods/podAudit/podAudit.service';
 import { venueSideOf } from '@modules/finance/finance/breakdown.math';
 import { resolveEffectiveRates } from '@modules/finance/finance/settlement.service';
+import { discountedQuote, discountForPod, reduceRate } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { notifyEach, type NotifyInput } from '@services/notify/notify.service';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import type { SendAssets } from '@modules/platform/whatsapp/whatsapp.media';
@@ -917,6 +918,9 @@ export async function applyDecline(slot: IVenueSlot, reason: string, actor: Decl
     { new: true }
   );
   if (!pod) return;
+  // The venue's commission offer goes back with it; the host's stays on the pod.
+  const { resyncCommissionOffers } = await import('@modules/pods/pod/pod.commissionOffers');
+  await resyncCommissionOffers(pod);
   if (closing) {
     // The thread keeps the record the deleted hold no longer can — and is where
     // the host sends a new offer from.
@@ -1082,11 +1086,13 @@ export async function applyApproval(slot: IVenueSlot, actor: ApproveActor) {
 /**
  * What a request pays the venue. An offer's terms are already priced: the
  * venue receives the full price and Duncit's commission rides on top. A legacy
- * slot's charge has the commission taken out of it, as it always did.
+ * slot's charge has the commission taken out of it, as it always did. A
+ * commission offer on the pod reduces it either way, as it will settle.
  */
-function venueMoneyOf(slot: IVenueSlot, spots: number, commissionPct: number) {
+function venueMoneyOf(slot: IVenueSlot, spots: number, standardPct: number, discountPct: number) {
+  const commissionPct = reduceRate(standardPct, discountPct);
   if (slot.offer) {
-    const { quote } = currentTerms(slot.offer);
+    const quote = discountedQuote(currentTerms(slot.offer).quote, discountPct);
     return { pct: quote.platform_fee_pct, commission: quote.platform_fee, receives: quote.venue_payout };
   }
   // The slot's charge by its mode — per hour of its window, or per person at a
@@ -1434,12 +1440,18 @@ export const venueSlotService = {
 
     const [pod, venue, rates] = await Promise.all([
       PodModel.findById(podId).select(
-        'pod_title pod_description pod_hosts_id pod_type no_of_spots'
+        'pod_title pod_description pod_hosts_id pod_type no_of_spots venue_id commission_offers'
       ),
       VenueModel.findById(slot.venue_id).select('venue_name'),
       resolveEffectiveRates({ venueId: String(slot.venue_id) }),
     ]);
     if (!pod) fail('NOT_FOUND', 'The pod for this request no longer exists');
+    // What the pod's commission offers take off the venue commission.
+    const venueDiscount = discountForPod({
+      commission_offers: pod!.commission_offers,
+      pod_hosts_id: pod!.pod_hosts_id,
+      venue_id: slot.venue_id,
+    }).VENUE_COMMISSION;
 
     const host: any = await UserModel.findById((pod!.pod_hosts_id ?? [])[0])
       .select('profile.first_name profile.last_name auth.email auth.phone.number auth.phone.extension')
@@ -1449,7 +1461,7 @@ export const venueSlotService = {
     // free pod quotes nothing: the host settles the venue directly.
     const money = isFreePod(pod)
       ? { pct: rates.venue_commission_percent, commission: 0, receives: 0 }
-      : venueMoneyOf(slot, pod!.no_of_spots ?? 0, rates.venue_commission_percent);
+      : venueMoneyOf(slot, pod!.no_of_spots ?? 0, rates.venue_commission_percent, venueDiscount);
 
     return {
       ...toRequestRow(slot, pod, host, venue?.venue_name ?? ''),

@@ -132,8 +132,16 @@ jest.mock('@/components/chat-preview/ChatPreviewCard', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Text } = require('react-native');
   return {
-    ChatPreviewCard: ({ kind, id, onOpen }: { kind: string; id: string; onOpen: () => void }) => (
-      <Text testID="chat-preview-stub" onPress={onOpen}>{`${kind}:${id}`}</Text>
+    ChatPreviewCard: (props: {
+      kind: string;
+      id: string;
+      onOpen: () => void;
+      isExpired?: boolean;
+    }) => (
+      <Text
+        testID={props.isExpired ? 'chat-preview-stub-ended' : 'chat-preview-stub'}
+        onPress={props.onOpen}
+      >{`${props.kind}:${props.id}`}</Text>
     ),
   };
 });
@@ -549,6 +557,28 @@ describe('PodDetailsScreen', () => {
     expect(mockNavigate).not.toHaveBeenCalledWith('Checkout', expect.anything());
     // Lands on the same confirmation a paid booking ends on (ticket download).
     expect(mockNavigate).toHaveBeenCalledWith('FreeJoinSuccess', { podId: 'p1' });
+  });
+
+  it('tells the stats and the chat a pod is over only once it has ended', () => {
+    const at = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
+    const show = (start: number, end: number) =>
+      mockedPod.mockReturnValue({
+        ...podData,
+        pod: { ...pod, pod_date_time: at(start), pod_end_date_time: at(end) },
+        savedInitially: false,
+        isLoading: false,
+      });
+    show(-1, 1);
+    const { unmount } = renderWithProviders(<PodDetailsScreen />);
+    expect(screen.getByTestId('pod-info-spots-left-stat')).toBeOnTheScreen();
+    expect(screen.getByTestId('chat-preview-stub')).toBeOnTheScreen();
+    unmount();
+
+    show(-3, -1);
+    renderWithProviders(<PodDetailsScreen />);
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined1 of 5');
+    expect(screen.queryByTestId('pod-info-spots-left-stat')).toBeNull();
+    expect(screen.getByTestId('chat-preview-stub-ended')).toBeOnTheScreen();
   });
 
   describe('a pod that has started but not ended', () => {

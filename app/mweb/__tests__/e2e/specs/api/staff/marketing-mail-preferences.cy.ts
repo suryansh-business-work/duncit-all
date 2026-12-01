@@ -1,11 +1,12 @@
 /// <reference types="cypress" />
 import { revokeRunRoles, signInRunMember } from '../../../support/access-steps';
-import { asRole, call, expectCallsRefused, expectRead } from '../../../support/api-staff';
+import { asRole, call, expectCallsRefused, expectRead, NO_ID } from '../../../support/api-staff';
 
 /**
- * Marketing › Mail Preferences analytics (content/mailPreference): the
- * opt-out report and the per-change log, read by SUPER_ADMIN, CITY_ADMIN and
- * MARKETING_MANAGER (mailPreference.resolver.ts ANALYTICS_ROLES).
+ * Communications › Mail Preferences (content/mailPreference): the opt-out
+ * report, the per-change log and one change in full, read by SUPER_ADMIN,
+ * CITY_ADMIN, COMMUNICATIONS_MANAGER and MARKETING_MANAGER
+ * (mailPreference.resolver.ts ANALYTICS_ROLES).
  *
  * The change the report is checked against is the run account's own: it
  * re-confirms a category it already receives (setMyMailPreference enabled:
@@ -13,7 +14,7 @@ import { asRole, call, expectCallsRefused, expectRead } from '../../../support/a
  * sends the confirmation email an opt-out does (mailPreference.service.ts
  * apply), so no mail goes anywhere.
  *
- * Scenario map: Marketing › Mail Preferences analytics.
+ * Scenario map: Communications › Mail Preferences.
  */
 
 const MY_PREFS = `query E2eMyMailPrefs { myMailPreferences { email categories { category required enabled } } }`;
@@ -30,7 +31,13 @@ const ANALYTICS = (range: number) =>
 const LOGS = call(
   'mailPreferenceLogsTable',
   `query E2eMailLogs($search: String) { mailPreferenceLogsTable(query: { search: $search, page_size: 5 }) {
-    total rows { email user_id category enabled source created_at }
+    total rows { id email user_id category enabled source trigger reason created_at }
+  } }`,
+);
+const DETAIL = call(
+  'mailPreferenceLogDetail',
+  `query E2eMailLogDetail($id: ID!) { mailPreferenceLogDetail(id: $id) {
+    log { id email category enabled trigger reason } preference { email categories { category enabled } } history { id email }
   } }`,
 );
 
@@ -56,7 +63,7 @@ describe('API · Mail preference analytics count the change a person just made',
   });
 
   after(() => {
-    revokeRunRoles(['CITY_ADMIN', 'SUPPORT_USER']);
+    revokeRunRoles(['CITY_ADMIN', 'COMMUNICATIONS_MANAGER', 'SUPPORT_USER']);
   });
 
   it('MMP-01 a re-confirmed category is logged for that person, newest first, and counted as an opt-in for the day', () => {
@@ -101,8 +108,31 @@ describe('API · Mail preference analytics count the change a person just made',
     });
   });
 
-  it('MMP-03 a member and SUPPORT_USER cannot read the opt-out report or the change log', () => {
-    const calls = [ANALYTICS(7), { ...LOGS, variables: { search: '' } }];
+  it('MMP-03 a change opens in full: how it was made, what the person receives now and their whole history', () => {
+    cy.gql<{ myMailPreferences: { email: string } }>(MY_PREFS, {}, { token: memberToken }).then(({ myMailPreferences }) => {
+      asRole('COMMUNICATIONS_MANAGER', (token) => {
+        cy.gqlRaw(LOGS.query, { search: myMailPreferences.email }, { token }).then((body) => {
+          const page = body.data?.mailPreferenceLogsTable as { rows: Array<{ id: string }> };
+          const [latest] = page.rows;
+          cy.gqlRaw(DETAIL.query, { id: latest.id }, { token }).then((detail) => {
+            expect(detail.errors).to.be.undefined;
+            const opened = detail.data?.mailPreferenceLogDetail as {
+              log: { id: string; trigger: string };
+              preference: { email: string };
+              history: Array<{ id: string; email: string }>;
+            };
+            expect(opened.log).to.include({ id: latest.id, trigger: 'SETTINGS' });
+            expect(opened.preference.email).to.equal(myMailPreferences.email);
+            expect(opened.history.map((row) => row.id), 'this change is in the history').to.include(latest.id);
+            opened.history.forEach((row) => expect(row.email).to.equal(myMailPreferences.email));
+          });
+        });
+      });
+    });
+  });
+
+  it('MMP-04 a member and SUPPORT_USER cannot read the opt-out report, the change log or one change', () => {
+    const calls = [ANALYTICS(7), { ...LOGS, variables: { search: '' } }, { ...DETAIL, variables: { id: NO_ID } }];
     expectCallsRefused(memberToken, calls);
     asRole('SUPPORT_USER', (token) => expectCallsRefused(token, calls));
   });

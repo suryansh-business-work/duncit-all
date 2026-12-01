@@ -5,6 +5,10 @@ import {
   navigateForPushLink,
   usePushNotificationDeepLink,
 } from '@/hooks/usePushNotificationDeepLink';
+import { reportAppCampaign } from '@/services/app-campaign';
+
+jest.mock('@/services/app-campaign', () => ({ reportAppCampaign: jest.fn() }));
+const mockReport = reportAppCampaign as jest.Mock;
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -27,6 +31,7 @@ const response = (link: unknown) => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockReport.mockResolvedValue(true);
   mockGetLast.mockResolvedValue(null);
   mockAddListener.mockReturnValue({ remove: mockRemove });
 });
@@ -86,6 +91,58 @@ describe('usePushNotificationDeepLink', () => {
 
     unmount();
     expect(mockRemove).toHaveBeenCalled();
+  });
+
+  describe('a push a campaign sent', () => {
+    const campaignPush = (campaign_id: unknown, identifier?: string) => ({
+      notification: { request: { identifier, content: { data: { link: '/earn', campaign_id } } } },
+    });
+    const tap = (pushed: unknown) =>
+      (mockAddListener.mock.calls.at(-1)?.[0] as (r: unknown) => void)(pushed);
+    const settle = async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    };
+    const CLICKED = { channel: 'NOTIFICATION', kind: 'CLICKED' };
+
+    it('tells it that its push was followed, and opens the link untouched', () => {
+      renderHook(() => usePushNotificationDeepLink());
+      tap(campaignPush('c1', 'push-1'));
+      expect(mockReport.mock.calls).toEqual([[{ ...CLICKED, campaignId: 'c1' }]]);
+      expect(mockNavigate).toHaveBeenCalledWith('Earn');
+    });
+
+    it('tells one tap once, however often it is handed over', async () => {
+      mockGetLast.mockResolvedValue(campaignPush('c1', 'push-2'));
+      const first = renderHook(() => usePushNotificationDeepLink());
+      await settle();
+      tap(campaignPush('c1', 'push-2'));
+      first.unmount();
+      renderHook(() => usePushNotificationDeepLink());
+      await settle();
+      expect(mockReport).toHaveBeenCalledTimes(1);
+      tap(campaignPush('c1', 'push-3'));
+      expect(mockReport).toHaveBeenCalledTimes(2);
+    });
+
+    it('tells every tap of a push that does not say which it is', () => {
+      renderHook(() => usePushNotificationDeepLink());
+      tap(campaignPush('c1'));
+      tap(campaignPush('c1'));
+      expect(mockReport).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+      ['an ordinary push', response('/earn')],
+      ['something that is no campaign', campaignPush(42, 'push-4')],
+      ['a push with no data', { notification: { request: { content: { data: null } } } }],
+      ['a push with no request', { notification: {} }],
+      ['a response with no push', {}],
+    ])('reports nothing for %s', (_what, pushed) => {
+      renderHook(() => usePushNotificationDeepLink());
+      expect(() => tap(pushed)).not.toThrow();
+      expect(mockReport).not.toHaveBeenCalled();
+    });
   });
 
   it('ignores a cold start with no pending response', async () => {

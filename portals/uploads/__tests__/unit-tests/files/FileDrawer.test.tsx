@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
-import { DELETE_UPLOADED_FILE, RESCAN_UPLOADED_FILE, UPLOADED_FILE } from '../../../src/pages/files/detail/queries';
+import { DELETE_UPLOADED_FILE, RESCAN_UPLOADED_FILE, UPLOADED_FILE, UPLOADED_FILE_ACCESS } from '../../../src/pages/files/detail/queries';
 import type { FileRow } from '../../../src/pages/files/queries';
 import { fileDetail, fileRow } from '../../mocks/fixtures';
 import { renderWithProviders } from '../../testkit';
@@ -62,6 +62,44 @@ describe('FileDrawer', () => {
     expect(history.getByText('Rescanned')).toBeInTheDocument();
     expect(history.getByText('Duncit')).toBeInTheDocument();
     expect(history.getByText('Asked again after a model update')).toBeInTheDocument();
+  });
+
+  it('downloads the file through its own store’s switch', async () => {
+    renderDrawer([detailMock(fileDetail({ store: 'VPS', url: 'https://server.duncit.com/media/a.jpg' }))]);
+    expect(await screen.findByRole('link', { name: 'Download' })).toHaveAttribute('href', 'https://server.duncit.com/media/a.jpg?download=1');
+    const fields = within(screen.getByTestId('uploads-file-fields'));
+    expect(fields.getByText('Launch cover')).toBeInTheDocument();
+    expect(fields.getByText('abc123')).toBeInTheDocument();
+    expect(fields.getByText('Public')).toBeInTheDocument();
+  });
+
+  it('previews a PDF in place', async () => {
+    renderDrawer([detailMock(fileDetail({ kind: 'DOCUMENT', mime_type: 'application/pdf', scan: null }))]);
+    expect(await screen.findByTitle('cover.jpg')).toHaveAttribute('src', row.url);
+  });
+
+  const accessMock = (answer: Partial<MockedResponse>): MockedResponse => ({
+    request: { query: UPLOADED_FILE_ACCESS, variables: { id: 'file-1' } },
+    maxUsageCount: 5,
+    ...answer,
+  });
+  const privateDetail = () => fileDetail({ visibility: 'PRIVATE', public_url: null, scan: null });
+
+  it('opens a private file through its signed link, and offers no public URL to copy', async () => {
+    const url = 'https://server.duncit.com/upload/private/a.jpg?token=signed';
+    renderDrawer([
+      detailMock(privateDetail()),
+      accessMock({ result: { data: { uploadedFileAccessLink: { __typename: 'UploadedFileAccessLink', url, expires_at: '2026-10-26T10:10:00.000Z' } } } }),
+    ]);
+    expect(await screen.findByRole('img', { name: 'cover.jpg' })).toHaveAttribute('src', url);
+    expect(screen.getByText(/This file is private/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Copy the file URL' })).not.toBeInTheDocument();
+  });
+
+  it('says why a private file could not be opened', async () => {
+    renderDrawer([detailMock(privateDetail()), accessMock({ error: new Error('This private file is opened from the screen it was sent to') })]);
+    expect(await screen.findByText('This private file is opened from the screen it was sent to')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Open file' })).not.toBeInTheDocument();
   });
 
   it('says a document is not scanned, and opens it in a new tab', async () => {

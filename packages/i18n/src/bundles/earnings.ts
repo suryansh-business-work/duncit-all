@@ -23,8 +23,9 @@ import type { NestedCatalogue } from '../catalogue';
  */
 export const EARNINGS_BUNDLE: NestedCatalogue = {
   earnings: {
-    // The simplified four-bucket split (buildEarningsSplit): who takes what
-    // from the total collection. The four amounts add back to the collection.
+    // The simplified five-bucket split (buildEarningsSplit): who takes what
+    // from the total collection. The five amounts add back to the collection,
+    // and GST is never counted as Duncit's.
     split: {
       heading: 'Where the rest goes',
       shareOfCollection: '{pct}% of collection',
@@ -32,12 +33,20 @@ export const EARNINGS_BUNDLE: NestedCatalogue = {
       venueSlotLabel: 'Venue slot price',
       venueSlotFormula: 'Fixed price the venue set for your slot (once per pod)',
       lessVenueCommissionLabel: 'Less: Duncit commission from venue @{pct}%',
+      // A booked offer pays the venue its whole amount; Duncit's commission on
+      // it is worked out on the agreed price and sits under Duncit's row only.
+      venuePaidLabel: 'Paid to the venue',
+      venuePaidFormula: 'What the venue gets for this booking (once per pod)',
+      venueCommissionAgreedFormula: 'Taken on the price agreed with the venue',
       clubTitle: 'Club Admin Take',
       clubAdminLabel: 'Club admin share @{pct}%',
       clubAdminFormula: '{pool} (after GST & platform fee) × {pct}%',
-      duncitTitle: 'Duncit Commission & Govt Charges',
+      duncitFeesTitle: 'Duncit Commission & Fees',
+      duncitNote: 'What Duncit charges to run the platform. No GST is counted here.',
       hostCommissionLabel: 'Commission from host @{pct}%',
       venueCommissionLabel: 'Commission from venue @{pct}%',
+      govtTitle: 'Govt Charges (GST)',
+      govtNote: 'Tax already inside the ticket price. It goes to the government, not to Duncit.',
       gstLabel: 'GST @{pct}% (paid to Govt.)',
       gstFormula: '{amount} (total collection) × {pct} ÷ {divisor}',
       platformFeeLabel: 'Platform fee @{pct}%',
@@ -49,7 +58,8 @@ export const EARNINGS_BUNDLE: NestedCatalogue = {
       hostReceivesLabel: 'Host receives',
       reconcileWarning:
         'These figures do not reconcile — refresh, or contact support if this persists.',
-      hostNetFormula: '{amount} − {venue} venue − {club} club admin − {duncit} Duncit & Govt.',
+      hostNetSplitFormula:
+        '{amount} − {venue} venue − {club} club admin − {duncit} Duncit − {gst} GST',
     },
     statement: {
       clubAdminFormula: '{pool} × {pct}%',

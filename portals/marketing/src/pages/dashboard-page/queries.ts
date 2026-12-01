@@ -88,15 +88,6 @@ export const MARKETING_DASHBOARD = gql`
         upcoming
         failed
       }
-      leads {
-        found
-        qualified
-        qualified_score
-        by_status {
-          label
-          count
-        }
-      }
       runs {
         awaiting_approval
         running
@@ -177,7 +168,6 @@ export interface MarketingDashboard {
     upcoming: number;
     failed: number;
   };
-  leads: { found: number; qualified: number; qualified_score: number; by_status: DashboardPoint[] };
   runs: { awaiting_approval: number; running: number; completed: number; failed: number; spend: number };
   /** Standing, and "mine" is the person asking. */
   inbox: { open: number; flagged: number; unassigned: number; mine: number; open_dms: number };

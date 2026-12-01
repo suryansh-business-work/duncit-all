@@ -20,12 +20,15 @@ export function PodShopProductRow({
   onUpdate,
   onInfo,
   readOnly,
+  isExpired = false,
 }: Readonly<{
   product: Product;
   quantity: number;
   onUpdate: (productId: string, quantity: number) => void;
   onInfo: (productId: string) => void;
   readOnly?: boolean;
+  /** The pod is over: the product and its price, with no stock left to report. */
+  isExpired?: boolean;
 }>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
@@ -48,9 +51,11 @@ export function PodShopProductRow({
         <Text fontSize={14} fontWeight="600" color="$color">
           {product.product_name}
         </Text>
-        <Text fontSize={12} color="$muted">
-          Available {maxQuantity}
-        </Text>
+        {isExpired ? null : (
+          <Text fontSize={12} color="$muted">
+            Available {maxQuantity}
+          </Text>
+        )}
         {canBuy ? (
           <XStack marginTop={6}>
             <CartQuantityControl

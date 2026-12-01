@@ -60,12 +60,22 @@ jest.mock('@modules/platform/appBuild/releaseGuards', () => ({
   announceRelease: jest.fn(),
 }));
 
+jest.mock('@modules/platform/mobileApp/releasePolicy', () => ({
+  ...jest.requireActual('@modules/platform/mobileApp/releasePolicy'),
+  // The rules have their own suite; here they let every push through unless a test says otherwise.
+  assertReleasePolicy: jest.fn(),
+  assertConfirmed: jest.fn(async () => ''),
+}));
+
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { logs } from '@observability/log';
 import { AppBuildModel } from '../../appBuild.model';
 import { pushBuildToAppStore, resumeAppStoreReleases } from '../../appStoreRelease.service';
+import { assertConfirmed, assertReleasePolicy } from '@modules/platform/mobileApp/releasePolicy';
+import { MobileReleaseLockModel } from '@modules/platform/mobileApp/mobileApp.model';
+import { isReleaseLocked } from '@modules/platform/mobileApp/releaseLock';
 import { AscError, findApp } from '../../appStoreConnect.gateway';
 import { requireAscConfig } from '../../iosSigning.service';
 import * as uploads from '../../ascBuildUpload.gateway';
@@ -260,6 +270,54 @@ describe('pushBuildToAppStore — refusals', () => {
   });
 });
 
+describe('pushBuildToAppStore — one release, once', () => {
+  /** The driver stops at its first step, so the push stays PUSHING for the assertions. */
+  const holdDriver = () => m(findApp).mockReturnValue(new Promise(() => undefined));
+  const CONFIRM = { app: 'DUNCIT' as const, identifier: 'com.example.app', version: '1.5.0', idempotency_key: 'press-1' };
+
+  it('answers a repeat of the same press with the release it already started', async () => {
+    const build = await makeBuild();
+    holdDriver();
+    m(assertConfirmed).mockResolvedValue('press-1');
+    const first = await pushBuildToAppStore(build.id, 'TESTFLIGHT', BY, CONFIRM);
+    expect(first.app_store_releases[0].idempotency_key).toBe('press-1');
+    const again = await pushBuildToAppStore(build.id, 'TESTFLIGHT', BY, CONFIRM);
+    expect(again.id).toBe(build.id);
+    expect((await AppBuildModel.findById(build.id).lean())?.app_store_releases).toHaveLength(1);
+    m(assertConfirmed).mockResolvedValue('');
+  });
+
+  it('holds the application’s production lock for an App Review push, so another build cannot go at the same time', async () => {
+    const first = await makeBuild();
+    const second = await makeBuild({ build_no: 'IOS-2', build_number: '43' });
+    holdDriver();
+    m(getStoreListing).mockResolvedValue(completeListing());
+    const started = await pushBuildToAppStore(first.id, 'APP_STORE', BY);
+    expect(started.app_store_releases[0]).toMatchObject({ track: 'APP_STORE', status: 'PUSHING', release_notes: 'Bug fixes', distribution: 'PUBLIC' });
+    expect(await isReleaseLocked('DUNCIT', 'IOS')).toBe(true);
+    expect(await isReleaseLocked('CRM', 'IOS')).toBe(false);
+    await expect(pushBuildToAppStore(second.id, 'APP_STORE', BY)).rejects.toMatchObject({
+      message: 'Another production release of this application is still processing. Wait for it to finish.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+    expect((await AppBuildModel.findById(second.id).lean())?.app_store_releases).toHaveLength(0);
+  });
+
+  it('lets only one of two presses in the same second open a push, and gives the lock back for the other', async () => {
+    const build = await makeBuild();
+    m(getStoreListing).mockResolvedValue(completeListing());
+    // The other press wins between this one’s checks and its write.
+    m(assertReleasePolicy).mockImplementationOnce(async () => {
+      await AppBuildModel.updateOne({ _id: build._id }, { $push: { app_store_releases: entry({ heartbeat_at: new Date() }) } });
+    });
+    await expect(pushBuildToAppStore(build.id, 'APP_STORE', BY)).rejects.toMatchObject({
+      message: 'A push to App Store Connect is already in progress for IOS-1.',
+    });
+    expect((await AppBuildModel.findById(build.id).lean())?.app_store_releases).toHaveLength(1);
+    expect(await MobileReleaseLockModel.countDocuments({ key: 'DUNCIT:IOS' })).toBe(0);
+  });
+});
+
 describe('pushBuildToAppStore — TestFlight, start to finish', () => {
   it('uploads the IPA, waits out processing and announces the build on TestFlight', async () => {
     const build = await makeBuild();
@@ -422,6 +480,37 @@ describe('resumeAppStoreReleases — each step', () => {
     expect((await release(build.id)).status).toBe('PUSHING');
   });
 
+  it('submits a Duncit CRM build as its own app, held for a person after approval, with no iPad set', async () => {
+    const build = await seeded(entry({ track: 'APP_STORE', step: 'LISTING', stage: STAGE.LISTING, asc_app_id: 'app-crm', asc_build_id: 'asc-build-1' }));
+    await AppBuildModel.updateOne({ _id: build._id }, { $set: { app: 'CRM' } });
+    m(getStoreListing).mockResolvedValue(completeListing({ ipad_screenshots: [] }));
+    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-1', first: true });
+    m(listings.upsertVersionLocalization).mockResolvedValue('loc-1');
+    m(fetchStoreAssets).mockResolvedValue([]);
+    m(openReviewSubmission).mockResolvedValue('submission-1');
+
+    await resumeAppStoreReleases();
+    await finished(build.id);
+
+    expect((await release(build.id)).status).toBe('RELEASED');
+    expect(requireAscConfig).toHaveBeenCalledWith('CRM');
+    expect(getStoreListing).toHaveBeenCalledWith('CRM', 'IOS');
+    expect(m(listings.ensureAppStoreVersion).mock.calls[0][4]).toBe('MANUAL');
+    expect(syncScreenshotSet).toHaveBeenCalledTimes(1);
+    expect(announce.mock.calls[0][0]).toEqual(['SLACK_CRM_ANDROID_BUILDS_CHANNEL', 'SLACK_IOS_BUILDS_CHANNEL']);
+    expect(announce.mock.calls[0][1]).toContain('Duncit CRM iOS v');
+  });
+
+  it('reads the release rules again before review, and stops there when one no longer holds', async () => {
+    const build = await seeded(entry({ track: 'APP_STORE', step: 'SUBMIT', stage: STAGE.SUBMIT, asc_app_id: 'app-1', version_id: 'version-1' }));
+    m(assertReleasePolicy).mockRejectedValueOnce(new Error('Duncit CRM must stay private'));
+    await resumeAppStoreReleases();
+    await finished(build.id);
+    expect(await release(build.id)).toMatchObject({ status: 'FAILED', error: 'Duncit CRM must stay private' });
+    expect(submitForReview).not.toHaveBeenCalled();
+  });
+
   it('applies the listing and submits an App Review push, leaving out What’s New on a first version', async () => {
     const build = await seeded(entry({ track: 'APP_STORE', step: 'PROCESSING', stage: STAGE.PROCESSING, asc_app_id: 'app-1', asc_build_id: 'asc-build-1' }));
     const listing = completeListing();
@@ -452,7 +541,7 @@ describe('resumeAppStoreReleases — each step', () => {
       })
     );
     expect(listings.setPrimaryCategory).toHaveBeenCalledWith('asc-token', 'info-1', 'SOCIAL_NETWORKING');
-    expect(listings.ensureAppStoreVersion).toHaveBeenCalledWith('asc-token', 'app-1', '1.5.0', '2026 Duncit');
+    expect(listings.ensureAppStoreVersion).toHaveBeenCalledWith('asc-token', 'app-1', '1.5.0', '2026 Duncit', 'AFTER_APPROVAL');
     expect(m(listings.upsertVersionLocalization).mock.calls[0]).toEqual(['asc-token', 'version-1', { ...appleListing, whatsNew: '' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPHONE_67', [{ url: 'https://cdn/iphone-1.png' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPAD_PRO_3GEN_129', [{ url: 'https://cdn/ipad-1.png' }]);

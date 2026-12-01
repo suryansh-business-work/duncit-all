@@ -245,7 +245,13 @@ describe('useTemplateFields', () => {
 
   const mount = (
     initial: Partial<Form>,
-    props: { template: AisensyTemplate | null; campaign: AisensyCampaign | null; resetCount: number }
+    props: {
+      template: AisensyTemplate | null;
+      campaign: AisensyCampaign | null;
+      resetCount: number;
+      savedFor?: string;
+      newButton?: Record<string, unknown>;
+    }
   ) =>
     renderHook(
       (p: typeof props) => {
@@ -309,5 +315,76 @@ describe('useTemplateFields', () => {
       { template: tpl({}), campaign: null, resetCount: 0 }
     );
     await waitFor(() => expect(result.current.getValues('buttons')).toEqual([{ index: 0, value: 'ORD-1' }]));
+  });
+
+  it('carries whatever else a form keeps on a button row, and starts a new row with it', async () => {
+    const two = tpl({ cta_buttons: [{ text: 'Track', url_param: 1 }, { text: 'Help', url_param: 2 }] });
+    const { result } = mount(
+      { buttons: [{ index: 0, value: 'ORD-1', url: 'https://duncit.com/a' } as Form['buttons'][number]] },
+      { template: two, campaign: null, resetCount: 0, newButton: { url: '' } }
+    );
+    await waitFor(() =>
+      expect(result.current.getValues('buttons')).toEqual([
+        { index: 0, value: 'ORD-1', url: 'https://duncit.com/a' },
+        { index: 1, value: '', url: '' },
+      ])
+    );
+  });
+
+  describe('on a page', () => {
+    const own = { media_url: 'https://cdn.example.test/own.png', media_filename: 'own.png' };
+    const named = (name: string, media_url = `https://cdn.example.test/${name}.png`) =>
+      ({ name, media_url, media_filename: '' }) as AisensyCampaign;
+    const page = (campaign: AisensyCampaign | null, savedFor: string, template: AisensyTemplate | null = tpl({})) => ({
+      template,
+      campaign,
+      resetCount: 0,
+      savedFor,
+    });
+    const asset = (result: { current: { getValues: (name: 'media_url') => string } }) =>
+      result.current.getValues('media_url');
+
+    it('keeps the asset that was saved, before AiSensy has answered and once it has', async () => {
+      const { result, rerender } = mount(own, page(null, 'diwali', null));
+      expect(asset(result)).toBe(own.media_url);
+      rerender(page(named('diwali'), 'diwali'));
+      await waitFor(() => expect(result.current.getValues('media_required')).toBe(true));
+      expect(asset(result)).toBe(own.media_url);
+      expect(result.current.getValues('media_filename')).toBe('own.png');
+    });
+
+    it('takes another campaign’s own asset, and the first one’s own on the way back', async () => {
+      const { result, rerender } = mount(own, page(named('diwali'), 'diwali'));
+      rerender(page(named('holi'), 'diwali'));
+      await waitFor(() => expect(asset(result)).toBe('https://cdn.example.test/holi.png'));
+      rerender(page(named('diwali'), 'diwali'));
+      await waitFor(() => expect(asset(result)).toBe('https://cdn.example.test/diwali.png'));
+    });
+
+    it('takes the campaign’s own asset where none was saved, and for a new send', async () => {
+      const saved = mount({}, page(named('diwali'), 'diwali'));
+      await waitFor(() => expect(asset(saved.result)).toBe('https://cdn.example.test/diwali.png'));
+      const fresh = mount(own, page(named('holi'), ''));
+      await waitFor(() => expect(asset(fresh.result)).toBe('https://cdn.example.test/holi.png'));
+    });
+
+    it('judges no field before somebody has been to it, as a dialog does', () => {
+      const laidOut = (savedFor?: string) => {
+        const setValue = vi.fn();
+        renderHook(() =>
+          useTemplateFields<Form>({
+            template: tpl({}),
+            campaign: camp,
+            resetCount: 0,
+            savedFor,
+            setValue,
+            getValues: (() => ({})) as never,
+          })
+        );
+        return new Set(setValue.mock.calls.map((call) => (call[2] as { shouldValidate: boolean }).shouldValidate));
+      };
+      expect(laidOut('')).toEqual(new Set([false]));
+      expect(laidOut()).toEqual(new Set([true]));
+    });
   });
 });

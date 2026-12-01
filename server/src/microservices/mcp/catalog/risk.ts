@@ -78,6 +78,23 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // What every AI feature runs on, and so what OpenAI bills from then on.
+  'setOpenAiDefaultModel',
+  'setOpenAiModelEnabled',
+  'setOpenAiModelEffort',
+  // Mobile applications: these send an app to a store, or change who gets what is
+  // already there. The confirmation says a person checked the store themselves.
+  'pushAppBuildToPlayStore',
+  'pushAppBuildToAppStore',
+  'submitLatestBuildToStore',
+  'changePlayRollout',
+  'addTestFlightBuildToGroup',
+  'updateMobileDistribution',
+  'applyMobileOwnership',
+  // A new Apple certificate, of which an account holds only a few; and a CI run
+  // that can also send its AAB to Google Play internal testing.
+  'generateIosSigning',
+  'triggerAppBuild',
   'generatePhysicalGiftCards',
   // Gift card orders: booking spends the ShipRocket wallet and sends a courier;
   // stock and the default design change what every member can buy; "printed"
@@ -85,6 +102,68 @@ const CONFIRM_FIELDS = new Set([
   'bookGiftCardOrderShipment',
   'adjustGiftCardDesignStock',
   'setDefaultGiftCardDesign',
+  // Commission offers give Duncit's own revenue away, and publishing one (or
+  // adding to a published one) emails and messages everybody on it.
+  'setCommissionOfferStatus',
+  'addCommissionOfferMembers',
+  'updateCommissionOffer',
+  'resendCommissionOfferMessages',
+  // Money and what Duncit charges: coins minted or taken by hand, a member's own
+  // withdrawal, a pod settled, an expense claim decided, a pay revision, and the
+  // commissions and deductions every later settlement uses.
+  'adjustUserCoins',
+  // Asks for an account to be deleted: the person's own, but not to be undone.
+  'submitAccountDeletionRequest',
+  'requestWithdrawal',
+  'completePodSettlement',
+  'reviewEmployeeExpense',
+  'addHrCompensation',
+  'updateFinanceSettings',
+  'setHostDeductions',
+  'setVenueDeductions',
+  'setClubAdminCommission',
+  'setBrandCommission',
+  // Powers handed to a person.
+  'assignUserRoles',
+  'addUserRole',
+  'updateRole',
+  // A shell command in the API container, and a container going down.
+  'techExec',
+  'techRestartContainer',
+  // One call that reaches many people at once, or the public as the brand. A
+  // campaign that is saved can start in the same call, and resuming or trying one
+  // again writes to people too; pausing one is always safe.
+  'createMarketingCampaign',
+  'sendMarketingCampaign',
+  'sendWaCampaign',
+  'sendAisensyCampaign',
+  'saveEmailCampaign',
+  'saveWhatsappCampaign',
+  'saveAppCampaign',
+  'saveSocialCampaign',
+  'launchCampaign',
+  'resumeCampaign',
+  'retryCampaign',
+  // What members see stops being shown.
+  'endCampaign',
+  // A real email to whoever is named, and a real push to the caller's phone.
+  'sendEmailCampaignTest',
+  'sendAppCampaignTest',
+  'sendWhatsappCampaignTest',
+  // How every campaign runs from then on, and what a WhatsApp message is costed at.
+  'updateCampaignSettings',
+  'updateWhatsappRates',
+  'applyObservedWhatsappRates',
+  'sendLocationLaunchMessage',
+  'shareScheduledSocialPostNow',
+  // What an AI may do, and the decision on what one prepared.
+  'decideMarketingRun',
+  'setAskDuncitKillSwitch',
+  'setAskDuncitToolAccess',
+  'updateAskDuncitControl',
+  'updateAskDuncitRolePolicy',
+  'intelSetToolClass',
+  'intelUpdateSettings',
   'markGiftCardOrderPrinted',
   'controlCrmCall',
   'enableAiPromptPublicShare',
@@ -97,6 +176,17 @@ const CONFIRM_FIELDS = new Set([
   'decideWithdrawal',
   'reviewWithdrawal',
   'sendMoney',
+  // CRM WhatsApp: a message or a bulk send reaches real people from the company's
+  // own number, the limits are what keeps that number from being restricted, and
+  // the bulk changes cover every lead a filter matches. (A list is deleted by the
+  // word "delete"; pausing is always safe.)
+  'waSendMessage',
+  'waCreateBroadcast',
+  'waSetBroadcastStatus',
+  'waSaveSafety',
+  'waAddContactsToLeads',
+  'waBulkUpdateLeads',
+  'waStartAiTagging',
   // Rescores every CRM lead of a type with the new scoring model.
   'publishCrmLeadQualityConfig',
   // Takes leads out of one CRM list and files them under another lead type.
@@ -139,6 +229,11 @@ const CONFIRM_FIELDS = new Set([
   'replyToSocialComment',
   // A direct message to a person found by their ID or @username: the same write to a real person as the brand.
   'sendNewSocialMessage',
+  // Words, a file or a place into somebody's chat, and taking a sent message back.
+  'sendSocialChatMessage',
+  'deleteSocialMessage',
+  // A file of people's private messages leaves the system.
+  'exportSocialChats',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
   'createSocialAutoReplyRule',
@@ -181,6 +276,27 @@ const OUTWARD_WORDS = new Set([
   'pay',
 ]);
 
+/**
+ * Mutations that message people although their name does not say so: publishing
+ * a commission offer, or adding to a published one, emails, WhatsApps and
+ * notifies everybody on it.
+ */
+const OUTWARD_FIELDS = new Set([
+  'setCommissionOfferStatus',
+  'addCommissionOfferMembers',
+  'resendCommissionOfferMessages',
+  // Mobile applications: these reach Google or Apple, and a logged rejection
+  // goes out on Slack and email.
+  'submitLatestBuildToStore',
+  'changePlayRollout',
+  'addTestFlightBuildToGroup',
+  'disableTestFlightPublicLink',
+  'generateIosSigning',
+  'testMobileConnection',
+  'checkMobileVisibility',
+  'logStoreRejection',
+]);
+
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {
   if (kind === 'QUERY') return 'READ';
   return wordsOf(fieldName).some((word) => DESTRUCTIVE_WORDS.has(word)) ? 'DESTRUCTIVE' : 'WRITE';
@@ -196,5 +312,5 @@ export function needsConfirmation(kind: OperationKind, fieldName: string): boole
 /** Whether a mutation has effects beyond Duncit's own database (MCP openWorldHint). */
 export function reachesOutside(kind: OperationKind, fieldName: string): boolean {
   if (kind === 'QUERY') return false;
-  return wordsOf(fieldName).some((word) => OUTWARD_WORDS.has(word));
+  return OUTWARD_FIELDS.has(fieldName) || wordsOf(fieldName).some((word) => OUTWARD_WORDS.has(word));
 }

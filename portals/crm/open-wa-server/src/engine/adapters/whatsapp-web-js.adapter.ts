@@ -11,6 +11,7 @@ import {
   Contact,
   Group,
   GroupInfo,
+  GroupListOptions,
   GroupMemberAddMode,
   GroupMembershipRequest,
   ParticipantOperationResult,
@@ -601,8 +602,8 @@ export class WhatsAppWebJsAdapter implements IWhatsAppEngine {
     return this.contacts.getContactLid(number);
   }
 
-  getGroups(): Promise<Group[]> {
-    return this.groups.getGroups();
+  getGroups(options?: GroupListOptions): Promise<Group[]> {
+    return this.groups.getGroups(options);
   }
 
   // ============= Phase 3: Extended Messaging =============

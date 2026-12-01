@@ -1,9 +1,10 @@
+import { print } from 'graphql';
 import { useEffect, type ReactNode } from 'react';
 import { useForm, type Control, type FieldValues } from 'react-hook-form';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { WA_AUDIENCE_HINTS } from '../../src/pages/whatsapp-page/helpers';
-import type { AisensyTemplate } from '../../src/pages/whatsapp-page/queries';
+import { WA_CAMPAIGN_SETUP, type AisensyTemplate } from '../../src/pages/whatsapp-page/queries';
 import {
   emptyValues,
   type WaCampaignValues,
@@ -141,10 +142,37 @@ describe('ParamsField', () => {
     expect(screen.getByText('Per recipient')).toBeInTheDocument();
     expect(screen.getByLabelText('Value {{1}}')).toHaveAccessibleDescription(/Hi \{\{1\}\}/);
     expect(screen.getByLabelText('Value {{2}}')).not.toHaveAccessibleDescription(/…/);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('stands what it is given at the end of each value’s own box', () => {
+    renderWithProviders(
+      <Host
+        defaults={campaignValues({ template_params: [{ value: '' }, { value: '' }] })}
+        render={(control) => (
+          <ParamsField
+            control={control}
+            body="Hi {{1}}, in {{2}}"
+            hint="Per recipient"
+            adornment={(index) => <button type="button">{`Variable for ${index + 1}`}</button>}
+          />
+        )}
+      />
+    );
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Variable for 1',
+      'Variable for 2',
+    ]);
   });
 });
 
 describe('RecipientFields', () => {
+  it('is given lists of both kinds to offer, and which kind each is', () => {
+    const query = print(WA_CAMPAIGN_SETUP);
+    expect(query).toContain('audienceLists(kinds: [IN_APP, CRM])');
+    expect(query).toMatch(/audienceLists\(kinds: \[IN_APP, CRM\]\) \{\s+id\s+name\s+kind\s+member_count\s+\}/);
+  });
+
   it('leaves the hint blank for an audience it does not describe', () => {
     renderWithProviders(
       <Host

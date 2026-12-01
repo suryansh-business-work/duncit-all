@@ -25,7 +25,10 @@ const API = X_API;
 const TOKEN_URL = `${API}/oauth2/token`;
 const REVOKE_URL = `${API}/oauth2/revoke`;
 /** Read the timeline and replies; post, with media. */
-const SCOPES = ['tweet.read', 'tweet.write', 'users.read', 'media.write', 'offline.access'];
+export const X_SCOPES = ['tweet.read', 'tweet.write', 'users.read', 'media.write', 'offline.access'];
+
+/** What reading and answering DMs needs on top, asked for only when Social settings turns X messages on. */
+export const X_DM_SCOPES = ['dm.read', 'dm.write'];
 
 const basicAuth = (creds: SocialAppCredentials) => {
   const pair = `${creds.clientId}:${creds.clientSecret}`;
@@ -101,19 +104,19 @@ const toTokens = (res: TokenResponse, previousRefresh = ''): SocialTokens => ({
   access_token: res.access_token,
   refresh_token: res.refresh_token ?? previousRefresh,
   expires_at: expiresAt(res.expires_in),
-  scopes: (res.scope ?? SCOPES.join(' ')).split(' ').filter(Boolean),
+  scopes: (res.scope ?? X_SCOPES.join(' ')).split(' ').filter(Boolean),
 });
 
 const get = <T>(path: string, token: string, params: Record<string, string> = {}) =>
   socialJson<T>(SERVICE, withQuery(`${API}${path}`, params), { headers: bearer(token) });
 
 export const xConnector: SocialConnector = {
-  authorizeUrl: ({ creds, state, challenge }) =>
+  authorizeUrl: ({ creds, state, challenge, directMessages }) =>
     withQuery('https://x.com/i/oauth2/authorize', {
       response_type: 'code',
       client_id: creds.clientId,
       redirect_uri: creds.redirectUri,
-      scope: SCOPES.join(' '),
+      scope: [...X_SCOPES, ...(directMessages ? X_DM_SCOPES : [])].join(' '),
       state,
       code_challenge: challenge,
       code_challenge_method: 'S256',

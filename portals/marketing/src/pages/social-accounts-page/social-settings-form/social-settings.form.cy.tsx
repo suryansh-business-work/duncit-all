@@ -89,6 +89,16 @@ describe('SocialSettingsForm', () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ human_agent_replies: true })));
   });
 
+  it('leaves X messages off unless switched on, and saves the switch', async () => {
+    const onSubmit = renderForm();
+    const toggle = screen.getByLabelText('X direct messages');
+    expect(toggle).not.toBeChecked();
+    fireEvent.click(toggle);
+    await waitFor(() => expect(screen.getByTestId('social-settings-save')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('social-settings-save'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ x_direct_messages: true, human_agent_replies: false })));
+  });
+
   it('says what is wrong instead of saving', async () => {
     const onSubmit = renderForm();
     fireEvent.change(screen.getByRole('textbox', { name: 'Start keywords' }), { target: { value: 'stop' } });

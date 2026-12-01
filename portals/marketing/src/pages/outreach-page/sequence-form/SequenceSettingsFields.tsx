@@ -3,7 +3,7 @@ import { FormControlLabel, Grid, MenuItem, Switch } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import { HOURS } from '../../agents-page/copy';
-import { PIPELINES, PIPELINE_LABEL } from '../../leads-page/copy';
+import { PIPELINES, PIPELINE_LABEL } from '../../leads-shared/copy';
 import type { SequenceFormValues } from './sequence.types';
 
 /** The sequence's own fields: its name, the leads it takes, its daily pace and its quiet hours. */

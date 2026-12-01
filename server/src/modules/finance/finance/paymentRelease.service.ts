@@ -18,6 +18,7 @@ import {
 } from './settlement.service';
 import { generatePayoutPdf } from '@services/payout/payout.pdf';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { releaseOffersQuietly, settleOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { appDate, appTime } from '@utils/app-time';
 
 const releaseId = () => `rel_${Date.now().toString(36)}${crypto.randomBytes(4).toString('hex')}`;
@@ -93,6 +94,8 @@ export function toPub(doc: IPaymentRelease) {
           // Null on releases written before the bill could be evidence only.
           venue_bill_applied: doc.breakdown.venue_bill_applied ?? null,
           funding_shortfall: doc.breakdown.funding_shortfall ?? 0,
+          commission_offers: doc.breakdown.commission_offers ?? [],
+          commission_waived: doc.breakdown.commission_waived ?? null,
         }
       : null,
     shortfall_funding_note: doc.shortfall_funding_note ?? '',
@@ -362,6 +365,8 @@ const frozenInputsOf = (s: PodSettlement) => ({
   venue_commission_inclusive: s.venue_commission_inclusive,
   venue_bill_applied: s.venue_bill_applied,
   funding_shortfall: s.funding_shortfall,
+  commission_offers: s.commission_offers,
+  commission_waived: s.commission_offers.length > 0 ? s.commission_waived : null,
 });
 
 function statementTypeLabel(kind: PaymentReleaseKind): string {
@@ -1069,6 +1074,7 @@ async function completeFreePod(pod: any, input: any, actor: { id: string; isAdmi
   assertSettlementCompletable(settlement, 0);
   const releases = await ecommReleases(pod, actor.id, clean(input.notes), batchId());
   await markPodSubmitted(pod, actor.id);
+  await releaseOffersQuietly(pod._id, 'FREE_POD');
   const { leaderboardService } = await import('@modules/engagement/leaderboard/leaderboard.service');
   await leaderboardService.awardForCompletedPod(pod, input.host_user_id ?? null);
   logs.server.info('paymentRelease', 'completeFreePod', {
@@ -1077,6 +1083,25 @@ async function completeFreePod(pod: any, input: any, actor: { id: string; isAdmi
     msg: 'free pod completed — no platform payout',
   });
   return { settlement, releases: releases.map(toPub) };
+}
+
+/**
+ * What the pod's commission offers cost, on their usage records — the Loyalty
+ * dashboard's figures. The releases above already carry the same numbers
+ * frozen, so a failure here is logged and the offer scheduler repeats it.
+ */
+async function recordCommissionOffers(podId: unknown, settlement: PodSettlement): Promise<void> {
+  try {
+    await settleOffersOfPod(podId, {
+      offers: settlement.commission_offers,
+      waived: settlement.commission_waived,
+      revenue: settlement.attended_total,
+      host_receives: settlement.host_payout_amount,
+      venue_receives: settlement.waterfall.venue_receives,
+    });
+  } catch (error) {
+    logs.server.error('commissionOffer', 'settle', { error, pod_id: String(podId) });
+  }
 }
 
 export const paymentReleaseService = {
@@ -1305,6 +1330,7 @@ export const paymentReleaseService = {
     // the venue's amount can now come from a bill somebody typed in, and that
     // is checked against the uploaded document before it is paid.
     await markPodSubmitted(pod, actor.id);
+    await recordCommissionOffers(pod._id, settlement);
     await notifySubmitted(releases);
 
     // Leaderboard points for host, venue owner and club admin ride the same

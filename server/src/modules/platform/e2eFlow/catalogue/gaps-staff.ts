@@ -361,7 +361,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Approve all payouts of one pod from the per-pod release page',
         description:
-          'approvePodPaymentRelease (SUPER_ADMIN, CITY_ADMIN in scope, FINANCE_MANAGER) approves every PENDING payout on the request in full, credits each beneficiary wallet and the page shows the same four-way split, host first, the payouts were cut from.',
+          'approvePodPaymentRelease (SUPER_ADMIN, CITY_ADMIN in scope, FINANCE_MANAGER) approves every PENDING payout on the request in full, credits each beneficiary wallet and the page shows the same five-way split, host first, the payouts were cut from.',
         steps: [
           [
             'Open /payment-release and click a completed pod\'s row',
@@ -369,7 +369,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ],
           [
             'Read the Settlement section',
-            'Host earning first, then "Venue Take", "Club Admin Take" and "Duncit Commission & Govt Charges", adding back to the collection',
+            'Host earning first, then "Venue Take", "Club Admin Take", "Duncit Commission & Fees" and "Govt Charges (GST)", adding back to the collection',
           ],
           [
             'Click "Approve all payouts"',
@@ -492,7 +492,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Pod money split sums to what guests paid',
         description:
-          'podFinanceBreakdown feeds the shared EarningsSplitView: host first, then Venue Take, Club Admin Take and Duncit Commission & Govt Charges (GST, platform fee and the host and venue commissions); the four buckets add back to the collection exactly and a drift shows a reconcile warning. No gateway fee is taken from the split, and coins and Smart Incentive discounts are already off "Customer paid".',
+          'podFinanceBreakdown feeds the shared EarningsSplitView: host first, then Venue Take, Club Admin Take, Duncit Commission & Fees (platform fee and the host and venue commissions) and Govt Charges (GST); the five buckets add back to the collection exactly and a drift shows a reconcile warning. No gateway fee is taken from the split, and coins and Smart Incentive discounts are already off "Customer paid".',
         steps: [
           [
             'Open /pod-finance/:podId for a paid pod with a venue',
@@ -500,15 +500,19 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ],
           [
             'Read the split',
-            'Host earning first, then "Where the rest goes" with "Venue Take", "Club Admin Take" and "Duncit Commission & Govt Charges", each with "<pct>% of collection"',
+            'Host earning first, then "Where the rest goes" with "Venue Take", "Club Admin Take", "Duncit Commission & Fees" and "Govt Charges (GST)", each with "<pct>% of collection"',
           ],
           [
-            'Add the four bucket amounts',
+            'Add the five bucket amounts',
             'They equal the collection the split was computed on, to the paisa',
           ],
           [
-            'Open "Duncit Commission & Govt Charges"',
-            'Lines "GST @<pct>% (paid to Govt.)", "Platform fee @<pct>%", "Commission from host @<pct>%" and "Commission from venue @<pct>%"',
+            'Open "Duncit Commission & Fees"',
+            'Lines "Commission from host @<pct>%", "Commission from venue @<pct>%" and "Platform fee @<pct>%", and no GST',
+          ],
+          [
+            'Open "Govt Charges (GST)"',
+            'The line "GST @<pct>% (paid to Govt.)"',
           ],
           [
             'Open a pod where buyers spent Duncit Coins',
@@ -1153,6 +1157,40 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Tech: Mobile Applications',
+    description:
+      'The two applications this repository builds, each with its own builds, testing, releases, store listing, credentials, signing and distribution. Duncit is public; Duncit CRM is organization only.',
+    sub_flows: [
+      {
+        name: 'Switch applications without losing the place',
+        description: 'Every page of one application opens as the same page of the other, with its own records.',
+        steps: [
+          ['Open /mobile-apps', 'Two cards, "Duncit" with "Public application" and "Duncit CRM" with "Organization only"'],
+          ['Open Duncit > Android > Builds and switch to Duncit CRM', 'Address becomes /mobile-apps/duncit-crm/android/builds and only CRM builds are listed'],
+          ['Open an old address such as /app-builds/crm-ios?env=staging', 'Redirects to /mobile-apps/duncit-crm/ios/builds?env=staging'],
+        ],
+      },
+      {
+        name: 'A private application cannot go to production before its organizations are confirmed',
+        description: 'releasePreflight blocks Duncit CRM while no organization is set, the setup is not confirmed or the store shows a public page; the push refuses the same.',
+        steps: [
+          ['On Duncit CRM > Android > Builds press "Private production"', 'The release check opens; "Distribution" is Blocked and the button is disabled'],
+          ['In Settings > Distribution save an Organization ID and press "Verify organization"', 'Refused while a setup step is not Done; confirmed once all are, as "A person, in the store’s console"'],
+          ['Save a package name or a Team ID as the Organization ID', 'Refused, saying what it is'],
+          ['Open the release check again', '"Distribution" is Passed and names the organizations'],
+        ],
+      },
+      {
+        name: 'One application’s artifact or listing never goes out as the other’s',
+        description: 'A build is released only under the identifier it was built with, "Submit latest build" takes only the same application’s builds, and a listing refuses the other’s images and description.',
+        steps: [
+          ['Submit the latest build from Duncit CRM > iOS > Releases while a newer Duncit build exists', 'The release check shows the Duncit CRM build'],
+          ['Save a Duncit screenshot on the Duncit CRM listing', '"An image here belongs to the Duncit listing. Upload this application’s own."'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Tech: App Builds',
     description:
       'Android and iOS CI builds, store pushes, store listing and store releases.',
@@ -1160,10 +1198,10 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Generate iOS signing and push a build to TestFlight / App Review',
         description:
-          'generateIosSigning creates the Distribution certificate and profile on /app-builds/settings; pushAppBuildToAppStore uploads the IPA and the row shows each App Store step.',
+          'generateIosSigning creates the Distribution certificate and profile on /mobile-apps/duncit/settings; pushAppBuildToAppStore uploads the IPA and the row shows each App Store step.',
         steps: [
           [
-            'Open /app-builds/settings with App Store Connect connected',
+            'Open /mobile-apps/duncit/settings with App Store Connect connected',
             'Card "App Store Connect" — "Connected for <bundle>. No signing files yet…"',
           ],
           [
@@ -1171,7 +1209,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'Confirm "Generate iOS signing files?"; toast "Signing files generated. The next iOS build signs with them."',
           ],
           [
-            'On /app-builds/ios hover TestFlight on a staging build',
+            'On /mobile-apps/duncit/ios/builds hover TestFlight on a staging build',
             '"Only a successful production build with a stored IPA and a build number can go to App Store Connect."',
           ],
           [
@@ -1194,7 +1232,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'A STAGING build announces in its staging Slack channel (falling back to production); the Play upload is resumable within one push (parts retried after asking Google how far it got), and the step log is shown only for a failed push.',
         steps: [
           [
-            'On /app-builds/settings set "Android staging builds channel" and Save',
+            'On /mobile-apps/duncit/settings set "Android staging builds channel" and Save',
             'Toast "Build channels saved."',
           ],
           [
@@ -1221,7 +1259,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'updateStoreListing saves ONE listing shared by both stores (not per store, unlike the premise); appStoreCategories fills the Primary category picker; lengths, URLs and image counts are validated.',
         steps: [
           [
-            'Open /app-builds/store-listing',
+            'Open /mobile-apps/duncit/android/store-listing',
             '"Store Listing" with tabs Copy & links, Screenshots, Review & contact, One-time setup',
           ],
           [
@@ -1252,7 +1290,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'logStoreRejection records the reason with AI advice and sends mail and Slack per release-notice settings; resolveStoreIssue closes it and stops reminders.',
         steps: [
           [
-            'Open /app-builds/releases and the Google Play tab',
+            'Open /mobile-apps/duncit/android/releases',
             'Info that Play’s API never reports a review outcome and to press Log rejection',
           ],
           [
@@ -1646,9 +1684,9 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
-        name: 'MARKETING_MANAGER cannot use WhatsApp; COMMUNICATIONS_MANAGER cannot send email campaigns',
+        name: 'MARKETING_MANAGER cannot use the Communications WhatsApp pages; COMMUNICATIONS_MANAGER cannot send email campaigns',
         description:
-          'waCampaign.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, COMMUNICATIONS_MANAGER; marketing.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, so cross-console calls fail both ways.',
+          'waCampaign.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, COMMUNICATIONS_MANAGER; marketing.resolver.ts ADMIN_ROLES = SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, so cross-console calls fail both ways. MARKETING_MANAGER runs WhatsApp campaigns from the Marketing console (campaign.access.ts) and reads AiSensy’s campaigns and templates, makes new ones and sends a test of its own (sendWhatsappCampaignTest).',
         steps: [
           [
             'As MARKETING_MANAGER, call sendWaCampaign',
@@ -1657,6 +1695,10 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           [
             'As MARKETING_MANAGER, query waCampaignsTable',
             'FORBIDDEN "Access Denied"',
+          ],
+          [
+            'As MARKETING_MANAGER, query aisensyCampaigns and aisensyTemplates',
+            'Both return data: the campaign wizard is built on them',
           ],
           [
             'As COMMUNICATIONS_MANAGER, call sendMarketingCampaign(campaign_id)',
@@ -1792,7 +1834,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Social Accounts',
     description:
-      'marketing /social/accounts (old /social-accounts redirects) with tabs Accounts, Publish, Posts, Analytics, Monitoring and Ideas: Instagram, Facebook, Threads, YouTube, LinkedIn and X accounts, each connected by OAuth through its own app set up under Settings › Integrations. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (social.resolver.ts).',
+      'marketing /settings/social-accounts (old /social/accounts and /social-accounts redirect) with tabs Accounts, Publish, Posts, Analytics, Monitoring and Ideas: Instagram, Facebook, Threads, YouTube, LinkedIn and X accounts, each connected by OAuth through its own app set up under Settings › Integrations. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (social.resolver.ts).',
     sub_flows: [
       {
         name: 'Connect, sync and disconnect a social account',
@@ -1800,7 +1842,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           'Connect calls socialConnectUrl and sends the marketer to the provider consent screen; the callback lands back with the outcome. Sync now (syncSocialAccount) pulls the account; Disconnect (disconnectSocialAccount) removes it and its posts, comments and history from Duncit.',
         steps: [
           [
-            'Open /social/accounts with a network whose app is not set up under Settings › Integrations',
+            'Open /settings/social-accounts with a network whose app is not set up under Settings › Integrations',
             'Its card says "Not set up yet — add this network’s app under Settings › Integrations." with an Open Integrations link',
           ],
           [
@@ -1829,20 +1871,43 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ],
         ],
       },
+      {
+        name: 'Set a network up with Claude Cowork',
+        description:
+          'Setup guide at the foot of each card opens a sidebar with a prompt of its own per network, filled in by socialSetupGuide (callback URL, permissions, form fields, webhook). Readable by SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER; it holds no key.',
+        steps: [
+          [
+            'Press "Setup guide" at the bottom of the Instagram card',
+            'A sidebar "Set up Instagram with Claude Cowork" opens with how to use it, what to have ready and the prompt',
+          ],
+          [
+            'Press "Copy prompt"',
+            'Toast "Prompt copied. Paste it into Claude Cowork." and the clipboard holds the prompt, with the callback and webhook URLs of this environment',
+          ],
+          [
+            'Open the guide on Threads, YouTube, LinkedIn and X',
+            'Each prompt has that network’s own steps, and none of them names a webhook',
+          ],
+          [
+            'Sign in as a MARKETING_EDITOR and open a guide',
+            'The sidebar says "The guide could not be loaded: Access Denied" with a Retry button',
+          ],
+        ],
+      },
     ],
   },
   {
     name: 'Marketing: Inbox',
     description:
-      'marketing /social/inbox over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; Facebook and Instagram-through-a-Page-token are refused NOT_CONFIGURED naming the permission). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.inbox.resolver.ts).',
+      'marketing /dms/comments (old /social/inbox redirects) over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; Facebook and Instagram-through-a-Page-token are refused NOT_CONFIGURED naming the permission). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.inbox.resolver.ts).',
     sub_flows: [
       {
         name: 'Triage, assign and answer a comment',
         description:
           'The cards pin ?view=; a row opens the drawer; Suggest reply fills the box with a draft the person edits; Send posts it on the network and marks the comment Replied; every reply and draft is a run on Activity.',
         steps: [
-          ['Open /social/inbox', 'Header "Inbox" with its intro and tour; cards Open, Flagged, Unassigned, Mine; a table with Comment, Network, Account, Author, Sentiment, Severity, Status, Assignee, Posted'],
-          ['Press the Flagged card', 'The URL is /social/inbox?view=FLAGGED and only open comments the AI flagged are listed'],
+          ['Open /dms/comments', 'Header "Comments" with its intro and tour; cards Open, Flagged, Unassigned, Mine; a table with Comment, Network, Account, Author, Sentiment, Severity, Status, Assignee, Posted'],
+          ['Press the Flagged card', 'The URL is /dms/comments?view=FLAGGED and only open comments the AI flagged are listed'],
           ['Open a comment and press "Assign to me"', 'Toast "Assignee saved."; the Assignee reads your name and the Mine card counts it'],
           ['Press "Suggest reply"', 'Toast "Draft ready. Edit it, then press Send."; the Reply box holds the draft; Activity shows an Inbox reply run "Suggest a reply to …"'],
           ['Press Send with an empty box', '"Write the reply first." under the box; nothing is sent'],
@@ -1850,6 +1915,48 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Open a Facebook comment', 'Send is disabled and its info tip says replying needs the pages_manage_engagement permission, which this integration does not have yet'],
           ['Press "Mark spam", then "Reopen"', 'Toast "Status saved." each time; the comment leaves the open views and comes back'],
           ['As a CLUB_ADMIN call socialInboxTable', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: Direct Messages',
+    description:
+      'marketing /dms lists every network (socialChatChannels): supported by its API or not, connected or not, and what a chat there can carry. /dms/instagram, /dms/facebook and /dms/x open that network’s chats only when it is enabled (a connected account with the messaging permission). sendSocialChatMessage sends words, a file or a place and turns links into tracked duncit.com links; socialChatLinkInsights reads who opened them; deleteSocialMessage works on X only; scoreSocialConversation, createSocialChatSummary and exportSocialChats (managers). The Chats tab on a CRM lead, a WhatsApp lead and a user reads socialChatHistory. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.chat.resolver.ts); lead tabs CRM_RW, the user tab the roles of the user page in their own city or zone.',
+    sub_flows: [
+      {
+        name: 'Chat with a person on a connected network',
+        description: 'The sidebar lists a network’s DMs only while it is enabled; a closed messaging window replaces the composer.',
+        steps: [
+          ['Open /dms with only Instagram connected', 'Instagram says Connected with Open chat; Facebook and X say what to connect; Threads, YouTube and LinkedIn say their API has no direct messages; the sidebar lists Instagram DMs only'],
+          ['Open /dms/instagram and pick a chat whose person wrote today', 'Bubbles oldest first with date separators, the score chip and the composer with emoji, attach, location and Send'],
+          ['Send "See https://duncit.com/pods"', 'The bubble shows a duncit.com short link and 0 opens; Short Links lists it with source Instagram and medium Messaging'],
+          ['Right-click that bubble and press Link insights', 'Opens, unique visitors, countries, devices and platforms of that link'],
+          ['Right-click one of our bubbles on Instagram', 'Edit and Delete are there but off, saying Instagram’s API does not allow them'],
+          ['Attach a .zip on Instagram', 'Refused with the types Instagram takes; nothing is sent'],
+          ['Send a location', 'A map link goes out and the bubble shows the place'],
+          ['Open a chat whose person last wrote three days ago', 'The messages are slightly faded and the composer is replaced by why the window is closed and when they last wrote'],
+          ['On X, right-click a sent message and press Delete', 'Asks first; the bubble then reads Message deleted'],
+          ['As a CLUB_ADMIN call socialChatChannels', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+      {
+        name: 'Review, score and export the chats',
+        description: 'AI reviews are kept; an export is logged with who took it.',
+        steps: [
+          ['Press AI review, pick Yesterday', 'An overview, questions, complaints, hot chats, follow-ups and a plan for tomorrow; it stays in the list of reviews'],
+          ['Pick a day with no messages', 'There are no messages to review for these dates.'],
+          ['Press Score again in a chat', 'The score, label and reason are read again'],
+          ['Press Export, pick this network, Last 7 days and CSV as a manager', 'A file of one row per message downloads; an editor has no Export'],
+        ],
+      },
+      {
+        name: 'Chats on a lead and a user',
+        description: 'Matched by handle, by a phone or email written in the chat, or through the Marketing lead; never by name.',
+        steps: [
+          ['Open a host lead whose Instagram link is the handle of a chat and press Chats', 'The chat is listed with Matched on: handle, its score and its messages, read-only'],
+          ['Open a user whose phone was written in a chat and press Chats', 'The chat is listed with Matched on: phone'],
+          ['As a ZONAL_ADMIN call socialChatHistory for a user of another zone', 'FORBIDDEN'],
         ],
       },
     ],
@@ -2206,80 +2313,6 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'Cancel the pod itself, or move its start, before the post goes out',
             'On the next pass the promotion turns Cancelled (post removed), or its post moves to the new days-before slot with a new banner',
           ],
-        ],
-      },
-    ],
-  },
-  {
-    name: 'Marketing: All leads',
-    description:
-      'marketing /leads over the one lead pipeline (marketing_leads): every lead from every source — the Instagram search (fed as the last step of its LEAD_SEARCH run and by the boot migration migrateIgLeadsToPipeline), a lead typed in, a CSV import (a LEAD_IMPORT run) — deduplicated on write by phone (last ten digits), email, website host or Instagram handle, worked through stage, owner and notes, and promoted one way into the CRM through its own create functions. Read/write SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; promote SUPER_ADMIN and MARKETING_MANAGER; the owner picker reads audienceListOwners, so it shows for SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER only (marketingLead.resolver.ts).',
-    sub_flows: [
-      {
-        name: 'Read the pipeline and open a lead',
-        description:
-          'marketingLeadSummary feeds one card per stage; marketingLeadsTable pages the leads with pipeline, stage, source, owner, city, score and has_crm_ref filters and a search over name, company, contacts, website, handle and city; marketingLead loads the drawer. The URL can pin a stage or a pipeline.',
-        steps: [
-          [
-            'Open /leads',
-            'Header "All leads" with its intro and a first-run tour; a card for All leads and one per stage (New, Contacted, Replied, Qualified, Converted, Lost); a table with Lead, Pipeline, Stage, Source, Fit, Owner, City and Updated; New lead and Import CSV beside the search',
-          ],
-          ['Press the Qualified card, or open /leads?stage=QUALIFIED&pipeline=VENUE', 'The table is pinned to that stage (and pipeline); a value that names nothing is ignored'],
-          [
-            'Open a row',
-            'A drawer with the stage chip, company, pipeline, source, city, fit (score/100 with its reason, or "Not scored"), owner, tags; the contacts as tel:, mailto:, website and @handle links; one "Move to <stage>" button per other stage; Notes with an Add note box; History newest first',
-          ],
-          ['Run an Instagram lead search, then open /leads', 'Each profile it saved is a lead with source Instagram, pipeline General, its fit score, published contacts and handle; its run on Activity ends with the step "Add to the lead pipeline"'],
-        ],
-      },
-      {
-        name: 'Work a lead: stage, owner, notes',
-        description:
-          'setMarketingLeadStage records "<from> → <to>" on the timeline and refuses LOST without a note (the note is kept on the lead); assignMarketingLeadOwner needs a living user; addMarketingLeadNote keeps who wrote it.',
-        steps: [
-          ['Press "Move to Contacted"', 'Toast "Moved to Contacted."; the chip and the card counts follow; History gains "Stage · NEW → CONTACTED" under the person\'s name'],
-          ['Press "Move to Lost" and confirm without a reason', 'Dialog "Mark this lead as lost?" says "Say why the lead was lost." and stays open'],
-          ['Give a reason and press Mark lost', 'The lead is Lost, the reason is the newest note, and History reads "CONTACTED → LOST: <reason>"'],
-          ['As a manager press Change beside Owner, pick a person, Save', 'Toast "Owner saved."; the owner shows in the drawer and the Owner column; History gains "Assigned to <name>"'],
-          ['As a MARKETING_EDITOR open the same lead', 'No Change beside Owner and no Promote to CRM; stage buttons and notes still work'],
-          ['Press Add note with an empty box', '"Write the note first." under the box; a note over 2000 characters says so'],
-          ['Write a note and press Add note', 'Toast "Note added."; the note tops the list with the writer and time, and History gains a Note entry'],
-        ],
-      },
-      {
-        name: 'Add a lead by hand, with dedupe',
-        description:
-          'createMarketingLead goes through the same upsert every source uses: a lead sharing a phone (last ten digits), email, website host or handle with one already here fills that row\'s gaps and gets a "Seen again from MANUAL" timeline entry instead of a second row; the dialog says so.',
-        steps: [
-          ['Press New lead and submit the empty form', '"Give the lead a name." under Name; a bad email, phone (6-15 digits), website or handle says so under its field'],
-          ['Fill a name, pick a pipeline, add a phone, press Add lead', 'Toast "Lead added."; the dialog closes; the drawer opens on the new lead with source "Entered by hand"'],
-          ['Add another lead with the same phone written as +91 and spaces', 'Toast "That lead was already here. The details were added to it."; the drawer opens on the existing lead, whose History ends "Seen again · Seen again from MANUAL"'],
-          ['Edit a lead (updateMarketingLead) to a phone another lead holds', 'Refused: "Another lead already has that phone, email, website or handle."'],
-        ],
-      },
-      {
-        name: 'Import a CSV',
-        description:
-          'The page parses the file, guesses which column holds what from the header, shows the first rows and the rows that will be skipped (no name, bad email/phone/website/handle), then importMarketingLeads(rows, mapping) adds or merges every usable row and reports each one; the import is a LEAD_IMPORT run with steps "Check the rows" and "Add or merge the leads".',
-        steps: [
-          ['Press Import CSV and pick a .xlsx', '"Pick a .csv file."'],
-          ['Pick a CSV with a header and three rows, one with phone "12"', '"3 rows found in <file>."; Name, Email and Phone are mapped from the header; the preview shows the rows; "1 rows will be skipped · Row 3 · "12" is not a phone number"'],
-          ['Pick a pipeline and press "Import 3 rows"', '"<n> added, <m> merged, 1 skipped." with the skipped row and its reason, and a link "See the run on Activity" to /activity?workflow=LEAD_IMPORT; the table and cards reload'],
-          ['Open the run on Activity', 'Workflow "Lead import", steps Check the rows ("2 usable, 1 skipped") and Add or merge the leads ("<n> added, <m> merged")'],
-        ],
-      },
-      {
-        name: 'Promote a lead to the CRM',
-        description:
-          'promoteMarketingLeadToCrm(id, kind) makes the CRM record through crmService.createVenueLead / createHostLead / createEcommLead (so the CRM\'s own phone-uniqueness rule applies), stores crm_ref on the lead, adds a PROMOTED timeline entry, and refuses a second promotion, a kind the pipeline does not fit (VENUE→VENUE, HOST→HOST, BRAND/ADVERTISER→ECOMM; INFLUENCER and GENERAL cannot be promoted) and a venue lead without a city. The row is claimed before the record is made, so two clicks make one record.',
-        steps: [
-          ['As a manager open a Venue lead with a city and press Promote to CRM', 'Dialog "Promote to the CRM" with Becomes preset to "venue lead"'],
-          ['Confirm', 'Toast "Promoted. Sales can see the venue lead in the CRM now."; the drawer shows "In the CRM as a venue lead." with "Open in CRM" leading to the CRM portal\'s /venue-leads/<id>/view; History gains "Promoted"'],
-          ['Press Promote again', 'The button is gone; the API refuses with "This lead was already promoted to a VENUE lead."'],
-          ['Open a Host lead and pick "ecomm lead" in Becomes', 'Refused: "A HOST lead becomes a HOST lead in the CRM, not ECOMM."'],
-          ['Open an Influencer or General lead', 'Promote is disabled with "Only Venue, Host, Brand and Advertiser leads can be promoted."'],
-          ['Promote a Venue lead whose phone a CRM venue lead already has', 'The CRM\'s refusal "A venue lead with this phone number already exists" is shown; the lead stays unpromoted and can be promoted once the clash is fixed'],
-          ['Promote with a MARKETING_EDITOR token', 'Access Denied'],
         ],
       },
     ],
@@ -4055,14 +4088,14 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Marketing: Coupons',
+    name: 'Loyalty: Coupons',
     description:
       'Platform coupons.',
     sub_flows: [
       {
         name: 'Only coupon roles can create or edit coupons',
         description:
-          'coupon.resolver.ts ADMIN_RW = SUPER_ADMIN, CITY_ADMIN, ZONAL_ADMIN, FINANCE_MANAGER, MARKETING_MANAGER, with city/zone scope for CITY_ADMIN and ZONAL_ADMIN; venue food coupons use a separate venue-owner path.',
+          'coupon.resolver.ts ADMIN_RW = SUPER_ADMIN, CITY_ADMIN, ZONAL_ADMIN, FINANCE_MANAGER, MARKETING_MANAGER, LOYALTY_MANAGER (FINANCE_USER may read), with city/zone scope for CITY_ADMIN and ZONAL_ADMIN; venue food coupons use a separate venue-owner path.',
         steps: [
           [
             'As SUPPORT_USER, COMMUNICATIONS_MANAGER or VENUE_OWNER, call createCoupon',

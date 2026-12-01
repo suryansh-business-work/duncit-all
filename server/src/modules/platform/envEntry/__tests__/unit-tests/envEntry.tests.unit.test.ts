@@ -417,9 +417,9 @@ describe('openai', () => {
 
   it('returns the API error message or the status', async () => {
     entry('OPENAI', { api_key: 'k' });
-    reply(false, 401, { error: { message: 'bad key' } });
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 401, text: async () => JSON.stringify({ error: { message: 'bad key' } }) });
     await expect(envEntryTests.openai('e1', 'x')).resolves.toMatchObject({ ok: false, message: 'bad key' });
-    fetchMock.mockResolvedValue({ ok: false, status: 429, json: async () => { throw new Error('x'); } });
+    fetchMock.mockResolvedValue({ ok: false, status: 429, text: async () => { throw new Error('x'); } });
     await expect(envEntryTests.openai('e1', 'x')).resolves.toMatchObject({ message: 'OpenAI error (HTTP 429)' });
   });
 

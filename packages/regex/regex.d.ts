@@ -228,6 +228,14 @@ export function isLeaveCode(value: string): boolean;
 export const MONTH_KEY: RegExp;
 /** MONTH_KEY shape check. */
 export function isMonthKey(value: string): boolean;
+/** A managed Google Play Organization ID such as `LC0123abcd`: a capital letter, then 5-19 letters or digits. */
+export const PLAY_ORGANIZATION_ID: RegExp;
+/** PLAY_ORGANIZATION_ID shape check. Trim before calling it. */
+export function isPlayOrganizationId(value: string): boolean;
+/** An Apple Business Organization ID: 4-20 letters or digits (no dots, no dashes). */
+export const APPLE_ORGANIZATION_ID: RegExp;
+/** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
+export function isAppleOrganizationId(value: string): boolean;
 /**
  * A fully-qualified hostname such as `ns1.example.com`: at least two labels,
  * each a {@link HOSTNAME_LABEL}, 253 characters at most. A trailing dot (the

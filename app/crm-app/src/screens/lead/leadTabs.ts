@@ -5,6 +5,8 @@ import type { LeadKind } from '@/features/leads/leadKinds';
 import type { Lead } from '@/features/leads/useLead';
 import { LeadReminders } from './LeadReminders';
 import { AskAiTab } from './tabs/AskAiTab';
+import { CampaignsTab } from './tabs/CampaignsTab';
+import { ChatsTab } from './tabs/ChatsTab';
 import { CommsTab } from './tabs/CommsTab';
 import { LeadCommercialTab } from './tabs/LeadCommercialTab';
 import { LeadContactsTab } from './tabs/LeadContactsTab';
@@ -35,7 +37,9 @@ export type LeadPaneKey =
   | 'linked-hosts'
   | 'custom-fields'
   | 'manual-logs'
+  | 'campaigns'
   | 'communications'
+  | 'chats'
   | 'ask-ai';
 export type LeadTabKey = 'overview' | LeadPaneKey;
 
@@ -49,7 +53,9 @@ const PROSPECT_TABS: readonly LeadTabKey[] = [
   'custom-fields',
   'reminders',
   'manual-logs',
+  'campaigns',
   'communications',
+  'chats',
   'ask-ai',
 ];
 
@@ -69,7 +75,9 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'linked-hosts',
     'custom-fields',
     'manual-logs',
+    'campaigns',
     'communications',
+    'chats',
     'ask-ai',
   ],
   HOST_LEAD: [
@@ -85,7 +93,9 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'reminders',
     'custom-fields',
     'manual-logs',
+    'campaigns',
     'communications',
+    'chats',
     'ask-ai',
   ],
   ECOMM_LEAD: [
@@ -97,7 +107,9 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'custom-fields',
     'reminders',
     'manual-logs',
+    'campaigns',
     'communications',
+    'chats',
     'ask-ai',
   ],
   CREATOR_LEAD: PROSPECT_TABS,
@@ -124,7 +136,9 @@ const LABELS: Record<LeadTabKey, (t: Translate, lead: Lead) => string> = {
   'linked-hosts': (t) => t('crm.venueLeads.linkedHosts'),
   'custom-fields': (t) => t('crm.common.customFields2'),
   'manual-logs': (t) => t('crm.common.manualLogs'),
+  campaigns: (t) => t('crm.common.campaigns'),
   communications: (t) => t('crm.common.communications'),
+  chats: (t) => t('socialChats.tab'),
   'ask-ai': (t) => t('crm.components.askAi'),
 };
 
@@ -145,7 +159,9 @@ const PANES: Record<LeadPaneKey, ComponentType<LeadTabProps>> = {
   'linked-hosts': LeadLinkedHostsTab,
   'custom-fields': LeadCustomFieldsTab,
   'manual-logs': ManualLogsTab,
+  campaigns: CampaignsTab,
   communications: CommsTab,
+  chats: ChatsTab,
   'ask-ai': AskAiTab,
 };
 

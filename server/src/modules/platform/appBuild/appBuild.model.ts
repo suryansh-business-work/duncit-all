@@ -38,7 +38,8 @@ export interface IAppBuildCommit {
 }
 
 /** The Google Play tracks a stored AAB can be released to from the portal. */
-export type PlayStoreTrack = 'INTERNAL' | 'PRODUCTION';
+export type PlayStoreTrack = 'INTERNAL' | 'CLOSED' | 'PRODUCTION';
+export const PLAY_STORE_TRACKS: readonly PlayStoreTrack[] = ['INTERNAL', 'CLOSED', 'PRODUCTION'];
 
 /**
  * PUSHING while the server is talking to Google — the upload and the commit
@@ -47,15 +48,34 @@ export type PlayStoreTrack = 'INTERNAL' | 'PRODUCTION';
 export type PlayReleaseStatus = 'PUSHING' | 'RELEASED' | 'FAILED';
 
 /**
+ * What every push records about itself at the moment it started, so a release's
+ * history still reads correctly after the listing or the organizations change.
+ */
+export interface IReleaseRecord {
+  /** The client's own key for this press; a repeat of it never pushes twice. */
+  idempotency_key?: string;
+  /** How the store hands the app out: PUBLIC, MANAGED_GOOGLE_PLAY_PRIVATE or APPLE_CUSTOM_APP. */
+  distribution?: string;
+  /** The organization IDs a private release was for. */
+  organizations?: string[];
+  /** The release notes sent with it. */
+  release_notes?: string;
+}
+
+/**
  * One press of "Push to Google Play" on this build. Appended, never replaced:
  * a failed push followed by a successful one is two facts, and a build that
  * went to internal testing and then to production is two releases.
  */
-export interface IAppBuildPlayRelease {
+export interface IAppBuildPlayRelease extends IReleaseRecord {
   track: PlayStoreTrack;
   status: PlayReleaseStatus;
   /** What Google filed the bundle under. Empty until it answered. */
   version_code: string;
+  /** Share of users a staged production rollout started at. Null when everyone got it. */
+  rollout_pct?: number | null;
+  /** Committed as a draft the store console has to roll out (a private app’s first release). */
+  draft?: boolean;
   /** Why it FAILED. Empty otherwise. */
   error: string;
   /** Who pressed the button. */
@@ -88,7 +108,7 @@ export type AppStoreReleaseStep = 'UPLOAD' | 'PROCESSING' | 'LISTING' | 'SUBMIT'
  * are what make it resumable AND idempotent: a retry finds the build Apple
  * already has instead of uploading it again.
  */
-export interface IAppBuildAppStoreRelease {
+export interface IAppBuildAppStoreRelease extends IReleaseRecord {
   track: AppStoreTrack;
   status: AppStoreReleaseStatus;
   step: AppStoreReleaseStep;
@@ -203,6 +223,8 @@ export interface IAppBuild extends Document {
   app_env: AppBuildEnv;
   /** Which app was built. Rows from before the CRM app existed hold the default, the member app. */
   app: AppBuildApp;
+  /** SHA-256 of the certificate an Android build was signed with, as the runner read it. Empty when not reported. */
+  signing_fingerprint: string;
   /**
    * What the operator asked for. Kept apart from `artifacts` (what was
    * actually produced) so an APK that was requested and never appeared is a
@@ -259,11 +281,22 @@ const appBuildStageSchema = new Schema<IAppBuildStage>(
   { _id: false }
 );
 
+/** The fields of IReleaseRecord, on both stores' release entries. */
+const releaseRecordFields = {
+  idempotency_key: { type: String, default: '' },
+  distribution: { type: String, default: '' },
+  organizations: { type: [String], default: [] },
+  release_notes: { type: String, default: '' },
+};
+
 const appBuildPlayReleaseSchema = new Schema<IAppBuildPlayRelease>(
   {
-    track: { type: String, enum: ['INTERNAL', 'PRODUCTION'], required: true },
+    ...releaseRecordFields,
+    track: { type: String, enum: PLAY_STORE_TRACKS, required: true },
     status: { type: String, enum: ['PUSHING', 'RELEASED', 'FAILED'], required: true },
     version_code: { type: String, default: '' },
+    rollout_pct: { type: Number, default: null },
+    draft: { type: Boolean, default: false },
     error: { type: String, default: '' },
     by: { type: String, default: '' },
     log: { type: [String], default: [] },
@@ -275,6 +308,7 @@ const appBuildPlayReleaseSchema = new Schema<IAppBuildPlayRelease>(
 
 const appBuildAppStoreReleaseSchema = new Schema<IAppBuildAppStoreRelease>(
   {
+    ...releaseRecordFields,
     track: { type: String, enum: ['TESTFLIGHT', 'APP_STORE'], required: true },
     status: { type: String, enum: ['PUSHING', 'RELEASED', 'FAILED'], required: true },
     step: { type: String, enum: ['UPLOAD', 'PROCESSING', 'LISTING', 'SUBMIT', 'DONE'], default: 'UPLOAD' },
@@ -330,6 +364,7 @@ const appBuildSchema = new Schema<IAppBuild>(
     triggered_by: { type: String, default: '' },
     app_env: { type: String, enum: ['PRODUCTION', 'STAGING'], default: 'PRODUCTION', index: true },
     app: { type: String, enum: APP_BUILD_APPS, default: 'DUNCIT', index: true },
+    signing_fingerprint: { type: String, default: '', trim: true },
     requested_artifacts: { type: [String], default: [] },
     submit_to_play_store: { type: Boolean, default: false },
     stage: { type: String, default: '' },
@@ -345,6 +380,9 @@ const appBuildSchema = new Schema<IAppBuild>(
 
 // Each platform tab reads its own builds newest-first.
 appBuildSchema.index({ platform: 1, created_at: -1 });
+
+// Every workspace reads one app’s builds on one platform newest-first.
+appBuildSchema.index({ app: 1, platform: 1, created_at: -1 });
 
 // How the App Store scheduler finds the pushes it has to carry on with.
 appBuildSchema.index({ 'app_store_releases.status': 1 }, { sparse: true });

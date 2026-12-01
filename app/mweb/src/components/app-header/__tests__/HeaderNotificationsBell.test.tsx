@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
   push: vi.fn(),
   sse: vi.fn(),
   screen: vi.fn(),
+  report: vi.fn(),
 }));
 
 vi.mock('@apollo/client/react', async (orig) => ({
@@ -21,6 +22,7 @@ vi.mock('@apollo/client/react', async (orig) => ({
 }));
 vi.mock('../useHeaderPushNotifications', () => ({ useHeaderPushNotifications: h.push }));
 vi.mock('../useNotificationsSse', () => ({ useNotificationsSse: h.sse }));
+vi.mock('../../../lib/app-campaign', () => ({ reportAppCampaign: h.report }));
 vi.mock('../notifications-screen', () => ({
   default: (p: Record<string, unknown>) => {
     h.screen(p);
@@ -39,6 +41,9 @@ vi.mock('../notifications-screen', () => ({
         <button data-testid="unread" onClick={() => props.onNotifClick({ id: 'n1', read_at: null, notification: { link_url: '/pods/1' } })} />
         <button data-testid="read" onClick={() => props.onNotifClick({ id: 'n2', read_at: 'x', notification: { link_url: '/pods/2' } })} />
         <button data-testid="nolink" onClick={() => props.onNotifClick({ id: 'n3', read_at: 'x', notification: null })} />
+        <button data-testid="campaign" onClick={() => props.onNotifClick({ id: 'n4', read_at: null, notification: { link_url: '/earn', campaign_id: 'c1' } })} />
+        <button data-testid="campaign-away" onClick={() => props.onNotifClick({ id: 'n5', read_at: 'x', notification: { link_url: 'https://forms.test/a', campaign_id: 'c1' } })} />
+        <button data-testid="campaign-nolink" onClick={() => props.onNotifClick({ id: 'n6', read_at: 'x', notification: { link_url: null, campaign_id: 'c1' } })} />
         <button data-testid="markall" onClick={() => props.onMarkAll()} />
         <button data-testid="refresh" onClick={props.onRefresh} />
       </div>
@@ -169,6 +174,34 @@ describe('HeaderNotificationsBell', () => {
     });
     expect(screen.queryByTestId('screen')).not.toBeInTheDocument();
     expect(screen.queryByTestId('where')).not.toBeInTheDocument();
+  });
+
+  const press = async (row: string) => {
+    mount();
+    fireEvent.click(screen.getByTestId('notifications-bell'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId(row));
+    });
+  };
+  const told = () => h.report.mock.calls.map(([event]) => event).filter((event) => event.campaignId);
+
+  it('tells a campaign its notification’s link was followed, once it is marked read', async () => {
+    await press('campaign');
+    expect(markRead).toHaveBeenCalledWith({ variables: { id: 'n4' } });
+    expect(told()).toEqual([{ channel: 'NOTIFICATION', campaignId: 'c1', kind: 'CLICKED', url: '/earn' }]);
+    expect(screen.getByTestId('where')).toHaveTextContent('/earn');
+  });
+
+  it('tells it about a link that leaves the app too', async () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    await press('campaign-away');
+    expect(told()).toEqual([{ channel: 'NOTIFICATION', campaignId: 'c1', kind: 'CLICKED', url: 'https://forms.test/a' }]);
+    expect(open).toHaveBeenCalledWith('https://forms.test/a', '_blank', 'noopener,noreferrer');
+  });
+
+  it.each(['unread', 'read', 'nolink', 'campaign-nolink'])('tells no campaign about a row that has none, or no link to follow (%s)', async (row) => {
+    await press(row);
+    expect(told()).toEqual([]);
   });
 
   it('marks everything read and refetches, flagging mark-all busy meanwhile', async () => {

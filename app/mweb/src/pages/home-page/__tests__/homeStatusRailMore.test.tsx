@@ -6,7 +6,7 @@ import HomeStatusRail from '../HomeStatusRail';
 
 const h = vi.hoisted(() => ({
   ads: [] as unknown[],
-  official: { entry: null as unknown, recordView: vi.fn() },
+  official: { entry: null as unknown, recordView: vi.fn(), recordLink: vi.fn() },
 }));
 
 vi.mock('../MyStatusUploadTile', () => ({
@@ -33,6 +33,7 @@ vi.mock('../HomeStatusViewer', () => ({
         {p.onNext && <button data-testid="v-next" onClick={p.onNext} />}
         {p.onPrev && <button data-testid="v-prev" onClick={p.onPrev} />}
         {p.onRecordView && <button data-testid="v-record" onClick={() => p.onRecordView('slide-1')} />}
+        {p.onOpenLink && <button data-testid="v-link" onClick={() => p.onOpenLink({ id: 'slide-1', campaignId: 'c1' })} />}
       </div>
     ) : null,
 }));
@@ -68,7 +69,7 @@ beforeEach(() => {
   // 0.99 makes the rail's shuffle keep its order, so tile positions are stable.
   vi.spyOn(Math, 'random').mockReturnValue(0.99);
   h.ads = [];
-  h.official = { entry: null, recordView: vi.fn() };
+  h.official = { entry: null, recordView: vi.fn(), recordLink: vi.fn() };
 });
 
 describe('HomeStatusRail pinned stories', () => {
@@ -92,7 +93,7 @@ describe('HomeStatusRail pinned stories', () => {
   });
 
   it('pins the Duncit tile first, opens it with no walking and records its slides as Duncit views', () => {
-    h.official = { entry: officialEntry, recordView: vi.fn() };
+    h.official = { entry: officialEntry, recordView: vi.fn(), recordLink: vi.fn() };
     rail();
     fireEvent.click(screen.getByTestId('status-official-tile'));
     const viewer = screen.getByTestId('viewer');
@@ -100,8 +101,21 @@ describe('HomeStatusRail pinned stories', () => {
     expect(viewer).toHaveAttribute('data-has-next', 'false');
     fireEvent.click(screen.getByTestId('v-record'));
     expect(h.official.recordView).toHaveBeenCalledWith('slide-1');
+    fireEvent.click(screen.getByTestId('v-link'));
+    expect(h.official.recordLink).toHaveBeenCalledWith({ id: 'slide-1', campaignId: 'c1' });
     fireEvent.click(screen.getByTestId('v-close'));
     expect(screen.queryByTestId('viewer')).not.toBeInTheDocument();
+  });
+
+  it('reports a followed link for a Duncit slide only: nobody else’s story belongs to a campaign', () => {
+    h.ads = [{ id: 'ad1', ad_type: 'IMAGE', media_url: 'ad.jpg', redirect_url: 'https://ad.example', ad_title: 'Sale', position: 'STATUS' }];
+    rail();
+    fireEvent.click(screen.getByTestId('status-user-1'));
+    expect(screen.queryByTestId('v-link')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('v-close'));
+    fireEvent.click(screen.getByTestId('ad-slot'));
+    expect(screen.getByTestId('viewer')).toHaveAttribute('data-kind', 'ad');
+    expect(screen.queryByTestId('v-link')).not.toBeInTheDocument();
   });
 
   it('shows no Duncit tile when nothing official is live', () => {
@@ -142,7 +156,7 @@ describe('HomeStatusRail walking between stories', () => {
   });
 
   it('closes the Duncit viewer when its statuses expire while it is open', () => {
-    h.official = { entry: officialEntry, recordView: vi.fn() };
+    h.official = { entry: officialEntry, recordView: vi.fn(), recordLink: vi.fn() };
     const view = () => (
       <MockedProvider mocks={[]}>
         <HomeStatusRail me={{}} followedClubs={[]} followedUsers={[]} followedPosts={[]} />
@@ -151,7 +165,7 @@ describe('HomeStatusRail walking between stories', () => {
     const { rerender } = render(view());
     fireEvent.click(screen.getByTestId('status-official-tile'));
     expect(screen.getByTestId('viewer')).toBeInTheDocument();
-    h.official = { entry: null, recordView: vi.fn() };
+    h.official = { entry: null, recordView: vi.fn(), recordLink: vi.fn() };
     rerender(view());
     expect(screen.queryByTestId('viewer')).not.toBeInTheDocument();
   });

@@ -70,19 +70,21 @@ describe('PodFinanceSection', () => {
     expect(screen.getByText('Live')).toBeInTheDocument();
     expect(screen.getByText('4')).toBeInTheDocument();
     expect(screen.getByText('₹1000.00')).toBeInTheDocument();
-    // The same four-way split every surface shows, host first: host 370.17,
-    // venue keeps 270 of its 300, Duncit & govt = GST 152.54 + fee 84.75 +
-    // host commission 92.54 + venue commission 30.
+    // The same five-way split every surface shows, host first: host 370.17,
+    // venue keeps 270 of its 300, Duncit = fee 84.75 + host commission 92.54 +
+    // venue commission 30, and GST 152.54 on its own.
     const rows = screen.getAllByRole('button').map((node) => node.getAttribute('aria-label'));
     expect(rows).toEqual([
       'Host Earning',
       'Venue Take',
       'Club Admin Take',
-      'Duncit Commission & Govt Charges',
+      'Duncit Commission & Fees',
+      'Govt Charges (GST)',
     ]);
     expect(screen.getByText('₹370.17')).toBeInTheDocument();
     expect(screen.getByText('₹270.00')).toBeInTheDocument();
-    expect(screen.getByText('₹359.83')).toBeInTheDocument();
+    expect(screen.getByText('₹207.29')).toBeInTheDocument();
+    expect(screen.getByText('₹152.54')).toBeInTheDocument();
     expect(screen.queryByTestId('earnings-split-reconcile-warning')).not.toBeInTheDocument();
     expect(screen.getByText('Payouts are released after Finance approval.')).toBeInTheDocument();
     expect(screen.queryByText('Frozen snapshot')).not.toBeInTheDocument();

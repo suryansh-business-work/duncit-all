@@ -9,13 +9,26 @@ import { wordsOf } from './naming';
 
 /** Named one by one, each with its reason. */
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
+  ['waMessageMedia', 'returns a whole received WhatsApp file as base64 — opened in the CRM'],
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
+  // Campaigns. The apps report what a member saw and tapped, and an agent calling
+  // it would make the figures up; a campaign's people are read a page at a time.
+  ['recordAppCampaignEvent', 'reported by the app as a member sees or taps a campaign'],
+  ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],
   // What the iOS build workflows sign and upload with: the .p12 with its
   // password and the App Store Connect key. CI fetches them; nobody else may.
   ['iosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['crmIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
+  // App builds: a build row is what a runner produced, and its artifact is what a
+  // release sends. An agent that could write either could pass any file off as
+  // a checked build of an application.
+  ['reportAppBuild', 'called by CI, not a person: a build row records what a runner produced'],
+  ['appBuildUploadAuth', 'called by CI, not a person: returns a one-shot upload ticket for a build artifact'],
+  // "I opened the store's console and it is private" is a person's own word, and
+  // what lets Duncit CRM out. An agent saving the setup must never also vouch for it.
+  ['confirmMobileDistribution', 'only a person who checked the store console confirms that Duncit CRM is private'],
   ['requestDbBackupDownload', 'returns a link to a full database archive'],
   ['startE2eRun', 'hands the E2E workflow its test credentials; CI only'],
   // The unit-test reporter's writes: a CI run records what it ran, not a person.
@@ -51,6 +64,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // An employee's requested salary account in full, with a signed link to the
   // private cheque or passbook they uploaded. HR checks it in the console only.
   ['hrBankChangeRequest', 'returns a full bank account number and a signed link to a private bank document'],
+  // uploads_upload_file sends this one itself, so a second tool for the same thing would only confuse.
+  ['uploadFileContent', 'called by uploads_upload_file'],
+  // A signed link to a private upload: a person opens it in the Uploads console.
+  ['uploadedFileAccessLink', 'returns a signed link to a private file'],
   // A signed link to a buyer's private bank screenshot or statement.
   ['failedPaymentEvidenceLink', 'returns a signed link to private payment evidence'],
   // Security Verification. The screen's own operations belong to the person who
@@ -63,6 +80,12 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['requestPortalSecurityException', 'only the person signing in asks for an alternative'],
   ['portalSecurityLog', "returns a person's IP address and GPS coordinates"],
   ['decidePortalSecurityException', 'approving an alternative verification is a human reviewer decision'],
+  // A change an AI proposed (Duncit Intel, Ask Duncit) waits for a person. An
+  // agent deciding it would approve its own request.
+  ['intelDecideApproval', 'approving a change Duncit Intel proposed is a human decision'],
+  ['decideAskDuncitAction', 'approving a change Ask Duncit proposed is a human decision'],
+  // The statement's rows are myWalletStatement; this is the file a person saves.
+  ['myWalletStatementFile', 'returns a whole statement file as base64 — a download'],
   // Reel Studio's browser tab keeps the record of an export it is rendering in
   // these four steps. An agent renders nothing in a browser, so it could only
   // write a record of a render that never happened; it exports with

@@ -27,7 +27,9 @@ import {
   type PlayStoreTrack,
   type AppStoreTrack,
 } from './appBuild.model';
-import { playStoreSettings, pushBuildToPlayStore } from './playRelease.service';
+import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import type { ReleaseConfirmation } from '@modules/platform/mobileApp/releasePolicy';
+import { playStoreSettings, pushBuildToPlayStore, type PlayPushOptions } from './playRelease.service';
 import { pushBuildToAppStore } from './appStoreRelease.service';
 import { appStoreSettings } from './iosSigning.service';
 import {
@@ -38,7 +40,10 @@ import {
   CRM_CHANNEL_CONFIG_FIELDS,
   CRM_CHANNEL_ENV_KEYS,
   CRM_WORKFLOW_FILES,
+  MEMBER_CHANNEL_ENV_KEYS,
 } from './appBuild.apps';
+import { configuredIdentifier, MOBILE_APPS, otherApp } from './appRegistry';
+import { appleEntryState, playEntryState, pubReleaseRecord } from './releaseEntryState';
 import {
   dispatchWorkflow,
   githubRepoConfig,
@@ -60,10 +65,7 @@ const WORKFLOW_FILE: Record<AppBuildPlatform, string> = {
 export const APP_BUILDS_FOLDER = '/app-builds';
 
 /** Where production builds are announced — and store pushes, which only a production build can be. */
-const CHANNEL_ENV_KEY: Record<AppBuildPlatform, string> = {
-  ANDROID: 'SLACK_ANDROID_BUILDS_CHANNEL',
-  IOS: 'SLACK_IOS_BUILDS_CHANNEL',
-};
+const CHANNEL_ENV_KEY = MEMBER_CHANNEL_ENV_KEYS;
 
 /** Where staging builds are announced, so testers and release watchers each get their own channel. */
 const STAGING_CHANNEL_ENV_KEY: Record<AppBuildPlatform, string> = {
@@ -238,6 +240,7 @@ const pub = (doc: IAppBuild) => ({
   triggered_by: doc.triggered_by,
   app_env: doc.app_env,
   app: appOf(doc.app),
+  signing_fingerprint: doc.signing_fingerprint ?? '',
   requested_artifacts: doc.requested_artifacts,
   submit_to_play_store: doc.submit_to_play_store,
   stage: doc.stage,
@@ -246,6 +249,10 @@ const pub = (doc: IAppBuild) => ({
     track: r.track,
     status: r.status,
     version_code: r.version_code,
+    rollout_pct: r.rollout_pct ?? null,
+    draft: r.draft ?? false,
+    ...pubReleaseRecord(r),
+    release_state: playEntryState(r),
     error: r.error,
     by: r.by,
     log: r.log,
@@ -259,6 +266,8 @@ const pub = (doc: IAppBuild) => ({
     stage: r.stage,
     asc_build_id: r.asc_build_id,
     version_id: r.version_id,
+    ...pubReleaseRecord(r),
+    release_state: appleEntryState(r),
     error: r.error,
     by: r.by,
     started_at: r.started_at.toISOString(),
@@ -563,6 +572,28 @@ async function openRowFor(input: any, runId: string): Promise<IAppBuild | null> 
 }
 
 /**
+ * A report may not move a build to the other app, nor claim for one app an
+ * artifact that carries the other app's store identifier. CI is authenticated,
+ * but a mis-wired workflow is, too.
+ */
+async function assertReportedIdentity(
+  input: { app?: string | null; bundle_id?: string | null; platform: AppBuildPlatform },
+  existing: IAppBuild | null
+): Promise<void> {
+  const said = optionalStr(input.app);
+  const app = existing ? appOf(existing.app) : appOf(said);
+  if (existing && said && appOf(said) !== app) {
+    throw badInput(`This report is for ${MOBILE_APPS[appOf(said)].name}, but ${existing.build_no} is a ${MOBILE_APPS[app].name} build.`);
+  }
+  const bundleId = optionalStr(input.bundle_id);
+  if (!bundleId) return;
+  const theirs = await configuredIdentifier(otherApp(app), input.platform);
+  if (bundleId === theirs) {
+    throw badInput(`${bundleId} is ${MOBILE_APPS[otherApp(app)].name}; it cannot be recorded as ${MOBILE_APPS[app].name}.`);
+  }
+}
+
+/**
  * The stage list after this report. A stage is appended only when it CHANGES,
  * so the repeated RUNNING reports a long stage produces do not fill the
  * timeline with the same line over and over.
@@ -607,6 +638,7 @@ async function upsertBuild(
 ): Promise<IAppBuild> {
   const runId = optionalStr(input.workflow_run_id);
   const existing = await openRowFor(input, runId);
+  await assertReportedIdentity(input, existing);
   const stage = optionalStr(input.stage);
   // The runner is the authority on progress while it is running, and on nothing
   // once it has stopped: a finished build is not "Compiling with Gradle".
@@ -622,6 +654,8 @@ async function upsertBuild(
     // not blank the one an earlier report of the same run carried.
     ...(optionalStr(input.build_number) ? { build_number: optionalStr(input.build_number) } : {}),
     bundle_id: optionalStr(input.bundle_id),
+    // Read once, when the artifact is signed; the other reports of the run do not carry it.
+    ...(optionalStr(input.signing_fingerprint) ? { signing_fingerprint: optionalStr(input.signing_fingerprint) } : {}),
     stage: liveStage,
     ...nextStages(existing, stage),
     // Who asked for this build and what they asked for is known at DISPATCH and
@@ -778,7 +812,7 @@ export const appBuildService = {
    * its APK and its AAB, and leaving either behind fills the disk with files
    * nothing links to.
    */
-  async remove(id: string) {
+  async remove(id: string, by = '') {
     const build = await AppBuildModel.findById(id);
     if (!build) throw badInput('That build no longer exists');
     const files = artifactsOf(build)
@@ -791,6 +825,13 @@ export const appBuildService = {
     recordDeletedFiles({ store: 'VPS', fileIds: files.map((file) => `app-builds/${file}`), reason: 'App build deleted' });
     await build.deleteOne();
     logs.server.warn('appBuild', 'remove', { build_no: build.build_no, artifacts: files.join(',') });
+    await recordMobileAudit({
+      app: appOf(build.app),
+      platform: build.platform,
+      action: 'BUILD_DELETED',
+      summary: `${build.build_no} v${build.version}`,
+      actor: by,
+    });
     return true;
   },
 
@@ -886,18 +927,26 @@ export const appBuildService = {
       submit_to_play_store: submitToPlayStore,
       triggered_by: build.triggered_by,
     });
+    await recordMobileAudit({
+      app,
+      platform,
+      action: 'BUILD_TRIGGERED',
+      summary: `${build.build_no} · ${ENV_LABEL[appEnv]} · ${ref} · ${artifacts.join(', ')}`,
+      actor: build.triggered_by,
+    });
     return { build: pub(build), actions_url: workflowRunsUrl(cfg, workflow, ref) };
   },
 
-  async settings() {
+  /** The store status and the last report are one app's when `app` names it; the channels are always all of them. */
+  async settings(app: AppBuildApp | null = null) {
     // Whether CI can actually reach us is not knowable from here — the secret
     // lives in GitHub. The last report is the only honest evidence, so the
     // settings page shows that instead of claiming a status it cannot check.
-    const latest = await AppBuildModel.findOne({}, { created_at: 1, reported_by: 1 })
+    const latest = await AppBuildModel.findOne(app ? appFilter(app) : {}, { created_at: 1, reported_by: 1 })
       .sort({ created_at: -1 })
       .lean();
-    const play = await playStoreSettings();
-    const appStore = await appStoreSettings();
+    const play = await playStoreSettings(app ?? 'DUNCIT');
+    const appStore = await appStoreSettings(app ?? 'DUNCIT');
     return {
       android_channel: optionalStr(await getRuntimeEnvValue(CHANNEL_ENV_KEY.ANDROID)) || null,
       ios_channel: optionalStr(await getRuntimeEnvValue(CHANNEL_ENV_KEY.IOS)) || null,
@@ -916,13 +965,13 @@ export const appBuildService = {
   },
 
   /** Release a stored AAB to a Play track; the row carries the outcome. */
-  async pushToPlayStore(id: string, track: PlayStoreTrack, user: AuthUser) {
-    return pub(await pushBuildToPlayStore(id, track, user.email ?? user.id));
+  async pushToPlayStore(id: string, track: PlayStoreTrack, user: AuthUser, options: PlayPushOptions = {}) {
+    return pub(await pushBuildToPlayStore(id, track, user.email ?? user.id, options));
   },
 
   /** Upload a stored IPA to App Store Connect; the row carries the outcome. */
-  async pushToAppStore(id: string, track: AppStoreTrack, user: AuthUser) {
-    return pub(await pushBuildToAppStore(id, track, user.email ?? user.id));
+  async pushToAppStore(id: string, track: AppStoreTrack, user: AuthUser, confirm?: ReleaseConfirmation | null) {
+    return pub(await pushBuildToAppStore(id, track, user.email ?? user.id, confirm));
   },
 
   /**

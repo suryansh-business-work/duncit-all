@@ -122,6 +122,13 @@ describe('buildOfficialStatusSlides', () => {
     expect(nulled.seen).toBe(false);
   });
 
+  it('says which campaign a slide belongs to, and nothing for a status made on its own', () => {
+    const [campaign] = buildOfficialStatusSlides([status({ campaign_id: 'c1' })], NOW);
+    expect(campaign.campaignId).toBe('c1');
+    const own = buildOfficialStatusSlides([status({ campaign_id: null }), status(), status({ campaign_id: '' })], NOW);
+    expect(own.every((slide) => !('campaignId' in slide))).toBe(true);
+  });
+
   it('answers nothing before the query lands', () => {
     expect(buildOfficialStatusSlides(undefined, NOW)).toEqual([]);
     expect(buildOfficialStatusSlides(null, NOW)).toEqual([]);

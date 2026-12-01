@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { logs } from '@duncit/logs';
+import type { OptOutReason } from '@duncit/utils';
 
 import {
   MobileMailPreferencesDocument,
+  MobileNoteMailOptOutReasonDocument,
   MobileSetAllMailPreferencesDocument,
   MobileSetMailPreferenceDocument,
 } from '@/graphql/mail-preference';
+import type { PreferenceOptOutReason } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useOptOutReason } from '@/hooks/useOptOutReason';
 import { useRefreshRegistration } from '@/components/PullToRefresh';
 
 export type MailPreference = ResultOf<typeof MobileMailPreferencesDocument>['myMailPreferences'];
@@ -32,6 +36,19 @@ export function useMailPreferences() {
   const [saved, setSaved] = useState(false);
   const [confirmationSent, setConfirmationSent] = useState(false);
   const [busyCategory, setBusyCategory] = useState<string | null>(null);
+
+  const reason = useOptOutReason(
+    useCallback(
+      (picked: OptOutReason) =>
+        graphqlRequest(
+          MobileNoteMailOptOutReasonDocument,
+          { reason: picked as PreferenceOptOutReason },
+          { auth: true },
+        ),
+      [],
+    ),
+  );
+  const { afterSave } = reason;
 
   const [attempt, setAttempt] = useState(0);
   const refetch = useCallback(() => setAttempt((value) => value + 1), []);
@@ -64,6 +81,7 @@ export function useMailPreferences() {
         setSaved(true);
         // The server confirms by email on the way OUT only.
         setConfirmationSent(!enabled);
+        afterSave(enabled);
       } catch (error) {
         setSaveFailed(true);
         logs.mobileApp.error('useMailPreferences', 'save', { error, category: key, enabled });
@@ -71,7 +89,7 @@ export function useMailPreferences() {
         setBusyCategory(null);
       }
     },
-    [busyCategory],
+    [afterSave, busyCategory],
   );
 
   const setCategory = useCallback(
@@ -106,5 +124,6 @@ export function useMailPreferences() {
     busyCategory,
     setCategory,
     setAll,
+    reason,
   };
 }

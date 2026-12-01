@@ -1,6 +1,7 @@
 import mongoose, { Schema, type Document } from 'mongoose';
 import { EMAIL_CATEGORIES } from '@services/email/email.provider';
 import { EMAIL_LOG_SOURCES, type EmailLogSource } from '@modules/content/emailLog/emailLog.model';
+import { OPT_OUT_REASONS, PREFERENCE_TRIGGERS, type OptOutReason, type PreferenceTrigger } from './preferenceChange';
 
 /**
  * What one address has asked NOT to receive.
@@ -55,6 +56,13 @@ export interface IMailPreferenceEvent extends Document {
   /** The surface the change was made from — reused from the email log's list. */
   source: EmailLogSource;
   source_detail: string;
+  /** What the person did. Empty on rows from before it was recorded. */
+  trigger: PreferenceTrigger | '';
+  /** Why, when they chose to say. Only ever on an opt-out. */
+  reason: OptOutReason | '';
+  reason_at: Date | null;
+  /** The campaign or template whose link they came from: `campaign:<id>` or `template:<slug>`. */
+  ref: string;
   created_at: Date;
 }
 
@@ -66,12 +74,18 @@ const mailPreferenceEventSchema = new Schema<IMailPreferenceEvent>(
     enabled: { type: Boolean, required: true, index: true },
     source: { type: String, enum: EMAIL_LOG_SOURCES, default: 'SERVER', index: true },
     source_detail: { type: String, default: '' },
+    trigger: { type: String, enum: [...PREFERENCE_TRIGGERS, ''], default: '', index: true },
+    reason: { type: String, enum: [...OPT_OUT_REASONS, ''], default: '', index: true },
+    reason_at: { type: Date, default: null },
+    ref: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
 
 // The analytics screen's default view is "newest first" over a date window.
 mailPreferenceEventSchema.index({ created_at: -1 });
+// One person's whole history, newest first, for the row's details.
+mailPreferenceEventSchema.index({ email: 1, created_at: -1 });
 
 export const MailPreferenceEventModel =
   (mongoose.models.MailPreferenceEvent as mongoose.Model<IMailPreferenceEvent>) ||

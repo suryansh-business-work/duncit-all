@@ -8,7 +8,16 @@ import { releaseAdvice, releaseIssue, releasePage, releaseRow } from '../mocks/r
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
 
-import ReleasesPage from '../../src/pages/app-builds/releases';
+import { useSearchParams } from 'react-router';
+import ReleasesPanel from '../../src/pages/app-builds/releases/ReleasesPanel';
+import { memberApp, preflight } from '../mocks/mobile-apps.mock';
+
+/** The panel as a workspace mounts it: one application, one store, named by the address. */
+function ReleasesPage() {
+  const [params] = useSearchParams();
+  const store = params.get('store') === 'play' ? 'GOOGLE_PLAY' : 'APP_STORE';
+  return <ReleasesPanel app={memberApp()} store={store} />;
+}
 
 const mount = (entry = '/releases') =>
   renderWithProviders(<></>, {
@@ -16,7 +25,7 @@ const mount = (entry = '/releases') =>
     routes: (
       <>
         <Route path="/releases" element={<ReleasesPage />} />
-        <Route path="/app-builds/settings" element={<p>build settings</p>} />
+        <Route path="/mobile-apps/duncit/settings/credentials" element={<p>build settings</p>} />
       </>
     ),
   });
@@ -75,39 +84,50 @@ describe('Store releases page', () => {
         rows: [releaseRow({ id: 'p1', store: 'GOOGLE_PLAY', status: 'ROLLING_OUT', state: 'inProgress', track: 'production', rollout_pct: 20, issue: null })],
       }),
     );
-    mount();
-    fireEvent.click(await screen.findByTestId('releases-tab-play'));
+    mount('/releases?store=play');
     expect(await screen.findByText('production · 20%')).toBeInTheDocument();
     expect(screen.getByText('Rolling out', { exact: false })).toBeInTheDocument();
   });
 });
 
 describe('Release actions', () => {
-  it('submits the latest build only after confirmation', async () => {
-    ops.confirm.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
-    ops.mut.SubmitLatestBuildToStore = vi
-      .fn()
-      .mockResolvedValue({ data: { submitLatestBuildToStore: { build_no: 'B-101', version: '2.5.0' } } });
+  it('submits the latest build only from the release check, confirming what it showed', async () => {
+    ops.q.LatestReleasePreflight = { data: { latestReleasePreflight: preflight({ target: 'APP_REVIEW', store: 'APP_STORE', production: true }) } };
     mount();
-    const submit = await screen.findByRole('button', { name: 'Submit latest build' });
-    fireEvent.click(submit);
-    await waitFor(() => expect(ops.confirm).toHaveBeenCalledTimes(1));
-    expect(ops.confirm.mock.calls[0][0].title).toBe('Submit the latest build to App Store?');
-    expect(mutation('SubmitLatestBuildToStore')).not.toHaveBeenCalled();
-    fireEvent.click(submit);
-    await waitFor(() =>
-      expect(mutation('SubmitLatestBuildToStore')).toHaveBeenCalledWith({ variables: { store: 'APP_STORE' } }),
-    );
-    expect(ops.notifySuccess).toHaveBeenCalledWith(expect.stringContaining('B-101'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Submit latest build' }));
+    const dialog = await screen.findByTestId('release-dialog');
+    expect(within(dialog).getByTestId('release-confirm')).toBeDisabled();
+    fireEvent.click(within(within(dialog).getByTestId('release-acknowledge')).getByRole('checkbox'));
+    fireEvent.click(within(dialog).getByTestId('release-confirm'));
+    await waitFor(() => expect(mutation('SubmitLatestBuildToStore')).toHaveBeenCalled());
+    expect(mutation('SubmitLatestBuildToStore').mock.calls[0][0].variables).toEqual({
+      store: 'APP_STORE',
+      app: 'DUNCIT',
+      confirm: { app: 'DUNCIT', identifier: 'test.example.app', version: '1.2.0', idempotency_key: expect.any(String) },
+    });
+    expect(ops.notifySuccess).toHaveBeenCalledWith(expect.stringContaining('DUN-BLD-1'));
   });
 
-  it('reports a failed submit', async () => {
-    ops.confirm.mockResolvedValue(true);
+  it('reports a refused submit and keeps the check open', async () => {
+    ops.q.LatestReleasePreflight = { data: { latestReleasePreflight: preflight() } };
     ops.mut.SubmitLatestBuildToStore = vi.fn().mockRejectedValue(new Error('no build ready'));
     mount();
     fireEvent.click(await screen.findByRole('button', { name: 'Submit latest build' }));
-    await waitFor(() => expect(ops.notifyError).toHaveBeenCalled());
-    expect(String(ops.notifyError.mock.calls[0][0])).toContain('no build ready');
+    fireEvent.click(await screen.findByTestId('release-confirm'));
+    await waitFor(() => expect(ops.notifyError).toHaveBeenCalledWith('no build ready'));
+    expect(screen.getByTestId('release-dialog')).toBeInTheDocument();
+  });
+
+  it('offers the rollout controls while a Google Play release is staged, and only then', async () => {
+    const staged = releaseRow({ id: 'p1', store: 'GOOGLE_PLAY', status: 'ROLLING_OUT', state: 'inProgress', track: 'production', rollout_pct: 20, issue: null });
+    seed(releasePage({ store: 'GOOGLE_PLAY', rows: [staged] }));
+    const { unmount } = mount('/releases?store=play');
+    expect(await screen.findByTestId('rollout-card')).toHaveTextContent('at 20%');
+    unmount();
+    seed(releasePage({ store: 'GOOGLE_PLAY', rows: [{ ...staged, status: 'LIVE' }] }));
+    mount('/releases?store=play');
+    await screen.findByText('production · 20%');
+    expect(screen.queryByTestId('rollout-card')).not.toBeInTheDocument();
   });
 
   it('logs a manual rejection from the toolbar and closes on success', async () => {

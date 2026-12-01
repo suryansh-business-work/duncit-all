@@ -17,6 +17,8 @@ export interface SocialSettings {
   ai_reply_guidelines: string;
   /** A person may reply from 24 hours to 7 days on Meta's human agent tag (the app must be approved for it). */
   human_agent_replies: boolean;
+  /** Connect asks X for the DM permissions too (the X app must be allowed direct messages). */
+  x_direct_messages: boolean;
 }
 
 export type SocialSettingsInput = Omit<SocialSettings, 'default_assignee_name'>;
@@ -37,6 +39,7 @@ const SETTINGS_FIELDS = gql`
     auto_reply_requires_approval
     ai_reply_guidelines
     human_agent_replies
+    x_direct_messages
   }
 `;
 

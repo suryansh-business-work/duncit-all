@@ -3,6 +3,7 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { SimpleBarChart, buildMonthlyCounts } from '@/components/SimpleBarChart';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StackScreen } from '@/components/StackScreen';
+import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import {
   StatTile,
@@ -52,6 +53,7 @@ export function VenueManageScreen() {
             />
           ) : null}
           <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
+          {venue ? <CommissionOfferBanner kind="VENUE" venueId={venue.id} /> : null}
           <XStack gap={10}>
             <StatTile label={t('mweb.venueManagePage.listed')} value={venues.length} size="lg" />
             <StatTile label={t('mweb.common.capacity')} value={capacity || '-'} size="lg" />

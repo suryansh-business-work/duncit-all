@@ -10,6 +10,8 @@ import {
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { freeJustificationSchema } from '@modules/venues/venueOffer/venueOffer.schema.model';
 import type { FreeJustification } from '@modules/venues/venueOffer/venueOffer.types';
+import { podCommissionOfferSchema } from '@modules/engagement/commissionOffer/commissionOffer.snapshot.model';
+import type { PodCommissionOffer } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 
 /** A pod of either mode can be FREE (amount 0) or PAID. Legacy values are
  * collapsed to these two by the boot-time migration (pod-type.migration.ts). */
@@ -218,6 +220,9 @@ export interface IPod extends Document {
   smart_incentive_enabled: boolean;
   /** Percent off the ticket money the offer gives; 0 when switched off. */
   smart_incentive_pct: number;
+  /** The Loyalty commission offers this pod was created with, frozen: ending or
+   * editing a campaign never changes them. Rules: engagement/commissionOffer. */
+  commission_offers: PodCommissionOffer[];
   liked_user_ids: Types.ObjectId[];
   comments: IPodComment[];
   completed_at?: Date | null;
@@ -390,6 +395,7 @@ const podSchema = new Schema<IPod>(
     product_cost_total: { type: Number, default: 0, min: 0 },
     smart_incentive_enabled: { type: Boolean, default: false },
     smart_incentive_pct: { type: Number, default: 0, min: 0, max: 90 },
+    commission_offers: { type: [podCommissionOfferSchema], default: [] },
     liked_user_ids: [{ type: Schema.Types.ObjectId, ref: 'User', default: [] }],
     comments: { type: [commentSchema], default: [] },
     completed_at: { type: Date, default: null, index: true },

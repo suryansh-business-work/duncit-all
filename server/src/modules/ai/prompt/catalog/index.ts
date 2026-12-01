@@ -4,6 +4,7 @@ import { GENERATION_PROMPTS } from './generation.prompts';
 import { SUPPORT_PROMPTS } from './support.prompts';
 import { CRM_PROMPTS } from './crm.prompts';
 import { CRM_LEAD_AI_PROMPTS } from './crmLeadAi.prompts';
+import { CRM_WHATSAPP_PROMPTS } from './crmWhatsapp.prompts';
 import { CRM_LEAD_RESEARCH_PROMPTS } from './crmLeadResearch.prompts';
 import { PLATFORM_PROMPTS } from './platform.prompts';
 import { MARKETING_PROMPTS } from './marketing.prompts';
@@ -12,6 +13,7 @@ import { REELS_PROMPTS } from './reels.prompts';
 import { AGENT_PROMPTS } from './agents.prompts';
 import { OUTREACH_PROMPTS } from './outreach.prompts';
 import { INBOX_PROMPTS } from './inbox.prompts';
+import { SOCIAL_CHAT_PROMPTS } from './socialChat.prompts';
 import { POD_PROMO_PROMPTS } from './podPromo.prompts';
 import { LIBRARY_PROMPTS } from './library.prompts';
 import { ASK_DUNCIT_PROMPTS } from './askDuncit.prompts';
@@ -38,6 +40,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...SUPPORT_PROMPTS,
   ...CRM_PROMPTS,
   ...CRM_LEAD_AI_PROMPTS,
+  ...CRM_WHATSAPP_PROMPTS,
   ...CRM_LEAD_RESEARCH_PROMPTS,
   ...PLATFORM_PROMPTS,
   ...MARKETING_PROMPTS,
@@ -46,6 +49,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...AGENT_PROMPTS,
   ...OUTREACH_PROMPTS,
   ...INBOX_PROMPTS,
+  ...SOCIAL_CHAT_PROMPTS,
   ...POD_PROMO_PROMPTS,
   ...LIBRARY_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,

@@ -1,12 +1,12 @@
 ---
 name: '@duncit/coupons'
-summary: 'The coupons console — server-paged table, detail page, create/edit dialog and Zod form schema — shared by the Marketing portal page and the per-pod offer codes section in Admin.'
+summary: 'The coupons console — server-paged table, detail page, create/edit dialog and Zod form schema — shared by the Loyalty portal page and the per-pod offer codes section in Admin.'
 category: 'domain'
 zeroDeps: false
 frameworkFree: false
 coverageGate: false
 consumers:
-  - 'portals/marketing'
+  - 'portals/loyalty'
   - 'portals/admin'
 exports:
   - 'CouponsPage'
@@ -27,13 +27,14 @@ exports:
   - 'DELETE_COUPON'
 ---
 
-A coupon is a promotion, so the console that manages coupons lives in the
-**Marketing** portal — `marketing.duncit.com/coupons` renders `CouponsPage`
-whole, and that is the only place a global discount code is created.
+A coupon is a reward, so the console that manages coupons lives in the
+**Loyalty** portal — `loyalty.duncit.com/coupons` renders `CouponsPage`
+whole, and that is the only place a global discount code is created. The
+Marketing console's old `/coupons` addresses send the browser there.
 
 Admin keeps one coupon surface: the **Offer codes** section on a pod's detail
 page, which manages the codes of that one pod. It is the same table and the
-same dialog as the Marketing page, driven by `couponsForPodTable` instead of
+same dialog as the Loyalty page, driven by `couponsForPodTable` instead of
 `couponsTable` and with the pod locked in the form. Two copies would be two
 answers to what a code means, which is exactly what rule 40 exists to stop.
 
@@ -45,6 +46,9 @@ import { CouponsPage } from '@duncit/coupons';
 <Route path="/coupons" element={authed(<CouponsPage />)} />;
 <Route path="/coupons/:couponId" element={authed(<CouponDetailPage />)} />;
 ```
+
+Both take `canWrite` (default `true`). Loyalty passes `false` for a seat that only
+reads, which hides create, edit and delete; the server refuses those writes either way.
 
 `CouponsPage` is self-contained: it fetches its own rows (`couponsTable`), its
 own pod options (`COUPON_PODS` — deliberately slim, an id and a title, so a
@@ -102,7 +106,8 @@ inputs into ISO strings.
 
 ## Access
 
-Every coupon query and mutation is gated server-side on
-`SUPER_ADMIN`, `CITY_ADMIN`, `ZONAL_ADMIN`, `FINANCE_MANAGER` or
-`MARKETING_MANAGER` — the last of those is what lets the Marketing portal
-render this at all.
+Every coupon mutation is gated server-side on `SUPER_ADMIN`, `CITY_ADMIN`,
+`ZONAL_ADMIN`, `FINANCE_MANAGER`, `MARKETING_MANAGER` or `LOYALTY_MANAGER`.
+Reads are open to those roles and to `FINANCE_USER`, the analyst seat that can
+open the Loyalty console. `MARKETING_MANAGER` keeps the API it always had; the
+page itself is in Loyalty, whose login the role does not open.

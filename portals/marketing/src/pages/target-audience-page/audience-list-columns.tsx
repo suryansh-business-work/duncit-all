@@ -1,6 +1,10 @@
 import { Chip, Stack, Typography } from '@mui/material';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
+import { DuncitIconButton } from '@duncit/buttons';
 import { actionsColumn, dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
+import { modeLabel, modeOptions } from '../audiences-page/mode';
+import { leadTypeLabel } from '../crm-audience-page/labels';
 import type { AudienceListRow } from './helpers';
 import { useTranslation } from '@duncit/app-settings';
 
@@ -30,8 +34,11 @@ const renderMembers = (row: AudienceListRow) => (
   />
 );
 
+/** A saved search narrows a list as a filter does. */
+const criteriaOf = (row: AudienceListRow): number => row.filters.length + (row.search ? 1 : 0);
+
 const renderCriteria = (row: AudienceListRow) => {
-  const count = row.filters.length;
+  const count = criteriaOf(row);
   if (count === 0) {
     return (
       <Typography variant="body2" sx={{
@@ -44,13 +51,43 @@ const renderCriteria = (row: AudienceListRow) => {
 };
 
 interface ColumnDeps {
+  kind: AudienceListRow['kind'];
   formatDate: (date: Date) => string;
   onDelete: (row: AudienceListRow) => void;
+  onDuplicate: (row: AudienceListRow) => void;
+}
+
+/** What a list is built from: an In-App list's filters, or a CRM list's lead types. */
+function criteriaColumn(kind: AudienceListRow['kind'], t: Translate): DuncitColumn<AudienceListRow> {
+  if (kind === 'CRM') {
+    return {
+      field: 'lead_types',
+      headerName: t('marketing.audiences.leadTypes'),
+      type: 'text',
+      sortable: false,
+      filterable: false,
+      minWidth: 200,
+      valueGetter: (row) => row.lead_types.map((type) => leadTypeLabel(t, type)).join(', '),
+    };
+  }
+  return {
+    // The length of the stored filter array — a count with no path to order or match on.
+    field: 'criteria',
+    headerName: t('marketing.targetAudience.criteria'),
+    type: 'number',
+    sortable: false,
+    filterable: false,
+    width: 130,
+    cellRenderer: renderCriteria,
+    valueGetter: criteriaOf,
+  };
 }
 
 export function getAudienceListColumns({
+  kind,
   formatDate,
   onDelete,
+  onDuplicate,
 }: Readonly<ColumnDeps>, t: Translate): DuncitColumn<AudienceListRow>[] {
   return [
     {
@@ -72,7 +109,7 @@ export function getAudienceListColumns({
     {
       // Counted per list against the users collection at read time — nothing stored to order or match on.
       field: 'member_count',
-      headerName: t('marketing.common.people'),
+      headerName: kind === 'CRM' ? t('marketing.audiences.leads') : t('marketing.common.people'),
       type: 'number',
       sortable: false,
       filterable: false,
@@ -81,16 +118,14 @@ export function getAudienceListColumns({
       valueGetter: (row) => row.member_count,
     },
     {
-      // The length of the stored filter array — a count with no path to order or match on.
-      field: 'criteria',
-      headerName: t('marketing.targetAudience.criteria'),
-      type: 'number',
-      sortable: false,
-      filterable: false,
-      width: 130,
-      cellRenderer: renderCriteria,
-      valueGetter: (row) => row.filters.length,
+      field: 'mode',
+      headerName: t('marketing.audiences.updates'),
+      type: 'enum',
+      options: modeOptions(t),
+      width: 150,
+      valueGetter: (row) => modeLabel(t, row.mode),
     },
+    criteriaColumn(kind, t),
     dateColumn<AudienceListRow>({
       field: 'created_at',
       headerName: t('shell.common.created'),
@@ -99,7 +134,20 @@ export function getAudienceListColumns({
       formatDate,
     }),
     actionsColumn<AudienceListRow>({
-      width: 80,
+      width: 110,
+      renderExtra: (row) => (
+        <DuncitIconButton
+          size="small"
+          aria-label={t('marketing.audiences.duplicate.action')}
+          title={t('marketing.audiences.duplicate.action')}
+          onClick={(event) => {
+            event.stopPropagation();
+            onDuplicate(row);
+          }}
+        >
+          <ContentCopyIcon fontSize="small" />
+        </DuncitIconButton>
+      ),
       onDelete,
       delete: { title: t('marketing.targetAudience.deleteList'), icon: <DeleteOutlineIcon fontSize="small" /> },
     }),

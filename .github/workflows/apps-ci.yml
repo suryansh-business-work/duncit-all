@@ -146,8 +146,8 @@ jobs:
 
   crm:
     # The Duncit CRM Android app: a standalone npm project like the member app.
-    # Its jest suite runs here, with its 85% coverage threshold, because it has
-    # no coverage job of its own in sonar.yml yet; the lcov is kept for Sonar.
+    # Its jest suite runs here with its 85% coverage threshold; sonar.yml runs it
+    # again for the report SonarQube reads.
     name: Duncit CRM App (test → typecheck → lint)
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.dirs), 'app/crm-app')

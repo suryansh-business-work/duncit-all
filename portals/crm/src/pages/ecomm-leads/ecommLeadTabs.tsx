@@ -10,9 +10,11 @@ import AssignmentIcon from '@mui/icons-material/Assignment';
 import type { EcommLead } from '../../api/crm.types';
 import { LeadDetailCard, LeadDetailRow } from '../../components/LeadDetailCard';
 import ContactsTab from '../../components/contacts-tab';
+import { leadCampaignsTab } from '../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../components/leadServicesTab';
 import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
 import CommsLogsSection from '../../components/CommsLogsSection';
+import { socialChatsTab } from '../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../components/ManualLogsTab';
 import { remindersTab } from '../../components/reminders-tab/remindersTab';
 import ExternalLink from '../../components/ExternalLink';
@@ -163,11 +165,13 @@ export function buildEcommLeadTabs(lead: EcommLead, t: Translate): LeadTab[] {
         <ManualLogsTab entityType="ECOMM_LEAD" entityId={lead.id} activities={lead.activity_log} />
       ),
     },
+    leadCampaignsTab('ECOMM_LEAD', lead.id, t),
     {
       value: 'communications',
       label: t('crm.common.communications'),
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType="ECOMM_LEAD" entityId={lead.id} />,
     },
+    socialChatsTab('ECOMM_LEAD', lead.id, t),
   ];
 }

@@ -6,9 +6,10 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import CreateLeadDialog from '@/pages/user-leads/CreateLeadDialog';
 import DeleteLeadsDialog from '@/pages/user-leads/DeleteLeadsDialog';
 import EditLeadDialog from '@/pages/user-leads/EditLeadDialog';
-import type { LeadRow } from '@/pages/user-leads/LeadsTable';
+import type { LeadIdentity } from '@/pages/user-leads/waLeads.gql';
 import {
   WA_CREATE_USER_LEAD,
+  WA_DELETE_SELECTED_USER_LEADS,
   WA_DELETE_USER_LEADS,
   WA_UPDATE_USER_LEAD,
 } from '@/pages/tools/whatsapp/whatsappQueries';
@@ -132,8 +133,8 @@ describe('DeleteLeadsDialog', () => {
       // Held long enough that the in-flight "Deleting…" state is observable.
       deleteMock(['l1'], { data: { waDeleteUserLeads: 1 } }, 500),
     ]);
-    const dialog = within(screen.getByRole('dialog', { name: 'Delete lead?' }));
-    expect(dialog.getByText(/Permanently delete this lead from the database/)).toBeInTheDocument();
+    const dialog = within(screen.getByRole('dialog', { name: 'Delete this lead?' }));
+    expect(dialog.getByText(/This lead is deleted for good/)).toBeInTheDocument();
 
     fireEvent.click(dialog.getByRole('button', { name: 'Delete' }));
     expect(await dialog.findByRole('button', { name: 'Deleting…' })).toBeDisabled();
@@ -146,9 +147,36 @@ describe('DeleteLeadsDialog', () => {
     withApollo(<DeleteLeadsDialog ids={['l1', 'l2', 'l3']} onClose={vi.fn()} onDeleted={onDeleted} />, [
       deleteMock(['l1', 'l2', 'l3'], { data: { waDeleteUserLeads: null } }),
     ]);
-    const dialog = within(screen.getByRole('dialog', { name: 'Delete leads?' }));
-    expect(dialog.getByText(/Permanently delete these 3 leads from the database/)).toBeInTheDocument();
+    const dialog = within(screen.getByRole('dialog', { name: 'Delete 3 leads?' }));
+    expect(dialog.getByText(/These 3 leads are deleted for good/)).toBeInTheDocument();
 
+    fireEvent.click(dialog.getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(onDeleted).toHaveBeenCalledWith(0));
+  });
+
+  it('says why a delete failed, keeps the dialog open, and forgets the reason once it is closed', async () => {
+    const onClose = vi.fn();
+    const onDeleted = vi.fn();
+    withApollo(<DeleteLeadsDialog ids={['l1']} onClose={onClose} onDeleted={onDeleted} />, [
+      deleteMock(['l1'], { errors: [new GraphQLError('You may not delete leads.')] }),
+    ]);
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('You may not delete leads.')).toBeInTheDocument();
+    expect(onDeleted).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByText('You may not delete leads.')).toBeNull());
+  });
+
+  it('deletes a selection that is not ticked ids, telling the server how many were confirmed', async () => {
+    const onDeleted = vi.fn();
+    const rows = { selection: { query: {}, row_from: 1, row_to: 4 }, count: 4 };
+    withApollo(<DeleteLeadsDialog ids={[]} rows={rows} onClose={vi.fn()} onDeleted={onDeleted} />, [
+      { request: { query: WA_DELETE_SELECTED_USER_LEADS, variables: { selection: rows.selection, expected: 4 } }, result: { data: { waDeleteSelectedUserLeads: null } } },
+    ]);
+    const dialog = within(screen.getByRole('dialog', { name: 'Delete 4 leads?' }));
     fireEvent.click(dialog.getByRole('button', { name: 'Delete' }));
     await waitFor(() => expect(onDeleted).toHaveBeenCalledWith(0));
   });
@@ -164,14 +192,14 @@ describe('DeleteLeadsDialog', () => {
 });
 
 describe('EditLeadDialog', () => {
-  const lead: LeadRow = { id: 'l1', phone: '919876543210', name: 'Asha Rao' };
+  const lead: LeadIdentity = { id: 'l1', phone: '919876543210', name: 'Asha Rao' };
 
   const updateMock = (input: Record<string, unknown>, result: MockedResponse['result']): MockedResponse => ({
     request: { query: WA_UPDATE_USER_LEAD, variables: { id: 'l1', input } },
     result,
   });
 
-  const renderEdit = (row: LeadRow | null, mocks: MockedResponse[] = []) => {
+  const renderEdit = (row: LeadIdentity | null, mocks: MockedResponse[] = []) => {
     const onClose = vi.fn();
     const onSaved = vi.fn();
     withApollo(<EditLeadDialog lead={row} onClose={onClose} onSaved={onSaved} />, mocks);
@@ -201,7 +229,7 @@ describe('EditLeadDialog', () => {
   });
 
   it('pre-fills an empty name when the server sent the lead without one', () => {
-    // waUserLead.name is nullable on the wire even though LeadRow types it as a string.
+    // waUserLead.name is nullable on the wire even though LeadIdentity types it as a string.
     renderEdit({ id: 'l1', phone: '919876543210', name: null as unknown as string });
     expect(fields().name).toHaveValue('');
   });

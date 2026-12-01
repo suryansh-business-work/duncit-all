@@ -3,7 +3,6 @@ import type { Figures } from '../../src/pages/analytics-shared/format';
 import type { MarketingDashboard } from '../../src/pages/dashboard-page/queries';
 import {
   MAX_INSIGHTS,
-  MIN_LEADS,
   MIN_SAMPLE,
   buildInsights,
   weekOnWeek,
@@ -28,7 +27,6 @@ const quietBoard = (): MarketingDashboard => {
     links: { ...base.links, total_clicks: MIN_SAMPLE - 1, conversions: 0 },
     campaigns: { ...base.campaigns, failed: 0, recipients: MIN_SAMPLE - 1 },
     social: { ...base.social, failed: 0, attention: 0, connected: 2, upcoming: 3, by_platform: [{ label: 'INSTAGRAM', count: 40 }] },
-    leads: { ...base.leads, found: MIN_LEADS - 1 },
     runs: { awaiting_approval: 0, running: 1, completed: 4, failed: 0, spend: 0 },
     inbox: { open: 0, flagged: 0, unassigned: 0, mine: 0, open_dms: 0 },
   };
@@ -44,7 +42,6 @@ const boardWith = (changes: Changes): MarketingDashboard => {
     links: { ...board.links, ...changes.links },
     campaigns: { ...board.campaigns, ...changes.campaigns },
     social: { ...board.social, ...changes.social },
-    leads: { ...board.leads, ...changes.leads },
     runs: { ...board.runs, ...changes.runs },
     inbox: { ...board.inbox, ...changes.inbox },
   };
@@ -72,7 +69,7 @@ describe('buildInsights', () => {
 
   it.each([
     ['failedPosts', { social: { failed: 2 } }, '/publish/calendar'],
-    ['accountsAttention', { social: { attention: 1 } }, '/social/accounts'],
+    ['accountsAttention', { social: { attention: 1 } }, '/settings/social-accounts'],
     ['campaignsFailed', { campaigns: { failed: 3 } }, '/campaigns/email'],
   ] as const)('flags %s as urgent, with its count and where to fix it', (id, changes, to) => {
     const count = Object.values(Object.values(changes)[0])[0];
@@ -86,9 +83,9 @@ describe('buildInsights', () => {
   });
 
   it.each([
-    ['inboxFlagged', { flagged: 4 }, '/social/inbox?channel=all&view=FLAGGED'],
-    ['inboxUnassigned', { unassigned: 2 }, '/social/inbox?channel=all&view=UNASSIGNED'],
-    ['inboxMine', { mine: 1 }, '/social/inbox?channel=all&view=MINE'],
+    ['inboxFlagged', { flagged: 4 }, '/dms/comments?channel=all&view=FLAGGED'],
+    ['inboxUnassigned', { unassigned: 2 }, '/dms/comments?channel=all&view=UNASSIGNED'],
+    ['inboxMine', { mine: 1 }, '/dms/comments?channel=all&view=MINE'],
   ] as const)('opens the Inbox on the slice behind %s', (id, inbox, to) => {
     const insight = only(boardWith({ inbox: { open: 9, ...inbox } }));
     expect(insight).toMatchObject({ id, severity: 'warning', to });
@@ -99,7 +96,7 @@ describe('buildInsights', () => {
       id: 'connectAccount',
       severity: 'info',
       vars: {},
-      to: '/social/accounts',
+      to: '/settings/social-accounts',
     });
     expect(only(boardWith({ social: { upcoming: 0 } }))).toEqual({
       id: 'nothingScheduled',
@@ -165,15 +162,6 @@ describe('buildInsights', () => {
     expect(buildInsights(input(silent))).toEqual([]);
   });
 
-  it('gives the qualified share of the leads found once there are enough of them', () => {
-    expect(only(boardWith({ leads: { found: 40, qualified: 13, qualified_score: 70 } }))).toEqual({
-      id: 'qualifiedLeads',
-      severity: 'info',
-      vars: { share: '33%', found: '40', score: '70' },
-      to: '/leads/instagram',
-    });
-  });
-
   it('prices the AI steps of the window once they cost something', () => {
     expect(only(boardWith({ runs: { spend: 412 } }))).toEqual({
       id: 'aiSpend',
@@ -200,7 +188,6 @@ describe('buildInsights', () => {
       campaigns: { failed: 1, recipients: 500, open_rate: 20, click_rate: 2 },
       runs: { awaiting_approval: 1, spend: 1 },
       inbox: { open: 3, flagged: 1, unassigned: 1, mine: 1 },
-      leads: { found: 20, qualified: 5 },
     });
     const insights = buildInsights(input(everything));
     expect(insights).toHaveLength(MAX_INSIGHTS);

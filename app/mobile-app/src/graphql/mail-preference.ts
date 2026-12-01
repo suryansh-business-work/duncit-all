@@ -47,3 +47,10 @@ export const MobileSetAllMailPreferencesDocument = gql(`
     }
   }
 `);
+
+/** Why they opted out, once the opt-out itself is saved. */
+export const MobileNoteMailOptOutReasonDocument = gql(`
+  mutation MobileNoteMailOptOutReason($reason: PreferenceOptOutReason!) {
+    noteMyMailOptOutReason(reason: $reason)
+  }
+`);

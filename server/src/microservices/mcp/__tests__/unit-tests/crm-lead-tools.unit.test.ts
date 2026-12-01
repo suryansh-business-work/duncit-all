@@ -3,7 +3,8 @@ import { resolvers, typeDefsByModule } from '@modules/index';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
 import { needsConfirmation, riskOf } from '../../catalog/risk';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
-import { instructionsFor, LEAD_RESEARCH_RULE } from '../../server/mcp.server';
+import { deniedReason } from '../../catalog/denylist';
+import { instructionsFor, LEAD_RESEARCH_RULE, WHATSAPP_LEADS_RULE } from '../../server/mcp.server';
 import { findPrompt } from '../../server/prompts';
 import { CURATED_TOOLS } from '../../tools/curated';
 import * as discovery from '../../tools/crm/lead-discovery.tools';
@@ -208,5 +209,18 @@ describe('prompts and instructions', () => {
     expect(instructionsFor(GATEWAY_ENDPOINT)).toContain(LEAD_RESEARCH_RULE);
     expect(instructionsFor('crm')).toContain(LEAD_RESEARCH_RULE);
     expect(instructionsFor('pods')).not.toContain(LEAD_RESEARCH_RULE);
+  });
+
+  it('tells gateway and CRM clients the WhatsApp rules: pick first, preview first, never around the limits', () => {
+    expect(instructionsFor(GATEWAY_ENDPOINT)).toContain(WHATSAPP_LEADS_RULE);
+    expect(instructionsFor('crm')).toContain(WHATSAPP_LEADS_RULE);
+    expect(instructionsFor('pods')).not.toContain(WHATSAPP_LEADS_RULE);
+    expect(WHATSAPP_LEADS_RULE).toContain('crm_wa_preview_broadcast');
+    expect(WHATSAPP_LEADS_RULE).toContain('Never raise the sending limits');
+  });
+
+  it('keeps a received WhatsApp file out of the chat context', () => {
+    expect(deniedReason('waMessageMedia')).toContain('base64');
+    expect(deniedReason('waMessages')).toBeNull();
   });
 });

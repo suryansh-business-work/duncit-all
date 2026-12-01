@@ -10,6 +10,51 @@ export const SHELL_BUNDLE: NestedCatalogue = {
   },
   shell: {
     /**
+     * The OpenAI model picker (@duncit/shell ModelSelect) wherever a console
+     * chooses a model: the Tech portal, the AI portal and Duncit Intel.
+     */
+    aiModels: {
+      default: 'Default model',
+      defaultIs: 'Default ({model})',
+      loadFailed: 'The model list could not be loaded: {reason}',
+      switchedOff: '{model} is switched off in the Tech portal, so the default model is used instead.',
+      priceTokens: '{input} in, {output} out per 1M tokens',
+      priceInput: '{input} per 1M tokens',
+      priceMinute: '{price} per minute',
+      priceChars: '{price} per 1M characters',
+      priceUnknown: 'Price not published',
+      effort: {
+        label: 'Effort',
+        automatic: 'Automatic',
+        automaticIs: 'Automatic ({effort})',
+        none: 'None',
+        minimal: 'Minimal',
+        low: 'Low',
+        medium: 'Medium',
+        high: 'High',
+        xhigh: 'Extra high',
+        max: 'Maximum',
+      },
+      warn: {
+        highCost: 'High cost',
+        highEffort: 'High effort',
+        shutdownSoon: 'Closing soon',
+        shutDown: 'Closed by OpenAI',
+        notAvailable: 'Not available',
+        unpriced: 'No price',
+        preview: 'Preview',
+        highCostText: 'High cost: {price}.',
+        highCostTimes: 'High cost: {price}, {times} times the default model.',
+        highEffortText: 'Effort is set to {effort}. OpenAI bills the thinking as output, so each answer costs more.',
+        shutdownSoonText: 'OpenAI closes this model on {date} ({days} days left).',
+        shutDownText: 'OpenAI closed this model on {date}.',
+        notAvailableText: 'OpenAI no longer lists this model for your API key.',
+        unpricedText: 'No source has a price for this model, so its cost cannot be shown.',
+        previewText: 'This is a preview model. OpenAI can change or remove it.',
+        successor: 'It suggests {model} instead.',
+      },
+    },
+    /**
      * A venue's or a host's banner kit (@duncit/shell BannerKitPanel) — what
      * their pod banners are made from — wherever it is edited: the Partners
      * console, the Venues and Hosts consoles and Onboarding.
@@ -161,6 +206,24 @@ export const SHELL_BUNDLE: NestedCatalogue = {
      * shell: one translator decision covers all seventeen consoles instead of
      * seventeen rows saying 'Export CSV' (rule 40).
      */
+    rowRange: {
+      open: 'Select rows',
+      title: 'Select rows',
+      hint: {
+        one: 'Rows are counted in the order shown. This view has {count} row.',
+        other: 'Rows are counted in the order shown. This view has {count} rows.',
+      },
+      from: 'From row',
+      to: 'To row',
+      apply: 'Select',
+      whole: 'Enter a row number, 1 or more',
+      past: 'The last row of this view is {last}',
+      order: 'The last row cannot be before the first',
+      selected: {
+        one: 'Row {from} selected',
+        other: '{count} selected: rows {from} to {to}',
+      },
+    },
     table: {
       search: 'Search…',
       clearSearch: 'Clear search',
@@ -820,6 +883,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appPopups: 'App Popups',
       appReleases: 'App Releases',
       approvals: 'Approvals',
+      audiences: 'Audiences',
       newChat: 'New Chat',
       chats: 'Chats',
       mediaManager: 'Media Manager',
@@ -851,6 +915,18 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       calendar: 'Calendar',
       callbackRequests: 'Callback Requests',
       campaigns: 'Campaigns',
+      // Marketing › Campaigns: one entry per channel, then how they run.
+      campaignSettings: 'Campaign Settings',
+      emailsCampaign: 'Emails Campaign',
+      whatsappCampaign: 'WhatsApp Campaign',
+      appCampaign: 'App Campaign',
+      socialsCampaign: 'Socials Campaign',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      threads: 'Threads',
+      youtube: 'YouTube',
+      linkedin: 'LinkedIn',
+      x: 'X',
       cancelAndRefunds: 'Cancel & Refunds',
       cards: 'Cards',
       career: 'Career',
@@ -910,6 +986,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       coupons: 'Coupons',
       createAd: 'Create Ad',
       createAds: 'Create Ads',
+      customStatus: 'Custom Status',
       creatorLeads: 'Creators Leads',
       clubAdmins: 'Club Admins',
       petStore: 'Pet Store',
@@ -1014,6 +1091,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       leaderboard: 'Leaderboard',
       leads: 'Leads',
       legal: 'Legal',
+      links: 'Links',
       liveAds: 'Live Ads',
       locales: 'Locales',
       locations: 'Locations',
@@ -1050,12 +1128,17 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // Marketing > Occasions — the festive looks every Duncit app wears.
       occasions: 'Occasions',
       // Marketing's sidebar sections, grouped by what a marketer is doing.
-      socialMedia: 'Social media',
       publishing: 'Publishing',
       // What is made before it is published — Reel Studio lives here.
       create: 'Create',
-      accounts: 'Accounts',
-      inbox: 'Inbox',
+      socialAccounts: 'Social accounts',
+      // Marketing › Direct Messages: one chat page per network, and the comments.
+      directMessages: 'Direct Messages (DMs)',
+      dmAll: 'All networks',
+      dmInstagram: 'Instagram DMs',
+      dmFacebook: 'Facebook DMs',
+      dmX: 'X DMs',
+      dmComments: 'Comments',
       // Marketing › Analytics, the pages built on the window aggregates.
       analyticsOverview: 'Overview',
       analyticsSocial: 'Social',
@@ -1145,17 +1228,15 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       shortLinks: 'Short Links',
       slack: 'Slack',
       smartIncentive: 'Smart Incentive',
-      allLeads: 'All leads',
-      instagramLeads: 'Instagram Leads',
+      commissionOffers: 'Commission Offers',
+      commissionOfferList: 'All Offers',
+      commissionOfferPods: 'Pods on Offer',
       moveLeads: 'Move leads',
       outreach: 'Outreach',
       sequences: 'Sequences',
       somethingForYou: 'Something for you',
       sosAlerts: 'SOS Alerts',
       startupDashboard: 'Startup Dashboard',
-      // Marketing > Status — the statuses Duncit publishes into the apps' rail.
-      // Distinct from `statusReports`, which is the incident page.
-      status: 'Status',
       statusReports: 'Status Reports',
       storeListing: 'Store Listing',
       releases: 'Releases',
@@ -1167,7 +1248,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       surveys: 'Surveys',
       system: 'System',
       systems: 'Systems',
-      targetAudience: 'Target Audience',
       tech: 'Tech',
       telemetry: 'Telemetry',
       telemetryLogs: 'Telemetry Logs',
@@ -1268,7 +1348,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
 
     /**
      * Discount codes — @duncit/coupons, rendered by the Admin console's
-     * /coupons page and by Marketing's per-pod offer codes. The shell's
+     * /coupons page and by the pods' per-pod offer codes. The shell's
      * namespace because both consoles ship it and neither owns it (rule 40).
      */
     coupons: {
@@ -3327,13 +3407,10 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       searchPlaceholder: 'Search build no, version, file, commit or branch',
       commitsTitle: 'Commits ({total})',
       noCommits: 'No commit details were recorded for this build.',
-      settingsTitle: 'App Build Settings',
       settingsSubtitle:
         'Which Slack channels a finished build announces itself in — one per platform for production builds, and one per platform for staging builds. The bot must be a member of each channel.',
       androidChannel: 'Android builds channel',
       iosChannel: 'iOS builds channel',
-      productionChannels: 'Production builds',
-      stagingChannels: 'Staging builds',
       androidStagingChannel: 'Android staging builds channel',
       iosStagingChannel: 'iOS staging builds channel',
       crmTitle: 'Duncit CRM Android Builds',
@@ -3342,7 +3419,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       crmIosTitle: 'Duncit CRM iOS Builds',
       crmIosSubtitle:
         'Every IPA of the internal Duncit CRM iPhone app (crm-ios-build workflow), staging and production, signed for TestFlight. CRM staff download the newest one from the CRM portal.',
-      crmChannels: 'Duncit CRM app builds',
       crmChannel: 'Duncit CRM production builds channel',
       crmChannelHint: 'Pick a channel or paste its ID (e.g. C0123ABCD). Leave empty to announce them in the Android or iOS builds channel.',
       crmStagingChannel: 'Duncit CRM staging builds channel',
@@ -3401,13 +3477,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       releaseLogSteps: 'Steps of the push',
       releaseLogEmpty: 'No step log was kept for this push — the reason above is everything the store reported.',
       playUnavailable: 'Only a successful production build with a stored AAB can go to Google Play.',
-      playConfirmTitle: 'Push {build} to Google Play {track}?',
-      playConfirmInternal:
-        'Version {version} goes to the internal testing track. Only the testers listed on it can install it, and nothing changes for users.',
-      playConfirmProduction:
-        'Version {version} is rolled out to EVERY user on Google Play. Google may review it first, and once it is live the only way back is a newer release.',
-      playConfirmAction: 'Push',
-      playStarted: 'Push to Google Play {track} started for {build}. The row updates as Google answers.',
       playReleasesTitle: 'Google Play',
       playNoReleases: 'Not pushed to Google Play yet.',
       playStatusPushing: 'Pushing…',
@@ -3415,12 +3484,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       playStatusFailed: 'Failed',
       playReleaseBy: 'by {by} · {when}',
       playVersionCode: 'version code {code}',
-      playSettingsTitle: 'Google Play',
-      playSettingsConfigured: 'Connected. A push from the Android table releases to {package}.',
       playSettingsNotConfigured:
         'Google Play is not connected. Add a service account key and package name in Environment Variables → Google Play — until then, pushing a build says so.',
-      playSettingsHint:
-        'Test the key from the Environment page. The app must already exist on Play Console with a first release made by hand — Google does not let the API create the listing — and a track never accepts a version code lower than the one it already has.',
       playOpenEnvironment: 'Open Environment Variables',
       appStoreTitle: 'App Store Connect',
       appStoreNotConfigured:
@@ -3456,13 +3521,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appStoreFailedTip: 'Push to {track} failed: {error} Press to try again.',
       appStoreUnavailable:
         'Only a successful production build with a stored IPA and a build number can go to App Store Connect.',
-      appStoreConfirmTitle: 'Push {build} to {track}?',
-      appStoreConfirmTestflight:
-        'The IPA for v{version} is uploaded to App Store Connect from this server — no Mac involved — and processed for TestFlight. Testers with automatic access get it once Apple finishes, usually within half an hour.',
-      appStoreConfirmReview:
-        'The IPA for v{version} is uploaded, Store Listing is applied to the App Store version, and the version is submitted to App Review. Once Apple approves it, it goes live on its own. This cannot be taken back from here.',
-      appStoreConfirmAction: 'Push',
-      appStoreStarted: '{build} is on its way to {track}. The row shows each step; Apple’s processing takes a while.',
       appStoreReleasesTitle: 'App Store pushes',
       appStoreNoReleases: 'This build has not been pushed to TestFlight or the App Store.',
       appStoreStatusPushing: 'Pushing',
@@ -3472,10 +3530,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appStoreReleaseBy: 'by {by} · {when}',
       appStoreBuildId: 'Apple build {id}',
       // --- Releases: what the stores say about every version ---------------
-      releasesTitle: 'Releases',
-      releasesSubtitle:
-        'Every version as the App Store and Google Play show it right now — review state, rejections with their reason and what to do, and the latest build one click from a retry.',
-      releasesTabsLabel: 'Store',
       releaseStoreAppStore: 'App Store',
       releaseStoreGooglePlay: 'Google Play',
       releasesReadAt: 'Read from {app} at {when}',
@@ -3573,10 +3627,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       logRejectionSubmit: 'Log and advise',
       logRejectionDone: 'Rejection logged — the advice is written and the notices are on their way.',
       submitLatestAction: 'Submit latest build',
-      submitLatestTitle: 'Submit the latest build to {store}?',
-      submitLatestMessage:
-        'The newest successful production build with a stored artifact is pushed to {store} for review, with the Store Listing applied. Once approved it reaches every user.',
-      submitLatestStarted: 'Push started for {build} (v{version}). Follow it on the Android or iOS table.',
       resolveIssueAction: 'Mark resolved',
       resolveIssueTitle: 'Mark this issue resolved?',
       resolveIssueMessage: 'The reminders for version {version} stop. The store’s own state is not changed.',
@@ -3599,7 +3649,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       releaseNoticesHoursRange: 'A whole number from {min} to {max} hours.',
     },
     storeListing: {
-      title: 'Store Listing',
       subtitle:
         'What App Store Connect and Google Play ask for when the app is listed. Filled once here; every Push to App Store and every Push to Google Play production applies it.',
       save: 'Save listing',
@@ -3610,7 +3659,6 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tabScreenshots: 'Screenshots',
       tabReview: 'Review & contact',
       tabChecklist: 'One-time setup',
-      sectionShared: 'Both stores',
       sectionApple: 'App Store only',
       sectionPlay: 'Google Play only',
       locale: 'Locale',

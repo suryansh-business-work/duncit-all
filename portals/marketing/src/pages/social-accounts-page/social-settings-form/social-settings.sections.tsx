@@ -5,7 +5,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { SectionCard } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
-import LeadOwnerDialog from '../../leads-page/drawer/LeadOwnerDialog';
+import LeadOwnerDialog from '../../leads-shared/LeadOwnerDialog';
 import type { SocialSettingsFormValues } from './social-settings.types';
 
 type FormControl = Control<SocialSettingsFormValues, unknown, SocialSettingsFormValues>;
@@ -138,12 +138,15 @@ export function OptOutSection({ control, disabled }: Readonly<SectionProps>) {
   );
 }
 
-/** Whether a person may still reply between 24 hours and 7 days — only for an app Meta approved for its human agent tag. */
+/** Whether a person may still reply between 24 hours and 7 days (only for an app Meta approved for its human agent tag), and whether X accounts bring their messages. */
 export function MessagingWindowSection({ control, disabled }: Readonly<SectionProps>) {
   const { t } = useTranslation();
   return (
     <SectionCard title={t('marketing.socialSettings.sectionWindow')} subtitle={t('marketing.socialSettings.sectionWindowBody')}>
-      <RhfSwitch control={control} name="human_agent_replies" label={t('marketing.socialSettings.humanAgentReplies')} hint={t('marketing.socialSettings.humanAgentRepliesHint')} disabled={disabled} />
+      <Stack spacing={2}>
+        <RhfSwitch control={control} name="human_agent_replies" label={t('marketing.socialSettings.humanAgentReplies')} hint={t('marketing.socialSettings.humanAgentRepliesHint')} disabled={disabled} />
+        <RhfSwitch control={control} name="x_direct_messages" label={t('marketing.chats.xDirectMessages')} hint={t('marketing.chats.xDirectMessagesHint')} disabled={disabled} />
+      </Stack>
     </SectionCard>
   );
 }

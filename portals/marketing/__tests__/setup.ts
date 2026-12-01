@@ -1,11 +1,16 @@
 import '@duncit/table/test-setup';
 import * as matchers from '@testing-library/jest-dom/matchers';
 import { afterEach, expect, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 
 // The '@testing-library/jest-dom/vitest' auto-extend is unreliable under this
 // repo's vitest config; register the matchers explicitly instead.
 expect.extend(matchers);
+
+// findBy*/waitFor give up after 1 s by default. Under v8 coverage on CI's two-core runner a page's
+// first render can take longer (campaign-app-detail missed its wait). Only a wait that is going to
+// fail anyway takes longer; nothing passes that would not otherwise. As in portals/crm.
+configure({ asyncUtilTimeout: 5000 });
 
 afterEach(() => {
   cleanup();

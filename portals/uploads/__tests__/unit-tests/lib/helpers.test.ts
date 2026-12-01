@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { errorMessage, formatCount, formatPercent } from '../../../src/lib/format';
 import { MEDIA_STORE, SCAN_RISK, vocabularyColors, vocabularyLabel, vocabularyOptions } from '../../../src/lib/labels';
-import { storeOfUrl } from '../../../src/lib/media-url';
+import { downloadUrl } from '../../../src/lib/media-url';
 import { isWriterRoles } from '../../../src/lib/roles';
 import { fillDayPoints } from '../../../src/pages/dashboard/dayPoints';
 import { DEFAULT_DAYS, parseDays } from '../../../src/pages/dashboard/useDashboardDays';
@@ -47,18 +47,17 @@ describe('labels', () => {
   });
 });
 
-describe('storeOfUrl', () => {
-  const api = 'https://server.duncit.com/graphql';
-
-  it('reads a file under the API’s /media/ as the VPS store', () => {
-    expect(storeOfUrl('https://server.duncit.com/media/abc.mp4', api)).toBe('VPS');
+describe('downloadUrl', () => {
+  it('uses each store’s own switch and keeps what the link already carries', () => {
+    expect(downloadUrl('https://server.duncit.com/media/a.mp4', 'VPS')).toBe('https://server.duncit.com/media/a.mp4?download=1');
+    expect(downloadUrl('https://server.duncit.com/upload/private/a.pdf?token=x', 'VPS')).toBe(
+      'https://server.duncit.com/upload/private/a.pdf?token=x&download=1',
+    );
+    expect(downloadUrl('https://ik.imagekit.io/duncit/a.jpg?tr=w-40', 'IMAGEKIT')).toBe('https://ik.imagekit.io/duncit/a.jpg?tr=w-40&ik-attachment=true');
   });
 
-  it('reads anything else as ImageKit', () => {
-    expect(storeOfUrl('https://ik.imagekit.io/duncit/a.jpg', api)).toBe('IMAGEKIT');
-    expect(storeOfUrl('https://server.duncit.com/graphql', api)).toBe('IMAGEKIT');
-    expect(storeOfUrl('https://evil.example/media/a.jpg', api)).toBe('IMAGEKIT');
-    expect(storeOfUrl('not a url', api)).toBe('IMAGEKIT');
+  it('leaves what is not a URL alone', () => {
+    expect(downloadUrl('not a url', 'VPS')).toBe('not a url');
   });
 });
 

@@ -196,7 +196,6 @@
     "src/components/__tests__/DateField.test.tsx",
     "src/components/__tests__/notify.test.tsx",
     "src/components/__tests__/resilience.test.tsx",
-    "src/components/app-header/__tests__/AppHeader.test.tsx",
     "src/components/app-header/notifications-screen/__tests__/notification-rows.test.tsx",
     "src/components/app-header/profile-drawer/__tests__/MenuPanel.test.tsx",
     "src/components/app-header/profile-drawer/__tests__/PoliciesSection.test.tsx",

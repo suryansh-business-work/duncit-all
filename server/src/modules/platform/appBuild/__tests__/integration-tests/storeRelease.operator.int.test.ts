@@ -103,6 +103,16 @@ describe('logRejection', () => {
     expect(m(notifyIssue).mock.calls[0][1]).toMatchObject({ notify_enabled: true });
   });
 
+  it('files a Duncit CRM rejection under its own application and key', async () => {
+    const version = { store: 'GOOGLE_PLAY' as const, version: '2.0.0', reviewer_message: 'x' };
+    const crm = await logRejection({ ...version, app: 'CRM' }, OPS);
+    const own = await logRejection(version, OPS);
+    expect(crm.app).toBe('CRM');
+    expect(crm.dedupe_key).toMatch(/^CRM:GOOGLE_PLAY:MANUAL:2\.0\.0:\d+$/);
+    expect(own.app).toBe('DUNCIT');
+    expect(own.dedupe_key).toMatch(/^GOOGLE_PLAY:MANUAL:2\.0\.0:\d+$/);
+  });
+
   it('falls back to the user id and an empty build number', async () => {
     const issue = await logRejection({ store: 'APP_STORE', version: '1.0', build_number: null, reviewer_message: 'x' }, NO_MAIL);
     expect(issue.detected_by).toBe('user-2');
@@ -202,7 +212,7 @@ describe('submitLatestBuild', () => {
     const play = await issueDoc({ store: 'GOOGLE_PLAY' });
 
     expect(await submitLatestBuild('APP_STORE', OPS)).toEqual({ pushed: 'ios' });
-    expect(appBuildService.pushToAppStore).toHaveBeenCalledWith(String(ids.newIos), 'APP_STORE', OPS);
+    expect(appBuildService.pushToAppStore).toHaveBeenCalledWith(String(ids.newIos), 'APP_STORE', OPS, undefined);
     expect(appBuildService.pushToPlayStore).not.toHaveBeenCalled();
 
     const [o, c, p] = await Promise.all([open, closed, play].map((d) => StoreReleaseIssueModel.findById(d._id).lean()));
@@ -212,12 +222,30 @@ describe('submitLatestBuild', () => {
     expect(p?.resubmitted_build_no).toBe('');
   });
 
+  it('never takes the other application’s build, however new, and marks only its own issues', async () => {
+    const ids = await insertBuilds();
+    const crm = { _id: new Types.ObjectId(), build_no: 'DUN-BLD-CRM', app: 'CRM', platform: 'IOS', status: 'SUCCESS', app_env: 'PRODUCTION', artifacts: [{ kind: 'IPA', file_id: 'fc' }], created_at: new Date('2026-09-01T00:00:00Z') };
+    await AppBuildModel.collection.insertOne(crm as never);
+    m(appBuildService.pushToAppStore).mockResolvedValue({ pushed: 'ios' });
+    const member = await issueDoc();
+    const crmIssue = await issueDoc({ app: 'CRM' });
+    const confirm = { app: 'CRM' as const, identifier: 'com.duncit.crm', version: '1', idempotency_key: 'k' };
+
+    await submitLatestBuild('APP_STORE', OPS);
+    expect(appBuildService.pushToAppStore).toHaveBeenLastCalledWith(String(ids.newIos), 'APP_STORE', OPS, undefined);
+    expect((await StoreReleaseIssueModel.findById(crmIssue._id).lean())?.resubmitted_build_no).toBe('');
+    await submitLatestBuild('APP_STORE', OPS, 'CRM', confirm);
+    expect(appBuildService.pushToAppStore).toHaveBeenLastCalledWith(String(crm._id), 'APP_STORE', OPS, confirm);
+    expect((await StoreReleaseIssueModel.findById(crmIssue._id).lean())?.resubmitted_build_no).toBe('DUN-BLD-CRM');
+    expect((await StoreReleaseIssueModel.findById(member._id).lean())?.resubmitted_build_no).not.toBe('DUN-BLD-CRM');
+  });
+
   it('pushes the Android AAB to the Play production track, crediting the user id without an email', async () => {
     const ids = await insertBuilds();
     m(appBuildService.pushToPlayStore).mockResolvedValue({ pushed: 'android' });
     const open = await issueDoc({ store: 'GOOGLE_PLAY' });
     await submitLatestBuild('GOOGLE_PLAY', NO_MAIL);
-    expect(appBuildService.pushToPlayStore).toHaveBeenCalledWith(String(ids.android), 'PRODUCTION', NO_MAIL);
+    expect(appBuildService.pushToPlayStore).toHaveBeenCalledWith(String(ids.android), 'PRODUCTION', NO_MAIL, { confirm: undefined });
     expect((await StoreReleaseIssueModel.findById(open._id).lean())?.resubmitted_by).toBe('user-2');
   });
 
@@ -305,7 +333,7 @@ describe('pollStoreReleases', () => {
     m(listAppleReleases).mockRejectedValue(new Error('ASC timeout'));
     await issueDoc({ detected_at: new Date(Date.now() - 48 * HOUR) });
     await pollStoreReleases();
-    expect(error).toHaveBeenCalledWith('appBuild', 'releasePoll', { error: expect.any(Error) });
+    expect(error).toHaveBeenCalledWith('appBuild', 'releasePoll', { app: 'DUNCIT', error: expect.any(Error) });
     expect(m(notifyIssue).mock.calls.map((c) => c[2])).toEqual(['REMINDER']);
     error.mockRestore();
   });

@@ -340,6 +340,73 @@ jobs:
             app/mobile-app/unit-results
           key: coverage-mobile-${{ steps.key.outputs.hash }}
 
+  # The Duncit CRM app: standalone (npm) like the member app. Without its report
+  # SonarQube read every new line of it as uncovered, and the new-code figure of
+  # the whole repo fell under the gate. apps-ci.yml holds its 85% threshold; here
+  # only the report matters.
+  coverage-crm-app:
+    name: Coverage — CRM app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: probe
+    if: ${{ !inputs.skip_coverage }}
+    steps:
+      - uses: actions/checkout@v5
+      # Its tests read the linked packages, the server's schema (codegen) and the
+      # shared localization bundles.
+      - name: Coverage key
+        id: key
+        run: echo "hash=$(node scripts/ci-affected.mjs hash app/crm-app packages server scripts .github/workflows/sonar.yml)" >> "$GITHUB_OUTPUT"
+      - name: Reuse coverage of unchanged code
+        id: reuse
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            app/crm-app/coverage/lcov.info
+            app/crm-app/jest-coverage.log
+          key: coverage-crm-app-${{ steps.key.outputs.hash }}
+      - uses: actions/setup-node@v5
+        if: steps.reuse.outputs.cache-hit != 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/crm-app/package-lock.json
+      - name: Run coverage
+        if: steps.reuse.outputs.cache-hit != 'true'
+        continue-on-error: true
+        working-directory: app/crm-app
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          npm ci
+          # src/generated/ is gitignored, as in the member app.
+          npm run codegen
+          npx jest --coverage --ci --maxWorkers=2 --workerIdleMemoryLimit=1536MB 2>&1 | tee jest-coverage.log | tail -120
+      - name: Upload CRM app test log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: testlog-crm-app
+          path: app/crm-app/jest-coverage.log
+          if-no-files-found: warn
+      # Not lcov-*: that pattern sweeps in the workspace groups' reports.
+      - uses: actions/upload-artifact@v6
+        with:
+          name: crm-app-lcov
+          path: app/crm-app/coverage/lcov.info
+          if-no-files-found: warn
+      # LAST, for the same reason as the workspace jobs' ratchet step.
+      - name: Test failure ratchet
+        run: node scripts/verify-test-baseline.mjs crm-app=app/crm-app/jest-coverage.log
+      - name: Save coverage for the next unchanged run
+        if: steps.reuse.outputs.cache-hit != 'true' && hashFiles('app/crm-app/coverage/lcov.info') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            app/crm-app/coverage/lcov.info
+            app/crm-app/jest-coverage.log
+          key: coverage-crm-app-${{ steps.key.outputs.hash }}
+
   # ---------------------------------------------------------------------------
   # The scan itself. Needs the full history (fetch-depth: 0) for accurate
   # new-code / blame attribution.
@@ -354,7 +421,7 @@ jobs:
     # inside 90 minutes, so anything past that is hung, not slow: fail it and
     # let the next queued commit have the runner.
     timeout-minutes: 90
-    needs: [probe, coverage-workspaces, coverage-mobile]
+    needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app]
     # This job's conclusion IS the quality-gate verdict, so it must never be
     # skipped — a skipped job reads as passed. `!cancelled()` runs it after a
     # failed coverage job (the scan still publishes) and after a failed probe
@@ -434,6 +501,13 @@ jobs:
         with:
           name: mobile-lcov
           path: app/mobile-app/coverage
+
+      - name: Download CRM app lcov
+        continue-on-error: true
+        uses: actions/download-artifact@v6
+        with:
+          name: crm-app-lcov
+          path: app/crm-app/coverage
 
       # Put each lcov back where sonar.javascript.lcov.reportPaths expects it.
       - name: Restore lcov layout
@@ -587,9 +661,10 @@ jobs:
         env:
           WORKSPACES: ${{ needs.coverage-workspaces.result }}
           MOBILE: ${{ needs.coverage-mobile.result }}
+          CRM_APP: ${{ needs.coverage-crm-app.result }}
         run: |
-          echo "coverage-workspaces: $WORKSPACES, coverage-mobile: $MOBILE"
-          if [ "$WORKSPACES" = "failure" ] || [ "$MOBILE" = "failure" ]; then
+          echo "coverage-workspaces: $WORKSPACES, coverage-mobile: $MOBILE, coverage-crm-app: $CRM_APP"
+          if [ "$WORKSPACES" = "failure" ] || [ "$MOBILE" = "failure" ] || [ "$CRM_APP" = "failure" ]; then
             echo "::error::A coverage job failed — open its 'Test failure ratchet' step for the test files that newly fail."
             exit 1
           fi

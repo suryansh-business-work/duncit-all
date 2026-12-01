@@ -57,9 +57,10 @@ const st = m;
 // stub bodies below, so a module-scope const is safe under vi.mock hoisting.
 const sample = makeEnvEntry({ id: 'ent1', name: 'SMTP One', category: 'EMAIL', assigned_portals: ['crm'], config: [{ key: 'host', value: 'smtp' }] });
 
-vi.mock('@duncit/dialogs', () => ({ notify: m.notify, useConfirm: () => m.confirmMock }));
-vi.mock('@duncit/utils', () => ({ parseApiError: (e: unknown) => (e instanceof Error ? e.message : 'err') }));
-vi.mock('@duncit/table', () => ({
+vi.mock('@duncit/dialogs', async (io) => ({ ...(await io<typeof import('@duncit/dialogs')>()), notify: m.notify, useConfirm: () => m.confirmMock }));
+vi.mock('@duncit/utils', async (io) => ({ ...(await io<typeof import('@duncit/utils')>()), parseApiError: (e: unknown) => (e instanceof Error ? e.message : 'err') }));
+vi.mock('@duncit/table', async (io) => ({
+  ...(await io<typeof import('@duncit/table')>()),
   useApolloTableFetch: () => vi.fn(),
   tableQueryToGql: (q: unknown) => q,
 }));

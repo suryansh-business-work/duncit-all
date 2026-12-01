@@ -226,6 +226,8 @@ export const podPromoTypeDefs = gql`
   type PodPromoPreview {
     pod_id: ID!
     pod_title: String!
+    "The pod's page."
+    pod_url: String!
     banner_url: String!
     banner_style: PodPromoBannerStyle!
     style: PodBannerStyle!

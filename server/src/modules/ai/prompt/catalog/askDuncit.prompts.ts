@@ -16,7 +16,7 @@ export const ASK_DUNCIT_PROMPTS = [
     category: PLATFORM,
     role: 'SYSTEM',
     tasks: ['ask_duncit.chat'],
-    target_model: 'gpt-4o',
+    target_model: '',
     variables: [
       required('role_label', 'Role', 'The assistant role this conversation runs under.', 'Host'),
       required('user_name', 'Name', 'The person’s first name, or "there" when unknown.', 'Aarav'),
@@ -76,7 +76,7 @@ export const ASK_DUNCIT_PROMPTS = [
     category: PLATFORM,
     role: 'SYSTEM',
     tasks: ['ask_duncit.evaluate'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required('question', 'Question', 'What the person asked.', 'How do I cancel my pod booking?'),
       required('answer', 'Answer', 'What Ask Duncit replied.', 'Open the pod, tap Leave pod…'),
@@ -111,7 +111,7 @@ export const ASK_DUNCIT_PROMPTS = [
     category: PLATFORM,
     role: 'SYSTEM',
     tasks: ['ask_duncit.summarize'],
-    target_model: 'gpt-4o-mini',
+    target_model: '',
     variables: [
       required('previous_summary', 'Earlier summary', 'The memory written last time, or "none".', 'Asked about refunds for a cancelled pod.'),
       required('transcript', 'Transcript', 'The turns to fold in, one "User:" / "Assistant:" line each.', 'User: show my pods\nAssistant: You have 2 upcoming pods…'),

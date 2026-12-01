@@ -12,7 +12,8 @@ type IconName = keyof typeof MaterialIcons.glyphMap;
 const BUCKET_ICON: Record<EarningsBucketKey, IconName> = {
   venue: 'storefront',
   club: 'groups',
-  duncit: 'account-balance',
+  duncit: 'percent',
+  govt: 'account-balance',
   host: 'account-balance-wallet',
 };
 
@@ -23,9 +24,9 @@ interface Props {
   venueShortfall: boolean;
 }
 
-/** Step 4's simplified money view: the total collection split four ways —
+/** Step 4's simplified money view: the total collection split five ways —
  * the host's own earning first and strongest, then where the rest goes (venue,
- * club admin, Duncit & govt). Every row starts collapsed and opens its own
+ * club admin, Duncit, govt). Every row starts collapsed and opens its own
  * breakdown, so the host reads the numbers first and the arithmetic only on
  * demand. mWeb twin. */
 export function EarningsSplitAccordion({ split, money, venueShortfall }: Readonly<Props>) {
@@ -118,6 +119,18 @@ function BucketRow({
       ) : null}
       {open ? (
         <YStack backgroundColor="$surface" marginHorizontal={4} marginBottom={4} borderRadius={12}>
+          {bucket.note ? (
+            <Text
+              testID={`price-panel-split-note-${bucket.key}`}
+              fontSize={12}
+              color="$muted"
+              paddingHorizontal={12}
+              paddingTop={8}
+              paddingBottom={2}
+            >
+              {bucket.note}
+            </Text>
+          ) : null}
           {bucket.lines.map((line) => (
             <YStack key={line.key} paddingHorizontal={12} paddingVertical={6} gap={2}>
               <XStack justifyContent="space-between" gap={12}>

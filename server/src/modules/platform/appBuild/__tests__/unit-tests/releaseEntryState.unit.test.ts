@@ -1,0 +1,64 @@
+import { appleEntryState, playEntryState, pubReleaseRecord } from '../../releaseEntryState';
+import { releaseStateOf, type StoreReleaseStatus } from '../../storeRelease.rows';
+import { appDefinition, appleTarget, isPrivateApp, isProductionTarget, otherApp, playTarget, targetPlatform } from '../../appRegistry';
+import { releaseChannelKeys } from '../../appBuild.apps';
+
+jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn(async () => '') }));
+
+describe('a push in the shared vocabulary', () => {
+  it.each([
+    ['PUSHING', 'PRODUCTION', false, 'UPLOADING'],
+    ['FAILED', 'PRODUCTION', false, 'FAILED'],
+    ['RELEASED', 'INTERNAL', false, 'TESTING'],
+    ['RELEASED', 'CLOSED', false, 'TESTING'],
+    ['RELEASED', 'PRODUCTION', false, 'SUBMITTED'],
+    ['RELEASED', 'PRODUCTION', true, 'READY_FOR_RELEASE'],
+  ] as const)('Google Play %s on %s (draft %s) is %s', (status, track, draft, expected) => {
+    expect(playEntryState({ status, track, draft })).toBe(expected);
+  });
+
+  it.each([
+    ['PUSHING', 'TESTFLIGHT', 'UPLOAD', 'UPLOADING'],
+    ['PUSHING', 'TESTFLIGHT', 'PROCESSING', 'PROCESSING'],
+    ['PUSHING', 'APP_STORE', 'LISTING', 'READY_FOR_REVIEW'],
+    ['PUSHING', 'APP_STORE', 'SUBMIT', 'READY_FOR_REVIEW'],
+    ['FAILED', 'APP_STORE', 'UPLOAD', 'FAILED'],
+    ['RELEASED', 'TESTFLIGHT', 'DONE', 'READY_FOR_TESTING'],
+    ['RELEASED', 'APP_STORE', 'DONE', 'SUBMITTED'],
+  ] as const)('Apple %s on %s at %s is %s', (status, track, step, expected) => {
+    expect(appleEntryState({ status, track, step })).toBe(expected);
+  });
+
+  it('never says RELEASED for a push: only a store’s own status does', () => {
+    const statuses: StoreReleaseStatus[] = ['PREPARING', 'WAITING', 'IN_REVIEW', 'APPROVED', 'LIVE', 'TESTING', 'ROLLING_OUT', 'HALTED', 'REJECTED', 'WITHDRAWN', 'REPLACED', 'REMOVED', 'OTHER'];
+    expect(statuses.filter((s) => releaseStateOf(s) === 'RELEASED')).toEqual(['LIVE', 'ROLLING_OUT', 'REPLACED']);
+    expect(releaseStateOf('APPROVED')).toBe('READY_FOR_RELEASE');
+  });
+
+  it('reads an entry from before releases kept their distribution as having none', () => {
+    expect(pubReleaseRecord({} as never)).toEqual({ distribution: '', organizations: [], release_notes: '' });
+  });
+});
+
+describe('the application registry', () => {
+  it('reads a row with no app as the member app, and never confuses the two', () => {
+    expect(appDefinition(undefined).name).toBe('Duncit');
+    expect(appDefinition('CRM').name).toBe('Duncit CRM');
+    expect([otherApp('CRM'), otherApp('DUNCIT')]).toEqual(['DUNCIT', 'CRM']);
+    expect([isPrivateApp('CRM', 'IOS'), isPrivateApp('CRM', 'ANDROID'), isPrivateApp('DUNCIT', 'IOS')]).toEqual([true, true, false]);
+  });
+
+  it('knows which targets reach everyone, and on which platform', () => {
+    expect([playTarget('INTERNAL'), playTarget('CLOSED'), playTarget('PRODUCTION'), appleTarget('TESTFLIGHT'), appleTarget('APP_STORE')]).toEqual([
+      'PLAY_INTERNAL', 'PLAY_CLOSED', 'PLAY_PRODUCTION', 'TESTFLIGHT', 'APP_REVIEW',
+    ]);
+    expect(isProductionTarget('PLAY_CLOSED')).toBe(false);
+    expect(isProductionTarget('APP_REVIEW')).toBe(true);
+    expect([targetPlatform('PLAY_CLOSED'), targetPlatform('TESTFLIGHT')]).toEqual(['ANDROID', 'IOS']);
+  });
+
+  it('announces Duncit CRM releases in its own channel first', () => {
+    expect(releaseChannelKeys('DUNCIT', 'IOS')).toBe('SLACK_IOS_BUILDS_CHANNEL');
+    expect(releaseChannelKeys('CRM', 'ANDROID')).toEqual(['SLACK_CRM_ANDROID_BUILDS_CHANNEL', 'SLACK_ANDROID_BUILDS_CHANNEL']);
+  });
+});

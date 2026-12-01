@@ -3,6 +3,7 @@ import { ensureBuiltinConnectors } from '../connectors/intel.autoConnect';
 import { IntelConnectorModel, type IIntelConnector } from '../connectors/intelConnector.model';
 import type { IntelHttp } from '../connectors/mcp/mcp.builtin';
 import { INTEL_SOURCES, type IndexScope, type IntelEnvironment, type IntelSource } from '../intel.constants';
+import { pickModel } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
 import type { IntelRolePolicy, IntelSettings } from '../settings/intelSettings.types';
 import type { IIntelConversation } from './intelChat.models';
@@ -25,6 +26,8 @@ export interface TurnContext {
   scopes: IndexScope[];
   connectors: IIntelConnector[];
   model: string;
+  /** The reasoning effort chosen for this conversation; '' is the model's own setting. */
+  effort: string;
   /** How many [S#] citations earlier searches of this turn handed out. */
   citationBase: number;
   /** The console request that started the turn — Duncit MCP runs tools as the person under it. */
@@ -44,11 +47,6 @@ export function allowedSources(selected: readonly string[], policy: IntelRolePol
 export const connectorVisible = (c: Pick<IIntelConnector, 'environment' | 'kind' | 'enabled'>, envs: readonly IntelEnvironment[], sources: readonly IntelSource[]) =>
   c.enabled && sources.includes(c.kind) && (c.environment === 'BOTH' || envs.includes(c.environment));
 
-export function pickModel(requested: string, settings: IntelSettings): string {
-  const enabled = intelSettingsService.enabledModels(settings);
-  return enabled.some((m) => m.id === requested) ? requested : intelSettingsService.defaultModel(settings);
-}
-
 export async function buildTurnContext(actor: IntelActor, conversation: IIntelConversation, messageId: string, http?: IntelHttp): Promise<TurnContext> {
   const settings = await intelSettingsService.get();
   const policy = intelSettingsService.policyFor(settings, actor.level);
@@ -67,7 +65,8 @@ export async function buildTurnContext(actor: IntelActor, conversation: IIntelCo
     sources,
     scopes: [...environments, 'SHARED'],
     connectors: all.filter((c) => connectorVisible(c, environments, sources)),
-    model: pickModel(conversation.model, settings),
+    model: await pickModel(conversation.model, settings),
+    effort: conversation.effort ?? '',
     citationBase: 0,
     http,
   };

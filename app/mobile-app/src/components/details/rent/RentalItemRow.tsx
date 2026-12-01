@@ -25,6 +25,8 @@ interface Props {
   readOnly: boolean;
   /** Renting is open, but not to this viewer: the picker shows, greyed out. */
   disabled?: boolean;
+  /** The pod is over: the item and its rate, with no stock or deposit to report. */
+  isExpired?: boolean;
   onQuantity: (itemId: string, quantity: number) => void;
 }
 
@@ -36,6 +38,7 @@ export function RentalItemRow({
   max,
   readOnly,
   disabled = false,
+  isExpired = false,
   onQuantity,
 }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -59,10 +62,12 @@ export function RentalItemRow({
         <Text fontSize={14} fontWeight="600" color="$color">
           {item.name}
         </Text>
-        <Text fontSize={12} color="$muted">
-          {stock}
-          {deposit}
-        </Text>
+        {isExpired ? null : (
+          <Text fontSize={12} color="$muted">
+            {stock}
+            {deposit}
+          </Text>
+        )}
         {!readOnly && (!soldOut || quantity > 0) ? (
           <XStack marginTop={6}>
             <CartQuantityControl

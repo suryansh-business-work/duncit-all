@@ -11,7 +11,7 @@ import { socialCredentials } from './social.credentials';
 import { SOCIAL_SETTINGS_DEFAULTS, loadSocialSettings } from './social.settings';
 import { freshHandle, type AccountWithTokens } from './social.sync';
 import type { SocialAccountStatus, SocialAppCredentials, SocialPlatform } from './social.types';
-import { DM_PERMISSION, missingDmPermission } from './social.window';
+import { isWindowed, missingDmPermission } from './social.window';
 
 /**
  * The daily health check behind Marketing → Social Accounts.
@@ -141,7 +141,7 @@ export function accountHealthOf(doc: HealthRow, verdict: Verdict, now = Date.now
     expired: verdict.expired,
     message: verdict.message,
     expires_in_days: tokenExpiresInDays(doc.token_expires_at ?? null, now),
-    messaging_missing_permission: DM_PERMISSION[doc.platform] ? missingDmPermission(doc) : null,
+    messaging_missing_permission: isWindowed(doc.platform) ? missingDmPermission(doc) : null,
     checked_at: doc.health_checked_at ?? new Date(now),
   };
 }

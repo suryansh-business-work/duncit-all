@@ -5,7 +5,6 @@ import {
   CREATE_LEAD_FROM_SOCIAL_CONVERSATION,
   MARK_SOCIAL_CONVERSATION_READ,
   SEND_NEW_SOCIAL_MESSAGE,
-  SEND_SOCIAL_MESSAGE,
   SET_SOCIAL_CONVERSATION_STATUS,
   SOCIAL_CONVERSATION,
   SOCIAL_DM_SUMMARY,
@@ -33,6 +32,10 @@ export const makeConversation = (over: Partial<SocialConversation> = {}): Social
   assigned_name: null,
   ai_sentiment: 'NEUTRAL',
   ai_severity: null,
+  chat_score: null,
+  chat_label: null,
+  chat_score_reason: '',
+  chat_scored_at: null,
   opted_out: false,
   ig_lead_id: null,
   marketing_lead_id: null,
@@ -52,6 +55,10 @@ export const makeDmMessage = (over: Partial<SocialMessage> = {}): SocialMessage 
   sent_by_name: '',
   automated: false,
   tag: '',
+  location: null,
+  links: [],
+  deleted_at: null,
+  can_delete: false,
   ...over,
 });
 
@@ -76,6 +83,8 @@ export const gqlThread = (thread: SocialConversationThread) => ({
     __typename: 'SocialMessage',
     ...message,
     attachments: message.attachments.map((attachment) => ({ __typename: 'SocialMessageAttachment', ...attachment })),
+    location: message.location && { __typename: 'SocialChatLocation', ...message.location },
+    links: message.links.map((link) => ({ __typename: 'SocialChatLink', ...link })),
   })),
 });
 
@@ -101,16 +110,6 @@ export const conversationErrorMock = (id: string, message: string): MockedRespon
 export const markReadMock = (thread: SocialConversationThread): MockedResponse => ({
   request: { query: MARK_SOCIAL_CONVERSATION_READ, variables: { id: thread.conversation.id } },
   result: { data: { markSocialConversationRead: gqlThread(thread) } },
-});
-
-export const sendMessageMock = (id: string, text: string, thread: SocialConversationThread): MockedResponse => ({
-  request: { query: SEND_SOCIAL_MESSAGE, variables: { id, text } },
-  result: { data: { sendSocialMessage: gqlThread(thread) } },
-});
-
-export const sendMessageErrorMock = (id: string, text: string, message: string): MockedResponse => ({
-  request: { query: SEND_SOCIAL_MESSAGE, variables: { id, text } },
-  ...rejection(message),
 });
 
 export interface NewMessageInput {
@@ -211,6 +210,7 @@ export const makeSocialSettings = (over: Partial<SocialSettings> = {}): SocialSe
   auto_reply_requires_approval: true,
   ai_reply_guidelines: '',
   human_agent_replies: false,
+  x_direct_messages: false,
   ...over,
 });
 

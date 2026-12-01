@@ -1166,8 +1166,9 @@ wraps the app root and every screen through the navigators' `screenLayout`.
 The one web view of a pod's money — mWeb Create Pod Step 4, the shared Pod Details Finance
 card (Pods, Clubs, Regional Club Admin, Partners, mWeb club pages), Finance `/pod-finance/:podId`,
 the Admin and host Complete-pod previews and the cancellation-risk panel. The host's earning
-comes first and highlighted, then where the rest goes (venue, club admin, Duncit & govt), each
-row opening its own hand-checkable breakdown. Every figure is read off the server waterfall via
+comes first and highlighted, then where the rest goes (venue, club admin, Duncit's commission and
+fees, and GST in a govt row of its own), each row opening its own hand-checkable breakdown.
+Duncit's and the govt row start with one plain sentence on what they are. Every figure is read off the server waterfall via
 `@duncit/utils`' `buildEarningsSplit`; the native twin is `EarningsSplitAccordion`.
 
 ```tsx

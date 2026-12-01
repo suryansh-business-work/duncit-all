@@ -60,7 +60,9 @@ describe('the app a build belongs to', () => {
 
   it('cannot be moved to the other app by a later report of the same run', async () => {
     await report({ app: 'CRM', workflow_run_id: '900', status: 'RUNNING' });
-    const finished = await report({ app: 'DUNCIT', workflow_run_id: '900' });
+    await expect(report({ app: 'DUNCIT', workflow_run_id: '900' })).rejects.toThrow('This report is for Duncit, but');
+    // A report that names no app (an older reporter) still lands on the row it belongs to.
+    const finished = await report({ app: undefined, workflow_run_id: '900' });
     expect(finished.app).toBe('CRM');
   });
 
@@ -86,6 +88,39 @@ describe('the app a build belongs to', () => {
     expect(crm.rows.map((r) => r.version)).toEqual(['1.0.0']);
     expect(memberApp.rows.map((r) => r.version).sort()).toEqual(['0.1.0', '9.9.9']);
     expect(memberApp.rows.every((r) => r.app === 'DUNCIT')).toBe(true);
+  });
+});
+
+describe('a row with empty values in the newer fields', () => {
+  it('still reads: no fingerprint, no rollout and not a draft', async () => {
+    await AppBuildModel.collection.insertOne({
+      build_no: 'DUN-BLD-NULLS',
+      platform: 'ANDROID',
+      status: 'SUCCESS',
+      version: '0.2.0',
+      signing_fingerprint: null,
+      artifacts: [],
+      commits: [],
+      stages: [],
+      play_releases: [{ track: 'PRODUCTION', status: 'RELEASED', version_code: '7', rollout_pct: null, draft: null, started_at: new Date('2026-01-01T00:00:00Z') }],
+      app_store_releases: [],
+      created_at: new Date(),
+    });
+    const { rows } = await appBuildService.table('ANDROID', null, null, null);
+    expect(rows[0]).toMatchObject({ build_no: 'DUN-BLD-NULLS', signing_fingerprint: '' });
+    expect(rows[0].play_releases[0]).toMatchObject({ version_code: '7', rollout_pct: null, draft: false });
+  });
+});
+
+describe('the last report on the settings page', () => {
+  it('is the named application’s own, and the newest of both when none is named', async () => {
+    await report({ app: 'CRM' });
+    await AppBuildModel.collection.updateMany({ app: 'CRM' }, { $set: { created_at: new Date('2026-01-01T00:00:00Z'), reported_by: 'crm-ci' } });
+    await report();
+    await AppBuildModel.collection.updateMany({ app: 'DUNCIT' }, { $set: { created_at: new Date('2026-02-01T00:00:00Z'), reported_by: 'member-ci' } });
+    expect(await appBuildService.settings('CRM')).toMatchObject({ last_reported_by: 'crm-ci', last_reported_at: '2026-01-01T00:00:00.000Z' });
+    expect(await appBuildService.settings('DUNCIT')).toMatchObject({ last_reported_by: 'member-ci' });
+    expect(await appBuildService.settings()).toMatchObject({ last_reported_by: 'member-ci' });
   });
 });
 
@@ -189,9 +224,26 @@ describe('crmAppDownload', () => {
   });
 });
 
+describe('a report’s identity', () => {
+  beforeEach(() => Object.assign(mockEnv, { GOOGLE_PLAY_PACKAGE_NAME: 'com.duncit.mobile', GOOGLE_PLAY_CRM_PACKAGE_NAME: 'com.duncit.crm' }));
+
+  it('refuses an artifact that carries the other application’s identifier', async () => {
+    await expect(report({ app: 'CRM', bundle_id: 'com.duncit.mobile' })).rejects.toThrow('com.duncit.mobile is Duncit; it cannot be recorded as Duncit CRM.');
+    await expect(report({ app: 'DUNCIT', bundle_id: 'com.duncit.crm' })).rejects.toThrow('cannot be recorded as Duncit.');
+    expect(await AppBuildModel.countDocuments({})).toBe(0);
+  });
+
+  it('keeps the signing fingerprint the runner read, through the reports that do not carry it', async () => {
+    await report({ app: 'CRM', workflow_run_id: '77', bundle_id: 'com.duncit.crm', signing_fingerprint: ' AA:BB ', status: 'RUNNING' });
+    const finished = await report({ app: 'CRM', workflow_run_id: '77', bundle_id: 'com.duncit.crm' });
+    expect(finished.signing_fingerprint).toBe('AA:BB');
+  });
+});
+
 describe('store pushes', () => {
-  it('refuse a CRM build: the store listings belong to the member app', async () => {
+  it('take a CRM build as its own app’s: the release policy, not the app, decides where it may go', async () => {
     const crm = await report({ app: 'CRM' });
-    await expect(releasableBuild(crm.id, 'ANDROID', 'Google Play')).rejects.toThrow('cannot go to Google Play');
+    const build = await releasableBuild(crm.id, 'ANDROID', 'Google Play');
+    expect(build.app).toBe('CRM');
   });
 });

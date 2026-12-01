@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
-import { AuthMessagesCard } from '@/components/comm-preference';
+import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
@@ -78,6 +78,8 @@ export function MailPreferenceScreen() {
           {savedMessage}
         </Text>
       ) : null}
+
+      <OptOutReasonCard state={state.reason} />
 
       <AuthMessagesCard channel="EMAIL" />
 

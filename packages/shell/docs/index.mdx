@@ -41,6 +41,7 @@ exports:
   - 'UserMenu'
   - 'ProfilePage'
   - 'AuthSplitLayout'
+  - 'MovedToConsole'
   - 'RequireAuth'
   - 'createAuthed'
   - 'PageErrorBoundary'
@@ -75,6 +76,18 @@ exports:
   - 'EmailVerdictChip'
   - 'useEmailValidation'
   - 'EMAIL_VALIDATION_RESULT_FIELDS'
+  - 'ModelSelect'
+  - 'RhfModelSelect'
+  - 'ModelNotice'
+  - 'EffortSelect'
+  - 'OPENAI_MODEL_OPTIONS'
+  - 'OPENAI_MODEL_FIELDS'
+  - 'priceText'
+  - 'modelUsd'
+  - 'warningText'
+  - 'warningLabel'
+  - 'warningSeverity'
+  - 'effortLabel'
   - 'BrandLogsPanel'
   - 'EventRequestsPage'
   - 'BannerKitPanel'
@@ -561,7 +574,7 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | --- | --- |
 | `PortalBootConfig` | `key`, `name`, `tokenKey`, `colorModeKey`, `accent?`, `fullName?`, `nav?`, `searchItems?`, `requiredRoles?`, `footerCaption?` (default `© Duncit`) |
 | `AppConfig` | `PortalBootConfig` + `fullName`, `tagline`, `promoTitle`, `promoText`, `portalLabel`, `loginImage`, `requiredRoles`, `nav`, `modules?` |
-| `AppNavItem` | `{ label, to?, icon?, children?, pinBottom?, badge? }` — `children` renders a collapsible group; `pinBottom` (top-level, opt-in) moves the entry out of the scrolling menu to the sidebar's foot, just above the signed-in user, on the full sidebar, the icon rail and the mobile drawer; `badge` puts an animated red count on the entry (see [Nav badges](#nav-badges)) |
+| `AppNavItem` | `{ label, to?, icon?, children?, pinBottom?, badge? }` — `children` renders a collapsible group; `pinBottom` (top-level, opt-in) moves the entry out of the scrolling menu to the sidebar's foot, just above the signed-in user, on the full sidebar, the icon rail and the mobile drawer; `badge` puts an animated red count on the entry (see [Nav badges](#nav-badges)). `icon` is an `AppIcon` name, the social networks among them (`instagram`, `facebook`, `threads`, `youtube`, `linkedin`, `x`). Of the entries in a group only the one nearest the page is marked current: a leaf at `/campaigns` is not, while a page of a group beside it (`/campaigns/app/popups`) is open |
 | `NavBadge` | `{ count, label?, labelKey? }` — `labelKey` is translated by `localizeNav` with `{count}` filled in; a count of 0 shows nothing |
 | `SearchItem` | `{ label, to, keywords?, section? }` |
 | `AppModule` | `{ title, description, icon }` — a "Coming soon" dashboard card |
@@ -678,6 +691,17 @@ Every console kept a byte-identical `components/AppShell.tsx` doing exactly this
 copies of one adapter, which is the shape rule 40 exists to stop. Reach for `<AppShell>` directly
 only where a portal genuinely needs different wiring; the older portals still do, and are worth
 migrating whenever one is touched.
+
+`MovedToConsole` is the old address of a screen that moved to another console. It sends the browser
+on (query string included) and shows a link meanwhile. Pass the other console's origin, the copy
+already translated, and `to` only when the path changed there:
+
+```tsx
+<Route
+  path="/coupons/*"
+  element={<MovedToConsole origin={urlConfigs.loyaltyUrl} notice={t('…')} linkLabel={t('…')} />}
+/>
+```
 
 `deriveSearchItems` builds `HeaderSearch` entries from a nav tree — don't hand-write the item list.
 `AppIcon` resolves branding icons through the shared fallback bundle; a remote branding icon that
@@ -929,6 +953,24 @@ open, so the button never widens anyone's access. Admin reuses `EmailValidationR
   <Typography>{user.email}</Typography>
   <EmailValidateButton email={user.email} />
 </Stack>
+```
+
+## Choosing an OpenAI model
+
+`ModelSelect` (and `RhfModelSelect` for a react-hook-form field) offers the models switched on in
+Tech › Environment › OpenAI › Models for one kind of work: `CHAT`, `VISION` (reads images),
+`REASONING` (deep thinking), `EMBEDDING`, `TRANSCRIPTION` or `SPEECH`. The default of that kind is
+already selected as the empty value, so a form that saves `''` keeps following the default when it
+is changed. Under the field it shows the live price of the model that will run, and every warning
+about it: high cost (with how many times the default it costs), a closing date with OpenAI's
+replacement, a missing price, a preview model. `allowCustom` also takes a typed name, for a feature
+that can run on Gemini or Claude; `required` leaves the default out.
+
+`EffortSelect` offers the reasoning efforts one model accepts, and draws nothing for a model that
+takes none. `ModelNotice` is the price and the warnings on their own.
+
+```tsx
+<RhfModelSelect control={control} name="vision_model" kind="VISION" label={t('intel.settings.media.visionModel')} />
 ```
 
 ## Coverage gate

@@ -86,6 +86,8 @@ const projection = {
   viability_reason: null,
   minimum_viable_ticket_price: 12,
   venue_min_business: 0,
+  commission_saving: 0,
+  commission_offers: [],
   minimum: null,
   waterfall,
 };
@@ -108,7 +110,53 @@ function setup(podAmount: number, noOfSpots = 0) {
   );
 }
 
-describe('PricePanel (four-way earnings split, host first)', () => {
+describe('PricePanel (the commission offer this pod would use)', () => {
+  const withOffer = (commission_saving: number) =>
+    render(
+      <MockedProvider
+        mockLinkDefaultOptions={{ delay: 0 }}
+        mocks={[
+          financeMock,
+          {
+            request: { query: POTENTIAL_POD_EARNINGS, variables: venueVariables },
+            result: {
+              data: {
+                potentialPodEarnings: {
+                  ...projection,
+                  commission_saving,
+                  commission_offers: [{ offer_id: 'o1', name: 'Diwali zero commission' }],
+                },
+              },
+            },
+          },
+        ]}
+      >
+        <Harness slotPrice={300} podAmount={1000} noOfSpots={30} venueId="v1" isPhysical />
+      </MockedProvider>,
+    );
+
+  it('names the offer and what the host earns more because of it', async () => {
+    withOffer(2304.75);
+    expect(await screen.findByTestId('price-panel-commission-offer')).toHaveTextContent(
+      'Offer applied: Diwali zero commission. You earn ₹2,304.75 more on this pod because Duncit takes less.',
+    );
+  });
+
+  it('claims no gain when the offer gives the host none', async () => {
+    withOffer(0);
+    expect(await screen.findByTestId('price-panel-commission-offer')).toHaveTextContent(
+      'Offer applied: Diwali zero commission. Duncit’s charges below are already reduced.',
+    );
+  });
+
+  it('says nothing about offers on a pod without one', async () => {
+    setup(1000, 30);
+    expect(await screen.findByText('Total collection (₹1,000.00 × 29)')).toBeInTheDocument();
+    expect(screen.queryByTestId('price-panel-commission-offer')).toBeNull();
+  });
+});
+
+describe('PricePanel (five-way earnings split, host first)', () => {
   it('renders the header as a section heading and the free-spot message', () => {
     setup(1000, 30);
     expect(screen.getByTestId('create-pod-price-panel')).toBeInTheDocument();
@@ -139,15 +187,19 @@ describe('PricePanel (four-way earnings split, host first)', () => {
       'Your Earning (Host)',
       'Venue Take',
       'Club Admin Take',
-      'Duncit Commission & Govt Charges',
+      'Duncit Commission & Fees',
+      'Govt Charges (GST)',
     ]);
     expect(screen.getByText('Where the rest goes')).toBeInTheDocument();
-    // Host 20,742.71 · venue keeps 270 of its 300 · Duncit & govt = GST
-    // 4,423.73 + fee 1,228.81 + host commission 2,304.75 + venue commission 30.
+    // Host 20,742.71 · venue keeps 270 of its 300 · Duncit = fee 1,228.81 + host
+    // commission 2,304.75 + venue commission 30 · GST 4,423.73 is govt's.
     expect(screen.getByText('₹20,742.71')).toBeInTheDocument();
     expect(screen.getByText('71.53% of collection')).toBeInTheDocument();
     expect(screen.getByText('₹270.00')).toBeInTheDocument();
-    expect(screen.getByText('₹7,987.29')).toBeInTheDocument();
+    expect(screen.getByText('₹3,563.56')).toBeInTheDocument();
+    expect(screen.getByText('12.29% of collection')).toBeInTheDocument();
+    expect(screen.getByText('₹4,423.73')).toBeInTheDocument();
+    expect(screen.getByText('15.25% of collection')).toBeInTheDocument();
     expect(screen.queryByTestId('earnings-split-reconcile-warning')).not.toBeInTheDocument();
     // The old charges tree and payout card are gone.
     expect(screen.queryByText('Govt. and other charges')).not.toBeInTheDocument();
@@ -159,13 +211,20 @@ describe('PricePanel (four-way earnings split, host first)', () => {
     await screen.findByText('Your Earning (Host)');
     expect(screen.queryByText('Commission from host @10%')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Duncit Commission & Govt Charges' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Duncit Commission & Fees' }));
     expect(await screen.findByText('Commission from host @10%')).toBeVisible();
     expect(screen.getByText('₹23,047.46 × 10%')).toBeVisible();
-    expect(screen.getByText('GST @18% (paid to Govt.)')).toBeVisible();
-    expect(screen.getByText('₹29,000.00 (total collection) × 18 ÷ 118')).toBeVisible();
     expect(screen.getByText('Platform fee @5%')).toBeVisible();
     expect(screen.getByText('₹24,576.27 × 5%')).toBeVisible();
+    // GST is never inside Duncit's row.
+    expect(screen.queryByText('GST @18% (paid to Govt.)')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Govt Charges (GST)' }));
+    expect(await screen.findByText('GST @18% (paid to Govt.)')).toBeVisible();
+    expect(screen.getByText('₹29,000.00 (total collection) × 18 ÷ 118')).toBeVisible();
+    expect(screen.getByTestId('earnings-split-note-govt')).toHaveTextContent(
+      'Tax already inside the ticket price. It goes to the government, not to Duncit.',
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Venue Take' }));
     expect(await screen.findByText('Venue slot price')).toBeVisible();
@@ -176,7 +235,7 @@ describe('PricePanel (four-way earnings split, host first)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Your Earning (Host)' }));
     expect(await screen.findByText('You will receive')).toBeVisible();
     expect(
-      screen.getByText('₹29,000.00 − ₹270.00 venue − ₹0.00 club admin − ₹7,987.29 Duncit & Govt.'),
+      screen.getByText('₹29,000.00 − ₹270.00 venue − ₹0.00 club admin − ₹3,563.56 Duncit − ₹4,423.73 GST'),
     ).toBeVisible();
   });
 

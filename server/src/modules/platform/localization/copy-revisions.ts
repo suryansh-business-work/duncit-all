@@ -13,6 +13,18 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  // Marketing > Status became Custom Status.
+  "marketing.status.createStatus": ["Create status"],
+  "marketing.status.deleteStatus": ["Delete status"],
+  "marketing.status.editStatus": ["Edit status"],
+  "marketing.status.intro": [
+    "A Duncit status opens the status rail in the apps — an image or a short video, with an optional link to tap through.",
+  ],
+  "marketing.status.mediaPickerTitle": ["Status media"],
+  "marketing.status.newStatus": ["New status"],
+  "marketing.status.noStatusesYet": ["No statuses yet"],
+  "marketing.status.statusCreated": ["Status created"],
+  "marketing.status.statusUpdated": ["Status updated"],
   // Gift cards became one design (no category themes), with quantity and printed delivery.
   "mweb.giftCards.sidebarBuyCaption": ["For a category or the Pod Shop"],
   "mweb.giftCards.howStep1": ["Pick a theme — any category, or the Pod Shop — choose an amount, and pay."],
@@ -493,6 +505,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Android only: caller ID and call logging read the phone’s call log, which iPhones do not allow apps to do.",
   ],
   "crm.downloadApp.settings.productionHint": ["Leave empty to publish in the Android builds channel."],
+  "email.storeRelease.help": ["Notices go to the addresses and the Slack channel set on Tech > App Builds > Settings > Release notices."],
   "shell.nav.crmAppBuilds": ["Duncit CRM"],
   "tech.appBuilds.crmTitle": ["Duncit CRM Builds"],
   "tech.appBuilds.crmSubtitle": [
@@ -504,6 +517,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // A social network can now have several apps, so "one app per network" is no longer true.
   "marketing.integrations.subtitle": [
     "One app per network. Add each app’s ID and secret here, test the connection, then connect accounts under Social media › Accounts.",
+    "Add each network’s app ID and secret here, test the connection, then connect accounts under Social media › Accounts.",
   ],
   // Employees can now ask for a salary-account change themselves (Employee › Bank account).
   "hrEmployee.self.bankHint": ["To change your bank details, contact HR."],
@@ -526,5 +540,37 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   ],
   "intel.settings.connectors.connectionHint.MCP": [
     "Duncit MCP is this server’s own: no token, and tools run as each person with their own permissions.",
+  ],
+  // Uploads: the store became a choice, and the kinds a file may be are named.
+  "uploads.upload.folderHint": [
+    "Where the file is filed, for example marketing/banners. Files over 20 MB go to the VPS store.",
+  ],
+  "uploads.upload.deviceHint": ["Images, videos, audio, documents and archives, within the Portals upload limits."],
+  // OpenAI models are switched on in the Tech portal; every picker lists those and starts on its default.
+  "intel.settings.models.modelsFailed": ["Models could not be loaded from OpenAI — type a model id. {reason}"],
+  "intel.settings.models.atLeastOne": ["Keep at least one model."],
+  "intel.settings.models.oneDefault": ["Exactly one enabled model must be the default."],
+  "ai.library.hints.model": ["Optional. Empty uses the configured default model."],
+  "ai.askDuncit.models.defaultModelHint": ["OpenAI (gpt-…) or Gemini (gemini-…) — it must stream and call tools."],
+  // Marketing's Leads pages were removed; leads are worked in the CRM.
+  "marketing.socialSettings.sectionLeadsBody": [
+    "Closing the loop with Instagram Leads and Sequences, and who picks up new conversations.",
+  ],
+  "marketing.socialSettings.linkDmsToLeadsHint": [
+    "When someone in Instagram Leads or a Sequence writes in, the lead is marked Replied and its sequence stops.",
+  ],
+  // A CRM audience can hold WhatsApp leads too.
+  "marketing.audiences.crmText": ["Venue, host, creator, community and ecomm leads from the CRM. Use it for emails and WhatsApp."],
+  // Campaigns read a channel's figures from the YouTube Analytics API.
+  "marketing.socialGuide.prompt.youtubeApi": ["In APIs & Services › Library enable YouTube Data API v3."],
+  "marketing.integrations.hintYoutube": [
+    "A Google OAuth client (Web) on a project with the YouTube Data API v3 enabled. Uploads need the youtube.upload scope on the consent screen.",
+  ],
+  // The connected accounts moved from Social media to Settings.
+  "marketing.integrations.multipleApps": [
+    "Need accounts from another business or brand? Add another entry here with that app’s keys and test it. Social media › Accounts then asks which app to connect through, and those accounts post and message through that app.",
+  ],
+  "marketing.inbox.newMessageNoAccounts": [
+    "No connected Instagram or Facebook account can send messages yet. Connect one, or reconnect it to grant messaging, under Social media › Accounts.",
   ],
 };

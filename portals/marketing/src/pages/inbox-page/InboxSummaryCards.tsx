@@ -6,12 +6,13 @@ import { EM_DASH } from '@duncit/table';
 import { StatCard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
+import { COMMENTS_PATH } from '../../lib/routes';
 import { INBOX_CARDS } from './copy';
 import { SOCIAL_DM_SUMMARY, type InboxChannel } from './dm.queries';
 import { SOCIAL_INBOX_SUMMARY, type SocialInboxSummary } from './queries';
 
 interface Props {
-  /** The tab the cards count for: DMs, comments, or both on All. */
+  /** The tab the cards count for: comments, or comments and DMs together on All. */
   channel: InboxChannel;
   /** Hands back a reload, so an action in the drawer refreshes the counts too. */
   refetchRef: RefObject<(() => void) | null>;
@@ -27,18 +28,15 @@ const add = (a: SocialInboxSummary, b: SocialInboxSummary): SocialInboxSummary =
 /** What is waiting on this tab; each card opens the queue on its slice, on the same tab. */
 export default function InboxSummaryCards({ channel, refetchRef }: Readonly<Props>) {
   const { t, locale } = useTranslation();
-  const wantComments = channel !== 'dms';
-  const wantDms = channel === 'dms' || channel === 'all';
+  const wantDms = channel === 'all';
   const comments = useQuery<{ socialInboxSummary: SocialInboxSummary }>(SOCIAL_INBOX_SUMMARY, {
     fetchPolicy: 'cache-and-network',
-    skip: !wantComments,
   });
   const dms = useQuery<{ socialDmSummary: SocialInboxSummary }>(SOCIAL_DM_SUMMARY, { fetchPolicy: 'cache-and-network', skip: !wantDms });
   const commentSummary = comments.data?.socialInboxSummary;
   const dmSummary = dms.data?.socialDmSummary;
-  let summary: SocialInboxSummary | undefined;
-  if (channel === 'all') summary = commentSummary && dmSummary ? add(commentSummary, dmSummary) : undefined;
-  else summary = channel === 'dms' ? dmSummary : commentSummary;
+  const both = commentSummary && dmSummary ? add(commentSummary, dmSummary) : undefined;
+  const summary = wantDms ? both : commentSummary;
   const error = comments.error ?? dms.error;
   const loading = comments.loading || dms.loading;
   const { refetch: refetchComments } = comments;
@@ -46,10 +44,10 @@ export default function InboxSummaryCards({ channel, refetchRef }: Readonly<Prop
 
   useEffect(() => {
     refetchRef.current = () => {
-      const reloads = [wantComments ? refetchComments() : null, wantDms ? refetchDms() : null].filter((reload) => reload !== null);
+      const reloads = wantDms ? [refetchComments(), refetchDms()] : [refetchComments()];
       Promise.all(reloads).catch((err: unknown) => notify(parseApiError(err), 'error'));
     };
-  }, [refetchRef, refetchComments, refetchDms, wantComments, wantDms]);
+  }, [refetchRef, refetchComments, refetchDms, wantDms]);
 
   return (
     <Stack spacing={1} data-tour="inbox-cards">
@@ -60,7 +58,7 @@ export default function InboxSummaryCards({ channel, refetchRef }: Readonly<Prop
             <StatCard
               label={t(card.label)}
               value={summary ? summary[card.field].toLocaleString(locale) : EM_DASH}
-              to={`/social/inbox?channel=${channel}&view=${card.view}`}
+              to={`${COMMENTS_PATH}?channel=${channel}&view=${card.view}`}
               loading={loading && !summary}
               testId={`inbox-card-${card.view}`}
               sx={{ height: '100%' }}

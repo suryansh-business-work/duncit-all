@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import App from '../../src/App';
+import { urlConfigs } from '../../src/config/url-configs';
 import { setToken, clearToken } from '../../src/lib/session';
 import { renderWithProviders } from '../testkit';
 
@@ -27,8 +28,13 @@ vi.mock('../../src/pages/analytics-automation-page', () => ({ default: () => <di
 vi.mock('../../src/pages/contacts-page', () => ({
   default: () => <div>contacts-page</div>,
 }));
+vi.mock('../../src/pages/audiences-page', () => ({ default: () => <div>audiences-page</div> }));
+vi.mock('../../src/pages/crm-audience-page/CreateCrmAudiencePage', () => ({
+  default: () => <div>create-crm-audience-page</div>,
+}));
+// One page for both kinds of list; which kind is the route's to say.
 vi.mock('../../src/pages/target-audience-page/AudienceListsPage', () => ({
-  default: () => <div>audience-lists-page</div>,
+  default: ({ kind }: { kind: string }) => <div>audience-lists-page:{kind}</div>,
 }));
 vi.mock('../../src/pages/target-audience-page/CreateAudienceListPage', () => ({
   default: () => <div>create-audience-list-page</div>,
@@ -36,12 +42,26 @@ vi.mock('../../src/pages/target-audience-page/CreateAudienceListPage', () => ({
 vi.mock('../../src/pages/target-audience-page/AudienceListDetailPage', () => ({
   default: () => <div>audience-list-detail-page</div>,
 }));
-vi.mock('../../src/pages/marketing-campaigns-page/MarketingCampaignsPage', () => ({
-  default: () => <div>campaigns-page</div>,
-}));
-vi.mock('../../src/pages/notifications-page/NotificationsPage', () => ({
-  default: () => <div>notifications-page</div>,
-}));
+vi.mock('../../src/pages/campaigns/dashboard/CampaignDashboardPage', () => ({ default: () => <div>campaign-dashboard-page</div> }));
+vi.mock('../../src/pages/campaigns/settings/CampaignSettingsPage', () => ({ default: () => <div>campaign-settings-page</div> }));
+// One page for every channel; which channel is the route's to say.
+vi.mock('../../src/pages/campaigns/list/ChannelCampaignsPage', async () => {
+  const { useLocation } = await import('react-router');
+  return {
+    default: ({ channel }: { channel: string }) => {
+      const { search } = useLocation();
+      return <div>{`campaigns-page:${channel}${search}`}</div>;
+    },
+  };
+});
+vi.mock('../../src/pages/campaigns/detail/CampaignDetailPage', async () => {
+  const { useParams } = await import('react-router');
+  return { default: ({ channel }: { channel: string }) => <div>{`campaign-detail-page:${channel}:${useParams().id}`}</div> };
+});
+vi.mock('../../src/pages/campaigns/email/EmailWizardPage', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>{`email-wizard-page:${useParams().id ?? 'new'}`}</div> };
+});
 vi.mock('../../src/pages/ads-approvals-page/AdsApprovalsPage', () => ({
   default: () => <div>ads-approvals-page</div>,
 }));
@@ -51,7 +71,6 @@ vi.mock('../../src/pages/live-ads-page/LiveAdsPage', () => ({
 vi.mock('../../src/pages/ads-settings-page/AdsSettingsPage', () => ({
   default: () => <div>ads-settings-page</div>,
 }));
-vi.mock('../../src/pages/move-leads-page', () => ({ default: () => <div>move-leads-page</div> }));
 vi.mock('../../src/pages/settings-page/IntegrationsPage', () => ({
   default: () => <div>integrations-page</div>,
 }));
@@ -69,14 +88,16 @@ vi.mock('../../src/pages/social-calendar-page', () => ({
   default: () => <div>social-calendar-page</div>,
 }));
 vi.mock('../../src/pages/pod-promos-page', () => ({ default: () => <div>pod-promos-page</div> }));
-vi.mock('../../src/pages/leads-page', () => ({ default: () => <div>leads-page</div> }));
-vi.mock('../../src/pages/instagram-leads-page', () => ({
-  default: () => <div>instagram-leads-page</div>,
-}));
 vi.mock('../../src/pages/outreach-page', () => ({ default: () => <div>outreach-page</div> }));
 vi.mock('../../src/pages/agents-page', () => ({ default: () => <div>agents-page</div> }));
 vi.mock('../../src/pages/activity-page', () => ({ default: () => <div>activity-page</div> }));
 vi.mock('../../src/pages/inbox-page', () => ({ default: () => <div>inbox-page</div> }));
+vi.mock('../../src/pages/direct-messages/overview', () => ({ default: () => <div>dm-overview-page</div> }));
+// The network it opens is read off the path.
+vi.mock('../../src/pages/direct-messages/chat', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>dm-chat-page:{useParams().network}</div> };
+});
 vi.mock('../../src/pages/approvals-page', () => ({ default: () => <div>approvals-page</div> }));
 vi.mock('../../src/pages/tasks-page', () => ({ default: () => <div>tasks-page</div> }));
 vi.mock('../../src/pages/reels/projects-list', () => ({ default: () => <div>reel-projects-page</div> }));
@@ -95,6 +116,7 @@ vi.mock('../../src/pages/reels/studio/lazy', async () => {
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   clearToken();
 });
 
@@ -111,16 +133,32 @@ describe('App routing', () => {
     ['/analytics/funnel', 'analytics-funnel-page'],
     ['/analytics/automation', 'analytics-automation-page'],
     ['/analytics/contacts', 'contacts-page'],
-    ['/audience', 'audience-lists-page'],
+    ['/audience', 'audiences-page'],
+    ['/audience/in-app', 'audience-lists-page:IN_APP'],
+    ['/audience/in-app/new', 'create-audience-list-page'],
+    ['/audience/crm', 'audience-lists-page:CRM'],
+    ['/audience/crm/new', 'create-crm-audience-page'],
+    // The wizard's old address.
     ['/audience/new', 'create-audience-list-page'],
     ['/audience/l1', 'audience-list-detail-page'],
-    ['/campaigns/email', 'campaigns-page'],
-    ['/notifications', 'notifications-page'],
+    ['/campaigns', 'campaign-dashboard-page'],
+    ['/campaigns/settings', 'campaign-settings-page'],
+    ['/campaigns/email', 'campaigns-page:EMAIL'],
+    ['/campaigns/email/c1', 'campaign-detail-page:EMAIL:c1'],
+    ['/campaigns/whatsapp', 'campaigns-page:WHATSAPP'],
+    ['/campaigns/whatsapp/c1', 'campaign-detail-page:WHATSAPP:c1'],
+    ['/campaigns/app/notifications', 'campaigns-page:NOTIFICATION'],
+    ['/campaigns/app/popups', 'campaigns-page:POPUP'],
+    ['/campaigns/app/status/c1', 'campaign-detail-page:STATUS:c1'],
+    ['/campaigns/social/instagram', 'campaigns-page:INSTAGRAM'],
+    ['/campaigns/social/x/c1', 'campaign-detail-page:X:c1'],
     ['/ads-approvals', 'ads-approvals-page'],
     ['/live-ads', 'live-ads-page'],
     ['/ads-settings', 'ads-settings-page'],
-    ['/social/accounts', 'social-accounts-page'],
-    ['/social/inbox', 'inbox-page'],
+    ['/dms', 'dm-overview-page'],
+    ['/dms/comments', 'inbox-page'],
+    ['/dms/instagram', 'dm-chat-page:instagram'],
+    ['/settings/social-accounts', 'social-accounts-page'],
     ['/publish/calendar', 'social-calendar-page'],
     ['/publish/pod-promos', 'pod-promos-page'],
     ['/studio/reels', 'reel-projects-page'],
@@ -129,16 +167,24 @@ describe('App routing', () => {
     ['/studio/banners/new', 'new-banner-page'],
     ['/studio/banners/b1', 'banner-detail-page:b1'],
     ['/studio/media', 'media-library-page'],
-    ['/leads', 'leads-page'],
-    ['/leads/instagram', 'instagram-leads-page'],
     ['/outreach/sequences', 'outreach-page'],
     ['/automation/agents', 'agents-page'],
-    ['/tools/move-leads', 'move-leads-page'],
     ['/settings/integrations', 'integrations-page'],
   ])('renders %s behind auth', (path, text) => {
     setToken('tok');
     renderWithProviders(<App />, { initialEntries: [path] });
     expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  // The wizard is fetched when it is opened.
+  it.each([
+    ['/campaigns/email/new', 'email-wizard-page:new'],
+    ['/campaigns/email/new?from=c1', 'email-wizard-page:new'],
+    ['/campaigns/email/c1/edit', 'email-wizard-page:c1'],
+  ])('opens the email wizard at %s', async (path, text) => {
+    setToken('tok');
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(await screen.findByText(text)).toBeInTheDocument();
   });
 
   it('shows the login route without auth', () => {
@@ -163,15 +209,44 @@ describe('App routing', () => {
     expect(screen.getByText('welcome-page')).toBeInTheDocument();
   });
 
+  // Leads are worked in the CRM now; a bookmark of a removed page must not land on a blank one.
+  it.each(['/leads', '/leads?stage=QUALIFIED', '/leads/instagram', '/instagram-leads'])('sends the removed address %s to the dashboard', (path) => {
+    setToken('tok');
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(screen.getByText('welcome-page')).toBeInTheDocument();
+  });
+
   it.each([
     ['/social-accounts', 'social-accounts-page'],
+    ['/social/accounts', 'social-accounts-page'],
+    ['/social/inbox', 'inbox-page'],
+    ['/social/inbox?channel=comments&view=FLAGGED', 'inbox-page'],
+    ['/social/inbox?channel=dms', 'dm-overview-page'],
     ['/social-calendar', 'social-calendar-page'],
-    ['/instagram-leads', 'instagram-leads-page'],
     ['/contacts', 'contacts-page'],
+    ['/notifications', 'campaigns-page:NOTIFICATION'],
+    ['/app-popups', 'campaigns-page:POPUP'],
+    ['/status', 'campaigns-page:STATUS'],
+    ['/status?selectedtab=earlier', 'campaigns-page:STATUS?selectedtab=earlier'],
   ])('sends the old address %s to the page that moved', (path, text) => {
     setToken('tok');
     renderWithProviders(<App />, { initialEntries: [path] });
     expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  // Coupons are Loyalty's and Mail Preferences Communications' now; each signs people in itself, so no token is asked here.
+  it.each([
+    ['/coupons/c-1?tab=uses', `${urlConfigs.loyaltyUrl}/coupons/c-1?tab=uses`, 'tok'],
+    ['/coupons', `${urlConfigs.loyaltyUrl}/coupons`, ''],
+    ['/campaigns/mail-preferences', `${urlConfigs.communicationsUrl}/emails/mail-preferences`, 'tok'],
+    ['/campaigns/mail-preferences', `${urlConfigs.communicationsUrl}/emails/mail-preferences`, ''],
+  ])('sends %s on to the console it moved to (%s)', (path, target, token) => {
+    const replace = vi.fn();
+    vi.stubGlobal('location', { ...globalThis.location, replace });
+    if (token) setToken(token);
+    renderWithProviders(<App />, { initialEntries: [path] });
+    expect(replace).toHaveBeenCalledWith(target);
+    expect(screen.queryByText('login-page')).not.toBeInTheDocument();
   });
 
   // The OAuth callback still lands on the old address; what it carries must survive the move.

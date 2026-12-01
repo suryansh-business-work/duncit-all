@@ -27,9 +27,13 @@ export interface ArgLimits {
 }
 
 /** GraphQL tools, keyed by their field name. */
-export const ARG_LIMITS: ReadonlyMap<string, ArgLimits> = new Map([
+export const ARG_LIMITS: ReadonlyMap<string, ArgLimits> = new Map<string, ArgLimits>([
   ['uploadImageToImagekit', { bytes: MAX_FILE_ARGS_BYTES, base64: { fileBase64: MAX_BASE64_FILE_CHARS } }],
+  ['uploadFileChunk', { bytes: MAX_FILE_ARGS_BYTES, base64: { chunk_base64: MAX_BASE64_FILE_CHARS } }],
 ]);
+
+/** The curated uploads_upload_file. */
+export const UPLOAD_FILE_LIMITS: ArgLimits = { bytes: MAX_FILE_ARGS_BYTES, base64: { file_base64: MAX_BASE64_FILE_CHARS } };
 
 /** The gateway's mcp_call_tool. */
 export const CALL_TOOL_LIMITS: ArgLimits = { bytes: MAX_GATEWAY_ARGS_BYTES, forwarded: ['arguments'] };
@@ -65,7 +69,7 @@ export function withArgLimits(schema: ToolInputSchema, limits: ArgLimits | undef
     properties[key] = {
       ...property,
       maxLength: max,
-      description: `The file as base64 (A–Z, a–z, 0–9, + and /, = padding), optionally after data:<mime>;base64, — at most ${max} characters, a file of about ${base64FileMb(max)} MB. For a bigger file, use an upload link (uploads_create_upload_link).`,
+      description: `The file as base64 (A–Z, a–z, 0–9, + and /, = padding), optionally after data:<mime>;base64, — at most ${max} characters, a file of about ${base64FileMb(max)} MB. For a bigger file, send it in parts (uploads_start_chunked_upload) or through an upload link (uploads_create_upload_link).`,
     };
   }
   return { ...schema, properties };

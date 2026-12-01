@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AUDIENCE_MODES } from '../../audiences-page/mode';
 
 /** Somebody who can open this portal, and so can own a list. */
 export interface OwnerOption {
@@ -33,6 +34,7 @@ export const audienceListSchema = z.object({
     .max(120, 'Keep the name under 120 characters'),
   description: z.string().trim().max(500, 'Keep the description under 500 characters'),
   owner_user_id: z.string().min(1, 'Pick who owns this list'),
+  mode: z.enum(AUDIENCE_MODES),
 });
 
 export type AudienceListFormValues = z.infer<typeof audienceListSchema>;
@@ -41,4 +43,5 @@ export const emptyAudienceList = (ownerUserId = ''): AudienceListFormValues => (
   name: '',
   description: '',
   owner_user_id: ownerUserId,
+  mode: 'LIVE',
 });

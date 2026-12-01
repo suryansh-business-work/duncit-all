@@ -24,7 +24,7 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { OPENAI_TASKS } from '@modules/ai/openaiUsage/openaiUsage.tasks';
-import { envCategoryOfModel, openaiChat, type OpenAiChatRequest } from '../../openai.client';
+import { envCategoryOfModel, openaiChat, resolveConfig, type OpenAiChatRequest } from '../../openai.client';
 import { claudeMessages } from '@services/anthropic/anthropic.client';
 
 const env = getRuntimeEnvValue as unknown as jest.Mock;
@@ -336,6 +336,26 @@ describe('openaiChat — a claude- model', () => {
 
     expect(await openaiChat(request({ model: 'claude-opus-5-5' }))).toMatchObject({ code: 'DISABLED', model: 'claude-opus-5-5' });
     expect(claude).not.toHaveBeenCalled();
+  });
+});
+
+describe('resolveConfig', () => {
+  it('takes the Tech portal entry’s model for anything that answers in text', async () => {
+    configure({ OPENAI_API_KEY: ' sk-test ', OPENAI_MODEL: 'gpt-6-luna' });
+    expect(await resolveConfig()).toMatchObject({ provider: 'OpenAI', apiKey: 'sk-test', base: 'https://api.openai.com/v1', model: 'gpt-6-luna' });
+    expect(await resolveConfig('', 'VISION')).toMatchObject({ model: 'gpt-6-luna' });
+  });
+
+  it('never runs audio or embeddings on a text model', async () => {
+    configure({ OPENAI_API_KEY: 'sk-test', OPENAI_MODEL: 'gpt-6-luna' });
+    expect(await resolveConfig('', 'TRANSCRIPTION')).toMatchObject({ model: 'gpt-4o-mini-transcribe' });
+    expect(await resolveConfig('', 'SPEECH')).toMatchObject({ model: 'gpt-4o-mini-tts' });
+    expect(await resolveConfig('', 'EMBEDDING')).toMatchObject({ model: 'text-embedding-3-small' });
+  });
+
+  it('sends a Gemini model with Gemini’s key and no OpenAI effort', async () => {
+    configure({ OPENAI_API_KEY: 'sk-test', GEMINI_API_KEY: ' gm-key ' });
+    expect(await resolveConfig(' gemini-2.5-pro ', 'CHAT', 'high')).toMatchObject({ provider: 'Gemini', apiKey: 'gm-key', model: 'gemini-2.5-pro', effort: '', reasoning: false, maxOutputTokens: null });
   });
 });
 

@@ -49,6 +49,8 @@ export const officialStatusTypeDefs = /* GraphQL */ `
     view_count: Int!
     "The portal account that published it."
     created_by: String!
+    "The app campaign that shows it. Report what the member does with it through recordAppCampaignEvent."
+    campaign_id: ID
     created_at: String!
     updated_at: String!
   }

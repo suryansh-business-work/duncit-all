@@ -74,16 +74,17 @@ describe('SettlementPreview', () => {
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
-  it('renders the four-way split, host first, once the preview resolves', async () => {
+  it('renders the five-way split, host first, once the preview resolves', async () => {
     renderWithProviders(<SettlementPreview podId="pod-1" venueBillAmount={1500} venueExtraAmount={0} hostUserId="u1" />, {
       mocks: [previewMock()],
     });
     expect(await screen.findByRole('button', { name: 'Host Earning' })).toBeInTheDocument();
-    // Host 454.58 · venue keeps 270 · Duncit & govt = GST 152.54 + fee 42.37
-    // + host commission 50.51 + venue commission 30.
+    // Host 454.58 · venue keeps 270 · Duncit = fee 42.37 + host commission 50.51
+    // + venue commission 30 · GST 152.54 on its own.
     expect(screen.getByText('₹454.58')).toBeInTheDocument();
     expect(screen.getByText('₹270.00')).toBeInTheDocument();
-    expect(screen.getByText('₹275.42')).toBeInTheDocument();
+    expect(screen.getByText('₹122.88')).toBeInTheDocument();
+    expect(screen.getByText('₹152.54')).toBeInTheDocument();
     // Nothing is credited at completion any more — the note says who releases it.
     expect(
       screen.getByText('Payouts are credited to the beneficiary wallets once Finance approves the request.'),

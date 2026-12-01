@@ -82,7 +82,7 @@ describe('notifyIssue: mail', () => {
       store_label: 'email.storeRelease.storeAppStore', version: '1.2.0', build_number: '45', state_label: 'Metadata rejected',
       meaning: 'email.storeRelease.meaningMetadataRejected|state=Metadata rejected', reviewer_message: 'Guideline 2.1',
       detected_label: '2026-01-02 10:00', hours_open: '1', advice_summary: 'Fix the <metadata>',
-      releases_url: 'https://tech.duncit.com/app-builds/releases', recipient_name: 'a@x.com',
+      releases_url: 'https://tech.duncit.com/mobile-apps/duncit/ios/releases', recipient_name: 'a@x.com',
     });
     expect(mail.vars.advice_html).toBe(
       '<p>Fix the &lt;metadata&gt;</p>' +
@@ -149,7 +149,7 @@ describe('notifyIssue: Slack', () => {
     const post = (postMessage as jest.Mock).mock.calls[0][0];
     expect(post).toMatchObject({ channel: 'C1', unfurl_links: false });
     expect(post.text).toContain('email.storeRelease.slackReminder|store=email.storeRelease.storeAppStore,version=1.2.0,build=45,state=Metadata rejected,hours=1');
-    expect(post.text).toContain('url=https://tech.duncit.com/app-builds/releases');
+    expect(post.text).toContain('url=https://tech.duncit.com/mobile-apps/duncit/ios/releases');
     const suggestion = /suggestion=(.*),url=/.exec(post.text)?.[1] ?? '';
     expect(suggestion.length).toBeLessThanOrEqual(700);
     expect(suggestion).toContain('x'.repeat(100));

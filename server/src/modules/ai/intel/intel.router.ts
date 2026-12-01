@@ -112,7 +112,7 @@ async function voice(req: Request, res: Response) {
   const mime = req.get('content-type') ?? '';
   if (!isAcceptedAudio(mime) || !Buffer.isBuffer(req.body)) return res.status(415).json({ error: 'UNSUPPORTED_AUDIO' });
   if (!allowMinute(`voice:${actor.user.id}`, 12)) return res.status(429).json({ error: 'RATE_LIMITED' });
-  const out = await transcribe(req.body, mime, { model: 'whisper-1', userId: actor.user.id, task: 'intel.transcribe' });
+  const out = await transcribe(req.body, mime, { model: '', userId: actor.user.id, task: 'intel.transcribe' });
   return out.ok ? res.json({ text: out.value }) : res.status(out.code === 'TOO_LARGE' ? 413 : 422).json({ error: out.code, message: out.message });
 }
 

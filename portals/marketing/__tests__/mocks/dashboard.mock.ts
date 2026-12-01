@@ -68,16 +68,6 @@ export const makeMarketingDashboard = (
     upcoming: 4,
     failed: 1,
   },
-  leads: {
-    found: 37,
-    qualified: 12,
-    qualified_score: 70,
-    by_status: [
-      { label: 'NEW', count: 30 },
-      { label: 'CONTACTED', count: 5 },
-      { label: 'CONVERTED', count: 2 },
-    ],
-  },
   runs: { awaiting_approval: 2, running: 0, completed: 18, failed: 3, spend: 412 },
   inbox: { open: 14, flagged: 3, unassigned: 5, mine: 2, open_dms: 6 },
   ...over,
@@ -133,11 +123,6 @@ const typed = (board: MarketingDashboard) => ({
     __typename: 'MarketingDashboardSocial',
     ...board.social,
     by_platform: board.social.by_platform.map((p) => ({ __typename: 'MarketingDashboardPoint', ...p })),
-  },
-  leads: {
-    __typename: 'MarketingDashboardLeads',
-    ...board.leads,
-    by_status: board.leads.by_status.map((p) => ({ __typename: 'MarketingDashboardPoint', ...p })),
   },
   runs: { __typename: 'MarketingDashboardRuns', ...board.runs },
   inbox: { __typename: 'MarketingDashboardInbox', ...board.inbox },

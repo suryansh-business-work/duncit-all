@@ -78,6 +78,8 @@ export interface StoreReleaseRow {
 
 export interface StoreReleasePage {
   store: ReleaseStore;
+  /** Google Play's tracks as the store reports them. Empty on Apple. */
+  tracks: string[];
   rows: StoreReleaseRow[];
   fetched_at: string;
   store_url: string;
@@ -142,9 +144,10 @@ const ISSUE_FIELDS = `
 `;
 
 export const STORE_RELEASES = gql`
-  query StoreReleases($store: ReleaseStore!) {
-    storeReleases(store: $store) {
+  query StoreReleases($store: ReleaseStore!, $app: AppBuildApp) {
+    storeReleases(store: $store, app: $app) {
       store
+      tracks
       fetched_at
       store_url
       app_name
@@ -171,8 +174,8 @@ export const STORE_RELEASES = gql`
 `;
 
 export const STORE_RELEASE_SETTINGS = gql`
-  query StoreReleaseSettings {
-    storeReleaseSettings {
+  query StoreReleaseSettings($app: AppBuildApp) {
+    storeReleaseSettings(app: $app) {
       notify_enabled
       slack_channel
       mail_to
@@ -185,8 +188,8 @@ export const STORE_RELEASE_SETTINGS = gql`
 `;
 
 export const UPDATE_STORE_RELEASE_SETTINGS = gql`
-  mutation UpdateStoreReleaseSettings($input: UpdateStoreReleaseSettingsInput!) {
-    updateStoreReleaseSettings(input: $input) {
+  mutation UpdateStoreReleaseSettings($input: UpdateStoreReleaseSettingsInput!, $app: AppBuildApp) {
+    updateStoreReleaseSettings(input: $input, app: $app) {
       notify_enabled
       slack_channel
       mail_to
@@ -217,8 +220,8 @@ export const RESOLVE_STORE_ISSUE = gql`
 `;
 
 export const SUBMIT_LATEST_BUILD_TO_STORE = gql`
-  mutation SubmitLatestBuildToStore($store: ReleaseStore!) {
-    submitLatestBuildToStore(store: $store) {
+  mutation SubmitLatestBuildToStore($store: ReleaseStore!, $app: AppBuildApp, $confirm: ReleaseConfirmationInput) {
+    submitLatestBuildToStore(store: $store, app: $app, confirm: $confirm) {
       id
       build_no
       version

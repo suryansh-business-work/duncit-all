@@ -153,7 +153,7 @@ export const AI_ASK_DUNCIT_BUNDLE: NestedCatalogue = {
         subtitle: 'The models Ask Duncit runs on and its limits. Role-wise models are set in the Control Center.',
         section: 'Models and limits',
         defaultModel: 'Chat model',
-        defaultModelHint: 'OpenAI (gpt-…) or Gemini (gemini-…) — it must stream and call tools.',
+        defaultModelHint: 'Answers members. A Gemini model can be typed. It must stream and call tools.',
         evaluatorModel: 'Answer-check model',
         evaluatorModelHint: 'Scores each answer and spots off-topic questions.',
         transcriptionModel: 'Voice-to-text model',

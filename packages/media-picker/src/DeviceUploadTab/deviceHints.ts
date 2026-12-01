@@ -23,16 +23,16 @@ export function dropHints(
     // A picker with its own rules states those, and not where the file is kept:
     // a feature may keep its videos somewhere other than ImageKit.
     if (rules) {
-      const caps = withVideoRules(
-        { maxVideoMb: videoMb, allowedVideoFormats: settings?.allowed_video_formats },
+      const { allowedVideoFormats } = withVideoRules(
+        { allowedVideoFormats: settings?.allowed_video_formats },
         rules,
       );
       return {
         label: t('media.device.chooseVideo'),
         hint: t('media.device.hintVideoRules', {
           vars: {
-            formats: (caps.allowedVideoFormats ?? []).join(', ').toUpperCase(),
-            mb: caps.maxVideoMb ?? videoMb,
+            formats: (allowedVideoFormats ?? []).join(', ').toUpperCase(),
+            mb: Math.min(videoMb, rules.maxMb ?? videoMb),
           },
         }),
       };

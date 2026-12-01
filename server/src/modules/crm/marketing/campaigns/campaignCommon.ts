@@ -42,6 +42,9 @@ export interface CampaignCheck {
 export interface CampaignCommon {
   description: string;
   exclude_list_ids: Types.ObjectId[];
+  /** People taken out of the audience by hand, and put back over the reason that left them out (campaignByHand.ts). */
+  removed_people?: string[];
+  forced_people?: string[];
   audience_snapshot: AudienceSnapshot | null;
   check: CampaignCheck | null;
   utm: CampaignUtm | null;
@@ -89,6 +92,8 @@ const count = { type: Number, default: 0, min: 0 };
 export const campaignCommonFields = {
   description: { type: String, default: '', trim: true, maxlength: 600 },
   exclude_list_ids: { type: [Schema.Types.ObjectId], default: [] },
+  removed_people: { type: [String], default: [] },
+  forced_people: { type: [String], default: [] },
   audience_snapshot: { type: Schema.Types.Mixed, default: null },
   check: { type: checkSchema, default: null },
   utm: { type: utmSchema, default: null },

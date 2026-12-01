@@ -54,6 +54,7 @@ export const SKIP_REASONS = [
   'ACCOUNT_INACTIVE',
   'NO_DEVICE',
   'EXCLUDED',
+  'REMOVED',
   'CANCELLED',
 ] as const;
 export type SkipReason = (typeof SKIP_REASONS)[number];

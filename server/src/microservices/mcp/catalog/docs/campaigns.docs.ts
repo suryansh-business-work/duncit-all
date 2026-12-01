@@ -1,3 +1,4 @@
+import { AUDIENCE_PEOPLE_TABLE } from '@modules/crm/marketing/campaigns/campaignAudiencePeople';
 import { CAMPAIGN_LIMITS as LIMITS, SETTING_RANGES } from '@modules/crm/marketing/campaigns/campaign.limits';
 import { CAMPAIGN_TABLE } from '@modules/crm/marketing/campaigns/campaignStore';
 import { EMAIL_RECIPIENTS_TABLE } from '@modules/crm/marketing/campaigns/email/email.store';
@@ -18,6 +19,12 @@ const iso = (what: string) => `${what}, as an ISO instant with its offset (2026-
 export const audienceArgs = (path: string, what: string): Record<string, string | ArgDoc> => ({
   [path]: what,
   [`${path}.exclude_list_ids`]: { text: `Saved audiences whose people are left out, at most ${LIMITS.excludedLists}. Ids from marketing_audience_lists_table.` },
+  [`${path}.removed`]: {
+    text: `People the user took out of this audience, at most ${LIMITS.byHand}: their keys from marketing_campaign_audience_people. Only people the user named. A save keeps exactly the keys it is given, so send the ones already there again.`,
+  },
+  [`${path}.forced`]: {
+    text: `People the user wants added over the reason that left them out, at most ${LIMITS.byHand}: their keys from marketing_campaign_audience_people, where can_force is true. Tell the user first that nothing says it gets to them, and add somebody only on a yes. Whoever asked not to be contacted stays left out whatever is sent here. A save keeps exactly the keys it is given.`,
+  },
   [`${path}.list_id`]: 'For LIST: the id of a saved audience, from marketing_audience_lists_table. Ask the user which; never pick one for them.',
   [`${path}.numbers[].name`]: "The person's name.",
   [`${path}.numbers[].extension`]: 'The country code, digits only: 91 for India.',
@@ -71,6 +78,20 @@ export const CAMPAIGN_DOCS: FieldDocs = {
       'template_params': "WHATSAPP: the template's values in order, so people with an empty variable are named. One with a fallback, as {{first_name|there}}, leaves nobody out; fallbacks counts who gets one.",
       include_unnamed: 'WHATSAPP: whether people with no name on record get it too, as the campaign will be saved. named and unnamed say how many of the people reached have a name and have none; variables says how many have each variable.',
       campaign_id: 'A saved campaign being changed: its own earlier messages are not counted against its people.',
+    },
+  },
+  'QUERY:campaignAudiencePeople': {
+    summary:
+      "Marketing: the people behind marketing_campaign_audience_check, a page at a time, before anything is sent: whoever the channel reaches, or whoever it leaves out and why. A lead's address is masked unless the person may read the CRM. Nothing is changed or sent.",
+    args: {
+      channel: 'EMAIL, WHATSAPP, NOTIFICATION, POPUP or STATUS.',
+      ...audienceArgs('audience', 'The audience, exactly as it was checked.'),
+      part: 'REACHED for whoever gets it, LEFT_OUT for whoever does not. key is what removed and forced of an audience name a person by; can_force says whether they may be added over the reason they are left out.',
+      devices: 'NOTIFICATION, POPUP and STATUS: as it was checked.',
+      template_params: 'WHATSAPP: as it was checked.',
+      include_unnamed: 'WHATSAPP: as it was checked.',
+      campaign_id: 'As it was checked.',
+      query: tableText(AUDIENCE_PEOPLE_TABLE, 'the name, and the address for a person who may read it'),
     },
   },
   'QUERY:campaignsTable': {

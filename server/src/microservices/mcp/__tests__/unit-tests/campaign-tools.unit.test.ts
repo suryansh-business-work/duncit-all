@@ -43,6 +43,7 @@ describe('every operation of campaigns', () => {
         'acknowledgeSocialCampaignDeletions',
         'applyObservedWhatsappRates',
         'campaignAudienceCheck',
+        'campaignAudiencePeople',
         'campaignDashboard',
         'campaignDetail',
         'campaignRecipient',
@@ -124,7 +125,7 @@ describe('a yes first', () => {
 
   it('stopping one, reading, and making a list of people wait for nobody', () => {
     for (const field of ['pauseCampaign', 'syncWhatsappCampaign', 'refreshSocialCampaignInsights', 'acknowledgeSocialCampaignDeletions', 'createAudienceFromCampaign']) expect(needsConfirmation('MUTATION', field)).toBe(false);
-    for (const field of ['campaignDetail', 'whatsappWallet', 'campaignAudienceCheck']) expect(needsConfirmation('QUERY', field)).toBe(false);
+    for (const field of ['campaignDetail', 'whatsappWallet', 'campaignAudienceCheck', 'campaignAudiencePeople']) expect(needsConfirmation('QUERY', field)).toBe(false);
     expect([riskOf('MUTATION', 'cancelCampaign'), riskOf('MUTATION', 'deleteCampaign'), riskOf('MUTATION', 'pauseCampaign')]).toEqual(['DESTRUCTIVE', 'DESTRUCTIVE', 'WRITE']);
   });
 });

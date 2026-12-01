@@ -523,6 +523,7 @@ limits the server checks (`campaign.limits.ts`).
 | Tool | Field | Notes |
 | --- | --- | --- |
 | `marketing_campaign_audience_check` | `campaignAudienceCheck` | Who a channel reaches in an audience, who it leaves out and why, before anything is sent. |
+| `marketing_campaign_audience_people` | `campaignAudiencePeople` | The same, person by person. `removed` and `forced` of an audience take people out or add them over a reason; somebody who asked not to be contacted is never added. |
 | `marketing_save_email_campaign`, `marketing_preview_email_campaign`, `marketing_email_campaign_variables`, `marketing_send_email_campaign_test` | `saveEmailCampaign`, `previewEmailCampaign`, `emailCampaignVariables`, `sendEmailCampaignTest` | MJML, rich text or plain text. Saving and the test are confirmed. |
 | `marketing_save_whatsapp_campaign`, `marketing_whatsapp_estimate`, `marketing_whatsapp_wallet`, `marketing_send_whatsapp_campaign_test`, `marketing_sync_whatsapp_campaign` | `saveWhatsappCampaign`, `whatsappEstimate`, `whatsappWallet`, `sendWhatsappCampaignTest`, `syncWhatsappCampaign` | On a live AiSensy campaign whose template Meta approved; never started when the wallet cannot pay for it and the settings say so. |
 | `marketing_whatsapp_rates`, `marketing_whatsapp_observed_rates`, `marketing_update_whatsapp_rates`, `marketing_apply_observed_whatsapp_rates` | `whatsappRates`, `whatsappObservedRates`, `updateWhatsappRates`, `applyObservedWhatsappRates` | What messages cost; changing it is confirmed. |

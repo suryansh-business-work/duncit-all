@@ -109,6 +109,7 @@ export const CAMPAIGN_HISTORY_BUNDLE: NestedCatalogue = {
       accountInactive: 'Their account is not active',
       noDevice: 'Uses none of the chosen devices',
       excluded: 'In a list this campaign leaves out',
+      removed: 'Taken out of this campaign by hand',
       cancelled: 'The campaign was cancelled before their turn',
     },
     event: {

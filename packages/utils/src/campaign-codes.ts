@@ -106,6 +106,7 @@ const REASON_KEYS = {
   ACCOUNT_INACTIVE: 'campaignHistory.reason.accountInactive',
   NO_DEVICE: 'campaignHistory.reason.noDevice',
   EXCLUDED: 'campaignHistory.reason.excluded',
+  REMOVED: 'campaignHistory.reason.removed',
   CANCELLED: 'campaignHistory.reason.cancelled',
 } as const;
 export type CampaignSkipReason = keyof typeof REASON_KEYS;

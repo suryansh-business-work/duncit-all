@@ -56,6 +56,8 @@ export async function scheduleNextInSeries(doc: WaCampaignDoc) {
     audience_list_id: doc.audience_list_id,
     audience_snapshot: doc.audience_snapshot,
     exclude_list_ids: doc.exclude_list_ids,
+    removed_people: doc.removed_people,
+    forced_people: doc.forced_people,
     ignore_quiet: doc.ignore_quiet,
     utm: doc.utm,
     user_ids: doc.user_ids,

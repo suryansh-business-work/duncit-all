@@ -6150,6 +6150,8 @@ export type CampaignAudienceCheck = {
   checked_at: Scalars['String']['output'];
   /** WhatsApp: how many of them get a fallback for something they have nothing for. */
   fallbacks: Scalars['Int']['output'];
+  /** Of them, how many were put back by hand. Nothing says that it gets to them. */
+  forced: Scalars['Int']['output'];
   /** Email and WhatsApp: how many of the people reached lack an address or number of their own, and are reached on one the contact mapping found, by where it was. */
   found: Array<FoundContactSourceCount>;
   list_id?: Maybe<Scalars['ID']['output']>;
@@ -6179,13 +6181,19 @@ export type CampaignAudienceCheck = {
 export type CampaignAudienceChoice = {
   __typename?: 'CampaignAudienceChoice';
   exclude_list_ids: Array<Scalars['ID']['output']>;
+  /** People put back by hand, by key. */
+  forced: Array<Scalars['ID']['output']>;
   kind: CampaignAudienceKind;
   list_id?: Maybe<Scalars['ID']['output']>;
+  /** People taken out by hand, by key. */
+  removed: Array<Scalars['ID']['output']>;
 };
 
 export type CampaignAudienceInput = {
   /** Saved audiences whose people are left out, at most 20. */
   exclude_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** People put back by hand over the reason that left them out, by key, at most 1000. Whoever asked not to be written to, or has nothing to be written to on, stays left out. */
+  forced?: InputMaybe<Array<Scalars['ID']['input']>>;
   kind: CampaignAudienceKind;
   /** For LIST: the saved audience. */
   list_id?: InputMaybe<Scalars['ID']['input']>;
@@ -6193,6 +6201,8 @@ export type CampaignAudienceInput = {
   numbers?: InputMaybe<Array<CampaignContactInput>>;
   /** For PEOPLE: the accounts. */
   people?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** People taken out by hand: their keys from campaignAudiencePeople, at most 1000. */
+  removed?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
 export type CampaignAudienceKind =
@@ -6208,6 +6218,40 @@ export type CampaignAudienceKind =
   | 'PEOPLE'
   /** Everybody subscribed to the newsletter. */
   | 'SUBSCRIBERS';
+
+/** Which people of an audience are asked for. */
+export type CampaignAudiencePart =
+  /** Whoever it leaves out. */
+  | 'LEFT_OUT'
+  /** Whoever the campaign will reach. */
+  | 'REACHED';
+
+export type CampaignAudiencePeoplePage = {
+  __typename?: 'CampaignAudiencePeoplePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CampaignAudiencePerson>;
+  total: Scalars['Int']['output'];
+};
+
+/** One person of an audience, before anything is sent. A lead's address is masked unless the viewer may read the CRM. */
+export type CampaignAudiencePerson = {
+  __typename?: 'CampaignAudiencePerson';
+  /** Where they are written to; empty for an app campaign. */
+  address: Scalars['String']['output'];
+  /** Left out for a reason they may be put back over, with no promise that it gets to them. */
+  can_force: Scalars['Boolean']['output'];
+  /** Put back by hand. */
+  forced: Scalars['Boolean']['output'];
+  /** This row of this answer. */
+  id: Scalars['ID']['output'];
+  /** What removed and forced name them by. Empty for somebody who cannot be picked by hand. */
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  person_type: CampaignPersonType;
+  /** Why they are left out; null for somebody it reaches. */
+  reason?: Maybe<CampaignSkipReason>;
+};
 
 /** The audience as it was when the campaign launched, filters and all. */
 export type CampaignAudienceSnapshot = {
@@ -6619,6 +6663,8 @@ export type CampaignSkipReason =
   | 'OPTED_OUT'
   /** Already had as many campaign emails as the settings allow. */
   | 'RECENTLY_MESSAGED'
+  /** Taken out of this campaign by hand. */
+  | 'REMOVED'
   /** Already had this week's marketing messages. */
   | 'WEEKLY_CAP';
 
@@ -44404,6 +44450,8 @@ export type Query = {
   bulkDeletableTables: Array<Scalars['String']['output']>;
   /** What a channel makes of an audience before anything is sent: how many it reaches, how many it leaves out and why. */
   campaignAudienceCheck: CampaignAudienceCheck;
+  /** One page of the people a channel reaches in an audience, or leaves out and why, before anything is sent: the check's own answer, person by person. */
+  campaignAudiencePeople: CampaignAudiencePeoplePage;
   /** What campaigns did between two ISO times, against the same length of time before, and what needs somebody now. */
   campaignDashboard: CampaignDashboard;
   /** One campaign in full: its audience as it was, its links, when and on what it was opened, and its content. */
@@ -47741,6 +47789,18 @@ export type QueryCampaignAudienceCheckArgs = {
   channel: CampaignChannel;
   devices?: InputMaybe<Array<CampaignDevice>>;
   include_unnamed?: InputMaybe<Scalars['Boolean']['input']>;
+  template_params?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type QueryCampaignAudiencePeopleArgs = {
+  audience: CampaignAudienceInput;
+  campaign_id?: InputMaybe<Scalars['ID']['input']>;
+  channel: CampaignChannel;
+  devices?: InputMaybe<Array<CampaignDevice>>;
+  include_unnamed?: InputMaybe<Scalars['Boolean']['input']>;
+  part: CampaignAudiencePart;
+  query?: InputMaybe<TableQueryInput>;
   template_params?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 

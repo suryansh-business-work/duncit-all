@@ -7,6 +7,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { readsContacts } from '../crmAudience/crmAudience.access';
 import type { AudienceLeadType } from '../crmAudience/crmAudience.types';
 import { CAMPAIGN_ROLES, CAMPAIGN_SETTINGS_ROLES, SOCIAL_CAMPAIGN_ROLES, WHATSAPP_CAMPAIGN_ROLES, requireCampaign, requireChannel, requireLists, requireRecipients, visibleChannels } from './campaign.access';
+import { audiencePeople, type AudiencePart } from './campaignAudiencePeople';
 import { checkAudience, type CheckInput } from './campaignCheck';
 import { campaignDashboard } from './campaignDashboard';
 import { accountKeys, leadKeys, personCampaignEvents, personCampaignSummary, personCampaigns, personEvents } from './campaignHistory';
@@ -65,6 +66,12 @@ async function act(ctx: GraphQLContext, { channel, id }: Ref, action: CampaignAc
 
 const ownerOf = async (user: AuthUser) => ({ id: user.id, name: (await accountNames([user.id])).get(user.id) || user.email || user.id });
 
+/** An audience is looked into by a seat that may send to it. */
+async function requireAudience(ctx: GraphQLContext, { channel, audience }: CheckInput): Promise<void> {
+  requireChannel(ctx, channel);
+  await requireLists(ctx, channel, [audience.list_id, ...(audience.exclude_list_ids ?? [])]);
+}
+
 export const campaignResolvers = {
   PersonCampaign: {
     // Read only when a row is opened.
@@ -72,9 +79,12 @@ export const campaignResolvers = {
   },
   Query: {
     campaignAudienceCheck: async (_p: unknown, args: CheckInput, ctx: GraphQLContext) => {
-      requireChannel(ctx, args.channel);
-      await requireLists(ctx, args.channel, [args.audience.list_id, ...(args.audience.exclude_list_ids ?? [])]);
+      await requireAudience(ctx, args);
       return checkAudience(args);
+    },
+    campaignAudiencePeople: async (_p: unknown, { part, query, ...args }: CheckInput & { part: AudiencePart; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      await requireAudience(ctx, args);
+      return audiencePeople(args, part, query, !readsContacts(ctx));
     },
     campaignsTable: (_p: unknown, args: { channels?: CampaignChannel[] | null; list_id?: string | null; query?: TableQueryInput | null }, ctx: GraphQLContext) =>
       campaignsTable(visibleChannels(ctx, args.channels), args.query, args.list_id),

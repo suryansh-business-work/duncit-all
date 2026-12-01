@@ -11,6 +11,7 @@ import { asAccount, fillParams } from '../../waCampaign.recipients';
 import { scheduleNextInSeries, seriesSeen, SERIES_SEEN_REASON } from '../../waCampaign.series';
 import { resolveCampaign } from '../../waCampaign.template';
 import { CAPPED_REASON, marketingWeeklyCap } from '../../waMarketingCap';
+import { byHandOf } from '../campaignByHand';
 import { asEngine, INTERRUPTED, refreshCounts, type Delivery, type Gate } from '../campaignEngine';
 import { accountsByIds, exclusionOf, leadsAsPeople, peopleOf, type CampaignAudience, type CampaignPerson } from '../campaignPeople';
 import { campaignSettings } from '../campaignSettings.service';
@@ -45,7 +46,7 @@ export const audienceOf = (doc: AimedAt): CampaignAudience => ({
 
 async function planFor(doc: WaCampaignDoc, people: readonly CampaignPerson[]): Promise<ReachPlan> {
   const [isExcluded, cap, seen] = await Promise.all([exclusionOf(doc.exclude_list_ids.map(String)), marketingWeeklyCap(), seriesSeen(doc)]);
-  return whatsappPlan(people, { isExcluded, cap, seen, params: doc.template_params, includeUnnamed: doc.include_unnamed });
+  return whatsappPlan(people, { isExcluded, byHand: byHandOf(doc), cap, seen, params: doc.template_params, includeUnnamed: doc.include_unnamed });
 }
 
 /** Who a campaign reaches right now. */
@@ -64,6 +65,7 @@ const REASON: Readonly<Partial<Record<SkipReason, string>>> = {
   EARLIER_RUN: SERIES_SEEN_REASON,
   ACCOUNT_INACTIVE: 'The account is not active',
   EXCLUDED: 'In a list this campaign leaves out',
+  REMOVED: 'Taken out of this campaign by hand',
   CANCELLED: 'The campaign was cancelled before their turn',
 };
 

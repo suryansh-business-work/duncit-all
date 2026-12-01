@@ -5,7 +5,7 @@ import { toMedia } from '@modules/platform/aisensy/aisensy.service';
 import { WaCampaignModel, type WaCampaignAudience, type WaCampaignButton, type WaCampaignDoc } from '../../waCampaign.model';
 import { assertKnownTokens, withoutTokens } from '../../waCampaign.recipients';
 import { resolveCampaign, sendExtras, type ResolvedCampaign } from '../../waCampaign.template';
-import { audienceSnapshot, cleanAudience, type AudienceInput, type CleanAudience } from '../campaignAudience';
+import { audienceSnapshot, cleanAudience, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
 import { campaignSettings } from '../campaignSettings.service';
 import { utmFor } from '../campaignUtm';
 import { CAMPAIGN_LIMITS, WHATSAPP_LIMITS } from '../campaign.limits';
@@ -65,10 +65,11 @@ const STORED: Readonly<Partial<Record<CampaignAudienceKind, WaCampaignAudience>>
 };
 
 /** The stored audience as the campaign screens name it. */
-export const whatsappAudience = (doc: Pick<WaCampaignDoc, 'audience' | 'audience_list_id' | 'exclude_list_ids'>): CleanAudience => ({
+export const whatsappAudience = (doc: Pick<WaCampaignDoc, 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'removed_people' | 'forced_people'>): CleanAudience => ({
   kind: KIND[doc.audience],
   list_id: doc.audience_list_id ? String(doc.audience_list_id) : null,
   exclude_list_ids: doc.exclude_list_ids.map(String),
+  ...keptByHand(doc),
 });
 
 /** The first thing wrong with what was typed, said about its field. */
@@ -108,6 +109,7 @@ function toFields(input: WhatsappCampaignInput) {
     audience: STORED[audience.kind],
     audience_list_id: audience.list_id,
     exclude_list_ids: audience.exclude_list_ids,
+    ...handPickedOf(audience),
     user_ids: audience.kind === 'PEOPLE' ? (input.audience?.people ?? []) : [],
     contacts: audience.kind === 'NUMBERS' ? (input.audience?.numbers ?? []) : [],
   };

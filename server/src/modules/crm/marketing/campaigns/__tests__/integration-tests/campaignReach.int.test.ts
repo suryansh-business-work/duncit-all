@@ -327,6 +327,7 @@ describe('the audience check', () => {
       list_mode: 'LIVE',
       total: 2,
       reachable: 1,
+      forced: 0,
       skips: [{ reason: 'NO_EMAIL', count: 1 }],
       found: [],
       accounts: 0,
@@ -406,8 +407,8 @@ describe('an audience a campaign is given', () => {
 
   it('keeps what it needs', () => {
     const other = String(new Types.ObjectId());
-    expect(clean({ kind: 'LIST', list_id: ID, exclude_list_ids: [other, other, ID] })).toEqual({ kind: 'LIST', list_id: ID, exclude_list_ids: [other] });
-    expect(clean({ kind: 'ALL_USERS', list_id: ID })).toEqual({ kind: 'ALL_USERS', list_id: null, exclude_list_ids: [] });
+    expect(clean({ kind: 'LIST', list_id: ID, exclude_list_ids: [other, other, ID] })).toEqual({ kind: 'LIST', list_id: ID, exclude_list_ids: [other], removed: [], forced: [] });
+    expect(clean({ kind: 'ALL_USERS', list_id: ID })).toEqual({ kind: 'ALL_USERS', list_id: null, exclude_list_ids: [], removed: [], forced: [] });
   });
 
   it.each([
@@ -427,7 +428,7 @@ describe('an audience a campaign is given', () => {
   it('is kept as it was, filters and all', async () => {
     const crm = await leadList([['VENUE_LEAD'], [{ field: 'city', op: 'in', values: ['Pune'] }]], 'Pune venues');
     const out = await memberList('Goa', 'Goa people');
-    expect(await audienceSnapshot({ kind: 'LIST', list_id: crm.id, exclude_list_ids: [out.id, ID] })).toEqual({
+    expect(await audienceSnapshot({ list_id: crm.id, exclude_list_ids: [out.id, ID] })).toEqual({
       list_id: crm.id,
       name: 'Pune venues',
       kind: 'CRM',
@@ -439,16 +440,16 @@ describe('an audience a campaign is given', () => {
       crm_groups: [{ match: 'ALL', rules: [{ field: 'city', op: 'in', value: null, values: ['Pune'] }] }],
       excluded: [{ list_id: out.id, name: 'Goa people' }],
     });
-    expect(await audienceSnapshot({ kind: 'LIST', list_id: out.id, exclude_list_ids: [] })).toMatchObject({ kind: 'IN_APP', filters: [{ field: 'city', op: 'eq', value: 'Goa', values: [] }], crm_groups: [] });
-    expect(await audienceSnapshot({ kind: 'ALL_USERS', list_id: null, exclude_list_ids: [] })).toMatchObject({ list_id: null, name: '', kind: null, excluded: [] });
-    await expect(audienceSnapshot({ kind: 'LIST', list_id: ID, exclude_list_ids: [] })).rejects.toMatchObject({ extensions: { code: 'NOT_FOUND' } });
+    expect(await audienceSnapshot({ list_id: out.id, exclude_list_ids: [] })).toMatchObject({ kind: 'IN_APP', filters: [{ field: 'city', op: 'eq', value: 'Goa', values: [] }], crm_groups: [] });
+    expect(await audienceSnapshot({ list_id: null, exclude_list_ids: [] })).toMatchObject({ list_id: null, name: '', kind: null, excluded: [] });
+    await expect(audienceSnapshot({ list_id: ID, exclude_list_ids: [] })).rejects.toMatchObject({ extensions: { code: 'NOT_FOUND' } });
   });
 
   it('of a list stored before most of what it keeps existed reads as it would be used', async () => {
     const { insertedId } = await AudienceListModel.collection.insertOne({ name: 'Old list', owner: 'Asha' } as never);
     const now = new Date();
     await AudienceListModel.collection.updateOne({ _id: insertedId }, { $set: { kind: null, mode: null, lead_types: null, search: null, filters: null, crm_match: null, crm_groups: null, updated_at: now } });
-    expect(await audienceSnapshot({ kind: 'LIST', list_id: String(insertedId), exclude_list_ids: [] })).toEqual({
+    expect(await audienceSnapshot({ list_id: String(insertedId), exclude_list_ids: [] })).toEqual({
       list_id: String(insertedId),
       name: 'Old list',
       kind: 'IN_APP',
@@ -461,7 +462,7 @@ describe('an audience a campaign is given', () => {
       excluded: [],
     });
     await AudienceListModel.collection.updateOne({ _id: insertedId }, { $set: { filters: [{ field: 'city', op: 'is_set' }] } });
-    expect((await audienceSnapshot({ kind: 'LIST', list_id: String(insertedId), exclude_list_ids: [] })).filters).toEqual([{ field: 'city', op: 'is_set', value: null, values: [] }]);
+    expect((await audienceSnapshot({ list_id: String(insertedId), exclude_list_ids: [] })).filters).toEqual([{ field: 'city', op: 'is_set', value: null, values: [] }]);
   });
 
   it('draws on leads when any list it names does', async () => {

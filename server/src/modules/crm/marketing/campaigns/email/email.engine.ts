@@ -10,6 +10,7 @@ import { EmailCampaignRecipientModel, type EmailCampaignRecipientDoc } from '../
 import { MarketingCampaignModel, type IMarketingCampaign, type MarketingCampaignAudience } from '../../marketing.model';
 import { instrumentCampaignHtml } from '../../tracking.service';
 import { asEngine, type Delivery } from '../campaignEngine';
+import { byHandOf } from '../campaignByHand';
 import { exclusionOf, peopleOf, type CampaignAudience } from '../campaignPeople';
 import { campaignSettings } from '../campaignSettings.service';
 import { emailPlan } from '../reach/email.reach';
@@ -36,13 +37,13 @@ export const audienceOf = (doc: Pick<IMarketingCampaign, 'audience' | 'audience_
 });
 
 /** Who a campaign reaches right now. */
-export async function planEmail(doc: Pick<IMarketingCampaign, 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'campaign_id'>) {
+export async function planEmail(doc: Pick<IMarketingCampaign, 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'removed_people' | 'forced_people' | 'campaign_id'>) {
   const [people, isExcluded, settings] = await Promise.all([
     peopleOf(audienceOf(doc)),
     exclusionOf(doc.exclude_list_ids.map(String)),
     campaignSettings(),
   ]);
-  return emailPlan(people, { isExcluded, settings, campaign_id: doc.campaign_id });
+  return emailPlan(people, { isExcluded, byHand: byHandOf(doc), settings, campaign_id: doc.campaign_id });
 }
 
 /** The links and images of a tracked campaign, as one recipient's own. */

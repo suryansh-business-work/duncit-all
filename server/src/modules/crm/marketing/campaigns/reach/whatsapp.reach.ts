@@ -4,12 +4,14 @@ import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { isWhatsappDestination } from '@utils/phone';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
 import { asAccount, CAMPAIGN_VARIABLES, fillParams } from '../../waCampaign.recipients';
+import { NOBODY_BY_HAND, standing, type ByHand } from '../campaignByHand';
 import type { CampaignPerson, IsExcluded } from '../campaignPeople';
 import { DAY_MS, type SkipReason } from '../campaign.types';
-import { askInChunks, skipped, type Planned, type ReachPlan, type Skipped } from './reach.types';
+import { askInChunks, heldBy, skipped, type Planned, type ReachPlan, type Skipped } from './reach.types';
 
 export interface WhatsappReachOptions {
   isExcluded: IsExcluded;
+  byHand?: ByHand;
   /** The template's variables, as the campaign fills them; somebody with nothing to fill one with is left out. */
   params?: readonly string[];
   /** People with no name on record get it too, filed under their number. */
@@ -32,18 +34,23 @@ export function paramsFor(person: CampaignPerson, raw: readonly string[]): strin
 function numberProblem(person: CampaignPerson): SkipReason | null {
   if (!person.active) return 'ACCOUNT_INACTIVE';
   if (!person.has_number) return 'NO_NUMBER';
-  if (!person.whatsapp || !isWhatsappDestination(person.whatsapp)) return 'INVALID_NUMBER';
-  if (person.consent?.number_status === 'NOT_ON_WHATSAPP') return 'NOT_ON_WHATSAPP';
-  return person.consent?.do_not_campaign || person.consent?.opted_out_at ? 'DO_NOT_CAMPAIGN' : null;
+  return !person.whatsapp || !isWhatsappDestination(person.whatsapp) ? 'INVALID_NUMBER' : null;
 }
 
 /** Why this person is left out, going by what is on their record. */
-function recordProblem(person: CampaignPerson, { isExcluded, includeUnnamed }: WhatsappReachOptions): SkipReason | null {
-  if (isExcluded(person)) return 'EXCLUDED';
-  const problem = numberProblem(person);
-  if (problem) return problem;
+function recordProblem(person: CampaignPerson, { isExcluded, includeUnnamed }: WhatsappReachOptions, { isRemoved, isForced }: ByHand): SkipReason | null {
+  if (isRemoved(person)) return 'REMOVED';
+  const { consent } = person;
   // AiSensy files every message under a name. Where the campaign says so, whoever has none is filed under their number.
-  return includeUnnamed || person.whatsapp_name || person.name ? null : 'NO_NAME';
+  const named = includeUnnamed || person.whatsapp_name || person.name;
+  const reasons = [
+    isExcluded(person) && 'EXCLUDED',
+    numberProblem(person),
+    consent?.number_status === 'NOT_ON_WHATSAPP' && 'NOT_ON_WHATSAPP',
+    Boolean(consent?.do_not_campaign || consent?.opted_out_at) && 'DO_NOT_CAMPAIGN',
+    !named && 'NO_NAME',
+  ] as const;
+  return standing(reasons, isForced(person));
 }
 
 async function optedOut(numbers: readonly string[]): Promise<Set<string>> {
@@ -89,23 +96,28 @@ async function capped(numbers: readonly string[], cap: number): Promise<Set<stri
 
 /** Who a WhatsApp campaign to these people reaches: one message per number. */
 export async function whatsappPlan(people: readonly CampaignPerson[], options: WhatsappReachOptions): Promise<ReachPlan> {
+  const byHand = options.byHand ?? NOBODY_BY_HAND;
+  const held = heldBy(people, byHand.isRemoved, (person) => person.whatsapp);
   const skip: Skipped[] = [];
   const wanted = new Map<string, Planned>();
   for (const person of people) {
-    const problem = recordProblem(person, options);
+    const problem = recordProblem(person, options, byHand);
     const planned = { person, address: person.whatsapp, name: person.whatsapp_name || person.name };
     if (problem) skip.push({ ...planned, reason: problem });
-    else if (wanted.has(person.whatsapp)) skip.push({ ...planned, reason: 'DUPLICATE' });
+    else if (wanted.has(person.whatsapp) || held.has(person.whatsapp)) skip.push({ ...planned, reason: 'DUPLICATE' });
     else wanted.set(person.whatsapp, planned);
   }
   const numbers = [...wanted.keys()];
   const [out, stopped, over] = await Promise.all([optedOut(numbers), stoppedNumbers(numbers), capped(numbers, options.cap)]);
   const leftOut = ({ person, address }: Planned): SkipReason | null => {
-    if (out.has(address)) return 'OPTED_OUT';
-    if (stopped.has(address)) return 'DO_NOT_CAMPAIGN';
-    if (options.seen?.has(address)) return 'EARLIER_RUN';
-    if (over.has(address)) return 'WEEKLY_CAP';
-    return options.params && !paramsFor(person, options.params) ? 'MISSING_VARIABLE' : null;
+    const reasons = [
+      out.has(address) && 'OPTED_OUT',
+      stopped.has(address) && 'DO_NOT_CAMPAIGN',
+      options.seen?.has(address) && 'EARLIER_RUN',
+      over.has(address) && 'WEEKLY_CAP',
+      options.params && !paramsFor(person, options.params) && 'MISSING_VARIABLE',
+    ] as const;
+    return standing(reasons, byHand.isForced(person));
   };
   const send: Planned[] = [];
   for (const planned of wanted.values()) {

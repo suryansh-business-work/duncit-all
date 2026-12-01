@@ -171,6 +171,18 @@ describe('the reel', () => {
     await waitFor(() => expect(asked.at(-1)).toMatchObject({ page: 2, focus: null }));
   });
 
+  it('keeps the videos it has when the next page cannot be read, and stops asking', async () => {
+    const asked: Record<string, unknown>[] = [];
+    const first = { ...feedMock(three(), asked, true), maxUsageCount: 1 };
+    renderLearnings([first, feedErrorMock(), topicsMock(), optionsMock()]);
+    await screen.findByTestId('learnings-feed');
+    scrollTo(1);
+    await waitFor(() => expect(screen.queryByLabelText('Loading more learnings')).toBeNull());
+    scrollTo(2);
+    expect(screen.getAllByTestId(/^learning-card-/)).toHaveLength(3);
+    expect(screen.queryByTestId('learnings-error')).toBeNull();
+  });
+
   it('ignores a scroll before the list has a height', async () => {
     renderLearnings(page(three()));
     fireEvent.scroll(await screen.findByTestId('learnings-feed'));

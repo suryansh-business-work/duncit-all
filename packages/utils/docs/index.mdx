@@ -2595,7 +2595,7 @@ falls back to the plain `podMapLink` search when it has none.
 | Export | Signature | Meaning |
 | --- | --- | --- |
 | `SHARE_LINK_MUTATION` | `string` | The `shareLink(target, ref)` document, parsed by each surface's own client. |
-| `ShareLinkTarget` | `'POD' \| 'POD_LOCATION' \| 'POD_FEEDBACK' \| 'POD_MEDIA' \| 'CLUB' \| 'PROFILE' \| 'POST' \| 'POD_IDEA' \| 'GIFT_CARD' \| 'REFERRAL'` | Mirrors the server enum. Each one has its own campaign. |
+| `ShareLinkTarget` | `'POD' \| 'POD_LOCATION' \| 'POD_FEEDBACK' \| 'POD_MEDIA' \| 'CLUB' \| 'PROFILE' \| 'POST' \| 'POD_IDEA' \| 'GIFT_CARD' \| 'REFERRAL' \| 'VENUE_PAGE' \| 'VENUE_MENU' \| 'HOST_PAGE' \| 'TUTORIAL'` | Mirrors the server enum. Each one has its own campaign. |
 | `trackedShareUrl` | `(fetcher, target, ref, plainUrl) => Promise<string>` | The link to hand out; `plainUrl` when it cannot be minted. |
 | `trackedPodShareLinks` | `(resolve, podId, plainUrl, plainMapUrl) => Promise<PodShareLinks>` | The pod link and its venue map link together. |
 | `clearShareLinkCache` | `() => void` | Drops the session cache — sign-out and tests. |

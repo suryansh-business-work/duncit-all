@@ -30,17 +30,18 @@ const handlers = () => ({
 function setup(
   over: Partial<Parameters<typeof tutorialItem>[0]> = {},
   options = DEFAULT_TUTORIAL_OPTIONS,
+  look: { topicLabel?: string; soundOn?: boolean } = {},
 ) {
   const on = handlers();
   renderWithProviders(
     <TutorialReel
       item={tutorialItem(over)}
       options={options}
-      topicLabel="Joining pods"
+      topicLabel={look.topicLabel ?? 'Joining pods'}
       width={390}
       height={600}
       isActive
-      soundOn={false}
+      soundOn={look.soundOn ?? false}
       {...on}
     />,
   );
@@ -127,6 +128,17 @@ describe('the actions', () => {
         (fn) => fn.mock.calls.length,
       ),
     ).toEqual([1, 1, 1, 1, 1]);
+  });
+
+  it('say what the next tap does', () => {
+    setup({ liked_by_me: true }, DEFAULT_TUTORIAL_OPTIONS, { soundOn: true, topicLabel: '' });
+    expect(screen.getByTestId('tutorial-like-t1')).toHaveProp(
+      'aria-label',
+      'Remove like, Likes: 4',
+    );
+    expect(screen.getByTestId('tutorial-like-t1')).toHaveProp('aria-pressed', true);
+    expect(screen.getByTestId('tutorial-sound-t1')).toHaveProp('aria-label', 'Mute');
+    expect(screen.queryByText('Joining pods')).toBeNull();
   });
 
   it('hides what Support has switched off', () => {

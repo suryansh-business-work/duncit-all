@@ -159,6 +159,21 @@ describe('the header', () => {
   });
 });
 
+describe('a search set elsewhere', () => {
+  it('fills the open box, without touching what is being typed', async () => {
+    mockParams = { q: 'refund' };
+    const view = await open();
+    fireEvent.changeText(screen.getByTestId('tutorials-search'), 'refund ');
+    mockParams = { q: 'refund', topic: 'joining' };
+    view.rerender(<TutorialsScreen />);
+    expect(screen.getByTestId('tutorials-search')).toHaveProp('value', 'refund ');
+    mockParams = { q: 'hosting' };
+    view.rerender(<TutorialsScreen />);
+    await act(async () => undefined);
+    expect(screen.getByTestId('tutorials-search')).toHaveProp('value', 'hosting');
+  });
+});
+
 describe('the topics', () => {
   it('filter the feed', async () => {
     mockParams = { topic: 'joining' };
@@ -228,6 +243,19 @@ describe('the feed', () => {
     await act(async () => list.props.onEndReached());
     expect(feedCalls().at(-1)).toMatchObject({ page: 2, focus: null });
     expect(list.props.data.map((row: { id: string }) => row.id)).toEqual(['t1', 't2']);
+  });
+
+  it('shows that more is on its way, and no topic for one it does not know', async () => {
+    hasMore = true;
+    rows = [tutorialItem({ topic: 'gone' })];
+    await openFeed();
+    expect(screen.queryByText('joining')).toBeNull();
+    const list = screen.UNSAFE_getByProps({ pagingEnabled: true });
+    request.mockReturnValueOnce(new Promise(() => undefined));
+    act(() => list.props.onEndReached());
+    expect(
+      screen.UNSAFE_getByProps({ pagingEnabled: true }).props.ListFooterComponent,
+    ).not.toBeNull();
   });
 
   it('follows the card on screen and the sound switch', async () => {

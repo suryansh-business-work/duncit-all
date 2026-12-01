@@ -147,6 +147,15 @@ jobs:
       - name: Env registry matches the code and workflows
         run: node scripts/audit-env-registry.mjs
 
+      # The CRM portal and the Duncit CRM app run on one backend and must offer
+      # the same features. This fails when one of them calls a GraphQL field the
+      # other does not. Fix: build it on the other side, or list the field in
+      # scripts/lib/crm-parity.json with the reason it belongs to one side only.
+      - name: CRM portal and CRM app call the same API
+        run: |
+          node --test scripts/lib/crm-parity.test.mjs
+          node scripts/audit-crm-parity.mjs
+
   # ---------------------------------------------------------------------------
   # The shared packages hold the code every surface depends on, and until now no
   # CI job ran their suites at all — apps-ci, portals-ci and websites-ci are each

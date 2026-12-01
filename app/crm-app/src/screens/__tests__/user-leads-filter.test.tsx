@@ -153,8 +153,14 @@ describe('The lead filter', () => {
     fireEvent.changeText(screen.getByTestId('wa-rule-from'), '1');
     fireEvent.changeText(screen.getByTestId('wa-rule-to'), '5');
     expect(screen.getByTestId('wa-filter-apply')).toBeEnabled();
+    // AI confidence is 0 to 1, so a number takes a decimal, with a point whatever the keyboard writes.
+    await choose(`${rule}-field`, 'ai_confidence');
+    expect(screen.getByTestId('wa-rule-value')).toHaveProp('keyboardType', 'decimal-pad');
+    fireEvent.changeText(screen.getByTestId('wa-rule-value'), '0,75');
+    expect(screen.getByTestId('wa-rule-value')).toHaveProp('value', '0.75');
     // Dates: a number of days, then a day as the moment it starts or ends.
     await choose(`${rule}-field`, 'imported_at');
+    expect(screen.getByTestId('wa-rule-days')).toHaveProp('keyboardType', 'number-pad');
     fireEvent.changeText(screen.getByTestId('wa-rule-days'), '7');
     expect(screen.getByTestId('wa-filter-apply')).toBeEnabled();
     await choose(`${rule}-op`, 'lte');

@@ -57,8 +57,13 @@ export async function pickAnyFile(): Promise<PickedWaFile | null> {
 }
 
 /** Upload a file to a public link and answer what the message needs to carry it. */
-export async function uploadWaFile(file: PickedWaFile): Promise<WaMediaValue> {
-  const media_url = await uploadFile({ uri: file.uri, name: file.name, type: file.type }, FOLDER);
+export async function uploadWaFile(
+  file: PickedWaFile,
+  onProgress: (percent: number) => void,
+): Promise<WaMediaValue> {
+  const media_url = await uploadFile({ uri: file.uri, name: file.name, type: file.type }, FOLDER, {
+    onProgress,
+  });
   return {
     kind: waKindOfFile(file.type) ?? 'DOCUMENT',
     media_url,

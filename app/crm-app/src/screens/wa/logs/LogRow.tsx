@@ -3,7 +3,7 @@ import { Text, XStack } from 'tamagui';
 import { waLogLevelView, waLogSourceKey } from '@duncit/utils';
 
 import type { WaLog } from '@/features/wa/types';
-import { waWhen } from '@/features/wa/when';
+import { waDay, waWhen } from '@/features/wa/when';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CodeChip } from '../CodeChip';
 import { SelectableRow } from '../SelectableRow';
@@ -38,6 +38,12 @@ function LogRowImpl({ log, ticked, onToggle, onOpen }: Readonly<Props>) {
       </Text>
       <Text color="$muted" fontSize="$2">
         {t('crmWaGen.logs.seen', { count: log.count, vars: { date: waWhen(t, log.last_at) } })}
+      </Text>
+      <Text color="$muted" fontSize="$2">
+        {[
+          `${t('crmWaGen.logs.colFirst')}: ${waDay(t, log.first_at)}`,
+          `${t('crmWaGen.logs.colCode')}: ${log.code}`,
+        ].join(' · ')}
       </Text>
     </SelectableRow>
   );

@@ -1,6 +1,8 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 
+import type { ListSort } from '@/components/list-controls';
 import { useSelection } from '@/features/wa/useSelection';
+import { useWaTable } from '@/features/wa/useWaTable';
 import type { WaPageInput } from '@/generated/graphql/graphql';
 import { CrmAppUserLeadsDocument } from '@/graphql/userLeads';
 import { usePagedSearch } from '@/hooks/usePagedSearch';
@@ -10,31 +12,43 @@ import { withQuick } from './leadsView';
 import type { LeadRowData } from './types';
 import { useLeadsView } from './viewStore';
 
+const NEWEST_FIRST: ListSort = { field: 'imported_at', dir: 'desc' };
+
 /** The WhatsApp leads of the current view (search, filter, quick chips, list), page by page, with a selection. */
 export function useUserLeads() {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
   const filter = useLeadsView((s) => s.filter);
   const quick = useLeadsView((s) => s.quick);
   const listId = useLeadsView((s) => s.listId);
+  const { controls, set, order } = useWaTable(NEWEST_FIRST);
   const advanced = useMemo(() => withQuick(filter, quick), [filter, quick]);
   const query = useMemo<WaPageInput>(
-    () => ({ search: search.trim() || null, advanced, list_id: listId || null }),
-    [search, advanced, listId],
+    () => ({ ...set, advanced, list_id: listId || null }),
+    [set, advanced, listId],
   );
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
       const { waUserLeads } = await gqlRequest(CrmAppUserLeadsDocument, {
-        input: { ...query, page, page_size: pageSize },
+        input: { ...query, ...order, page, page_size: pageSize },
       });
       return { rows: waUserLeads.items, total: waUserLeads.total };
     },
-    [query],
+    [query, order],
   );
   const list = usePagedSearch<LeadRowData>(fetchPage, {
     fallbackError: t('crmApp.common.loadFailed'),
     scope: 'crm-app/UserLeads',
   });
-  const picked = useSelection(query, list.total);
-  return { search, setSearch, list, picked, filtered: advanced !== null || listId !== '' };
+  const picked = useSelection(query, list.total, order);
+  return {
+    controls,
+    /** The set the view shows, for an export of it. */
+    query,
+    list,
+    picked,
+    filtered: advanced !== null || listId !== '',
+    fetchPage,
+  };
 }
+
+export type UserLeads = ReturnType<typeof useUserLeads>;

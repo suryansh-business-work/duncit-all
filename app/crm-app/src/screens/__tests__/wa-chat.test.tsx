@@ -2,7 +2,9 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import * as DocumentPicker from 'expo-document-picker';
+import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
+import * as Sharing from 'expo-sharing';
 import { useVideoPlayer } from 'expo-video';
 
 import { uniqueMessages } from '@/features/wa/useWaChat';
@@ -12,7 +14,7 @@ import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
 import { renderWithTheme, waAccount } from '@/test-utils';
 import { WaChat } from '../wa/chat/WaChat';
-import { kindOfMime } from '../wa/chat/WaBubbleMedia';
+import { extensionOf, kindOfMime } from '../wa/chat/WaBubbleMedia';
 
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 jest.mock('@/services/upload', () => ({ uploadFile: jest.fn() }));
@@ -291,9 +293,28 @@ describe('WaChat — files', () => {
     fireEvent.press(screen.getByTestId('wa-audio'));
     expect(player.play).toHaveBeenCalledTimes(1);
     expect(player.pause).not.toHaveBeenCalled();
-    media = { mime_type: 'application/pdf', base64: 'AAAA' };
+    await press('wa-media-download-m1');
+    expect(FileSystem.writeAsStringAsync).toHaveBeenLastCalledWith(
+      'file:///cache/note.ogg',
+      'AAAA',
+      { encoding: 'base64' },
+    );
+    expect(Sharing.shareAsync).toHaveBeenLastCalledWith(
+      'file:///cache/note.ogg',
+      expect.objectContaining({ mimeType: 'audio/ogg' }),
+    );
+    // A document has no name of its own here: its type gives the file one it opens by.
+    media = { mime_type: 'application/pdf', base64: 'JVBERg==' };
     await press('wa-media-open-m2');
-    expect(await screen.findByText('Open this file in the CRM portal.')).toBeOnTheScreen();
+    await press('wa-media-download-m2');
+    expect(FileSystem.writeAsStringAsync).toHaveBeenLastCalledWith(
+      'file:///cache/whatsapp-m2.pdf',
+      'JVBERg==',
+      { encoding: 'base64' },
+    );
+    (Sharing.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
+    await press('wa-media-download-m2');
+    expect(await screen.findByText('This phone cannot share files.')).toBeOnTheScreen();
     media = null;
     await press('wa-media-open-m3');
     expect(await screen.findByText('WhatsApp no longer holds this file.')).toBeOnTheScreen();
@@ -323,6 +344,9 @@ describe('WaChat — files', () => {
     expect(kindOfMime('video/mp4')).toBe('VIDEO');
     expect(kindOfMime('audio/ogg; codecs=opus')).toBe('AUDIO');
     expect(kindOfMime('application/pdf')).toBe('DOCUMENT');
+    expect(extensionOf('audio/ogg; codecs=opus')).toBe('.ogg');
+    expect(extensionOf('application/vnd.ms-excel')).toBe('');
+    expect(extensionOf('')).toBe('');
     expect(uniqueMessages([message(), message()] as never)).toHaveLength(1);
   });
 });
@@ -419,6 +443,7 @@ describe('WaChat — sending', () => {
     expect(upload).toHaveBeenCalledWith(
       { uri: 'file:///a/b/photo.jpg', name: 'photo.jpg', type: 'image/jpeg' },
       'crm/whatsapp',
+      { onProgress: expect.any(Function) },
     );
     expect(await screen.findByText('Image: photo.jpg')).toBeOnTheScreen();
     fireEvent.changeText(screen.getByTestId('wa-message-text'), 'Last Sunday');
@@ -444,6 +469,28 @@ describe('WaChat — sending', () => {
     expect(screen.getByTestId('wa-document')).toBeOnTheScreen();
     await press('wa-media-remove');
     expect(screen.queryByTestId('wa-media-attached')).toBeNull();
+  });
+
+  it('shows how far an upload is', async () => {
+    pickImage.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///p.jpg', fileName: 'p.jpg', mimeType: 'image/jpeg' }],
+    });
+    let report: (percent: number) => void = () => undefined;
+    let done: (url: string) => void = () => undefined;
+    upload.mockImplementation((_file, _folder, { onProgress }) => {
+      report = onProgress;
+      return new Promise((resolve) => (done = resolve));
+    });
+    chat();
+    await screen.findByText('Hello there', {}, SLOW);
+    await press('wa-message-attach');
+    await press('wa-media-sheet-photo');
+    act(() => report(65));
+    expect(screen.getByText('Uploading 65%')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-message-attach')).toHaveProp('aria-label', 'Uploading 65%');
+    await act(async () => done('https://cdn.duncit.com/p.jpg'));
+    expect(screen.queryByTestId('wa-message-progress')).toBeNull();
   });
 
   it('sends a photo without a caption', async () => {

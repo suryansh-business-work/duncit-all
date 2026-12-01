@@ -117,6 +117,8 @@ export const CrmAppWhatsappContactsDocument = gql(`
         number_hidden
         country
         groups { jid name community_name is_admin }
+        communities { jid name }
+        groups_count
         admin_of
         messages_count
         last_message_at
@@ -127,6 +129,7 @@ export const CrmAppWhatsappContactsDocument = gql(`
         is_lead
         is_duncit_user
         accounts
+        extracted_at
         duncit_user { user_id full_name }
       }
     }
@@ -177,6 +180,7 @@ export const CrmAppWhatsappContactFacetsDocument = gql(`
       accounts { value label count }
       groups { value label count }
       communities { value label count }
+      countries { value label count }
     }
   }
 `);

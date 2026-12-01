@@ -6,11 +6,13 @@ import {
   type RouteProp,
 } from '@react-navigation/native';
 import { Text, YStack } from 'tamagui';
+import { formatCount } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { KpiGrid, type Kpi } from '@/components/KpiGrid';
 import { TabBar } from '@/components/TabBar';
 import { USER_LEADS_TABS, type UserLeadsTab } from '@/features/wa-leads/tabs';
+import { useLeadsView } from '@/features/wa-leads/viewStore';
 import { useWaOps } from '@/features/wa/useWaOps';
 import { CrmAppUserLeadStatsDocument } from '@/graphql/userLeads';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
@@ -40,28 +42,28 @@ const kpis = (t: Translate, s: Stats): Kpi[] => [
   {
     key: 'leads',
     label: t('crmApp.userLeads.leads'),
-    value: String(s.total_leads),
+    value: formatCount(s.total_leads),
     icon: 'person-search',
     tone: 'accentText',
   },
   {
     key: 'communities',
     label: t('crmApp.userLeads.communities'),
-    value: String(s.total_communities),
+    value: formatCount(s.total_communities),
     icon: 'groups',
     tone: 'info',
   },
   {
     key: 'groups',
     label: t('crmApp.userLeads.groups'),
-    value: String(s.total_groups),
+    value: formatCount(s.total_groups),
     icon: 'diversity-3',
     tone: 'success',
   },
   {
     key: 'contacts',
     label: t('crmApp.userLeads.contacts'),
-    value: String(s.total_contacts),
+    value: formatCount(s.total_contacts),
     icon: 'contacts',
     tone: 'warning',
   },
@@ -70,7 +72,6 @@ const kpis = (t: Translate, s: Stats): Kpi[] => [
 /**
  * CRM › User Leads › WhatsApp Leads — the portal page on the phone: the leads
  * with their filters and bulk actions, the saved lists, and the bulk sends.
- * Import and export stay on the portal.
  */
 export function UserLeadsScreen() {
   const { t } = useTranslation();
@@ -88,6 +89,9 @@ export function UserLeadsScreen() {
   useEffect(() => {
     if (asked) setTab(asked);
   }, [asked]);
+  useEffect(() => {
+    fireAndForget(useLeadsView.getState().restore(), logs.crmApp, 'crm-app/UserLeads', 'restore');
+  }, []);
 
   const top = (
     <YStack gap="$3">
@@ -99,7 +103,7 @@ export function UserLeadsScreen() {
         onChange={setTab}
         testID="user-leads-tab"
       />
-      {tab === 'leads' && stats.data ? <KpiGrid items={kpis(t, stats.data.waLeadStats)} /> : null}
+      {stats.data ? <KpiGrid items={kpis(t, stats.data.waLeadStats)} /> : null}
     </YStack>
   );
 

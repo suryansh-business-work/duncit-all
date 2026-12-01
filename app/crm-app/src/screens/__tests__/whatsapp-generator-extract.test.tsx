@@ -43,6 +43,8 @@ const PERSON = {
   phone: '919000000001',
   display_name: 'Ravi Kumar',
   groups: [],
+  communities: [],
+  groups_count: 0,
   admin_of: 0,
   messages_count: 0,
   accounts: ['919812345678'],

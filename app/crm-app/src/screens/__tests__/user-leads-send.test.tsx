@@ -1,6 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import * as ImagePicker from 'expo-image-picker';
 
+import { useLeadEvents } from '@/features/wa-leads/leadEvents';
 import * as docs from '@/graphql/waBroadcasts';
 import * as ops from '@/graphql/waOps';
 import { CrmAppWhatsappAccountsDocument } from '@/graphql/whatsappGenerator';
@@ -43,7 +44,7 @@ const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
 const press = (id: string) => act(async () => fireEvent.press(screen.getByTestId(id)));
 const write = async () => {
   fireEvent.changeText(screen.getByTestId('wa-broadcast-name'), ' Sunday ');
-  fireEvent.changeText(screen.getByTestId('wa-broadcast-text'), 'Hi');
+  fireEvent.changeText(screen.getByTestId('wa-broadcast-text'), 'Hi ');
   await press('wa-broadcast-insert-{{name|there}}');
 };
 
@@ -84,6 +85,7 @@ describe('BulkSendScreen', () => {
   });
 
   it('checks who gets it and why others do not, then sends only with the person’s word', async () => {
+    const { sends } = useLeadEvents.getState();
     renderWithTheme(<BulkSendScreen />);
     await write();
     expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', 'Hi {{name|there}}');
@@ -98,6 +100,11 @@ describe('BulkSendScreen', () => {
     expect(screen.queryByText(/Written to recently/)).toBeNull();
     expect(screen.getByText(/Most of these people never wrote/)).toBeOnTheScreen();
     expect(screen.getByText('Hi Asha, join us')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'At your sending limits about 60 messages go out a day, so this takes about a day.',
+      ),
+    ).toBeOnTheScreen();
     await press('wa-send-next');
     expect(screen.getByText('“Sunday” will be sent to 1 person.')).toBeOnTheScreen();
     expect(screen.getByTestId('wa-send-start')).toBeDisabled();
@@ -115,7 +122,23 @@ describe('BulkSendScreen', () => {
         start: true,
       },
     });
-    expect(mockNav.replace).toHaveBeenCalledWith('WaBroadcast', { id: 'b9' });
+    expect(mockNav.replace).toHaveBeenCalledWith('WaBroadcast', { id: 'b9', created: 'started' });
+    // The list behind it lets go of the leads that were just written to.
+    expect(useLeadEvents.getState().sends).toBe(sends + 1);
+  });
+
+  it('says how many days a long one takes', async () => {
+    answers.set(docs.CrmAppWaPreviewBroadcastDocument, () => ({
+      waPreviewBroadcast: { ...PREVIEW, days: 4 },
+    }));
+    renderWithTheme(<BulkSendScreen />);
+    await write();
+    await press('wa-send-next');
+    expect(
+      await screen.findByText(
+        'At your sending limits about 60 messages go out a day, so this takes about 4 days.',
+      ),
+    ).toBeOnTheScreen();
   });
 
   it('goes out from the account chosen, which the check is made for too', async () => {
@@ -194,6 +217,7 @@ describe('BulkSendScreen', () => {
     expect(callsTo(docs.CrmAppWaCreateBroadcastDocument)[0]?.[1].input).toMatchObject({
       start: false,
     });
+    expect(mockNav.replace).toHaveBeenCalledWith('WaBroadcast', { id: 'b9', created: 'drafted' });
   });
 
   it('stops at the check when nobody would get it, or it could not be counted', async () => {
@@ -204,6 +228,7 @@ describe('BulkSendScreen', () => {
     await write();
     await press('wa-send-next');
     expect(await screen.findByTestId('wa-nobody')).toBeOnTheScreen();
+    expect(screen.queryByText(/At your sending limits/)).toBeNull();
     expect(screen.queryByTestId('wa-left-out')).toBeNull();
     expect(screen.getByTestId('wa-send-next')).toBeDisabled();
     unmount();
@@ -285,6 +310,63 @@ describe('BulkSendScreen', () => {
     expect(screen.queryByTestId('wa-ai-sheet')).toBeNull();
     expect(screen.getByTestId('wa-broadcast-text')).toHaveProp('value', 'Hello {{area}}');
     expect(callsTo(ops.CrmAppWaAiWriteDocument)).toHaveLength(0);
+  });
+
+  it('puts a placeholder where the cursor is, over what is selected', async () => {
+    renderWithTheme(<BulkSendScreen />);
+    const box = screen.getByTestId('wa-broadcast-text');
+    const select = (start: number, end: number) =>
+      fireEvent(box, 'selectionChange', { nativeEvent: { selection: { start, end } } });
+    fireEvent.changeText(box, 'Hi friend, see you');
+    select(3, 9);
+    await press('wa-broadcast-insert-{{first_name|there}}');
+    expect(box).toHaveProp('value', 'Hi {{first_name|there}}, see you');
+    // The next one goes after it, not over it.
+    await press('wa-broadcast-insert-{{city}}');
+    expect(box).toHaveProp('value', 'Hi {{first_name|there}}{{city}}, see you');
+    select(0, 0);
+    await press('wa-broadcast-insert-{{area}}');
+    expect(box).toHaveProp('value', '{{area}}Hi {{first_name|there}}{{city}}, see you');
+  });
+
+  it('puts a placeholder at the end of a text AI wrote, wherever the cursor was before', async () => {
+    answers.set(ops.CrmAppWaAiWriteDocument, () => ({ waAiWriteMessage: { text: 'Hello' } }));
+    renderWithTheme(<BulkSendScreen />);
+    const box = screen.getByTestId('wa-broadcast-text');
+    fireEvent.changeText(box, 'Some text');
+    fireEvent(box, 'selectionChange', { nativeEvent: { selection: { start: 1, end: 1 } } });
+    await press('wa-broadcast-ai');
+    fireEvent.changeText(screen.getByTestId('wa-ai-goal'), 'Football');
+    await press('wa-ai-write');
+    await press('wa-ai-use');
+    await press('wa-broadcast-insert-{{city}}');
+    expect(box).toHaveProp('value', 'Hello{{city}}');
+  });
+
+  it('shows how far an upload is, and keeps the button off while it runs', async () => {
+    (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///p.png', fileName: 'p.png', mimeType: 'image/png', fileSize: 10 }],
+    });
+    let done: (url: string) => void = () => undefined;
+    let report: (percent: number) => void = () => undefined;
+    (uploadFile as jest.Mock).mockImplementation((_file, _folder, { onProgress }) => {
+      report = onProgress;
+      return new Promise((resolve) => (done = resolve));
+    });
+    renderWithTheme(<BulkSendScreen />);
+    await press('wa-media-pick');
+    await press('wa-media-sheet-photo');
+    expect(screen.getByText('Uploading 0%')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-media-pick')).toBeDisabled();
+    act(() => report(40));
+    expect(screen.getByText('Uploading 40%')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-media-progress').props.accessibilityValue).toMatchObject({
+      now: 40,
+    });
+    await act(async () => done('https://cdn.duncit.com/p.png'));
+    expect(await screen.findByText('Image: p.png')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-media-progress')).toBeNull();
   });
 
   it('says why a file was not attached', async () => {

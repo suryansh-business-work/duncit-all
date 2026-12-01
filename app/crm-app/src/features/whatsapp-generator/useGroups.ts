@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 
+import { useWaTable } from '@/features/wa/useWaTable';
 import {
   CrmAppWhatsappCommunitiesDocument,
   CrmAppWhatsappGroupsDocument,
@@ -13,12 +14,13 @@ import { useRefreshAfterExtraction } from './useRefreshAfterExtraction';
 /** Every group the linked accounts are in, of one account ('' for all) and one community when chosen. */
 export function useGroups(communityJid: string | null, account: string) {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
+  const { controls, set, order } = useWaTable();
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
       const { waGroups } = await gqlRequest(CrmAppWhatsappGroupsDocument, {
         input: {
-          search: search.trim() || null,
+          ...set,
+          ...order,
           page,
           page_size: pageSize,
           community_jid: communityJid,
@@ -27,25 +29,26 @@ export function useGroups(communityJid: string | null, account: string) {
       });
       return { rows: waGroups.items, total: waGroups.total };
     },
-    [search, communityJid, account],
+    [set, order, communityJid, account],
   );
   const list = usePagedSearch<GroupRowData>(fetchPage, {
     fallbackError: t('crmApp.common.loadFailed'),
     scope: 'crm-app/WhatsAppGroups',
   });
   useRefreshAfterExtraction(list.refresh);
-  return { search, setSearch, list };
+  return { controls, list, fetchPage };
 }
 
 /** Every community the linked accounts are in, of one account when chosen ('' for all). */
 export function useCommunities(account: string) {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
+  const { controls, set, order } = useWaTable();
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
       const { waCommunities } = await gqlRequest(CrmAppWhatsappCommunitiesDocument, {
         input: {
-          search: search.trim() || null,
+          ...set,
+          ...order,
           page,
           page_size: pageSize,
           account: account || null,
@@ -53,12 +56,12 @@ export function useCommunities(account: string) {
       });
       return { rows: waCommunities.items, total: waCommunities.total };
     },
-    [search, account],
+    [set, order, account],
   );
   const list = usePagedSearch<CommunityRowData>(fetchPage, {
     fallbackError: t('crmApp.common.loadFailed'),
     scope: 'crm-app/WhatsAppCommunities',
   });
   useRefreshAfterExtraction(list.refresh);
-  return { search, setSearch, list };
+  return { controls, list, fetchPage };
 }

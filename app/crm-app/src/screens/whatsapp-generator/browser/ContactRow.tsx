@@ -4,7 +4,7 @@ import { waGroupLabel, waPersonName, waPhoneLabel, type CrmTone } from '@duncit/
 
 import { ToneChip } from '@/components/ToneChip';
 import type { ContactRowData } from '@/features/whatsapp-generator/types';
-import { waWhen } from '@/features/wa/when';
+import { waDay, waWhen } from '@/features/wa/when';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { Translate } from '@/i18n/fallback';
 import { SelectableRow } from '@/screens/wa/SelectableRow';
@@ -40,6 +40,20 @@ function groupsLine(t: Translate, row: ContactRowData): string {
   return [...shown, rest > 0 ? t('crmWaGen.common.more', { vars: { count: rest } }) : '']
     .filter(Boolean)
     .join(', ');
+}
+
+/** Their communities, how much is known of them, and since when. */
+function factLines(t: Translate, row: ContactRowData): string[] {
+  const communities = row.communities.map((item) => item.name || item.jid).join(', ');
+  const counts = [
+    `${t('crmWaGen.users.colGroupsCount')}: ${row.groups_count}`,
+    `${t('crmWaGen.users.colMessages')}: ${row.messages_count}`,
+  ];
+  const lines = [counts.join(' · ')];
+  if (communities) lines.unshift(`${t('crmWaGen.users.colCommunities')}: ${communities}`);
+  if (row.extracted_at)
+    lines.push(`${t('crmWaGen.users.colExtracted')}: ${waDay(t, row.extracted_at)}`);
+  return lines;
 }
 
 type Flag = { key: string; label: string; tone: CrmTone };
@@ -103,6 +117,11 @@ function ContactRowImpl({ row, accounts, ticked, onToggle, onOpen }: Readonly<Pr
           {`${t('crmWaGen.accounts.column')}: ${accounts}`}
         </Text>
       ) : null}
+      {factLines(t, row).map((line) => (
+        <Text key={line} color="$muted" fontSize="$2" numberOfLines={2}>
+          {line}
+        </Text>
+      ))}
       <XStack gap="$1.5" flexWrap="wrap">
         {flagsOf(t, row).map((flag) => (
           <ToneChip key={flag.key} label={flag.label} tone={flag.tone} />

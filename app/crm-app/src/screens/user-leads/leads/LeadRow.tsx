@@ -11,7 +11,7 @@ import {
 import { ToneChip } from '@/components/ToneChip';
 import { leadTags } from '@/features/wa-leads/leadRules';
 import type { LeadRowData } from '@/features/wa-leads/types';
-import { waWhen } from '@/features/wa/when';
+import { waDay, waWhen } from '@/features/wa/when';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { Translate } from '@/i18n/fallback';
 import { SelectableRow } from '@/screens/wa/SelectableRow';
@@ -51,10 +51,16 @@ function flagsOf(t: Translate, lead: LeadRowData): Flag[] {
   return flags;
 }
 
-/** Who, where and what kind of person, then their tags, groups and messages. */
+/** A label before what it names; nothing when there is nothing to name. */
+const named = (label: string, value: string): string => (value ? `${label}: ${value}` : '');
+
+/** Who, where and what kind of person, then their tags, groups, messages and since when they are here. */
 function detailLines(t: Translate, lead: LeadRowData): { key: string; text: string }[] {
-  const tags = leadTags(lead).map((tag) => tag.label);
+  const tags = leadTags(lead).map((tag) =>
+    tag.ai ? `${tag.label} (${t('crmWaLeads.table.byAi')})` : tag.label,
+  );
   const groups = lead.source_groups.map((group) => waGroupLabel(group, t));
+  const communities = lead.source_communities.map((item) => waGroupLabel(item, t));
   const counts = [
     `${t('crmWa.field.messagesSent')}: ${lead.messages_sent}`,
     `${t('crmWa.field.messagesReceived')}: ${lead.messages_received}`,
@@ -63,12 +69,21 @@ function detailLines(t: Translate, lead: LeadRowData): { key: string; text: stri
   const last = lead.last_message_at
     ? [lead.last_message_text, waWhen(t, lead.last_message_at)].filter(Boolean).join(' · ')
     : '';
+  const received = lead.last_received_at ? waWhen(t, lead.last_received_at) : '';
+  const added = lead.imported_at ? waDay(t, lead.imported_at) : '';
+  const who = [lead.area, lead.city, lead.country, lead.user_type];
   return [
-    { key: 'who', text: [lead.area, lead.city, lead.user_type].filter(Boolean).join(' · ') },
+    { key: 'who', text: who.filter(Boolean).join(' · ') },
     { key: 'tags', text: shortList(t, tags, TAGS_SHOWN) },
     { key: 'groups', text: shortList(t, groups, GROUPS_SHOWN) },
+    {
+      key: 'communities',
+      text: named(t('crmWa.field.community'), shortList(t, communities, GROUPS_SHOWN)),
+    },
     { key: 'counts', text: counts },
     { key: 'last', text: last },
+    { key: 'received', text: named(t('crmWa.field.lastReceivedAt'), received) },
+    { key: 'added', text: named(t('crmWa.field.importedAt'), added) },
   ].filter((line) => line.text);
 }
 

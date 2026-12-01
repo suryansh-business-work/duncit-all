@@ -1,15 +1,15 @@
-import type { ReactElement } from 'react';
+import { useMemo, type ReactElement } from 'react';
 import { FlatList } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Text, XStack, YStack } from 'tamagui';
 import { waBroadcastStatusView, waKindKey } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
-import { SearchBar } from '@/components/mobile/SearchBar';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { StateView } from '@/components/StateView';
 import { SURFACE } from '@/components/surface';
 import { MOBILE } from '@/constants/design';
+import { broadcastColumns } from '@/features/wa-leads/columns';
 import type { BroadcastRowData } from '@/features/wa-leads/types';
 import { useBroadcasts } from '@/features/wa-leads/useBroadcasts';
 import { waWhen } from '@/features/wa/when';
@@ -17,6 +17,7 @@ import { useReturnFocus } from '@/hooks/useReturnFocus';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { CodeChip } from '@/screens/wa/CodeChip';
+import { WaListControls } from '@/screens/wa/WaListControls';
 import { BroadcastProgress } from './BroadcastProgress';
 
 function BroadcastRow({ row, onOpen }: Readonly<{ row: BroadcastRowData; onOpen: () => void }>) {
@@ -68,7 +69,9 @@ function BroadcastRow({ row, onOpen }: Readonly<{ row: BroadcastRowData; onOpen:
 export function BroadcastsTab({ top }: Readonly<{ top: ReactElement }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const { search, setSearch, list } = useBroadcasts();
+  const broadcasts = useBroadcasts();
+  const { list } = broadcasts;
+  const columns = useMemo(() => broadcastColumns(t), [t]);
   const reload = () =>
     fireAndForget(list.refresh(), logs.crmApp, 'crm-app/WaBroadcasts', 'refresh');
   useReturnFocus(reload);
@@ -88,11 +91,13 @@ export function BroadcastsTab({ top }: Readonly<{ top: ReactElement }>) {
         <YStack gap="$3" marginBottom="$2">
           {top}
           <StatusBox tone="info" message={t('crmWaLeads.broadcast.howTo')} />
-          <SearchBar
-            value={search}
-            onChange={setSearch}
-            placeholder={t('crmWaLeads.broadcast.search')}
-            testID="wa-broadcasts-search"
+          <WaListControls
+            id="crm-wa-broadcasts"
+            label={t('crmWaLeads.page.tabBroadcasts')}
+            columns={columns}
+            state={broadcasts}
+            searchPlaceholder={t('crmWaLeads.broadcast.search')}
+            testID="wa-broadcasts"
           />
         </YStack>
       }

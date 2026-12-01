@@ -14,8 +14,10 @@ import { errorMessage } from '@/utils/errors';
 export type WaJob = NonNullable<ResultOf<typeof CrmAppWhatsappExtractionDocument>['waExtraction']>;
 
 const SCOPE = 'crm-app/waExtraction';
-/** Consecutive failed reads after which a running job stops being polled (signed out, API down). */
+/** Consecutive failed reads after which a running job is read less often (no network, API down). */
 const MAX_FAILED_READS = 4;
+/** How often it is read then, until an answer comes back. */
+export const WA_EXTRACTION_RETRY_MS = 30_000;
 
 interface ExtractionData {
   job: WaJob | null;
@@ -76,10 +78,10 @@ const clearPoll = () => {
 export const useWaExtraction = create<ExtractionState>((set, get) => {
   const schedule = () => {
     clearPoll();
-    if (get().job?.status !== 'RUNNING' || failures >= MAX_FAILED_READS) return;
+    if (get().job?.status !== 'RUNNING') return;
     timer = setTimeout(
       () => fireAndForget(get().load(), logs.crmApp, SCOPE, 'poll'),
-      WA_EXTRACTION_POLL_MS,
+      failures >= MAX_FAILED_READS ? WA_EXTRACTION_RETRY_MS : WA_EXTRACTION_POLL_MS,
     );
   };
 

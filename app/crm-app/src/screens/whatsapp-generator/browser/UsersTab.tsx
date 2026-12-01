@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactElement } from 'react';
+import { useCallback, useMemo, useState, type ReactElement } from 'react';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Text, XStack, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
@@ -10,6 +10,7 @@ import {
   activeFilterNames,
   type ContactFilters,
 } from '@/features/whatsapp-generator/contactFilters';
+import { contactColumns } from '@/features/whatsapp-generator/columns';
 import type { ContactFacetsState } from '@/features/whatsapp-generator/useContactFacets';
 import { useContacts } from '@/features/whatsapp-generator/useContacts';
 import { useReloadRef, type ReloadRef } from '@/hooks/useReloadRef';
@@ -17,6 +18,7 @@ import { useReturnFocus } from '@/hooks/useReturnFocus';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { BulkBar } from '@/screens/wa/BulkBar';
+import { WaListControls } from '@/screens/wa/WaListControls';
 import { AddToLeadsSheet } from './AddToLeadsSheet';
 import { BrowserList } from './BrowserList';
 import { ContactFiltersSheet } from './ContactFiltersSheet';
@@ -31,7 +33,7 @@ interface Props {
   reloadRef: ReloadRef;
 }
 
-/** The filter button, what is on in words, and Clear. */
+/** The quick filters' button, what is on in words, and Clear. */
 function FilterTools({
   filters,
   onOpen,
@@ -45,7 +47,7 @@ function FilterTools({
           label={
             names.length > 0
               ? t('crmApp.wa.filtersOn', { count: names.length })
-              : t('crmWaLeads.filter.open')
+              : t('crmWaGen.filters.title')
           }
           onPress={onOpen}
           variant="outline"
@@ -75,7 +77,13 @@ function FilterTools({
 export function UsersTab({ filters, facets, accounts, top, reloadRef }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const { search, setSearch, list, picked } = useContacts(filters);
+  const contacts = useContacts(filters);
+  const { list, picked } = contacts;
+  const countries = facets.facets?.countries;
+  const columns = useMemo(
+    () => contactColumns(t, countries ?? [], accounts),
+    [t, countries, accounts],
+  );
   const [filtering, setFiltering] = useState(false);
   const [adding, setAdding] = useState(false);
   const { refresh } = list;
@@ -94,9 +102,16 @@ export function UsersTab({ filters, facets, accounts, top, reloadRef }: Readonly
     <YStack flex={1}>
       <BrowserList
         list={list}
-        search={search}
-        onSearch={setSearch}
-        searchLabel={t('crmWaGen.users.search')}
+        controls={
+          <WaListControls
+            id="crm-wa-contacts"
+            label={t('crmWaGen.users.table')}
+            columns={columns}
+            state={contacts}
+            searchPlaceholder={t('crmWaGen.users.search')}
+            testID="wa-users"
+          />
+        }
         empty={t('crmWaGen.users.empty')}
         top={top}
         tools={<FilterTools filters={filters} onOpen={() => setFiltering(true)} />}

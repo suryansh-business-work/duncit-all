@@ -6,6 +6,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormLayout } from '@/components/mobile/FormLayout';
+import { announceBulkSend } from '@/features/wa-leads/leadEvents';
 import { useWaAccountList } from '@/features/wa/useWaAccountList';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { useWaOps } from '@/features/wa/useWaOps';
@@ -60,8 +61,12 @@ export function BulkSendScreen() {
         input: { ...values, selection, start, ...(accountId ? { account_id: accountId } : {}) },
       });
       haptics.success();
+      announceBulkSend();
       // The written message is gone for good: Back from the bulk send goes to the leads.
-      navigation.replace('WaBroadcast', { id: waCreateBroadcast.id });
+      navigation.replace('WaBroadcast', {
+        id: waCreateBroadcast.id,
+        created: start ? 'started' : 'drafted',
+      });
     });
   const save = (start: boolean) =>
     fireAndForget(create(start), logs.crmApp, SCOPE, start ? 'start' : 'draft');

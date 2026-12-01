@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 import {
   useNavigation,
@@ -7,20 +7,15 @@ import {
   type RouteProp,
 } from '@react-navigation/native';
 import { Text, XStack, YStack } from 'tamagui';
-import { WA_OPS_POLL_MS, waBroadcastStatusView, waRecipientStatusView } from '@duncit/utils';
+import { WA_OPS_POLL_MS, waBroadcastStatusView } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
-import { FilterChips } from '@/components/mobile/FilterChips';
-import { SearchBar } from '@/components/mobile/SearchBar';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
+import { recipientColumns } from '@/features/wa-leads/columns';
 import type { BroadcastRowData } from '@/features/wa-leads/types';
-import {
-  RECIPIENT_STATUSES,
-  useRecipients,
-  type RecipientFilter,
-} from '@/features/wa-leads/useBroadcasts';
+import { useRecipients } from '@/features/wa-leads/useBroadcasts';
 import { useWaOps } from '@/features/wa/useWaOps';
 import { CrmAppWaBroadcastDocument } from '@/graphql/waBroadcasts';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
@@ -28,6 +23,8 @@ import { usePoll } from '@/hooks/usePoll';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { CodeChip } from '@/screens/wa/CodeChip';
+import { EnumChips } from '@/screens/wa/EnumChips';
+import { WaListControls } from '@/screens/wa/WaListControls';
 import { WaOpsBar } from '@/screens/wa/WaOpsBar';
 import { BroadcastActions } from './BroadcastActions';
 import { BroadcastSummary } from './BroadcastSummary';
@@ -38,14 +35,26 @@ const SCOPE = 'crm-app/WaBroadcast';
 /** Moves with every recipient that is settled, so the people are read again only when it changed. */
 const settledOf = (b: BroadcastRowData): number => b.sent + b.failed + b.skipped + b.replied;
 
-function BroadcastBody({
-  broadcast,
-  onChanged,
-}: Readonly<{ broadcast: BroadcastRowData; onChanged: (next: BroadcastRowData) => void }>) {
+type Created = AppStackParamList['WaBroadcast']['created'];
+const CREATED_KEY: Record<NonNullable<Created>, string> = {
+  started: 'crmWaLeads.send.started',
+  drafted: 'crmWaLeads.send.drafted',
+};
+
+interface BodyProps {
+  broadcast: BroadcastRowData;
+  /** Set when it was made a moment ago. */
+  created: Created;
+  onChanged: (next: BroadcastRowData) => void;
+}
+
+function BroadcastBody({ broadcast, created, onChanged }: Readonly<BodyProps>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const ops = useWaOps();
-  const { search, setSearch, status, setStatus, list } = useRecipients(broadcast.id);
+  const recipients = useRecipients(broadcast.id);
+  const { list, controls } = recipients;
+  const columns = useMemo(() => recipientColumns(t), [t]);
   const { refresh } = list;
   const reload = useCallback(
     () => fireAndForget(refresh(), logs.crmApp, SCOPE, 'recipients'),
@@ -86,29 +95,28 @@ function BroadcastBody({
           {ops.stopped && broadcast.status !== 'DONE' ? (
             <StatusBox tone="danger" message={t('crmWaLeads.send.stopped')} />
           ) : null}
-          <BroadcastActions broadcast={broadcast} stopped={ops.stopped} onChanged={onChanged} />
+          <BroadcastActions
+            broadcast={broadcast}
+            stopped={ops.stopped}
+            notice={created ? t(CREATED_KEY[created]) : undefined}
+            onChanged={onChanged}
+          />
           <BroadcastSummary broadcast={broadcast} />
           <Text fontSize="$6" fontWeight="800" role="heading">
             {t('crmWaLeads.broadcast.recipients')}
           </Text>
-          <FilterChips<RecipientFilter>
-            options={[
-              { key: 'ALL', label: t('crmWaGen.logs.showAll') },
-              ...RECIPIENT_STATUSES.map((key) => ({
-                key,
-                label: t(waRecipientStatusView(key).labelKey),
-              })),
-            ]}
-            value={status}
-            onChange={setStatus}
-            label={t('shell.common.status')}
+          <EnumChips
+            controls={controls}
+            field={columns.find((column) => column.field === 'status')}
             testID="wa-recipients-status"
           />
-          <SearchBar
-            value={search}
-            onChange={setSearch}
-            placeholder={t('crmWaLeads.broadcast.searchRecipients')}
-            testID="wa-recipients-search"
+          <WaListControls
+            id="crm-wa-recipients"
+            label={t('crmWaLeads.broadcast.recipients')}
+            columns={columns}
+            state={recipients}
+            searchPlaceholder={t('crmWaLeads.broadcast.searchRecipients')}
+            testID="wa-recipients"
           />
         </YStack>
       }
@@ -153,7 +161,7 @@ export function BroadcastScreen() {
   }
   return (
     <YStack flex={1} backgroundColor="$background">
-      <BroadcastBody broadcast={broadcast} onChanged={setChanged} />
+      <BroadcastBody broadcast={broadcast} created={params.created} onChanged={setChanged} />
     </YStack>
   );
 }

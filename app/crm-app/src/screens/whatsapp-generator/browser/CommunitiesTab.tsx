@@ -1,4 +1,4 @@
-import { useCallback, type ReactElement } from 'react';
+import { useCallback, useMemo, type ReactElement } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
@@ -7,10 +7,12 @@ import { SURFACE } from '@/components/surface';
 import { MOBILE } from '@/constants/design';
 import { accountNames } from '@/features/wa/accounts';
 import type { WaAccount, WaRef } from '@/features/wa/types';
+import { communityColumns } from '@/features/whatsapp-generator/columns';
 import type { CommunityRowData } from '@/features/whatsapp-generator/types';
 import { useCommunities } from '@/features/whatsapp-generator/useGroups';
 import { useReloadRef, type ReloadRef } from '@/hooks/useReloadRef';
 import { useTranslation } from '@/hooks/useTranslation';
+import { WaListControls } from '@/screens/wa/WaListControls';
 import { BrowserList } from './BrowserList';
 
 interface Props {
@@ -68,7 +70,9 @@ export function CommunitiesTab({
   reloadRef,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { search, setSearch, list } = useCommunities(account);
+  const communities = useCommunities(account);
+  const { list } = communities;
+  const columns = useMemo(() => communityColumns(t, accounts), [t, accounts]);
   const { refresh } = list;
   const reload = useCallback(
     () => fireAndForget(refresh(), logs.crmApp, 'crm-app/WhatsAppCommunities', 'reload'),
@@ -78,9 +82,16 @@ export function CommunitiesTab({
   return (
     <BrowserList
       list={list}
-      search={search}
-      onSearch={setSearch}
-      searchLabel={t('crmWaGen.communities.search')}
+      controls={
+        <WaListControls
+          id="crm-wa-communities"
+          label={t('crmWaGen.communities.table')}
+          columns={columns}
+          state={communities}
+          searchPlaceholder={t('crmWaGen.communities.search')}
+          testID="wa-communities"
+        />
+      }
       empty={t('crmWaGen.communities.empty')}
       top={top}
       tools={

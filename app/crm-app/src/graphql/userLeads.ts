@@ -20,6 +20,8 @@ export const CrmAppUserLeadsDocument = gql(`
         phone
         name
         push_name
+        imported_at
+        country
         city
         area
         user_type
@@ -33,8 +35,10 @@ export const CrmAppUserLeadsDocument = gql(`
         messages_sent
         messages_received
         group_messages
+        last_received_at
         last_message_at
         last_message_text
+        source_communities { jid name }
         source_groups { jid name community_name }
       }
     }
@@ -123,6 +127,20 @@ export const CrmAppDeleteSelectedUserLeadsDocument = gql(`
 export const CrmAppCleanUserLeadsDocument = gql(`
   mutation CrmAppCleanUserLeads {
     waCleanData { removed_invalid removed_duplicates removed_contacts remaining }
+  }
+`);
+
+/** Leads from an .xlsx, .xls or .csv file, base64. */
+export const CrmAppImportUserLeadsDocument = gql(`
+  mutation CrmAppImportUserLeads($file_base64: String!) {
+    waImportUserLeads(file_base64: $file_base64) { imported duplicates skipped }
+  }
+`);
+
+/** Every lead of a view as an Excel file, base64. */
+export const CrmAppExportUserLeadsDocument = gql(`
+  query CrmAppExportUserLeads($query: WaPageInput) {
+    waExportUserLeads(query: $query)
   }
 `);
 

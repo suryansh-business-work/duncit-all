@@ -16,6 +16,8 @@ interface Props<T extends FieldValues> {
   hint?: string;
   /** The colour a new entry starts as (the look's brand colour). */
   seed: string;
+  /** Most colours it takes. */
+  max?: number;
 }
 
 /**
@@ -35,9 +37,10 @@ interface ChipsProps {
   colors: string[];
   onChange: (colors: string[]) => void;
   seed: string;
+  max: number;
 }
 
-function ColorChips({ colors, onChange, seed }: Readonly<ChipsProps>) {
+function ColorChips({ colors, onChange, seed, max }: Readonly<ChipsProps>) {
   const { t } = useTranslation();
   const { keys, drop } = useEntryKeys(colors.length);
   // The form re-renders after a change, not during it, so two quick clicks
@@ -56,7 +59,7 @@ function ColorChips({ colors, onChange, seed }: Readonly<ChipsProps>) {
   };
   const add = () => {
     const now = latest.current;
-    if (now.length < LIMITS.colors) commit([...now, now.at(-1) ?? seed]);
+    if (now.length < max) commit([...now, now.at(-1) ?? seed]);
   };
 
   return (
@@ -83,7 +86,7 @@ function ColorChips({ colors, onChange, seed }: Readonly<ChipsProps>) {
       <DuncitButton
         size="small"
         startIcon={<AddRoundedIcon />}
-        disabled={colors.length >= LIMITS.colors}
+        disabled={colors.length >= max}
         onClick={add}
       >
         {t('marketing.occasions.form.addColor')}
@@ -92,8 +95,8 @@ function ColorChips({ colors, onChange, seed }: Readonly<ChipsProps>) {
   );
 }
 
-/** Up to eight colours, each picked with the browser's colour picker and shown as its hex. */
-export default function ColorListField<T extends FieldValues>({ control, name, label, hint, seed }: Readonly<Props<T>>) {
+/** A few colours, each picked with the browser's colour picker and shown as its hex. */
+export default function ColorListField<T extends FieldValues>({ control, name, label, hint, seed, max = LIMITS.colors }: Readonly<Props<T>>) {
   const labelId = useId();
   return (
     <Controller
@@ -107,7 +110,7 @@ export default function ColorListField<T extends FieldValues>({ control, name, l
             <Typography id={labelId} variant="body2" sx={{ fontWeight: 600 }}>
               {label}
             </Typography>
-            <ColorChips colors={Array.isArray(value) ? value.map(String) : []} onChange={onChange} seed={seed} />
+            <ColorChips colors={Array.isArray(value) ? value.map(String) : []} onChange={onChange} seed={seed} max={max} />
             {(message ?? hint) && <FormHelperText error={!!message}>{message ?? hint}</FormHelperText>}
           </Stack>
         );

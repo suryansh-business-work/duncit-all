@@ -19,6 +19,7 @@ import {
   type DuplicateOccasionThemeData,
 } from '../queries';
 import { useSetLiveMode } from '../live/useSetLiveMode';
+import { appThemePath } from '../paths';
 
 type Look = Pick<OccasionTheme, 'key' | 'name' | 'is_archived'>;
 
@@ -86,7 +87,7 @@ export function useThemeActions(): ThemeActions {
         async () => {
           const { data } = await duplicateMut({ variables: { key: look.key, name } });
           const copy = data?.duplicateOccasionTheme;
-          if (copy) navigate(`/occasions/themes/${encodeURIComponent(copy.key)}`);
+          if (copy) navigate(appThemePath(copy.key));
         },
         'marketing.occasions.actions.duplicated',
         name,

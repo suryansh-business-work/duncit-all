@@ -29,8 +29,9 @@ import DmAutomationPage from './pages/direct-messages/automation';
 import FollowersPage from './pages/direct-messages/followers';
 import OutreachPage from './pages/outreach-page';
 import AgentsPage from './pages/agents-page';
-import OccasionsPage from './pages/occasions-page';
-import OccasionThemeEditorPage from './pages/occasions-page/editor';
+import { occasionRoutes } from './pages/occasions-page/routes';
+import { websiteCampaignRoutes } from './pages/website-campaigns/routes';
+import { websiteOccasionRoutes } from './pages/website-occasions/routes';
 import AdsApprovalsPage from './pages/ads-approvals-page/AdsApprovalsPage';
 import LiveAdsPage from './pages/live-ads-page/LiveAdsPage';
 import AdsSettingsPage from './pages/ads-settings-page/AdsSettingsPage';
@@ -111,6 +112,7 @@ export default function App() {
         <Route path="/audience/new" element={<Redirect to="/audience/in-app/new" />} />
         <Route path="/audience/:listId" element={authed(<AudienceListDetailPage />)} />
         {campaignRoutes(authed)}
+        {websiteCampaignRoutes(authed)}
         {/* Competitors: the dashboard, who is tracked, the comparison, the suggestions and the settings */}
         {competitorRoutes(authed)}
         {/* Mail Preferences moved to Communications and Coupons to Loyalty: old bookmarks follow. */}
@@ -124,9 +126,8 @@ export default function App() {
             analytics, and it reads which list to go Back to off the path. */}
         <Route path="/external-links/:linkId" element={authed(<ShortLinkDetailPage />)} />
         {/* Occasions */}
-        <Route path="/occasions" element={authed(<OccasionsPage />)} />
-        <Route path="/occasions/themes/new" element={authed(<OccasionThemeEditorPage />)} />
-        <Route path="/occasions/themes/:key" element={authed(<OccasionThemeEditorPage />)} />
+        {occasionRoutes(authed)}
+        {websiteOccasionRoutes(authed)}
         {/* Ads */}
         <Route path="/ads-approvals" element={authed(<AdsApprovalsPage />)} />
         <Route path="/live-ads" element={authed(<LiveAdsPage />)} />

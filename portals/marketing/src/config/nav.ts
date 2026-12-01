@@ -2,8 +2,10 @@ import type { AppNavItem } from '@duncit/shell';
 import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, VIDEO_GENERATION_PATH, dmPath } from '../lib/routes';
 import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel, type SocialChannel } from '../pages/campaigns/channels';
 import type { SocialCampaignDeleted } from '../pages/campaigns/social/queries';
+import { APP_OCCASIONS_PATH } from '../pages/occasions-page/paths';
 import { COMPETITORS_ANALYSIS_PATH, COMPETITORS_LIST_PATH, COMPETITORS_PATH, COMPETITORS_SETTINGS_PATH, COMPETITORS_SUGGESTIONS_PATH } from '../pages/competitors/paths';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
+import { WEBSITE_CAMPAIGNS_PATH, WEBSITE_OCCASIONS_PATH, mayWorkOnWebsites } from '../pages/website-experience/paths';
 
 /**
  * The sidebar, grouped by what a marketer is doing: answering people,
@@ -97,6 +99,9 @@ const socialsCampaign = (deleted: readonly SocialCampaignDeleted[]): AppNavItem 
 
 const SOCIALS_CAMPAIGN = socialsCampaign([]);
 
+/** Promotions on the Duncit websites: their own records, beside the campaigns that are sent. */
+const WEBSITE_CAMPAIGNS = leaf('shell.nav.websiteCampaigns', WEBSITE_CAMPAIGNS_PATH, 'language');
+
 // Everything that is sent or published, the audiences it goes to, and how it runs.
 const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
   leaf('shell.nav.dashboard', CAMPAIGNS_PATH, 'dashboard'),
@@ -109,13 +114,15 @@ const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
     leaf('shell.nav.customStatus', CHANNEL_PATH.STATUS, 'newspaper'),
   ]),
   SOCIALS_CAMPAIGN,
+  WEBSITE_CAMPAIGNS,
   leaf('shell.nav.campaignSettings', CAMPAIGN_SETTINGS_PATH, 'settings'),
 ]);
 
-/** Campaigns for one person: an editor writes posts, and may not read the rest. */
+/** Campaigns for one person: an editor writes posts and website campaigns, and may not read the rest. */
 function campaignsFor(roles: readonly string[], deleted: readonly SocialCampaignDeleted[]): AppNavItem {
   const socials = socialsCampaign(deleted);
-  const children = mayUseChannel(roles, 'EMAIL') ? CAMPAIGNS.children?.map((child) => (child === SOCIALS_CAMPAIGN ? socials : child)) : [socials];
+  const website = mayWorkOnWebsites(roles) ? [WEBSITE_CAMPAIGNS] : [];
+  const children = mayUseChannel(roles, 'EMAIL') ? CAMPAIGNS.children?.map((child) => (child === SOCIALS_CAMPAIGN ? socials : child)) : [socials, ...website];
   return { ...CAMPAIGNS, children };
 }
 
@@ -156,8 +163,11 @@ const ANALYTICS = group('shell.nav.analytics', 'analytics', [
 const INTEGRATIONS = leaf('shell.nav.integrations', INTEGRATIONS_PATH, 'tune');
 const SETTINGS = group('shell.nav.settings', 'settings', [leaf('shell.nav.socialAccounts', SOCIAL_ACCOUNTS_PATH, 'hub'), INTEGRATIONS]);
 
-// The festive look every Duncit app wears: an app-wide switch, not a campaign.
-const OCCASIONS = leaf('shell.nav.occasions', '/occasions', 'celebration');
+// The festive looks: what every Duncit app wears, and what the websites do.
+const OCCASIONS = group('shell.nav.occasions', 'celebration', [
+  leaf('shell.nav.appOccasions', APP_OCCASIONS_PATH, 'installMobile'),
+  leaf('shell.nav.websiteOccasions', WEBSITE_OCCASIONS_PATH, 'language'),
+]);
 
 /** The roles that reach Integrations and Approvals — keys, app credentials and decisions are a manager's. */
 const MANAGER_ROLES = new Set(['SUPER_ADMIN', 'MARKETING_MANAGER']);

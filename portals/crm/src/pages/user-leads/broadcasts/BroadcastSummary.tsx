@@ -58,6 +58,7 @@ export default function BroadcastSummary({ broadcast }: Readonly<{ broadcast: Br
           )}
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <InfoRow label={t('crmWaLeads.broadcast.createdBy')} value={broadcast.created_by_name || t('crmWa.common.unknown')} />
+            {broadcast.account_phone ? <InfoRow label={t('crmWaGen.accounts.sendFrom')} value={`+${broadcast.account_phone}`} /> : null}
             {times.map((item) => (
               <InfoRow key={item.key} label={item.label} value={formatDateTime(item.at)} />
             ))}

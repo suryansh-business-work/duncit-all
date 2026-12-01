@@ -49,6 +49,11 @@ export function ProgressSection({ job, running, pct }: Readonly<{ job: WaExtract
       }}>
         {caption}
       </Typography>
+      {running && job.accounts_total > 1 && job.account_phone ? (
+        <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }}>
+          {t('crmWaGen.accounts.reading', { vars: { account: `+${job.account_phone}`, n: job.accounts_done + 1, total: job.accounts_total } })}
+        </Typography>
+      ) : null}
     </Box>
   );
 }

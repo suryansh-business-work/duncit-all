@@ -6,7 +6,8 @@ import ScheduleIcon from '@mui/icons-material/Schedule';
 import type { SvgIconComponent } from '@mui/icons-material';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
-import { waMessageStatusView } from '@duncit/utils';
+import { waAccountLabel, waMessageStatusView } from '@duncit/utils';
+import type { WaAccount } from '../waAccounts.gql';
 import type { WaChatMessage } from '../waOps.gql';
 import MessageMedia from './MessageMedia';
 
@@ -34,11 +35,20 @@ function Status({ status }: Readonly<{ status: string }>) {
 interface Props {
   message: WaChatMessage;
   name: string;
+  accounts: readonly WaAccount[];
+}
+
+/** Which of several accounts a message is on, in words; nothing to tell while there is one. */
+function accountOf(message: WaChatMessage, accounts: readonly WaAccount[]): string | null {
+  if (!message.account_phone || accounts.filter((account) => account.is_linked).length < 2) return null;
+  const account = accounts.find((item) => item.phone === message.account_phone);
+  return waAccountLabel(account ?? { phone: message.account_phone }, '');
 }
 
 /** One message: its text and file, when, and how far a sent one got. */
-export default function MessageBubble({ message, name }: Readonly<Props>) {
+export default function MessageBubble({ message, name, accounts }: Readonly<Props>) {
   const { t } = useTranslation();
+  const account = accountOf(message, accounts);
   const sent = message.direction === 'OUT';
   return (
     <Box component="article" aria-label={sent ? t('crmWaGen.chat.fromUs') : t('crmWaGen.chat.fromThem', { vars: { name } })} sx={{ alignSelf: sent ? 'flex-end' : 'flex-start', maxWidth: { xs: '92%', sm: '75%' } }}>
@@ -59,6 +69,7 @@ export default function MessageBubble({ message, name }: Readonly<Props>) {
             <span>{formatDateTime(message.sent_at)}</span>
             {sent ? <Status status={message.status} /> : null}
             {sent && message.sent_by_name ? <span>{t('crmWaGen.chat.sentBy', { vars: { name: message.sent_by_name } })}</span> : null}
+            {account ? <span>{t('crmWaGen.accounts.via', { vars: { account } })}</span> : null}
             {message.broadcast_id ? <Chip size="small" variant="outlined" label={t('crmWaGen.chat.bulk')} /> : null}
           </Stack>
           {message.error ? (

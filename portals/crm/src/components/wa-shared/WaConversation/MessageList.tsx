@@ -4,17 +4,19 @@ import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { QueryGuard } from '@duncit/ui';
+import type { WaAccount } from '../waAccounts.gql';
 import MessageBubble from './MessageBubble';
 import type { useWaMessages } from './useWaMessages';
 
 interface Props {
   chat: ReturnType<typeof useWaMessages>;
   name: string;
+  accounts: readonly WaAccount[];
   emptyText: string;
 }
 
 /** A chat, oldest at the top; it opens at the newest message and stays put while older ones load. */
-export default function MessageList({ chat, name, emptyText }: Readonly<Props>) {
+export default function MessageList({ chat, name, accounts, emptyText }: Readonly<Props>) {
   const { t } = useTranslation();
   const boxRef = useRef<HTMLDivElement | null>(null);
   const newest = chat.messages.at(-1)?.id;
@@ -48,7 +50,7 @@ export default function MessageList({ chat, name, emptyText }: Readonly<Props>) 
               </Typography>
             ) : null}
             {chat.messages.map((message) => (
-              <MessageBubble key={message.id} message={message} name={name} />
+              <MessageBubble key={message.id} message={message} name={name} accounts={accounts} />
             ))}
           </Stack>
         </Box>

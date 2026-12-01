@@ -44,7 +44,7 @@ export default function LogDetail({ log, onChanged }: Readonly<Props>) {
   const actions = useLogActions(onChanged);
   const fire = (name: string, work: () => Promise<unknown>) => fireAndForget(work(), logs.portal.crm, 'WaLogsDialog', name);
   const runLabel = log.action === 'PAUSE_SENDING' ? t('crmWaGen.logs.runPause') : t('crmWaGen.logs.runReconnect');
-  const runAction = log.action === 'PAUSE_SENDING' ? actions.pause : actions.reconnect;
+  const runAction = log.action === 'PAUSE_SENDING' ? actions.pause : () => actions.reconnect(log.account_id ?? null);
 
   return (
     <Stack spacing={2}>

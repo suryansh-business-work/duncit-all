@@ -12,7 +12,8 @@ import {
   type WaLogSummaryView,
   type WaSafetyView,
 } from '@/components/wa-shared/waOps.gql';
-import type { WaConnection, WaExtraction } from '@/pages/tools/whatsapp/whatsappQueries';
+import { WA_ACCOUNTS, type WaAccount } from '@/components/wa-shared/waAccounts.gql';
+import type { WaExtraction } from '@/pages/tools/whatsapp/whatsappQueries';
 
 /**
  * A WhatsApp extraction job as the server reports it. `__typename` is set
@@ -36,28 +37,47 @@ export const extractionJob = (overrides: Partial<WaExtraction> = {}): WaExtracti
   named: 0,
   already_leads: 0,
   duncit_users: 0,
+  account_phone: null,
+  accounts_total: 1,
+  accounts_done: 0,
   error: null,
   started_at: '2026-09-18T09:00:00.000Z',
   finished_at: null,
   ...overrides,
 });
 
-/** The gateway connection record, typed for the same fragment reason. */
-export const waConnection = (overrides: Partial<WaConnection> = {}): WaConnection & { __typename: 'WaConnection' } => ({
+/** A linked account (or a free place for one), typed for the same fragment reason. */
+export const waAccount = (overrides: Partial<WaAccount> = {}): WaAccount & { __typename: 'WaConnection' } => ({
   __typename: 'WaConnection',
-  base_url: 'https://open-wa-server.duncit.com',
-  session_id: 'duncit-crm',
-  has_api_key: false,
+  id: 'default',
   status: 'DISCONNECTED',
   phone: null,
+  name: null,
+  is_linked: false,
   last_error: null,
   connected_at: null,
   ...overrides,
 });
 
+/** An account that is linked and connected. */
+export const connectedAccount = (overrides: Partial<WaAccount> = {}): WaAccount & { __typename: 'WaConnection' } =>
+  waAccount({ status: 'CONNECTED', phone: '919812345678', is_linked: true, connected_at: '2026-11-20T10:00:00.000Z', ...overrides });
+
+/** Two connected accounts, the second one named. */
+export const twoAccounts = () => [connectedAccount(), connectedAccount({ id: 'a1', phone: '919800000002', name: 'Meera' })];
+
+/** The account list, whatever it was asked with. */
+export const accountsMock = (accounts: WaAccount[] = [connectedAccount()]): MockedResponse => ({
+  request: { query: WA_ACCOUNTS, variables: () => true },
+  result: { data: { waAccounts: accounts } },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+});
+
 /** The sending limits with today's use, all healthy. */
 export const safety = (overrides: Partial<WaSafetyView> = {}): WaSafetyView & { __typename: 'WaSafety' } => ({
   __typename: 'WaSafety',
+  account_id: 'default',
+  account_phone: null,
   daily_limit: 60,
   hourly_limit: 15,
   new_contacts_daily_limit: 30,
@@ -100,6 +120,7 @@ export const opsMock = (
 export const gatewayLog = (overrides: Partial<WaGatewayLogRow> = {}): WaGatewayLogRow & { __typename: 'WaGatewayLog' } => ({
   __typename: 'WaGatewayLog',
   id: 'log-1',
+  account_id: null,
   level: 'ERROR',
   source: 'session',
   code: 'SESSION_NOT_READY',
@@ -119,6 +140,7 @@ export const gatewayLog = (overrides: Partial<WaGatewayLogRow> = {}): WaGatewayL
 export const chatMessage = (overrides: Partial<WaChatMessage> = {}): WaChatMessage & { __typename: 'WaLeadMessage' } => ({
   __typename: 'WaLeadMessage',
   id: 'm1',
+  account_phone: null,
   direction: 'IN',
   group_name: null,
   kind: 'TEXT',
@@ -155,6 +177,7 @@ export const contactRow = (overrides: Partial<ContactRow> = {}): ContactRow => (
   is_blocked: false,
   is_lead: false,
   is_duncit_user: false,
+  accounts: ['919812345678'],
   extracted_at: '2026-11-30T06:00:00.000Z',
   duncit_user: null,
   ...overrides,
@@ -172,6 +195,7 @@ export const contactDetail = (overrides: Partial<ContactDetail> = {}): ContactDe
   number_hidden: false,
   country: 'IN',
   source_account: '919812345678',
+  accounts: ['919812345678'],
   groups: [{ jid: 'g1@g.us', name: 'Bandra Brunch Club', community_name: null, is_admin: true }],
   communities: [],
   admin_of: 1,
@@ -196,6 +220,7 @@ export const groupRow = (overrides: Partial<GroupRow> = {}): GroupRow => ({
   visible_members: 80,
   is_announce: true,
   is_admin: false,
+  accounts: ['919812345678'],
   group_created_at: null,
   synced_at: null,
   ai_city: 'Mumbai',
@@ -246,10 +271,11 @@ const FACETS: ContactFacets = {
   ],
   communities: [{ value: 'c1@g.us', label: 'Mumbai Foodies', count: 90 }],
   countries: [{ value: 'IN', label: 'IN', count: 100 }],
+  accounts: [{ value: '919812345678', label: '+919812345678', count: 100 }],
 };
 
 export const facetsMock = (facets: ContactFacets = FACETS): MockedResponse => ({
-  request: { query: WA_CONTACT_FACETS },
+  request: { query: WA_CONTACT_FACETS, variables: () => true },
   result: { data: { waContactFacets: facets } },
   maxUsageCount: Number.POSITIVE_INFINITY,
 });

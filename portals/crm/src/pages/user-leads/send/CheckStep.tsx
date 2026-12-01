@@ -10,6 +10,8 @@ import { WA_PREVIEW_BROADCAST, type BroadcastPreview } from '../waLeads.gql';
 interface Props {
   selection: WaSelection;
   text: string;
+  /** The account it goes out from; null for the first connected one. */
+  accountId: string | null;
   /** Told how many people would get the message, once the server has counted them. */
   onEligible: (count: number) => void;
 }
@@ -86,9 +88,9 @@ function PreviewBody({ preview }: Readonly<{ preview: BroadcastPreview }>) {
 }
 
 /** Step 2: who gets the message, who is left out and why, how long it takes, and how it reads. */
-export default function CheckStep({ selection, text, onEligible }: Readonly<Props>) {
+export default function CheckStep({ selection, text, accountId, onEligible }: Readonly<Props>) {
   const { data, loading, error } = useQuery<{ waPreviewBroadcast: BroadcastPreview }>(WA_PREVIEW_BROADCAST, {
-    variables: { selection, text },
+    variables: { selection, text, account_id: accountId },
     fetchPolicy: 'network-only',
   });
   const preview = data?.waPreviewBroadcast;

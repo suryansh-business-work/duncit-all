@@ -140,6 +140,11 @@ describe('one bulk send', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/user-leads\/l1$/);
   });
 
+  it('names the account it goes out from', async () => {
+    openPage([oneMock(broadcastRow({ account_id: 'a1', account_phone: '919800000002' }))]);
+    expect((await screen.findByText('Send from')).parentElement).toHaveTextContent(/^Send from\+919800000002$/);
+  });
+
   it('shows the file it sends', async () => {
     openPage([oneMock(broadcastRow({ kind: 'IMAGE', media_url: 'https://cdn.test/walk.jpg', file_name: 'walk.jpg', text: '' }))]);
     expect(await screen.findByRole('img', { name: 'File of this bulk send: walk.jpg' })).toHaveAttribute('src', 'https://cdn.test/walk.jpg');

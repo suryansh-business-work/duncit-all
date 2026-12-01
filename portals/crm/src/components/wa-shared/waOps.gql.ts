@@ -7,6 +7,8 @@ import type { WaAiJob, WaGatewayLog, WaLeadList, WaLeadMessage, WaLogSummary, Wa
 // document asking for fewer would overwrite what another one put in the cache.
 const SAFETY_FIELDS = gql`
   fragment WaSafetyFields on WaSafety {
+    account_id
+    account_phone
     daily_limit
     hourly_limit
     new_contacts_daily_limit
@@ -48,8 +50,8 @@ export const WA_OPS_STATUS = gql`
 
 export const WA_SAFETY = gql`
   ${SAFETY_FIELDS}
-  query WaSafety {
-    waSafety {
+  query WaSafety($account_id: ID) {
+    waSafety(account_id: $account_id) {
       ...WaSafetyFields
     }
   }
@@ -67,6 +69,7 @@ export const WA_SAVE_SAFETY = gql`
 const LOG_FIELDS = gql`
   fragment WaGatewayLogFields on WaGatewayLog {
     id
+    account_id
     level
     source
     code
@@ -119,6 +122,7 @@ export const WA_PAUSE_ALL_BROADCASTS = gql`
 const MESSAGE_FIELDS = gql`
   fragment WaLeadMessageFields on WaLeadMessage {
     id
+    account_phone
     direction
     group_name
     kind

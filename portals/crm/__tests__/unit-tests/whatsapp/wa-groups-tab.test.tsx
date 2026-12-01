@@ -11,13 +11,23 @@ import { WA_GROUPS, WA_SYNC_GROUP_MEMBERS } from '@/pages/tools/whatsapp/browser
 import { WA_AI_JOB, WA_CANCEL_AI_TAGGING, WA_START_AI_TAGGING } from '@/components/wa-shared/waOps.gql';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import { englishT } from '../helpers/englishT';
-import { aiJob, aiJobMock, groupRow, pageMock, recordingMock } from './fixtures';
+import { aiJob, aiJobMock, connectedAccount, groupRow, pageMock, recordingMock, twoAccounts } from './fixtures';
+
+const accounts = [connectedAccount()];
 
 function Host({ connected }: Readonly<{ connected: boolean }>) {
   const refetchRef = useRef<(() => void) | null>(null);
   return (
     <>
-      <GroupsTab community={null} onClearCommunity={vi.fn()} onOpenGroup={vi.fn()} connected={connected} refetchRef={refetchRef} />
+      <GroupsTab
+        account=""
+        accounts={accounts}
+        community={null}
+        onClearCommunity={vi.fn()}
+        onOpenGroup={vi.fn()}
+        connected={connected}
+        refetchRef={refetchRef}
+      />
       <NotifyHost />
     </>
   );
@@ -131,7 +141,7 @@ describe('reading a group’s members again', () => {
   // The grid is wider than jsdom's nominal width, so the row's own cell is drawn by itself.
   const drawAction = (options: Partial<Parameters<typeof buildGroupColumns>[1]> = {}) => {
     const onRefresh = vi.fn();
-    const columns = buildGroupColumns(englishT(), { connected: true, busyJid: null, onRefresh, ...options });
+    const columns = buildGroupColumns(englishT(), { accounts, connected: true, busyJid: null, onRefresh, ...options });
     render(<>{columns.find((column) => column.field === 'actions')?.cellRenderer?.(groupRow())}</>);
     return { onRefresh, button: screen.getByRole('button', { name: 'Refresh members of Bandra Brunch Club' }) };
   };
@@ -179,7 +189,7 @@ describe('reading a group’s members again', () => {
 });
 
 describe('buildGroupColumns', () => {
-  const columns = buildGroupColumns(englishT(), { connected: true, busyJid: null, onRefresh: vi.fn() });
+  const columns = buildGroupColumns(englishT(), { accounts: twoAccounts(), connected: true, busyJid: null, onRefresh: vi.fn() });
   const value = (field: string, over: Parameters<typeof groupRow>[0] = {}) => columns.find((column) => column.field === field)?.valueGetter?.(groupRow(over));
 
   it('shows what AI read from the name, a dash where it read nothing', () => {
@@ -188,6 +198,11 @@ describe('buildGroupColumns', () => {
     expect(value('ai_tags')).toBe('brunch, weekend');
     expect(value('ai_tags', { ai_tags: [] })).toBe('—');
     expect(value('ai_user_type')).toBe('Resident');
+  });
+
+  it('names the accounts that are in a group', () => {
+    expect(value('accounts', { accounts: ['919800000002'] })).toBe('Meera (+919800000002)');
+    expect(value('accounts', { accounts: [] })).toBe('—');
   });
 
   it('says yes or no in words, and copes with a nameless group', () => {

@@ -6,6 +6,7 @@ import type { MockedResponse } from '@apollo/client/testing';
 import type { TableQueryState } from '@duncit/table';
 import UsersTab from '@/pages/tools/whatsapp/browser/users/UsersTab';
 import FacetPicker from '@/pages/tools/whatsapp/browser/users/FacetPicker';
+import { useContactFacets } from '@/pages/tools/whatsapp/browser/useContactFacets';
 import { useQuickFilters } from '@/pages/tools/whatsapp/browser/users/quickFilters';
 import { useContactSelection } from '@/pages/tools/whatsapp/browser/users/useContactSelection';
 import { buildContactColumns } from '@/pages/tools/whatsapp/browser/users/contactColumns';
@@ -20,7 +21,7 @@ import {
 import { WA_LEAD_LISTS } from '@/components/wa-shared/waOps.gql';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import { englishT } from '../helpers/englishT';
-import { contactDetail, contactRow, facetsMock, leadList, pageMock, recordingMock } from './fixtures';
+import { connectedAccount, contactDetail, contactRow, facetsMock, leadList, pageMock, recordingMock, twoAccounts } from './fixtures';
 import { clickRow, tick } from './gridMock';
 
 vi.mock('@duncit/table', async (importOriginal) => {
@@ -28,10 +29,13 @@ vi.mock('@duncit/table', async (importOriginal) => {
   return recordGrid(await importOriginal<typeof import('@duncit/table')>());
 });
 
-function Host() {
-  const quick = useQuickFilters();
+const accounts = [connectedAccount()];
+
+function Host({ account = '' }: Readonly<{ account?: string }>) {
+  const quick = useQuickFilters(account);
+  const facets = useContactFacets(account);
   const refetchRef = useRef<(() => void) | null>(null);
-  return <UsersTab quick={quick} refetchRef={refetchRef} />;
+  return <UsersTab quick={quick} facets={facets} accounts={accounts} refetchRef={refetchRef} />;
 }
 
 const listsMock = (lists: object[] = [leadList(), leadList({ id: 'smart', name: 'New this week', kind: 'SMART' })]): MockedResponse => ({
@@ -387,17 +391,24 @@ describe('the people table’s cells', () => {
 });
 
 describe('buildContactColumns', () => {
-  const columns = buildContactColumns(englishT(), [{ value: 'IN', label: '', count: 4 }]);
+  const columns = buildContactColumns(englishT(), [{ value: 'IN', label: '', count: 4 }], twoAccounts());
   const column = (field: string) => columns.find((item) => item.field === field);
 
   it('names every column after the server’s own key and cannot sort by what the server cannot', () => {
     expect(columns.map((item) => item.field)).toEqual([
-      'display_name', 'phone', 'country', 'groups', 'communities', 'is_lead', 'is_duncit_user', 'groups_count', 'admin_of',
+      'display_name', 'phone', 'country', 'groups', 'communities', 'accounts', 'is_lead', 'is_duncit_user', 'groups_count', 'admin_of',
       'messages_count', 'last_message_at', 'last_message_text', 'is_business', 'is_my_contact', 'is_blocked', 'number_hidden', 'extracted_at',
     ]);
     expect(columns.filter((item) => item.sortable === false).map((item) => item.field)).toEqual([
       'last_message_text', 'is_my_contact', 'is_blocked', 'number_hidden',
     ]);
+  });
+
+  it('names the accounts that know a person, by number once one is logged out', () => {
+    const value = (phones: string[]) => column('accounts')?.valueGetter?.(contactRow({ accounts: phones }));
+    expect(value(['919800000002', '919812345678'])).toBe('Meera (+919800000002), +919812345678');
+    expect(value(['910000000000'])).toBe('+910000000000');
+    expect(value([])).toBe('—');
   });
 
   it('offers the countries that exist', () => {

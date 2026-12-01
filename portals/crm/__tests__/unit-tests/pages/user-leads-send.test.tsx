@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router';
 import BulkSendDialog from '@/pages/user-leads/send/BulkSendDialog';
 import { WA_CREATE_BROADCAST, WA_PREVIEW_BROADCAST, type BroadcastPreview } from '@/pages/user-leads/waLeads.gql';
 import { opsMock, preview } from '../fixtures/waLeads';
+import { accountsMock, twoAccounts } from '../whatsapp/fixtures';
 
 const { notifySuccess } = vi.hoisted(() => ({ notifySuccess: vi.fn() }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/dialogs')>()), notifySuccess }));
@@ -20,7 +21,7 @@ const message = { name: 'Diwali walk', kind: 'TEXT', text: 'Hi {{name|there}}', 
 const previewMock = (over: Partial<BroadcastPreview> = {}): MockedResponse => {
   const data = preview(over);
   return {
-    request: { query: WA_PREVIEW_BROADCAST, variables: { selection, text: message.text } },
+    request: { query: WA_PREVIEW_BROADCAST, variables: { selection, text: message.text, account_id: null } },
     maxUsageCount: Number.POSITIVE_INFINITY,
     result: {
       data: {
@@ -35,11 +36,11 @@ const createMock = (start: boolean, result: MockedResponse['result']): MockedRes
 });
 const created = (status: string) => vi.fn(() => ({ data: { waCreateBroadcast: { __typename: 'WaBroadcast', id: 'b9', status } } }));
 
-const open = (mocks: MockedResponse[] = [previewMock()], health = 'OK') => {
+const open = (mocks: MockedResponse[] = [previewMock()], health = 'OK', accounts = accountsMock()) => {
   const onClose = vi.fn();
   const onCreated = vi.fn();
   const tree = (picked: object, count: number) => (
-    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[...mocks, opsMock(health)]}>
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[...mocks, opsMock(health), accounts]}>
       <MemoryRouter>
         <BulkSendDialog open selection={picked} count={count} onClose={onClose} onCreated={onCreated} />
       </MemoryRouter>
@@ -65,6 +66,34 @@ const start = () => screen.getByRole('button', { name: 'Start sending to 9' });
 
 beforeEach(() => {
   notifySuccess.mockClear();
+});
+
+describe('the account a bulk send goes out from', () => {
+  it('is the first connected one, unless another is picked', async () => {
+    const seen = vi.fn((_variables: Record<string, unknown>) => true);
+    const checked: MockedResponse = { ...previewMock(), request: { query: WA_PREVIEW_BROADCAST, variables: seen } };
+    const saved = vi.fn((_variables: Record<string, unknown>) => true);
+    const create: MockedResponse = {
+      request: { query: WA_CREATE_BROADCAST, variables: saved },
+      result: { data: { waCreateBroadcast: { __typename: 'WaBroadcast', id: 'b9', status: 'DRAFT' } } },
+    };
+    const { onCreated } = open([checked, create], 'OK', accountsMock(twoAccounts()));
+    const picker = await screen.findByRole('combobox', { name: 'Send from' });
+    expect(picker).toHaveTextContent('The first connected account');
+    fireEvent.mouseDown(picker);
+    fireEvent.click(await screen.findByRole('option', { name: 'Meera (+919800000002)' }));
+    await toConfirm();
+    expect(seen).toHaveBeenLastCalledWith({ selection, text: message.text, account_id: 'a1' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Save as draft' }));
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith('b9'));
+    expect(saved).toHaveBeenCalledWith({ input: { ...message, selection, start: false, account_id: 'a1' } });
+  });
+
+  it('is not asked about while only one is connected', async () => {
+    open();
+    expect(await screen.findByRole('textbox', { name: /^Name of this bulk send/ })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Send from' })).toBeNull();
+  });
 });
 
 describe('the bulk send wizard', () => {

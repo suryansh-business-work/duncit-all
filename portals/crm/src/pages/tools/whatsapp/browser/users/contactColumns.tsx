@@ -1,6 +1,8 @@
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import type { Translate } from '@duncit/shell';
 import { waGroupLabel, waPhoneLabel } from '@duncit/utils';
+import type { WaAccount } from '../../../../../components/wa-shared/waAccounts.gql';
+import { accountColumn } from '../accountColumn';
 import type { ContactRow, Facet } from '../browser.gql';
 import { DuncitCell, LastMessageCell, LeadCell, NameCell, RefChips, YesNoCell } from './contactCells';
 
@@ -28,7 +30,7 @@ const count = (field: 'groups_count' | 'admin_of' | 'messages_count', headerName
 });
 
 /** The people table's columns; the field names are the server's own sort and filter keys. */
-export function buildContactColumns(t: Translate, countries: readonly Facet[]): Column[] {
+export function buildContactColumns(t: Translate, countries: readonly Facet[], accounts: readonly WaAccount[]): Column[] {
   return [
     {
       field: 'display_name',
@@ -69,6 +71,7 @@ export function buildContactColumns(t: Translate, countries: readonly Facet[]): 
       cellRenderer: (row) => <RefChips refs={row.communities} />,
       valueGetter: (row) => row.communities.map((item) => item.name || item.jid).join(', '),
     },
+    accountColumn<ContactRow>(t, accounts),
     {
       field: 'is_lead',
       headerName: t('crmWaGen.users.colLead'),

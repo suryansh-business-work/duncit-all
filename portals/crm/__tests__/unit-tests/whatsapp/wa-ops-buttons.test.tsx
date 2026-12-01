@@ -1,5 +1,5 @@
 import '../helpers/agGridEnv';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -10,18 +10,18 @@ import { reasonText } from '@/components/wa-shared/reasonText';
 import { WA_GATEWAY_LOGS, WA_OPS_STATUS, WA_SAFETY, WA_SAVE_SAFETY } from '@/components/wa-shared/waOps.gql';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import { englishT } from '../helpers/englishT';
-import { opsMock, pageMock, recordingMock, safety } from './fixtures';
+import { accountsMock, opsMock, pageMock, recordingMock, safety, twoAccounts } from './fixtures';
 
-const renderButtons = (mocks: MockedResponse[]) =>
+const renderButtons = (mocks: MockedResponse[], accounts = accountsMock()) =>
   renderWithApollo(
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <WaOpsButtons />
       <NotifyHost />
     </LocalizationProvider>,
-    mocks,
+    [accounts, ...mocks],
   );
 const safetyMock = (value = safety()): MockedResponse => ({
-  request: { query: WA_SAFETY },
+  request: { query: WA_SAFETY, variables: () => true },
   result: { data: { waSafety: value } },
   maxUsageCount: Number.POSITIVE_INFINITY,
 });
@@ -99,7 +99,7 @@ describe('WaSafetyDialog', () => {
     fireEvent.click(dialog.getByTestId('wa-safety-save'));
     expect(await screen.findByTestId('notify-success')).toHaveTextContent('Sending limits saved');
     // Only what the form edits is sent: today's use is the server's own.
-    const { __typename, sent_today, sent_last_hour, new_contacts_today, consecutive_failures, next_send_at, health, reasons, ...edited } = safety({
+    const { __typename, account_id, account_phone, sent_today, sent_last_hour, new_contacts_today, consecutive_failures, next_send_at, health, reasons, ...edited } = safety({
       daily_limit: 80,
     });
     expect(save.seen).toHaveBeenCalledWith({ input: edited });
@@ -118,8 +118,33 @@ describe('WaSafetyDialog', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
+  it('shows the use of one account when several are connected', async () => {
+    const seen = vi.fn((_variables: Record<string, unknown>) => true);
+    const limits: MockedResponse = {
+      request: { query: WA_SAFETY, variables: seen },
+      result: (variables: Record<string, unknown> = {}) => ({
+        data: { waSafety: safety(variables.account_id === 'a1' ? { account_id: 'a1', sent_today: 30 } : { sent_today: 12 }) },
+      }),
+      maxUsageCount: Number.POSITIVE_INFINITY,
+    };
+    renderButtons([opsMock(), limits], accountsMock(twoAccounts()));
+    const dialog = await open();
+    expect(await dialog.findByText('12 of 60')).toBeInTheDocument();
+    fireEvent.mouseDown(await dialog.findByRole('combobox', { name: 'Used by' }));
+    fireEvent.click(await screen.findByRole('option', { name: 'Meera (+919800000002)' }));
+    expect(await dialog.findByText('30 of 60')).toBeInTheDocument();
+    expect(seen).toHaveBeenLastCalledWith({ account_id: 'a1' });
+  });
+
+  it('asks for no account while there is only one', async () => {
+    renderButtons([opsMock(), safetyMock()]);
+    const dialog = await open();
+    expect(await dialog.findByTestId('wa-usage')).toBeInTheDocument();
+    expect(dialog.queryByRole('combobox', { name: 'Used by' })).toBeNull();
+  });
+
   it('says when the limits cannot be read', async () => {
-    renderButtons([opsMock(), { request: { query: WA_SAFETY }, error: new Error('Limits are unavailable') }]);
+    renderButtons([opsMock(), { request: { query: WA_SAFETY, variables: () => true }, error: new Error('Limits are unavailable') }]);
     const dialog = await open();
     expect(await dialog.findByText('Limits are unavailable')).toBeInTheDocument();
   });

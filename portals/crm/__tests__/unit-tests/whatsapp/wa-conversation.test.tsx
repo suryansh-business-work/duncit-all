@@ -13,7 +13,7 @@ import {
   type WaChatMessage,
 } from '@/components/wa-shared/waOps.gql';
 import { renderWithApollo } from '../helpers/renderWithApollo';
-import { chatMessage, opsMock, recordingMock } from './fixtures';
+import { accountsMock, chatMessage, opsMock, recordingMock, twoAccounts } from './fixtures';
 
 const { download, upload } = vi.hoisted(() => ({ download: vi.fn(), upload: vi.fn() }));
 vi.mock('@duncit/utils', async (importOriginal) => ({
@@ -38,13 +38,13 @@ const pageOf = (items: Typed[], options: { page?: number; scope?: string; total?
   maxUsageCount: options.uses ?? 1,
 });
 
-const renderChat = (mocks: MockedResponse[], props: Partial<Parameters<typeof WaConversation>[0]> = {}) =>
+const renderChat = (mocks: MockedResponse[], props: Partial<Parameters<typeof WaConversation>[0]> = {}, accounts = accountsMock()) =>
   renderWithApollo(
     <>
       <WaConversation phone={PHONE} name="Ravi Kumar" {...props} />
       <NotifyHost />
     </>,
-    [opsMock(), ...mocks],
+    [opsMock(), accounts, ...mocks],
     { route: '/user-leads/l1' },
   );
 const chatLog = () => within(screen.getByRole('log', { name: 'Messages with Ravi Kumar' }));
@@ -97,6 +97,46 @@ describe('WaConversation, reading', () => {
     expect(screen.getByText('Bandra Brunch Club')).toBeInTheDocument();
     expect(screen.queryByTestId('wa-message-form')).toBeNull();
     expect(screen.getByTestId('location')).toHaveTextContent('/user-leads/l1?selectedtab_chat=groups');
+  });
+
+  it('says which account each message is on while several are linked', async () => {
+    const page = pageOf([
+      chatMessage({ id: 'm3', direction: 'OUT', status: 'SENT', text: 'From Meera', account_phone: '919800000002' }),
+      chatMessage({ id: 'm2', text: 'To a number logged out since', account_phone: '910000000000' }),
+      chatMessage({ id: 'm1', text: 'Old message', account_phone: null }),
+    ]);
+    renderChat([page], {}, accountsMock(twoAccounts()));
+    expect(await screen.findByText('Account: Meera (+919800000002)')).toBeInTheDocument();
+    expect(screen.getByText('Account: +910000000000')).toBeInTheDocument();
+    expect(screen.getAllByText(/^Account: /)).toHaveLength(2);
+  });
+
+  it('does not name the only account', async () => {
+    renderChat([pageOf([chatMessage({ id: 'm1', account_phone: '919812345678' })])]);
+    expect(await screen.findByText('Hello there')).toBeInTheDocument();
+    expect(screen.queryByText(/^Account: /)).toBeNull();
+    expect(screen.queryByRole('combobox', { name: 'Send from' })).toBeNull();
+  });
+
+  it('sends from the account that is picked, and from the usual one otherwise', async () => {
+    const sent = recordingMock(WA_SEND_MESSAGE, { data: { waSendMessage: chatMessage({ id: 'm9', direction: 'OUT', status: 'SENT' }) } });
+    renderChat([pageOf([], { uses: Number.POSITIVE_INFINITY }), sent.mock], {}, accountsMock(twoAccounts()));
+    const write = async (text: string) => {
+      fireEvent.change(await screen.findByRole('textbox', { name: /^Message/ }), { target: { value: text } });
+      fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    };
+    const picker = await screen.findByRole('combobox', { name: 'Send from' });
+    expect(picker).toHaveTextContent('The account that already talks with this person');
+    await write('One');
+    await waitFor(() => expect(sent.seen).toHaveBeenCalledTimes(1));
+    expect(sent.seen.mock.calls[0][0].input).not.toHaveProperty('account_id');
+
+    fireEvent.mouseDown(picker);
+    fireEvent.click(await screen.findByRole('option', { name: 'Meera (+919800000002)' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled());
+    await write('Two');
+    await waitFor(() => expect(sent.seen).toHaveBeenCalledTimes(2));
+    expect(sent.seen.mock.calls[1][0].input).toMatchObject({ account_id: 'a1', text: 'Two' });
   });
 
   it('says when no group messages were read', async () => {

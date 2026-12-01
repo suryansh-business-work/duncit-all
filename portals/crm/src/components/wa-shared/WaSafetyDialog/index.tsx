@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Box, Dialog, DialogContent, DialogContentText, DialogTitle, Stack, Typography } from '@mui/material';
 import type { MutationWaSaveSafetyArgs } from '@duncit/gql-types';
@@ -7,7 +8,9 @@ import { useTranslation } from '@duncit/shell';
 import { QueryGuard } from '@duncit/ui';
 import { WaSafetyForm, type WaSafetyFormValues } from '../../../forms/wa-safety';
 import { reasonText } from '../reasonText';
+import { useWaAccountList } from '../useWaAccountList';
 import { useWaAction } from '../useWaAction';
+import WaAccountSelect from '../WaAccountSelect';
 import { WA_OPS_STATUS, WA_SAFETY, WA_SAVE_SAFETY, type WaSafetyView } from '../waOps.gql';
 import UsageBars from './UsageBars';
 
@@ -76,13 +79,28 @@ function SafetyBody({ safety, onClose }: Readonly<{ safety: WaSafetyView; onClos
 /** Sending limits: today's use, what limits sending now, and every limit in one form. */
 export default function WaSafetyDialog({ open, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { data, loading, error } = useQuery<{ waSafety: WaSafetyView }>(WA_SAFETY, { skip: !open, fetchPolicy: 'network-only' });
+  const accounts = useWaAccountList();
+  const [accountId, setAccountId] = useState<string | null>(null);
+  const { data, loading, error } = useQuery<{ waSafety: WaSafetyView }>(WA_SAFETY, {
+    variables: { account_id: accountId },
+    skip: !open,
+    fetchPolicy: 'network-only',
+  });
   const safety = data?.waSafety;
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="wa-safety-title">
       <DialogTitle id="wa-safety-title">{t('crmWaGen.safety.title')}</DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ mb: 2 }}>{t('crmWaGen.safety.intro')}</DialogContentText>
+        <Box sx={{ mb: 2 }}>
+          <WaAccountSelect
+            label={t('crmWaGen.accounts.limitsOf')}
+            accounts={accounts}
+            value={accountId}
+            anyLabel={t('crmWaGen.accounts.sendFromFirst')}
+            onChange={setAccountId}
+          />
+        </Box>
         <QueryGuard loading={loading && !safety} error={safety ? undefined : error} notFound={open && !safety}>
           {() => (safety ? <SafetyBody safety={safety} onClose={onClose} /> : null)}
         </QueryGuard>

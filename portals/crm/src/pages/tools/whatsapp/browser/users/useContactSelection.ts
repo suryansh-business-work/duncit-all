@@ -4,10 +4,11 @@ import { waSelection, type WaSelection } from '@duncit/utils';
 import type { WaTableScope } from '../../../../../components/wa-shared/useWaTableFetch';
 import type { ContactRow } from '../browser.gql';
 
-/** What "every row that matches" means: the search, the filters and the group or community, not the page. */
+/** What "every row that matches" means: the search, the filters and the group, community or account, not the page. */
 function viewQuery(query: TableQueryState, scope: WaTableScope) {
   const { search, filters } = tableQueryToGql(query).query;
-  return { search, filters, group_jid: scope.group_jid ?? null, community_jid: scope.community_jid ?? null };
+  const { group_jid = null, community_jid = null, account = null } = scope;
+  return { search, filters, group_jid, community_jid, ...(account ? { account } : {}) };
 }
 
 /**

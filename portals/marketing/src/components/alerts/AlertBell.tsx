@@ -27,8 +27,9 @@ export default function AlertBell() {
   const Icon = feed?.prefs.muted ? NotificationsOffIcon : NotificationsIcon;
 
   const open = ({ currentTarget }: MouseEvent<HTMLElement>) => {
-    setOpened({ anchor: currentTarget, fresh: new Set(feed?.items.filter((alert) => alert.unread).map(({ id }) => id)) });
-    return unread > 0 ? markSeen() : undefined;
+    const fresh = (feed?.items ?? []).filter((alert) => alert.unread);
+    setOpened({ anchor: currentTarget, fresh: new Set(fresh.map(({ id }) => id)) });
+    return fresh.length > 0 ? markSeen(fresh[0].at) : undefined;
   };
 
   return (

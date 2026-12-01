@@ -297,6 +297,15 @@ describe('InboxDrawer — answering', () => {
     await waitFor(() => expect(box()).toHaveValue(''));
   });
 
+  it('sends brackets only once their sender says they are meant, and tells the server so', async () => {
+    const comment = makeInboxComment();
+    renderDrawer(comment, [replyToSocialCommentMock('c1', '[Duncit] Hi', comment, true)]);
+    fireEvent.change(box(), { target: { value: '[Duncit] Hi' } });
+    fireEvent.click(screen.getByTestId('inbox-send'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Send as written' }));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Reply sent.', 'success'));
+  });
+
   it('keeps the box as it was when the draft or the send fails', async () => {
     renderDrawer(makeInboxComment(), [suggestSocialReplyErrorMock('c1', 'AI is switched off'), replyToSocialCommentErrorMock('c1', 'Hello', 'Not sent')]);
     fireEvent.click(screen.getByTestId('inbox-suggest'));

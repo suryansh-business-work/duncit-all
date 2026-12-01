@@ -38,7 +38,7 @@ export function useAlerts() {
     error,
     saving: saveState.loading,
     /** Read up to the newest one on screen: one that arrives meanwhile is still new. */
-    markSeen: () => then(() => seenMut({ variables: { up_to: feed?.items[0]?.at ?? null } })),
+    markSeen: (newest: string) => then(() => seenMut({ variables: { up_to: newest } })),
     save: (input: MarketingAlertPrefsInput) => then(() => saveMut({ variables: { input } })),
   };
 }

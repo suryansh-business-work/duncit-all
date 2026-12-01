@@ -130,8 +130,9 @@ export const setSocialCommentStatusErrorMock = (id: string, status: SocialInboxS
   ...rejection(message),
 });
 
-export const replyToSocialCommentMock = (id: string, text: string, comment: InboxComment): MockedResponse => ({
-  request: { query: REPLY_TO_SOCIAL_COMMENT, variables: { id, text } },
+/** `asWritten` is a reply whose brackets its sender says are meant. */
+export const replyToSocialCommentMock = (id: string, text: string, comment: InboxComment, asWritten = false): MockedResponse => ({
+  request: { query: REPLY_TO_SOCIAL_COMMENT, variables: { id, text, ...(asWritten ? { allow_placeholders: true } : {}) } },
   result: { data: { replyToSocialComment: gqlComment(comment) } },
 });
 

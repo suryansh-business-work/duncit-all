@@ -12,7 +12,7 @@ export const blanksValues = (blanks: readonly Blank[]): BlanksValues => ({ answe
 
 /** The answers by the blank they are for. */
 export const answersByBlank = (blanks: readonly Blank[], { answers }: BlanksValues): ReadonlyMap<string, string> =>
-  new Map(blanks.map(({ key }, at) => [key, answers[at]?.value ?? '']));
+  new Map(answers.map(({ value }, at) => [blanks[at].key, value]));
 
 /** Every blank has an answer that is not a blank itself, and the whole message still fits the network. */
 export const blanksSchema = (t: Translate, message: ReturnType<typeof readBlanks>, max: number) =>

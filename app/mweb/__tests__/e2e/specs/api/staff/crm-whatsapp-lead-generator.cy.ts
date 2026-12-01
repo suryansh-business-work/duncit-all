@@ -52,6 +52,15 @@ const WRITES = [
   call('waLogout', `mutation E2eWaLogout { waLogout { id } }`),
   call('waPairingCode', `mutation E2eWaPair { waPairingCode(phone: "919999999999") }`),
 ];
+/** What one account knows: as many people as its facet counts, part of everyone, each naming the account. */
+const expectOnlyAccount = (token: string, { value, count }: { value: string; count: number }, everyone: number): void => {
+  const own = call('waContacts', `query E2eWaOwn { waContacts(input: { page: 1, page_size: 5, account: "${value}" }) { total items { accounts } } }`);
+  expectRead<{ total: number; items: { accounts: string[] }[] }>(token, own).then((list) => {
+    expect(list.total, 'matches its facet').to.equal(count);
+    expect(list.total, 'part of everyone').to.be.at.most(everyone);
+    list.items.forEach((contact) => expect(contact.accounts, 'names the account').to.include(value));
+  });
+};
 const QR = call('waQr', `query E2eWaQr { waQr { status } }`);
 
 describe('API · WhatsApp Lead Generator: the stored connection and the cached counts agree', { testIsolation: false }, () => {
@@ -139,14 +148,7 @@ describe('API · WhatsApp Lead Generator: the stored connection and the cached c
       });
       expectRead<{ accounts: { value: string; count: number }[] }>(token, OPS.contactFacets).then(({ accounts }) => {
         expectRead<{ total: number }>(token, LISTS.total_contacts).then((all) => {
-          accounts.slice(0, 3).forEach(({ value, count }) => {
-            const own = call('waContacts', `query E2eWaOwn { waContacts(input: { page: 1, page_size: 5, account: "${value}" }) { total items { accounts } } }`);
-            expectRead<{ total: number; items: { accounts: string[] }[] }>(token, own).then((page) => {
-              expect(page.total, 'matches its facet').to.equal(count);
-              expect(page.total, 'part of everyone').to.be.at.most(all.total);
-              page.items.forEach((contact) => expect(contact.accounts, 'names the account').to.include(value));
-            });
-          });
+          accounts.slice(0, 3).forEach((account) => expectOnlyAccount(token, account, all.total));
         });
       });
     });

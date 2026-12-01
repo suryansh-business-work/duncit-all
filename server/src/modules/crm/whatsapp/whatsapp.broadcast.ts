@@ -134,9 +134,8 @@ export function broadcastText(text: string, lead: LeadForSend | null, footer: st
 const toIso = (value: Date | null | undefined): string | null => (value ? new Date(value).toISOString() : null);
 
 /** The account a bulk send goes out from; null when that account was logged out for good. */
-async function accountOf(doc: Pick<WaBroadcastDoc, 'account_key'>): Promise<WaConnectionRow | null> {
-  return doc.account_key ? WaConnectionModel.findOne({ key: doc.account_key }) : primaryAccount();
-}
+const accountOf = (doc: Pick<WaBroadcastDoc, 'account_key'>): Promise<WaConnectionRow | null> =>
+  doc.account_key ? WaConnectionModel.findOne({ key: doc.account_key }).exec() : primaryAccount();
 
 async function toBroadcast(doc: WaBroadcastDoc) {
   const account = await accountOf(doc);

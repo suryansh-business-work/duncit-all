@@ -4,9 +4,9 @@ import { z } from 'zod';
 import type { Translate } from './translate';
 
 /** What a person may type between the digits of a number. */
-const SEPARATORS = [' ', '-', '(', ')', '.', '+'];
+const SEPARATORS = new Set([' ', '-', '(', ')', '.', '+']);
 
-const digitsOf = (value: string): string => [...value].filter((char) => !SEPARATORS.includes(char)).join('');
+const digitsOf = (value: string): string => [...value].filter((char) => !SEPARATORS.has(char)).join('');
 
 /**
  * Linking a WhatsApp account with its phone number instead of the QR (CRM › Tools › WhatsApp Lead

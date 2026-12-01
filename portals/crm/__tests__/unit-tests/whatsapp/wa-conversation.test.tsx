@@ -137,6 +137,13 @@ describe('WaConversation, reading', () => {
     await write('Two');
     await waitFor(() => expect(sent.seen).toHaveBeenCalledTimes(2));
     expect(sent.seen.mock.calls[1][0].input).toMatchObject({ account_id: 'a1', text: 'Two' });
+
+    fireEvent.mouseDown(picker);
+    fireEvent.click(await screen.findByRole('option', { name: 'The account that already talks with this person' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled());
+    await write('Three');
+    await waitFor(() => expect(sent.seen).toHaveBeenCalledTimes(3));
+    expect(sent.seen.mock.calls[2][0].input).not.toHaveProperty('account_id');
   });
 
   it('says when no group messages were read', async () => {

@@ -26,7 +26,7 @@ const NONE: WaAccount[] = [];
  * - A start that fails is retried a couple of times, for accounts somebody started on this visit.
  */
 export function useWaAccounts() {
-  const { data, loading, error, refetch, startPolling, stopPolling } = useQuery<WaAccountsData>(WA_ACCOUNTS, {
+  const { data, loading, error: loadError, refetch, startPolling, stopPolling } = useQuery<WaAccountsData>(WA_ACCOUNTS, {
     variables: { refresh: true },
     fetchPolicy: 'network-only',
   });
@@ -55,12 +55,12 @@ export function useWaAccounts() {
       let ok = true;
       try {
         await change();
-      } catch (failure) {
+      } catch (error) {
         ok = false;
-        LOGGER.warn(SCOPE, operation, { error: failure });
-        setActionError(parseApiError(failure));
+        LOGGER.warn(SCOPE, operation, { error });
+        setActionError(parseApiError(error));
       }
-      await refetch().catch((failure: unknown) => LOGGER.warn(SCOPE, 'refetch', { error: failure }));
+      await refetch().catch((error: unknown) => LOGGER.warn(SCOPE, 'refetch', { error }));
       setBusy(null);
       setChanges((made) => made + 1);
       return ok;
@@ -135,8 +135,8 @@ export function useWaAccounts() {
   );
 
   return useMemo(
-    () => ({ accounts, loading: loading && !data, error: data ? undefined : error, busy, actionError, start, add, disconnect, logout, cancelLinking, refetch }),
-    [accounts, loading, data, error, busy, actionError, start, add, disconnect, logout, cancelLinking, refetch],
+    () => ({ accounts, loading: loading && !data, error: data ? undefined : loadError, busy, actionError, start, add, disconnect, logout, cancelLinking, refetch }),
+    [accounts, loading, data, loadError, busy, actionError, start, add, disconnect, logout, cancelLinking, refetch],
   );
 }
 

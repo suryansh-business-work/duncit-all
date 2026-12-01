@@ -29,11 +29,51 @@ const ENTITY_CONSOLES = 'packages/entity-consoles/src';
 const MODEL_PICKERS = 'packages/shell/src/ai-models';
 
 /**
- * What the CRM app's own frame sends: who is signed in, the languages and their
- * words, and Report an issue. A portal's frame sends the same from @duncit/shell,
- * so they are no console's screens and lend its connector nothing.
+ * What the CRM app's own frame sends. A portal's frame sends the same from
+ * @duncit/shell and the packages it mounts (the profile page, Ask Duncit, the
+ * background tasks, a table's change log and bulk delete, the dashboard layout,
+ * the upload fields, the rich text editor), so they are no console's screens
+ * and lend its connector nothing.
  */
-const APP_CHROME: ReadonlySet<string> = new Set(['QUERY:me', 'QUERY:publicLocales', 'QUERY:publicTranslations', 'MUTATION:submitAppFeedback']);
+const APP_CHROME: ReadonlySet<string> = new Set([
+  // Who is signed in, the languages and their words, the platform's settings, and Report an issue.
+  'QUERY:me',
+  'QUERY:publicLocales',
+  'QUERY:publicTranslations',
+  'QUERY:publicAppSettings',
+  'QUERY:publicFeatureFlags',
+  'MUTATION:submitAppFeedback',
+  // The profile page.
+  'QUERY:myPortalAccess',
+  'QUERY:myMailPreferences',
+  'QUERY:myWhatsappPreference',
+  'QUERY:myCommunicationPreference',
+  'MUTATION:setMyMailPreference',
+  'MUTATION:setMyWhatsappPreference',
+  'MUTATION:setMyLocale',
+  'MUTATION:updateMyProfile',
+  'MUTATION:updateMyProfileVisibility',
+  // Ask Duncit.
+  'QUERY:agentAvailability',
+  'QUERY:askBots',
+  'MUTATION:agentChat',
+  'MUTATION:askBotChat',
+  // The background tasks, and what every table offers.
+  'QUERY:myBackgroundJobs',
+  'QUERY:bulkDeletableTables',
+  'QUERY:tableChangeLogs',
+  'MUTATION:startBulkDelete',
+  'MUTATION:cancelBackgroundJob',
+  'MUTATION:dismissBackgroundJob',
+  'MUTATION:clearFinishedBackgroundJobs',
+  // The dashboard's layout, the upload fields and the rich text editor.
+  'QUERY:myDashboardLayout',
+  'MUTATION:saveDashboardLayout',
+  'MUTATION:resetDashboardLayout',
+  'QUERY:uploadSettings',
+  'QUERY:aiMonitoringConfig',
+  'MUTATION:aiImproveRichText',
+]);
 
 /**
  * Each console checked: its connector, where its screens live, and a floor on
@@ -151,6 +191,14 @@ describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast
       return !isListedOn(tool, connector) && !chrome?.has(operation);
     });
     expect(unreachable).toEqual([]);
+  });
+
+  it('counts as its frame only what it really sends and its connector does not list', () => {
+    const wrong = [...(chrome ?? [])].filter((operation) => {
+      const tool = graphqlTools.get(operation);
+      return !operations.includes(operation) || (tool && isListedOn(tool, connector));
+    });
+    expect(wrong).toEqual([]);
   });
 
   it('is lent only operations its screens really send, so the list cannot rot', () => {

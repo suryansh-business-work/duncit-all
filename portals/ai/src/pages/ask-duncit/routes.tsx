@@ -13,6 +13,9 @@ import AskDuncitFeedbackPage from './feedback';
 import AskDuncitCostPage from './cost';
 import AskDuncitFlagsPage from './flags';
 import AskDuncitControlCenterPage from './control-center';
+import AskDuncitUsersPage from './users';
+import AskDuncitGuardPage from './guard';
+import AskDuncitContextPage from './context';
 
 const PAGES: ReadonlyArray<[string, () => ReactElement]> = [
   ['/ask-duncit', () => <AskDuncitDashboardPage />],
@@ -28,6 +31,9 @@ const PAGES: ReadonlyArray<[string, () => ReactElement]> = [
   ['/ask-duncit/cost', () => <AskDuncitCostPage />],
   ['/ask-duncit/flags', () => <AskDuncitFlagsPage />],
   ['/ask-duncit/control-center', () => <AskDuncitControlCenterPage />],
+  ['/ask-duncit/users', () => <AskDuncitUsersPage />],
+  ['/ask-duncit/guard', () => <AskDuncitGuardPage />],
+  ['/ask-duncit/context', () => <AskDuncitContextPage />],
 ];
 
 /** The AI portal's Ask Duncit section, each page inside the authenticated shell. */

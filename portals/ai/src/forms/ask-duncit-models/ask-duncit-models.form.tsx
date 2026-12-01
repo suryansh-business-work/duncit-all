@@ -45,6 +45,9 @@ export default function AskDuncitModelsForm({ initialValues, submitting, onSubmi
     resolver: zodResolver(schema) as unknown as ModelsResolver,
     mode: 'onChange',
   });
+  // Read together: behind an || the validity is only subscribed to after the first
+  // change, and Save stayed off until a second one.
+  const { isDirty, isValid } = formState;
   useEffect(() => reset(initialValues), [initialValues, reset]);
 
   return (
@@ -70,7 +73,7 @@ export default function AskDuncitModelsForm({ initialValues, submitting, onSubmi
             ))}
           </Grid>
           <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-            <DuncitButton type="submit" variant="contained" disabled={submitting || !formState.isDirty || !formState.isValid}>
+            <DuncitButton type="submit" variant="contained" disabled={submitting || !isDirty || !isValid}>
               {t('ai.askDuncit.save')}
             </DuncitButton>
           </Stack>

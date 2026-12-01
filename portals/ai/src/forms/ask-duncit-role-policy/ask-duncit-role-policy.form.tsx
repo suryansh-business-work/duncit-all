@@ -9,7 +9,7 @@ import { RhfModelSelect, useTranslation } from '@duncit/shell';
 import { buildAskDuncitRolePolicySchema, type AskDuncitRolePolicyFormProps, type AskDuncitRolePolicyValues } from './ask-duncit-role-policy.types';
 
 type PolicyResolver = Resolver<AskDuncitRolePolicyValues, unknown, AskDuncitRolePolicyValues>;
-const SWITCHES = ['enabled', 'allow_write', 'approve_all_writes'] as const;
+const SWITCHES = ['enabled', 'allow_write', 'approve_all_writes', 'app_tools_only'] as const;
 const ALL = '*';
 
 /** One role's capabilities, model, approvals and quotas (RHF + Zod). */
@@ -17,7 +17,7 @@ export default function AskDuncitRolePolicyForm({ initialValues, categories, dis
   const { t } = useTranslation();
   const schema = useMemo(() => buildAskDuncitRolePolicySchema(t), [t]);
   const switchLabels = useMemo(
-    () => ({ enabled: t('ai.askDuncit.control.roleEnabled'), allow_write: t('ai.askDuncit.control.allowWrite'), approve_all_writes: t('ai.askDuncit.control.approveAll') }),
+    () => ({ enabled: t('ai.askDuncit.control.roleEnabled'), allow_write: t('ai.askDuncit.control.allowWrite'), approve_all_writes: t('ai.askDuncit.control.approveAll'), app_tools_only: t('ai.askDuncit.control.appOnly') }),
     [t]
   );
   const { control, handleSubmit, reset, formState } = useForm<AskDuncitRolePolicyValues, unknown, AskDuncitRolePolicyValues>({
@@ -25,6 +25,9 @@ export default function AskDuncitRolePolicyForm({ initialValues, categories, dis
     resolver: zodResolver(schema) as unknown as PolicyResolver,
     mode: 'onChange',
   });
+  // Read together: behind an || the validity is only subscribed to after the first
+  // change, and Save stayed off until a second one.
+  const { isDirty, isValid } = formState;
   useEffect(() => reset(initialValues), [initialValues, reset]);
 
   return (
@@ -79,7 +82,7 @@ export default function AskDuncitRolePolicyForm({ initialValues, categories, dis
               <DuncitButton onClick={onReset} disabled={submitting}>
                 {t('ai.askDuncit.control.reset')}
               </DuncitButton>
-              <DuncitButton type="submit" variant="contained" disabled={submitting || !formState.isDirty || !formState.isValid}>
+              <DuncitButton type="submit" variant="contained" disabled={submitting || !isDirty || !isValid}>
                 {t('ai.askDuncit.save')}
               </DuncitButton>
             </Stack>

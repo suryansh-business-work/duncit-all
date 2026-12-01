@@ -6,26 +6,11 @@ import { notifyError } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
 import PageHeader from '../shared/PageHeader';
+import { featureCopy } from '../shared/featureCopy';
 import { UPDATE_ASK_DUNCIT_CONTROL } from '../shared/mutations';
 import { ASK_DUNCIT_SETTINGS } from '../shared/queries';
-import { FEATURE_KEYS, type AskDuncitSettings, type FeatureKey } from '../shared/types';
+import { FEATURE_KEYS, type AskDuncitSettings } from '../shared/types';
 import { useCanControl } from '../shared/useCanControl';
-
-type Translate = ReturnType<typeof useTranslation>['t'];
-
-/** Every key written out once, so the translation gate can see it. */
-const featureCopy = (t: Translate): Record<FeatureKey, { label: string; hint: string }> => ({
-  voice: { label: t('ai.askDuncit.features.voice'), hint: t('ai.askDuncit.features.voiceHint') },
-  uploads: { label: t('ai.askDuncit.features.uploads'), hint: t('ai.askDuncit.features.uploadsHint') },
-  memory: { label: t('ai.askDuncit.features.memory'), hint: t('ai.askDuncit.features.memoryHint') },
-  proactive_alerts: { label: t('ai.askDuncit.features.alerts'), hint: t('ai.askDuncit.features.alertsHint') },
-  knowledge_base: { label: t('ai.askDuncit.features.knowledge'), hint: t('ai.askDuncit.features.knowledgeHint') },
-  write_actions: { label: t('ai.askDuncit.features.writes'), hint: t('ai.askDuncit.features.writesHint') },
-  evaluation: { label: t('ai.askDuncit.features.evaluation'), hint: t('ai.askDuncit.features.evaluationHint') },
-  rollback: { label: t('ai.askDuncit.features.rollback'), hint: t('ai.askDuncit.features.rollbackHint') },
-  handover: { label: t('ai.askDuncit.features.handover'), hint: t('ai.askDuncit.features.handoverHint') },
-  chat_history: { label: t('ai.askDuncit.features.history'), hint: t('ai.askDuncit.features.historyHint') },
-});
 
 /**
  * Ask Duncit › Feature Flags — the assistant's own switches (voice, uploads,

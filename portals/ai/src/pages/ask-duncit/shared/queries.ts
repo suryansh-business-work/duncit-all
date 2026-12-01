@@ -257,6 +257,7 @@ export const ASK_DUNCIT_SETTINGS = gql`
         allowed_tools
         blocked_tools
         approval_tools
+        app_tools_only
         approve_all_writes
         messages_per_minute
         messages_per_day
@@ -345,6 +346,8 @@ export const ASK_DUNCIT_TOOL_TABLE = gql`
         blocked
         explicitly_allowed
         approval_required
+        built_in
+        standing
         calls
         failures
       }

@@ -1,17 +1,17 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useApolloClient, useMutation } from '@apollo/client/react';
+import { useApolloClient } from '@apollo/client/react';
 import { Box, Chip } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
-import { notifyError, useConfirm } from '@duncit/dialogs';
 import { DuncitTable, dateColumn, useApolloTableFetch, type DuncitColumn } from '@duncit/table';
 import { useTranslation } from '@duncit/shell';
-import { parseApiError, roleLabelKey } from '@duncit/utils';
+import { roleLabelKey } from '@duncit/utils';
 import PageHeader from '../shared/PageHeader';
 import { DELETE_ASK_DUNCIT_KNOWLEDGE } from '../shared/mutations';
 import { ASK_DUNCIT_KNOWLEDGE_TABLE } from '../shared/queries';
 import type { KnowledgeRow } from '../shared/types';
+import { useDeleteRow } from '../shared/useDeleteRow';
 import KnowledgeDialog from './KnowledgeDialog';
 
 const options = (values: readonly string[]) => values.map((value) => ({ value, label: value }));
@@ -24,25 +24,12 @@ const options = (values: readonly string[]) => values.map((value) => ({ value, l
 export default function AskDuncitKnowledgePage() {
   const { t } = useTranslation();
   const client = useApolloClient();
-  const confirm = useConfirm();
   const refetchRef = useRef<(() => void) | null>(null);
   const fetchRows = useApolloTableFetch<KnowledgeRow>(client, ASK_DUNCIT_KNOWLEDGE_TABLE, 'askDuncitKnowledgeTable');
-  const [remove] = useMutation(DELETE_ASK_DUNCIT_KNOWLEDGE);
   const [editing, setEditing] = useState<string | null>(null);
 
-  const onDelete = useCallback(
-    async (row: KnowledgeRow) => {
-      const ok = await confirm({ title: t('ai.askDuncit.knowledge.deleteTitle'), message: row.title, destructive: true, confirmLabel: t('ai.askDuncit.delete') });
-      if (!ok) return;
-      try {
-        await remove({ variables: { id: row.id } });
-        refetchRef.current?.();
-      } catch (e) {
-        notifyError(parseApiError(e) || t('ai.askDuncit.saveFailed'));
-      }
-    },
-    [confirm, remove, t]
-  );
+  const reload = useCallback(() => refetchRef.current?.(), []);
+  const onDelete = useDeleteRow(DELETE_ASK_DUNCIT_KNOWLEDGE, t('ai.askDuncit.knowledge.deleteTitle'), reload);
 
   const columns = useMemo<DuncitColumn<KnowledgeRow>[]>(
     () => [
@@ -95,7 +82,7 @@ export default function AskDuncitKnowledgePage() {
         actions={<DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setEditing('new')}>{t('ai.askDuncit.knowledge.new')}</DuncitButton>}
       />
       <DuncitTable tableId="ai.askDuncit.knowledge" columns={columns} fetchRows={fetchRows} getRowId={getRowId} refetchRef={refetchRef} onRowClick={(row) => setEditing(row.id)} defaultSort={{ field: 'updated_at', dir: 'desc' }} emptyText={t('ai.askDuncit.knowledge.empty')} />
-      <KnowledgeDialog articleId={editing} onClose={() => setEditing(null)} onSaved={() => refetchRef.current?.()} />
+      <KnowledgeDialog articleId={editing} onClose={() => setEditing(null)} onSaved={reload} />
     </Box>
   );
 }

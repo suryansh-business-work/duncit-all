@@ -93,6 +93,7 @@ export interface RolePolicy {
   allowed_tools: string[];
   blocked_tools: string[];
   approval_tools: string[];
+  app_tools_only: boolean;
   approve_all_writes: boolean;
   messages_per_minute: number;
   messages_per_day: number;
@@ -163,6 +164,8 @@ export interface ToolRow {
   blocked: boolean;
   explicitly_allowed: boolean;
   approval_required: boolean;
+  built_in: boolean;
+  standing: string;
   calls: number;
   failures: number;
 }

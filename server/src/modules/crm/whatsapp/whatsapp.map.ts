@@ -3,6 +3,7 @@
  * value for it, so every non-null field gets one here.
  */
 import type { WaCommunityDoc, WaContactDoc, WaExtractionJobDoc, WaGroupDoc, WaUserLeadDoc } from './whatsapp.model';
+import { plainProblemOrNull } from './whatsapp.problems';
 
 const iso = (value: Date | string | null | undefined): string | null => (value ? new Date(value).toISOString() : null);
 
@@ -132,6 +133,7 @@ export const toExtraction = (j: Stored<WaExtractionJobDoc> | null | undefined) =
         ...j,
         ...Object.fromEntries(JOB_COUNTS.map((key) => [key, j[key] ?? 0])),
         id: String(j._id),
+        error: plainProblemOrNull(j.error),
         account_id: j.account_key ?? null,
         account_phone: j.account_phone || null,
         accounts_total: j.accounts_total ?? 1,

@@ -48,7 +48,9 @@ describe('sending', () => {
 
     const message = await waMessages.send(text('Hi'), me);
 
-    expect(message).toMatchObject({ status: 'FAILED', error: expect.stringContaining('not ready') });
+    expect(message).toMatchObject({ status: 'FAILED', error: expect.stringContaining('Tools › WhatsApp Lead Generator') });
+    // What the gateway really said is kept for the Tech team.
+    expect(await WaLeadMessageModel.findOne().lean()).toMatchObject({ error: expect.stringContaining('(409): Engine is not ready') });
     expect(await savedLead()).toMatchObject({ messages_sent: 0 });
     expect(await WaGatewayLogModel.findOne().lean()).toMatchObject({ source: 'send', code: 'SESSION_NOT_READY', action: 'RECONNECT' });
     expect(await WaSafetyModel.findOne().lean()).toMatchObject({ consecutive_failures: 1 });

@@ -13,6 +13,7 @@ import { accountAmong, connectedAccounts, primaryAccount, senderFor } from './wh
 import type { WaConnectionRow } from './whatsapp.service';
 import { normalizePhone } from './whatsapp.phone';
 import { classifyGatewayError, errorText, waLogs } from './whatsapp.logs';
+import { NOT_CONNECTED_HELP, plainProblemOrNull } from './whatsapp.problems';
 import { chatIdOf, syncPersonMessages } from './whatsapp.ingest';
 import { getSafety, sendUsage, waSafety } from './whatsapp.safety';
 
@@ -114,7 +115,7 @@ export const toMessage = (m: WaLeadMessageDoc) => ({
   mime_type: m.mime_type ?? null,
   has_media: !!m.has_media,
   status: m.status,
-  error: m.error ?? null,
+  error: plainProblemOrNull(m.error),
   sent_by_name: m.sent_by_name || null,
   broadcast_id: m.broadcast_id ? String(m.broadcast_id) : null,
   sent_at: new Date(m.sent_at).toISOString(),
@@ -230,7 +231,7 @@ async function assertMayWrite(phone: string): Promise<void> {
 }
 
 async function assertMaySend(conn: WaConnectionRow): Promise<void> {
-  if (conn.status !== 'CONNECTED') throw badInput('Connect the WhatsApp number first, then send.');
+  if (conn.status !== 'CONNECTED') throw badInput(NOT_CONNECTED_HELP);
   const [safety, usage] = await Promise.all([getSafety(), sendUsage(conn)]);
   if (usage.sent_today >= safety.daily_limit) throw badInput('Today’s sending limit is reached. Raise it in Sending limits or try tomorrow.');
 }

@@ -15,6 +15,7 @@ import { runTableQuery, type TableEntityConfig } from '@utils/table-query';
 import { whatsappService, type WaConnectionRow } from './whatsapp.service';
 import { primaryAccount, switchOffIdleQrs, waAccounts } from './whatsapp.accounts';
 import { errorText, waLogs } from './whatsapp.logs';
+import { NOT_CONNECTED_HELP, plainProblemOrNull } from './whatsapp.problems';
 import { leadSelectionFilter, type WaQuery, type WaSelection } from './whatsapp.filters';
 import { checkAndSave, checkContent, deliver, personalise, type SendInput, type Sender } from './whatsapp.messages';
 import { accountState, bulkBlock, getSafety, sendUsage, waSafety } from './whatsapp.safety';
@@ -151,7 +152,7 @@ async function toBroadcast(doc: WaBroadcastDoc) {
     account_id: doc.account_key ?? null,
     account_phone: account?.phone ?? null,
     status: doc.status,
-    pause_reason: doc.pause_reason ?? null,
+    pause_reason: plainProblemOrNull(doc.pause_reason),
     kind: doc.kind,
     text: doc.text,
     media_url: doc.media_url ?? null,
@@ -177,7 +178,7 @@ const toRecipient = (r: WaRecipientDoc) => ({
   phone: r.phone,
   name: r.name,
   status: r.status,
-  reason: r.reason ?? null,
+  reason: plainProblemOrNull(r.reason),
   sent_at: toIso(r.sent_at),
   replied_at: toIso(r.replied_at),
 });
@@ -205,7 +206,7 @@ const ALLOWED_FROM: Record<string, string[]> = {
 const STATUS_AFTER: Record<string, WaBroadcastDoc['status']> = { START: 'RUNNING', RESUME: 'RUNNING', PAUSE: 'PAUSED', CANCEL: 'CANCELLED' };
 
 function assertCanRun(account: WaConnectionRow | null): asserts account is WaConnectionRow {
-  if (account?.status !== 'CONNECTED') throw badInput('Connect the WhatsApp number first, then start the bulk send.');
+  if (account?.status !== 'CONNECTED') throw badInput(NOT_CONNECTED_HELP);
 }
 
 /** The account asked for, else the primary one. */

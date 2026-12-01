@@ -245,6 +245,15 @@ export const CRM_WA_GEN_BUNDLE: NestedCatalogue = {
       limitsOf: 'Used by',
       reading: 'Reading {account}, {n} of {total}',
     },
+    connectHelp: {
+      title: 'WhatsApp is not connected',
+      body: 'You can read saved messages, but you cannot send or get new ones until a WhatsApp number is connected.',
+      step1: 'Open Tools, then WhatsApp Lead Generator, or use the button below.',
+      step2: 'The page starts connecting by itself. If nothing happens, press Show the QR code, Reconnect or Restart connection.',
+      step3: 'If a QR code shows, open WhatsApp on the phone with that number, tap Linked devices, then Link a device, and scan it.',
+      step4: 'When it shows Connected, come back here and try again.',
+      open: 'Open WhatsApp Lead Generator',
+    },
     page: {
       connectHint: 'Connect the WhatsApp number above to extract contacts and groups.',
       cachedHint: 'The number is not connected. You see the contacts of the last extraction.',

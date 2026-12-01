@@ -19,6 +19,7 @@ import { TabAlert } from '@/screens/lead/tabs/TabAlert';
 import { gqlRequest } from '@/services/graphql.client';
 import { haptics } from '@/services/haptics';
 import { WaAccountSelect } from '../WaAccountSelect';
+import { WaConnectHelp } from '../WaConnectHelp';
 import { WaBubble } from './WaBubble';
 
 const SCOPE = 'crm-app/WaChat';
@@ -115,6 +116,8 @@ export function WaChat({ phone, name, leadId, blockedReason, initialText }: Read
               account={messageAccount(item.account_phone, accounts)}
             />
           )}
+          // Scrolls with the messages, so it never squeezes them on a small phone.
+          ListHeaderComponent={<WaConnectHelp accounts={accounts} />}
           ListEmptyComponent={
             <StateView
               loading={chat.loading}

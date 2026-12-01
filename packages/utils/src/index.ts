@@ -2927,6 +2927,7 @@ export {
   waAccountLabel,
   waAccountOptions,
   waAccountsToStart,
+  waNoneConnected,
   waAccountsView,
   waConnectionStatusView,
   waExtractionPercent,

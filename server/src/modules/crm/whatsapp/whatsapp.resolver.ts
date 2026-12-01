@@ -11,6 +11,7 @@ import type { LeadEdit } from './whatsapp.leads';
 import { toCommunity, toContact, toExtraction, toGroup, toUserLead } from './whatsapp.map';
 import { matchedUserForPhone } from './whatsapp.users';
 import { actor } from './whatsapp.ops.resolver';
+import { plainProblemOrNull, withPlainProblems } from './whatsapp.problems';
 
 const RW = [...CRM_RW];
 /** What older CRM builds get in place of a key they never showed. */
@@ -55,7 +56,7 @@ function toConnection(conn: WaConnectionDoc) {
     phone: conn.phone ?? null,
     name: conn.push_name || null,
     is_linked: !!conn.phone,
-    last_error: conn.last_error ?? null,
+    last_error: plainProblemOrNull(conn.last_error),
     connected_at: conn.connected_at ? new Date(conn.connected_at).toISOString() : null,
   };
 }
@@ -68,7 +69,7 @@ const matchedUser = (parent: { phone?: string | null }, _a: unknown, ctx: GraphQ
 export const waLeadsResolvers = {
   WaUserLead: { duncit_user: matchedUser },
   WaContact: { duncit_user: matchedUser },
-  Query: {
+  Query: withPlainProblems({
     waAccounts: async (_p: unknown, args: { refresh?: boolean | null }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
       return (await waAccounts.list({ refresh: args.refresh === true })).map(toConnection);
@@ -123,8 +124,8 @@ export const waLeadsResolvers = {
       requireRole(ctx, RW);
       return toExtraction(await whatsappData.extractionStatus());
     },
-  },
-  Mutation: {
+  }),
+  Mutation: withPlainProblems({
     waSaveConfig: async (_p: unknown, args: { input: WaConfigInput }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);
       return toConnection(await whatsappService.saveConfig(args.input ?? {}, { verify: true }));
@@ -219,5 +220,5 @@ export const waLeadsResolvers = {
       const rows = parseLeadsWorkbook(args.file_base64);
       return whatsappData.importLeads(rows);
     },
-  },
+  }),
 };

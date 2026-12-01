@@ -10,6 +10,7 @@ import { waBroadcasts, type BroadcastInput } from './whatsapp.broadcast';
 import { waSafety } from './whatsapp.safety';
 import { waAi, type AiMessageInput } from './whatsapp.ai';
 import { waLogs } from './whatsapp.logs';
+import { withPlainProblems } from './whatsapp.problems';
 import { toContact, toUserLead } from './whatsapp.map';
 import type { WaQuery, WaSelection } from './whatsapp.filters';
 
@@ -30,7 +31,7 @@ export async function actor(user: AuthUser): Promise<Sender & { id: string }> {
 const allow = (ctx: Ctx): AuthUser => requireRole(ctx, RW);
 
 export const waLeadOpsResolvers = {
-  Query: {
+  Query: withPlainProblems({
     waLeadFacets: async (_p: unknown, _a: unknown, ctx: Ctx) => {
       allow(ctx);
       return waLeads.leadFacets();
@@ -104,8 +105,8 @@ export const waLeadOpsResolvers = {
       allow(ctx);
       return waLogs.summary();
     },
-  },
-  Mutation: {
+  }),
+  Mutation: withPlainProblems({
     waAddContactsToLeads: async (_p: unknown, args: InputArg<AddContactsInput>, ctx: Ctx) => {
       allow(ctx);
       return waLeads.addContacts(args.input);
@@ -191,5 +192,5 @@ export const waLeadOpsResolvers = {
       const user = allow(ctx);
       return waLogs.resolve(args.ids, args.note, await actor(user));
     },
-  },
+  }),
 };

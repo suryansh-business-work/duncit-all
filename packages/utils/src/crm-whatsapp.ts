@@ -82,6 +82,10 @@ export function waAccountsToStart(accounts: readonly WaAccountState[]): WaAccoun
   return accounts.slice(0, 1).map(toStart);
 }
 
+/** True once the accounts are known and none of them is connected. */
+export const waNoneConnected = (accounts: readonly Pick<WaAccountState, 'status'>[]): boolean =>
+  accounts.length > 0 && !accounts.some((account) => account.status === 'CONNECTED');
+
 /**
  * Which account the QR panel is about, and the accounts listed as linked. With one connected, the
  * panel is only there for an account being linked; with none, it is always there.

@@ -4,6 +4,7 @@ import {
   waAccountLabel,
   waAccountOptions,
   waAccountsToStart,
+  waNoneConnected,
   waAccountsView,
   waConnectionStatusView,
   waExtractionPercent,
@@ -50,6 +51,14 @@ const account = (over: Partial<WaAccountState> & { phone?: string | null; name?:
   ...over,
 });
 const LINKED = { is_linked: true, connected_at: '2026-11-20T10:00:00.000Z' };
+
+describe('waNoneConnected', () => {
+  it('is true only for known accounts of which none is connected', () => {
+    expect(waNoneConnected([account({ status: 'DISCONNECTED' }), account({ id: 'a1', status: 'CONNECTING' })])).toBe(true);
+    expect(waNoneConnected([account({ status: 'ERROR' }), account({ id: 'a1', status: 'CONNECTED' })])).toBe(false);
+    expect(waNoneConnected([])).toBe(false);
+  });
+});
 
 describe('waAccountsToStart', () => {
   it('starts the first account when nothing is connected, so its QR is there by itself', () => {

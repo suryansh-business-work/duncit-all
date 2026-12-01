@@ -17,6 +17,10 @@ import { WaChat } from '../wa/chat/WaChat';
 import { extensionOf, kindOfMime } from '../wa/chat/WaBubbleMedia';
 
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
+const mockNavigate = jest.fn();
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
 jest.mock('@/services/upload', () => ({ uploadFile: jest.fn() }));
 
 /** One person's WhatsApp: reading, refreshing, sending text or a file, and Write with AI. */
@@ -74,6 +78,26 @@ beforeEach(() => {
     const answer = answers.get(doc);
     if (!answer) throw new Error('unexpected operation');
     return answer(vars);
+  });
+});
+
+describe('WaChat — while no number is connected', () => {
+  it('says what to do, step by step, and opens the screen that connects one', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [waAccount({ status: 'DISCONNECTED' })],
+    }));
+    chat();
+    expect(await screen.findByText('WhatsApp is not connected', {}, SLOW)).toBeOnTheScreen();
+    expect(screen.getByText(/^1\. Open Tools/)).toBeOnTheScreen();
+    expect(screen.getByText(/^4\. When it shows Connected/)).toBeOnTheScreen();
+    await press('wa-connect-open');
+    expect(mockNavigate).toHaveBeenCalledWith('WhatsAppGenerator');
+  });
+
+  it('says nothing while one is connected', async () => {
+    chat();
+    expect(await screen.findByText('Hello there', {}, SLOW)).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-connect-help')).toBeNull();
   });
 });
 

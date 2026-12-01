@@ -13,7 +13,7 @@ import {
   type WaChatMessage,
 } from '@/components/wa-shared/waOps.gql';
 import { renderWithApollo } from '../helpers/renderWithApollo';
-import { accountsMock, chatMessage, opsMock, recordingMock, twoAccounts } from './fixtures';
+import { accountsMock, chatMessage, connectedAccount, opsMock, recordingMock, twoAccounts } from './fixtures';
 
 const { download, upload } = vi.hoisted(() => ({ download: vi.fn(), upload: vi.fn() }));
 vi.mock('@duncit/utils', async (importOriginal) => ({
@@ -48,6 +48,24 @@ const renderChat = (mocks: MockedResponse[], props: Partial<Parameters<typeof Wa
     { route: '/user-leads/l1' },
   );
 const chatLog = () => within(screen.getByRole('log', { name: 'Messages with Ravi Kumar' }));
+
+describe('WaConversation, while no number is connected', () => {
+  it('says what to do, step by step, and links to the page that connects one', async () => {
+    renderChat([pageOf([chatMessage({ id: 'm1' })])], {}, accountsMock([connectedAccount({ status: 'DISCONNECTED' })]));
+    const help = within(await screen.findByTestId('wa-connect-help'));
+    expect(help.getByText('WhatsApp is not connected')).toBeInTheDocument();
+    expect(help.getAllByRole('listitem')).toHaveLength(4);
+    expect(help.getByRole('link', { name: 'Open WhatsApp Lead Generator' })).toHaveAttribute('href', '/tools/whatsapp');
+    expect(await screen.findByText('Hello there')).toBeInTheDocument();
+  });
+
+  it('says nothing while one of several is connected', async () => {
+    const [first, second] = twoAccounts();
+    renderChat([pageOf([chatMessage({ id: 'm1' })])], {}, accountsMock([{ ...first, status: 'DISCONNECTED' }, second]));
+    expect(await screen.findByText('Hello there')).toBeInTheDocument();
+    expect(screen.queryByTestId('wa-connect-help')).toBeNull();
+  });
+});
 
 describe('WaConversation, reading', () => {
   it('shows the chat oldest first, with how far each sent message got', async () => {

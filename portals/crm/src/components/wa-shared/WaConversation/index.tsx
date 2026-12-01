@@ -7,6 +7,7 @@ import { notify } from '@duncit/dialogs';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
+import WaConnectHelp from '../WaConnectHelp';
 import { useWaAccountList } from '../useWaAccountList';
 import { useWaAction } from '../useWaAction';
 import { WA_SYNC_MESSAGES } from '../waOps.gql';
@@ -61,6 +62,7 @@ export default function WaConversation({ phone, name, leadId, blockedReason, ini
           {t('crmWaGen.chat.refresh')}
         </DuncitButton>
       </Stack>
+      <WaConnectHelp accounts={accounts} />
       {error ? (
         <Alert severity="error" onClose={clearError}>
           {error}

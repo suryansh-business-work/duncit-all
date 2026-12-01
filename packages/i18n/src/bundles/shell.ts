@@ -1200,6 +1200,10 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       overview: 'Overview',
       packageDocumentation: 'Package Documentation',
       packageUpdates: 'Package Updates',
+      // Tech's sidebar sections, grouped by the job being done.
+      packages: 'Packages',
+      platformControls: 'Platform Controls',
+      userRequests: 'User Requests',
       partnerFaqs: 'Partner FAQs',
       partners: 'Partners',
       paymentLogs: 'Payment Logs',

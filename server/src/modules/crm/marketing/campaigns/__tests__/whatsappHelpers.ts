@@ -42,7 +42,6 @@ export const wallet = (over: Partial<AisensyWallet> = {}): AisensyWallet => ({
   balance: 1_000,
   currency: 'INR',
   tier: 'TIER_1K',
-  daily_limit: 1_000,
   quality: 'GREEN',
   status: 'CONNECTED',
   plan: 'PRO',

@@ -450,18 +450,18 @@ describe('what it costs', () => {
     const wallet = makeWallet({ balance: 1_000, daily_limit: 250, tier: 'TIER_250' });
     renderNew(answers({ estimate: estimateMock(makeEstimate({ wallet, balance_after: 228.28, over_daily_limit: true })) }));
     await toReview();
-    expect(screen.getByTestId('over-limit')).toHaveTextContent('This number may write to 250 people a day, and this is 600. WhatsApp refuses the rest.');
+    expect(screen.getByTestId('over-limit')).toHaveTextContent('The business may write to 250 people in 24 hours, from all its numbers together, and this is 600. WhatsApp refuses the rest.');
     expect(screen.getByText('After this the wallet is at or below ₹500.00.')).toBeInTheDocument();
   });
 
   it('warns of a wallet that is low already, and of a number WhatsApp thinks little of', async () => {
-    const wallet = makeWallet({ balance: 480, low: true, quality: 'RED', daily_limit: null, tier: '' });
+    const wallet = makeWallet({ balance: 480, low: true, quality: 'RED', daily_limit: null, daily_limit_state: 'UNLIMITED', tier: 'TIER_UNLIMITED' });
     renderNew(answers({ estimate: estimateMock(makeEstimate({ wallet, total: 100, balance_after: 380, tax_percent: 0, tax: 0 })) }));
     await toReview();
     expect(screen.getByText('The wallet is at or below ₹500.00. Add credit in AiSensy.')).toBeInTheDocument();
     expect(screen.getByText('WhatsApp rates this number’s quality as low, and may limit how many people it can write to.')).toBeInTheDocument();
     expect(screen.queryByText('After this the wallet is at or below ₹500.00.')).not.toBeInTheDocument();
-    expect(screen.getByTestId('wallet-lines')).toHaveTextContent('People a dayNo limit known');
+    expect(screen.getByTestId('wallet-lines')).toHaveTextContent('People a dayUnlimited');
     expect(screen.getByTestId('cost-lines')).not.toHaveTextContent('Tax');
   });
 

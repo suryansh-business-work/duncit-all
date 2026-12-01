@@ -1203,6 +1203,7 @@
       "usedIn": [
         "server/src/modules/ai/automation/automation.options.ts",
         "server/src/modules/ai/automation/automation.router.ts",
+        "server/src/modules/crm/marketing/campaigns/whatsapp/whatsapp.limit.ts",
         "server/src/modules/platform/aisensy/aisensy.gateway.ts",
         "server/src/modules/platform/aisensy/aisensy.project.ts"
       ],
@@ -1314,6 +1315,46 @@
           "usedIn": [
             "server/src/modules/ai/automation/automation.options.ts",
             "server/src/modules/ai/automation/automation.router.ts"
+          ]
+        },
+        {
+          "name": "wa_phone_number_id",
+          "label": "Meta Phone Number ID (optional)",
+          "hint": "Meta Business → WhatsApp Manager → API Setup → Phone number ID (digits only, not the phone number)",
+          "envKey": "WHATSAPP_PHONE_NUMBER_ID",
+          "description": "Number whose messaging limit is read from Meta, for campaign cost checks. Without it the limit is what Meta's webhook or AiSensy last said.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/marketing/campaigns/whatsapp/whatsapp.limit.ts"
+          ]
+        },
+        {
+          "name": "wa_access_token",
+          "label": "Meta Access Token (optional)",
+          "hint": "Meta Business settings → System users → token with whatsapp_business_management only. Reads the messaging limit, never sends",
+          "secret": true,
+          "envKey": "WHATSAPP_ACCESS_TOKEN",
+          "description": "Reads the messaging limit of the WhatsApp business portfolio from Meta's Graph API.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/marketing/campaigns/whatsapp/whatsapp.limit.ts"
+          ]
+        },
+        {
+          "name": "wa_graph_version",
+          "label": "Meta Graph API Version (optional)",
+          "hint": "v25.0",
+          "envKey": "WHATSAPP_GRAPH_VERSION",
+          "description": "Graph API version the messaging limit is read with. Blank uses v25.0.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/marketing/campaigns/whatsapp/whatsapp.limit.ts"
           ]
         }
       ]

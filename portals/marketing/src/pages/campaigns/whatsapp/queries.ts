@@ -73,11 +73,13 @@ export interface WhatsappWallet {
   configured: boolean;
   balance: number;
   currency: string;
-  /** Meta's messaging limit for the number, e.g. TIER_1K. */
+  /** Meta's messaging limit of the business portfolio, as it was told, e.g. TIER_2K. */
   tier: string;
-  /** How many people it may write to in a day; null when there is no limit or none is known. */
+  /** Unique recipients per rolling 24h, shared across the business portfolio; null unless the state is LIMITED. */
   daily_limit: number | null;
-  /** GREEN, YELLOW or RED. */
+  /** LIMITED, UNLIMITED, NOT_SET or UNKNOWN. */
+  daily_limit_state: string;
+  /** GREEN, YELLOW, RED or UNKNOWN. */
   quality: string;
   status: string;
   plan: string;
@@ -151,6 +153,7 @@ const WALLET_FIELDS = gql`
     currency
     tier
     daily_limit
+    daily_limit_state
     quality
     status
     plan

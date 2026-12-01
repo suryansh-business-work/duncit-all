@@ -445,9 +445,10 @@ export const MARKETING_CAMPAIGNS_BUNDLE: NestedCatalogue = {
           unknown: 'Not known',
         },
         quality: {
-          green: 'Good',
+          green: 'High',
           yellow: 'Medium',
           red: 'Low',
+          unknown: 'Unknown',
         },
         cost: {
           title: 'Cost and wallet',
@@ -469,7 +470,7 @@ export const MARKETING_CAMPAIGNS_BUNDLE: NestedCatalogue = {
           pausesLater: 'When its time comes it pauses, unless there is enough by then.',
           someFail: 'AiSensy refuses the messages it cannot charge for.',
           lowAfter: 'After this the wallet is at or below {amount}.',
-          overLimit: 'This number may write to {limit} people a day, and this is {n}. WhatsApp refuses the rest.',
+          overLimit: 'The business may write to {limit} people in 24 hours, from all its numbers together, and this is {n}. WhatsApp refuses the rest.',
           note: 'It costs about {total} from the AiSensy wallet.',
         },
         wallet: {
@@ -483,7 +484,10 @@ export const MARKETING_CAMPAIGNS_BUNDLE: NestedCatalogue = {
           now: 'In the wallet ({time})',
           after: 'Left after this',
           perDay: 'People a day',
-          noLimit: 'No limit known',
+          perDayTip: 'Unique recipients per rolling 24h, shared across the business portfolio.',
+          unlimited: 'Unlimited',
+          limitNotSet: 'Not set',
+          limitUnknown: 'Unknown',
           number: 'Number',
           quality: 'Quality',
           tier: 'Messaging tier',
@@ -556,7 +560,7 @@ export const MARKETING_CAMPAIGNS_BUNDLE: NestedCatalogue = {
           },
           walletNow: 'Wallet now',
           walletNowHint: 'What AiSensy holds',
-          perDayHint: 'Limit of the number ({tier})',
+          perDayHint: 'Per rolling 24h, shared across the business portfolio ({tier})',
         },
         sync: {
           title: 'Results from AiSensy',

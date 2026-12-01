@@ -1,3 +1,5 @@
+import { logs } from '@observability/log';
+import { dailyLimit } from '@modules/platform/whatsapp/messagingLimit';
 import { projectRequest } from './aisensy.project';
 
 /**
@@ -24,10 +26,8 @@ const CREDIT_UNIT = 100_000;
 export interface AisensyWallet {
   balance: number;
   currency: string;
-  /** Meta's messaging limit for the number, e.g. TIER_1K. */
+  /** The messaging tier, as AiSensy writes it. */
   tier: string;
-  /** How many people the tier lets a campaign reach in a day; null when there is no limit, or none is known. */
-  daily_limit: number | null;
   /** GREEN, YELLOW or RED. */
   quality: string;
   status: string;
@@ -39,23 +39,16 @@ export interface AisensyWallet {
   name: string;
 }
 
-const TIER_LIMIT: Readonly<Record<string, number>> = { '50': 50, '250': 250, '1K': 1_000, '2K': 2_000, '10K': 10_000, '100K': 100_000 };
-
-/** The people a tier such as TIER_10K lets one number start a conversation with in a day. */
-export function tierLimit(tier: string): number | null {
-  const size = tier.toUpperCase().replace(/^TIER_?/, '');
-  return TIER_LIMIT[size] ?? (/^\d+$/.test(size) ? Number(size) : null);
-}
-
 export async function aisensyWallet(): Promise<AisensyWallet> {
   const raw = rowOf(await projectRequest(''));
   const row = isRow(raw.data) ? raw.data : raw;
   const tier = text(row.wa_messaging_tier);
+  // The names of what AiSensy answered, not the values: enough to see whether it says the limit some other way.
+  if (tier && dailyLimit(tier) === undefined) logs.server.warn('aisensy', 'messagingTier', { msg: 'AiSensy names a tier that is not one of Meta’s', tier, fields: Object.keys(row) });
   return {
     balance: Math.round((amount(row.credit) / CREDIT_UNIT) * 100) / 100,
     currency: text(row.billing_currency) || 'INR',
     tier,
-    daily_limit: tierLimit(tier),
     quality: text(row.wa_quality_rating),
     status: text(row.status),
     plan: text(row.active_plan),

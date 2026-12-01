@@ -9,7 +9,7 @@ const rate = (kind: string): ArgDoc => ({ text: `What one ${kind} message costs,
 
 export const CAMPAIGN_WHATSAPP_DOCS: FieldDocs = {
   'QUERY:whatsappWallet': {
-    summary: "Marketing: what is left in the AiSensy wallet, the number's daily limit and quality, and whether it is low. error says why when it could not be read.",
+    summary: "Marketing: what is left in the AiSensy wallet, the number's quality, whether it is low, and the messaging limit: daily_limit is unique recipients per rolling 24h, shared across the business portfolio. When daily_limit_state is not LIMITED there is no number to give: say UNLIMITED, NOT_SET or UNKNOWN, and never read one out of tier. error says why when it could not be read.",
     args: { fresh: 'Read it again now instead of the last minute’s answer.' },
   },
   'QUERY:whatsappEstimate': {

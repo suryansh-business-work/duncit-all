@@ -67532,7 +67532,7 @@ export type WhatsappEstimate = {
   /** Whether the wallet covers it; null when the wallet could not be read. */
   enough?: Maybe<Scalars['Boolean']['output']>;
   messages: Scalars['Int']['output'];
-  /** More people than the number may write to in a day. */
+  /** More people than the business portfolio may write to in 24 hours. Nothing is capped: WhatsApp refuses the rest. */
   over_daily_limit: Scalars['Boolean']['output'];
   /** Per message, with what is charged on top of Meta's rate. */
   rate: Scalars['Float']['output'];
@@ -67607,8 +67607,10 @@ export type WhatsappWallet = {
   /** Whether the Tech portal holds the AiSensy Project ID and Project API Key. */
   configured: Scalars['Boolean']['output'];
   currency: Scalars['String']['output'];
-  /** How many people the number may start a conversation with in a day; null when there is no limit or none is known. */
+  /** Unique recipients per rolling 24h, shared across the business portfolio; null unless daily_limit_state is LIMITED. */
   daily_limit?: Maybe<Scalars['Int']['output']>;
+  /** LIMITED, UNLIMITED, NOT_SET (nothing was sent yet) or UNKNOWN (the tier is not one Meta documents). */
+  daily_limit_state: Scalars['String']['output'];
   /** Why it could not be read: NOT_CONFIGURED, or what AiSensy said. Empty when it could. */
   error: Scalars['String']['output'];
   /** At or below the amount Campaign Settings warns at. */
@@ -67618,11 +67620,13 @@ export type WhatsappWallet = {
   number: Scalars['String']['output'];
   plan: Scalars['String']['output'];
   plan_renews_on: Scalars['String']['output'];
-  /** GREEN, YELLOW or RED. */
+  /** GREEN, YELLOW, RED or UNKNOWN. */
   quality: Scalars['String']['output'];
   status: Scalars['String']['output'];
-  /** Meta's messaging limit for the number, e.g. TIER_1K. */
+  /** The messaging limit as tier_source writes it, e.g. TIER_2K. It is the business portfolio's, shared by all its numbers. */
   tier: Scalars['String']['output'];
+  /** Who named the tier: META (live), META_WEBHOOK (last reported), AISENSY, or empty when nobody did. */
+  tier_source: Scalars['String']['output'];
 };
 
 /**

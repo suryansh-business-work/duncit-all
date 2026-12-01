@@ -79,6 +79,7 @@ export const makeWallet = (over: Partial<WhatsappWallet> = {}): WhatsappWallet =
   currency: 'INR',
   tier: 'TIER_1K',
   daily_limit: 1_000,
+  daily_limit_state: 'LIMITED',
   quality: 'GREEN',
   status: 'CONNECTED',
   plan: 'PRO',

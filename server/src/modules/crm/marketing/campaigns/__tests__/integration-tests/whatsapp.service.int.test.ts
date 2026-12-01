@@ -28,6 +28,7 @@ import { forgetWalletChecks } from '../../whatsapp/whatsapp.engine';
 import { applyObserved, daysOf, toRates, updateRates, whatsappRates } from '../../whatsapp/whatsapp.rates';
 import { estimateWhatsapp, launchWhatsappCampaign, saveWhatsappCampaign, whatsappCampaignById, type WhatsappCampaignInput } from '../../whatsapp/whatsapp.service';
 import { whatsappStore } from '../../whatsapp/whatsapp.store';
+import { storeLimitWebhook } from '../../whatsapp/whatsapp.limit';
 import { estimateCost, forgetWallet, observedRates, walletView } from '../../whatsapp/whatsapp.wallet';
 import { member, memberList, runWhatsapp } from '../helpers';
 import { BASE, aisensyCampaign, aisensyTemplate, cta, draftWhatsapp, wallet, whatsappInput } from '../whatsappHelpers';
@@ -232,7 +233,7 @@ describe('launching', () => {
 describe('the wallet', () => {
   it('is what AiSensy says, read at most once a minute unless it must be fresh', async () => {
     const view = await walletView();
-    expect(view).toEqual({ ...wallet(), configured: true, low: false, low_at: 500, checked_at: expect.any(String), error: '' });
+    expect(view).toEqual({ ...wallet(), tier_source: 'AISENSY', daily_limit: 1_000, daily_limit_state: 'LIMITED', configured: true, low: false, low_at: 500, checked_at: expect.any(String), error: '' });
     await walletView();
     expect(aisensyWallet).toHaveBeenCalledTimes(1);
     await walletView(true);
@@ -249,9 +250,20 @@ describe('the wallet', () => {
     expect((await walletView(true)).low).toBe(false);
   });
 
+  it('has no number of people when AiSensy names a tier that is not one of Meta’s, and Meta’s own once it reports it', async () => {
+    jest.mocked(aisensyWallet).mockResolvedValue(wallet({ tier: 'tier_2' }));
+    expect(await walletView(true)).toMatchObject({ tier: 'tier_2', tier_source: 'AISENSY', daily_limit: null, daily_limit_state: 'UNKNOWN' });
+    expect(await estimateCost(3, 'MARKETING', true)).toMatchObject({ over_daily_limit: false });
+    const value = { max_daily_conversations_per_business: 'TIER_2K' };
+    await storeLimitWebhook({ object: 'whatsapp_business_account', entry: [{ id: 'waba-1', time: 1_739_321_024, changes: [{ field: 'business_capability_update', value }] }] });
+    expect(await walletView(true)).toMatchObject({ tier: 'TIER_2K', tier_source: 'META_WEBHOOK', daily_limit: 2_000, daily_limit_state: 'LIMITED', balance: 1_000 });
+    expect(await estimateCost(2_000, 'MARKETING')).toMatchObject({ over_daily_limit: false });
+    expect(await estimateCost(2_001, 'MARKETING')).toMatchObject({ over_daily_limit: true, messages: 2_001 });
+  });
+
   it('that cannot be read, or has no key, says which', async () => {
     jest.mocked(aisensyWallet).mockRejectedValueOnce(new Error('HTTP 401'));
-    expect(await walletView(true)).toMatchObject({ configured: true, balance: 0, error: 'HTTP 401', low: false });
+    expect(await walletView(true)).toMatchObject({ configured: true, balance: 0, error: 'HTTP 401', low: false, tier: '', tier_source: '', daily_limit: null, daily_limit_state: 'UNKNOWN' });
     jest.mocked(aisensyWallet).mockRejectedValueOnce('no');
     expect(await walletView(true)).toMatchObject({ error: 'Could not read the wallet' });
     jest.mocked(isProjectApiConfigured).mockResolvedValue(false);
@@ -282,7 +294,7 @@ describe('what a campaign costs', () => {
   it('cannot be set against a wallet nobody could read, nor a limit there is not', async () => {
     jest.mocked(aisensyWallet).mockRejectedValue(new Error('down'));
     expect(await estimateCost(10, 'MARKETING', true)).toMatchObject({ total: 10.9, enough: null, balance_after: null, over_daily_limit: false });
-    jest.mocked(aisensyWallet).mockResolvedValue(wallet({ daily_limit: null }));
+    jest.mocked(aisensyWallet).mockResolvedValue(wallet({ tier: 'TIER_UNLIMITED' }));
     expect(await estimateCost(1_000_000, 'MARKETING', true)).toMatchObject({ over_daily_limit: false });
   });
 

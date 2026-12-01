@@ -1,6 +1,8 @@
 import type { StatusChipColor } from '@duncit/ui';
 import type { T } from '../labels';
+import type { CampaignNumbers } from '../rates';
 import type { LinkTracking } from './message/links';
+import type { WhatsappWallet } from './queries';
 
 // Every key is written out: the translation gate greps for the literal.
 
@@ -20,7 +22,19 @@ export const qualityLabel = (t: T, quality: string): string =>
     ['GREEN', t('marketing.campaigns.whatsapp.quality.green')],
     ['YELLOW', t('marketing.campaigns.whatsapp.quality.yellow')],
     ['RED', t('marketing.campaigns.whatsapp.quality.red')],
+    ['UNKNOWN', t('marketing.campaigns.whatsapp.quality.unknown')],
   ]).get(quality.toUpperCase()) ?? quality;
+
+/** How many people may be written to in 24 hours: a count only when the limit is known to be one. */
+export function dailyLimitLabel(t: T, numbers: Pick<CampaignNumbers, 'count'>, { daily_limit, daily_limit_state }: Pick<WhatsappWallet, 'daily_limit' | 'daily_limit_state'>): string {
+  if (daily_limit !== null) return numbers.count(daily_limit);
+  return (
+    new Map([
+      ['UNLIMITED', t('marketing.campaigns.whatsapp.wallet.unlimited')],
+      ['NOT_SET', t('marketing.campaigns.whatsapp.wallet.limitNotSet')],
+    ]).get(daily_limit_state) ?? t('marketing.campaigns.whatsapp.wallet.limitUnknown')
+  );
+}
 
 const QUALITY_COLORS: ReadonlyMap<string, StatusChipColor> = new Map([
   ['GREEN', 'success'],

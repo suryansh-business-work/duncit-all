@@ -577,4 +577,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.inbox.newMessageNoAccounts": [
     "No connected Instagram or Facebook account can send messages yet. Connect one, or reconnect it to grant messaging, under Social media › Accounts.",
   ],
+  // WhatsApp's quality and messaging limit read as Meta means them.
+  "marketing.campaigns.whatsapp.quality.green": ["Good"],
+  "marketing.campaigns.whatsapp.cost.overLimit": [
+    "This number may write to {limit} people a day, and this is {n}. WhatsApp refuses the rest.",
+  ],
+  "marketing.campaigns.whatsapp.overview.perDayHint": ["Limit of the number ({tier})"],
 };

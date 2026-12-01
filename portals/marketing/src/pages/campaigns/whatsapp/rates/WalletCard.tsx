@@ -12,7 +12,8 @@ import { useCampaignNumbers } from '../../rates';
 import { useMoney, type Money } from '../cost/useMoney';
 import WalletAlerts, { isReadable } from '../cost/WalletAlerts';
 import { WHATSAPP_WALLET, type WhatsappWallet } from '../queries';
-import { qualityColor, qualityLabel } from '../whatsapp-copy';
+import PerDayLabel from '../cost/PerDayLabel';
+import { dailyLimitLabel, qualityColor, qualityLabel } from '../whatsapp-copy';
 
 const FACTS = { display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } } as const;
 
@@ -21,7 +22,7 @@ function NumberFacts({ wallet }: Readonly<{ wallet: WhatsappWallet }>) {
   const { t } = useTranslation();
   const numbers = useCampaignNumbers();
   const { formatDate } = useDateFormat();
-  const { tier, daily_limit, quality, status, plan, plan_renews_on: renews, active_users, active_users_quota: quota, number, name } = wallet;
+  const { tier, quality, status, plan, plan_renews_on: renews, active_users, active_users_quota: quota, number, name } = wallet;
   // AiSensy writes it as it likes; a date is shown as the admin's dates are.
   const renewsOn = Number.isNaN(new Date(renews).getTime()) ? renews : formatDate(renews);
   return (
@@ -30,7 +31,7 @@ function NumberFacts({ wallet }: Readonly<{ wallet: WhatsappWallet }>) {
       <InfoRow label={t('shell.common.status')} value={status || EM_DASH} />
       <InfoRow label={t('marketing.campaigns.whatsapp.wallet.quality')} value={quality ? <StatusChip status={quality} label={qualityLabel(t, quality)} fallbackColor={qualityColor(quality)} colorMap={{}} /> : EM_DASH} />
       <InfoRow label={t('marketing.campaigns.whatsapp.wallet.tier')} value={tier || EM_DASH} />
-      <InfoRow label={t('marketing.campaigns.whatsapp.wallet.perDay')} value={daily_limit === null ? t('marketing.campaigns.whatsapp.wallet.noLimit') : numbers.count(daily_limit)} />
+      <InfoRow label={<PerDayLabel />} value={dailyLimitLabel(t, numbers, wallet)} />
       <InfoRow label={t('marketing.campaigns.whatsapp.wallet.plan')} value={plan || EM_DASH} />
       <InfoRow label={t('marketing.campaigns.whatsapp.wallet.renews')} value={renewsOn || EM_DASH} />
       <InfoRow

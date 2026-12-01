@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { storeLimitWebhook } from '../campaigns/whatsapp/whatsapp.limit';
 import { inSequence } from '@utils/in-sequence';
 import { READERS } from './providers';
 import { participantProfile } from './providers/meta.messaging';
@@ -165,6 +166,8 @@ const tally = (outcomes: { kind: string; outcome: EventOutcome }[]): DeliveryOut
 
 /** Every event of one delivery, each with what became of it; one failing never stops the rest. */
 export async function processMetaWebhookOutcome(payload: unknown): Promise<DeliveryOutcome> {
+  // A WhatsApp account's delivery: it carries no message, only what the account may send.
+  await storeLimitWebhook(payload);
   // In the order Meta sent them: two messages from one person in one delivery must be stored oldest first.
   const outcomes = await inSequence(parseMetaWebhook(payload), async (event) => {
     try {

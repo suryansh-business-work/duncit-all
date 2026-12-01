@@ -58,11 +58,15 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     configured: Boolean!
     balance: Float!
     currency: String!
-    "Meta's messaging limit for the number, e.g. TIER_1K."
+    "The messaging limit as tier_source writes it, e.g. TIER_2K. It is the business portfolio's, shared by all its numbers."
     tier: String!
-    "How many people the number may start a conversation with in a day; null when there is no limit or none is known."
+    "Who named the tier: META (live), META_WEBHOOK (last reported), AISENSY, or empty when nobody did."
+    tier_source: String!
+    "Unique recipients per rolling 24h, shared across the business portfolio; null unless daily_limit_state is LIMITED."
     daily_limit: Int
-    "GREEN, YELLOW or RED."
+    "LIMITED, UNLIMITED, NOT_SET (nothing was sent yet) or UNKNOWN (the tier is not one Meta documents)."
+    daily_limit_state: String!
+    "GREEN, YELLOW, RED or UNKNOWN."
     quality: String!
     status: String!
     plan: String!
@@ -96,7 +100,7 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     "Whether the wallet covers it; null when the wallet could not be read."
     enough: Boolean
     balance_after: Float
-    "More people than the number may write to in a day."
+    "More people than the business portfolio may write to in 24 hours. Nothing is capped: WhatsApp refuses the rest."
     over_daily_limit: Boolean!
   }
 

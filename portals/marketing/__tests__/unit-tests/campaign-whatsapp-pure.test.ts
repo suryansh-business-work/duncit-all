@@ -14,7 +14,7 @@ import { costTiles, UNFINISHED } from '../../src/pages/campaigns/whatsapp/overvi
 import { rateCopy, savedPrice, windowLabel, WINDOWS, withFee } from '../../src/pages/campaigns/whatsapp/rates/rates-copy';
 import { mayEditRates } from '../../src/pages/campaigns/whatsapp/rates/roles';
 import { RATE_NUMBERS } from '../../src/pages/campaigns/whatsapp/rates/whatsapp-rates-form';
-import { categoryLabel, pricePerMessage, qualityColor, qualityLabel, trackingLabel, unnamedText, variableLabel } from '../../src/pages/campaigns/whatsapp/whatsapp-copy';
+import { categoryLabel, dailyLimitLabel, pricePerMessage, qualityColor, qualityLabel, trackingLabel, unnamedText, variableLabel } from '../../src/pages/campaigns/whatsapp/whatsapp-copy';
 import { useCampaignNumbers, type CampaignNumbers } from '../../src/pages/campaigns/rates';
 import type { CampaignState } from '../../src/pages/campaigns/queries';
 import { makeAudienceCheck, makeCampaignLink, makeCampaignStats } from '../mocks';
@@ -277,12 +277,18 @@ describe('what the codes are called', () => {
   });
 
   it('names the number’s quality in words and a colour', () => {
-    expect(['GREEN', 'yellow', 'RED', 'UNKNOWN'].map((quality) => [qualityLabel(t, quality), qualityColor(quality)])).toEqual([
-      ['Good', 'success'],
+    expect(['GREEN', 'yellow', 'RED', 'UNKNOWN', 'NEW'].map((quality) => [qualityLabel(t, quality), qualityColor(quality)])).toEqual([
+      ['High', 'success'],
       ['Medium', 'warning'],
       ['Low', 'error'],
-      ['UNKNOWN', 'default'],
+      ['Unknown', 'default'],
+      ['NEW', 'default'],
     ]);
+  });
+
+  it('says how many people a day only when the limit is a number', () => {
+    const says = (daily_limit: number | null, daily_limit_state: string) => dailyLimitLabel(t, numbers, { daily_limit, daily_limit_state });
+    expect([says(2_000, 'LIMITED'), says(null, 'UNLIMITED'), says(null, 'NOT_SET'), says(null, 'UNKNOWN'), says(null, 'NEW')]).toEqual(['2,000', 'Unlimited', 'Not set', 'Unknown', 'Unknown']);
   });
 
   it('names each variable, leaves one the server has since added as it is, and says whether people with no name get it', () => {
@@ -421,7 +427,7 @@ describe('what a campaign has cost', () => {
     expect(tiles({ state: 'SENDING', stats: { pending: 100 }, wallet: makeWallet() }).slice(5)).toEqual([
       ['to-come', '₹109.00', 'For the 100 people left, before tax'],
       ['wallet-now', '₹5,000.00', 'What AiSensy holds'],
-      ['daily-limit', '1,000', 'Limit of the number (TIER_1K)'],
+      ['daily-limit', '1,000', 'Per rolling 24h, shared across the business portfolio (TIER_1K)'],
     ]);
     expect(tiles({ state: 'PAUSED', stats: { pending: 1 }, wallet: makeWallet({ daily_limit: null }) }).slice(5)).toEqual([
       ['to-come', '₹1.09', 'For the 1 person left, before tax'],

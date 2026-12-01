@@ -6,6 +6,7 @@ import { useAppearanceStore } from '@/stores/appearance.store';
 
 import { renderWithTheme } from '@/test-utils';
 import { NoCrmAccessError, useAuthStore } from '@/stores/auth.store';
+import { useWorkspaceStore } from '@/stores/workspace.store';
 import { LoginScreen } from '../auth/LoginScreen';
 import { TwoFactorScreen } from '../auth/TwoFactorScreen';
 
@@ -108,6 +109,43 @@ describe('LoginScreen — the portal login card', () => {
     renderWithTheme(<LoginScreen />);
     fireEvent.press(screen.getByTestId('login-color-mode'));
     expect(useAppearanceStore.getState().mode).toBe('dark');
+  });
+});
+
+describe('LoginScreen — the demo workspace', () => {
+  const REVIEW = 'https://review.server.duncit.com';
+  const serverSays = (url: string) =>
+    (gqlRequest as jest.Mock).mockResolvedValue({
+      branding,
+      publicClientConfig: { crm_demo_server_url: url },
+    });
+
+  afterEach(() => act(() => useWorkspaceStore.getState().leave()));
+
+  it('offers no demo when the server names none, or one the app may not use', async () => {
+    serverSays('');
+    renderWithTheme(<LoginScreen />);
+    await screen.findByTestId('login-privacy-link');
+    expect(screen.queryByTestId('demo-enter')).toBeNull();
+    screen.unmount();
+    serverSays('https://server.duncit.com');
+    renderWithTheme(<LoginScreen />);
+    await screen.findByTestId('login-privacy-link');
+    expect(screen.queryByTestId('demo-enter')).toBeNull();
+  });
+
+  it('opens it, says it is sample data, takes a password only, and comes back', async () => {
+    serverSays(REVIEW);
+    renderWithTheme(<LoginScreen />);
+    fireEvent.changeText(screen.getByTestId('login-email'), 'asha@duncit.com');
+    fireEvent.press(await screen.findByTestId('demo-enter'));
+    expect(await screen.findByTestId('demo-notice')).toHaveTextContent(/sample data only/);
+    expect(useWorkspaceStore.getState().demo).toBe(REVIEW);
+    expect(screen.queryByTestId('continue-with-otp')).toBeNull();
+    expect(screen.getByTestId('login-email').props.value).toBe('');
+    fireEvent.press(screen.getByTestId('demo-leave'));
+    expect(await screen.findByTestId('continue-with-otp')).toBeOnTheScreen();
+    expect(useWorkspaceStore.getState().demo).toBeNull();
   });
 });
 

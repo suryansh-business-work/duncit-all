@@ -14,10 +14,13 @@ import { AppNavigation } from '@/navigation/AppNavigation';
 import { peekToken } from '@/services/session';
 import { useAppSession } from '@/hooks/useAppSession';
 import { resolveColorMode, useAppearanceStore } from '@/stores/appearance.store';
+import { useWorkspaceStore } from '@/stores/workspace.store';
 
 // Structured logs to the server's /logs ingest (SignOz), attributed to the
 // signed-in account the same way a GraphQL call is.
-configureLogs(httpTransport(`${appConfig.apiUrl}/logs`, { getToken: peekToken }), {
+// A demo workspace's session means nothing to Duncit's own server, so it is not sent there.
+const logToken = () => (useWorkspaceStore.getState().demo ? null : peekToken());
+configureLogs(httpTransport(`${appConfig.apiUrl}/logs`, { getToken: logToken }), {
   platform: 'native',
   os: Platform.OS === 'android' || Platform.OS === 'ios' ? Platform.OS : 'web',
   environment: detectEnvironment(appConfig.apiUrl),

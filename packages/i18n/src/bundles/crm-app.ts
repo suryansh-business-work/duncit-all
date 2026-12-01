@@ -92,6 +92,11 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       domain: 'duncit.com',
       portal: 'CRM',
     },
+    demo: {
+      open: 'Try the demo workspace',
+      notice: 'Demo workspace: sample data only. Sign in with the demo account you were given.',
+      leave: 'Back to Duncit CRM',
+    },
     dashboard: {
       title: 'CRM Dashboard',
       subtitle: 'Venue & host leads overview — counts, pipeline stages and priority mix.',

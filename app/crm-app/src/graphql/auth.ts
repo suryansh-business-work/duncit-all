@@ -45,6 +45,13 @@ export const CrmAppBrandingDocument = gql(`
   }
 `);
 
+/** The demo workspace's server, when Duncit has one (public). */
+export const CrmAppDemoServerDocument = gql(`
+  query CrmAppDemoServer {
+    publicClientConfig { crm_demo_server_url }
+  }
+`);
+
 /** Who is signed in, re-read on launch so a role removed in the portal locks the app too. */
 export const CrmAppMeDocument = gql(`
   query CrmAppMe {

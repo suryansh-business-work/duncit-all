@@ -3,9 +3,11 @@ import { useState } from 'react';
 import { LoginForm, type LoginFormValues } from '@/forms/login';
 import { useTranslation } from '@/hooks/useTranslation';
 import { NoCrmAccessError, useAuthStore } from '@/stores/auth.store';
+import { useWorkspaceStore } from '@/stores/workspace.store';
 import { errorMessage } from '@/utils/errors';
 import { AuthAlert } from './AuthAlert';
 import { AuthLayout } from './AuthLayout';
+import { DemoLink, DemoNotice } from './DemoWorkspace';
 import { OtpLoginPanel } from './OtpLoginPanel';
 
 /** Sign in as on the CRM portal's login card: e-mail and password, or an emailed code. */
@@ -14,6 +16,7 @@ export function LoginScreen() {
   const signIn = useAuthStore((s) => s.signIn);
   const requestLoginCode = useAuthStore((s) => s.requestLoginCode);
   const signInWithCode = useAuthStore((s) => s.signInWithCode);
+  const demo = useWorkspaceStore((s) => s.demo) !== null;
   const [error, setError] = useState<string | null>(null);
   const [otpError, setOtpError] = useState<string | null>(null);
 
@@ -53,9 +56,17 @@ export function LoginScreen() {
 
   return (
     <AuthLayout title={t('session.login.heading')}>
+      {demo ? <DemoNotice /> : null}
       {error ? <AuthAlert message={error} testID="login-error" /> : null}
-      <LoginForm onSubmit={submit} />
-      <OtpLoginPanel onRequestCode={requestCode} onSubmitCode={submitCode} error={otpError} />
+      {/* A form of its own on each side: nothing typed for one workspace is left in the other. */}
+      <LoginForm key={demo ? 'demo' : 'live'} onSubmit={submit} />
+      {/* The demo workspace sends no mail, so it takes a password only. */}
+      {demo ? null : (
+        <>
+          <OtpLoginPanel onRequestCode={requestCode} onSubmitCode={submitCode} error={otpError} />
+          <DemoLink />
+        </>
+      )}
     </AuthLayout>
   );
 }

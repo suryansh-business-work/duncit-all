@@ -25,6 +25,7 @@
     "myTableApiAccess": "The GET API link. The portal reads it through the shared @duncit/table package.",
     "portalSecurityChallenge": "Security Verification. The portal shows it through the shared shell's gate.",
     "publicAppSettings": "The admin's date format and time zone. The portal reads them through @duncit/app-settings.",
+    "publicClientConfig": "The demo workspace on the app's sign-in, for app store reviewers. A store reviews the app, never the portal.",
     "publicFeatureFlags": "Feature flags. The portal reads them through @duncit/app-settings.",
     "publicLocales": "Languages. The portal reads them through @duncit/app-settings.",
     "publicTranslations": "Server translations. The portal reads them through @duncit/app-settings.",

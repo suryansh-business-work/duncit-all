@@ -1,0 +1,45 @@
+# The review server: what app store reviewers sign in to from the Duncit CRM
+# app's demo workspace. NOT installed by any workflow — see deploy/review-server.md.
+#
+# Sample data only. It shares nothing with production or staging: its own
+# MongoDB, its own JWT secret, no provider keys, no Docker socket, no uploads
+# directory, and a network no other stack is on.
+name: duncit-review
+
+services:
+  server:
+    image: ${DOCKERHUB_USERNAME}/duncit-server:${IMAGE_TAG:-latest}
+    container_name: duncit-review-server
+    restart: unless-stopped
+    env_file:
+      # JWT_SECRET and DEFAULT_SUPER_ADMIN_PASSWORD, made for this stack alone.
+      - /opt/duncit-review/server.env
+    environment:
+      APP_ENV: review
+      MONGO_URI: mongodb://mongo:27017/?replicaSet=rs0
+      MONGO_DB_NAME: duncit-review
+    ports:
+      - "127.0.0.1:2201:2001"
+    depends_on:
+      - mongo
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:2001/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  mongo:
+    image: mongo:8.0
+    container_name: duncit-review-mongo
+    restart: unless-stopped
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - review-mongo:/data/db
+    mem_limit: 1g
+
+networks:
+  default:
+
+volumes:
+  review-mongo:

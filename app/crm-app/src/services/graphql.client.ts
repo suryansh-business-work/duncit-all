@@ -9,6 +9,7 @@ import { config } from '@/constants/config';
 import { ApiError } from '@/utils/errors';
 import { getToken } from '@/services/session';
 import { useAiLimitStore } from '@/stores/aiLimit.store';
+import { activeApiUrl } from '@/stores/workspace.store';
 
 /**
  * Typed GraphQL over graphql-request, the member app's pattern: codegen
@@ -57,6 +58,7 @@ export function toApiError(error: unknown): ApiError {
 }
 
 async function attempt<T>(
+  apiUrl: string,
   document: DocumentNode,
   variables: Variables | undefined,
   headers: Record<string, string>,
@@ -65,7 +67,7 @@ async function attempt<T>(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const client = new GraphQLClient(`${config.apiUrl}/graphql`, {
+    const client = new GraphQLClient(`${apiUrl}/graphql`, {
       headers,
       signal: controller.signal,
     });
@@ -87,6 +89,8 @@ export async function gqlRequest<TResult, TVars extends object = Record<string, 
   variables?: TVars,
   options: { auth?: boolean; token?: string; timeoutMs?: number } = {},
 ): Promise<TResult> {
+  // Read once, before the token: a retry must not carry this session to another server.
+  const apiUrl = await activeApiUrl();
   const headers: Record<string, string> = { ...CLIENT_HEADERS };
   const token = options.token ?? (options.auth === false ? null : await getToken());
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -94,6 +98,7 @@ export async function gqlRequest<TResult, TVars extends object = Record<string, 
   return withRetries(
     () =>
       attempt<TResult>(
+        apiUrl,
         document,
         variables as Variables | undefined,
         headers,

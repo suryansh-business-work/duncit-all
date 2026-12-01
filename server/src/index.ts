@@ -133,6 +133,7 @@ import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
 import { startSimulator } from '@modules/platform/simulator/simulator.scheduler';
 import { buildSimulatorRouter } from '@modules/platform/simulator/simulator.router';
 import { seedSimulatorRegistry } from '@modules/platform/simulator/registry/simulatorRegistry.seed';
+import { seedReviewWorkspace } from '@modules/crm/crmApp/reviewWorkspace.seed';
 import { attachSimulatorHandlers } from '@modules/platform/simulator/sessions/simulator.socket';
 import { startOpenAiModelSync } from '@modules/ai/openaiModels/openaiModels.sync';
 import { categoryService } from '@modules/pods/category/category.service';
@@ -182,6 +183,10 @@ async function bootstrap() {
   initRedis();
   await safeSeed('rbac', () => rbacService.seedDefaults());
   await safeSeed('simulatorRegistry', () => seedSimulatorRegistry());
+  // Sample leads on the review server only; a no-op on every other stack.
+  await safeSeed('reviewWorkspace', async () => {
+    await seedReviewWorkspace();
+  });
   // Fresh databases (e.g. a new staging replica) get the root super admin
   // created on first boot; existing databases no-op.
   await safeSeed('superAdmin', async () => {

@@ -183,6 +183,8 @@ export const settingsTypeDefs = gql`
     android_app_links_sha256: String!
     "Remotion company licence key Reel Studio renders under (Tech → Remotion); blank when unset."
     remotion_license_key: String!
+    "The server behind the Duncit CRM app's demo workspace (sample data only, for app store reviewers); blank when there is none, and the app then offers no demo workspace."
+    crm_demo_server_url: String!
   }
 
   input UpdateAppSettingsInput {

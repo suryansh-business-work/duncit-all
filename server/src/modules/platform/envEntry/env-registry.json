@@ -2009,7 +2009,8 @@
         "server/src/modules/platform/appBuild/appRegistry.ts",
         "server/src/modules/platform/appBuild/iosSigning.service.ts",
         "server/src/modules/platform/mobileApp/mobileApp.config.ts",
-        "server/src/modules/platform/mobileApp/mobileApp.service.ts"
+        "server/src/modules/platform/mobileApp/mobileApp.service.ts",
+        "server/src/modules/platform/settings/settings.service.ts"
       ],
       "fields": [
         {
@@ -2089,6 +2090,19 @@
           "usedIn": [
             "server/src/modules/platform/appBuild/appRegistry.ts",
             "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
+          "name": "crm_demo_server_url",
+          "label": "Duncit CRM Demo Server URL (optional)",
+          "hint": "The review server store reviewers sign in to. Leave blank until that server exists; blank hides the demo workspace in the app",
+          "envKey": "CRM_DEMO_SERVER_URL",
+          "description": "Server behind the Duncit CRM app's demo workspace, which holds sample data only. The app accepts an https Duncit host that is not production or staging; served through publicClientConfig.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/modules/platform/settings/settings.service.ts"
           ]
         }
       ]

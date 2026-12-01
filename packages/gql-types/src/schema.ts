@@ -45124,6 +45124,8 @@ export type PublicClientConfig = {
   apple_team_id: Scalars['String']['output'];
   /** The Return URL mWeb hands Apple's web SDK, as registered under the Services ID. */
   apple_web_redirect_uri: Scalars['String']['output'];
+  /** The server behind the Duncit CRM app's demo workspace (sample data only, for app store reviewers); blank when there is none, and the app then offers no demo workspace. */
+  crm_demo_server_url: Scalars['String']['output'];
   /** Google sign-in on the Android app — its Android OAuth client. Blank: the app falls back to google_client_id. */
   google_android_client_id: Scalars['String']['output'];
   google_client_id: Scalars['String']['output'];
@@ -64303,10 +64305,15 @@ export type StoreListing = {
   contact_phone: Scalars['String']['output'];
   copyright: Scalars['String']['output'];
   demo_account_name: Scalars['String']['output'];
-  /** Sent to Apple's review team only; returned here because the form has to edit it. */
+  /**
+   * Always blank: the password is write-only.
+   * @deprecated Never returned any more. Read has_demo_password.
+   */
   demo_account_password: Scalars['String']['output'];
   demo_account_required: Scalars['Boolean']['output'];
   description: Scalars['String']['output'];
+  /** Whether a password is saved for the account Apple's reviewers sign in with. The password itself is never returned. */
+  has_demo_password: Scalars['Boolean']['output'];
   ipad_screenshots: Array<Scalars['String']['output']>;
   iphone_screenshots: Array<Scalars['String']['output']>;
   keywords: Scalars['String']['output'];
@@ -64348,7 +64355,7 @@ export type StoreListingInput = {
   copyright?: InputMaybe<Scalars['String']['input']>;
   /** The account Apple's reviewers sign in with. */
   demo_account_name?: InputMaybe<Scalars['String']['input']>;
-  /** Typed by a person in the Tech portal's Store Listing. Never asked for, or sent, in a chat. */
+  /** Typed by a person in the Tech portal's Store Listing. Never asked for, or sent, in a chat. Blank keeps the saved one. */
   demo_account_password?: InputMaybe<Scalars['String']['input']>;
   /** Whether the reviewers need an account to use the app. */
   demo_account_required?: InputMaybe<Scalars['Boolean']['input']>;

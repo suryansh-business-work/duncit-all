@@ -32,6 +32,27 @@ export function portalOrigin(apiUrl: string, consoleKey = 'crm'): string {
   return `https://${staging ? 'staging.' : ''}${consoleKey}.duncit.com`;
 }
 
+const HTTPS = 'https://';
+const DUNCIT_HOST = '.duncit.com';
+const HOST_CHARACTERS = new Set('abcdefghijklmnopqrstuvwxyz0123456789-.');
+/** The servers that hold real data, whichever one this build talks to. */
+const REAL_SERVERS: ReadonlySet<string> = new Set([DEFAULT_API, 'https://server.duncit.com']);
+
+/**
+ * The demo workspace's server from what the API or the device says it is; null
+ * unless it is an https Duncit host that is not one of the real servers. A
+ * person types a password there, so nothing else may be named.
+ */
+export function demoServer(raw: string | null | undefined): string | null {
+  const url = withoutTrailingSlashes((raw ?? '').trim().toLowerCase());
+  if (!url.startsWith(HTTPS)) return null;
+  const host = url.slice(HTTPS.length);
+  if (!host.endsWith(DUNCIT_HOST) || host === DUNCIT_HOST) return null;
+  if (![...host].every((character) => HOST_CHARACTERS.has(character))) return null;
+  if (REAL_SERVERS.has(url) || url === config.apiUrl) return null;
+  return url;
+}
+
 export const config = {
   apiUrl: resolveApiUrl(process.env.EXPO_PUBLIC_API_URL),
   /** The CRM portal, which hosts the public survey page a lead's survey link opens. */

@@ -1050,6 +1050,7 @@ export const settingsService = {
       truecallerPartnerName,
       appLinksSha256,
       remotionLicenseKey,
+      crmDemoServerUrl,
       { serverUrl },
     ] = await Promise.all([
       getRuntimeEnvValue("GOOGLE_CLIENT_ID"),
@@ -1066,6 +1067,7 @@ export const settingsService = {
       getRuntimeEnvValue("TRUECALLER_PARTNER_NAME"),
       getRuntimeEnvValue("GOOGLE_PLAY_APP_LINKS_SHA256"),
       getRuntimeEnvValue("REMOTION_LICENSE_KEY"),
+      getRuntimeEnvValue("CRM_DEMO_SERVER_URL"),
       getUrlConfigs(),
     ]);
     return {
@@ -1088,6 +1090,7 @@ export const settingsService = {
       android_app_links_sha256: appLinksSha256.trim(),
       // Public by design: Remotion takes the licence key in client code.
       remotion_license_key: remotionLicenseKey.trim(),
+      crm_demo_server_url: trimTrailingSlash(crmDemoServerUrl.trim()),
     };
   },
 

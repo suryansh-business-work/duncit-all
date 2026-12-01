@@ -14,6 +14,7 @@ import { gqlRequest } from '@/services/graphql.client';
 import { clearAllValues } from '@/services/secure-storage';
 import { clearToken, getToken, needsSecurityVerification, setToken } from '@/services/session';
 import { unregisterBackgroundSync } from '@/services/background-sync';
+import { useWorkspaceStore } from '@/stores/workspace.store';
 import { ApiError, errorCode } from '@/utils/errors';
 
 /**
@@ -43,6 +44,9 @@ interface AuthState {
   signInWithCode: (email: string, code: string) => Promise<void>;
   completeTwoFactor: (code: string) => Promise<void>;
   completeSecurity: (token: string) => Promise<void>;
+  /** Open the demo workspace's sign-in, or come back from it. Only while signed out. */
+  enterDemo: (url: string) => Promise<boolean>;
+  leaveDemo: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -74,8 +78,12 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
   /** Either sign-in door: a token, or the authenticator step, or "no CRM access". */
   const viaDoor = async (door: () => Promise<string>) => {
+    const workspace = useWorkspaceStore.getState().demo;
     try {
-      await accept(await door());
+      const token = await door();
+      // The workspace changed while the server answered: this session is not for the one in use now.
+      if (useWorkspaceStore.getState().demo !== workspace) return;
+      await accept(token);
     } catch (error) {
       const challenge = error instanceof ApiError ? error.extensions?.challenge_token : undefined;
       if (errorCode(error) === 'TWO_FACTOR_REQUIRED' && typeof challenge === 'string') {
@@ -93,8 +101,13 @@ export const useAuthStore = create<AuthState>((set, get) => {
     challengeToken: null,
 
     bootstrap: async () => {
+      await useWorkspaceStore.getState().hydrate();
       const token = await getToken();
-      if (!token) return set({ status: 'signedOut' });
+      if (!token) {
+        // A demo workspace nobody signed in to is not where the app opens.
+        await useWorkspaceStore.getState().leave();
+        return set({ status: 'signedOut' });
+      }
       if (needsSecurityVerification(token)) return set({ status: 'security' });
       try {
         const { me } = await gqlRequest(CrmAppMeDocument);
@@ -149,9 +162,22 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
     completeSecurity: (token) => accept(token),
 
+    enterDemo: async (url) => {
+      if (get().status !== 'signedOut') return false;
+      await clearToken();
+      return useWorkspaceStore.getState().enter(url);
+    },
+
+    leaveDemo: async () => {
+      if (get().status !== 'signedOut') return;
+      await clearToken();
+      await useWorkspaceStore.getState().leave();
+    },
+
     signOut: async () => {
       await clearToken();
       await clearAllValues();
+      await useWorkspaceStore.getState().leave();
       await CrmTelephony?.clearAll();
       await unregisterBackgroundSync();
       set({ status: 'signedOut', user: null, challengeToken: null });

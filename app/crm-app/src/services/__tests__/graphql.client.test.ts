@@ -2,7 +2,9 @@ import { ClientError } from 'graphql-request';
 import { parse } from 'graphql';
 
 import { resetTokenCache, setToken } from '@/services/session';
+import { config } from '@/constants/config';
 import { useAiLimitStore } from '@/stores/aiLimit.store';
+import { useWorkspaceStore } from '@/stores/workspace.store';
 import { CLIENT_HEADERS, gqlRequest, isQuery, isTransient, toApiError } from '../graphql.client';
 
 const mockRequest = jest.fn();
@@ -34,6 +36,26 @@ beforeEach(() => {
 
 it('says it is the native CRM app on every request', () => {
   expect(CLIENT_HEADERS).toMatchObject({ 'x-duncit-surface': 'NATIVE', 'x-duncit-app': 'crm-app' });
+});
+
+it('keeps a retry on the server the request was made for', async () => {
+  mockRequest.mockImplementationOnce(async () => {
+    useWorkspaceStore.setState({ demo: 'https://review.server.duncit.com', hydrated: true });
+    throw clientError(503);
+  });
+  mockRequest.mockResolvedValueOnce({ me: null });
+  await gqlRequest(QUERY);
+  expect(mockConstruct.mock.calls.map(([url]) => url)).toEqual([
+    `${config.apiUrl}/graphql`,
+    `${config.apiUrl}/graphql`,
+  ]);
+  mockRequest.mockResolvedValueOnce({ me: null });
+  await gqlRequest(QUERY);
+  expect(mockConstruct).toHaveBeenLastCalledWith(
+    'https://review.server.duncit.com/graphql',
+    expect.anything(),
+  );
+  useWorkspaceStore.setState({ demo: null, hydrated: false });
 });
 
 it('tells queries from mutations', () => {

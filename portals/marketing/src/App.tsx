@@ -15,6 +15,7 @@ import AudienceListsPage from './pages/target-audience-page/AudienceListsPage';
 import CreateAudienceListPage from './pages/target-audience-page/CreateAudienceListPage';
 import AudienceListDetailPage from './pages/target-audience-page/AudienceListDetailPage';
 import { campaignRoutes } from './pages/campaigns/routes';
+import { competitorRoutes } from './pages/competitors/routes';
 import ShortLinksPage from './pages/short-links-page/ShortLinksPage';
 import ShortLinkDetailPage from './pages/short-links-page/ShortLinkDetailPage';
 import ExternalLinksPage from './pages/external-links-page';
@@ -105,6 +106,8 @@ export default function App() {
         <Route path="/audience/new" element={<Redirect to="/audience/in-app/new" />} />
         <Route path="/audience/:listId" element={authed(<AudienceListDetailPage />)} />
         {campaignRoutes(authed)}
+        {/* Competitors: the dashboard, who is tracked, the comparison, the suggestions and the settings */}
+        {competitorRoutes(authed)}
         {/* Mail Preferences moved to Communications and Coupons to Loyalty: old bookmarks follow. */}
         <Route path="/campaigns/mail-preferences" element={<MovedToCommunications to="/emails/mail-preferences" />} />
         <Route path="/coupons/*" element={<MovedToLoyalty />} />

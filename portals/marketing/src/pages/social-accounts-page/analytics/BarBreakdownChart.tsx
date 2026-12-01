@@ -9,7 +9,8 @@ import './chart-setup';
 
 export interface BarSeries {
   label: string;
-  values: number[];
+  /** Null draws no bar: a figure nobody measured is not zero. */
+  values: (number | null)[];
 }
 
 interface Props {

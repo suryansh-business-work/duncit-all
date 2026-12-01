@@ -2,6 +2,7 @@ import type { AppNavItem } from '@duncit/shell';
 import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
 import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel, type SocialChannel } from '../pages/campaigns/channels';
 import type { SocialCampaignDeleted } from '../pages/campaigns/social/queries';
+import { COMPETITORS_ANALYSIS_PATH, COMPETITORS_LIST_PATH, COMPETITORS_PATH, COMPETITORS_SETTINGS_PATH, COMPETITORS_SUGGESTIONS_PATH } from '../pages/competitors/paths';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 
 /**
@@ -117,6 +118,15 @@ function campaignsFor(roles: readonly string[], deleted: readonly SocialCampaign
   return { ...CAMPAIGNS, children };
 }
 
+// Who competes with each Duncit business, how both sides score, and what to do about it.
+const COMPETITORS = group('shell.nav.competitors', 'insights', [
+  leaf('shell.nav.dashboard', COMPETITORS_PATH, 'dashboard'),
+  leaf('shell.nav.allCompetitors', COMPETITORS_LIST_PATH, 'personSearch'),
+  leaf('shell.nav.competitorsVsDuncit', COMPETITORS_ANALYSIS_PATH, 'analytics'),
+  leaf('shell.nav.competitorSuggestions', COMPETITORS_SUGGESTIONS_PATH, 'rule'),
+  leaf('shell.nav.settings', COMPETITORS_SETTINGS_PATH, 'settings'),
+]);
+
 // Ads other people book, and what they cost.
 const ADS = group('shell.nav.ads', 'campaign', [
   leaf('shell.nav.adsApproval', '/ads-approvals', 'campaign'),
@@ -160,6 +170,7 @@ export const MARKETING_NAV: readonly AppNavItem[] = [
   OUTREACH,
   AUTOMATION,
   CAMPAIGNS,
+  COMPETITORS,
   ADS,
   TOOLS,
   ANALYTICS,

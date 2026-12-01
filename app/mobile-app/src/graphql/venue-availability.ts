@@ -12,8 +12,7 @@ import { gql } from '@/generated/graphql';
 /** Every venue the owner has, with the settings both screens edit: the hours,
  * off days, rules and auto-extend the calendar reads, and the cancellation
  * policy and booking-offer terms the settings screen writes (`settings.offers`
- * as saved, 0 = the platform default; `offer_*` the values in effect), and the
- * venue's own offer pricing switches (`venue_*_inclusive`, null = Duncit's default). */
+ * as saved, 0 = the platform default; `offer_*` the values in effect). */
 export const MyVenuesWithSettingsDocument = gql(`
   query MobileMyVenuesWithSettings {
     myVenues {
@@ -28,8 +27,6 @@ export const MyVenuesWithSettingsDocument = gql(`
       }
       offer_min_guests
       offer_response_hours
-      venue_gst_inclusive
-      venue_commission_inclusive
       settings {
         offers {
           min_guests

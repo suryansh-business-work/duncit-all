@@ -172,7 +172,6 @@ export function renderCoreScreens() {
       <Stack.Screen name="HostPublish" component={HostPublishScreen} />
       <Stack.Screen name="HostShare" component={HostOptionScreens.HostShareScreen} />
       <Stack.Screen name="HostCategories" component={HostOptionScreens.HostCategoriesScreen} />
-      <Stack.Screen name="HostOfferPricing" component={HostOptionScreens.HostOfferPricingScreen} />
       <Stack.Screen name="VenuePods" component={VenuePodsScreen} />
       <Stack.Screen name="VenueChats" component={VenueChatsScreen} />
       <Stack.Screen name="VenueFoodDashboard" component={VenueFoodDashboardScreen} />

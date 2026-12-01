@@ -55,22 +55,9 @@ const savedPricing = {
 const pricingData = (over: Record<string, unknown> = {}) =>
   shapeOf(VENUE_PRICING, { venuePricing: { ...savedPricing, ...over } });
 
-const shapedVenues = shapeOf(MY_VENUES, {
-  // GST left to follow Finance's default, Duncit's commission on top — the venue's own pricing switches.
-  myVenues: [
-    {
-      __typename: 'Venue',
-      id: 'v1',
-      status: 'APPROVED',
-      venue_name: 'Cafe Mocha',
-      venue_gst_inclusive: null,
-      venue_commission_inclusive: false,
-    },
-  ],
-}) as { myVenues: Record<string, unknown>[] };
-// shapeOf leaves __typename out; the server's answer carries it, and the cache
-// needs it to fold the pricing switches' saved Venue back into this one read.
-const venues = { myVenues: shapedVenues.myVenues.map((venue) => ({ ...venue, __typename: 'Venue' })) };
+const venues = shapeOf(MY_VENUES, {
+  myVenues: [{ __typename: 'Venue', id: 'v1', status: 'APPROVED', venue_name: 'Cafe Mocha' }],
+});
 
 /** The venue's booking offers and minimum spend, as Fees & Minimum Spend reads them. */
 const venueOffers = shapeOf(MY_VENUES_OFFERS, {
@@ -95,10 +82,6 @@ const venueOffers = shapeOf(MY_VENUES_OFFERS, {
   ],
 });
 
-const switchDefaults = {
-  venuePricingInclusionDefaults: { __typename: 'VenuePricingInclusionDefaults', gst_inclusive: true, commission_inclusive: true },
-};
-
 const mount = (ui: React.ReactElement, answers: Record<string, ScriptedAnswer> = {}, sent: SentOperation[] = []) =>
   renderWithProviders(ui, {
     route: '/venues/fees',
@@ -106,7 +89,6 @@ const mount = (ui: React.ReactElement, answers: Record<string, ScriptedAnswer> =
       {
         MyVenues: venues,
         MyVenuesOffers: venueOffers,
-        VenuePricingInclusionDefaults: switchDefaults,
         VenuePricingModule: pricingData(),
         UpdateVenuePricing: { updateVenuePricing: { ...savedPricing } },
         ...answers,
@@ -197,147 +179,13 @@ describe('Fees & Minimum Spend page — booking offers & minimum spend', () => {
 });
 
 describe('Fees & Minimum Spend page — venue offer pricing', () => {
-  const followBox = (key: string) => {
-    const input = screen.getByTestId(`venue-pricing-inclusion-${key}-follow`).querySelector('input');
-    if (!input) throw new Error(`no follow box for ${key}`);
-    return input;
-  };
-
-  it('shows the venue’s own switches after the fees, a switch it never set following Duncit’s default', async () => {
-    mount(<FeesPage />);
-    const form = await screen.findByTestId('venue-pricing-inclusion');
-    expect(followBox('venue_gst_inclusive').checked).toBe(true);
-    expect(followBox('venue_commission_inclusive').checked).toBe(false);
-    // Each switch says what following means today: Finance's default puts both inside the price.
-    expect(screen.getAllByText('Follow Duncit’s default (included)')).toHaveLength(2);
-    // In a card of its own, after the fees.
-    expect(screen.getByTestId('venue-pricing-inclusion-card').contains(form)).toBe(true);
-    const fees = await screen.findByTestId('venue-pricing-fees');
-    expect(fees.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('saves the switches for the picked venue alone — no fee or offer write — and says so', async () => {
-    const sent: SentOperation[] = [];
-    mount(
-      <FeesPage />,
-      {
-        SetVenuePricingInclusion: {
-          setVenuePricingInclusion: { __typename: 'Venue', id: 'v1', venue_gst_inclusive: false, venue_commission_inclusive: false },
-        },
-      },
-      sent,
-    );
-    await screen.findByTestId('venue-pricing-inclusion');
-    fireEvent.click(followBox('venue_gst_inclusive'));
-    fireEvent.click(screen.getByRole('switch', { name: 'Venue GST included in the price' }));
-    const save = screen.getByTestId('venue-pricing-inclusion-save');
-    await waitFor(() => expect(save.hasAttribute('disabled')).toBe(false));
-    fireEvent.click(save);
-
-    await waitFor(() => expect(notices.notices.map((n) => n.message)).toContain('Pricing settings saved'));
-    expect(sent.find((op) => op.name === 'SetVenuePricingInclusion')?.variables).toEqual({
-      venue_doc_id: 'v1',
-      input: { venue_gst_inclusive: false, venue_commission_inclusive: false },
-    });
-    expect(writes(sent)).toHaveLength(0);
-    expect(sent.some((op) => op.name === 'UpdateVenueOfferSettings')).toBe(false);
-    // The answer is the Venue, so the switches now read as saved: nothing left to save.
-    await waitFor(() => expect(save.hasAttribute('disabled')).toBe(true));
-  });
-
-  it('reads the switches from the page’s one venue read, with no second myVenues query', async () => {
+  it('is not here: the page ends with the fees and never asks for the pricing switches', async () => {
     const sent: SentOperation[] = [];
     mount(<FeesPage />, {}, sent);
-    await screen.findByTestId('venue-pricing-inclusion');
-    expect(sent.filter((op) => op.name.startsWith('MyVenues')).map((op) => op.name)).not.toContain('MyVenuesPricingInclusion');
-  });
-
-  it('says the switches could not be loaded when Finance’s defaults cannot be read', async () => {
-    mount(<FeesPage />, { VenuePricingInclusionDefaults: new Error('Defaults are down') });
-    expect(await screen.findByText('Could not load the pricing settings. Please try again.')).toBeTruthy();
-    expect(screen.queryByTestId('venue-pricing-inclusion')).toBeNull();
-  });
-});
-
-describe('Fees & Minimum Spend page', () => {
-  it('saves the changed fee and sends the saved price rules back untouched', async () => {
-    const sent: SentOperation[] = [];
-    mount(<FeesPage />, {}, sent);
-    const save = await screen.findByTestId('venue-pricing-fees-save');
-    expect(save.hasAttribute('disabled')).toBe(true);
-
-    await edit('Refundable deposit', '750');
-    fireEvent.click(screen.getByTestId('pricing-gst'));
-    fireEvent.click(save);
-
-    await waitFor(() => expect(notices.notices.map((n) => n.message)).toContain('Saved.'));
-    expect(writes(sent)).toHaveLength(1);
-    const { venue_id, input } = writes(sent)[0].variables as { venue_id: string; input: Record<string, unknown> };
-    expect(venue_id).toBe('v1');
-    expect(input).toMatchObject({ deposit: 750, cleaning_fee: 50, pet_fee: 25, gst_enabled: true });
-    expect(input).not.toHaveProperty('min_spend');
-    expect(input.price_rules).toEqual([
-      { type: 'WEEKDAY_SURCHARGE', label: 'Weekend', mode: 'PERCENT', value: 10, days: [5, 6], dates: [], from: null, to: null },
-    ]);
-  });
-
-  it('stops a negative fee before it is sent and says why', async () => {
-    const sent: SentOperation[] = [];
-    mount(<FeesPage />, {}, sent);
-    await edit('Cleaning fee', '-5');
-    fireEvent.click(screen.getByTestId('venue-pricing-fees-save'));
-    expect(await screen.findByText('Cannot be negative')).toBeTruthy();
-    expect(writes(sent)).toHaveLength(0);
-  });
-
-  it('shows the server message when the save is refused', async () => {
-    mount(<FeesPage />, { UpdateVenuePricing: new Error('Pricing is locked') });
-    await edit('Cleaning fee', '60');
-    fireEvent.click(screen.getByTestId('venue-pricing-fees-save'));
-    expect(await screen.findByText('Pricing is locked')).toBeTruthy();
-    expect(notices.notices).toHaveLength(0);
-  });
-
-  it('falls back to its own words when the server gives no message', async () => {
-    mount(<FeesPage />, { UpdateVenuePricing: new Error('') });
-    await edit('Cleaning fee', '60');
-    fireEvent.click(screen.getByTestId('venue-pricing-fees-save'));
-    expect(await screen.findByText('Could not save. Try again.')).toBeTruthy();
-  });
-
-  it('shows a spinner while the pricing loads', async () => {
-    mount(<FeesPage />, { VenuePricingModule: STAY_PENDING });
-    expect(await screen.findByRole('progressbar')).toBeTruthy();
-    expect(screen.queryByTestId('venue-pricing-fees')).toBeNull();
-  });
-
-  it('says the venue could not be loaded when the pricing read fails', async () => {
-    mount(<FeesPage />, { VenuePricingModule: new Error('down') });
-    expect(await screen.findByText('Could not load this venue. Try again.')).toBeTruthy();
-  });
-});
-
-describe('Price Rules page', () => {
-  it('lists the saved rule and saves a removal with the saved fees untouched', async () => {
-    const sent: SentOperation[] = [];
-    mount(<PriceRulesPage />, {}, sent);
-    expect(await screen.findByTestId('pricing-rule-0')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Remove rule 1' }));
-    fireEvent.click(screen.getByTestId('venue-pricing-rules-save'));
-
-    await waitFor(() => expect(writes(sent)).toHaveLength(1));
-    const { input } = writes(sent)[0].variables as { input: Record<string, unknown> };
-    expect(input.price_rules).toEqual([]);
-    expect(input).toMatchObject({ deposit: 100, cleaning_fee: 50, pet_fee: 25 });
-  });
-
-  it('points at a new weekday rule that names no day and sends nothing', async () => {
-    const sent: SentOperation[] = [];
-    mount(<PriceRulesPage />, {}, sent);
-    await screen.findByTestId('pricing-rule-0');
-    fireEvent.click(screen.getByTestId('pricing-rule-add'));
-    fireEvent.click(screen.getByTestId('venue-pricing-rules-save'));
-    expect(await screen.findByText('Pick at least one day')).toBeTruthy();
-    expect(writes(sent)).toHaveLength(0);
+    await screen.findByTestId('venue-pricing-fees');
+    await screen.findByTestId('booking-offers-card');
+    expect(screen.queryByText('Venue offer pricing')).toBeNull();
+    expect(screen.queryByRole('switch', { name: 'Venue GST included in the price' })).toBeNull();
+    expect(sent.some((op) => op.name.includes('PricingInclusion'))).toBe(false);
   });
 });

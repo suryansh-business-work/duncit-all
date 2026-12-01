@@ -1,9 +1,7 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { VenueOfferModel, VenuePricingModel } from '@/generated/graphql/graphql';
-import { SetVenuePricingInclusionDocument } from '@/graphql/pricing-inclusion';
 import { UpdateVenueSettingsDocument } from '@/graphql/venue-availability';
-import { usePricingInclusionDefaults } from '@/hooks/usePricingInclusion';
 import { useVenuePricing } from '@/hooks/useVenuePricing';
 import { useVenuesWithSettings } from '@/hooks/useVenuesWithSettings';
 import { VenueFeesScreen } from '@/screens/VenueFeesScreen';
@@ -21,15 +19,9 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/hooks/useVenuesWithSettings', () => ({ useVenuesWithSettings: jest.fn() }));
 jest.mock('@/hooks/useVenuePricing', () => ({ useVenuePricing: jest.fn() }));
-// Finance's defaults are their hook's own suite; the venue's save here runs for real.
-jest.mock('@/hooks/usePricingInclusion', () => ({
-  ...jest.requireActual('@/hooks/usePricingInclusion'),
-  usePricingInclusionDefaults: jest.fn(),
-}));
 const mockRequest = graphqlRequest as jest.Mock;
 const mockedVenues = useVenuesWithSettings as jest.Mock;
 const mockedPricing = useVenuePricing as jest.Mock;
-const mockedDefaults = usePricingInclusionDefaults as jest.Mock;
 
 interface StoredOffers {
   min_guests: number;
@@ -55,9 +47,6 @@ const venue = (id: string, offers: StoredOffers | null) => ({
   capacity_items: [],
   offer_min_guests: offers?.min_guests || 6,
   offer_response_hours: offers?.response_hours || 48,
-  // The venue adds its GST on top of offers; Duncit's commission follows Duncit's default.
-  venue_gst_inclusive: false as boolean | null,
-  venue_commission_inclusive: null as boolean | null,
   settings: {
     offers,
     operating_hours: { open: '09:00', close: '22:00' },
@@ -103,16 +92,9 @@ const offerSaves = () =>
       document === UpdateVenueSettingsDocument && 'offers' in variables.input,
   );
 
-const pricingSaves = () =>
-  mockRequest.mock.calls.filter(([document]) => document === SetVenuePricingInclusionDocument);
-
 beforeEach(() => {
   jest.clearAllMocks();
   mockRequest.mockResolvedValue({ updateVenueSettings: { id: 'v1' } });
-  mockedDefaults.mockReturnValue({
-    defaults: { gst_inclusive: true, commission_inclusive: true },
-    loading: false,
-  });
   savePricing.mockResolvedValue(undefined);
   mockedPricing.mockReturnValue({
     pricing,
@@ -261,67 +243,14 @@ describe('VenueFeesScreen — fees', () => {
   });
 });
 
-describe('VenueFeesScreen — offer pricing switches', () => {
-  it("shows the venue's own GST position and its commission following Duncit's default", () => {
+describe('VenueFeesScreen — offer pricing', () => {
+  it('has no venue offer pricing: Duncit staff set it, not the owner', () => {
     mockedVenues.mockReturnValue(state());
     renderWithProviders(<VenueFeesScreen />);
-    const id = 'venue-pricing-inclusion';
-    expect(screen.getByTestId(id)).toBeOnTheScreen();
-    expect(screen.getByTestId(`${id}-venue_gst_inclusive-row-switch`).props.value).toBe(false);
-    expect(screen.getByTestId(`${id}-venue_gst_inclusive-follow`).props['aria-checked']).toBe(
-      false,
-    );
-    // Following the default: it shows the default's position and cannot move.
-    const commission = screen.getByTestId(`${id}-venue_commission_inclusive-row-switch`);
-    expect(commission.props.value).toBe(true);
-    expect(commission.props.disabled).toBe(true);
-    const follow = screen.getByTestId(`${id}-venue_commission_inclusive-follow`);
-    expect(follow.props['aria-checked']).toBe(true);
-    expect(within(follow).getByText('Follow Duncit’s default (included)')).toBeOnTheScreen();
-    // Nothing changed yet, so there is nothing to save.
-    expect(screen.getByTestId(`${id}-save`)).toBeDisabled();
-  });
-
-  it("saves the venue's switches for the picked venue, then re-reads it", async () => {
-    mockedVenues.mockReturnValue(state());
-    mockRequest.mockResolvedValue({
-      setVenuePricingInclusion: {
-        id: 'v1',
-        venue_gst_inclusive: true,
-        venue_commission_inclusive: null,
-      },
-    });
-    renderWithProviders(<VenueFeesScreen />);
-    fireEvent(
-      screen.getByTestId('venue-pricing-inclusion-venue_gst_inclusive-row-switch'),
-      'valueChange',
-      true,
-    );
-    fireEvent.press(screen.getByTestId('venue-pricing-inclusion-save'));
-    expect(await screen.findByTestId('venue-pricing-inclusion-saved')).toHaveTextContent(
-      'Pricing settings saved',
-    );
-    expect(pricingSaves()).toEqual([
-      [
-        SetVenuePricingInclusionDocument,
-        {
-          venue_doc_id: 'v1',
-          input: { venue_gst_inclusive: true, venue_commission_inclusive: null },
-        },
-        { auth: true },
-      ],
-    ]);
-    expect(refetch).toHaveBeenCalledTimes(1);
-  });
-
-  it("says when Duncit's defaults could not be read, instead of switches", () => {
-    mockedVenues.mockReturnValue(state());
-    mockedDefaults.mockReturnValue({ defaults: null, loading: false });
-    renderWithProviders(<VenueFeesScreen />);
-    expect(screen.getByTestId('venue-pricing-inclusion-load-failed')).toHaveTextContent(
-      'Could not load the pricing settings. Please try again.',
-    );
-    expect(screen.queryByTestId('venue-pricing-inclusion')).toBeNull();
+    expect(screen.getByTestId('venue-fees-card')).toBeOnTheScreen();
+    expect(screen.queryByText('Venue offer pricing')).toBeNull();
+    expect(screen.queryByText('Venue GST included in the price')).toBeNull();
+    expect(mockRequest).not.toHaveBeenCalled();
   });
 });
 

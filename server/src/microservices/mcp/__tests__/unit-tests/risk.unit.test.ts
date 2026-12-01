@@ -229,6 +229,14 @@ describe('social Inbox replies', () => {
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);
   });
 
+  it('asks before the AI may answer people by itself, and not before a chat is mapped, read for sentiment or its photo refreshed', () => {
+    for (const field of ['setSocialAutoReply', 'updateSocialDmAutomation']) expect(needsConfirmation('MUTATION', field)).toBe(true);
+    for (const field of ['mapSocialConversation', 'analyseSocialConversation', 'refreshSocialParticipant', 'saveChatTheme']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(false);
+    }
+    for (const field of ['socialDmAutomation', 'socialChatLeadOptions', 'chatTheme']) expect(needsConfirmation('QUERY', field)).toBe(false);
+  });
+
   it('asks before a sent message is taken back or people’s messages leave as a file, and not before a chat is read, scored or reviewed', () => {
     expect(riskOf('MUTATION', 'deleteSocialMessage')).toBe('DESTRUCTIVE');
     expect(needsConfirmation('MUTATION', 'deleteSocialMessage')).toBe(true);

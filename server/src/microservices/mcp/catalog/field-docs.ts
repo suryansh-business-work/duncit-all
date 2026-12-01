@@ -4,9 +4,11 @@ import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
 import { CAMPAIGN_DOCS } from './docs/campaigns.docs';
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
+import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
+import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
@@ -51,9 +53,11 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CAMPAIGN_SOCIAL_DOCS,
     ...COMMISSION_OFFER_DOCS,
     ...HOST_MONEY_DOCS,
+    ...MARKETING_ALERT_DOCS,
     ...MOBILE_APP_DOCS,
     ...OPENAI_MODEL_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
+    ...SOCIAL_CHAT_DOCS,
     ...UPLOAD_PART_DOCS,
   })
 );

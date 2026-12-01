@@ -414,7 +414,17 @@ MARKETING_MANAGER — `social.chat.resolver.ts`). `SOCIAL_CHATS_RULE` tells an a
 | `marketing_export_social_chats` | `exportSocialChats` | CSV, JSON or TXT of people's private messages. Confirmed, and logged with who took it; a file over the result limit is cut, so narrow the dates. |
 | `marketing_social_chat_link_insights` | `socialChatLinkInsights` | Who opened the tracked links of one message. |
 | `marketing_social_chat_history`, `marketing_social_chat_history_thread` | `socialChatHistory`, `socialChatHistoryThread` | The Chats tab of a lead or user; also listed on the `crm` and `admin` connectors (`CONNECTOR_SHARED_FIELDS`). A lead needs SUPER_ADMIN or CRM_MANAGER, a user the user page's roles and place scope. |
+| `marketing_social_chat_lead_options`, `marketing_map_social_conversation`, `marketing_unmap_social_conversation` | `socialChatLeadOptions`, `mapSocialConversation`, `unmapSocialConversation` | The lead a chat's person is: one of the five CRM kinds or a WhatsApp lead. SUPER_ADMIN and MARKETING_MANAGER (a seat in the DMs and in the CRM audience). Mapping puts the person's profile on the lead and overwrites nothing. Without a CRM seat a mapped chat shows the kind of lead only. |
+| `marketing_refresh_social_participant`, `marketing_analyse_social_conversation` | `refreshSocialParticipant`, `analyseSocialConversation` | The person's photo and name from the network; how they feel, read by the AI. |
+| `marketing_set_social_auto_reply` | `setSocialAutoReply` | The AI answers one chat by itself. Confirmed; on is SUPER_ADMIN and MARKETING_MANAGER, off anyone who works the DMs. It knows public facts only and every draft is checked (`social.aiReply.guard.ts`). |
+| `marketing_social_dm_automation`, `marketing_update_social_dm_automation` | `socialDmAutomation`, `updateSocialDmAutomation` | Direct Messages › Automation. The change replaces every setting and is confirmed. `ai_reply_all_chats` answers every chat nobody switched off; `ai_reply_basis`, `ai_reply_prompt` and `ai_reply_language` are what a chat whose own switch chose nothing goes by. |
+| `marketing_suggest_social_message` | `suggestSocialMessage` | A draft. Optional `options` (the same input `setSocialAutoReply` takes): `basis` HISTORY or PROMPT, `prompt` (3 to 1,000 characters, checked for an attempt to steer the AI) and `language` (AUTO is the person's own). Answers the `language` it was written in and the `placeholders` it left blank. Without `options` it goes by the history in the person's language, as before. |
+| `marketing_marketing_alerts`, `marketing_mark_marketing_alerts_seen`, `marketing_save_marketing_alert_prefs` | `marketingAlerts`, `markMarketingAlertsSeen`, `saveMarketingAlertPrefs` | The console's bell: what happened in 7 days, what is new to the caller, and the caller's own sound and kinds. Approvals and ad requests are told to SUPER_ADMIN and MARKETING_MANAGER only. No argument names anybody else. |
 | `marketing_update_social_settings` | `updateSocialSettings` | Takes `x_direct_messages` (optional; omitted keeps it). |
+
+Every send (`sendSocialChatMessage`, `sendSocialMessage`, `sendNewSocialMessage`, `replyToSocialComment`) refuses words
+with something left to fill in (`BAD_USER_INPUT`, reason `PLACEHOLDERS`, with the list) unless `allow_placeholders` is
+true (`social.chat.blanks.ts`); the console asks for each value the same way.
 
 The `review_social_chats` prompt reviews a period with them and sends nothing.
 

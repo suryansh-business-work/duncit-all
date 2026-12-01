@@ -238,6 +238,9 @@ const CONFIRM_FIELDS = new Set([
   'exportSocialChats',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
+  // The AI then answers one chat, or every chat, with no one pressing Send.
+  'setSocialAutoReply',
+  'updateSocialDmAutomation',
   'createSocialAutoReplyRule',
   'updateSocialAutoReplyRule',
   // Overwrites the Meta app's own Webhooks setting (the URL Meta calls for

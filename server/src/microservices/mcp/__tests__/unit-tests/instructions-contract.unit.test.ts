@@ -19,7 +19,7 @@ const tools = new Map(getCatalog().tools.map((tool) => [tool.name, tool]));
 
 /** Every tool-shaped word in a text: a category prefix followed by snake words. */
 const TOOL_WORD = new RegExp(`\\b(?:${MCP_CATEGORIES.map((category) => categoryPrefix(category.key)).join('|')})_[a-z0-9_]+\\b`, 'g');
-const NOT_TOOLS = new Set<string>([...META_PARAMS, 'social_media_ready', 'chat_label', 'chat_score']);
+const NOT_TOOLS = new Set<string>([...META_PARAMS, 'social_media_ready', 'chat_label', 'chat_score', 'ai_reply_all_chats']);
 const toolsNamedIn = (text: string) => [...new Set(text.match(TOOL_WORD) ?? [])].filter((word) => !NOT_TOOLS.has(word));
 
 describe('the instructions each connector gives', () => {
@@ -51,6 +51,18 @@ describe('direct messages', () => {
       'marketing_delete_social_message',
       'marketing_score_social_conversation',
       'marketing_export_social_chats',
+      'marketing_social_chat_lead_options',
+      'marketing_map_social_conversation',
+      'marketing_unmap_social_conversation',
+      'marketing_refresh_social_participant',
+      'marketing_analyse_social_conversation',
+      'marketing_set_social_auto_reply',
+      'marketing_social_dm_automation',
+      'marketing_update_social_dm_automation',
+      'marketing_suggest_social_message',
+      'marketing_marketing_alerts',
+      'marketing_mark_marketing_alerts_seen',
+      'marketing_save_marketing_alert_prefs',
     ];
     expect(named.filter((name) => of(name)?.category !== 'marketing')).toEqual([]);
     expect(instructionsFor('marketing')).toContain(SOCIAL_CHATS_RULE);

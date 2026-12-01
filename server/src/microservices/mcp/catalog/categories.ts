@@ -336,6 +336,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialInboxTypeDefs: 'marketing',
   // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.
   socialChatTypeDefs: 'marketing',
+  // How the AI is asked to write into a chat, and the bell of what happened.
+  socialReplyTypeDefs: 'marketing',
+  marketingAlertTypeDefs: 'marketing',
   igLeadTypeDefs: 'marketing',
   socialIntelTypeDefs: 'marketing',
   // The one lead pipeline every source feeds, and its hand-over to the CRM.

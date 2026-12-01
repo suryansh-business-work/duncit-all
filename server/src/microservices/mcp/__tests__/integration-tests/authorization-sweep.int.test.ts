@@ -137,6 +137,7 @@ const OWN_WORKSPACE = [
   'clearFinishedBackgroundJobs',
   'dismissBackgroundJob',
   'resetDashboardLayout',
+  'saveChatTheme',
   'saveDashboardLayout',
   'saveShellWorkspaceState',
   'startBulkDelete',

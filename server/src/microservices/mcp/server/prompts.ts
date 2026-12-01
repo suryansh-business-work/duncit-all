@@ -602,7 +602,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         `2. Look in marketing_social_chat_summaries for a review of these dates; when there is none, make one with marketing_create_social_chat_summary (two dates are period CUSTOM with from and to as yyyy-MM-dd), ${META_REASON} included.`,
         '3. Open each hot chat with marketing_social_conversation and check it says what the review says.',
         '4. Report the overview, the questions, the complaints, the hot chats with why, what is owed and the plan for tomorrow. Do not repeat phone numbers or email addresses.',
-        '5. Offer a draft (marketing_suggest_social_message) for each hot chat. Send nothing.',
+        '5. Offer a draft (marketing_suggest_social_message) for each hot chat, and list what it left blank (placeholders) for me to fill in. Send nothing.',
         DATA_RULE
       ),
   },

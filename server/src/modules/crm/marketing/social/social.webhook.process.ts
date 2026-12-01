@@ -10,6 +10,7 @@ import { SocialConversationModel } from './social.conversation.model';
 import { socialCredentials } from './social.credentials';
 import { linkDmToLeads, recordDm } from './social.dm.ingest';
 import { SocialAccountModel, SocialCommentModel, SocialPostModel } from './social.model';
+import { loadCommentSettings } from './social.comment.settings';
 import { loadSocialSettings } from './social.settings';
 import { freshHandle, type AccountWithTokens } from './social.sync';
 import { parseMetaWebhook, type CommentEvent, type DmEvent } from './social.webhook.parse';
@@ -136,6 +137,12 @@ async function triage(): Promise<void> {
   }
 }
 
+/** The AI reads what came in when Social settings asks for it, or when the comment automation needs its verdict. */
+async function wantsTriage(): Promise<boolean> {
+  if ((await loadSocialSettings()).auto_triage) return true;
+  return (await loadCommentSettings()).enabled;
+}
+
 /** Counts of what one delivery's events came to, as the delivery log keeps them. */
 export interface DeliveryOutcome {
   events: number;
@@ -179,7 +186,7 @@ export async function processMetaWebhookOutcome(payload: unknown): Promise<Deliv
     }
   });
   const result = tally(outcomes);
-  if (result.comments + result.dms > 0 && (await loadSocialSettings()).auto_triage) {
+  if (result.comments + result.dms > 0 && (await wantsTriage())) {
     triage().catch((error: unknown) => logs.server.error(COMPONENT, 'triage', { error }));
   }
   return result;

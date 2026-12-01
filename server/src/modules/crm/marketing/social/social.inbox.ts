@@ -24,6 +24,7 @@ const INBOX_TABLE: TableEntityConfig = {
     ai_status: { type: 'enum' },
     ai_sentiment: { type: 'enum' },
     ai_severity: { type: 'enum' },
+    automation_state: { path: 'automation.state', type: 'enum' },
     assigned_user_id: { type: 'string' },
     created_at: { type: 'date' },
     published_at: { type: 'date' },

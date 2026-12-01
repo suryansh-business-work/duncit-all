@@ -9,7 +9,7 @@
 jest.mock('@modules/crm/marketing/social/providers/replies', () => {
   const replier = () => ({ reply: jest.fn() });
   return {
-    REPLIERS: { INSTAGRAM: replier(), FACEBOOK: null, THREADS: replier(), YOUTUBE: replier(), LINKEDIN: replier(), X: replier() },
+    REPLIERS: { INSTAGRAM: replier(), FACEBOOK: replier(), THREADS: replier(), YOUTUBE: replier(), LINKEDIN: replier(), X: replier() },
   };
 });
 jest.mock('@modules/crm/marketing/social/social.credentials', () => ({
@@ -97,7 +97,7 @@ const stored = (id: string) => SocialCommentModel.findById(id).lean();
 const runs = () => MarketingRunModel.find({ workflow: 'INBOX_REPLY' }).sort({ created_at: 1 }).lean();
 
 beforeEach(() => {
-  for (const platform of ['INSTAGRAM', 'THREADS', 'YOUTUBE', 'LINKEDIN', 'X'] as const) replierMock(platform).mockReset();
+  for (const platform of ['INSTAGRAM', 'FACEBOOK', 'THREADS', 'YOUTUBE', 'LINKEDIN', 'X'] as const) replierMock(platform).mockReset();
   m(socialCredentials).mockReset().mockResolvedValue(CREDS);
   m(openaiChat).mockReset();
 });
@@ -227,10 +227,10 @@ describe('migrateSocialInbox', () => {
 });
 
 describe('reply capability', () => {
-  it('can reply everywhere but Facebook, naming the permission Facebook would need', () => {
+  it('can reply on every network, up to the length each one takes', () => {
     expect(replyCapabilities()).toEqual([
       { platform: 'INSTAGRAM', can_reply: true, missing_permission: null, max_length: 2200 },
-      { platform: 'FACEBOOK', can_reply: false, missing_permission: 'pages_manage_engagement', max_length: 8000 },
+      { platform: 'FACEBOOK', can_reply: true, missing_permission: null, max_length: 8000 },
       { platform: 'THREADS', can_reply: true, missing_permission: null, max_length: 500 },
       { platform: 'YOUTUBE', can_reply: true, missing_permission: null, max_length: 10_000 },
       { platform: 'LINKEDIN', can_reply: true, missing_permission: null, max_length: 1250 },
@@ -238,8 +238,10 @@ describe('reply capability', () => {
     ]);
   });
 
-  it('names what an account is missing: no replier, a Page token on Instagram, or a grant without the scope', () => {
+  it('names what an account is missing: a Page without the engagement permission, a Page token on Instagram, or a grant without the scope', () => {
     expect(missingReplyPermission({ platform: 'FACEBOOK', provider: 'FACEBOOK' })).toBe('pages_manage_engagement');
+    expect(missingReplyPermission({ platform: 'FACEBOOK', provider: 'FACEBOOK', scopes: ['pages_manage_posts'] })).toBe('pages_manage_engagement');
+    expect(missingReplyPermission({ platform: 'FACEBOOK', provider: 'FACEBOOK', scopes: ['pages_manage_engagement'] })).toBeNull();
     expect(missingReplyPermission({ platform: 'INSTAGRAM', provider: 'FACEBOOK' })).toBe('instagram_manage_comments');
     expect(missingReplyPermission({ platform: 'INSTAGRAM', provider: 'INSTAGRAM', scopes: ['instagram_business_basic'] })).toBe(
       'instagram_business_manage_comments'

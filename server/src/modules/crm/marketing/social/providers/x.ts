@@ -24,8 +24,8 @@ export const X_API = 'https://api.x.com/2';
 const API = X_API;
 const TOKEN_URL = `${API}/oauth2/token`;
 const REVOKE_URL = `${API}/oauth2/revoke`;
-/** Read the timeline and replies; post, with media. */
-export const X_SCOPES = ['tweet.read', 'tweet.write', 'users.read', 'media.write', 'offline.access'];
+/** Read the timeline and replies; post, with media; hide a reply under our own post. */
+export const X_SCOPES = ['tweet.read', 'tweet.write', 'tweet.moderate.write', 'users.read', 'media.write', 'offline.access'];
 
 /** What reading and answering DMs needs on top, asked for only when Social settings turns X messages on. */
 export const X_DM_SCOPES = ['dm.read', 'dm.write'];

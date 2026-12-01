@@ -10,6 +10,7 @@ import {
   SocialPostModel,
 } from './social.model';
 import { CONNECTORS } from './providers';
+import { missingRemovalPermission, missingReplyPermission, removalOf } from './social.comment.access';
 import { providerReadiness, socialCredentials, socialRedirectUri } from './social.credentials';
 import { readConnectState, startConnect } from './social.oauth';
 import { handleOf, syncSocialAccount, type AccountWithTokens } from './social.sync';
@@ -104,6 +105,10 @@ const pubAccount = (o: any, flaggedOpen: number, ownerNames: Map<string, string>
     health_checked_at: iso(o.health_checked_at),
     health_ok: typeof o.health_ok === 'boolean' ? o.health_ok : null,
     health_message: o.health_message ?? '',
+    // Comments: what the Inbox and its automation may do on this account.
+    comment_reply_missing_permission: missingReplyPermission(o),
+    comment_removal_missing_permission: missingRemovalPermission(o),
+    comment_removal: removalOf(o.platform),
     // Messaging: what the Accounts card warns about (Reconnect to enable messaging).
     messaging_missing_permission: isWindowed(o.platform) ? missingDmPermission(o) : null,
     dm_error: o.dm_error ?? '',
@@ -183,6 +188,19 @@ interface StoredReply {
   error?: string | null;
 }
 
+interface StoredAutomation {
+  action?: string | null;
+  state?: string | null;
+  reason?: string | null;
+  text?: string | null;
+  error?: string | null;
+  run_id?: string | null;
+  decided_at?: unknown;
+  due_at?: unknown;
+  started_at?: unknown;
+  finished_at?: unknown;
+}
+
 const pubReply = (r: StoredReply) => ({
   at: iso(r.at),
   by_user_id: r.by_user_id ?? '',
@@ -196,6 +214,21 @@ const pubReply = (r: StoredReply) => ({
 /** The Inbox status the comment holds; a loaded (not lean) document fills a missing one with the schema default, which is not a status anybody set. */
 const storedStatus = (o: { status?: string | null; $isDefault?: (path: string) => boolean }): string | null | undefined =>
   o.$isDefault?.('status') ? undefined : o.status;
+
+/** The automation's record on a comment, for the API; null until it looked. */
+export const pubAutomation = (a: StoredAutomation | null | undefined) =>
+  a?.state
+    ? {
+        action: a.action ?? 'NONE',
+        state: a.state,
+        reason: a.reason,
+        text: a.text ?? '',
+        error: a.error ?? '',
+        due_at: a.state === 'SCHEDULED' ? iso(a.due_at) : null,
+        at: iso(a.finished_at ?? a.started_at ?? a.decided_at),
+        run_id: a.state === 'AWAITING_APPROVAL' ? a.run_id || null : null,
+      }
+    : null;
 
 /** A comment for the API; `people` names whoever it is assigned to (the Inbox), and is empty elsewhere. */
 export const pubComment = (
@@ -231,6 +264,10 @@ export const pubComment = (
   assigned_name: o.assigned_user_id ? people.get(String(o.assigned_user_id)) ?? null : null,
   replies: ((o.replies ?? []) as StoredReply[]).map(pubReply),
   last_activity_at: iso(o.last_activity_at),
+  removed_at: iso(o.removed_at),
+  removed_how: o.removed_how ?? null,
+  removed_by_name: o.removed_by_name ?? '',
+  automation: pubAutomation(o.automation),
 });
 
 /** What a page of comments points at — accounts, posts and assignees — in one lookup each. */

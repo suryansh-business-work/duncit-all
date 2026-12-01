@@ -110,6 +110,18 @@ export function registerRunHandlers(workflow: MarketingRunWorkflow, workflowHand
   handlers.set(workflow, workflowHandlers);
 }
 
+type DecisionListener = NonNullable<RunHandlers['onDecision']>;
+const decisionListeners = new Map<MarketingRunWorkflow, DecisionListener[]>();
+
+/**
+ * Another engine whose runs share a workflow with the one above it (INBOX_REPLY
+ * carries auto-replies and the comment automation). Each listener is told of
+ * every decision and acts only on the runs that are its own.
+ */
+export function addRunDecisionListener(workflow: MarketingRunWorkflow, listener: DecisionListener): void {
+  decisionListeners.set(workflow, [...(decisionListeners.get(workflow) ?? []), listener]);
+}
+
 const clip = (value: string | undefined, max: number) => (value ?? '').slice(0, max);
 const reasonOf = (error: unknown) => clip(error instanceof Error ? error.message : String(error), ERROR_MAX);
 const iso = (value: unknown) => (value instanceof Date ? value.toISOString() : null);
@@ -398,9 +410,10 @@ export async function decideRun(
   );
   const updated = await load(id);
   const onDecision = handlers.get(doc.workflow)?.onDecision;
-  if (onDecision) {
+  const listeners = [...(onDecision ? [onDecision] : []), ...(decisionListeners.get(doc.workflow) ?? [])];
+  for (const listener of listeners) {
     // The workflow carries on in the background; the decision itself is already recorded.
-    onDecision(updated, decision).catch((error: unknown) => {
+    listener(updated, decision).catch((error: unknown) => {
       logs.server.error('marketing-runs', 'onDecision', { error, run_id: id, msg: 'continuing a decided run failed' });
     });
   }

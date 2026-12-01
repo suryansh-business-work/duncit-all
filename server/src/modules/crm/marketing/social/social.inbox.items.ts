@@ -4,7 +4,8 @@ import { escapeRegExp } from '@utils/regex';
 import { ownerNamesOf } from '../userNames';
 import { SocialConversationModel } from './social.conversation.model';
 import { viewFilter } from './social.inbox';
-import { SocialAccountModel, SocialCommentModel } from './social.model';
+import { SocialAccountModel, SocialCommentModel, type SocialCommentDoc } from './social.model';
+import { pubAutomation } from './social.service';
 import type { SocialInboxView } from './social.types';
 
 /**
@@ -34,9 +35,13 @@ const COMMENT_SHAPE = {
   status: 1,
   ai_sentiment: 1,
   ai_severity: 1,
+  ai_reason: 1,
   assigned_user_id: 1,
   at: '$published_at',
   unread_count: { $literal: 0 },
+  removed_at: 1,
+  removed_how: 1,
+  automation: 1,
 };
 
 const CONVERSATION_SHAPE = {
@@ -48,6 +53,7 @@ const CONVERSATION_SHAPE = {
   status: 1,
   ai_sentiment: 1,
   ai_severity: 1,
+  ai_reason: 1,
   assigned_user_id: 1,
   at: '$last_message_at',
   unread_count: { $ifNull: ['$unread_count', 0] },
@@ -63,9 +69,14 @@ interface ItemRow {
   status: string;
   ai_sentiment: string | null;
   ai_severity: string | null;
+  ai_reason?: string | null;
   assigned_user_id: Types.ObjectId | null;
   at: Date | null;
   unread_count: number;
+  /** A comment's own: a conversation has none of the three. */
+  removed_at?: Date | null;
+  removed_how?: string | null;
+  automation?: SocialCommentDoc['automation'];
 }
 
 export async function inboxItemsTable(input: TableQueryInput | null | undefined, view: SocialInboxView | null | undefined, userId: string) {
@@ -100,9 +111,13 @@ export async function inboxItemsTable(input: TableQueryInput | null | undefined,
       status: row.status,
       ai_sentiment: row.ai_sentiment ?? null,
       ai_severity: row.ai_severity ?? null,
+      ai_reason: row.ai_reason ?? '',
       assigned_name: row.assigned_user_id ? people.get(String(row.assigned_user_id)) ?? null : null,
       at: row.at instanceof Date ? row.at.toISOString() : null,
       unread_count: row.unread_count ?? 0,
+      removed_at: row.removed_at instanceof Date ? row.removed_at.toISOString() : null,
+      removed_how: row.removed_how ?? null,
+      automation: pubAutomation(row.automation),
     })),
     total: result?.total[0]?.n ?? 0,
     page,

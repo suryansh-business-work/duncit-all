@@ -226,6 +226,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          # v5 caches by the root packageManager (pnpm), which this npm project never installs.
+          package-manager-cache: false
       - name: Run coverage
         working-directory: simulator
         run: |

@@ -272,7 +272,7 @@ describe('social Inbox replies', () => {
 });
 
 describe('venue-offer pricing switches', () => {
-  it.each(['setVenuePricingInclusion', 'setHostPricingInclusion', 'setMyVenuePricingInclusion'])(
+  it.each(['setVenuePricingInclusion', 'setHostPricingInclusion'])(
     '%s changes what every new venue offer costs a pod and pays the venue, so the person must say yes first',
     (field) => {
       expect(needsConfirmation('MUTATION', field)).toBe(true);

@@ -1,6 +1,6 @@
 /**
- * Venue-offer pricing switches, shared by mWeb, the native app, the Partners
- * console, the Venues and Hosts consoles and Finance (rules 29 + 56).
+ * Venue-offer pricing switches, shared by the Venues and Hosts consoles and
+ * Finance. Only Duncit staff set them: partners have no screen for them.
  *
  * Two switches say whether a price offered for a venue already includes the
  * venue's GST and Duncit's venue commission, or has them added on top. Each is
@@ -8,7 +8,7 @@
  * offers they send) → the venue's → Finance › Default Deductions. The server
  * resolves and applies them (finance/pricingInclusion, venuePricing.split) and
  * freezes the answer on every quote; this module only names the switches, maps
- * a form to the API's input and carries the operations as SDL strings.
+ * a form to the API's input and carries the read of Finance's defaults.
  */
 
 /** Where a pair of switches is set; the first level set wins: HOST → VENUE → DEFAULT. */
@@ -69,6 +69,7 @@ export const PRICING_INCLUSION_COPY = {
   onTop: 'availability.pricingInclusion.onTop',
   infoLabel: 'availability.pricingInclusion.infoLabel',
   appliesNote: 'availability.pricingInclusion.appliesNote',
+  staffOnly: 'availability.pricingInclusion.staffOnly',
   save: 'availability.pricingInclusion.save',
   saved: 'availability.pricingInclusion.saved',
   saveFailed: 'availability.pricingInclusion.saveFailed',
@@ -149,51 +150,6 @@ export const VENUE_PRICING_INCLUSION_DEFAULTS_SDL = `
     venuePricingInclusionDefaults {
       gst_inclusive
       commission_inclusive
-    }
-  }
-`;
-
-/** The signed-in host's own switches, with Finance's defaults beside them. */
-export const MY_VENUE_PRICING_INCLUSION_SDL = `
-  query MyVenuePricingInclusion {
-    myVenuePricingInclusion {
-      venue_gst_inclusive
-      venue_commission_inclusive
-    }
-    venuePricingInclusionDefaults {
-      gst_inclusive
-      commission_inclusive
-    }
-  }
-`;
-
-/** The signed-in host saves their own switches. */
-export const SET_MY_VENUE_PRICING_INCLUSION_SDL = `
-  mutation SetMyVenuePricingInclusion($input: VenuePricingInclusionInput!) {
-    setMyVenuePricingInclusion(input: $input) {
-      venue_gst_inclusive
-      venue_commission_inclusive
-    }
-  }
-`;
-
-/** A venue's switches — its owner, or venue governance and Finance. */
-export const SET_VENUE_PRICING_INCLUSION_SDL = `
-  mutation SetVenuePricingInclusion($venue_doc_id: ID!, $input: VenuePricingInclusionInput!) {
-    setVenuePricingInclusion(venue_doc_id: $venue_doc_id, input: $input) {
-      id
-      venue_gst_inclusive
-      venue_commission_inclusive
-    }
-  }
-`;
-
-/** A host's switches, set by staff (Finance, the Onboarding and Hosts consoles). */
-export const SET_HOST_PRICING_INCLUSION_SDL = `
-  mutation SetHostPricingInclusion($user_id: ID!, $input: VenuePricingInclusionInput!) {
-    setHostPricingInclusion(user_id: $user_id, input: $input) {
-      venue_gst_inclusive
-      venue_commission_inclusive
     }
   }
 `;

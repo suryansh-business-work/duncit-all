@@ -621,10 +621,6 @@ exports:
   - 'pricingInclusionFormValues'
   - 'pricingInclusionInput'
   - 'VENUE_PRICING_INCLUSION_DEFAULTS_SDL'
-  - 'MY_VENUE_PRICING_INCLUSION_SDL'
-  - 'SET_MY_VENUE_PRICING_INCLUSION_SDL'
-  - 'SET_VENUE_PRICING_INCLUSION_SDL'
-  - 'SET_HOST_PRICING_INCLUSION_SDL'
   - 'HOST_OFFER_MODELS'
   - 'hostOfferModelsFor'
   - 'freeJustificationInput'
@@ -4160,8 +4156,8 @@ own (for the offers they send) → the venue's → Finance › Default Deduction
 means "follow the next one". The server resolves and applies them and freezes the answer on every
 quote, so changing a switch never moves a price already offered or agreed, and counters reuse the
 opening offer's switches. This module names the switches, maps a form to the API's input and
-carries the operations as SDL strings; Finance, the Venues and Hosts consoles, the Partners
-console, mWeb and the native app all read it. The MUI fields are `@duncit/availability-calendar`'s
+carries the read of Finance's defaults; Finance and the Venues and Hosts consoles read it. Only
+Duncit staff set the switches — no partner surface shows them. The MUI fields are `@duncit/availability-calendar`'s
 `PricingInclusionFields`, the rules `@duncit/forms` `pricingInclusionSchema`.
 
 | Export | Meaning |
@@ -4175,8 +4171,7 @@ console, mWeb and the native app all read it. The MUI fields are `@duncit/availa
 | `pricingInclusionValueKey(value, level)` | A stored switch as a read-only summary phrase: included, on top, or follows the default (venue) / the venue's setting (host). |
 | `pricingInclusionFormValues(own, inherited, level)` | A level's stored switches as form values `{ follow, included }`. A switch left to follow shows the position it follows (`inherited`), so "the default" never reads as off; `DEFAULT` never follows. |
 | `pricingInclusionInput(values, level)` | Form values as the API's `VenuePricingInclusionInput`: a followed switch is sent as `null`; `DEFAULT` always sends its positions. |
-| `VENUE_PRICING_INCLUSION_DEFAULTS_SDL` / `MY_VENUE_PRICING_INCLUSION_SDL` | Finance's defaults (any signed-in user); the signed-in host's own switches beside them. |
-| `SET_MY_VENUE_PRICING_INCLUSION_SDL` / `SET_VENUE_PRICING_INCLUSION_SDL` / `SET_HOST_PRICING_INCLUSION_SDL` | Save the host's own (HOST role), a venue's (its owner, or venue governance and Finance — answers with the `Venue`, so its reads update in place) and a host's by staff (city-scoped). Each field sent is written; one left out is unchanged. Finance's defaults save through `updateFinanceSettings`. |
+| `VENUE_PRICING_INCLUSION_DEFAULTS_SDL` | Finance's defaults (any signed-in user). They save through `updateFinanceSettings`; a venue's switches with `setVenuePricingInclusion` and a host's with `setHostPricingInclusion`, staff only (`@duncit/entity-consoles`). |
 
 ```ts
 const values = pricingInclusionFormValues(venue, defaults, 'VENUE');

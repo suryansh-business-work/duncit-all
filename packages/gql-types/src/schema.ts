@@ -26699,7 +26699,10 @@ export type Mutation = {
   setMyTrackingConsent: TrackingConsent;
   /** Change the signed-in account's @handle. Rejects a taken or reserved one. */
   setMyUsername: User;
-  /** The signed-in host sets their own venue-offer pricing switches (HOST role); same rules as setHostPricingInclusion. */
+  /**
+   * Retired and always refused: a host's venue-offer pricing switches are set with setHostPricingInclusion.
+   * @deprecated Set by Duncit staff in the Hosts console (setHostPricingInclusion). Always refused.
+   */
   setMyVenuePricingInclusion: VenuePricingInclusion;
   setMyWhatsappPreference: WaPreference;
   /** Switch what every Duncit app wears: the house look, one pinned look, or the schedule. Takes effect on the next app load. */
@@ -26771,7 +26774,7 @@ export type Mutation = {
    * The venue's venue-offer pricing switches — whether a price offered for it
    * already includes its GST and Duncit's commission. Each field sent is
    * written (true, false, or null = follow Finance's default); one left out is
-   * unchanged. Venue governance + Finance, or the venue's own owner. Prices
+   * unchanged. Venue governance + Finance only: a venue owner is refused. Prices
    * already offered or agreed keep the switches they were priced with.
    */
   setVenuePricingInclusion: Venue;
@@ -45826,7 +45829,10 @@ export type Query = {
   /**  Venue health for a venue owned by the signed-in user.  */
   myVenueHealth?: Maybe<HealthScore>;
   myVenuePayouts: Array<PaymentReleaseRequest>;
-  /** The signed-in host's own venue-offer pricing switches (HOST role). */
+  /**
+   * The signed-in host's own venue-offer pricing switches (HOST role).
+   * @deprecated A host's switches are set by Duncit staff in the Hosts console. Read by app versions from before that.
+   */
   myVenuePricingInclusion: VenuePricingInclusion;
   /** Old slot requests at the caller's venues, read-only history. */
   myVenueSlotRequestHistory: Array<VenueSlotRequestHistoryRow>;
@@ -47038,7 +47044,7 @@ export type Query = {
   /**
    * Finance's default venue-offer pricing switches — what a venue's or host's
    * switch left at "follow the default" means today. Any signed-in user: the
-   * venue and host settings pages say it in their hints.
+   * Venues and Hosts consoles say it in their hints.
    */
   venuePricingInclusionDefaults: VenuePricingInclusionDefaults;
   venueRegistrationConfig: VenueRegistrationConfig;

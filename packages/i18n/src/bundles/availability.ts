@@ -803,15 +803,15 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
     },
     // Venue-offer pricing switches (@duncit/utils venue-pricing-inclusion): do
     // offered prices already include the venue's GST and Duncit's commission?
-    // Finance's default, a venue's own and a host's own — every surface says
-    // them the same way.
+    // Finance's default, a venue's own (Venues console) and a host's own (Hosts
+    // console) — all three say them the same way.
     pricingInclusion: {
       title: 'Venue offer pricing',
       introDefault: 'Used for every venue offer when neither the host nor the venue has its own setting.',
       introVenue:
         'Whether prices offered for this venue already include its GST and Duncit’s commission. A host’s own setting wins for the offers they send.',
       introHost:
-        'Whether the prices you offer venues already include the venue’s GST and Duncit’s commission. Your setting wins over the venue’s.',
+        'Whether the prices this host offers venues already include the venue’s GST and Duncit’s commission. The host’s setting wins over the venue’s.',
       gst: {
         label: 'Venue GST included in the price',
         // The switch's name on a read-only summary (record cards, review panels).
@@ -833,6 +833,8 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       onTop: 'on top',
       infoLabel: 'Why this setting?',
       appliesNote: 'Changes apply to new offers. Offers already sent or agreed keep their price.',
+      // Shown to a console viewer who may read the switches but not move them.
+      staffOnly: 'Only platform admins and the onboarding desk can change this.',
       save: 'Save pricing',
       saved: 'Pricing settings saved',
       saveFailed: 'Could not save the pricing settings. Please try again.',

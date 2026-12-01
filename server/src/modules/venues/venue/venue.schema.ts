@@ -763,7 +763,7 @@ export const venueTypeDefs = /* GraphQL */ `
     The venue's venue-offer pricing switches — whether a price offered for it
     already includes its GST and Duncit's commission. Each field sent is
     written (true, false, or null = follow Finance's default); one left out is
-    unchanged. Venue governance + Finance, or the venue's own owner. Prices
+    unchanged. Venue governance + Finance only: a venue owner is refused. Prices
     already offered or agreed keep the switches they were priced with.
     """
     setVenuePricingInclusion(venue_doc_id: ID!, input: VenuePricingInclusionInput!): Venue!

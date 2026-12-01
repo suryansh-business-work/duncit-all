@@ -582,6 +582,13 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "askDuncit.composer.placeholder": ["Ask anything about Duncit…"],
   "ai.askDuncit.logs.title": ["Chat history & logs"],
   "ai.askDuncit.logs.subtitle": ["Every conversation and the immutable trail of what happened in it."],
+  // Only Duncit staff set venue-offer pricing, in the Venues and Hosts consoles.
+  "availability.pricingInclusion.introHost": [
+    "Whether the prices you offer venues already include the venue’s GST and Duncit’s commission. Your setting wins over the venue’s.",
+  ],
+  "venuePricing.preview.feeNoteIncluded": [
+    "The host pays the price shown. What is listed under “Already in the total” comes out of it, and you receive the rest. Change this under Venue offer pricing on Fees & Minimum Spend.",
+  ],
   // WhatsApp's quality and messaging limit read as Meta means them.
   "marketing.campaigns.whatsapp.quality.green": ["Good"],
   "marketing.campaigns.whatsapp.cost.overLimit": [

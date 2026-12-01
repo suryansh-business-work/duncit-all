@@ -5896,8 +5896,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       hostShareHint: 'Your payout from every completed pod',
       hostCategories: 'Your Categories',
       hostCategoriesHint: 'Categories you host, and applying for more',
-      hostOfferPricing: 'Venue Offer Pricing',
-      hostOfferPricingHint: 'Whether your venue offers include GST and Duncit’s commission',
       yourClubs: 'Your Clubs',
       yourClubsHint: 'The clubs you run, their pods and pages',
       podMonitoring: 'Pod Monitoring (AI)',

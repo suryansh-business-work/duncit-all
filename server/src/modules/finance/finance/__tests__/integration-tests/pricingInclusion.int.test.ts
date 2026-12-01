@@ -110,68 +110,42 @@ describe('venuePricingInclusionDefaults', () => {
   });
 });
 
-describe("a host's own switches (myVenuePricingInclusion / setMyVenuePricingInclusion)", () => {
-  it('starts following, saves what the host sends and leaves the other switch alone', async () => {
+describe("a host's own switches, read by app versions from before staff set them (myVenuePricingInclusion)", () => {
+  it('reads what is stored, following until staff set one', async () => {
     const host = await seedUser();
     const me = ctx({ id: String(host._id), roles: ['HOST'] });
-    const following = { venue_gst_inclusive: null, venue_commission_inclusive: null };
-
-    await expect(Q.myVenuePricingInclusion(undefined, {}, me)).resolves.toEqual(following);
-    await expect(M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: false } }, me)).resolves.toEqual({
-      venue_gst_inclusive: false,
-      venue_commission_inclusive: null,
-    });
-    await expect(M.setMyVenuePricingInclusion(undefined, { input: { venue_commission_inclusive: true } }, me)).resolves.toEqual({
-      venue_gst_inclusive: false,
-      venue_commission_inclusive: true,
-    });
-    await expect(Q.myVenuePricingInclusion(undefined, {}, me)).resolves.toEqual({ venue_gst_inclusive: false, venue_commission_inclusive: true });
-    // null hands a switch back to the venue's, then Finance's.
-    await M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: null, venue_commission_inclusive: null } }, me);
-    expect(await storedFinance(host._id)).toMatchObject(following);
-  });
-
-  it('prices the host’s next offer by what they saved', async () => {
-    const host = await seedUser();
-    const venue = await seedVenue();
-    const me = ctx({ id: String(host._id), roles: ['HOST'] });
-    await M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: false, venue_commission_inclusive: false } }, me);
-    await expect(resolvePricingInclusion({ hostUserId: host._id, venueId: venue._id })).resolves.toEqual(EXCLUSIVE);
-  });
-
-  it('records the change in the user change log as the host’s own', async () => {
-    const host = await seedUser();
-    const me = ctx({ id: String(host._id), roles: ['HOST'] });
-    await requestIdentity.run({ user: { id: String(host._id) } }, () =>
-      M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: false } }, me)
-    );
-    const rows = await logRows(host._id);
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({
-      field: 'finance.venue_gst_inclusive',
-      field_label: 'Offer Price Includes Venue GST',
-      old_value: '',
-      new_value: 'false',
-      actor_type: 'USER',
-    });
+    await expect(Q.myVenuePricingInclusion(undefined, {}, me)).resolves.toEqual({ venue_gst_inclusive: null, venue_commission_inclusive: null });
+    await M.setHostPricingInclusion(undefined, { user_id: String(host._id), input: { venue_gst_inclusive: false } }, ctx({ roles: ['SUPER_ADMIN'] }));
+    await expect(Q.myVenuePricingInclusion(undefined, {}, me)).resolves.toEqual({ venue_gst_inclusive: false, venue_commission_inclusive: null });
   });
 
   it('is for hosts only', async () => {
-    const member = ctx({ roles: ['USER'] });
-    await expect(Q.myVenuePricingInclusion(undefined, {}, member)).rejects.toMatchObject(FORBIDDEN);
-    await expect(M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: true } }, member)).rejects.toMatchObject(FORBIDDEN);
+    await expect(Q.myVenuePricingInclusion(undefined, {}, ctx({ roles: ['USER'] }))).rejects.toMatchObject(FORBIDDEN);
     await expect(Q.myVenuePricingInclusion(undefined, {}, makeContext(null))).rejects.toMatchObject({
       extensions: { code: 'UNAUTHENTICATED' },
     });
   });
+});
 
-  it('refuses an empty or malformed input and writes nothing', async () => {
-    const host = await seedUser({ venue_gst_inclusive: true });
-    const me = ctx({ id: String(host._id), roles: ['HOST'] });
-    await expect(M.setMyVenuePricingInclusion(undefined, { input: {} }, me)).rejects.toMatchObject(BAD_INPUT);
-    await expect(M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: 'no' } }, me)).rejects.toMatchObject(BAD_INPUT);
-    expect((await storedFinance(host._id)).venue_gst_inclusive).toBe(true);
+describe('a host saving their own switches (setMyVenuePricingInclusion, retired)', () => {
+  const saveMine = (user: TokenUser | null) => () =>
+    M.setMyVenuePricingInclusion(undefined, { input: { venue_gst_inclusive: true } }, makeContext(user));
+
+  it('is refused with the reason an older app shows, and writes nothing', async () => {
+    const host = await seedUser({ venue_gst_inclusive: false });
+    expect(saveMine({ id: String(host._id), roles: ['HOST'] })).toThrow(
+      'Venue offer pricing is now set by the Duncit team. Contact support to change it.'
+    );
+    expect((await storedFinance(host._id)).venue_gst_inclusive).toBe(false);
     expect(await logRows(host._id)).toHaveLength(0);
+  });
+
+  it.each([['HOST'], ['USER'], ['SUPER_ADMIN']])('refuses %s: staff set a host with setHostPricingInclusion', (role) => {
+    expect(saveMine({ roles: [role] })).toThrow(expect.objectContaining(FORBIDDEN));
+  });
+
+  it('asks a caller who is not signed in to sign in', () => {
+    expect(saveMine(null)).toThrow(expect.objectContaining({ extensions: { code: 'UNAUTHENTICATED' } }));
   });
 });
 

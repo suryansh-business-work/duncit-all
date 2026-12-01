@@ -1,20 +1,16 @@
 /**
  * Venue-offer pricing switches — the shared names, copy keys and form ↔ API
- * mapping every surface (Finance, the Venues and Hosts consoles, Partners,
- * mWeb, native) uses. The server resolves the switches host → venue → default
+ * mapping every surface (Finance, the Venues and Hosts consoles) uses. The
+ * server resolves the switches host → venue → default
  * and freezes the answer on each quote; this module only maps a form to the
  * input, where a switch left to follow is sent as null.
  */
 import { describe, expect, it } from 'vitest';
 
 import {
-  MY_VENUE_PRICING_INCLUSION_SDL,
   PRICING_INCLUSION_COPY,
   PRICING_INCLUSION_INTRO_KEY,
   PRICING_INCLUSION_SWITCHES,
-  SET_HOST_PRICING_INCLUSION_SDL,
-  SET_MY_VENUE_PRICING_INCLUSION_SDL,
-  SET_VENUE_PRICING_INCLUSION_SDL,
   VENUE_PRICING_INCLUSION_DEFAULTS_SDL,
   pricingInclusionFollowKey,
   pricingInclusionFormValues,
@@ -195,22 +191,8 @@ describe('pricingInclusionInput', () => {
 });
 
 describe('operation documents', () => {
-  it("reads Finance's defaults on their own, and beside the host's own switches", () => {
+  it("reads Finance's defaults", () => {
     expect(VENUE_PRICING_INCLUSION_DEFAULTS_SDL).toContain('query VenuePricingInclusionDefaults');
     expect(VENUE_PRICING_INCLUSION_DEFAULTS_SDL).toMatch(/venuePricingInclusionDefaults \{\s+gst_inclusive\s+commission_inclusive\s+\}/);
-    expect(MY_VENUE_PRICING_INCLUSION_SDL).toMatch(/myVenuePricingInclusion \{\s+venue_gst_inclusive\s+venue_commission_inclusive\s+\}/);
-    expect(MY_VENUE_PRICING_INCLUSION_SDL).toContain('venuePricingInclusionDefaults {');
-  });
-
-  it('saves each level through its own mutation with the shared input type', () => {
-    expect(SET_MY_VENUE_PRICING_INCLUSION_SDL).toContain('setMyVenuePricingInclusion(input: $input)');
-    expect(SET_VENUE_PRICING_INCLUSION_SDL).toContain('setVenuePricingInclusion(venue_doc_id: $venue_doc_id, input: $input)');
-    expect(SET_HOST_PRICING_INCLUSION_SDL).toContain('setHostPricingInclusion(user_id: $user_id, input: $input)');
-    for (const sdl of [SET_MY_VENUE_PRICING_INCLUSION_SDL, SET_VENUE_PRICING_INCLUSION_SDL, SET_HOST_PRICING_INCLUSION_SDL]) {
-      expect(sdl).toContain('$input: VenuePricingInclusionInput!');
-      expect(sdl).toMatch(/venue_gst_inclusive\s+venue_commission_inclusive/);
-    }
-    // The venue save answers with the Venue (its id), so every cached read of it updates in place.
-    expect(SET_VENUE_PRICING_INCLUSION_SDL).toMatch(/\{\s+id\s+venue_gst_inclusive/);
   });
 });

@@ -289,7 +289,6 @@ const CONFIRM_FIELDS = new Set([
   // offer costs a pod and pays the venue — so a person agrees first.
   'setVenuePricingInclusion',
   'setHostPricingInclusion',
-  'setMyVenuePricingInclusion',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

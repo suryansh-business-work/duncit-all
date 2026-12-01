@@ -402,11 +402,14 @@ Deductions (Inclusive by default); the answer is frozen on every quote, so a cha
 | API field | Who | Notes |
 |---|---|---|
 | `venuePricingInclusionDefaults` | any signed-in person | Finance's two defaults. |
-| `myVenuePricingInclusion` | HOST | The host's own switches (null = follow the venue). |
-| `setMyVenuePricingInclusion` | HOST | Needs `mcp_confirm`. |
-| `setVenuePricingInclusion` | venue governance + FINANCE_MANAGER, or the venue's owner (own venue only) | Needs `mcp_confirm`. |
+| `myVenuePricingInclusion` | HOST | Deprecated: the host's own switches, read only (null = follow the venue). |
+| `setVenuePricingInclusion` | venue governance + FINANCE_MANAGER | Needs `mcp_confirm`. A venue owner is refused. |
 | `setHostPricingInclusion` | SUPER_ADMIN, CITY_ADMIN, FINANCE_MANAGER, ONBOARDING_MANAGER (city-scoped) | Needs `mcp_confirm`. Written to the user change log. |
 | `updateFinanceSettings` | Finance writers | `venue_gst_inclusive` / `venue_commission_inclusive` set the defaults. |
+
+Only Duncit staff set them: a venue's in the Venues console (a venue's page > Venue offer pricing), a host's
+in the Hosts console. `setMyVenuePricingInclusion` is retired and always refused, so it is not a tool
+(`denylist.ts`); it stays in the schema for installed apps.
 
 The input `VenuePricingInclusionInput` writes each field that is sent — `true` (inside the price),
 `false` (on top) or `null` (follow the next level) — and leaves an omitted one unchanged; an input

@@ -146,23 +146,13 @@ describe('STUDIO_OPTION_LIST', () => {
     expect(STUDIO_OPTION_LIST.HOST.find((option) => option.key === 'banner-kit')?.hintKey).toBe('mweb.studioOptions.hostBannerKitHint');
   });
 
-  it('opens Venue Offer Pricing for a host on every surface: the console, mWeb and the app', () => {
-    const pricing = STUDIO_OPTION_LIST.HOST.find((option) => option.key === 'offer-pricing');
-    expect(pricing).toMatchObject({
-      labelKey: 'mweb.studioOptions.hostOfferPricing',
-      hintKey: 'mweb.studioOptions.hostOfferPricingHint',
-      path: '/host/offer-pricing',
-      route: 'HostOfferPricing',
-      portal: '/host/offer-pricing',
-    });
-    expect(pricing?.appOnly).toBeUndefined();
-    expect(pricing?.consoleOnly).toBeUndefined();
-    // Listed after the host's own setup (share, categories), before Verification and Withdrawal.
-    expect(keys('HOST').slice(-3)).toEqual(['offer-pricing', 'verification', 'withdrawal']);
-    // A venue sets its own on Fees & Minimum Spend, so no other studio lists it.
-    for (const mode of ['VENUE', 'CLUB', 'ECOMM'] as const) expect(keys(mode)).not.toContain('offer-pricing');
-    expect(studioOptionsFor('HOST', ['HOST'], { autoPods: false, console: true }).map((o) => o.key)).toContain('offer-pricing');
-    expect(studioOptionsFor('HOST', ['HOST'], { autoPods: false }).map((o) => o.key)).toContain('offer-pricing');
+  it('gives no studio a Venue Offer Pricing option: Duncit staff set it in the Venues and Hosts consoles', () => {
+    for (const mode of Object.keys(STUDIO_OPTION_LIST) as (keyof typeof STUDIO_OPTION_LIST)[]) {
+      expect(keys(mode)).not.toContain('offer-pricing');
+      expect(STUDIO_OPTION_LIST[mode].map((option) => option.portal)).not.toContain('/host/offer-pricing');
+    }
+    // A host's own setup (share, categories) runs straight into Verification and Withdrawal.
+    expect(keys('HOST').slice(-3)).toEqual(['categories', 'verification', 'withdrawal']);
   });
 
   it('lets a brand work its orders and ShipRocket warehouses in the app as well as the console', () => {

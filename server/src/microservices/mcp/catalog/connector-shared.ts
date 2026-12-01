@@ -67,7 +67,6 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:myMeeting',
       'QUERY:mySurveyResponse',
       'QUERY:myVenueHealth',
-      'QUERY:myVenuePricingInclusion',
       'QUERY:officialStatuses',
       'QUERY:pexelsSearch',
       'QUERY:podChallenge',
@@ -84,7 +83,6 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicSomethingForYou',
       'QUERY:smartIncentiveSettings',
       'QUERY:suggestedTicketPrices',
-      'QUERY:venuePricingInclusionDefaults',
       'QUERY:videoCompressionJob',
       'MUTATION:answerPodChallengeQuiz',
       'MUTATION:buzzPodChallenge',
@@ -112,7 +110,6 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:setAllMyMailPreferences',
       'MUTATION:setAllMyWhatsappPreferences',
       'MUTATION:setMyMailPreference',
-      'MUTATION:setMyVenuePricingInclusion',
       'MUTATION:setMyWhatsappPreference',
       'MUTATION:setPodChallengeItem',
       'MUTATION:setPodChallengeRoster',
@@ -227,10 +224,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'hosts',
-    // A host’s deductions and pods.
+    // A host’s deductions, venue-offer pricing and pods.
     new Set([
       'QUERY:podsTable',
       'MUTATION:setHostDeductions',
+      'MUTATION:setHostPricingInclusion',
     ]),
   ],
   [

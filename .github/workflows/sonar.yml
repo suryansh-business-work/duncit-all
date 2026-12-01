@@ -105,9 +105,10 @@ jobs:
         group:
           # Big suites: a runner each. Filters are pnpm --filter selectors.
           # The server's jest run is serial (one shared in-memory MongoDB) and
-          # passed 60 minutes on 2026-11-22, so it alone gets a longer time box
-          # (timebox → COVERAGE_TIMEOUT) inside a longer job budget (minutes).
-          - { name: server, filters: './server', timebox: 85m, minutes: 100 }
+          # passed 60 minutes on 2026-11-22 and 85 on 2026-12-01, so it alone gets
+          # a longer time box (timebox → COVERAGE_TIMEOUT) inside a longer job
+          # budget (minutes).
+          - { name: server, filters: './server', timebox: 130m, minutes: 150 }
           - { name: mweb, filters: './app/mweb' }
           - { name: admin, filters: './portals/admin' }
           - { name: crm, filters: './portals/crm' }

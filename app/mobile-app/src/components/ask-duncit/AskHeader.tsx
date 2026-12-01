@@ -15,7 +15,11 @@ interface Props {
   onHandOver: () => void;
 }
 
-/** Title bar with the role the assistant acts for — the twin of mWeb's AskDuncitHeader. */
+/**
+ * Title bar with its Beta tag and, under it, the role the assistant acts for —
+ * the twin of mWeb's AskDuncitHeader. Both are labels, not controls, so they
+ * are drawn as text with room between them.
+ */
 export function AskHeader({
   roleKey,
   showHistory,
@@ -29,63 +33,64 @@ export function AskHeader({
   return (
     <XStack
       alignItems="center"
-      gap={8}
-      paddingHorizontal={12}
-      paddingVertical={8}
+      gap={12}
+      paddingHorizontal={16}
+      paddingVertical={12}
       borderBottomWidth={1}
       borderColor="$borderColor"
     >
-      <MaterialIcons name="assistant" size={24} color={primary} />
-      <YStack flex={1} minWidth={0}>
-        <XStack alignItems="center" gap={6}>
-          <Text fontSize={18} fontWeight="700" color="$color" role="heading">
+      {/* A third button takes the picture's place, so the title and the role keep theirs. */}
+      {canHandOver ? null : <MaterialIcons name="assistant" size={24} color={primary} />}
+      <YStack flex={1} minWidth={0} gap={4}>
+        <XStack alignItems="center" gap={8} minWidth={0}>
+          <Text
+            fontSize={16}
+            fontWeight="700"
+            color="$color"
+            role="heading"
+            numberOfLines={1}
+            flexShrink={1}
+          >
             {t('askDuncit.title')}
           </Text>
           <Text
             testID="ask-duncit-beta"
             accessibilityLabel={t('askDuncit.betaHint')}
+            flexShrink={0}
             fontSize={11}
+            lineHeight={18}
             fontWeight="700"
             color="$warning"
-            borderWidth={1}
-            borderColor="$warning"
-            borderRadius={999}
+            backgroundColor="$soft"
+            borderRadius={8}
+            overflow="hidden"
             paddingHorizontal={8}
           >
             {t('askDuncit.beta')}
           </Text>
         </XStack>
         {roleKey ? (
-          <XStack alignItems="center" gap={6}>
-            <Text fontSize={12} color="$muted">
-              {t('askDuncit.actingAs')}
-            </Text>
-            <Text
-              testID="ask-duncit-role"
-              fontSize={12}
-              fontWeight="600"
-              color="$primary"
-              borderWidth={1}
-              borderColor="$primary"
-              borderRadius={999}
-              paddingHorizontal={8}
-            >
+          <Text fontSize={12} lineHeight={16} color="$muted" numberOfLines={1}>
+            {t('askDuncit.actingAs')}{' '}
+            <Text testID="ask-duncit-role" fontSize={12} fontWeight="700" color="$color">
               {t(roleLabelKey(roleKey))}
             </Text>
-          </XStack>
+          </Text>
         ) : null}
       </YStack>
-      {canHandOver && (
-        <AskIconButton
-          icon="support-agent"
-          label={t('askDuncit.handover.open')}
-          onPress={onHandOver}
-        />
-      )}
-      <AskIconButton icon="add-comment" label={t('askDuncit.newChat')} onPress={onNew} />
-      {showHistory && (
-        <AskIconButton icon="history" label={t('askDuncit.history.open')} onPress={onHistory} />
-      )}
+      <XStack flexShrink={0}>
+        {canHandOver && (
+          <AskIconButton
+            icon="support-agent"
+            label={t('askDuncit.handover.open')}
+            onPress={onHandOver}
+          />
+        )}
+        <AskIconButton icon="add-comment" label={t('askDuncit.newChat')} onPress={onNew} />
+        {showHistory && (
+          <AskIconButton icon="history" label={t('askDuncit.history.open')} onPress={onHistory} />
+        )}
+      </XStack>
     </XStack>
   );
 }

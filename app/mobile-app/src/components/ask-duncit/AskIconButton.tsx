@@ -42,10 +42,10 @@ export function AskIconButton({
       aria-label={label}
       aria-disabled={disabled}
       aria-pressed={active}
-      hitSlop={8}
-      width={40}
-      height={40}
-      borderRadius={20}
+      flexShrink={0}
+      width={44}
+      height={44}
+      borderRadius={22}
       alignItems="center"
       justifyContent="center"
       backgroundColor={filled ? '$primary' : 'transparent'}

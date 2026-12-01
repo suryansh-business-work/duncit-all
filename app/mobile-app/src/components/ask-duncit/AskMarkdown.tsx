@@ -1,8 +1,21 @@
 import { Linking } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
-import { parseAnswerMarkdown, type MdSpan } from '@duncit/utils';
+import { appPathOf, parseAnswerMarkdown, type MdSpan } from '@duncit/utils';
 
+import { navigationRef } from '@/navigation/navigationRef';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { openNotificationTarget, resolveNotificationLink } from '@/utils/notification-link';
+import { POD_WEB_BASE } from '@/utils/pod-format';
+
+/** The app's own site, by name (React Native's URL has no `host`). */
+const APP_HOSTS = [POD_WEB_BASE.replace(/^https?:\/\//, '').split('/')[0] ?? ''];
+
+/** A link to one of the app's own pages opens that screen; any other site opens outside. */
+function openAnswerLink(href: string) {
+  const target = resolveNotificationLink(appPathOf(href, APP_HOSTS));
+  if (target.kind === 'none') fireAndForget(Linking.openURL(href));
+  else openNotificationTarget(navigationRef, target);
+}
 
 /**
  * An answer, drawn from the shared Markdown parse (@duncit/utils) — the same
@@ -19,9 +32,7 @@ function Spans({ spans, color }: Readonly<{ spans: MdSpan[]; color: string }>) {
           fontStyle={span.italic ? 'italic' : undefined}
           backgroundColor={span.code ? '$soft' : undefined}
           textDecorationLine={span.href ? 'underline' : undefined}
-          onPress={
-            span.href ? () => fireAndForget(Linking.openURL(span.href as string)) : undefined
-          }
+          onPress={span.href ? () => openAnswerLink(span.href as string) : undefined}
           role={span.href ? 'link' : undefined}
         >
           {span.text}

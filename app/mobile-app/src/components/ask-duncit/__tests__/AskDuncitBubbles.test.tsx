@@ -1,11 +1,17 @@
 import { Linking } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import * as Clipboard from 'expo-clipboard';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 import type { AskDuncitActionView, AskDuncitMessageView } from '@duncit/utils';
 
 import { AskActionCard } from '@/components/ask-duncit/AskActionCard';
+import { AskAnswerActions } from '@/components/ask-duncit/AskAnswerActions';
 import { AskMarkdown } from '@/components/ask-duncit/AskMarkdown';
 import { AskMessageBubble } from '@/components/ask-duncit/AskMessageBubble';
+import { navigationRef } from '@/navigation/navigationRef';
+import { POD_WEB_BASE } from '@/utils/pod-format';
 import { renderWithProviders } from '@/utils/test-utils';
+
+jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn() }));
 
 /** The native twins of mWeb's ActionCard / MarkdownView / MessageBubble tests. */
 
@@ -139,5 +145,79 @@ describe('AskMessageBubble', () => {
     );
     expect(screen.getByText(/My pods/)).toBeOnTheScreen();
     expect(screen.queryByText(/find_tools/)).toBeNull();
+  });
+});
+
+describe('links in an answer', () => {
+  it('to the app’s own page open that screen, never the browser', () => {
+    const navigate = jest.spyOn(navigationRef, 'navigate').mockImplementation(() => undefined);
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    renderWithProviders(<AskMarkdown text={`[Open the pod](${POD_WEB_BASE}/club/a/pod/b)`} />);
+    fireEvent.press(screen.getByText('Open the pod'));
+    expect(navigate).toHaveBeenCalledWith('PodDetails', { clubSlug: 'a', podSlug: 'b' });
+    expect(openURL).not.toHaveBeenCalled();
+    navigate.mockRestore();
+    openURL.mockRestore();
+  });
+
+  it('to another site open outside the app', () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    renderWithProviders(<AskMarkdown text="[Elsewhere](https://example.org/x)" />);
+    fireEvent.press(screen.getByText('Elsewhere'));
+    expect(openURL).toHaveBeenCalledWith('https://example.org/x');
+    openURL.mockRestore();
+  });
+});
+
+describe('AskAnswerActions', () => {
+  const setString = jest.mocked(Clipboard.setStringAsync);
+  const show = (over: Partial<AskDuncitMessageView> = {}) =>
+    renderWithProviders(
+      <AskAnswerActions
+        message={message(over)}
+        voice={false}
+        speaking={false}
+        onRate={jest.fn()}
+        onSpeak={jest.fn()}
+      />,
+    );
+
+  it('copies the answer as plain words and says so', async () => {
+    setString.mockResolvedValue(true);
+    show();
+    await act(async () => fireEvent.press(screen.getByTestId('ask-duncit-copy')));
+    expect(setString).toHaveBeenCalledWith('Hello there');
+    expect(screen.getByLabelText('Answer copied')).toBeTruthy();
+  });
+
+  it('says when it could not copy', async () => {
+    setString.mockRejectedValue(new Error('denied'));
+    show();
+    await act(async () => fireEvent.press(screen.getByTestId('ask-duncit-copy')));
+    expect(screen.getByText('Could not copy the answer.')).toBeTruthy();
+  });
+});
+
+describe('while an answer is being written', () => {
+  const stream = (over: Partial<AskDuncitMessageView>) =>
+    renderWithProviders(
+      <AskMessageBubble
+        message={message({ status: 'STREAMING', content: '', ...over })}
+        canRollback
+        voice={false}
+        speaking={false}
+        {...handlers()}
+      />,
+    );
+
+  it('says which tool is running, in words', () => {
+    stream({ tool_calls: [{ name: 'find_pods', title: 'Find pods', status: 'RUNNING' }] });
+    expect(screen.getByText('Find pods…')).toBeTruthy();
+  });
+
+  it('says it is thinking, never the name of its own plumbing', () => {
+    stream({ tool_calls: [{ name: 'call_tool', title: 'call_tool', status: 'RUNNING' }] });
+    expect(screen.getByText('Thinking…')).toBeTruthy();
+    expect(screen.queryByText(/call_tool/)).toBeNull();
   });
 });

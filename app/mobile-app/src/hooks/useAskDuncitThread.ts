@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ASK_DUNCIT_RESYNC_MS,
   ASK_DUNCIT_SOCKET_EVENTS,
   aiLimitFromCode,
   applyActionEvent,
@@ -84,6 +85,10 @@ export function useAskDuncitThread(conversationId: string | null) {
         logs.mobileApp.warn('ask-duncit', 'resync', { error });
       }
     };
+    // A frame lost on the way must not leave an answer "typing" for ever.
+    const timer = setInterval(() => {
+      resync().catch(() => undefined);
+    }, ASK_DUNCIT_RESYNC_MS);
     openUserSocket(() => cancelled)
       .then((s) => {
         socket = s;
@@ -116,6 +121,7 @@ export function useAskDuncitThread(conversationId: string | null) {
       .catch((error: unknown) => logs.mobileApp.warn('ask-duncit', 'socket', { error }));
     return () => {
       cancelled = true;
+      clearInterval(timer);
       socket?.disconnect();
     };
   }, []);

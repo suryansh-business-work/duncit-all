@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { Types, type PipelineStage } from 'mongoose';
 import { runTableAggregate, type TableQueryInput } from '@utils/table-query';
 import { getWaPricing } from '../waPricing.model';
+import { isCrmSource, type FoundSource } from '../contactMap/contactMap.types';
 import { maskEmail, maskPhone } from '../crmAudience/crmAudience.contact';
 import { isLeadType } from '../crmAudience/crmAudience.types';
 import { audienceMemberService, type MemberRef } from '../audienceMember.service';
@@ -152,10 +153,13 @@ export async function campaignDetail(channel: CampaignChannel, campaignId: strin
 
 const masked = (address: string): string => (address.includes('@') ? maskEmail(address) : maskPhone(address));
 
+/** Whether an address is a lead's: of a lead, or found on one for somebody who is not. */
+export const isLeadAddress = (personType: string, foundSource?: FoundSource | null): boolean => isLeadType(personType) || Boolean(foundSource && isCrmSource(foundSource));
+
 /** One person's row as it is shown: a lead's address is hidden from a seat that cannot read the CRM. */
 export const toRecipient = (row: RecipientRow, hide: boolean) => ({
   ...row,
-  address: hide && isLeadType(row.person_type) ? masked(row.address) : row.address,
+  address: hide && isLeadAddress(row.person_type, row.found_source) ? masked(row.address) : row.address,
   reason_code: row.reason_code || null,
   sent_at: iso(row.sent_at),
   delivered_at: iso(row.delivered_at),

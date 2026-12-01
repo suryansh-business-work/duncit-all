@@ -2,6 +2,7 @@ import { INVALID_NUMBER_REASON } from '@modules/platform/aisensy/aisensy.gateway
 import { aisensyService } from '@modules/platform/aisensy/aisensy.service';
 import { listCampaigns } from '@modules/platform/aisensy/aisensy.project';
 import { logs } from '@observability/log';
+import { foundOnRow, withFoundContacts } from '../../contactMap/contactMap.people';
 import { AUDIENCE_LEAD_TYPES, type AudienceLeadType } from '../../crmAudience/crmAudience.types';
 import { crmAudienceService } from '../../crmAudience/crmAudience.service';
 import { WaCampaignModel, type WaCampaignAudience, type WaCampaignDoc } from '../../waCampaign.model';
@@ -91,6 +92,7 @@ function toRow(doc: WaCampaignDoc, planned: Planned): Record<string, unknown> {
     area: person.area,
     record_name: person.name,
     destination: address,
+    ...foundOnRow(planned),
     attempts: 0,
     reason: isSkipped(planned) ? reasonText(planned.reason, doc, person) : '',
   };
@@ -199,7 +201,7 @@ async function peopleAgain(doc: WaCampaignDoc, rows: readonly WaCampaignRecipien
     doc.audience === 'MANUAL_NUMBERS' ? peopleOf(audienceOf(doc)) : [],
   ]);
   const people = new Map<string, CampaignPerson>();
-  for (const person of [...accounts, ...leads]) people.set(`${person.type}:${String(person.id)}`, person);
+  for (const person of await withFoundContacts([...accounts, ...leads])) people.set(`${person.type}:${String(person.id)}`, person);
   for (const person of typed) people.set(`#${person.name}`, person);
   return people;
 }

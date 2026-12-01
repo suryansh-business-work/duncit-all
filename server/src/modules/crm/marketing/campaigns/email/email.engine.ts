@@ -4,6 +4,7 @@ import { getUrlConfigs } from '@config/url-configs';
 import { sendHtmlEmail } from '@services/email/email.service';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
+import { foundOnRow } from '../../contactMap/contactMap.people';
 import { isLeadType } from '../../crmAudience/crmAudience.types';
 import { EmailCampaignRecipientModel, type EmailCampaignRecipientDoc } from '../../emailCampaignRecipient.model';
 import { MarketingCampaignModel, type IMarketingCampaign, type MarketingCampaignAudience } from '../../marketing.model';
@@ -12,6 +13,7 @@ import { asEngine, type Delivery } from '../campaignEngine';
 import { exclusionOf, peopleOf, type CampaignAudience } from '../campaignPeople';
 import { campaignSettings } from '../campaignSettings.service';
 import { emailPlan } from '../reach/email.reach';
+import type { Planned } from '../reach/reach.types';
 import type { CampaignAudienceKind } from '../campaign.types';
 import { mergePerson, personValues, type PersonValues } from './email.content';
 import { renderCampaign } from './email.render';
@@ -154,13 +156,9 @@ async function afterLast(doc: IMarketingCampaign): Promise<void> {
   await MarketingCampaignModel.updateOne({ _id: doc._id }, { $set: { delivery } });
 }
 
-export const emailEngine = asEngine<IMarketingCampaign, EmailCampaignRecipientDoc>({
-  channel: 'EMAIL',
-  campaigns: MarketingCampaignModel,
-  rows: EmailCampaignRecipientModel as never,
-  perMinute: (settings) => settings.email_per_minute,
-  plan: planEmail,
-  toRow: (_doc, { person, address, name }) => ({
+const toRow = (planned: Planned): Record<string, unknown> => {
+  const { person, address, name } = planned;
+  return {
     key: crypto.randomUUID(),
     email: address,
     name,
@@ -172,7 +170,17 @@ export const emailEngine = asEngine<IMarketingCampaign, EmailCampaignRecipientDo
     person_id: person.id,
     lead_type: isLeadType(person.type) ? person.type : null,
     lead_id: isLeadType(person.type) ? person.id : null,
-  }),
+    ...foundOnRow(planned),
+  };
+};
+
+export const emailEngine = asEngine<IMarketingCampaign, EmailCampaignRecipientDoc>({
+  channel: 'EMAIL',
+  campaigns: MarketingCampaignModel,
+  rows: EmailCampaignRecipientModel as never,
+  perMinute: (settings) => settings.email_per_minute,
+  plan: planEmail,
+  toRow: (_doc, planned) => toRow(planned),
   beforeFirst,
   deliver,
   afterLast,

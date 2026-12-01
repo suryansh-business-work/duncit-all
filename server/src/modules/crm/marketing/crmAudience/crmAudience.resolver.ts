@@ -1,7 +1,8 @@
 import type { GraphQLContext } from '@context';
 import type { TableQueryInput } from '@utils/table-query';
 import { audienceListService, type CrmAudienceListInput } from '../audienceList.service';
-import { readsContacts, requireCrmAudience } from './crmAudience.access';
+import { audienceContactService } from '../contactMap/audienceContact.service';
+import { contactView, readsContacts, requireCrmAudience } from './crmAudience.access';
 import { removeAudienceMembers, type MemberSelectionInput } from './crmAudience.removal';
 import { crmAudienceService } from './crmAudience.service';
 import type { DefinitionInput } from './crmAudience.validate';
@@ -20,9 +21,10 @@ export const crmAudienceResolvers = {
       requireCrmAudience(ctx);
       return crmAudienceService.previewTable(args.definition, readsContacts(ctx), args.query);
     },
-    crmAudienceMembersTable: (_p: unknown, args: { list_id: string; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+    crmAudienceMembersTable: async (_p: unknown, args: { list_id: string; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
       requireCrmAudience(ctx);
-      return audienceListService.crmMembersTable(args.list_id, readsContacts(ctx), args.query);
+      const page = await audienceListService.crmMembersTable(args.list_id, readsContacts(ctx), args.query);
+      return audienceContactService.onMembers(page, args.list_id, contactView(ctx));
     },
     crmAudienceCounts: (_p: unknown, args: { list_id: string }, ctx: GraphQLContext) => {
       requireCrmAudience(ctx);

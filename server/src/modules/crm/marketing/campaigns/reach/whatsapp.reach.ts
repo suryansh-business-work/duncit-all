@@ -54,7 +54,7 @@ async function optedOut(numbers: readonly string[]): Promise<Set<string>> {
 }
 
 /** Numbers the CRM flagged "do not campaign", or whose owner asked to stop. */
-async function flagged(numbers: readonly string[]): Promise<Set<string>> {
+export async function stoppedNumbers(numbers: readonly string[]): Promise<Set<string>> {
   const rows = await askInChunks(numbers, (chunk) =>
     WaUserLeadModel.find({ connection_key: 'default', phone: { $in: chunk }, $or: [{ do_not_campaign: true }, { opted_out_at: { $ne: null } }] })
       .select('phone')
@@ -99,7 +99,7 @@ export async function whatsappPlan(people: readonly CampaignPerson[], options: W
     else wanted.set(person.whatsapp, planned);
   }
   const numbers = [...wanted.keys()];
-  const [out, stopped, over] = await Promise.all([optedOut(numbers), flagged(numbers), capped(numbers, options.cap)]);
+  const [out, stopped, over] = await Promise.all([optedOut(numbers), stoppedNumbers(numbers), capped(numbers, options.cap)]);
   const leftOut = ({ person, address }: Planned): SkipReason | null => {
     if (out.has(address)) return 'OPTED_OUT';
     if (stopped.has(address)) return 'DO_NOT_CAMPAIGN';

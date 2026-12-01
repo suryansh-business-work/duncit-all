@@ -1,4 +1,6 @@
 import { Schema, model, type Types } from 'mongoose';
+import { FOUND_SOURCES, FOUND_VIA } from './contactMap/contactMap.types';
+import type { FoundOnRow } from './contactMap/contactMap.people';
 import { AUDIENCE_LEAD_TYPES, type AudienceLeadType } from './crmAudience/crmAudience.types';
 import { CAMPAIGN_PERSON_TYPES, RECIPIENT_STATUSES, SKIP_REASONS, type CampaignPersonType, type RecipientStatus, type SkipReason } from './campaigns/campaign.types';
 
@@ -17,7 +19,7 @@ export type WaRecipientStatus = 'SENT' | 'SKIPPED' | 'FAILED';
  * own collection because a send is one row per recipient and a campaign
  * document must not grow with the audience.
  */
-export interface WaCampaignRecipient {
+export interface WaCampaignRecipient extends FoundOnRow {
   campaign_id: string;
   /** One row per person; the row that is written to holds its number's slot. '' on rows an older send wrote. */
   slot: string;
@@ -79,6 +81,10 @@ const waCampaignRecipientSchema = new Schema<WaCampaignRecipient>(
     lead_id: { type: Schema.Types.ObjectId, default: null },
     person_type: { type: String, enum: [...CAMPAIGN_PERSON_TYPES, null], default: null },
     person_id: { type: Schema.Types.ObjectId, default: null },
+    // Set when the address is one the contact mapping found: how, where, and on which record.
+    found_via: { type: String, enum: [...FOUND_VIA, null], default: null },
+    found_source: { type: String, enum: [...FOUND_SOURCES, null], default: null },
+    found_id: { type: String, default: '' },
     name: text,
     first_name: text,
     last_name: text,

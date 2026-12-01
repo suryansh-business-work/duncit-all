@@ -46,6 +46,8 @@ const toRow = (doc: EmailCampaignRecipientDoc): RecipientRow => ({
   person_id: doc.person_id ? String(doc.person_id) : null,
   name: doc.name,
   address: doc.email,
+  found_via: doc.found_via ?? null,
+  found_source: doc.found_source ?? null,
   status: doc.status,
   reason_code: doc.reason_code,
   reason: doc.reason,

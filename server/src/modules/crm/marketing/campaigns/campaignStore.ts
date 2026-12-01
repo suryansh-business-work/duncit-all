@@ -1,3 +1,4 @@
+import type { FoundSource, FoundVia } from '../contactMap/contactMap.types';
 import type { PipelineStage, Types } from 'mongoose';
 import type { AuthUser } from '@context';
 import type { TableEntityConfig, TableQueryInput } from '@utils/table-query';
@@ -131,6 +132,9 @@ export interface RecipientRow {
   person_id: string | null;
   name: string;
   address: string;
+  /** Set when the address is one the contact mapping found. */
+  found_via?: FoundVia | null;
+  found_source?: FoundSource | null;
   status: RecipientStatus;
   reason_code: SkipReason | '';
   reason: string;

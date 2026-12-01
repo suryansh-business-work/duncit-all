@@ -1,6 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { AudienceListModel } from '../audienceList.model';
 import { marketingWeeklyCap } from '../waMarketingCap';
+import { foundCounts } from '../contactMap/contactMap.people';
+import type { FoundSource } from '../contactMap/contactMap.types';
 import type { ManualContact } from '../waCampaign.recipients';
 import { cleanAudience, type AudienceInput } from './campaignAudience';
 import { exclusionOf, peopleOf, type CampaignAudience, type CampaignPerson } from './campaignPeople';
@@ -34,6 +36,7 @@ export interface AudienceCheck extends WhatsappDetails {
   total: number;
   reachable: number;
   skips: { reason: SkipReason; count: number }[];
+  found: { source: FoundSource; count: number }[];
   accounts: number;
   no_account: number;
   push: { device: CampaignDevice; count: number }[];
@@ -82,6 +85,7 @@ export async function checkAudience(input: CheckInput): Promise<AudienceCheck> {
     total: people.length,
     reachable: plan.send.length,
     skips: skipCounts(plan.skip),
+    found: foundCounts(plan.send),
     ...app,
     ...details,
     checked_at: new Date().toISOString(),

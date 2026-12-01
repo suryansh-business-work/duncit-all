@@ -3583,6 +3583,25 @@ export type AttendanceMarkMethod =
   /** They opened a virtual pod's meeting link as a joined member, inside the pod window — the online equivalent of the door scan. */
   | 'VIRTUAL_JOIN';
 
+/**
+ * What the contact mapping found for a saved audience: people who lacked an
+ * email address, a WhatsApp number, an Instagram or an account, and have one in
+ * another record. A campaign to the list uses a found address or number as if it
+ * were the person's own; everybody who opted out is still left out.
+ */
+export type AudienceContactMap = {
+  __typename?: 'AudienceContactMap';
+  /** When everybody in the list was last looked up. Null when they never were. */
+  checked_at?: Maybe<Scalars['String']['output']>;
+  found: Array<FoundContactKindCount>;
+  list_id: Scalars['ID']['output'];
+  /** How many of them since somebody last marked the mapping as seen. */
+  new_people: Scalars['Int']['output'];
+  /** How many people gained something. */
+  people: Scalars['Int']['output'];
+  sources: Array<FoundContactSourceCount>;
+};
+
 /** Dropdown values for the audience filters whose options are data, not a fixed list. */
 export type AudienceFilterOptions = {
   __typename?: 'AudienceFilterOptions';
@@ -3618,6 +3637,8 @@ export type AudienceLeadType =
  */
 export type AudienceList = {
   __typename?: 'AudienceList';
+  /** What the contact mapping has found for this list so far. It is not looked up again for this. */
+  contact_map: AudienceContactMap;
   created_at?: Maybe<Scalars['String']['output']>;
   crm_groups: Array<CrmAudienceGroup>;
   /** CRM only: how the groups below are joined. */
@@ -3728,6 +3749,8 @@ export type AudienceMember = {
   created_at?: Maybe<Scalars['String']['output']>;
   email?: Maybe<Scalars['String']['output']>;
   email_verified: Scalars['Boolean']['output'];
+  /** What the contact mapping found for this person. Only on the members of a saved list. */
+  found_contacts?: Maybe<Array<FoundContact>>;
   full_name: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   last_login_at?: Maybe<Scalars['String']['output']>;
@@ -5358,6 +5381,8 @@ export type CampaignAudienceCheck = {
   checked_at: Scalars['String']['output'];
   /** WhatsApp: how many of them get a fallback for something they have nothing for. */
   fallbacks: Scalars['Int']['output'];
+  /** Email and WhatsApp: how many of the people reached lack an address or number of their own, and are reached on one the contact mapping found, by where it was. */
+  found: Array<FoundContactSourceCount>;
   list_id?: Maybe<Scalars['ID']['output']>;
   list_kind?: Maybe<AudienceListKind>;
   list_mode?: Maybe<AudienceListMode>;
@@ -5673,6 +5698,9 @@ export type CampaignRecipient = {
   created_at: Scalars['String']['output'];
   delivered_at?: Maybe<Scalars['String']['output']>;
   dismissed_at?: Maybe<Scalars['String']['output']>;
+  found_source?: Maybe<FoundContactSource>;
+  /** Set when the address is not on their own record: what the contact mapping matched on, and where it found it. */
+  found_via?: Maybe<FoundContactVia>;
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   open_count: Scalars['Int']['output'];
@@ -9841,6 +9869,8 @@ export type CrmAudienceLead = {
   city: Scalars['String']['output'];
   created_at?: Maybe<Scalars['String']['output']>;
   email: Scalars['String']['output'];
+  /** What the contact mapping found for this lead. Only on the members of a saved list. */
+  found_contacts?: Maybe<Array<FoundContact>>;
   id: Scalars['ID']['output'];
   last_activity_at?: Maybe<Scalars['String']['output']>;
   lead_source: Scalars['String']['output'];
@@ -15067,6 +15097,83 @@ export type FoodTaxDefaultsInput = {
 export type FoodTaxMode =
   | 'EXCLUSIVE'
   | 'INCLUSIVE';
+
+/**
+ * One contact somebody in an audience was missing, found in another record of
+ * the same person. Email addresses and numbers are masked unless the viewer may
+ * read the CRM.
+ */
+export type FoundContact = {
+  __typename?: 'FoundContact';
+  found: FoundContactKind;
+  found_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  member_id: Scalars['ID']['output'];
+  /** USER, or the kind of lead they are. */
+  member_type: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  source: FoundContactSource;
+  /** The other record. Null, and its name empty, when it is a CRM lead and the viewer has no CRM audience. */
+  source_id?: Maybe<Scalars['ID']['output']>;
+  source_name: Scalars['String']['output'];
+  /** An address, a number with its country code, an Instagram handle, or the id of an account. */
+  value: Scalars['String']['output'];
+  via: FoundContactVia;
+};
+
+/** What another record added to a person of an audience. */
+export type FoundContactKind =
+  /** The Duncit account they have. */
+  | 'ACCOUNT'
+  | 'EMAIL'
+  | 'INSTAGRAM'
+  /** A WhatsApp number. */
+  | 'NUMBER';
+
+export type FoundContactKindCount = {
+  __typename?: 'FoundContactKindCount';
+  count: Scalars['Int']['output'];
+  found: FoundContactKind;
+};
+
+export type FoundContactPage = {
+  __typename?: 'FoundContactPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<FoundContact>;
+  total: Scalars['Int']['output'];
+};
+
+/** Where the other record is, the most trusted first. */
+export type FoundContactSource =
+  | 'COMMUNITY_LEAD'
+  | 'CREATOR_LEAD'
+  | 'ECOMM_LEAD'
+  | 'HOST'
+  | 'HOST_LEAD'
+  /** An Instagram chat the person wrote the contact in. */
+  | 'INSTAGRAM_CHAT'
+  /** A profile of Marketing › Instagram Leads. */
+  | 'INSTAGRAM_LEAD'
+  /** A lead of Marketing › Leads. */
+  | 'MARKETING_LEAD'
+  /** A Duncit account, from User Management. */
+  | 'USER'
+  /** The owner of a venue. */
+  | 'VENUE'
+  | 'VENUE_LEAD';
+
+export type FoundContactSourceCount = {
+  __typename?: 'FoundContactSourceCount';
+  count: Scalars['Int']['output'];
+  source: FoundContactSource;
+};
+
+/** What the person and the other record have in common. A shared name is never enough. */
+export type FoundContactVia =
+  | 'EMAIL'
+  | 'INSTAGRAM'
+  | 'NUMBER';
 
 export type FounderCategory = {
   __typename?: 'FounderCategory';
@@ -23791,6 +23898,8 @@ export type Mutation = {
   /** Map a chat to the lead its person is, and put their profile on the lead. Replaces an earlier mapping. Refused with NOT_FOUND for a lead that does not exist. */
   mapSocialConversation: SocialChatMapResult;
   markAllNotificationsRead: Scalars['Boolean']['output'];
+  /** Say that what the mapping newly found for a list has been read. */
+  markAudienceContactsSeen: AudienceContactMap;
   markBouncerCallbackContacted: BouncerCallbackRequest;
   /** Marks a pod or club room read up to now (on open, and while it stays open). */
   markChatRead: Scalars['Boolean']['output'];
@@ -24032,6 +24141,8 @@ export type Mutation = {
    */
   redeemPhysicalGiftCard: PhysicalGiftCardRedeemResult;
   redeemPodReferral: PodMember;
+  /** Look up everybody in a saved list again, now. Changes no account and no lead. */
+  refreshAudienceContacts: AudienceContactMap;
   /** Pull the latest courier tracking for an order now. */
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
@@ -29183,6 +29294,11 @@ export type MutationMapSocialConversationArgs = {
 };
 
 
+export type MutationMarkAudienceContactsSeenArgs = {
+  list_id: Scalars['ID']['input'];
+};
+
+
 export type MutationMarkBouncerCallbackContactedArgs = {
   conclusion?: InputMaybe<Scalars['String']['input']>;
   duration_seconds?: InputMaybe<Scalars['Int']['input']>;
@@ -29702,6 +29818,11 @@ export type MutationRedeemPhysicalGiftCardArgs = {
 
 export type MutationRedeemPodReferralArgs = {
   token: Scalars['String']['input'];
+};
+
+
+export type MutationRefreshAudienceContactsArgs = {
+  list_id: Scalars['ID']['input'];
 };
 
 
@@ -42046,6 +42167,10 @@ export type Query = {
   askDuncitToolTable: AskDuncitToolPage;
   /** Re-checks one audit row against its tamper-evidence hash. */
   askDuncitVerifyAudit: Scalars['Boolean']['output'];
+  /** What the contact mapping found for a saved list, looked up again first when it is more than an hour old. */
+  audienceContactMap: AudienceContactMap;
+  /** Every contact the mapping found for a saved list. */
+  audienceContactsTable: FoundContactPage;
   /** Dropdown values for the audience filters that are driven by data. */
   audienceFilterOptions: AudienceFilterOptions;
   /** One saved list, with its member count recomputed. */
@@ -45096,6 +45221,17 @@ export type QueryAskDuncitToolTableArgs = {
 
 export type QueryAskDuncitVerifyAuditArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryAudienceContactMapArgs = {
+  list_id: Scalars['ID']['input'];
+};
+
+
+export type QueryAudienceContactsTableArgs = {
+  list_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
 };
 
 

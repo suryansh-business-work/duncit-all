@@ -2962,6 +2962,21 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Contacts found by mapping',
+        description: 'People who lack a contact are matched with other records by number, email or Instagram, and campaigns use what is found.',
+        steps: [
+          ['Save a CRM list of WhatsApp leads, one of whose numbers is the phone of an open account with an email, and open it', 'The "Contact mapping" card says "New contact details were found for 1 person in this list." with "1 email found", "1 Duncit account found" and "User Management · 2"'],
+          ['Look at that lead in the members table', '"Found by mapping" shows the email (masked unless the seat reads the CRM) and "Has a Duncit account"; hovering or focusing it says "Same number in User Management"'],
+          ['Click "View found contacts"', 'A table lists each contact with what it matched on, where it was found and when; it can be searched by name and filtered by Found, Matched on and Found in'],
+          ['Click "Mark as read"', 'The notice goes; the counts stay. The lists page shows the number mapped and no "new" chip'],
+          ['Start an email campaign to that list and look at the audience check', 'The lead is counted as reached, and the check says how many are reached on a contact found by mapping and where'],
+          ['Send it and open the campaign’s people', 'The lead’s row is Sent to the found address and "Address found" reads "Same number in User Management"'],
+          ['Flag the WhatsApp lead "Do not campaign" and check again', 'Nothing is found for them any more and the email campaign leaves them out as "No email address"'],
+          ['Make the account opt out of marketing email and check a campaign', 'They are left out as opted out: a found address is never a way around it'],
+          ['Open the API as a CITY_ADMIN and call audienceContactMap with a CRM list', 'FORBIDDEN'],
+        ],
+      },
+      {
         name: 'Add and remove members by hand',
         description: 'Manual overrides on a saved In-App list that is not fixed.',
         steps: [

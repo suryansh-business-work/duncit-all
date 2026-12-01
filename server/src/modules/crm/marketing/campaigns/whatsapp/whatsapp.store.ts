@@ -43,6 +43,8 @@ const toRow = (doc: WaCampaignRecipientDoc): RecipientRow => ({
   person_id: String(doc.person_id ?? doc.lead_id ?? doc.user_id ?? '') || null,
   name: doc.name,
   address: doc.destination,
+  found_via: doc.found_via ?? null,
+  found_source: doc.found_source ?? null,
   status: doc.status,
   reason_code: doc.reason_code ?? '',
   reason: doc.reason,

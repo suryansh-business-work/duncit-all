@@ -1,3 +1,4 @@
+import { AUDIENCE_CONTACT_DOCS } from './docs/audience-contacts.docs';
 import { CAMPAIGN_APP_DOCS } from './docs/campaigns-app.docs';
 import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
@@ -49,6 +50,7 @@ export type FieldDocs = Readonly<Record<string, FieldDoc>>;
 
 export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
   Object.entries({
+    ...AUDIENCE_CONTACT_DOCS,
     ...CAMPAIGN_DOCS,
     ...CAMPAIGN_WHATSAPP_DOCS,
     ...CAMPAIGN_APP_DOCS,

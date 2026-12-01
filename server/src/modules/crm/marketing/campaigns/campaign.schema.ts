@@ -221,6 +221,8 @@ export const campaignTypeDefs = /* GraphQL */ `
     "Whoever this channel will reach."
     reachable: Int!
     skips: [CampaignSkipCount!]!
+    "Email and WhatsApp: how many of the people reached lack an address or number of their own, and are reached on one the contact mapping found, by where it was."
+    found: [FoundContactSourceCount!]!
     "App campaigns: how many different Duncit accounts are in the audience."
     accounts: Int!
     "App campaigns: how many people in it have no account, and are never touched."
@@ -413,6 +415,9 @@ export const campaignTypeDefs = /* GraphQL */ `
     person_id: ID
     name: String!
     address: String!
+    "Set when the address is not on their own record: what the contact mapping matched on, and where it found it."
+    found_via: FoundContactVia
+    found_source: FoundContactSource
     status: CampaignRecipientStatus!
     reason_code: CampaignSkipReason
     reason: String!

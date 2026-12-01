@@ -324,6 +324,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   marketingTypeDefs: 'marketing',
   crmAudienceTypeDefs: 'marketing',
+  // What the contact mapping found for the people of an audience, and looking again.
+  contactMapTypeDefs: 'marketing',
   campaignTypeDefs: 'marketing',
   campaignAppTypeDefs: 'marketing',
   // Campaigns of posts on one network, and what the networks, the links and the accounts say of them.

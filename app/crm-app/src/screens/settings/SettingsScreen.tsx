@@ -4,8 +4,11 @@ import { fireAndForget, logs } from '@duncit/logs';
 import { Card } from '@/components/Card';
 import { hasPhoneFeatures } from '@/services/permissions';
 import { useTranslation } from '@/hooks/useTranslation';
+import { AppearanceCard } from '@/screens/appearance/AppearanceCard';
 import { useFeaturesStore } from '@/stores/features.store';
 import { AppSecurityCard } from './AppSecurityCard';
+import { AppUpdateCard } from './AppUpdateCard';
+import { BuildChannelsCard } from './BuildChannelsCard';
 import { CallLineCard } from './CallLineCard';
 import { CallingCard } from './calling/CallingCard';
 import { HomeScreenCard } from './HomeScreenCard';
@@ -15,10 +18,11 @@ import { ToggleRow } from './ToggleRow';
 
 /**
  * The app's own settings, opened from More: the call features, the CRM call
- * line, sign-in security, permissions, the home-screen dialer icon and the
- * caller-ID sync. The account, sign-out and app version live on More itself.
- * On an iPhone only the CRM call line and sign-in security apply: the rest
- * reads the Android call log.
+ * line, light or dark, sign-in security, permissions, the home-screen dialer
+ * icon, the caller-ID sync, the newest build and where builds are announced
+ * (the portal's CRM Mobile App › Settings). The account and sign-out live on
+ * More itself. The permissions, dialer icon and sync cards read the Android
+ * call log, so an iPhone has the rest.
  */
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -69,6 +73,7 @@ export function SettingsScreen() {
         </Card>
       ) : null}
       <CallLineCard />
+      <AppearanceCard />
       <AppSecurityCard />
       {phone ? (
         <>
@@ -78,6 +83,8 @@ export function SettingsScreen() {
           <SyncCard />
         </>
       ) : null}
+      <AppUpdateCard />
+      <BuildChannelsCard />
     </ScrollView>
   );
 }

@@ -24,12 +24,14 @@ import { SettingsScreen } from '@/screens/settings/SettingsScreen';
 import { TwilioSetupScreen } from '@/screens/settings/TwilioSetupScreen';
 import { DashboardScreen } from '@/screens/dashboard/DashboardScreen';
 import { AiUsageScreen } from '@/screens/ai-usage/AiUsageScreen';
+import { BackgroundJobsScreen } from '@/screens/background-jobs/BackgroundJobsScreen';
 import { EmailVerifierScreen } from '@/screens/email-verifier/EmailVerifierScreen';
 import { MoveLeadsScreen } from '@/screens/move-leads/MoveLeadsScreen';
 import { QualityAnalyticsScreen } from '@/screens/quality-analytics/QualityAnalyticsScreen';
 import { LeadResearchScreen } from '@/screens/lead-research/LeadResearchScreen';
 import { CandidateScreen } from '@/screens/lead-research/CandidateScreen';
 import { LeadDiscoveryScreen } from '@/screens/lead-research/LeadDiscoveryScreen';
+import { accountScreens } from './accountScreens';
 import { useConsoleChrome } from './chrome';
 import { MainTabs } from './MainTabs';
 import { screenLayout, stackScreenLayout } from './screenLayout';
@@ -92,6 +94,7 @@ export function RootNavigator() {
           options={{ title: t('shell.nav.dashboard') }}
         />
         {whatsappScreens(t)}
+        {accountScreens(t)}
         <Stack.Screen
           name="LeadResearch"
           component={LeadResearchScreen}
@@ -122,6 +125,11 @@ export function RootNavigator() {
           name="AiUsage"
           component={AiUsageScreen}
           options={{ title: t('aiLimits.page.title') }}
+        />
+        <Stack.Screen
+          name="BackgroundJobs"
+          component={BackgroundJobsScreen}
+          options={{ title: t('shell.jobs.title') }}
         />
         <Stack.Screen
           name="MoveLeads"

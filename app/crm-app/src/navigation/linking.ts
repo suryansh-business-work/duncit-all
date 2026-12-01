@@ -5,7 +5,7 @@ import type { AppStackParamList } from './types';
 
 /**
  * Every way into the app from outside it:
- *  - duncitcrm://lead/<KIND>/<id>  the caller ID card and its notification
+ *  - duncitcrm://lead/<KIND>/<id>  the caller ID card and its notification (?tab= opens one of its tabs)
  *  - duncitcrm://dialer            the widget, the home-screen Dialer icon, the shortcut
  *  - duncitcrm://leads, /reminders the widget and the long-press shortcuts
  *  - duncitcrm://post-call         the "call ended" notification
@@ -35,6 +35,7 @@ export const linking: LinkingOptions<AppStackParamList> = {
       },
       // Settings left the tab bar for More; its old link still opens it.
       Settings: 'settings',
+      Profile: 'profile',
       LeadDetail: 'lead/:kind/:id',
       PostCall: 'post-call',
     },

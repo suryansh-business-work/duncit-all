@@ -16,3 +16,40 @@ export const CrmAppUpdateSecuritySettingsDocument = gql(`
     updateCrmAppSettings(input: $input) { security_verification }
   }
 `);
+
+/** The other half of that page: which Slack channel each environment's build is published to. */
+export const CrmAppBuildChannelsDocument = gql(`
+  query CrmAppBuildChannels {
+    crmAppBuildSettings {
+      slack_configured
+      production_channel
+      staging_channel
+      channels { id name is_private is_member }
+      channels_error
+    }
+  }
+`);
+
+export const CrmAppUpdateBuildChannelsDocument = gql(`
+  mutation CrmAppUpdateBuildChannels($input: UpdateCrmAppBuildSettingsInput!) {
+    updateCrmAppBuildSettings(input: $input) {
+      slack_configured
+      production_channel
+      staging_channel
+      channels { id name is_private is_member }
+      channels_error
+    }
+  }
+`);
+
+/** The newest build of this app per platform and environment, as the portal's Download page lists them. */
+export const CrmAppLatestBuildsDocument = gql(`
+  query CrmAppLatestBuilds {
+    crmAppDownload {
+      production { version build_number created_at artifacts { kind url size_mb } }
+      staging { version build_number created_at artifacts { kind url size_mb } }
+      ios_production { version build_number created_at artifacts { kind url size_mb } }
+      ios_staging { version build_number created_at artifacts { kind url size_mb } }
+    }
+  }
+`);

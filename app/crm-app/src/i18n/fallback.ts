@@ -1,16 +1,20 @@
 import {
   AI_LIMITS_BUNDLE,
+  AI_MONITORING_BUNDLE,
   CAMPAIGN_HISTORY_BUNDLE,
   CRM_APP_BUNDLE,
   CRM_BUNDLE,
   CRM_WA_BUNDLE,
   CRM_WA_GEN_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
+  MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
   SESSION_BUNDLE,
   SHELL_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
   UI_BUNDLE,
+  WHATSAPP_BUNDLE,
+  catalogueBranch,
   createTranslator,
   flattenCatalogue,
   type NestedCatalogue,
@@ -32,6 +36,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...CRM_APP_BUNDLE,
   // aiLimits.*: the AI usage screen and the "limit reached" dialog, as the CRM portal shows them.
   ...AI_LIMITS_BUNDLE,
+  // aiMonitoring.*: the notice beside every upload field.
+  ...AI_MONITORING_BUNDLE,
   ...CRM_BUNDLE,
   ...CAMPAIGN_HISTORY_BUNDLE,
   ...CRM_WA_BUNDLE,
@@ -40,7 +46,25 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...SOCIAL_CHATS_BUNDLE,
   ...SHELL_BUNDLE,
   ...UI_BUNDLE,
-  mweb: { auth: mweb.auth as NestedCatalogue, signup: mweb.signup as NestedCatalogue },
+  // The profile screen's email and WhatsApp switches, and the mweb.* keys the shared
+  // profile and password rules word their messages with (the portal's profile page ships the same).
+  ...MAIL_PREFERENCE_BUNDLE,
+  whatsappPreference: catalogueBranch(WHATSAPP_BUNDLE, 'whatsappPreference'),
+  mweb: {
+    auth: mweb.auth as NestedCatalogue,
+    signup: mweb.signup as NestedCatalogue,
+    common: {
+      language: catalogueBranch(mweb, 'common').language ?? '',
+      languageHint: catalogueBranch(mweb, 'common').languageHint ?? '',
+      languageSaved: catalogueBranch(mweb, 'common').languageSaved ?? '',
+    },
+    accountEdit: catalogueBranch(mweb, 'accountEdit'),
+    changePassword: catalogueBranch(mweb, 'changePassword'),
+    commPreference: catalogueBranch(mweb, 'commPreference'),
+    resetPassword: {
+      validation: catalogueBranch(catalogueBranch(mweb, 'resetPassword'), 'validation'),
+    },
+  },
   session: { login: session.login as NestedCatalogue },
 };
 

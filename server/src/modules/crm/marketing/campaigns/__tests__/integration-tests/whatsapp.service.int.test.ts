@@ -95,6 +95,7 @@ describe('saving', () => {
       buttons: [],
       media: null,
       repeat_every_days: 0,
+      include_unnamed: false,
       ignore_quiet: false,
       user_ids: [],
       contacts: [],
@@ -114,6 +115,8 @@ describe('saving', () => {
     ['a variable that is not one', { template_params: ['{{frist_name}}'] }, 'Unknown variable {{frist_name}}', undefined],
     ['a variable with a space in it', { template_params: ['Hi {{ first_name }}'] }, 'Write a variable as {{first_name}}', 'template_params'],
     ['a variable that is never closed', { template_params: ['{{first_name}}', 'Hi {{first_name'] }, 'Write a variable as {{first_name}}', 'template_params'],
+    ['a fallback with braces of its own', { template_params: ['Hi {{first_name|{{city}}}}'] }, 'as {{first_name|there}}', 'template_params'],
+    ['a fallback for a variable that is not one', { template_params: ['{{frist_name|there}}'] }, 'Unknown variable {{frist_name}}', undefined],
     ['a repeat past ninety days', { repeat_every_days: 91 }, 'repeat_every_days: ', 'repeat_every_days'],
     ['a repeat to anybody but a list', { repeat_every_days: 3 }, 'Only a campaign sent to an audience list can repeat', 'repeat_every_days'],
     ['a button that is not a page', { buttons: [{ index: 0, url: 'javascript:alert(1)' }] }, 'buttons.url: ', 'buttons'],
@@ -123,6 +126,14 @@ describe('saving', () => {
   ])('refuses %s', async (_what, over, message, field) => {
     await expect(draftWhatsapp(over)).rejects.toMatchObject(bad(expect.stringContaining(message), field));
     expect(await WaCampaignModel.countDocuments()).toBe(0);
+  });
+
+  it('keeps its fallbacks, and whether people with no name get it, for its own page too', async () => {
+    const saved = await draftWhatsapp({ template_params: ['Hi {{first_name|there}}', 'x'], include_unnamed: true });
+    expect(saved).toMatchObject({ template_params: ['Hi {{first_name|there}}', 'x'], include_unnamed: true });
+    const { content } = await whatsappStore.detail(saved.campaign_id);
+    expect(content).toMatchObject({ whatsapp: { template_params: ['Hi {{first_name|there}}', 'x'], include_unnamed: true } });
+    expect(await draftWhatsapp({ id: saved.campaign_id, include_unnamed: null })).toMatchObject({ include_unnamed: false });
   });
 
   it('changes a draft or one waiting for its time, and never one that started or is not there', async () => {

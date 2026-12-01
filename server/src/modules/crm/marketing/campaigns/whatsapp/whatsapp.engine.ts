@@ -6,7 +6,7 @@ import { AUDIENCE_LEAD_TYPES, type AudienceLeadType } from '../../crmAudience/cr
 import { crmAudienceService } from '../../crmAudience/crmAudience.service';
 import { WaCampaignModel, type WaCampaignAudience, type WaCampaignDoc } from '../../waCampaign.model';
 import { WaCampaignRecipientModel, type WaCampaignRecipientDoc } from '../../waCampaignRecipient.model';
-import { fillParams } from '../../waCampaign.recipients';
+import { asAccount, fillParams } from '../../waCampaign.recipients';
 import { scheduleNextInSeries, seriesSeen, SERIES_SEEN_REASON } from '../../waCampaign.series';
 import { resolveCampaign } from '../../waCampaign.template';
 import { CAPPED_REASON, marketingWeeklyCap } from '../../waMarketingCap';
@@ -15,7 +15,7 @@ import { accountsByIds, exclusionOf, leadsAsPeople, peopleOf, type CampaignAudie
 import { campaignSettings } from '../campaignSettings.service';
 import { CAMPAIGN_ENGINE, MINUTE_MS, type CampaignAudienceKind, type SkipReason } from '../campaign.types';
 import type { Planned, ReachPlan } from '../reach/reach.types';
-import { whatsappPlan } from '../reach/whatsapp.reach';
+import { variablesOf, whatsappPlan } from '../reach/whatsapp.reach';
 import { linkTable, personalButtons, personalParams } from './whatsapp.links';
 import { estimateCost } from './whatsapp.wallet';
 
@@ -44,7 +44,7 @@ export const audienceOf = (doc: AimedAt): CampaignAudience => ({
 
 async function planFor(doc: WaCampaignDoc, people: readonly CampaignPerson[]): Promise<ReachPlan> {
   const [isExcluded, cap, seen] = await Promise.all([exclusionOf(doc.exclude_list_ids.map(String)), marketingWeeklyCap(), seriesSeen(doc)]);
-  return whatsappPlan(people, { isExcluded, cap, seen, params: doc.template_params });
+  return whatsappPlan(people, { isExcluded, cap, seen, params: doc.template_params, includeUnnamed: doc.include_unnamed });
 }
 
 /** Who a campaign reaches right now. */
@@ -66,13 +66,9 @@ const REASON: Readonly<Partial<Record<SkipReason, string>>> = {
   CANCELLED: 'The campaign was cancelled before their turn',
 };
 
-const asAccount = (person: Pick<CampaignPerson, 'first_name' | 'last_name' | 'city' | 'state'>) => ({
-  profile: { first_name: person.first_name, last_name: person.last_name, city: person.city, state: person.state },
-});
-
 /** The reason a person's row keeps; a missing variable says which one it was. */
 export const reasonText = (code: SkipReason, doc: Pick<WaCampaignDoc, 'template_params'>, person: CampaignPerson): string =>
-  code === 'MISSING_VARIABLE' ? (fillParams(doc.template_params, asAccount(person)).missingReason ?? '') : (REASON[code] ?? '');
+  code === 'MISSING_VARIABLE' ? (fillParams(doc.template_params, variablesOf(person)).missingReason ?? '') : (REASON[code] ?? '');
 
 const leadType = (type: string): AudienceLeadType | null => AUDIENCE_LEAD_TYPES.find((one) => one === type) ?? null;
 
@@ -92,6 +88,8 @@ function toRow(doc: WaCampaignDoc, planned: Planned): Record<string, unknown> {
     last_name: person.last_name,
     city: person.city,
     state: person.state,
+    area: person.area,
+    record_name: person.name,
     destination: address,
     attempts: 0,
     reason: isSkipped(planned) ? reasonText(planned.reason, doc, person) : '',
@@ -159,7 +157,7 @@ async function deliver(doc: WaCampaignDoc, row: WaCampaignRecipientDoc): Promise
     .send({
       campaign_name: doc.wa_campaign_name,
       destination: row.destination,
-      user_name: row.name,
+      user_name: row.name || row.destination,
       template_params,
       media: doc.media,
       buttons,

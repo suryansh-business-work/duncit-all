@@ -5345,16 +5345,19 @@ export type CampaignAudience = {
   name: Scalars['String']['output'];
 };
 
-/** What one channel makes of an audience, before anything is sent. The send is made from the same plan. */
 export type CampaignAudienceCheck = {
   __typename?: 'CampaignAudienceCheck';
   /** App campaigns: how many different Duncit accounts are in the audience. */
   accounts: Scalars['Int']['output'];
   checked_at: Scalars['String']['output'];
+  /** WhatsApp: how many of them get a fallback for something they have nothing for. */
+  fallbacks: Scalars['Int']['output'];
   list_id?: Maybe<Scalars['ID']['output']>;
   list_kind?: Maybe<AudienceListKind>;
   list_mode?: Maybe<AudienceListMode>;
   list_name: Scalars['String']['output'];
+  /** WhatsApp: how many of the people reached have a name on record. */
+  named: Scalars['Int']['output'];
   /** App campaigns: how many people in it have no account, and are never touched. */
   no_account: Scalars['Int']['output'];
   /** App campaigns: how many of the people reached each chosen device can push to. */
@@ -5364,6 +5367,10 @@ export type CampaignAudienceCheck = {
   skips: Array<CampaignSkipCount>;
   /** Everybody in the audience. */
   total: Scalars['Int']['output'];
+  /** WhatsApp: how many of them have none. Nobody, unless include_unnamed is set. */
+  unnamed: Scalars['Int']['output'];
+  /** WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out. */
+  variables: Array<CampaignVariableCount>;
   /** App campaigns: reached without a push, when they open the app. */
   without_push: Scalars['Int']['output'];
 };
@@ -5865,6 +5872,14 @@ export type CampaignVariable = {
   __typename?: 'CampaignVariable';
   name: Scalars['String']['output'];
   sample: Scalars['String']['output'];
+};
+
+/** What one channel makes of an audience, before anything is sent. The send is made from the same plan. */
+export type CampaignVariableCount = {
+  __typename?: 'CampaignVariableCount';
+  count: Scalars['Int']['output'];
+  /** The variable, as it stands between the braces. */
+  name: Scalars['String']['output'];
 };
 
 export type CampaignWhen =
@@ -44866,6 +44881,7 @@ export type QueryCampaignAudienceCheckArgs = {
   campaign_id?: InputMaybe<Scalars['ID']['input']>;
   channel: CampaignChannel;
   devices?: InputMaybe<Array<CampaignDevice>>;
+  include_unnamed?: InputMaybe<Scalars['Boolean']['input']>;
   template_params?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
@@ -66162,6 +66178,8 @@ export type WhatsappCampaignContent = {
   audience: CampaignAudienceChoice;
   buttons: Array<WhatsappCampaignButton>;
   ignore_quiet: Scalars['Boolean']['output'];
+  /** People with no name on record get it too, filed under their number. */
+  include_unnamed: Scalars['Boolean']['output'];
   media?: Maybe<AisensyMedia>;
   /** What one message costs, frozen when it launched. */
   msg_rate: Scalars['Float']['output'];
@@ -66192,12 +66210,14 @@ export type WhatsappCampaignInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
   /** Send inside quiet hours too. */
   ignore_quiet?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Send to people with no name on record too. Left out or false, they are not written to. */
+  include_unnamed?: InputMaybe<Scalars['Boolean']['input']>;
   media?: InputMaybe<AisensyMediaInput>;
   name: Scalars['String']['input'];
   /** Days between runs, 0 to 90, for a saved audience only. */
   repeat_every_days?: InputMaybe<Scalars['Int']['input']>;
   schedule: CampaignScheduleInput;
-  /** In order. May use {{first_name}}, {{last_name}}, {{full_name}}, {{city}} and {{state}}; an address in one becomes each person's own. */
+  /** In order. May use {{first_name}}, {{last_name}}, {{full_name}}, {{city}}, {{state}}, {{area}} and {{record_name}}, or {{first_name|there}} with what to say to somebody with none; an address in one becomes each person's own. */
   template_params?: InputMaybe<Array<Scalars['String']['input']>>;
   /** The AiSensy campaign whose template is sent. */
   wa_campaign_name?: InputMaybe<Scalars['String']['input']>;
@@ -66267,6 +66287,8 @@ export type WhatsappRatesInput = {
 
 /** One message, and the number it goes to. */
 export type WhatsappTestInput = {
+  /** Fill it as for somebody with no name on record, to see its fallbacks. */
+  as_unnamed?: InputMaybe<Scalars['Boolean']['input']>;
   buttons?: InputMaybe<Array<WhatsappCampaignButtonInput>>;
   media?: InputMaybe<AisensyMediaInput>;
   /** In order, as in WhatsappCampaignInput. A variable is filled with a sample. */

@@ -3,7 +3,7 @@ import { WaMessageLogModel } from '@modules/platform/whatsapp/waMessageLog.model
 import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { isWhatsappDestination } from '@utils/phone';
 import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
-import { fillParams } from '../../waCampaign.recipients';
+import { asAccount, CAMPAIGN_VARIABLES, fillParams } from '../../waCampaign.recipients';
 import type { CampaignPerson, IsExcluded } from '../campaignPeople';
 import { DAY_MS, type SkipReason } from '../campaign.types';
 import { askInChunks, skipped, type Planned, type ReachPlan, type Skipped } from './reach.types';
@@ -12,20 +12,20 @@ export interface WhatsappReachOptions {
   isExcluded: IsExcluded;
   /** The template's variables, as the campaign fills them; somebody with nothing to fill one with is left out. */
   params?: readonly string[];
+  /** People with no name on record get it too, filed under their number. */
+  includeUnnamed?: boolean;
   /** Marketing messages one number may get in a week; 0 is no limit. */
   cap: number;
   /** Numbers an earlier run of a repeating campaign reached. */
   seen?: ReadonlySet<string>;
 }
 
-/** The slice of an account the template variables read. */
-const asAccount = (person: CampaignPerson) => ({
-  profile: { first_name: person.first_name, last_name: person.last_name, city: person.city, state: person.state },
-});
+/** What the template's variables read of a person. */
+export const variablesOf = (person: CampaignPerson) => asAccount({ ...person, record_name: person.name });
 
 /** This person's values for the template's variables; null when one of them would be empty. */
 export function paramsFor(person: CampaignPerson, raw: readonly string[]): string[] | null {
-  const filled = fillParams([...raw], asAccount(person));
+  const filled = fillParams([...raw], variablesOf(person));
   return filled.missingReason ? null : filled.params;
 }
 
@@ -34,9 +34,16 @@ function numberProblem(person: CampaignPerson): SkipReason | null {
   if (!person.has_number) return 'NO_NUMBER';
   if (!person.whatsapp || !isWhatsappDestination(person.whatsapp)) return 'INVALID_NUMBER';
   if (person.consent?.number_status === 'NOT_ON_WHATSAPP') return 'NOT_ON_WHATSAPP';
-  if (person.consent?.do_not_campaign || person.consent?.opted_out_at) return 'DO_NOT_CAMPAIGN';
-  // AiSensy files every message under a name.
-  return person.whatsapp_name || person.name ? null : 'NO_NAME';
+  return person.consent?.do_not_campaign || person.consent?.opted_out_at ? 'DO_NOT_CAMPAIGN' : null;
+}
+
+/** Why this person is left out, going by what is on their record. */
+function recordProblem(person: CampaignPerson, { isExcluded, includeUnnamed }: WhatsappReachOptions): SkipReason | null {
+  if (isExcluded(person)) return 'EXCLUDED';
+  const problem = numberProblem(person);
+  if (problem) return problem;
+  // AiSensy files every message under a name. Where the campaign says so, whoever has none is filed under their number.
+  return includeUnnamed || person.whatsapp_name || person.name ? null : 'NO_NAME';
 }
 
 async function optedOut(numbers: readonly string[]): Promise<Set<string>> {
@@ -85,7 +92,7 @@ export async function whatsappPlan(people: readonly CampaignPerson[], options: W
   const skip: Skipped[] = [];
   const wanted = new Map<string, Planned>();
   for (const person of people) {
-    const problem = options.isExcluded(person) ? 'EXCLUDED' : numberProblem(person);
+    const problem = recordProblem(person, options);
     const planned = { person, address: person.whatsapp, name: person.whatsapp_name || person.name };
     if (problem) skip.push({ ...planned, reason: problem });
     else if (wanted.has(person.whatsapp)) skip.push({ ...planned, reason: 'DUPLICATE' });
@@ -107,4 +114,25 @@ export async function whatsappPlan(people: readonly CampaignPerson[], options: W
     else send.push(planned);
   }
   return { send, skip };
+}
+
+/** What is known of the people a campaign reaches, for whoever writes to them. */
+export interface WhatsappDetails {
+  named: number;
+  unnamed: number;
+  /** How many get a fallback for something they have nothing for. */
+  fallbacks: number;
+  /** How many have each variable, of the people reached and those only an empty variable leaves out. */
+  variables: { name: string; count: number }[];
+}
+
+export function whatsappDetails({ send, skip }: ReachPlan, params: readonly string[]): WhatsappDetails {
+  const named = send.filter(({ name }) => name).length;
+  const writable = [...send, ...skip.filter(({ reason }) => reason === 'MISSING_VARIABLE')].map(({ person }) => variablesOf(person));
+  return {
+    named,
+    unnamed: send.length - named,
+    fallbacks: send.filter(({ person }) => fillParams([...params], variablesOf(person)).fellBack).length,
+    variables: CAMPAIGN_VARIABLES.map(({ name, value }) => ({ name, count: writable.filter((account) => value(account)).length })),
+  };
 }

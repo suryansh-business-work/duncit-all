@@ -68,6 +68,13 @@ describe('whatsappCampaignSchema', () => {
     expect(problems({ template_params: [{ value: 'x'.repeat(1024) }] })).toEqual({});
   });
 
+  it('takes a fallback for a variable there is, and none with braces of its own', () => {
+    expect(problems({ template_params: [{ value: 'Hi {{first_name|there}}' }], buttons: [] })).toEqual({});
+    expect(problems({ template_params: [{ value: 'Hi {{first_name|a|b}}' }], buttons: [] })).toEqual({
+      'template_params.0.value': '{{first_name|a|b}} is not a variable. Add one with the button at the end of the box.',
+    });
+  });
+
   it('leaves a variable to the server while nobody has said which there are', () => {
     expect(problems({ template_params: [{ value: '{{anything}}' }] }, rules({ known: null }))).toEqual({});
   });

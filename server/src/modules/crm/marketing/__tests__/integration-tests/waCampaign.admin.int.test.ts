@@ -88,7 +88,7 @@ describe('waCampaignService pass-throughs', () => {
 
   it('lists the template variables without their resolvers', () => {
     const vars = waCampaignService.variables();
-    expect(vars.map((v) => v.name)).toEqual(['first_name', 'last_name', 'full_name', 'city', 'state']);
+    expect(vars.map((v) => v.name)).toEqual(['first_name', 'last_name', 'full_name', 'city', 'state', 'area', 'record_name']);
     expect(Object.keys(vars[0])).toEqual(['name', 'description']);
   });
 

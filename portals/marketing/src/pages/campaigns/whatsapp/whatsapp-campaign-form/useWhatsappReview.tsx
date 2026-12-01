@@ -12,7 +12,7 @@ import { costNote, isBlocked, shortText } from '../cost/cost-copy';
 import { useMoney } from '../cost/useMoney';
 import { isPriced, type WhatsappCost } from '../cost/useWhatsappCost';
 import type { MessageRules } from '../message/useAisensy';
-import { buttonLabel, categoryLabel } from '../whatsapp-copy';
+import { buttonLabel, categoryLabel, unnamedText } from '../whatsapp-copy';
 import { takesPage, type WhatsappCampaignValues } from './whatsapp-campaign.types';
 
 const perMinute = (settings: CampaignSettings): number => settings.whatsapp_per_minute;
@@ -57,6 +57,7 @@ export function useWhatsappReview({ values, gate, campaign, template, rules, cos
     { label: t('marketing.whatsappCampaigns.template'), value: campaign?.template_name || EM_DASH },
     { label: t('marketing.whatsappCampaigns.category'), value: categoryLabel(t, template?.category ?? '') },
     ...filledRows(t, values, template, rules),
+    { label: t('marketing.campaigns.whatsapp.unnamed.people'), value: unnamedText(t, values.include_unnamed) },
   ];
   if (media_url) {
     const asset = (
@@ -71,6 +72,13 @@ export function useWhatsappReview({ values, gate, campaign, template, rules, cos
     message.push({ label: t('marketing.campaigns.whatsapp.repeatTitle'), value: again });
   }
 
+  const unnamed = gate.check?.unnamed ?? 0;
+  if (unnamed > 0) estimates.push({ label: t('marketing.campaigns.check.unnamed'), value: numbers.count(unnamed) });
+  const notes = [
+    unnamed > 0 ? t('marketing.campaigns.whatsapp.unnamed.note', { count: unnamed, vars: { n: numbers.count(unnamed) } }) : '',
+    isPriced(estimate) ? costNote(t, total) : '',
+  ];
+
   return {
     rows: [...rows, ...message],
     estimates: [...estimates, { label: t('marketing.campaigns.whatsapp.cost.perMessage'), value: price }, { label: t('marketing.campaigns.whatsapp.cost.total'), value: total }],
@@ -78,7 +86,7 @@ export function useWhatsappReview({ values, gate, campaign, template, rules, cos
     strict,
     /** Why it may not start now, or nothing. */
     blocked: estimate && isBlocked(estimate, when, strict) ? shortText(t, estimate, money, when, strict) : null,
-    /** What it costs, for the question before it is sent. */
-    note: isPriced(estimate) ? costNote(t, total) : undefined,
+    /** How many of them have no name, and what it costs, for the question before it is sent. */
+    note: notes.filter(Boolean).join(' ') || undefined,
   };
 }

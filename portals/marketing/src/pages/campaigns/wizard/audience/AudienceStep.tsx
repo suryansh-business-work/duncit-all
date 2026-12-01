@@ -12,6 +12,7 @@ import AudienceCheckPanel from './AudienceCheckPanel';
 import AudienceField from './AudienceField';
 import DevicesField, { type DevicesFieldProps } from './DevicesField';
 import ExcludeListsField from './ExcludeListsField';
+import UnnamedField, { type UnnamedFieldProps } from './UnnamedField';
 import type { AudienceGate } from './useAudienceGate';
 
 interface Props {
@@ -24,12 +25,14 @@ interface Props {
   readyMade?: readonly ReadyMade[];
   /** App channels: the devices it is shown on. */
   devices?: DevicesFieldProps;
+  /** WhatsApp: whether people with no name get it too. */
+  unnamed?: UnnamedFieldProps;
 }
 
 const NONE_READY: readonly ReadyMade[] = [];
 
 /** The first step of every message: who it goes to, and how many of them this channel reaches. */
-export default function AudienceStep({ channel, value, error, onChange, gate, readyMade = NONE_READY, devices }: Readonly<Props>) {
+export default function AudienceStep({ channel, value, error, onChange, gate, readyMade = NONE_READY, devices, unnamed }: Readonly<Props>) {
   const { t } = useTranslation();
   const lists = useQuery<{ audienceLists: CampaignAudienceList[] }>(CAMPAIGN_AUDIENCE_LISTS, { fetchPolicy: 'cache-and-network' });
   const saved = lists.data?.audienceLists;
@@ -67,6 +70,7 @@ export default function AudienceStep({ channel, value, error, onChange, gate, re
             onChange={(exclude_list_ids) => onChange({ ...value, exclude_list_ids })}
           />
           {devices && <DevicesField {...devices} />}
+          {unnamed && <UnnamedField {...unnamed} />}
           <Link href={AUDIENCE_PATHS.hub} target="_blank" rel="noreferrer" variant="body2" sx={{ alignSelf: 'flex-start' }}>
             {t('marketing.campaigns.audience.createNew')}
           </Link>

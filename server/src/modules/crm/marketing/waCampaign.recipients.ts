@@ -16,13 +16,14 @@ type UserLike = Record<string, any>;
 const fullNameOf = (u: UserLike) =>
   [str(u.profile?.first_name), str(u.profile?.last_name)].filter(Boolean).join(' ');
 
-/** The variables a template parameter may carry, resolved per recipient. The
- * portal renders this list, so a new variable needs no client change. */
-export const WA_VARIABLES: {
+interface WaVariable {
   name: string;
   description: string;
   value: (u: UserLike) => string;
-}[] = [
+}
+
+/** What every account may fill a variable with. */
+export const WA_VARIABLES: WaVariable[] = [
   { name: 'first_name', description: "The recipient's first name.", value: (u) => str(u.profile?.first_name) },
   { name: 'last_name', description: "The recipient's last name.", value: (u) => str(u.profile?.last_name) },
   { name: 'full_name', description: 'First and last name together.', value: fullNameOf },
@@ -30,8 +31,44 @@ export const WA_VARIABLES: {
   { name: 'state', description: "The recipient's state.", value: (u) => str(u.profile?.state) },
 ];
 
-const VALUE_OF = new Map(WA_VARIABLES.map((v) => [v.name, v.value]));
-const TOKEN_RE = /\{\{(\w+)\}\}/g;
+/** The variables a campaign's template parameter may carry, resolved per
+ * recipient: an account's, and what only a CRM lead has. The portal renders
+ * this list, so a new variable needs no client change. */
+export const CAMPAIGN_VARIABLES: readonly WaVariable[] = [
+  ...WA_VARIABLES,
+  { name: 'area', description: 'The area of the city a CRM lead is in.', value: (u) => str(u.profile?.area) },
+  {
+    name: 'record_name',
+    description: "The name on the record: a venue's or a brand's own, or the person's.",
+    value: (u) => str(u.profile?.record_name),
+  },
+];
+
+const VALUE_OF = new Map(CAMPAIGN_VARIABLES.map((v) => [v.name, v.value]));
+/** {{first_name}}, or {{first_name|there}} with what stands in for an empty one, as a campaign email writes it. */
+const TOKEN_RE = /\{\{(\w+)(?:\|([^{}|]*))?\}\}/g;
+
+/** A parameter without its variables. Whatever braces are left would be sent as they are typed. */
+export const withoutTokens = (param: string): string => param.replaceAll(TOKEN_RE, '');
+
+/** A parameter as somebody with nothing on record reads it, for what its fallbacks say themselves. */
+export const withFallbacks = (param: string): string =>
+  param.replaceAll(TOKEN_RE, (token, _name: string, fallback?: string) => str(fallback) || token);
+
+/** What somebody's variables are read from. */
+export interface VariableSource {
+  first_name: string;
+  last_name: string;
+  city: string;
+  state: string;
+  area?: string;
+  record_name?: string;
+}
+
+/** The slice of an account the variables read. */
+export const asAccount = ({ first_name, last_name, city, state, area, record_name }: VariableSource) => ({
+  profile: { first_name, last_name, city, state, area, record_name },
+});
 
 /** Reject unknown {{tokens}} when the campaign is created rather than letting
  * every recipient silently receive the literal text `{{frist_name}}`. */
@@ -52,27 +89,33 @@ export interface FilledParams {
   /** Set when the message could not be completed for this person — it is shown
    * against them as the reason they were skipped. */
   missingReason?: string;
+  /** A fallback stands in for something this person has nothing for. */
+  fellBack: boolean;
 }
 
 /**
  * Fill the template parameters for one recipient. A variable that is empty for
- * that person stops the send for them: a WhatsApp template renders a blank
- * there, and a half-written message is worse than no message.
+ * that person says its fallback. With none it stops the send for them: WhatsApp
+ * takes no blank value, and a half-written message is worse than no message.
  */
 export function fillParams(raw: string[], user: UserLike): FilledParams {
   let missingReason: string | undefined;
+  let fellBack = false;
   const params = raw.map((param) => {
-    const filled = param.replaceAll(TOKEN_RE, (_match, token: string) => {
+    const filled = param.replaceAll(TOKEN_RE, (_match, token: string, fallback?: string) => {
       const value = VALUE_OF.get(token)?.(user) ?? '';
-      if (!value && !missingReason) missingReason = `No value for {{${token}}}`;
-      return value;
+      if (value) return value;
+      const instead = str(fallback);
+      if (instead) fellBack = true;
+      else missingReason ??= `No value for {{${token}}}`;
+      return instead;
     });
     return filled.trim();
   });
   if (!missingReason && params.some((param) => !param)) {
     missingReason = 'A template parameter came out empty';
   }
-  return { params, missingReason };
+  return { params, missingReason, fellBack };
 }
 
 /**

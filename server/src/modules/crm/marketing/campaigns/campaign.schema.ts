@@ -205,6 +205,12 @@ export const campaignTypeDefs = /* GraphQL */ `
   }
 
   "What one channel makes of an audience, before anything is sent. The send is made from the same plan."
+  type CampaignVariableCount {
+    "The variable, as it stands between the braces."
+    name: String!
+    count: Int!
+  }
+
   type CampaignAudienceCheck {
     list_id: ID
     list_name: String!
@@ -223,6 +229,14 @@ export const campaignTypeDefs = /* GraphQL */ `
     push: [CampaignDeviceCount!]!
     "App campaigns: reached without a push, when they open the app."
     without_push: Int!
+    "WhatsApp: how many of the people reached have a name on record."
+    named: Int!
+    "WhatsApp: how many of them have none. Nobody, unless include_unnamed is set."
+    unnamed: Int!
+    "WhatsApp: how many of them get a fallback for something they have nothing for."
+    fallbacks: Int!
+    "WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out."
+    variables: [CampaignVariableCount!]!
     checked_at: String!
   }
 
@@ -645,7 +659,7 @@ export const campaignTypeDefs = /* GraphQL */ `
 
   extend type Query {
     "What a channel makes of an audience before anything is sent: how many it reaches, how many it leaves out and why."
-    campaignAudienceCheck(channel: CampaignChannel!, audience: CampaignAudienceInput!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID): CampaignAudienceCheck!
+    campaignAudienceCheck(channel: CampaignChannel!, audience: CampaignAudienceInput!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID, include_unnamed: Boolean): CampaignAudienceCheck!
     "One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience."
     campaignsTable(channels: [CampaignChannel!], list_id: ID, query: TableQueryInput): CampaignPage!
     "One campaign in full: its audience as it was, its links, when and on what it was opened, and its content."

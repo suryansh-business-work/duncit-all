@@ -36,6 +36,7 @@ import { campaignFor, templateFor, useTemplateFields, type AisensyTemplate } fro
 import ButtonsField from '../../src/pages/campaigns/whatsapp/message/ButtonsField';
 import MessageStep from '../../src/pages/campaigns/whatsapp/message/MessageStep';
 import { useAisensy, type Aisensy } from '../../src/pages/campaigns/whatsapp/message/useAisensy';
+import type { CampaignAudienceCheck } from '../../src/pages/campaigns/queries';
 import type { WhatsappEstimate } from '../../src/pages/campaigns/whatsapp/queries';
 import { blankWhatsappCampaign, whatsappCampaignSchema, type WhatsappCampaignValues } from '../../src/pages/campaigns/whatsapp/whatsapp-campaign-form';
 import type { AudienceGate } from '../../src/pages/campaigns/wizard/audience/useAudienceGate';
@@ -47,10 +48,11 @@ interface HarnessProps {
   initial?: Partial<WhatsappCampaignValues>;
   estimate?: WhatsappEstimate | null;
   gate?: AudienceGate | null;
+  check?: CampaignAudienceCheck;
 }
 
 /** The step as the wizard holds it: its form, the rows its template asks for, and a way to look at what it holds. */
-function Harness({ initial = {}, estimate = null, gate = null }: Readonly<HarnessProps>) {
+function Harness({ initial = {}, estimate = null, gate = null, check: answer }: Readonly<HarnessProps>) {
   const { t } = useTranslation();
   const aisensy = useAisensy();
   const { rules } = aisensy;
@@ -63,7 +65,7 @@ function Harness({ initial = {}, estimate = null, gate = null }: Readonly<Harnes
   const check = () => trigger(['wa_campaign_name', 'template_params', 'buttons', 'media_url']);
   return (
     <>
-      <MessageStep control={control} values={values} setValue={setValue} aisensy={aisensy} campaign={campaign} template={template} estimate={estimate} gate={gate} onVerify={check} />
+      <MessageStep control={control} values={values} setValue={setValue} aisensy={aisensy} campaign={campaign} template={template} estimate={estimate} gate={gate} check={answer} onVerify={check} />
       <button type="button" onClick={() => held(getValues())}>
         Look
       </button>
@@ -251,6 +253,59 @@ describe('what fills it', () => {
     expect(await value(2)).toHaveValue('Hello {{city}}');
   });
 
+  it('can be filled from something the audience has, with how many have it, or typed again', async () => {
+    const check = makeAudienceCheck({ reachable: 135, skips: [{ reason: 'MISSING_VARIABLE', count: 813 }], variables: [{ name: 'first_name', count: 135 }] });
+    renderStep({ initial: SAVED, check });
+    await answered();
+    const from = () => screen.getByRole('combobox', { name: 'Value {{1}} is filled from' });
+    expect(from()).toHaveTextContent('Text I type');
+    fireEvent.mouseDown(from());
+    const list = await screen.findByRole('listbox');
+    expect(within(list).getAllByRole('option').map((option) => option.textContent)).toEqual(['Text I type', 'First name135 of 948 people have it', 'CityThe recipient’s city.']);
+    fireEvent.click(within(list).getByRole('option', { name: /First name/ }));
+    expect(await value(1)).toHaveValue('{{first_name}}');
+    expect(from()).toHaveTextContent('First name');
+
+    fireEvent.mouseDown(from());
+    fireEvent.click(await screen.findByRole('option', { name: 'Text I type' }));
+    expect(await value(1)).toHaveValue('');
+    expect(screen.queryByRole('textbox', { name: /Fallback for/ })).not.toBeInTheDocument();
+  });
+
+  it('says what becomes of whoever has nothing for it, and takes what they read instead', async () => {
+    const check = makeAudienceCheck({
+      reachable: 947,
+      skips: [{ reason: 'MISSING_VARIABLE', count: 1 }],
+      variables: [
+        { name: 'first_name', count: 135 },
+        { name: 'city', count: 948 },
+      ],
+    });
+    renderStep({ initial: SAVED, check });
+    await answered();
+    type(await value(1), '{{first_name}}');
+    type(await value(2), 'in {{city}}');
+    const name = await box('Fallback for First name');
+    expect(name).toHaveAccessibleDescription('813 people have none and are left out. Type what to say instead.');
+    expect(await box('Fallback for City')).toHaveAccessibleDescription('Everybody who can get this has it.');
+    type(name, 'there');
+    expect(name).toHaveValue('there');
+    expect(name).toHaveAccessibleDescription('813 people have none and read this.');
+    expect(await value(1)).toHaveValue('{{first_name|there}}');
+    expect(screen.getByRole('combobox', { name: 'Value {{1}} is filled from' })).toHaveTextContent('First name');
+    // One inside a text is no mapping, and has its fallback all the same.
+    type(await box('Fallback for City'), 'your city');
+    expect(values().template_params).toEqual([{ value: '{{first_name|there}}' }, { value: 'in {{city|your city}}' }]);
+    expect(screen.getByRole('combobox', { name: 'Value {{2}} is filled from' })).toHaveTextContent('Text I type');
+  });
+
+  it('asks for a fallback before anybody has counted who needs one', async () => {
+    renderStep({ initial: SAVED });
+    await answered();
+    type(await value(1), '{{first_name}}');
+    expect(await box('Fallback for First name')).toHaveAccessibleDescription('What somebody with none reads. Leave it empty to leave them out.');
+  });
+
   it('keeps its menu to itself when nothing is picked from it', async () => {
     renderStep({ initial: SAVED });
     await answered();
@@ -369,6 +424,19 @@ describe('how it arrives', () => {
     const preview = await screen.findByTestId('message-preview');
     expect(preview).toHaveTextContent(`Hi {{first_name}}, Diwali is at ${TRACKED_BASE}their-own-code`);
     expect(preview).toHaveTextContent('Each link in the text is replaced by the reader’s own short link.');
+    expect(screen.getByTestId('message-links')).toHaveTextContent('https://duncit.com/diwaliIn the textTracked per person');
+  });
+
+  it('can be looked at as somebody with nothing on record gets it, once it has a fallback', async () => {
+    renderStep({ initial: SAVED });
+    await answered();
+    type(await value(1), '{{first_name}}');
+    expect(screen.queryByRole('switch', { name: 'Show it with the fallbacks' })).not.toBeInTheDocument();
+    type(await value(1), '{{first_name|there}}');
+    type(await value(2), '{{city|https://duncit.com/diwali}}');
+    fireEvent.click(await screen.findByRole('switch', { name: 'Show it with the fallbacks' }));
+    const preview = screen.getByTestId('message-preview');
+    expect(preview).toHaveTextContent(`Hi there, Diwali is at ${TRACKED_BASE}their-own-code`);
     expect(screen.getByTestId('message-links')).toHaveTextContent('https://duncit.com/diwaliIn the textTracked per person');
   });
 

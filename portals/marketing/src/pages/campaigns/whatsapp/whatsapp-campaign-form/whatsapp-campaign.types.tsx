@@ -23,6 +23,8 @@ export interface WhatsappCampaignValues extends CampaignFormValues, Omit<Templat
   buttons: WhatsappCampaignButton[];
   /** Days between runs, as they are typed. */
   repeat_every_days: string;
+  /** People with no name on record get it too. */
+  include_unnamed: boolean;
 }
 
 const tooLong = (t: T, max: number): string => t('marketing.campaigns.whatsapp.tooLong', { vars: { max } });
@@ -67,6 +69,7 @@ export const whatsappCampaignSchema = (t: T, rules: MessageRules) =>
       media_filename: z.string().trim().max(FILENAME_MAX, tooLong(t, FILENAME_MAX)),
       buttons: z.array(z.object({ index: z.number().int(), value: z.string().trim(), url: z.string().trim() })),
       repeat_every_days: z.string().trim(),
+      include_unnamed: z.boolean(),
       ...scheduleShape(),
     })
     .superRefine((values, context) => {
@@ -104,6 +107,7 @@ export const blankWhatsappCampaign = (): WhatsappCampaignValues => ({
   ...emptyTemplateFields(),
   buttons: [],
   repeat_every_days: '',
+  include_unnamed: false,
 });
 
 /** Who a stored campaign is for. One saved for people or for numbers keeps them, though no picker here could name them. */
@@ -127,6 +131,7 @@ export function fromWhatsappCampaign(_t: T, { campaign, whatsapp }: WhatsappCamp
     media_filename: whatsapp.media?.filename ?? '',
     buttons: whatsapp.buttons.map(({ index, value, url }) => ({ index, value, url })),
     repeat_every_days: whatsapp.repeat_every_days > 0 ? String(whatsapp.repeat_every_days) : '',
+    include_unnamed: whatsapp.include_unnamed,
     ignore_quiet: whatsapp.ignore_quiet,
     ...(campaign.scheduled_at ? { when: 'LATER' as const, at: campaign.scheduled_at } : {}),
   };
@@ -158,6 +163,7 @@ export function toDraftInput(values: WhatsappCampaignValues, id: string | undefi
     audience,
     ...toMessageInput(values, rules),
     repeat_every_days: audience.kind === 'LIST' ? Number(values.repeat_every_days) : 0,
+    include_unnamed: values.include_unnamed,
     ignore_quiet: values.ignore_quiet,
     schedule: { when: 'DRAFT' },
   };

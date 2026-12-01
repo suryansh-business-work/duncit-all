@@ -25,6 +25,8 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     template_name: String!
     template_category: String!
     template_params: [String!]!
+    "People with no name on record get it too, filed under their number."
+    include_unnamed: Boolean!
     media: AisensyMedia
     buttons: [WhatsappCampaignButton!]!
     "What one message costs, frozen when it launched."
@@ -144,8 +146,10 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     audience: CampaignAudienceInput!
     "The AiSensy campaign whose template is sent."
     wa_campaign_name: String
-    "In order. May use {{first_name}}, {{last_name}}, {{full_name}}, {{city}} and {{state}}; an address in one becomes each person's own."
+    "In order. May use {{first_name}}, {{last_name}}, {{full_name}}, {{city}}, {{state}}, {{area}} and {{record_name}}, or {{first_name|there}} with what to say to somebody with none; an address in one becomes each person's own."
     template_params: [String!]
+    "Send to people with no name on record too. Left out or false, they are not written to."
+    include_unnamed: Boolean
     media: AisensyMediaInput
     buttons: [WhatsappCampaignButtonInput!]
     "Days between runs, 0 to 90, for a saved audience only."
@@ -164,6 +168,8 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     media: AisensyMediaInput
     buttons: [WhatsappCampaignButtonInput!]
     to: CampaignContactInput!
+    "Fill it as for somebody with no name on record, to see its fallbacks."
+    as_unnamed: Boolean
   }
 
   extend type Query {

@@ -23,6 +23,8 @@ export interface WhatsappCampaignContent {
   template_name: string;
   template_category: string;
   template_params: string[];
+  /** People with no name on record get it too. */
+  include_unnamed: boolean;
   media: WhatsappMedia | null;
   buttons: WhatsappCampaignButton[];
   /** What one message costs, frozen when it launched. */
@@ -60,6 +62,7 @@ export interface WhatsappCampaignInput extends WhatsappMessageInput {
   description: string;
   audience: CampaignAudienceInput;
   repeat_every_days: number;
+  include_unnamed: boolean;
   ignore_quiet: boolean;
   schedule: CampaignScheduleInput;
 }
@@ -194,6 +197,7 @@ export const WHATSAPP_CAMPAIGN = gql`
         template_name
         template_category
         template_params
+        include_unnamed
         media {
           url
           filename

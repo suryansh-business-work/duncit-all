@@ -33,6 +33,7 @@ export interface CampaignPerson {
   last_name: string;
   city: string;
   state: string;
+  area: string;
   /** In the order they are tried. */
   emails: PersonEmail[];
   /** What WhatsApp is given: country code and number, digits only. '' when there is none it can use. */
@@ -81,7 +82,7 @@ const text = (value: unknown): string => (typeof value === 'string' ? value.trim
 const lower = (value: unknown): string => text(value).toLowerCase();
 const digits = (value: string): string => value.replaceAll(/\D/g, '');
 
-const NOBODY = { name: '', first_name: '', last_name: '', city: '', state: '', emails: [], whatsapp: '', whatsapp_name: '', has_number: false, active: true, platforms: [], consent: null };
+const NOBODY = { name: '', first_name: '', last_name: '', city: '', state: '', area: '', emails: [], whatsapp: '', whatsapp_name: '', has_number: false, active: true, platforms: [], consent: null };
 
 /** "Asha Rao Iyer" as a first name and the rest. */
 function splitName(name: string): { first_name: string; last_name: string } {
@@ -125,6 +126,8 @@ function fromLead(lead: AudienceLead, dial: string): CampaignPerson {
     name,
     ...splitName(found?.name || emails[0]?.name || name),
     city: text(lead.city),
+    state: text(lead.state),
+    area: text(lead.area),
     emails,
     whatsapp: isWhatsappDestination(number) ? number : '',
     whatsapp_name: found?.name || name,

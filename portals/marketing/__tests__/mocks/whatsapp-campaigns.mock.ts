@@ -136,6 +136,7 @@ export const makeWhatsappContent = (over: Partial<WhatsappCampaignContent> = {})
   template_name: 'diwali_tpl',
   template_category: 'MARKETING',
   template_params: ['{{first_name}}', 'https://duncit.com/diwali'],
+  include_unnamed: false,
   media: null,
   buttons: [],
   msg_rate: 1.09,

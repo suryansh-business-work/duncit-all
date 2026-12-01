@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useFieldArray, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { Stack, Typography } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
@@ -14,6 +14,8 @@ interface Props<T extends FieldValues> {
   hint: ReactNode;
   /** What stands at the end of a value's box: a way to put a variable in it. */
   adornment?: (index: number) => ReactNode;
+  /** Sets a value's box among what else a form asks about it; on its own otherwise. */
+  wrap?: (index: number, box: ReactNode) => ReactNode;
 }
 
 /**
@@ -29,6 +31,7 @@ export default function ParamsField<T extends FieldValues>({
   body,
   hint,
   adornment,
+  wrap = (_index, box) => box,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const { fields } = useFieldArray({ control, name: 'template_params' as never });
@@ -47,15 +50,19 @@ export default function ParamsField<T extends FieldValues>({
         {hint}
       </Typography>
       {fields.map((field, index) => (
-        <RhfTextField
-          key={field.id}
-          control={control}
-          name={`template_params.${index}.value` as Path<T>}
-          label={t('marketingWhatsapp.paramLabel', { vars: { n: `{{${index + 1}}}` } })}
-          size="small"
-          hint={paramContext(body, index + 1) || undefined}
-          slotProps={adornment && { input: { endAdornment: adornment(index) } }}
-        />
+        <Fragment key={field.id}>
+          {wrap(
+            index,
+            <RhfTextField
+              control={control}
+              name={`template_params.${index}.value` as Path<T>}
+              label={t('marketingWhatsapp.paramLabel', { vars: { n: `{{${index + 1}}}` } })}
+              size="small"
+              hint={paramContext(body, index + 1) || undefined}
+              slotProps={adornment && { input: { endAdornment: adornment(index) } }}
+            />
+          )}
+        </Fragment>
       ))}
     </Stack>
   );

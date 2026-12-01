@@ -169,6 +169,7 @@ async function detail(campaignId: string): Promise<CampaignDetailParts> {
         template_name: doc.template_name,
         template_category: doc.template_category,
         template_params: doc.template_params,
+        include_unnamed: doc.include_unnamed,
         media: doc.media?.url ? { url: doc.media.url, filename: doc.media.filename ?? '' } : null,
         buttons: doc.buttons.map(({ index, value, url }) => ({ index, value: value ?? '', url: url ?? '' })),
         msg_rate: doc.msg_rate,

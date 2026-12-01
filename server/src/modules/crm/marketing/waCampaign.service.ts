@@ -36,7 +36,7 @@ import { marketingWeeklyCap } from './waMarketingCap';
 import {
   assertKnownTokens,
   searchReachableUsers,
-  WA_VARIABLES,
+  CAMPAIGN_VARIABLES,
   type RecipientScope,
 } from './waCampaign.recipients';
 
@@ -368,7 +368,7 @@ export const waCampaignService = {
    * instead of letting a send fail once per recipient. */
   configured: () => isAisensyConfigured(),
 
-  variables: () => WA_VARIABLES.map(({ name, description }) => ({ name, description })),
+  variables: () => CAMPAIGN_VARIABLES.map(({ name, description }) => ({ name, description })),
 
   /** The AiSensy side, read live through the Project API — never stored here,
    * so what the console shows is what AiSensy has right now. */

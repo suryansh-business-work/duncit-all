@@ -201,6 +201,10 @@ export const makeAudienceCheck = (over: Partial<CampaignAudienceCheck> = {}): Ca
   no_account: 0,
   push: [],
   without_push: 0,
+  named: 0,
+  unnamed: 0,
+  fallbacks: 0,
+  variables: [],
   checked_at: '2026-11-30T06:00:00.000Z',
   ...over,
 });
@@ -399,6 +403,7 @@ const typedCheck = (check: CampaignAudienceCheck) => ({
   ...typed('CampaignAudienceCheck', check),
   skips: typedList('CampaignSkipCount', check.skips),
   push: typedList('CampaignDeviceCount', check.push),
+  variables: typedList('CampaignVariableCount', check.variables),
 });
 
 const typedDashboard = (dashboard: CampaignDashboard) => ({

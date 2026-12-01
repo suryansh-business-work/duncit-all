@@ -32,6 +32,9 @@ export interface WaCampaignRecipient {
   last_name: string;
   city: string;
   state: string;
+  area: string;
+  /** What the record itself is called: a venue's or a brand's name, or the person's. */
+  record_name: string;
   /** Country code + number, exactly as AiSensy was given it. */
   destination: string;
   status: RecipientStatus;
@@ -81,6 +84,8 @@ const waCampaignRecipientSchema = new Schema<WaCampaignRecipient>(
     last_name: text,
     city: text,
     state: text,
+    area: text,
+    record_name: text,
     destination: text,
     status: { type: String, enum: RECIPIENT_STATUSES, required: true, index: true },
     reason_code: { type: String, enum: [...SKIP_REASONS, ''], default: '' },

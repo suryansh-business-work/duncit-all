@@ -566,6 +566,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.integrations.hintYoutube": [
     "A Google OAuth client (Web) on a project with the YouTube Data API v3 enabled. Uploads need the youtube.upload scope on the consent screen.",
   ],
+  // A value of a WhatsApp campaign can be mapped to a field, with a fallback.
+  "marketing.campaigns.whatsapp.valuesHint": [
+    "Type what everybody reads, or add something about each person with the button at the end of the box. Anybody with nothing to put there is left out, and you see how many first. A link typed here becomes each person’s own.",
+  ],
   // The connected accounts moved from Social media to Settings.
   "marketing.integrations.multipleApps": [
     "Need accounts from another business or brand? Add another entry here with that app’s keys and test it. Social media › Accounts then asks which app to connect through, and those accounts post and message through that app.",

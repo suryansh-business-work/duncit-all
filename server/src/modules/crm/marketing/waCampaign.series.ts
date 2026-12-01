@@ -64,6 +64,7 @@ export async function scheduleNextInSeries(doc: WaCampaignDoc) {
     template_category: doc.template_category,
     msg_rate: doc.msg_rate,
     template_params: doc.template_params,
+    include_unnamed: doc.include_unnamed,
     media: doc.media,
     buttons: doc.buttons,
     status: 'SCHEDULED',

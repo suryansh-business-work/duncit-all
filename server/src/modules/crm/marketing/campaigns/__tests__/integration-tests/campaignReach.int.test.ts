@@ -19,7 +19,7 @@ import { accountsBehind, exclusionOf, peopleOf, type CampaignPerson } from '../.
 import { forgetCampaignSettings, updateCampaignSettings } from '../../campaignSettings.service';
 import { CAMPAIGN_AUDIENCE_KINDS, type CampaignDevice } from '../../campaign.types';
 import { appPlan } from '../../reach/app.reach';
-import { paramsFor, whatsappPlan } from '../../reach/whatsapp.reach';
+import { paramsFor, whatsappDetails, whatsappPlan } from '../../reach/whatsapp.reach';
 import type { ReachPlan } from '../../reach/reach.types';
 import { ago, member, memberList, subscriber } from '../helpers';
 
@@ -59,6 +59,7 @@ describe('who an audience holds', () => {
       last_name: 'Rao',
       city: 'Pune',
       state: 'MH',
+      area: '',
       emails: [{ address: 'ana@x.com', name: 'Ana Rao' }],
       // The number they gave for WhatsApp, before the one they sign in with.
       whatsapp: '6591234567',
@@ -72,7 +73,7 @@ describe('who an audience holds', () => {
 
   it('leads of every kind, as their contacts say', async () => {
     const lead = await venue('Clay Studio', { contacts: [contact({ name: 'Asha Rao', email: 'A@x.com', mobile_number: '98765 00001' }), contact({ name: 'Bina', email: 'b@x.com', whatsapp_number: '+65 9123 4567' })] });
-    const phone = await waLead('919876500009', { name: '', push_name: 'Dev Shah', do_not_campaign: true, number_status: 'ON_WHATSAPP' });
+    const phone = await waLead('919876500009', { name: '', push_name: 'Dev Shah', city: 'Ghaziabad', area: 'Indirapuram', state: 'UP', do_not_campaign: true, number_status: 'ON_WHATSAPP' });
     const people = byName(await peopleOf({ kind: 'LIST', list_id: (await leadList()).id }));
     expect(people[0]).toMatchObject({
       type: 'VENUE_LEAD',
@@ -87,7 +88,7 @@ describe('who an audience holds', () => {
       active: true,
       consent: null,
     });
-    expect(people[1]).toMatchObject({ type: 'WA_USER_LEAD', id: phone._id, name: 'Dev Shah', first_name: 'Dev', last_name: 'Shah', emails: [], whatsapp: '919876500009', consent: { do_not_campaign: true, number_status: 'ON_WHATSAPP' } });
+    expect(people[1]).toMatchObject({ type: 'WA_USER_LEAD', id: phone._id, name: 'Dev Shah', first_name: 'Dev', last_name: 'Shah', city: 'Ghaziabad', area: 'Indirapuram', state: 'UP', emails: [], whatsapp: '919876500009', consent: { do_not_campaign: true, number_status: 'ON_WHATSAPP' } });
   });
 
   it('a lead with no contact at all is still somebody in the audience', async () => {
@@ -143,6 +144,13 @@ describe('on WhatsApp', () => {
   const plan = async (over: Partial<Parameters<typeof whatsappPlan>[1]> = {}, list = leadList()) =>
     whatsappPlan(await peopleOf({ kind: 'LIST', list_id: (await list).id }), { isExcluded: nobodyExcluded, cap: 0, ...over });
 
+  /** The numbers it goes to, and why the others are left out. */
+  const sendTo = async (over: Partial<Parameters<typeof whatsappPlan>[1]>) => {
+    const reached = await plan(over);
+    return [reached.send.map(({ address }) => address).sort(), reached.skip.map(({ reason }) => reason).sort()];
+  };
+  const details = async (params: string[], includeUnnamed = true) => whatsappDetails(await plan({ includeUnnamed, params }), params);
+
   it('one message per number, and a reason for everybody else', async () => {
     const mobile = (name: string, mobile_number: string, over = {}) => venue(name, { contacts: [contact({ name, mobile_number })], ...over });
     await mobile('Fine', '98765 00001');
@@ -187,6 +195,39 @@ describe('on WhatsApp', () => {
     expect(told(await plan({ cap: 2 }, memberList())).send).toHaveLength(2);
   });
 
+  it('whoever has no name too, where it says so, and then with what their fallbacks say', async () => {
+    await waLead('919876500001', { name: 'Asha', city: 'Ghaziabad' });
+    await waLead('919876500002', { name: '', push_name: '', city: 'Ghaziabad' });
+    // A number where a name goes is no name.
+    await waLead('919876500003', { name: '+91 98765 00003', push_name: '', city: 'Ghaziabad' });
+    await waLead('919876500004', { name: '', push_name: '', do_not_campaign: true });
+    expect(await sendTo({})).toEqual([['919876500001'], ['DO_NOT_CAMPAIGN', 'NO_NAME', 'NO_NAME']]);
+    expect(await sendTo({ includeUnnamed: true })).toEqual([['919876500001', '919876500002', '919876500003'], ['DO_NOT_CAMPAIGN']]);
+    // A message that names them needs something to say instead.
+    expect(await sendTo({ includeUnnamed: true, params: ['Hi {{first_name}}'] })).toEqual([['919876500001'], ['DO_NOT_CAMPAIGN', 'MISSING_VARIABLE', 'MISSING_VARIABLE']]);
+    expect(await sendTo({ includeUnnamed: true, params: ['Hi {{first_name|there}}'] })).toEqual([['919876500001', '919876500002', '919876500003'], ['DO_NOT_CAMPAIGN']]);
+  });
+
+  it('and says how many of them have a name, get a fallback, and have each variable', async () => {
+    await waLead('919876500001', { name: 'Asha Rao', city: 'Ghaziabad', area: 'Indirapuram' });
+    await waLead('919876500002', { name: '', push_name: '', city: 'Ghaziabad', area: '' });
+    await waLead('919876500003', { name: '', push_name: '', city: '', area: '' });
+    const counts = [
+      { name: 'first_name', count: 1 },
+      { name: 'last_name', count: 1 },
+      { name: 'full_name', count: 1 },
+      { name: 'city', count: 2 },
+      { name: 'state', count: 0 },
+      { name: 'area', count: 1 },
+      { name: 'record_name', count: 1 },
+    ];
+    expect(await details([])).toEqual({ named: 1, unnamed: 2, fallbacks: 0, variables: counts });
+    expect(await details(['Hi {{first_name|there}}'])).toEqual({ named: 1, unnamed: 2, fallbacks: 2, variables: counts });
+    // Whoever a variable leaves out still counts for what each variable would reach.
+    expect(await details(['{{city}}', '{{first_name|there}}'])).toEqual({ named: 1, unnamed: 1, fallbacks: 1, variables: counts });
+    expect(await details([], false)).toMatchObject({ named: 1, unnamed: 0, variables: expect.arrayContaining([{ name: 'city', count: 1 }]) });
+  });
+
   it('nobody a variable of the message would be empty for', async () => {
     await member({ first_name: 'Ana', phone: '9876500001', city: 'Pune', email: 'ana@x.com' });
     const bo = await member({ first_name: 'Bo', phone: '9876500002', email: 'bo@x.com' });
@@ -195,6 +236,7 @@ describe('on WhatsApp', () => {
     const [person] = await peopleOf({ kind: 'ALL_USERS' });
     expect(paramsFor(person, ['Hi {{first_name}}'])).toEqual(['Hi Ana']);
     expect(paramsFor(person, ['{{state}}'])).toBeNull();
+    expect(paramsFor(person, ['{{state|your state}}', '{{record_name}}'])).toEqual(['your state', 'Ana']);
   });
 });
 
@@ -290,6 +332,10 @@ describe('the audience check', () => {
       no_account: 0,
       push: [],
       without_push: 0,
+      named: 0,
+      unnamed: 0,
+      fallbacks: 0,
+      variables: [],
       checked_at: expect.any(String),
     });
   });
@@ -317,6 +363,14 @@ describe('the audience check', () => {
     await WaCampaignRecipientModel.create({ campaign_id: 'c', destination: '919876500002', status: 'SENT' });
     expect(await check({ channel: 'WHATSAPP', audience: { kind: 'ALL_USERS' }, template_params: ['{{first_name}}'] })).toMatchObject({ total: 2, reachable: 1, skips: [{ reason: 'WEEKLY_CAP', count: 1 }], list_kind: null });
     expect(await check({ channel: 'WHATSAPP', audience: { kind: 'NUMBERS', numbers: [{ name: 'Dev', extension: '91', number: '9876500009' }] } })).toMatchObject({ total: 1, reachable: 1 });
+  });
+
+  it('says how many of them have no name, once those are asked for', async () => {
+    await waLead('919876500001', { name: 'Asha' });
+    await waLead('919876500002', { name: '', push_name: '' });
+    const audience = { kind: 'LIST' as const, list_id: (await leadList()).id };
+    expect(await check({ channel: 'WHATSAPP', audience })).toMatchObject({ total: 2, reachable: 1, named: 1, unnamed: 0, skips: [{ reason: 'NO_NAME', count: 1 }] });
+    expect(await check({ channel: 'WHATSAPP', audience, include_unnamed: true, template_params: ['{{first_name|there}}'] })).toMatchObject({ reachable: 2, named: 1, unnamed: 1, fallbacks: 1, skips: [] });
   });
 
   it('says how many have an account, how many do not, and what each device reaches', async () => {

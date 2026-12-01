@@ -110,7 +110,7 @@ describe('what a send reads of one', () => {
 
   it('its number with its country, its name, and what it agreed to', async () => {
     const left = new Date('2026-11-01T00:00:00.000Z');
-    const out = await waLead('971501234567', { name: 'Omar', city: 'Dubai', do_not_campaign: true, opted_out_at: left, number_status: 'ON_WHATSAPP' });
+    const out = await waLead('971501234567', { name: 'Omar', city: 'Dubai', state: 'DXB', do_not_campaign: true, opted_out_at: left, number_status: 'ON_WHATSAPP' });
     const old = await storedWaLead('919876500001');
     expect(inOrder(await crmAudienceService.leads(list()))).toEqual([
       {
@@ -119,6 +119,7 @@ describe('what a send reads of one', () => {
         name: 'Omar',
         city: 'Dubai',
         area: '',
+        state: 'DXB',
         contacts: [{ name: 'Omar', whatsapp_number: '+971501234567' }],
         consent: { do_not_campaign: true, opted_out_at: left, number_status: 'ON_WHATSAPP' },
       },

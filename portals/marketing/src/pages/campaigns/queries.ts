@@ -102,6 +102,12 @@ export interface CampaignAudienceCheck {
   no_account: number;
   push: { device: CampaignDevice; count: number }[];
   without_push: number;
+  /** WhatsApp: how many of the people reached have a name, have none, and get a fallback for something. */
+  named: number;
+  unnamed: number;
+  fallbacks: number;
+  /** WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out. */
+  variables: { name: string; count: number }[];
   checked_at: string;
 }
 
@@ -516,6 +522,7 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
     $devices: [CampaignDevice!]
     $template_params: [String!]
     $campaign_id: ID
+    $include_unnamed: Boolean
   ) {
     campaignAudienceCheck(
       channel: $channel
@@ -523,6 +530,7 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
       devices: $devices
       template_params: $template_params
       campaign_id: $campaign_id
+      include_unnamed: $include_unnamed
     ) {
       list_id
       list_name
@@ -541,6 +549,13 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
         count
       }
       without_push
+      named
+      unnamed
+      fallbacks
+      variables {
+        name
+        count
+      }
       checked_at
     }
   }

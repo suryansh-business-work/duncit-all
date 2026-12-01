@@ -1,6 +1,7 @@
 import type { Control, UseFormSetValue } from 'react-hook-form';
 import { Grid, Stack } from '@mui/material';
 import AudienceCheckPanel from '../../wizard/audience/AudienceCheckPanel';
+import type { CampaignAudienceCheck } from '../../queries';
 import type { AudienceGate } from '../../wizard/audience/useAudienceGate';
 import type { AisensyCampaign, AisensyTemplate } from '../communications';
 import type { WhatsappEstimate } from '../queries';
@@ -23,12 +24,14 @@ interface Props {
   estimate: WhatsappEstimate | null;
   /** The audience check, once the message names somebody's own details: whoever has none is left out. */
   gate: AudienceGate | null;
+  /** What the audience came to, message or not: how many have each variable is said where one is picked. */
+  check?: CampaignAudienceCheck | null;
   /** Whether the message can be sent; what is missing is said on it. */
   onVerify: () => Promise<boolean>;
 }
 
 /** What a WhatsApp message says: the AiSensy campaign it goes out on and what fills it, with the message itself beside it. */
-export default function MessageStep({ control, values, setValue, aisensy, campaign, template, estimate, gate, onVerify }: Readonly<Props>) {
+export default function MessageStep({ control, values, setValue, aisensy, campaign, template, estimate, gate, check, onVerify }: Readonly<Props>) {
   return (
     <Grid container spacing={2}>
       <Grid size={{ xs: 12, lg: 7 }}>
@@ -41,7 +44,7 @@ export default function MessageStep({ control, values, setValue, aisensy, campai
             estimate={estimate}
             onPick={(name) => setValue('wa_campaign_name', name, { shouldDirty: true })}
           />
-          {values.wa_campaign_name && <MessageFields control={control} values={values} setValue={setValue} aisensy={aisensy} campaign={campaign} template={template} />}
+          {values.wa_campaign_name && <MessageFields control={control} values={values} setValue={setValue} aisensy={aisensy} campaign={campaign} template={template} check={check} />}
           {gate && <AudienceCheckPanel channel="WHATSAPP" gate={gate} />}
           <LinksCard links={messageLinks(values, template, aisensy.base)} base={aisensy.base} />
         </Stack>

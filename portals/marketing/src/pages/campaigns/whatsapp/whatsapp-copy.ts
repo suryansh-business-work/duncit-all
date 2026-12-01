@@ -41,6 +41,22 @@ export const trackingLabel = (t: T, tracking: LinkTracking): string =>
 export const buttonLabel = (t: T, page: boolean, text: string): string =>
   page ? t('marketing.campaigns.whatsapp.page', { vars: { text } }) : t('marketingWhatsapp.buttonLabel', { vars: { text } });
 
+/** Whether people with no name on record get a campaign. */
+export const unnamedText = (t: T, included: boolean): string =>
+  included ? t('marketing.campaigns.whatsapp.unnamed.included') : t('marketing.campaigns.whatsapp.unnamed.leftOut');
+
+/** What a variable holds, in words; one the server has since added goes by its own name. */
+export const variableLabel = (t: T, name: string): string =>
+  new Map([
+    ['first_name', t('marketing.campaigns.whatsapp.variable.firstName')],
+    ['last_name', t('marketing.campaigns.whatsapp.variable.lastName')],
+    ['full_name', t('marketing.campaigns.whatsapp.variable.fullName')],
+    ['record_name', t('marketing.campaigns.whatsapp.variable.recordName')],
+    ['city', t('marketing.campaigns.whatsapp.variable.city')],
+    ['area', t('marketing.campaigns.whatsapp.variable.area')],
+    ['state', t('marketing.campaigns.whatsapp.variable.state')],
+  ]).get(name) ?? name;
+
 /** A price per message, in the symbol of the price list: as many decimals as it has, up to four. */
 export const pricePerMessage = (value: number, symbol: string, locale: string): string =>
   `${symbol}${value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`;

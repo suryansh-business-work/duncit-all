@@ -13,6 +13,7 @@ import type { CampaignDevice, CampaignRow } from '../queries';
 import AudienceStep from './audience/AudienceStep';
 import type { AudienceValue, ReadyMade } from './audience/audience';
 import type { DevicesFieldProps } from './audience/DevicesField';
+import type { UnnamedFieldProps } from './audience/UnnamedField';
 import { useAudienceGate } from './audience/useAudienceGate';
 import type { WizardStep } from './CampaignWizard';
 import DetailsStep from './DetailsStep';
@@ -42,7 +43,7 @@ interface Args<V extends CampaignFormValues> {
   /** The step half a message can be kept from, and what it is then held to beside its audience and its name. */
   draft: { step: string; fields: (values: V) => readonly Path<V>[] };
   /** What the audience check asks about beside the audience. */
-  asks?: (values: V) => { devices?: readonly CampaignDevice[]; templateParams?: readonly string[] };
+  asks?: (values: V) => { devices?: readonly CampaignDevice[]; templateParams?: readonly string[]; includeUnnamed?: boolean };
   /** Where the server's word on a value belongs, for what it calls otherwise than the form does and what is not on the draft's step. */
   places?: (values: V) => FieldPlaces;
 }
@@ -116,7 +117,7 @@ export function useCampaignForm<V extends CampaignFormValues>({ channel, initial
     complete,
     /** Asks, saves and starts. `note` is said after the question: what it costs, for a channel that costs something. */
     finish,
-    audienceStep: (props: { readyMade?: readonly ReadyMade[]; devices?: DevicesFieldProps }): WizardStep => ({
+    audienceStep: (props: { readyMade?: readonly ReadyMade[]; devices?: DevicesFieldProps; unnamed?: UnnamedFieldProps }): WizardStep => ({
       key: 'audience',
       label: t('marketing.common.audience'),
       check: checkAudience,

@@ -1,6 +1,7 @@
+import { inSequence, inSequenceWhile } from '@utils/in-sequence';
 import { extractDocumentText } from '../../media/intelMedia.extract';
 import type { ResolvedEntry } from '../intel.credentials';
-import type { ConnectorDriver, SyncContext, TestResult } from '../intel.driver';
+import type { ConnectorDriver, EmittedDocument, SyncContext, TestResult } from '../intel.driver';
 import { fetchJson, htmlToText, ProviderError } from '../intel.http';
 
 /**
@@ -65,7 +66,40 @@ async function attachmentsText(messageId: string, parts: Part[], token: string):
   return out;
 }
 
+type Auth = { headers: Record<string, string> };
+
+/** Every matching thread's id, newest first, up to the connector's limit — listed first so the run knows how much there is. */
+async function threadIds(q: string, limit: number, auth: Auth, found: readonly string[] = [], pageToken = ''): Promise<string[]> {
+  const params = new URLSearchParams({ q, maxResults: '100', ...(pageToken ? { pageToken } : {}) });
+  const page = await fetchJson<{ threads?: Array<{ id: string }>; nextPageToken?: string }>(`${API}/threads?${params}`, auth);
+  const ids = [...found, ...(page.threads ?? []).map((thread) => thread.id)];
+  return page.nextPageToken && ids.length < limit ? threadIds(q, limit, auth, ids, page.nextPageToken) : ids.slice(0, limit);
+}
+
+/** One thread as one document: its subject, its people and every message body. */
+async function threadDocument(id: string, token: string, withAttachments: boolean): Promise<EmittedDocument> {
+  const thread = await fetchJson<{ messages?: GmailMessage[] }>(`${API}/threads/${id}?format=full`, { headers: { Authorization: `Bearer ${token}` } });
+  const messages = thread.messages ?? [];
+  const first = messages[0]?.payload;
+  const blocks = await inSequence(messages, async (m) => {
+    const parts = flatten(m.payload);
+    const text = `From: ${header(m.payload, 'From')}\nTo: ${header(m.payload, 'To')}\nDate: ${header(m.payload, 'Date')}\n\n${bodyText(parts)}`;
+    return withAttachments ? [text, ...(await attachmentsText(m.id, parts, token))] : [text];
+  });
+  return {
+    external_id: id,
+    title: header(first, 'Subject') || '(no subject)',
+    url: `https://mail.google.com/mail/u/0/#all/${id}`,
+    text: blocks.flat().join('\n\n---\n\n'),
+    metadata: { from: header(first, 'From'), messages: messages.length },
+    updated_at: new Date(Number(messages.at(-1)?.internalDate ?? Date.now())),
+  };
+}
+
 export const gmailDriver: ConnectorDriver = {
+  // A mailbox is chosen when the connector is made; its search always has a default.
+  setup: () => '',
+
   async test(_connector, entry): Promise<TestResult> {
     try {
       const token = await accessToken(entry);
@@ -83,37 +117,14 @@ export const gmailDriver: ConnectorDriver = {
     const startedAt = Math.floor(Date.now() / 1000);
     const after = ctx.mode === 'INCREMENTAL' && typeof ctx.cursor.after === 'number' ? ctx.cursor.after : startedAt - (cfg.history_days ?? 90) * 86_400;
     const q = `${cfg.query ?? 'in:inbox'} after:${after}`.trim();
-    let pageToken = '';
-    let read = 0;
-    do {
-      const params = new URLSearchParams({ q, maxResults: '100', ...(pageToken ? { pageToken } : {}) });
-      const page = await fetchJson<{ threads?: Array<{ id: string }>; nextPageToken?: string }>(`${API}/threads?${params}`, auth);
-      for (const { id } of page.threads ?? []) {
-        if (read >= (cfg.max_threads ?? 500)) break;
-        read += 1;
-        const thread = await fetchJson<{ messages?: GmailMessage[] }>(`${API}/threads/${id}?format=full`, auth);
-        const messages = thread.messages ?? [];
-        const first = messages[0]?.payload;
-        const blocks: string[] = [];
-        for (const m of messages) {
-          const parts = flatten(m.payload);
-          blocks.push(`From: ${header(m.payload, 'From')}\nTo: ${header(m.payload, 'To')}\nDate: ${header(m.payload, 'Date')}\n\n${bodyText(parts)}`);
-          if (cfg.include_attachments) blocks.push(...(await attachmentsText(m.id, parts, token)));
-        }
-        const lastDate = Number(messages.at(-1)?.internalDate ?? Date.now());
-        const ok = await ctx.emit({
-          external_id: id,
-          title: header(first, 'Subject') || '(no subject)',
-          url: `https://mail.google.com/mail/u/0/#all/${id}`,
-          text: blocks.join('\n\n---\n\n'),
-          metadata: { from: header(first, 'From'), messages: messages.length },
-          updated_at: new Date(lastDate),
-        });
-        if (!ok) return;
-      }
-      pageToken = page.nextPageToken ?? '';
-    } while (pageToken && read < (cfg.max_threads ?? 500));
+    const ids = await threadIds(q, cfg.max_threads ?? 500, auth);
+    const finished = await inSequenceWhile(ids, async (id, index) => {
+      // Counts, never subjects: the progress bar is seen by people who may not read this mailbox.
+      ctx.progress.set(index / ids.length, `${index + 1} / ${ids.length}`);
+      return ctx.emit(await threadDocument(id, token, Boolean(cfg.include_attachments)));
+    });
+    if (!finished) return;
     ctx.cursor.after = startedAt - 3600;
-    ctx.log(`${read} thread(s) read for "${q}"`);
+    ctx.log(`${ids.length} thread(s) read for "${q}"`);
   },
 };

@@ -20128,6 +20128,12 @@ export type IntelConnector = {
   last_success_at?: Maybe<Scalars['String']['output']>;
   last_sync_at?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
+  /** When its next scheduled sync is due; null when none is. */
+  next_sync_at?: Maybe<Scalars['String']['output']>;
+  /** Whether it syncs by itself: ON, PAUSED (this connector), PAUSED_ALL or OFF (Settings), DISABLED (switched off). */
+  schedule: Scalars['String']['output'];
+  /** What an admin still has to choose before anything can be read; empty when it is ready. */
+  setup_needed: Scalars['String']['output'];
   status: Scalars['String']['output'];
   sync_paused: Scalars['Boolean']['output'];
   tools: Array<IntelTool>;
@@ -20143,7 +20149,7 @@ export type IntelConnectorError = {
 };
 
 export type IntelConnectorInput = {
-  /** Kind-specific options as JSON (collections, channels, repositories…). */
+  /** Kind-specific options as JSON (collections, channels, repositories…). MONGODB: collection_mode AUTO reads every collection except the protected ones and excluded_collections; CUSTOM reads only collections. Protected collections (sign-in, secrets, payments, staff pay, identity, private messages) are refused in both, and AUTO needs access_mode READ_ONLY. */
   config: Scalars['String']['input'];
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   env_entry_id: Scalars['ID']['input'];
@@ -20208,6 +20214,8 @@ export type IntelDatabaseCollection = {
   name: Scalars['String']['output'];
   /** Whether this connector lets Intel use the collection. */
   permitted: Scalars['Boolean']['output'];
+  /** Why it can never be read (SIGN_IN, SECRET, PAYMENT, STAFF, IDENTITY, PRIVATE or SYSTEM); null when it can. */
+  protected_reason?: Maybe<Scalars['String']['output']>;
   storageBytes: Scalars['Float']['output'];
 };
 
@@ -20243,6 +20251,10 @@ export type IntelDatabaseInfo = {
   database: Scalars['String']['output'];
   /** Why there are no numbers; empty when there are. */
   error: Scalars['String']['output'];
+  /** How many of its collections Intel may read through this connector. */
+  permitted: Scalars['Int']['output'];
+  /** How many are protected: Intel never reads them, whatever the connector's settings. */
+  protected: Scalars['Int']['output'];
   /** Sizes and counts; null when the server refused or could not be reached (error says why). */
   storage?: Maybe<TechDatabaseStorage>;
 };
@@ -20456,6 +20468,24 @@ export type IntelSourceCard = {
   state: Scalars['String']['output'];
 };
 
+/** A sync that is waiting or running now, and how far it is. */
+export type IntelSyncProgress = {
+  __typename?: 'IntelSyncProgress';
+  connector_id: Scalars['ID']['output'];
+  /** What it is reading now (admins only; empty for everyone else). */
+  item: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  /** 0 to 99 while it runs; it only moves forward. */
+  percent: Scalars['Int']['output'];
+  run_id: Scalars['ID']['output'];
+  /** STARTING, READING or CLEANING. */
+  stage: Scalars['String']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+  stats: IntelSyncStats;
+  /** QUEUED or RUNNING. */
+  status: Scalars['String']['output'];
+};
+
 export type IntelSyncRun = {
   __typename?: 'IntelSyncRun';
   connector_id: Scalars['ID']['output'];
@@ -20467,6 +20497,8 @@ export type IntelSyncRun = {
   kind: Scalars['String']['output'];
   log: Array<Scalars['String']['output']>;
   mode: Scalars['String']['output'];
+  /** How far the run got, 0 to 100. */
+  percent: Scalars['Int']['output'];
   started_at?: Maybe<Scalars['String']['output']>;
   stats: IntelSyncStats;
   status: Scalars['String']['output'];
@@ -45260,12 +45292,15 @@ export type Query = {
   intelMediaFile: IntelMedia;
   intelMediaFolders: Array<Scalars['String']['output']>;
   intelMessages: Array<IntelMessage>;
+  /** The collections of a database that may be allowed: protected ones are never listed. */
   intelMongoCollections: Array<Scalars['String']['output']>;
   /** @deprecated Use openAiModelOptions(kind: CHAT): the models switched on in the Tech portal. */
   intelOpenAiModels: Array<Scalars['String']['output']>;
   /** Duncit Intel's settings as JSON, by section, and their revision, which intelUpdateSettings takes. */
   intelSettings: IntelSettingsPayload;
   intelSlackChannels: Array<IntelSlackChannel>;
+  /** Every sync that is waiting or running now, in the sources and environments the person may use, with its percentage. */
+  intelSyncProgress: Array<IntelSyncProgress>;
   intelSyncRuns: Array<IntelSyncRun>;
   intelUsage: IntelUsage;
   interview?: Maybe<Interview>;

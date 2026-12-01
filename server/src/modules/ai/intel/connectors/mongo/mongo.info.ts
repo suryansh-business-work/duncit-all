@@ -6,7 +6,9 @@ import { applyTableQueryInMemory, type TableEntityConfig, type TableQueryInput }
 import type { ResolvedEntry } from '../intel.credentials';
 import { collectionName } from '../intelConnector.schema';
 import type { IIntelConnector } from '../intelConnector.model';
-import { databaseName, dbFor, permittedCollections } from './mongo.connector';
+import { databaseName, dbFor, listCollections } from './mongo.connector';
+import { isPermitted } from './mongo.permissions';
+import { protectedReason, type ProtectedReason } from './mongo.protected';
 
 /**
  * Settings › Database: how big each connected database is, its collections and
@@ -34,9 +36,10 @@ export async function databaseInfo(connector: IIntelConnector, entry: ResolvedEn
   const base = { connector_id: String(connector._id), collected_at: new Date().toISOString() };
   try {
     const db = await dbFor(connector, entry);
-    return { ...base, database: db.databaseName, storage: await storageOf(db), error: '' };
+    const [storage, names] = await Promise.all([storageOf(db), listCollections(connector, entry)]);
+    return { ...base, database: db.databaseName, storage, permitted: names.filter((n) => isPermitted(connector, n)).length, protected: names.filter((n) => protectedReason(n)).length, error: '' };
   } catch (error) {
-    return { ...base, database: databaseName(connector, entry), storage: null, error: reasonOf(error, connector, entry) };
+    return { ...base, database: databaseName(connector, entry), storage: null, permitted: 0, protected: 0, error: reasonOf(error, connector, entry) };
   }
 }
 
@@ -48,7 +51,7 @@ async function read<T>(connector: IIntelConnector, entry: ResolvedEntry, work: (
   }
 }
 
-export type IntelDatabaseCollectionRow = TechDatabaseCollection & { permitted: boolean };
+export type IntelDatabaseCollectionRow = TechDatabaseCollection & { permitted: boolean; protected_reason: ProtectedReason | null };
 
 const TABLE_CONFIG: TableEntityConfig = {
   ...COLLECTION_TABLE_CONFIG,
@@ -57,10 +60,30 @@ const TABLE_CONFIG: TableEntityConfig = {
 };
 
 export async function databaseCollections(connector: IIntelConnector, entry: ResolvedEntry, query: TableQueryInput | null) {
-  const permitted = new Set(permittedCollections(connector));
   const collections = await read(connector, entry, collectionsOf);
-  const rows: Array<IntelDatabaseCollectionRow & Record<string, unknown>> = collections.map((c) => ({ ...c, permitted: permitted.has(c.name) }));
+  const rows: Array<IntelDatabaseCollectionRow & Record<string, unknown>> = collections.map((c) => ({ ...c, permitted: isPermitted(connector, c.name), protected_reason: protectedReason(c.name) }));
   return applyTableQueryInMemory(rows, query, TABLE_CONFIG);
+}
+
+/**
+ * The collections the assistant may read, with their document counts, and the
+ * totals of the whole database. Protected collections are counted, never named.
+ */
+export async function readableCollections(connector: IIntelConnector, entry: ResolvedEntry, search: string) {
+  const { storage, collections } = await read(connector, entry, async (db) => ({ storage: await storageOf(db), collections: await collectionsOf(db) }));
+  const wanted = search.trim().toLowerCase();
+  const readable = collections.filter((c) => isPermitted(connector, c.name));
+  const shown = readable.filter((c) => c.name.toLowerCase().includes(wanted)).sort((a, b) => b.documents - a.documents);
+  return {
+    environment: connector.environment,
+    database: databaseName(connector, entry),
+    total_collections: storage.collections,
+    total_documents: storage.documents,
+    total_bytes: storage.totalBytes,
+    readable_collections: readable.length,
+    protected_collections: collections.filter((c) => protectedReason(c.name)).length,
+    documents_by_collection: Object.fromEntries(shown.map((c) => [c.name, c.documents])),
+  };
 }
 
 /** `created_at: -1`; a text index names its fields in `weights`, not in `key`. */

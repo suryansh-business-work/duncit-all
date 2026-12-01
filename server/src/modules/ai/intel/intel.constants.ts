@@ -45,7 +45,7 @@ export const CONNECTOR_ENV_CATEGORY: Record<IntelConnectorKind, string> = {
 export const MONGO_ACCESS_MODES = ['READ_ONLY', 'WRITE_ONLY', 'READ_WRITE'] as const;
 export type MongoAccessMode = (typeof MONGO_ACCESS_MODES)[number];
 
-export const SOURCE_STATES = ['CONNECTED', 'DISCONNECTED', 'SYNCING', 'ERROR', 'RESTRICTED'] as const;
+export const SOURCE_STATES = ['CONNECTED', 'DISCONNECTED', 'SETUP_NEEDED', 'SYNCING', 'ERROR', 'RESTRICTED'] as const;
 export type SourceState = (typeof SOURCE_STATES)[number];
 
 export const TOOL_CLASSES = ['READ', 'WRITE', 'DESTRUCTIVE'] as const;

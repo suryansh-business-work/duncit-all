@@ -7,7 +7,10 @@ import { CONNECTOR_ENV_CATEGORY, type IntelConnectorKind, type ToolClass } from 
 import { removeConnectorDocuments } from '../index/intel.indexer';
 import { DRIVERS } from '../sync/intel.drivers';
 import { scheduleSync } from '../sync/intelSync.queue';
+import { nextSyncAt, scheduleOf } from '../sync/intelSync.schedule';
 import { IntelSyncRunModel } from '../sync/intelSyncRun.model';
+import { intelSettingsService } from '../settings/intelSettings.service';
+import type { IntelSettings } from '../settings/intelSettings.types';
 import { listBranches, listRepos } from './github/github.connector';
 import { ensureBuiltinConnectors } from './intel.autoConnect';
 import { builtinEntryOptions } from './intel.builtin';
@@ -17,6 +20,8 @@ import { assertCredentialChange, assertDeletable, credentialNames, invalidInput,
 import { IntelConnectorModel, type IIntelConnector } from './intelConnector.model';
 import { discoverTools } from './mcp/mcp.connector';
 import { listCollections } from './mongo/mongo.connector';
+import { collectionMode } from './mongo/mongo.permissions';
+import { protectedReason } from './mongo/mongo.protected';
 import { collectionIndexes, databaseCollections, databaseInfo } from './mongo/mongo.info';
 import { listChannels } from './slack/slack.connector';
 
@@ -29,7 +34,10 @@ import { listChannels } from './slack/slack.connector';
 
 const notFound = () => new GraphQLError('Connector not found', { extensions: { code: 'NOT_FOUND' } });
 
-export const toConnectorDto = (c: IIntelConnector, entryName = '') => ({
+/** A database saved before collection modes existed is shown with the mode it runs in. */
+const configOf = (c: IIntelConnector): Record<string, unknown> => (c.kind === 'MONGODB' ? { ...c.config, collection_mode: collectionMode(c) } : (c.config ?? {}));
+
+export const toConnectorDto = (c: IIntelConnector, settings: IntelSettings, entryName = '') => ({
   id: String(c._id),
   kind: c.kind,
   name: c.name,
@@ -37,7 +45,7 @@ export const toConnectorDto = (c: IIntelConnector, entryName = '') => ({
   env_entry_id: c.env_entry_id,
   env_entry_name: entryName,
   enabled: c.enabled,
-  config: JSON.stringify(c.config ?? {}),
+  config: JSON.stringify(configOf(c)),
   tools: c.tools.map((t) => ({ ...t, effective: t.override ?? t.class })),
   status: c.status,
   sync_paused: c.sync_paused,
@@ -45,6 +53,9 @@ export const toConnectorDto = (c: IIntelConnector, entryName = '') => ({
   last_success_at: c.last_success_at,
   last_error: c.last_error,
   indexed_count: c.indexed_count,
+  schedule: scheduleOf(c, settings),
+  next_sync_at: nextSyncAt(c, settings),
+  setup_needed: DRIVERS[c.kind].setup(c),
   created_at: c.created_at,
   updated_at: c.updated_at,
 });
@@ -76,13 +87,14 @@ export const intelConnectorService = {
   async list(kind?: IntelConnectorKind | null) {
     await ensureBuiltinConnectors();
     const rows = await IntelConnectorModel.find(kind ? { kind } : {}).sort({ kind: 1, name: 1 }).lean();
-    const nameOf = await credentialNames(rows);
-    return rows.map((r) => toConnectorDto(r, nameOf(r)));
+    const [nameOf, settings] = await Promise.all([credentialNames(rows), intelSettingsService.get()]);
+    return rows.map((r) => toConnectorDto(r, settings, nameOf(r)));
   },
 
   async get(id: string) {
     const c = await load(id);
-    return toConnectorDto(c, (await credentialNames([c]))(c));
+    const [nameOf, settings] = await Promise.all([credentialNames([c]), intelSettingsService.get()]);
+    return toConnectorDto(c, settings, nameOf(c));
   },
 
   /** The credentials select: this server's own sources first, then the Tech portal entries (a built-in default wins over theirs). */
@@ -114,6 +126,9 @@ export const intelConnectorService = {
     if (clash) throw invalidInput('name: A connector with this name already exists');
     await IntelConnectorModel.updateOne({ _id: before._id }, { $set: { name: data.name, environment: data.environment, env_entry_id: data.env_entry_id, enabled: data.enabled, config: data.config, updated_by: actor.user.id } });
     await audit(actor, 'connector.update', { name: data.name, environment: data.environment }, JSON.stringify(data.config).slice(0, 1500));
+    // What may be read changed, so read it now: nobody should have to press Sync after Save.
+    const reads = (c: Pick<IIntelConnector, 'config' | 'environment' | 'env_entry_id' | 'enabled'>) => JSON.stringify([c.config, c.environment, c.env_entry_id, c.enabled]);
+    if (data.enabled && reads(before) !== reads(data)) await scheduleSync({ ...before, name: data.name }, 'FULL', 'UPDATE', actor.user.id);
     return this.get(id);
   },
 
@@ -157,14 +172,17 @@ export const intelConnectorService = {
 
   async runs(connectorId: string | null | undefined, limit = 30) {
     const rows = await IntelSyncRunModel.find(connectorId ? { connector_id: connectorId } : {}).sort({ created_at: -1 }).limit(Math.min(limit, 100)).lean();
-    return rows.map((r) => ({ ...r, id: String(r._id) }));
+    // Runs from before progress was kept only know whether they finished.
+    return rows.map((r) => ({ ...r, id: String(r._id), percent: r.percent ?? (r.status === 'SUCCESS' || r.status === 'PARTIAL' ? 100 : 0) }));
   },
 
   /** Pickers for the connector forms — read with the selected entry, before or after saving. */
   async collections(kind: 'MONGODB', entryId: string, database: string) {
     const entry = await connectorEntry({ kind, env_entry_id: entryId, config: {} });
     if (!entry) throw notFound();
-    return listCollections({ config: { database } } as unknown as IIntelConnector, entry);
+    const names = await listCollections({ config: { database } } as unknown as IIntelConnector, entry);
+    // Protected collections can never be allowed, so they are not offered.
+    return names.filter((name) => !protectedReason(name));
   },
 
   /** How big one connected database is, its collections, and one collection's indexes — read live, never stored. */

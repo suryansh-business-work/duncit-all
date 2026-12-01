@@ -28,6 +28,8 @@ export interface IIntelConnector {
   sync_paused: boolean;
   last_sync_at: Date | null;
   last_success_at: Date | null;
+  /** The last time everything was read from the start (changes only, in between). */
+  last_full_at?: Date | null;
   last_error: string;
   indexed_count: number;
   /** Incremental-sync position per kind (Slack channel ts, Gmail epoch, GitHub commit sha). */
@@ -63,6 +65,7 @@ const intelConnectorSchema = new Schema<IIntelConnector>(
     sync_paused: { type: Boolean, default: false },
     last_sync_at: { type: Date, default: null },
     last_success_at: { type: Date, default: null },
+    last_full_at: { type: Date, default: null },
     last_error: { type: String, default: '' },
     indexed_count: { type: Number, default: 0 },
     cursor: { type: Schema.Types.Mixed, default: {} },

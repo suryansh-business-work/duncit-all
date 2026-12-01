@@ -1,7 +1,7 @@
 /**
  * The sources Intel connects by itself: Duncit's and Duncit Lite's production
- * and staging databases (read-only, nothing permitted until an admin picks
- * collections) and Duncit MCP — once per process, never production from a staging server, and a
+ * and staging databases (read-only, every collection that is not protected) and
+ * Duncit MCP — once per process, never production from a staging server, and a
  * failure is logged and retried rather than swallowed.
  */
 import type * as AutoConnect from '../../connectors/intel.autoConnect';
@@ -21,7 +21,7 @@ jest.mock('@observability/log', () => ({
 const ENV_KEYS = ['NODE_ENV', 'APP_ENV', 'MONGO_URI', 'MONGO_DB_NAME', 'DATA_CLONE_TARGET_DB', 'LITE_MONGO_DB_NAME', 'STAGING_LITE_MONGO_DB_NAME'] as const;
 const saved: Partial<Record<(typeof ENV_KEYS)[number], string | undefined>> = {};
 const URI = 'mongodb://duncit_prod:pw@duncit-mongo:27017/?replicaSet=rs0';
-const READ_ONLY_NOTHING_PERMITTED = { database: '', collections: [], access_mode: 'READ_ONLY' };
+const READ_ONLY_AUTOMATIC = { database: '', collection_mode: 'AUTO', collections: [], excluded_collections: [], access_mode: 'READ_ONLY' };
 
 /** A fresh copy of the module, so "once per process" starts over in every test. */
 function load(): typeof AutoConnect {
@@ -59,15 +59,15 @@ afterEach(() => {
 });
 
 describe('ensureBuiltinConnectors', () => {
-  it('connects every database and Duncit MCP on the production server, read-only with nothing permitted', async () => {
+  it('connects every database and Duncit MCP on the production server, read-only with every safe collection', async () => {
     productionServer();
     mockUpdateOne.mockResolvedValueOnce({ upsertedCount: 1 });
     await load().ensureBuiltinConnectors();
     expect(mockUpdateOne.mock.calls).toEqual([
-      [{ kind: 'MONGODB', env_entry_id: 'staging' }, { $setOnInsert: { name: 'Staging database', environment: 'STAGING', enabled: true, config: READ_ONLY_NOTHING_PERMITTED } }, { upsert: true }],
-      [{ kind: 'MONGODB', env_entry_id: 'production' }, { $setOnInsert: { name: 'Production database', environment: 'PRODUCTION', enabled: true, config: READ_ONLY_NOTHING_PERMITTED } }, { upsert: true }],
-      [{ kind: 'MONGODB', env_entry_id: 'lite-staging' }, { $setOnInsert: { name: 'Duncit Lite · Staging database', environment: 'STAGING', enabled: true, config: READ_ONLY_NOTHING_PERMITTED } }, { upsert: true }],
-      [{ kind: 'MONGODB', env_entry_id: 'lite-production' }, { $setOnInsert: { name: 'Duncit Lite · Production database', environment: 'PRODUCTION', enabled: true, config: READ_ONLY_NOTHING_PERMITTED } }, { upsert: true }],
+      [{ kind: 'MONGODB', env_entry_id: 'staging' }, { $setOnInsert: { name: 'Staging database', environment: 'STAGING', enabled: true, config: READ_ONLY_AUTOMATIC } }, { upsert: true }],
+      [{ kind: 'MONGODB', env_entry_id: 'production' }, { $setOnInsert: { name: 'Production database', environment: 'PRODUCTION', enabled: true, config: READ_ONLY_AUTOMATIC } }, { upsert: true }],
+      [{ kind: 'MONGODB', env_entry_id: 'lite-staging' }, { $setOnInsert: { name: 'Duncit Lite · Staging database', environment: 'STAGING', enabled: true, config: READ_ONLY_AUTOMATIC } }, { upsert: true }],
+      [{ kind: 'MONGODB', env_entry_id: 'lite-production' }, { $setOnInsert: { name: 'Duncit Lite · Production database', environment: 'PRODUCTION', enabled: true, config: READ_ONLY_AUTOMATIC } }, { upsert: true }],
       [{ kind: 'MCP', env_entry_id: 'duncit' }, { $setOnInsert: { name: 'Duncit MCP', environment: 'PRODUCTION', enabled: true, config: {} } }, { upsert: true }],
     ]);
     expect(mockInfo).toHaveBeenCalledTimes(1);

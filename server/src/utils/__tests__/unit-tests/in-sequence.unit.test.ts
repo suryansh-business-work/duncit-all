@@ -1,4 +1,4 @@
-import { inSequence } from '../../in-sequence';
+import { inSequence, inSequenceWhile } from '../../in-sequence';
 
 describe('inSequence', () => {
   it('runs each item only after the one before it has finished, and keeps their order', async () => {
@@ -30,5 +30,30 @@ describe('inSequence', () => {
     });
     await expect(run).rejects.toThrow('two failed');
     expect(started).toEqual([1, 2]);
+  });
+});
+
+describe('inSequenceWhile', () => {
+  it('reaches every item, one after another, while the work says to carry on', async () => {
+    const seen: string[] = [];
+    const finished = await inSequenceWhile(['a', 'b'], (item, index) => {
+      seen.push(`${item}${index}`);
+      return Promise.resolve(true);
+    });
+    expect(finished).toBe(true);
+    expect(seen).toEqual(['a0', 'b1']);
+  });
+
+  it('leaves the items after the first "no" alone', async () => {
+    const work = jest.fn((item: number) => Promise.resolve(item < 2));
+    await expect(inSequenceWhile([1, 2, 3], work)).resolves.toBe(false);
+    expect(work.mock.calls.map(([item]) => item)).toEqual([1, 2]);
+  });
+
+  it('has reached every item when there is none, and rejects with a failure', async () => {
+    const work = jest.fn(() => Promise.resolve(false));
+    await expect(inSequenceWhile([], work)).resolves.toBe(true);
+    expect(work).not.toHaveBeenCalled();
+    await expect(inSequenceWhile([1], () => Promise.reject(new Error('one failed')))).rejects.toThrow('one failed');
   });
 });

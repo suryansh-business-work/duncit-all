@@ -1,6 +1,9 @@
 import { Readable } from 'node:stream';
 import { createGunzip } from 'node:zlib';
+import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { INTEL_LIMITS } from '../../intel.constants';
+import type { ProgressSlice } from '../../sync/intelSync.progress';
 import type { ResolvedEntry } from '../intel.credentials';
 import type { ConnectorDriver, SyncContext, TestResult } from '../intel.driver';
 import { ProviderError } from '../intel.http';
@@ -55,7 +58,27 @@ async function emitFile(ctx: SyncContext, r: RepoConfig, path: string, data: Buf
   return ctx.emit({ external_id: `${repoKey(r)}:${path}`, title: `${repoKey(r)}/${path}`, url: blobUrl(r, path), text: data.toString('utf8'), code: kind === 'code', metadata: { repo: repoKey(r), path, branch: r.branch } });
 }
 
-async function fullFiles(ctx: SyncContext, r: RepoConfig): Promise<number> {
+/** How many files the tarball will hand over, or 0 when GitHub cannot say (a tree too large to list). */
+async function fileCount(ctx: SyncContext, r: RepoConfig): Promise<number> {
+  try {
+    const tree = await gh<{ truncated?: boolean; tree?: Array<{ type: string; size?: number }> }>(ctx.entry, `/repos/${r.owner}/${r.repo}/git/trees/${encodeURIComponent(r.branch)}?recursive=1`);
+    if (tree.truncated) return 0;
+    return (tree.tree ?? []).filter((f) => f.type === 'blob' && (f.size ?? 0) <= INTEL_LIMITS.maxIndexedFileBytes).length;
+  } catch (error) {
+    // Only the percentage needs it: the files are read all the same.
+    logs.server.debug('intel', 'github.fileCount', { error, repo: repoKey(r) });
+    return 0;
+  }
+}
+
+/** A file out of the known total, or just how many were read: an unknown total is never turned into a percentage. */
+function reportFile(progress: ProgressSlice, repo: string, files: number, total: number): void {
+  if (total > 0) progress.set(files / total, `${repo} · ${files} / ${total}`);
+  else progress.set(0, `${repo} · ${files}`);
+}
+
+async function fullFiles(ctx: SyncContext, r: RepoConfig, progress: ProgressSlice): Promise<number> {
+  const total = await fileCount(ctx, r);
   const res = await fetch(`${API}/repos/${r.owner}/${r.repo}/tarball/${encodeURIComponent(r.branch)}`, { headers: ghHeaders(ctx.entry), redirect: 'follow', signal: AbortSignal.timeout(10 * 60_000) });
   if (!res.ok || !res.body) throw new ProviderError(`Could not download ${repoKey(r)}@${r.branch} (HTTP ${res.status})`, res.status);
   const queue: TarEntry[] = [];
@@ -72,16 +95,19 @@ async function fullFiles(ctx: SyncContext, r: RepoConfig): Promise<number> {
         return files;
       }
       files += 1;
+      reportFile(progress, repoKey(r), files, total);
     }
   }
   return files;
 }
 
-async function changedFiles(ctx: SyncContext, r: RepoConfig, base: string, head: string): Promise<number | null> {
+async function changedFiles(ctx: SyncContext, r: RepoConfig, range: { base: string; head: string }, progress: ProgressSlice): Promise<number | null> {
+  const { base, head } = range;
   const diff = await gh<{ files?: Array<{ filename: string; status: string; previous_filename?: string }> }>(ctx.entry, `/repos/${r.owner}/${r.repo}/compare/${base}...${head}`);
   const files = diff.files ?? [];
   if (files.length >= 300) return null; // the compare API truncates — fall back to a full read
-  for (const f of files) {
+  for (const [index, f] of files.entries()) {
+    progress.set(index / files.length, `${repoKey(r)} · ${index + 1} / ${files.length}`);
     if (f.previous_filename) await ctx.remove(`${repoKey(r)}:${f.previous_filename}`);
     if (f.status === 'removed') {
       await ctx.remove(`${repoKey(r)}:${f.filename}`);
@@ -95,11 +121,28 @@ async function changedFiles(ctx: SyncContext, r: RepoConfig, base: string, head:
   return files.length;
 }
 
+const reposOf = (config: Record<string, unknown>): RepoConfig[] => (config.repos as RepoConfig[] | undefined) ?? [];
+
+/** Files are most of a repository's work; issues, pull requests and commits are the rest. */
+const FILES_SHARE = 0.8;
+
+async function syncFiles(ctx: SyncContext, r: RepoConfig, range: { base: string | undefined; head: string }, progress: ProgressSlice): Promise<void> {
+  const { base, head } = range;
+  let changed: number | null = null;
+  if (ctx.mode === 'INCREMENTAL' && base && base !== head) changed = await changedFiles(ctx, r, { base, head }, progress);
+  if (ctx.mode === 'INCREMENTAL' && base === head) changed = 0;
+  changed ??= await fullFiles(ctx, r, progress);
+  ctx.log(`${repoKey(r)}@${r.branch}: ${changed} file(s) read`);
+}
+
 export const githubDriver: ConnectorDriver = {
+  // The form and the server both refuse a connector without a repository.
+  setup: () => '',
+
   async test(connector, entry): Promise<TestResult> {
     try {
       const user = await gh<{ login?: string }>(entry, '/user').catch(() => ({ login: undefined }));
-      const repos = (connector.config.repos as RepoConfig[] | undefined) ?? [];
+      const repos = reposOf(connector.config);
       const details: string[] = [];
       let ok = true;
       for (const r of repos) {
@@ -116,19 +159,15 @@ export const githubDriver: ConnectorDriver = {
 
   async sync(ctx: SyncContext) {
     const shas = (ctx.cursor.shas as Record<string, string> | undefined) ?? {};
-    for (const r of (ctx.connector.config.repos as RepoConfig[] | undefined) ?? []) {
+    const repos = reposOf(ctx.connector.config);
+    await inSequence(repos, async (r, index) => {
+      const progress = ctx.progress.part(index, repos.length);
+      progress.set(0, repoKey(r));
       const head = (await gh<{ sha: string }>(ctx.entry, `/repos/${r.owner}/${r.repo}/commits/${encodeURIComponent(r.branch)}`)).sha;
-      if (r.code || r.docs) {
-        const base = shas[repoKey(r)];
-        let changed: number | null = null;
-        if (ctx.mode === 'INCREMENTAL' && base && base !== head) changed = await changedFiles(ctx, r, base, head);
-        if (ctx.mode === 'INCREMENTAL' && base === head) changed = 0;
-        if (changed === null) changed = await fullFiles(ctx, r);
-        ctx.log(`${repoKey(r)}@${r.branch}: ${changed} file(s) read`);
-      }
-      await syncActivity(ctx, r);
+      if (r.code || r.docs) await syncFiles(ctx, r, { base: shas[repoKey(r)], head }, progress.between(0, FILES_SHARE));
+      await syncActivity(ctx, r, progress.between(FILES_SHARE, 1));
       shas[repoKey(r)] = head;
-    }
+    });
     ctx.cursor.shas = shas;
   },
 };

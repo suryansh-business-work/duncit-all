@@ -12,6 +12,7 @@ import { INDEX_SCOPES, INTEL_CONNECTOR_KINDS, TOOL_CLASSES, type IndexScope, typ
 import { openAiChatModels } from '../index/intel.models';
 import { rebuildIndex } from '../index/intel.rebuild';
 import { intelSettingsService } from '../settings/intelSettings.service';
+import { syncProgress } from '../sync/intelSync.live';
 
 /**
  * Settings, connectors, sync, index, health, audit and usage — INTEL_MANAGER
@@ -115,6 +116,7 @@ export const intelAdminResolvers = {
       admin(ctx);
       return intelGmailAccounts.list();
     },
+    intelSyncProgress: (_: unknown, __: unknown, ctx: GraphQLContext) => syncProgress(requireIntel(ctx)),
     intelSyncRuns: (_: unknown, args: { connector_id?: string | null; limit?: number | null }, ctx: GraphQLContext) => {
       admin(ctx);
       return intelConnectorService.runs(args.connector_id, args.limit ?? 30);

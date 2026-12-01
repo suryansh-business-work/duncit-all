@@ -71,6 +71,23 @@ describe('parseConnectorInput', () => {
     expect(resolve).not.toHaveBeenCalled();
   });
 
+  it('spells out which collections a database allows, for a console from before that choice too', async () => {
+    const built = (config: Record<string, unknown>) => parseConnectorInput({ kind: 'MONGODB', name: 'Staging database', environment: 'STAGING', env_entry_id: 'staging', config });
+    expect((await built({ ...mongo, collections: [] })).config).toMatchObject({ collection_mode: 'AUTO', collections: [], excluded_collections: [] });
+    expect((await built(mongo)).config).toMatchObject({ collection_mode: 'CUSTOM', collections: ['pods'] });
+    expect((await built({ ...mongo, collection_mode: 'CUSTOM', collections: [] })).config).toMatchObject({ collection_mode: 'CUSTOM' });
+    expect((await built({ ...mongo, collection_mode: 'AUTO', excluded_collections: ['users'] })).config).toMatchObject({ collection_mode: 'AUTO', excluded_collections: ['users'] });
+    resolve.mockResolvedValue({ id: ENTRY, name: 'Analytics', config: {} });
+    expect((await parseConnectorInput({ kind: 'MONGODB', name: 'Other', environment: 'STAGING', env_entry_id: ENTRY, config: { ...mongo, collections: [] } })).config).toMatchObject({ collection_mode: 'CUSTOM' });
+  });
+
+  it('refuses a protected collection, and changes on automatic collections', async () => {
+    const input = (config: Record<string, unknown>) => parseConnectorInput({ kind: 'MONGODB', name: 'Staging database', environment: 'STAGING', env_entry_id: 'staging', config });
+    expect(await refusal(input({ ...mongo, collections: ['pods', 'otpchallenges'] }))).toEqual(['config.collections: "otpchallenges" cannot be allowed, because sign-in data is always protected.']);
+    expect(await refusal(input({ ...mongo, collection_mode: 'AUTO', access_mode: 'READ_WRITE' }))).toEqual(['config.access_mode: Automatic collections can only be read. Choose collections to allow changes.']);
+    await expect(input({ ...mongo, collection_mode: 'CUSTOM', access_mode: 'READ_WRITE' })).resolves.toBeTruthy();
+  });
+
   it('moves the older `server` id onto this server’s own database', async () => {
     const data = await parseConnectorInput({ kind: 'MONGODB', name: 'Duncit DB', environment: 'PRODUCTION', env_entry_id: 'server', config: mongo });
     expect(data).toMatchObject({ env_entry_id: 'staging', environment: 'STAGING' });

@@ -13,6 +13,7 @@ import { collectionOf, qdrant, qdrantUrl } from '../index/qdrant.client';
 import { IntelMediaModel } from '../media/intelMedia.model';
 import { intelModels } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
+import { DRIVERS } from '../sync/intel.drivers';
 import { IntelSyncRunModel } from '../sync/intelSyncRun.model';
 
 /**
@@ -31,12 +32,14 @@ export interface SourceCard {
 }
 
 /** One source's state from its connectors. Pure, so the rules are unit-tested. */
-export function stateOf(connectors: Pick<IIntelConnector, 'enabled' | 'status' | 'last_success_at'>[], allowed: boolean): SourceState {
+export function stateOf(connectors: Array<Pick<IIntelConnector, 'enabled' | 'status' | 'last_success_at'> & { needs_setup?: boolean }>, allowed: boolean): SourceState {
   if (!allowed) return 'RESTRICTED';
   const enabled = connectors.filter((c) => c.enabled);
   if (enabled.length === 0) return 'DISCONNECTED';
   if (enabled.some((c) => c.status === 'SYNCING')) return 'SYNCING';
   if (enabled.some((c) => c.status === 'ERROR')) return 'ERROR';
+  // Connected, but there is nothing the assistant may read: saying "Connected" would hide why it cannot answer.
+  if (enabled.every((c) => c.needs_setup)) return 'SETUP_NEEDED';
   return enabled.some((c) => c.status === 'OK' || c.last_success_at) ? 'CONNECTED' : 'DISCONNECTED';
 }
 
@@ -84,13 +87,13 @@ export async function sourceCards(actor: IntelActor): Promise<SourceCard[]> {
   const settings = await intelSettingsService.get();
   const policy = intelSettingsService.policyFor(settings, actor.level);
   await ensureBuiltinConnectors();
-  const connectors = await IntelConnectorModel.find({}, { kind: 1, enabled: 1, status: 1, last_success_at: 1, last_sync_at: 1, indexed_count: 1, tools: 1, env_entry_id: 1 }).lean();
+  const connectors = await IntelConnectorModel.find({}, { kind: 1, enabled: 1, status: 1, last_success_at: 1, last_sync_at: 1, indexed_count: 1, tools: 1, env_entry_id: 1, config: 1 }).lean();
   const cards: SourceCard[] = INTEL_CONNECTOR_KINDS.map((kind) => {
     const list = connectors.filter((c) => c.kind === kind);
     const allowed = policy.sources.includes(kind as IntelSource);
     return {
       source: kind,
-      state: stateOf(list, allowed),
+      state: stateOf(list.map((c) => ({ ...c, needs_setup: Boolean(DRIVERS[kind].setup(c)) })), allowed),
       connectors: list.filter((c) => c.enabled).length,
       indexed: kind === 'MCP' ? mcpToolCount(list) : list.reduce((n, c) => n + c.indexed_count, 0),
       last_sync_at: latest(list.map((c) => c.last_sync_at)),

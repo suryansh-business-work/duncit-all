@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { INTEL_LIMITS, SENSITIVE_FIELD_PATTERN } from '../../intel.constants';
+import { isSensitiveField } from './mongo.protected';
 
 /**
  * The safety rules for live database access. Pure functions, so every rule is
@@ -7,8 +8,8 @@ import { INTEL_LIMITS, SENSITIVE_FIELD_PATTERN } from '../../intel.constants';
  * stripped from anything returned to the model or shown on screen.
  */
 
-/** Operators that run code or write, refused anywhere in a filter or pipeline. */
-const FORBIDDEN_KEYS = new Set(['$where', '$function', '$accumulator', '$out', '$merge']);
+/** Operators that run code, write, or turn field names into values (which would carry a protected field past redaction); refused anywhere in a query. */
+const FORBIDDEN_KEYS = new Set(['$where', '$function', '$accumulator', '$out', '$merge', '$objectToArray', '$getField']);
 const READ_STAGES = new Set(['$match', '$group', '$project', '$sort', '$limit', '$skip', '$count', '$unwind', '$addFields', '$set', '$unset', '$sortByCount', '$facet', '$bucket', '$lookup', '$replaceRoot']);
 export const WRITE_OPERATIONS = ['insertOne', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany'] as const;
 export type WriteOperation = (typeof WRITE_OPERATIONS)[number];
@@ -38,26 +39,69 @@ export function assertNoForbidden(value: unknown, path = ''): void {
   }
 }
 
+/** `bank_account.ifsc`, `$bank_account.ifsc`, `$$ROOT.pan_number`: the segments of a field path. */
+const segmentsOf = (path: string): string[] => path.replace(/^\$+/, '').split('.');
+
+function assertFieldAllowed(path: string): void {
+  const field = segmentsOf(path).find(isSensitiveField);
+  if (field) throw new UnsafeQueryError(`The field "${field}" is protected and cannot be used in a query.`);
+}
+
+/** $lookup keys whose plain string is a field name rather than a value. */
+const FIELD_NAME_KEYS = new Set(['localField', 'foreignField']);
+
+/**
+ * Refuses a protected field anywhere in a query. Results are redacted by field
+ * name, so without this a query could rename a protected field, group by it, or
+ * test its value one filter at a time.
+ */
+export function assertNoSensitiveFields(value: unknown, key = ''): void {
+  if (typeof value === 'string') {
+    if (value.startsWith('$') || FIELD_NAME_KEYS.has(key)) assertFieldAllowed(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) assertNoSensitiveFields(item);
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  for (const [name, inner] of Object.entries(value)) {
+    if (!name.startsWith('$')) assertFieldAllowed(name);
+    assertNoSensitiveFields(inner, name);
+  }
+}
+
 /** Extended JSON from the model (`{"$oid": …}`, `{"$date": …}`) into BSON values. */
 export function fromExtendedJson<T>(value: unknown): T {
   return mongoose.mongo.BSON.EJSON.deserialize((value ?? {}) as Record<string, unknown>, { relaxed: true }) as T;
 }
 
-/** A read-only pipeline over permitted collections, capped in size. */
-export function sanitizePipeline(pipeline: unknown, permitted: readonly string[], limit: number): Record<string, unknown>[] {
+type MayRead = (collection: string) => boolean;
+
+function assertLookup(lookup: { from?: unknown; pipeline?: unknown } | undefined, mayRead: MayRead): void {
+  if (typeof lookup?.from !== 'string' || !mayRead(lookup.from)) throw new UnsafeQueryError('$lookup may only read permitted collections');
+  if (lookup.pipeline !== undefined) assertStages(lookup.pipeline, mayRead);
+}
+
+/** Every stage of a pipeline, and of the pipelines inside its $lookup and $facet stages. */
+function assertStages(pipeline: unknown, mayRead: MayRead): asserts pipeline is Record<string, unknown>[] {
   if (!Array.isArray(pipeline)) throw new UnsafeQueryError('pipeline must be an array of stages');
   if (pipeline.length > 20) throw new UnsafeQueryError('A pipeline can have at most 20 stages');
-  assertNoForbidden(pipeline);
-  for (const stage of pipeline) {
-    const keys = Object.keys((stage ?? {}) as object);
+  for (const stage of pipeline as Record<string, unknown>[]) {
+    const keys = Object.keys(stage ?? {});
     const name = keys[0];
     if (keys.length !== 1 || !name || !READ_STAGES.has(name)) throw new UnsafeQueryError(`Stage ${name ?? '(empty)'} is not allowed in a read`);
-    if (name === '$lookup') {
-      const from = (stage as { $lookup?: { from?: string } }).$lookup?.from;
-      if (!from || !permitted.includes(from)) throw new UnsafeQueryError(`$lookup may only read permitted collections`);
-    }
+    if (name === '$lookup') assertLookup(stage.$lookup as { from?: unknown; pipeline?: unknown } | undefined, mayRead);
+    if (name === '$facet') for (const inner of Object.values((stage.$facet ?? {}) as object)) assertStages(inner, mayRead);
   }
-  return [...(pipeline as Record<string, unknown>[]), { $limit: Math.min(limit, INTEL_LIMITS.maxQueryRows) }];
+}
+
+/** A read-only pipeline over the collections `mayRead` accepts, capped in size. */
+export function sanitizePipeline(pipeline: unknown, mayRead: MayRead, limit: number): Record<string, unknown>[] {
+  assertNoForbidden(pipeline);
+  assertNoSensitiveFields(pipeline);
+  assertStages(pipeline, mayRead);
+  return [...pipeline, { $limit: Math.min(limit, INTEL_LIMITS.maxQueryRows) }];
 }
 
 export function assertWriteShape(operation: string, filter: unknown, payload: unknown): asserts operation is WriteOperation {
@@ -78,7 +122,20 @@ export function assertWriteShape(operation: string, filter: unknown, payload: un
   }
 }
 
-/** JSON-safe copy with credential-like fields removed at any depth. */
+/** Secrets written into ordinary text (a note, a settings value): connection strings, private keys, API keys and tokens. */
+const SECRET_TEXT: ReadonlyArray<{ pattern: RegExp; replace: string }> = [
+  { pattern: /(:\/\/)[^\s/:@]{1,256}:[^\s/@]{1,256}@/g, replace: '$1[redacted]@' },
+  { pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g, replace: '[redacted]' },
+  { pattern: /\b(?:sk|pk|rk)[-_][\w-]{16,}/g, replace: '[redacted]' },
+  { pattern: /\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+/g, replace: '[redacted]' },
+];
+
+const safeText = (text: string): string => {
+  const masked = SECRET_TEXT.reduce((out, { pattern, replace }) => out.replaceAll(pattern, replace), text);
+  return masked.length > 2000 ? `${masked.slice(0, 2000)}…` : masked;
+};
+
+/** JSON-safe copy with credential, bank and identity fields removed at any depth, and secrets masked in text. */
 export function redact(value: unknown, depth = 0): unknown {
   if (depth > 12) return '[nested]';
   if (value instanceof Date) return value.toISOString();
@@ -87,12 +144,11 @@ export function redact(value: unknown, depth = 0): unknown {
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
     for (const [key, inner] of Object.entries(value)) {
-      out[key] = SENSITIVE_FIELD_PATTERN.test(key) ? '[redacted]' : redact(inner, depth + 1);
+      out[key] = SENSITIVE_FIELD_PATTERN.test(key) || isSensitiveField(key) ? '[redacted]' : redact(inner, depth + 1);
     }
     return out;
   }
-  if (typeof value === 'string' && value.length > 2000) return `${value.slice(0, 2000)}…`;
-  return value;
+  return typeof value === 'string' ? safeText(value) : value;
 }
 
 /** Applies a simple update ($set/$unset/$inc) to a copy, for the approval's before/after preview. */

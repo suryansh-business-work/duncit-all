@@ -18,3 +18,16 @@ export async function inSequence<T, R>(items: readonly T[], work: (item: T, inde
   await runFrom(0);
   return results;
 }
+
+/**
+ * The same, for work that may have to stop: each item's work answers whether to
+ * carry on, and the items after the first "no" are left alone. Resolves to
+ * whether every item was reached.
+ */
+export async function inSequenceWhile<T>(items: readonly T[], work: (item: T, index: number) => Promise<boolean>): Promise<boolean> {
+  const runFrom = async (index: number): Promise<boolean> => {
+    if (index === items.length) return true;
+    return (await work(items[index], index)) && runFrom(index + 1);
+  };
+  return runFrom(0);
+}

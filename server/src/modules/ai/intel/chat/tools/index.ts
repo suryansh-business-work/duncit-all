@@ -2,11 +2,11 @@ import type { ChatToolDef } from '@services/openai/openai.stream';
 import type { TurnContext } from '../intel.context';
 import { failed, type IntelTool, type ToolOutcome } from './intel.tool.types';
 import { mcpCallTool, mcpListTool } from './mcp.tool';
-import { listConnectorsTool, mongoQueryTool, mongoWriteTool } from './mongo.tool';
+import { listConnectorsTool, mongoCollectionsTool, mongoQueryTool, mongoWriteTool } from './mongo.tool';
 import { searchTool } from './search.tool';
 
 /** Every tool the Intel assistant knows. A turn is offered only the ones its context allows. */
-export const INTEL_TOOLS: readonly IntelTool[] = [searchTool, listConnectorsTool, mongoQueryTool, mongoWriteTool, mcpListTool, mcpCallTool];
+export const INTEL_TOOLS: readonly IntelTool[] = [searchTool, listConnectorsTool, mongoCollectionsTool, mongoQueryTool, mongoWriteTool, mcpListTool, mcpCallTool];
 
 export const toolDefinitions = (ctx: TurnContext): ChatToolDef[] => INTEL_TOOLS.filter((t) => t.available(ctx)).map((t) => t.def);
 

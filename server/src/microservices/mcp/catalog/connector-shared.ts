@@ -269,6 +269,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:intelMongoCollections',
       'QUERY:intelSettings',
       'QUERY:intelSlackChannels',
+      'QUERY:intelSyncProgress',
       'QUERY:intelSyncRuns',
       'QUERY:intelUsage',
       // What Settings offers as models: the ones Tech switched on.

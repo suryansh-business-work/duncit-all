@@ -95,9 +95,19 @@ describe('intelDatabaseInfo', () => {
       connector_id: ID,
       database: 'duncit-lite',
       error: '',
+      permitted: 1,
+      protected: 0,
       storage: { collections: 16, documents: 123, avgDocumentBytes: 512, dataBytes: 62_976, storageBytes: 40_960, indexes: 31, indexBytes: 126_976, totalBytes: 167_936 },
     });
     expect(Date.parse(info.collected_at)).not.toBeNaN();
+  });
+
+  it('counts what Intel may read and what is always protected, as the collections are now', async () => {
+    connect({ config: { database: 'duncit-lite', collection_mode: 'AUTO', excluded_collections: ['drafts'] } });
+    listCollections.mockResolvedValue(['pods', 'users', 'drafts', 'payments', 'otpchallenges', 'brand_new'].map((name) => ({ name })));
+    expect(await intelDatabaseInfo(null, { id: ID }, admin)).toMatchObject({ permitted: 3, protected: 2 });
+    const page = await intelDatabaseCollectionsTable(null, { id: ID, query: { page_size: 50 } }, admin);
+    expect(Object.fromEntries(page.rows.map((r) => [r.name, r.protected_reason ?? r.permitted]))).toEqual({ pods: true, users: true, brand_new: true, drafts: false, payments: 'PAYMENT', otpchallenges: 'SIGN_IN' });
   });
 
   it('says which database the user cannot read, without repeating the refused command', async () => {
@@ -147,9 +157,9 @@ describe('intelDatabaseCollectionsTable', () => {
     expect(listCollections).toHaveBeenCalledWith({ type: 'collection' }, { nameOnly: true });
     expect(page.total).toBe(3);
     expect(page.rows).toEqual([
-      { name: 'users', documents: 90, dataBytes: 900_000, storageBytes: 450_000, indexBytes: 20_000, indexes: 1, avgDocumentBytes: 10_000, permitted: false },
-      { name: 'pods', documents: 1200, dataBytes: 600_000, storageBytes: 300_000, indexBytes: 150_000, indexes: 3, avgDocumentBytes: 500, permitted: true },
-      { name: 'drafts', documents: 0, dataBytes: 0, storageBytes: 0, indexBytes: 0, indexes: 0, avgDocumentBytes: 0, permitted: false },
+      { name: 'users', documents: 90, dataBytes: 900_000, storageBytes: 450_000, indexBytes: 20_000, indexes: 1, avgDocumentBytes: 10_000, permitted: false, protected_reason: null },
+      { name: 'pods', documents: 1200, dataBytes: 600_000, storageBytes: 300_000, indexBytes: 150_000, indexes: 3, avgDocumentBytes: 500, permitted: true, protected_reason: null },
+      { name: 'drafts', documents: 0, dataBytes: 0, storageBytes: 0, indexBytes: 0, indexes: 0, avgDocumentBytes: 0, permitted: false, protected_reason: null },
     ]);
   });
 

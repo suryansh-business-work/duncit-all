@@ -1,11 +1,13 @@
 import mongoose, { type Connection } from 'mongoose';
 import { logs } from '@observability/log';
+import { inSequenceWhile } from '@utils/in-sequence';
 import { INTEL_LIMITS } from '../../intel.constants';
 import { builtinDatabaseEnvironment } from '../intel.builtin';
 import type { ResolvedEntry } from '../intel.credentials';
-import type { ConnectorDriver, SyncContext, TestResult } from '../intel.driver';
+import type { ConnectorDriver, EmittedDocument, SyncContext, TestResult } from '../intel.driver';
 import type { IIntelConnector } from '../intelConnector.model';
-import { assertNoForbidden, assertWriteShape, describeShape, fromExtendedJson, previewUpdate, redact, sanitizePipeline, UnsafeQueryError, type WriteOperation } from './mongo.safety';
+import { assertReadable, assertWritable, chosenCollections, collectionMode, isPermitted, NO_COLLECTIONS, noCollections } from './mongo.permissions';
+import { assertNoForbidden, assertNoSensitiveFields, assertWriteShape, describeShape, fromExtendedJson, previewUpdate, redact, sanitizePipeline, UnsafeQueryError, type WriteOperation } from './mongo.safety';
 
 /**
  * MongoDB connections for Intel. Each built-in database (production, staging)
@@ -17,6 +19,16 @@ import { assertNoForbidden, assertWriteShape, describeShape, fromExtendedJson, p
 
 const IDLE_MS = 10 * 60_000;
 const QUERY_MS = 10_000;
+/** The newest documents a collection's shape is read from. */
+const SHAPE_SAMPLE = 20;
+
+/** Two significant digits: a busy collection's schema is not indexed again for every document it gains. */
+export function roundedCount(count: number): number {
+  if (count < 100) return count;
+  const step = 10 ** (Math.floor(Math.log10(count)) - 1);
+  return Math.round(count / step) * step;
+}
+
 const pools = new Map<string, { conn: Connection; uri: string; used: number }>();
 
 setInterval(() => {
@@ -55,19 +67,20 @@ export async function dbFor(connector: IIntelConnector, entry: ResolvedEntry) {
   return db;
 }
 
-export const permittedCollections = (connector: IIntelConnector): string[] => (connector.config.collections as string[] | undefined) ?? [];
 const accessMode = (connector: IIntelConnector) => String(connector.config.access_mode ?? 'READ_ONLY');
 export const canRead = (connector: IIntelConnector) => accessMode(connector) !== 'WRITE_ONLY';
 export const canWrite = (connector: IIntelConnector) => accessMode(connector) !== 'READ_ONLY';
-
-function assertPermitted(connector: IIntelConnector, collection: string) {
-  if (!permittedCollections(connector).includes(collection)) throw new UnsafeQueryError(`Collection "${collection}" is not permitted on ${connector.name}.`);
-}
 
 export async function listCollections(connector: IIntelConnector, entry: ResolvedEntry): Promise<string[]> {
   const db = await dbFor(connector, entry);
   const rows = await db.listCollections({}, { nameOnly: true }).toArray();
   return rows.map((r) => r.name).filter((n) => !n.startsWith('system.')).sort((a, b) => a.localeCompare(b));
+}
+
+/** The collections of the database this connector lets Intel read, as they are now. */
+export async function permittedCollections(connector: IIntelConnector, entry: ResolvedEntry): Promise<string[]> {
+  const names = await listCollections(connector, entry);
+  return names.filter((name) => isPermitted(connector, name));
 }
 
 export interface ReadRequest {
@@ -82,16 +95,19 @@ export interface ReadRequest {
 
 export async function readQuery(connector: IIntelConnector, entry: ResolvedEntry, req: ReadRequest): Promise<{ rows: unknown[]; count?: number }> {
   if (!canRead(connector)) throw new UnsafeQueryError(`${connector.name} is write-only.`);
-  assertPermitted(connector, req.collection);
+  assertReadable(connector, req.collection);
   const db = await dbFor(connector, entry);
   const coll = db.collection(req.collection);
   const limit = Math.min(Math.max(req.limit ?? 20, 1), INTEL_LIMITS.maxQueryRows);
   if (req.operation === 'aggregate') {
-    const pipeline = sanitizePipeline(fromExtendedJson(req.pipeline ?? []), permittedCollections(connector), limit);
+    const pipeline = sanitizePipeline(fromExtendedJson(req.pipeline ?? []), (name) => isPermitted(connector, name), limit);
     const rows = await coll.aggregate(pipeline, { maxTimeMS: QUERY_MS, allowDiskUse: false }).toArray();
     return { rows: rows.map((r) => redact(r)) };
   }
-  assertNoForbidden(req.filter);
+  for (const part of [req.filter, req.projection, req.sort]) {
+    assertNoForbidden(part);
+    assertNoSensitiveFields(part);
+  }
   const filter = fromExtendedJson<Record<string, unknown>>(req.filter ?? {});
   if (req.operation === 'count') return { rows: [], count: await coll.countDocuments(filter, { maxTimeMS: QUERY_MS }) };
   const rows = await coll
@@ -112,8 +128,9 @@ export interface WriteRequest {
 /** What an approver sees: how many documents match, a few of them, and the result of the change where it can be computed. */
 export async function previewWrite(connector: IIntelConnector, entry: ResolvedEntry, req: WriteRequest) {
   if (!canWrite(connector)) throw new UnsafeQueryError(`${connector.name} is read-only.`);
-  assertPermitted(connector, req.collection);
+  assertWritable(connector, req.collection);
   assertWriteShape(req.operation, req.filter, req.payload);
+  assertNoSensitiveFields(req.filter);
   if (req.operation === 'insertOne') return { matched: 0, before: [], after: [redact(req.payload)] };
   const db = await dbFor(connector, entry);
   const coll = db.collection(req.collection);
@@ -128,8 +145,9 @@ export async function previewWrite(connector: IIntelConnector, entry: ResolvedEn
 /** Runs an approved write. Called ONLY by the approval service after its compare-and-set. */
 export async function executeWrite(connector: IIntelConnector, entry: ResolvedEntry, req: WriteRequest) {
   if (!canWrite(connector)) throw new UnsafeQueryError(`${connector.name} is read-only.`);
-  assertPermitted(connector, req.collection);
+  assertWritable(connector, req.collection);
   assertWriteShape(req.operation, req.filter, req.payload);
+  assertNoSensitiveFields(req.filter);
   const coll = (await dbFor(connector, entry)).collection(req.collection);
   const filter = fromExtendedJson<Record<string, unknown>>(req.filter ?? {});
   const payload = fromExtendedJson<Record<string, unknown>>(req.payload ?? {});
@@ -150,38 +168,65 @@ export async function executeWrite(connector: IIntelConnector, entry: ResolvedEn
   }
 }
 
+/** What the model is told about one collection: its fields and their types, never a value. */
+function schemaDocument(ctx: SyncContext, name: string, size: number, samples: Record<string, unknown>[]): EmittedDocument {
+  const fields = describeShape(samples);
+  const database = databaseName(ctx.connector, ctx.entry) || '(default)';
+  const text = [
+    `MongoDB collection "${name}" in ${ctx.connector.environment.toLowerCase()} database ${database} on connection "${ctx.connector.name}".`,
+    `About ${size} documents. Query it live with mongo_query (connector ${String(ctx.connector._id)}).`,
+    'Fields:',
+    ...fields.map((f) => `- ${f.path}: ${f.types.join(' | ')}`),
+  ].join('\n');
+  return { external_id: `collection:${name}`, title: `${ctx.connector.name} · ${name} (schema)`, text, metadata: { collection: name, count: size } };
+}
+
 export const mongoDriver: ConnectorDriver = {
+  setup: (connector) => (noCollections(connector) ? NO_COLLECTIONS : ''),
+
   async test(connector, entry): Promise<TestResult> {
     try {
       const names = await listCollections(connector, entry);
-      const permitted = permittedCollections(connector);
-      const missing = permitted.filter((p) => !names.includes(p));
+      const permitted = names.filter((name) => isPermitted(connector, name));
+      const missing = collectionMode(connector) === 'CUSTOM' ? chosenCollections(connector).filter((name) => !names.includes(name)) : [];
       return {
         ok: missing.length === 0,
         message: missing.length ? `Connected, but ${missing.length} permitted collection(s) do not exist.` : `Connected to ${databaseName(connector, entry) || 'the default database'}.`,
-        details: [`${names.length} collection(s) found`, ...missing.map((m) => `Missing: ${m}`)],
+        details: [`${names.length} collection(s) found, ${permitted.length} readable by Intel`, ...missing.map((m) => `Missing: ${m}`)],
       };
     } catch (error) {
       return { ok: false, message: error instanceof Error ? error.message : 'Connection failed', details: [] };
     }
   },
 
-  /** Indexes each permitted collection's shape (fields, types, size) so the model knows what it can query live. */
+  /**
+   * Indexes each permitted collection's shape (fields, types, size) so the model
+   * knows what it can query live. Between full runs only new collections and
+   * ones whose size changed are read again.
+   */
   async sync(ctx: SyncContext) {
     const db = await dbFor(ctx.connector, ctx.entry);
-    for (const name of permittedCollections(ctx.connector)) {
+    const names = await permittedCollections(ctx.connector, ctx.entry);
+    const before = ctx.mode === 'INCREMENTAL' ? (ctx.cursor.sizes as Record<string, number> | undefined) ?? {} : {};
+    const sizes: Record<string, number> = {};
+    const finished = await inSequenceWhile(names, async (name, index) => {
+      ctx.progress.set(index / names.length, name);
       const coll = db.collection(name);
-      const [count, samples] = await Promise.all([coll.estimatedDocumentCount(), coll.aggregate([{ $sample: { size: 20 } }], { maxTimeMS: QUERY_MS }).toArray()]);
-      const fields = describeShape(samples as Record<string, unknown>[]);
-      const text = [
-        `MongoDB collection "${name}" in ${ctx.connector.environment.toLowerCase()} database ${databaseName(ctx.connector, ctx.entry) || '(default)'} on connection "${ctx.connector.name}".`,
-        `About ${count} documents. Query it live with mongo_query (connector ${String(ctx.connector._id)}).`,
-        'Fields:',
-        ...fields.map((f) => `- ${f.path}: ${f.types.join(' | ')}`),
-      ].join('\n');
-      const go = await ctx.emit({ external_id: `collection:${name}`, title: `${ctx.connector.name} · ${name} (schema)`, text, metadata: { collection: name, count } });
-      if (!go) return;
-      ctx.log(`Indexed schema of ${name} (${fields.length} fields)`);
-    }
+      const size = roundedCount(await coll.estimatedDocumentCount());
+      if (before[name] === size) {
+        ctx.unchanged();
+        sizes[name] = size;
+        return true;
+      }
+      const samples = await coll.find({}, { maxTimeMS: QUERY_MS }).sort({ _id: -1 }).limit(SHAPE_SAMPLE).toArray();
+      const failed = ctx.stats.failed;
+      const go = await ctx.emit(schemaDocument(ctx, name, size, samples as Record<string, unknown>[]));
+      // One that failed to index is not remembered as read, so the next run tries it again.
+      if (ctx.stats.failed === failed) sizes[name] = size;
+      return go;
+    });
+    if (!finished) return;
+    ctx.cursor.sizes = sizes;
+    ctx.log(`${names.length} collection(s) readable`);
   },
 };

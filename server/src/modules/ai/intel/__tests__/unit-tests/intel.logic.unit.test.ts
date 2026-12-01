@@ -31,6 +31,13 @@ describe('stateOf (source cards)', () => {
     expect(stateOf([c('OK'), c('ERROR')], true)).toBe('ERROR');
     expect(stateOf([c('IDLE', true, new Date())], true)).toBe('CONNECTED');
   });
+  it('is SETUP_NEEDED, not CONNECTED, while nothing may be read from any of them', () => {
+    const waiting = { status: 'OK', enabled: true, last_success_at: new Date(), needs_setup: true } as never;
+    expect(stateOf([waiting, waiting], true)).toBe('SETUP_NEEDED');
+    expect(stateOf([waiting, c('OK')], true)).toBe('CONNECTED');
+    expect(stateOf([waiting, c('ERROR')], true)).toBe('ERROR');
+    expect(stateOf([waiting], false)).toBe('RESTRICTED');
+  });
 });
 
 describe('usedCitations', () => {
@@ -120,7 +127,7 @@ describe('connector validation', () => {
   it('refuses system collections and malformed GitHub repositories', async () => {
     await expect(validate(CONFIG_SCHEMAS.MONGODB, { collections: ['system.users'] })).rejects.toThrow('Validation failed');
     await expect(validate(CONFIG_SCHEMAS.GITHUB, { repos: [{ owner: 'a/b', repo: 'x', branch: 'main' }] })).rejects.toThrow('Validation failed');
-    await expect(validate(CONFIG_SCHEMAS.MONGODB, {})).resolves.toEqual({ database: '', collections: [], access_mode: 'READ_ONLY' });
+    await expect(validate(CONFIG_SCHEMAS.MONGODB, {})).resolves.toEqual({ database: '', collections: [], excluded_collections: [], access_mode: 'READ_ONLY' });
   });
   it('stores BOTH-environment sources in the shared scope', () => {
     expect(scopeOf('BOTH')).toBe('SHARED');

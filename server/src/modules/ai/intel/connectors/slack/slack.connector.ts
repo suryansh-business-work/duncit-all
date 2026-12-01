@@ -90,7 +90,11 @@ async function history(entry: ResolvedEntry, channel: string, oldest: string): P
   return out.sort((a, b) => Number(a.ts) - Number(b.ts));
 }
 
+const channelsOf = (config: Record<string, unknown>): Array<{ id: string; name: string }> => (config.channels as Array<{ id: string; name: string }> | undefined) ?? [];
+
 export const slackDriver: ConnectorDriver = {
+  setup: (connector) => (channelsOf(connector.config).length === 0 ? 'No channel is chosen yet, so nothing can be read from this workspace. An Intel admin can choose them in Settings › Slack Connector › Edit.' : ''),
+
   async test(_connector, entry): Promise<TestResult> {
     try {
       const auth = await slack<{ team?: string; url?: string; user?: string }>(entry, 'auth.test');
@@ -105,17 +109,21 @@ export const slackDriver: ConnectorDriver = {
     const auth = await slack<{ url?: string }>(entry, 'auth.test');
     const teamUrl = auth.url ?? 'https://slack.com';
     const name = userNamer(entry);
-    const cfg = connector.config as { channels?: Array<{ id: string; name: string }>; include_threads?: boolean; index_attachments?: boolean; history_days?: number };
+    const cfg = connector.config as { include_threads?: boolean; index_attachments?: boolean; history_days?: number };
     const floor = String(Math.floor(Date.now() / 1000) - (cfg.history_days ?? 90) * 86_400);
     const positions = (ctx.cursor.channels as Record<string, string> | undefined) ?? {};
-    for (const channel of cfg.channels ?? []) {
+    const channels = channelsOf(connector.config);
+    for (const [channelIndex, channel] of channels.entries()) {
+      const progress = ctx.progress.part(channelIndex, channels.length);
+      progress.set(0, `#${channel.name}`);
       // Incremental runs re-read from the start of the last seen day, so a day
       // document is always rebuilt whole rather than replaced by its newest messages.
       const seen = positions[channel.id];
       const oldest = ctx.mode === 'INCREMENTAL' && seen ? String(Date.parse(`${dayOf(seen)}T00:00:00Z`) / 1000) : floor;
       const messages = await history(entry, channel.id, oldest);
       const days = new Map<string, SlackMessage[]>();
-      for (const m of messages) {
+      for (const [index, m] of messages.entries()) {
+        progress.set(index / messages.length);
         if (cfg.include_threads !== false && (m.reply_count ?? 0) > 0) {
           const replies = await slack<{ messages: SlackMessage[] }>(entry, 'conversations.replies', { channel: channel.id, ts: m.ts, limit: '200' });
           const text = await render(replies.messages, name, Boolean(cfg.index_attachments));

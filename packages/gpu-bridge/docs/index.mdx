@@ -1,0 +1,137 @@
+---
+name: '@duncit/gpu-bridge'
+summary: 'Runs beside ComfyUI on a marketer’s own computer and renders the clips Duncit Video Generation asks for. Calls out only; opens no port.'
+category: 'platform'
+zeroDeps: true
+frameworkFree: true
+consumers:
+  - 'portals/marketing'
+exports:
+  - 'duncit-gpu-bridge'
+---
+
+## Why this exists
+
+Video Generation renders on the marketer’s own graphics card, but a web page cannot safely reach a
+program on the computer it is open on. A page on `https://marketing.duncit.com` that calls
+`http://127.0.0.1:8188` needs a browser permission, works in some browsers only, and needs ComfyUI
+started with `--enable-cors-header`, which switches ComfyUI’s own origin check **off**: with `*`, any
+website the person opens could use their GPU.
+
+So the browser never calls localhost. This bridge runs on that computer and calls **out** to Duncit
+over HTTPS: it says what the computer is, is handed a clip, renders it with ComfyUI on loopback, and
+sends the file back. There is no port to open, no CORS, no mixed content and no tunnel.
+
+It has no runtime dependency, so `npx` starts it from one small file.
+
+## Use it
+
+A marketer copies the command Video Generation shows them, with a code that works once:
+
+```
+npx --yes https://marketing.duncit.com/gpu-bridge/duncit-gpu-bridge-1.0.0.tgz start --code ABCDEFGHJK --server https://server.duncit.com
+```
+
+After that, `start` alone carries on as the same computer. Needs Node.js 22.4 or newer.
+
+| Command | What it does |
+| --- | --- |
+| `start [--code] [--server] [--name] [--comfy]` | Pair the first time, then render until Ctrl+C. |
+| `status` | What this computer is paired as, and whether it is in the middle of a clip. Makes no call. |
+| `doctor` | Node, ComfyUI, the card, free memory, models, the pairing: each with its fix. |
+| `unpair` | Remove this computer from Video Generation and forget its pairing here. |
+| `mcp` | Be an MCP server on standard input and output, for Claude Desktop, Claude Code or Cursor. |
+
+ComfyUI is looked for on 8188 and 8000 to 8009, or where `--comfy` / `DUNCIT_COMFY_URL` says. An
+address that is not loopback is refused.
+
+What it says is in the Localization console under `gpuBridge.*` and is asked for once as it starts, in
+the computer’s language or the one `DUNCIT_LOCALE` names. `src/generated/copy.ts` is used when the
+server cannot be asked; after changing `packages/i18n/src/bundles/gpu-bridge.ts`, run
+`node packages/gpu-bridge/scripts/copy.mjs`. A test holds the two equal.
+
+## When ComfyUI cannot save a video
+
+Windows' Smart App Control can block the library ComfyUI writes MP4 with. The clip renders and its last
+step fails. The bridge then runs the same graph to its frames (which ComfyUI still has, unless it was
+started with `--cache-none`) and makes the MP4 with `ffmpeg` on this computer; later clips go straight
+that way until the bridge is started again. Without `ffmpeg` the clip fails with what to install. Clips
+made this way have no sound.
+
+## Use it from a chat client
+
+```json
+{
+  "mcpServers": {
+    "duncit-gpu": {
+      "command": "npx",
+      "args": ["--yes", "https://marketing.duncit.com/gpu-bridge/duncit-gpu-bridge-1.0.0.tgz", "mcp"]
+    }
+  }
+}
+```
+
+| Tool | What it does |
+| --- | --- |
+| `comfy_status` | The computer, its ComfyUI, its queue, model files, and which allowed nodes are installed. |
+| `comfy_run_workflow` | Render one clip. The same handler, and the same refusals, as a job from the portal. |
+| `comfy_cancel_run` | Stop one run. Other runs are left alone. |
+
+## The protocol
+
+The server side is `server/src/modules/ai/videoGen/bridge.router.ts`. A job arrives as an MCP
+`tools/call` for `comfy_run_workflow`.
+
+| Answer | What the bridge does |
+| --- | --- |
+| 401 | The computer was removed. Stop the render, forget the pairing, ask for a new code. |
+| 410 | The job is not this computer’s any more. Stop following it; a run that is rendering is left to finish, because the server may hand the same run over again. |
+| 408, 425, 429, 5xx, or no answer | Try again, waiting twice as long each time up to 30 s, with jitter. |
+
+## What it will not do
+
+- **Run any other node.** `src/allowlist.ts` lists the node classes `workflow.build.ts` emits; a test
+  keeps the two equal. Anything else is refused before ComfyUI is asked.
+- **Write anywhere else.** The one `SaveVideo` must save to `duncit/<run_id>`, exactly.
+- **Render a run twice.** `run_id` is ComfyUI’s own `prompt_id`. `/queue` is asked before `/history`,
+  so a run that finishes in between is found in one of them, and only a run found in neither is
+  handed over.
+- **Fill the memory.** A clip is not handed over until the floor the job names is free (4 GB by
+  default); it waits as `WAITING_MEMORY`.
+- **Send the secret anywhere but Duncit.** A redirect is an error, and the one-time upload link gets
+  the file and nothing else.
+
+## What survives what
+
+The clip in hand is in `journal.json`, written before each step.
+
+| What happens | What the bridge does next |
+| --- | --- |
+| This program is closed or the computer restarts | Carries on with the same run. |
+| ComfyUI restarts mid-render | Hands the run over again, three times at most. |
+| The clip was rendered but not sent | Sends it, without rendering it. |
+| An upload landed but its answer was lost | Completes it, without sending it again. |
+| The live socket drops | Goes on by polling, and reconnects for the step count and frames. |
+| The card runs out of memory | Frees it and reports `OUT_OF_MEMORY`; the server asks again, smaller. |
+
+State lives in `%LOCALAPPDATA%\DuncitGpuBridge`, `~/Library/Application Support/DuncitGpuBridge` or
+`~/.local/state/duncit-gpu-bridge`. `DUNCIT_BRIDGE_HOME` moves it.
+
+## No live preview
+
+A command-line program with no component to draw.
+
+## Build and pack
+
+```
+pnpm --filter @duncit/gpu-bridge build
+node packages/gpu-bridge/scripts/pack.mjs portals/marketing/dist/gpu-bridge
+```
+
+The version is part of the file’s name because `npx` keeps what it downloaded by address: a new
+bridge under the old name would never reach anybody who had run it before.
+
+## Tests
+
+`vitest` against a fake ComfyUI and a fake Duncit server on loopback, with a real WebSocket. No GPU,
+no network and no dependency is used, and every wait is shortened through `Timings`.

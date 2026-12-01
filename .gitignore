@@ -20,6 +20,9 @@ generated/
 # ...and the CRM Lead Quality Score rules, generated from the server's rules
 # and diffed by `generate-lead-quality-rules --check` (Shared Gates).
 !portals/crm/src/lib/generated/
+# ...and the words the GPU bridge comes with, generated from its localization
+# bundle: the bridge installs nothing, so it cannot read the bundle itself.
+!packages/gpu-bridge/src/generated/
 _nm/
 
 # astro build cache (only the root .gitignore is used; inner workspaces inherit)

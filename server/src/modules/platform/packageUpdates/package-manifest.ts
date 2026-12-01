@@ -1382,6 +1382,17 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
     ],
   },
   {
+    name: "@duncit/gpu-bridge",
+    path: "packages/gpu-bridge/package.json",
+    private: true,
+    dependencies: [
+      { name: "@types/node", range: "^26.6.3", kind: "devDependencies" },
+      { name: "@vitest/coverage-v8", range: "^4.1.11", kind: "devDependencies" },
+      { name: "typescript", range: "^7.0.2", kind: "devDependencies" },
+      { name: "vitest", range: "^4.1.11", kind: "devDependencies" },
+    ],
+  },
+  {
     name: "@duncit/gql-types",
     path: "packages/gql-types/package.json",
     private: true,

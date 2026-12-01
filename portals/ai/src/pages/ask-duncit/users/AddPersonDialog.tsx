@@ -40,7 +40,7 @@ export default function AddPersonDialog({ onClose, onPick }: Readonly<Props>) {
           isOptionEqualToValue={(a, b) => a.id === b.id}
           noOptionsText={t(ready ? 'ai.askDuncit.users.noMatch' : 'ai.askDuncit.users.typeMore')}
           renderInput={(props) => (
-            <TextField {...props} autoFocus label={t('ai.askDuncit.users.find')} error={Boolean(error)} helperText={t(error ? 'ai.askDuncit.loadFailed' : 'ai.askDuncit.users.findHint')} sx={{ mt: 1 }} />
+            <TextField {...props} label={t('ai.askDuncit.users.find')} error={Boolean(error)} helperText={t(error ? 'ai.askDuncit.loadFailed' : 'ai.askDuncit.users.findHint')} sx={{ mt: 1 }} />
           )}
         />
       </DialogContent>

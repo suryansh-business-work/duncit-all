@@ -71,7 +71,7 @@ describe('LiveHero', () => {
     expect(mweb).toHaveAttribute('href', `${urlConfigs.mwebUrl}/?occasion=new%20year`);
     expect(mweb).toHaveAttribute('target', '_blank');
     expect(mweb).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByRole('link', { name: 'Edit look' })).toHaveAttribute('href', '/occasions/themes/new%20year');
+    expect(screen.getByRole('link', { name: 'Edit look' })).toHaveAttribute('href', '/occasions/app/themes/new%20year');
   });
 
   it('switches the phone between light and dark', () => {
@@ -98,7 +98,7 @@ describe('LiveHero', () => {
   });
 });
 
-const renderTab = (mocks: MockedResponse[]) => renderWithProviders(<LiveTab />, { mocks, initialEntries: ['/occasions'] });
+const renderTab = (mocks: MockedResponse[]) => renderWithProviders(<LiveTab />, { mocks, initialEntries: ['/occasions/app'] });
 
 /** Apply comes on once the form has checked the change, as it does for a person; only then is it pressed. */
 const pressApply = async () => {

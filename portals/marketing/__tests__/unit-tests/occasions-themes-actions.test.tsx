@@ -61,7 +61,7 @@ const renderHarness = (look: OccasionTheme, mocks: MockedResponse[]) =>
     routes: (
       <>
         <Route path="/" element={<Harness look={look} />} />
-        <Route path="/occasions/themes/:key" element={<Landed />} />
+        <Route path="/occasions/app/themes/:key" element={<Landed />} />
       </>
     ),
   });
@@ -149,7 +149,7 @@ describe('useThemeActions', () => {
   it('copies a look under the new name and opens the copy in the editor', async () => {
     renderHarness(diwali, [duplicateOccasionThemeMock('diwali', 'Diwali copy', 'diwali-copy-2')]);
     fireEvent.click(screen.getByRole('button', { name: 'duplicate' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent('/occasions/themes/diwali-copy-2');
+    expect(await screen.findByTestId('landed')).toHaveTextContent('/occasions/app/themes/diwali-copy-2');
     expect(results).toHaveBeenCalledWith(true);
     expect(dialogsMock.notify).toHaveBeenCalledWith('Diwali copy created. You can edit it now.', 'success');
   });

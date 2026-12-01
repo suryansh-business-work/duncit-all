@@ -15,14 +15,14 @@ import OccasionsPage from '../../src/pages/occasions-page';
 const TABS = ['tab-live', 'tab-themes', 'tab-schedule', 'tab-app-icons', 'tab-store'];
 
 const renderAt = (url: string) =>
-  renderWithProviders(<OccasionsPage />, { initialEntries: [url], routes: <Route path="/occasions" element={<OccasionsPage />} /> });
+  renderWithProviders(<OccasionsPage />, { initialEntries: [url], routes: <Route path="/occasions/app" element={<OccasionsPage />} /> });
 
 const showing = () => TABS.filter((id) => screen.queryByTestId(id));
 
 describe('OccasionsPage', () => {
   it('opens on Live now under the page heading, with every tab offered in order', () => {
-    renderAt('/occasions');
-    expect(screen.getByRole('heading', { name: 'Occasions' })).toBeInTheDocument();
+    renderAt('/occasions/app');
+    expect(screen.getByRole('heading', { name: 'App Occasions' })).toBeInTheDocument();
     expect(screen.getByText(/Dress every Duncit app for the festival\./)).toBeInTheDocument();
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['Live now', 'Looks', 'Schedule', 'App icons', 'Ecomm store']);
     expect(screen.getByRole('tab', { name: 'Live now' })).toHaveAttribute('aria-selected', 'true');
@@ -30,18 +30,18 @@ describe('OccasionsPage', () => {
   });
 
   it('opens the tab the link names', () => {
-    renderAt('/occasions?selectedtab=store');
+    renderAt('/occasions/app?selectedtab=store');
     expect(screen.getByRole('tab', { name: 'Ecomm store' })).toHaveAttribute('aria-selected', 'true');
     expect(showing()).toEqual(['tab-store']);
   });
 
   it('falls back to Live now for a tab it does not have', () => {
-    renderAt('/occasions?selectedtab=nope');
+    renderAt('/occasions/app?selectedtab=nope');
     expect(showing()).toEqual(['tab-live']);
   });
 
   it('shows one tab at a time as they are picked', () => {
-    renderAt('/occasions');
+    renderAt('/occasions/app');
     fireEvent.click(screen.getByRole('tab', { name: 'Looks' }));
     expect(showing()).toEqual(['tab-themes']);
     fireEvent.click(screen.getByRole('tab', { name: 'Schedule' }));

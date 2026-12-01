@@ -63,9 +63,9 @@ function Landed() {
 
 const routes = (
   <>
-    <Route path="/occasions/themes/new" element={<OccasionThemeEditorPage />} />
-    <Route path="/occasions/themes/:key" element={<OccasionThemeEditorPage />} />
-    <Route path="/occasions" element={<Landed />} />
+    <Route path="/occasions/app/themes/new" element={<OccasionThemeEditorPage />} />
+    <Route path="/occasions/app/themes/:key" element={<OccasionThemeEditorPage />} />
+    <Route path="/occasions/app" element={<Landed />} />
   </>
 );
 
@@ -80,20 +80,20 @@ afterEach(() => {
 
 describe('OccasionThemeEditorPage — a new look', () => {
   it('titles itself New look, starts the form empty, saves without a key and returns to the gallery', async () => {
-    renderAt('/occasions/themes/new', [saveOccasionThemeMock(null, { name: 'Diwali' }, diwali)]);
+    renderAt('/occasions/app/themes/new', [saveOccasionThemeMock(null, { name: 'Diwali' }, diwali)]);
     expect(screen.getByRole('heading', { name: 'New look' })).toBeInTheDocument();
-    expect(screen.getByText('Occasions')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to looks' })).toHaveAttribute('href', `/occasions${GALLERY}`);
+    expect(screen.getByText('App Occasions')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to looks' })).toHaveAttribute('href', `/occasions/app${GALLERY}`);
     expect(screen.getByTestId('form-theme')).toHaveTextContent('none');
 
     fireEvent.click(screen.getByRole('button', { name: 'save' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions${GALLERY}`);
+    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions/app${GALLERY}`);
     expect(dialogsMock.notify).toHaveBeenCalledWith('Diwali saved.', 'success');
     expect(dialogsMock.confirm).not.toHaveBeenCalled();
   });
 
   it('keeps the person on the form with the server’s reason when the save fails', async () => {
-    renderAt('/occasions/themes/new', [saveOccasionThemeErrorMock(null, { name: 'Diwali' }, 'Name already used')]);
+    renderAt('/occasions/app/themes/new', [saveOccasionThemeErrorMock(null, { name: 'Diwali' }, 'Name already used')]);
     fireEvent.click(screen.getByRole('button', { name: 'save' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Name already used');
     expect(dialogsMock.notify).toHaveBeenCalledWith('Name already used', 'error');
@@ -104,7 +104,7 @@ describe('OccasionThemeEditorPage — a new look', () => {
     dialogsMock.confirm.mockResolvedValue(false);
     const save = saveOccasionThemeMock(null, { name: 'Diwali' }, diwali);
     const resultFn = vi.fn(() => save.result as { data: Record<string, unknown> });
-    renderAt('/occasions/themes/new', [{ ...save, result: resultFn }]);
+    renderAt('/occasions/app/themes/new', [{ ...save, result: resultFn }]);
     fireEvent.click(screen.getByRole('button', { name: 'save and apply' }));
     await waitFor(() =>
       expect(dialogsMock.confirm).toHaveBeenCalledWith({
@@ -120,7 +120,7 @@ describe('OccasionThemeEditorPage — a new look', () => {
 
 describe('OccasionThemeEditorPage — an existing look', () => {
   it('waits for the look, titles itself with its name and hands the look to the form', async () => {
-    renderAt('/occasions/themes/diwali', [occasionThemeMock('diwali', diwali)]);
+    renderAt('/occasions/app/themes/diwali', [occasionThemeMock('diwali', diwali)]);
     expect(screen.getByRole('status', { name: 'Loading…' })).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Diwali' })).toBeInTheDocument();
     expect(screen.getByTestId('form-theme')).toHaveTextContent('Diwali');
@@ -128,50 +128,50 @@ describe('OccasionThemeEditorPage — an existing look', () => {
 
   it('saves under its key, pins it live once confirmed and opens the Live tab', async () => {
     dialogsMock.confirm.mockResolvedValue(true);
-    renderAt('/occasions/themes/diwali', [
+    renderAt('/occasions/app/themes/diwali', [
       occasionThemeMock('diwali', diwali),
       saveOccasionThemeMock('diwali', { name: 'Diwali' }, diwali),
       setOccasionLiveMock('diwali'),
     ]);
     fireEvent.click(await screen.findByRole('button', { name: 'save and apply' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions${LIVE}`);
+    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions/app${LIVE}`);
     expect(dialogsMock.notify).toHaveBeenCalledWith('Diwali saved.', 'success');
     expect(dialogsMock.notify).toHaveBeenCalledWith('Live look updated. Apps pick it up on their next load.', 'success');
   });
 
   it('goes to the gallery when the look saved but the switch to live failed, having said why', async () => {
     dialogsMock.confirm.mockResolvedValue(true);
-    renderAt('/occasions/themes/diwali', [
+    renderAt('/occasions/app/themes/diwali', [
       occasionThemeMock('diwali', diwali),
       saveOccasionThemeMock('diwali', { name: 'Diwali' }, diwali),
       setOccasionLiveErrorMock('diwali', 'Look is archived'),
     ]);
     fireEvent.click(await screen.findByRole('button', { name: 'save and apply' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions${GALLERY}`);
+    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions/app${GALLERY}`);
     expect(dialogsMock.notify).toHaveBeenCalledWith('Look is archived', 'error');
   });
 
   it('does not try to pin a look the server did not hand back', async () => {
     dialogsMock.confirm.mockResolvedValue(true);
     const save = saveOccasionThemeMock('diwali', { name: 'Diwali' }, diwali);
-    renderAt('/occasions/themes/diwali', [
+    renderAt('/occasions/app/themes/diwali', [
       occasionThemeMock('diwali', diwali),
       { ...save, result: { data: { saveOccasionTheme: null } } },
     ]);
     fireEvent.click(await screen.findByRole('button', { name: 'save and apply' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions${GALLERY}`);
+    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions/app${GALLERY}`);
     expect(dialogsMock.notify).toHaveBeenCalledTimes(1);
   });
 
   it('says the look does not exist when the server has none, under the generic title', async () => {
-    renderAt('/occasions/themes/gone', [occasionThemeMock('gone', null)]);
+    renderAt('/occasions/app/themes/gone', [occasionThemeMock('gone', null)]);
     expect(await screen.findByText('This look does not exist. It may have been deleted.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Edit look' })).toBeInTheDocument();
     expect(screen.queryByTestId('theme-form')).not.toBeInTheDocument();
   });
 
   it('shows why the look could not be read', async () => {
-    renderAt('/occasions/themes/diwali', [occasionThemeErrorMock('diwali', 'Not allowed')]);
+    renderAt('/occasions/app/themes/diwali', [occasionThemeErrorMock('diwali', 'Not allowed')]);
     expect(await screen.findByTestId('query-guard-error')).toHaveTextContent('Not allowed');
     expect(screen.queryByTestId('theme-form')).not.toBeInTheDocument();
   });
@@ -179,15 +179,15 @@ describe('OccasionThemeEditorPage — an existing look', () => {
 
 describe('OccasionThemeEditorPage — leaving', () => {
   it('leaves an untouched form straight away', async () => {
-    renderAt('/occasions/themes/new', []);
+    renderAt('/occasions/app/themes/new', []);
     fireEvent.click(screen.getByRole('button', { name: 'cancel clean' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions${GALLERY}`);
+    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions/app${GALLERY}`);
     expect(dialogsMock.confirm).not.toHaveBeenCalled();
   });
 
   it('asks before throwing changes away, and stays when the person keeps them', async () => {
     dialogsMock.confirm.mockResolvedValue(false);
-    renderAt('/occasions/themes/new', []);
+    renderAt('/occasions/app/themes/new', []);
     fireEvent.click(screen.getByRole('button', { name: 'cancel dirty' }));
     await waitFor(() =>
       expect(dialogsMock.confirm).toHaveBeenCalledWith({
@@ -202,8 +202,8 @@ describe('OccasionThemeEditorPage — leaving', () => {
 
   it('leaves once the person agrees to discard', async () => {
     dialogsMock.confirm.mockResolvedValue(true);
-    renderAt('/occasions/themes/new', []);
+    renderAt('/occasions/app/themes/new', []);
     fireEvent.click(screen.getByRole('button', { name: 'cancel dirty' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions${GALLERY}`);
+    expect(await screen.findByTestId('landed')).toHaveTextContent(`/occasions/app${GALLERY}`);
   });
 });

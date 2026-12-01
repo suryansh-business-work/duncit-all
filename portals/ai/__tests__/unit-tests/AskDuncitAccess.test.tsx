@@ -244,6 +244,7 @@ describe('User Access', () => {
     open(<AskDuncitUsersPage />, [usersTable, categories, oneUser(), always(ASK_DUNCIT_PEOPLE, { search: 'aar' }, { askDuncitPeople: [{ __typename: 'AskDuncitPerson', id: 'u1', name: 'Aarav Singh', username: 'aarav' }] })]);
     fireEvent.click(await screen.findByRole('button', { name: 'Set access for someone' }));
     const box = await screen.findByLabelText('Find a person');
+    box.focus();
     fireEvent.change(box, { target: { value: 'aar' } });
     fireEvent.click(await screen.findByText('Aarav Singh · @aarav'));
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));

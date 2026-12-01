@@ -336,6 +336,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   shortLinkTypeDefs: 'marketing',
   socialTypeDefs: 'marketing',
   socialPublishTypeDefs: 'marketing',
+  // Social Calendar: what the networks say of a post once it is out.
+  socialPostInsightsTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
   // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.

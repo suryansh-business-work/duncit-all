@@ -46015,6 +46015,8 @@ export type Query = {
   /** What a grant found, held for 30 minutes for the person who started it to pick from. Nothing is created until completeSocialConnection. */
   socialPendingConnection: SocialPendingConnection;
   socialPost: SocialPostDetail;
+  /** What each network says of a post on the calendar that is out: one entry per account it is out on, none before it is. The network is asked when its last figures are over 15 minutes old; with refresh, when they are over a minute old. */
+  socialPostInsights: Array<SocialPostInsights>;
   /** The last quality check of one post, whole; null when it never had one. */
   socialPostQuality?: Maybe<SocialPostQuality>;
   /** The pictures and videos of up to 20 Facebook or Instagram posts, read live from the network so expired CDN links are replaced. A post that cannot be read comes back with its error_code; the others still answer. refresh skips the few-minute cache. */
@@ -51311,6 +51313,13 @@ export type QuerySocialPendingConnectionArgs = {
 
 export type QuerySocialPostArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QuerySocialPostInsightsArgs = {
+  id: Scalars['ID']['input'];
+  kind: SocialCalendarKind;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -58085,6 +58094,30 @@ export type SocialPostDetail = {
   post: SocialPost;
   recent_comments: Array<SocialComment>;
   sentiment: SocialSentimentSummary;
+};
+
+/** What one network says of a post that is out on it. */
+export type SocialPostInsights = {
+  __typename?: 'SocialPostInsights';
+  account_id: Scalars['ID']['output'];
+  /** Empty once the account is no longer connected. */
+  account_name: Scalars['String']['output'];
+  /** When it was noticed that the network no longer has it, for a post of a campaign; null while it does. */
+  deleted_at?: Maybe<Scalars['String']['output']>;
+  /** Engagement out of reach, or out of views where there is no reach, as a percentage; null when that is not known. */
+  engagement_rate?: Maybe<Scalars['Float']['output']>;
+  /** Every figure, each with its value or why there is none. */
+  figures: Array<SocialCampaignFigure>;
+  /** The post there; empty when the network gave no address. */
+  permalink: Scalars['String']['output'];
+  platform: SocialPlatform;
+  published_at?: Maybe<Scalars['String']['output']>;
+  /** When the network last gave figures; null when it never has. */
+  read_at?: Maybe<Scalars['String']['output']>;
+  /** Why the network gave none when it was last asked, so the figures are those of read_at; empty when it did. */
+  read_error: Scalars['String']['output'];
+  /** The post as the account's sync read it back, for socialPost (its usual numbers, AI analysis and comments); null until the sync has. */
+  synced_post_id?: Maybe<Scalars['ID']['output']>;
 };
 
 /** One picture or clip of a post, in the order they show. */

@@ -29,6 +29,7 @@ const CREATE = `mutation E2eCreatePost($input: SocialScheduledPostInput!) { crea
 const UPDATE = `mutation E2eUpdatePost($id: ID!, $input: SocialScheduledPostInput!) { updateScheduledSocialPost(id: $id, input: $input) { ${POST_FIELDS} } }`;
 const DELETE = `mutation E2eDeletePost($id: ID!) { deleteScheduledSocialPost(id: $id) }`;
 const ONE = `query E2ePost($id: ID!) { socialScheduledPost(id: $id) { id } }`;
+const INSIGHTS = `query E2ePostInsights($kind: SocialCalendarKind!, $id: ID!) { socialPostInsights(kind: $kind, id: $id) { account_id read_at figures { metric value why } } }`;
 const SHARE_NOW = `mutation E2eShareNow($id: ID!) { shareScheduledSocialPostNow(id: $id) { id } }`;
 const RETRY = `mutation E2eRetry($id: ID!) { retryScheduledSocialPost(id: $id) { id } }`;
 const DRAFTS = `query E2eDrafts { socialScheduledPosts(view: DRAFTS) { id text status } }`;
@@ -152,6 +153,8 @@ describe('API · Social accounts and calendar: read the networks, keep a draft t
           expect(updateScheduledSocialPost.scheduled_at, 'same time').to.equal(at.toISOString());
           expect(updateScheduledSocialPost.status).to.equal('DRAFT');
         });
+        // Nothing is out, so there is nothing to be told of it and no network is asked.
+        cy.gql<{ socialPostInsights: unknown[] }>(INSIGHTS, { kind: 'PLANNED', id: post.id }, { token }).its('socialPostInsights').should('be.empty');
         cy.gqlRaw(SHARE_NOW, { id: post.id }, { token }).then((body) =>
           expectRefused('shareScheduledSocialPostNow', body, bad('Only a scheduled post can be shared now.')),
         );
@@ -162,6 +165,9 @@ describe('API · Social accounts and calendar: read the networks, keep a draft t
         cy.gqlRaw(ONE, { id: post.id }, { token }).then((body) =>
           expectRefused('socialScheduledPost', body, { code: 'NOT_FOUND', message: 'Post not found' }),
         );
+        cy.gqlRaw(INSIGHTS, { kind: 'PLANNED', id: post.id }, { token }).then((body) =>
+          expectRefused('socialPostInsights', body, { code: 'NOT_FOUND', message: 'Post not found' }),
+        );
       });
     });
   });
@@ -171,6 +177,7 @@ describe('API · Social accounts and calendar: read the networks, keep a draft t
       PROVIDERS,
       ACCOUNTS,
       call('socialScheduledPosts', DRAFTS),
+      call('socialPostInsights', INSIGHTS, { kind: 'PUBLISHED', id: NO_ID }),
       call('createScheduledSocialPost', CREATE, { input: draft() }),
       call('socialSetupGuide', GUIDE, { provider: 'THREADS' }),
       call('disconnectSocialAccount', `mutation E2eRefusedDisconnect($id: ID!) { disconnectSocialAccount(id: $id) }`, { id: NO_ID }),

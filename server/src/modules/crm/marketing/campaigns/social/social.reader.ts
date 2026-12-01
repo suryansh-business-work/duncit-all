@@ -46,8 +46,11 @@ function notYet({ figures, gaps }: Reading): Reading {
   return { figures, gaps: Object.fromEntries(Object.entries(gaps).map(([metric, gap]) => [metric, gap === 'POST_NOT_FOUND' ? 'NOT_YET' : gap])) };
 }
 
+/** What has to be known of a post to ask its network about it. */
+export type AskedPost = Pick<PublishedPost, 'external_id' | 'published_at' | 'post_type' | 'media_type' | 'gone_at'>;
+
 /** What one account's network says of these posts, by its own id of each. One that is gone is not asked about. */
-async function readAccountPosts(channel: SocialChannel, accountId: string, posts: readonly PublishedPost[], now: Date): Promise<(post: PublishedPost) => Reading> {
+export async function readAccountPosts(channel: SocialChannel, accountId: string, posts: readonly AskedPost[], now: Date): Promise<(post: AskedPost) => Reading> {
   const needs = INSIGHTS[channel].post;
   const known = posts.filter((post) => post.external_id && !post.gone_at);
   const account = known.length > 0 ? await openAccount(accountId) : 'NO_POST_ID';

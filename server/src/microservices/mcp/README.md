@@ -469,6 +469,16 @@ them; the arguments are documented in `catalog/docs/social-followers.docs.ts` fr
 | `marketing_set_social_followers_do_not_message` | `setSocialFollowersDoNotMessage` | At most 200 at once. |
 | `marketing_social_follower_settings`, `marketing_update_social_follower_settings` | `socialFollowerSettings`, `updateSocialFollowerSettings` | The change replaces every setting and is confirmed. |
 
+### How a post did (derived, `marketing` connector)
+
+Marketing › Social Calendar, a post opened. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR
+(`social.postInsights.resolver.ts`), as for the post itself; the arguments are documented in
+`catalog/docs/social-post-insights.docs.ts`.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_post_insights` | `socialPostInsights` | One entry per account the post is out on, from the networks' own insights APIs (the ones social campaigns read). Read-only: the network is asked when its figures are over 15 minutes old, or over a minute with `refresh`, and each day's last read is kept. A missing figure has a `gap` and a `why`, never a zero; `read_error` says why the figures are older ones. |
+
 ### Comments (derived, `marketing` connector)
 
 Marketing › Direct Messages › Comments: the queue, its replies and deletes, and the automation that does both

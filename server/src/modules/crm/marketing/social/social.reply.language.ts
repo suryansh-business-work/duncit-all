@@ -86,7 +86,7 @@ const LEAST_LETTERS = 2;
 /** The latest messages read, newest first, until one of them says. */
 export const MESSAGES_READ = 12;
 
-const countIn = (text: string, script: RegExp): number => text.match(script)?.length ?? 0;
+const countIn = (text: string, script: RegExp): number => [...text.matchAll(script)].length;
 const hits = (said: readonly string[], known: ReadonlySet<string>): number => said.filter((word) => known.has(word)).length;
 
 /** The language of the script most of a message is in, or null for Latin letters and no letters. */

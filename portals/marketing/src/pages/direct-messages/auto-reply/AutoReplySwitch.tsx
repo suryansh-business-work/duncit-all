@@ -36,10 +36,8 @@ export default function AutoReplySwitch({ conversation, detected, busy, onToggle
   const start = async (picked: SocialReplyOptions) => {
     if (await onToggle(true, picked)) setAsking(false);
   };
-  const turn = (on: boolean) => {
-    if (on) setAsking(true);
-    else fireAndForget(onToggle(false), logs.portal.marketing, 'chats', 'setAutoReply');
-  };
+  const ask = () => setAsking(true);
+  const stop = () => fireAndForget(onToggle(false), logs.portal.marketing, 'chats', 'setAutoReply');
   return (
     <Stack spacing={1} data-testid="chat-auto-reply">
       {enabled && paused && (
@@ -48,7 +46,7 @@ export default function AutoReplySwitch({ conversation, detected, busy, onToggle
           data-testid="chat-auto-reply-paused"
           action={
             mayStart && (
-              <DuncitButton size="small" color="inherit" onClick={() => turn(true)} loading={busy} data-testid="chat-auto-reply-resume">
+              <DuncitButton size="small" color="inherit" onClick={ask} loading={busy} data-testid="chat-auto-reply-resume">
                 {t('marketing.chats.autoReplyResume')}
               </DuncitButton>
             )
@@ -63,7 +61,7 @@ export default function AutoReplySwitch({ conversation, detected, busy, onToggle
             <Switch
               checked={enabled}
               disabled={busy || (!enabled && !mayStart)}
-              onChange={(event) => turn(event.target.checked)}
+              onChange={enabled ? stop : ask}
               slotProps={{ input: { 'aria-describedby': hintId } }}
               data-testid="chat-auto-reply-switch"
             />
@@ -77,7 +75,7 @@ export default function AutoReplySwitch({ conversation, detected, busy, onToggle
           {t('marketing.chats.autoReplySettings')}
         </Link>
       </Stack>
-      {enabled && <AutoReplyOptions options={options} detected={detected} onChange={mayStart ? () => setAsking(true) : null} />}
+      {enabled && <AutoReplyOptions options={options} detected={detected} onChange={mayStart ? ask : null} />}
       {asking && (
         <ReplyOptionsDialog
           purpose={enabled && !paused ? 'CHANGE_AUTO_REPLY' : 'AUTO_REPLY'}

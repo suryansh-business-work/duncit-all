@@ -2,8 +2,9 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 
 import * as ops from '@/graphql/waOps';
+import { CrmAppWhatsappAccountsDocument } from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
-import { renderWithTheme } from '@/test-utils';
+import { renderWithTheme, waAccount } from '@/test-utils';
 import { crmTheme } from '../../../tamagui.config';
 import { WaSafetyScreen } from '../wa/safety/WaSafetyScreen';
 
@@ -35,7 +36,9 @@ const SAFETY = {
   health: 'STOP',
   reasons: ['DAILY_LIMIT', 'SOMETHING_NEW'],
 };
-type Handler = (vars: { input: Record<string, unknown> }) => unknown;
+type Vars = { input: Record<string, unknown>; account_id?: string | null };
+type Handler = (vars: Vars) => unknown;
+let saved: Record<string, unknown>;
 let answers: Map<unknown, Handler>;
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
 const press = (id: string) => act(async () => fireEvent.press(screen.getByTestId(id)));
@@ -43,14 +46,19 @@ const type = (id: string, text: string) => fireEvent.changeText(screen.getByTest
 
 beforeEach(() => {
   jest.clearAllMocks();
+  saved = {};
   answers = new Map<unknown, Handler>([
-    [ops.CrmAppWaSafetyDocument, () => ({ waSafety: SAFETY })],
+    [CrmAppWhatsappAccountsDocument, () => ({ waAccounts: [waAccount()] })],
+    [ops.CrmAppWaSafetyDocument, () => ({ waSafety: { ...SAFETY, ...saved } })],
     [
       ops.CrmAppWaSaveSafetyDocument,
-      ({ input }) => ({ waSaveSafety: { ...SAFETY, ...input, health: 'OK', reasons: [] } }),
+      ({ input }) => {
+        saved = { ...input, health: 'OK', reasons: [] };
+        return { waSaveSafety: { account_id: 'default' } };
+      },
     ],
   ]);
-  request.mockImplementation(async (doc: unknown, vars: { input: Record<string, unknown> }) => {
+  request.mockImplementation(async (doc: unknown, vars: Vars) => {
     const answer = answers.get(doc);
     if (!answer) throw new Error('unexpected operation');
     return answer(vars);
@@ -102,7 +110,7 @@ describe('WaSafetyScreen', () => {
     expect(callsTo(ops.CrmAppWaSaveSafetyDocument)).toHaveLength(0);
   });
 
-  it('saves every limit and shows the use the server answered with', async () => {
+  it('saves every limit and reads the use again', async () => {
     (DateTimePickerAndroid.open as jest.Mock).mockImplementation(
       ({ onChange }: { onChange: (e: { type: string }, d?: Date) => void }) =>
         onChange({ type: 'set' }, new Date(2026, 10, 30, 21, 30)),
@@ -136,6 +144,7 @@ describe('WaSafetyScreen', () => {
     });
     expect(await screen.findByTestId('wa-safety-saved')).toHaveTextContent(/Sending limits saved/);
     expect(screen.getByText('60 of 80')).toBeOnTheScreen();
+    expect(callsTo(ops.CrmAppWaSafetyDocument)).toHaveLength(2);
     expect(screen.queryByTestId('wa-safety-warnings')).toBeNull();
   });
 
@@ -181,6 +190,48 @@ describe('WaSafetyScreen', () => {
       'Only a CRM manager can change the limits',
     );
     expect(screen.queryByTestId('wa-safety-saved')).toBeNull();
+  });
+
+  it('shows the use of the account chosen, and starts over for each one', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [waAccount(), waAccount({ id: 'acc2', phone: '919800000002', name: null })],
+    }));
+    let answer: (value: unknown) => void = () => undefined;
+    answers.set(ops.CrmAppWaSafetyDocument, ({ account_id }) =>
+      account_id === 'acc2'
+        ? new Promise((resolve) => {
+            answer = resolve;
+          })
+        : { waSafety: SAFETY },
+    );
+    renderWithTheme(<WaSafetyScreen />);
+    expect(await screen.findByText('60 of 60')).toBeOnTheScreen();
+    expect(await screen.findByTestId('wa-safety-account')).toHaveProp(
+      'aria-label',
+      'Used by: The first connected account',
+    );
+    expect(callsTo(ops.CrmAppWaSafetyDocument)[0]?.[1]).toEqual({ account_id: null });
+    await press('wa-safety-account');
+    await press('wa-safety-account-acc2');
+    expect(callsTo(ops.CrmAppWaSafetyDocument).at(-1)?.[1]).toEqual({ account_id: 'acc2' });
+    // Never the first account's use under the second one's name.
+    expect(screen.queryByText('60 of 60')).toBeNull();
+    await act(async () => answer({ waSafety: { ...SAFETY, sent_today: 4, reasons: [] } }));
+    expect(await screen.findByText('4 of 60')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-safety-warnings')).toBeNull();
+    await press('wa-safety-account');
+    await press('wa-safety-account-');
+    expect(await screen.findByText('60 of 60')).toBeOnTheScreen();
+  });
+
+  it('asks nothing about accounts while only one is connected', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [waAccount(), waAccount({ id: 'acc2', status: 'DISCONNECTED' })],
+    }));
+    renderWithTheme(<WaSafetyScreen />);
+    expect(await screen.findByTestId('wa-safety-form')).toBeOnTheScreen();
+    expect(callsTo(CrmAppWhatsappAccountsDocument)[0]?.[1]).toEqual({ refresh: false });
+    expect(screen.queryByTestId('wa-safety-account')).toBeNull();
   });
 
   it('retries when the limits could not be read', async () => {

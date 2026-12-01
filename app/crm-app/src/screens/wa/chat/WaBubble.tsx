@@ -43,10 +43,12 @@ function Status({ status }: Readonly<{ status: string }>) {
 interface Props {
   message: WaMessage;
   name: string;
+  /** Which of several accounts it is on, in words; null while there is one. */
+  account: string | null;
 }
 
 /** One message: its text and file, when, and how far a sent one got. */
-function WaBubbleImpl({ message, name }: Readonly<Props>) {
+function WaBubbleImpl({ message, name, account }: Readonly<Props>) {
   const { t } = useTranslation();
   const sent = message.direction === 'OUT';
   return (
@@ -81,6 +83,11 @@ function WaBubbleImpl({ message, name }: Readonly<Props>) {
         {sent && message.sent_by_name ? (
           <Text color="$muted" fontSize="$1">
             {t('crmWaGen.chat.sentBy', { vars: { name: message.sent_by_name } })}
+          </Text>
+        ) : null}
+        {account ? (
+          <Text color="$muted" fontSize="$1">
+            {t('crmWaGen.accounts.via', { vars: { account } })}
           </Text>
         ) : null}
         {message.broadcast_id ? <ToneChip label={t('crmWaGen.chat.bulk')} tone="default" /> : null}

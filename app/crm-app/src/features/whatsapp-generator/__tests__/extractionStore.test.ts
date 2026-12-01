@@ -98,6 +98,25 @@ describe('useWaExtraction', () => {
     expect(reads()).toBe(1);
   });
 
+  it('reads the account it was asked to, or every connected one', async () => {
+    request.mockImplementation(async (doc: unknown) =>
+      doc === docs.CrmAppWhatsappStartExtractionDocument
+        ? { waStartExtraction: { id: 'job-1' } }
+        : { waExtraction: job('DONE') },
+    );
+    await act(() => store().start('Could not save'));
+    await act(() => store().start('Could not save', true, 'acc2'));
+    await act(() => store().start('Could not save', false, null));
+    const inputs = request.mock.calls
+      .filter(([d]) => d === docs.CrmAppWhatsappStartExtractionDocument)
+      .map(([, vars]) => vars.input);
+    expect(inputs).toEqual([
+      { read_messages: false },
+      { read_messages: true, account_id: 'acc2' },
+      { read_messages: false },
+    ]);
+  });
+
   it('opens the card on start, reports a refusal, and still reads the job', async () => {
     request.mockImplementation(async (doc: unknown) => {
       if (doc === docs.CrmAppWhatsappStartExtractionDocument)

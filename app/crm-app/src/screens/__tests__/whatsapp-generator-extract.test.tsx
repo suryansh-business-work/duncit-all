@@ -3,7 +3,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
 import * as docs from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
-import { renderWithTheme } from '@/test-utils';
+import { renderWithTheme, waAccount } from '@/test-utils';
 import { WhatsAppGeneratorScreen } from '../whatsapp-generator/WhatsAppGeneratorScreen';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
@@ -19,14 +19,7 @@ jest.mock('@react-navigation/native', () => ({
 /** Extract from the browser: start a job, see it run, and the list refresh once it finishes. */
 
 const request = gqlRequest as jest.Mock;
-const CONNECTED = {
-  base_url: 'https://open-wa-server.duncit.com',
-  has_api_key: true,
-  status: 'CONNECTED',
-  phone: '919812345678',
-  last_error: null,
-  connected_at: '2026-11-20T10:00:00.000Z',
-};
+const CONNECTED = waAccount();
 const job = (status: string) => ({
   id: 'job-1',
   status,
@@ -40,6 +33,9 @@ const job = (status: string) => ({
   named: 0,
   already_leads: 0,
   duncit_users: 0,
+  account_phone: null,
+  accounts_total: 1,
+  accounts_done: 0,
   error: null,
 });
 const PERSON = {
@@ -49,6 +45,7 @@ const PERSON = {
   groups: [],
   admin_of: 0,
   messages_count: 0,
+  accounts: ['919812345678'],
 };
 let current: ReturnType<typeof job> | null = null;
 let people: (typeof PERSON)[] = [];
@@ -57,8 +54,9 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
   request.mockImplementation(async (doc: unknown) => {
     const handler = overrides.get(doc);
     if (handler) return handler();
-    if (doc === docs.CrmAppWhatsappConnectionDocument) return { waConnection: CONNECTED };
-    if (doc === docs.CrmAppWhatsappStatusDocument) return { waStatus: { status: 'CONNECTED' } };
+    if (doc === docs.CrmAppWhatsappAccountsDocument) return { waAccounts: [CONNECTED] };
+    if (doc === docs.CrmAppWhatsappContactFacetsDocument)
+      return { waContactFacets: { accounts: [], groups: [], communities: [] } };
     if (doc === docs.CrmAppWhatsappExtractionDocument) return { waExtraction: current };
     if (doc === docs.CrmAppWhatsappContactsDocument)
       return { waContacts: { total: people.length, items: people } };
@@ -105,9 +103,11 @@ describe('WhatsApp Lead Generator — Extract', () => {
     current = { ...job('DONE'), processed: 3 };
     people = [PERSON];
     const reads = callsTo(docs.CrmAppWhatsappContactsDocument).length;
+    const facets = callsTo(docs.CrmAppWhatsappContactFacetsDocument).length;
     await act(() => useWaExtraction.getState().load());
     expect(await screen.findByText('Ravi Kumar', {}, SLOW)).toBeOnTheScreen();
     expect(callsTo(docs.CrmAppWhatsappContactsDocument)).toHaveLength(reads + 1);
+    expect(callsTo(docs.CrmAppWhatsappContactFacetsDocument)).toHaveLength(facets + 1);
 
     // The same finished job read again does not refresh the list a second time.
     await act(() => useWaExtraction.getState().load());

@@ -40,20 +40,21 @@ export const CrmAppWaOpsStatusDocument = gql(`
 `);
 
 export const CrmAppWaSafetyDocument = gql(`
-  query CrmAppWaSafety {
-    waSafety { ...CrmAppWaSafetyFields }
+  query CrmAppWaSafety($account_id: ID) {
+    waSafety(account_id: $account_id) { ...CrmAppWaSafetyFields }
   }
 `);
 
 export const CrmAppWaSaveSafetyDocument = gql(`
   mutation CrmAppWaSaveSafety($input: WaSafetyInput!) {
-    waSaveSafety(input: $input) { ...CrmAppWaSafetyFields }
+    waSaveSafety(input: $input) { account_id }
   }
 `);
 
 export const CrmAppWaGatewayLogFieldsFragment = gql(`
   fragment CrmAppWaGatewayLogFields on WaGatewayLog {
     id
+    account_id
     level
     source
     code
@@ -100,6 +101,7 @@ export const CrmAppWaPauseAllDocument = gql(`
 export const CrmAppWaMessageFieldsFragment = gql(`
   fragment CrmAppWaMessageFields on WaLeadMessage {
     id
+    account_phone
     direction
     group_name
     kind

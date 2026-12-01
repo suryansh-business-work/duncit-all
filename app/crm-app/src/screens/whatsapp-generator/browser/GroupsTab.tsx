@@ -5,7 +5,8 @@ import { fireAndForget, logs } from '@duncit/logs';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SelectChip } from '@/components/mobile/SelectChip';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
-import type { WaRef } from '@/features/wa/types';
+import { accountNames } from '@/features/wa/accounts';
+import type { WaAccount, WaRef } from '@/features/wa/types';
 import { useAiTagging } from '@/features/wa/useAiTagging';
 import { useWaAction } from '@/features/wa/useWaAction';
 import type { GroupRowData } from '@/features/whatsapp-generator/types';
@@ -22,25 +23,28 @@ import { GroupRow } from './GroupRow';
 const SCOPE = 'crm-app/WhatsAppGroups';
 
 interface Props {
+  /** The number of the account shown; '' for all of them. */
+  account: string;
+  accounts: readonly WaAccount[];
   community: WaRef | null;
   onClearCommunity: () => void;
   onOpenGroup: (group: WaRef) => void;
-  connected: boolean;
   top: ReactElement;
   reloadRef: ReloadRef;
 }
 
-/** Every group the linked number is in. A row opens its people; AI reads the names for place and kind. */
+/** Every group the linked accounts are in. A row opens its people; AI reads the names for place and kind. */
 export function GroupsTab({
+  account,
+  accounts,
   community,
   onClearCommunity,
   onOpenGroup,
-  connected,
   top,
   reloadRef,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { search, setSearch, list } = useGroups(community?.jid ?? null);
+  const { search, setSearch, list } = useGroups(community?.jid ?? null, account);
   const { run, busy, error, clearError } = useWaAction('WhatsAppGroups');
   const [status, setStatus] = useState<string | null>(null);
   const { refresh } = list;
@@ -50,6 +54,7 @@ export function GroupsTab({
   );
   useReloadRef(reloadRef, reload);
   const tagging = useAiTagging(reload);
+  const connected = accounts.some((item) => item.status === 'CONNECTED');
 
   const refreshMembers = (group: GroupRowData) =>
     run(group.group_jid, async () => {
@@ -111,6 +116,7 @@ export function GroupsTab({
       renderRow={(row) => (
         <GroupRow
           row={row}
+          accounts={accountNames(row.accounts, accounts)}
           canRefresh={connected && busy === null}
           refreshing={busy === row.group_jid}
           onOpen={() => onOpenGroup({ jid: row.group_jid, name: row.name })}

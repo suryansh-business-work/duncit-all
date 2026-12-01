@@ -34,8 +34,15 @@ interface ExtractionState extends ExtractionData {
   setOpen: (open: boolean) => void;
   dismiss: () => void;
   load: () => Promise<void>;
-  /** `readMessages` also reads each group's recent messages (slower). */
-  start: (fallbackError: string, readMessages?: boolean) => Promise<void>;
+  /**
+   * `readMessages` also reads each group's recent messages (slower). `accountId` reads that account;
+   * without it every connected one is read.
+   */
+  start: (
+    fallbackError: string,
+    readMessages?: boolean,
+    accountId?: string | null,
+  ) => Promise<void>;
   cancel: (fallbackError: string) => Promise<void>;
   /** Forget the job and stop polling (signed out). */
   stop: () => void;
@@ -97,12 +104,15 @@ export const useWaExtraction = create<ExtractionState>((set, get) => {
       }
       schedule();
     },
-    start: async (fallbackError, readMessages = false) => {
+    start: async (fallbackError, readMessages = false, accountId = null) => {
       const sent = generation;
       set({ open: true, starting: true, error: null });
       try {
         await gqlRequest(CrmAppWhatsappStartExtractionDocument, {
-          input: { read_messages: readMessages },
+          input: {
+            read_messages: readMessages,
+            ...(accountId ? { account_id: accountId } : {}),
+          },
         });
       } catch (error) {
         logs.crmApp.warn(SCOPE, 'start', { error });

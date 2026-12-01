@@ -14,8 +14,9 @@ export interface QueryState<T> {
 
 /**
  * Run a typed query and keep its result, loading flag and worded error. Runs
- * again whenever `variables` change (compared by value), and never sets state
- * after the screen has gone. `skip` holds it until its inputs are ready.
+ * again whenever `variables` change (compared by value), never goes back to an
+ * answer older than the one shown, and never sets state after the screen has
+ * gone. `skip` holds it until its inputs are ready.
  */
 export function useGqlQuery<TResult, TVars extends object>(
   document: TypedDocumentNode<TResult, TVars>,
@@ -26,19 +27,28 @@ export function useGqlQuery<TResult, TVars extends object>(
   const [loading, setLoading] = useState(!options.skip);
   const [error, setError] = useState<string | null>(null);
   const mounted = useRef(true);
+  const sent = useRef(0);
+  const answered = useRef(0);
   const key = JSON.stringify(variables);
   const fallback = options.fallbackError ?? '';
 
   const run = useCallback(async () => {
+    const id = ++sent.current;
+    /** Whether to show this answer: one sent later may have come back before it. */
+    const isNews = () => {
+      if (!mounted.current || id < answered.current) return false;
+      answered.current = id;
+      return true;
+    };
     setLoading(true);
     setError(null);
     try {
       const result = await gqlRequest(document, JSON.parse(key) as TVars);
-      if (mounted.current) setData(result);
+      if (isNews()) setData(result);
     } catch (err) {
-      if (mounted.current) setError(errorMessage(err, fallback) || 'error');
+      if (isNews()) setError(errorMessage(err, fallback) || 'error');
     } finally {
-      if (mounted.current) setLoading(false);
+      if (mounted.current && id === sent.current) setLoading(false);
     }
   }, [document, key, fallback]);
 

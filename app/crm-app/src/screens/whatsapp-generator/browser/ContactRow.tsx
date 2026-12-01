@@ -13,6 +13,8 @@ const GROUPS_SHOWN = 2;
 
 interface Props {
   row: ContactRowData;
+  /** The linked accounts that know them, in words. */
+  accounts: string;
   ticked: boolean;
   onToggle: (id: string) => void;
   onOpen: (id: string) => void;
@@ -68,7 +70,7 @@ function flagsOf(t: Translate, row: ContactRowData): Flag[] {
 }
 
 /** One person: their names and number, groups, what is known about them, and their last message. */
-function ContactRowImpl({ row, ticked, onToggle, onOpen }: Readonly<Props>) {
+function ContactRowImpl({ row, accounts, ticked, onToggle, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   const hidden = t('crmWa.common.hiddenNumber');
   const groups = groupsLine(t, row);
@@ -94,6 +96,11 @@ function ContactRowImpl({ row, ticked, onToggle, onOpen }: Readonly<Props>) {
       {groups ? (
         <Text fontSize="$2" numberOfLines={2}>
           {groups}
+        </Text>
+      ) : null}
+      {accounts ? (
+        <Text color="$muted" fontSize="$2">
+          {`${t('crmWaGen.accounts.column')}: ${accounts}`}
         </Text>
       ) : null}
       <XStack gap="$1.5" flexWrap="wrap">

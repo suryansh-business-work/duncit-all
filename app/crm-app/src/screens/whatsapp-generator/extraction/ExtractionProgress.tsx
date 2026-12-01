@@ -40,6 +40,17 @@ export function ExtractionProgress({ job }: Readonly<{ job: WaJob }>) {
       <Text color="$muted" fontSize="$2" aria-live="polite">
         {caption}
       </Text>
+      {running && job.accounts_total > 1 && job.account_phone ? (
+        <Text color="$muted" fontSize="$2" testID="wa-extraction-account">
+          {t('crmWaGen.accounts.reading', {
+            vars: {
+              account: `+${job.account_phone}`,
+              n: job.accounts_done + 1,
+              total: job.accounts_total,
+            },
+          })}
+        </Text>
+      ) : null}
     </YStack>
   );
 }

@@ -23,6 +23,7 @@ jest.mock('@react-navigation/native', () => ({
 const request = gqlRequest as jest.Mock;
 const broadcast = (o: Record<string, unknown> = {}) => ({
   id: 'b1',
+  account_phone: '919800000002' as string | null,
   name: 'Sunday football',
   status: 'RUNNING',
   pause_reason: null,
@@ -186,6 +187,8 @@ describe('BroadcastScreen', () => {
     expect(screen.getByTestId('stat-replied')).toHaveProp('aria-label', 'Replied: 2');
     expect(screen.getByText('Join us {{name|there}}')).toBeOnTheScreen();
     expect(screen.getByTestId('wa-image')).toBeOnTheScreen();
+    expect(screen.getByText('Send from')).toBeOnTheScreen();
+    expect(screen.getByText('+919800000002')).toBeOnTheScreen();
     expect(await screen.findByText('Ravi', {}, SLOW)).toBeOnTheScreen();
     expect(screen.getByText('Written to recently')).toBeOnTheScreen();
     expect(screen.getByText('+919811000002')).toBeOnTheScreen();
@@ -211,12 +214,13 @@ describe('BroadcastScreen', () => {
   });
 
   it('names a file without a name by its kind, and an unknown sender as that', async () => {
-    const bare = { file_name: null, text: '', created_by_name: null };
+    const bare = { file_name: null, text: '', created_by_name: null, account_phone: null };
     current = broadcast({ ...bare, kind: 'DOCUMENT', media_url: 'https://cdn.duncit.com/f' });
     const { unmount } = renderWithTheme(<BroadcastScreen />);
     expect(await screen.findByTestId('wa-document')).toHaveTextContent(/Document$/);
     expect(screen.getByText('Message (Document)')).toBeOnTheScreen();
     expect(screen.getByText('Unknown')).toBeOnTheScreen();
+    expect(screen.queryByText('Send from')).toBeNull();
     expect(screen.queryByText(/Join us/)).toBeNull();
     unmount();
     current = broadcast({ ...bare, kind: 'IMAGE' });

@@ -60,11 +60,11 @@ export function activeFilterNames(t: Translate, values: ContactFilterValues): st
 }
 
 /**
- * The people list's filters. They live above the tabs, so a group picked on
- * the Groups tab is already chosen when Users opens, and switching tabs keeps
- * what was on.
+ * The people list's filters, on top of the account shown ('' for all). They
+ * live above the tabs, so a group picked on the Groups tab is already chosen
+ * when Users opens, and switching tabs keeps what was on.
  */
-export function useContactFilters() {
+export function useContactFilters(account: string) {
   const [values, setValues] = useState(NOTHING);
   const clear = useCallback(() => setValues(NOTHING), []);
   /** Only this group: what tapping a group means. */
@@ -76,8 +76,9 @@ export function useContactFilters() {
       ),
       group_jid: values.group?.jid ?? null,
       community_jid: values.community?.jid ?? null,
+      ...(account ? { account } : {}),
     }),
-    [values],
+    [values, account],
   );
   return { values, setValues, clear, showGroup, scope };
 }

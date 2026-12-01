@@ -4,10 +4,13 @@ import { Text, XStack, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { accountNames } from '@/features/wa/accounts';
+import type { WaAccount } from '@/features/wa/types';
 import {
   activeFilterNames,
   type ContactFilters,
 } from '@/features/whatsapp-generator/contactFilters';
+import type { ContactFacetsState } from '@/features/whatsapp-generator/useContactFacets';
 import { useContacts } from '@/features/whatsapp-generator/useContacts';
 import { useReloadRef, type ReloadRef } from '@/hooks/useReloadRef';
 import { useReturnFocus } from '@/hooks/useReturnFocus';
@@ -21,6 +24,8 @@ import { ContactRow } from './ContactRow';
 
 interface Props {
   filters: ContactFilters;
+  facets: ContactFacetsState;
+  accounts: readonly WaAccount[];
   top: ReactElement;
   /** Set to this list's reload, for the header's actions. */
   reloadRef: ReloadRef;
@@ -67,7 +72,7 @@ function FilterTools({
 }
 
 /** Everyone extracted from WhatsApp: filter, select, add to leads, or open one person. */
-export function UsersTab({ filters, top, reloadRef }: Readonly<Props>) {
+export function UsersTab({ filters, facets, accounts, top, reloadRef }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const { search, setSearch, list, picked } = useContacts(filters);
@@ -99,6 +104,7 @@ export function UsersTab({ filters, top, reloadRef }: Readonly<Props>) {
         renderRow={(row) => (
           <ContactRow
             row={row}
+            accounts={accountNames(row.accounts, accounts)}
             ticked={picked.has(row.id)}
             onToggle={picked.toggle}
             onOpen={open}
@@ -124,7 +130,11 @@ export function UsersTab({ filters, top, reloadRef }: Readonly<Props>) {
         />
       ) : null}
       {filtering ? (
-        <ContactFiltersSheet filters={filters} onClose={() => setFiltering(false)} />
+        <ContactFiltersSheet
+          filters={filters}
+          facets={facets}
+          onClose={() => setFiltering(false)}
+        />
       ) : null}
       {adding ? (
         <AddToLeadsSheet

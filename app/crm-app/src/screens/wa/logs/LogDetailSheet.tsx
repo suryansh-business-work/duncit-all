@@ -55,7 +55,10 @@ export function LogDetailSheet({ log, onChanged, onResolve, onClose }: Readonly<
         setStatus(t('crmWaGen.logs.paused', { count }));
         return;
       }
-      await gqlRequest(CrmAppWhatsappConnectDocument, { restart: true });
+      await gqlRequest(CrmAppWhatsappConnectDocument, {
+        restart: true,
+        account_id: log.account_id ?? null,
+      });
       setStatus(t('crmWaGen.logs.reconnecting'));
     });
   const explain = () =>

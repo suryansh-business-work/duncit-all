@@ -3,9 +3,10 @@ import * as ImagePicker from 'expo-image-picker';
 
 import * as docs from '@/graphql/waBroadcasts';
 import * as ops from '@/graphql/waOps';
+import { CrmAppWhatsappAccountsDocument } from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
-import { renderWithTheme } from '@/test-utils';
+import { renderWithTheme, waAccount } from '@/test-utils';
 import { BulkSendScreen } from '../user-leads/send/BulkSendScreen';
 
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
@@ -50,6 +51,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   health = 'OK';
   answers = new Map<unknown, Handler>([
+    [CrmAppWhatsappAccountsDocument, () => ({ waAccounts: [waAccount()] })],
     [docs.CrmAppWaPreviewBroadcastDocument, () => ({ waPreviewBroadcast: PREVIEW })],
     [
       docs.CrmAppWaCreateBroadcastDocument,
@@ -89,6 +91,7 @@ describe('BulkSendScreen', () => {
     expect(callsTo(docs.CrmAppWaPreviewBroadcastDocument)[0]?.[1]).toEqual({
       selection: { ids: ['u1', 'u2'] },
       text: 'Hi {{name|there}}',
+      account_id: null,
     });
     expect(await screen.findByTestId('stat-eligible')).toHaveProp('aria-label', 'Will get it: 1');
     expect(screen.getByText('Flagged do not include in campaigns: 1')).toBeOnTheScreen();
@@ -113,6 +116,62 @@ describe('BulkSendScreen', () => {
       },
     });
     expect(mockNav.replace).toHaveBeenCalledWith('WaBroadcast', { id: 'b9' });
+  });
+
+  it('goes out from the account chosen, which the check is made for too', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [
+        waAccount(),
+        waAccount({ id: 'acc2', phone: '919800000002', name: 'Duncit Pune' }),
+        waAccount({ id: 'acc3', status: 'ERROR', phone: '919800000003', name: null }),
+      ],
+    }));
+    renderWithTheme(<BulkSendScreen />);
+    expect(await screen.findByTestId('wa-send-from')).toHaveProp(
+      'aria-label',
+      'Send from: The first connected account',
+    );
+    await press('wa-send-from');
+    // Only connected accounts can send.
+    expect(screen.queryByTestId('wa-send-from-acc3')).toBeNull();
+    await press('wa-send-from-acc2');
+    expect(screen.getByTestId('wa-send-from')).toHaveProp(
+      'aria-label',
+      'Send from: Duncit Pune (+919800000002)',
+    );
+    await write();
+    await press('wa-send-next');
+    expect(callsTo(docs.CrmAppWaPreviewBroadcastDocument)[0]?.[1]).toMatchObject({
+      account_id: 'acc2',
+    });
+    await screen.findByTestId('stat-eligible');
+    expect(screen.queryByTestId('wa-send-from')).toBeNull();
+    await press('wa-send-next');
+    await press('wa-send-draft');
+    expect(callsTo(docs.CrmAppWaCreateBroadcastDocument)[0]?.[1].input).toMatchObject({
+      account_id: 'acc2',
+      start: false,
+    });
+  });
+
+  it('leaves the account to the server again when the choice is taken back', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [waAccount(), waAccount({ id: 'acc2', phone: '919800000002', name: null })],
+    }));
+    renderWithTheme(<BulkSendScreen />);
+    await screen.findByTestId('wa-send-from');
+    await press('wa-send-from');
+    await press('wa-send-from-acc2');
+    await press('wa-send-from');
+    await press('wa-send-from-');
+    await write();
+    await press('wa-send-next');
+    await screen.findByTestId('stat-eligible');
+    await press('wa-send-next');
+    await press('wa-send-draft');
+    expect(callsTo(docs.CrmAppWaCreateBroadcastDocument)[0]?.[1].input).not.toHaveProperty(
+      'account_id',
+    );
   });
 
   it('saves a draft without the word, and forgets the word when the message changes', async () => {

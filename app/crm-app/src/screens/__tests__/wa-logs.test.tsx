@@ -26,9 +26,10 @@ const log = (o: Record<string, unknown> = {}) => ({
   resolved_at: null,
   resolved_by_name: null,
   resolved_note: null,
+  account_id: null as string | null,
   ...o,
 });
-const LOST = log();
+const LOST = log({ account_id: 'acc2' });
 const RESTRICTED = log({
   id: 'g2',
   level: 'WARNING',
@@ -116,7 +117,7 @@ describe('WaLogsScreen', () => {
   });
 
   it('opens a log, restarts the connection, and explains it with AI', async () => {
-    answers.set(CrmAppWhatsappConnectDocument, () => ({ waConnect: { status: 'CONNECTING' } }));
+    answers.set(CrmAppWhatsappConnectDocument, () => ({ waConnect: { id: 'acc2' } }));
     answers.set(ops.CrmAppWaExplainLogDocument, () => ({
       waExplainGatewayLog: { ...LOST, ai_advice: 'Scan the QR again.' },
     }));
@@ -126,7 +127,10 @@ describe('WaLogsScreen', () => {
     expect(screen.getByText('Connection · SESSION_LOST')).toBeOnTheScreen();
     expect(screen.getByText('Restart the connection')).toBeOnTheScreen();
     await press('wa-log-action');
-    expect(callsTo(CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({ restart: true });
+    expect(callsTo(CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({
+      restart: true,
+      account_id: 'acc2',
+    });
     expect(await screen.findByTestId('wa-log-status')).toHaveTextContent(
       /The connection is restarting/,
     );
@@ -136,6 +140,18 @@ describe('WaLogsScreen', () => {
     expect(screen.getByText('Explain again')).toBeOnTheScreen();
     await press('wa-log-sheet-close');
     expect(screen.queryByTestId('wa-log-sheet')).toBeNull();
+  });
+
+  it('restarts the first account for a log about none of them', async () => {
+    rows = [log()];
+    answers.set(CrmAppWhatsappConnectDocument, () => ({ waConnect: { id: 'default' } }));
+    renderWithTheme(<WaLogsScreen />);
+    await open('g1');
+    await press('wa-log-action');
+    expect(callsTo(CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({
+      restart: true,
+      account_id: null,
+    });
   });
 
   it('pauses every bulk send from a restriction, and shows why an action failed', async () => {

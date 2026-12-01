@@ -7,9 +7,10 @@ import { useVideoPlayer } from 'expo-video';
 
 import { uniqueMessages } from '@/features/wa/useWaChat';
 import * as ops from '@/graphql/waOps';
+import { CrmAppWhatsappAccountsDocument } from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
-import { renderWithTheme } from '@/test-utils';
+import { renderWithTheme, waAccount } from '@/test-utils';
 import { WaChat } from '../wa/chat/WaChat';
 import { kindOfMime } from '../wa/chat/WaBubbleMedia';
 
@@ -26,6 +27,7 @@ const player = { play: jest.fn(), pause: jest.fn() };
 let playing: boolean;
 const message = (o: Record<string, unknown> = {}) => ({
   id: 'm1',
+  account_phone: null as string | null,
   direction: 'IN',
   group_name: null,
   kind: 'TEXT',
@@ -59,6 +61,7 @@ beforeEach(() => {
   items = [message()];
   total = 1;
   answers = new Map<unknown, Handler>([
+    [CrmAppWhatsappAccountsDocument, () => ({ waAccounts: [waAccount()] })],
     [ops.CrmAppWaMessagesDocument, () => ({ waMessages: { total, items } })],
     [
       ops.CrmAppWaSendMessageDocument,
@@ -106,6 +109,37 @@ describe('WaChat — reading', () => {
       page: 1,
       page_size: 25,
     });
+  });
+
+  it('says which account each message is on, once several are linked', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [
+        waAccount(),
+        waAccount({ id: 'acc2', status: 'DISCONNECTED', phone: '919800000002', name: null }),
+      ],
+    }));
+    items = [
+      message({ id: 'm4', text: 'Old one' }),
+      message({ id: 'm3', text: 'From a logged out number', account_phone: '919800000009' }),
+      message({ id: 'm2', text: 'Second', account_phone: '919800000002' }),
+      message({ text: 'First', account_phone: '919812345678' }),
+    ];
+    chat();
+    expect(await screen.findByText('First', {}, SLOW)).toBeOnTheScreen();
+    expect(screen.getByText('Account: Duncit Sales (+919812345678)')).toBeOnTheScreen();
+    expect(screen.getByText('Account: +919800000002')).toBeOnTheScreen();
+    expect(screen.getByText('Account: +919800000009')).toBeOnTheScreen();
+    expect(screen.getAllByText(/^Account: /)).toHaveLength(3);
+    // One of the two is connected: there is nothing to choose from.
+    expect(screen.queryByTestId('wa-chat-from')).toBeNull();
+  });
+
+  it('says nothing about accounts while there is one', async () => {
+    items = [message({ account_phone: '919812345678' })];
+    chat();
+    expect(await screen.findByText('Hello there', {}, SLOW)).toBeOnTheScreen();
+    expect(screen.queryByText(/^Account: /)).toBeNull();
+    expect(callsTo(CrmAppWhatsappAccountsDocument)[0]?.[1]).toEqual({ refresh: false });
   });
 
   it('shows a sent message with a status this build does not know as unknown', async () => {
@@ -315,6 +349,35 @@ describe('WaChat — sending', () => {
     });
     expect(await screen.findByText('Message sent')).toBeOnTheScreen();
     await waitFor(() => expect(screen.getByTestId('wa-message-text')).toHaveProp('value', ''));
+  });
+
+  it('goes out from the account chosen, or the one that already talks with the person', async () => {
+    answers.set(CrmAppWhatsappAccountsDocument, () => ({
+      waAccounts: [waAccount(), waAccount({ id: 'acc2', phone: null, name: null })],
+    }));
+    chat();
+    await screen.findByText('Hello there', {}, SLOW);
+    expect(await screen.findByTestId('wa-chat-from')).toHaveProp(
+      'aria-label',
+      'Send from: The account that already talks with this person',
+    );
+    await press('wa-chat-from');
+    expect(screen.getByTestId('wa-chat-from-acc2')).toHaveProp('aria-label', 'WhatsApp account');
+    await press('wa-chat-from-acc2');
+    fireEvent.changeText(screen.getByTestId('wa-message-text'), 'Hi');
+    await press('wa-message-send');
+    expect(await screen.findByText('Message sent')).toBeOnTheScreen();
+    await press('wa-chat-from');
+    await press('wa-chat-from-');
+    fireEvent.changeText(screen.getByTestId('wa-message-text'), 'Hi again');
+    await press('wa-message-send');
+    const inputs = callsTo(ops.CrmAppWaSendMessageDocument).map(([, vars]) => vars.input);
+    expect(inputs[0]).toMatchObject({ account_id: 'acc2', text: 'Hi' });
+    expect(inputs[1]).toMatchObject({ text: 'Hi again' });
+    expect(inputs[1]).not.toHaveProperty('account_id');
+    // Groups are answered nowhere, so there is no account to choose either.
+    fireEvent.press(screen.getByTestId('wa-chat-scope-GROUPS'));
+    expect(screen.queryByTestId('wa-chat-from')).toBeNull();
   });
 
   it('keeps a message the gateway refused in the box, with the reason', async () => {

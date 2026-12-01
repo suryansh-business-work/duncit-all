@@ -11,7 +11,9 @@ import type { Translate } from '@/i18n/fallback';
 
 interface Props {
   row: GroupRowData;
-  /** Reading members needs the linked number. */
+  /** The linked accounts that are in it, in words. */
+  accounts: string;
+  /** Reading members needs a connected account. */
   canRefresh: boolean;
   refreshing: boolean;
   onOpen: () => void;
@@ -19,11 +21,12 @@ interface Props {
 }
 
 /** "Label: value" for what is known, nothing for what is not. */
-function factLines(t: Translate, row: GroupRowData): string[] {
+function factLines(t: Translate, row: GroupRowData, accounts: string): string[] {
   const facts: [string, string | number | null | undefined][] = [
     [t('crmWaGen.groups.colCommunity'), row.community_name],
     [t('crmWaGen.groups.colMembers'), row.members_count],
     [t('crmWaGen.groups.colVisible'), row.visible_members],
+    [t('crmWaGen.accounts.column'), accounts],
     [t('crmWaGen.groups.colCity'), row.ai_city],
     [t('crmWaGen.groups.colArea'), row.ai_area],
     [t('crmWaGen.groups.colTopic'), row.ai_topic],
@@ -38,7 +41,14 @@ function factLines(t: Translate, row: GroupRowData): string[] {
 }
 
 /** One group: its size, what AI read in its name, and reading its members again. */
-export function GroupRow({ row, canRefresh, refreshing, onOpen, onRefresh }: Readonly<Props>) {
+export function GroupRow({
+  row,
+  accounts,
+  canRefresh,
+  refreshing,
+  onOpen,
+  onRefresh,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <XStack {...SURFACE} padding={0} alignItems="flex-start" testID={`wa-group-${row.id}`}>
@@ -53,7 +63,7 @@ export function GroupRow({ row, canRefresh, refreshing, onOpen, onRefresh }: Rea
         testID={`wa-group-${row.id}-open`}
       >
         <Text fontWeight="700">{row.name || t('crmApp.common.dash')}</Text>
-        {factLines(t, row).map((line) => (
+        {factLines(t, row, accounts).map((line) => (
           <Text key={line} color="$muted" fontSize="$2">
             {line}
           </Text>

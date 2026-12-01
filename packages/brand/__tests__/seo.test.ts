@@ -6,6 +6,8 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
   buildWebSiteJsonLd,
+  EXPERIENCE_SHELLS,
+  PREVIEW_DISALLOW,
   routesFromPageFiles,
   serializeJsonLd,
 } from '../src/seo';
@@ -22,6 +24,10 @@ describe('buildRobotsTxt', () => {
     const robots = buildRobotsTxt('https://duncit.com', ['/policy/_reader', '/private']);
     expect(robots).toContain('Allow: /\nDisallow: /policy/_reader\nDisallow: /private\n');
     expect(robots.trimEnd().endsWith('Sitemap: https://duncit.com/sitemap.xml')).toBe(true);
+  });
+
+  it('keeps campaign previews out of search engines', () => {
+    expect(buildRobotsTxt('https://duncit.com', [PREVIEW_DISALLOW])).toContain('Disallow: /*?wx_preview=\n');
   });
 
   it('is served as plain text', () => {
@@ -57,6 +63,10 @@ describe('buildSitemapXml', () => {
 });
 
 describe('routesFromPageFiles', () => {
+  it('leaves the empty campaign and occasion shells out of a sitemap', () => {
+    expect(routesFromPageFiles(['./index.astro', './campaign/index.astro', './occasion/index.astro', './about.astro'], EXPERIENCE_SHELLS)).toEqual(['/', '/about/']);
+  });
+
   const files = [
     './index.astro',
     './about.astro',

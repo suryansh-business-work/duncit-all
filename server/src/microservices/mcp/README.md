@@ -377,6 +377,26 @@ an Intel user never gets the AI console's other tools. Approving what Intel prop
 (`intelDecideApproval`) is not a tool; a person does it in Intel. The same holds for Ask Duncit
 (`decideAskDuncitAction`).
 
+### Workflows (`/workflows/mcp`, derived from GraphQL)
+
+Everything a person does in the Workflows console (`workflows.duncit.com`) is a tool on the `workflows`
+connector, down to one step: `workflows_add_workflow_node`, `workflows_update_workflow_node`,
+`workflows_remove_workflow_node`, `workflows_connect_workflow_nodes`, `workflows_disconnect_workflow_nodes`.
+The kinds of steps and their settings come from `workflows_workflow_node_kinds`, the Duncit tools a step may use from
+`workflows_workflow_tools` / `workflows_workflow_tool`, so a client never guesses either. Every save answers with `issues`.
+
+- A run acts with the **live roles of the person it belongs to**. A step that calls a tool goes through the same
+  pipeline as a call over MCP: validation, role check, audit log, rate limit.
+- A workflow can never change workflows, and no tool can answer what a run asks.
+  `decideWorkflowApproval`, `trustWorkflowStep` and `updateWorkflowSafety` are in the denylist, and the resolvers
+  refuse them again when a call comes over MCP: a person answers them in the console.
+- Changes in finance, loyalty, users, HR, legal and tech always wait for a person. Trust does not lift that.
+- `mode: TEST` reads for real and only describes a change. Running live, switching on, scheduling, retrying,
+  taking changes back and deleting are confirmed tools (`mcp_confirm`).
+- `workflows_generate_workflow`, `workflows_revise_workflow` and `workflows_improve_workflow` run Duncit's own AI. A
+  client that can draw the workflow itself uses the plain tools.
+- Prompts: `build_workflow`, `why_did_workflow_fail`, `improve_workflow`.
+
 ### Ask Duncit access, guard and context (derived from GraphQL)
 
 On `ai`: logs (`askDuncitTurnTable`, `askDuncitTurn`), people (`askDuncitUsersTable`, `askDuncitUser`,

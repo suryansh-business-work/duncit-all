@@ -13,6 +13,9 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  // The Workflows console got its screens.
+  "shell.portal.workflows.promoText": ["The home of Duncit’s workflows. Its first screens are on the way."],
+  "shell.portal.workflows.tagline": ["Duncit workflows, in one place."],
   // Marketing > Status became Custom Status.
   "marketing.status.createStatus": ["Create status"],
   "marketing.status.deleteStatus": ["Delete status"],

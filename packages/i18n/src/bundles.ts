@@ -47,6 +47,7 @@ import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
 import { MCP_BUNDLE } from './bundles/mcp';
 import { UPLOADS_BUNDLE } from './bundles/uploads';
+import { WORKFLOWS_BUNDLE } from './bundles/workflows';
 import { LOYALTY_BUNDLE } from './bundles/loyalty';
 import { TESTS_BUNDLE } from './bundles/tests';
 import { TESTS_UNIT_BUNDLE } from './bundles/tests-unit';
@@ -216,6 +217,7 @@ export {
   GIG_JOBS_BUNDLE,
   MCP_BUNDLE,
   UPLOADS_BUNDLE,
+  WORKFLOWS_BUNDLE,
   LOYALTY_BUNDLE,
   TESTS_BUNDLE,
   TESTS_UNIT_BUNDLE,
@@ -352,6 +354,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   gigJobs: GIG_JOBS_BUNDLE,
   mcp: MCP_BUNDLE,
   uploads: UPLOADS_BUNDLE,
+  workflows: WORKFLOWS_BUNDLE,
   loyalty: LOYALTY_BUNDLE,
   tests: TESTS_BUNDLE,
   testsUnit: TESTS_UNIT_BUNDLE,

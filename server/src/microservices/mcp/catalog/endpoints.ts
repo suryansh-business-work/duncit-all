@@ -64,6 +64,8 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   // Its module is filed under AI, so only Intel's own operations are listed
   // (connector-shared.ts) — never the rest of the AI console.
   { key: 'intel', label: 'Duncit Intel', portal: 'intel', categories: [] },
+  // Builds and runs workflows; what a run does elsewhere is still the person's own consoles' tools.
+  { key: 'workflows', label: 'Workflows', portal: 'workflows', categories: ['workflows'] },
   { key: 'localization', label: 'Localization', portal: 'localization', categories: ['localization'] },
   { key: 'legal', label: 'Legal', portal: 'legal', categories: ['legal'] },
   { key: 'support', label: 'Support', portal: 'support', categories: ['support', 'moderation'] },

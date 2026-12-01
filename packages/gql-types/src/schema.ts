@@ -24234,6 +24234,8 @@ export type Mutation = {
   addTestFlightBuildToGroup: TestFlightPage;
   addTutorialComment: TutorialComment;
   addUserRole: User;
+  /** Adds one step, and the arrow to it. */
+  addWorkflowNode: Workflow;
   /** Correct a design's printed stock by delta (+ after a print run, − for damaged cards), with the reason. */
   adjustGiftCardDesignStock: GiftCardDesign;
   /**  Admin-only: append a delta with an optional remark. Returns the updated score.  */
@@ -24703,6 +24705,8 @@ export type Mutation = {
   connectEmailTemplateFragments: EmailFragmentConnectResult;
   /** Auth-required: link a Google account from Profile > Connected Accounts. */
   connectGoogleAccount: ConnectedAccounts;
+  /** Draws an arrow from one step's exit to another step. */
+  connectWorkflowNodes: Workflow;
   /** Mute or unmute yourself, hold or resume the lead, or end the call. Only the agent who placed the call may. */
   controlCrmCall: CrmCallControlResult;
   /** Host: arm the buzzer for a fresh round, or disarm it. */
@@ -24881,6 +24885,13 @@ export type Mutation = {
   createWebsiteContent: WebsiteContentItem;
   createWebsiteNavItem: WebsiteNavItem;
   createWebsiteReel: WebsiteReel;
+  /** A new draft with only a Start. Then add steps with addWorkflowNode, or draw everything with saveWorkflowGraph. */
+  createWorkflow: Workflow;
+  /** A draft of your own from a ready workflow. */
+  createWorkflowFromTemplate: Workflow;
+  createWorkflowLesson: WorkflowLesson;
+  /** Runs a workflow by itself at the times a cron names. */
+  createWorkflowSchedule: WorkflowSchedule;
   crmDeleteWebsitePage: Scalars['Boolean']['output'];
   crmExcelImport: CrmExcelImportResult;
   /** Fetch + extract readable content for a single discovered page. */
@@ -24927,6 +24938,8 @@ export type Mutation = {
   decidePortalSecurityException: PortalSecurityException;
   /** Approve, partially approve or reject a pending withdrawal; an approval pays through Razorpay. */
   decideWithdrawal: WalletWithdrawal;
+  /** A person's answer to what a run asked. A person in the console only. */
+  decideWorkflowApproval: WorkflowApproval;
   /** Owner declines a pending booking request — the slot frees up again. round: the offer round read. */
   declineVenueSlotRequest: VenueSlot;
   /** Permanently remove an ad request. */
@@ -25182,6 +25195,11 @@ export type Mutation = {
   deleteWebsiteContent: Scalars['Boolean']['output'];
   deleteWebsiteNavItem: Scalars['Boolean']['output'];
   deleteWebsiteReel: Scalars['Boolean']['output'];
+  /** Removes a workflow and switches its schedules off. Its runs stay in the history. */
+  deleteWorkflow: Scalars['Boolean']['output'];
+  deleteWorkflowLesson: Scalars['Boolean']['output'];
+  deleteWorkflowRun: Scalars['Boolean']['output'];
+  deleteWorkflowSchedule: Scalars['Boolean']['output'];
   /**  Legal-only: keep the deduction and tell the person (in-app + email).  */
   denyHealthAppeal: HealthAppeal;
   denyMcpAuthorization: McpAuthorizationDecision;
@@ -25230,6 +25248,7 @@ export type Mutation = {
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
   disconnectSocialAccount: Scalars['Boolean']['output'];
+  disconnectWorkflowNodes: Workflow;
   /** Record that the signed-in user closed this popup, so it never returns. */
   dismissAppPopup: Scalars['Boolean']['output'];
   /** Hide one finished job from the drawer. */
@@ -25275,6 +25294,7 @@ export type Mutation = {
   duplicateOccasionTheme: OccasionTheme;
   duplicateSimulatorDevice: SimulatorDevice;
   duplicateSimulatorScenario: SimulatorScenario;
+  duplicateWorkflow: Workflow;
   /**
    * Reserve a place in Slack for one suite's recording. Tech/Super admin only.
    *
@@ -25376,6 +25396,8 @@ export type Mutation = {
   generateSocialIdeas: Array<SocialIdea>;
   /** Ask OpenAI for the verdict on a finished run — capacity, bottlenecks, upgrades. Replaces an earlier verdict. */
   generateStressVerdict: StressRun;
+  /** AI draws a draft from a description in words. It uses AI and costs tokens. */
+  generateWorkflow: Workflow;
   /**
    * Ask for somewhere to put a file. The folder is fixed on the pass, so one
    * issued for avatars cannot be spent writing somewhere else.
@@ -25488,6 +25510,8 @@ export type Mutation = {
   importTranslationKeys: Scalars['Int']['output'];
   /** Server fetches a public https URL (SSRF-safe: https only, public IPs only, every redirect re-checked, size cap = Upload Settings) and stores it where storage says (AUTO by default). UPLOADS write roles. */
   importUploadFromUrl: StoredUpload;
+  /** AI suggests improvements from how the workflow really ran. It uses AI and costs tokens, and changes nothing. */
+  improveWorkflow: Array<WorkflowImprovement>;
   incrementPodHits: Pod;
   /** Refund the captured amount not yet refunded through Razorpay, at most once. FINANCE_MANAGER / SUPER_ADMIN. */
   initiateFailedPaymentRefund: FailedPaymentDetail;
@@ -25717,10 +25741,14 @@ export type Mutation = {
   notifyPolicyAcceptedUsers: Scalars['Int']['output'];
   /** Admin: offer the place to one matching partner. Nothing on the pod moves yet. */
   offerPodChange: PodChangeRequest;
+  /** The kill switch: no workflow starts and every run stops at its next step. */
+  pauseAllWorkflows: WorkflowSettings;
   /** Stop a campaign that is going out; it can be resumed. */
   pauseCampaign: Campaign;
   pauseEnrollment: OutreachEnrollment;
   pauseSimulatorRecording: SimulatorRecording;
+  /** Stops the run before its next step, until it is resumed. */
+  pauseWorkflowRun: WorkflowRun;
   /** Finance: pay a salary HR held, once its reason is fixed. Reads the bank account fresh from the HR record. */
   payHeldHrPayrollLine: HrPayrollLine;
   permanentlyDeleteInventoryProduct: Scalars['Boolean']['output'];
@@ -25818,6 +25846,8 @@ export type Mutation = {
   ratePodChallengeCompetitor: PodChallenge;
   /** Was this helpful? true, false, or null to take the answer back. */
   rateTutorial: TutorialRatingResult;
+  /** 1 to 5 stars for a run or a workflow. Rating again replaces yours. */
+  rateWorkflow: WorkflowRating;
   /** Competitor: check in at a checkpoint with the code its QR link carries. */
   reachPodChallengeCheckpoint: PodChallenge;
   /** Toggles a reaction on a pod OR club chat message. */
@@ -25992,6 +26022,8 @@ export type Mutation = {
   removeUserRole: User;
   /** Delete a downloaded model that is not the active one. */
   removeWhisperModel: Scalars['Boolean']['output'];
+  /** Takes one step out. bridge connects what was before it to what was after. */
+  removeWorkflowNode: Workflow;
   renameAskDuncitConversation: AskDuncitConversation;
   /** Rename in place. Purging the CDN copy costs a purge credit, so it is opt-in. */
   renameMediaFile: MediaItem;
@@ -26227,6 +26259,8 @@ export type Mutation = {
   /** Public, needs a live email proof. Texts a 6-digit code to a +91 mobile (optional step). */
   requestVenueKitPhoneOtp: VenueKitOtpRequest;
   requestWithdrawal: WalletWithdrawal;
+  /** Starts a new run with the same inputs. */
+  rerunWorkflow: WorkflowRun;
   /** Uploads portal: run the AI image check again (images only). UPLOADS write roles. */
   rescanUploadedFile: UploadedFile;
   /** Move the caller's own meeting to a new open slot (one-time; keeps contact details, resets staff scheduling). */
@@ -26322,6 +26356,10 @@ export type Mutation = {
   restoreSimulatorScenario: SimulatorScenario;
   /** Puts an earlier timeline back as a new one. */
   restoreSimulatorVideo: SimulatorProject;
+  /** Brings a saved version back, as a new version. */
+  restoreWorkflowVersion: Workflow;
+  /** Lifts the kill switch; the runs it paused carry on. */
+  resumeAllWorkflows: WorkflowSettings;
   /** Answer a test run that is waiting for the contact, or let it time out. */
   resumeAutomationTest: AutomationRun;
   /** Carry on with a paused campaign's remaining people. */
@@ -26331,6 +26369,7 @@ export type Mutation = {
   /** A person gives the session back to AI. */
   resumeSimulatorAutomation: SimulatorSession;
   resumeSimulatorRecording: SimulatorRecording;
+  resumeWorkflowRun: WorkflowRun;
   /** Try the people a finished campaign failed to reach again. Nobody is written to twice. */
   retryCampaign: Campaign;
   /** Run a finished, failed or cancelled discovery again with the same request. */
@@ -26361,12 +26400,16 @@ export type Mutation = {
   retryWaCampaign: WaCampaign;
   /** Start a failed or stalled payout again (a failed one is a new, deliberate attempt). */
   retryWithdrawalPayout: WalletWithdrawal;
+  /** Carries a failed or stopped run on: does the failed step again, or skips it. Finished steps are not done again. */
+  retryWorkflowRun: WorkflowRun;
   /** Send an approved run back to draft, with what needs to change (HR, or Finance declining to release it). */
   returnHrPayrollRun: HrPayrollRun;
   /** Validate a logged address again. The earlier validation is kept. */
   revalidateEmail: EmailValidation;
   /** Re-run the AI + Razorpay check on a case's latest evidence. */
   reverifyFailedPayment: FailedPaymentDetail;
+  /** Takes back what a run changed, as you, newest first, where there is an exact way back. Read workflowRunRevertPlan first. */
+  revertWorkflowRun: WorkflowRun;
   /** Marketing approves (freezes cost) or rejects, with remarks. */
   reviewAdRequest: AdRequest;
   /** ACCEPTED | DISMISSED. add_to_knowledge drafts an article from the corrected answer. */
@@ -26396,6 +26439,10 @@ export type Mutation = {
   reviewVerification: Verification;
   /** @deprecated Use decideWithdrawal: it approves, partially approves or rejects, and pays through Razorpay. */
   reviewWithdrawal: WalletWithdrawal;
+  /** Says whether an AI decision was right, what should have been done, and what to do next time. */
+  reviewWorkflowDecision: WorkflowDecision;
+  /** AI changes a workflow as asked, as a new version. It uses AI and costs tokens. */
+  reviseWorkflow: Workflow;
   revokeAdminAccess: User;
   revokeApiKey: ApiKey;
   revokeBadge: Scalars['Boolean']['output'];
@@ -26453,6 +26500,8 @@ export type Mutation = {
   runMarketingAgent: Scalars['ID']['output'];
   /** Runs up to 40 steps in order and stops at the first that fails. Never types passwords, codes or cards. */
   runSimulatorSteps: SimulatorStepsOutcome;
+  /** Starts a workflow. Steps that change data follow its approval rules. */
+  runWorkflow: WorkflowRun;
   /** Save a notification, popup or status campaign, and start it now, schedule it or keep it as a draft. It reaches only people with a Duncit account, on the devices chosen. */
   saveAppCampaign: Campaign;
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
@@ -26555,6 +26604,8 @@ export type Mutation = {
   saveWebsiteEarnSection: WebsiteEarnSection;
   /** Save a WhatsApp campaign, and start it now, schedule it or keep it as a draft. Starting is refused when the wallet cannot pay for it, unless the settings allow it. */
   saveWhatsappCampaign: Campaign;
+  /** Replaces the whole drawing, as a new version. Answers with what is wrong with it. */
+  saveWorkflowGraph: Workflow;
   /** Record an exit. A past last working day exits now and removes the Employee console; otherwise notice is served. */
   scheduleHrEmployeeExit: HrEmployee;
   /**
@@ -26871,6 +26922,10 @@ export type Mutation = {
   setWhatsappScenarioEnabled: WaScenarioBoard;
   /** Set the admin's own header asset for one scenario. An empty url clears it. Reconcile never overwrites it. */
   setWhatsappScenarioMedia: WaScenarioBoard;
+  setWorkflowImprovementStatus: WorkflowImprovement;
+  setWorkflowScheduleEnabled: WorkflowSchedule;
+  /** ACTIVE lets schedules and other workflows start it. Refused while it has errors. */
+  setWorkflowStatus: Workflow;
   /** Email the signed contract, with the PDF attached. */
   shareContract: Scalars['Boolean']['output'];
   /** Email the signed contract, with the PDF attached. */
@@ -27001,6 +27056,8 @@ export type Mutation = {
   stopSimulatorRecording: SimulatorRecording;
   /** Ask a live run to stop. */
   stopStressRun: StressRun;
+  /** Ends a run: after the step it is on, or now. */
+  stopWorkflowRun: WorkflowRun;
   storeAddOrderNote: ProductOrder;
   storeAddToCart: StoreCart;
   storeAdminCancelOrder: ProductOrder;
@@ -27293,6 +27350,8 @@ export type Mutation = {
   testMobileConnection: MobileConnectionResult;
   /** Opens a browser, signs in, and closes it again. */
   testSimulatorAccount: SimulatorAccount;
+  /** Places the steps neatly. */
+  tidyWorkflow: Workflow;
   toggleCrmReminderDone: CrmReminder;
   /** Like/unlike a pod comment — returns the updated comment (explore item 4). */
   togglePodCommentLike: PodComment;
@@ -27331,6 +27390,8 @@ export type Mutation = {
   triggerE2eRun: TriggerE2eRunResult;
   /** Start a stress run against this server's own environment. Production needs SUPER_ADMIN and confirm_text. */
   triggerStressRun: StressRun;
+  /** Lets one step change data without asking each time, or takes that back. A person in the console only. */
+  trustWorkflowStep: Workflow;
   unarchiveAiPrompt: AiPromptDetail;
   /** Lift a block made earlier. Follows cut by it are not restored. */
   unblockUser: Scalars['Boolean']['output'];
@@ -27657,6 +27718,15 @@ export type Mutation = {
   /** Change what WhatsApp messages cost. Past campaigns keep what they cost. */
   updateWhatsappRates: WhatsappRates;
   updateWithdrawalMinimums: WithdrawalMinimums;
+  /** Its name, description, tags and rules. */
+  updateWorkflow: Workflow;
+  updateWorkflowLesson: WorkflowLesson;
+  /** Changes one step's settings, title or place. */
+  updateWorkflowNode: Workflow;
+  /** What always waits for a person, and what no workflow may use. A person in the console only. */
+  updateWorkflowSafety: WorkflowSettings;
+  updateWorkflowSchedule: WorkflowSchedule;
+  updateWorkflowSettings: WorkflowSettings;
   /** One part as base64, numbered from 0, in any order; sending a part again replaces it. Each part is decoded on its own, so cut the FILE into parts and encode each one. UPLOADS write roles. */
   uploadFileChunk: UploadSession;
   /** Store one file sent as base64 (up to about 10 MB decoded; startChunkedUpload for more). The content is checked against its name and type. UPLOADS write roles. */
@@ -28090,6 +28160,12 @@ export type MutationAddTutorialCommentArgs = {
 export type MutationAddUserRoleArgs = {
   role_key: Scalars['String']['input'];
   user_id: Scalars['ID']['input'];
+};
+
+
+export type MutationAddWorkflowNodeArgs = {
+  input: WorkflowAddNodeInput;
+  workflow_id: Scalars['ID']['input'];
 };
 
 
@@ -29003,6 +29079,14 @@ export type MutationConnectGoogleAccountArgs = {
 };
 
 
+export type MutationConnectWorkflowNodesArgs = {
+  exit?: InputMaybe<Scalars['String']['input']>;
+  source: Scalars['String']['input'];
+  target: Scalars['String']['input'];
+  workflow_id: Scalars['ID']['input'];
+};
+
+
 export type MutationControlCrmCallArgs = {
   action: CrmCallAction;
   log_id: Scalars['ID']['input'];
@@ -29648,6 +29732,28 @@ export type MutationCreateWebsiteReelArgs = {
 };
 
 
+export type MutationCreateWorkflowArgs = {
+  graph?: InputMaybe<WorkflowGraphInput>;
+  input: WorkflowDetailsInput;
+};
+
+
+export type MutationCreateWorkflowFromTemplateArgs = {
+  key: Scalars['String']['input'];
+  name?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationCreateWorkflowLessonArgs = {
+  input: WorkflowLessonInput;
+};
+
+
+export type MutationCreateWorkflowScheduleArgs = {
+  input: WorkflowScheduleInput;
+};
+
+
 export type MutationCrmDeleteWebsitePageArgs = {
   id: Scalars['ID']['input'];
 };
@@ -29745,6 +29851,12 @@ export type MutationDecidePortalSecurityExceptionArgs = {
 export type MutationDecideWithdrawalArgs = {
   input: DecideWithdrawalInput;
   withdrawal_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDecideWorkflowApprovalArgs = {
+  id: Scalars['ID']['input'];
+  input: WorkflowApprovalDecisionInput;
 };
 
 
@@ -30532,6 +30644,26 @@ export type MutationDeleteWebsiteReelArgs = {
 };
 
 
+export type MutationDeleteWorkflowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteWorkflowLessonArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteWorkflowScheduleArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDenyHealthAppealArgs = {
   id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
@@ -30589,6 +30721,14 @@ export type MutationDisconnectMailAutomationAccountArgs = {
 
 export type MutationDisconnectSocialAccountArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationDisconnectWorkflowNodesArgs = {
+  exit?: InputMaybe<Scalars['String']['input']>;
+  source: Scalars['String']['input'];
+  target: Scalars['String']['input'];
+  workflow_id: Scalars['ID']['input'];
 };
 
 
@@ -30713,6 +30853,12 @@ export type MutationDuplicateSimulatorDeviceArgs = {
 
 export type MutationDuplicateSimulatorScenarioArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationDuplicateWorkflowArgs = {
+  id: Scalars['ID']['input'];
+  name?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -31001,6 +31147,11 @@ export type MutationGenerateStressVerdictArgs = {
 };
 
 
+export type MutationGenerateWorkflowArgs = {
+  request: Scalars['String']['input'];
+};
+
+
 export type MutationGetImagekitAuthArgs = {
   entity_id?: InputMaybe<Scalars['ID']['input']>;
   folder?: InputMaybe<Scalars['String']['input']>;
@@ -31169,6 +31320,11 @@ export type MutationImportUploadFromUrlArgs = {
   storage?: InputMaybe<UploadStorage>;
   url: Scalars['String']['input'];
   visibility?: InputMaybe<MediaVisibility>;
+};
+
+
+export type MutationImproveWorkflowArgs = {
+  workflow_id: Scalars['ID']['input'];
 };
 
 
@@ -31617,6 +31773,11 @@ export type MutationPauseSimulatorRecordingArgs = {
 };
 
 
+export type MutationPauseWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationPayHeldHrPayrollLineArgs = {
   line_id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
@@ -31802,6 +31963,11 @@ export type MutationRatePodChallengeCompetitorArgs = {
 export type MutationRateTutorialArgs = {
   helpful?: InputMaybe<Scalars['Boolean']['input']>;
   tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRateWorkflowArgs = {
+  input: WorkflowRatingInput;
 };
 
 
@@ -32257,6 +32423,13 @@ export type MutationRemoveWhisperModelArgs = {
 };
 
 
+export type MutationRemoveWorkflowNodeArgs = {
+  bridge?: InputMaybe<Scalars['Boolean']['input']>;
+  node_id: Scalars['String']['input'];
+  workflow_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRenameAskDuncitConversationArgs = {
   id: Scalars['ID']['input'];
   title: Scalars['String']['input'];
@@ -32553,6 +32726,11 @@ export type MutationRequestWithdrawalArgs = {
 };
 
 
+export type MutationRerunWorkflowArgs = {
+  run_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRescanUploadedFileArgs = {
   id: Scalars['ID']['input'];
 };
@@ -32746,6 +32924,12 @@ export type MutationRestoreSimulatorVideoArgs = {
 };
 
 
+export type MutationRestoreWorkflowVersionArgs = {
+  version: Scalars['Int']['input'];
+  workflow_id: Scalars['ID']['input'];
+};
+
+
 export type MutationResumeAutomationTestArgs = {
   input: AutomationTestReplyInput;
 };
@@ -32769,6 +32953,11 @@ export type MutationResumeSimulatorAutomationArgs = {
 
 export type MutationResumeSimulatorRecordingArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationResumeWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -32844,6 +33033,12 @@ export type MutationRetryWithdrawalPayoutArgs = {
 };
 
 
+export type MutationRetryWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
+  mode?: InputMaybe<WorkflowRetryMode>;
+};
+
+
 export type MutationReturnHrPayrollRunArgs = {
   id: Scalars['ID']['input'];
   note: Scalars['String']['input'];
@@ -32857,6 +33052,11 @@ export type MutationRevalidateEmailArgs = {
 
 export type MutationReverifyFailedPaymentArgs = {
   case_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRevertWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -32968,6 +33168,18 @@ export type MutationReviewWithdrawalArgs = {
 };
 
 
+export type MutationReviewWorkflowDecisionArgs = {
+  id: Scalars['ID']['input'];
+  input: WorkflowDecisionReviewInput;
+};
+
+
+export type MutationReviseWorkflowArgs = {
+  id: Scalars['ID']['input'];
+  request: Scalars['String']['input'];
+};
+
+
 export type MutationRevokeAdminAccessArgs = {
   user_id: Scalars['ID']['input'];
 };
@@ -33046,6 +33258,11 @@ export type MutationRunMarketingAgentArgs = {
 export type MutationRunSimulatorStepsArgs = {
   session_id: Scalars['ID']['input'];
   steps: Array<SimulatorStepInput>;
+};
+
+
+export type MutationRunWorkflowArgs = {
+  input: WorkflowRunInput;
 };
 
 
@@ -33298,6 +33515,13 @@ export type MutationSaveWebsiteEarnSectionArgs = {
 
 export type MutationSaveWhatsappCampaignArgs = {
   input: WhatsappCampaignInput;
+};
+
+
+export type MutationSaveWorkflowGraphArgs = {
+  expected_version?: InputMaybe<Scalars['Int']['input']>;
+  graph: WorkflowGraphInput;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -34141,6 +34365,24 @@ export type MutationSetWhatsappScenarioMediaArgs = {
 };
 
 
+export type MutationSetWorkflowImprovementStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: WorkflowImprovementStatus;
+};
+
+
+export type MutationSetWorkflowScheduleEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetWorkflowStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: WorkflowStatus;
+};
+
+
 export type MutationShareContractArgs = {
   id: Scalars['ID']['input'];
   message?: InputMaybe<Scalars['String']['input']>;
@@ -34356,6 +34598,12 @@ export type MutationStopSimulatorRecordingArgs = {
 
 export type MutationStopStressRunArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationStopWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
+  mode?: InputMaybe<WorkflowStopMode>;
 };
 
 
@@ -35158,6 +35406,11 @@ export type MutationTestSimulatorAccountArgs = {
 };
 
 
+export type MutationTidyWorkflowArgs = {
+  workflow_id: Scalars['ID']['input'];
+};
+
+
 export type MutationToggleCrmReminderDoneArgs = {
   id: Scalars['ID']['input'];
 };
@@ -35233,6 +35486,13 @@ export type MutationTriggerE2eRunArgs = {
 
 export type MutationTriggerStressRunArgs = {
   input: TriggerStressRunInput;
+};
+
+
+export type MutationTrustWorkflowStepArgs = {
+  node_id: Scalars['String']['input'];
+  trusted: Scalars['Boolean']['input'];
+  workflow_id: Scalars['ID']['input'];
 };
 
 
@@ -36477,6 +36737,41 @@ export type MutationUpdateWhatsappRatesArgs = {
 
 export type MutationUpdateWithdrawalMinimumsArgs = {
   input: UpdateWithdrawalMinimumsInput;
+};
+
+
+export type MutationUpdateWorkflowArgs = {
+  id: Scalars['ID']['input'];
+  input: WorkflowDetailsInput;
+};
+
+
+export type MutationUpdateWorkflowLessonArgs = {
+  id: Scalars['ID']['input'];
+  input: WorkflowLessonInput;
+};
+
+
+export type MutationUpdateWorkflowNodeArgs = {
+  input: WorkflowUpdateNodeInput;
+  node_id: Scalars['String']['input'];
+  workflow_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateWorkflowSafetyArgs = {
+  input: WorkflowSafetyInput;
+};
+
+
+export type MutationUpdateWorkflowScheduleArgs = {
+  id: Scalars['ID']['input'];
+  input: WorkflowScheduleInput;
+};
+
+
+export type MutationUpdateWorkflowSettingsArgs = {
+  input: WorkflowSettingsInput;
 };
 
 
@@ -47741,6 +48036,48 @@ export type Query = {
   withdrawalRequestsTable: WalletWithdrawalTablePage;
   /** The approval dialog's data for one withdrawal. */
   withdrawalReview: WithdrawalReview;
+  /** One workflow: its steps, arrows, inputs and what is wrong with it. */
+  workflow: Workflow;
+  /** What runs are waiting for a person, and what was answered. */
+  workflowApprovalsTable: WorkflowApprovalTablePage;
+  /** The next five moments a cron names. Refused when it fires too often. */
+  workflowCronPreview: WorkflowCronPreview;
+  /** How workflows do: runs, success, what waits, what runs now, what comes next and what fails. */
+  workflowDashboard: WorkflowDashboard;
+  /** Every choice AI made by itself, why, and what a person said about it. */
+  workflowDecisionsTable: WorkflowDecisionTablePage;
+  /** AI suggestions for a workflow. */
+  workflowImprovements: Array<WorkflowImprovement>;
+  /** How effective a workflow is and why: the score, its parts, days, failures and ratings. */
+  workflowInsights: WorkflowInsights;
+  workflowLessonsTable: WorkflowLessonTablePage;
+  /** The last executions of one step with their input and output. */
+  workflowNodeExecutions: Array<WorkflowRunStep>;
+  /** Every kind of step, its settings and exits, and how values refer to earlier steps. Read it before building a workflow. */
+  workflowNodeKinds: WorkflowNodeCatalog;
+  /** How often each step ran and how it went. */
+  workflowNodeStats: Array<WorkflowNodeStats>;
+  /** One run with every step, its input, output, time and failure. */
+  workflowRun: WorkflowRun;
+  /** What taking a run's changes back would do, newest change first. */
+  workflowRunRevertPlan: Array<WorkflowUndoStep>;
+  /** One step with its whole input and output, up to 200,000 characters each. */
+  workflowRunStep: WorkflowRunStep;
+  /** Every run of every workflow. */
+  workflowRunsTable: WorkflowRunTablePage;
+  workflowSchedulesTable: WorkflowScheduleTablePage;
+  workflowSettings: WorkflowSettings;
+  /** Ready workflows to start from. */
+  workflowTemplates: Array<WorkflowTemplate>;
+  /** One tool with its arguments as JSON Schema. */
+  workflowTool: WorkflowTool;
+  workflowToolCategories: Array<WorkflowToolCategory>;
+  /** The Duncit tools a tool step may run, as you. Search by words, or list a category. */
+  workflowTools: WorkflowToolPage;
+  /** Every saved version of a workflow, newest first. */
+  workflowVersions: Array<WorkflowVersion>;
+  /** The workflows with how often each ran, its success rate, rating and effectiveness. */
+  workflowsTable: WorkflowTablePage;
 };
 
 
@@ -53951,6 +54288,108 @@ export type QueryWithdrawalRequestsTableArgs = {
 
 export type QueryWithdrawalReviewArgs = {
   withdrawal_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowApprovalsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWorkflowCronPreviewArgs = {
+  cron: Scalars['String']['input'];
+  timezone?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWorkflowDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryWorkflowDecisionsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWorkflowImprovementsArgs = {
+  workflow_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowInsightsArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  workflow_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowLessonsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWorkflowNodeExecutionsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  node_id: Scalars['String']['input'];
+  workflow_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowNodeStatsArgs = {
+  workflow_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowRunArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowRunRevertPlanArgs = {
+  run_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowRunStepArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowRunsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWorkflowSchedulesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWorkflowToolArgs = {
+  name: Scalars['String']['input'];
+};
+
+
+export type QueryWorkflowToolsArgs = {
+  category?: InputMaybe<Scalars['String']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWorkflowVersionsArgs = {
+  workflow_id: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkflowsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 export type RaiseSosInput = {
@@ -73536,3 +73975,897 @@ export type WithdrawerRole =
   | 'ECOMM_MANAGER'
   | 'HOST'
   | 'VENUE_OWNER';
+
+export type Workflow = {
+  __typename?: 'Workflow';
+  approval_mode: WorkflowApprovalMode;
+  concurrency: WorkflowConcurrency;
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  edges: Array<WorkflowEdge>;
+  id: Scalars['ID']['output'];
+  inputs: Array<WorkflowInputField>;
+  /** What is wrong with the drawing. An ERROR stops it from running. */
+  issues: Array<WorkflowIssue>;
+  last_run_at?: Maybe<Scalars['String']['output']>;
+  last_status: Scalars['String']['output'];
+  max_minutes: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  nodes: Array<WorkflowNode>;
+  notify_on_failure: Scalars['Boolean']['output'];
+  owner_id: Scalars['ID']['output'];
+  owner_name: Scalars['String']['output'];
+  run_count: Scalars['Int']['output'];
+  source: WorkflowSource;
+  status: WorkflowStatus;
+  tags: Array<Scalars['String']['output']>;
+  trusted_steps: Array<WorkflowTrustedStep>;
+  updated_at: Scalars['String']['output'];
+  version: Scalars['Int']['output'];
+};
+
+export type WorkflowAddNodeInput = {
+  /** The exit of that step. Its first one when left out. */
+  after_exit?: InputMaybe<Scalars['String']['input']>;
+  /** The step it comes after: an arrow is drawn. */
+  after_node_id?: InputMaybe<Scalars['String']['input']>;
+  config_json?: InputMaybe<Scalars['String']['input']>;
+  /** Leave it out and one is made from the kind. */
+  id?: InputMaybe<Scalars['String']['input']>;
+  kind: Scalars['String']['input'];
+  notes?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  x?: InputMaybe<Scalars['Float']['input']>;
+  y?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type WorkflowApproval = {
+  __typename?: 'WorkflowApproval';
+  /** Exactly what runs when it is approved. */
+  args_json: Scalars['String']['output'];
+  choice: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by_name: Scalars['String']['output'];
+  expires_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: WorkflowApprovalKind;
+  message: Scalars['String']['output'];
+  node_id: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  options: Array<WorkflowApprovalOption>;
+  risk: Scalars['String']['output'];
+  run_id: Scalars['ID']['output'];
+  status: WorkflowApprovalStatus;
+  title: Scalars['String']['output'];
+  tool: Scalars['String']['output'];
+  workflow_id: Scalars['ID']['output'];
+  workflow_name: Scalars['String']['output'];
+};
+
+export type WorkflowApprovalDecisionInput = {
+  approve: Scalars['Boolean']['input'];
+  /** The option, when it asks which. */
+  choice?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WorkflowApprovalKind =
+  | 'CHANGE'
+  | 'DECISION'
+  | 'STEP';
+
+/** ALWAYS: every change waits for a person. RISKY: what removes, pays, approves or reaches outside Duncit. TRUSTED: only what the safety settings always hold back. */
+export type WorkflowApprovalMode =
+  | 'ALWAYS'
+  | 'RISKY'
+  | 'TRUSTED';
+
+export type WorkflowApprovalOption = {
+  __typename?: 'WorkflowApprovalOption';
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+};
+
+export type WorkflowApprovalStatus =
+  | 'APPROVED'
+  | 'CANCELLED'
+  | 'EXPIRED'
+  | 'PENDING'
+  | 'REJECTED';
+
+export type WorkflowApprovalTablePage = {
+  __typename?: 'WorkflowApprovalTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WorkflowApproval>;
+  total: Scalars['Int']['output'];
+};
+
+/** What starting it does while a run is still going: SKIP, QUEUE behind it, or ALLOW both. */
+export type WorkflowConcurrency =
+  | 'ALLOW'
+  | 'QUEUE'
+  | 'SKIP';
+
+export type WorkflowCronPreview = {
+  __typename?: 'WorkflowCronPreview';
+  next: Array<Scalars['String']['output']>;
+  timezone: Scalars['String']['output'];
+};
+
+export type WorkflowDashboard = {
+  __typename?: 'WorkflowDashboard';
+  approvals_waiting: Scalars['Int']['output'];
+  by_day: Array<WorkflowDay>;
+  decisions: WorkflowDecisionTotals;
+  failure_causes: Array<WorkflowFailureCause>;
+  /** All workflows are paused in Workflow Settings. */
+  paused: Scalars['Boolean']['output'];
+  running: Array<WorkflowRunRow>;
+  schedules_active: Scalars['Int']['output'];
+  top_workflows: Array<WorkflowTopRow>;
+  totals: WorkflowTotals;
+  upcoming: Array<WorkflowSchedule>;
+  waiting: Array<WorkflowApproval>;
+  workflows_active: Scalars['Int']['output'];
+  workflows_draft: Scalars['Int']['output'];
+  workflows_paused: Scalars['Int']['output'];
+  workflows_total: Scalars['Int']['output'];
+};
+
+export type WorkflowDay = {
+  __typename?: 'WorkflowDay';
+  average_ms: Scalars['Int']['output'];
+  date: Scalars['String']['output'];
+  failed: Scalars['Int']['output'];
+  no_output: Scalars['Int']['output'];
+  runs: Scalars['Int']['output'];
+  stopped: Scalars['Int']['output'];
+  succeeded: Scalars['Int']['output'];
+};
+
+export type WorkflowDecision = {
+  __typename?: 'WorkflowDecision';
+  better_choice: Scalars['String']['output'];
+  choice: Scalars['String']['output'];
+  choice_label: Scalars['String']['output'];
+  /** 0 to 1. Null: not asked. */
+  confidence?: Maybe<Scalars['Float']['output']>;
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: WorkflowDecisionKind;
+  lesson: Scalars['String']['output'];
+  made_by: WorkflowDecisionMaker;
+  mode: WorkflowRunMode;
+  model: Scalars['String']['output'];
+  node_id: Scalars['String']['output'];
+  options: Array<Scalars['String']['output']>;
+  question: Scalars['String']['output'];
+  reasoning: Scalars['String']['output'];
+  reviewed_at?: Maybe<Scalars['String']['output']>;
+  reviewed_by_name: Scalars['String']['output'];
+  run_id: Scalars['ID']['output'];
+  verdict: WorkflowDecisionVerdict;
+  workflow_id: Scalars['ID']['output'];
+  workflow_name: Scalars['String']['output'];
+};
+
+export type WorkflowDecisionKind =
+  | 'AGENT_ACTION'
+  | 'DECISION';
+
+export type WorkflowDecisionMaker =
+  | 'AI'
+  | 'FALLBACK'
+  | 'PERSON';
+
+export type WorkflowDecisionReviewInput = {
+  /** What should have been done. */
+  better_choice?: InputMaybe<Scalars['String']['input']>;
+  /** The lesson is for every workflow. */
+  everywhere?: InputMaybe<Scalars['Boolean']['input']>;
+  /** What to do next time. Told to the next decisions. */
+  lesson?: InputMaybe<Scalars['String']['input']>;
+  verdict: WorkflowDecisionVerdict;
+};
+
+export type WorkflowDecisionTablePage = {
+  __typename?: 'WorkflowDecisionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WorkflowDecision>;
+  total: Scalars['Int']['output'];
+};
+
+export type WorkflowDecisionTotals = {
+  __typename?: 'WorkflowDecisionTotals';
+  /** Of the reviewed ones. Null: none reviewed. */
+  accuracy?: Maybe<Scalars['Float']['output']>;
+  correct: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  wrong: Scalars['Int']['output'];
+};
+
+export type WorkflowDecisionVerdict =
+  | 'CORRECT'
+  | 'PENDING'
+  | 'WRONG';
+
+export type WorkflowDetailsInput = {
+  approval_mode?: InputMaybe<WorkflowApprovalMode>;
+  concurrency?: InputMaybe<WorkflowConcurrency>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  max_minutes?: InputMaybe<Scalars['Int']['input']>;
+  name: Scalars['String']['input'];
+  notify_on_failure?: InputMaybe<Scalars['Boolean']['input']>;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type WorkflowEdge = {
+  __typename?: 'WorkflowEdge';
+  id: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  /** The exit of the source it leaves by. */
+  source_handle: Scalars['String']['output'];
+  target: Scalars['String']['output'];
+};
+
+export type WorkflowEdgeInput = {
+  source: Scalars['String']['input'];
+  /** The exit it leaves by. Default next. */
+  source_handle?: InputMaybe<Scalars['String']['input']>;
+  target: Scalars['String']['input'];
+};
+
+export type WorkflowFailureCause = {
+  __typename?: 'WorkflowFailureCause';
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  message: Scalars['String']['output'];
+};
+
+/** One setting of a step kind. */
+export type WorkflowFieldSpec = {
+  __typename?: 'WorkflowFieldSpec';
+  default_json: Scalars['String']['output'];
+  help: Scalars['String']['output'];
+  max?: Maybe<Scalars['Float']['output']>;
+  min?: Maybe<Scalars['Float']['output']>;
+  name: Scalars['String']['output'];
+  options: Array<Scalars['String']['output']>;
+  required: Scalars['Boolean']['output'];
+  /** It takes {{references}}. */
+  template: Scalars['Boolean']['output'];
+  /** TEXT, LONG_TEXT, NUMBER, BOOLEAN, SELECT, VALUE, ARGS (a JSON object), TOOL, WORKFLOW, RULES ([{left, operator, right}]), OPTIONS ([{key, label, when}]) or LIST. */
+  type: Scalars['String']['output'];
+};
+
+export type WorkflowGraphInput = {
+  edges: Array<WorkflowEdgeInput>;
+  /** Leave it out to keep the inputs as they are. */
+  inputs?: InputMaybe<Array<WorkflowInputFieldInput>>;
+  nodes: Array<WorkflowNodeInput>;
+  /** What changed, for the version list. */
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WorkflowImprovement = {
+  __typename?: 'WorkflowImprovement';
+  created_at: Scalars['String']['output'];
+  detail: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** HIGH, MEDIUM or LOW. */
+  impact: Scalars['String']['output'];
+  node_ids: Array<Scalars['String']['output']>;
+  status: WorkflowImprovementStatus;
+  title: Scalars['String']['output'];
+};
+
+export type WorkflowImprovementStatus =
+  | 'APPLIED'
+  | 'DISMISSED'
+  | 'NEW';
+
+/** A value a run is started with, read by steps as {{input.key}}. */
+export type WorkflowInputField = {
+  __typename?: 'WorkflowInputField';
+  default_value: Scalars['String']['output'];
+  help: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  options: Array<Scalars['String']['output']>;
+  required: Scalars['Boolean']['output'];
+  type: WorkflowInputType;
+};
+
+export type WorkflowInputFieldInput = {
+  default_value?: InputMaybe<Scalars['String']['input']>;
+  help?: InputMaybe<Scalars['String']['input']>;
+  key: Scalars['String']['input'];
+  label?: InputMaybe<Scalars['String']['input']>;
+  options?: InputMaybe<Array<Scalars['String']['input']>>;
+  required?: InputMaybe<Scalars['Boolean']['input']>;
+  type?: InputMaybe<WorkflowInputType>;
+};
+
+export type WorkflowInputType =
+  | 'BOOLEAN'
+  | 'DATE'
+  | 'JSON'
+  | 'LONG_TEXT'
+  | 'NUMBER'
+  | 'SELECT'
+  | 'TEXT';
+
+export type WorkflowInsights = {
+  __typename?: 'WorkflowInsights';
+  approvals_approved: Scalars['Int']['output'];
+  approvals_rejected: Scalars['Int']['output'];
+  by_day: Array<WorkflowDay>;
+  decisions: WorkflowDecisionTotals;
+  failure_causes: Array<WorkflowFailureCause>;
+  parts: WorkflowScoreParts;
+  rating?: Maybe<Scalars['Float']['output']>;
+  rating_count: Scalars['Int']['output'];
+  ratings: Array<WorkflowRating>;
+  /** 0 to 100. Null: it never ran. */
+  score?: Maybe<Scalars['Int']['output']>;
+  totals: WorkflowTotals;
+};
+
+export type WorkflowIssue = {
+  __typename?: 'WorkflowIssue';
+  field: Scalars['String']['output'];
+  level: WorkflowIssueLevel;
+  message: Scalars['String']['output'];
+  /** Empty: the workflow as a whole. */
+  node_id: Scalars['String']['output'];
+};
+
+export type WorkflowIssueLevel =
+  | 'ERROR'
+  | 'WARNING';
+
+/** What to do next time, told to every AI decision it applies to. */
+export type WorkflowLesson = {
+  __typename?: 'WorkflowLesson';
+  active: Scalars['Boolean']['output'];
+  created_at: Scalars['String']['output'];
+  created_by_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  node_id: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  used_count: Scalars['Int']['output'];
+  /** Empty: every workflow. */
+  workflow_id: Scalars['String']['output'];
+  workflow_name: Scalars['String']['output'];
+};
+
+export type WorkflowLessonInput = {
+  active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** One step of that workflow. */
+  node_id?: InputMaybe<Scalars['String']['input']>;
+  text: Scalars['String']['input'];
+  /** Leave it out for every workflow. */
+  workflow_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type WorkflowLessonTablePage = {
+  __typename?: 'WorkflowLessonTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WorkflowLesson>;
+  total: Scalars['Int']['output'];
+};
+
+/** One step. config_json holds the settings of its kind (workflowNodeKinds). */
+export type WorkflowNode = {
+  __typename?: 'WorkflowNode';
+  config_json: Scalars['String']['output'];
+  /** Every exit it can leave by. */
+  exits: Array<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  notes: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  x: Scalars['Float']['output'];
+  y: Scalars['Float']['output'];
+};
+
+/** What a workflow step can be, and how its values refer to inputs and earlier steps. */
+export type WorkflowNodeCatalog = {
+  __typename?: 'WorkflowNodeCatalog';
+  kinds: Array<WorkflowNodeKind>;
+  /** After a reference, as in {{steps.find.items | count}}. */
+  pipes: Array<Scalars['String']['output']>;
+  rule_operators: Array<Scalars['String']['output']>;
+};
+
+export type WorkflowNodeInput = {
+  /** The settings of its kind as a JSON object (workflowNodeKinds). */
+  config_json?: InputMaybe<Scalars['String']['input']>;
+  /** A short name: a letter first, then letters, numbers and _. Other steps refer to it as {{steps.id}}. */
+  id: Scalars['String']['input'];
+  kind: Scalars['String']['input'];
+  notes?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  /** Leave every position out and the steps are placed by themselves. */
+  x?: InputMaybe<Scalars['Float']['input']>;
+  y?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type WorkflowNodeKind = {
+  __typename?: 'WorkflowNodeKind';
+  description: Scalars['String']['output'];
+  /** The exits with default settings. Some settings add exits: options, on_error branch, on_empty branch. */
+  exits: Array<Scalars['String']['output']>;
+  fields: Array<WorkflowFieldSpec>;
+  group: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+};
+
+export type WorkflowNodeStats = {
+  __typename?: 'WorkflowNodeStats';
+  average_ms?: Maybe<Scalars['Int']['output']>;
+  changes: Scalars['Int']['output'];
+  executions: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  last_at?: Maybe<Scalars['String']['output']>;
+  last_error: Scalars['String']['output'];
+  last_status: Scalars['String']['output'];
+  max_ms?: Maybe<Scalars['Int']['output']>;
+  no_output: Scalars['Int']['output'];
+  node_id: Scalars['String']['output'];
+  succeeded: Scalars['Int']['output'];
+  success_rate?: Maybe<Scalars['Float']['output']>;
+  tokens_used: Scalars['Int']['output'];
+  waiting: Scalars['Int']['output'];
+};
+
+export type WorkflowRating = {
+  __typename?: 'WorkflowRating';
+  comment: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  run_id: Scalars['String']['output'];
+  stars: Scalars['Int']['output'];
+  user_name: Scalars['String']['output'];
+};
+
+export type WorkflowRatingInput = {
+  comment?: InputMaybe<Scalars['String']['input']>;
+  /** One run; leave it out to rate the workflow. */
+  run_id?: InputMaybe<Scalars['ID']['input']>;
+  stars: Scalars['Int']['input'];
+  workflow_id: Scalars['ID']['input'];
+};
+
+export type WorkflowRetryMode =
+  | 'RETRY'
+  | 'SKIP';
+
+export type WorkflowRevertStatus =
+  | 'FAILED'
+  | 'NONE'
+  | 'PARTIAL'
+  | 'REVERTED';
+
+export type WorkflowRow = {
+  __typename?: 'WorkflowRow';
+  approval_mode: WorkflowApprovalMode;
+  average_ms?: Maybe<Scalars['Int']['output']>;
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  /** 0 to 100. Null: never ran. */
+  effectiveness?: Maybe<Scalars['Int']['output']>;
+  failure_count: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  last_run_at?: Maybe<Scalars['String']['output']>;
+  last_status: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  next_run_at?: Maybe<Scalars['String']['output']>;
+  /** Runs that ended well with nothing to show and nothing changed. */
+  no_output_count: Scalars['Int']['output'];
+  owner_name: Scalars['String']['output'];
+  /** 1 to 5. Null: nobody rated it. */
+  rating?: Maybe<Scalars['Float']['output']>;
+  rating_count: Scalars['Int']['output'];
+  run_count: Scalars['Int']['output'];
+  source: WorkflowSource;
+  status: WorkflowStatus;
+  success_count: Scalars['Int']['output'];
+  /** 0 to 1. Null: never ran. */
+  success_rate?: Maybe<Scalars['Float']['output']>;
+  tags: Array<Scalars['String']['output']>;
+  updated_at: Scalars['String']['output'];
+  version: Scalars['Int']['output'];
+};
+
+export type WorkflowRun = {
+  __typename?: 'WorkflowRun';
+  active_ms: Scalars['Int']['output'];
+  changes: Scalars['Int']['output'];
+  control: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  edges: Array<WorkflowEdge>;
+  error_code: Scalars['String']['output'];
+  error_message: Scalars['String']['output'];
+  error_node_id: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  inputs_json: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  mode: WorkflowRunMode;
+  /** Your own rating of this run, if you gave one. */
+  my_rating?: Maybe<Scalars['Int']['output']>;
+  no_output: Scalars['Boolean']['output'];
+  nodes: Array<WorkflowNode>;
+  output_cut: Scalars['Boolean']['output'];
+  output_json: Scalars['String']['output'];
+  parent_run_id: Scalars['String']['output'];
+  resume_at?: Maybe<Scalars['String']['output']>;
+  revert_status: WorkflowRevertStatus;
+  reverted_at?: Maybe<Scalars['String']['output']>;
+  reverted_by_name: Scalars['String']['output'];
+  run_as_name: Scalars['String']['output'];
+  schedule_id: Scalars['String']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+  started_by_name: Scalars['String']['output'];
+  status: WorkflowRunStatus;
+  steps: Array<WorkflowRunStep>;
+  tokens_used: Scalars['Int']['output'];
+  tool_calls: Scalars['Int']['output'];
+  trigger: WorkflowRunTrigger;
+  version: Scalars['Int']['output'];
+  wait_kind: Scalars['String']['output'];
+  workflow_id: Scalars['ID']['output'];
+  workflow_name: Scalars['String']['output'];
+};
+
+export type WorkflowRunInput = {
+  /** The workflow's inputs as a JSON object. */
+  inputs_json?: InputMaybe<Scalars['String']['input']>;
+  /** TEST reads for real and changes nothing. Default LIVE. */
+  mode?: InputMaybe<WorkflowRunMode>;
+  workflow_id: Scalars['ID']['input'];
+};
+
+/** TEST reads for real and changes nothing. */
+export type WorkflowRunMode =
+  | 'LIVE'
+  | 'TEST';
+
+export type WorkflowRunRow = {
+  __typename?: 'WorkflowRunRow';
+  /** Time spent working; waiting left out. */
+  active_ms: Scalars['Int']['output'];
+  changes: Scalars['Int']['output'];
+  /** PAUSE, STOP or CANCEL while one is on its way. */
+  control: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  error_message: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  message: Scalars['String']['output'];
+  mode: WorkflowRunMode;
+  /** Ended well with nothing to show. */
+  no_output: Scalars['Boolean']['output'];
+  resume_at?: Maybe<Scalars['String']['output']>;
+  revert_status: WorkflowRevertStatus;
+  started_at?: Maybe<Scalars['String']['output']>;
+  started_by_name: Scalars['String']['output'];
+  status: WorkflowRunStatus;
+  tokens_used: Scalars['Int']['output'];
+  tool_calls: Scalars['Int']['output'];
+  trigger: WorkflowRunTrigger;
+  version: Scalars['Int']['output'];
+  /** APPROVAL, DELAY, SUBFLOW or SETTINGS while it waits or is paused. */
+  wait_kind: Scalars['String']['output'];
+  workflow_id: Scalars['ID']['output'];
+  workflow_name: Scalars['String']['output'];
+};
+
+export type WorkflowRunStatus =
+  | 'FAILED'
+  | 'PAUSED'
+  | 'QUEUED'
+  | 'RUNNING'
+  | 'SKIPPED'
+  | 'STOPPED'
+  | 'SUCCEEDED'
+  | 'WAITING';
+
+export type WorkflowRunStep = {
+  __typename?: 'WorkflowRunStep';
+  approval_id: Scalars['String']['output'];
+  attempts: Scalars['Int']['output'];
+  changed: Scalars['Boolean']['output'];
+  child_run_id: Scalars['String']['output'];
+  decision_id: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  error_code: Scalars['String']['output'];
+  error_message: Scalars['String']['output'];
+  /** The exit it left by. */
+  exit: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  /** What it worked with, references filled in. Cut when it is long. */
+  input_json: Scalars['String']['output'];
+  /** Its place: send, or each_post[2]/send inside a loop, or agent#3 for an agent's own action. */
+  key: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  no_output: Scalars['Boolean']['output'];
+  node_id: Scalars['String']['output'];
+  output_cut: Scalars['Boolean']['output'];
+  /** What it answered. Cut when it is long. */
+  output_json: Scalars['String']['output'];
+  parent_key: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+  revert?: Maybe<WorkflowStepRevert>;
+  risk: Scalars['String']['output'];
+  simulated: Scalars['Boolean']['output'];
+  started_at: Scalars['String']['output'];
+  status: WorkflowStepStatus;
+  title: Scalars['String']['output'];
+  tokens_used: Scalars['Int']['output'];
+  tool: Scalars['String']['output'];
+};
+
+export type WorkflowRunTablePage = {
+  __typename?: 'WorkflowRunTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WorkflowRunRow>;
+  total: Scalars['Int']['output'];
+};
+
+export type WorkflowRunTrigger =
+  | 'MANUAL'
+  | 'MCP'
+  | 'RERUN'
+  | 'SCHEDULE'
+  | 'SUBFLOW';
+
+export type WorkflowSafetyInput = {
+  always_ask_categories: Array<Scalars['String']['input']>;
+  blocked_tools: Array<Scalars['String']['input']>;
+};
+
+export type WorkflowSchedule = {
+  __typename?: 'WorkflowSchedule';
+  created_by_name: Scalars['String']['output'];
+  /** Five fields: minute hour day month weekday. */
+  cron: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  inputs_json: Scalars['String']['output'];
+  /** Why the last one did not start, when it did not. */
+  last_note: Scalars['String']['output'];
+  last_run_at?: Maybe<Scalars['String']['output']>;
+  last_run_id: Scalars['String']['output'];
+  /** 0: no end. */
+  max_runs: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  next_run_at?: Maybe<Scalars['String']['output']>;
+  run_count: Scalars['Int']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  timezone: Scalars['String']['output'];
+  workflow_id: Scalars['ID']['output'];
+  workflow_name: Scalars['String']['output'];
+  workflow_status: Scalars['String']['output'];
+};
+
+export type WorkflowScheduleInput = {
+  /** Five fields: minute hour day month weekday. 0 9 * * 1 is every Monday at 09:00. */
+  cron: Scalars['String']['input'];
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  inputs_json?: InputMaybe<Scalars['String']['input']>;
+  /** Stop after this many runs. 0 never stops. */
+  max_runs?: InputMaybe<Scalars['Int']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** ISO 8601. */
+  starts_at?: InputMaybe<Scalars['String']['input']>;
+  /** An IANA name such as Asia/Kolkata. The app time zone when left out. */
+  timezone?: InputMaybe<Scalars['String']['input']>;
+  workflow_id: Scalars['ID']['input'];
+};
+
+export type WorkflowScheduleTablePage = {
+  __typename?: 'WorkflowScheduleTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WorkflowSchedule>;
+  total: Scalars['Int']['output'];
+};
+
+/** What the effectiveness score is made of, 0 to 1 each. Null: not measured, and left out of the score. */
+export type WorkflowScoreParts = {
+  __typename?: 'WorkflowScoreParts';
+  decision_accuracy?: Maybe<Scalars['Float']['output']>;
+  rating?: Maybe<Scalars['Float']['output']>;
+  success_rate?: Maybe<Scalars['Float']['output']>;
+  useful_rate?: Maybe<Scalars['Float']['output']>;
+};
+
+export type WorkflowSettings = {
+  __typename?: 'WorkflowSettings';
+  allow_agents: Scalars['Boolean']['output'];
+  /** Changes in these tool categories always wait for a person. */
+  always_ask_categories: Array<Scalars['String']['output']>;
+  approval_hours: Scalars['Int']['output'];
+  blocked_tools: Array<Scalars['String']['output']>;
+  /** Empty: the Tech portal default. */
+  default_model: Scalars['String']['output'];
+  max_parallel_runs: Scalars['Int']['output'];
+  max_runs_per_day: Scalars['Int']['output'];
+  notify_approvals_email: Scalars['Boolean']['output'];
+  /** The kill switch: nothing starts and nothing carries on. */
+  paused: Scalars['Boolean']['output'];
+  paused_at?: Maybe<Scalars['String']['output']>;
+  paused_by_name: Scalars['String']['output'];
+  retention_days: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by_name: Scalars['String']['output'];
+};
+
+export type WorkflowSettingsInput = {
+  allow_agents?: InputMaybe<Scalars['Boolean']['input']>;
+  approval_hours?: InputMaybe<Scalars['Int']['input']>;
+  default_model?: InputMaybe<Scalars['String']['input']>;
+  max_parallel_runs?: InputMaybe<Scalars['Int']['input']>;
+  max_runs_per_day?: InputMaybe<Scalars['Int']['input']>;
+  notify_approvals_email?: InputMaybe<Scalars['Boolean']['input']>;
+  retention_days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type WorkflowSource =
+  | 'AI'
+  | 'COPY'
+  | 'MCP'
+  | 'PORTAL'
+  | 'TEMPLATE';
+
+export type WorkflowStatus =
+  | 'ACTIVE'
+  | 'ARCHIVED'
+  | 'DRAFT'
+  | 'PAUSED';
+
+export type WorkflowStepRevert = {
+  __typename?: 'WorkflowStepRevert';
+  at: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  /** REVERTED, FAILED or NOT_POSSIBLE. */
+  status: Scalars['String']['output'];
+  tool: Scalars['String']['output'];
+};
+
+export type WorkflowStepStatus =
+  | 'FAILED'
+  | 'INTERRUPTED'
+  | 'RUNNING'
+  | 'SKIPPED'
+  | 'SUCCEEDED'
+  | 'WAITING';
+
+export type WorkflowStopMode =
+  | 'AFTER_STEP'
+  | 'NOW';
+
+export type WorkflowTablePage = {
+  __typename?: 'WorkflowTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WorkflowRow>;
+  total: Scalars['Int']['output'];
+};
+
+export type WorkflowTemplate = {
+  __typename?: 'WorkflowTemplate';
+  area: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  inputs: Array<WorkflowInputField>;
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  node_count: Scalars['Int']['output'];
+};
+
+export type WorkflowTool = {
+  __typename?: 'WorkflowTool';
+  /** The safety settings always hold it back. */
+  always_asks: Scalars['Boolean']['output'];
+  category: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Its arguments as JSON Schema. Only on workflowTool. */
+  parameters_json?: Maybe<Scalars['String']['output']>;
+  /** READ, WRITE or DESTRUCTIVE. */
+  risk: Scalars['String']['output'];
+  /** It waits for a person in a workflow whose rule is RISKY. */
+  risky: Scalars['Boolean']['output'];
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type WorkflowToolCategory = {
+  __typename?: 'WorkflowToolCategory';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+};
+
+export type WorkflowToolPage = {
+  __typename?: 'WorkflowToolPage';
+  tools: Array<WorkflowTool>;
+  total: Scalars['Int']['output'];
+};
+
+export type WorkflowTopRow = {
+  __typename?: 'WorkflowTopRow';
+  failed: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  no_output: Scalars['Int']['output'];
+  runs: Scalars['Int']['output'];
+  success_rate?: Maybe<Scalars['Float']['output']>;
+  workflow_id: Scalars['ID']['output'];
+};
+
+export type WorkflowTotals = {
+  __typename?: 'WorkflowTotals';
+  average_ms?: Maybe<Scalars['Int']['output']>;
+  changes: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  no_output: Scalars['Int']['output'];
+  runs: Scalars['Int']['output'];
+  stopped: Scalars['Int']['output'];
+  succeeded: Scalars['Int']['output'];
+  /** Null: nothing ended. */
+  success_rate?: Maybe<Scalars['Float']['output']>;
+  tokens_used: Scalars['Int']['output'];
+  tool_calls: Scalars['Int']['output'];
+};
+
+export type WorkflowTrustedStep = {
+  __typename?: 'WorkflowTrustedStep';
+  at: Scalars['String']['output'];
+  by_name: Scalars['String']['output'];
+  node_id: Scalars['String']['output'];
+  tool: Scalars['String']['output'];
+};
+
+/** One change a run made, and whether there is an exact way back. */
+export type WorkflowUndoStep = {
+  __typename?: 'WorkflowUndoStep';
+  message: Scalars['String']['output'];
+  possible: Scalars['Boolean']['output'];
+  step_id: Scalars['ID']['output'];
+  title: Scalars['String']['output'];
+  tool: Scalars['String']['output'];
+  undo_args_json: Scalars['String']['output'];
+  undo_tool: Scalars['String']['output'];
+};
+
+export type WorkflowUpdateNodeInput = {
+  /** Settings to change; the others stay, unless replace_config is true. */
+  config_json?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
+  replace_config?: InputMaybe<Scalars['Boolean']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  x?: InputMaybe<Scalars['Float']['input']>;
+  y?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type WorkflowVersion = {
+  __typename?: 'WorkflowVersion';
+  created_at: Scalars['String']['output'];
+  created_by_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  node_count: Scalars['Int']['output'];
+  note: Scalars['String']['output'];
+  version: Scalars['Int']['output'];
+};

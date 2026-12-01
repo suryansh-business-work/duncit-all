@@ -42,6 +42,7 @@ const ADMIN_ERROR =
 const MARKETING_ERROR = 'The Marketing portal shows an error saying AI is unavailable.';
 const TECH_ERROR = 'The Tech portal shows an error saying the AI feature is switched off.';
 const TESTS_ERROR = 'The Tests console shows an error saying the AI feature is switched off.';
+const WORKFLOW_FAILS = 'The step fails and follows its own error setting: stop, carry on, or its error exit.';
 const REASON_ACCEPTED = 'Every reason is accepted, exactly as during an AI outage.';
 
 export const OPENAI_TASKS = {
@@ -437,6 +438,36 @@ export const OPENAI_TASKS = {
     module: 'Duncit Intel',
     description: 'Reads the text in images uploaded to the Duncit Intel Media Manager so they can be searched.',
     when_off: 'Images are stored but marked as not indexed.',
+  },
+  'workflow.compose': {
+    label: 'Workflow: AI writes',
+    module: 'Workflows',
+    description: 'A workflow step that writes a text or data (Workflows console).',
+    when_off: WORKFLOW_FAILS,
+  },
+  'workflow.decide': {
+    label: 'Workflow: AI decides',
+    module: 'Workflows',
+    description: 'A workflow step that picks one of its options and says why.',
+    when_off: WORKFLOW_FAILS,
+  },
+  'workflow.agent': {
+    label: 'Workflow: AI agent',
+    module: 'Workflows',
+    description: 'A workflow step that reaches a goal by itself with Duncit tools.',
+    when_off: WORKFLOW_FAILS,
+  },
+  'workflow.build': {
+    label: 'Workflow builder',
+    module: 'Workflows',
+    description: 'Draws or changes a workflow from a description in words.',
+    when_off: 'Build with AI shows an error saying the AI feature is switched off; workflows can still be drawn by hand.',
+  },
+  'workflow.improve': {
+    label: 'Workflow improvements',
+    module: 'Workflows',
+    description: 'Suggests how to make a workflow better from how it ran.',
+    when_off: 'The suggestions button shows an error saying the AI feature is switched off.',
   },
   'speech.transcribe': {
     kind: 'TRANSCRIPTION',

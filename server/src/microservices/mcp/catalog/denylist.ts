@@ -89,6 +89,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // A change an AI proposed (Duncit Intel, Ask Duncit) waits for a person. An
   // agent deciding it would approve its own request.
   ['intelDecideApproval', 'approving a change Duncit Intel proposed is a human decision'],
+  ['decideWorkflowApproval', 'approving what a workflow asks is a human decision'],
+  // What gives a run more freedom: an agent doing it would loosen what holds it back.
+  ['trustWorkflowStep', 'only a person lets a workflow step change data without asking'],
+  ['updateWorkflowSafety', 'workflow safety settings are changed in the console'],
   ['decideAskDuncitAction', 'approving a change Ask Duncit proposed is a human decision'],
   // The statement's rows are myWalletStatement; this is the file a person saves.
   ['myWalletStatementFile', 'returns a whole statement file as base64 — a download'],

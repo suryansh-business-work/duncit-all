@@ -811,7 +811,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Portal Shell: Dashboard layout customisation',
     description:
-      'Every console dashboard renders through @duncit/dashboard: widgets can be dragged, resized, saved per user per dashboard id, cancelled or reset. Includes the shared WelcomeDashboard greeting and account card.',
+      'Every console dashboard renders through @duncit/dashboard: widgets can be dragged, resized, saved per user per dashboard id, cancelled or reset. Includes the shared WelcomeDashboard and its account card.',
     sub_flows: [
       {
         name: 'Rearrange and save a dashboard',
@@ -842,10 +842,10 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
-        name: 'Welcome dashboard greeting and account card',
-        description: 'The me-driven welcome header used by HR, Employee and Ads.',
+        name: 'Welcome dashboard account card',
+        description: 'The me-driven dashboard used by HR, Employee and Ads.',
         steps: [
-          ['Open the HR dashboard', 'A spinner shows while me loads, then "Welcome back, <first name>", the portal tagline and one outlined chip per role (underscores replaced by spaces)'],
+          ['Open the HR dashboard', 'A spinner shows while me loads, then the panels; there is no greeting, no tagline and no role chip above them'],
           ['Read the "Your account" card', 'It shows Name, Email, Phone (extension and number) and Member since as a date, with "—" for missing values'],
           ['Make the me query fail', 'The dashboard shows a red alert with the parsed API error'],
         ],
@@ -864,7 +864,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         description: 'Sign in and land on the welcome dashboard.',
         steps: [
           ['Open hr.duncit.com while signed out', 'The login card shows the "HR" chip, tagline "Manage people, attendance and HR operations." and promo "People, organised"'],
-          ['Sign in with an HR_MANAGER account', 'The app opens / titled "Duncit HR" with "Welcome back, <name>" and the account card'],
+          ['Sign in with an HR_MANAGER account', 'The app opens / titled "Duncit HR" with the account card and no greeting'],
           ['Look at the sidebar', 'Only "Dashboard" is listed; there is no modules section on the dashboard'],
           ['Open /profile from the account menu', 'The shared profile page shows the HR_MANAGER role chip'],
           ['Type any other path such as /leave', 'The app redirects to /'],
@@ -891,7 +891,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Employee opens the dashboard',
         description: 'Sign in and navigate the three-item sidebar.',
         steps: [
-          ['Sign in to employee.duncit.com with an EMPLOYEE account', 'The dashboard shows "Welcome back, <name>", tagline "Your profile, requests and workplace tools." and the "Your account" card'],
+          ['Sign in to employee.duncit.com with an EMPLOYEE account', 'The dashboard shows the "Your account" card, with no greeting and no role chips'],
           ['Look at the sidebar', 'It lists "Dashboard", "My Expenses" and "My Targets"'],
           ['Click "My Expenses"', 'The app routes to /expenses'],
           ['Sign in with an account that has no EMPLOYEE role', 'The login alert shows "You do not have access to this portal"'],

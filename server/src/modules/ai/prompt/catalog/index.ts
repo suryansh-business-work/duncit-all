@@ -23,6 +23,7 @@ import { ASK_DUNCIT_PROMPTS } from './askDuncit.prompts';
 import { FINANCE_PROMPTS } from './finance.prompts';
 import { INTEL_PROMPTS } from './intel.prompts';
 import { SPEECH_PROMPTS } from './speech.prompts';
+import { WORKFLOW_PROMPTS } from './workflow.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -60,6 +61,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...POD_PROMO_PROMPTS,
   ...LIBRARY_PROMPTS,
   ...SPEECH_PROMPTS,
+  ...WORKFLOW_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,
   ...FINANCE_PROMPTS,
   ...INTEL_PROMPTS,

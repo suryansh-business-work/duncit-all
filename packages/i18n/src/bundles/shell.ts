@@ -480,7 +480,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
      * which is exactly why it was still English in all 26 consoles. */
     /** The welcome dashboard every console opens on. */
     welcome: {
-      greeting: 'Welcome back, {name}',
+      heading: '{name} dashboard',
       modulesHeading: '{name} modules',
       comingSoon: 'Coming soon',
     },
@@ -636,9 +636,9 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoText: 'Browse every image, video and document across ImageKit and the VPS store, with its AI audit and full history.',
       },
       workflows: {
-        tagline: 'Duncit workflows, in one place.',
+        tagline: 'Duncit work that does itself.',
         promoTitle: 'Every workflow, one console',
-        promoText: 'The home of Duncit’s workflows. Its first screens are on the way.',
+        promoText: 'Build a job once, let it run on time, approve what matters and teach it what to do better.',
       },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
@@ -1319,6 +1319,12 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       warehouseApproval: 'Pickup Address Approval',
       welcome: 'Welcome',
       whatsapp: 'WhatsApp',
+      workflowApprovals: 'Approvals',
+      workflowDecisions: 'Agentic Decision Logs',
+      workflowRuns: 'Runs',
+      workflowScheduler: 'Scheduler',
+      workflowSettings: 'Workflows Setting',
+      workflows: 'Workflows',
       whatsappLeadGenerator: 'WhatsApp Lead Generator',
       emailVerifier: 'Email Verifier',
       leadResearch: 'Lead Research',

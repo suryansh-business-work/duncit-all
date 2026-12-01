@@ -146,7 +146,7 @@ export const ROLE_CATALOG: RoleDefinition[] = [
   { key: 'INTEL_MANAGER', name: 'Intel Manager', description: 'Duncit Intel admin — intel.duncit.com: everything an Intel User can do, plus settings, connectors, sync, indexes and approving changes.' },
   { key: 'SIMULATOR_USER', name: 'Simulator User', description: 'App Web Simulator in the Tech console (tech.duncit.com) and nothing else there. What they may do in it is set in its own Access Management.' },
   { key: 'UPLOADS_MANAGER', name: 'Uploads Manager', description: 'Uploads console — uploads.duncit.com: every uploaded file (ImageKit and the VPS store) with who, when and from where, deleting and AI re-scans, the dashboard, Upload Settings and the Media Organizer.' },
-  { key: 'WORKFLOWS_MANAGER', name: 'Workflows Manager', description: 'Workflows console — workflows.duncit.com.' },
+  { key: 'WORKFLOWS_MANAGER', name: 'Workflows Manager', description: 'Workflows console (workflows.duncit.com): build, run and schedule workflows, answer their approvals and review AI decisions.' },
 ];
 
 // The portal login gate (PORTAL_ROLE_REQUIREMENTS / PORTAL_GATE_EXEMPT_KEYS /

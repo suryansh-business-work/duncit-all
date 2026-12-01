@@ -118,6 +118,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
   { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
   { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`], atLeast: 10 },
+  { connector: 'workflows', sources: ['portals/workflows/src'], atLeast: 35 },
   { connector: 'website-app', sources: ['portals/website-app/src'], atLeast: 30 },
 ];
 

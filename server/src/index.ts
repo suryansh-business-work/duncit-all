@@ -124,6 +124,7 @@ import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.ses
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
 import { startIntelSync } from '@modules/ai/intel/sync/intelSync.queue';
+import { startWorkflows } from '@modules/ai/workflow/engine/dispatch';
 import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
 import { startSimulator } from '@modules/platform/simulator/simulator.scheduler';
 import { buildSimulatorRouter } from '@modules/platform/simulator/simulator.router';
@@ -770,6 +771,8 @@ async function bootstrap() {
   startIntelSync();
   // Tech portal App Web Simulator: open browsers, recordings and the render queue.
   startSimulator();
+  // Duncit Workflows: the run queue, schedules, waits and takeovers.
+  startWorkflows();
 
   // Speech Intelligence: the transcription queue, its sweep and the engine settings.
   startSpeechWorker();

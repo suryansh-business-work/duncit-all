@@ -2097,7 +2097,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Sign in with an account lacking FINANCE_MANAGER', '"You do not have access to Duncit Finance. Please contact your administrator."'],
           ['Call financeDashboardStats with a plain user token', 'The server answers "Access Denied" (FORBIDDEN)'],
-          ['Sign in with a FINANCE_MANAGER account', '"Welcome back, <first name>" with the Finance overview cards'],
+          ['Sign in with a FINANCE_MANAGER account', 'The dashboard opens on the Finance overview cards, with no greeting and no role chips'],
         ],
       },
       {

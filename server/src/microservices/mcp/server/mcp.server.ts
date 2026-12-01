@@ -20,6 +20,7 @@ import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
 import { AI_LIMITS_RULE, MY_AI_USAGE_RULE } from './ai-limits';
 import { CAMPAIGNS_RULE, LEAD_CAMPAIGNS_RULE, USER_CAMPAIGNS_RULE } from './campaign-rules';
 import { COMPETITORS_RULE } from './competitor-rules';
+import { WORKFLOWS_RULE } from './workflow-rules';
 import { findPrompt, MCP_PROMPTS } from './prompts';
 import { SIMULATOR_RULE } from './simulator-rules';
 
@@ -173,6 +174,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: OPENAI_MODELS_RULE, endpoints: [GATEWAY_ENDPOINT, ...OPENAI_MODEL_ENDPOINTS] },
   { rule: INTEL_MODELS_RULE, endpoints: [GATEWAY_ENDPOINT, 'intel'] },
   { rule: AI_LIMITS_RULE, endpoints: [GATEWAY_ENDPOINT, 'ai'] },
+  { rule: WORKFLOWS_RULE, endpoints: [GATEWAY_ENDPOINT, 'workflows'] },
   { rule: MY_AI_USAGE_RULE, endpoints: ['app'] },
   { rule: POD_PAGE_RULE, endpoints: POD_PAGE_LISTING },
 ];

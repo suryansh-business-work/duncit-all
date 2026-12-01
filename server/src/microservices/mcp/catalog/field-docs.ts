@@ -16,6 +16,7 @@ import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
 import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
 import { SOCIAL_POST_INSIGHTS_DOCS } from './docs/social-post-insights.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
+import { WORKFLOW_DOCS } from './docs/workflows.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -71,6 +72,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_COMMENT_DOCS,
     ...SOCIAL_POST_INSIGHTS_DOCS,
     ...UPLOAD_PART_DOCS,
+    ...WORKFLOW_DOCS,
   })
 );
 

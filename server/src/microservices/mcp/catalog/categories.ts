@@ -37,6 +37,7 @@ export const MCP_CATEGORIES = [
   { key: 'challenges', label: 'Challenges', description: 'Challenges, challenge tools and pod challenges.' },
   { key: 'gig-jobs', label: 'Gig jobs', description: 'Gigs, freelancers and their interests.' },
   { key: 'ai', label: 'AI', description: 'The AI portal dashboard, AI features, the prompt library, usage, monitoring, automations and the Agent.' },
+  { key: 'workflows', label: 'Workflows', description: 'Workflows that do repeated Duncit work by themselves: build and change them step by step, run, pause, stop, retry and take back runs, schedules, approvals, AI decisions and lessons, ratings and insights.' },
   { key: 'website', label: 'Website & CMS', description: 'Website content, navigation, reels, CMS pages, public pages and newsletter.' },
   { key: 'hr', label: 'HR', description: 'Job applications, the team structure (seats, salary, share links), employee records (hire, job changes, pay revisions, bank details, exits, rehires and the worker history, linked to each person’s monthly targets) and HR settings.' },
   { key: 'legal', label: 'Legal', description: 'Policies, acceptances, legal documents, contracts, grievances and account health appeals.' },
@@ -255,6 +256,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiOverviewTypeDefs: 'ai',
   aiMonitoringTypeDefs: 'ai',
   automationTypeDefs: 'ai',
+  workflowTypeDefs: 'workflows',
 
   websiteContentTypeDefs: 'website',
   somethingForYouTypeDefs: 'website',

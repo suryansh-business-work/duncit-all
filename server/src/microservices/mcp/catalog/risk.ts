@@ -95,6 +95,18 @@ const CONFIRM_FIELDS = new Set([
   'resetAiLimit',
   'decideAiLimitRequest',
   'requestMoreAiUsage',
+  // Workflows: these make things happen (now, or again and again by themselves), or spend AI.
+  'runWorkflow',
+  'rerunWorkflow',
+  'retryWorkflowRun',
+  'revertWorkflowRun',
+  'setWorkflowStatus',
+  'createWorkflowSchedule',
+  'updateWorkflowSchedule',
+  'resumeAllWorkflows',
+  'generateWorkflow',
+  'reviseWorkflow',
+  'improveWorkflow',
   // Mobile applications: these send an app to a store, or change who gets what is
   // already there. The confirmation says a person checked the store themselves.
   'pushAppBuildToPlayStore',

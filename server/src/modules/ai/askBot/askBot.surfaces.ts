@@ -310,7 +310,7 @@ export const SURFACES: readonly Surface[] = [
     host: 'workflows.duncit.com',
     dev_port: 2051,
     summary:
-      'The console for Duncit workflows. It is new: sign in, a welcome dashboard and your profile, with no workflow screens yet.',
+      'The console where Duncit does repeated work by itself: workflows drawn on a canvas from steps that reach every Duncit console\'s tools, Duncit Intel, AI decisions and AI agents; run by hand, on a schedule or from an AI client; with live runs, replay, approvals by people, changes taken back, ratings, insights, logs of every AI decision with lessons, and settings that keep risky changes with a person.',
   },
   {
     key: 'ecomm',

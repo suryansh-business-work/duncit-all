@@ -2749,6 +2749,9 @@ jobs:
           APP_VERSION=${APP_VERSION}
           MWEB_BASE_URL=${{ env.MWEB_URL }}
           PUBLIC_SITE_URL=${{ env.MAIN_SITE_URL }}
+          EARNWITH_URL=${{ env.EARNWITH_URL }}
+          ADS_SITE_URL=${{ env.ADS_SITE_URL }}
+          PARTNERS_SITE_URL=${{ env.PARTNERS_SITE_URL }}
           SERVER_URL=${{ env.SERVER_URL }}
           ECOMM_URL=${{ env.ECOMM_URL }}
           REDIS_URL=redis://redis:6379

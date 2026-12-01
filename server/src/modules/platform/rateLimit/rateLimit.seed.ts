@@ -264,6 +264,44 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    // A campaign's form carries a captcha and only a live campaign takes it; this
+    // caps a script replaying it from one address.
+    name: 'Website campaign forms',
+    description: 'Sending the lead form of a Website Campaign (duncit.com, Earn With, Ads and Partner websites). A person sends one; this caps a script sending it over and over from one address.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'MUTATION',
+    operations: ['submitWebsiteCampaignLead'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 10,
+    window_seconds: 300,
+    block_seconds: 300,
+    message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
+    // A page sends a batch every few seconds at most, so a real visitor stays far
+    // below this; it stops one address from making up impressions.
+    name: 'Website campaign and occasion figures',
+    description: 'The counters a website reports for Website Campaigns and Occasions, per address. A visitor who reads many pages sends a few dozen batches in this time.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'MUTATION',
+    operations: ['recordWebsiteExperienceEvents'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 240,
+    window_seconds: 300,
+    block_seconds: 0,
+    message: 'Too many requests.',
+  },
+  {
     // Each launch starts a real browser. The module has its own ceiling on open
     // ones; this stops a client that opens and closes them in a loop.
     name: 'Simulator launches per person',

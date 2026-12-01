@@ -155,6 +155,7 @@ import { buildPayoutWebhookRouter } from '@modules/finance/payout/payout.webhook
 import { buildVenueApiRouter } from '@modules/venues/publicApi/venueApi.router';
 import { buildCampaignTrackingRouter } from '@modules/crm/marketing/tracking.router';
 import { buildShortLinkRouter } from '@modules/crm/marketing/shortLink.router';
+import { buildWebsiteExperienceRouter } from '@modules/crm/marketing/websiteExperience/shared/wx.router';
 import { startNgrokTunnel } from '@config/ngrok';
 import { websiteContentService } from '@modules/content/websiteContent/websiteContent.service';
 import { buildRecordingWebhookRouter } from '@modules/crm/call/recordingWebhook';
@@ -1160,6 +1161,10 @@ async function bootstrap() {
   // Short links. nginx rewrites duncit.com/<code> to /r/<code> here — see
   // deploy/nginx/duncit.com for the apex carve-out this depends on.
   app.use('/r', buildShortLinkRouter());
+
+  // Website Campaigns and Website Occasions: what a page of a website shows now,
+  // a landing page's card, and a signed preview. See wx.router.ts.
+  app.use('/wx', buildWebsiteExperienceRouter());
 
   // Read-only telemetry JSON feeds (Tech portal's "Copy GET API"). No login by
   // design — the key in the query string is the whole gate, so treat a copied

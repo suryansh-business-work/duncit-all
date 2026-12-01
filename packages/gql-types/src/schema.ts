@@ -24434,6 +24434,8 @@ export type Mutation = {
   archiveInventoryProduct: InventoryProduct;
   /** Hide a look from the catalogue (or bring it back). The pinned live look cannot be archived. */
   archiveOccasionTheme: OccasionTheme;
+  archiveWebsiteCampaign: WebsiteCampaign;
+  archiveWebsiteOccasion: WebsiteOccasion;
   /**
    * Ask a bot a question. Every link in the reply is checked against the
    * navigation map and resolved for the caller's own environment, so the answer
@@ -24948,8 +24950,12 @@ export type Mutation = {
   /** Make a shared version of a finished export. It starts PRIVATE. */
   createVideoGenShare: VideoGenShare;
   createWaCampaignName: WaCampaignNameOption;
+  /** A new draft. client_key makes a retry safe: the same key from the same person returns the same draft. */
+  createWebsiteCampaign: WebsiteCampaign;
   createWebsiteContent: WebsiteContentItem;
   createWebsiteNavItem: WebsiteNavItem;
+  /** A new draft. client_key makes a retry safe: the same key from the same person returns the same draft. */
+  createWebsiteOccasion: WebsiteOccasion;
   createWebsiteReel: WebsiteReel;
   /** A new draft with only a Start. Then add steps with addWorkflowNode, or draw everything with saveWorkflowGraph. */
   createWorkflow: Workflow;
@@ -25262,8 +25268,12 @@ export type Mutation = {
   deleteVideoGenShare: Scalars['Boolean']['output'];
   deleteWaCampaign: Scalars['Boolean']['output'];
   deleteWaCampaignName: Scalars['Boolean']['output'];
+  /** Deletes a draft that was never published and has no figures. */
+  deleteWebsiteCampaignDraft: Scalars['Boolean']['output'];
   deleteWebsiteContent: Scalars['Boolean']['output'];
   deleteWebsiteNavItem: Scalars['Boolean']['output'];
+  /** Deletes a draft that was never published and has no figures. */
+  deleteWebsiteOccasionDraft: Scalars['Boolean']['output'];
   deleteWebsiteReel: Scalars['Boolean']['output'];
   /** Removes a workflow and switches its schedules off. Its runs stay in the history. */
   deleteWorkflow: Scalars['Boolean']['output'];
@@ -25364,6 +25374,8 @@ export type Mutation = {
   duplicateOccasionTheme: OccasionTheme;
   duplicateSimulatorDevice: SimulatorDevice;
   duplicateSimulatorScenario: SimulatorScenario;
+  duplicateWebsiteCampaign: WebsiteCampaign;
+  duplicateWebsiteOccasion: WebsiteOccasion;
   duplicateWorkflow: Workflow;
   /**
    * Reserve a place in Slack for one suite's recording. Tech/Super admin only.
@@ -25819,6 +25831,9 @@ export type Mutation = {
   pauseCampaign: Campaign;
   pauseEnrollment: OutreachEnrollment;
   pauseSimulatorRecording: SimulatorRecording;
+  /** Takes it off the websites within a minute. */
+  pauseWebsiteCampaign: WebsiteCampaign;
+  pauseWebsiteOccasion: WebsiteOccasion;
   /** Stops the run before its next step, until it is resumed. */
   pauseWorkflowRun: WorkflowRun;
   /** Finance: pay a salary HR held, once its reason is fixed. Reads the bank account fresh from the HR record. */
@@ -25869,6 +25884,10 @@ export type Mutation = {
   publishPublicPage: PublicPageLink;
   /** Publishes an approved video. PUBLISHED only once the destination confirmed it. */
   publishSimulatorVideo: SimulatorPublication;
+  /** Puts the saved version on the websites, at its start. Warnings about other campaigns must be accepted. */
+  publishWebsiteCampaign: WebsiteCampaign;
+  /** Puts the saved version on the websites for its dates. */
+  publishWebsiteOccasion: WebsiteOccasion;
   /**
    * Clear every remaining trace and then the account itself. Permanent.
    *
@@ -25988,6 +26007,8 @@ export type Mutation = {
   recordTutorialShare: TutorialActivityResult;
   recordUserContactAction: UserContactAction;
   recordWatchVideo: Scalars['Boolean']['output'];
+  /** Counts what a page showed. Sent by the websites, only for visitors who allowed analytics. */
+  recordWebsiteExperienceEvents: Scalars['Boolean']['output'];
   /**
    * Convert a gift card's full value into Duncit Coins for the caller. The first
    * redeemer of a shared code wins; a repeat call by the same person is a no-op
@@ -26448,6 +26469,8 @@ export type Mutation = {
   /** A person gives the session back to AI. */
   resumeSimulatorAutomation: SimulatorSession;
   resumeSimulatorRecording: SimulatorRecording;
+  resumeWebsiteCampaign: WebsiteCampaign;
+  resumeWebsiteOccasion: WebsiteOccasion;
   resumeWorkflowRun: WorkflowRun;
   /** Try the people a finished campaign failed to reach again. Nobody is written to twice. */
   retryCampaign: Campaign;
@@ -26544,6 +26567,10 @@ export type Mutation = {
   rollbackAskDuncitAction: AskDuncitAction;
   /** Point every field a run rewrote back at the original file. */
   rollbackMediaOrganizerRun: BackgroundJob;
+  /** Brings a saved version back as the working copy; a running campaign goes live with it. */
+  rollbackWebsiteCampaign: WebsiteCampaign;
+  /** Brings a saved version back as the working copy; a running occasion goes live with it. */
+  rollbackWebsiteOccasion: WebsiteOccasion;
   /** Issues a new token; every URL built from the previous one stops working. */
   rotateMyTableApiToken: TableApiAccess;
   /**
@@ -26698,6 +26725,10 @@ export type Mutation = {
    * style (defaults to the pod's category style).
    */
   schedulePodPromo: PodPromo;
+  /** Sets the dates and publishes. */
+  scheduleWebsiteCampaign: WebsiteCampaign;
+  /** Sets the dates and publishes. */
+  scheduleWebsiteOccasion: WebsiteOccasion;
   /** Review a prompt with ChatGPT. Returns the stored review while the body is unchanged, unless force is true. */
   scoreAiPrompt: AiPromptQuality;
   /** Ask the AI to read a chat again and score it. */
@@ -27000,6 +27031,12 @@ export type Mutation = {
   setVenueRentalDepositGst: VenueRentalDepositGst;
   /** PRIVATE at once. PUBLIC at once for a manager; for anyone else it waits for a manager in Approvals. */
   setVideoGenShareVisibility: VideoGenShare;
+  /** Everybody gets this variant from now on; null runs the test again. A running campaign changes at once. */
+  setWebsiteCampaignWinner: WebsiteCampaign;
+  /** The emergency switch: off takes every campaign, or every occasion, off all four websites within a minute. Nothing is unpublished. */
+  setWebsiteExperienceSwitch: WebsiteExperienceSettings;
+  /** Off takes it off the websites and keeps its dates; on lets it show again. */
+  setWebsiteOccasionEnabled: WebsiteOccasion;
   /** Set one of the platform default header assets — what a media-header scenario sends when neither it nor its campaign carries one. An empty url clears it. */
   setWhatsappDefaultMedia: WaScenarioBoard;
   /** Flip one scenario. Pass __global__ as the key for the kill switch. */
@@ -27337,6 +27374,8 @@ export type Mutation = {
   submitVenueStep3: Venue;
   /** Submit/replace an IDENTITY document — moves it to PENDING. */
   submitVerification: Verification;
+  /** Sent by a campaign's form on a website. */
+  submitWebsiteCampaignLead: WebsiteCampaignLeadResult;
   /** Signed in. Adds the viewer to a not-yet-launched city's waitlist (by id or slug); repeat taps are no-ops. location_shared records the answer to the app's share-your-location question. */
   subscribeLocationLaunch: LocationLaunchStatus;
   /**
@@ -27803,8 +27842,14 @@ export type Mutation = {
   updateVideoGenShare: VideoGenShare;
   /** Change the rate card. Applies to sends made from now on — past sends keep the rate they froze. */
   updateWaPricing: WaPricing;
+  /** Saves the working copy. Visitors keep seeing the live one until it is published again. */
+  updateWebsiteCampaign: WebsiteCampaign;
   updateWebsiteContent: WebsiteContentItem;
+  /** How often visitors may be interrupted, on every website. */
+  updateWebsiteExperienceSafeguards: WebsiteExperienceSettings;
   updateWebsiteNavItem: WebsiteNavItem;
+  /** Saves the working copy. Visitors keep seeing the live one until it is published again. */
+  updateWebsiteOccasion: WebsiteOccasion;
   updateWebsiteReel: WebsiteReel;
   updateWebsiteReelSettings: WebsiteReelSettings;
   /** Change what WhatsApp messages cost. Past campaigns keep what they cost. */
@@ -28586,6 +28631,18 @@ export type MutationArchiveInventoryProductArgs = {
 export type MutationArchiveOccasionThemeArgs = {
   archived: Scalars['Boolean']['input'];
   key: Scalars['String']['input'];
+};
+
+
+export type MutationArchiveWebsiteCampaignArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationArchiveWebsiteOccasionArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -29836,6 +29893,13 @@ export type MutationCreateWaCampaignNameArgs = {
 };
 
 
+export type MutationCreateWebsiteCampaignArgs = {
+  client_key?: InputMaybe<Scalars['String']['input']>;
+  input: WebsiteCampaignInput;
+  template?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationCreateWebsiteContentArgs = {
   input: WebsiteContentInput;
 };
@@ -29843,6 +29907,13 @@ export type MutationCreateWebsiteContentArgs = {
 
 export type MutationCreateWebsiteNavItemArgs = {
   input: WebsiteNavItemInput;
+};
+
+
+export type MutationCreateWebsiteOccasionArgs = {
+  client_key?: InputMaybe<Scalars['String']['input']>;
+  input: WebsiteOccasionInput;
+  template?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -30758,6 +30829,11 @@ export type MutationDeleteWaCampaignNameArgs = {
 };
 
 
+export type MutationDeleteWebsiteCampaignDraftArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteWebsiteContentArgs = {
   content_id: Scalars['ID']['input'];
 };
@@ -30765,6 +30841,11 @@ export type MutationDeleteWebsiteContentArgs = {
 
 export type MutationDeleteWebsiteNavItemArgs = {
   item_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteWebsiteOccasionDraftArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -30982,6 +31063,18 @@ export type MutationDuplicateSimulatorDeviceArgs = {
 
 export type MutationDuplicateSimulatorScenarioArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationDuplicateWebsiteCampaignArgs = {
+  id: Scalars['ID']['input'];
+  name?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationDuplicateWebsiteOccasionArgs = {
+  id: Scalars['ID']['input'];
+  name?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -31910,6 +32003,18 @@ export type MutationPauseSimulatorRecordingArgs = {
 };
 
 
+export type MutationPauseWebsiteCampaignArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationPauseWebsiteOccasionArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationPauseWorkflowRunArgs = {
   id: Scalars['ID']['input'];
 };
@@ -32045,6 +32150,20 @@ export type MutationPublishPublicPageArgs = {
 
 
 export type MutationPublishSimulatorVideoArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationPublishWebsiteCampaignArgs = {
+  accept_conflicts?: InputMaybe<Scalars['Boolean']['input']>;
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationPublishWebsiteOccasionArgs = {
+  accept_conflicts?: InputMaybe<Scalars['Boolean']['input']>;
+  expected_version: Scalars['Int']['input'];
   id: Scalars['ID']['input'];
 };
 
@@ -32287,6 +32406,11 @@ export type MutationRecordUserContactActionArgs = {
 
 export type MutationRecordWatchVideoArgs = {
   report: WatchVideoReport;
+};
+
+
+export type MutationRecordWebsiteExperienceEventsArgs = {
+  input: WebsiteExperienceEventsInput;
 };
 
 
@@ -33115,6 +33239,18 @@ export type MutationResumeSimulatorRecordingArgs = {
 };
 
 
+export type MutationResumeWebsiteCampaignArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationResumeWebsiteOccasionArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationResumeWorkflowRunArgs = {
   id: Scalars['ID']['input'];
 };
@@ -33400,6 +33536,20 @@ export type MutationRollbackAskDuncitActionArgs = {
 export type MutationRollbackMediaOrganizerRunArgs = {
   run_id: Scalars['ID']['input'];
   url?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationRollbackWebsiteCampaignArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  to_version: Scalars['Int']['input'];
+};
+
+
+export type MutationRollbackWebsiteOccasionArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  to_version: Scalars['Int']['input'];
 };
 
 
@@ -33707,6 +33857,24 @@ export type MutationSchedulePodPromoArgs = {
   collaborators?: InputMaybe<Array<Scalars['String']['input']>>;
   pod_id: Scalars['ID']['input'];
   style?: InputMaybe<PodBannerStyle>;
+};
+
+
+export type MutationScheduleWebsiteCampaignArgs = {
+  accept_conflicts?: InputMaybe<Scalars['Boolean']['input']>;
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  starts_at: Scalars['String']['input'];
+};
+
+
+export type MutationScheduleWebsiteOccasionArgs = {
+  accept_conflicts?: InputMaybe<Scalars['Boolean']['input']>;
+  ends_at: Scalars['String']['input'];
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  starts_at: Scalars['String']['input'];
 };
 
 
@@ -34518,6 +34686,27 @@ export type MutationSetVenueRentalDepositGstArgs = {
 export type MutationSetVideoGenShareVisibilityArgs = {
   id: Scalars['ID']['input'];
   visibility: VideoGenVisibility;
+};
+
+
+export type MutationSetWebsiteCampaignWinnerArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  variant?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationSetWebsiteExperienceSwitchArgs = {
+  enabled: Scalars['Boolean']['input'];
+  kind: WebsiteExperienceKind;
+  reason: Scalars['String']['input'];
+};
+
+
+export type MutationSetWebsiteOccasionEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -35398,6 +35587,11 @@ export type MutationSubmitVenueStep3Args = {
 export type MutationSubmitVerificationArgs = {
   document_url: Scalars['String']['input'];
   type: VerificationType;
+};
+
+
+export type MutationSubmitWebsiteCampaignLeadArgs = {
+  input: WebsiteCampaignLeadInput;
 };
 
 
@@ -36906,15 +37100,34 @@ export type MutationUpdateWaPricingArgs = {
 };
 
 
+export type MutationUpdateWebsiteCampaignArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  input: WebsiteCampaignInput;
+};
+
+
 export type MutationUpdateWebsiteContentArgs = {
   content_id: Scalars['ID']['input'];
   input: WebsiteContentInput;
 };
 
 
+export type MutationUpdateWebsiteExperienceSafeguardsArgs = {
+  input: WebsiteExperienceSafeguardsInput;
+};
+
+
 export type MutationUpdateWebsiteNavItemArgs = {
   input: WebsiteNavItemInput;
   item_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateWebsiteOccasionArgs = {
+  expected_version: Scalars['Int']['input'];
+  id: Scalars['ID']['input'];
+  input: WebsiteOccasionInput;
 };
 
 
@@ -48019,6 +48232,10 @@ export type Query = {
   validateReel: Array<ReelCheck>;
   /** Checks a scenario without saving or running it. */
   validateSimulatorScenario: SimulatorScenarioCheck;
+  /** Checks a campaign as it would be saved, without saving it: every mistake, and everything it would meet on the websites. */
+  validateWebsiteCampaign: WebsiteExperienceValidation;
+  /** Checks an occasion as it would be saved, without saving it. */
+  validateWebsiteOccasion: WebsiteExperienceValidation;
   venue?: Maybe<Venue>;
   /**
    * Offers this venue owner may still accept, plus the ones they accepted.
@@ -48203,12 +48420,54 @@ export type Query = {
   warehouseApprovalRequests: Array<ApprovalRequest>;
   /** A public video for its watch page; null when there is none to show. */
   watchVideo?: Maybe<WatchVideo>;
+  websiteCampaign?: Maybe<WebsiteCampaign>;
+  websiteCampaignAnalytics: WebsiteCampaignAnalytics;
+  /** Campaigns that run between two days (yyyy-mm-dd). */
+  websiteCampaignCalendar: Array<WebsiteExperienceCalendarEntry>;
+  /** The forms people sent, newest first. Filter by campaign_id, site, lead_type or outcome. */
+  websiteCampaignLeadsTable: WebsiteCampaignLeadPage;
+  /** Who did what, newest first. Filter by entity_id, action, source or actor_id. */
+  websiteCampaignLogsTable: WebsiteExperienceLogPage;
+  websiteCampaignOverview: WebsiteCampaignOverview;
+  websiteCampaignTemplates: Array<WebsiteCampaignTemplate>;
+  websiteCampaignVersions: Array<WebsiteExperienceVersion>;
+  /** Website campaigns, newest first. Filter by status, sites, objective or component_type; search reads the name and the description. */
+  websiteCampaignsTable: WebsiteCampaignTablePage;
   websiteContent: Array<WebsiteContentItem>;
   websiteContentTable: WebsiteContentItemTablePage;
   /** Every site's Earn section, saved or default, for the Website portal. */
   websiteEarnSections: Array<WebsiteEarnSection>;
+  /** What a page of a website is sent at this moment, as JSON: every campaign and occasion that could show there, the winners first. */
+  websiteExperienceActive: Scalars['String']['output'];
+  /** The components of one system, with every value each one takes, its limits and when it is asked for. */
+  websiteExperienceComponents: Array<WebsiteExperienceComponent>;
+  /** Everything that would meet on the websites, across campaigns and occasions. */
+  websiteExperienceConflicts: Array<WebsiteExperienceConflict>;
+  /** The configuration of unsaved work, for the console's preview frame. */
+  websiteExperienceDraft: Scalars['String']['output'];
+  /** Whether the websites ask, answer and draw as they should. */
+  websiteExperienceHealth: Array<WebsiteExperienceHealth>;
+  /** What the signed-in person may do here. */
+  websiteExperiencePermissions: Array<WebsiteExperiencePermission>;
+  /** A short-lived preview link for saved campaigns and occasions, together or alone. Changes nothing for visitors. */
+  websiteExperiencePreview: WebsiteExperiencePreview;
+  websiteExperienceSettings: WebsiteExperienceSettings;
+  /** The four websites: address, pages, and what can go where. */
+  websiteExperienceSites: Array<WebsiteExperienceSite>;
   websiteNav: Array<WebsiteNavItem>;
   websiteNavTable: WebsiteNavItemTablePage;
+  websiteOccasion?: Maybe<WebsiteOccasion>;
+  websiteOccasionAnalytics: WebsiteOccasionAnalytics;
+  /** Every day an occasion shows between two days (yyyy-mm-dd), repeats included. */
+  websiteOccasionCalendar: Array<WebsiteExperienceCalendarEntry>;
+  /** Who did what, newest first. Filter by entity_id, action, source or actor_id. */
+  websiteOccasionLogsTable: WebsiteExperienceLogPage;
+  websiteOccasionOverview: WebsiteOccasionOverview;
+  websiteOccasionTemplates: Array<WebsiteOccasionTemplate>;
+  websiteOccasionTypes: Array<WebsiteOccasionType>;
+  websiteOccasionVersions: Array<WebsiteExperienceVersion>;
+  /** Website occasions, newest first. Filter by status, sites or occasion_type; search reads the name and the description. */
+  websiteOccasionsTable: WebsiteOccasionTablePage;
   /** Public: one pod's page for crawlers, by its club and pod slugs; null when there is no such public pod. */
   websitePodPage?: Maybe<WebsitePodPage>;
   /** Public: every pod page still to come, for mWeb's sitemap.xml. */
@@ -54049,6 +54308,18 @@ export type QueryValidateSimulatorScenarioArgs = {
 };
 
 
+export type QueryValidateWebsiteCampaignArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input?: InputMaybe<WebsiteCampaignInput>;
+};
+
+
+export type QueryValidateWebsiteOccasionArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input?: InputMaybe<WebsiteOccasionInput>;
+};
+
+
 export type QueryVenueArgs = {
   venue_doc_id: Scalars['ID']['input'];
 };
@@ -54454,6 +54725,47 @@ export type QueryWatchVideoArgs = {
 };
 
 
+export type QueryWebsiteCampaignArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWebsiteCampaignAnalyticsArgs = {
+  input?: InputMaybe<WebsiteExperienceAnalyticsInput>;
+};
+
+
+export type QueryWebsiteCampaignCalendarArgs = {
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+};
+
+
+export type QueryWebsiteCampaignLeadsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWebsiteCampaignLogsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWebsiteCampaignTemplatesArgs = {
+  site?: InputMaybe<WebsiteNavSite>;
+};
+
+
+export type QueryWebsiteCampaignVersionsArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWebsiteCampaignsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryWebsiteContentArgs = {
   type?: InputMaybe<WebsitePageType>;
 };
@@ -54464,12 +54776,71 @@ export type QueryWebsiteContentTableArgs = {
 };
 
 
+export type QueryWebsiteExperienceActiveArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+  site: WebsiteNavSite;
+};
+
+
+export type QueryWebsiteExperienceComponentsArgs = {
+  kind: WebsiteExperienceKind;
+  type?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWebsiteExperienceConflictsArgs = {
+  include_drafts?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<WebsiteNavSite>;
+};
+
+
+export type QueryWebsiteExperienceDraftArgs = {
+  input: WebsiteExperienceDraftInput;
+};
+
+
+export type QueryWebsiteExperiencePreviewArgs = {
+  input: WebsiteExperiencePreviewInput;
+};
+
+
 export type QueryWebsiteNavArgs = {
   site?: InputMaybe<WebsiteNavSite>;
 };
 
 
 export type QueryWebsiteNavTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWebsiteOccasionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWebsiteOccasionAnalyticsArgs = {
+  input?: InputMaybe<WebsiteExperienceAnalyticsInput>;
+};
+
+
+export type QueryWebsiteOccasionCalendarArgs = {
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+};
+
+
+export type QueryWebsiteOccasionLogsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWebsiteOccasionVersionsArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryWebsiteOccasionsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -74085,6 +74456,482 @@ export type WatchVideoReport = {
   watched_ms: Scalars['Int']['input'];
 };
 
+export type WebsiteCampaign = {
+  __typename?: 'WebsiteCampaign';
+  components: Array<WebsiteCampaignComponent>;
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  /** Null keeps it running until it is paused. */
+  ends_at?: Maybe<Scalars['String']['output']>;
+  goal: WebsiteCampaignGoal;
+  /** It has figures or leads, so it is archived instead of deleted. */
+  has_history: Scalars['Boolean']['output'];
+  /** There are saved changes visitors do not see yet. */
+  has_unpublished_changes: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  live_ends_at?: Maybe<Scalars['String']['output']>;
+  /** Who it is live for right now, when it differs from the working copy. */
+  live_starts_at?: Maybe<Scalars['String']['output']>;
+  /** The version visitors see. Null before the first publish. */
+  live_version?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  objective: WebsiteCampaignObjective;
+  /** 0 to 100; the higher one wins a place two campaigns want. */
+  priority: Scalars['Int']['output'];
+  published_at?: Maybe<Scalars['String']['output']>;
+  sites: Array<WebsiteNavSite>;
+  /** Null starts it as it is published. */
+  starts_at?: Maybe<Scalars['String']['output']>;
+  status: WebsiteExperienceStatus;
+  timezone: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  updated_by: Scalars['String']['output'];
+  /** The utm_campaign its buttons carry to Duncit pages. */
+  utm_campaign: Scalars['String']['output'];
+  variants: Array<WebsiteCampaignVariant>;
+  /** The saved version. Send it back as expected_version. */
+  version: Scalars['Int']['output'];
+  /** The variant everybody now gets. Null while the test runs, or without one. */
+  winner_variant?: Maybe<Scalars['String']['output']>;
+};
+
+export type WebsiteCampaignAnalytics = {
+  __typename?: 'WebsiteCampaignAnalytics';
+  by_campaign: Array<WebsiteCampaignFigures>;
+  by_component: Array<WebsiteCampaignFigures>;
+  by_day: Array<WebsiteCampaignFigures>;
+  by_device: Array<WebsiteCampaignFigures>;
+  by_page: Array<WebsiteCampaignFigures>;
+  by_site: Array<WebsiteCampaignFigures>;
+  by_variant: Array<WebsiteCampaignFigures>;
+  from: Scalars['String']['output'];
+  to: Scalars['String']['output'];
+  totals: WebsiteCampaignFigures;
+};
+
+export type WebsiteCampaignComponent = {
+  __typename?: 'WebsiteCampaignComponent';
+  delay_seconds: Scalars['Int']['output'];
+  devices: Array<WebsiteExperienceDevice>;
+  dismiss_hours: Scalars['Int']['output'];
+  dismissible: Scalars['Boolean']['output'];
+  enabled: Scalars['Boolean']['output'];
+  exclude_pages: Array<Scalars['String']['output']>;
+  frequency: WebsiteExperienceFrequency;
+  frequency_hours: Scalars['Int']['output'];
+  id: Scalars['String']['output'];
+  max_views: Scalars['Int']['output'];
+  pages: Array<Scalars['String']['output']>;
+  placement: WebsiteExperiencePlacement;
+  scroll_percent: Scalars['Int']['output'];
+  site_overrides: Array<WebsiteComponentOverride>;
+  suppress_after_conversion: Scalars['Boolean']['output'];
+  trigger: WebsiteExperienceTrigger;
+  type: WebsiteCampaignComponentType;
+  values: WebsiteComponentValues;
+};
+
+export type WebsiteCampaignComponentInput = {
+  /** DELAY only: 1 to 600. */
+  delay_seconds?: InputMaybe<Scalars['Int']['input']>;
+  /** Every device the component supports when left out. */
+  devices?: InputMaybe<Array<WebsiteExperienceDevice>>;
+  /** How long a closed component stays away, 1 to 2160. */
+  dismiss_hours?: InputMaybe<Scalars['Int']['input']>;
+  dismissible?: InputMaybe<Scalars['Boolean']['input']>;
+  /** true when left out. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  exclude_pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  frequency?: InputMaybe<WebsiteExperienceFrequency>;
+  /** ONCE_PER_PERIOD only: 1 to 2160. */
+  frequency_hours?: InputMaybe<Scalars['Int']['input']>;
+  /** Keep it when changing a component, so its figures stay with it. Left out for a new one. */
+  id?: InputMaybe<Scalars['String']['input']>;
+  /** Most times one visitor sees it in all, 0 to 100. 0 for no limit. */
+  max_views?: InputMaybe<Scalars['Int']['input']>;
+  /** Paths (/about) or patterns (/blog/*). Empty shows on every page that has the place. */
+  pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Where it goes; the component's first place when left out. */
+  placement?: InputMaybe<WebsiteExperiencePlacement>;
+  /** SCROLL only: 1 to 100. */
+  scroll_percent?: InputMaybe<Scalars['Int']['input']>;
+  /** What differs on one website. */
+  site_overrides?: InputMaybe<Array<WebsiteComponentOverrideInput>>;
+  /** Stop showing it to a visitor who converted. */
+  suppress_after_conversion?: InputMaybe<Scalars['Boolean']['input']>;
+  trigger?: InputMaybe<WebsiteExperienceTrigger>;
+  type: WebsiteCampaignComponentType;
+  values: WebsiteComponentValuesInput;
+};
+
+export type WebsiteCampaignComponentType =
+  | 'ANNOUNCEMENT_BAR'
+  | 'COUNTDOWN_BANNER'
+  | 'EXIT_INTENT_POPUP'
+  | 'FLOATING_CTA'
+  | 'HERO_BANNER'
+  | 'INLINE_BANNER'
+  | 'LANDING_PAGE'
+  | 'LEAD_FORM'
+  | 'PROMO_POPUP'
+  | 'SLIDE_IN_CARD'
+  | 'STICKY_BOTTOM_BAR'
+  | 'TAKEOVER'
+  | 'VIDEO_BANNER';
+
+/** Counts of one slice. Only visitors who allowed analytics are counted. */
+export type WebsiteCampaignFigures = {
+  __typename?: 'WebsiteCampaignFigures';
+  clicks: Scalars['Int']['output'];
+  /** Conversions for every 100 unique impressions. Null without any. */
+  conversion_rate?: Maybe<Scalars['Float']['output']>;
+  conversions: Scalars['Int']['output'];
+  cta_clicks: Scalars['Int']['output'];
+  /** Clicks for every 100 impressions. Null without impressions. */
+  ctr?: Maybe<Scalars['Float']['output']>;
+  dismissals: Scalars['Int']['output'];
+  impressions: Scalars['Int']['output'];
+  /** What the slice is: a website, a page, a device, a component, a variant or a day. */
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  submissions: Scalars['Int']['output'];
+  unique_impressions: Scalars['Int']['output'];
+};
+
+/** What counts as a conversion. */
+export type WebsiteCampaignGoal =
+  /** A press on a button. */
+  | 'CTA_CLICK'
+  /** A form that was sent. */
+  | 'LEAD';
+
+/** Every field left out of a change keeps its value; components and variants are replaced as whole lists. */
+export type WebsiteCampaignInput = {
+  components?: InputMaybe<Array<WebsiteCampaignComponentInput>>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** ISO 8601. null keeps it running until it is paused. */
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  goal?: InputMaybe<WebsiteCampaignGoal>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  objective?: InputMaybe<WebsiteCampaignObjective>;
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  sites?: InputMaybe<Array<WebsiteNavSite>>;
+  /** ISO 8601. null starts it as it is published. */
+  starts_at?: InputMaybe<Scalars['String']['input']>;
+  /** An IANA zone, such as Asia/Kolkata. */
+  timezone?: InputMaybe<Scalars['String']['input']>;
+  utm_campaign?: InputMaybe<Scalars['String']['input']>;
+  variants?: InputMaybe<Array<WebsiteCampaignVariantInput>>;
+};
+
+/** A form somebody sent. Contacts are masked unless the reader may open the CRM. */
+export type WebsiteCampaignLead = {
+  __typename?: 'WebsiteCampaignLead';
+  campaign_id: Scalars['String']['output'];
+  campaign_name: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  component_id: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  /** The CRM lead. Null for a contact enquiry. */
+  crm_lead_id?: Maybe<Scalars['String']['output']>;
+  crm_url?: Maybe<Scalars['String']['output']>;
+  device: WebsiteExperienceDevice;
+  email: Scalars['String']['output'];
+  failure: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  lead_type: WebsiteExperienceLeadType;
+  message: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  outcome: WebsiteCampaignLeadOutcome;
+  path: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  site: WebsiteNavSite;
+  utm_campaign: Scalars['String']['output'];
+  utm_medium: Scalars['String']['output'];
+  utm_source: Scalars['String']['output'];
+  variant?: Maybe<Scalars['String']['output']>;
+};
+
+export type WebsiteCampaignLeadInput = {
+  address?: InputMaybe<Scalars['String']['input']>;
+  campaign_id: Scalars['ID']['input'];
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  /** Human check, required when nobody is signed in. See the captchaChallenge query. */
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  component_id: Scalars['String']['input'];
+  /** The box was ticked. */
+  consent: Scalars['Boolean']['input'];
+  device: WebsiteExperienceDevice;
+  email?: InputMaybe<Scalars['String']['input']>;
+  instagram?: InputMaybe<Scalars['String']['input']>;
+  message?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  organisation?: InputMaybe<Scalars['String']['input']>;
+  path: Scalars['String']['input'];
+  phone?: InputMaybe<Scalars['String']['input']>;
+  site: WebsiteNavSite;
+  utm_campaign?: InputMaybe<Scalars['String']['input']>;
+  utm_medium?: InputMaybe<Scalars['String']['input']>;
+  utm_source?: InputMaybe<Scalars['String']['input']>;
+  variant?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WebsiteCampaignLeadOutcome =
+  /** A contact enquiry. */
+  | 'CONTACT'
+  /** A new CRM lead. */
+  | 'CREATED'
+  /** The CRM already had this person or business; the enquiry is on that lead. */
+  | 'DUPLICATE'
+  /** Kept here; the CRM refused it. failure says why. */
+  | 'FAILED';
+
+export type WebsiteCampaignLeadPage = {
+  __typename?: 'WebsiteCampaignLeadPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WebsiteCampaignLead>;
+  total: Scalars['Int']['output'];
+};
+
+export type WebsiteCampaignLeadResult = {
+  __typename?: 'WebsiteCampaignLeadResult';
+  message: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+};
+
+export type WebsiteCampaignObjective =
+  | 'ADVERTISER_ACQUISITION'
+  | 'APP_DOWNLOADS'
+  | 'BRAND_PARTNERSHIP'
+  | 'CITY_LAUNCH'
+  | 'COMMUNITY_ONBOARDING'
+  | 'CREATOR_ACQUISITION'
+  | 'DEMO_BOOKING'
+  | 'FEATURE_ANNOUNCEMENT'
+  | 'HOST_ONBOARDING'
+  | 'LEAD_GENERATION'
+  | 'OFFER'
+  | 'OTHER'
+  | 'POD_BOOKINGS'
+  | 'REFERRALS'
+  | 'SUBSCRIPTION_OFFER'
+  | 'USER_ACQUISITION'
+  | 'VENUE_ONBOARDING';
+
+export type WebsiteCampaignOverview = {
+  __typename?: 'WebsiteCampaignOverview';
+  active: Scalars['Int']['output'];
+  archived: Scalars['Int']['output'];
+  clicks_30d: Scalars['Int']['output'];
+  conversions_30d: Scalars['Int']['output'];
+  draft: Scalars['Int']['output'];
+  /** The next to end. */
+  ending: Array<WebsiteCampaign>;
+  expired: Scalars['Int']['output'];
+  impressions_30d: Scalars['Int']['output'];
+  paused: Scalars['Int']['output'];
+  /** Active campaigns, newest first. */
+  running: Array<WebsiteCampaign>;
+  scheduled: Scalars['Int']['output'];
+  /** The next to start. */
+  upcoming: Array<WebsiteCampaign>;
+};
+
+export type WebsiteCampaignTablePage = {
+  __typename?: 'WebsiteCampaignTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WebsiteCampaign>;
+  total: Scalars['Int']['output'];
+};
+
+/** A starting point: the components a kind of campaign usually has, ready to edit. */
+export type WebsiteCampaignTemplate = {
+  __typename?: 'WebsiteCampaignTemplate';
+  components: Array<WebsiteCampaignComponent>;
+  description: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  objective: WebsiteCampaignObjective;
+  sites: Array<WebsiteNavSite>;
+};
+
+/** One version of the campaign in an A/B test. The first is the control and changes nothing. */
+export type WebsiteCampaignVariant = {
+  __typename?: 'WebsiteCampaignVariant';
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  overrides: Array<WebsiteCampaignVariantOverride>;
+  weight: Scalars['Int']['output'];
+};
+
+export type WebsiteCampaignVariantInput = {
+  /** A, B, C or D. A is the control. */
+  key: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  overrides?: InputMaybe<Array<WebsiteCampaignVariantOverrideInput>>;
+  /** Its share of visitors, 1 to 100. All weights add up to 100. */
+  weight: Scalars['Int']['input'];
+};
+
+export type WebsiteCampaignVariantOverride = {
+  __typename?: 'WebsiteCampaignVariantOverride';
+  component_id: Scalars['String']['output'];
+  values: WebsiteComponentValues;
+};
+
+export type WebsiteCampaignVariantOverrideInput = {
+  component_id: Scalars['String']['input'];
+  /** Only words, pictures and buttons: what the component is cannot change. */
+  values: WebsiteComponentValuesInput;
+};
+
+/** What differs on one website: words, pictures, where a button goes. */
+export type WebsiteComponentOverride = {
+  __typename?: 'WebsiteComponentOverride';
+  site: WebsiteNavSite;
+  values: WebsiteComponentValues;
+};
+
+export type WebsiteComponentOverrideInput = {
+  site: WebsiteNavSite;
+  values: WebsiteComponentValuesInput;
+};
+
+/** A block of a landing page. */
+export type WebsiteComponentSection = {
+  __typename?: 'WebsiteComponentSection';
+  body: Scalars['String']['output'];
+  heading: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+};
+
+export type WebsiteComponentSectionInput = {
+  body?: InputMaybe<Scalars['String']['input']>;
+  heading?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** The values of a component. Only the ones its type takes are filled in (websiteExperienceComponents). */
+export type WebsiteComponentValues = {
+  __typename?: 'WebsiteComponentValues';
+  align?: Maybe<WebsiteExperienceAlign>;
+  background_color?: Maybe<Scalars['String']['output']>;
+  badge?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['String']['output']>;
+  button_color?: Maybe<Scalars['String']['output']>;
+  colors?: Maybe<Array<Scalars['String']['output']>>;
+  corners?: Maybe<Array<WebsiteExperienceScreenCorner>>;
+  countdown_end?: Maybe<WebsiteExperienceCountdownEnd>;
+  countdown_end_text?: Maybe<Scalars['String']['output']>;
+  countdown_to?: Maybe<Scalars['String']['output']>;
+  cta_label?: Maybe<Scalars['String']['output']>;
+  cta_url?: Maybe<Scalars['String']['output']>;
+  dark_background?: Maybe<Scalars['String']['output']>;
+  dark_primary?: Maybe<Scalars['String']['output']>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  form_consent?: Maybe<Scalars['String']['output']>;
+  form_fields?: Maybe<Array<WebsiteExperienceFormField>>;
+  form_submit_label?: Maybe<Scalars['String']['output']>;
+  form_success_body?: Maybe<Scalars['String']['output']>;
+  form_success_heading?: Maybe<Scalars['String']['output']>;
+  garland_style?: Maybe<OccasionGarlandStyle>;
+  heading?: Maybe<Scalars['String']['output']>;
+  image_alt?: Maybe<Scalars['String']['output']>;
+  image_desktop?: Maybe<Scalars['String']['output']>;
+  image_mobile?: Maybe<Scalars['String']['output']>;
+  image_position?: Maybe<WebsiteExperienceImagePosition>;
+  intensity?: Maybe<WebsiteExperienceIntensity>;
+  lead_type?: Maybe<WebsiteExperienceLeadType>;
+  light_background?: Maybe<Scalars['String']['output']>;
+  light_primary?: Maybe<Scalars['String']['output']>;
+  logo_dark?: Maybe<Scalars['String']['output']>;
+  logo_light?: Maybe<Scalars['String']['output']>;
+  motion?: Maybe<OccasionMotion>;
+  overlay_color?: Maybe<Scalars['String']['output']>;
+  overlay_style?: Maybe<OccasionOverlayStyle>;
+  page_seo_description?: Maybe<Scalars['String']['output']>;
+  page_seo_title?: Maybe<Scalars['String']['output']>;
+  page_slug?: Maybe<Scalars['String']['output']>;
+  position?: Maybe<WebsiteExperienceCorner>;
+  secondary_cta_label?: Maybe<Scalars['String']['output']>;
+  secondary_cta_url?: Maybe<Scalars['String']['output']>;
+  sections?: Maybe<Array<WebsiteComponentSection>>;
+  shapes?: Maybe<Array<OccasionShape>>;
+  show_countdown?: Maybe<Scalars['Boolean']['output']>;
+  show_form?: Maybe<Scalars['Boolean']['output']>;
+  side?: Maybe<WebsiteExperienceSide>;
+  size?: Maybe<WebsiteExperienceSize>;
+  sticky?: Maybe<Scalars['Boolean']['output']>;
+  text_color?: Maybe<Scalars['String']['output']>;
+  theme?: Maybe<WebsiteExperienceTheme>;
+  video_loop?: Maybe<Scalars['Boolean']['output']>;
+  video_poster?: Maybe<Scalars['String']['output']>;
+  video_transcript?: Maybe<Scalars['String']['output']>;
+  video_url?: Maybe<Scalars['String']['output']>;
+};
+
+/** The values of a component. A value its type does not take is refused; websiteExperienceComponents says which it takes, which it needs and their limits. */
+export type WebsiteComponentValuesInput = {
+  align?: InputMaybe<WebsiteExperienceAlign>;
+  background_color?: InputMaybe<Scalars['String']['input']>;
+  badge?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['String']['input']>;
+  button_color?: InputMaybe<Scalars['String']['input']>;
+  colors?: InputMaybe<Array<Scalars['String']['input']>>;
+  corners?: InputMaybe<Array<WebsiteExperienceScreenCorner>>;
+  countdown_end?: InputMaybe<WebsiteExperienceCountdownEnd>;
+  countdown_end_text?: InputMaybe<Scalars['String']['input']>;
+  countdown_to?: InputMaybe<Scalars['String']['input']>;
+  cta_label?: InputMaybe<Scalars['String']['input']>;
+  cta_url?: InputMaybe<Scalars['String']['input']>;
+  dark_background?: InputMaybe<Scalars['String']['input']>;
+  dark_primary?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  form_consent?: InputMaybe<Scalars['String']['input']>;
+  form_fields?: InputMaybe<Array<WebsiteExperienceFormField>>;
+  form_submit_label?: InputMaybe<Scalars['String']['input']>;
+  form_success_body?: InputMaybe<Scalars['String']['input']>;
+  form_success_heading?: InputMaybe<Scalars['String']['input']>;
+  garland_style?: InputMaybe<OccasionGarlandStyle>;
+  heading?: InputMaybe<Scalars['String']['input']>;
+  image_alt?: InputMaybe<Scalars['String']['input']>;
+  image_desktop?: InputMaybe<Scalars['String']['input']>;
+  image_mobile?: InputMaybe<Scalars['String']['input']>;
+  image_position?: InputMaybe<WebsiteExperienceImagePosition>;
+  intensity?: InputMaybe<WebsiteExperienceIntensity>;
+  lead_type?: InputMaybe<WebsiteExperienceLeadType>;
+  light_background?: InputMaybe<Scalars['String']['input']>;
+  light_primary?: InputMaybe<Scalars['String']['input']>;
+  logo_dark?: InputMaybe<Scalars['String']['input']>;
+  logo_light?: InputMaybe<Scalars['String']['input']>;
+  motion?: InputMaybe<OccasionMotion>;
+  overlay_color?: InputMaybe<Scalars['String']['input']>;
+  overlay_style?: InputMaybe<OccasionOverlayStyle>;
+  page_seo_description?: InputMaybe<Scalars['String']['input']>;
+  page_seo_title?: InputMaybe<Scalars['String']['input']>;
+  page_slug?: InputMaybe<Scalars['String']['input']>;
+  position?: InputMaybe<WebsiteExperienceCorner>;
+  secondary_cta_label?: InputMaybe<Scalars['String']['input']>;
+  secondary_cta_url?: InputMaybe<Scalars['String']['input']>;
+  sections?: InputMaybe<Array<WebsiteComponentSectionInput>>;
+  shapes?: InputMaybe<Array<OccasionShape>>;
+  show_countdown?: InputMaybe<Scalars['Boolean']['input']>;
+  show_form?: InputMaybe<Scalars['Boolean']['input']>;
+  side?: InputMaybe<WebsiteExperienceSide>;
+  size?: InputMaybe<WebsiteExperienceSize>;
+  sticky?: InputMaybe<Scalars['Boolean']['input']>;
+  text_color?: InputMaybe<Scalars['String']['input']>;
+  theme?: InputMaybe<WebsiteExperienceTheme>;
+  video_loop?: InputMaybe<Scalars['Boolean']['input']>;
+  video_poster?: InputMaybe<Scalars['String']['input']>;
+  video_transcript?: InputMaybe<Scalars['String']['input']>;
+  video_url?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type WebsiteContentInput = {
   /** Required for SOLUTIONS, must be empty otherwise. */
   audience?: InputMaybe<SolutionAudience>;
@@ -74177,6 +75024,500 @@ export type WebsiteEarnSectionInput = {
   variant?: InputMaybe<EarnVariant>;
 };
 
+export type WebsiteExperienceAlign =
+  | 'CENTER'
+  | 'LEFT'
+  | 'RIGHT';
+
+export type WebsiteExperienceAnalyticsInput = {
+  /** First day, yyyy-mm-dd. 29 days before the last one when left out. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  /** One record. Left out for all of them. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  sites?: InputMaybe<Array<WebsiteNavSite>>;
+  /** Last day, yyyy-mm-dd. Today when left out. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WebsiteExperienceCalendarEntry = {
+  __typename?: 'WebsiteExperienceCalendarEntry';
+  /** Null runs on. */
+  ends_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  sites: Array<WebsiteNavSite>;
+  starts_at: Scalars['String']['output'];
+  status: WebsiteExperienceStatus;
+};
+
+export type WebsiteExperienceCategory =
+  | 'BRANDING'
+  | 'DECORATIVE'
+  | 'INTERACTIVE'
+  | 'PROMOTION';
+
+/** A component of either system: where it may go, how it behaves, which values it takes. */
+export type WebsiteExperienceComponent = {
+  __typename?: 'WebsiteExperienceComponent';
+  category: WebsiteExperienceCategory;
+  devices: Array<WebsiteExperienceDevice>;
+  dismissible: Scalars['Boolean']['output'];
+  fields: Array<WebsiteExperienceField>;
+  /** Only one component of a group shows at a time. Null shows beside anything. */
+  group?: Maybe<Scalars['String']['output']>;
+  help: Scalars['String']['output'];
+  /** Interrupts the visitor, so it counts against the safeguards. */
+  intrusive: Scalars['Boolean']['output'];
+  kind: WebsiteExperienceKind;
+  layer: WebsiteExperienceLayer;
+  placements: Array<WebsiteExperiencePlacement>;
+  triggers: Array<WebsiteExperienceTrigger>;
+  type: Scalars['String']['output'];
+};
+
+/** Something running, waiting or drafted in the same place at the same time. */
+export type WebsiteExperienceConflict = {
+  __typename?: 'WebsiteExperienceConflict';
+  /** The component of the record that was checked. */
+  component_id: Scalars['String']['output'];
+  other_component_id: Scalars['String']['output'];
+  other_component_type: Scalars['String']['output'];
+  other_id: Scalars['String']['output'];
+  other_kind: WebsiteExperienceKind;
+  other_name: Scalars['String']['output'];
+  placement: WebsiteExperiencePlacement;
+  /** Why they meet and who wins. */
+  reason: Scalars['String']['output'];
+  /** BLOCKING cannot be published; WARNING can, once accepted. */
+  severity: WebsiteExperienceConflictSeverity;
+  site: WebsiteNavSite;
+  /** What would resolve it. */
+  suggestion: Scalars['String']['output'];
+  /** Which of the two visitors see: the record that was checked, the other one, or whichever a tie falls to. */
+  winner: WebsiteExperienceConflictWinner;
+};
+
+export type WebsiteExperienceConflictSeverity =
+  | 'BLOCKING'
+  | 'WARNING';
+
+export type WebsiteExperienceConflictWinner =
+  | 'OTHER'
+  | 'THIS';
+
+export type WebsiteExperienceCorner =
+  | 'BOTTOM_LEFT'
+  | 'BOTTOM_RIGHT';
+
+export type WebsiteExperienceCountdownEnd =
+  | 'HIDE'
+  | 'SHOW_TEXT';
+
+export type WebsiteExperienceDevice =
+  | 'DESKTOP'
+  | 'MOBILE'
+  | 'TABLET';
+
+/** Unsaved work to draw in the console's preview. */
+export type WebsiteExperienceDraftInput = {
+  campaign?: InputMaybe<WebsiteCampaignInput>;
+  /** The saved record the draft belongs to, so its live copy is not shown beside it. */
+  campaign_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Other saved records to show together with it. */
+  campaign_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  include_active?: InputMaybe<Scalars['Boolean']['input']>;
+  occasion?: InputMaybe<WebsiteOccasionInput>;
+  occasion_id?: InputMaybe<Scalars['ID']['input']>;
+  occasion_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  path?: InputMaybe<Scalars['String']['input']>;
+  site: WebsiteNavSite;
+};
+
+export type WebsiteExperienceEventInput = {
+  component_id: Scalars['String']['input'];
+  entity_id: Scalars['ID']['input'];
+  /** The first of its type for this component in this browser. */
+  first?: InputMaybe<Scalars['Boolean']['input']>;
+  kind: WebsiteExperienceKind;
+  /** RENDER_ERROR only. */
+  message?: InputMaybe<Scalars['String']['input']>;
+  type: WebsiteExperienceEventType;
+  variant?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WebsiteExperienceEventType =
+  /** A press anywhere on it, its buttons included. */
+  | 'CLICK'
+  /** A press on a button; sent beside CLICK. */
+  | 'CTA_CLICK'
+  | 'DISMISS'
+  /** Could have shown on this page. */
+  | 'ELIGIBLE'
+  | 'IMPRESSION'
+  | 'INTERACTION'
+  | 'RENDER_ERROR';
+
+export type WebsiteExperienceEventsInput = {
+  /** Made up by the page for this batch; a batch sent twice counts once. */
+  batch_id: Scalars['String']['input'];
+  device: WebsiteExperienceDevice;
+  events: Array<WebsiteExperienceEventInput>;
+  path: Scalars['String']['input'];
+  site: WebsiteNavSite;
+  /** The slots the page has. */
+  slots?: InputMaybe<Array<WebsiteExperiencePlacement>>;
+};
+
+/** One value a component takes. */
+export type WebsiteExperienceField = {
+  __typename?: 'WebsiteExperienceField';
+  /** The value it starts with, as JSON. Null for none. */
+  default_json?: Maybe<Scalars['String']['output']>;
+  /** Asked for only while this other field holds one of depends_on_values (a star stands for anything). */
+  depends_on_field?: Maybe<Scalars['String']['output']>;
+  depends_on_values: Array<Scalars['String']['output']>;
+  group: WebsiteExperienceFieldGroup;
+  help: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  /** The largest number, or most entries. */
+  max?: Maybe<Scalars['Float']['output']>;
+  max_length?: Maybe<Scalars['Int']['output']>;
+  /** The smallest number, or fewest entries. */
+  min?: Maybe<Scalars['Float']['output']>;
+  /** The values an ENUM or ENUM_LIST takes. */
+  options: Array<Scalars['String']['output']>;
+  required: Scalars['Boolean']['output'];
+  type: WebsiteExperienceFieldType;
+};
+
+export type WebsiteExperienceFieldGroup =
+  | 'ACTION'
+  | 'APPEARANCE'
+  | 'CONTENT'
+  | 'COUNTDOWN'
+  | 'EFFECT'
+  | 'FORM'
+  | 'MEDIA'
+  | 'PAGE';
+
+export type WebsiteExperienceFieldType =
+  | 'BOOLEAN'
+  | 'COLOR'
+  | 'COLORS'
+  | 'DATETIME'
+  | 'ENUM'
+  | 'ENUM_LIST'
+  | 'IMAGE'
+  | 'LINK'
+  | 'LONG_TEXT'
+  | 'NUMBER'
+  | 'SECTIONS'
+  | 'SLUG'
+  | 'TEXT'
+  | 'VIDEO';
+
+/** What a form asks besides the name. */
+export type WebsiteExperienceFormField =
+  | 'ADDRESS'
+  | 'CITY'
+  | 'EMAIL'
+  | 'INSTAGRAM'
+  | 'MESSAGE'
+  | 'ORGANISATION'
+  | 'PHONE';
+
+export type WebsiteExperienceFrequency =
+  | 'EVERY_VISIT'
+  /** Once in frequency_hours. */
+  | 'ONCE_PER_PERIOD'
+  | 'ONCE_PER_SESSION';
+
+export type WebsiteExperienceHealth = {
+  __typename?: 'WebsiteExperienceHealth';
+  last_error: Scalars['String']['output'];
+  last_error_at?: Maybe<Scalars['String']['output']>;
+  /** Pages that showed something and reported today. Only visitors who allowed analytics report. */
+  loads_today: Scalars['Int']['output'];
+  /** Components that failed to draw today. */
+  render_errors_today: Scalars['Int']['output'];
+  site: WebsiteNavSite;
+  slots: Array<WebsiteExperienceSlotHealth>;
+};
+
+export type WebsiteExperienceImagePosition =
+  | 'BACKGROUND'
+  | 'LEFT'
+  | 'RIGHT'
+  | 'TOP';
+
+export type WebsiteExperienceIntensity =
+  | 'HIGH'
+  | 'LOW'
+  | 'MEDIUM';
+
+/** One thing to fix, and where. */
+export type WebsiteExperienceIssue = {
+  __typename?: 'WebsiteExperienceIssue';
+  message: Scalars['String']['output'];
+  /** The field, as a path: components[0].values.heading. */
+  path: Scalars['String']['output'];
+};
+
+/** The two systems. They share where things go on a website; their records are never mixed. */
+export type WebsiteExperienceKind =
+  /** Promotional, aimed at a conversion. */
+  | 'CAMPAIGN'
+  /** Seasonal, festive or celebratory. */
+  | 'OCCASION';
+
+/** How a component takes space. */
+export type WebsiteExperienceLayer =
+  | 'BLOCKING'
+  | 'DECORATION'
+  | 'FLOATING'
+  | 'FLOW'
+  | 'PAGE'
+  | 'THEME';
+
+/** What somebody who sends a campaign's form becomes. */
+export type WebsiteExperienceLeadType =
+  | 'COMMUNITY_LEAD'
+  | 'CREATOR_LEAD'
+  | 'ECOMM_LEAD'
+  /** A contact enquiry for Support. */
+  | 'GENERAL'
+  | 'HOST_LEAD'
+  | 'VENUE_LEAD';
+
+/** One line of the activity log. */
+export type WebsiteExperienceLog = {
+  __typename?: 'WebsiteExperienceLog';
+  action: Scalars['String']['output'];
+  actor_id: Scalars['String']['output'];
+  actor_name: Scalars['String']['output'];
+  after_json: Scalars['String']['output'];
+  /** The fields that changed, before and after, as JSON objects. */
+  before_json: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  entity_id: Scalars['String']['output'];
+  entity_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: WebsiteExperienceKind;
+  sites: Array<WebsiteNavSite>;
+  source: WebsiteExperienceSource;
+  status?: Maybe<WebsiteExperienceStatus>;
+  version?: Maybe<Scalars['Int']['output']>;
+};
+
+export type WebsiteExperienceLogPage = {
+  __typename?: 'WebsiteExperienceLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WebsiteExperienceLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type WebsiteExperiencePage = {
+  __typename?: 'WebsiteExperiencePage';
+  dynamic: Scalars['Boolean']['output'];
+  label: Scalars['String']['output'];
+  /** An exact path, or a pattern ending in /* that stands for many pages. */
+  path: Scalars['String']['output'];
+};
+
+/** What the signed-in person may do. */
+export type WebsiteExperiencePermission =
+  | 'CAMPAIGN_ANALYTICS'
+  | 'CAMPAIGN_CREATE'
+  | 'CAMPAIGN_EDIT'
+  | 'CAMPAIGN_PUBLISH'
+  | 'CAMPAIGN_VIEW'
+  | 'EMERGENCY_SWITCH'
+  | 'OCCASION_ANALYTICS'
+  | 'OCCASION_CREATE'
+  | 'OCCASION_EDIT'
+  | 'OCCASION_PUBLISH'
+  | 'OCCASION_VIEW';
+
+/** A place on a website a component can go. */
+export type WebsiteExperiencePlacement =
+  /** A corner of the screen. */
+  | 'FLOATING'
+  /** In or above the footer. */
+  | 'FOOTER'
+  /** In or around the header. */
+  | 'HEADER'
+  /** The home page's opening banner. */
+  | 'HERO'
+  /** Between sections, in the upper half of the home page. */
+  | 'INLINE_PRIMARY'
+  /** Between sections, in the lower half of the home page. */
+  | 'INLINE_SECONDARY'
+  /** Behind or over the whole page, never taking a click. */
+  | 'OVERLAY'
+  /** A page of its own. */
+  | 'PAGE'
+  /** A dialog over the page. */
+  | 'POPUP'
+  /** A bar along the bottom of the screen. */
+  | 'STICKY_BOTTOM'
+  /** Above the header. */
+  | 'TOP_BAR';
+
+/** A link that shows drafts on the real website, to whoever holds it, until it expires. */
+export type WebsiteExperiencePreview = {
+  __typename?: 'WebsiteExperiencePreview';
+  /** What the page will show, as the exact JSON the website is sent. */
+  config_json: Scalars['String']['output'];
+  expires_at: Scalars['String']['output'];
+  /** The website's origin: what the console's preview frame talks to. */
+  origin: Scalars['String']['output'];
+  path: Scalars['String']['output'];
+  site: WebsiteNavSite;
+  token: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type WebsiteExperiencePreviewInput = {
+  /** Saved campaigns to show as they are drafted. */
+  campaign_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Also show what is live there now. true when left out. */
+  include_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Saved occasions to show as they are drafted. */
+  occasion_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** The page to open; the home page when left out. */
+  path?: InputMaybe<Scalars['String']['input']>;
+  site: WebsiteNavSite;
+};
+
+export type WebsiteExperienceSafeguardsInput = {
+  /** 0 to 600. */
+  cooldown_seconds: Scalars['Int']['input'];
+  /** 0 to 10. 0 shows none. */
+  max_intrusive: Scalars['Int']['input'];
+};
+
+export type WebsiteExperienceScreenCorner =
+  | 'BOTTOM_LEFT'
+  | 'BOTTOM_RIGHT'
+  | 'TOP_LEFT'
+  | 'TOP_RIGHT';
+
+export type WebsiteExperienceSettings = {
+  __typename?: 'WebsiteExperienceSettings';
+  campaigns: WebsiteExperienceSwitch;
+  /** Seconds between two interrupting components for one visitor. */
+  cooldown_seconds: Scalars['Int']['output'];
+  /** Most interrupting components one visitor sees in a session. */
+  max_intrusive: Scalars['Int']['output'];
+  occasions: WebsiteExperienceSwitch;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type WebsiteExperienceSide =
+  | 'BOTH'
+  | 'LEFT'
+  | 'RIGHT';
+
+export type WebsiteExperienceSite = {
+  __typename?: 'WebsiteExperienceSite';
+  name: Scalars['String']['output'];
+  pages: Array<WebsiteExperiencePage>;
+  placements: Array<WebsiteExperienceSitePlacement>;
+  site: WebsiteNavSite;
+  url: Scalars['String']['output'];
+};
+
+export type WebsiteExperienceSitePlacement = {
+  __typename?: 'WebsiteExperienceSitePlacement';
+  /** The components that can go there. */
+  components: Array<Scalars['String']['output']>;
+  /** The pages the place exists on. */
+  pages: Array<Scalars['String']['output']>;
+  placement: WebsiteExperiencePlacement;
+};
+
+export type WebsiteExperienceSize =
+  | 'LARGE'
+  | 'MEDIUM'
+  | 'SMALL';
+
+/** A slot a website reported, or should have. */
+export type WebsiteExperienceSlotHealth = {
+  __typename?: 'WebsiteExperienceSlotHealth';
+  /** When a page that showed something last reported it. Null when none did in the last 7 days. */
+  last_seen_at?: Maybe<Scalars['String']['output']>;
+  placement: WebsiteExperiencePlacement;
+};
+
+export type WebsiteExperienceSource =
+  | 'MCP'
+  | 'PORTAL';
+
+/** Worked out from what a person decided and the clock. */
+export type WebsiteExperienceStatus =
+  /** Showing on its websites. */
+  | 'ACTIVE'
+  /** Put away. Its figures stay. */
+  | 'ARCHIVED'
+  /** Never published. Nobody outside sees it. */
+  | 'DRAFT'
+  /** Its end has passed. */
+  | 'EXPIRED'
+  /** Taken off by a person; it can be resumed. */
+  | 'PAUSED'
+  /** Published, and its start is still ahead. */
+  | 'SCHEDULED';
+
+/** The emergency switch of one system. */
+export type WebsiteExperienceSwitch = {
+  __typename?: 'WebsiteExperienceSwitch';
+  changed_at?: Maybe<Scalars['String']['output']>;
+  changed_by: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  /** Why it was turned off. */
+  reason: Scalars['String']['output'];
+};
+
+export type WebsiteExperienceTheme =
+  /** Duncit red. */
+  | 'BRAND'
+  /** background_color, text_color and button_color. */
+  | 'CUSTOM'
+  | 'DARK'
+  | 'LIGHT'
+  /** The website's own colours. */
+  | 'SITE';
+
+/** What makes a component appear. */
+export type WebsiteExperienceTrigger =
+  /** After delay_seconds. */
+  | 'DELAY'
+  /** When the pointer leaves the top of the page (desktop only). */
+  | 'EXIT_INTENT'
+  /** As the page opens. */
+  | 'IMMEDIATE'
+  /** Once scroll_percent of the page has been scrolled. */
+  | 'SCROLL';
+
+export type WebsiteExperienceValidation = {
+  __typename?: 'WebsiteExperienceValidation';
+  conflicts: Array<WebsiteExperienceConflict>;
+  issues: Array<WebsiteExperienceIssue>;
+  ok: Scalars['Boolean']['output'];
+};
+
+/** A saved version: who saved it and whether it went live. */
+export type WebsiteExperienceVersion = {
+  __typename?: 'WebsiteExperienceVersion';
+  name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  published: Scalars['Boolean']['output'];
+  saved_at: Scalars['String']['output'];
+  saved_by: Scalars['String']['output'];
+  version: Scalars['Int']['output'];
+};
+
 export type WebsiteNavArea =
   | 'FOOTER'
   | 'HEADER';
@@ -74220,6 +75561,229 @@ export type WebsiteNavSite =
   | 'EARNWITH'
   | 'MAIN'
   | 'PARTNERS';
+
+export type WebsiteOccasion = {
+  __typename?: 'WebsiteOccasion';
+  components: Array<WebsiteOccasionComponent>;
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  /** The window showing now, or the next one. Null when there is none ahead. */
+  current_window?: Maybe<WebsiteOccasionWindow>;
+  description: Scalars['String']['output'];
+  /** Off keeps it ready but shows nothing. */
+  enabled: Scalars['Boolean']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  exclude_pages: Array<Scalars['String']['output']>;
+  has_history: Scalars['Boolean']['output'];
+  has_unpublished_changes: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  live_version?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  /** A key of websiteOccasionTypes. */
+  occasion_type: Scalars['String']['output'];
+  pages: Array<Scalars['String']['output']>;
+  /** 0 to 100; the higher one wins a place two occasions want. */
+  priority: Scalars['Int']['output'];
+  published_at?: Maybe<Scalars['String']['output']>;
+  recurrence: WebsiteOccasionRecurrence;
+  sites: Array<WebsiteNavSite>;
+  starts_at?: Maybe<Scalars['String']['output']>;
+  status: WebsiteExperienceStatus;
+  timezone: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  updated_by: Scalars['String']['output'];
+  /** The saved version. Send it back as expected_version. */
+  version: Scalars['Int']['output'];
+  windows: Array<WebsiteOccasionWindow>;
+};
+
+export type WebsiteOccasionAnalytics = {
+  __typename?: 'WebsiteOccasionAnalytics';
+  by_component: Array<WebsiteOccasionFigures>;
+  by_day: Array<WebsiteOccasionFigures>;
+  by_device: Array<WebsiteOccasionFigures>;
+  by_occasion: Array<WebsiteOccasionFigures>;
+  by_site: Array<WebsiteOccasionFigures>;
+  /** Hours each occasion was showing in these days. */
+  durations: Array<WebsiteOccasionDuration>;
+  from: Scalars['String']['output'];
+  to: Scalars['String']['output'];
+  totals: WebsiteOccasionFigures;
+};
+
+export type WebsiteOccasionComponent = {
+  __typename?: 'WebsiteOccasionComponent';
+  delay_seconds: Scalars['Int']['output'];
+  devices: Array<WebsiteExperienceDevice>;
+  dismiss_hours: Scalars['Int']['output'];
+  dismissible: Scalars['Boolean']['output'];
+  enabled: Scalars['Boolean']['output'];
+  exclude_pages: Array<Scalars['String']['output']>;
+  frequency: WebsiteExperienceFrequency;
+  frequency_hours: Scalars['Int']['output'];
+  id: Scalars['String']['output'];
+  max_views: Scalars['Int']['output'];
+  pages: Array<Scalars['String']['output']>;
+  placement: WebsiteExperiencePlacement;
+  scroll_percent: Scalars['Int']['output'];
+  site_overrides: Array<WebsiteComponentOverride>;
+  trigger: WebsiteExperienceTrigger;
+  type: WebsiteOccasionComponentType;
+  values: WebsiteComponentValues;
+};
+
+export type WebsiteOccasionComponentInput = {
+  /** DELAY only: 1 to 600. */
+  delay_seconds?: InputMaybe<Scalars['Int']['input']>;
+  devices?: InputMaybe<Array<WebsiteExperienceDevice>>;
+  /** How long a closed component stays away, 1 to 2160. */
+  dismiss_hours?: InputMaybe<Scalars['Int']['input']>;
+  dismissible?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only enabled components show. true when left out. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  exclude_pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  frequency?: InputMaybe<WebsiteExperienceFrequency>;
+  /** ONCE_PER_PERIOD only: 1 to 2160. */
+  frequency_hours?: InputMaybe<Scalars['Int']['input']>;
+  /** Keep it when changing a component, so its figures stay with it. Left out for a new one. */
+  id?: InputMaybe<Scalars['String']['input']>;
+  max_views?: InputMaybe<Scalars['Int']['input']>;
+  /** Paths (/about) or patterns (/blog/*). Empty shows on every page of the occasion. */
+  pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Where it goes; the component's first place when left out. */
+  placement?: InputMaybe<WebsiteExperiencePlacement>;
+  /** SCROLL only: 1 to 100. */
+  scroll_percent?: InputMaybe<Scalars['Int']['input']>;
+  site_overrides?: InputMaybe<Array<WebsiteComponentOverrideInput>>;
+  trigger?: InputMaybe<WebsiteExperienceTrigger>;
+  type: WebsiteOccasionComponentType;
+  values: WebsiteComponentValuesInput;
+};
+
+export type WebsiteOccasionComponentType =
+  | 'ACCENT_COLORS'
+  | 'BACKGROUND'
+  | 'CELEBRATION_CARD'
+  | 'CELEBRATION_PAGE'
+  | 'CONFETTI'
+  | 'CORNER_DECORATION'
+  | 'FESTIVE_BAR'
+  | 'FESTIVE_ICONS'
+  | 'FLOATING_ELEMENTS'
+  | 'FOOTER_DECORATION'
+  | 'GREETING_POPUP'
+  | 'GREETING_STRIP'
+  | 'GREETING_TEXT'
+  | 'HEADER_ARTWORK'
+  | 'HEADER_GARLAND'
+  | 'HERO_ARTWORK'
+  | 'LOGO_VARIANT'
+  | 'OCCASION_BADGE'
+  | 'OCCASION_COUNTDOWN'
+  | 'OCCASION_CTA'
+  | 'SEASONAL_BANNER'
+  | 'SEASONAL_ILLUSTRATION'
+  | 'THEME_OVERRIDE';
+
+export type WebsiteOccasionDuration = {
+  __typename?: 'WebsiteOccasionDuration';
+  hours: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** Counts of one slice. Only visitors who allowed analytics are counted. */
+export type WebsiteOccasionFigures = {
+  __typename?: 'WebsiteOccasionFigures';
+  cta_clicks: Scalars['Int']['output'];
+  dismissals: Scalars['Int']['output'];
+  eligible_visits: Scalars['Int']['output'];
+  impressions: Scalars['Int']['output'];
+  interactions: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  unique_impressions: Scalars['Int']['output'];
+};
+
+/** Every field left out of a change keeps its value; components and windows are replaced as whole lists. */
+export type WebsiteOccasionInput = {
+  components?: InputMaybe<Array<WebsiteOccasionComponentInput>>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** ISO 8601. */
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  exclude_pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  occasion_type?: InputMaybe<Scalars['String']['input']>;
+  /** Paths (/about) or patterns (/blog/*) the whole occasion is kept to. Empty shows everywhere. */
+  pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  recurrence?: InputMaybe<WebsiteOccasionRecurrence>;
+  sites?: InputMaybe<Array<WebsiteNavSite>>;
+  /** ISO 8601. */
+  starts_at?: InputMaybe<Scalars['String']['input']>;
+  /** An IANA zone, such as Asia/Kolkata. */
+  timezone?: InputMaybe<Scalars['String']['input']>;
+  windows?: InputMaybe<Array<WebsiteOccasionWindowInput>>;
+};
+
+export type WebsiteOccasionOverview = {
+  __typename?: 'WebsiteOccasionOverview';
+  active: Scalars['Int']['output'];
+  archived: Scalars['Int']['output'];
+  draft: Scalars['Int']['output'];
+  eligible_visits_30d: Scalars['Int']['output'];
+  expired: Scalars['Int']['output'];
+  impressions_30d: Scalars['Int']['output'];
+  interactions_30d: Scalars['Int']['output'];
+  paused: Scalars['Int']['output'];
+  running: Array<WebsiteOccasion>;
+  scheduled: Scalars['Int']['output'];
+  upcoming: Array<WebsiteOccasion>;
+};
+
+export type WebsiteOccasionRecurrence =
+  /** Every year on the same dates. Refused for an occasion whose date moves (Diwali, Holi, Eid). */
+  | 'ANNUAL'
+  /** The dates of each year, given one by one in windows. */
+  | 'CUSTOM'
+  /** Once, between starts_at and ends_at. */
+  | 'NONE';
+
+export type WebsiteOccasionTablePage = {
+  __typename?: 'WebsiteOccasionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WebsiteOccasion>;
+  total: Scalars['Int']['output'];
+};
+
+export type WebsiteOccasionTemplate = {
+  __typename?: 'WebsiteOccasionTemplate';
+  components: Array<WebsiteOccasionComponent>;
+  description: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  occasion_type: Scalars['String']['output'];
+};
+
+/** Kinds of occasion, and whether the calendar date moves from year to year. */
+export type WebsiteOccasionType = {
+  __typename?: 'WebsiteOccasionType';
+  key: Scalars['String']['output'];
+  movable: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type WebsiteOccasionWindow = {
+  __typename?: 'WebsiteOccasionWindow';
+  ends_at: Scalars['String']['output'];
+  starts_at: Scalars['String']['output'];
+};
+
+export type WebsiteOccasionWindowInput = {
+  ends_at: Scalars['String']['input'];
+  starts_at: Scalars['String']['input'];
+};
 
 export type WebsitePageType =
   | 'BLOG'

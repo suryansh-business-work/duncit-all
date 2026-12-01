@@ -3,6 +3,7 @@ import { CREATIVE_RUBRIC } from '../tools/marketing/social-media.shared';
 import { AI_LIMIT_PROMPTS } from './ai-limits';
 import { CAMPAIGN_PROMPTS } from './campaign-prompts';
 import { COMPETITOR_PROMPTS } from './competitor-rules';
+import { WEBSITE_EXPERIENCE_PROMPTS } from './website-experience-rules';
 import { WORKFLOW_PROMPTS } from './workflow-rules';
 import { DATA_RULE, lines, promptValue, type McpPrompt } from './prompt-kit';
 import { SIMULATOR_PROMPTS } from './simulator-rules';
@@ -640,6 +641,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
   },
   ...CAMPAIGN_PROMPTS,
   ...COMPETITOR_PROMPTS,
+  ...WEBSITE_EXPERIENCE_PROMPTS,
   ...WORKFLOW_PROMPTS,
   ...AI_LIMIT_PROMPTS,
   ...SIMULATOR_PROMPTS,

@@ -309,6 +309,20 @@ const CONFIRM_FIELDS = new Set([
   // Turning it off lets every Duncit CRM app sign-in skip Security
   // Verification (location + consent), so a person agrees first.
   'updateCrmAppSettings',
+  // Website Campaigns and Occasions: these change what every visitor of a website
+  // sees at once, or how often visitors may be interrupted.
+  'publishWebsiteCampaign',
+  'scheduleWebsiteCampaign',
+  'pauseWebsiteCampaign',
+  'resumeWebsiteCampaign',
+  'setWebsiteCampaignWinner',
+  'publishWebsiteOccasion',
+  'scheduleWebsiteOccasion',
+  'pauseWebsiteOccasion',
+  'resumeWebsiteOccasion',
+  'setWebsiteOccasionEnabled',
+  'setWebsiteExperienceSwitch',
+  'updateWebsiteExperienceSafeguards',
   // Venue-offer pricing switches decide whether the venue's GST and Duncit's
   // commission sit inside an offered price or on top — what every new venue
   // offer costs a pod and pays the venue — so a person agrees first.
@@ -376,6 +390,14 @@ const OUTWARD_FIELDS = new Set([
   'queueSocialFollowerMessages',
   // Takes a person's comment off the network it was left on.
   'deleteSocialComment',
+  // Website Occasions: what the public websites show. (A campaign's are outward by name.)
+  'scheduleWebsiteOccasion',
+  'pauseWebsiteOccasion',
+  'resumeWebsiteOccasion',
+  'archiveWebsiteOccasion',
+  'rollbackWebsiteOccasion',
+  'setWebsiteOccasionEnabled',
+  'setWebsiteExperienceSwitch',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

@@ -16,6 +16,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // Campaigns. The apps report what a member saw and tapped, and an agent calling
   // it would make the figures up; a campaign's people are read a page at a time.
   ['recordAppCampaignEvent', 'reported by the app as a member sees or taps a campaign'],
+  // A website's own two calls. An agent sees no page and is nobody's visitor, so
+  // its figures and its leads would be made up.
+  ['recordWebsiteExperienceEvents', 'reported by a website as a visitor sees a campaign or an occasion'],
+  ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
   ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],

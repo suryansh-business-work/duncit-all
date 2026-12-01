@@ -363,6 +363,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // Outreach › Sequences: multi-step outreach to leads, stopped by a reply or an opt-out.
   outreachTypeDefs: 'marketing',
   occasionTypeDefs: 'marketing',
+  websiteExperienceTypeDefs: 'marketing',
+  websiteCampaignTypeDefs: 'marketing',
+  websiteOccasionTypeDefs: 'marketing',
   podPromoTypeDefs: 'marketing',
   // Create › Media Library and Banners: images for banners, and pod banners from a style or a written layout.
   mediaAssetTypeDefs: 'marketing',

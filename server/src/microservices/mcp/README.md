@@ -171,6 +171,14 @@ and accounts, so its tools are not built from this API's schema:
   the `LITE_MCP_SECRET` / `STAGING_LITE_MCP_SECRET` repo secrets). The API reaches
   Lite on the stack's network: `LITE_URL=http://lite:2040`.
 
+## Website Campaigns and Occasions
+
+The tools of both systems come from their SDL (`crm/marketing/websiteExperience`): 53 of them, all named
+`marketing_*website*`. `catalog/docs/website-experience.docs.ts` describes every argument, and takes the meaning of
+each component value from the component registry itself, so a tool and the console form cannot say different things.
+`server/website-experience-rules.ts` holds the rule and the prompts. The two calls a website makes for a visitor
+(`recordWebsiteExperienceEvents`, `submitWebsiteCampaignLead`) are on the denylist.
+
 ## Curated tools
 
 `mcp_whoami`, `mcp_list_tools`, `mcp_search_tools`, `mcp_describe_tool`,

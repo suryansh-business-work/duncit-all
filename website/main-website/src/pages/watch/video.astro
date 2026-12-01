@@ -1,0 +1,36 @@
+---
+// A shared marketing video, fully dynamic: the HTML server (server/main.ts)
+// serves this one page at /watch/<slug> with that video's card, and
+// scripts/watch-video.ts shows it and counts how it is watched. Not indexed: a
+// video can be made private at any time.
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+
+const copy = {
+  notFound: t('website.main.watch.notFound'),
+  error: t('website.main.watch.error'),
+  titleSuffix: t('website.main.watch.eyebrow'),
+};
+---
+
+<PageLayout
+  title={t('website.main.watch.title')}
+  eyebrow={t('website.main.watch.eyebrow')}
+  heading={t('website.main.watch.heading')}
+  description={t('website.main.watch.description')}
+  wide
+  noindex
+>
+  <div id="watchVideo" data-copy={JSON.stringify(copy)}>
+    <div class="skeleton mx-auto h-96 max-w-3xl rounded-card" role="status" aria-label={t('website.main.watch.loading')}></div>
+  </div>
+</PageLayout>
+
+<script>
+  import { urlConfigs } from '../../config/url-configs';
+  import { loadWatchVideo } from '../../scripts/watch-video';
+
+  loadWatchVideo(urlConfigs.graphqlUrl).catch((error: unknown) => console.error('watch page crashed', error));
+</script>

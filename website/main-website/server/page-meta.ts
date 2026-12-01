@@ -46,6 +46,22 @@ const BRANDING_QUERY = /* GraphQL */ `
   }
 `;
 
+const WATCH_QUERY = /* GraphQL */ `
+  query SiteServerWatch($slug: String!) {
+    watchVideo(slug: $slug) {
+      title
+      description
+    }
+  }
+`;
+
+/** Short, so a video made private stops answering soon after. */
+const WATCH_TTL = 15 * 1000;
+
+interface WatchResult {
+  watchVideo: { title: string; description: string } | null;
+}
+
 interface BlogResult {
   publicWebsiteContent: {
     title: string;
@@ -115,6 +131,25 @@ export async function blogPostMeta(
     imageUrl: post.image_url ?? branding?.branding?.website_header_logo_url ?? null,
     largeImage: !!post.image_url,
     type: 'article',
+  });
+}
+
+/**
+ * The meta block for one shared video: 'missing' when the API says there is no
+ * public video of that name, null when it could not be asked. Never indexed.
+ */
+export async function watchMeta(slug: string, pageUrl: string, fallbackDescription: string): Promise<string | 'missing' | null> {
+  const data = await cachedGql<WatchResult>(WATCH_QUERY, WATCH_TTL, { slug });
+  if (!data) return null;
+  if (!data.watchVideo) return 'missing';
+  const branding = await cachedGql<BrandingResult>(BRANDING_QUERY, FIVE_MINUTES);
+  return buildSiteMetaTags({
+    title: data.watchVideo.title,
+    description: plainText(data.watchVideo.description) ?? fallbackDescription,
+    url: pageUrl,
+    siteName: branding?.branding?.app_name ?? 'Duncit',
+    imageUrl: branding?.branding?.website_header_logo_url ?? null,
+    noindex: true,
   });
 }
 

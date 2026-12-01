@@ -23,7 +23,8 @@ import { injectSiteMeta } from '@duncit/brand/site-meta';
 import { SHORT_CODE_PATTERN, trimSlashes } from '../src/lib/short-link';
 import { POLICY_PAGE_PATTERN, POLICY_READER_PATH, policyPagePath } from '../src/lib/policy-page';
 import { BLOG_POST_SHELL, blogPostPath, blogSlugFromPath, isBlogPostShell } from '../src/lib/blog-path';
-import { blogPostMeta, fetchLivePolicy, policyMeta } from './page-meta';
+import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/lib/watch-path';
+import { blogPostMeta, fetchLivePolicy, policyMeta, watchMeta } from './page-meta';
 import { acceptsGzip, resolveDistFile, sendFile, setSecurityHeaders } from './static-files';
 
 const PORT = Number.parseInt(process.env.PORT ?? '8080', 10);
@@ -178,6 +179,26 @@ async function handleBlogPost(
   return true;
 }
 
+/**
+ * A shared video at its own address, /watch/<slug>: the one built watch page
+ * with that video's card, and a 404 once the API says it is not public. The
+ * bare page is nobody's video.
+ */
+async function handleWatch(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
+  if (isWatchShell(path)) {
+    notFound(req, res);
+    return true;
+  }
+  const slug = watchSlugFromPath(path);
+  if (!slug) return false;
+  const shell = resolveDistFile(DIST_DIR, WATCH_SHELL);
+  const html = shell ? readFileSync(shell, 'utf8') : '';
+  const block = html ? await watchMeta(slug, `${SITE_URL}${watchPath(slug)}`, builtDescription(html)).catch(() => null) : 'missing';
+  if (block === 'missing') notFound(req, res);
+  else sendHtml(req, res, block ? injectSiteMeta(html, block) : html);
+  return true;
+}
+
 /** Astro builds the 404 page as a file at the root, not a directory. Serving it
  * with a real 404 is a change from the nginx runner, which answered every
  * unknown path with the home page at 200 (the shape the short-link hop needed
@@ -208,6 +229,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (handlePolicyAlias(res, path, url.search)) return;
   if (await handlePolicyPage(req, res, path)) return;
   if (await handleBlogPost(req, res, url.pathname, url.search)) return;
+  if (await handleWatch(req, res, path)) return;
 
   const filePath = resolveDistFile(DIST_DIR, path);
   if (!filePath) {

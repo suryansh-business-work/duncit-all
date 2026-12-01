@@ -8934,6 +8934,704 @@ export type CommunityLeadTablePage = {
   unplaced?: Maybe<Scalars['Int']['output']>;
 };
 
+export type Competitor = {
+  __typename?: 'Competitor';
+  business_ids: Array<Scalars['ID']['output']>;
+  city: Scalars['String']['output'];
+  context?: Maybe<CompetitorContext>;
+  /** Why the context could not be written last time; empty when it could. */
+  context_error: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  failing_sources: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** Its latest overall score; null until something was measured. */
+  last_score?: Maybe<Scalars['Float']['output']>;
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  logo_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** The team's own notes; the AI reads them too. */
+  notes: Scalars['String']['output'];
+  origin: CompetitorOrigin;
+  source_count: Scalars['Int']['output'];
+  status: CompetitorStatus;
+  syncing: Scalars['Boolean']['output'];
+};
+
+/** One AI comparison of a business with its competitors, with the posts and pages it rests on. */
+export type CompetitorAnalysis = {
+  __typename?: 'CompetitorAnalysis';
+  business_id: Scalars['ID']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  headline: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  opportunities: Array<Scalars['String']['output']>;
+  own_score?: Maybe<Scalars['Float']['output']>;
+  points: Array<CompetitorPoint>;
+  run_id: Scalars['String']['output'];
+  scores: Array<CompetitorAnalysisScore>;
+  strengths: Array<Scalars['String']['output']>;
+  suggestion_count: Scalars['Int']['output'];
+  summary: Scalars['String']['output'];
+  threats: Array<Scalars['String']['output']>;
+  weaknesses: Array<Scalars['String']['output']>;
+};
+
+export type CompetitorAnalysisScore = {
+  __typename?: 'CompetitorAnalysisScore';
+  name: Scalars['String']['output'];
+  overall?: Maybe<Scalars['Float']['output']>;
+  owner_id: Scalars['ID']['output'];
+};
+
+export type CompetitorArea =
+  | 'ADS'
+  | 'COMMUNITY'
+  | 'CONTENT'
+  | 'OFFER'
+  | 'OTHER'
+  | 'PARTNERSHIP'
+  | 'PRODUCT'
+  | 'REPUTATION'
+  | 'SEO'
+  | 'WEBSITE';
+
+export type CompetitorAudienceShare = {
+  __typename?: 'CompetitorAudienceShare';
+  followers: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  owner: CompetitorOwner;
+  owner_id: Scalars['ID']['output'];
+  share_pct: Scalars['Float']['output'];
+};
+
+export type CompetitorAudienceTrend = {
+  __typename?: 'CompetitorAudienceTrend';
+  competitors: Array<Maybe<Scalars['Float']['output']>>;
+  days: Array<Scalars['String']['output']>;
+  own: Array<Maybe<Scalars['Float']['output']>>;
+};
+
+/** One line of Duncit's own work, with its own accounts, competitors and weights. */
+export type CompetitorBusiness = {
+  __typename?: 'CompetitorBusiness';
+  /** Why the last comparison failed; empty when it did not. */
+  analysis_error: Scalars['String']['output'];
+  cities: Array<Scalars['String']['output']>;
+  comparing: Scalars['Boolean']['output'];
+  description: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_active: Scalars['Boolean']['output'];
+  keywords: Array<Scalars['String']['output']>;
+  last_analysis_at?: Maybe<Scalars['String']['output']>;
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  next_analysis_at?: Maybe<Scalars['String']['output']>;
+  syncing: Scalars['Boolean']['output'];
+  /** Null: the weights of Settings. */
+  weights?: Maybe<Array<CompetitorWeight>>;
+};
+
+/** A field left out stays as it is when a business is changed; null weights follow Settings again. */
+export type CompetitorBusinessInput = {
+  cities?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** What the business does, for whom. The AI and the internet search read it. */
+  description?: InputMaybe<Scalars['String']['input']>;
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  keywords?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Needed to add one. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Every dimension once, or null for the weights of Settings. */
+  weights?: InputMaybe<Array<CompetitorWeightInput>>;
+};
+
+/** Where Duncit stands in one business. */
+export type CompetitorBusinessRow = {
+  __typename?: 'CompetitorBusinessRow';
+  average_score?: Maybe<Scalars['Float']['output']>;
+  best_name: Scalars['String']['output'];
+  best_score?: Maybe<Scalars['Float']['output']>;
+  competitors: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  open_suggestions: Scalars['Int']['output'];
+  own_rank?: Maybe<Scalars['Int']['output']>;
+  own_score?: Maybe<Scalars['Float']['output']>;
+  /** How many of the business have a score. */
+  ranked: Scalars['Int']['output'];
+};
+
+export type CompetitorBusinessScore = {
+  __typename?: 'CompetitorBusinessScore';
+  business_id: Scalars['ID']['output'];
+  business_name: Scalars['String']['output'];
+  coverage_pct: Scalars['Float']['output'];
+  dimensions: Array<CompetitorDimensionScore>;
+  metrics: CompetitorMetrics;
+  overall?: Maybe<Scalars['Float']['output']>;
+  own_score?: Maybe<Scalars['Float']['output']>;
+  rank?: Maybe<Scalars['Int']['output']>;
+  ranked: Scalars['Int']['output'];
+};
+
+/** A possible competitor the internet search found, waiting on a person. */
+export type CompetitorCandidate = {
+  __typename?: 'CompetitorCandidate';
+  business_id: Scalars['ID']['output'];
+  city: Scalars['String']['output'];
+  competitor_id?: Maybe<Scalars['ID']['output']>;
+  created_at?: Maybe<Scalars['String']['output']>;
+  /** 0-100: how directly it competes. */
+  fit_score?: Maybe<Scalars['Float']['output']>;
+  id: Scalars['ID']['output'];
+  links: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  snippet: Scalars['String']['output'];
+  status: CompetitorCandidateStatus;
+  website: Scalars['String']['output'];
+  why: Scalars['String']['output'];
+};
+
+export type CompetitorCandidatePage = {
+  __typename?: 'CompetitorCandidatePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CompetitorCandidate>;
+  total: Scalars['Int']['output'];
+};
+
+export type CompetitorCandidateStatus =
+  | 'ADDED'
+  | 'DISMISSED'
+  | 'NEW';
+
+export type CompetitorCheck = {
+  __typename?: 'CompetitorCheck';
+  key: Scalars['String']['output'];
+  passed: Scalars['Boolean']['output'];
+};
+
+export type CompetitorComparison = {
+  __typename?: 'CompetitorComparison';
+  /** The newest comparison; null before the first. */
+  analysis?: Maybe<CompetitorAnalysis>;
+  business: CompetitorBusiness;
+  dimensions: Array<CompetitorDimensionGap>;
+  history: Array<CompetitorAnalysis>;
+  subjects: Array<CompetitorRanked>;
+  weights: Array<CompetitorWeight>;
+};
+
+/** What the AI wrote about a competitor, from what its own accounts and pages published. */
+export type CompetitorContext = {
+  __typename?: 'CompetitorContext';
+  audience: Scalars['String']['output'];
+  content_themes: Array<Scalars['String']['output']>;
+  offers: Array<Scalars['String']['output']>;
+  positioning: Scalars['String']['output'];
+  pricing: Scalars['String']['output'];
+  recent_moves: Array<Scalars['String']['output']>;
+  strengths: Array<Scalars['String']['output']>;
+  summary: Scalars['String']['output'];
+  tone: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  weaknesses: Array<Scalars['String']['output']>;
+};
+
+export type CompetitorDashboard = {
+  __typename?: 'CompetitorDashboard';
+  audience: Array<CompetitorAudienceShare>;
+  audience_trend: CompetitorAudienceTrend;
+  /** The business shown: the one asked for, else the first active one; null when there is none. */
+  business?: Maybe<CompetitorBusiness>;
+  /** Every active business, with our score beside the competitors'. */
+  businesses: Array<CompetitorBusinessRow>;
+  dimensions: Array<CompetitorDimensionGap>;
+  latest_analysis?: Maybe<CompetitorAnalysis>;
+  ranking: Array<CompetitorRanked>;
+  score_trend: CompetitorScoreTrend;
+  source_kinds: Array<CompetitorKindCount>;
+  top_items: Array<CompetitorItem>;
+  totals: CompetitorTotals;
+};
+
+export type CompetitorDetail = {
+  __typename?: 'CompetitorDetail';
+  audience_trend: CompetitorFollowerTrend;
+  competitor: Competitor;
+  /** Its score in each business it competes with. */
+  scores: Array<CompetitorBusinessScore>;
+  sources: Array<CompetitorSource>;
+};
+
+/** What a score is made of, each 0-100. A dimension nothing public measures is null and left out, never 0. */
+export type CompetitorDimension =
+  /** Posts a week and how recent the last one is. */
+  | 'ACTIVITY'
+  /** WhatsApp and Telegram members and how much is written there. */
+  | 'COMMUNITY'
+  /** How many formats are used, and views per post. */
+  | 'CONTENT'
+  /** Likes and comments per follower. */
+  | 'ENGAGEMENT'
+  /** Followers gained in 30 days; 50 is no change. */
+  | 'GROWTH'
+  /** Followers and subscribers, against the biggest in the business. */
+  | 'REACH'
+  /** Public ratings on Google Maps, the app stores and the website. */
+  | 'REPUTATION'
+  /** The website checks that pass. */
+  | 'WEB';
+
+export type CompetitorDimensionGap = {
+  __typename?: 'CompetitorDimensionGap';
+  average?: Maybe<Scalars['Float']['output']>;
+  best?: Maybe<Scalars['Float']['output']>;
+  best_name: Scalars['String']['output'];
+  key: CompetitorDimension;
+  own?: Maybe<Scalars['Float']['output']>;
+};
+
+export type CompetitorDimensionScore = {
+  __typename?: 'CompetitorDimensionScore';
+  key: CompetitorDimension;
+  score?: Maybe<Scalars['Float']['output']>;
+  weight: Scalars['Float']['output'];
+};
+
+export type CompetitorEvidence = {
+  __typename?: 'CompetitorEvidence';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type CompetitorFollowerTrend = {
+  __typename?: 'CompetitorFollowerTrend';
+  days: Array<Scalars['String']['output']>;
+  followers: Array<Maybe<Scalars['Float']['output']>>;
+};
+
+export type CompetitorInput = {
+  business_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Links to its site and accounts; each network is recognised from the address. Read on create only. */
+  links?: InputMaybe<Array<Scalars['String']['input']>>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<CompetitorStatus>;
+};
+
+export type CompetitorItem = {
+  __typename?: 'CompetitorItem';
+  comments?: Maybe<Scalars['Float']['output']>;
+  first_seen_at?: Maybe<Scalars['String']['output']>;
+  hashtags: Array<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  kind: CompetitorItemKind;
+  likes?: Maybe<Scalars['Float']['output']>;
+  media_type: Scalars['String']['output'];
+  owner: CompetitorOwner;
+  owner_id: Scalars['ID']['output'];
+  owner_name: Scalars['String']['output'];
+  published_at?: Maybe<Scalars['String']['output']>;
+  source_kind: CompetitorSourceKind;
+  text: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+  views?: Maybe<Scalars['Float']['output']>;
+};
+
+export type CompetitorItemKind =
+  /** A group message, kept without its sender and with every contact removed. */
+  | 'MESSAGE'
+  | 'PAGE'
+  | 'POST'
+  /** A search result or a store release. */
+  | 'RESULT'
+  | 'VIDEO';
+
+export type CompetitorItemPage = {
+  __typename?: 'CompetitorItemPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CompetitorItem>;
+  total: Scalars['Int']['output'];
+};
+
+export type CompetitorKindCount = {
+  __typename?: 'CompetitorKindCount';
+  count: Scalars['Int']['output'];
+  kind: CompetitorSourceKind;
+};
+
+export type CompetitorLevel =
+  | 'HIGH'
+  | 'LOW'
+  | 'MEDIUM';
+
+/** Everything measured about one subject across its accounts. */
+export type CompetitorMetrics = {
+  __typename?: 'CompetitorMetrics';
+  avg_views?: Maybe<Scalars['Float']['output']>;
+  days_since_last_post?: Maybe<Scalars['Float']['output']>;
+  engagement_rate_pct?: Maybe<Scalars['Float']['output']>;
+  followers?: Maybe<Scalars['Float']['output']>;
+  followers_change_pct?: Maybe<Scalars['Float']['output']>;
+  formats?: Maybe<Scalars['Float']['output']>;
+  members?: Maybe<Scalars['Float']['output']>;
+  messages_per_week?: Maybe<Scalars['Float']['output']>;
+  posts_per_week?: Maybe<Scalars['Float']['output']>;
+  rating?: Maybe<Scalars['Float']['output']>;
+  rating_count?: Maybe<Scalars['Float']['output']>;
+  video_share_pct?: Maybe<Scalars['Float']['output']>;
+  web_score?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Added by a person, or found by a search or on the competitor's own site. */
+export type CompetitorOrigin =
+  | 'FOUND'
+  | 'MANUAL';
+
+export type CompetitorOwnAccount = {
+  __typename?: 'CompetitorOwnAccount';
+  followers: Scalars['Int']['output'];
+  handle: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+};
+
+/** Whose it is: a competitor's, or Duncit's own for one business. */
+export type CompetitorOwner =
+  | 'COMPETITOR'
+  | 'OWN';
+
+export type CompetitorPage = {
+  __typename?: 'CompetitorPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<Competitor>;
+  total: Scalars['Int']['output'];
+};
+
+export type CompetitorPoint = {
+  __typename?: 'CompetitorPoint';
+  area: CompetitorArea;
+  competitor_ids: Array<Scalars['ID']['output']>;
+  competitors_do: Scalars['String']['output'];
+  evidence: Array<CompetitorEvidence>;
+  gap: Scalars['String']['output'];
+  impact: CompetitorLevel;
+  recommendation: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  we_do: Scalars['String']['output'];
+};
+
+/** One subject in a business's ranking: Duncit (OWN) or a competitor. */
+export type CompetitorRanked = {
+  __typename?: 'CompetitorRanked';
+  /** How much of the weight rests on something measured, 0-100. */
+  coverage_pct: Scalars['Float']['output'];
+  dimensions: Array<CompetitorDimensionScore>;
+  metrics: CompetitorMetrics;
+  name: Scalars['String']['output'];
+  /** 0-100, or null when nothing was measured. */
+  overall?: Maybe<Scalars['Float']['output']>;
+  owner: CompetitorOwner;
+  owner_id: Scalars['ID']['output'];
+  rank?: Maybe<Scalars['Int']['output']>;
+};
+
+/** How the figures were read. WEB_SEARCH is only what Google shows of an account, never the network's own number. */
+export type CompetitorReadWay =
+  | 'CONNECTED_ACCOUNT'
+  | 'OFFICIAL_API'
+  | 'PUBLIC_PAGE'
+  | 'WEB_SEARCH'
+  | 'WHATSAPP';
+
+export type CompetitorScoreTrend = {
+  __typename?: 'CompetitorScoreTrend';
+  average: Array<Maybe<Scalars['Float']['output']>>;
+  best: Array<Maybe<Scalars['Float']['output']>>;
+  days: Array<Scalars['String']['output']>;
+  own: Array<Maybe<Scalars['Float']['output']>>;
+};
+
+export type CompetitorSearch = {
+  __typename?: 'CompetitorSearch';
+  added: Scalars['Int']['output'];
+  brief: Scalars['String']['output'];
+  business_id: Scalars['ID']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  error: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  found: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  queries: Array<Scalars['String']['output']>;
+  status: CompetitorSearchStatus;
+};
+
+export type CompetitorSearchStatus =
+  | 'DONE'
+  | 'FAILED'
+  | 'RUNNING';
+
+export type CompetitorSettings = {
+  __typename?: 'CompetitorSettings';
+  analysis_enabled: Scalars['Boolean']['output'];
+  analysis_every_days: Scalars['Int']['output'];
+  auto_attach_links: Scalars['Boolean']['output'];
+  candidates_per_search: Scalars['Int']['output'];
+  discovery_enabled: Scalars['Boolean']['output'];
+  discovery_every_days: Scalars['Int']['output'];
+  /** Whether an Instagram account is connected; Instagram is read through it. */
+  instagram_ready: Scalars['Boolean']['output'];
+  /** Documents Intel holds from here. */
+  intel_documents: Scalars['Int']['output'];
+  intel_index: Scalars['Boolean']['output'];
+  intel_own_knowledge: Scalars['Boolean']['output'];
+  messages_per_group: Scalars['Int']['output'];
+  pages_per_site: Scalars['Int']['output'];
+  posts_per_source: Scalars['Int']['output'];
+  read_whatsapp: Scalars['Boolean']['output'];
+  retention_days: Scalars['Int']['output'];
+  /** Whether the Serper key is there; internet search needs it. */
+  search_ready: Scalars['Boolean']['output'];
+  suggestions_per_analysis: Scalars['Int']['output'];
+  sync_enabled: Scalars['Boolean']['output'];
+  sync_every_hours: Scalars['Int']['output'];
+  weights: Array<CompetitorWeight>;
+  /** Whether a WhatsApp number is linked in CRM. */
+  whatsapp_ready: Scalars['Boolean']['output'];
+  /** Whether a YouTube channel is connected; subscribers and views are read through it. */
+  youtube_ready: Scalars['Boolean']['output'];
+};
+
+/** A field left out stays as it is. */
+export type CompetitorSettingsInput = {
+  analysis_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  analysis_every_days?: InputMaybe<Scalars['Int']['input']>;
+  auto_attach_links?: InputMaybe<Scalars['Boolean']['input']>;
+  candidates_per_search?: InputMaybe<Scalars['Int']['input']>;
+  discovery_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  discovery_every_days?: InputMaybe<Scalars['Int']['input']>;
+  intel_index?: InputMaybe<Scalars['Boolean']['input']>;
+  intel_own_knowledge?: InputMaybe<Scalars['Boolean']['input']>;
+  messages_per_group?: InputMaybe<Scalars['Int']['input']>;
+  pages_per_site?: InputMaybe<Scalars['Int']['input']>;
+  posts_per_source?: InputMaybe<Scalars['Int']['input']>;
+  read_whatsapp?: InputMaybe<Scalars['Boolean']['input']>;
+  retention_days?: InputMaybe<Scalars['Int']['input']>;
+  suggestions_per_analysis?: InputMaybe<Scalars['Int']['input']>;
+  sync_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  sync_every_hours?: InputMaybe<Scalars['Int']['input']>;
+  weights?: InputMaybe<Array<CompetitorWeightInput>>;
+};
+
+export type CompetitorSource = {
+  __typename?: 'CompetitorSource';
+  /** The website checks, by name. */
+  checks: Array<CompetitorCheck>;
+  handle: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_active: Scalars['Boolean']['output'];
+  kind: CompetitorSourceKind;
+  label: Scalars['String']['output'];
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  /** Why it is partial, unreadable or failed; empty when nothing is missing. */
+  message: Scalars['String']['output'];
+  metrics: CompetitorSourceMetrics;
+  next_sync_at?: Maybe<Scalars['String']['output']>;
+  origin: CompetitorOrigin;
+  owner: CompetitorOwner;
+  owner_id: Scalars['ID']['output'];
+  profile: CompetitorSourceProfile;
+  read_by?: Maybe<CompetitorReadWay>;
+  status: CompetitorSourceStatus;
+  url: Scalars['String']['output'];
+};
+
+/** Either competitor_id or business_id, and one of link, whatsapp_group_jid or social_account_id. */
+export type CompetitorSourceInput = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
+  competitor_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Left out: told from the address. */
+  kind?: InputMaybe<CompetitorSourceKind>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  /** A full address, or an account's name with kind set. */
+  link?: InputMaybe<Scalars['String']['input']>;
+  /** One of Duncit's own connected accounts; only for a business. */
+  social_account_id?: InputMaybe<Scalars['ID']['input']>;
+  whatsapp_group_jid?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** The public places a competitor, or Duncit itself, is read from. */
+export type CompetitorSourceKind =
+  | 'APP_STORE'
+  | 'FACEBOOK'
+  /** A business's listing on Google Maps. */
+  | 'GOOGLE_PLACE'
+  | 'INSTAGRAM'
+  | 'LINKEDIN'
+  | 'PINTEREST'
+  | 'PLAY_STORE'
+  /** One page read for what it says: an article, a price list, a review. */
+  | 'REFERENCE'
+  | 'TELEGRAM'
+  | 'THREADS'
+  | 'WEBSITE'
+  /** A WhatsApp group one of the linked numbers is already in. */
+  | 'WHATSAPP_GROUP'
+  | 'X'
+  | 'YOUTUBE';
+
+/** What a read measured. Null: not published, or not readable. */
+export type CompetitorSourceMetrics = {
+  __typename?: 'CompetitorSourceMetrics';
+  avg_comments?: Maybe<Scalars['Float']['output']>;
+  avg_likes?: Maybe<Scalars['Float']['output']>;
+  avg_views?: Maybe<Scalars['Float']['output']>;
+  days_since_last_post?: Maybe<Scalars['Float']['output']>;
+  engagement_rate_pct?: Maybe<Scalars['Float']['output']>;
+  followers?: Maybe<Scalars['Float']['output']>;
+  formats?: Maybe<Scalars['Float']['output']>;
+  members?: Maybe<Scalars['Float']['output']>;
+  messages_per_week?: Maybe<Scalars['Float']['output']>;
+  pages?: Maybe<Scalars['Float']['output']>;
+  posts_30d?: Maybe<Scalars['Float']['output']>;
+  posts_per_week?: Maybe<Scalars['Float']['output']>;
+  posts_total?: Maybe<Scalars['Float']['output']>;
+  rating?: Maybe<Scalars['Float']['output']>;
+  rating_count?: Maybe<Scalars['Float']['output']>;
+  video_share_pct?: Maybe<Scalars['Float']['output']>;
+  web_score?: Maybe<Scalars['Float']['output']>;
+};
+
+export type CompetitorSourceProfile = {
+  __typename?: 'CompetitorSourceProfile';
+  bio: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  picture_url: Scalars['String']['output'];
+  website: Scalars['String']['output'];
+};
+
+/** PARTIAL: read with something missing. UNREADABLE: the place lets nobody read it. message says why. */
+export type CompetitorSourceStatus =
+  | 'FAILED'
+  | 'NEW'
+  | 'OK'
+  | 'PARTIAL'
+  | 'UNREADABLE';
+
+export type CompetitorSourceUpdateInput = {
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CompetitorStatus =
+  | 'ACTIVE'
+  /** Off every list until it is made active again. */
+  | 'ARCHIVED'
+  /** Kept, not read by the schedule and not scored. */
+  | 'PAUSED';
+
+export type CompetitorSuggestion = {
+  __typename?: 'CompetitorSuggestion';
+  area: CompetitorArea;
+  assignee_id?: Maybe<Scalars['ID']['output']>;
+  assignee_name: Scalars['String']['output'];
+  business_id: Scalars['ID']['output'];
+  business_name: Scalars['String']['output'];
+  competitor_ids: Array<Scalars['ID']['output']>;
+  competitor_names: Array<Scalars['String']['output']>;
+  created_at?: Maybe<Scalars['String']['output']>;
+  detail: Scalars['String']['output'];
+  done_at?: Maybe<Scalars['String']['output']>;
+  due_at?: Maybe<Scalars['String']['output']>;
+  effort: CompetitorLevel;
+  evidence: Array<CompetitorEvidence>;
+  id: Scalars['ID']['output'];
+  impact: CompetitorLevel;
+  last_suggested_at?: Maybe<Scalars['String']['output']>;
+  note: Scalars['String']['output'];
+  origin: CompetitorOrigin;
+  status: CompetitorSuggestionStatus;
+  /** How many comparisons suggested it. */
+  times_suggested: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  /** What the competitors do that it answers. */
+  why: Scalars['String']['output'];
+};
+
+/** A field left out stays as it is; null clears the person or the date. */
+export type CompetitorSuggestionChangeInput = {
+  assignee_id?: InputMaybe<Scalars['ID']['input']>;
+  due_at?: InputMaybe<Scalars['String']['input']>;
+  effort?: InputMaybe<CompetitorLevel>;
+  impact?: InputMaybe<CompetitorLevel>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<CompetitorSuggestionStatus>;
+};
+
+export type CompetitorSuggestionInput = {
+  area?: InputMaybe<CompetitorArea>;
+  business_id: Scalars['ID']['input'];
+  competitor_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  detail?: InputMaybe<Scalars['String']['input']>;
+  effort?: InputMaybe<CompetitorLevel>;
+  impact?: InputMaybe<CompetitorLevel>;
+  title: Scalars['String']['input'];
+};
+
+export type CompetitorSuggestionPage = {
+  __typename?: 'CompetitorSuggestionPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CompetitorSuggestion>;
+  total: Scalars['Int']['output'];
+};
+
+export type CompetitorSuggestionStatus =
+  | 'DISMISSED'
+  | 'DONE'
+  | 'IN_PROGRESS'
+  | 'NEW'
+  | 'PLANNED';
+
+export type CompetitorTotals = {
+  __typename?: 'CompetitorTotals';
+  /** Found online and waiting on a person. */
+  candidates: Scalars['Int']['output'];
+  competitors: Scalars['Int']['output'];
+  /** Accounts that could not be read. */
+  failing_sources: Scalars['Int']['output'];
+  /** Posts and pages first seen in the window. */
+  new_items: Scalars['Int']['output'];
+  open_suggestions: Scalars['Int']['output'];
+  sources: Scalars['Int']['output'];
+};
+
+export type CompetitorWeight = {
+  __typename?: 'CompetitorWeight';
+  key: CompetitorDimension;
+  /** 0-100; what this dimension counts for. */
+  weight: Scalars['Int']['output'];
+};
+
+export type CompetitorWeightInput = {
+  key: CompetitorDimension;
+  weight: Scalars['Int']['input'];
+};
+
+export type CompetitorWhatsappGroup = {
+  __typename?: 'CompetitorWhatsappGroup';
+  jid: Scalars['ID']['output'];
+  members: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
 export type CompletePasswordResetInput = {
   new_password: Scalars['String']['input'];
   /** The one-shot grant verifyPasswordResetCode handed back. */
@@ -21822,6 +22520,8 @@ export type MarketingRunTrigger =
 export type MarketingRunWorkflow =
   | 'AGENT'
   | 'CAMPAIGN'
+  /** Reading, scoring, comparing or searching for competitors. */
+  | 'COMPETITOR'
   | 'INBOX_REPLY'
   | 'LEAD_IMPORT'
   | 'LEAD_SEARCH'
@@ -22881,6 +23581,10 @@ export type Mutation = {
   addClubRating: Club;
   /** Loyalty: give a campaign to more hosts and venues. On a published campaign they are emailed and messaged at once. */
   addCommissionOfferMembers: CommissionOfferAddResult;
+  /** Marketing: track a competitor the search found, with the accounts it found. */
+  addCompetitorCandidate: Competitor;
+  /** Marketing: track one more account, link or WhatsApp group. */
+  addCompetitorSource: CompetitorSource;
   addCrmEmailBrandAssets: CrmEmailSettings;
   /** Append an uploaded image to the template's library (persists immediately). */
   addCrmEmailTemplateImage: CrmEmailTemplate;
@@ -23419,6 +24123,10 @@ export type Mutation = {
   createCommissionOffer: CommissionOffer;
   createCommsProvider: CommsProvider;
   createCommunityLead: CommunityLead;
+  /** Marketing: track a competitor, with the links to its site and accounts. */
+  createCompetitor: Competitor;
+  /** Marketing: write a suggestion by hand. */
+  createCompetitorSuggestion: CompetitorSuggestion;
   createContract: Contract;
   createCoupon: Coupon;
   createCreatorLead: CreatorLead;
@@ -23639,6 +24347,12 @@ export type Mutation = {
   deleteCommissionOffer: Scalars['Boolean']['output'];
   deleteCommsProvider: Scalars['Boolean']['output'];
   deleteCommunityLead: Scalars['Boolean']['output'];
+  /** Marketing managers: delete a competitor with everything read about it. */
+  deleteCompetitor: Scalars['Boolean']['output'];
+  /** Marketing managers: delete a business with its scores, comparisons and suggestions. Refused while a competitor is only in it. */
+  deleteCompetitorBusiness: Scalars['Boolean']['output'];
+  /** Marketing managers: delete a suggestion. */
+  deleteCompetitorSuggestion: Scalars['Boolean']['output'];
   deleteContract: Scalars['Boolean']['output'];
   deleteCoupon: Scalars['Boolean']['output'];
   deleteCreatorLead: Scalars['Boolean']['output'];
@@ -23871,6 +24585,8 @@ export type Mutation = {
   dismissAppPopup: Scalars['Boolean']['output'];
   /** Hide one finished job from the drawer. */
   dismissBackgroundJob: Scalars['Boolean']['output'];
+  /** Marketing: dismiss search results; they are not offered again. Answers how many. */
+  dismissCompetitorCandidates: Scalars['Int']['output'];
   /** Onboarding staff remove a cancelled meeting from the calendar (kept for audit). */
   dismissMeeting: OnboardingMeeting;
   /**
@@ -24581,6 +25297,8 @@ export type Mutation = {
   removeCoHost: Pod;
   /** Loyalty: take a host or a venue off a campaign. Pods they already created with it keep it. */
   removeCommissionOfferMember: Scalars['Boolean']['output'];
+  /** Marketing: take an account or link off, with what was read from it. */
+  removeCompetitorSource: Scalars['Boolean']['output'];
   /**
    * Remove leads from a LIVE or GROWING CRM audience and return how many. The leads stay in the CRM;
    * the list stops holding them. expected is the number that was confirmed; when the selection no longer
@@ -25025,6 +25743,8 @@ export type Mutation = {
    * schedule on nor make tonight's run look like it already happened.
    */
   runAccountDeletionPurgeNow: AccountDeletionRun;
+  /** Marketing managers: compare a business with its competitors now, and suggest what to do. It goes on after the answer and uses AI. */
+  runCompetitorAnalysis: CompetitorBusiness;
   /**
    * Take a backup now and return the row immediately. The archive is written on
    * the server, so closing the browser cannot interrupt it. SUPER_ADMIN only.
@@ -25041,6 +25761,8 @@ export type Mutation = {
   saveChatTheme: ChatTheme;
   saveCmsFragmentDraft: CmsFragment;
   saveCmsPageDraft: CmsPage;
+  /** Marketing managers: add a business, or change one by id. */
+  saveCompetitorBusiness: CompetitorBusiness;
   /** Queue researched leads for review: validated, checked against every CRM lead and earlier batches for duplicates, and scored with the published model. */
   saveCrmLeadCandidates: CrmLeadCandidateSaveReport;
   /** Create or replace a lead type's draft scoring model. A draft may total under 100% but never over. Pass the revision you loaded to avoid overwriting someone else's save. */
@@ -25486,6 +26208,8 @@ export type Mutation = {
   startBulkDelete: BackgroundJob;
   /** Open an upload that is sent in parts (up to 300 MB in all). Send each with uploadFileChunk, then completeChunkedUpload. Expires after 2 hours. UPLOADS write roles. */
   startChunkedUpload: UploadSession;
+  /** Marketing managers: search the internet for competitors of a business. Uses search credits and AI. */
+  startCompetitorSearch: CompetitorSearch;
   /** Place an outbound AI call (Servam-driven) using a Static Content prompt and Servam voice. */
   startCrmAiCall: CrmAiCallResult;
   /** Start a background discovery of new public leads (Instagram and Google Maps through Serper). Candidates go to the review queue, never straight into the CRM. */
@@ -25767,6 +26491,10 @@ export type Mutation = {
   syncAppInsights: Array<AppInsightIntegration>;
   /** Products portal: check the next batch of a brand's pincodes against ShipRocket from its own warehouse. */
   syncBrandDeliveryPincodes: BrandDeliveryPincodeSyncResult;
+  /** Marketing: read one competitor's accounts now. It goes on after the answer. */
+  syncCompetitor: Competitor;
+  /** Marketing: read everyone in a business now: our own accounts, then each competitor. */
+  syncCompetitorBusiness: CompetitorBusiness;
   /**
    * Match a phone book against Duncit accounts and remember the hits.
    *
@@ -25946,6 +26674,14 @@ export type Mutation = {
   updateCommissionOffer: CommissionOffer;
   updateCommsProvider: CommsProvider;
   updateCommunityLead: CommunityLead;
+  /** Marketing: change a competitor. A field left out stays as it is. */
+  updateCompetitor: Competitor;
+  /** Marketing managers: how often competitors are read, compared and searched for, the weights, and Intel. */
+  updateCompetitorSettings: CompetitorSettings;
+  /** Marketing: name an account or link, or switch reading it on or off. */
+  updateCompetitorSource: CompetitorSource;
+  /** Marketing: plan, assign, finish or dismiss suggestions, up to 100 at once. */
+  updateCompetitorSuggestions: Array<CompetitorSuggestion>;
   updateContactStatus: ContactSubmission;
   updateContentReportStatus: ContentReport;
   updateContract: Contract;
@@ -26408,6 +27144,16 @@ export type MutationAddClubRatingArgs = {
 export type MutationAddCommissionOfferMembersArgs = {
   id: Scalars['ID']['input'];
   input: CommissionOfferAddMembersInput;
+};
+
+
+export type MutationAddCompetitorCandidateArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationAddCompetitorSourceArgs = {
+  input: CompetitorSourceInput;
 };
 
 
@@ -27578,6 +28324,16 @@ export type MutationCreateCommunityLeadArgs = {
 };
 
 
+export type MutationCreateCompetitorArgs = {
+  input: CompetitorInput;
+};
+
+
+export type MutationCreateCompetitorSuggestionArgs = {
+  input: CompetitorSuggestionInput;
+};
+
+
 export type MutationCreateContractArgs = {
   input: CreateContractInput;
 };
@@ -28252,6 +29008,21 @@ export type MutationDeleteCommunityLeadArgs = {
 };
 
 
+export type MutationDeleteCompetitorArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteCompetitorBusinessArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteCompetitorSuggestionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteContractArgs = {
   id: Scalars['ID']['input'];
 };
@@ -28918,6 +29689,11 @@ export type MutationDismissAppPopupArgs = {
 
 export type MutationDismissBackgroundJobArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationDismissCompetitorCandidatesArgs = {
+  ids: Array<Scalars['ID']['input']>;
 };
 
 
@@ -30426,6 +31202,11 @@ export type MutationRemoveCommissionOfferMemberArgs = {
 };
 
 
+export type MutationRemoveCompetitorSourceArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRemoveCrmAudienceMembersArgs = {
   expected: Scalars['Int']['input'];
   list_id: Scalars['ID']['input'];
@@ -31202,6 +31983,11 @@ export type MutationRollbackMediaOrganizerRunArgs = {
 };
 
 
+export type MutationRunCompetitorAnalysisArgs = {
+  business_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRunMarketingAgentArgs = {
   key: MarketingAgentKey;
 };
@@ -31237,6 +32023,12 @@ export type MutationSaveCmsFragmentDraftArgs = {
 export type MutationSaveCmsPageDraftArgs = {
   input: CmsDraftInput;
   page_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveCompetitorBusinessArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: CompetitorBusinessInput;
 };
 
 
@@ -32340,6 +33132,12 @@ export type MutationStartChunkedUploadArgs = {
 };
 
 
+export type MutationStartCompetitorSearchArgs = {
+  brief?: InputMaybe<Scalars['String']['input']>;
+  business_id: Scalars['ID']['input'];
+};
+
+
 export type MutationStartCrmAiCallArgs = {
   contact_name?: InputMaybe<Scalars['String']['input']>;
   contact_number: Scalars['String']['input'];
@@ -33091,6 +33889,16 @@ export type MutationSyncBrandDeliveryPincodesArgs = {
 };
 
 
+export type MutationSyncCompetitorArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationSyncCompetitorBusinessArgs = {
+  business_id: Scalars['ID']['input'];
+};
+
+
 export type MutationSyncContactsArgs = {
   batch?: InputMaybe<ContactSyncBatchInput>;
   entries: Array<ContactEntryInput>;
@@ -33556,6 +34364,29 @@ export type MutationUpdateCommsProviderArgs = {
 export type MutationUpdateCommunityLeadArgs = {
   id: Scalars['ID']['input'];
   input: CommunityLeadInput;
+};
+
+
+export type MutationUpdateCompetitorArgs = {
+  id: Scalars['ID']['input'];
+  input: CompetitorInput;
+};
+
+
+export type MutationUpdateCompetitorSettingsArgs = {
+  input: CompetitorSettingsInput;
+};
+
+
+export type MutationUpdateCompetitorSourceArgs = {
+  id: Scalars['ID']['input'];
+  input: CompetitorSourceUpdateInput;
+};
+
+
+export type MutationUpdateCompetitorSuggestionsArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  input: CompetitorSuggestionChangeInput;
 };
 
 
@@ -43068,6 +43899,34 @@ export type Query = {
   communityLead?: Maybe<CommunityLead>;
   /** With near, only the leads within the radius, nearest first unless another sort is picked. */
   communityLeadsTable: CommunityLeadTablePage;
+  /** Marketing: the AI's comparisons of one business, newest first. */
+  competitorAnalyses: Array<CompetitorAnalysis>;
+  /** Marketing: Duncit's businesses that have competitors. */
+  competitorBusinesses: Array<CompetitorBusiness>;
+  /** Marketing: possible competitors the internet search found. */
+  competitorCandidatesTable: CompetitorCandidatePage;
+  /** Marketing: one business's scores side by side, its weights, and the AI's comparisons. */
+  competitorComparison: CompetitorComparison;
+  /** Marketing: Duncit beside its competitors in one business: scores, audience, trends, their best posts, and where Duncit stands in every business. */
+  competitorDashboard: CompetitorDashboard;
+  /** Marketing: one competitor, its accounts and links, its context, and its score in each business. */
+  competitorDetail: CompetitorDetail;
+  /** Marketing: posts, videos, pages and group messages that were read, of one competitor or of everyone in a business. */
+  competitorItemsTable: CompetitorItemPage;
+  /** Marketing: Duncit's connected accounts, to add to a business's own side. */
+  competitorOwnAccounts: Array<CompetitorOwnAccount>;
+  /** Marketing: Duncit's own accounts and links in one business, which its score is made from. */
+  competitorOwnSources: Array<CompetitorSource>;
+  /** Marketing: the last ten internet searches for competitors. */
+  competitorSearches: Array<CompetitorSearch>;
+  /** Marketing: how competitors are read, compared and searched for. */
+  competitorSettings: CompetitorSettings;
+  /** Marketing: action items from the comparisons, and those written by hand. */
+  competitorSuggestionsTable: CompetitorSuggestionPage;
+  /** Marketing: WhatsApp groups the linked numbers are in, to track one as a source. */
+  competitorWhatsappGroups: Array<CompetitorWhatsappGroup>;
+  /** Marketing: the tracked competitors, with their latest score. Archived ones only when filtered for. */
+  competitorsTable: CompetitorPage;
   contactSubmissions: Array<ContactSubmission>;
   contactSubmissionsTable: ContactSubmissionTablePage;
   /**
@@ -46588,6 +47447,70 @@ export type QueryCommunityLeadArgs = {
 
 export type QueryCommunityLeadsTableArgs = {
   near?: InputMaybe<CrmLeadNearInput>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCompetitorAnalysesArgs = {
+  business_id: Scalars['ID']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryCompetitorCandidatesTableArgs = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCompetitorComparisonArgs = {
+  business_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCompetitorDashboardArgs = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryCompetitorDetailArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryCompetitorItemsTableArgs = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
+  competitor_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCompetitorOwnSourcesArgs = {
+  business_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCompetitorSearchesArgs = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryCompetitorSuggestionsTableArgs = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
+  competitor_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCompetitorWhatsappGroupsArgs = {
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryCompetitorsTableArgs = {
+  business_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
 };
 

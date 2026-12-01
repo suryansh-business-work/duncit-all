@@ -1543,6 +1543,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       workflowAgent: 'AI agent',
       workflowOrchestrator: 'Orchestrator',
       workflowCampaign: 'Campaign',
+      workflowCompetitor: 'Competitors',
       workflowPodPromo: 'Pod promotion',
       workflowOther: 'Other',
       statusPending: 'Queued',

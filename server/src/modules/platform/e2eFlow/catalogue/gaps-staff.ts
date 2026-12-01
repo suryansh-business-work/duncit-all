@@ -2207,6 +2207,52 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Marketing: Competitors',
+    description:
+      'marketing /competitors, /competitors/all, /competitors/all/:competitorId, /competitors/analysis, /competitors/suggestions and /competitors/settings: each Duncit business has its own accounts, competitors, weights and scores. Public accounts are read on a schedule (official APIs and public pages only), scored by rule, compared by the AI with evidence links, and turned into suggestions. SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read and track; businesses, settings, deletes, comparisons and internet searches are not for MARKETING_EDITOR (competitor.resolver.ts).',
+    sub_flows: [
+      {
+        name: 'Track a competitor',
+        description: 'createCompetitor reads every link before anything is saved, then reads the accounts at once as a COMPETITOR run on Activity.',
+        steps: [
+          ['Open /competitors/all and press Add competitor, with a name, a business and three links, one to a line', 'A toast says it was added and its accounts are being read; the row appears with 3 accounts, and Activity has "Read <name>" with a step for each account'],
+          ['Add it again with the same name', '"There is already a competitor with this name." (CONFLICT)'],
+          ['Add one with the link javascript:alert(1)', '"That is not a link Duncit can read…" and nothing is saved'],
+          ['Open it and remove an account marked Found on its site, then press Read now', 'The account is gone and the read does not add it again'],
+          ['Add a WhatsApp group on Accounts and links', 'Only groups a linked number is in are offered; its messages appear under Posts and pages with no sender, number or email'],
+        ],
+      },
+      {
+        name: 'Scores for each business',
+        description: 'competitorDashboard and competitorComparison work the scores out by rule; what nobody publishes is null.',
+        steps: [
+          ['Open /competitors with two businesses', 'Your score in every business lists both, each with your score, the average and the best competitor; choosing one puts business=<id> in the address'],
+          ['Look at a competitor whose rating nobody published', 'Reputation says Not measured, its other dimensions carry the score, and Measured is below 100%'],
+          ['Set the Reach weight of one business to 100 and the rest to 0 in /competitors/settings', 'Its ranking follows reach alone; the other business keeps its own'],
+        ],
+      },
+      {
+        name: 'Compare and act',
+        description: 'runCompetitorAnalysis asks the AI for a comparison and then suggestions; one the team already has is counted again.',
+        steps: [
+          ['Press Compare now as a manager', 'The page says a comparison is running and shows it when it is ready, each point with links to the posts it rests on'],
+          ['Press Compare now again while it runs', '"This business is being compared already." (CONFLICT)'],
+          ['Open a suggestion, set an owner, a due date and In progress, and save', 'The row shows them; ticking three rows and pressing Done moves all three'],
+          ['Open /competitors/analysis as a MARKETING_EDITOR', 'There is no Compare now; calling runCompetitorAnalysis answers access denied'],
+        ],
+      },
+      {
+        name: 'Find competitors on the internet',
+        description: 'startCompetitorSearch plans searches, asks Google through Serper and keeps real competitors as candidates.',
+        steps: [
+          ['Search for "pet cafes in Lucknow" under Found online', 'The search shows Searching, then how many were found and how many are new; nobody is tracked yet'],
+          ['Press Add on one and Dismiss on another', 'The first is tracked with its accounts; the second is not offered by the next search'],
+          ['Search with no Serper key', '"Serper is not configured…" and no credits are spent'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Marketing: Analytics',
     description:
       'marketing /analytics/overview, /social, /content, /funnel and /automation: each page reads one window (7, 30 or 90 days or a custom From and To, in the admin zone, kept in the URL as from, to and platforms) from marketingAnalyticsOverview/Social/Content/Funnel/Automation. Read by SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR and MARKETING_READER (marketingAnalytics.resolver.ts).',

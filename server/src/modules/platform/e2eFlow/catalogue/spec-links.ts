@@ -664,6 +664,8 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
   'Marketing: Social Calendar': ['mweb/__tests__/e2e/specs/api/staff/marketing-social.cy.ts'],
   'Marketing: Status': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
   'Marketing: Audiences': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
+  'Marketing: Website Campaigns': ['mweb/__tests__/e2e/specs/api/staff/marketing-website-experience.cy.ts', 'mweb/__tests__/e2e/specs/ui/websites/all-sites/website-experience.cy.ts'],
+  'Marketing: Website Occasions': ['mweb/__tests__/e2e/specs/api/staff/marketing-website-experience.cy.ts', 'mweb/__tests__/e2e/specs/ui/websites/all-sites/website-experience.cy.ts'],
   'Marketing: WhatsApp campaign wizard': [
     'mweb/__tests__/e2e/specs/api/other/campaign-tracking.cy.ts',
     'mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts',

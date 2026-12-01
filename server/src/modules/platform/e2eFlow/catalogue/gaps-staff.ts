@@ -4306,9 +4306,99 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Marketing: Website Campaigns',
+    description:
+      'marketing /campaigns/website (tabs Overview, All Campaigns, Calendar, Placements, Templates, Analytics, Activity Logs) and its editor: campaigns on the four websites (MAIN, EARNWITH, ADS, PARTNERS). A campaign has a working copy and a live copy; its status is worked out from its state and the clock. Roles: MARKETING_EDITOR writes, MARKETING_MANAGER, CITY_ADMIN and SUPER_ADMIN publish, MARKETING_MANAGER and SUPER_ADMIN hold the emergency switch (wx.access.ts). The websites read GET /wx/config.',
+    sub_flows: [
+      {
+        name: 'Draft, preview and publish',
+        description: 'Saving never changes the website; publishing does, within a minute.',
+        steps: [
+          ['Create a campaign on the main website with an announcement bar and leave the heading empty', 'The draft is saved; Review lists "components[0].values.heading" as needed and Publish stays blocked'],
+          ['Type a heading in the editor', 'The preview frame shows the real home page with the bar, changing as you type; nothing is published'],
+          ['Switch the preview to phone, to the original website and back', 'The same page at phone width, without the bar, then with it'],
+          ['Publish', 'Status Active; duncit.com shows the bar above the header within a minute, with no jump in the page'],
+          ['Change the heading and save without publishing', 'The console says there are unpublished changes; duncit.com still shows the old heading'],
+          ['Pause', 'The bar leaves duncit.com within a minute and the page is as it was built'],
+        ],
+      },
+      {
+        name: 'Rules a component keeps',
+        description: 'Fields, places, devices and triggers come from the registry (wx.registry.campaign.ts).',
+        steps: [
+          ['Add an exit intent popup', 'Only Desktop is offered and the trigger is Exit intent'],
+          ['Turn the countdown of a bottom bar on and off', 'The countdown fields show and go'],
+          ['Point a button at https://example.com', 'Error: make a Duncit short link to it'],
+          ['Type <b>Hi</b> as a heading', 'Error "Plain text only: no HTML."'],
+        ],
+      },
+      {
+        name: 'Conflicts and priority',
+        description: 'One bar, one opening banner, one dialog at a time; campaigns before occasions, then the higher priority.',
+        steps: [
+          ['Publish a second announcement bar for the same website and dates', 'The conflict is listed with who wins and what would resolve it; it publishes only once accepted'],
+          ['Publish two full-screen takeovers with one priority', 'Refused: two takeovers with the same priority never run together'],
+          ['Close the winning bar on the website', 'It stays closed for its dismissal time and nothing takes its place on that page'],
+        ],
+      },
+      {
+        name: 'Lead form to the CRM',
+        description: 'submitWebsiteCampaignLead: captcha, consent, and duplicate detection across every lead kind.',
+        steps: [
+          ['Send the form without ticking the consent box', 'Error on the box; nothing is sent'],
+          ['Send a host form with a new phone number', 'A host lead appears in the CRM with source Website and a note naming the campaign and the website; the campaign counts one submission and one conversion'],
+          ['Send it again with a number the CRM has on another lead', 'No second lead: the enquiry is a note on the existing one and the row says Duplicate'],
+        ],
+      },
+      {
+        name: 'A/B test',
+        description: 'Up to four variants whose weights add up to 100.',
+        steps: [
+          ['Give two variants 50 and 40', 'Publish says the weights add up to 90'],
+          ['Make them 50 and 50 and publish', 'Each browser that allowed analytics keeps one variant; Analytics compares both'],
+          ['Pick variant B as the winner', 'Every visitor gets B at once'],
+        ],
+      },
+      {
+        name: 'Emergency switch and access',
+        description: 'Off takes every campaign off all four websites; nothing is unpublished.',
+        steps: [
+          ['Turn the switch off with a reason', 'All four websites show no campaign within a minute; Website Occasions keep showing; the log has the reason'],
+          ['Sign in as MARKETING_EDITOR', 'Drafts can be made and edited; Publish, Pause, Archive and the switch are not offered, and the API refuses them'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: Website Occasions',
+    description:
+      'marketing /occasions/website (tabs Overview, All Occasions, Occasion Calendar, Templates, Analytics, Activity Logs): festive looks for the four websites, separate from App Occasions. Every component is on or off by itself; a festival whose date moves is given its dates year by year.',
+    sub_flows: [
+      {
+        name: 'A festival from start to end',
+        description: 'The website returns to exactly how it was when the window closes.',
+        steps: [
+          ['Start from the Diwali template', 'Greeting strip, accent colours, garland and background are on; floating marks, confetti and the popup are off'],
+          ['Set recurrence to every year', 'Review says the date of this occasion moves: give the dates of each year'],
+          ['Give this year and next year and publish', 'The calendar shows both showings; the website wears the look between the dates'],
+          ['Let the window end', 'Logo, colours, strip, garland and background are gone without a reload and the next visit is the plain website'],
+        ],
+      },
+      {
+        name: 'Beside a campaign',
+        description: 'Both systems run together; a decoration never covers a button, the menu or the privacy notice.',
+        steps: [
+          ['Publish an occasion with a greeting strip while a campaign has an announcement bar', 'The campaign bar shows; the garland, colours and background of the occasion show with it'],
+          ['Ask the device for less motion', 'Nothing moves: no confetti, no floating marks; the still pieces stay'],
+          ['Open App Occasions', 'The looks of the apps are exactly as they were'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Marketing: Occasions',
     description:
-      'marketing /occasions with tabs Live, Looks, Schedule, App icons and Ecomm store: the festive look every Duncit app (mWeb and native) wears. A look is data (OccasionTheme): colour tokens per mode plus particles, flyers, fireworks, atmosphere and a garland. 33 built-in festivals are seeded once. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (occasion.resolver.ts); occasionLive is public.',
+      'marketing /occasions/app (App Occasions; /occasions still lands there) with tabs Live, Looks, Schedule, App icons and Ecomm store: the festive look every Duncit app (mWeb and native) wears. A look is data (OccasionTheme): colour tokens per mode plus particles, flyers, fireworks, atmosphere and a garland. 33 built-in festivals are seeded once. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (occasion.resolver.ts); occasionLive is public.',
     sub_flows: [
       {
         name: 'Pin a festive look and go back to normal',

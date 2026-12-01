@@ -110,6 +110,8 @@ describe('SidebarSections', () => {
     fireEvent.press(toggle('account'));
     fireEvent.press(screen.getByTestId('sidebar-item-tour'));
     expect(onNavigate).toHaveBeenLastCalledWith('TourGuide');
+    fireEvent.press(screen.getByTestId('sidebar-item-ai-usage'));
+    expect(onNavigate).toHaveBeenLastCalledWith('AiUsage');
   });
 
   it('keeps Switch role and Dark mode in Account', () => {

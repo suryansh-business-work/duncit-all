@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import AskDuncitHeader from '../AskDuncitHeader';
-import { EmptyState } from '../Suggestions';
+import { EmptyState, SuggestionBubbles } from '../Suggestions';
 
 const noop = () => undefined;
 
@@ -21,6 +21,33 @@ describe('AskDuncitHeader', () => {
     fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
     expect(onNew).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('ask-duncit-role')).toBeNull();
+  });
+});
+
+describe('the header’s labels', () => {
+  it('are text, not controls: nothing to press but the real buttons', () => {
+    render(<AskDuncitHeader roleKey="HOST" showHistory canHandOver onHistory={noop} onNew={noop} onHandOver={noop} />);
+    expect(screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Talk to a person', 'New chat', 'Chat history']);
+    expect(screen.getByTestId('ask-duncit-beta').closest('.MuiChip-root')).toBeNull();
+    expect(screen.getByTestId('ask-duncit-role').closest('.MuiChip-root')).toBeNull();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ask Duncit');
+  });
+});
+
+describe('SuggestionBubbles', () => {
+  const suggestions = [{ id: 'whatCanIDo', label_key: 'askDuncit.suggestions.whatCanIDo', label: null }, { id: 'own', label_key: null, label: 'Diwali pods' }];
+
+  it('is a list of buttons that send their own words', () => {
+    const onPick = vi.fn();
+    render(<SuggestionBubbles suggestions={suggestions} layout="wrap" disabled={false} onPick={onPick} />);
+    expect(screen.getByRole('list', { name: 'Suggested questions' }).querySelectorAll('li')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Diwali pods' }));
+    expect(onPick).toHaveBeenCalledWith('Diwali pods');
+  });
+
+  it('takes no room when there is nothing to suggest', () => {
+    const { container } = render(<SuggestionBubbles suggestions={[]} layout="scroll" disabled={false} onPick={noop} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

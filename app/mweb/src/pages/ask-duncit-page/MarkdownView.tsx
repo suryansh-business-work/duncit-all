@@ -1,17 +1,27 @@
 import { Fragment } from 'react';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link, Typography } from '@mui/material';
-import { parseAnswerMarkdown, type MdSpan } from '@duncit/utils';
+import { appPathOf, parseAnswerMarkdown, type MdSpan } from '@duncit/utils';
 
 /**
  * An answer, drawn from the shared Markdown parse (@duncit/utils) — the same
  * structure the native app draws. No HTML is ever injected; links are only
- * http(s) and open in a new tab.
+ * http(s). A link to one of the app's own pages opens here; any other site in a
+ * new tab.
  */
 function Spans({ spans }: Readonly<{ spans: MdSpan[] }>) {
   return (
     <>
       {spans.map((span, index) => {
         const key = `${index}-${span.text.slice(0, 8)}`;
+        const path = span.href ? appPathOf(span.href, [globalThis.location.host]) : null;
+        if (path) {
+          return (
+            <Link key={key} component={RouterLink} to={path} underline="always">
+              {span.text}
+            </Link>
+          );
+        }
         if (span.href) {
           return (
             <Link key={key} href={span.href} target="_blank" rel="noopener noreferrer" underline="always">

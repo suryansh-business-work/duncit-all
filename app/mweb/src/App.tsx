@@ -25,7 +25,7 @@ import ChatNewAlerts from './components/chat-state/ChatNewAlerts';
 import AppRoutes from './app/AppRoutes';
 import RouteFallback from './app/RouteFallback';
 import { AppLocationProvider } from './app/AppLocationContext';
-import { APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRoute } from './app/appLayout';
+import { APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRoute, pageKey } from './app/appLayout';
 import { useActivePing } from './app/useActivePing';
 import { useClickstreamTracking } from './app/useClickstreamTracking';
 import { useHapticFeedback } from './app/useHapticFeedback';
@@ -153,7 +153,7 @@ export default function App() {
             page a fresh tree. */}
         <Suspense fallback={<RouteFallback />}>
         <Box
-          key={`${location.pathname}-${superCategory}-${locationId}-${zoneName}`}
+          key={`${pageKey(location.pathname)}-${superCategory}-${locationId}-${zoneName}`}
           component="main"
           id={MAIN_CONTENT_ID}
           ref={mainRef}

@@ -54,7 +54,7 @@ export default function MessageList(props: Readonly<Props>) {
         role="log"
         aria-live="polite"
         aria-label={t('askDuncit.conversationLabel')}
-        sx={{ height: '100%', overflowY: 'auto', px: 1.5, py: 1.5 }}
+        sx={{ height: '100%', overflowY: 'auto', overscrollBehavior: 'contain', px: 2, py: 2 }}
       >
         {loadingOlder && (
           <Stack sx={{ alignItems: 'center', py: 1 }}>
@@ -62,7 +62,8 @@ export default function MessageList(props: Readonly<Props>) {
           </Stack>
         )}
         {messages.length === 0 ? (
-          empty
+          // A conversation still loading is not an empty one.
+          !loadingOlder && <Stack sx={{ minHeight: '100%', justifyContent: 'center' }}>{empty}</Stack>
         ) : (
           <>
             <Box sx={{ height: view.range.leadPad }} />

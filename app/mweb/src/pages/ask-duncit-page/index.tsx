@@ -59,8 +59,13 @@ export default function AskDuncitPage() {
   const streaming = Boolean(thread.streamingId);
   const features = bootstrap?.features;
 
+  const suggestions = bootstrap?.suggestions ?? [];
+  const started = thread.messages.length > 0;
+
   return (
-    <Stack data-testid="ask-duncit-page" sx={{ height: '100%', minHeight: 0 }}>
+    // Full height and edge to edge, like a chat room: the page region's gutter is
+    // given back here, and every part keeps the same 16px of its own.
+    <Stack data-testid="ask-duncit-page" sx={{ height: '100%', minHeight: 0, mx: -2 }}>
       <AskDuncitHeader
         roleKey={bootstrap?.role_key ?? null}
         showHistory={Boolean(features?.chat_history)}
@@ -72,7 +77,7 @@ export default function AskDuncitPage() {
       {available ? (
         <>
           <AlertsBar alerts={bootstrap?.alerts ?? []} onAsk={send} />
-          {ai.loadError && <Alert severity="error" sx={{ m: 1.5 }}>{t('askDuncit.errors.INTERNAL')}</Alert>}
+          {ai.loadError && <Alert severity="error" sx={{ mx: 2, mt: 1.5 }}>{t('askDuncit.errors.INTERNAL')}</Alert>}
           <MessageList
             messages={thread.messages}
             hasMore={thread.hasMore}
@@ -81,14 +86,18 @@ export default function AskDuncitPage() {
             canRollback={Boolean(features?.rollback)}
             voice={Boolean(features?.voice)}
             speakingId={voice.speakingId}
-            empty={<EmptyState />}
+            empty={
+              <EmptyState>
+                <SuggestionBubbles layout="wrap" suggestions={suggestions} disabled={ai.sending} onPick={send} />
+              </EmptyState>
+            }
             onLoadOlder={() => { ai.loadOlder().catch(() => undefined); }}
             onDecide={(id, approve) => { ai.decide(id, approve).catch(() => undefined); }}
             onRollback={(id) => { ai.rollback(id).catch(() => undefined); }}
             onRate={(id, rating) => { ai.rate(id, rating).catch(() => undefined); }}
             onSpeak={speak}
           />
-          {!streaming && <SuggestionBubbles suggestions={thread.messages.length ? (bootstrap?.suggestions ?? []).slice(0, 3) : bootstrap?.suggestions ?? []} disabled={ai.sending} onPick={send} />}
+          {started && !streaming && <SuggestionBubbles layout="scroll" suggestions={suggestions} disabled={ai.sending} onPick={send} />}
           <Composer
             streaming={streaming}
             sending={ai.sending}

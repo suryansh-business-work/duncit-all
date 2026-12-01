@@ -1,7 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 
 import ActionCard from '../ActionCard';
+import AnswerActions from '../AnswerActions';
 import MarkdownView from '../MarkdownView';
 import MessageBubble from '../MessageBubble';
 import { fallbackT } from '../../../i18n/fallback';
@@ -71,6 +73,78 @@ describe('MarkdownView', () => {
     expect(screen.getByText('Bold')).toHaveStyle({ fontWeight: '700' });
     expect(screen.getByRole('link', { name: 'two' })).toHaveAttribute('href', 'https://duncit.com');
     expect(container.querySelectorAll('li')).toHaveLength(2);
+  });
+});
+
+describe('links in an answer', () => {
+  const open = (text: string) => render(<MemoryRouter><MarkdownView text={text} /></MemoryRouter>);
+
+  it('to the app’s own page open here, not in a new tab', () => {
+    open(`[Open the pod](${globalThis.location.origin}/club/a/pod/b)`);
+    const link = screen.getByRole('link', { name: 'Open the pod' });
+    expect(link).toHaveAttribute('href', '/club/a/pod/b');
+    expect(link).not.toHaveAttribute('target');
+  });
+
+  it('to another site open in a new tab', () => {
+    open('[Elsewhere](https://example.org/x)');
+    expect(screen.getByRole('link', { name: 'Elsewhere' })).toHaveAttribute('target', '_blank');
+  });
+});
+
+describe('AnswerActions', () => {
+  const writeText = vi.fn();
+  beforeEach(() => {
+    writeText.mockReset();
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+  });
+  const show = (over: Partial<Message> = {}) => render(<AnswerActions message={message(over)} voice={false} speaking={false} onRate={vi.fn()} onSpeak={vi.fn()} />);
+
+  it('copies the answer as plain words and says so', async () => {
+    writeText.mockResolvedValue(undefined);
+    show();
+    fireEvent.click(screen.getByTestId('ask-duncit-copy'));
+    await waitFor(() => expect(screen.getByTestId('ask-duncit-copy')).toHaveAttribute('aria-label', fallbackT('askDuncit.copied')));
+    expect(writeText).toHaveBeenCalledWith('Hello there');
+  });
+
+  it('says when it could not copy', async () => {
+    writeText.mockRejectedValue(new Error('denied'));
+    show();
+    fireEvent.click(screen.getByTestId('ask-duncit-copy'));
+    expect(await screen.findByRole('alert')).toHaveTextContent(fallbackT('askDuncit.copyFailed'));
+  });
+
+  it('warns about an answer the check was not sure of', () => {
+    show({ low_confidence: true });
+    expect(screen.getByText(fallbackT('askDuncit.lowConfidence'))).toBeInTheDocument();
+  });
+});
+
+describe('while an answer is being written', () => {
+  const stream = (over: Partial<Message>) => render(<MessageBubble message={message({ status: 'STREAMING', content: '', ...over })} canRollback voice={false} speaking={false} {...handlers()} />);
+
+  it('says which tool is running, in words', () => {
+    stream({ tool_calls: [{ name: 'find_pods', title: 'Find pods', status: 'RUNNING' }] });
+    expect(screen.getByText('Find pods…')).toBeInTheDocument();
+  });
+
+  it('says it is thinking, never the name of its own plumbing', () => {
+    stream({ tool_calls: [{ name: 'call_tool', title: 'call_tool', status: 'RUNNING' }] });
+    expect(screen.getByText(fallbackT('askDuncit.thinking'))).toBeInTheDocument();
+    expect(screen.queryByText(/call_tool/)).toBeNull();
+  });
+
+  it('keeps the text so far above the tool it is running', () => {
+    stream({ content: 'Let me look.', tool_calls: [{ name: 'find_pods', title: 'Find pods', status: 'RUNNING' }] });
+    expect(screen.getByText('Let me look.')).toBeInTheDocument();
+    expect(screen.getByText('Find pods…')).toBeInTheDocument();
+  });
+
+  it('lists what it did once it is done', () => {
+    render(<MessageBubble message={message({ tool_calls: [{ name: 'find_tools', title: 'find_tools', status: 'OK' }, { name: 'find_pods', title: 'Find pods', status: 'OK' }] })} canRollback voice={false} speaking={false} {...handlers()} />);
+    expect(screen.getByText(`Find pods · ${fallbackT('askDuncit.toolStatus.OK')}`)).toBeInTheDocument();
+    expect(screen.queryByText(/find_tools/)).toBeNull();
   });
 });
 

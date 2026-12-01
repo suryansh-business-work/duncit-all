@@ -1,3 +1,4 @@
+import { AI_LIMIT_DOCS } from './docs/ai-limits.docs';
 import { AUDIENCE_CONTACT_DOCS } from './docs/audience-contacts.docs';
 import { CAMPAIGN_APP_DOCS } from './docs/campaigns-app.docs';
 import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
@@ -50,6 +51,7 @@ export type FieldDocs = Readonly<Record<string, FieldDoc>>;
 
 export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
   Object.entries({
+    ...AI_LIMIT_DOCS,
     ...AUDIENCE_CONTACT_DOCS,
     ...CAMPAIGN_DOCS,
     ...CAMPAIGN_WHATSAPP_DOCS,

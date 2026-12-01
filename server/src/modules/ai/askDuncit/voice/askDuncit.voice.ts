@@ -1,4 +1,5 @@
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
+import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { readError, resolveConfig } from '@services/openai/openai.client';
@@ -15,7 +16,7 @@ import { HARD_LIMITS } from '../askDuncit.constants';
  * Both are counted in OpenAI Logs under their own AI Features switch.
  */
 
-export type VoiceFailure = 'DISABLED' | 'NOT_CONFIGURED' | 'TOO_LARGE' | 'EMPTY' | 'UPSTREAM';
+export type VoiceFailure = 'DISABLED' | 'LIMIT_REACHED' | 'NOT_CONFIGURED' | 'TOO_LARGE' | 'EMPTY' | 'UPSTREAM';
 
 export type VoiceResult<T> = { ok: true; value: T } | { ok: false; code: VoiceFailure; message: string };
 
@@ -53,8 +54,10 @@ async function track(task: OpenAiTaskKey, model: string, status: 'SUCCESS' | 'FA
     .catch(() => undefined);
 }
 
-async function ready(task: OpenAiTaskKey, model: string) {
+async function ready(task: OpenAiTaskKey, model: string, userId: string) {
   if (!(await isAiFeatureEnabled(task))) return { ok: false as const, code: 'DISABLED' as const, message: 'Voice is switched off' };
+  const limit = await aiLimitRefusal({ task, user_id: userId });
+  if (limit) return { ok: false as const, code: 'LIMIT_REACHED' as const, message: limit.message };
   const config = await resolveConfig(model, openAiTaskKind(task));
   if (!config.apiKey || config.provider !== 'OpenAI') {
     return { ok: false as const, code: 'NOT_CONFIGURED' as const, message: 'Voice needs an OpenAI key' };
@@ -68,7 +71,7 @@ export async function transcribe(audio: Buffer, mime: string, opts: { model: str
   const task: OpenAiTaskKey = opts.task ?? 'ask_duncit.transcribe';
   if (audio.byteLength === 0) return { ok: false, code: 'EMPTY', message: 'No audio was recorded' };
   if (audio.byteLength > HARD_LIMITS.maxAudioBytes) return { ok: false, code: 'TOO_LARGE', message: 'The recording is too long' };
-  const gate = await ready(task, opts.model);
+  const gate = await ready(task, opts.model, opts.userId);
   if (!gate.ok) {
     await track(task, opts.model, 'SKIPPED', startedAt, 'voice message', opts.userId, gate.message);
     return gate;
@@ -97,7 +100,7 @@ export async function speak(text: string, opts: { model: string; voice: string; 
   const startedAt = Date.now();
   const input = text.replace(/[*_`#>]/g, '').trim().slice(0, HARD_LIMITS.maxSpeechChars);
   if (!input) return { ok: false, code: 'EMPTY', message: 'Nothing to read' };
-  const gate = await ready('ask_duncit.speak', opts.model);
+  const gate = await ready('ask_duncit.speak', opts.model, opts.userId);
   if (!gate.ok) {
     await track('ask_duncit.speak', opts.model, 'SKIPPED', startedAt, 'read aloud', opts.userId, gate.message);
     return gate;

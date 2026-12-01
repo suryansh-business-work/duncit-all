@@ -29,7 +29,20 @@ export const openAiUsageTypeDefs = gql`
     request_preview: String!
     response_preview: String!
     error_message: String!
+    "The account the call counts against; null for background work."
     user_id: String
+    "That account's name, empty when there is none."
+    user_name: String!
+    "Where the call came from: MWEB, NATIVE, PORTAL, SYSTEM (background work) or OTHER. Empty on rows from before this was kept."
+    channel: String!
+    "The app or console key, e.g. crm, mweb, native, mcp-apps (a person's own AI app)."
+    app: String!
+    "That app's name, e.g. CRM."
+    app_name: String!
+    "ANDROID, IOS or WEB; empty for background work."
+    platform: String!
+    "The device in words, e.g. Chrome on Windows."
+    device: String!
     created_at: String!
   }
 

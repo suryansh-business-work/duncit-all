@@ -35,7 +35,7 @@ const answer = (content: string): OpenAiChatResult => ({ ok: true, content, mode
 beforeEach(() => chat.mockReset());
 
 describe('translateBatch refusals', () => {
-  it.each<OpenAiFailureCode>(['NOT_CONFIGURED', 'DISABLED'])(
+  it.each<OpenAiFailureCode>(['NOT_CONFIGURED', 'DISABLED', 'LIMIT_REACHED'])(
     'treats %s as fatal — every later batch would be refused the same way',
     async (code) => {
       chat.mockResolvedValue(failure(code));

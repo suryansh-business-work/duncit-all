@@ -70,6 +70,16 @@ export interface IOpenAiUsageLog {
   /** Why a FAILED/SKIPPED call produced nothing. */
   error_message: string;
   user_id?: string;
+  /** MWEB, NATIVE, PORTAL, SYSTEM or OTHER; '' on rows from before this was kept. */
+  channel: string;
+  /** Which app or console: `crm`, `mweb`, `mcp` … */
+  app: string;
+  /** ANDROID, IOS, WEB, or '' for background work. */
+  platform: string;
+  /** The device in words, "Chrome on Windows". */
+  device: string;
+  /** The device's own id, when the client sends one. */
+  device_id: string;
   created_at: Date;
 }
 
@@ -93,6 +103,11 @@ const openAiUsageLogSchema = new Schema<IOpenAiUsageLog>(
     response_preview: { type: String, default: '' },
     error_message: { type: String, default: '' },
     user_id: { type: String },
+    channel: { type: String, default: '' },
+    app: { type: String, default: '' },
+    platform: { type: String, default: '' },
+    device: { type: String, default: '' },
+    device_id: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } },
 );
@@ -103,6 +118,10 @@ openAiUsageLogSchema.index({ created_at: -1 });
 openAiUsageLogSchema.index({ prompt_keys: 1, created_at: -1 });
 // The AI Features console pages one feature's calls newest-first.
 openAiUsageLogSchema.index({ task: 1, created_at: -1 });
+// Usage & Limits reads one person's, one channel's and one app's calls newest-first.
+openAiUsageLogSchema.index({ user_id: 1, created_at: -1 });
+openAiUsageLogSchema.index({ channel: 1, created_at: -1 });
+openAiUsageLogSchema.index({ app: 1, created_at: -1 });
 openAiUsageLogSchema.index({ created_at: 1 }, { expireAfterSeconds: RETENTION_SECONDS });
 
 export const OpenAiUsageLogModel = model<IOpenAiUsageLog>(

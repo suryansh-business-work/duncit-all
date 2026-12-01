@@ -735,6 +735,259 @@ export type AiLibraryPromptStat = {
   updated_at?: Maybe<Scalars['String']['output']>;
 };
 
+/** One allowance with its owner's name: the ceiling, what is used this period, and where that leaves it. */
+export type AiLimitAllowance = {
+  __typename?: 'AiLimitAllowance';
+  /** AI calls refused this period because of this allowance. */
+  blocked_calls: Scalars['Int']['output'];
+  /** The part of limit_usd given for this period only. */
+  bonus_usd: Scalars['Float']['output'];
+  /** AI calls made this period. */
+  calls: Scalars['Int']['output'];
+  /** True when an admin set this limit, false when it follows the default. */
+  custom: Scalars['Boolean']['output'];
+  /** The person's email; empty for a channel or an app. */
+  email: Scalars['String']['output'];
+  /** scope:key */
+  id: Scalars['ID']['output'];
+  key: Scalars['String']['output'];
+  last_used_at?: Maybe<Scalars['String']['output']>;
+  /** Tokens for the period; null means no token ceiling. */
+  limit_tokens?: Maybe<Scalars['Float']['output']>;
+  /** USD for the period, extra included; null means no USD ceiling. */
+  limit_usd?: Maybe<Scalars['Float']['output']>;
+  /** The person's, channel's or app's name. */
+  name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  /** How much of the tighter ceiling is used, in percent; 0 when there is none. */
+  percent: Scalars['Float']['output'];
+  photo: Scalars['String']['output'];
+  scope: AiLimitScope;
+  state: AiLimitState;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by_name: Scalars['String']['output'];
+  used_tokens: Scalars['Float']['output'];
+  used_usd: Scalars['Float']['output'];
+};
+
+export type AiLimitAllowancePage = {
+  __typename?: 'AiLimitAllowancePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AiLimitAllowance>;
+  total: Scalars['Int']['output'];
+};
+
+export type AiLimitDecision = {
+  __typename?: 'AiLimitDecision';
+  request: AiLimitRequest;
+  /** True when AI is still refused after the answer: a token limit is also used up, or AI is switched off for them. */
+  still_stopped: Scalars['Boolean']['output'];
+};
+
+export type AiLimitDecisionInput = {
+  /** USD to give, when it is not the amount asked for. */
+  amount_usd?: InputMaybe<Scalars['Float']['input']>;
+  /** True to approve, false to decline. */
+  approve: Scalars['Boolean']['input'];
+  /** How long it lasts; until the period ends when left out. */
+  mode?: InputMaybe<AiLimitGrantMode>;
+  /** A note to the person, 300 characters at most. Required when declining. */
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** How long an approved increase lasts. */
+export type AiLimitGrantMode =
+  /** Every period from now on. */
+  | 'ALWAYS'
+  /** Until the current period ends. */
+  | 'THIS_PERIOD';
+
+export type AiLimitInput = {
+  /** The account id, the channel (MWEB, NATIVE, PORTAL, SYSTEM, OTHER) or the app key. */
+  key: Scalars['String']['input'];
+  /** Tokens per period; leave out to follow the default. Whichever of the two is used up first stops AI. */
+  limit_tokens?: InputMaybe<Scalars['Float']['input']>;
+  /** USD per period, 0 to 100000; leave out to follow the default. */
+  limit_usd?: InputMaybe<Scalars['Float']['input']>;
+  /** Why, shown to the other admins. 300 characters at most. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  /** Whose limit it is. */
+  scope: AiLimitScope;
+  /** True for no ceiling at all; the two amounts are then ignored. */
+  unlimited?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** How often every allowance starts again, on the calendar in the admin time zone. */
+export type AiLimitPeriod =
+  | 'DAY'
+  | 'MONTH'
+  | 'WEEK';
+
+/** An account found by name or email. */
+export type AiLimitPerson = {
+  __typename?: 'AiLimitPerson';
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  photo: Scalars['String']['output'];
+};
+
+/** The budgets of the channels and of every app and portal. */
+export type AiLimitPlaces = {
+  __typename?: 'AiLimitPlaces';
+  apps: Array<AiLimitAllowance>;
+  channels: Array<AiLimitAllowance>;
+};
+
+/** A person asking for more AI usage, and the answer. */
+export type AiLimitRequest = {
+  __typename?: 'AiLimitRequest';
+  app: Scalars['String']['output'];
+  /** The app they asked from. */
+  app_name: Scalars['String']['output'];
+  channel: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by_name: Scalars['String']['output'];
+  decision_note: Scalars['String']['output'];
+  grant_mode?: Maybe<AiLimitGrantMode>;
+  granted_usd?: Maybe<Scalars['Float']['output']>;
+  id: Scalars['ID']['output'];
+  key: Scalars['String']['output'];
+  /** The limit as it stood when they asked; null means none. */
+  limit_usd?: Maybe<Scalars['Float']['output']>;
+  reason: Scalars['String']['output'];
+  requested_usd: Scalars['Float']['output'];
+  /** The allowance that stopped them; approving raises this one. */
+  scope: AiLimitScope;
+  status: AiLimitRequestStatus;
+  used_usd: Scalars['Float']['output'];
+  user_email: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  user_name: Scalars['String']['output'];
+};
+
+export type AiLimitRequestInput = {
+  /** How much more is needed, in USD. */
+  amount_usd: Scalars['Float']['input'];
+  /** What it is needed for, 10 to 500 characters. */
+  reason: Scalars['String']['input'];
+};
+
+export type AiLimitRequestPage = {
+  __typename?: 'AiLimitRequestPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AiLimitRequest>;
+  total: Scalars['Int']['output'];
+};
+
+/** Where a request for more usage stands. */
+export type AiLimitRequestStatus =
+  | 'APPROVED'
+  | 'PENDING'
+  | 'REJECTED';
+
+/** Whose allowance it is: a person, a channel (mWeb, native, the portals), or one app. */
+export type AiLimitScope =
+  /** One app or portal; the key is its short name, e.g. crm, marketing, crm-app, mcp-apps (people's own AI apps). */
+  | 'APP'
+  /** A whole channel; the key is MWEB, NATIVE, PORTAL, SYSTEM (background work) or OTHER. */
+  | 'CHANNEL'
+  /** One person; the key is their account id. */
+  | 'USER';
+
+/** The rules every AI usage limit is computed from. */
+export type AiLimitSettings = {
+  __typename?: 'AiLimitSettings';
+  /** Extra addresses that get every admin alert. */
+  alert_emails: Array<Scalars['String']['output']>;
+  /** USD mWeb, the native app and the portals may each use per period by default. */
+  default_channel_usd: Scalars['Float']['output'];
+  /** The same in tokens; null means no token ceiling. */
+  default_user_limit_tokens?: Maybe<Scalars['Float']['output']>;
+  /** USD a person may use per period when nobody set their own limit. */
+  default_user_usd: Scalars['Float']['output'];
+  /** Email AI managers and Super Admins when a limit is reached or more is requested. */
+  email_admins: Scalars['Boolean']['output'];
+  /** Email the person when their limit is reached or their request is answered. */
+  email_users: Scalars['Boolean']['output'];
+  /** Off: usage is still counted and shown, and nothing is blocked. */
+  enabled: Scalars['Boolean']['output'];
+  /** Keys of the AI features that keep running past every limit (safety checks). Their usage still counts. */
+  exempt_tasks: Array<Scalars['String']['output']>;
+  period: AiLimitPeriod;
+  /** When counting started; no usage figure is older. */
+  started_at: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  updated_by_name: Scalars['String']['output'];
+};
+
+export type AiLimitSettingsInput = {
+  /** Extra addresses that get every admin alert, 20 at most. */
+  alert_emails: Array<Scalars['String']['input']>;
+  /** USD mWeb, the native app and the portals may each use per period by default. */
+  default_channel_usd: Scalars['Float']['input'];
+  /** The same in tokens; leave out for no token ceiling. */
+  default_user_limit_tokens?: InputMaybe<Scalars['Float']['input']>;
+  /** USD a person may use per period when nobody set their own limit. */
+  default_user_usd: Scalars['Float']['input'];
+  /** Email AI managers and Super Admins when a limit is reached or more is requested. */
+  email_admins: Scalars['Boolean']['input'];
+  /** Email the person when their limit is reached or their request is answered. */
+  email_users: Scalars['Boolean']['input'];
+  /** Off: usage is still counted and shown, and nothing is blocked. */
+  enabled: Scalars['Boolean']['input'];
+  /** Keys of the AI features that keep running past every limit (read them with openAiTaskCatalogue). */
+  exempt_tasks: Array<Scalars['String']['input']>;
+  /** How often every allowance starts again. */
+  period: AiLimitPeriod;
+};
+
+/** Where an allowance stands. */
+export type AiLimitState =
+  /** An admin switched AI off for it. */
+  | 'BLOCKED'
+  /** 80% or more is used. */
+  | 'NEAR'
+  /** There is room left. */
+  | 'OK'
+  /** It is used up: AI calls are refused until it starts again or more is given. */
+  | 'REACHED'
+  /** It has no ceiling. */
+  | 'UNLIMITED';
+
+/** The first screen of AI usage and limits. */
+export type AiLimitsOverview = {
+  __typename?: 'AiLimitsOverview';
+  blocked_calls: Scalars['Int']['output'];
+  calls: Scalars['Int']['output'];
+  /** mWeb, native, the portals, background work and other, each with its budget. */
+  channels: Array<AiLimitAllowance>;
+  /** Requests waiting for an answer. */
+  pending_requests: Scalars['Int']['output'];
+  /** People an admin switched AI off for. */
+  people_blocked: Scalars['Int']['output'];
+  /** People past 80% of their limit. */
+  people_near: Scalars['Int']['output'];
+  /** People whose limit is used up. */
+  people_reached: Scalars['Int']['output'];
+  /** People who used AI this period. */
+  people_total: Scalars['Int']['output'];
+  period_start: Scalars['String']['output'];
+  /** When every allowance starts again. */
+  resets_at: Scalars['String']['output'];
+  settings: AiLimitSettings;
+  subscription: AiSubscriptionTotals;
+  /** The five people who used most. */
+  top_people: Array<AiLimitAllowance>;
+  /** Models used this period that have no price: their tokens count, their dollars do not. */
+  unpriced_models: Array<Scalars['String']['output']>;
+  used_tokens: Scalars['Float']['output'];
+  used_usd: Scalars['Float']['output'];
+};
+
 export type AiLocationAreasInput = {
   city: Scalars['String']['input'];
   country: Scalars['String']['input'];
@@ -1293,6 +1546,65 @@ export type AiRichTextImproveInput = {
   html: Scalars['String']['input'];
 };
 
+export type AiSubscriptionBucket = {
+  __typename?: 'AiSubscriptionBucket';
+  calls: Scalars['Int']['output'];
+  estimated_tokens: Scalars['Float']['output'];
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** One person's use of one AI app of their own. */
+export type AiSubscriptionPerson = {
+  __typename?: 'AiSubscriptionPerson';
+  calls: Scalars['Int']['output'];
+  /** The AI app they connected, as it named itself, e.g. Claude. */
+  client_name: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  estimated_tokens: Scalars['Float']['output'];
+  failed_calls: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  last_at: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Different Duncit tools it used. */
+  tools_used: Scalars['Int']['output'];
+  user_id: Scalars['ID']['output'];
+};
+
+export type AiSubscriptionPoint = {
+  __typename?: 'AiSubscriptionPoint';
+  calls: Scalars['Int']['output'];
+  date: Scalars['String']['output'];
+  estimated_tokens: Scalars['Float']['output'];
+};
+
+/** AI work on people's own subscriptions over a range of days. */
+export type AiSubscriptionReport = {
+  __typename?: 'AiSubscriptionReport';
+  /** By area of Duncit the tools belong to. */
+  by_area: Array<AiSubscriptionBucket>;
+  by_client: Array<AiSubscriptionBucket>;
+  by_person: Array<AiSubscriptionPerson>;
+  calls: Scalars['Int']['output'];
+  /** What Duncit itself paid for AI calls made by the tools those apps ran. */
+  duncit_cost_usd: Scalars['Float']['output'];
+  estimated_tokens: Scalars['Float']['output'];
+  people: Scalars['Int']['output'];
+  range_days: Scalars['Int']['output'];
+  series: Array<AiSubscriptionPoint>;
+};
+
+/** AI work done on people's own AI subscriptions through MCP: no Duncit tokens, no limit. */
+export type AiSubscriptionTotals = {
+  __typename?: 'AiSubscriptionTotals';
+  calls: Scalars['Int']['output'];
+  /** What Duncit itself paid for AI calls made by the tools those apps ran. */
+  duncit_cost_usd: Scalars['Float']['output'];
+  /** Estimated size of what passed through Duncit's tools, about four characters a token. */
+  estimated_tokens: Scalars['Float']['output'];
+  people: Scalars['Int']['output'];
+};
+
 /**
  * What an AI translation run sends. MISSING: keys with no text in the language
  * yet. OUTDATED: those, plus keys whose text was written against default-language
@@ -1320,6 +1632,49 @@ export type AiTranslationPending = {
   __typename?: 'AiTranslationPending';
   keys: Scalars['Int']['output'];
   locale: Scalars['String']['output'];
+};
+
+export type AiUsagePoint = {
+  __typename?: 'AiUsagePoint';
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  date: Scalars['String']['output'];
+  total_tokens: Scalars['Float']['output'];
+};
+
+/** Who used AI, from which app, on which device and for what, over a range of days. */
+export type AiUsageReport = {
+  __typename?: 'AiUsageReport';
+  by_app: Array<AiUsageRow>;
+  by_channel: Array<AiUsageRow>;
+  by_device: Array<AiUsageRow>;
+  by_feature: Array<AiUsageRow>;
+  by_model: Array<AiUsageRow>;
+  by_person: Array<AiUsageRow>;
+  by_platform: Array<AiUsageRow>;
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  range_days: Scalars['Int']['output'];
+  /** One point per day, oldest first, with no gaps. */
+  series: Array<AiUsagePoint>;
+  skipped_calls: Scalars['Int']['output'];
+  total_tokens: Scalars['Float']['output'];
+};
+
+/** Usage rolled up by one thing: a person, an app, a device, a feature or a model. */
+export type AiUsageRow = {
+  __typename?: 'AiUsageRow';
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  /** A second line: the person's email, or the feature's area. */
+  detail: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  last_at: Scalars['String']['output'];
+  /** Empty when the row has no name (usage from before this was kept). */
+  name: Scalars['String']['output'];
+  /** Calls refused before they left: over a limit, or a feature that is off. */
+  skipped_calls: Scalars['Int']['output'];
+  total_tokens: Scalars['Float']['output'];
 };
 
 /**
@@ -22510,6 +22865,8 @@ export type Mutation = {
   acknowledgeHostRequest: HostRequest;
   /** Say that the deleted posts of a campaign have been seen. They stay marked as deleted; they are no longer counted as news. */
   acknowledgeSocialCampaignDeletions: SocialCampaignInsights;
+  /** Give one person, channel or app extra AI usage until the current period ends. */
+  addAiLimitExtra: AiLimitAllowance;
   /**
    * Add hand-picked people to a saved list, on top of its criteria. Adding
    * somebody already in the list is a no-op, and ids of closed accounts are
@@ -23199,6 +23556,8 @@ export type Mutation = {
    * leaves something the stale sweep can clean. SUPER_ADMIN only.
    */
   dbBackupUploadAuth: DbBackupUploadPass;
+  /** Approve or decline a request for more AI usage. Approving gives the room at once and emails the person. */
+  decideAiLimitRequest: AiLimitDecision;
   /** Approve or reject a proposed change. Permission is re-checked when it runs. */
   decideAskDuncitAction: AskDuncitAction;
   /** HR console: approve a change (it becomes the salary account on the HR record) or decline it with a reason. Never your own. */
@@ -24374,6 +24733,8 @@ export type Mutation = {
    */
   requestLoginOtp: PasswordResetRequestResult;
   requestMeeting: OnboardingMeeting;
+  /** Ask the admins for more AI usage. One request can wait at a time; the admins are emailed. */
+  requestMoreAiUsage: AiLimitRequest;
   /** Employee console: ask HR to pay your salary into a different account. Nothing changes until HR approves it. */
   requestMyBankChange: HrBankChangeRequest;
   /** Auth-required: verify the current password (when the account has one) and email a confirmation OTP. */
@@ -24466,6 +24827,8 @@ export type Mutation = {
   rescheduleSocialPosts: SocialBulkResult;
   /** Loyalty: send a member whichever of the offer's messages has not reached them. */
   resendCommissionOfferMessages: Scalars['Boolean']['output'];
+  /** Put one AI limit back to the default: its own limit, extra and block are removed. */
+  resetAiLimit: AiLimitAllowance;
   /** Restore a code prompt's shipped default body. */
   resetAiPrompt: AiPrompt;
   resetAskDuncitRolePolicy: AskDuncitSettings;
@@ -24826,6 +25189,10 @@ export type Mutation = {
   sendWhatsappCampaignTest: Scalars['Boolean']['output'];
   /** Switch one AI feature on or off. Audited in the table change log. */
   setAiFeatureEnabled: AiFeature;
+  /** Set the AI limit of one person, channel or app, in USD, in tokens or with no ceiling. Nobody but a Super Admin can change their own. */
+  setAiLimit: AiLimitAllowance;
+  /** Switch AI off, or back on, for one person, channel or app, whatever is left of their limit. */
+  setAiLimitBlocked: AiLimitAllowance;
   /** Switch off everything the signed-in person is allowed to switch off. */
   setAllMyMailPreferences: MailPreference;
   setAllMyWhatsappPreferences: WaPreference;
@@ -25507,6 +25874,8 @@ export type Mutation = {
   updateAccountDeletionSettings: AccountDeletionSettings;
   /** Marketing edits per-position per-day pricing. */
   updateAdPricing: AdPricing;
+  /** Change the AI usage limit rules: on or off, the period, the defaults, the features that are never stopped and who gets the emails. */
+  updateAiLimitSettings: AiLimitSettings;
   /** AI Portal: save the chip/dialog copy and the image-analysis prompt. */
   updateAiMonitoringSettings: AiMonitoringSettings;
   /** On a code prompt only the body, note and target model are applied — the rest belongs to the catalogue. */
@@ -25984,6 +26353,14 @@ export type MutationAcknowledgeHostRequestArgs = {
 
 export type MutationAcknowledgeSocialCampaignDeletionsArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationAddAiLimitExtraArgs = {
+  amount_usd: Scalars['Float']['input'];
+  key: Scalars['String']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  scope: AiLimitScope;
 };
 
 
@@ -27643,6 +28020,12 @@ export type MutationCrmVerifyEmailsBulkArgs = {
 
 export type MutationDbBackupUploadAuthArgs = {
   fileName: Scalars['String']['input'];
+};
+
+
+export type MutationDecideAiLimitRequestArgs = {
+  id: Scalars['ID']['input'];
+  input: AiLimitDecisionInput;
 };
 
 
@@ -30258,6 +30641,11 @@ export type MutationRequestMeetingArgs = {
 };
 
 
+export type MutationRequestMoreAiUsageArgs = {
+  input: AiLimitRequestInput;
+};
+
+
 export type MutationRequestMyBankChangeArgs = {
   input: BankChangeRequestInput;
 };
@@ -30376,6 +30764,12 @@ export type MutationRescheduleSocialPostsArgs = {
 
 export type MutationResendCommissionOfferMessagesArgs = {
   member_id: Scalars['ID']['input'];
+};
+
+
+export type MutationResetAiLimitArgs = {
+  key: Scalars['String']['input'];
+  scope: AiLimitScope;
 };
 
 
@@ -31198,6 +31592,19 @@ export type MutationSendWhatsappCampaignTestArgs = {
 export type MutationSetAiFeatureEnabledArgs = {
   enabled: Scalars['Boolean']['input'];
   key: Scalars['String']['input'];
+};
+
+
+export type MutationSetAiLimitArgs = {
+  input: AiLimitInput;
+};
+
+
+export type MutationSetAiLimitBlockedArgs = {
+  blocked: Scalars['Boolean']['input'];
+  key: Scalars['String']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  scope: AiLimitScope;
 };
 
 
@@ -32885,6 +33292,11 @@ export type MutationUpdateAdPricingArgs = {
 };
 
 
+export type MutationUpdateAiLimitSettingsArgs = {
+  input: AiLimitSettingsInput;
+};
+
+
 export type MutationUpdateAiMonitoringSettingsArgs = {
   input: UpdateAiMonitoringSettingsInput;
 };
@@ -34301,6 +34713,43 @@ export type MyAdminClubsFilter = {
   super_category_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
+/** The caller's own AI usage. */
+export type MyAiUsage = {
+  __typename?: 'MyAiUsage';
+  /** The part of limit_usd given for this period only. */
+  bonus_usd: Scalars['Float']['output'];
+  by_app: Array<AiUsageRow>;
+  by_device: Array<AiUsageRow>;
+  by_feature: Array<AiUsageRow>;
+  calls: Scalars['Int']['output'];
+  /** False when the next AI call would be refused. */
+  can_use: Scalars['Boolean']['output'];
+  /** Off: nothing is blocked whatever the figures say. */
+  enabled: Scalars['Boolean']['output'];
+  limit_tokens?: Maybe<Scalars['Float']['output']>;
+  limit_usd?: Maybe<Scalars['Float']['output']>;
+  pending_request?: Maybe<AiLimitRequest>;
+  percent: Scalars['Float']['output'];
+  period: AiLimitPeriod;
+  period_start: Scalars['String']['output'];
+  range_days: Scalars['Int']['output'];
+  /** Their latest requests, newest first. */
+  requests: Array<AiLimitRequest>;
+  /** When the allowance starts again. */
+  resets_at: Scalars['String']['output'];
+  series: Array<AiUsagePoint>;
+  state: AiLimitState;
+  /** Whose allowance would refuse it; null when none. */
+  stopped_by?: Maybe<AiLimitScope>;
+  /** The channel or app whose budget is used up; empty when it is the caller's own limit. */
+  stopped_name: Scalars['String']['output'];
+  /** Calls their own AI apps made through MCP this period. These use no Duncit tokens. */
+  subscription_calls: Scalars['Int']['output'];
+  subscription_estimated_tokens: Scalars['Float']['output'];
+  used_tokens: Scalars['Float']['output'];
+  used_usd: Scalars['Float']['output'];
+};
+
 export type MyBankAccount = {
   __typename?: 'MyBankAccount';
   /** False while a change waits, or once your employment has ended. */
@@ -35405,12 +35854,20 @@ export type OpenAiUsageDashboard = {
  */
 export type OpenAiUsageLog = {
   __typename?: 'OpenAiUsageLog';
+  /** The app or console key, e.g. crm, mweb, native, mcp-apps (a person's own AI app). */
+  app: Scalars['String']['output'];
+  /** That app's name, e.g. CRM. */
+  app_name: Scalars['String']['output'];
+  /** Where the call came from: MWEB, NATIVE, PORTAL, SYSTEM (background work) or OTHER. Empty on rows from before this was kept. */
+  channel: Scalars['String']['output'];
   completion_tokens: Scalars['Int']['output'];
   /** USD, priced at the rate card in force when the call was made. */
   cost_usd: Scalars['Float']['output'];
   created_at: Scalars['String']['output'];
   /** Context for this one call (entity, template key, lead id …). */
   detail: Scalars['String']['output'];
+  /** The device in words, e.g. Chrome on Windows. */
+  device: Scalars['String']['output'];
   duration_ms: Scalars['Int']['output'];
   error_message: Scalars['String']['output'];
   http_status: Scalars['Int']['output'];
@@ -35418,6 +35875,8 @@ export type OpenAiUsageLog = {
   model: Scalars['String']['output'];
   /** Owning area — Moderation, CRM, Admin Tools … */
   module: Scalars['String']['output'];
+  /** ANDROID, IOS or WEB; empty for background work. */
+  platform: Scalars['String']['output'];
   /** False when the model had no rate — the cost on this row is a floor, not a fact. */
   priced: Scalars['Boolean']['output'];
   prompt_tokens: Scalars['Int']['output'];
@@ -35429,7 +35888,10 @@ export type OpenAiUsageLog = {
   task: Scalars['String']['output'];
   task_label: Scalars['String']['output'];
   total_tokens: Scalars['Int']['output'];
+  /** The account the call counts against; null for background work. */
   user_id?: Maybe<Scalars['String']['output']>;
+  /** That account's name, empty when there is none. */
+  user_name: Scalars['String']['output'];
 };
 
 export type OpenAiUsageLogTablePage = {
@@ -42078,6 +42540,20 @@ export type Query = {
   aiFeaturesDashboard: AiFeaturesDashboard;
   /** Prompt counts, drift from the code defaults, and the usage of the features each prompt serves. */
   aiLibraryDashboard: AiLibraryDashboard;
+  /** One person's, channel's or app's AI allowance right now. */
+  aiLimitAllowance: AiLimitAllowance;
+  /** Find an active account to set an AI limit for, by name or email. Ten matches at most; type two letters or more. */
+  aiLimitFindPeople: Array<AiLimitPerson>;
+  /** Everybody who used AI this period or has a limit of their own, with what they used. Sort by percent or used_usd; filter by state. */
+  aiLimitPeopleTable: AiLimitAllowancePage;
+  /** The AI budgets of mWeb, native, the portals and every single app, with this period's usage. */
+  aiLimitPlaces: AiLimitPlaces;
+  /** Requests for more AI usage, newest first. Filter by status PENDING for the ones waiting. */
+  aiLimitRequestsTable: AiLimitRequestPage;
+  /** The rules every AI usage limit is computed from. */
+  aiLimitSettings: AiLimitSettings;
+  /** AI usage and limits at a glance: the budgets, who is near or over, what waits for an answer, and what ran on people's own subscriptions. */
+  aiLimitsOverview: AiLimitsOverview;
   /** Chip/dialog copy for any upload surface. Public — it is copy, and an upload field must never wait on a session to render its own safety notice. */
   aiMonitoringConfig: AiMonitoringConfig;
   /** AI Portal: full monitoring history (server-side table). */
@@ -42090,8 +42566,12 @@ export type Query = {
   aiPromptAnalytics: AiPromptAnalytics;
   aiPromptDetail?: Maybe<AiPromptDetail>;
   aiPrompts: Array<AiPrompt>;
+  /** AI work people did on their own AI subscriptions (Claude, ChatGPT …) through MCP. It uses no Duncit tokens and no limit applies. */
+  aiSubscriptionReport: AiSubscriptionReport;
   /** How many keys an AI translation would send right now, per language. */
   aiTranslationPending: Array<AiTranslationPending>;
+  /** AI usage history by person, app, device, feature and model, with a day-by-day series. */
+  aiUsageReport: AiUsageReport;
   /** The API campaigns AiSensy has for this project. */
   aisensyCampaigns: Array<AisensyCampaign>;
   /** Whether the Tech portal holds the AiSensy Project credentials that read campaigns and templates. */
@@ -43337,6 +43817,8 @@ export type Query = {
   myAdminClubsTable: ClubAdminClubInfoTablePage;
   /** The signed-in advertiser's dashboard KPIs (Ads portal home). */
   myAdsDashboard: AdsDashboard;
+  /** Your own AI usage: what is left, when it starts again, what it went on, and your requests for more. */
+  myAiUsage: MyAiUsage;
   myApiKeys: Array<ApiKey>;
   myApiKeysTable: ApiKeyTablePage;
   /** Per-role counts of Auto Pods waiting on the caller — drives role-switch landing. */
@@ -45050,6 +45532,27 @@ export type QueryAiLibraryDashboardArgs = {
 };
 
 
+export type QueryAiLimitAllowanceArgs = {
+  key: Scalars['String']['input'];
+  scope: AiLimitScope;
+};
+
+
+export type QueryAiLimitFindPeopleArgs = {
+  search: Scalars['String']['input'];
+};
+
+
+export type QueryAiLimitPeopleTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryAiLimitRequestsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryAiMonitoringLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -45081,8 +45584,21 @@ export type QueryAiPromptsArgs = {
 };
 
 
+export type QueryAiSubscriptionReportArgs = {
+  range_days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type QueryAiTranslationPendingArgs = {
   input: AiTranslationInput;
+};
+
+
+export type QueryAiUsageReportArgs = {
+  app?: InputMaybe<Scalars['String']['input']>;
+  channel?: InputMaybe<Scalars['String']['input']>;
+  range_days?: InputMaybe<Scalars['Int']['input']>;
+  user_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -47717,6 +48233,11 @@ export type QueryMyAdminClubsPageArgs = {
 
 export type QueryMyAdminClubsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryMyAiUsageArgs = {
+  range_days?: InputMaybe<Scalars['Int']['input']>;
 };
 
 

@@ -181,6 +181,15 @@ function outcomeFromResponse(res: OpenAiChatResult): ScanOutcome {
       error: res.message,
     };
   }
+  // The AI limit is used up and this scan was not left exempt: a setting too.
+  if (!res.ok && res.code === 'LIMIT_REACHED') {
+    return {
+      risk: 'PENDING',
+      status: 'SKIPPED',
+      summary: 'AI review did not run — the AI usage limit is used up.',
+      error: res.message,
+    };
+  }
   if (!res.ok) {
     return {
       risk: 'PENDING',

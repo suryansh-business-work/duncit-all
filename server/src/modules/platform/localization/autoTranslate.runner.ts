@@ -122,7 +122,7 @@ export async function translateBatch(input: Readonly<BatchInput>): Promise<Batch
 
   if (!res.ok) {
     // No key, or switched off in AI Features: every later batch would refuse too.
-    const fatal = res.code === "NOT_CONFIGURED" || res.code === "DISABLED";
+    const fatal = res.code === "NOT_CONFIGURED" || res.code === "DISABLED" || res.code === "LIMIT_REACHED";
     return { ok: false, fatal, message: res.message };
   }
 

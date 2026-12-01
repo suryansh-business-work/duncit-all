@@ -47,6 +47,15 @@ describe('planFromMessage — refused calls', () => {
     expect(error.message).toContain('switched off in the AI portal');
   });
 
+  it('raises AI_LIMIT_REACHED, in the words written for the person, when the AI limit is used up', async () => {
+    refused('LIMIT_REACHED', 'Your AI usage limit of $5 is used up.');
+
+    const error = await codeOf(planFromMessage('make 3 pods', [], 'u-1'));
+
+    expect(error.extensions?.code).toBe('AI_LIMIT_REACHED');
+    expect(error.message).toBe('Your AI usage limit of $5 is used up.');
+  });
+
   it('raises AI_NOT_CONFIGURED when no key is set', async () => {
     refused('NOT_CONFIGURED', 'no key');
 

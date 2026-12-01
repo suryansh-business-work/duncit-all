@@ -24,6 +24,7 @@ import { seedRateLimitDefaults } from '@modules/platform/rateLimit/rateLimit.see
 import { startRateLimitCleanupScheduler } from '@modules/platform/rateLimit/rateLimit.scheduler';
 import { startRateLimitFlush } from '@modules/platform/rateLimit/rateLimit.enforcer';
 import { rateLimitMiddleware, rateLimitPlugin } from '@modules/platform/rateLimit/rateLimit.guard';
+import { aiLimitPlugin } from '@modules/ai/aiLimits/aiLimits.plugin';
 import { graphqlMonitorPlugin } from '@modules/platform/graphqlMonitor/graphqlMonitor.plugin';
 import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/graphqlMonitor.flusher';
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
@@ -1041,6 +1042,8 @@ async function bootstrap() {
       graphqlMonitorPlugin,
       // Before the cache: a refused request must not be answered from Redis.
       rateLimitPlugin,
+      // Says on the response that an AI limit stopped something, for the app to explain.
+      aiLimitPlugin,
       redisResponseCachePlugin,
     ],
   });

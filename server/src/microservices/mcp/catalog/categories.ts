@@ -244,6 +244,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   openAiUsageTypeDefs: 'ai',
   openAiModelTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
+  aiLimitsTypeDefs: 'ai',
   aiOverviewTypeDefs: 'ai',
   aiMonitoringTypeDefs: 'ai',
   automationTypeDefs: 'ai',

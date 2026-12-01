@@ -185,6 +185,7 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
   completePodSettlement: 'the pod’s own host settles their pod (assertPodActor); an admin must administer its city',
   publishPublicPage: 'a venue or host publishes its own public page (resolved through the caller)',
   submitSurveyResponse: 'answering a survey they were sent',
+  requestMoreAiUsage: 'a person asks the admins for more AI usage for themselves; one open request each, and only an AI manager answers it',
   agentChat: 'the staff Agent answers anyone signed in; it only carries out what the caller’s roles allow',
   askBotChat: 'the in-app help bot',
   ...allow(

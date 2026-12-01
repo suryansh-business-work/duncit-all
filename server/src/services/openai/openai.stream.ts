@@ -1,8 +1,9 @@
 import { describeFetchFailure } from '@utils/outboundFetch';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
+import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import { openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { estimateTokens } from '@services/ai/token-estimate';
-import { record, resolveConfig, type OpenAiFailureCode, type OpenAiMessage } from './openai.client';
+import { isRefusal, record, resolveConfig, type OpenAiFailureCode, type OpenAiMessage } from './openai.client';
 import { applyResponsesEvent, type WireMessage, type WireTool } from './openai.responses';
 import { applyEvent, emptyAccumulator, splitSseEvents, type StreamedToolCall, type StreamUsage } from './openai.sse';
 import { buildCall, postCall, type WireCall } from './openai.wire';
@@ -89,11 +90,13 @@ export async function openaiChatStream(req: StreamChatRequest): Promise<StreamCh
   const base = (provider === 'OpenAI' && req.credentials?.base) || config.base;
   const recordReq = { task: req.task, messages: previewMessages(req.messages), detail: req.detail, user_id: req.user_id };
   const fail = (code: OpenAiFailureCode | 'ABORTED', status: number, message: string): StreamChatResult => {
-    record({ req: recordReq, model, status: code === 'DISABLED' || code === 'NOT_CONFIGURED' ? 'SKIPPED' : 'FAILED', httpStatus: status, error: message, startedAt });
+    record({ req: recordReq, model, status: isRefusal(code) ? 'SKIPPED' : 'FAILED', httpStatus: status, error: message, startedAt });
     return { ok: false, code, status, message, model };
   };
 
   if (!(await isAiFeatureEnabled(req.task))) return fail('DISABLED', 0, 'This AI feature is switched off in the AI portal (AI Features).');
+  const limit = await aiLimitRefusal(req);
+  if (limit) return fail('LIMIT_REACHED', 0, limit.message);
   if (provider === 'Anthropic') return fail('UPSTREAM', 0, 'Streaming tool calls need an OpenAI or Gemini model.');
   if (!apiKey) return fail('NOT_CONFIGURED', 0, `${provider} is not configured. Set the ${provider.toUpperCase()} API key in the Tech portal.`);
 

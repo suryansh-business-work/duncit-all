@@ -64,7 +64,7 @@ export function audioOf(req: Pick<Request, 'body' | 'get'>): { buffer: Buffer; m
   return { buffer: Buffer.from(body.audio_base64, 'base64'), mime };
 }
 
-const STATUS: Record<string, number> = { DISABLED: 403, NOT_CONFIGURED: 503, TOO_LARGE: 413, EMPTY: 422, UPSTREAM: 502 };
+const STATUS: Record<string, number> = { DISABLED: 403, LIMIT_REACHED: 403, NOT_CONFIGURED: 503, TOO_LARGE: 413, EMPTY: 422, UPSTREAM: 502 };
 
 export function buildAskDuncitVoiceRouter(): Router {
   const router = Router();

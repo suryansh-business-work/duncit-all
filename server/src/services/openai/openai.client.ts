@@ -5,6 +5,7 @@ import { SEED_DEFAULTS, type OpenAiModelKind } from '@modules/ai/openaiModels/op
 import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
+import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import { claudeMessages, isClaudeModel } from '@services/anthropic/anthropic.client';
 import { buildCall, postCall, readAnswer, type OpenAiUsagePayload } from './openai.wire';
 
@@ -62,8 +63,14 @@ export interface OpenAiChatRequest {
   credentials?: { apiKey: string; base: string } | null;
 }
 
-/** `DISABLED` — the feature (task) is switched off in AI portal > AI Features. */
-export type OpenAiFailureCode = 'NOT_CONFIGURED' | 'DISABLED' | 'NETWORK' | 'UPSTREAM' | 'EMPTY';
+/**
+ * `DISABLED` — the feature (task) is switched off in AI portal > AI Features.
+ * `LIMIT_REACHED` — the person's, the channel's or the app's AI allowance is used up (AI portal > Usage & Limits).
+ */
+export type OpenAiFailureCode = 'NOT_CONFIGURED' | 'DISABLED' | 'LIMIT_REACHED' | 'NETWORK' | 'UPSTREAM' | 'EMPTY';
+
+/** Refused here, before anything was sent: a skipped call, not a failed one. */
+export const isRefusal = (code: string): boolean => code === 'DISABLED' || code === 'NOT_CONFIGURED' || code === 'LIMIT_REACHED';
 
 /** What the call burned, in OpenAI's names whichever provider answered; zeros when the provider sent none. */
 export interface OpenAiUsage {
@@ -231,6 +238,12 @@ export async function openaiChat(req: OpenAiChatRequest): Promise<OpenAiChatResu
     const message = 'This AI feature is switched off in the AI portal (AI Features).';
     record({ req, model, status: 'SKIPPED', httpStatus: 0, error: message, startedAt });
     return { ok: false, code: 'DISABLED', status: 0, message, model };
+  }
+
+  const limit = await aiLimitRefusal(req);
+  if (limit) {
+    record({ req, model, status: 'SKIPPED', httpStatus: 0, error: limit.message, startedAt });
+    return { ok: false, code: 'LIMIT_REACHED', status: 0, message: limit.message, model };
   }
 
   if (!apiKey) {

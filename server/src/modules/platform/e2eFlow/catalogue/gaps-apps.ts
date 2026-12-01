@@ -1376,6 +1376,25 @@ export const APP_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'App: AI usage',
+    description:
+      'Menu > AI usage (/account/ai-usage, native AiUsageScreen): the member\'s own AI limit and what they used, read with myAiUsage, and a request for more (requestMoreAiUsage). The same page is Profile > AI usage in every portal and More > AI usage in the CRM app.',
+    sub_flows: [
+      {
+        name: 'Read your AI usage and ask for more',
+        description: 'The answer is always the caller\'s own; signed out is refused.',
+        steps: [
+          ['Open Menu > AI usage', '"$x of $5 used this month", a bar, what is left, tokens, AI requests and the day it starts again'],
+          ['Use an AI feature and open the page again', 'The feature, the app and the device appear under "What you used it for", "Where you used it" and "On which device"'],
+          ['Press "Request more usage", leave the reason empty and send', 'The form says "Use at least 10 characters."'],
+          ['Enter a reason and send', '"Your request was sent to the admins."; the page shows it as waiting'],
+          ['Make the read fail (offline) and open the page', '"Your AI usage could not be loaded." with Try again'],
+          ['Call myAiUsage without a session', 'The server answers UNAUTHENTICATED'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'App: Privacy and Tracking Consent',
     description:
       'Profile Settings > Privacy & data (/account/privacy, native PrivacyScreen): the optional tracking choices (Analytics, Marketing attribution) recorded on the device and on the server through setMyTrackingConsent, and "Download my data" — the GDPR export built by myDataExport from records where the member is the subject, with credentials stripped.',

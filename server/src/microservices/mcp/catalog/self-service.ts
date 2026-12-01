@@ -43,6 +43,8 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   // Venues (as a guest)
   'myRentalBookings',
   'myVenueFoodOrders',
+  // AI (their own usage and limit)
+  'myAiUsage',
   // Pod shop (as a buyer)
   'myProductOrders',
   'myPodShopReturns',

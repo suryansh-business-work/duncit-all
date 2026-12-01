@@ -82,6 +82,15 @@ const CONFIRM_FIELDS = new Set([
   'setOpenAiDefaultModel',
   'setOpenAiModelEnabled',
   'setOpenAiModelEffort',
+  // AI usage limits: who may spend Duncit's AI money and how much, whose AI is
+  // switched off, and asking the admins for more (it emails all of them).
+  'updateAiLimitSettings',
+  'setAiLimit',
+  'addAiLimitExtra',
+  'setAiLimitBlocked',
+  'resetAiLimit',
+  'decideAiLimitRequest',
+  'requestMoreAiUsage',
   // Mobile applications: these send an app to a store, or change who gets what is
   // already there. The confirmation says a person checked the store themselves.
   'pushAppBuildToPlayStore',

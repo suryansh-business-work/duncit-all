@@ -17,6 +17,7 @@ import { MOVE_LEADS_RULE } from '../tools/crm/lead-move.tools';
 import { POD_MONEY_RULE, podMoneySplitTool } from '../tools/pods/pod-money.tools';
 import { SOCIAL_MEDIA_RULE } from '../tools/marketing/social-media.shared';
 import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
+import { AI_LIMITS_RULE, MY_AI_USAGE_RULE } from './ai-limits';
 import { CAMPAIGNS_RULE, LEAD_CAMPAIGNS_RULE, USER_CAMPAIGNS_RULE } from './campaign-rules';
 import { findPrompt, MCP_PROMPTS } from './prompts';
 
@@ -167,6 +168,8 @@ const RULES: readonly ConnectorRule[] = [
   { rule: HOST_OFFERS_RULE, endpoints: [GATEWAY_ENDPOINT, ...HOSTING_ENDPOINTS] },
   { rule: OPENAI_MODELS_RULE, endpoints: [GATEWAY_ENDPOINT, ...OPENAI_MODEL_ENDPOINTS] },
   { rule: INTEL_MODELS_RULE, endpoints: [GATEWAY_ENDPOINT, 'intel'] },
+  { rule: AI_LIMITS_RULE, endpoints: [GATEWAY_ENDPOINT, 'ai'] },
+  { rule: MY_AI_USAGE_RULE, endpoints: ['app'] },
   { rule: POD_PAGE_RULE, endpoints: POD_PAGE_LISTING },
 ];
 

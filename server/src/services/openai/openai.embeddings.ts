@@ -1,7 +1,8 @@
 import { describeFetchFailure } from '@utils/outboundFetch';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
+import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import type { OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
-import { readError, record, resolveConfig, type OpenAiFailureCode } from './openai.client';
+import { isRefusal, readError, record, resolveConfig, type OpenAiFailureCode } from './openai.client';
 
 /**
  * Embeddings through the ONE OpenAI funnel: same credentials (or a named Tech
@@ -34,11 +35,13 @@ export async function openaiEmbed(req: EmbedRequest): Promise<EmbedResult> {
   const base = req.credentials?.base || config.base;
   const recordReq = { task: req.task, messages: [{ role: 'user' as const, content: `${req.inputs.length} text(s) to embed` }], detail: req.detail, user_id: req.user_id };
   const fail = (code: OpenAiFailureCode, status: number, message: string): EmbedResult => {
-    record({ req: recordReq, model: req.model, status: code === 'DISABLED' || code === 'NOT_CONFIGURED' ? 'SKIPPED' : 'FAILED', httpStatus: status, error: message, startedAt });
+    record({ req: recordReq, model: req.model, status: isRefusal(code) ? 'SKIPPED' : 'FAILED', httpStatus: status, error: message, startedAt });
     return { ok: false, code, status, message };
   };
   if (req.inputs.length === 0) return { ok: true, vectors: [], tokens: 0, model: req.model };
   if (!(await isAiFeatureEnabled(req.task))) return fail('DISABLED', 0, 'This AI feature is switched off in the AI portal (AI Features).');
+  const limit = await aiLimitRefusal(req);
+  if (limit) return fail('LIMIT_REACHED', 0, limit.message);
   if (config.provider !== 'OpenAI') return fail('UPSTREAM', 0, 'Embeddings need an OpenAI model.');
   if (!apiKey) return fail('NOT_CONFIGURED', 0, 'OpenAI is not configured. Set the OpenAI API key in the Tech portal.');
 

@@ -174,6 +174,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:leadSurvey',
       'QUERY:socialChatHistory',
       'QUERY:socialChatHistoryThread',
+      // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
+      'QUERY:myAiUsage',
+      'MUTATION:requestMoreAiUsage',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
       'QUERY:locations',
       'MUTATION:getImagekitAuth',
@@ -546,6 +549,7 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
       ['a gift card’s code is the card’s value', ['MUTATION:redeemGiftCard', 'MUTATION:redeemPhysicalGiftCard', 'QUERY:giftCardByCode']],
       ['identity documents are the person’s to send', ['MUTATION:submitAddressVerification', 'MUTATION:submitVerification']],
       ['leaving Duncit is asked for in the app', ['MUTATION:submitAccountDeletionRequest']],
+      ['asking the admins for more AI usage is the person’s own choice', ['MUTATION:requestMoreAiUsage']],
       [
         'the assistant’s own chat with the member',
         [

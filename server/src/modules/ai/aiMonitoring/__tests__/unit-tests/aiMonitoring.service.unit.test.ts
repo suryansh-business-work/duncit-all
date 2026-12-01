@@ -170,6 +170,18 @@ describe('reviewImageWithAi', () => {
     expect(log.error).toBe('switched off');
   });
 
+  it('marks a scan stopped by a used-up AI limit SKIPPED, and says it was the limit', async () => {
+    mockOpenaiChat.mockResolvedValue({ ok: false, code: 'LIMIT_REACHED', status: 0, message: 'limit used up', model: 'gpt-4o' });
+    const log = makeLog();
+
+    await reviewImageWithAi(log);
+
+    expect(log.status).toBe('SKIPPED');
+    expect(log.risk).toBe('PENDING');
+    expect(log.summary).toContain('AI usage limit');
+    expect(log.error).toBe('limit used up');
+  });
+
   it('marks an upstream outage FAILED and keeps the reason', async () => {
     mockOpenaiChat.mockResolvedValue({
       ok: false,

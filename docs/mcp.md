@@ -106,6 +106,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, shows how many that reaches, and publishes (which emails and messages them) only after your yes |
 | `commission_offer_report` | What a commission offer (or all of them) has done: who used it, what Duncit did not earn and which messages failed |
 | `review_openai_models` | Reviews the OpenAI models Duncit runs on: defaults, prices, closing dates; changes one thing at a time after your yes |
+| `review_ai_usage` | Who uses Duncit's AI, what it costs, who is near or over a limit, what ran on people's own subscriptions, and what to answer; changes one thing at a time after your yes |
 | `mobile_apps_status` | Where Duncit and Duncit CRM stand: what is out, what can go out, what stops the rest |
 | `release_mobile_app` | Sends a build to testing or production, after you read its release check and say yes |
 | `handle_store_rejection` | Goes through store rejections and prepares the next submission |

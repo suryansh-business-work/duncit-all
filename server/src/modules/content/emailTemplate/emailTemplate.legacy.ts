@@ -280,6 +280,11 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'club-admin-host-performance-alert',
   // The Venue Kit interest form's email code, first shipped 2026-11-22.
   'venue-kit-otp',
+  // AI usage limits (reached, requested, decided), first shipped 2026-12-01.
+  'ai-limit-reached',
+  'ai-limit-reached-admin',
+  'ai-limit-requested',
+  'ai-limit-decided',
   // CRM manual-log @mention notice, first shipped 2026-11-22.
   'crm-log-mention',
   // Rented items (booked, called off, returned, refund delayed) and the

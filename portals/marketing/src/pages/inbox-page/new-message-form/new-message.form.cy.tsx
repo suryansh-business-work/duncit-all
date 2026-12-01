@@ -163,3 +163,33 @@ describe('NewMessageDialog', () => {
     expect(dialogsMock.notify).not.toHaveBeenCalled();
   });
 });
+
+describe('a new message with something left blank', () => {
+  const renderForm = () => {
+    const onSubmit = vi.fn(async () => true);
+    renderWithProviders(<NewMessageForm accounts={ACCOUNTS} busy={false} serverError={null} onSubmit={onSubmit} onCancel={vi.fn()} />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'To' }), { target: { value: ' @asha ' } });
+    return onSubmit;
+  };
+  const write = (value: string) => {
+    fireEvent.change(screen.getByRole('textbox', { name: /Message/i }), { target: { value } });
+    fireEvent.click(screen.getByTestId('new-message-send'));
+  };
+
+  it('is asked for what is missing, and goes out filled in', async () => {
+    const onSubmit = renderForm();
+    write('On [day]');
+    expect(await screen.findByTestId('blanks-dialog')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole('textbox', { name: /day/ }), { target: { value: 'Sunday' } });
+    fireEvent.click(screen.getByTestId('blanks-submit'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ account_id: 'ig', recipient: '@asha', text: 'On Sunday' }));
+  });
+
+  it('goes as written only when the sender says the brackets are meant', async () => {
+    const onSubmit = renderForm();
+    write('[Duncit] Hi');
+    fireEvent.click(await screen.findByRole('button', { name: 'Send as written' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ account_id: 'ig', recipient: '@asha', text: '[Duncit] Hi', allow_placeholders: true }));
+  });
+});

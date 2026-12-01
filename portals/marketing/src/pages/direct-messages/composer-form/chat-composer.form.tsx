@@ -8,15 +8,18 @@ import SendIcon from '@mui/icons-material/Send';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
+import { BlanksDialog } from '../blanks-form';
 import { LocationDialog } from '../location-form';
+import { ReplyOptionsDialog } from '../reply-options-form';
 import AttachButton from './AttachButton';
 import EmojiPicker from './EmojiPicker';
 import Pending from './Pending';
 import { blankComposer, chatComposerSchema, composerInput, type ChatComposerFormProps, type ChatComposerValues } from './chat-composer.types';
 import { useAttachment } from './useAttachment';
+import { useComposerDialogs } from './useComposerDialogs';
 
-/** The message box: words, emoji, one file and a place, or the AI's draft to edit. Enter sends; Shift+Enter is a new line. */
-export default function ChatComposerForm({ max, rules, busy, suggesting, onSuggest, onSend }: Readonly<ChatComposerFormProps>) {
+/** The message box: words, emoji, one file and a place, or the AI's draft to edit. Enter sends; Shift+Enter is a new line. Nothing left blank goes out unasked. */
+export default function ChatComposerForm({ max, rules, busy, suggesting, detected, onSuggest, onSend }: Readonly<ChatComposerFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => chatComposerSchema(t, max), [t, max]);
   const { control, handleSubmit, reset, setValue, getValues } = useForm<ChatComposerValues>({ defaultValues: blankComposer(), resolver: zodResolver(schema) });
@@ -24,18 +27,20 @@ export default function ChatComposerForm({ max, rules, busy, suggesting, onSugge
   const [attachment, location] = useWatch({ control, name: ['attachment', 'location'] });
   const file = useAttachment(rules, (ready) => setValue('attachment', ready, { shouldValidate: true }));
 
-  const send = handleSubmit(async (values) => {
-    if (await onSend(composerInput(values))) reset(blankComposer());
+  const dialogs = useComposerDialogs({
+    onSuggest,
+    place: (text) => setValue('text', text, { shouldValidate: true }),
+    deliver: async (text, asWritten) => {
+      const content = composerInput({ ...getValues(), text });
+      if (await onSend(asWritten ? { ...content, allow_placeholders: true } : content)) reset(blankComposer());
+    },
   });
+  const send = handleSubmit(({ text }) => dialogs.send(text));
   const onKeyDown = (event: KeyboardEvent) => {
     // While an input method is composing, Enter picks the word, it does not send.
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing || busy || file.uploading) return;
     event.preventDefault();
     send().catch(() => undefined);
-  };
-  const suggest = async () => {
-    const draft = await onSuggest();
-    if (draft) setValue('text', draft, { shouldValidate: true });
   };
 
   return (
@@ -61,7 +66,7 @@ export default function ChatComposerForm({ max, rules, busy, suggesting, onSugge
           <Typography variant="caption" color="text.secondary" sx={{ flex: 1 }}>
             {t('marketing.chats.linksTracked')}
           </Typography>
-          <DuncitButton variant="outlined" startIcon={<AutoAwesomeIcon />} onClick={suggest} loading={suggesting} data-testid="chat-suggest">
+          <DuncitButton variant="outlined" startIcon={<AutoAwesomeIcon />} onClick={dialogs.ask} loading={suggesting} data-testid="chat-suggest">
             {t('marketing.inbox.suggest')}
           </DuncitButton>
           <DuncitButton type="submit" variant="contained" startIcon={<SendIcon />} loading={busy} disabled={file.uploading} data-testid="chat-send">
@@ -69,6 +74,8 @@ export default function ChatComposerForm({ max, rules, busy, suggesting, onSugge
           </DuncitButton>
         </Stack>
       </Stack>
+      {dialogs.asking && <ReplyOptionsDialog purpose="SUGGEST" detected={detected} busy={suggesting} {...dialogs.asking} />}
+      {dialogs.dialog && <BlanksDialog max={max} {...dialogs.dialog} />}
       {placing && (
         <LocationDialog
           onCancel={() => setPlacing(false)}

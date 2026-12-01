@@ -165,8 +165,8 @@ export const SUGGEST_SOCIAL_REPLY = gql`
 `;
 
 export const REPLY_TO_SOCIAL_COMMENT = gql`
-  mutation ReplyToSocialComment($id: ID!, $text: String!) {
-    replyToSocialComment(id: $id, text: $text) {
+  mutation ReplyToSocialComment($id: ID!, $text: String!, $allow_placeholders: Boolean) {
+    replyToSocialComment(id: $id, text: $text, allow_placeholders: $allow_placeholders) {
       ...InboxCommentFields
     }
   }

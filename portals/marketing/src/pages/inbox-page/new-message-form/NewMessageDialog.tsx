@@ -7,7 +7,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { SEND_NEW_SOCIAL_MESSAGE, type SocialConversationThread } from '../dm.queries';
 import type { InboxAccount } from '../queries';
 import NewMessageForm from './new-message.form';
-import { messagingAccounts, type NewMessageFormValues } from './new-message.types';
+import { messagingAccounts, type NewMessageFormProps } from './new-message.types';
 
 interface Props {
   /** Every connected account; only those that can message are offered. */
@@ -25,7 +25,7 @@ export default function NewMessageDialog({ accounts, onClose, onSent }: Readonly
   const [error, setError] = useState<string | null>(null);
   const [send, { loading }] = useMutation<{ sendNewSocialMessage: SocialConversationThread }>(SEND_NEW_SOCIAL_MESSAGE);
 
-  const submit = async (input: NewMessageFormValues): Promise<boolean> => {
+  const submit: NewMessageFormProps['onSubmit'] = async (input) => {
     setError(null);
     try {
       const { data } = await send({ variables: { input } });

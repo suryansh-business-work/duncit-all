@@ -19,7 +19,7 @@ const fileOf = (name: string, type: string, size = 10) => {
 };
 
 const renderForm = (over: Partial<ChatComposerFormProps> = {}) => {
-  const props: ChatComposerFormProps = { max: 10, rules: RULES, busy: false, suggesting: false, onSuggest: vi.fn(async () => null), onSend: vi.fn(async () => true), ...over };
+  const props: ChatComposerFormProps = { max: 10, rules: RULES, busy: false, suggesting: false, detected: null, onSuggest: vi.fn(async () => null), onSend: vi.fn(async () => true), ...over };
   renderWithProviders(<ChatComposerForm {...props} />);
   return props;
 };
@@ -168,16 +168,83 @@ describe('ChatComposerForm', () => {
     await waitFor(() => expect(screen.queryByTestId('chat-location-dialog')).not.toBeInTheDocument());
   });
 
-  it('fills the box with the AI’s draft, and leaves it when there is none', async () => {
-    const onSuggest = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce('Yes!');
-    renderForm({ onSuggest });
+  const askAi = () => {
+    fireEvent.click(screen.getByTestId('chat-suggest'));
+    fireEvent.click(screen.getByTestId('reply-options-submit'));
+  };
+
+  it('asks how before it asks the AI, and fills the box with the draft', async () => {
+    const { onSuggest } = renderForm({ detected: 'HINGLISH', onSuggest: vi.fn(async () => 'Yes!') });
     fireEvent.change(box(), { target: { value: 'Mine' } });
     fireEvent.click(screen.getByTestId('chat-suggest'));
-    await waitFor(() => expect(onSuggest).toHaveBeenCalledTimes(1));
-    expect(box()).toHaveValue('Mine');
-    await waitFor(() => expect(screen.getByTestId('chat-suggest')).toBeEnabled());
-    fireEvent.click(screen.getByTestId('chat-suggest'));
+    expect(onSuggest).not.toHaveBeenCalled();
+    expect(screen.getByRole('combobox', { name: /Language/ })).toHaveTextContent('Auto-detect (Hinglish)');
+    fireEvent.click(screen.getByRole('radio', { name: /My prompt/ }));
+    fireEvent.change(screen.getByRole('textbox', { name: /Prompt/ }), { target: { value: 'Invite them' } });
+    fireEvent.click(screen.getByTestId('reply-options-submit'));
     await waitFor(() => expect(box()).toHaveValue('Yes!'));
+    expect(onSuggest).toHaveBeenCalledWith({ basis: 'PROMPT', prompt: 'Invite them', language: 'AUTO' });
+    await waitFor(() => expect(screen.queryByTestId('reply-options-dialog')).not.toBeInTheDocument());
+    // Asked again, it starts from what was chosen last.
+    fireEvent.click(screen.getByTestId('chat-suggest'));
+    expect(screen.getByRole('textbox', { name: /Prompt/ })).toHaveValue('Invite them');
+  });
+
+  it('leaves the box, and the options open, when there is no draft', async () => {
+    const onSuggest = vi.fn(async () => null);
+    renderForm({ onSuggest });
+    fireEvent.change(box(), { target: { value: 'Mine' } });
+    askAi();
+    await waitFor(() => expect(onSuggest).toHaveBeenCalledTimes(1));
+    expect(screen.getByTestId('reply-options-dialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByTestId('reply-options-dialog')).not.toBeInTheDocument());
+    expect(box()).toHaveValue('Mine');
+  });
+
+  it('asks for what the draft left blank before it reaches the box', async () => {
+    const { onSend } = renderForm({ max: 100, onSuggest: vi.fn(async () => 'Come on [event date]') });
+    askAi();
+    expect(await screen.findByTestId('blanks-dialog')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Message', hidden: true })).toHaveValue('');
+    fireEvent.change(screen.getByRole('textbox', { name: /event date/ }), { target: { value: 'Sunday' } });
+    fireEvent.click(screen.getByTestId('blanks-submit'));
+    await waitFor(() => expect(box()).toHaveValue('Come on Sunday'));
+    // Filled in for the box, not sent: that is still a press of Send away.
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('never sends a blank unasked: filling it in sends the message', async () => {
+    const { onSend } = renderForm({ max: 100, onSuggest: vi.fn(async () => 'Come on [event date]') });
+    askAi();
+    fireEvent.click(await screen.findByTestId('blanks-as-written'));
+    await waitFor(() => expect(box()).toHaveValue('Come on [event date]'));
+    fireEvent.click(screen.getByTestId('chat-send'));
+    expect(await screen.findByTestId('blanks-dialog')).toBeInTheDocument();
+    expect(onSend).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole('textbox', { name: /event date/ }), { target: { value: 'Sunday' } });
+    fireEvent.click(screen.getByTestId('blanks-submit'));
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith({ text: 'Come on Sunday' }));
+    await waitFor(() => expect(box()).toHaveValue(''));
+  });
+
+  it('asks on Enter too, and can be left with the message untouched', async () => {
+    const { onSend } = renderForm({ max: 100 });
+    fireEvent.change(box(), { target: { value: 'On [day]' } });
+    fireEvent.keyDown(box(), { key: 'Enter' });
+    expect(await screen.findByTestId('blanks-dialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByTestId('blanks-dialog')).not.toBeInTheDocument());
+    expect(box()).toHaveValue('On [day]');
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('sends brackets that are meant, saying so to the server', async () => {
+    const { onSend } = renderForm({ max: 100 });
+    fireEvent.change(box(), { target: { value: '[Duncit] Hello' } });
+    fireEvent.click(screen.getByTestId('chat-send'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Send as written' }));
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith({ text: '[Duncit] Hello', allow_placeholders: true }));
   });
 });
 

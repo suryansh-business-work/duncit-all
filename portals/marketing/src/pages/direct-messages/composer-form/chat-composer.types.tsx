@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Translate } from '@duncit/shell';
 import type { SendSocialChatMessageInput, SocialChatAttachmentInput, SocialChatAttachmentRule, SocialChatLocationInput } from '../queries';
+import type { SocialReplyLanguage, SocialReplyOptions } from '../reply-options-form';
 
 export interface ChatComposerValues {
   text: string;
@@ -42,8 +43,10 @@ export interface ChatComposerFormProps {
   rules: readonly SocialChatAttachmentRule[];
   busy: boolean;
   suggesting: boolean;
+  /** The language the person writes in; null when their messages do not say. */
+  detected: SocialReplyLanguage | null;
   /** The AI's draft for the box, or null when there is none. */
-  onSuggest: () => Promise<string | null>;
+  onSuggest: (options: SocialReplyOptions) => Promise<string | null>;
   /** True when it went out — only then is the box cleared. */
   onSend: (content: ChatContent) => Promise<boolean>;
 }

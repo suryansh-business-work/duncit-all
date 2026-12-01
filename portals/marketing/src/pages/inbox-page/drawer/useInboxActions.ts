@@ -38,8 +38,12 @@ export function useInboxActions(commentId: string, onChanged: (comment: InboxCom
         t('marketing.inbox.statusSaved'),
         onChanged
       ),
-    reply: (text: string) =>
-      runInboxAction(async () => (await replyMut({ variables: { id: commentId, text } })).data?.replyToSocialComment, t('marketing.inbox.sent'), onChanged),
+    reply: (text: string, asWritten = false) =>
+      runInboxAction(
+        async () => (await replyMut({ variables: { id: commentId, text, ...(asWritten ? { allow_placeholders: true } : {}) } })).data?.replyToSocialComment,
+        t('marketing.inbox.sent'),
+        onChanged
+      ),
     suggest: () => askForDraft(async () => (await suggestMut({ variables: { id: commentId } })).data?.suggestSocialReply.text, t('marketing.inbox.suggested')),
   };
 }

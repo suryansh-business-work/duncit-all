@@ -63,7 +63,7 @@ export interface NewMessageFormProps {
   busy: boolean;
   /** The server's refusal, shown in the form until the next send. */
   serverError: string | null;
-  /** True when the message went out — only then is the form cleared. */
-  onSubmit: (values: NewMessageFormValues) => Promise<boolean>;
+  /** True when the message went out — only then is the form cleared. `allow_placeholders` is the sender saying the brackets in it are meant. */
+  onSubmit: (values: NewMessageFormValues & { allow_placeholders?: boolean }) => Promise<boolean>;
   onCancel: () => void;
 }

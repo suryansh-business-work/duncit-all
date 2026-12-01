@@ -2208,6 +2208,38 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Change several posts at once',
+        description:
+          'deleteSocialCalendarPosts, rescheduleSocialPosts, moveSocialPostsToDrafts and labelSocialPosts take up to 100 posts and answer for each on its own. Deleting from the networks, and moving a post already cleared to go out, are SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER (social.calendar.bulk.ts).',
+        steps: [
+          ['On /publish/calendar press Select posts, tick two drafts and a scheduled post', '"3 posts selected" with Check quality, Reschedule, Move to drafts, Labels and Delete; pressing a post ticks it instead of opening it'],
+          ['Press Select all shown', 'Every post on screen that can change is ticked, at most 100'],
+          ['Press Reschedule, choose By days or hours, 1 day and press Move', 'Toast "3 posts rescheduled"; each keeps its hour on the next day'],
+          ['Drag a scheduled post to another day', 'It moves there at the same hour; a day that has passed does not take it'],
+          ['Press Move to drafts with a scheduled post ticked', 'It is a draft with no date; an approval it waited on is CANCELLED in Activity'],
+          ['Press Delete and confirm with "Also delete from the social networks" off', 'Drafts and scheduled posts are gone; a sent post is removed from Duncit and stays on its network'],
+          ['Tick a sent post, press Delete, tick "Also delete from the social networks" and confirm', 'The post is taken down from each network and an OTHER run "Delete \"<text>\" from its networks" in Activity has one step per network; a network whose connection lacks the permission keeps its post, and the page names it with the reason'],
+          ['Call deleteSocialCalendarPosts with from_networks as a MARKETING_EDITOR', '"Only a manager can delete a post from its networks." (BAD_USER_INPUT)'],
+        ],
+      },
+      {
+        name: 'Check post quality and keep the calendar settings',
+        description:
+          'checkSocialPostsQuality scores a post on the parameters kept in socialCalendarSettings (the score is their average, out of 100); saveSocialCalendarSettings is SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER.',
+        steps: [
+          ['Press Calendar settings beside the page title', 'A drawer with Post quality, Posting times, Labels, Hashtag groups and Weekly goals; the ready-made parameters not yet in the list are offered'],
+          ['Add a parameter, remove another, set Target score to 80 and press Save settings', 'Toast "Calendar settings saved"; scores made before show as out of date'],
+          ['Remove every parameter and press Save settings', 'Error "Keep at least one parameter."'],
+          ['Open a post menu, press Quality and then Check quality', 'The score out of 100, every parameter out of 10 with a reason and what to change, and a suggested text; the post shows its score on the calendar'],
+          ['Press Use this text', 'The composer opens on that post with the suggested text'],
+          ['Edit the post and save it', 'Its score turns hollow: "before the last change"'],
+          ['Open the Quality view', 'Average quality, posts checked, posts below the target, and the averages by parameter and by network for the period picked'],
+          ['In the composer press Check quality, then Use the next free posting time, then Add hashtags', 'The unsaved post is scored; the time is the next posting time nothing waits for; the group is put after the text'],
+          ['Pick a label under Label and "Needs work" under Quality', 'The calendar and every list show only those posts, and the address keeps the filters'],
+          ['Open Calendar settings as a MARKETING_EDITOR', 'Read-only, with "Only a marketing manager can change these settings."'],
+        ],
+      },
+      {
         name: 'Schedule, edit, retry and share-now a social post',
         description:
           'createScheduledSocialPost puts a post on its date, updateScheduledSocialPost edits it, shareScheduledSocialPostNow sends it at once and retryScheduledSocialPost re-sends to the networks that failed; ideas come from generateSocialIdeas on the Social Accounts Ideas tab.',

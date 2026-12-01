@@ -3,6 +3,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { GraphQLError } from 'graphql';
 import { renderWithProviders } from '../testkit';
 import { makeSocialCalendarItem, socialCalendarMock } from '../mocks';
+import { inPlanner, makePlanner, makeQualityMark } from '../mocks/planner.mock';
 
 // The admin-zone clock: a fixed "now", a day key read straight off the ISO
 // instant and a day rendered as dd/MM/yyyy, so which day a post lands on and
@@ -27,6 +28,7 @@ import {
   mondayFirstWeekdays,
   monthTitle,
   monthWeeks,
+  movedToDay,
   shift,
   shiftMonth,
   suggestedTime,
@@ -283,7 +285,6 @@ describe('CalendarAgenda', () => {
 
 describe('CalendarItemMenu', () => {
   const ENTRY = 'at 10:00 · Scheduled · Duncit Pages: Run club recap';
-  const fakeActions = () => ({ edit: vi.fn(async () => undefined), remove: vi.fn(async () => true) });
   const openMenu = (id = 'c1') => {
     fireEvent.click(screen.getByTestId(`social-calendar-actions-${id}`));
     return screen.getByRole('menu');
@@ -291,7 +292,7 @@ describe('CalendarItemMenu', () => {
   const choices = (menu: HTMLElement) => within(menu).getAllByRole('menuitem').map((choice) => choice.textContent);
 
   it('sits beside the entry rather than inside it, names the post it acts on and controls its menu', () => {
-    renderWithProviders(<CalendarItemButton item={makeItem()} onOpen={vi.fn()} actions={fakeActions()} />);
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={makeItem()} onOpen={vi.fn()} />));
     const entry = screen.getByTestId('social-calendar-item-c1');
     const more = screen.getByRole('button', { name: `More actions: ${ENTRY}` });
     expect(more).toBe(screen.getByTestId('social-calendar-actions-c1'));
@@ -305,55 +306,64 @@ describe('CalendarItemMenu', () => {
     expect(document.getElementById(more.getAttribute('aria-controls') ?? '')).toContainElement(menu);
   });
 
-  it.each(['DRAFT', 'PENDING_APPROVAL', 'SCHEDULED'] as const)('offers Edit and Delete for a %s post written in Duncit', (status) => {
-    renderWithProviders(<CalendarItemButton item={makeItem({ status })} onOpen={vi.fn()} actions={fakeActions()} />);
-    expect(choices(openMenu())).toEqual(['Edit', 'Delete']);
+  it.each(['PENDING_APPROVAL', 'SCHEDULED'] as const)('offers everything for a %s post written in Duncit', (status) => {
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={makeItem({ status })} onOpen={vi.fn()} />));
+    expect(choices(openMenu())).toEqual(['Edit', 'Duplicate', 'Reschedule', 'Move to drafts', 'Labels', 'Quality', 'Delete']);
   });
 
-  it.each(['PUBLISHED', 'PARTIAL', 'FAILED'] as const)('offers only Delete for a %s post, which can no longer be edited', (status) => {
-    renderWithProviders(<CalendarItemButton item={makeItem({ status })} onOpen={vi.fn()} actions={fakeActions()} />);
-    expect(choices(openMenu())).toEqual(['Delete']);
+  it('does not offer to make a draft of a draft', () => {
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={makeItem({ status: 'DRAFT' })} onOpen={vi.fn()} />));
+    expect(choices(openMenu())).toEqual(['Edit', 'Duplicate', 'Reschedule', 'Labels', 'Quality', 'Delete']);
+  });
+
+  it.each(['PUBLISHED', 'PARTIAL', 'FAILED'] as const)('offers a %s post no edit and no new time, which it can no longer take', (status) => {
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={makeItem({ status })} onOpen={vi.fn()} />));
+    expect(choices(openMenu())).toEqual(['Duplicate', 'Labels', 'Quality', 'Delete']);
   });
 
   it('offers nothing while the post is going out', () => {
-    renderWithProviders(<CalendarItemButton item={makeItem({ status: 'PUBLISHING' })} onOpen={vi.fn()} actions={fakeActions()} />);
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={makeItem({ status: 'PUBLISHING' })} onOpen={vi.fn()} />));
     expect(screen.queryByTestId('social-calendar-actions-c1')).not.toBeInTheDocument();
     expect(screen.getAllByRole('button')).toEqual([screen.getByTestId('social-calendar-item-c1')]);
   });
 
-  it('has no menu on a post read back from a network, which stays on the network', () => {
-    renderWithProviders(
-      <CalendarItemButton item={makeItem({ kind: 'PUBLISHED', status: 'PUBLISHED' })} onOpen={vi.fn()} actions={fakeActions()} />,
-    );
-    expect(screen.queryByTestId('social-calendar-actions-c1')).not.toBeInTheDocument();
-    expect(screen.getAllByRole('button')).toEqual([screen.getByTestId('social-calendar-item-c1')]);
+  it('offers a post read back from a network its quality, and a delete that says where', () => {
+    const planner = makePlanner();
+    const item = makeItem({ kind: 'PUBLISHED', status: 'PUBLISHED' });
+    renderWithProviders(inPlanner(planner, <CalendarItemButton item={item} onOpen={vi.fn()} />));
+    const menu = openMenu();
+    expect(choices(menu)).toEqual(['Quality', 'Delete from the network']);
+    fireEvent.click(within(menu).getByRole('menuitem', { name: 'Delete from the network' }));
+    expect(planner.remove).toHaveBeenCalledWith([item]);
   });
 
-  it('has no menu where the calendar is given no actions', () => {
+  it('has no menu where posts are only shown', () => {
     renderWithProviders(<CalendarItemButton item={makeItem()} onOpen={vi.fn()} />);
     expect(screen.queryByTestId('social-calendar-actions-c1')).not.toBeInTheDocument();
   });
 
-  it('closes and hands the entry to Edit or Delete, without opening the entry itself', async () => {
-    const actions = fakeActions();
+  it.each([
+    ['Edit', 'edit', (item: unknown) => item],
+    ['Duplicate', 'duplicate', (item: unknown) => item],
+    ['Reschedule', 'reschedule', (item: unknown) => [item]],
+    ['Move to drafts', 'toDrafts', (item: unknown) => [item]],
+    ['Labels', 'label', (item: unknown) => [item]],
+    ['Quality', 'showQuality', (item: unknown) => item],
+    ['Delete', 'remove', (item: unknown) => [item]],
+  ] as const)('closes and hands the entry to %s, without opening the entry itself', async (name, action, argument) => {
+    const planner = makePlanner();
     const onOpen = vi.fn();
     const item = makeItem();
-    renderWithProviders(<CalendarItemButton item={item} onOpen={onOpen} actions={actions} />);
-
-    fireEvent.click(within(openMenu()).getByRole('menuitem', { name: 'Edit' }));
-    expect(actions.edit).toHaveBeenCalledWith(item);
+    renderWithProviders(inPlanner(planner, <CalendarItemButton item={item} onOpen={onOpen} />));
+    fireEvent.click(within(openMenu()).getByRole('menuitem', { name }));
+    expect(planner[action]).toHaveBeenCalledWith(argument(item));
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
-
-    fireEvent.click(within(openMenu()).getByRole('menuitem', { name: 'Delete' }));
-    expect(actions.remove).toHaveBeenCalledWith(item);
-    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
-    expect(actions.edit).toHaveBeenCalledTimes(1);
     expect(onOpen).not.toHaveBeenCalled();
   });
 
   it('closes on Escape without acting, and gives focus back to its button', async () => {
-    const actions = fakeActions();
-    renderWithProviders(<CalendarItemButton item={makeItem()} onOpen={vi.fn()} actions={actions} />);
+    const actions = makePlanner();
+    renderWithProviders(inPlanner(actions, <CalendarItemButton item={makeItem()} onOpen={vi.fn()} />));
     const more = screen.getByTestId('social-calendar-actions-c1');
     act(() => more.focus());
     fireEvent.keyDown(openMenu(), { key: 'Escape' });
@@ -363,24 +373,133 @@ describe('CalendarItemMenu', () => {
     expect(actions.remove).not.toHaveBeenCalled();
   });
 
-  it('reaches the Duncit entries of a month cell and of the agenda, and none read back from a network', () => {
-    const actions = fakeActions();
+  it('reaches the entries of a month cell and of the agenda', () => {
+    const planner = makePlanner();
     const planned = makeItem({ id: 'p1' });
     const network = makeItem({ id: 'n1', kind: 'PUBLISHED', status: 'PUBLISHED' });
     const { unmount } = renderWithProviders(
-      <CalendarDayCell day="2026-09-17" today="2026-09-15" inMonth items={[planned, network]} onAdd={vi.fn()} onOpen={vi.fn()} actions={actions} />,
+      inPlanner(planner, <CalendarDayCell day="2026-09-17" today="2026-09-15" inMonth items={[planned, network]} onAdd={vi.fn()} onOpen={vi.fn()} />),
     );
     fireEvent.click(within(openMenu('p1')).getByRole('menuitem', { name: 'Edit' }));
-    expect(actions.edit).toHaveBeenCalledWith(planned);
-    expect(screen.queryByTestId('social-calendar-actions-n1')).not.toBeInTheDocument();
+    expect(planner.edit).toHaveBeenCalledWith(planned);
     unmount();
 
     renderWithProviders(
-      <CalendarAgenda days={['2026-09-17']} byDay={new Map([['2026-09-17', [planned, network]]])} onOpen={vi.fn()} actions={actions} emptyText="Nothing" />,
+      inPlanner(planner, <CalendarAgenda days={['2026-09-17']} byDay={new Map([['2026-09-17', [planned, network]]])} onOpen={vi.fn()} emptyText="Nothing" />),
     );
-    fireEvent.click(within(openMenu('p1')).getByRole('menuitem', { name: 'Delete' }));
-    expect(actions.remove).toHaveBeenCalledWith(planned);
-    expect(screen.queryByTestId('social-calendar-actions-n1')).not.toBeInTheDocument();
+    fireEvent.click(within(openMenu('n1')).getByRole('menuitem', { name: 'Quality' }));
+    expect(planner.showQuality).toHaveBeenCalledWith(network);
+  });
+});
+
+describe('an entry while posts are selected', () => {
+  it('is ticked by its box or by pressing it, and opens nothing', () => {
+    const onOpen = vi.fn();
+    const planner = makePlanner({ picked: new Map() });
+    const item = makeItem();
+    renderWithProviders(inPlanner(planner, <CalendarItemButton item={item} onOpen={onOpen} day="2026-09-17" />));
+    const box = screen.getByRole('checkbox', { name: 'Select: at 10:00 · Scheduled · Duncit Pages: Run club recap' });
+    expect(box).not.toBeChecked();
+    fireEvent.click(box);
+    fireEvent.click(screen.getByTestId('social-calendar-item-c1'));
+    expect(planner.toggle).toHaveBeenNthCalledWith(1, item);
+    expect(planner.toggle).toHaveBeenNthCalledWith(2, item);
+    expect(onOpen).not.toHaveBeenCalled();
+    // No menu, and nothing to drag, while posts are being ticked.
+    expect(screen.queryByTestId('social-calendar-actions-c1')).not.toBeInTheDocument();
+    expect(screen.getByTestId('social-calendar-item-c1')).not.toHaveAttribute('draggable');
+  });
+
+  it('shows that it is ticked', () => {
+    const item = makeItem();
+    renderWithProviders(inPlanner(makePlanner({ picked: new Map([['PLANNED c1', item]]) }), <CalendarItemButton item={item} onOpen={vi.fn()} />));
+    expect(screen.getByRole('checkbox')).toBeChecked();
+  });
+});
+
+describe('an entry’s quality and labels', () => {
+  it('shows the score and reads it out, and lists the labels', () => {
+    const item = makeItem({ quality: makeQualityMark({ score: 64 }), labels: ['Event', 'Tips'] });
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={item} onOpen={vi.fn()} />));
+    expect(screen.getByTestId('planner-quality-chip')).toHaveTextContent('64');
+    expect(screen.getByTestId('social-calendar-item-c1')).toHaveAccessibleName('at 10:00 · Scheduled · Quality 64 out of 100 · Duncit Pages: Run club recap');
+    expect(screen.getByTestId('social-calendar-item-labels')).toHaveTextContent('Event, Tips');
+  });
+
+  it('shows no mark for a post never checked or without labels', () => {
+    renderWithProviders(inPlanner(makePlanner(), <CalendarItemButton item={makeItem()} onOpen={vi.fn()} />));
+    expect(screen.queryByTestId('planner-quality-chip')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('social-calendar-item-labels')).not.toBeInTheDocument();
+  });
+});
+
+describe('dragging a post to another day', () => {
+  const dataTransfer = () => ({ setData: vi.fn() });
+  const cells = (planner: ReturnType<typeof makePlanner>, item = makeItem()) =>
+    renderWithProviders(
+      inPlanner(
+        planner,
+        <>
+          <CalendarDayCell day="2026-09-17" today="2026-09-15" inMonth items={[item]} onAdd={vi.fn()} onOpen={vi.fn()} />
+          <CalendarDayCell day="2026-09-19" today="2026-09-15" inMonth items={[]} onAdd={vi.fn()} onOpen={vi.fn()} />
+          <CalendarDayCell day="2026-09-14" today="2026-09-15" inMonth items={[]} onAdd={vi.fn()} onOpen={vi.fn()} />
+        </>,
+      ),
+    );
+  const cell = (day: string) => screen.getByTestId(`social-calendar-cell-${day}`);
+
+  it('moves it to the day it is dropped on', () => {
+    const planner = makePlanner();
+    const item = makeItem();
+    cells(planner, item);
+    const transfer = dataTransfer();
+    fireEvent.dragStart(screen.getByTestId('social-calendar-item-c1'), { dataTransfer: transfer });
+    expect(transfer.setData).toHaveBeenCalledWith('text/plain', 'Run club recap');
+    expect(planner.drag.current).toEqual({ post: item, day: '2026-09-17' });
+
+    // preventDefault is what lets the browser drop here: fireEvent answers false for it.
+    expect(fireEvent.dragOver(cell('2026-09-19'))).toBe(false);
+    fireEvent.dragLeave(cell('2026-09-19'));
+    expect(fireEvent.dragOver(cell('2026-09-19'))).toBe(false);
+    fireEvent.drop(cell('2026-09-19'));
+    expect(planner.moveToDay).toHaveBeenCalledWith(item, '2026-09-17', '2026-09-19');
+    fireEvent.dragEnd(screen.getByTestId('social-calendar-item-c1'));
+    expect(planner.drag.current).toBeNull();
+  });
+
+  it('is not taken by a day that has passed, and changes nothing on the day it came from', () => {
+    const planner = makePlanner();
+    cells(planner);
+    fireEvent.dragStart(screen.getByTestId('social-calendar-item-c1'), { dataTransfer: dataTransfer() });
+    expect(fireEvent.dragOver(cell('2026-09-14'))).toBe(true);
+    fireEvent.drop(cell('2026-09-17'));
+    expect(planner.moveToDay).not.toHaveBeenCalled();
+  });
+
+  it('ignores what is not a post of the calendar, and a drop where posts are only shown', () => {
+    const planner = makePlanner();
+    cells(planner);
+    expect(fireEvent.dragOver(cell('2026-09-19'))).toBe(true);
+    fireEvent.drop(cell('2026-09-19'));
+    expect(planner.moveToDay).not.toHaveBeenCalled();
+  });
+
+  it('is offered only for a post that can still move', () => {
+    cells(makePlanner(), makeItem({ status: 'PUBLISHED' }));
+    expect(screen.getByTestId('social-calendar-item-c1')).not.toHaveAttribute('draggable');
+  });
+
+  it('does not happen without a planner', () => {
+    renderWithProviders(<CalendarDayCell day="2026-09-17" today="2026-09-15" inMonth items={[makeItem()]} onAdd={vi.fn()} onOpen={vi.fn()} />);
+    expect(screen.getByTestId('social-calendar-item-c1')).not.toHaveAttribute('draggable');
+    expect(fireEvent.dragOver(cell('2026-09-17'))).toBe(true);
+    fireEvent.drop(cell('2026-09-17'));
+  });
+
+  it('keeps its hour across days, months and back', () => {
+    expect(movedToDay('2026-09-17T10:30:00.000Z', '2026-09-17', '2026-09-19')).toBe('2026-09-19T10:30:00.000Z');
+    expect(movedToDay('2026-09-30T10:30:00.000Z', '2026-09-30', '2026-10-01')).toBe('2026-10-01T10:30:00.000Z');
+    expect(movedToDay('2026-09-17T10:30:00.000Z', '2026-09-17', '2026-09-16')).toBe('2026-09-16T10:30:00.000Z');
   });
 });
 
@@ -583,33 +702,45 @@ describe('CalendarView', () => {
     expect(within(agenda).queryByText('August post')).not.toBeInTheDocument();
   });
 
-  it('asks for one network only when it is given one, and puts the menu beside its Duncit posts in the grid', async () => {
-    const actions = { edit: vi.fn(async () => undefined), remove: vi.fn(async () => true) };
+  it('asks for one network only when it is given one, and puts the menu beside its posts in the grid', async () => {
     const planned = makeItem({ id: 'ig1', platforms: ['INSTAGRAM'], at: '2026-09-17T10:00:00.000Z' });
     const network = makeItem({ id: 'ig2', kind: 'PUBLISHED', status: 'PUBLISHED', platforms: ['INSTAGRAM'], at: '2026-09-18T10:00:00.000Z' });
-    renderWithProviders(<CalendarView onAdd={vi.fn()} onOpen={vi.fn()} actions={actions} platform="INSTAGRAM" />, {
+    renderWithProviders(inPlanner(makePlanner(), <CalendarView onAdd={vi.fn()} onOpen={vi.fn()} platform="INSTAGRAM" />), {
       // Only a request carrying the network matches this answer.
       mocks: [socialCalendarMock(gridRange(monthWeeks('2026-09')), [planned, network], 'INSTAGRAM')],
     });
     const cell = await screen.findByRole('cell', { name: 'Thursday 17 September' });
     expect(await within(cell).findByTestId('social-calendar-actions-ig1')).toBeInTheDocument();
-    expect(screen.getByTestId('social-calendar-item-ig2')).toBeInTheDocument();
-    expect(screen.queryByTestId('social-calendar-actions-ig2')).not.toBeInTheDocument();
+    expect(screen.getByTestId('social-calendar-actions-ig2')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('keeps the menu on a phone’s agenda', async () => {
     asPhone();
-    const actions = { edit: vi.fn(async () => undefined), remove: vi.fn(async () => true) };
-    renderWithProviders(<CalendarView onAdd={vi.fn()} onOpen={vi.fn()} actions={actions} />, {
+    const actions = makePlanner();
+    renderWithProviders(inPlanner(actions, <CalendarView onAdd={vi.fn()} onOpen={vi.fn()} />), {
       mocks: [monthMock('2026-09', [later, earlier])],
     });
     const agenda = await screen.findByTestId('social-calendar-agenda');
     fireEvent.click(within(agenda).getByTestId('social-calendar-actions-late'));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }));
     expect(actions.edit).toHaveBeenCalledWith(expect.objectContaining({ id: 'late' }));
-    // The early post was read back from a network: no menu.
-    expect(within(agenda).queryByTestId('social-calendar-actions-early')).not.toBeInTheDocument();
+  });
+
+  it('shows only the posts that pass the filters, tells which they are, and says when none does', async () => {
+    const onShown = vi.fn();
+    const filters = { status: null, label: null, quality: null, search: 'evening' };
+    const view = (search: string) => <CalendarView onAdd={vi.fn()} onOpen={vi.fn()} filters={{ ...filters, search }} onShown={onShown} />;
+    asPhone();
+    const { unmount } = renderWithProviders(view('evening'), { mocks: [monthMock('2026-09', [later, earlier])] });
+    const agenda = await screen.findByTestId('social-calendar-agenda');
+    expect(within(agenda).getByText('Evening post')).toBeInTheDocument();
+    expect(within(agenda).queryByText('Morning post')).not.toBeInTheDocument();
+    expect(onShown).toHaveBeenLastCalledWith([expect.objectContaining({ id: 'late' })]);
+    unmount();
+
+    renderWithProviders(view('nothing like it'), { mocks: [monthMock('2026-09', [later, earlier])] });
+    expect(await screen.findByText('No post matches these filters.')).toBeInTheDocument();
   });
 
   it('reads a week as an agenda on a phone, with its own empty line', async () => {

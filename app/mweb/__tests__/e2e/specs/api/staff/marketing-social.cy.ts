@@ -13,7 +13,10 @@ import { runAccount } from '../../../support/run-account';
  * real account is synced or disconnected (only an id no account has), and the
  * one post written is a DRAFT with no account at all — the scheduler only ever
  * sends SCHEDULED posts, and a draft cannot be shared now or retried (both
- * refused below). The draft is read on the calendar, edited and deleted.
+ * refused below). The draft is read on the calendar, edited and deleted. Two
+ * more are labelled, moved and deleted together, the calendar's settings are
+ * read and never saved, and no quality check reaches the AI (only a post no
+ * one has is checked).
  *
  * Scenario map: Marketing › Social Accounts, Social Calendar.
  */
@@ -30,6 +33,24 @@ const SHARE_NOW = `mutation E2eShareNow($id: ID!) { shareScheduledSocialPostNow(
 const RETRY = `mutation E2eRetry($id: ID!) { retryScheduledSocialPost(id: $id) { id } }`;
 const DRAFTS = `query E2eDrafts { socialScheduledPosts(view: DRAFTS) { id text status } }`;
 const CALENDAR = `query E2eCalendar($from: String!, $to: String!) { socialCalendar(from: $from, to: $to) { id kind status text at } }`;
+
+const SETTINGS = `query E2eCalendarSettings { socialCalendarSettings { quality_parameters quality_parameter_library quality_min_score labels posting_times { weekday time platform } weekly_goals { platform posts } } }`;
+const SAVE_SETTINGS = `mutation E2eSaveCalendarSettings($input: SocialCalendarSettingsInput!) { saveSocialCalendarSettings(input: $input) { quality_min_score } }`;
+const BULK_FIELDS = 'done failed results { id ok message }';
+const BULK_DELETE = `mutation E2eBulkDelete($posts: [SocialCalendarRefInput!]!, $from_networks: Boolean) { deleteSocialCalendarPosts(posts: $posts, from_networks: $from_networks) { ${BULK_FIELDS} } }`;
+const RESCHEDULE = `mutation E2eReschedule($ids: [ID!]!, $scheduled_at: String, $shift_minutes: Int) { rescheduleSocialPosts(ids: $ids, scheduled_at: $scheduled_at, shift_minutes: $shift_minutes) { ${BULK_FIELDS} } }`;
+const TO_DRAFTS = `mutation E2eToDrafts($ids: [ID!]!) { moveSocialPostsToDrafts(ids: $ids) { ${BULK_FIELDS} } }`;
+const LABEL = `mutation E2eLabel($ids: [ID!]!, $add: [String!], $remove: [String!]) { labelSocialPosts(ids: $ids, add: $add, remove: $remove) { ${BULK_FIELDS} } }`;
+const CHECK_QUALITY = `mutation E2eCheckQuality($posts: [SocialCalendarRefInput!]!) { checkSocialPostsQuality(posts: $posts) { id message quality { score } } }`;
+const REPORT = `query E2eQualityReport($from: String!, $to: String!) { socialQualityReport(from: $from, to: $to) { min_score posts checked average_score to_check { kind id } } }`;
+const FREE_TIMES = `query E2eFreeTimes($count: Int) { socialNextFreeTimes(count: $count) }`;
+const GOALS = call('socialWeeklyGoals', `query E2eGoals { socialWeeklyGoals { platform goal published planned } }`);
+
+interface Bulk {
+  done: number;
+  failed: number;
+  results: Array<{ id: string; ok: boolean; message: string | null }>;
+}
 
 const bad = (message: string): Refusal => ({ code: 'BAD_USER_INPUT', message });
 const DAY = 24 * 60 * 60 * 1000;
@@ -153,6 +174,84 @@ describe('API · Social accounts and calendar: read the networks, keep a draft t
       call('createScheduledSocialPost', CREATE, { input: draft() }),
       call('socialSetupGuide', GUIDE, { provider: 'THREADS' }),
       call('disconnectSocialAccount', `mutation E2eRefusedDisconnect($id: ID!) { disconnectSocialAccount(id: $id) }`, { id: NO_ID }),
+    ];
+    expectCallsRefused(memberToken, calls);
+    asRole('ZONAL_ADMIN', (token) => expectCallsRefused(token, calls));
+  });
+
+  it('MSO-06 the calendar settings read with ready-made quality parameters, and a wrong one is refused without saving', () => {
+    asRole('CITY_ADMIN', (token) => {
+      interface Settings {
+        quality_parameters: string[];
+        quality_parameter_library: string[];
+        quality_min_score: number;
+      }
+      cy.gql<{ socialCalendarSettings: Settings }>(SETTINGS, {}, { token }).then(({ socialCalendarSettings: before }) => {
+        expect(before.quality_parameters, 'something to judge by').to.not.be.empty;
+        expect(before.quality_parameter_library, 'ready-made').to.not.be.empty;
+        cy.gqlRaw(SAVE_SETTINGS, { input: { quality_parameters: [] } }, { token }).then((body) =>
+          expectRefused('saveSocialCalendarSettings', body, bad('quality_parameters: keep at least one parameter')),
+        );
+        cy.gqlRaw(SAVE_SETTINGS, { input: { posting_times: [{ weekday: 1, time: '25:00' }] } }, { token }).then((body) =>
+          expectRefused('saveSocialCalendarSettings', body, bad('posting_times.0.time: use HH:mm')),
+        );
+        cy.gql<{ socialCalendarSettings: Settings }>(SETTINGS, {}, { token }).then(({ socialCalendarSettings: after }) =>
+          expect(after.quality_parameters, 'unchanged').to.deep.equal(before.quality_parameters),
+        );
+      });
+      cy.gql<{ socialNextFreeTimes: string[] }>(FREE_TIMES, { count: 3 }, { token }).then(({ socialNextFreeTimes }) => {
+        expect(socialNextFreeTimes.length).to.be.at.most(3);
+        socialNextFreeTimes.forEach((time) => expect(Date.parse(time), 'ahead').to.be.greaterThan(Date.now()));
+      });
+      expectRead<unknown[]>(token, GOALS).then((goals) => expect(goals).to.be.an('array'));
+    });
+  });
+
+  it('MSO-07 two drafts are labelled, moved and deleted together, each answering for itself', () => {
+    asRole('CITY_ADMIN', (token) => {
+      const make = () => cy.gql<{ createScheduledSocialPost: { id: string } }>(CREATE, { input: draft() }, { token }).then(({ createScheduledSocialPost }) => createScheduledSocialPost.id);
+      make().then((first) =>
+        make().then((second) => {
+          const ids = [first, second];
+          cy.gql<{ labelSocialPosts: Bulk }>(LABEL, { ids, add: ['E2E'] }, { token }).its('labelSocialPosts.done').should('equal', 2);
+          cy.gqlRaw(LABEL, { ids }, { token }).then((body) => expectRefused('labelSocialPosts', body, bad('Pick a label to add or to take off.')));
+          cy.gql<{ rescheduleSocialPosts: Bulk }>(RESCHEDULE, { ids, shift_minutes: 60 }, { token }).its('rescheduleSocialPosts.done').should('equal', 2);
+          const range = { from: new Date(at.getTime() - DAY).toISOString(), to: new Date(at.getTime() + DAY).toISOString() };
+          cy.gql<{ socialCalendar: Array<{ id: string; at: string }> }>(CALENDAR, range, { token }).then(({ socialCalendar }) => {
+            const moved = socialCalendar.filter((entry) => ids.includes(entry.id));
+            expect(moved.map((entry) => entry.at), 'an hour later').to.deep.equal(ids.map(() => new Date(at.getTime() + 60 * 60 * 1000).toISOString()));
+          });
+          cy.gql<{ rescheduleSocialPosts: Bulk }>(RESCHEDULE, { ids: [first], scheduled_at: new Date(Date.now() - DAY).toISOString() }, { token }).then(({ rescheduleSocialPosts }) =>
+            expect(rescheduleSocialPosts.results[0].message).to.equal('Pick a time in the future for this post.'),
+          );
+          cy.gql<{ moveSocialPostsToDrafts: Bulk }>(TO_DRAFTS, { ids: [first] }, { token }).then(({ moveSocialPostsToDrafts }) =>
+            expect(moveSocialPostsToDrafts.results[0].message).to.equal('This post is not waiting to go out.'),
+          );
+          cy.gql<{ checkSocialPostsQuality: Array<{ message: string | null }> }>(CHECK_QUALITY, { posts: [{ kind: 'PLANNED', id: NO_ID }] }, { token }).then(({ checkSocialPostsQuality }) =>
+            expect(checkSocialPostsQuality[0].message).to.equal('This post is no longer there.'),
+          );
+          cy.gql<{ socialQualityReport: { posts: number; to_check: Array<{ id: string }> } }>(REPORT, range, { token }).then(({ socialQualityReport }) =>
+            expect(socialQualityReport.to_check.map((entry) => entry.id), 'not checked yet').to.include.members(ids),
+          );
+          const posts = [...ids, NO_ID].map((id) => ({ kind: 'PLANNED', id }));
+          cy.gql<{ deleteSocialCalendarPosts: Bulk }>(BULK_DELETE, { posts }, { token }).then(({ deleteSocialCalendarPosts }) => {
+            expect(deleteSocialCalendarPosts).to.deep.include({ done: 2, failed: 1 });
+            expect(deleteSocialCalendarPosts.results[2].message).to.equal('This post is no longer there.');
+          });
+          cy.gqlRaw(ONE, { id: first }, { token }).then((body) => expectRefused('socialScheduledPost', body, { code: 'NOT_FOUND', message: 'Post not found' }));
+        }),
+      );
+    });
+  });
+
+  it('MSO-08 a member and ZONAL_ADMIN cannot read or change the calendar settings, nor change posts in bulk', () => {
+    const calls = [
+      call('socialCalendarSettings', SETTINGS),
+      GOALS,
+      call('saveSocialCalendarSettings', SAVE_SETTINGS, { input: { quality_min_score: 1 } }),
+      call('deleteSocialCalendarPosts', BULK_DELETE, { posts: [{ kind: 'PLANNED', id: NO_ID }], from_networks: true }),
+      call('rescheduleSocialPosts', RESCHEDULE, { ids: [NO_ID], shift_minutes: 1 }),
+      call('checkSocialPostsQuality', CHECK_QUALITY, { posts: [{ kind: 'PLANNED', id: NO_ID }] }),
     ];
     expectCallsRefused(memberToken, calls);
     asRole('ZONAL_ADMIN', (token) => expectCallsRefused(token, calls));

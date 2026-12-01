@@ -188,9 +188,14 @@ export const makeSocialScheduledPost = (over: Partial<SocialScheduledPost> = {})
   captions: [],
   first_comment: '',
   campaign: null,
+  labels: [],
+  quality: null,
   targets: [makeSocialPublishTarget()],
   ...over,
 });
+
+/** A quality mark as the server returns it. */
+const gqlQualityMark = (mark: SocialScheduledPost['quality']) => mark && { __typename: 'SocialQualityMark', ...mark };
 
 /** The post as the server returns it: `__typename` on it, its media rows, its campaign and its targets. */
 export const gqlSocialScheduledPost = (post: SocialScheduledPost) => ({
@@ -199,6 +204,7 @@ export const gqlSocialScheduledPost = (post: SocialScheduledPost) => ({
   media: post.media.map((item) => ({ __typename: 'SocialPostMedia', width: null, height: null, duration_s: null, ...item })),
   captions: post.captions.map((caption) => ({ __typename: 'SocialPostCaption', ...caption })),
   campaign: post.campaign && { __typename: 'SocialPostCampaign', ...post.campaign },
+  quality: gqlQualityMark(post.quality),
   targets: post.targets.map((target) => ({ __typename: 'SocialPublishTarget', ...target })),
 });
 
@@ -225,11 +231,16 @@ export const makeSocialCalendarItem = (over: Partial<SocialCalendarItem> = {}): 
   platforms: ['LINKEDIN'],
   account_names: ['Duncit Pages'],
   engagement: null,
+  labels: [],
+  quality: null,
   ...over,
 });
+
+/** The entry as the server returns it. */
+export const gqlSocialCalendarItem = (item: SocialCalendarItem) => ({ __typename: 'SocialCalendarItem', ...item, quality: gqlQualityMark(item.quality) });
 
 /** The calendar query for exactly the range the view asks for (see `gridRange`), and the network when it is filtered. */
 export const socialCalendarMock = (range: { from: string; to: string }, items: SocialCalendarItem[], platform?: SocialPlatform): MockedResponse => ({
   request: { query: SOCIAL_CALENDAR, variables: { ...range, ...platformVariables(platform) } },
-  result: { data: { socialCalendar: items.map((item) => ({ __typename: 'SocialCalendarItem', ...item })) } },
+  result: { data: { socialCalendar: items.map(gqlSocialCalendarItem) } },
 });

@@ -40,6 +40,11 @@ vi.mock('@duncit/media-picker', async (importOriginal) => ({
   MediaListField: (await import('../mocks/media-list-field.mock')).MediaListFieldStub,
 }));
 
+vi.mock('@duncit/user-context', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/user-context')>()),
+  useUserData: () => ({ user: { user_id: 'u1', roles: ['MARKETING_MANAGER'] } }),
+}));
+
 import {
   CREATE_SCHEDULED_SOCIAL_POST,
   DELETE_SCHEDULED_SOCIAL_POST,
@@ -494,9 +499,6 @@ describe('PublishTab', () => {
     fireEvent.click(await screen.findByTestId('social-calendar-item-np1'));
     expect(onOpenPost).toHaveBeenCalledWith('np1');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    // Only the post written in Duncit can be edited or deleted from the calendar.
-    expect(screen.getByTestId('social-calendar-actions-c1')).toBeInTheDocument();
-    expect(screen.queryByTestId('social-calendar-actions-np1')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('social-calendar-item-c1'));
     expect(onOpenPost).toHaveBeenCalledTimes(1);
@@ -507,7 +509,7 @@ describe('PublishTab', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
-  it('offers the calendar and the four lists, switches to a list, keeps it when pressed again, and edits from it', async () => {
+  it('offers the calendar, the four lists and the quality of the posts, switches to a list, keeps it when pressed again, and edits from it', async () => {
     const onCompose = vi.fn();
     renderWithProviders(<PublishTab onCompose={onCompose} onOpenPost={vi.fn()} />, {
       mocks: [september([]), socialScheduledPostsMock('DRAFTS', [makeSocialScheduledPost({ id: 'd1', status: 'DRAFT' })])],
@@ -519,6 +521,7 @@ describe('PublishTab', () => {
       t('marketing.social.viewApprovals'),
       t('marketing.social.viewDrafts'),
       t('marketing.social.viewSent'),
+      t('marketing.planner.quality'),
     ]);
     const drafts = within(group).getByRole('button', { name: t('marketing.social.viewDrafts') });
     fireEvent.click(drafts);
@@ -573,37 +576,13 @@ describe('PublishTab', () => {
     expect(onCompose).not.toHaveBeenCalled();
   });
 
-  it('deletes a calendar entry from its menu once confirmed, and the refreshed calendar no longer shows it', async () => {
-    dialogsMock.confirm.mockResolvedValue(true);
-    const remove = idMutation(DELETE_SCHEDULED_SOCIAL_POST, 'c1', 'deleteScheduledSocialPost', true);
-    renderWithProviders(<PublishTab onCompose={vi.fn()} onOpenPost={vi.fn()} />, {
-      mocks: [september([makeSocialCalendarItem({ status: 'PUBLISHED' })]), remove.mock, september([])],
+  it('copies a calendar entry into the composer with the whole post, read fresh from the server', async () => {
+    const onCompose = vi.fn();
+    renderWithProviders(<PublishTab onCompose={onCompose} onOpenPost={vi.fn()} />, {
+      mocks: [september([makeSocialCalendarItem()]), socialScheduledPostMock(makeSocialScheduledPost({ id: 'c1' }))],
     });
-    await pickFromMenu('c1', t('shell.common.delete'));
-    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith(t('marketing.social.postDeleted'), 'success'));
-    expect(dialogsMock.confirm).toHaveBeenCalledWith({
-      title: t('marketing.social.deletePostTitle'),
-      message: t('marketing.social.deletePostMessage'),
-      destructive: true,
-    });
-    expect(remove.result).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.queryByTestId('social-calendar-item-c1')).not.toBeInTheDocument());
-  });
-
-  it('keeps the entry when the delete is not confirmed', async () => {
-    dialogsMock.confirm.mockResolvedValue(false);
-    const remove = idMutation(DELETE_SCHEDULED_SOCIAL_POST, 'c1', 'deleteScheduledSocialPost', true);
-    renderWithProviders(<PublishTab onCompose={vi.fn()} onOpenPost={vi.fn()} />, {
-      mocks: [september([makeSocialCalendarItem()]), remove.mock],
-    });
-    await pickFromMenu('c1', t('shell.common.delete'));
-    await waitFor(() => expect(dialogsMock.confirm).toHaveBeenCalledTimes(1));
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-    expect(remove.result).not.toHaveBeenCalled();
-    expect(dialogsMock.notify).not.toHaveBeenCalled();
-    expect(screen.getByTestId('social-calendar-item-c1')).toBeInTheDocument();
+    await pickFromMenu('c1', t('marketing.planner.duplicate'));
+    await waitFor(() => expect(onCompose).toHaveBeenCalledWith({ copyOf: expect.objectContaining({ id: 'c1' }) }));
   });
 
   it('narrows the calendar and every list to the network it is given', async () => {
@@ -649,6 +628,7 @@ describe('ComposerDialog', () => {
     post_type: 'FEED',
     captions: [],
     first_comment: '',
+    labels: [],
     ...over,
   });
   const mediaBox = (dialog: HTMLElement) => within(dialog).getByRole('textbox', { name: t('marketing.social.postMedia') });
@@ -714,7 +694,7 @@ describe('ComposerDialog', () => {
     const post = makeSocialScheduledPost({ idea_id: 'i3', text: 'Edited copy', scheduled_at: null });
     const update = updateMock(
       'sp1',
-      { text: 'Edited copy', media: [], account_ids: ['sa1'], mode: 'NOW', scheduled_at: null, idea_id: 'i3', needs_approval: false, reel_project_id: null, collaborators: [], post_type: 'FEED', captions: [], first_comment: '' },
+      { text: 'Edited copy', media: [], account_ids: ['sa1'], mode: 'NOW', scheduled_at: null, idea_id: 'i3', needs_approval: false, reel_project_id: null, collaborators: [], post_type: 'FEED', captions: [], first_comment: '', labels: [] },
       { ...post, status: 'PUBLISHING' },
     );
     renderWithProviders(<ComposerDialog request={{ post, idea_id: 'ignored' }} accounts={accounts} onClose={onClose} />, { mocks: [update.mock] });
@@ -744,6 +724,7 @@ describe('ComposerDialog', () => {
       post_type: 'FEED',
       captions: [],
       first_comment: '',
+      labels: [],
     });
     renderWithProviders(<ComposerDialog request={{ post, idea_id: 'i5' }} accounts={accounts} onClose={onClose} />, { mocks: [update.mock] });
     const dialog = screen.getByRole('dialog', { name: t('marketing.social.editPost') });
@@ -761,7 +742,7 @@ describe('ComposerDialog', () => {
     const post = makeSocialScheduledPost();
     const update = updateMock(
       'sp1',
-      { text: 'Run club this Sunday', media: [], account_ids: ['sa1'], mode: 'SCHEDULE', scheduled_at: '2026-09-20T10:00:00.000Z', idea_id: null, needs_approval: true, reel_project_id: null, collaborators: [], post_type: 'FEED', captions: [], first_comment: '' },
+      { text: 'Run club this Sunday', media: [], account_ids: ['sa1'], mode: 'SCHEDULE', scheduled_at: '2026-09-20T10:00:00.000Z', idea_id: null, needs_approval: true, reel_project_id: null, collaborators: [], post_type: 'FEED', captions: [], first_comment: '', labels: [] },
       { ...post, status: 'PENDING_APPROVAL', needs_approval: true, approval_run_id: 'run1' },
     );
     renderWithProviders(<ComposerDialog request={{ post }} accounts={accounts} onClose={onClose} />, { mocks: [update.mock] });
@@ -781,7 +762,7 @@ describe('ComposerDialog', () => {
     const post = makeSocialScheduledPost({ status: 'PENDING_APPROVAL', needs_approval: true, media: CAROUSEL, media_url: IMAGE_URL, media_type: 'IMAGE' });
     const update = updateMock(
       'sp1',
-      { text: 'Run club this Sunday', media: CAROUSEL, account_ids: ['sa1'], mode: 'DRAFT', scheduled_at: '2026-09-20T10:00:00.000Z', idea_id: null, needs_approval: true, reel_project_id: null, collaborators: [], post_type: 'FEED', captions: [], first_comment: '' },
+      { text: 'Run club this Sunday', media: CAROUSEL, account_ids: ['sa1'], mode: 'DRAFT', scheduled_at: '2026-09-20T10:00:00.000Z', idea_id: null, needs_approval: true, reel_project_id: null, collaborators: [], post_type: 'FEED', captions: [], first_comment: '', labels: [] },
       { ...post, status: 'DRAFT' },
     );
     renderWithProviders(<ComposerDialog request={{ post }} accounts={accounts} onClose={onClose} />, { mocks: [update.mock] });
@@ -792,6 +773,22 @@ describe('ComposerDialog', () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
     expect(update.result).toHaveBeenCalledTimes(1);
     expect(dialogsMock.notify).toHaveBeenCalledWith(t('marketing.social.draftSaved'), 'success');
+  });
+
+  it('copies a post as a new one: its words, networks and labels, with no date', async () => {
+    const onClose = vi.fn();
+    const copyOf = makeSocialScheduledPost({ text: 'Again', labels: ['Event'], idea_id: 'i3' });
+    const create = createMock(draftInput({ text: 'Again', media: [], account_ids: ['sa1'], scheduled_at: null, labels: ['Event'] }));
+    renderWithProviders(<ComposerDialog request={{ copyOf }} accounts={accounts} onClose={onClose} />, { mocks: [create.mock] });
+    const dialog = screen.getByRole('dialog', { name: t('marketing.social.createPost') });
+    fireEvent.click(within(dialog).getByTestId('social-post-draft'));
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(create.result).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens a post with the words suggested for it in place of its own', () => {
+    renderWithProviders(<ComposerDialog request={{ post: makeSocialScheduledPost(), text: 'Better words' }} accounts={accounts} onClose={vi.fn()} />);
+    expect(screen.getByRole('textbox', { name: t('marketing.social.postText') })).toHaveValue('Better words');
   });
 
   it('shows the reviewer’s note on a draft that came back, and not on a post that is on its way', () => {

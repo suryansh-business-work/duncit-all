@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Chip, Stack } from '@mui/material';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
+import ContactMapPanel from '../found-contacts/ContactMapPanel';
 import AudienceListHeader from '../target-audience-page/AudienceListHeader';
 import type { AudienceListRow } from '../target-audience-page/helpers';
 import CountsPanel from './CountsPanel';
@@ -16,6 +17,7 @@ import type { CrmAudienceCounts, CrmAudienceField } from './types';
 /** A saved CRM list: how it was built, how big it is and who is in it. */
 export default function CrmListDetail({ list }: Readonly<{ list: AudienceListRow }>) {
   const { t } = useTranslation();
+  const [checkedAt, setCheckedAt] = useState('');
   const counts = useQuery<{ crmAudienceCounts: CrmAudienceCounts }>(CRM_AUDIENCE_COUNTS, {
     variables: { list_id: list.id },
     fetchPolicy: 'cache-and-network',
@@ -49,13 +51,14 @@ export default function CrmListDetail({ list }: Readonly<{ list: AudienceListRow
       <AudienceListHeader list={list} chips={chips} />
       {counts.error && <Alert severity="error">{parseApiError(counts.error, t('marketing.crmAudience.previewFailed'))}</Alert>}
       <CountsPanel counts={counts.data?.crmAudienceCounts ?? null} loading={counts.loading} />
+      <ContactMapPanel key={list.id} listId={list.id} onChecked={setCheckedAt} />
       {list.mode === 'FIXED' ? (
         <>
           <Alert severity="info">{t('marketing.crmAudience.remove.fixed')}</Alert>
-          <LeadTable query={CRM_AUDIENCE_MEMBERS_TABLE} root="crmAudienceMembersTable" variables={{ list_id: list.id }} version={list.id} />
+          <LeadTable query={CRM_AUDIENCE_MEMBERS_TABLE} root="crmAudienceMembersTable" variables={{ list_id: list.id }} version={`${list.id}:${checkedAt}`} />
         </>
       ) : (
-        <RemovableMembers listId={list.id} />
+        <RemovableMembers listId={list.id} checkedAt={checkedAt} />
       )}
     </Stack>
   );

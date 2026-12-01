@@ -1,3 +1,5 @@
+import type { FoundContact } from '../found-contacts/types';
+
 /** The lead types a CRM audience draws from, as the API names them. */
 export const LEAD_TYPES = ['VENUE_LEAD', 'HOST_LEAD', 'CREATOR_LEAD', 'COMMUNITY_LEAD', 'ECOMM_LEAD', 'WA_USER_LEAD'] as const;
 export type LeadType = (typeof LEAD_TYPES)[number];
@@ -48,4 +50,6 @@ export interface CrmAudienceLead {
   phone: string;
   last_activity_at: string | null;
   created_at: string | null;
+  /** Only on the members of a saved list. */
+  found_contacts?: FoundContact[] | null;
 }

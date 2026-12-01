@@ -12,6 +12,7 @@ import type {
 import type { LeadType } from '../crm-audience-page/types';
 import type { AudienceListFilterRow, StoredRuleGroup } from '../target-audience-page/helpers';
 import type { AudienceMode } from '../audiences-page/mode';
+import type { FoundSource, FoundVia } from '../found-contacts/types';
 
 export type {
   CampaignAudienceKind,
@@ -98,6 +99,8 @@ export interface CampaignAudienceCheck {
   total: number;
   reachable: number;
   skips: CampaignSkipCount[];
+  /** Email and WhatsApp: the people reached on a contact the mapping found, by where it was. */
+  found: { source: FoundSource; count: number }[];
   accounts: number;
   no_account: number;
   push: { device: CampaignDevice; count: number }[];
@@ -233,6 +236,9 @@ export interface CampaignRecipient {
   person_id: string | null;
   name: string;
   address: string;
+  /** Set when the address is one the contact mapping found. */
+  found_via: FoundVia | null;
+  found_source: FoundSource | null;
   status: CampaignRecipientStatus;
   reason_code: CampaignSkipReason | null;
   reason: string;
@@ -340,6 +346,8 @@ const CAMPAIGN_RECIPIENT_FIELDS = gql`
     person_id
     name
     address
+    found_via
+    found_source
     status
     reason_code
     reason
@@ -543,6 +551,10 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
       reachable
       skips {
         reason
+        count
+      }
+      found {
+        source
         count
       }
       accounts

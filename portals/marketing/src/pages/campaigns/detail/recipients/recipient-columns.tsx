@@ -5,6 +5,7 @@ import { isAppChannel, type CampaignChannel } from '../../channels';
 import { deviceLabel, personLabel, skipReasonLabel, statusLabel, type T } from '../../labels';
 import type { CampaignRecipient } from '../../queries';
 import type { CampaignNumbers } from '../../rates';
+import { foundHow } from '../../../found-contacts/labels';
 import { RecipientStatusChip } from '../../shared/history';
 
 type Column = DuncitColumn<CampaignRecipient>;
@@ -16,6 +17,17 @@ interface Args {
   currency: string;
   formatDateTime: (value: Date | string) => string;
 }
+
+/** How the contact mapping found the address they were written to on; a dash when it is their own. An app campaign writes to accounts. */
+const foundColumn = (t: T): Column => ({
+  field: 'found_source',
+  headerName: t('marketing.foundContacts.addressFound'),
+  type: 'text',
+  minWidth: 220,
+  sortable: false,
+  filterable: false,
+  valueGetter: ({ found_via, found_source }) => (found_via && found_source ? foundHow(t, { via: found_via, source: found_source }) : EM_DASH),
+});
 
 /** Why somebody was left out, or what the mail server said. */
 const reasonText = (t: T, { reason_code, reason }: CampaignRecipient): string => (reason_code ? skipReasonLabel(t, reason_code) : reason) || EM_DASH;
@@ -104,6 +116,7 @@ export function recipientColumns(args: Args): Column[] {
   });
   return [
     ...who(t),
+    ...(isAppChannel(args.channel) ? [] : [foundColumn(t)]),
     ...outcome(t),
     moment('sent_at', t('marketing.common.sent')),
     moment('opened_at', t('marketing.campaigns.column.opened')),

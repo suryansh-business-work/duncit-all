@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { FOUND_CONTACT_FIELDS } from '../found-contacts/queries';
 
 export const CRM_AUDIENCE_FIELDS = gql`
   query CrmAudienceFields {
@@ -86,10 +87,14 @@ export const CRM_AUDIENCE_MEMBERS_TABLE = gql`
       total
       rows {
         ...CrmAudienceLeadFields
+        found_contacts {
+          ...FoundContactFields
+        }
       }
     }
   }
   ${LEAD}
+  ${FOUND_CONTACT_FIELDS}
 `;
 
 export const REMOVE_CRM_AUDIENCE_MEMBERS = gql`

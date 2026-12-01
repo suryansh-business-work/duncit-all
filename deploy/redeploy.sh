@@ -44,7 +44,7 @@ declare -A PORT_OF=(
   [communications]=2035 [logs]=2036 [analytics]=2037
   [ecomm-portal]=2038 [ecomm-store]=2039
   [lite]=2040 [localization]=2042 [cms-site]=2043
-  [targets]=2044 [gig-jobs]=2045 [mcp]=2046 [loyalty]=2047 [tests]=2048 [intel]=2049 [uploads]=2050
+  [targets]=2044 [gig-jobs]=2045 [mcp]=2046 [loyalty]=2047 [tests]=2048 [intel]=2049 [uploads]=2050 [workflows]=2051
 )
 
 requested_raw="${SERVICES:-}"

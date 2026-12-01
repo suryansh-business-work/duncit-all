@@ -6,6 +6,7 @@ import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useAiFill } from '@/features/leads-list/useAiFill';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useEmailStatuses } from '@/screens/lead/tabs/contacts/useEmailStatuses';
 import { LeadListAiRowCard } from './LeadListAiRowCard';
 import { LeadListSheet } from './LeadListSheet';
 
@@ -23,6 +24,8 @@ interface Props {
 export function LeadListAiSheet({ open, entity, onClose, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
   const ai = useAiFill(entity, t);
+  const statuses = useEmailStatuses(ai.emails);
+  const error = ai.error ?? statuses.error;
   const busy = ai.busy !== null;
   const title =
     entity === 'VENUE_LEAD'
@@ -39,7 +42,7 @@ export function LeadListAiSheet({ open, entity, onClose, onSaved }: Readonly<Pro
   };
   return (
     <LeadListSheet open={open} title={title} onClose={close} busy={busy} testID="ai-sheet">
-      {ai.error ? <AuthAlert message={ai.error} testID="ai-error" /> : null}
+      {error ? <AuthAlert message={error} testID="ai-error" /> : null}
       {ai.step === 'input' ? (
         <YStack gap="$3">
           <Text color="$muted">
@@ -69,7 +72,14 @@ export function LeadListAiSheet({ open, entity, onClose, onSaved }: Readonly<Pro
             {t('crmApp.leadList.aiFound', { count: ai.rows.length })}
           </Text>
           {ai.rows.map((row) => (
-            <LeadListAiRowCard key={row._id} entity={entity} row={row} onChange={ai.updateRow} />
+            <LeadListAiRowCard
+              key={row._id}
+              entity={entity}
+              row={row}
+              statuses={statuses}
+              onChange={ai.updateRow}
+              onEmailLeft={ai.emailEdited}
+            />
           ))}
           <XStack justifyContent="flex-end" gap="$2">
             <DuncitButton

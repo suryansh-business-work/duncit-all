@@ -35,6 +35,7 @@ export interface LeadListRow {
     classification_label: string;
     tone: string;
     qualification: string;
+    verification: string;
   } | null;
   matched_user?: { platforms_used: string[]; last_activity_at?: string | null } | null;
 }
@@ -66,6 +67,9 @@ export interface LeadListCopy {
 
 export interface LeadListKind {
   copy: LeadListCopy;
+  /** The portal table's id (a downloaded file's name) and the server query behind the list. */
+  tableId: string;
+  table: string;
   /** The server sort/filter field of the name and of the extra column. */
   nameField: string;
   extraField: string | null;
@@ -92,6 +96,8 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
       deleted: 'crm.venueLeads.venueLeadDeleted',
       empty: 'crm.venueLeads.emptyText',
     },
+    tableId: 'crm-venue-leads',
+    table: 'venueLeadsTable',
     nameField: 'venue_name',
     extraField: null,
     statusList: 'venue_lead_statuses',
@@ -113,6 +119,8 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
       deleted: 'crm.hostLeads.hostLeadDeleted',
       empty: 'crm.hostLeads.emptyText',
     },
+    tableId: 'crm-host-leads',
+    table: 'hostLeadsTable',
     nameField: 'host_name',
     extraField: 'host_type',
     statusList: 'host_lead_statuses',
@@ -134,6 +142,8 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
       deleted: 'crm.ecommLeads.ecommLeadDeleted',
       empty: 'crm.ecommLeads.emptyText',
     },
+    tableId: 'crm-ecomm-leads',
+    table: 'ecommLeadsTable',
     nameField: 'seller_name',
     extraField: 'brand_name',
     statusList: 'host_lead_statuses',
@@ -155,6 +165,8 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
       deleted: 'crm.creatorLeads.leadDeleted',
       empty: 'crm.creatorLeads.emptyText',
     },
+    tableId: 'crm-creator-leads',
+    table: 'creatorLeadsTable',
     nameField: 'creator_name',
     extraField: 'primary_platform',
     statusList: 'host_lead_statuses',
@@ -176,6 +188,8 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
       deleted: 'crm.communityLeads.leadDeleted',
       empty: 'crm.communityLeads.emptyText',
     },
+    tableId: 'crm-community-leads',
+    table: 'communityLeadsTable',
     nameField: 'community_name',
     extraField: 'community_type',
     statusList: 'host_lead_statuses',

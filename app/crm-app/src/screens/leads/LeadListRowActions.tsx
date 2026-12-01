@@ -9,13 +9,15 @@ interface Props {
   onEdit: (row: Row) => void;
   onLogNote: (row: Row) => void;
   onFollowUp: (row: Row) => void;
+  onSelect: (row: Row) => void;
   onDelete: (row: Row) => void;
   onClose: () => void;
 }
 
 /**
  * A listed lead's actions in one bottom sheet: open it, edit it, log a note,
- * schedule a follow-up, or delete it (which still asks to confirm).
+ * schedule a follow-up, start selecting with it, or delete it (which still
+ * asks to confirm).
  */
 export function LeadListRowActions({
   row,
@@ -23,6 +25,7 @@ export function LeadListRowActions({
   onEdit,
   onLogNote,
   onFollowUp,
+  onSelect,
   onDelete,
   onClose,
 }: Readonly<Props>) {
@@ -48,6 +51,12 @@ export function LeadListRowActions({
           label: t('crmApp.lead.addReminder'),
           icon: 'alarm-add',
           onPress: act(onFollowUp),
+        },
+        {
+          key: 'select',
+          label: t('crmApp.leadList.select'),
+          icon: 'check-box',
+          onPress: act(onSelect),
         },
         {
           key: 'delete',

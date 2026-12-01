@@ -14,7 +14,7 @@ export const CrmAppVenueLeadsTableDocument = gql(`
       rows {
         id name: venue_name city lead_status priority assigned_to next_follow_up_date created_at
         super_category { name } contacts { mobile_number email } is_duplicate distance_km geo_precision
-        quality { score classification_label tone qualification }
+        quality { score classification_label tone qualification verification }
         matched_user { platforms_used last_activity_at }
       }
     }
@@ -28,7 +28,7 @@ export const CrmAppHostLeadsTableDocument = gql(`
       rows {
         id name: host_name extra: host_type city lead_status priority assigned_to next_follow_up_date created_at
         super_category { name } contacts { mobile_number email } is_duplicate distance_km geo_precision
-        quality { score classification_label tone qualification }
+        quality { score classification_label tone qualification verification }
         matched_user { platforms_used last_activity_at }
       }
     }
@@ -42,7 +42,7 @@ export const CrmAppEcommLeadsTableDocument = gql(`
       rows {
         id name: seller_name extra: brand_name city lead_status priority assigned_to next_follow_up_date created_at
         super_category { name } contacts { mobile_number email } is_duplicate distance_km geo_precision
-        quality { score classification_label tone qualification }
+        quality { score classification_label tone qualification verification }
         matched_user { platforms_used last_activity_at }
       }
     }
@@ -56,7 +56,7 @@ export const CrmAppCreatorLeadsTableDocument = gql(`
       rows {
         id name: creator_name extra: primary_platform city lead_status priority assigned_to next_follow_up_date created_at
         super_category { name } contacts { mobile_number email } is_duplicate distance_km geo_precision
-        quality { score classification_label tone qualification }
+        quality { score classification_label tone qualification verification }
       }
     }
   }
@@ -69,7 +69,7 @@ export const CrmAppCommunityLeadsTableDocument = gql(`
       rows {
         id name: community_name extra: community_type city lead_status priority assigned_to next_follow_up_date created_at
         super_category { name } contacts { mobile_number email } is_duplicate distance_km geo_precision
-        quality { score classification_label tone qualification }
+        quality { score classification_label tone qualification verification }
       }
     }
   }
@@ -125,5 +125,28 @@ export const CrmAppExcelImportDocument = gql(`
     crmExcelImport(entity: $entity, content_base64: $content_base64, mapping: $mapping) {
       inserted failed errors { row message }
     }
+  }
+`);
+
+/** A card's quality quick view: what each criterion earned, and the total (the portal's popover). */
+export const CrmAppLeadQualityQuickViewDocument = gql(`
+  query CrmAppLeadQualityQuickView($entity_type: CrmEntityType!, $lead_id: ID!) {
+    crmLeadQuality(entity_type: $entity_type, lead_id: $lead_id) {
+      result { score max_score criteria { key name max earned status } }
+    }
+  }
+`);
+
+/** A blank spreadsheet with the lead columns, to fill in and import. */
+export const CrmAppExcelTemplateDocument = gql(`
+  query CrmAppExcelTemplate($entity: CrmAiEntity!) {
+    crmExcelTemplate(entity: $entity) { filename content_base64 }
+  }
+`);
+
+/** Every lead of the kind as a spreadsheet. */
+export const CrmAppExcelExportDocument = gql(`
+  query CrmAppExcelExport($entity: CrmAiEntity!) {
+    crmExcelExport(entity: $entity) { filename content_base64 }
   }
 `);

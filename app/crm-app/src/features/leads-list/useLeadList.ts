@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import type { CrmLeadNearInput } from '@/generated/graphql/graphql';
 import type { LeadKind } from '@/features/leads/leadKinds';
-import { usePagedSearch } from '@/hooks/usePagedSearch';
+import { PAGE_SIZE, usePagedSearch } from '@/hooks/usePagedSearch';
+import type { LeadListFilters } from './filterFields';
 import { LEAD_LIST_KINDS, type LeadListRow } from './listKinds';
-import { toTableQuery, type LeadListFilters, type LeadListSort } from './listQuery';
+import { toTableQuery, type LeadListSort } from './listQuery';
 
 export interface LeadListParams {
   kind: LeadKind;
@@ -43,20 +44,28 @@ const NO_SUMMARY: LeadListSummary = {
 export function useLeadList(params: LeadListParams, fallbackError: string) {
   const { kind, search, filters, sort, near } = params;
   const [summary, setSummary] = useState<LeadListSummary>(NO_SUMMARY);
+  /** The view on screen: what page 1 asks the server for. */
+  const view = useMemo(() => {
+    const definition = LEAD_LIST_KINDS[kind];
+    const input = { search, filters, sort, kind: definition, nearby: Boolean(near) };
+    return { query: toTableQuery(input, 1, PAGE_SIZE), near };
+  }, [kind, search, filters, sort, near]);
+  const readPage = useCallback(
+    (page: number, pageSize: number) =>
+      LEAD_LIST_KINDS[kind].fetchPage({
+        query: { ...view.query, page, page_size: pageSize },
+        near: view.near,
+      }),
+    [kind, view],
+  );
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
-      const definition = LEAD_LIST_KINDS[kind];
-      const nearby = Boolean(near);
-      const query = toTableQuery(
-        { search, filters, sort, kind: definition, nearby },
-        page,
-        pageSize,
-      );
+      const nearby = Boolean(view.near);
       const report = (next: Omit<LeadListSummary, 'seq' | 'nearby'>) => {
         if (page === 1) setSummary((prev) => ({ ...next, seq: prev.seq + 1, nearby }));
       };
       try {
-        const result = await definition.fetchPage({ query, near });
+        const result = await readPage(page, pageSize);
         report({ total: result.total, unplaced: result.unplaced ?? null, failed: false });
         return { rows: result.rows, total: result.total };
       } catch (error) {
@@ -64,11 +73,11 @@ export function useLeadList(params: LeadListParams, fallbackError: string) {
         throw error;
       }
     },
-    [kind, search, filters, sort, near],
+    [readPage, view],
   );
   const list = usePagedSearch<LeadListRow>(fetchPage, {
     fallbackError,
     scope: 'crm-app/useLeadList',
   });
-  return { ...list, summary };
+  return { ...list, summary, view, readPage };
 }

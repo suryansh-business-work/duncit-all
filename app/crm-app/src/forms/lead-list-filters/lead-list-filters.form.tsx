@@ -1,16 +1,16 @@
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { CRM_QUALIFICATION_KEY } from '@duncit/utils';
 import { XStack, YStack } from 'tamagui';
 
 import { ChoiceField, type ChoiceOption } from '@/components/ChoiceField';
 import { DuncitButton } from '@/components/DuncitButton';
-import { TextField } from '@/components/TextField';
+import { fixedFilterChoices } from '@/features/leads-list/filterFields';
 import type { LeadListKind } from '@/features/leads-list/listKinds';
 import { sortFieldsFor } from '@/features/leads-list/listQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
 import { LeadListRangeFields } from './LeadListRangeFields';
+import { LeadListNumberFilter, LeadListTextFilter } from './LeadListValueFilters';
 import { makeLeadListFiltersSchema, type LeadListFilterValues } from './lead-list-filters.types';
 
 /** The pickable values of a listing's enum filters (statuses, priorities, people, super categories). */
@@ -56,20 +56,7 @@ export function LeadListFiltersForm({
         { value: 'asc', label: t('crmApp.leadList.ascending') },
         { value: 'desc', label: t('crmApp.leadList.descending') },
       ],
-      platforms: [
-        { value: 'ANDROID', label: t('ui.platforms.android') },
-        { value: 'IOS', label: t('ui.platforms.ios') },
-        { value: 'WEB', label: t('ui.platforms.web') },
-      ],
-      qualifications: Object.entries(CRM_QUALIFICATION_KEY).map(([value, key]) => ({
-        value,
-        label: t(key),
-      })),
-      verifications: [
-        { value: 'COMPLETE', label: t('crm.leadQuality.verificationComplete') },
-        { value: 'IN_PROGRESS', label: t('crm.leadQuality.verificationInProgress') },
-        { value: 'PENDING', label: t('crm.leadQuality.verificationPending') },
-      ],
+      ...fixedFilterChoices(t),
     }),
     [kind, nearby, t],
   );
@@ -90,9 +77,75 @@ export function LeadListFiltersForm({
         options={choices.dir}
         testID="filter-dir"
       />
+      <LeadListTextFilter
+        control={control}
+        name="name"
+        label={t(kind.copy.nameHeader)}
+        testID="filter-name"
+      />
+      {nearby ? (
+        <LeadListNumberFilter
+          control={control}
+          name="distance"
+          label={t('crm.nearby.distance')}
+          testID="filter-distance"
+        />
+      ) : null}
+      <LeadListNumberFilter
+        control={control}
+        name="score"
+        label={t('crm.leadQuality.columnHeader')}
+        testID="filter-score"
+      />
       <ChoiceField
         control={control}
-        name="statuses"
+        name="qualification.selected"
+        label={t('crm.leadQualityTab.qualificationColumn')}
+        options={choices.qualification}
+        multiple
+        testID="filter-qualification"
+      />
+      <ChoiceField
+        control={control}
+        name="verification.selected"
+        label={t('crm.leadQualityTab.verificationColumn')}
+        options={choices.verification}
+        multiple
+        testID="filter-verification"
+      />
+      {kind.matchedUser ? (
+        <ChoiceField
+          control={control}
+          name="platforms.selected"
+          label={t('crm.matchedUser.devices')}
+          options={choices.platforms}
+          multiple
+          testID="filter-platform"
+        />
+      ) : null}
+      {kind.extraField && kind.copy.extraHeader ? (
+        <LeadListTextFilter
+          control={control}
+          name="extra"
+          label={t(kind.copy.extraHeader)}
+          testID="filter-extra"
+        />
+      ) : null}
+      <LeadListTextFilter
+        control={control}
+        name="email"
+        label={t('shell.common.email')}
+        testID="filter-email"
+      />
+      <LeadListTextFilter
+        control={control}
+        name="city"
+        label={t('crm.common.city')}
+        testID="filter-city"
+      />
+      <ChoiceField
+        control={control}
+        name="status.selected"
         label={t('shell.common.status')}
         options={options.statuses}
         multiple
@@ -100,7 +153,7 @@ export function LeadListFiltersForm({
       />
       <ChoiceField
         control={control}
-        name="priorities"
+        name="priority.selected"
         label={t('crm.common.priority')}
         options={options.priorities}
         multiple
@@ -108,58 +161,23 @@ export function LeadListFiltersForm({
       />
       <ChoiceField
         control={control}
-        name="assignees"
-        label={t('crm.forms.assignedTo')}
-        options={options.users}
-        multiple
-        searchLabel={t('crmApp.leadList.searchPeople')}
-        testID="filter-assignee"
-      />
-      <ChoiceField
-        control={control}
-        name="superCategories"
+        name="superCategory.selected"
         label={t('crm.common.superCategory')}
         options={options.superCategories}
         multiple
         searchLabel={t('crmApp.leadList.searchCategories')}
         testID="filter-super-category"
       />
-      {kind.matchedUser ? (
-        <ChoiceField
-          control={control}
-          name="platforms"
-          label={t('crm.matchedUser.devices')}
-          options={choices.platforms}
-          multiple
-          testID="filter-platform"
-        />
-      ) : null}
       <ChoiceField
         control={control}
-        name="qualifications"
-        label={t('crm.leadQualityTab.qualificationColumn')}
-        options={choices.qualifications}
+        name="assignee.selected"
+        label={t('crm.forms.assignedTo')}
+        options={options.users}
         multiple
-        testID="filter-qualification"
+        searchLabel={t('crmApp.leadList.searchPeople')}
+        testID="filter-assignee"
       />
-      <ChoiceField
-        control={control}
-        name="verifications"
-        label={t('crm.leadQualityTab.verificationColumn')}
-        options={choices.verifications}
-        multiple
-        testID="filter-verification"
-      />
-      <TextField control={control} name="city" label={t('crm.common.city')} testID="filter-city" />
-      {kind.extraField && kind.copy.extraHeader ? (
-        <TextField
-          control={control}
-          name="extra"
-          label={t(kind.copy.extraHeader)}
-          testID="filter-extra"
-        />
-      ) : null}
-      <LeadListRangeFields control={control} nearby={nearby} />
+      <LeadListRangeFields control={control} />
       <XStack gap="$2" justifyContent="flex-end">
         <DuncitButton
           label={t('shell.table.clearAll')}

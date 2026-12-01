@@ -25,6 +25,28 @@ interface NearbyState {
 
 const IDLE: NearbyState = { near: null, search: null, phase: 'idle', messageKey: '', fromSeq: 0 };
 
+/** The portal's own limits: wait this long for a position, or take one this recent. */
+export const LOCATE_TIMEOUT_MS = 15_000;
+export const RECENT_FIX_MS = 60_000;
+
+/** Where the phone is: a fix from the last minute, or a new one within 15 seconds. */
+async function locate() {
+  const recent = await Location.getLastKnownPositionAsync({ maxAge: RECENT_FIX_MS });
+  if (recent) return recent;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error('location timed out')), LOCATE_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }),
+      late,
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * A listing's Nearby leads search (the portal's useNearbyLeads): around the
  * phone's position or a picked city (and area), within a radius. The listing
@@ -55,7 +77,7 @@ export function useNearbySearch() {
         fail('crmApp.leadList.geoDenied');
         return;
       }
-      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+      const position = await locate();
       searching({ lat: position.coords.latitude, lng: position.coords.longitude });
     } catch (error) {
       logs.crmApp.warn('crm-app/useNearbySearch', 'locate', { error });

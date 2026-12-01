@@ -1,7 +1,11 @@
+import * as FileSystem from 'expo-file-system/legacy';
+import * as SecureStore from 'expo-secure-store';
+import * as Sharing from 'expo-sharing';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { CrmAppLeadsToMoveDocument, CrmAppMoveLeadsDocument } from '@/graphql/leadMove';
 import { gqlRequest } from '@/services/graphql.client';
+import { STORAGE_KEYS } from '@/services/secure-storage';
 import { renderWithTheme } from '@/test-utils';
 import { ApiError } from '@/utils/errors';
 import { MoveLeadsScreen } from '../move-leads/MoveLeadsScreen';
@@ -12,6 +16,7 @@ const mockNav = { navigate: jest.fn() };
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => mockNav }));
 
 const request = gqlRequest as jest.Mock;
+const stored = (SecureStore as unknown as { __store: Map<string, string> }).__store;
 const SLOW = { timeout: 2000 };
 
 const lead = (over: Record<string, unknown> = {}) => ({
@@ -22,6 +27,7 @@ const lead = (over: Record<string, unknown> = {}) => ({
   lead_status: 'Follow-up',
   assigned_to: 'Ravi',
   quality_score: 72.4,
+  created_at: '2026-11-02T06:00:00.000Z',
   ...over,
 });
 const BARE = lead({
@@ -31,6 +37,7 @@ const BARE = lead({
   area: '',
   assigned_to: '',
   quality_score: null,
+  created_at: null,
 });
 const RESULT = {
   to: 'HOST_LEAD',
@@ -75,6 +82,7 @@ const open = async () => {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  stored.clear();
   rows = [lead(), BARE];
   move = () => ({ moveCrmLeads: RESULT });
   serve();
@@ -90,6 +98,9 @@ describe('MoveLeadsScreen', () => {
     expect(screen.getByText('Baner, Pune · Follow-up')).toBeOnTheScreen();
     expect(screen.getByText('Ravi · Quality: 72')).toBeOnTheScreen();
     expect(screen.getByText('Unassigned')).toBeOnTheScreen();
+    // When each was added; nothing to say of one with no date.
+    expect(screen.getByText('Added: 02 Nov 2026')).toBeOnTheScreen();
+    expect(screen.getAllByText(/^Added: /)).toHaveLength(1);
     expect(screen.getByTestId('move-status')).toHaveTextContent(
       'Tick the leads to move in the list below.',
     );
@@ -233,6 +244,110 @@ describe('MoveLeadsScreen', () => {
       'Move at most 100 leads at a time.',
     );
     expect(screen.getByTestId('move-submit')).toBeDisabled();
+  });
+
+  it('sorts by any column the server sorts by, its usual way round first, and turns it around', async () => {
+    await open();
+    const sorted = () => {
+      const { query } = callsTo(CrmAppLeadsToMoveDocument).at(-1)?.[1] ?? {};
+      return [query?.sort_by, query?.sort_dir];
+    };
+    expect(screen.getByLabelText('Added, Descending')).toHaveProp('aria-checked', true);
+    const steps: [string, string[]][] = [
+      ['name', ['name', 'asc']],
+      ['name', ['name', 'desc']],
+      ['quality_score', ['quality_score', 'desc']],
+      ['city', ['city', 'asc']],
+      ['lead_status', ['lead_status', 'asc']],
+      ['assigned_to', ['assigned_to', 'asc']],
+      ['created_at', ['created_at', 'desc']],
+    ];
+    for (const [field, expected] of steps) {
+      fireEvent.press(screen.getByTestId(`move-sort-${field}`));
+      await waitFor(() => expect(sorted()).toEqual(expected), SLOW);
+    }
+  });
+
+  it('ticks every loaded lead at once, and unticks them', async () => {
+    await open();
+    const all = () => screen.getByTestId('move-select-all');
+    expect(all()).toHaveProp('aria-checked', false);
+    fireEvent.press(all());
+    expect(screen.getByTestId('move-lead-l1')).toHaveProp('aria-checked', true);
+    expect(screen.getByTestId('move-lead-l2')).toHaveProp('aria-checked', true);
+    expect(screen.getByTestId('move-status')).toHaveTextContent('2 leads ticked.');
+    // Every box ticked by hand reads the same as ticking them all.
+    fireEvent.press(screen.getByTestId('move-lead-l2'));
+    expect(all()).toHaveProp('aria-checked', false);
+    fireEvent.press(screen.getByTestId('move-lead-l2'));
+    expect(all()).toHaveProp('aria-checked', true);
+    fireEvent.press(all());
+    expect(screen.getByTestId('move-status')).toHaveTextContent(
+      'Tick the leads to move in the list below.',
+    );
+    expect(screen.queryByTestId('move-select-all-cap')).toBeNull();
+  });
+
+  it('keeps the ticks of an earlier search when every loaded lead is ticked or unticked', async () => {
+    await open();
+    await press('move-lead-l1');
+    rows = [lead({ id: 'l9', name: 'Lawn' })];
+    fireEvent.changeText(screen.getByTestId('move-search'), 'lawn');
+    await screen.findByTestId('move-lead-l9', {}, SLOW);
+    fireEvent.press(screen.getByTestId('move-select-all'));
+    expect(screen.getByTestId('move-status')).toHaveTextContent('2 leads ticked.');
+    fireEvent.press(screen.getByTestId('move-select-all'));
+    expect(screen.getByTestId('move-status')).toHaveTextContent('1 lead ticked.');
+  });
+
+  it('ticks as many as one move takes when more are loaded, and says so', async () => {
+    rows = Array.from({ length: 101 }, (_, index) => lead({ id: `l${index + 1}` }));
+    await open();
+    fireEvent.press(screen.getByTestId('move-select-all'));
+    expect(screen.getByTestId('move-status')).toHaveTextContent('100 leads ticked.');
+    expect(screen.getByTestId('move-select-all-cap')).toHaveTextContent(
+      'Move at most 100 leads at a time.',
+    );
+    expect(screen.getByTestId('move-submit')).toBeEnabled();
+  });
+
+  it('says how the page works, folds the steps away, and stays closed once dismissed', async () => {
+    await open();
+    expect(
+      screen.getByText('1. Pick the lead type the leads are now, and the type they should be.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText(/^3\. Move them\./)).toBeOnTheScreen();
+    await press('move-intro-steps');
+    expect(screen.queryByText(/^3\. Move them\./)).toBeNull();
+    await press('move-intro-steps');
+    expect(screen.getByText(/^2\. Tick the leads to move\./)).toBeOnTheScreen();
+    await press('move-intro-dismiss');
+    expect(screen.queryByTestId('move-intro')).toBeNull();
+    expect(stored.get(STORAGE_KEYS.moveLeadsIntro)).toBe('1');
+    screen.unmount();
+    await open();
+    expect(screen.queryByTestId('move-intro')).toBeNull();
+  });
+
+  it('downloads the leads under the portal’s columns, and has the table’s other tools', async () => {
+    await open();
+    await press('move-tools-open');
+    expect(screen.getByTestId('move-tools-changes')).toBeOnTheScreen();
+    expect(screen.getByTestId('move-tools-api')).toBeOnTheScreen();
+    expect(screen.queryByTestId('move-tools-delete-all')).toBeNull();
+    await press('move-tools-download-all-csv');
+    await waitFor(() => expect(Sharing.shareAsync).toHaveBeenCalled());
+    expect(callsTo(CrmAppLeadsToMoveDocument).at(-1)?.[1]).toMatchObject({
+      entity_type: 'VENUE_LEAD',
+      query: { page: 1, page_size: 100, sort_by: 'created_at' },
+    });
+    const [uri, text] = (FileSystem.writeAsStringAsync as jest.Mock).mock.calls[0] as string[];
+    expect(uri).toBe('file:///cache/crm-move-leads-VENUE_LEAD-all.csv');
+    expect((text ?? '').slice(1).split('\r\n')).toEqual([
+      'Lead,"Area, city",Status,Owner,Quality,Added',
+      'Clay Studio,"Baner, Pune",Follow-up,Ravi,72,02 Nov 2026',
+      'Nomad,—,Follow-up,Unassigned,—,—',
+    ]);
   });
 
   it('says when the leads cannot be read, and reads them again on Retry', async () => {

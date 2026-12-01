@@ -1,24 +1,27 @@
 import type { CrmAiLeadEntity } from '@duncit/utils';
 
 import type { LeadKind } from '@/features/leads/leadKinds';
+import type { useCardFacts } from '@/features/leads-list/cardFacts';
 import type { useLeadListState } from '@/features/leads-list/useLeadListState';
 import { useTranslation } from '@/hooks/useTranslation';
 import { LeadListAiSheet } from './LeadListAiSheet';
+import { LeadListCardSheet } from './LeadListCardSheet';
 import { LeadListFiltersSheet } from './LeadListFiltersSheet';
 import { LeadListImportSheet, importSummary } from './LeadListImportSheet';
 import { LeadListNearbySheet } from './LeadListNearbySheet';
 import { LeadListRecalculate } from './LeadListRecalculate';
 
-export type ToolSheet = 'filters' | 'nearby' | 'ai' | 'import' | 'recalculate' | null;
+export type ToolSheet = 'filters' | 'nearby' | 'ai' | 'import' | 'recalculate' | 'cards' | null;
 
-/** Fill with AI and Excel import create venue and host leads (as on the portal). */
-const bulkEntity = (kind: LeadKind): CrmAiLeadEntity | null =>
+/** Fill with AI and the Excel files are for venue and host leads (as on the portal). */
+export const bulkEntity = (kind: LeadKind): CrmAiLeadEntity | null =>
   kind === 'VENUE_LEAD' || kind === 'HOST_LEAD' ? kind : null;
 
 interface Props {
   sheet: ToolSheet;
   kind: LeadKind;
   state: ReturnType<typeof useLeadListState>;
+  cards: ReturnType<typeof useCardFacts>;
   onClose: () => void;
   /** A result to show at the top of the list, nothing reloaded. */
   onStatus: (message: string) => void;
@@ -26,11 +29,12 @@ interface Props {
   onDone: (message: string) => void;
 }
 
-/** The kind list's tool sheets: filters, Nearby leads, Recalculate scores, Fill with AI, Excel import. */
+/** The kind list's tool sheets: filters, Nearby leads, Show on cards, Recalculate scores, Fill with AI, Excel import. */
 export function LeadListToolSheets({
   sheet,
   kind,
   state,
+  cards,
   onClose,
   onStatus,
   onDone,
@@ -46,8 +50,8 @@ export function LeadListToolSheets({
           kind={kind}
           nearby={state.nearbyOn}
           values={state.filterValues}
-          onApply={(values) => {
-            state.applyFilters(values);
+          onApply={(values, names) => {
+            state.applyFilters(values, names);
             onClose();
           }}
           onClear={() => {
@@ -64,6 +68,7 @@ export function LeadListToolSheets({
         onSubmit={state.startNearby}
         onClose={onClose}
       />
+      <LeadListCardSheet open={sheet === 'cards'} cards={cards} onClose={onClose} />
       <LeadListRecalculate
         open={sheet === 'recalculate'}
         kind={kind}

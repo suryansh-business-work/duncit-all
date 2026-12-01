@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { jobStarted } from '@/features/background-jobs/jobsStore';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { CrmAppRecalculateLeadScoresDocument } from '@/graphql/leadLists';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
+
+const SCOPE = 'crm-app/LeadListRecalculate';
 
 interface Props {
   open: boolean;
@@ -38,6 +41,7 @@ export function LeadListRecalculate({ open, kind, onClose, onDone }: Readonly<Pr
           entity_type: kind,
         },
       );
+      if (job.job_id) fireAndForget(jobStarted(job.job_id), logs.crmApp, SCOPE, 'jobStarted');
       onDone(
         job.job_id
           ? t('crm.leadQualityTab.recalculateScoresStarted', { count: job.total })
@@ -64,9 +68,7 @@ export function LeadListRecalculate({ open, kind, onClose, onDone }: Readonly<Pr
       cancelLabel={t('shell.common.cancel')}
       busy={busy}
       error={error}
-      onConfirm={() =>
-        fireAndForget(confirm(), logs.crmApp, 'crm-app/LeadListRecalculate', 'confirm')
-      }
+      onConfirm={() => fireAndForget(confirm(), logs.crmApp, SCOPE, 'confirm')}
       onCancel={cancel}
       testID="recalculate-dialog"
     />

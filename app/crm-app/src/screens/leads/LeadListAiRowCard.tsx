@@ -1,8 +1,10 @@
-import { Input, Label, Text, YStack } from 'tamagui';
+import { Input, Label, Text, XStack, YStack } from 'tamagui';
 import type { CrmAiLeadEntity, CrmAiRow } from '@duncit/utils';
 
 import { SURFACE } from '@/components/surface';
 import { useTranslation } from '@/hooks/useTranslation';
+import { EmailStatusBadge } from '@/screens/lead/tabs/contacts/EmailStatusBadge';
+import type { EmailStatuses } from '@/screens/lead/tabs/contacts/useEmailStatuses';
 
 type EditableField =
   'name' | 'city' | 'full_address' | 'mobile' | 'email' | 'lead_status' | 'priority';
@@ -10,11 +12,23 @@ type EditableField =
 interface Props {
   entity: CrmAiLeadEntity;
   row: CrmAiRow;
+  statuses: EmailStatuses;
   onChange: (id: number, patch: Partial<CrmAiRow>) => void;
+  /** The email was edited: its badge may look the new address up. */
+  onEmailLeft: () => void;
 }
 
-/** One AI-read lead to check before saving — the portal's editable grid row as a card; a row that failed is red. */
-export function LeadListAiRowCard({ entity, row, onChange }: Readonly<Props>) {
+/**
+ * One AI-read lead to check before saving — the portal's editable grid row as a card, the email with
+ * its verification badge; a row that failed is red.
+ */
+export function LeadListAiRowCard({
+  entity,
+  row,
+  statuses,
+  onChange,
+  onEmailLeft,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const fields: { name: EditableField; label: string; keyboard?: 'phone-pad' | 'email-address' }[] =
     [
@@ -50,6 +64,7 @@ export function LeadListAiRowCard({ entity, row, onChange }: Readonly<Props>) {
               id={id}
               value={row[field.name]}
               onChangeText={(text) => onChange(row._id, { [field.name]: text })}
+              onBlur={field.name === 'email' ? onEmailLeft : undefined}
               keyboardType={field.keyboard ?? 'default'}
               autoCapitalize={field.keyboard ? 'none' : 'sentences'}
               aria-label={field.label}
@@ -57,6 +72,11 @@ export function LeadListAiRowCard({ entity, row, onChange }: Readonly<Props>) {
               borderColor="$inputBorder"
               testID={id}
             />
+            {field.name === 'email' ? (
+              <XStack testID={`${id}-status`}>
+                <EmailStatusBadge email={row.email} statuses={statuses} />
+              </XStack>
+            ) : null}
           </YStack>
         );
       })}

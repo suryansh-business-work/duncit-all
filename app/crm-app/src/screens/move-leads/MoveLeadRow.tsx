@@ -4,7 +4,9 @@ import { Text, XStack, YStack, useTheme } from 'tamagui';
 
 import { SURFACE } from '@/components/surface';
 import { MOBILE } from '@/constants/design';
+import { movePlace, moveScore } from '@/features/lead-move/moveColumns';
 import type { LeadToMove } from '@/features/lead-move/useMoveLeads';
+import { displayDay } from '@/features/leads-list/listColumns';
 import { useTranslation } from '@/hooks/useTranslation';
 import { haptics } from '@/services/haptics';
 
@@ -14,15 +16,14 @@ interface Props {
   onToggle: (id: string) => void;
 }
 
-/** One lead to pick, as a tick box: who, where and how far along, then whose and how good. */
+/** One lead to pick, as a tick box: who, where and how far along, whose and how good, and when it was added. */
 function MoveLeadRowImpl({ row, ticked, onToggle }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const place = [row.area, row.city].filter(Boolean).join(', ');
-  const score =
-    typeof row.quality_score === 'number'
-      ? `${t('crm.moveLeads.colScore')}: ${Math.round(row.quality_score)}`
-      : '';
+  const place = movePlace(row);
+  const rounded = moveScore(row);
+  const score = rounded ? `${t('crm.moveLeads.colScore')}: ${rounded}` : '';
+  const added = displayDay(row.created_at);
   const toggle = () => {
     haptics.tap();
     onToggle(row.id);
@@ -56,6 +57,11 @@ function MoveLeadRowImpl({ row, ticked, onToggle }: Readonly<Props>) {
         <Text color="$muted" fontSize="$2">
           {[row.assigned_to || t('crm.moveLeads.unassigned'), score].filter(Boolean).join(' · ')}
         </Text>
+        {added ? (
+          <Text color="$muted" fontSize="$2">
+            {`${t('crm.moveLeads.colCreated')}: ${added}`}
+          </Text>
+        ) : null}
       </YStack>
     </XStack>
   );

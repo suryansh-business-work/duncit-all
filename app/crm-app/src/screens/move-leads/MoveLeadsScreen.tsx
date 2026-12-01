@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Text, XStack, YStack } from 'tamagui';
@@ -9,10 +9,12 @@ import { Card } from '@/components/Card';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { ActionBar } from '@/components/mobile/ActionBar';
-import { SearchBar } from '@/components/mobile/SearchBar';
 import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
+import { useTableSettled } from '@/features/background-jobs/useBackgroundJobs';
+import { NEWEST_FIRST, moveListColumns } from '@/features/lead-move/moveColumns';
 import { useLeadsToMove, useMoveLeads, type LeadToMove } from '@/features/lead-move/useMoveLeads';
+import type { ListSource } from '@/features/list-tools';
 import {
   MOVE_LEADS_LIMITS,
   MoveLeadsForm,
@@ -22,7 +24,13 @@ import {
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { MoveLeadRow } from './MoveLeadRow';
+import { MoveLeadsIntro } from './MoveLeadsIntro';
+import { MoveLeadsListHead } from './MoveLeadsListHead';
 import { MoveLeadsResult } from './MoveLeadsResult';
+
+const SCOPE = 'crm-app/MoveLeads';
+/** The server query behind the picker. */
+const TABLE = 'crmLeadsToMove';
 
 /**
  * CRM › Tools › Move leads: leads filed under the wrong lead type — a host
@@ -35,10 +43,29 @@ export function MoveLeadsScreen() {
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const listRef = useRef<FlatList<LeadToMove>>(null);
   const [search, setSearch] = useState('');
+  const [sort, setSort] = useState(NEWEST_FIRST);
   const moves = useMoveLeads();
   const { ticked, toggle, clear, pending, result } = moves;
   const form = useMoveLeadsForm(moves.ask);
-  const leads = useLeadsToMove(form.from, search);
+  const leads = useLeadsToMove(form.from, search, sort);
+  const { refresh, rows, total, view, fetchPage } = leads;
+  const reload = useCallback(
+    () => fireAndForget(refresh(), logs.crmApp, SCOPE, 'refresh'),
+    [refresh],
+  );
+  useTableSettled(TABLE, reload);
+  const source = useMemo<ListSource<LeadToMove>>(
+    () => ({
+      id: `crm-move-leads-${view.entity_type}`,
+      label: t('crm.moveLeads.tableLabel'),
+      columns: moveListColumns(t),
+      rows,
+      total,
+      fetchPage,
+      table: { name: TABLE, variables: view },
+    }),
+    [t, rows, total, fetchPage, view],
+  );
   // Ticks belong to the type they were made in.
   useEffect(() => clear(), [form.from, clear]);
 
@@ -79,18 +106,19 @@ export function MoveLeadsScreen() {
                 onClose={moves.closeResult}
               />
             ) : null}
+            <MoveLeadsIntro />
             <Card title={t('crm.moveLeads.subtitle')}>
-              <Text color="$muted">{t('crm.moveLeads.introSummary')}</Text>
               <MoveLeadsForm control={form.control} from={form.from} />
             </Card>
-            <Text fontSize="$6" fontWeight="800" role="heading">
-              {t('crm.moveLeads.tableLabel')}
-            </Text>
-            <SearchBar
-              value={search}
-              onChange={setSearch}
-              placeholder={t('crm.moveLeads.search')}
-              testID="move-search"
+            <MoveLeadsListHead
+              source={source}
+              search={search}
+              onSearch={setSearch}
+              sort={sort}
+              onSort={setSort}
+              ticked={ticked}
+              onTickAll={moves.tickAll}
+              onChanged={reload}
             />
           </YStack>
         }
@@ -143,7 +171,7 @@ export function MoveLeadsScreen() {
           cancelLabel={t('shell.common.cancel')}
           busy={moves.busy}
           error={moves.error}
-          onConfirm={() => fireAndForget(move(pending), logs.crmApp, 'crm-app/MoveLeads', 'move')}
+          onConfirm={() => fireAndForget(move(pending), logs.crmApp, SCOPE, 'move')}
           onCancel={moves.cancel}
           testID="move-dialog"
         />

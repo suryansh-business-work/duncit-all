@@ -29,6 +29,11 @@ services:
       QDRANT_URL: http://qdrant:6333
       # Speech to text (the `whisper` service below), internal network only.
       WHISPER_INTERNAL_URL: http://whisper:8000
+      # App Web Simulator workers (the `simulator*` services below), internal only.
+      SIMULATOR_BROWSER_URL: http://simulator:2060
+      SIMULATOR_RENDER_URL: http://simulator-render:2060
+      # How the render worker reaches this server for private media.
+      SIMULATOR_SERVER_URL: http://server:2001
       # Explicit for the same reason as prod: the image's final WORKDIR is
       # /app/server, so the cwd-relative default would miss the bind mount.
       APP_BUILDS_DIR: /app/app-builds
@@ -77,6 +82,7 @@ services:
     networks:
       - default
       - signoz-net
+      - simulator-net
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:2001/health || exit 1"]
       interval: 30s
@@ -551,7 +557,61 @@ services:
     ports:
       - "127.0.0.1:2128:8081"
 
+  # App Web Simulator (Tech portal): real browsers, and the video renderer. Internal
+  # only, on a network of their own with the API server; capped so neither can
+  # starve it. See simulator/README.md.
+  simulator:
+    image: ${DOCKERHUB_USERNAME}/duncit-simulator:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-simulator
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit-staging/simulator.env
+    environment:
+      SIMULATOR_ROLE: browser
+      SIMULATOR_MAX_SESSIONS: "1"
+    volumes:
+      - simulator-work:/work
+    networks:
+      - simulator-net
+    shm_size: "1gb"
+    mem_limit: 2500m
+    cpus: 1.5
+    pids_limit: 1024
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # Docker's own profile plus the user namespaces Chromium's sandbox is made of.
+      - seccomp:/opt/duncit-staging/simulator-seccomp.json
+    stop_grace_period: 60s
+
+  simulator-render:
+    image: ${DOCKERHUB_USERNAME}/duncit-simulator:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-simulator-render
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit-staging/simulator.env
+    environment:
+      SIMULATOR_ROLE: render
+    volumes:
+      - simulator-render-work:/work
+    networks:
+      - simulator-net
+    shm_size: "512m"
+    mem_limit: 2g
+    cpus: 1.0
+    pids_limit: 1024
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # Docker's own profile plus the user namespaces Chromium's sandbox is made of.
+      - seccomp:/opt/duncit-staging/simulator-seccomp.json
+    stop_grace_period: 60s
+
 networks:
+  # The API server and the simulator workers, and nobody else.
+  simulator-net:
   # Implicit project network for the duncit-staging stack (isolated from prod).
   default:
   # SignOz's network (created by its own compose at /opt/signoz). The staging
@@ -559,3 +619,7 @@ networks:
   signoz-net:
     external: true
     name: signoz-net
+
+volumes:
+  simulator-work:
+  simulator-render-work:

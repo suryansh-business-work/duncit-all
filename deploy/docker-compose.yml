@@ -23,6 +23,11 @@ services:
       QDRANT_URL: http://qdrant:6333
       # Speech to text (the `whisper` service below), internal network only.
       WHISPER_INTERNAL_URL: http://whisper:8000
+      # App Web Simulator workers (the `simulator*` services below), internal only.
+      SIMULATOR_BROWSER_URL: http://simulator:2060
+      SIMULATOR_RENDER_URL: http://simulator-render:2060
+      # How the render worker reaches this server for private media.
+      SIMULATOR_SERVER_URL: http://server:2001
       # Set explicitly, not left to the cwd-relative default: the image's final
       # WORKDIR is /app/server, so the default would resolve inside the app
       # rather than onto the bind mount below.
@@ -60,6 +65,7 @@ services:
     networks:
       - default
       - signoz-net
+      - simulator-net
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:2001/health || exit 1"]
       interval: 30s
@@ -570,7 +576,61 @@ services:
     ports:
       - "127.0.0.1:2028:8081"
 
+  # App Web Simulator (Tech portal): real browsers, and the video renderer. Internal
+  # only, on a network of their own with the API server; capped so neither can
+  # starve it. See simulator/README.md.
+  simulator:
+    image: ${DOCKERHUB_USERNAME}/duncit-simulator:${IMAGE_TAG:-latest}
+    container_name: duncit-simulator
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit/simulator.env
+    environment:
+      SIMULATOR_ROLE: browser
+      SIMULATOR_MAX_SESSIONS: "2"
+    volumes:
+      - simulator-work:/work
+    networks:
+      - simulator-net
+    shm_size: "1gb"
+    mem_limit: 4g
+    cpus: 3.0
+    pids_limit: 1024
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # Docker's own profile plus the user namespaces Chromium's sandbox is made of.
+      - seccomp:/opt/duncit/simulator-seccomp.json
+    stop_grace_period: 60s
+
+  simulator-render:
+    image: ${DOCKERHUB_USERNAME}/duncit-simulator:${IMAGE_TAG:-latest}
+    container_name: duncit-simulator-render
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit/simulator.env
+    environment:
+      SIMULATOR_ROLE: render
+    volumes:
+      - simulator-render-work:/work
+    networks:
+      - simulator-net
+    shm_size: "512m"
+    mem_limit: 3g
+    cpus: 2.0
+    pids_limit: 1024
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # Docker's own profile plus the user namespaces Chromium's sandbox is made of.
+      - seccomp:/opt/duncit/simulator-seccomp.json
+    stop_grace_period: 60s
+
 networks:
+  # The API server and the simulator workers, and nobody else.
+  simulator-net:
   # Implicit project network for the duncit stack.
   default:
   # SignOz's network (created by its own compose at /opt/signoz). The server
@@ -578,3 +638,7 @@ networks:
   signoz-net:
     external: true
     name: signoz-net
+
+volumes:
+  simulator-work:
+  simulator-render-work:

@@ -216,6 +216,30 @@ jobs:
             test-logs
           key: coverage-${{ matrix.group.name }}-${{ steps.key.outputs.hash }}
 
+  # The simulator worker is a standalone npm project, so no pnpm filter reaches it.
+  coverage-simulator:
+    needs: probe
+    if: ${{ !inputs.skip_coverage }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Run coverage
+        working-directory: simulator
+        run: |
+          npm ci --no-audit --no-fund
+          npm run test:coverage
+      - name: Collect lcov
+        if: always()
+        run: mkdir -p lcov-out && cp simulator/coverage/lcov.info lcov-out/simulator_coverage.info
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: lcov-simulator
+          path: lcov-out
+
   coverage-mobile:
     name: Coverage — mobile app
     runs-on: ubuntu-latest
@@ -421,7 +445,7 @@ jobs:
     # inside 90 minutes, so anything past that is hung, not slow: fail it and
     # let the next queued commit have the runner.
     timeout-minutes: 90
-    needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app]
+    needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-simulator]
     # This job's conclusion IS the quality-gate verdict, so it must never be
     # skipped — a skipped job reads as passed. `!cancelled()` runs it after a
     # failed coverage job (the scan still publishes) and after a failed probe

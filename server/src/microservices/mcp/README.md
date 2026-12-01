@@ -580,6 +580,21 @@ Real browsers on real Duncit applications. Category `simulator`; its tool names 
 
 Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code, and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
 
+### Video Generation (`/marketing/mcp`; derived from GraphQL)
+
+Clips are rendered by ComfyUI on the person's own computer, through the Duncit GPU bridge they paired. No tool renders in the cloud, and none can start that computer.
+
+| Work | Tools |
+|---|---|
+| Can I generate | `marketing_video_gen_setup` (the gate and its reasons, the computer, each model and what is missing) |
+| Plan | `marketing_create_video_gen_project`, `marketing_update_video_gen_project`, `marketing_plan_video_gen` (confirmed: AI on Duncit's key; answers at once, then read `marketing_video_gen_project`), `marketing_save_video_gen_scenes` |
+| Render | `marketing_video_gen_estimate`, `marketing_generate_video_gen_clips` and `marketing_calibrate_video_gen` (confirmed: they take over a computer), `marketing_video_gen_jobs`, `marketing_video_gen_job`, `marketing_cancel_video_gen_job`, `marketing_retry_video_gen_job`, `marketing_pick_video_gen_take` |
+| Edit | `marketing_build_video_gen_reel` (confirmed: replaces the reel's scenes), then the Reel Studio tools |
+| Share | `marketing_create_video_gen_share`, `marketing_update_video_gen_share`, `marketing_set_video_gen_share_visibility` (confirmed, outward; waits for a manager unless one asks), `marketing_video_gen_shares` (with insights), `marketing_delete_video_gen_share` |
+| Managers | `marketing_update_video_gen_model` |
+
+`startVideoGenPairing` and the watch page's own calls (`watchVideo`, `startWatchVideo`, `recordWatchVideo`) are kept out of MCP (`catalog/denylist.ts`). The bridge has an MCP server of its own over stdio (`packages/gpu-bridge`, command `mcp`) for a chat client on the same computer. The `make_video` prompt walks an agent through it.
+
 ### Social post pictures (`tools/marketing/`)
 
 The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`

@@ -240,6 +240,15 @@ const CONFIRM_FIELDS = new Set([
   'generateReelVoiceover',
   'generateReelSubtitles',
   'recommendNextReel',
+  // Video Generation: Deep Think runs on Duncit's own key; rendering takes over
+  // the person's computer; building the edit replaces the reel's scenes; a
+  // model switched on or off and a public video are everybody's.
+  'planVideoGen',
+  'generateVideoGenClips',
+  'calibrateVideoGen',
+  'buildVideoGenReel',
+  'updateVideoGenModel',
+  'setVideoGenShareVisibility',
   // HR: a hire grants the Employee console, an exit takes it away, a rehire
   // gives it back, and a bank change decides where a salary is paid.
   'hireHrEmployee',
@@ -342,6 +351,8 @@ const OUTWARD_FIELDS = new Set([
   'authenticateSimulatorSession',
   'runSimulatorSteps',
   'executeSimulatorScenario',
+  // Video Generation: a public video can be watched by anyone with its link.
+  'setVideoGenShareVisibility',
   'setCommissionOfferStatus',
   'addCommissionOfferMembers',
   'resendCommissionOfferMessages',

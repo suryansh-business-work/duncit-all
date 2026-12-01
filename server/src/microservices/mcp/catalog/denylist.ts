@@ -114,6 +114,12 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['removeSimulatorAccess', 'who may do what is decided by a person'],
   ['setSimulatorEmergencyStop', 'the emergency stop is a person’s switch'],
   ['simulatorLogsCsv', 'a whole log file is a download'],
+  // A pairing code is typed into the bridge by the person whose computer it is.
+  ['startVideoGenPairing', 'a pairing code is for the person at that computer'],
+  // A watch page's own calls: an agent watches nothing, and its "views" would be made up.
+  ['watchVideo', 'read by a public watch page; agents read videoGenShares'],
+  ['startWatchVideo', 'reported by a watch page when somebody presses play'],
+  ['recordWatchVideo', 'reported by a watch page as somebody watches'],
   // Signed Meta CDN links an AI client cannot open. The media tools read this
   // and send the pictures themselves (marketing_get_social_post_media, _batch,
   // marketing_get_social_video_frames).

@@ -87,6 +87,14 @@ export const REEL_EXPORT_RULE =
   'Reel exports: to export a reel as an MP4, start a cloud render with marketing_request_reel_export (it takes a few minutes), check it with marketing_reel_export until its status is READY, then give the user its download_url. marketing_reel_exports lists every export of a reel, the ones rendered in Reel Studio too. If the status is FAILED, report its error. Never make up a download link.';
 
 /**
+ * How an agent makes a generated video. The clips are rendered on the person's
+ * own computer, which an agent cannot start, and it never approves its own
+ * request to make one public.
+ */
+export const VIDEO_GEN_RULE =
+  'Video Generation: start with marketing_video_gen_setup. ready false means no clip can be rendered: tell the user which reason it gives and that they start ComfyUI and the Duncit GPU bridge on their own computer (Marketing, Create, Video Generation shows how), then stop. Otherwise: make the brief with marketing_create_video_gen_project from what the user said, run marketing_plan_video_gen after a yes and read marketing_video_gen_project until plan_status is READY, show the scenes and the prompt score, give the marketing_video_gen_estimate, and render with marketing_generate_video_gen_clips after a yes: DRAFT first, FINAL for the scenes they like. Follow marketing_video_gen_jobs, report a FAILED clip with its error, build the edit with marketing_build_video_gen_reel, and export it with marketing_request_reel_export. Share it with marketing_create_video_gen_share and make it public with marketing_set_video_gen_share_visibility only when the user asks; when it says awaiting_approval a manager decides in Approvals, never you. Nothing is rendered in the cloud: never offer that, and never make up a clip, a score, a time or a link.';
+
+/**
  * How an agent makes a pod banner. The pod comes from a link the person pastes
  * or a search; the pictures from the Media Library, or from public links the
  * person gives (copied onto the CDN). Then the person picks who designs it: a
@@ -157,6 +165,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: WHATSAPP_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: REEL_ENGINE_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: REEL_EXPORT_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
+  { rule: VIDEO_GEN_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: SOCIAL_MEDIA_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: SOCIAL_CHATS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: SOCIAL_FOLLOWERS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },

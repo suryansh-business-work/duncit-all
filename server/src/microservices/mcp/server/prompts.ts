@@ -413,6 +413,34 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       ),
   },
   {
+    name: 'make_video',
+    title: 'Make a marketing video on my own GPU',
+    description: 'Plan a marketing video with Deep Think, render its clips on the paired computer with ComfyUI, and lay them on a Reel Studio timeline.',
+    arguments: [{ name: 'idea', description: 'What the video is about.', required: true }],
+    tools: [
+      'marketing_video_gen_setup',
+      'marketing_create_video_gen_project',
+      'marketing_plan_video_gen',
+      'marketing_video_gen_project',
+      'marketing_video_gen_estimate',
+      'marketing_generate_video_gen_clips',
+      'marketing_video_gen_jobs',
+      'marketing_build_video_gen_reel',
+      'marketing_request_reel_export',
+    ],
+    render: (args) =>
+      lines(
+        `Help me make a marketing video about: ${promptValue(args.idea) ?? ''}`,
+        '1. Read marketing_video_gen_setup. If ready is false, tell me the reason and what to start on my computer, and stop.',
+        '2. Ask me for the audience, platform, shape, length and call to action you do not have yet, then make it with marketing_create_video_gen_project.',
+        `3. With my yes, run marketing_plan_video_gen (${META_CONFIRM}: true) and read marketing_video_gen_project until plan_status is READY or FAILED. Show me the hook, the scenes and the score with its reasons.`,
+        `4. Give me marketing_video_gen_estimate for DRAFT with the recommended installed model. With my yes, run marketing_generate_video_gen_clips (${META_CONFIRM}: true) and follow marketing_video_gen_jobs.`,
+        '5. Render FINAL only for the scenes I like. Report a failed clip with its error; do not retry without asking.',
+        '6. With my yes, run marketing_build_video_gen_reel, then offer to export it with marketing_request_reel_export.',
+        DATA_RULE
+      ),
+  },
+  {
     name: 'make_banner',
     title: 'Make a pod banner',
     description: 'Make a banner for a pod from its link or a search, with your own logos and photos — a Duncit banner style, or a layout this chat designs.',

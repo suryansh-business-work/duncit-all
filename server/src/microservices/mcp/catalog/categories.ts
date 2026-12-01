@@ -373,6 +373,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   marketingAgentTypeDefs: 'marketing',
   // Reel Studio: reels cut from Drive footage, posted from the Marketing console.
   reelTypeDefs: 'marketing',
+  // Video Generation: clips rendered on the person's own GPU, then edited in Reel Studio.
+  videoGenTypeDefs: 'marketing',
 
   analyticsTypeDefs: 'analytics',
   entityAnalyticsTypeDefs: 'analytics',

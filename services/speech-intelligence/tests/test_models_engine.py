@@ -80,6 +80,12 @@ class TestLibrary:
         assert seen["token"] is None and "model.bin" in seen["allow_patterns"]
 
 
+def test_the_image_keeps_the_hub_cache_on_a_volume_its_own_user_can_write():
+    """Without this the non-root container cannot download any model."""
+    dockerfile = (Path(__file__).resolve().parent.parent / "Dockerfile").read_text("utf-8")
+    assert "HF_HOME=/data/hf" in dockerfile and "chown -R speech /data /models" in dockerfile
+
+
 class TestEngine:
     def engine(self, tmp_path, loads: list, now: list[float] | None = None):
         library = ModelLibrary(tmp_path, "", downloader=fake_download)

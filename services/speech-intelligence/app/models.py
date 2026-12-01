@@ -34,7 +34,7 @@ CATALOGUE: tuple[ModelSpec, ...] = (
     ModelSpec("small", "Systran/faster-whisper-small", 486, 1100, 1300, True),
     ModelSpec("medium", "Systran/faster-whisper-medium", 1530, 2300, 2600, True),
     ModelSpec("large-v3", "Systran/faster-whisper-large-v3", 3090, 4200, 4500, True),
-    ModelSpec("turbo", "mobiuslabsgmbh/faster-whisper-large-v3-turbo", 1620, 2400, 2700, False),
+    ModelSpec("turbo", "dropbox-dash/faster-whisper-large-v3-turbo", 1620, 2400, 2700, False),
 )
 MODEL_NAMES: tuple[str, ...] = tuple(spec.name for spec in CATALOGUE)
 _BY_NAME = {spec.name: spec for spec in CATALOGUE}

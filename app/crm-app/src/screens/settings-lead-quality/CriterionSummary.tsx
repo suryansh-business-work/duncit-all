@@ -19,6 +19,12 @@ function Line({ field, value }: Readonly<{ field: string; value: string | number
   );
 }
 
+/** The guidance written for an item, when there is any. */
+function Guidance({ text }: Readonly<{ text: string }>) {
+  const { t } = useTranslation();
+  return text ? <Line field={t('crm.leadQualitySettings.guidance')} value={text} /> : null;
+}
+
 /** How an item is checked (and against what number), whether it is a gate, and its guidance. */
 function ItemDetails({ item, gateHint }: Readonly<{ item: Item; gateHint: string }>) {
   const { t } = useTranslation();
@@ -32,9 +38,7 @@ function ItemDetails({ item, gateHint }: Readonly<{ item: Item; gateHint: string
         <Line field={t('crm.leadQualitySettings.threshold')} value={item.threshold} />
       ) : null}
       {item.mandatory ? <Text fontSize="$2">{gateHint}</Text> : null}
-      {item.guidance ? (
-        <Line field={t('crm.leadQualitySettings.guidance')} value={item.guidance} />
-      ) : null}
+      <Guidance text={item.guidance} />
     </YStack>
   );
 }
@@ -61,9 +65,12 @@ export function CriterionSummary({
           <ToneChip label={t('crm.leadQualitySettings.mandatory')} tone="warning" />
         ) : null}
       </XStack>
-      {subs.length === 0 ? (
+      {/* Checked through its sub-criteria, so only its guidance is its own — unless it still holds a check. */}
+      {subs.length === 0 || criterion.auto_check !== 'NONE' ? (
         <ItemDetails item={{ ...criterion, mandatory: false }} gateHint="" />
-      ) : null}
+      ) : (
+        <Guidance text={criterion.guidance} />
+      )}
       {criterion.mandatory ? (
         <Text fontSize="$2">{t('crm.leadQualitySettings.mandatoryCriterionHint')}</Text>
       ) : null}

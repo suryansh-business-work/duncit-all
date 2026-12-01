@@ -1,95 +1,75 @@
-import type { ResultOf } from '@graphql-typed-document-node/core';
 import { Text, XStack, YStack } from 'tamagui';
-import type { CrmTone } from '@duncit/utils';
+import { CRM_DISCOVERY_STATUS_KEY, CRM_DISCOVERY_STATUS_TONE, crmLabelOf } from '@duncit/utils';
 
 import { Card } from '@/components/Card';
 import { DuncitButton } from '@/components/DuncitButton';
-import { StatGrid } from '@/components/StatGrid';
+import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { ToneChip } from '@/components/ToneChip';
-import { RADII } from '@/constants/design';
 import { displayDateTime } from '@/features/reminders/reminderTime';
-import type { CrmAppDiscoveryJobsDocument } from '@/graphql/leadResearch';
 import { useTranslation } from '@/hooks/useTranslation';
-
-type Job = ResultOf<typeof CrmAppDiscoveryJobsDocument>['crmLeadDiscoveryJobs'][number];
-
-/** The portal's status copy and colour per job status. */
-const STATUS: Record<string, { key: string; tone: CrmTone }> = {
-  RUNNING: { key: 'crm.leadResearch.jobRunning', tone: 'info' },
-  COMPLETED: { key: 'crm.leadResearch.jobCompleted', tone: 'success' },
-  FAILED: { key: 'crm.leadResearch.jobFailed', tone: 'error' },
-  CANCELLED: { key: 'crm.leadResearch.jobCancelled', tone: 'default' },
-};
+import {
+  JobFailures,
+  JobProgress,
+  JobRequest,
+  JobStats,
+  PlannedSearches,
+} from './DiscoveryJobDetails';
+import type { DiscoveryJob } from './research.types';
 
 interface Props {
-  job: Job;
+  job: DiscoveryJob;
+  /** Cancel or Retry is in flight for this job. */
+  busy: boolean;
+  /** Why the last Cancel or Retry of this job was refused. */
+  error: string | null;
   onShow: () => void;
   onCancel: () => void;
   onRetry: () => void;
 }
 
-/** One discovery: what it looks for, how far it got, what it found, and what can be done with it. */
-export function DiscoveryJobCard({ job, onShow, onCancel, onRetry }: Readonly<Props>) {
+/** One discovery: what it searched, how far it got, what it found, and what went wrong. */
+export function DiscoveryJobCard({ job, busy, error, onShow, onCancel, onRetry }: Readonly<Props>) {
   const { t } = useTranslation();
-  const status = STATUS[job.status] ?? { key: job.status, tone: 'default' as const };
-  const share = job.total > 0 ? Math.min(1, job.succeeded / job.total) : 0;
+  const started = displayDateTime(job.created_at);
+  const when = job.finished_at
+    ? t('crm.leadResearch.jobFinishedAt', {
+        vars: { started, finished: displayDateTime(job.finished_at) },
+      })
+    : t('crm.leadResearch.jobStartedAt', { vars: { started } });
   return (
     <Card testID={`job-${job.id}`}>
-      <XStack alignItems="center" gap="$2">
-        <Text flex={1} fontWeight="700">
-          {job.label}
-        </Text>
-        <ToneChip label={t(status.key)} tone={status.tone} />
+      <XStack alignItems="flex-start" gap="$2">
+        <YStack flex={1} gap="$0.5">
+          <Text fontWeight="700" role="heading">
+            {job.label}
+          </Text>
+          <Text color="$muted" fontSize="$2">
+            {t('crm.leadResearch.jobMeta', {
+              vars: { kind: t(`crmApp.kind.${job.lead_type}`), when },
+            })}
+          </Text>
+        </YStack>
+        <ToneChip
+          label={crmLabelOf(t, CRM_DISCOVERY_STATUS_KEY, job.status)}
+          tone={CRM_DISCOVERY_STATUS_TONE[job.status] ?? 'default'}
+        />
       </XStack>
-      <Text color="$muted" fontSize="$2">
-        {t('crm.leadResearch.jobStartedAt', { vars: { started: displayDateTime(job.created_at) } })}
-      </Text>
-      <YStack
-        gap="$1"
-        accessible
-        aria-label={t('crm.leadResearch.jobProgress', {
-          vars: { found: job.succeeded, total: job.total },
-        })}
-      >
-        <Text fontSize="$2">
-          {t('crm.leadResearch.jobProgress', { vars: { found: job.succeeded, total: job.total } })}
-        </Text>
-        <XStack height={8} borderRadius={RADII.pill} backgroundColor="$soft" overflow="hidden">
-          <YStack width={`${share * 100}%`} backgroundColor="$accentText" />
-        </XStack>
-      </YStack>
-      <StatGrid
-        items={[
-          {
-            key: `${job.id}-found`,
-            label: t('crm.leadResearch.statFound'),
-            value: job.stats.found,
-          },
-          {
-            key: `${job.id}-saved`,
-            label: t('crm.leadResearch.statSaved'),
-            value: job.stats.saved,
-          },
-          {
-            key: `${job.id}-qualifying`,
-            label: t('crm.leadResearch.statQualifying'),
-            value: job.stats.qualifying,
-          },
-          {
-            key: `${job.id}-duplicates`,
-            label: t('crm.leadResearch.statDuplicates'),
-            value: job.stats.duplicates,
-          },
-        ]}
-      />
-      {job.error_message ? (
-        <Text color="$danger" fontSize="$2">
-          {job.error_message}
+      <JobProgress job={job} />
+      <JobStats job={job} />
+      <JobRequest job={job} />
+      {job.plan_note ? (
+        <Text color="$muted" fontSize="$2">
+          {job.plan_note}
         </Text>
       ) : null}
+      <PlannedSearches job={job} />
+      {job.error_message ? <StatusBox tone="danger" message={job.error_message} /> : null}
+      <JobFailures job={job} />
+      {error ? <StatusBox tone="danger" message={error} testID={`job-error-${job.id}`} /> : null}
       <XStack gap="$2" flexWrap="wrap">
         <DuncitButton
           label={t('crm.leadResearch.showCandidates')}
+          accessibilityLabel={`${t('crm.leadResearch.showCandidates')}: ${job.label}`}
           onPress={onShow}
           size="sm"
           variant="outline"
@@ -98,22 +78,25 @@ export function DiscoveryJobCard({ job, onShow, onCancel, onRetry }: Readonly<Pr
         {job.status === 'RUNNING' ? (
           <DuncitButton
             label={t('crm.leadResearch.cancelDiscovery')}
+            accessibilityLabel={`${t('crm.leadResearch.cancelDiscovery')}: ${job.label}`}
             onPress={onCancel}
             size="sm"
             variant="ghost"
             tone="danger"
+            loading={busy}
             testID={`job-cancel-${job.id}`}
           />
-        ) : null}
-        {job.status === 'FAILED' || job.status === 'CANCELLED' ? (
+        ) : (
           <DuncitButton
             label={t('crm.leadResearch.retryDiscovery')}
+            accessibilityLabel={`${t('crm.leadResearch.retryDiscovery')}: ${job.label}`}
             onPress={onRetry}
             size="sm"
             variant="ghost"
+            loading={busy}
             testID={`job-retry-${job.id}`}
           />
-        ) : null}
+        )}
       </XStack>
     </Card>
   );

@@ -104,6 +104,25 @@ describe('LeadQualityConfigForm', () => {
     ).toBeOnTheScreen();
   });
 
+  it('types numbers with a decimal key and stops names and guidance where the server does', () => {
+    renderForm();
+    for (const id of [
+      'lead-quality-criterion-0-weightage',
+      'lead-quality-sub-0-0-points',
+      'lead-quality-band-0-min',
+      'lead-quality-min-score',
+    ])
+      expect(screen.getByTestId(id)).toHaveProp('keyboardType', 'decimal-pad');
+    for (const id of [
+      'lead-quality-criterion-0-name',
+      'lead-quality-sub-0-0-name',
+      'lead-quality-band-0-label',
+    ])
+      expect(screen.getByTestId(id)).toHaveProp('maxLength', 80);
+    expect(screen.getByTestId('lead-quality-criterion-0-guidance')).toHaveProp('maxLength', 300);
+    expect(screen.getByTestId('lead-quality-sub-0-0-guidance')).toHaveProp('maxLength', 300);
+  });
+
   it('asks for a threshold only for a check that compares against a number', async () => {
     renderForm();
     expect(value('lead-quality-sub-0-0-threshold')).toBe('1000');

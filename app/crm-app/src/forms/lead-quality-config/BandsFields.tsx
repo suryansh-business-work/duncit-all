@@ -48,12 +48,14 @@ export function BandsFields() {
                   control={control}
                   name={`bands.${index}.label`}
                   label={t('crm.leadQualitySettings.bandLabel')}
+                  maxLength={QUALITY_LIMITS.name}
                   testID={`${testID}-label`}
                 />
                 <TextField
                   control={control}
                   name={`bands.${index}.min`}
                   label={t('crm.leadQualitySettings.bandMin')}
+                  keyboardType="decimal-pad"
                   testID={`${testID}-min`}
                 />
               </YStack>

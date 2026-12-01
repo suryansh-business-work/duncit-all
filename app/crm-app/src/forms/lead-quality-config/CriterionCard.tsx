@@ -5,6 +5,7 @@ import { ToggleField } from '@/components/settings-editors/ToggleField';
 import { SURFACE } from '@/components/surface';
 import { TextField } from '@/components/TextField';
 import type { QualityFormValues } from '@/features/lead-quality-settings/editor';
+import { QUALITY_LIMITS } from '@/generated/lead-quality-rules';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CheckFields } from './CheckFields';
 import { RowControls } from './RowControls';
@@ -48,12 +49,14 @@ export function CriterionCard({ index, count, onMove, onRemove }: Readonly<Props
             control={control}
             name={`${base}.name`}
             label={t('crm.leadQualitySettings.criterionName')}
+            maxLength={QUALITY_LIMITS.name}
             testID={`${testID}-name`}
           />
           <TextField
             control={control}
             name={`${base}.weightage`}
             label={t('crm.leadQualitySettings.weightage')}
+            keyboardType="decimal-pad"
             testID={`${testID}-weightage`}
           />
         </YStack>
@@ -89,6 +92,7 @@ export function CriterionCard({ index, count, onMove, onRemove }: Readonly<Props
         label={t('crm.leadQualitySettings.guidance')}
         hint={t('crm.leadQualitySettings.guidanceHint')}
         multiline
+        maxLength={QUALITY_LIMITS.guidance}
         testID={`${testID}-guidance`}
       />
       <SubCriteriaFields criterionIndex={index} />

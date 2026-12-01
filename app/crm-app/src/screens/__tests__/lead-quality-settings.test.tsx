@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
 
+import * as jobDocs from '@/graphql/backgroundJobs';
 import * as docs from '@/graphql/leadQualitySettings';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
@@ -137,6 +138,7 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
       return { deleteCrmLeadQualityDraft: true };
     if (doc === docs.CrmAppStartLeadQualityDraftDocument)
       return { startCrmLeadQualityDraftFromVersion: { id: 'cfg5', version: 5 } };
+    if (doc === jobDocs.CrmAppBackgroundJobsDocument) return { myBackgroundJobs: [] };
     throw new Error('unexpected operation');
   });
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
@@ -165,6 +167,10 @@ describe('LeadQualitySettingsScreen without a draft', () => {
     expect(screen.getByText('Followers')).toBeOnTheScreen();
     expect(screen.getByText('Green')).toBeOnTheScreen();
     expect(screen.getByText('Minimum qualifying score: 61')).toBeOnTheScreen();
+    // A criterion checked through its sub-criteria still shows its own guidance, not a check of its own.
+    const instagram = within(screen.getByTestId('lead-quality-summary-0'));
+    expect(instagram.getByText('Guidance: Check the profile')).toBeOnTheScreen();
+    expect(instagram.getAllByText(/^Automatic check: /)).toHaveLength(2);
     await press('lead-quality-edit');
     expect(callsTo(docs.CrmAppStartLeadQualityDraftDocument)[0]?.[1]).toEqual({
       lead_type: 'HOST_LEAD',
@@ -192,6 +198,49 @@ describe('LeadQualitySettingsScreen without a draft', () => {
     renderWithTheme(<LeadQualitySettingsScreen />);
     expect(await screen.findByText('Server down')).toBeOnTheScreen();
     expect(screen.getByTestId('state-retry')).toBeOnTheScreen();
+  });
+
+  it('sorts and filters the versions and the change log', async () => {
+    renderWithTheme(<LeadQualitySettingsScreen />);
+    await screen.findByText('Published version 3');
+    const versions = within(screen.getByTestId('lead-quality-versions'));
+    const order = () =>
+      versions.getAllByText(/^Version: /).map((node) => node.props.children as string);
+    expect(order()).toEqual(['Version: 3', 'Version: 2']);
+    fireEvent.press(versions.getByTestId('lead-quality-versions-sort'));
+    fireEvent.press(screen.getByTestId('lead-quality-versions-sort-sheet-asc'));
+    expect(order()).toEqual(['Version: 2', 'Version: 3']);
+    fireEvent.press(screen.getByTestId('lead-quality-versions-sort-sheet-close'));
+    fireEvent.press(versions.getByTestId('lead-quality-versions-filters'));
+    fireEvent.press(screen.getByTestId('lead-quality-versions-filter-status-ARCHIVED'));
+    await press('lead-quality-versions-filter-apply');
+    expect(order()).toEqual(['Version: 2']);
+
+    const log = within(screen.getByTestId('lead-quality-change-log'));
+    fireEvent.press(log.getByTestId('lead-quality-change-log-filters'));
+    fireEvent.press(screen.getByTestId('lead-quality-change-log-filter-kind-CONFIG_DRAFT'));
+    await press('lead-quality-change-log-filter-apply');
+    expect(log.getByTestId('lead-quality-change-e2')).toBeOnTheScreen();
+    expect(log.queryByTestId('lead-quality-change-e1')).toBeNull();
+    // Not a server table: a download, and nothing to ask the server about.
+    fireEvent.press(log.getByTestId('lead-quality-change-log-tools-open'));
+    expect(screen.getByTestId('lead-quality-change-log-tools-download-all-csv')).toBeOnTheScreen();
+    expect(screen.queryByTestId('lead-quality-change-log-tools-api')).toBeNull();
+  });
+
+  it('reads the model, the versions and the change log again when pulled down', async () => {
+    renderWithTheme(<LeadQualitySettingsScreen />);
+    await screen.findByText('Published version 3');
+    const reads = [
+      docs.CrmAppLeadQualitySettingsDocument,
+      docs.CrmAppLeadQualityVersionsDocument,
+      docs.CrmAppLeadQualitySettingsHistoryDocument,
+    ];
+    const before = reads.map((doc) => callsTo(doc).length);
+    await act(async () =>
+      screen.getByTestId('lead-quality-scroll').props.refreshControl.props.onRefresh(),
+    );
+    expect(reads.map((doc) => callsTo(doc).length)).toEqual(before.map((count) => count + 1));
   });
 
   it('restores an older version as the draft after confirming, and lists the settings changes', async () => {
@@ -274,6 +323,8 @@ describe('LeadQualitySettingsScreen with a draft', () => {
         'Version 4 is live. Every lead of this type is being rescored in the background.',
       ),
     ).toBeOnTheScreen();
+    // The rescore shows under Background tasks at once.
+    expect(callsTo(jobDocs.CrmAppBackgroundJobsDocument)).toHaveLength(1);
   });
 
   it('saves unsaved edits first and publishes the revision that save returned', async () => {

@@ -1,9 +1,11 @@
 import { useCallback, useState } from 'react';
-import { YStack } from 'tamagui';
+import { RefreshControl, ScrollView } from 'react-native';
+import { useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { Card } from '@/components/Card';
 import { DuncitButton } from '@/components/DuncitButton';
+import { usePullRefresh } from '@/components/list-controls';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { StateView } from '@/components/StateView';
 import { HISTORY_LIMIT } from '@/features/lead-quality-settings/editor';
@@ -60,6 +62,8 @@ export function LeadTypeSettings({
     [refetchSettings, refetchVersions, refetchHistory],
   );
   const actions = useLeadQualityActions(leadType, refresh);
+  const pull = usePullRefresh(refresh, SCOPE);
+  const theme = useTheme();
   const [pending, setPending] = useState<PendingConfirm | null>(null);
   const settings = settingsQuery.data?.crmLeadQualitySettings;
 
@@ -83,7 +87,12 @@ export function LeadTypeSettings({
   };
 
   return (
-    <YStack gap="$3">
+    <ScrollView
+      contentContainerStyle={{ padding: 16, gap: 12 }}
+      keyboardShouldPersistTaps="handled"
+      refreshControl={<RefreshControl {...pull} tintColor={theme.accentText?.val} />}
+      testID="lead-quality-scroll"
+    >
       <ConfigHeader
         settings={settings}
         busy={actions.busy}
@@ -148,6 +157,6 @@ export function LeadTypeSettings({
         onConfirm={() => run(confirm(), pending?.kind ?? 'confirm')}
         onCancel={() => setPending(null)}
       />
-    </YStack>
+    </ScrollView>
   );
 }

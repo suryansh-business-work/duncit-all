@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { CRM_SOURCE_KIND_KEY, crmLabelOf } from '@duncit/utils';
 
 import { Toggle } from '@/components/Toggle';
 import { ChoiceField } from '@/components/ChoiceField';
 import { DuncitButton } from '@/components/DuncitButton';
+import { LocationFields } from '@/components/LocationFields';
 import { TextField } from '@/components/TextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
@@ -16,12 +18,7 @@ import {
   makeLeadDiscoverySchema,
   type LeadDiscoveryValues,
 } from './lead-discovery.types';
-
-/** The portal's own words for each source (literal keys for the localization gate). */
-const SOURCE_KEY: Record<(typeof DISCOVERY_SOURCES)[number], string> = {
-  INSTAGRAM: 'crm.leadResearch.sourceInstagram',
-  GOOGLE_MAPS: 'crm.leadResearch.sourceGoogleMaps',
-};
+import { MinScoreField } from './MinScoreField';
 
 /** What to look for, where, and how many qualifying leads to find — the portal's Discover leads form. */
 export function LeadDiscoveryForm({
@@ -58,23 +55,19 @@ export function LeadDiscoveryForm({
       <Text color="$muted" fontSize="$2">
         {t('crm.leadResearch.leadTypeHint')}
       </Text>
-      <TextField
+      <LocationFields
         control={control}
-        name="city"
-        label={t('crm.common.city')}
-        testID="discovery-city"
-      />
-      <TextField
-        control={control}
-        name="area"
-        label={t('crmApp.editor.field.area')}
-        testID="discovery-area"
+        cityName="city"
+        areaName="area"
+        required
+        testID="discovery"
       />
       <TextField
         control={control}
         name="category"
-        label={t('crmApp.research.category')}
+        label={t('crm.common.category')}
         hint={t('crm.leadResearch.categoryHint')}
+        maxLength={DISCOVERY_LIMITS.place}
         testID="discovery-category"
       />
       <TextField
@@ -82,6 +75,7 @@ export function LeadDiscoveryForm({
         name="keywords"
         label={t('crm.leadResearch.keywords')}
         hint={t('crm.leadResearch.keywordsHint')}
+        maxLength={DISCOVERY_LIMITS.text}
         testID="discovery-keywords"
       />
       <TextField
@@ -91,24 +85,17 @@ export function LeadDiscoveryForm({
         hint={t('crm.leadResearch.targetHint', { vars: { min, max } })}
         keyboardType="number-pad"
         numeric={{}}
+        required
         testID="discovery-target"
       />
-      <TextField
-        control={control}
-        name="min_score"
-        label={t('crm.leadResearch.minScore')}
-        hint={t('crm.leadResearch.minScoreHint')}
-        keyboardType="number-pad"
-        numeric={{ nullable: true }}
-        testID="discovery-min-score"
-      />
+      <MinScoreField control={control} />
       <ChoiceField
         control={control}
         name="sources"
         label={t('crm.leadResearch.sources')}
         options={DISCOVERY_SOURCES.map((source) => ({
           value: source,
-          label: t(SOURCE_KEY[source]),
+          label: crmLabelOf(t, CRM_SOURCE_KIND_KEY, source),
         }))}
         multiple
         testID="discovery-sources"

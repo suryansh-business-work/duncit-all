@@ -5,11 +5,13 @@ import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { CRM_QUALITY_CONFIG_STATUS_KEY, CRM_QUALITY_CONFIG_STATUS_TONE } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import type { ListField } from '@/components/list-controls';
 import { SURFACE } from '@/components/surface';
 import { ToneChip } from '@/components/ToneChip';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import type { CrmAppLeadQualityVersionsDocument } from '@/graphql/leadQualitySettings';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { Translate } from '@/i18n/fallback';
 import { HistorySection } from './HistorySection';
 
 type Version = ResultOf<typeof CrmAppLeadQualityVersionsDocument>['crmLeadQualityVersions'][number];
@@ -25,11 +27,29 @@ interface Props {
 const searchOf = (row: Version) =>
   `${row.version} ${row.status} ${row.published_by?.name ?? ''} ${row.change_note}`;
 
+const NEWEST_FIRST = { field: 'version', dir: 'desc' } as const;
+const STATUSES = ['PUBLISHED', 'DRAFT', 'ARCHIVED'] as const;
+
+/** The portal's version history columns (versionColumns). */
+const versionFields = (t: Translate): ListField[] => [
+  { field: 'version', label: t('crm.leadQualitySettings.colVersion'), type: 'number' },
+  {
+    field: 'status',
+    label: t('crm.leadQualitySettings.colStatus'),
+    type: 'enum',
+    options: STATUSES.map((value) => ({ value, label: t(CRM_QUALITY_CONFIG_STATUS_KEY[value]) })),
+  },
+  { field: 'weightage_total', label: t('crm.leadQualitySettings.colTotal'), type: 'number' },
+  { field: 'published_by.name', label: t('crm.leadQualitySettings.colPublishedBy'), type: 'text' },
+  { field: 'published_at', label: t('crm.leadQualitySettings.colPublishedAt'), type: 'date' },
+  { field: 'change_note', label: t('crm.leadQualitySettings.colNote'), type: 'text' },
+];
+
 /** Every version of the lead type's scoring model, newest first; any of them can become the draft again. */
 export function VersionHistory({ versions, loading, error, busy, onRestore }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const rows = useMemo(() => versions.slice().sort((a, b) => b.version - a.version), [versions]);
+  const fields = useMemo(() => versionFields(t), [t]);
   const dash = t('crmApp.common.dash');
   const field = (key: string, value: string | number) =>
     t('shell.a11y.fieldOf', { vars: { field: t(key), name: value } });
@@ -78,7 +98,11 @@ export function VersionHistory({ versions, loading, error, busy, onRestore }: Re
       title={t('crm.leadQualitySettings.versionsTitle')}
       searchLabel={t('crm.leadQualitySettings.versionsSearch')}
       emptyLabel={t('crm.leadQualitySettings.versionsEmpty')}
-      rows={rows}
+      id="crm-lead-quality-versions"
+      rows={versions}
+      fields={fields}
+      values={{ status: (row) => t(CRM_QUALITY_CONFIG_STATUS_KEY[row.status]) }}
+      defaultSort={NEWEST_FIRST}
       loading={loading}
       error={error}
       searchOf={searchOf}

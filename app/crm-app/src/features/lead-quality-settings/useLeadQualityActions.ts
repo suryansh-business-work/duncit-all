@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { leadQualityFailure, type LeadQualityIssueLike } from '@duncit/forms/schemas';
 
+import { jobStarted } from '@/features/background-jobs/jobsStore';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import {
   CrmAppDeleteLeadQualityDraftDocument,
@@ -92,9 +93,10 @@ export function useLeadQualityActions(leadType: LeadKind, refresh: () => Promise
         },
       );
       const vars = { vars: { version: result.config.version } };
-      return result.recalculation_job_id
-        ? t('crmApp.leadQualitySettings.publishedRescoring', vars)
-        : t('crm.leadQualitySettings.publishedNoLeads', vars);
+      if (!result.recalculation_job_id) return t('crm.leadQualitySettings.publishedNoLeads', vars);
+      // Every lead of this type is scored again in the background: show the task at once.
+      await jobStarted(result.recalculation_job_id);
+      return t('crmApp.leadQualitySettings.publishedRescoring', vars);
     });
 
   const discard = () =>

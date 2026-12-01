@@ -338,6 +338,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialChatTypeDefs: 'marketing',
   // How the AI is asked to write into a chat, and the bell of what happened.
   socialReplyTypeDefs: 'marketing',
+  // Direct Messages › Followers: who follows each account, the messages to them and the logs of both.
+  socialFollowerTypeDefs: 'marketing',
   marketingAlertTypeDefs: 'marketing',
   igLeadTypeDefs: 'marketing',
   socialIntelTypeDefs: 'marketing',

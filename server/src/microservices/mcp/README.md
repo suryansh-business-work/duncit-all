@@ -428,6 +428,25 @@ true (`social.chat.blanks.ts`); the console asks for each value the same way.
 
 The `review_social_chats` prompt reviews a period with them and sends nothing.
 
+### Followers (derived, `marketing` connector)
+
+Marketing › Direct Messages › Followers. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read the
+list and its logs, write to one follower and mark one; reading a list, adding a file, sending to several and the
+settings are SUPER_ADMIN and MARKETING_MANAGER (`followers/follower.resolver.ts`). What may be sent is decided in one
+place on the server (`follower.reach.ts`) and no setting loosens it. `SOCIAL_FOLLOWERS_RULE` tells an agent how to use
+them; the arguments are documented in `catalog/docs/social-followers.docs.ts` from the limits the server checks.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_follower_accounts` | `socialFollowerAccounts` | `followers` is the network's count, `listed` how many are known here: only X and YouTube hand out their list, Instagram answers about people who wrote, the rest come from a file. `block` says why a list cannot be read. |
+| `marketing_social_followers_table` | `socialFollowersTable` | Filter by `platform` and `reachable`. `reach` is NOW, BY_HAND or NONE, with the `reason`; `bulk_reason` for a send to several. |
+| `marketing_social_follower_messages_table`, `marketing_social_follower_reads_table` | `socialFollowerMessagesTable`, `socialFollowerReadsTable` | The two logs. |
+| `marketing_send_social_follower_message`, `marketing_record_social_follower_message` | `sendSocialFollowerMessage`, `recordSocialFollowerMessage` | One message now (confirmed), through the same send as any chat; or the record of one sent by hand. |
+| `marketing_social_follower_bulk_preview`, `marketing_queue_social_follower_messages`, `marketing_cancel_social_follower_messages` | `socialFollowerBulkPreview`, `queueSocialFollowerMessages`, `cancelSocialFollowerMessages` | One message to several, queued with a gap, hours and a daily limit; only to people who wrote to the account. Confirmed. A message a restart interrupted is never sent again. |
+| `marketing_read_social_followers`, `marketing_import_social_followers` | `readSocialFollowers`, `importSocialFollowers` | Confirmed. X charges for each follower it returns. A file marks people as having left only when it is said to be the whole list and every line of it is usable. |
+| `marketing_set_social_followers_do_not_message` | `setSocialFollowersDoNotMessage` | At most 200 at once. |
+| `marketing_social_follower_settings`, `marketing_update_social_follower_settings` | `socialFollowerSettings`, `updateSocialFollowerSettings` | The change replaces every setting and is confirmed. |
+
 ### Campaigns (derived, `marketing` connector)
 
 Every operation of Marketing › Campaigns is a derived tool that runs the console's own resolver, so

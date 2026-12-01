@@ -9,6 +9,7 @@ import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
+import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
@@ -58,6 +59,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...OPENAI_MODEL_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
     ...SOCIAL_CHAT_DOCS,
+    ...SOCIAL_FOLLOWER_DOCS,
     ...UPLOAD_PART_DOCS,
   })
 );

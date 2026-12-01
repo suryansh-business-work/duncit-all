@@ -1941,6 +1941,24 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Followers: the lists, one message, several, and the logs',
+        description:
+          'Direct Messages › Followers lists who follows each account, filtered by network. X and YouTube hand their list out, Instagram answers about people who wrote, the rest are added from a file. A message goes only where the network allows it; every message and every list update is logged.',
+        steps: [
+          ['Open /dms/followers with Instagram, X and LinkedIn connected', 'A card an account with the network’s own count beside how many are listed here; a chip a network with its count; LinkedIn says it gives no list and offers Add file only'],
+          ['Press the Instagram chip', 'The URL carries network=instagram and only Instagram followers are listed'],
+          ['Add followers_1.json of Instagram’s export with “This is every follower” on', 'Toast with how many are new; followers not in the file read Left; List updates has a row with the file’s name and yours'],
+          ['Add following.json by mistake', '“This is the list of accounts you follow. Choose a followers file.”; nothing is sent'],
+          ['Press Message on a follower who wrote today', 'The message goes out, the row reads Last messaged today, the chat shows it and Message log says Sent by you'],
+          ['Press Message on a follower who never wrote', 'The dialog says why it goes by hand, with Copy message and Open profile; “I sent it” records it in the log as By hand and sends nothing'],
+          ['Mark a follower Do not message', 'Message is off on the row and says Marked Do not message'],
+          ['As a MARKETING_MANAGER tick three, two of whom never wrote, and press Message chosen', 'The dialog says it goes to 1 and leaves out 2 with the reason; Message log shows one Waiting row, then Sent after the gap set in Settings'],
+          ['Press Stop this send on a Waiting row', 'Asks first; what has not gone reads Stopped, what went stays Sent'],
+          ['As a MARKETING_EDITOR open Settings and the cards', 'Settings are read-only; there is no Update list, Add file or Message chosen; readSocialFollowers answers FORBIDDEN'],
+          ['As a CLUB_ADMIN call socialFollowersTable', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+      {
         name: 'Review, score and export the chats',
         description: 'AI reviews are kept; an export is logged with who took it.',
         steps: [

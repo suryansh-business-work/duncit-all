@@ -18253,6 +18253,15 @@ export type ImportFeatureFlagInput = {
   name: Scalars['String']['input'];
 };
 
+export type ImportSocialFollowersInput = {
+  account_id: Scalars['ID']['input'];
+  file_name?: InputMaybe<Scalars['String']['input']>;
+  /** 1 to 20,000 lines. */
+  rows: Array<SocialFollowerFileRow>;
+  /** True when the file is every follower of the account: whoever is not in it is then taken to have left. Ignored when a line had to be left out. */
+  whole_list: Scalars['Boolean']['input'];
+};
+
 /** The window a host books; the server prices it, never the client. */
 export type InstantBookingInput = {
   end_at: Scalars['String']['input'];
@@ -22708,6 +22717,8 @@ export type Mutation = {
   cancelPodPromo: PodPromo;
   /** Stop an export that is still going. A cloud render's runner then finds it gone. */
   cancelReelExport: ReelExport;
+  /** Take back what of a send has not gone yet; how many messages that was. */
+  cancelSocialFollowerMessages: Scalars['Int']['output'];
   /** Venue owner / venues console: cancel a paid order and refund it in full. */
   cancelVenueFoodOrder: VenueFoodOrder;
   /** Call off a scheduled send before it runs. */
@@ -23590,6 +23601,8 @@ export type Mutation = {
    * Returns the final ImageKit URL.
    */
   importRemoteMediaToImagekit: UploadedImage;
+  /** Put the followers of a file on an account's list. */
+  importSocialFollowers: SocialFollowerRead;
   /** Load logs from an export file, matched on the id each row carries. */
   importTelemetryLogs: TelemetryLogImportResult;
   /**
@@ -23914,6 +23927,8 @@ export type Mutation = {
    * refuses a version code lower than the track has, and the row says so. Tech/Super admin only.
    */
   pushAppBuildToPlayStore: AppBuild;
+  /** Queue one message for several followers. It goes only to those whose bulk_reason is READY, one by one. */
+  queueSocialFollowerMessages: SocialFollowerBulk;
   raiseBouncerSos: BouncerSosAlert;
   /** UP | DOWN */
   rateAskDuncitMessage: AskDuncitMessage;
@@ -23929,6 +23944,8 @@ export type Mutation = {
   reactToStaffMessage: StaffMessage;
   /** React to any line of a venue chat; the same emoji again takes the reaction back. */
   reactToVenueChatMessage: PodMessage;
+  /** Read an account's followers from its network now. It goes on after the answer: reading turns false, and last_read says how it ended. */
+  readSocialFollowers: Array<SocialFollowerAccount>;
   /** Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). deep: Deep Verification, reading Instagram afresh with more posts (implies external). */
   recalculateCrmLeadQuality: CrmLeadQualityScoreResponse;
   /** Rescore many leads in the background: the given ids, or every lead of the type when none are given. */
@@ -23970,6 +23987,8 @@ export type Mutation = {
    * anyone has signed in, and an authenticated call also binds the account.
    */
   recordShortLinkJourney: Scalars['Boolean']['output'];
+  /** Record a message a person sent by hand in the network's own app. Nothing is sent. */
+  recordSocialFollowerMessage: SocialFollowerSend;
   /** Record that the signed-in viewer opened this story; idempotent (Bugs 2 & 4). */
   recordStoryView: Post;
   recordUserContactAction: UserContactAction;
@@ -24651,6 +24670,8 @@ export type Mutation = {
   sendSlackMessage: SlackSendResult;
   /** Send words, a file or a place into a chat. Refused with BAD_USER_INPUT for a file the network does not take, WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission. */
   sendSocialChatMessage: SocialConversationThread;
+  /** Send one follower a message now. Only one whose reach is NOW. */
+  sendSocialFollowerMessage: SocialFollowerSend;
   /** Send a direct message. Refused with WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission or a linked Page, BAD_USER_INPUT (reason PLACEHOLDERS) while text has something left to fill in; allow_placeholders sends it as written. */
   sendSocialMessage: SocialConversationThread;
   /** Send a message, a file, or both. Text may be empty when a file comes with it. */
@@ -24849,6 +24870,8 @@ export type Mutation = {
   setSocialAutoReply: SocialConversationThread;
   setSocialCommentStatus: SocialComment;
   setSocialConversationStatus: SocialConversationThread;
+  /** Mark up to 200 followers Do not message, or take the mark off; how many changed. */
+  setSocialFollowersDoNotMessage: Scalars['Int']['output'];
   setSocialIdeaStatus: SocialIdea;
   /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
@@ -25558,6 +25581,7 @@ export type Mutation = {
   updateSocialAutoReplyRule: SocialAutoReplyRule;
   /** Change Direct Messages > Automation. Every field is checked; refused with BAD_USER_INPUT naming the one that is wrong. */
   updateSocialDmAutomation: SocialDmAutomation;
+  updateSocialFollowerSettings: SocialFollowerSettings;
   updateSocialSettings: SocialSettings;
   updateSomethingForYouItem: SomethingForYouItem;
   /**
@@ -26576,6 +26600,11 @@ export type MutationCancelPodPromoArgs = {
 
 export type MutationCancelReelExportArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationCancelSocialFollowerMessagesArgs = {
+  batch_id: Scalars['ID']['input'];
 };
 
 
@@ -28817,6 +28846,11 @@ export type MutationImportRemoteMediaToImagekitArgs = {
 };
 
 
+export type MutationImportSocialFollowersArgs = {
+  input: ImportSocialFollowersInput;
+};
+
+
 export type MutationImportTelemetryLogsArgs = {
   logs: Array<TelemetryLogImportInput>;
 };
@@ -29424,6 +29458,11 @@ export type MutationPushAppBuildToPlayStoreArgs = {
 };
 
 
+export type MutationQueueSocialFollowerMessagesArgs = {
+  input: SocialFollowerBulkInput;
+};
+
+
 export type MutationRaiseBouncerSosArgs = {
   input: RaiseSosInput;
 };
@@ -29466,6 +29505,11 @@ export type MutationReactToStaffMessageArgs = {
 export type MutationReactToVenueChatMessageArgs = {
   emoji: Scalars['String']['input'];
   message_id: Scalars['ID']['input'];
+};
+
+
+export type MutationReadSocialFollowersArgs = {
+  account_id: Scalars['ID']['input'];
 };
 
 
@@ -29576,6 +29620,11 @@ export type MutationRecordProductViewArgs = {
 export type MutationRecordShortLinkJourneyArgs = {
   click_id: Scalars['String']['input'];
   step: ShortLinkJourneyStep;
+};
+
+
+export type MutationRecordSocialFollowerMessageArgs = {
+  input: SocialFollowerMessageInput;
 };
 
 
@@ -30913,6 +30962,11 @@ export type MutationSendSocialChatMessageArgs = {
 };
 
 
+export type MutationSendSocialFollowerMessageArgs = {
+  input: SocialFollowerMessageInput;
+};
+
+
 export type MutationSendSocialMessageArgs = {
   allow_placeholders?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['ID']['input'];
@@ -31448,6 +31502,12 @@ export type MutationSetSocialCommentStatusArgs = {
 export type MutationSetSocialConversationStatusArgs = {
   id: Scalars['ID']['input'];
   status: SocialInboxStatus;
+};
+
+
+export type MutationSetSocialFollowersDoNotMessageArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  value: Scalars['Boolean']['input'];
 };
 
 
@@ -33500,6 +33560,11 @@ export type MutationUpdateSocialAutoReplyRuleArgs = {
 
 export type MutationUpdateSocialDmAutomationArgs = {
   input: SocialDmAutomationInput;
+};
+
+
+export type MutationUpdateSocialFollowerSettingsArgs = {
+  input: SocialFollowerSettingsInput;
 };
 
 
@@ -44035,6 +44100,17 @@ export type Query = {
   socialDmAutomation: SocialDmAutomation;
   /** Open, flagged, unassigned and mine, for DMs. */
   socialDmSummary: SocialInboxSummary;
+  /** Every connected account: how many follow it, how many of them are listed here, how many can be messaged now, and how its list is read. */
+  socialFollowerAccounts: Array<SocialFollowerAccount>;
+  /** Who a message to these followers would reach, before it is queued. */
+  socialFollowerBulkPreview: SocialFollowerBulkPreview;
+  /** The log of messages: sent, waiting, refused, left out and sent by hand, newest first. */
+  socialFollowerMessagesTable: SocialFollowerMessagePage;
+  /** The log of readings and files, newest first. */
+  socialFollowerReadsTable: SocialFollowerReadPage;
+  socialFollowerSettings: SocialFollowerSettings;
+  /** The followers of every account or of one network, newest on the list first. Those who left are listed only when filtered by state. */
+  socialFollowersTable: SocialFollowerPage;
   socialIdeas: Array<SocialIdea>;
   /** One comment as the Inbox shows it, for opening a row of the All tab. */
   socialInboxComment: SocialComment;
@@ -49109,6 +49185,28 @@ export type QuerySocialConversationArgs = {
 export type QuerySocialConversationsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   view?: InputMaybe<SocialInboxView>;
+};
+
+
+export type QuerySocialFollowerBulkPreviewArgs = {
+  follower_ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type QuerySocialFollowerMessagesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySocialFollowerReadsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySocialFollowersTableArgs = {
+  platform?: InputMaybe<SocialPlatform>;
+  query?: InputMaybe<TableQueryInput>;
+  reachable?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -54756,6 +54854,334 @@ export type SocialDmAutomationInput = {
   follow_up_enabled: Scalars['Boolean']['input'];
   follow_up_hours: Scalars['Int']['input'];
 };
+
+/** A person who follows, or followed, a connected account. */
+export type SocialFollower = {
+  __typename?: 'SocialFollower';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  avatar_url: Scalars['String']['output'];
+  /** READY when they can be in a send to several followers; else why not. */
+  bulk_reason: SocialFollowerReason;
+  /** Their chat, when there is one. */
+  conversation_id?: Maybe<Scalars['ID']['output']>;
+  do_not_message: Scalars['Boolean']['output'];
+  /** The network's id for the person; empty when only a file named them. */
+  external_id: Scalars['String']['output'];
+  /** When they were first on this list. */
+  first_seen_at?: Maybe<Scalars['String']['output']>;
+  /** When they followed; null where the network does not say. */
+  followed_at?: Maybe<Scalars['String']['output']>;
+  /** How many follow them; null where the network does not say. */
+  followers_count?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  /** The last message sent to them from Followers, by hand included. */
+  last_messaged_at?: Maybe<Scalars['String']['output']>;
+  left_at?: Maybe<Scalars['String']['output']>;
+  /** The longest message the network takes; null where it has none. */
+  max_length?: Maybe<Scalars['Int']['output']>;
+  messages_sent: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  platform: SocialPlatform;
+  /** Their page on the network; empty when there is nothing to build it from. */
+  profile_url: Scalars['String']['output'];
+  reach: SocialFollowerReach;
+  reason: SocialFollowerReason;
+  sources: Array<SocialFollowerSource>;
+  state: SocialFollowerState;
+  username: Scalars['String']['output'];
+  verified: Scalars['Boolean']['output'];
+  window_closes_at?: Maybe<Scalars['String']['output']>;
+  /** Meta's messaging window, for a person who wrote; null otherwise. */
+  window_state?: Maybe<SocialWindowState>;
+};
+
+/** A connected account and how its list of followers is kept. */
+export type SocialFollowerAccount = {
+  __typename?: 'SocialFollowerAccount';
+  avatar_url: Scalars['String']['output'];
+  /** Why its list cannot be read now; null when it can. */
+  block?: Maybe<SocialFollowerBlock>;
+  can_message: Scalars['Boolean']['output'];
+  /** How many follow it, as the network counts them. */
+  followers: Scalars['Int']['output'];
+  handle: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_read?: Maybe<SocialFollowerRead>;
+  left_30_days: Scalars['Int']['output'];
+  /** How this network's followers become known. */
+  list_source: SocialFollowerSource;
+  /** How many of them are on the list here. */
+  listed: Scalars['Int']['output'];
+  missing_permission?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  platform: SocialPlatform;
+  /** How many of those can be messaged from here now. */
+  reachable: Scalars['Int']['output'];
+  reading: Scalars['Boolean']['output'];
+};
+
+/** Why an account's list cannot be read: the network gives none (add a file), reading it is off in Settings, a permission is missing, or the account must be reconnected. */
+export type SocialFollowerBlock =
+  | 'FILE_ONLY'
+  | 'NEEDS_PERMISSION'
+  | 'RECONNECT'
+  | 'SWITCHED_OFF';
+
+export type SocialFollowerBulk = {
+  __typename?: 'SocialFollowerBulk';
+  batch_id: Scalars['ID']['output'];
+  chosen: Scalars['Int']['output'];
+  left_out: Array<SocialFollowerLeftOut>;
+  /** How many messages were queued. */
+  sendable: Scalars['Int']['output'];
+};
+
+export type SocialFollowerBulkInput = {
+  /** As for a message to one follower. */
+  allow_placeholders?: InputMaybe<Scalars['Boolean']['input']>;
+  /** 1 to bulk_max followers. */
+  follower_ids: Array<Scalars['ID']['input']>;
+  /** {name} is each person's first name, or their @username. */
+  text: Scalars['String']['input'];
+};
+
+/** Who a message to several followers reaches, and who it leaves out. */
+export type SocialFollowerBulkPreview = {
+  __typename?: 'SocialFollowerBulkPreview';
+  chosen: Scalars['Int']['output'];
+  left_out: Array<SocialFollowerLeftOut>;
+  sendable: Scalars['Int']['output'];
+};
+
+/** One line of a file of followers. */
+export type SocialFollowerFileRow = {
+  /** When they followed, as an ISO date; left out when it is not one, or is still to come. */
+  followed_at?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** With or without its @. A line whose username no profile can have is left out and counted. */
+  username: Scalars['String']['input'];
+};
+
+export type SocialFollowerLeftOut = {
+  __typename?: 'SocialFollowerLeftOut';
+  count: Scalars['Int']['output'];
+  reason: SocialFollowerReason;
+};
+
+/** One message to one follower. */
+export type SocialFollowerMessage = {
+  __typename?: 'SocialFollowerMessage';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  /** The send to several it belongs to; null for a message of its own. */
+  batch_id?: Maybe<Scalars['ID']['output']>;
+  by_name: Scalars['String']['output'];
+  conversation_id?: Maybe<Scalars['ID']['output']>;
+  created_at?: Maybe<Scalars['String']['output']>;
+  /** When a queued message goes, at the earliest. */
+  due_at?: Maybe<Scalars['String']['output']>;
+  /** What the network said when it refused; empty otherwise. */
+  error: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  follower_id: Scalars['ID']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  platform: SocialPlatform;
+  /** Why it did not go; null when it did, or has not yet. */
+  reason?: Maybe<SocialFollowerReason>;
+  status: SocialFollowerMessageStatus;
+  text: Scalars['String']['output'];
+  username: Scalars['String']['output'];
+  way: SocialFollowerMessageWay;
+};
+
+export type SocialFollowerMessageInput = {
+  /** Words with something left to fill in ([event date], ____) are refused with BAD_USER_INPUT, reason PLACEHOLDERS. true sends them as written: only when the sender says the brackets are meant. */
+  allow_placeholders?: InputMaybe<Scalars['Boolean']['input']>;
+  follower_id: Scalars['ID']['input'];
+  /** {name} is their first name, or their @username. */
+  text: Scalars['String']['input'];
+};
+
+export type SocialFollowerMessagePage = {
+  __typename?: 'SocialFollowerMessagePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialFollowerMessage>;
+  total: Scalars['Int']['output'];
+};
+
+export type SocialFollowerMessageStatus =
+  | 'CANCELLED'
+  | 'FAILED'
+  | 'QUEUED'
+  | 'SENDING'
+  | 'SENT'
+  | 'SKIPPED';
+
+/** Sent from here to one person, from here to several, or by hand in the network's own app. */
+export type SocialFollowerMessageWay =
+  | 'BULK'
+  | 'BY_HAND'
+  | 'DIRECT';
+
+export type SocialFollowerPage = {
+  __typename?: 'SocialFollowerPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialFollower>;
+  total: Scalars['Int']['output'];
+};
+
+/** How a follower can be messaged: from here, by hand in the network's own app, or not at all. */
+export type SocialFollowerReach =
+  | 'BY_HAND'
+  | 'NONE'
+  | 'NOW';
+
+/** One reading of an account's followers, or one file of them. */
+export type SocialFollowerRead = {
+  __typename?: 'SocialFollowerRead';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  added: Scalars['Int']['output'];
+  /** Who asked for it; null for the scheduled reading. */
+  by_name?: Maybe<Scalars['String']['output']>;
+  error: Scalars['String']['output'];
+  file_name: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  /** People on the list, new on it, back on it, and gone from it. */
+  found: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  left: Scalars['Int']['output'];
+  platform: SocialPlatform;
+  returned: Scalars['Int']['output'];
+  /** Lines of a file with no usable username, or people the network would not answer about. */
+  skipped: Scalars['Int']['output'];
+  source: SocialFollowerSource;
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: SocialFollowerReadStatus;
+};
+
+export type SocialFollowerReadPage = {
+  __typename?: 'SocialFollowerReadPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialFollowerRead>;
+  total: Scalars['Int']['output'];
+};
+
+/** PARTIAL: not the whole list was read, so nobody was taken to have left. */
+export type SocialFollowerReadStatus =
+  | 'DONE'
+  | 'FAILED'
+  | 'PARTIAL'
+  | 'RUNNING';
+
+/** Why a follower can or cannot be messaged, and why one message of a send to several did not go. */
+export type SocialFollowerReason =
+  /** The account must be reconnected, or lacks the messaging permission. */
+  | 'ACCOUNT_NOT_READY'
+  /** A message to them is waiting already. */
+  | 'ALREADY_QUEUED'
+  /** The account's daily limit, or its hours, left no room for it in a day. */
+  | 'DAILY_LIMIT'
+  /** X: the person does not take messages from this account. */
+  | 'DMS_CLOSED'
+  /** Marked by a person here. */
+  | 'DO_NOT_MESSAGE'
+  /** The server stopped while it was going out. It may have gone, and is not sent again. */
+  | 'INTERRUPTED'
+  /** They do not follow any more. */
+  | 'LEFT'
+  /** Meta: an account may message only people who wrote to it first. */
+  | 'NEVER_WROTE'
+  /** The network has no messages in its API. */
+  | 'NO_API'
+  /** X: only their username is known, from a file. */
+  | 'NO_ID'
+  /** They sent a stop word. */
+  | 'OPTED_OUT'
+  | 'READY'
+  /** The network refused it; error says why. */
+  | 'REFUSED'
+  /** Sending to several followers was switched off. */
+  | 'SWITCHED_OFF'
+  /** Messaged from Followers too recently. */
+  | 'TOO_SOON'
+  /** Meta: they wrote too long ago. */
+  | 'WINDOW_CLOSED';
+
+/** Any hour, or between two times of day. */
+export type SocialFollowerSchedule =
+  | 'ALWAYS'
+  | 'BETWEEN';
+
+/** A message that went, and the follower as they stand after it. */
+export type SocialFollowerSend = {
+  __typename?: 'SocialFollowerSend';
+  follower: SocialFollower;
+  message: SocialFollowerMessage;
+};
+
+/** How often the lists are read, and how many messages go out and when. */
+export type SocialFollowerSettings = {
+  __typename?: 'SocialFollowerSettings';
+  account_daily_limit: Scalars['Int']['output'];
+  auto_read: Scalars['Boolean']['output'];
+  bulk_enabled: Scalars['Boolean']['output'];
+  bulk_from: Scalars['String']['output'];
+  bulk_gap_seconds: Scalars['Int']['output'];
+  bulk_max: Scalars['Int']['output'];
+  bulk_person_gap_days: Scalars['Int']['output'];
+  bulk_schedule: SocialFollowerSchedule;
+  bulk_to: Scalars['String']['output'];
+  check_chats: Scalars['Boolean']['output'];
+  read_every_hours: Scalars['Int']['output'];
+  x_followers: Scalars['Boolean']['output'];
+  x_read_limit: Scalars['Int']['output'];
+};
+
+/** Every setting; a save replaces them all. */
+export type SocialFollowerSettingsInput = {
+  /** The most messages one account sends from Followers in 24 hours, 1 to 500. */
+  account_daily_limit: Scalars['Int']['input'];
+  /** Lists are read by themselves. */
+  auto_read: Scalars['Boolean']['input'];
+  /** One message may be sent to several followers. */
+  bulk_enabled: Scalars['Boolean']['input'];
+  /** HH:mm, in the admin's time zone. */
+  bulk_from: Scalars['String']['input'];
+  /** Seconds between two of its messages from one account, 10 to 600. */
+  bulk_gap_seconds: Scalars['Int']['input'];
+  /** The most people one such send reaches, 1 to 100. */
+  bulk_max: Scalars['Int']['input'];
+  /** Days after a message in which the person is left out of one, 0 to 90; 0 leaves nobody out. */
+  bulk_person_gap_days: Scalars['Int']['input'];
+  bulk_schedule: SocialFollowerSchedule;
+  /** HH:mm, in the admin's time zone; not the same as bulk_from. */
+  bulk_to: Scalars['String']['input'];
+  /** Instagram is asked whether the people who wrote to us follow. */
+  check_chats: Scalars['Boolean']['input'];
+  /** Hours between two readings of an account, 1 to 168. */
+  read_every_hours: Scalars['Int']['input'];
+  /** X's list is read. X charges for each follower it returns, and the account must be reconnected once to grant follows.read. */
+  x_followers: Scalars['Boolean']['input'];
+  /** The most followers one reading asks X for, 100 to 20,000. */
+  x_read_limit: Scalars['Int']['input'];
+};
+
+/** How a follower is known: the network listed them, the network confirmed it about somebody who wrote to us, or a file of the network's own list. */
+export type SocialFollowerSource =
+  | 'CHAT'
+  | 'FILE'
+  | 'NETWORK';
+
+/** Whether the person follows the account now, or did until a whole list no longer had them. */
+export type SocialFollowerState =
+  | 'FOLLOWING'
+  | 'LEFT';
 
 /** This week against a network's goal. */
 export type SocialGoalProgress = {

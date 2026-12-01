@@ -216,7 +216,8 @@ export interface PostRef {
 export interface SocialConnector {
   /** `reauth`: a Reconnect — ask again for permissions the person once declined (Meta skips them silently otherwise). */
   /** `directMessages`: also ask for the DM permissions, on a network whose app has them only when set up so (X). */
-  authorizeUrl(input: { creds: SocialAppCredentials; state: string; challenge: string; reauth?: boolean; directMessages?: boolean }): string;
+  /** `followers`: also ask for the permission to read who follows the account (X, whose list is paid for). */
+  authorizeUrl(input: { creds: SocialAppCredentials; state: string; challenge: string; reauth?: boolean; directMessages?: boolean; followers?: boolean }): string;
   connect(input: { code: string; creds: SocialAppCredentials; verifier: string }): Promise<DiscoveredAccount[]>;
   /**
    * Tell the network the token is no longer wanted, so a disconnect here is a

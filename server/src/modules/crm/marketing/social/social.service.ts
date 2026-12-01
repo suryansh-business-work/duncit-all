@@ -16,6 +16,8 @@ import { handleOf, syncSocialAccount, type AccountWithTokens } from './social.sy
 import { holdDiscovered } from './social.connect.pending';
 import { tokenExpiresInDays } from './social.health';
 import { loadSocialSettings } from './social.settings';
+import { SocialFollowerModel } from './followers/follower.model';
+import { loadFollowerSettings } from './followers/follower.settings';
 import { isWindowed, missingDmPermission } from './social.window';
 import { analyzePendingComments } from './social.ai';
 import { sentimentCounts, socialAnalytics } from './social.analytics';
@@ -314,8 +316,8 @@ export const socialService = {
       throw new GraphQLError(message, { extensions: { code: 'SOCIAL_APP_NOT_CONFIGURED' } });
     }
     const { state, challenge } = startConnect(provider, userId, returnTo, app, reconnect);
-    const { x_direct_messages: directMessages } = await loadSocialSettings();
-    return CONNECTORS[provider].authorizeUrl({ creds, state, challenge, reauth: reconnect, directMessages });
+    const [{ x_direct_messages: directMessages }, { x_followers: followers }] = await Promise.all([loadSocialSettings(), loadFollowerSettings()]);
+    return CONNECTORS[provider].authorizeUrl({ creds, state, challenge, reauth: reconnect, directMessages, followers });
   },
 
   /**
@@ -352,6 +354,7 @@ export const socialService = {
       SocialPostModel.deleteMany({ account_id: id }),
       SocialCommentModel.deleteMany({ account_id: id }),
       SocialAccountSnapshotModel.deleteMany({ account_id: id }),
+      SocialFollowerModel.deleteMany({ account_id: id }),
     ]);
     return true;
   },

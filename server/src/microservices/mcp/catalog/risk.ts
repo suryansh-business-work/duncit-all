@@ -236,6 +236,13 @@ const CONFIRM_FIELDS = new Set([
   'deleteSocialMessage',
   // A file of people's private messages leaves the system.
   'exportSocialChats',
+  // Followers: a message to one, or queued for several; a paid read of X's list;
+  // a file that can mark people as having left; and the limits all of it keeps to.
+  'sendSocialFollowerMessage',
+  'queueSocialFollowerMessages',
+  'readSocialFollowers',
+  'importSocialFollowers',
+  'updateSocialFollowerSettings',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
   // The AI then answers one chat, or every chat, with no one pressing Send.
@@ -300,6 +307,9 @@ const OUTWARD_FIELDS = new Set([
   'testMobileConnection',
   'checkMobileVisibility',
   'logStoreRejection',
+  // Followers: asks the network for its list, or queues messages that go out on it.
+  'readSocialFollowers',
+  'queueSocialFollowerMessages',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

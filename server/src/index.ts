@@ -29,6 +29,7 @@ import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/gra
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
 import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/social.scheduler';
 import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
+import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
 import { startMarketingAgentScheduler } from '@modules/crm/marketing/agents/agent.scheduler';
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
@@ -789,6 +790,7 @@ async function bootstrap() {
   // comments through the AI review.
   startSocialAccountsScheduler();
   startSocialAutomationScheduler();
+  startSocialFollowersScheduler();
 
   // Marketing agents: every fifteen minutes, run the enabled agents whose
   // time has come as one orchestrator run with a child run per agent.

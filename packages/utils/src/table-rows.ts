@@ -19,12 +19,15 @@ export async function fetchEveryRow<T>(
 ): Promise<T[]> {
   const rows: T[] = [];
   const pages = Math.ceil(total / ALL_ROWS_PAGE_SIZE);
-  for (let page = 1; page <= pages; page += 1) {
-    // One page after another: the next is only worth asking for once this one came back.
+  // One page after another: the next is only worth asking for once this one came back.
+  const readFrom = async (page: number): Promise<void> => {
+    if (page > pages) return;
     const result = await fetchPage(page, ALL_ROWS_PAGE_SIZE);
-    if (result.rows.length === 0) break;
+    if (result.rows.length === 0) return;
     rows.push(...result.rows);
-  }
+    await readFrom(page + 1);
+  };
+  await readFrom(1);
   return rows;
 }
 

@@ -5,7 +5,7 @@ import { crmFormatScore, crmIsEmptyAnalytics, crmIsoWeekMonday, crmRoundPercent,
 
 describe('crmRoundPercent', () => {
   it('keeps one decimal', () => {
-    expect(crmRoundPercent(33.333)).toBe(33.3);
+    expect(crmRoundPercent(33.333)).toBeCloseTo(33.3, 5);
     expect(crmRoundPercent(50)).toBe(50);
   });
 });

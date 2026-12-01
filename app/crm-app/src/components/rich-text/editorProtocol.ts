@@ -81,18 +81,21 @@ export type EditorMessage =
   | { type: 'state'; state: EditorState }
   | { type: 'mention'; query: string | null };
 
-/** What would end a script early, or break a string in it: "<" and the two line separators. */
-const SCRIPT_BREAKERS = ['<', String.fromCharCode(0x2028), String.fromCharCode(0x2029)];
-const BACKSLASH = String.fromCharCode(92);
+const BACKSLASH = String.fromCodePoint(92);
 
-/** A character as the escape a script reads it by. */
-const escaped = (char: string): string =>
-  `${BACKSLASH}u${char.charCodeAt(0).toString(16).padStart(4, '0')}`;
+/**
+ * What would end a script early, or break a string in it ("<" and the two line
+ * separators), each with the escape a script reads it by.
+ */
+const SCRIPT_BREAKERS = [0x3c, 0x2028, 0x2029].map((code) => ({
+  char: String.fromCodePoint(code),
+  escape: `${BACKSLASH}u${code.toString(16).padStart(4, '0')}`,
+}));
 
 /** JSON that can sit inside a script. */
 export const scriptJson = (value: unknown): string =>
   SCRIPT_BREAKERS.reduce(
-    (json, char) => json.split(char).join(escaped(char)),
+    (json, { char, escape }) => json.split(char).join(escape),
     JSON.stringify(value),
   );
 

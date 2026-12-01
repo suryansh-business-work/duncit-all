@@ -215,7 +215,7 @@ describe('LeadResearchScreen', () => {
     renderWithTheme(<LeadResearchScreen />);
     fireEvent.press(screen.getByTestId('research-tab-discoveries'));
     expect(await screen.findByTestId('job-j1')).toBeOnTheScreen();
-    expect(screen.getAllByText('5 of 20 qualifying leads found').length).toBe(1);
+    expect(screen.getAllByText('5 of 20 qualifying leads found')).toHaveLength(1);
     expect(screen.getByText('Search quota used up')).toBeOnTheScreen();
     await act(async () => fireEvent.press(screen.getByTestId('job-cancel-j1')));
     expect(callsTo(docs.CrmAppCancelDiscoveryDocument)[0]?.[1]).toEqual({ id: 'j1' });
@@ -390,7 +390,7 @@ describe('the review queue', () => {
     await openQueue();
     const before = callsTo(docs.CrmAppLeadCandidatesDocument).length;
     await act(async () => screen.getByTestId('review-queue').props.onRefresh());
-    expect(callsTo(docs.CrmAppLeadCandidatesDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppLeadCandidatesDocument)).toHaveLength(before + 1);
     serve(
       new Map<unknown, Handler>([
         [
@@ -575,7 +575,7 @@ describe('CandidateScreen', () => {
       ]),
     );
     renderWithTheme(<CandidateScreen />);
-    expect((await screen.findAllByText('Not scored yet')).length).toBe(2);
+    expect(await screen.findAllByText('Not scored yet')).toHaveLength(2);
     expect(screen.getByText('No evidence recorded yet.')).toBeOnTheScreen();
     expect(screen.getByText('No public pages were recorded for this candidate.')).toBeOnTheScreen();
     expect(screen.getByText('Every item has been checked.')).toBeOnTheScreen();

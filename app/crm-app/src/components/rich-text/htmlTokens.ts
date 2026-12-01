@@ -153,7 +153,7 @@ function readCloseTag(html: string, at: number, tokens: HtmlToken[]): number {
 }
 
 function pushText(tokens: HtmlToken[], text: string): void {
-  const last = tokens[tokens.length - 1];
+  const last = tokens.at(-1);
   if (last?.type === 'text') last.text += text;
   else if (text) tokens.push({ type: 'text', text });
 }

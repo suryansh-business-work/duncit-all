@@ -285,9 +285,9 @@ describe('sharing the dashboard', () => {
     const lines = String(text).split('\r\n');
     expect(lines[0]).toContain('Range,Section,Item,Lead type,Value');
     expect(lines).toContain('All time,Key numbers,Total Leads,,3');
-    expect(lines.some((line) => /,Won,Venue,1$/.test(line))).toBe(true);
-    expect(lines.some((line) => /,High,,2$/.test(line))).toBe(true);
-    expect(lines.some((line) => /,DJ,,2$/.test(line))).toBe(true);
+    expect(lines.some((line) => line.endsWith(',Won,Venue,1'))).toBe(true);
+    expect(lines.some((line) => line.endsWith(',High,,2'))).toBe(true);
+    expect(lines.some((line) => line.endsWith(',DJ,,2'))).toBe(true);
   });
 
   it('says when the phone cannot share, or the file could not be made', async () => {

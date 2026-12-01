@@ -64,7 +64,7 @@ describe('ManagedOptionsScreen', () => {
     const list = await screen.findByTestId('options-list');
     const before = request.mock.calls.length;
     await act(async () => list.props.onRefresh());
-    expect(request.mock.calls.length).toBe(before + 1);
+    expect(request.mock.calls).toHaveLength(before + 1);
   });
 
   it('adds an entry after the last one, refusing a blank name', async () => {

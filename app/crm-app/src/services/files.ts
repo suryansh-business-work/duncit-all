@@ -6,7 +6,7 @@ export const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsh
 /** Characters a file name may not hold on Android, iOS or a drive the file is saved to. */
 const UNSAFE_NAME = /[\/:*?"<>|]+/g;
 
-const safeName = (fileName: string): string => fileName.replace(UNSAFE_NAME, '-');
+const safeName = (fileName: string): string => fileName.replaceAll(UNSAFE_NAME, '-');
 
 /**
  * Hand a file to the phone's share sheet (save to Files or Drive, mail it, send

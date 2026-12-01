@@ -198,7 +198,7 @@ describe('a call that outlives its screen', () => {
     hook.unmount();
     const before = callsTo(docs.CrmAppReconcileCallDocument).length;
     await tick(CALL_POLL_MS);
-    expect(callsTo(docs.CrmAppReconcileCallDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppReconcileCallDocument)).toHaveLength(before + 1);
     expect(useCallStore.getState()).toMatchObject({ logId: 'log1', status: 'RINGING', lead: LEAD });
   });
 

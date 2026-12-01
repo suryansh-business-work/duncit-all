@@ -64,7 +64,7 @@ export function ProviderField<T extends FieldValues>({
           {query.error}
         </Text>
       ) : null}
-      {options && options.length === 0 ? (
+      {options?.length === 0 ? (
         <Text color="$muted" fontSize="$2" testID={`${testID}-no-providers`}>
           {t('crm.compose.noProviders')}
         </Text>

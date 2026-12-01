@@ -7,6 +7,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
 import { errorMessage } from '@/utils/errors';
+import { inSequence } from '@/utils/inSequence';
 
 interface Options {
   /** The ImageKit folder the portal files this kind of upload in. */
@@ -51,10 +52,10 @@ export function useLeadUpload({ folder, media, multiple }: Options) {
     const max = files.length > 0 ? await capMb(media) : null;
     const urls: string[] = [];
     const problems: string[] = [];
-    for (const file of files) {
+    await inSequence(files, async (file) => {
       if (max !== null && (file.sizeBytes ?? 0) > max * MB) {
         problems.push(tooLarge(file.name, max));
-        continue;
+        return;
       }
       try {
         const type = file.mimeType || FALLBACK_TYPE[media];
@@ -63,7 +64,7 @@ export function useLeadUpload({ folder, media, multiple }: Options) {
       } catch (err) {
         problems.push(`${file.name}: ${errorMessage(err, t('crmApp.common.saveFailed'))}`);
       }
-    }
+    });
     setError(problems.join('\n') || null);
     return urls;
   };

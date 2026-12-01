@@ -92,10 +92,17 @@ function marksOf(element: HtmlElement, outer: TextMarks): TextMarks {
 
 /** Adds text to a line the way a browser lays it out: runs of white space are one space, none at the start. */
 function addText(runs: TextRun[], raw: string, marks: TextMarks): void {
-  const text = decodeEntities(raw.replace(/[ \t\r\n\f]+/g, ' '));
-  const before = runs[runs.length - 1]?.text ?? ' ';
+  const text = decodeEntities(raw.replaceAll(/[ \t\r\n\f]+/g, ' '));
+  const before = runs.at(-1)?.text ?? ' ';
   const shown = /[ \n]$/.test(before) && text.startsWith(' ') ? text.slice(1) : text;
   if (shown) runs.push({ ...marks, text: shown });
+}
+
+/** The text without the spaces and line breaks that end it; a non-breaking space stays. */
+function withoutEndSpace(text: string): string {
+  let end = text.length;
+  while (text[end - 1] === ' ' || text[end - 1] === '\n') end -= 1;
+  return text.slice(0, end);
 }
 
 /** The line without the space that ends it. */
@@ -103,7 +110,7 @@ function trimEnd(runs: readonly TextRun[]): TextRun[] {
   const out = [...runs];
   const last = out.pop();
   if (!last) return out;
-  const text = last.text.replace(/[ \n]+$/, '');
+  const text = withoutEndSpace(last.text);
   return text ? [...out, { ...last, text }] : trimEnd(out);
 }
 

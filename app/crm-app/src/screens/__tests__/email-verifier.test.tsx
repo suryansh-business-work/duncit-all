@@ -168,7 +168,7 @@ describe('EmailVerifierScreen — sort and filters', () => {
     );
     const before = callsTo(CrmAppEmailVerificationsDocument).length;
     await act(async () => screen.getByTestId('email-history').props.onRefresh());
-    expect(callsTo(CrmAppEmailVerificationsDocument).length).toBe(before + 1);
+    expect(callsTo(CrmAppEmailVerificationsDocument)).toHaveLength(before + 1);
   });
 });
 

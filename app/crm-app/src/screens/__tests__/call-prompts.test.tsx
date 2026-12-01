@@ -118,7 +118,7 @@ describe('CallPromptsScreen', () => {
     );
     const before = callsTo(docs.CrmAppCallPromptsDocument).length;
     await act(async () => screen.getByTestId('prompts-list').props.onRefresh());
-    expect(callsTo(docs.CrmAppCallPromptsDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppCallPromptsDocument)).toHaveLength(before + 1);
   });
 
   it('deletes a prompt from its row after a confirm, and says why one could not be', async () => {

@@ -131,5 +131,5 @@ export function crmCallNumber(raw: string | null | undefined): string {
   const value = (raw ?? '').trim();
   if (!value) return '—';
   if (value.startsWith('+')) return value;
-  return `+91 ${value.replace(/\D/g, '').replace(/^0+/, '')}`;
+  return `+91 ${value.replaceAll(/\D/g, '').replace(/^0+/, '')}`;
 }

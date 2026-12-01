@@ -22,7 +22,7 @@ const ENDS: ReadonlyMap<string, readonly string[]> = new Map([
 export function parseHtml(html: string | null | undefined): HtmlNode[] {
   const root: HtmlElement = { name: '', attrs: {}, children: [] };
   const stack: HtmlElement[] = [root];
-  const top = (): HtmlElement => stack[stack.length - 1] ?? root;
+  const top = (): HtmlElement => stack.at(-1) ?? root;
 
   const open = (name: string, attrs: Readonly<Record<string, string>>) => {
     const ends = ENDS.get(name) ?? [];

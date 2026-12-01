@@ -67,10 +67,10 @@ export function ListControls({
   const sortable = fields.filter(isSortable);
   const filterable = fields.filter(isFilterable);
   const sorted = sortable.find((field) => field.field === sort?.field);
+  const sortedKey =
+    sort?.dir === 'desc' ? 'crmApp.listControls.sortedDesc' : 'crmApp.listControls.sortedAsc';
   const sortLabel = sorted
-    ? t(sort?.dir === 'desc' ? 'crmApp.listControls.sortedDesc' : 'crmApp.listControls.sortedAsc', {
-        vars: { field: sorted.label },
-      })
+    ? t(sortedKey, { vars: { field: sorted.label } })
     : t('crmApp.leadList.sortBy');
   const filtersLabel =
     filters.length > 0

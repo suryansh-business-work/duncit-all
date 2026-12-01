@@ -158,7 +158,7 @@ describe('EmailTemplatesScreen', () => {
     await screen.findByText('Venue welcome');
     const before = callsTo(docs.CrmAppEmailTemplateListDocument).length;
     await act(async () => screen.getByTestId('templates-list').props.onRefresh());
-    expect(callsTo(docs.CrmAppEmailTemplateListDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppEmailTemplateListDocument)).toHaveLength(before + 1);
   });
 
   it('says when there are no templates yet', async () => {

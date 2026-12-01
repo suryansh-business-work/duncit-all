@@ -6,7 +6,7 @@
  * Pure: `scripts/audit-crm-parity.mjs` reads the files, this works out the rest.
  */
 
-const OPERATION = /\b(query|mutation|subscription)\s+(\w+)\s*(\([^{}`]*\))?\s*\{/g;
+const OPERATION = /\b(?:query|mutation|subscription)\s+(\w+)\s*(?:\([^{}`]*\)\s*)?\{/g;
 const COMMENT = /#[^\n]*/g;
 
 /** From just after an operation's `{`, the text of its first level only (no arguments, no nested selections). */
@@ -28,8 +28,8 @@ function firstLevel(source, start) {
 
 /** The fields one operation's first level selects; an alias gives way to the field it renames. */
 export function rootFields(body) {
-  const text = body.replace(COMMENT, ' ').replace(/\.\.\.\s*\w+/g, ' ').replace(/@\w+/g, ' ');
-  const unaliased = text.replace(/\b\w+\s*:\s*(\w+)/g, '$1');
+  const text = body.replaceAll(COMMENT, ' ').replaceAll(/\.\.\.\s*\w+/g, ' ').replaceAll(/@\w+/g, ' ');
+  const unaliased = text.replaceAll(/\b\w+\s*:\s*(\w+)/g, '$1');
   return unaliased.match(/\b[A-Za-z_]\w*\b/g) ?? [];
 }
 
@@ -37,7 +37,13 @@ export function rootFields(body) {
 function constBefore(source, index) {
   const open = source.lastIndexOf('`', index);
   const head = source.slice(Math.max(0, open - 200), open);
-  return /(?:const|let)\s+(\w+)(?:\s*:[^=]*)?\s*=\s*(?:\w+\()?\s*(?:gql)?\s*\(?\s*$/.exec(head)?.[1] ?? null;
+  const equals = head.lastIndexOf('=');
+  const tag = head.slice(equals + 1).replaceAll(/\s+/g, '');
+  if (equals === -1 || !/^(?:\w+\()?(?:gql)?\(?$/.test(tag)) return null;
+  const [declared] = head.slice(0, equals).split(/\b(?:const|let)\s+/).slice(-1);
+  const [name] = /^\w+/.exec(declared) ?? [''];
+  const rest = declared.slice(name.length).trim();
+  return rest === '' || rest.startsWith(':') ? name || null : null;
 }
 
 /** Every operation in one file: its name, the const that holds it and the fields it calls. */
@@ -48,7 +54,7 @@ export function operationsOf(source) {
     const ticks = source.slice(0, match.index).split('`').length - 1;
     if (ticks % 2 === 1) {
       found.push({
-        name: match[2],
+        name: match[1],
         holder: constBefore(source, match.index),
         fields: rootFields(firstLevel(source, match.index + match[0].length)),
       });

@@ -9,7 +9,7 @@ const ESCAPES: Record<string, string> = {
 };
 
 /** A non-breaking space, spelled out so it can be seen in the code. */
-export const NBSP = String.fromCharCode(160);
+export const NBSP = String.fromCodePoint(160);
 
 /** The named entities the stored bodies use. Case matters in an entity's name. */
 const ENTITIES = new Map<string, string>(
@@ -50,7 +50,7 @@ const MAX_CODE_POINT = 0x10ffff;
 const ENTITY = /&(?:#(x[\da-f]+|\d+);?|([a-z]+);)/gi;
 
 export const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/g, (char) => ESCAPES[char] ?? char);
+  text.replaceAll(/[&<>"']/g, (char) => ESCAPES[char] ?? char);
 
 function fromCode(code: string): string {
   const value = code.toLowerCase().startsWith('x')
@@ -61,24 +61,34 @@ function fromCode(code: string): string {
 
 /** Entities back to characters, in one pass, so "&amp;lt;" stays the text "&lt;". */
 export const decodeEntities = (text: string): string =>
-  text.replace(ENTITY, (entity, code: string | undefined, name: string | undefined) => {
+  text.replaceAll(ENTITY, (entity, code: string | undefined, name: string | undefined) => {
     if (code) return fromCode(code);
     return ENTITIES.get(name ?? '') ?? entity;
   });
 
+/** What is left once the tags are taken out; a "<" no ">" closes is kept as written. */
+function withoutTags(html: string): string {
+  const [head = '', ...parts] = html.split('<');
+  const texts = parts.map((part) => {
+    const end = part.indexOf('>');
+    return end === -1 ? `<${part}` : part.slice(end + 1);
+  });
+  return [head, ...texts].join('');
+}
+
 /** The words an HTML body carries: blocks and line breaks as new lines, list items as "- " lines. */
 export function htmlToText(html: string | null | undefined): string {
   if (!html) return '';
-  const text = html
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<li\b[^>]*>/gi, '- ')
-    .replace(/<\/(p|div|li|h[1-6]|blockquote|tr|ul|ol)>/gi, '\n')
-    .replace(/<[^>]*>/g, '');
-  return decodeEntities(text)
-    .split(NBSP)
-    .join(' ')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
+  const marked = html
+    .replaceAll(/<br\s*\/?>/gi, '\n')
+    .replaceAll(/<li\b[^>]*>/gi, '- ')
+    .replaceAll(/<\/(p|div|li|h[1-6]|blockquote|tr|ul|ol)>/gi, '\n');
+  return decodeEntities(withoutTags(marked))
+    .replaceAll(NBSP, ' ')
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .join('\n')
+    .replaceAll(/\n{3,}/g, '\n\n')
     .trim();
 }
 

@@ -7,6 +7,7 @@ import type { Translate } from '@/i18n/fallback';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
 import { errorMessage } from '@/utils/errors';
+import { inSequence } from '@/utils/inSequence';
 
 /** One uploaded file, in the shape the lead media mutations take. */
 export interface UploadedImage {
@@ -69,16 +70,16 @@ export async function uploadImages(
   const max = assets.length > 0 ? await imageCapMb() : null;
   const uploaded: UploadedImage[] = [];
   const errors: string[] = [];
-  for (const asset of assets) {
+  await inSequence(assets, async (asset) => {
     const name = fileNameOf(asset);
     const type = asset.mimeType ?? '';
     if (!(CRM_LEAD_MEDIA_TYPES as readonly string[]).includes(type)) {
       errors.push(t('crm.media.wrongType', { vars: { name } }));
-      continue;
+      return;
     }
     if (max !== null && (asset.fileSize ?? 0) > max * MB) {
       errors.push(t('crm.media.tooLarge', { vars: { name, max } }));
-      continue;
+      return;
     }
     try {
       const url = await uploadFile({ uri: asset.uri, name, type }, folder, {
@@ -96,6 +97,6 @@ export async function uploadImages(
     } catch (err) {
       errors.push(`${name}: ${errorMessage(err, t('crmApp.common.saveFailed'))}`);
     }
-  }
+  });
   return { uploaded, errors };
 }

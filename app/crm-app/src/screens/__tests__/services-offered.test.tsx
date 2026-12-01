@@ -233,7 +233,7 @@ describe('ServicesOfferedScreen — the list', () => {
     await screen.findByText('Sound System');
     const before = callsTo(docs.CrmAppServicesOfferedTableDocument).length;
     await act(async () => screen.getByTestId('services-list').props.onRefresh());
-    expect(callsTo(docs.CrmAppServicesOfferedTableDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppServicesOfferedTableDocument)).toHaveLength(before + 1);
   });
 
   it('reads the next page at the end of the list', async () => {

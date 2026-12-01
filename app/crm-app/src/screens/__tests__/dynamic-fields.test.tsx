@@ -189,7 +189,7 @@ describe('DynamicFieldsScreen', () => {
     await act(async () =>
       screen.getByTestId('dynamic-fields-list').props.refreshControl.props.onRefresh(),
     );
-    expect(callsTo(docs.CrmAppDynamicFieldsDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppDynamicFieldsDocument)).toHaveLength(before + 1);
   });
 
   it('switches a field off with its whole input, and refuses a stored Select with no options', async () => {

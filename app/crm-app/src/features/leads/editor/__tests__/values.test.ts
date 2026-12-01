@@ -71,11 +71,13 @@ const fullLead = (kind: LeadKind): Record<string, unknown> => ({
   ...(kind === 'VENUE_LEAD' ? { venue_types: ['Cafe', 'Other'] } : {}),
 });
 
+const byName = (a: string, b: string) => a.localeCompare(b);
+
 describe.each(LEAD_KINDS)('%s', (kind) => {
   it('sends every field the API takes for it, and nothing else', () => {
     expect(API_INPUT[kind].length).toBeGreaterThan(20);
-    expect(Object.keys(formToInput(kind, leadDefaults(kind))).sort()).toEqual(
-      [...API_INPUT[kind]].sort(),
+    expect(Object.keys(formToInput(kind, leadDefaults(kind))).sort(byName)).toEqual(
+      [...API_INPUT[kind]].sort(byName),
     );
   });
 
@@ -121,10 +123,10 @@ describe.each(LEAD_KINDS)('%s', (kind) => {
   it('covers each value with exactly one section', () => {
     const paths = KIND_EDITORS[kind].sections.flatMap(sectionPaths);
     expect(new Set(paths).size).toBe(paths.length);
-    expect([...paths].sort()).toEqual(
+    expect([...paths].sort(byName)).toEqual(
       kindValues(kind)
         .map(({ name }) => name)
-        .sort(),
+        .sort(byName),
     );
   });
 

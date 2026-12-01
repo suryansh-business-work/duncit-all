@@ -21,6 +21,7 @@ jest.mock('expo-location', () => ({
   requestForegroundPermissionsAsync: jest
     .fn()
     .mockResolvedValue({ granted: false, canAskAgain: true }),
+  getLastKnownPositionAsync: jest.fn().mockResolvedValue(null),
   getCurrentPositionAsync: jest.fn(),
   Accuracy: { High: 4 },
 }));
@@ -107,8 +108,16 @@ jest.mock('expo-splash-screen', () => ({
 jest.mock('react-native-webview', () => {
   const React = require('react');
   const { View } = require('react-native');
-  const WebView = (props) => React.createElement(View, props);
-  return { __esModule: true, default: WebView, WebView };
+  // What the app told the page, for a spec to read.
+  const injected = jest.fn();
+  const WebView = ({ ref, ...props }) => {
+    React.useImperativeHandle(ref, () => ({
+      injectJavaScript: injected,
+      requestFocus: jest.fn(),
+    }));
+    return React.createElement(View, props);
+  };
+  return { __esModule: true, default: WebView, WebView, __injected: injected };
 });
 
 // Pickers answer "cancelled" until a spec says what was picked.
@@ -120,3 +129,18 @@ jest.mock('expo-image-picker', () => ({
 jest.mock('expo-document-picker', () => ({
   getDocumentAsync: jest.fn().mockResolvedValue({ canceled: true, assets: null }),
 }));
+
+// Nothing is written or shared under jest: a spec reads what would have been.
+jest.mock('expo-file-system/legacy', () => ({
+  cacheDirectory: 'file:///cache/',
+  EncodingType: { Base64: 'base64', UTF8: 'utf8' },
+  writeAsStringAsync: jest.fn().mockResolvedValue(undefined),
+  downloadAsync: jest.fn(async (_url, uri) => ({ uri, status: 200 })),
+}));
+
+jest.mock('expo-sharing', () => ({
+  isAvailableAsync: jest.fn().mockResolvedValue(true),
+  shareAsync: jest.fn().mockResolvedValue(undefined),
+}));
+
+jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn().mockResolvedValue(true) }));

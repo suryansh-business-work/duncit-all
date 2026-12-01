@@ -13,7 +13,7 @@ interface Props<T extends FieldValues> {
   placeholder?: string;
   secure?: boolean;
   multiline?: boolean;
-  keyboardType?: 'default' | 'email-address' | 'number-pad' | 'phone-pad';
+  keyboardType?: 'default' | 'decimal-pad' | 'email-address' | 'number-pad' | 'phone-pad' | 'url';
   autoComplete?: 'email' | 'password' | 'one-time-code' | 'off';
   /**
    * 'pill' is the portal login card's field: rounded, an icon in front, the
@@ -26,10 +26,17 @@ interface Props<T extends FieldValues> {
    * message shows), or null when emptied if `nullable`.
    */
   numeric?: { nullable?: boolean };
+  /** The longest text the box takes. */
+  maxLength?: number;
+  /** Marks the label, as the portal does; the schema is what enforces it. */
+  required?: boolean;
   /** A control inside the field's end, e.g. show/hide password. */
   trailing?: ReactNode;
   testID?: string;
 }
+
+/** What is typed as it is: an address, a link. */
+const NO_CAPITALS = new Set<string>(['email-address', 'url']);
 
 /** What a field shows for its value: text as is, a number as digits, nothing for none. */
 const fieldText = (value: unknown): string => {
@@ -61,6 +68,8 @@ export function TextField<T extends FieldValues>({
   icon,
   trailing,
   numeric,
+  maxLength,
+  required = false,
   testID,
 }: Readonly<Props<T>>) {
   const theme = useTheme();
@@ -82,6 +91,8 @@ export function TextField<T extends FieldValues>({
     placeholderTextColor: '$muted',
     'aria-label': label,
     'aria-invalid': Boolean(error),
+    'aria-required': required,
+    maxLength,
     testID,
   } as const;
   const input = (
@@ -90,7 +101,7 @@ export function TextField<T extends FieldValues>({
       secureTextEntry={secure}
       keyboardType={keyboardType}
       autoComplete={autoComplete}
-      autoCapitalize={keyboardType === 'email-address' || secure ? 'none' : 'sentences'}
+      autoCapitalize={NO_CAPITALS.has(keyboardType) || secure ? 'none' : 'sentences'}
       {...(pill
         ? { flex: 1, borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: '$2' }
         : { borderColor: error ? '$danger' : '$inputBorder' })}
@@ -100,7 +111,7 @@ export function TextField<T extends FieldValues>({
     <YStack gap="$1">
       {pill ? null : (
         <Label htmlFor={id} fontWeight="600">
-          {label}
+          {required ? `${label} *` : label}
         </Label>
       )}
       {multiline && !pill ? (

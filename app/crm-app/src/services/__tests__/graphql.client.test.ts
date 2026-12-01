@@ -113,6 +113,16 @@ it('never repeats a write whose answer was lost', async () => {
   expect(mockRequest).toHaveBeenCalledTimes(1);
 });
 
+it('cuts a request off at the usual time, or at the time a longer call asks for', async () => {
+  const timers = jest.spyOn(globalThis, 'setTimeout');
+  mockRequest.mockResolvedValue({});
+  await gqlRequest(MUTATION, undefined, { auth: false });
+  await gqlRequest(MUTATION, undefined, { auth: false, timeoutMs: 180_000 });
+  const waits = timers.mock.calls.map(([, ms]) => ms).filter((ms) => Number(ms) >= 20_000);
+  expect(waits).toEqual([20_000, 180_000]);
+  timers.mockRestore();
+});
+
 it('gives up on a GraphQL error at once, with its message', async () => {
   mockRequest.mockRejectedValue(clientError(200, 'Lead not found', 'NOT_FOUND'));
   await expect(gqlRequest(QUERY, undefined, { auth: false })).rejects.toThrow('Lead not found');

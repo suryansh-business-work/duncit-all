@@ -137,6 +137,24 @@ describe('uploadFile', () => {
     );
   });
 
+  it('files a record’s upload under it, by the rules of the surface it belongs to', async () => {
+    (gqlRequest as jest.Mock).mockResolvedValue({
+      getImagekitAuth: { uploadUrl: 'https://server/upload', ticket: 't' },
+    });
+    jest
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue({ ok: true, json: async () => ({ url: 'https://ik/x.png' }) } as Response);
+    await uploadFile({ uri: 'f', name: 'n.png', type: 'image/png' }, 'crm/leads/venue_lead', {
+      entityId: 'v1',
+      surface: 'PORTALS',
+    });
+    expect((gqlRequest as jest.Mock).mock.calls.at(-1)?.[1]).toEqual({
+      folder: 'crm/leads/venue_lead',
+      surface: 'PORTALS',
+      entityId: 'v1',
+    });
+  });
+
   it('fails loudly on a refused upload or a missing URL', async () => {
     (gqlRequest as jest.Mock).mockResolvedValue({
       getImagekitAuth: { uploadUrl: 'https://server/upload', ticket: 't' },

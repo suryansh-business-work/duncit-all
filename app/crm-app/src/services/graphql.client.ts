@@ -60,9 +60,10 @@ async function attempt<T>(
   document: DocumentNode,
   variables: Variables | undefined,
   headers: Record<string, string>,
+  timeoutMs: number,
 ) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), config.requestTimeoutMs);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const client = new GraphQLClient(`${config.apiUrl}/graphql`, {
       headers,
@@ -77,18 +78,27 @@ async function attempt<T>(
   }
 }
 
-/** Run one typed operation as the signed-in user (or anonymously with `auth: false`). */
+/**
+ * Run one typed operation as the signed-in user (or anonymously with `auth: false`).
+ * `timeoutMs` is for a call that works for longer than a request usually may.
+ */
 export async function gqlRequest<TResult, TVars extends object = Record<string, never>>(
   document: TypedDocumentNode<TResult, TVars>,
   variables?: TVars,
-  options: { auth?: boolean; token?: string } = {},
+  options: { auth?: boolean; token?: string; timeoutMs?: number } = {},
 ): Promise<TResult> {
   const headers: Record<string, string> = { ...CLIENT_HEADERS };
   const token = options.token ?? (options.auth === false ? null : await getToken());
   if (token) headers.Authorization = `Bearer ${token}`;
   const tries = isQuery(document) ? MAX_ATTEMPTS : 1;
   return withRetries(
-    () => attempt<TResult>(document, variables as Variables | undefined, headers),
+    () =>
+      attempt<TResult>(
+        document,
+        variables as Variables | undefined,
+        headers,
+        options.timeoutMs ?? config.requestTimeoutMs,
+      ),
     tries,
   );
 }

@@ -25,7 +25,7 @@ function LinkRow({ link, onInsights }: Readonly<{ link: SharedLink; onInsights: 
         {t('marketing.chats.linkClicks', { count: link.clicks })}. {last}
       </Typography>
       <DuncitButton size="small" startIcon={<InsightsIcon />} onClick={() => onInsights(link.messageId)} sx={{ alignSelf: 'flex-start' }} data-testid={`chat-link-insights-${link.id}`}>
-        {t('marketing.chats.linkInsights')}
+        {t('marketing.chats.whoClicked')}
       </DuncitButton>
     </Stack>
   );

@@ -31,7 +31,7 @@ docker compose up -d --no-deps reacher || true
 # Duncit Intel's vector index (Qdrant). Its own line for the same reason.
 docker compose up -d --no-deps qdrant || true
 
-ALL_SERVICES=(server admin mweb website partners-website partners-app ads-portal ads-website native crm open-wa finance tech support website-app legal ai products marketing onboarding hr employee status earnwith challenge developers regional-club-admin venues clubs club-admins hosts pods communications logs analytics ecomm-portal ecomm-store lite localization cms-site targets gig-jobs mcp loyalty tests intel uploads)
+ALL_SERVICES=(server admin mweb website partners-website partners-app ads-portal ads-website native crm open-wa finance tech support website-app legal ai products marketing onboarding hr employee status earnwith challenge developers regional-club-admin venues clubs club-admins hosts pods communications logs analytics ecomm-portal ecomm-store lite localization cms-site targets gig-jobs mcp loyalty tests intel uploads workflows)
 declare -A PORT_OF=(
   [server]=2001 [admin]=2002 [mweb]=2003 [website]=2000
   [partners-website]=2004 [partners-app]=2005 [ads-portal]=2006 [ads-website]=2020 [native]=2022

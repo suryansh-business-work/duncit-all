@@ -69,6 +69,9 @@ falls through to another site's:
 3. **Certificate lists.** Append `<portal>.duncit.com` to the DNS-gated list of
    "Configure nginx + TLS (production)" and `staging.<portal>.duncit.com` to the
    staging list in `.github/workflows/deploy.yml`.
+4. **redeploy.sh.** Add the service to BOTH `ALL_SERVICES` and `PORT_OF` in
+   `deploy/redeploy.sh`. One missing from `ALL_SERVICES` is ignored: the deploy is
+   green and the host answers 502.
 
 On the next deploy `scripts/configure-nginx-tls.sh` expands the `duncit.com` /
 `staging.duncit.com` certificate with `certbot --nginx --expand`. A DNS-gated

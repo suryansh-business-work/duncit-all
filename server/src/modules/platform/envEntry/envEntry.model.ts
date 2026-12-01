@@ -18,6 +18,8 @@ export const ENV_CATEGORIES = [
   'OPENAI',
   'GEMINI',
   'SERVAM',
+  // The self-hosted speech-to-text service (modules/ai/speech).
+  'WHISPER',
   'RAZORPAY',
   'SHIPROCKET',
   'SLACK',

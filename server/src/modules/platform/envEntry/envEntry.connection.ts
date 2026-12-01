@@ -17,6 +17,7 @@ import { probeDriveAccount } from '@modules/ai/reel/reel.drive';
 import { probeGoogleAnalytics } from '@modules/platform/googleAnalytics/googleAnalytics.gateway';
 import { probePlayReportsBucket } from '@modules/platform/analytics/appInsights/googlePlay.probe';
 import { parseServiceAccount } from '@utils/googleServiceAccount';
+import { trimTrailingSlash } from '@utils/url';
 import { msg91WidgetAnalytics } from '@modules/platform/msg91/msg91.gateway';
 import { APPLE_TOKEN_URL, appleClientSecret } from '@modules/access/auth/auth.apple';
 import { truecallerOAuthUrls } from '@modules/access/auth-truecaller/truecaller.config';
@@ -876,6 +877,28 @@ export const socialXConnection = probeSocialApp('X');
  * Anthropic: the models list answers the key without spending a token. A 401
  * is a bad key; anything else 2xx proves it.
  */
+/**
+ * The speech-to-text container: its address and key are asked for its own
+ * description, which reads nothing and starts nothing.
+ */
+export async function whisperConnection(str: EnvConfigReader): Promise<EnvConnectionResult> {
+  const address = str('base_url').trim() || (process.env.WHISPER_INTERNAL_URL ?? '');
+  const key = str('internal_api_key').trim() || (process.env.WHISPER_BOOTSTRAP_KEY ?? '');
+  if (!address) return { ok: false, message: 'Base URL is required', details: [] };
+  if (!key) return { ok: false, message: 'Internal key is required', details: [] };
+  try {
+    const res = await fetchJson(`${trimTrailingSlash(address)}/v1/info`, { headers: { 'x-internal-key': key } });
+    if (res.status === 401) return { ok: false, message: 'The speech service refused the internal key', details: [] };
+    if (!res.ok) return { ok: false, message: `The speech service answered HTTP ${res.status}`, details: [] };
+    const info = (res.data ?? {}) as { ready?: boolean; reason?: string; active_model?: string };
+    const details = [`Active model: ${info.active_model ?? 'unknown'}.`];
+    if (!info.ready) return { ok: false, message: `Connected, but not ready: ${info.reason ?? 'unknown'}`, details };
+    return { ok: true, message: 'The speech service is ready', details };
+  } catch (err) {
+    return { ok: false, message: errText(err), details: [] };
+  }
+}
+
 export async function anthropicConnection(str: EnvConfigReader): Promise<EnvConnectionResult> {
   const key = str('api_key').trim();
   if (!key) return { ok: false, message: 'API key is required', details: [] };
@@ -948,6 +971,7 @@ const CONNECTION_CHECKS = {
   GOOGLE_OAUTH: googleOAuthConnection,
   SERPER: serperConnection,
   ANTHROPIC: anthropicConnection,
+  WHISPER: whisperConnection,
 } as const;
 
 export type ConnectionTestable = keyof typeof CONNECTION_CHECKS;

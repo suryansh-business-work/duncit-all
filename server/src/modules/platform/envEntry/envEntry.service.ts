@@ -27,6 +27,7 @@ import {
   socialXConnection,
   socialYouTubeConnection,
   truecallerConnection,
+  whisperConnection,
   type EnvConfigReader,
 } from './envEntry.connection';
 
@@ -231,6 +232,7 @@ const ENV_PROBES: Partial<Record<EnvCategory, (str: ConfigStr) => Promise<TestRe
   OPENAI: probeOpenai,
   GEMINI: probeGemini,
   SERVAM: probeServam,
+  WHISPER: whisperConnection,
   RAZORPAY: razorpayConnection,
   SHIPROCKET: shiprocketConnection,
   SLACK: slackConnection,

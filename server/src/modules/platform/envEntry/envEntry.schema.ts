@@ -26,6 +26,7 @@ const SDL_CATEGORIES = [
   'OPENAI',
   'GEMINI',
   'SERVAM',
+  'WHISPER',
   'RAZORPAY',
   'SHIPROCKET',
   'SLACK',
@@ -78,6 +79,7 @@ export const envEntryTypeDefs = gql`
     OPENAI
     GEMINI
     SERVAM
+    WHISPER
     RAZORPAY
     SHIPROCKET
     SLACK

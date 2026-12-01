@@ -497,6 +497,19 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'tech',
     // Environment > OpenAI > Models and account deletion.
     new Set([
+      // Speech Intelligence's own screens; its transcripts are filed under AI.
+      'MUTATION:analyzeConversation',
+      'MUTATION:cancelTranscription',
+      'MUTATION:deleteTranscript',
+      'MUTATION:retryTranscription',
+      'MUTATION:transcribeAudio',
+      'MUTATION:transcribeVideo',
+      'MUTATION:updateTranscript',
+      'QUERY:exportTranscript',
+      'QUERY:getTranscript',
+      'QUERY:listTranscriptionJobs',
+      'QUERY:speechAvailability',
+      'QUERY:speechUsage',
       'QUERY:accountDeletionRequest',
       'QUERY:accountDeletionRequestsTable',
       'QUERY:accountDeletionSettings',

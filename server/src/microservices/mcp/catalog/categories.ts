@@ -243,6 +243,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiPromptLibraryTypeDefs: 'ai',
   openAiUsageTypeDefs: 'ai',
   openAiModelTypeDefs: 'ai',
+  speechTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
   aiLimitsTypeDefs: 'ai',
   aiOverviewTypeDefs: 'ai',
@@ -376,6 +377,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   graphqlMonitorTypeDefs: 'logs',
 
   techTypeDefs: 'tech',
+  whisperTypeDefs: 'tech',
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',

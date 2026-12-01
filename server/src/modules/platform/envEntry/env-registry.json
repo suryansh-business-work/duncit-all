@@ -39,7 +39,8 @@
         "OPENAI",
         "GEMINI",
         "ANTHROPIC",
-        "SERVAM"
+        "SERVAM",
+        "WHISPER"
       ]
     },
     {
@@ -478,6 +479,7 @@
         "server/src/modules/access/user/user.contact.ts",
         "server/src/modules/crm/call/call.config.ts",
         "server/src/modules/crm/call/call.resolver.ts",
+        "server/src/modules/crm/call/call.speech.ts",
         "server/src/modules/crm/call/twilioWebhookGuard.ts",
         "server/src/modules/crm/crm/crm.resolver.ts",
         "server/src/services/comms/comms.service.ts"
@@ -494,7 +496,8 @@
           },
           "usedIn": [
             "server/src/modules/access/user/user.contact.ts",
-            "server/src/modules/crm/call/call.config.ts"
+            "server/src/modules/crm/call/call.config.ts",
+            "server/src/modules/crm/call/call.speech.ts"
           ]
         },
         {
@@ -511,6 +514,7 @@
           "usedIn": [
             "server/src/modules/access/user/user.contact.ts",
             "server/src/modules/crm/call/call.config.ts",
+            "server/src/modules/crm/call/call.speech.ts",
             "server/src/modules/crm/call/twilioWebhookGuard.ts"
           ]
         },
@@ -707,6 +711,7 @@
       "description": "Indian-language voice and text models",
       "docUrl": "https://dashboard.sarvam.ai/admin",
       "usedIn": [
+        "server/src/modules/ai/speech/provider/external.providers.ts",
         "server/src/services/servam/servam.service.ts"
       ],
       "fields": [
@@ -722,6 +727,7 @@
             "required": true
           },
           "usedIn": [
+            "server/src/modules/ai/speech/provider/external.providers.ts",
             "server/src/services/servam/servam.service.ts"
           ]
         },
@@ -762,6 +768,323 @@
           },
           "usedIn": [
             "server/src/services/servam/servam.service.ts"
+          ]
+        }
+      ]
+    },
+    "WHISPER": {
+      "label": "Speech Intelligence / Whisper",
+      "description": "Self-hosted speech to text (Faster-Whisper)",
+      "docUrl": "https://github.com/SYSTRAN/faster-whisper",
+      "usedIn": [
+        "server/src/modules/ai/speech/graphql/whisper.resolver.ts",
+        "server/src/modules/ai/speech/provider/whisper.config.ts",
+        "server/src/modules/ai/speech/provider/whisper.pairing.ts"
+      ],
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "Enabled",
+          "hint": "Off keeps every feature on the provider it used before",
+          "bool": true,
+          "envKey": "WHISPER_ENABLED",
+          "description": "Sends recordings to the self-hosted engine. While it is off, features that used a paid provider keep using it.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "base_url",
+          "label": "Base URL",
+          "hint": "http://whisper:8000",
+          "envKey": "WHISPER_BASE_URL",
+          "description": "Where the speech service is. A private address only; a separate Linux or GPU machine works too.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "internal_api_key",
+          "label": "Internal key",
+          "hint": "Made automatically; replace it with Rotate key in Speech Intelligence › Settings",
+          "secret": true,
+          "envKey": "WHISPER_INTERNAL_API_KEY",
+          "description": "Authenticates the Duncit server to the speech service. Not an OpenAI key.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "model",
+          "label": "Model",
+          "hint": "tiny, base, small, medium, large-v3 or turbo. Recommended: turbo (measured on this server; small misreads half of spoken Hindi)",
+          "envKey": "WHISPER_MODEL",
+          "description": "The Whisper model recordings are read with. It has to be downloaded in Speech Intelligence › Models.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "device",
+          "label": "Device",
+          "hint": "cpu, cuda or auto. cuda needs the GPU image",
+          "envKey": "WHISPER_DEVICE",
+          "description": "What the model runs on.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "compute_type",
+          "label": "Compute type",
+          "hint": "int8 on a CPU, float16 or int8_float16 on a GPU",
+          "envKey": "WHISPER_COMPUTE_TYPE",
+          "description": "How precisely the model calculates; int8 is the fastest on a CPU.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "cpu_threads",
+          "label": "CPU threads",
+          "hint": "Empty uses half the cores, at most 4",
+          "number": true,
+          "envKey": "WHISPER_CPU_THREADS",
+          "description": "Processor threads one transcription uses. The model is loaded again when it changes.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 64
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "max_concurrent_jobs",
+          "label": "Recordings at once",
+          "hint": "1 on a shared server",
+          "number": true,
+          "envKey": "WHISPER_MAX_CONCURRENT_JOBS",
+          "description": "How many recordings are transcribed at the same time. Voice messages always have a lane of their own.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 8
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "default_language",
+          "label": "Default language",
+          "hint": "auto, hinglish, hi, en",
+          "envKey": "WHISPER_DEFAULT_LANGUAGE",
+          "description": "The language assumed when a request does not say. auto works it out from the recording.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "vad_enabled",
+          "label": "Skip silence",
+          "hint": "On is recommended",
+          "bool": true,
+          "envKey": "WHISPER_VAD_ENABLED",
+          "description": "Finds silence with Silero VAD and leaves it out, which is faster and stops invented words.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "word_timestamps",
+          "label": "Word timestamps",
+          "hint": "On is needed for captions",
+          "bool": true,
+          "envKey": "WHISPER_WORD_TIMESTAMPS",
+          "description": "Keeps the time of every word, not only of every line.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "diarization_enabled",
+          "label": "Tell speakers apart",
+          "hint": "Off unless the diarization image and a token are in place",
+          "bool": true,
+          "envKey": "WHISPER_DIARIZATION_ENABLED",
+          "description": "Labels who spoke each line. Needs the service built with diarization, and a Hugging Face token.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "max_file_size_mb",
+          "label": "Largest file (MB)",
+          "hint": "100",
+          "number": true,
+          "envKey": "WHISPER_MAX_FILE_SIZE_MB",
+          "description": "A larger recording is refused before it is read.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 1024
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "max_duration_minutes",
+          "label": "Longest recording (minutes)",
+          "hint": "120",
+          "number": true,
+          "envKey": "WHISPER_MAX_DURATION_MINUTES",
+          "description": "A longer recording is refused.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 600
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "request_timeout_seconds",
+          "label": "Time limit (seconds)",
+          "hint": "300",
+          "number": true,
+          "envKey": "WHISPER_REQUEST_TIMEOUT_SECONDS",
+          "description": "How long a transcription may run. A long recording gets a minute per megabyte instead.",
+          "validation": {
+            "type": "number",
+            "min": 10,
+            "max": 7200
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "max_retries",
+          "label": "Retries",
+          "hint": "3",
+          "number": true,
+          "envKey": "WHISPER_MAX_RETRIES",
+          "description": "How often a failed transcription is tried again, waiting longer each time.",
+          "validation": {
+            "type": "number",
+            "min": 0,
+            "max": 10
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "max_queue_size",
+          "label": "Queue size",
+          "hint": "50",
+          "number": true,
+          "envKey": "WHISPER_MAX_QUEUE_SIZE",
+          "description": "How many recordings may wait. One more is refused instead of piling up.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 1000
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "temp_retention_hours",
+          "label": "Keep temporary files (hours)",
+          "hint": "24",
+          "number": true,
+          "envKey": "WHISPER_TEMP_RETENTION_HOURS",
+          "description": "When leftover temporary files and results are removed.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 168
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "external_fallback_enabled",
+          "label": "Allow paid fallback",
+          "hint": "Off is recommended",
+          "bool": true,
+          "envKey": "WHISPER_EXTERNAL_FALLBACK_ENABLED",
+          "description": "Lets a feature that allows it send a recording to a paid provider when the local engine fails.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "fallback_provider",
+          "label": "Fallback provider",
+          "hint": "SARVAM or OPENAI",
+          "envKey": "WHISPER_FALLBACK_PROVIDER",
+          "description": "The paid provider a fallback goes to. Empty follows the order in Settings.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
+          ]
+        },
+        {
+          "name": "hf_token",
+          "label": "Hugging Face token",
+          "hint": "Only for telling speakers apart (hf_...)",
+          "secret": true,
+          "envKey": "HF_TOKEN",
+          "description": "Downloads the speaker separation model. Not needed for transcription.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/ai/speech/provider/whisper.config.ts"
           ]
         }
       ]

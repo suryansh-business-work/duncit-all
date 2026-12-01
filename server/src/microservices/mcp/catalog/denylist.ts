@@ -17,6 +17,8 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // it would make the figures up; a campaign's people are read a page at a time.
   ['recordAppCampaignEvent', 'reported by the app as a member sees or taps a campaign'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
+  ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
+  ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],
   // What the iOS build workflows sign and upload with: the .p12 with its

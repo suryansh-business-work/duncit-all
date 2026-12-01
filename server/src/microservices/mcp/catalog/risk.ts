@@ -80,6 +80,10 @@ const CONFIRM_WORDS = new Set([
 const CONFIRM_FIELDS = new Set([
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
+  // What every recording is read with, where recordings may be sent, and how long words are kept.
+  'activateWhisperModel',
+  'updateSpeechSettings',
+  'updateSpeechIntegration',
   'setOpenAiModelEnabled',
   'setOpenAiModelEffort',
   // AI usage limits: who may spend Duncit's AI money and how much, whose AI is

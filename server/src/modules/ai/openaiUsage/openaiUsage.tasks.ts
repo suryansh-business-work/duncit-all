@@ -438,6 +438,19 @@ export const OPENAI_TASKS = {
     description: 'Reads the text in images uploaded to the Duncit Intel Media Manager so they can be searched.',
     when_off: 'Images are stored but marked as not indexed.',
   },
+  'speech.transcribe': {
+    kind: 'TRANSCRIPTION',
+    label: 'Paid transcription',
+    module: 'Speech Intelligence',
+    description: 'Recordings an administrator chose, or allowed as a fallback, to send to OpenAI instead of the self-hosted engine.',
+    when_off: 'OpenAI is not offered as a transcription provider; the self-hosted engine is unaffected.',
+  },
+  'speech.analyze': {
+    label: 'Conversation analysis',
+    module: 'Speech Intelligence',
+    description: 'Reads a finished transcript: summary, action items, coaching notes and the communication quality score.',
+    when_off: 'The transcript is still made and kept; the analysis says it is switched off.',
+  },
   'intel.transcribe': {
     kind: 'TRANSCRIPTION',
     label: 'Duncit Intel voice input',

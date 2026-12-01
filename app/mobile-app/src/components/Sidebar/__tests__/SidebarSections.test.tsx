@@ -85,7 +85,7 @@ describe('SidebarSections', () => {
       'Pod Shop, Cart, Food, My Product Order History, Address Book, My Rented Items',
     );
     expect(subtitle('account')).toHaveTextContent(
-      'Manage Account, Saved Items, Contacts, Verification, Tour Guide, Pod Plans, Dark mode',
+      'Manage Account, Saved Items, Contacts, Verification, AI usage, Tour Guide, Pod Plans, Dark mode',
     );
 
     fireEvent.press(toggle('explore'));

@@ -47,7 +47,7 @@ async function connectionFor(entry: ResolvedEntry): Promise<Connection> {
 export const databaseName = (connector: IIntelConnector, entry: ResolvedEntry): string =>
   String((builtinDatabaseEnvironment(entry.id) ? '' : connector.config.database) || entry.config.database || '');
 
-async function dbFor(connector: IIntelConnector, entry: ResolvedEntry) {
+export async function dbFor(connector: IIntelConnector, entry: ResolvedEntry) {
   const conn = await connectionFor(entry);
   const name = databaseName(connector, entry);
   const db = name ? conn.useDb(name, { useCache: true }).db : conn.db;

@@ -8,6 +8,7 @@ import { ENV_LABEL_KEYS } from '../../../components/sources';
 import { intelLog } from '../../../lib/logger';
 import { relativeTime } from '../../../lib/time';
 import { CONNECTOR_STATUS_COLOR, CONNECTOR_STATUS_KEYS } from '../../sync/ConnectorFreshness';
+import DatabaseInfo from './database/DatabaseInfo';
 import ToolsTable from './ToolsTable';
 import type { useConnectorActions } from './useConnectorActions';
 
@@ -36,7 +37,7 @@ function permittedCount(config: string): number {
   }
 }
 
-/** One connector: state, credentials entry, freshness, and Test / Sync / Edit / Enable / Delete (+ tools for MCP). */
+/** One connector: state, credentials entry, freshness, and Test / Sync / Edit / Enable / Delete (+ sizes for a database, tools for MCP). */
 export default function ConnectorCard({ connector: c, builtin, actions, testResult, onEdit }: Readonly<Props>) {
   const { t } = useTranslation();
   const [confirm, setConfirm] = useState(false);
@@ -44,7 +45,8 @@ export default function ConnectorCard({ connector: c, builtin, actions, testResu
   const duncitMcp = c.kind === 'MCP' && c.env_entry_id === DUNCIT_MCP_ENTRY;
   const remoteMcp = c.kind === 'MCP' && !duncitMcp;
   const oauthGmail = c.kind === 'GMAIL' && c.env_entry_id === GMAIL_OAUTH_ENTRY;
-  const pickCollections = builtin && c.kind === 'MONGODB' && permittedCount(c.config) === 0;
+  const permitted = permittedCount(c.config);
+  const pickCollections = builtin && c.kind === 'MONGODB' && permitted === 0;
   return (
     <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
@@ -61,6 +63,7 @@ export default function ConnectorCard({ connector: c, builtin, actions, testResu
       </Typography>
       {duncitMcp && <Alert severity="info" sx={{ mt: 1 }}>{t('intel.settings.connectors.duncitNote')}</Alert>}
       {pickCollections && <Alert severity="info" sx={{ mt: 1 }}>{t('intel.settings.connectors.builtinNoCollections')}</Alert>}
+      {c.kind === 'MONGODB' && <DatabaseInfo connector={c} permitted={permitted} />}
       {c.last_error && <Alert severity="error" sx={{ mt: 1 }}>{c.last_error}</Alert>}
       {testResult && (
         <Alert severity={testResult.ok ? 'success' : 'error'} sx={{ mt: 1 }}>

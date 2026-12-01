@@ -18425,6 +18425,56 @@ export type IntelConversationPatch = {
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** One collection of a connected database, and whether Intel may read it. */
+export type IntelDatabaseCollection = {
+  __typename?: 'IntelDatabaseCollection';
+  avgDocumentBytes: Scalars['Float']['output'];
+  dataBytes: Scalars['Float']['output'];
+  documents: Scalars['Float']['output'];
+  indexBytes: Scalars['Float']['output'];
+  indexes: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  /** Whether this connector lets Intel use the collection. */
+  permitted: Scalars['Boolean']['output'];
+  storageBytes: Scalars['Float']['output'];
+};
+
+export type IntelDatabaseCollectionTablePage = {
+  __typename?: 'IntelDatabaseCollectionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<IntelDatabaseCollection>;
+  total: Scalars['Int']['output'];
+};
+
+/** One index of a collection. */
+export type IntelDatabaseIndex = {
+  __typename?: 'IntelDatabaseIndex';
+  /** Each field with its direction or type (status: 1, created_at: -1), in the index's order. */
+  fields: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Covers only the documents matching a filter. */
+  partial: Scalars['Boolean']['output'];
+  size_bytes: Scalars['Float']['output'];
+  sparse: Scalars['Boolean']['output'];
+  /** Seconds after which a document expires; null for an index that does not expire documents. */
+  ttl_seconds?: Maybe<Scalars['Float']['output']>;
+  unique: Scalars['Boolean']['output'];
+};
+
+/** How big the database behind one database connector is, read live with that connector's own connection. The sizes are the same numbers Tech > Database > Info shows. */
+export type IntelDatabaseInfo = {
+  __typename?: 'IntelDatabaseInfo';
+  collected_at: Scalars['String']['output'];
+  connector_id: Scalars['ID']['output'];
+  /** The database's name on the server. */
+  database: Scalars['String']['output'];
+  /** Why there are no numbers; empty when there are. */
+  error: Scalars['String']['output'];
+  /** Sizes and counts; null when the server refused or could not be reached (error says why). */
+  storage?: Maybe<TechDatabaseStorage>;
+};
+
 export type IntelEntryOption = {
   __typename?: 'IntelEntryOption';
   /** This server's own database or MCP — no Tech portal entry behind it. */
@@ -42507,6 +42557,12 @@ export type Query = {
   intelConversation: IntelConversation;
   intelConversationCounts: IntelConversationCounts;
   intelConversations: IntelConversationPage;
+  /** Every collection of that database with its documents, sizes and number of indexes, largest on disk first. Search by name, sort, filter and page with query. */
+  intelDatabaseCollectionsTable: IntelDatabaseCollectionTablePage;
+  /** The indexes of one collection of that database: fields, unique, sparse, partial, expiry and size. */
+  intelDatabaseIndexes: Array<IntelDatabaseIndex>;
+  /** Size, documents, collections and indexes of the database behind one database connector (id from intelConnectors). */
+  intelDatabaseInfo: IntelDatabaseInfo;
   intelEntryOptions: Array<IntelEntryOption>;
   intelGithubBranches: Array<Scalars['String']['output']>;
   intelGithubRepos: Array<IntelGithubRepo>;
@@ -46521,6 +46577,23 @@ export type QueryIntelConversationsArgs = {
   search?: InputMaybe<Scalars['String']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
   view?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryIntelDatabaseCollectionsTableArgs = {
+  id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryIntelDatabaseIndexesArgs = {
+  collection: Scalars['String']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryIntelDatabaseInfoArgs = {
+  id: Scalars['ID']['input'];
 };
 
 

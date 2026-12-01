@@ -245,6 +245,52 @@ export const intelTypeDefs = gql`
     details: [String!]!
   }
 
+  "How big the database behind one database connector is, read live with that connector's own connection. The sizes are the same numbers Tech > Database > Info shows."
+  type IntelDatabaseInfo {
+    connector_id: ID!
+    "The database's name on the server."
+    database: String!
+    "Sizes and counts; null when the server refused or could not be reached (error says why)."
+    storage: TechDatabaseStorage
+    "Why there are no numbers; empty when there are."
+    error: String!
+    collected_at: String!
+  }
+
+  "One collection of a connected database, and whether Intel may read it."
+  type IntelDatabaseCollection {
+    name: String!
+    documents: Float!
+    dataBytes: Float!
+    storageBytes: Float!
+    indexBytes: Float!
+    indexes: Int!
+    avgDocumentBytes: Float!
+    "Whether this connector lets Intel use the collection."
+    permitted: Boolean!
+  }
+
+  type IntelDatabaseCollectionTablePage {
+    rows: [IntelDatabaseCollection!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  "One index of a collection."
+  type IntelDatabaseIndex {
+    name: String!
+    "Each field with its direction or type (status: 1, created_at: -1), in the index's order."
+    fields: [String!]!
+    unique: Boolean!
+    sparse: Boolean!
+    "Covers only the documents matching a filter."
+    partial: Boolean!
+    "Seconds after which a document expires; null for an index that does not expire documents."
+    ttl_seconds: Float
+    size_bytes: Float!
+  }
+
   type IntelSlackChannel {
     id: ID!
     name: String!
@@ -447,6 +493,12 @@ export const intelTypeDefs = gql`
     intelConnectors(kind: String): [IntelConnector!]!
     intelConnector(id: ID!): IntelConnector!
     intelMongoCollections(entry_id: ID!, database: String): [String!]!
+    "Size, documents, collections and indexes of the database behind one database connector (id from intelConnectors)."
+    intelDatabaseInfo(id: ID!): IntelDatabaseInfo!
+    "Every collection of that database with its documents, sizes and number of indexes, largest on disk first. Search by name, sort, filter and page with query."
+    intelDatabaseCollectionsTable(id: ID!, query: TableQueryInput): IntelDatabaseCollectionTablePage!
+    "The indexes of one collection of that database: fields, unique, sparse, partial, expiry and size."
+    intelDatabaseIndexes(id: ID!, collection: String!): [IntelDatabaseIndex!]!
     intelSlackChannels(entry_id: ID!): [IntelSlackChannel!]!
     intelGithubBranches(entry_id: ID!, owner: String!, repo: String!): [String!]!
     intelGithubRepos(entry_id: ID!): [IntelGithubRepo!]!

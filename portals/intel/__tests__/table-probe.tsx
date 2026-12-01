@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode, type RefObject } from 'react';
 
 /**
  * A stand-in for DuncitTable (AG Grid is covered by @duncit/table's own suite):
@@ -20,15 +20,20 @@ interface Props {
   getRowId: (row: unknown) => string;
   onRowClick?: (row: unknown) => void;
   emptyText?: string;
+  refetchRef?: RefObject<(() => void) | null>;
 }
 
-export function TableProbe({ ariaLabel, columns, fetchRows, getRowId, onRowClick, emptyText }: Readonly<Props>) {
+export function TableProbe({ ariaLabel, columns, fetchRows, getRowId, onRowClick, emptyText, refetchRef }: Readonly<Props>) {
   const [rows, setRows] = useState<unknown[] | null>(null);
+  const [reload, setReload] = useState(0);
+  useEffect(() => {
+    if (refetchRef) refetchRef.current = () => setReload((n) => n + 1);
+  }, [refetchRef]);
   useEffect(() => {
     fetchRows({ search: '', page: 1, pageSize: 25, sortBy: null, sortDir: 'asc', filters: [] })
       .then((page) => setRows(page.rows))
       .catch(() => setRows([]));
-  }, [fetchRows]);
+  }, [fetchRows, reload]);
   return (
     <table aria-label={ariaLabel}>
       <tbody>

@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
+import type { TableQueryInput } from '@utils/table-query';
 import { requireIntel } from '../access/intel.access';
 import { listAudit, type AuditListArgs } from '../audit/intelAudit.service';
 import { intelGmailAccounts } from '../connectors/gmail/gmailAccount.service';
@@ -81,6 +82,18 @@ export const intelAdminResolvers = {
     intelMongoCollections: (_: unknown, args: { entry_id: string; database?: string | null }, ctx: GraphQLContext) => {
       admin(ctx);
       return intelConnectorService.collections('MONGODB', args.entry_id, args.database ?? '');
+    },
+    intelDatabaseInfo: (_: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      admin(ctx);
+      return intelConnectorService.databaseInfo(args.id);
+    },
+    intelDatabaseCollectionsTable: (_: unknown, args: { id: string; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      admin(ctx);
+      return intelConnectorService.databaseCollections(args.id, args.query ?? null);
+    },
+    intelDatabaseIndexes: (_: unknown, args: { id: string; collection: string }, ctx: GraphQLContext) => {
+      admin(ctx);
+      return intelConnectorService.databaseIndexes(args.id, args.collection);
     },
     intelSlackChannels: (_: unknown, args: { entry_id: string }, ctx: GraphQLContext) => {
       admin(ctx);

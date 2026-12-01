@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
+import type { TableQueryInput } from '@utils/table-query';
 import type { IntelActor } from '../access/intel.access';
 import { writeAudit } from '../audit/intelAudit.service';
 import { CONNECTOR_ENV_CATEGORY, type IntelConnectorKind, type ToolClass } from '../intel.constants';
@@ -16,6 +17,7 @@ import { assertCredentialChange, assertDeletable, credentialNames, invalidInput,
 import { IntelConnectorModel, type IIntelConnector } from './intelConnector.model';
 import { discoverTools } from './mcp/mcp.connector';
 import { listCollections } from './mongo/mongo.connector';
+import { collectionIndexes, databaseCollections, databaseInfo } from './mongo/mongo.info';
 import { listChannels } from './slack/slack.connector';
 
 /**
@@ -58,6 +60,13 @@ async function entryFor(c: IIntelConnector) {
   const entry = await connectorEntry(c);
   if (!entry) throw new GraphQLError('The credentials this connector uses are missing — its Tech portal entry is inactive or deleted, or its Gmail account was disconnected.', { extensions: { code: 'BAD_USER_INPUT' } });
   return entry;
+}
+
+/** A database connector and the credentials it runs with — its size, collections and indexes are read with both. */
+async function loadDatabase(id: string) {
+  const connector = await load(id);
+  if (connector.kind !== 'MONGODB') throw new GraphQLError('id: Only database connectors have a size, collections and indexes.', { extensions: { code: 'BAD_USER_INPUT' } });
+  return { connector, entry: await entryFor(connector) };
 }
 
 const audit = (actor: IntelActor, action: string, c: Pick<IIntelConnector, 'name' | 'environment'>, detail = '', status: 'OK' | 'FAILED' = 'OK') =>
@@ -156,6 +165,22 @@ export const intelConnectorService = {
     const entry = await connectorEntry({ kind, env_entry_id: entryId, config: {} });
     if (!entry) throw notFound();
     return listCollections({ config: { database } } as unknown as IIntelConnector, entry);
+  },
+
+  /** How big one connected database is, its collections, and one collection's indexes — read live, never stored. */
+  async databaseInfo(id: string) {
+    const { connector, entry } = await loadDatabase(id);
+    return databaseInfo(connector, entry);
+  },
+
+  async databaseCollections(id: string, query: TableQueryInput | null) {
+    const { connector, entry } = await loadDatabase(id);
+    return databaseCollections(connector, entry, query);
+  },
+
+  async databaseIndexes(id: string, collection: string) {
+    const { connector, entry } = await loadDatabase(id);
+    return collectionIndexes(connector, entry, collection);
   },
 
   async slackChannels(entryId: string) {

@@ -51,7 +51,8 @@ export interface TechDatabaseCollection {
   avgDocumentBytes: number;
 }
 
-const COLLECTION_TABLE_CONFIG: TableEntityConfig = {
+/** Also the base of Duncit Intel's collections table (intel mongo.info). */
+export const COLLECTION_TABLE_CONFIG: TableEntityConfig = {
   searchFields: ['name'],
   sortFields: {
     name: 'name',

@@ -9,7 +9,7 @@ import { INTEL_CONNECTOR_KINDS, INTEL_ENV_CHOICES, MONGO_ACCESS_MODES, type Inte
 
 const ghName = z.string().trim().min(1).max(100).regex(/^[A-Za-z0-9_.-]+$/, 'Letters, digits, dot, dash or underscore');
 const branch = z.string().trim().min(1).max(200).regex(/^[A-Za-z0-9._/-]+$/, 'A branch name such as staging');
-const collectionName = z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/, 'A collection name').refine((n) => !n.startsWith('system.'), 'System collections cannot be used');
+export const collectionName = z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/, 'A collection name').refine((n) => !n.startsWith('system.'), 'System collections cannot be used');
 
 export const CONFIG_SCHEMAS: Record<IntelConnectorKind, z.ZodType<Record<string, unknown>>> = {
   MONGODB: z.object({

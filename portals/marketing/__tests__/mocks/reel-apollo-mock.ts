@@ -169,7 +169,8 @@ export const reelScene = (over: Partial<ReelScene> = {}): ReelScene =>
   } as ReelScene);
 
 export const reelBrand = (over: Partial<ReelBrand> = {}): ReelBrand =>
-  typed('ReelBrand', { watermark_asset_id: '', watermark_corner: 'TOP_RIGHT', watermark_width_pct: 18, primary_color: '', ...over });
+  typed('ReelBrand', { watermark_asset_id: '', watermark_corner: 'TOP_RIGHT', watermark_width_pct: 18, primary_color: '',
+    watermark_animation: 'NONE' as const, ...over });
 
 export const reelSpec = (over: Partial<ReelSpec> = {}): ReelSpec =>
   typed('ReelSpec', {
@@ -182,6 +183,8 @@ export const reelSpec = (over: Partial<ReelSpec> = {}): ReelSpec =>
     voiceover: null,
     brand: reelBrand(),
     captions: typed('ReelCaptions', { style: 'PLAIN' as const }),
+    lower_thirds: [],
+    end_card: null,
     scenes: [],
     ...over,
   } as ReelSpec);

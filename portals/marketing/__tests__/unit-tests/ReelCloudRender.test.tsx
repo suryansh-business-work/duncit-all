@@ -9,10 +9,10 @@ const remotion = vi.hoisted(() => ({
   staticFile: vi.fn((file: string) => `/public/${file}`),
   Composition: vi.fn(() => null),
 }));
-const composition = vi.hoisted(() => ({ ReelComposition: vi.fn(() => null) }));
+const composition = vi.hoisted(() => ({ MarketingVideoComposition: vi.fn(() => null) }));
 
 vi.mock('remotion', () => remotion);
-vi.mock('../../src/pages/reels/composition/ReelComposition', () => composition);
+vi.mock('../../src/pages/reels/composition/MarketingVideoComposition', () => composition);
 
 const toUrl = (file: string) => `/public/${file}`;
 
@@ -60,7 +60,7 @@ describe('RemotionRoot', () => {
   it('draws the reel with the studio’s own composition', () => {
     const assets = [reelAsset()];
     render(<CloudReel spec={EMPTY_CLOUD_PROPS.spec} assets={assets} localFiles={{}} />);
-    expect(vi.mocked(composition.ReelComposition).mock.calls[0][0]).toEqual({ spec: EMPTY_CLOUD_PROPS.spec, assets });
+    expect(vi.mocked(composition.MarketingVideoComposition).mock.calls[0][0]).toEqual({ spec: EMPTY_CLOUD_PROPS.spec, assets });
   });
 
   it('is the root the bundle registers', async () => {

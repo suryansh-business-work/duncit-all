@@ -70,6 +70,8 @@ const specOf = (scenes: ReelScene[], music: ReelSpec['music'] = null): ReelSpec 
     voiceover: null,
     brand: { watermark_asset_id: '', watermark_corner: 'TOP_RIGHT', watermark_width_pct: 18, primary_color: '' },
     captions: { style: 'PLAIN' },
+    lower_thirds: [],
+    end_card: null,
     scenes,
   }) as ReelSpec;
 

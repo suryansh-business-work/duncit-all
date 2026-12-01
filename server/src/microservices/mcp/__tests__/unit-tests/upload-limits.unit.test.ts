@@ -84,7 +84,8 @@ describe('platform_upload_image_to_imagekit — the base64 file argument', () =>
     const { fileBase64, fileName, crop_preset: preset } = upload.inputSchema.properties;
     expect(fileBase64).toMatchObject({ type: 'string', maxLength: MAX_BASE64_FILE_CHARS });
     expect(fileBase64.description).toContain('a file of about 10 MB');
-    expect(fileBase64.description).toContain('uploads_create_upload_link');
+    expect(fileBase64.description).toContain('uploads_upload_file (file or file_url)');
+    expect(fileBase64.description).not.toContain('uploads_create_upload_link');
     expect(fileName).toEqual({ type: 'string', maxLength: MAX_STRING_LENGTH });
     expect(preset).toEqual({ type: 'string', maxLength: MAX_STRING_LENGTH });
     expect(upload.limits).toBe(ARG_LIMITS.get('uploadImageToImagekit'));
@@ -97,11 +98,11 @@ describe('platform_upload_image_to_imagekit — the base64 file argument', () =>
     expect(parsed.reason).toBe(REASON);
   });
 
-  it('refuses one character more and points at an upload link instead', () => {
+  it('refuses one character more and says how a bigger file travels', () => {
     const error = failure(() => call({ fileBase64: 'A'.repeat(MAX_BASE64_FILE_CHARS + 1) }));
     expect(error.code).toBe('INVALID_ARGUMENTS');
     expect(error.message).toBe(
-      'fileBase64 is longer than 14000000 characters (a file of about 10 MB). Send a bigger file in parts (uploads_start_chunked_upload) or with an upload link (uploads_create_upload_link) instead.'
+      'fileBase64 is longer than 14000000 characters (a file of about 10 MB). Send a bigger file with uploads_upload_file (file or file_url) or in parts (uploads_start_chunked_upload) instead.'
     );
   });
 

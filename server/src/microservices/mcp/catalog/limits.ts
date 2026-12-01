@@ -69,7 +69,7 @@ export function withArgLimits(schema: ToolInputSchema, limits: ArgLimits | undef
     properties[key] = {
       ...property,
       maxLength: max,
-      description: `The file as base64 (A–Z, a–z, 0–9, + and /, = padding), optionally after data:<mime>;base64, — at most ${max} characters, a file of about ${base64FileMb(max)} MB. For a bigger file, send it in parts (uploads_start_chunked_upload) or through an upload link (uploads_create_upload_link).`,
+      description: `The file as base64 (A–Z, a–z, 0–9, + and /, = padding), optionally after data:<mime>;base64, — at most ${max} characters, a file of about ${base64FileMb(max)} MB. For a bigger file, use uploads_upload_file (file or file_url) or send it in parts (uploads_start_chunked_upload).`,
     };
   }
   return { ...schema, properties };

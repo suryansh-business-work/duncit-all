@@ -9,10 +9,11 @@ jest.mock('@observability/log', () => ({ logs: { server: { info: jest.fn(), warn
 import { GraphQLError, print, type DocumentNode } from 'graphql';
 import { executeAsUser } from '@utils/execute-as-user';
 import { isListedOn } from '../../catalog/visibility';
-import { runToolCall, type CallSession } from '../../execute/pipeline';
+import { CALL_TOOL_NAME, runToolCall, type CallSession } from '../../execute/pipeline';
+import { HAND_OVER_FILE, UPLOAD_TOOL_NAME } from '../../execute/upload-link';
 import { GATEWAY_ENDPOINT, MAX_BASE64_FILE_CHARS, META_REASON } from '../../mcp.constants';
 import { createMcpServer } from '../../server/mcp.server';
-import { uploadFileTool, UPLOAD_TOOL_NAME } from '../../tools/uploads/upload-file.tool';
+import { uploadFileTool } from '../../tools/uploads/upload-file.tool';
 import { recordToolCall } from '../../usage/usage.recorder';
 import { buildFixtureCatalog, caller, PUBLIC_URL, READ_ONLY, READ_WRITE, settings, SUPER_ADMIN } from './fixtures';
 
@@ -33,6 +34,7 @@ const session = (over: Partial<CallSession> = {}): CallSession => ({
   meta: { ip: null, userAgent: null },
   ...over,
 });
+const CLAUDE: Partial<CallSession> = { connection: { id: 'c2', clientName: 'Claude' } };
 const call = (args: Record<string, unknown>, over: Partial<CallSession> = {}) => runToolCall(session(over), UPLOAD_TOOL_NAME, { ...REASON, ...args });
 const sent = () => {
   const { document, variables } = execute.mock.calls[0][1] as { document: DocumentNode; variables: Record<string, unknown> };
@@ -59,9 +61,23 @@ describe('where it is offered', () => {
     const { tools } = await list({ method: 'tools/list', params: {} }, {});
     expect(tools.find((tool) => tool.name === UPLOAD_TOOL_NAME)?._meta).toEqual({ 'openai/fileParams': ['file'] });
     expect(tools.filter((tool) => tool._meta)).toHaveLength(1);
+  });
+
+  it('declares the file exactly as OpenAI requires, or ChatGPT would not treat it as one', () => {
     const file = (uploadFileTool.inputSchema.properties?.file ?? {}) as { type?: string; required?: string[]; properties?: object };
-    expect(file).toMatchObject({ type: 'object', required: ['download_url'] });
-    expect(Object.keys(file.properties ?? {})).toEqual(expect.arrayContaining(['download_url', 'file_id']));
+    expect(file.type).toBe('object');
+    expect(Object.keys(file.properties ?? {}).sort()).toEqual(['download_url', 'file_id', 'file_name', 'mime_type']);
+    expect([...(file.required ?? [])].sort()).toEqual(['download_url', 'file_id']);
+    expect(uploadFileTool.inputSchema.required).not.toContain('file');
+  });
+
+  it('points the model at the file first, and never at a link', () => {
+    const { file, signed_url: link } = uploadFileTool.inputSchema.properties as Record<string, { description?: string }>;
+    expect(file.description).toMatch(/first choice for every file in ChatGPT/);
+    expect(file.description).not.toMatch(/never/i);
+    expect(link.description).toMatch(/^Deprecated, and refused in ChatGPT/);
+    expect(uploadFileTool.description).toContain('in ChatGPT always this one');
+    expect(uploadFileTool.description).not.toContain('signed_url');
   });
 
   it('is a write: refused on a read-only connection', async () => {
@@ -71,7 +87,7 @@ describe('where it is offered', () => {
   });
 });
 
-describe('the four ways in', () => {
+describe('the ways in', () => {
   it('sends base64 to the API as the person, with the chosen store, and answers with the record', async () => {
     execute.mockResolvedValue({ data: { uploadFileContent: STORED } });
     const { outcome } = await call({ file_base64: PNG, file_name: 'a.png', storage: 'VPS', visibility: 'PUBLIC', folder: 'posters', description: 'Poster' });
@@ -99,10 +115,10 @@ describe('the four ways in', () => {
     expect(sent().variables).toMatchObject({ url: 'https://example.com/a.png', file_name: 'b.png', storage: 'IMAGEKIT' });
   });
 
-  it('gives a one-time link when asked, saying what to do with it', async () => {
+  it('still gives a client that can reach the internet a one-time link, saying what to do with it', async () => {
     const link = { upload_id: 'u1', upload_url: 'https://server.duncit.com/upload?ticket=x', expires_at: 'x', max_bytes: 1, curl_example: 'curl' };
     execute.mockResolvedValue({ data: { createUploadLink: link } });
-    const { outcome } = await call({ signed_url: true, file_name: 'a.mp4', storage: 'VPS' });
+    const { outcome } = await call({ signed_url: true, file_name: 'a.mp4', storage: 'VPS' }, CLAUDE);
     expect(outcome.data).toMatchObject({ link, next: expect.stringContaining('uploads_upload_session') });
     expect(outcome.data).not.toHaveProperty('public_url');
   });
@@ -110,11 +126,14 @@ describe('the four ways in', () => {
 
 describe('what it refuses', () => {
   it.each([
-    ['no source', {}, /exactly one of file, file_url, file_base64, signed_url\. You passed none/],
+    ['no source', {}, /exactly one of file, file_url, file_base64\. You passed none/],
     ['two sources', { file_base64: PNG, file_url: 'https://a.test/a.png' }, /You passed file_url and file_base64/],
     ['a sandbox path', { file_url: '/mnt/data/logo.png' }, /\/mnt\/data/],
     ['an http link', { file_url: 'http://example.com/a.png' }, /must be an https link/],
-    ['a sandbox path as the file', { file: { download_url: 'sandbox:/mnt/data/a.png' } }, /file must be an https link/],
+    ['a sandbox path as the file', { file: { download_url: 'sandbox:/mnt/data/a.png', file_id: 'file-1' } }, /file must be an https link/],
+    ['a path in place of the file', { file: '/mnt/data/a.png' }, /the file did not come through.*not through mcp_call_tool.*attach it in this chat/],
+    ['a file with no link', { file: { file_id: 'file-1' } }, /file\.download_url: the file did not come through/],
+    ['a link written by hand as the file', { file: { download_url: 'https://a.test/a.png' } }, /file\.file_id: .*goes in file_url/],
     ['base64 with no name', { file_base64: PNG }, /file_name is required/],
     ['a store that does not exist', { file_base64: PNG, file_name: 'a.png', storage: 'S3' }, /storage/],
     ['text that is not base64', { file_base64: 'hello world!', file_name: 'a.png' }, /must be the file as base64/],
@@ -123,6 +142,25 @@ describe('what it refuses', () => {
     const { outcome } = await call(args);
     expect(outcome.ok).toBe(false);
     expect(outcome.error?.message).toMatch(message);
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('refuses ChatGPT a link it could never use, makes none, and says how the file travels', async () => {
+    const { outcome } = await call({ signed_url: true, file_name: 'duncit-city-discovery.jpg', mime_type: 'image/jpeg', storage: 'VPS' });
+    expect(outcome.ok).toBe(false);
+    expect(outcome.error?.code).toBe('INVALID_ARGUMENTS');
+    expect(outcome.error?.message).toContain(HAND_OVER_FILE);
+    expect(execute).not.toHaveBeenCalled();
+    expect(record).toHaveBeenCalledWith(expect.objectContaining({ tool: UPLOAD_TOOL_NAME, status: 'INVALID' }));
+  });
+
+  it('gives ChatGPT the same answers through mcp_call_tool', async () => {
+    const through = (args: Record<string, unknown>) =>
+      runToolCall(session(), CALL_TOOL_NAME, { name: UPLOAD_TOOL_NAME, arguments: { ...REASON, ...args } });
+    for (const args of [{ signed_url: true }, { file: '/mnt/data/a.png' }]) {
+      const { outcome } = await through(args);
+      expect(outcome.error?.message).toContain(HAND_OVER_FILE);
+    }
     expect(execute).not.toHaveBeenCalled();
   });
 

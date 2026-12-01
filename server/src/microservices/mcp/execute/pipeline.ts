@@ -12,6 +12,7 @@ import { recordToolCall } from '../usage/usage.recorder';
 import type { ToolCallStatus } from '../usage/usage.model';
 import { mediaChars, splitMedia } from './media';
 import { errorResult, successResult } from './result';
+import { assertLinkUsable } from './upload-link';
 import { parseCallArgs, peekReason, ToolInputError } from './validate';
 
 /**
@@ -206,6 +207,7 @@ async function execute(session: CallSession, trace: Trace, viaGateway: boolean):
   const parsed = parseCallArgs(tool, trace.rawArgs);
   trace.reason = parsed.reason;
   trace.guardMode = parsed.guard ?? trace.guardMode;
+  assertLinkUsable(tool.name, parsed.toolArgs, session.connection.clientName);
   // A base64 file is not text, and an argument handed to another tool is scanned by that tool's own call.
   trace.flags = scanForInjection(scannableArgs(tool.limits, parsed.toolArgs));
   if (trace.guardMode === 'block' && hasBlockingFlag(trace.flags)) {

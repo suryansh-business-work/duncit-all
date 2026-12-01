@@ -243,6 +243,7 @@ export {
   printBase64File,
   printBlob,
 } from './download';
+export { csvRecords, parseCsv, toCsv } from './csv';
 export { fileToBase64, fileToDataUrl } from './file-to-base64';
 export { formatMjml } from './mjml-format';
 export { nationalPhoneDigits } from './phone';

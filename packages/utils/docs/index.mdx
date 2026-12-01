@@ -1568,6 +1568,8 @@ offerBookingArgs({ model: 'PER_HOUR', start_at: '…T18:00Z', end_at: '…T19:20
 | `meetingPlatformOptions` | `(otherLabel: string) => {value,label}[]` | — | The Create-a-Pod dropdown. Only `OTHER` is copy; the rest are product names, identical in every language. |
 | `meetingPlatformName` | `(value: string) => string` | — | `GOOGLE_MEET` → `Google Meet`. Unknown values title-cased, never raw. Also decodes read-only legacy codes (`MICROSOFT_TEAMS`, `SKYPE`, `WEBEX`). |
 | `isMeetingPlatform` | `(value: unknown) => boolean` | — | Whether a stored value is one this build offers. Used by both create-pod zod schemas. |
+| `parseCsv` / `csvRecords` | `(text) => string[][]` / `(text) => Record<string, string>[]` | — | A CSV's non-blank lines as fields (RFC 4180 quotes), or as objects keyed by the trimmed, lower-cased header. |
+| `toCsv` | `(headers, rows) => string` | — | Header line plus one line per row, in the headers' order. |
 | `fileToDataUrl` | `(file: Blob) => Promise<string>` | — | Full `data:<mime>;base64,…` URL. |
 | `fileToBase64` | `(file: Blob) => Promise<string>` | — | Bare base64, prefix stripped. |
 | `base64ToBlob` / `downloadBlob` / `downloadBase64File` / `downloadTextFile` | see source | — | The browser download flow, once. |

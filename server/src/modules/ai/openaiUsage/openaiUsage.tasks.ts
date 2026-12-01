@@ -257,6 +257,30 @@ export const OPENAI_TASKS = {
     description: 'Drafts the opening DM or the next follow-up for one Instagram lead.',
     when_off: MARKETING_ERROR,
   },
+  'marketing.competitor_discover': {
+    label: 'Competitor discovery',
+    module: 'Marketing',
+    description: 'Plans the internet searches for competitors of a business, and picks the real ones from what the searches returned (Marketing › Competitors).',
+    when_off: 'Finding competitors on the internet says AI is unavailable; competitors can still be added by hand.',
+  },
+  'marketing.competitor_context': {
+    label: 'Competitor context',
+    module: 'Marketing',
+    description: 'Reads what one competitor published and writes what it does, for whom, at what price, and what it did lately (Marketing › Competitors).',
+    when_off: 'Accounts are still read and scored; each competitor keeps its last written context.',
+  },
+  'marketing.competitor_compare': {
+    label: 'Competitors vs Duncit',
+    module: 'Marketing',
+    description: 'Compares one Duncit business with its competitors from what was read: what they do, what we do, the gap and what to do about it.',
+    when_off: 'Scores and charts are still worked out; running a comparison says AI is unavailable and the last one stays.',
+  },
+  'marketing.competitor_suggest': {
+    label: 'Competitor suggestions',
+    module: 'Marketing',
+    description: 'Turns a comparison into action items a marketer can plan, do or dismiss (Marketing › Competitors › Suggestions).',
+    when_off: 'A comparison is kept without new suggestions; suggestions can still be written by hand.',
+  },
   'marketing.agent_plan': {
     label: 'Marketing agent plan',
     module: 'Marketing',

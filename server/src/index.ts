@@ -32,6 +32,7 @@ import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/soci
 import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
 import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
 import { startMarketingAgentScheduler } from '@modules/crm/marketing/agents/agent.scheduler';
+import { startCompetitorScheduler } from '@modules/crm/marketing/competitors/competitor.scheduler';
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
 import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/analytics.retention';
@@ -796,6 +797,10 @@ async function bootstrap() {
   // Marketing agents: every fifteen minutes, run the enabled agents whose
   // time has come as one orchestrator run with a child run per agent.
   startMarketingAgentScheduler();
+
+  // Competitors: every fifteen minutes, read the accounts that are due, then at
+  // most one comparison with Duncit and one search of the internet.
+  startCompetitorScheduler();
 
   // Pod promotions: every fifteen minutes, make the carousel, tracking link and
   // scheduled post for each upcoming pod the settings select, and keep waiting

@@ -345,6 +345,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialFollowerTypeDefs: 'marketing',
   marketingAlertTypeDefs: 'marketing',
   igLeadTypeDefs: 'marketing',
+  competitorTypeDefs: 'marketing',
   socialIntelTypeDefs: 'marketing',
   // The one lead pipeline every source feeds, and its hand-over to the CRM.
   marketingLeadTypeDefs: 'marketing',

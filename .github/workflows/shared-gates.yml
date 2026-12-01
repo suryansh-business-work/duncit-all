@@ -93,6 +93,11 @@ jobs:
       - name: HR constants match the server
         run: node scripts/generate-hr-constants.mjs --check
 
+      # The server runs its tests in shards; this is what puts their results and
+      # coverage back together for the Tests console.
+      - name: Sharded test results add up
+        run: node --test scripts/lib/unit-results.test.mjs
+
       # One SigNoz dashboard per app and per portal, generated from the APPS and
       # PORTALS lists in @duncit/logs. A portal added there without regenerating
       # would log into SigNoz with no dashboard of its own.

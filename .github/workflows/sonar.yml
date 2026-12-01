@@ -96,7 +96,7 @@ jobs:
   coverage-workspaces:
     name: Coverage — ${{ matrix.group.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.group.minutes || 75 }}
+    timeout-minutes: 75
     needs: probe
     if: ${{ !inputs.skip_coverage }}
     strategy:
@@ -105,10 +105,13 @@ jobs:
         group:
           # Big suites: a runner each. Filters are pnpm --filter selectors.
           # The server's jest run is serial (one shared in-memory MongoDB) and
-          # passed 60 minutes on 2026-11-22 and 85 on 2026-12-01, so it alone gets
-          # a longer time box (timebox → COVERAGE_TIMEOUT) inside a longer job
-          # budget (minutes).
-          - { name: server, filters: './server', timebox: 130m, minutes: 150 }
+          # passed 60 minutes on 2026-11-22 and 85 on 2026-12-01, so it runs as
+          # four jest shards, each on a runner and a MongoDB of its own. Every
+          # test file is in exactly one shard; SonarQube adds up the four reports.
+          - { name: server-1, filters: './server', shard: 1/4 }
+          - { name: server-2, filters: './server', shard: 2/4 }
+          - { name: server-3, filters: './server', shard: 3/4 }
+          - { name: server-4, filters: './server', shard: 4/4 }
           - { name: mweb, filters: './app/mweb' }
           - { name: admin, filters: './portals/admin' }
           - { name: crm, filters: './portals/crm' }
@@ -175,7 +178,8 @@ jobs:
         if: steps.reuse.outputs.cache-hit != 'true'
         continue-on-error: true
         env:
-          COVERAGE_TIMEOUT: ${{ matrix.group.timebox || '60m' }}
+          COVERAGE_TIMEOUT: 60m
+          COVERAGE_SHARD: ${{ matrix.group.shard }}
         run: bash scripts/ci-coverage-run.sh ${{ matrix.group.name }} ${{ matrix.group.filters }}
       - name: Upload test logs
         if: always()
@@ -184,13 +188,17 @@ jobs:
           name: testlog-${{ matrix.group.name }}
           path: test-logs
           if-no-files-found: warn
+      # A shard's report gets a directory of its own (server/coverage/shard1), or
+      # the four would overwrite each other when the analyze job merges them.
       - name: Collect lcov
         if: steps.reuse.outputs.cache-hit != 'true'
+        env:
+          SHARD: ${{ matrix.group.shard }}
         run: |
           mkdir -p lcov-out
           find . -name 'lcov.info' -not -path '*/node_modules/*' -print0 |
             while IFS= read -r -d '' f; do
-              dest="lcov-out/$(dirname "${f#./}" | tr '/' '_').info"
+              dest="lcov-out/$(dirname "${f#./}" | tr '/' '_')${SHARD:+_shard${SHARD%%/*}}.info"
               cp "$f" "$dest"
             done
           echo "collected $(ls -1 lcov-out | wc -l) report(s):"

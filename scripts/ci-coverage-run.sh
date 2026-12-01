@@ -30,6 +30,9 @@
 #   COVERAGE_TIMEOUT      per-workspace time box (default 60m)
 #   COVERAGE_LOG_DIR      where the full per-workspace logs are written (default test-logs)
 #   COVERAGE_RESULTS_DIR  where the per-workspace results go (default <log dir>/results)
+#   COVERAGE_SHARD        run one part of a jest workspace, e.g. 2/4 (default: all of it).
+#                         The part's lcov is kept beside its results, so the report
+#                         can add the parts' coverage up.
 set +e
 
 LABEL="$1"
@@ -70,7 +73,10 @@ for entry in "${WORKSPACES[@]}"; do
       extra=(--reporter=default --reporter=json "--outputFile.json=$raw")
       if [ "$GITHUB_ACTIONS" = "true" ]; then extra+=(--reporter=github-actions); fi
       ;;
-    jest) extra=(--json "--outputFile=$raw") ;;
+    jest)
+      extra=(--json "--outputFile=$raw")
+      if [ -n "$COVERAGE_SHARD" ]; then extra+=("--shard=$COVERAGE_SHARD"); fi
+      ;;
     *) runner=none ;;
   esac
   started=$(date +%s%3N)
@@ -80,7 +86,10 @@ for entry in "${WORKSPACES[@]}"; do
   # Best-effort: the reporter never fails, and a missing results file only
   # means the console shows this workspace as unreported.
   node "$REPORTER" meta --dir "$wsdir" --workspace "$ws" --group "$LABEL" --runner "$runner" \
-    --exit "$code" --duration-ms "$elapsed" --raw "$raw" --out "$RESULTS_ABS/$slug.unit.json"
+    --exit "$code" --duration-ms "$elapsed" --raw "$raw" --out "$RESULTS_ABS/$slug.unit.json" --shard="$COVERAGE_SHARD"
+  if [ -n "$COVERAGE_SHARD" ] && [ -f "$wsdir/coverage/lcov.info" ]; then
+    cp "$wsdir/coverage/lcov.info" "$RESULTS_ABS/$slug.shard.info"
+  fi
   # Keep the FULL output for EVERY workspace, colour codes stripped. The
   # summaries below are cut to 160 chars and de-duplicated, which shows THAT a
   # suite died but never why — the stack frame naming the missing provider is

@@ -16,6 +16,8 @@ export interface PortalAppShellProps {
   /** Money moves in this console: every table change log also names the
    * account's email and roles, the surface, the address and the browser. */
   detailedChangeLogs?: boolean;
+  /** The portal's own buttons in the header, before the platform's. */
+  headerActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -36,6 +38,7 @@ export function PortalAppShell({
   hasAppAccess,
   profileTo,
   detailedChangeLogs,
+  headerActions,
   children,
 }: Readonly<PortalAppShellProps>) {
   const navigate = useNavigate();
@@ -58,6 +61,7 @@ export function PortalAppShell({
       profileTo={profileTo}
       onLogout={signOut}
       detailedChangeLogs={detailedChangeLogs}
+      headerActions={headerActions}
     >
       {children}
     </AppShell>

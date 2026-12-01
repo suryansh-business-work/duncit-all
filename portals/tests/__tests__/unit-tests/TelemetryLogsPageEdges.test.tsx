@@ -16,7 +16,8 @@ vi.mock('@apollo/client/react', async (importOriginal) => {
   return { ...actual, useApolloClient: () => ({}) };
 });
 vi.mock('@duncit/table', () => ({ useApolloTableFetch: () => vi.fn() }));
-vi.mock('@duncit/tabs', () => ({
+vi.mock('@duncit/tabs', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/tabs')>()),
   useTabParam: () => ({ value: m.tab, items: [], onChange: vi.fn() }),
   DuncitTabs: () => <div data-testid="tabs" />,
 }));

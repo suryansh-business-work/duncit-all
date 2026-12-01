@@ -2,6 +2,7 @@ import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
 import { audienceListService } from '../../audienceList.service';
+import { byHandOf } from '../campaignByHand';
 import { isDuplicate } from '../campaignEngine';
 import { accountsByIds, exclusionOf, type CampaignPerson, type IsExcluded } from '../campaignPeople';
 import { MINUTE_MS } from '../campaign.types';
@@ -17,9 +18,9 @@ import { isFor, type Viewer } from './app.viewer';
  * row when they open the app; a fixed list never gains anybody.
  */
 
-type Live = Pick<AppCampaignDoc, 'campaign_id' | 'channel' | 'devices' | 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'audience_snapshot'>;
+type Live = Pick<AppCampaignDoc, 'campaign_id' | 'channel' | 'devices' | 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'removed_people' | 'audience_snapshot'>;
 
-const LIVE_FIELDS = 'campaign_id channel devices audience audience_list_id exclude_list_ids audience_snapshot.kind audience_snapshot.mode';
+const LIVE_FIELDS = 'campaign_id channel devices audience audience_list_id exclude_list_ids removed_people audience_snapshot.kind audience_snapshot.mode';
 
 /** Whose lists leave out whom, kept for a moment: every app that opens asks. */
 const EXCLUSION_MS = 5 * MINUTE_MS;
@@ -43,7 +44,7 @@ const takesIn = ({ audience, audience_snapshot }: Live): boolean =>
   audience === 'ALL_USERS' || (audience_snapshot?.kind === 'IN_APP' && audience_snapshot.mode !== 'FIXED');
 
 async function matches(campaign: Live, person: CampaignPerson, user_id: string): Promise<boolean> {
-  if (!person.active) return false;
+  if (!person.active || byHandOf(campaign).isRemoved(person)) return false;
   if (campaign.audience === 'AUDIENCE_LIST' && !(await audienceListService.matchesUser(String(campaign.audience_list_id), user_id))) return false;
   return !(await excludedFrom(campaign))(person);
 }

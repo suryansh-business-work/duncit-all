@@ -14,8 +14,10 @@ import {
 } from '@modules/platform/appBuild/googlePlay.gateway';
 import { ascToken, assertCertificateAccess, findApp } from '@modules/platform/appBuild/appStoreConnect.gateway';
 import { probeDriveAccount } from '@modules/ai/reel/reel.drive';
+import { probeGoogleAnalytics } from '@modules/platform/googleAnalytics/googleAnalytics.gateway';
 import { probePlayReportsBucket } from '@modules/platform/analytics/appInsights/googlePlay.probe';
 import { parseServiceAccount } from '@utils/googleServiceAccount';
+import { trimTrailingSlash } from '@utils/url';
 import { msg91WidgetAnalytics } from '@modules/platform/msg91/msg91.gateway';
 import { APPLE_TOKEN_URL, appleClientSecret } from '@modules/access/auth/auth.apple';
 import { truecallerOAuthUrls } from '@modules/access/auth-truecaller/truecaller.config';
@@ -485,6 +487,42 @@ export async function googleDriveConnection(str: EnvConfigReader): Promise<EnvCo
   }
 }
 
+// --- Google Analytics --------------------------------------------------------
+
+/**
+ * Sign in as the service account, list the website streams it can read and ask
+ * the first one a number — which proves the key, both Google APIs and the
+ * Viewer access in one go. Nothing in Google Analytics is changed.
+ */
+export async function googleAnalyticsConnection(str: EnvConfigReader): Promise<EnvConnectionResult> {
+  if (!str('service_account_json')) {
+    return { ok: false, message: 'The service account key is required', details: [] };
+  }
+  try {
+    const { email, streams } = await probeGoogleAnalytics(str('service_account_json'));
+    if (streams.length === 0) {
+      return {
+        ok: false,
+        message: `Signed in as ${email}, but it can read no Google Analytics website`,
+        details: [`In Google Analytics > Admin > Property access management, add ${email} as a Viewer on each property.`],
+      };
+    }
+    return {
+      ok: true,
+      message: `Connected to Google Analytics as ${email}`,
+      details: streams.map((stream) => `${stream.propertyName}: ${stream.measurementId}`),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message: errText(err),
+      details: [
+        'If Google answered 403, enable the Google Analytics Admin API and the Google Analytics Data API on the Cloud project the service account belongs to.',
+      ],
+    };
+  }
+}
+
 // --- Google Play ------------------------------------------------------------
 
 /**
@@ -839,6 +877,28 @@ export const socialXConnection = probeSocialApp('X');
  * Anthropic: the models list answers the key without spending a token. A 401
  * is a bad key; anything else 2xx proves it.
  */
+/**
+ * The speech-to-text container: its address and key are asked for its own
+ * description, which reads nothing and starts nothing.
+ */
+export async function whisperConnection(str: EnvConfigReader): Promise<EnvConnectionResult> {
+  const address = str('base_url').trim() || (process.env.WHISPER_INTERNAL_URL ?? '');
+  const key = str('internal_api_key').trim() || (process.env.WHISPER_BOOTSTRAP_KEY ?? '');
+  if (!address) return { ok: false, message: 'Base URL is required', details: [] };
+  if (!key) return { ok: false, message: 'Internal key is required', details: [] };
+  try {
+    const res = await fetchJson(`${trimTrailingSlash(address)}/v1/info`, { headers: { 'x-internal-key': key } });
+    if (res.status === 401) return { ok: false, message: 'The speech service refused the internal key', details: [] };
+    if (!res.ok) return { ok: false, message: `The speech service answered HTTP ${res.status}`, details: [] };
+    const info = (res.data ?? {}) as { ready?: boolean; reason?: string; active_model?: string };
+    const details = [`Active model: ${info.active_model ?? 'unknown'}.`];
+    if (!info.ready) return { ok: false, message: `Connected, but not ready: ${info.reason ?? 'unknown'}`, details };
+    return { ok: true, message: 'The speech service is ready', details };
+  } catch (err) {
+    return { ok: false, message: errText(err), details: [] };
+  }
+}
+
 export async function anthropicConnection(str: EnvConfigReader): Promise<EnvConnectionResult> {
   const key = str('api_key').trim();
   if (!key) return { ok: false, message: 'API key is required', details: [] };
@@ -894,6 +954,7 @@ const CONNECTION_CHECKS = {
   GITHUB: githubConnection,
   GOOGLE_PLAY: googlePlayConnection,
   GOOGLE_DRIVE: googleDriveConnection,
+  GOOGLE_ANALYTICS: googleAnalyticsConnection,
   MSG91: msg91Connection,
   APPLE_SIGNIN: appleSignInConnection,
   APP_STORE_CONNECT: appStoreConnectConnection,
@@ -910,6 +971,7 @@ const CONNECTION_CHECKS = {
   GOOGLE_OAUTH: googleOAuthConnection,
   SERPER: serperConnection,
   ANTHROPIC: anthropicConnection,
+  WHISPER: whisperConnection,
 } as const;
 
 export type ConnectionTestable = keyof typeof CONNECTION_CHECKS;

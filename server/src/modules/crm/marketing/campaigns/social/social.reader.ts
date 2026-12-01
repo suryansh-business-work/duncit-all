@@ -22,7 +22,7 @@ import { SocialPostInsightModel } from './socialPostInsight.model';
  * stops another.
  */
 
-async function openAccount(accountId: string): Promise<InsightAccount | MetricGap> {
+export async function openAccount(accountId: string): Promise<InsightAccount | MetricGap> {
   const doc = isValidObjectId(accountId) ? await SocialAccountModel.findById(accountId).select('+access_token +refresh_token').lean<AccountWithTokens>() : null;
   if (!doc) return 'DISCONNECTED';
   if (doc.status === 'EXPIRED') return 'RECONNECT';
@@ -37,14 +37,30 @@ async function openAccount(accountId: string): Promise<InsightAccount | MetricGa
 
 const allMissing = (needs: Needs, gap: MetricGap): Reading => whole(missing(metricsOf(needs), gap), metricsOf(needs));
 
-/** What one account's network says of these posts, by its own id of each. */
-async function readAccountPosts(channel: SocialChannel, accountId: string, posts: readonly PublishedPost[], now: Date): Promise<(post: PublishedPost) => Reading> {
+/**
+ * A network that has only just taken a post may answer for its figures as if
+ * there were no such post. Only one known to be gone (social.presence.ts) is
+ * said to be.
+ */
+function notYet({ figures, gaps }: Reading): Reading {
+  return { figures, gaps: Object.fromEntries(Object.entries(gaps).map(([metric, gap]) => [metric, gap === 'POST_NOT_FOUND' ? 'NOT_YET' : gap])) };
+}
+
+/** What has to be known of a post to ask its network about it. */
+export type AskedPost = Pick<PublishedPost, 'external_id' | 'published_at' | 'post_type' | 'media_type' | 'gone_at'>;
+
+/** What one account's network says of these posts, by its own id of each. One that is gone is not asked about. */
+export async function readAccountPosts(channel: SocialChannel, accountId: string, posts: readonly AskedPost[], now: Date): Promise<(post: AskedPost) => Reading> {
   const needs = INSIGHTS[channel].post;
-  const known = posts.filter((post) => post.external_id);
+  const known = posts.filter((post) => post.external_id && !post.gone_at);
   const account = known.length > 0 ? await openAccount(accountId) : 'NO_POST_ID';
-  if (typeof account === 'string') return (post) => allMissing(needs, post.external_id ? account : 'NO_POST_ID');
-  const readings = await INSIGHTS[channel].readPostInsights(account, known, now);
-  return (post) => readings.get(post.external_id) ?? allMissing(needs, 'NO_POST_ID');
+  const readings = typeof account === 'string' ? null : await INSIGHTS[channel].readPostInsights(account, known, now);
+  return (post) => {
+    if (post.gone_at) return allMissing(needs, 'POST_NOT_FOUND');
+    if (post.external_id && typeof account === 'string') return allMissing(needs, account);
+    const reading = readings?.get(post.external_id);
+    return reading ? notYet(reading) : allMissing(needs, 'NO_POST_ID');
+  };
 }
 
 export const today = (now: Date): string => appFormat(now, 'yyyy-MM-dd');
@@ -79,7 +95,7 @@ const onPost = (doc: SocialCampaignDoc, { post_id, account_id, figures, gaps, re
   update: { $set: { 'published.$.figures': figures, 'published.$.gaps': gaps, 'published.$.read_at': read_at } },
 });
 
-function byAccount(posts: readonly PublishedPost[]): Map<string, PublishedPost[]> {
+export function byAccount(posts: readonly PublishedPost[]): Map<string, PublishedPost[]> {
   const groups = new Map<string, PublishedPost[]>();
   for (const post of posts) groups.set(post.account_id, [...(groups.get(post.account_id) ?? []), post]);
   return groups;

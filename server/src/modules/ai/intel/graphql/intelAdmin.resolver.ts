@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
+import type { TableQueryInput } from '@utils/table-query';
 import { requireIntel } from '../access/intel.access';
 import { listAudit, type AuditListArgs } from '../audit/intelAudit.service';
 import { intelGmailAccounts } from '../connectors/gmail/gmailAccount.service';
@@ -11,6 +12,7 @@ import { INDEX_SCOPES, INTEL_CONNECTOR_KINDS, TOOL_CLASSES, type IndexScope, typ
 import { openAiChatModels } from '../index/intel.models';
 import { rebuildIndex } from '../index/intel.rebuild';
 import { intelSettingsService } from '../settings/intelSettings.service';
+import { syncProgress } from '../sync/intelSync.live';
 
 /**
  * Settings, connectors, sync, index, health, audit and usage — INTEL_MANAGER
@@ -82,6 +84,18 @@ export const intelAdminResolvers = {
       admin(ctx);
       return intelConnectorService.collections('MONGODB', args.entry_id, args.database ?? '');
     },
+    intelDatabaseInfo: (_: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      admin(ctx);
+      return intelConnectorService.databaseInfo(args.id);
+    },
+    intelDatabaseCollectionsTable: (_: unknown, args: { id: string; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      admin(ctx);
+      return intelConnectorService.databaseCollections(args.id, args.query ?? null);
+    },
+    intelDatabaseIndexes: (_: unknown, args: { id: string; collection: string }, ctx: GraphQLContext) => {
+      admin(ctx);
+      return intelConnectorService.databaseIndexes(args.id, args.collection);
+    },
     intelSlackChannels: (_: unknown, args: { entry_id: string }, ctx: GraphQLContext) => {
       admin(ctx);
       return intelConnectorService.slackChannels(args.entry_id);
@@ -102,6 +116,7 @@ export const intelAdminResolvers = {
       admin(ctx);
       return intelGmailAccounts.list();
     },
+    intelSyncProgress: (_: unknown, __: unknown, ctx: GraphQLContext) => syncProgress(requireIntel(ctx)),
     intelSyncRuns: (_: unknown, args: { connector_id?: string | null; limit?: number | null }, ctx: GraphQLContext) => {
       admin(ctx);
       return intelConnectorService.runs(args.connector_id, args.limit ?? 30);

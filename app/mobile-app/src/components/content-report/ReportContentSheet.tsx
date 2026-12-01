@@ -10,6 +10,7 @@ import {
   reportPost,
   reportProfile,
   reportChatMessage,
+  reportTutorial,
   useMyOpenReport,
   useReportCategories,
 } from '@/hooks/useReportContent';
@@ -30,6 +31,7 @@ const SEND_OF: Record<ReportDialogKind, typeof reportPost> = {
   POST: reportPost,
   PROFILE: reportProfile,
   MESSAGE: reportChatMessage,
+  TUTORIAL: reportTutorial,
 };
 
 interface Props {

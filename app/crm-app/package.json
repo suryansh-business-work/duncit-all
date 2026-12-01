@@ -19,6 +19,7 @@
     "ci": "npm run test:coverage && npm run typecheck && npm run lint"
   },
   "dependencies": {
+    "@duncit/ai-monitoring": "file:../../packages/ai-monitoring",
     "@duncit/auth-tokens": "file:../../packages/auth-tokens",
     "@duncit/buttons-native": "file:../../packages/buttons-native",
     "@duncit/datetime": "file:../../packages/datetime",
@@ -45,9 +46,11 @@
     "expo-audio": "~57.0.4",
     "expo-background-task": "~57.0.0",
     "expo-build-properties": "~57.0.22",
+    "expo-clipboard": "~57.0.2",
     "expo-constants": "~57.0.20",
     "expo-crypto": "~57.0.3",
     "expo-document-picker": "~57.0.3",
+    "expo-file-system": "~57.0.7",
     "expo-font": "~57.0.4",
     "expo-haptics": "~57.0.3",
     "expo-image-picker": "~57.0.22",
@@ -55,6 +58,7 @@
     "expo-location": "~57.0.20",
     "expo-modules-core": "~57.0.0",
     "expo-secure-store": "~57.0.4",
+    "expo-sharing": "~57.0.22",
     "expo-splash-screen": "~57.0.9",
     "expo-status-bar": "~57.0.1",
     "expo-task-manager": "~57.0.0",

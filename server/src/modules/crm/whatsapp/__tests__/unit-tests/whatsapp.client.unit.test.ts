@@ -1,4 +1,4 @@
-import { createWaClientWithKeys, waClientTimings, type WaClient } from '../../whatsapp.client';
+import { createWaClientWithKeys, waClientTimings, waitsForQr, type WaClient } from '../../whatsapp.client';
 
 /** What the gateway client makes of an answer that is empty, too big, or cannot be read. */
 const realFetch = global.fetch;
@@ -17,6 +17,12 @@ beforeEach(() => {
 afterEach(() => {
   global.fetch = realFetch;
   waClientTimings.retryFallbackMs = fallbackMs;
+});
+
+describe('waitsForQr', () => {
+  it('is true only while the session asks somebody to scan', () => {
+    expect(['qr_ready', 'SCAN_QR_CODE', 'ready', 'authenticating', '', null, undefined].map(waitsForQr)).toEqual([true, true, false, false, false, false, false]);
+  });
 });
 
 describe('lists and lookups', () => {

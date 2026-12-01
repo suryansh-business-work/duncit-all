@@ -12,6 +12,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
+import { usePullRefresh } from '@/components/list-controls';
 import { StateView } from '@/components/StateView';
 import {
   MANAGED_GROUP_COPY,
@@ -39,6 +40,7 @@ export function ManagedOptionsScreen() {
   const copy = MANAGED_GROUP_COPY[params.group];
   const list = useManagedOptions(params.group, t('crmApp.common.saveFailed'));
   const [removing, setRemoving] = useState<ManagedOption | null>(null);
+  const pull = usePullRefresh(list.refetch, SCOPE);
 
   useEffect(() => {
     navigation.setOptions({ title: t(copy.title) });
@@ -67,6 +69,8 @@ export function ManagedOptionsScreen() {
       <FlatList
         data={list.visible}
         keyExtractor={(row) => row.id}
+        {...pull}
+        testID="options-list"
         contentContainerStyle={{ padding: 16, gap: 8 }}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={

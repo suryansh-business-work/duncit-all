@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose';
+import type { RecordingConsent } from './staffCallConsent';
 
 /**
  * A record of every call placed between coworkers.
@@ -41,9 +42,20 @@ export interface IStaffCall extends Document {
    * here it is" without depending on somebody having chosen to post the link.
    */
   recording_url: string | null;
+  /** Who asked to record it and who allowed it. Null: nobody was asked, so it is never transcribed. */
+  recording_consent: RecordingConsent | null;
   created_at: Date;
   updated_at: Date;
 }
+
+const consentSchema = new Schema<RecordingConsent>(
+  {
+    requested_by: { type: String, required: true },
+    granted_by: { type: String, required: true },
+    granted_at: { type: Date, required: true },
+  },
+  { _id: false }
+);
 
 const staffCallSchema = new Schema<IStaffCall>(
   {
@@ -56,6 +68,7 @@ const staffCallSchema = new Schema<IStaffCall>(
     started_at: { type: Date, required: true },
     ended_at: { type: Date, default: null },
     recording_url: { type: String, default: null },
+    recording_consent: { type: consentSchema, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

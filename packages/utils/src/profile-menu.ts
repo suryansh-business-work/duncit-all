@@ -44,7 +44,8 @@ export type ProfileMenuKey =
   | 'verification'
   | 'tour'
   | 'plans'
-  | 'ask-duncit';
+  | 'ask-duncit'
+  | 'ai-usage';
 
 /** The server feature flags a menu destination can ride on. `products` is the
  * `is_product_visible` system flag. */
@@ -165,6 +166,8 @@ export const PROFILE_MENU_ITEMS: Readonly<Record<ProfileMenuKey, ProfileMenuItem
   plans: { key: 'plans', labelKey: 'mweb.podPlans.podPlans', flag: 'pod_plans_section' },
   // The role-based AI assistant; shown only while the ask_duncit flag is on.
   'ask-duncit': { key: 'ask-duncit', labelKey: 'askDuncit.menu.label', flag: 'ask_duncit', subtitleKey: 'askDuncit.menu.subtitle' },
+  // Their own AI limit and usage. No flag: AI runs in more places than the assistant.
+  'ai-usage': { key: 'ai-usage', labelKey: 'aiLimits.menu.label' },
 };
 
 /** True while the destination's flag (if it has one) is on. */
@@ -336,7 +339,7 @@ export const PROFILE_MENU_SECTIONS: readonly ProfileMenuSectionDef[] = [
   {
     id: 'account',
     titleKey: 'mweb.sidebar.sectionAccount',
-    items: ['account', 'saved', 'contacts', 'verification', 'tour', 'plans'],
+    items: ['account', 'saved', 'contacts', 'verification', 'ai-usage', 'tour', 'plans'],
   },
   { id: 'support', titleKey: 'mweb.sidebar.sectionSupport', items: ['help', 'faqs', 'tutorials'] },
 ];

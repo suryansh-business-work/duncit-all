@@ -61,7 +61,7 @@ export function CityField({ name, label, required }: Readonly<CityProps>) {
 export function LocationFieldset({ required = true }: Readonly<{ required?: boolean }>) {
   const { t } = useTranslation();
   return (
-    <Fieldset legend="Location" hint="Where the lead is based — city + locality (from the admin Location list).">
+    <Fieldset legend={t('crm.common.location')} hint={t('crm.forms.locationHint')}>
       <CityField name="city" label={t('crm.common.city')} required={required} />
       <AreaField name="area" cityField="city" label={t('crm.forms.areaLocality')} />
     </Fieldset>

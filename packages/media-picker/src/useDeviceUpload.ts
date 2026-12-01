@@ -6,6 +6,9 @@ import { directUploadToImagekit } from './useImagekitDirectUpload';
 import { useUploadSettings } from './useUploadSettings';
 import { compressUploadedVideo } from './videoCompression';
 import { croppablePresets } from './cropUtils';
+import { useMediaDimensions } from './FileDetails';
+import { useTranslation } from './i18n/useTranslation';
+import { videoRuleProblem, withVideoRules, type VideoRules } from './videoRules';
 import { hashFile, validateFile } from './utils';
 import type { CropRect, FilePolicy, PickedFileMeta, UploadSurface } from './types';
 
@@ -33,6 +36,8 @@ interface Args extends FilePolicy {
   detectDuplicates?: boolean;
   /** Preset the caller requires; it wins over the admin default and the menu. */
   lockedCropKey?: string;
+  /** The caller's own video limits, on top of Upload Settings. */
+  videoRules?: VideoRules;
   setError: (msg: string | null) => void;
 }
 
@@ -49,8 +54,10 @@ export function useDeviceUpload({
   clearAfterUpload,
   detectDuplicates,
   lockedCropKey,
+  videoRules,
   setError,
 }: Args) {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [picked, setPicked] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -92,18 +99,27 @@ export function useDeviceUpload({
     return () => URL.revokeObjectURL(u);
   }, [picked]);
 
+  // Only a picker with rules reads the metadata here — it decides whether the
+  // pick may be used at all; the tab reads its own for the details line.
+  const ruled = Boolean(videoRules) && picked?.type.startsWith('video/') === true;
+  const dims = useMediaDimensions(previewUrl, ruled ? 'video' : 'other');
+  const ruleProblem = videoRuleProblem(dims, videoRules, t);
+
   const onPickFile = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
     const problem = validateFile(
       f,
       { allowImage, allowVideo, allowDocuments },
-      {
-        maxImageMb: settings?.max_image_mb,
-        maxVideoMb: settings?.max_video_mb,
-        allowedImageFormats: settings?.allowed_image_formats,
-        allowedVideoFormats: settings?.allowed_video_formats,
-      },
+      withVideoRules(
+        {
+          maxImageMb: settings?.max_image_mb,
+          maxVideoMb: settings?.max_video_mb,
+          allowedImageFormats: settings?.allowed_image_formats,
+          allowedVideoFormats: settings?.allowed_video_formats,
+        },
+        videoRules,
+      ),
     );
     if (problem) {
       setError(problem);
@@ -192,6 +208,7 @@ export function useDeviceUpload({
     uploading,
     stage,
     settings,
+    ruleProblem,
     cropKey,
     cropLocked: lockApplies,
     setCropKey: setCropKeyOverride,

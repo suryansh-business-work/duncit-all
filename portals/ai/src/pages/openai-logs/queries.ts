@@ -16,6 +16,9 @@ export interface OpenAiLogRow {
   priced: boolean;
   duration_ms: number;
   error_message: string;
+  user_name: string;
+  app_name: string;
+  device: string;
   created_at: string;
 }
 
@@ -39,6 +42,9 @@ export const OPENAI_LOGS_TABLE = gql`
         priced
         duration_ms
         error_message
+        user_name
+        app_name
+        device
         created_at
       }
     }

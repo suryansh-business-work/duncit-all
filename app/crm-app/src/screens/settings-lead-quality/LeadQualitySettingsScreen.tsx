@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ScrollView } from 'react-native';
 import {
   useNavigation,
   useRoute,
@@ -41,28 +40,23 @@ export function LeadQualitySettingsScreen() {
 
   return (
     <YStack flex={1} backgroundColor="$background">
-      <ScrollView
-        contentContainerStyle={{ padding: 16, gap: 12 }}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* The screen header names the page; the lead types are the portal's tabs. */}
-        <TabBar
-          tabs={QUALITY_LEAD_TYPES.map((type) => ({
-            key: type,
-            label: t(LEAD_TYPE_LABEL_KEY[type]),
-          }))}
-          active={leadType}
-          onChange={(key) => {
-            if (isLeadKind(key)) setLeadType(key);
-          }}
-          testID="lead-quality-tab"
-        />
-        <LeadTypeSettings
-          key={leadType}
-          leadType={leadType}
-          typeLabel={t(LEAD_TYPE_LABEL_KEY[leadType])}
-        />
-      </ScrollView>
+      {/* The screen header names the page; the lead types are the portal's tabs. */}
+      <TabBar
+        tabs={QUALITY_LEAD_TYPES.map((type) => ({
+          key: type,
+          label: t(LEAD_TYPE_LABEL_KEY[type]),
+        }))}
+        active={leadType}
+        onChange={(key) => {
+          if (isLeadKind(key)) setLeadType(key);
+        }}
+        testID="lead-quality-tab"
+      />
+      <LeadTypeSettings
+        key={leadType}
+        leadType={leadType}
+        typeLabel={t(LEAD_TYPE_LABEL_KEY[leadType])}
+      />
     </YStack>
   );
 }

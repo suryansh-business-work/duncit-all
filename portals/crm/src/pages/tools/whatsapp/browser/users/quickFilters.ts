@@ -15,10 +15,10 @@ export const QUICK_FILTERS = [
 export type QuickFilterKey = (typeof QUICK_FILTERS)[number]['key'];
 
 /**
- * The people table's quick filters. They live above the tabs, so a group picked on the Groups tab is
- * already chosen when Users opens, and switching tabs keeps what was on.
+ * The people table's quick filters, on top of the account shown ('' for all). They live above the tabs,
+ * so a group picked on the Groups tab is already chosen when Users opens, and switching tabs keeps what was on.
  */
-export function useQuickFilters() {
+export function useQuickFilters(account: string) {
   const [group, setGroup] = useState<WaRef | null>(null);
   const [community, setCommunity] = useState<WaRef | null>(null);
   const [on, setOn] = useState<readonly QuickFilterKey[]>([]);
@@ -44,8 +44,8 @@ export function useQuickFilters() {
     [on],
   );
   const scope = useMemo(
-    () => ({ group_jid: group?.jid ?? null, community_jid: community?.jid ?? null }),
-    [group, community],
+    () => ({ group_jid: group?.jid ?? null, community_jid: community?.jid ?? null, account: account || null }),
+    [group, community, account],
   );
 
   return { group, community, on, setGroup, setCommunity, toggle, clear, showGroup, externalFilters, scope };

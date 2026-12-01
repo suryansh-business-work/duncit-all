@@ -31,6 +31,7 @@ import { askDuncitDemos } from './utils/ask-duncit';
 import { venueKitDemos } from './utils/venue-kit';
 import { screenScrollDemos } from './utils/screen-scroll';
 import { hrPayDemos } from './utils/hr-pay';
+import { aiLimitsDemos } from './utils/ai-limits';
 import { defineDemos } from '../types';
 
 export default defineDemos('utils', [
@@ -62,4 +63,5 @@ export default defineDemos('utils', [
   ...venueKitDemos,
   ...screenScrollDemos,
   ...hrPayDemos,
+  ...aiLimitsDemos,
 ]);

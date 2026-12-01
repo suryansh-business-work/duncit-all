@@ -71,6 +71,7 @@ const mount = (over: Record<string, unknown> = {}) => {
     peer: PEER,
     call: makeCall(),
     recorder: makeRecorder(),
+    consent: { toggle: vi.fn() },
     onSendRecording,
     ...over,
   };
@@ -164,5 +165,16 @@ describe('CallWindow', () => {
 
     mount({ call: makeCall({ peerId: null }) });
     expect(panelProps?.peerPhoto).toBe('');
+  });
+
+  it('asks before recording, and shows the notice to the person on the call by name', () => {
+    const consent = { toggle: vi.fn(), ask: 'WAITING', asked: false, peerRecording: false };
+    const recorder = makeRecorder();
+    mount({ consent, recorder, call: makeCall({ peerId: 'u-peer', phase: 'connected' }) });
+
+    panelProps?.onToggleRecord();
+    expect(consent.toggle).toHaveBeenCalledTimes(1);
+    expect(recorder.toggle).not.toHaveBeenCalled();
+    expect(panelProps?.recordNotice.props).toMatchObject({ consent, peerName: 'Vikram N' });
   });
 });

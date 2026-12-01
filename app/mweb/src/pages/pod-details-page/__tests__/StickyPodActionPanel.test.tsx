@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import StickyPodActionPanel from '../StickyPodActionPanel';
 
 const baseProps = {
@@ -78,12 +78,14 @@ describe('StickyPodActionPanel', () => {
       expect(onJoinFree).toHaveBeenCalledTimes(1);
     });
 
-    it('asks before a paid checkout too, and Cancel books nothing', () => {
+    it('asks before a paid checkout too, and Cancel books nothing', async () => {
       const onPaidCheckout = vi.fn();
       renderPanel({ onPaidCheckout, pod: ongoingPod });
       fireEvent.click(screen.getByRole('button', { name: /^book now$/i }));
       expect(screen.getByTestId('ongoing-join-dialog')).toBeInTheDocument();
       fireEvent.click(screen.getByTestId('ongoing-join-dialog-cancel'));
+      // The bar is hidden from assistive tech until the dialog has closed.
+      await waitFor(() => expect(screen.queryByTestId('ongoing-join-dialog')).not.toBeInTheDocument());
       expect(onPaidCheckout).not.toHaveBeenCalled();
       fireEvent.click(screen.getByRole('button', { name: /^book now$/i }));
       fireEvent.click(screen.getByTestId('ongoing-join-dialog-confirm'));

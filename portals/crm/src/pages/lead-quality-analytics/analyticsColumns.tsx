@@ -2,6 +2,7 @@ import { Link as RouterLink } from 'react-router';
 import { Chip, Link, Stack, Typography } from '@mui/material';
 import type { DuncitColumn } from '@duncit/table';
 import type { Translate } from '@duncit/shell';
+import { crmRoundPercent } from '@duncit/utils';
 import { LEAD_TYPES, QUALIFICATION_COLOR, QUALIFICATION_KEY } from '../../components/lead-quality/qualityLabels';
 import { LEAD_KIND_LABEL_KEY, leadDetailPath } from '../../lib/leadKinds';
 import { labelOf } from '../../lib/leadResearchLabels';
@@ -17,7 +18,7 @@ const leadTypeColumn = <T extends { entity_type: TopLead['entity_type'] }>(t: Tr
 });
 
 const percent = (t: Translate, value: number | null | undefined) =>
-  typeof value === 'number' ? t('crm.leadQualityAnalytics.percent', { vars: { value: Math.round(value * 10) / 10 } }) : formatScore(null);
+  typeof value === 'number' ? t('crm.leadQualityAnalytics.percent', { vars: { value: crmRoundPercent(value) } }) : formatScore(null);
 
 /** The best-scored leads, each linking to its CRM page. */
 export const topLeadColumns = (t: Translate): DuncitColumn<TopLead>[] => [

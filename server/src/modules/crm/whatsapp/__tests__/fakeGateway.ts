@@ -18,6 +18,13 @@ export interface FakeGateway {
   media: { status: number; type: string; bytes: string };
   /** Routes that answer 500, by a part of their path. */
   failing: string[];
+  /** What one session answers differently from the rest, by its gateway id. */
+  bySession: Record<string, Partial<Pick<FakeGateway, 'groups' | 'contacts' | 'messages' | 'session' | 'failing' | 'history' | 'groupDetail'>>>;
+  /** The sessions the gateway lists; a created one is added. */
+  sessionList: { id: string; name: string }[];
+  /** Answers of changing calls, by a part of their path, e.g. `{ '/logout': { status: 400, message: '…' } }`. */
+  refusing: Record<string, { status: number; message: string }>;
+  pairingCode: string | null;
   calls: { method: string; path: string; body: Record<string, unknown> | null }[];
 }
 
@@ -33,7 +40,24 @@ function answerSend(gw: FakeGateway): Response {
   return json(201, { messageId: `true_out_${sentCount}`, timestamp: 1_790_000_000 });
 }
 
-function answerGet(gw: FakeGateway, path: string): Response {
+/** The gateway as one session sees it. */
+const ofSession = (gw: FakeGateway, path: string): FakeGateway => ({ ...gw, ...gw.bySession[/\/sessions\/([^/?]+)/.exec(path)?.[1] ?? ''] });
+
+function answerChange(gw: FakeGateway, method: string, path: string, body: Record<string, unknown> | null): Response {
+  const refused = Object.keys(gw.refusing).find((part) => `${method} ${path}`.includes(part));
+  if (refused) return json(gw.refusing[refused].status, { message: gw.refusing[refused].message });
+  if (path.endsWith('/pairing-code')) return json(201, { pairingCode: gw.pairingCode });
+  if (path.endsWith('/api/sessions')) {
+    const created = { id: `s${gw.sessionList.length + 1}`, name: String(body?.name) };
+    gw.sessionList.push(created);
+    return json(201, created);
+  }
+  return json(200, {});
+}
+
+function answerGet(all: FakeGateway, path: string): Response {
+  const gw = ofSession(all, path);
+  if (path.endsWith('/api/sessions')) return json(200, gw.sessionList);
   if (gw.failing.some((part) => path.includes(part))) return json(500, { message: 'boom' });
   if (path.includes('/groups?')) return json(200, gw.groups);
   if (path.includes('/contacts?')) return json(200, path.includes('offset=0') ? gw.contacts : []);
@@ -69,13 +93,19 @@ export async function startFakeGateway(): Promise<FakeGateway> {
     session: { status: 'ready', engineLoaded: true, phone: '918791234693' },
     media: { status: 200, type: 'image/jpeg', bytes: 'jpeg-bytes' },
     failing: [],
+    bySession: {},
+    sessionList: [{ id: 's1', name: 'duncit-crm' }],
+    refusing: {},
+    pairingCode: 'ABCD1234',
     calls: [],
   };
   global.fetch = jest.fn(async (url: unknown, init?: { method?: string; body?: string }) => {
     const path = String(url);
     const method = init?.method ?? 'GET';
-    gw.calls.push({ method, path, body: init?.body ? JSON.parse(init.body) : null });
-    return method === 'POST' && path.includes('/messages/send-') ? answerSend(gw) : answerGet(gw, path);
+    const body = init?.body ? JSON.parse(init.body) : null;
+    gw.calls.push({ method, path, body });
+    if (method === 'POST' && path.includes('/messages/send-')) return answerSend(gw);
+    return method === 'GET' ? answerGet(gw, path) : answerChange(gw, method, path, body);
   }) as typeof fetch;
   await WaConnectionModel.create({
     key: 'default',
@@ -92,5 +122,9 @@ export async function startFakeGateway(): Promise<FakeGateway> {
 export function stopFakeGateway(): void {
   global.fetch = realFetch;
 }
+
+/** Link one more connected account, whose gateway session is `sessionId`. */
+export const linkAccount = (key: string, phone: string, sessionId: string) =>
+  WaConnectionModel.create({ key, session_id: sessionId, status: 'CONNECTED', phone, connected_at: new Date('2026-11-05T00:00:00Z') });
 
 export const sends = (gw: FakeGateway) => gw.calls.filter((call) => call.path.includes('/messages/send-'));

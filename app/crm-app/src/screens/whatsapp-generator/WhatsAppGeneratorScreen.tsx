@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ScrollView } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { YStack } from 'tamagui';
-import { waInitialConnectStep } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { StatusBox } from '@/components/settings-editors/StatusBox';
@@ -10,84 +9,86 @@ import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
 import { useWaOps } from '@/features/wa/useWaOps';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
-import { useWaConnect } from '@/features/whatsapp-generator/useWaConnect';
+import { useRefreshAfterExtraction } from '@/features/whatsapp-generator/useRefreshAfterExtraction';
+import { useWaAccounts, type WaAccountsState } from '@/features/whatsapp-generator/useWaAccounts';
+import { useWaLogout } from '@/features/whatsapp-generator/useWaLogout';
 import { CrmAppUserLeadStatsDocument } from '@/graphql/userLeads';
-import { CrmAppWhatsappConnectionDocument } from '@/graphql/whatsappGenerator';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { WaOpsBar } from '@/screens/wa/WaOpsBar';
+import { LogoutDialog } from './accounts/LogoutDialog';
+import { WhatsAppAccounts } from './accounts/WhatsAppAccounts';
 import { WhatsAppBrowser } from './browser/WhatsAppBrowser';
-import { ConnectCard } from './connect/ConnectCard';
-import type { WaConnection } from './connect/types';
 
 const SCOPE = 'crm-app/WhatsAppGenerator';
 const NO_VARS = {};
 
-/** True when contacts of an earlier extraction are still there to show. */
-function useHasCache(connected: boolean): boolean {
-  const { data } = useGqlQuery(CrmAppUserLeadStatsDocument, NO_VARS, { skip: connected });
+/**
+ * True when contacts of an extraction are there to show. Asked while the accounts are, not once
+ * nothing is connected, so the QR does not move to the other layout while it is being scanned.
+ */
+function useHasCache(): boolean {
+  const { data, refetch } = useGqlQuery(CrmAppUserLeadStatsDocument, NO_VARS);
+  useRefreshAfterExtraction(refetch);
   const stats = data?.waLeadStats;
   return Boolean(stats && stats.total_contacts + stats.total_groups + stats.total_communities > 0);
 }
 
-/**
- * The connect state machine and the stepper's step live here, above the two
- * layouts, so moving between them (connected or not) keeps both — as the
- * portal's card, which never remounts.
- */
-function GeneratorBody({
-  connection,
-  onChanged,
-}: Readonly<{ connection: WaConnection; onChanged: () => void }>) {
+function GeneratorBody({ wa, hasCache }: Readonly<{ wa: WaAccountsState; hasCache: boolean }>) {
   const { t } = useTranslation();
-  const wa = useWaConnect(connection, onChanged, t('crmApp.common.saveFailed'));
-  const [step, setStep] = useState(() => waInitialConnectStep(connection));
   const ops = useWaOps();
-  const connected = connection.status === 'CONNECTED';
-  const hasCache = useHasCache(connected);
+  const logout = useWaLogout(wa);
+  const { leaving } = logout;
+  const connected = wa.accounts.some((account) => account.status === 'CONNECTED');
   const top = (
     <YStack gap="$3">
       <WaOpsBar ops={ops} />
-      <ConnectCard
-        connection={connection}
-        wa={wa}
-        step={step}
-        onStep={setStep}
-        onChanged={onChanged}
-      />
+      <WhatsAppAccounts wa={wa} logout={logout} />
     </YStack>
   );
-  if (connected || hasCache) return <WhatsAppBrowser top={top} connected={connected} />;
   return (
-    <ScrollView
-      contentContainerStyle={{ padding: MOBILE.gutter, gap: 12 }}
-      keyboardShouldPersistTaps="handled"
-    >
-      {top}
-      <StatusBox tone="info" message={t('crmWaGen.page.connectHint')} testID="wa-connect-hint" />
-    </ScrollView>
+    <>
+      {connected || hasCache ? (
+        <WhatsAppBrowser top={top} accounts={wa.accounts} />
+      ) : (
+        <ScrollView
+          contentContainerStyle={{ padding: MOBILE.gutter, gap: 12 }}
+          keyboardShouldPersistTaps="handled"
+        >
+          {top}
+          <StatusBox
+            tone="info"
+            message={t('crmWaGen.page.connectHint')}
+            testID="wa-connect-hint"
+          />
+        </ScrollView>
+      )}
+      {leaving ? (
+        <LogoutDialog
+          account={leaving}
+          busy={wa.busy !== null}
+          onClose={logout.close}
+          onLogout={(addNext) =>
+            fireAndForget(logout.confirm(leaving, addNext), logs.crmApp, SCOPE, 'logout')
+          }
+        />
+      ) : null}
+    </>
   );
 }
 
 /**
- * CRM › Tools › WhatsApp Lead Generator — the portal page on the phone: link a
- * WhatsApp account through the OpenWA gateway (gateway URL + API key typed in,
- * then Connect and scan the QR), then browse its people, groups and
- * communities. Nothing becomes a lead until a person filters, selects and adds it.
+ * CRM › Tools › WhatsApp Lead Generator — the portal page on the phone: links WhatsApp accounts
+ * through the OpenWA gateway (its address and key stay on the server; with nothing connected the QR
+ * to scan is already on screen), then shows everyone, every group and every community they know, all
+ * together or one account's. Nothing becomes a lead until a person filters, selects and adds it.
  */
 export function WhatsAppGeneratorScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const saved = useGqlQuery(CrmAppWhatsappConnectionDocument, NO_VARS, {
-    fallbackError: t('crmApp.common.loadFailed'),
-  });
-  const connection = saved.data?.waConnection ?? null;
-  const { refetch } = saved;
-  const onChanged = useCallback(
-    () => fireAndForget(refetch(), logs.crmApp, SCOPE, 'refreshConnection'),
-    [refetch],
-  );
+  const wa = useWaAccounts();
+  const hasCache = useHasCache();
 
   useEffect(() => {
     navigation.setOptions({ title: t('shell.nav.whatsappLeadGenerator') });
@@ -98,16 +99,20 @@ export function WhatsAppGeneratorScreen() {
     fireAndForget(useWaExtraction.getState().load(), logs.crmApp, SCOPE, 'extraction');
   }, []);
 
-  if (saved.error || !connection) {
+  if (!wa.loaded) {
     return (
       <YStack flex={1} backgroundColor="$background" padding="$4">
-        <StateView loading={saved.loading} error={saved.error} onRetry={onChanged} />
+        <StateView
+          loading={wa.loading}
+          error={wa.error}
+          onRetry={() => fireAndForget(wa.refetch(), logs.crmApp, SCOPE, 'retry')}
+        />
       </YStack>
     );
   }
   return (
     <YStack flex={1} backgroundColor="$background">
-      <GeneratorBody connection={connection} onChanged={onChanged} />
+      <GeneratorBody wa={wa} hasCache={hasCache} />
     </YStack>
   );
 }

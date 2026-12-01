@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
@@ -9,6 +9,7 @@ import { IconButton } from '@/components/mobile/IconButton';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { TabBar } from '@/components/TabBar';
 import { MOBILE } from '@/constants/design';
+import type { WaAccount } from '@/features/wa/types';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
 import { CrmAppWhatsappFindHiddenDocument } from '@/graphql/whatsappGenerator';
@@ -28,16 +29,21 @@ const SCOPE = 'crm-app/WhatsAppBrowser';
 interface Props {
   tab: string;
   onTab: (tab: string) => void;
-  connected: boolean;
+  accounts: readonly WaAccount[];
+  /** The number of the account shown, which is then the one read; '' reads every connected one. */
+  account: string;
+  /** Picks the account shown. */
+  accountFilter: ReactNode;
   /** The contacts changed, so the open list reads them again. */
   onChanged: () => void;
 }
 
 /** Extract (with or without recent messages) and looking up the numbers WhatsApp hides. */
 function ExtractButtons({
-  connected,
+  accounts,
+  account,
   onChanged,
-}: Readonly<Pick<Props, 'connected' | 'onChanged'>>) {
+}: Readonly<Pick<Props, 'accounts' | 'account' | 'onChanged'>>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const running = useWaExtraction((s) => s.job?.status === 'RUNNING');
@@ -46,11 +52,19 @@ function ExtractButtons({
   const [menu, setMenu] = useState(false);
   const [found, setFound] = useState<string | null>(null);
   const { run, busy, error: hiddenError } = useWaAction('WhatsAppBrowser');
+  const usable = accounts.filter(
+    (item) => item.status === 'CONNECTED' && (account === '' || item.phone === account),
+  );
+  const connected = usable.length > 0;
+  const offHint =
+    account === '' ? t('crmWaGen.common.notConnected') : t('crmWaGen.accounts.notConnected');
   const off = !connected || running;
+  // With no account chosen nothing is named, and every connected one is read.
+  const accountId = account === '' ? null : usable.at(0)?.id;
 
   const extract = (readMessages: boolean) =>
     fireAndForget(
-      useWaExtraction.getState().start(t('crmWaGen.extract.startFailed'), readMessages),
+      useWaExtraction.getState().start(t('crmWaGen.extract.startFailed'), readMessages, accountId),
       logs.crmApp,
       SCOPE,
       'startExtraction',
@@ -93,7 +107,7 @@ function ExtractButtons({
         />
       </XStack>
       <Text color="$muted" fontSize="$2">
-        {connected ? t('crmWaGen.extract.noLeads') : t('crmWaGen.common.notConnected')}
+        {connected ? t('crmWaGen.extract.noLeads') : offHint}
       </Text>
       {problem ? <AuthAlert message={problem} testID="wa-extract-error" /> : null}
       {found ? <StatusBox tone="success" message={found} testID="wa-hidden-found" /> : null}
@@ -121,16 +135,25 @@ function ExtractButtons({
   );
 }
 
-/** Above each of the browser's lists: Extract, its progress notice, and the three tabs. */
-export function BrowserHeader({ tab, onTab, connected, onChanged }: Readonly<Props>) {
+/** Above each of the browser's lists: the account shown, Extract, its progress notice, and the three tabs. */
+export function BrowserHeader({
+  tab,
+  onTab,
+  accounts,
+  account,
+  accountFilter,
+  onChanged,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const running = useWaExtraction((s) => s.job?.status === 'RUNNING');
+  const connected = accounts.some((item) => item.status === 'CONNECTED');
   return (
     <YStack gap="$3">
       {connected ? null : (
         <StatusBox tone="info" message={t('crmWaGen.page.cachedHint')} testID="wa-cached" />
       )}
-      <ExtractButtons connected={connected} onChanged={onChanged} />
+      {accountFilter}
+      <ExtractButtons accounts={accounts} account={account} onChanged={onChanged} />
       {running ? (
         <StatusBox
           tone="info"

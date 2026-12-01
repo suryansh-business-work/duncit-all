@@ -32,6 +32,8 @@ export function useAiFill(entity: CrmAiLeadEntity, t: Translate) {
   const [step, setStep] = useState<'input' | 'review'>('input');
   const [text, setText] = useState('');
   const [rows, setRows] = useState<CrmAiRow[]>([]);
+  /** The addresses whose verification badge shows; one being typed waits until it is left. */
+  const [emails, setEmails] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<'parsing' | 'saving' | null>(null);
 
@@ -46,7 +48,9 @@ export function useAiFill(entity: CrmAiLeadEntity, t: Translate) {
       const { aiParseCrmLeads } = await gqlRequest(CrmAppAiParseLeadsDocument, { entity, text });
       const records = crmAiParseRecords(aiParseCrmLeads);
       if (records.length === 0) throw new Error(t('crm.aiFill.noneFound'));
-      setRows(records.map((record, index) => crmAiRecordToRow(record, entity, index)));
+      const read = records.map((record, index) => crmAiRecordToRow(record, entity, index));
+      setRows(read);
+      setEmails(read.map((row) => row.email));
       setStep('review');
     } catch (err) {
       setError(errorMessage(err, t('crmApp.common.loadFailed')));
@@ -85,6 +89,7 @@ export function useAiFill(entity: CrmAiLeadEntity, t: Translate) {
     setStep('input');
     setText('');
     setRows([]);
+    setEmails([]);
     setError(null);
   };
 
@@ -93,6 +98,9 @@ export function useAiFill(entity: CrmAiLeadEntity, t: Translate) {
     text,
     setText,
     rows,
+    emails,
+    /** An email field was left: its badge may look its address up now. */
+    emailEdited: () => setEmails(rows.map((row) => row.email)),
     error,
     busy,
     parse,

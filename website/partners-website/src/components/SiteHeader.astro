@@ -27,10 +27,12 @@ const join = {
 };
 ---
 
-<header class="sticky top-3 z-50 mx-auto max-w-6xl sm:top-4">
+<!-- `--wx-top` is the room a campaign's bar takes above it (@duncit/brand SiteExperience). -->
+<header class="sticky top-[calc(0.75rem+var(--wx-top,0px))] z-50 mx-auto max-w-6xl sm:top-[calc(1rem+var(--wx-top,0px))]">
   <nav
+    data-wx-anchor="HEADER"
     aria-label={t('website.partners.nav.mainAria')}
-    class="glass flex h-16 items-center justify-between gap-2 rounded-full pl-2 pr-2 sm:pl-3"
+    class="glass relative flex h-16 items-center justify-between gap-2 rounded-full pl-2 pr-2 sm:pl-3"
   >
     <div class="flex min-w-0 items-center gap-1 sm:gap-2">
       <SiteMenu links={links} actions={[join, login]} t={t} />

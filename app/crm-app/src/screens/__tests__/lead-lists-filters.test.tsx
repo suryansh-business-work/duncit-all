@@ -4,6 +4,7 @@ import * as Location from 'expo-location';
 
 import * as editorDocs from '@/graphql/leadEditor';
 import * as docs from '@/graphql/leadLists';
+import { CrmAppContactEmailStatusesDocument } from '@/graphql/leadTabs';
 import { gqlRequest } from '@/services/graphql.client';
 import { pressHeaderRight, renderWithTheme } from '@/test-utils';
 import { LeadListScreen } from '../leads/LeadListScreen';
@@ -70,7 +71,14 @@ const serve = () =>
         categories: [{ id: 'sc1', name: 'Sports', is_active: true }],
       };
     if (doc === editorDocs.CrmAppAssignableUsersDocument)
-      return { crmAssignableUsers: [{ id: 'u1', name: 'Asha' }] };
+      return {
+        crmAssignableUsers: [
+          { id: 'u1', name: 'Asha', email: 'asha@duncit.com' },
+          { id: 'u2', name: '', email: 'ravi@duncit.com' },
+          { id: 'u3', name: '', email: null },
+        ],
+      };
+    if (doc === CrmAppContactEmailStatusesDocument) return { crmEmailStatuses: [] };
     throw new Error('unexpected operation');
   });
 const lastVars = () =>
@@ -113,10 +121,10 @@ describe('LeadListScreen › Filters', () => {
     expect(lastVars()?.query).toMatchObject({
       sort_dir: 'desc',
       filters: [
-        { field: 'lead_status', op: 'in', values: ['Won'] },
-        { field: 'assigned_to', op: 'in', values: ['u1'] },
         { field: 'duncit_platforms', op: 'in', values: ['ANDROID'] },
         { field: 'host_type', op: 'contains', value: 'Club' },
+        { field: 'lead_status', op: 'in', values: ['Won'] },
+        { field: 'assigned_to', op: 'in', values: ['u1'] },
       ],
     });
     expect(screen.getByLabelText('Filters (4)')).toBeOnTheScreen();
@@ -133,17 +141,126 @@ describe('LeadListScreen › Filters', () => {
     );
   });
 
-  it('takes a score range and whole-day date ranges, refusing a score off the scale or a range the wrong way round', async () => {
+  it('filters the name, email and city by contains, equals and does not equal', async () => {
     await open();
     await openFilters();
-    fireEvent.changeText(screen.getByTestId('filter-score-min'), '120');
+    expect(screen.getByTestId('filter-name-op-contains')).toHaveProp('aria-checked', true);
+    fireEvent.changeText(screen.getByTestId('filter-name'), ' Runners ');
+    fireEvent.changeText(screen.getByTestId('filter-email'), 'a@b.co');
+    fireEvent.press(screen.getByTestId('filter-email-op-eq'));
+    fireEvent.changeText(screen.getByTestId('filter-city'), 'Pune');
+    fireEvent.press(screen.getByTestId('filter-city-op-ne'));
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    await waitFor(() => expect(lastVars()?.query.filters).toHaveLength(3), WAIT);
+    expect(lastVars()?.query.filters).toEqual([
+      { field: 'host_name', op: 'contains', value: 'Runners' },
+      { field: 'email', op: 'eq', value: 'a@b.co' },
+      { field: 'city', op: 'ne', value: 'Pune' },
+    ]);
+    expect(screen.getByText('Host contains Runners')).toBeOnTheScreen();
+    expect(screen.getByText('Email = a@b.co')).toBeOnTheScreen();
+    expect(screen.getByText('City ≠ Pune')).toBeOnTheScreen();
+  });
+
+  it('sorts by super category', async () => {
+    await open();
+    await openFilters();
+    fireEvent.press(screen.getByTestId('filter-sort-super_category_id'));
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    await waitFor(() => expect(lastVars()?.query.sort_by).toBe('super_category_id'), WAIT);
+  });
+
+  it('names people by their name, else their email, else their id', async () => {
+    await open();
+    await openFilters();
+    expect(within(screen.getByTestId('filter-assignee-u1')).getByText('Asha')).toBeOnTheScreen();
+    expect(
+      within(screen.getByTestId('filter-assignee-u2')).getByText('ravi@duncit.com'),
+    ).toBeOnTheScreen();
+    expect(within(screen.getByTestId('filter-assignee-u3')).getByText('u3')).toBeOnTheScreen();
+  });
+
+  it('shows every applied filter as a chip to take off, one by one or all at once', async () => {
+    await open();
+    expect(screen.queryByTestId('lead-filter-chips')).toBeNull();
+    await openFilters();
+    fireEvent.press(screen.getByTestId('filter-status-Won'));
+    fireEvent.press(screen.getByTestId('filter-status-New'));
+    fireEvent.press(screen.getByTestId('filter-assignee-u2'));
+    fireEvent.press(screen.getByTestId('filter-super-category-sc1'));
+    fireEvent.press(screen.getByTestId('filter-verification-COMPLETE'));
+    fireEvent.press(screen.getByTestId('filter-sort-quality_score'));
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    await waitFor(() => expect(lastVars()?.query.filters).toHaveLength(4), WAIT);
+    const chips = within(screen.getByTestId('lead-filter-chips'));
+    expect(chips.getByText('Verification: Verification complete')).toBeOnTheScreen();
+    expect(chips.getByText('Status: Won, New')).toBeOnTheScreen();
+    expect(chips.getByText('Super Category: Sports')).toBeOnTheScreen();
+    expect(chips.getByText('Assigned To: ravi@duncit.com')).toBeOnTheScreen();
+
+    fireEvent.press(screen.getByLabelText('Status: Won, New. Clear'));
+    await waitFor(
+      () =>
+        expect(lastVars()?.query.filters.map((f: { field: string }) => f.field)).toEqual([
+          'quality_verification',
+          'super_category_id',
+          'assigned_to',
+        ]),
+      WAIT,
+    );
+    expect(screen.queryByTestId('lead-filter-chip-status')).toBeNull();
+    expect(screen.getByLabelText('Filters (3)')).toBeOnTheScreen();
+
+    // Clear all takes the filters off; the order the person picked stays.
+    fireEvent.press(screen.getByTestId('lead-filter-chips-clear'));
+    await waitFor(() => expect(lastVars()?.query.filters).toEqual([]), WAIT);
+    expect(lastVars()?.query.sort_by).toBe('quality_score');
+    expect(screen.queryByTestId('lead-filter-chips')).toBeNull();
+  });
+
+  it('takes a score by any comparison, decimals included, and one end of a range', async () => {
+    await open();
+    await openFilters();
+    expect(screen.getByTestId('filter-score')).toHaveProp('keyboardType', 'decimal-pad');
+    expect(screen.getByTestId('filter-score-op-eq')).toHaveProp('aria-checked', true);
+    expect(screen.queryByTestId('filter-score-to')).toBeNull();
+    fireEvent.press(screen.getByTestId('filter-score-op-lte'));
+    fireEvent.changeText(screen.getByTestId('filter-score'), '49.5');
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    await waitFor(
+      () =>
+        expect(lastVars()?.query.filters).toEqual([
+          { field: 'quality_score', op: 'lte', value: '49.5' },
+        ]),
+      WAIT,
+    );
+    expect(screen.getByText('Quality Score ≤ 49.5')).toBeOnTheScreen();
+    await openFilters();
+    fireEvent.press(screen.getByTestId('filter-score-op-between'));
+    fireEvent.changeText(screen.getByTestId('filter-score-to'), '80');
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    await waitFor(
+      () =>
+        expect(lastVars()?.query.filters).toEqual([
+          { field: 'quality_score', op: 'between', values: ['49.5', '80'] },
+        ]),
+      WAIT,
+    );
+    expect(screen.getByText('Quality Score: 49.5 – 80')).toBeOnTheScreen();
+  });
+
+  it('refuses a score off the scale or a range the wrong way round, and takes whole-day date ranges', async () => {
+    await open();
+    await openFilters();
+    fireEvent.changeText(screen.getByTestId('filter-score'), '120');
     await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
     expect(screen.getByText('Enter a score from 0 to 100')).toBeOnTheScreen();
-    fireEvent.changeText(screen.getByTestId('filter-score-min'), '80');
-    fireEvent.changeText(screen.getByTestId('filter-score-max'), '40');
+    fireEvent.press(screen.getByTestId('filter-score-op-between'));
+    fireEvent.changeText(screen.getByTestId('filter-score'), '80');
+    fireEvent.changeText(screen.getByTestId('filter-score-to'), '40');
     await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
     expect(screen.getByText('The first value cannot be after the second')).toBeOnTheScreen();
-    fireEvent.changeText(screen.getByTestId('filter-score-max'), '');
+    fireEvent.changeText(screen.getByTestId('filter-score-to'), '');
     pickDate(new Date(2026, 10, 30, 15, 0));
     await act(async () => fireEvent.press(screen.getByTestId('filter-followUpFrom')));
     pickDate(new Date(2026, 11, 2, 9, 0));
@@ -212,6 +329,7 @@ describe('LeadListScreen › Nearby leads', () => {
     fireEvent.press(screen.getByTestId('nearby-view'));
     expect(screen.getByText('Within 10.5 km of Bandra, Mumbai')).toBeOnTheScreen();
     expect(screen.getByTestId('lead-list-distance-h1')).toHaveTextContent('1.2 km · Area centre');
+    expect(screen.getByText('Measured from its area centre, so approximate')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('nearby-clear'));
     await waitFor(
       () =>
@@ -220,6 +338,80 @@ describe('LeadListScreen › Nearby leads', () => {
     );
     // Back to every lead: the nearby chip is gone.
     expect(screen.queryByTestId('nearby-chip')).toBeNull();
+  });
+
+  it('starts the list fresh when a search goes on or off, and keeps it while the search changes', async () => {
+    const search = async () => {
+      fireEvent.press(await screen.findByTestId('nearby-city-Pune', {}, WAIT));
+      await act(async () => fireEvent.press(screen.getByTestId('nearby-find')));
+      await screen.findByTestId('nearby-result', {}, WAIT);
+      fireEvent.press(screen.getByTestId('nearby-view'));
+    };
+    await open();
+    fireEvent.changeText(screen.getByTestId('lead-list-search'), 'runners');
+    await openFilters();
+    fireEvent.press(screen.getByTestId('filter-status-Won'));
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    await waitFor(() => expect(lastVars()?.query.search).toBe('runners'), WAIT);
+    openTool('nearby');
+    fireEvent.press(screen.getByTestId('nearby-source-place'));
+    await search();
+    expect(lastVars()?.query).toMatchObject({ search: null, filters: [], sort_by: 'distance_km' });
+    expect(screen.getByTestId('lead-list-search').props.value).toBe('');
+
+    // Distance takes any comparison while the search is on, and stays when its radius changes.
+    await openFilters();
+    expect(screen.getByTestId('filter-distance')).toHaveProp('keyboardType', 'decimal-pad');
+    fireEvent.changeText(screen.getByTestId('filter-distance'), '0');
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    expect(screen.getByText('Enter a distance above 0 km')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('filter-distance-op-gte'));
+    fireEvent.changeText(screen.getByTestId('filter-distance'), '1.5');
+    await act(async () => fireEvent.press(screen.getByTestId('filter-apply')));
+    const distance = { field: 'distance_km', op: 'gte', value: '1.5' };
+    await waitFor(() => expect(lastVars()?.query.filters).toEqual([distance]), WAIT);
+    fireEvent.press(screen.getByTestId('nearby-change-open'));
+    fireEvent.press(await screen.findByTestId('nearby-radius-10', {}, WAIT));
+    await act(async () => fireEvent.press(screen.getByTestId('nearby-find')));
+    await waitFor(() => expect(lastVars()?.near).toMatchObject({ radius_km: 10 }), WAIT);
+    expect(lastVars()?.query.filters).toEqual([distance]);
+
+    fireEvent.press(screen.getByTestId('nearby-sheet-close'));
+    fireEvent.changeText(screen.getByTestId('lead-list-search'), 'club');
+    fireEvent.press(screen.getByTestId('nearby-clear'));
+    await waitFor(() => expect(lastVars()?.near).toBeNull(), WAIT);
+    expect(lastVars()?.query).toMatchObject({
+      search: null,
+      filters: [],
+      sort_by: 'next_follow_up_date',
+    });
+  });
+
+  it('takes a position from the last minute, and gives up on a new one after 15 seconds', async () => {
+    (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ granted: true });
+    (Location.getLastKnownPositionAsync as jest.Mock).mockResolvedValueOnce({
+      coords: { latitude: 19.1, longitude: 72.9 },
+    });
+    await open();
+    openTool('nearby');
+    await act(async () => fireEvent.press(screen.getByTestId('nearby-find')));
+    await waitFor(() => expect(lastVars()?.near).toMatchObject({ lat: 19.1, lng: 72.9 }), WAIT);
+    expect(Location.getLastKnownPositionAsync).toHaveBeenCalledWith({ maxAge: 60_000 });
+    expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+
+    (Location.getCurrentPositionAsync as jest.Mock).mockReturnValueOnce(new Promise(() => {}));
+    fireEvent.press(await screen.findByTestId('nearby-change', {}, WAIT));
+    const timers = jest.spyOn(global, 'setTimeout');
+    await act(async () => fireEvent.press(screen.getByTestId('nearby-find')));
+    const giveUp = timers.mock.calls.find(([, wait]) => wait === 15_000)?.[0];
+    timers.mockRestore();
+    expect(screen.getByTestId('nearby-scanning')).toHaveTextContent('Getting your location…');
+    await act(async () => giveUp?.());
+    expect(
+      within(screen.getByTestId('nearby-error')).getByText(
+        'Your location could not be found. Try again, or pick a city or area instead.',
+      ),
+    ).toBeOnTheScreen();
   });
 
   it('searches around the phone once location is allowed, and says why when it is not', async () => {

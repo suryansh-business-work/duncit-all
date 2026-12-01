@@ -57,6 +57,7 @@ export function assetIdsInSpec(spec: ReelSpec): string[] {
   if (spec.music?.asset_id) ids.add(spec.music.asset_id);
   if (spec.voiceover?.asset_id) ids.add(spec.voiceover.asset_id);
   if (spec.brand.watermark_asset_id) ids.add(spec.brand.watermark_asset_id);
+  if (spec.end_card?.logo_asset_id) ids.add(spec.end_card.logo_asset_id);
   return [...ids];
 }
 

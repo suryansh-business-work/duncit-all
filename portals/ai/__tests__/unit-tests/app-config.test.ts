@@ -24,14 +24,17 @@ describe('Duncit AI app config', () => {
     expect(appConfig.loginImage).toContain('pexels.com');
   });
 
-  it('lists Dashboard and six groups, in that order', () => {
+  it('lists Dashboard and seven groups, in that order', () => {
     expect(appConfig.nav.map((n) => n.label)).toEqual([
       'Dashboard',
+      'Usage & Limits',
       'AI Library',
       'AI Features',
       'OpenAI',
       'AI Monitoring',
       'Ask Duncit',
+      'Ask Duncit Logs',
+      'Ask Duncit Access',
       'Automation',
     ]);
   });
@@ -53,6 +56,13 @@ describe('Duncit AI app config', () => {
     expect(leaves.map((n) => n.to)).toEqual(['/']);
     expect(groups.every((n) => n.to === undefined)).toBe(true);
     expect(groups.flatMap((n) => n.children!.map((c) => c.to))).toEqual([
+      '/limits',
+      '/limits/people',
+      '/limits/apps',
+      '/limits/history',
+      '/limits/subscriptions',
+      '/limits/requests',
+      '/limits/settings',
       '/library/dashboard',
       '/library',
       '/ai-features/dashboard',
@@ -62,17 +72,20 @@ describe('Duncit AI app config', () => {
       '/monitoring',
       '/monitoring/settings',
       '/ask-duncit',
-      '/ask-duncit/live',
-      '/ask-duncit/logs',
-      '/ask-duncit/out-of-context',
-      '/ask-duncit/violations',
-      '/ask-duncit/tools',
+      '/ask-duncit/context',
       '/ask-duncit/knowledge',
-      '/ask-duncit/models',
       '/ask-duncit/prompts',
+      '/ask-duncit/models',
       '/ask-duncit/feedback',
       '/ask-duncit/cost',
       '/ask-duncit/flags',
+      '/ask-duncit/logs',
+      '/ask-duncit/live',
+      '/ask-duncit/out-of-context',
+      '/ask-duncit/violations',
+      '/ask-duncit/users',
+      '/ask-duncit/tools',
+      '/ask-duncit/guard',
       '/ask-duncit/control-center',
       '/automation/whatsapp',
       '/automation/email',
@@ -86,8 +99,8 @@ describe('Duncit AI app config', () => {
     expect(entries.some((n) => n.labelKey === 'shell.nav.welcome')).toBe(false);
   });
 
-  it('gives AI Library and AI Features each a Dashboard and their own list, right after the home Dashboard', () => {
-    const [, library, features] = appConfig.nav;
+  it('gives AI Library and AI Features each a Dashboard and their own list, after the home Dashboard and the limits', () => {
+    const [, , library, features] = appConfig.nav;
     expect(library).toMatchObject({ label: 'AI Library', labelKey: 'shell.nav.aiLibrary', icon: 'library' });
     expect(library.children?.map((c) => [c.labelKey, c.to])).toEqual([
       ['shell.nav.dashboard', '/library/dashboard'],

@@ -8,6 +8,7 @@ import {
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
+  AI_LIMITS_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
@@ -64,6 +65,8 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...POD_TIMELINE_BUNDLE,
   ...GRIEVANCE_BUNDLE,
   ...HEALTH_APPEAL_BUNDLE,
+  // aiLimits.*: the AI usage screen and the "limit reached" dialog, as mWeb shows them.
+  ...AI_LIMITS_BUNDLE,
   ...ASK_DUNCIT_BUNDLE,
   ...MAIL_PREFERENCE_BUNDLE,
   // The Club Admin's pod detail screen renders the SAME sections

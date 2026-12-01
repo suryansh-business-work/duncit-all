@@ -207,6 +207,12 @@ describe('a channel’s last look', () => {
     expect(rows).toHaveTextContent('TextPods are live');
     // Nothing is sent one at a time here, so there is no time it takes.
     expect(screen.queryByText('Time to send')).not.toBeInTheDocument();
+    expect(screen.queryByText('Added by hand')).not.toBeInTheDocument();
+  });
+
+  it('says how many of them were added by hand', async () => {
+    renderForm({ initial: complete, campaignId: 'c1' }, [audienceCheckMock({ ...some, forced: 3 })], { step: 'review' });
+    await waitFor(() => expect(screen.getByTestId('review-estimates')).toHaveTextContent('912People who get it88Left out3Added by hand'), SLOW);
   });
 
   it('says how long it takes at the pace the settings allow', async () => {

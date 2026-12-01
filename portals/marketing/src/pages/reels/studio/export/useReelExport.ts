@@ -4,8 +4,8 @@ import { logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { downloadBlob, parseApiError } from '@duncit/utils';
 import { frameOf } from '../../composition/aspect';
-import { ReelComposition } from '../../composition/ReelComposition';
-import { reelDurationInFrames, sceneTimings } from '../../composition/timing';
+import { MarketingVideoComposition } from '../../composition/MarketingVideoComposition';
+import { videoDurationInFrames } from '../../composition/timing';
 import { exportDefaults, toRenderOptions, type ReelRenderOptions } from '../../../../forms/reel-export';
 import { useRemotionLicenseKey } from '../../license';
 import type { ReelExportRecord } from '../../export.queries';
@@ -100,7 +100,7 @@ export function useReelExport(project: ReelProject) {
   const start = useCallback(async (chosen?: ReelRenderOptions) => {
     const { spec, assets, name } = project;
     const frame = frameOf(spec);
-    const durationInFrames = reelDurationInFrames(sceneTimings(spec));
+    const durationInFrames = videoDurationInFrames(spec);
     const options = chosen ?? toRenderOptions(exportDefaults(durationInFrames / spec.fps), spec.fps, durationInFrames);
     lastOptions.current = chosen;
     const controller = new AbortController();
@@ -135,7 +135,7 @@ export function useReelExport(project: ReelProject) {
       const result = await renderMediaOnWeb({
         composition: {
           id: 'reel',
-          component: ReelComposition,
+          component: MarketingVideoComposition,
           width: frame.width,
           height: frame.height,
           fps: spec.fps,

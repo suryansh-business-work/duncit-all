@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FlatList, KeyboardAvoidingView, View } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
@@ -7,6 +8,8 @@ import { FilterChips } from '@/components/mobile/FilterChips';
 import { useKeyboardOffset } from '@/components/mobile/useKeyboardOffset';
 import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
+import { messageAccount } from '@/features/wa/accounts';
+import { useWaAccountList } from '@/features/wa/useWaAccountList';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { useWaChat, type WaChatScope } from '@/features/wa/useWaChat';
 import { WaMessageForm, type WaMessageValues } from '@/forms/wa-message';
@@ -15,6 +18,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { TabAlert } from '@/screens/lead/tabs/TabAlert';
 import { gqlRequest } from '@/services/graphql.client';
 import { haptics } from '@/services/haptics';
+import { WaAccountSelect } from '../WaAccountSelect';
+import { WaConnectHelp } from '../WaConnectHelp';
 import { WaBubble } from './WaBubble';
 
 const SCOPE = 'crm-app/WaChat';
@@ -36,6 +41,8 @@ export function WaChat({ phone, name, leadId, blockedReason, initialText }: Read
   const { frameRef, offset, onLayout } = useKeyboardOffset();
   const chat = useWaChat(phone);
   const { run, busy, error } = useWaAction('WaChat');
+  const accounts = useWaAccountList();
+  const [accountId, setAccountId] = useState<string | null>(null);
   const direct = chat.scope === 'DIRECT';
 
   const send = (values: WaMessageValues) =>
@@ -43,6 +50,7 @@ export function WaChat({ phone, name, leadId, blockedReason, initialText }: Read
       const { waSendMessage } = await gqlRequest(CrmAppWaSendMessageDocument, {
         input: {
           phone,
+          ...(accountId ? { account_id: accountId } : {}),
           kind: values.kind,
           text: values.text || null,
           media_url: values.media_url || null,
@@ -101,7 +109,15 @@ export function WaChat({ phone, name, leadId, blockedReason, initialText }: Read
           accessibilityLabel={t('crmWaGen.chat.title', { vars: { name } })}
           onEndReached={chat.loadOlder}
           onEndReachedThreshold={0.3}
-          renderItem={({ item }) => <WaBubble message={item} name={name} />}
+          renderItem={({ item }) => (
+            <WaBubble
+              message={item}
+              name={name}
+              account={messageAccount(item.account_phone, accounts)}
+            />
+          )}
+          // Scrolls with the messages, so it never squeezes them on a small phone.
+          ListHeaderComponent={<WaConnectHelp accounts={accounts} />}
           ListEmptyComponent={
             <StateView
               loading={chat.loading}
@@ -139,14 +155,24 @@ export function WaChat({ phone, name, leadId, blockedReason, initialText }: Read
             </TabAlert>
           ) : null}
           {direct ? (
-            <WaMessageForm
-              disabled={Boolean(blockedReason)}
-              sending={busy === 'send'}
-              error={error}
-              leadId={leadId}
-              initialText={initialText}
-              onSubmit={send}
-            />
+            <>
+              <WaAccountSelect
+                label={t('crmWaGen.accounts.sendFrom')}
+                accounts={accounts}
+                value={accountId}
+                anyLabel={t('crmWaGen.accounts.sendFromAuto')}
+                onChange={setAccountId}
+                testID="wa-chat-from"
+              />
+              <WaMessageForm
+                disabled={Boolean(blockedReason)}
+                sending={busy === 'send'}
+                error={error}
+                leadId={leadId}
+                initialText={initialText}
+                onSubmit={send}
+              />
+            </>
           ) : (
             <Text color="$muted" fontSize="$2">
               {t('crmWaGen.chat.groupsHint')}

@@ -1,5 +1,11 @@
 import { Schema, model, type InferSchemaType } from 'mongoose';
 import {
+  SOCIAL_COMMENT_ACTIONS,
+  SOCIAL_COMMENT_AUTOMATION_REASONS,
+  SOCIAL_COMMENT_AUTOMATION_STATES,
+  SOCIAL_COMMENT_REMOVALS,
+} from './social.comment.types';
+import {
   SOCIAL_ACCOUNT_STATUSES,
   SOCIAL_AI_STATUSES,
   SOCIAL_INBOX_STATUSES,
@@ -136,6 +142,27 @@ const replySchema = new Schema(
   { _id: false }
 );
 
+/** What the automation did with a comment, or why it left it alone (social.comment.automation.ts); null until it looked. */
+const commentAutomationSchema = new Schema(
+  {
+    action: { type: String, enum: SOCIAL_COMMENT_ACTIONS, required: true },
+    state: { type: String, enum: SOCIAL_COMMENT_AUTOMATION_STATES, required: true },
+    reason: { type: String, enum: SOCIAL_COMMENT_AUTOMATION_REASONS, required: true },
+    /** The reply it wrote; '' for a delete, or before it is written. */
+    text: { type: String, default: '' },
+    error: { type: String, default: '' },
+    /** The run waiting in Approvals; '' when none does. */
+    run_id: { type: String, default: '' },
+    decided_at: { type: Date, required: true },
+    /** When a scheduled action goes. */
+    due_at: { type: Date, default: null },
+    /** When it was picked up, so one a crash cut short is not left RUNNING. */
+    started_at: { type: Date, default: null },
+    finished_at: { type: Date, default: null },
+  },
+  { _id: false }
+);
+
 /**
  * A comment, with the AI's read of it and whether a marketer has dealt with it.
  * The AI fields are written once, when the comment is analysed — a later sync
@@ -173,10 +200,21 @@ const commentSchema = new Schema(
     reply_lock_at: { type: Date, default: null },
     // Meta allows one private reply (a DM to the commenter) per comment: when it went, or was claimed.
     private_reply_at: { type: Date, default: null },
+    // Taken down on the network: when, how the network does it, and by whom. Our copy stays as the record.
+    removed_at: { type: Date, default: null },
+    removed_how: { type: String, enum: [...SOCIAL_COMMENT_REMOVALS, null], default: null },
+    removed_by_user_id: { type: String, default: '' },
+    removed_by_name: { type: String, default: '' },
+    automation: { type: commentAutomationSchema, default: null },
   },
   { timestamps }
 );
 commentSchema.index({ account_id: 1, external_id: 1 }, { unique: true });
+// The bell reads what people wrote lately, on whichever account (alerts/alert.sources.ts).
+commentSchema.index({ created_at: -1 });
+// The automation's own clock: what is due, and how much an account did in the last day.
+commentSchema.index({ 'automation.state': 1, 'automation.due_at': 1 }, { partialFilterExpression: { 'automation.state': { $exists: true } } });
+commentSchema.index({ account_id: 1, 'automation.decided_at': -1 }, { partialFilterExpression: { 'automation.decided_at': { $exists: true } } });
 
 export type SocialAccountDoc = InferSchemaType<typeof accountSchema> & { _id: any };
 export type SocialPostDoc = InferSchemaType<typeof postSchema> & { _id: any };

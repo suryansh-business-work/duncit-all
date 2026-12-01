@@ -6,8 +6,8 @@
 import { GraphQLError } from 'graphql';
 import { SocialApiError } from '../../../../social/providers/http';
 import { SOCIAL_METRICS, type MetricGap, type Reading } from '../../insights/insight.types';
-import { allowed, blank, gapOf, inTurn, metricsOf, missing, numberIn, orGap, put, whole } from '../../insights/reading';
-import { unexplained } from '../fakeNetwork';
+import { allowed, blank, gapOf, inTurn, lookEach, metricsOf, missing, numberIn, orGap, put, whole } from '../../insights/reading';
+import { post, unexplained } from '../fakeNetwork';
 
 const meta = (code: number, message = 'refused', subcode?: number, status = 400) => new SocialApiError('Facebook', status, message, code === 190, { code, subcode });
 const plain = (status: number, message: string) => new SocialApiError('YouTube', status, message, status === 401);
@@ -150,5 +150,21 @@ describe('inTurn', () => {
 
   it('says the same of everything that is missing for one reason', () => {
     expect(missing(['views', 'likes'], 'DISCONNECTED')).toEqual({ figures: {}, gaps: { views: 'DISCONNECTED', likes: 'DISCONNECTED' } });
+  });
+});
+
+describe('lookEach', () => {
+  const posts = ['a', 'b', 'c'].map((id) => post(id));
+
+  it('asks about each, and one in a bad moment does not stop the rest', async () => {
+    const refusals: Readonly<Record<string, SocialApiError>> = { a: meta(100, 'Unsupported get request', 33), b: meta(2) };
+    const ask = jest.fn((id: string) => (refusals[id] ? Promise.reject(refusals[id]) : Promise.resolve()));
+    expect([...(await lookEach(posts, ask))]).toEqual([['a', 'GONE'], ['b', 'UNKNOWN'], ['c', 'THERE']]);
+  });
+
+  it.each([['it is asked too often', meta(17)], ['the access is over', meta(190)]])('stops asking once %s, and knows of no other', async (_what, error) => {
+    const ask = jest.fn(() => Promise.reject(error));
+    expect([...(await lookEach(posts, ask)).values()]).toEqual(['UNKNOWN', 'UNKNOWN', 'UNKNOWN']);
+    expect(ask).toHaveBeenCalledTimes(1);
   });
 });

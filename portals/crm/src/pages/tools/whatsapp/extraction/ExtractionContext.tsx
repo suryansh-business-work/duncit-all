@@ -18,8 +18,11 @@ interface ExtractionCtx {
   starting: boolean;
   open: boolean;
   setOpen: (v: boolean) => void;
-  /** Pull contacts and groups; `readMessages` reads each group's recent messages too, which is slower. */
-  start: (readMessages?: boolean) => Promise<void>;
+  /**
+   * Pull contacts and groups; `readMessages` reads each group's recent messages too, which is slower.
+   * `accountId` reads one account; null every connected one.
+   */
+  start: (readMessages?: boolean, accountId?: string | null) => Promise<void>;
   cancel: () => Promise<void>;
   /** What to do when a job finishes, e.g. read the tables again; undefined when the page leaves. */
   setOnDone: (cb: (() => void) | undefined) => void;
@@ -63,11 +66,11 @@ export function ExtractionProvider({ children }: Readonly<{ children: React.Reac
   }, [job, lastDone, onDone]);
 
   const start = useCallback(
-    async (readMessages = false) => {
+    async (readMessages = false, accountId: string | null = null) => {
       setOpen(true);
       setStarting(true);
       try {
-        await startMut({ variables: { input: { read_messages: readMessages } } });
+        await startMut({ variables: { input: { read_messages: readMessages, ...(accountId ? { account_id: accountId } : {}) } } });
       } catch (error) {
         logs.portal.crm.error('ExtractionProvider', 'start', { error });
         notifyError(parseApiError(error, t('crmWaGen.extract.startFailed')));

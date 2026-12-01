@@ -1,10 +1,12 @@
 /**
- * The per-website Google Analytics tag, against a real database: what Tech
- * sees for every website, what a website is told to load (public), what a save
- * accepts and refuses, and who may change it.
+ * The per-website Google Analytics tag, against a real database: what the
+ * Analytics console sees for every website, what a website is told to load
+ * (public), what a save accepts and refuses, who may change it, and whether its
+ * insights can be read.
  */
 import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
+import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { GoogleAnalyticsSiteModel, TRACKED_WEBSITES } from '../../googleAnalytics.model';
 import { googleAnalyticsResolvers } from '../../googleAnalytics.resolver';
 import { googleAnalyticsService as service } from '../../googleAnalytics.service';
@@ -66,13 +68,49 @@ describe('remove', () => {
   });
 });
 
+describe('connection', () => {
+  const saveKey = (service_account_json: string) =>
+    EnvEntryModel.create({ name: 'GA', category: 'GOOGLE_ANALYTICS', config: { service_account_json }, is_default: true, is_active: true });
+
+  it('is not configured without a key, and links to where the key goes', async () => {
+    await expect(service.connection('PRODUCTION')).resolves.toEqual({
+      configured: false,
+      client_email: null,
+      problem: null,
+      setup_url: expect.stringMatching(/^https:\/\/.+\/\?section=GOOGLE_ANALYTICS$/),
+    });
+  });
+
+  it('names the account to share each property with, and never the key', async () => {
+    await saveKey(JSON.stringify({ client_email: 'ga@x.test', private_key: 'the-private-key' }));
+    const connection = await service.connection('PRODUCTION');
+    expect(connection).toMatchObject({ configured: true, client_email: 'ga@x.test', problem: null });
+    expect(JSON.stringify(connection)).not.toContain('the-private-key');
+  });
+
+  it('says why a saved key cannot be used', async () => {
+    await saveKey('not json');
+    await expect(service.connection('PRODUCTION')).resolves.toMatchObject({ configured: false, problem: expect.stringContaining('not valid JSON') });
+  });
+});
+
 describe('the resolvers', () => {
-  it('serve the tag publicly and everything else to Tech only', async () => {
+  it.each(['ANALYTICS_MANAGER', 'TECH_MANAGER', 'SUPER_ADMIN'])('serve %s the tags, their editing and the connection', async (role) => {
+    const staff = makeContext({ id: new Types.ObjectId().toString(), roles: [role] });
+    await M.saveGoogleAnalyticsSite({}, { input: { site: 'ADS', measurement_id: 'G-ADS1234567', enabled: true } }, staff);
+    expect(await Q.googleAnalyticsSites({}, {}, staff)).toHaveLength(TRACKED_WEBSITES.length);
+    await expect(Q.googleAnalyticsConnection({}, {}, staff)).resolves.toMatchObject({ configured: false });
+    await expect(M.deleteGoogleAnalyticsSite({}, { site: 'ADS' }, staff)).resolves.toBe(true);
+  });
+
+  it('serve the tag publicly and everything else to Analytics and Tech staff only', async () => {
     await M.saveGoogleAnalyticsSite({}, { input: { site: 'STATUS', measurement_id: 'G-STAT123456', enabled: true } }, tech);
     await expect(Q.googleAnalyticsTag({}, { site: 'STATUS' })).resolves.toBe('G-STAT123456');
     expect((await Q.googleAnalyticsSites({}, {}, tech)).find((r: { site: string }) => r.site === 'STATUS').measurement_id).toBe('G-STAT123456');
     await expect(M.deleteGoogleAnalyticsSite({}, { site: 'STATUS' }, tech)).resolves.toBe(true);
     expect(() => Q.googleAnalyticsSites({}, {}, outsider)).toThrow();
+    expect(() => Q.googleAnalyticsConnection({}, {}, outsider)).toThrow();
+    expect(() => Q.googleAnalyticsConnection({}, {}, makeContext(null))).toThrow();
     expect(() => M.saveGoogleAnalyticsSite({}, { input: { site: 'STATUS', measurement_id: 'G-STAT123456', enabled: true } }, outsider)).toThrow();
     expect(() => M.deleteGoogleAnalyticsSite({}, { site: 'STATUS' }, makeContext(null))).toThrow();
   });

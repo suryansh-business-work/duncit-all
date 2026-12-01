@@ -2,10 +2,12 @@ import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
 import { aisensyWallet, campaignUsage, type AisensyWallet, type RateCategory } from '@modules/platform/aisensy/aisensy.insights';
 import { isProjectApiConfigured, listCampaigns } from '@modules/platform/aisensy/aisensy.project';
+import { dailyLimitView, isOverDailyLimit, type DailyLimitView } from '@modules/platform/whatsapp/messagingLimit';
 import { WaCampaignModel } from '../../waCampaign.model';
 import { getWaPricing, ratePerMessage } from '../../waPricing.model';
 import { campaignSettings } from '../campaignSettings.service';
 import { DAY_MS } from '../campaign.types';
+import { reportedLimit, type LimitSource } from './whatsapp.limit';
 
 /**
  * What WhatsApp costs: what is left in the AiSensy wallet, what a campaign is
@@ -14,7 +16,13 @@ import { DAY_MS } from '../campaign.types';
  * over what it sent.
  */
 
-export interface WalletView extends AisensyWallet {
+/** The wallet and number as AiSensy has them, with the limit of whoever knows it best. */
+interface WalletReading extends AisensyWallet, DailyLimitView {
+  /** Who named the tier. */
+  tier_source: LimitSource;
+}
+
+export interface WalletView extends WalletReading {
   configured: boolean;
   /** At or below the amount Campaign Settings warns at. */
   low: boolean;
@@ -24,11 +32,12 @@ export interface WalletView extends AisensyWallet {
   error: string;
 }
 
-const EMPTY: AisensyWallet = {
+const EMPTY: WalletReading = {
   balance: 0,
   currency: 'INR',
   tier: '',
-  daily_limit: null,
+  ...dailyLimitView(''),
+  tier_source: '',
   quality: '',
   status: '',
   plan: '',
@@ -41,15 +50,17 @@ const EMPTY: AisensyWallet = {
 
 /** Asked on every keystroke of a campaign's form, so read at most once a minute. */
 const KEEP_MS = 60_000;
-let kept: { at: number; wallet: AisensyWallet } | null = null;
+let kept: { at: number; wallet: WalletReading } | null = null;
 
 export const forgetWallet = (): void => {
   kept = null;
 };
 
-async function readWallet(fresh: boolean): Promise<AisensyWallet> {
+async function readWallet(fresh: boolean): Promise<WalletReading> {
   if (!fresh && kept && Date.now() - kept.at < KEEP_MS) return kept.wallet;
-  const wallet = await aisensyWallet();
+  const read = await aisensyWallet();
+  const { raw, source } = await reportedLimit(read.tier);
+  const wallet = { ...read, tier: raw, tier_source: source, ...dailyLimitView(raw) };
   kept = { at: Date.now(), wallet };
   return wallet;
 }
@@ -107,7 +118,7 @@ export async function estimateCost(messages: number, category: string, fresh = f
     wallet,
     enough: readable ? wallet.balance >= total : null,
     balance_after: readable ? money(wallet.balance - total) : null,
-    over_daily_limit: wallet.daily_limit !== null && messages > wallet.daily_limit,
+    over_daily_limit: isOverDailyLimit(wallet.tier, messages),
   };
 }
 

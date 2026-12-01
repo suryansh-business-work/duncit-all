@@ -161,6 +161,7 @@ describe('getRunColumns', () => {
       { value: 'ORCHESTRATOR', label: 'Orchestrator' },
       { value: 'CAMPAIGN', label: 'Campaign' },
       { value: 'POD_PROMO', label: 'Pod promotion' },
+      { value: 'COMPETITOR', label: 'Competitors' },
       { value: 'OTHER', label: 'Other' },
     ]);
     expect(optionsOf(columns[2])?.map((option) => option.label)).toEqual([

@@ -79,7 +79,15 @@ async function seedNotifications() {
     { scope: 'BROADCAST', delivered_count: 5, failed_count: 0, created_at: DAY2 },
     { scope: 'BROADCAST', delivered_count: 50, created_at: BEFORE },
   ]);
-  await CommunicationLogModel.collection.insertMany([{ created_at: DAY1 }, { created_at: DAY2 }, { created_at: BEFORE }]);
+  await CommunicationLogModel.collection.insertMany([
+    // Written before calls had a direction.
+    { type: 'EMAIL', created_at: DAY1 },
+    { type: 'CALL', direction: 'OUTBOUND', metadata: { mode: 'DEVICE' }, created_at: DAY2 },
+    { type: 'EMAIL', direction: 'OUTBOUND', created_at: BEFORE },
+    // A lead calling in, and the line a campaign email leaves on the lead.
+    { type: 'CALL', direction: 'INBOUND', created_at: DAY1 },
+    { type: 'EMAIL', direction: 'OUTBOUND', metadata: { campaign_id: 'c-diwali' }, created_at: DAY2 },
+  ]);
 }
 
 beforeEach(async () => {

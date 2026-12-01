@@ -67,7 +67,6 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:myMeeting',
       'QUERY:mySurveyResponse',
       'QUERY:myVenueHealth',
-      'QUERY:myVenuePricingInclusion',
       'QUERY:officialStatuses',
       'QUERY:pexelsSearch',
       'QUERY:podChallenge',
@@ -84,7 +83,6 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicSomethingForYou',
       'QUERY:smartIncentiveSettings',
       'QUERY:suggestedTicketPrices',
-      'QUERY:venuePricingInclusionDefaults',
       'QUERY:videoCompressionJob',
       'MUTATION:answerPodChallengeQuiz',
       'MUTATION:buzzPodChallenge',
@@ -112,7 +110,6 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:setAllMyMailPreferences',
       'MUTATION:setAllMyWhatsappPreferences',
       'MUTATION:setMyMailPreference',
-      'MUTATION:setMyVenuePricingInclusion',
       'MUTATION:setMyWhatsappPreference',
       'MUTATION:setPodChallengeItem',
       'MUTATION:setPodChallengeRoster',
@@ -174,6 +171,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:leadSurvey',
       'QUERY:socialChatHistory',
       'QUERY:socialChatHistoryThread',
+      // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
+      'QUERY:myAiUsage',
+      'MUTATION:requestMoreAiUsage',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
       'QUERY:locations',
       'MUTATION:getImagekitAuth',
@@ -224,10 +224,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'hosts',
-    // A host’s deductions and pods.
+    // A host’s deductions, venue-offer pricing and pods.
     new Set([
       'QUERY:podsTable',
       'MUTATION:setHostDeductions',
+      'MUTATION:setHostPricingInclusion',
     ]),
   ],
   [
@@ -249,6 +250,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:intelConversation',
       'QUERY:intelConversationCounts',
       'QUERY:intelConversations',
+      'QUERY:intelDatabaseCollectionsTable',
+      'QUERY:intelDatabaseIndexes',
+      'QUERY:intelDatabaseInfo',
       'QUERY:intelEntryOptions',
       'QUERY:intelGithubBranches',
       'QUERY:intelGithubRepos',
@@ -263,6 +267,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:intelMongoCollections',
       'QUERY:intelSettings',
       'QUERY:intelSlackChannels',
+      'QUERY:intelSyncProgress',
       'QUERY:intelSyncRuns',
       'QUERY:intelUsage',
       // What Settings offers as models: the ones Tech switched on.
@@ -489,20 +494,33 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'tech',
-    // Environment > OpenAI > Models, account deletion and Google Analytics sites.
+    // Environment > OpenAI > Models and account deletion.
     new Set([
+      // Speech Intelligence's own screens; its transcripts are filed under AI.
+      'MUTATION:analyzeConversation',
+      'MUTATION:cancelTranscription',
+      'MUTATION:deleteTranscript',
+      'MUTATION:retryTranscription',
+      'MUTATION:transcribeAudio',
+      'MUTATION:transcribeVideo',
+      'MUTATION:updateTranscript',
+      'QUERY:exportTranscript',
+      'QUERY:getTranscript',
+      'QUERY:listTranscriptionJobs',
+      'QUERY:speechAvailability',
+      'QUERY:speechUsage',
       'QUERY:accountDeletionRequest',
       'QUERY:accountDeletionRequestsTable',
       'QUERY:accountDeletionSettings',
-      'QUERY:googleAnalyticsSites',
+      // App Web Simulator › Access Management and the vault: who to give access to.
+      'QUERY:coworkers',
+      'QUERY:publicRoles',
       'QUERY:openAiModelCatalog',
       'QUERY:openAiModelOptions',
       'QUERY:openAiModelsTable',
-      'MUTATION:deleteGoogleAnalyticsSite',
       'MUTATION:purgeAccountCompletely',
       'MUTATION:purgeAccountTrace',
       'MUTATION:rejectAccountDeletionRequest',
-      'MUTATION:saveGoogleAnalyticsSite',
       'MUTATION:setOpenAiDefaultModel',
       'MUTATION:setOpenAiModelEffort',
       'MUTATION:setOpenAiModelEnabled',
@@ -546,6 +564,7 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
       ['a gift card’s code is the card’s value', ['MUTATION:redeemGiftCard', 'MUTATION:redeemPhysicalGiftCard', 'QUERY:giftCardByCode']],
       ['identity documents are the person’s to send', ['MUTATION:submitAddressVerification', 'MUTATION:submitVerification']],
       ['leaving Duncit is asked for in the app', ['MUTATION:submitAccountDeletionRequest']],
+      ['asking the admins for more AI usage is the person’s own choice', ['MUTATION:requestMoreAiUsage']],
       [
         'the assistant’s own chat with the member',
         [

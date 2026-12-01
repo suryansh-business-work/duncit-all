@@ -25,7 +25,7 @@ import {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const USERS = consoleLink('admin', '/users');
-const PODS = consoleLink('admin', '/pods');
+const PODS = consoleLink('pods', '/pods');
 
 const DAYS_TO_BOOK: Band[] = [
   { key: 'fun_same_day', min: 0 },

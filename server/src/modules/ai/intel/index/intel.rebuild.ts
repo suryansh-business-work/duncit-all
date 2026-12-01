@@ -6,12 +6,14 @@ import { IntelMediaModel } from '../media/intelMedia.model';
 import { intelSettingsService } from '../settings/intelSettings.service';
 import { scheduleMediaIndex, scheduleSync } from '../sync/intelSync.queue';
 import { IntelDocumentModel } from './intelDocument.model';
+import { rebuildSharedIndexes } from './intel.shared';
 import { collectionOf, qdrant } from './qdrant.client';
 
 /**
  * Rebuilds an index scope from scratch: the collection is dropped and created
  * with the current embedding dimensions, the registry is reset, and every
- * connector writing to that scope (and, for SHARED, every file) is re-synced.
+ * connector writing to that scope (and, for SHARED, every file and every built-in
+ * source) is re-synced.
  * Needed after changing the embedding model or dimensions.
  */
 export async function rebuildIndex(actor: IntelActor, scope: IndexScope | null): Promise<number> {
@@ -32,7 +34,7 @@ export async function rebuildIndex(actor: IntelActor, scope: IndexScope | null):
     if (s === 'SHARED') {
       const files = await IntelMediaModel.find({ deleted_at: null, archived: false }, { _id: 1 }).lean();
       for (const f of files) scheduleMediaIndex(String(f._id));
-      queued += files.length;
+      queued += files.length + rebuildSharedIndexes();
     }
   }
   await writeAudit({ type: 'SYNC', action: 'index.rebuild', userId: actor.user.id, level: actor.level, target: scopes.join(', '), detail: `${queued} sync(s)/file(s) queued` });

@@ -12,4 +12,6 @@ export interface AudienceColumnDeps {
    * list, so neither has anything to remove somebody from.
    */
   onRemove?: (row: AudienceRow) => void;
+  /** The members of a saved list, who may have contacts the mapping found. */
+  mapped?: boolean;
 }

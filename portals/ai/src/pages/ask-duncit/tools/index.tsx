@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useApolloClient, useMutation } from '@apollo/client/react';
-import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
+import { Alert, Box, Chip } from '@mui/material';
 import { DuncitTable, useApolloTableFetch, type DuncitColumn } from '@duncit/table';
 import { notifyError } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
@@ -11,7 +11,10 @@ import { SET_ASK_DUNCIT_TOOL_ACCESS } from '../shared/mutations';
 import { ASK_DUNCIT_TOOL_TABLE } from '../shared/queries';
 import type { RoleKey, ToolRow } from '../shared/types';
 import { useCanControl } from '../shared/useCanControl';
+import { standingKey } from '../shared/labels';
+import ToolName from '../shared/ToolName';
 import ToolAccessCell from './ToolAccessCell';
+import ToolSummary from './ToolSummary';
 
 const RISK_COLOR: Record<string, 'default' | 'warning' | 'error'> = { READ: 'default', WRITE: 'warning', DESTRUCTIVE: 'error' };
 const RISK_OPTIONS = ['READ', 'WRITE', 'DESTRUCTIVE'].map((value) => ({ value, label: value }));
@@ -49,16 +52,7 @@ export default function AskDuncitToolsPage() {
         flex: 1,
         minWidth: 280,
         valueGetter: (row) => row.name,
-        cellRenderer: (row) => (
-          <Stack>
-            <Typography variant="body2" noWrap title={row.summary}>
-              {row.title}
-            </Typography>
-            <Typography variant="caption" noWrap sx={{ color: 'text.secondary' }}>
-              {row.name}
-            </Typography>
-          </Stack>
-        ),
+        cellRenderer: (row) => <ToolName tool={row} />,
       },
       { field: 'category', headerName: t('ai.askDuncit.tools.area'), width: 150, type: 'text', valueGetter: (row) => row.category_label },
       {
@@ -69,6 +63,15 @@ export default function AskDuncitToolsPage() {
         options: RISK_OPTIONS,
         valueGetter: (row) => row.risk,
         cellRenderer: (row) => <Chip size="small" color={RISK_COLOR[row.risk] ?? 'default'} label={row.risk} />,
+      },
+      {
+        field: 'standing',
+        type: 'text',
+        headerName: t('ai.askDuncit.tools.why'),
+        width: 170,
+        sortable: false,
+        filterable: false,
+        valueGetter: (row) => t(standingKey(row.standing)),
       },
       { field: 'calls', headerName: t('ai.askDuncit.tools.calls'), width: 100, type: 'number', valueGetter: (row) => row.calls },
       { field: 'failures', headerName: t('ai.askDuncit.tools.failures'), width: 100, type: 'number', valueGetter: (row) => row.failures },
@@ -95,6 +98,7 @@ export default function AskDuncitToolsPage() {
           {t('ai.askDuncit.readOnlyControl')}
         </Alert>
       )}
+      <ToolSummary role={role} />
       <DuncitTable tableId={`ai.askDuncit.tools.${role}`} columns={columns} fetchRows={fetchRows} getRowId={getRowId} refetchRef={refetchRef} defaultSort={{ field: 'calls', dir: 'desc' }} emptyText={t('ai.askDuncit.noData')} />
     </Box>
   );

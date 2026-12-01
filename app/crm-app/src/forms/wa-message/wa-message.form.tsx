@@ -3,6 +3,7 @@ import { useController, useForm, useWatch } from 'react-hook-form';
 import { Spinner, Text, TextArea, XStack, YStack } from 'tamagui';
 
 import { IconButton } from '@/components/mobile/IconButton';
+import { ProgressLine } from '@/components/ProgressLine';
 import { useWaAttach } from '@/features/wa/useWaAttach';
 import { NO_MEDIA, type WaMediaValue } from '@/features/wa/waMedia';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -72,6 +73,7 @@ export function WaMessageForm({
   const off = disabled || sending;
   const limit = kind === 'TEXT' ? WA_FORM_LIMITS.text : WA_FORM_LIMITS.caption;
   const label = kind === 'TEXT' ? t('crmWaGen.compose.message') : t('crmWaGen.compose.caption');
+  const uploading = t('crmWaGen.media.uploading', { vars: { pct: attach.percent } });
   const problem =
     error ??
     attach.problem ??
@@ -96,7 +98,7 @@ export function WaMessageForm({
       <XStack alignItems="flex-end" gap="$1">
         <IconButton
           icon={{ name: 'attach-file' }}
-          label={attach.uploading ? t('crmApp.wa.uploading') : t('crmWaGen.media.attach')}
+          label={attach.uploading ? uploading : t('crmWaGen.media.attach')}
           onPress={attach.choose}
           disabled={off || attach.uploading}
           testID="wa-message-attach"
@@ -137,6 +139,14 @@ export function WaMessageForm({
           />
         )}
       </XStack>
+      {attach.uploading ? (
+        <>
+          <Text color="$muted" fontSize="$1">
+            {uploading}
+          </Text>
+          <ProgressLine value={attach.percent} label={uploading} testID="wa-message-progress" />
+        </>
+      ) : null}
       <Text color="$muted" fontSize="$1" aria-live="polite">
         {t('crmWaGen.compose.count', { vars: { used: field.value.length, limit } })}
       </Text>

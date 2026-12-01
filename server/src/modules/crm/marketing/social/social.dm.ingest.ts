@@ -6,6 +6,7 @@ import { CLOSED_STATUSES, type IgLeadStatus } from '../igLeads/igLead.types';
 import { handleKey } from '../leads/marketingLead.keys';
 import { MarketingLeadModel } from '../leads/marketingLead.model';
 import { outreachInstagramReply } from '../outreach/outreach.inbound';
+import { queueAiReply } from './social.aiReply.queue';
 import { rememberContacts } from './social.chat.contacts';
 import { SocialConversationModel, SocialMessageModel } from './social.conversation.model';
 import { isKeyword, loadSocialSettings, type SocialSettings } from './social.settings';
@@ -149,6 +150,7 @@ export async function recordDm(dm: IncomingDm): Promise<RecordedDm> {
   await touch(conversation.id, dm, settings);
   if (dm.direction === 'IN') {
     const optedOut = await applyKeywords(conversation.id, dm.text, settings);
+    await queueAiReply({ conversation_id: conversation.id, external_id: dm.external_id, sent_at: dm.sent_at, first_message: conversation.created });
     if (settings.link_dms_to_leads) {
       const known = await SocialConversationModel.findById(conversation.id).select('participant.username opted_out').lean();
       const username = known?.participant?.username ?? '';

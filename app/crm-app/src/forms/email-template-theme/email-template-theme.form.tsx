@@ -13,6 +13,7 @@ import {
   type EmailThemeSource,
   type EmailThemeValues,
 } from './email-template-theme.types';
+import type { EmailFont } from './FontField';
 import {
   ThemeColorsSection,
   ThemeDarkSection,
@@ -25,7 +26,7 @@ interface Props {
   initialValues: EmailThemeSource;
   /** The shared design tokens — what "Use Duncit defaults" fills in. */
   defaults: EmailThemeSource;
-  fonts: readonly { key: string; label: string }[];
+  fonts: readonly EmailFont[];
   onSubmit: (values: EmailThemeValues) => Promise<void>;
   /** Every valid change, for the live preview under the form. */
   onPreview: (values: EmailThemeValues) => void;

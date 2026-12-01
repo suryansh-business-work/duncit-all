@@ -3,73 +3,16 @@ import StopCircleOutlinedIcon from '@mui/icons-material/StopCircleOutlined';
 import { Box, LinearProgress, Link, Stack, Tooltip, Typography } from '@mui/material';
 import { DuncitIconButton } from '@duncit/buttons';
 import { StatusChip, type StatusColorMap } from '@duncit/ui';
+import { JOB_FAILED_KEYS, JOB_STATUS_KEYS, JOB_TITLE_KEYS } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
 import { isRunning, jobPercent } from './job-progress';
-import type { BackgroundJob, BackgroundJobKind, BackgroundJobStatus } from './queries';
+import type { BackgroundJob, BackgroundJobStatus } from './queries';
 
 const STATUS_COLORS: StatusColorMap = {
   RUNNING: 'info',
   COMPLETED: 'success',
   FAILED: 'error',
   CANCELLED: 'default',
-};
-
-/** Literal keys per status, so the localization gate can see every one. */
-const CHIP_COPY: Readonly<Record<BackgroundJobStatus, string>> = {
-  RUNNING: 'shell.jobs.statusRunning',
-  COMPLETED: 'shell.jobs.statusCompleted',
-  FAILED: 'shell.jobs.statusFailed',
-  CANCELLED: 'shell.jobs.statusCancelled',
-};
-
-/** What a job is called at each status — a delete counts rows, a translation keys. */
-const TITLE_COPY: Readonly<Record<BackgroundJobKind, Readonly<Record<BackgroundJobStatus, string>>>> = {
-  BULK_DELETE: {
-    RUNNING: 'shell.jobs.deleting',
-    COMPLETED: 'shell.jobs.deleted',
-    FAILED: 'shell.jobs.stopped',
-    CANCELLED: 'shell.jobs.cancelled',
-  },
-  AI_TRANSLATE: {
-    RUNNING: 'shell.jobs.translating',
-    COMPLETED: 'shell.jobs.translated',
-    FAILED: 'shell.jobs.translateStopped',
-    CANCELLED: 'shell.jobs.translateCancelled',
-  },
-  MEDIA_ORGANIZE: {
-    RUNNING: 'shell.jobs.organizing',
-    COMPLETED: 'shell.jobs.organized',
-    FAILED: 'shell.jobs.organizeStopped',
-    CANCELLED: 'shell.jobs.organizeCancelled',
-  },
-  EMAIL_VERIFY: {
-    RUNNING: 'shell.jobs.verifying',
-    COMPLETED: 'shell.jobs.verified',
-    FAILED: 'shell.jobs.verifyStopped',
-    CANCELLED: 'shell.jobs.verifyCancelled',
-  },
-  LEAD_QUALITY_RECALC: {
-    RUNNING: 'shell.jobs.rescoring',
-    COMPLETED: 'shell.jobs.rescored',
-    FAILED: 'shell.jobs.rescoreStopped',
-    CANCELLED: 'shell.jobs.rescoreCancelled',
-  },
-  LEAD_DISCOVERY: {
-    RUNNING: 'shell.jobs.discovering',
-    COMPLETED: 'shell.jobs.discovered',
-    FAILED: 'shell.jobs.discoverStopped',
-    CANCELLED: 'shell.jobs.discoverCancelled',
-  },
-};
-
-/** The line under the bar when some of the work did not land. */
-const FAILED_COPY: Readonly<Record<BackgroundJobKind, string>> = {
-  BULK_DELETE: 'shell.jobs.failedRows',
-  AI_TRANSLATE: 'shell.jobs.unusableKeys',
-  MEDIA_ORGANIZE: 'shell.jobs.unmovedFiles',
-  EMAIL_VERIFY: 'shell.jobs.uncheckedEmails',
-  LEAD_QUALITY_RECALC: 'shell.jobs.unscoredLeads',
-  LEAD_DISCOVERY: 'shell.jobs.refusedFinds',
 };
 
 const BAR_COLOR: Readonly<Record<BackgroundJobStatus, 'info' | 'success' | 'error' | 'inherit'>> = {
@@ -99,14 +42,14 @@ export function JobRow({ job, onCancel, onDismiss }: Readonly<JobRowProps>) {
     <Box sx={{ py: 1.5, borderBottom: 1, borderColor: 'divider' }} data-testid={`background-job-${job.id}`}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="subtitle2">{t(TITLE_COPY[job.kind][job.status], { count })}</Typography>
+          <Typography variant="subtitle2">{t(JOB_TITLE_KEYS[job.kind][job.status], { count })}</Typography>
           {job.label && (
             <Link href={job.url} variant="caption" underline="hover" sx={{ display: 'block' }} noWrap>
               {job.label}
             </Link>
           )}
         </Box>
-        <StatusChip status={job.status} colorMap={STATUS_COLORS} label={t(CHIP_COPY[job.status])} />
+        <StatusChip status={job.status} colorMap={STATUS_COLORS} label={t(JOB_STATUS_KEYS[job.status])} />
         <Tooltip title={actionLabel}>
           <DuncitIconButton
             size="small"
@@ -132,7 +75,7 @@ export function JobRow({ job, onCancel, onDismiss }: Readonly<JobRowProps>) {
       </Typography>
       {job.failed > 0 && (
         <Typography variant="caption" sx={{ color: 'error.main', display: 'block' }}>
-          {t(FAILED_COPY[job.kind], { count: job.failed })}
+          {t(JOB_FAILED_KEYS[job.kind], { count: job.failed })}
         </Typography>
       )}
       {reason && (

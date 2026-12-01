@@ -4,13 +4,13 @@ import { ClampedText } from '../social-accounts-page/SocialCells';
 import { EnumChip } from '../social-accounts-page/monitoring/CommentCells';
 import { SEVERITY_COLORS, SEVERITY_LABEL, enumOptions } from '../social-accounts-page/copy';
 import type { SocialSeverity } from '../social-accounts-page/queries';
-import { accountColumn, assigneeColumn, networkColumn, sentimentColumn, statusColumn } from './inboxColumnKit';
+import { accountColumn, assigneeColumn, automationColumn, networkColumn, sentimentColumn, statusColumn } from './inboxColumnKit';
 import type { InboxAccount, InboxComment } from './queries';
 
 const SEVERITIES: readonly SocialSeverity[] = ['HIGH', 'MEDIUM', 'LOW'];
 
-/** The queue's columns: what was said, where, how it reads, where it stands and who has it. */
-export function getInboxColumns(accounts: readonly InboxAccount[], t: Translate): DuncitColumn<InboxComment>[] {
+/** The queue's columns: what was said, how it reads and what came of it, where, where it stands and who has it; `actions` ends the row. */
+export function getInboxColumns(accounts: readonly InboxAccount[], t: Translate, actions: DuncitColumn<InboxComment>): DuncitColumn<InboxComment>[] {
   return [
     {
       field: 'text',
@@ -23,6 +23,8 @@ export function getInboxColumns(accounts: readonly InboxAccount[], t: Translate)
       cellRenderer: (row) => <ClampedText text={row.text} secondary={row.post_text} />,
       valueGetter: (row) => row.text,
     },
+    sentimentColumn<InboxComment>(t),
+    automationColumn<InboxComment>(t),
     networkColumn<InboxComment>(t),
     accountColumn<InboxComment>(accounts, t),
     {
@@ -34,7 +36,6 @@ export function getInboxColumns(accounts: readonly InboxAccount[], t: Translate)
       filterable: false,
       valueGetter: (row) => row.author_name || row.author_handle || t('marketing.inbox.unknownAuthor'),
     },
-    sentimentColumn<InboxComment>(t),
     {
       field: 'ai_severity',
       headerName: t('marketing.inbox.colSeverity'),
@@ -47,5 +48,6 @@ export function getInboxColumns(accounts: readonly InboxAccount[], t: Translate)
     statusColumn<InboxComment>(t),
     assigneeColumn<InboxComment>(t),
     dateColumn<InboxComment>({ field: 'published_at', headerName: t('marketing.inbox.colTime'), hide: false, width: 170 }),
+    actions,
   ];
 }

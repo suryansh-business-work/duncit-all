@@ -10,6 +10,7 @@ import {
   EMAIL_THEME_FIELD_COPY,
   type EmailThemeValues,
 } from './email-template-theme.types';
+import { FontField, type EmailFont } from './FontField';
 import { StepperField } from './StepperField';
 
 type SectionProps = Readonly<{ control: Control<EmailThemeValues> }>;
@@ -42,31 +43,28 @@ export function ThemeColorsSection({ control }: SectionProps) {
   );
 }
 
-/** Heading and body fonts and the body text size. */
+/** Heading and body fonts (each in its own face where the phone has it) and the body text size. */
 export function ThemeTypographySection({
   control,
   fonts,
 }: Readonly<{
   control: Control<EmailThemeValues>;
-  fonts: readonly { key: string; label: string }[];
+  fonts: readonly EmailFont[];
 }>) {
   const { t } = useTranslation();
-  const options = fonts.map((font) => ({ value: font.key, label: font.label }));
   return (
     <YStack gap="$3">
-      <ChoiceField
+      <FontField
         control={control}
         name="heading_font"
         label={t(EMAIL_THEME_FIELD_COPY.heading_font.labelKey)}
-        options={options}
-        testID="theme-heading_font"
+        fonts={fonts}
       />
-      <ChoiceField
+      <FontField
         control={control}
         name="body_font"
         label={t(EMAIL_THEME_FIELD_COPY.body_font.labelKey)}
-        options={options}
-        testID="theme-body_font"
+        fonts={fonts}
       />
       <StepperField
         control={control}

@@ -26,7 +26,7 @@ import {
 
 const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 const HOURS = Array.from({ length: 24 }, (_unused, hour) => String(hour));
-const FORMATS = ['PHYSICAL_PAID', 'VIRTUAL_PAID', 'VIRTUAL_FREE'] as const;
+const FORMATS = ['PHYSICAL_PAID', 'PHYSICAL_FREE', 'VIRTUAL_PAID', 'VIRTUAL_FREE'] as const;
 const SOURCES = ['DIRECT', 'REFERRAL', 'PAID', 'FREE', 'HOST_ADD'] as const;
 const METHODS = [...ATTENDANCE_METHODS, 'UNRECORDED'] as const;
 

@@ -31,6 +31,7 @@ export function QualificationFields() {
           name="min_qualification_score"
           label={t('crm.leadQualitySettings.minScore')}
           hint={t('crm.leadQualitySettings.minScoreHint')}
+          keyboardType="decimal-pad"
           testID="lead-quality-min-score"
         />
       )}

@@ -11,7 +11,7 @@
     "dev:staging": "cross-env VITE_GRAPHQL_URL=https://staging.server.duncit.com/graphql vite",
     "dev:local:main": "cross-env VITE_GRAPHQL_URL=http://localhost:2001/graphql vite",
     "dev:local:staging": "cross-env VITE_GRAPHQL_URL=http://localhost:2001/graphql vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node ../../packages/gpu-bridge/scripts/pack.mjs dist/gpu-bridge",
     "preview": "vite preview",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",

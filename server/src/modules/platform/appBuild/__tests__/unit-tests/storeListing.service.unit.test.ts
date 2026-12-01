@@ -8,6 +8,7 @@ import {
   requirePlayListing,
   updateStoreListing,
 } from '../../storeListing.service';
+import { openDemoPassword, sealDemoPassword } from '../../storeListing.secret';
 import { StoreListingModel } from '../../storeListing.model';
 import { ascToken } from '../../appStoreConnect.gateway';
 import { listCategories } from '../../ascListing.gateway';
@@ -33,6 +34,14 @@ function fakeDoc(over: Record<string, unknown> = {}) {
   return doc as any;
 }
 const withDoc = (doc: unknown) => (StoreListingModel.findOneAndUpdate as jest.Mock).mockResolvedValue(doc);
+const vaultKeys = process.env.SIMULATOR_VAULT_KEYS;
+beforeAll(() => {
+  process.env.SIMULATOR_VAULT_KEYS = Buffer.alloc(32, 7).toString('base64');
+});
+afterAll(() => {
+  if (vaultKeys === undefined) delete process.env.SIMULATOR_VAULT_KEYS;
+  else process.env.SIMULATOR_VAULT_KEYS = vaultKeys;
+});
 beforeEach(() => (StoreListingModel.find as jest.Mock).mockResolvedValue([]));
 const rejection = (code = 'BAD_USER_INPUT') => ({ extensions: { code } });
 
@@ -166,6 +175,44 @@ describe('updateStoreListing: urls, lists and plain fields', () => {
     await updateStoreListing({ demo_account_required: 0 }, 'a');
     expect(doc.demo_account_required).toBe(false);
   });
+
+  it('seals the reviewer password, and keeps it when a save sends it blank', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await updateStoreListing({ demo_account_name: 'rev', demo_account_password: ' s3cret ' }, 'a');
+    const sealed = doc.demo_account_password as string;
+    expect(sealed).not.toContain('s3cret');
+    expect(openDemoPassword(sealed)).toBe('s3cret');
+    await updateStoreListing({ demo_account_name: 'rev', demo_account_password: '' }, 'a');
+    expect(doc.demo_account_password).toBe(sealed);
+    await updateStoreListing({ name: 'Duncit' }, 'a');
+    expect(doc.demo_account_password).toBe(sealed);
+  });
+
+  it('removes the password with the account it belongs to', async () => {
+    const doc = fakeDoc({ demo_account_password: sealDemoPassword('s3cret') });
+    withDoc(doc);
+    await updateStoreListing({ demo_account_name: '', demo_account_password: '' }, 'a');
+    expect(doc.demo_account_password).toBe('');
+  });
+
+  it('seals a password saved in the clear the next time its listing is saved', async () => {
+    const doc = fakeDoc({ demo_account_name: 'rev', demo_account_password: 'plain-pw' });
+    withDoc(doc);
+    await updateStoreListing({ name: 'Duncit' }, 'a');
+    expect(doc.demo_account_password).not.toBe('plain-pw');
+    expect(openDemoPassword(doc.demo_account_password as string)).toBe('plain-pw');
+  });
+
+  it('hands a push the password of a listing not saved since passwords were sealed', () => {
+    expect(openDemoPassword('plain-pw')).toBe('plain-pw');
+    expect(openDemoPassword('')).toBe('');
+  });
+
+  it('refuses a sealed password that was altered rather than sending it to Apple', () => {
+    const sealed = sealDemoPassword('s3cret');
+    expect(() => openDemoPassword(`${sealed.slice(0, -4)}AAAA`)).toThrow('could not be opened');
+  });
 });
 
 describe('pubStoreListing', () => {
@@ -182,7 +229,14 @@ describe('pubStoreListing', () => {
     const out = pubStoreListing({
       locale: 'en-GB', iphone_screenshots: ['https://a'], demo_account_password: 'pw', updated_at: new Date('2026-01-02T03:04:05Z'),
     } as never);
-    expect(out).toMatchObject({ locale: 'en-GB', iphone_screenshots: ['https://a'], demo_account_password: 'pw', updated_at: '2026-01-02T03:04:05.000Z' });
+    expect(out).toMatchObject({ locale: 'en-GB', iphone_screenshots: ['https://a'], updated_at: '2026-01-02T03:04:05.000Z' });
+  });
+
+  it('says whether a reviewer password is saved, and never what it is', () => {
+    const saved = pubStoreListing({ demo_account_password: 'reviewer-pw' } as never);
+    expect(saved).toMatchObject({ demo_account_password: '', has_demo_password: true });
+    expect(JSON.stringify(saved)).not.toContain('reviewer-pw');
+    expect(pubStoreListing({ demo_account_password: '' } as never).has_demo_password).toBe(false);
   });
 });
 

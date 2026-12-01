@@ -6,6 +6,8 @@ import { builtinDatabase, builtinDatabaseEntry, builtinEntryOptions, builtinEnvi
 import { entryOptions, resolveEntry } from './intel.credentials';
 import { CONFIG_SCHEMAS, connectorInputSchema } from './intelConnector.schema';
 import type { IIntelConnector } from './intelConnector.model';
+import { chosenCollections, modeOf } from './mongo/mongo.permissions';
+import { protectedReason, protectedText } from './mongo/mongo.protected';
 
 /**
  * A connector's input, validated, with where its credentials come from
@@ -23,10 +25,22 @@ const sendsNewConnection = (input: unknown): boolean => {
   return typeof config === 'object' && config !== null && 'new_connection' in config;
 };
 
+/** A database's collection rule, settled and checked: the mode spelled out, nothing protected, and changes only on chosen collections. */
+function mongoConfig(config: Record<string, unknown>, entryId: string): Record<string, unknown> {
+  const mode = modeOf(config, entryId);
+  if (mode === 'AUTO' && config.access_mode !== 'READ_ONLY') throw invalidInput('config.access_mode: Automatic collections can only be read. Choose collections to allow changes.');
+  for (const name of mode === 'CUSTOM' ? chosenCollections({ config }) : []) {
+    const reason = protectedReason(name);
+    if (reason) throw invalidInput(`config.collections: "${name}" cannot be allowed, because ${protectedText(reason)}.`);
+  }
+  return { ...config, collection_mode: mode };
+}
+
 export async function parseConnectorInput(input: unknown) {
   if (sendsNewConnection(input)) throw invalidInput('config.new_connection: Databases are not added from Intel any more. Duncit’s and Duncit Lite’s production and staging databases are connected automatically; add any other database as a MONGODB entry in Tech › Environment and pick it here.');
   const base = await validate(connectorInputSchema, input);
-  const config = await validate(CONFIG_SCHEMAS[base.kind], base.config);
+  const parsed = await validate(CONFIG_SCHEMAS[base.kind], base.config);
+  const config = base.kind === 'MONGODB' ? mongoConfig(parsed, base.env_entry_id) : parsed;
   if (isBuiltinEntry(base.kind, base.env_entry_id)) {
     const environment = builtinEnvironment(base.kind, base.env_entry_id);
     if (base.kind !== 'MONGODB') return { ...base, environment, config };

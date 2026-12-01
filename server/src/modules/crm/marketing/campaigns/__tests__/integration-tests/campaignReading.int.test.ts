@@ -90,6 +90,7 @@ describe('the table', () => {
       error: null,
       hold_until: null,
       hold_reason: '',
+      deleted_posts: 0,
       stats: {
         total: 10,
         reachable: 8,

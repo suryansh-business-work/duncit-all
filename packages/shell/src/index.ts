@@ -131,6 +131,8 @@ export { useScrollUpHistory, type ScrollUpHistoryOptions } from './hooks/useScro
 export { createSession, SUPER_ROLE, type PortalSession } from './lib/session';
 export { createPortalRuntime, type PortalRuntime } from './lib/portal-runtime';
 export { createApolloClient, apolloErrorLink, type CreateApolloClientOptions } from './lib/apollo';
+// For the calls that are not GraphQL (uploads, voice): they name their console the same way.
+export { APP_HEADER, SURFACE_HEADER } from '@duncit/user-core';
 export { getSafeRedirectPath, redirectPathFromLocation, type RedirectLocation } from './lib/redirect';
 export { parseEnvRoles } from './lib/env-roles';
 // The Google OAuth client id the server resolves from the Tech portal env store.
@@ -150,6 +152,7 @@ export type { PortalLoginAppConfig, PortalLoginPageProps, PortalLoginSession } f
 
 // The shared welcome dashboard + "Your account" card (previously 5 identical portal copies).
 export { AccountSummaryCard, type AccountSummaryUser } from './dashboard/AccountSummaryCard';
+export { DashboardHeading } from './dashboard/DashboardHeading';
 export { WelcomeDashboard, type WelcomeDashboardProps } from './dashboard/WelcomeDashboard';
 
 // Test-only provider so portal tests that used local ColorModeContext shims keep working.
@@ -160,6 +163,7 @@ export { fallbackT, SHELL_FALLBACK, SHELL_FALLBACK_FLAT, type Translate } from '
 // always supplied — a portal importing @duncit/app-settings directly would have
 // to repeat that argument at every call site.
 export { useTranslation } from './i18n/useTranslation';
+export { CHAT_THEME, ChatThemeButton, ChatThemeContext, SAVE_CHAT_THEME, useChatBubble, useChatTheme, type ChatTheme } from './chat-theme';
 // Re-exported so a detail page can name the tab after what it is showing (a
 // ticket's subject, a user's name) without reaching past the shell. The shell
 // already titles every routed page from the breadcrumb; this is the override.

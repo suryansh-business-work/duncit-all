@@ -1,6 +1,11 @@
-import { crmMergeSegment, crmToCallStatus, type CrmCallStatus } from '@duncit/utils';
+import {
+  crmIsTerminalCallStatus,
+  crmMergeSegment,
+  crmToCallStatus,
+  type CrmCallStatus,
+} from '@duncit/utils';
 
-import type { LeadKind } from '@/features/leads/leadKinds';
+import { isLeadKind, type LeadKind } from '@/features/leads/leadKinds';
 
 /** The lead a call-line call is for, as the lead page or the dialer knows it. */
 export interface CallLead {
@@ -37,6 +42,8 @@ export interface CallState {
   status: CrmCallStatus | null;
   /** ISO time the contact picked up. */
   answeredAt: string | null;
+  /** When the call was seen to be over (ms): its clock stops there, wherever it is shown next. */
+  endedAt: number | null;
   muted: boolean;
   onHold: boolean;
   segments: TranscriptLine[];
@@ -51,6 +58,7 @@ export const IDLE_CALL: CallState = {
   logId: null,
   status: null,
   answeredAt: null,
+  endedAt: null,
   muted: false,
   onHold: false,
   segments: [],
@@ -59,15 +67,38 @@ export const IDLE_CALL: CallState = {
   connectionLost: false,
 };
 
+/** True from the first ring until the call is over, however it ends. */
+export const isLiveCall = ({ logId, status }: Pick<CallState, 'logId' | 'status'>): boolean =>
+  !!logId && !!status && !crmIsTerminalCallStatus(status);
+
+/** The same number of the same lead. */
+export const isSameCall = (a: CallLead | null, b: CallLead): boolean =>
+  a?.leadId === b.leadId && a.to === b.to;
+
 /** The agent's live call as `myActiveCrmCall` returns it. */
 export interface ActiveCall {
   id: string;
+  entity_type: string;
   entity_id: string;
+  contact_name?: string | null;
+  contact_value: string;
   status: string;
   answered_at?: string | null;
   muted: boolean;
   on_hold: boolean;
   transcript_segments: TranscriptLine[];
+}
+
+/** Who a live call picked back up is with; null for a kind this app does not know. */
+export function leadOfCall(active: ActiveCall): CallLead | null {
+  if (!isLeadKind(active.entity_type)) return null;
+  return {
+    to: active.contact_value,
+    kind: active.entity_type,
+    leadId: active.entity_id,
+    leadName: active.contact_name || active.contact_value,
+    contactName: active.contact_name || undefined,
+  };
 }
 
 /** A live call picked back up (the app was closed, or the screen reopened), transcript so far included. */
@@ -92,10 +123,12 @@ export function applyStatusCheck(
   state: CallState,
   reconciled: string | null | undefined,
   active: ActiveCall | null | undefined,
+  now: number = Date.now(),
 ): CallState {
   const next: CallState = { ...state, connectionLost: false };
   const ours = active?.id === state.logId ? active : null;
   next.status = crmToCallStatus(reconciled) ?? crmToCallStatus(ours?.status) ?? state.status;
+  if (!isLiveCall(next)) next.endedAt = state.endedAt ?? now;
   if (!ours) return next;
   return {
     ...next,

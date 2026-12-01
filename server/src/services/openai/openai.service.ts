@@ -43,7 +43,7 @@ export const openaiService = {
       temperature: 0.4,
       max_tokens: input.maxTokens ?? 220,
     });
-    if (!res.ok) return { ok: false, message: res.message, disabled: res.code === 'DISABLED' };
+    if (!res.ok) return { ok: false, message: res.message, disabled: res.code === 'DISABLED' || res.code === 'LIMIT_REACHED' };
     return { ok: true, message: 'ok', reply: res.content.trim() };
   },
 };

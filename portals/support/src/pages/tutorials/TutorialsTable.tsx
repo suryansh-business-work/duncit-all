@@ -4,10 +4,11 @@ import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
 import { DuncitTable, actionsColumn, dateColumn, type DuncitColumn, type TableFetch } from '@duncit/table';
 import { formatTutorialDuration } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
+import TutorialRowMenu, { type TutorialRowHandlers } from './TutorialRowMenu';
 import type { TutorialRow } from './queries';
 import type { TopicOption } from './useTutorialTopics';
 
-interface Props {
+interface Props extends TutorialRowHandlers {
   fetchRows: TableFetch<TutorialRow>;
   refetchRef: MutableRefObject<(() => void) | null>;
   topicOptions: TopicOption[];
@@ -44,6 +45,10 @@ export default function TutorialsTable({
   toolbarActions,
   onEdit,
   onDelete,
+  onPreview,
+  onInsights,
+  onCopyLink,
+  onTogglePublished,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const columns = useMemo<DuncitColumn<TutorialRow>[]>(() => {
@@ -105,11 +110,29 @@ export default function TutorialsTable({
       { field: 'view_count', headerName: t('support.tutorials.colViews'), type: 'number', width: 100 },
       { field: 'like_count', headerName: t('support.tutorials.colLikes'), type: 'number', width: 100 },
       { field: 'comment_count', headerName: t('support.tutorials.colComments'), type: 'number', width: 120 },
+      { field: 'share_count', headerName: t('support.tutorials.colShares'), type: 'number', width: 100 },
+      { field: 'save_count', headerName: t('support.tutorials.colSaves'), type: 'number', width: 100 },
+      { field: 'helpful_count', headerName: t('support.tutorials.colHelpful'), type: 'number', width: 110 },
+      { field: 'download_count', headerName: t('support.tutorials.colDownloads'), type: 'number', width: 130 },
       { field: 'sort_order', headerName: t('support.tutorials.colOrder'), type: 'number', width: 90 },
       dateColumn<TutorialRow>({ headerName: t('shell.common.created') }),
-      actionsColumn<TutorialRow>({ headerName: t('shell.common.actions'), onEdit, onDelete }),
+      actionsColumn<TutorialRow>({
+        headerName: t('shell.common.actions'),
+        width: 150,
+        onEdit,
+        onDelete,
+        renderExtra: (row) => (
+          <TutorialRowMenu
+            row={row}
+            onPreview={onPreview}
+            onInsights={onInsights}
+            onCopyLink={onCopyLink}
+            onTogglePublished={onTogglePublished}
+          />
+        ),
+      }),
     ];
-  }, [t, topicOptions, labelOfTopic, onEdit, onDelete]);
+  }, [t, topicOptions, labelOfTopic, onEdit, onDelete, onPreview, onInsights, onCopyLink, onTogglePublished]);
 
   return (
     <DuncitTable<TutorialRow>

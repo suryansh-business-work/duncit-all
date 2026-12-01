@@ -5,6 +5,7 @@ import { PLATFORM_LABEL } from '../copy';
 import type { SocialAccount, SocialPlatform } from '../queries';
 import type { SocialPostMedia, SocialPostType, SocialPublishMode, SocialScheduledPost, SocialScheduledPostInput } from '../publish.queries';
 import { collaboratorsSchema } from '../../../components/collaborators';
+import { labelsSchema } from '../planner/labels';
 import { PUBLISH_RULES, platformProblems } from './publish-rules';
 
 /** A minute of grace, matching the server, so "now-ish" is not refused as the past. */
@@ -29,6 +30,8 @@ export interface SocialPostFormValues {
   captions: Partial<Record<string, string>>;
   /** Posted under the Instagram post or reel once it is out. */
   first_comment: string;
+  /** What the team files it under. */
+  labels: string[];
 }
 
 export const blankSocialPostValues = (initial?: Partial<SocialPostFormValues>): SocialPostFormValues => ({
@@ -42,6 +45,7 @@ export const blankSocialPostValues = (initial?: Partial<SocialPostFormValues>): 
   post_type: 'FEED',
   captions: {},
   first_comment: '',
+  labels: [],
   ...initial,
 });
 
@@ -133,6 +137,7 @@ export const socialPostSchema = (t: Translate, accounts: readonly PostAccount[])
       // A caption field shown but not typed in is registered as undefined: that is "no caption", not an error.
       captions: z.record(z.string(), z.string().optional()),
       first_comment: z.string(),
+      labels: labelsSchema(t),
     })
     .superRefine((values, ctx) => {
       if (!values.text.trim() && values.media.length === 0) {
@@ -146,6 +151,13 @@ export const socialPostSchema = (t: Translate, accounts: readonly PostAccount[])
       addPlatformIssues(values, ctx, t, accounts);
     });
 
+/** Only networks with words of their own; the server keeps the ones the post goes to. */
+export const captionList = (captions: SocialPostFormValues['captions']) =>
+  Object.entries(captions).flatMap(([platform, text]) => {
+    const words = text?.trim();
+    return isPlatform(platform) && words ? [{ platform, text: words }] : [];
+  });
+
 export function toSocialPostInput(values: SocialPostFormValues, ideaId: string | null, reelProjectId: string | null = null): SocialScheduledPostInput {
   return {
     text: values.text,
@@ -158,12 +170,9 @@ export function toSocialPostInput(values: SocialPostFormValues, ideaId: string |
     reel_project_id: reelProjectId,
     collaborators: values.collaborators,
     post_type: values.post_type,
-    // Only networks with words of their own; the server keeps the ones the post goes to.
-    captions: Object.entries(values.captions).flatMap(([platform, text]) => {
-      const words = text?.trim();
-      return isPlatform(platform) && words ? [{ platform, text: words }] : [];
-    }),
+    captions: captionList(values.captions),
     first_comment: values.first_comment.trim(),
+    labels: values.labels,
   };
 }
 

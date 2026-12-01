@@ -5,6 +5,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { DuncitDashboard } from '@duncit/dashboard';
 import { Loader, PageHeader, TopProgressBar } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
+import type { TrackedWebsite } from '@duncit/gql-types';
 import { buildAnalyticsWidgets } from './widgets';
 import { ENTITY_ANALYTICS } from './queries';
 import { initialPeriod, periodVariables, type PeriodState } from './period-state';
@@ -19,6 +20,8 @@ interface Props {
   actions?: ReactNode;
   /** Under the grid, given the period on screen (App Insights' data tables). */
   footer?: (period: PeriodState) => ReactNode;
+  /** The website a page that reports on one at a time is showing (Google Analytics). */
+  site?: TrackedWebsite;
 }
 
 /**
@@ -28,14 +31,16 @@ interface Props {
  * rearrange. Changing the period keeps the last numbers on screen under a
  * progress bar rather than blanking the grid.
  */
-export default function EntityAnalyticsPage({ page, intro, actions, footer }: Readonly<Props>) {
+export default function EntityAnalyticsPage({ page, intro, actions, footer, site }: Readonly<Props>) {
   const { t } = useTranslation();
   const [period, setPeriod] = useState(initialPeriod);
   const { data, previousData, loading, error, refetch } = useQuery(ENTITY_ANALYTICS, {
-    variables: { entity: page.entity, ...periodVariables(period) },
+    variables: { entity: page.entity, ...periodVariables(period), ...(site ? { site } : {}) },
     fetchPolicy: 'cache-and-network',
   });
-  const board = data?.entityAnalytics ?? previousData?.entityAnalytics;
+  const last = data?.entityAnalytics ?? previousData?.entityAnalytics;
+  // One website's numbers never stay on screen under another one's name while it loads.
+  const board = (last?.period.site ?? undefined) === site ? last : undefined;
   const widgets = useMemo(() => (board ? buildAnalyticsWidgets(board, t) : []), [board, t]);
   const retry = () => {
     refetch().catch(() => undefined);

@@ -1,28 +1,32 @@
-import { useCallback, useState } from 'react';
-import { FlatList, ScrollView } from 'react-native';
+import { useMemo } from 'react';
+import { FlatList } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Input, Text, XStack, YStack } from 'tamagui';
-import { CRM_CANDIDATE_STATUS_KEY, CRM_CANDIDATE_STATUS_TONE, crmFormatScore } from '@duncit/utils';
+import { Text, XStack, YStack } from 'tamagui';
 
-import { SURFACE } from '@/components/surface';
 import { DuncitButton } from '@/components/DuncitButton';
-import { SelectChip } from '@/components/mobile/SelectChip';
+import { ListControls, useServerList } from '@/components/list-controls';
 import { StateView } from '@/components/StateView';
-import { ToneChip } from '@/components/ToneChip';
+import { ListToolsButton, useRowTicks } from '@/features/list-tools';
+import type { TableQueryInput } from '@/generated/graphql/graphql';
 import { CrmAppLeadCandidatesDocument } from '@/graphql/leadResearch';
-import { usePagedSearch } from '@/hooks/usePagedSearch';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { gqlRequest } from '@/services/graphql.client';
+import { ApprovalOutcomes } from './ApprovalOutcomes';
+import { candidateColumns, candidateFields } from './candidateFields';
+import { CandidateRow } from './CandidateRow';
+import { DecisionDialogs } from './DecisionDialogs';
+import { QueueBulkBar } from './QueueBulkBar';
+import { QueueStatusChips } from './QueueStatusChips';
+import type { CandidateRowData } from './research.types';
+import { useCandidateActions } from './useCandidateActions';
 
-const STATUSES = ['NEW', 'ADDED', 'REJECTED', 'DUPLICATE'] as const;
-type Row = {
-  id: string;
-  lead_type: string;
-  name: string;
-  city?: string | null;
-  score?: number | null;
-  status: string;
+const SCOPE = 'crm-app/ReviewQueue';
+const NEWEST_FIRST = { field: 'created_at', dir: 'desc' } as const;
+
+const fetchCandidates = async (query: TableQueryInput) => {
+  const { crmLeadCandidatesTable } = await gqlRequest(CrmAppLeadCandidatesDocument, { query });
+  return { rows: crmLeadCandidatesTable.rows, total: crmLeadCandidatesTable.total };
 };
 
 interface Props {
@@ -31,132 +35,111 @@ interface Props {
   onClearJob: () => void;
 }
 
-/** The review queue: every candidate newest first, by status, searchable, narrowed to one discovery if asked. */
+/**
+ * The review queue: every researched candidate with its Quality Score,
+ * searched, filtered and sorted on the server. A row opens the candidate;
+ * ticked rows can be added to the CRM or rejected together.
+ */
 export function ReviewQueue({ jobId, onClearJob }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const [search, setSearch] = useState('');
-  const [status, setStatus] = useState<string | null>(null);
-  const fetchPage = useCallback(
-    async (page: number, pageSize: number) => {
-      const filters = [
-        ...(jobId ? [{ field: 'job_id', op: 'eq' as const, value: jobId }] : []),
-        ...(status ? [{ field: 'status', op: 'eq' as const, value: status }] : []),
-      ];
-      const { crmLeadCandidatesTable } = await gqlRequest(CrmAppLeadCandidatesDocument, {
-        query: {
-          search: search.trim() || null,
-          page,
-          page_size: pageSize,
-          sort_by: 'created_at',
-          sort_dir: 'desc',
-          filters,
-        },
-      });
-      return { rows: crmLeadCandidatesTable.rows, total: crmLeadCandidatesTable.total };
-    },
-    [search, status, jobId],
+  const fields = useMemo(() => candidateFields(t), [t]);
+  const columns = useMemo(() => candidateColumns(t), [t]);
+  const pinned = useMemo(
+    () => (jobId ? [{ field: 'job_id', op: 'eq' as const, value: jobId }] : []),
+    [jobId],
   );
-  const queue = usePagedSearch<Row>(fetchPage, {
-    fallbackError: t('crmApp.common.loadFailed'),
-    scope: 'crm-app/ReviewQueue',
+  const queue = useServerList<CandidateRowData>({
+    id: 'crm-lead-candidates',
+    label: t('crm.leadResearch.tabQueue'),
+    table: 'crmLeadCandidatesTable',
+    fetchRows: fetchCandidates,
+    columns,
+    defaultSort: NEWEST_FIRST,
+    pinned,
+    scope: SCOPE,
   });
-  const dash = t('crmApp.common.dash');
+  const { controls, reload } = queue;
+  const ticks = useRowTicks(queue.viewKey);
+  const actions = useCandidateActions(() => {
+    ticks.clear();
+    reload();
+  });
+  const ticked = queue.rows.filter((row) => ticks.has(row.id));
 
   return (
-    <FlatList
-      data={queue.rows}
-      keyExtractor={(row) => row.id}
-      onEndReached={queue.loadMore}
-      onEndReachedThreshold={0.4}
-      refreshing={false}
-      onRefresh={queue.refresh}
-      contentContainerStyle={{ padding: 16, gap: 8 }}
-      ListHeaderComponent={
-        <YStack gap="$2" marginBottom="$2">
-          {jobId ? (
-            <XStack alignItems="center" gap="$2" testID="job-filter">
-              <Text flex={1} color="$muted">
-                {t('crm.leadResearch.filteredByJob')}
-              </Text>
-              <DuncitButton
-                label={t('crm.leadResearch.showAllCandidates')}
-                onPress={onClearJob}
-                variant="ghost"
-                size="sm"
-                testID="job-filter-clear"
-              />
-            </XStack>
-          ) : null}
-          <Input
-            value={search}
-            onChangeText={setSearch}
-            placeholder={t('crm.leadResearch.queueSearch')}
-            aria-label={t('crm.leadResearch.queueSearch')}
-            placeholderTextColor="$muted"
-            borderColor="$inputBorder"
-            autoCorrect={false}
-            testID="queue-search"
-          />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <XStack gap="$2" role="radiogroup">
-              <SelectChip
-                label={t('crmApp.leads.all')}
-                onPress={() => setStatus(null)}
-                selected={!status}
-                testID="queue-status-all"
-              />
-              {STATUSES.map((s) => (
-                <SelectChip
-                  key={s}
-                  label={t(CRM_CANDIDATE_STATUS_KEY[s] ?? s)}
-                  onPress={() => setStatus(s)}
-                  selected={status === s}
-                  testID={`queue-status-${s}`}
+    <YStack flex={1}>
+      <FlatList
+        data={queue.rows}
+        keyExtractor={(row) => row.id}
+        onEndReached={queue.loadMore}
+        onEndReachedThreshold={0.4}
+        {...queue.pull}
+        contentContainerStyle={{ padding: 16, gap: 8 }}
+        testID="review-queue"
+        ListHeaderComponent={
+          <YStack gap="$2" marginBottom="$2">
+            {jobId ? (
+              <XStack alignItems="center" gap="$2" testID="job-filter">
+                <Text flex={1} color="$muted">
+                  {t('crm.leadResearch.filteredByJob')}
+                </Text>
+                <DuncitButton
+                  label={t('crm.leadResearch.showAllCandidates')}
+                  onPress={onClearJob}
+                  variant="ghost"
+                  size="sm"
+                  testID="job-filter-clear"
                 />
-              ))}
-            </XStack>
-          </ScrollView>
-        </YStack>
-      }
-      renderItem={({ item }) => (
-        <XStack
-          role="button"
-          aria-label={item.name}
-          onPress={() => navigation.navigate('Candidate', { id: item.id })}
-          alignItems="center"
-          gap="$2"
-          {...SURFACE}
-          pressStyle={{ backgroundColor: '$soft' }}
-          testID={`candidate-row-${item.id}`}
-        >
-          <YStack flex={1}>
-            <Text fontWeight="700" numberOfLines={1}>
-              {item.name}
-            </Text>
-            <Text color="$muted" fontSize="$2">
-              {[t(`crmApp.kind.${item.lead_type}`), item.city, crmFormatScore(item.score, dash)]
-                .filter(Boolean)
-                .join(' · ')}
-            </Text>
+              </XStack>
+            ) : null}
+            <ListControls
+              fields={fields}
+              controls={controls}
+              searchPlaceholder={t('crm.leadResearch.queueSearch')}
+              trailing={
+                <ListToolsButton source={queue.source} onChanged={reload} testID="queue-tools" />
+              }
+              testID="queue"
+            />
+            <QueueStatusChips filters={controls.filters} onChange={controls.setFilters} />
+            {actions.rejected === null ? null : (
+              <Text color="$success" role="status" aria-live="polite" testID="queue-rejected">
+                {t('crm.leadResearch.rejectedCount', { count: actions.rejected })}
+              </Text>
+            )}
+            <ApprovalOutcomes results={actions.results} onDismiss={actions.clearResults} />
           </YStack>
-          <ToneChip
-            label={t(CRM_CANDIDATE_STATUS_KEY[item.status] ?? item.status)}
-            tone={CRM_CANDIDATE_STATUS_TONE[item.status] ?? 'default'}
+        }
+        renderItem={({ item }) => (
+          <CandidateRow
+            row={item}
+            ticked={ticks.has(item.id)}
+            onTick={() => ticks.toggle(item.id)}
+            onOpen={() => navigation.navigate('Candidate', { id: item.id })}
           />
-        </XStack>
-      )}
-      ListEmptyComponent={
-        <StateView
-          loading={queue.loading}
-          error={queue.error}
-          empty={t('crm.leadResearch.queueEmpty')}
-          onRetry={queue.refresh}
-        />
-      }
-      ListFooterComponent={
-        queue.rows.length > 0 && queue.loading ? <StateView loading inline /> : null
-      }
-    />
+        )}
+        ListEmptyComponent={
+          <StateView
+            loading={queue.loading}
+            error={queue.error}
+            empty={t('crm.leadResearch.queueEmpty')}
+            onRetry={reload}
+          />
+        }
+        ListFooterComponent={
+          queue.rows.length > 0 ? (
+            <StateView loading={queue.loading} error={queue.error} onRetry={reload} inline />
+          ) : null
+        }
+      />
+      <QueueBulkBar
+        ticks={ticks}
+        loadedIds={queue.rows.map((row) => row.id)}
+        onApprove={() => actions.request('approve', ticked)}
+        onReject={() => actions.request('reject', ticked)}
+      />
+      <DecisionDialogs actions={actions} />
+    </YStack>
   );
 }

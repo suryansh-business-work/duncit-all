@@ -13,6 +13,8 @@ import SiteStructuredData from '@duncit/brand/SiteStructuredData.astro';
 import GoogleAnalytics from '@duncit/brand/GoogleAnalytics.astro';
 import ConsentBanner from '@duncit/brand/ConsentBanner.astro';
 import ScrollReveal from '@duncit/brand/ScrollReveal.astro';
+import SiteExperience from '@duncit/brand/SiteExperience.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import '../styles/global.css';
 
 const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
@@ -65,16 +67,24 @@ const favicon =
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
   <body>
+  <!-- Marketing > Website Campaigns / Website Occasions, above everything else on the page. -->
+  <SiteExperience site="PARTNERS" graphqlUrl={urlConfigs.graphqlUrl} serverUrl={urlConfigs.graphqlUrl.replace('/graphql', '')} app="partners-website" t={t} />
+  <ExperienceSlot name="TOP_BAR" />
+  <ExperienceSlot name="HEADER" />
   <script>
     // Short-link attribution: a duncit.com marketing link may land on this
     // site carrying dl/dlc markers. The shared helper verifies them against
     // the API and records the visit; ordinary traffic costs one no-op call.
     // Only with marketing consent is the click remembered (consent banner).
+    // A campaign preview is staff looking at a draft, not a visit.
+    import { isExperiencePreview } from '@duncit/brand/experience-preview';
     import { startWebShortLinkAttribution } from '@duncit/utils';
     import { urlConfigs } from '../config/url-configs';
-    startWebShortLinkAttribution(urlConfigs.graphqlUrl.replace('/graphql', '')).catch((error) =>
-      console.warn('Attribution did not start', error)
-    );
+    if (!isExperiencePreview()) {
+      startWebShortLinkAttribution(urlConfigs.graphqlUrl.replace('/graphql', '')).catch((error) =>
+        console.warn('Attribution did not start', error)
+      );
+    }
   </script>
     <slot />
     <ScrollReveal />

@@ -5,6 +5,7 @@ import { ToggleField } from '@/components/settings-editors/ToggleField';
 import { SURFACE } from '@/components/surface';
 import { TextField } from '@/components/TextField';
 import type { QualityFormValues } from '@/features/lead-quality-settings/editor';
+import { QUALITY_LIMITS } from '@/generated/lead-quality-rules';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CheckFields } from './CheckFields';
 import { RowControls } from './RowControls';
@@ -48,12 +49,14 @@ export function SubCriterionRow({
             control={control}
             name={`${base}.name`}
             label={t('crm.leadQualitySettings.subName')}
+            maxLength={QUALITY_LIMITS.name}
             testID={`${testID}-name`}
           />
           <TextField
             control={control}
             name={`${base}.points`}
             label={t('crm.leadQualitySettings.points')}
+            keyboardType="decimal-pad"
             testID={`${testID}-points`}
           />
         </YStack>
@@ -79,6 +82,7 @@ export function SubCriterionRow({
         name={`${base}.guidance`}
         label={t('crm.leadQualitySettings.guidance')}
         multiline
+        maxLength={QUALITY_LIMITS.guidance}
         testID={`${testID}-guidance`}
       />
     </YStack>

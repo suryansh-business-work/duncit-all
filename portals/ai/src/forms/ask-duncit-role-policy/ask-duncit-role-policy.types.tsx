@@ -16,6 +16,7 @@ export const buildAskDuncitRolePolicySchema = (t: Translate) => {
     model: z.string().trim().max(80, t('ai.askDuncit.validation.modelMax')),
     max_output_tokens: int(100, 4000),
     allow_write: z.boolean(),
+    app_tools_only: z.boolean(),
     approve_all_writes: z.boolean(),
     messages_per_minute: int(1, 120),
     messages_per_day: int(1, 10_000),

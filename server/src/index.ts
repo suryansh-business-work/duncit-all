@@ -24,11 +24,15 @@ import { seedRateLimitDefaults } from '@modules/platform/rateLimit/rateLimit.see
 import { startRateLimitCleanupScheduler } from '@modules/platform/rateLimit/rateLimit.scheduler';
 import { startRateLimitFlush } from '@modules/platform/rateLimit/rateLimit.enforcer';
 import { rateLimitMiddleware, rateLimitPlugin } from '@modules/platform/rateLimit/rateLimit.guard';
+import { aiLimitPlugin } from '@modules/ai/aiLimits/aiLimits.plugin';
 import { graphqlMonitorPlugin } from '@modules/platform/graphqlMonitor/graphqlMonitor.plugin';
 import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/graphqlMonitor.flusher';
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
 import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/social.scheduler';
+import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
+import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
 import { startMarketingAgentScheduler } from '@modules/crm/marketing/agents/agent.scheduler';
+import { startCompetitorScheduler } from '@modules/crm/marketing/competitors/competitor.scheduler';
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
 import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/analytics.retention';
@@ -78,6 +82,9 @@ import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach
 import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
 import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
+import { buildVideoGenRouter } from '@modules/ai/videoGen/watch.router';
+import { seedVideoProfiles } from '@modules/ai/videoGen/profile.seed';
+import { startVideoGenRetention } from '@modules/ai/videoGen/retention';
 import { buildSocialOAuthRouter } from '@modules/crm/marketing/social/social.router';
 import { buildAppleRelayRouter } from '@modules/access/auth/apple.relay';
 import { buildTruecallerCallbackRouter } from '@modules/access/auth-truecaller/truecaller.web';
@@ -119,7 +126,15 @@ import { buildMcpRouter } from '@microservices/mcp/http/mcp.router';
 import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.session';
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
+import { buildSpeechLiveRouter } from '@modules/ai/speech/live/speech.live.router';
 import { startIntelSync } from '@modules/ai/intel/sync/intelSync.queue';
+import { startWorkflows } from '@modules/ai/workflow/engine/dispatch';
+import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
+import { startSimulator } from '@modules/platform/simulator/simulator.scheduler';
+import { buildSimulatorRouter } from '@modules/platform/simulator/simulator.router';
+import { seedSimulatorRegistry } from '@modules/platform/simulator/registry/simulatorRegistry.seed';
+import { seedReviewWorkspace } from '@modules/crm/crmApp/reviewWorkspace.seed';
+import { attachSimulatorHandlers } from '@modules/platform/simulator/sessions/simulator.socket';
 import { startOpenAiModelSync } from '@modules/ai/openaiModels/openaiModels.sync';
 import { categoryService } from '@modules/pods/category/category.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
@@ -142,6 +157,7 @@ import { buildPayoutWebhookRouter } from '@modules/finance/payout/payout.webhook
 import { buildVenueApiRouter } from '@modules/venues/publicApi/venueApi.router';
 import { buildCampaignTrackingRouter } from '@modules/crm/marketing/tracking.router';
 import { buildShortLinkRouter } from '@modules/crm/marketing/shortLink.router';
+import { buildWebsiteExperienceRouter } from '@modules/crm/marketing/websiteExperience/shared/wx.router';
 import { startNgrokTunnel } from '@config/ngrok';
 import { websiteContentService } from '@modules/content/websiteContent/websiteContent.service';
 import { buildRecordingWebhookRouter } from '@modules/crm/call/recordingWebhook';
@@ -166,6 +182,11 @@ async function bootstrap() {
   // bypasses it per request via the x-no-redis header.
   initRedis();
   await safeSeed('rbac', () => rbacService.seedDefaults());
+  await safeSeed('simulatorRegistry', () => seedSimulatorRegistry());
+  // Sample leads on the review server only; a no-op on every other stack.
+  await safeSeed('reviewWorkspace', async () => {
+    await seedReviewWorkspace();
+  });
   // Fresh databases (e.g. a new staging replica) get the root super admin
   // created on first boot; existing databases no-op.
   await safeSeed('superAdmin', async () => {
@@ -316,6 +337,7 @@ async function bootstrap() {
   // (set by the deploy workflow from app.json) — updates on every push/boot.
   await safeSeed('appVersion', () => settingsService.applyEnvVersion());
   await safeSeed('category', () => categoryService.seedDefaults());
+  await safeSeed('videoGenProfiles', () => seedVideoProfiles());
   await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('policy', () => policyService.seedDefaults());
   // Stamp the signup-acceptance flag onto policies written before it existed,
@@ -758,6 +780,13 @@ async function bootstrap() {
   // Duncit Intel: the connector sync worker (BullMQ intel-sync) and the
   // reconciliation job that keeps every connector fresh. See modules/ai/intel.
   startIntelSync();
+  // Tech portal App Web Simulator: open browsers, recordings and the render queue.
+  startSimulator();
+  // Duncit Workflows: the run queue, schedules, waits and takeovers.
+  startWorkflows();
+
+  // Speech Intelligence: the transcription queue, its sweep and the engine settings.
+  startSpeechWorker();
 
   // OpenAI models: live prices, efforts and shutdown dates, twice a day.
   startOpenAiModelSync();
@@ -787,10 +816,16 @@ async function bootstrap() {
   // profile every few hours — posts, numbers, new comments — and send the new
   // comments through the AI review.
   startSocialAccountsScheduler();
+  startSocialAutomationScheduler();
+  startSocialFollowersScheduler();
 
   // Marketing agents: every fifteen minutes, run the enabled agents whose
   // time has come as one orchestrator run with a child run per agent.
   startMarketingAgentScheduler();
+
+  // Competitors: every fifteen minutes, read the accounts that are due, then at
+  // most one comparison with Duncit and one search of the internet.
+  startCompetitorScheduler();
 
   // Pod promotions: every fifteen minutes, make the carousel, tracking link and
   // scheduled post for each upcoming pod the settings select, and keep waiting
@@ -895,6 +930,7 @@ async function bootstrap() {
   startCheckoutNudgeScheduler();
   // A reminder a few days before a member's coins lapse (Loyalty > Duncit Coin).
   startCoinExpiryReminderScheduler();
+  startVideoGenRetention();
   // Loyalty commission offers: messages still owed to members, and the usage
   // records of pods that settled or were cancelled meanwhile.
   startCommissionOfferScheduler();
@@ -1037,6 +1073,8 @@ async function bootstrap() {
       graphqlMonitorPlugin,
       // Before the cache: a refused request must not be answered from Redis.
       rateLimitPlugin,
+      // Says on the response that an AI limit stopped something, for the app to explain.
+      aiLimitPlugin,
       redisResponseCachePlugin,
     ],
   });
@@ -1101,6 +1139,13 @@ async function bootstrap() {
   // session — the signed token in the path is the credential. See reel.router.ts.
   app.use('/reels', buildReelRouter());
 
+  // Tech portal App Web Simulator: private recordings and videos, by signed link.
+  app.use('/simulator', buildSimulatorRouter());
+
+  // Marketing portal Video Generation: the GPU bridge's calls (its own secret),
+  // and a shared video's file for its watch page (a signed link).
+  app.use('/video-gen', buildVideoGenRouter());
+
   // LinkedIn / Meta / X / Google's OAuth redirect after a marketer connects a
   // social account in the Marketing portal. A browser navigation, like Gmail's.
   app.use('/social', buildSocialOAuthRouter());
@@ -1122,6 +1167,10 @@ async function bootstrap() {
   // Short links. nginx rewrites duncit.com/<code> to /r/<code> here — see
   // deploy/nginx/duncit.com for the apex carve-out this depends on.
   app.use('/r', buildShortLinkRouter());
+
+  // Website Campaigns and Website Occasions: what a page of a website shows now,
+  // a landing page's card, and a signed preview. See wx.router.ts.
+  app.use('/wx', buildWebsiteExperienceRouter());
 
   // Read-only telemetry JSON feeds (Tech portal's "Copy GET API"). No login by
   // design — the key in the query string is the whole gate, so treat a copied
@@ -1153,6 +1202,9 @@ async function bootstrap() {
 
   // Duncit Intel's binary routes: file upload/download, voice, GitHub webhook.
   app.use('/intel', buildIntelRouter());
+
+  // Tech > Speech Intelligence > Live Test: the microphone, in pieces.
+  app.use('/speech', buildSpeechLiveRouter());
 
   // Branded notice at the API root instead of Express's default "Cannot GET /".
   app.get('/', (_req, res) => res.type('html').send(LANDING_HTML));
@@ -1205,6 +1257,7 @@ async function bootstrap() {
   initSocketServer(httpServer);
   attachChatHandlers();
   attachStaffChatHandlers();
+  attachSimulatorHandlers();
   attachBouncerHandlers();
   attachSupportChatHandlers();
   attachVenueChatHandlers();

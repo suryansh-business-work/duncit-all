@@ -10,8 +10,6 @@ export interface FormCheckboxProps<T extends FieldValues> {
   name: Path<T>;
   label: string;
   testID: string;
-  /** Read-only: shows its state, a tap changes nothing. */
-  disabled?: boolean;
 }
 
 /**
@@ -23,7 +21,6 @@ export function FormCheckbox<T extends FieldValues>({
   name,
   label,
   testID,
-  disabled = false,
 }: Readonly<FormCheckboxProps<T>>) {
   const { field, fieldState } = useController({ control, name });
   const { primary, color } = useThemeColors();
@@ -39,14 +36,12 @@ export function FormCheckbox<T extends FieldValues>({
         aria-label={label}
         aria-checked={checked}
         aria-invalid={!!error}
-        aria-disabled={disabled}
         tabIndex={0}
-        onPress={disabled ? undefined : () => field.onChange(!checked)}
+        onPress={() => field.onChange(!checked)}
         alignItems="center"
         gap={10}
         minHeight={44}
-        opacity={disabled ? 0.5 : 1}
-        pressStyle={disabled ? undefined : PRESS_STYLE.control}
+        pressStyle={PRESS_STYLE.control}
       >
         <MaterialIcons
           name={checked ? 'check-box' : 'check-box-outline-blank'}

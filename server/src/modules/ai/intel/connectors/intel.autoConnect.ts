@@ -6,9 +6,9 @@ import { IntelConnectorModel } from './intelConnector.model';
 /**
  * The sources Intel connects by itself — nothing is added in Settings:
  * - Duncit's and Duncit Lite's databases, production and staging, each one
- *   this server can reach (intel.builtin): read-only, and with no collection permitted until an
- *   admin picks them (deny by default: these databases also hold sign-in,
- *   payment and secret data);
+ *   this server can reach (intel.builtin): read-only, every collection except
+ *   the protected ones (mongo.protected: these databases also hold sign-in,
+ *   payment and secret data), and new collections as they appear;
  * - Duncit MCP, this server's own, run in-process: its tools run as each
  *   person with their own permissions, and writes still need approval.
  * Each gets one connector the first time Intel looks. An admin can edit the
@@ -26,7 +26,7 @@ interface AutoConnector {
 export function autoConnectors(): AutoConnector[] {
   const databases = BUILTIN_DATABASES.flatMap((db): AutoConnector[] => {
     if (!builtinDatabaseEntry(db.id)) return [];
-    return [{ kind: 'MONGODB', env_entry_id: db.id, name: db.card, environment: db.environment, config: { database: '', collections: [], access_mode: 'READ_ONLY' } }];
+    return [{ kind: 'MONGODB', env_entry_id: db.id, name: db.card, environment: db.environment, config: { database: '', collection_mode: 'AUTO', collections: [], excluded_collections: [], access_mode: 'READ_ONLY' } }];
   });
   return [...databases, { kind: 'MCP', env_entry_id: DUNCIT_MCP_ENTRY, name: 'Duncit MCP', environment: serverEnvironment(), config: {} }];
 }

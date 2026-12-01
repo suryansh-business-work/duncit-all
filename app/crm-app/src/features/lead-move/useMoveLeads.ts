@@ -1,13 +1,14 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
 import { toMoveLeadsInput, type MoveLeadsSubmit, type MoveLeadType } from '@/forms/move-leads';
 import { CrmAppLeadsToMoveDocument, CrmAppMoveLeadsDocument } from '@/graphql/leadMove';
-import { usePagedSearch } from '@/hooks/usePagedSearch';
+import { PAGE_SIZE, usePagedSearch } from '@/hooks/usePagedSearch';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { haptics } from '@/services/haptics';
 import { errorMessage } from '@/utils/errors';
+import type { MoveSort } from './moveColumns';
 
 export type LeadToMove = ResultOf<
   typeof CrmAppLeadsToMoveDocument
@@ -16,29 +17,38 @@ export type MoveResult = ResultOf<typeof CrmAppMoveLeadsDocument>['moveCrmLeads'
 
 const NONE: ReadonlySet<string> = new Set();
 
-/** The leads of one type to pick from, searched and read page by page, newest first. */
-export function useLeadsToMove(from: MoveLeadType, search: string) {
+/** The leads of one type to pick from, searched, ordered and read page by page. */
+export function useLeadsToMove(from: MoveLeadType, search: string, sort: MoveSort) {
   const { t } = useTranslation();
+  /** The view on screen: what page 1 asks the server for. */
+  const view = useMemo(
+    () => ({
+      entity_type: from,
+      query: {
+        search: search.trim() || null,
+        page: 1,
+        page_size: PAGE_SIZE,
+        sort_by: sort.field,
+        sort_dir: sort.dir,
+      },
+    }),
+    [from, search, sort],
+  );
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
       const { crmLeadsToMove } = await gqlRequest(CrmAppLeadsToMoveDocument, {
-        entity_type: from,
-        query: {
-          search: search.trim() || null,
-          page,
-          page_size: pageSize,
-          sort_by: 'created_at',
-          sort_dir: 'desc',
-        },
+        ...view,
+        query: { ...view.query, page, page_size: pageSize },
       });
       return { rows: crmLeadsToMove.rows, total: crmLeadsToMove.total };
     },
-    [from, search],
+    [view],
   );
-  return usePagedSearch<LeadToMove>(fetchPage, {
+  const list = usePagedSearch<LeadToMove>(fetchPage, {
     fallbackError: t('crmApp.common.loadFailed'),
     scope: 'crm-app/MoveLeads',
   });
+  return { ...list, view, fetchPage };
 }
 
 /**
@@ -60,6 +70,7 @@ export function useMoveLeads() {
       return next;
     });
   }, []);
+  const tickAll = useCallback((ids: readonly string[]) => setTicked(new Set(ids)), []);
   const clear = useCallback(() => setTicked(NONE), []);
   const ask = useCallback((values: MoveLeadsSubmit) => {
     setResult(null);
@@ -90,5 +101,18 @@ export function useMoveLeads() {
     }
   };
 
-  return { ticked, toggle, clear, pending, ask, cancel, move, busy, error, result, closeResult };
+  return {
+    ticked,
+    toggle,
+    tickAll,
+    clear,
+    pending,
+    ask,
+    cancel,
+    move,
+    busy,
+    error,
+    result,
+    closeResult,
+  };
 }

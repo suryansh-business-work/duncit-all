@@ -4,13 +4,15 @@ import { z } from 'zod';
 import { ASK_DUNCIT_ROLE_KEYS, HARD_LIMITS, type AskDuncitRoleKey } from '../askDuncit.constants';
 import { recordAudit, type AuditActor } from '../audit/askDuncitAudit.service';
 import { isSupportedChatModel } from '../llm/askDuncit.providers';
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS, defaultRolePolicy } from './askDuncitSettings.defaults';
+import { DEFAULT_CONTEXT, DEFAULT_FEATURES, DEFAULT_GUARD, DEFAULT_SETTINGS, defaultRolePolicy } from './askDuncitSettings.defaults';
 import { AskDuncitSettingsModel, type IAskDuncitSettings } from './askDuncitSettings.model';
-import type {
-  AskDuncitRolePolicy,
-  AskDuncitRolePolicyInput,
-  AskDuncitSettingsInput,
-  AskDuncitSettingsValue,
+import {
+  FLAGGED_CONTENT_MODES,
+  GUARD_STRICTNESS,
+  type AskDuncitRolePolicy,
+  type AskDuncitRolePolicyInput,
+  type AskDuncitSettingsInput,
+  type AskDuncitSettingsValue,
 } from './askDuncitSettings.types';
 
 /**
@@ -29,6 +31,41 @@ const chatModel = z
 
 /** '' = the Tech portal's default for this kind of model. */
 const plainModel = z.string().trim().max(80);
+
+/** Plain words, not patterns: at least three characters, so no phrase can match every message. */
+const blockedPhrase = z.string().trim().min(3, 'A blocked phrase needs at least 3 characters').max(120);
+
+const guardInput = z
+  .object({
+    strictness: z.enum(GUARD_STRICTNESS),
+    block_escalation: z.boolean(),
+    flagged_content: z.enum(FLAGGED_CONTENT_MODES),
+    block_external_links: z.boolean(),
+    blocked_phrases: z.array(blockedPhrase).max(100),
+    auto_suspend: z.boolean(),
+    suspend_after: z.number().int().min(2).max(50),
+    suspend_window_minutes: z.number().int().min(5).max(1440),
+    suspend_hours: z.number().int().min(1).max(720),
+  })
+  .partial()
+  .strict();
+
+const contextInput = z
+  .object({
+    account_snapshot: z.boolean(),
+    upcoming_bookings: z.boolean(),
+    selected_city: z.boolean(),
+    current_page: z.boolean(),
+    app_guide: z.boolean(),
+    faqs: z.boolean(),
+    custom_blocks: z.boolean(),
+    likely_tools: z.boolean(),
+    likely_tool_count: z.number().int().min(0).max(HARD_LIMITS.maxFoundTools),
+    knowledge_passages: z.number().int().min(0).max(10),
+    max_context_chars: z.number().int().min(2000).max(40_000),
+  })
+  .partial()
+  .strict();
 
 const settingsInput = z
   .object({
@@ -49,6 +86,8 @@ const settingsInput = z
     max_attachment_mb: z.number().min(1).max(HARD_LIMITS.maxAttachmentBytes / (1024 * 1024)),
     low_confidence_threshold: z.number().min(0).max(1),
     features: z.object(Object.fromEntries(Object.keys(DEFAULT_FEATURES).map((k) => [k, z.boolean()]))).partial().strict(),
+    guard: guardInput,
+    context: contextInput,
   })
   .partial()
   .strict();
@@ -74,6 +113,7 @@ const rolePolicyInput = z
     allowed_tools: z.array(toolName).max(500),
     blocked_tools: z.array(toolName).max(500),
     approval_tools: z.array(toolName).max(500),
+    app_tools_only: z.boolean(),
     approve_all_writes: z.boolean(),
     messages_per_minute: z.number().int().min(1).max(120),
     messages_per_day: z.number().int().min(1).max(10_000),
@@ -97,9 +137,12 @@ function rolesOf(doc: IAskDuncitSettings): AskDuncitRolePolicy[] {
   return ASK_DUNCIT_ROLE_KEYS.map((key) => {
     const role = stored.get(key);
     if (!role) return defaultRolePolicy(key);
+    const seed = defaultRolePolicy(key);
     return {
-      ...defaultRolePolicy(key),
+      ...seed,
       ...role,
+      // Added later: a stored role that predates it follows the seed.
+      app_tools_only: role.app_tools_only ?? seed.app_tools_only,
       allowed_categories: [...role.allowed_categories],
       allowed_tools: [...role.allowed_tools],
       blocked_tools: [...role.blocked_tools],
@@ -108,6 +151,10 @@ function rolesOf(doc: IAskDuncitSettings): AskDuncitRolePolicy[] {
     };
   });
 }
+
+/** A stored subdocument as a plain object, without what it does not have. */
+const plainObject = <T extends object>(value: T | null | undefined): Partial<T> =>
+  Object.fromEntries(Object.entries(JSON.parse(JSON.stringify(value ?? {})) as T).filter(([, v]) => v !== null && v !== undefined)) as Partial<T>;
 
 function toValue(doc: IAskDuncitSettings): AskDuncitSettingsValue {
   const pick = <K extends keyof typeof DEFAULT_SETTINGS>(key: K) => doc[key] ?? DEFAULT_SETTINGS[key];
@@ -129,6 +176,8 @@ function toValue(doc: IAskDuncitSettings): AskDuncitSettingsValue {
     max_attachment_mb: pick('max_attachment_mb'),
     low_confidence_threshold: pick('low_confidence_threshold'),
     features: { ...DEFAULT_FEATURES, ...JSON.parse(JSON.stringify(doc.features ?? {})) },
+    guard: { ...DEFAULT_GUARD, ...plainObject(doc.guard) },
+    context: { ...DEFAULT_CONTEXT, ...plainObject(doc.context) },
     roles: rolesOf(doc),
     updated_at: doc.updated_at ? doc.updated_at.toISOString() : null,
     updated_by: doc.updated_by ? String(doc.updated_by) : null,
@@ -172,9 +221,11 @@ export const askDuncitSettingsService = {
     const parsed = settingsInput.safeParse(input);
     if (!parsed.success) throw badInput(parsed.error);
     const before = toValue(await load());
-    const { features, ...rest } = parsed.data;
+    const { features, guard, context, ...rest } = parsed.data;
     const set: Record<string, unknown> = { ...rest, updated_by: actorObjectId(actor) };
-    for (const [key, value] of Object.entries(features ?? {})) set[`features.${key}`] = value;
+    for (const [group, values] of Object.entries({ features, guard, context })) {
+      for (const [key, value] of Object.entries(values ?? {})) set[`${group}.${key}`] = value;
+    }
     const doc = await AskDuncitSettingsModel.findOneAndUpdate({ key: 'default' }, { $set: set }, { new: true })
       .lean<IAskDuncitSettings>()
       .orFail();

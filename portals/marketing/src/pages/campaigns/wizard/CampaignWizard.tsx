@@ -22,6 +22,8 @@ interface Props {
   subtitle: string;
   /** The list this campaign belongs to. */
   backTo: string;
+  /** What the way back to it is called; a list of campaigns unless it says otherwise. */
+  backLabel?: string;
   steps: readonly WizardStep[];
   /** Every step can be opened from the start: a saved campaign has them all. */
   openAll: boolean;
@@ -54,7 +56,7 @@ async function firstMissing(steps: readonly WizardStep[], from = 0): Promise<num
  * opens the next only once this one is complete, and asks before work is lost.
  */
 export default function CampaignWizard(props: Readonly<Props>) {
-  const { title, subtitle, backTo, steps, openAll, dirty, busy, errorMessage, submitLabel, submitIcon, onSubmit, renderSecondary } = props;
+  const { title, subtitle, backTo, backLabel, steps, openAll, dirty, busy, errorMessage, submitLabel, submitIcon, onSubmit, renderSecondary } = props;
   const { t } = useTranslation();
   const keys = useMemo(() => steps.map((step) => step.key), [steps]);
   const { index, reached, go } = useWizardStep(keys, openAll ? steps.length : 1);
@@ -93,7 +95,7 @@ export default function CampaignWizard(props: Readonly<Props>) {
 
   return (
     <Stack spacing={2} data-testid="campaign-wizard">
-      <BackHeader title={title} eyebrow={subtitle} eyebrowWeight={400} onBack={() => leave(backTo)} backAriaLabel={t('marketing.campaigns.backToList')} />
+      <BackHeader title={title} eyebrow={subtitle} eyebrowWeight={400} onBack={() => leave(backTo)} backAriaLabel={backLabel ?? t('marketing.campaigns.backToList')} />
       <Stepper nonLinear activeStep={index} alternativeLabel>
         {steps.map((one, position) => (
           <Step key={one.key} completed={position < reached} disabled={position > reached}>

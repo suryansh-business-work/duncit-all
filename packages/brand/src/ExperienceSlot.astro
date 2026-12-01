@@ -1,0 +1,49 @@
+---
+/**
+ * A place on a page where a campaign or an occasion can go (Marketing > Website
+ * Campaigns / Website Occasions). Empty, it takes no room, has no margin and is
+ * not in the accessibility tree: `display: contents` leaves no box behind.
+ *
+ * `HERO` wraps the site's own opening banner, so the renderer can put a
+ * campaign's in its place and put the site's back untouched:
+ *
+ *   <ExperienceSlot name="HERO"><Hero /></ExperienceSlot>
+ *
+ * The places a website must have are listed on the server (wx.sites.ts).
+ * `class` is only for handing down `--wx-*` properties, since a slot has no box.
+ */
+import type { WxPlacement } from './experience/types';
+
+interface Props {
+  name: WxPlacement;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+---
+
+{
+  name === 'HERO' ? (
+    <div class:list={['wx-slot', className]} data-wx-slot={name}>
+      <div class="wx-slot" data-wx-original>
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <div class:list={['wx-slot', className]} data-wx-slot={name} />
+  )
+}
+
+<style is:global>
+  /* A margin that reaches through the top of the page would move the whole page
+     the moment something is put above it. */
+  body {
+    display: flow-root;
+  }
+  .wx-slot {
+    display: contents;
+  }
+  .wx-slot[hidden] {
+    display: none;
+  }
+</style>

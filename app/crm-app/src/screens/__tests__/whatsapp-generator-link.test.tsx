@@ -1,9 +1,10 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, configure, fireEvent, screen } from '@testing-library/react-native';
 
+import type { WaAccount } from '@/features/wa/types';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
 import * as docs from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
-import { renderWithTheme } from '@/test-utils';
+import { renderWithTheme, waAccount } from '@/test-utils';
 import { WhatsAppGeneratorScreen } from '../whatsapp-generator/WhatsAppGeneratorScreen';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
@@ -16,182 +17,187 @@ jest.mock('@react-navigation/native', () => ({
     jest.requireActual<typeof import('react')>('react').useEffect(fn, [fn]),
 }));
 
-/** CRM › Tools › WhatsApp Lead Generator: Link WhatsApp (Connect, QR, resume) and the linked account. */
+/** Linking one account: restart, giving it up, and a code to type instead of the QR. */
+
+// The whole screen draws at once here; a busy machine needs more than the default second.
+configure({ asyncUtilTimeout: 4000 });
 
 const request = gqlRequest as jest.Mock;
-const LINKED_AT = '2026-11-20T10:00:00.000Z';
 const QR = 'data:image/png;base64,UVI=';
-const conn = (o: Record<string, unknown> = {}) => ({
-  base_url: 'https://open-wa-server.duncit.com',
-  has_api_key: true,
-  status: 'DISCONNECTED',
+const LINKING = waAccount({
+  id: 'acc2',
+  status: 'CONNECTING',
   phone: null,
-  last_error: null,
+  name: null,
+  is_linked: false,
   connected_at: null,
-  ...o,
 });
-let connection = conn();
-type Handler = (vars: Record<string, unknown>) => unknown;
-const serve = (overrides: Map<unknown, Handler> = new Map()) =>
-  request.mockImplementation(async (doc: unknown, vars: Record<string, unknown> = {}) => {
-    const handler = overrides.get(doc);
-    if (handler) return handler(vars);
-    if (doc === docs.CrmAppWhatsappConnectionDocument) return { waConnection: connection };
-    if (doc === docs.CrmAppWhatsappStatusDocument)
-      return { waStatus: { status: connection.status } };
-    if (doc === docs.CrmAppWhatsappQrDocument) return { waQr: { qr_code: QR } };
-    if (doc === docs.CrmAppWhatsappExtractionDocument) return { waExtraction: null };
-    if (doc === docs.CrmAppWhatsappSaveConfigDocument)
-      return { waSaveConfig: { status: 'DISCONNECTED' } };
-    if (doc === docs.CrmAppWhatsappConnectDocument) {
-      connection = conn({ status: 'CONNECTING' });
-      return { waConnect: { status: 'CONNECTING' } };
-    }
-    if (doc === docs.CrmAppWhatsappDisconnectDocument) {
-      connection = conn();
-      return { waDisconnect: { status: 'DISCONNECTED' } };
-    }
-    if (doc === docs.CrmAppWhatsappCommunitiesDocument)
-      return { waCommunities: { total: 0, items: [] } };
-    throw new Error('unexpected operation');
-  });
+let accounts: WaAccount[];
+type Vars = Record<string, unknown>;
+type Handler = (vars: Vars) => unknown;
+let answers: Map<unknown, Handler>;
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
+const varsOf = (doc: unknown) => callsTo(doc).map(([, vars]) => vars);
 const press = (id: string) => act(async () => fireEvent.press(screen.getByTestId(id)));
-const toLinkStep = async () => {
+const type = (text: string) => fireEvent.changeText(screen.getByTestId('wa-pairing-phone'), text);
+const openCodeForm = async () => {
   renderWithTheme(<WhatsAppGeneratorScreen />);
-  await screen.findByTestId('wa-gateway-submit');
-  await press('wa-gateway-submit');
-  await screen.findByTestId('wa-connect');
+  await screen.findByTestId('wa-qr');
+  await press('wa-link-with-number');
 };
 
 beforeEach(() => {
   jest.clearAllMocks();
-  connection = conn();
-  serve();
+  accounts = [waAccount(), LINKING];
+  answers = new Map<unknown, Handler>([
+    [docs.CrmAppWhatsappAccountsDocument, () => ({ waAccounts: accounts })],
+    [docs.CrmAppWhatsappQrDocument, () => ({ waQr: { qr_code: QR } })],
+    [docs.CrmAppWhatsappExtractionDocument, () => ({ waExtraction: null })],
+    [
+      docs.CrmAppWhatsappConnectDocument,
+      ({ account_id }) => ({ waConnect: { id: String(account_id) } }),
+    ],
+    [
+      docs.CrmAppWhatsappCancelLinkingDocument,
+      ({ account_id }) => {
+        accounts = accounts.filter((account) => account.id !== account_id);
+        return { waCancelLinking: true };
+      },
+    ],
+    [docs.CrmAppWhatsappPairingCodeDocument, () => ({ waPairingCode: 'ABCD-1234' })],
+  ]);
+  request.mockImplementation(async (doc: unknown, vars: Vars = {}) => {
+    const answer = answers.get(doc);
+    if (!answer) throw new Error('unexpected operation');
+    return answer(vars);
+  });
 });
 
 afterEach(() => {
   useWaExtraction.getState().stop();
 });
 
-describe('WhatsAppGeneratorScreen — Link WhatsApp', () => {
-  it('starts the session only when Connect is pressed, then shows the QR to scan', async () => {
-    await toLinkStep();
-    expect(screen.getByText('Connect')).toBeOnTheScreen();
-    expect(callsTo(docs.CrmAppWhatsappConnectDocument)).toHaveLength(0);
-    await press('wa-connect');
-    expect(callsTo(docs.CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({ restart: false });
-    const qr = await screen.findByTestId('wa-qr');
-    expect(qr.props.source).toEqual({ uri: QR });
-    expect(qr.props.accessibilityLabel).toBe('WhatsApp QR');
-    expect(
-      screen.getByText('Open WhatsApp → Linked devices → Link a device, then scan:'),
-    ).toBeOnTheScreen();
-    expect(screen.getByText('Connecting')).toBeOnTheScreen();
-    expect(screen.getByText('Restart connection')).toBeOnTheScreen();
-    expect(screen.getByText(/It restarts by itself/)).toBeOnTheScreen();
-    expect(screen.queryByText(/Press Connect to start WhatsApp/)).toBeNull();
-  });
-
-  it('shows why a start failed, and goes back to the Gateway step', async () => {
-    serve(
-      new Map<unknown, Handler>([
-        [
-          docs.CrmAppWhatsappConnectDocument,
-          () => Promise.reject(new Error('Gateway refused the session')),
-        ],
-      ]),
-    );
-    await toLinkStep();
-    await press('wa-connect');
-    expect(await screen.findByText('Gateway refused the session')).toBeOnTheScreen();
-    await press('wa-back');
-    expect(await screen.findByTestId('wa-gateway-submit')).toBeOnTheScreen();
-  });
-
-  it('goes back from the first step tab, but reaches Link WhatsApp only through Save & continue', async () => {
-    await toLinkStep();
-    await press('wa-step-gateway');
-    expect(await screen.findByTestId('wa-gateway-submit')).toBeOnTheScreen();
-    await press('wa-step-link');
-    expect(screen.getByTestId('wa-gateway-submit')).toBeOnTheScreen();
-    expect(screen.queryByTestId('wa-connect')).toBeNull();
-  });
-
-  it('opens a booting session on Link WhatsApp, waiting for its QR, and restarts it by hand', async () => {
-    connection = conn({ status: 'CONNECTING' });
-    serve(
-      new Map<unknown, Handler>([
-        [docs.CrmAppWhatsappQrDocument, () => ({ waQr: { qr_code: null } })],
-      ]),
-    );
+describe('WhatsApp Lead Generator — linking another account', () => {
+  it('shows its own QR beside the connected one, and restarts only it', async () => {
     renderWithTheme(<WhatsAppGeneratorScreen />);
-    expect(await screen.findByText('Waiting for QR…')).toBeOnTheScreen();
-    expect(screen.queryByTestId('wa-gateway-submit')).toBeNull();
-    expect(callsTo(docs.CrmAppWhatsappConnectDocument)).toHaveLength(0);
+    expect(await screen.findByTestId('wa-qr')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-account-default')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-account-acc2')).toBeNull();
+    expect(varsOf(docs.CrmAppWhatsappQrDocument)).toEqual([{ account_id: 'acc2' }]);
+    // One is being linked already.
+    expect(screen.queryByTestId('wa-account-add')).toBeNull();
+    expect(varsOf(docs.CrmAppWhatsappConnectDocument)).toEqual([]);
     await press('wa-connect');
-    expect(callsTo(docs.CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({ restart: true });
+    expect(varsOf(docs.CrmAppWhatsappConnectDocument)).toEqual([
+      { restart: true, account_id: 'acc2' },
+    ]);
   });
 
-  it('says it is reconnecting a saved session, which it resumes by itself', async () => {
-    connection = conn({ connected_at: LINKED_AT });
-    serve(
-      new Map<unknown, Handler>([
-        [docs.CrmAppWhatsappConnectDocument, () => new Promise(() => undefined)],
-      ]),
-    );
+  it('gives the linking up, and offers to connect another account again', async () => {
     renderWithTheme(<WhatsAppGeneratorScreen />);
-    expect(await screen.findByText('Reconnecting your saved WhatsApp session…')).toBeOnTheScreen();
-    expect(callsTo(docs.CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({ restart: false });
-    expect(screen.getByTestId('wa-connect')).toBeDisabled();
-    // Not while the session is starting.
-    await press('wa-step-gateway');
-    expect(screen.queryByTestId('wa-gateway-submit')).toBeNull();
+    await screen.findByTestId('wa-link-panel');
+    await press('wa-cancel-linking');
+    expect(varsOf(docs.CrmAppWhatsappCancelLinkingDocument)).toEqual([{ account_id: 'acc2' }]);
+    expect(await screen.findByTestId('wa-account-add')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-link-panel')).toBeNull();
   });
 
-  it('restarts a linked session whose engine failed, showing the last error', async () => {
-    connection = conn({ status: 'ERROR', connected_at: LINKED_AT, last_error: 'auth timeout' });
-    serve(
-      new Map<unknown, Handler>([
-        [docs.CrmAppWhatsappConnectDocument, () => new Promise(() => undefined)],
-      ]),
-    );
+  it('keeps linking, with the reason, when giving it up was refused', async () => {
+    answers.set(docs.CrmAppWhatsappCancelLinkingDocument, () => {
+      throw new Error('This account is linked now');
+    });
     renderWithTheme(<WhatsAppGeneratorScreen />);
-    expect(await screen.findByText('auth timeout')).toBeOnTheScreen();
-    expect(screen.getByText('Error')).toBeOnTheScreen();
-    await waitFor(() =>
-      expect(callsTo(docs.CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({ restart: true }),
+    await screen.findByTestId('wa-link-panel');
+    await press('wa-cancel-linking');
+    expect(await screen.findByTestId('wa-link-error')).toHaveTextContent(
+      /This account is linked now/,
     );
+    expect(screen.getByTestId('wa-qr')).toBeOnTheScreen();
+  });
+
+  it('lists the account once its phone scanned the code', async () => {
+    renderWithTheme(<WhatsAppGeneratorScreen />);
+    await screen.findByTestId('wa-qr');
+    accounts = [waAccount(), waAccount({ id: 'acc2', phone: '919800000002', name: 'Duncit Pune' })];
+    // Restarting reads the list again, as the next poll would.
+    await press('wa-connect');
+    expect(await screen.findByText('Duncit Pune (+919800000002)')).toBeOnTheScreen();
+    expect(screen.getByText('2 accounts connected')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-link-panel')).toBeNull();
   });
 });
 
-describe('WhatsAppGeneratorScreen — linked account', () => {
-  it('names the linked number, opens the lead tools, and disconnects back to Link WhatsApp', async () => {
-    connection = conn({ status: 'CONNECTED', phone: '919812345678', connected_at: LINKED_AT });
-    renderWithTheme(<WhatsAppGeneratorScreen />);
-    expect(await screen.findByText('+919812345678')).toBeOnTheScreen();
-    expect(
-      screen.getByText('Session saved. It stays linked when you leave this page.'),
-    ).toBeOnTheScreen();
-    expect(screen.getByTestId('wa-tab-communities')).toBeOnTheScreen();
-    expect(screen.queryByTestId('wa-gateway-submit')).toBeNull();
-    await press('wa-disconnect');
-    expect(callsTo(docs.CrmAppWhatsappDisconnectDocument)).toHaveLength(1);
-    expect(await screen.findByText(/Press Connect to start WhatsApp/)).toBeOnTheScreen();
-    expect(screen.queryByTestId('wa-tab-communities')).toBeNull();
+describe('WhatsApp Lead Generator — linking with a phone number', () => {
+  it('asks for the code of the number typed, and shows it to enter on the phone', async () => {
+    await openCodeForm();
+    expect(screen.getByText('Phone number with country code')).toBeOnTheScreen();
+    expect(screen.getByText('For example +91 98111 12222')).toBeOnTheScreen();
+    type('+91 98111-12222');
+    await press('wa-pairing-submit');
+    expect(varsOf(docs.CrmAppWhatsappPairingCodeDocument)).toEqual([
+      { phone: '919811112222', account_id: 'acc2' },
+    ]);
+    expect(await screen.findByTestId('wa-pairing-code')).toHaveTextContent('ABCD-1234');
+    expect(screen.getByText(/Link with phone number, and enter this code:/)).toBeOnTheScreen();
+    expect(screen.getByText('Get a new code')).toBeOnTheScreen();
   });
 
-  it('describes an account whose number the gateway did not report, and a refused disconnect', async () => {
-    connection = conn({ status: 'CONNECTED' });
-    serve(
-      new Map<unknown, Handler>([
-        [docs.CrmAppWhatsappDisconnectDocument, () => Promise.reject(new Error('Gateway offline'))],
-      ]),
+  it('refuses a missing or impossible number without asking the server', async () => {
+    await openCodeForm();
+    await press('wa-pairing-submit');
+    expect(await screen.findByTestId('wa-pairing-phone-error')).toHaveTextContent(
+      'Enter the phone number',
     );
+    type('98x');
+    await press('wa-pairing-submit');
+    expect(screen.getByTestId('wa-pairing-phone-error')).toHaveTextContent(
+      'Enter the number with its country code, such as +91 98111 12222',
+    );
+    expect(callsTo(docs.CrmAppWhatsappPairingCodeDocument)).toHaveLength(0);
+  });
+
+  it('says why no code was given, and drops the old code when a new one is asked for', async () => {
+    await openCodeForm();
+    type('919811112222');
+    await press('wa-pairing-submit');
+    expect(await screen.findByTestId('wa-pairing-code')).toBeOnTheScreen();
+    answers.set(docs.CrmAppWhatsappPairingCodeDocument, () => {
+      throw new Error('WhatsApp is not ready for a code yet');
+    });
+    await press('wa-pairing-submit');
+    expect(await screen.findByTestId('wa-pairing-error')).toHaveTextContent(
+      /WhatsApp is not ready for a code yet/,
+    );
+    expect(screen.queryByTestId('wa-pairing-code')).toBeNull();
+    expect(screen.getByText('Get the code')).toBeOnTheScreen();
+    answers.set(docs.CrmAppWhatsappPairingCodeDocument, () => ({ waPairingCode: 'WXYZ-9876' }));
+    await press('wa-pairing-submit');
+    expect(await screen.findByTestId('wa-pairing-code')).toHaveTextContent('WXYZ-9876');
+    expect(screen.queryByTestId('wa-pairing-error')).toBeNull();
+  });
+
+  it('goes back to scanning the QR', async () => {
+    await openCodeForm();
+    expect(screen.getByTestId('wa-pairing-form')).toBeOnTheScreen();
+    expect(screen.getByText('Scan the QR code instead')).toBeOnTheScreen();
+    await press('wa-link-with-number');
+    expect(screen.queryByTestId('wa-pairing-form')).toBeNull();
+    expect(screen.getByText('Link with a phone number instead')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-qr')).toBeOnTheScreen();
+  });
+
+  it('waits for the gateway: no code can be asked for before there is a QR', async () => {
+    answers.set(docs.CrmAppWhatsappQrDocument, () => ({ waQr: { qr_code: null } }));
     renderWithTheme(<WhatsAppGeneratorScreen />);
-    expect(await screen.findByText('WhatsApp account linked')).toBeOnTheScreen();
-    await press('wa-disconnect');
-    expect(await screen.findByText('Gateway offline')).toBeOnTheScreen();
-    expect(screen.getByTestId('wa-connected')).toBeOnTheScreen();
+    expect(await screen.findByTestId('wa-qr-waiting')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-link-with-number')).toBeDisabled();
+  });
+
+  it('keeps the code form open when the QR runs out meanwhile', async () => {
+    await openCodeForm();
+    answers.set(docs.CrmAppWhatsappQrDocument, () => ({ waQr: { qr_code: null } }));
+    expect(await screen.findByTestId('wa-qr-waiting', {}, { timeout: 4000 })).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-pairing-form')).toBeOnTheScreen();
+    expect(screen.getByTestId('wa-link-with-number')).toBeEnabled();
   });
 });

@@ -4,18 +4,20 @@ import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
 import HistoryIcon from '@mui/icons-material/History';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { useUserData } from '@duncit/user-context';
 import { useBranding } from '../../hooks/useBranding';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { Translate } from '../../i18n/fallback';
 import { LoginActivityTab } from './activity/LoginActivityTab';
+import { AiUsageTab } from './ai-usage/AiUsageTab';
 import { DetailsTab } from './details/DetailsTab';
 import { NotificationsTab } from './notifications/NotificationsTab';
 import { ProfileIdentity } from './ProfileIdentity';
 import { SecurityTab } from './security/SecurityTab';
 
-type ProfileTab = 'profile' | 'security' | 'activity' | 'notifications';
+type ProfileTab = 'profile' | 'security' | 'activity' | 'notifications' | 'ai-usage';
 
 const TAB_ID_PREFIX = 'profile';
 
@@ -31,6 +33,7 @@ function buildTabs(t: Translate): DuncitTabItem<ProfileTab>[] {
       iconPosition: 'start',
       testId: 'profile-tab-notifications',
     },
+    { value: 'ai-usage', label: t('aiLimits.menu.label'), icon: <AutoAwesomeOutlinedIcon />, iconPosition: 'start', testId: 'profile-tab-ai-usage' },
   ];
 }
 
@@ -39,11 +42,12 @@ function buildTabs(t: Translate): DuncitTabItem<ProfileTab>[] {
  * opened from the header avatar menu, so account management is identical
  * across all consoles.
  *
- * Four tabs, selected through the URL so a link can open one directly:
+ * Five tabs, selected through the URL so a link can open one directly:
  * Profile (photo, name, bio, links, privacy, language, roles), Security
  * (password with an emailed OTP, two-factor, sign out everywhere), Login
- * activity (last sign-in and every recent one, with place and device) and
- * Notifications (email, WhatsApp, where codes are sent). Every switch and form
+ * activity (last sign-in and every recent one, with place and device),
+ * Notifications (email, WhatsApp, where codes are sent) and AI usage (their
+ * limit, what they used, a request for more). Every switch and form
  * here writes through the same server rules mWeb and the app use.
  */
 export function ProfilePage() {
@@ -72,6 +76,7 @@ export function ProfilePage() {
           {tabs.value === 'security' && <SecurityTab onSignedOut={logout} />}
           {tabs.value === 'activity' && <LoginActivityTab />}
           {tabs.value === 'notifications' && <NotificationsTab />}
+          {tabs.value === 'ai-usage' && <AiUsageTab />}
         </Box>
       </Stack>
     </Container>

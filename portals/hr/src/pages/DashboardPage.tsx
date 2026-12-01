@@ -10,7 +10,6 @@ export default function DashboardPage() {
       <WelcomeDashboard
         dashboardId="hr.overview"
         name={appConfig.name}
-        tagline={appConfig.tagline}
         modules={appConfig.modules ?? []}
       />
     </Stack>

@@ -37,6 +37,7 @@ export const RUN_WORKFLOWS = [
   'ORCHESTRATOR',
   'CAMPAIGN',
   'POD_PROMO',
+  'COMPETITOR',
   'OTHER',
 ] as const;
 export type MarketingRunWorkflow = (typeof RUN_WORKFLOWS)[number];

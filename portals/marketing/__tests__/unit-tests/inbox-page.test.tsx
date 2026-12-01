@@ -4,6 +4,9 @@ import { Route, useLocation } from 'react-router';
 import type { MockedResponse } from '@apollo/client/testing';
 import { flush, renderWithProviders } from '../testkit';
 import {
+  commentSettingsMock,
+  deleteSocialCommentErrorMock,
+  deleteSocialCommentMock,
   dmSummaryErrorMock,
   dmSummaryMock,
   inboxCommentErrorMock,
@@ -12,9 +15,12 @@ import {
   inboxSetupMock,
   inboxSummaryErrorMock,
   inboxSummaryMock,
+  makeAutomation,
+  makeInboxAccount,
   makeInboxComment,
   makeInboxItem,
   makeInboxSummary,
+  makeReplyCapabilities,
   setSocialCommentStatusMock,
 } from '../mocks';
 import { __setTableRows } from './table-mock';
@@ -25,14 +31,16 @@ vi.mock('@duncit/table', async () => {
   tableMock.useApolloTableFetch.mockImplementation(mock.useApolloTableFetch);
   return { ...mock, useApolloTableFetch: tableMock.useApolloTableFetch };
 });
-const dialogsMock = vi.hoisted(() => ({ notify: vi.fn() }));
+const dialogsMock = vi.hoisted(() => ({ notify: vi.fn(), confirm: vi.fn() }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/dialogs')>()),
   notify: dialogsMock.notify,
+  useConfirm: () => dialogsMock.confirm,
 }));
+const userCtx = vi.hoisted(() => ({ roles: ['MARKETING_EDITOR'] }));
 vi.mock('@duncit/user-context', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/user-context')>()),
-  useUserData: () => ({ user: { user_id: 'u1', roles: ['MARKETING_EDITOR'] } }),
+  useUserData: () => ({ user: { user_id: 'u1', roles: userCtx.roles } }),
 }));
 vi.mock('@duncit/app-settings', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/app-settings')>()),
@@ -66,6 +74,8 @@ const renderPage = (path = '/dms/comments', mocks: MockedResponse[] = [inboxSumm
 const lastFetchCall = () => tableMock.useApolloTableFetch.mock.calls.at(-1);
 
 beforeEach(() => {
+  userCtx.roles = ['MARKETING_EDITOR'];
+  dialogsMock.confirm.mockResolvedValue(true);
   localStorage.setItem(...TOUR_SEEN);
   __setTableRows([]);
 });
@@ -180,7 +190,22 @@ describe('InboxPage — the other tabs', () => {
     expect(within(full).getByTestId('cell-assigned_user_id')).toHaveTextContent('Asha Rao');
     expect(within(sparse).getByTestId('cell-author_name')).toHaveTextContent('Unknown');
     expect(within(sparse).getByTestId('cell-assigned_user_id')).toHaveTextContent('Nobody');
-    expect(within(sparse).getByTestId('cell-ai_sentiment')).toHaveTextContent('—');
+    expect(within(sparse).getByTestId('cell-ai_sentiment')).toHaveTextContent('Not read yet');
+    expect(within(sparse).getByTestId('cell-automation_state')).toHaveTextContent('—');
+  });
+
+  it('shows how the AI read each comment and what came of it, and that one was taken down', async () => {
+    __setTableRows([
+      makeInboxComment({ ai_sentiment: 'NEGATIVE', ai_reason: 'Selling followers', status: 'DONE', removed_at: '2026-12-01T09:00:00.000Z', removed_how: 'DELETE', automation: makeAutomation({ action: 'DELETE', reason: 'FLAGGED', text: '' }) }),
+      makeInboxComment({ id: 'c2', ai_sentiment: 'POSITIVE', automation: makeAutomation({ state: 'FAILED', error: 'Comments are off' }) }),
+    ]);
+    renderPage('/dms/comments?channel=comments');
+    const [down, failed] = await screen.findAllByTestId('table-row');
+    expect(within(down).getByTestId('cell-ai_sentiment')).toHaveTextContent('Selling followers');
+    expect(within(down).getByTestId('cell-automation_state')).toHaveTextContent('Auto-deletedFlagged by the AI');
+    expect(within(down).getByTestId('cell-status')).toHaveTextContent('Deleted');
+    expect(within(failed).getByTestId('cell-ai_sentiment')).toHaveTextContent('Positive');
+    expect(within(failed).getByTestId('cell-automation_state')).toHaveTextContent('FailedComments are off');
   });
 
   it('asks for Threads replies on their own on the Threads tab, and a pressed tab changes the queue', async () => {
@@ -244,6 +269,85 @@ describe('InboxPage — the other tabs', () => {
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Counts down', 'error'));
     fireEvent.click(within(drawer).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByTestId('inbox-drawer')).not.toBeInTheDocument());
+  });
+});
+
+describe('InboxPage — row actions', () => {
+  const setup = (accounts = [makeInboxAccount()]) => [inboxSummaryMock(), dmSummaryMock(), inboxSetupMock(makeReplyCapabilities(), accounts)];
+
+  it('deletes a comment from its row after asking, and reads the queue and the counts again', async () => {
+    userCtx.roles = ['MARKETING_MANAGER'];
+    __setTableRows([makeInboxComment()]);
+    renderPage('/dms/comments?channel=comments', [...setup(), deleteSocialCommentMock(), inboxSummaryErrorMock('Counts down')]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Comment deleted.', 'success'));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Counts down', 'error'));
+  });
+
+  it('says why a comment stays up when the network refuses', async () => {
+    userCtx.roles = ['CITY_ADMIN'];
+    __setTableRows([makeInboxItem({ id: 'c1', kind: 'COMMENT' })]);
+    renderPage('/dms/comments', [...setup(), deleteSocialCommentErrorMock('c1', 'Not taken down')]);
+    fireEvent.click(await screen.findByTestId('comment-delete-c1'));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Not taken down', 'error'));
+  });
+
+  it('says so when the question itself cannot be asked', async () => {
+    userCtx.roles = ['SUPER_ADMIN'];
+    dialogsMock.confirm.mockRejectedValue(new Error('No dialog'));
+    __setTableRows([makeInboxComment()]);
+    renderPage('/dms/comments?channel=comments', setup());
+    fireEvent.click(await screen.findByTestId('comment-delete-c1'));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('No dialog', 'error'));
+  });
+
+  it('opens the comment from its Reply, and has neither action on a DM nor Reply on one already down', async () => {
+    userCtx.roles = ['MARKETING_MANAGER'];
+    __setTableRows([
+      makeInboxItem({ id: 'c1', kind: 'COMMENT' }),
+      makeInboxItem({ id: 'dm1' }),
+      makeInboxItem({ id: 'c2', kind: 'COMMENT', status: 'DONE', removed_at: '2026-12-01T09:00:00.000Z', removed_how: 'DELETE' }),
+    ]);
+    renderPage('/dms/comments', [...setup(), inboxCommentMock(makeInboxComment())]);
+    const [comment, dm, down] = await screen.findAllByTestId('table-row');
+    expect(within(dm).queryByTestId('comment-delete-dm1')).not.toBeInTheDocument();
+    expect(within(dm).queryByTestId('comment-reply-dm1')).not.toBeInTheDocument();
+    expect(within(down).queryByTestId('comment-reply-c2')).not.toBeInTheDocument();
+    expect(within(down).getByRole('button', { name: 'It was already taken down.' })).toBeDisabled();
+    fireEvent.click(within(comment).getByTestId('comment-reply-c1'));
+    expect(await screen.findByTestId('inbox-drawer')).toBeInTheDocument();
+  });
+
+  it('names the permission an account lacks, and offers an editor no Delete', async () => {
+    userCtx.roles = ['MARKETING_MANAGER'];
+    __setTableRows([makeInboxComment({ platform: 'X' })]);
+    const accounts = [makeInboxAccount({ platform: 'X', comment_removal: 'HIDE', comment_removal_missing_permission: 'tweet.moderate.write' })];
+    const { unmount } = renderPage('/dms/comments?channel=comments', setup(accounts));
+    expect(await screen.findByRole('button', { name: 'Taking a comment down on X needs the tweet.moderate.write permission. Add it to the app and reconnect the account.' })).toBeDisabled();
+    unmount();
+    userCtx.roles = ['MARKETING_EDITOR'];
+    renderPage('/dms/comments?channel=comments', setup());
+    expect(await screen.findByTestId('comment-reply-c1')).toBeInTheDocument();
+    expect(screen.queryByTestId('comment-delete-c1')).not.toBeInTheDocument();
+  });
+});
+
+describe('InboxPage — Settings', () => {
+  it('says whether the automation is on, and opens and closes its settings', async () => {
+    renderPage('/dms/comments', [inboxSummaryMock(), dmSummaryMock(), inboxSetupMock(makeReplyCapabilities(), [makeInboxAccount()], true), commentSettingsMock()]);
+    expect(await screen.findByTestId('inbox-automation-state')).toHaveTextContent('Automation on');
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    const dialog = await screen.findByRole('dialog', { name: /Comment settings/ });
+    expect(await within(dialog).findByTestId('comment-settings-form')).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('says it is off, and nothing while that is not known', async () => {
+    const { unmount } = renderPage();
+    expect(screen.queryByTestId('inbox-automation-state')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('inbox-automation-state')).toHaveTextContent('Automation off');
+    unmount();
   });
 });
 

@@ -29,7 +29,7 @@ export function LiveCallSection({
 }: Readonly<{ call: CallLine; setup: CallSetup | null; to: string }>) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const seconds = useCallClock(call.answeredAt, call.live);
+  const seconds = useCallClock(call.answeredAt, call.live, call.endedAt);
   const view = crmCallStatusView(call.status, call.onHold);
   // Twilio records from the moment the contact is joined in, until the call ends.
   const recording = call.live && call.status === 'IN_PROGRESS' && !!setup?.recording_enabled;

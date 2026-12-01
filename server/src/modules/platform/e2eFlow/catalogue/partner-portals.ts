@@ -5051,7 +5051,7 @@ export const PARTNER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Read the overview',
         description: 'Every widget renders from live data.',
         steps: [
-          ['Open /', 'Heading "Welcome back, <first name>" with the tagline "Manage onboarding journeys, verification and approvals." and a chip per role, e.g. ONBOARDING MANAGER'],
+          ['Open /', 'The page opens on its panels; there is no greeting, no tagline and no role chip above them'],
           ['Look at the KPI strip', 'Tiles Total hosts, Total venues, Total brands, Total surveys, Pending review and Approved with numeric values'],
           ['Compare Pending review with the data', 'Pending review equals SUBMITTED hosts + venues + brands; Approved equals APPROVED hosts + venues + brands'],
           ['Look at the Meeting schedule widget', 'Cards "Venue meetings", "Host meetings" and "E-Commerce Brand meetings", each with a count and "View requests"'],

@@ -154,8 +154,8 @@ export const makeVenue = (over: Partial<AdminVenueDetail> = {}): AdminVenueDetai
  * what `MockedProvider` (default `addTypename`) needs to write it to the cache. */
 export const venuePayload = (venue: AdminVenueDetail) => {
   const { settings } = venue;
-  // The server always answers the list (empty when the venue named none).
-  const offers = { min_guests: 0, response_hours: 0, ...settings.offers };
+  // The server always answers every field: a partial read would be asked again on the next cache write.
+  const offers = { min_guests: 0, response_hours: 0, min_spend: 0, free_booking: false, ...settings.offers };
   return {
     ...venue,
     __typename: 'Venue',

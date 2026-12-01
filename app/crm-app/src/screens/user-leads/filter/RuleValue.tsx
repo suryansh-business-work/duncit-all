@@ -90,7 +90,7 @@ function SingleValue({ field, label, value, edge, onChange, testID }: Readonly<S
     <TextValue
       label={label}
       value={value}
-      numeric={field.kind === 'number'}
+      keyboard={field.kind === 'number' ? 'decimal-pad' : 'default'}
       onChange={onChange}
       testID={testID}
     />
@@ -100,19 +100,23 @@ function SingleValue({ field, label, value, edge, onChange, testID }: Readonly<S
 interface TextProps {
   label: string;
   value: string;
-  numeric: boolean;
+  /** Whole numbers, numbers with decimals (AI confidence is 0 to 1), or any text. */
+  keyboard: 'number-pad' | 'decimal-pad' | 'default';
   onChange: (value: string) => void;
   testID: string;
 }
 
-function TextValue({ label, value, numeric, onChange, testID }: Readonly<TextProps>) {
+function TextValue({ label, value, keyboard, onChange, testID }: Readonly<TextProps>) {
+  // Some keyboards write a decimal with a comma; the server reads a point.
+  const change = (text: string) =>
+    onChange(keyboard === 'decimal-pad' ? text.replace(',', '.') : text);
   return (
     <YStack gap="$1">
       <Label fontWeight="600">{label}</Label>
       <Input
         value={value}
-        onChangeText={onChange}
-        keyboardType={numeric ? 'number-pad' : 'default'}
+        onChangeText={change}
+        keyboardType={keyboard}
         aria-label={label}
         borderColor="$inputBorder"
         testID={testID}
@@ -135,7 +139,7 @@ export function RuleValue({ rule, field, facets, onChange }: Readonly<Props>) {
       <TextValue
         label={t('crmWaLeads.filter.days')}
         value={rule.value ?? ''}
-        numeric
+        keyboard="number-pad"
         onChange={(value) => onChange({ ...rule, value, values: null })}
         testID="wa-rule-days"
       />

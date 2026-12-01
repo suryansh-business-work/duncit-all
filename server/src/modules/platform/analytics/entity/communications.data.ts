@@ -104,6 +104,18 @@ const notificationDays = (from: Date, to: Date, zone: string) =>
     },
   ]);
 
+/**
+ * The CRM's own outreach. The same log also holds the calls leads made to us
+ * (INBOUND) and a line per marketing campaign email, which is already counted
+ * with the emails; neither is staff reaching out.
+ */
+const crmOutreach = (from: Date, to: Date) =>
+  CommunicationLogModel.countDocuments({
+    created_at: inRange(from, to),
+    direction: { $ne: 'INBOUND' },
+    'metadata.campaign_id': null,
+  });
+
 /** Everything the page reads for ONE period — loaded for the chosen period and the one before. */
 export async function loadCommsPeriod(from: Date, to: Date, zone: string): Promise<CommsPeriod> {
   const [emails, automatic, campaigns, notifications, crm] = await Promise.all([
@@ -111,7 +123,7 @@ export async function loadCommsPeriod(from: Date, to: Date, zone: string): Promi
     automaticDays(from, to, zone),
     campaignDays(from, to, zone),
     notificationDays(from, to, zone),
-    CommunicationLogModel.countDocuments({ created_at: inRange(from, to) }),
+    crmOutreach(from, to),
   ]);
   return { emails, whatsapp: [...automatic, ...campaigns], notifications, crm };
 }

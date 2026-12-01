@@ -45,30 +45,30 @@ interface Props {
   leadId?: string;
 }
 
-const SECTIONS: Array<{ title: string; titleKey?: string; expanded?: boolean; paths: string[] }> = [
+const SECTIONS: Array<{ titleKey: string; expanded?: boolean; paths: string[] }> = [
   {
-    title: '1. Venue Details',
+    titleKey: 'crm.forms.sections.venueDetails',
     expanded: true,
     paths: ['super_category_id', 'venue_name', 'venue_types', 'venue_description', 'capacity_min', 'capacity_max', 'space_type'],
   },
-  { title: '2. Location', paths: ['city', 'area', 'full_address', 'landmark', 'map_link'] },
-  { title: '3. Contacts', paths: ['contacts'] },
-  { title: '4. Event Suitability', paths: ['event_suitability'] },
-  { title: '5. Availability', paths: ['available_days', 'available_time_slots', 'booking_notice'] },
+  { titleKey: 'crm.common.location', paths: ['city', 'area', 'full_address', 'landmark', 'map_link'] },
+  { titleKey: 'crm.common.contacts', paths: ['contacts'] },
+  { titleKey: 'crm.forms.sections.eventSuitability', paths: ['event_suitability'] },
+  { titleKey: 'crm.forms.sections.availability', paths: ['available_days', 'available_time_slots', 'booking_notice'] },
   {
-    title: '6. Commercial',
+    titleKey: 'crm.forms.sections.commercial',
     paths: ['pricing_models', 'expected_charges', 'security_deposit', 'gst_applicable', 'invoice_available'],
   },
-  { title: '7. Amenities', paths: ['amenities'] },
-  { title: '8. Media', paths: ['photos', 'videos', 'brochure_url'] },
-  { title: '9. Website', paths: ['website'] },
-  { title: '10.', titleKey: 'crm.common.social', paths: ['instagram_link', 'social_links'] },
-  { title: '11. Services Offered', paths: ['services_offered'] },
-  { title: '12. Linked Host Leads', paths: ['linked_host_ids'] },
-  { title: '13. Logo & Tags', paths: ['logo_url', 'tags'] },
-  { title: '14. Custom Fields', paths: ['dynamic_values_json'] },
+  { titleKey: 'crm.forms.sections.amenities', paths: ['amenities'] },
+  { titleKey: 'crm.forms.sections.media', paths: ['photos', 'videos', 'brochure_url'] },
+  { titleKey: 'crm.common.website', paths: ['website'] },
+  { titleKey: 'crm.common.social', paths: ['instagram_link', 'social_links'] },
+  { titleKey: 'shell.nav.servicesOffered', paths: ['services_offered'] },
+  { titleKey: 'crm.forms.linkedHostLeads', paths: ['linked_host_ids'] },
+  { titleKey: 'crm.forms.sections.logoTags', paths: ['logo_url', 'tags'] },
+  { titleKey: 'crm.common.customFields2', paths: ['dynamic_values_json'] },
   {
-    title: '15. Internal Lead Tracking',
+    titleKey: 'crm.forms.sections.leadTracking',
     paths: ['lead_source', 'assigned_to', 'lead_status', 'priority', 'next_follow_up_date', 'remarks'],
   },
 ];
@@ -167,16 +167,16 @@ function VenueSections({ config }: Readonly<{ config: CrmOptionGroup }>) {
         justifyContent: "flex-end"
       }}>
         <DuncitButton size="small" startIcon={<UnfoldMoreIcon />} onClick={() => toggleAll(true)}>
-          Expand all
+          {t('crm.forms.sections.expandAll')}
         </DuncitButton>
         <DuncitButton size="small" startIcon={<UnfoldLessIcon />} onClick={() => toggleAll(false)}>
-          Collapse all
+          {t('crm.forms.sections.collapseAll')}
         </DuncitButton>
       </Stack>
       {SECTIONS.map((section, idx) => (
         <FormAccordion
-          key={section.title}
-          title={section.titleKey ? `${section.title} ${t(section.titleKey)}` : section.title}
+          key={section.titleKey}
+          title={t('crm.forms.sections.numbered', { vars: { n: idx + 1, title: t(section.titleKey) } })}
           defaultExpanded={section.expanded}
           fieldPaths={section.paths}
           expandSignal={signal}

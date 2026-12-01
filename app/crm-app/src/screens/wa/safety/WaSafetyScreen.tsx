@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text, YStack } from 'tamagui';
+import { Text } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { FormLayout } from '@/components/mobile/FormLayout';
@@ -7,6 +7,7 @@ import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { StateView } from '@/components/StateView';
 import { reasonText } from '@/features/wa/reasonText';
 import type { WaSafety } from '@/features/wa/types';
+import { useWaAccountList } from '@/features/wa/useWaAccountList';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { WaSafetyForm, type WaSafetyValues } from '@/forms/wa-safety';
 import { CrmAppWaSafetyDocument, CrmAppWaSaveSafetyDocument } from '@/graphql/waOps';
@@ -15,9 +16,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { TabAlert } from '@/screens/lead/tabs/TabAlert';
 import { gqlRequest } from '@/services/graphql.client';
 import { haptics } from '@/services/haptics';
+import { WaAccountSelect } from '../WaAccountSelect';
 import { UsageBars } from './UsageBars';
 
-const NO_VARS = {};
 const SCOPE = 'crm-app/WaSafety';
 
 /** Only what the form edits; the rest of WaSafety is today's use. */
@@ -56,37 +57,34 @@ function Warnings({ safety }: Readonly<{ safety: WaSafety }>) {
   );
 }
 
-/** Sending limits: today's use, what limits sending now, and every limit in one form. */
-export function WaSafetyScreen() {
+/** One account's use of today's limits and what limits it now, with the limits every account shares. */
+function SafetyBody({ accountId }: Readonly<{ accountId: string | null }>) {
   const { t } = useTranslation();
-  const query = useGqlQuery(CrmAppWaSafetyDocument, NO_VARS, {
-    fallbackError: t('crmApp.common.loadFailed'),
-  });
-  const [latest, setLatest] = useState<WaSafety | null>(null);
+  const query = useGqlQuery(
+    CrmAppWaSafetyDocument,
+    { account_id: accountId },
+    { fallbackError: t('crmApp.common.loadFailed') },
+  );
   const [saved, setSaved] = useState(false);
   const { run, busy, error } = useWaAction('WaSafety');
-  const safety = latest ?? query.data?.waSafety ?? null;
+  const safety = query.data?.waSafety ?? null;
 
   const submit = async (input: WaSafetyValues) => {
     setSaved(false);
     const done = await run('save', async () => {
-      const { waSaveSafety } = await gqlRequest(CrmAppWaSaveSafetyDocument, { input });
-      setLatest(waSaveSafety);
+      await gqlRequest(CrmAppWaSaveSafetyDocument, { input });
       haptics.success();
+      // The mutation answers for the first account; what is shown here is this one's.
+      await query.refetch();
     });
     setSaved(done);
   };
 
   if (!safety) {
-    return (
-      <YStack flex={1} padding="$4" backgroundColor="$background">
-        <StateView loading={query.loading} error={query.error} onRetry={query.refetch} />
-      </YStack>
-    );
+    return <StateView loading={query.loading} error={query.error} onRetry={query.refetch} />;
   }
   return (
-    <FormLayout testID="wa-safety">
-      <Text color="$muted">{t('crmWaGen.safety.intro')}</Text>
+    <>
       <UsageBars safety={safety} />
       <Warnings safety={safety} />
       <StatusBox tone="info" message={t('crmWaGen.safety.recommended')} />
@@ -99,6 +97,28 @@ export function WaSafetyScreen() {
       {saved ? (
         <StatusBox tone="success" message={t('crmWaGen.safety.saved')} testID="wa-safety-saved" />
       ) : null}
+    </>
+  );
+}
+
+/** Sending limits: today's use, what limits sending now, and every limit in one form. */
+export function WaSafetyScreen() {
+  const { t } = useTranslation();
+  const accounts = useWaAccountList();
+  const [accountId, setAccountId] = useState<string | null>(null);
+  return (
+    <FormLayout testID="wa-safety">
+      <Text color="$muted">{t('crmWaGen.safety.intro')}</Text>
+      <WaAccountSelect
+        label={t('crmWaGen.accounts.limitsOf')}
+        accounts={accounts}
+        value={accountId}
+        anyLabel={t('crmWaGen.accounts.sendFromFirst')}
+        onChange={setAccountId}
+        testID="wa-safety-account"
+      />
+      {/* A new account starts over: the last one's use is never shown under its name. */}
+      <SafetyBody key={accountId} accountId={accountId} />
     </FormLayout>
   );
 }

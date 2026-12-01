@@ -27,6 +27,8 @@ export const marketingRunTypeDefs = gql`
     ORCHESTRATOR
     CAMPAIGN
     POD_PROMO
+    "Reading, scoring, comparing or searching for competitors."
+    COMPETITOR
     OTHER
   }
 

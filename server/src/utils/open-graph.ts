@@ -45,7 +45,7 @@ const MAX_DESCRIPTION = 500;
 
 const EMPTY: OpenGraphTags = { title: null, description: null, image: null, site_name: null };
 
-const META_TAG = /<meta\b[^>]*>/gi;
+const META_START = /<meta\b/gi;
 /**
  * One `name="value"` pair. The lookbehind starts a match only at the head of a
  * name: without it a fetched page's `<meta aaaa…a>` restarts the name at every
@@ -54,7 +54,8 @@ const META_TAG = /<meta\b[^>]*>/gi;
  * head of that same name did not, so the pairs found are unchanged.
  */
 const ATTRIBUTE = /(?<![\w:-])([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
-const TITLE_TAG = /<title[^>]*>([^<]{1,400})<\/title>/i;
+const TITLE_START = /<title/gi;
+const TITLE_TEXT = /([^<]{1,400})<\/title>/iy;
 const HEAD_END = /<\/head>/i;
 
 /**
@@ -112,10 +113,26 @@ async function fetchHead(start: URL, signal: AbortSignal): Promise<{ html: strin
   return null;
 }
 
+/**
+ * Every tag a pattern starts, up to its `>`, with where it ended. By hand: `<meta[^>]*>`
+ * rescans to the end of the page from every tag that never closes, which on a
+ * page we do not control is quadratic.
+ */
+function* openTags(html: string, start: RegExp): Generator<{ tag: string; end: number }> {
+  let end = 0;
+  for (const { index } of html.matchAll(start)) {
+    if (index < end) continue;
+    const close = html.indexOf('>', index);
+    if (close === -1) return;
+    end = close + 1;
+    yield { tag: html.slice(index, end), end };
+  }
+}
+
 /** Every `<meta>` keyed by its property/name, lower-cased; the first one wins. */
-function metaTags(html: string): Map<string, string> {
+export function metaTags(html: string): Map<string, string> {
   const tags = new Map<string, string>();
-  for (const [tag] of html.matchAll(META_TAG)) {
+  for (const { tag } of openTags(html, META_START)) {
     const attributes = new Map<string, string>();
     for (const match of tag.matchAll(ATTRIBUTE)) {
       attributes.set((match[1] ?? '').toLowerCase(), match[2] ?? match[3] ?? '');
@@ -142,10 +159,21 @@ function absoluteImage(raw: string | null, page: URL): string | null {
   }
 }
 
+/** What the page's `<title>` says, null when it has none. */
+function titleOf(html: string): string | null {
+  for (const { end } of openTags(html, TITLE_START)) {
+    // Sticky: read from where this tag ends, set before every read.
+    TITLE_TEXT.lastIndex = end;
+    const title = TITLE_TEXT.exec(html)?.[1]?.trim();
+    if (title !== undefined) return title;
+  }
+  return null;
+}
+
 /** The tags out of a page's head. Exported for the tests. */
 export function parseOpenGraph(html: string, page: URL): OpenGraphTags {
   const tags = metaTags(html);
-  const titleTag = TITLE_TAG.exec(html)?.[1]?.trim();
+  const titleTag = titleOf(html);
   const title = firstOf(tags, ['og:title', 'twitter:title']) ?? (titleTag ? decodeHtmlEntities(titleTag) : null);
   return {
     title: clip(title, MAX_TITLE),

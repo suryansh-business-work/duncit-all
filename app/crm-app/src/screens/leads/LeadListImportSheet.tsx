@@ -5,6 +5,7 @@ import type { CrmAiLeadEntity } from '@duncit/utils';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SURFACE } from '@/components/surface';
+import { useExcelFiles } from '@/features/leads-list/useExcelFiles';
 import { useExcelImport, type ImportResult } from '@/features/leads-list/useExcelImport';
 import { useTranslation } from '@/hooks/useTranslation';
 import { LeadListImportMapping } from './LeadListImportMapping';
@@ -59,6 +60,8 @@ function ImportResultView({ result }: Readonly<{ result: ImportResult }>) {
 export function LeadListImportSheet({ open, entity, onClose, onImported }: Readonly<Props>) {
   const { t } = useTranslation();
   const excel = useExcelImport(entity, t);
+  const files = useExcelFiles(entity, t);
+  const error = excel.error ?? files.error;
   const title =
     entity === 'VENUE_LEAD'
       ? t('crm.venueLeads.importVenueLeadsFromExcel')
@@ -79,10 +82,18 @@ export function LeadListImportSheet({ open, entity, onClose, onImported }: Reado
       busy={excel.busy !== null}
       testID="import-sheet"
     >
-      {excel.error ? <AuthAlert message={excel.error} testID="import-error" /> : null}
+      {error ? <AuthAlert message={error} testID="import-error" /> : null}
       {excel.step === 'file' ? (
         <YStack gap="$3">
           <Text color="$muted">{t('crm.excelImport.intro')}</Text>
+          <DuncitButton
+            label={t('crm.components.downloadTemplate')}
+            onPress={() => fireAndForget(files.share('template'), logs.crmApp, SCOPE, 'template')}
+            loading={files.busy !== null}
+            variant="outline"
+            size="sm"
+            testID="import-template"
+          />
           <DuncitButton
             label={
               excel.busy === 'reading'

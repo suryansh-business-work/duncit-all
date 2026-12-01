@@ -66,6 +66,7 @@ export default function ChatListItem({ chat, selected, onSelect }: Readonly<Prop
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('socialChats.matchedOn')}
           </Typography>
+          {chat.mapped && <Chip size="small" color="success" variant="outlined" label={t('socialChats.matchMapped')} data-testid="social-chat-mapped" />}
           {chat.matched_on.map((field) => (
             <Chip key={field} size="small" variant="outlined" label={t(MATCH_KEY[field])} />
           ))}

@@ -134,6 +134,7 @@ export {
   BLOCK_USER_SDL,
   REPORT_CATEGORIES_SDL,
   REPORT_CHAT_MESSAGE_SDL,
+  REPORT_TUTORIAL_SDL,
   REPORT_COPY,
   REPORT_DIALOG_TITLE,
   REPORT_POST_SDL,
@@ -243,6 +244,7 @@ export {
   printBase64File,
   printBlob,
 } from './download';
+export { csvRecords, parseCsv, toCsv } from './csv';
 export { fileToBase64, fileToDataUrl } from './file-to-base64';
 export { formatMjml } from './mjml-format';
 export { nationalPhoneDigits } from './phone';
@@ -1241,9 +1243,15 @@ export {
   type ReelFeedEntry,
 } from './reel-feed';
 export {
+  DEFAULT_TUTORIAL_OPTIONS,
+  NO_TUTORIAL_FILTERS,
+  TUTORIAL_SEEK_STEP,
+  TUTORIAL_SHOW_OPTIONS,
   formatTutorialDuration,
+  hasStartedTutorial,
   hasTutorialFilters,
   hasWatchedEnough,
+  nextTutorialRating,
   parseTutorialFilters,
   TUTORIAL_COMMENT_MAX,
   TUTORIAL_FILTER_PARAMS,
@@ -1254,10 +1262,21 @@ export {
   TUTORIALS_PATH,
   tutorialFeedVariables,
   tutorialFilterParams,
+  tutorialInsightFigures,
+  tutorialMenu,
+  tutorialSheetFilterCount,
   tutorialShareUrl,
   withFocusedFirst,
+  withTutorialRating,
+  withTutorialSave,
+  type TutorialEngagement,
   type TutorialFilters,
+  type TutorialInsightFigure,
   type TutorialLanguageCode,
+  type TutorialMenuAction,
+  type TutorialMenuItem,
+  type TutorialOptionFlags,
+  type TutorialShow,
 } from './tutorials';
 export {
   allZero,
@@ -1842,6 +1861,8 @@ export {
   type OccasionScene,
   type RadialOp,
 } from './occasion-frame';
+export { createPaintCache, paintOp, type PaintCache } from './occasion-paint';
+export { runOccasionCanvas, type OccasionCanvasOptions } from './occasion-canvas';
 export {
   BRAND_CONSENT_POLICY_SLUG,
   BRAND_WIZARD_STEPS,
@@ -2139,13 +2160,9 @@ export {
   type VenueMinBusinessRow,
 } from './venue-offer';
 export {
-  MY_VENUE_PRICING_INCLUSION_SDL,
   PRICING_INCLUSION_COPY,
   PRICING_INCLUSION_INTRO_KEY,
   PRICING_INCLUSION_SWITCHES,
-  SET_HOST_PRICING_INCLUSION_SDL,
-  SET_MY_VENUE_PRICING_INCLUSION_SDL,
-  SET_VENUE_PRICING_INCLUSION_SDL,
   VENUE_PRICING_INCLUSION_DEFAULTS_SDL,
   pricingInclusionFollowKey,
   pricingInclusionFormValues,
@@ -2562,6 +2579,12 @@ export {
   applyFailure,
   prependOlder,
   isNearBottom,
+  visibleToolCalls,
+  repeatKeys,
+  runningToolTitle,
+  streamingIdOf,
+  STALE_ANSWER_MS,
+  ASK_DUNCIT_RESYNC_MS,
   pageContextFromPath,
   roleLabelKey,
   suggestionText,
@@ -2590,6 +2613,7 @@ export {
   parseAnswerMarkdown,
   parseInline,
   markdownToPlainText,
+  appPathOf,
   type MdBlock,
   type MdSpan,
 } from './ask-duncit-markdown';
@@ -2612,6 +2636,45 @@ export {
   VOICE_ERROR_KEYS,
   SERVER_COPY_KEYS,
 } from './ask-duncit-copy';
+export {
+  AI_LIMIT_ERROR_CODE,
+  AI_LIMIT_STREAM_CODE,
+  AI_PERIOD_KEYS,
+  AI_REQUEST_BOUNDS,
+  AI_REQUEST_STATUS_KEYS,
+  AI_STATE_KEYS,
+  AI_STATE_TONES,
+  AI_USAGE_PATH,
+  aiLimitCopyKeys,
+  aiLimitFromCode,
+  aiLimitInError,
+  aiLimitInResponse,
+  aiLimitUsd,
+  aiPercent,
+  aiSwitchedOffNotice,
+  aiTokens,
+  aiTopLines,
+  aiUsageMessageKey,
+  aiUsd,
+  aiUsdLeft,
+  type AiLimitNotice,
+  type AiLimitPeriodKey,
+  type AiLimitScopeKey,
+  type AiLimitStateKey,
+  type AiUsageLine,
+  type AiUsageRequest,
+  type AiUsageRequestInput,
+  type MyAiUsageView,
+} from './ai-limits';
+export { aiLimitObserver, listenForAiLimit, raiseAiLimit } from './ai-limit-events';
+export {
+  aiNoticeFacts,
+  aiRequestAmounts,
+  aiUsageFacts,
+  aiUsageHeadline,
+  aiUsageLineText,
+  type AiLimitsTranslate,
+} from './ai-limits-view';
 export {
   VENUE_KIT_FALLBACK_OFFER,
   VENUE_KIT_FEATURES,
@@ -2641,18 +2704,22 @@ export {
 } from './solutions';
 // CRM dashboard numbers (CRM portal Dashboard + Duncit CRM app).
 export {
+  CRM_DASHBOARD_ID,
+  CRM_DASHBOARD_LAYOUT,
   CRM_DASHBOARD_RANGES,
   crmAggregatePriorities,
   crmAggregateServices,
   crmAggregateStages,
   crmAggregateSuperCategories,
   crmAggregateTotals,
+  crmDashboardDefaults,
   crmIsInWindow,
   crmLeadsInWindow,
   crmRangeToWindow,
   crmServiceLabel,
   type CrmDashboardLead,
   type CrmDashboardRange,
+  type CrmDashboardWidgetId,
   type CrmDateWindow,
   type CrmServiceCount,
   type CrmStageCount,
@@ -2663,6 +2730,7 @@ export {
   crmFormatScore,
   crmIsEmptyAnalytics,
   crmIsoWeekMonday,
+  crmRoundPercent,
   crmShareOf,
   crmSumCounts,
   type CrmCountRow,
@@ -2685,7 +2753,10 @@ export {
 } from './crm-lead-move';
 // CRM call line: statuses, transcript and clock (CRM portal call window + Duncit CRM app).
 export {
+  CRM_AI_CALL_VOICES,
   CRM_CALL_STATUSES,
+  crmAiCallVoiceLabel,
+  crmCallNumber,
   crmCallStatusView,
   crmCanStartCall,
   crmElapsedSeconds,
@@ -2694,6 +2765,7 @@ export {
   crmIsTerminalCallStatus,
   crmMergeSegment,
   crmToCallStatus,
+  type CrmAiCallVoice,
   type CrmCallStatus,
   type CrmCallStatusView,
 } from './crm-call';
@@ -2765,6 +2837,30 @@ export {
   type CrmDynamicFieldLike,
   type CrmDynamicValueWords,
 } from './crm-lead-detail';
+// CRM lead forms: value cleaning, the services picker and the error summary (CRM portal lead forms + Duncit CRM app lead editor).
+export {
+  crmCleanContacts,
+  crmCleanList,
+  crmCleanServices,
+  crmCleanSocialLinks,
+  crmCleanTags,
+  crmFieldIssues,
+  crmNestedValue,
+  crmNumberOrNull,
+  crmNumberText,
+  crmPickServices,
+  crmSectionErrorCount,
+  crmServicesToForm,
+  crmServiceTitles,
+  crmSocialLinksToForm,
+  type CrmCatalogueService,
+  type CrmFieldIssue,
+  type CrmFormProgress,
+  type CrmLeadContact,
+  type CrmLeadService,
+  type CrmLeadServiceLike,
+  type CrmLeadSocialLink,
+} from './crm-lead-form';
 // CRM lead Quality Score tab (CRM portal + Duncit CRM app).
 export {
   CRM_AUTO_CHECK_KEY,
@@ -2828,13 +2924,18 @@ export {
   WA_MAX_ERROR_RESTARTS,
   WA_POLL_MS,
   WA_STUCK_RESTART_MS,
+  waAccountLabel,
+  waAccountOptions,
+  waAccountsToStart,
+  waNoneConnected,
+  waAccountsView,
   waConnectionStatusView,
   waExtractionPercent,
   waExtractionView,
-  waFirstStatusAction,
-  waInitialConnectStep,
   waShouldRetryError,
-  type WaFirstStatusAction,
+  type WaAccountOption,
+  type WaAccountStart,
+  type WaAccountState,
   type WaStatusView,
 } from './crm-whatsapp';
 // CRM › WhatsApp leads, messages, bulk sends, sending limits and logs (CRM portal + Duncit CRM app).
@@ -3076,3 +3177,83 @@ export {
   type ScrollableToTop,
   type TabStateLike,
 } from './screen-scroll';
+// Background jobs (portal header drawer + Duncit CRM app) and table rows as files.
+export {
+  JOB_FAILED_KEYS,
+  JOB_STATUS_KEYS,
+  JOB_TITLE_KEYS,
+  backgroundJobNotice,
+  isJobRunning,
+  jobPercent,
+  overallPercent,
+  settledJobs,
+  type BackgroundJob,
+  type BackgroundJobFailure,
+  type BackgroundJobKind,
+  type BackgroundJobNotice,
+  type BackgroundJobStatus,
+} from './background-jobs';
+export { csvField, csvText, fetchEveryRow, rowsToJson, tableApiUrl } from './table-rows';
+// A staff account's sign-ins and roles in words (portal Profile page + Duncit CRM app).
+export {
+  lastSignInVia,
+  loginDeviceLabel,
+  loginMethodLabel,
+  loginMethodOptions,
+  loginPlaceLabel,
+  loginSurfaceLabel,
+  type LoginActivityLike,
+  type LoginActivityTranslate,
+} from './login-activity';
+export {
+  portalsByRole,
+  roleLabel,
+  roleSummary,
+  roleTitle,
+  type PortalRoleAccess,
+  type RolePortals,
+} from './portal-roles';
+// A saved dashboard arrangement (@duncit/dashboard + the Duncit CRM app).
+export {
+  compareDashboardSlots,
+  normaliseDashboardSlot,
+  resolveDashboardLayout,
+  swapDashboardSlots,
+  type DashboardLayoutSlot,
+  type DashboardSlot,
+} from './dashboard-layout';
+// A table's filters and in-memory query (@duncit/table + the Duncit CRM app's lists).
+export {
+  TABLE_NUMBER_OPS,
+  TABLE_OPERATOR_KEYS,
+  TABLE_TEXT_OPS,
+  emptyTableDraft,
+  queryTableRows,
+  readTableField,
+  tableDraftToFilter,
+  tableFilterLabel,
+  tableFilterToDraft,
+  tableFirstSortDir,
+  type TableColumnType,
+  type TableFilterDraft,
+  type TableFilterOp,
+  type TableFilterValue,
+  type TableRowsQuery,
+} from './table-query';
+// CRM › Lead Research (CRM portal + Duncit CRM app).
+export {
+  CRM_APPROVAL_OUTCOME_KEY,
+  CRM_APPROVAL_OUTCOME_TONE,
+  CRM_CANDIDATE_ORIGIN_KEY,
+  CRM_DECISION_NOTE_MAX,
+  CRM_DISCOVERY_STATS,
+  CRM_DISCOVERY_STATUS_KEY,
+  CRM_DISCOVERY_STATUS_TONE,
+  CRM_SOURCE_KIND_KEY,
+  crmCandidateContacts,
+  crmCandidateInstagram,
+  crmCandidateItemNames,
+  crmCandidatePoints,
+  crmDiscoveryErrorKey,
+  crmLabelOf,
+} from './crm-lead-research';

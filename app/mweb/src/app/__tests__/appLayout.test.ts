@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bottomNavReserve, isCreatePodRoute, isFullHeightRoute } from '../appLayout';
+import { bottomNavReserve, isCreatePodRoute, isFullHeightRoute, pageKey } from '../appLayout';
 
 describe('isCreatePodRoute', () => {
   it.each([
@@ -37,6 +37,27 @@ describe('bottomNavReserve', () => {
     expect(isFullHeightRoute('/chats/room-1')).toBe(true);
     expect(bottomNavReserve(true, '/chats/room-1')).toBe('var(--duncit-bottom-nav-height, 64px)');
     expect(bottomNavReserve(true, '/venue-chat/v1')).toBe('var(--duncit-bottom-nav-height, 64px)');
+  });
+
+  it('puts the Ask Duncit box right on the bar too, in a new chat and an open one', () => {
+    for (const path of ['/ask-duncit', '/ask-duncit/', '/ask-duncit/65f0']) {
+      expect(isFullHeightRoute(path)).toBe(true);
+      expect(bottomNavReserve(true, path)).toBe('var(--duncit-bottom-nav-height, 64px)');
+    }
+    expect(isFullHeightRoute('/ask-duncit-help')).toBe(false);
+  });
+
+  it('keeps one page through a new Ask Duncit chat getting its address, and every other page its own', () => {
+    expect(pageKey('/ask-duncit')).toBe(pageKey('/ask-duncit/65f0'));
+    expect(pageKey('/chats/a')).not.toBe(pageKey('/chats/b'));
+    expect(pageKey('/ask-duncit-help')).toBe('/ask-duncit-help');
+  });
+
+  it('reserves only the bar on the Learnings reel, so the page never scrolls behind it', () => {
+    expect(isFullHeightRoute('/learnings')).toBe(true);
+    expect(isFullHeightRoute('/learnings/')).toBe(true);
+    expect(isFullHeightRoute('/learnings-more')).toBe(false);
+    expect(bottomNavReserve(true, '/learnings')).toBe('var(--duncit-bottom-nav-height, 64px)');
   });
 
   it('adds the breathing gap on a scrolling page, the chat list included', () => {

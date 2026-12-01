@@ -60,6 +60,8 @@ export async function executeAsUser(caller: UserCaller, operation: UserOperation
   const identity = {
     ...requestIdentity.current(),
     user: { id: user.id, email: user.email ?? undefined, roles: user.roles },
+    // Which engine runs it, so the AI spend it causes is counted in the right place.
+    ...(client ? { client } : {}),
   };
   const response = await requestIdentity.run(identity, () =>
     apollo.executeOperation(

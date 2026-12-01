@@ -136,7 +136,7 @@ const PHYSICAL_GIFT_CARD_PASSCODE = /^\d{16}$/;
 /**
  * A GA4 measurement id — `G-` and the data stream's alphanumeric suffix
  * (G-XXXXXXXXXX), as Google Analytics → Admin → Data streams shows it. The
- * server checks the same shape before Tech → Google Analytics saves a tag.
+ * server checks the same shape before Analytics → Google Analytics saves a tag.
  */
 const GA_MEASUREMENT_ID = /^G-[A-Z\d]{6,16}$/;
 
@@ -225,6 +225,11 @@ const LEAVE_CODE = /^[A-Z][A-Z0-9_]{0,11}$/;
 const MONTH_KEY = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 const PLAY_ORGANIZATION_ID = /^[A-Z][A-Za-z0-9]{5,19}$/;
 const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
+const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
+const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
+const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;
+const BLANK_RULE = /_{3,}|\bX{4,}\b/;
+const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANGLES, BLANK_RULE].map(({ source }) => source).join('|'));
 
 /** Keep only the digits in a string. See regex.mjs for the full note. */
 const toDigits = (v) => String(v ?? '').replaceAll(NON_DIGITS, '');
@@ -281,6 +286,7 @@ module.exports = {
   MONTH_KEY,
   PLAY_ORGANIZATION_ID,
   APPLE_ORGANIZATION_ID,
+  PLACEHOLDER,
   toDigits,
   isPhoneNumber: (v) => PHONE_NUMBER.test(v),
   isPincode: (v) => PINCODE.test(v),
@@ -327,6 +333,7 @@ module.exports = {
   isMonthKey: (v) => MONTH_KEY.test(v),
   isPlayOrganizationId: (v) => PLAY_ORGANIZATION_ID.test(v),
   isAppleOrganizationId: (v) => APPLE_ORGANIZATION_ID.test(v),
+  hasPlaceholder: (v) => PLACEHOLDER.test(v),
   isHostname: (v) => {
     const name = String(v ?? '').replace(/\.$/, '');
     const labels = name.split('.');

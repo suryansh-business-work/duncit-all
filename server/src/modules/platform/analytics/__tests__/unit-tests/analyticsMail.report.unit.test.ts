@@ -4,11 +4,14 @@ jest.mock('@utils/app-time', () => ({
   appDateTime: (d: Date) => d.toISOString(),
 }));
 jest.mock('../../mail/analyticsMail.pages', () => ({
-  ANALYTICS_ENTITIES: ['USERS', 'PODS', 'REVENUE'],
+  ANALYTICS_ENTITIES: ['USERS', 'PODS', 'REVENUE', ...Array.from({ length: 10 }, (_, i) => `MORE_${i}`)],
   ANALYTICS_MAIL_PAGES: {
     USERS: { path: '/users', copy: 'users' },
     PODS: { path: '/pods', copy: 'pods' },
     REVENUE: { path: '/revenue', copy: 'revenue' },
+    ...Object.fromEntries(
+      Array.from({ length: 10 }, (_, i) => [`MORE_${i}`, { path: `/more/${i}`, copy: `more${i}` }])
+    ),
   },
   analyticsConsoleUrl: (path = '') => `https://console.test${path}`,
 }));
@@ -106,6 +109,23 @@ describe('buildReport', () => {
       values: ['1', 'analytics.outcome.passed'],
     });
     expect(table?.rows[2].values[1]).toBe('analytics.outcome.failed');
+  });
+
+  it('reads a long report six dashboards at a time, and still in the sidebar’s order', async () => {
+    let reading = 0;
+    let most = 0;
+    const load = jest.fn(async () => {
+      reading += 1;
+      most = Math.max(most, reading);
+      await new Promise((resolve) => setImmediate(resolve));
+      reading -= 1;
+      return board();
+    });
+    const asked = ['USERS', 'PODS', 'REVENUE', ...Array.from({ length: 10 }, (_, i) => `MORE_${i}`)];
+    const report = await buildReport(input(load, [...asked].reverse()));
+    expect(report.sections.map((s) => s.entity)).toEqual(asked);
+    expect(load).toHaveBeenCalledTimes(13);
+    expect(most).toBe(6);
   });
 
   it('ignores pages that are not known dashboards', async () => {

@@ -96,6 +96,7 @@ export const PROMPT_CATEGORIES = {
   PLATFORM: 'Platform',
   MARKETING: 'Marketing',
   REELS: 'Reel Studio',
+  VIDEO_GENERATION: 'Video Generation',
   FINANCE: 'Finance',
 } as const;
 

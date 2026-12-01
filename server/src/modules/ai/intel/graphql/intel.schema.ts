@@ -225,6 +225,12 @@ export const intelTypeDefs = gql`
     last_success_at: String
     last_error: String!
     indexed_count: Int!
+    "Whether it syncs by itself: ON, PAUSED (this connector), PAUSED_ALL or OFF (Settings), DISABLED (switched off)."
+    schedule: String!
+    "When its next scheduled sync is due; null when none is."
+    next_sync_at: String
+    "What an admin still has to choose before anything can be read; empty when it is ready."
+    setup_needed: String!
     created_at: String!
     updated_at: String!
   }
@@ -235,7 +241,7 @@ export const intelTypeDefs = gql`
     environment: String!
     env_entry_id: ID!
     enabled: Boolean
-    "Kind-specific options as JSON (collections, channels, repositories…)."
+    "Kind-specific options as JSON (collections, channels, repositories…). MONGODB: collection_mode AUTO reads every collection except the protected ones and excluded_collections; CUSTOM reads only collections. Protected collections (sign-in, secrets, payments, staff pay, identity, private messages) are refused in both, and AUTO needs access_mode READ_ONLY."
     config: String!
   }
 
@@ -243,6 +249,58 @@ export const intelTypeDefs = gql`
     ok: Boolean!
     message: String!
     details: [String!]!
+  }
+
+  "How big the database behind one database connector is, read live with that connector's own connection. The sizes are the same numbers Tech > Database > Info shows."
+  type IntelDatabaseInfo {
+    connector_id: ID!
+    "The database's name on the server."
+    database: String!
+    "Sizes and counts; null when the server refused or could not be reached (error says why)."
+    storage: TechDatabaseStorage
+    "How many of its collections Intel may read through this connector."
+    permitted: Int!
+    "How many are protected: Intel never reads them, whatever the connector's settings."
+    protected: Int!
+    "Why there are no numbers; empty when there are."
+    error: String!
+    collected_at: String!
+  }
+
+  "One collection of a connected database, and whether Intel may read it."
+  type IntelDatabaseCollection {
+    name: String!
+    documents: Float!
+    dataBytes: Float!
+    storageBytes: Float!
+    indexBytes: Float!
+    indexes: Int!
+    avgDocumentBytes: Float!
+    "Whether this connector lets Intel use the collection."
+    permitted: Boolean!
+    "Why it can never be read (SIGN_IN, SECRET, PAYMENT, STAFF, IDENTITY, PRIVATE or SYSTEM); null when it can."
+    protected_reason: String
+  }
+
+  type IntelDatabaseCollectionTablePage {
+    rows: [IntelDatabaseCollection!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  "One index of a collection."
+  type IntelDatabaseIndex {
+    name: String!
+    "Each field with its direction or type (status: 1, created_at: -1), in the index's order."
+    fields: [String!]!
+    unique: Boolean!
+    sparse: Boolean!
+    "Covers only the documents matching a filter."
+    partial: Boolean!
+    "Seconds after which a document expires; null for an index that does not expire documents."
+    ttl_seconds: Float
+    size_bytes: Float!
   }
 
   type IntelSlackChannel {
@@ -267,12 +325,31 @@ export const intelTypeDefs = gql`
     mode: String!
     trigger: String!
     status: String!
+    "How far the run got, 0 to 100."
+    percent: Int!
     stats: IntelSyncStats!
     error: String!
     log: [String!]!
     started_at: String
     finished_at: String
     created_at: String!
+  }
+
+  "A sync that is waiting or running now, and how far it is."
+  type IntelSyncProgress {
+    run_id: ID!
+    connector_id: ID!
+    kind: String!
+    "QUEUED or RUNNING."
+    status: String!
+    "0 to 99 while it runs; it only moves forward."
+    percent: Int!
+    "STARTING, READING or CLEANING."
+    stage: String!
+    "What it is reading now (admins only; empty for everyone else)."
+    item: String!
+    stats: IntelSyncStats!
+    started_at: String
   }
 
   type IntelMedia {
@@ -446,12 +523,21 @@ export const intelTypeDefs = gql`
     intelEntryOptions(kind: String!): [IntelEntryOption!]!
     intelConnectors(kind: String): [IntelConnector!]!
     intelConnector(id: ID!): IntelConnector!
+    "The collections of a database that may be allowed: protected ones are never listed."
     intelMongoCollections(entry_id: ID!, database: String): [String!]!
+    "Size, documents, collections and indexes of the database behind one database connector (id from intelConnectors)."
+    intelDatabaseInfo(id: ID!): IntelDatabaseInfo!
+    "Every collection of that database with its documents, sizes and number of indexes, largest on disk first. Search by name, sort, filter and page with query."
+    intelDatabaseCollectionsTable(id: ID!, query: TableQueryInput): IntelDatabaseCollectionTablePage!
+    "The indexes of one collection of that database: fields, unique, sparse, partial, expiry and size."
+    intelDatabaseIndexes(id: ID!, collection: String!): [IntelDatabaseIndex!]!
     intelSlackChannels(entry_id: ID!): [IntelSlackChannel!]!
     intelGithubBranches(entry_id: ID!, owner: String!, repo: String!): [String!]!
     intelGithubRepos(entry_id: ID!): [IntelGithubRepo!]!
     intelOpenAiModels: [String!]! @deprecated(reason: "Use openAiModelOptions(kind: CHAT): the models switched on in the Tech portal.")
     intelGmailAccounts: [IntelGmailAccount!]!
+    "Every sync that is waiting or running now, in the sources and environments the person may use, with its percentage."
+    intelSyncProgress: [IntelSyncProgress!]!
     intelSyncRuns(connector_id: ID, limit: Int): [IntelSyncRun!]!
     intelIndexDocuments(source: String, scope: String, status: String, search: String, page: Int, page_size: Int): IntelIndexPage!
     intelIndexStats: [IntelIndexStat!]!

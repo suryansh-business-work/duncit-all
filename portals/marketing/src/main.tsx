@@ -11,7 +11,16 @@ import {
   MARKETING_CAMPAIGNS_BUNDLE,
   MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   MARKETING_CHATS_BUNDLE,
+  MARKETING_FOLLOWERS_BUNDLE,
+  MARKETING_COMPETITORS_BUNDLE,
+  MARKETING_PLANNER_BUNDLE,
+  MARKETING_POST_INSIGHTS_BUNDLE,
+  MARKETING_REPLY_OPTIONS_BUNDLE,
+  MARKETING_ALERTS_BUNDLE,
+  MARKETING_COMMENTS_BUNDLE,
+  MARKETING_WEBSITE_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
+  MARKETING_VIDEO_GENERATION_BUNDLE,
   TECH_BUNDLE,
   WHATSAPP_BUNDLE,
 } from '@duncit/app-settings';
@@ -40,6 +49,16 @@ mountPortal({
     ...flattenCatalogue(WHATSAPP_BUNDLE),
     ...flattenCatalogue(MARKETING_SOCIAL_GUIDE_BUNDLE),
     ...flattenCatalogue(MARKETING_CHATS_BUNDLE),
+    ...flattenCatalogue(MARKETING_FOLLOWERS_BUNDLE),
+    ...flattenCatalogue(MARKETING_COMPETITORS_BUNDLE),
+    ...flattenCatalogue(MARKETING_PLANNER_BUNDLE),
+    ...flattenCatalogue(MARKETING_VIDEO_GENERATION_BUNDLE),
+    ...flattenCatalogue(MARKETING_POST_INSIGHTS_BUNDLE),
+    ...flattenCatalogue(MARKETING_REPLY_OPTIONS_BUNDLE),
+    ...flattenCatalogue(MARKETING_ALERTS_BUNDLE),
+    ...flattenCatalogue(MARKETING_COMMENTS_BUNDLE),
+    // Website Campaigns and Website Occasions.
+    ...flattenCatalogue(MARKETING_WEBSITE_BUNDLE),
     // Contacts is the Analytics console's Contacts page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
     // Settings › Integrations edits this console's keys with the Tech console's

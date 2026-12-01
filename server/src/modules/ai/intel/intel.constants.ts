@@ -19,11 +19,14 @@ export type IntelEnvironment = (typeof INTEL_ENVIRONMENTS)[number];
 export const INTEL_ENV_CHOICES = ['STAGING', 'PRODUCTION', 'BOTH'] as const;
 export type IntelEnvChoice = (typeof INTEL_ENV_CHOICES)[number];
 
-/** Knowledge sources. MEDIA is the uploaded-file library; ALL is a conversation-level shorthand. */
-export const INTEL_SOURCES = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA'] as const;
+/**
+ * Knowledge sources. MEDIA is the uploaded-file library and COMPETITORS what Marketing › Competitors
+ * read and compared; both are built in. ALL is a conversation-level shorthand.
+ */
+export const INTEL_SOURCES = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL', 'MEDIA', 'COMPETITORS'] as const;
 export type IntelSource = (typeof INTEL_SOURCES)[number];
 
-/** Connector kinds — every source except MEDIA, which is built in. */
+/** Connector kinds — every source except MEDIA and COMPETITORS, which are built in. */
 export const INTEL_CONNECTOR_KINDS = ['MONGODB', 'MCP', 'GITHUB', 'SLACK', 'GMAIL'] as const;
 export type IntelConnectorKind = (typeof INTEL_CONNECTOR_KINDS)[number];
 
@@ -42,7 +45,7 @@ export const CONNECTOR_ENV_CATEGORY: Record<IntelConnectorKind, string> = {
 export const MONGO_ACCESS_MODES = ['READ_ONLY', 'WRITE_ONLY', 'READ_WRITE'] as const;
 export type MongoAccessMode = (typeof MONGO_ACCESS_MODES)[number];
 
-export const SOURCE_STATES = ['CONNECTED', 'DISCONNECTED', 'SYNCING', 'ERROR', 'RESTRICTED'] as const;
+export const SOURCE_STATES = ['CONNECTED', 'DISCONNECTED', 'SETUP_NEEDED', 'SYNCING', 'ERROR', 'RESTRICTED'] as const;
 export type SourceState = (typeof SOURCE_STATES)[number];
 
 export const TOOL_CLASSES = ['READ', 'WRITE', 'DESTRUCTIVE'] as const;

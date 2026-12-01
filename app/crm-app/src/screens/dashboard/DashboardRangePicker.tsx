@@ -7,7 +7,7 @@ import { SelectChip } from '@/components/mobile/SelectChip';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** The app's words for each range (literal keys, so the localization gate sees them). */
-const RANGE_KEY: Record<CrmDashboardRange, string> = {
+export const DASHBOARD_RANGE_KEY: Record<CrmDashboardRange, string> = {
   today: 'crmApp.dashboard.range.today',
   week: 'crmApp.dashboard.range.week',
   month: 'crmApp.dashboard.range.month',
@@ -36,7 +36,7 @@ export function DashboardRangePicker({ range, onRange, custom, onCustom }: Reado
           {CRM_DASHBOARD_RANGES.map((r) => (
             <SelectChip
               key={r}
-              label={t(RANGE_KEY[r])}
+              label={t(DASHBOARD_RANGE_KEY[r])}
               onPress={() => onRange(r)}
               selected={range === r}
               testID={`dashboard-range-${r}`}

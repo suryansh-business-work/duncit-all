@@ -1,12 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
-import {
-  useFocusEffect,
-  useNavigation,
-  useRoute,
-  type NavigationProp,
-  type RouteProp,
-} from '@react-navigation/native';
+import { useRoute, type RouteProp } from '@react-navigation/native';
 import { YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
@@ -14,51 +8,52 @@ import { Fab } from '@/components/mobile/Fab';
 import { IconButton } from '@/components/mobile/IconButton';
 import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
+import { useCardFacts } from '@/features/leads-list/cardFacts';
+import { useLeadListSource } from '@/features/leads-list/listColumns';
 import type { LeadListRow as Row } from '@/features/leads-list/listKinds';
+import { useExcelFiles } from '@/features/leads-list/useExcelFiles';
 import { useLeadListState } from '@/features/leads-list/useLeadListState';
+import { useLeadSelection } from '@/features/leads-list/useLeadSelection';
+import { useListEmailStatuses } from '@/features/leads-list/useListEmailStatuses';
+import { ListTools } from '@/features/list-tools';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
-import { LeadListDeleteDialog } from './LeadListDeleteDialog';
 import { LeadListHeader } from './LeadListHeader';
 import { LeadListRow } from './LeadListRow';
-import { LeadListRowActions } from './LeadListRowActions';
-import { LeadListToolSheets, type ToolSheet } from './LeadListToolSheets';
-import { LeadListToolsMenu } from './LeadListToolsMenu';
+import { LeadListRowSheets, type RowSheet } from './LeadListRowSheets';
+import { LeadListSelectBar } from './LeadListSelectBar';
+import { LeadListToolSheets, bulkEntity, type ToolSheet } from './LeadListToolSheets';
+import { leadToolActions } from './leadToolActions';
+import { useLeadListNavigation } from './useLeadListNavigation';
+import { useListRefresh } from './useListRefresh';
 
 const SCOPE = 'crm-app/LeadListScreen';
 
 /**
  * Leads › one kind (the portal's Venue / Host / Ecomm / Creators / Community
- * Leads page): search and filters on top, the page tools (Nearby leads,
- * Recalculate scores, Fill with AI, Excel import, Manage services) in the app
- * bar's ⋯, New lead as the floating button, and each lead's card: tap to
- * open, Call at the side, its ⋯ (or a long press) for edit, note, follow-up
- * and delete.
+ * Leads page): search, filters and what is applied on top, every page and
+ * table tool in the app bar's ⋯, New lead as the floating button, and each
+ * lead's card: tap to open, Call at the side, its ⋯ (or a long press) for
+ * edit, note, follow-up, select and delete.
  */
 export function LeadListScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
-  const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const { kind } = useRoute<RouteProp<AppStackParamList, 'LeadList'>>().params;
+  const go = useLeadListNavigation(kind);
   const state = useLeadListState(kind, t);
-  const { definition, list } = state;
+  const { definition, list, nearbyOn } = state;
+  const source = useLeadListSource(state, t);
+  const cards = useCardFacts(kind, nearbyOn);
+  const statuses = useListEmailStatuses(list.rows, cards.shown.has('email'));
+  const selection = useLeadSelection(list.view);
+  const excel = useExcelFiles(bulkEntity(kind), t);
   const [sheet, setSheet] = useState<ToolSheet>(null);
+  const [rowSheet, setRowSheet] = useState<RowSheet>(null);
   const [status, setStatus] = useState<string | null>(null);
-  const [toDelete, setToDelete] = useState<Row | null>(null);
-  const [actionsFor, setActionsFor] = useState<Row | null>(null);
-  const [pulling, setPulling] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
-  const close = () => setSheet(null);
-  const reload = () => fireAndForget(list.refresh(), logs.crmApp, SCOPE, 'refresh');
-  const pull = () => {
-    setPulling(true);
-    fireAndForget(
-      list.refresh().finally(() => setPulling(false)),
-      logs.crmApp,
-      SCOPE,
-      'pull',
-    );
-  };
+  const { navigation } = go;
+  const { pulling, pull, reload } = useListRefresh(list.refresh, definition.table, SCOPE);
   const done = (message: string) => {
     setStatus(message);
     reload();
@@ -78,15 +73,8 @@ export function LeadListScreen() {
       ),
     });
   }, [navigation, t, definition, theme.onPrimary?.val]);
-  const services =
-    kind === 'VENUE_LEAD' || kind === 'HOST_LEAD' || kind === 'ECOMM_LEAD'
-      ? () => navigation.navigate('ServicesOffered')
-      : undefined;
-  // Back from the editor or a lead: show what changed.
-  const { refresh } = list;
-  useFocusEffect(
-    useCallback(() => fireAndForget(refresh(), logs.crmApp, SCOPE, 'focus'), [refresh]),
-  );
+  const openActions = useCallback((row: Row) => setRowSheet({ name: 'actions', row }), []);
+  const openQuality = useCallback((row: Row) => setRowSheet({ name: 'quality', row }), []);
 
   return (
     <YStack flex={1}>
@@ -108,32 +96,26 @@ export function LeadListScreen() {
         }}
         ListHeaderComponent={
           <LeadListHeader
-            search={state.search}
-            onSearch={state.setSearch}
-            total={list.total}
-            filterCount={state.filterCount}
-            nearbyLabel={state.nearbyLabel}
+            state={state}
             status={status}
+            busy={excel.busy !== null}
+            error={excel.error ?? statuses.error}
             onFilters={() => setSheet('filters')}
             onNearby={() => setSheet('nearby')}
-            onClearNearby={state.clearNearby}
           />
         }
         renderItem={({ item }) => (
           <LeadListRow
             row={item}
-            matchedUser={definition.matchedUser}
-            onOpen={(row) => navigation.navigate('LeadDetail', { kind, id: row.id })}
-            onCall={(row, to) =>
-              navigation.navigate('Call', {
-                kind,
-                id: row.id,
-                to,
-                leadName: row.name,
-                contactName: row.name,
-              })
-            }
-            onMore={setActionsFor}
+            facts={cards.shown}
+            statuses={statuses}
+            selecting={selection.selecting}
+            ticked={selection.ticks.has(item.id)}
+            onOpen={go.open}
+            onCall={go.call}
+            onMore={openActions}
+            onQuality={openQuality}
+            onToggle={selection.ticks.toggle}
           />
         )}
         ListEmptyComponent={
@@ -149,50 +131,53 @@ export function LeadListScreen() {
           list.rows.length > 0 && list.loading ? <StateView loading inline /> : null
         }
       />
-      <Fab
-        icon="add"
-        label={t(definition.copy.newLead)}
-        onPress={() => navigation.navigate('LeadEditor', { kind })}
-        testID="lead-list-new"
-      />
-      <LeadListToolsMenu
+      {selection.selecting ? null : (
+        <Fab
+          icon="add"
+          label={t(definition.copy.newLead)}
+          onPress={go.create}
+          testID="lead-list-new"
+        />
+      )}
+      <LeadListSelectBar selection={selection} source={source} onStarted={reload} />
+      <ListTools
+        source={source}
+        actions={leadToolActions(
+          definition,
+          {
+            nearbyOn,
+            onManageServices: go.services,
+            onFillWithAi: () => setSheet('ai'),
+            onImport: () => setSheet('import'),
+            onExcelFile: (file) => fireAndForget(excel.share(file), logs.crmApp, SCOPE, 'excel'),
+            onNearby: () => setSheet('nearby'),
+            onRecalculate: () => setSheet('recalculate'),
+            onSelect: selection.start,
+            onCards: () => setSheet('cards'),
+          },
+          t,
+        )}
         open={toolsOpen}
-        definition={definition}
-        nearbyOn={Boolean(state.nearbyLabel)}
-        onNearby={() => setSheet('nearby')}
-        onRecalculate={() => setSheet('recalculate')}
-        onFillWithAi={() => setSheet('ai')}
-        onImport={() => setSheet('import')}
-        onManageServices={services}
         onClose={() => setToolsOpen(false)}
+        onChanged={reload}
+        testID="lead-list-tools"
       />
       <LeadListToolSheets
         sheet={sheet}
         kind={kind}
         state={state}
-        onClose={close}
+        cards={cards}
+        onClose={() => setSheet(null)}
         onStatus={setStatus}
         onDone={done}
       />
-      <LeadListRowActions
-        row={actionsFor}
-        onOpen={(row) => navigation.navigate('LeadDetail', { kind, id: row.id })}
-        onEdit={(row) => navigation.navigate('LeadEditor', { kind, id: row.id })}
-        onLogNote={(row) => navigation.navigate('AddNote', { kind, id: row.id, name: row.name })}
-        onFollowUp={(row) =>
-          navigation.navigate('AddReminder', { kind, id: row.id, name: row.name })
-        }
-        onDelete={setToDelete}
-        onClose={() => setActionsFor(null)}
-      />
-      <LeadListDeleteDialog
-        definition={definition}
-        row={toDelete}
-        onClose={() => setToDelete(null)}
-        onDeleted={(message) => {
-          setToDelete(null);
-          done(message);
-        }}
+      <LeadListRowSheets
+        kind={kind}
+        sheet={rowSheet}
+        go={go}
+        onSheet={setRowSheet}
+        onSelect={(row) => selection.ticks.toggle(row.id)}
+        onDeleted={done}
       />
     </YStack>
   );

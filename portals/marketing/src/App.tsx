@@ -15,6 +15,7 @@ import AudienceListsPage from './pages/target-audience-page/AudienceListsPage';
 import CreateAudienceListPage from './pages/target-audience-page/CreateAudienceListPage';
 import AudienceListDetailPage from './pages/target-audience-page/AudienceListDetailPage';
 import { campaignRoutes } from './pages/campaigns/routes';
+import { competitorRoutes } from './pages/competitors/routes';
 import ShortLinksPage from './pages/short-links-page/ShortLinksPage';
 import ShortLinkDetailPage from './pages/short-links-page/ShortLinkDetailPage';
 import ExternalLinksPage from './pages/external-links-page';
@@ -24,10 +25,13 @@ import PodPromosPage from './pages/pod-promos-page';
 import InboxPage from './pages/inbox-page';
 import DmOverviewPage from './pages/direct-messages/overview';
 import DmChatPage from './pages/direct-messages/chat';
+import DmAutomationPage from './pages/direct-messages/automation';
+import FollowersPage from './pages/direct-messages/followers';
 import OutreachPage from './pages/outreach-page';
 import AgentsPage from './pages/agents-page';
-import OccasionsPage from './pages/occasions-page';
-import OccasionThemeEditorPage from './pages/occasions-page/editor';
+import { occasionRoutes } from './pages/occasions-page/routes';
+import { websiteCampaignRoutes } from './pages/website-campaigns/routes';
+import { websiteOccasionRoutes } from './pages/website-occasions/routes';
 import AdsApprovalsPage from './pages/ads-approvals-page/AdsApprovalsPage';
 import LiveAdsPage from './pages/live-ads-page/LiveAdsPage';
 import AdsSettingsPage from './pages/ads-settings-page/AdsSettingsPage';
@@ -37,6 +41,8 @@ import ApprovalsPage from './pages/approvals-page';
 import TasksPage from './pages/tasks-page';
 import ReelProjectsPage from './pages/reels/projects-list';
 import ReelStudioPage from './pages/reels/studio/lazy';
+import VideoGenerationPage from './pages/video-generation';
+import VideoProjectPage from './pages/video-generation/project';
 import BannersPage from './pages/banners-page';
 import NewBannerPage from './pages/banners-page/new/NewBannerPage';
 import BannerDetailPage from './pages/banners-page/detail/BannerDetailPage';
@@ -45,7 +51,7 @@ import AppShell from './components/AppShell';
 import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
 import InboxRedirect from './components/InboxRedirect';
-import { COMMENTS_PATH, DM_PATH, SOCIAL_ACCOUNTS_PATH } from './lib/routes';
+import { COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, SOCIAL_ACCOUNTS_PATH, VIDEO_GENERATION_PATH } from './lib/routes';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> });
@@ -70,6 +76,8 @@ export default function App() {
         {/* Direct messages: every network, one network's chat, and the comments on posts */}
         <Route path={DM_PATH} element={authed(<DmOverviewPage />)} />
         <Route path={COMMENTS_PATH} element={authed(<InboxPage />)} />
+        <Route path={DM_AUTOMATION_PATH} element={authed(<DmAutomationPage />)} />
+        <Route path={FOLLOWERS_PATH} element={authed(<FollowersPage />)} />
         <Route path={`${DM_PATH}/:network`} element={authed(<DmChatPage />)} />
         <Route path="/social/inbox" element={<InboxRedirect />} />
         {/* Social accounts moved to Settings; the OAuth callback still lands on the old address */}
@@ -83,6 +91,9 @@ export default function App() {
         {/* Create: Reel Studio — the studio itself is fetched when a reel is opened */}
         <Route path="/studio/reels" element={authed(<ReelProjectsPage />)} />
         <Route path="/studio/reels/:projectId" element={authed(<ReelStudioPage />)} />
+        {/* Create: Video Generation — clips from the marketer's own GPU, edited in Reel Studio's editor */}
+        <Route path={VIDEO_GENERATION_PATH} element={authed(<VideoGenerationPage />)} />
+        <Route path={`${VIDEO_GENERATION_PATH}/:projectId`} element={authed(<VideoProjectPage />)} />
         {/* Create: pod banners and the Media Library they are made from */}
         <Route path="/studio/banners" element={authed(<BannersPage />)} />
         <Route path="/studio/banners/new" element={authed(<NewBannerPage />)} />
@@ -101,6 +112,9 @@ export default function App() {
         <Route path="/audience/new" element={<Redirect to="/audience/in-app/new" />} />
         <Route path="/audience/:listId" element={authed(<AudienceListDetailPage />)} />
         {campaignRoutes(authed)}
+        {websiteCampaignRoutes(authed)}
+        {/* Competitors: the dashboard, who is tracked, the comparison, the suggestions and the settings */}
+        {competitorRoutes(authed)}
         {/* Mail Preferences moved to Communications and Coupons to Loyalty: old bookmarks follow. */}
         <Route path="/campaigns/mail-preferences" element={<MovedToCommunications to="/emails/mail-preferences" />} />
         <Route path="/coupons/*" element={<MovedToLoyalty />} />
@@ -112,9 +126,8 @@ export default function App() {
             analytics, and it reads which list to go Back to off the path. */}
         <Route path="/external-links/:linkId" element={authed(<ShortLinkDetailPage />)} />
         {/* Occasions */}
-        <Route path="/occasions" element={authed(<OccasionsPage />)} />
-        <Route path="/occasions/themes/new" element={authed(<OccasionThemeEditorPage />)} />
-        <Route path="/occasions/themes/:key" element={authed(<OccasionThemeEditorPage />)} />
+        {occasionRoutes(authed)}
+        {websiteOccasionRoutes(authed)}
         {/* Ads */}
         <Route path="/ads-approvals" element={authed(<AdsApprovalsPage />)} />
         <Route path="/live-ads" element={authed(<LiveAdsPage />)} />

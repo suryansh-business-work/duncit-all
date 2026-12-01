@@ -17,6 +17,8 @@ import { TabAlert } from '@/screens/lead/tabs/TabAlert';
 interface Props {
   selection: WaSelectionInput;
   text: string;
+  /** The account it goes out from; null for the first connected one. */
+  accountId: string | null;
   /** Told how many people would get the message, once the server has counted them. */
   onEligible: (count: number) => void;
 }
@@ -47,9 +49,14 @@ function Preview({ preview }: Readonly<{ preview: BroadcastPreview }>) {
           { key: 'days', label: t('crmWaLeads.send.days'), value: preview.days },
         ]}
       />
-      <Text>
-        {t('crmWaLeads.send.pace', { vars: { perDay: preview.per_day, days: preview.days } })}
-      </Text>
+      {preview.eligible > 0 ? (
+        <Text>
+          {t('crmWaLeads.send.pace', {
+            count: preview.days,
+            vars: { perDay: preview.per_day },
+          })}
+        </Text>
+      ) : null}
       {out.length > 0 ? (
         <Card title={t('crmWaLeads.send.whyLeftOut')} testID="wa-left-out">
           {out.map((item) => (
@@ -93,11 +100,11 @@ function Preview({ preview }: Readonly<{ preview: BroadcastPreview }>) {
 }
 
 /** Step 2: who gets the message, who is left out and why, how long it takes, and how it reads. */
-export function CheckStep({ selection, text, onEligible }: Readonly<Props>) {
+export function CheckStep({ selection, text, accountId, onEligible }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data, loading, error, refetch } = useGqlQuery(
     CrmAppWaPreviewBroadcastDocument,
-    { selection, text },
+    { selection, text, account_id: accountId },
     { fallbackError: t('crmApp.common.loadFailed') },
   );
   const preview = data?.waPreviewBroadcast ?? null;

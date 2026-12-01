@@ -53,6 +53,8 @@ export const appConfig = {
       children: [
         { label: 'Videos', labelKey: 'shell.nav.tutorialVideos', to: '/learnings', icon: 'movie' },
         { label: 'Topics', labelKey: 'shell.nav.tutorialTopics', to: '/learnings/topics', icon: 'flag' },
+        { label: 'Insights', labelKey: 'shell.nav.tutorialInsights', to: '/learnings/insights', icon: 'insights' },
+        { label: 'Settings', labelKey: 'shell.nav.tutorialSettings', to: '/learnings/settings', icon: 'settings' },
       ],
     },
     { label: 'Mail Automation', labelKey: 'shell.nav.mailAutomation', to: '/mail-automation', icon: 'markEmailRead' },

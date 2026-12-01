@@ -39,6 +39,17 @@ export const makeCallPromptSchema = (t: Translate) =>
 
 export type CallPromptValues = z.infer<ReturnType<typeof makeCallPromptSchema>>;
 
+/** An AI Call: the Static Content the agent speaks from (required) and its voice ('' = the Tech portal's default). */
+export const makeAiCallSchema = (t: Translate) =>
+  z.object({
+    prompt_id: z.string().min(1, t('crm.aiCall.promptRequired')),
+    voice: z.string(),
+  });
+
+export type AiCallValues = z.infer<ReturnType<typeof makeAiCallSchema>>;
+
+export const aiCallDefaults: AiCallValues = { prompt_id: '', voice: '' };
+
 export const callPromptDefaults: CallPromptValues = {
   name: '',
   description: '',

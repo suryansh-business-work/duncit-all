@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import KpiTile, { type TilePeriod } from '../../../src/pages/entity-analytics/KpiTile';
 import type { AnalyticsCompare, AnalyticsKpi } from '../../../src/pages/entity-analytics/queries';
-import { byTestId, mount } from '../../dom';
+import { byTestId, mount, queryTestId } from '../../dom';
 import { COPY, kpi } from '../../mocks/analytics';
 
 const LAST_30: TilePeriod = { days: 30, compare: 'PREVIOUS' };
@@ -50,6 +50,13 @@ describe('KpiTile', () => {
     const text = await tileText(kpi({ key: 'pods_held', value: 4, previous: 0 }));
     expect(text).toContain('+4');
     expect(text).not.toContain('%');
+  });
+
+  it('takes a goal, except on a tile that shows one website at a time', async () => {
+    const { rerender } = await mount(<KpiTile kpi={kpi()} period={LAST_30} entity="PODS" />);
+    expect(queryTestId('analytics-kpi-target-button-pods-held')).not.toBeNull();
+    await rerender(<KpiTile kpi={kpi()} period={{ ...LAST_30, site: 'ADS' }} entity="GOOGLE_ANALYTICS" />);
+    expect(queryTestId('analytics-kpi-target-button-pods-held')).toBeNull();
   });
 
   it('marks a live count as right now, with nothing to compare', async () => {

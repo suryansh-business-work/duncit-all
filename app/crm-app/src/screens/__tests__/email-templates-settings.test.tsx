@@ -78,8 +78,8 @@ const settingsDoc = (patch: Record<string, unknown> = {}) => ({
   theme: THEME,
   defaults: { ...THEME, primary_color: '#4F46E5' },
   fonts: [
-    { key: 'inter', label: 'Inter' },
-    { key: 'poppins', label: 'Poppins' },
+    { key: 'inter', label: 'Inter', stack: 'Inter, sans-serif' },
+    { key: 'poppins', label: 'Poppins', stack: 'Poppins, sans-serif' },
   ],
   ...patch,
 });

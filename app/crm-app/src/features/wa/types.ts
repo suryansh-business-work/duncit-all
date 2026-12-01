@@ -7,7 +7,10 @@ import type {
   CrmAppWaMessagesDocument,
   CrmAppWaSafetyDocument,
 } from '@/graphql/waOps';
+import type { CrmAppWhatsappAccountsDocument } from '@/graphql/whatsappGenerator';
 
+/** A linked WhatsApp account, or one being linked. */
+export type WaAccount = ResultOf<typeof CrmAppWhatsappAccountsDocument>['waAccounts'][number];
 export type WaSafety = ResultOf<typeof CrmAppWaSafetyDocument>['waSafety'];
 export type WaLog = ResultOf<typeof CrmAppWaGatewayLogsDocument>['waGatewayLogs']['items'][number];
 export type WaMessage = ResultOf<typeof CrmAppWaMessagesDocument>['waMessages']['items'][number];

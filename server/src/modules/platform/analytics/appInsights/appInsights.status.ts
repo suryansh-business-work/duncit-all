@@ -66,7 +66,7 @@ async function storeStatus(store: AppInsightStore, environment: Environment) {
     last_error: state?.last_error || null,
     first_day: days.first,
     last_day: days.last,
-    setup_url: linkUrl(consoleLink('tech', `/?selectedtab_category=${ENV_CATEGORY_OF[store]}`), environment),
+    setup_url: linkUrl(consoleLink('tech', `/?section=${ENV_CATEGORY_OF[store]}`), environment),
   };
 }
 

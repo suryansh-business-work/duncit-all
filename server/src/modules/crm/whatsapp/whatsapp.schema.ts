@@ -8,13 +8,20 @@ export const waLeadsTypeDefs = gql`
     ERROR
   }
 
-  "Gateway connection config + live session status (the API key is never returned)."
+  "One linked WhatsApp account and its live session status. The server keeps the gateway's address and key."
   type WaConnection {
-    base_url: String!
+    "For account_id arguments; the first account's id is default."
+    id: ID!
+    base_url: String! @deprecated(reason: "The server finds the gateway by itself.")
     session_id: String!
-    has_api_key: Boolean!
+    has_api_key: Boolean! @deprecated(reason: "The server mints and keeps the gateway key by itself.")
     status: WaStatus!
+    "The linked number, with its country code; null while nothing is linked."
     phone: String
+    "The WhatsApp profile name of the linked account."
+    name: String
+    "A number is linked, whether it is connected right now or not."
+    is_linked: Boolean!
     last_error: String
     connected_at: String
   }
@@ -24,9 +31,9 @@ export const waLeadsTypeDefs = gql`
     status: WaStatus!
   }
 
-  "Result of generating a fresh gateway API key (the key is returned once)."
+  "Result of generating a fresh gateway API key. The key stays on the server; api_key is masked."
   type WaGeneratedKey {
-    api_key: String!
+    api_key: String! @deprecated(reason: "The server keeps the key; this is masked.")
     connection: WaConnection!
   }
 
@@ -46,6 +53,8 @@ export const waLeadsTypeDefs = gql`
     community_jid: String
     "Only contacts of this group (waContacts)."
     group_jid: String
+    "Only what this linked account knows, by its number (a value of waContactFacets accounts): waContacts, waGroups and waCommunities; on waUserLeads, the account that found the lead."
+    account: String
     "Column filters — honoured by waUserLeads, waContacts, waGroups, waBroadcasts and waGatewayLogs."
     filters: [TableFilterInput!]
     "Nested AND / OR rules on top of the column filters (waUserLeads)."
@@ -60,6 +69,8 @@ export const waLeadsTypeDefs = gql`
     name: String!
     groups_count: Int!
     members_count: Int!
+    "Numbers of the linked accounts that can see it."
+    accounts: [String!]!
   }
   type WaCommunityPage {
     items: [WaCommunity!]!
@@ -80,8 +91,10 @@ export const waLeadsTypeDefs = gql`
     description: String
     "Only admins can post."
     is_announce: Boolean!
-    "The linked account is an admin."
+    "One of the linked accounts is an admin."
     is_admin: Boolean!
+    "Numbers of the linked accounts that are in it."
+    accounts: [String!]!
     group_created_at: String
     synced_at: String
     ai_city: String
@@ -120,7 +133,10 @@ export const waLeadsTypeDefs = gql`
     messages_count: Int!
     last_message_at: String
     last_message_text: String
+    "Number of the account that found this person first."
     source_account: String
+    "Numbers of every linked account that knows this person."
+    accounts: [String!]!
     is_lead: Boolean!
     is_duncit_user: Boolean!
     extracted_at: String
@@ -249,6 +265,12 @@ export const waLeadsTypeDefs = gql`
     named: Int!
     already_leads: Int!
     duncit_users: Int!
+    "The account it reads; null reads every connected one."
+    account_id: ID
+    "Number of the account being read now."
+    account_phone: String
+    accounts_total: Int!
+    accounts_done: Int!
     error: String
     started_at: String
     finished_at: String
@@ -294,15 +316,28 @@ export const waLeadsTypeDefs = gql`
   input WaExtractionInput {
     "Read each group's recent messages too, for members' names and what they wrote. Slower."
     read_messages: Boolean
+    "The account to read, an id from waAccounts; left out, every connected one."
+    account_id: ID
   }
 
   extend type Query {
-    "Stored gateway config + last-known status (no network call)."
-    waConnection: WaConnection!
-    "Refreshes the session status from the gateway, then returns it."
-    waStatus: WaConnection!
+    "Every linked WhatsApp account, the first one first; refresh asks the gateway about each before answering."
+    waAccounts(refresh: Boolean): [WaConnection!]!
+    "An account's last-known status (no network call)."
+    waConnection(
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): WaConnection!
+    "Refreshes an account's session status from the gateway, then returns it."
+    waStatus(
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): WaConnection!
     "Current QR data URL to scan + session status."
-    waQr: WaQr!
+    waQr(
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): WaQr!
     "Dashboard counters (leads / communities / groups / contacts)."
     waLeadStats: WaLeadStats!
     "Cached communities (paginated + searchable)."
@@ -325,16 +360,43 @@ export const waLeadsTypeDefs = gql`
 
   extend type Mutation {
     "Save the gateway URL / API key. The URL must be http(s) and a new key must be accepted by the gateway."
-    waSaveConfig(input: WaConfigInput!): WaConnection!
+    waSaveConfig(input: WaConfigInput!): WaConnection! @deprecated(reason: "The server finds the gateway and keeps its key by itself.")
     """
     Mint a dedicated gateway API key and save it. Both arguments are optional: with no
     master_key the server's own gateway master key is used, so nobody copies a key by hand.
     """
     waGenerateApiKey(base_url: String, master_key: String): WaGeneratedKey!
-    "Create/start the session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR)."
-    waConnect(restart: Boolean): WaConnection!
-    "Stop the WhatsApp session; nothing is sent or read until it is connected again."
-    waDisconnect: WaConnection!
+      @deprecated(reason: "The server mints and keeps the gateway key by itself.")
+    "Start linking one more WhatsApp account; read its QR with waQr, or ask for a code with waPairingCode. Refused once the most accounts are linked."
+    waAddAccount: WaConnection!
+    "Create/start an account's session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR)."
+    waConnect(
+      restart: Boolean
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): WaConnection!
+    "A code to type on the phone (WhatsApp, Linked devices, Link with phone number) instead of scanning the QR of an account being linked."
+    waPairingCode(
+      "The number to link, with its country code, digits only."
+      phone: String!
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): String!
+    "Stop an account's session; nothing is sent or read with it until it is connected again. The number stays linked."
+    waDisconnect(
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): WaConnection!
+    "Log an account out of WhatsApp: the number is unlinked and its bulk sends pause. What was extracted stays."
+    waLogout(
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): WaConnection!
+    "Give up linking an account nobody scanned yet. Refused for a linked account."
+    waCancelLinking(
+      "An account's id from waAccounts; left out, the first one."
+      account_id: ID
+    ): Boolean!
     "Synchronous pull of latest communities/groups/contacts into the cache."
     waRefresh: WaSyncResult!
     "Start a non-blocking background extraction; poll waExtraction for progress. No lead is created by it."

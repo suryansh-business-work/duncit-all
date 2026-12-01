@@ -85,6 +85,7 @@ describe('what a WhatsApp campaign said', () => {
     expect(facts).toHaveTextContent('CategoryMarketing');
     expect(screen.getByRole('link', { name: 'a.jpg' })).toHaveAttribute('href', 'https://cdn.test/a.jpg');
     expect(facts).toHaveTextContent('Send againEvery 7 days');
+    expect(facts).toHaveTextContent('People with no nameLeft out');
     expect(facts).toHaveTextContent('Quiet hoursSend inside quiet hours too');
     expect(screen.getByText('The message that went out')).toBeInTheDocument();
     expect(screen.getByText('A value such as {{first_name}} is each person’s own.')).toBeInTheDocument();

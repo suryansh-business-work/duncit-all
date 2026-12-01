@@ -43,6 +43,24 @@ describe('DetailsDrawer', () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it('is as wide as a row’s details need, or wide enough for a table', () => {
+    const css = () => Array.from(document.querySelectorAll('style'), (style) => style.textContent).join('');
+    const { rerender } = render(
+      <DetailsDrawer open title="Row" closeLabel="Close" onClose={vi.fn()}>
+        <span>body</span>
+      </DetailsDrawer>,
+    );
+    expect(css()).toContain('width:560px');
+    expect(css()).not.toContain('width:960px');
+
+    rerender(
+      <DetailsDrawer open size="lg" title="Row" closeLabel="Close" onClose={vi.fn()}>
+        <span>body</span>
+      </DetailsDrawer>,
+    );
+    expect(css()).toContain('width:960px');
+  });
+
   it('renders nothing while closed', () => {
     render(
       <DetailsDrawer open={false} title="Hidden" closeLabel="Close" onClose={vi.fn()}>

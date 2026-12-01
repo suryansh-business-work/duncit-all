@@ -184,7 +184,7 @@ describe('profileMenuSections', () => {
       { id: 'work', items: ['gigs', 'membership'] },
       { id: 'loyalty', items: ['duncit-coin', 'gift-cards-buy', 'gift-cards-redeem', 'referral'] },
       { id: 'shopping', items: ['shop', 'cart', 'food-orders', 'orders', 'addresses', 'rentals'] },
-      { id: 'account', items: ['account', 'saved', 'contacts', 'verification', 'tour', 'plans'] },
+      { id: 'account', items: ['account', 'saved', 'contacts', 'verification', 'ai-usage', 'tour', 'plans'] },
       { id: 'support', items: ['help', 'faqs', 'tutorials'] },
     ]);
   });
@@ -195,7 +195,7 @@ describe('profileMenuSections', () => {
       { id: 'work', items: ['gigs'] },
       { id: 'loyalty', items: ['duncit-coin', 'referral'] },
       { id: 'shopping', items: ['food-orders', 'rentals'] },
-      { id: 'account', items: ['account', 'saved', 'contacts', 'verification'] },
+      { id: 'account', items: ['account', 'saved', 'contacts', 'verification', 'ai-usage'] },
       { id: 'support', items: ['help', 'faqs', 'tutorials'] },
     ]);
   });

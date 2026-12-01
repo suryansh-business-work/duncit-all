@@ -51,6 +51,7 @@ exports:
   - 'useBranding'
   - 'getSafeRedirectPath'
   - 'parseEnvRoles'
+  - 'DashboardHeading'
   - 'WelcomeDashboard'
   - 'AccountSummaryCard'
   - 'Taskbar'
@@ -164,7 +165,7 @@ const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> 
 
 ### The profile page
 
-`ProfilePage` takes no props — every portal mounts the same one. It has four tabs, selected by
+`ProfilePage` takes no props — every portal mounts the same one. It has five tabs, selected by
 `?selectedtab=` so a link can open one directly:
 
 | Tab | What it holds | Server operations |
@@ -173,6 +174,7 @@ const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> 
 | `security` | Change or create the password (current password → emailed 6-digit code → new password), when it last changed, **Authenticator app** (set up / turn off), **Sign out of all devices** | `myConnectedAccounts`, `requestPasswordChangeOtp`, `changePasswordWithOtp`, `startTwoFactorSetup`, `enableTwoFactor`, `disableTwoFactor`, `signOutEverywhere` |
 | `activity` | Last sign-in and method, linked Google account (read-only), and a `@duncit/table` of every sign-in kept by the server (90 days): when, method, approximate location (offline geo-IP), browser/OS/device, which console or app, IP | `myConnectedAccounts`, `myLoginActivity` |
 | `notifications` | Email categories, WhatsApp categories (locked rows shown, never hidden), which channels may carry sign-in codes | `myMailPreferences`, `myWhatsappPreference`, `myCommunicationPreference` and their setters |
+| `ai-usage` | The person's AI limit, what they used, what it went on and from which app and device, their requests and a request for more | `myAiUsage`, `requestMoreAiUsage` |
 
 The rules are mWeb's, not a portal copy: names, bio and links validate through
 `@duncit/forms/schemas` (`makeProfileNameSchemas`, `makeProfileBioSchema`, `makeProfileLinksSchema`),
@@ -491,6 +493,7 @@ mountWelcomePortal({
 | `routes` | `(authed) => ReactNode` | no | The console's own `<Route>`s. `authed(<Page />)` puts a page behind the login gate and inside the chrome. They sit before the catch-all, so an unknown path still opens `/`. |
 | `home` | `ReactElement` | no | The console's own page at `/` in place of the welcome dashboard, behind the same login gate and chrome. The Logs console passes its Logs dashboard here. |
 | `i18nFallback` | `FlatCatalogue` | no | The copy those screens read, compiled in — passed straight to `mountPortal`. |
+| `typePolicies` | `TypePolicies` | no | The Apollo cache's rules, replacing the shell's own. The Workflows console says that a step's id is unique only inside its workflow. |
 
 A console that outgrows it (Communications did) builds the same pieces itself —
 `createPortalRuntime(appConfig, resolvePortalGraphqlUrl(import.meta.env))` + `mountPortal` with its own
@@ -516,6 +519,7 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `breadcrumbLabelMap` | `Record<string, string>` | no | `undefined` | Route-segment → label overrides. |
 | `emailValidation` | `boolean` | no | `true` | A Validate button beside every email address (every grid's email column, and any `EmailValidateButton`). The partner app turns it off: the server runs checks for staff consoles only. |
 | `detailedChangeLogs` | `boolean` | no | `false` | Every grid's **Change logs** drawer also shows the account's email and roles, the surface, the IP address and the browser. The Finance console turns it on. |
+| `headerActions` | `ReactNode` | no | `undefined` | The portal's own buttons in the header, before the platform's; `PortalAppShell` takes it too. The Marketing console puts its notification bell here. |
 | `sidebarHeader` | `ReactNode` | no | `undefined` | Rendered under the sidebar branding, above the menu; hidden on the icon rail. The Partner console puts its studio switcher here. |
 | `children` | `ReactNode` | yes | — | The routed page. |
 
@@ -900,6 +904,34 @@ staff chat's state is: the shell renders in all seventeen consoles and each is i
 localStorage would mean "per portal you happen to have open". The position is stored as a fraction
 of the available travel, not a pixel offset, so a tab placed on a 4K monitor is still reachable on a
 laptop.
+
+## Recording a staff call
+
+Nobody is recorded without being asked. The record button asks the other person
+(`useRecordingConsent`), and the recorder starts only on their Allow. While it runs their call
+window says who is recording, with a Stop recording button (`RecordingNotice`). Every take asks
+again. A browser tab from before this change cannot answer, so nothing is recorded.
+
+The server relays the question and keeps the answer on the call (`recording_consent_at`). Only a
+recording with one is turned into text, and the call row then offers Read the transcript. Only the
+two people on the call can read it; being a Super Admin is not enough. A recording is attached to the call it was taken
+on (`useTakeCall`), also when another call starts before it is ready.
+
+## Chat theme
+
+How a person's own messages look in a console's chats. One choice per person, kept on the server
+(`chatTheme` / `saveChatTheme`), so Marketing's Direct Messages and Duncit Intel show the same one.
+What each looks like is `@duncit/theme`'s `chatBubbleColors`.
+
+| Export | What it does |
+| --- | --- |
+| `useChatTheme()` | `{ theme, pick }`: the caller's theme, and a pick that shows at once and steps back with a toast when it could not be saved. |
+| `ChatThemeButton` | The settings icon with the menu of themes; give it `theme` and `onPick`. |
+| `ChatThemeContext` | Wrap the messages in it: `<ChatThemeContext value={theme}>`. |
+| `useChatBubble()` | In a bubble: `const bubble = useChatBubble()`, then `sx={(theme) => ({ ...bubble(theme) })}`. |
+
+The copy is `shell.chatTheme.*`.
+
 ## Background tasks in the header
 
 Work that outlives a page runs on the server as a **background job**, and the header shows it. Each
@@ -972,6 +1004,14 @@ takes none. `ModelNotice` is the price and the warnings on their own.
 ```tsx
 <RhfModelSelect control={control} name="vision_model" kind="VISION" label={t('intel.settings.media.visionModel')} />
 ```
+
+## When AI is stopped by a limit
+
+`mountPortal` adds `aiLimitLink` to the console's Apollo client and mounts `AiLimitHost`, so any AI call a limit
+refuses opens one dialog: what was used, when it starts again, **Request more usage**, and **See my usage**
+(Profile › AI usage, `AI_USAGE_TAB_PATH`). A screen that calls AI needs nothing for it. A stream or REST route
+raises it with `raiseAiLimit(aiLimitFromCode(code))` from `@duncit/utils`. Every request also carries the
+console's key and surface (`APP_HEADER`, `SURFACE_HEADER`), which is how usage is counted per portal.
 
 ## Coverage gate
 

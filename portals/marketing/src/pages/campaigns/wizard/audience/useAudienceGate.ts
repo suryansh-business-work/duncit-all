@@ -18,6 +18,8 @@ interface Args {
   devices?: readonly CampaignDevice[];
   /** WhatsApp: the template's variables, which somebody may have nothing for. */
   templateParams?: readonly string[];
+  /** WhatsApp: people with no name on record get it too. */
+  includeUnnamed?: boolean;
   /** A saved campaign's own messages do not count against its people. */
   campaignId?: string;
 }
@@ -43,9 +45,9 @@ function saidOf(problem: Problem | null, pressed: boolean): AudienceProblem | nu
  * The audience check: asked as soon as an audience is picked, and what stands
  * between it and the next step. Nobody is left out without somebody saying so.
  */
-export function useAudienceGate({ channel, audience, devices, templateParams, campaignId }: Readonly<Args>) {
+export function useAudienceGate({ channel, audience, devices, templateParams, includeUnnamed, campaignId }: Readonly<Args>) {
   const input = toAudienceInput(audience);
-  const variables = input && { channel, audience: input, devices, template_params: templateParams, campaign_id: campaignId };
+  const variables = input && { channel, audience: input, devices, template_params: templateParams, campaign_id: campaignId, include_unnamed: includeUnnamed || undefined };
   const { data, error, loading, idle, refetch } = useSettledQuery<{ campaignAudienceCheck: CampaignAudienceCheck }>(CAMPAIGN_AUDIENCE_CHECK, variables, SETTLE_MS);
   const [agreedTo, setAgreedTo] = useState('');
   const [pressed, setPressed] = useState(false);
@@ -63,6 +65,8 @@ export function useAudienceGate({ channel, audience, devices, templateParams, ca
   }, [problem]);
 
   return {
+    /** What the check is asked: the people behind it are asked for by the same. */
+    asked: variables,
     check,
     error,
     loading,

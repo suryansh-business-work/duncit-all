@@ -57,7 +57,7 @@ jobs:
 
       - name: Typecheck
         working-directory: server
-        run: pnpm exec tsc --noEmit -p tsconfig.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.json
 
       # Builds the executable schema exactly as the server does at boot, so a
       # duplicated or dangling field fails here instead of crash-looping the

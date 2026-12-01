@@ -167,3 +167,19 @@ describe('the Page by the day', () => {
     expect(network).not.toHaveBeenCalled();
   });
 });
+
+describe('looking for a post', () => {
+  it('asks for each by its id, and tells there from gone', async () => {
+    answer({ id: '500_11' });
+    refuse(400, metaError(100, 'Unsupported get request', { error_subcode: 33 }));
+    const found = await facebookInsights.lookUp(page(), [post('500_11'), post('not-an-id'), video('700')]);
+    expect(paths()).toEqual(['/v23.0/500_11', '/v23.0/700']);
+    expect(query(0)).toEqual({ fields: 'id', access_token: 'tok' });
+    expect([...found]).toEqual([['500_11', 'THERE'], ['700', 'GONE']]);
+  });
+
+  it('does not know of one it may not see', async () => {
+    refuse(400, metaError(10, '(#10) This endpoint requires the pages_read_engagement permission'));
+    expect([...(await facebookInsights.lookUp(page(), [post('500_11')]))]).toEqual([['500_11', 'UNKNOWN']]);
+  });
+});

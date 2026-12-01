@@ -10,11 +10,19 @@ import { wordsOf } from './naming';
 /** Named one by one, each with its reason. */
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['waMessageMedia', 'returns a whole received WhatsApp file as base64 — opened in the CRM'],
+  ['waSaveConfig', 'takes the WhatsApp gateway key: the server mints and keeps it by itself'],
+  ['waGenerateApiKey', 'takes the WhatsApp gateway master key: the server mints and keeps its key by itself'],
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
   // Campaigns. The apps report what a member saw and tapped, and an agent calling
   // it would make the figures up; a campaign's people are read a page at a time.
   ['recordAppCampaignEvent', 'reported by the app as a member sees or taps a campaign'],
+  // A website's own two calls. An agent sees no page and is nobody's visitor, so
+  // its figures and its leads would be made up.
+  ['recordWebsiteExperienceEvents', 'reported by a website as a visitor sees a campaign or an occasion'],
+  ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
+  ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
+  ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],
   // What the iOS build workflows sign and upload with: the .p12 with its
@@ -58,6 +66,8 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // Retired and always refused: a typed reference must never again mark a
   // rental refund paid. Refunds go out through Razorpay (sendRentalRefund).
   ['markRentalRefunded', 'retired: rental refunds are sent through Razorpay, never marked paid by hand'],
+  // Retired and always refused: staff set a host's switches (setHostPricingInclusion).
+  ['setMyVenuePricingInclusion', "retired: a host's venue-offer pricing is set by Duncit staff"],
   // A person's full bank account number and PAN. HR reads them in the console,
   // where every reveal is written to the worker history; never into a chat.
   ['hrEmployeeBankDetails', 'returns a full bank account number and PAN'],
@@ -83,6 +93,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // A change an AI proposed (Duncit Intel, Ask Duncit) waits for a person. An
   // agent deciding it would approve its own request.
   ['intelDecideApproval', 'approving a change Duncit Intel proposed is a human decision'],
+  ['decideWorkflowApproval', 'approving what a workflow asks is a human decision'],
+  // What gives a run more freedom: an agent doing it would loosen what holds it back.
+  ['trustWorkflowStep', 'only a person lets a workflow step change data without asking'],
+  ['updateWorkflowSafety', 'workflow safety settings are changed in the console'],
   ['decideAskDuncitAction', 'approving a change Ask Duncit proposed is a human decision'],
   // The statement's rows are myWalletStatement; this is the file a person saves.
   ['myWalletStatementFile', 'returns a whole statement file as base64 — a download'],
@@ -94,6 +108,22 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['prepareReelExportUpload', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
   ['completeReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
   ['failReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
+  // App Web Simulator. The picture is sent by simulator_screenshot as an image;
+  // approving what an AI asked for, and saying a recording shows nothing private,
+  // are a person's decisions.
+  ['simulatorScreenshot', 'simulator_screenshot sends the picture itself'],
+  ['reviewSimulatorPublication', 'approving a video is a human decision'],
+  ['reviewSimulatorRecording', 'a privacy review is a human decision'],
+  ['saveSimulatorAccess', 'who may do what is decided by a person'],
+  ['removeSimulatorAccess', 'who may do what is decided by a person'],
+  ['setSimulatorEmergencyStop', 'the emergency stop is a person’s switch'],
+  ['simulatorLogsCsv', 'a whole log file is a download'],
+  // A pairing code is typed into the bridge by the person whose computer it is.
+  ['startVideoGenPairing', 'a pairing code is for the person at that computer'],
+  // A watch page's own calls: an agent watches nothing, and its "views" would be made up.
+  ['watchVideo', 'read by a public watch page; agents read videoGenShares'],
+  ['startWatchVideo', 'reported by a watch page when somebody presses play'],
+  ['recordWatchVideo', 'reported by a watch page as somebody watches'],
   // Signed Meta CDN links an AI client cannot open. The media tools read this
   // and send the pictures themselves (marketing_get_social_post_media, _batch,
   // marketing_get_social_video_frames).

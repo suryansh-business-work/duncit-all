@@ -20,7 +20,7 @@ const occasionTabs = (t: Translate): DuncitTabItem<Tab>[] => [
 ];
 
 /**
- * Marketing → Occasions: the festive looks every Duncit app wears — what is
+ * Marketing → Occasions → App Occasions: the festive looks every Duncit app wears — what is
  * live now, the catalogue of looks and their editor, the dates that switch
  * them on, the app's festive icons and the ecomm store's own looks.
  */
@@ -30,7 +30,7 @@ export default function OccasionsPage() {
 
   return (
     <Box sx={{ p: 2 }} data-testid="occasions-page">
-      <PageHeader title={t('marketing.occasions.title')} subtitle={t('marketing.occasions.subtitle')} sx={{ mb: 2 }} />
+      <PageHeader title={t('shell.nav.appOccasions')} subtitle={t('marketing.occasions.subtitle')} sx={{ mb: 2 }} />
       <DuncitTabs {...tabs} idPrefix="occasions" variant="scrollable" scrollButtons="auto" sx={{ mb: 2.5 }} />
       <Box {...tabPanelProps('occasions', tabs.value)}>
         {tabs.value === 'live' && <LiveTab />}

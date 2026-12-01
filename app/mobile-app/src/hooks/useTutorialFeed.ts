@@ -46,12 +46,12 @@ export function useTutorialFeed(filters: TutorialFilters) {
   const [state, setState] = useState<FeedState>(INITIAL);
   const [attempt, setAttempt] = useState(0);
   const generation = useRef(0);
-  const { search, topic, language } = filters;
+  const { search, topic, language, show, focus } = filters;
 
   useEffect(() => {
     const mine = ++generation.current;
     setState(INITIAL);
-    fetchPage({ search, topic, language, focus: '' }, 1)
+    fetchPage({ search, topic, language, show, focus }, 1)
       .then((page) => {
         if (generation.current !== mine) return;
         setState({
@@ -66,13 +66,13 @@ export function useTutorialFeed(filters: TutorialFilters) {
       .catch(() => {
         if (generation.current === mine) setState({ ...INITIAL, loading: false, failed: true });
       });
-  }, [search, topic, language, attempt]);
+  }, [search, topic, language, show, focus, attempt]);
 
   const loadMore = useCallback(() => {
     if (!state.hasMore || state.loadingMore || state.loading) return;
     const mine = generation.current;
     setState((current) => ({ ...current, loadingMore: true }));
-    fetchPage({ search, topic, language, focus: '' }, state.page + 1)
+    fetchPage({ search, topic, language, show, focus }, state.page + 1)
       .then((page) => {
         if (generation.current !== mine) return;
         setState((current) => ({
@@ -90,7 +90,17 @@ export function useTutorialFeed(filters: TutorialFilters) {
         if (generation.current === mine)
           setState((current) => ({ ...current, loadingMore: false }));
       });
-  }, [state.hasMore, state.loadingMore, state.loading, state.page, search, topic, language]);
+  }, [
+    state.hasMore,
+    state.loadingMore,
+    state.loading,
+    state.page,
+    search,
+    topic,
+    language,
+    show,
+    focus,
+  ]);
 
   const patch = useCallback((id: string, next: Partial<TutorialItem>) => {
     setState((current) => ({

@@ -11,14 +11,14 @@
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 // Deep import through @duncit/tabs' own node_modules on purpose: this package
 // only PEER-depends on react-router, and pnpm's auto-installed peer here
 // (6.30.3) is a DIFFERENT instance than the one tabs resolves (6.30.6) — a
 // Router from the wrong instance is invisible to useTabParam's useSearchParams.
 // @ts-expect-error -- untyped deep path; the shape is react-router's own
 import { MemoryRouter } from '../../tabs/node_modules/react-router';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import MediaPickerDialog from '../src/MediaPickerDialog';
 import { IMPORT_REMOTE, PEXELS_SEARCH, UPLOAD_IMAGE, UPLOAD_SETTINGS } from '../src/queries';
@@ -219,6 +219,91 @@ describe('MediaPickerDialog upload flows', () => {
     await screen.findByRole('button', { name: 'Upload document' });
     expect(screen.queryByRole('button', { name: 'Use this image' })).toBeNull();
   });
+
+  describe('with the caller\'s own video rules', () => {
+    const rules = { maxMb: 40, formats: ['mp4', 'webm'], minSeconds: 30, maxSeconds: 60, vertical: true };
+    const videoSettings = (): MockedResponse[] => [
+      {
+        request: { query: UPLOAD_SETTINGS, variables: () => true },
+        result: {
+          data: { uploadSettings: { ...SETTINGS, max_video_mb: 25, allowed_video_formats: ['mp4', 'mov'] } },
+        },
+        maxUsageCount: Number.POSITIVE_INFINITY,
+      },
+    ];
+    const videoFile = (name: string) => new File([new Uint8Array([1, 2, 3])], name, { type: 'video/mp4' });
+
+    /** Every <video> made during the test — jsdom never loads one, so a test says what it read. */
+    const watchVideos = () => {
+      const videos: HTMLVideoElement[] = [];
+      const create = document.createElement.bind(document);
+      const spy = vi.spyOn(document, 'createElement').mockImplementation(((tag: string, options?: ElementCreationOptions) => {
+        const element = create(tag, options);
+        if (element instanceof HTMLVideoElement) videos.push(element);
+        return element;
+      }) as typeof document.createElement);
+      onTestFinished(() => spy.mockRestore());
+      return (read: { videoWidth: number; videoHeight: number; duration: number }) =>
+        act(() => {
+          for (const video of videos.splice(0)) {
+            for (const [key, value] of Object.entries(read)) Object.defineProperty(video, key, { value });
+            fireEvent(video, new Event('loadedmetadata'));
+          }
+        });
+    };
+
+    const pickerForVideos = () =>
+      mount({ accept: 'video/*', deviceOnly: true, videoRules: rules }, videoSettings());
+
+    it('asks for a video and states the limits both sides agree on', async () => {
+      pickerForVideos();
+
+      expect(screen.getByRole('heading', { name: /Select a video/ })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Use this video' })).toHaveProperty('disabled', true);
+      await screen.findByText('MP4 · max 25 MB');
+    });
+
+    it('says what is wrong with the picked video and will not use it', async () => {
+      const loaded = watchVideos();
+      const { onPicked, onClose } = pickerForVideos();
+      await screen.findByText('MP4 · max 25 MB');
+
+      chooseFile(videoFile('short.mp4'));
+      await screen.findByText('short.mp4');
+      loaded({ videoWidth: 1080, videoHeight: 1920, duration: 12 });
+
+      expect((await screen.findByTestId('media-picker-rule-problem')).textContent).toContain(
+        'The video is 12 seconds long. It must be at least 30 seconds.'
+      );
+      const use = screen.getByRole('button', { name: 'Use this video' });
+      expect(use).toHaveProperty('disabled', true);
+      fireEvent.click(use);
+      expect(onPicked).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('lets a video that keeps every rule replace the one that did not', async () => {
+      const loaded = watchVideos();
+      // A browser gives every file its own address; the second pick is read again because of it.
+      const urls = vi.spyOn(URL, 'createObjectURL').mockImplementation((picked) => `blob:${(picked as File).name}`);
+      onTestFinished(() => urls.mockRestore());
+      pickerForVideos();
+      await screen.findByText('MP4 · max 25 MB');
+
+      chooseFile(videoFile('wide.mp4'));
+      await screen.findByText('wide.mp4');
+      loaded({ videoWidth: 1920, videoHeight: 1080, duration: 45 });
+      expect((await screen.findByTestId('media-picker-rule-problem')).textContent).toContain('vertical');
+
+      chooseFile(videoFile('good.mp4'));
+      await screen.findByText('good.mp4');
+      loaded({ videoWidth: 1080, videoHeight: 1920, duration: 45 });
+
+      await waitFor(() => expect(screen.queryByTestId('media-picker-rule-problem')).toBeNull());
+      expect(screen.getByRole('button', { name: 'Use this video' })).toHaveProperty('disabled', false);
+    });
+  });
+
   it('offers only the device tab when the caller says deviceOnly', async () => {
     mount({ deviceOnly: true });
 

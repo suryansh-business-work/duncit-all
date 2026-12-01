@@ -9,6 +9,8 @@ export const linkPreviewTypeDefs = /* GraphQL */ `
     PRODUCT
     "A not-yet-launched city's waitlist page (/city-launch/:slug)."
     LOCATION
+    "A Learnings video (/learnings?v=:id)."
+    TUTORIAL
   }
 
   """

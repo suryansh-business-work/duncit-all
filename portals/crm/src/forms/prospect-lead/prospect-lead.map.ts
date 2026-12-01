@@ -1,4 +1,9 @@
-import type { CrmContact } from '../../api/crm.types';
+import {
+  crmCleanContacts as cleanContacts,
+  crmCleanList as cleanList,
+  crmNumberOrNull as toNumber,
+  crmNumberText as numberToText,
+} from '@duncit/utils';
 import type { CommunityLead, CreatorLead, ProspectLeadBase } from '../../api/prospectLeads.types';
 import { emptyContact } from '../fields/ContactsField';
 import { cleanSocialLinks, socialLinksToForm } from '../validation/socialLinks';
@@ -10,30 +15,6 @@ import {
   type CreatorLeadFormValues,
   type ProspectBackboneValues,
 } from './prospect-lead.types';
-
-const cleanList = (items: string[]) => items.map((item) => item.trim()).filter(Boolean);
-
-const cleanContacts = (contacts: CrmContact[]) =>
-  contacts
-    .filter((c) => c.name || c.mobile_number || c.email || c.whatsapp_number)
-    .map((c) => ({
-      name: c.name.trim(),
-      role: c.role.trim(),
-      mobile_number: c.mobile_number.trim(),
-      whatsapp_number: c.whatsapp_number.trim(),
-      email: c.email.trim(),
-    }));
-
-/** Blank → null; anything else → a number (the schema has already validated it). */
-export const toNumber = (value: string): number | null => {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const n = Number(trimmed);
-  return Number.isFinite(n) ? n : null;
-};
-
-export const numberToText = (value?: number | null): string =>
-  value === null || value === undefined ? '' : String(value);
 
 function backboneInput(v: ProspectBackboneValues) {
   return {

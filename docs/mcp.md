@@ -106,6 +106,7 @@ Ready-made prompts (pick them from the app's prompt / slash menu):
 | `give_commission_offer` | Drafts a Loyalty commission offer, lets you pick the hosts and venues, shows how many that reaches, and publishes (which emails and messages them) only after your yes |
 | `commission_offer_report` | What a commission offer (or all of them) has done: who used it, what Duncit did not earn and which messages failed |
 | `review_openai_models` | Reviews the OpenAI models Duncit runs on: defaults, prices, closing dates; changes one thing at a time after your yes |
+| `review_ai_usage` | Who uses Duncit's AI, what it costs, who is near or over a limit, what ran on people's own subscriptions, and what to answer; changes one thing at a time after your yes |
 | `mobile_apps_status` | Where Duncit and Duncit CRM stand: what is out, what can go out, what stops the rest |
 | `release_mobile_app` | Sends a build to testing or production, after you read its release check and say yes |
 | `handle_store_rejection` | Goes through store rejections and prepares the next submission |
@@ -127,8 +128,10 @@ uploads and who uploaded the biggest files"* (Uploads console).
 - **Risky actions need your yes** — delete, cancel, refund, approve, pay, payout,
   release… refuse to run until the AI passes `mcp_confirm: true` after asking you.
   So do changing commissions or finance settings, adjusting coins, giving roles,
-  sending a campaign, publishing a commission offer, running a server command and
-  changing what an AI may do.
+  sending a campaign, publishing a commission offer, running a server command,
+  changing what an AI may do, taking reported content down or mailing about it,
+  turning a pickup address down, adjusting an account's health, switching a venue
+  or a brand on or off, and changing how long a deleted account is kept.
 - **An AI cannot approve an AI** — deciding a change Duncit Intel or Ask Duncit
   proposed is done by a person in that app, never through MCP.
 - **Read-only connections** cannot run any tool that changes data.
@@ -179,8 +182,9 @@ provider's per-million prices in Settings for the cost column.
 | `INJECTION_SUSPECTED` | The text looked like an injected instruction; if it is really what you want saved, confirm and let the AI retry with `mcp_guard: "warn"` |
 | "Token was issued for another connector" | Each console URL is a separate connection; the gateway token works everywhere |
 | Redirect host not trusted | MCP manager → Settings → Trusted redirect hosts |
-| Uploading a big file fails ("longer than … characters") | Use `uploads_upload_file`: ChatGPT can pass a file from the chat as `file` and the server downloads it, a public https link goes in `file_url`, and content in `file_base64` (about 10 MB a call). Bigger, or too long for the AI to write in one call: `uploads_start_chunked_upload`, then `uploads_upload_file_chunk` for each part, then `uploads_complete_chunked_upload` (up to 300 MB). Last resort: an upload link (`uploads_create_upload_link`), which the AI gives you with a curl command |
-| The AI says it cannot reach server.duncit.com/upload | Its sandbox has no internet access; the server is fine. Ask it to use `uploads_upload_file` (the file travels inside the call). Reconnect the Duncit connector once if the AI does not see that tool |
+| Uploading a big file fails ("longer than … characters") | Use `uploads_upload_file`: ChatGPT can pass a file from the chat as `file` and the server downloads it, a public https link goes in `file_url`, and content in `file_base64` (about 10 MB a call). Bigger, or too long for the AI to write in one call: `uploads_start_chunked_upload`, then `uploads_upload_file_chunk` for each part, then `uploads_complete_chunked_upload` (up to 300 MB). An upload link (`uploads_create_upload_link`) is only for a script or a coding agent on a computer with internet; ChatGPT is refused one |
+| The AI says it cannot reach server.duncit.com/upload | Its sandbox has no internet access; the server is fine. Ask it to call `uploads_upload_file` with the picture as `file`. Refresh the Duncit connector once, so ChatGPT reads the current tool list |
+| A picture ChatGPT made does not go through as `file` | Save the picture, attach it in the same chat and ask again; or put it up on the Upload page of the Uploads console and give ChatGPT its public link |
 
 Developers: `server/src/microservices/mcp/README.md`. Built on the official MCP
 TypeScript SDK v2 (github.com/modelcontextprotocol); serves protocol revision

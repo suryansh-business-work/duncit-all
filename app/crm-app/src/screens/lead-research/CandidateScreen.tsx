@@ -1,44 +1,92 @@
-import { useLayoutEffect, useState } from 'react';
-import { Linking, ScrollView } from 'react-native';
+import { useLayoutEffect } from 'react';
+import { RefreshControl, ScrollView } from 'react-native';
 import {
   useNavigation,
   useRoute,
   type NavigationProp,
   type RouteProp,
 } from '@react-navigation/native';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 import {
   CRM_CANDIDATE_STATUS_KEY,
   CRM_CANDIDATE_STATUS_TONE,
   CRM_QUALIFICATION_KEY,
   CRM_QUALIFICATION_TONE,
-  crmFormatScore,
+  crmLabelOf,
 } from '@duncit/utils';
 
 import { Card } from '@/components/Card';
 import { DuncitButton } from '@/components/DuncitButton';
+import { usePullRefresh } from '@/components/list-controls';
+import { ActionBar } from '@/components/mobile/ActionBar';
 import { StateView } from '@/components/StateView';
 import { ToneChip } from '@/components/ToneChip';
-import { isLeadKind } from '@/features/leads/leadKinds';
 import { CrmAppLeadCandidateDocument } from '@/graphql/leadResearch';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
-import { CandidateDecision, type Outcome } from './CandidateDecision';
+import { QualityRing } from '@/screens/lead/tabs/quality/QualityRing';
+import { OutcomeLine } from './ApprovalOutcomes';
+import {
+  CandidateDecisionRecord,
+  CandidateDuplicates,
+  CandidateFacts,
+  CandidateSources,
+} from './CandidateFacts';
+import { CandidateBreakdown, CandidateEvidence, CandidateGaps } from './CandidateScore';
+import { DecisionDialogs } from './DecisionDialogs';
+import type { Candidate } from './research.types';
+import { useCandidateActions } from './useCandidateActions';
 
-/** The portal's own words for each add-to-CRM outcome (literal keys for the localization gate). */
-const OUTCOME_KEY: Record<string, string> = {
-  ADDED: 'crm.leadResearch.outcomeAdded',
-  DUPLICATE: 'crm.leadResearch.outcomeDuplicate',
-  NOT_QUALIFIED: 'crm.leadResearch.outcomeNotQualified',
-  SKIPPED: 'crm.leadResearch.outcomeSkipped',
-  FAILED: 'crm.leadResearch.outcomeFailed',
-};
+const SCOPE = 'crm-app/Candidate';
 
-/** One researched candidate: who it is, how it scored, what is missing, where it was found — and the decision. */
+/** Who it is and how it scored: the ring in its band's colour, the classification, qualification and status. */
+function CandidateHead({ candidate }: Readonly<{ candidate: Candidate }>) {
+  const { t } = useTranslation();
+  return (
+    <YStack gap="$2">
+      <Text fontSize="$8" fontWeight="800" role="heading">
+        {candidate.name}
+      </Text>
+      <Text color="$muted">{t(`crmApp.kind.${candidate.lead_type}`)}</Text>
+      <XStack alignItems="center" gap="$3">
+        <QualityRing
+          score={candidate.score}
+          tone={candidate.tone}
+          label={candidate.classification_label}
+          size="large"
+          testID="candidate-ring"
+        />
+        <YStack flex={1} gap="$1.5">
+          <Text fontWeight="700" fontSize="$5">
+            {candidate.classification_label || t('crm.leadQuality.notScored')}
+          </Text>
+          <XStack gap="$2" flexWrap="wrap">
+            <ToneChip
+              label={crmLabelOf(t, CRM_QUALIFICATION_KEY, candidate.qualification)}
+              tone={CRM_QUALIFICATION_TONE[candidate.qualification] ?? 'default'}
+            />
+            <ToneChip
+              label={crmLabelOf(t, CRM_CANDIDATE_STATUS_KEY, candidate.status)}
+              tone={CRM_CANDIDATE_STATUS_TONE[candidate.status] ?? 'default'}
+              testID="candidate-status"
+            />
+          </XStack>
+        </YStack>
+      </XStack>
+    </YStack>
+  );
+}
+
+/**
+ * One researched candidate: its Quality Score, why (criteria, evidence and the
+ * pages it was found on), the CRM leads it duplicates, and Add to CRM / Reject
+ * while it is still waiting for review.
+ */
 export function CandidateScreen() {
   const { t } = useTranslation();
+  const theme = useTheme();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const { params } = useRoute<RouteProp<AppStackParamList, 'Candidate'>>();
   const { data, loading, error, refetch } = useGqlQuery(
@@ -46,133 +94,74 @@ export function CandidateScreen() {
     { id: params.id },
     { fallbackError: t('crmApp.common.loadFailed') },
   );
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
-  const c = data?.crmLeadCandidate ?? null;
+  const actions = useCandidateActions(() =>
+    fireAndForget(refetch(), logs.crmApp, SCOPE, 'refetch'),
+  );
+  const pull = usePullRefresh(refetch, SCOPE);
+  const candidate = data?.crmLeadCandidate ?? null;
 
   useLayoutEffect(() => {
-    navigation.setOptions({ title: c?.name ?? t('crm.leadResearch.details') });
-  }, [navigation, c?.name, t]);
+    navigation.setOptions({ title: candidate?.name ?? t('crm.leadResearch.details') });
+  }, [navigation, candidate?.name, t]);
 
-  if (!c) {
+  if (!candidate) {
     const notFound = data && !loading ? t('crmApp.research.notFound') : null;
     return <StateView loading={loading && !data} error={error ?? notFound} onRetry={refetch} />;
   }
-  const dash = t('crmApp.common.dash');
-  const open = (url: string) =>
-    fireAndForget(Linking.openURL(url), logs.crmApp, 'crm-app/Candidate', 'openURL');
-  const facts = [
-    c.address,
-    [c.area, c.city].filter(Boolean).join(', '),
-    c.category,
-    ...c.phones,
-    ...c.emails,
-  ].filter(Boolean);
-  const crmLeadId = c.crm_lead_id;
+  const outcome = actions.results.outcomes.find((entry) => entry.candidate_id === candidate.id);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-      <YStack gap="$1">
-        <Text fontSize="$8" fontWeight="800" role="heading">
-          {c.name}
-        </Text>
-        <XStack gap="$2" flexWrap="wrap" alignItems="center">
-          <Text color="$muted">{t(`crmApp.kind.${c.lead_type}`)}</Text>
-          <ToneChip
-            label={t(CRM_CANDIDATE_STATUS_KEY[c.status] ?? c.status)}
-            tone={CRM_CANDIDATE_STATUS_TONE[c.status] ?? 'default'}
-            testID="candidate-status"
-          />
-          {c.qualification ? (
-            <ToneChip
-              label={t(CRM_QUALIFICATION_KEY[c.qualification] ?? c.qualification)}
-              tone={CRM_QUALIFICATION_TONE[c.qualification] ?? 'default'}
+    <YStack flex={1} backgroundColor="$background">
+      <ScrollView
+        contentContainerStyle={{ padding: 16, gap: 12 }}
+        refreshControl={<RefreshControl {...pull} tintColor={theme.accentText?.val} />}
+      >
+        <CandidateHead candidate={candidate} />
+        {outcome ? (
+          <YStack role="status" aria-live="polite">
+            <Card testID="candidate-outcome">
+              <OutcomeLine outcome={outcome} results={actions.results} />
+            </Card>
+          </YStack>
+        ) : null}
+        {actions.rejected === null ? null : (
+          <Text color="$success" role="status" aria-live="polite" testID="candidate-rejected">
+            {t('crm.leadResearch.rejectedCount', { count: actions.rejected })}
+          </Text>
+        )}
+        <CandidateDuplicates candidate={candidate} />
+        <CandidateFacts candidate={candidate} />
+        <CandidateSources candidate={candidate} />
+        <CandidateBreakdown candidate={candidate} />
+        <CandidateEvidence candidate={candidate} />
+        <CandidateGaps candidate={candidate} />
+        <CandidateDecisionRecord candidate={candidate} />
+      </ScrollView>
+      {candidate.status === 'NEW' ? (
+        <ActionBar layout="buttons" testID="candidate-actions">
+          <YStack flex={1}>
+            <DuncitButton
+              label={t('crm.leadResearch.reject')}
+              onPress={() => actions.request('reject', [candidate])}
+              variant="outline"
+              tone="danger"
+              disabled={actions.busy}
+              fullWidth
+              testID="candidate-reject"
             />
-          ) : null}
-        </XStack>
-        <Text fontWeight="700">
-          {t('crmApp.research.score', {
-            vars: { score: crmFormatScore(c.score, dash), label: c.classification_label || dash },
-          })}
-        </Text>
-      </YStack>
-      {outcome ? (
-        <Card title={t('crm.leadResearch.decision')} testID="candidate-outcome">
-          <Text fontWeight="700">{t(OUTCOME_KEY[outcome.outcome] ?? outcome.outcome)}</Text>
-          {outcome.message ? <Text color="$muted">{outcome.message}</Text> : null}
-        </Card>
+          </YStack>
+          <YStack flex={1}>
+            <DuncitButton
+              label={t('crm.leadResearch.addToCrm')}
+              onPress={() => actions.request('approve', [candidate])}
+              disabled={actions.busy}
+              fullWidth
+              testID="candidate-approve"
+            />
+          </YStack>
+        </ActionBar>
       ) : null}
-      {c.status === 'NEW' ? (
-        <CandidateDecision
-          candidateId={c.id}
-          onDecided={(result) => {
-            setOutcome(result);
-            fireAndForget(refetch(), logs.crmApp, 'crm-app/Candidate', 'refetch');
-          }}
-        />
-      ) : null}
-      {crmLeadId && isLeadKind(c.lead_type) ? (
-        <DuncitButton
-          label={t('crm.leadResearch.openLead')}
-          onPress={() => navigation.navigate('LeadDetail', { kind: c.lead_type, id: crmLeadId })}
-          variant="outline"
-          testID="candidate-open-lead"
-        />
-      ) : null}
-      {c.duplicates.length > 0 ? (
-        <Card
-          title={t('crm.leadResearch.duplicatesTitle', {
-            count: c.duplicates.length,
-            vars: { count: c.duplicates.length },
-          })}
-          testID="candidate-duplicates"
-        >
-          {c.duplicates.map((d) => (
-            <Text key={`${d.entity_type}:${d.lead_id}`}>
-              {d.lead_name} —{' '}
-              {t('crm.leadResearch.duplicateMatch', {
-                vars: { kind: t(`crmApp.kind.${d.entity_type}`), match: d.match },
-              })}
-            </Text>
-          ))}
-        </Card>
-      ) : null}
-      <Card title={t('crm.leadResearch.details')}>
-        {facts.map((fact) => (
-          <Text key={fact}>{fact}</Text>
-        ))}
-        {c.description ? <Text color="$muted">{c.description}</Text> : null}
-        {c.website ? (
-          <Text role="link" color="$accentText" onPress={() => open(c.website ?? '')}>
-            {c.website}
-          </Text>
-        ) : null}
-        {c.instagram_url ? (
-          <Text role="link" color="$accentText" onPress={() => open(c.instagram_url ?? '')}>
-            {c.instagram_handle || c.instagram_url}
-          </Text>
-        ) : null}
-      </Card>
-      <Card title={t('crm.leadResearch.missingEvidence')}>
-        {c.missing_evidence.length === 0 ? (
-          <Text color="$muted">{t('crm.leadResearch.nothingMissing')}</Text>
-        ) : null}
-        {c.missing_evidence.map((item) => (
-          <Text key={item}>{item}</Text>
-        ))}
-      </Card>
-      <Card title={t('crm.leadResearch.sourcesFound')}>
-        {c.sources.map((s) => (
-          <Text
-            key={s.url}
-            role="link"
-            color="$accentText"
-            onPress={() => open(s.url)}
-            numberOfLines={1}
-          >
-            {s.title || s.url}
-          </Text>
-        ))}
-      </Card>
-    </ScrollView>
+      <DecisionDialogs actions={actions} />
+    </YStack>
   );
 }

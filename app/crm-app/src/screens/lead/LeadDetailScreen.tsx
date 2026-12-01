@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
 import {
   useFocusEffect,
@@ -16,6 +16,7 @@ import { TabBar } from '@/components/TabBar';
 import { MOBILE } from '@/constants/design';
 import { isLeadKind, type LeadKind } from '@/features/leads/leadKinds';
 import { useLead } from '@/features/leads/useLead';
+import { RefreshSignal, useRefreshSignal } from '@/hooks/refreshSignal';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { LeadOverviewTab } from './LeadOverviewTab';
@@ -26,19 +27,38 @@ const SCOPE = 'crm-app/LeadDetailScreen';
 /** The kind line scrolls away; the tab row (child 1) stays pinned under the header. */
 const STICKY_TABS = [1];
 
-function LeadDetail({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
+interface Props {
+  kind: LeadKind;
+  id: string;
+  /** What the page was opened with: a new link to a tab of a lead already open switches to it. */
+  opened: Readonly<{ tab?: string }>;
+}
+
+function LeadDetail({ kind, id, opened }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const [tab, setTab] = useState<string>('overview');
+  const [tab, setTab] = useState<string>(opened.tab ?? 'overview');
   const [leadValues, setLeadValues] = useState<Readonly<Record<string, string>>>();
   const { lead, loading, error, refetch } = useLead(kind, id, t('crmApp.common.loadFailed'));
   const reload = useCallback(() => {
     fireAndForget(refetch(), logs.crmApp, SCOPE, 'refetch');
   }, [refetch]);
+  const [signal, refreshTab] = useRefreshSignal();
+  const shown = useRef(false);
 
-  // Re-read on return from Add note / Add reminder / Edit, so the change is there.
-  useFocusEffect(reload);
+  useEffect(() => {
+    if (opened.tab) setTab(opened.tab);
+  }, [opened]);
+  // Back from Add note / Add reminder / Edit: the card and the open tab are read
+  // again, so the change is there. The first time, they are only just loading.
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+      if (shown.current) refreshTab();
+      shown.current = true;
+    }, [reload, refreshTab]),
+  );
   useLayoutEffect(() => {
     if (!lead) return;
     navigation.setOptions({
@@ -84,7 +104,9 @@ function LeadDetail({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
       <YStack flex={1} backgroundColor="$background">
         {kindLine}
         {tabBar}
-        <Pane {...props} />
+        <RefreshSignal.Provider value={signal}>
+          <Pane {...props} leadValues={leadValues} />
+        </RefreshSignal.Provider>
       </YStack>
     );
   }
@@ -98,11 +120,13 @@ function LeadDetail({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
         {kindLine}
         {tabBar}
         <YStack padding="$4" gap="$3">
-          {Pane ? (
-            <Pane {...props} />
-          ) : (
-            <LeadOverviewTab {...props} onOpenTab={setTab} onLeadValues={setLeadValues} />
-          )}
+          <RefreshSignal.Provider value={signal}>
+            {Pane ? (
+              <Pane {...props} />
+            ) : (
+              <LeadOverviewTab {...props} onOpenTab={setTab} onLeadValues={setLeadValues} />
+            )}
+          </RefreshSignal.Provider>
         </YStack>
       </ScrollView>
       {/* Every tab but Ask AI (its composer sits there) keeps the actions under the thumb. */}
@@ -119,12 +143,12 @@ function LeadDetail({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
   );
 }
 
-/** A lead, opened from a list, search, a reminder, the dialer or the caller ID card. */
+/** A lead, opened from a list, search, a reminder, the dialer, the caller ID card or a link to one of its tabs. */
 export function LeadDetailScreen() {
   const { t } = useTranslation();
   const { params } = useRoute<RouteProp<AppStackParamList, 'LeadDetail'>>();
   // The deep link carries the kind as text; anything the API does not know is "not found".
   if (!isLeadKind(params.kind) || !params.id)
     return <StateView error={t('crmApp.lead.notFound')} />;
-  return <LeadDetail kind={params.kind} id={params.id} />;
+  return <LeadDetail kind={params.kind} id={params.id} opened={params} />;
 }

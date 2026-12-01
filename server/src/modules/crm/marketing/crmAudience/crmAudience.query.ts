@@ -14,6 +14,8 @@ export interface AudienceLead {
   name?: string;
   city?: string;
   area?: string;
+  /** A WhatsApp lead's only. */
+  state?: string;
   lead_status?: string;
   priority?: string;
   lead_source?: string;
@@ -165,7 +167,7 @@ export async function audienceSize(audience: CompiledAudience): Promise<number> 
 
 /** Every lead in an audience with what a send reads, name and contacts. */
 export function audienceLeads(audience: CompiledAudience): PromiseLike<AudienceLead[]> {
-  const { model, stages } = union(audience, (type) => ({ ...called(type), ...SOURCES[type].consent }));
+  const { model, stages } = union(audience, (type) => ({ ...called(type), state: 1, ...SOURCES[type].consent }));
   return model.aggregate<AudienceLead>(stages).allowDiskUse(true);
 }
 

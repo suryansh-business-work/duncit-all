@@ -33,9 +33,10 @@ describe('the AiSensy wallet', () => {
     const facts = screen.getByTestId('wallet-facts');
     expect(facts).toHaveTextContent('NumberDuncit · 919876500000');
     expect(facts).toHaveTextContent('StatusCONNECTED');
-    expect(facts).toHaveTextContent('QualityGood');
+    expect(facts).toHaveTextContent('QualityHigh');
     expect(facts).toHaveTextContent('Messaging tierTIER_1K');
     expect(facts).toHaveTextContent('People a day1,000');
+    expect(screen.getByRole('button', { name: 'Unique recipients per rolling 24h, shared across the business portfolio.' })).toBeInTheDocument();
     expect(facts).toHaveTextContent('AiSensy planPRO');
     expect(facts).toHaveTextContent('Renews on31 Dec 2026');
     expect(facts).toHaveTextContent('Active users this month120 of 1,000');
@@ -43,9 +44,16 @@ describe('the AiSensy wallet', () => {
   });
 
   it('says only what AiSensy said', async () => {
-    renderPanel([ratesMock(), walletMock(makeWallet({ number: '', name: '', status: '', quality: '', tier: '', daily_limit: null, plan: '', plan_renews_on: 'soon', active_users: 7, active_users_quota: 0 }))]);
+    renderPanel([ratesMock(), walletMock(makeWallet({ number: '', name: '', status: '', quality: '', tier: '', daily_limit: null, daily_limit_state: 'UNKNOWN', plan: '', plan_renews_on: 'soon', active_users: 7, active_users_quota: 0 }))]);
     const facts = await screen.findByTestId('wallet-facts');
-    for (const empty of ['Number—', 'Status—', 'Quality—', 'Messaging tier—', 'AiSensy plan—', 'People a dayNo limit known', 'Renews onsoon', 'Active users this month7']) expect(facts).toHaveTextContent(empty);
+    for (const empty of ['Number—', 'Status—', 'Quality—', 'Messaging tier—', 'AiSensy plan—', 'People a dayUnknown', 'Renews onsoon', 'Active users this month7']) expect(facts).toHaveTextContent(empty);
+  });
+
+  it('shows AiSensy’s own word for a tier it cannot read, and no number made of it', async () => {
+    renderPanel([ratesMock(), walletMock(makeWallet({ tier: 'tier_2', daily_limit: null, daily_limit_state: 'UNKNOWN' }))]);
+    const facts = await screen.findByTestId('wallet-facts');
+    expect(facts).toHaveTextContent('Messaging tiertier_2');
+    expect(facts).toHaveTextContent('People a dayUnknown');
   });
 
   it('has no day it renews on when AiSensy names none', async () => {

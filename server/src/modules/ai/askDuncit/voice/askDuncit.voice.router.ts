@@ -7,6 +7,8 @@ import { isFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
 import { resolveRoleKey } from '../rbac/askDuncit.role';
 import { askDuncitSettingsService } from '../settings/askDuncitSettings.service';
 import { unavailableReason } from '../turn/askDuncit.context';
+import { activeAccess, featuresForUser } from '../users/askDuncitUser.policy';
+import { askDuncitUsers } from '../users/askDuncitUser.service';
 import { isAcceptedAudio, speak, transcribe } from './askDuncit.voice';
 
 /**
@@ -43,7 +45,9 @@ async function gate(req: Request, res: Response) {
   const settings = await askDuncitSettingsService.get();
   const role = resolveRoleKey(await effectiveRoleKeys(user.id), String(req.query.role ?? '') || null).role;
   const policy = settings.roles.find((r) => r.role_key === role);
-  if (!policy || unavailableReason(settings, policy, await isFeatureEnabled(ASK_DUNCIT_FLAG)) || !settings.features.voice) {
+  const access = activeAccess(await askDuncitUsers.get(user.id));
+  const voiceOn = featuresForUser(settings.features, access).voice;
+  if (!policy || unavailableReason(settings, policy, await isFeatureEnabled(ASK_DUNCIT_FLAG), access) || !voiceOn) {
     res.status(403).json({ error: 'VOICE_UNAVAILABLE' });
     return null;
   }
@@ -64,7 +68,7 @@ export function audioOf(req: Pick<Request, 'body' | 'get'>): { buffer: Buffer; m
   return { buffer: Buffer.from(body.audio_base64, 'base64'), mime };
 }
 
-const STATUS: Record<string, number> = { DISABLED: 403, NOT_CONFIGURED: 503, TOO_LARGE: 413, EMPTY: 422, UPSTREAM: 502 };
+const STATUS: Record<string, number> = { DISABLED: 403, LIMIT_REACHED: 403, NOT_CONFIGURED: 503, TOO_LARGE: 413, EMPTY: 422, UPSTREAM: 502 };
 
 export function buildAskDuncitVoiceRouter(): Router {
   const router = Router();

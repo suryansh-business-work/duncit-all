@@ -8,15 +8,16 @@ import { isReadable } from '../../src/pages/campaigns/whatsapp/cost/WalletAlerts
 import { asSent, isOurs, linksIn, messageLinks, savedLinks, sentLinks } from '../../src/pages/campaigns/whatsapp/message/links';
 import { campaignOptions } from '../../src/pages/campaigns/whatsapp/message/picker-options';
 import { campaignProblem } from '../../src/pages/campaigns/whatsapp/message/useAisensy';
-import { knownVariables, namedIn, unknownIn, variablesToCheck } from '../../src/pages/campaigns/whatsapp/message/variables';
+import { withoutVariable, writableIn } from '../../src/pages/campaigns/whatsapp/message/coverage';
+import { asFallback, giveFallback, hasFallback, knownVariables, mappedTo, namedIn, unknownIn, usedIn, variablesToCheck } from '../../src/pages/campaigns/whatsapp/message/variables';
 import { costTiles, UNFINISHED } from '../../src/pages/campaigns/whatsapp/overview/overview-tiles';
 import { rateCopy, savedPrice, windowLabel, WINDOWS, withFee } from '../../src/pages/campaigns/whatsapp/rates/rates-copy';
 import { mayEditRates } from '../../src/pages/campaigns/whatsapp/rates/roles';
 import { RATE_NUMBERS } from '../../src/pages/campaigns/whatsapp/rates/whatsapp-rates-form';
-import { categoryLabel, pricePerMessage, qualityColor, qualityLabel, trackingLabel } from '../../src/pages/campaigns/whatsapp/whatsapp-copy';
+import { categoryLabel, dailyLimitLabel, pricePerMessage, qualityColor, qualityLabel, trackingLabel, unnamedText, variableLabel } from '../../src/pages/campaigns/whatsapp/whatsapp-copy';
 import { useCampaignNumbers, type CampaignNumbers } from '../../src/pages/campaigns/rates';
 import type { CampaignState } from '../../src/pages/campaigns/queries';
-import { makeCampaignLink, makeCampaignStats } from '../mocks';
+import { makeAudienceCheck, makeCampaignLink, makeCampaignStats } from '../mocks';
 import {
   makeAisensyCampaign,
   makeAisensyTemplate,
@@ -160,6 +161,72 @@ describe('the variables of a value', () => {
     expect(variablesToCheck([], known)).toBeUndefined();
     expect(variablesToCheck([{ value: '{{first_name}}' }], null)).toBeUndefined();
   });
+
+  it('may have a fallback, whose words change nothing about who is left out', () => {
+    expect(unknownIn('Hi {{first_name|there}}', known)).toBeUndefined();
+    expect(unknownIn('Hi {{frist_name|there}}', known)).toBe('{{frist_name|there}}');
+    // The server reads no more than one, and no braces in it.
+    expect(unknownIn('Hi {{first_name|a|b}}', known)).toBe('{{first_name|a|b}}');
+    expect(unknownIn('Hi {{first_name|{a}}', known)).toBe('{{first_name|{a}}');
+    const asked = (value: string) => variablesToCheck([{ value }], known);
+    expect(asked('Hi {{first_name|there}}')).toEqual(asked('Hi {{first_name|you}}'));
+    expect(asked('Hi {{first_name|there}}')).not.toEqual(asked('Hi {{first_name}}'));
+    expect(asked('Hi {{first_name| }}')).toEqual(['{{first_name}}']);
+  });
+
+  it('are each read with the fallback they were given', () => {
+    expect(usedIn('Hi {{first_name|there}}, {{city}} {{first_name}} {{nope}}', known)).toEqual([
+      { token: '{{first_name|there}}', name: 'first_name', fallback: 'there' },
+      { token: '{{city}}', name: 'city', fallback: '' },
+    ]);
+    expect(usedIn('{{first_name', known)).toEqual([]);
+    expect(usedIn('{{first_name}}', null)).toEqual([]);
+  });
+
+  it('are what a value is filled from only when it is nothing else', () => {
+    expect(mappedTo(' {{first_name|there}} ', known)?.name).toBe('first_name');
+    expect(mappedTo('Hi {{first_name}}', known)).toBeNull();
+    expect(mappedTo('{{first_name}}{{city}}', known)).toBeNull();
+    expect(mappedTo('tonight', known)).toBeNull();
+  });
+
+  it('are given a fallback wherever they are named, and lose it again', () => {
+    expect(giveFallback('Hi {{first_name}}, {{first_name|you}} in {{city}}', 'first_name', 'there')).toBe('Hi {{first_name|there}}, {{first_name|there}} in {{city}}');
+    expect(giveFallback('{{first_name|there}}', 'first_name', '')).toBe('{{first_name}}');
+    // What would end it early is not part of it.
+    expect(giveFallback('{{first_name}}', 'first_name', 'a|{b}')).toBe('{{first_name|ab}}');
+    expect(giveFallback('{{first_name}}', 'first_name', 'to you ')).toBe('{{first_name|to you }}');
+  });
+
+  it('are read as their fallbacks by somebody with nothing on record', () => {
+    expect(asFallback('Hi {{first_name|there}} in {{city}}')).toBe('Hi there in {{city}}');
+    expect([hasFallback('Hi {{first_name|there}}'), hasFallback('Hi {{first_name| }}'), hasFallback('Hi }} {{first_name'), hasFallback('Hi')]).toEqual([true, false, false, false]);
+  });
+
+  it('whose fallback is a link have it tracked', () => {
+    const written = { template_params: ['{{city|https://duncit.com/cities}}'], buttons: [] };
+    expect(savedLinks(written).map(({ url }) => url)).toEqual(['https://duncit.com/cities']);
+  });
+});
+
+describe('how many have a variable', () => {
+  const check = makeAudienceCheck({
+    reachable: 135,
+    skips: [
+      { reason: 'MISSING_VARIABLE', count: 813 },
+      { reason: 'OPTED_OUT', count: 2 },
+    ],
+    variables: [{ name: 'first_name', count: 135 }],
+  });
+
+  it('is said of everybody the message could be written to', () => {
+    expect([writableIn(check), writableIn(makeAudienceCheck({ reachable: 10, skips: [] }))]).toEqual([948, 10]);
+    expect(withoutVariable(check, 'first_name')).toBe(813);
+  });
+
+  it('is not known of one nobody was asked about, or before the answer', () => {
+    expect([withoutVariable(check, 'city'), withoutVariable(null, 'city'), withoutVariable(undefined, 'city')]).toEqual([null, null, null]);
+  });
 });
 
 describe('the AiSensy campaign picker', () => {
@@ -210,12 +277,32 @@ describe('what the codes are called', () => {
   });
 
   it('names the number’s quality in words and a colour', () => {
-    expect(['GREEN', 'yellow', 'RED', 'UNKNOWN'].map((quality) => [qualityLabel(t, quality), qualityColor(quality)])).toEqual([
-      ['Good', 'success'],
+    expect(['GREEN', 'yellow', 'RED', 'UNKNOWN', 'NEW'].map((quality) => [qualityLabel(t, quality), qualityColor(quality)])).toEqual([
+      ['High', 'success'],
       ['Medium', 'warning'],
       ['Low', 'error'],
-      ['UNKNOWN', 'default'],
+      ['Unknown', 'default'],
+      ['NEW', 'default'],
     ]);
+  });
+
+  it('says how many people a day only when the limit is a number', () => {
+    const says = (daily_limit: number | null, daily_limit_state: string) => dailyLimitLabel(t, numbers, { daily_limit, daily_limit_state });
+    expect([says(2_000, 'LIMITED'), says(null, 'UNLIMITED'), says(null, 'NOT_SET'), says(null, 'UNKNOWN'), says(null, 'NEW')]).toEqual(['2,000', 'Unlimited', 'Not set', 'Unknown', 'Unknown']);
+  });
+
+  it('names each variable, leaves one the server has since added as it is, and says whether people with no name get it', () => {
+    expect(['first_name', 'last_name', 'full_name', 'record_name', 'city', 'area', 'state', 'pod'].map((name) => variableLabel(t, name))).toEqual([
+      'First name',
+      'Last name',
+      'Full name',
+      'Name on the record',
+      'City',
+      'Area',
+      'State',
+      'pod',
+    ]);
+    expect([unnamedText(t, true), unnamedText(t, false)]).toEqual(['Included', 'Left out']);
   });
 
   it('says how much is known of who followed a link', () => {
@@ -340,7 +427,7 @@ describe('what a campaign has cost', () => {
     expect(tiles({ state: 'SENDING', stats: { pending: 100 }, wallet: makeWallet() }).slice(5)).toEqual([
       ['to-come', '₹109.00', 'For the 100 people left, before tax'],
       ['wallet-now', '₹5,000.00', 'What AiSensy holds'],
-      ['daily-limit', '1,000', 'Limit of the number (TIER_1K)'],
+      ['daily-limit', '1,000', 'Per rolling 24h, shared across the business portfolio (TIER_1K)'],
     ]);
     expect(tiles({ state: 'PAUSED', stats: { pending: 1 }, wallet: makeWallet({ daily_limit: null }) }).slice(5)).toEqual([
       ['to-come', '₹1.09', 'For the 1 person left, before tax'],

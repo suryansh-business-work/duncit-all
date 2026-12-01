@@ -49,6 +49,7 @@ export interface IStoreListing extends Document {
   review_last_name: string;
   /** Sign-in App Review can use. Required by Apple when the app has a login. */
   demo_account_name: string;
+  /** Sealed (storeListing.secret); plain only in a listing not saved since it was. */
   demo_account_password: string;
   demo_account_required: boolean;
   review_notes: string;

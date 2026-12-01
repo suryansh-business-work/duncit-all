@@ -59,7 +59,7 @@ function venueSections(data: VenueOverview, lead: CardLead, t: Translate): Secti
         { label: t('crm.common.address'), value: data.full_address },
         { label: t('crm.common.landmark'), value: data.landmark },
       ],
-      map: { url: crmMapsUrl(address, data.map_link) },
+      map: { address, url: crmMapsUrl(address, data.map_link) },
     },
     {
       key: 'availability',

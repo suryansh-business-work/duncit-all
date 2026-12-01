@@ -1,6 +1,6 @@
 import { Navigate, Route } from 'react-router';
-import { AccountHealthPage, AllTicketsPage, AskDuncitPage, BadgesPage, BookingPage, CallbackPage, CommPreferencePage, DuncitCoinPage, FaqsPage, FeedbackPage, LearningsPage, GiftCardCheckoutPage, GiftCardClaimPage, GiftCardOrderPage, GiftCardRedeemPage, GiftCardsPage, GrievancePage, LeaderboardPage, LiveTicketsPage, MailPreferencePage, MembershipPage, PodHistoryDetailsPage, PodHistoryPage, PodIdeasPage, PodPlansPage, PolicyPage, PrivacyPage, ReferralPage, SignupReferralPage, SignupSurveyPage, SmsPreferencePage, SosPage, SupportChatPage, SupportHubPage, SupportTicketsPage, TicketDetailPage, VenueHealthPage, WhatsAppPreferencePage } from './lazyPages';
-import { TUTORIALS_PATH } from '@duncit/utils';
+import { AccountHealthPage, AiUsagePage, AllTicketsPage, AskDuncitPage, BadgesPage, BookingPage, CallbackPage, CommPreferencePage, DuncitCoinPage, FaqsPage, FeedbackPage, LearningsPage, GiftCardCheckoutPage, GiftCardClaimPage, GiftCardOrderPage, GiftCardRedeemPage, GiftCardsPage, GrievancePage, LeaderboardPage, LiveTicketsPage, MailPreferencePage, MembershipPage, PodHistoryDetailsPage, PodHistoryPage, PodIdeasPage, PodPlansPage, PolicyPage, PrivacyPage, ReferralPage, SignupReferralPage, SignupSurveyPage, SmsPreferencePage, SosPage, SupportChatPage, SupportHubPage, SupportTicketsPage, TicketDetailPage, VenueHealthPage, WhatsAppPreferencePage } from './lazyPages';
+import { AI_USAGE_PATH, TUTORIALS_PATH } from '@duncit/utils';
 import { withAuth } from './routeGuards';
 
 /** Rewards, support and account-settings routes. */
@@ -61,6 +61,7 @@ export function accountRoutes() {
         />
         <Route path="/account/sms-preference" element={withAuth(<SmsPreferencePage />)} />
         <Route path="/account/privacy" element={withAuth(<PrivacyPage />)} />
+        <Route path={AI_USAGE_PATH} element={withAuth(<AiUsagePage />)} />
         <Route path="/venues/:venueId/health" element={withAuth(<VenueHealthPage />)} />
         <Route path="/signup-survey" element={withAuth(<SignupSurveyPage />)} />
         <Route path="/signup-referral" element={withAuth(<SignupReferralPage />)} />

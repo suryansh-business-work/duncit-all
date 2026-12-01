@@ -36,12 +36,14 @@ export interface DmSender {
   user?: { id: string; email?: string | null };
   /** Set when an auto-reply rule sends: automation never uses the human-agent window and never writes to an opted-out person. */
   automation_rule_id?: string;
+  /** What the automation is called in the thread; "Auto-reply" when it has no name of its own. */
+  agent_name?: string;
   /** The approval run an approved auto-reply continues, so Activity shows the send under it. */
   parent_run_id?: string;
 }
 
-export function refuse(code: string, message: string): never {
-  throw new GraphQLError(message, { extensions: { code } });
+export function refuse(code: string, message: string, extensions: Record<string, unknown> = {}): never {
+  throw new GraphQLError(message, { extensions: { code, ...extensions } });
 }
 
 /** Why a reply may not go, in the words the Inbox shows. */
@@ -110,9 +112,9 @@ async function lock(id: string): Promise<boolean> {
   return taken.modifiedCount > 0;
 }
 
-export async function actorOf(sender: Pick<DmSender, 'user'>): Promise<RunActor> {
-  if (sender.user) return userActor(sender.user);
-  return { kind: 'AGENT', name: 'Auto-reply' };
+export async function actorOf(sender: Pick<DmSender, 'user' | 'agent_name'>): Promise<RunActor> {
+  if (sender.user) return await userActor(sender.user);
+  return { kind: 'AGENT', name: sender.agent_name ?? 'Auto-reply' };
 }
 
 const summaryOf = (message: ChatPart): string => (message.attachment ? `[${message.attachment.type}] ${message.attachment.url}` : message.text).slice(0, 200);

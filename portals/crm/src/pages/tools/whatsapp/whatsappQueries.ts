@@ -1,97 +1,5 @@
 import { gql } from '@apollo/client';
 
-const CONNECTION_FIELDS = gql`
-  fragment WaConnectionFields on WaConnection {
-    base_url
-    session_id
-    has_api_key
-    status
-    phone
-    last_error
-    connected_at
-  }
-`;
-
-export const WA_CONNECTION = gql`
-  ${CONNECTION_FIELDS}
-  query WaConnection {
-    waConnection {
-      ...WaConnectionFields
-    }
-  }
-`;
-
-export const WA_STATUS = gql`
-  ${CONNECTION_FIELDS}
-  query WaStatus {
-    waStatus {
-      ...WaConnectionFields
-    }
-  }
-`;
-
-export const WA_QR = gql`
-  query WaQr {
-    waQr {
-      qr_code
-      status
-    }
-  }
-`;
-
-export const WA_SAVE_CONFIG = gql`
-  ${CONNECTION_FIELDS}
-  mutation WaSaveConfig($input: WaConfigInput!) {
-    waSaveConfig(input: $input) {
-      ...WaConnectionFields
-    }
-  }
-`;
-
-/**
- * Mints a key on the gateway with the server's master key and saves it. The plaintext key
- * is not selected: the browser never needs it, the server keeps it.
- */
-export const WA_GENERATE_API_KEY = gql`
-  ${CONNECTION_FIELDS}
-  mutation WaGenerateApiKey($base_url: String) {
-    waGenerateApiKey(base_url: $base_url) {
-      connection {
-        ...WaConnectionFields
-      }
-    }
-  }
-`;
-
-/** Starts the session; `restart` stops a stuck engine first. */
-export const WA_CONNECT = gql`
-  ${CONNECTION_FIELDS}
-  mutation WaConnect($restart: Boolean) {
-    waConnect(restart: $restart) {
-      ...WaConnectionFields
-    }
-  }
-`;
-
-export const WA_DISCONNECT = gql`
-  ${CONNECTION_FIELDS}
-  mutation WaDisconnect {
-    waDisconnect {
-      ...WaConnectionFields
-    }
-  }
-`;
-
-export interface WaConnection {
-  base_url: string;
-  session_id: string;
-  has_api_key: boolean;
-  status: 'DISCONNECTED' | 'CONNECTING' | 'CONNECTED' | 'ERROR';
-  phone?: string | null;
-  last_error?: string | null;
-  connected_at?: string | null;
-}
-
 export const WA_LEAD_STATS = gql`
   query WaLeadStats {
     waLeadStats {
@@ -134,6 +42,9 @@ const EXTRACTION_FIELDS = gql`
     named
     already_leads
     duncit_users
+    account_phone
+    accounts_total
+    accounts_done
     error
     started_at
     finished_at
@@ -197,6 +108,10 @@ export interface WaExtraction {
   named: number;
   already_leads: number;
   duncit_users: number;
+  /** The account being read now, and how many of the run's accounts are read. */
+  account_phone?: string | null;
+  accounts_total: number;
+  accounts_done: number;
   error?: string | null;
   started_at?: string | null;
   finished_at?: string | null;

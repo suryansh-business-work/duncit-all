@@ -23,6 +23,7 @@ import { titleOf, toolNameFor } from './naming';
 import { needsConfirmation, reachesOutside, riskOf, type OperationKind, type ToolRisk } from './risk';
 import { alsoInFor } from './self-service';
 import { isSensitiveName } from './sensitivity';
+import { STAFF_FIELDS_VARIABLE, staffFieldDirective } from './staff-fields';
 
 /**
  * One MCP tool per Query and Mutation field the API exposes.
@@ -77,8 +78,19 @@ function selectionFor(
   const named = getNamedType(field.type);
   if (isLeafType(named)) return '';
   if (!isObjectType(named)) return ' { __typename }';
-  const inner = selectionOf(named, 1, hasResolver, { maxDepth: SELECTION_DEPTH, includeLeaf: isSelectableLeaf });
+  const inner = selectionOf(named, 1, hasResolver, {
+    maxDepth: SELECTION_DEPTH,
+    includeLeaf: isSelectableLeaf,
+    leafDirective: staffFieldDirective,
+  });
   return ` { ${inner || '__typename'} }`;
+}
+
+/** The operation's variables, plus the staff-fields switch (off until the pipeline turns it on) when it selects any. */
+function withStaffSwitch(signature: string, selection: string): string {
+  if (!selection.includes(`$${STAFF_FIELDS_VARIABLE}`)) return signature;
+  const variable = `$${STAFF_FIELDS_VARIABLE}: Boolean! = false`;
+  return signature ? `${signature.slice(0, -1)}, ${variable})` : `(${variable})`;
 }
 
 /**
@@ -130,7 +142,9 @@ function toolFor(
   const confirm = needsConfirmation(kind, field.name);
   const operationName = `Mcp_${field.name}`;
   const { signature, call } = fieldInvocation(field);
-  const document = parse(`${operation} ${operationName}${signature} { ${call}${selectionFor(field, hasResolver)} }`);
+  const selection = selectionFor(field, hasResolver);
+  const operationSignature = withStaffSwitch(signature, selection);
+  const document = parse(`${operation} ${operationName}${operationSignature} { ${call}${selection} }`);
   const alsoIn = alsoInFor(field.name, kind, category);
   const alsoOn = alsoOnFor(field.name, kind);
   const limits = ARG_LIMITS.get(field.name);
@@ -154,6 +168,7 @@ function toolFor(
     document,
     operationName,
     argNames: field.args.map((arg) => arg.name),
+    ...(operationSignature === signature ? {} : { staffFields: true }),
   };
 }
 

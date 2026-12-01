@@ -41,6 +41,7 @@ export const PROMPTLESS_TASKS: Readonly<Partial<Record<OpenAiTaskKey, string>>> 
   'ask_duncit.transcribe': 'Speech-to-text: the audio is the whole input, there is no prompt.',
   'ask_duncit.speak': 'Text-to-speech: the answer being read aloud is the whole input, there is no prompt.',
   'intel.embed': 'Embeddings: the text being indexed or searched is the whole input, there is no prompt.',
+  'speech.transcribe': 'Speech-to-text: the audio is the whole input, there is no prompt.',
   'intel.transcribe': 'Speech-to-text: the audio is the whole input, there is no prompt.',
 };
 

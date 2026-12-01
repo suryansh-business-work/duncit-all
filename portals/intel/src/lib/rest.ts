@@ -1,3 +1,5 @@
+import { APP_HEADER, SURFACE_HEADER } from '@duncit/shell';
+import { aiLimitFromCode, raiseAiLimit } from '@duncit/utils';
 import { appConfig } from '../config/app-config';
 import { graphqlUrl } from '../runtime';
 
@@ -28,6 +30,7 @@ export class RestError extends Error {
 
 async function errorOf(res: Response): Promise<RestError> {
   const body = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+  raiseAiLimit(aiLimitFromCode(body.error, body.message));
   return new RestError(body.message ?? body.error ?? `HTTP ${res.status}`, res.status);
 }
 
@@ -68,7 +71,12 @@ export async function fileObjectUrl(id: string): Promise<string> {
 }
 
 export async function transcribeAudio(audio: Blob): Promise<string> {
-  const res = await fetch(`${apiBase()}/intel/transcribe`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': audio.type || 'audio/webm' }, body: audio });
+  const res = await fetch(`${apiBase()}/intel/transcribe`, {
+    method: 'POST',
+    // Names this console like every GraphQL call does, so the AI it uses is counted as Intel's.
+    headers: { Authorization: `Bearer ${token()}`, 'Content-Type': audio.type || 'audio/webm', [SURFACE_HEADER]: 'PORTAL', [APP_HEADER]: appConfig.key },
+    body: audio,
+  });
   if (!res.ok) throw await errorOf(res);
   const body = (await res.json()) as { text?: string };
   return body.text ?? '';

@@ -58,6 +58,7 @@ const NO_E2E_SURFACE = new Map([
   ['@duncit/errors', 'zero-dep error parser + report-issue builders, no DOM'],
   ['@duncit/fallback-icons', 'static asset manifest; verified by scripts/verify-fallback-icons.mjs'],
   ['@duncit/forms', 'library — rendered end-to-end by every portal form'],
+  ['@duncit/gpu-bridge', 'a command-line program, no DOM — its own suite runs the real process loop against fake ComfyUI and Duncit servers'],
   ['@duncit/geo', 'pure geo helpers, no DOM'],
   ['@duncit/gql-types', 'generated types only, no runtime'],
   [

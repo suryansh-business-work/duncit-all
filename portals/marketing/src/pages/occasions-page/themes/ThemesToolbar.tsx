@@ -5,6 +5,7 @@ import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { REGIONS, REGION_LABEL } from '../copy';
+import { NEW_APP_THEME_PATH } from '../paths';
 import type { RegionFilter, ThemeFilters } from './filterThemes';
 
 interface Props {
@@ -43,7 +44,7 @@ export default function ThemesToolbar({ filters, onChange }: Readonly<Props>) {
           label={t('marketing.occasions.themes.showArchived')}
         />
         <Stack sx={{ flex: 1 }} />
-        <DuncitButton variant="contained" component={RouterLink} to="/occasions/themes/new" startIcon={<AddRoundedIcon />}>
+        <DuncitButton variant="contained" component={RouterLink} to={NEW_APP_THEME_PATH} startIcon={<AddRoundedIcon />}>
           {t('marketing.occasions.themes.newLook')}
         </DuncitButton>
       </Stack>

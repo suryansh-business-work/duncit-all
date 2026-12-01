@@ -1,9 +1,11 @@
 import { GraphQLError } from 'graphql';
 import type { MockedResponse } from '@apollo/client/testing';
 import {
+  ACKNOWLEDGE_SOCIAL_CAMPAIGN_DELETIONS,
   REFRESH_SOCIAL_CAMPAIGN_INSIGHTS,
   SAVE_SOCIAL_CAMPAIGN,
   SOCIAL_CAMPAIGN,
+  SOCIAL_CAMPAIGN_DELETED,
   SOCIAL_CAMPAIGN_INSIGHTS,
   SOCIAL_CAMPAIGN_NETWORKS,
   SOCIAL_POD_POST,
@@ -14,6 +16,7 @@ import {
   type ReelSource,
   type SocialCampaignAccount,
   type SocialCampaignContent,
+  type SocialCampaignDeleted,
   type SocialCampaignFigure,
   type SocialCampaignInsights,
   type SocialCampaignLink,
@@ -84,6 +87,9 @@ export const makePostInsights = (over: Partial<SocialCampaignPostInsights> = {})
   text: 'Join us',
   permalink: 'https://instagram.com/p/1',
   published_at: '2026-11-20T04:30:00.000Z',
+  last_seen_at: '2026-11-22T04:25:00.000Z',
+  deleted_at: null,
+  deletion_acknowledged_at: null,
   engagement_rate: 4.2,
   figures: [figure('VIEWS', 12400), figure('REACH', 9000), noFigure('SAVES', 'MISSING_PERMISSION', NO_SAVES), noFigure('POST_CLICKS', 'NOT_SUPPORTED', 'Instagram does not count this here.')],
   ...over,
@@ -210,6 +216,12 @@ export const insightsMock = (insights: SocialCampaignInsights = makeInsights(), 
 
 export const refreshInsightsMock = (insights: SocialCampaignInsights = makeInsights(), options?: CampaignMockOptions) =>
   answer(REFRESH_SOCIAL_CAMPAIGN_INSIGHTS, { refreshSocialCampaignInsights: typedInsights(insights) }, options);
+
+export const acknowledgeMock = (insights: SocialCampaignInsights = makeInsights(), options?: CampaignMockOptions) =>
+  answer(ACKNOWLEDGE_SOCIAL_CAMPAIGN_DELETIONS, { acknowledgeSocialCampaignDeletions: typedInsights(insights) }, options);
+
+export const deletedPostsMock = (deleted: SocialCampaignDeleted[] = [], options?: CampaignMockOptions) =>
+  answer(SOCIAL_CAMPAIGN_DELETED, { socialCampaignDeletedPosts: typedList('SocialCampaignDeletedPosts', deleted) }, options);
 
 export const socialSetupMock = (accounts: SocialAccount[] = [instagramAccount()], options?: CampaignMockOptions) =>
   answer(SOCIAL_SETUP, { socialProviders: [], socialAccounts: typedList('SocialAccount', accounts) }, options);

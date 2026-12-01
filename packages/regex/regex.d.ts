@@ -236,6 +236,10 @@ export function isPlayOrganizationId(value: string): boolean;
 export const APPLE_ORGANIZATION_ID: RegExp;
 /** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
 export function isAppleOrganizationId(value: string): boolean;
+/** Something left in a message to fill in: `[event date]`, `{name}`, `<link>`, `____` or `XXXX`. Unanchored. */
+export const PLACEHOLDER: RegExp;
+/** Whether a message still has something to fill in. */
+export function hasPlaceholder(value: string): boolean;
 /**
  * A fully-qualified hostname such as `ns1.example.com`: at least two labels,
  * each a {@link HOSTNAME_LABEL}, 253 characters at most. A trailing dot (the

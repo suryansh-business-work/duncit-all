@@ -146,7 +146,7 @@ const MESSAGE_FIELDS = {
   instagram: 'id,message,from,created_time,attachments,shares,story',
   messenger: 'id,message,from,created_time,attachments,shares,sticker',
 } as const;
-/** A backfill reads at most this many pages of 50 conversations. */
+/** A read of the conversation list takes at most this many pages of 50. */
 const MAX_CONVERSATION_PAGES = 5;
 
 const updatedAt = (conversation: GraphConversation) => graphTime(conversation.updated_time).getTime();
@@ -156,22 +156,34 @@ const graphPlatform = (account: SocialAccountHandle) => (account.platform === 'I
 /** The conversation fields read, with its latest 25 messages. */
 const conversationFields = (platform: keyof typeof MESSAGE_FIELDS) => `participants,updated_time,messages.limit(25){${MESSAGE_FIELDS[platform]}}`;
 
-/** Pages of conversations, newest first, until one reaches back past `since` (or the cap). */
-async function conversationsSince(account: SocialAccountHandle, page: string, since: Date, creds: SocialAppCredentials): Promise<GraphConversation[]> {
-  const platform = graphPlatform(account);
-  let res = await graphGet<ConversationPage>(creds.version, `/${page}/conversations`, account.access_token, {
-    platform,
-    fields: conversationFields(platform),
+/** Which conversation fields to read, and when what has been read is enough. */
+interface ConversationRead {
+  fields: string;
+  enough: (read: readonly GraphConversation[]) => boolean;
+}
+
+/** Pages of conversations, newest first, until enough has been read (or the cap). */
+async function conversationPages(account: SocialAccountHandle, page: string, { fields, enough }: ConversationRead, creds: SocialAppCredentials): Promise<GraphConversation[]> {
+  const readOn = async (res: ConversationPage, before: readonly GraphConversation[], pagesLeft: number): Promise<GraphConversation[]> => {
+    const read = [...before, ...(res.data ?? [])];
+    if (pagesLeft === 0 || !res.paging?.next || enough(read)) return read;
+    return readOn(await socialJson<ConversationPage>(FACEBOOK_SERVICE, res.paging.next), read, pagesLeft - 1);
+  };
+  const first = await graphGet<ConversationPage>(creds.version, `/${page}/conversations`, account.access_token, {
+    platform: graphPlatform(account),
+    fields,
     limit: '50',
   });
-  const all = [...(res.data ?? [])];
-  for (let pages = 1; pages < MAX_CONVERSATION_PAGES && res.paging?.next; pages += 1) {
-    const oldest = all.at(-1);
-    if (!oldest || updatedAt(oldest) < since.getTime()) break;
-    res = await socialJson<ConversationPage>(FACEBOOK_SERVICE, res.paging.next);
-    all.push(...(res.data ?? []));
-  }
-  return all;
+  return readOn(first, [], MAX_CONVERSATION_PAGES - 1);
+}
+
+/** The conversations with their messages, until one reaches back past `since`. */
+function conversationsSince(account: SocialAccountHandle, page: string, since: Date, creds: SocialAppCredentials): Promise<GraphConversation[]> {
+  const enough: ConversationRead['enough'] = (read) => {
+    const oldest = read.at(-1);
+    return !oldest || updatedAt(oldest) < since.getTime();
+  };
+  return conversationPages(account, page, { fields: conversationFields(graphPlatform(account)), enough }, creds);
 }
 
 /** One Graph conversation as it is stored: the other person (never the account or its Page) and each message; null when nobody else is in it. */
@@ -220,6 +232,24 @@ export async function conversationWith(account: SocialAccountHandle, userId: str
   const own = new Set([account.external_id, page]);
   // Only the person asked for: the message must never go to someone else.
   return (res.data ?? []).map((conversation) => fetchedOf(conversation, own)).find((found) => found?.participant.id === userId) ?? null;
+}
+
+/**
+ * An Instagram account's conversation with the person of this username. Meta
+ * looks one up by id alone, so the conversation list, which names its people,
+ * is read newest first for theirs and the conversation is then asked for by
+ * that id. Null when none of the conversations read is with them.
+ */
+export async function conversationNamed(account: SocialAccountHandle, username: string, creds: SocialAppCredentials): Promise<FetchedConversation | null> {
+  const page = messagingPageOf(account);
+  if (!page) return null;
+  const own = new Set([account.external_id, page]);
+  const wanted = username.toLowerCase();
+  const personIn = (conversation: GraphConversation) =>
+    (conversation.participants?.data ?? []).find((person) => !own.has(person.id) && person.username?.toLowerCase() === wanted);
+  const read = await conversationPages(account, page, { fields: 'participants', enough: (all) => all.some(personIn) }, creds);
+  const person = read.map(personIn).find(Boolean);
+  return person ? conversationWith(account, person.id, creds) : null;
 }
 
 /** Subscribe the Page to this app's webhook — needs `pages_manage_metadata`. */

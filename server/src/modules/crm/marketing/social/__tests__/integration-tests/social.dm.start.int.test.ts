@@ -1,7 +1,8 @@
 /**
  * "New message" from the Inbox, against a real database: the person is found
  * by their ID or @username in a conversation the account already has, or
- * read from Meta on the spot and stored the way the sync stores it, and the
+ * read from Meta on the spot (by username on Instagram alone) and stored the
+ * way the sync stores it, and the
  * message goes through sendDirectMessage — so Meta's window, the permission,
  * the Page link and the run log all still apply. Nobody who never wrote can be
  * messaged. Meta itself is faked at the messaging provider.
@@ -14,6 +15,7 @@ jest.mock('@modules/crm/marketing/social/providers/meta.messaging', () => ({
   ...jest.requireActual('@modules/crm/marketing/social/providers/meta.messaging'),
   sendPageMessage: jest.fn(),
   conversationWith: jest.fn(),
+  conversationNamed: jest.fn(),
 }));
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 
@@ -22,7 +24,7 @@ import { makeContext } from '@test/harness';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { MarketingRunModel } from '../../../runs/marketingRun.model';
 import { SocialApiError } from '../../providers/http';
-import { conversationWith, sendPageMessage } from '../../providers/meta.messaging';
+import { conversationNamed, conversationWith, sendPageMessage } from '../../providers/meta.messaging';
 import { SocialConversationModel, SocialMessageModel } from '../../social.conversation.model';
 import { socialCredentials } from '../../social.credentials';
 import { recipientOf, startDirectMessage } from '../../social.dm.start';
@@ -69,10 +71,19 @@ const fetched = (id: string, ago: number, from = id) => ({
 
 const refusal = (code: string) => expect.objectContaining({ extensions: expect.objectContaining({ code }) });
 
+/** Everything a refused send says beside its words; null when it went. */
+const refusedWith = (accountId: unknown, recipient: string): Promise<Record<string, unknown> | null> =>
+  startDirectMessage({ account_id: String(accountId), recipient, text: 'Hi' }, SENDER).then(
+    () => null,
+    (error: { extensions: Record<string, unknown> }) => error.extensions
+  );
+
 beforeEach(() => {
   resetSocialSettingsCache();
-  for (const fn of [sendPageMessage, conversationWith, socialCredentials, getRuntimeEnvValue]) m(fn).mockReset();
+  for (const fn of [sendPageMessage, conversationWith, conversationNamed, socialCredentials, getRuntimeEnvValue]) m(fn).mockReset();
   m(socialCredentials).mockResolvedValue(CREDS);
+  m(conversationWith).mockResolvedValue(null);
+  m(conversationNamed).mockResolvedValue(null);
   m(getRuntimeEnvValue).mockResolvedValue('');
   m(sendPageMessage).mockResolvedValue({ external_id: 'mid.out', recipient_id: 'igsid-1' });
 });
@@ -112,6 +123,41 @@ describe('startDirectMessage', () => {
     await expect(startDirectMessage({ account_id: String(a._id), recipient: '@asha.K', text: 'Hello' }, SENDER)).resolves.toBe(id);
     expect(m(sendPageMessage).mock.calls[0][1]).toEqual({ id: 'igsid-1' });
     expect(conversationWith).not.toHaveBeenCalled();
+    expect(conversationNamed).not.toHaveBeenCalled();
+  });
+
+  it('reads an Instagram conversation only Meta knows yet by @username, stores it, then sends to that person’s ID', async () => {
+    const a = await account();
+    m(conversationNamed).mockResolvedValue(fetched('1784148888', HOUR));
+
+    const id = await startDirectMessage({ account_id: String(a._id), recipient: '@Meera', text: 'Yes, two spots left' }, SENDER);
+
+    const [handle, asked] = m(conversationNamed).mock.calls[0];
+    expect(handle).toMatchObject({ access_token: 'plain-token', meta: { page_id: 'page-1' } });
+    expect(asked).toBe('Meera');
+    expect(conversationWith).not.toHaveBeenCalled();
+    expect(await SocialConversationModel.findById(id).lean()).toMatchObject({ account_id: String(a._id), participant: { external_id: '1784148888', username: 'meera' } });
+    expect(m(sendPageMessage).mock.calls[0][1]).toEqual({ id: '1784148888' });
+  });
+
+  it('finds a person stored under an older username by what Meta calls them now, without a second conversation', async () => {
+    const a = await account();
+    const id = await conversationOn(String(a._id), HOUR, { participant: { external_id: '1784148888', username: 'meera_old' } });
+    m(conversationNamed).mockResolvedValue(fetched('1784148888', HOUR));
+    await expect(startDirectMessage({ account_id: String(a._id), recipient: '@meera', text: 'Hello' }, SENDER)).resolves.toBe(id);
+    expect(await SocialConversationModel.countDocuments()).toBe(1);
+  });
+
+  it('asks no network by username where that cannot be done: a Facebook Page looks in the Inbox only', async () => {
+    const page = await account({ provider: 'FACEBOOK', platform: 'FACEBOOK', name: 'Duncit FB', scopes: ['pages_messaging'], meta: { login: 'FACEBOOK' } });
+    await expect(startDirectMessage({ account_id: String(page._id), recipient: '@meera', text: 'Hi' }, SENDER)).rejects.toMatchObject({
+      message:
+        'Duncit FB can message only people who have written to it first. That is Facebook’s rule, and a public account is no exception. No conversation with this person was found in the Inbox.',
+    });
+    // Facebook has no page to open from a username.
+    expect(await refusedWith(page._id, '@meera')).toEqual({ code: 'NO_CONVERSATION' });
+    expect(conversationNamed).not.toHaveBeenCalled();
+    expect(conversationWith).not.toHaveBeenCalled();
   });
 
   it('treats the dot in a username literally, not as “any character”', async () => {
@@ -140,18 +186,36 @@ describe('startDirectMessage', () => {
     expect(m(sendPageMessage).mock.calls[0][1]).toEqual({ id: '1784149999' });
   });
 
-  it('refuses someone who never wrote — no stored conversation and none at Meta — saying the account can message only people who wrote first', async () => {
+  it('refuses someone who never wrote — no stored conversation and none at Meta — saying whose rule it is and where it looked', async () => {
     const a = await account();
-    m(conversationWith).mockResolvedValue(null);
+    const rule = 'Duncit IG can message only people who have written to it first. That is Instagram’s rule, and a public account is no exception.';
     await expect(startDirectMessage({ account_id: String(a._id), recipient: '1784140002', text: 'Hi' }, SENDER)).rejects.toMatchObject({
       extensions: { code: 'NO_CONVERSATION' },
-      message: 'Duncit IG can message only people who have written to it first. No conversation with this person was found.',
+      message: `${rule} No conversation with this person was found in the Inbox or on Instagram.`,
     });
-    await expect(startDirectMessage({ account_id: String(a._id), recipient: '@nobody.here', text: 'Hi' }, SENDER)).rejects.toEqual(refusal('NO_CONVERSATION'));
-    // A username cannot be looked up at Meta: only the ID was asked for.
+    await expect(startDirectMessage({ account_id: String(a._id), recipient: '@nobody.here', text: 'Hi' }, SENDER)).rejects.toMatchObject({
+      extensions: { code: 'NO_CONVERSATION' },
+      message: `${rule} No conversation with this person was found in the Inbox or in its latest Instagram chats.`,
+    });
     expect(conversationWith).toHaveBeenCalledTimes(1);
+    expect(conversationNamed).toHaveBeenCalledTimes(1);
     expect(sendPageMessage).not.toHaveBeenCalled();
     expect(await SocialConversationModel.countDocuments()).toBe(0);
+  });
+
+  it('names the stranger’s own page to write to by hand when they were named by username, and none for a bare ID', async () => {
+    const a = await account();
+    expect(await refusedWith(a._id, '@nobody.here')).toEqual({ code: 'NO_CONVERSATION', profile_url: 'https://www.instagram.com/nobody.here/' });
+    expect(await refusedWith(a._id, '1784140002')).toEqual({ code: 'NO_CONVERSATION' });
+  });
+
+  it('claims no such rule on X, which has none, and never looks there by username', async () => {
+    const x = await account({ provider: 'X', platform: 'X', name: 'Duncit X', scopes: ['dm.read', 'dm.write'], meta: {} });
+    await expect(startDirectMessage({ account_id: String(x._id), recipient: '@asha', text: 'Hi' }, SENDER)).rejects.toMatchObject({
+      message: 'Duncit X can message only people who have written to it first. No conversation with this person was found in the Inbox.',
+      extensions: { code: 'NO_CONVERSATION', profile_url: 'https://x.com/asha' },
+    });
+    expect(conversationNamed).not.toHaveBeenCalled();
   });
 
   it('uses only this account’s conversations: the same person on another account is not a way in', async () => {
@@ -208,6 +272,17 @@ describe('startDirectMessage', () => {
       message: expect.stringContaining('Reconnect it in Social Accounts'),
     });
     expect((await SocialAccountModel.findById(a._id).lean())?.status).toBe('EXPIRED');
+    expect(sendPageMessage).not.toHaveBeenCalled();
+  });
+
+  it('says so too when the list cannot be read by username, rather than that the person never wrote', async () => {
+    const a = await account();
+    m(conversationNamed).mockRejectedValue(new SocialApiError('Facebook', 500, 'Please retry later', false));
+    await expect(startDirectMessage({ account_id: String(a._id), recipient: '@meera', text: 'Hi' }, SENDER)).rejects.toMatchObject({
+      extensions: { code: 'LOOKUP_FAILED' },
+      message: expect.stringContaining('Meta could not be asked for this conversation'),
+    });
+    expect(await SocialConversationModel.countDocuments()).toBe(0);
     expect(sendPageMessage).not.toHaveBeenCalled();
   });
 });

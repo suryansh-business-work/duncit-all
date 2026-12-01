@@ -19,10 +19,9 @@ export const resolvePortalGraphqlUrl = (): string => 'http://localhost:2001/grap
 
 export const AppIcon = ({ name }: any) => <span data-testid="app-icon">{name}</span>;
 
-export const WelcomeDashboard = ({ name, tagline, children }: any) => (
+export const WelcomeDashboard = ({ name, children }: any) => (
   <div data-testid="welcome-dashboard">
     <span>{name}</span>
-    <span>{tagline}</span>
     {children}
   </div>
 );

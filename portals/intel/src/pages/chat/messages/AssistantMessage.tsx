@@ -22,6 +22,7 @@ const ERROR_KEYS: Record<string, string> = {
   RESTRICTED: 'intel.chat.errors.RESTRICTED',
   DISABLED: 'intel.chat.errors.DISABLED',
   NOT_CONFIGURED: 'intel.chat.errors.NOT_CONFIGURED',
+  LIMIT_REACHED: 'intel.chat.errors.LIMIT_REACHED',
 };
 
 /** An answer: what it did (tools), the text (streaming or stored), its sources and any changes awaiting approval. */

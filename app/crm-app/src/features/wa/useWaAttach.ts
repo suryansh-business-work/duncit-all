@@ -19,6 +19,7 @@ export function useWaAttach(onChange: (value: WaMediaValue) => void) {
   const { t } = useTranslation();
   const [choosing, setChoosing] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [percent, setPercent] = useState(0);
   const [problem, setProblem] = useState<string | null>(null);
 
   const attach = async (pick: () => Promise<PickedWaFile | null>) => {
@@ -28,8 +29,9 @@ export function useWaAttach(onChange: (value: WaMediaValue) => void) {
       const reason = waFileProblem(file);
       setProblem(reason ? t(reason) : null);
       if (reason) return;
+      setPercent(0);
       setUploading(true);
-      onChange(await uploadWaFile(file));
+      onChange(await uploadWaFile(file, setPercent));
     } catch (err) {
       logs.crmApp.warn(SCOPE, 'attach', { error: err });
       setProblem(errorMessage(err, t('crmWaGen.media.failed')));
@@ -43,6 +45,8 @@ export function useWaAttach(onChange: (value: WaMediaValue) => void) {
   return {
     choosing,
     uploading,
+    /** How far the upload is, in whole percent. */
+    percent,
     problem,
     choose: () => setChoosing(true),
     close: () => setChoosing(false),

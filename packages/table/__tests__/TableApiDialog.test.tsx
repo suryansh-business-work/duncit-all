@@ -11,7 +11,7 @@ vi.mock('@duncit/app-settings', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useTableApiAccess: accessMock,
 }));
-vi.mock('@duncit/utils', () => ({ copyToClipboard }));
+vi.mock('@duncit/utils', async (original) => ({ ...(await original<typeof import('@duncit/utils')>()), copyToClipboard }));
 vi.mock('@duncit/dialogs', () => ({ notify }));
 
 const { TableApiDialog } = await import('../src/tableApi/TableApiDialog');

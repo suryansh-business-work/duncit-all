@@ -18,6 +18,17 @@ const DAYS = 24;
 const inZone = (at: Date, format: string) => formatInTimeZone(at, getAppTimeZone(), format);
 
 describe('a campaign of posts as a row', () => {
+  it('counts the posts that were taken down on the network, whoever has seen it', async () => {
+    const none = await campaignOf({ published: [published()] });
+    const two = await campaignOf({ published: [published({ gone_at: NOW }), published(), published({ gone_at: NOW, acknowledged_at: NOW })] });
+    // Kept before posts were looked for.
+    const older = await campaignOf({ published: [published()] });
+    await MarketingSocialCampaignModel.collection.updateOne({ _id: older._id }, { $unset: { 'published.0.gone_at': '' } });
+    expect((await campaign('INSTAGRAM', none.campaign_id)).deleted_posts).toBe(0);
+    expect((await campaign('INSTAGRAM', two.campaign_id)).deleted_posts).toBe(2);
+    expect((await campaign('INSTAGRAM', older.campaign_id)).deleted_posts).toBe(0);
+  });
+
   it('says who it was for, what went out, and what came of it', async () => {
     const asha = await member({ first_name: 'Asha', last_name: 'Rao' });
     const doc = await campaignOf({

@@ -86,7 +86,7 @@ function checkBase64File(key: string, value: string, max: number): void {
   if (value.length > max) {
     throw new ToolInputError(
       'INVALID_ARGUMENTS',
-      `${key} is longer than ${max} characters (a file of about ${base64FileMb(max)} MB). Send a bigger file in parts (uploads_start_chunked_upload) or with an upload link (uploads_create_upload_link) instead.`
+      `${key} is longer than ${max} characters (a file of about ${base64FileMb(max)} MB). Send a bigger file with uploads_upload_file (file or file_url) or in parts (uploads_start_chunked_upload) instead.`
     );
   }
   if (!isBase64File(value)) {

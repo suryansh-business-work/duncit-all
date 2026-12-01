@@ -8,4 +8,5 @@ export {
   newMessageSchema,
   type NewMessageFormProps,
   type NewMessageFormValues,
+  type StrangerPage,
 } from './new-message.types';

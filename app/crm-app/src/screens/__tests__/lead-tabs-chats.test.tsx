@@ -1,4 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { print } from 'graphql';
 import { Linking } from 'react-native';
 
 import type { Lead } from '@/features/leads/useLead';
@@ -43,6 +44,7 @@ const chat = (over: Partial<Chat> = {}): Chat => ({
   chat_label: 'HOT_LEAD',
   chat_score_reason: 'Wants to host on Sunday.',
   matched_on: ['HANDLE', 'PHONE'],
+  mapped: false,
   ...over,
 });
 const nameless = { external_id: 'x', username: '', name: '', avatar_url: '' };
@@ -133,6 +135,16 @@ describe('ChatsTab', () => {
     expect(screen.queryByTestId('social-chat-thread')).toBeNull();
   });
 
+  it('asks whether each chat is mapped to the lead, and marks the one that is', async () => {
+    answers.set(CrmAppSocialChatsDocument, () => ({
+      socialChatHistory: [chat({ mapped: true }), chat({ conversation_id: 'c2' })],
+    }));
+    tab();
+    expect(await screen.findByTestId('social-chat-c1')).toHaveTextContent(/Mapped to this lead/);
+    expect(screen.getByTestId('social-chat-c2')).not.toHaveTextContent(/Mapped to this lead/);
+    expect(print(CrmAppSocialChatsDocument)).toMatch(/\bmapped\b/);
+  });
+
   it('says when nothing matches', async () => {
     answers.set(CrmAppSocialChatsDocument, () => ({ socialChatHistory: [] }));
     tab();
@@ -201,6 +213,46 @@ describe('ChatRow', () => {
     expect(row).toHaveTextContent(/Email/);
     expect(row).toHaveTextContent(/Marketing lead/);
     expect(row).not.toHaveTextContent(/Score|@|2026/);
+  });
+
+  it('shows the person’s picture, or their initials without one or when it will not load', () => {
+    const HIDDEN = { includeHiddenElements: true };
+    const face = { ...nameless, name: 'Asha K', avatar_url: 'https://cdn.example/asha.jpg' };
+    const { unmount } = renderWithTheme(
+      <ChatRow chat={chat({ participant: face })} onOpen={jest.fn()} />,
+    );
+    const picture = screen.getByTestId('lead-avatar-image', HIDDEN);
+    expect(picture.props.source).toEqual({ uri: 'https://cdn.example/asha.jpg' });
+    act(() => picture.props.onError());
+    expect(screen.getByTestId('lead-avatar-initials', HIDDEN)).toHaveTextContent('AK');
+    unmount();
+    renderWithTheme(
+      <ChatRow
+        chat={chat({ participant: { ...face, avatar_url: 'javascript:alert(1)' } })}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('lead-avatar-image', HIDDEN)).toBeNull();
+    expect(screen.getByTestId('lead-avatar-initials', HIDDEN)).toBeOnTheScreen();
+  });
+
+  it('says a chat is mapped to the lead first, before what it matched on', () => {
+    const { unmount } = renderWithTheme(
+      <ChatRow chat={chat({ mapped: true })} onOpen={jest.fn()} />,
+    );
+    expect(screen.getByTestId('social-chat-c1')).toHaveTextContent(
+      /Matched on.*Mapped to this lead.*Handle.*Phone/,
+    );
+    unmount();
+    renderWithTheme(<ChatRow chat={chat({ mapped: true, matched_on: [] })} onOpen={jest.fn()} />);
+    expect(screen.getByText('Mapped to this lead')).toBeOnTheScreen();
+    expect(screen.queryByText('Handle')).toBeNull();
+  });
+
+  it('says nothing of a mapping for a chat that only matched', () => {
+    renderWithTheme(<ChatRow chat={chat()} onOpen={jest.fn()} />);
+    expect(screen.queryByText('Mapped to this lead')).toBeNull();
+    expect(screen.getByText('Handle')).toBeOnTheScreen();
   });
 
   it('shows a score without a label on its own', () => {

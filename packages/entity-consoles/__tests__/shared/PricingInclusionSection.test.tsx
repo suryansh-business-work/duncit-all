@@ -54,7 +54,7 @@ describe('PricingInclusionSection', () => {
     renderSection(true, 'HOST', [pricingDefaultsMock(BOTH_INCLUDED)]);
 
     expect(await screen.findByTestId('test-pricing-switches')).toBeInTheDocument();
-    expect(screen.getByText(/Whether the prices you offer venues/)).toBeInTheDocument();
+    expect(screen.getByText(/Whether the prices this host offers venues/)).toBeInTheDocument();
     expect(screen.getAllByText(/Follow the venue’s setting/)).toHaveLength(2);
   });
 

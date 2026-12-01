@@ -12,9 +12,6 @@ export interface SetupVenue {
   id: string;
   status: string;
   venue_name: string;
-  /** Venue-offer pricing switches: true = inside the price, false = on top, null = follow Finance's default. */
-  venue_gst_inclusive?: boolean | null;
-  venue_commission_inclusive?: boolean | null;
   settings?: {
     operating_hours?: { open: string; close: string } | null;
     weekly_off_days?: number[] | null;

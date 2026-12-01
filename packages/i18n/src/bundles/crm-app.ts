@@ -35,6 +35,43 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       // The empty fields of a lead's overview card, named on one line instead of a row of dashes each.
       notFilled: 'Not filled: {fields}',
     },
+    // A list's tools (the portal grid's toolbar) and the background tasks, in the phone's words.
+    listTools: {
+      loadedCsv: 'Loaded rows as CSV',
+      loadedJson: 'Loaded rows as JSON',
+      cannotShare: 'This phone cannot share files.',
+      allActions: 'All',
+      selectionLabel: 'Selected rows',
+      selected: {
+        one: '{count} selected',
+        other: '{count} selected',
+      },
+      selectLoaded: {
+        one: 'Select the loaded row',
+        other: 'Select all {count} loaded',
+      },
+      clear: 'Clear',
+      deleteSelectedMessage: {
+        one: 'The selected row will be deleted on the server. You can keep working and follow it under More › Background tasks.',
+        other: 'The {count} selected rows will be deleted on the server. You can keep working and follow it under More › Background tasks.',
+      },
+      deleteAllMessage: {
+        one: 'The row matching the current search and filters will be deleted on the server. This cannot be undone.',
+        other: 'Every row matching the current search and filters will be deleted, including rows you have not scrolled to. This cannot be undone. Follow it under More › Background tasks.',
+      },
+    },
+    // A portal table's search, sort and filters, above a phone list.
+    listControls: {
+      defaultOrder: 'Default order',
+      sortedAsc: 'Sorted by {field}, ascending',
+      sortedDesc: 'Sorted by {field}, descending',
+      valueOf: '{label} value',
+      numberInvalid: 'Enter a number.',
+    },
+    jobs: {
+      intro: 'These run on the server. You can leave this screen or close the app; the progress is kept.',
+      menuHint: 'Bulk deletes, re-scores and checks',
+    },
     common: {
       loading: 'Loading…',
       loadFailed: 'This could not be loaded.',
@@ -54,6 +91,11 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       // The card's header, as the portal's login card shows it (a brand mark and the console's name).
       domain: 'duncit.com',
       portal: 'CRM',
+    },
+    demo: {
+      open: 'Try the demo workspace',
+      notice: 'Demo workspace: sample data only. Sign in with the demo account you were given.',
+      leave: 'Back to Duncit CRM',
     },
     dashboard: {
       title: 'CRM Dashboard',
@@ -76,6 +118,16 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       priorityCaption: 'How venue and host leads split across priorities.',
       categoryCaption: 'Venue and host leads in each super category.',
       servicesCaption: 'The services leads offer, most mentioned first.',
+      keyNumbers: 'Key numbers',
+      share: 'Share numbers',
+      arrangeHint: 'Move sections up or down. The same order is used on the CRM portal.',
+      csv: {
+        range: 'Range',
+        section: 'Section',
+        item: 'Item',
+        leadType: 'Lead type',
+        value: 'Value',
+      },
     },
     userLeads: {
       leads: 'Leads',
@@ -104,9 +156,16 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       email: 'E-mail address',
       check: 'Check address',
       failed: 'This address could not be checked. Please try again.',
+      // Read by builds installed before the portal's own words replaced these.
       history: 'Checked addresses',
       search: 'Search addresses',
       empty: 'No addresses checked yet.',
+      bulkSubtitle: 'Pick a CSV or Excel file with a column named "email" (up to 5,000 addresses). It runs in the background. Follow it under More › Background tasks.',
+      bulkStarted: {
+        one: 'Checking 1 email. Follow it under More › Background tasks.',
+        other: 'Checking {count} emails. Follow it under More › Background tasks.',
+      },
+      bulkFailed: 'This file could not be checked. Please try again.',
     },
     analytics: {
       weekLabel: 'Week of {week} · average {score}',
@@ -147,6 +206,39 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       app: 'App',
       settingsHint: 'Calls, caller ID, permissions and sync',
       signOutConfirm: 'You will need your email and password to sign in again.',
+    },
+    // Profile: the phone's own words; the rest is the portal profile page's copy (shell.profile, shell.twoFactor).
+    profile: {
+      addPhoto: 'Add photo',
+      changePhoto: 'Change photo',
+      removePhoto: 'Remove photo',
+      openAuthenticator: 'Open authenticator app',
+      noAuthenticator: 'No authenticator app opened on this phone. Copy the key and add it there.',
+      copyKey: 'Copy key',
+    },
+    // Where a link in an Ask Bot answer goes from a phone; the rest is the portal's copy (shell.askBot).
+    askBot: {
+      noAccessHint: 'Ask your administrator for access.',
+      inThisApp: 'Opens in this app.',
+      inBrowser: 'Opens in your browser.',
+      openFailed: 'This page could not be opened.',
+    },
+    // Settings › Appearance.
+    appearance: {
+      title: 'Appearance',
+      hint: 'How Duncit CRM looks on this phone.',
+      system: 'Same as phone',
+      light: 'Light',
+      dark: 'Dark',
+    },
+    // Settings › App version: what is installed here against the newest build.
+    update: {
+      title: 'App version',
+      installed: 'Installed: version {version}',
+      latest: 'Latest build',
+      available: 'A newer version is available.',
+      current: 'You have the latest version.',
+      openFailed: 'The download could not be opened.',
     },
     otp: {
       or: 'or',
@@ -281,6 +373,25 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       fixErrors: { one: 'Fix the highlighted field to save.', other: 'Fix the {count} highlighted fields to save.' },
       create: 'Create lead',
       save: 'Save changes',
+      none: 'None',
+      notSet: 'Not set',
+      websitePlaceholder: 'https://example.com',
+      pickCityFirst: 'Pick a city first',
+      sectionErrors: {
+        one: '{title}, {count} error',
+        other: '{title}, {count} errors',
+      },
+      clearDate: 'Clear {field}',
+      uploadImage: 'Upload image',
+      replaceImage: 'Replace image',
+      removeImage: 'Remove image',
+      addImages: 'Add images',
+      addVideos: 'Add videos',
+      removeNth: 'Remove {label} {n}',
+      searchHosts: 'Search host leads…',
+      noHosts: 'No host leads match.',
+      pickHosts: 'Pick host leads',
+      pickAssignee: 'Pick a team member',
     },
     activity: {
       empty: 'No calls or emails yet.',
@@ -296,6 +407,9 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       transcriptFailed: 'The recording could not be transcribed.',
       play: 'Play recording',
       pause: 'Pause recording',
+      seek: 'Position in the recording',
+      shareRecording: 'Share recording',
+      shareFailed: 'The recording could not be shared. Try again, or open it in the browser.',
       status: {
         COMPLETED: 'Connected',
         NO_ANSWER: 'No answer',
@@ -382,6 +496,8 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       screenTitle: 'Call',
       recording: 'Recording',
       recordedCall: 'Call with recording',
+      // The bar a live call is minimised to; tapping it goes back to the call.
+      returnTo: 'Return to the call with {name}',
       simCall: 'Call from this phone instead',
       simHint: 'Duncit does not record a call made from this phone. If your phone’s own call recorder is on, Duncit CRM attaches that recording after the call.',
     },
@@ -486,6 +602,13 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
     },
     leadList: {
       openList: 'Filters, sort and tools',
+      select: 'Select',
+      selectLeads: 'Select leads',
+      selectHint: 'Tap the leads to select.',
+      // Which facts a lead card shows: the portal table's column menu, on a phone.
+      showOnCards: 'Show on cards',
+      showOnCardsHint: 'Pick what each lead card shows. Your choice is kept on this phone.',
+      resetCards: 'Reset to the default',
       myLocationHint: 'Your phone will ask to share your location. It is used for this search only.',
       geoDenied: 'Location access is off for Duncit CRM. Allow it in Settings, or pick a city or area instead.',
       searchCities: 'Search cities',
@@ -514,6 +637,8 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       messageRequired: 'Write a message.',
       templateRequired: 'Pick a template.',
       templateNotReady: 'The template is still being prepared. Try Send again in a moment.',
+      draftRestored: 'This is the email you left unsent. Cancel discards it.',
+      numberRequired: 'Enter the number to call.',
     },
     dynamicFields: {
       intro: 'Define custom fields shown on venue & host forms. Use the arrows to reorder — order is saved automatically.',
@@ -531,6 +656,7 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
     survey: {
       step: 'Step {step} of {total}',
       shareLink: 'Share link',
+      linkCopied: 'Link copied',
     },
     manualLogs: {
       bodyRequired: 'Write something in the log before saving.',
@@ -539,6 +665,11 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
     emailTemplates: {
       shareVariable: 'Share {{ {key} }}',
       shareUrl: 'Share URL',
+      copyVariable: 'Copy {{ {key} }}',
+      inserted: '{name} was added to the MJML.',
+      pickColor: 'Pick a colour for {name}',
+      themeColors: 'Theme colours',
+      allColors: 'All colours',
       decrease: 'Decrease {name}',
       increase: 'Increase {name}',
     },

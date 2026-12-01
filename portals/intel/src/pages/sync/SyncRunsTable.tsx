@@ -26,6 +26,7 @@ export default function SyncRunsTable({ runs }: Readonly<{ runs: IntelSyncRun[] 
       { field: 'mode', headerName: t('intel.sync.colMode'), width: 120, type: 'text', valueGetter: (r) => (r.mode === 'FULL' ? t('intel.sync.full') : t('intel.sync.incremental')) },
       { field: 'trigger', headerName: t('intel.sync.colTrigger'), width: 120, type: 'text', valueGetter: (r) => r.trigger },
       { field: 'status', headerName: t('intel.sync.colStatus'), width: 120, type: 'text', valueGetter: (r) => r.status, cellRenderer: (r) => <Chip size="small" variant="outlined" color={RUN_COLOR[r.status] ?? 'default'} label={t(RUN_KEYS[r.status] ?? 'intel.sync.run.QUEUED')} /> },
+      { field: 'percent', headerName: t('intel.sync.colProgress'), width: 110, type: 'number', valueGetter: (r) => r.percent, cellRenderer: (r) => t('intel.sync.progress.percent', { vars: { percent: r.percent } }) },
       { field: 'indexed', headerName: t('intel.sync.colIndexed'), width: 100, type: 'number', valueGetter: (r) => r.stats.indexed },
       { field: 'unchanged', headerName: t('intel.sync.colUnchanged'), width: 110, type: 'number', valueGetter: (r) => r.stats.unchanged },
       { field: 'deleted', headerName: t('intel.sync.colDeleted'), width: 100, type: 'number', valueGetter: (r) => r.stats.deleted },

@@ -4,7 +4,7 @@ import { bearer, socialJson, withQuery } from '../../../social/providers/http';
 import { YOUTUBE_ANALYTICS_SCOPE, YOUTUBE_SERVICE } from '../../../social/providers/youtube';
 import { DAY_MS } from '../../campaign.types';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, gapOf, metricsOf, missing, orGap, put, spanOf, whole } from './reading';
+import { allowed, blank, gapOf, lookTogether, metricsOf, missing, orGap, put, spanOf, whole } from './reading';
 
 /**
  * YouTube's two APIs. The Data API counts views, likes and comments as they
@@ -141,4 +141,15 @@ async function readDays(account: InsightAccount, days: readonly InsightDay[]): P
   return new Map(keys.map((key): [string, Reading] => [key, readingOfDay(rows, key)]));
 }
 
-export const youtubeInsights: NetworkInsights = { post: POST, account: ACCOUNT, readPostInsights: readPosts, readAccountInsights: readDays };
+async function stillOnYoutube(account: InsightAccount, ids: readonly string[]): Promise<ReadonlySet<string>> {
+  const { items = [] } = await get<Videos>(account, DATA_API, { part: 'id', id: ids.join(',') });
+  return new Set(items.map((video) => video.id ?? ''));
+}
+
+export const youtubeInsights: NetworkInsights = {
+  post: POST,
+  account: ACCOUNT,
+  readPostInsights: readPosts,
+  readAccountInsights: readDays,
+  lookUp: (account, posts) => lookTogether(posts, MAX_IDS, (ids) => stillOnYoutube(account, ids)),
+};

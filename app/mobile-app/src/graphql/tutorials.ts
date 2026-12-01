@@ -5,8 +5,26 @@ import { gql } from '@/generated/graphql';
  * the feed, its overlay and the comment sheet draw are selected.
  */
 export const MobileTutorialsDocument = gql(`
-  query MobileTutorials($search: String, $topic: String, $language: TutorialLanguage, $page: Int, $page_size: Int) {
-    tutorials(search: $search, topic: $topic, language: $language, page: $page, page_size: $page_size) {
+  query MobileTutorials(
+    $search: String
+    $topic: String
+    $language: TutorialLanguage
+    $saved: Boolean
+    $unwatched: Boolean
+    $focus: ID
+    $page: Int
+    $page_size: Int
+  ) {
+    tutorials(
+      search: $search
+      topic: $topic
+      language: $language
+      saved: $saved
+      unwatched: $unwatched
+      focus: $focus
+      page: $page
+      page_size: $page_size
+    ) {
       rows {
         id
         title
@@ -18,8 +36,15 @@ export const MobileTutorialsDocument = gql(`
         duration_sec
         like_count
         comment_count
+        view_count
+        share_count
+        save_count
+        helpful_count
+        not_helpful_count
         liked_by_me
         watched_by_me
+        saved_by_me
+        helpful_by_me
       }
       page
       has_more
@@ -90,10 +115,74 @@ export const MobileDeleteMyTutorialCommentDocument = gql(`
 `);
 
 export const MobileMarkTutorialWatchedDocument = gql(`
-  mutation MobileMarkTutorialWatched($tutorial_id: ID!) {
-    markTutorialWatched(tutorial_id: $tutorial_id) {
+  mutation MobileMarkTutorialWatched($tutorial_id: ID!, $manual: Boolean) {
+    markTutorialWatched(tutorial_id: $tutorial_id, manual: $manual) {
       tutorial_id
       watched
+      view_count
+    }
+  }
+`);
+
+/** The actions Support has switched on for members. */
+export const MobileTutorialOptionsDocument = gql(`
+  query MobileTutorialOptions {
+    tutorialOptions {
+      allow_comments
+      allow_share
+      allow_download
+      allow_save
+      allow_rating
+      allow_report
+      show_insights
+    }
+  }
+`);
+
+export const MobileToggleTutorialSaveDocument = gql(`
+  mutation MobileToggleTutorialSave($tutorial_id: ID!) {
+    toggleTutorialSave(tutorial_id: $tutorial_id) {
+      tutorial_id
+      saved
+      save_count
+    }
+  }
+`);
+
+export const MobileRateTutorialDocument = gql(`
+  mutation MobileRateTutorial($tutorial_id: ID!, $helpful: Boolean) {
+    rateTutorial(tutorial_id: $tutorial_id, helpful: $helpful) {
+      tutorial_id
+      helpful
+      helpful_count
+      not_helpful_count
+    }
+  }
+`);
+
+export const MobileRecordTutorialPlayDocument = gql(`
+  mutation MobileRecordTutorialPlay($tutorial_id: ID!) {
+    recordTutorialPlay(tutorial_id: $tutorial_id) {
+      tutorial_id
+    }
+  }
+`);
+
+export const MobileRecordTutorialShareDocument = gql(`
+  mutation MobileRecordTutorialShare($tutorial_id: ID!) {
+    recordTutorialShare(tutorial_id: $tutorial_id) {
+      tutorial_id
+      count
+    }
+  }
+`);
+
+export const MobileDownloadTutorialDocument = gql(`
+  mutation MobileDownloadTutorial($tutorial_id: ID!) {
+    downloadTutorial(tutorial_id: $tutorial_id) {
+      tutorial_id
+      url
+      file_name
     }
   }
 `);

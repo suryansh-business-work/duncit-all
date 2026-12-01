@@ -75,10 +75,11 @@ function checkPromotable(doc: MarketingLeadDoc, kind: MarketingLeadCrmKind): voi
   if (!LEAD_CRM_KINDS.includes(kind)) refuse('That CRM record kind does not exist.');
   if (doc.crm_ref?.kind) refuse(`This lead was already promoted to a ${doc.crm_ref.kind} lead.`, 'CONFLICT');
   const expected = CRM_KIND_FOR_PIPELINE[doc.pipeline];
-  if (!expected) {
-    refuse(`A ${doc.pipeline} lead cannot be promoted. Only VENUE, HOST, BRAND and ADVERTISER leads become CRM leads (VENUE, HOST, ECOMM).`);
+  // Nobody has said what a GENERAL lead is: whoever hands it over says so now.
+  if (!expected && doc.pipeline !== 'GENERAL') {
+    refuse(`A ${doc.pipeline} lead cannot be promoted. Only VENUE, HOST, BRAND, ADVERTISER and GENERAL leads become CRM leads (VENUE, HOST, ECOMM).`);
   }
-  if (expected !== kind) refuse(`A ${doc.pipeline} lead becomes a ${expected} lead in the CRM, not ${kind}.`);
+  if (expected && expected !== kind) refuse(`A ${doc.pipeline} lead becomes a ${expected} lead in the CRM, not ${kind}.`);
   if (kind === 'VENUE' && !doc.city) refuse('Add a city to the lead before promoting it to a venue lead.');
 }
 

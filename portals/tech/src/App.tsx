@@ -33,14 +33,18 @@ import SslPage from './pages/ssl';
 import CloudflarePage from './pages/cloudflare';
 import LoginVerificationsPage from './pages/security/login-verifications';
 import VerificationRequestsPage from './pages/security/verification-requests';
-import GoogleAnalyticsPage from './pages/google-analytics';
-import Msg91SettingsPage from './pages/msg91-settings';
-// The Communications console's own pages, mounted here as they are — one
-// implementation, two doors (rules 34/40). The Dockerfile copies that console's
-// src for the build, and the deploy filter rebuilds this console when it changes.
-import Msg91LogsPage from '../../communications/src/pages/msg91-otp/logs';
-import Msg91AnalyticsPage from '../../communications/src/pages/msg91-otp/analytics';
+import GoogleAnalyticsMovedPage from './pages/moved/GoogleAnalyticsMovedPage';
+import Msg91MovedPage from './pages/moved/Msg91MovedPage';
 import StatusReportsPage from './pages/status-reports-page';
+import SpeechOverviewPage from './pages/speech/OverviewPage';
+import SpeechStudioPage from './pages/speech/studio';
+import SpeechLivePage from './pages/speech/live';
+import SpeechModelsPage from './pages/speech/ModelsPage';
+import SpeechJobsPage from './pages/speech/JobsPage';
+import SpeechIntegrationsPage from './pages/speech/IntegrationsPage';
+import SpeechMonitoringPage from './pages/speech/MonitoringPage';
+import SpeechSettingsPage from './pages/speech/speech-settings';
+import { simulatorRoutes } from './pages/app-web-simulator/routes';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -101,15 +105,10 @@ export default function App() {
             share a location. Both are read by Super Admin and Tech Manager only. */}
         <Route path="/security/login-verifications" element={authed(<LoginVerificationsPage />)} />
         <Route path="/security/verification-requests" element={authed(<VerificationRequestsPage />)} />
-        {/* The GA4 tag each Duncit website loads, one per website. */}
-        <Route path="/google-analytics" element={authed(<GoogleAnalyticsPage />)} />
-        {/* MSG91 OTP Logs: the widget's records, read live from MSG91, beside
-            the keys that read them — Settings is the MSG91 category of
-            Environment Variables on a page of its own. */}
-        <Route path="/msg91-otp" element={<Navigate to="/msg91-otp/logs" replace />} />
-        <Route path="/msg91-otp/logs" element={authed(<Msg91LogsPage />)} />
-        <Route path="/msg91-otp/analytics" element={authed(<Msg91AnalyticsPage />)} />
-        <Route path="/msg91-otp/settings" element={authed(<Msg91SettingsPage />)} />
+        {/* Google Analytics moved to the Analytics console, and MSG91 OTP Logs to
+            the Communications console; the old addresses say so and link there. */}
+        <Route path="/google-analytics" element={authed(<GoogleAnalyticsMovedPage />)} />
+        <Route path="/msg91-otp/*" element={authed(<Msg91MovedPage />)} />
         {/* Rate limiting. Systems is the landing page: which callers exist and
             what they spend is what a limit has to be written against. */}
         <Route path="/rate-limiting" element={<Navigate to="/rate-limiting/systems" replace />} />
@@ -119,6 +118,15 @@ export default function App() {
         <Route path="/rate-limiting/settings" element={authed(<RateLimitSettingsPage />)} />
         {/* What people reported by hand on status.duncit.com — the breakage the
             probes on that page cannot see. */}
+        {/* Speech Intelligence: the self-hosted speech-to-text service. */}
+        <Route path="/speech" element={authed(<SpeechOverviewPage />)} />
+        <Route path="/speech/studio" element={authed(<SpeechStudioPage />)} />
+        <Route path="/speech/live" element={authed(<SpeechLivePage />)} />
+        <Route path="/speech/models" element={authed(<SpeechModelsPage />)} />
+        <Route path="/speech/jobs" element={authed(<SpeechJobsPage />)} />
+        <Route path="/speech/integrations" element={authed(<SpeechIntegrationsPage />)} />
+        <Route path="/speech/monitoring" element={authed(<SpeechMonitoringPage />)} />
+        <Route path="/speech/settings" element={authed(<SpeechSettingsPage />)} />
         <Route path="/status-reports" element={authed(<StatusReportsPage />)} />
         <Route path="/account-deletions" element={authed(<AccountDeletionsPage />)} />
         {/* Mobile Applications: the two apps, each a workspace of its own — builds,
@@ -134,6 +142,8 @@ export default function App() {
         <Route path="/app-builds/settings" element={<MovedTo to={appPath('duncit', 'settings', 'general')} />} />
         <Route path="/app-builds/store-listing" element={<MovedTo to={appPath('duncit', 'android', 'store-listing')} />} />
         <Route path="/app-builds/releases" element={<MovedTo to={appPath('duncit', 'ios', 'releases')} />} />
+        {/* App Web Simulator: real browsers on real Duncit applications. */}
+        {simulatorRoutes(authed)}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <NotifyHost />

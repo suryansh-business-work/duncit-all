@@ -32,6 +32,8 @@ const SLOW = { timeout: 5_000 };
 const everybody = makeAudienceCheck({ total: 600, reachable: 600, skips: [] });
 /** Whether the audience is asked about with the message's variables. */
 const named = (variables: Record<string, unknown>) => Array.isArray(variables.template_params);
+/** Whether it is asked about with the people who have no name. */
+const includes = (variables: Record<string, unknown>) => variables.include_unnamed === true;
 
 interface Answers {
   checks?: MockedResponse[];
@@ -131,6 +133,7 @@ describe('a new WhatsApp campaign', () => {
     expect(rows).toHaveTextContent('CategoryMarketing');
     expect(rows).toHaveTextContent('Value {{1}}{{first_name}}');
     expect(rows).toHaveTextContent('Value {{2}}https://duncit.com/diwali');
+    expect(rows).toHaveTextContent('People with no nameLeft out');
     expect(rows).not.toHaveTextContent('Send again');
     const estimates = screen.getByTestId('review-estimates');
     expect(estimates).toHaveTextContent('600People who get it');
@@ -156,6 +159,7 @@ describe('a new WhatsApp campaign', () => {
         media: null,
         buttons: [],
         repeat_every_days: 0,
+        include_unnamed: false,
         ignore_quiet: false,
         schedule: { when: 'DRAFT' },
       },
@@ -206,6 +210,53 @@ describe('a new WhatsApp campaign', () => {
     expect(screen.getByTestId('review-estimates')).toHaveTextContent('580People who get it');
     // And they are named once more before it goes.
     expect(screen.getByTestId('skip-MISSING_VARIABLE')).toHaveTextContent('A variable of the message would be empty for them20');
+  });
+
+  it('goes to people with no name once that is asked for, and says how many they are from then on', async () => {
+    const saved = vi.fn();
+    const asked = vi.fn();
+    const without = makeAudienceCheck({ total: 950, reachable: 135, skips: [{ reason: 'NO_NAME', count: 815 }], named: 135 });
+    const withThem = makeAudienceCheck({ total: 950, reachable: 950, skips: [], named: 135, unnamed: 815 });
+    const withFallback = { ...withThem, fallbacks: 815 };
+    renderNew([
+      ...answers({
+        checks: [
+          audienceCheckMock(without, { when: (variables) => !includes(variables) }),
+          audienceCheckMock(withThem, { when: (variables) => includes(variables) && !named(variables) }),
+          audienceCheckMock(withFallback, { when: (variables) => includes(variables) && named(variables), onRequest: asked }),
+        ],
+      }),
+      saveWhatsappCampaignMock(undefined, { onRequest: saved }),
+    ]);
+    await pickAudience(/Every active Duncit account/);
+    expect(screen.getByTestId('whatsapp-reach')).toHaveTextContent('With a name135With no name0');
+    const include = screen.getByRole('checkbox', { name: 'Include people with no name' });
+    expect(include).toHaveAccessibleDescription(/AiSensy files them under their number/);
+    fireEvent.click(include);
+    await waitFor(() => expect(screen.getByTestId('whatsapp-reach')).toHaveTextContent('With a name135With no name815'), SLOW);
+    expect(screen.getByTestId('whatsapp-reach')).not.toHaveTextContent('fallback');
+    expect(screen.queryByTestId('skip-reasons')).not.toBeInTheDocument();
+    press('Next');
+    await onStep('details');
+    type(await box(/Campaign name/), 'Diwali offer');
+    press('Next');
+    await onStep('message');
+    await pickCampaign();
+    type(await named1(), '{{first_name|there}}');
+    type(await named2(), 'tonight');
+    await waitFor(() => expect(screen.getByTestId('whatsapp-reach')).toHaveTextContent('Get a fallback in place of something missing815'), SLOW);
+    expect(asked).toHaveBeenCalledWith(expect.objectContaining({ template_params: ['{{first_name|-}}'], include_unnamed: true }));
+    press('Next');
+    await onStep('review');
+    await waitFor(() => expect(screen.getByTestId('review-estimates')).not.toHaveTextContent('—Total cost'), SLOW);
+    expect(screen.getByTestId('review-estimates')).toHaveTextContent('815With no name');
+    expect(screen.getByTestId('review-rows')).toHaveTextContent('People with no nameIncluded');
+    press('Send now');
+    const dialog = await screen.findByRole('dialog', { name: 'Send to 950 people?' });
+    expect(dialog).toHaveTextContent('815 of them have no name. It costs about ₹771.72 from the AiSensy wallet.');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Send now' }));
+    await waitFor(() => expect(saved).toHaveBeenCalled(), SLOW);
+    expect((saved.mock.calls[0][0] as { input: object }).input).toMatchObject({ include_unnamed: true, template_params: ['{{first_name|there}}', 'tonight'] });
   });
 
   it('keeps the word given on whoever is left out when its variables leave out nobody more', async () => {
@@ -368,11 +419,15 @@ describe('what it costs', () => {
   });
 
   it('is set against the wallet as it is now when that is asked for', async () => {
-    const fresh = vi.fn();
+    // Short until the wallet is read again, however often the cost is asked for on the way there.
+    let topped = false;
+    const fresh = vi.fn(() => {
+      topped = true;
+    });
     renderNew([
-      ...answers({ estimate: estimateMock(makeShortEstimate(), { times: 1 }) }),
+      ...answers({ estimate: estimateMock(makeShortEstimate(), { when: () => !topped }) }),
       walletMock(undefined, { onRequest: fresh }),
-      estimateMock(makeEstimate({ wallet: makeWallet({ balance: 9_000 }), balance_after: 8_228.28 })),
+      estimateMock(makeEstimate({ wallet: makeWallet({ balance: 9_000 }), balance_after: 8_228.28 }), { when: () => topped }),
     ]);
     await toReview();
     expect(screen.getByTestId('wallet-short')).toBeInTheDocument();
@@ -395,18 +450,18 @@ describe('what it costs', () => {
     const wallet = makeWallet({ balance: 1_000, daily_limit: 250, tier: 'TIER_250' });
     renderNew(answers({ estimate: estimateMock(makeEstimate({ wallet, balance_after: 228.28, over_daily_limit: true })) }));
     await toReview();
-    expect(screen.getByTestId('over-limit')).toHaveTextContent('This number may write to 250 people a day, and this is 600. WhatsApp refuses the rest.');
+    expect(screen.getByTestId('over-limit')).toHaveTextContent('The business may write to 250 people in 24 hours, from all its numbers together, and this is 600. WhatsApp refuses the rest.');
     expect(screen.getByText('After this the wallet is at or below ₹500.00.')).toBeInTheDocument();
   });
 
   it('warns of a wallet that is low already, and of a number WhatsApp thinks little of', async () => {
-    const wallet = makeWallet({ balance: 480, low: true, quality: 'RED', daily_limit: null, tier: '' });
+    const wallet = makeWallet({ balance: 480, low: true, quality: 'RED', daily_limit: null, daily_limit_state: 'UNLIMITED', tier: 'TIER_UNLIMITED' });
     renderNew(answers({ estimate: estimateMock(makeEstimate({ wallet, total: 100, balance_after: 380, tax_percent: 0, tax: 0 })) }));
     await toReview();
     expect(screen.getByText('The wallet is at or below ₹500.00. Add credit in AiSensy.')).toBeInTheDocument();
     expect(screen.getByText('WhatsApp rates this number’s quality as low, and may limit how many people it can write to.')).toBeInTheDocument();
     expect(screen.queryByText('After this the wallet is at or below ₹500.00.')).not.toBeInTheDocument();
-    expect(screen.getByTestId('wallet-lines')).toHaveTextContent('People a dayNo limit known');
+    expect(screen.getByTestId('wallet-lines')).toHaveTextContent('People a dayUnlimited');
     expect(screen.getByTestId('cost-lines')).not.toHaveTextContent('Tax');
   });
 

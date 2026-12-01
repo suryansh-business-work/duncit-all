@@ -85,7 +85,7 @@ describe('SidebarSections', () => {
       'Pod Shop, Cart, Food, My Product Order History, Address Book, My Rented Items',
     );
     expect(subtitle('account')).toHaveTextContent(
-      'Manage Account, Saved Items, Contacts, Verification, Tour Guide, Pod Plans, Dark mode',
+      'Manage Account, Saved Items, Contacts, Verification, AI usage, Tour Guide, Pod Plans, Dark mode',
     );
 
     fireEvent.press(toggle('explore'));
@@ -110,6 +110,8 @@ describe('SidebarSections', () => {
     fireEvent.press(toggle('account'));
     fireEvent.press(screen.getByTestId('sidebar-item-tour'));
     expect(onNavigate).toHaveBeenLastCalledWith('TourGuide');
+    fireEvent.press(screen.getByTestId('sidebar-item-ai-usage'));
+    expect(onNavigate).toHaveBeenLastCalledWith('AiUsage');
   });
 
   it('keeps Switch role and Dark mode in Account', () => {

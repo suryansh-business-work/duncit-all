@@ -1,19 +1,12 @@
 import { format, isSameDay, isSameMonth, isToday } from 'date-fns';
 import { formatDate } from '@duncit/datetime';
-import { crmDueUrgency, type CrmCalendarReminder, type CrmDueUrgency } from '@duncit/utils';
+import { crmDueUrgency, type CrmCalendarReminder } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { RADII } from '@/constants/design';
 import { monthGridDays, type CalendarEvent } from '@/features/reminders/calendarView';
+import { URGENCY } from '@/features/reminders/urgency';
 import { useTranslation } from '@/hooks/useTranslation';
-
-/** The urgency colours of the portal's event pills. */
-const DOT: Record<CrmDueUrgency, string> = {
-  done: '$muted',
-  overdue: '$danger',
-  soon: '$warning',
-  later: '$success',
-};
 
 /** A day cell shows this many events as dots, then "+N". */
 const MAX_DOTS = 3;
@@ -92,7 +85,7 @@ export function RemindersMonthGrid<R extends CrmCalendarReminder>({
                     width={6}
                     height={6}
                     borderRadius={RADII.pill}
-                    backgroundColor={DOT[crmDueUrgency(e.date, e.status === 'DONE')]}
+                    backgroundColor={URGENCY[crmDueUrgency(e.date, e.status === 'DONE')].color}
                   />
                 ))}
                 {dayEvents.length > MAX_DOTS ? (

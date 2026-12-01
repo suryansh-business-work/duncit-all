@@ -148,12 +148,15 @@ describe('instructionsFor', () => {
     for (const endpoint of ['marketing', 'finance', 'pods']) expect(instructionsFor(endpoint)).not.toContain('Uploads:');
   });
 
-  it('makes the uploads rule start from the dashboard, send the file in the call before a link, and ask before deleting', () => {
+  it('makes the uploads rule start from the dashboard, send the file in the call and never a link from a chat, and ask before deleting', () => {
     expect(UPLOADS_RULE).toMatch(/uploads_uploads_dashboard.*uploads_uploads_browse.*uploads_uploaded_files_table.*uploads_uploaded_file\b/);
     expect(UPLOADS_RULE).toContain('uploads_import_upload_from_url');
-    expect(UPLOADS_RULE).toMatch(/uploads_upload_file with exactly one source: file .*file_url .*file_base64/);
+    expect(UPLOADS_RULE).toMatch(/uploads_upload_file itself .*with exactly one source: file \(.*in ChatGPT always this one.*file_url .*file_base64/);
     expect(UPLOADS_RULE).toMatch(/uploads_start_chunked_upload, uploads_upload_file_chunk .*uploads_complete_chunked_upload/);
-    expect(UPLOADS_RULE).toMatch(/Only when none of these works: uploads_create_upload_link/);
+    expect(UPLOADS_RULE).toContain('never try to POST a file from it or ask for a link to do that');
+    expect(UPLOADS_RULE).toMatch(/uploads_create_upload_link is for a person, a script or a coding agent .*ChatGPT is refused/);
+    expect(UPLOADS_RULE).toMatch(/ask the user to save it and attach it in the chat.*Upload page of the Uploads console/);
+    expect(UPLOADS_RULE).toContain('Do not save a post or any other record without the file it needs unless the user says so.');
     expect(UPLOADS_RULE).toContain("An upload_url is the way in, never the file's address");
     expect(UPLOADS_RULE).toContain('files over 20 MB go to the VPS store');
     expect(UPLOADS_RULE).toContain("uploads_delete_uploaded_file) and the ImageKit backfill (uploads_backfill_uploaded_files) need the user's OK every time");

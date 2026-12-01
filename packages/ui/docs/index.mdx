@@ -979,7 +979,8 @@ The list's words are `ui.sidebarList.*` in `UI_BUNDLE`.
 ## `DetailsDrawer`, `CopyButton` and `CodeBlock` — a row's details, and text to copy
 
 `DetailsDrawer` is the right-hand panel a table row opens: a modal MUI drawer
-(560 px, full width on a phone) named by its heading, so focus moves into it,
+(560 px, or 960 px with `size="lg"` for a panel that holds a table; full width
+on a phone) named by its heading, so focus moves into it,
 Escape closes it and focus returns to the row. `CopyButton` copies one value
 and toasts whether it landed — the clipboard can refuse, so success is never
 assumed.
@@ -1003,6 +1004,7 @@ import { CopyButton, DetailsDrawer } from '@duncit/ui';
 | --- | --- | --- |
 | `open`, `title`, `onClose`, `children` | DetailsDrawer | `title` is the dialog's accessible name |
 | `subtitle` | DetailsDrawer | optional second line |
+| `size` | DetailsDrawer | `md` (560 px, the default) or `lg` (960 px, for a panel that holds a table) |
 | `closeLabel` | DetailsDrawer | accessible name of the close button |
 | `text`, `label` | CopyButton | `label` is the tooltip and the accessible name |
 | `doneMessage`, `failedMessage` | CopyButton | the two toasts |
@@ -1253,8 +1255,8 @@ import { OccasionEffects, OccasionLayer } from '@duncit/ui';
 ```
 
 `runOccasionCanvas(canvas, decoration, options)` is the loop under it: sized to the window or its
-parent box, at most 2× density, re-laid-out on resize, paused while the tab is hidden. The engine it
-draws is `@duncit/utils` `occasionScene` / `occasionFrame`.
+parent box, at most 2× density, re-laid-out on resize, paused while the tab is hidden. It lives in
+`@duncit/utils` with the engine it draws (`occasionScene` / `occasionFrame`); this package re-exports it.
 
 ## Guide kit — `PageIntro`, `HelpTip`, `EmptyState`, `PortalTour`
 

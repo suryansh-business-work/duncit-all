@@ -8,9 +8,14 @@ const iso = (value: Date | string | null | undefined) =>
 export interface ViewerFlags {
   liked: ReadonlySet<string>;
   watched: ReadonlySet<string>;
+  saved: ReadonlySet<string>;
+  /** The viewer's "was this helpful?" answer, by tutorial id. */
+  ratings: ReadonlyMap<string, boolean>;
 }
 
-const NO_FLAGS: ViewerFlags = { liked: new Set(), watched: new Set() };
+const NO_FLAGS: ViewerFlags = { liked: new Set(), watched: new Set(), saved: new Set(), ratings: new Map() };
+
+const count = (value: number | null | undefined) => Math.max(0, value ?? 0);
 
 /** A tutorial as GraphQL returns it. The per-viewer flags default to false
  * (the Support table has no viewer). */
@@ -27,11 +32,19 @@ export const toTutorialPub = (doc: ITutorial, flags: ViewerFlags = NO_FLAGS) => 
     duration_sec: doc.duration_sec ?? 0,
     status: doc.status,
     sort_order: doc.sort_order ?? 0,
-    like_count: Math.max(0, doc.like_count ?? 0),
-    comment_count: Math.max(0, doc.comment_count ?? 0),
-    view_count: Math.max(0, doc.view_count ?? 0),
+    like_count: count(doc.like_count),
+    comment_count: count(doc.comment_count),
+    view_count: count(doc.view_count),
+    play_count: count(doc.play_count),
+    share_count: count(doc.share_count),
+    download_count: count(doc.download_count),
+    save_count: count(doc.save_count),
+    helpful_count: count(doc.helpful_count),
+    not_helpful_count: count(doc.not_helpful_count),
     liked_by_me: flags.liked.has(id),
     watched_by_me: flags.watched.has(id),
+    saved_by_me: flags.saved.has(id),
+    helpful_by_me: flags.ratings.get(id) ?? null,
     created_at: iso(doc.created_at),
     updated_at: iso(doc.updated_at),
   };

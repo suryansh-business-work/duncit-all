@@ -5,6 +5,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { TutorialOptionFlags } from '@duncit/utils';
 import type { TutorialItem } from '@/hooks/useTutorialFeed';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
@@ -58,25 +59,29 @@ function RailButton({
 
 interface Props {
   item: TutorialItem;
+  options: TutorialOptionFlags;
   soundOn: boolean;
   onLike: () => void;
   onComment: () => void;
   onShare: () => void;
   onToggleSound: () => void;
+  onMore: () => void;
 }
 
-/** The right-hand action column on a tutorial: like, comments, share, sound. */
+/** The right-hand action column on a tutorial: like, comments, share, sound and the three-dot menu. mWeb twin: LearningActionRail. */
 export function TutorialActionRail({
   item,
+  options,
   soundOn,
   onLike,
   onComment,
   onShare,
   onToggleSound,
+  onMore,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={16} alignItems="center">
+    <YStack gap={12} alignItems="center">
       <RailButton
         testID={`tutorial-like-${item.id}`}
         icon={item.liked_by_me ? 'favorite' : 'favorite-border'}
@@ -85,24 +90,34 @@ export function TutorialActionRail({
         active={item.liked_by_me}
         onPress={onLike}
       />
-      <RailButton
-        testID={`tutorial-comments-${item.id}`}
-        icon="chat-bubble-outline"
-        label={`${t('mweb.tutorials.comment')}, ${t('mweb.tutorials.commentsA11y', { vars: { count: item.comment_count } })}`}
-        count={item.comment_count}
-        onPress={onComment}
-      />
-      <RailButton
-        testID={`tutorial-share-${item.id}`}
-        icon="share"
-        label={t('mweb.tutorials.share')}
-        onPress={onShare}
-      />
+      {options.allow_comments ? (
+        <RailButton
+          testID={`tutorial-comments-${item.id}`}
+          icon="chat-bubble-outline"
+          label={`${t('mweb.tutorials.comment')}, ${t('mweb.tutorials.commentsA11y', { vars: { count: item.comment_count } })}`}
+          count={item.comment_count}
+          onPress={onComment}
+        />
+      ) : null}
+      {options.allow_share ? (
+        <RailButton
+          testID={`tutorial-share-${item.id}`}
+          icon="share"
+          label={t('mweb.tutorials.share')}
+          onPress={onShare}
+        />
+      ) : null}
       <RailButton
         testID={`tutorial-sound-${item.id}`}
         icon={soundOn ? 'volume-up' : 'volume-off'}
         label={soundOn ? t('mweb.tutorials.mute') : t('mweb.tutorials.unmute')}
         onPress={onToggleSound}
+      />
+      <RailButton
+        testID={`tutorial-more-${item.id}`}
+        icon="more-vert"
+        label={t('mweb.tutorials.menuLabel')}
+        onPress={onMore}
       />
     </YStack>
   );

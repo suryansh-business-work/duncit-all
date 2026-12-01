@@ -6,7 +6,7 @@ import { DuncitTable, useApolloTableFetch, type DuncitTableSelection, type Table
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
 import { readsLeadContacts } from '../audiences-page/paths';
-import { getLeadColumns } from './lead-columns';
+import { getLeadColumns, getMemberColumns } from './lead-columns';
 import type { CrmAudienceLead } from './types';
 
 interface Props {
@@ -29,7 +29,10 @@ export default function LeadTable({ query, root, variables, version, selection, 
   const { user } = useUserData();
   const { formatDateTime } = useDateFormat();
   const fetchRows = useApolloTableFetch<CrmAudienceLead>(client, query, root, { extraVariables: variables }, [version]);
-  const columns = useMemo(() => getLeadColumns(t, formatDateTime), [t, formatDateTime]);
+  const columns = useMemo(
+    () => (root === 'crmAudienceMembersTable' ? getMemberColumns(t, formatDateTime) : getLeadColumns(t, formatDateTime)),
+    [root, t, formatDateTime]
+  );
   return (
     <>
       {!readsLeadContacts(user?.roles) && (

@@ -1,26 +1,36 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import {
+  NO_TUTORIAL_FILTERS,
   hasTutorialFilters,
   parseTutorialFilters,
   TUTORIAL_FILTER_PARAMS,
   tutorialFilterParams,
+  tutorialSheetFilterCount,
   type TutorialFilters,
 } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
+import { ReportContentSheet } from '@/components/content-report/ReportContentSheet';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { TutorialCommentsSheet } from '@/components/tutorials/TutorialCommentsSheet';
 import { TutorialFeed } from '@/components/tutorials/TutorialFeed';
-import { TutorialFilterBar } from '@/components/tutorials/TutorialFilterBar';
+import { TutorialFilterSheet } from '@/components/tutorials/TutorialFilterSheet';
+import { TutorialHeaderActions } from '@/components/tutorials/TutorialHeaderActions';
+import { TutorialInsightsSheet } from '@/components/tutorials/TutorialInsightsSheet';
+import { TutorialMenuSheet } from '@/components/tutorials/TutorialMenuSheet';
+import { TutorialNoticeBar } from '@/components/tutorials/TutorialNoticeBar';
+import { TutorialToolbar } from '@/components/tutorials/TutorialToolbar';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useTutorialActions } from '@/hooks/useTutorialActions';
 import { useTutorialFeed, useTutorialTopics, type TutorialItem } from '@/hooks/useTutorialFeed';
+import { useTutorialMenu } from '@/hooks/useTutorialMenu';
+import { useTutorialOptions } from '@/hooks/useTutorialOptions';
 import type { RootStackParamList } from '@/navigation/types';
+import { fireAndForget } from '@/utils/fire-and-forget';
 
 type TutorialsRoute = RouteProp<RootStackParamList, 'Tutorials'>;
 
@@ -32,12 +42,13 @@ function routeParamsFor(filters: TutorialFilters): NonNullable<RootStackParamLis
     q: set[TUTORIAL_FILTER_PARAMS.search],
     topic: set[TUTORIAL_FILTER_PARAMS.topic],
     lang: set[TUTORIAL_FILTER_PARAMS.language],
+    show: set[TUTORIAL_FILTER_PARAMS.show],
     v: set[TUTORIAL_FILTER_PARAMS.focus],
   };
 }
 
-/** Tutorials — short how-to videos with search, topics and an English / Hindi
- * filter; like, comment, share, and a Watched check. mWeb twin: /tutorials. */
+/** Learnings — short how-to videos with search, topics and filters; like, comment,
+ * share, save, rate and a Watched check. mWeb twin: /learnings. */
 export function TutorialsScreen() {
   const { t } = useTranslation();
   const route = useRoute<TutorialsRoute>();
@@ -48,14 +59,21 @@ export function TutorialsScreen() {
     [params],
   );
   const topics = useTutorialTopics();
+  const options = useTutorialOptions();
   const feed = useTutorialFeed(filters);
   const actions = useTutorialActions(feed.patch);
+  const menu = useTutorialMenu(feed.patch, actions.setNotice);
   const [commentsFor, setCommentsFor] = useState<TutorialItem | null>(null);
+  const [searchOpen, setSearchOpen] = useState(filters.search !== '');
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const changeFilters = (next: Partial<TutorialFilters>) =>
     navigation.setParams(routeParamsFor({ ...filters, ...next, focus: '' }));
-  const clearFilters = () =>
-    navigation.setParams(routeParamsFor({ search: '', topic: '', language: '', focus: '' }));
+  const clearFilters = () => navigation.setParams(routeParamsFor(NO_TUTORIAL_FILTERS));
+  const toggleSearch = () => {
+    if (searchOpen && filters.search) changeFilters({ search: '' });
+    setSearchOpen((open) => !open);
+  };
 
   let body: ReactNode;
   if (feed.loading) {
@@ -74,20 +92,16 @@ export function TutorialsScreen() {
   } else if (feed.rows.length === 0) {
     const narrowed = hasTutorialFilters(filters);
     body = (
-      <YStack flex={1} justifyContent="center" gap={8}>
+      <YStack flex={1} justifyContent="center">
         <EmptyState
           icon="ondemand-video"
           title={t('mweb.tutorials.empty')}
+          hint={narrowed ? t('mweb.tutorials.emptyHint') : t('mweb.tutorials.subtitle')}
           actionLabel={narrowed ? t('mweb.tutorials.clearFilters') : undefined}
           onAction={narrowed ? clearFilters : undefined}
           testID="tutorials-empty"
           actionTestID="tutorials-clear-filters"
         />
-        {narrowed ? (
-          <Text textAlign="center" color="$muted" paddingHorizontal={24}>
-            {t('mweb.tutorials.emptyHint')}
-          </Text>
-        ) : null}
       </YStack>
     );
   } else {
@@ -95,46 +109,57 @@ export function TutorialsScreen() {
       <TutorialFeed
         rows={feed.rows}
         topics={topics}
+        options={options}
         focusId={filters.focus}
         loadingMore={feed.loadingMore}
         onEndReached={feed.loadMore}
-        onLike={(item) => {
-          actions.toggleLike(item).catch(() => undefined);
-        }}
+        onLike={(item) => fireAndForget(actions.toggleLike(item))}
         onComment={setCommentsFor}
-        onShare={(item) => {
-          actions.share(item).catch(() => undefined);
-        }}
+        onShare={(item) => fireAndForget(actions.share(item))}
+        onMore={menu.openMenu}
+        onStarted={actions.markStarted}
         onWatched={actions.markWatched}
       />
     );
   }
 
   return (
-    <StackScreen title={t('mweb.tutorials.title')} testID="tutorials-screen">
-      <TutorialFilterBar filters={filters} topics={topics} onChange={changeFilters} />
+    <StackScreen
+      title={t('mweb.tutorials.title')}
+      testID="tutorials-screen"
+      right={
+        <TutorialHeaderActions
+          searchOpen={searchOpen}
+          filterCount={tutorialSheetFilterCount(filters)}
+          onToggleSearch={toggleSearch}
+          onOpenFilters={() => setFiltersOpen(true)}
+        />
+      }
+    >
+      <TutorialToolbar
+        filters={filters}
+        topics={topics}
+        searchOpen={searchOpen}
+        onChange={changeFilters}
+      />
       {actions.notice ? (
-        <YStack
-          marginHorizontal={16}
-          marginBottom={8}
-          padding={10}
-          borderRadius={12}
-          backgroundColor="$soft"
-          gap={6}
-        >
-          <Text role="alert" fontSize={13} color="$danger">
-            {actions.notice}
-          </Text>
-          <DuncitButton
-            testID="tutorials-notice-dismiss"
-            label={t('mweb.tutorials.close')}
-            onPress={actions.clearNotice}
-            variant="ghost"
-            size="sm"
-          />
-        </YStack>
+        <TutorialNoticeBar notice={actions.notice} onDismiss={actions.clearNotice} />
       ) : null}
       <YStack flex={1}>{body}</YStack>
+      <TutorialFilterSheet
+        open={filtersOpen}
+        filters={filters}
+        onChange={changeFilters}
+        onClose={() => setFiltersOpen(false)}
+      />
+      <TutorialMenuSheet
+        item={menu.menuFor}
+        options={options}
+        onClose={menu.closeMenu}
+        onAction={(action, item) => fireAndForget(menu.run(action, item))}
+      />
+      <TutorialInsightsSheet item={menu.insightsFor} onClose={menu.closeInsights} />
+      <ReportContentSheet targetId={menu.reportFor} kind="TUTORIAL" onClose={menu.closeReport} />
       {commentsFor ? (
         <TutorialCommentsSheet
           tutorialId={commentsFor.id}

@@ -6,7 +6,7 @@ import { useMsg91Report } from '../useMsg91Report';
 import LogsTable from './LogsTable';
 
 /**
- * Tech → MSG91 OTP Logs → Logs: every OTP widget request MSG91 recorded,
+ * MSG91 OTP Logs → Logs: every OTP widget request MSG91 recorded,
  * read live from MSG91 for a window of up to three days.
  */
 export default function Msg91LogsPage() {

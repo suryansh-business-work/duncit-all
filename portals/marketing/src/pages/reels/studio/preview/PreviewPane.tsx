@@ -5,8 +5,8 @@ import MovieFilterIcon from '@mui/icons-material/MovieFilter';
 import { Player, type PlayerRef } from '@remotion/player';
 import { useTranslation } from '@duncit/shell';
 import { frameOf } from '../../composition/aspect';
-import { ReelComposition } from '../../composition/ReelComposition';
-import { reelDurationInFrames, sceneTimings } from '../../composition/timing';
+import { MarketingVideoComposition } from '../../composition/MarketingVideoComposition';
+import { videoDurationInFrames } from '../../composition/timing';
 import { useRemotionLicenseKey } from '../../license';
 import type { ReelProject } from '../../types';
 import SafeZones from './SafeZones';
@@ -45,7 +45,7 @@ export default function PreviewPane({
 }: Readonly<{ project: ReelProject; onPlayer?: (player: PlayerRef | null) => void }>) {
   const { t } = useTranslation();
   const { spec, assets } = project;
-  const timings = useMemo(() => sceneTimings(spec), [spec]);
+  const durationInFrames = useMemo(() => videoDurationInFrames(spec), [spec]);
   const inputProps = useMemo(() => ({ spec, assets }), [spec, assets]);
   const frame = frameOf(spec);
   const [guides, setGuides] = useState(false);
@@ -68,15 +68,15 @@ export default function PreviewPane({
         </Tooltip>
       </Stack>
       <Box sx={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2, pt: 0, bgcolor: 'action.hover' }}>
-        {timings.length === 0 ? (
+        {spec.scenes.length === 0 ? (
           <EmptyPreview hasFootage={assets.length > 0} />
         ) : (
           <Box sx={{ position: 'relative', height: '100%', maxWidth: '100%', aspectRatio: `${frame.width} / ${frame.height}` }}>
             <Player
               ref={onPlayer}
-              component={ReelComposition}
+              component={MarketingVideoComposition}
               inputProps={inputProps}
-              durationInFrames={reelDurationInFrames(timings)}
+              durationInFrames={durationInFrames}
               compositionWidth={frame.width}
               compositionHeight={frame.height}
               fps={spec.fps}

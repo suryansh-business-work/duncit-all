@@ -106,6 +106,8 @@ export const smartList: WaLeadListRow = {
 
 export const broadcastRow = (over: Partial<BroadcastRow> = {}): BroadcastRow => ({
   id: 'b1',
+  account_id: null,
+  account_phone: null,
   name: 'Diwali walk',
   status: 'RUNNING',
   pause_reason: null,

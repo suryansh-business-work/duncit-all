@@ -19,6 +19,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { useAskDuncit } from '@/hooks/useAskDuncit';
 import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
+import { useAiSwitchedOff } from '@/hooks/useAiSwitchedOff';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -45,6 +46,7 @@ export function AskDuncitScreen() {
   );
   const ai = useAskDuncit({ conversationId, from, onConversationCreated: openConversation });
   const voice = useAskDuncitVoice(ai.bootstrap?.role_key ?? 'MEMBER');
+  const voiceOff = useAiSwitchedOff();
   const { bootstrap, thread } = ai;
 
   const send = useCallback(
@@ -79,6 +81,7 @@ export function AskDuncitScreen() {
   }
 
   const streaming = Boolean(thread.streamingId);
+  const started = thread.messages.length > 0;
   const { features } = bootstrap;
   return (
     // A pushed screen with no tab bar: reserve the status bar AND the navigation
@@ -101,7 +104,7 @@ export function AskDuncitScreen() {
             <>
               <AskAlertsBar alerts={bootstrap.alerts} onAsk={send} />
               {ai.loadError && (
-                <Text color="$danger" padding={12} role="alert">
+                <Text color="$danger" paddingHorizontal={16} paddingTop={12} role="alert">
                   {t('askDuncit.errors.INTERNAL')}
                 </Text>
               )}
@@ -112,7 +115,16 @@ export function AskDuncitScreen() {
                 canRollback={features.rollback}
                 voice={features.voice}
                 speakingId={voice.speakingId}
-                empty={<AskEmptyState />}
+                empty={
+                  <AskEmptyState>
+                    <AskSuggestionBubbles
+                      layout="wrap"
+                      suggestions={bootstrap.suggestions}
+                      disabled={ai.sending}
+                      onPick={send}
+                    />
+                  </AskEmptyState>
+                }
                 onLoadOlder={() => fireAndForget(ai.loadOlder())}
                 onDecide={(id, approve) => fireAndForget(ai.decide(id, approve))}
                 onRollback={(id) => fireAndForget(ai.rollback(id))}
@@ -123,21 +135,18 @@ export function AskDuncitScreen() {
                 <Text
                   color="$danger"
                   fontSize={13}
-                  paddingHorizontal={12}
-                  paddingBottom={6}
+                  paddingHorizontal={16}
+                  paddingBottom={8}
                   role="alert"
                   onPress={ai.clearError}
                 >
                   {t(ai.errorText)}
                 </Text>
               ) : null}
-              {!streaming && (
+              {started && !streaming && (
                 <AskSuggestionBubbles
-                  suggestions={
-                    thread.messages.length
-                      ? bootstrap.suggestions.slice(0, 3)
-                      : bootstrap.suggestions
-                  }
+                  layout="scroll"
+                  suggestions={bootstrap.suggestions}
                   disabled={ai.sending}
                   onPick={send}
                 />
@@ -148,6 +157,7 @@ export function AskDuncitScreen() {
                 maxChars={bootstrap.limits.max_input_chars}
                 maxAttachments={features.uploads ? bootstrap.limits.max_attachments : 0}
                 voiceEnabled={features.voice}
+                voiceOff={voiceOff}
                 recording={voice.recording}
                 transcribing={voice.transcribing}
                 onSend={send}

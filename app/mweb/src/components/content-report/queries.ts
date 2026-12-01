@@ -6,6 +6,7 @@ import {
   REPORT_CHAT_MESSAGE_SDL,
   REPORT_POST_SDL,
   REPORT_PROFILE_SDL,
+  REPORT_TUTORIAL_SDL,
   UNBLOCK_USER_SDL,
   type ReportDialogKind,
 } from '@duncit/utils';
@@ -31,12 +32,16 @@ export const REPORT_PROFILE = gql(REPORT_PROFILE_SDL);
 /** Flag a line in a pod's or club's chat for the Legal team. */
 export const REPORT_CHAT_MESSAGE = gql(REPORT_CHAT_MESSAGE_SDL);
 
+/** Flag a Learnings video for the Legal team. */
+export const REPORT_TUTORIAL = gql(REPORT_TUTORIAL_SDL);
+
 /** The mutation each report kind files through; posts and stories share one. */
 export const REPORT_MUTATION_OF: Record<ReportDialogKind, typeof REPORT_POST> = {
   STORY: REPORT_POST,
   POST: REPORT_POST,
   PROFILE: REPORT_PROFILE,
   MESSAGE: REPORT_CHAT_MESSAGE,
+  TUTORIAL: REPORT_TUTORIAL,
 };
 
 /** Block / unblock a member from their profile. */

@@ -107,6 +107,8 @@ export const campaignTypeDefs = /* GraphQL */ `
     NO_DEVICE
     "In a list this campaign leaves out."
     EXCLUDED
+    "Taken out of this campaign by hand."
+    REMOVED
     "The campaign was cancelled before their turn."
     CANCELLED
   }
@@ -182,6 +184,10 @@ export const campaignTypeDefs = /* GraphQL */ `
     list_id: ID
     "Saved audiences whose people are left out, at most 20."
     exclude_list_ids: [ID!]
+    "People taken out by hand: their keys from campaignAudiencePeople, at most 1000."
+    removed: [ID!]
+    "People put back by hand over the reason that left them out, by key, at most 1000. Whoever asked not to be written to, or has nothing to be written to on, stays left out."
+    forced: [ID!]
     "For PEOPLE: the accounts."
     people: [ID!]
     "For NUMBERS: at most what one WhatsApp send allows."
@@ -205,6 +211,12 @@ export const campaignTypeDefs = /* GraphQL */ `
   }
 
   "What one channel makes of an audience, before anything is sent. The send is made from the same plan."
+  type CampaignVariableCount {
+    "The variable, as it stands between the braces."
+    name: String!
+    count: Int!
+  }
+
   type CampaignAudienceCheck {
     list_id: ID
     list_name: String!
@@ -214,7 +226,11 @@ export const campaignTypeDefs = /* GraphQL */ `
     total: Int!
     "Whoever this channel will reach."
     reachable: Int!
+    "Of them, how many were put back by hand. Nothing says that it gets to them."
+    forced: Int!
     skips: [CampaignSkipCount!]!
+    "Email and WhatsApp: how many of the people reached lack an address or number of their own, and are reached on one the contact mapping found, by where it was."
+    found: [FoundContactSourceCount!]!
     "App campaigns: how many different Duncit accounts are in the audience."
     accounts: Int!
     "App campaigns: how many people in it have no account, and are never touched."
@@ -223,7 +239,48 @@ export const campaignTypeDefs = /* GraphQL */ `
     push: [CampaignDeviceCount!]!
     "App campaigns: reached without a push, when they open the app."
     without_push: Int!
+    "WhatsApp: how many of the people reached have a name on record."
+    named: Int!
+    "WhatsApp: how many of them have none. Nobody, unless include_unnamed is set."
+    unnamed: Int!
+    "WhatsApp: how many of them get a fallback for something they have nothing for."
+    fallbacks: Int!
+    "WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out."
+    variables: [CampaignVariableCount!]!
     checked_at: String!
+  }
+
+  "Which people of an audience are asked for."
+  enum CampaignAudiencePart {
+    "Whoever the campaign will reach."
+    REACHED
+    "Whoever it leaves out."
+    LEFT_OUT
+  }
+
+  "One person of an audience, before anything is sent. A lead's address is masked unless the viewer may read the CRM."
+  type CampaignAudiencePerson {
+    "This row of this answer."
+    id: ID!
+    "What removed and forced name them by. Empty for somebody who cannot be picked by hand."
+    key: String!
+    person_type: CampaignPersonType!
+    name: String!
+    "Where they are written to; empty for an app campaign."
+    address: String!
+    "Why they are left out; null for somebody it reaches."
+    reason: CampaignSkipReason
+    "Put back by hand."
+    forced: Boolean!
+    "Left out for a reason they may be put back over, with no promise that it gets to them."
+    can_force: Boolean!
+  }
+
+  type CampaignAudiencePeoplePage {
+    rows: [CampaignAudiencePerson!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
   }
 
   type CampaignAudience {
@@ -362,6 +419,10 @@ export const campaignTypeDefs = /* GraphQL */ `
     kind: CampaignAudienceKind!
     list_id: ID
     exclude_list_ids: [ID!]!
+    "People taken out by hand, by key."
+    removed: [ID!]!
+    "People put back by hand, by key."
+    forced: [ID!]!
   }
 
   type EmailCampaignContent {
@@ -399,6 +460,9 @@ export const campaignTypeDefs = /* GraphQL */ `
     person_id: ID
     name: String!
     address: String!
+    "Set when the address is not on their own record: what the contact mapping matched on, and where it found it."
+    found_via: FoundContactVia
+    found_source: FoundContactSource
     status: CampaignRecipientStatus!
     reason_code: CampaignSkipReason
     reason: String!
@@ -645,7 +709,9 @@ export const campaignTypeDefs = /* GraphQL */ `
 
   extend type Query {
     "What a channel makes of an audience before anything is sent: how many it reaches, how many it leaves out and why."
-    campaignAudienceCheck(channel: CampaignChannel!, audience: CampaignAudienceInput!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID): CampaignAudienceCheck!
+    campaignAudienceCheck(channel: CampaignChannel!, audience: CampaignAudienceInput!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID, include_unnamed: Boolean): CampaignAudienceCheck!
+    "One page of the people a channel reaches in an audience, or leaves out and why, before anything is sent: the check's own answer, person by person."
+    campaignAudiencePeople(channel: CampaignChannel!, audience: CampaignAudienceInput!, part: CampaignAudiencePart!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID, include_unnamed: Boolean, query: TableQueryInput): CampaignAudiencePeoplePage!
     "One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience."
     campaignsTable(channels: [CampaignChannel!], list_id: ID, query: TableQueryInput): CampaignPage!
     "One campaign in full: its audience as it was, its links, when and on what it was opened, and its content."

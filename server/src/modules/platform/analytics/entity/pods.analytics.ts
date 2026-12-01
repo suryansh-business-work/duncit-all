@@ -3,7 +3,7 @@ import { cityScope } from './city';
 import { dayTotals, seriesFromDays, type AnalyticsWindow } from './window';
 import { loadPodDays, loadPodPeriod, type PodPeriod } from './pods.data';
 import { podBreakdowns } from './pods.breakdowns';
-import { kpi, mean, pct, trend, type AnalyticsKpi, type EntityAnalyticsSections } from './shapes';
+import { kpi, linkEverything, mean, pct, trend, type AnalyticsKpi, type EntityAnalyticsSections } from './shapes';
 
 /**
  * Analytics > Pods — how much happened, how full it was, who came back and
@@ -11,6 +11,7 @@ import { kpi, mean, pct, trend, type AnalyticsKpi, type EntityAnalyticsSections 
  * held-pods.ts); bookings, money and ratings by when they were made.
  */
 
+const PODS = consoleLink('pods', '/pods');
 /** Where a pod's money is broken down, pod by pod. */
 const POD_FINANCE = consoleLink('finance', '/pod-finance');
 
@@ -72,7 +73,7 @@ export async function podAnalytics(window: AnalyticsWindow): Promise<EntityAnaly
   const held = dayTotals(current.held, (pod) => pod.starts_at, window.zone);
   const seats = dayTotals(current.bookings, (row) => row.joined_at, window.zone, (row) => row.seats ?? 1);
 
-  return {
+  const sections: EntityAnalyticsSections = {
     kpis: podKpis(current, previous),
     trends: [
       trend('pods', window, [
@@ -88,4 +89,5 @@ export async function podAnalytics(window: AnalyticsWindow): Promise<EntityAnaly
     breakdowns: await podBreakdowns(window, current.held, current.bookings, scope),
     leaderboard: null,
   };
+  return linkEverything(sections, PODS);
 }

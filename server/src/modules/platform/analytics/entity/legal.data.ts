@@ -4,7 +4,11 @@ import { ContentReportModel } from '@modules/content/report/contentReport.model'
 import { ContractModel } from '@modules/content/contract/contract.model';
 import { LegalDocumentModel } from '@modules/content/legalDocument/legalDocument.model';
 import { PolicyModel } from '@modules/content/policy/policy.model';
-import { PolicyAcceptanceModel, policyContentHash } from '@modules/content/policyAcceptance/policyAcceptance.model';
+import {
+  PolicyAcceptanceModel,
+  policyContentHash,
+  type PolicyAcceptanceMethod,
+} from '@modules/content/policyAcceptance/policyAcceptance.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { LIVE_USERS } from './users.data';
 import { inRange, type AnalyticsWindow } from './window';
@@ -194,13 +198,18 @@ export interface AcceptanceRow {
   _id: PeriodDayKey;
   signup: number;
   account: number;
+  brand: number;
 }
 
-/** Policy acceptances per day, split into ones given while signing up and ones given later from the account. */
+const LATER: PolicyAcceptanceMethod[] = ['ACCOUNT', 'BRAND_CONSENT'];
+const givenBy = (method: PolicyAcceptanceMethod) => ({ $sum: { $cond: [{ $eq: ['$method', method] }, 1, 0] } });
+
+/** Policy acceptances per day: given while signing up, later from the account, or by a brand partner signing up to sell. */
 export const loadAcceptances = (window: AnalyticsWindow) =>
   PolicyAcceptanceModel.aggregate<AcceptanceRow>(
     perDay('accepted_at', window, {
-      signup: { $sum: { $cond: [{ $eq: ['$method', 'ACCOUNT'] }, 0, 1] } },
-      account: { $sum: { $cond: [{ $eq: ['$method', 'ACCOUNT'] }, 1, 0] } },
+      signup: { $sum: { $cond: [{ $in: ['$method', LATER] }, 0, 1] } },
+      account: givenBy('ACCOUNT'),
+      brand: givenBy('BRAND_CONSENT'),
     })
   );

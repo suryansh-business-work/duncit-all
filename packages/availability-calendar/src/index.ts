@@ -140,10 +140,8 @@ export { default as VenueMinBusinessNote } from './offers/settings/VenueMinBusin
 // Venue-offer pricing switches: does an offered price include the venue's GST and
 // Duncit's commission? Finance's defaults, a venue's own and a host's own.
 export {
-  MyPricingInclusionCard,
   PricingInclusionFields,
   PricingInclusionForm,
-  VenuePricingInclusionCard,
   usePricingInclusionDefaults,
   type PricingInclusionFieldsProps,
   type PricingInclusionFormProps,

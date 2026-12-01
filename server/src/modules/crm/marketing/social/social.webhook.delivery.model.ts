@@ -35,7 +35,7 @@ const outcomeSchema = new Schema(
 
 const deliverySchema = new Schema(
   {
-    /** Meta's `object`: `instagram` or `page` (anything else is kept and ignored). */
+    /** Meta's `object`: `instagram`, `page` or `whatsapp_business_account` (anything else is kept and ignored). */
     object: { type: String, default: '' },
     /** The account ids the entries name (an Instagram account or a Page). */
     entry_ids: { type: [String], default: [] },

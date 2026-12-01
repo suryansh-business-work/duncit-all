@@ -44,6 +44,7 @@ COPY portals/loyalty/package.json ./portals/loyalty/
 COPY portals/tests/package.json ./portals/tests/
 COPY portals/intel/package.json ./portals/intel/
 COPY portals/uploads/package.json ./portals/uploads/
+COPY portals/workflows/package.json ./portals/workflows/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY website/status-website/package.json ./website/status-website/
@@ -82,6 +83,9 @@ COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/verification/package.json ./packages/verification/
+# The GPU bridge is not a dependency of the portal: its build packs it into
+# dist/gpu-bridge, so the portal itself serves what its setup command runs.
+COPY packages/gpu-bridge/package.json ./packages/gpu-bridge/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile

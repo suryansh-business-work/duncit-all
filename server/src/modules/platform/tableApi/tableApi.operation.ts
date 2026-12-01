@@ -74,6 +74,8 @@ export interface SelectionOptions {
   maxDepth?: number;
   /** Whether a plain field may be selected — every one is by default. */
   includeLeaf?: (field: GraphQLField<unknown, unknown>) => boolean;
+  /** A directive to put after a plain field (` @include(if: $x)`), or ''. */
+  leafDirective?: (typeName: string, fieldName: string) => string;
 }
 
 /**
@@ -87,13 +89,13 @@ export function selectionOf(
   hasResolver: (typeName: string, fieldName: string) => boolean,
   options: SelectionOptions = {}
 ): string {
-  const { maxDepth = MAX_DEPTH, includeLeaf } = options;
+  const { maxDepth = MAX_DEPTH, includeLeaf, leafDirective } = options;
   const parts: string[] = [];
   for (const field of Object.values(type.getFields())) {
     if (hasRequiredArgs(field)) continue;
     const named = getNamedType(field.type);
     if (isLeafType(named)) {
-      if (!includeLeaf || includeLeaf(field)) parts.push(field.name);
+      if (!includeLeaf || includeLeaf(field)) parts.push(`${field.name}${leafDirective?.(type.name, field.name) ?? ''}`);
     } else if (isObjectType(named) && depth < maxDepth && !hasResolver(type.name, field.name)) {
       const inner = selectionOf(named, depth + 1, hasResolver, options);
       if (inner) parts.push(`${field.name} { ${inner} }`);

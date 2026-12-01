@@ -2,15 +2,15 @@ import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { Alert, Box, Card, CardActionArea, CardContent, CircularProgress, Typography } from '@mui/material';
 import { parseApiError } from '@duncit/utils';
-import { AccountSummaryCard } from '@duncit/shell';
+import { AccountSummaryCard, DashboardHeading } from '@duncit/shell';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
 import { useProductVisibility, useTranslation } from '@duncit/app-settings';
-import DashboardHeader from './dashboard/DashboardHeader';
 import DashboardKpis from './dashboard/DashboardKpis';
 import MeetingScheduleStrip from './dashboard/MeetingScheduleStrip';
 import StatusBreakdownChart from './dashboard/StatusBreakdownChart';
 import OnboardingTrendChart from './dashboard/OnboardingTrendChart';
 import { ONBOARDING_DASHBOARD } from './dashboard/queries';
+import { appConfig } from '../config/app-config';
 import {
   buildKpis,
   countByKind,
@@ -75,7 +75,6 @@ export default function DashboardPage() {
     return <Alert severity="error">{parseApiError(error)}</Alert>;
   }
 
-  const firstName = me?.first_name || me?.full_name?.split(' ')[0] || 'there';
   const hosts = data?.hosts ?? [];
   const venues = data?.venues ?? [];
   const brands = data?.ecommBrands ?? [];
@@ -181,9 +180,7 @@ export default function DashboardPage() {
   return (
     <DuncitDashboard
       dashboardId="onboarding.overview"
-      header={
-        <DashboardHeader firstName={firstName} photo={me?.profile_photo} roles={me?.roles ?? []} />
-      }
+      header={<DashboardHeading name={appConfig.name} />}
       widgets={widgets}
     />
   );

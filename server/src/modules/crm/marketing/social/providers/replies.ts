@@ -2,16 +2,16 @@ import type { SocialPlatform, SocialReplier } from '../social.types';
 import { bearer, postJson } from './http';
 import { graphBase } from './instagram';
 import { LINKEDIN_API, LINKEDIN_SERVICE, linkedinHeaders, orgUrn } from './linkedin';
-import { graphPost } from './meta';
+import { FACEBOOK_GRAPH, graphPost } from './meta';
 import { threadsPost } from './threads';
 import { X_API, X_SERVICE } from './x';
 import { YOUTUBE_SERVICE } from './youtube';
 
 /**
  * Answering a comment on its own network, with the scopes each connector
- * already asks for. Facebook has no replier: answering a Page comment needs
- * `pages_manage_engagement`, which the Facebook app does not request, so the
- * Inbox says so rather than trying (see social.replies.ts).
+ * already asks for. Facebook's the login does not ask for by itself: a Page
+ * answers once `pages_manage_engagement` is on the Login configuration, and an
+ * account without it is refused before anything is sent (social.comment.access.ts).
  */
 const YOUTUBE_API = 'https://www.googleapis.com/youtube/v3';
 
@@ -25,6 +25,14 @@ const instagramReplier: SocialReplier = {
       { message: text },
       graphBase(account)
     );
+    return { external_id: made.id };
+  },
+};
+
+/** `POST /{comment-id}/comments` as the Page — `pages_manage_engagement`. */
+const facebookReplier: SocialReplier = {
+  async reply(account, target, text, creds) {
+    const made = await graphPost<{ id: string }>(creds.version, `/${target.comment_id}/comments`, account.access_token, { message: text }, FACEBOOK_GRAPH);
     return { external_id: made.id };
   },
 };
@@ -87,7 +95,7 @@ const xReplier: SocialReplier = {
 /** How each platform is answered; null where this integration has no permission to. */
 export const REPLIERS: Record<SocialPlatform, SocialReplier | null> = {
   INSTAGRAM: instagramReplier,
-  FACEBOOK: null,
+  FACEBOOK: facebookReplier,
   THREADS: threadsReplier,
   YOUTUBE: youtubeReplier,
   LINKEDIN: linkedinReplier,

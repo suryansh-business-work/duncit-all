@@ -26,6 +26,10 @@ export interface ReachPlan {
 
 export const skipped = (person: CampaignPerson, reason: SkipReason, address = '', name = person.name): Skipped => ({ person, reason, address, name });
 
+/** The addresses of people taken out by hand: nobody else in the audience gets it there instead. */
+export const heldBy = (people: readonly CampaignPerson[], isRemoved: (person: CampaignPerson) => boolean, addressOf: (person: CampaignPerson) => string): ReadonlySet<string> =>
+  new Set(people.filter(isRemoved).map(addressOf).filter(Boolean));
+
 /** How many each reason leaves out, most first. */
 export function skipCounts(skip: readonly Skipped[]): { reason: SkipReason; count: number }[] {
   const counts = new Map<SkipReason, number>();

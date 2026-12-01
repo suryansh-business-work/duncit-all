@@ -279,9 +279,11 @@ export const CONTACT_TABLE: TableEntityConfig = {
     is_duncit_user: 'is_duncit_user',
     is_business: 'is_business',
     extracted_at: 'extracted_at',
+    accounts: 'accounts.phone',
   },
   filterFields: {
     display_name: { type: 'string' },
+    accounts: { path: 'accounts.phone', type: 'string' },
     name: { type: 'string' },
     push_name: { type: 'string' },
     phone: { type: 'string' },
@@ -316,9 +318,11 @@ export const GROUP_TABLE: TableEntityConfig = {
     ai_city: 'ai_city',
     ai_topic: 'ai_topic',
     synced_at: 'synced_at',
+    accounts: 'accounts.phone',
   },
   filterFields: {
     name: { type: 'string' },
+    accounts: { path: 'accounts.phone', type: 'string' },
     community_name: { type: 'string' },
     members_count: { type: 'number' },
     visible_members: { type: 'number' },
@@ -336,8 +340,8 @@ export const GROUP_TABLE: TableEntityConfig = {
 
 export const COMMUNITY_TABLE: TableEntityConfig = {
   searchFields: [],
-  sortFields: { name: 'name', groups_count: 'groups_count', members_count: 'members_count' },
-  filterFields: { name: { type: 'string' }, groups_count: { type: 'number' }, members_count: { type: 'number' } },
+  sortFields: { name: 'name', groups_count: 'groups_count', members_count: 'members_count', accounts: 'accounts.phone' },
+  filterFields: { name: { type: 'string' }, accounts: { path: 'accounts.phone', type: 'string' }, groups_count: { type: 'number' }, members_count: { type: 'number' } },
   defaultSort: { name: 1 },
 };
 
@@ -359,6 +363,8 @@ export interface WaQuery {
   sort_dir?: string | null;
   community_jid?: string | null;
   group_jid?: string | null;
+  /** A linked account, by its number: only what it knows. */
+  account?: string | null;
   filters?: TableFilterInput[] | null;
   advanced?: WaLeadFilter | null;
   list_id?: string | null;
@@ -396,6 +402,7 @@ export async function leadQueryFilter(query: WaQuery | null | undefined): Promis
     searchPart(q.search, NAME_FIELDS),
     compileLeadFilter(q.advanced),
     await listPart(q.list_id),
+    q.account ? { source_account: q.account } : {},
   ];
   return together(parts, { connection_key: KEY });
 }
@@ -406,6 +413,7 @@ export function contactQueryFilter(query: WaQuery | null | undefined): Condition
   const own: Condition = { connection_key: KEY };
   if (q.group_jid) own['groups.jid'] = q.group_jid;
   if (q.community_jid) own['communities.jid'] = q.community_jid;
+  if (q.account) own['accounts.phone'] = q.account;
   return together([tablePart(q, CONTACT_TABLE), searchPart(q.search, CONTACT_SEARCH)], own);
 }
 
@@ -414,6 +422,7 @@ export function groupQueryFilter(query: WaQuery | null | undefined, config: Tabl
   const q = query ?? {};
   const own: Condition = { connection_key: KEY };
   if (q.community_jid && config === GROUP_TABLE) own.community_jid = q.community_jid;
+  if (q.account) own['accounts.phone'] = q.account;
   return together([tablePart(q, config), searchPart(q.search, ['name'])], own);
 }
 

@@ -6,6 +6,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { StateView } from '@/components/StateView';
 import { MOBILE } from '@/constants/design';
+import { useOnLeadEvents } from '@/features/wa-leads/leadEvents';
 import { useLeadFacets } from '@/features/wa-leads/useLeadFacets';
 import { useUserLeads } from '@/features/wa-leads/useUserLeads';
 import { useLeadsView } from '@/features/wa-leads/viewStore';
@@ -36,7 +37,8 @@ interface Props {
 export function LeadsTab({ top, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const { search, setSearch, list, picked, filtered } = useUserLeads();
+  const leads = useUserLeads();
+  const { list, picked, filtered } = leads;
   const { facets, suggestions, refetch: refetchFacets } = useLeadFacets();
   const { lists, manual } = useWaLists();
   const { filter, listId, setFilter } = useLeadsView();
@@ -52,6 +54,10 @@ export function LeadsTab({ top, onChanged }: Readonly<Props>) {
   }, [refresh, refetchFacets, onChanged]);
   // Back from adding, editing, deleting or sending: show the list as it is now.
   useReturnFocus(reload);
+  useOnLeadEvents({
+    onSend: picked.clear,
+    onDeleted: () => setStatus(t('crmWaLeads.table.deleted', { count: 1 })),
+  });
   const tagging = useAiTagging(reload);
   const open = useCallback(
     (id: string) => navigation.navigate('UserLeadDetail', { id }),
@@ -81,9 +87,7 @@ export function LeadsTab({ top, onChanged }: Readonly<Props>) {
           <YStack gap="$3" marginBottom="$2">
             {top}
             <LeadsTools
-              search={search}
-              onSearch={setSearch}
-              total={list.total}
+              leads={leads}
               facets={facets}
               lists={lists}
               tagging={tagging}

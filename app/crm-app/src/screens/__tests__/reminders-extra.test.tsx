@@ -1,6 +1,6 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
-import { endOfWeek, format, startOfWeek } from 'date-fns';
+import { endOfWeek, format, startOfDay, startOfWeek } from 'date-fns';
 import { formatDate } from '@duncit/datetime';
 
 import {
@@ -95,6 +95,58 @@ describe('RemindersScreen › calendar', () => {
     expect(screen.getByTestId('calendar-title')).toHaveTextContent('Upcoming');
     fireEvent.press(screen.getByText('Follow-up · Pune Runners'));
     expect(mockNav.navigate).toHaveBeenCalledWith('LeadDetail', { kind: 'HOST_LEAD', id: 'h1' });
+  });
+
+  it('says how urgent a lead follow-up is, as it does for a reminder', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [CrmAppRemindersDocument, () => ({ crmReminders: [] })],
+        [
+          extra.CrmAppCalendarFollowUpsDocument,
+          () => ({
+            venueLeads: [
+              { id: 'v1', venue_name: 'Grand Hall', next_follow_up_date: inHours(2).toISOString() },
+            ],
+            hostLeads: [
+              {
+                id: 'h1',
+                host_name: 'Pune Runners',
+                next_follow_up_date: inHours(24 * 10).toISOString(),
+              },
+            ],
+          }),
+        ],
+      ]),
+    );
+    renderWithTheme(<RemindersScreen />);
+    const soon = await screen.findByTestId('followup-f-VENUE_LEAD-v1');
+    expect(within(soon).getByText(/^Due within 24 hours · /)).toBeOnTheScreen();
+    const later = screen.getByTestId('followup-f-HOST_LEAD-h1');
+    expect(within(later).getByText(/^Upcoming · /)).toBeOnTheScreen();
+  });
+
+  it('says a follow-up whose time has passed today is overdue', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [CrmAppRemindersDocument, () => ({ crmReminders: [] })],
+        [
+          extra.CrmAppCalendarFollowUpsDocument,
+          () => ({
+            venueLeads: [
+              {
+                id: 'v1',
+                venue_name: 'Grand Hall',
+                next_follow_up_date: startOfDay(new Date()).toISOString(),
+              },
+            ],
+            hostLeads: [],
+          }),
+        ],
+      ]),
+    );
+    renderWithTheme(<RemindersScreen />);
+    const row = await screen.findByTestId('followup-f-VENUE_LEAD-v1');
+    expect(within(row).getByText(/^Overdue · /)).toBeOnTheScreen();
   });
 
   it('filters by type on the phone and by status on the server', async () => {

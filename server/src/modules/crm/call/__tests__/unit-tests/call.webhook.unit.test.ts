@@ -303,7 +303,7 @@ describe('correctly signed callbacks are processed', () => {
     expect(mockApply).not.toHaveBeenCalled();
   });
 
-  it('a recording on a call with no live transcript is transcribed and then summarised', async () => {
+  it('a recording on a call with no live transcript goes on the transcription queue', async () => {
     mockLogUpdate.mockResolvedValue({ status: 'COMPLETED', transcript_segments: [] });
     await request(app)
       .post(RECORDING_PATH)
@@ -313,7 +313,8 @@ describe('correctly signed callbacks are processed', () => {
 
     await new Promise((resolve) => setImmediate(resolve));
     expect(mockRequestTranscript).toHaveBeenCalledWith('log1');
-    expect(mockSummarize).toHaveBeenCalledWith('log1');
+    // The summary follows the transcript (call.speech.ts), not this webhook.
+    expect(mockSummarize).not.toHaveBeenCalled();
   });
 
   const post = (path: string, form: Record<string, string>) =>

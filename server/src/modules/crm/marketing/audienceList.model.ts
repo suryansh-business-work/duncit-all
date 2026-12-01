@@ -27,6 +27,8 @@ export interface IAudienceList {
   crm_match: RuleMatch;
   crm_groups: { match: RuleMatch; rules: StoredFilter[] }[];
   members_synced_at: Date | null;
+  contacts_checked_at: Date | null;
+  contacts_seen_at: Date | null;
   name: string;
   description: string;
   owner: string;
@@ -98,6 +100,9 @@ const audienceListSchema = new Schema<IAudienceList>(
     crm_groups: { type: [crmGroupSchema], default: [] },
     /** FIXED: when its members were taken. GROWING: when new matches were last added. */
     members_synced_at: { type: Date, default: null },
+    /** Contact mapping: when everybody in it was last looked up, and when somebody last read what that found. */
+    contacts_checked_at: { type: Date, default: null },
+    contacts_seen_at: { type: Date, default: null },
     name: { type: String, required: true, trim: true, maxlength: 120 },
     description: { type: String, default: '', trim: true, maxlength: 500 },
     /** Who owns this list — a person's name, not an account. Free text so a

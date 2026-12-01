@@ -1,5 +1,5 @@
 import type { ReelAsset } from '../../reel.model';
-import { REEL_HEIGHT, REEL_LIMITS, REEL_WIDTH, WATERMARK_WIDTH_PCT, emptySpec, reelFrame, sanitizeSpec, specDurationMs } from '../../reel.edit';
+import { REEL_HEIGHT, REEL_LIMITS, REEL_WIDTH, WATERMARK_WIDTH_PCT, emptySpec, keepingNewParts, reelFrame, sanitizeSpec, specDurationMs } from '../../reel.edit';
 
 const asset = (id: string, kind: ReelAsset['kind'], duration_ms = 0): ReelAsset => ({
   id,
@@ -40,9 +40,70 @@ describe('emptySpec', () => {
       scenes: [],
       music: null,
       voiceover: null,
-      brand: { watermark_asset_id: '', watermark_corner: 'BOTTOM_RIGHT', watermark_width_pct: WATERMARK_WIDTH_PCT.fallback, primary_color: '' },
+      brand: {
+        watermark_asset_id: '',
+        watermark_corner: 'BOTTOM_RIGHT',
+        watermark_width_pct: WATERMARK_WIDTH_PCT.fallback,
+        primary_color: '',
+        watermark_animation: 'NONE',
+      },
       captions: { style: 'PLAIN' },
+      lower_thirds: [],
+      end_card: null,
     });
+  });
+});
+
+describe('the name strips and the closing card', () => {
+  const SCENES = [{ asset_id: 'clip', duration_ms: 4000 }, { asset_id: 'logo', duration_ms: 4000 }];
+  const spec = (over: Record<string, unknown>) => sanitizeSpec({ scenes: SCENES, ...over }, ASSETS);
+
+  it('a strip stays inside the scenes, and one with no title or nothing to be over is dropped', () => {
+    const { lower_thirds } = spec({
+      lower_thirds: [{ id: 'a', title: ' Duncit ', side: 'right', start_ms: 7500, duration_ms: 9000 }, { title: '  ' }, 'strip', { id: 'a', title: 'Two', start_ms: -5 }],
+    });
+    expect(lower_thirds).toHaveLength(2);
+    expect(lower_thirds[0]).toEqual({ id: 'a', title: 'Duncit', subtitle: '', side: 'RIGHT', start_ms: 7000, duration_ms: 1000 });
+    expect(lower_thirds[1]).toMatchObject({ title: 'Two', side: 'LEFT', start_ms: 0, duration_ms: 3000 });
+    expect(lower_thirds[1].id).not.toBe('a');
+    expect(sanitizeSpec({ scenes: [{ duration_ms: 500 }], lower_thirds: [{ title: 'x' }] }, ASSETS).lower_thirds).toEqual([]);
+  });
+
+  it('keeps at most six strips', () => {
+    const many = Array.from({ length: 12 }, (_unused, index) => ({ title: `n${index}` }));
+    expect(spec({ lower_thirds: many }).lower_thirds).toHaveLength(REEL_LIMITS.maxLowerThirds);
+  });
+
+  it('a card needs something to read, a picture for a logo, and a length it can be', () => {
+    expect(spec({ end_card: { link_text: 'duncit.com' } }).end_card).toBeNull();
+    expect(spec({ end_card: 'bye' }).end_card).toBeNull();
+    expect(spec({ end_card: { headline: 'Join', logo_asset_id: 'song', duration_ms: 99_000, background: 'red' } }).end_card).toEqual({
+      headline: 'Join',
+      button_label: '',
+      link_text: '',
+      duration_ms: REEL_LIMITS.maxEndCardMs,
+      background: '#000000',
+      color: '#FFFFFF',
+      logo_asset_id: '',
+      logo_animation: 'POP',
+    });
+    expect(spec({ end_card: { logo_asset_id: 'logo' } }).end_card?.logo_asset_id).toBe('logo');
+  });
+
+  it('a card is part of how long the reel plays, and an empty reel has none', () => {
+    expect(specDurationMs(spec({ end_card: { headline: 'Join', duration_ms: 2000 } }))).toBe(10_000);
+    expect(sanitizeSpec({ end_card: { headline: 'Join' } }, ASSETS).end_card).toBeNull();
+  });
+
+  it('an edit that says nothing of them keeps them, and one that says none removes them', () => {
+    const current = spec({ end_card: { headline: 'Join' }, lower_thirds: [{ title: 'Duncit' }], brand: { watermark_animation: 'pop' } });
+    const silent = sanitizeSpec(keepingNewParts({ scenes: SCENES, brand: { primary_color: '#112233' } }, current), ASSETS);
+    expect(silent.end_card?.headline).toBe('Join');
+    expect(silent.lower_thirds).toEqual(current.lower_thirds);
+    expect(silent.brand).toMatchObject({ primary_color: '#112233', watermark_animation: 'POP' });
+    const cleared = sanitizeSpec(keepingNewParts({ scenes: SCENES, end_card: null, lower_thirds: [] }, current), ASSETS);
+    expect([cleared.end_card, cleared.lower_thirds]).toEqual([null, []]);
+    expect(keepingNewParts('nonsense', current)).toBe('nonsense');
   });
 });
 
@@ -294,6 +355,7 @@ describe('sanitizeSpec — aspect, voiceover, brand and captions', () => {
       watermark_corner: 'TOP_LEFT',
       watermark_width_pct: 30,
       primary_color: '#FF8800',
+      watermark_animation: 'NONE',
     });
     expect(sanitizeSpec({ brand: { watermark_asset_id: 'clip' } }, ASSETS).brand.watermark_asset_id).toBe('');
     expect(sanitizeSpec({ brand: { watermark_asset_id: 'nobody' } }, ASSETS).brand.watermark_asset_id).toBe('');

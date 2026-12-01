@@ -1,11 +1,32 @@
 import { gql } from '@apollo/client';
 import type { SocialAccountStatus, SocialPlatform } from '../social-accounts-page/queries';
-import type { SocialConversation } from '../inbox-page/dm.queries';
-import type { ShortLinkStats } from '../short-links-page/queries';
+import type { SocialChatLeadType, SocialConversation } from '../inbox-page/dm.queries';
+import type { ShortLinkClickRow, ShortLinkStats } from '../short-links-page/queries';
 
 export type SocialChatAttachmentKind = 'IMAGE' | 'VIDEO' | 'AUDIO' | 'FILE';
 export type SocialChatPeriod = 'TODAY' | 'YESTERDAY' | 'LAST_7_DAYS' | 'LAST_30_DAYS' | 'CUSTOM' | 'ALL';
 export type SocialChatExportFormat = 'CSV' | 'JSON' | 'TXT';
+
+export type SocialChatLeadMatch = 'HANDLE' | 'PHONE' | 'EMAIL' | 'MARKETING_LEAD';
+
+/** A lead offered for a chat. `matched_on` says how it already is this person; empty for one found by searching. */
+export interface SocialChatLeadOption {
+  type: SocialChatLeadType;
+  lead_id: string;
+  name: string;
+  detail: string;
+  matched_on: SocialChatLeadMatch[];
+}
+
+export interface MapSocialConversationInput {
+  conversation_id: string;
+  type: SocialChatLeadType;
+  lead_id: string;
+  update_social: boolean;
+}
+
+/** The CRM record a pipeline lead becomes. */
+export type MarketingLeadCrmKind = 'VENUE' | 'HOST' | 'ECOMM';
 
 export interface SocialChatAttachmentRule {
   kind: SocialChatAttachmentKind;
@@ -51,6 +72,13 @@ export interface SocialConversationPage {
 export interface SocialChatLinkInsight {
   link: { id: string; url: string; short_url: string; clicks: number; last_clicked_at: string | null };
   stats: Pick<ShortLinkStats, 'total_clicks' | 'unique_visitors' | 'countries' | 'devices' | 'platforms'>;
+}
+
+/** One click on a chat’s link, with who made it when that can be told. */
+export interface SocialChatLinkClick extends ShortLinkClickRow {
+  visitor_name: string | null;
+  visitor_no: number | null;
+  visitor_clicks: number | null;
 }
 
 export interface SocialChatSummary {
@@ -112,6 +140,8 @@ export interface SendSocialChatMessageInput {
   text?: string;
   attachment?: SocialChatAttachmentInput;
   location?: SocialChatLocationInput;
+  /** The sender saying that the brackets in the text are meant. */
+  allow_placeholders?: boolean;
 }
 
 export const SOCIAL_CHAT_NAV = gql`
@@ -154,6 +184,31 @@ export const SOCIAL_CHAT_CHANNELS = gql`
   }
 `;
 
+export const SOCIAL_CHAT_LINK_CLICKS = gql`
+  query SocialChatLinkClicks($message_id: ID!, $link_id: ID!, $query: TableQueryInput) {
+    socialChatLinkClicks(message_id: $message_id, link_id: $link_id, query: $query) {
+      total
+      rows {
+        id
+        click_id
+        clicked_at
+        visitor_name
+        visitor_no
+        visitor_clicks
+        platform
+        referrer_host
+        device_type
+        os
+        browser
+        country
+        region
+        city
+        consent_signal
+      }
+    }
+  }
+`;
+
 export const SOCIAL_CHAT_LINK_INSIGHTS = gql`
   query SocialChatLinkInsights($message_id: ID!) {
     socialChatLinkInsights(message_id: $message_id) {
@@ -180,6 +235,27 @@ export const SOCIAL_CHAT_LINK_INSIGHTS = gql`
           count
         }
       }
+    }
+  }
+`;
+
+export const SOCIAL_CHAT_LEAD_OPTIONS = gql`
+  query SocialChatLeadOptions($conversation_id: ID!, $type: SocialChatLeadType, $search: String) {
+    socialChatLeadOptions(conversation_id: $conversation_id, type: $type, search: $search) {
+      type
+      lead_id
+      name
+      detail
+      matched_on
+    }
+  }
+`;
+
+/** Hand a pipeline lead to the CRM. Once only. */
+export const PROMOTE_MARKETING_LEAD = gql`
+  mutation PromoteMarketingLead($id: ID!, $kind: MarketingLeadCrmKind!) {
+    promoteMarketingLeadToCrm(id: $id, kind: $kind) {
+      id
     }
   }
 `;

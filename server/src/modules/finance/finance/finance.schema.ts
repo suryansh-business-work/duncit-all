@@ -817,11 +817,12 @@ export const financeTypeDefs = /* GraphQL */ `
     """
     Finance's default venue-offer pricing switches — what a venue's or host's
     switch left at "follow the default" means today. Any signed-in user: the
-    venue and host settings pages say it in their hints.
+    Venues and Hosts consoles say it in their hints.
     """
     venuePricingInclusionDefaults: VenuePricingInclusionDefaults!
     "The signed-in host's own venue-offer pricing switches (HOST role)."
     myVenuePricingInclusion: VenuePricingInclusion!
+      @deprecated(reason: "A host's switches are set by Duncit staff in the Hosts console. Read by app versions from before that.")
     """
     The same, for Club Admins — the Onboarding console's Review Club Admin
     dialog seeds its Pay Commission field from this, so a reviewer opens on the
@@ -980,7 +981,8 @@ export const financeTypeDefs = /* GraphQL */ `
     default; one left out is unchanged. Offers already sent keep theirs.
     """
     setHostPricingInclusion(user_id: ID!, input: VenuePricingInclusionInput!): VenuePricingInclusion!
-    "The signed-in host sets their own venue-offer pricing switches (HOST role); same rules as setHostPricingInclusion."
+    "Retired and always refused: a host's venue-offer pricing switches are set with setHostPricingInclusion."
     setMyVenuePricingInclusion(input: VenuePricingInclusionInput!): VenuePricingInclusion!
+      @deprecated(reason: "Set by Duncit staff in the Hosts console (setHostPricingInclusion). Always refused.")
   }
 `;

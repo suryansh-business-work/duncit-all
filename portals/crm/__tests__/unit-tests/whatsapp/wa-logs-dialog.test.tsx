@@ -13,10 +13,10 @@ import {
   WA_RESOLVE_GATEWAY_LOGS,
   type WaGatewayLogRow,
 } from '@/components/wa-shared/waOps.gql';
-import { WA_CONNECT } from '@/pages/tools/whatsapp/whatsappQueries';
+import { WA_CONNECT } from '@/components/wa-shared/waAccounts.gql';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import { englishT } from '../helpers/englishT';
-import { gatewayLog, opsMock, pageMock, recordingMock, waConnection } from './fixtures';
+import { gatewayLog, opsMock, pageMock, recordingMock, waAccount } from './fixtures';
 
 const { grid } = vi.hoisted(() => ({
   grid: { onRowClick: null, selection: null } as {
@@ -132,7 +132,7 @@ describe('the gateway log table', () => {
 
 describe('one gateway log', () => {
   it('restarts the connection when that is what to do', async () => {
-    const connect = recordingMock(WA_CONNECT, { data: { waConnect: waConnection({ status: 'CONNECTING' }) } });
+    const connect = recordingMock(WA_CONNECT, { data: { waConnect: waAccount({ status: 'CONNECTING' }) } });
     await renderLogs([gatewayLog()], [connect.mock]);
     const detail = await openRow(gatewayLog());
     expect(detail.getByText('Error: session is not active (409)')).toBeInTheDocument();
@@ -140,7 +140,17 @@ describe('one gateway log', () => {
     expect(detail.getByText('Restart the connection')).toBeInTheDocument();
     fireEvent.click(detail.getByRole('button', { name: 'Restart the connection now' }));
     expect(await screen.findByTestId('notify-success')).toHaveTextContent('The connection is restarting.');
-    expect(connect.seen).toHaveBeenCalledWith({ restart: true });
+    expect(connect.seen).toHaveBeenCalledWith({ restart: true, account_id: null });
+  });
+
+  it('restarts the account the log is about', async () => {
+    const connect = recordingMock(WA_CONNECT, { data: { waConnect: waAccount({ id: 'a1', status: 'CONNECTING' }) } });
+    const log = gatewayLog({ account_id: 'a1' });
+    await renderLogs([log], [connect.mock]);
+    const detail = await openRow(log);
+    fireEvent.click(detail.getByRole('button', { name: 'Restart the connection now' }));
+    expect(await screen.findByTestId('notify-success')).toHaveTextContent('The connection is restarting.');
+    expect(connect.seen).toHaveBeenCalledWith({ restart: true, account_id: 'a1' });
   });
 
   it('pauses every bulk send for a restricted number', async () => {

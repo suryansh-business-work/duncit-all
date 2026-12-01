@@ -154,6 +154,7 @@ export const BREAKDOWN_COPY: CopyMap<string> = {
   pet_owners: 'analytics.breakdown.petOwners',
   user_language: 'analytics.breakdown.userLanguage',
   sign_in_method: 'analytics.breakdown.signInMethod',
+  user_platforms: 'analytics.breakdown.userPlatforms',
   last_seen: 'analytics.breakdown.lastSeen',
   user_data_issues: 'analytics.breakdown.userDataIssues',
   pods_by_category: 'analytics.breakdown.podsByCategory',

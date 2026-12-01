@@ -44,6 +44,8 @@ const CALLER_FIXABLE_CODES = new Set([
   // A rule of the product telling the caller no, not a fault: the Pod's
   // backout allowance is spent.
   'BACKOUT_LIMIT_REACHED',
+  // The caller's AI allowance for the period is used up; the client offers to ask for more.
+  'AI_LIMIT_REACHED',
   // The thing asked for is gone, or someone else got there first.
   'NOT_FOUND',
   'CONFLICT',

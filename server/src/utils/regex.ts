@@ -26,6 +26,23 @@ export const HTTP_URLS_IN_TEXT = /https?:\/\/[^\s<>"']+/gi;
 export const EMAILS_IN_TEXT = /[^\s@<>(),;:"']{1,64}@[a-z\d-]{1,63}(?:\.[a-z\d-]{1,63}){1,4}/gi;
 export const PHONES_IN_TEXT = /\+?\d[\d ()-]{6,18}\d/g;
 
+/** A time of day as the pickers keep it, 00:00 to 23:59. Mirrors `@duncit/forms`' `TIME_OF_DAY_PATTERN`. */
+export const TIME_OF_DAY = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+
+const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
+const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
+const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;
+const BLANK_RULE = /_{3,}|\bX{4,}\b/;
+
+/**
+ * Something left in a message for a person to fill in: `[event date]`,
+ * `{name}`, `<link>`, `____` or `XXXX`. Mirrors `@duncit/regex`'s
+ * `PLACEHOLDER` (keep the two in step). Unanchored; linear.
+ */
+export const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANGLES, BLANK_RULE].map(({ source }) => source).join('|'));
+/** Every one of them in a text. Global, so for matchAll only. */
+export const PLACEHOLDERS_IN_TEXT = new RegExp(PLACEHOLDER, 'g');
+
 /** Punctuation that ends a sentence rather than an address: "see https://x.in/a." */
 export const TRAILING_PUNCTUATION = /[.,!?;:)\]}]{1,10}$/;
 

@@ -8,10 +8,12 @@ import { LISTING_LIMITS, type StoreListingValues } from './store-listing.types';
 interface Props {
   control: Control<StoreListingValues>;
   platform: AppBuildPlatform;
+  /** Whether a reviewer password is stored already: it is never shown, and blank keeps it. */
+  passwordSaved: boolean;
 }
 
 /** How App Review signs in, and who it asks. */
-function AppleReview({ control }: Readonly<Pick<Props, 'control'>>) {
+function AppleReview({ control, passwordSaved }: Readonly<Pick<Props, 'control' | 'passwordSaved'>>) {
   const { t } = useTranslation();
   // Required only while App Review is told it needs an account — the schema says the same.
   const demoRequired = useWatch({ control, name: 'demo_account_required' });
@@ -50,9 +52,10 @@ function AppleReview({ control }: Readonly<Pick<Props, 'control'>>) {
         control={control}
         name="demo_account_password"
         label={t('tech.storeListing.demoAccountPassword')}
+        hint={passwordSaved ? t('techMobile.demoPasswordSaved') : undefined}
         type="password"
         autoComplete="new-password"
-        required={demoRequired}
+        required={demoRequired && !passwordSaved}
       />
       <RhfTextField
         control={control}
@@ -71,7 +74,7 @@ function AppleReview({ control }: Readonly<Pick<Props, 'control'>>) {
  * account is the one Apple's reviewer actually uses: it has to work with a
  * password or a fixed code, because nobody at Apple receives a live WhatsApp OTP.
  */
-export default function ReviewFields({ control, platform }: Readonly<Props>) {
+export default function ReviewFields({ control, platform, passwordSaved }: Readonly<Props>) {
   const { t } = useTranslation();
   const apple = platform === 'IOS';
   return (
@@ -92,7 +95,7 @@ export default function ReviewFields({ control, platform }: Readonly<Props>) {
         type="tel"
         required={apple}
       />
-      {apple && <AppleReview control={control} />}
+      {apple && <AppleReview control={control} passwordSaved={passwordSaved} />}
     </Stack>
   );
 }

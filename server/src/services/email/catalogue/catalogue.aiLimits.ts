@@ -1,0 +1,190 @@
+import { CALM, INFO, PAUSED } from './mjml';
+import { defineEmail, v, type EmailDef } from './catalogue.types';
+
+/**
+ * AI usage limits: the allowance that ran out (to the person and to the admins),
+ * a request for more, and its answer. None has a `waEvent`. Seeded on boot and
+ * edited in the Communications portal's Email Templates — never a local .mjml.
+ * Plain text only: no emoji or symbol icons in a subject or body.
+ */
+const K = {
+  reached: 'email.aiLimitReached',
+  reachedAdmin: 'email.aiLimitReachedAdmin',
+  requested: 'email.aiLimitRequested',
+  decided: 'email.aiLimitDecided',
+} as const;
+
+const NAME = v('name', 'The recipient’s name.', 'Priya Sharma');
+const USED = v('used', 'What has been used this period.', '$5.00');
+const LIMIT = v('limit', 'The limit for the period.', '$5.00');
+const RESETS = v('resets_at', 'When the allowance starts again.', '01 Jan 2027, 12:00 AM');
+const footer = (key: string) => `{{t:${key}.footer}}`;
+
+export const AI_LIMIT_EMAILS: readonly EmailDef[] = [
+  defineEmail({
+    slug: 'ai-limit-reached',
+    name: 'AI: Your Usage Limit Is Reached',
+    description: 'The person whose AI usage limit was just used up.',
+    audience: 'USER',
+    category: 'transactional',
+    fires: 'A person’s AI usage reaches their limit for the period',
+    subject: 'Your Duncit AI usage limit is reached',
+    footerNote: footer(K.reached),
+    vars: [NAME, USED, LIMIT, RESETS, v('usage_url', 'Their own AI usage page.', 'https://mweb.duncit.com/account/ai-usage')],
+    body: {
+      copyKey: K.reached,
+      nameVar: 'name',
+      tone: PAUSED,
+      calloutLabelKey: `${K.reached}.used`,
+      calloutVar: 'used',
+      rows: [
+        { labelKey: `${K.reached}.limit`, valueVar: 'limit' },
+        { labelKey: `${K.reached}.resets`, valueVar: 'resets_at' },
+      ],
+      ctaKey: `${K.reached}.cta`,
+      ctaVar: 'usage_url',
+    },
+  }),
+  defineEmail({
+    slug: 'ai-limit-reached-admin',
+    name: 'AI: A Usage Limit Is Reached',
+    description: 'AI managers and Super Admins when a person, mWeb, the native app or a portal uses up its AI limit.',
+    audience: 'ADMIN',
+    category: 'internal',
+    fires: 'The AI usage of a person, a channel or an app reaches its limit for the period',
+    subject: 'AI usage limit reached: {{owner}}',
+    footerNote: footer(K.reachedAdmin),
+    vars: [
+      NAME,
+      v('owner', 'Whose limit it is: a person, mWeb, the native app or a portal.', 'Meera Nair (meera@duncit.com)'),
+      USED,
+      LIMIT,
+      RESETS,
+      v('place', 'The app the last call came from.', 'CRM'),
+      v('review_url', 'Where the limit can be changed.', 'https://ai.duncit.com/limits/people'),
+    ],
+    body: {
+      copyKey: K.reachedAdmin,
+      nameVar: 'name',
+      tone: PAUSED,
+      calloutLabelKey: `${K.reachedAdmin}.owner`,
+      calloutVar: 'owner',
+      rows: [
+        { labelKey: `${K.reachedAdmin}.used`, valueVar: 'used' },
+        { labelKey: `${K.reachedAdmin}.limit`, valueVar: 'limit' },
+        { labelKey: `${K.reachedAdmin}.place`, valueVar: 'place' },
+        { labelKey: `${K.reachedAdmin}.resets`, valueVar: 'resets_at' },
+      ],
+      ctaKey: `${K.reachedAdmin}.cta`,
+      ctaVar: 'review_url',
+    },
+  }),
+  defineEmail({
+    slug: 'ai-limit-requested',
+    name: 'AI: More Usage Requested',
+    description: 'AI managers and Super Admins when somebody asks for more AI usage.',
+    audience: 'ADMIN',
+    category: 'internal',
+    fires: 'A person presses Request more usage',
+    subject: 'AI usage request from {{requester}}',
+    footerNote: footer(K.requested),
+    vars: [
+      NAME,
+      v('requester', 'Who asked.', 'Meera Nair (meera@duncit.com)'),
+      v('asked_for', 'How much more they asked for.', '$10.00'),
+      USED,
+      LIMIT,
+      v('place', 'The app they asked from.', 'CRM'),
+      v('reason', 'What they need it for.', 'Writing the December campaign'),
+      v('review_url', 'Where to approve or decline it.', 'https://ai.duncit.com/limits/requests'),
+    ],
+    body: {
+      copyKey: K.requested,
+      nameVar: 'name',
+      tone: CALM,
+      calloutLabelKey: `${K.requested}.requester`,
+      calloutVar: 'requester',
+      rows: [
+        { labelKey: `${K.requested}.askedFor`, valueVar: 'asked_for' },
+        { labelKey: `${K.requested}.used`, valueVar: 'used' },
+        { labelKey: `${K.requested}.limit`, valueVar: 'limit' },
+        { labelKey: `${K.requested}.place`, valueVar: 'place' },
+        { labelKey: `${K.requested}.reason`, valueVar: 'reason' },
+      ],
+      ctaKey: `${K.requested}.cta`,
+      ctaVar: 'review_url',
+    },
+  }),
+  defineEmail({
+    slug: 'ai-limit-decided',
+    name: 'AI: Usage Request Decided',
+    description: 'The person whose request for more AI usage was approved or declined.',
+    audience: 'USER',
+    category: 'transactional',
+    fires: 'An AI manager approves or declines a request for more AI usage',
+    subject: 'Your AI usage request was decided',
+    footerNote: footer(K.decided),
+    vars: [
+      NAME,
+      v('decision', 'Approved or Declined.', 'Approved'),
+      v('asked_for', 'How much more they asked for.', '$10.00'),
+      v('given', 'How much more they got.', '$10.00'),
+      v('valid_for', 'How long it lasts, or a dash.', 'Until 01 Jan 2027, 12:00 AM'),
+      v('note', 'The admin’s note, or a dash.', 'For the December campaign'),
+      v('usage_url', 'Their own AI usage page.', 'https://mweb.duncit.com/account/ai-usage'),
+    ],
+    body: {
+      copyKey: K.decided,
+      nameVar: 'name',
+      tone: INFO,
+      calloutLabelKey: `${K.decided}.decision`,
+      calloutVar: 'decision',
+      rows: [
+        { labelKey: `${K.decided}.askedFor`, valueVar: 'asked_for' },
+        { labelKey: `${K.decided}.given`, valueVar: 'given' },
+        { labelKey: `${K.decided}.validFor`, valueVar: 'valid_for' },
+        { labelKey: `${K.decided}.note`, valueVar: 'note' },
+      ],
+      ctaKey: `${K.decided}.cta`,
+      ctaVar: 'usage_url',
+    },
+  }),
+];
+
+export const AI_LIMIT_EMAIL_FALLBACK: Record<string, string> = {
+  'email.aiLimitReached.title': 'Your AI usage limit is reached',
+  'email.aiLimitReached.body': 'You have used all the AI usage you get in Duncit for now, so AI features are paused for you. Everything else works as before. Need more? Ask for it from the page below.',
+  'email.aiLimitReached.used': 'Used',
+  'email.aiLimitReached.limit': 'Your limit',
+  'email.aiLimitReached.resets': 'Starts again on',
+  'email.aiLimitReached.cta': 'See usage and request more',
+  'email.aiLimitReached.footer': 'You are receiving this because your AI usage limit on Duncit was reached.',
+  'email.aiLimitReachedAdmin.title': 'An AI usage limit is reached',
+  'email.aiLimitReachedAdmin.body': 'This AI usage limit is used up, so AI calls on it are refused until it starts again. You can raise the limit or leave it paused.',
+  'email.aiLimitReachedAdmin.owner': 'Limit of',
+  'email.aiLimitReachedAdmin.used': 'Used',
+  'email.aiLimitReachedAdmin.limit': 'Limit',
+  'email.aiLimitReachedAdmin.place': 'Last used from',
+  'email.aiLimitReachedAdmin.resets': 'Starts again on',
+  'email.aiLimitReachedAdmin.cta': 'Review the limit',
+  'email.aiLimitReachedAdmin.footer': 'You are receiving this because you manage AI usage on Duncit.',
+  'email.aiLimitRequested.title': 'More AI usage was requested',
+  'email.aiLimitRequested.body': 'Somebody needs more AI usage than their limit gives them. Approve it for this period or for good, or decline it with a note.',
+  'email.aiLimitRequested.requester': 'Requested by',
+  'email.aiLimitRequested.askedFor': 'Asked for',
+  'email.aiLimitRequested.used': 'Used so far',
+  'email.aiLimitRequested.limit': 'Current limit',
+  'email.aiLimitRequested.place': 'Asked from',
+  'email.aiLimitRequested.reason': 'Reason',
+  'email.aiLimitRequested.cta': 'Review the request',
+  'email.aiLimitRequested.footer': 'You are receiving this because you manage AI usage on Duncit.',
+  'email.aiLimitDecided.title': 'Your AI usage request was decided',
+  'email.aiLimitDecided.body': 'An admin answered your request for more AI usage.',
+  'email.aiLimitDecided.decision': 'Decision',
+  'email.aiLimitDecided.askedFor': 'You asked for',
+  'email.aiLimitDecided.given': 'You got',
+  'email.aiLimitDecided.validFor': 'Valid',
+  'email.aiLimitDecided.note': 'Note',
+  'email.aiLimitDecided.cta': 'See your AI usage',
+  'email.aiLimitDecided.footer': 'You are receiving this because you asked for more AI usage on Duncit.',
+};

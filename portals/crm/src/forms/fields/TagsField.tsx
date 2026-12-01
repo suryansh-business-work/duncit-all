@@ -1,6 +1,7 @@
 import { Controller, useFormContext } from 'react-hook-form';
 import { Autocomplete, Chip, TextField } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
+import { crmCleanTags as cleanTags } from '@duncit/utils';
 
 interface Props {
   name: string;
@@ -11,21 +12,6 @@ interface Props {
    * dropdown. Free-text entries (typed + Enter) are still accepted.
    */
   suggestions?: string[];
-}
-
-/** Lower-cases for de-dupe, strips whitespace, drops blank tokens. */
-function cleanTags(next: (string | string[])[]): string[] {
-  const seen = new Set<string>();
-  const cleaned: string[] = [];
-  for (const raw of next) {
-    const t = (typeof raw === 'string' ? raw : '').trim();
-    if (!t) continue;
-    const key = t.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    cleaned.push(t);
-  }
-  return cleaned;
 }
 
 /**

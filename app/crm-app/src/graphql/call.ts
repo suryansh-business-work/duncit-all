@@ -42,6 +42,40 @@ export const CrmAppStartCallDocument = gql(`
   }
 `);
 
+/** The AI Call sheet: the active Static Content to speak from, the number it calls from, and the call line's setup. */
+export const CrmAppAiCallSetupDocument = gql(`
+  query CrmAppAiCallSetup {
+    crmCallPrompts(filter: { is_active: true }) { id name language }
+    crmCallFromNumber
+    crmCallSetup { missing can_configure }
+  }
+`);
+
+export const CrmAppStartAiCallDocument = gql(`
+  mutation CrmAppStartAiCall(
+    $entity_type: CommsLogEntity!
+    $id: ID!
+    $contact_number: String!
+    $prompt_id: ID!
+    $voice: String
+    $contact_name: String
+  ) {
+    startCrmAiCall(
+      entity_type: $entity_type
+      id: $id
+      contact_number: $contact_number
+      prompt_id: $prompt_id
+      voice: $voice
+      contact_name: $contact_name
+    ) {
+      ok
+      message
+      code
+      log_id
+    }
+  }
+`);
+
 export const CrmAppControlCallDocument = gql(`
   mutation CrmAppControlCall($log_id: ID!, $action: CrmCallAction!) {
     controlCrmCall(log_id: $log_id, action: $action) {
@@ -60,6 +94,8 @@ export const CrmAppActiveCallDocument = gql(`
       id
       entity_type
       entity_id
+      contact_name
+      contact_value
       status
       answered_at
       muted
@@ -75,5 +111,32 @@ export const CrmAppReconcileCallDocument = gql(`
       ok
       status
     }
+  }
+`);
+
+/* A contact called through a comms provider (the portal's Contacts tab): each kind has its own
+   mutation; creator and community leads share one that takes the kind. */
+
+export const CrmAppCallVenueContactDocument = gql(`
+  mutation CrmAppCallVenueContact($id: ID!, $contact_number: String!, $provider_id: ID) {
+    callVenueLeadContact(id: $id, contact_number: $contact_number, provider_id: $provider_id) { ok message }
+  }
+`);
+
+export const CrmAppCallHostContactDocument = gql(`
+  mutation CrmAppCallHostContact($id: ID!, $contact_number: String!, $provider_id: ID) {
+    callHostLeadContact(id: $id, contact_number: $contact_number, provider_id: $provider_id) { ok message }
+  }
+`);
+
+export const CrmAppCallEcommContactDocument = gql(`
+  mutation CrmAppCallEcommContact($id: ID!, $contact_number: String!, $provider_id: ID) {
+    callEcommLeadContact(id: $id, contact_number: $contact_number, provider_id: $provider_id) { ok message }
+  }
+`);
+
+export const CrmAppCallProspectContactDocument = gql(`
+  mutation CrmAppCallProspectContact($entity_type: CrmProspectEntity!, $id: ID!, $contact_number: String!, $provider_id: ID) {
+    callCrmLeadContact(entity_type: $entity_type, id: $id, contact_number: $contact_number, provider_id: $provider_id) { ok message }
   }
 `);

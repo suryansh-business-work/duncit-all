@@ -41,5 +41,7 @@ export interface AppShellProps {
   /** Rendered under the sidebar's branding, above the menu (e.g. the Partner
    * console's studio switcher). Hidden while the sidebar is the icon rail. */
   sidebarHeader?: ReactNode;
+  /** The portal's own buttons in the header, before the platform's (e.g. the Marketing console's bell). */
+  headerActions?: ReactNode;
   children: ReactNode;
 }

@@ -1,6 +1,7 @@
 import type { CampaignLink } from '../../queries';
 import { addressesIn, linksIn } from '../../shared/text-links';
 import { filledButtonUrl, type AisensyTemplate, type AisensyTemplateButton } from '../communications';
+import { asFallback } from './variables';
 
 /**
  * The links of a message, and which of them say who followed them. The server
@@ -37,7 +38,7 @@ export interface MessageLink {
 }
 
 const inText = (url: string): MessageLink => ({ key: url, url, tracking: 'PERSON', button: null });
-const textLinks = (values: readonly string[]): MessageLink[] => [...new Set(values.flatMap(linksIn))].map(inText);
+const textLinks = (values: readonly string[]): MessageLink[] => [...new Set(values.flatMap((value) => linksIn(asFallback(value))))].map(inText);
 
 interface Written {
   template_params: readonly { value: string }[];

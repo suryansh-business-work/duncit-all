@@ -3,9 +3,9 @@ import { z } from 'zod';
 import { isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
 import { toMedia } from '@modules/platform/aisensy/aisensy.service';
 import { WaCampaignModel, type WaCampaignAudience, type WaCampaignButton, type WaCampaignDoc } from '../../waCampaign.model';
-import { assertKnownTokens } from '../../waCampaign.recipients';
+import { assertKnownTokens, withoutTokens } from '../../waCampaign.recipients';
 import { resolveCampaign, sendExtras, type ResolvedCampaign } from '../../waCampaign.template';
-import { audienceSnapshot, cleanAudience, type AudienceInput, type CleanAudience } from '../campaignAudience';
+import { audienceSnapshot, cleanAudience, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
 import { campaignSettings } from '../campaignSettings.service';
 import { utmFor } from '../campaignUtm';
 import { CAMPAIGN_LIMITS, WHATSAPP_LIMITS } from '../campaign.limits';
@@ -28,6 +28,7 @@ export interface WhatsappCampaignInput {
   media?: { url?: string | null; filename?: string | null } | null;
   buttons?: ({ index?: number | null; value?: string | null; url?: string | null } | null)[] | null;
   repeat_every_days?: number | null;
+  include_unnamed?: boolean | null;
   ignore_quiet?: boolean | null;
 }
 
@@ -44,6 +45,7 @@ const draftSchema = z.object({
   name: z.string().trim().min(CAMPAIGN_LIMITS.nameMin).max(CAMPAIGN_LIMITS.nameMax),
   description: line(CAMPAIGN_LIMITS.descriptionMax),
   repeat_every_days: z.number().int().min(0).max(WHATSAPP_LIMITS.repeatDaysMax).nullish().transform((value) => value ?? 0),
+  include_unnamed: flag(false),
   ignore_quiet: flag(false),
 });
 
@@ -63,10 +65,11 @@ const STORED: Readonly<Partial<Record<CampaignAudienceKind, WaCampaignAudience>>
 };
 
 /** The stored audience as the campaign screens name it. */
-export const whatsappAudience = (doc: Pick<WaCampaignDoc, 'audience' | 'audience_list_id' | 'exclude_list_ids'>): CleanAudience => ({
+export const whatsappAudience = (doc: Pick<WaCampaignDoc, 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'removed_people' | 'forced_people'>): CleanAudience => ({
   kind: KIND[doc.audience],
   list_id: doc.audience_list_id ? String(doc.audience_list_id) : null,
   exclude_list_ids: doc.exclude_list_ids.map(String),
+  ...keptByHand(doc),
 });
 
 /** The first thing wrong with what was typed, said about its field. */
@@ -79,13 +82,12 @@ function parse<T>(schema: z.ZodType<T>, value: unknown, field?: string): T {
 
 const parseButtons = (raw: WhatsappCampaignInput['buttons']): WaCampaignButton[] => (raw ?? []).map((button) => parse(buttonSchema, button, 'buttons'));
 
-const VARIABLE = /\{\{\w+\}\}/g;
 const BRACES = /\{\{|\}\}/;
 
-/** A variable is {{name}} and nothing else between the braces: anything else would be sent as it is typed. */
+/** A variable is {{name}} or {{name|fallback}}, and nothing else between the braces: anything else would be sent as it is typed. */
 function assertBraces(params: readonly string[]): void {
-  if (params.some((param) => BRACES.test(param.replaceAll(VARIABLE, '')))) {
-    throw bad('Write a variable as {{first_name}}, with nothing else between the braces', 'template_params');
+  if (params.some((param) => BRACES.test(withoutTokens(param)))) {
+    throw bad('Write a variable as {{first_name}}, with nothing else between the braces but a fallback, as {{first_name|there}}', 'template_params');
   }
 }
 
@@ -107,6 +109,7 @@ function toFields(input: WhatsappCampaignInput) {
     audience: STORED[audience.kind],
     audience_list_id: audience.list_id,
     exclude_list_ids: audience.exclude_list_ids,
+    ...handPickedOf(audience),
     user_ids: audience.kind === 'PEOPLE' ? (input.audience?.people ?? []) : [],
     contacts: audience.kind === 'NUMBERS' ? (input.audience?.numbers ?? []) : [],
   };

@@ -6,6 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { BackHeader, QueryGuard } from '@duncit/ui';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { useTranslation } from '@duncit/shell';
+import { PRICING_INCLUSION_COPY } from '@duncit/utils';
 import ChangeLogsSection from '../../shared/change-logs';
 import { useRecordEditPath } from '../../shared/recordPaths';
 import { HOST_DETAIL, type HostDetail } from '../queries';
@@ -13,6 +14,7 @@ import type { VenueDetailsExtraTab } from '../../venues/detail/VenueDetailsPage'
 import HostSummaryCard from './HostSummaryCard';
 import HostOverviewTab from './HostOverviewTab';
 import HostPodsTab from './HostPodsTab';
+import HostPricingTab from './HostPricingTab';
 
 /** Hosts → one host: the whole record, the pods they run, and its history. */
 type Translate = ReturnType<typeof useTranslation>['t'];
@@ -23,6 +25,7 @@ const hostTab = (value: string, label: string): DuncitTabItem<string> => ({ valu
 const hostTabs = (t: Translate): DuncitTabItem<string>[] => [
   hostTab('overview', t('directory.hostEditor.tabOverview')),
   hostTab('pods', t('directory.hostEditor.tabPods')),
+  hostTab('pricing', t(PRICING_INCLUSION_COPY.title)),
   hostTab('changeLogs', t('directory.changeLogs.tab')),
 ];
 
@@ -90,6 +93,7 @@ export default function HostDetailsPage({ backTo = '/hosts', extraTabs }: Readon
 
             {tabs.value === 'overview' && <HostOverviewTab host={host} />}
             {tabs.value === 'pods' && <HostPodsTab userId={host.user_id} />}
+            {tabs.value === 'pricing' && <HostPricingTab host={host} />}
             {tabs.value === 'changeLogs' && (
               <ChangeLogsSection
                 entityType="HOST"

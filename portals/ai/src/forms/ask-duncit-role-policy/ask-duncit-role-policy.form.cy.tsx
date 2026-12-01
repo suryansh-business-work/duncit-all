@@ -9,6 +9,7 @@ const member = {
   model: '',
   max_output_tokens: 1200,
   allow_write: true,
+  app_tools_only: true,
   approve_all_writes: true,
   messages_per_minute: 10,
   messages_per_day: 200,

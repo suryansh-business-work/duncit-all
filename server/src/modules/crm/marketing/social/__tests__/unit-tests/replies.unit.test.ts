@@ -1,8 +1,8 @@
 /**
  * Answering a comment on each network that this integration may answer on:
  * every URL, header and body the repliers send is asserted against a faked
- * outbound fetch, and so is the id each one hands back. Facebook has no
- * replier at all — its app does not ask for `pages_manage_engagement`.
+ * outbound fetch, and so is the id each one hands back. Which account may
+ * answer at all is asked before a replier is reached (social.comment.access.ts).
  */
 jest.mock('@utils/outboundFetch', () => ({ outboundFetch: jest.fn() }));
 
@@ -50,9 +50,20 @@ const TARGET = { comment_id: 'c-9', post_id: 'p-3' };
 beforeEach(() => mockFetch.mockReset());
 
 describe('REPLIERS', () => {
-  it('has no replier for Facebook, and one for every other network', () => {
-    expect(REPLIERS.FACEBOOK).toBeNull();
-    for (const platform of ['INSTAGRAM', 'THREADS', 'YOUTUBE', 'LINKEDIN', 'X'] as const) expect(REPLIERS[platform]).not.toBeNull();
+  it('has a replier for every network', () => {
+    for (const platform of ['INSTAGRAM', 'FACEBOOK', 'THREADS', 'YOUTUBE', 'LINKEDIN', 'X'] as const) expect(REPLIERS[platform]).not.toBeNull();
+  });
+});
+
+describe('Facebook', () => {
+  it('comments under the comment as the Page', async () => {
+    answer({ id: 'fb-reply-1' });
+    await expect(replierOf('FACEBOOK').reply(handle('FACEBOOK'), TARGET, 'Thank you!', CREDS)).resolves.toEqual({ external_id: 'fb-reply-1' });
+    const { service, url, init } = call(0);
+    expect(service).toBe('Facebook');
+    expect(url).toBe('https://graph.facebook.com/v21.0/c-9/comments');
+    expect(init.method).toBe('POST');
+    expect(form(init)).toEqual({ message: 'Thank you!', access_token: 'facebook-tok' });
   });
 });
 

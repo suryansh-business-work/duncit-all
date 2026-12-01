@@ -8,6 +8,9 @@ const developmentUrls = {
   partnersUrl: 'http://localhost:2005',
   adsUrl: 'http://localhost:2006',
   websiteUrl: 'http://localhost:2000',
+  earnwithUrl: 'http://localhost:2025',
+  adsSiteUrl: 'http://localhost:2020',
+  partnersSiteUrl: 'http://localhost:2004',
   techUrl: 'http://localhost:2009',
   testsUrl: 'http://localhost:2048',
   marketingUrl: 'http://localhost:2015',
@@ -32,6 +35,9 @@ const productionUrls = {
   partnersUrl: 'https://partners-app.duncit.com',
   adsUrl: 'https://ads.duncit.com',
   websiteUrl: 'https://duncit.com',
+  earnwithUrl: 'https://earnwith.duncit.com',
+  adsSiteUrl: 'https://ads.duncit.com',
+  partnersSiteUrl: 'https://partners.duncit.com',
   techUrl: 'https://tech.duncit.com',
   testsUrl: 'https://tests.duncit.com',
   marketingUrl: 'https://marketing.duncit.com',
@@ -72,6 +78,11 @@ export async function getUrlConfigs() {
     // decision emails link back to.
     adsUrl: await configValue('ADS_URL', defaults.adsUrl),
     websiteUrl: await configValue('PUBLIC_SITE_URL', defaults.websiteUrl),
+    // The other three websites: where a Website Campaign or Occasion is previewed
+    // and what its links are held to. Written by the deploy, per environment.
+    earnwithUrl: await configValue('EARNWITH_URL', defaults.earnwithUrl),
+    adsSiteUrl: await configValue('ADS_SITE_URL', defaults.adsSiteUrl),
+    partnersSiteUrl: await configValue('PARTNERS_SITE_URL', defaults.partnersSiteUrl),
     // Where the Gmail OAuth callback returns the operator to. A fixed,
     // server-side value on purpose: taking the return address from the request
     // would make this an open redirect wearing an OAuth callback's clothes.

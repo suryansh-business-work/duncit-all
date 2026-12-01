@@ -10,6 +10,7 @@ import { waBroadcasts, type BroadcastInput } from './whatsapp.broadcast';
 import { waSafety } from './whatsapp.safety';
 import { waAi, type AiMessageInput } from './whatsapp.ai';
 import { waLogs } from './whatsapp.logs';
+import { withPlainProblems } from './whatsapp.problems';
 import { toContact, toUserLead } from './whatsapp.map';
 import type { WaQuery, WaSelection } from './whatsapp.filters';
 
@@ -30,14 +31,14 @@ export async function actor(user: AuthUser): Promise<Sender & { id: string }> {
 const allow = (ctx: Ctx): AuthUser => requireRole(ctx, RW);
 
 export const waLeadOpsResolvers = {
-  Query: {
+  Query: withPlainProblems({
     waLeadFacets: async (_p: unknown, _a: unknown, ctx: Ctx) => {
       allow(ctx);
       return waLeads.leadFacets();
     },
-    waContactFacets: async (_p: unknown, _a: unknown, ctx: Ctx) => {
+    waContactFacets: async (_p: unknown, args: { account?: string | null }, ctx: Ctx) => {
       allow(ctx);
-      return waLeads.contactFacets();
+      return waLeads.contactFacets(args.account);
     },
     waContact: async (_p: unknown, args: IdArg, ctx: Ctx) => {
       allow(ctx);
@@ -80,13 +81,17 @@ export const waLeadOpsResolvers = {
       allow(ctx);
       return waBroadcasts.recipients(args.id, args.input);
     },
-    waPreviewBroadcast: async (_p: unknown, args: { selection: WaSelection; text?: string | null }, ctx: Ctx) => {
+    waPreviewBroadcast: async (
+      _p: unknown,
+      args: { selection: WaSelection; text?: string | null; account_id?: string | null },
+      ctx: Ctx
+    ) => {
       allow(ctx);
-      return waBroadcasts.preview(args.selection, args.text ?? '');
+      return waBroadcasts.preview(args.selection, args.text ?? '', args.account_id);
     },
-    waSafety: async (_p: unknown, _a: unknown, ctx: Ctx) => {
+    waSafety: async (_p: unknown, args: { account_id?: string | null }, ctx: Ctx) => {
       allow(ctx);
-      return waSafety.get();
+      return waSafety.get(args.account_id);
     },
     waAiJob: async (_p: unknown, _a: unknown, ctx: Ctx) => {
       allow(ctx);
@@ -100,8 +105,8 @@ export const waLeadOpsResolvers = {
       allow(ctx);
       return waLogs.summary();
     },
-  },
-  Mutation: {
+  }),
+  Mutation: withPlainProblems({
     waAddContactsToLeads: async (_p: unknown, args: InputArg<AddContactsInput>, ctx: Ctx) => {
       allow(ctx);
       return waLeads.addContacts(args.input);
@@ -187,5 +192,5 @@ export const waLeadOpsResolvers = {
       const user = allow(ctx);
       return waLogs.resolve(args.ids, args.note, await actor(user));
     },
-  },
+  }),
 };

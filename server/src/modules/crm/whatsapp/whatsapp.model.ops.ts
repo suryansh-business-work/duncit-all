@@ -21,6 +21,8 @@ const messageSchema = new Schema(
     connection_key: KEY_FIELD,
     /** The other person's number (group messages: the author's). */
     phone: { type: String, required: true },
+    /** The number of the linked account the message is on; null before accounts were kept. */
+    account_phone: { type: String, default: null },
     chat_jid: { type: String, required: true },
     /** Set when the message was posted in a group. */
     group_jid: { type: String, default: null },
@@ -47,6 +49,7 @@ const messageSchema = new Schema(
 );
 messageSchema.index({ connection_key: 1, phone: 1, sent_at: -1 });
 messageSchema.index({ connection_key: 1, direction: 1, status: 1, sent_at: -1 });
+messageSchema.index({ connection_key: 1, account_phone: 1, sent_at: -1 });
 messageSchema.index(
   { connection_key: 1, gateway_message_id: 1 },
   { unique: true, partialFilterExpression: { gateway_message_id: { $type: 'string' } } }
@@ -83,6 +86,8 @@ const broadcastSchema = new Schema(
     connection_key: KEY_FIELD,
     name: { type: String, required: true },
     status: { type: String, enum: WA_BROADCAST_STATUSES, default: 'DRAFT' },
+    /** The account it is sent from; null for the first connected one. */
+    account_key: { type: String, default: null },
     /** Why a running send stopped by itself; null when a person paused it. */
     pause_reason: { type: String, default: null },
     kind: { type: String, enum: WA_SEND_KINDS, default: 'TEXT' },
@@ -145,7 +150,8 @@ const safetySchema = new Schema(
     opt_out_footer: { type: String, default: 'Reply STOP to not get these messages.' },
     auto_pause: { type: Boolean, default: true },
     sync_messages: { type: Boolean, default: true },
-    // Running state, never set by the form.
+    // Running state, never set by the form. The limits above are one row (connection_key 'default') and
+    // count for each account by itself, so every further account has a row of its own for this state.
     next_send_at: { type: Date, default: null },
     consecutive_failures: { type: Number, default: 0 },
     /** Epoch ms of the newest gateway message already read. */
@@ -198,6 +204,8 @@ const gatewayLogSchema = new Schema(
     level: { type: String, enum: WA_LOG_LEVELS, required: true },
     /** session | send | extraction | messages | broadcast | gateway */
     source: { type: String, required: true },
+    /** The account the problem is about; null for the first one, or for the gateway itself. */
+    account_key: { type: String, default: null },
     code: { type: String, required: true },
     message: { type: String, required: true },
     detail: { type: String, default: '' },

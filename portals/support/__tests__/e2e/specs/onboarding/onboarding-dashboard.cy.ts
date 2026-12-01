@@ -64,10 +64,10 @@ describe('Onboarding · Dashboard (run account, password CHANGED)', () => {
     signInOnboarding(account);
   });
 
-  it('OD-01 the overview greets the signed-in staffer, its KPIs and meeting tiles match the query, and the account card shows their email', () => {
+  it('OD-01 the overview opens on its panels without a greeting, its KPIs and meeting tiles match the query, and the account card shows their email', () => {
     openDashboard().then(({ data }) => {
-      const firstName = data.me.first_name || data.me.full_name?.split(' ')[0] || 'there';
-      cy.byTestId('onboarding-dashboard-title').should('have.text', `Welcome back, ${firstName}`);
+      cy.byTestId('dashboard-heading').should('have.text', 'Onboarding dashboard');
+      cy.byTestId('app-shell-main').should('not.contain.text', 'Welcome back');
       shows('onboarding-kpi-total-hosts', total(data.hosts));
       shows('onboarding-kpi-total-venues', total(data.venues));
       shows('onboarding-kpi-total-surveys', data.surveys.length);

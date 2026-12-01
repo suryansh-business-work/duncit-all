@@ -5,7 +5,7 @@ export const CrmAppLeadsToMoveDocument = gql(`
   query CrmAppLeadsToMove($entity_type: CrmEntityType!, $query: TableQueryInput) {
     crmLeadsToMove(entity_type: $entity_type, query: $query) {
       total
-      rows { id name city area lead_status assigned_to quality_score }
+      rows { id name city area lead_status assigned_to quality_score created_at }
     }
   }
 `);

@@ -5,15 +5,18 @@
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('@modules/ai/aiFeature/aiFeature.guard', () => ({ isAiFeatureEnabled: jest.fn() }));
 jest.mock('@modules/ai/openaiUsage/openaiUsage.service', () => ({ openAiUsageService: { recordUsage: jest.fn() } }));
+jest.mock('@modules/ai/speech/speech.interactive', () => ({ transcribeVoice: jest.fn() }));
 jest.mock('@modules/ai/openaiModels/openaiModels.resolve', () => ({ resolveOpenAiModel: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { resolveOpenAiModel } from '@modules/ai/openaiModels/openaiModels.resolve';
+import { transcribeVoice } from '@modules/ai/speech/speech.interactive';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { HARD_LIMITS } from '../../askDuncit.constants';
 import { speak, transcribe } from '../../voice/askDuncit.voice';
 
+const ownEngine = transcribeVoice as unknown as jest.Mock;
 const env = getRuntimeEnvValue as unknown as jest.Mock;
 const featureOn = isAiFeatureEnabled as unknown as jest.Mock;
 const resolve = resolveOpenAiModel as unknown as jest.Mock;
@@ -24,6 +27,7 @@ const sound = Buffer.from('sound');
 const recorded = () => recordUsage.mock.calls[0][0] as Record<string, unknown>;
 
 beforeEach(() => {
+  ownEngine.mockReset().mockResolvedValue({ handled: false });
   env.mockImplementation(async (key: string) => (key === 'OPENAI_API_KEY' ? 'sk-test' : ''));
   featureOn.mockResolvedValue(true);
   resolve.mockReset().mockImplementation(async (req: { kind: string }) => ({ model: req.kind === 'SPEECH' ? 'tts-default' : 'transcribe-default', effort: '', reasoning: false, maxOutputTokens: null }));
@@ -36,6 +40,24 @@ afterAll(() => {
 });
 
 describe('transcribe', () => {
+  it('asks our own engine first, and OpenAI hears nothing of what it answers', async () => {
+    ownEngine.mockResolvedValueOnce({ handled: true, ok: true, text: 'Namaste' });
+    await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u', language: 'hi' })).resolves.toEqual({ ok: true, value: 'Namaste' });
+    expect(ownEngine).toHaveBeenCalledWith({ integration: 'ask_duncit_voice', audio: sound, mimeType: 'audio/webm', language: 'hi', userId: 'u' });
+    ownEngine.mockResolvedValueOnce({ handled: true, ok: false, code: 'NOTHING_HEARD', message: 'silence' });
+    await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u', task: 'intel.transcribe' })).resolves.toEqual({ ok: false, code: 'EMPTY', message: 'silence' });
+    expect(ownEngine).toHaveBeenLastCalledWith(expect.objectContaining({ integration: 'intel_voice' }));
+    ownEngine.mockResolvedValueOnce({ handled: true, ok: false, code: 'TIMED_OUT', message: 'slow' });
+    await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u' })).resolves.toMatchObject({ code: 'UPSTREAM' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('keeps the switch of the AI Features page over our own engine too', async () => {
+    featureOn.mockResolvedValue(false);
+    await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u' })).resolves.toMatchObject({ code: 'DISABLED' });
+    expect(ownEngine).not.toHaveBeenCalled();
+  });
+
   it('hears on the default speech-to-text model when none is set', async () => {
     fetchMock.mockResolvedValue({ ok: true, json: async () => ({ text: ' Namaste ' }) });
     await expect(transcribe(sound, 'audio/mp4', { model: '', userId: 'u', language: 'hi' })).resolves.toEqual({ ok: true, value: 'Namaste' });

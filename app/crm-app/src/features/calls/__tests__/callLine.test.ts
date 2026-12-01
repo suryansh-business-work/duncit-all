@@ -1,8 +1,12 @@
 import {
   applyStatusCheck,
   IDLE_CALL,
+  isLiveCall,
+  isSameCall,
+  leadOfCall,
   restoredCall,
   type ActiveCall,
+  type CallLead,
   type CallState,
 } from '../callLine';
 
@@ -10,7 +14,10 @@ import {
 
 const active = (over: Partial<ActiveCall> = {}): ActiveCall => ({
   id: 'log1',
+  entity_type: 'VENUE_LEAD',
   entity_id: 'v1',
+  contact_name: 'Rohit',
+  contact_value: '9811000001',
   status: 'IN_PROGRESS',
   answered_at: '2026-11-25T10:00:00.000Z',
   muted: true,
@@ -19,6 +26,46 @@ const active = (over: Partial<ActiveCall> = {}): ActiveCall => ({
   ...over,
 });
 const placed: CallState = { ...IDLE_CALL, logId: 'log1', status: 'INITIATED' };
+
+describe('isLiveCall', () => {
+  it('is live from the first ring until the call is over, and never before it is placed', () => {
+    expect(isLiveCall(placed)).toBe(true);
+    expect(isLiveCall({ ...placed, status: 'IN_PROGRESS' })).toBe(true);
+    expect(isLiveCall({ ...placed, status: 'NO_ANSWER' })).toBe(false);
+    expect(isLiveCall({ ...placed, status: null })).toBe(false);
+    expect(isLiveCall(IDLE_CALL)).toBe(false);
+  });
+});
+
+describe('isSameCall', () => {
+  it('is the same number of the same lead, whatever the names', () => {
+    const lead: CallLead = { to: '98', kind: 'HOST_LEAD', leadId: 'h1', leadName: 'Run Club' };
+    expect(isSameCall({ ...lead, leadName: 'Renamed' }, lead)).toBe(true);
+    expect(isSameCall({ ...lead, to: '99' }, lead)).toBe(false);
+    expect(isSameCall({ ...lead, leadId: 'h2' }, lead)).toBe(false);
+    expect(isSameCall(null, lead)).toBe(false);
+  });
+});
+
+describe('leadOfCall', () => {
+  it('names a call by its contact, or by its number when the contact has no name', () => {
+    expect(leadOfCall(active())).toEqual({
+      to: '9811000001',
+      kind: 'VENUE_LEAD',
+      leadId: 'v1',
+      leadName: 'Rohit',
+      contactName: 'Rohit',
+    });
+    expect(leadOfCall(active({ contact_name: null }))).toMatchObject({
+      leadName: '9811000001',
+      contactName: undefined,
+    });
+  });
+
+  it('is nobody for a kind of lead this app does not know', () => {
+    expect(leadOfCall(active({ entity_type: 'PARTNER_LEAD' }))).toBeNull();
+  });
+});
 
 describe('restoredCall', () => {
   it('picks the live call back up with its pick-up time, mute, hold and transcript', () => {
@@ -50,6 +97,13 @@ describe('applyStatusCheck', () => {
   it('falls back to the live call’s own status, then keeps the last one', () => {
     expect(applyStatusCheck(placed, null, active()).status).toBe('IN_PROGRESS');
     expect(applyStatusCheck(placed, 'unknown', null).status).toBe('INITIATED');
+  });
+
+  it('notes when the call was first seen to be over, and keeps that moment', () => {
+    expect(applyStatusCheck(placed, 'RINGING', null, 5000).endedAt).toBeNull();
+    const over = applyStatusCheck(placed, 'COMPLETED', null, 7000);
+    expect(over.endedAt).toBe(7000);
+    expect(applyStatusCheck(over, 'COMPLETED', null, 9000).endedAt).toBe(7000);
   });
 
   it('takes the pick-up time, mute, hold and new transcript lines from this call only', () => {

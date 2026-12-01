@@ -8,6 +8,7 @@ import { AudienceMemberModel } from '@modules/crm/marketing/audienceMember.model
 import { AppRecipientModel } from '@modules/crm/marketing/campaigns/app/appCampaignRecipient.model';
 import { EmailCampaignRecipientModel } from '@modules/crm/marketing/emailCampaignRecipient.model';
 import { MarketingLeadModel } from '@modules/crm/marketing/leads/marketingLead.model';
+import { SocialConversationModel } from '@modules/crm/marketing/social/social.conversation.model';
 import { WaCampaignRecipientModel } from '@modules/crm/marketing/waCampaignRecipient.model';
 import { ReminderModel } from '@modules/crm/reminder/reminder.model';
 import { WebsitePageModel } from '@modules/crm/websitePage/websitePage.model';
@@ -19,7 +20,7 @@ import { inSequence } from '@utils/in-sequence';
  * The records that hang off a CRM lead by (lead type, lead id). A moved lead
  * keeps its id, so each only needs its lead type changed — the call and email
  * logs, reminders, the audience lists it is stored in, the campaign messages it
- * was sent, logos and images, Ask AI threads, website pages, survey answers and the Marketing lead it was promoted from all follow it.
+ * was sent, logos and images, Ask AI threads, social chats mapped to it, website pages, survey answers and the Marketing lead it was promoted from all follow it.
  */
 
 /** The write used to re-point records; each model's own generic signature differs only in its document type. */
@@ -51,6 +52,7 @@ const LINKED: readonly LinkedRecords[] = [
   { model: AppRecipientModel as unknown as Repointable, typeField: 'person_type', idField: 'person_id', label: 'app campaigns' },
   { model: CrmLeadMediaModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'logos and images' },
   { model: LeadAiThreadModel as unknown as Repointable, typeField: 'entity_type', idField: 'lead_id', label: 'Ask AI threads' },
+  { model: SocialConversationModel as unknown as Repointable, typeField: 'lead_map.type', idField: 'lead_map.id', label: 'social chats' },
   {
     model: WebsitePageModel as unknown as Repointable,
     typeField: 'entity_type',

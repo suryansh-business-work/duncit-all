@@ -5,7 +5,7 @@
  * keys in packages/i18n (rule 38). Dynamic rows name the `linkPreview` kind
  * that hydrates them; static rows just name their copy.
  */
-export type PreviewKind = 'POD' | 'CLUB' | 'USER' | 'POST' | 'VENUE' | 'PRODUCT' | 'LOCATION';
+export type PreviewKind = 'POD' | 'CLUB' | 'USER' | 'POST' | 'VENUE' | 'PRODUCT' | 'LOCATION' | 'TUTORIAL';
 
 export interface StaticRoute {
   pattern: string;
@@ -18,6 +18,8 @@ export interface DynamicRoute {
   kind: PreviewKind;
   /** Route params, in `linkPreview(id, secondary_id)` order. */
   idParams: string[];
+  /** The query parameter naming the entity, when the path does not; without it the static row applies. */
+  queryParam?: string;
   /** Wraps the entity title as {name} — e.g. "Post by {name}". */
   titleTemplateKey?: string;
   /** Used when the entity carries no description of its own. */
@@ -103,6 +105,14 @@ export const DYNAMIC_ROUTES: DynamicRoute[] = [
     idParams: ['citySlug'],
     titleTemplateKey: 'mweb.meta.cityLaunch.title',
     descriptionKey: 'mweb.meta.cityLaunch.description',
+  },
+  {
+    // A shared Learnings video. The page itself, with no video named, is static.
+    pattern: '/learnings',
+    kind: 'TUTORIAL',
+    idParams: ['v'],
+    queryParam: 'v',
+    descriptionKey: 'mweb.meta.tutorials.description',
   },
 ];
 

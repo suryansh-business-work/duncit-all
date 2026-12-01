@@ -3,7 +3,8 @@ import { InfoRow } from '@duncit/ui';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { useCampaignNumbers } from '../../rates';
 import type { WhatsappEstimate } from '../queries';
-import { categoryLabel } from '../whatsapp-copy';
+import { categoryLabel, dailyLimitLabel } from '../whatsapp-copy';
+import PerDayLabel from './PerDayLabel';
 import type { Money } from './useMoney';
 
 interface Props {
@@ -36,7 +37,7 @@ export function Price({ estimate, money, fee }: Readonly<Props>) {
   );
 }
 
-/** What the wallet holds, what is left of it after this, and how many people its number may write to in a day. */
+/** What the wallet holds, what is left of it after this, and how many people the business may write to in 24 hours. */
 export function WalletLines({ estimate, money }: Readonly<Omit<Props, 'fee'>>) {
   const { t } = useTranslation();
   const numbers = useCampaignNumbers();
@@ -49,8 +50,8 @@ export function WalletLines({ estimate, money }: Readonly<Omit<Props, 'fee'>>) {
       {balance_after !== null && <InfoRow variant="split" label={t('marketing.campaigns.whatsapp.wallet.after')} value={money.amount(balance_after)} />}
       <InfoRow
         variant="split"
-        label={t('marketing.campaigns.whatsapp.wallet.perDay')}
-        value={wallet.daily_limit === null ? t('marketing.campaigns.whatsapp.wallet.noLimit') : numbers.count(wallet.daily_limit)}
+        label={<PerDayLabel />}
+        value={dailyLimitLabel(t, numbers, wallet)}
       />
     </Stack>
   );

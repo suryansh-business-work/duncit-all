@@ -1,18 +1,22 @@
 import { useState } from 'react';
 import { Linking } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import { YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 import { crmWhatsappDigits } from '@duncit/utils';
 
+import { ActionSheet } from '@/components/ActionSheet';
 import { ActionBar } from '@/components/mobile/ActionBar';
 import { QuickAction } from '@/components/mobile/QuickAction';
+import type { CallLead } from '@/features/calls/callLine';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
+import { AiCallSheet } from '@/screens/call/AiCallSheet';
 import { whatsappUrl } from '@/services/dialer';
 import type { CardLead } from '../overview/overviewTypes';
 import { EmailComposeModal, type ComposeTarget } from './EmailComposeModal';
+import { actionLabel, missingDetails } from './missingDetails';
 import { ResultNote } from './ResultNote';
 
 interface Props {
@@ -27,10 +31,11 @@ interface Props {
 }
 
 /**
- * The lead page's bar pinned under the thumb, on every tab: Call (the app's
- * call screen on the CRM call line), WhatsApp, Email (the composer) for the
- * primary contact, then Note (a manual log) and Follow-up (a reminder). A
- * contact action is off when the contact has no such detail.
+ * The lead page's bar pinned under the thumb, on every tab: Call (the portal's
+ * menu: Call on the CRM call line, or AI Call), WhatsApp, Email (the composer)
+ * for the primary contact, then Note (a manual log) and Follow-up (a reminder). A
+ * contact action is off when the contact has no such detail, and a line over
+ * the bar says which (the portal's tooltips).
  */
 export function LeadContactActions({
   kind,
@@ -45,14 +50,20 @@ export function LeadContactActions({
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const [composing, setComposing] = useState<ComposeTarget | null>(null);
   const [result, setResult] = useState<{ message: string; ok: boolean } | null>(null);
+  const [callOptions, setCallOptions] = useState(false);
+  const [aiCall, setAiCall] = useState<CallLead | null>(null);
   const primary = lead.contacts[0];
   const mobile = primary?.mobile_number ?? '';
   const email = primary?.email ?? '';
   const waDigits = crmWhatsappDigits(primary?.whatsapp_number, mobile);
+  const callLabel = t('crm.leadDetail.call');
+  const whatsappLabel = t('crm.leadDetail.whatsapp');
+  const emailLabel = t('shell.common.email');
+  const missing = missingDetails({ mobile, waDigits, email }, t);
+  const reasons = [missing.phone, missing.whatsapp, missing.email].filter(Boolean);
   // Each action refuses on its own without its detail, not only through the disabled button.
   const call = () => {
-    if (mobile)
-      navigation.navigate('Call', { kind, id, to: mobile, leadName: name, contactName: name });
+    if (mobile) setCallOptions(true);
   };
   const openWhatsapp = () => {
     if (!waDigits) return;
@@ -76,30 +87,46 @@ export function LeadContactActions({
           <ResultNote result={result} />
         </YStack>
       ) : null}
+      {reasons.length > 0 ? (
+        <Text
+          color="$muted"
+          fontSize="$2"
+          paddingHorizontal="$4"
+          paddingVertical="$1"
+          testID="lead-actions-missing"
+        >
+          {reasons.join(' · ')}
+        </Text>
+      ) : null}
       <ActionBar testID="lead-contact-actions">
         <QuickAction
           icon={{ name: 'phone' }}
-          label={t('crm.leadDetail.call')}
-          accessibilityLabel={
-            mobile ? t('crm.leadDetail.callNumber', { vars: { number: mobile } }) : undefined
-          }
+          label={callLabel}
+          accessibilityLabel={actionLabel(
+            callLabel,
+            missing.phone,
+            t('crm.leadDetail.callNumber', { vars: { number: mobile } }),
+          )}
           onPress={call}
           disabled={!mobile}
           testID="lead-action-call"
         />
         <QuickAction
           icon={{ set: 'community', name: 'whatsapp' }}
-          label={t('crm.leadDetail.whatsapp')}
+          label={whatsappLabel}
+          accessibilityLabel={actionLabel(whatsappLabel, missing.whatsapp)}
           onPress={openWhatsapp}
           disabled={!waDigits}
           testID="lead-action-whatsapp"
         />
         <QuickAction
           icon={{ name: 'email' }}
-          label={t('shell.common.email')}
-          accessibilityLabel={
-            email ? t('crm.leadDetail.emailAddress', { vars: { email } }) : undefined
-          }
+          label={emailLabel}
+          accessibilityLabel={actionLabel(
+            emailLabel,
+            missing.email,
+            t('crm.leadDetail.emailAddress', { vars: { email } }),
+          )}
           onPress={compose}
           disabled={!email}
           testID="lead-action-email"
@@ -117,6 +144,35 @@ export function LeadContactActions({
           testID="lead-add-reminder"
         />
       </ActionBar>
+      <ActionSheet
+        open={callOptions}
+        title={t('crm.leadDetail.callNumber', { vars: { number: mobile } })}
+        actions={[
+          {
+            key: 'call',
+            label: callLabel,
+            icon: 'phone',
+            onPress: () =>
+              navigation.navigate('Call', {
+                kind,
+                id,
+                to: mobile,
+                leadName: name,
+                contactName: name,
+              }),
+          },
+          {
+            key: 'ai',
+            label: t('crm.leadDetail.aiCall'),
+            icon: 'smart-toy',
+            onPress: () =>
+              setAiCall({ to: mobile, kind, leadId: id, leadName: name, contactName: name }),
+          },
+        ]}
+        onClose={() => setCallOptions(false)}
+        testID="lead-call-options"
+      />
+      <AiCallSheet lead={aiCall} onClose={() => setAiCall(null)} />
       <EmailComposeModal
         kind={kind}
         id={id}

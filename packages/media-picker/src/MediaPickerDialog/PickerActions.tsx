@@ -6,6 +6,8 @@ interface PickerActionsProps {
   showDone: boolean;
   uploading: boolean;
   pickCount: number;
+  /** The picked file breaks a rule, so it cannot be used. */
+  blocked: boolean;
   buttonLabel: string;
   onCancel: () => void;
   onDone: () => Promise<void>;
@@ -16,6 +18,7 @@ export default function PickerActions({
   showDone,
   uploading,
   pickCount,
+  blocked,
   buttonLabel,
   onCancel,
   onDone,
@@ -30,7 +33,7 @@ export default function PickerActions({
           data-testid="media-picker-done"
           variant="contained"
           onClick={onDone}
-          disabled={pickCount === 0 || uploading}
+          disabled={pickCount === 0 || uploading || blocked}
           startIcon={uploading ? <CircularProgress size={16} /> : undefined}
         >
           {buttonLabel}

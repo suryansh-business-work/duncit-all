@@ -45,8 +45,17 @@ export default defineDemos('brand', [
             'The 3D reel slider under each home-page footer: the reels from Website portal > Reel Slider, muted and looping, one reel with sound at a time.',
         },
         {
+          name: 'SiteExperience.astro + ExperienceSlot.astro + ExperienceLanding.astro',
+          renders:
+            'Website Campaigns and Website Occasions on all four websites: the renderer, the places it can draw in, and the shell behind /campaign/<slug> and /occasion/<slug>. Asks GET /wx/config as the page opens; whatever fails, the page stays as it was built.',
+        },
+        {
+          name: 'experience-preview',
+          renders: 'isExperiencePreview(): true on a ?wx_preview= address, where GA and short-link attribution must not start.',
+        },
+        {
           name: 'GoogleAnalytics.astro',
-          renders: 'The gtag.js tag this website has in Tech → Google Analytics (e.g. G-V0CTVZFGM0 for MAIN), read as the page opens.',
+          renders: 'The gtag.js tag this website has in Analytics → Google Analytics (e.g. G-V0CTVZFGM0 for MAIN), read as the page opens.',
         },
         {
           name: 'widgets',

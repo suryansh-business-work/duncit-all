@@ -664,6 +664,8 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
   'Marketing: Social Calendar': ['mweb/__tests__/e2e/specs/api/staff/marketing-social.cy.ts'],
   'Marketing: Status': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
   'Marketing: Audiences': ['mweb/__tests__/e2e/specs/api/staff/marketing-status-audience.cy.ts'],
+  'Marketing: Website Campaigns': ['mweb/__tests__/e2e/specs/api/staff/marketing-website-experience.cy.ts', 'mweb/__tests__/e2e/specs/ui/websites/all-sites/website-experience.cy.ts'],
+  'Marketing: Website Occasions': ['mweb/__tests__/e2e/specs/api/staff/marketing-website-experience.cy.ts', 'mweb/__tests__/e2e/specs/ui/websites/all-sites/website-experience.cy.ts'],
   'Marketing: WhatsApp campaign wizard': [
     'mweb/__tests__/e2e/specs/api/other/campaign-tracking.cy.ts',
     'mweb/__tests__/e2e/specs/api/staff/marketing-campaigns.cy.ts',
@@ -1132,10 +1134,10 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
     'mweb/__tests__/e2e/specs/api/staff/environment-variables.cy.ts',
   ],
   'Tech: Feature Flags': ['mweb/__tests__/e2e/specs/api/staff/tech-platform-controls.cy.ts'],
-  'Tech: Google Analytics': ['mweb/__tests__/e2e/specs/api/staff/tech-platform-controls.cy.ts', 'mweb/__tests__/e2e/specs/ui/websites/all-sites/google-analytics.cy.ts'],
+  'Analytics: Google Analytics': ['mweb/__tests__/e2e/specs/api/staff/tech-platform-controls.cy.ts', 'mweb/__tests__/e2e/specs/ui/websites/all-sites/google-analytics.cy.ts'],
   'Tech: GraphQL Monitor': ['mweb/__tests__/e2e/specs/api/staff/tests-console-gates.cy.ts'],
   'Tech: Maintenance': ['mweb/__tests__/e2e/specs/api/staff/portal-app-settings.cy.ts'],
-  'Tech: MSG91 OTP': [
+  'Communications: MSG91 OTP': [
     'support/__tests__/e2e/specs/communications/msg91-otp.cy.ts',
   ],
   'Tech: Mobile Applications': ['mweb/__tests__/e2e/specs/api/staff/tech-releases-and-accounts.cy.ts'],

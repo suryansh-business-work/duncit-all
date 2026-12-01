@@ -25,10 +25,10 @@ const NET = { $subtract: ['$total', { $ifNull: ['$discount_total', 0] }] };
 const DONE_STATUSES = ['DELIVERED', 'PICKED_UP'];
 const IS_DONE = { $in: ['$fulfilment_status', DONE_STATUSES] };
 /**
- * When an order reached its buyer: the first tracking event saying so.
- * ShipRocket writes its own labels ("Delivered") and an operator writes ours
- * ("DELIVERED"), so case is ignored; an order with no such event falls back to
- * its last update.
+ * When an order reached its buyer: the moment stamped on it, else the first
+ * tracking event saying so. ShipRocket writes its own labels ("Delivered") and
+ * an operator writes ours ("DELIVERED"), so case is ignored; an order with
+ * neither falls back to its last update.
  */
 const REACHED_EVENTS = {
   $filter: {
@@ -37,11 +37,12 @@ const REACHED_EVENTS = {
     cond: { $in: [{ $toUpper: { $ifNull: ['$$event.status', ''] } }, DONE_STATUSES] },
   },
 };
-const DONE_AT = { $ifNull: [{ $min: { $map: { input: REACHED_EVENTS, as: 'event', in: '$$event.at' } } }, '$updated_at'] };
+const REACHED_AT = { $min: { $map: { input: REACHED_EVENTS, as: 'event', in: '$$event.at' } } };
+const DONE_AT = { $ifNull: ['$delivered_at', REACHED_AT, '$updated_at'] };
 
-/** Still on its way to the buyer — the Products console's own "pending fulfilment". */
+/** Still on its way to the buyer — a failed delivery attempt (NDR) waits for another. */
 const IN_FLIGHT: FulfilmentStatus[] = [
-  'PENDING', 'AWAITING_SHIPMENT', 'AWB_ASSIGNED', 'PICKUP_SCHEDULED', 'SHIPPED', 'OUT_FOR_DELIVERY', 'READY_FOR_PICKUP',
+  'PENDING', 'AWAITING_SHIPMENT', 'AWB_ASSIGNED', 'PICKUP_SCHEDULED', 'SHIPPED', 'OUT_FOR_DELIVERY', 'NDR', 'READY_FOR_PICKUP',
 ];
 /** Products a buyer can actually be sold: switched on, approved, not archived or drafted. */
 const ON_SALE = { is_active: true, status: { $in: ['ACTIVE', 'OUT_OF_STOCK'] }, listing_review_status: 'APPROVED' };

@@ -22,7 +22,7 @@ const STORE_LISTING_FIELDS = gql`
     review_first_name
     review_last_name
     demo_account_name
-    demo_account_password
+    has_demo_password
     demo_account_required
     review_notes
     iphone_screenshots

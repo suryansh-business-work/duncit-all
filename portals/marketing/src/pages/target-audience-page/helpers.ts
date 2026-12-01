@@ -1,6 +1,7 @@
 import type { Translator } from '@duncit/app-settings';
 import type { LocationDoc } from '@duncit/location';
 import type { AudienceMode } from '../audiences-page/mode';
+import type { AudienceContactMap, FoundContact } from '../found-contacts/types';
 
 /** One targetable person, as `audienceTable` returns them. */
 export interface AudienceRow {
@@ -24,6 +25,8 @@ export interface AudienceRow {
   last_login_provider?: string | null;
   last_login_at?: string | null;
   created_at?: string | null;
+  /** Only on the members of a saved list. */
+  found_contacts?: FoundContact[] | null;
 }
 
 /** One saved criterion, as stored on a list. */
@@ -63,6 +66,8 @@ export interface AudienceListRow {
   /** How many people were taken out of the list by hand. */
   excluded_member_count: number;
   member_count: number;
+  /** Only on the lists page. */
+  contact_map?: Pick<AudienceContactMap, 'people' | 'new_people'>;
   filters: AudienceListFilterRow[];
   created_at?: string | null;
 }

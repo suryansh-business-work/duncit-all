@@ -80,8 +80,33 @@ const CONFIRM_WORDS = new Set([
 const CONFIRM_FIELDS = new Set([
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
+  // What every recording is read with, where recordings may be sent, and how long words are kept.
+  'activateWhisperModel',
+  'updateSpeechSettings',
+  'updateSpeechIntegration',
   'setOpenAiModelEnabled',
   'setOpenAiModelEffort',
+  // AI usage limits: who may spend Duncit's AI money and how much, whose AI is
+  // switched off, and asking the admins for more (it emails all of them).
+  'updateAiLimitSettings',
+  'setAiLimit',
+  'addAiLimitExtra',
+  'setAiLimitBlocked',
+  'resetAiLimit',
+  'decideAiLimitRequest',
+  'requestMoreAiUsage',
+  // Workflows: these make things happen (now, or again and again by themselves), or spend AI.
+  'runWorkflow',
+  'rerunWorkflow',
+  'retryWorkflowRun',
+  'revertWorkflowRun',
+  'setWorkflowStatus',
+  'createWorkflowSchedule',
+  'updateWorkflowSchedule',
+  'resumeAllWorkflows',
+  'generateWorkflow',
+  'reviseWorkflow',
+  'improveWorkflow',
   // Mobile applications: these send an app to a store, or change who gets what is
   // already there. The confirmation says a person checked the store themselves.
   'pushAppBuildToPlayStore',
@@ -130,6 +155,10 @@ const CONFIRM_FIELDS = new Set([
   // A shell command in the API container, and a container going down.
   'techExec',
   'techRestartContainer',
+  // A video reaching members, paid speech, and a live application.
+  'publishSimulatorVideo',
+  'unpublishSimulatorVideo',
+  'generateSimulatorNarration',
   // One call that reaches many people at once, or the public as the brand. A
   // campaign that is saved can start in the same call, and resuming or trying one
   // again writes to people too; pausing one is always safe.
@@ -156,12 +185,21 @@ const CONFIRM_FIELDS = new Set([
   'applyObservedWhatsappRates',
   'sendLocationLaunchMessage',
   'shareScheduledSocialPostNow',
+  // When the brand's posts go out: a minute from now is as good as now.
+  'rescheduleSocialPosts',
   // What an AI may do, and the decision on what one prepared.
   'decideMarketingRun',
   'setAskDuncitKillSwitch',
   'setAskDuncitToolAccess',
   'updateAskDuncitControl',
   'updateAskDuncitRolePolicy',
+  'updateAskDuncitGuard',
+  'updateAskDuncitUserAccess',
+  'setAskDuncitUserToolAccess',
+  // What every answer is told from then on.
+  'updateAskDuncitContext',
+  'createAskDuncitContextBlock',
+  'updateAskDuncitContextBlock',
   'intelSetToolClass',
   'intelUpdateSettings',
   'markGiftCardOrderPrinted',
@@ -202,6 +240,15 @@ const CONFIRM_FIELDS = new Set([
   'generateReelVoiceover',
   'generateReelSubtitles',
   'recommendNextReel',
+  // Video Generation: Deep Think runs on Duncit's own key; rendering takes over
+  // the person's computer; building the edit replaces the reel's scenes; a
+  // model switched on or off and a public video are everybody's.
+  'planVideoGen',
+  'generateVideoGenClips',
+  'calibrateVideoGen',
+  'buildVideoGenReel',
+  'updateVideoGenModel',
+  'setVideoGenShareVisibility',
   // HR: a hire grants the Employee console, an exit takes it away, a rehire
   // gives it back, and a bank change decides where a salary is paid.
   'hireHrEmployee',
@@ -232,24 +279,69 @@ const CONFIRM_FIELDS = new Set([
   // Words, a file or a place into somebody's chat, and taking a sent message back.
   'sendSocialChatMessage',
   'deleteSocialMessage',
+  // Competitors: an internet search and a comparison spend search credits and AI,
+  // and the settings decide how often both happen by themselves.
+  'startCompetitorSearch',
+  'runCompetitorAnalysis',
+  'updateCompetitorSettings',
   // A file of people's private messages leaves the system.
   'exportSocialChats',
+  // Followers: a message to one, or queued for several; a paid read of X's list;
+  // a file that can mark people as having left; and the limits all of it keeps to.
+  'sendSocialFollowerMessage',
+  'queueSocialFollowerMessages',
+  'readSocialFollowers',
+  'importSocialFollowers',
+  'updateSocialFollowerSettings',
   // An auto-reply rule then writes to real people with no one pressing Send
   // (a trusted rule skips Approvals), so making or changing one is agreed first.
+  // The AI then answers one chat, or every chat, with no one pressing Send.
+  'setSocialAutoReply',
+  'updateSocialDmAutomation',
   'createSocialAutoReplyRule',
   'updateSocialAutoReplyRule',
+  // The comment automation then answers people in public, or takes their
+  // comments down, with no one pressing a button (an approval can be off too).
+  'updateSocialCommentSettings',
   // Overwrites the Meta app's own Webhooks setting (the URL Meta calls for
   // every Instagram and Page event), so the person agrees first.
   'registerSocialWebhook',
   // Turning it off lets every Duncit CRM app sign-in skip Security
   // Verification (location + consent), so a person agrees first.
   'updateCrmAppSettings',
+  // Website Campaigns and Occasions: these change what every visitor of a website
+  // sees at once, or how often visitors may be interrupted.
+  'publishWebsiteCampaign',
+  'scheduleWebsiteCampaign',
+  'pauseWebsiteCampaign',
+  'resumeWebsiteCampaign',
+  'setWebsiteCampaignWinner',
+  'publishWebsiteOccasion',
+  'scheduleWebsiteOccasion',
+  'pauseWebsiteOccasion',
+  'resumeWebsiteOccasion',
+  'setWebsiteOccasionEnabled',
+  'setWebsiteExperienceSwitch',
+  'updateWebsiteExperienceSafeguards',
   // Venue-offer pricing switches decide whether the venue's GST and Duncit's
   // commission sit inside an offered price or on top — what every new venue
   // offer costs a pod and pays the venue — so a person agrees first.
   'setVenuePricingInclusion',
   'setHostPricingInclusion',
-  'setMyVenuePricingInclusion',
+  // Reported content: taking it down removes it for everyone and writes to the
+  // reporters and the owner; the mail is Legal writing to one of them.
+  'takeDownReportedContent',
+  'sendContentReportMail',
+  // "deny" is none of the words above: a seller's pickup address is turned down.
+  'denyWarehouseRequest',
+  // A person's or a venue's standing.
+  'adjustHealth',
+  // A venue or a brand shown or hidden for everyone, and its owner told by email
+  // and WhatsApp.
+  'setVenueActive',
+  'setEcommBrandActive',
+  // How long every later deletion request keeps an account before it is erased.
+  'updateAccountDeletionSettings',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */
@@ -282,6 +374,13 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  // App Web Simulator: these act on a real application in a real browser.
+  'createSimulatorSession',
+  'authenticateSimulatorSession',
+  'runSimulatorSteps',
+  'executeSimulatorScenario',
+  // Video Generation: a public video can be watched by anyone with its link.
+  'setVideoGenShareVisibility',
   'setCommissionOfferStatus',
   'addCommissionOfferMembers',
   'resendCommissionOfferMessages',
@@ -295,6 +394,24 @@ const OUTWARD_FIELDS = new Set([
   'testMobileConnection',
   'checkMobileVisibility',
   'logStoreRejection',
+  // Competitors: these ask Google, the networks and public websites.
+  'startCompetitorSearch',
+  'runCompetitorAnalysis',
+  'createCompetitor',
+  'addCompetitorCandidate',
+  // Followers: asks the network for its list, or queues messages that go out on it.
+  'readSocialFollowers',
+  'queueSocialFollowerMessages',
+  // Takes a person's comment off the network it was left on.
+  'deleteSocialComment',
+  // Website Occasions: what the public websites show. (A campaign's are outward by name.)
+  'scheduleWebsiteOccasion',
+  'pauseWebsiteOccasion',
+  'resumeWebsiteOccasion',
+  'archiveWebsiteOccasion',
+  'rollbackWebsiteOccasion',
+  'setWebsiteOccasionEnabled',
+  'setWebsiteExperienceSwitch',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

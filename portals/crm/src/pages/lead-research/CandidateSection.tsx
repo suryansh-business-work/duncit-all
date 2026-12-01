@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
+import { crmCandidatePoints } from '@duncit/utils';
 
 interface Props {
   title: string;
@@ -21,4 +22,4 @@ export default function CandidateSection({ title, children, testId }: Readonly<P
 }
 
 /** Up to two decimals, the precision scores are stored at. */
-export const formatPoints = (value: number): string => String(Math.round(value * 100) / 100);
+export const formatPoints = crmCandidatePoints;

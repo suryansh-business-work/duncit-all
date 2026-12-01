@@ -2,7 +2,7 @@
 /**
  * Google Analytics (gtag.js) for the Astro websites.
  *
- * Which tag loads — if any — is set per website in Tech → Google Analytics and
+ * Which tag loads — if any — is set per website in Analytics → Google Analytics and
  * read as the page opens (./google-analytics.ts), so no id is baked into the
  * build. This component only tells that script which website this is and
  * where its API lives; the meta tag carries both because a bundled script
@@ -21,8 +21,10 @@ const { site, graphqlUrl } = Astro.props;
 <meta name="duncit-analytics-site" content={site} data-graphql-url={graphqlUrl} />
 
 <script>
+  import { isExperiencePreview } from './experience/preview-flag';
   import { loadGoogleAnalytics, type TrackedWebsite } from './google-analytics';
 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="duncit-analytics-site"]');
-  if (meta?.dataset.graphqlUrl) loadGoogleAnalytics(meta.dataset.graphqlUrl, meta.content as TrackedWebsite);
+  // A campaign preview is staff looking at a draft, not a visit.
+  if (meta?.dataset.graphqlUrl && !isExperiencePreview()) loadGoogleAnalytics(meta.dataset.graphqlUrl, meta.content as TrackedWebsite);
 </script>

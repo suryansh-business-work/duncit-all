@@ -3,8 +3,8 @@ import { render } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Routes } from 'react-router';
-import { ColorModeProvider, OPENAI_MODEL_OPTIONS, type ModelView } from '@duncit/shell';
-import type { IntelBootstrap, OpenAiModelKind } from '@duncit/gql-types';
+import { CHAT_THEME, ColorModeProvider, OPENAI_MODEL_OPTIONS, type ChatTheme, type ModelView } from '@duncit/shell';
+import type { IntelBootstrap, IntelConnector, IntelSyncProgress, OpenAiModelKind } from '@duncit/gql-types';
 
 interface Options {
   mocks?: MockedResponse[];
@@ -55,6 +55,29 @@ export const modelOptions = (kind: OpenAiModelKind, default_model: string, optio
   request: { query: OPENAI_MODEL_OPTIONS, variables: { kind } },
   result: { data: { openAiModelOptions: { __typename: 'OpenAiModelOptions', kind, default_model, options } } },
   maxUsageCount: 10,
+});
+
+/** A healthy, scheduled connector; pass what a test needs different. */
+export function connectorFixture(over: Partial<IntelConnector> = {}): IntelConnector {
+  const now = new Date().toISOString();
+  return {
+    __typename: 'IntelConnector', id: 'k1', kind: 'MONGODB', name: 'Staging database', environment: 'STAGING', env_entry_id: 'e1', env_entry_name: 'Duncit database', enabled: true,
+    config: '{"database":"","collection_mode":"AUTO","collections":[],"excluded_collections":[],"access_mode":"READ_ONLY"}', tools: [], status: 'OK', sync_paused: false, last_sync_at: now, last_success_at: now,
+    last_error: '', indexed_count: 3, schedule: 'ON', next_sync_at: null, setup_needed: '', created_at: now, updated_at: now, ...over,
+  };
+}
+
+/** A sync that is 42% done; pass what a test needs different. */
+export const syncProgress = (over: Partial<IntelSyncProgress> = {}): IntelSyncProgress => ({
+  __typename: 'IntelSyncProgress', run_id: 'r1', connector_id: 'k1', kind: 'MONGODB', status: 'RUNNING', percent: 42, stage: 'READING', item: 'pods', started_at: null,
+  stats: { __typename: 'IntelSyncStats', seen: 14, indexed: 12, unchanged: 1, failed: 1, deleted: 0 }, ...over,
+});
+
+/** How the signed-in person likes their own messages, as the server keeps it. */
+export const chatTheme = (theme: ChatTheme = 'SOFT') => ({
+  request: { query: CHAT_THEME },
+  result: { data: { chatTheme: theme } },
+  maxUsageCount: 5,
 });
 
 /** A bootstrap for an admin by default; pass overrides for other people. */

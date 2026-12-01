@@ -53,11 +53,16 @@ export interface VenuePod extends HeldPod {
 }
 
 /**
- * How a venue answered a slot request. A decline written by the deadline sweep
- * is EXPIRED rather than DECLINED: the venue never looked, which is a
- * different problem from a venue that looked and said no.
+ * How a slot request ended. A venue may counter a host's offer, so either side
+ * can close one: APPROVED is a booking, whoever accepted last, and a host who
+ * turns the venue's counter down is HOST_DECLINED. A decline written by the
+ * deadline sweep is EXPIRED rather than DECLINED: nobody answered, which is a
+ * different problem from somebody who looked and said no.
  */
-export type RequestOutcome = 'APPROVED' | 'DECLINED' | 'EXPIRED';
+export type RequestOutcome = 'APPROVED' | 'DECLINED' | 'HOST_DECLINED' | 'EXPIRED';
+
+/** Who wrote the decline → how the request ended; anybody else is the venue. */
+const DECLINED_BY: Partial<Record<string, RequestOutcome>> = { SYSTEM: 'EXPIRED', HOST: 'HOST_DECLINED' };
 
 export interface Decision {
   pod_id: Types.ObjectId;
@@ -115,11 +120,11 @@ interface AuditRow {
 
 function outcomeOf(row: AuditRow): RequestOutcome {
   if (row.action === 'VENUE_APPROVED') return 'APPROVED';
-  return row.source === 'SYSTEM' ? 'EXPIRED' : 'DECLINED';
+  return DECLINED_BY[row.source] ?? 'DECLINED';
 }
 
 /**
- * Every venue answer in the period, read from the pod audit trail. The slot's
+ * Every request closed in the period, read from the pod audit trail. The slot's
  * own decision fields are overwritten by the next request on the same slot;
  * the trail is append-only, so an answer given once is counted once.
  */

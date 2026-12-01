@@ -3,12 +3,13 @@ import { toCommunity, toContact, toGroup, toUserLead } from '../../whatsapp.map'
 /** Rows as the API gives them: whole ones unchanged, and rows an older release stored with every field filled in. */
 describe('communities and groups', () => {
   it('gives every fact of a whole row', () => {
-    expect(toCommunity({ _id: 'x' as never, community_jid: 'c1', name: 'Lucknow', groups_count: 2, members_count: 40 })).toEqual({
+    expect(toCommunity({ _id: 'x' as never, community_jid: 'c1', name: 'Lucknow', groups_count: 2, members_count: 40, accounts: [{ phone: '918791234693' }] as never })).toEqual({
       id: 'x',
       community_jid: 'c1',
       name: 'Lucknow',
       groups_count: 2,
       members_count: 40,
+      accounts: ['918791234693'],
     });
     const group = toGroup({
       _id: 'y' as never,
@@ -58,6 +59,7 @@ describe('communities and groups', () => {
       description: null,
       is_announce: false,
       is_admin: false,
+      accounts: [],
       group_created_at: null,
       synced_at: null,
       ai_city: null,

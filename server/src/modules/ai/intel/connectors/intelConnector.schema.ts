@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { INTEL_CONNECTOR_KINDS, INTEL_ENV_CHOICES, MONGO_ACCESS_MODES, type IntelConnectorKind } from '../intel.constants';
+import { COLLECTION_MODES } from './mongo/mongo.permissions';
 
 /**
  * Validation for connector create/update, per kind. The same shape the
@@ -9,12 +10,15 @@ import { INTEL_CONNECTOR_KINDS, INTEL_ENV_CHOICES, MONGO_ACCESS_MODES, type Inte
 
 const ghName = z.string().trim().min(1).max(100).regex(/^[A-Za-z0-9_.-]+$/, 'Letters, digits, dot, dash or underscore');
 const branch = z.string().trim().min(1).max(200).regex(/^[A-Za-z0-9._/-]+$/, 'A branch name such as staging');
-const collectionName = z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/, 'A collection name').refine((n) => !n.startsWith('system.'), 'System collections cannot be used');
+export const collectionName = z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/, 'A collection name').refine((n) => !n.startsWith('system.'), 'System collections cannot be used');
 
 export const CONFIG_SCHEMAS: Record<IntelConnectorKind, z.ZodType<Record<string, unknown>>> = {
   MONGODB: z.object({
     database: z.string().trim().max(64).regex(/^[A-Za-z0-9_-]*$/, 'A database name').default(''),
-    collections: z.array(collectionName).max(300).default([]),
+    /** AUTO: every collection that is not protected, minus the excluded ones. CUSTOM: only the chosen ones. Left out by older consoles. */
+    collection_mode: z.enum(COLLECTION_MODES).optional(),
+    collections: z.array(collectionName).max(1000).default([]),
+    excluded_collections: z.array(collectionName).max(1000).default([]),
     access_mode: z.enum(MONGO_ACCESS_MODES).default('READ_ONLY'),
   }),
   MCP: z.object({}).passthrough().default({}),

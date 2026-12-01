@@ -174,6 +174,29 @@ export const MARKETING_CAMPAIGNS_SOCIAL_BUNDLE: NestedCatalogue = {
           podViews: 'Pod views',
           checkouts: 'Checkouts',
         },
+        deleted: {
+          badge: {
+            one: 'Post deleted on {network}',
+            other: '{n} posts deleted on {network}',
+          },
+          nav: {
+            one: '1 post deleted on the network',
+            other: '{count} posts deleted on the network',
+          },
+          title: {
+            one: 'A post of this campaign is no longer on {network}',
+            other: '{n} posts of this campaign are no longer on {network}',
+          },
+          between: 'Last seen {seen}, found missing {gone}.',
+          found: 'Found missing {gone}.',
+          who: 'It was deleted or archived on {network}. {network} tells no app who did that, so there is no name to show: ask the people who can sign in to the account.',
+          gotIt: 'Got it',
+          seen: 'Marked as seen.',
+          failed: 'That could not be saved. Try again.',
+          column: 'On the network',
+          gone: 'Deleted',
+          up: 'Still up',
+        },
         sentiment: {
           none: 'No comments read yet',
           rest: 'Flagged: {flagged}. Not read yet: {pending}.',

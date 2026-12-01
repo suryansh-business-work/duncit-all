@@ -74,6 +74,32 @@ export function splitPeriod<T extends { _id: PeriodDayKey }>(
 
 export const countOf = (row: CountRow) => row.value;
 
+/** A `$group` sum of `value` over the rows that meet `condition`, or their count when no value is named. */
+export const whenTrue = (condition: object, value: number | string | object = 1) => ({
+  $sum: { $cond: [condition, value, 0] },
+});
+
+/** A blank or missing field is one bucket, "not set", rather than a nameless slice. */
+export const named = (field: string) => ({ $cond: [{ $eq: [{ $ifNull: [field, ''] }, ''] }, 'none', field] });
+
+export interface PeriodCount {
+  /** True for the chosen period, false for the one it is compared with. */
+  _id: boolean;
+  count: number;
+}
+
+/** How many different values of `key` each period holds, for rows already matched on `dateField`. */
+export const distinctPerPeriod = (key: string, dateField: string, window: AnalyticsWindow): PipelineStage[] => [
+  { $group: { _id: { key, current: { $gte: [dateField, window.from] } } } },
+  { $group: { _id: '$_id.current', count: { $sum: 1 } } },
+];
+
+/** Both periods of such counts; a period with none reads 0. */
+export const bothPeriods = (rows: readonly PeriodCount[]) => ({
+  now: rows.find((row) => row._id)?.count ?? 0,
+  before: rows.find((row) => !row._id)?.count ?? 0,
+});
+
 /** Rows counted per value of `key` — a field path or an expression. */
 export const tallyOf = (key: string | object): PipelineStage.Group => ({ $group: { _id: key, count: { $sum: 1 } } });
 

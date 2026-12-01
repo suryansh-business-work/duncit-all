@@ -52,6 +52,9 @@ export const SLICE_COPY: Partial<Record<string, Partial<Record<string, string>>>
     PICKED_UP: 'analytics.slice.orderPickedUp',
     CANCELLED: 'analytics.slice.orderCancelled',
     RTO: 'analytics.slice.orderRto',
+    RTO_DELIVERED: 'analytics.slice.orderRtoDelivered',
+    NDR: 'analytics.slice.orderNdr',
+    LOST: 'analytics.slice.orderLost',
     FAILED: 'analytics.slice.orderFailed',
   },
   store_payment_method: {
@@ -61,6 +64,10 @@ export const SLICE_COPY: Partial<Record<string, Partial<Record<string, string>>>
   store_buyer_type: {
     MEMBER: 'analytics.slice.duncitMembers',
     GUEST: 'analytics.slice.guestBuyers',
+  },
+  // Duncit's own products carry no brand of their own.
+  store_revenue_by_brand: {
+    duncit: 'analytics.slice.storeDuncitBrand',
   },
   store_basket_value: {
     basket_under_500: 'analytics.slice.basketUnder500',
@@ -95,8 +102,15 @@ export const SLICE_COPY: Partial<Record<string, Partial<Record<string, string>>>
   },
   sign_in_method: {
     GOOGLE: 'analytics.slice.signInGoogle',
+    APPLE: 'analytics.slice.signInApple',
+    TRUECALLER: 'analytics.slice.signInTruecaller',
     EMAIL: 'analytics.slice.signInEmail',
     OTP: 'analytics.slice.signInOtp',
+  },
+  user_platforms: {
+    ANDROID: 'analytics.slice.userAndroid',
+    IOS: 'analytics.slice.userIos',
+    WEB: 'analytics.slice.userWeb',
   },
   last_seen: {
     seen_today: 'analytics.slice.seenToday',
@@ -139,6 +153,7 @@ export const SLICE_COPY: Partial<Record<string, Partial<Record<string, string>>>
   },
   pod_format: {
     PHYSICAL_PAID: 'analytics.slice.physicalPaid',
+    PHYSICAL_FREE: 'analytics.slice.physicalFree',
     VIRTUAL_PAID: 'analytics.slice.virtualPaid',
     VIRTUAL_FREE: 'analytics.slice.virtualFree',
   },
@@ -179,6 +194,7 @@ export const SLICE_COPY: Partial<Record<string, Partial<Record<string, string>>>
   club_status: {
     ACTIVE_VERIFIED: 'analytics.slice.activeVerified',
     ACTIVE_UNVERIFIED: 'analytics.slice.activeUnverified',
+    HIDDEN: 'analytics.slice.clubHidden',
     INACTIVE: 'analytics.slice.inactive',
   },
   // A club admin record is drafted when the meeting is approved, so DRAFT is the review queue.

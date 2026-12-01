@@ -1,3 +1,5 @@
+import type { VideoRules } from './videoRules';
+
 export type UploadSurface = 'PORTALS' | 'MOBILE' | 'MWEB';
 
 export interface UploadCropPreset {
@@ -105,6 +107,8 @@ export interface MediaPickerDialogProps {
    * menu is hidden while it applies; without it the admin default is preselected.
    */
   cropKey?: string;
+  /** The caller's own limits for a video, on top of Upload Settings. */
+  videoRules?: VideoRules;
 }
 
 export type Orientation = 'landscape' | 'portrait' | 'square' | '';

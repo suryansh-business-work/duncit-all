@@ -20,6 +20,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { useTranslation } from '@duncit/shell';
 import { CRM_DYNAMIC_FIELDS } from '../../api/crm.gql';
 import DynamicDateField from './DynamicDateField';
 import type { CrmDynamicField } from '../../api/crm.types';
@@ -136,6 +137,7 @@ const FieldCell = ({ field, value, onChange }: CellProps) => {
  * RHF state stays untouched aside from this one string field.
  */
 export default function DynamicFieldsRenderer({ entity, name }: Readonly<Props>) {
+  const { t } = useTranslation();
   const { control } = useFormContext();
   const { field } = useController({ control, name });
   const { data, loading } = useQuery<{ crmDynamicFields: CrmDynamicField[] }>(CRM_DYNAMIC_FIELDS, {
@@ -170,8 +172,7 @@ export default function DynamicFieldsRenderer({ entity, name }: Readonly<Props>)
   if (!loading && fields.length === 0) {
     return (
       <Alert severity="info">
-        No dynamic fields defined for {ENTITY_LABELS[entity]} leads yet. Open
-        Settings → Dynamic Fields to add some.
+        {t('crm.forms.noDynamicFields', { vars: { kind: ENTITY_LABELS[entity] } })}
       </Alert>
     );
   }
@@ -184,8 +185,7 @@ export default function DynamicFieldsRenderer({ entity, name }: Readonly<Props>)
       <Typography variant="caption" sx={{
         color: "text.secondary"
       }}>
-        Edit the catalogue at Settings → Dynamic Fields. Changes here apply to both venue and host
-        leads where the field is enabled.
+        {t('crm.forms.dynamicFieldsNote')}
       </Typography>
     </Stack>
   );

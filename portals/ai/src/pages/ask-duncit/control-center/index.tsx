@@ -40,6 +40,7 @@ export default function AskDuncitControlCenterPage() {
             model: policy.model,
             max_output_tokens: policy.max_output_tokens,
             allow_write: policy.allow_write,
+            app_tools_only: policy.app_tools_only,
             approve_all_writes: policy.approve_all_writes,
             messages_per_minute: policy.messages_per_minute,
             messages_per_day: policy.messages_per_day,

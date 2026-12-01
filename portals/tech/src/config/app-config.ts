@@ -1,4 +1,5 @@
 import { parseEnvRoles, type AppConfig } from '@duncit/shell';
+import { SIMULATOR_NAV } from './simulator-nav';
 
 /**
  * Per-app configuration. Single source of truth for the shared shell
@@ -20,22 +21,39 @@ export const appConfig = {
   loginImage:
     import.meta.env.VITE_LOGIN_IMAGE ||
     'https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg',
-  requiredRoles: parseEnvRoles(import.meta.env.VITE_REQUIRED_ROLES, ['TECH_MANAGER']),
+  requiredRoles: parseEnvRoles(import.meta.env.VITE_REQUIRED_ROLES, ['TECH_MANAGER', 'SIMULATOR_USER']),
   tokenKey: 'tech_token',
   colorModeKey: 'tech_color_mode',
   accent: { light: '#94a3b8', main: '#0ea5e9', hover: '#0284c7', active: '#0369a1' },
+  // Grouped by the job being done; pages keep the addresses they have always had.
+  // Telemetry, Error Boundaries, the GraphQL Monitor, SonarQube, E2E Tests and
+  // Stress Testing live in the Tests console (tests.duncit.com).
+  // Google Analytics is the Analytics console's, and MSG91 OTP Logs the
+  // Communications console's. Their keys stay in Environment Variables.
   nav: [
+    { label: 'Environment Variables', labelKey: 'shell.nav.environmentVariables', to: '/', icon: 'settings' },
     {
-      // Everything the platform runs on: the modules this console has always had,
-      // at the addresses they have always had.
-      label: 'Infrastructure', labelKey: 'techMobile.navInfrastructure',
-      icon: 'dns',
+      // The switches and ceilings that change how every Duncit surface behaves.
+      label: 'Platform Controls', labelKey: 'shell.nav.platformControls',
+      icon: 'tune',
       children: [
         { label: 'Maintenance', labelKey: 'shell.nav.maintenance', to: '/portal-modes', icon: 'construction' },
         { label: 'Feature Flags', labelKey: 'shell.nav.featureFlags', to: '/feature-flags', icon: 'flag' },
-        { label: 'Authentication', labelKey: 'shell.nav.authentication', to: '/authentication', icon: 'lock' },
-        // Telemetry, Error Boundaries, the GraphQL Monitor, SonarQube, E2E Tests and
-        // Stress Testing live in the Tests console (tests.duncit.com).
+        {
+          // Here rather than under Server: a ceiling is a platform-wide
+          // policy, and the systems it governs are the portals, the two apps and
+          // the websites — not the box any of it happens to run on.
+          label: 'Rate Limiting', labelKey: 'shell.nav.rateLimiting',
+          icon: 'speed',
+          children: [
+            // Systems first: which callers exist and what they spend is the thing
+            // you have to look at before a limit means anything.
+            { label: 'Systems', labelKey: 'shell.nav.systems', to: '/rate-limiting/systems', icon: 'dns' },
+            { label: 'Rules', labelKey: 'shell.nav.rules', to: '/rate-limiting/rules', icon: 'rule' },
+            { label: 'Blocked', labelKey: 'shell.nav.blocked', to: '/rate-limiting/blocked', icon: 'block' },
+            { label: 'Settings', labelKey: 'shell.nav.settings', to: '/rate-limiting/settings', icon: 'tune' },
+          ],
+        },
         {
           // The token behind every portal table's "GET API" button.
           label: 'Table API', labelKey: 'shell.nav.tableApi',
@@ -44,6 +62,13 @@ export const appConfig = {
             { label: 'Settings', labelKey: 'shell.nav.settings', to: '/table-api/settings', icon: 'tune' },
           ],
         },
+      ],
+    },
+    {
+      // What the platform runs on: the box, the data and the zone that points at them.
+      label: 'Infrastructure', labelKey: 'techMobile.navInfrastructure',
+      icon: 'dns',
+      children: [
         {
           label: 'Server', labelKey: 'shell.nav.server',
           icon: 'dns',
@@ -87,59 +112,36 @@ export const appConfig = {
             { label: 'Port Mapping', labelKey: 'shell.nav.portMapping', to: '/domain/port-mapping', icon: 'hub' },
           ],
         },
+      ],
+    },
+    {
+      // SSL: the certificates every host the zone points here
+      // answers HTTPS with. Cloudflare: where the zone moves when DNS leaves
+      // GoDaddy, and the nameserver switch that decides which of the two answers.
+      // Login verifications: what people answered on the Security Verification
+      // screen every console shows after sign-in. Verification requests: those
+      // who could not or would not share a location, waiting on a second reviewer.
+      label: 'Security', labelKey: 'shell.nav.security',
+      icon: 'shield',
+      children: [
+        { label: 'Authentication', labelKey: 'shell.nav.authentication', to: '/authentication', icon: 'lock' },
+        { label: 'SSL', labelKey: 'shell.nav.ssl', to: '/security/ssl', icon: 'lock' },
+        { label: 'Cloudflare', labelKey: 'shell.nav.cloudflare', to: '/security/cloudflare', icon: 'dns' },
         {
-          // Beside Domain. SSL: the certificates every host the zone points here
-          // answers HTTPS with. Cloudflare: where the zone moves when DNS leaves
-          // GoDaddy, and the nameserver switch that decides which of the two answers.
-          // Login verifications: what people answered on the Security Verification
-          // screen every console shows after sign-in. Verification requests: those
-          // who could not or would not share a location, waiting on a second reviewer.
-          label: 'Security', labelKey: 'shell.nav.security',
-          icon: 'shield',
-          children: [
-            { label: 'SSL', labelKey: 'shell.nav.ssl', to: '/security/ssl', icon: 'lock' },
-            { label: 'Cloudflare', labelKey: 'shell.nav.cloudflare', to: '/security/cloudflare', icon: 'dns' },
-            {
-              label: 'Login verifications', labelKey: 'shell.nav.loginVerifications',
-              to: '/security/login-verifications', icon: 'verified-user',
-            },
-            {
-              label: 'Verification requests', labelKey: 'shell.nav.verificationRequests',
-              to: '/security/verification-requests', icon: 'host-request',
-            },
-          ],
-        },
-        // Beside DNS Config: both decide something about every public website —
-        // one where its name points, the other where its traffic is reported.
-        { label: 'Google Analytics', labelKey: 'shell.nav.googleAnalytics', to: '/google-analytics', icon: 'analytics' },
-        {
-          // Beside Google Analytics: another outside service this console holds the
-          // keys for. Logs and Analytics are the Communications console's own
-          // pages, mounted here too; Settings is the MSG91 category of Environment
-          // Variables on a page of its own, so the keys sit beside what they read.
-          label: 'MSG91 OTP Logs', labelKey: 'shell.nav.msg91OtpLogs',
-          icon: 'phone',
-          children: [
-            { label: 'Logs', labelKey: 'shell.nav.logs', to: '/msg91-otp/logs', icon: 'article' },
-            { label: 'Analytics', labelKey: 'shell.nav.analytics', to: '/msg91-otp/analytics', icon: 'analytics' },
-            { label: 'MSG91 Settings', labelKey: 'shell.nav.msg91Settings', to: '/msg91-otp/settings', icon: 'tune' },
-          ],
+          label: 'Login verifications', labelKey: 'shell.nav.loginVerifications',
+          to: '/security/login-verifications', icon: 'verified-user',
         },
         {
-          // Beside Server rather than under it: a ceiling is a platform-wide
-          // policy, and the systems it governs are the portals, the two apps and
-          // the websites — not the box any of it happens to run on.
-          label: 'Rate Limiting', labelKey: 'shell.nav.rateLimiting',
-          icon: 'speed',
-          children: [
-            // Systems first: which callers exist and what they spend is the thing
-            // you have to look at before a limit means anything.
-            { label: 'Systems', labelKey: 'shell.nav.systems', to: '/rate-limiting/systems', icon: 'dns' },
-            { label: 'Rules', labelKey: 'shell.nav.rules', to: '/rate-limiting/rules', icon: 'rule' },
-            { label: 'Blocked', labelKey: 'shell.nav.blocked', to: '/rate-limiting/blocked', icon: 'block' },
-            { label: 'Settings', labelKey: 'shell.nav.settings', to: '/rate-limiting/settings', icon: 'tune' },
-          ],
+          label: 'Verification requests', labelKey: 'shell.nav.verificationRequests',
+          to: '/security/verification-requests', icon: 'host-request',
         },
+      ],
+    },
+    {
+      // Queues a PERSON filed and a person has to answer.
+      label: 'User Requests', labelKey: 'shell.nav.userRequests',
+      icon: 'support',
+      children: [
         // Kept apart from Telemetry (the Tests console's): those rows are written
         // by machines, these by people, and the triage is a different job.
         { label: 'Status Reports', labelKey: 'shell.nav.statusReports', to: '/status-reports', icon: 'sos' },
@@ -148,13 +150,18 @@ export const appConfig = {
         // it would read as a maintenance tool, which is exactly the wrong instinct
         // for the one screen here that destroys somebody's account for good.
         { label: 'Account Deletions', labelKey: 'shell.nav.accountDeletions', to: '/account-deletions', icon: 'personRemove' },
+      ],
+    },
+    {
+      label: 'Packages', labelKey: 'shell.nav.packages',
+      icon: 'inventory',
+      children: [
         { label: 'Package Documentation', labelKey: 'shell.nav.packageDocumentation', to: '/package-docs', icon: 'menuBook' },
         // Beside the docs, because both answer a question about the same manifests:
         // what a package exports, and how far behind what it depends on is.
         { label: 'Package Updates', labelKey: 'shell.nav.packageUpdates', to: '/package-updates', icon: 'inventory' },
       ],
     },
-    { label: 'Environment Variables', labelKey: 'shell.nav.environmentVariables', to: '/', icon: 'settings' },
     {
       // The two applications this repository builds. One entry each: builds,
       // testing, releases, listing and settings are tabs inside.
@@ -172,6 +179,22 @@ export const appConfig = {
           to: '/mobile-apps/duncit-crm', icon: 'shield', featured: true,
           caption: 'Organization only', captionKey: 'techMobile.audienceOrganization',
         },
+      ],
+    },
+    SIMULATOR_NAV,
+    {
+      // The self-hosted speech-to-text service, for every console and app.
+      label: 'Speech Intelligence', labelKey: 'speech.nav.title',
+      icon: 'hearing',
+      children: [
+        { label: 'Overview', labelKey: 'speech.nav.overview', to: '/speech', icon: 'dashboard' },
+        { label: 'Transcription Studio', labelKey: 'speech.nav.studio', to: '/speech/studio', icon: 'hearing' },
+        { label: 'Live Test', labelKey: 'speech.nav.live', to: '/speech/live', icon: 'speed' },
+        { label: 'Model Management', labelKey: 'speech.nav.models', to: '/speech/models', icon: 'widgets' },
+        { label: 'Job Queue', labelKey: 'speech.nav.jobs', to: '/speech/jobs', icon: 'article' },
+        { label: 'Provider Integrations', labelKey: 'speech.nav.integrations', to: '/speech/integrations', icon: 'hub' },
+        { label: 'Monitoring', labelKey: 'speech.nav.monitoring', to: '/speech/monitoring', icon: 'timeline' },
+        { label: 'Settings', labelKey: 'speech.nav.settings', to: '/speech/settings', icon: 'tune' },
       ],
     },
   ],

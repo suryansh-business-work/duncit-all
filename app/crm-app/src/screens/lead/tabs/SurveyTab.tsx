@@ -12,7 +12,12 @@ import { SurveyAnswers } from './SurveyAnswers';
 import { SurveyEntryRow } from './SurveyEntryRow';
 import { SurveyFill } from './SurveyFill';
 import { SurveyPicker } from './SurveyPicker';
-import { shareSurveyLink, useLeadSurvey, type LeadSurveyEntry } from './SurveyState';
+import {
+  copySurveyLink,
+  shareSurveyLink,
+  useLeadSurvey,
+  type LeadSurveyEntry,
+} from './SurveyState';
 import { TabAlert } from './TabAlert';
 import { isSurveyKind, type LeadTabProps, type SurveyKind } from './TabsBTypes';
 
@@ -31,7 +36,8 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
   });
   const [viewing, setViewing] = useState<LeadSurveyEntry | null>(null);
   const [deleting, setDeleting] = useState<LeadSurveyEntry | null>(null);
-  const [saved, setSaved] = useState(false);
+  /** What the last action did, until it is closed: the survey was saved, or its link was copied. */
+  const [done, setDone] = useState<string | null>(null);
 
   if (s.loading || s.loadError) {
     return <StateView loading={s.loading} error={s.loadError} onRetry={s.refetch} />;
@@ -40,10 +46,18 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
   const openFill = (entry?: LeadSurveyEntry) =>
     setFill((f) => ({ open: true, seed: entry?.answers, key: f.key + 1 }));
   const submit = async (answers: CrmSurveyAnswerInput[]) => {
-    setSaved(false);
+    setDone(null);
     if (!(await s.save(answers))) return;
     setFill((f) => ({ ...f, open: false }));
-    setSaved(true);
+    setDone(t('crm.leadSurvey.saved'));
+  };
+  const generateLink = async () => {
+    setDone(null);
+    if (await s.generateLink()) setDone(t('crm.leadSurvey.linkCopied'));
+  };
+  const copyLink = async (entry: LeadSurveyEntry) => {
+    setDone(null);
+    if (await copySurveyLink(entry.token ?? '')) setDone(t('crmApp.survey.linkCopied'));
   };
   const confirmDelete = async (entry: LeadSurveyEntry) => {
     setDeleting(null);
@@ -64,7 +78,7 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
           />
           <DuncitButton
             label={t('crm.leadSurvey.generateLink')}
-            onPress={() => fireAndForget(s.generateLink(), logs.crmApp, SCOPE, 'generateLink')}
+            onPress={() => fireAndForget(generateLink(), logs.crmApp, SCOPE, 'generateLink')}
             variant="outline"
             size="sm"
             disabled={s.busy}
@@ -77,9 +91,9 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
           {s.error}
         </TabAlert>
       ) : null}
-      {saved ? (
-        <TabAlert tone="success" onClose={() => setSaved(false)} testID="survey-saved">
-          {t('crm.leadSurvey.saved')}
+      {done ? (
+        <TabAlert tone="success" onClose={() => setDone(null)} testID="survey-saved">
+          {done}
         </TabAlert>
       ) : null}
       <SurveyPicker
@@ -116,6 +130,7 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
           entry={entry}
           busy={s.busy}
           onFill={openFill}
+          onCopy={(e) => fireAndForget(copyLink(e), logs.crmApp, SCOPE, 'copy')}
           onShare={(e) =>
             fireAndForget(shareSurveyLink(e.token ?? ''), logs.crmApp, SCOPE, 'share')
           }
@@ -146,7 +161,7 @@ function SurveyPanel({ kind, id }: Readonly<{ kind: SurveyKind; id: string }>) {
 /**
  * The lead's onboarding Survey — fill it here as a stepper, share a public
  * link, and see every generation and response logged (tap one to fill or
- * edit it). Venue and host leads: the kinds the API keeps surveys for.
+ * edit it). Venue, host and ecomm leads: the kinds the API keeps surveys for.
  */
 export function SurveyTab({ kind, id }: Readonly<LeadTabProps>) {
   if (!isSurveyKind(kind)) return null;

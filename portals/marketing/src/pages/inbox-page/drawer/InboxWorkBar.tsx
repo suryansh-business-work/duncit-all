@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
@@ -16,10 +17,12 @@ interface Props {
   onAssign: (userId: string | null) => Promise<boolean>;
   onPick: () => void;
   onStatus: (status: SocialInboxStatus) => Promise<boolean>;
+  /** More to do with it, after the status buttons (a comment's Delete). */
+  children?: ReactNode;
 }
 
 /** Who has the comment or conversation, and the ways to close it or put it back in the queue. */
-export default function InboxWorkBar({ item, userId, canPick, busy, onAssign, onPick, onStatus }: Readonly<Props>) {
+export default function InboxWorkBar({ item, userId, canPick, busy, onAssign, onPick, onStatus, children }: Readonly<Props>) {
   const { t } = useTranslation();
   const mine = userId !== null && item.assigned_user_id === userId;
   const open = item.status === 'OPEN';
@@ -41,7 +44,7 @@ export default function InboxWorkBar({ item, userId, canPick, busy, onAssign, on
           </DuncitButton>
         )}
       </Stack>
-      <Stack direction="row" spacing={1}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         {open ? (
           <>
             <DuncitButton size="small" variant="outlined" onClick={() => onStatus('DONE')} disabled={busy} data-testid="inbox-done">
@@ -56,6 +59,7 @@ export default function InboxWorkBar({ item, userId, canPick, busy, onAssign, on
             {t('marketing.inbox.reopen')}
           </DuncitButton>
         )}
+        {children}
       </Stack>
     </Stack>
   );

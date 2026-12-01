@@ -11,6 +11,7 @@ import {
   storedAudienceFilter,
 } from './audience.service';
 import { audienceMemberService, type MemberRef } from './audienceMember.service';
+import { AudienceContactModel } from './contactMap/audienceContact.model';
 import { crmAudienceService } from './crmAudience/crmAudience.service';
 import { AUDIENCE_MODES, type AudienceKind, type AudienceMode } from './crmAudience/crmAudience.types';
 import { cleanSearch, type DefinitionInput } from './crmAudience/crmAudience.validate';
@@ -509,6 +510,7 @@ export const audienceListService = {
     const deleted = await AudienceListModel.findByIdAndDelete(id);
     if (!deleted) throw notFound();
     await audienceMemberService.clear(deleted._id);
+    await AudienceContactModel.deleteMany({ list_id: deleted._id });
     return true;
   },
 };

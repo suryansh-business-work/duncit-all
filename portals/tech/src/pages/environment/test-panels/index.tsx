@@ -52,6 +52,7 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
     case 'SOCIAL_X':
     case 'SERPER':
     case 'ANTHROPIC':
+    case 'WHISPER':
       return <ConnectionTestPanel entry={entry} />;
     // Its own panel: the widget is four calls that wait on a person between
     // them, and the connection check above is only the first of them.
@@ -75,6 +76,9 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
     // Reads only: signing in proves the key, asking who it is proves the Drive API is on.
     case 'GOOGLE_DRIVE':
       return <ConnectionTestPanel entry={entry} description={t('tech.environment.googleDriveConnectionHint')} />;
+    // Reads only: the website list proves the Admin API and Viewer access, one live number the Data API.
+    case 'GOOGLE_ANALYTICS':
+      return <ConnectionTestPanel entry={entry} description={t('tech.environment.googleAnalyticsConnectionHint')} />;
     default:
       return null;
   }

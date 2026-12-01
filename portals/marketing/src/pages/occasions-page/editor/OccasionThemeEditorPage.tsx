@@ -16,13 +16,14 @@ import {
   type SaveOccasionThemeData,
 } from '../queries';
 import { useSetLiveMode } from '../live/useSetLiveMode';
+import { APP_OCCASIONS_PATH } from '../paths';
 import { OccasionThemeForm, toThemeInput, type OccasionThemeFormValues } from '../occasion-theme-form';
 
-const GALLERY = `/occasions?${TAB_PARAM}=themes`;
-const LIVE = `/occasions?${TAB_PARAM}=live`;
+const GALLERY = `${APP_OCCASIONS_PATH}?${TAB_PARAM}=themes`;
+const LIVE = `${APP_OCCASIONS_PATH}?${TAB_PARAM}=live`;
 
 /**
- * `/occasions/themes/new` designs a look; `/occasions/themes/:key` edits one.
+ * `/occasions/app/themes/new` designs a look; `/occasions/app/themes/:key` edits one.
  * "Save & apply now" asks first — it changes every member's app — then saves
  * and pins the look live.
  */
@@ -81,7 +82,7 @@ export default function OccasionThemeEditorPage() {
       <BackHeader
         backTo={GALLERY}
         backAriaLabel={t('marketing.occasions.editor.back')}
-        eyebrow={t('marketing.occasions.editor.eyebrow')}
+        eyebrow={t('shell.nav.appOccasions')}
         title={title}
         sx={{ mb: 2.5 }}
       />

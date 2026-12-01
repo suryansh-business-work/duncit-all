@@ -1,5 +1,10 @@
+import * as DocumentPicker from 'expo-document-picker';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
+import { readFileBase64 } from '@/features/leads-list/readFileBase64';
+import { announceBulkSend, announceLeadDeleted } from '@/features/wa-leads/leadEvents';
 import { useLeadsView } from '@/features/wa-leads/viewStore';
 import * as docs from '@/graphql/userLeads';
 import { CrmAppWaBroadcastsDocument } from '@/graphql/waBroadcasts';
@@ -11,6 +16,7 @@ import { UserLeadsScreen } from '../user-leads/UserLeadsScreen';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
+jest.mock('@/features/leads-list/readFileBase64', () => ({ readFileBase64: jest.fn() }));
 const mockNav = { navigate: jest.fn(), goBack: jest.fn(), setOptions: jest.fn() };
 let mockParams: Record<string, unknown> | undefined = {};
 let mockFocus: (() => void)[] = [];
@@ -32,6 +38,8 @@ const lead = (o: Record<string, unknown> = {}) => ({
   phone: '919811000001',
   name: 'Asha',
   push_name: 'asha_r',
+  imported_at: '2026-11-18T10:00:00.000Z',
+  country: 'IN',
   city: 'Pune',
   area: 'Baner',
   user_type: 'Parent',
@@ -45,8 +53,10 @@ const lead = (o: Record<string, unknown> = {}) => ({
   messages_sent: 2,
   messages_received: 1,
   group_messages: 5,
+  last_received_at: '2026-11-19T10:00:00.000Z',
   last_message_at: '2026-11-20T10:00:00.000Z',
   last_message_text: 'Sounds good',
+  source_communities: [{ jid: 'c1', name: 'Duncit Lucknow' }],
   source_groups: [
     { jid: 'g1', name: 'Runners', community_name: 'Duncit Lucknow' },
     { jid: 'g2', name: '' },
@@ -59,6 +69,8 @@ const QUIET = lead({
   phone: '919811000002',
   name: '',
   push_name: null,
+  imported_at: null,
+  country: null,
   city: null,
   area: null,
   user_type: null,
@@ -68,8 +80,10 @@ const QUIET = lead({
   number_status: 'UNKNOWN',
   is_duncit_user: false,
   do_not_campaign: true,
+  last_received_at: null,
   last_message_at: null,
   last_message_text: null,
+  source_communities: [],
   source_groups: [],
 });
 const LISTS = [
@@ -104,7 +118,12 @@ beforeEach(() => {
     [
       docs.CrmAppUserLeadStatsDocument,
       () => ({
-        waLeadStats: { total_leads: 1, total_communities: 2, total_groups: 3, total_contacts: 4 },
+        waLeadStats: {
+          total_leads: 125000,
+          total_communities: 2,
+          total_groups: 3,
+          total_contacts: 4,
+        },
       }),
     ],
     [docs.CrmAppUserLeadsDocument, () => ({ waUserLeads: { total: 30, items: [lead(), QUIET] } })],
@@ -130,13 +149,17 @@ describe('UserLeadsScreen — the leads', () => {
   it('shows the counts, the health and each lead with what is known about them', async () => {
     renderWithTheme(<UserLeadsScreen />);
     expect(await screen.findByTestId('kpi-communities')).toHaveProp('aria-label', 'Communities: 2');
+    expect(screen.getByTestId('kpi-leads')).toHaveProp('aria-label', 'Leads: 1,25,000');
     expect(await screen.findByText('Nothing is limiting sending right now.')).toBeOnTheScreen();
     await loaded();
     expect(screen.getByText('Asha')).toBeOnTheScreen();
     expect(screen.getByText('on WhatsApp: asha_r')).toBeOnTheScreen();
     expect(screen.getByText('+919811000001')).toBeOnTheScreen();
-    expect(screen.getByText('Baner · Pune · Parent')).toBeOnTheScreen();
+    expect(screen.getByText('Baner · Pune · IN · Parent')).toBeOnTheScreen();
     expect(screen.getByText('VIP, a, b, +1')).toBeOnTheScreen();
+    expect(screen.getByText('Community name: Duncit Lucknow')).toBeOnTheScreen();
+    expect(screen.getByText(/^Last reply on: .*2026/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Added on: .*2026/)).toBeOnTheScreen();
     expect(screen.getByText('Runners · Community: Duncit Lucknow, g2, +1')).toBeOnTheScreen();
     expect(screen.getByText('On WhatsApp')).toBeOnTheScreen();
     expect(screen.getAllByText('No name')).toHaveLength(2);
@@ -158,6 +181,178 @@ describe('UserLeadsScreen — the leads', () => {
     expect(screen.queryByText('Left out of campaigns')).toBeNull();
   });
 
+  it('marks the tags AI set, and not one the person set too', async () => {
+    const tagged = lead({ tags: ['Runner'], ai_tags: ['runner', 'parent'] });
+    answers.set(docs.CrmAppUserLeadsDocument, () => ({
+      waUserLeads: { total: 1, items: [tagged] },
+    }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    expect(screen.getByText('Runner, parent (Set by AI)')).toBeOnTheScreen();
+  });
+
+  it('sorts the list by the portal’s columns, newest first to start with', async () => {
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    expect(lastInput()).toMatchObject({ sort_by: 'imported_at', sort_dir: 'desc' });
+    expect(screen.getByTestId('user-leads-sort')).toHaveProp(
+      'aria-label',
+      'Sorted by Added on, descending',
+    );
+    await press('user-leads-sort');
+    // A tag is one of many on a lead: there is nothing to order by.
+    expect(screen.queryByTestId('user-leads-sort-sheet-tags')).toBeNull();
+    await press('user-leads-sort-sheet-city');
+    await waitFor(
+      () => expect(lastInput()).toMatchObject({ sort_by: 'city', sort_dir: 'asc', page: 1 }),
+      SLOW,
+    );
+  });
+
+  it('filters by the portal’s columns beside the advanced filter, and acts on exactly those leads', async () => {
+    answers.set(docs.CrmAppExportUserLeadsDocument, () => ({ waExportUserLeads: 'UEsDBA==' }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('user-leads-filters');
+    expect(screen.queryByTestId('user-leads-filter-last_message_text-value')).toBeNull();
+    await press('user-leads-filter-stage-REPLIED');
+    await press('user-leads-filter-number_status-ON_WHATSAPP');
+    fireEvent.changeText(screen.getByTestId('user-leads-filter-tags-value'), 'VIP');
+    await press('user-leads-filter-apply');
+    const filters = [
+      { field: 'stage', op: 'in', values: ['REPLIED'] },
+      { field: 'tags', op: 'contains', value: 'VIP' },
+      { field: 'number_status', op: 'in', values: ['ON_WHATSAPP'] },
+    ];
+    await waitFor(() => expect(lastInput()).toMatchObject({ filters, page: 1 }), SLOW);
+    expect(screen.getByTestId('user-leads-active-stage')).toHaveTextContent(/^Stage: Replied/);
+    await press('wa-leads-bar-all');
+    await press('wa-leads-bar-send');
+    expect(mockNav.navigate).toHaveBeenLastCalledWith('WaBulkSend', {
+      selection: {
+        all_matching: true,
+        query: { search: null, filters, advanced: null, list_id: null },
+      },
+      count: 30,
+    });
+    await press('user-leads-export');
+    expect(callsTo(docs.CrmAppExportUserLeadsDocument)[0]?.[1].query).toMatchObject({ filters });
+    await press('user-leads-active-clear');
+    expect(screen.getByTestId('wa-leads-bar-status')).toHaveTextContent(
+      'Tick leads to act on them',
+    );
+  });
+
+  it('imports leads from a file and says how many were new', async () => {
+    (DocumentPicker.getDocumentAsync as jest.Mock).mockResolvedValueOnce({
+      canceled: false,
+      assets: [{ uri: 'file:///leads.xlsx', name: 'leads.xlsx' }],
+    });
+    (readFileBase64 as jest.Mock).mockResolvedValue('UEsDBA==');
+    answers.set(docs.CrmAppImportUserLeadsDocument, () => ({
+      waImportUserLeads: { imported: 4, duplicates: 1, skipped: 2 },
+    }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    const reads = callsTo(docs.CrmAppUserLeadsDocument).length;
+    const stats = callsTo(docs.CrmAppUserLeadStatsDocument).length;
+    await press('user-leads-import');
+    expect(readFileBase64).toHaveBeenCalledWith('file:///leads.xlsx');
+    expect(callsTo(docs.CrmAppImportUserLeadsDocument)[0]?.[1]).toEqual({
+      file_base64: 'UEsDBA==',
+    });
+    expect(await screen.findByTestId('user-leads-imported')).toHaveTextContent(
+      /Imported 4 new, 1 already there, 2 with no valid number\./,
+    );
+    expect(callsTo(docs.CrmAppUserLeadsDocument)).toHaveLength(reads + 1);
+    expect(callsTo(docs.CrmAppUserLeadStatsDocument)).toHaveLength(stats + 1);
+  });
+
+  it('says why a file could not be imported, and nothing when the person backs out', async () => {
+    (DocumentPicker.getDocumentAsync as jest.Mock)
+      .mockResolvedValueOnce({ canceled: true, assets: null })
+      .mockResolvedValueOnce({ canceled: false, assets: [{ uri: 'file:///x.csv' }] })
+      .mockResolvedValueOnce({ canceled: false, assets: [{ uri: 'file:///x.csv' }] });
+    (readFileBase64 as jest.Mock).mockResolvedValue('x');
+    answers.set(docs.CrmAppImportUserLeadsDocument, () => {
+      throw new Error('The file has no phone column');
+    });
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('user-leads-import');
+    expect(callsTo(docs.CrmAppImportUserLeadsDocument)).toHaveLength(0);
+    expect(screen.queryByTestId('user-leads-file-error')).toBeNull();
+    await press('user-leads-import');
+    expect(await screen.findByTestId('user-leads-file-error')).toHaveTextContent(
+      /The file has no phone column/,
+    );
+    await press('user-leads-file-error-close');
+    expect(screen.queryByTestId('user-leads-file-error')).toBeNull();
+    // A failure that brings no words of its own.
+    (readFileBase64 as jest.Mock).mockRejectedValue(new Error(''));
+    await press('user-leads-import');
+    expect(await screen.findByTestId('user-leads-file-error')).toHaveTextContent(
+      /The file could not be imported\./,
+    );
+  });
+
+  it('shares an Excel of everything the view matches', async () => {
+    answers.set(docs.CrmAppExportUserLeadsDocument, () => ({ waExportUserLeads: 'UEsDBA==' }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('wa-quick-never');
+    expect(screen.getByText('Export 30')).toBeOnTheScreen();
+    await press('user-leads-export');
+    expect(callsTo(docs.CrmAppExportUserLeadsDocument)[0]?.[1]).toEqual({
+      query: {
+        search: null,
+        filters: [],
+        advanced: {
+          match: 'ALL',
+          rules: [{ field: 'last_sent_at', op: 'is_empty' }],
+          groups: [],
+        },
+        list_id: null,
+      },
+    });
+    expect(FileSystem.writeAsStringAsync).toHaveBeenCalledWith(
+      'file:///cache/whatsapp-leads.xlsx',
+      'UEsDBA==',
+      { encoding: 'base64' },
+    );
+    expect(Sharing.shareAsync).toHaveBeenCalled();
+  });
+
+  it('says so when the phone cannot share the export, or it could not be read', async () => {
+    (Sharing.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
+    answers.set(docs.CrmAppExportUserLeadsDocument, () => ({ waExportUserLeads: 'UEsDBA==' }));
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('user-leads-export');
+    expect(await screen.findByTestId('user-leads-file-error')).toHaveTextContent(
+      /This phone cannot share files\./,
+    );
+    answers.set(docs.CrmAppExportUserLeadsDocument, () => {
+      throw new Error('Not allowed');
+    });
+    await press('user-leads-export');
+    expect(await screen.findByText('Not allowed')).toBeOnTheScreen();
+  });
+
+  it('downloads the leads it has read, with the portal’s columns', async () => {
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('user-leads-tools-open');
+    expect(screen.queryByTestId('user-leads-tools-delete-all')).toBeNull();
+    await press('user-leads-tools-download-loaded-csv');
+    const [uri, text] = (FileSystem.writeAsStringAsync as jest.Mock).mock.calls[0] as string[];
+    expect(uri).toBe('file:///cache/crm-user-leads-loaded.csv');
+    const [header, asha, quiet] = (text ?? '').split('\r\n');
+    expect(header).toContain('Name,Phone,Stage,City,Area,Country,User type,Tags');
+    expect(asha).toMatch(/^Asha,'\+919811000001,Replied,Pune,Baner,IN,Parent,"VIP, a, b, runner"/);
+    expect(quiet).toMatch(/^—,'\+919811000002,New,—,—,—,—,,,,No,Yes,Not checked/);
+  });
+
   it('searches, narrows with the chips, and reads the next page', async () => {
     renderWithTheme(<UserLeadsScreen />);
     await loaded();
@@ -169,6 +364,7 @@ describe('UserLeadsScreen — the leads', () => {
       () =>
         expect(lastInput()).toEqual({
           search: 'asha',
+          filters: [],
           advanced: {
             match: 'ALL',
             rules: [
@@ -178,6 +374,8 @@ describe('UserLeadsScreen — the leads', () => {
             groups: [],
           },
           list_id: null,
+          sort_by: 'imported_at',
+          sort_dir: 'desc',
           page: 1,
           page_size: 25,
         }),
@@ -220,14 +418,16 @@ describe('UserLeadsScreen — the leads', () => {
     expect(await loaded()).toBeOnTheScreen();
   });
 
-  it('shows the bulk sends in their own section, without the lead counts', async () => {
+  it('shows the bulk sends in their own section, the counts above every section', async () => {
     answers.set(CrmAppWaBroadcastsDocument, () => ({ waBroadcasts: { total: 0, items: [] } }));
     renderWithTheme(<UserLeadsScreen />);
     expect(await screen.findByTestId('kpi-communities')).toBeOnTheScreen();
     await press('user-leads-tab-broadcasts');
     expect(await screen.findByText('No bulk sends yet.', {}, SLOW)).toBeOnTheScreen();
-    expect(screen.queryByTestId('kpi-communities')).toBeNull();
+    expect(screen.getByTestId('kpi-communities')).toBeOnTheScreen();
     expect(screen.queryByTestId('user-leads-list')).toBeNull();
+    await press('user-leads-tab-lists');
+    expect(screen.getByTestId('kpi-communities')).toBeOnTheScreen();
   });
 });
 
@@ -247,7 +447,10 @@ describe('UserLeadsScreen — many leads at once', () => {
     await press('wa-leads-bar-all');
     await press('wa-leads-bar-send');
     expect(mockNav.navigate).toHaveBeenLastCalledWith('WaBulkSend', {
-      selection: { all_matching: true, query: { search: null, advanced: null, list_id: null } },
+      selection: {
+        all_matching: true,
+        query: { search: null, filters: [], advanced: null, list_id: null },
+      },
       count: 30,
     });
   });
@@ -261,6 +464,60 @@ describe('UserLeadsScreen — many leads at once', () => {
     expect(screen.getByTestId('wa-leads-bar-status')).toHaveTextContent(
       'Tick leads to act on them',
     );
+  });
+
+  it('starts the choice over once a bulk send took it', async () => {
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    await press('user-lead-row-u1-tick');
+    act(() => announceBulkSend());
+    expect(screen.getByTestId('user-lead-row-u1-tick')).not.toBeChecked();
+    expect(screen.getByTestId('wa-leads-bar-status')).toHaveTextContent(
+      'Tick leads to act on them',
+    );
+  });
+
+  it('says that a lead was deleted from its own page', async () => {
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    expect(screen.queryByTestId('wa-leads-status')).toBeNull();
+    act(() => announceLeadDeleted());
+    expect(screen.getByTestId('wa-leads-status')).toHaveTextContent(/Deleted 1 lead\./);
+  });
+
+  it('counts rows in the order the list shows, and starts over in another one', async () => {
+    renderWithTheme(<UserLeadsScreen />);
+    await loaded();
+    const pickRows = async () => {
+      await press('wa-leads-bar-rows');
+      fireEvent.changeText(screen.getByTestId('wa-row-from'), '3');
+      fireEvent.changeText(screen.getByTestId('wa-row-to'), '5');
+      await press('wa-row-apply');
+      expect(await screen.findByTestId('wa-leads-bar-status')).toHaveTextContent(/3 to 5|3–5/);
+    };
+    await pickRows();
+    await press('user-leads-sort');
+    await press('user-leads-sort-sheet-name');
+    expect(screen.getByTestId('wa-leads-bar-status')).toHaveTextContent(
+      'Tick leads to act on them',
+    );
+    await pickRows();
+    await press('wa-leads-bar-send');
+    expect(mockNav.navigate).toHaveBeenLastCalledWith('WaBulkSend', {
+      selection: {
+        query: {
+          search: null,
+          filters: [],
+          advanced: null,
+          list_id: null,
+          sort_by: 'name',
+          sort_dir: 'asc',
+        },
+        row_from: 3,
+        row_to: 5,
+      },
+      count: 3,
+    });
   });
 
   it('changes the same things on every ticked lead', async () => {

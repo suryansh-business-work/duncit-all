@@ -58,6 +58,8 @@ exports:
   - 'makeProfileBioSchema'
   - 'PROFILE_BIO_MAX_LENGTH'
   - 'makeProfileNameSchemas'
+  - 'makeProfileDetailsSchema'
+  - 'makeCrmAppChannelsSchema'
   - 'makeProfileLinksSchema'
   - 'cleanProfileLinks'
   - 'PROFILE_NAME_MAX_LENGTH'
@@ -728,6 +730,7 @@ directly.
 | `makeTwoFactorCodeSchema` | authenticator-app code | `OTP_6`; with `{ allowRecovery: true }` also an 8-character recovery code (`ABCD-EFGH`, dash/spaces/case ignored). Setup passes `false` — only the app can prove the scan. Portals' Profile > Security and the console sign-in's second step |
 | `makeProfileBioSchema` | a profile's bio | trimmed, ≤ `PROFILE_BIO_MAX_LENGTH` (500, the server's `updateMyProfile` ceiling) — mWeb Edit profile, mWeb /profile, native Edit profile and the portals' `/profile`; the hint reads the same constant |
 | `makeProfileNameSchemas` | first + last name | spread into an object: first required, both ≤ `PROFILE_NAME_MAX_LENGTH` (60) and the PERSON_NAME shape signup runs — mWeb Edit profile and the portals' `/profile` |
+| `makeProfileDetailsSchema` | the whole profile edit form | the names, bio and links above plus the photo (an uploaded URL, or `''`) — the portals' `/profile` and the Duncit CRM app's Profile screen. `profileDetailsDefaults(user, details)` fills it and `buildProfileDetailsInput(values)` makes the `updateMyProfile` input |
 | `makeProfileLinksSchema` | profile links / social accounts | ≤ `PROFILE_LINKS_MAX` (5) rows of label (≤ 40) + URL; a fully blank row passes, a half-filled one does not. Save through `cleanProfileLinks`, which drops the blank rows |
 | `makeContactValueSchema` | email/phone/WhatsApp change | built PER CHANNEL — see below |
 | `makeContactOtpSchema` | the code proving it | six digits, nothing else |
@@ -759,7 +762,7 @@ directly.
 | `makeGigJobSchema` | a Gig Jobs post (host, venue owner or brand owner) | poster role, category, 1–10 roles, a 3–120 character title, optional date, a city picked from the admin Location list (`location_id`, plus an optional area as `locality`), whole-rupee budget or blank, 1–100 openings, and the contact freelancers receive (phone through `PHONE_INTL_PLUS`, optional email through `EMAIL`). Bounds are `GIG_LIMITS`, the server's own — mWeb, Partners and native all use it |
 | `makeFreelancerProfileSchema` | the Earn with Duncit freelancer profile | name, 1–5 categories, 1–15 skills, a city picked from the admin Location list (`location_id` + optional `locality`), optional bio, an http(s) portfolio link or blank, whole years of experience, contact, availability |
 | `makeGigInterestSchema` | "I'm interested" on a gig | an optional note of at most 500 characters (`gigInterestDefaults`) |
-| `pricingInclusionSchema` | the venue-offer pricing switches (Finance's defaults, a venue's own, a host's own — web and native) | each switch a `{ follow, included }` pair of booleans; unknown keys dropped — see below |
+| `pricingInclusionSchema` | the venue-offer pricing switches (Finance's defaults, a venue's own, a host's own) | each switch a `{ follow, included }` pair of booleans; unknown keys dropped — see below |
 | `makeForceMarkSchema` | a Club Admin marking attendance by name | the names they were read for a multi-seat booking — see below |
 | `makeGiftCardPurchaseSchema` | buying gift cards (mWeb and native Gift Cards > Buy — the one default design) | judged against the live policy from `giftCardStorefront` (`GiftCardPurchasePolicy`): an amount within the configured minimum and maximum, a quantity from 1 to the per-order maximum (`maxQuantityFor` — a printed order is also capped by the stock left), printed delivery only while `canOrderPhysical`, a valid email for a digital gift, and a message of at most 300 characters. `giftCardPurchaseDefaults` starts on the first preset inside the bounds; `giftCardPurchaseTotals` is the server's arithmetic (cards × amount, plus the delivery fee once on a printed order); `giftCardPurchaseRecipient` is who the card names — no inbox for a printed card, nobody for a card kept for yourself |
 | `makePhysicalGiftCardSchema` | redeeming a printed gift card (mWeb and native Redeem screen, "Physical card") | the 9-digit card number and the 16-digit scratch-panel passcode, judged by `isPhysicalGiftCardNumber` / `isPhysicalGiftCardPasscode` from `@duncit/regex` (digits only — dashes and spaces ignored); a blank box asks for the value, any other wrong shape says so, one line per box. The boxes store through `formatPhysicalGiftCardNumber` (digits, at most 9) and `formatPhysicalGiftCardPasscode` (digits, at most 16, grouped `XXXX-XXXX-XXXX-XXXX` as the card prints them); `buildPhysicalGiftCardInput` is the `redeemPhysicalGiftCard` variables (digits only); `physicalGiftCardErrorKey(extensions.reason)` names each refusal (`INVALID_FORMAT`, `MISMATCH`, `LOCKED`, `VOID`, `OTHER_ACCOUNT`, `ALREADY_REDEEMED`, `EXPIRED`) with its own `mweb.giftCards.physicalError*` key, and anything else with `mweb.giftCards.redeemError` |
@@ -1172,8 +1175,7 @@ makePodRequestOverrideSchema(t).safeParse({ limit: '' });   // { success: true, 
 
 `pricingInclusionSchema` is the one rule set for every form that edits whether a venue offer's
 price includes the venue's GST and Duncit's commission: Finance's defaults (Default Deductions), a
-venue's own (its owner, the Venues console) and a host's own (the host, the Hosts console), on
-the web and in the native app. Each switch is a position (`included`) and whether it follows the
+venue's own (the Venues console) and a host's own (the Hosts console). Each switch is a position (`included`) and whether it follows the
 level above (`follow`) — two booleans, nothing a person can type wrong, so the schema guards the
 shape a caller sends and drops any key it does not know. `@duncit/utils`
 `pricingInclusionFormValues` builds the values from what a level stores and
@@ -1276,13 +1278,37 @@ schema.parse({ ...askDuncitHandoverDefaults, summary: 'Refund for a cancelled po
 // { team: 'SUPPORT', summary: 'Refund for a cancelled pod' }
 ```
 
+### Asking for more AI usage — `makeAiLimitRequestSchema`
+
+The "Request more usage" form on mWeb, the native app, the CRM app and every portal: how many USD more
+(0.01 to 100,000) and what for (10 to 500 characters), the bounds the server enforces
+(`AI_REQUEST_BOUNDS` of `@duncit/utils`). `toAiLimitRequestInput` gives the mutation's input.
+
+```ts
+import { makeAiLimitRequestSchema, toAiLimitRequestInput } from '@duncit/forms/schemas';
+
+const values = makeAiLimitRequestSchema(t).parse({ amount: '10', reason: ' Writing the December campaign ' });
+toAiLimitRequestInput(values); // { amount_usd: 10, reason: 'Writing the December campaign' }
+```
+
+Two MUI components put it on screen; each takes the app's own `t`, clock and request:
+
+| Component | What it is |
+| --- | --- |
+| `AiLimitHost` | The "AI usage limit reached" dialog, mounted once per app. Opens on `raiseAiLimit`, keeps the first notice, shows what was used, when it starts again, the request form, and the way to the person's own usage (`onSeeUsage`, left out on that page). |
+| `AiUsageSection` | A person's own AI usage with its loading and error states: the meter, the facts, what it went on and from where, earlier requests and the request form. |
+
+`AiLimitDialog`, `AiUsagePanel` and `AiUsageRequestDialog` are the parts, for a page that holds its own state.
+`useMyAiUsage` and `useRequestAiUsage` of `@duncit/user-context` are the data behind both.
+
 ### CRM lead forms — `crm-leads`
 
 The CRM portal's lead forms (`portals/crm/src/forms/*-lead`) and the Duncit CRM Android app's lead
 editor (`app/crm-app/src/forms/lead`) validate with the same rules, so a lead the phone saves is one
 the portal would accept, with the same sentences. One factory per kind:
 `makeVenueLeadSchema`, `makeHostLeadSchema`, `makeEcommLeadSchema`, `makeCreatorLeadSchema`,
-`makeCommunityLeadSchema`. They share the field rules `contactsSchemaFor(t)` (every contact row
+`makeCommunityLeadSchema`.
+They share the field rules `contactsSchemaFor(t)` (every contact row
 optional; a phone, by its last ten digits, or an email repeated on the same lead is refused with
 `crm.duplicates.phoneRepeated` / `crm.duplicates.emailRepeated`), `numeric`, `phone`, `urlish`,
 `serviceOfferedSchema` and `socialLinksSchema` / `withSocialLinks` (at most `SOCIAL_LINK_MAX` (20)
@@ -1326,6 +1352,16 @@ CRM › AI Call Prompts › Static Content, in the CRM portal and the Duncit CRM
 `makeCallPromptSchema(t)` with `CALL_PROMPT_LIMITS` (name 2–80, description up to 200, context
 10–5000 characters, all trimmed; a language is required) and `CALL_PROMPT_LANGUAGES` (`auto` first, then
 the Indian languages the AI agent speaks, each with its label key). Messages are `crm.callPrompts.*`.
+
+Placing an AI Call uses `makeAiCallSchema(t)` and `aiCallDefaults`: a Static Content prompt is required
+(`crm.aiCall.promptRequired`), the voice is optional (`''` is the Tech portal's default; the list is
+`CRM_AI_CALL_VOICES` of `@duncit/utils`).
+
+```ts
+import { aiCallDefaults, makeAiCallSchema } from '@duncit/forms/schemas';
+
+makeAiCallSchema(t).parse({ ...aiCallDefaults, prompt_id: 'p1' }); // { prompt_id: 'p1', voice: '' }
+```
 
 ### CRM lead pages — `nearby-leads`, `lead-evidence`
 
@@ -1375,11 +1411,17 @@ the shared email rule) and `makeEmailAiRequestSchema(t)` for the AI writer. `ema
 `emailThemeToValues`. `email-prompt`: `makeEmailPromptSchema(t)` with `EMAIL_PROMPT_MAX` and the
 placeholders a prompt may use.
 
-### WhatsApp gateway — `wa-gateway`
+### CRM app build channels — `crm-app-channels`
 
-CRM › Tools › WhatsApp Lead Generator, step 1 in the portal and the app: `makeWaGatewaySchema(t, hasKey)`
-asks for the gateway URL and an API key up to `WA_API_KEY_MAX` characters (the key may stay blank when
-one is already saved, `hasKey`).
+CRM Mobile App › Settings in the CRM portal and the Duncit CRM app: `makeCrmAppChannelsSchema(t, channelIds)`
+takes a Slack channel the Duncit bot can see for production and for staging builds, or none (the server then
+falls back). `toCrmAppChannelsForm(settings)` opens the form on the stored ones.
+
+### Linking WhatsApp with a number — `wa-pairing`
+
+CRM › Tools › WhatsApp Lead Generator, in the portal and the app: `makeWaPairingSchema(t)` takes the number
+of the phone to link, with its country code, and gives back its digits. Spaces, dashes, brackets and the
+leading + are optional.
 
 ### WhatsApp leads — `wa-leads`
 

@@ -34,7 +34,8 @@ const { target, t = siteT } = Astro.props;
     position: fixed;
     z-index: 40;
     right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    /* Above a campaign's bottom bar or the privacy notice, when one is there. */
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + var(--wx-bottom-base, 0px));
     display: flex;
     align-items: center;
     gap: 0.25rem;

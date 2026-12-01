@@ -220,6 +220,7 @@ export async function legalAnalytics(window: AnalyticsWindow): Promise<EntityAna
         [
           { key: 'leg_accepted_at_signup', values: splitPeriod(acceptances, window, (row) => row.signup).series },
           { key: 'leg_accepted_in_account', values: splitPeriod(acceptances, window, (row) => row.account).series },
+          { key: 'leg_accepted_by_brands', values: splitPeriod(acceptances, window, (row) => row.brand).series },
         ],
         'COUNT',
         ACCEPTANCE_LOG

@@ -3,6 +3,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as editorDocs from '@/graphql/leadEditor';
 import * as docs from '@/graphql/leadLists';
 import { CrmAppLeadSearchDocument } from '@/graphql/leads';
+import { CrmAppContactEmailStatusesDocument } from '@/graphql/leadTabs';
 import { gqlRequest } from '@/services/graphql.client';
 import { pressHeaderRight, renderWithTheme } from '@/test-utils';
 import { LeadListScreen } from '../leads/LeadListScreen';
@@ -55,6 +56,7 @@ const ROW = {
     classification_label: 'Warm',
     tone: 'warning',
     qualification: 'QUALIFIED',
+    verification: 'IN_PROGRESS',
   },
   matched_user: { platforms_used: ['WEB', 'ANDROID'], last_activity_at: null },
 };
@@ -68,6 +70,7 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
     if (doc === docs.CrmAppCreatorLeadsTableDocument)
       return { creatorLeadsTable: { total: 0, unplaced: null, rows: [] } };
     if (doc === docs.CrmAppDeleteVenueLeadDocument) return { deleteVenueLead: true };
+    if (doc === CrmAppContactEmailStatusesDocument) return { crmEmailStatuses: [] };
     if (doc === editorDocs.CrmAppLeadOptionsDocument)
       return {
         crmLeadConfig: {
@@ -115,7 +118,8 @@ describe('LeadListScreen', () => {
     expect(screen.getByTestId('lead-duplicate-chip')).toHaveTextContent('Duplicate');
     expect(screen.getByText('72 · Warm')).toBeOnTheScreen();
     expect(screen.getByText('Qualified')).toBeOnTheScreen();
-    expect(screen.getByText('Pune · hello@smash.example')).toBeOnTheScreen();
+    expect(screen.getByText('hello@smash.example')).toBeOnTheScreen();
+    expect(screen.getByText('Pune')).toBeOnTheScreen();
     expect(screen.getByText(/^Assigned To: Asha · Follow-up: /)).toBeOnTheScreen();
     expect(
       screen.getByText('Devices: Android, Web · Last activity: Not recorded yet'),
@@ -286,8 +290,7 @@ describe('LeadListScreen', () => {
     expect(await screen.findByText('Smash Arena', {}, WAIT)).toBeOnTheScreen();
     expect(screen.queryByTestId('lead-duplicate-chip')).toBeNull();
     expect(screen.getByText('Not scored yet')).toBeOnTheScreen();
-    // No Duncit account: the card stays quiet instead of saying so.
-    expect(screen.queryByText(/Not on Duncit/)).toBeNull();
+    expect(screen.getByText('Not on Duncit')).toBeOnTheScreen();
   });
 });
 

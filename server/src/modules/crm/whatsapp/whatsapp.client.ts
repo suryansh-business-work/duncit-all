@@ -13,6 +13,8 @@ export interface GatewaySession {
   name?: string;
   status?: string;
   phone?: string | null;
+  /** The WhatsApp profile name. */
+  pushName?: string | null;
   lastError?: string | null;
   restriction?: { kind?: string; code?: string } | null;
   /** Whether a gateway node runs an engine for the session right now. */
@@ -23,6 +25,11 @@ export interface GatewaySession {
 export interface GatewayQr {
   qrCode?: string | null;
   status?: string;
+}
+
+/** `POST /sessions/:id/pairing-code` — the code to type on the phone instead of scanning the QR. */
+export interface GatewayPairingCode {
+  pairingCode?: string | null;
 }
 
 /** `POST /auth/api-keys` — the plaintext key is returned once, as `apiKey`. */
@@ -98,8 +105,11 @@ export interface WaClient {
   getSession(id: string): Promise<GatewaySession | null>;
   startSession(id: string): Promise<unknown>;
   stopSession(id: string): Promise<unknown>;
+  /** Unlink the account: the phone stops listing this device and a fresh QR is needed. */
+  logoutSession(id: string): Promise<unknown>;
   deleteSession(id: string): Promise<unknown>;
   getQr(id: string): Promise<GatewayQr | null>;
+  requestPairingCode(id: string, phone: string): Promise<GatewayPairingCode | null>;
   listGroups(id: string): Promise<unknown[]>;
   getGroup(id: string, groupId: string): Promise<GatewayGroupDetail | null>;
   listContacts(id: string): Promise<unknown[]>;
@@ -223,7 +233,7 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
   /** Parsed JSON body; the gateway's response shapes are documented by the interfaces above. */
   async function req<T = unknown>(method: Method, path: string, body?: unknown): Promise<T | null> {
     if (!effective || keys.length === 0) {
-      throw new Error('WhatsApp gateway is not configured. Set the base URL and API key first.');
+      throw new Error('The WhatsApp gateway is not set up on this server. Ask the Tech team to check OpenWA.');
     }
     const res = await sendThrottled(method, path, body, MAX_THROTTLE_RETRIES);
     if (!res.ok) throw await refusal(method, path, res);
@@ -263,8 +273,10 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
     getSession: (id) => req<GatewaySession>('GET', `/sessions/${id}`),
     startSession: (id) => req('POST', `/sessions/${id}/start`),
     stopSession: (id) => req('POST', `/sessions/${id}/stop`),
+    logoutSession: (id) => req('POST', `/sessions/${id}/logout`),
     deleteSession: (id) => req('DELETE', `/sessions/${id}`),
     getQr: (id) => req<GatewayQr>('GET', `/sessions/${id}/qr`),
+    requestPairingCode: (id, phone) => req<GatewayPairingCode>('POST', `/sessions/${id}/pairing-code`, { phoneNumber: phone }),
     listGroups: (id) => listAll(`/sessions/${id}/groups`),
     getGroup: (id, groupId) => req<GatewayGroupDetail>('GET', `/sessions/${id}/groups/${groupId}`),
     listContacts: (id) => listAll(`/sessions/${id}/contacts`),
@@ -318,6 +330,10 @@ const PENDING_STATES = new Set([
   'AUTHENTICATING',
 ]);
 const ERROR_STATES = new Set(['FAILED', 'ERROR', 'ACTION_REQUIRED']);
+const QR_STATES = new Set(['QR_READY', 'SCAN_QR_CODE']);
+
+/** True when the session waits for somebody to scan its QR. */
+export const waitsForQr = (raw: string | null | undefined): boolean => QR_STATES.has(String(raw || '').toUpperCase());
 
 /**
  * Map an OpenWA session status to our coarse WaStatus. `engineLoaded: false`

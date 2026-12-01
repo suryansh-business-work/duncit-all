@@ -147,7 +147,7 @@ export const VENUE_PRICING_BUNDLE: NestedCatalogue = {
       failed: "We couldn't price this booking. Please try again.",
       feeNote: "You receive exactly your price (plus GST if you charge it). Duncit's fee is added on top and paid from the host's share.",
       feeNoteIncluded:
-        'The host pays the price shown. What is listed under “Already in the total” comes out of it, and you receive the rest. Change this under Venue offer pricing on Fees & Minimum Spend.',
+        'The host pays the price shown. What is listed under “Already in the total” comes out of it, and you receive the rest.',
     },
     breakdown: {
       basePerPax: '{pax} guests × {rate}',

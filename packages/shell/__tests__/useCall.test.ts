@@ -1102,4 +1102,25 @@ describe('useCall', () => {
       expect(videoSender?.replaceTrack).toHaveBeenLastCalledWith(null);
     });
   });
+
+  it('learns which row its call was written to when the other end hung up', async () => {
+    const { result, socket } = mount();
+    await act(async () => {
+      await result.current.call(PEER, 'AUDIO');
+    });
+    await act(async () => socket?.receive('call_answer', { from: PEER, sdp: { type: 'answer', sdp: 'v=0' } }));
+    act(() => socket?.receive('call_end', { from: PEER }));
+    act(() => socket?.receive('call_saved', { from: 'u-stranger', call_id: 'not-mine', outcome: 'ANSWERED' }));
+    act(() => socket?.receive('call_saved', { from: PEER, call_id: 'never-answered', outcome: 'DECLINED' }));
+    expect(result.current.lastCallId).toBeNull();
+
+    act(() => socket?.receive('call_saved', { from: PEER, call_id: 'row-1', outcome: 'ANSWERED' }));
+    expect(result.current.lastCallId).toBe('row-1');
+
+    // The next call starts without it, so nothing of this one can land there.
+    await act(async () => {
+      await result.current.call(PEER, 'AUDIO');
+    });
+    expect(result.current.lastCallId).toBeNull();
+  });
 });

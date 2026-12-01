@@ -8,6 +8,7 @@ import type { OccasionTheme } from '@duncit/gql-types';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { colorWithAlpha } from '@duncit/utils';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
+import { appThemePath } from '../paths';
 import { previewPalette, type PreviewMode } from '../preview/palette';
 import PaletteSwatches from '../preview/PaletteSwatches';
 import PhonePreview from '../preview/PhonePreview';
@@ -35,7 +36,7 @@ export default function ThemeCard({ look, live, mode, onPreview, onApply, ...men
   const { formatDate } = useDateFormat();
   const { palette } = previewPalette(look, mode);
   const dates = look.starts_at && look.ends_at ? { from: formatDate(look.starts_at), to: formatDate(look.ends_at) } : null;
-  const editTo = `/occasions/themes/${encodeURIComponent(look.key)}`;
+  const editTo = appThemePath(look.key);
   const previewLabel = t('marketing.occasions.card.preview', { vars: { name: look.name } });
   const editLabel = t('marketing.occasions.card.edit', { vars: { name: look.name } });
 

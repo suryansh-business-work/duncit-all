@@ -64,6 +64,16 @@ describe('a tried-out message', () => {
     expect(await followCode(own.value, visitorFacts({ userAgent: 'Mozilla/5.0 Chrome/130' }))).toBe('https://duncit.com/pods');
   });
 
+  it('shows what its fallbacks say, filed under the number as a campaign files somebody with no name', async () => {
+    expect(await sendWhatsappTest(input({ template_params: ['Hi {{first_name|there}}', '{{record_name|friend}} in {{area}}'], as_unnamed: true }))).toBe(true);
+    expect(sent()).toMatchObject({ user_name: '919876500001', template_params: ['Hi there', 'friend in Baner'] });
+  });
+
+  it('cannot show a fallback that is not there', async () => {
+    await expect(sendWhatsappTest(input({ as_unnamed: true }))).rejects.toMatchObject(bad('No value for {{first_name}}. Give it a fallback first.', 'template_params'));
+    expect(aisensyService.send).not.toHaveBeenCalled();
+  });
+
   it('keeps its links for a month', async () => {
     await sendWhatsappTest(input());
     await LinkCodeModel.collection.updateMany({}, { $set: { created_at: ago(31 * DAY) } });

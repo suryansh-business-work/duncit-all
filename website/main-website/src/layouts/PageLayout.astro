@@ -19,6 +19,8 @@ interface Props {
   /** Bento grids, card lists and side navs need the full panel width; a
    * page of running prose reads best at a measure. */
   wide?: boolean;
+  /** Kept out of search engines. */
+  noindex?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   heroImage = 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80&auto=format&fit=crop',
   accent = 'primary',
   wide = false,
+  noindex = false,
 } = Astro.props;
 
 // The accent word sits on the photo's fixed-dark scrim, so the bright tones
@@ -52,7 +55,7 @@ const lead = words.slice(0, -1).join(' ');
 const last = words[words.length - 1];
 ---
 
-<Layout title={`${heading} — Duncit`} description={description}>
+<Layout title={`${heading} — Duncit`} description={description} noindex={noindex}>
   <SiteNav />
   <div class="bg-frame p-2 sm:p-3">
     <TopBar />

@@ -39,6 +39,7 @@ export const LEGAL_COPY: PageCopy = {
     leg_reports_dismissed: 'analytics.series.legReportsDismissed',
     leg_accepted_at_signup: 'analytics.series.legAcceptedAtSignup',
     leg_accepted_in_account: 'analytics.series.legAcceptedInAccount',
+    leg_accepted_by_brands: 'analytics.series.legAcceptedByBrands',
   },
   breakdowns: {
     leg_grievance_status: 'analytics.breakdown.legGrievanceStatus',
@@ -88,6 +89,8 @@ export const LEGAL_COPY: PageCopy = {
       CLUB: 'analytics.slice.legClub',
       PROFILE: 'analytics.slice.legProfile',
       PRODUCT: 'analytics.slice.legProduct',
+      MESSAGE: 'analytics.slice.legMessage',
+      TUTORIAL: 'analytics.slice.legTutorial',
     },
   },
   leaderboards: {

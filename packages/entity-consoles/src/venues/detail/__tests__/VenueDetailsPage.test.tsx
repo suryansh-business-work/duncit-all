@@ -232,7 +232,7 @@ describe('VenueDetailsPage / chats and console tabs', () => {
 
     const tabs = screen.getAllByRole('tab').map((tab) => tab.textContent);
     expect(tabs.at(-1)).toBe('Food desk');
-    expect(tabs).toHaveLength(7);
+    expect(tabs).toHaveLength(8);
     expect(screen.queryByText('Food desk for The Board Room Cafe')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Food desk' }));
@@ -246,6 +246,6 @@ describe('VenueDetailsPage / chats and console tabs', () => {
     renderPage([detailMock(makeVenue())], '/venues/venue-1', { extraTabs: () => [] });
     await loaded();
 
-    expect(screen.getAllByRole('tab')).toHaveLength(6);
+    expect(screen.getAllByRole('tab')).toHaveLength(7);
   });
 });

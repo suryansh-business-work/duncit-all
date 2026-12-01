@@ -1,5 +1,6 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { actionsColumn, type DuncitColumn } from '@duncit/table';
+import { foundColumn } from '../../found-contacts/columns';
 import type { AudienceRow } from '../helpers';
 import { accountColumns } from './account-columns';
 import { activityColumns, identityColumns, placeColumns, reachColumns } from './groups';
@@ -32,6 +33,7 @@ export function getAudienceColumns(
 ): DuncitColumn<AudienceRow>[] {
   return [
     ...identityColumns(t),
+    ...(deps.mapped ? [foundColumn<AudienceRow>(t)] : []),
     ...placeColumns(t),
     ...reachColumns(t),
     ...accountColumns(t),

@@ -19,6 +19,7 @@ import { SplashOverlay } from '@/components/SplashOverlay';
 import { ForceUpdateGate } from '@/components/ForceUpdateGate';
 import { AppPopup } from '@/components/AppPopup';
 import { OccasionLayer } from '@/components/occasion';
+import { AiLimitGate } from '@/components/ai-usage';
 import { ConsentHost } from '@/components/consent';
 import { ExitConfirmGate } from '@/components/ExitConfirmGate';
 import { linking } from '@/navigation/linking';
@@ -184,6 +185,8 @@ export default function App() {
                 {/* The first-launch tracking question, and the signed-in sync
                     that records the answer on the server. */}
                 <ConsentHost />
+                {/* "AI usage limit reached", raised by any AI call on any screen. */}
+                <AiLimitGate />
                 <ForceUpdateGate />
                 {/* Global, like the two above: the back button is pressed from
                     every screen, so the guard cannot live inside one. */}

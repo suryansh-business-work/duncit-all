@@ -40,8 +40,10 @@ describe('every operation of campaigns', () => {
   it('is a tool, but for what only the app or a person may do', () => {
     expect([...byField.keys()].sort()).toEqual(
       [
+        'acknowledgeSocialCampaignDeletions',
         'applyObservedWhatsappRates',
         'campaignAudienceCheck',
+        'campaignAudiencePeople',
         'campaignDashboard',
         'campaignDetail',
         'campaignRecipient',
@@ -69,6 +71,7 @@ describe('every operation of campaigns', () => {
         'sendAppCampaignTest',
         'sendEmailCampaignTest',
         'sendWhatsappCampaignTest',
+        'socialCampaignDeletedPosts',
         'socialCampaignInsights',
         'socialCampaignNetworks',
         'syncWhatsappCampaign',
@@ -121,8 +124,8 @@ describe('a yes first', () => {
   });
 
   it('stopping one, reading, and making a list of people wait for nobody', () => {
-    for (const field of ['pauseCampaign', 'syncWhatsappCampaign', 'refreshSocialCampaignInsights', 'createAudienceFromCampaign']) expect(needsConfirmation('MUTATION', field)).toBe(false);
-    for (const field of ['campaignDetail', 'whatsappWallet', 'campaignAudienceCheck']) expect(needsConfirmation('QUERY', field)).toBe(false);
+    for (const field of ['pauseCampaign', 'syncWhatsappCampaign', 'refreshSocialCampaignInsights', 'acknowledgeSocialCampaignDeletions', 'createAudienceFromCampaign']) expect(needsConfirmation('MUTATION', field)).toBe(false);
+    for (const field of ['campaignDetail', 'whatsappWallet', 'campaignAudienceCheck', 'campaignAudiencePeople']) expect(needsConfirmation('QUERY', field)).toBe(false);
     expect([riskOf('MUTATION', 'cancelCampaign'), riskOf('MUTATION', 'deleteCampaign'), riskOf('MUTATION', 'pauseCampaign')]).toEqual(['DESTRUCTIVE', 'DESTRUCTIVE', 'WRITE']);
   });
 });

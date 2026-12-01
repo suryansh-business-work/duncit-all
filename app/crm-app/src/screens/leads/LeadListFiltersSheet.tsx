@@ -3,6 +3,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 import { StateView } from '@/components/StateView';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { useLeadEditorOptions } from '@/features/leads/editor/useLeadEditorOptions';
+import type { LeadFilterLabels } from '@/features/leads-list/filterFields';
 import { LEAD_LIST_KINDS } from '@/features/leads-list/listKinds';
 import { LeadListFiltersForm, type LeadListFilterValues } from '@/forms/lead-list-filters';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -13,7 +14,8 @@ interface Props {
   kind: LeadKind;
   nearby: boolean;
   values: LeadListFilterValues;
-  onApply: (values: LeadListFilterValues) => void;
+  /** With the names of the people and super categories, which the filters hold as ids. */
+  onApply: (values: LeadListFilterValues, names: LeadFilterLabels) => void;
   onClear: () => void;
   onClose: () => void;
 }
@@ -47,7 +49,14 @@ export function LeadListFiltersSheet({
           nearby={nearby}
           options={options}
           values={values}
-          onApply={onApply}
+          onApply={(next) =>
+            onApply(
+              next,
+              Object.fromEntries(
+                [...options.users, ...options.superCategories].map((o) => [o.value, o.label]),
+              ),
+            )
+          }
           onClear={onClear}
         />
       ) : (

@@ -1,6 +1,5 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import {
-  StackActions,
   useNavigation,
   useRoute,
   type NavigationProp,
@@ -12,83 +11,74 @@ import { LeadForm, type LeadFormValues } from '@/forms/lead';
 import { CrmAppLeadEditDocument } from '@/graphql/leadEditor';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
-import { haptics } from '@/services/haptics';
 import {
   isLeadKind,
   LEAD_QUERY_FIELD,
   leadQueryFlags,
   type LeadKind,
 } from '@/features/leads/leadKinds';
-import { saveLead } from '@/features/leads/editor/saveLead';
-import { useLeadEditorOptions } from '@/features/leads/editor/useLeadEditorOptions';
+import { useLeadEditorFlow } from '@/features/leads/editor/useLeadEditorFlow';
+import { useLeadEditorLists } from '@/features/leads/editor/useLeadEditorLists';
 import { leadDefaults, leadToForm } from '@/features/leads/editor/values';
 import type { AppStackParamList } from '@/navigation/types';
-import { errorMessage } from '@/utils/errors';
 
-function LeadEditor({ kind, id }: Readonly<{ kind: LeadKind; id: string | null }>) {
+/** `openedId` is the lead the screen was opened on; null = a new lead. */
+function LeadEditor({ kind, openedId }: Readonly<{ kind: LeadKind; openedId: string | null }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const [error, setError] = useState<string | null>(null);
+  const flow = useLeadEditorFlow(kind, openedId);
   const loadFailed = t('crmApp.common.loadFailed');
-  const { options, error: optionsError, refetch } = useLeadEditorOptions(kind, loadFailed);
-  const variables = useMemo(() => ({ id: id ?? '', ...leadQueryFlags(kind) }), [id, kind]);
+  const { lists, error: listsError, refetch } = useLeadEditorLists(loadFailed);
+  const variables = useMemo(
+    () => ({ id: openedId ?? '', ...leadQueryFlags(kind) }),
+    [openedId, kind],
+  );
   const lead = useGqlQuery(CrmAppLeadEditDocument, variables, {
     fallbackError: loadFailed,
-    skip: !id,
+    skip: !openedId,
   });
   const saved = lead.data?.[LEAD_QUERY_FIELD[kind]] ?? null;
+  const editing = flow.leadId !== null;
 
   useLayoutEffect(() => {
     navigation.setOptions({
-      title: id
+      title: editing
         ? t('crmApp.editor.editTitle')
         : t('crmApp.editor.newTitle', { vars: { kind: t(`crmApp.kind.${kind}`) } }),
     });
-  }, [id, kind, navigation, t]);
+  }, [editing, kind, navigation, t]);
 
   const initial = useMemo<LeadFormValues | null>(() => {
-    if (!id) return leadDefaults(kind);
+    if (!openedId) return leadDefaults(kind);
     return saved ? leadToForm(kind, saved) : null;
-  }, [id, kind, saved]);
+  }, [openedId, kind, saved]);
 
   const refetchAll = async () => {
-    await Promise.all([refetch(), id ? lead.refetch() : Promise.resolve()]);
+    await Promise.all([refetch(), openedId ? lead.refetch() : Promise.resolve()]);
   };
 
-  if (!options || !initial) {
+  if (!lists || !initial) {
     // A lead that finished loading but is not there is "not found", whatever the read said.
-    const leadMissing = Boolean(id) && !lead.loading && !saved;
+    const leadMissing = Boolean(openedId) && !lead.loading && !saved;
     const leadFailure = leadMissing ? (lead.error ?? t('crmApp.lead.notFound')) : null;
-    const failure = optionsError ?? leadFailure;
+    const failure = listsError ?? leadFailure;
     return (
       <StateView loading={!failure} error={failure} onRetry={failure ? refetchAll : undefined} />
     );
   }
 
-  const submit = async (values: LeadFormValues) => {
-    setError(null);
-    try {
-      const savedId = await saveLead(kind, id, values);
-      haptics.success();
-      // A new lead opens on its card; an edit returns to the card it came from, which re-reads on focus.
-      if (id) navigation.goBack();
-      else navigation.dispatch(StackActions.replace('LeadDetail', { kind, id: savedId }));
-    } catch (err) {
-      haptics.error();
-      setError(errorMessage(err, t('crmApp.common.saveFailed')));
-    }
-  };
-
   return (
     <LeadForm
-      key={id ?? 'new'}
       kind={kind}
-      leadId={id}
+      leadId={flow.leadId}
       initial={initial}
-      options={options}
-      onSubmit={submit}
-      error={error}
-      intro={id ? undefined : t('crmApp.editor.newHint')}
+      lists={lists}
+      onSubmit={flow.submit}
+      onSubmitAndContinue={flow.submitAndContinue}
+      notice={flow.notice}
+      onCloseNotice={flow.clearNotice}
+      onOpenLead={flow.openLead}
+      intro={editing ? undefined : t('crmApp.editor.newHint')}
     />
   );
 }
@@ -97,6 +87,8 @@ function LeadEditor({ kind, id }: Readonly<{ kind: LeadKind; id: string | null }
 export function LeadEditorScreen() {
   const { t } = useTranslation();
   const { params } = useRoute<RouteProp<AppStackParamList, 'LeadEditor'>>();
+  // "Create & Continue" puts the new lead's id on the route; the open form stays the one being filled in.
+  const [openedId] = useState(params.id ?? null);
   if (!isLeadKind(params.kind)) return <StateView error={t('crmApp.lead.notFound')} />;
-  return <LeadEditor kind={params.kind} id={params.id ?? null} />;
+  return <LeadEditor kind={params.kind} openedId={openedId} />;
 }

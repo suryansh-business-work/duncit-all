@@ -4,7 +4,7 @@ import { bearer, socialJson, withQuery } from '../../../social/providers/http';
 import { X_API, X_SERVICE } from '../../../social/providers/x';
 import { DAY_MS } from '../../campaign.types';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, gapOf, metricsOf, missing, numberIn, orGap, put, whole, type Outcome } from './reading';
+import { allowed, blank, gapOf, lookTogether, metricsOf, missing, numberIn, orGap, put, whole, type Outcome } from './reading';
 
 /**
  * X's own figures: a post's public metrics, its private ones (link and profile
@@ -136,4 +136,15 @@ async function readPosts(account: InsightAccount, posts: readonly InsightPost[],
 const readDays = (_account: InsightAccount, days: readonly InsightDay[]): Promise<Map<string, Reading>> =>
   Promise.resolve(new Map(days.map((day): [string, Reading] => [day.key, whole(blank(), [])])));
 
-export const xInsights: NetworkInsights = { post: POST, account: {}, readPostInsights: readPosts, readAccountInsights: readDays };
+async function stillOnX(account: InsightAccount, ids: readonly string[]): Promise<ReadonlySet<string>> {
+  const { data = [] } = await get<{ data?: Post[] }>(account, '/tweets', { ids: ids.join(',') });
+  return new Set(data.map((post) => post.id ?? ''));
+}
+
+export const xInsights: NetworkInsights = {
+  post: POST,
+  account: {},
+  readPostInsights: readPosts,
+  readAccountInsights: readDays,
+  lookUp: (account, posts) => lookTogether(posts.filter(isPost), MAX_IDS, (ids) => stillOnX(account, ids)),
+};

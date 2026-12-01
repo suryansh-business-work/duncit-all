@@ -1,7 +1,14 @@
 import { Schema, model, type Types } from 'mongoose';
 import { ASK_DUNCIT_ROLE_KEYS } from '../askDuncit.constants';
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS } from './askDuncitSettings.defaults';
-import type { AskDuncitFeatures, AskDuncitRolePolicy } from './askDuncitSettings.types';
+import { DEFAULT_CONTEXT, DEFAULT_FEATURES, DEFAULT_GUARD, DEFAULT_SETTINGS } from './askDuncitSettings.defaults';
+import {
+  FLAGGED_CONTENT_MODES,
+  GUARD_STRICTNESS,
+  type AskDuncitContextSources,
+  type AskDuncitFeatures,
+  type AskDuncitGuard,
+  type AskDuncitRolePolicy,
+} from './askDuncitSettings.types';
 
 /**
  * The one Ask Duncit settings document (`key: 'default'`). Roles missing from
@@ -28,6 +35,8 @@ export interface IAskDuncitSettings {
   max_attachment_mb: number;
   low_confidence_threshold: number;
   features: AskDuncitFeatures;
+  guard: AskDuncitGuard;
+  context: AskDuncitContextSources;
   roles: AskDuncitRolePolicy[];
   updated_by: Types.ObjectId | null;
   created_at: Date;
@@ -56,6 +65,7 @@ const rolePolicySchema = new Schema(
     allowed_tools: { type: [String], default: [] },
     blocked_tools: { type: [String], default: [] },
     approval_tools: { type: [String], default: [] },
+    app_tools_only: { type: Boolean },
     approve_all_writes: { type: Boolean, default: true },
     messages_per_minute: { type: Number, default: 10 },
     messages_per_day: { type: Number, default: 200 },
@@ -64,6 +74,25 @@ const rolePolicySchema = new Schema(
     suggestions: { type: [suggestionSchema], default: [] },
   },
   { _id: false }
+);
+
+const guardSchema = new Schema<AskDuncitGuard>(
+  {
+    strictness: { type: String, enum: GUARD_STRICTNESS, default: DEFAULT_GUARD.strictness },
+    block_escalation: { type: Boolean, default: DEFAULT_GUARD.block_escalation },
+    flagged_content: { type: String, enum: FLAGGED_CONTENT_MODES, default: DEFAULT_GUARD.flagged_content },
+    block_external_links: { type: Boolean, default: DEFAULT_GUARD.block_external_links },
+    blocked_phrases: { type: [String], default: [] },
+    auto_suspend: { type: Boolean, default: DEFAULT_GUARD.auto_suspend },
+    suspend_after: { type: Number, default: DEFAULT_GUARD.suspend_after },
+    suspend_window_minutes: { type: Number, default: DEFAULT_GUARD.suspend_window_minutes },
+    suspend_hours: { type: Number, default: DEFAULT_GUARD.suspend_hours },
+  },
+  { _id: false }
+);
+
+const contextFields = Object.fromEntries(
+  Object.entries(DEFAULT_CONTEXT).map(([key, value]) => [key, { type: typeof value === 'number' ? Number : Boolean, default: value }])
 );
 
 const featureFields = Object.fromEntries(
@@ -90,6 +119,8 @@ const settingsSchema = new Schema<IAskDuncitSettings>(
     max_attachment_mb: { type: Number, default: DEFAULT_SETTINGS.max_attachment_mb },
     low_confidence_threshold: { type: Number, default: DEFAULT_SETTINGS.low_confidence_threshold },
     features: { type: new Schema(featureFields, { _id: false }), default: () => ({ ...DEFAULT_FEATURES }) },
+    guard: { type: guardSchema, default: () => ({ ...DEFAULT_GUARD }) },
+    context: { type: new Schema(contextFields, { _id: false }), default: () => ({ ...DEFAULT_CONTEXT }) },
     roles: { type: [rolePolicySchema], default: [] },
     updated_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
   },

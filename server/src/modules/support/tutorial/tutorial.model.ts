@@ -2,9 +2,10 @@ import { Schema, model, Types, type Document } from 'mongoose';
 
 /**
  * Short how-to videos the Support portal publishes and members watch from the
- * app's menu (Tutorials). The three counters are denormalised for the feed and
- * the Support dashboard; each one moves ONLY when its engagement row (like,
- * comment, view) was really created or removed — see tutorialEngagement.service.
+ * app's menu (Tutorials). The counters are denormalised for the feed and the
+ * Support dashboard; each one moves ONLY when its engagement row (like, comment,
+ * view, save, rating, play, share, download) was really created or removed — see
+ * tutorialEngagement.service and tutorialReaction.service.
  */
 export const TUTORIAL_LANGUAGES = ['en', 'hi'] as const;
 export type TutorialLanguage = (typeof TUTORIAL_LANGUAGES)[number];
@@ -28,6 +29,13 @@ export interface ITutorial extends Document {
   comment_count: number;
   /** Unique viewers — one per (tutorial, member) TutorialView row. */
   view_count: number;
+  /** Plays, shares and downloads count a member once a day — see TutorialActivity. */
+  play_count: number;
+  share_count: number;
+  download_count: number;
+  save_count: number;
+  helpful_count: number;
+  not_helpful_count: number;
   created_at: Date;
   updated_at: Date;
 }
@@ -47,6 +55,12 @@ const tutorialSchema = new Schema<ITutorial>(
     like_count: { type: Number, default: 0, min: 0 },
     comment_count: { type: Number, default: 0, min: 0 },
     view_count: { type: Number, default: 0, min: 0 },
+    play_count: { type: Number, default: 0, min: 0 },
+    share_count: { type: Number, default: 0, min: 0 },
+    download_count: { type: Number, default: 0, min: 0 },
+    save_count: { type: Number, default: 0, min: 0 },
+    helpful_count: { type: Number, default: 0, min: 0 },
+    not_helpful_count: { type: Number, default: 0, min: 0 },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

@@ -34,8 +34,16 @@ export function countryName(code: string, locale: string): string {
   }
 }
 
-/** Breakdowns whose slice keys are ISO country codes (App Insights). */
-const COUNTRY_BREAKDOWNS: ReadonlySet<string> = new Set(['ai_top_countries', 'ai_play_top_countries', 'ai_ios_top_territories']);
+/** Breakdowns whose slice keys are language codes: members' app language, spoken audio. */
+const LANGUAGE_BREAKDOWNS: ReadonlySet<string> = new Set(['user_language', 'spc_by_language']);
+
+/** Breakdowns whose slice keys are ISO country codes (App Insights, Google Analytics). */
+const COUNTRY_BREAKDOWNS: ReadonlySet<string> = new Set([
+  'ai_top_countries',
+  'ai_play_top_countries',
+  'ai_ios_top_territories',
+  'ga_countries',
+]);
 
 /**
  * A slice's words, in order of preference: the name the data carries (a city,
@@ -46,7 +54,7 @@ export function sliceLabel(breakdownKey: string, slice: Slice, context: SliceLab
   if (slice.label) return slice.label;
   if (slice.key === 'none') return context.t(NONE_KEY);
   if (breakdownKey === 'hour_of_day' || breakdownKey === 'store_order_hour') return context.formatClock(`${slice.key.padStart(2, '0')}:00`);
-  if (breakdownKey === 'user_language') return languageName(slice.key, context.locale);
+  if (LANGUAGE_BREAKDOWNS.has(breakdownKey)) return languageName(slice.key, context.locale);
   if (COUNTRY_BREAKDOWNS.has(breakdownKey)) return countryName(slice.key, context.locale);
   const key = SLICE_COPY[breakdownKey]?.[slice.key];
   return key ? context.t(key) : slice.key;

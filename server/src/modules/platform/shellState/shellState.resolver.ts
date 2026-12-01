@@ -13,6 +13,7 @@ export const shellStateResolvers = {
       const me = requireAuth(ctx);
       return shellStateService.state(me.id);
     },
+    chatTheme: (_p: unknown, _a: unknown, ctx: GraphQLContext) => shellStateService.chatTheme(requireAuth(ctx).id),
   },
   Mutation: {
     saveShellWorkspaceState: (
@@ -23,5 +24,6 @@ export const shellStateResolvers = {
       const me = requireAuth(ctx);
       return shellStateService.save(me.id, args.input ?? {});
     },
+    saveChatTheme: (_p: unknown, args: { theme: string }, ctx: GraphQLContext) => shellStateService.saveChatTheme(requireAuth(ctx).id, args.theme),
   },
 };

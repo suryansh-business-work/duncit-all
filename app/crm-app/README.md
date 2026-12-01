@@ -29,6 +29,7 @@ npm run typecheck && npm run lint
 | Dialer | Keypad + instant "who is this" from the CRM; places a normal SIM call. Also opens from the home-screen widget, the pinned Dialer icon (Settings → Add dialer icon to home screen), the long-press shortcut, and any tapped `tel:` link. |
 | Caller ID | When a CRM contact rings, a card shows over the call screen (or as a heads-up notification): lead, contact, status, city, assignee. Matched against an offline directory, so it works with no signal and the app closed. |
 | Call logging | Calls with CRM contacts are sent to the lead's communication log (`logCrmDeviceCall`, idempotent per call), with the phone's own recording attached (`attachCrmDeviceCallRecording`); the server transcribes it (Sarvam) and writes the AI summary. |
+| Same as the portal | Every CRM portal page, filter, export, bulk action and field is here too. `node scripts/audit-crm-parity.mjs` (CI: Shared Gates) compares the GraphQL fields the two call and fails on a difference; a field that belongs to one side only is listed with its reason in `scripts/lib/crm-parity.json`. |
 | After a call | "Call ended — add a note" notification → the post-call screen: note, follow-up reminder, open the lead. |
 
 ## Privacy and platform limits

@@ -3,12 +3,12 @@ import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { CRM_LEAD_AI_ACTION_HEADING, crmTextPreview } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { htmlToText } from '@/components/rich-text';
 import { SURFACE } from '@/components/surface';
 import { ToneChip } from '@/components/ToneChip';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AskAiAction } from './AskAiState';
-import { htmlToText } from './ManualLogsHtml';
 
 export interface AskAiActionHandlers {
   onReviewEmail: () => void;

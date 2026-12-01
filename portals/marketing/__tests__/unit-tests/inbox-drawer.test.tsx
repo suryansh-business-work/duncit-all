@@ -5,6 +5,10 @@ import { renderWithProviders } from '../testkit';
 import {
   assignSocialCommentMock,
   audienceListOwnersMock,
+  deleteSocialCommentErrorMock,
+  deleteSocialCommentMock,
+  makeAutomation,
+  makeInboxAccount,
   makeInboxComment,
   makeInboxReply,
   makeReplyCapabilities,
@@ -16,12 +20,13 @@ import {
   suggestSocialReplyMock,
   suggestSocialReplyNoDataMock,
 } from '../mocks';
-import { SET_SOCIAL_COMMENT_STATUS, type InboxComment, type SocialReplyCapability } from '../../src/pages/inbox-page/queries';
+import { SET_SOCIAL_COMMENT_STATUS, type CommentAccount, type InboxComment, type SocialReplyCapability } from '../../src/pages/inbox-page/queries';
 
-const dialogsMock = vi.hoisted(() => ({ notify: vi.fn() }));
+const dialogsMock = vi.hoisted(() => ({ notify: vi.fn(), confirm: vi.fn() }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/dialogs')>()),
   notify: dialogsMock.notify,
+  useConfirm: () => dialogsMock.confirm,
 }));
 const userCtx = vi.hoisted(() => ({ value: null as { user: { user_id: string; roles: string[] } | null } | null }));
 vi.mock('@duncit/user-context', async (importOriginal) => ({
@@ -39,10 +44,11 @@ const renderDrawer = (
   comment: InboxComment | null,
   mocks: MockedResponse[] = [],
   capabilities: SocialReplyCapability[] = makeReplyCapabilities(),
+  accounts: CommentAccount[] = [makeInboxAccount()],
 ) => {
   const onChanged = vi.fn();
   const onClose = vi.fn();
-  renderWithProviders(<InboxDrawer comment={comment} capabilities={capabilities} onClose={onClose} onChanged={onChanged} />, { mocks });
+  renderWithProviders(<InboxDrawer comment={comment} capabilities={capabilities} accounts={accounts} onClose={onClose} onChanged={onChanged} />, { mocks });
   return { onChanged, onClose };
 };
 
@@ -172,6 +178,109 @@ describe('InboxDrawer — assign and status', () => {
   });
 });
 
+describe('InboxDrawer — deleting', () => {
+  beforeEach(() => {
+    userCtx.value = { user: { user_id: 'u1', roles: ['MARKETING_MANAGER'] } };
+    dialogsMock.confirm.mockResolvedValue(true);
+  });
+
+  it('asks first, deletes the comment, says so, and hands back the comment as it now stands', async () => {
+    const { onChanged } = renderDrawer(makeInboxComment(), [deleteSocialCommentMock()]);
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Comment deleted.', 'success'));
+    expect(dialogsMock.confirm).toHaveBeenCalledWith({
+      title: 'Delete this comment?',
+      message: 'It is deleted on Instagram for everyone and cannot be brought back. A copy stays here.',
+      confirmLabel: 'Delete',
+      destructive: true,
+    });
+    expect(onChanged).toHaveBeenCalledWith(expect.objectContaining({ id: 'c1', text: 'Is this open to beginners?', status: 'DONE', removed_how: 'DELETE', removed_by_name: 'Ravi Boss' }));
+  });
+
+  it('does nothing when the person thinks again', async () => {
+    dialogsMock.confirm.mockResolvedValue(false);
+    const { onChanged } = renderDrawer(makeInboxComment(), [deleteSocialCommentMock()]);
+    fireEvent.click(screen.getByTestId('inbox-delete'));
+    await waitFor(() => expect(dialogsMock.confirm).toHaveBeenCalledTimes(1));
+    expect(dialogsMock.notify).not.toHaveBeenCalled();
+    expect(onChanged).not.toHaveBeenCalled();
+  });
+
+  it('keeps the comment up when the network refuses, and says why', async () => {
+    const { onChanged } = renderDrawer(makeInboxComment(), [deleteSocialCommentErrorMock('c1', 'The comment was not taken down')]);
+    fireEvent.click(screen.getByTestId('inbox-delete'));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('The comment was not taken down', 'error'));
+    expect(onChanged).not.toHaveBeenCalled();
+    expect(screen.getByTestId('inbox-delete')).toBeInTheDocument();
+  });
+
+  it('calls it Hide on a network that can only hide', async () => {
+    dialogsMock.confirm.mockResolvedValue(false);
+    renderDrawer(makeInboxComment({ platform: 'THREADS' }), [], makeReplyCapabilities(), [makeInboxAccount({ platform: 'THREADS', comment_removal: 'HIDE' })]);
+    fireEvent.click(screen.getByRole('button', { name: 'Hide' }));
+    await waitFor(() => expect(dialogsMock.confirm).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hide this comment?', confirmLabel: 'Hide' })));
+  });
+
+  it('is disabled for an account without the permission, naming it', () => {
+    renderDrawer(makeInboxComment({ platform: 'X' }), [], makeReplyCapabilities(), [makeInboxAccount({ platform: 'X', comment_removal: 'HIDE', comment_removal_missing_permission: 'tweet.moderate.write' })]);
+    expect(screen.getByTestId('inbox-delete')).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'More about this' })).toBeInTheDocument();
+  });
+
+  it('is not offered to an editor', () => {
+    userCtx.value = { user: { user_id: 'u1', roles: ['MARKETING_EDITOR'] } };
+    renderDrawer(makeInboxComment());
+    expect(screen.queryByTestId('inbox-delete')).not.toBeInTheDocument();
+    expect(screen.getByTestId('inbox-done')).toBeInTheDocument();
+  });
+
+  it('only reads a comment already taken down: who, how and when, with nothing left to do to it', () => {
+    renderDrawer(makeInboxComment({ status: 'DONE', removed_at: '2026-12-01T09:00:00.000Z', removed_how: 'DELETE', removed_by_name: 'Ravi Boss' }));
+    expect(screen.getByTestId('inbox-removed')).toHaveTextContent('Deleted on Instagram by Ravi Boss · fmt:2026-12-01T09:00:00.000Z. The words stay here as the record.');
+    expect(screen.getByText('Is this open to beginners?')).toBeInTheDocument();
+    for (const id of ['inbox-work', 'inbox-delete', 'inbox-reply-form', 'inbox-reopen']) expect(screen.queryByTestId(id)).not.toBeInTheDocument();
+  });
+
+  it('leaves the name out when nobody’s is kept', () => {
+    renderDrawer(makeInboxComment({ platform: 'X', status: 'DONE', removed_at: '2026-12-01T09:00:00.000Z', removed_how: 'HIDE' }));
+    expect(screen.getByTestId('inbox-removed')).toHaveTextContent('Hidden on X · fmt:2026-12-01T09:00:00.000Z.');
+  });
+});
+
+describe('InboxDrawer — what the automation did', () => {
+  it('shows nothing when it has not looked', () => {
+    renderDrawer(makeInboxComment());
+    expect(screen.queryByTestId('inbox-automation')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('inbox-removed')).not.toBeInTheDocument();
+  });
+
+  it('says what went out and why, leaving its words to the replies', () => {
+    renderDrawer(makeInboxComment({ automation: makeAutomation() }));
+    const part = screen.getByTestId('inbox-automation');
+    expect(part).toHaveTextContent('AI actionAuto-repliedPositive comment');
+    expect(part).not.toHaveTextContent('So glad you loved it!');
+    expect(within(part).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('shows the words waiting for a yes, with the way to Approvals', () => {
+    renderDrawer(makeInboxComment({ automation: makeAutomation({ state: 'AWAITING_APPROVAL', run_id: 'run9' }) }));
+    const part = screen.getByTestId('inbox-automation');
+    expect(part).toHaveTextContent('Waiting for approval');
+    expect(part).toHaveTextContent('Its reply: So glad you loved it!');
+    expect(within(part).getByRole('link', { name: 'Open Approvals' })).toHaveAttribute('href', '/approvals');
+  });
+
+  it('says when a scheduled one goes', () => {
+    renderDrawer(makeInboxComment({ automation: makeAutomation({ action: 'DELETE', state: 'SCHEDULED', reason: 'FLAGGED', text: '', due_at: '2026-12-01T09:05:00.000Z' }) }));
+    expect(screen.getByTestId('inbox-automation')).toHaveTextContent('Delete scheduledFlagged by the AIGoes out fmt:2026-12-01T09:05:00.000Z');
+  });
+
+  it('gives a failure in the network’s own words', () => {
+    renderDrawer(makeInboxComment({ automation: makeAutomation({ state: 'FAILED', text: '', error: 'Instagram: Comments are off' }) }));
+    expect(screen.getByTestId('inbox-automation')).toHaveTextContent('FailedInstagram: Comments are off');
+  });
+});
+
 describe('InboxDrawer — answering', () => {
   it('fills the box with Claude’s draft, sends the edited reply and clears the box', async () => {
     const comment = makeInboxComment();
@@ -186,6 +295,15 @@ describe('InboxDrawer — answering', () => {
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Reply sent.', 'success'));
     expect(onChanged).toHaveBeenCalledWith(expect.objectContaining({ status: 'REPLIED' }));
     await waitFor(() => expect(box()).toHaveValue(''));
+  });
+
+  it('sends brackets only once their sender says they are meant, and tells the server so', async () => {
+    const comment = makeInboxComment();
+    renderDrawer(comment, [replyToSocialCommentMock('c1', '[Duncit] Hi', comment, true)]);
+    fireEvent.change(box(), { target: { value: '[Duncit] Hi' } });
+    fireEvent.click(screen.getByTestId('inbox-send'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Send as written' }));
+    await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Reply sent.', 'success'));
   });
 
   it('keeps the box as it was when the draft or the send fails', async () => {
@@ -226,6 +344,13 @@ describe('InboxDrawer — answering', () => {
   it('falls back to a short limit for a network it has no word on, and to a blank permission', () => {
     renderDrawer(makeInboxComment({ platform: 'YOUTUBE' }), [], [{ platform: 'YOUTUBE', can_reply: false, missing_permission: null, max_length: 500 }]);
     expect(screen.getByTestId('inbox-send')).toBeDisabled();
+  });
+
+  it('disables Send for an account connected without the permission, naming it', () => {
+    renderDrawer(makeInboxComment(), [], makeReplyCapabilities(), [makeInboxAccount({ comment_reply_missing_permission: 'instagram_manage_comments' })]);
+    expect(screen.getByTestId('inbox-send')).toBeDisabled();
+    fireEvent.focus(screen.getByRole('button', { name: 'More about this' }));
+    expect(screen.getByTestId('inbox-suggest')).not.toBeDisabled();
   });
 
   it('uses the fallback limit while the capabilities are not known', () => {

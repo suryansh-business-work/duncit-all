@@ -19,6 +19,8 @@ import { fetchOpenGraph } from '@utils/open-graph';
 interface EntityRoute {
   pattern: string;
   kind: LinkPreviewKind;
+  /** Set when the entity is named in the query rather than the path. */
+  queryParam?: string;
 }
 
 /**
@@ -39,6 +41,7 @@ const ENTITY_ROUTES: EntityRoute[] = [
   { pattern: '/post/:postId', kind: 'POST' },
   { pattern: '/venue/:venueId', kind: 'VENUE' },
   { pattern: '/product/:productId', kind: 'PRODUCT' },
+  { pattern: '/learnings', kind: 'TUTORIAL', queryParam: 'v' },
 ];
 
 /** `/club/x/pod/y` against `/club/:clubSlug/pod/:podSlug` → ['x', 'y']. */
@@ -54,6 +57,14 @@ function matchRoute(pattern: string, path: string): string[] | null {
     else if (part !== value) return null;
   }
   return ids;
+}
+
+/** The ids an address names its entity by, or null when the route is not its own. */
+function entityIds(route: EntityRoute, address: URL): string[] | null {
+  const ids = matchRoute(route.pattern, address.pathname);
+  if (!ids || !route.queryParam) return ids;
+  const named = address.searchParams.get(route.queryParam);
+  return named ? [named] : null;
 }
 
 /** What a destination says about itself — the part of a card that is not ours. */
@@ -86,14 +97,14 @@ export interface MetaOverride {
 
 /** One of our entity pages, described straight from the database. */
 async function entityMeta(destination: string): Promise<DestinationMeta | null> {
-  let path: string;
+  let address: URL;
   try {
-    path = new URL(destination).pathname;
+    address = new URL(destination);
   } catch {
     return null;
   }
   for (const route of ENTITY_ROUTES) {
-    const ids = matchRoute(route.pattern, path);
+    const ids = entityIds(route, address);
     if (!ids) continue;
     const preview = await linkPreviewService.resolve(route.kind, ids[0] ?? '', ids[1] ?? null);
     if (!preview) return null;

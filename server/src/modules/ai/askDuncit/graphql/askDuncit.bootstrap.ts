@@ -18,7 +18,7 @@ export function suggestionsFor(all: readonly AskDuncitSuggestion[], entityType: 
 }
 
 export async function bootstrap(ctx: TurnContext) {
-  const reason = unavailableReason(ctx.settings, ctx.policy, ctx.flagEnabled);
+  const reason = unavailableReason(ctx.settings, ctx.policy, ctx.flagEnabled, ctx.access);
   const { features } = ctx.settings;
   const [alerts, quota] = await Promise.all([reason ? [] : proactiveAlerts(ctx), askDuncitQuota.snapshot(ctx.user.id, ctx.policy)]);
   return {

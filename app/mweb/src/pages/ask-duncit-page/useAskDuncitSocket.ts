@@ -1,6 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { io, type Socket } from 'socket.io-client';
-import { ASK_DUNCIT_SOCKET_EVENTS, type AskDuncitActionView, type AskDuncitMessageView } from '@duncit/utils';
+import {
+  ASK_DUNCIT_SOCKET_EVENTS,
+  aiLimitFromCode,
+  raiseAiLimit,
+  type AskDuncitActionView,
+  type AskDuncitMessageView,
+} from '@duncit/utils';
 import { getSocketUrl } from '../../lib/socket-url';
 
 export interface AskDuncitSocketHandlers {
@@ -40,7 +46,10 @@ export function useAskDuncitSocket(handlers: AskDuncitSocketHandlers) {
     socket.on(ASK_DUNCIT_SOCKET_EVENTS.done, (e: { message?: AskDuncitMessageView }) => {
       if (e?.message) ref.current.onDone(e.message);
     });
-    socket.on(ASK_DUNCIT_SOCKET_EVENTS.error, (e) => ref.current.onError(e));
+    socket.on(ASK_DUNCIT_SOCKET_EVENTS.error, (e) => {
+      raiseAiLimit(aiLimitFromCode(e?.code));
+      ref.current.onError(e);
+    });
     return () => {
       socket.disconnect();
     };

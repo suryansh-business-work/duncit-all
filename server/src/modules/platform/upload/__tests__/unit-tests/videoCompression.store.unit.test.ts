@@ -60,6 +60,14 @@ const finished = async (job: VideoCompressionJob): Promise<VideoCompressionJob> 
   throw new Error('the job never finished');
 };
 
+/** The job says DONE before it clears up after itself, so its temp file may outlive that by a moment. */
+const cleared = async (file: string): Promise<boolean> => {
+  for (let i = 0; i < 100 && fs.existsSync(file); i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  return !fs.existsSync(file);
+};
+
 beforeAll(() => {
   process.env.VPS_MEDIA_DIR = vpsDir;
 });
@@ -89,7 +97,7 @@ describe('videoCompression across stores', () => {
     const sent = upload.mock.calls[0][0];
     expect(sent).toMatchObject({ fileName: `compressed-${job.job_id}.mp4`, folder: '/production/pods/p1/reels', meta: META });
     // The output was streamed from its temp file, which is gone afterwards.
-    expect(fs.existsSync(sent.filePath)).toBe(false);
+    expect(await cleared(sent.filePath)).toBe(true);
   });
 
   it('still downloads an ImageKit video as its original', async () => {

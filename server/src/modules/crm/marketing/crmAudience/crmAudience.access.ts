@@ -17,3 +17,6 @@ export const requireCrmAudience = (ctx: GraphQLContext) => requireRole(ctx, CRM_
 
 /** Whether the caller sees a lead's address and number in full. */
 export const readsContacts = (ctx: GraphQLContext): boolean => Boolean(ctx.user && hasRole(ctx.user, READS_CONTACTS));
+
+/** What the caller sees of a contact found in another record: the contact itself, and the CRM lead it was on. */
+export const contactView = (ctx: GraphQLContext) => ({ full: readsContacts(ctx), crm: Boolean(ctx.user && hasRole(ctx.user, CRM_AUDIENCE_ROLES)) });

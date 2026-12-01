@@ -127,8 +127,9 @@ export const communicationLogTypeDefs = gql`
 
   extend type Mutation {
     """
-    Triggers (or retries) the Servam-AI transcript pipeline for a CALL log.
-    Returns the log with transcript_status flipped to PENDING.
+    Puts a CALL log's recording on the transcription queue (again).
+    Returns the log with transcript_status flipped to PENDING; the transcript
+    and its summary follow.
     """
     requestCommunicationTranscript(id: ID!): CommunicationLog!
     """

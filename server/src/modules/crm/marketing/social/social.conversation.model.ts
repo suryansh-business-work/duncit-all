@@ -1,7 +1,13 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
+import { replyOptionsSchema } from './social.reply.options';
 import {
+  SOCIAL_AI_PAUSES,
   SOCIAL_AI_STATUSES,
+  SOCIAL_CHAT_EMOTIONS,
   SOCIAL_CHAT_LABELS,
+  SOCIAL_CHAT_LEAD_TYPES,
+  SOCIAL_CHAT_MOODS,
+  SOCIAL_CHAT_TRENDS,
   SOCIAL_INBOX_STATUSES,
   SOCIAL_MESSAGE_DIRECTIONS,
   SOCIAL_MESSAGE_STATUSES,
@@ -29,6 +35,62 @@ const participantSchema = new Schema(
     username: { type: String, default: '' },
     name: { type: String, default: '' },
     avatar_url: { type: String, default: '' },
+    /** When the network was last asked for the person's profile (social.chat.profile.ts); null when it never was. */
+    profile_checked_at: { type: Date, default: null },
+  },
+  { _id: false }
+);
+
+/** The CRM or WhatsApp lead this person is, and who said so (social.chat.leads.ts). */
+const leadMapSchema = new Schema(
+  {
+    type: { type: String, enum: SOCIAL_CHAT_LEAD_TYPES, required: true },
+    id: { type: Schema.Types.ObjectId, required: true },
+    /** Matched on the handle, phone or email rather than by a person. */
+    auto: { type: Boolean, default: false },
+    by_user_id: { type: String, default: '' },
+    by_name: { type: String, default: '' },
+    at: { type: Date, required: true },
+  },
+  { _id: false }
+);
+
+/** Whether the AI answers this chat by itself, and where it stands (social.aiReply.ts). */
+const aiReplySchema = new Schema(
+  {
+    enabled: { type: Boolean, default: false },
+    by_user_id: { type: String, default: '' },
+    by_name: { type: String, default: '' },
+    at: { type: Date, default: null },
+    /** When an answer to the person's last message is due; null when none is. */
+    due_at: { type: Date, default: null },
+    /** The network's id of the message being answered: one answer a message. */
+    trigger_id: { type: String, default: '' },
+    attempts: { type: Number, default: 0 },
+    paused_at: { type: Date, default: null },
+    pause_reason: { type: String, enum: [...SOCIAL_AI_PAUSES, null], default: null },
+    /** The last message of theirs a follow-up was sent for: one follow-up a lull. */
+    followed_up_for: { type: Date, default: null },
+    /** What the marketer who switched it on chose to answer by; null goes by the chat and the team's language. */
+    options: { type: replyOptionsSchema, default: null },
+  },
+  { _id: false }
+);
+
+const sentimentPointSchema = new Schema({ score: { type: Number, required: true }, at: { type: Date, required: true } }, { _id: false });
+
+/** The AI's read of how the person feels (social.chat.sentiment.ts), and the scores before it. */
+const sentimentSchema = new Schema(
+  {
+    score: { type: Number, required: true },
+    mood: { type: String, enum: SOCIAL_CHAT_MOODS, required: true },
+    trend: { type: String, enum: SOCIAL_CHAT_TRENDS, required: true },
+    urgency: { type: String, enum: SOCIAL_SEVERITIES, required: true },
+    emotions: { type: [{ type: String, enum: SOCIAL_CHAT_EMOTIONS }], default: [] },
+    reason: { type: String, default: '' },
+    advice: { type: [String], default: [] },
+    read_at: { type: Date, required: true },
+    history: { type: [sentimentPointSchema], default: [] },
   },
   { _id: false }
 );
@@ -62,6 +124,13 @@ const conversationSchema = new Schema(
     /** The Instagram Leads / Marketing lead this person was matched to, when one was. */
     ig_lead_id: { type: Schema.Types.ObjectId, ref: 'IgLead', default: null },
     marketing_lead_id: { type: Schema.Types.ObjectId, ref: 'MarketingLead', default: null },
+    lead_map: { type: leadMapSchema, default: null },
+    /** When a lead was last looked for by itself (social.chat.care.ts). */
+    lead_checked_at: { type: Date, default: null },
+    /** A person removed the mapping: it is not matched by itself again. */
+    lead_map_off: { type: Boolean, default: false },
+    ai_reply: { type: aiReplySchema, default: () => ({}) },
+    sentiment: { type: sentimentSchema, default: null },
     // Set while a reply is going out, so a double press cannot send it twice.
     reply_lock_at: { type: Date, default: null },
   },
@@ -69,6 +138,9 @@ const conversationSchema = new Schema(
 );
 // One conversation per person per account, however the first message arrived.
 conversationSchema.index({ account_id: 1, 'participant.external_id': 1 }, { unique: true });
+conversationSchema.index({ 'lead_map.type': 1, 'lead_map.id': 1 }, { partialFilterExpression: { 'lead_map.type': { $exists: true } } });
+conversationSchema.index({ 'ai_reply.due_at': 1 });
+conversationSchema.index({ 'ai_reply.paused_at': -1 });
 
 const attachmentSchema = new Schema(
   { type: { type: String, default: '' }, url: { type: String, default: '' }, name: { type: String, default: '' } },
@@ -119,6 +191,8 @@ const messageSchema = new Schema(
   { timestamps }
 );
 messageSchema.index({ conversation_id: 1, sent_at: 1 });
+// The bell reads what people wrote lately, whoever wrote it (alerts/alert.sources.ts).
+messageSchema.index({ direction: 1, created_at: -1 });
 messageSchema.index(
   { account_id: 1, external_id: 1 },
   { unique: true, partialFilterExpression: { external_id: { $type: 'string', $gt: '' } } }

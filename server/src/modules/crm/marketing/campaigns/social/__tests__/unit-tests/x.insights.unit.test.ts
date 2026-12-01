@@ -117,3 +117,23 @@ it('has nothing to say of a profile’s days', async () => {
   expect(network).not.toHaveBeenCalled();
   expect(of(readings, '2026-11-29')).toMatchObject({ figures: {}, gaps: { views: 'NOT_SUPPORTED', follows: 'NOT_SUPPORTED' } });
 });
+
+describe('looking for a post', () => {
+  it('asks for all of them at once, and takes the ones X leaves out for gone', async () => {
+    answer({ data: [{ id: '11' }, {}], errors: [{ resource_id: '22', type: 'https://api.twitter.com/2/problems/resource-not-found' }] });
+    const found = await xInsights.lookUp(profile(), [post('11'), post('not-an-id'), post('22')]);
+    expect(network).toHaveBeenCalledTimes(1);
+    expect(query(0)).toEqual({ ids: '11,22' });
+    expect([...found]).toEqual([['11', 'THERE'], ['22', 'GONE']]);
+  });
+
+  it('takes none for there when X has none of them', async () => {
+    answer({ errors: [{ resource_id: '11' }] });
+    expect([...(await xInsights.lookUp(profile(), [post('11')]))]).toEqual([['11', 'GONE']]);
+  });
+
+  it('does not know of any when X refuses', async () => {
+    refuse(402, creditsGone);
+    expect([...(await xInsights.lookUp(profile(), [post('11'), post('22')]))]).toEqual([['11', 'UNKNOWN'], ['22', 'UNKNOWN']]);
+  });
+});

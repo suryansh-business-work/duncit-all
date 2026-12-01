@@ -45,6 +45,16 @@ export function pickInclusion(levels: readonly (InclusionOverride | null | undef
   };
 }
 
+/**
+ * The answer to anyone but Duncit staff who sets the switches: a venue's are set
+ * in the Venues console, a host's in the Hosts console. A partner app installed
+ * from before that still draws them, and shows this when its Save is refused.
+ */
+export const pricingInclusionStaffOnly = () =>
+  new GraphQLError('Venue offer pricing is now set by the Duncit team. Contact support to change it.', {
+    extensions: { code: 'FORBIDDEN' },
+  });
+
 /** The two switch fields, as every level stores them. */
 export const INCLUSION_KEYS = ['venue_gst_inclusive', 'venue_commission_inclusive'] as const;
 

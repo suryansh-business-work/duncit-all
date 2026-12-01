@@ -74,6 +74,10 @@ export function newlyOut(known: readonly PublishedPost[], posts: readonly Campai
           figures: {},
           gaps: {},
           read_at: null,
+          seen_at: null,
+          gone_at: null,
+          acknowledged_at: null,
+          acknowledged_by: null,
         })
       )
   );

@@ -3,10 +3,8 @@ import { Alert, Checkbox, DialogContentText, FormControlLabel, Stack, TextField,
 import { ConfirmDialog } from '@duncit/dialogs';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
+import { CRM_DECISION_NOTE_MAX as NOTE_MAX } from '@duncit/utils';
 import type { CandidateActions } from './useCandidateActions';
-
-/** What the server keeps of a decision note. */
-const NOTE_MAX = 300;
 
 interface Props {
   actions: CandidateActions;

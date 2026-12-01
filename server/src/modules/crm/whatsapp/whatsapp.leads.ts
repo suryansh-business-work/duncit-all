@@ -266,10 +266,10 @@ async function saveList(id: string | null | undefined, input: ListInput, byId: s
 
 type FacetModel = { aggregate: (pipeline: PipelineStage[]) => Promise<{ _id: unknown; n: number; label?: string; community?: string | null }[]> };
 
-/** How often each value of a field occurs, most common first. */
-async function facet(model: FacetModel, path: string, unwind = false) {
+/** How often each value of a field occurs, most common first, in the rows `only` matches. */
+async function facet(model: FacetModel, path: string, unwind = false, only: Record<string, unknown> = {}) {
   const rows = await model.aggregate([
-    { $match: { connection_key: KEY, [path]: { $nin: [null, ''] } } },
+    { $match: { connection_key: KEY, [path]: { $nin: [null, ''] }, ...only } },
     ...(unwind ? [{ $unwind: `$${path}` }] : []),
     { $group: { _id: `$${path}`, n: { $sum: 1 } } },
     { $sort: { n: -1, _id: 1 } },
@@ -279,9 +279,9 @@ async function facet(model: FacetModel, path: string, unwind = false) {
 }
 
 /** The same for a `{ jid, name }` list, keyed by the jid and labelled by the name. */
-async function refFacet(model: FacetModel, path: string) {
+async function refFacet(model: FacetModel, path: string, only: Record<string, unknown> = {}) {
   const rows = await model.aggregate([
-    { $match: { connection_key: KEY } },
+    { $match: { connection_key: KEY, ...only } },
     { $unwind: `$${path}` },
     { $group: { _id: `$${path}.jid`, label: { $last: `$${path}.name` }, community: { $last: `$${path}.community_name` }, n: { $sum: 1 } } },
     { $sort: { n: -1, _id: 1 } },
@@ -295,6 +295,17 @@ async function refFacet(model: FacetModel, path: string) {
 
 const LeadFacets = WaUserLeadModel as unknown as FacetModel;
 const ContactFacets = WaContactModel as unknown as FacetModel;
+
+/** The accounts something was extracted from, also those logged out since, with how many people each knows. */
+async function accountFacet() {
+  const rows = await ContactFacets.aggregate([
+    { $match: { connection_key: KEY } },
+    { $unwind: '$accounts' },
+    { $group: { _id: '$accounts.phone', n: { $sum: 1 } } },
+    { $sort: { n: -1, _id: 1 } },
+  ]);
+  return rows.filter((r) => r._id).map((r) => ({ value: String(r._id), label: `+${String(r._id)}`, count: r.n }));
+}
 
 /** Tags a person set and tags AI set, counted together. */
 async function tagFacet() {
@@ -394,13 +405,16 @@ export const waLeads = {
     return { cities, areas, states, countries, user_types, languages, stages, tags, groups, communities };
   },
 
-  async contactFacets() {
-    const [groups, communities, countries] = await Promise.all([
-      refFacet(ContactFacets, 'groups'),
-      refFacet(ContactFacets, 'communities'),
-      facet(ContactFacets, 'country'),
+  /** What the extracted contacts hold, for the pickers; `account` limits all but the accounts to one account's. */
+  async contactFacets(account?: string | null) {
+    const only = account ? { 'accounts.phone': account } : {};
+    const [groups, communities, countries, accounts] = await Promise.all([
+      refFacet(ContactFacets, 'groups', only),
+      refFacet(ContactFacets, 'communities', only),
+      facet(ContactFacets, 'country', false, only),
+      accountFacet(),
     ]);
-    return { groups, communities, countries };
+    return { groups, communities, countries, accounts };
   },
 
   /** The Duncit account and country of numbers entered by hand or imported, marked on their leads. */

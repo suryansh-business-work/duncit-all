@@ -55,6 +55,7 @@ import {
   scanMocks,
   scanTitles,
   toPosix,
+  mergeShards,
   workspaceRunner,
 } from './lib/unit-results.mjs';
 
@@ -114,6 +115,7 @@ function writeMeta(args) {
     exitCode: intOrNull(args.exit),
     durationMs: intOrNull(args['duration-ms']),
     rawFile: args.raw,
+    shard: args.shard || '',
   });
   fs.mkdirSync(path.dirname(args.out), { recursive: true });
   fs.writeFileSync(args.out, JSON.stringify(unit));
@@ -212,18 +214,33 @@ function* walk(dir) {
 /**
  * Every workspace result under the artifacts directory. A `_group.json`
  * beside them says whether that group's coverage was REUSED from sonar.yml's
- * cache, in which case its results are the cached run's.
+ * cache, in which case its results are the cached run's. A workspace that ran
+ * in shards has one result per shard, and they are put back together here.
  */
 function loadUnits(artifactsDir) {
-  const units = new Map();
+  const parts = new Map();
   for (const file of walk(artifactsDir)) {
     if (!file.endsWith('.unit.json')) continue;
     const unit = readJson(file);
-    if (!unit?.workspace || units.has(unit.workspace)) continue;
+    if (!unit?.workspace) continue;
     const group = readJson(path.join(path.dirname(file), '_group.json'));
-    units.set(unit.workspace, { unit, reused: group?.reused === true, group: group?.group || unit.group || '' });
+    const lcov = file.replace(/\.unit\.json$/, '.shard.info');
+    const part = {
+      unit,
+      lcov: fs.existsSync(lcov) ? lcov : null,
+      reused: group?.reused === true,
+      group: group?.group || unit.group || '',
+    };
+    const known = parts.get(unit.workspace);
+    // Only shards add up; a second whole run of a workspace is still ignored.
+    if (!known) parts.set(unit.workspace, [part]);
+    else if (known[0].unit.shard && unit.shard) known.push(part);
   }
-  return [...units.values()];
+  return [...parts.values()].map((all) => ({
+    unit: mergeShards(all.map((p) => p.unit), all.map((p) => p.lcov).filter(Boolean)),
+    reused: all.every((p) => p.reused),
+    group: all.length > 1 ? all[0].group.replace(/-\d+$/, '') : all[0].group,
+  }));
 }
 
 const RUNNER = { vitest: 'VITEST', jest: 'JEST' };

@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import type { NextFunction, Request, Response } from 'express';
-import { decodeAuthUser } from '../context';
+import { decodeAuthUser, type CallerClient } from '../context';
 
 /**
  * Who is behind the request currently being handled.
@@ -39,6 +39,15 @@ export interface RequestIdentity {
    * verified token above, so a forged header cannot claim to be someone else.
    */
   surface?: string;
+  /** Which app inside that surface (`x-duncit-app`): `crm`, `mweb`, `crm-app` … */
+  app?: string;
+  /** The OS a native build declares (`x-duncit-platform`): ANDROID or IOS. */
+  platform?: string;
+  /**
+   * Set only for an operation the server runs on someone's behalf (an MCP tool
+   * call, the table API), whose HTTP request declares no Duncit client at all.
+   */
+  client?: CallerClient;
 }
 
 const store = new AsyncLocalStorage<RequestIdentity>();
@@ -60,6 +69,8 @@ export function identityFromRequest(req: Request): RequestIdentity {
     user_agent: headerValue(req.headers['user-agent']),
     duid: headerValue(req.headers['x-duid'], 100),
     surface: headerValue(req.headers['x-duncit-surface'], 40),
+    app: headerValue(req.headers['x-duncit-app'], 40),
+    platform: headerValue(req.headers['x-duncit-platform'], 20),
   };
 }
 

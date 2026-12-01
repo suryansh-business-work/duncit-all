@@ -4,12 +4,15 @@ import DownloadIcon from '@mui/icons-material/Download';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import { ChatThemeButton, type ChatTheme } from '@duncit/shell';
 import type { SocialConversation } from '../../inbox-page/dm.queries';
-import { personOf } from '../copy';
+import { avatarOf, personOf } from '../copy';
 import ScoreChip from '../ScoreChip';
 
 interface Props {
   conversation: SocialConversation;
+  theme: ChatTheme;
+  onTheme: (theme: ChatTheme) => void;
   onBack: () => void;
   onDetails: () => void;
   /** Null for someone who may not take chats out as a file. */
@@ -17,7 +20,7 @@ interface Props {
 }
 
 /** Who the open chat is with and through which account. Back to the list and the details are buttons only where they are not beside it. */
-export default function ThreadHeader({ conversation, onBack, onDetails, onExport }: Readonly<Props>) {
+export default function ThreadHeader({ conversation, theme, onTheme, onBack, onDetails, onExport }: Readonly<Props>) {
   const { t } = useTranslation();
   const { participant } = conversation;
   const under = [participant.username && `@${participant.username}`, conversation.account_name].filter(Boolean).join(' · ');
@@ -28,7 +31,7 @@ export default function ThreadHeader({ conversation, onBack, onDetails, onExport
           <ArrowBackIcon />
         </DuncitIconButton>
       </Tooltip>
-      <Avatar src={participant.avatar_url || undefined} alt="" />
+      <Avatar src={avatarOf(conversation)} alt="" />
       <Stack sx={{ flex: 1, minWidth: 0 }}>
         <Typography variant="subtitle1" component="h2" noWrap>
           {personOf(participant, t)}
@@ -38,6 +41,7 @@ export default function ThreadHeader({ conversation, onBack, onDetails, onExport
         </Typography>
       </Stack>
       <ScoreChip chat={conversation} />
+      <ChatThemeButton theme={theme} onPick={onTheme} />
       {onExport && (
         <Tooltip title={t('marketing.chats.exportThis')}>
           <DuncitIconButton aria-label={t('marketing.chats.exportThis')} onClick={onExport} data-testid="chat-export-this">

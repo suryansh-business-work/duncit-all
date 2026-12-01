@@ -33,18 +33,21 @@ const refundedIn = (from: Date, to: Date) => ({
 });
 
 /**
- * Duncit's cut of a settled pod, read exactly as Finance > Dashboard reads it:
- * current settlements stamp the pod-level total on the host's release, older
- * ones only carried the host-side share. Other release kinds carry none.
+ * Duncit Commission & Fees of a settled pod, as the five-row earnings split
+ * names it: the platform fee and both commissions. Current settlements stamp a
+ * pod-level total on the host's release that also holds the club admin's cut,
+ * which is paid out to the club admin, so it comes off. Older ones only carried
+ * the host-side share. Other release kinds carry none.
  */
+const CLUB_ADMIN_CUT = { $ifNull: ['$breakdown.club_admin_amount', 0] };
 const SETTLED_SHARE = {
   $cond: [
     { $gte: ['$breakdown.version', SETTLEMENT_ENGINE_VERSION] },
-    { $ifNull: ['$breakdown.duncit_revenue', 0] },
+    { $subtract: [{ $ifNull: ['$breakdown.duncit_revenue', 0] }, CLUB_ADMIN_CUT] },
     { $ifNull: ['$breakdown.duncit_amount', 0] },
   ],
 };
-const DUNCIT_SHARE = { $cond: [{ $eq: ['$kind', 'HOST_PAYMENT'] }, SETTLED_SHARE, 0] };
+const ofSettledPod = (value: object) => ({ $sum: { $cond: [{ $eq: ['$kind', 'HOST_PAYMENT'] }, value, 0] } });
 
 /** The same groupings serve a period's totals (`_id: null`) and its per-day trend (`_id` = day). */
 const moneyGroup = (id: unknown) => ({
@@ -59,12 +62,17 @@ const moneyGroup = (id: unknown) => ({
 const refundGroup = (id: unknown) => ({ $group: { _id: id, amount: { $sum: REFUND_AMOUNT }, count: { $sum: 1 } } });
 // A part-approved release pays what the reviewer approved, not what was asked.
 const releaseGroup = (id: unknown) => ({
-  $group: { _id: id, released: { $sum: { $ifNull: ['$approved_amount', '$amount_requested'] } }, duncit: { $sum: DUNCIT_SHARE } },
+  $group: {
+    _id: id,
+    released: { $sum: { $ifNull: ['$approved_amount', '$amount_requested'] } },
+    duncit: ofSettledPod(SETTLED_SHARE),
+    settled_gst: ofSettledPod({ $ifNull: ['$breakdown.gst_amount', 0] }),
+  },
 });
 
 interface Money { collected: number; gst: number; captured: number; failed: number }
 interface SumRow { amount: number; count: number }
-interface Released { released: number; duncit: number }
+interface Released { released: number; duncit: number; settled_gst: number }
 
 const firstSum = (rows: SumRow[]) => rows[0] ?? { amount: 0, count: 0 };
 const sumOf = <K extends string>(rows: ReadonlyArray<Record<K, number>>, field: K) =>
@@ -74,7 +82,7 @@ export interface RevenuePeriod extends Money, Released {
   payers: number;
   refunded: number;
   refunds: number;
-  /** Money released per release kind (host, venue, club admin, brand). */
+  /** Money released per release kind (host, venue, club admin, brand, rented items). */
   byKind: Map<string, number>;
 }
 
@@ -107,6 +115,7 @@ export async function loadRevenuePeriod(from: Date, to: Date): Promise<RevenuePe
     refunds: refund.count,
     released: sumOf(releases, 'released'),
     duncit: sumOf(releases, 'duncit'),
+    settled_gst: sumOf(releases, 'settled_gst'),
     byKind: new Map(releases.map((row) => [row._id, Math.round(row.released)])),
   };
 }
@@ -150,11 +159,23 @@ export async function loadRevenueDays(from: Date, to: Date, zone: string) {
   return { payments, refunds, releases, withdrawals };
 }
 
-/** Captured payments per gateway and per thing bought — a handful of rows. */
+interface PaymentMixRow {
+  _id: { gateway: string | null; target: string | null; shop: string | null };
+  count: number;
+  amount: number;
+}
+
+/** Captured payments per gateway, thing bought and shop — a handful of rows. */
 export const loadPaymentMix = (from: Date, to: Date) =>
-  PaymentModel.aggregate<{ _id: { gateway: string | null; target: string | null }; count: number; amount: number }>([
+  PaymentModel.aggregate<PaymentMixRow>([
     { $match: { status: { $in: CAPTURED }, created_at: inRange(from, to) } },
-    { $group: { _id: { gateway: '$gateway', target: '$target_type' }, count: { $sum: 1 }, amount: { $sum: '$total' } } },
+    {
+      $group: {
+        _id: { gateway: '$gateway', target: '$target_type', shop: { $ifNull: ['$metadata.store.channel', null] } },
+        count: { $sum: 1 },
+        amount: { $sum: '$total' },
+      },
+    },
   ]);
 
 export interface PodMoney { _id: Types.ObjectId; collected: number; payments: number; refunded: number }

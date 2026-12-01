@@ -16,22 +16,36 @@ interface JsonCall {
   variables: Record<string, string>;
   detail: string;
   maxTokens: number;
+  /** Pictures the model looks at beside the words. */
+  images?: readonly string[];
+  /** Who asked, for the usage log. */
+  userId?: string;
 }
+
+/** The words alone, or the words and the pictures as the parts a vision call takes. */
+const withImages = (words: string, images: readonly string[]): unknown =>
+  images.length === 0 ? words : [{ type: 'text', text: words }, ...images.map((url) => ({ type: 'image_url', image_url: { url, detail: 'low' } }))];
 
 export async function askForJson(call: JsonCall): Promise<Record<string, unknown>> {
   const [system, user] = await Promise.all([resolvePrompt(call.systemKey), resolvePrompt(call.userKey, call.variables)]);
-  const res = await openaiChat({
-    task: call.task,
-    detail: call.detail,
-    model: system.model,
-    temperature: 0.4,
-    max_tokens: call.maxTokens,
-    json: true,
-    messages: [
-      { role: 'system', content: system.content },
-      { role: 'user', content: user.content },
-    ],
-  });
+  const ask = (images: readonly string[]) =>
+    openaiChat({
+      task: call.task,
+      detail: call.detail,
+      model: system.model,
+      temperature: 0.4,
+      max_tokens: call.maxTokens,
+      json: true,
+      ...(call.userId ? { user_id: call.userId } : {}),
+      messages: [
+        { role: 'system', content: system.content },
+        { role: 'user', content: withImages(user.content, images) },
+      ],
+    });
+  const images = call.images ?? [];
+  let res = await ask(images);
+  // A picture the model could not fetch or read: the words are still worth judging.
+  if (!res.ok && res.status === 400 && images.length > 0) res = await ask([]);
   if (!res.ok) throw new GraphQLError(res.message, { extensions: { code: 'AI_UNAVAILABLE' } });
   const parsed = parseObject(res.content);
   if (!parsed) {

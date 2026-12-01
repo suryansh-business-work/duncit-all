@@ -29,15 +29,21 @@ const toPicked = (asset: ImagePickerAsset): PickedMedia => ({
   height: asset.height || null,
 });
 
+/** Pictures, pictures and videos, or only videos. */
+const mediaTypesFor = (videos: boolean | 'only' | undefined): ('images' | 'videos')[] => {
+  if (videos === 'only') return ['videos'];
+  return videos ? ['images', 'videos'] : ['images'];
+};
+
 /**
  * Open the phone's photo picker (no permission prompt: the system picker
  * hands over only what is chosen). Nothing when the person backs out.
  */
 export async function pickMedia(
-  options: { multiple?: boolean; videos?: boolean } = {},
+  options: { multiple?: boolean; videos?: boolean | 'only' } = {},
 ): Promise<PickedMedia[]> {
   const result = await launchImageLibraryAsync({
-    mediaTypes: options.videos ? ['images', 'videos'] : ['images'],
+    mediaTypes: mediaTypesFor(options.videos),
     allowsMultipleSelection: Boolean(options.multiple),
     quality: 1,
   });

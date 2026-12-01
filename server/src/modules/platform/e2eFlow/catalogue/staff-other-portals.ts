@@ -811,7 +811,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Portal Shell: Dashboard layout customisation',
     description:
-      'Every console dashboard renders through @duncit/dashboard: widgets can be dragged, resized, saved per user per dashboard id, cancelled or reset. Includes the shared WelcomeDashboard greeting and account card.',
+      'Every console dashboard renders through @duncit/dashboard: widgets can be dragged, resized, saved per user per dashboard id, cancelled or reset. Includes the shared WelcomeDashboard and its account card.',
     sub_flows: [
       {
         name: 'Rearrange and save a dashboard',
@@ -842,10 +842,10 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
-        name: 'Welcome dashboard greeting and account card',
-        description: 'The me-driven welcome header used by HR, Employee and Ads.',
+        name: 'Welcome dashboard account card',
+        description: 'The me-driven dashboard used by HR, Employee and Ads.',
         steps: [
-          ['Open the HR dashboard', 'A spinner shows while me loads, then "Welcome back, <first name>", the portal tagline and one outlined chip per role (underscores replaced by spaces)'],
+          ['Open the HR dashboard', 'A spinner shows while me loads, then the panels; there is no greeting, no tagline and no role chip above them'],
           ['Read the "Your account" card', 'It shows Name, Email, Phone (extension and number) and Member since as a date, with "—" for missing values'],
           ['Make the me query fail', 'The dashboard shows a red alert with the parsed API error'],
         ],
@@ -864,7 +864,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         description: 'Sign in and land on the welcome dashboard.',
         steps: [
           ['Open hr.duncit.com while signed out', 'The login card shows the "HR" chip, tagline "Manage people, attendance and HR operations." and promo "People, organised"'],
-          ['Sign in with an HR_MANAGER account', 'The app opens / titled "Duncit HR" with "Welcome back, <name>" and the account card'],
+          ['Sign in with an HR_MANAGER account', 'The app opens / titled "Duncit HR" with the account card and no greeting'],
           ['Look at the sidebar', 'Only "Dashboard" is listed; there is no modules section on the dashboard'],
           ['Open /profile from the account menu', 'The shared profile page shows the HR_MANAGER role chip'],
           ['Type any other path such as /leave', 'The app redirects to /'],
@@ -891,7 +891,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Employee opens the dashboard',
         description: 'Sign in and navigate the three-item sidebar.',
         steps: [
-          ['Sign in to employee.duncit.com with an EMPLOYEE account', 'The dashboard shows "Welcome back, <name>", tagline "Your profile, requests and workplace tools." and the "Your account" card'],
+          ['Sign in to employee.duncit.com with an EMPLOYEE account', 'The dashboard shows the "Your account" card, with no greeting and no role chips'],
           ['Look at the sidebar', 'It lists "Dashboard", "My Expenses" and "My Targets"'],
           ['Click "My Expenses"', 'The app routes to /expenses'],
           ['Sign in with an account that has no EMPLOYEE role', 'The login alert shows "You do not have access to this portal"'],
@@ -1252,7 +1252,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Filter the call log',
         description: 'Task and area filters come from the server task catalogue.',
         steps: [
-          ['Open OpenAI > Logs', 'The page "OpenAI Logs" lists When, Status, Task (label with detail), Area, Model, Tokens (in · out), Cost, Took and Reason, newest first'],
+          ['Open OpenAI > Logs', 'The page "OpenAI Logs" lists When, Status, Task (label with detail), Area, Model, Person, App or portal, Device, Tokens (in · out), Cost, Took and Reason, newest first; background work has no person'],
           ['Filter Status to "Not configured"', 'Only SKIPPED rows remain, shown with a warning chip'],
           ['Filter Task to a catalogue task and Area to a module', 'Only matching rows remain'],
           ['Search a model name in "Search task, model, detail or reason"', 'Matching rows remain'],
@@ -1268,6 +1268,58 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
           ['Read the facts', 'Task (label and key), Area, Detail, Model, Tokens, Cost (or "unpriced model"), Took, HTTP (or "never sent") and When in the admin date format'],
           ['Read the text blocks', '"Prompt sent" and "Answer returned" show the stored previews; an error message shows in red for failures'],
           ['Click Close', 'The drawer closes'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'AI: Usage and limits',
+    description:
+      'Who may use how much AI, at /limits in the AI portal (SUPER_ADMIN, AI_MANAGER). Each person, each channel (mWeb, native, portals) and each app has an allowance per period: 5 USD a month by default for a person and for each channel. A call counts against its person, channel and app; the first one used up refuses the next call.',
+    sub_flows: [
+      {
+        name: 'Set, extend, switch off and reset a limit',
+        description: 'People and Apps & Portals share the same actions (setAiLimit, addAiLimitExtra, setAiLimitBlocked, resetAiLimit).',
+        steps: [
+          ['Open Usage & Limits > Overview', 'The budgets of mWeb, Native app and Portals show "$x of $5" with a bar and a status, and "How limits work" explains the rules with the figures in force'],
+          ['Open People, click the menu of a person and choose "Change limit", pick "Own limit", enter 20 dollars and save', 'A toast says "Saved" and the row reads "$x of $20"'],
+          ['Choose "Give extra" for the same person and save 5', 'The limit reads $25 until the period ends'],
+          ['Choose "Switch AI off" and confirm', 'The status reads "Switched off" and the person\'s next AI call is refused'],
+          ['Choose "Back to default" and confirm', 'The person is on the default limit and can use AI again'],
+          ['Click "Set a limit for someone", type two letters of a name and pick a person', 'The limit form opens for that person even when they have not used AI yet'],
+          ['Sign in as an AI_MANAGER and change your own limit', 'The save is refused: "You cannot change your own AI limit. Ask a Super Admin."'],
+        ],
+      },
+      {
+        name: 'Reach a limit',
+        description: 'aiLimitRefusal in the OpenAI funnel, the response extension ai_limit, and the emails ai-limit-reached and ai-limit-reached-admin.',
+        steps: [
+          ['Set your limit to 0.01 USD as a Super Admin and use an AI feature until it is used up', 'The next AI call is refused and the dialog "Your AI usage limit is reached" opens with what was used and when it starts again'],
+          ['Check the inboxes', 'You get "Your Duncit AI usage limit is reached" once, and every AI manager and Super Admin gets "AI usage limit reached: <you>" once, however many calls are refused'],
+          ['Upload a picture that is screened by AI Monitoring', 'The scan still runs: safety checks are never stopped by a limit'],
+          ['Set mWeb\'s budget to 0 under Apps & Portals and use Ask Duncit on mWeb', 'The dialog says "The AI budget here is used up"; the native app still answers'],
+          ['Switch limits off in Settings', 'AI answers again and usage is still counted'],
+        ],
+      },
+      {
+        name: 'Request more usage and answer it',
+        description: 'requestMoreAiUsage and decideAiLimitRequest; one open request per person.',
+        steps: [
+          ['In the "limit reached" dialog press "Request more usage", enter 10 and a reason of ten characters or more, and send', '"Your request was sent to the admins." and the admins get the email "AI usage request from <you>"'],
+          ['Open Profile > AI usage (mWeb: Menu > AI usage)', 'The request shows as waiting and the request button is gone'],
+          ['Open Usage & Limits > Requests as an admin, press Answer and approve "Until this period ends"', 'A toast says "Approved. They can use AI again.", the person is emailed and their next AI call runs'],
+          ['Answer another request with "Decline" and no note', 'The form refuses: "Say why you decline."'],
+          ['Answer a request in two tabs', 'The second answer is refused: "That request was already answered"'],
+        ],
+      },
+      {
+        name: 'Read the history and the own subscriptions',
+        description: 'aiUsageReport and aiSubscriptionReport.',
+        steps: [
+          ['Open Usage & Limits > History', 'Cost, requests, tokens and refusals over the range, cost per day, and tabs by person, app or portal, device, AI feature and model'],
+          ['Pick "Native app" in From', 'Every figure narrows to the native app'],
+          ['Use a Duncit tool from a connected Claude and open Own Subscriptions', 'The call is listed under the person and Claude, with "Paid by Duncit" showing only what Duncit\'s own AI cost'],
+          ['Ask Ask Duncit the same question', 'It is counted in History, not in Own Subscriptions'],
         ],
       },
     ],

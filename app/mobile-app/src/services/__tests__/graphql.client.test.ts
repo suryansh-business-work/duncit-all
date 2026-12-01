@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { config } from '@/constants/config';
 import { getAuthToken } from '@/services/auth-token';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useAiLimitStore } from '@/stores/ai-limit.store';
 import { useConsentStore } from '@/stores/consent.store';
 import { ApiError } from '@/utils/errors';
 
@@ -159,6 +160,41 @@ describe('graphqlRequest', () => {
     );
     await expect(graphqlRequest(DOC)).rejects.toThrow('Bad input');
     expect(mockRequest).toHaveBeenCalledTimes(1);
+  });
+
+  it('raises the AI limit dialog when a usage limit stopped the call, and only then', async () => {
+    useAiLimitStore.setState({ notice: null });
+    mockRequest.mockRejectedValueOnce(
+      new ClientError(
+        {
+          status: 200,
+          errors: [{ message: 'Bad input', extensions: { code: 'BAD_USER_INPUT' } }],
+        } as never,
+        { query: 'q' } as never,
+      ),
+    );
+    await expect(graphqlRequest(DOC)).rejects.toThrow('Bad input');
+    expect(useAiLimitStore.getState().notice).toBeNull();
+    mockRequest.mockRejectedValueOnce(
+      new ClientError(
+        {
+          status: 200,
+          errors: [
+            {
+              message: 'Used up',
+              extensions: {
+                code: 'AI_UPSTREAM_ERROR',
+                ai_limit: { scope: 'CHANNEL', reason: 'USD', limit_usd: 5 },
+              },
+            },
+          ],
+        } as never,
+        { query: 'q' } as never,
+      ),
+    );
+    await expect(graphqlRequest(DOC)).rejects.toThrow('Used up');
+    expect(useAiLimitStore.getState().notice).toMatchObject({ scope: 'CHANNEL', limit_usd: 5 });
+    useAiLimitStore.setState({ notice: null });
   });
 
   it('treats a non-Error rejection as a transient transport failure', async () => {

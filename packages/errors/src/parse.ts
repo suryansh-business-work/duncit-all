@@ -71,6 +71,8 @@ const KIND_BY_CODE: Record<string, IssueKind> = {
   BAD_GATEWAY: 'SERVER',
   AI_NOT_CONFIGURED: 'SERVER',
   AI_UPSTREAM_ERROR: 'SERVER',
+  // The person's AI allowance is used up: a rule to explain, not a fault to report.
+  AI_LIMIT_REACHED: 'VALIDATION',
 };
 
 const NETWORK_HINTS = ['failed to fetch', 'network request failed', 'load failed', 'networkerror'];

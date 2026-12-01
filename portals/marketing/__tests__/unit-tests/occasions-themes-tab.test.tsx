@@ -43,7 +43,7 @@ const renderTab = (mocks: MockedResponse[]) =>
     routes: (
       <>
         <Route path="/" element={<ThemesTab />} />
-        <Route path="/occasions/themes/:key" element={<Landed />} />
+        <Route path="/occasions/app/themes/:key" element={<Landed />} />
       </>
     ),
   });
@@ -131,7 +131,7 @@ describe('ThemesTab', () => {
     dialog = await screen.findByRole('dialog', { name: 'Duplicate Holi' });
     expect(within(dialog).getByRole('textbox', { name: /Name/ })).toHaveValue('Holi copy');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Duplicate' }));
-    expect(await screen.findByTestId('landed')).toHaveTextContent('/occasions/themes/holi-copy');
+    expect(await screen.findByTestId('landed')).toHaveTextContent('/occasions/app/themes/holi-copy');
     expect(dialogsMock.notify).toHaveBeenCalledWith('Holi copy created. You can edit it now.', 'success');
   });
 });

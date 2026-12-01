@@ -13,7 +13,8 @@ import { podService } from '@modules/pods/pod/pod.service';
 import { MeetingModel } from '@modules/survey/meeting.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import type { GraphQLContext } from '@context';
-import { hasRole, requireRole } from '@middleware/rbac';
+import { pricingInclusionStaffOnly } from '@modules/finance/finance/pricingInclusion';
+import { hasRole, requireAuth, requireRole } from '@middleware/rbac';
 import { effectiveOfferSettings, requestOfferDefaults, toOfferSettingsPub, type IVenueOfferSettings } from './venue.offerSettings';
 import { venueHostTermsFor } from './venue.hostTerms';
 import {
@@ -34,7 +35,6 @@ const VENUE_GOVERN = consoleGovernors('VENUE');
 // the refund ladder. Finance sets these too (Finance portal → overrides).
 const VENUE_FINANCE = [...VENUE_GOVERN, 'FINANCE_MANAGER'];
 // Granted with a venue's approval; an owner acts on their own venues only.
-const VENUE_OWNER = 'VENUE_OWNER';
 // Permanent hard-delete is a developer-only action (mirrors the API-key gate).
 const DEVELOPER_DELETE = ['SUPER_ADMIN', 'DEVELOPERS_MANAGER'];
 
@@ -268,15 +268,14 @@ export const venueResolvers = {
       );
     },
     // The venue's two venue-offer pricing switches: whoever sets its deductions,
-    // or a venue owner — refused at the door otherwise, and an owner only for
-    // their own venue (checked inside the service).
+    // never its owner — refused at the door, before the input is read.
     setVenuePricingInclusion: async (
       _p: unknown,
       args: { venue_doc_id: string; input: Record<string, unknown> },
       ctx: GraphQLContext
     ) => {
-      const user = requireRole(ctx, [...VENUE_FINANCE, VENUE_OWNER]);
-      return venueService.setPricingInclusion(user.id, hasRole(user, VENUE_FINANCE), args.venue_doc_id, args.input);
+      if (!hasRole(requireAuth(ctx), VENUE_FINANCE)) throw pricingInclusionStaffOnly();
+      return venueService.setPricingInclusion(args.venue_doc_id, args.input);
     },
     updateVenueSettings: async (
       _p: unknown,

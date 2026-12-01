@@ -81,7 +81,7 @@ describe('appInsightsStatus', () => {
       last_error: null,
       first_day: '2025-01-01',
       last_day: '2026-11-20',
-      setup_url: 'https://tech.example.test/?selectedtab_category=GOOGLE_PLAY',
+      setup_url: 'https://tech.example.test/?section=GOOGLE_PLAY',
     });
     expect(apple).toMatchObject({
       store: 'APP_STORE',
@@ -89,7 +89,7 @@ describe('appInsightsStatus', () => {
       missing: ['key_id', 'private_key'],
       status: 'DISCONNECTED',
       first_day: null,
-      setup_url: 'https://tech.example.test/?selectedtab_category=APP_STORE_CONNECT',
+      setup_url: 'https://tech.example.test/?section=APP_STORE_CONNECT',
     });
     expect(JSON.stringify([play, apple])).not.toContain('SECRET');
   });

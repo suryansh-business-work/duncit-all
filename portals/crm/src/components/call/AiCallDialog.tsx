@@ -20,11 +20,10 @@ import {
   type CrmCallPrompt,
   type CrmAiCallResult,
 } from '../../api/call.gql';
-import { SERVAM_VOICES } from '../../config/servam-voices';
 import { useCallSocket } from '../../hooks/useCallSocket';
 import { useCallReconcile } from '../../hooks/useCallReconcile';
 import { isTerminalCallStatus, type CallStatus } from '../../lib/callSocket';
-import { parseApiError } from '@duncit/utils';
+import { CRM_AI_CALL_VOICES, crmAiCallVoiceLabel, parseApiError } from '@duncit/utils';
 import { callStatusView } from './callStatusView';
 import CallStage from './CallStage';
 import { useTranslation } from '@duncit/shell';
@@ -123,7 +122,7 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
           alignItems: "center"
         }}>
           <SmartToyIcon color="primary" />
-          <span>AI Call · {lead?.displayName ?? ''}</span>
+          <span>{t('crm.aiCall.title', { vars: { name: lead?.displayName ?? '' } })}</span>
         </Stack>
       </DialogTitle>
       <DialogContent>
@@ -143,7 +142,7 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
               <Typography variant="body2" sx={{
                 color: "text.secondary"
               }}>
-                The AI agent will call the customer and converse using the selected Static Content.
+                {t('crm.aiCall.intro')}
               </Typography>
               <TextField
                 select
@@ -152,7 +151,7 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
                 value={promptId}
                 onChange={(e) => setPromptId(e.target.value)}
                 disabled={loading}
-                helperText={!loading && prompts.length === 0 ? 'No active prompts — add one under AI Call Prompts.' : ' '}
+                helperText={!loading && prompts.length === 0 ? t('crm.aiCall.noPrompts') : ' '}
                 fullWidth
               >
                 {prompts.map((p) => (
@@ -171,9 +170,9 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
                 helperText={t('crm.components.voiceTheAiAgentSpeaksIn')}
                 fullWidth
               >
-                {SERVAM_VOICES.map((v) => (
+                {CRM_AI_CALL_VOICES.map((v) => (
                   <MenuItem key={v.value || 'default'} value={v.value}>
-                    {v.label}
+                    {crmAiCallVoiceLabel(v, t)}
                   </MenuItem>
                 ))}
               </TextField>
@@ -185,7 +184,7 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
         <DuncitButton onClick={handleClose}>{ended ? t('shell.common.close') : t('shell.common.cancel')}</DuncitButton>
         {!placed && (
           <DuncitButton variant="contained" onClick={placeCall} disabled={!promptId || starting}>
-            {starting ? 'Placing…' : 'Start AI call'}
+            {starting ? t('crm.aiCall.placing') : t('crm.aiCall.start')}
           </DuncitButton>
         )}
       </DialogActions>

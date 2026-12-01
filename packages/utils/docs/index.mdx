@@ -67,6 +67,9 @@ exports:
   - 'burstSparks'
   - 'occasionScene'
   - 'occasionFrame'
+  - 'runOccasionCanvas'
+  - 'createPaintCache'
+  - 'paintOp'
   - 'fitScale'
   - 'fitSize'
   - 'PROFILE_MENU_ITEMS'
@@ -621,10 +624,6 @@ exports:
   - 'pricingInclusionFormValues'
   - 'pricingInclusionInput'
   - 'VENUE_PRICING_INCLUSION_DEFAULTS_SDL'
-  - 'MY_VENUE_PRICING_INCLUSION_SDL'
-  - 'SET_MY_VENUE_PRICING_INCLUSION_SDL'
-  - 'SET_VENUE_PRICING_INCLUSION_SDL'
-  - 'SET_HOST_PRICING_INCLUSION_SDL'
   - 'HOST_OFFER_MODELS'
   - 'hostOfferModelsFor'
   - 'freeJustificationInput'
@@ -1568,6 +1567,8 @@ offerBookingArgs({ model: 'PER_HOUR', start_at: '…T18:00Z', end_at: '…T19:20
 | `meetingPlatformOptions` | `(otherLabel: string) => {value,label}[]` | — | The Create-a-Pod dropdown. Only `OTHER` is copy; the rest are product names, identical in every language. |
 | `meetingPlatformName` | `(value: string) => string` | — | `GOOGLE_MEET` → `Google Meet`. Unknown values title-cased, never raw. Also decodes read-only legacy codes (`MICROSOFT_TEAMS`, `SKYPE`, `WEBEX`). |
 | `isMeetingPlatform` | `(value: unknown) => boolean` | — | Whether a stored value is one this build offers. Used by both create-pod zod schemas. |
+| `parseCsv` / `csvRecords` | `(text) => string[][]` / `(text) => Record<string, string>[]` | — | A CSV's non-blank lines as fields (RFC 4180 quotes), or as objects keyed by the trimmed, lower-cased header. |
+| `toCsv` | `(headers, rows) => string` | — | Header line plus one line per row, in the headers' order. |
 | `fileToDataUrl` | `(file: Blob) => Promise<string>` | — | Full `data:<mime>;base64,…` URL. |
 | `fileToBase64` | `(file: Blob) => Promise<string>` | — | Bare base64, prefix stripped. |
 | `base64ToBlob` / `downloadBlob` / `downloadBase64File` / `downloadTextFile` | see source | — | The browser download flow, once. |
@@ -1617,10 +1618,12 @@ if (shouldExtendReelFeed(activeIndex, reels.length)) setCycles((count) => count 
 ### Learnings (tutorials) — `tutorials`
 
 The Learnings page (mWeb `/learnings`, the native `Tutorials` screen at linking path `learnings`; code keeps the tutorial name) reads its
-filters from the URL — `q`, `topic`, `lang` and `v` (a tutorial to bring to the
-front, which is what a shared link carries). A video counts as watched once 90%
-of it has played, or when it ends; both apps call `markTutorialWatched` once at
-that point and the server keeps it idempotent.
+filters from the URL — `q`, `topic`, `lang`, `show` (`saved` or `unwatched`) and
+`v` (a tutorial to bring to the front, which is what a shared link carries). A
+video counts as started after three seconds and as watched once 90% of it has
+played, or when it ends; both apps report each once and the server keeps them
+idempotent. The three-dot menu, the "was this helpful?" arithmetic and the
+insights list come from here too, so both apps offer exactly the same.
 
 ```ts
 const filters = parseTutorialFilters((name) => searchParams.get(name));
@@ -1633,11 +1636,20 @@ if (hasWatchedEnough(video.currentTime, video.duration)) markWatched();
 | `parseTutorialFilters` | `(read: (name) => unknown) => TutorialFilters` | — | Unknown languages are dropped; every value is trimmed. |
 | `tutorialFilterParams` | `(filters) => Record<string, string>` | — | Only the set filters, so a clean feed has a clean URL. |
 | `tutorialFeedVariables` | `(filters, page?) => variables` | — | The `tutorials` query variables, empty filters sent as null. |
-| `hasTutorialFilters` | `(filters) => boolean` | — | Whether search, topic or language narrows the feed. |
+| `hasTutorialFilters` | `(filters) => boolean` | — | Whether search, topic, language or show narrows the feed. |
+| `tutorialSheetFilterCount` | `(filters) => number` | — | How many choices the filter sheet holds — the number on its button. |
+| `NO_TUTORIAL_FILTERS` | `TutorialFilters` | — | Every filter off. |
+| `tutorialMenu` | `(item, options) => TutorialMenuItem[]` | — | The three-dot menu for this member, under Support's switches (`tutorialOptions`). |
+| `DEFAULT_TUTORIAL_OPTIONS` | `TutorialOptionFlags` | — | What the apps offer until the switches arrive; the server's own defaults. |
+| `nextTutorialRating` / `withTutorialRating` | `(item, helpful)` / `(item, next)` | — | The answer a tap sends (the same one again takes it back), and the card after it. |
+| `withTutorialSave` | `(item) => { saved_by_me, save_count }` | — | The card after a tap on save. |
+| `tutorialInsightFigures` | `(item) => { key, labelKey, value }[]` | — | What "Insights" shows a member about one video. |
+| `hasStartedTutorial` | `(position) => boolean` | — | True from `TUTORIAL_PLAY_SECONDS` (3). |
 | `hasWatchedEnough` | `(position, duration) => boolean` | — | True at `TUTORIAL_WATCHED_RATIO` (0.9); a zero or unknown duration never counts. |
 | `tutorialShareUrl` | `(origin, id) => string` | — | `<origin>/learnings?v=<id>`. |
 | `formatTutorialDuration` | `(seconds) => string` | — | `2:05`; an hour or more reads `1:02:05`. |
 | `withFocusedFirst` | `(rows, focusId) => rows` | — | Moves the shared tutorial to the front of its page. |
+| `TUTORIAL_SHOW_OPTIONS` | `{ value, labelKey }[]` | — | Saved / Not watched yet in the filter sheet. |
 | `TUTORIAL_LANGUAGE_OPTIONS` | `{ value, labelKey }[]` | — | The English / Hindi toggle; labels are `mweb.tutorials.*` keys. |
 | `TUTORIAL_COMMENT_MAX` | `500` | — | Same limit the server enforces. |
 
@@ -2313,11 +2325,12 @@ re-exports it under its old names.
 | Module | What it gives |
 | --- | --- |
 | `crm-dashboard` | `crmRangeToWindow`, `crmLeadsInWindow`, `crmAggregateStages / Priorities / Services / SuperCategories / Totals` — the Dashboard's counts (super categories: most leads first, then by name). |
-| `crm-quality-analytics` | `crmSumCounts`, `crmFormatScore`, `crmShareOf`, `crmIsEmptyAnalytics`, `crmIsoWeekMonday`. |
+| `crm-quality-analytics` | `crmSumCounts`, `crmFormatScore`, `crmShareOf`, `crmRoundPercent`, `crmIsEmptyAnalytics`, `crmIsoWeekMonday`. |
 | `crm-quality-labels` | Copy keys and tones for qualification and Lead Research candidate statuses (`CrmTone`). |
 | `crm-lead-move` | Tools › Move leads: the lead type names (`CRM_MOVE_LEAD_TYPE_KEY`), the outcome keys and tones (`CRM_MOVE_OUTCOME_KEY`, `CRM_MOVE_OUTCOME_TONE`) and `crmMoveRowDetail` (why a lead did not move, or the fields kept in its notes). |
 | `crm-service-targets` | Services Offered: `CRM_SERVICE_TARGETS` (the lead kinds a service applies to), `crmDefaultServiceTargets`, `crmPickServiceTargets`, `crmHasAnyServiceTarget` (at least one must be on), `crmAllServiceTargets` (All on/off), `crmServiceTargetLabelKeys` (the "Applies to" labels), `crmNormalizeServiceTitles` (trimmed, de-duplicated titles). |
 | `crm-lead-lists` | The per-kind lead pages and the reminders calendar: Fill with AI rows (`crmAiParseRecords`, `crmAiRecordToRow`, `crmAiRowError`, `crmAiRowToInput`), Excel import (`CRM_VENUE_IMPORT_FIELDS` / `CRM_HOST_IMPORT_FIELDS`, `crmImportFieldsFor`, `crmImportAutoMatch`, `crmImportReady`, `crmImportMappingInput`), Nearby leads (`crmFormatKm`, `CRM_GEO_PRECISION_KEY`), `crmDueUrgency` (overdue / due soon / later) and `crmCalendarEvents` (reminders and lead follow-ups as one filtered, sorted list). |
+| `crm-lead-form` | The lead forms (portal) and the lead editor (app): what is stored (`crmCleanContacts`, `crmCleanServices`, `crmCleanSocialLinks`, `crmCleanList`, `crmCleanTags`, `crmNumberOrNull`) and read back (`crmServicesToForm`, `crmSocialLinksToForm`, `crmNumberText`), the Services Offered picker (`crmServiceTitles`, `crmPickServices`), and what is wrong in a form (`crmFieldIssues`, `crmSectionErrorCount`, `crmNestedValue`). |
 | `crm-lead-detail` | A lead page's values: `CRM_DASH`, `crmJoinList`, `crmFormatCapacity`, `crmFormatCount`, `crmSafeHref` (http/https only), the status / priority tones and `crmToneOf`, `crmSocialCount`, `crmServicesHint`, `crmWhatsappDigits`, `crmMapsUrl`, and the custom field values (`crmParseDynamicValues`, `crmDynamicValueText`). |
 | `crm-quality-detail` | The lead Quality Score tab: verification, status, gate, auto-check (including the eight Social Intelligence checks read from a profile's recent posts — own events, ticketed events, local hashtags, city match, booking link, engagement rate, posting consistency, collaborations), via and trigger label keys and tones, `crmKeyOr`, `crmQualityTone`, `crmFormatPoints`, `crmRingValue`, `crmEvidenceByKey`, `crmItemNamesOf`, `crmListedRefusals`. |
 | `crm-quality-intel` | Lead Quality V2 on the Quality Score tab: diagnostic, Instagram finding (signal, status, kind) and evidence provenance (method, confidence) label keys and tones, `crmIsApiDiagnostic` and `crmSplitDiagnostics` (API trouble kept apart from what a check says about the lead), `crmEvidenceFreshness` (FRESH / STALE / none) and `crmFormatDelta` (a preview's signed score change). |
@@ -2335,9 +2348,16 @@ re-exports it under its old names.
 | `crm-wa-view` | What a screen does with a lead filter: edit it as a draft (`toWaDraft` / `fromWaDraft`, rules and groups with ids), the quick chips (`WA_QUICK_FILTERS`, `withWaQuick`), say it in words (`waRuleText`, `waGroupText`), and `isWaOptedOut`. |
 | `campaign-codes` | Marketing campaigns, in words: every code the server answers as a label key, with a tone where it is shown as a chip. Lists (`CAMPAIGN_CHANNELS`, `CAMPAIGN_STATES`, `CAMPAIGN_RECIPIENT_STATUSES`, `CAMPAIGN_SKIP_REASONS`, `CAMPAIGN_EVENT_KINDS`, `CAMPAIGN_EVENT_SOURCES`, `CAMPAIGN_DEVICES`, `CAMPAIGN_PERSON_TYPES`, `CAMPAIGN_AUDIENCE_KINDS`) and their words (`campaignChannelKey`, `campaignStateView`, `campaignRecipientStatusView`, `campaignReasonKey`, `campaignEventView`, `campaignEventSourceKey`, `campaignDeviceKey`, `campaignDeviceTypeKey`, `campaignPersonKey`, `campaignAudienceKey`); `campaignOpenKeys` says "opened", "read" or "seen" as the channel does. Also used by `@duncit/campaign-history` in Admin and Marketing. |
 | `campaign-history` | One person's part in a campaign: `campaignRecipientFacts` (what its channel cannot do is left out), `campaignAboutFacts` and `campaignFactText`, `campaignOutcome` (the furthest they got), `campaignNotice` (why it did not reach them), `campaignRowLine`, `campaignStory` (every step in order, with the ones only their own row remembers), `campaignClickedLinks`, `campaignEventDevice` / `campaignEventPlace` / `campaignEventSource` (how it is known), and `campaignSummaryTiles` (the figures over the list). A surface passes its own `CampaignWords`: `t`, dates and money. |
-| `crm-whatsapp` | Tools › WhatsApp Lead Generator: the poll, stuck-restart and extraction-poll timings (`WA_*`), `waConnectionStatusView` / `waExtractionView` (label key + tone), `waExtractionPercent`, `waInitialConnectStep`, `waFirstStatusAction`, `waShouldRetryError`. |
+| `crm-whatsapp` | Tools › WhatsApp Lead Generator: the poll, stuck-restart and extraction-poll timings (`WA_*`), `waConnectionStatusView` / `waExtractionView` (label key + tone), `waExtractionPercent`, the linked accounts (`waAccountsToStart`: what starts by itself when the screen opens, `waNoneConnected`: none of the known accounts is connected, `waAccountsView`: the one whose QR is shown and the linked ones, `waAccountLabel`, `waAccountOptions`: the accounts the data can be limited to), `waShouldRetryError`. |
 | `crm-managed-options` | The Amenities / Event Suitability lists: `crmSortManagedOptions` (by place, then name), `crmFilterManagedOptions` (name search), `crmNextManagedOrder` (after the last entry). |
-| `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. |
+| `background-jobs` | A person’s background work (portal header drawer, CRM app’s Background tasks): the `BackgroundJob` type, `isJobRunning`, `jobPercent`, `overallPercent`, the copy keys `JOB_TITLE_KEYS` / `JOB_STATUS_KEYS` / `JOB_FAILED_KEYS`, `backgroundJobNotice` (how a job ended, null for a cancel) and `settledJobs` (which jobs just stopped, given what each was last seen doing). |
+| `table-rows` | A table’s rows on their way out: `fetchEveryRow` (every page at the server’s ceiling), `csvField` / `csvText` (quoted, never a formula, UTF-8 BOM), `rowsToJson` (no `__typename`) and `tableApiUrl` (the GET URL of a `<name>Table` query). Used by `@duncit/table` and the CRM app’s list tools. |
+| `table-query` | A table’s column filters and the query run over rows in hand: the operators and their copy (`TABLE_TEXT_OPS`, `TABLE_NUMBER_OPS`, `TABLE_OPERATOR_KEYS`), a filter while it is edited (`emptyTableDraft`, `tableDraftToFilter`, `tableFilterToDraft`; whole days for dates), its words on a chip (`tableFilterLabel`), the first sort direction of a type (`tableFirstSortDir`), `readTableField` (dotted paths) and `queryTableRows` (search, filters and sort in memory, as the server would). Used by `@duncit/table` and the CRM app’s list controls. |
+| `dashboard-layout` | A saved dashboard arrangement: `normaliseDashboardSlot` (inside the twelve columns), `compareDashboardSlots` (reading order), `resolveDashboardLayout` (saved slots, then the defaults) and `swapDashboardSlots` (one place earlier or later). Used by `@duncit/dashboard` and the CRM app’s Dashboard; `crmDashboardDefaults` / `CRM_DASHBOARD_LAYOUT` / `CRM_DASHBOARD_ID` (`crm-dashboard`) are the CRM one’s widgets. |
+| `crm-lead-research` | CRM › Lead Research: the origin, approval outcome, source and discovery status keys and tones, `CRM_DISCOVERY_STATS` (every count a discovery keeps), `CRM_DECISION_NOTE_MAX`, `crmLabelOf` (a value’s copy, or the raw value this build does not know), `crmDiscoveryErrorKey`, `crmCandidatePoints`, `crmCandidateItemNames`, `crmCandidateContacts` (first phone and email, how many more) and `crmCandidateInstagram` (a handle alone still opens the profile). |
+| `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. AI Call: `CRM_AI_CALL_VOICES` (the Sarvam speakers an AI Call can use, the Tech portal’s default first), `crmAiCallVoiceLabel` ("Anushka (female)") and `crmCallNumber` ("+91 98…", a dash without a number). |
+| `login-activity` | Profile › Login activity in every console and the Duncit CRM app, in words: `loginMethodOptions` / `loginMethodLabel`, `loginDeviceLabel` ("Chrome on Windows · Computer"), `loginPlaceLabel`, `loginSurfaceLabel` and `lastSignInVia` ("with password"). Whatever is not known reads "Unknown". |
+| `portal-roles` | A staff account's roles: `roleLabel`, `roleTitle`, `roleSummary` (the first role and how many more) and `portalsByRole` (the consoles each role opens, from the server's own `required_roles`). The header's role info, Profile › Access roles and the Duncit CRM app. |
 
 ```ts
 crmToCallStatus('RINGING')                 // 'RINGING' — anything else the API sends reads as null
@@ -2582,7 +2602,7 @@ falls back to the plain `podMapLink` search when it has none.
 | Export | Signature | Meaning |
 | --- | --- | --- |
 | `SHARE_LINK_MUTATION` | `string` | The `shareLink(target, ref)` document, parsed by each surface's own client. |
-| `ShareLinkTarget` | `'POD' \| 'POD_LOCATION' \| 'POD_FEEDBACK' \| 'POD_MEDIA' \| 'CLUB' \| 'PROFILE' \| 'POST' \| 'POD_IDEA' \| 'GIFT_CARD' \| 'REFERRAL'` | Mirrors the server enum. Each one has its own campaign. |
+| `ShareLinkTarget` | `'POD' \| 'POD_LOCATION' \| 'POD_FEEDBACK' \| 'POD_MEDIA' \| 'CLUB' \| 'PROFILE' \| 'POST' \| 'POD_IDEA' \| 'GIFT_CARD' \| 'REFERRAL' \| 'VENUE_PAGE' \| 'VENUE_MENU' \| 'HOST_PAGE' \| 'TUTORIAL'` | Mirrors the server enum. Each one has its own campaign. |
 | `trackedShareUrl` | `(fetcher, target, ref, plainUrl) => Promise<string>` | The link to hand out; `plainUrl` when it cannot be minted. |
 | `trackedPodShareLinks` | `(resolve, podId, plainUrl, plainMapUrl) => Promise<PodShareLinks>` | The pod link and its venue map link together. |
 | `clearShareLinkCache` | `() => void` | Drops the session cache — sign-out and tests. |
@@ -3894,6 +3914,13 @@ const ops = occasionFrame(scene, seconds); // overlays → particles → firewor
 // ops: { op: 'mark' | 'art' | 'image' | 'dot' | 'radial' | 'linear', … } — a renderer paints them.
 ```
 
+On the web `runOccasionCanvas(canvas, look, options)` is that renderer: sized to the window (or its
+parent box with `contained`), at most 2x density, re-laid-out on resize, paused while the tab is
+hidden. `still` paints one frame (`stillAt` seconds in), `startAt` picks an animation up where it was
+paused, and the returned function releases every listener and frame. `paintOp(ctx, op, cache, width)`
+paints one operation, with a `createPaintCache()` that keeps parsed paths between frames. mWeb
+(`@duncit/ui`) and the websites (`@duncit/brand`) both draw with it.
+
 Shape and artwork names are a server enum too (`server/src/modules/crm/marketing/occasions`); a name
 this build does not know is skipped, never thrown on.
 
@@ -4139,8 +4166,8 @@ own (for the offers they send) → the venue's → Finance › Default Deduction
 means "follow the next one". The server resolves and applies them and freezes the answer on every
 quote, so changing a switch never moves a price already offered or agreed, and counters reuse the
 opening offer's switches. This module names the switches, maps a form to the API's input and
-carries the operations as SDL strings; Finance, the Venues and Hosts consoles, the Partners
-console, mWeb and the native app all read it. The MUI fields are `@duncit/availability-calendar`'s
+carries the read of Finance's defaults; Finance and the Venues and Hosts consoles read it. Only
+Duncit staff set the switches — no partner surface shows them. The MUI fields are `@duncit/availability-calendar`'s
 `PricingInclusionFields`, the rules `@duncit/forms` `pricingInclusionSchema`.
 
 | Export | Meaning |
@@ -4154,8 +4181,7 @@ console, mWeb and the native app all read it. The MUI fields are `@duncit/availa
 | `pricingInclusionValueKey(value, level)` | A stored switch as a read-only summary phrase: included, on top, or follows the default (venue) / the venue's setting (host). |
 | `pricingInclusionFormValues(own, inherited, level)` | A level's stored switches as form values `{ follow, included }`. A switch left to follow shows the position it follows (`inherited`), so "the default" never reads as off; `DEFAULT` never follows. |
 | `pricingInclusionInput(values, level)` | Form values as the API's `VenuePricingInclusionInput`: a followed switch is sent as `null`; `DEFAULT` always sends its positions. |
-| `VENUE_PRICING_INCLUSION_DEFAULTS_SDL` / `MY_VENUE_PRICING_INCLUSION_SDL` | Finance's defaults (any signed-in user); the signed-in host's own switches beside them. |
-| `SET_MY_VENUE_PRICING_INCLUSION_SDL` / `SET_VENUE_PRICING_INCLUSION_SDL` / `SET_HOST_PRICING_INCLUSION_SDL` | Save the host's own (HOST role), a venue's (its owner, or venue governance and Finance — answers with the `Venue`, so its reads update in place) and a host's by staff (city-scoped). Each field sent is written; one left out is unchanged. Finance's defaults save through `updateFinanceSettings`. |
+| `VENUE_PRICING_INCLUSION_DEFAULTS_SDL` | Finance's defaults (any signed-in user). They save through `updateFinanceSettings`; a venue's switches with `setVenuePricingInclusion` and a host's with `setHostPricingInclusion`, staff only (`@duncit/entity-consoles`). |
 
 ```ts
 const values = pricingInclusionFormValues(venue, defaults, 'VENUE');
@@ -5228,7 +5254,11 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `applyDelta` / `applyToolEvent` / `applyActionEvent` | state transitions | Streamed text, tool progress, proposed changes. |
 | `applyFinal` / `applyFailure` | state transitions | The stored message replaces the stream; or the failure with its code. |
 | `prependOlder` | `(state, older, hasMore)` | Older page above, de-duplicated. |
-| `pageContextFromPath` | `(path) => AskDuncitPageContext` | The entity on screen. |
+| `pageContextFromPath` | `(path) => AskDuncitPageContext` | The entity on screen. A pod on its club's page is `club/pod`. |
+| `visibleToolCalls` / `runningToolTitle` | `(calls) => calls` / `(calls) => string \| null` | What the assistant did for the person (its own plumbing left out), and what it is doing now. |
+| `repeatKeys` | `(names) => string[]` | Keys for a list whose names repeat (the same tool run twice). |
+| `streamingIdOf` / `STALE_ANSWER_MS` / `ASK_DUNCIT_RESYNC_MS` | `(messages, now?) => id \| null` | The answer still being written in a conversation just opened (not one that died), and how often it is read again. |
+| `appPathOf` | `(href, appHosts) => string \| null` | The path a link opens inside the app, or null for any other site. |
 | `isNearBottom` / `NEAR_BOTTOM_PX` | `(offset, threshold?) => boolean` / `80` | Keep following new text only while the reader is at the bottom. |
 | `roleLabelKey`, `suggestionText`, `alertText`, `unavailableKey`, `errorKey`, `actionStatusKey`, `toolStatusKey` | key builders | Localization keys for every server code. |
 | `canDecide` | `(action, now?) => boolean` | Pending and not expired. |
@@ -5239,6 +5269,48 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 
 Renderers: mWeb `pages/ask-duncit-page/*`, native `screens/AskDuncitScreen` + `components/ask-duncit/*`.
 Server: `server/src/modules/ai/askDuncit`.
+
+## AI usage limits — `ai-limits`
+
+Every person, channel (mWeb, native, portals) and app has an AI allowance per period, set in the AI portal's
+Usage & Limits. The first allowance used up refuses the next AI call, and the server puts the refusal on the
+response (`extensions.ai_limit`), so an AI screen needs no code of its own: the transport notices it and one
+dialog per app explains it.
+
+```ts
+import { aiLimitInResponse, aiLimitObserver, aiUsageHeadline, listenForAiLimit, raiseAiLimit } from '@duncit/utils';
+
+// In an Apollo link: pass every result on, and raise the event for a stopped one.
+operation$.subscribe(aiLimitObserver(observer));
+// The one host near the root.
+const stop = listenForAiLimit((notice) => setNotice(notice));
+// A stream or a REST route reports only a code.
+raiseAiLimit(aiLimitFromCode(event.code));
+
+aiUsageHeadline(usage, t); // "$1.20 of $5 used this month"
+```
+
+The web apps hear it through the window event; the native app and the CRM app keep the notice in a store of
+their own, because there is no window. The figures and the sentences are the same on all four.
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `aiLimitInResponse` / `aiLimitInError` | `(response) => AiLimitNotice \| null` | The refusal in a GraphQL response, or in anything an operation threw. |
+| `aiLimitFromCode` | `(code, message?) => AiLimitNotice \| null` | The refusal behind a bare code from a stream or a REST route. |
+| `aiSwitchedOffNotice` | `() => AiLimitNotice` | What a control that is off because an admin switched AI off raises when it is pressed. |
+| `raiseAiLimit` / `listenForAiLimit` | `(notice)` / `(listener) => stop` | The window event the two web apps share. |
+| `aiLimitObserver` | `(observer) => observer` | Passes everything on and raises the event; typed structurally, so no Apollo here. |
+| `aiLimitCopyKeys` | `(notice) => { title, body }` | The dialog's keys: the person's own limit, a shared budget, or AI switched off. |
+| `aiUsageMessageKey` | `(usage) => string` | The sentence under the meter; a shared budget that ran out is said as such. |
+| `aiUsageHeadline`, `aiUsageFacts`, `aiUsageLineText`, `aiRequestAmounts`, `aiNoticeFacts` | `(…, t) => string` | The page's and the dialog's lines. |
+| `aiUsd` / `aiLimitUsd` / `aiTokens` / `aiPercent` | `(number) => string \| number` | USD with a precision that follows the amount, a round limit, grouped tokens, a share kept inside the bar. |
+| `aiUsdLeft` / `aiTopLines` | `(usage)` / `(lines, count?)` | What is left (null without a ceiling); the most used named lines. |
+| `AI_STATE_KEYS`, `AI_STATE_TONES`, `AI_PERIOD_KEYS`, `AI_REQUEST_STATUS_KEYS` | maps | Copy keys and tones of a state, a period and a request. |
+| `AI_REQUEST_BOUNDS` | `{ minUsd, maxUsd, reasonMin, reasonMax }` | The request form's bounds, the server's own. |
+| `AI_USAGE_PATH` | `'/account/ai-usage'` | mWeb's page and the native deep link. |
+
+Renderers: `AiLimitHost` and `AiUsageSection` of `@duncit/forms` (mWeb, every portal), native
+`components/ai-usage`, CRM app `screens/ai-usage`. Server: `server/src/modules/ai/aiLimits`.
 
 ## The Venue Kit plan
 

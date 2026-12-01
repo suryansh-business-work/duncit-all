@@ -49,7 +49,7 @@ export function AskMessageList(props: Readonly<Props>) {
 
   const renderItem = useCallback(
     ({ item }: { item: AskDuncitMessageView }) => (
-      <YStack paddingHorizontal={12} paddingVertical={6}>
+      <YStack paddingHorizontal={16} paddingVertical={6}>
         <AskMessageBubble
           message={item}
           canRollback={props.canRollback}
@@ -73,7 +73,18 @@ export function AskMessageList(props: Readonly<Props>) {
     ],
   );
 
-  if (!messages.length) return <YStack flex={1}>{props.empty}</YStack>;
+  if (!messages.length) {
+    // A conversation still loading is not an empty one.
+    return (
+      <YStack flex={1}>
+        {loadingOlder ? (
+          <Spinner size="small" marginTop={24} aria-label={t('askDuncit.loadingOlder')} />
+        ) : (
+          props.empty
+        )}
+      </YStack>
+    );
+  }
 
   return (
     <YStack flex={1} position="relative">

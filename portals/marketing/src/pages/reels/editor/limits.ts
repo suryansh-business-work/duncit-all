@@ -18,6 +18,10 @@ export const REEL_EDIT_LIMITS = {
   minOverlayWidth: 5,
   maxOverlayWidth: 100,
   minOverlayOpacity: 0.1,
+  maxLowerThirds: 6,
+  minLowerThirdMs: 1000,
+  minEndCardMs: 1500,
+  maxEndCardMs: 8000,
 } as const;
 
 /** A new scene's length when its footage does not say otherwise. */

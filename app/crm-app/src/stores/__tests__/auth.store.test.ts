@@ -3,6 +3,7 @@ import { gqlRequest } from '@/services/graphql.client';
 import { getToken, resetTokenCache } from '@/services/session';
 import { ApiError } from '@/utils/errors';
 import { NoCrmAccessError, useAuthStore } from '../auth.store';
+import { useWorkspaceStore } from '../workspace.store';
 
 const mockPhone = { clearAll: jest.fn() };
 jest.mock('crm-telephony', () => ({
@@ -27,6 +28,7 @@ beforeEach(() => {
   resetTokenCache();
   jest.clearAllMocks();
   useAuthStore.setState({ status: 'loading', user: null, challengeToken: null });
+  useWorkspaceStore.setState({ demo: null, hydrated: false });
 });
 
 describe('signIn', () => {
@@ -134,6 +136,63 @@ describe('bootstrap', () => {
     request.mockRejectedValueOnce(new ApiError('Network error.'));
     await useAuthStore.getState().bootstrap();
     expect(useAuthStore.getState().status).toBe('signedIn');
+  });
+});
+
+describe('the demo workspace', () => {
+  const REVIEW = 'https://review.server.duncit.com';
+  const signedOut = () => useAuthStore.setState({ status: 'signedOut' });
+
+  it('opens from the sign-in screen and is left from it', async () => {
+    signedOut();
+    expect(await useAuthStore.getState().enterDemo(REVIEW)).toBe(true);
+    expect(useWorkspaceStore.getState().demo).toBe(REVIEW);
+    await useAuthStore.getState().leaveDemo();
+    expect(useWorkspaceStore.getState().demo).toBeNull();
+  });
+
+  it('never changes server under a session', async () => {
+    useAuthStore.setState({ status: 'signedIn' });
+    expect(await useAuthStore.getState().enterDemo(REVIEW)).toBe(false);
+    expect(useWorkspaceStore.getState().demo).toBeNull();
+    useWorkspaceStore.setState({ demo: REVIEW, hydrated: true });
+    await useAuthStore.getState().leaveDemo();
+    expect(useWorkspaceStore.getState().demo).toBe(REVIEW);
+  });
+
+  it('drops a session that arrives after the workspace changed', async () => {
+    signedOut();
+    let answer: (value: unknown) => void = () => undefined;
+    request.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    const signingIn = useAuthStore.getState().signIn('asha@duncit.com', 'longenough');
+    await useAuthStore.getState().enterDemo(REVIEW);
+    answer({ login: { token: VERIFIED } });
+    await signingIn;
+    expect(await getToken()).toBeNull();
+    expect(useAuthStore.getState().status).toBe('signedOut');
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('is left by signing out', async () => {
+    signedOut();
+    await useAuthStore.getState().enterDemo(REVIEW);
+    await useAuthStore.getState().signOut();
+    expect(useWorkspaceStore.getState().demo).toBeNull();
+    expect(store.size).toBe(0);
+  });
+
+  it('reopens where its session is, and on Duncit’s own server without one', async () => {
+    store.set('duncit_crm_demo_server', REVIEW);
+    store.set('duncit_crm_token', VERIFIED);
+    request.mockResolvedValueOnce({ me: crmUser });
+    await useAuthStore.getState().bootstrap();
+    expect(useWorkspaceStore.getState().demo).toBe(REVIEW);
+
+    store.delete('duncit_crm_token');
+    resetTokenCache();
+    await useAuthStore.getState().bootstrap();
+    expect(useWorkspaceStore.getState().demo).toBeNull();
+    expect(store.size).toBe(0);
   });
 });
 

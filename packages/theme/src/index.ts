@@ -9,6 +9,7 @@ export { tokens, type Tokens } from './tokens';
 export type { AccentColors, ColorMode, ThemeCtx } from './types';
 export { buildThemeCtx } from './context';
 export { AA_TEXT, contrastRatio, mix, textOn } from './contrast';
+export { CHAT_THEMES, DEFAULT_CHAT_THEME, chatBubbleColors, type ChatBubbleColors, type ChatTheme } from './chat-theme';
 export { createDuncitTheme, buildTheme } from './createDuncitTheme';
 export { buildComponents, type ComponentExtend } from './components';
 export { DuncitThemeProvider, useColorMode } from './DuncitThemeProvider';

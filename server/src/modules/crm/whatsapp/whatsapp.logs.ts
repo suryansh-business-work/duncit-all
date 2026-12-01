@@ -39,9 +39,14 @@ export interface WaLogInput {
   message: string;
   detail?: string;
   action?: WaLogAction;
+  /** The account the problem is about; left out for the first one, or the gateway itself. */
+  account?: string | null;
   /** What makes two reports the same problem; the code and source when left out. */
   key?: string;
 }
+
+/** The first account's problems carry no account, as they did when it was the only one. */
+const accountOf = (account: string | null | undefined): string | null => (account && account !== KEY ? account : null);
 
 /** Work a request starts and does not wait for; a failure nobody else catches is logged. */
 export function inBackground(work: Promise<unknown>, operation: string): void {
@@ -73,6 +78,7 @@ const toLog = (doc: WaGatewayLogDoc) => ({
   level: doc.level,
   source: doc.source,
   code: doc.code,
+  account_id: doc.account_key ?? null,
   message: doc.message,
   detail: doc.detail,
   action: doc.action,
@@ -97,7 +103,8 @@ function splitOpenFilter(input: TableQueryInput): { input: TableQueryInput; base
 export const waLogs = {
   /** Record a problem. Never throws: a log that cannot be written must not break what it reports on. */
   async add(entry: WaLogInput): Promise<void> {
-    const fingerprint = `${entry.source}:${entry.code}:${entry.key ?? ''}`;
+    const account = accountOf(entry.account);
+    const fingerprint = [entry.source, entry.code, entry.key ?? '', ...(account ? [account] : [])].join(':');
     const now = new Date();
     try {
       await WaGatewayLogModel.updateOne(
@@ -107,6 +114,7 @@ export const waLogs = {
             level: entry.level,
             source: entry.source,
             code: entry.code,
+            account_key: account,
             message: entry.message,
             detail: (entry.detail ?? '').slice(0, DETAIL_MAX),
             action: entry.action ?? 'NONE',
@@ -124,9 +132,26 @@ export const waLogs = {
   },
 
   /** Record a failed gateway call under what its error means. */
-  async error(source: WaLogInput['source'], error: unknown, message: string, key?: string): Promise<void> {
+  async error(source: WaLogInput['source'], error: unknown, message: string, key?: string, account?: string | null): Promise<void> {
     logs.server.warn('crm.whatsapp', source, { error });
-    await waLogs.add({ source, message, detail: errorText(error), key, ...classifyGatewayError(error) });
+    await waLogs.add({ source, message, detail: errorText(error), key, account, ...classifyGatewayError(error) });
+  },
+
+  /** Record something a person did to an account (linked it, logged it out). Nothing is left to handle. */
+  async event(code: string, message: string, detail: string, by: { id: string; name: string }): Promise<void> {
+    const now = new Date();
+    await WaGatewayLogModel.create({
+      connection_key: KEY,
+      level: 'INFO',
+      source: 'session',
+      code,
+      message,
+      detail,
+      fingerprint: `session:${code}:${now.getTime()}`,
+      resolved_at: now,
+      resolved_by: by.id,
+      resolved_by_name: by.name,
+    });
   },
 
   async list(input: TableQueryInput | null | undefined) {
@@ -159,10 +184,10 @@ export const waLogs = {
     return res.modifiedCount;
   },
 
-  /** Close every open log of a code, e.g. once the session is connected again. */
-  async autoResolve(codes: string[]): Promise<void> {
+  /** Close every open log of a code about one account, e.g. once its session is connected again. */
+  async autoResolve(codes: string[], account?: string | null): Promise<void> {
     await WaGatewayLogModel.updateMany(
-      { connection_key: KEY, code: { $in: codes }, resolved_at: null },
+      { connection_key: KEY, code: { $in: codes }, account_key: accountOf(account), resolved_at: null },
       { $set: { resolved_at: new Date(), resolved_note: 'AUTO' } }
     );
   },

@@ -4,6 +4,7 @@ import { askDuncitMemory } from '../conversation/askDuncit.memory';
 import { handOver } from '../handover/askDuncit.handover';
 import { passagesText, searchKnowledge, type KnowledgePassage } from '../knowledge/askDuncit.knowledge';
 import { callTool, describeTool, findTools, type EngineIds, type EngineResult } from '../mcp/askDuncit.engine';
+import { quickToolsFor, runQuickTool } from '../mcp/askDuncit.quickTools';
 import { fenceUntrusted } from '../guard/askDuncit.guard';
 import type { TurnContext } from './askDuncit.context';
 
@@ -22,11 +23,12 @@ const str = (description: string, maxLength = 300) => ({ type: 'string', descrip
 
 export function toolDefinitions(ctx: TurnContext): ChatToolDef[] {
   const defs: ChatToolDef[] = [
-    fn('find_tools', 'Find Duncit tools this person may use, by a few words about the task (e.g. "my upcoming pods", "update profile").', { query: str('What you want to do.', 200), limit: { type: 'integer', minimum: 1, maximum: 12 } }, ['query']),
-    fn('describe_tool', 'Read one tool’s parameters before calling it. Only names returned by find_tools.', { name: str('Tool name from find_tools.', 120) }, ['name']),
+    ...quickToolsFor(ctx.policy).map((tool) => tool.definition),
+    fn('find_tools', 'Find Duncit tools this person may use, by a few English words about the task (e.g. "wallet transactions", "update profile"). The best matches come with their parameters.', { query: str('What you want to do.', 200), limit: { type: 'integer', minimum: 1, maximum: 12 } }, ['query']),
+    fn('describe_tool', 'Read one tool’s full parameters, when find_tools did not show them. Only names returned by find_tools.', { name: str('Tool name from find_tools.', 120) }, ['name']),
     fn('call_tool', 'Run a tool for the person. Changes wait for their approval and return "awaiting_approval".', {
-      name: str('Tool name from find_tools.', 120),
-      arguments: { type: 'object', description: 'The tool’s parameters, exactly as describe_tool showed.' },
+      name: str('Tool name from find_tools or from TOOLS FOR THIS REQUEST.', 120),
+      arguments: { type: 'object', description: 'The tool’s parameters, exactly as they were shown. A dotted name such as input.first_name means {"input":{"first_name":…}}.' },
       reason: str('One sentence: why the person wants this.', 300),
     }, ['name', 'arguments', 'reason']),
     fn('flag_out_of_context', 'Record that the request is not about Duncit, before declining it.', { reason: str('Why it is out of scope.', 200) }, ['reason']),
@@ -69,6 +71,16 @@ export function parseArguments(raw: string): Record<string, unknown> | null {
   }
 }
 
+/** What to show while a call runs: the tool in words, or null for the assistant's own plumbing. */
+export function runningTool(ctx: TurnContext, name: string, rawArgs: string): { name: string; title: string } | null {
+  const quick = quickToolsFor(ctx.policy).find((tool) => tool.name === name);
+  if (quick) return { name, title: quick.title };
+  if (name !== 'call_tool') return null;
+  const target = parseArguments(rawArgs)?.name;
+  const tool = typeof target === 'string' ? ctx.caps.byName.get(target) : undefined;
+  return tool ? { name: tool.name, title: tool.title } : null;
+}
+
 export async function dispatchTool(ctx: TurnContext, ids: EngineIds, name: string, rawArgs: string): Promise<DispatchResult> {
   const args = parseArguments(rawArgs);
   if (!args) return out({ error: 'The arguments were not valid JSON. Try again.' });
@@ -83,7 +95,7 @@ export async function dispatchTool(ctx: TurnContext, ids: EngineIds, name: strin
       return out({ recorded: true }, { outOfContextReason: String(args.reason ?? '').slice(0, 200) });
     case 'search_knowledge': {
       if (!ctx.settings.features.knowledge_base) break;
-      const passages = await searchKnowledge(String(args.query ?? ''), ctx.role);
+      const passages = await searchKnowledge(String(args.query ?? ''), ctx.role, Math.max(ctx.settings.context.knowledge_passages, 1), { faqs: ctx.settings.context.faqs });
       return { content: fenceUntrusted('knowledge', passagesText(passages)), effects: { knowledge: passages } };
     }
     case 'remember_fact': {
@@ -96,8 +108,11 @@ export async function dispatchTool(ctx: TurnContext, ids: EngineIds, name: strin
       const result = await handOver(ctx, ids.conversationId, args.team, args.summary);
       return out({ status: 'handed_over', ticket: result.ticket_no || result.ticket_id, team: result.team }, { handover: result });
     }
-    default:
+    default: {
+      const quick = await runQuickTool(ctx, ids, name, args);
+      if (quick) return { ...quick, effects: {} };
       break;
+    }
   }
   return out({ error: `There is no tool called ${name}.` });
 }

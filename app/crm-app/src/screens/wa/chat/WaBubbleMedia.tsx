@@ -9,10 +9,12 @@ import type { WaMessage } from '@/features/wa/types';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { CrmAppWaMessageMediaDocument } from '@/graphql/waOps';
 import { useTranslation } from '@/hooks/useTranslation';
+import { shareBase64File } from '@/services/files';
 import { gqlRequest } from '@/services/graphql.client';
 import { WaMediaPreview } from '../WaMediaPreview';
 
 const SCOPE = 'crm-app/WaChat';
+const MAX_EXTENSION = 4;
 
 interface Props {
   message: WaMessage;
@@ -25,6 +27,12 @@ export function kindOfMime(mime: string): string {
   if (mime.startsWith('image/')) return 'IMAGE';
   if (mime.startsWith('video/')) return 'VIDEO';
   return mime.startsWith('audio/') ? 'AUDIO' : 'DOCUMENT';
+}
+
+/** The extension a type is known by, e.g. ".pdf"; nothing for a long or unknown one. */
+export function extensionOf(mime: string): string {
+  const subtype = mime.slice(mime.indexOf('/') + 1).split(';', 1)[0] ?? '';
+  return subtype && subtype.length <= MAX_EXTENSION ? `.${subtype}` : '';
 }
 
 /** A file we sent: it has a public link, so it shows straight away. */
@@ -63,6 +71,18 @@ function GatewayMedia({ message, name }: Readonly<Props>) {
       const { waMessageMedia } = await gqlRequest(CrmAppWaMessageMediaDocument, { id: message.id });
       setMedia(waMessageMedia ?? null);
     });
+  // The share sheet saves the file or opens it in an app that can read it.
+  const download = (file: NonNullable<typeof media>) =>
+    run('download', async () => {
+      const name = message.file_name || `whatsapp-${message.id}${extensionOf(file.mime_type)}`;
+      if (!(await shareBase64File(file.base64, name, file.mime_type)))
+        throw new Error(t('crmApp.listTools.cannotShare'));
+    });
+  const problem = error ? (
+    <Text color="$danger" fontSize="$2" role="alert">
+      {error}
+    </Text>
+  ) : null;
 
   if (media === null) return <Text color="$muted">{t('crmWaGen.chat.mediaGone')}</Text>;
   if (media) {
@@ -77,11 +97,15 @@ function GatewayMedia({ message, name }: Readonly<Props>) {
           name={file}
           alt={shown === 'IMAGE' ? sentBy : file}
         />
-        {shown === 'DOCUMENT' ? (
-          <Text color="$muted" fontSize="$2">
-            {t('crmApp.wa.fileInPortal')}
-          </Text>
-        ) : null}
+        <DuncitButton
+          label={t('crmWaGen.chat.download')}
+          onPress={() => fireAndForget(download(media), logs.crmApp, SCOPE, 'download')}
+          variant="ghost"
+          size="sm"
+          loading={busy !== null}
+          testID={`wa-media-download-${message.id}`}
+        />
+        {problem}
       </YStack>
     );
   }
@@ -95,11 +119,7 @@ function GatewayMedia({ message, name }: Readonly<Props>) {
         loading={busy !== null}
         testID={`wa-media-open-${message.id}`}
       />
-      {error ? (
-        <Text color="$danger" fontSize="$2" role="alert">
-          {error}
-        </Text>
-      ) : null}
+      {problem}
     </YStack>
   );
 }

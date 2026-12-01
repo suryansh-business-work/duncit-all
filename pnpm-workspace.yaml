@@ -40,6 +40,7 @@ packages:
   - portals/tests
   - portals/intel
   - portals/uploads
+  - portals/workflows
   # The pet store: its console and its storefront.
   - portals/ecomm-portal
   - website/ecomm-store

@@ -1,15 +1,18 @@
 import { GraphQLError } from 'graphql';
 import { AudienceListModel } from '../audienceList.model';
 import { marketingWeeklyCap } from '../waMarketingCap';
+import { foundCounts } from '../contactMap/contactMap.people';
+import type { FoundSource } from '../contactMap/contactMap.types';
 import type { ManualContact } from '../waCampaign.recipients';
-import { cleanAudience, type AudienceInput } from './campaignAudience';
-import { exclusionOf, peopleOf, type CampaignAudience, type CampaignPerson } from './campaignPeople';
+import { cleanAudience, handPickedOf, type AudienceInput } from './campaignAudience';
+import { byHandOf, type ByHand } from './campaignByHand';
+import { exclusionOf, peopleOf, type CampaignAudience, type CampaignPerson, type IsExcluded } from './campaignPeople';
 import { campaignSettings } from './campaignSettings.service';
 import { CAMPAIGN_AUDIENCE_KINDS, CAMPAIGN_DEVICES, isAppChannel, type CampaignChannel, type CampaignDevice, type SkipReason } from './campaign.types';
 import { appPlan } from './reach/app.reach';
 import { emailPlan } from './reach/email.reach';
 import { skipCounts, type ReachPlan } from './reach/reach.types';
-import { whatsappPlan } from './reach/whatsapp.reach';
+import { whatsappDetails, whatsappPlan, type WhatsappDetails } from './reach/whatsapp.reach';
 
 /**
  * What a channel makes of an audience before anything is sent: how many it can
@@ -22,17 +25,21 @@ export interface CheckInput {
   audience: AudienceInput & { people?: string[] | null; numbers?: ManualContact[] | null };
   devices?: CampaignDevice[] | null;
   template_params?: string[] | null;
+  include_unnamed?: boolean | null;
   campaign_id?: string | null;
 }
 
-export interface AudienceCheck {
+export interface AudienceCheck extends WhatsappDetails {
   list_id: string | null;
   list_name: string;
   list_kind: string | null;
   list_mode: string | null;
   total: number;
   reachable: number;
+  /** Of whoever is reached, the people put back by hand. */
+  forced: number;
   skips: { reason: SkipReason; count: number }[];
+  found: { source: FoundSource; count: number }[];
   accounts: number;
   no_account: number;
   push: { device: CampaignDevice; count: number }[];
@@ -40,36 +47,51 @@ export interface AudienceCheck {
   checked_at: string;
 }
 
+const NO_DETAILS: WhatsappDetails = { named: 0, unnamed: 0, fallbacks: 0, variables: [] };
 const NO_APP = { accounts: 0, no_account: 0, push: [] as AudienceCheck['push'], without_push: 0 };
 
-async function appCheck(people: readonly CampaignPerson[], isExcluded: (person: CampaignPerson) => boolean, devices: readonly CampaignDevice[]) {
-  const reach = await appPlan(people, { isExcluded, devices });
-  const { accounts, no_account, push, without_push } = reach;
-  return { plan: reach as ReachPlan, app: { accounts, no_account, push: devices.map((device) => ({ device, count: push[device] })), without_push } };
+/** Who is left out of an audience, by its lists and by hand. */
+interface Left {
+  isExcluded: IsExcluded;
+  byHand: ByHand;
 }
 
-async function planFor(input: CheckInput, people: readonly CampaignPerson[], isExcluded: (person: CampaignPerson) => boolean) {
+async function appCheck(people: readonly CampaignPerson[], left: Left, devices: readonly CampaignDevice[]) {
+  const reach = await appPlan(people, { ...left, devices });
+  const { accounts, no_account, push, without_push } = reach;
+  return { plan: reach as ReachPlan, details: NO_DETAILS, app: { accounts, no_account, push: devices.map((device) => ({ device, count: push[device] })), without_push } };
+}
+
+async function planFor(input: CheckInput, people: readonly CampaignPerson[], left: Left) {
   if (input.channel === 'EMAIL') {
     const settings = await campaignSettings();
-    return { plan: await emailPlan(people, { isExcluded, settings, campaign_id: input.campaign_id ?? undefined }), app: NO_APP };
+    return { plan: await emailPlan(people, { ...left, settings, campaign_id: input.campaign_id ?? undefined }), details: NO_DETAILS, app: NO_APP };
   }
   if (input.channel === 'WHATSAPP') {
     const cap = await marketingWeeklyCap();
-    return { plan: await whatsappPlan(people, { isExcluded, cap, params: input.template_params ?? undefined }), app: NO_APP };
+    const params = input.template_params ?? undefined;
+    const plan = await whatsappPlan(people, { ...left, cap, params, includeUnnamed: input.include_unnamed ?? false });
+    return { plan, details: whatsappDetails(plan, params ?? []), app: NO_APP };
   }
   const devices = CAMPAIGN_DEVICES.filter((device) => (input.devices?.length ? input.devices.includes(device) : true));
-  return appCheck(people, isExcluded, devices);
+  return appCheck(people, left, devices);
 }
 
-export async function checkAudience(input: CheckInput): Promise<AudienceCheck> {
+/** What a channel makes of everybody in an audience. */
+export async function planAudience(input: CheckInput) {
   if (input.channel !== 'EMAIL' && input.channel !== 'WHATSAPP' && !isAppChannel(input.channel)) {
     throw new GraphQLError('A social post goes to the account’s followers: there is no audience to check', { extensions: { code: 'BAD_USER_INPUT' } });
   }
   const clean = cleanAudience(input.audience, CAMPAIGN_AUDIENCE_KINDS);
   const audience: CampaignAudience = { ...clean, people: input.audience.people, numbers: input.audience.numbers };
-  const list = clean.list_id ? await AudienceListModel.findById(clean.list_id).select('name kind mode').lean<{ name: string; kind?: string; mode?: string }>() : null;
   const [people, isExcluded] = await Promise.all([peopleOf(audience), exclusionOf(clean.exclude_list_ids)]);
-  const { plan, app } = await planFor(input, people, isExcluded);
+  const byHand = byHandOf(handPickedOf(clean));
+  return { clean, people, byHand, ...(await planFor(input, people, { isExcluded, byHand })) };
+}
+
+export async function checkAudience(input: CheckInput): Promise<AudienceCheck> {
+  const { clean, people, byHand, plan, details, app } = await planAudience(input);
+  const list = clean.list_id ? await AudienceListModel.findById(clean.list_id).select('name kind mode').lean<{ name: string; kind?: string; mode?: string }>() : null;
   return {
     list_id: clean.list_id,
     list_name: list?.name ?? '',
@@ -77,8 +99,11 @@ export async function checkAudience(input: CheckInput): Promise<AudienceCheck> {
     list_mode: list ? (list.mode ?? 'LIVE') : null,
     total: people.length,
     reachable: plan.send.length,
+    forced: plan.send.filter(({ person }) => byHand.isForced(person)).length,
     skips: skipCounts(plan.skip),
+    found: foundCounts(plan.send),
     ...app,
+    ...details,
     checked_at: new Date().toISOString(),
   };
 }

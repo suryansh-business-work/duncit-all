@@ -49,6 +49,7 @@ export const MENU_DESTINATIONS: Readonly<Record<ProfileMenuKey, Destination>> = 
   tour: { route: 'TourGuide', icon: 'explore' },
   plans: { route: 'PodPlans', icon: 'category' },
   'ask-duncit': { route: 'AskDuncit', icon: 'assistant' },
+  'ai-usage': { route: 'AiUsage', icon: 'auto-awesome' },
 };
 
 /** The rounded tile on each section card. */

@@ -48,6 +48,20 @@ export function parseInline(line: string): MdSpan[] {
   return spans.filter((span) => span.text.length > 0);
 }
 
+/**
+ * The path a link opens inside the app, when the link is the app's own page
+ * (`https://<app host>/club/a/pod/b` → `/club/a/pod/b`); null for any other site.
+ */
+export function appPathOf(href: string, appHosts: readonly string[]): string | null {
+  const match = /^https?:\/\/([^/?#\s]+)([/?#]\S*)?$/i.exec(href);
+  if (!match) return null;
+  /* v8 ignore next -- defensive: the pattern matched, so its first group exists */
+  const host = (match[1] ?? '').toLowerCase();
+  const path = match[2] ?? '';
+  if (!appHosts.some((known) => known.toLowerCase() === host)) return null;
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
 const BULLET = /^\s*[-*•]\s+(.*)$/;
 const NUMBERED = /^\s*(\d{1,3})[.)]\s+(.*)$/;
 const HEADING = /^(#{1,3})\s+(.*)$/;

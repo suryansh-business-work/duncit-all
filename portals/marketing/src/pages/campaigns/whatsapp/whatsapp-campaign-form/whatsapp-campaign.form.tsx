@@ -20,7 +20,7 @@ const SAVE = { mutation: SAVE_WHATSAPP_CAMPAIGN, field: 'saveWhatsappCampaign' }
 const DRAFT = { step: 'message', fields: typedFields };
 const READY_MADE: readonly ReadyMade[] = ['ALL_USERS'];
 /** What the server calls otherwise, and what stands on the last step. */
-const places = () => ({ media: { field: 'media_url', step: DRAFT.step }, repeat_every_days: { field: 'repeat_every_days', step: 'review' } });
+const places = () => ({ media: { field: 'media_url', step: DRAFT.step }, repeat_every_days: { field: 'repeat_every_days', step: 'review' }, include_unnamed: { field: 'include_unnamed', step: 'audience' } });
 /** What a button's row holds beside its value. */
 const NEW_BUTTON = { url: '' };
 
@@ -39,7 +39,7 @@ export default function WhatsappCampaignForm({ title, initialValues, campaignId 
     save: SAVE,
     toInput: (values, id) => toDraftInput(values, id, rules),
     draft: DRAFT,
-    asks: ({ template_params }) => ({ templateParams: variablesToCheck(template_params, rules.known) }),
+    asks: ({ template_params, include_unnamed }) => ({ templateParams: variablesToCheck(template_params, rules.known), includeUnnamed: include_unnamed }),
     places,
   });
   const { control, values, getValues, setValue, gate, complete, finish, wizard } = form;
@@ -70,6 +70,7 @@ export default function WhatsappCampaignForm({ title, initialValues, campaignId 
         template={template}
         estimate={cost.estimate}
         gate={named ? gate : null}
+        check={gate.check}
         onVerify={messageRight}
       />
     ),
@@ -78,6 +79,10 @@ export default function WhatsappCampaignForm({ title, initialValues, campaignId 
     rows,
     estimates,
     preview: <ReviewExtras control={control} values={values} skips={gate.check?.skips ?? []} cost={cost} strict={strict} template={template} aisensy={aisensy} />,
+  });
+  const audience = form.audienceStep({
+    readyMade: isKept(kept) ? [...READY_MADE, kept] : READY_MADE,
+    unnamed: { value: values.include_unnamed, onChange: (include) => setValue('include_unnamed', include, { shouldDirty: true }) },
   });
   const checkReview = async () => {
     const right = [await review.check(), await complete('repeat_every_days')];
@@ -90,7 +95,7 @@ export default function WhatsappCampaignForm({ title, initialValues, campaignId 
       {...wizard}
       title={title}
       subtitle={t('marketing.campaigns.summary.whatsapp')}
-      steps={[form.audienceStep({ readyMade: isKept(kept) ? [...READY_MADE, kept] : READY_MADE }), form.detailsStep(), message, { ...review, check: checkReview }]}
+      steps={[audience, form.detailsStep(), message, { ...review, check: checkReview }]}
       errorMessage={wizard.errorMessage ?? (refused ? blocked : null)}
       onSubmit={() => finish(values.when, note)}
     />

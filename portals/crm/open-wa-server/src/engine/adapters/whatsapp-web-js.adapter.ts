@@ -195,7 +195,8 @@ export class WhatsAppWebJsAdapter implements IWhatsAppEngine {
       // The raw answer, `@lid` included: the send resolver addresses a migrated contact by it, while the
       // public getNumberId reports the neutral phone id.
       getNumberId: number => this.contacts.lookupNumberId(number),
-      capInboundMediaFor: (msg, maxBytesOverride, ticket) => this.capInboundMediaFor(msg, maxBytesOverride, ticket),
+      capInboundMediaFor: (msg, maxBytesOverride, ticket, endsRead) =>
+        this.capInboundMediaFor(msg, maxBytesOverride, ticket, endsRead),
       config: this.config,
       getCallbacks: () => this.callbacks,
     };
@@ -272,12 +273,15 @@ export class WhatsAppWebJsAdapter implements IWhatsAppEngine {
    * and (3) run the download through the concurrency limiter for backpressure. Resolves an envelope
    * whenever it has one to build: the payload, or the declared-only marker when no blob is available.
    * With a ticket (PostgreSQL), the download waits for a slot of the session's room first, and that
-   * slot is held until the page download settles, since it cannot be aborted.
+   * slot is held until the page download settles, since it cannot be aborted. A read that walks a page
+   * (history, statuses) passes `endsRead`: a download failure it accepts, a page that died, is thrown
+   * for the read to answer, where live delivery emits the message with the marker.
    */
   private async capInboundMediaFor(
     msg: Message,
     maxBytesOverride?: number,
     ticket?: InboundTicket,
+    endsRead?: (error: unknown) => boolean,
   ): Promise<IncomingMessage['media'] | undefined> {
     if (!isMediaDownloadEnabled()) {
       return declaredOnlyMedia(msg);
@@ -344,6 +348,7 @@ export class WhatsAppWebJsAdapter implements IWhatsAppEngine {
           return result;
         })
         .catch((error: unknown) => {
+          if (endsRead?.(error)) throw error;
           this.logger.warn('Inbound media download failed; emitting the omitted marker', {
             msgId,
             error: String(error),
@@ -760,7 +765,11 @@ export class WhatsAppWebJsAdapter implements IWhatsAppEngine {
     return this.messaging.unpinMessage(chatId, messageId);
   }
 
-  deleteMessage(chatId: string, messageId: string, forEveryone: boolean = true): Promise<string | void> {
+  deleteMessage(
+    chatId: string,
+    messageId: string,
+    forEveryone: boolean = true,
+  ): Promise<{ id?: string; engineChatId: string }> {
     return this.messaging.deleteMessage(chatId, messageId, forEveryone);
   }
 

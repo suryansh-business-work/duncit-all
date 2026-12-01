@@ -1,4 +1,5 @@
-import type { ReelScene, ReelSpec } from '@duncit/gql-types';
+import type { ReelScene } from '@duncit/gql-types';
+import type { ReelSpec } from '../types';
 
 /**
  * Milliseconds to frames — the one place the reel's clock changes unit.
@@ -29,7 +30,7 @@ export interface SceneTiming {
  * to frames can tip a 250 ms overlap on a 500 ms scene over the edge, and a
  * scene whose way in and way out overlap is one Remotion refuses to play.
  */
-export function sceneTimings(spec: ReelSpec): SceneTiming[] {
+export function sceneTimings(spec: Pick<ReelSpec, 'scenes' | 'fps'>): SceneTiming[] {
   const timings: SceneTiming[] = [];
   let cursor = 0;
   for (const scene of spec.scenes) {
@@ -48,6 +49,12 @@ export function sceneTimings(spec: ReelSpec): SceneTiming[] {
 export function reelDurationInFrames(timings: readonly SceneTiming[]): number {
   const last = timings.at(-1);
   return Math.max(1, last ? last.from + last.frames : 1);
+}
+
+/** The whole video in frames: its scenes, then its closing card. */
+export function videoDurationInFrames(spec: Pick<ReelSpec, 'scenes' | 'fps' | 'end_card'>): number {
+  const scenes = reelDurationInFrames(sceneTimings(spec));
+  return spec.end_card ? scenes + Math.max(1, msToFrames(spec.end_card.duration_ms, spec.fps)) : scenes;
 }
 
 /** A window inside a scene, in frames: where it opens and how long it stays (0 ms = to the end). */

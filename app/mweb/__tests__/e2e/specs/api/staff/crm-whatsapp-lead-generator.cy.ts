@@ -7,8 +7,8 @@ import { asRole, call, expectCallsRefused, expectRead } from '../../../support/a
  * connection and the communities, groups, contacts and user leads it has
  * cached — all CRM_RW (SUPER_ADMIN, CRM_MANAGER).
  *
- * Read-only and offline on purpose: waConnection is the STORED status (no
- * gateway call) and never returns the API key; the counters and lists read
+ * Read-only and offline on purpose: waConnection and waAccounts are the STORED
+ * status (no gateway call) and never return the API key; the counters and lists read
  * the cache, as do the contact filters, the advanced lead filter, the lists, the
  * bulk sends, the sending limits and the gateway logs. Nothing connects, scans a
  * QR, extracts, sends a message, starts a bulk send or fetches group members —
@@ -18,6 +18,7 @@ import { asRole, call, expectCallsRefused, expectRead } from '../../../support/a
  */
 
 const CONNECTION = call('waConnection', `query E2eWaConnection { waConnection { base_url session_id has_api_key status phone connected_at } }`);
+const ACCOUNTS = call('waAccounts', `query E2eWaAccounts { waAccounts { id status phone name is_linked } }`);
 const STATS = call('waLeadStats', `query E2eWaStats { waLeadStats { total_leads total_communities total_groups total_contacts } }`);
 const page = (field: string) =>
   call(field, `query E2eWa${field} { ${field}(input: { page: 1, page_size: 1 }) { total page_size items { id } } }`);
@@ -36,7 +37,7 @@ const CONTACTS = call(
 );
 const OPS = {
   facets: call('waLeadFacets', `query E2eWaFacets { waLeadFacets { cities { value count } stages { value count } } }`),
-  contactFacets: call('waContactFacets', `query E2eWaContactFacets { waContactFacets { groups { value count } } }`),
+  contactFacets: call('waContactFacets', `query E2eWaContactFacets { waContactFacets { groups { value count } accounts { value label count } } }`),
   lists: call('waLeadLists', `query E2eWaLists { waLeadLists { id name kind leads_count sendable_count } }`),
   broadcasts: call('waBroadcasts', `query E2eWaBroadcasts { waBroadcasts(input: { page: 1, page_size: 1 }) { total items { id status sent total } } }`),
   safety: call('waSafety', `query E2eWaSafety { waSafety { daily_limit hourly_limit min_gap_seconds max_gap_seconds sent_today health reasons } }`),
@@ -47,7 +48,19 @@ const WRITES = [
   call('waSendMessage', `mutation E2eWaSend { waSendMessage(input: { phone: "919999999999", kind: "TEXT", text: "e2e" }) { id } }`),
   call('waPauseAllBroadcasts', `mutation E2eWaPause { waPauseAllBroadcasts }`),
   call('waResolveGatewayLogs', `mutation E2eWaResolve { waResolveGatewayLogs(ids: []) }`),
+  call('waAddAccount', `mutation E2eWaAdd { waAddAccount { id } }`),
+  call('waLogout', `mutation E2eWaLogout { waLogout { id } }`),
+  call('waPairingCode', `mutation E2eWaPair { waPairingCode(phone: "919999999999") }`),
 ];
+/** What one account knows: as many people as its facet counts, part of everyone, each naming the account. */
+const expectOnlyAccount = (token: string, { value, count }: { value: string; count: number }, everyone: number): void => {
+  const own = call('waContacts', `query E2eWaOwn { waContacts(input: { page: 1, page_size: 5, account: "${value}" }) { total items { accounts } } }`);
+  expectRead<{ total: number; items: { accounts: string[] }[] }>(token, own).then((list) => {
+    expect(list.total, 'matches its facet').to.equal(count);
+    expect(list.total, 'part of everyone').to.be.at.most(everyone);
+    list.items.forEach((contact) => expect(contact.accounts, 'names the account').to.include(value));
+  });
+};
 const QR = call('waQr', `query E2eWaQr { waQr { status } }`);
 
 describe('API · WhatsApp Lead Generator: the stored connection and the cached counts agree', { testIsolation: false }, () => {
@@ -86,7 +99,7 @@ describe('API · WhatsApp Lead Generator: the stored connection and the cached c
   });
 
   it('CWG-03 a member and CITY_ADMIN are refused the connection, the QR, the counters and the lists', () => {
-    const calls = [CONNECTION, QR, STATS, ...Object.values(LISTS)];
+    const calls = [CONNECTION, ACCOUNTS, QR, STATS, ...Object.values(LISTS)];
     expectCallsRefused(memberToken, calls);
     asRole('CITY_ADMIN', (token) => expectCallsRefused(token, calls));
   });
@@ -122,6 +135,21 @@ describe('API · WhatsApp Lead Generator: the stored connection and the cached c
         expect(safety.min_gap_seconds, 'gap').to.be.at.least(20);
         expect(safety.max_gap_seconds, 'gap order').to.be.at.least(Number(safety.min_gap_seconds));
         expect(['OK', 'CAUTION', 'STOP'], 'health').to.include(safety.health);
+      });
+    });
+  });
+
+  it('CWG-08 every account has one id and one number, and showing one account never shows more than all of them', () => {
+    asRole('CRM_MANAGER', (token) => {
+      expectRead<{ id: string; phone: string | null; is_linked: boolean }[]>(token, ACCOUNTS).then((accounts) => {
+        expect(accounts[0].id, 'first account').to.equal('default');
+        expect(new Set(accounts.map((account) => account.id)).size, 'one id each').to.equal(accounts.length);
+        accounts.forEach((account) => expect(account.is_linked, 'linked has a number').to.equal(account.phone !== null));
+      });
+      expectRead<{ accounts: { value: string; count: number }[] }>(token, OPS.contactFacets).then(({ accounts }) => {
+        expectRead<{ total: number }>(token, LISTS.total_contacts).then((all) => {
+          accounts.slice(0, 3).forEach((account) => expectOnlyAccount(token, account, all.total));
+        });
       });
     });
   });

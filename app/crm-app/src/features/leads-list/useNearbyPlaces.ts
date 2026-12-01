@@ -20,10 +20,11 @@ export function cityChoices(locations: readonly LocationDoc[]): ChoiceOption[] {
   return asOptions(new Set(locations.map((loc) => loc.city ?? '').filter(Boolean)));
 }
 
-/** The picked city's zones (areas/localities), A–Z. */
+/** The picked city's zones (areas/localities), A–Z; the city's case does not matter, as on the portal. */
 export function areaChoices(locations: readonly LocationDoc[], city: string): ChoiceOption[] {
+  const wanted = city.toLowerCase();
   const zones = locations
-    .filter((loc) => city && loc.city === city)
+    .filter((loc) => wanted && loc.city?.toLowerCase() === wanted)
     .flatMap((loc) => (loc.location_zones ?? []).map((zone) => zone.zone_name ?? ''))
     .filter(Boolean);
   return asOptions(new Set(zones));

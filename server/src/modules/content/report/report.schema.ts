@@ -15,6 +15,8 @@ export const reportTypeDefs = /* GraphQL */ `
     PRODUCT
     "A line in a pod's or club's chat."
     MESSAGE
+    "A Learnings video published by Support."
+    TUTORIAL
   }
 
   "Where the Legal team has taken it."
@@ -203,6 +205,11 @@ export const reportTypeDefs = /* GraphQL */ `
     rule as reportPost.
     """
     reportChatMessage(message_id: ID!, reason: String!, details: String): ContentReportReceipt!
+    """
+    Report a Learnings video. Its title, description and picture are snapshotted
+    server-side. Same REPORT_ALREADY_PENDING rule as reportPost.
+    """
+    reportTutorial(tutorial_id: ID!, reason: String!, details: String): ContentReportReceipt!
     updateContentReportStatus(id: ID!, input: UpdateContentReportStatusInput!): ContentReport!
     """
     Remove the reported content for everyone and close every open report on it

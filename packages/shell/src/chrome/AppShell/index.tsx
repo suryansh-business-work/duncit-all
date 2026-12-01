@@ -38,6 +38,7 @@ export function AppShell({
   detailedChangeLogs = false,
   emailValidation = true,
   sidebarHeader,
+  headerActions,
   children,
 }: Readonly<AppShellProps>) {
   const navigate = useNavigate();
@@ -139,6 +140,7 @@ export function AppShell({
                   onToggleChat={toggleChat}
                   chatEnabled={features.chat}
                   appsEnabled={features.apps}
+                  actions={headerActions}
                 />
                 <Box sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
                   <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>

@@ -19,6 +19,8 @@ import PartnerFaqsPage from './pages/faqs/PartnerFaqsPage';
 import { FaqSubmissionsPage } from './pages/faqs/faq-submissions';
 import TutorialsPage from './pages/tutorials/TutorialsPage';
 import TutorialTopicsPage from './pages/tutorials/topics/TutorialTopicsPage';
+import TutorialInsightsPage from './pages/tutorials/insights/TutorialInsightsPage';
+import TutorialSettingsPage from './pages/tutorials/settings/TutorialSettingsPage';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -51,6 +53,8 @@ export default function App() {
         <Route path="/partners/faqs" element={authed(<PartnerFaqsPage />)} />
         <Route path="/learnings" element={authed(<TutorialsPage />)} />
         <Route path="/learnings/topics" element={authed(<TutorialTopicsPage />)} />
+        <Route path="/learnings/insights" element={authed(<TutorialInsightsPage />)} />
+        <Route path="/learnings/settings" element={authed(<TutorialSettingsPage />)} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {/* Without this, every notify() in the portal is a silent no-op — it only

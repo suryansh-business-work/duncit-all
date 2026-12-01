@@ -12,7 +12,8 @@ import {
 import { alpha } from '@mui/material/styles';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlined';
-import { getNested } from '../forms/getNested';
+import { useTranslation } from '@duncit/shell';
+import { crmSectionErrorCount } from '@duncit/utils';
 
 interface Props {
   title: string;
@@ -36,6 +37,7 @@ interface Props {
 }
 
 export default function FormAccordion({ title, children, defaultExpanded, fieldPaths, expandSignal, expandSignalValue }: Readonly<Props>) {
+  const { t } = useTranslation();
   const { control } = useFormContext();
   const { errors, touchedFields, submitCount } = useFormState({ control });
   const [expanded, setExpanded] = useState(!!defaultExpanded);
@@ -48,19 +50,10 @@ export default function FormAccordion({ title, children, defaultExpanded, fieldP
     setExpanded(!!expandSignalValue);
   }, [expandSignal, expandSignalValue]);
 
-  const errorCount = useMemo(() => {
-    if (!fieldPaths || fieldPaths.length === 0) return 0;
-    const submitTried = submitCount > 0;
-    return fieldPaths.reduce((acc, path) => {
-      const err = getNested(errors, path);
-      if (!err) return acc;
-      // Only count after the user has touched the field OR after a submit
-      // attempt. This keeps the form quiet while the user is still typing.
-      const touched = !!getNested(touchedFields, path);
-      if (!submitTried && !touched) return acc;
-      return acc + (Array.isArray(err) ? err.filter(Boolean).length : 1);
-    }, 0);
-  }, [errors, touchedFields, submitCount, fieldPaths]);
+  const errorCount = useMemo(
+    () => crmSectionErrorCount({ errors, touchedFields, submitCount }, fieldPaths ?? []),
+    [errors, touchedFields, submitCount, fieldPaths],
+  );
 
   // Auto-open the accordion on a failed submit so the user lands on the
   // problem area without hunting through closed sections.
@@ -109,7 +102,7 @@ export default function FormAccordion({ title, children, defaultExpanded, fieldP
           </Typography>
           {hasError && (
             <Chip
-              label={`${errorCount} ${errorCount === 1 ? 'error' : 'errors'}`}
+              label={t('crm.forms.sections.errors', { count: errorCount })}
               color="error"
               size="small"
               sx={{ fontWeight: 700 }}

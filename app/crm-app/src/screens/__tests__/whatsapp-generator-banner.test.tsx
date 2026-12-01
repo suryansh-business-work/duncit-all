@@ -30,6 +30,9 @@ const job = (o: Record<string, unknown> = {}) => ({
   named: 0,
   already_leads: 0,
   duncit_users: 0,
+  account_phone: null,
+  accounts_total: 1,
+  accounts_done: 0,
   error: null,
   ...o,
 });
@@ -120,6 +123,27 @@ describe('WaExtractionBanner', () => {
     await press('wa-extraction-leads');
     expect(navigationRef.navigate).toHaveBeenCalledWith('UserLeads');
     expect(screen.queryByTestId('wa-extraction-summary')).toBeNull();
+  });
+
+  it('says which of several accounts it is reading, only while it runs', async () => {
+    const two = { account_phone: '919800000002', accounts_total: 2, accounts_done: 1 };
+    current = job({ total: 200, processed: 50, ...two });
+    renderWithTheme(<WaExtractionBanner />);
+    await openCard('Extracting 25%');
+    expect(screen.getByTestId('wa-extraction-account')).toHaveTextContent(
+      'Reading +919800000002, 2 of 2',
+    );
+    // The next account's number is not known yet.
+    current = job({ total: 200, processed: 60, ...two, account_phone: null });
+    await act(() => useWaExtraction.getState().load());
+    expect(screen.queryByTestId('wa-extraction-account')).toBeNull();
+    current = job({ total: 200, processed: 70, ...two, accounts_total: 1 });
+    await act(() => useWaExtraction.getState().load());
+    expect(screen.queryByTestId('wa-extraction-account')).toBeNull();
+    current = job({ status: 'DONE', total: 200, processed: 200, ...two });
+    await act(() => useWaExtraction.getState().load());
+    expect(await screen.findByText('Extraction finished')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wa-extraction-account')).toBeNull();
   });
 
   it('cancels a running job and shows it cancelled, or why the cancel failed', async () => {

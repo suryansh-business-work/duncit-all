@@ -26,6 +26,12 @@ describe('openaiService.chat', () => {
     expect(result).toEqual({ ok: false, message: 'switched off', disabled: true });
   });
 
+  it('ends the call when the AI limit is used up, like a switched-off assistant', async () => {
+    chat.mockResolvedValue({ ok: false, code: 'LIMIT_REACHED', status: 0, message: 'limit used up', model: 'm' });
+
+    expect(await openaiService.chat({ systemContext: 'Script' })).toEqual({ ok: false, message: 'limit used up', disabled: true });
+  });
+
   it.each(['NOT_CONFIGURED', 'NETWORK', 'UPSTREAM', 'EMPTY'])(
     'does not flag an ordinary %s failure as disabled',
     async (code) => {

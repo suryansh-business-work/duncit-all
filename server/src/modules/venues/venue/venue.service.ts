@@ -1303,20 +1303,14 @@ export const venueService = {
    * The venue's venue-offer pricing switches (finance/pricingInclusion): does a
    * price offered for it already include its GST / Duncit's commission? Each
    * field sent is written — true, false, or null to follow Finance's default;
-   * one left out is unchanged. Staff who set its deductions, or its owner.
-   * Prices already offered or agreed keep the switches they were priced with.
+   * one left out is unchanged. Set by the staff who set its deductions. Prices
+   * already offered or agreed keep the switches they were priced with.
    */
-  async setPricingInclusion(userId: string, isStaff: boolean, venueId: string, input: unknown) {
+  async setPricingInclusion(venueId: string, input: unknown) {
     if (!Types.ObjectId.isValid(venueId)) {
       throw new GraphQLError('Invalid venue', { extensions: { code: 'BAD_USER_INPUT' } });
     }
-    const patch = inclusionPatch(input);
-    const owned = await VenueModel.findById(venueId).select('owner_user_id').lean();
-    if (!owned) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
-    if (!isStaff && String(owned.owner_user_id) !== String(userId)) {
-      throw new GraphQLError('Not your venue', { extensions: { code: 'FORBIDDEN' } });
-    }
-    const v = await VenueModel.findByIdAndUpdate(venueId, { $set: patch }, { new: true });
+    const v = await VenueModel.findByIdAndUpdate(venueId, { $set: inclusionPatch(input) }, { new: true });
     if (!v) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
     return toPub(v);
   },

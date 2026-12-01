@@ -1,14 +1,16 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, Theme, XStack, YStack, useTheme } from 'tamagui';
-import { formatTutorialDuration } from '@duncit/utils';
+import { Theme, XStack, YStack } from 'tamagui';
+import type { TutorialOptionFlags } from '@duncit/utils';
 
-import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialItem } from '@/hooks/useTutorialFeed';
+import { useTutorialPlayer } from '@/hooks/useTutorialPlayer';
 import { TutorialActionRail } from './TutorialActionRail';
+import { TutorialCaption } from './TutorialCaption';
+import { TutorialSeekBar } from './TutorialSeekBar';
 import { TutorialVideo } from './TutorialVideo';
 
 interface Props {
   item: TutorialItem;
+  options: TutorialOptionFlags;
   topicLabel: string;
   width: number;
   height: number;
@@ -18,36 +20,16 @@ interface Props {
   onLike: () => void;
   onComment: () => void;
   onShare: () => void;
+  onMore: () => void;
+  onStarted: () => void;
   onWatched: () => void;
 }
 
-function WatchedBadge() {
-  const { t } = useTranslation();
-  const onSuccess = useTheme().onSuccess?.val as string;
-  return (
-    <XStack
-      testID="tutorial-watched-badge"
-      aria-label={t('mweb.tutorials.watchedA11y')}
-      alignSelf="flex-start"
-      alignItems="center"
-      gap={4}
-      paddingHorizontal={10}
-      paddingVertical={4}
-      borderRadius={999}
-      backgroundColor="$success"
-    >
-      <MaterialIcons name="check-circle" size={14} color={onSuccess} />
-      <Text fontSize={12} fontWeight="600" color="$onSuccess">
-        {t('mweb.tutorials.watched')}
-      </Text>
-    </XStack>
-  );
-}
-
-/** One full-screen tutorial: the video, its caption and the action rail. Always
- * drawn on the dark theme so the overlay stays legible over any frame. */
+/** One full-screen tutorial: the whole video, its caption, the seek bar and the actions. Always
+ * drawn on the dark theme so the overlay stays legible over any frame. mWeb twin: LearningReelCard. */
 export function TutorialReel({
   item,
+  options,
   topicLabel,
   width,
   height,
@@ -57,61 +39,63 @@ export function TutorialReel({
   onLike,
   onComment,
   onShare,
+  onMore,
+  onStarted,
   onWatched,
 }: Readonly<Props>) {
-  const { t } = useTranslation();
-  const meta = [topicLabel, formatTutorialDuration(item.duration_sec)].filter(Boolean).join(' · ');
+  const player = useTutorialPlayer({
+    url: item.video_url,
+    isActive,
+    muted: !soundOn,
+    onStarted,
+    onWatched,
+  });
   return (
     <Theme name="dark">
       <YStack
         width={width}
         height={height}
         backgroundColor="$background"
+        overflow="hidden"
         testID={`tutorial-reel-${item.id}`}
       >
         <TutorialVideo
-          url={item.video_url}
-          isActive={isActive}
-          muted={!soundOn}
-          label={t('mweb.tutorials.videoLabel', { vars: { title: item.title } })}
-          testID={`tutorial-video-${item.id}`}
-          onWatched={onWatched}
+          id={item.id}
+          title={item.title}
+          thumbnailUrl={item.thumbnail_url}
+          player={player}
         />
-        <XStack
+        {/* The overlay lets a tap through to the video; only its own controls take one. */}
+        <YStack
           position="absolute"
           left={0}
           right={0}
           bottom={0}
           padding={16}
-          paddingBottom={28}
-          gap={12}
-          alignItems="flex-end"
+          paddingBottom={12}
+          gap={4}
+          pointerEvents="box-none"
         >
-          <YStack flex={1} gap={6}>
-            {item.watched_by_me ? <WatchedBadge /> : null}
-            <Text role="heading" fontSize={18} fontWeight="700" color="$color" numberOfLines={2}>
-              {item.title}
-            </Text>
-            {meta ? (
-              <Text fontSize={13} color="$muted">
-                {meta}
-              </Text>
-            ) : null}
-            {item.description ? (
-              <Text fontSize={14} color="$color" numberOfLines={3}>
-                {item.description}
-              </Text>
-            ) : null}
-          </YStack>
-          <TutorialActionRail
-            item={item}
-            soundOn={soundOn}
-            onLike={onLike}
-            onComment={onComment}
-            onShare={onShare}
-            onToggleSound={onToggleSound}
+          <XStack gap={12} alignItems="flex-end" pointerEvents="box-none">
+            <TutorialCaption item={item} topicLabel={topicLabel} />
+            <TutorialActionRail
+              item={item}
+              options={options}
+              soundOn={soundOn}
+              onLike={onLike}
+              onComment={onComment}
+              onShare={onShare}
+              onToggleSound={onToggleSound}
+              onMore={onMore}
+            />
+          </XStack>
+          <TutorialSeekBar
+            id={item.id}
+            position={player.position}
+            duration={player.duration || item.duration_sec}
+            onSeek={player.seek}
           />
-        </XStack>
+        </YStack>
       </YStack>
     </Theme>
   );

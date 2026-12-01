@@ -6,9 +6,9 @@ import { Schema, model, InferSchemaType, Types } from 'mongoose';
  * config, caches the communities / groups / contacts pulled from OpenWA (so the
  * CRM reads from Mongo first), and materialises a User Lead per imported number.
  *
- * A single gateway connection is supported (`key: 'default'`). Cache + lead
- * collections are namespaced by `connection_key` so a future multi-account setup
- * can co-exist without schema changes.
+ * One gateway carries every linked account, and each account is one WaConnection row: the first
+ * one's key is 'default', and that row also holds where the gateway is and its (sealed) key. What is
+ * extracted is shared, so a person two accounts know is one row that names both in `accounts`.
  */
 export const WA_STATUSES = ['DISCONNECTED', 'CONNECTING', 'CONNECTED', 'ERROR'] as const;
 export type WaStatus = (typeof WA_STATUSES)[number];
@@ -16,18 +16,44 @@ export type WaStatus = (typeof WA_STATUSES)[number];
 const connectionSchema = new Schema(
   {
     key: { type: String, required: true, unique: true, default: 'default' },
+    /** Where the gateway is, on the first account's row only. */
     base_url: { type: String, default: '' },
+    /** The gateway key, sealed (social.tokens.ts), on the first account's row only. */
     api_key: { type: String, default: '' },
     session_id: { type: String, default: 'duncit-crm' },
     status: { type: String, enum: WA_STATUSES, default: 'DISCONNECTED' },
+    /** The linked number; null while nothing is linked. */
     phone: { type: String, default: null },
+    /** The WhatsApp profile name of the linked account. */
+    push_name: { type: String, default: '' },
     last_error: { type: String, default: null },
     connected_at: { type: Date, default: null },
+    /** When a QR was last asked for; a QR nobody looks at any more is switched off. */
+    qr_seen_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 export type WaConnectionDoc = InferSchemaType<typeof connectionSchema> & { _id: Types.ObjectId };
 export const WaConnectionModel = model('WaConnection', connectionSchema);
+
+/** A linked account that can see a community, named by its number. */
+const communityAccountSchema = new Schema({ phone: { type: String, default: '' } }, { _id: false });
+
+/** A linked account that is in a group, and whether it is an admin there. */
+const groupAccountSchema = new Schema(
+  { phone: { type: String, default: '' }, is_admin: { type: Boolean, default: false } },
+  { _id: false }
+);
+
+/** A linked account that knows a person, and what they are to that account. */
+const contactAccountSchema = new Schema(
+  {
+    phone: { type: String, default: '' },
+    is_my_contact: { type: Boolean, default: false },
+    is_blocked: { type: Boolean, default: false },
+  },
+  { _id: false }
+);
 
 const communitySchema = new Schema(
   {
@@ -37,6 +63,7 @@ const communitySchema = new Schema(
     groups_count: { type: Number, default: 0 },
     /** Distinct members across the community's groups, from the last extraction. */
     members_count: { type: Number, default: 0 },
+    accounts: { type: [communityAccountSchema], default: [] },
     raw: { type: Schema.Types.Mixed, default: {} },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -59,8 +86,9 @@ const groupSchema = new Schema(
     description: { type: String, default: '' },
     /** Only admins can post. */
     is_announce: { type: Boolean, default: false },
-    /** The linked account is an admin. */
+    /** One of the linked accounts is an admin. */
     is_admin: { type: Boolean, default: false },
+    accounts: { type: [groupAccountSchema], default: [] },
     group_created_at: { type: Date, default: null },
     synced_at: { type: Date, default: null },
     // Read off the group's name and description by AI; members inherit them.
@@ -76,6 +104,7 @@ const groupSchema = new Schema(
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 groupSchema.index({ connection_key: 1, group_jid: 1 }, { unique: true });
+groupSchema.index({ connection_key: 1, 'accounts.phone': 1 });
 export type WaGroupDoc = InferSchemaType<typeof groupSchema> & { _id: Types.ObjectId };
 export const WaGroupModel = model('WaGroup', groupSchema);
 
@@ -130,7 +159,10 @@ const contactSchema = new Schema(
     messages_count: { type: Number, default: 0 },
     last_message_at: { type: Date, default: null },
     last_message_text: { type: String, default: '' },
+    /** The account that found this person first. */
     source_account: { type: String, default: '' },
+    /** Every linked account that knows this person. */
+    accounts: { type: [contactAccountSchema], default: [] },
     is_lead: { type: Boolean, default: false },
     duncit_user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     is_duncit_user: { type: Boolean, default: false },
@@ -141,6 +173,7 @@ const contactSchema = new Schema(
 );
 contactSchema.index({ connection_key: 1, contact_jid: 1 }, { unique: true });
 contactSchema.index({ connection_key: 1, 'groups.jid': 1 });
+contactSchema.index({ connection_key: 1, 'accounts.phone': 1 });
 contactSchema.index({ connection_key: 1, display_name: 1 });
 export type WaContactDoc = InferSchemaType<typeof contactSchema> & { _id: Types.ObjectId };
 export const WaContactModel = model('WaContact', contactSchema);
@@ -239,6 +272,12 @@ const extractionJobSchema = new Schema(
     already_leads: { type: Number, default: 0 },
     duncit_users: { type: Number, default: 0 },
     read_messages: { type: Boolean, default: false },
+    /** The account this run reads; null reads every connected one. */
+    account_key: { type: String, default: null },
+    /** The account being read now, and how many of the run's accounts are read. */
+    account_phone: { type: String, default: '' },
+    accounts_total: { type: Number, default: 1 },
+    accounts_done: { type: Number, default: 0 },
     error: { type: String, default: null },
     started_at: { type: Date, default: Date.now },
     finished_at: { type: Date, default: null },

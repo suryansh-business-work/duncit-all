@@ -65,6 +65,7 @@ vi.mock('@duncit/user-core', () => ({
 import { resolveNoRedisFlag } from '@duncit/user-core';
 import { apolloErrorLink, createApolloClient } from '../src/lib/apollo';
 import { trackingFetch } from '../src/lib/request-progress';
+import { aiLimitLink } from '../src/ai-limits/aiLimitLink';
 
 describe('apolloErrorLink', () => {
   it('rewrites transport-failure messages to the friendly one', () => {
@@ -88,10 +89,11 @@ describe('createApolloClient', () => {
     expect(client).toEqual({ __client: true });
     // The counted fetch behind the console-wide loading bar rides on the HTTP link.
     expect(cap.httpArgs).toEqual({ uri: 'https://api.test/graphql', fetch: trackingFetch });
-    // Friendly network errors, then the Security Verification recheck link (also an
-    // error link), then retry, auth and the counted HTTP link.
+    // Friendly network errors, the AI limit link, the Security Verification recheck
+    // link (also an error link), then retry, auth and the counted HTTP link.
     expect(cap.fromArg).toEqual([
       { __err: true },
+      aiLimitLink,
       { __err: true },
       { __retry: true },
       { __auth: true },

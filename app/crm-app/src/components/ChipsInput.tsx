@@ -29,6 +29,9 @@ interface Props {
   testID: string;
 }
 
+/** The same value whatever its letter case, as the server cleans tags. */
+const sameText = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
 /** How many matches show at once; typing finds the rest. */
 const SHOWN = 12;
 
@@ -93,7 +96,7 @@ export function ChipsInput({
   const add = (item: string) => {
     setTyped('');
     const next = item.trim();
-    if (!next || value.includes(next)) return;
+    if (!next || value.some((other) => sameText(other, next))) return;
     onChange(single ? [next] : [...value, next]);
   };
   // Text left in the box counts: a value should not be lost for not pressing Add.

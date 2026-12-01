@@ -107,14 +107,18 @@ export async function startTurn(actor: IntelActor, input: SendInput, http?: Inte
 
   const ctx = await buildTurnContext(actor, conversation, messageId, http);
   const controller = intelTurns.start(messageId, actor.user.id);
+  let errorCode = '';
   answerInBackground({ ctx, userMessageId, question, signal: controller.signal, titleIt: firstTurn && !conversation.title_generated })
+    .then((code) => {
+      errorCode = code;
+    })
     .catch(async (error) => {
       logs.server.error('intel', 'turn', { error, messageId });
       await IntelMessageModel.updateOne({ _id: assistant._id }, { $set: { status: 'FAILED', error_code: 'INTERNAL', error_message: 'Something went wrong while answering. Try again.' } });
     })
     .finally(() => {
       intelTurns.finish(messageId);
-      emitIntel(actor.user.id, 'done', { message_id: messageId, conversation_id: String(conversation._id) });
+      emitIntel(actor.user.id, 'done', { message_id: messageId, conversation_id: String(conversation._id), error_code: errorCode || null });
     });
   return { conversation_id: String(conversation._id), user_message_id: userMessageId, assistant_message_id: messageId };
 }
@@ -133,12 +137,13 @@ interface BackgroundTurn {
   titleIt: boolean;
 }
 
-async function answerInBackground({ ctx, userMessageId, question, signal, titleIt }: BackgroundTurn): Promise<void> {
+/** Answers the turn and stores it; resolves with the error code it ended on, empty when it went well. */
+async function answerInBackground({ ctx, userMessageId, question, signal, titleIt }: BackgroundTurn): Promise<string> {
   const { actor, conversation } = ctx;
   const messageId = oid(ctx.messageId);
   if (ctx.environments.length === 0) {
     await IntelMessageModel.updateOne({ _id: messageId }, { $set: { status: 'FAILED', error_code: 'RESTRICTED', error_message: 'Your access level cannot read the environment chosen for this conversation. Switch to Staging or ask an Admin.' } });
-    return;
+    return 'RESTRICTED';
   }
   const out = await runLoop(ctx, userMessageId, question, signal);
   const answer = sanitizeAnswer(out.content).text;
@@ -151,4 +156,5 @@ async function answerInBackground({ ctx, userMessageId, question, signal, titleI
   const tools = out.toolCalls.map((t) => `${t.name}:${t.status}`).join(', ');
   await writeAudit({ type: 'CHAT', action: 'chat.turn', status: status === 'FAILED' ? 'FAILED' : 'OK', userId: actor.user.id, level: actor.level, environment: conversation.environment, target: ctx.conversationId, detail: `${tools} · ${out.promptTokens + out.completionTokens} tokens` });
   if (titleIt) await generateTitle(actor.user.id, ctx.conversationId, question, ctx.settings);
+  return error.code;
 }

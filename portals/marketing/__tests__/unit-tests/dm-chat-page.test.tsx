@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
 import { answerQuery, mutationOf, queryOptions, resetApollo } from '../mocks/reel-apollo-mock';
-import { makeChannel, makeChatAccount, makeChatSummary, makeConversation, makeThread } from '../mocks';
+import { makeChannel, makeChatAccount, makeChatSummary, makeConversation, makePipelineLead, makeThread } from '../mocks';
 
 const dialogsMock = vi.hoisted(() => ({ notify: vi.fn(), confirm: vi.fn(async () => true) }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({
@@ -125,7 +125,7 @@ describe('the list', () => {
     renderPage({
       rows: [
         makeConversation({ chat_score: 40, chat_label: 'SUPPORT' }),
-        read({ id: 'dm2', participant: { external_id: 'p2', username: 'ravi', name: '', avatar_url: '' }, last_message_at: '2026-11-20T10:00:00.000Z' }),
+        read({ id: 'dm2', participant: { external_id: 'p2', username: 'ravi', name: '', avatar_url: '', profile_url: '' }, last_message_at: '2026-11-20T10:00:00.000Z' }),
         read({ id: 'dm3', last_message_at: null }),
       ],
     });
@@ -227,7 +227,10 @@ describe('the open chat', () => {
     const sent = { ...thread().messages[0], id: 'out', direction: 'OUT' as const, status: 'SENT' as const, can_delete: true };
     const { refetchList, refetchThread } = renderPage({ path: '/dms/instagram?chat=dm1', channels: [makeChannel({ can_delete: true })], open: thread({ messages: [sent] }) });
     fireEvent.click(screen.getByTestId('chat-suggest'));
-    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Message' })).toHaveValue('Yes!'));
+    fireEvent.click(screen.getByTestId('reply-options-submit'));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Message', hidden: true })).toHaveValue('Yes!'));
+    expect(mutationOf(SUGGEST_SOCIAL_MESSAGE)).toHaveBeenCalledWith({ variables: { id: 'dm1', options: { basis: 'HISTORY', prompt: '', language: 'AUTO' } } });
+    await waitFor(() => expect(screen.queryByTestId('reply-options-dialog')).not.toBeInTheDocument());
     fireEvent.click(screen.getByTestId('chat-send'));
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Message sent.', 'success'));
     expect(mutationOf(SEND_SOCIAL_CHAT_MESSAGE)).toHaveBeenCalledWith({ variables: { input: { text: 'Yes!', conversation_id: 'dm1' } } });
@@ -253,6 +256,12 @@ describe('the open chat', () => {
 
 describe('the details', () => {
   const details = () => within(screen.getAllByTestId('chat-details')[0]);
+  /** Opens one of its sections; each is closed until it is. */
+  const open = (name: string) => {
+    const section = within(details().getByTestId(`chat-section-${name}`));
+    fireEvent.click(section.getAllByRole('button')[0]);
+    return section;
+  };
 
   it('shows the person, the score with why, the window and the chat’s reviews, and scores again', async () => {
     mutationOf(SCORE_SOCIAL_CONVERSATION).mockResolvedValue({ data: { scoreSocialConversation: thread() } });
@@ -261,20 +270,22 @@ describe('the details', () => {
     expect(details().getByText('Wants to host')).toBeInTheDocument();
     expect(details().getByRole('progressbar', { name: 'Chat score' })).toHaveAttribute('aria-valuenow', '86');
     expect(details().getByText('Read fmt:2026-11-24T10:00:00.000Z')).toBeInTheDocument();
-    expect(details().getByTestId('dm-window-OPEN')).toBeInTheDocument();
-    expect(details().getByTestId('dm-opted-out')).toBeInTheDocument();
+    const messagingWindow = open('window');
+    expect(messagingWindow.getByTestId('dm-window-OPEN')).toBeInTheDocument();
+    expect(messagingWindow.getByTestId('dm-opted-out')).toBeInTheDocument();
+    const reviews = open('reviews');
     expect(queryOptions.get(SOCIAL_CHAT_SUMMARIES)?.variables).toEqual({ conversation_id: 'dm1', limit: 5 });
     fireEvent.click(details().getByTestId('chat-score-again'));
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Chat scored.', 'success'));
     expect(mutationOf(SCORE_SOCIAL_CONVERSATION)).toHaveBeenCalledWith({ variables: { id: 'dm1' } });
-    fireEvent.click(details().getByRole('button', { name: 'Ravi' }));
+    fireEvent.click(reviews.getByRole('button', { name: 'Ravi' }));
     expect(screen.getByTestId('where')).toHaveTextContent('chat=dm9');
   });
 
   it('says a chat has not been read by the AI, and shows no window on a network without one', () => {
     renderPage({ path: '/dms/x?chat=dm1', channels: [makeChannel({ platform: 'X', windowed: false })], open: thread({}, { platform: 'X' }) });
     expect(details().getByText('The AI has not read this chat yet.')).toBeInTheDocument();
-    expect(details().queryByTestId('dm-window')).not.toBeInTheDocument();
+    expect(details().queryByTestId('chat-section-window')).not.toBeInTheDocument();
   });
 
   it('assigns, closes, makes a lead, and lets a manager pick who works it', async () => {
@@ -284,30 +295,33 @@ describe('the details', () => {
       .mockResolvedValueOnce({ data: { createLeadFromSocialConversation: { lead_id: 'l', merged: false, thread: thread() } } })
       .mockResolvedValueOnce({ data: { createLeadFromSocialConversation: { lead_id: 'l', merged: true, thread: thread() } } });
     renderPage({ path: '/dms/instagram?chat=dm1', open: thread() });
-    fireEvent.click(details().getByTestId('inbox-assign-me'));
+    const work = open('work');
+    const lead = open('lead');
+    fireEvent.click(work.getByTestId('inbox-assign-me'));
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Assignee saved.', 'success'));
-    fireEvent.click(details().getByTestId('inbox-done'));
+    fireEvent.click(work.getByTestId('inbox-done'));
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Status saved.', 'success'));
-    fireEvent.click(details().getByTestId('dm-create-lead'));
+    fireEvent.click(lead.getByTestId('dm-create-lead'));
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Lead created.', 'success'));
-    fireEvent.click(details().getByTestId('dm-create-lead'));
+    fireEvent.click(lead.getByTestId('dm-create-lead'));
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('This person was already a lead; the conversation is linked to them.', 'success'));
-    fireEvent.click(details().getByTestId('inbox-assign-pick'));
+    fireEvent.click(work.getByTestId('inbox-assign-pick'));
     const dialog = await screen.findByRole('dialog', { name: 'Who works this conversation?' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Who works this conversation?' })).not.toBeInTheDocument());
   });
 
-  it('marks a lead instead of offering one, copies the person’s ID, and opens in a drawer on a narrow screen', async () => {
+  it('marks who is in the pipeline instead of offering to make a lead, copies their ID, and opens in a drawer on a narrow screen', async () => {
     userCtx.user = null;
     const writeText = vi.fn(async () => undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     try {
-      renderPage({ path: '/dms/instagram?chat=dm1', open: thread({}, { ig_lead_id: 'ig1', marketing_lead_id: 'ml1', participant: { external_id: 'igsid-1', username: 'only.user', name: '', avatar_url: '' } }) });
-      expect(details().getByTestId('dm-ig-lead')).toBeInTheDocument();
-      expect(details().getByTestId('dm-marketing-lead')).toBeInTheDocument();
-      expect(details().queryByTestId('dm-create-lead')).not.toBeInTheDocument();
-      expect(details().queryByTestId('inbox-assign-me')).not.toBeInTheDocument();
+      renderPage({ path: '/dms/instagram?chat=dm1', open: thread({}, { ig_lead_id: 'ig1', marketing_lead_id: 'ml1', pipeline_lead: makePipelineLead(), participant: { external_id: 'igsid-1', username: 'only.user', name: '', avatar_url: '', profile_url: '' } }) });
+      expect(details().getByTestId('chat-lead-tag')).toHaveTextContent('In the lead pipeline');
+      const lead = open('lead');
+      expect(lead.getByTestId('chat-pipeline-lead')).toBeInTheDocument();
+      expect(lead.queryByTestId('dm-create-lead')).not.toBeInTheDocument();
+      expect(open('work').queryByTestId('inbox-assign-me')).not.toBeInTheDocument();
       fireEvent.click(details().getByTestId('dm-copy-id'));
       await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('ID copied.', 'success'));
       writeText.mockRejectedValueOnce(new Error('refused'));
@@ -328,7 +342,7 @@ describe('the details', () => {
     ['CLOSED', { window_state: 'CLOSED' as const, window_closes_at: null, last_inbound_at: null }, 'never a first message'],
   ])('says what the window is when it is %s', (state, over, words) => {
     renderPage({ path: '/dms/instagram?chat=dm1', open: thread({}, over) });
-    expect(details().getByTestId(`dm-window-${state}`)).toHaveTextContent(words);
+    expect(open('window').getByTestId(`dm-window-${state}`)).toHaveTextContent(words);
   });
 });
 

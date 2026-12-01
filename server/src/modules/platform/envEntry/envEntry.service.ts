@@ -12,6 +12,7 @@ import {
   githubConnection,
   cloudflareConnection,
   godaddyConnection,
+  googleAnalyticsConnection,
   googleDriveConnection,
   googlePlayConnection,
   msg91Connection,
@@ -26,6 +27,7 @@ import {
   socialXConnection,
   socialYouTubeConnection,
   truecallerConnection,
+  whisperConnection,
   type EnvConfigReader,
 } from './envEntry.connection';
 
@@ -230,6 +232,7 @@ const ENV_PROBES: Partial<Record<EnvCategory, (str: ConfigStr) => Promise<TestRe
   OPENAI: probeOpenai,
   GEMINI: probeGemini,
   SERVAM: probeServam,
+  WHISPER: whisperConnection,
   RAZORPAY: razorpayConnection,
   SHIPROCKET: shiprocketConnection,
   SLACK: slackConnection,
@@ -237,6 +240,7 @@ const ENV_PROBES: Partial<Record<EnvCategory, (str: ConfigStr) => Promise<TestRe
   GITHUB: githubConnection,
   GOOGLE_PLAY: googlePlayConnection,
   GOOGLE_DRIVE: googleDriveConnection,
+  GOOGLE_ANALYTICS: googleAnalyticsConnection,
   MSG91: msg91Connection,
   APPLE_SIGNIN: appleSignInConnection,
   APP_STORE_CONNECT: appStoreConnectConnection,

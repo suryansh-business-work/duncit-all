@@ -43,9 +43,12 @@ describe('Marketing sidebar', () => {
       '/dms/facebook',
       '/dms/x',
       '/dms/comments',
+      '/dms/followers',
+      '/dms/automation',
       '/publish/calendar',
       '/publish/pod-promos',
       '/studio/reels',
+      '/create/video-generation',
       '/studio/banners',
       '/studio/media',
       '/outreach/sequences',
@@ -63,7 +66,13 @@ describe('Marketing sidebar', () => {
       '/campaigns/social/youtube',
       '/campaigns/social/linkedin',
       '/campaigns/social/x',
+      '/campaigns/website',
       '/campaigns/settings',
+      '/competitors',
+      '/competitors/all',
+      '/competitors/analysis',
+      '/competitors/suggestions',
+      '/competitors/settings',
       '/ads-approvals',
       '/live-ads',
       '/ads-settings',
@@ -77,7 +86,8 @@ describe('Marketing sidebar', () => {
       '/analytics/contacts',
       '/settings/social-accounts',
       '/settings/integrations',
-      '/occasions',
+      '/occasions/app',
+      '/occasions/website',
     ]);
   });
 
@@ -90,6 +100,7 @@ describe('Marketing sidebar', () => {
       ['shell.nav.whatsappCampaign', 'whatsapp'],
       ['shell.nav.appCampaign', 'installMobile'],
       ['shell.nav.socialsCampaign', 'hub'],
+      ['shell.nav.websiteCampaigns', 'language'],
       ['shell.nav.campaignSettings', 'settings'],
     ]);
     const under = (key: string) => campaigns?.children?.find((child) => child.labelKey === key)?.children?.map((child) => [child.labelKey, child.icon]);
@@ -108,9 +119,9 @@ describe('Marketing sidebar', () => {
     ]);
   });
 
-  // An editor writes posts and may read nothing else that goes out.
+  // An editor writes posts and drafts for the websites, and may read nothing else that goes out.
   it.each([
-    ['MARKETING_EDITOR', ['shell.nav.socialsCampaign']],
+    ['MARKETING_EDITOR', ['shell.nav.socialsCampaign', 'shell.nav.websiteCampaigns']],
     ['MARKETING_READER', ['shell.nav.socialsCampaign']],
     ['CITY_ADMIN', undefined],
     ['MARKETING_MANAGER', undefined],
@@ -120,7 +131,7 @@ describe('Marketing sidebar', () => {
     const all = of(MARKETING_NAV);
     expect(of(buildNav([role]))?.children?.map((child) => child.labelKey)).toEqual(only ?? all?.children?.map((child) => child.labelKey));
     // The shared list itself is never trimmed.
-    expect(all?.children).toHaveLength(7);
+    expect(all?.children).toHaveLength(8);
   });
 
   it('gives Ads and the link tools sections of their own', () => {
@@ -131,8 +142,16 @@ describe('Marketing sidebar', () => {
     expect(links?.children?.map((child) => child.labelKey)).toEqual(['shell.nav.shortLinks', 'shell.nav.externalLinks']);
   });
 
-  it('ends with Occasions, below Settings, for every seat', () => {
-    const last = { label: 'shell.nav.occasions', labelKey: 'shell.nav.occasions', to: '/occasions', icon: 'celebration' };
+  it('ends with Occasions, below Settings, for every seat: the apps’ and the websites’', () => {
+    const last = {
+      label: 'shell.nav.occasions',
+      labelKey: 'shell.nav.occasions',
+      icon: 'celebration',
+      children: [
+        { label: 'shell.nav.appOccasions', labelKey: 'shell.nav.appOccasions', to: '/occasions/app', icon: 'installMobile' },
+        { label: 'shell.nav.websiteOccasions', labelKey: 'shell.nav.websiteOccasions', to: '/occasions/website', icon: 'language' },
+      ],
+    };
     expect(MARKETING_NAV.at(-1)).toEqual(last);
     expect(MARKETING_NAV.at(-2)?.labelKey).toBe('shell.nav.settings');
     expect(buildNav(['MARKETING_EDITOR']).at(-1)).toEqual(last);
@@ -143,13 +162,14 @@ describe('Marketing sidebar', () => {
     expect(destinations(MARKETING_NAV)).not.toContain('/campaigns/mail-preferences');
   });
 
-  it('puts Create — the reel studio, banners and the Media Library — right after Publishing, as a section of its own', () => {
+  it('puts Create — the reel studio, Video Generation, banners and the Media Library — right after Publishing, as a section of its own', () => {
     expect(MARKETING_NAV[2].labelKey).toBe('shell.nav.publishing');
     const create = MARKETING_NAV[3];
     expect(create.labelKey).toBe('shell.nav.create');
     expect(create.icon).toBe('movie');
     expect(create.children).toEqual([
       { label: 'shell.nav.reelStudio', labelKey: 'shell.nav.reelStudio', to: '/studio/reels', icon: 'movie' },
+      { label: 'shell.nav.videoGeneration', labelKey: 'shell.nav.videoGeneration', to: '/create/video-generation', icon: 'videoSparkle' },
       { label: 'shell.nav.banners', labelKey: 'shell.nav.banners', to: '/studio/banners', icon: 'image' },
       { label: 'shell.nav.mediaLibrary', labelKey: 'shell.nav.mediaLibrary', to: '/studio/media', icon: 'upload' },
     ]);
@@ -180,10 +200,12 @@ describe('Marketing sidebar', () => {
       'shell.nav.outreach',
       'shell.nav.automation',
       'shell.nav.campaigns',
+      'shell.nav.competitors',
       'shell.nav.ads',
       'shell.nav.tools',
       'shell.nav.analytics',
       'shell.nav.settings',
+      'shell.nav.occasions',
       'shell.nav.appCampaign',
       'shell.nav.socialsCampaign',
       'shell.nav.links',
@@ -234,13 +256,13 @@ describe('Marketing sidebar', () => {
     expect(MARKETING_NAV[1].labelKey).toBe('shell.nav.directMessages');
     const chats = (channels?: Parameters<typeof buildNav>[1]) => buildNav(['MARKETING_EDITOR'], channels)[1].children ?? [];
     // Nothing is read yet, or nobody is connected: no network is offered.
-    expect(chats().map((child) => child.to)).toEqual(['/dms', '/dms/comments']);
+    expect(chats().map((child) => child.to)).toEqual(['/dms', '/dms/comments', '/dms/followers', '/dms/automation']);
     const open = chats([
       { platform: 'X', enabled: true, unread: 0 },
       { platform: 'INSTAGRAM', enabled: true, unread: 3 },
       { platform: 'FACEBOOK', enabled: false, unread: 9 },
     ]);
-    expect(open.map((child) => child.to)).toEqual(['/dms', '/dms/instagram', '/dms/x', '/dms/comments']);
+    expect(open.map((child) => child.to)).toEqual(['/dms', '/dms/instagram', '/dms/x', '/dms/comments', '/dms/followers', '/dms/automation']);
     expect(open[1].badge).toEqual({ count: 3, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' });
     expect(open[2].badge?.count).toBe(0);
   });

@@ -95,5 +95,7 @@ const VenueChatMessageSchema = new Schema(
 );
 
 VenueChatMessageSchema.index({ pod_id: 1, createdAt: -1 });
+// Analytics > Venue Services reads every thread's offer lines by date, so only those are in it.
+VenueChatMessageSchema.index({ createdAt: -1 }, { name: 'offer_lines_by_date', partialFilterExpression: { type: 'OFFER' } });
 
 export const VenueChatMessageModel = mongoose.model('VenueChatMessage', VenueChatMessageSchema);

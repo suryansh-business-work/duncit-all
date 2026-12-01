@@ -1,52 +1,48 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 
+import { useServerList } from '@/components/list-controls';
+import type { ListColumn } from '@/features/list-tools';
+import type { TableQueryInput } from '@/generated/graphql/graphql';
 import {
   CrmAppDeleteServiceOfferedDocument,
   CrmAppServicesOfferedTableDocument,
 } from '@/graphql/servicesOffered';
-import { usePagedSearch } from '@/hooks/usePagedSearch';
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
-import {
-  DEFAULT_SERVICE_SORT,
-  serviceSortQuery,
-  type ServiceOfferedRow,
-  type ServiceSort,
-} from './serviceOffered';
+import type { ServiceOfferedRow } from './serviceOffered';
 
-interface Messages {
-  loadFailed: string;
+/** The server query behind the list, for its change log and bulk delete. */
+export const SERVICES_TABLE = 'crmServicesOfferedTable';
+
+const fetchServices = async (query: TableQueryInput) => {
+  const { crmServicesOfferedTable } = await gqlRequest(CrmAppServicesOfferedTableDocument, {
+    query,
+  });
+  return { rows: crmServicesOfferedTable.rows, total: crmServicesOfferedTable.total };
+};
+
+interface Options {
+  label: string;
+  columns: readonly ListColumn<ServiceOfferedRow>[];
   saveFailed: string;
 }
 
 /**
  * The Services Offered list as the portal's table runs it: every service
- * (inactive ones too), searched by title or slug and sorted on the server,
- * read page by page — and deleting one after a confirm.
+ * (inactive ones too), searched, filtered and sorted on the server, read page
+ * by page in the server's own order (place, then title) — and deleting one
+ * after a confirm.
  */
-export function useServicesOffered(messages: Messages) {
-  const [search, setSearch] = useState('');
-  const [sort, setSort] = useState<ServiceSort>(DEFAULT_SERVICE_SORT);
+export function useServicesOffered({ label, columns, saveFailed }: Options) {
   const [removing, setRemoving] = useState<ServiceOfferedRow | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-
-  const fetchPage = useCallback(
-    async (page: number, pageSize: number) => {
-      const { crmServicesOfferedTable } = await gqlRequest(CrmAppServicesOfferedTableDocument, {
-        query: {
-          search: search.trim() || null,
-          page,
-          page_size: pageSize,
-          ...serviceSortQuery(sort),
-        },
-      });
-      return { rows: crmServicesOfferedTable.rows, total: crmServicesOfferedTable.total };
-    },
-    [search, sort],
-  );
-  const list = usePagedSearch<ServiceOfferedRow>(fetchPage, {
-    fallbackError: messages.loadFailed,
+  const list = useServerList<ServiceOfferedRow>({
+    id: 'crm-services-offered',
+    label,
+    table: SERVICES_TABLE,
+    fetchRows: fetchServices,
+    columns,
     scope: 'crm-app/ServicesOfferedScreen',
   });
 
@@ -64,22 +60,11 @@ export function useServicesOffered(messages: Messages) {
       setRemoving(null);
       await list.refresh();
     } catch (err) {
-      setDeleteError(errorMessage(err, messages.saveFailed));
+      setDeleteError(errorMessage(err, saveFailed));
     } finally {
       setDeleting(false);
     }
   };
 
-  return {
-    ...list,
-    search,
-    setSearch,
-    sort,
-    setSort,
-    removing,
-    askDelete,
-    deleting,
-    deleteError,
-    confirmDelete,
-  };
+  return { ...list, removing, askDelete, deleting, deleteError, confirmDelete };
 }

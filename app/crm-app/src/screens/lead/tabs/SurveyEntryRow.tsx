@@ -10,6 +10,7 @@ import { TabIconButton } from './TabIconButton';
 
 export interface SurveyEntryActions {
   onFill: (entry: LeadSurveyEntry) => void;
+  onCopy: (entry: LeadSurveyEntry) => void;
   onShare: (entry: LeadSurveyEntry) => void;
   onRevoke: (entry: LeadSurveyEntry) => void;
   onView: (entry: LeadSurveyEntry) => void;
@@ -76,6 +77,13 @@ export function SurveyEntryRow({ entry, busy, ...actions }: Readonly<Props>) {
       <XStack justifyContent="flex-end" gap="$1">
         {live ? (
           <>
+            <TabIconButton
+              icon="content-copy"
+              label={t('crm.components.copyLink')}
+              onPress={() => actions.onCopy(entry)}
+              tone="accent"
+              testID={`survey-copy-${entry.id}`}
+            />
             <TabIconButton
               icon="share"
               label={t('crmApp.survey.shareLink')}

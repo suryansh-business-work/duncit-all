@@ -41,7 +41,7 @@ describe('MODULE_CATEGORY', () => {
     expect(invalid).toEqual([]);
   });
 
-  it.each(['authTypeDefs', 'truecallerTypeDefs', 'captchaTypeDefs', 'otpTypeDefs', 'apiKeyTypeDefs', 'tableApiTypeDefs', 'envEntryTypeDefs'] as const)(
+  it.each(['authTypeDefs', 'truecallerTypeDefs', 'captchaTypeDefs', 'otpTypeDefs', 'apiKeyTypeDefs', 'tableApiTypeDefs', 'envEntryTypeDefs', 'simulatorVaultTypeDefs'] as const)(
     'keeps %s out of MCP entirely (sign-in, codes and secrets are for the person)',
     (module) => {
       expect(MODULE_CATEGORY[module]).toBeNull();

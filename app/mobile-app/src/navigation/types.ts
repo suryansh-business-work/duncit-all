@@ -45,6 +45,8 @@ export type RootStackParamList = {
   /** Profile Settings → Privacy & data: tracking choices and the data download.
    * Twin of mWeb's /account/privacy. */
   Privacy: undefined;
+  /** Menu → AI usage: the member's AI limit and what they used. Twin of mWeb's /account/ai-usage. */
+  AiUsage: undefined;
   /** Communication Preferences → Mail, the twin of mWeb's /account/mail-preference. */
   MailPreference: undefined;
   /** Profile → WhatsApp Preference, mWeb's /account/whatsapp-preference. */
@@ -153,11 +155,10 @@ export type RootStackParamList = {
   VenueRentedItems: undefined;
   /** Venue Options → Rented Items → one rental: guest, refund, proofs and activity. */
   VenueRentalBookingDetail: { id: string };
-  /** Host Options → Publish Your Host Page, Host Share, Your Categories, Venue Offer Pricing. */
+  /** Host Options → Publish Your Host Page, Host Share, Your Categories. */
   HostPublish: undefined;
   HostShare: undefined;
   HostCategories: undefined;
-  HostOfferPricing: undefined;
   /** Brand Options → Brand Orders, one order, and ShipRocket Warehouses. */
   BrandOrders: undefined;
   BrandOrderDetail: { id: string };
@@ -178,7 +179,7 @@ export type RootStackParamList = {
   DuncitCoin: undefined;
   Faqs: undefined;
   /** Filters ride as the same query names mWeb uses (q, topic, lang) plus v, a tutorial to open on. */
-  Tutorials: { q?: string; topic?: string; lang?: string; v?: string } | undefined;
+  Tutorials: { q?: string; topic?: string; lang?: string; show?: string; v?: string } | undefined;
   Badges: undefined;
   TourGuide: undefined;
   PodPlans: undefined;

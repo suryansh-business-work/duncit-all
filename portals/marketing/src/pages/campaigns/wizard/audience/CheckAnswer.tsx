@@ -3,9 +3,11 @@ import { useTranslation } from '@duncit/app-settings';
 import { isAppChannel, type CampaignChannel } from '../../channels';
 import type { CampaignAudienceCheck } from '../../queries';
 import { rateOf, useCampaignNumbers } from '../../rates';
+import FoundReach from '../../../found-contacts/FoundReach';
 import SkipReasons from '../../shared/SkipReasons';
 import AppReach from './AppReach';
 import { checkSentence } from './check-copy';
+import WhatsappReach from './WhatsappReach';
 
 interface Props {
   channel: CampaignChannel;
@@ -34,6 +36,8 @@ export default function CheckAnswer({ channel, check, agreed, onAgree }: Readonl
         sx={{ height: 8, borderRadius: 1 }}
       />
       {isAppChannel(channel) && <AppReach check={check} />}
+      {channel === 'WHATSAPP' && <WhatsappReach check={check} />}
+      <FoundReach found={check.found} />
       <SkipReasons skips={check.skips} />
       {leavesOut && (
         <FormControlLabel

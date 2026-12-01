@@ -9,6 +9,7 @@ import { TAB_PARAM } from '@duncit/tabs';
 import { parseApiError } from '@duncit/utils';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { LIVE_MODE_LABEL } from '../copy';
+import { APP_OCCASIONS_PATH } from '../paths';
 import {
   OCCASION_LIVE,
   OCCASION_REFRESH,
@@ -58,7 +59,7 @@ export default function ScheduleTab() {
         severity={liveMode === 'SCHEDULE' ? 'success' : 'info'}
         action={
           liveMode !== 'SCHEDULE' && (
-            <DuncitButton color="inherit" size="small" component={RouterLink} to={`/occasions?${TAB_PARAM}=live`}>
+            <DuncitButton color="inherit" size="small" component={RouterLink} to={`${APP_OCCASIONS_PATH}?${TAB_PARAM}=live`}>
               {t('marketing.occasions.schedule.changeMode')}
             </DuncitButton>
           )

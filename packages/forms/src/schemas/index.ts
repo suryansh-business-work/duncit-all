@@ -74,15 +74,25 @@ export {
 } from './security-exception';
 
 export {
+  buildProfileDetailsInput,
   cleanProfileLinks,
   makeProfileBioSchema,
+  makeProfileDetailsSchema,
   makeProfileLinksSchema,
   makeProfileNameSchemas,
   PROFILE_BIO_MAX_LENGTH,
   PROFILE_LINK_LABEL_MAX_LENGTH,
   PROFILE_LINKS_MAX,
   PROFILE_NAME_MAX_LENGTH,
+  profileDetailsDefaults,
+  type ProfileDetailsValues,
 } from './profile';
+// CRM Mobile App › Settings: the Slack channel each build is published to (CRM portal + Duncit CRM app).
+export {
+  makeCrmAppChannelsSchema,
+  toCrmAppChannelsForm,
+  type CrmAppChannelsValues,
+} from './crm-app-channels';
 
 export {
   blankWithdrawValues,
@@ -361,6 +371,12 @@ export {
   type PaymentEvidenceType,
 } from './payment-claim';
 export {
+  aiLimitRequestDefaults,
+  makeAiLimitRequestSchema,
+  toAiLimitRequestInput,
+  type AiLimitRequestValues,
+} from './ai-limit-request';
+export {
   askDuncitHandoverDefaults,
   makeAskDuncitHandoverSchema,
   type AskDuncitHandoverValues,
@@ -438,8 +454,11 @@ export {
 export {
   CALL_PROMPT_LANGUAGES,
   CALL_PROMPT_LIMITS,
+  aiCallDefaults,
   callPromptDefaults,
+  makeAiCallSchema,
   makeCallPromptSchema,
+  type AiCallValues,
   type CallPromptValues,
 } from './call-prompt';
 // CRM › Leads › Nearby leads search (CRM portal + Duncit CRM app).
@@ -506,8 +525,8 @@ export {
   type DynamicFieldRow,
   type DynamicFieldValues,
 } from './dynamic-field';
-// CRM › Tools › WhatsApp Lead Generator: the gateway URL + API key step (CRM portal + Duncit CRM app).
-export { makeWaGatewaySchema, WA_API_KEY_MAX, type WaGatewayValues } from './wa-gateway';
+// CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
+export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {
   makeWaAddLeadsSchema,

@@ -1,3 +1,5 @@
+import { WEBSITE_EXPERIENCE_INPUT_DOCS } from './docs/website-experience.docs';
+
 /**
  * What the inputs many tools share mean, used where the GraphQL schema leaves a
  * field undescribed. Every table tool takes the same `query`, so it is described
@@ -37,4 +39,5 @@ export const INPUT_DOCS: ReadonlyMap<string, InputDoc> = new Map<string, InputDo
       },
     },
   ],
+  ...WEBSITE_EXPERIENCE_INPUT_DOCS,
 ]);

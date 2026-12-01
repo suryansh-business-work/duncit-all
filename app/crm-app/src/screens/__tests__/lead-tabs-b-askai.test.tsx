@@ -1,6 +1,9 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Linking } from 'react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { logs } from '@duncit/logs';
 
 import type { Lead } from '@/features/leads/useLead';
+import { clearComposeDrafts } from '@/forms/lead-email';
 import * as tabsA from '@/graphql/leadTabs';
 import * as docs from '@/graphql/leadTabsB';
 import { CrmAppCreateReminderDocument } from '@/graphql/reminders';
@@ -33,13 +36,15 @@ const action = (over: Record<string, unknown>) => ({
 const ASSISTANT = {
   id: 'm2',
   role: 'assistant',
-  content: '<p>Here is a <b>draft</b>.</p>',
+  content:
+    '<p>Here is a <b>draft</b>.</p><p>See <a href="https://duncit.com">the site</a></p>' +
+    '<table><tr><th>Slot</th></tr><tr><td>Sunday</td></tr></table>',
   actions: [
     action({
       type: 'EMAIL_DRAFT',
       to: 'rohit@cafe.in',
       subject: 'Sunday slots',
-      body_html: '<p>Hi Rohit,</p><p>Sunday works.</p>',
+      body_html: '<p>Hi Rohit,</p><p><strong>Sunday</strong> works.</p>',
     }),
     action({ title: 'Call back', due_at: DUE, notes: 'Ask about pricing' }),
     action({ type: 'UPDATE_REMINDER', reminder_id: 'r1', reminder_status: 'DONE' }),
@@ -77,6 +82,18 @@ const LEAD: Lead = {
   activity_log: [],
 };
 
+const TEMPLATE = {
+  template_id: 't1',
+  name: 'Venue intro',
+  subject: 'Hello {{ venue_name }}',
+  target: 'VENUE',
+  mjml: '<mj-text>{{ full_address }}</mj-text>',
+  is_active: true,
+  variables: [],
+  attachments: [],
+};
+const OVERVIEW = { id: 'v1', super_category: null, area: 'Baner', full_address: '12 Baner Road' };
+
 type Handler = (vars: Record<string, unknown>) => unknown;
 const withStatus = (vars: Record<string, unknown>) => ({
   setCrmLeadAiActionStatus: {
@@ -100,7 +117,11 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
     if (doc === CrmAppUpdateReminderDocument) return { updateCrmReminder: { id: 'r1' } };
     if (doc === tabsA.CrmAppComposeProvidersDocument)
       return { commsProviderOptions: [{ id: 'p1', name: 'Zoho', is_default: true }] };
-    if (doc === tabsA.CrmAppComposeTemplatesDocument) return { crmEmailTemplates: [] };
+    if (doc === tabsA.CrmAppComposeTemplatesDocument) return { crmEmailTemplates: [TEMPLATE] };
+    if (doc === tabsA.CrmAppComposeRenderDocument)
+      return { renderCrmEmailTemplate: { html: '<p>Hello</p>', errors: [] } };
+    if (doc === tabsA.CrmAppContactEmailStatusesDocument) return { crmEmailStatuses: [] };
+    if (doc === tabsA.CrmAppLeadOverviewDocument) return { venue: OVERVIEW };
     if (doc === tabsA.CrmAppComposeVenueEmailDocument)
       return { emailVenueLeadContact: { ok: true, message: 'Email sent' } };
     throw new Error('unexpected operation');
@@ -112,11 +133,28 @@ const first = (testID: string) => {
   return node;
 };
 const onChanged = jest.fn();
-const renderTab = () =>
-  renderWithTheme(<AskAiTab kind="VENUE_LEAD" id="v1" lead={LEAD} onChanged={onChanged} />);
+const renderTab = (leadValues?: Readonly<Record<string, string>>) =>
+  renderWithTheme(
+    <AskAiTab
+      kind="VENUE_LEAD"
+      id="v1"
+      lead={LEAD}
+      leadValues={leadValues}
+      onChanged={onChanged}
+    />,
+  );
+/** Edits the rich message through the editor's page. */
+const writeRich = (html: string) => {
+  fireEvent.press(screen.getByTestId('compose-rich'));
+  fireEvent(screen.getByTestId('compose-rich-editor-editor'), 'message', {
+    nativeEvent: { data: JSON.stringify({ type: 'change', html }) },
+  });
+  fireEvent.press(screen.getByTestId('compose-rich-editor-done'));
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
+  clearComposeDrafts();
   serve();
 });
 
@@ -176,6 +214,16 @@ describe('AskAiTab', () => {
     expect(screen.getByText('1 items · 125 tokens')).toBeOnTheScreen();
   });
 
+  it('shows an answer as it was written: bold, links and tables', async () => {
+    jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    renderTab();
+    const answer = within(await screen.findByTestId('crm-ask-ai-answer'));
+    expect(answer.getByText('draft')).toHaveStyle({ fontWeight: '700' });
+    expect(within(answer.getByTestId('rich-text-table')).getByText('Sunday')).toBeOnTheScreen();
+    fireEvent.press(answer.getByText('the site'));
+    expect(Linking.openURL).toHaveBeenCalledWith('https://duncit.com');
+  });
+
   it('shows each proposal and carries out a reminder, a reminder change and a dismissal', async () => {
     renderTab();
     expect(await screen.findByText('Here is a draft.')).toBeOnTheScreen();
@@ -219,20 +267,22 @@ describe('AskAiTab', () => {
     });
   });
 
-  it('reviews an email draft in the composer and sends it as written, recording the answer', async () => {
+  it('reviews an email draft in rich text and sends it as written, recording the answer', async () => {
     renderTab();
     fireEvent.press(await screen.findByTestId('ask-ai-review'));
     expect(screen.getByTestId('compose-to').props.value).toBe('rohit@cafe.in');
     expect(screen.getByTestId('compose-subject').props.value).toBe('Sunday slots');
-    expect(screen.getByTestId('compose-message').props.value).toBe('Hi Rohit,\nSunday works.');
+    expect(screen.getByTestId('compose-mode-rich')).toBeChecked();
+    const preview = within(screen.getByTestId('compose-rich-preview'));
+    expect(preview.getByText('Sunday')).toHaveStyle({ fontWeight: '700' });
     // The composer picks the default provider once the list has loaded.
     expect(await screen.findByText(/^Zoho/)).toBeOnTheScreen();
-    await act(async () => fireEvent.press(screen.getByTestId('ask-ai-email-send')));
+    await act(async () => fireEvent.press(screen.getByTestId('compose-send')));
     expect(callsTo(tabsA.CrmAppComposeVenueEmailDocument)[0]?.[1]).toMatchObject({
       id: 'v1',
       contact_email: 'rohit@cafe.in',
       subject: 'Sunday slots',
-      body: '<p>Hi Rohit,</p><p>Sunday works.</p>',
+      body: '<p>Hi Rohit,</p><p><strong>Sunday</strong> works.</p>',
       provider_id: 'p1',
     });
     expect(callsTo(docs.CrmAppSetLeadAiActionDocument)[0]?.[1]).toMatchObject({
@@ -240,10 +290,10 @@ describe('AskAiTab', () => {
       status: 'DONE',
       result_message: 'Email sent',
     });
-    await waitFor(() => expect(screen.queryByTestId('ask-ai-email')).toBeNull());
+    await waitFor(() => expect(screen.queryByTestId('compose-email')).toBeNull());
   });
 
-  it('sends an edited draft as typed, and keeps it proposed when the send is refused', async () => {
+  it('sends an edited draft, and keeps it proposed with the edit when the send is refused', async () => {
     serve(
       new Map<unknown, Handler>([
         [
@@ -254,14 +304,56 @@ describe('AskAiTab', () => {
     );
     renderTab();
     fireEvent.press(await screen.findByTestId('ask-ai-review'));
-    fireEvent.changeText(screen.getByTestId('compose-message'), 'See you <Sunday>');
-    await act(async () => fireEvent.press(screen.getByTestId('ask-ai-email-send')));
+    writeRich('<p>See you <em>Sunday</em></p>');
+    await act(async () => fireEvent.press(screen.getByTestId('compose-send')));
     expect(callsTo(tabsA.CrmAppComposeVenueEmailDocument)[0]?.[1]).toMatchObject({
-      body: 'See you &lt;Sunday&gt;',
+      body: '<p>See you <em>Sunday</em></p>',
     });
     expect(await screen.findByText('SMTP is down')).toBeOnTheScreen();
     expect(callsTo(docs.CrmAppSetLeadAiActionDocument)).toHaveLength(0);
-    expect(screen.getByTestId('ask-ai-review')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('ask-ai-review'));
+    expect(screen.getByTestId('compose-draft-restored')).toBeOnTheScreen();
+    expect(
+      within(screen.getByTestId('compose-rich-preview')).getByText('See you Sunday'),
+    ).toBeOnTheScreen();
+  });
+
+  it('fills a template for the draft with the lead’s values, as handed over by the page', async () => {
+    renderTab({ venue_name: 'Smash Arena', full_address: '1 MG Road' });
+    fireEvent.press(await screen.findByTestId('ask-ai-review'));
+    fireEvent.press(screen.getByTestId('compose-mode-template'));
+    fireEvent.press(await screen.findByTestId('compose-template-t1'));
+    expect(screen.getByTestId('compose-var-full_address').props.value).toBe('1 MG Road');
+    expect(callsTo(tabsA.CrmAppLeadOverviewDocument)).toHaveLength(0);
+  });
+
+  it('reads the lead’s values itself when the page opened straight on Ask AI', async () => {
+    renderTab();
+    fireEvent.press(await screen.findByTestId('ask-ai-review'));
+    fireEvent.press(screen.getByTestId('compose-mode-template'));
+    fireEvent.press(await screen.findByTestId('compose-template-t1'));
+    expect(callsTo(tabsA.CrmAppLeadOverviewDocument)[0]?.[1]).toMatchObject({
+      id: 'v1',
+      venue: true,
+    });
+    expect(screen.getByTestId('compose-var-full_address').props.value).toBe('12 Baner Road');
+    expect(screen.getByTestId('compose-var-venue_name').props.value).toBe('Smash Arena');
+  });
+
+  it('still fills the name and the address when the lead’s values cannot be read', async () => {
+    const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
+    serve(
+      new Map<unknown, Handler>([
+        [tabsA.CrmAppLeadOverviewDocument, () => Promise.reject(new Error('down'))],
+      ]),
+    );
+    renderTab();
+    fireEvent.press(await screen.findByTestId('ask-ai-review'));
+    fireEvent.press(screen.getByTestId('compose-mode-template'));
+    fireEvent.press(await screen.findByTestId('compose-template-t1'));
+    expect(screen.getByTestId('compose-var-venue_name').props.value).toBe('Smash Arena');
+    expect(screen.getByTestId('compose-var-full_address').props.value).toBe('');
+    expect(warn).toHaveBeenCalledWith('crm-app/useLeadTemplateValues', 'read', { error: 'down' });
   });
 
   it('edits a proposed reminder in the lead’s reminder form before saving it', async () => {

@@ -82,6 +82,63 @@ describe('locale', () => {
     expect(request.mock.calls[1][1]).toEqual({ locale: 'hi-IN' });
   });
 
+  it('lists the languages, and does not load the one already showing again', async () => {
+    useLocaleStore.setState({ locale: 'en-IN', locales: [], catalogue: {} });
+    request
+      .mockResolvedValueOnce({
+        publicLocales: [
+          { code: 'en-IN', label: 'English', is_rtl: false, is_default: true },
+          { code: 'ur-IN', label: 'اردو', is_rtl: true, is_default: false },
+        ],
+      })
+      .mockResolvedValueOnce({ publicTranslations: [] });
+    await useLocaleStore.getState().load(null);
+    expect(useLocaleStore.getState().locales.map((l) => l.code)).toEqual(['en-IN', 'ur-IN']);
+    await useLocaleStore.getState().load('en-IN');
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it('switches to another of the languages at once, with its direction', async () => {
+    useLocaleStore.setState({
+      locale: 'en-IN',
+      isRtl: false,
+      catalogue: {},
+      locales: [
+        { code: 'en-IN', label: 'English', is_rtl: false },
+        { code: 'ur-IN', label: 'اردو', is_rtl: true },
+        { code: 'hi-IN', label: 'हिन्दी' },
+      ],
+    });
+    request.mockResolvedValueOnce({
+      publicTranslations: [{ key: 'crmApp.tabs.home', value: 'ہوم' }],
+    });
+    await useLocaleStore.getState().setLocale('ur-IN');
+    expect(useLocaleStore.getState()).toMatchObject({
+      locale: 'ur-IN',
+      isRtl: true,
+      catalogue: { 'crmApp.tabs.home': 'ہوم' },
+    });
+    request.mockResolvedValueOnce({ publicTranslations: [] });
+    await useLocaleStore.getState().setLocale('hi-IN');
+    expect(useLocaleStore.getState()).toMatchObject({ locale: 'hi-IN', isRtl: false });
+  });
+
+  it('stays as it is for the same language, one not offered, or a catalogue that cannot be read', async () => {
+    useLocaleStore.setState({
+      locale: 'en-IN',
+      locales: [
+        { code: 'en-IN', label: 'English' },
+        { code: 'hi-IN', label: 'हिन्दी' },
+      ],
+    });
+    await useLocaleStore.getState().setLocale('en-IN');
+    await useLocaleStore.getState().setLocale('fr-FR');
+    expect(request).not.toHaveBeenCalled();
+    request.mockRejectedValueOnce(new Error('offline'));
+    await expect(useLocaleStore.getState().setLocale('hi-IN')).rejects.toThrow('offline');
+    expect(useLocaleStore.getState().locale).toBe('en-IN');
+  });
+
   it('keeps the bundled copy when the server cannot be reached', async () => {
     useLocaleStore.setState({ locale: 'en-IN', catalogue: {} });
     request.mockRejectedValueOnce(new Error('offline'));
@@ -119,6 +176,16 @@ describe('appearance', () => {
     useAppearanceStore.setState({ mode: null });
     await useAppearanceStore.getState().hydrate();
     expect(useAppearanceStore.getState().mode).toBe('dark');
+  });
+
+  it('goes back to following the phone, across launches too', async () => {
+    useAppearanceStore.getState().choose('dark');
+    await waitForWrite();
+    useAppearanceStore.getState().choose(null);
+    await waitForWrite();
+    expect(store.has(STORAGE_KEYS.colorMode)).toBe(false);
+    await useAppearanceStore.getState().hydrate();
+    expect(useAppearanceStore.getState().mode).toBeNull();
   });
 });
 

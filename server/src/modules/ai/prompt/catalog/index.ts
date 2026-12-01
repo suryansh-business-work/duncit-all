@@ -8,17 +8,23 @@ import { CRM_WHATSAPP_PROMPTS } from './crmWhatsapp.prompts';
 import { CRM_LEAD_RESEARCH_PROMPTS } from './crmLeadResearch.prompts';
 import { PLATFORM_PROMPTS } from './platform.prompts';
 import { MARKETING_PROMPTS } from './marketing.prompts';
+import { COMPETITOR_PROMPTS } from './competitors.prompts';
 import { IG_LEAD_PROMPTS } from './igLeads.prompts';
 import { REELS_PROMPTS } from './reels.prompts';
+import { SIMULATOR_PROMPTS } from './simulator.prompts';
+import { VIDEO_GEN_PROMPTS } from './videoGen.prompts';
 import { AGENT_PROMPTS } from './agents.prompts';
 import { OUTREACH_PROMPTS } from './outreach.prompts';
 import { INBOX_PROMPTS } from './inbox.prompts';
 import { SOCIAL_CHAT_PROMPTS } from './socialChat.prompts';
+import { SOCIAL_AUTOMATION_PROMPTS } from './socialAutomation.prompts';
 import { POD_PROMO_PROMPTS } from './podPromo.prompts';
 import { LIBRARY_PROMPTS } from './library.prompts';
 import { ASK_DUNCIT_PROMPTS } from './askDuncit.prompts';
 import { FINANCE_PROMPTS } from './finance.prompts';
 import { INTEL_PROMPTS } from './intel.prompts';
+import { SPEECH_PROMPTS } from './speech.prompts';
+import { WORKFLOW_PROMPTS } from './workflow.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -45,13 +51,19 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...PLATFORM_PROMPTS,
   ...MARKETING_PROMPTS,
   ...IG_LEAD_PROMPTS,
+  ...COMPETITOR_PROMPTS,
   ...REELS_PROMPTS,
+  ...SIMULATOR_PROMPTS,
+  ...VIDEO_GEN_PROMPTS,
   ...AGENT_PROMPTS,
   ...OUTREACH_PROMPTS,
   ...INBOX_PROMPTS,
   ...SOCIAL_CHAT_PROMPTS,
+  ...SOCIAL_AUTOMATION_PROMPTS,
   ...POD_PROMO_PROMPTS,
   ...LIBRARY_PROMPTS,
+  ...SPEECH_PROMPTS,
+  ...WORKFLOW_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,
   ...FINANCE_PROMPTS,
   ...INTEL_PROMPTS,

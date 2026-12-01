@@ -35,39 +35,33 @@ describe('WelcomeDashboard', () => {
 
   it('shows a spinner while loading with no cached user', () => {
     set({ data: undefined, loading: true, error: undefined });
-    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" tagline="Hi" />);
+    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" />);
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
   it('renders an error alert', () => {
     set({ data: undefined, loading: false, error: { message: 'boom' } });
-    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" tagline="Hi" />);
+    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" />);
     expect(screen.getByText('ERR:boom')).toBeInTheDocument();
   });
 
-  it('greets by first name, lists role chips, module cards and children', () => {
+  it('opens on its panels: the body, the account and the modules, with no greeting and no roles', () => {
     set({
       data: { me: { first_name: 'Ada', roles: ['ADMIN', 'HR_MANAGER'] } },
       loading: false,
       error: undefined,
     });
     render(
-      <WelcomeDashboard dashboardId="hr.overview" name="HR" tagline="Welcome" modules={[{ title: 'Payroll', description: 'Pay', icon: 'payments' }]}>
+      <WelcomeDashboard dashboardId="hr.overview" name="HR" modules={[{ title: 'Payroll', description: 'Pay', icon: 'payments' }]}>
         <div>custom-body</div>
       </WelcomeDashboard>,
     );
-    expect(screen.getByText('Welcome back, Ada')).toBeInTheDocument();
-    expect(screen.getByText('HR MANAGER')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'HR dashboard' })).toBeInTheDocument();
+    expect(screen.queryByText(/Welcome back/)).not.toBeInTheDocument();
+    expect(screen.queryByText('HR MANAGER')).not.toBeInTheDocument();
     expect(screen.getByText('custom-body')).toBeInTheDocument();
     expect(screen.getByText('HR modules')).toBeInTheDocument();
     expect(screen.getByText('Payroll')).toBeInTheDocument();
-  });
-
-  it('hides the role chips when showRoles is off', () => {
-    set({ data: { me: { first_name: 'Ada', roles: ['FINANCE_MANAGER'] } }, loading: false, error: undefined });
-    render(<WelcomeDashboard dashboardId="finance.overview" name="Finance" tagline="Hi" showRoles={false} />);
-    expect(screen.getByText('Welcome back, Ada')).toBeInTheDocument();
-    expect(screen.queryByText('FINANCE MANAGER')).not.toBeInTheDocument();
   });
 
   it('translates a module carrying keys instead of literal copy', () => {
@@ -80,7 +74,6 @@ describe('WelcomeDashboard', () => {
       <WelcomeDashboard
         dashboardId="hr.overview"
         name="HR"
-        tagline="Welcome"
         modules={[
           {
             title: 'literal title',
@@ -97,17 +90,17 @@ describe('WelcomeDashboard', () => {
     expect(screen.getByText('hr.welcome.payrollTitle')).toBeInTheDocument();
   });
 
-  it('derives the first name from full_name and omits the modules grid', () => {
+  it('shows the account without a modules section when the console has none', () => {
     set({ data: { me: { full_name: 'Grace Hopper' } }, loading: false, error: undefined });
-    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" tagline="Hi" />);
-    expect(screen.getByText('Welcome back, Grace')).toBeInTheDocument();
+    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" />);
+    expect(screen.getByTestId('account-summary-card')).toHaveTextContent('Grace Hopper');
     expect(screen.queryByText('HR modules')).not.toBeInTheDocument();
   });
 
-  it('falls back to "there" and renders even while re-validating a cached user', () => {
+  it('renders even while re-validating a cached user', () => {
     set({ data: { me: {} }, loading: true, error: undefined });
-    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" tagline="Hi" />);
-    expect(screen.getByText('Welcome back, there')).toBeInTheDocument();
+    render(<WelcomeDashboard dashboardId="hr.overview" name="HR" />);
+    expect(screen.getByTestId('account-summary-card')).toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 });

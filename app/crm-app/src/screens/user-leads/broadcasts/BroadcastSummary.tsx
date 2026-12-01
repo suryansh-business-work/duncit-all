@@ -60,6 +60,9 @@ export function BroadcastSummary({ broadcast }: Readonly<{ broadcast: BroadcastR
           label={t('crmWaLeads.broadcast.createdBy')}
           value={broadcast.created_by_name || t('crmWa.common.unknown')}
         />
+        {broadcast.account_phone ? (
+          <FactRow label={t('crmWaGen.accounts.sendFrom')} value={`+${broadcast.account_phone}`} />
+        ) : null}
         {times.map((item) => (
           <FactRow key={item.label} label={item.label} value={waWhen(t, item.at)} />
         ))}

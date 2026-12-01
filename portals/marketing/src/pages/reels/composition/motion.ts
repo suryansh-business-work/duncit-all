@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { interpolate, spring } from 'remotion';
 import type { ReelMotion, ReelTextAnimation } from '@duncit/gql-types';
+import type { ReelLogoAnimation } from '../types';
 
 /**
  * How things move in a reel — a scene's slow drift and a text's entrance.
@@ -56,6 +57,27 @@ export function entranceStyle(animation: ReelTextAnimation, frame: number, fps: 
     default:
       return {};
   }
+}
+
+/** How a logo arrives. It slides in from the left, where a name strip does too. */
+export function logoEntrance(animation: ReelLogoAnimation, frame: number, fps: number): CSSProperties {
+  if (animation === 'NONE') return {};
+  if (animation === 'SLIDE') {
+    const progress = interpolate(frame, [0, ENTER_FRAMES], [0, 1], { extrapolateRight: 'clamp' });
+    return { opacity: progress, transform: `translateX(${(progress - 1) * SLIDE_PIXELS * 2}px)` };
+  }
+  return entranceStyle(animation, frame, fps);
+}
+
+/** How long a name strip takes to leave. */
+const LEAVE_FRAMES = 10;
+
+/** A name strip slides in from its own side and fades out before it goes. */
+export function stripEntrance(frame: number, frames: number, fps: number, fromRight: boolean): CSSProperties {
+  const arrive = spring({ frame, fps, config: { damping: 18 } });
+  const leave = interpolate(frame, [Math.max(0, frames - LEAVE_FRAMES), Math.max(1, frames)], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const offset = (1 - arrive) * SLIDE_PIXELS * 3;
+  return { opacity: Math.min(arrive, leave), transform: `translateX(${fromRight ? offset : -offset}px)` };
 }
 
 /** Frames per character — fast enough that a caption is read, not waited for. */

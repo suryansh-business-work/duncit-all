@@ -88,6 +88,7 @@ export const makeCampaign = (over: Partial<CampaignRow> = {}): CampaignRow => ({
   error: null,
   hold_until: null,
   hold_reason: '',
+  deleted_posts: 0,
   actions: ['RETRY', 'DUPLICATE'],
   ...over,
   stats: makeCampaignStats(over.stats),
@@ -149,6 +150,8 @@ export const makeCampaignRecipient = (over: Partial<CampaignRecipient> = {}): Ca
   person_id: 'u1',
   name: 'Asha Rao',
   address: 'asha@example.com',
+  found_via: null,
+  found_source: null,
   status: 'SENT',
   reason_code: null,
   reason: '',
@@ -193,14 +196,20 @@ export const makeAudienceCheck = (over: Partial<CampaignAudienceCheck> = {}): Ca
   list_mode: 'LIVE',
   total: 1284,
   reachable: 912,
+  forced: 0,
   skips: [
     { reason: 'OPTED_OUT', count: 300 },
     { reason: 'NO_EMAIL', count: 72 },
   ],
+  found: [],
   accounts: 0,
   no_account: 0,
   push: [],
   without_push: 0,
+  named: 0,
+  unnamed: 0,
+  fallbacks: 0,
+  variables: [],
   checked_at: '2026-11-30T06:00:00.000Z',
   ...over,
 });
@@ -347,7 +356,7 @@ export const makeEmailContent = (over: Partial<EmailCampaignContent> = {}): Emai
   body: '<mjml><mj-body><mj-text>Diwali</mj-text></mj-body></mjml>',
   html: '<p>Diwali</p>',
   ignore_quiet: true,
-  audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'] },
+  audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'], removed: [], forced: [] },
   ...over,
 });
 
@@ -398,7 +407,9 @@ const typedDetail = (detail: CampaignDetail) => ({
 const typedCheck = (check: CampaignAudienceCheck) => ({
   ...typed('CampaignAudienceCheck', check),
   skips: typedList('CampaignSkipCount', check.skips),
+  found: typedList('FoundContactSourceCount', check.found),
   push: typedList('CampaignDeviceCount', check.push),
+  variables: typedList('CampaignVariableCount', check.variables),
 });
 
 const typedDashboard = (dashboard: CampaignDashboard) => ({

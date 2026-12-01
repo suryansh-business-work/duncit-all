@@ -132,3 +132,20 @@ describe('the Page by the day', () => {
     expect(network).not.toHaveBeenCalled();
   });
 });
+
+describe('looking for a post', () => {
+  it('asks for each by its id, and tells there from gone', async () => {
+    answer({ id: SHARE });
+    refuse(404, { message: 'Not Found' });
+    const found = await linkedinInsights.lookUp(page(), [post(SHARE), post('not-an-urn'), post(UGC)]);
+    expect(network).toHaveBeenCalledTimes(2);
+    expect(raw(0)).toBe(`https://api.linkedin.com/rest/posts/${encodeURIComponent(SHARE)}`);
+    expect(header(0, 'LinkedIn-Version')).toBe('202611');
+    expect([...found]).toEqual([[SHARE, 'THERE'], [UGC, 'GONE']]);
+  });
+
+  it('does not know of one it may not see', async () => {
+    refuse(403, { message: 'Not enough permissions' });
+    expect([...(await linkedinInsights.lookUp(page(), [post(SHARE)]))]).toEqual([[SHARE, 'UNKNOWN']]);
+  });
+});

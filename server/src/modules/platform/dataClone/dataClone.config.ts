@@ -49,6 +49,20 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   // CRM provider credentials and webhook secrets.
   'commsproviders',
 
+  // App Web Simulator. Accounts are sealed sign-in details; sessions, recordings
+  // and their files belong to the stack whose browsers and disk made them.
+  'simulator_accounts',
+  'simulator_access_grants',
+  'simulator_sessions',
+  'simulator_events',
+  'simulator_recordings',
+  'simulator_projects',
+  'simulator_project_versions',
+  'simulator_renders',
+  'simulator_publications',
+  'simulator_scenario_runs',
+  'simulator_settings',
+
   // --- Auth material: short-lived secrets that must never be replayable ---
   // Live email/phone OTPs. A cloned, unexpired code is a working login for a
   // real person's account.

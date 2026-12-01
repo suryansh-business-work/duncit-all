@@ -20,8 +20,6 @@ export { default as ErrorLogsPage } from '../../tests/src/pages/error-logs-page'
 
 // Tech
 export { default as RateLimitBlockedPage } from '../../tech/src/pages/rate-limiting/blocked';
-// The keys behind the MSG91 log below, on the page Tech and Communications share.
-export { default as Msg91SettingsPage } from '../../tech/src/pages/msg91-settings';
 
 // AI
 export { default as OpenAiLogsPage } from '../../ai/src/pages/openai-logs';
@@ -31,6 +29,8 @@ export { default as AiMonitoringLogsPage } from '../../ai/src/pages/ai-monitorin
 // are borrowed and ./pages/whatsapp-logs assembles them into a page.
 export { default as EmailLogsPage } from '../../communications/src/pages/email-logs-page';
 export { default as Msg91LogsPage } from '../../communications/src/pages/msg91-otp/logs';
+// The keys behind that log, on the Communications console's own page.
+export { default as Msg91SettingsPage } from '../../communications/src/pages/msg91-otp/settings';
 export { default as WaLogs } from '../../communications/src/pages/whatsapp-page/wa-logs';
 export { useWaCampaignActions } from '../../communications/src/pages/whatsapp-page/useWaCampaignActions';
 export { useLogCampaignParam } from '../../communications/src/pages/whatsapp-page/useLogCampaignParam';

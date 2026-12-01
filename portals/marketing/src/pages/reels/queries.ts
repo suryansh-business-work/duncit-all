@@ -54,9 +54,28 @@ export const REEL_SPEC_FIELDS = gql`
       watermark_corner
       watermark_width_pct
       primary_color
+      watermark_animation
     }
     captions {
       style
+    }
+    lower_thirds {
+      id
+      title
+      subtitle
+      side
+      start_ms
+      duration_ms
+    }
+    end_card {
+      headline
+      button_label
+      link_text
+      duration_ms
+      background
+      color
+      logo_asset_id
+      logo_animation
     }
     scenes {
       id

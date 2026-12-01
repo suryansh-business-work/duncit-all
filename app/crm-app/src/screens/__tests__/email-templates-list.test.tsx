@@ -38,6 +38,7 @@ const ROWS = [
     target: 'VENUE',
     is_active: true,
     updated_at: '2026-11-20T10:00:00.000Z',
+    created_at: '2026-10-01T10:00:00.000Z',
   },
   {
     template_id: 't2',
@@ -98,6 +99,8 @@ describe('EmailTemplatesScreen', () => {
     expect(screen.getByText('LEGACY')).toBeOnTheScreen();
     expect(screen.getByText('Inactive')).toBeOnTheScreen();
     expect(screen.getByText(/^Updated /)).toBeOnTheScreen();
+    // Only the template with a date says when it was made.
+    expect(screen.getAllByText(/^Created /)).toHaveLength(1);
     fireEvent.press(screen.getByTestId('template-row-t1'));
     expect(mockNav.navigate).toHaveBeenCalledWith('EmailTemplateEditor', { id: 't1' });
     fireEvent.press(screen.getByTestId('templates-new'));
@@ -113,6 +116,49 @@ describe('EmailTemplatesScreen', () => {
     await waitFor(() =>
       expect(callsTo(docs.CrmAppEmailTemplateListDocument).at(-1)?.[1].query.search).toBe('diwali'),
     );
+  });
+
+  it('sorts by any column and filters by audience, state and text, and clears a filter by its chip', async () => {
+    renderWithTheme(<EmailTemplatesScreen />);
+    await screen.findByText('Venue welcome');
+    const lastQuery = () => callsTo(docs.CrmAppEmailTemplateListDocument).at(-1)?.[1].query;
+    expect(screen.getByTestId('templates-sort')).toHaveProp(
+      'aria-label',
+      'Sorted by Name, ascending',
+    );
+    fireEvent.press(screen.getByTestId('templates-sort'));
+    fireEvent.press(screen.getByTestId('templates-sort-sheet-created_at'));
+    await waitFor(() =>
+      expect(lastQuery()).toMatchObject({ sort_by: 'created_at', sort_dir: 'desc' }),
+    );
+    fireEvent.press(screen.getByTestId('templates-sort-sheet-asc'));
+    await waitFor(() => expect(lastQuery()).toMatchObject({ sort_dir: 'asc' }));
+    fireEvent.press(screen.getByTestId('templates-sort-sheet-close'));
+    fireEvent.press(screen.getByTestId('templates-filters'));
+    fireEvent.press(screen.getByTestId('templates-filter-target-HOST'));
+    fireEvent.press(screen.getByTestId('templates-filter-is_active-true'));
+    fireEvent.changeText(screen.getByTestId('templates-filter-subject-value'), 'welcome');
+    await press('templates-filter-apply');
+    await waitFor(() =>
+      expect(lastQuery().filters).toEqual([
+        { field: 'target', op: 'in', values: ['HOST'] },
+        { field: 'subject', op: 'contains', value: 'welcome' },
+        { field: 'is_active', op: 'is_true' },
+      ]),
+    );
+    expect(screen.getByTestId('templates-filters')).toHaveProp('aria-label', 'Filters (3)');
+    fireEvent.press(screen.getByTestId('templates-active-target'));
+    await waitFor(() => expect(lastQuery().filters).toHaveLength(2));
+    fireEvent.press(screen.getByTestId('templates-active-clear'));
+    await waitFor(() => expect(lastQuery().filters).toEqual([]));
+  });
+
+  it('reads the list again when it is pulled down', async () => {
+    renderWithTheme(<EmailTemplatesScreen />);
+    await screen.findByText('Venue welcome');
+    const before = callsTo(docs.CrmAppEmailTemplateListDocument).length;
+    await act(async () => screen.getByTestId('templates-list').props.onRefresh());
+    expect(callsTo(docs.CrmAppEmailTemplateListDocument)).toHaveLength(before + 1);
   });
 
   it('says when there are no templates yet', async () => {

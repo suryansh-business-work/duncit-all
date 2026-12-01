@@ -9,9 +9,8 @@ import PlatformIcon from '../PlatformIcon';
 import { OpenOnNetwork } from '../SocialCells';
 import { PLATFORM_LABEL } from '../copy';
 import { SOCIAL_POST, type SocialPostDetail } from '../queries';
-import PostMetrics from './PostMetrics';
-import PostAiAnalysis from './PostAiAnalysis';
-import PostComments from './PostComments';
+import PostInsights from '../post-insights/PostInsights';
+import PostDetailSections from './PostDetailSections';
 
 interface Props {
   /** The post to show; null when closed. */
@@ -19,7 +18,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** One post, opened: what it said, how it did against the account's usual, what the AI makes of it, and its comments. */
+/** One post, opened: what it said, what its network says of it, how it did against the account's usual, what the AI makes of it, and its comments. */
 export default function PostDetailDrawer({ postId, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
@@ -71,9 +70,8 @@ export default function PostDetailDrawer({ postId, onClose }: Readonly<Props>) {
             <Typography variant="body2" sx={{ whiteSpace: 'pre-line' }}>
               {post.text}
             </Typography>
-            <PostMetrics detail={detail} />
-            <PostAiAnalysis postId={post.id} analysis={post.ai_analysis} />
-            <PostComments detail={detail} />
+            <PostInsights kind="PUBLISHED" id={post.id} />
+            <PostDetailSections detail={detail} />
           </>
         )}
       </Stack>

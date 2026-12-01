@@ -156,6 +156,7 @@ describe('blankSocialPostValues', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      labels: [],
     });
   });
 
@@ -171,6 +172,7 @@ describe('blankSocialPostValues', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      labels: [],
     });
   });
 });
@@ -333,6 +335,7 @@ describe('toSocialPostInput', () => {
           scheduled_at: '2026-09-20T10:00:00.000Z',
           needs_approval: true,
           collaborators: ['blue.cafe'],
+          labels: ['Event'],
         }),
         'idea1',
         'reel1',
@@ -350,6 +353,7 @@ describe('toSocialPostInput', () => {
       post_type: 'FEED',
       captions: [],
       first_comment: '',
+      labels: ['Event'],
     });
   });
 
@@ -367,6 +371,7 @@ describe('toSocialPostInput', () => {
       post_type: 'FEED',
       captions: [],
       first_comment: '',
+      labels: [],
     });
   });
 });
@@ -411,6 +416,7 @@ describe('SocialPostForm', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      labels: [],
     });
   });
 
@@ -571,6 +577,7 @@ describe('SocialPostForm', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      labels: [],
     });
   });
 

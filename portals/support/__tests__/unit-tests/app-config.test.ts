@@ -51,10 +51,15 @@ describe('Duncit Support app config', () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  it('nests the Learnings videos and topics under one non-linking group', () => {
+  it('nests the Learnings videos, topics, insights and settings under one non-linking group', () => {
     const learnings = appConfig.nav.find((n) => n.label === 'Learnings');
     expect(learnings?.to).toBeUndefined();
-    expect(learnings?.children?.map((child) => child.to)).toEqual(['/learnings', '/learnings/topics']);
+    expect(learnings?.children?.map((child) => child.to)).toEqual([
+      '/learnings',
+      '/learnings/topics',
+      '/learnings/insights',
+      '/learnings/settings',
+    ]);
   });
 
   it('honours VITE_REQUIRED_ROLES when provided', async () => {

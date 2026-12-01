@@ -182,6 +182,43 @@ export function prependOlder(state: AskDuncitThreadState, older: AskDuncitMessag
   return { ...state, messages: [...older.filter((m) => !seen.has(m.id)), ...state.messages], hasMore };
 }
 
+/* ------------------------------- tool lines ------------------------------- */
+
+/** The assistant's own plumbing: how it looks for a tool, not something it did for the person. */
+const HIDDEN_TOOLS: ReadonlySet<string> = new Set(['find_tools', 'describe_tool', 'call_tool', 'flag_out_of_context', 'search_knowledge', 'remember_fact', 'request_handover']);
+
+/** What the assistant did for this answer, as the person may see it. */
+export const visibleToolCalls = (calls: readonly AskDuncitToolCallView[]): AskDuncitToolCallView[] => calls.filter((call) => !HIDDEN_TOOLS.has(call.name));
+
+/** A key for each line of a list whose names repeat: the name and how many of it came before, so a line keeps its key as others are added. */
+export function repeatKeys(names: readonly string[]): string[] {
+  const seen = new Map<string, number>();
+  return names.map((name) => {
+    const before = seen.get(name) ?? 0;
+    seen.set(name, before + 1);
+    return `${name}:${before}`;
+  });
+}
+
+/** What it is doing right now ("Find pods"), or null while it is only thinking. */
+export const runningToolTitle = (calls: readonly AskDuncitToolCallView[]): string | null =>
+  visibleToolCalls(calls)
+    .filter((call) => call.status === 'RUNNING')
+    .at(-1)?.title ?? null;
+
+/** How long an answer may be written before it is taken for one that died (the server's own limit). */
+export const STALE_ANSWER_MS = 3 * 60 * 1000;
+
+/** How often an answer still being written is read again, in case its last frames never arrived. */
+export const ASK_DUNCIT_RESYNC_MS = 10_000;
+
+/** The answer still being written in a conversation just opened, so it goes on streaming there. */
+export function streamingIdOf(messages: readonly AskDuncitMessageView[], now = Date.now()): string | null {
+  const last = messages.at(-1);
+  if (last?.role !== 'assistant' || last.status !== 'STREAMING') return null;
+  return now - new Date(last.created_at).getTime() < STALE_ANSWER_MS ? last.id : null;
+}
+
 /* ------------------------------- small rules ------------------------------- */
 
 /** Within this many pixels of the bottom counts as "reading the latest" — new text keeps scrolling. */
@@ -196,6 +233,8 @@ export interface AskDuncitPageContext {
 }
 
 const ENTITY_ROUTES: ReadonlyArray<{ pattern: RegExp; type: string }> = [
+  // A pod lives under its club: both slugs name it, as `club/pod`.
+  { pattern: /^\/club\/([^/?#]+)\/pod\/([^/?#]+)/, type: 'POD' },
   { pattern: /^\/pod\/([^/?#]+)/, type: 'POD' },
   { pattern: /^\/checkout\/([^/?#]+)/, type: 'POD' },
   { pattern: /^\/clubs?\/([^/?#]+)/, type: 'CLUB' },
@@ -209,8 +248,7 @@ export function pageContextFromPath(path: string | null | undefined): AskDuncitP
   const route = (String(path ?? '').split(/[?#]/)[0] ?? '').slice(0, 300);
   for (const { pattern, type } of ENTITY_ROUTES) {
     const match = pattern.exec(route);
-    /* v8 ignore next -- defensive: every ENTITY_ROUTES pattern has one capture group, so match[1] exists */
-    if (match) return { route, entity_type: type, entity_id: decodeURIComponent(match[1] ?? '') };
+    if (match) return { route, entity_type: type, entity_id: match.slice(1).map(decodeURIComponent).join('/') };
   }
   if (route.startsWith('/profile')) return { route, entity_type: 'PROFILE', entity_id: '' };
   if (route.startsWith('/wallet')) return { route, entity_type: 'WALLET', entity_id: '' };

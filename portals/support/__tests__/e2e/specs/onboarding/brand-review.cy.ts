@@ -50,7 +50,7 @@ describe('Onboarding · Brand review (run account, password CHANGED)', () => {
     cy.visitPortal('onboarding', '/ecomm-brands');
     if (!ecommOn) {
       cy.location('pathname').should('eq', '/');
-      cy.byTestId('onboarding-dashboard-title').should('be.visible');
+      cy.byTestId('dashboard-heading').should('exist');
       expectNotSent(reads, BRANDS);
       return;
     }

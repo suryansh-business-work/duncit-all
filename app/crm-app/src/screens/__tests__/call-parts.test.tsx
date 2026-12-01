@@ -1,4 +1,6 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
+import { formatTime } from '@duncit/datetime';
 
 import { IDLE_CALL, type CallSetup } from '@/features/calls/callLine';
 import type { CallLine } from '@/features/calls/useCallLine';
@@ -102,6 +104,33 @@ describe('CallTranscript', () => {
     rerender(<CallTranscript segments={[]} enabled />);
     expect(screen.getByText(/appears here as the call goes on/)).toBeOnTheScreen();
     expect(screen.queryByTestId('transcript-search')).toBeNull();
+  });
+
+  it('says when each line was spoken, when that is known', () => {
+    const at = '2026-11-25T10:00:00.000Z';
+    renderWithTheme(
+      <CallTranscript
+        segments={lines.map((line) => (line.seq === 1 ? { ...line, at } : line))}
+        enabled
+      />,
+    );
+    const list = within(screen.getByTestId('call-transcript'));
+    expect(list.getAllByText(formatTime(new Date(at)))).toHaveLength(1);
+  });
+
+  it('follows the newest line, unless the agent is searching', () => {
+    const toEnd = jest.fn();
+    renderWithTheme(<CallTranscript segments={lines} enabled />);
+    const list = screen.UNSAFE_getByType(ScrollView);
+    list.instance.scrollToEnd = toEnd;
+    fireEvent(screen.getByTestId('call-transcript-list'), 'contentSizeChange', 300, 900);
+    expect(toEnd).toHaveBeenCalledTimes(1);
+    fireEvent.changeText(screen.getByTestId('transcript-search'), 'cafe');
+    fireEvent(screen.getByTestId('call-transcript-list'), 'contentSizeChange', 300, 200);
+    expect(toEnd).toHaveBeenCalledTimes(1);
+    fireEvent.changeText(screen.getByTestId('transcript-search'), '');
+    fireEvent(screen.getByTestId('call-transcript-list'), 'contentSizeChange', 300, 900);
+    expect(toEnd).toHaveBeenCalledTimes(2);
   });
 
   it('names who spoke and searches what was said', () => {

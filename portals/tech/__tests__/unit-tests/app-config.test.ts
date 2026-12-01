@@ -13,7 +13,7 @@ describe('appConfig', () => {
     vi.resetModules();
     const { appConfig } = await import('../../src/config/app-config');
     expect(appConfig.key).toBe('tech');
-    expect(appConfig.requiredRoles).toEqual(['TECH_MANAGER']);
+    expect(appConfig.requiredRoles).toEqual(['TECH_MANAGER', 'SIMULATOR_USER']);
     expect(appConfig.loginImage).toMatch(/pexels/);
   });
 
@@ -28,15 +28,35 @@ describe('appConfig', () => {
 });
 
 describe('the sidebar', () => {
-  it('opens on three entries, with everything it ever held still in it', async () => {
+  it('groups the platform modules by the job being done, each page listed once', async () => {
     const { appConfig } = await import('../../src/config/app-config');
-    expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'Mobile Applications']);
-    const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
-    const kept = infrastructure && 'children' in infrastructure ? infrastructure.children.map((child) => child.label) : [];
-    expect(kept).toEqual([
-      'Maintenance', 'Feature Flags', 'Authentication', 'Table API', 'Server', 'Database', 'Domain', 'Security', 'Google Analytics',
-      'MSG91 OTP Logs', 'Rate Limiting', 'Status Reports', 'Account Deletions', 'Package Documentation', 'Package Updates',
+    expect(appConfig.nav.map((item) => [item.label, 'children' in item ? item.children.map((child) => child.label) : []]).slice(0, 6)).toEqual([
+      ['Environment Variables', []],
+      ['Platform Controls', ['Maintenance', 'Feature Flags', 'Rate Limiting', 'Table API']],
+      ['Infrastructure', ['Server', 'Database', 'Domain']],
+      ['Security', ['Authentication', 'SSL', 'Cloudflare', 'Login verifications', 'Verification requests']],
+      ['User Requests', ['Status Reports', 'Account Deletions']],
+      ['Packages', ['Package Documentation', 'Package Updates']],
     ]);
+    expect(appConfig.nav.slice(6).map((item) => item.label)).toEqual(['Mobile Applications', 'App Web Simulator', 'Speech Intelligence']);
+    const paths = JSON.stringify(appConfig.nav).match(/"to":"[^"]+"/g) ?? [];
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it('names every group with a shipped translation key', async () => {
+    const { SHELL_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const { appConfig } = await import('../../src/config/app-config');
+    const shipped = flattenCatalogue(SHELL_BUNDLE);
+    const named = appConfig.nav.filter((item) => item.labelKey.startsWith('shell.nav.'));
+    expect(named.map((item) => shipped[item.labelKey])).toEqual(named.map((item) => item.label));
+    expect(named.map((item) => item.label)).toEqual(expect.arrayContaining(['Platform Controls', 'Security', 'User Requests', 'Packages']));
+  });
+
+  it('no longer lists Google Analytics (Analytics) or MSG91 OTP Logs (Communications)', async () => {
+    const { appConfig } = await import('../../src/config/app-config');
+    const listed = JSON.stringify(appConfig.nav);
+    expect(listed).not.toContain('/google-analytics');
+    expect(listed).not.toContain('/msg91-otp');
   });
 
   it('has one entry per mobile application, saying who each is for', async () => {
@@ -56,18 +76,17 @@ describe('the Security group in the sidebar', () => {
     const { SHELL_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
     const { appConfig } = await import('../../src/config/app-config');
     const shipped = flattenCatalogue(SHELL_BUNDLE);
-    const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
-    const modules = infrastructure && 'children' in infrastructure ? infrastructure.children : [];
-    const security = modules.find((item) => item.labelKey === 'shell.nav.security');
+    const security = appConfig.nav.find((item) => item.labelKey === 'shell.nav.security');
     const children = security && 'children' in security ? security.children : [];
 
     expect(children.map((child) => child.to)).toEqual([
+      '/authentication',
       '/security/ssl',
       '/security/cloudflare',
       '/security/login-verifications',
       '/security/verification-requests',
     ]);
-    for (const child of children.slice(2)) {
+    for (const child of children.slice(3)) {
       // The English label stays beside its key, and both say the same thing.
       expect(shipped[child.labelKey]).toBe(child.label);
     }

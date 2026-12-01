@@ -10,6 +10,7 @@ import { NOW, account, answer, asked, hoursAgo, metaError, metric, network, of, 
 
 const GRANTED = ['instagram_basic', 'instagram_manage_insights'];
 const ig = (scopes: readonly string[] = GRANTED) => account('INSTAGRAM', scopes, { meta: { login: 'FACEBOOK' } });
+const look = (posts: Parameters<typeof instagramInsights.lookUp>[1], open = ig()) => instagramInsights.lookUp(open, posts);
 const read = (posts: Parameters<typeof instagramInsights.readPostInsights>[1], open = ig()) => instagramInsights.readPostInsights(open, posts, NOW);
 
 beforeEach(() => network.mockReset());
@@ -172,5 +173,22 @@ describe('the account by the day', () => {
     const readings = await instagramInsights.readAccountInsights(ig(['instagram_basic']), days);
     expect(network).not.toHaveBeenCalled();
     expect(of(readings, '2026-11-29').gaps).toMatchObject({ views: 'MISSING_PERMISSION', profile_visits: 'NOT_SUPPORTED' });
+  });
+});
+
+describe('looking for a post', () => {
+  it('asks for each by its id, and tells there from gone', async () => {
+    answer({ id: '111' });
+    refuse(400, metaError(100, 'Unsupported get request', { error_subcode: 33 }));
+    const found = await look([post('111'), post('not-an-id'), post('112')]);
+    expect(paths()).toEqual(['/v23.0/111', '/v23.0/112']);
+    expect(query(0)).toEqual({ fields: 'id', access_token: 'tok' });
+    expect([...found]).toEqual([['111', 'THERE'], ['112', 'GONE']]);
+  });
+
+  it('asks on the host the account was connected on', async () => {
+    answer({ id: '111' });
+    await look([post('111')], account('INSTAGRAM'));
+    expect(asked()[0].host).toBe('graph.instagram.com');
   });
 });

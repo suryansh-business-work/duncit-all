@@ -3,10 +3,13 @@ import { Schema, model, type Document } from 'mongoose';
 /**
  * Every Duncit website that can load a Google Analytics tag. Each website
  * passes its own key to the public `googleAnalyticsTag` query, so the list is
- * the contract between Tech → Google Analytics and the sites themselves.
+ * the contract between Analytics → Google Analytics and the sites themselves.
  */
 export const TRACKED_WEBSITES = ['MAIN', 'PARTNERS', 'ADS', 'EARNWITH', 'STATUS', 'ECOMM'] as const;
 export type TrackedWebsite = (typeof TRACKED_WEBSITES)[number];
+
+/** The website whose insights are read when none is named: duncit.com. */
+export const DEFAULT_WEBSITE: TrackedWebsite = 'MAIN';
 
 /** A GA4 measurement id: `G-` and the stream's alphanumeric suffix (G-XXXXXXXXXX). */
 export const MEASUREMENT_ID_RE = /^G-[A-Z\d]{6,16}$/;

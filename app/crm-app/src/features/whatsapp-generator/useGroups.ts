@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 
+import { useWaTable } from '@/features/wa/useWaTable';
 import {
   CrmAppWhatsappCommunitiesDocument,
   CrmAppWhatsappGroupsDocument,
@@ -10,49 +11,57 @@ import { gqlRequest } from '@/services/graphql.client';
 import type { CommunityRowData, GroupRowData } from './types';
 import { useRefreshAfterExtraction } from './useRefreshAfterExtraction';
 
-/** Every group the linked number is in, or one community's. */
-export function useGroups(communityJid: string | null) {
+/** Every group the linked accounts are in, of one account ('' for all) and one community when chosen. */
+export function useGroups(communityJid: string | null, account: string) {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
+  const { controls, set, order } = useWaTable();
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
       const { waGroups } = await gqlRequest(CrmAppWhatsappGroupsDocument, {
         input: {
-          search: search.trim() || null,
+          ...set,
+          ...order,
           page,
           page_size: pageSize,
           community_jid: communityJid,
+          account: account || null,
         },
       });
       return { rows: waGroups.items, total: waGroups.total };
     },
-    [search, communityJid],
+    [set, order, communityJid, account],
   );
   const list = usePagedSearch<GroupRowData>(fetchPage, {
     fallbackError: t('crmApp.common.loadFailed'),
     scope: 'crm-app/WhatsAppGroups',
   });
   useRefreshAfterExtraction(list.refresh);
-  return { search, setSearch, list };
+  return { controls, list, fetchPage };
 }
 
-/** Every community the linked number is in. */
-export function useCommunities() {
+/** Every community the linked accounts are in, of one account when chosen ('' for all). */
+export function useCommunities(account: string) {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
+  const { controls, set, order } = useWaTable();
   const fetchPage = useCallback(
     async (page: number, pageSize: number) => {
       const { waCommunities } = await gqlRequest(CrmAppWhatsappCommunitiesDocument, {
-        input: { search: search.trim() || null, page, page_size: pageSize },
+        input: {
+          ...set,
+          ...order,
+          page,
+          page_size: pageSize,
+          account: account || null,
+        },
       });
       return { rows: waCommunities.items, total: waCommunities.total };
     },
-    [search],
+    [set, order, account],
   );
   const list = usePagedSearch<CommunityRowData>(fetchPage, {
     fallbackError: t('crmApp.common.loadFailed'),
     scope: 'crm-app/WhatsAppCommunities',
   });
   useRefreshAfterExtraction(list.refresh);
-  return { search, setSearch, list };
+  return { controls, list, fetchPage };
 }

@@ -12,11 +12,11 @@ import {
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SelectChip } from '@/components/mobile/SelectChip';
+import { textToRichHtml } from '@/components/rich-text';
 import { StateView } from '@/components/StateView';
 import { ManualLogForm, manualLogDefaults, type ManualLogValues } from '@/forms/manual-log';
 import { useTranslation } from '@/hooks/useTranslation';
 import { errorMessage } from '@/utils/errors';
-import { parseManualLogHtml } from './ManualLogsHtml';
 import { ManualLogsHistory } from './ManualLogsHistory';
 import { ManualLogsList } from './ManualLogsList';
 import { PersonSheet, type LogPeople } from './ManualLogsPeople';
@@ -26,15 +26,11 @@ import type { LeadTabProps } from './TabsBTypes';
 
 type Mode = { kind: 'closed' } | { kind: 'new' } | { kind: 'edit'; log: LogActivity };
 
-/** A log as the composer edits it: its title, its text and the people it tags. */
-function valuesOf(log: LogActivity): ManualLogValues {
-  const parsed = parseManualLogHtml(log.body_html);
-  return {
-    summary: log.summary ?? '',
-    body: parsed.text || (log.body_text ?? ''),
-    mentions: parsed.mentions,
-  };
-}
+/** A log as the composer edits it: its title and its body, untouched (a log from before bodies were rich has only text). */
+const valuesOf = (log: LogActivity): ManualLogValues => ({
+  summary: log.summary ?? '',
+  body: log.body_html?.trim() ? log.body_html : textToRichHtml(log.body_text),
+});
 
 /**
  * The lead's Manual Logs — notes the team captures, grouped by day, newest

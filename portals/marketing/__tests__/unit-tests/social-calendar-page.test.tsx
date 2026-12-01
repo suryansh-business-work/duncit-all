@@ -5,6 +5,7 @@ import type { MockedResponse } from '@apollo/client/testing';
 import { useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
 import { makeSocialAccount, makeSocialCalendarItem, socialCalendarMock } from '../mocks';
+import { calendarSettingsMock, makeCalendarSettings } from '../mocks/planner.mock';
 
 // The admin-zone clock: a fixed "now" and a day key read straight off the ISO
 // instant, so the calendar the page opens on is deterministic on any machine.
@@ -24,6 +25,11 @@ vi.mock('@duncit/dialogs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/dialogs')>()),
   useConfirm: () => dialogsMock.confirm,
   notify: dialogsMock.notify,
+}));
+
+vi.mock('@duncit/user-context', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/user-context')>()),
+  useUserData: () => ({ user: { user_id: 'u1', roles: ['MARKETING_MANAGER'] } }),
 }));
 
 import { SOCIAL_POST, SOCIAL_SETUP, type SocialAccount, type SocialPlatform } from '../../src/pages/social-accounts-page/queries';
@@ -71,6 +77,8 @@ const publishedItem: SocialCalendarItem = {
   platforms: ['LINKEDIN'],
   account_names: ['Duncit Pages'],
   engagement: null,
+  labels: [],
+  quality: null,
 };
 
 const renderPage = (mocks: MockedResponse[]) => renderWithProviders(<SocialCalendarPage />, { mocks });
@@ -121,6 +129,17 @@ describe('SocialCalendarPage', () => {
 
     fireEvent.click(within(drawer).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByTestId('social-calendar-accounts')).not.toBeInTheDocument());
+  });
+
+  it('opens the calendar settings from the header and closes them again', async () => {
+    renderPage([setupMock([makeSocialAccount()]), calendarMock(), calendarSettingsMock(makeCalendarSettings({ labels: ['Festival'] }))]);
+    fireEvent.click(screen.getByRole('button', { name: 'Calendar settings' }));
+    const drawer = await screen.findByTestId('calendar-settings-drawer');
+    expect(await within(drawer).findByText('Festival')).toBeInTheDocument();
+    expect(within(drawer).getByTestId('calendar-settings-save')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByTestId('calendar-settings-drawer')).not.toBeInTheDocument());
   });
 
   it('opens the composer from Create post and closes it on Escape', async () => {

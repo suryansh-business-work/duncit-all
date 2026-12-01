@@ -10,6 +10,7 @@ jest.mock('../../turn/askDuncit.stream', () => ({ emitToUser: jest.fn() }));
 jest.mock('../../quota/askDuncit.quota', () => ({ askDuncitQuota: { admit: jest.fn() } }));
 jest.mock('../../audit/askDuncitAudit.service', () => ({ recordAudit: jest.fn() }));
 jest.mock('../../files/askDuncit.files', () => ({ prepareAttachments: jest.fn() }));
+jest.mock('../../users/askDuncitUser.service', () => ({ askDuncitUsers: { noteUse: jest.fn(), noteAttack: jest.fn() } }));
 jest.mock('../../conversation/askDuncitConversation.model', () => ({ AskDuncitConversationModel: { create: jest.fn(), updateOne: jest.fn() } }));
 jest.mock('../../conversation/askDuncitMessage.model', () => ({ AskDuncitMessageModel: { create: jest.fn() } }));
 
@@ -18,6 +19,7 @@ import { AskDuncitConversationModel } from '../../conversation/askDuncitConversa
 import { AskDuncitMessageModel } from '../../conversation/askDuncitMessage.model';
 import { prepareAttachments } from '../../files/askDuncit.files';
 import { buildTurnContext } from '../../turn/askDuncit.context';
+import { DEFAULT_GUARD } from '../../settings/askDuncitSettings.defaults';
 import { finishTurn } from '../../turn/askDuncit.finish';
 import { startTurn, type StartTurnInput } from '../../turn/askDuncit.turn';
 
@@ -36,7 +38,7 @@ const ctx = (policyModel: string, defaultModel: string, uploads = true) => ({
   flagEnabled: true,
   roleResolution: { escalation: false, requested: 'MEMBER' },
   policy: { model: policyModel },
-  settings: { max_input_chars: 100, default_model: defaultModel, features: { uploads }, max_attachments: 2, max_attachment_mb: 5 },
+  settings: { max_input_chars: 100, default_model: defaultModel, features: { uploads }, guard: DEFAULT_GUARD, max_attachments: 2, max_attachment_mb: 5 },
 });
 const send = (over: Partial<StartTurnInput> = {}) => startTurn({ message: 'Which pods are near me?', ...over } as StartTurnInput);
 const file = [{ name: 'a.png', mime: 'image/png', data: 'AA' }] as unknown as StartTurnInput['attachments'];

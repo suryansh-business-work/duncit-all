@@ -3,6 +3,8 @@ import { useCall } from './useCall';
 import { useCallRecorder } from './useCallRecorder';
 import type { useChatState } from './useChatState';
 import { useRecordingAttach } from './useRecordingAttach';
+import { useRecordingConsent } from './useRecordingConsent';
+import { useTakeCall } from './useTakeCall';
 import type { useStaffChatData } from './useStaffChatData';
 
 interface ChatCallInput {
@@ -42,6 +44,15 @@ export function useChatCall({ meId, data, chat, onRequestOpen }: Readonly<ChatCa
     remoteStream: call.remoteStream,
   });
 
+  const consent = useRecordingConsent({
+    socket: data.socket,
+    peerId: call.peerId,
+    connected: call.phase === 'connected',
+    recording: recorder.recording,
+    toggleRecorder: recorder.toggle,
+  });
+  const takeCallId = useTakeCall(recorder.stage, call.phase, call.lastCallId);
+
   /*
     A call arriving is a reason to show the panel — on the way IN, once.
 
@@ -60,7 +71,7 @@ export function useChatCall({ meId, data, chat, onRequestOpen }: Readonly<ChatCa
 
   useRecordingAttach({
     readyUrl: recorder.stage === 'READY' ? recorder.url : null,
-    callId: call.lastCallId,
+    callId: takeCallId,
     attach: data.attachRecording,
     onAttached: data.refetchCalls,
   });
@@ -78,5 +89,5 @@ export function useChatCall({ meId, data, chat, onRequestOpen }: Readonly<ChatCa
    */
   const busyStage = recorder.stage === 'UPLOADING' || recorder.stage === 'CONVERTING';
 
-  return { call, recorder, callWindowOpen, busyStage };
+  return { call, recorder, consent, callWindowOpen, busyStage };
 }

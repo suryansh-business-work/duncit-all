@@ -77,6 +77,8 @@ export const waLeadOpsTypeDefs = gql`
     groups: [WaFacetValue!]!
     communities: [WaFacetValue!]!
     countries: [WaFacetValue!]!
+    "The WhatsApp accounts people were extracted from, also those logged out since; value is the number."
+    accounts: [WaFacetValue!]!
   }
 
   type WaAddLeadsResult {
@@ -143,6 +145,8 @@ export const waLeadOpsTypeDefs = gql`
   type WaLeadMessage {
     id: ID!
     phone: String!
+    "Number of the linked account the message is on; null on messages stored before accounts were kept."
+    account_phone: String
     chat_jid: String!
     group_jid: String
     group_name: String
@@ -173,6 +177,8 @@ export const waLeadOpsTypeDefs = gql`
   input WaSendMessageInput {
     "With the country code, digits only, such as 919811112222."
     phone: String!
+    "The account to send from, an id from waAccounts; left out, the one that already talks with the person."
+    account_id: ID
     "TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT"
     kind: String!
     "The message, or the caption of a file; needed for TEXT. {{name|there}}, {{first_name}}, {{city}}, {{area}} and {{group}} are filled in from the lead."
@@ -186,6 +192,10 @@ export const waLeadOpsTypeDefs = gql`
   type WaBroadcast {
     id: ID!
     name: String!
+    "The account it was set to go out from; null for the first connected one."
+    account_id: ID
+    "Number of the account it goes out from."
+    account_phone: String
     "DRAFT, RUNNING, PAUSED, DONE or CANCELLED"
     status: String!
     "Why it paused by itself; null when a person paused it."
@@ -254,6 +264,8 @@ export const waLeadOpsTypeDefs = gql`
   }
   input WaBroadcastInput {
     name: String!
+    "The account to send from, an id from waAccounts; left out, the first connected one."
+    account_id: ID
     "The leads to write to: their ids from waUserLeads, or every one a query matches. Opted-out, flagged and recently messaged people are left out."
     selection: WaSelectionInput!
     "TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT"
@@ -268,7 +280,10 @@ export const waLeadOpsTypeDefs = gql`
     start: Boolean
   }
 
+  "The limits count for each linked account by itself; usage and health are of the account named here."
   type WaSafety {
+    account_id: ID!
+    account_phone: String
     daily_limit: Int!
     hourly_limit: Int!
     new_contacts_daily_limit: Int!
@@ -381,6 +396,8 @@ export const waLeadOpsTypeDefs = gql`
     level: String!
     source: String!
     code: String!
+    "The account it is about; null for the first one, or the gateway itself."
+    account_id: ID
     message: String!
     detail: String!
     "RECONNECT, RELINK, PAUSE_SENDING, WAIT, CHECK_NUMBER, CHECK_GATEWAY or NONE"
@@ -408,8 +425,11 @@ export const waLeadOpsTypeDefs = gql`
   extend type Query {
     "What the WhatsApp leads hold (cities, tags, groups…) with counts, for filter pickers."
     waLeadFacets: WaLeadFacets!
-    "Groups, communities and countries of the extracted contacts, with counts."
-    waContactFacets: WaContactFacets!
+    "Groups, communities, countries and accounts of the extracted contacts, with counts."
+    waContactFacets(
+      "Only what this linked account knows, by its number."
+      account: String
+    ): WaContactFacets!
     "One extracted contact."
     waContact(id: ID!): WaContact
     "Every lead list, with how many leads it holds and how many of them a bulk send may write to."
@@ -429,9 +449,17 @@ export const waLeadOpsTypeDefs = gql`
     "The people of one bulk send, with what happened to each."
     waBroadcastRecipients(id: ID!, input: WaPageInput): WaBroadcastRecipientPage!
     "Who a bulk send would reach, who is left out and why, and how long it takes at the current limits."
-    waPreviewBroadcast(selection: WaSelectionInput!, text: String): WaBroadcastPreview!
+    waPreviewBroadcast(
+      selection: WaSelectionInput!
+      text: String
+      "The account it would go out from, an id from waAccounts; left out, the first connected one."
+      account_id: ID
+    ): WaBroadcastPreview!
     "Sending limits, today's use and the number's health."
-    waSafety: WaSafety!
+    waSafety(
+      "An account's id from waAccounts; left out, the first connected one."
+      account_id: ID
+    ): WaSafety!
     "Latest AI tagging job."
     waAiJob: WaAiJob
     "What went wrong on the gateway, the session and the sends, with what to do about each; the is_open filter picks those not handled yet."

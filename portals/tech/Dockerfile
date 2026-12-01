@@ -44,6 +44,7 @@ COPY portals/loyalty/package.json ./portals/loyalty/
 COPY portals/tests/package.json ./portals/tests/
 COPY portals/intel/package.json ./portals/intel/
 COPY portals/uploads/package.json ./portals/uploads/
+COPY portals/workflows/package.json ./portals/workflows/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY website/status-website/package.json ./website/status-website/
@@ -117,13 +118,9 @@ RUN pnpm install --frozen-lockfile
 
 COPY packages ./packages
 COPY portals/tech ./portals/tech
-# The MSG91 OTP Logs pages are the Communications console's own (src/App.tsx
-# mounts them from their source), so its src folder is part of this build. Its
-# package.json is copied above, so its dependencies are installed.
-COPY portals/communications/src ./portals/communications/src
 # Server Info's live pulse, history tiles and charts are the Tests console's
 # stress-testing parts (src/pages/server imports them from its source), so its
-# src folder is part of this build too.
+# src folder is part of this build too. Its package.json is copied above.
 COPY portals/tests/src ./portals/tests/src
 RUN pnpm --filter tech build
 

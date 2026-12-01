@@ -1,3 +1,4 @@
+import * as FileSystem from 'expo-file-system/legacy';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import * as ops from '@/graphql/waOps';
@@ -6,6 +7,7 @@ import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
 import { WaLogsScreen } from '../wa/logs/WaLogsScreen';
 
+jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 
 /** The gateway log: what went wrong, what to do, the button that does it, and marking it handled. */
@@ -26,9 +28,10 @@ const log = (o: Record<string, unknown> = {}) => ({
   resolved_at: null,
   resolved_by_name: null,
   resolved_note: null,
+  account_id: null as string | null,
   ...o,
 });
-const LOST = log();
+const LOST = log({ account_id: 'acc2' });
 const RESTRICTED = log({
   id: 'g2',
   level: 'WARNING',
@@ -73,6 +76,7 @@ describe('WaLogsScreen', () => {
     expect(await screen.findByText('The session was lost', {}, SLOW)).toBeOnTheScreen();
     expect(screen.getByText('Connection · Open')).toBeOnTheScreen();
     expect(screen.getByText(/Seen 3 times, last on/)).toBeOnTheScreen();
+    expect(screen.getByText(/^First seen: .* · Code: SESSION_LOST$/)).toBeOnTheScreen();
     expect(lastInput()).toEqual({
       search: null,
       filters: [{ field: 'is_open', op: 'is_true' }],
@@ -83,6 +87,7 @@ describe('WaLogsScreen', () => {
     });
     fireEvent.press(screen.getByTestId('wa-logs-view-handled'));
     fireEvent.press(screen.getByTestId('wa-logs-level-ERROR'));
+    fireEvent.press(screen.getByTestId('wa-logs-level-WARNING'));
     fireEvent.press(screen.getByTestId('wa-logs-source-send'));
     fireEvent.changeText(screen.getByTestId('wa-logs-search'), ' lost ');
     await waitFor(
@@ -91,16 +96,90 @@ describe('WaLogsScreen', () => {
           search: 'lost',
           filters: [
             { field: 'is_open', op: 'is_false' },
-            { field: 'level', op: 'eq', value: 'ERROR' },
-            { field: 'source', op: 'eq', value: 'send' },
+            { field: 'level', op: 'in', values: ['ERROR', 'WARNING'] },
+            { field: 'source', op: 'in', values: ['send'] },
           ],
         }),
       SLOW,
     );
+    // The chips and the filter sheet are one filter; taking one value off keeps the other.
+    fireEvent.press(screen.getByTestId('wa-logs-level-ERROR'));
+    expect(screen.getByTestId('wa-logs-active-level')).toHaveTextContent(/^Level: Warning/);
     fireEvent.press(screen.getByTestId('wa-logs-view-all'));
     fireEvent.press(screen.getByTestId('wa-logs-level-ALL'));
     fireEvent.press(screen.getByTestId('wa-logs-source-ALL'));
     await waitFor(() => expect(lastInput()).toMatchObject({ filters: [] }), SLOW);
+    expect(screen.queryByTestId('wa-logs-active')).toBeNull();
+  });
+
+  it('is sorted and filtered by the columns the portal offers', async () => {
+    renderWithTheme(<WaLogsScreen />);
+    await screen.findByTestId('wa-log-g1', {}, SLOW);
+    await press('wa-logs-sort');
+    // What happened is text of its own: the server does not order by it.
+    expect(screen.queryByTestId('wa-logs-sort-sheet-message')).toBeNull();
+    await press('wa-logs-sort-sheet-count');
+    await waitFor(
+      () => expect(lastInput()).toMatchObject({ sort_by: 'count', sort_dir: 'desc' }),
+      SLOW,
+    );
+    await press('wa-logs-filters');
+    expect(screen.queryByTestId('wa-logs-filter-is_open-true')).toBeNull();
+    fireEvent.changeText(screen.getByTestId('wa-logs-filter-message-value'), ' session ');
+    await press('wa-logs-filter-count-op-gte');
+    fireEvent.changeText(screen.getByTestId('wa-logs-filter-count-value'), '3');
+    await press('wa-logs-filter-apply');
+    await waitFor(
+      () =>
+        expect(lastInput()).toMatchObject({
+          filters: [
+            { field: 'is_open', op: 'is_true' },
+            { field: 'message', op: 'contains', value: 'session' },
+            { field: 'count', op: 'gte', value: '3' },
+          ],
+        }),
+      SLOW,
+    );
+    expect(screen.getByTestId('wa-logs-active-count')).toHaveTextContent(/^Times ≥ 3/);
+    expect(screen.getByTestId('wa-logs-filters')).toHaveProp('aria-label', 'Filters (2)');
+  });
+
+  it('ticks every open log it has read, to mark them in one go', async () => {
+    rows = [LOST, RESTRICTED, log({ id: 'g4', resolved_at: '2026-11-30T11:00:00.000Z' })];
+    answers.set(ops.CrmAppWaResolveLogsDocument, () => ({ waResolveGatewayLogs: 2 }));
+    renderWithTheme(<WaLogsScreen />);
+    await screen.findByTestId('wa-log-g1', {}, SLOW);
+    expect(screen.getByText('Select all 2 loaded')).toBeOnTheScreen();
+    await press('wa-logs-select-all');
+    expect(screen.getByTestId('wa-log-g2-tick')).toBeChecked();
+    expect(screen.getByTestId('wa-log-g4-tick')).not.toBeChecked();
+    await press('wa-logs-bar-resolve');
+    await press('wa-resolve-submit');
+    expect(callsTo(ops.CrmAppWaResolveLogsDocument)[0]?.[1]).toEqual({
+      ids: ['g1', 'g2'],
+      note: null,
+    });
+  });
+
+  it('has nothing to select when every log is handled', async () => {
+    rows = [log({ resolved_at: '2026-11-30T11:00:00.000Z' })];
+    renderWithTheme(<WaLogsScreen />);
+    await screen.findByTestId('wa-log-g1', {}, SLOW);
+    expect(screen.queryByTestId('wa-logs-select-all')).toBeNull();
+  });
+
+  it('downloads the logs of the view as the portal’s file', async () => {
+    renderWithTheme(<WaLogsScreen />);
+    await screen.findByTestId('wa-log-g1', {}, SLOW);
+    await press('wa-logs-tools-open');
+    // Not a server table: no change log, link or bulk delete.
+    expect(screen.queryByTestId('wa-logs-tools-changes')).toBeNull();
+    await press('wa-logs-tools-download-loaded-csv');
+    const [uri, text] = (FileSystem.writeAsStringAsync as jest.Mock).mock.calls[0] as string[];
+    expect(uri).toBe('file:///cache/crm-wa-gateway-logs-loaded.csv');
+    const [header, first] = (text ?? '').split('\r\n');
+    expect(header).toContain('Level,Where,What happened,Code,Times,First seen,Last seen,Status');
+    expect(first).toMatch(/^ERROR,Connection,The session was lost,SESSION_LOST,3,.*,Open$/);
   });
 
   it('says so when there is nothing, and retries a failed read', async () => {
@@ -116,7 +195,7 @@ describe('WaLogsScreen', () => {
   });
 
   it('opens a log, restarts the connection, and explains it with AI', async () => {
-    answers.set(CrmAppWhatsappConnectDocument, () => ({ waConnect: { status: 'CONNECTING' } }));
+    answers.set(CrmAppWhatsappConnectDocument, () => ({ waConnect: { id: 'acc2' } }));
     answers.set(ops.CrmAppWaExplainLogDocument, () => ({
       waExplainGatewayLog: { ...LOST, ai_advice: 'Scan the QR again.' },
     }));
@@ -126,7 +205,10 @@ describe('WaLogsScreen', () => {
     expect(screen.getByText('Connection · SESSION_LOST')).toBeOnTheScreen();
     expect(screen.getByText('Restart the connection')).toBeOnTheScreen();
     await press('wa-log-action');
-    expect(callsTo(CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({ restart: true });
+    expect(callsTo(CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({
+      restart: true,
+      account_id: 'acc2',
+    });
     expect(await screen.findByTestId('wa-log-status')).toHaveTextContent(
       /The connection is restarting/,
     );
@@ -136,6 +218,18 @@ describe('WaLogsScreen', () => {
     expect(screen.getByText('Explain again')).toBeOnTheScreen();
     await press('wa-log-sheet-close');
     expect(screen.queryByTestId('wa-log-sheet')).toBeNull();
+  });
+
+  it('restarts the first account for a log about none of them', async () => {
+    rows = [log()];
+    answers.set(CrmAppWhatsappConnectDocument, () => ({ waConnect: { id: 'default' } }));
+    renderWithTheme(<WaLogsScreen />);
+    await open('g1');
+    await press('wa-log-action');
+    expect(callsTo(CrmAppWhatsappConnectDocument)[0]?.[1]).toEqual({
+      restart: true,
+      account_id: null,
+    });
   });
 
   it('pauses every bulk send from a restriction, and shows why an action failed', async () => {

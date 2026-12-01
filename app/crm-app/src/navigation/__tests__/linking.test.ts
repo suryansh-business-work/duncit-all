@@ -1,4 +1,5 @@
 import { Linking } from 'react-native';
+import { getStateFromPath } from '@react-navigation/native';
 
 import { fromTelLink, linking } from '../linking';
 
@@ -26,6 +27,15 @@ describe('linking', () => {
     expect(screens.LeadDetail).toBe('lead/:kind/:id');
     expect(screens.PostCall).toBe('post-call');
     expect((screens.Tabs as { screens: Record<string, string> }).screens.Dialer).toBe('dialer');
+  });
+
+  it('opens a lead on the tab its link names, or on none', () => {
+    const leadOf = (path: string) => getStateFromPath(path, linking.config as never)?.routes.at(-1);
+    expect(leadOf('lead/VENUE_LEAD/v1?tab=quality')).toMatchObject({
+      name: 'LeadDetail',
+      params: { kind: 'VENUE_LEAD', id: 'v1', tab: 'quality' },
+    });
+    expect(leadOf('lead/HOST_LEAD/h1')?.params).toEqual({ kind: 'HOST_LEAD', id: 'h1' });
   });
 
   it('opens the dialer when the app was launched to dial a number', async () => {

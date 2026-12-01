@@ -3,6 +3,7 @@ import { inSequence } from '@utils/in-sequence';
 import { SocialScheduledPostModel } from '../../social/social.publish.model';
 import { campaignSettings } from '../campaignSettings.service';
 import { DAY_MS, MINUTE_MS, type SocialChannel } from '../campaign.types';
+import { checkPosts } from './social.presence';
 import { lastDays, readAccount, readFigures } from './social.reader';
 import { clicksKeptSince, followPosts, readLinks } from './social.refresh';
 import { socialCampaignById } from './social.service';
@@ -60,6 +61,29 @@ async function readDueLinks(now: Date, since: Date): Promise<void> {
 
 const youngPosts = (since: Date) => ({ 'published.published_at': { $gte: since } });
 
+/** Networks that bill each read, or allow few a day, are asked as often as their figures are. */
+const SPARING: readonly SocialChannel[] = ['X', 'LINKEDIN'];
+/** Whoever takes a post down mostly does so soon. */
+const FIRST_DAY_EVERY_MS = 5 * MINUTE_MS;
+const LATER_EVERY_MS = HOUR_MS;
+const MAX_CHECKS = 10;
+
+/** Whether the networks still have the posts, the longest unasked first. */
+async function checkDuePosts(now: Date, since: Date, everyHours: number): Promise<void> {
+  const before = (ms: number): Date => new Date(now.getTime() - ms);
+  const unasked = (ms: number) => ({ $or: [{ checked_at: null }, { checked_at: { $lt: before(ms) } }] });
+  const due = [
+    { channel: { $nin: SPARING }, ...unasked(LATER_EVERY_MS) },
+    { channel: { $nin: SPARING }, ...youngPosts(before(DAY_MS)), ...unasked(FIRST_DAY_EVERY_MS) },
+    { channel: { $in: SPARING }, ...unasked(everyHours * HOUR_MS) },
+  ];
+  const docs = await MarketingSocialCampaignModel.find({ ...youngPosts(since), $or: due })
+    .sort({ checked_at: 1 })
+    .limit(MAX_CHECKS)
+    .lean<SocialCampaignDoc[]>();
+  await eachOf('social-presence', docs, idOf, (doc) => checkPosts(doc, now));
+}
+
 /** The figures of campaigns whose posts are young enough to grow, the longest unread first. */
 async function readDueFigures(now: Date, since: Date, everyHours: number): Promise<void> {
   const stale = [{ figures_at: null }, { figures_at: { $lt: new Date(now.getTime() - everyHours * HOUR_MS) } }];
@@ -98,8 +122,10 @@ export async function refreshSocialCampaign(campaignId: string, now = new Date()
   const doc = await socialCampaignById(campaignId);
   const isCountable = !doc.started_at || doc.started_at >= (await clicksKeptSince(now));
   if (doc.links.length > 0 && isCountable) await readLinks(doc, now);
-  const isFresh = doc.figures_at !== null && now.getTime() - doc.figures_at.getTime() < FRESH_MS;
-  if (doc.published.length > 0 && !isFresh) await readFigures(campaignId, now);
+  const isFresh = (at: Date | null | undefined): boolean => Boolean(at) && now.getTime() - Number(at) < FRESH_MS;
+  // First whether they are still there: one that is gone is not asked for its figures.
+  if (doc.published.length > 0 && !isFresh(doc.checked_at)) await checkPosts(doc, now);
+  if (doc.published.length > 0 && !isFresh(doc.figures_at)) await readFigures(campaignId, now);
   return doc;
 }
 
@@ -108,6 +134,7 @@ export async function runSocialTick(now = new Date()): Promise<void> {
   const since = new Date(now.getTime() - social_insight_days * DAY_MS);
   await followAll(now);
   await readDueLinks(now, since);
+  await checkDuePosts(now, since, social_sync_hours);
   await readDueFigures(now, since, social_sync_hours);
   await readDueAccounts(now, since);
 }

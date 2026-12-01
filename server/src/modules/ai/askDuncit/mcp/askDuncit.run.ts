@@ -1,11 +1,14 @@
-import { runToolCall } from '@microservices/mcp/execute/pipeline';
+import type { DocumentNode } from 'graphql';
+import { MCP_RATE_LIMIT_CLIENT, runToolCall } from '@microservices/mcp/execute/pipeline';
 import { META_CONFIRM, META_GUARD, META_PARAMS, META_REASON } from '@microservices/mcp/mcp.constants';
 import type { McpTool, ToolCallOutcome } from '@microservices/mcp/tools/tool.types';
+import { executeAsUser, type OperationResult } from '@utils/execute-as-user';
 import type { TurnContext } from '../turn/askDuncit.context';
 
 /**
  * Run one tool as the person through the MCP pipeline. The ONLY place Ask
- * Duncit executes anything.
+ * Duncit executes anything; its own fixed reads (the live context, the built-in
+ * tools) go through `readAsPerson` below, as the person too.
  *
  * Meta parameters are the server's, never the model's: anything named mcp_*
  * in the model's arguments is dropped, the reason is set here, the injection
@@ -50,3 +53,7 @@ export async function runAsPerson(
   const { outcome } = await runToolCall(ctx.session, tool.name, callArgs, { viaGateway: true });
   return { ...outcome, durationMs: Math.round(performance.now() - started) };
 }
+
+/** One of the assistant's own fixed reads, as the person — every resolver decides what they may see. Queries only. */
+export const readAsPerson = (ctx: Pick<TurnContext, 'session'>, document: DocumentNode, variables?: Record<string, unknown>): Promise<OperationResult> =>
+  executeAsUser({ ...ctx.session.caller, client: MCP_RATE_LIMIT_CLIENT }, { document, variables });

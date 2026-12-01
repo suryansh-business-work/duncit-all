@@ -4,6 +4,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { OpenOnNetwork, PlatformCell } from '../../social-accounts-page/SocialCells';
 import { EnumChip, ReasonCell } from '../../social-accounts-page/monitoring/CommentCells';
 import { PLATFORM_LABEL, SENTIMENT_COLORS, SENTIMENT_LABEL, SEVERITY_COLORS, SEVERITY_LABEL } from '../../social-accounts-page/copy';
+import { REMOVED_LABEL } from '../comment-copy';
 import { INBOX_STATUS_COLORS, INBOX_STATUS_LABEL } from '../copy';
 import type { InboxComment } from '../queries';
 
@@ -14,9 +15,9 @@ export default function InboxCommentDetails({ comment }: Readonly<{ comment: Inb
     <Stack spacing={1.5} data-testid="inbox-comment">
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         <PlatformCell platform={comment.platform} label={`${t(PLATFORM_LABEL[comment.platform])} · ${comment.account_name}`} />
-        <StatusChip status={comment.status} colorMap={INBOX_STATUS_COLORS} label={t(INBOX_STATUS_LABEL[comment.status])} />
+        <StatusChip status={comment.status} colorMap={INBOX_STATUS_COLORS} label={t(comment.removed_how ? REMOVED_LABEL[comment.removed_how] : INBOX_STATUS_LABEL[comment.status])} />
         <EnumChip value={comment.ai_sentiment} colors={SENTIMENT_COLORS} labels={SENTIMENT_LABEL} t={t} />
-        <EnumChip value={comment.ai_severity} colors={SEVERITY_COLORS} labels={SEVERITY_LABEL} t={t} />
+        {comment.ai_severity && <EnumChip value={comment.ai_severity} colors={SEVERITY_COLORS} labels={SEVERITY_LABEL} t={t} />}
       </Stack>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="body1" sx={{ flex: 1, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>

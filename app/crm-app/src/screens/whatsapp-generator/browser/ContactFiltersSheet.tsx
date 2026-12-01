@@ -10,14 +10,12 @@ import {
   type ContactFilters,
   type ContactQuickKey,
 } from '@/features/whatsapp-generator/contactFilters';
-import { CrmAppWhatsappContactFacetsDocument } from '@/graphql/whatsappGenerator';
-import { useGqlQuery } from '@/hooks/useGqlQuery';
+import type { ContactFacetsState } from '@/features/whatsapp-generator/useContactFacets';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { Translate } from '@/i18n/fallback';
 import { TabAlert } from '@/screens/lead/tabs/TabAlert';
 import { LeadListSheet } from '@/screens/leads/LeadListSheet';
 
-const NO_VARS = {};
 type Facet = { value: string; label: string; count: number };
 
 const toOptions = (t: Translate, facets: readonly Facet[] | undefined): ChipsOption[] =>
@@ -56,14 +54,16 @@ function RefPicker({ label, placeholder, facets, value, onChange, testID }: Read
   );
 }
 
+interface Props {
+  filters: ContactFilters;
+  facets: ContactFacetsState;
+  onClose: () => void;
+}
+
 /** Which people the list shows: a group, a community and the portal's one-tap filters. */
-export function ContactFiltersSheet({
-  filters,
-  onClose,
-}: Readonly<{ filters: ContactFilters; onClose: () => void }>) {
+export function ContactFiltersSheet({ filters, facets, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   const [values, setValues] = useState(filters.values);
-  const facets = useGqlQuery(CrmAppWhatsappContactFacetsDocument, NO_VARS);
   const toggle = (key: ContactQuickKey) =>
     setValues((now) => ({
       ...now,
@@ -71,7 +71,7 @@ export function ContactFiltersSheet({
     }));
   return (
     <LeadListSheet open title={t('crmWaGen.filters.title')} onClose={onClose} testID="wa-filters">
-      {facets.error ? (
+      {facets.failed ? (
         <TabAlert tone="warning" testID="wa-filters-failed">
           {t('crmWaGen.filters.failed')}
         </TabAlert>
@@ -79,7 +79,7 @@ export function ContactFiltersSheet({
       <RefPicker
         label={t('crmWaGen.filters.group')}
         placeholder={t('crmWaGen.filters.anyGroup')}
-        facets={facets.data?.waContactFacets.groups}
+        facets={facets.facets?.groups}
         value={values.group}
         onChange={(group) => setValues((now) => ({ ...now, group }))}
         testID="wa-filter-group"
@@ -87,7 +87,7 @@ export function ContactFiltersSheet({
       <RefPicker
         label={t('crmWaGen.filters.community')}
         placeholder={t('crmWaGen.filters.anyCommunity')}
-        facets={facets.data?.waContactFacets.communities}
+        facets={facets.facets?.communities}
         value={values.community}
         onChange={(community) => setValues((now) => ({ ...now, community }))}
         testID="wa-filter-community"

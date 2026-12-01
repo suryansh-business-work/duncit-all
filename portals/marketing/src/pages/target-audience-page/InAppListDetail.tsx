@@ -5,6 +5,7 @@ import PersonAddAlt1Icon from '@mui/icons-material/PersonAddAlt1';
 import { DuncitButton } from '@duncit/buttons';
 import { useApolloTableFetch } from '@duncit/table';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
+import ContactMapPanel from '../found-contacts/ContactMapPanel';
 import AudienceListHeader from './AudienceListHeader';
 import AudienceTable from './AudienceTable';
 import RemoveMemberDialog from './RemoveMemberDialog';
@@ -22,6 +23,7 @@ export default function InAppListDetail({ list }: Readonly<{ list: AudienceListR
   const { formatDateTime } = useDateFormat();
   const refetchRef = useRef<(() => void) | null>(null);
   const [adding, setAdding] = useState(false);
+  const [checkedAt, setCheckedAt] = useState('');
   const [removing, setRemoving] = useState<AudienceRow | null>(null);
   const fixed = list.mode === 'FIXED';
 
@@ -30,12 +32,12 @@ export default function InAppListDetail({ list }: Readonly<{ list: AudienceListR
     AUDIENCE_LIST_MEMBERS_TABLE,
     'audienceListMembersTable',
     { extraVariables: { list_id: list.id } },
-    [list.id],
+    [list.id, checkedAt],
   );
   // Stable so the memo below — and the columns it builds — survive a repaint.
   const onRemove = useCallback((row: AudienceRow) => setRemoving(row), []);
   const columnDeps = useMemo(
-    () => ({ formatDate: formatDateTime, onRemove: fixed ? undefined : onRemove }),
+    () => ({ formatDate: formatDateTime, onRemove: fixed ? undefined : onRemove, mapped: true }),
     [fixed, formatDateTime, onRemove],
   );
 
@@ -86,6 +88,7 @@ export default function InAppListDetail({ list }: Readonly<{ list: AudienceListR
           )
         }
       />
+      <ContactMapPanel key={list.id} listId={list.id} onChecked={setCheckedAt} />
       <AudienceTable fetchRows={fetchRows} columnDeps={columnDeps} refetchRef={refetchRef} />
       <AddUsersDialog open={adding} listId={list.id} onClose={() => setAdding(false)} onAdded={onMembersChanged} />
       {removing && (

@@ -61,16 +61,18 @@ interface Props {
   broadcast: BroadcastRowData;
   /** True when the number's health says to stop sending. */
   stopped: boolean;
+  /** What to say until the first action, e.g. that it was just saved as a draft. */
+  notice?: string;
   onChanged: (broadcast: BroadcastRowData) => void;
 }
 
 /** Start, pause, resume and cancel, each after a yes. Starting needs the person's own word that it is fine. */
-export function BroadcastActions({ broadcast, stopped, onChanged }: Readonly<Props>) {
+export function BroadcastActions({ broadcast, stopped, notice, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
   const [asking, setAsking] = useState<Action | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [reminded, setReminded] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<string | null>(notice ?? null);
   const { run, busy, error, clearError } = useWaAction('WaBroadcast');
 
   const ask = (action: Action) => {

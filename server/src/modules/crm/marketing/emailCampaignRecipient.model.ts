@@ -1,4 +1,6 @@
 import { Schema, model, type Types } from 'mongoose';
+import { FOUND_SOURCES, FOUND_VIA } from './contactMap/contactMap.types';
+import type { FoundOnRow } from './contactMap/contactMap.people';
 import { AUDIENCE_LEAD_TYPES, type AudienceLeadType } from './crmAudience/crmAudience.types';
 import {
   CAMPAIGN_PERSON_TYPES,
@@ -15,7 +17,7 @@ import {
  * start again without writing to anybody twice, and updated as each person
  * opens, clicks, leaves or books.
  */
-export interface EmailCampaignRecipient {
+export interface EmailCampaignRecipient extends FoundOnRow {
   campaign_id: string;
   /** What this person's links carry instead of a guessable id. */
   key: string;
@@ -76,6 +78,10 @@ const schema = new Schema<EmailCampaignRecipient>(
     person_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     lead_type: { type: String, enum: [...AUDIENCE_LEAD_TYPES, null], default: null },
     lead_id: { type: Schema.Types.ObjectId, default: null },
+    // Set when the address is one the contact mapping found: how, where, and on which record.
+    found_via: { type: String, enum: [...FOUND_VIA, null], default: null },
+    found_source: { type: String, enum: [...FOUND_SOURCES, null], default: null },
+    found_id: { type: String, default: '' },
     status: { type: String, enum: RECIPIENT_STATUSES, required: true },
     reason_code: { type: String, enum: [...SKIP_REASONS, ''], default: '' },
     reason: text,

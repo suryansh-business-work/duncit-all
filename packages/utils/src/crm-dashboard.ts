@@ -1,3 +1,5 @@
+import type { DashboardLayoutSlot, DashboardSlot } from './dashboard-layout';
+
 /**
  * The CRM dashboard's numbers — shared by the CRM portal's Dashboard page and
  * the Duncit CRM app's, so both count the same leads the same way. Pure: the
@@ -204,3 +206,21 @@ export function crmAggregateTotals(
   const won = [...venueLeads, ...hostLeads].filter((l) => WON.test(l.lead_status)).length;
   return { venue, host, total, conversionRate: total ? (won / total) * 100 : 0 };
 }
+
+/** The dashboard a saved arrangement belongs to, in the portal and the CRM app alike. */
+export const CRM_DASHBOARD_ID = 'crm.overview';
+
+/** Each widget's slot until the person moves it. The ids are stored with a saved arrangement: never rename one. */
+export const CRM_DASHBOARD_LAYOUT = {
+  kpis: { x: 0, y: 0, w: 12, h: 2 },
+  'stage-chart': { x: 0, y: 2, w: 8, h: 6 },
+  'priority-chart': { x: 8, y: 2, w: 4, h: 6 },
+  'super-category-chart': { x: 0, y: 8, w: 12, h: 6 },
+  'services-chart': { x: 0, y: 14, w: 12, h: 6 },
+} as const satisfies Record<string, DashboardSlot>;
+
+export type CrmDashboardWidgetId = keyof typeof CRM_DASHBOARD_LAYOUT;
+
+/** The default slots as a layout. */
+export const crmDashboardDefaults = (): DashboardLayoutSlot[] =>
+  Object.entries(CRM_DASHBOARD_LAYOUT).map(([id, slot]) => ({ id, ...slot }));

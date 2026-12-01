@@ -125,6 +125,19 @@ describe('ExtractionWidget', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
+  it('says which of several accounts it is reading', async () => {
+    renderWidget([jobMock(extractionJob({ total: 40, processed: 10, account_phone: '919800000002', accounts_total: 2, accounts_done: 1 }), Number.POSITIVE_INFINITY)]);
+    fireEvent.click(await screen.findByRole('button', { name: /Extracting/ }));
+    expect(await screen.findByText('Reading +919800000002, 2 of 2')).toBeInTheDocument();
+  });
+
+  it('does not count the accounts when it reads one', async () => {
+    renderWidget([jobMock(extractionJob({ total: 40, processed: 10, account_phone: '919800000002' }), Number.POSITIVE_INFINITY)]);
+    fireEvent.click(await screen.findByRole('button', { name: /Extracting/ }));
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument();
+    expect(screen.queryByText(/^Reading /)).toBeNull();
+  });
+
   it('cancels a running job and shows the cancelled state', async () => {
     const cancelled = extractionJob({ status: 'CANCELLED', total: 200, processed: 80 });
     renderWidget([

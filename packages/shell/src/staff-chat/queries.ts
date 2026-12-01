@@ -80,6 +80,14 @@ export interface StaffCall {
   ended_at?: string | null;
   /** The mp4 it was recorded to, once FFmpeg has produced one. */
   recording_url?: string | null;
+  /** When the other person allowed the recording. Without it there is no transcript. */
+  recording_consent_at?: string | null;
+}
+
+export interface StaffCallTranscript {
+  job: { status: string; progress: number };
+  transcript: { segments: { start_ms: number; text: string }[] } | null;
+  analysis: { summary: string } | null;
 }
 
 export interface StaffThread {
@@ -271,6 +279,29 @@ export const STAFF_CALLS = gql`
       started_at
       ended_at
       recording_url
+      recording_consent_at
+    }
+  }
+`;
+
+export const STAFF_CALL_TRANSCRIPT = gql`
+  query StaffCallTranscript($callId: String!) {
+    speechForSource(integration: "staff_call", source_id: $callId) {
+      job {
+        id
+        status
+        progress
+      }
+      transcript {
+        id
+        segments {
+          start_ms
+          text
+        }
+      }
+      analysis {
+        summary
+      }
     }
   }
 `;
@@ -461,6 +492,7 @@ export const ROLE_FILTERS = [
   { value: 'TESTS_MANAGER', labelKey: 'shell.chat.team.tests' },
   { value: 'INTEL_MANAGER', labelKey: 'shell.chat.team.intel' },
   { value: 'UPLOADS_MANAGER', labelKey: 'shell.chat.team.uploads' },
+  { value: 'WORKFLOWS_MANAGER', labelKey: 'shell.chat.team.workflows' },
 ];
 
 /** Label KEYS for the chips under a coworker's name, by role. */

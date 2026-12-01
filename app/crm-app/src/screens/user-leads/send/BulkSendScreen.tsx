@@ -6,12 +6,15 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormLayout } from '@/components/mobile/FormLayout';
+import { announceBulkSend } from '@/features/wa-leads/leadEvents';
+import { useWaAccountList } from '@/features/wa/useWaAccountList';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { useWaOps } from '@/features/wa/useWaOps';
 import { useWaBroadcastForm, waBroadcastDefaults, WaBroadcastForm } from '@/forms/wa-broadcast';
 import { CrmAppWaCreateBroadcastDocument } from '@/graphql/waBroadcasts';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
+import { WaAccountSelect } from '@/screens/wa/WaAccountSelect';
 import { gqlRequest } from '@/services/graphql.client';
 import { haptics } from '@/services/haptics';
 import { CheckStep } from './CheckStep';
@@ -38,6 +41,8 @@ export function BulkSendScreen() {
   const [values, setValues] = useState(waBroadcastDefaults);
   const [eligible, setEligible] = useState(0);
   const [agreed, setAgreed] = useState(false);
+  const accounts = useWaAccountList();
+  const [accountId, setAccountId] = useState<string | null>(null);
   const { run, busy, error } = useWaAction('WaBulkSend');
 
   useLayoutEffect(() => {
@@ -53,11 +58,15 @@ export function BulkSendScreen() {
   const create = (start: boolean) =>
     run(start ? 'start' : 'draft', async () => {
       const { waCreateBroadcast } = await gqlRequest(CrmAppWaCreateBroadcastDocument, {
-        input: { ...values, selection, start },
+        input: { ...values, selection, start, ...(accountId ? { account_id: accountId } : {}) },
       });
       haptics.success();
+      announceBulkSend();
       // The written message is gone for good: Back from the bulk send goes to the leads.
-      navigation.replace('WaBroadcast', { id: waCreateBroadcast.id });
+      navigation.replace('WaBroadcast', {
+        id: waCreateBroadcast.id,
+        created: start ? 'started' : 'drafted',
+      });
     });
   const save = (start: boolean) =>
     fireAndForget(create(start), logs.crmApp, SCOPE, start ? 'start' : 'draft');
@@ -114,9 +123,26 @@ export function BulkSendScreen() {
       <Text fontSize="$6" fontWeight="800" role="heading">
         {t(STEPS[step])}
       </Text>
-      {step === 0 ? <WaBroadcastForm form={form} /> : null}
+      {step === 0 ? (
+        <>
+          <WaAccountSelect
+            label={t('crmWaGen.accounts.sendFrom')}
+            accounts={accounts}
+            value={accountId}
+            anyLabel={t('crmWaGen.accounts.sendFromFirst')}
+            onChange={setAccountId}
+            testID="wa-send-from"
+          />
+          <WaBroadcastForm form={form} />
+        </>
+      ) : null}
       {step === 1 ? (
-        <CheckStep selection={selection} text={values.text} onEligible={setEligible} />
+        <CheckStep
+          selection={selection}
+          text={values.text}
+          accountId={accountId}
+          onEligible={setEligible}
+        />
       ) : null}
       {step === 2 ? (
         <ConfirmStep

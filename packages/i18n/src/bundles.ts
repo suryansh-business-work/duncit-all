@@ -22,11 +22,14 @@ import { EMPLOYEE_EXPENSE_BUNDLE } from './bundles/employee-expense';
 import { EMPLOYEE_TARGETS_BUNDLE } from './bundles/employee-targets';
 import { POD_TIMELINE_BUNDLE } from './bundles/pod-timeline';
 import { FINANCE_BUNDLE } from './bundles/finance';
+import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
 import { AI_ASK_DUNCIT_BUNDLE } from './bundles/ai-ask-duncit';
+import { AI_LIMITS_BUNDLE } from './bundles/ai-limits';
+import { AI_USAGE_LIMITS_BUNDLE } from './bundles/ai-usage-limits';
 import { LEGAL_BUNDLE } from './bundles/legal';
 import { LOCALIZATION_BUNDLE } from './bundles/localization';
 import { TARGETS_BUNDLE } from './bundles/targets';
@@ -45,6 +48,7 @@ import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
 import { MCP_BUNDLE } from './bundles/mcp';
 import { UPLOADS_BUNDLE } from './bundles/uploads';
+import { WORKFLOWS_BUNDLE } from './bundles/workflows';
 import { LOYALTY_BUNDLE } from './bundles/loyalty';
 import { TESTS_BUNDLE } from './bundles/tests';
 import { TESTS_UNIT_BUNDLE } from './bundles/tests-unit';
@@ -78,7 +82,16 @@ import { MARKETING_CAMPAIGNS_BUNDLE } from './bundles/marketing-campaigns';
 import { MARKETING_CAMPAIGNS_APP_BUNDLE } from './bundles/marketing-campaigns-app';
 import { MARKETING_CAMPAIGNS_SOCIAL_BUNDLE } from './bundles/marketing-campaigns-social';
 import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
+import { MARKETING_ALERTS_BUNDLE } from './bundles/marketing-alerts';
+import { MARKETING_COMPETITORS_BUNDLE } from './bundles/marketing-competitors';
+import { MARKETING_WEBSITE_BUNDLE } from './bundles/marketing-website';
 import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
+import { MARKETING_FOLLOWERS_BUNDLE } from './bundles/marketing-followers';
+import { MARKETING_PLANNER_BUNDLE } from './bundles/marketing-planner';
+import { MARKETING_POST_INSIGHTS_BUNDLE } from './bundles/marketing-post-insights';
+import { MARKETING_REPLY_OPTIONS_BUNDLE } from './bundles/marketing-reply-options';
+import { MARKETING_COMMENTS_BUNDLE } from './bundles/marketing-comments';
+import { MARKETING_VIDEO_GENERATION_BUNDLE } from './bundles/marketing-video-generation';
 import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
@@ -87,7 +100,12 @@ import { POD_DETAILS_BUNDLE } from './bundles/pod-details';
 import { SUPPORT_BUNDLE } from './bundles/support';
 import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
+import { SPEECH_BUNDLE } from './bundles/speech';
 import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
+import { SIMULATOR_BUNDLE } from './bundles/simulator';
+import { SIMULATOR_ADMIN_BUNDLE } from './bundles/simulator-admin';
+import { SIMULATOR_STUDIO_BUNDLE } from './bundles/simulator-studio';
+import { SIMULATOR_EDITOR_BUNDLE } from './bundles/simulator-editor';
 import { WEBSITE_BUNDLE } from './bundles/website';
 import { WEBSITE_APP_BUNDLE } from './bundles/website-app';
 import { WHATSAPP_BUNDLE } from './bundles/whatsapp';
@@ -143,6 +161,8 @@ export {
   HEALTH_APPEAL_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   AI_ASK_DUNCIT_BUNDLE,
+  AI_LIMITS_BUNDLE,
+  AI_USAGE_LIMITS_BUNDLE,
   LEGAL_BUNDLE,
   LOCALIZATION_BUNDLE,
   TARGETS_BUNDLE,
@@ -167,6 +187,16 @@ export {
   MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   MARKETING_CHATS_BUNDLE,
+  MARKETING_FOLLOWERS_BUNDLE,
+  MARKETING_COMPETITORS_BUNDLE,
+  MARKETING_WEBSITE_BUNDLE,
+  MARKETING_PLANNER_BUNDLE,
+  MARKETING_POST_INSIGHTS_BUNDLE,
+  MARKETING_REPLY_OPTIONS_BUNDLE,
+  MARKETING_ALERTS_BUNDLE,
+  MARKETING_COMMENTS_BUNDLE,
+  MARKETING_VIDEO_GENERATION_BUNDLE,
+  GPU_BRIDGE_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
@@ -175,7 +205,12 @@ export {
   SUPPORT_BUNDLE,
   TABS_BUNDLE,
   TECH_BUNDLE,
+  SPEECH_BUNDLE,
   TECH_MOBILE_BUNDLE,
+  SIMULATOR_BUNDLE,
+  SIMULATOR_ADMIN_BUNDLE,
+  SIMULATOR_STUDIO_BUNDLE,
+  SIMULATOR_EDITOR_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
   WITHDRAW_BUNDLE,
@@ -188,6 +223,7 @@ export {
   GIG_JOBS_BUNDLE,
   MCP_BUNDLE,
   UPLOADS_BUNDLE,
+  WORKFLOWS_BUNDLE,
   LOYALTY_BUNDLE,
   TESTS_BUNDLE,
   TESTS_UNIT_BUNDLE,
@@ -264,6 +300,16 @@ export const UPLOADS_CONSOLE_CATALOGUE: NestedCatalogue = {
   tech: { mediaOrganizer: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'mediaOrganizer') },
 };
 
+/**
+ * What the Analytics console ships: its own `analytics` namespace, plus the
+ * Google Analytics website tags' `tech.googleAnalytics.*` keys — that screen
+ * moved from Tech with its keys, so every stored translation still applies.
+ */
+export const ANALYTICS_CONSOLE_CATALOGUE: NestedCatalogue = {
+  ...ANALYTICS_BUNDLE,
+  tech: { googleAnalytics: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'googleAnalytics') },
+};
+
 /** Every client bundle, by the surface that ships it. */
 export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   admin: ADMIN_BUNDLE,
@@ -294,6 +340,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   healthAppeal: HEALTH_APPEAL_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,
   aiAskDuncit: AI_ASK_DUNCIT_BUNDLE,
+  aiLimits: AI_LIMITS_BUNDLE,
+  aiUsageLimits: AI_USAGE_LIMITS_BUNDLE,
   legal: LEGAL_BUNDLE,
   localization: LOCALIZATION_BUNDLE,
   targets: TARGETS_BUNDLE,
@@ -312,6 +360,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   gigJobs: GIG_JOBS_BUNDLE,
   mcp: MCP_BUNDLE,
   uploads: UPLOADS_BUNDLE,
+  workflows: WORKFLOWS_BUNDLE,
   loyalty: LOYALTY_BUNDLE,
   tests: TESTS_BUNDLE,
   testsUnit: TESTS_UNIT_BUNDLE,
@@ -346,6 +395,16 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingCampaignsSocial: MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   marketingSocialGuide: MARKETING_SOCIAL_GUIDE_BUNDLE,
   marketingChats: MARKETING_CHATS_BUNDLE,
+  marketingFollowers: MARKETING_FOLLOWERS_BUNDLE,
+  marketingCompetitors: MARKETING_COMPETITORS_BUNDLE,
+  marketingWebsite: MARKETING_WEBSITE_BUNDLE,
+  marketingPlanner: MARKETING_PLANNER_BUNDLE,
+  marketingPostInsights: MARKETING_POST_INSIGHTS_BUNDLE,
+  marketingReplyOptions: MARKETING_REPLY_OPTIONS_BUNDLE,
+  marketingAlerts: MARKETING_ALERTS_BUNDLE,
+  marketingComments: MARKETING_COMMENTS_BUNDLE,
+  marketingVideoGeneration: MARKETING_VIDEO_GENERATION_BUNDLE,
+  gpuBridge: GPU_BRIDGE_BUNDLE,
   socialChats: SOCIAL_CHATS_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,
@@ -355,6 +414,11 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   tabs: TABS_BUNDLE,
   tech: TECH_BUNDLE,
   techMobile: TECH_MOBILE_BUNDLE,
+  speech: SPEECH_BUNDLE,
+  simulator: SIMULATOR_BUNDLE,
+  simulatorAdmin: SIMULATOR_ADMIN_BUNDLE,
+  simulatorStudio: SIMULATOR_STUDIO_BUNDLE,
+  simulatorEditor: SIMULATOR_EDITOR_BUNDLE,
   website: WEBSITE_BUNDLE,
   websiteApp: WEBSITE_APP_BUNDLE,
   whatsapp: WHATSAPP_BUNDLE,

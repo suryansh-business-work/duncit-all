@@ -1,4 +1,5 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Linking } from 'react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import type { Lead } from '@/features/leads/useLead';
 import { makeManualLogSchema } from '@/forms/manual-log';
@@ -6,17 +7,25 @@ import * as docs from '@/graphql/leadTabsB';
 import { fallbackT } from '@/i18n/fallback';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
-import { htmlToText, manualLogHtml, parseManualLogHtml } from '../lead/tabs/ManualLogsHtml';
 import { ManualLogsTab } from '../lead/tabs/ManualLogsTab';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 
-/** Lead › Manual Logs: the team's notes by day, @mentions, edits, deletes and their history. */
+/** Lead › Manual Logs: the team's rich notes by day, @mentions, edits, deletes and their history. */
 
 const request = gqlRequest as jest.Mock;
+const { __injected: injected } = jest.requireMock('react-native-webview') as {
+  __injected: jest.Mock;
+};
 const ASHA = 'aaaaaaaaaaaaaaaaaaaaaaaa';
 const MEERA = 'bbbbbbbbbbbbbbbbbbbbbbbb';
+/** A log as the portal's editor writes one: everything in it must survive the phone. */
+const RICH =
+  '<h2>Visit</h2><p>Liked the <strong>turf</strong>, see <a target="_blank" rel="noreferrer" href="https://turf.in">site</a></p>' +
+  '<ul><li><p>Two courts</p></li></ul><img src="https://ik.imagekit.io/x/turf.png" alt="Turf">' +
+  '<table style="min-width: 50px"><tbody><tr><th colspan="1" rowspan="1"><p>Rate</p></th></tr><tr><td colspan="1" rowspan="1"><p>900</p></td></tr></tbody></table>' +
+  `<p>Ask <span data-type="mention" class="rich-text-mention" data-id="${ASHA}" data-label="Asha">@Asha</span></p>`;
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString();
 const log = (over: Record<string, unknown>) => ({
@@ -40,8 +49,8 @@ const LOGS = [
   log({
     id: 'n1',
     summary: 'Visited',
-    body_html: `<p>Liked the turf, ask <span data-type="mention" data-id="${ASHA}" data-label="Asha">@Asha</span></p>`,
-    body_text: 'Liked the turf, ask @Asha',
+    body_html: RICH,
+    body_text: 'Visit',
     updated_by: 'u1',
     updated_at: minutesAgo(2),
     can_change: true,
@@ -59,6 +68,12 @@ const LOGS = [
     body_html: '<p>Budget <b>5k</b></p>',
     created_by: 'u2',
     created_at: daysAgo(45),
+  }),
+  log({
+    id: 'n4',
+    body_text: 'Written before <rich> text',
+    created_at: daysAgo(50),
+    can_change: true,
   }),
   log({ id: null, type: 'NOTE_CREATED', target: 'n1', created_by: 'u1' }),
 ];
@@ -107,6 +122,23 @@ const first = (testID: string) => {
   return node;
 };
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
+/** Opens the log's editor; its page is then spoken for with pageSays. */
+const openEditor = () => {
+  fireEvent.press(screen.getByTestId('manual-log-body'));
+  return screen.getByTestId('manual-log-body-editor-editor');
+};
+const pageSays = (message: unknown) =>
+  fireEvent(screen.getByTestId('manual-log-body-editor-editor'), 'message', {
+    nativeEvent: { data: JSON.stringify(message) },
+  });
+const closeEditor = () => fireEvent.press(screen.getByTestId('manual-log-body-editor-done'));
+const save = () => act(async () => fireEvent.press(screen.getByTestId('manual-log-save')));
+const editLog = async (at: number) => {
+  await screen.findByText('Visited');
+  const button = screen.getAllByTestId('manual-log-edit')[at];
+  if (!button) throw new Error('no log to edit');
+  fireEvent.press(button);
+};
 const onChanged = jest.fn();
 const renderTab = () =>
   renderWithTheme(<ManualLogsTab kind="VENUE_LEAD" id="v1" lead={LEAD} onChanged={onChanged} />);
@@ -125,16 +157,33 @@ describe('ManualLogsTab', () => {
       venue: true,
       host: false,
     });
-    expect(screen.getByText('Liked the turf, ask @Asha')).toBeOnTheScreen();
     expect(screen.getByText('Budget 5k')).toBeOnTheScreen();
+    expect(screen.getByText('Written before <rich> text')).toBeOnTheScreen();
     expect(screen.getByText('This log was deleted')).toBeOnTheScreen();
     expect(screen.getByText(/^Edited /)).toBeOnTheScreen();
     expect(screen.getByText('Log activity')).toBeOnTheScreen();
     expect(screen.getByText('Created')).toBeOnTheScreen();
     expect(await screen.findAllByText('Asha Rao')).not.toHaveLength(0);
     expect(callsTo(docs.CrmAppUsersByIdsDocument)[0]?.[1]).toEqual({ ids: ['u1', 'u2'] });
-    // Only the log the server lets this user change offers edit and delete.
-    expect(screen.getAllByTestId('manual-log-edit')).toHaveLength(1);
+    // Only the logs the server lets this user change offer edit and delete.
+    expect(screen.getAllByTestId('manual-log-edit')).toHaveLength(2);
+  });
+
+  it('shows a log as it was written: heading, bold, link, list, picture, table and mention', async () => {
+    jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    renderTab();
+    await screen.findByText('Visited');
+    const body = within(first('manual-log-body-view'));
+    expect(body.getByRole('heading', { name: 'Visit' })).toBeOnTheScreen();
+    expect(body.getByText('turf')).toHaveStyle({ fontWeight: '700' });
+    expect(body.getByText('Two courts')).toBeOnTheScreen();
+    expect(body.getByTestId('rich-text-image').props.source).toEqual({
+      uri: 'https://ik.imagekit.io/x/turf.png',
+    });
+    expect(within(body.getByTestId('rich-text-table')).getByText('900')).toBeOnTheScreen();
+    expect(body.getByText('@Asha')).toBeOnTheScreen();
+    fireEvent.press(body.getByText('site'));
+    expect(Linking.openURL).toHaveBeenCalledWith('https://turf.in');
   });
 
   it('keeps a window: the last 30 days leave out an older log', async () => {
@@ -160,23 +209,29 @@ describe('ManualLogsTab', () => {
     ).toBeOnTheScreen();
   });
 
-  it('writes a log, refusing an empty one, and tags a teammate picked after "@"', async () => {
+  it('writes a rich log, refusing an empty one, with a teammate picked after "@"', async () => {
     renderTab();
     fireEvent.press(await screen.findByTestId('manual-log-add'));
-    await act(async () => fireEvent.press(screen.getByTestId('manual-log-save')));
+    await save();
     expect(screen.getByText('Write something in the log before saving.')).toBeOnTheScreen();
     fireEvent.changeText(screen.getByTestId('manual-log-title'), 'Follow up');
-    fireEvent.changeText(screen.getByTestId('manual-log-body'), 'Call @Me');
+    openEditor();
+    pageSays({ type: 'mention', query: 'Me' });
     fireEvent.press(await screen.findByTestId(`mention-${MEERA}`));
     expect(callsTo(docs.CrmAppMentionSearchDocument)[0]?.[1]).toEqual({ search: 'Me', limit: 8 });
-    expect(screen.getByTestId('manual-log-body').props.value).toBe('Call @Meera Shah ');
-    await act(async () => fireEvent.press(screen.getByTestId('manual-log-save')));
+    expect(injected).toHaveBeenLastCalledWith(
+      expect.stringContaining(`{"type":"mention","id":"${MEERA}","label":"Meera Shah"}`),
+    );
+    const body = `<p>Call <span data-type="mention" class="rich-text-mention" data-id="${MEERA}" data-label="Meera Shah">@Meera Shah</span>&nbsp;</p>`;
+    pageSays({ type: 'change', html: body });
+    closeEditor();
+    await save();
     expect(callsTo(docs.CrmAppAddManualLogDocument)[0]?.[1]).toEqual({
       input: {
         entity_type: 'VENUE_LEAD',
         entity_id: 'v1',
         summary: 'Follow up',
-        body_html: `<p>Call <span data-type="mention" class="rich-text-mention" data-id="${MEERA}" data-label="Meera Shah">@Meera Shah</span></p>`,
+        body_html: body,
         body_text: 'Call @Meera Shah',
       },
     });
@@ -184,24 +239,47 @@ describe('ManualLogsTab', () => {
     expect(onChanged).toHaveBeenCalled();
   });
 
-  it('edits a log with its mention kept, and keeps the form open with the reason when refused', async () => {
+  it('loses nothing of a rich log when only its title is edited', async () => {
     renderTab();
-    fireEvent.press(await screen.findByTestId('manual-log-edit'));
+    await editLog(0);
     expect(screen.getByText('Edit manual log')).toBeOnTheScreen();
-    expect(screen.getByTestId('manual-log-body').props.value).toBe('Liked the turf, ask @Asha');
     fireEvent.changeText(screen.getByTestId('manual-log-title'), 'Second visit');
-    await act(async () => fireEvent.press(screen.getByTestId('manual-log-save')));
-    expect(callsTo(docs.CrmAppUpdateManualLogDocument)[0]?.[1]).toEqual({
+    await save();
+    expect(callsTo(docs.CrmAppUpdateManualLogDocument)[0]?.[1]).toMatchObject({
+      input: { log_id: 'n1', summary: 'Second visit', body_html: RICH },
+    });
+  });
+
+  it('opens the stored body in the editor and saves what the editor answers', async () => {
+    renderTab();
+    await editLog(0);
+    const { html } = openEditor().props.source as { html: string };
+    // Every tag of the stored body is in the page's script, as a string.
+    expect(html.split(String.fromCharCode(92, 117) + '003c').join('<')).toContain(
+      JSON.stringify(RICH),
+    );
+    pageSays({ type: 'change', html: `${RICH}<p>More</p>` });
+    closeEditor();
+    await save();
+    expect(callsTo(docs.CrmAppUpdateManualLogDocument)[0]?.[1]).toMatchObject({
+      input: { body_html: `${RICH}<p>More</p>` },
+    });
+  });
+
+  it('edits a log written before bodies were rich, its text kept', async () => {
+    renderTab();
+    await editLog(1);
+    await save();
+    expect(callsTo(docs.CrmAppUpdateManualLogDocument)[0]?.[1]).toMatchObject({
       input: {
-        entity_type: 'VENUE_LEAD',
-        entity_id: 'v1',
-        log_id: 'n1',
-        summary: 'Second visit',
-        body_html: `<p>Liked the turf, ask <span data-type="mention" class="rich-text-mention" data-id="${ASHA}" data-label="Asha">@Asha</span></p>`,
-        body_text: 'Liked the turf, ask @Asha',
+        log_id: 'n4',
+        body_html: '<p>Written before &lt;rich&gt; text</p>',
+        body_text: 'Written before <rich> text',
       },
     });
+  });
 
+  it('keeps the form open with the reason when a change is refused', async () => {
     serve(
       new Map<unknown, Handler>([
         [
@@ -210,9 +288,12 @@ describe('ManualLogsTab', () => {
         ],
       ]),
     );
-    await waitFor(() => expect(screen.queryByTestId('manual-log-form')).toBeNull());
-    fireEvent.press(screen.getByTestId('manual-log-edit'));
-    await act(async () => fireEvent.press(screen.getByTestId('manual-log-save')));
+    renderTab();
+    await editLog(0);
+    openEditor();
+    pageSays({ type: 'change', html: '<p>New</p>' });
+    closeEditor();
+    await save();
     expect(
       await screen.findByText('Only the person who wrote this log can change it.'),
     ).toBeOnTheScreen();
@@ -222,7 +303,8 @@ describe('ManualLogsTab', () => {
 
   it('deletes a log only after confirming, and says when the delete fails', async () => {
     renderTab();
-    fireEvent.press(await screen.findByTestId('manual-log-delete'));
+    await screen.findByText('Visited');
+    fireEvent.press(first('manual-log-delete'));
     expect(screen.getByText('Delete this log?')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('manual-log-delete-confirm-cancel'));
     expect(callsTo(docs.CrmAppDeleteManualLogDocument)).toHaveLength(0);
@@ -232,7 +314,7 @@ describe('ManualLogsTab', () => {
         [docs.CrmAppDeleteManualLogDocument, () => Promise.reject(new Error('Log not found'))],
       ]),
     );
-    fireEvent.press(screen.getByTestId('manual-log-delete'));
+    fireEvent.press(first('manual-log-delete'));
     await act(async () => fireEvent.press(screen.getByTestId('manual-log-delete-confirm-confirm')));
     expect(callsTo(docs.CrmAppDeleteManualLogDocument)[0]?.[1]).toEqual({
       entity_type: 'VENUE_LEAD',
@@ -265,47 +347,6 @@ describe('ManualLogsTab', () => {
   });
 });
 
-describe('manual log HTML', () => {
-  it('reads the words of a rich body: blocks as lines, list items as dashes, entities decoded', () => {
-    expect(
-      htmlToText(
-        '<p>Hi &amp; <b>there</b></p><ul><li>One</li><li>Two</li></ul><p>&#39;x&#x27;&nbsp;y<br/>z</p>',
-      ),
-    ).toBe("Hi & there\n- One\n- Two\n\n'x' y\nz");
-    expect(htmlToText(null)).toBe('');
-    expect(htmlToText('<p>&#99999999;ok</p>')).toBe('ok');
-  });
-
-  it('writes typed text as escaped paragraphs with each live mention as the editor’s span', () => {
-    const html = manualLogHtml(' Hi <b> @Asha Rao & @Asha\nline ', [
-      { id: 'a1', label: 'Asha' },
-      { id: 'a2', label: 'Asha Rao' },
-      { id: 'a3', label: 'Gone' },
-    ]);
-    expect(html).toBe(
-      '<p>Hi &lt;b&gt; <span data-type="mention" class="rich-text-mention" data-id="a2" data-label="Asha Rao">@Asha Rao</span> &amp; ' +
-        '<span data-type="mention" class="rich-text-mention" data-id="a1" data-label="Asha">@Asha</span></p><p>line</p>',
-    );
-  });
-
-  it('reads a stored body back to text and the people it mentions, once each', () => {
-    const parsed = parseManualLogHtml(
-      '<p>Hi <span data-type="mention" data-id="a1" data-label="Asha &amp; Co">@Asha &amp; Co</span>, ' +
-        '<span class="x">plain</span> <span data-type="mention" data-id="a2">@Ravi</span> ' +
-        '<span data-type="mention" data-label="No id">@No id</span> ' +
-        '<span data-type="mention" data-id="a1" data-label="Asha &amp; Co"><span>@Asha &amp; Co</span></span> ' +
-        '<span data-type="mention" data-id="a4" data-label="Zed">',
-    );
-    expect(parsed.mentions).toEqual([
-      { id: 'a1', label: 'Asha & Co' },
-      { id: 'a2', label: 'Ravi' },
-      { id: 'a4', label: 'Zed' },
-    ]);
-    expect(parsed.text).toBe('Hi @Asha & Co, plain @Ravi @No id @Asha & Co @Zed');
-    expect(parseManualLogHtml(undefined)).toEqual({ text: '', mentions: [] });
-  });
-});
-
 describe('manual log rules', () => {
   const schema = makeManualLogSchema(fallbackT);
   const messages = (input: unknown) => {
@@ -314,17 +355,20 @@ describe('manual log rules', () => {
   };
 
   it('needs the log itself; the title is optional but capped like the server', () => {
-    expect(messages({ summary: '', body: 'Met the owner', mentions: [] })).toEqual([]);
-    expect(messages({ summary: '', body: '   ', mentions: [] })).toEqual([
-      'Write something in the log before saving.',
-    ]);
-    expect(messages({ summary: 'x'.repeat(201), body: 'ok', mentions: [] })).toEqual([
+    expect(messages({ summary: '', body: '<p>Met the owner</p>' })).toEqual([]);
+    expect(messages({ summary: '', body: '<img src="https://x/a.png">' })).toEqual([]);
+    ['', '<p></p>', '<p>&nbsp;<br></p>'].forEach((body) =>
+      expect(messages({ summary: '', body })).toEqual([
+        'Write something in the log before saving.',
+      ]),
+    );
+    expect(messages({ summary: 'x'.repeat(201), body: '<p>ok</p>' })).toEqual([
       'Keep it under 200 characters',
     ]);
   });
 
   it('refuses a log whose stored HTML would pass the server’s limit', () => {
-    expect(messages({ summary: '', body: 'x'.repeat(100_000), mentions: [] })).toEqual([
+    expect(messages({ summary: '', body: `<p>${'x'.repeat(100_000)}</p>` })).toEqual([
       'This log is too long. Split it into two logs.',
     ]);
   });

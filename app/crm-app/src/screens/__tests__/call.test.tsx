@@ -1,6 +1,8 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Linking } from 'react-native';
+import { formatTime } from '@duncit/datetime';
 
+import { useCallStore } from '@/features/calls/callStore';
 import * as docs from '@/graphql/call';
 import { dialNumber } from '@/services/dialer';
 import { gqlRequest } from '@/services/graphql.client';
@@ -11,28 +13,19 @@ import { CallLineCard } from '../settings/CallLineCard';
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 jest.mock('@/services/dialer', () => ({ dialNumber: jest.fn() }));
-type Listener = (event: { preventDefault: () => void; data: { action: unknown } }) => void;
-const mockListeners: Record<string, Listener> = {};
-const mockNav = {
-  navigate: jest.fn(),
-  setOptions: jest.fn(),
-  dispatch: jest.fn(),
-  addListener: jest.fn((name: string, fn: Listener) => {
-    mockListeners[name] = fn;
-    return () => undefined;
-  }),
+const mockNav = { navigate: jest.fn(), goBack: jest.fn(), setOptions: jest.fn() };
+const mockParams = {
+  kind: 'VENUE_LEAD',
+  id: 'v1',
+  to: '9811000001',
+  leadName: 'Smash Arena',
+  contactName: 'Rohit',
 };
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNav,
-  useRoute: () => ({
-    params: {
-      kind: 'VENUE_LEAD',
-      id: 'v1',
-      to: '9811000001',
-      leadName: 'Smash Arena',
-      contactName: 'Rohit',
-    },
-  }),
+  useRoute: () => ({ params: mockParams }),
+  useFocusEffect: (fn: () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(fn, [fn]),
 }));
 
 /** A call on the CRM call line: the portal's call window, step for step. */
@@ -53,11 +46,15 @@ const ACTIVE = {
   id: 'log1',
   entity_type: 'VENUE_LEAD',
   entity_id: 'v1',
+  contact_name: 'Rohit',
+  contact_value: '9811000001',
   status: 'IN_PROGRESS',
   answered_at: new Date().toISOString(),
   muted: false,
   on_hold: false,
-  transcript_segments: [{ seq: 1, speaker: 'AGENT', text: 'Hello from Duncit', at: null }],
+  transcript_segments: [
+    { seq: 1, speaker: 'AGENT', text: 'Hello from Duncit', at: '2026-11-25T10:00:00.000Z' },
+  ],
 };
 
 type Handler = (vars: Record<string, unknown>) => unknown;
@@ -86,16 +83,18 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
 
 const startCall = async () => {
-  renderWithTheme(<CallScreen />);
+  const view = renderWithTheme(<CallScreen />);
   const start = await screen.findByTestId('call-start');
   await waitFor(() => expect(start).not.toBeDisabled());
   await act(async () => fireEvent.press(start));
+  return view;
 };
 
 beforeEach(() => {
   jest.clearAllMocks();
   jest.useRealTimers();
   jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  act(() => useCallStore.getState().stop());
   serve();
 });
 
@@ -131,6 +130,8 @@ describe('CallScreen', () => {
     });
     expect(await screen.findByText('Hello from Duncit')).toBeOnTheScreen();
     expect(screen.getByText('In call')).toBeOnTheScreen();
+    // When it was said, as on the portal.
+    expect(screen.getByText(formatTime(new Date('2026-11-25T10:00:00.000Z')))).toBeOnTheScreen();
     await act(async () => fireEvent.press(screen.getByTestId('call-mute')));
     expect(callsTo(docs.CrmAppControlCallDocument)[0]?.[1]).toEqual({
       log_id: 'log1',
@@ -246,26 +247,47 @@ describe('CallScreen', () => {
     expect(screen.getByText(/Your phone’s dialer opened/)).toBeOnTheScreen();
   });
 
-  it('asks before leaving a live call: keep it, or end it and leave', async () => {
-    await startCall();
+  it('minimises a live call instead of ending it, and shows it again when the screen reopens', async () => {
+    const view = await startCall();
     await screen.findByText('Connecting…');
-    const leave = () =>
-      act(() =>
-        mockListeners.beforeRemove?.({
-          preventDefault: jest.fn(),
-          data: { action: { type: 'GO_BACK' } },
-        }),
-      );
-    leave();
-    fireEvent.press(await screen.findByTestId('call-leave-dialog-cancel'));
+    expect(useCallStore.getState().screen).not.toBeNull();
+    fireEvent.press(screen.getByTestId('call-minimize'));
+    expect(mockNav.goBack).toHaveBeenCalled();
+    view.unmount();
+    expect(useCallStore.getState()).toMatchObject({ logId: 'log1', screen: null });
     expect(callsTo(docs.CrmAppControlCallDocument)).toHaveLength(0);
-    leave();
-    await act(async () => fireEvent.press(await screen.findByTestId('call-leave-dialog-confirm')));
-    expect(callsTo(docs.CrmAppControlCallDocument)[0]?.[1]).toEqual({
-      log_id: 'log1',
-      action: 'END',
-    });
-    expect(mockNav.dispatch).toHaveBeenCalledWith({ type: 'GO_BACK' });
+
+    renderWithTheme(<CallScreen />);
+    expect(screen.getByText('Connecting…')).toBeOnTheScreen();
+    expect(screen.getByTestId('call-end')).toBeOnTheScreen();
+    // Nothing to minimise before a call, or once it is over.
+    act(() => useCallStore.setState({ status: 'COMPLETED' }));
+    expect(screen.queryByTestId('call-minimize')).toBeNull();
+  });
+
+  it('shows the call the agent is on, and says to finish it, when opened for someone else', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppActiveCallDocument,
+          () => ({
+            myActiveCrmCall: {
+              ...ACTIVE,
+              entity_id: 'v2',
+              contact_name: 'Meera',
+              contact_value: '9822000002',
+            },
+          }),
+        ],
+      ]),
+    );
+    renderWithTheme(<CallScreen />);
+    expect(await screen.findByTestId('call-another-active')).toHaveTextContent(
+      'Finish your current call before starting another.',
+    );
+    expect(screen.getByText('9822000002')).toBeOnTheScreen();
+    expect(mockNav.setOptions).toHaveBeenLastCalledWith({ title: 'Call · Meera' });
+    expect(screen.queryByTestId('call-start')).toBeNull();
   });
 });
 

@@ -76,7 +76,7 @@ describe('ThemesToolbar', () => {
     fireEvent.click(within(regions).getByRole('button', { name: 'All' }));
     expect(onChange).toHaveBeenLastCalledWith({ ...current, region: 'ALL' });
 
-    expect(screen.getByRole('link', { name: 'New look' })).toHaveAttribute('href', '/occasions/themes/new');
+    expect(screen.getByRole('link', { name: 'New look' })).toHaveAttribute('href', '/occasions/app/themes/new');
   });
 });
 
@@ -109,7 +109,7 @@ describe('ThemeCard', () => {
     expect(within(card).queryByText('Built-in')).not.toBeInTheDocument();
     expect(within(card).queryByText('Archived')).not.toBeInTheDocument();
     expect(within(card).queryByText(/–/)).not.toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Edit Diwali' })).toHaveAttribute('href', '/occasions/themes/diwali%202026');
+    expect(within(card).getByRole('link', { name: 'Edit Diwali' })).toHaveAttribute('href', '/occasions/app/themes/diwali%202026');
 
     fireEvent.click(within(card).getByRole('button', { name: 'Preview Diwali' }));
     expect(h.onPreview).toHaveBeenCalledWith(expect.objectContaining({ key: 'diwali 2026' }));

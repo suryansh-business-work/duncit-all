@@ -98,7 +98,8 @@ export async function coverageAnalytics(window: AnalyticsWindow): Promise<Entity
   const tile = (key: TileKey, options: Parameters<typeof kpi>[3] = {}): AnalyticsKpi[] => {
     const value = now.get(METRIC_OF[key]);
     if (value === undefined) return [];
-    return [kpi(key, value, valueAt(history.get(METRIC_OF[key]), window.from), options)];
+    // Compared with the value standing when the comparison period ended.
+    return [kpi(key, value, valueAt(history.get(METRIC_OF[key]), window.prevTo), options)];
   };
   const series = (key: TileKey) => ({ key, values: standingSeries(history.get(METRIC_OF[key]), window) });
 

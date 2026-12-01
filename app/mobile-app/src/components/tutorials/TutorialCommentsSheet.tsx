@@ -13,6 +13,7 @@ import { TutorialCommentForm } from '@/forms/tutorial-comment';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useTutorialComments, type TutorialCommentItem } from '@/hooks/useTutorialComments';
+import { fireAndForget } from '@/utils/fire-and-forget';
 import { TutorialCommentRow } from './TutorialCommentRow';
 
 interface Props {
@@ -85,9 +86,7 @@ export function TutorialCommentsSheet({ tutorialId, onClose, onCountChange }: Re
         data={comments.rows}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingHorizontal: 16 }}
-        onEndReached={() => {
-          comments.loadMore().catch(() => undefined);
-        }}
+        onEndReached={() => fireAndForget(comments.loadMore())}
         onEndReachedThreshold={0.5}
         ListFooterComponent={comments.loading ? <Spinner color="$primary" /> : null}
         renderItem={({ item }) => (
@@ -170,9 +169,7 @@ export function TutorialCommentsSheet({ tutorialId, onClose, onCountChange }: Re
               cancelLabel={t('mweb.tutorials.cancel')}
               destructive
               busy={deleting}
-              onConfirm={() => {
-                confirmDelete().catch(() => setDeleteFailed(true));
-              }}
+              onConfirm={() => fireAndForget(confirmDelete())}
               onCancel={() => setDeleteTarget(null)}
               testID="tutorial-comment-delete-confirm"
             />

@@ -1,4 +1,5 @@
 import {
+  CAPTCHA_BUNDLE,
   createTranslator,
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
@@ -40,6 +41,8 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...PRIVACY_BUNDLE,
   // The Venue Kit page — the same plan and form copy the Venues console shows.
   ...VENUE_KIT_BUNDLE,
+  // The human check, on the forms a campaign draws.
+  ...CAPTCHA_BUNDLE,
 };
 
 export const WEBSITE_FALLBACK_FLAT = flattenCatalogue(WEBSITE_FALLBACK);

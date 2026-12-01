@@ -2,13 +2,13 @@ import { gql } from '@/generated/graphql';
 
 /**
  * CRM › AI Call Prompts › Static Content — the portal page's own operations:
- * the table page (search, newest first), one prompt, add, edit, delete.
+ * the table page (search, sort, filters), one prompt, add, edit, delete.
  */
 export const CrmAppCallPromptsDocument = gql(`
   query CrmAppCallPrompts($query: TableQueryInput) {
     crmCallPromptsTable(query: $query) {
       total
-      rows { id name description language is_active updated_at }
+      rows { id name description language is_active created_at }
     }
   }
 `);

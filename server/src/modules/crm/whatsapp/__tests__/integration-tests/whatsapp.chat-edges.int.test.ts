@@ -43,27 +43,30 @@ describe('sending', () => {
         String(url).includes('/messages/send-') ? new Response(JSON.stringify(body), { status: 201 }) : real(String(url), init)
       ) as typeof fetch;
     };
+    const conn = await whatsappService.getConnection();
     const send = { phone: PHONE, kind: 'TEXT' as const, text: 'Hi', media_url: null, file_name: null, mime_type: null };
 
     answerSend({ id: 'other-id' });
-    expect(await deliver(send, me)).toMatchObject({ ok: true, message: { gateway_message_id: 'other-id' } });
+    expect(await deliver(conn, send, me)).toMatchObject({ ok: true, message: { gateway_message_id: 'other-id' } });
     answerSend({});
-    expect(await deliver(send, me)).toMatchObject({ ok: true, message: { status: 'SENT', gateway_message_id: null } });
+    expect(await deliver(conn, send, me)).toMatchObject({ ok: true, message: { status: 'SENT', gateway_message_id: null } });
     expect(await WaLeadMessageModel.countDocuments({ status: 'SENT' })).toBe(2);
   });
 
   it('records a send it could not save as failed, with the reason', async () => {
+    const conn = await whatsappService.getConnection();
     const send = { phone: PHONE, kind: 'TEXT' as const, text: 'Hi', media_url: null, file_name: null, mime_type: null };
     jest.spyOn(WaLeadMessageModel, 'updateOne').mockImplementationOnce(() => {
       throw new Error('db down');
     });
-    expect(await deliver(send, me)).toMatchObject({ ok: false, reason: 'db down', code: 'GATEWAY_ERROR', streak: 1 });
+    expect(await deliver(conn, send, me)).toMatchObject({ ok: false, reason: 'db down', code: 'GATEWAY_ERROR', streak: 1 });
     expect(await WaLeadMessageModel.findOne().lean()).toMatchObject({ status: 'FAILED', error: 'db down' });
   });
 
   it('names the bulk send a message belongs to', async () => {
     const broadcastId = new Types.ObjectId();
-    await deliver({ phone: PHONE, kind: 'TEXT', text: 'Hi', media_url: null, file_name: null, mime_type: null }, me, broadcastId);
+    const conn = await whatsappService.getConnection();
+    await deliver(conn, { phone: PHONE, kind: 'TEXT', text: 'Hi', media_url: null, file_name: null, mime_type: null }, me, broadcastId);
     expect((await waMessages.list(PHONE)).items[0]).toMatchObject({ text: 'Hi', broadcast_id: String(broadcastId) });
   });
 
@@ -145,7 +148,7 @@ describe('new messages on the account', () => {
       { id: 'a2', body: 'Nobody', type: 'text', timestamp: now() },
     ];
     const { recordGroupMessages } = await import('../../whatsapp.ingest');
-    await recordGroupMessages(gw.history['g@g.us'] as never, { jid: 'g@g.us', name: 'Runners' });
+    await recordGroupMessages(gw.history['g@g.us'] as never, { jid: 'g@g.us', name: 'Runners' }, '918791234693');
     expect(await WaContactModel.findOne({ contact_jid: JID }).lean()).toMatchObject({ push_name: 'Asha', messages_count: 1 });
     expect(await WaLeadMessageModel.countDocuments()).toBe(1);
   });

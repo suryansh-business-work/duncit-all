@@ -18,6 +18,10 @@ interface Props<T extends FieldValues> {
   multiple?: boolean;
   /** Offered first, as "none" — single choice only. */
   noneLabel?: string;
+  /** Under the choices, when there is no error. */
+  hint?: string;
+  /** Marks the label, as the portal does; the schema is what enforces it. */
+  required?: boolean;
   /** Long lists get a filter box. */
   searchLabel?: string;
   /** Called with the picked option (single choice), e.g. to store its name beside its id. */
@@ -36,6 +40,8 @@ export function ChoiceField<T extends FieldValues>({
   multiple,
   noneLabel,
   searchLabel,
+  hint,
+  required = false,
   onPick,
   testID,
 }: Readonly<Props<T>>) {
@@ -64,7 +70,7 @@ export function ChoiceField<T extends FieldValues>({
 
   return (
     <YStack gap="$2">
-      <Label fontWeight="600">{label}</Label>
+      <Label fontWeight="600">{required ? `${label} *` : label}</Label>
       {searchLabel && options.length > SEARCH_FROM ? (
         <Input
           value={filter}
@@ -101,6 +107,11 @@ export function ChoiceField<T extends FieldValues>({
       {fieldState.error ? (
         <Text color="$danger" fontSize="$2" role="alert">
           {fieldState.error.message}
+        </Text>
+      ) : null}
+      {!fieldState.error && hint ? (
+        <Text color="$muted" fontSize="$2">
+          {hint}
         </Text>
       ) : null}
     </YStack>

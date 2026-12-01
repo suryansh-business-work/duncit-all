@@ -31,9 +31,8 @@ export interface PricingInclusionFieldsProps<T extends FieldValues, TOut = T> {
  * an info button that says why the setting exists and a hint for the position
  * it is in. Below a venue's or host's switch, "Follow …" hands the choice to
  * the level above (the switch then shows what it follows and cannot move);
- * Finance's defaults have nothing above them. Finance, the Venues and Hosts
- * consoles, the Partners console and mWeb draw these; the native app has its
- * Tamagui twin. The values are @duncit/utils `PricingInclusionFormValues`.
+ * Finance's defaults have nothing above them. The Venues and Hosts consoles
+ * draw these. The values are @duncit/utils `PricingInclusionFormValues`.
  */
 export default function PricingInclusionFields<T extends FieldValues, TOut = T>(props: Readonly<PricingInclusionFieldsProps<T, TOut>>) {
   return (

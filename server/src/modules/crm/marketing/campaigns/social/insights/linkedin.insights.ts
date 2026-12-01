@@ -4,7 +4,7 @@ import { socialJson } from '../../../social/providers/http';
 import { LINKEDIN_ANALYTICS_SCOPES, LINKEDIN_API, LINKEDIN_SERVICE, linkedinHeaders, orgUrn, shareStatistics, type ShareCounts } from '../../../social/providers/linkedin';
 import { DAY_MS } from '../../campaign.types';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, gapOf, metricsOf, missing, numberIn, orGap, put, spanOf, whole, type Outcome } from './reading';
+import { allowed, blank, gapOf, lookEach, metricsOf, missing, numberIn, orGap, put, spanOf, whole, type Outcome } from './reading';
 
 /**
  * A LinkedIn Page's own analytics: `organizationalEntityShareStatistics` for its
@@ -145,4 +145,13 @@ async function readDays(account: InsightAccount, days: readonly InsightDay[]): P
   );
 }
 
-export const linkedinInsights: NetworkInsights = { post: POST, account: ACCOUNT, readPostInsights: readPosts, readAccountInsights: readDays };
+const askForPost = (account: InsightAccount, id: string): Promise<unknown> =>
+  socialJson(LINKEDIN_SERVICE, `${LINKEDIN_API}/posts/${encodeURIComponent(id)}`, { headers: linkedinHeaders(account.handle.access_token, account.creds.version) });
+
+export const linkedinInsights: NetworkInsights = {
+  post: POST,
+  account: ACCOUNT,
+  readPostInsights: readPosts,
+  readAccountInsights: readDays,
+  lookUp: (account, posts) => lookEach(posts.filter((post) => isPost(post.external_id)), (id) => askForPost(account, id)),
+};

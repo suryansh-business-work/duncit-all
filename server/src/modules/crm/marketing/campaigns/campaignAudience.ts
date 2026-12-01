@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { AudienceListModel, type IAudienceList } from '../audienceList.model';
+import { isPersonKey, type HandPicked } from './campaignByHand';
 import { bad } from './campaign.input';
 import { CAMPAIGN_LIMITS } from './campaign.limits';
 import { CAMPAIGN_AUDIENCE_KINDS, type CampaignAudienceKind } from './campaign.types';
@@ -12,13 +13,32 @@ export interface AudienceInput {
   kind: CampaignAudienceKind;
   list_id?: string | null;
   exclude_list_ids?: (string | null)[] | null;
+  removed?: (string | null)[] | null;
+  forced?: (string | null)[] | null;
 }
 
 export interface CleanAudience {
   kind: CampaignAudienceKind;
   list_id: string | null;
   exclude_list_ids: string[];
+  /** People taken out by hand, and put back, by key. */
+  removed: string[];
+  forced: string[];
 }
+
+/** The keys somebody picked by hand, each once. */
+function cleanKeys(field: 'removed' | 'forced', keys: AudienceInput['removed']): string[] {
+  const clean = [...new Set((keys ?? []).map(String))];
+  if (!clean.every(isPersonKey)) throw bad('One of the people picked by hand is not a person of this audience', field);
+  if (clean.length > CAMPAIGN_LIMITS.byHand) throw bad(`Pick at most ${CAMPAIGN_LIMITS.byHand} people by hand. To leave out more, use a list.`, field);
+  return clean;
+}
+
+/** The people picked by hand, as a campaign keeps them. */
+export const handPickedOf = ({ removed, forced }: Pick<CleanAudience, 'removed' | 'forced'>) => ({ removed_people: removed, forced_people: forced });
+
+/** And as a stored campaign answers them. */
+export const keptByHand = ({ removed_people, forced_people }: HandPicked) => ({ removed: [...(removed_people ?? [])], forced: [...(forced_people ?? [])] });
 
 /** An audience a channel can use, or why it is not one. */
 export function cleanAudience(input: AudienceInput | null | undefined, allowed: readonly CampaignAudienceKind[]): CleanAudience {
@@ -29,7 +49,10 @@ export function cleanAudience(input: AudienceInput | null | undefined, allowed: 
   const excluded = [...new Set((input?.exclude_list_ids ?? []).map(String))].filter((id) => id !== list_id);
   if (excluded.some((id) => !Types.ObjectId.isValid(id))) throw bad('One of the lists to leave out is not a list', 'exclude_list_ids');
   if (excluded.length > CAMPAIGN_LIMITS.excludedLists) throw bad(`Leave out at most ${CAMPAIGN_LIMITS.excludedLists} lists`, 'exclude_list_ids');
-  return { kind, list_id, exclude_list_ids: excluded };
+  const removed = cleanKeys('removed', input?.removed);
+  // Taken out wins: nobody is written to whom somebody took out.
+  const forced = cleanKeys('forced', input?.forced).filter((key) => !removed.includes(key));
+  return { kind, list_id, exclude_list_ids: excluded, removed, forced };
 }
 
 const ruleOf = ({ field, op, value, values }: { field: string; op: string; value?: string | null; values?: string[] | null }) => ({ field, op, value: value ?? null, values: values ?? [] });
@@ -61,7 +84,7 @@ const ofList = (doc: IAudienceList): AudienceSnapshot => ({
 });
 
 /** An audience as it is now, kept with a campaign: the list may change or go, and the campaign still says who it was for. */
-export async function audienceSnapshot(audience: CleanAudience): Promise<AudienceSnapshot> {
+export async function audienceSnapshot(audience: Pick<CleanAudience, 'list_id' | 'exclude_list_ids'>): Promise<AudienceSnapshot> {
   const ids = [...(audience.list_id ? [audience.list_id] : []), ...audience.exclude_list_ids];
   const docs = ids.length > 0 ? await AudienceListModel.find({ _id: { $in: ids } }).lean<IAudienceList[]>() : [];
   const byId = new Map(docs.map((doc) => [String(doc._id), doc]));

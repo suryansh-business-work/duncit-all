@@ -12,6 +12,14 @@ interface Props {
   value: string;
   options: readonly ChoiceOption[];
   onChange: (value: string) => void;
+  /** Shown while nothing is picked. */
+  placeholder?: string;
+  /** Offered first, as "none". */
+  noneLabel?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
   testID: string;
 }
 
@@ -48,12 +56,26 @@ function OptionRow({
 }
 
 /** One of a long list: the value on a row, the whole list (searchable) in a sheet — the portal's select. */
-export function OptionPicker({ label, value, options, onChange, testID }: Readonly<Props>) {
+export function OptionPicker({
+  label,
+  value,
+  options,
+  onChange,
+  placeholder,
+  noneLabel,
+  hint,
+  error,
+  required = false,
+  disabled = false,
+  testID,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('');
+  // A value that left the list (an older city) still shows, so it is not changed by accident.
   const current = options.find((option) => option.value === value)?.label ?? value;
+  const picked = current || (placeholder ?? '');
   const shown = useMemo(() => {
     const needle = filter.trim().toLowerCase();
     return options.filter((option) => option.label.toLowerCase().includes(needle));
@@ -64,24 +86,38 @@ export function OptionPicker({ label, value, options, onChange, testID }: Readon
   };
   return (
     <YStack gap="$1">
-      <Label fontWeight="600">{label}</Label>
+      <Label fontWeight="600">{required ? `${label} *` : label}</Label>
       <XStack
         role="button"
-        aria-label={`${label}: ${current}`}
+        aria-label={`${label}: ${picked}`}
         aria-expanded={open}
-        onPress={() => setOpen(true)}
+        aria-disabled={disabled}
+        onPress={disabled ? undefined : () => setOpen(true)}
+        opacity={disabled ? 0.5 : 1}
         minHeight={MOBILE.touch}
         alignItems="center"
         gap="$2"
         borderWidth={1}
-        borderColor="$inputBorder"
+        borderColor={error ? '$danger' : '$inputBorder'}
         borderRadius={RADII.sm}
         paddingHorizontal="$3"
         testID={testID}
       >
-        <Text flex={1}>{current}</Text>
+        <Text flex={1} color={current ? '$color' : '$muted'}>
+          {picked}
+        </Text>
         <MaterialIcons name="arrow-drop-down" size={MOBILE.icon} color={theme.muted?.val} />
       </XStack>
+      {error ? (
+        <Text color="$danger" fontSize="$2" role="alert" testID={`${testID}-error`}>
+          {error}
+        </Text>
+      ) : null}
+      {!error && hint ? (
+        <Text color="$muted" fontSize="$2">
+          {hint}
+        </Text>
+      ) : null}
       <TabSheet open={open} title={label} onClose={close} testID={`${testID}-sheet`}>
         {options.length > SEARCH_FROM ? (
           <Input
@@ -95,6 +131,17 @@ export function OptionPicker({ label, value, options, onChange, testID }: Readon
           />
         ) : null}
         <YStack role="radiogroup" aria-label={label}>
+          {noneLabel ? (
+            <OptionRow
+              option={{ value: '', label: noneLabel }}
+              selected={value === ''}
+              onPress={() => {
+                onChange('');
+                close();
+              }}
+              testID={`${testID}-none`}
+            />
+          ) : null}
           {shown.map((option) => (
             <OptionRow
               key={option.value}

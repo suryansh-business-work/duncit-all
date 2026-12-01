@@ -130,6 +130,49 @@ export function lcovSummary(file) {
   };
 }
 
+/** One lcov line as [metric, identity within its file, was it hit], or null for any other line. */
+function lcovEntry(line) {
+  const colon = line.indexOf(':');
+  const parts = line.slice(colon + 1).split(',');
+  const hit = (count) => Number.parseInt(count, 10) > 0;
+  switch (line.slice(0, colon)) {
+    case 'DA':
+      return ['lines', parts[0], hit(parts[1])];
+    case 'BRDA':
+      return ['branches', parts.slice(0, 3).join(','), hit(parts[3])];
+    case 'FNDA':
+      return ['functions', parts.slice(1).join(','), hit(parts[0])];
+    default:
+      return null;
+  }
+}
+
+/**
+ * The coverage of one workspace that ran in shards: a line, branch or function
+ * is covered when any shard reached it. Statements are not in lcov.
+ */
+export function mergedLcovSummary(files) {
+  const seen = { lines: new Map(), branches: new Map(), functions: new Map() };
+  for (const file of files) {
+    let source = '';
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      if (line.startsWith('SF:')) source = line.slice(3);
+      const entry = lcovEntry(line);
+      if (!entry) continue;
+      const [name, id, wasHit] = entry;
+      const key = `${source}\n${id}`;
+      seen[name].set(key, wasHit || seen[name].get(key) === true);
+    }
+  }
+  const sum = (map) => metric([...map.values()].filter(Boolean).length, map.size);
+  return {
+    lines: sum(seen.lines),
+    branches: sum(seen.branches),
+    functions: sum(seen.functions),
+    statements: metric(0, 0),
+  };
+}
+
 /** Statements, which only a json-summary report carries. */
 export function statementsSummary(file) {
   const total = readJson(file)?.total?.statements;
@@ -247,7 +290,7 @@ function workspaceStatus({ runner, raw, files, counts, exitCode }) {
  * One workspace's run, compacted: what ran, how it went, test by test, and
  * the coverage it wrote. Everything the reporter needs and nothing else.
  */
-export function compactRun({ root, workspace, dir, group, runner, exitCode, durationMs, rawFile }) {
+export function compactRun({ root, workspace, dir, group, runner, exitCode, durationMs, rawFile, shard = '' }) {
   const raw = rawFile ? readJson(rawFile) : null;
   const files = (raw?.testResults ?? []).map((result) => compactFile(root, result));
   const counts = countsOf(files);
@@ -257,12 +300,34 @@ export function compactRun({ root, workspace, dir, group, runner, exitCode, dura
     workspace,
     dir: repoRelative(root, path.resolve(root, dir)),
     group,
+    shard,
     runner,
     exit_code: exitCode,
     duration_ms: durationMs ?? reportSpan(raw),
     ...verdict,
     coverage: workspaceCoverage(path.resolve(root, dir)),
     counts,
+    files,
+  };
+}
+
+/** The worst of the shards' verdicts: one that died or failed must not hide behind the others. */
+const worstStatus = (units) =>
+  ['ERROR', 'FAILED', 'PASSED'].find((status) => units.some((u) => u.status === status)) ?? 'NO_TESTS';
+
+/** One workspace's run, put back together from the shards it ran in. */
+export function mergeShards(units, lcovFiles) {
+  if (units.length === 1) return units[0];
+  const files = units.flatMap((u) => u.files);
+  return {
+    ...units[0],
+    status: worstStatus(units),
+    has_results: units.every((u) => u.has_results),
+    error: units.map((u) => u.error).filter(Boolean).join('\n'),
+    exit_code: units.find((u) => u.exit_code)?.exit_code ?? units[0].exit_code,
+    duration_ms: Math.max(...units.map((u) => u.duration_ms ?? 0)),
+    coverage: lcovFiles.length > 0 ? mergedLcovSummary(lcovFiles) : null,
+    counts: countsOf(files),
     files,
   };
 }

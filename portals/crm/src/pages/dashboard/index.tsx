@@ -10,7 +10,7 @@ import ServicesChart from './ServicesChart';
 import SuperCategoryChart from './SuperCategoryChart';
 import { rangeToWindow, type DashboardRange, type DateWindow } from './dashboardConfig';
 import { useDashboardData } from './useDashboardData';
-import { parseApiError } from '@duncit/utils';
+import { CRM_DASHBOARD_ID, CRM_DASHBOARD_LAYOUT, parseApiError } from '@duncit/utils';
 
 export default function DashboardPage() {
   const [range, setRange] = useState<DashboardRange>('month');
@@ -25,7 +25,7 @@ export default function DashboardPage() {
     {
       id: 'kpis',
       bare: true,
-      defaultLayout: { x: 0, y: 0, w: 12, h: 2 },
+      defaultLayout: CRM_DASHBOARD_LAYOUT.kpis,
       minH: 2,
       content: (
         <KpiCards
@@ -41,7 +41,7 @@ export default function DashboardPage() {
     {
       id: 'stage-chart',
       bare: true,
-      defaultLayout: { x: 0, y: 2, w: 8, h: 6 },
+      defaultLayout: CRM_DASHBOARD_LAYOUT['stage-chart'],
       minW: 4,
       minH: 4,
       content: <StageChart data={data.stageCounts} />,
@@ -49,7 +49,7 @@ export default function DashboardPage() {
     {
       id: 'priority-chart',
       bare: true,
-      defaultLayout: { x: 8, y: 2, w: 4, h: 6 },
+      defaultLayout: CRM_DASHBOARD_LAYOUT['priority-chart'],
       minW: 3,
       minH: 4,
       content: <PriorityChart slices={data.priorities} />,
@@ -57,7 +57,7 @@ export default function DashboardPage() {
     {
       id: 'super-category-chart',
       bare: true,
-      defaultLayout: { x: 0, y: 8, w: 12, h: 6 },
+      defaultLayout: CRM_DASHBOARD_LAYOUT['super-category-chart'],
       minW: 4,
       minH: 4,
       content: <SuperCategoryChart data={data.superCategoryCounts} />,
@@ -65,7 +65,7 @@ export default function DashboardPage() {
     {
       id: 'services-chart',
       bare: true,
-      defaultLayout: { x: 0, y: 14, w: 12, h: 6 },
+      defaultLayout: CRM_DASHBOARD_LAYOUT['services-chart'],
       minW: 4,
       minH: 4,
       content: <ServicesChart data={data.services} />,
@@ -74,7 +74,7 @@ export default function DashboardPage() {
 
   return (
     <DuncitDashboard
-      dashboardId="crm.overview"
+      dashboardId={CRM_DASHBOARD_ID}
       header={
         <Stack spacing={2}>
           <Stack direction="row" spacing={1} sx={{

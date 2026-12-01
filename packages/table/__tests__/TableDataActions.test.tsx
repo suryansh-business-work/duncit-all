@@ -4,7 +4,7 @@ import type { DuncitColumn } from '../src/types';
 
 const { downloadTextFile, notify } = vi.hoisted(() => ({ downloadTextFile: vi.fn(), notify: vi.fn() }));
 
-vi.mock('@duncit/utils', () => ({ downloadTextFile }));
+vi.mock('@duncit/utils', async (original) => ({ ...(await original<typeof import('@duncit/utils')>()), downloadTextFile }));
 vi.mock('@duncit/dialogs', () => ({ notify }));
 vi.mock('../src/tableApi/TableApiDialog', () => ({
   TableApiDialog: ({ open, onClose }: { open: boolean; onClose: () => void }) =>

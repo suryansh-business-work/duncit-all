@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { AppBar, Box, Toolbar, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '../i18n/useTranslation';
@@ -41,6 +41,8 @@ export interface AppHeaderProps {
   chatEnabled?: boolean;
   /** Off hides the apps button and the drawer with it (Admin setting). */
   appsEnabled?: boolean;
+  /** The portal's own buttons, before the platform's. */
+  actions?: ReactNode;
 }
 
 /** The unified console AppBar: hamburger, brand, global search, mode toggle, account. */
@@ -58,6 +60,7 @@ export function AppHeader({
   onToggleChat,
   chatEnabled = true,
   appsEnabled = true,
+  actions,
 }: Readonly<AppHeaderProps>) {
   const colorMode = useColorMode();
   const { t } = useTranslation();
@@ -117,6 +120,7 @@ export function AppHeader({
             >
               <SearchIcon fontSize="small" />
             </DuncitIconButton>
+            {actions}
             <BackgroundJobsIndicator />
             {showChat && onToggleChat && (
               <StaffChatButton meId={user?.user_id} open={chatOpen} onToggle={onToggleChat} />

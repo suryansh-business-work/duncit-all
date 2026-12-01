@@ -4,7 +4,7 @@ import { NotificationModel } from '@modules/engagement/notification/notification
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { bad, flag, line, notFound } from '../campaign.input';
 import { CAMPAIGN_LIMITS } from '../campaign.limits';
-import { audienceSnapshot, cleanAudience, type AudienceInput } from '../campaignAudience';
+import { audienceSnapshot, cleanAudience, handPickedOf, type AudienceInput } from '../campaignAudience';
 import { INTERRUPTED, refreshCounts } from '../campaignEngine';
 import { removeMessages } from '../campaignMessages';
 import { campaignSettings } from '../campaignSettings.service';
@@ -67,6 +67,7 @@ async function toFields(input: AppCampaignInput) {
     audience: storedAudience(audience),
     audience_list_id: audience.list_id,
     exclude_list_ids: audience.exclude_list_ids,
+    ...handPickedOf(audience),
     devices: await devicesOf(input.devices),
     content: contentOf(input.channel, input),
     ends_at: endOf(input, draft.open_ended),

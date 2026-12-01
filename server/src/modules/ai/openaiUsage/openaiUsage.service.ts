@@ -1,5 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { displayFrom, userDisplayMap, type UserDisplay } from '@modules/access/user/user.display';
+import { appName, attributionNow } from '@modules/ai/aiLimits/aiLimits.attribution';
+import { countAiUsage } from '@modules/ai/aiLimits/aiLimits.guard';
 import {
   DEFAULT_MODEL_PRICES,
   OpenAiModelPriceModel,
@@ -67,6 +70,9 @@ const USAGE_TABLE_CONFIG: TableEntityConfig = {
     model: 'model',
     status: 'status',
     module: 'module',
+    channel: 'channel',
+    app: 'app',
+    device: 'device',
     error_message: 'error_message',
   },
   filterFields: {
@@ -74,6 +80,11 @@ const USAGE_TABLE_CONFIG: TableEntityConfig = {
     module: { type: 'enum' },
     model: { type: 'string' },
     status: { type: 'enum' },
+    channel: { type: 'enum' },
+    app: { type: 'enum' },
+    platform: { type: 'enum' },
+    device: { type: 'string' },
+    user_id: { type: 'enum' },
     error_message: { type: 'string' },
     created_at: { type: 'date' },
     cost_usd: { type: 'number' },
@@ -85,7 +96,7 @@ const USAGE_TABLE_CONFIG: TableEntityConfig = {
 
 /* --------------------------------- mappers ------------------------------ */
 
-const logPub = (d: IOpenAiUsageLog) => ({
+const logPub = (d: IOpenAiUsageLog, people: Map<string, UserDisplay>) => ({
   // toHexString, not String(): `_id` is a typed ObjectId here, and stringifying
   // an object is exactly what SonarQube S6551 exists to catch.
   id: d._id.toHexString(),
@@ -106,6 +117,12 @@ const logPub = (d: IOpenAiUsageLog) => ({
   response_preview: d.response_preview,
   error_message: d.error_message,
   user_id: d.user_id ?? null,
+  user_name: displayFrom(people, d.user_id).name,
+  channel: d.channel ?? '',
+  app: d.app ?? '',
+  app_name: d.app ? appName(d.app) : '',
+  platform: d.platform ?? '',
+  device: d.device ?? '',
   created_at: d.created_at.toISOString(),
 });
 
@@ -299,17 +316,19 @@ export const openAiUsageService = {
    * gap is visible, instead of a plausible-looking total that is quietly short.
    */
   async recordUsage(input: RecordUsageInput): Promise<void> {
+    // Read before the first await: the request may be over by the time the rate is known.
+    const who = attributionNow(input.user_id);
     const rates = await loadRates();
     const rate = rates.get(input.model);
-    const cost = rate
-      ? (input.prompt_tokens / 1e6) * rate.input_per_1m +
-        (input.completion_tokens / 1e6) * rate.output_per_1m
-      : 0;
-    await OpenAiUsageLogModel.create({
-      ...input,
-      cost_usd: round6(cost),
-      priced: !!rate,
-    });
+    const cost = round6(
+      rate
+        ? (input.prompt_tokens / 1e6) * rate.input_per_1m +
+            (input.completion_tokens / 1e6) * rate.output_per_1m
+        : 0,
+    );
+    await OpenAiUsageLogModel.create({ ...input, ...who, user_id: who.user_id || undefined, cost_usd: cost, priced: !!rate });
+    // A skipped call never left, so it used nothing up.
+    if (input.status !== 'SKIPPED') await countAiUsage(who, { cost_usd: cost, tokens: input.total_tokens });
   },
 
   /**
@@ -323,12 +342,13 @@ export const openAiUsageService = {
       input,
       USAGE_TABLE_CONFIG,
     );
-    return { rows: docs.map(logPub), total, page, page_size };
+    const people = await userDisplayMap(docs.flatMap((d) => (d.user_id ? [d.user_id] : [])));
+    return { rows: docs.map((d) => logPub(d, people)), total, page, page_size };
   },
 
   async log(id: string) {
     const doc = await OpenAiUsageLogModel.findById(id);
-    return doc ? logPub(doc) : null;
+    return doc ? logPub(doc, await userDisplayMap(doc.user_id ? [doc.user_id] : [])) : null;
   },
 
   async prices() {

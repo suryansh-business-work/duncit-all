@@ -3,7 +3,7 @@ import { isGraphId } from '../../../social/providers/meta.media';
 import { DAY_MS } from '../../campaign.types';
 import { askGraph, fill, kindOf, valueOf, withheld, type GraphAnswer, type GraphInsight } from './graph.insights';
 import type { InsightAccount, InsightDay, InsightPost, MetricGap, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, inTurn, metricsOf, missing, numberIn, orGap, postKey, put, spanOf, whole } from './reading';
+import { allowed, blank, inTurn, lookEach, metricsOf, missing, numberIn, orGap, postKey, put, spanOf, whole } from './reading';
 
 /**
  * A Facebook Page's own insights: `GET /{post}/insights`, `GET /{video}/video_insights`
@@ -178,4 +178,10 @@ async function readDays(account: InsightAccount, days: readonly InsightDay[]): P
   );
 }
 
-export const facebookInsights: NetworkInsights = { post: POST, account: ACCOUNT, readPostInsights: readPosts, readAccountInsights: readDays };
+export const facebookInsights: NetworkInsights = {
+  post: POST,
+  account: ACCOUNT,
+  readPostInsights: readPosts,
+  readAccountInsights: readDays,
+  lookUp: (account, posts) => lookEach(posts.filter((post) => isGraphId(post.external_id)), (id) => get(account, `/${id}`, { fields: 'id' })),
+};

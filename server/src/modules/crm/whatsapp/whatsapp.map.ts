@@ -3,6 +3,7 @@
  * value for it, so every non-null field gets one here.
  */
 import type { WaCommunityDoc, WaContactDoc, WaExtractionJobDoc, WaGroupDoc, WaUserLeadDoc } from './whatsapp.model';
+import { plainProblemOrNull } from './whatsapp.problems';
 
 const iso = (value: Date | string | null | undefined): string | null => (value ? new Date(value).toISOString() : null);
 
@@ -11,6 +12,10 @@ type Stored<T> = { [K in keyof T]?: T[K] | null };
 type Ref = { jid?: string | null; name?: string | null };
 
 type GroupRef = Ref & { community_name?: string | null };
+
+/** The numbers of the accounts a row names. */
+const phones = (accounts: readonly { phone?: string | null }[] | null | undefined): string[] =>
+  (accounts ?? []).map((account) => account.phone ?? '').filter(Boolean);
 
 const ref = (r: Ref) => ({ jid: r.jid ?? '', name: r.name ?? '' });
 
@@ -23,6 +28,7 @@ export const toCommunity = (d: Stored<WaCommunityDoc>) => ({
   name: d.name ?? '',
   groups_count: d.groups_count ?? 0,
   members_count: d.members_count ?? 0,
+  accounts: phones(d.accounts),
 });
 
 export const toGroup = (d: Stored<WaGroupDoc>) => ({
@@ -36,6 +42,7 @@ export const toGroup = (d: Stored<WaGroupDoc>) => ({
   description: d.description || null,
   is_announce: !!d.is_announce,
   is_admin: !!d.is_admin,
+  accounts: phones(d.accounts),
   group_created_at: iso(d.group_created_at),
   synced_at: iso(d.synced_at),
   ai_city: d.ai_city || null,
@@ -67,6 +74,7 @@ export const toContact = (d: Stored<WaContactDoc>) => ({
   last_message_at: iso(d.last_message_at),
   last_message_text: d.last_message_text || null,
   source_account: d.source_account || null,
+  accounts: phones(d.accounts),
   is_lead: !!d.is_lead,
   is_duncit_user: !!d.is_duncit_user,
   extracted_at: iso(d.extracted_at),
@@ -125,6 +133,11 @@ export const toExtraction = (j: Stored<WaExtractionJobDoc> | null | undefined) =
         ...j,
         ...Object.fromEntries(JOB_COUNTS.map((key) => [key, j[key] ?? 0])),
         id: String(j._id),
+        error: plainProblemOrNull(j.error),
+        account_id: j.account_key ?? null,
+        account_phone: j.account_phone || null,
+        accounts_total: j.accounts_total ?? 1,
+        accounts_done: j.accounts_done ?? 0,
         started_at: iso(j.started_at),
         finished_at: iso(j.finished_at),
       }

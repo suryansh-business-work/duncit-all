@@ -30,10 +30,15 @@ describe('Analytics console app config', () => {
     const appConfig = await loadConfig();
     expect(appConfig.nav.map((group) => group.label)).toEqual([
       'Business',
+      'Sales',
+      'Finance',
       'Product',
       'App Insights',
+      'Google Analytics',
       'Growth',
       'Support',
+      'Team',
+      'AI',
       'Tech',
       'Costing',
       'Security',
@@ -49,14 +54,18 @@ describe('Analytics console app config', () => {
       '/club-admins',
       '/hosts',
       '/venues',
-      '/revenue',
       '/rewards',
       '/shop',
       '/pet-store',
+      '/venue-services',
+      '/incentives',
+      '/challenges',
+      '/gig-jobs',
+      '/advertising',
     ]);
   });
 
-  it('files the product dashboards under Product, right after Business', async () => {
+  it('files the product dashboards under Product', async () => {
     const appConfig = await loadConfig();
     const product = appConfig.nav.find((group) => group.label === 'Product');
     expect(product?.labelKey).toBe('shell.nav.product');
@@ -75,11 +84,45 @@ describe('Analytics console app config', () => {
   it('lists every dashboard route exactly once', async () => {
     const appConfig = await loadConfig();
     const routes = appConfig.nav.flatMap((group) => group.children.map((item) => item.to));
-    expect(routes).toHaveLength(41);
+    expect(routes).toHaveLength(72);
     expect(new Set(routes).size).toBe(routes.length);
     expect(routes).toEqual(
       expect.arrayContaining(['/product/overview', '/app-insights', '/growth/funnel', '/support/legal', '/tech/logs', '/settings/alerts']),
     );
+  });
+
+  it('links every dashboard the console has, so none is reachable only by its address', async () => {
+    const { ANALYTICS_PAGES } = await import('../../../src/pages/entity-analytics/pages');
+    const appConfig = await loadConfig();
+    const routes = new Set(appConfig.nav.flatMap((group) => group.children.map((item) => item.to)));
+    expect(ANALYTICS_PAGES.filter((page) => !routes.has(page.path))).toEqual([]);
+    expect(new Set(ANALYTICS_PAGES.map((page) => page.entity)).size).toBe(ANALYTICS_PAGES.length);
+    expect(new Set(ANALYTICS_PAGES.map((page) => page.dashboardId)).size).toBe(ANALYTICS_PAGES.length);
+  });
+
+  it.each([
+    ['Sales', 'analytics.nav.sales', ['/sales/leads', '/sales/outreach', '/sales/onboarding']],
+    ['Finance', 'shell.nav.finance', ['/revenue', '/finance/payouts', '/finance/expenses', '/finance/payment-health']],
+    ['Support', 'shell.nav.support', ['/support/desk', '/support/legal', '/support/learnings', '/support/trust-safety']],
+    ['Team', 'analytics.nav.team', ['/team/hr', '/team/targets']],
+    ['AI', 'shell.nav.ai', ['/tech/ai-usage', '/ai/limits', '/ai/ask-duncit', '/ai/mcp', '/ai/intel', '/ai/speech']],
+    ['Security', 'shell.nav.security', ['/security/sonarqube', '/security/sign-in']],
+  ])('files %s with its own dashboards', async (label, labelKey, routes) => {
+    const appConfig = await loadConfig();
+    const section = appConfig.nav.find((group) => group.label === label);
+    expect(section?.labelKey).toBe(labelKey);
+    expect(section?.children.map((item) => item.to)).toEqual(routes);
+  });
+
+  it('names the sidebar entries the console words itself the same as its bundle', async () => {
+    const { ANALYTICS_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const shipped = flattenCatalogue(ANALYTICS_BUNDLE);
+    const appConfig = await loadConfig();
+    const own = appConfig.nav
+      .flatMap((group) => [{ label: group.label, labelKey: group.labelKey }, ...group.children])
+      .filter((item) => item.labelKey.startsWith('analytics.nav.'));
+    expect(own).toHaveLength(31);
+    for (const item of own) expect(shipped[item.labelKey]).toBe(item.label);
   });
 
   it('files App Insights as its own section after Product, one page whose tabs live in the URL', async () => {
@@ -91,6 +134,24 @@ describe('Analytics console app config', () => {
     ]);
   });
 
+  it('files Google Analytics as its own section after App Insights, its insights first', async () => {
+    const appConfig = await loadConfig();
+    const google = appConfig.nav.find((group) => group.label === 'Google Analytics');
+    expect(google?.labelKey).toBe('shell.nav.googleAnalytics');
+    expect(google?.children.map((item) => [item.label, item.labelKey, item.to])).toEqual([
+      ['Insights', 'analytics.googleAnalytics.navInsights', '/google-analytics'],
+      ['Website tags', 'analytics.googleAnalytics.tagsTitle', '/google-analytics/tags'],
+    ]);
+  });
+
+  it('names Google Analytics’ entries in words the console ships, the same in both', async () => {
+    const { ANALYTICS_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const shipped = flattenCatalogue(ANALYTICS_BUNDLE);
+    const appConfig = await loadConfig();
+    const google = appConfig.nav.find((group) => group.label === 'Google Analytics');
+    for (const item of google?.children ?? []) expect(shipped[item.labelKey]).toBe(item.label);
+  });
+
   it('files Contacts under Growth, between Marketing and Communications', async () => {
     const appConfig = await loadConfig();
     const growth = appConfig.nav.find((group) => group.label === 'Growth');
@@ -100,6 +161,10 @@ describe('Analytics console app config', () => {
       '/growth/contacts',
       '/growth/communications',
       '/growth/email-validations',
+      '/growth/campaigns',
+      '/growth/social',
+      '/growth/content-studio',
+      '/growth/website-forms',
     ]);
     expect(growth?.children[2]).toMatchObject({ label: 'Contacts', labelKey: 'shell.nav.contacts', icon: 'contacts' });
   });

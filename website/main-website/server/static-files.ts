@@ -45,15 +45,33 @@ const COMPRESSIBLE = new Set([
 ]);
 
 /** Content-hashed Astro bundles never change under their name. */
-const cacheControl = (urlPath: string): string =>
-  urlPath.startsWith('/_astro/') ? 'public, max-age=31536000, immutable' : 'public, max-age=2592000';
+const cacheControl = (urlPath: string, contentType: string): string => {
+  if (urlPath.startsWith('/_astro/')) return 'public, max-age=31536000, immutable';
+  // A page names this build's bundles: kept for a month, a visitor would run the old ones for a month.
+  return contentType.startsWith('text/html') ? 'no-cache' : 'public, max-age=2592000';
+};
 
-/** The security headers spa.conf sends on every response; see the reasoning there. */
-export function setSecurityHeaders(res: ServerResponse): void {
+/**
+ * The security headers spa.conf sends on every response; see the reasoning
+ * there. A campaign preview is the one page another Duncit surface frames: it
+ * names who may, stays out of search engines and is never kept.
+ */
+export function setSecurityHeaders(res: ServerResponse, previewFrameAncestors: string | null = null): void {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  if (previewFrameAncestors === null) {
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    return;
+  }
+  res.setHeader('Content-Security-Policy', previewFrameAncestors);
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+}
+
+/** Says how long an answer may be kept, unless it was already said that it may not be. */
+export function setCacheControl(res: ServerResponse, value: string): void {
+  if (!res.hasHeader('Cache-Control')) res.setHeader('Cache-Control', value);
 }
 
 export const acceptsGzip = (req: IncomingMessage): boolean =>
@@ -82,7 +100,7 @@ export function sendFile(
   const contentType = MIME_TYPES[extname(filePath).toLowerCase()] ?? 'application/octet-stream';
   const gzip = COMPRESSIBLE.has(contentType) && acceptsGzip(req);
   res.setHeader('Content-Type', contentType);
-  res.setHeader('Cache-Control', cacheControl(urlPath));
+  setCacheControl(res, cacheControl(urlPath, contentType));
   res.setHeader('Vary', 'Accept-Encoding');
   if (gzip) res.setHeader('Content-Encoding', 'gzip');
   else res.setHeader('Content-Length', statSync(filePath).size);

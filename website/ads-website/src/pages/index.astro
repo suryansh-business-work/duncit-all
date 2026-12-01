@@ -14,6 +14,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
 import EarnShowcase from '@duncit/brand/EarnShowcase.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
 import { siteContent, siteUrls } from '../config/site-config';
 
@@ -26,19 +27,21 @@ const { t } = await getSiteTranslator(siteConfig.graphqlUrl);
        photograph starts at the very top of the page. -->
   <SiteHeader overlay />
   <main>
-    <Hero />
+    <ExperienceSlot name="HERO" class="[--wx-hero-margin:0.5rem] sm:[--wx-hero-margin:0.75rem]"><Hero /></ExperienceSlot>
     <!-- Upcoming pods, live from the API, right under the banner; each opens on mWeb. -->
     <PodRail graphqlUrl={siteConfig.graphqlUrl} mwebUrl={siteUrls.mwebUrl} t={t} />
     <!-- Reels second, straight after the hero (hidden when there are none),
          then the Earn section the Website portal can move into a slot below. -->
     <ReelSlider graphqlUrl={siteConfig.graphqlUrl} site="ADS" t={t} />
     <EarnShowcase href={siteUrls.earnwithUrl} graphqlUrl={siteConfig.graphqlUrl} site="ADS" t={t} />
+    <ExperienceSlot name="INLINE_PRIMARY" />
     <!-- Where, then what it costs: an advertiser's two questions, in that
          order, before anything about the console. -->
     <Placements />
     <CampaignCalculator />
     <AdDesignService />
     <Features />
+    <ExperienceSlot name="INLINE_SECONDARY" />
     <Steps />
     <WhyChoose />
     <DownloadApps />

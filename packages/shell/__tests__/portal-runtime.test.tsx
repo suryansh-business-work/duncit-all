@@ -89,6 +89,12 @@ describe('createPortalRuntime', () => {
     expect(typeof (mocks.createdClient as { getToken: unknown }).getToken).toBe('function');
   });
 
+  it('gives the client the cache rules a console asks for', () => {
+    const typePolicies = { WorkflowNode: { keyFields: false } } as const;
+    createPortalRuntime(config, GRAPHQL, typePolicies);
+    expect(mocks.createdClient).toMatchObject({ typePolicies });
+  });
+
   it('builds the session on this portal own token key', () => {
     const runtime = createPortalRuntime(config, GRAPHQL);
     runtime.session.setToken('tok-123');

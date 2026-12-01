@@ -2,49 +2,69 @@ import { gql } from '@/generated/graphql';
 
 /**
  * CRM › Tools › WhatsApp Lead Generator — the portal page's own operations:
- * the gateway connection (URL + API key, link, QR, disconnect), the Users /
+ * the linked accounts (add, QR or code, start, disconnect, log out), the Users /
  * Groups / Communities browser, adding people to leads, and the background
- * extraction. The API key is never selected: the server keeps it.
+ * extraction. The gateway's address and key stay on the server.
  */
-export const CrmAppWhatsappConnectionDocument = gql(`
-  query CrmAppWhatsappConnection {
-    waConnection { base_url has_api_key status phone last_error connected_at }
+export const CrmAppWhatsappAccountFieldsFragment = gql(`
+  fragment CrmAppWhatsappAccountFields on WaConnection {
+    id
+    status
+    phone
+    name
+    is_linked
+    last_error
+    connected_at
   }
 `);
 
-export const CrmAppWhatsappStatusDocument = gql(`
-  query CrmAppWhatsappStatus {
-    waStatus { status }
+/** Every account; `refresh` asks the gateway about each first. */
+export const CrmAppWhatsappAccountsDocument = gql(`
+  query CrmAppWhatsappAccounts($refresh: Boolean) {
+    waAccounts(refresh: $refresh) { ...CrmAppWhatsappAccountFields }
   }
 `);
 
 export const CrmAppWhatsappQrDocument = gql(`
-  query CrmAppWhatsappQr {
-    waQr { qr_code }
+  query CrmAppWhatsappQr($account_id: ID) {
+    waQr(account_id: $account_id) { qr_code }
   }
 `);
 
-export const CrmAppWhatsappSaveConfigDocument = gql(`
-  mutation CrmAppWhatsappSaveConfig($input: WaConfigInput!) {
-    waSaveConfig(input: $input) { status }
+export const CrmAppWhatsappAddAccountDocument = gql(`
+  mutation CrmAppWhatsappAddAccount {
+    waAddAccount { id }
   }
 `);
 
-export const CrmAppWhatsappGenerateApiKeyDocument = gql(`
-  mutation CrmAppWhatsappGenerateApiKey($base_url: String) {
-    waGenerateApiKey(base_url: $base_url) { connection { has_api_key } }
-  }
-`);
-
+/** Starts an account's session; `restart` stops a stuck engine first. */
 export const CrmAppWhatsappConnectDocument = gql(`
-  mutation CrmAppWhatsappConnect($restart: Boolean) {
-    waConnect(restart: $restart) { status }
+  mutation CrmAppWhatsappConnect($restart: Boolean, $account_id: ID) {
+    waConnect(restart: $restart, account_id: $account_id) { id }
   }
 `);
 
 export const CrmAppWhatsappDisconnectDocument = gql(`
-  mutation CrmAppWhatsappDisconnect {
-    waDisconnect { status }
+  mutation CrmAppWhatsappDisconnect($account_id: ID) {
+    waDisconnect(account_id: $account_id) { id }
+  }
+`);
+
+export const CrmAppWhatsappLogoutDocument = gql(`
+  mutation CrmAppWhatsappLogout($account_id: ID) {
+    waLogout(account_id: $account_id) { id }
+  }
+`);
+
+export const CrmAppWhatsappCancelLinkingDocument = gql(`
+  mutation CrmAppWhatsappCancelLinking($account_id: ID) {
+    waCancelLinking(account_id: $account_id)
+  }
+`);
+
+export const CrmAppWhatsappPairingCodeDocument = gql(`
+  mutation CrmAppWhatsappPairingCode($phone: String!, $account_id: ID) {
+    waPairingCode(phone: $phone, account_id: $account_id)
   }
 `);
 
@@ -52,7 +72,7 @@ export const CrmAppWhatsappCommunitiesDocument = gql(`
   query CrmAppWhatsappCommunities($input: WaPageInput) {
     waCommunities(input: $input) {
       total
-      items { id community_jid name groups_count members_count }
+      items { id community_jid name groups_count members_count accounts }
     }
   }
 `);
@@ -70,6 +90,7 @@ export const CrmAppWhatsappGroupsDocument = gql(`
         visible_members
         is_announce
         is_admin
+        accounts
         group_created_at
         synced_at
         ai_city
@@ -82,7 +103,7 @@ export const CrmAppWhatsappGroupsDocument = gql(`
   }
 `);
 
-/** Everyone the linked number can see: nothing here is a lead until it is picked and added. */
+/** Everyone the linked accounts can see: nothing here is a lead until it is picked and added. */
 export const CrmAppWhatsappContactsDocument = gql(`
   query CrmAppWhatsappContacts($input: WaPageInput) {
     waContacts(input: $input) {
@@ -96,6 +117,8 @@ export const CrmAppWhatsappContactsDocument = gql(`
         number_hidden
         country
         groups { jid name community_name is_admin }
+        communities { jid name }
+        groups_count
         admin_of
         messages_count
         last_message_at
@@ -105,6 +128,8 @@ export const CrmAppWhatsappContactsDocument = gql(`
         is_blocked
         is_lead
         is_duncit_user
+        accounts
+        extracted_at
         duncit_user { user_id full_name }
       }
     }
@@ -150,10 +175,12 @@ export const CrmAppWhatsappLeadOfPhoneDocument = gql(`
 `);
 
 export const CrmAppWhatsappContactFacetsDocument = gql(`
-  query CrmAppWhatsappContactFacets {
-    waContactFacets {
+  query CrmAppWhatsappContactFacets($account: String) {
+    waContactFacets(account: $account) {
+      accounts { value label count }
       groups { value label count }
       communities { value label count }
+      countries { value label count }
     }
   }
 `);
@@ -191,6 +218,9 @@ export const CrmAppWhatsappExtractionDocument = gql(`
       named
       already_leads
       duncit_users
+      account_phone
+      accounts_total
+      accounts_done
       error
     }
   }

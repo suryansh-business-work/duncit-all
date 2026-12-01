@@ -2,9 +2,11 @@ import { useId, useState } from 'react';
 import { Box, FormHelperText, Stack, Typography } from '@mui/material';
 import VideoFileIcon from '@mui/icons-material/VideoFileOutlined';
 import { DuncitButton } from '@duncit/buttons';
-import { MediaPickerDialog } from '@duncit/media-picker';
-import { formatTutorialDuration } from '@duncit/utils';
+import { MediaPickerDialog, type VideoRules } from '@duncit/media-picker';
+import { formatTutorialDuration, videoSourceUrl } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
+import type { TutorialSettings } from '@duncit/gql-types';
+import VideoRulesLine from './VideoRulesLine';
 
 interface Props {
   value: string;
@@ -13,13 +15,25 @@ interface Props {
   onUploaded: (url: string) => void;
   /** The length the browser read off the video, in whole seconds. */
   onDuration: (seconds: number) => void;
+  /** Learnings › Settings, and its limits in the upload dialog's shape. */
+  settings: TutorialSettings | null;
+  videoRules?: VideoRules;
 }
 
 /** Pick a tutorial video through the shared upload dialog, which applies the
- * admin's video cap and streams the file to ImageKit with byte progress. The
- * preview's metadata fills the tutorial's length. Device only: a how-to is a
- * recording of the app, never a stock clip. */
-export default function TutorialVideoField({ value, durationSec, error, onUploaded, onDuration }: Readonly<Props>) {
+ * admin's video cap and the Learnings limits, and streams the file with byte
+ * progress to the store Support chose. The preview's metadata fills the
+ * tutorial's length. Device only: a how-to is a recording of the app, never a
+ * stock clip. */
+export default function TutorialVideoField({
+  value,
+  durationSec,
+  error,
+  onUploaded,
+  onDuration,
+  settings,
+  videoRules,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const helperId = useId();
   const [open, setOpen] = useState(false);
@@ -36,7 +50,7 @@ export default function TutorialVideoField({ value, durationSec, error, onUpload
       {value && (
         <Box
           component="video"
-          src={value}
+          src={videoSourceUrl(value)}
           muted
           playsInline
           controls
@@ -46,7 +60,7 @@ export default function TutorialVideoField({ value, durationSec, error, onUpload
             const seconds = Math.round(event.currentTarget.duration);
             if (Number.isFinite(seconds) && seconds > 0) onDuration(seconds);
           }}
-          sx={{ width: 140, aspectRatio: '9 / 16', borderRadius: 1, bgcolor: 'grey.900', objectFit: 'cover' }}
+          sx={{ width: '100%', maxWidth: 220, aspectRatio: '9 / 16', borderRadius: 1, bgcolor: 'grey.900', objectFit: 'contain' }}
         />
       )}
       <Box>
@@ -62,6 +76,7 @@ export default function TutorialVideoField({ value, durationSec, error, onUpload
       <FormHelperText id={helperId} error={!!error} role={error ? 'alert' : undefined}>
         {error ?? hint}
       </FormHelperText>
+      <VideoRulesLine settings={settings} />
       <MediaPickerDialog
         open={open}
         onClose={() => setOpen(false)}
@@ -71,6 +86,7 @@ export default function TutorialVideoField({ value, durationSec, error, onUpload
         }}
         accept="video/*"
         deviceOnly
+        videoRules={videoRules}
         folder="/support/tutorials"
         title={t('support.tutorials.fieldVideo')}
       />

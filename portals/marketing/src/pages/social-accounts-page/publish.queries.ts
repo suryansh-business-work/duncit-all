@@ -39,6 +39,15 @@ export interface SocialPublishTarget {
   published_at: string | null;
 }
 
+/** A post's last quality check, as a mark beside it. */
+export interface SocialQualityMark {
+  /** 0 to 100. */
+  score: number;
+  /** The post, or the parameters it is judged by, changed since. */
+  stale: boolean;
+  checked_at: string;
+}
+
 /** The social campaign a post is part of. */
 export interface SocialPostCampaign {
   id: string;
@@ -68,6 +77,9 @@ export interface SocialScheduledPost {
   first_comment: string;
   /** Null for a post of no campaign. */
   campaign: SocialPostCampaign | null;
+  labels: string[];
+  /** Null for a post never checked. */
+  quality: SocialQualityMark | null;
   targets: SocialPublishTarget[];
 }
 
@@ -83,6 +95,8 @@ export interface SocialCalendarItem {
   platforms: SocialPlatform[];
   account_names: string[];
   engagement: number | null;
+  labels: string[];
+  quality: SocialQualityMark | null;
 }
 
 export interface SocialIdea {
@@ -116,6 +130,7 @@ export interface SocialScheduledPostInput {
   /** Only networks with a caption of their own; the server keeps those the post goes to. */
   captions: SocialPostCaption[];
   first_comment: string;
+  labels: string[];
 }
 
 export const SCHEDULED_POST_FIELDS = gql`
@@ -149,6 +164,12 @@ export const SCHEDULED_POST_FIELDS = gql`
       id
       channel
       name
+    }
+    labels
+    quality {
+      score
+      stale
+      checked_at
     }
     targets {
       account_id
@@ -212,6 +233,12 @@ export const SOCIAL_CALENDAR = gql`
       platforms
       account_names
       engagement
+      labels
+      quality {
+        score
+        stale
+        checked_at
+      }
     }
   }
 `;
@@ -295,4 +322,4 @@ export const DELETE_SOCIAL_IDEA = gql`
 export const platformVariables = (platform?: SocialPlatform | null): { platform?: SocialPlatform } => (platform ? { platform } : {});
 
 /** Every list a publish action can change — refetched by name, so only the ones on screen run. */
-export const PUBLISH_LISTS = ['SocialScheduledPosts', 'SocialCalendar', 'SocialIdeas'];
+export const PUBLISH_LISTS = ['SocialScheduledPosts', 'SocialCalendar', 'SocialIdeas', 'SocialQualityReport', 'SocialWeeklyGoals'];

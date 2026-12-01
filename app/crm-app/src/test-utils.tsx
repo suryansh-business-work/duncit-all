@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { act, render } from '@testing-library/react-native';
 import { TamaguiProvider } from 'tamagui';
 
+import type { WaAccount } from '@/features/wa/types';
 import config from '../tamagui.config';
 
 function ThemeWrapper({ children }: Readonly<{ children: ReactNode }>) {
@@ -19,6 +20,18 @@ function ThemeWrapper({ children }: Readonly<{ children: ReactNode }>) {
 export function renderWithTheme(ui: ReactElement) {
   return render(ui, { wrapper: ThemeWrapper });
 }
+
+/** A connected WhatsApp account as the server answers it; `o` makes it another one. */
+export const waAccount = (o: Partial<WaAccount> = {}): WaAccount => ({
+  id: 'default',
+  status: 'CONNECTED',
+  phone: '919812345678',
+  name: 'Duncit Sales',
+  is_linked: true,
+  last_error: null,
+  connected_at: '2026-11-20T10:00:00.000Z',
+  ...o,
+});
 
 /** A navigation object whose calls a test can assert on. */
 export function mockNavigation() {

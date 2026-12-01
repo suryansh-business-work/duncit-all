@@ -7,7 +7,7 @@ import type {
   ReelTextStyle,
   ReelTransition,
 } from '@duncit/gql-types';
-import type { ReelAspect, ReelAssetSource, ReelCaptionStyle } from '../types';
+import type { ReelAspect, ReelAssetSource, ReelCaptionStyle, ReelLogoAnimation, ReelLowerThird } from '../types';
 
 /**
  * The copy key each option of the inspector's selects reads as. Written out
@@ -74,6 +74,18 @@ export const CAPTION_STYLE_LABEL: Readonly<Record<ReelCaptionStyle, string>> = {
   PLAIN: 'ai.reels.settings.captionsPlain',
   BOX: 'ai.reels.settings.captionsBox',
   HIGHLIGHT: 'ai.reels.settings.captionsHighlight',
+};
+
+export const LOGO_ANIMATION_LABEL: Readonly<Record<ReelLogoAnimation, string>> = {
+  NONE: 'marketing.videoGen.ending.animationNone',
+  FADE: 'marketing.videoGen.ending.animationFade',
+  POP: 'marketing.videoGen.ending.animationPop',
+  SLIDE: 'marketing.videoGen.ending.animationSlide',
+};
+
+export const SIDE_LABEL: Readonly<Record<ReelLowerThird['side'], string>> = {
+  LEFT: 'marketing.videoGen.ending.left',
+  RIGHT: 'marketing.videoGen.ending.right',
 };
 
 /** Where a file came from, as the footage list says it. */

@@ -1,10 +1,14 @@
 import {
+  DEFAULT_TUTORIAL_OPTIONS,
   formatTutorialDuration,
+  hasStartedTutorial,
   hasTutorialFilters,
   hasWatchedEnough,
   parseTutorialFilters,
   tutorialFeedVariables,
   tutorialFilterParams,
+  tutorialMenu,
+  tutorialSheetFilterCount,
   tutorialShareUrl,
   withFocusedFirst,
 } from '@duncit/utils';
@@ -18,6 +22,11 @@ interface TutorialsMock {
   duration: number;
   /** The ids on the page the feed returned, in server order. */
   pageIds: string[];
+  /** The member's own state on the video, and whether Support allows downloads. */
+  saved: boolean;
+  watched: boolean;
+  helpful: boolean | null;
+  allowDownload: boolean;
 }
 
 export const tutorialsDemos: PackageDemo[] = [
@@ -31,13 +40,34 @@ export const tutorialsDemos: PackageDemo[] = [
       position: 135,
       duration: 150,
       pageIds: ['t1', 't2', 't3'],
+      saved: true,
+      watched: false,
+      helpful: null,
+      allowDownload: false,
     },
-    compute: ({ query, position, duration, pageIds }) => {
+    compute: ({ query, position, duration, pageIds, saved, watched, helpful, allowDownload }) => {
       const params = new URLSearchParams(query);
       const filters = parseTutorialFilters((name) => params.get(name));
       return {
         filters,
         narrowed: hasTutorialFilters(filters),
+        sheetCount: tutorialSheetFilterCount(filters),
+        started: hasStartedTutorial(position),
+        menu: tutorialMenu(
+          {
+            like_count: 0,
+            comment_count: 0,
+            view_count: 0,
+            share_count: 0,
+            save_count: 0,
+            helpful_count: 0,
+            not_helpful_count: 0,
+            saved_by_me: saved,
+            watched_by_me: watched,
+            helpful_by_me: helpful,
+          },
+          { ...DEFAULT_TUTORIAL_OPTIONS, allow_download: allowDownload },
+        ).map((item) => (item.active ? `${item.action} (on)` : item.action)),
         urlParams: tutorialFilterParams(filters),
         feedVariables: tutorialFeedVariables(filters),
         watched: hasWatchedEnough(position, duration),

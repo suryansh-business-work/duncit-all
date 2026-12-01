@@ -19,6 +19,8 @@ export interface McpEndpoint {
   key: string;
   label: string;
   portal: string;
+  /** Narrower than the console's own door: the seats that open this connector (SUPER_ADMIN always does). */
+  roles?: readonly string[];
   categories: readonly McpCategoryKey[];
 }
 
@@ -50,7 +52,9 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics'] },
   { key: 'targets', label: 'Targets', portal: 'targets', categories: ['targets'] },
   { key: 'logs', label: 'Logs', portal: 'logs', categories: ['logs'] },
-  { key: 'tech', label: 'Tech', portal: 'tech', categories: ['tech', 'logs', 'platform', 'uploads'] },
+  // A SIMULATOR_USER opens the Tech console for the simulator alone, so the Tech connector asks for the Tech seat itself.
+  { key: 'tech', label: 'Tech', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['tech', 'logs', 'platform', 'uploads', 'simulator'] },
+  { key: 'simulator', label: 'App Web Simulator', portal: 'tech', categories: ['simulator'] },
   // Every uploaded file (uploads.duncit.com), plus the upload settings, media
   // organizer and upload operations it moved from Admin and Tech (self-service.ts).
   { key: 'uploads', label: 'Uploads', portal: 'uploads', categories: ['uploads'] },
@@ -60,6 +64,8 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   // Its module is filed under AI, so only Intel's own operations are listed
   // (connector-shared.ts) — never the rest of the AI console.
   { key: 'intel', label: 'Duncit Intel', portal: 'intel', categories: [] },
+  // Builds and runs workflows; what a run does elsewhere is still the person's own consoles' tools.
+  { key: 'workflows', label: 'Workflows', portal: 'workflows', categories: ['workflows'] },
   { key: 'localization', label: 'Localization', portal: 'localization', categories: ['localization'] },
   { key: 'legal', label: 'Legal', portal: 'legal', categories: ['legal'] },
   { key: 'support', label: 'Support', portal: 'support', categories: ['support', 'moderation'] },
@@ -78,9 +84,14 @@ const BY_KEY: ReadonlyMap<string, McpEndpoint> = new Map(MCP_ENDPOINTS.map((e) =
 
 export const findEndpoint = (key: string): McpEndpoint | undefined => BY_KEY.get(key);
 
+function opensEndpoint(endpoint: McpEndpoint, roles: readonly string[]): boolean {
+  if (!hasPortalAccess(endpoint.portal, roles)) return false;
+  return !endpoint.roles || roles.includes('SUPER_ADMIN') || endpoint.roles.some((role) => roles.includes(role));
+}
+
 /** The endpoints this account can open — the gateway serves exactly these. */
 export function accessibleEndpoints(roles: readonly string[]): McpEndpoint[] {
-  return MCP_ENDPOINTS.filter((endpoint) => hasPortalAccess(endpoint.portal, roles));
+  return MCP_ENDPOINTS.filter((endpoint) => opensEndpoint(endpoint, roles));
 }
 
 /** Every endpoint that serves a category. */

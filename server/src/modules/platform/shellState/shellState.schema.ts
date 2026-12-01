@@ -22,6 +22,17 @@ export const shellStateTypeDefs = /* GraphQL */ `
     sidebar_collapsed: Boolean!
   }
 
+  "How a person's own messages look in a console's chats (Direct Messages, Duncit Intel). The console's theme says what each looks like."
+  enum ChatTheme {
+    SOFT
+    GREY
+    BLUE
+    GREEN
+    PURPLE
+    AMBER
+    BRAND
+  }
+
   "Every field optional: the shell saves the one thing that changed."
   input ShellWorkspaceStateInput {
     agent_edge: String
@@ -39,6 +50,8 @@ export const shellStateTypeDefs = /* GraphQL */ `
     personal preference and is never readable for anybody else.
     """
     shellWorkspaceState: ShellWorkspaceState!
+    "The caller's own chat theme, the same in every console that has a chat."
+    chatTheme: ChatTheme!
   }
 
   extend type Mutation {
@@ -48,5 +61,7 @@ export const shellStateTypeDefs = /* GraphQL */ `
     unrelated preferences.
     """
     saveShellWorkspaceState(input: ShellWorkspaceStateInput!): ShellWorkspaceState!
+    "Save the caller's own chat theme, for every chat and device. It changes nobody else's."
+    saveChatTheme(theme: ChatTheme!): ChatTheme!
   }
 `;

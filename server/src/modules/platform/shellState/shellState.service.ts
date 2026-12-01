@@ -1,4 +1,6 @@
-import { DOCK_EDGES, ShellStateModel, type DockEdge, type IShellState } from './shellState.model';
+import { GraphQLError } from 'graphql';
+import { oneOf } from '@utils/one-of';
+import { CHAT_THEMES, DEFAULT_CHAT_THEME, DOCK_EDGES, ShellStateModel, type ChatTheme, type DockEdge, type IShellState } from './shellState.model';
 
 /**
  * The caller's console chrome arrangement.
@@ -23,6 +25,7 @@ export interface ShellWorkspaceState {
 const MAX_MINIMISED = 20;
 const MAX_ZONE_LENGTH = 64;
 const EDGES = new Set<string>(DOCK_EDGES);
+const isChatTheme = oneOf<ChatTheme>(CHAT_THEMES);
 
 const toState = (doc: Partial<IShellState> | null): ShellWorkspaceState => ({
   agent_edge: doc?.agent_edge ?? 'RIGHT',
@@ -85,5 +88,18 @@ export const shellStateService = {
       { new: true, upsert: true, setDefaultsOnInsert: true }
     ).lean<IShellState>();
     return toState(doc);
+  },
+
+  /** The caller's chat theme; the default for somebody who never picked one. */
+  async chatTheme(userId: string): Promise<ChatTheme> {
+    const doc = await ShellStateModel.findOne({ user_id: userId }).select('chat_theme').lean<Pick<IShellState, 'chat_theme'> | null>();
+    return doc?.chat_theme ?? DEFAULT_CHAT_THEME;
+  },
+
+  /** Keep the caller's chat theme. A picture of one colour is never worth guessing at, so an unknown name is refused. */
+  async saveChatTheme(userId: string, theme: string): Promise<ChatTheme> {
+    if (!isChatTheme(theme)) throw new GraphQLError('That chat theme does not exist.', { extensions: { code: 'BAD_USER_INPUT' } });
+    await ShellStateModel.updateOne({ user_id: userId }, { $set: { chat_theme: theme } }, { upsert: true, setDefaultsOnInsert: true });
+    return theme;
   },
 };

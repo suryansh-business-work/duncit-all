@@ -3,9 +3,12 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import { DuncitIconButton } from '@duncit/buttons';
 import type { Translate } from '@duncit/shell';
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
+import type { WaAccount } from '../../../../../components/wa-shared/waAccounts.gql';
+import { accountColumn } from '../accountColumn';
 import type { GroupRow } from '../browser.gql';
 
 interface RefreshOptions {
+  accounts: readonly WaAccount[];
   /** Reading members needs the linked number. */
   connected: boolean;
   /** The group whose members are being read. */
@@ -34,7 +37,7 @@ const yesNo = (t: Translate, field: 'is_announce' | 'is_admin', headerName: stri
 });
 
 /** The groups table's columns; the field names are the server's own sort and filter keys. */
-export function buildGroupColumns(t: Translate, { connected, busyJid, onRefresh }: RefreshOptions): DuncitColumn<GroupRow>[] {
+export function buildGroupColumns(t: Translate, { accounts, connected, busyJid, onRefresh }: RefreshOptions): DuncitColumn<GroupRow>[] {
   return [
     { field: 'name', headerName: t('crmWaGen.groups.colName'), type: 'text', flex: 1, minWidth: 220, valueGetter: (row) => row.name || EM_DASH },
     {
@@ -44,6 +47,7 @@ export function buildGroupColumns(t: Translate, { connected, busyJid, onRefresh 
       minWidth: 180,
       valueGetter: (row) => row.community_name || EM_DASH,
     },
+    accountColumn<GroupRow>(t, accounts),
     { field: 'members_count', headerName: t('crmWaGen.groups.colMembers'), type: 'number', width: 120 },
     { field: 'visible_members', headerName: t('crmWaGen.groups.colVisible'), type: 'number', width: 150 },
     aiText('ai_city', t('crmWaGen.groups.colCity'), true),

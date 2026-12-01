@@ -35,6 +35,7 @@ export const WA_CONTACTS = gql`
         is_blocked
         is_lead
         is_duncit_user
+        accounts
         extracted_at
         duncit_user {
           user_id
@@ -59,6 +60,7 @@ export const WA_CONTACT = gql`
       number_hidden
       country
       source_account
+      accounts
       groups {
         jid
         name
@@ -104,8 +106,13 @@ export const WA_LEAD_OF_PHONE = gql`
 `;
 
 export const WA_CONTACT_FACETS = gql`
-  query WaContactFacets {
-    waContactFacets {
+  query WaContactFacets($account: String) {
+    waContactFacets(account: $account) {
+      accounts {
+        value
+        label
+        count
+      }
       groups {
         value
         label
@@ -138,6 +145,7 @@ export const WA_GROUPS = gql`
         visible_members
         is_announce
         is_admin
+        accounts
         group_created_at
         synced_at
         ai_city
@@ -160,6 +168,7 @@ export const WA_COMMUNITIES = gql`
         name
         groups_count
         members_count
+        accounts
       }
     }
   }

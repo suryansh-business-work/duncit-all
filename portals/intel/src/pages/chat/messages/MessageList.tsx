@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Paper, Stack, Typography } from '@mui/material';
 import type { IntelMessage } from '@duncit/gql-types';
+import { useChatBubble } from '@duncit/shell';
 import type { LiveTurn } from '../../../components/ChatStream';
 import AssistantMessage from './AssistantMessage';
 import UserMessage from './UserMessage';
@@ -16,6 +17,7 @@ interface Props {
 
 /** The thread, newest at the bottom, following the stream as it grows. */
 export default function MessageList({ messages, live, pendingText, busy, onEdit, onRegenerate }: Readonly<Props>) {
+  const bubble = useChatBubble();
   const end = useRef<HTMLDivElement | null>(null);
   const lastLive = messages.length ? (live[messages.at(-1)?.id ?? '']?.text.length ?? 0) : 0;
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function MessageList({ messages, live, pendingText, busy, onEdit,
       )}
       {pendingText && (
         <Stack sx={{ alignItems: 'flex-end' }}>
-          <Paper sx={{ px: 2, py: 1.25, maxWidth: { xs: '92%', md: '75%' }, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 3, opacity: 0.7 }}>
+          <Paper sx={(theme) => ({ px: 2, py: 1.25, maxWidth: { xs: '92%', md: '75%' }, ...bubble(theme), borderRadius: 3, opacity: 0.7 })}>
             <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
               {pendingText}
             </Typography>

@@ -4,6 +4,7 @@ import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { Lead } from '@/features/leads/useLead';
 import { CrmAppVerifyEmailDocument } from '@/graphql/emailVerification';
+import { CrmAppAiCallSetupDocument } from '@/graphql/call';
 import * as docs from '@/graphql/leadTabs';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
@@ -22,6 +23,8 @@ jest.mock('@react-navigation/native', () => ({
 /** The lead page's hero, stat tiles and overview cards, for every kind (the portal's detail pages). */
 
 const request = gqlRequest as jest.Mock;
+/** Pictures and initials are decorative: hidden from screen readers, so from plain queries too. */
+const HIDDEN = { includeHiddenElements: true };
 const lead: Lead = {
   id: 'v1',
   name: 'Grand Hall',
@@ -55,6 +58,7 @@ const matched = {
   email: 'asha@duncit.com',
   phone: '9800000000',
   matched_on: 'EMAIL',
+  profile_photo: 'https://cdn.duncit.com/asha.jpg',
   platforms_used: ['ANDROID'],
   last_activity_at: null,
 };
@@ -183,6 +187,9 @@ describe('LeadOverviewDetails — venue', () => {
     const box = screen.getByTestId('matched-user-box');
     expect(within(box).getByText('Asha Rao')).toBeOnTheScreen();
     expect(within(box).getByText('asha@duncit.com · 9800000000')).toBeOnTheScreen();
+    expect(within(box).getByTestId('matched-user-photo-image', HIDDEN).props.source).toEqual({
+      uri: 'https://cdn.duncit.com/asha.jpg',
+    });
     expect(within(box).getByTestId('matched-platform-ANDROID-used')).toBeOnTheScreen();
     expect(within(box).getByTestId('matched-platform-IOS-unused')).toBeOnTheScreen();
     expect(screen.getByTestId('matched-user-last-activity')).toHaveTextContent(
@@ -200,6 +207,40 @@ describe('LeadOverviewDetails — venue', () => {
     );
     fireEvent.press(screen.getByTestId('lead-map-link'));
     expect(Linking.openURL).toHaveBeenCalledWith('https://maps.app.goo.gl/hall');
+  });
+
+  it('draws the venue on a map, and opens anything tapped on it outside the app', async () => {
+    serve({ venue });
+    render('VENUE_LEAD');
+    const map = await screen.findByTestId('lead-map');
+    expect(map.props.source.html).toContain(
+      'https://www.google.com/maps?q=12%20MG%20Road%2C%20Koregaon%20Park%2C%20Pune&output=embed',
+    );
+    expect(map.props.accessibilityLabel).toBe('Map of 12 MG Road, Koregaon Park, Pune');
+    const load = (url: string, isTopFrame?: boolean) =>
+      map.props.onShouldStartLoadWithRequest({ url, isTopFrame });
+    expect(load('about:blank')).toBe(true);
+    expect(load(map.props.source.baseUrl)).toBe(true);
+    expect(load('https://www.google.com/maps/embed', false)).toBe(true);
+    expect(Linking.openURL).not.toHaveBeenCalled();
+    expect(load('https://maps.google.com/place/hall')).toBe(false);
+    expect(Linking.openURL).toHaveBeenCalledWith('https://maps.google.com/place/hall');
+  });
+
+  it('shows the matched user’s initials when there is no picture, or it will not load', async () => {
+    serve({ venue });
+    const { unmount } = render('VENUE_LEAD');
+    const photo = await screen.findByTestId('matched-user-photo-image', HIDDEN);
+    act(() => photo.props.onError());
+    expect(screen.getByTestId('matched-user-photo-initials', HIDDEN)).toHaveTextContent('AR');
+    unmount();
+    serve({
+      venue: { ...venue, matched_user: { ...matched, full_name: null, profile_photo: null } },
+    });
+    render('VENUE_LEAD');
+    expect(await screen.findByTestId('matched-user-photo-initials', HIDDEN)).toHaveTextContent(
+      'DU',
+    );
   });
 
   it('opens the Quality Score tab from the ring and checks the matched email again', async () => {
@@ -244,7 +285,11 @@ describe('LeadOverviewDetails — venue', () => {
   it('calls, opens WhatsApp and opens the composer for the primary contact', async () => {
     serve({ venue });
     const bar = renderBar();
+    // Nothing is missing, so nothing is said to be.
+    expect(screen.queryByTestId('lead-actions-missing')).toBeNull();
     fireEvent.press(screen.getByTestId('lead-action-call'));
+    expect(mockNav.navigate).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByTestId('lead-call-options-call'));
     expect(mockNav.navigate).toHaveBeenCalledWith('Call', {
       kind: 'VENUE_LEAD',
       id: 'v1',
@@ -262,6 +307,28 @@ describe('LeadOverviewDetails — venue', () => {
     fireEvent.press(screen.getByTestId('lead-add-reminder'));
     expect(bar.onAddNote).toHaveBeenCalledTimes(1);
     expect(bar.onAddReminder).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers an AI Call beside the call, for the same contact', async () => {
+    serve(
+      { venue },
+      new Map<unknown, Handler>([
+        [
+          CrmAppAiCallSetupDocument,
+          () => ({
+            crmCallPrompts: [{ id: 'p1', name: 'Venue pitch', language: 'auto' }],
+            crmCallFromNumber: '+15550100',
+            crmCallSetup: { missing: [], can_configure: false },
+          }),
+        ],
+      ]),
+    );
+    renderBar();
+    fireEvent.press(screen.getByTestId('lead-action-call'));
+    fireEvent.press(screen.getByTestId('lead-call-options-ai'));
+    expect(await screen.findByText('AI Call · Grand Hall')).toBeOnTheScreen();
+    expect(await screen.findByTestId('ai-call-prompt-p1')).toBeOnTheScreen();
+    expect(mockNav.navigate).not.toHaveBeenCalled();
   });
 
   it('says where to add an address, and turns the actions off without contact details', async () => {
@@ -282,10 +349,19 @@ describe('LeadOverviewDetails — venue', () => {
     );
     expect(screen.queryByTestId('matched-user-box')).toBeNull();
     renderBar({ ...lead, contacts: [] });
+    expect(screen.queryByTestId('lead-map')).toBeNull();
     expect(screen.getByTestId('lead-action-call')).toBeDisabled();
+    // Why, in words over the bar and in each action's own name.
+    expect(screen.getByTestId('lead-actions-missing')).toHaveTextContent(
+      'No phone number on file · No WhatsApp number on file · No email on file',
+    );
+    expect(screen.getByLabelText('Call: No phone number on file')).toBeDisabled();
+    expect(screen.getByLabelText('WhatsApp: No WhatsApp number on file')).toBeDisabled();
+    expect(screen.getByLabelText('Email: No email on file')).toBeDisabled();
     fireEvent.press(screen.getByTestId('lead-action-call'));
     fireEvent.press(screen.getByTestId('lead-action-whatsapp'));
     fireEvent.press(screen.getByTestId('lead-action-email'));
+    expect(screen.queryByTestId('lead-call-options')).toBeNull();
     expect(mockNav.navigate).not.toHaveBeenCalled();
     expect(Linking.openURL).not.toHaveBeenCalled();
     expect(screen.queryByTestId('compose-email')).toBeNull();

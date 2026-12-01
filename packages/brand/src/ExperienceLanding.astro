@@ -1,0 +1,136 @@
+---
+/**
+ * The shell a campaign page (/campaign/<slug>) or an occasion page
+ * (/occasion/<slug>) is drawn into: one built page for every slug. It shows a
+ * skeleton until the server has answered, then the page itself, or words that
+ * say it is not there. Never indexed (the page that renders it passes `noindex`
+ * to its layout).
+ */
+import ExperienceSlot from './ExperienceSlot.astro';
+import { siteT, type SiteTranslate } from './site-i18n';
+
+interface Props {
+  /** Where "go to the home page" leads. */
+  homeUrl?: string;
+  t?: SiteTranslate;
+}
+
+const { homeUrl = '/', t = siteT } = Astro.props;
+---
+
+<div class="wx-shell">
+  <div data-wx-landing-state="loading" class="wx-shell-loading" role="status">
+    <span class="wx-shell-hidden">{t('website.brand.experience.landing.loading')}</span>
+    <div class="wx-shell-bar wx-shell-title" aria-hidden="true"></div>
+    <div class="wx-shell-bar" aria-hidden="true"></div>
+    <div class="wx-shell-bar wx-shell-short" aria-hidden="true"></div>
+    <div class="wx-shell-block" aria-hidden="true"></div>
+  </div>
+  <div data-wx-landing-state="missing" class="wx-shell-message" hidden>
+    <h1>{t('website.brand.experience.landing.missingHeading')}</h1>
+    <p>{t('website.brand.experience.landing.missingText')}</p>
+    <a href={homeUrl}>{t('website.brand.experience.landing.home')}</a>
+  </div>
+  <div data-wx-landing-state="error" class="wx-shell-message" role="alert" hidden>
+    <h1>{t('website.brand.experience.landing.errorHeading')}</h1>
+    <p>{t('website.brand.experience.landing.errorText')}</p>
+    <a href="">{t('website.brand.experience.landing.retry')}</a>
+  </div>
+  <ExperienceSlot name="PAGE" />
+  <noscript>
+    <style is:inline>
+      [data-wx-landing-state='loading'] {
+        display: none;
+      }
+    </style>
+    <div class="wx-shell-message">
+      <p>{t('website.brand.experience.landing.noScript')}</p>
+      <a href={homeUrl}>{t('website.brand.experience.landing.home')}</a>
+    </div>
+  </noscript>
+</div>
+
+<style>
+  /* Plain CSS: this package sits outside every site's Tailwind source scan.
+     Only the tokens are borrowed, and every site declares those. */
+  .wx-shell {
+    min-height: 60vh;
+  }
+  /* The footer stays off screen until what comes before it is there. */
+  .wx-shell:has([data-wx-landing-state='loading']:not([hidden])) {
+    min-height: 100vh;
+  }
+  .wx-shell [hidden] {
+    display: none;
+  }
+  .wx-shell-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .wx-shell-loading,
+  .wx-shell-message {
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+  .wx-shell-bar,
+  .wx-shell-block {
+    margin-bottom: 1rem;
+    height: 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--color-line, rgba(22, 19, 26, 0.08));
+  }
+  .wx-shell-title {
+    height: 3.5rem;
+    max-width: 32rem;
+  }
+  .wx-shell-short {
+    max-width: 20rem;
+  }
+  .wx-shell-block {
+    margin-top: 2rem;
+    height: 18rem;
+  }
+  .wx-shell-message h1 {
+    margin: 0;
+    font-family: var(--font-head, system-ui, sans-serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--color-ink, #16131a);
+  }
+  .wx-shell-message p {
+    margin: 1rem 0 1.5rem;
+    max-width: 40rem;
+    font-size: 1.125rem;
+    color: var(--color-ink-soft, #4b4651);
+  }
+  .wx-shell-message a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    background: var(--color-ink, #16131a);
+    color: var(--color-cream, #faf6f0);
+    font-family: var(--font-head, system-ui, sans-serif);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .wx-shell-message a:focus-visible {
+    outline: 3px solid var(--color-primary, #ff5757);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wx-shell-bar,
+    .wx-shell-block {
+      animation: wx-shell-pulse 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes wx-shell-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+</style>

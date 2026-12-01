@@ -48,6 +48,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     // without a URL, so the web export had no address for it at all.
     MailPreference: 'account/mail-preference',
     Privacy: 'account/privacy',
+    AiUsage: 'account/ai-usage',
     WhatsAppPreference: 'account/whatsapp-preference',
     SmsPreference: 'account/sms-preference',
     VenueHealth: 'venues/:venueId/health',
@@ -108,7 +109,6 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     HostPublish: 'host/publish',
     HostShare: 'host/share',
     HostCategories: 'host/categories',
-    HostOfferPricing: 'host/offer-pricing',
     VenuePods: 'venues/pods',
     VenueChats: 'venues/chats',
     // The venue's food desk, on mWeb's paths.

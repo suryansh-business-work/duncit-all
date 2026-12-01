@@ -216,12 +216,13 @@ describe('ReelSettingsForm', () => {
     expect(await screen.findByTestId('reel-settings-watermark-width')).toBeInTheDocument();
     type('reel-settings-watermark-width', '30');
     pick(container, 'watermark_corner', 'BOTTOM_LEFT');
+    pick(container, 'watermark_animation', 'POP');
     await waitFor(() =>
       expect(onChange).toHaveBeenLastCalledWith({
         settings: {
           aspect: 'SQUARE',
           captions: { style: 'HIGHLIGHT' },
-          brand: { watermark_asset_id: 'logo', watermark_corner: 'BOTTOM_LEFT', watermark_width_pct: 30, primary_color: '#FF5A1F' },
+          brand: { watermark_asset_id: 'logo', watermark_corner: 'BOTTOM_LEFT', watermark_width_pct: 30, primary_color: '#FF5A1F', watermark_animation: 'POP' },
         },
         voiceover_volume: 1,
       })
@@ -256,10 +257,10 @@ describe('ReelSettingsForm', () => {
   });
 
   it('converts a spec to the form and back', () => {
-    const form = settingsToForm(reelSpec({ brand: { watermark_asset_id: 'logo', watermark_corner: 'CENTER', watermark_width_pct: 12.4, primary_color: '#abcdef' } }));
+    const form = settingsToForm(reelSpec({ brand: { watermark_asset_id: 'logo', watermark_corner: 'CENTER', watermark_width_pct: 12.4, primary_color: '#abcdef', watermark_animation: 'NONE' } }));
     expect(form).toMatchObject({ aspect: 'PORTRAIT', caption_style: 'PLAIN', watermark_asset_id: 'logo', watermark_corner: 'CENTER', watermark_width_pct: 12.4, primary_color: '#abcdef', voiceover_volume_pct: 100 });
     expect(formToSettings(form)).toEqual({
-      settings: { aspect: 'PORTRAIT', captions: { style: 'PLAIN' }, brand: { watermark_asset_id: 'logo', watermark_corner: 'CENTER', watermark_width_pct: 12, primary_color: '#ABCDEF' } },
+      settings: { aspect: 'PORTRAIT', captions: { style: 'PLAIN' }, brand: { watermark_asset_id: 'logo', watermark_corner: 'CENTER', watermark_width_pct: 12, primary_color: '#ABCDEF', watermark_animation: 'NONE' } },
       voiceover_volume: 1,
     });
   });

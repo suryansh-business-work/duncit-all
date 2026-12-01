@@ -4,6 +4,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { navigationRef } from '@/navigation/navigationRef';
 import { registerBackgroundSync, runSync } from '@/services/background-sync';
+import { loadDateSettings } from '@/services/date-settings';
 import { useAuthStore } from '@/stores/auth.store';
 import { useFeaturesStore } from '@/stores/features.store';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -16,8 +17,8 @@ export function openPendingPostCall(): void {
 }
 
 /**
- * The app's lifecycle in one place: restore the session and the language on
- * launch; once signed in, schedule the background sync and run a sync (and
+ * The app's lifecycle in one place: restore the session, the date settings and
+ * the language on launch; once signed in, schedule the background sync and run a sync (and
  * look for a just-ended call) every time the app comes to the front.
  */
 export function useAppSession(): void {
@@ -31,6 +32,7 @@ export function useAppSession(): void {
       'crm-app/useAppSession',
       'hydrate',
     );
+    fireAndForget(loadDateSettings(), logs.crmApp, 'crm-app/useAppSession', 'loadDateSettings');
     fireAndForget(
       useAuthStore.getState().bootstrap(),
       logs.crmApp,

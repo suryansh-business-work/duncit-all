@@ -25,7 +25,8 @@ export default function RouteMeta() {
   const { t } = useTranslation();
   const appName = appNameFromDocument();
 
-  const dynamic = DYNAMIC_ROUTES.find((route) => matchPattern(route.pattern, pathname));
+  // A page whose entity is named in the query (Learnings) keeps its own title in the tab.
+  const dynamic = DYNAMIC_ROUTES.find((route) => !route.queryParam && matchPattern(route.pattern, pathname));
   const staticRoute = dynamic
     ? undefined
     : STATIC_ROUTES.find((route) => matchPattern(route.pattern, pathname));

@@ -8,8 +8,11 @@ export const CAMPAIGN_SOCIAL_DOCS: FieldDocs = {
     summary: 'Marketing: Instagram, Facebook, Threads, YouTube, LinkedIn and X: whether posts can go out on each, how many accounts are connected, which figures can be read and what to put right. Read it before planning a social campaign.',
   },
   'QUERY:socialCampaignInsights': {
-    summary: "Marketing: everything known of a social campaign: totals, each post, each day, each tracked link and each account. A figure the network does not give has a gap and a why: report those, never a zero.",
+    summary: "Marketing: everything known of a social campaign: totals, each post, each day, each tracked link and each account. A figure the network does not give has a gap and a why: report those, never a zero. A post with deleted_at was deleted or archived on the network, between last_seen_at and then; no network says who did it, so never name anybody.",
     args: { channel: CHANNEL, id: CAMPAIGN_ID },
+  },
+  'QUERY:socialCampaignDeletedPosts': {
+    summary: 'Marketing: how many posts of social campaigns were deleted on each network since somebody last acknowledged them. Which ones is in marketing_campaigns_table (deleted_posts) and marketing_social_campaign_insights (deleted_at).',
   },
   'MUTATION:saveSocialCampaign': {
     summary: "Marketing: save a campaign of posts on one network. With schedule DRAFT nothing is published; NOW publishes as the brand and LATER books it, so only on a yes. Organic posts only: paid ads are not made here. A marketing editor's posts always wait for approval. A refused NOW or LATER keeps the campaign as a draft: the error names it, and the field to put right.",
@@ -32,5 +35,9 @@ export const CAMPAIGN_SOCIAL_DOCS: FieldDocs = {
       ...scheduleArgs('input.schedule'),
     },
   },
-  'MUTATION:refreshSocialCampaignInsights': { summary: "Marketing: ask the network now about a social campaign's posts, at most once a minute. Nothing is published.", args: { id: CAMPAIGN_ID } },
+  'MUTATION:refreshSocialCampaignInsights': { summary: "Marketing: ask the network now about a social campaign's posts, whether it still has them included, at most once a minute. Nothing is published.", args: { id: CAMPAIGN_ID } },
+  'MUTATION:acknowledgeSocialCampaignDeletions': {
+    summary: 'Marketing: say that the deleted posts of a social campaign have been seen, so they are no longer counted as news. They stay marked as deleted, and nothing changes on the network. Only once the user has been told which posts are gone.',
+    args: { id: CAMPAIGN_ID },
+  },
 };

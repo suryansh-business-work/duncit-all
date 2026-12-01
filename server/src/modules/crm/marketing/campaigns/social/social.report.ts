@@ -89,6 +89,9 @@ const postsView = (doc: SocialCampaignDoc, names: ReadonlyMap<string, string>) =
     permalink: post.permalink,
     published_at: post.published_at.toISOString(),
     read_at: iso(post.read_at),
+    last_seen_at: iso(post.seen_at),
+    deleted_at: iso(post.gone_at),
+    deletion_acknowledged_at: iso(post.acknowledged_at),
     engagement_rate: engagementRate(post.figures),
     figures: figuresView(doc.channel, 'post', post, [post]),
   }));

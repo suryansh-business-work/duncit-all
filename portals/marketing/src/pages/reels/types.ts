@@ -65,17 +65,47 @@ export interface ReelBrand {
   watermark_width_pct: number;
   /** A hex colour the captions and pills pick up; empty for none. */
   primary_color: string;
+  watermark_animation: ReelLogoAnimation;
+}
+
+/** How a logo arrives on screen. */
+export type ReelLogoAnimation = 'NONE' | 'FADE' | 'POP' | 'SLIDE';
+
+/** A name strip over the footage, timed from the start of the reel. */
+export interface ReelLowerThird {
+  id: string;
+  title: string;
+  subtitle: string;
+  side: 'LEFT' | 'RIGHT';
+  start_ms: number;
+  duration_ms: number;
+}
+
+/** The closing card, after the last scene. */
+export interface ReelEndCard {
+  headline: string;
+  button_label: string;
+  link_text: string;
+  duration_ms: number;
+  background: string;
+  color: string;
+  /** An IMAGE asset; empty for none. */
+  logo_asset_id: string;
+  logo_animation: ReelLogoAnimation;
 }
 
 export interface ReelCaptions {
   style: ReelCaptionStyle;
 }
 
-export interface ReelSpec extends GeneratedReelSpec {
+export interface ReelSpec extends Omit<GeneratedReelSpec, 'lower_thirds' | 'end_card' | 'brand'> {
   aspect: ReelAspect;
   voiceover: ReelVoiceover | null;
   brand: ReelBrand;
   captions: ReelCaptions;
+  lower_thirds: ReelLowerThird[];
+  /** Null for a reel that ends on its last scene. */
+  end_card: ReelEndCard | null;
 }
 
 /** The caption a reel is posted with on one network. */

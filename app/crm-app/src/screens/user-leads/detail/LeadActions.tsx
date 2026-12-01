@@ -5,6 +5,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
+import { announceLeadDeleted } from '@/features/wa-leads/leadEvents';
 import type { LeadDetail } from '@/features/wa-leads/leadRules';
 import { useWaAction } from '@/features/wa/useWaAction';
 import { CrmAppDeleteUserLeadDocument } from '@/graphql/userLeads';
@@ -29,6 +30,7 @@ export function LeadActions({ lead, onEdit, onDeleted }: Readonly<Props>) {
     run('delete', async () => {
       await gqlRequest(CrmAppDeleteUserLeadDocument, { id: lead.id });
       setConfirming(false);
+      announceLeadDeleted();
       onDeleted();
     });
   return (

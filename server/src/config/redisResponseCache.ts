@@ -133,7 +133,7 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // within the TTL of its start time.
   'activeAds',
   // Asked on every page load of every website. Argument-keyed (site), no auth,
-  // no ctx, returns a bare string; a Tech → Google Analytics edit reaches the
+  // no ctx, returns a bare string; an Analytics → Google Analytics edit reaches the
   // websites within the TTL.
   'googleAnalyticsTag',
   // A venue's food rating on its menu and every dish page. Argument-keyed

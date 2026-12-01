@@ -412,6 +412,26 @@ If you need a colour in a portal, take it from `tokens` or from the MUI theme â€
 in a `sx` prop is the drift starting over. If the value genuinely does not exist yet, add it to
 `tokens` so every surface gets it.
 
+## Chat themes
+
+A person picks how their own messages look in a console's chats (Marketing's Direct Messages,
+Duncit Intel). The server keeps the NAME (`chatTheme` / `saveChatTheme`, one per person); this
+package says what each name looks like: `CHAT_THEMES`, `DEFAULT_CHAT_THEME` (`SOFT`) and
+`chatBubbleColors(theme, chatTheme)`, which returns a bubble's `bgcolor` and `color` from the MUI
+theme it is given. Every theme but `BRAND` is a palette colour washed into the card under the page's
+own ink, so the words clear 4.5:1 in light and dark. The list mirrors the server's
+(`shellState.model.ts`): a new theme goes in both, in the `ChatTheme` enum and in
+`shell.chatTheme.*`.
+
+```tsx
+import { chatBubbleColors } from '@duncit/theme';
+
+<Paper sx={(theme) => ({ ...chatBubbleColors(theme, 'BLUE') })} />
+```
+
+A console uses `@duncit/shell`'s `useChatTheme`, `ChatThemeButton`, `ChatThemeContext` and
+`useChatBubble` rather than calling it directly.
+
 ## Scope: consoles only
 
 This is the **console** design system. mWeb and the public Astro websites are deliberately not

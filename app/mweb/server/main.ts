@@ -33,18 +33,29 @@ function requestOrigin(req: IncomingMessage): string {
   return `${proto}://${host}`;
 }
 
+/** Only there so a path can be parsed as a URL; nothing is ever sent to it. */
+const PARSE_BASE = 'https://internal';
+
 function safePathname(rawUrl: string): string {
   try {
-    const url = new URL(rawUrl, 'http://internal');
+    const url = new URL(rawUrl, PARSE_BASE);
     return decodeURIComponent(url.pathname) || '/';
   } catch {
     return '/';
   }
 }
 
-async function pageMeta(path: string): Promise<PageMeta> {
+function safeQuery(rawUrl: string): URLSearchParams {
   try {
-    return await resolvePageMeta(path);
+    return new URL(rawUrl, PARSE_BASE).searchParams;
+  } catch {
+    return new URLSearchParams();
+  }
+}
+
+async function pageMeta(path: string, query: URLSearchParams): Promise<PageMeta> {
+  try {
+    return await resolvePageMeta(path, query);
   } catch {
     // Meta resolution must never block the page; the fallback card is the
     // bundle-translated default with no branding fetch behind it.
@@ -67,7 +78,7 @@ async function pageMeta(path: string): Promise<PageMeta> {
 }
 
 async function servePage(req: IncomingMessage, res: ServerResponse, path: string): Promise<void> {
-  const meta = await pageMeta(path);
+  const meta = await pageMeta(path, safeQuery(req.url ?? '/'));
   const block = buildMetaBlock(meta, requestOrigin(req), path);
   const html = injectRootText(injectMetaBlock(INDEX_HTML, block), meta);
   const gzip = acceptsGzip(req);

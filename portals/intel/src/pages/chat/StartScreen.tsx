@@ -2,6 +2,7 @@ import { Box, Chip, Grid, Skeleton, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { useBootstrap } from '../../components/IntelBootstrap';
 import { ENV_LABEL_KEYS } from '../../components/sources';
+import { useSyncProgress } from '../../lib/useSyncProgress';
 import SourceCard from './SourceCard';
 
 /** Both section headings look the same: small, muted, upper case. */
@@ -19,7 +20,8 @@ interface Props {
 /** Before the first message: brand, the question, every source's live state and a few suggestions. */
 export default function StartScreen({ environment, onPrompt }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { data, loading } = useBootstrap();
+  const { data, loading, refetch } = useBootstrap();
+  const progress = useSyncProgress(refetch);
   return (
     <Stack spacing={3} sx={{ py: { xs: 2, md: 4 }, maxWidth: 1040, mx: 'auto', width: '100%' }}>
       <Box sx={{ textAlign: 'center' }}>
@@ -51,7 +53,7 @@ export default function StartScreen({ environment, onPrompt }: Readonly<Props>) 
               ))
             : (data?.sources ?? []).map((card) => (
                 <Grid key={card.source} size={CARD_SIZE}>
-                  <SourceCard card={card} />
+                  <SourceCard card={card} runs={progress.runs.filter((r) => r.kind === card.source)} />
                 </Grid>
               ))}
         </Grid>

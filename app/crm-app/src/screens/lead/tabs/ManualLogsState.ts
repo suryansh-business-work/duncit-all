@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { crmLogPeopleIds } from '@duncit/utils';
 
+import { htmlToText } from '@/components/rich-text';
 import {
   CrmAppAddManualLogDocument,
   CrmAppDeleteManualLogDocument,
@@ -13,7 +14,6 @@ import { LEAD_QUERY_FIELD, type LeadKind } from '@/features/leads/leadKinds';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
-import { manualLogHtml, type LogMention } from './ManualLogsHtml';
 import { kindVars } from './parts/tabTypes';
 
 type LogsResult = ResultOf<typeof CrmAppLeadLogsDocument>;
@@ -22,8 +22,8 @@ export type StaffUser = ResultOf<typeof CrmAppUsersByIdsDocument>['crmUsersByIds
 
 export interface LogContent {
   summary: string;
+  /** The log as HTML, saved as it is. */
   body: string;
-  mentions: readonly LogMention[];
 }
 
 /**
@@ -55,10 +55,10 @@ export function useManualLogs(kind: LeadKind, id: string, onChanged: () => void)
   const [deleting, setDeleting] = useState(false);
 
   const target = { entity_type: kind, entity_id: id };
-  const content = ({ summary, body, mentions }: LogContent) => ({
+  const content = ({ summary, body }: LogContent) => ({
     summary: summary.trim(),
-    body_html: manualLogHtml(body, mentions),
-    body_text: body.trim(),
+    body_html: body,
+    body_text: htmlToText(body),
   });
   const after = async () => {
     await query.refetch();

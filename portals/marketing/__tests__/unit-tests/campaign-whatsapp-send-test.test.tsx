@@ -144,6 +144,22 @@ describe('who a test goes to', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('can see it as somebody with no name gets it, where it has a fallback for them', async () => {
+    const sent = vi.fn();
+    const named = { ...message, template_params: ['Hi {{first_name|there}}'] };
+    renderCampaigns(<SendTestDialog message={named} onClose={onClose} />, { mocks: [ratesMock(), estimateMock(one()), sendTestMock(true, { onRequest: sent })] });
+    const asUnnamed = screen.getByRole('switch', { name: 'Send it as somebody with no name gets it' });
+    expect(asUnnamed).not.toBeChecked();
+    fireEvent.click(asUnnamed);
+    press('Send test');
+    await waitFor(() => expect(sent).toHaveBeenCalledWith({ input: { ...named, to: { name: 'Asha Rao', extension: '91', number: '9876500001' }, as_unnamed: true } }), SLOW);
+  });
+
+  it('is offered no such look at a message that has none', () => {
+    renderDialog(estimateMock(one()));
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+  });
+
   it('hears what the server says when it refuses, and can be tried again or left', async () => {
     renderDialog(estimateMock(one()), sendTestMock(true, { failWith: 'Meta has not approved its template. It is PENDING.' }));
     press('Send test');

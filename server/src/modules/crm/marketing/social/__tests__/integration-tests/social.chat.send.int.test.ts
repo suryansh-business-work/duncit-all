@@ -22,6 +22,7 @@ jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn(async () =>
 
 import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
+import { UserModel } from '@modules/access/user/user.model';
 import { ShortLinkModel } from '../../../shortLink.model';
 import { ShortLinkClickModel } from '../../../shortLinkClick.model';
 import { shortLinkClickService } from '../../../shortLinkClick.service';
@@ -221,6 +222,74 @@ describe('link insights', () => {
     const id = await chat((await account())._id);
     const inbound = await SocialMessageModel.create({ conversation_id: id, account_id: 'a', direction: 'IN', text: 'hi', sent_at: new Date(), status: 'RECEIVED' });
     await expect(socialChatResolvers.Query.socialChatLinkInsights(undefined, { message_id: String(inbound._id) }, manager)).resolves.toEqual([]);
+  });
+});
+
+describe('link clicks', () => {
+  async function sentLink() {
+    const id = await chat((await account())._id);
+    await sendChatMessage(id, { text: 'https://duncit.com/pods' }, { user: USER });
+    const [message] = await stored(id);
+    return { messageId: String(message._id), linkId: message.links[0].short_link_id };
+  }
+  const click = (linkId: string, clickId: string, minute: number, over: Record<string, unknown> = {}) =>
+    ShortLinkClickModel.create({
+      click_id: clickId,
+      code: 'abc',
+      short_link_id: linkId,
+      clicked_at: new Date(Date.UTC(2026, 10, 29, 10, minute)),
+      platform: 'Instagram',
+      device_type: 'MOBILE',
+      os: 'Android',
+      browser: 'Chrome',
+      ...over,
+    });
+  const ask = (messageId: string, linkId: string, query?: Record<string, unknown>, ctx = editor) =>
+    socialChatResolvers.Query.socialChatLinkClicks(undefined, { message_id: messageId, link_id: linkId, query }, ctx);
+
+  it('say who opened the link, when and how many times, newest first, and name nobody who did not allow it', async () => {
+    const { messageId, linkId } = await sentLink();
+    const asha = await UserModel.create({ auth: { email: 'asha.clicks@x.com' }, profile: { first_name: 'Asha', last_name: 'K' }, metadata: { status: 'ACTIVE', role_keys: ['USER'] } });
+    const gone = new Types.ObjectId();
+    await click(linkId, 'c1', 1, { ip_hash: 'h1' });
+    await click(linkId, 'c2', 2, { ip_hash: 'h1', user_id: asha._id });
+    await click(linkId, 'c3', 3, { ip_hash: 'h1' });
+    await click(linkId, 'c4', 4, { consent_signal: 'NO_CONSENT' });
+    await click(linkId, 'c5', 5, { user_id: gone });
+    await click(new Types.ObjectId().toHexString(), 'other', 6, { ip_hash: 'h1' });
+
+    const page = await ask(messageId, linkId);
+    expect(page.total).toBe(5);
+    expect(page.rows.map((row) => [row.click_id, row.visitor_name, row.visitor_no, row.visitor_clicks])).toEqual([
+      ['c5', null, 3, 1],
+      ['c4', null, null, null],
+      ['c3', null, 1, 2],
+      ['c2', 'Asha K', 2, 1],
+      ['c1', null, 1, 2],
+    ]);
+    expect(page.rows[0]).toMatchObject({ clicked_at: '2026-11-29T10:05:00.000Z', platform: 'Instagram', device_type: 'MOBILE' });
+    // A member's name is all that leaves: no email, no address hash.
+    expect(JSON.stringify(page)).not.toMatch(/asha\.clicks|ip_hash|h1/);
+  });
+
+  it('count a visitor over every click, not only the page shown', async () => {
+    const { messageId, linkId } = await sentLink();
+    await Promise.all(['c1', 'c2', 'c3'].map((clickId, index) => click(linkId, clickId, index, { ip_hash: 'h1' })));
+    const page = await ask(messageId, linkId, { page: 2, page_size: 1 });
+    expect(page).toMatchObject({ total: 3, page: 2, page_size: 1, rows: [{ click_id: 'c2', visitor_no: 1, visitor_clicks: 3 }] });
+  });
+
+  it('are none for a link nobody opened', async () => {
+    const { messageId, linkId } = await sentLink();
+    await expect(ask(messageId, linkId)).resolves.toMatchObject({ rows: [], total: 0 });
+  });
+
+  it('are refused for a link the message does not carry, an unknown message, and a person outside Marketing', async () => {
+    const { messageId, linkId } = await sentLink();
+    await expect(ask(messageId, new Types.ObjectId().toHexString())).rejects.toEqual(refusal('NOT_FOUND'));
+    await expect(ask('nope', linkId)).rejects.toEqual(refusal('NOT_FOUND'));
+    await expect(ask(new Types.ObjectId().toHexString(), linkId)).rejects.toEqual(refusal('NOT_FOUND'));
+    expect(() => ask(messageId, linkId, undefined, makeContext({ roles: ['USER'] }))).toThrow();
   });
 });
 

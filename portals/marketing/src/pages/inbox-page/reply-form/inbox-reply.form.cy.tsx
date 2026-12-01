@@ -39,6 +39,21 @@ describe('InboxReplyForm', () => {
     expect(onSend).not.toHaveBeenCalled();
   });
 
+  it('asks for what a draft left blank before it reaches the box, and sends brackets only when they are meant', async () => {
+    const onSend = vi.fn(async () => true);
+    const onSuggest = vi.fn(async () => 'On [day]!');
+    renderWithProviders(<InboxReplyForm max={50} blockedReason={null} busy={false} suggesting={false} onSuggest={onSuggest} onSend={onSend} />);
+    fireEvent.click(screen.getByTestId('inbox-suggest'));
+    fireEvent.change(await screen.findByRole('textbox', { name: /day/ }), { target: { value: 'Sunday' } });
+    fireEvent.click(screen.getByTestId('blanks-submit'));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Reply' })).toHaveValue('On Sunday!'));
+    expect(onSend).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Reply' }), { target: { value: '[Duncit] Hi' } });
+    fireEvent.click(screen.getByTestId('inbox-send'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Send as written' }));
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith('[Duncit] Hi', true));
+  });
+
   it('sends the trimmed reply', async () => {
     const onSend = renderForm();
     fireEvent.change(screen.getByRole('textbox', { name: 'Reply' }), { target: { value: ' ok ' } });

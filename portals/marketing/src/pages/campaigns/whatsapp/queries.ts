@@ -23,6 +23,8 @@ export interface WhatsappCampaignContent {
   template_name: string;
   template_category: string;
   template_params: string[];
+  /** People with no name on record get it too. */
+  include_unnamed: boolean;
   media: WhatsappMedia | null;
   buttons: WhatsappCampaignButton[];
   /** What one message costs, frozen when it launched. */
@@ -60,6 +62,7 @@ export interface WhatsappCampaignInput extends WhatsappMessageInput {
   description: string;
   audience: CampaignAudienceInput;
   repeat_every_days: number;
+  include_unnamed: boolean;
   ignore_quiet: boolean;
   schedule: CampaignScheduleInput;
 }
@@ -70,11 +73,13 @@ export interface WhatsappWallet {
   configured: boolean;
   balance: number;
   currency: string;
-  /** Meta's messaging limit for the number, e.g. TIER_1K. */
+  /** Meta's messaging limit of the business portfolio, as it was told, e.g. TIER_2K. */
   tier: string;
-  /** How many people it may write to in a day; null when there is no limit or none is known. */
+  /** Unique recipients per rolling 24h, shared across the business portfolio; null unless the state is LIMITED. */
   daily_limit: number | null;
-  /** GREEN, YELLOW or RED. */
+  /** LIMITED, UNLIMITED, NOT_SET or UNKNOWN. */
+  daily_limit_state: string;
+  /** GREEN, YELLOW, RED or UNKNOWN. */
   quality: string;
   status: string;
   plan: string;
@@ -148,6 +153,7 @@ const WALLET_FIELDS = gql`
     currency
     tier
     daily_limit
+    daily_limit_state
     quality
     status
     plan
@@ -194,6 +200,7 @@ export const WHATSAPP_CAMPAIGN = gql`
         template_name
         template_category
         template_params
+        include_unnamed
         media {
           url
           filename
@@ -215,6 +222,8 @@ export const WHATSAPP_CAMPAIGN = gql`
           kind
           list_id
           exclude_list_ids
+          removed
+          forced
         }
         people
         numbers {

@@ -5,6 +5,7 @@ import { DuncitIconButton } from '@duncit/buttons';
 import { actionsColumn, dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import { modeLabel, modeOptions } from '../audiences-page/mode';
 import { leadTypeLabel } from '../crm-audience-page/labels';
+import MappedCell from '../found-contacts/MappedCell';
 import type { AudienceListRow } from './helpers';
 import { useTranslation } from '@duncit/app-settings';
 
@@ -116,6 +117,17 @@ export function getAudienceListColumns({
       width: 120,
       cellRenderer: renderMembers,
       valueGetter: (row) => row.member_count,
+    },
+    {
+      // Counted per list from what the mapping keeps of it — no path to order or match on.
+      field: 'contact_map',
+      headerName: t('marketing.foundContacts.listColumn'),
+      type: 'number',
+      sortable: false,
+      filterable: false,
+      minWidth: 170,
+      cellRenderer: (row) => <MappedCell map={row.contact_map} />,
+      valueGetter: (row) => row.contact_map?.people ?? 0,
     },
     {
       field: 'mode',

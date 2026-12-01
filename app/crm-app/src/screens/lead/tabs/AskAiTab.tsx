@@ -8,6 +8,7 @@ import { useAskAiActions } from './AskAiActions';
 import { AskAiComposer } from './AskAiComposer';
 import { AskAiContextPanel } from './AskAiContextPanel';
 import { AskAiEmailSheet } from './AskAiEmailSheet';
+import { useLeadTemplateValues } from './AskAiLeadValues';
 import { AskAiMessages } from './AskAiMessages';
 import { AskAiReminderSheet } from './AskAiReminderSheet';
 import { useAskAiThread } from './AskAiState';
@@ -24,9 +25,10 @@ const SCOPE = 'crm-app/AskAiTab';
  * dismiss. Every lead kind has it. Laid out as a phone chat: only the
  * conversation scrolls, the question box stays at the bottom with the keyboard.
  */
-export function AskAiTab({ kind, id, lead, onChanged }: Readonly<LeadTabProps>) {
+export function AskAiTab({ kind, id, lead, leadValues, onChanged }: Readonly<LeadTabProps>) {
   const { t } = useTranslation();
   const thread = useAskAiThread(kind, id);
+  const templateValues = useLeadTemplateValues({ kind, id, lead, leadValues });
   const actions = useAskAiActions({
     kind,
     id,
@@ -103,7 +105,8 @@ export function AskAiTab({ kind, id, lead, onChanged }: Readonly<LeadTabProps>) 
         id={id}
         leadName={lead.name}
         leadEmail={leadEmail}
-        draft={actions.emailFor?.action ?? null}
+        leadValues={templateValues}
+        proposal={actions.emailFor}
         onClose={actions.closeEmail}
         onResult={(message, ok) => run(actions.emailResult(message, ok), 'emailResult')}
       />

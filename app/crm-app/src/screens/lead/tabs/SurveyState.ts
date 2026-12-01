@@ -13,6 +13,7 @@ import {
 } from '@/graphql/leadTabsB';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
+import { copyText } from '@/services/clipboard';
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
 import type { SurveyKind } from './TabsBTypes';
@@ -24,8 +25,15 @@ export type LeadSurveyEntry = Result['entries'][number];
 /** The public fill page for a share token, on the CRM portal's host (the same link the portal copies). */
 export const surveyLinkUrl = (token: string) => crmSurveyLinkUrl(config.portalUrl, token);
 
-/** Open the phone's share sheet with a survey's public link (copy is one of its choices). */
+/** Open the phone's share sheet with a survey's public link. */
 export const shareSurveyLink = (token: string) => Share.share({ message: surveyLinkUrl(token) });
+
+/** Copy a survey's public link; when the phone refuses, its share sheet opens instead. True once copied. */
+export async function copySurveyLink(token: string): Promise<boolean> {
+  if (await copyText(surveyLinkUrl(token))) return true;
+  await shareSurveyLink(token);
+  return false;
+}
 
 /**
  * One lead's survey: the survey matched to its category (or the one picked
@@ -96,8 +104,8 @@ export function useLeadSurvey(kind: SurveyKind, id: string) {
           answers,
         }),
       ),
-    /** Generate a share link (logged as a LINK entry), then offer it straight away. */
-    generateLink: async () => {
+    /** Generate a share link (logged as a LINK entry) and copy it; true once it is on the clipboard. */
+    generateLink: async (): Promise<boolean> => {
       const link = { token: '' };
       const ok = await run(async () => {
         const res = await gqlRequest(CrmAppGenerateSurveyLinkDocument, {
@@ -107,7 +115,7 @@ export function useLeadSurvey(kind: SurveyKind, id: string) {
         });
         link.token = res.generateLeadSurveyLink.token ?? '';
       });
-      if (ok && link.token) await shareSurveyLink(link.token);
+      return ok && link.token !== '' && copySurveyLink(link.token);
     },
     revoke: (entryId: string) =>
       run(() => gqlRequest(CrmAppRevokeSurveyLinkDocument, { entry_id: entryId })),

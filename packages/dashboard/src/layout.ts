@@ -1,3 +1,9 @@
+import {
+  compareDashboardSlots,
+  normaliseDashboardSlot,
+  resolveDashboardLayout,
+  swapDashboardSlots,
+} from '@duncit/utils';
 import type { DashboardLayoutItem, DashboardPosition, DashboardWidget } from './types';
 
 /** The grid is twelve columns wide at every breakpoint above the phone one. */
@@ -18,30 +24,19 @@ export const BREAKPOINTS: ReadonlyArray<{ w: number; c: number }> = [
   { w: 900, c: 6 },
 ];
 
-const clampInt = (value: number, min: number, max: number): number => {
-  if (!Number.isFinite(value)) return min;
-  return Math.min(Math.max(Math.round(value), min), max);
-};
+/*
+  Where a widget sits and the order widgets read in are @duncit/utils
+  (dashboard-layout), shared with the Duncit CRM app's Dashboard.
+*/
 
 /** Force a position inside the grid: at least one cell, never past column 12. */
 export function normalisePosition(pos: DashboardPosition): DashboardPosition {
-  const w = clampInt(pos.w, 1, GRID_COLUMNS);
-  return {
-    w,
-    h: Math.max(1, clampInt(pos.h, 1, Number.MAX_SAFE_INTEGER)),
-    x: clampInt(pos.x, 0, GRID_COLUMNS - w),
-    y: Math.max(0, clampInt(pos.y, 0, Number.MAX_SAFE_INTEGER)),
-  };
+  return normaliseDashboardSlot(pos);
 }
 
 /** Every widget in its declared slot — what Reset restores. */
 export function defaultLayout(widgets: readonly DashboardWidget[]): DashboardLayoutItem[] {
   return widgets.map((widget) => ({ id: widget.id, ...normalisePosition(widget.defaultLayout) }));
-}
-
-/** The first free row under everything placed so far. */
-function bottomOf(items: readonly DashboardLayoutItem[]): number {
-  return items.reduce((lowest, item) => Math.max(lowest, item.y + item.h), 0);
 }
 
 /**
@@ -58,29 +53,7 @@ export function resolveLayout(
   widgets: readonly DashboardWidget[],
   saved: readonly DashboardLayoutItem[] | null | undefined
 ): DashboardLayoutItem[] {
-  if (!saved?.length) return defaultLayout(widgets);
-
-  const savedById = new Map(saved.map((item) => [item.id, item]));
-  const placed: DashboardLayoutItem[] = [];
-  const missing: DashboardWidget[] = [];
-
-  for (const widget of widgets) {
-    const stored = savedById.get(widget.id);
-    if (stored) {
-      placed.push({ id: widget.id, ...normalisePosition(stored) });
-    } else {
-      missing.push(widget);
-    }
-  }
-
-  let nextRow = bottomOf(placed);
-  for (const widget of missing) {
-    const size = normalisePosition(widget.defaultLayout);
-    placed.push({ id: widget.id, x: size.x, y: nextRow, w: size.w, h: size.h });
-    nextRow += size.h;
-  }
-
-  return placed;
+  return resolveDashboardLayout(defaultLayout(widgets), saved);
 }
 
 /** A GridStack node, as far as this package needs to read one. */
@@ -158,9 +131,6 @@ export function minWidthFor(minW: number, column: number): number {
   return Math.min(column, Math.max(1, Math.ceil((minW * column) / GRID_COLUMNS)));
 }
 
-/** Top to bottom, then left to right — the order a sighted reader meets the widgets. */
-const byReadingOrder = (a: DashboardPosition, b: DashboardPosition): number => a.y - b.y || a.x - b.x;
-
 /**
  * A twelve-column layout re-flowed for a grid `column` columns wide, in the
  * order it reads on a wide screen. Returned in that reading order, each input
@@ -177,7 +147,7 @@ export function reflowLayout<T extends DashboardPosition>(
   items: readonly T[],
   column: number
 ): Array<{ item: T; slot: DashboardPosition }> {
-  const ordered = [...items].sort(byReadingOrder);
+  const ordered = [...items].sort(compareDashboardSlots);
   if (column >= GRID_COLUMNS) {
     return ordered.map((item) => ({ item, slot: { x: item.x, y: item.y, w: item.w, h: item.h } }));
   }
@@ -199,28 +169,6 @@ export function reflowLayout<T extends DashboardPosition>(
   });
 }
 
-/** The widget trades places with its neighbour in reading order, each keeping its own size. */
-function swapWithNeighbour(
-  items: readonly DashboardLayoutItem[],
-  id: string,
-  step: 1 | -1
-): DashboardLayoutItem[] {
-  const ordered = [...items].sort(byReadingOrder);
-  const index = ordered.findIndex((item) => item.id === id);
-  const target = ordered[index];
-  const neighbour = ordered[index + step];
-  if (!target || !neighbour) return [...items];
-  const moveTo = (item: DashboardLayoutItem, to: DashboardLayoutItem): DashboardLayoutItem => ({
-    id: item.id,
-    ...normalisePosition({ x: to.x, y: to.y, w: item.w, h: item.h }),
-  });
-  return items.map((item) => {
-    if (item.id === target.id) return moveTo(item, neighbour);
-    if (item.id === neighbour.id) return moveTo(item, target);
-    return item;
-  });
-}
-
 /** One cell of growth per resize move; the minimum clamps the shrinking ones. */
 const RESIZE_STEP: Readonly<Record<Exclude<ArrangeAction, 'earlier' | 'later'>, { w: number; h: number }>> = {
   wider: { w: 1, h: 0 },
@@ -239,8 +187,8 @@ export function arrangeLayout(
   action: ArrangeAction,
   min: { w: number; h: number }
 ): DashboardLayoutItem[] {
-  if (action === 'earlier') return swapWithNeighbour(items, id, -1);
-  if (action === 'later') return swapWithNeighbour(items, id, 1);
+  if (action === 'earlier') return swapDashboardSlots(items, id, -1);
+  if (action === 'later') return swapDashboardSlots(items, id, 1);
   const step = RESIZE_STEP[action];
   return items.map((item) => {
     if (item.id !== id) return item;

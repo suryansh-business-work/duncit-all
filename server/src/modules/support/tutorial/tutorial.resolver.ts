@@ -6,6 +6,11 @@ import type { IdLike } from '@utils/request-cache';
 import { loadPublicUser } from '@modules/access/user/user.loaders';
 import { tutorialService } from './tutorial.service';
 import { tutorialEngagementService, type TutorialFeedArgs } from './tutorialEngagement.service';
+import { tutorialInsightsService, type TutorialInsightsArgs } from './tutorialInsights.service';
+import { tutorialReactionService } from './tutorialReaction.service';
+import { tutorialSettingsService } from './tutorialSettings.service';
+import { tutorialSettingsInputSchema } from './tutorialSettings.validator';
+import type { TutorialStatus } from './tutorial.model';
 import { tutorialInputSchema, tutorialTopicInputSchema } from './tutorial.validator';
 
 // Tutorials are authored in the Support portal by the same seats that write
@@ -39,6 +44,18 @@ export const tutorialResolvers = {
       requireRole(ctx, TUTORIAL_RW);
       return tutorialService.topicsTable(args.query);
     },
+    tutorialOptions: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireAuth(ctx);
+      return tutorialSettingsService.get();
+    },
+    tutorialSettings: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, TUTORIAL_RW);
+      return tutorialSettingsService.get();
+    },
+    tutorialInsights: (_p: unknown, args: TutorialInsightsArgs, ctx: GraphQLContext) => {
+      requireRole(ctx, TUTORIAL_RW);
+      return tutorialInsightsService.report(args);
+    },
     tutorialStats: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, TUTORIAL_RW);
       return tutorialService.stats();
@@ -52,6 +69,18 @@ export const tutorialResolvers = {
     updateTutorial: async (_p: unknown, args: { tutorial_id: string; input: unknown }, ctx: GraphQLContext) => {
       requireRole(ctx, TUTORIAL_RW);
       return tutorialService.update(args.tutorial_id, await validate(tutorialInputSchema, args.input));
+    },
+    setTutorialStatus: (
+      _p: unknown,
+      args: { tutorial_id: string; status: TutorialStatus },
+      ctx: GraphQLContext
+    ) => {
+      requireRole(ctx, TUTORIAL_RW);
+      return tutorialService.setStatus(args.tutorial_id, args.status);
+    },
+    updateTutorialSettings: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
+      const actor = requireRole(ctx, TUTORIAL_RW);
+      return tutorialSettingsService.update(await validate(tutorialSettingsInputSchema, args.input), actor.id);
     },
     deleteTutorial: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, TUTORIAL_RW);
@@ -75,7 +104,20 @@ export const tutorialResolvers = {
       tutorialEngagementService.addComment(requireAuth(ctx).id, args.tutorial_id, args.text),
     deleteMyTutorialComment: (_p: unknown, args: { comment_id: string }, ctx: GraphQLContext) =>
       tutorialEngagementService.deleteMyComment(requireAuth(ctx).id, args.comment_id),
-    markTutorialWatched: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
-      tutorialEngagementService.markWatched(requireAuth(ctx).id, args.tutorial_id),
+    markTutorialWatched: (
+      _p: unknown,
+      args: { tutorial_id: string; manual?: boolean | null },
+      ctx: GraphQLContext
+    ) => tutorialEngagementService.markWatched(requireAuth(ctx).id, args.tutorial_id, args.manual === true),
+    toggleTutorialSave: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
+      tutorialReactionService.toggleSave(requireAuth(ctx).id, args.tutorial_id),
+    rateTutorial: (_p: unknown, args: { tutorial_id: string; helpful?: boolean | null }, ctx: GraphQLContext) =>
+      tutorialReactionService.rate(requireAuth(ctx).id, args.tutorial_id, args.helpful ?? null),
+    recordTutorialPlay: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
+      tutorialReactionService.recordPlay(requireAuth(ctx).id, args.tutorial_id),
+    recordTutorialShare: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
+      tutorialReactionService.recordShare(requireAuth(ctx).id, args.tutorial_id),
+    downloadTutorial: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
+      tutorialReactionService.download(requireAuth(ctx).id, args.tutorial_id),
   },
 };

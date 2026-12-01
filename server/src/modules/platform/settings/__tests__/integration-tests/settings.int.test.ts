@@ -420,6 +420,18 @@ describe('settingsService integration', () => {
     expect(cfg.apple_bundle_id).toBe('com.duncit.mobile');
   });
 
+  it('names the CRM demo server without its trailing slash, and nothing when there is none', async () => {
+    expect((await settingsService.getPublicClientConfig()).crm_demo_server_url).toBe('');
+    await EnvEntryModel.create({
+      name: 'asc',
+      category: 'APP_STORE_CONNECT',
+      is_active: true,
+      is_default: true,
+      config: { crm_demo_server_url: ' https://review.server.duncit.com/ ' },
+    });
+    expect((await settingsService.getPublicClientConfig()).crm_demo_server_url).toBe('https://review.server.duncit.com');
+  });
+
   it('exposes the App Links fingerprints and the Remotion licence, trimmed, and blanks when unset', async () => {
     const empty = await settingsService.getPublicClientConfig();
     expect(empty.android_app_links_sha256).toBe('');

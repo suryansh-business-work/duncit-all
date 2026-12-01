@@ -3,6 +3,7 @@ import { GraphQLError, type GraphQLFormattedError } from 'graphql';
 import { logs } from '@observability/log';
 import { executeAsUser, type UserCaller } from '@utils/execute-as-user';
 import { scannableArgs } from '../catalog/limits';
+import { readsStaffFields, STAFF_FIELDS_VARIABLE } from '../catalog/staff-fields';
 import { isListedOn, REFUSAL_MESSAGES, refusalFor } from '../catalog/visibility';
 import { hasBlockingFlag, scanForInjection, stripInvisible, type InjectionFlag } from '../guard/injection';
 import { META_GUARD, type GuardMode } from '../mcp.constants';
@@ -12,6 +13,7 @@ import { recordToolCall } from '../usage/usage.recorder';
 import type { ToolCallStatus } from '../usage/usage.model';
 import { mediaChars, splitMedia } from './media';
 import { errorResult, successResult } from './result';
+import { assertLinkUsable } from './upload-link';
 import { parseCallArgs, peekReason, ToolInputError } from './validate';
 
 /**
@@ -124,7 +126,8 @@ function toFailure(error: unknown, tool: string): CallFailure {
 }
 
 async function runGraphQL(tool: GraphQLTool, args: Record<string, unknown>, caller: UserCaller) {
-  const variables = Object.fromEntries(tool.argNames.filter((name) => name in args).map((name) => [name, args[name]]));
+  const variables: Record<string, unknown> = Object.fromEntries(tool.argNames.filter((name) => name in args).map((name) => [name, args[name]]));
+  if (tool.staffFields) variables[STAFF_FIELDS_VARIABLE] = readsStaffFields(caller.user);
   const { data, errors } = await executeAsUser({ ...caller, client: MCP_RATE_LIMIT_CLIENT }, {
     document: tool.document,
     operationName: tool.operationName,
@@ -206,6 +209,7 @@ async function execute(session: CallSession, trace: Trace, viaGateway: boolean):
   const parsed = parseCallArgs(tool, trace.rawArgs);
   trace.reason = parsed.reason;
   trace.guardMode = parsed.guard ?? trace.guardMode;
+  assertLinkUsable(tool.name, parsed.toolArgs, session.connection.clientName);
   // A base64 file is not text, and an argument handed to another tool is scanned by that tool's own call.
   trace.flags = scanForInjection(scannableArgs(tool.limits, parsed.toolArgs));
   if (trace.guardMode === 'block' && hasBlockingFlag(trace.flags)) {

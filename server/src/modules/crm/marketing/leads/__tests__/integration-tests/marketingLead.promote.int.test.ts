@@ -117,13 +117,13 @@ describe('promoteToCrm', () => {
 
   it('refuses a kind the pipeline does not fit, a pipeline that has no CRM kind, and a venue without a city', async () => {
     const user = { id: String((await makeUser())._id) };
-    const general = (await svc.create({ name: 'Someone' }, user)).lead;
     const influencer = (await svc.create({ name: 'Creator', pipeline: 'INFLUENCER' }, user)).lead;
     const host = (await svc.create({ name: 'Rani', pipeline: 'HOST' }, user)).lead;
     const venue = (await svc.create({ name: 'Blue Cafe', pipeline: 'VENUE' }, user)).lead;
 
-    await expect(promoteToCrm(general.id, 'VENUE', user)).rejects.toThrow('A GENERAL lead cannot be promoted. Only VENUE, HOST, BRAND and ADVERTISER leads become CRM leads (VENUE, HOST, ECOMM).');
-    await expect(promoteToCrm(influencer.id, 'HOST', user)).rejects.toThrow('cannot be promoted');
+    await expect(promoteToCrm(influencer.id, 'HOST', user)).rejects.toThrow(
+      'A INFLUENCER lead cannot be promoted. Only VENUE, HOST, BRAND, ADVERTISER and GENERAL leads become CRM leads (VENUE, HOST, ECOMM).'
+    );
     await expect(promoteToCrm(host.id, 'VENUE', user)).rejects.toThrow('A HOST lead becomes a HOST lead in the CRM, not VENUE.');
     await expect(promoteToCrm(venue.id, 'VENUE', user)).rejects.toThrow('Add a city');
     await expect(promoteToCrm(venue.id, 'STORE' as never, user)).rejects.toThrow('kind does not exist');
@@ -131,6 +131,28 @@ describe('promoteToCrm', () => {
     expect(await VenueLeadModel.countDocuments()).toBe(0);
     expect(await HostLeadModel.countDocuments()).toBe(0);
     expect(await MarketingLeadModel.countDocuments({ promoted: true })).toBe(0);
+  });
+
+  it('makes a GENERAL lead whatever the person handing it over says it is, once, and still asks a venue for its city', async () => {
+    const user = { id: String((await makeUser())._id) };
+    const host = (await svc.create({ name: 'Asha', source: 'INSTAGRAM', instagram_handle: 'asha.k' }, user)).lead;
+    const seller = (await svc.create({ name: 'Zed', phones: ['9123456789'] }, user)).lead;
+    const venue = (await svc.create({ name: 'Blue Cafe' }, user)).lead;
+    expect([host, seller, venue].map((lead) => lead.pipeline)).toEqual(['GENERAL', 'GENERAL', 'GENERAL']);
+
+    const promoted = await promoteToCrm(host.id, 'HOST', user);
+    expect(promoted).toMatchObject({ pipeline: 'GENERAL', crm_ref: { kind: 'HOST' } });
+    expect(await HostLeadModel.findById(promoted.crm_ref?.id).lean()).toMatchObject({ host_name: 'Asha', instagram_link: 'https://www.instagram.com/asha.k/', lead_source: 'Instagram' });
+    await expect(promoteToCrm(host.id, 'ECOMM', user)).rejects.toThrow('already promoted to a HOST lead');
+
+    const sold = await promoteToCrm(seller.id, 'ECOMM', user);
+    expect(await EcommLeadModel.findById(sold.crm_ref?.id).lean()).toMatchObject({ seller_name: 'Zed' });
+
+    await expect(promoteToCrm(venue.id, 'VENUE', user)).rejects.toThrow('Add a city');
+    await svc.update(venue.id, { name: 'Blue Cafe', city: 'Pune' });
+    const opened = await promoteToCrm(venue.id, 'VENUE', user);
+    expect(await VenueLeadModel.findById(opened.crm_ref?.id).lean()).toMatchObject({ venue_name: 'Blue Cafe', city: 'Pune' });
+    expect(await HostLeadModel.countDocuments()).toBe(1);
   });
 
   it("passes the CRM's own refusal on and lets go of the lead, so it can be promoted once the clash is fixed", async () => {

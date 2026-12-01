@@ -20,6 +20,9 @@ generated/
 # ...and the CRM Lead Quality Score rules, generated from the server's rules
 # and diffed by `generate-lead-quality-rules --check` (Shared Gates).
 !portals/crm/src/lib/generated/
+# ...and the words the GPU bridge comes with, generated from its localization
+# bundle: the bridge installs nothing, so it cannot read the bundle itself.
+!packages/gpu-bridge/src/generated/
 _nm/
 
 # astro build cache (only the root .gitignore is used; inner workspaces inherit)
@@ -37,6 +40,8 @@ package-lock.json
 # `npm ci` for both, so both lockfiles must be committed.
 !portals/crm/open-wa-server/package-lock.json
 !portals/crm/open-wa-server/dashboard/package-lock.json
+# ...and the App Web Simulator worker: its CI jobs and its image run `npm ci`.
+!simulator/package-lock.json
 # Local SonarQube issue dumps (pnpm sonar:issues)
 sonar-issues.json
 sonar-issues.md

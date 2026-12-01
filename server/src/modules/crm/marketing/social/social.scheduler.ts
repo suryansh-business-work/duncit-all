@@ -11,6 +11,8 @@
  *   close out any a restart left half-sent.
  * - HEALTH, daily: one profile read per account, and a reminder to the owner
  *   when a token has a week or less to live.
+ * - COMMENT-AUTOMATION, every minute: answer, take down or leave the comments
+ *   the AI has read, as Comments › Settings says (social.comment.automation.ts).
  * - WEBHOOK-RETRY, every minute: Meta webhook deliveries that were never run,
  *   failed, or were abandoned mid-run (social.webhook.queue.ts). The queue
  *   worker that runs fresh deliveries starts here too.
@@ -19,6 +21,7 @@
  */
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
+import { runCommentAutomation } from './social.comment.automation';
 import { syncDueAccounts } from './social.sync';
 import { publishDue, recoverStuckPosts } from './social.publisher';
 import { runHealthChecks } from './social.health';
@@ -32,6 +35,9 @@ const PUBLISH_TICK_MS = 60_000;
 const PUBLISH_FIRST_DELAY_MS = 30_000;
 const HEALTH_TICK_MS = 24 * 60 * 60_000;
 const HEALTH_FIRST_DELAY_MS = 10 * 60_000;
+/** How often the comment automation looks for something to do. */
+const COMMENT_TICK_MS = 60_000;
+const COMMENT_FIRST_DELAY_MS = 90_000;
 /** Webhook deliveries a crash or a failure left behind are run again this often. */
 const WEBHOOK_RETRY_TICK_MS = 60_000;
 const COMPONENT = 'social-accounts-scheduler';
@@ -79,6 +85,13 @@ export function startSocialAccountsScheduler(): () => void {
     intervalMs: HEALTH_TICK_MS,
     run: runHealthChecks,
   });
+  const stopComments = startClusterJob({
+    component: COMPONENT,
+    operation: 'comment-automation',
+    firstDelayMs: COMMENT_FIRST_DELAY_MS,
+    intervalMs: COMMENT_TICK_MS,
+    run: () => runCommentAutomation(),
+  });
   startWebhookWorker();
   const stopWebhookRetry = startClusterJob({
     component: COMPONENT,
@@ -93,6 +106,7 @@ export function startSocialAccountsScheduler(): () => void {
     stopSync();
     stopPublish();
     stopHealth();
+    stopComments();
     stopWebhookRetry();
   };
 }

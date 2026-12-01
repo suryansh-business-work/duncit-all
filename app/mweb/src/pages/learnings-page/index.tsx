@@ -1,29 +1,32 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Stack } from '@mui/material';
 import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
 import { DuncitButton } from '@duncit/buttons';
 import { hasTutorialFilters, parseTutorialFilters, tutorialFilterParams, type TutorialFilters } from '@duncit/utils';
+import ReportContentDialog from '../../components/content-report/ReportContentDialog';
 import EmptyState from '../../components/EmptyState';
 import { useTranslation } from '../../i18n/useTranslation';
-import LearningsFilterBar from './LearningsFilterBar';
-import LearningReels from './LearningReels';
 import LearningCommentsDrawer from './LearningCommentsDrawer';
-import { useLearningFeed } from './useLearningFeed';
+import LearningInsightsDialog from './LearningInsightsDialog';
+import LearningReels from './LearningReels';
+import LearningsToolbar from './LearningsToolbar';
 import { useLearningActions } from './useLearningActions';
+import { useLearningFeed } from './useLearningFeed';
+import { useLearningMenu } from './useLearningMenu';
+import { useLearningOptions } from './useLearningOptions';
 import { LEARNING_TOPICS, type LearningCard, type LearningTopicsData } from './queries';
 
-/** The reel fills what the app bar, the filter bar and the bottom nav leave. */
-const REEL_SX = {
-  flex: 1,
-  minHeight: 0,
-  position: 'relative',
-  overflow: 'hidden',
-  touchAction: 'none',
-  '& .slick-slider, & .slick-slide > div': { height: '100%' },
-  '& .slick-list, & .slick-track, & .slick-slide': { height: '100% !important' },
-} as const;
+/** What the toolbar leaves, with the state centred in it — as on native. */
+const STATE_SX = { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center' } as const;
+
+/** The reel fills the same space, edge to edge: it steps out of the shell's 16px gutter. */
+const REEL_SX = { flex: 1, minHeight: 0, mx: -2, position: 'relative', overflow: 'hidden' } as const;
+
+/** What decides the list: a change of any of these is a new feed, read from its top. */
+const feedKey = (filters: TutorialFilters) =>
+  [filters.search, filters.topic, filters.language, filters.show, filters.focus].join('|');
 
 /**
  * Learnings (code name: tutorials) — short how-to videos from the Support
@@ -42,8 +45,10 @@ export default function LearningsPage() {
   const topics = useMemo(() => topicsQuery.data?.tutorialTopics ?? [], [topicsQuery.data]);
   const topicLabels = useMemo(() => new Map(topics.map((topic) => [topic.key, topic.label])), [topics]);
 
+  const options = useLearningOptions();
   const feed = useLearningFeed(filters);
   const actions = useLearningActions(feed.patch);
+  const menu = useLearningMenu(feed.patch);
   const [commentsFor, setCommentsFor] = useState<LearningCard | null>(null);
   const onCountChange = useCallback(
     (card: LearningCard, delta: number) => {
@@ -56,7 +61,7 @@ export default function LearningsPage() {
   const renderBody = () => {
     if (feed.loading) {
       return (
-        <Stack sx={{ alignItems: 'center', p: 6 }} data-testid="learnings-loading">
+        <Stack sx={STATE_SX} data-testid="learnings-loading">
           <CircularProgress aria-label={t('mweb.a11y.loading')} />
         </Stack>
       );
@@ -65,7 +70,6 @@ export default function LearningsPage() {
       return (
         <Alert
           severity="error"
-          sx={{ m: 2 }}
           data-testid="learnings-error"
           action={<DuncitButton size="small" onClick={() => { feed.refetch().catch(() => undefined); }}>{t('mweb.tutorials.retry')}</DuncitButton>}
         >
@@ -76,48 +80,46 @@ export default function LearningsPage() {
     if (feed.rows.length === 0) {
       const narrowed = hasTutorialFilters(filters);
       return (
-        <Stack sx={{ alignItems: 'center' }} data-testid="learnings-empty">
+        <Stack sx={STATE_SX} data-testid="learnings-empty">
           <EmptyState
             icon={<OndemandVideoIcon />}
             title={t('mweb.tutorials.empty')}
+            hint={narrowed ? t('mweb.tutorials.emptyHint') : t('mweb.tutorials.subtitle')}
             actionLabel={narrowed ? t('mweb.tutorials.clearFilters') : undefined}
             onAction={narrowed ? () => setParams({}, { replace: true }) : undefined}
           />
-          {narrowed && <Typography sx={{ color: 'text.secondary', px: 3, textAlign: 'center' }}>{t('mweb.tutorials.emptyHint')}</Typography>}
         </Stack>
       );
     }
     return (
       <Box sx={REEL_SX}>
         <LearningReels
+          key={feedKey(feed.filters)}
           cards={feed.rows}
           topicLabels={topicLabels}
+          options={options}
           onNearEnd={() => { feed.loadMore().catch(() => undefined); }}
           onLike={(card) => { actions.like(card).catch(() => undefined); }}
           onComments={setCommentsFor}
           onShare={(card) => { actions.share(card).catch(() => undefined); }}
+          onStarted={actions.started}
           onWatched={actions.watched}
+          onMenuAction={(action, card) => { menu.run(action, card).catch(() => undefined); }}
         />
         {feed.loadingMore && (
-          <CircularProgress size={20} aria-label={t('mweb.tutorials.loadingMore')} sx={{ position: 'absolute', bottom: 12, left: '50%', color: 'common.white' }} />
+          <CircularProgress size={20} aria-label={t('mweb.tutorials.loadingMore')} sx={{ position: 'absolute', top: 12, left: '50%', ml: '-10px', color: 'common.white' }} />
         )}
       </Box>
     );
   };
 
   return (
-    <Stack data-testid="learnings-page" sx={{ height: 'calc(100dvh - 64px - 56px - env(safe-area-inset-bottom))' }}>
-      <Box sx={{ px: 2, pt: 2 }}>
-        <Typography component="h1" variant="h5" sx={{ fontWeight: 700 }}>
-          {t('mweb.tutorials.title')}
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('mweb.tutorials.subtitle')}
-        </Typography>
-      </Box>
-      <LearningsFilterBar filters={filters} topics={topics} onChange={setFilters} />
+    <Stack data-testid="learnings-page" useFlexGap spacing={1.5} sx={{ height: '100%', minHeight: 0 }}>
+      <LearningsToolbar filters={filters} topics={topics} onChange={setFilters} />
       {renderBody()}
       <LearningCommentsDrawer card={commentsFor} onClose={() => setCommentsFor(null)} onCountChange={onCountChange} />
+      <LearningInsightsDialog card={menu.insightsFor} onClose={menu.closeInsights} />
+      <ReportContentDialog targetId={menu.reportFor} kind="TUTORIAL" onClose={menu.closeReport} />
     </Stack>
   );
 }

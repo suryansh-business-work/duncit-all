@@ -27,6 +27,7 @@ export const WORKFLOWS: readonly MarketingRunWorkflow[] = [
   'ORCHESTRATOR',
   'CAMPAIGN',
   'POD_PROMO',
+  'COMPETITOR',
   'OTHER',
 ];
 
@@ -43,6 +44,7 @@ export const WORKFLOW_LABEL: Record<MarketingRunWorkflow, string> = {
   ORCHESTRATOR: 'marketing.runs.workflowOrchestrator',
   CAMPAIGN: 'marketing.runs.workflowCampaign',
   POD_PROMO: 'marketing.runs.workflowPodPromo',
+  COMPETITOR: 'marketing.runs.workflowCompetitor',
   OTHER: 'marketing.runs.workflowOther',
 };
 

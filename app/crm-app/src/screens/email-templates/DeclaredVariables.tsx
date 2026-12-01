@@ -1,12 +1,13 @@
 import type { Control, FieldArrayWithId } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { CopyButton } from '@/components/email-templates/CopyButton';
 import { IconButton } from '@/components/email-templates/IconButton';
 import { SURFACE } from '@/components/surface';
 import { TextField } from '@/components/TextField';
 import type { TemplateDraft, TemplateVariable } from '@/features/email-templates/draft';
 import { useTranslation } from '@/hooks/useTranslation';
-import { shareText } from './VariableChips';
+import { placeholderOf } from './VariableChips';
 
 interface Props {
   control: Control<TemplateDraft>;
@@ -79,11 +80,10 @@ export function DeclaredVariables({ control, fields, values, onRemove }: Readonl
               testID={`variable-description-${index}`}
             />
             <XStack justifyContent="flex-end" gap="$1">
-              <IconButton
-                icon="share"
-                label={t('crmApp.emailTemplates.shareVariable', { vars: { key } })}
-                onPress={() => shareText(`{{ ${key} }}`)}
-                testID={`variable-share-${index}`}
+              <CopyButton
+                text={placeholderOf(key)}
+                label={t('crmApp.emailTemplates.copyVariable', { vars: { key } })}
+                testID={`variable-copy-${index}`}
               />
               <IconButton
                 icon="delete-outline"

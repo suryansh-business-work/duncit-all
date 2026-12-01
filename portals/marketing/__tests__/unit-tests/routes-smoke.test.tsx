@@ -85,6 +85,11 @@ const ROUTES = [
   '/activity',
   '/dms',
   '/dms/comments',
+  '/dms/followers',
+  '/dms/followers?selectedtab=messages',
+  '/dms/followers?selectedtab=reads',
+  '/dms/followers?selectedtab=settings',
+  '/dms/automation',
   '/dms/instagram',
   '/dms/instagram?chat=smoke-id',
   '/settings/social-accounts',
@@ -124,6 +129,43 @@ const ROUTES = [
   '/campaigns/app/status/smoke-id/edit',
   '/campaigns/social/instagram',
   '/campaigns/social/instagram/smoke-id',
+  '/campaigns/website',
+  '/campaigns/website?selectedtab=all',
+  '/campaigns/website?selectedtab=calendar',
+  '/campaigns/website?selectedtab=placements',
+  '/campaigns/website?selectedtab=templates',
+  '/campaigns/website?selectedtab=analytics',
+  '/campaigns/website?selectedtab=logs',
+  '/campaigns/website/new',
+  '/campaigns/website/smoke-id',
+  '/campaigns/website/smoke-id?selectedtab=preview',
+  '/campaigns/website/smoke-id?selectedtab=leads',
+  '/campaigns/website/smoke-id?selectedtab=versions',
+  '/campaigns/website/smoke-id/edit',
+  '/occasions/app',
+  '/occasions/website',
+  '/occasions/website?selectedtab=all',
+  '/occasions/website?selectedtab=calendar',
+  '/occasions/website?selectedtab=templates',
+  '/occasions/website?selectedtab=analytics',
+  '/occasions/website?selectedtab=logs',
+  '/occasions/website/new',
+  '/occasions/website/smoke-id',
+  '/occasions/website/smoke-id/edit',
+  '/competitors',
+  '/competitors/all',
+  '/competitors/all?selectedtab=found',
+  '/competitors/all/smoke-id',
+  '/competitors/all/smoke-id?selectedtab=sources',
+  '/competitors/all/smoke-id?selectedtab=content',
+  '/competitors/all/smoke-id?selectedtab=suggestions',
+  '/competitors/analysis',
+  '/competitors/suggestions',
+  '/competitors/settings',
+  '/competitors/settings?selectedtab=ai',
+  '/competitors/settings?selectedtab=weights',
+  '/competitors/settings?selectedtab=businesses',
+  '/competitors/settings?selectedtab=intel',
   // What these were called before they were campaigns.
   '/notifications',
   '/app-popups',
@@ -156,6 +198,8 @@ const ROUTES = [
   '/social/inbox?channel=dms',
   '/social-calendar',
   '/contacts',
+  '/occasions',
+  '/occasions/themes/smoke-id',
 ];
 
 /** `link` swaps what answers the page: nothing, or the schema-shaped mock. */
@@ -426,5 +470,6 @@ describe('every route mounts with no data behind it', () => {
 
     expect(container.innerHTML).not.toBe('');
     unmount();
-  });
+    // Every control of the heaviest screen (/competitors) took 28 s on one runner and 71 s on another.
+  }, 180_000);
 });

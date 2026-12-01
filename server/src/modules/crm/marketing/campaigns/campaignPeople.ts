@@ -7,6 +7,8 @@ import { duncitUserIds } from '@modules/crm/whatsapp/whatsapp.users';
 import { inSequence } from '@utils/in-sequence';
 import { isWhatsappDestination } from '@utils/phone';
 import { audienceListService } from '../audienceList.service';
+import { withFoundContacts } from '../contactMap/contactMap.people';
+import type { FoundContact } from '../contactMap/contactMap.types';
 import type { AudienceLead } from '../crmAudience/crmAudience.query';
 import { leadNumber } from '../crmAudience/crmAudience.contact';
 import { destinationFor, manualUsers, type ManualContact } from '../waCampaign.recipients';
@@ -23,6 +25,8 @@ export interface PersonEmail {
   address: string;
   /** Whose address it is, when the lead's contact says. */
   name: string;
+  /** Set when it is not on their own record: where the contact mapping found it. */
+  found?: FoundContact;
 }
 
 export interface CampaignPerson {
@@ -33,12 +37,15 @@ export interface CampaignPerson {
   last_name: string;
   city: string;
   state: string;
+  area: string;
   /** In the order they are tried. */
   emails: PersonEmail[];
   /** What WhatsApp is given: country code and number, digits only. '' when there is none it can use. */
   whatsapp: string;
   /** Who answers that number, when the lead's contact says. */
   whatsapp_name: string;
+  /** Set when the number is not on their own record: where the contact mapping found it. */
+  whatsapp_found?: FoundContact;
   /** Some number is stored, whether or not it can be dialled. */
   has_number: boolean;
   /** An account that is open; always true for anybody who is not an account. */
@@ -81,7 +88,7 @@ const text = (value: unknown): string => (typeof value === 'string' ? value.trim
 const lower = (value: unknown): string => text(value).toLowerCase();
 const digits = (value: string): string => value.replaceAll(/\D/g, '');
 
-const NOBODY = { name: '', first_name: '', last_name: '', city: '', state: '', emails: [], whatsapp: '', whatsapp_name: '', has_number: false, active: true, platforms: [], consent: null };
+const NOBODY = { name: '', first_name: '', last_name: '', city: '', state: '', area: '', emails: [], whatsapp: '', whatsapp_name: '', has_number: false, active: true, platforms: [], consent: null };
 
 /** "Asha Rao Iyer" as a first name and the rest. */
 function splitName(name: string): { first_name: string; last_name: string } {
@@ -125,6 +132,8 @@ function fromLead(lead: AudienceLead, dial: string): CampaignPerson {
     name,
     ...splitName(found?.name || emails[0]?.name || name),
     city: text(lead.city),
+    state: text(lead.state),
+    area: text(lead.area),
     emails,
     whatsapp: isWhatsappDestination(number) ? number : '',
     whatsapp_name: found?.name || name,
@@ -157,7 +166,8 @@ export const leadsAsPeople = async (leads: readonly AudienceLead[]): Promise<Cam
   return leads.map((lead) => fromLead(lead, dial));
 };
 
-async function listPeople(listId: string): Promise<CampaignPerson[]> {
+/** Whoever a saved list holds, with what their own record says and nothing the mapping adds. */
+export async function listPeople(listId: string): Promise<CampaignPerson[]> {
   const kind = await audienceListService.kindOf(listId);
   if (!kind) throw new GraphQLError('Audience list not found', { extensions: { code: 'NOT_FOUND' } });
   if (kind === 'CRM') return leadsAsPeople(await audienceListService.leads(listId));
@@ -167,8 +177,8 @@ async function listPeople(listId: string): Promise<CampaignPerson[]> {
 /** Accounts by id, as a retry or a person's own page reads them again. */
 export const accountsByIds = (ids: readonly unknown[]): Promise<AccountPerson[]> => accounts({ _id: { $in: ids } });
 
-/** Everybody an audience holds right now. Whether each can be reached is the channel's to say. */
-export async function peopleOf(audience: CampaignAudience): Promise<CampaignPerson[]> {
+/** Everybody an audience holds, with what their own record says. */
+async function recordsOf(audience: CampaignAudience): Promise<CampaignPerson[]> {
   switch (audience.kind) {
     case 'LIST':
       return listPeople(audience.list_id ?? '');
@@ -187,6 +197,13 @@ export async function peopleOf(audience: CampaignAudience): Promise<CampaignPers
   }
 }
 
+/**
+ * Everybody an audience holds right now, with the address or number they lack
+ * when another record of theirs has it. Whether each can be reached is the
+ * channel's to say.
+ */
+export const peopleOf = async (audience: CampaignAudience): Promise<CampaignPerson[]> => withFoundContacts(await recordsOf(audience));
+
 /** Everything that says two records are the same person: the record, its addresses and its number. */
 const identities = (person: CampaignPerson): string[] => [
   ...(person.id ? [`${person.type}:${person.id.toHexString()}`] : []),
@@ -201,7 +218,7 @@ export async function exclusionOf(listIds: readonly string[] | null | undefined)
   if (!listIds?.length) return () => false;
   const left = new Set<string>();
   await inSequence(listIds, async (id) => {
-    for (const person of await listPeople(id)) for (const identity of identities(person)) left.add(identity);
+    for (const person of await withFoundContacts(await listPeople(id))) for (const identity of identities(person)) left.add(identity);
   });
   return (person) => identities(person).some((identity) => left.has(identity));
 }

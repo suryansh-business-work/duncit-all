@@ -19,8 +19,6 @@ export const ONBOARDING_DASHBOARD = gql`
       email
       phone_number
       phone_extension
-      profile_photo
-      roles
       created_at
     }
     hosts {

@@ -1,5 +1,12 @@
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import registry from '@modules/platform/envEntry/env-registry.json';
+import {
+  CATEGORY_DESCRIPTIONS,
+  CATEGORY_FIELDS,
+  CATEGORY_LABELS,
+  type EnvFieldDef,
+} from '@modules/platform/envEntry/envEntry.fields';
+import type { EnvCategory } from '@modules/platform/envEntry/envEntry.model';
 import type { AppBuildApp, AppBuildPlatform } from '@modules/platform/appBuild/appBuild.model';
 import { MOBILE_APPS } from '@modules/platform/appBuild/appRegistry';
 import { mobileAppState } from './mobileApp.state';
@@ -36,29 +43,19 @@ export interface MobileConfigItem {
   section: string;
 }
 
-interface RegistryField {
-  envKey: string;
-  label: string;
-  description: string;
-}
-
-interface RegistryCategory {
-  label: string;
-  description: string;
-  fields: RegistryField[];
-}
-
-const categories = registry.categories as unknown as Record<string, RegistryCategory>;
 const secrets = registry.githubSecrets as unknown as Record<string, { label: string; description: string }>;
 
 /** The environment sections each app reads while it runs, beyond its store credentials. */
-const RUNTIME_SECTIONS: Record<AppBuildApp, readonly string[]> = {
+const RUNTIME_SECTIONS: Record<AppBuildApp, readonly EnvCategory[]> = {
   DUNCIT: ['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'TRUECALLER', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY'],
   CRM: ['TWILIO', 'EMAIL'],
 };
 
+/** The environment sections that hold the stores' own credentials. */
+const STORE_SECTIONS = ['GOOGLE_PLAY', 'APP_STORE_CONNECT'] as const;
+
 /** Each app's own store credential fields, by environment section. */
-const STORE_FIELDS: Record<AppBuildApp, Record<'GOOGLE_PLAY' | 'APP_STORE_CONNECT', readonly string[]>> = {
+const STORE_FIELDS: Record<AppBuildApp, Record<(typeof STORE_SECTIONS)[number], readonly string[]>> = {
   DUNCIT: {
     GOOGLE_PLAY: ['GOOGLE_PLAY_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_PACKAGE_NAME'],
     APP_STORE_CONNECT: [
@@ -95,9 +92,19 @@ const CI_SECRETS = ['DUNCIT_RELEASE_TOKEN', 'DUNCIT_RELEASE_TOKEN_STAGING'];
 
 const isSet = async (key: string): Promise<boolean> => (await getRuntimeEnvValue(key)).trim() !== '';
 
+/**
+ * A section's fields that the server reads by an env key. Not every field has
+ * one: a sender name, or a package used only by Test connection, is read from
+ * its entry and says nothing about whether the section is configured.
+ */
+const keyedFields = (section: EnvCategory): Array<EnvFieldDef & { envKey: string }> =>
+  CATEGORY_FIELDS[section].flatMap((field) => (field.envKey ? [{ ...field, envKey: field.envKey }] : []));
+
 async function storeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
-  const items = Object.entries(STORE_FIELDS[app]).flatMap(([section, keys]) =>
-    categories[section].fields.filter((field) => keys.includes(field.envKey)).map((field) => ({ section, field }))
+  const items = STORE_SECTIONS.flatMap((section) =>
+    keyedFields(section)
+      .filter((field) => STORE_FIELDS[app][section].includes(field.envKey))
+      .map((field) => ({ section, field }))
   );
   return Promise.all(
     items.map(async ({ section, field }) => ({
@@ -115,14 +122,14 @@ async function storeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
 
 async function runtimeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
   return Promise.all(
-    RUNTIME_SECTIONS[app].map((section) => ({ section, category: categories[section] })).map(async ({ section, category }) => ({
+    RUNTIME_SECTIONS[app].map(async (section) => ({
       key: section,
-      label: category.label,
-      description: category.description,
+      label: CATEGORY_LABELS[section],
+      description: CATEGORY_DESCRIPTIONS[section],
       kind: 'RUNTIME' as const,
       source: 'TECH_ENV' as const,
       platform: null,
-      configured: (await Promise.all(category.fields.map((f) => isSet(f.envKey)))).some(Boolean),
+      configured: (await Promise.all(keyedFields(section).map((field) => isSet(field.envKey)))).some(Boolean),
       section,
     }))
   );

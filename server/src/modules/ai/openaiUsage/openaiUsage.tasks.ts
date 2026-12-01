@@ -42,6 +42,7 @@ const ADMIN_ERROR =
 const MARKETING_ERROR = 'The Marketing portal shows an error saying AI is unavailable.';
 const TECH_ERROR = 'The Tech portal shows an error saying the AI feature is switched off.';
 const TESTS_ERROR = 'The Tests console shows an error saying the AI feature is switched off.';
+const WORKFLOW_FAILS = 'The step fails and follows its own error setting: stop, carry on, or its error exit.';
 const REASON_ACCEPTED = 'Every reason is accepted, exactly as during an AI outage.';
 
 export const OPENAI_TASKS = {
@@ -232,6 +233,13 @@ export const OPENAI_TASKS = {
     description: 'Generates post ideas from a brief and the best recent posts.',
     when_off: MARKETING_ERROR,
   },
+  'marketing.social_post_quality': {
+    label: 'Social post quality',
+    kind: 'VISION',
+    module: 'Marketing',
+    description: 'Scores a planned or published post on the quality parameters kept in Social Calendar settings, and rewrites its text.',
+    when_off: 'Posts are still written, scheduled and sent; checking one says AI is unavailable and the last score stays.',
+  },
   'marketing.ig_lead_plan': {
     label: 'Instagram lead search plan',
     module: 'Marketing',
@@ -250,6 +258,30 @@ export const OPENAI_TASKS = {
     description: 'Drafts the opening DM or the next follow-up for one Instagram lead.',
     when_off: MARKETING_ERROR,
   },
+  'marketing.competitor_discover': {
+    label: 'Competitor discovery',
+    module: 'Marketing',
+    description: 'Plans the internet searches for competitors of a business, and picks the real ones from what the searches returned (Marketing › Competitors).',
+    when_off: 'Finding competitors on the internet says AI is unavailable; competitors can still be added by hand.',
+  },
+  'marketing.competitor_context': {
+    label: 'Competitor context',
+    module: 'Marketing',
+    description: 'Reads what one competitor published and writes what it does, for whom, at what price, and what it did lately (Marketing › Competitors).',
+    when_off: 'Accounts are still read and scored; each competitor keeps its last written context.',
+  },
+  'marketing.competitor_compare': {
+    label: 'Competitors vs Duncit',
+    module: 'Marketing',
+    description: 'Compares one Duncit business with its competitors from what was read: what they do, what we do, the gap and what to do about it.',
+    when_off: 'Scores and charts are still worked out; running a comparison says AI is unavailable and the last one stays.',
+  },
+  'marketing.competitor_suggest': {
+    label: 'Competitor suggestions',
+    module: 'Marketing',
+    description: 'Turns a comparison into action items a marketer can plan, do or dismiss (Marketing › Competitors › Suggestions).',
+    when_off: 'A comparison is kept without new suggestions; suggestions can still be written by hand.',
+  },
   'marketing.agent_plan': {
     label: 'Marketing agent plan',
     module: 'Marketing',
@@ -260,7 +292,7 @@ export const OPENAI_TASKS = {
   'marketing.inbox_reply': {
     label: 'Inbox reply draft',
     module: 'Marketing',
-    description: 'Drafts an answer to one comment in Social › Inbox with Claude; a person edits it and presses Send — nothing is sent on its own.',
+    description: 'Drafts an answer to one comment in Social › Inbox, or a direct message from the chat or a marketer’s prompt, with Claude; a person edits it and presses Send — nothing is sent on its own.',
     when_off: 'Suggest reply shows an error saying AI is unavailable; replies can still be written and sent by hand.',
   },
   'marketing.chat_score': {
@@ -274,6 +306,18 @@ export const OPENAI_TASKS = {
     module: 'Marketing',
     description: 'Reviews the direct messages of a day or any dates in Marketing › Direct Messages: what was talked about, what is owed and what to do tomorrow.',
     when_off: MARKETING_ERROR,
+  },
+  'marketing.chat_auto_reply': {
+    label: 'Social chat auto-reply',
+    module: 'Marketing',
+    description: 'Answers a direct-message chat by itself where a marketer turned auto-reply on, from public facts only; a draft that breaks a rule is never sent and the chat goes to a person.',
+    when_off: 'No chat is answered by the AI: each one with auto-reply on is paused for a person.',
+  },
+  'marketing.chat_sentiment': {
+    label: 'Social chat sentiment',
+    module: 'Marketing',
+    description: 'Reads how the person in a direct-message chat feels: a 0-100 score, the mood, its trend, how urgent it is and what to do.',
+    when_off: 'Chats keep their last sentiment; Analyse again says AI is unavailable.',
   },
   'marketing.outreach_draft': {
     label: 'Outreach step draft',
@@ -395,6 +439,49 @@ export const OPENAI_TASKS = {
     description: 'Reads the text in images uploaded to the Duncit Intel Media Manager so they can be searched.',
     when_off: 'Images are stored but marked as not indexed.',
   },
+  'workflow.compose': {
+    label: 'Workflow: AI writes',
+    module: 'Workflows',
+    description: 'A workflow step that writes a text or data (Workflows console).',
+    when_off: WORKFLOW_FAILS,
+  },
+  'workflow.decide': {
+    label: 'Workflow: AI decides',
+    module: 'Workflows',
+    description: 'A workflow step that picks one of its options and says why.',
+    when_off: WORKFLOW_FAILS,
+  },
+  'workflow.agent': {
+    label: 'Workflow: AI agent',
+    module: 'Workflows',
+    description: 'A workflow step that reaches a goal by itself with Duncit tools.',
+    when_off: WORKFLOW_FAILS,
+  },
+  'workflow.build': {
+    label: 'Workflow builder',
+    module: 'Workflows',
+    description: 'Draws or changes a workflow from a description in words.',
+    when_off: 'Build with AI shows an error saying the AI feature is switched off; workflows can still be drawn by hand.',
+  },
+  'workflow.improve': {
+    label: 'Workflow improvements',
+    module: 'Workflows',
+    description: 'Suggests how to make a workflow better from how it ran.',
+    when_off: 'The suggestions button shows an error saying the AI feature is switched off.',
+  },
+  'speech.transcribe': {
+    kind: 'TRANSCRIPTION',
+    label: 'Paid transcription',
+    module: 'Speech Intelligence',
+    description: 'Recordings an administrator chose, or allowed as a fallback, to send to OpenAI instead of the self-hosted engine.',
+    when_off: 'OpenAI is not offered as a transcription provider; the self-hosted engine is unaffected.',
+  },
+  'speech.analyze': {
+    label: 'Conversation analysis',
+    module: 'Speech Intelligence',
+    description: 'Reads a finished transcript: summary, action items, coaching notes and the communication quality score.',
+    when_off: 'The transcript is still made and kept; the analysis says it is switched off.',
+  },
   'intel.transcribe': {
     kind: 'TRANSCRIPTION',
     label: 'Duncit Intel voice input',
@@ -444,11 +531,37 @@ export const OPENAI_TASKS = {
     description: 'Writes the caption, hashtags and title for a reel on each network it is going to, within that network’s limits.',
     when_off: MARKETING_ERROR,
   },
+  'video.plan': {
+    kind: 'REASONING',
+    label: 'Deep Think video plan',
+    module: 'Marketing',
+    description: 'Plans a marketing video from an idea — strategy, hook, scene prompts, captions and call to action — in Video Generation.',
+    when_off: 'Deep Think fails with an error saying AI is unavailable; the video keeps its earlier plan.',
+  },
+  'video.review': {
+    kind: 'REASONING',
+    label: 'Deep Think video review',
+    module: 'Marketing',
+    description: 'Marks a planned video on hook, clarity, visuals, call to action and platform fit.',
+    when_off: 'The plan is kept without a prompt score.',
+  },
   'reels.recommend': {
     label: 'Next reel recommendation',
     module: 'Marketing',
     description: 'Reads a posted reel’s numbers against the account’s recent posts and recommends what to make next.',
     when_off: MARKETING_ERROR,
+  },
+  'simulator.script': {
+    label: 'App tutorial script',
+    module: 'App Web Simulator',
+    description: 'Writes the narration of a simulator recording from its chapters and presses.',
+    when_off: TECH_ERROR,
+  },
+  'simulator.translate': {
+    label: 'App tutorial captions',
+    module: 'App Web Simulator',
+    description: 'Translates the captions of a simulator video.',
+    when_off: TECH_ERROR,
   },
 } as const satisfies Record<string, OpenAiTaskMeta>;
 

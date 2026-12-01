@@ -2,7 +2,8 @@ jest.mock('@config/runtimeEnv', () => ({
   getRuntimeEnvValue: jest.fn(async (key: string) => ({ AISENSY_PROJECT_ID: '65e000000000000000000001', AISENSY_PROJECT_API_KEY: 'key' })[key] ?? ''),
 }));
 
-import { aisensyWallet, campaignOutcome, campaignUsage, tierLimit } from '../../aisensy.insights';
+import { logs } from '@observability/log';
+import { aisensyWallet, campaignOutcome, campaignUsage } from '../../aisensy.insights';
 
 /**
  * What AiSensy knows after a message was handed over, read exactly as its
@@ -24,7 +25,7 @@ beforeEach(() => {
 });
 
 describe('the wallet', () => {
-  it('is the project’s own page: the credit, the number and what it may send in a day', async () => {
+  it('is the project’s own page: the credit, the number and its tier, as AiSensy writes it', async () => {
     answer({
       credit: 12_345_678,
       billing_currency: 'INR',
@@ -42,7 +43,6 @@ describe('the wallet', () => {
       balance: 123.46,
       currency: 'INR',
       tier: 'TIER_10K',
-      daily_limit: 10_000,
       quality: 'GREEN',
       status: 'CONNECTED',
       plan: 'PRO',
@@ -60,23 +60,25 @@ describe('the wallet', () => {
 
   it('inside an envelope, or with nothing in it, is still an answer', async () => {
     answer({ data: { credit: '500000', billing_currency: 'USD' } });
-    expect(await aisensyWallet()).toMatchObject({ balance: 5, currency: 'USD', daily_limit: null });
+    expect(await aisensyWallet()).toMatchObject({ balance: 5, currency: 'USD', tier: '' });
     answer(['odd']);
     expect(await aisensyWallet()).toMatchObject({ balance: 0, currency: 'INR', tier: '', name: '' });
     answer({ credit: 'lots', wa_number: { a: 1 } });
     expect(await aisensyWallet()).toMatchObject({ balance: 0, number: '' });
   });
 
-  it.each([
-    ['TIER_1K', 1_000],
-    ['tier_100k', 100_000],
-    ['TIER250', 250],
-    ['50', 50],
-    ['2000', 2_000],
-    ['TIER_UNLIMITED', null],
-    ['', null],
-  ])('a limit of %p is %p', (tier, limit) => {
-    expect(tierLimit(tier)).toBe(limit);
+  it('says in the log, by name only, what came with a tier that is not one of Meta’s', async () => {
+    const warn = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
+    answer({ wa_messaging_tier: 'TIER_2K' });
+    answer({});
+    await aisensyWallet();
+    await aisensyWallet();
+    expect(warn).not.toHaveBeenCalled();
+    answer({ wa_messaging_tier: 'tier_2', wa_number: '15550001111' });
+    expect(await aisensyWallet()).toMatchObject({ tier: 'tier_2' });
+    expect(warn).toHaveBeenCalledWith('aisensy', 'messagingTier', expect.objectContaining({ tier: 'tier_2', fields: ['wa_messaging_tier', 'wa_number'] }));
+    expect(JSON.stringify(warn.mock.calls)).not.toContain('15550001111');
+    warn.mockRestore();
   });
 });
 

@@ -10,6 +10,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { colorWithAlpha } from '@duncit/utils';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { LIVE_MODE_LABEL, LIVE_SOURCE_COLOR, LIVE_SOURCE_LABEL } from '../copy';
+import { appThemePath } from '../paths';
 import { pinsColorMode, previewPalette } from '../preview/palette';
 import ModeToggle from '../preview/ModeToggle';
 import PhonePreview from '../preview/PhonePreview';
@@ -86,7 +87,7 @@ export default function LiveHero({ live }: Readonly<{ live: OccasionLive }>) {
               >
                 {t('marketing.occasions.openOnMweb')}
               </DuncitButton>
-              <DuncitButton component={RouterLink} to={`/occasions/themes/${encodeURIComponent(look.key)}`} startIcon={<EditRoundedIcon />}>
+              <DuncitButton component={RouterLink} to={appThemePath(look.key)} startIcon={<EditRoundedIcon />}>
                 {t('marketing.occasions.editLook')}
               </DuncitButton>
             </Stack>

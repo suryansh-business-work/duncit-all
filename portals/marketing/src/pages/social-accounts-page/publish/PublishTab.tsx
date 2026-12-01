@@ -1,20 +1,23 @@
 import { useCallback, useState } from 'react';
-import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import { DuncitButton } from '@duncit/buttons';
+import { Box, LinearProgress, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
-import { QUEUE_VIEW_LABEL } from '../copy';
 import type { SocialPlatform } from '../queries';
-import type { SocialCalendarItem, SocialQueueView, SocialScheduledPost } from '../publish.queries';
+import type { SocialCalendarItem, SocialScheduledPost } from '../publish.queries';
+import BulkBar from '../planner/bulk/BulkBar';
+import PostProblems from '../planner/bulk/PostProblems';
+import PlannerFilterBar from '../planner/filters/PlannerFilterBar';
+import { usePlannerFilters } from '../planner/filters/usePlannerFilters';
+import GoalProgress from '../planner/GoalProgress';
+import { PlannerContext, type PlannerPost } from '../planner/planner';
+import PlannerDialogs from '../planner/PlannerDialogs';
+import QualityReport from '../planner/quality/QualityReport';
+import { usePlannerState } from '../planner/usePlannerState';
 import type { ComposerRequest } from './ComposerDialog';
 import CalendarView from './CalendarView';
 import QueueList from './QueueList';
-import PlannedPostDialog from './PlannedPostDialog';
+import PlannedPostDrawer from './PlannedPostDrawer';
+import PublishToolbar, { type PublishView } from './PublishToolbar';
 import { suggestedTime } from './calendar-grid';
-import { useCalendarItemActions } from './useCalendarItemActions';
-
-type View = 'CALENDAR' | SocialQueueView;
-const LISTS: readonly SocialQueueView[] = ['QUEUE', 'APPROVALS', 'DRAFTS', 'SENT'];
 
 interface Props {
   onCompose: (request: ComposerRequest) => void;
@@ -25,59 +28,65 @@ interface Props {
 }
 
 /**
- * Buffer's publishing half: the calendar, and the Queue / Awaiting approval /
- * Drafts / Sent lists, with one Create post button above all five. The
- * calendar opens on today's month and a day's "+" starts a post dated that day.
+ * Buffer's publishing half: the calendar, the Queue / Awaiting approval /
+ * Drafts / Sent lists and how good the posts are, with one Create post button
+ * above them all. Posts are narrowed, ticked and changed several at a time in
+ * every view. The calendar opens on today's month and a day's "+" starts a post
+ * dated that day.
  */
 export default function PublishTab({ onCompose, onOpenPost, platform }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [view, setView] = useState<View>('CALENDAR');
+  const [view, setView] = useState<PublishView>('CALENDAR');
   const [plannedId, setPlannedId] = useState<string | null>(null);
+  const [shown, setShown] = useState<PlannerPost[]>([]);
+  const state = usePlannerState(onCompose);
+  const { planner, selection, progress } = state;
+  const { filters, setFilters, clear } = usePlannerFilters();
   const editPost = useCallback((post: SocialScheduledPost) => onCompose({ post }), [onCompose]);
-  const actions = useCalendarItemActions(editPost);
 
   const open = (item: SocialCalendarItem) => {
     if (item.kind === 'PUBLISHED') onOpenPost(item.id);
     else setPlannedId(item.id);
   };
 
+  /** Ticks belong to the posts on screen: another view starts without them. */
+  const changeView = (next: PublishView) => {
+    selection.setSelecting(false);
+    setView(next);
+  };
+
+  const body = () => {
+    if (view === 'QUALITY') return <QualityReport planner={planner} checking={progress !== null} platform={platform} />;
+    if (view !== 'CALENDAR') return <QueueList view={view} onEdit={editPost} platform={platform} filters={filters} onShown={setShown} />;
+    return (
+      <CalendarView
+        onAdd={(day, today) => onCompose({ scheduled_at: suggestedTime(day, today) })}
+        onOpen={open}
+        platform={platform}
+        filters={filters}
+        onShown={setShown}
+      />
+    );
+  };
+
   return (
-    <Stack spacing={2} data-testid="social-publish">
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
-        <ToggleButtonGroup
-          exclusive
-          size="small"
-          value={view}
-          onChange={(_event, next: View | null) => {
-            if (next) setView(next);
-          }}
-          aria-label={t('marketing.social.publishView')}
-          data-testid="social-publish-view"
-        >
-          <ToggleButton value="CALENDAR">{t('marketing.social.viewCalendar')}</ToggleButton>
-          {LISTS.map((list) => (
-            <ToggleButton key={list} value={list}>
-              {t(QUEUE_VIEW_LABEL[list])}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
-        <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => onCompose({})} data-testid="social-create-post">
-          {t('marketing.social.createPost')}
-        </DuncitButton>
+    <PlannerContext.Provider value={planner}>
+      <Stack spacing={2} data-testid="social-publish">
+        <PublishToolbar view={view} onView={changeView} selecting={planner.picked !== null} onSelecting={selection.setSelecting} onCreate={() => onCompose({})} />
+        {view !== 'QUALITY' && <PlannerFilterBar filters={filters} labels={state.labels} onChange={setFilters} onClear={clear} />}
+        {view === 'CALENDAR' && <GoalProgress />}
+        <PostProblems problems={state.problems} onClose={state.dismissProblems} />
+        {progress && (
+          <Box role="status" data-testid="planner-progress">
+            <Typography variant="caption">{t('marketing.planner.checking', { vars: { done: progress.done, total: progress.total } })}</Typography>
+            <LinearProgress variant="determinate" value={(progress.done / progress.total) * 100} aria-label={t('marketing.planner.checkQuality')} />
+          </Box>
+        )}
+        {planner.picked && <BulkBar planner={planner} picked={planner.picked} shown={shown} onPickAll={selection.pickAll} onClear={selection.clear} />}
+        {body()}
+        <PlannedPostDrawer postId={plannedId} onEdit={editPost} onClose={() => setPlannedId(null)} />
+        <PlannerDialogs state={state} />
       </Stack>
-
-      {view === 'CALENDAR' ? (
-        <CalendarView
-          onAdd={(day, today) => onCompose({ scheduled_at: suggestedTime(day, today) })}
-          onOpen={open}
-          actions={actions}
-          platform={platform}
-        />
-      ) : (
-        <QueueList view={view} onEdit={editPost} platform={platform} />
-      )}
-
-      <PlannedPostDialog postId={plannedId} onEdit={editPost} onClose={() => setPlannedId(null)} />
-    </Stack>
+    </PlannerContext.Provider>
   );
 }

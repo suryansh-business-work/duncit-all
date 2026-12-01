@@ -17,6 +17,10 @@ exports:
   - 'PolicyStrip.astro'
   - 'SocialLinks.astro'
   - 'SiteMenu.astro'
+  - 'SiteExperience.astro'
+  - 'ExperienceSlot.astro'
+  - 'ExperienceLanding.astro'
+  - 'experience-preview'
   - 'SiteMeta.astro'
   - 'site-meta'
   - 'seo'
@@ -262,6 +266,7 @@ export const GET: APIRoute = () => {
 | --- | --- |
 | `buildRobotsTxt(siteUrl, disallow?)` | `Allow: /` for every crawler, the given `Disallow` paths, and the `Sitemap:` line. |
 | `buildSitemapXml(entries)` | A `urlset` of `{ loc, lastmod? }`, XML-escaped. |
+| `PREVIEW_DISALLOW` / `EXPERIENCE_SHELLS` | What every site's robots.txt disallows (campaign previews) and its sitemap leaves out (the empty campaign and occasion shells). |
 | `routesFromPageFiles(files, exclude?)` | Page files → addresses as Astro canonicalises them (`/about/`), minus 404/500, `[dynamic]` routes and `exclude`. A new page is in the sitemap without anyone listing it. |
 | `buildOrganizationJsonLd` / `buildWebSiteJsonLd` / `serializeJsonLd` | schema.org nodes; every site's WebSite points at duncit.com's one `#organization`. |
 
@@ -291,7 +296,7 @@ import GoogleAnalytics from '@duncit/brand/GoogleAnalytics.astro';
 | `graphqlUrl` | `string` | — | The API the page asks for its tag. |
 
 No id is baked into the build. Which GA4 tag each website loads — and whether it loads
-one — is set per website in **Tech → Google Analytics**, and the page asks the public
+one — is set per website in **Analytics → Google Analytics**, and the page asks the public
 `googleAnalyticsTag(site)` query as it opens. A change there reaches the website within
 the API's cache TTL (a minute), with no redeploy. Staging and local stacks read their own
 databases, so their traffic never lands in the production property unless someone sets
@@ -398,6 +403,71 @@ on screen, jumps to the section, and stays closed for the visit once dismissed
 (`sessionStorage`). Copy: `website.brand.earnShowcase.floating` / `floatingClose`, or the
 portal's `floating_label`. Don't put a transform on the section itself — it would trap the
 fixed pill.
+
+### Website campaigns and occasions (`SiteExperience.astro`)
+
+What Marketing > Website Campaigns and Marketing > Website Occasions publish is drawn in the
+visitor's browser by one renderer, `src/experience/`, on all four websites. A page asks the
+server what it shows as it opens (`GET {serverUrl}/wx/config`, cached) and never waits for
+the answer: a slow or failing API leaves the page exactly as it was built.
+
+```astro
+---
+import SiteExperience from '@duncit/brand/SiteExperience.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
+---
+
+<body>
+  <SiteExperience site="MAIN" graphqlUrl={graphqlUrl} serverUrl={serverUrl} app="main-website" t={t} />
+  <ExperienceSlot name="TOP_BAR" />
+  <ExperienceSlot name="HEADER" />
+  <slot />
+</body>
+```
+
+| Component | Props | Where |
+| --- | --- | --- |
+| `SiteExperience.astro` | `site`, `graphqlUrl`, `serverUrl`, `app`, `t?` | Once, in every layout's `<body>`. |
+| `ExperienceSlot.astro` | `name`, `class?` | `TOP_BAR`, `HEADER`, `FOOTER` on every page; `HERO`, `INLINE_PRIMARY`, `INLINE_SECONDARY` on the home page. `HERO` wraps the site's own opening banner. |
+| `ExperienceLanding.astro` | `homeUrl?`, `t?` | The shell behind `/campaign/<slug>` and `/occasion/<slug>` (holds the `PAGE` slot). |
+| `experience-preview` | `isExperiencePreview(search?)` | Nothing that counts or remembers a visit may start when it is true (GA and short-link attribution check it). |
+
+The slots a website must render are listed on the server (`wx.sites.ts`); `FLOATING`,
+`POPUP`, `OVERLAY` and `STICKY_BOTTOM` are made by the renderer and need no markup. An empty
+slot takes no room (`display: contents`), so `class` on it is only for handing down the
+`--wx-*` properties below.
+
+**Hooks in a site's own markup**
+
+| Hook | Meaning |
+| --- | --- |
+| `data-wx-anchor="HEADER"` | The header's positioned bar. Garland, artwork and badge hang on it. |
+| `data-wx-anchor="HERO"` | The opening banner's positioned, isolated box. Occasion artwork goes behind its words. |
+| `data-brand-logo` | Set by `BrandLogo`. An occasion's logo stands in its place at the same size. |
+| `data-wx-follow` | A fixed header that moves with the top bar. |
+| `--wx-top` | Read by a site's header: the room a bar above it takes right now (`top: var(--wx-top, 0px)`). |
+| `--wx-hero-margin`, `--wx-flow-inline`, `--wx-flow-max` | Set on a slot's `class` to fit a campaign's banner to the site's own panels. |
+
+**What it holds to.** The first item of a group the visitor can see wins, in the order the
+server sent (campaigns before occasions). One dialog at a time, with the site's cooldown and
+session limit; dialogs and floating things wait while the privacy banner is open, and nothing
+takes a place something was closed in. Text goes in as text nodes, addresses through one
+`safeUrl`, colours only as `#RRGGBB`. Every component returns what it put on the page: at its
+end the logo, colours, opening banner and every inline style are back exactly as they were.
+`prefers-reduced-motion` stops everything that moves.
+
+**What is remembered.** `localStorage` / `sessionStorage` keys under `wx:` hold what was
+closed, how often something was shown and whether a form was sent. The A/B variant and the
+"first time" marks are kept only while analytics is allowed. Figures are counters, sent in
+batches and only with that consent.
+
+**Preview.** An address with `?wx_preview=<token>` shows drafts (`POST {serverUrl}/wx/preview`),
+counts and remembers nothing, and talks with the Marketing console that framed it by
+`postMessage`, only with the origin the server names.
+
+Adding a component: its registry entry on the server, its `Draw` function in
+`src/experience/components`, and its line in `components/index.ts`. Its words come from the
+campaign; a label around them goes to `website.brand.experience.*` through `copy.ts`.
 
 ### `ThemeToggle.astro`
 

@@ -61,6 +61,13 @@ export interface PublishedPost {
   figures: Figures;
   gaps: Gaps;
   read_at: Date | null;
+  /** When the network was last asked and still had it. */
+  seen_at: Date | null;
+  /** When it was noticed that the network no longer has it; null while it does, or while nobody could ask. */
+  gone_at: Date | null;
+  /** When somebody said they had seen that, and who. */
+  acknowledged_at: Date | null;
+  acknowledged_by: string | null;
 }
 
 type Common = Pick<
@@ -93,6 +100,8 @@ export interface SocialCampaign extends Common {
   figures_at: Date | null;
   /** Set while its figures are being read, so two reads never cross. */
   reading_at: Date | null;
+  /** When the network was last asked whether it still has the posts. */
+  checked_at: Date | null;
   /** A plain string: an account that goes must not take the campaign with it. */
   created_by: string | null;
   created_at: Date;
@@ -143,6 +152,10 @@ const publishedSchema = new Schema<PublishedPost>(
     figures,
     gaps: figures,
     read_at: when,
+    seen_at: when,
+    gone_at: when,
+    acknowledged_at: when,
+    acknowledged_by: { type: String, default: null },
   },
   { _id: false, minimize: false }
 );
@@ -182,6 +195,7 @@ const schema = new Schema<SocialCampaign>(
     gaps: figures,
     figures_at: when,
     reading_at: when,
+    checked_at: when,
     created_by: { type: String, default: null },
   },
   // Figures nobody has read yet are an empty object, not a missing one, here and on each post.

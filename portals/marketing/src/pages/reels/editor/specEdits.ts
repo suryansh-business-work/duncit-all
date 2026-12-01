@@ -1,5 +1,5 @@
 import { frameOf } from '../composition/aspect';
-import type { ReelAsset, ReelMusic, ReelOverlay, ReelScene, ReelSpec, ReelText, ReelVoiceover } from '../types';
+import type { ReelAsset, ReelEndCard, ReelLowerThird, ReelMusic, ReelOverlay, ReelScene, ReelSpec, ReelText, ReelVoiceover } from '../types';
 import { DEFAULT_SCENE_MS, REEL_EDIT_LIMITS } from './limits';
 
 /**
@@ -205,6 +205,21 @@ export const updateSettings = (spec: ReelSpec, patch: ReelSettingsPatch): ReelSp
   ...patch,
   ...(patch.aspect ? frameOf({ ...spec, aspect: patch.aspect }) : {}),
 });
+
+/** The closing card, or none. */
+export const setEndCard = (spec: ReelSpec, end_card: ReelEndCard | null): ReelSpec => ({ ...spec, end_card });
+
+const withStrips = (spec: ReelSpec, lower_thirds: ReelLowerThird[]): ReelSpec => ({ ...spec, lower_thirds });
+
+export const addStrip = (spec: ReelSpec, title: string): ReelSpec =>
+  spec.lower_thirds.length >= REEL_EDIT_LIMITS.maxLowerThirds
+    ? spec
+    : withStrips(spec, [...spec.lower_thirds, { id: newId('l'), title, subtitle: '', side: 'LEFT', start_ms: 0, duration_ms: DEFAULT_SCENE_MS }]);
+
+export const updateStrip = (spec: ReelSpec, next: ReelLowerThird): ReelSpec =>
+  withStrips(spec, spec.lower_thirds.map((strip) => (strip.id === next.id ? next : strip)));
+
+export const removeStrip = (spec: ReelSpec, id: string): ReelSpec => withStrips(spec, spec.lower_thirds.filter((strip) => strip.id !== id));
 
 /** Changes the voiceover's volume; a reel without one has nothing to change. */
 export const updateVoiceover = (spec: ReelSpec, patch: Partial<ReelVoiceover>): ReelSpec =>

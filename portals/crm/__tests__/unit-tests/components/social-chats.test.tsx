@@ -29,6 +29,7 @@ const chat = (over: Partial<SocialChatMatch> = {}): SocialChatMatch => ({
     username: 'asha.k',
     name: 'Asha K',
     avatar_url: 'https://cdn.example/a.jpg',
+    profile_url: 'https://www.instagram.com/asha.k',
   },
   last_message_at: '2026-11-29T10:00:00.000Z',
   last_message_text: 'Is Sunday open?',
@@ -37,6 +38,7 @@ const chat = (over: Partial<SocialChatMatch> = {}): SocialChatMatch => ({
   chat_label: 'HOT_LEAD',
   chat_score_reason: 'Wants to host on Sunday.',
   matched_on: ['HANDLE', 'PHONE'],
+  mapped: false,
   ...over,
 });
 
@@ -93,6 +95,7 @@ describe('SocialChatsSection', () => {
     expect(row).toHaveTextContent('Score 82 · Hot lead');
     expect(row).toHaveTextContent('Wants to host on Sunday.');
     expect(row).toHaveTextContent('Matched onHandlePhone');
+    expect(within(row).queryByTestId('social-chat-mapped')).not.toBeInTheDocument();
     expect(row).toHaveAttribute('aria-pressed', 'false');
     expect(within(list).getByTestId('social-chat-c2')).toHaveTextContent('X · Duncit X');
     expect(screen.getByText('Pick a chat to read its messages.')).toBeInTheDocument();
@@ -129,6 +132,24 @@ describe('SocialChatsSection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('No messages are stored for this chat.')).toBeInTheDocument();
     expect(screen.getByTestId('social-chat-c9')).toHaveTextContent('Unknown person');
+  });
+});
+
+describe('a chat mapped to the lead', () => {
+  it('says so first, before what it matched on, from what the server answers', async () => {
+    const matched = chat({ conversation_id: 'c2', participant: { ...chat().participant, name: 'Ravi' } });
+    renderSection([listMock([chat({ mapped: true }), matched])]);
+    const row = await screen.findByTestId('social-chat-c1');
+    expect(row).toHaveTextContent('Matched onMapped to this leadHandlePhone');
+    expect(within(row).getByTestId('social-chat-mapped')).toHaveClass('MuiChip-colorSuccess');
+    expect(within(screen.getByTestId('social-chat-c2')).queryByText('Mapped to this lead')).not.toBeInTheDocument();
+  });
+
+  it('says so on its own when nothing on the lead matches the chat', () => {
+    render(<ChatListItem chat={chat({ mapped: true, matched_on: [] })} selected={false} onSelect={vi.fn()} />);
+    const row = screen.getByTestId('social-chat-c1');
+    expect(row).toHaveTextContent('Matched onMapped to this lead');
+    for (const other of ['Handle', 'Phone', 'Email', 'Marketing lead']) expect(within(row).queryByText(other)).not.toBeInTheDocument();
   });
 });
 

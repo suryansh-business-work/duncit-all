@@ -42,15 +42,7 @@ describe('summarizeCommunicationLog', () => {
 });
 
 describe('requestCommunicationTranscript', () => {
-  it('starts the automatic summary once the transcript is ready', async () => {
-    store.requestTranscript.mockResolvedValue({ id: 'log1', transcript_status: 'READY' });
-
-    await Mutation.requestCommunicationTranscript({}, { id: 'log1' }, crm());
-
-    expect(background).toHaveBeenCalledWith('log1');
-  });
-
-  it.each(['FAILED', 'PENDING'])('starts no summary when the transcript is %s', async (status) => {
+  it.each(['FAILED', 'PENDING'])('answers the log as %s; the summary follows the transcript, not the request', async (status) => {
     store.requestTranscript.mockResolvedValue({ id: 'log1', transcript_status: status });
 
     await expect(Mutation.requestCommunicationTranscript({}, { id: 'log1' }, crm())).resolves.toEqual({ id: 'log1', transcript_status: status });

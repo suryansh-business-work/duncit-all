@@ -6,6 +6,7 @@ import { audienceKindLabel, channelLabel, listKindLabel, stateLabel, type T } fr
 import type { CampaignRow } from '../queries';
 import { clickRate, openRate, type CampaignNumbers } from '../rates';
 import { StateChip } from '../shared/history';
+import DeletedChip from '../social/deleted/DeletedChip';
 
 type Column = DuncitColumn<CampaignRow>;
 
@@ -51,14 +52,20 @@ const channelColumn = (t: T): Column => ({
   valueGetter: (row) => channelLabel(t, row.channel),
 });
 
-const stateColumn = (t: T): Column => ({
+const stateColumn = (t: T, withPosts: boolean): Column => ({
   field: 'state',
   headerName: t('shell.common.status'),
   type: 'enum',
-  width: 130,
+  // Posts that were taken down are told beside it.
+  width: withPosts ? 260 : 130,
   options: CAMPAIGN_STATES.map((value) => ({ value, label: stateLabel(t, value) })),
   valueGetter: (row) => stateLabel(t, row.state),
-  cellRenderer: (row) => <StateChip state={row.state} />,
+  cellRenderer: (row) => (
+    <Stack component="span" direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+      <StateChip state={row.state} />
+      <DeletedChip campaign={row} />
+    </Stack>
+  ),
 });
 
 const audienceColumn = (t: T): Column => ({
@@ -141,7 +148,7 @@ export function campaignColumns({ t, numbers, formatDateTime, channels, actions 
   return [
     nameColumn(t),
     ...(several ? [channelColumn(t)] : []),
-    stateColumn(t),
+    stateColumn(t, channels.some(isSocialChannel)),
     audienceColumn(t),
     ...(channels.every(isSocialChannel) ? postColumns(t, numbers) : messageColumns(t, numbers)),
     figureColumn('conversions', t('marketing.campaigns.column.conversions'), numbers),

@@ -304,6 +304,15 @@ export const SURFACES: readonly Surface[] = [
       'The console for every file uploaded anywhere on Duncit — images, videos, documents, reel exports and app builds: a dashboard of storage by store, kind, surface and uploader with disk usage and AI scan results; a searchable file table and folder browser with each file\'s full history (who uploaded or deleted it, when and from where); uploads, including a signed upload link for scripts and import from a URL; the upload settings; and the Media Organizer. Files over ImageKit\'s 20 MB limit are kept on Duncit\'s own server.',
   },
   {
+    key: 'workflows',
+    name: 'Workflows',
+    kind: 'PORTAL',
+    host: 'workflows.duncit.com',
+    dev_port: 2051,
+    summary:
+      'The console where Duncit does repeated work by itself: workflows drawn on a canvas from steps that reach every Duncit console\'s tools, Duncit Intel, AI decisions and AI agents; run by hand, on a schedule or from an AI client; with live runs, replay, approvals by people, changes taken back, ratings, insights, logs of every AI decision with lessons, and settings that keep risky changes with a person.',
+  },
+  {
     key: 'ecomm',
     name: 'Duncit Pet Store',
     kind: 'WEBSITE',

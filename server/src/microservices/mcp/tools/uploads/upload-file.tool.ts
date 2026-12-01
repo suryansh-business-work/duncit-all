@@ -1,6 +1,7 @@
 import { GraphQLError, parse, type DocumentNode } from 'graphql';
 import { z } from 'zod';
 import { UPLOAD_FILE_LIMITS } from '../../catalog/limits';
+import { HAND_OVER_FILE, UPLOAD_TOOL_NAME } from '../../execute/upload-link';
 import { ToolInputError } from '../../execute/validate';
 import { GATEWAY_ENDPOINT, MAX_BASE64_FILE_CHARS } from '../../mcp.constants';
 import { defineTool } from '../define';
@@ -17,20 +18,20 @@ import type { ToolContext } from '../tool.types';
  *
  *  - `file`: ChatGPT hands the tool a file from the conversation as
  *    `{ download_url, file_id }` (declared in `_meta`, see FILE_PARAMS) and the
- *    server downloads it;
+ *    server downloads it. OpenAI takes the parameter as a file only when the
+ *    object declares all four properties and requires exactly those two;
  *  - `file_url`: the server downloads a public https link;
  *  - `file_base64`: the content itself.
  *
- * A signed link (`signed_url: true`) stays as the fourth, for a client that can
- * reach the internet. All go through the same GraphQL operations as the Uploads
- * console, as the signed-in person, so the same roles and checks apply.
+ * A signed link (`signed_url: true`) stays for callers that already send it and
+ * can reach the internet; ChatGPT is refused (execute/upload-link.ts). All go
+ * through the same GraphQL operations as the Uploads console, as the signed-in
+ * person, so the same roles and checks apply.
  *
  * Hand-written rather than derived from GraphQL so that it can be listed on the
  * gateway itself: a client only passes a file to a tool it sees directly, never
  * to one it reaches through mcp_call_tool.
  */
-
-export const UPLOAD_TOOL_NAME = 'uploads_upload_file';
 
 /** The tool parameter ChatGPT may fill with a file from the conversation. */
 const FILE_PARAMS = { 'openai/fileParams': ['file'] } as const;
@@ -125,28 +126,32 @@ const CREATE_LINK = parse(/* GraphQL */ `
   }
 `);
 
+/** `file` came as text, or without what ChatGPT puts in it. */
+const NOT_HANDED_OVER = { error: `the file did not come through, only its name or path. ${HAND_OVER_FILE}` };
+
 const schema = z
   .object({
     file: z
-      .object({
-        download_url: z.string().min(1).max(8000).describe('Filled in by the AI client: where the server downloads the file from.'),
-        file_id: z.string().max(400).optional().describe('Filled in by the AI client.'),
-        file_name: z.string().max(400).optional(),
-        mime_type: z.string().max(200).optional(),
-      })
+      .object(
+        {
+          download_url: z.string(NOT_HANDED_OVER).min(1).max(8000).describe('Put in by ChatGPT: where the server downloads the file from.'),
+          file_id: z.string({ error: 'ChatGPT puts it in; a link of your own goes in file_url.' }).max(400).describe('Put in by ChatGPT.'),
+          mime_type: z.string().max(200).optional().describe('Put in by ChatGPT, when it knows it.'),
+          file_name: z.string().max(400).optional().describe('Put in by ChatGPT, when it knows it.'),
+        },
+        NOT_HANDED_OVER
+      )
       .optional()
-      .describe('A file attached to or generated in this conversation. Use it when your client can pass files (ChatGPT can). Never write it by hand.'),
+      .describe(
+        'A picture or file from this chat, attached by the user or made here: the first choice for every file in ChatGPT. Give the file itself (in ChatGPT its path, such as /mnt/data/poster.png) and ChatGPT puts download_url and file_id in its place.'
+      ),
     file_url: z.string().min(8).max(2048).optional().describe('A public https link to the file, which the server downloads.'),
     file_base64: z
       .string()
       .min(1)
       .max(MAX_BASE64_FILE_CHARS)
       .optional()
-      .describe('The whole file as base64, optionally after data:<mime>;base64, (a file of up to about 10 MB). For more, or if you cannot write it all in one call, use uploads_start_chunked_upload.'),
-    signed_url: z
-      .literal(true)
-      .optional()
-      .describe('Ask for a one-time link to POST the file to instead. Only useful when your own sandbox can reach the internet, or to hand to the user.'),
+      .describe('The whole file as base64, optionally after data:<mime>;base64, for a small file you can write out in full or a client that sends calls from code (up to about 10 MB; for more, uploads_start_chunked_upload).'),
     file_name: z.string().min(1).max(200).optional().describe('The name with its extension, e.g. "poster.png". Required with file_base64.'),
     mime_type: z.string().max(200).optional().describe('E.g. "image/png". It is checked against the content, so leave it out when unsure.'),
     folder: z.string().max(200).optional().describe('Where to file it, e.g. "marketing/banners". Default: "uploads".'),
@@ -159,6 +164,10 @@ const schema = z
       .default('PUBLIC')
       .describe('PUBLIC: anyone with the link, needed to publish on Instagram or Facebook. PRIVATE: no public link; use it for anything personal or confidential.'),
     description: z.string().max(500).optional().describe('What the file is, in a few words.'),
+    signed_url: z
+      .literal(true)
+      .optional()
+      .describe('Deprecated, and refused in ChatGPT: a chat cannot POST to a link. A program on a computer that reaches the internet calls uploads_create_upload_link instead.'),
   })
   .strict();
 
@@ -166,12 +175,15 @@ type UploadArgs = z.infer<typeof schema>;
 
 const SOURCES = ['file', 'file_url', 'file_base64', 'signed_url'] as const;
 
+/** What the model is told to choose from: a link is never the answer in a chat. */
+const CHOICES = SOURCES.filter((key) => key !== 'signed_url').join(', ');
+
 /** The one source given; a sentence the model can act on when there is none, or more than one. */
 export function sourceOf(args: UploadArgs): (typeof SOURCES)[number] {
   const given = SOURCES.filter((key) => args[key] !== undefined);
   if (given.length === 1) return given[0];
   const problem = given.length ? `You passed ${given.join(' and ')}.` : 'You passed none.';
-  throw new ToolInputError('INVALID_ARGUMENTS', `Pass exactly one of ${SOURCES.join(', ')}. ${problem}`);
+  throw new ToolInputError('INVALID_ARGUMENTS', `Pass exactly one of ${CHOICES}. ${problem}`);
 }
 
 /** A sandbox path or an http address, caught before the server tries to download it. */
@@ -179,7 +191,7 @@ function assertHttps(field: string, url: string): void {
   if (/^https:\/\//i.test(url.trim())) return;
   throw new ToolInputError(
     'INVALID_ARGUMENTS',
-    `${field} must be an https link the server can open. A path on your own side (such as /mnt/data/…) cannot be read from here: pass the file as file, as file_base64, or in parts with uploads_start_chunked_upload.`
+    `${field} must be an https link the server can open: a path on your own side (such as /mnt/data/…) means nothing to it. ${HAND_OVER_FILE}`
   );
 }
 
@@ -201,9 +213,10 @@ export const uploadFileTool = defineTool({
   title: 'Upload a file',
   description: [
     '[Uploads · Writes data] Stores one image, video, audio file, PDF, Office document, text, CSV or ZIP in Duncit and returns its record: file_id, public_url (the permanent https link), storage, file_name, mime_type, size_bytes, folder and created_at.',
-    'Pass exactly one source: file (a file from this conversation, on clients that pass files), file_url (a public https link), file_base64 (the content, up to about 10 MB), or signed_url: true (a one-time link to POST to; the last resort, because most chat sandboxes cannot reach the internet).',
-    'storage VPS keeps it on the VPS whatever its size, IMAGEKIT on ImageKit, AUTO decides. Files over about 10 MB without a link: uploads_start_chunked_upload.',
-    'Example: {"file_base64":"iVBORw0KGgo…","file_name":"poster.png","storage":"VPS","folder":"marketing/posters","mcp_reason":"The user asked to upload the poster."}',
+    'Pass exactly one of: file, a picture or file from this chat, attached or made here (in ChatGPT always this one; call this tool itself, because a file cannot travel through mcp_call_tool); file_url, a public https link the server downloads; file_base64, the content, for a small file you can write out in full or a client that sends calls from code (up to about 10 MB, above that uploads_start_chunked_upload).',
+    "Never try to POST a file from a chat's sandbox: it has no internet.",
+    'storage VPS keeps it on the VPS whatever its size, IMAGEKIT on ImageKit, AUTO decides.',
+    'Example: {"file_url":"https://example.com/poster.png","file_name":"poster.png","storage":"VPS","folder":"marketing/posters","mcp_reason":"The user asked to upload the poster."}',
     'Needs the Uploads manager role. public_url is what to give the user or to publish; an upload_url never is.',
   ].join(' '),
   category: 'uploads',
@@ -224,7 +237,7 @@ export const uploadFileTool = defineTool({
       const link = await run(context, CREATE_LINK, 'createUploadLink', { ...kept, file_name: args.file_name, mime_type: args.mime_type });
       return {
         link,
-        next: 'POST the file to upload_url, then call uploads_upload_session with upload_id for its public_url. If your sandbox cannot reach the internet, give the user the curl_example instead.',
+        next: 'POST the file to upload_url, then call uploads_upload_session with upload_id for its public_url. If you cannot reach it, give the user the curl_example instead.',
       };
     }
     if (!args.file_name) throw new ToolInputError('INVALID_ARGUMENTS', 'file_name is required with file_base64: the name with its extension, e.g. "poster.png".');

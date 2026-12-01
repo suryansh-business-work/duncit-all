@@ -28,6 +28,9 @@ import {
 export interface ComposerRequest {
   /** Editing this post; absent for a new one. */
   post?: SocialScheduledPost;
+  /** A new post that starts as a copy of this one, with no date. */
+  copyOf?: SocialScheduledPost;
+  /** The words to start with; over an edited post's own, the ones suggested for it. */
   text?: string;
   /** One picture an idea hands over; the composer can add more. */
   media_url?: string;
@@ -47,19 +50,21 @@ const DONE: Record<SocialPublishMode, string> = {
 const doneKey = (values: SocialPostFormValues) =>
   values.mode !== 'DRAFT' && values.needs_approval ? 'marketing.social.sentForApproval' : DONE[values.mode];
 
+/** A stored post as the composer opens it. */
+const valuesOf = (post: SocialScheduledPost) => ({
+  account_ids: post.targets.map((target) => target.account_id),
+  text: post.text,
+  media: postMedia(post),
+  needs_approval: post.needs_approval,
+  collaborators: post.collaborators,
+  labels: post.labels,
+  ...postOptionsOf(post),
+});
+
 function initialValues(request: ComposerRequest) {
-  const { post } = request;
-  if (post) {
-    return blankSocialPostValues({
-      account_ids: post.targets.map((target) => target.account_id),
-      text: post.text,
-      media: postMedia(post),
-      scheduled_at: post.scheduled_at ?? '',
-      needs_approval: post.needs_approval,
-      collaborators: post.collaborators,
-      ...postOptionsOf(post),
-    });
-  }
+  const { post, copyOf } = request;
+  if (post) return blankSocialPostValues({ ...valuesOf(post), text: request.text ?? post.text, scheduled_at: post.scheduled_at ?? '' });
+  if (copyOf) return blankSocialPostValues(valuesOf(copyOf));
   // Only what the request carries: an idea brings text, a calendar day brings a time, and a
   // spread `undefined` would otherwise wipe the blank defaults the schema needs.
   return blankSocialPostValues({

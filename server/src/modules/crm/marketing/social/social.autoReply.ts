@@ -16,6 +16,7 @@ import {
   type SocialAutoReplyDoc,
   type SocialAutoReplyRuleDoc,
 } from './social.autoReply.model';
+import { loadDmAutomation } from './social.automation.settings';
 import { pickDmRule, ruleMatches } from './social.autoReply.match';
 import { SocialConversationModel } from './social.conversation.model';
 import { sendDirectMessage } from './social.dm.send';
@@ -70,20 +71,30 @@ function rulesFor(accountId: string, kinds: readonly AutoReplyKind[]) {
     .lean<SocialAutoReplyRuleDoc[]>();
 }
 
-/** Under the cap: replies sent or waiting for a yes in the last 24 hours, for this account. */
+/** Under the cap: the rules' replies sent or waiting for a yes in the last 24 hours, for this account. The AI's have a cap of their own. */
 async function underCap(accountId: string, settings: SocialSettings): Promise<boolean> {
   const since = new Date(Date.now() - DAY_MS);
-  const used = await SocialAutoReplyModel.countDocuments({ account_id: accountId, status: { $in: CAPPED_STATUSES }, created_at: { $gte: since } });
+  const used = await SocialAutoReplyModel.countDocuments({ account_id: accountId, kind: { $ne: 'AI_CHAT' }, status: { $in: CAPPED_STATUSES }, created_at: { $gte: since } });
   return used < settings.auto_reply_daily_cap;
 }
 
 const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error)).slice(0, 1000);
 
+/** Whether what made this reply is still switched on: the rules' master switch, or the AI's own. */
+async function stillOn({ kind }: SocialAutoReplyDoc): Promise<boolean> {
+  if (kind === 'AI_CHAT') return (await loadDmAutomation()).ai_reply_enabled;
+  return (await loadSocialSettings()).auto_reply_enabled;
+}
+
 /** Send a drafted reply through the person-facing send path, and keep how it went. */
 async function sendReply(reply: SocialAutoReplyDoc, parentRunId?: string): Promise<void> {
-  const sender = { automation_rule_id: reply.rule_id, ...(parentRunId ? { parent_run_id: parentRunId } : {}) };
+  const sender = {
+    automation_rule_id: reply.rule_id,
+    ...(reply.kind === 'AI_CHAT' ? { agent_name: reply.rule_name } : {}),
+    ...(parentRunId ? { parent_run_id: parentRunId } : {}),
+  };
   try {
-    if (!(await loadSocialSettings()).auto_reply_enabled) throw new Error('Auto-replies were switched off before this one was sent.');
+    if (!(await stillOn(reply))) throw new Error('Auto-replies were switched off before this one was sent.');
     if (reply.conversation_id) await sendDirectMessage(reply.conversation_id, reply.text, sender);
     else await sendPrivateReply(reply.comment_id ?? '', reply.text, sender);
     await SocialAutoReplyModel.updateOne({ _id: reply._id }, { $set: { status: 'SENT', error: '' } });
@@ -93,6 +104,60 @@ async function sendReply(reply: SocialAutoReplyDoc, parentRunId?: string): Promi
   }
 }
 
+/** A reply about to be made: what made it, for which event, and what it says. */
+export interface ReplyDraft extends Target {
+  rule_id: string;
+  rule_name: string;
+  kind: SocialAutoReplyDoc['kind'];
+  text: string;
+}
+
+/** Keep a reply, once per inbound event; null when the event was already answered. */
+async function keepReply(draft: ReplyDraft, needsApproval: boolean): Promise<SocialAutoReplyDoc | null> {
+  try {
+    const doc = await SocialAutoReplyModel.create({
+      trigger_key: `${draft.account_id}:${draft.external_id}`,
+      rule_id: draft.rule_id,
+      rule_name: draft.rule_name,
+      kind: draft.kind,
+      account_id: draft.account_id,
+      conversation_id: draft.conversation_id ?? '',
+      comment_id: draft.comment_id ?? '',
+      text: draft.text,
+      status: needsApproval ? 'AWAITING_APPROVAL' : 'SENT',
+    });
+    return doc.toObject<SocialAutoReplyDoc>();
+  } catch (error) {
+    if (isDuplicateKeyError(error)) return null;
+    throw error;
+  }
+}
+
+/** Leave a kept reply in Approvals. */
+async function askFirst(reply: SocialAutoReplyDoc): Promise<void> {
+  const runId = await startRun({
+    workflow: 'INBOX_REPLY',
+    name: `Auto-reply “${reply.rule_name}” waiting for approval`,
+    trigger: 'WEBHOOK',
+    actor: AUTO_ACTOR,
+    links: { account_id: reply.account_id },
+    approval_required: true,
+  });
+  await recordStep(runId, 'draft', { status: 'WAITING', label: 'Reply to send once approved', output_summary: reply.text });
+  await SocialAutoReplyModel.updateOne({ _id: reply._id }, { $set: { run_id: runId } });
+}
+
+/**
+ * Keep a reply once per inbound event, then send it (a refusal is thrown) or
+ * leave it in Approvals. False when the event was already answered.
+ */
+export async function dispatchReply(draft: ReplyDraft, needsApproval: boolean): Promise<boolean> {
+  const reply = await keepReply(draft, needsApproval);
+  if (!reply) return false;
+  await (needsApproval ? askFirst(reply) : sendReply(reply));
+  return true;
+}
+
 /** Draft the rule's reply once per inbound event, then send it or leave it in Approvals. */
 async function fire(rule: SocialAutoReplyRuleDoc, target: Target, settings: SocialSettings): Promise<void> {
   if (!(await underCap(target.account_id, settings))) {
@@ -100,39 +165,10 @@ async function fire(rule: SocialAutoReplyRuleDoc, target: Target, settings: Soci
     return;
   }
   const needsApproval = settings.auto_reply_requires_approval && !rule.trusted;
-  let reply: SocialAutoReplyDoc;
-  try {
-    reply = (
-      await SocialAutoReplyModel.create({
-        trigger_key: `${target.account_id}:${target.external_id}`,
-        rule_id: String(rule._id),
-        rule_name: rule.name,
-        kind: rule.kind,
-        account_id: target.account_id,
-        conversation_id: target.conversation_id ?? '',
-        comment_id: target.comment_id ?? '',
-        text: rule.reply_text,
-        status: needsApproval ? 'AWAITING_APPROVAL' : 'SENT',
-      })
-    ).toObject<SocialAutoReplyDoc>();
-  } catch (error) {
-    if (isDuplicateKeyError(error)) return; // This event was already answered.
-    throw error;
-  }
-  if (!needsApproval) {
-    await sendReply(reply).catch((error: unknown) => logs.server.warn(COMPONENT, 'send', { error, rule_id: reply.rule_id }));
-    return;
-  }
-  const runId = await startRun({
-    workflow: 'INBOX_REPLY',
-    name: `Auto-reply “${rule.name}” waiting for approval`,
-    trigger: 'WEBHOOK',
-    actor: AUTO_ACTOR,
-    links: { account_id: target.account_id },
-    approval_required: true,
-  });
-  await recordStep(runId, 'draft', { status: 'WAITING', label: 'Reply to send once approved', output_summary: rule.reply_text });
-  await SocialAutoReplyModel.updateOne({ _id: reply._id }, { $set: { run_id: runId } });
+  const reply = await keepReply({ ...target, rule_id: String(rule._id), rule_name: rule.name, kind: rule.kind, text: rule.reply_text }, needsApproval);
+  if (!reply) return; // This event was already answered.
+  if (needsApproval) await askFirst(reply);
+  else await sendReply(reply).catch((error: unknown) => logs.server.warn(COMPONENT, 'send', { error, rule_id: reply.rule_id }));
 }
 
 export async function autoReplyToDm(dm: InboundDm): Promise<void> {

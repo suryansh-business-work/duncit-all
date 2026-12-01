@@ -60,6 +60,7 @@ describe('a stored campaign', () => {
       media: { url: 'https://cdn.test/a.jpg', filename: 'a.jpg' },
       buttons: [{ index: 0, value: '', url: 'https://duncit.com/book' }],
       repeat_every_days: 7,
+      include_unnamed: true,
       ignore_quiet: true,
       audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'] },
     },
@@ -76,6 +77,7 @@ describe('a stored campaign', () => {
       media_url: 'https://cdn.test/a.jpg',
       media_filename: 'a.jpg',
       repeat_every_days: '7',
+      include_unnamed: true,
       ignore_quiet: true,
       when: 'NOW',
     });
@@ -117,6 +119,7 @@ describe('a stored campaign', () => {
       ignore_quiet: true,
       wa_campaign_name: 'diwali_offer',
       repeat_every_days: '7',
+      include_unnamed: true,
     });
   });
 });
@@ -137,9 +140,11 @@ describe('what is sent to the server', () => {
         { index: 1, value: 'pune', url: '' },
       ],
       repeat_every_days: 0,
+      include_unnamed: false,
       ignore_quiet: false,
       schedule: { when: 'DRAFT' },
     });
+    expect(toDraftInput({ ...values, include_unnamed: true }, undefined, rules())).toMatchObject({ include_unnamed: true });
     expect(toDraftInput(values, undefined, rules())).not.toHaveProperty('id');
     expect(toDraftInput(values, undefined, rules())).toMatchObject({ media: null });
   });

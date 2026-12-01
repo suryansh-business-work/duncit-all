@@ -1,4 +1,4 @@
-import { addDays, addHours, addMonths, endOfMonth, endOfWeek, format, isValid, parse, startOfMonth, startOfWeek } from 'date-fns';
+import { addDays, addHours, addMonths, differenceInCalendarDays, endOfMonth, endOfWeek, format, isValid, parse, startOfMonth, startOfWeek } from 'date-fns';
 
 /**
  * A month as the calendar draws it: whole weeks, Monday first, the days of
@@ -77,6 +77,10 @@ export function gridRange(weeks: readonly string[][]): { from: string; to: strin
   const last = days.at(-1) ?? first;
   return { from: dayDate(first).toISOString(), to: addDays(dayDate(last), 1).toISOString() };
 }
+
+/** The same hour as many days on (or back) as lie between two day keys. */
+export const movedToDay = (at: string, fromDay: string, toDay: string): string =>
+  addDays(new Date(at), differenceInCalendarDays(dayDate(toDay), dayDate(fromDay))).toISOString();
 
 /** A sensible time for a post started from a day: an hour from now today, 10:00 on a later day. */
 export function suggestedTime(day: string, today: string): string {

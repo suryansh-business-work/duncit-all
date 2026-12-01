@@ -50,6 +50,7 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import LockIcon from '@mui/icons-material/Lock';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
+import AutoAwesomeMotionIcon from '@mui/icons-material/AutoAwesomeMotion';
 import MovieIcon from '@mui/icons-material/Movie';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import NewspaperIcon from '@mui/icons-material/Newspaper';
@@ -72,6 +73,7 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import StarRateIcon from '@mui/icons-material/StarRate';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import HearingIcon from '@mui/icons-material/Hearing';
 import TerminalIcon from '@mui/icons-material/Terminal';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import TuneIcon from '@mui/icons-material/Tune';
@@ -95,6 +97,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   android: AndroidIcon,
   apple: AppleIcon,
   installMobile: InstallMobileIcon,
+  hearing: HearingIcon,
   article: ArticleIcon,
   block: BlockIcon,
   bug: BugReportIcon,
@@ -143,6 +146,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   marketplace: StorefrontIcon,
   menuBook: MenuBookIcon,
   movie: MovieIcon,
+  videoSparkle: AutoAwesomeMotionIcon,
   newspaper: NewspaperIcon,
   northstar: InsightsIcon,
   notifications: NotificationsIcon,

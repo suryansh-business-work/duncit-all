@@ -3,7 +3,7 @@ import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { logs } from '@observability/log';
 import { driveThumbnail } from './reel.drive';
 import type { ReelAsset, ReelMessage } from './reel.model';
-import { sanitizeSpec, type ReelSpec } from './reel.edit';
+import { keepingNewParts, sanitizeSpec, type ReelSpec } from './reel.edit';
 
 /**
  * One turn of the Reel Studio editor.
@@ -152,6 +152,6 @@ export async function directReel(input: DirectorInput): Promise<DirectorTurn> {
   return {
     ok: true,
     reply: reply || (changed ? 'Updated the reel.' : 'Nothing to change.'),
-    spec: changed ? sanitizeSpec(answer.spec, input.assets) : null,
+    spec: changed ? sanitizeSpec(keepingNewParts(answer.spec, input.spec), input.assets) : null,
   };
 }

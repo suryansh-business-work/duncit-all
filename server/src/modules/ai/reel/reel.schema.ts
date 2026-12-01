@@ -14,7 +14,7 @@ export const reelTypeDefs = gql`
     UPLOAD
     "A stock library file with its licence line: a Pexels photo or video kept by its CDN address, or a Pixabay photo or video or a Jamendo track copied into the media store."
     STOCK
-    "Sound made here — a voiceover."
+    "Made here: a voiceover, or a clip rendered on a staff GPU by Video Generation."
     GENERATED
   }
 
@@ -110,6 +110,19 @@ export const reelTypeDefs = gql`
     PORTRAIT
     SQUARE
     LANDSCAPE
+  }
+
+  "How a logo arrives: at once, fading in, popping in, or sliding in."
+  enum ReelLogoAnimation {
+    NONE
+    FADE
+    POP
+    SLIDE
+  }
+
+  enum ReelSide {
+    LEFT
+    RIGHT
   }
 
   "How CAPTION texts are drawn: words alone, on a pill, or lit word by word."
@@ -215,6 +228,33 @@ export const reelTypeDefs = gql`
     watermark_width_pct: Float!
     "#RRGGBB for pills and highlights; empty for none."
     primary_color: String!
+    "How the watermark arrives on the first frames."
+    watermark_animation: ReelLogoAnimation!
+  }
+
+  "A name strip over the footage. Times are milliseconds from the start of the reel."
+  type ReelLowerThird {
+    id: ID!
+    title: String!
+    subtitle: String!
+    side: ReelSide!
+    start_ms: Int!
+    duration_ms: Int!
+  }
+
+  "The closing card, after the last scene."
+  type ReelEndCard {
+    headline: String!
+    "The words on the button drawn on the card; empty for no button. The button in a video cannot be pressed: the watch page has a real one."
+    button_label: String!
+    "The address under the button, as it should be read; empty for none."
+    link_text: String!
+    duration_ms: Int!
+    background: String!
+    color: String!
+    "An IMAGE asset of the project; empty for no logo."
+    logo_asset_id: String!
+    logo_animation: ReelLogoAnimation!
   }
 
   type ReelCaptions {
@@ -238,6 +278,9 @@ export const reelTypeDefs = gql`
     voiceover: ReelVoiceover
     brand: ReelBrand!
     captions: ReelCaptions!
+    lower_thirds: [ReelLowerThird!]!
+    "Null for a reel that ends on its last scene."
+    end_card: ReelEndCard
   }
 
   type ReelMessage {

@@ -37,6 +37,7 @@ export const MCP_CATEGORIES = [
   { key: 'challenges', label: 'Challenges', description: 'Challenges, challenge tools and pod challenges.' },
   { key: 'gig-jobs', label: 'Gig jobs', description: 'Gigs, freelancers and their interests.' },
   { key: 'ai', label: 'AI', description: 'The AI portal dashboard, AI features, the prompt library, usage, monitoring, automations and the Agent.' },
+  { key: 'workflows', label: 'Workflows', description: 'Workflows that do repeated Duncit work by themselves: build and change them step by step, run, pause, stop, retry and take back runs, schedules, approvals, AI decisions and lessons, ratings and insights.' },
   { key: 'website', label: 'Website & CMS', description: 'Website content, navigation, reels, CMS pages, public pages and newsletter.' },
   { key: 'hr', label: 'HR', description: 'Job applications, the team structure (seats, salary, share links), employee records (hire, job changes, pay revisions, bank details, exits, rehires and the worker history, linked to each person’s monthly targets) and HR settings.' },
   { key: 'legal', label: 'Legal', description: 'Policies, acceptances, legal documents, contracts, grievances and account health appeals.' },
@@ -50,6 +51,12 @@ export const MCP_CATEGORIES = [
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
   { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
+  {
+    key: 'simulator',
+    label: 'App Web Simulator',
+    description:
+      'Real browsers on real Duncit applications: open an application on an emulated device, sign in with a saved account by its id, run and check steps, run scenarios, record, edit and render videos, and prepare them for Support Learnings or Marketing.',
+  },
   { key: 'tests', label: 'Testing & quality', description: 'The confidence dashboard, unit, E2E, stress and regression runs, E2E flows and the manual test board.' },
   { key: 'ads', label: 'Ads', description: 'Ad requests and campaigns.' },
   { key: 'chat', label: 'Chat', description: 'Pod chats and staff chat.' },
@@ -243,10 +250,13 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiPromptLibraryTypeDefs: 'ai',
   openAiUsageTypeDefs: 'ai',
   openAiModelTypeDefs: 'ai',
+  speechTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
+  aiLimitsTypeDefs: 'ai',
   aiOverviewTypeDefs: 'ai',
   aiMonitoringTypeDefs: 'ai',
   automationTypeDefs: 'ai',
+  workflowTypeDefs: 'workflows',
 
   websiteContentTypeDefs: 'website',
   somethingForYouTypeDefs: 'website',
@@ -324,6 +334,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   marketingTypeDefs: 'marketing',
   crmAudienceTypeDefs: 'marketing',
+  // What the contact mapping found for the people of an audience, and looking again.
+  contactMapTypeDefs: 'marketing',
   campaignTypeDefs: 'marketing',
   campaignAppTypeDefs: 'marketing',
   // Campaigns of posts on one network, and what the networks, the links and the accounts say of them.
@@ -332,17 +344,28 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   shortLinkTypeDefs: 'marketing',
   socialTypeDefs: 'marketing',
   socialPublishTypeDefs: 'marketing',
+  // Social Calendar: what the networks say of a post once it is out.
+  socialPostInsightsTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
   // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.
   socialChatTypeDefs: 'marketing',
+  // How the AI is asked to write into a chat, and the bell of what happened.
+  socialReplyTypeDefs: 'marketing',
+  // Direct Messages › Followers: who follows each account, the messages to them and the logs of both.
+  socialFollowerTypeDefs: 'marketing',
+  marketingAlertTypeDefs: 'marketing',
   igLeadTypeDefs: 'marketing',
+  competitorTypeDefs: 'marketing',
   socialIntelTypeDefs: 'marketing',
   // The one lead pipeline every source feeds, and its hand-over to the CRM.
   marketingLeadTypeDefs: 'marketing',
   // Outreach › Sequences: multi-step outreach to leads, stopped by a reply or an opt-out.
   outreachTypeDefs: 'marketing',
   occasionTypeDefs: 'marketing',
+  websiteExperienceTypeDefs: 'marketing',
+  websiteCampaignTypeDefs: 'marketing',
+  websiteOccasionTypeDefs: 'marketing',
   podPromoTypeDefs: 'marketing',
   // Create › Media Library and Banners: images for banners, and pod banners from a style or a written layout.
   mediaAssetTypeDefs: 'marketing',
@@ -353,6 +376,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   marketingAgentTypeDefs: 'marketing',
   // Reel Studio: reels cut from Drive footage, posted from the Marketing console.
   reelTypeDefs: 'marketing',
+  // Video Generation: clips rendered on the person's own GPU, then edited in Reel Studio.
+  videoGenTypeDefs: 'marketing',
 
   analyticsTypeDefs: 'analytics',
   entityAnalyticsTypeDefs: 'analytics',
@@ -367,6 +392,12 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   graphqlMonitorTypeDefs: 'logs',
 
   techTypeDefs: 'tech',
+  whisperTypeDefs: 'tech',
+  simulatorTypeDefs: 'simulator',
+  simulatorStudioTypeDefs: 'simulator',
+  simulatorAccountTypeDefs: 'simulator',
+  // The account vault's writes take a password: a person makes them in the Tech console.
+  simulatorVaultTypeDefs: null,
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',

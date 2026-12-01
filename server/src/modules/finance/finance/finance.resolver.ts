@@ -14,7 +14,7 @@ import { paymentReleaseService } from './paymentRelease.service';
 import { paymentReleaseGroupService } from './paymentReleaseGroup.service';
 import { computePodSettlement, venueUsageOf } from './settlement.service';
 import { breakdownService } from './breakdown.service';
-import { inclusionDefaults, inclusionOut, inclusionPatch, type InclusionOverride } from './pricingInclusion';
+import { inclusionDefaults, inclusionOut, inclusionPatch, pricingInclusionStaffOnly, type InclusionOverride } from './pricingInclusion';
 import { podCancellationService, type PodCancelKind } from './podCancellation.service';
 import { isRazorpayConfigured } from '@modules/finance/payment/razorpay.gateway';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -507,9 +507,10 @@ export const financeResolvers = {
       await assertUserFinanceScope(ctx, HOST_PRICING_STAFF, args.user_id);
       return writeHostInclusion(args.user_id, args.input);
     },
-    setMyVenuePricingInclusion: async (_p: unknown, args: { input: Record<string, unknown> }, ctx: GraphQLContext) => {
-      const user = requireRole(ctx, HOST_SELF);
-      return writeHostInclusion(user.id, args.input);
+    // Retired: kept so an installed app's Save is refused with the reason.
+    setMyVenuePricingInclusion: (_p: unknown, _args: unknown, ctx: GraphQLContext): never => {
+      requireAuth(ctx);
+      throw pricingInclusionStaffOnly();
     },
   },
 };

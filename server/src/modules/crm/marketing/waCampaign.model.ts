@@ -54,6 +54,8 @@ export interface WaCampaignDoc extends Document<Types.ObjectId>, CampaignCommon 
   template_category: string;
   msg_rate: number;
   template_params: string[];
+  /** People with no name on record get it too. */
+  include_unnamed: boolean;
   media: { url: string; filename: string } | null;
   buttons: WaCampaignButton[];
   tracked_links: WaTrackedLink[];
@@ -153,6 +155,7 @@ const waCampaignSchema = new Schema<WaCampaignDoc>(
     /** Ordered template variables. Each is literal text or carries {{tokens}}
      * resolved per recipient (see waCampaign.service). */
     template_params: { type: [String], default: [] },
+    include_unnamed: { type: Boolean, default: false },
     /** The header asset every message in this send carried, resolved once at
      * send time. Frozen for the same reason msg_rate is: the asset attached to
      * the campaign can be swapped in the AiSensy console, and a past send must

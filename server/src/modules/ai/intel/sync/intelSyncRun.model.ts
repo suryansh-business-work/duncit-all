@@ -1,7 +1,10 @@
 import { Schema, model, type Types } from 'mongoose';
+import { SYNC_STAGES, type SyncStage } from './intelSync.progress';
 
 /** One sync of one connector: what triggered it, what it read and wrote, and its log. Kept 30 days. */
 
+export const SYNC_TRIGGERS = ['MANUAL', 'SCHEDULE', 'WEBHOOK', 'CREATE', 'UPDATE', 'REBUILD'] as const;
+export type SyncTrigger = (typeof SYNC_TRIGGERS)[number];
 export type SyncRunStatus = 'QUEUED' | 'RUNNING' | 'SUCCESS' | 'PARTIAL' | 'FAILED' | 'SKIPPED';
 
 export interface IIntelSyncRun {
@@ -10,9 +13,15 @@ export interface IIntelSyncRun {
   connector_name: string;
   kind: string;
   mode: 'FULL' | 'INCREMENTAL';
-  trigger: 'MANUAL' | 'SCHEDULE' | 'WEBHOOK' | 'CREATE' | 'REBUILD';
+  trigger: SyncTrigger;
   status: SyncRunStatus;
   stats: { seen: number; indexed: number; unchanged: number; failed: number; deleted: number };
+  /** How far the run is (0 to 100), the stage it is in and what it is reading now. */
+  percent: number;
+  stage: SyncStage;
+  item: string;
+  /** Last sign of life from the server running it. */
+  heartbeat_at: Date | null;
   error: string;
   log: string[];
   started_by: string;
@@ -27,7 +36,7 @@ const intelSyncRunSchema = new Schema<IIntelSyncRun>(
     connector_name: { type: String, default: '' },
     kind: { type: String, required: true },
     mode: { type: String, enum: ['FULL', 'INCREMENTAL'], required: true },
-    trigger: { type: String, enum: ['MANUAL', 'SCHEDULE', 'WEBHOOK', 'CREATE', 'REBUILD'], required: true },
+    trigger: { type: String, enum: SYNC_TRIGGERS, required: true },
     status: { type: String, enum: ['QUEUED', 'RUNNING', 'SUCCESS', 'PARTIAL', 'FAILED', 'SKIPPED'], default: 'QUEUED', index: true },
     stats: {
       seen: { type: Number, default: 0 },
@@ -36,6 +45,10 @@ const intelSyncRunSchema = new Schema<IIntelSyncRun>(
       failed: { type: Number, default: 0 },
       deleted: { type: Number, default: 0 },
     },
+    percent: { type: Number, default: 0 },
+    stage: { type: String, enum: SYNC_STAGES, default: 'STARTING' },
+    item: { type: String, default: '' },
+    heartbeat_at: { type: Date, default: null },
     error: { type: String, default: '' },
     log: { type: [String], default: [] },
     started_by: { type: String, default: '' },

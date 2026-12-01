@@ -35,7 +35,7 @@ export const EXPIRY_ALERT_DAYS = SOCIAL_SETTINGS_DEFAULTS.expiry_alert_days;
 const CHECK_LIMIT = 200;
 const NOT_CONFIGURED = 'This network’s app is not set up yet — add it under Marketing › Settings › Integrations.';
 
-const PLATFORM_NAMES: Record<SocialPlatform, string> = {
+export const PLATFORM_NAMES: Record<SocialPlatform, string> = {
   INSTAGRAM: 'Instagram',
   FACEBOOK: 'Facebook',
   THREADS: 'Threads',

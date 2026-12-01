@@ -50,7 +50,6 @@ import { venueSetupRoutes } from './pages/venue-setup/venueSetupRoutes';
 import { bannerRoutes } from './pages/banner-kit-page/bannerRoutes';
 import { clubHostRoutes } from './pages/club-admin-hosts-page/clubHostRoutes';
 import HostPublishPage from './pages/publish-page/HostPublishPage';
-import HostOfferPricingPage from './pages/host-offer-pricing-page/HostOfferPricingPage';
 import {
   ClubsHub,
   HelpHub,
@@ -132,7 +131,6 @@ export default function App() {
       <Route path="/host/pod-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/pod-requests/:id" element={authed(<PodRequestDetailPage side="HOST" />)} />
       <Route path="/host/event-requests" element={authed(<EventRequestsPage targetType="HOST" scope="owner" />)} />
-      <Route path="/host/offer-pricing" element={authed(<HostOfferPricingPage />)} />
       <Route path="/become-host" element={authed(<BecomeHostPage />)} />
       {/* The two sidebar entries a not-yet-partner sees: each opens the Earn with
           Duncit page ON its own journey, so the click lands in the onboarding

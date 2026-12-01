@@ -1,6 +1,7 @@
 import { Typography, Box } from '@mui/material';
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import type { Translator } from '@duncit/app-settings';
+import { foundColumn } from '../found-contacts/columns';
 import { leadStatus, leadTypeLabel } from './labels';
 import { LEAD_TYPES, type CrmAudienceLead } from './types';
 
@@ -14,6 +15,13 @@ const renderLead = (row: CrmAudienceLead) => (
     </Typography>
   </Box>
 );
+
+/** The columns of a saved CRM audience's members: the leads, and what the mapping found for each. */
+export function getMemberColumns(t: Translator['t'], formatDate: (date: Date) => string): DuncitColumn<CrmAudienceLead>[] {
+  const columns = getLeadColumns(t, formatDate);
+  const after = columns.findIndex((column) => column.field === 'phone') + 1;
+  return [...columns.slice(0, after), foundColumn<CrmAudienceLead>(t), ...columns.slice(after)];
+}
 
 /** The columns of a CRM audience's leads, before and after it is saved. */
 export function getLeadColumns(t: Translator['t'], formatDate: (date: Date) => string): DuncitColumn<CrmAudienceLead>[] {

@@ -20,10 +20,7 @@ export function WaLogsScreen() {
   const { t } = useTranslation();
   const state = useWaLogs();
   const { list } = state;
-  const picked = useSelection(
-    { search: `${state.view}/${state.level}/${state.source}/${state.search.trim()}` },
-    list.total,
-  );
+  const picked = useSelection(state.query, list.total);
   const [current, setCurrent] = useState<WaLog | null>(null);
   const [resolving, setResolving] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<string | null>(null);
@@ -32,9 +29,8 @@ export function WaLogsScreen() {
     () => fireAndForget(refresh(), logs.crmApp, 'crm-app/WaLogs', 'refresh'),
     [refresh],
   );
-  const openIds = list.rows
-    .filter((log) => picked.has(log.id) && !log.resolved_at)
-    .map((log) => log.id);
+  const open = list.rows.filter((log) => !log.resolved_at).map((log) => log.id);
+  const openIds = open.filter((id) => picked.has(id));
 
   const resolved = (count: number) => {
     setStatus(t('crmWaGen.logs.resolved', { count }));
@@ -56,7 +52,14 @@ export function WaLogsScreen() {
         onRefresh={reload}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ gap: 8, paddingBottom: MOBILE.gutter }}
-        ListHeaderComponent={<LogFilters state={state} status={status} />}
+        ListHeaderComponent={
+          <LogFilters
+            state={state}
+            status={status}
+            openCount={open.length}
+            onSelectAll={() => picked.selectIds(open)}
+          />
+        }
         renderItem={({ item }) => (
           <View style={{ paddingHorizontal: MOBILE.gutter }}>
             <LogRow

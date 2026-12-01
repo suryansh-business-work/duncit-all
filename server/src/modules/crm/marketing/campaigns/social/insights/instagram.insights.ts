@@ -4,7 +4,7 @@ import { isGraphId } from '../../../social/providers/meta.media';
 import { DAY_MS } from '../../campaign.types';
 import { askGraph, fill, withheld, type GraphAnswer, type GraphInsight } from './graph.insights';
 import type { InsightAccount, InsightDay, InsightPost, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, inTurn, metricsOf, missing, orGap, postKey, put, whole } from './reading';
+import { allowed, blank, inTurn, lookEach, metricsOf, missing, orGap, postKey, put, whole } from './reading';
 
 /**
  * Instagram's own insights: `GET /{media}/insights` and `GET /{account}/insights`.
@@ -114,4 +114,5 @@ export const instagramInsights: NetworkInsights = {
   account: ACCOUNT,
   readPostInsights: (account, posts, now) => inTurn(posts, postKey, POST_METRICS, (post) => readPost(account, post, now)),
   readAccountInsights: (account, days) => inTurn(days, (day) => day.key, ACCOUNT_METRICS, (day) => readDay(account, day)),
+  lookUp: (account, posts) => lookEach(posts.filter((post) => isGraphId(post.external_id)), (id) => get(account, `/${id}`, { fields: 'id' })),
 };

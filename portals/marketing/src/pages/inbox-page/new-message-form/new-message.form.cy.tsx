@@ -2,11 +2,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { renderWithProviders } from '../../../../__tests__/testkit';
-import { makeInboxAccount, makeThread, sendNewMessageErrorMock, sendNewMessageMock, sendNewMessageNoDataMock } from '../../../../__tests__/mocks';
+import {
+  makeInboxAccount,
+  makeThread,
+  sendNewMessageErrorMock,
+  sendNewMessageMock,
+  sendNewMessageNoDataMock,
+  sendNewMessageStrangerMock,
+} from '../../../../__tests__/mocks';
 import { blankNewMessageValues, messageLength, messagingAccounts, newMessageMax, newMessageSchema, NewMessageDialog, NewMessageForm } from '.';
 
 const dialogsMock = vi.hoisted(() => ({ notify: vi.fn() }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/dialogs')>()), notify: dialogsMock.notify }));
+const copy = vi.hoisted(() => vi.fn());
+vi.mock('@duncit/utils', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/utils')>()), copyToClipboard: copy }));
 
 const t = (key: string, options?: { vars?: Record<string, string | number> }) => (options?.vars ? `${key}:${JSON.stringify(options.vars)}` : key);
 
@@ -161,5 +170,99 @@ describe('NewMessageDialog', () => {
     expect(await screen.findByTestId('new-message-error')).toHaveTextContent('The server did not confirm the message.');
     expect(onSent).not.toHaveBeenCalled();
     expect(dialogsMock.notify).not.toHaveBeenCalled();
+  });
+});
+
+describe('a new message to someone who never wrote', () => {
+  const PAGE = 'https://www.instagram.com/ourfavchapter_/';
+  const REFUSED = 'Duncit IG can message only people who have written to it first.';
+  const input = { account_id: 'ig', recipient: 'ourfavchapter_', text: 'Hello there' };
+  const opened = vi.fn();
+
+  /** Sends to a stranger and waits for the refusal. */
+  const refused = async (profileUrl: unknown = PAGE) => {
+    vi.stubGlobal('open', opened);
+    renderWithProviders(<NewMessageDialog accounts={ACCOUNTS} onClose={vi.fn()} onSent={vi.fn()} />, { mocks: [sendNewMessageStrangerMock(input, REFUSED, profileUrl)] });
+    fireEvent.change(screen.getByRole('textbox', { name: 'To' }), { target: { value: ` ${input.recipient} ` } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: input.text } });
+    fireEvent.click(screen.getByTestId('new-message-send'));
+    expect(await screen.findByTestId('new-message-error')).toHaveTextContent(REFUSED);
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('offers their page on the network: the words are copied first, then the page opens in a new tab', async () => {
+    copy.mockResolvedValue(true);
+    await refused();
+    expect(screen.getByTestId('new-message-by-hand')).toHaveTextContent('this copies your message and opens their page in Instagram.');
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: '  Hello again ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Open in Instagram' }));
+    await waitFor(() => expect(opened).toHaveBeenCalledWith(PAGE, '_blank', 'noopener,noreferrer'));
+    expect(copy).toHaveBeenCalledWith('Hello again');
+    expect(copy.mock.invocationCallOrder[0]).toBeLessThan(opened.mock.invocationCallOrder[0]);
+    expect(dialogsMock.notify).toHaveBeenCalledWith('Message copied. Paste it in Instagram.', 'success');
+    // Nothing was sent: what was written stays, to paste or to send once they write.
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveValue('  Hello again ');
+  });
+
+  it('still opens the page when the words could not be copied, and says so', async () => {
+    copy.mockResolvedValue(false);
+    await refused();
+    fireEvent.click(screen.getByTestId('new-message-open-in'));
+    await waitFor(() => expect(opened).toHaveBeenCalledWith(PAGE, '_blank', 'noopener,noreferrer'));
+    expect(dialogsMock.notify).toHaveBeenCalledWith('The message could not be copied. Select it and copy it yourself.', 'error');
+  });
+
+  it('has nothing to copy from an empty message', async () => {
+    await refused();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: '   ' } });
+    await waitFor(() => expect(screen.getByTestId('new-message-open-in')).toBeDisabled());
+  });
+
+  it('is taken away once the form names someone else or another account, and is back with the one refused', async () => {
+    await refused();
+    const to = screen.getByRole('textbox', { name: 'To' });
+    fireEvent.change(to, { target: { value: 'someone_else' } });
+    await waitFor(() => expect(screen.queryByTestId('new-message-by-hand')).not.toBeInTheDocument());
+    fireEvent.change(to, { target: { value: input.recipient } });
+    expect(await screen.findByTestId('new-message-by-hand')).toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'From' }));
+    fireEvent.click(within(await screen.findByRole('listbox')).getByRole('option', { name: 'Duncit FB · Facebook' }));
+    await waitFor(() => expect(screen.queryByTestId('new-message-by-hand')).not.toBeInTheDocument());
+  });
+
+  it.each([null, '', 42])('is not offered when the server names no page (%j)', async (none) => {
+    await refused(none);
+    expect(screen.queryByTestId('new-message-by-hand')).not.toBeInTheDocument();
+  });
+});
+
+describe('a new message with something left blank', () => {
+  const renderForm = () => {
+    const onSubmit = vi.fn(async () => true);
+    renderWithProviders(<NewMessageForm accounts={ACCOUNTS} busy={false} serverError={null} onSubmit={onSubmit} onCancel={vi.fn()} />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'To' }), { target: { value: ' @asha ' } });
+    return onSubmit;
+  };
+  const write = (value: string) => {
+    fireEvent.change(screen.getByRole('textbox', { name: /Message/i }), { target: { value } });
+    fireEvent.click(screen.getByTestId('new-message-send'));
+  };
+
+  it('is asked for what is missing, and goes out filled in', async () => {
+    const onSubmit = renderForm();
+    write('On [day]');
+    expect(await screen.findByTestId('blanks-dialog')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole('textbox', { name: /day/ }), { target: { value: 'Sunday' } });
+    fireEvent.click(screen.getByTestId('blanks-submit'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ account_id: 'ig', recipient: '@asha', text: 'On Sunday' }));
+  });
+
+  it('goes as written only when the sender says the brackets are meant', async () => {
+    const onSubmit = renderForm();
+    write('[Duncit] Hi');
+    fireEvent.click(await screen.findByRole('button', { name: 'Send as written' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ account_id: 'ig', recipient: '@asha', text: '[Duncit] Hi', allow_placeholders: true }));
   });
 });

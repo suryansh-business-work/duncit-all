@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { FOUND_CONTACT_FIELDS } from '../found-contacts/queries';
 
 /** Every column the audience table renders. Shared so the whole-audience view
  * and a saved list's members can never drift into two different row shapes. */
@@ -47,10 +48,14 @@ export const AUDIENCE_LIST_MEMBERS_TABLE = gql`
       total
       rows {
         ...AudienceMemberFields
+        found_contacts {
+          ...FoundContactFields
+        }
       }
     }
   }
   ${AUDIENCE_MEMBER_FIELDS}
+  ${FOUND_CONTACT_FIELDS}
 `;
 
 /**
@@ -106,6 +111,11 @@ export const AUDIENCE_LISTS_TABLE = gql`
       total
       rows {
         ...AudienceListFields
+        contact_map {
+          list_id
+          people
+          new_people
+        }
       }
     }
   }

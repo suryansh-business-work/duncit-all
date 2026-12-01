@@ -223,4 +223,15 @@ describe('prompts and instructions', () => {
     expect(deniedReason('waMessageMedia')).toContain('base64');
     expect(deniedReason('waMessages')).toBeNull();
   });
+
+  it('keeps the WhatsApp gateway key with the server, and the accounts with the tools', () => {
+    expect(deniedReason('waSaveConfig')).toContain('gateway key');
+    expect(deniedReason('waGenerateApiKey')).toContain('master key');
+    for (const field of ['waAccounts', 'waAddAccount', 'waPairingCode', 'waCancelLinking']) {
+      expect([field, deniedReason(field)]).toEqual([field, null]);
+    }
+    // Unlinking a company number takes that phone to undo, so an AI never does it.
+    expect(deniedReason('waLogout')).toBe('signing out is for the person');
+    expect(WHATSAPP_LEADS_RULE).toContain('Only a person logs an account out, in the CRM.');
+  });
 });

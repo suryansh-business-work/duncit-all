@@ -50,6 +50,7 @@ interface ReportData {
   reportPost?: ReportReceipt;
   reportProfile?: ReportReceipt;
   reportChatMessage?: ReportReceipt;
+  reportTutorial?: ReportReceipt;
 }
 
 /** The translation key for a refusal the server names by code, else null. */
@@ -105,7 +106,8 @@ export default function ReportContentDialog({ targetId, kind, onClose }: Readonl
     try {
       const { data } = await report({ variables: { id: targetId, reason, details: details.trim() } });
       // The reference is the one the acknowledgement email carries.
-      const ref = (data?.reportPost ?? data?.reportProfile ?? data?.reportChatMessage)?.report_no;
+      const receipt = data?.reportPost ?? data?.reportProfile ?? data?.reportChatMessage ?? data?.reportTutorial;
+      const ref = receipt?.report_no;
       notify(
         ref ? t('contentReport.submittedRef', { vars: { ref } }) : t('contentReport.submitted'),
         'success'

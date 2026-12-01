@@ -1037,7 +1037,6 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
     // Marketing → Occasions: the festive looks every Duncit app wears — what
     // is live, the catalogue and its editor, and the dates that switch them on.
     occasions: {
-      title: 'Occasions',
       subtitle: 'Dress every Duncit app for the festival. Choose what is live, design looks, plan their dates, and set festive app icons and store looks.',
       openOnMweb: 'Open on mWeb',
       editLook: 'Edit look',
@@ -1179,7 +1178,6 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
         saved: 'Dates saved.',
       },
       editor: {
-        eyebrow: 'Occasions',
         newTitle: 'New look',
         editTitle: 'Edit look',
         untitled: 'Untitled look',
@@ -1543,6 +1541,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       workflowAgent: 'AI agent',
       workflowOrchestrator: 'Orchestrator',
       workflowCampaign: 'Campaign',
+      workflowCompetitor: 'Competitors',
       workflowPodPromo: 'Pod promotion',
       workflowOther: 'Other',
       statusPending: 'Queued',
@@ -1996,7 +1995,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       newMessageAccount: 'From',
       newMessageAccountRequired: 'Choose the account it goes out from.',
       newMessageRecipient: 'To',
-      newMessageRecipientHint: 'Their Instagram or Facebook ID (shown on their conversation), or the @username of someone already in the Inbox.',
+      newMessageRecipientHint: 'Their Instagram or Facebook ID (shown on their conversation), or their @username: on Instagram anyone who wrote to you, elsewhere someone already in the Inbox.',
       newMessageRecipientRequired: 'Enter who it goes to.',
       newMessageRecipientInvalid: 'Enter an ID (digits only) or an @username: letters, digits, dots, dashes and underscores, with no spaces or links.',
       newMessageText: 'Message',
@@ -2004,6 +2003,10 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       newMessageCount: '{used} / {max} characters',
       newMessageTooLong: 'A message from this account is at most {max} characters.',
       newMessageNoAccounts: 'No connected Instagram or Facebook account can send messages yet. Connect one, or reconnect it to grant messaging, under Settings › Social accounts.',
+      // Refused because they never wrote: send the first message by hand instead.
+      newMessageByHand: 'You can write to them yourself: this copies your message and opens their page in {network}.',
+      newMessageCopied: 'Message copied. Paste it in {network}.',
+      newMessageOpenIn: 'Open in {network}',
       newMessageUnconfirmed: 'The server did not confirm the message. Open the conversation to check before sending it again.',
       dmParticipantId: 'ID {id}',
       dmCopyId: 'Copy ID',
@@ -2128,7 +2131,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       expiryAlertDays: 'Token reminder (days before expiry)',
       expiryAlertDaysHint: 'The account owner is emailed this many days before its connection expires, 1 to 30.',
       sectionAi: 'AI',
-      sectionAiBody: 'What the AI reads, and how its drafts should sound. Drafts are never sent without a person.',
+      sectionAiBody: 'What the AI reads, and how its drafts should sound. A suggested draft is never sent without a person; a comment is answered by itself only when Comments › Settings says so.',
       autoTriage: 'Rate every new comment and DM',
       autoTriageHint: 'The AI reads each one for sentiment and severity, and flags what a person should look at first (the Flagged view).',
       aiReplyGuidelines: 'Reply guidelines',

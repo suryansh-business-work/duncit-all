@@ -1,28 +1,9 @@
-import type { CrmContact, HostLead } from '../../api/crm.types';
+import { crmCleanContacts as cleanContacts, crmNumberOrNull as toNum, crmNumberText as numToStr } from '@duncit/utils';
+import type { HostLead } from '../../api/crm.types';
 import { emptyContact } from '../fields/ContactsField';
 import { cleanSocialLinks, socialLinksToForm } from '../validation/socialLinks';
 import { cleanServices, servicesToForm } from '../validation/services';
 import { hostLeadInitialValues, type HostLeadFormValues } from './host-lead.types';
-
-const toNum = (value: string): number | null => {
-  const trimmed = value.trim();
-  if (trimmed === '') return null;
-  const parsed = Number(trimmed);
-  return Number.isNaN(parsed) ? null : parsed;
-};
-
-const numToStr = (value?: number | null): string => (value === null || value === undefined ? '' : String(value));
-
-const cleanContacts = (contacts: CrmContact[]) =>
-  contacts
-    .filter((c) => c.name || c.mobile_number || c.email || c.whatsapp_number)
-    .map((c) => ({
-      name: c.name.trim(),
-      role: c.role.trim(),
-      mobile_number: c.mobile_number.trim(),
-      whatsapp_number: c.whatsapp_number.trim(),
-      email: c.email.trim(),
-    }));
 
 /** Form values → GraphQL HostLeadInput. */
 export function toHostLeadInput(v: HostLeadFormValues) {

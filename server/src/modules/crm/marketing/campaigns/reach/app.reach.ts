@@ -1,12 +1,14 @@
 import type { Types } from 'mongoose';
 import { ExpoPushTokenModel, PushSubscriptionModel } from '@modules/engagement/notification/notification.model';
 import { oneOf } from '@utils/one-of';
+import { NOBODY_BY_HAND, standing, type ByHand } from '../campaignByHand';
 import { accountsBehind, type CampaignPerson, type IsExcluded } from '../campaignPeople';
 import { CAMPAIGN_DEVICES, type CampaignDevice, type SkipReason } from '../campaign.types';
-import { askInChunks, skipped, type ReachPlan, type Skipped } from './reach.types';
+import { askInChunks, heldBy, skipped, type ReachPlan, type Skipped } from './reach.types';
 
 export interface AppReachOptions {
   isExcluded: IsExcluded;
+  byHand?: ByHand;
   devices: readonly CampaignDevice[];
 }
 
@@ -51,19 +53,25 @@ function usesOne(account: CampaignPerson, push: ReadonlySet<CampaignDevice> | un
  * Who a notification, popup or status reaches: only people with an account, on
  * the devices that were chosen. A lead with no account is never touched.
  */
-export async function appPlan(people: readonly CampaignPerson[], { isExcluded, devices }: AppReachOptions): Promise<AppReach> {
+export async function appPlan(people: readonly CampaignPerson[], { isExcluded, devices, byHand = NOBODY_BY_HAND }: AppReachOptions): Promise<AppReach> {
   const behind = await accountsBehind(people);
   const push = await pushDevices([...new Set(behind.values())].map((account) => account.id));
   const plan: AppReach = { send: [], skip: [], accounts: 0, no_account: 0, push: { WEB: 0, ANDROID: 0, IOS: 0 }, without_push: 0 };
   const taken = new Set<string>();
+  const held = heldBy(people, byHand.isRemoved, (person) => behind.get(person)?.id.toHexString() ?? '');
 
   const problem = (person: CampaignPerson, account: CampaignPerson, key: string): SkipReason | null => {
-    if (taken.has(key)) return 'DUPLICATE';
+    const another = taken.has(key);
+    if (!another) plan.accounts += 1;
     taken.add(key);
-    plan.accounts += 1;
-    if (isExcluded(person) || isExcluded(account)) return 'EXCLUDED';
-    if (!account.active) return 'ACCOUNT_INACTIVE';
-    return usesOne(account, push.get(key), devices) ? null : 'NO_DEVICE';
+    if (byHand.isRemoved(person)) return 'REMOVED';
+    if (another || held.has(key)) return 'DUPLICATE';
+    const reasons = [
+      (isExcluded(person) || isExcluded(account)) && 'EXCLUDED',
+      !account.active && 'ACCOUNT_INACTIVE',
+      !usesOne(account, push.get(key), devices) && 'NO_DEVICE',
+    ] as const;
+    return standing(reasons, byHand.isForced(person));
   };
 
   const leave = (row: Skipped) => plan.skip.push(row);

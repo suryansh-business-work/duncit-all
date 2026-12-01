@@ -15,18 +15,26 @@ import { intField, type Translate } from '../../fields';
  */
 
 export const ACCESS_MODES = ['READ_ONLY', 'WRITE_ONLY', 'READ_WRITE'] as const;
+/** AUTO: every collection the server does not protect. CUSTOM: only the chosen ones. */
+export const COLLECTION_MODES = ['AUTO', 'CUSTOM'] as const;
 /** The reserved id of a Gmail connector made by Connect with Google. */
 export const GMAIL_OAUTH_ENTRY = 'oauth';
 
 /** Whether a connector's credentials are one of this server's built-in sources (the server marks them in the entry options). */
 export const isBuiltinSource = (entryId: string, entries: readonly IntelEntryOption[]): boolean => entries.some((e) => e.builtin && e.id === entryId);
 
-const mongo = (t: Translate) =>
-  z.object({
-    database: z.string().trim().refine((v) => v === '' || MONGO_DATABASE.test(v), t('intel.settings.connectors.databaseInvalid')),
-    collections: z.array(z.string().trim().regex(MONGO_COLLECTION, t('intel.settings.connectors.collectionInvalid'))).max(300),
-    access_mode: z.enum(ACCESS_MODES),
-  });
+const mongo = (t: Translate) => {
+  const collections = z.array(z.string().trim().regex(MONGO_COLLECTION, t('intel.settings.connectors.collectionInvalid'))).max(1000);
+  return z
+    .object({
+      database: z.string().trim().refine((v) => v === '' || MONGO_DATABASE.test(v), t('intel.settings.connectors.databaseInvalid')),
+      collection_mode: z.enum(COLLECTION_MODES),
+      collections,
+      excluded_collections: collections,
+      access_mode: z.enum(ACCESS_MODES),
+    })
+    .refine((v) => v.collection_mode === 'CUSTOM' || v.access_mode === 'READ_ONLY', { message: t('intel.settings.connectors.autoReadOnly'), path: ['access_mode'] });
+};
 
 const slack = (t: Translate) =>
   z.object({
@@ -92,7 +100,9 @@ export interface RepoValues {
 /** Every kind's options in one shape; each kind's form uses only its own fields. */
 export interface ConnectorConfigValues {
   database?: string;
+  collection_mode?: string;
   collections?: string[];
+  excluded_collections?: string[];
   access_mode?: string;
   channels?: Array<{ id: string; name: string }>;
   include_threads?: boolean;
@@ -114,7 +124,7 @@ export interface ConnectorValues {
 }
 
 export const EMPTY_CONFIG: Record<ConnectorKind, ConnectorConfigValues> = {
-  MONGODB: { database: '', collections: [], access_mode: 'READ_ONLY' },
+  MONGODB: { database: '', collection_mode: 'CUSTOM', collections: [], excluded_collections: [], access_mode: 'READ_ONLY' },
   SLACK: { channels: [], include_threads: true, index_attachments: false, history_days: 90 },
   GMAIL: { query: 'in:inbox', max_threads: 500, include_attachments: false, history_days: 90 },
   GITHUB: { repos: [{ owner: '', repo: '', branch: 'main', code: true, docs: true, issues: true, prs: true, commits: true }] },

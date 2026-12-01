@@ -8,10 +8,12 @@ import { DUNCIT_MCP_ENTRY } from '../connectors/intel.builtin';
 import { IntelConnectorModel, type IIntelConnector } from '../connectors/intelConnector.model';
 import { INDEX_SCOPES, INTEL_CONNECTOR_KINDS, type IntelSource, type SourceState } from '../intel.constants';
 import { intelOpenAiCredentials } from '../index/intel.openai';
+import { IntelDocumentModel } from '../index/intelDocument.model';
 import { collectionOf, qdrant, qdrantUrl } from '../index/qdrant.client';
 import { IntelMediaModel } from '../media/intelMedia.model';
 import { intelModels } from '../settings/intel.modelChoice';
 import { intelSettingsService } from '../settings/intelSettings.service';
+import { DRIVERS } from '../sync/intel.drivers';
 import { IntelSyncRunModel } from '../sync/intelSyncRun.model';
 
 /**
@@ -30,12 +32,14 @@ export interface SourceCard {
 }
 
 /** One source's state from its connectors. Pure, so the rules are unit-tested. */
-export function stateOf(connectors: Pick<IIntelConnector, 'enabled' | 'status' | 'last_success_at'>[], allowed: boolean): SourceState {
+export function stateOf(connectors: Array<Pick<IIntelConnector, 'enabled' | 'status' | 'last_success_at'> & { needs_setup?: boolean }>, allowed: boolean): SourceState {
   if (!allowed) return 'RESTRICTED';
   const enabled = connectors.filter((c) => c.enabled);
   if (enabled.length === 0) return 'DISCONNECTED';
   if (enabled.some((c) => c.status === 'SYNCING')) return 'SYNCING';
   if (enabled.some((c) => c.status === 'ERROR')) return 'ERROR';
+  // Connected, but there is nothing the assistant may read: saying "Connected" would hide why it cannot answer.
+  if (enabled.every((c) => c.needs_setup)) return 'SETUP_NEEDED';
   return enabled.some((c) => c.status === 'OK' || c.last_success_at) ? 'CONNECTED' : 'DISCONNECTED';
 }
 
@@ -66,17 +70,30 @@ async function qdrantState(): Promise<{ up: boolean; detail: string; error: stri
 
 const latest = (dates: Array<Date | null>): Date | null => dates.reduce<Date | null>((a, d) => (d && (!a || d > a) ? d : a), null);
 
+/** What Marketing › Competitors indexed; connected once the first competitor was read. */
+async function competitorsCard(allowed: boolean, indexUp: boolean): Promise<SourceCard> {
+  const indexed = { source: 'COMPETITORS', status: 'INDEXED' };
+  const [count, last] = await Promise.all([
+    IntelDocumentModel.countDocuments(indexed),
+    IntelDocumentModel.findOne(indexed, { indexed_at: 1 }).sort({ indexed_at: -1 }).lean(),
+  ]);
+  let state: SourceState = count > 0 ? 'CONNECTED' : 'DISCONNECTED';
+  if (!allowed) state = 'RESTRICTED';
+  else if (!indexUp) state = 'ERROR';
+  return { source: 'COMPETITORS', state, connectors: 1, indexed: count, last_sync_at: last?.indexed_at ?? null, detail: state === 'ERROR' ? 'index_down' : 'documents' };
+}
+
 export async function sourceCards(actor: IntelActor): Promise<SourceCard[]> {
   const settings = await intelSettingsService.get();
   const policy = intelSettingsService.policyFor(settings, actor.level);
   await ensureBuiltinConnectors();
-  const connectors = await IntelConnectorModel.find({}, { kind: 1, enabled: 1, status: 1, last_success_at: 1, last_sync_at: 1, indexed_count: 1, tools: 1, env_entry_id: 1 }).lean();
+  const connectors = await IntelConnectorModel.find({}, { kind: 1, enabled: 1, status: 1, last_success_at: 1, last_sync_at: 1, indexed_count: 1, tools: 1, env_entry_id: 1, config: 1 }).lean();
   const cards: SourceCard[] = INTEL_CONNECTOR_KINDS.map((kind) => {
     const list = connectors.filter((c) => c.kind === kind);
     const allowed = policy.sources.includes(kind as IntelSource);
     return {
       source: kind,
-      state: stateOf(list, allowed),
+      state: stateOf(list.map((c) => ({ ...c, needs_setup: Boolean(DRIVERS[kind].setup(c)) })), allowed),
       connectors: list.filter((c) => c.enabled).length,
       indexed: kind === 'MCP' ? mcpToolCount(list) : list.reduce((n, c) => n + c.indexed_count, 0),
       last_sync_at: latest(list.map((c) => c.last_sync_at)),
@@ -98,7 +115,9 @@ export async function sourceCards(actor: IntelActor): Promise<SourceCard[]> {
   else if (failed > 0) [mediaState, mediaDetail] = ['ERROR', 'index_failed'];
   else if (indexing > 0) mediaState = 'SYNCING';
   const models = await intelModels(settings);
+  const competitors = await competitorsCard(policy.sources.includes('COMPETITORS'), index.up);
   cards.push(
+    competitors,
     { source: 'MEDIA', state: mediaState, connectors: 1, indexed: files, last_sync_at: lastIndexed?.indexed_at ?? null, detail: mediaDetail },
     { source: 'QDRANT', state: index.up ? 'CONNECTED' : 'ERROR', connectors: 1, indexed: 0, last_sync_at: null, detail: index.detail },
     { source: 'OPENAI', state: openAiKey ? 'CONNECTED' : 'DISCONNECTED', connectors: 1, indexed: models.length, last_sync_at: null, detail: 'models' }

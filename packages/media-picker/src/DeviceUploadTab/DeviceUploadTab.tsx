@@ -10,10 +10,13 @@ import ImageCropStep from '../ImageCropStep';
 import { suggestPresetKey } from '../cropUtils';
 import type { UploadStage } from '../useDeviceUpload';
 import type { CropRect, UploadSettings } from '../types';
+import type { VideoRules } from '../videoRules';
 import { STAGE_KEYS, dropHints, mediaKind } from './deviceHints';
 
 interface Props {
   accept: string;
+  /** The picker's own video limits, named in the hint. */
+  videoRules?: VideoRules;
   fileInputRef: MutableRefObject<HTMLInputElement | null>;
   picked: File | null;
   previewUrl: string | null;
@@ -31,6 +34,7 @@ interface Props {
 
 export default function DeviceUploadTab({
   accept,
+  videoRules,
   fileInputRef,
   picked,
   previewUrl,
@@ -47,7 +51,7 @@ export default function DeviceUploadTab({
   const { t } = useTranslation();
   const isPdf = picked?.type === 'application/pdf';
   const kind = mediaKind(picked);
-  const { label, hint } = dropHints(accept, settings, t);
+  const { label, hint } = dropHints(accept, settings, t, videoRules);
   const dims = useMediaDimensions(previewUrl, kind);
   const suggestedKey =
     kind === 'image' && dims

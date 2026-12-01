@@ -1,0 +1,2 @@
+# Optional speaker separation; needs HF_TOKEN at run time. Built in with: docker build --build-arg EXTRAS=diarization
+pyannote.audio==3.4.0

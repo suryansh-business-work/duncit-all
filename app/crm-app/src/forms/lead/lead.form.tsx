@@ -1,78 +1,122 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack } from 'tamagui';
+import { crmFieldIssues } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormLayout } from '@/components/mobile/FormLayout';
+import { sectionPaths } from '@/features/leads/editor/fields';
+import { KIND_EDITORS } from '@/features/leads/editor/kinds';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
-import { ContactsEditor } from './ContactsEditor';
 import { DuplicateWarnings } from './DuplicateWarnings';
-import { LeadBasicsSection } from './LeadBasicsSection';
-import { LeadTrackingSection } from './LeadTrackingSection';
+import { FieldControl } from './fields/FieldControl';
+import { LeadFormFooter } from './LeadFormFooter';
+import { SectionCard, type ExpandSignal } from './SectionCard';
 import { makeLeadSchema, type LeadFormProps, type LeadFormValues } from './lead.types';
+import { useLeadFormSubmit } from './useLeadFormSubmit';
 
 /**
- * Create or edit a lead of any kind — the portal's rules, the fields a person
- * in the field fills in. The fields scroll; Save stays pinned at the bottom,
- * above the keyboard, with what stops it right over it.
+ * Create or edit a lead of any kind: every section and field of the portal's
+ * form, with its rules, as cards that open and close. Save and Save and
+ * continue stay pinned at the bottom, above the keyboard, with everything
+ * that stops them listed right over them.
  */
 export function LeadForm({
   kind,
   leadId,
   initial,
-  options,
+  lists,
   onSubmit,
-  error,
+  onSubmitAndContinue,
+  notice,
+  onCloseNotice,
+  onOpenLead,
   intro,
 }: Readonly<LeadFormProps>) {
   const { t } = useTranslation();
-  // raw: the shared schema checks only some fields; the rest (area, notes, owner, follow-up) must reach the save.
+  const editor = KIND_EDITORS[kind];
+  const [signal, setSignal] = useState<ExpandSignal>({ n: 0, open: true });
+  // raw: the shared schema checks only some fields; the rest must reach the save.
   const resolver = useMemo(
     () => formResolver<LeadFormValues>(makeLeadSchema(kind, t), { raw: true }),
     [kind, t],
   );
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { control, handleSubmit, setValue, formState } = useForm<
-    LeadFormValues,
-    any,
-    LeadFormValues
-  >({
+  const form = useForm<LeadFormValues, any, LeadFormValues>({
     defaultValues: initial,
     resolver,
-    mode: 'onTouched',
+    mode: 'onChange',
   });
-  const errorCount = Object.keys(formState.errors).length;
-
-  const footer = (
-    <YStack flex={1} gap="$2">
-      {formState.isSubmitted && errorCount > 0 ? (
-        <Text color="$danger" role="alert" testID="lead-form-invalid">
-          {t('crmApp.editor.fixErrors', { count: errorCount, vars: { count: errorCount } })}
-        </Text>
-      ) : null}
-      {error ? (
-        <Text color="$danger" role="alert" testID="lead-save-error">
-          {error}
-        </Text>
-      ) : null}
-      <DuncitButton
-        label={leadId ? t('crmApp.editor.save') : t('crmApp.editor.create')}
-        onPress={handleSubmit(onSubmit)}
-        loading={formState.isSubmitting}
-        fullWidth
-        testID="lead-save"
-      />
-    </YStack>
+  const { control, setValue } = form;
+  const { errors, submitCount, isValid } = form.formState;
+  const { status, saving, save, saveAndContinue } = useLeadFormSubmit(
+    form,
+    onSubmit,
+    onSubmitAndContinue,
   );
+  // Only what a tried save listed holds it back: with nothing listed, Save runs the check and lists it.
+  const issues = submitCount > 0 && !isValid ? crmFieldIssues(errors) : [];
+  const context = { kind, control, setValue, lists };
+  const expand = (open: boolean) => setSignal(({ n }) => ({ n: n + 1, open }));
 
   return (
-    <FormLayout footer={footer}>
+    <FormLayout
+      footer={
+        <LeadFormFooter
+          kind={kind}
+          leadId={leadId}
+          issues={issues}
+          status={status}
+          notice={notice}
+          onCloseNotice={onCloseNotice}
+          saving={saving}
+          onSave={save}
+          onSaveAndContinue={saveAndContinue}
+        />
+      }
+    >
       {intro ? <Text color="$muted">{intro}</Text> : null}
-      <LeadBasicsSection kind={kind} control={control} options={options} />
-      <ContactsEditor control={control} />
-      <DuplicateWarnings kind={kind} leadId={leadId} control={control} />
-      <LeadTrackingSection kind={kind} control={control} setValue={setValue} options={options} />
+      {editor.expandAll ? (
+        <XStack justifyContent="flex-end" gap="$2">
+          <DuncitButton
+            label={t('crm.forms.sections.expandAll')}
+            onPress={() => expand(true)}
+            variant="ghost"
+            size="sm"
+            testID="lead-expand-all"
+          />
+          <DuncitButton
+            label={t('crm.forms.sections.collapseAll')}
+            onPress={() => expand(false)}
+            variant="ghost"
+            size="sm"
+            testID="lead-collapse-all"
+          />
+        </XStack>
+      ) : null}
+      {editor.sections.map((section, index) => (
+        <SectionCard
+          key={section.id}
+          title={
+            editor.numbered
+              ? t('crm.forms.sections.numbered', {
+                  vars: { n: index + 1, title: t(section.titleKey) },
+                })
+              : t(section.titleKey)
+          }
+          control={control}
+          paths={sectionPaths(section)}
+          defaultOpen={index === 0}
+          signal={signal}
+          testID={`lead-section-${section.id}`}
+        >
+          {section.fields.map((field) => (
+            <FieldControl key={field.name} {...context} field={field} />
+          ))}
+        </SectionCard>
+      ))}
+      <DuplicateWarnings kind={kind} leadId={leadId} control={control} onOpenLead={onOpenLead} />
     </FormLayout>
   );
 }

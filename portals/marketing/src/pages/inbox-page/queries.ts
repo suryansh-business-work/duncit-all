@@ -1,5 +1,6 @@
 import { gql } from '@apollo/client';
 import type { SocialAccountStatus, SocialCommentRow, SocialPlatform } from '../social-accounts-page/queries';
+import type { SocialCommentOutcome, SocialCommentRemoval } from './comments.queries';
 
 export type SocialInboxStatus = 'OPEN' | 'REPLIED' | 'DONE' | 'SPAM';
 export type SocialInboxView = 'OPEN' | 'FLAGGED' | 'UNASSIGNED' | 'MINE' | 'ALL';
@@ -15,8 +16,9 @@ export interface SocialCommentReply {
 }
 
 /** A comment as the Inbox shows it: the Monitoring row plus who is on it and what was said back. */
-export interface InboxComment extends SocialCommentRow {
+export interface InboxComment extends SocialCommentRow, SocialCommentOutcome {
   status: SocialInboxStatus;
+  removed_by_name: string;
   assigned_user_id: string | null;
   assigned_name: string | null;
   replies: SocialCommentReply[];
@@ -45,6 +47,15 @@ export interface InboxAccount {
   status: SocialAccountStatus;
   /** The messaging permission an Instagram or Facebook account lacks; null when it has it (or the network has no DMs here). */
   messaging_missing_permission: string | null;
+}
+
+/** An account as the Comments page knows it: what it may do with a comment, too. */
+export interface CommentAccount extends InboxAccount {
+  /** The permission this account lacks to answer a comment, and to take one down; null when it has it. */
+  comment_reply_missing_permission: string | null;
+  comment_removal_missing_permission: string | null;
+  /** What taking a comment down does on its network. */
+  comment_removal: SocialCommentRemoval;
 }
 
 const INBOX_FIELDS = gql`
@@ -80,6 +91,19 @@ const INBOX_FIELDS = gql`
       error
     }
     last_activity_at
+    removed_at
+    removed_how
+    removed_by_name
+    automation {
+      action
+      state
+      reason
+      text
+      error
+      due_at
+      at
+      run_id
+    }
   }
 `;
 
@@ -118,7 +142,7 @@ export const SOCIAL_INBOX_SUMMARY = gql`
   }
 `;
 
-/** The accounts for the account filter and New message, and what each network lets this integration answer — one request. */
+/** The accounts for the account filter and what each may do with a comment, what each network takes, and whether the automation is on — one request. */
 export const SOCIAL_INBOX_SETUP = gql`
   query SocialInboxSetup {
     socialAccounts {
@@ -127,6 +151,9 @@ export const SOCIAL_INBOX_SETUP = gql`
       platform
       status
       messaging_missing_permission
+      comment_reply_missing_permission
+      comment_removal_missing_permission
+      comment_removal
     }
     socialReplyCapabilities {
       platform
@@ -134,8 +161,17 @@ export const SOCIAL_INBOX_SETUP = gql`
       missing_permission
       max_length
     }
+    socialCommentSettings {
+      enabled
+    }
   }
 `;
+
+export interface InboxSetup {
+  socialAccounts: CommentAccount[];
+  socialReplyCapabilities: SocialReplyCapability[];
+  socialCommentSettings: { enabled: boolean };
+}
 
 export const ASSIGN_SOCIAL_COMMENT = gql`
   mutation AssignSocialComment($id: ID!, $user_id: ID) {
@@ -165,8 +201,8 @@ export const SUGGEST_SOCIAL_REPLY = gql`
 `;
 
 export const REPLY_TO_SOCIAL_COMMENT = gql`
-  mutation ReplyToSocialComment($id: ID!, $text: String!) {
-    replyToSocialComment(id: $id, text: $text) {
+  mutation ReplyToSocialComment($id: ID!, $text: String!, $allow_placeholders: Boolean) {
+    replyToSocialComment(id: $id, text: $text, allow_placeholders: $allow_placeholders) {
       ...InboxCommentFields
     }
   }

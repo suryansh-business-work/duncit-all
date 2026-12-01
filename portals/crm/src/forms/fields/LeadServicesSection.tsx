@@ -2,6 +2,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { Card, Stack, Typography } from '@mui/material';
 import { FormField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
+import { crmServiceLabel as label } from '@duncit/utils';
 import ServicesOfferedPicker from './ServicesOfferedPicker';
 import type { CrmServiceOffered } from '../../api/crm.types';
 import type { ServiceTargetKind } from '../../config/serviceTargets';
@@ -11,8 +12,6 @@ interface Props {
   appliesTo: ServiceTargetKind;
   servicesName?: string;
 }
-
-const label = (s: CrmServiceOffered) => (s.service === 'Other' ? s.custom_name || s.service : s.service);
 
 /**
  * The "Services Offered" section every lead form shares: pick titles from the

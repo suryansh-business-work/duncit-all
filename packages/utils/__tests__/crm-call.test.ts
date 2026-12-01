@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CRM_AI_CALL_VOICES,
+  crmAiCallVoiceLabel,
+  crmCallNumber,
   crmCallStatusView,
   crmCanStartCall,
   crmElapsedSeconds,
@@ -108,6 +111,55 @@ describe('crmElapsedSeconds', () => {
 
   it('uses the current time when none is given', () => {
     expect(crmElapsedSeconds(new Date(Date.now() - 3000).toISOString())).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('CRM_AI_CALL_VOICES', () => {
+  it('offers the Tech portal’s default first, then each Sarvam speaker once', () => {
+    expect(CRM_AI_CALL_VOICES[0]).toEqual({ value: '', name: '', labelKey: 'crm.aiCall.voiceDefault' });
+    const speakers = CRM_AI_CALL_VOICES.slice(1).map((voice) => voice.value);
+    expect(new Set(speakers).size).toBe(speakers.length);
+    // Sarvam names its speakers in lower case; that is what the voice API takes.
+    expect(speakers).toEqual(speakers.map((value) => value.toLowerCase()));
+    expect(speakers).not.toContain('');
+  });
+});
+
+describe('crmAiCallVoiceLabel', () => {
+  const words: Record<string, string> = {
+    'crm.aiCall.voiceDefault': 'Default',
+    'crm.aiCall.voiceFemale': '{name} (female)',
+    'crm.aiCall.voiceMale': '{name} (male)',
+  };
+  const t = (key: string, options?: { vars?: Record<string, string> }) =>
+    (words[key] ?? key).replace('{name}', options?.vars?.name ?? '');
+  const labelOf = (value: string) => {
+    const voice = CRM_AI_CALL_VOICES.find((v) => v.value === value);
+    return voice ? crmAiCallVoiceLabel(voice, t) : null;
+  };
+
+  it('names the speaker in the words of its voice, and the default without a name', () => {
+    expect(labelOf('anushka')).toBe('Anushka (female)');
+    expect(labelOf('karun')).toBe('Karun (male)');
+    expect(labelOf('')).toBe('Default');
+  });
+});
+
+describe('crmCallNumber', () => {
+  it('shows an Indian number with its code, without spaces, dashes or a leading zero', () => {
+    expect(crmCallNumber('98110 00-001')).toBe('+91 9811000001');
+    expect(crmCallNumber(' 09811000001 ')).toBe('+91 9811000001');
+  });
+
+  it('leaves a number that already has a country code as it is', () => {
+    expect(crmCallNumber('+1 555 0100')).toBe('+1 555 0100');
+  });
+
+  it('shows a dash when there is no number', () => {
+    expect(crmCallNumber('')).toBe('—');
+    expect(crmCallNumber('   ')).toBe('—');
+    expect(crmCallNumber(null)).toBe('—');
+    expect(crmCallNumber(undefined)).toBe('—');
   });
 });
 

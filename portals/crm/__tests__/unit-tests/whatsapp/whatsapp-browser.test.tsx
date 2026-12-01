@@ -10,7 +10,19 @@ import { WA_EXTRACTION, WA_START_EXTRACTION, type WaExtraction } from '@/pages/t
 import { WA_COMMUNITIES, WA_CONTACTS, WA_GROUPS, WA_RESOLVE_HIDDEN_NUMBERS } from '@/pages/tools/whatsapp/browser/browser.gql';
 import { clearToken, setToken } from '@/lib/session';
 import { renderWithApollo } from '../helpers/renderWithApollo';
-import { aiJobMock, contactRow, extractionJob, facetsMock, groupRow, pageMock, recordingMock } from './fixtures';
+import {
+  aiJobMock,
+  connectedAccount,
+  contactRow,
+  extractionJob,
+  facetsMock,
+  groupRow,
+  pageMock,
+  recordingMock,
+  twoAccounts,
+  waAccount,
+} from './fixtures';
+import type { WaAccount } from '@/components/wa-shared/waAccounts.gql';
 import { clickRow } from './gridMock';
 
 vi.mock('@duncit/table', async (importOriginal) => {
@@ -18,7 +30,7 @@ vi.mock('@duncit/table', async (importOriginal) => {
   return recordGrid(await importOriginal<typeof import('@duncit/table')>());
 });
 
-const community = { id: 'c1', community_jid: 'c1@g.us', name: 'Mumbai Foodies', groups_count: 4, members_count: 310 };
+const community = { id: 'c1', community_jid: 'c1@g.us', name: 'Mumbai Foodies', groups_count: 4, members_count: 310, accounts: ['919812345678'] };
 const jobMock = (job: WaExtraction | null, uses = Number.POSITIVE_INFINITY): MockedResponse => ({
   request: { query: WA_EXTRACTION },
   result: { data: { waExtraction: job } },
@@ -28,6 +40,8 @@ const jobMock = (job: WaExtraction | null, uses = Number.POSITIVE_INFINITY): Moc
 interface BrowserOptions {
   route?: string;
   connected?: boolean;
+  accounts?: WaAccount[];
+  facets?: MockedResponse;
   job?: MockedResponse[];
   communityName?: string;
 }
@@ -38,10 +52,10 @@ const renderBrowser = (mocks: MockedResponse[] = [], options: BrowserOptions = {
   const communities = pageMock(WA_COMMUNITIES, 'waCommunities', [{ ...community, name: options.communityName ?? community.name }]);
   renderWithApollo(
     <ExtractionProvider>
-      <WhatsAppBrowser connected={options.connected ?? true} />
+      <WhatsAppBrowser accounts={options.accounts ?? [options.connected === false ? waAccount() : connectedAccount()]} />
       <NotifyHost />
     </ExtractionProvider>,
-    [...(options.job ?? [jobMock(null)]), facetsMock(), aiJobMock(null), contacts.mock, groups.mock, communities.mock, ...mocks],
+    [...(options.job ?? [jobMock(null)]), options.facets ?? facetsMock(), aiJobMock(null), contacts.mock, groups.mock, communities.mock, ...mocks],
     { route: options.route ?? '/tools/whatsapp' },
   );
   return { contacts, groups, communities };
@@ -108,6 +122,84 @@ describe('WhatsAppBrowser tabs', () => {
     expect(screen.getByRole('button', { name: 'Extract contacts and groups' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Find hidden numbers' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'More ways to extract' })).toBeDisabled();
+  });
+});
+
+describe('showing one account', () => {
+  const FIRST = '919812345678';
+  const SECOND = '919800000002';
+  const facets = () =>
+    facetsMock({
+      groups: [],
+      communities: [],
+      countries: [],
+      accounts: [
+        { value: SECOND, label: `+${SECOND}`, count: 40 },
+        { value: '910000000000', label: '+910000000000', count: 7 },
+      ],
+    });
+  const pick = async (name: string) => {
+    fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Account' }));
+    fireEvent.click(await screen.findByRole('option', { name }));
+  };
+
+  it('offers all of them, the linked ones and those logged out since', async () => {
+    renderBrowser([], { accounts: twoAccounts(), facets: facets() });
+    expect(await screen.findByText('All accounts')).toBeInTheDocument();
+    await screen.findByText('Ravi Kumar');
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Account' }));
+    await waitFor(() =>
+      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+        'All accounts',
+        `+${FIRST}`,
+        `Meera (+${SECOND}) (40)`,
+        '+910000000000 (7)',
+      ]),
+    );
+  });
+
+  it('limits people, groups and communities to it, and shows everyone again', async () => {
+    const { contacts, groups, communities } = renderBrowser([], { accounts: twoAccounts(), facets: facets() });
+    await screen.findByText('Ravi Kumar');
+    expect(contacts.inputs().at(-1)).not.toHaveProperty('account');
+    await pick(`Meera (+${SECOND}) (40)`);
+    await waitFor(() => expect(contacts.inputs().at(-1)).toMatchObject({ account: SECOND, page: 1 }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Groups' }));
+    await waitFor(() => expect(groups.inputs().at(-1)).toMatchObject({ account: SECOND }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Communities' }));
+    await waitFor(() => expect(communities.inputs().at(-1)).toMatchObject({ account: SECOND }));
+    await pick('All accounts');
+    await waitFor(() => expect(communities.inputs().at(-1)).not.toHaveProperty('account'));
+  });
+
+  it('drops a group picked before, which may not be one of its groups', async () => {
+    const { contacts } = renderBrowser([], { accounts: twoAccounts(), facets: facets(), route: '/tools/whatsapp?selectedtab=groups' });
+    await screen.findByText('Bandra Brunch Club');
+    clickRow(groupRow());
+    await waitFor(() => expect(contacts.inputs().at(-1)).toMatchObject({ group_jid: 'g1@g.us' }));
+    await pick(`Meera (+${SECOND}) (40)`);
+    await waitFor(() => expect(contacts.inputs().at(-1)).toMatchObject({ account: SECOND }));
+    expect(contacts.inputs().at(-1)).not.toHaveProperty('group_jid');
+  });
+
+  it('extracts that account alone, and not one that is not connected', async () => {
+    const start = recordingMock(WA_START_EXTRACTION, { data: { waStartExtraction: extractionJob() } });
+    renderBrowser([start.mock], { accounts: twoAccounts(), facets: facets(), job: [jobMock(null, 1), jobMock(null, 1), jobMock(null)] });
+    await screen.findByText('Ravi Kumar');
+    await pick('+910000000000 (7)');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Extract contacts and groups' })).toBeDisabled());
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'Extract contacts and groups' }).parentElement as HTMLElement);
+    expect(await screen.findByText('This account is not connected.')).toBeInTheDocument();
+    await pick(`Meera (+${SECOND}) (40)`);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Extract contacts and groups' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Extract contacts and groups' }));
+    await waitFor(() => expect(start.seen).toHaveBeenCalledWith({ input: { read_messages: false, account_id: 'a1' } }));
+  });
+
+  it('is not offered before any account is known', async () => {
+    renderBrowser([], { connected: false, facets: facetsMock({ groups: [], communities: [], countries: [], accounts: [] }) });
+    await screen.findByText('Ravi Kumar');
+    expect(screen.queryByRole('combobox', { name: 'Account' })).toBeNull();
   });
 });
 

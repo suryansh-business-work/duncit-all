@@ -31,6 +31,11 @@ import {
   voiceErrorKey,
   type AskDuncitActionView,
   type AskDuncitMessageView,
+  repeatKeys,
+  visibleToolCalls,
+  runningToolTitle,
+  streamingIdOf,
+  STALE_ANSWER_MS,
 } from '../src/ask-duncit';
 
 const accepted = { conversation_id: 'c1', user_message_id: 'u1', message_id: 'a1', status: 'STREAMING' };
@@ -155,10 +160,45 @@ describe('a turn alongside other messages', () => {
   });
 });
 
+describe('what the assistant is doing', () => {
+  const call = (name: string, status: string, title = name) => ({ name, status, title });
+
+  it('shows what it did for the person and never its own plumbing', () => {
+    const calls = [call('find_tools', 'OK'), call('call_tool', 'RUNNING'), call('search_knowledge', 'OK'), call('find_pods', 'OK', 'Find pods'), call('remember_fact', 'OK')];
+    expect(visibleToolCalls(calls).map((c) => c.title)).toEqual(['Find pods']);
+    expect(repeatKeys(['find_pods', 'my_bookings', 'find_pods'])).toEqual(['find_pods:0', 'my_bookings:0', 'find_pods:1']);
+  });
+
+  it('names the latest tool still running, or nothing while it only thinks', () => {
+    expect(runningToolTitle([call('a', 'RUNNING', 'First'), call('b', 'OK', 'Done'), call('c', 'RUNNING', 'Second')])).toBe('Second');
+    expect(runningToolTitle([call('find_tools', 'RUNNING'), call('b', 'OK')])).toBeNull();
+    expect(runningToolTitle([])).toBeNull();
+  });
+});
+
+describe('an answer still being written when the chat is opened', () => {
+  const at = Date.parse('2026-12-01T10:00:00.000Z');
+  const answer = (over: Partial<AskDuncitMessageView> = {}): AskDuncitMessageView => ({
+    id: 'a1', role: 'assistant', content: '', status: 'STREAMING', attachments: [], tool_calls: [], actions: [], created_at: '2026-12-01T09:59:00.000Z', ...over,
+  });
+
+  it('goes on streaming', () => {
+    expect(streamingIdOf([answer({ id: 'old', status: 'COMPLETE' }), answer()], at)).toBe('a1');
+  });
+
+  it('is not one that died, one that is done, a question, or nothing', () => {
+    expect(streamingIdOf([answer({ created_at: new Date(at - STALE_ANSWER_MS).toISOString() })], at)).toBeNull();
+    expect(streamingIdOf([answer({ status: 'COMPLETE' })], at)).toBeNull();
+    expect(streamingIdOf([answer(), answer({ id: 'u', role: 'user' })], at)).toBeNull();
+    expect(streamingIdOf([])).toBeNull();
+  });
+});
+
 describe('page context', () => {
   it('reads the entity on screen from the path', () => {
     expect(pageContextFromPath('/pod/6650abc?tab=chat')).toEqual({ route: '/pod/6650abc', entity_type: 'POD', entity_id: '6650abc' });
     expect(pageContextFromPath('/club/yoga-indiranagar')).toMatchObject({ entity_type: 'CLUB', entity_id: 'yoga-indiranagar' });
+    expect(pageContextFromPath('/club/yoga/pod/sunday%20flow?x=1')).toEqual({ route: '/club/yoga/pod/sunday%20flow', entity_type: 'POD', entity_id: 'yoga/sunday flow' });
     expect(pageContextFromPath('/venues/v1')).toMatchObject({ entity_type: 'VENUE', entity_id: 'v1' });
     expect(pageContextFromPath('/u/aarav')).toMatchObject({ entity_type: 'PROFILE', entity_id: 'aarav' });
   });

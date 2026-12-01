@@ -1,6 +1,6 @@
 import { fallbackT } from '@/i18n/fallback';
 import { makeNoteSchema, noteToHtml, NOTE_BODY_MAX } from '@/forms/note';
-import { dueAt, makeReminderSchema } from '@/forms/reminder';
+import { dueAt, makeReminderSchema, reminderDefaults, reminderDueDate } from '@/forms/reminder';
 import { makeTwoFactorSchema } from '@/forms/two-factor';
 import { makeLoginSchema } from '@/forms/login';
 
@@ -84,6 +84,19 @@ describe('reminder', () => {
     expect(messages(schema.safeParse({ title: 'x', due: 'someday', notes: '' }))).toEqual([
       'Pick when it is due',
     ]);
+  });
+
+  it('caps neither the title nor the notes, as the portal does not', () => {
+    const long = { title: 'x'.repeat(5000), due: 'week', notes: 'y'.repeat(20000) };
+    expect(schema.safeParse(long).success).toBe(true);
+  });
+
+  it('starts a new reminder due now, and needs a time when one is picked on the calendar', () => {
+    const now = new Date('2026-11-24T10:00:00.000Z');
+    const fresh = reminderDefaults(now);
+    expect(reminderDueDate(fresh)).toBe(now);
+    expect(schema.safeParse({ ...fresh, title: 'Call back' }).success).toBe(true);
+    expect(messages(schema.safeParse({ ...fresh, title: 'x', at: null }))).toHaveLength(1);
   });
 
   it('works out each due choice from now', () => {

@@ -6,7 +6,7 @@ import { directReel, type DirectorTurn } from './reel.director';
 import { driveAccountEmail, driveFile, driveFolder, parseDriveFolderId, type DriveEntry } from './reel.drive';
 import { reelMediaLinks } from './reel.media';
 import { ReelProjectModel, type IReelProject, type ReelAsset, type ReelMessage } from './reel.model';
-import { emptySpec, sanitizeSpec, specDurationMs, type ReelAspect } from './reel.edit';
+import { emptySpec, keepingNewParts, sanitizeSpec, specDurationMs, type ReelAspect } from './reel.edit';
 import { assertRoom, badInput, load, notFound, shortId, str, toPub, toSummary, type ReelActor } from './reel.shared';
 import { analyticsOf, listFiguresOf } from './reel.analytics';
 import { reelChecks } from './reel.checks';
@@ -304,7 +304,7 @@ export const reelService = {
       throw badInput('The edit could not be read.');
     }
     const doc = await load(projectId);
-    const spec = sanitizeSpec(raw, doc.assets);
+    const spec = sanitizeSpec(keepingNewParts(raw, sanitizeSpec(doc.spec, doc.assets)), doc.assets);
     const updated = await ReelProjectModel.findByIdAndUpdate(
       doc._id,
       { $set: { spec, updated_by: actor.email } },

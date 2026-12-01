@@ -3,7 +3,7 @@ import { WA_EXTRACTION_POLL_MS } from '@duncit/utils';
 
 import * as docs from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
-import { useWaExtraction } from '../extractionStore';
+import { useWaExtraction, WA_EXTRACTION_RETRY_MS } from '../extractionStore';
 
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 
@@ -63,7 +63,7 @@ describe('useWaExtraction', () => {
     expect(reads()).toBe(1);
   });
 
-  it('stops polling after repeated failed reads', async () => {
+  it('reads less often after repeated failed reads, and catches up once an answer comes back', async () => {
     request.mockResolvedValueOnce({ waExtraction: job('RUNNING') });
     await act(() => store().load());
     request.mockRejectedValue(new Error('Network down'));
@@ -71,6 +71,28 @@ describe('useWaExtraction', () => {
     for (let i = 0; i < 8; i += 1) await tick(WA_EXTRACTION_POLL_MS);
     expect(reads()).toBe(5);
     expect(store().job?.status).toBe('RUNNING');
+    await tick(WA_EXTRACTION_RETRY_MS);
+    expect(reads()).toBe(6);
+    // The network is back while the job is still running: the usual pace again, to its end.
+    request.mockResolvedValueOnce({ waExtraction: job('RUNNING') });
+    await tick(WA_EXTRACTION_RETRY_MS);
+    request.mockResolvedValue({ waExtraction: job('DONE') });
+    await tick(WA_EXTRACTION_POLL_MS);
+    expect(store().job?.status).toBe('DONE');
+    expect(store().finishedId).toBe('job-1');
+    await tick(WA_EXTRACTION_RETRY_MS);
+    expect(reads()).toBe(8);
+  });
+
+  it('is not read again after sign-out, however the last read went', async () => {
+    request.mockResolvedValueOnce({ waExtraction: job('RUNNING') });
+    await act(() => store().load());
+    request.mockRejectedValue(new Error('Unauthenticated'));
+    for (let i = 0; i < 5; i += 1) await tick(WA_EXTRACTION_POLL_MS);
+    const before = reads();
+    store().stop();
+    await tick(WA_EXTRACTION_RETRY_MS * 2);
+    expect(reads()).toBe(before);
   });
 
   it('drops an answer that arrives after sign-out', async () => {
@@ -96,6 +118,25 @@ describe('useWaExtraction', () => {
     });
     expect(store().job).toBeNull();
     expect(reads()).toBe(1);
+  });
+
+  it('reads the account it was asked to, or every connected one', async () => {
+    request.mockImplementation(async (doc: unknown) =>
+      doc === docs.CrmAppWhatsappStartExtractionDocument
+        ? { waStartExtraction: { id: 'job-1' } }
+        : { waExtraction: job('DONE') },
+    );
+    await act(() => store().start('Could not save'));
+    await act(() => store().start('Could not save', true, 'acc2'));
+    await act(() => store().start('Could not save', false, null));
+    const inputs = request.mock.calls
+      .filter(([d]) => d === docs.CrmAppWhatsappStartExtractionDocument)
+      .map(([, vars]) => vars.input);
+    expect(inputs).toEqual([
+      { read_messages: false },
+      { read_messages: true, account_id: 'acc2' },
+      { read_messages: false },
+    ]);
   });
 
   it('opens the card on start, reports a refusal, and still reads the job', async () => {

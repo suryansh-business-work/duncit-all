@@ -1,6 +1,7 @@
+import { chunks } from '@utils/chunks';
 import { inSequence } from '@utils/in-sequence';
 import { SocialApiError } from '../../../social/providers/http';
-import { SOCIAL_METRICS, type InsightAccount, type InsightDay, type InsightPost, type MetricGap, type Needs, type Reading, type SocialMetric } from './insight.types';
+import { SOCIAL_METRICS, type InsightAccount, type InsightDay, type InsightPost, type MetricGap, type Needs, type Presence, type Reading, type SocialMetric } from './insight.types';
 
 /** Writing down what a network said, and reading a refusal as the reason a figure is missing. */
 
@@ -110,6 +111,33 @@ export async function inTurn<T>(items: readonly T[], keyOf: (item: T) => string,
     return [keyOf(item), whole(reading, supported)];
   });
   return new Map(readings);
+}
+
+/** Posts looked up one by one, on a network that refuses one it no longer has. */
+export async function lookEach(posts: readonly InsightPost[], ask: (id: string) => Promise<unknown>): Promise<Map<string, Presence>> {
+  let stopped = false;
+  const found = await inSequence(posts, async ({ external_id }): Promise<[string, Presence]> => {
+    if (stopped) return [external_id, 'UNKNOWN'];
+    const gap = await ask(external_id).then(() => null, gapOf);
+    if (gap === null) return [external_id, 'THERE'];
+    stopped = STOPS.has(gap);
+    return [external_id, gap === 'POST_NOT_FOUND' ? 'GONE' : 'UNKNOWN'];
+  });
+  return new Map(found);
+}
+
+/** Posts looked up many at a time, on a network that leaves out the ones it no longer has. */
+export async function lookTogether(
+  posts: readonly InsightPost[],
+  atOnce: number,
+  ask: (ids: readonly string[]) => Promise<ReadonlySet<string>>
+): Promise<Map<string, Presence>> {
+  const found = await inSequence(chunks(posts.map(postKey), atOnce), async (ids) => {
+    const there = await ask(ids).catch(() => null);
+    const absent: Presence = there === null ? 'UNKNOWN' : 'GONE';
+    return ids.map((id): [string, Presence] => [id, there?.has(id) ? 'THERE' : absent]);
+  });
+  return new Map(found.flat());
 }
 
 /** Days by their keys, oldest first, and the ends of them. There is always at least one. */

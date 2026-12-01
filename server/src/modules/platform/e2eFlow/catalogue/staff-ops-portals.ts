@@ -1884,17 +1884,29 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'CRM: WhatsApp Lead Generator',
-    description: 'Connect a WhatsApp gateway, extract people with their groups, filter them, add the picked ones to leads, and handle the gateway logs at /tools/whatsapp.',
+    description: 'Link WhatsApp accounts, extract people with their groups, show all accounts or one, filter, add the picked people to leads, and handle the gateway logs at /tools/whatsapp.',
     sub_flows: [
       {
-        name: 'Connect the WhatsApp gateway',
-        description: 'Gateway URL, API key and QR link.',
+        name: 'Link a WhatsApp account',
+        description: 'The QR is there by itself; no gateway address or key is asked for.',
         steps: [
-          ['Open /tools/whatsapp while disconnected', '"Gateway connection" card with status DISCONNECTED, Gateway URL and API Key'],
-          ['Click "Generate API key" with a wrong master key', 'Error from the gateway (e.g. "OpenWA POST … failed")'],
-          ['Enter a valid key and click "Save & Connect"', 'Status CONNECTING with "Open WhatsApp → Linked devices → Link a device, then scan:" and a QR'],
-          ['Scan the QR on a phone', 'Card shows "Connected" with +phone and a Disconnect button'],
-          ['Click Disconnect', 'The session stops and the connect card returns'],
+          ['Open /tools/whatsapp with nothing connected', '"Link a WhatsApp account" with "Getting the QR code…", then the QR and three steps to scan it'],
+          ['Click "Link with a phone number instead" and enter "123"', '"Enter the number with its country code, such as +91 98111 12222"; WhatsApp is not asked'],
+          ['Enter a full number and click "Get the code"', 'An 8-character code to enter on the phone'],
+          ['Scan the QR on a phone', '"1 account connected" and a row with the profile name, +phone, Disconnect and Log out'],
+          ['Click Disconnect, then Reconnect', 'The row reads Disconnected, then Connecting and Connected without a QR'],
+        ],
+      },
+      {
+        name: 'Several accounts',
+        description: 'Connect another account, show one, log one out.',
+        steps: [
+          ['Click "Connect another account" and scan the QR with a second phone', '"2 accounts connected" and a second row'],
+          ['Scan a QR with a number that is linked already', '"This WhatsApp number is already linked." and the first link stays'],
+          ['Pick the second account in "Account" above the tables', 'Users, Groups, Communities and their pickers show only what it knows, and Extract reads only it'],
+          ['Pick "All accounts"', 'Everyone again; the Account column names every account that knows a person'],
+          ['Click Log out on the second account and choose "Log out and connect another"', 'The number is unlinked, its extracted people stay, and a new QR is shown'],
+          ['Log out the only account', 'The next QR opens by itself'],
         ],
       },
       {
@@ -2085,7 +2097,7 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Sign in with an account lacking FINANCE_MANAGER', '"You do not have access to Duncit Finance. Please contact your administrator."'],
           ['Call financeDashboardStats with a plain user token', 'The server answers "Access Denied" (FORBIDDEN)'],
-          ['Sign in with a FINANCE_MANAGER account', '"Welcome back, <first name>" with the Finance overview cards'],
+          ['Sign in with a FINANCE_MANAGER account', 'The dashboard opens on the Finance overview cards, with no greeting and no role chips'],
         ],
       },
       {
@@ -2947,6 +2959,21 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
           ['Call addAudienceListMembers or removeAudienceListMember on the Fixed list', 'BAD_USER_INPUT: "A fixed list never changes: nobody can be added or removed"'],
           ['Open the add-only list', 'Chips "Live, add only" and "New matches last added <date>"; people can still be added and removed by hand, and a removed one stays out'],
           ['Close an account that is in the Fixed list', 'It is no longer counted or sent to'],
+        ],
+      },
+      {
+        name: 'Contacts found by mapping',
+        description: 'People who lack a contact are matched with other records by number, email or Instagram, and campaigns use what is found.',
+        steps: [
+          ['Save a CRM list of WhatsApp leads, one of whose numbers is the phone of an open account with an email, and open it', 'The "Contact mapping" card says "New contact details were found for 1 person in this list." with "1 email found", "1 Duncit account found" and "User Management · 2"'],
+          ['Look at that lead in the members table', '"Found by mapping" shows the email (masked unless the seat reads the CRM) and "Has a Duncit account"; hovering or focusing it says "Same number in User Management"'],
+          ['Click "View found contacts"', 'A table lists each contact with what it matched on, where it was found and when; it can be searched by name and filtered by Found, Matched on and Found in'],
+          ['Click "Mark as read"', 'The notice goes; the counts stay. The lists page shows the number mapped and no "new" chip'],
+          ['Start an email campaign to that list and look at the audience check', 'The lead is counted as reached, and the check says how many are reached on a contact found by mapping and where'],
+          ['Send it and open the campaign’s people', 'The lead’s row is Sent to the found address and "Address found" reads "Same number in User Management"'],
+          ['Flag the WhatsApp lead "Do not campaign" and check again', 'Nothing is found for them any more and the email campaign leaves them out as "No email address"'],
+          ['Make the account opt out of marketing email and check a campaign', 'They are left out as opted out: a found address is never a way around it'],
+          ['Open the API as a CITY_ADMIN and call audienceContactMap with a CRM list', 'FORBIDDEN'],
         ],
       },
       {

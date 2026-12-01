@@ -102,6 +102,8 @@ import MediaPickerField from '../../src/components/MediaPickerField';
 import MjmlAiButton from '../../src/components/MjmlAiButton';
 import AppShell from '../../src/components/AppShell';
 import { chatNavMock } from '../mocks';
+import type { AppNavItem } from '@duncit/shell';
+import { deletedPostsMock } from '../mocks/social-campaigns.mock';
 import { getToken, setToken, clearToken } from '../../src/lib/session';
 
 afterEach(() => {
@@ -235,7 +237,7 @@ describe('AppShell adapter', () => {
   const renderShell = () =>
     renderWithProviders(<></>, {
       initialEntries: ['/'],
-      mocks: [chatNavMock([{ platform: 'INSTAGRAM', enabled: true, unread: 2 }])],
+      mocks: [chatNavMock([{ platform: 'INSTAGRAM', enabled: true, unread: 2 }]), deletedPostsMock([{ channel: 'INSTAGRAM', count: 3 }])],
       routes: (
         <>
           <Route path="/" element={<AppShell>child-content</AppShell>} />
@@ -253,6 +255,8 @@ describe('AppShell adapter', () => {
     expect(screen.getByText('child-content')).toBeInTheDocument();
     expect(shellProbe.props.config.key).toBe('marketing');
     expect(shellProbe.props.profileTo).toBe('/profile');
+    // The bell, in the header.
+    expect(shellProbe.props.headerActions).toBeTruthy();
     // The real session helpers, not copies: the gate answers for the portal's roles…
     expect(shellProbe.props.hasAppAccess(['MARKETING_MANAGER'])).toBe(true);
     expect(shellProbe.props.hasAppAccess(['USER'])).toBe(false);
@@ -268,8 +272,25 @@ describe('AppShell adapter', () => {
     expect(navKeys()).toContain('shell.nav.settings');
     const chats = () => (shellProbe.props.nav as { children?: { to: string }[] }[])[1].children?.map((child) => child.to);
     // Until the server answers, no network's chat is offered.
-    expect(chats()).toEqual(['/dms', '/dms/comments']);
-    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments']));
+    expect(chats()).toEqual(['/dms', '/dms/comments', '/dms/followers', '/dms/automation']);
+    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments', '/dms/followers', '/dms/automation']));
+  });
+
+  it('counts the campaign posts that were taken down, for whoever runs social campaigns and nobody else', async () => {
+    const badges = () => {
+      const walk = (items: AppNavItem[]): AppNavItem[] => items.flatMap((item) => [item, ...walk(item.children ?? [])]);
+      return walk(shellProbe.props.nav as AppNavItem[]).flatMap(({ to, badge }) => (badge?.labelKey === 'marketing.campaigns.social.deleted.nav' ? [[to, badge.count]] : []));
+    };
+    setToken('tok');
+    userCtxMock.value = { user: { first_name: 'Sam', roles: ['MARKETING_READER'] }, loading: false, logout: vi.fn() };
+    const { unmount } = renderShell();
+    await waitFor(() => expect(JSON.stringify(shellProbe.props.nav)).toContain('/dms/instagram'));
+    expect(badges()).toEqual([]);
+    unmount();
+
+    userCtxMock.value = { user: { first_name: 'Alex', roles: ['MARKETING_MANAGER'] }, loading: false, logout: vi.fn() };
+    renderShell();
+    await waitFor(() => expect(badges()).toEqual([['/campaigns/social/instagram', 3]]));
   });
 
   it('keeps only the social accounts in Settings for a role that cannot change keys', () => {
@@ -279,6 +300,11 @@ describe('AppShell adapter', () => {
     const settings = (shellProbe.props.nav as { labelKey: string; children?: { to: string }[] }[]).find((item) => item.labelKey === 'shell.nav.settings');
     expect(settings?.children?.map((child) => child.to)).toEqual(['/settings/social-accounts']);
     expect(navKeys()).toContain('shell.nav.overview');
+  });
+
+  it('has no bell while nobody is signed in', () => {
+    renderShell();
+    expect(shellProbe.props.headerActions).toBeUndefined();
   });
 
   it('builds the narrowest sidebar while the user is still unknown', () => {

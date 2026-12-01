@@ -55,7 +55,7 @@ type Campaign = NotificationSource['campaign'];
 
 const campaignOf = (name: string, over: Partial<Campaign>): Campaign => ({ id: 'c1', name, description: 'For members', state: 'DRAFT', scheduled_at: null, ...over });
 
-const CONTENT: AppContent = { devices: ['ANDROID', 'IOS'], audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'] } };
+const CONTENT: AppContent = { devices: ['ANDROID', 'IOS'], audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'], removed: [], forced: [] } };
 
 export const makeNotificationSource = (campaign: Partial<Campaign> = {}, app: Partial<NotificationApp> | null = {}): NotificationSource => ({
   campaign: campaignOf('Weekend pods', campaign),

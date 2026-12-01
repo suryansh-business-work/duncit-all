@@ -1,6 +1,7 @@
 import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Chip, LinearProgress, Stack, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useTranslation } from '@duncit/shell';
+import { CRM_DISCOVERY_STATS } from '@duncit/utils';
 import type { LeadDiscoveryJob } from '../../api/leadResearch.gql';
 import { SOURCE_KIND_KEY, labelOf } from '../../lib/leadResearchLabels';
 
@@ -26,12 +27,7 @@ export function JobStats({ job }: Readonly<Props>) {
   const { t } = useTranslation();
   const { stats } = job;
   const items = [
-    { key: 'found', label: t('crm.leadResearch.statFound'), value: stats.found },
-    { key: 'saved', label: t('crm.leadResearch.statSaved'), value: stats.saved },
-    { key: 'qualifying', label: t('crm.leadResearch.statQualifying'), value: stats.qualifying },
-    { key: 'duplicates', label: t('crm.leadResearch.statDuplicates'), value: stats.duplicates },
-    { key: 'already_queued', label: t('crm.leadResearch.statAlreadyQueued'), value: stats.already_queued },
-    { key: 'refused', label: t('crm.leadResearch.statRefused'), value: stats.refused },
+    ...CRM_DISCOVERY_STATS.map(({ key, labelKey }) => ({ key, label: t(labelKey), value: stats[key] })),
     { key: 'searches', label: t('crm.leadResearch.statSearches'), value: t('crm.leadResearch.searchesRun', { vars: { run: job.searches_run, total: job.queries.length } }) },
   ];
   return (

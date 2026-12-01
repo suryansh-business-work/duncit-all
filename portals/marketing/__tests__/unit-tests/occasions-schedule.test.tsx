@@ -92,7 +92,7 @@ describe('scheduleRows', () => {
 });
 
 const renderTab = (mocks: MockedResponse[]) =>
-  renderWithProviders(<ScheduleTab />, { mocks, initialEntries: ['/occasions?selectedtab=schedule'] });
+  renderWithProviders(<ScheduleTab />, { mocks, initialEntries: ['/occasions/app?selectedtab=schedule'] });
 
 describe('ScheduleTab', () => {
   it('waits for the looks, then lists them in calendar order with their windows, standing and priority', async () => {
@@ -129,7 +129,7 @@ describe('ScheduleTab', () => {
     renderTab([occasionThemesMock([DIWALI]), occasionLiveMock(makeLive(), makeSettings({ mode: 'NORMAL' }))]);
     expect(await screen.findByText(/The live mode is Normal right now\./)).toBeInTheDocument();
     expect(screen.getByText(/Dates only switch a look on while the live mode is Automatic by schedule\./)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Change live mode' })).toHaveAttribute('href', '/occasions?selectedtab=live');
+    expect(screen.getByRole('link', { name: 'Change live mode' })).toHaveAttribute('href', '/occasions/app?selectedtab=live');
   });
 
   it('offers no mode change once the schedule is already in charge', async () => {

@@ -24,6 +24,7 @@ COPY packages/forms/package.json ./packages/forms/
 COPY packages/gql-types/package.json ./packages/gql-types/
 COPY packages/i18n/package.json ./packages/i18n/
 COPY packages/regex/package.json ./packages/regex/
+COPY packages/user-core/package.json ./packages/user-core/
 COPY packages/utils/package.json ./packages/utils/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
@@ -41,6 +42,7 @@ COPY packages/forms ./packages/forms
 COPY packages/gql-types ./packages/gql-types
 COPY packages/i18n ./packages/i18n
 COPY packages/regex ./packages/regex
+COPY packages/user-core ./packages/user-core
 COPY packages/utils ./packages/utils
 # The migrated pages point at the old sites' own static files under /legacy/<site>/;
 # the build copies them from each site's public/ (scripts/sync-legacy-assets.mjs).

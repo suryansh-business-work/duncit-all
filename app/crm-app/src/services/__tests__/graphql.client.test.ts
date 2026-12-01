@@ -2,6 +2,9 @@ import { ClientError } from 'graphql-request';
 import { parse } from 'graphql';
 
 import { resetTokenCache, setToken } from '@/services/session';
+import { config } from '@/constants/config';
+import { useAiLimitStore } from '@/stores/aiLimit.store';
+import { useWorkspaceStore } from '@/stores/workspace.store';
 import { CLIENT_HEADERS, gqlRequest, isQuery, isTransient, toApiError } from '../graphql.client';
 
 const mockRequest = jest.fn();
@@ -35,6 +38,26 @@ it('says it is the native CRM app on every request', () => {
   expect(CLIENT_HEADERS).toMatchObject({ 'x-duncit-surface': 'NATIVE', 'x-duncit-app': 'crm-app' });
 });
 
+it('keeps a retry on the server the request was made for', async () => {
+  mockRequest.mockImplementationOnce(async () => {
+    useWorkspaceStore.setState({ demo: 'https://review.server.duncit.com', hydrated: true });
+    throw clientError(503);
+  });
+  mockRequest.mockResolvedValueOnce({ me: null });
+  await gqlRequest(QUERY);
+  expect(mockConstruct.mock.calls.map(([url]) => url)).toEqual([
+    `${config.apiUrl}/graphql`,
+    `${config.apiUrl}/graphql`,
+  ]);
+  mockRequest.mockResolvedValueOnce({ me: null });
+  await gqlRequest(QUERY);
+  expect(mockConstruct).toHaveBeenLastCalledWith(
+    'https://review.server.duncit.com/graphql',
+    expect.anything(),
+  );
+  useWorkspaceStore.setState({ demo: null, hydrated: false });
+});
+
 it('tells queries from mutations', () => {
   expect(isQuery(QUERY)).toBe(true);
   expect(isQuery(MUTATION)).toBe(false);
@@ -55,6 +78,15 @@ it('words every failure for a person and keeps the server code', () => {
   expect(toApiError(new TypeError('x')).message).toBe(
     'Network error. Check your connection and try again.',
   );
+});
+
+it('raises the AI limit dialog when a usage limit stopped the call, and only then', () => {
+  useAiLimitStore.setState({ notice: null });
+  toApiError(clientError(200, 'No', 'BAD_USER_INPUT'));
+  expect(useAiLimitStore.getState().notice).toBeNull();
+  toApiError(clientError(200, 'Used up', 'AI_LIMIT_REACHED'));
+  expect(useAiLimitStore.getState().notice).toMatchObject({ message: 'Used up' });
+  useAiLimitStore.setState({ notice: null });
 });
 
 it('says the server is busy for a gateway page with no GraphQL error, and "Request failed" otherwise', () => {
@@ -101,6 +133,16 @@ it('never repeats a write whose answer was lost', async () => {
   mockRequest.mockRejectedValue(new TypeError('down'));
   await expect(gqlRequest(MUTATION, undefined, { auth: false })).rejects.toThrow('Network error');
   expect(mockRequest).toHaveBeenCalledTimes(1);
+});
+
+it('cuts a request off at the usual time, or at the time a longer call asks for', async () => {
+  const timers = jest.spyOn(globalThis, 'setTimeout');
+  mockRequest.mockResolvedValue({});
+  await gqlRequest(MUTATION, undefined, { auth: false });
+  await gqlRequest(MUTATION, undefined, { auth: false, timeoutMs: 180_000 });
+  const waits = timers.mock.calls.map(([, ms]) => ms).filter((ms) => Number(ms) >= 20_000);
+  expect(waits).toEqual([20_000, 180_000]);
+  timers.mockRestore();
 });
 
 it('gives up on a GraphQL error at once, with its message', async () => {

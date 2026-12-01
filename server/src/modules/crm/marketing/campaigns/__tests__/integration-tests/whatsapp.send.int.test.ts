@@ -113,6 +113,32 @@ describe('what a person gets', () => {
     expect(sends()[0].template_params).toEqual(['Ana', `https://elsewhere.test/pune or ${BASE}${code.code}`]);
   });
 
+  it('whoever has no name gets what the fallbacks say, filed under their number', async () => {
+    const crm = await audienceListService.createCrm({ name: 'Leads', owner: 'Asha', definition: define(['WA_USER_LEAD']) });
+    await waLead('919876500005', { name: 'Asha Rao', area: 'Baner' });
+    await waLead('919876500006', { name: '', push_name: '', area: 'Indirapuram' });
+    const audience = { kind: 'LIST' as const, list_id: crm.id };
+    const template_params = ['{{first_name|there}}', '{{record_name|you}} in {{area}}'];
+    const doc = await sent({ audience, template_params, include_unnamed: true });
+    expect(doc).toMatchObject({ status: 'SENT', sent_count: 2, include_unnamed: true, check: { total: 2, reachable: 2, skips: [] } });
+    expect(sends().map((input) => [input.destination, input.user_name, input.template_params])).toEqual([
+      ['919876500005', 'Asha Rao', ['Asha', 'Asha Rao in Baner']],
+      ['919876500006', '919876500006', ['there', 'you in Indirapuram']],
+    ]);
+    expect((await waRows(doc.campaign_id)).map(({ name, area, record_name }) => [name, area, record_name])).toEqual([
+      ['', 'Indirapuram', ''],
+      ['Asha Rao', 'Baner', 'Asha Rao'],
+    ]);
+  });
+
+  it('a link a fallback brings in, as their own', async () => {
+    await ana({ city: '' });
+    const doc = await sent({ template_params: ['{{first_name}}', '{{state|https://duncit.com/states}}'] });
+    expect(doc.tracked_links).toEqual([{ url: 'https://duncit.com/states', kind: 'TEXT', click_count: 0 }]);
+    const [code] = await LinkCodeModel.find({ campaign_id: doc.campaign_id }).lean();
+    expect(sends()[0].template_params).toEqual(['Ana', `${BASE}${code.code}`]);
+  });
+
   it('the header file the campaign was built with', async () => {
     jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign({ media_url: 'https://cdn.test/a.jpg', media_filename: 'a.jpg' })]);
     await ana();
@@ -295,7 +321,7 @@ describe('one that repeats', () => {
     const first = await sent(await list());
     expect(first).toMatchObject({ status: 'SENT', series_id: first.campaign_id });
     const next = await WaCampaignModel.findOne({ series_id: first.series_id, status: 'SCHEDULED' }).lean<WaCampaignDoc>();
-    expect(next).toMatchObject({ name: 'Diwali blast', repeat_every_days: 7, template_params: first.template_params, msg_rate: 1.09 });
+    expect(next).toMatchObject({ name: 'Diwali blast', repeat_every_days: 7, template_params: first.template_params, include_unnamed: false, msg_rate: 1.09 });
     await WaPricingModel.updateOne({ singleton_key: 'whatsapp' }, { $set: { marketing_per_msg: 2 } });
     await bo();
     const again = await runWhatsapp(next?.campaign_id ?? '', new Date(Date.now() + 8 * 86_400_000));

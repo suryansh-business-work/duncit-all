@@ -7,6 +7,8 @@ import { notify } from '@duncit/dialogs';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
+import WaConnectHelp from '../WaConnectHelp';
+import { useWaAccountList } from '../useWaAccountList';
 import { useWaAction } from '../useWaAction';
 import { WA_SYNC_MESSAGES } from '../waOps.gql';
 import Composer from './Composer';
@@ -38,6 +40,7 @@ export default function WaConversation({ phone, name, leadId, blockedReason, ini
     fallback: 'direct',
     param: 'selectedtab_chat',
   });
+  const accounts = useWaAccountList();
   const direct = tabs.value === 'direct';
   const chat = useWaMessages(phone, direct ? 'DIRECT' : 'GROUPS');
   const { run, saving, error, clearError } = useWaAction('WaConversation');
@@ -59,6 +62,7 @@ export default function WaConversation({ phone, name, leadId, blockedReason, ini
           {t('crmWaGen.chat.refresh')}
         </DuncitButton>
       </Stack>
+      <WaConnectHelp accounts={accounts} />
       {error ? (
         <Alert severity="error" onClose={clearError}>
           {error}
@@ -66,9 +70,9 @@ export default function WaConversation({ phone, name, leadId, blockedReason, ini
       ) : null}
       <Box {...tabPanelProps(TAB_PREFIX, tabs.value)}>
         <Stack spacing={1.5}>
-          <MessageList chat={chat} name={name} emptyText={direct ? t('crmWaGen.chat.emptyDirect') : t('crmWaGen.chat.emptyGroups')} />
+          <MessageList chat={chat} name={name} accounts={accounts} emptyText={direct ? t('crmWaGen.chat.emptyDirect') : t('crmWaGen.chat.emptyGroups')} />
           {direct ? (
-            <Composer phone={phone} leadId={leadId} blockedReason={blockedReason} initialText={initialText} onSent={chat.refetch} />
+            <Composer phone={phone} accounts={accounts} leadId={leadId} blockedReason={blockedReason} initialText={initialText} onSent={chat.refetch} />
           ) : (
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               {t('crmWaGen.chat.groupsHint')}

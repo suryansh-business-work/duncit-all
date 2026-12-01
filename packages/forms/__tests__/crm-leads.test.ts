@@ -151,6 +151,16 @@ describe('lead schemas', () => {
     ]);
   });
 
+  it('venue: charges, the deposit and capacities are whole numbers', () => {
+    const schema = makeVenueLeadSchema(t);
+    expect(schema.safeParse({ ...venueLead(), expected_charges: '1500', security_deposit: '0' }).success).toBe(true);
+    expect(messages(schema.safeParse({ ...venueLead(), expected_charges: '1500.50', security_deposit: 'lots' }))).toEqual([
+      'Expected charges must be a whole number',
+      'Security deposit must be a whole number',
+    ]);
+    expect(messages(schema.safeParse({ ...venueLead(), capacity_max: '20.5' }))).toEqual(['Maximum capacity must be a whole number']);
+  });
+
   it('host and ecomm need a name and the tracking fields', () => {
     expect(makeHostLeadSchema(t).safeParse(hostLead()).success).toBe(true);
     expect(messages(makeHostLeadSchema(t).safeParse({ ...hostLead(), lead_status: '' }))).toEqual(['Lead status is required']);

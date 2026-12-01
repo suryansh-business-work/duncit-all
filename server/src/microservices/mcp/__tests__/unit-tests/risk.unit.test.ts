@@ -47,9 +47,11 @@ describe('needsConfirmation', () => {
   });
 
   it('asks a person before WhatsApp messages go out, limits change or many leads change', () => {
-    for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging']) {
+    for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging', 'waCancelLinking']) {
       expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
     }
+    // Starting a link changes nothing until a person scans it with the phone.
+    expect(needsConfirmation('MUTATION', 'waAddAccount')).toBe(false);
     // Pausing is always safe, and reading is never confirmed.
     expect(needsConfirmation('MUTATION', 'waPauseAllBroadcasts')).toBe(false);
     expect(needsConfirmation('QUERY', 'waPreviewBroadcast')).toBe(false);
@@ -142,6 +144,12 @@ describe('consequential writes whose names do not say so', () => {
     'setAskDuncitToolAccess',
     'updateAskDuncitControl',
     'updateAskDuncitRolePolicy',
+    'updateAskDuncitGuard',
+    'updateAskDuncitUserAccess',
+    'setAskDuncitUserToolAccess',
+    'updateAskDuncitContext',
+    'createAskDuncitContextBlock',
+    'updateAskDuncitContextBlock',
     'intelSetToolClass',
     'intelUpdateSettings',
   ])('%s changes what an AI may do', (field) => {
@@ -153,6 +161,30 @@ describe('consequential writes whose names do not say so', () => {
       expect(needsConfirmation('MUTATION', field)).toBe(true);
     }
     expect(needsConfirmation('QUERY', 'openAiModelCatalog')).toBe(false);
+  });
+});
+
+describe('console writes the keyword rules miss', () => {
+  it.each([
+    'takeDownReportedContent',
+    'sendContentReportMail',
+    'denyWarehouseRequest',
+    'adjustHealth',
+    'setVenueActive',
+    'setEcommBrandActive',
+    'updateAccountDeletionSettings',
+  ])('%s waits for a yes, and is still an ordinary write', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+    expect(riskOf('MUTATION', field)).toBe('WRITE');
+  });
+
+  it('leaves the reads beside them, and the writes that take nothing away, unconfirmed', () => {
+    for (const field of ['contentReportsTable', 'warehouseApprovalRequests', 'userAccountHealth', 'venueHealth', 'accountDeletionSettings']) {
+      expect([field, needsConfirmation('QUERY', field)]).toEqual([field, false]);
+    }
+    for (const field of ['updateContentReportStatus', 'markReportedContentOk', 'setVenueHostRequestLimit']) {
+      expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, false]);
+    }
   });
 });
 
@@ -229,17 +261,42 @@ describe('social Inbox replies', () => {
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);
   });
 
+  it('asks before a follower is written to, a paid list is read, a file is added or the limits change, and not before the list is looked at', () => {
+    for (const field of ['sendSocialFollowerMessage', 'queueSocialFollowerMessages', 'readSocialFollowers', 'importSocialFollowers', 'updateSocialFollowerSettings', 'cancelSocialFollowerMessages']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+    }
+    for (const field of ['sendSocialFollowerMessage', 'queueSocialFollowerMessages', 'readSocialFollowers']) expect(reachesOutside('MUTATION', field)).toBe(true);
+    for (const field of ['recordSocialFollowerMessage', 'setSocialFollowersDoNotMessage']) expect(needsConfirmation('MUTATION', field)).toBe(false);
+    for (const field of ['socialFollowersTable', 'socialFollowerBulkPreview', 'socialFollowerSettings']) expect(needsConfirmation('QUERY', field)).toBe(false);
+  });
+
+  it('asks before the AI may answer people by itself, and not before a chat is mapped, read for sentiment or its photo refreshed', () => {
+    for (const field of ['setSocialAutoReply', 'updateSocialDmAutomation']) expect(needsConfirmation('MUTATION', field)).toBe(true);
+    for (const field of ['mapSocialConversation', 'analyseSocialConversation', 'refreshSocialParticipant', 'saveChatTheme']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(false);
+    }
+    for (const field of ['socialDmAutomation', 'socialChatLeadOptions', 'chatTheme']) expect(needsConfirmation('QUERY', field)).toBe(false);
+  });
+
+  it('asks before a comment is taken down or the comment automation is changed, and not before its settings are read', () => {
+    expect(riskOf('MUTATION', 'deleteSocialComment')).toBe('DESTRUCTIVE');
+    expect(needsConfirmation('MUTATION', 'deleteSocialComment')).toBe(true);
+    expect(reachesOutside('MUTATION', 'deleteSocialComment')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'updateSocialCommentSettings')).toBe(true);
+    expect(needsConfirmation('QUERY', 'socialCommentSettings')).toBe(false);
+  });
+
   it('asks before a sent message is taken back or people’s messages leave as a file, and not before a chat is read, scored or reviewed', () => {
     expect(riskOf('MUTATION', 'deleteSocialMessage')).toBe('DESTRUCTIVE');
     expect(needsConfirmation('MUTATION', 'deleteSocialMessage')).toBe(true);
     expect(needsConfirmation('MUTATION', 'exportSocialChats')).toBe(true);
     for (const field of ['scoreSocialConversation', 'createSocialChatSummary']) expect(needsConfirmation('MUTATION', field)).toBe(false);
-    for (const field of ['socialChatChannels', 'socialChatHistory', 'socialChatLinkInsights', 'socialChatSummaries']) expect(needsConfirmation('QUERY', field)).toBe(false);
+    for (const field of ['socialChatChannels', 'socialChatHistory', 'socialChatLinkInsights', 'socialChatLinkClicks', 'socialChatSummaries']) expect(needsConfirmation('QUERY', field)).toBe(false);
   });
 });
 
 describe('venue-offer pricing switches', () => {
-  it.each(['setVenuePricingInclusion', 'setHostPricingInclusion', 'setMyVenuePricingInclusion'])(
+  it.each(['setVenuePricingInclusion', 'setHostPricingInclusion'])(
     '%s changes what every new venue offer costs a pod and pays the venue, so the person must say yes first',
     (field) => {
       expect(needsConfirmation('MUTATION', field)).toBe(true);

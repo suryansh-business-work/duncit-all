@@ -67,6 +67,7 @@ export default [
       'packages/*/src/**/*.{ts,tsx}',
       'website/*/{src,server}/**/*.{ts,tsx}',
       'lite/{web,portal,shared,server}/**/*.{ts,tsx}',
+      'simulator/src/**/*.ts',
       'server/src/**/*.ts',
     ],
     plugins: {

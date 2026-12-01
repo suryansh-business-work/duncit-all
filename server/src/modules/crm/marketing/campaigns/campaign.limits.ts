@@ -7,6 +7,8 @@ export const CAMPAIGN_LIMITS = {
   nameMax: 120,
   descriptionMax: 600,
   excludedLists: 20,
+  /** People taken out of one audience by hand, and as many put back. */
+  byHand: 1_000,
   subjectMin: 3,
   subjectMax: 180,
   preheaderMax: 200,

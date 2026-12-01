@@ -26,6 +26,6 @@ export interface InboxReplyFormProps {
   suggesting: boolean;
   /** Claude's draft for the box, or null when there is none. */
   onSuggest: () => Promise<string | null>;
-  /** True when the reply went out — only then is the box cleared. */
-  onSend: (text: string) => Promise<boolean>;
+  /** True when the reply went out — only then is the box cleared. `asWritten` is the sender saying the brackets in it are meant. */
+  onSend: (text: string, asWritten?: boolean) => Promise<boolean>;
 }

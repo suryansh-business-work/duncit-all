@@ -74,6 +74,7 @@ export const CONTENT_REPORT_BUNDLE: NestedCatalogue = {
     // never announced to the blocked member, and the copy says so.
     titleProfile: 'Report this profile',
     titleMessage: 'Report this message',
+    titleTutorial: 'Report this video',
     profileMenuLabel: 'Profile options',
     reportProfile: 'Report profile',
     block: 'Block',
@@ -198,6 +199,7 @@ export const CONTENT_REPORT_BUNDLE: NestedCatalogue = {
     targetClub: 'Club',
     targetProfile: 'Profile',
     targetMessage: 'Chat message',
+    targetTutorial: 'Learnings video',
     targetProduct: 'Product',
     // Settings: the categories the report dialog offers.
     settingsTitle: 'Report categories',

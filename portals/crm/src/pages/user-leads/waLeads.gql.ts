@@ -345,6 +345,8 @@ export const WA_SUGGEST_LISTS = gql`
 const BROADCAST_FACTS = gql`
   fragment WaBroadcastFacts on WaBroadcast {
     id
+    account_id
+    account_phone
     name
     status
     pause_reason
@@ -416,8 +418,8 @@ export const WA_SET_BROADCAST_STATUS = gql`
 `;
 
 export const WA_PREVIEW_BROADCAST = gql`
-  query WaPreviewBroadcast($selection: WaSelectionInput!, $text: String) {
-    waPreviewBroadcast(selection: $selection, text: $text) {
+  query WaPreviewBroadcast($selection: WaSelectionInput!, $text: String, $account_id: ID) {
+    waPreviewBroadcast(selection: $selection, text: $text, account_id: $account_id) {
       matched
       eligible
       do_not_campaign

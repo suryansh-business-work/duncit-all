@@ -1,3 +1,4 @@
+import * as FileSystem from 'expo-file-system/legacy';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { WA_OPS_POLL_MS } from '@duncit/utils';
 
@@ -11,9 +12,10 @@ import { BroadcastsTab } from '../user-leads/broadcasts/BroadcastsTab';
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
 const mockNav = { navigate: jest.fn(), goBack: jest.fn(), setOptions: jest.fn() };
+let mockParams: Record<string, unknown> = { id: 'b1' };
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNav,
-  useRoute: () => ({ params: { id: 'b1' } }),
+  useRoute: () => ({ params: mockParams }),
   useFocusEffect: (fn: () => void) =>
     jest.requireActual<typeof import('react')>('react').useEffect(fn, [fn]),
 }));
@@ -23,6 +25,7 @@ jest.mock('@react-navigation/native', () => ({
 const request = gqlRequest as jest.Mock;
 const broadcast = (o: Record<string, unknown> = {}) => ({
   id: 'b1',
+  account_phone: '919800000002' as string | null,
   name: 'Sunday football',
   status: 'RUNNING',
   pause_reason: null,
@@ -77,6 +80,7 @@ const SLOW = { timeout: 3000 };
 beforeEach(() => {
   jest.clearAllMocks();
   current = broadcast();
+  mockParams = { id: 'b1' };
   health = 'OK';
   answers = new Map<unknown, Handler>([
     [
@@ -132,6 +136,7 @@ describe('BroadcastsTab', () => {
         expect(callsTo(docs.CrmAppWaBroadcastsDocument).at(-1)?.[1]).toEqual({
           input: {
             search: 'football',
+            filters: [],
             page: 1,
             page_size: 25,
             sort_by: 'created_at',
@@ -140,6 +145,46 @@ describe('BroadcastsTab', () => {
         }),
       SLOW,
     );
+  });
+
+  it('is sorted and filtered by the portal’s columns, and downloaded', async () => {
+    const lastInput = () => callsTo(docs.CrmAppWaBroadcastsDocument).at(-1)?.[1].input;
+    renderWithTheme(<BroadcastsTab top={<></>} />);
+    await screen.findByText('Sunday football', {}, SLOW);
+    await press('wa-broadcasts-sort');
+    expect(screen.queryByTestId('wa-broadcasts-sort-sheet-replied')).toBeNull();
+    await press('wa-broadcasts-sort-sheet-status');
+    await waitFor(
+      () => expect(lastInput()).toMatchObject({ sort_by: 'status', sort_dir: 'asc' }),
+      SLOW,
+    );
+    await press('wa-broadcasts-filters');
+    // Worked out per row, so there is nothing to filter by.
+    expect(screen.queryByTestId('wa-broadcasts-filter-failed-value')).toBeNull();
+    await press('wa-broadcasts-filter-status-PAUSED');
+    await press('wa-broadcasts-filter-status-DRAFT');
+    await press('wa-broadcasts-filter-kind-IMAGE');
+    fireEvent.changeText(screen.getByTestId('wa-broadcasts-filter-sent-value'), '4');
+    await press('wa-broadcasts-filter-apply');
+    await waitFor(
+      () =>
+        expect(lastInput()).toMatchObject({
+          filters: [
+            { field: 'status', op: 'in', values: ['PAUSED', 'DRAFT'] },
+            { field: 'kind', op: 'in', values: ['IMAGE'] },
+            { field: 'sent', op: 'eq', value: '4' },
+          ],
+        }),
+      SLOW,
+    );
+    expect(screen.getByTestId('wa-broadcasts-active-status')).toHaveTextContent(
+      /^Status: Paused, Draft/,
+    );
+    await press('wa-broadcasts-tools-open');
+    await press('wa-broadcasts-tools-download-loaded-csv');
+    const [uri, text] = (FileSystem.writeAsStringAsync as jest.Mock).mock.calls[0] as string[];
+    expect(uri).toBe('file:///cache/crm-wa-broadcasts-loaded.csv');
+    expect(text).toMatch(/Sunday football,Sending,Image,4,1,2,2,1,.*,Asha,/);
   });
 
   it('is read again when pulled down, and names the next message only when there is one', async () => {
@@ -186,6 +231,8 @@ describe('BroadcastScreen', () => {
     expect(screen.getByTestId('stat-replied')).toHaveProp('aria-label', 'Replied: 2');
     expect(screen.getByText('Join us {{name|there}}')).toBeOnTheScreen();
     expect(screen.getByTestId('wa-image')).toBeOnTheScreen();
+    expect(screen.getByText('Send from')).toBeOnTheScreen();
+    expect(screen.getByText('+919800000002')).toBeOnTheScreen();
     expect(await screen.findByText('Ravi', {}, SLOW)).toBeOnTheScreen();
     expect(screen.getByText('Written to recently')).toBeOnTheScreen();
     expect(screen.getByText('+919811000002')).toBeOnTheScreen();
@@ -199,7 +246,7 @@ describe('BroadcastScreen', () => {
           id: 'b1',
           input: {
             search: '98',
-            filters: [{ field: 'status', op: 'eq', value: 'SKIPPED' }],
+            filters: [{ field: 'status', op: 'in', values: ['SKIPPED'] }],
             page: 1,
             page_size: 25,
             sort_by: 'sent_at',
@@ -210,13 +257,68 @@ describe('BroadcastScreen', () => {
     );
   });
 
+  it('shows people of several statuses at once, sorted and filtered, and downloads them', async () => {
+    const lastInput = () => callsTo(docs.CrmAppWaRecipientsDocument).at(-1)?.[1].input;
+    renderWithTheme(<BroadcastScreen />);
+    await screen.findByText('Ravi', {}, SLOW);
+    fireEvent.press(screen.getByTestId('wa-recipients-status-SENT'));
+    fireEvent.press(screen.getByTestId('wa-recipients-status-SKIPPED'));
+    await press('wa-recipients-sort');
+    expect(screen.queryByTestId('wa-recipients-sort-sheet-reason')).toBeNull();
+    await press('wa-recipients-sort-sheet-replied_at');
+    await press('wa-recipients-filters');
+    expect(screen.queryByTestId('wa-recipients-filter-reason-value')).toBeNull();
+    // The sheet knows what the chips chose.
+    expect(screen.getByTestId('wa-recipients-filter-status-SKIPPED')).toBeChecked();
+    expect(screen.getByTestId('wa-recipients-filter-status-FAILED')).not.toBeChecked();
+    fireEvent.changeText(screen.getByTestId('wa-recipients-filter-phone-value'), '9811');
+    await press('wa-recipients-filter-apply');
+    await waitFor(
+      () =>
+        expect(lastInput()).toMatchObject({
+          sort_by: 'replied_at',
+          sort_dir: 'desc',
+          filters: [
+            { field: 'phone', op: 'contains', value: '9811' },
+            { field: 'status', op: 'in', values: ['SENT', 'SKIPPED'] },
+          ],
+        }),
+      SLOW,
+    );
+    await press('wa-recipients-tools-open');
+    await press('wa-recipients-tools-download-all-csv');
+    expect(lastInput()).toMatchObject({ page: 1, page_size: 100, sort_by: 'replied_at' });
+    const [uri, text] = (FileSystem.writeAsStringAsync as jest.Mock).mock.calls[0] as string[];
+    expect(uri).toBe('file:///cache/crm-wa-recipients-all.csv');
+    expect(text).toMatch(/—,'\+919811000002,Left out,Written to recently,—,—/);
+  });
+
+  it('says what was just done when it was made a moment ago, until the first action', async () => {
+    current = broadcast({ status: 'DRAFT' });
+    mockParams = { id: 'b1', created: 'drafted' };
+    const { unmount } = renderWithTheme(<BroadcastScreen />);
+    expect(await screen.findByTestId('wa-broadcast-status')).toHaveTextContent(
+      /Saved as a draft\. Nothing is sent yet\./,
+    );
+    await press('wa-broadcast-START');
+    expect(screen.queryByTestId('wa-broadcast-status')).toBeNull();
+    unmount();
+    current = broadcast();
+    mockParams = { id: 'b1', created: 'started' };
+    renderWithTheme(<BroadcastScreen />);
+    expect(await screen.findByTestId('wa-broadcast-status')).toHaveTextContent(
+      /The bulk send has started\./,
+    );
+  });
+
   it('names a file without a name by its kind, and an unknown sender as that', async () => {
-    const bare = { file_name: null, text: '', created_by_name: null };
+    const bare = { file_name: null, text: '', created_by_name: null, account_phone: null };
     current = broadcast({ ...bare, kind: 'DOCUMENT', media_url: 'https://cdn.duncit.com/f' });
     const { unmount } = renderWithTheme(<BroadcastScreen />);
     expect(await screen.findByTestId('wa-document')).toHaveTextContent(/Document$/);
     expect(screen.getByText('Message (Document)')).toBeOnTheScreen();
     expect(screen.getByText('Unknown')).toBeOnTheScreen();
+    expect(screen.queryByText('Send from')).toBeNull();
     expect(screen.queryByText(/Join us/)).toBeNull();
     unmount();
     current = broadcast({ ...bare, kind: 'IMAGE' });

@@ -4,16 +4,28 @@ import type { TableQueryInput } from '@utils/table-query';
 import { CODE_PROMPTS } from '@modules/ai/prompt/catalog';
 import { askDuncitAnalytics } from '../analytics/askDuncit.analytics';
 import { askDuncitAdminTables, type AuditPreset } from '../admin/askDuncit.adminTables';
+import { promptPreview, type PreviewInput } from '../admin/askDuncit.promptPreview';
 import { askDuncitToolsAdmin, type ToolAccess } from '../admin/askDuncit.toolsAdmin';
+import { askDuncitTurnLog, type TurnOutcome } from '../admin/askDuncit.turnLog';
+import { askDuncitUsersAdmin, pubUser } from '../admin/askDuncit.usersAdmin';
 import type { AskDuncitRoleKey } from '../askDuncit.constants';
 import { verifyAuditHash } from '../audit/askDuncitAudit.hash';
 import { AskDuncitAuditModel, type IAskDuncitAudit } from '../audit/askDuncitAudit.model';
+import { askDuncitContextBlocks, type ContextBlockInput } from '../context/askDuncit.contextBlocks';
+import type { IAskDuncitContextBlock } from '../context/askDuncitContextBlock.model';
 import type { ReviewStatus } from '../conversation/askDuncitMessage.model';
+import { guardRules, inspectUserInput } from '../guard/askDuncit.guard';
 import { askDuncitKnowledge, type KnowledgeInput } from '../knowledge/askDuncit.knowledge';
 import type { IAskDuncitKnowledge } from '../knowledge/askDuncitKnowledge.model';
 import { operatorActor, requireAskDuncitControl, requireAskDuncitOperator } from '../rbac/askDuncit.access';
 import { askDuncitSettingsService } from '../settings/askDuncitSettings.service';
-import type { AskDuncitRolePolicyInput, AskDuncitSettingsInput } from '../settings/askDuncitSettings.types';
+import type {
+  AskDuncitContextSources,
+  AskDuncitGuard,
+  AskDuncitRolePolicyInput,
+  AskDuncitSettingsInput,
+} from '../settings/askDuncitSettings.types';
+import { askDuncitUsers, type UserOverridesInput } from '../users/askDuncitUser.service';
 
 /**
  * The AI portal's Ask Duncit API. Operator gate on reads and day-to-day edits;
@@ -41,6 +53,25 @@ const plain = <T>(doc: T): T => {
   const withToObject = doc as T & { toObject?: () => T };
   return typeof withToObject.toObject === 'function' ? withToObject.toObject() : doc;
 };
+
+const pubBlock = (block: IAskDuncitContextBlock) => ({
+  id: String(block._id),
+  title: block.title,
+  body: block.body,
+  enabled: block.enabled,
+  priority: block.priority,
+  audience_roles: block.audience_roles,
+  user_ids: block.user_ids,
+  surfaces: block.surfaces,
+  entity_types: block.entity_types,
+  starts_at: block.starts_at ? new Date(block.starts_at).toISOString() : null,
+  ends_at: block.ends_at ? new Date(block.ends_at).toISOString() : null,
+  used: block.used ?? 0,
+  updated_at: block.updated_at ? new Date(block.updated_at).toISOString() : null,
+});
+
+/** The longest message the prompt-injection test reads — what a person can send at most. */
+const GUARD_TEST_CHARS = 8000;
 
 const ASK_DUNCIT_PROMPT_KEYS = CODE_PROMPTS.filter((p) => p.key.startsWith('ask_duncit.')).map((p) => p.key);
 
@@ -104,6 +135,52 @@ export const askDuncitAdminResolvers = {
       requireAskDuncitOperator(ctx);
       return ASK_DUNCIT_PROMPT_KEYS;
     },
+    askDuncitToolSummary: (_: unknown, args: { role: AskDuncitRoleKey }, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return askDuncitToolsAdmin.summary(args.role);
+    },
+    askDuncitTurnTable: (_: unknown, args: Q & { outcome?: TurnOutcome | null; user_id?: string | null }, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return askDuncitTurnLog.table(args.query, { outcome: args.outcome, user_id: args.user_id });
+    },
+    askDuncitTurn: (_: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return askDuncitTurnLog.detail(args.id);
+    },
+    askDuncitUsersTable: (_: unknown, args: Q, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return askDuncitUsersAdmin.table(args.query);
+    },
+    askDuncitUser: (_: unknown, args: { user_id: string }, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return askDuncitUsersAdmin.detail(args.user_id);
+    },
+    askDuncitUserToolTable: (_: unknown, args: Q & { user_id: string; role?: AskDuncitRoleKey | null }, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return askDuncitUsersAdmin.tools(args.user_id, args.role, args.query);
+    },
+    askDuncitPeople: (_: unknown, args: { search: string }, ctx: GraphQLContext) => {
+      requireAskDuncitControl(ctx);
+      return askDuncitUsersAdmin.people(args.search);
+    },
+    askDuncitGuardRules: async (_: unknown, __: unknown, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return guardRules((await askDuncitSettingsService.get()).guard);
+    },
+    askDuncitGuardTest: async (_: unknown, args: { text: string }, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      const verdict = inspectUserInput(String(args.text ?? '').slice(0, GUARD_TEST_CHARS), (await askDuncitSettingsService.get()).guard);
+      return { blocked: verdict.blocked, escalation: verdict.escalation, rules: [...new Set(verdict.flags.map((flag) => flag.rule))], text: verdict.text };
+    },
+    askDuncitContextBlocksTable: async (_: unknown, args: Q, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      const page = await askDuncitContextBlocks.table(args.query);
+      return { rows: page.docs.map((d) => pubBlock(plain(d))), total: page.total, page: page.page, page_size: page.page_size };
+    },
+    askDuncitPromptPreview: (_: unknown, args: PreviewInput, ctx: GraphQLContext) => {
+      requireAskDuncitOperator(ctx);
+      return promptPreview(args);
+    },
   },
   Mutation: {
     updateAskDuncitModelSettings: (_: unknown, args: { input: AskDuncitSettingsInput }, ctx: GraphQLContext) =>
@@ -136,5 +213,21 @@ export const askDuncitAdminResolvers = {
       args: { role: AskDuncitRoleKey; tool: string; access: ToolAccess; force_approval?: boolean | null },
       ctx: GraphQLContext
     ) => askDuncitToolsAdmin.setAccess(args.role, args.tool, args.access, args.force_approval ?? null, operatorActor(requireAskDuncitControl(ctx))),
+    updateAskDuncitGuard: (_: unknown, args: { input: Partial<AskDuncitGuard> }, ctx: GraphQLContext) =>
+      askDuncitSettingsService.update({ guard: args.input }, operatorActor(requireAskDuncitControl(ctx))),
+    updateAskDuncitContext: (_: unknown, args: { input: Partial<AskDuncitContextSources> }, ctx: GraphQLContext) =>
+      askDuncitSettingsService.update({ context: args.input }, operatorActor(requireAskDuncitOperator(ctx))),
+    createAskDuncitContextBlock: async (_: unknown, args: { input: ContextBlockInput }, ctx: GraphQLContext) =>
+      pubBlock(await askDuncitContextBlocks.create(args.input, operatorActor(requireAskDuncitOperator(ctx)))),
+    updateAskDuncitContextBlock: async (_: unknown, args: { id: string; input: ContextBlockInput }, ctx: GraphQLContext) =>
+      pubBlock(await askDuncitContextBlocks.update(args.id, args.input, operatorActor(requireAskDuncitOperator(ctx)))),
+    deleteAskDuncitContextBlock: (_: unknown, args: { id: string }, ctx: GraphQLContext) =>
+      askDuncitContextBlocks.remove(args.id, operatorActor(requireAskDuncitOperator(ctx))),
+    updateAskDuncitUserAccess: async (_: unknown, args: { user_id: string; input: UserOverridesInput }, ctx: GraphQLContext) =>
+      pubUser(await askDuncitUsers.update(args.user_id, args.input, operatorActor(requireAskDuncitControl(ctx)))),
+    resetAskDuncitUserAccess: async (_: unknown, args: { user_id: string }, ctx: GraphQLContext) =>
+      pubUser(await askDuncitUsers.reset(args.user_id, operatorActor(requireAskDuncitControl(ctx)))),
+    setAskDuncitUserToolAccess: async (_: unknown, args: { user_id: string; tool: string; access: ToolAccess }, ctx: GraphQLContext) =>
+      pubUser(await askDuncitToolsAdmin.setUserAccess(args.user_id, args.tool, args.access, operatorActor(requireAskDuncitControl(ctx)))),
   },
 };

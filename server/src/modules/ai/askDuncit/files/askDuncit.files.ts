@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { ATTACHMENT_KINDS, type AttachmentKind, type MessageAttachment } from '../conversation/askDuncitMessage.model';
 import { fenceUntrusted, flagIds, inspectUntrusted } from '../guard/askDuncit.guard';
+import type { AskDuncitGuard } from '../settings/askDuncitSettings.types';
 
 /**
  * Files, images and PDFs attached to a question.
@@ -68,7 +69,7 @@ async function fetchCapped(url: string, maxBytes: number): Promise<Buffer> {
 
 export async function prepareAttachments(
   inputs: readonly AttachmentInput[],
-  limits: { maxFiles: number; maxMb: number }
+  limits: { maxFiles: number; maxMb: number; flaggedContent?: AskDuncitGuard['flagged_content'] }
 ): Promise<PreparedAttachments> {
   if (!inputs.length) return { stored: [], parts: [], flags: [] };
   if (inputs.length > limits.maxFiles) throw bad(`Attach at most ${limits.maxFiles} files.`);
@@ -92,7 +93,7 @@ export async function prepareAttachments(
       const text = (await fetchCapped(url, maxBytes)).toString('utf8').slice(0, 20_000);
       const flags = inspectUntrusted(text);
       result.flags.push(...flagIds(flags));
-      result.parts.push({ type: 'text', text: fenceUntrusted(`file:${name}`, text, flags.length > 0) });
+      result.parts.push({ type: 'text', text: fenceUntrusted(`file:${name}`, text, flags.length > 0, limits.flaggedContent) });
     } else {
       result.parts.push({ type: 'text', text: `[Attached file "${name}" (${mime || 'unknown type'}) — its content cannot be read here.]` });
     }

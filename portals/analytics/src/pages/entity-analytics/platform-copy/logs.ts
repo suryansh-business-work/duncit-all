@@ -106,6 +106,7 @@ export const LOGS_COPY: PageCopy = {
       GOOGLE_SIGNUP: 'analytics.slice.logGoogleSignup',
       APPLE_SIGNUP: 'analytics.slice.logAppleSignup',
       ACCOUNT: 'analytics.slice.logAccount',
+      BRAND_CONSENT: 'analytics.slice.logBrandConsent',
     },
     log_pod_audit_status: {
       PENDING: 'analytics.slice.logRiskPending',

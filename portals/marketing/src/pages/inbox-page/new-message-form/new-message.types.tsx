@@ -57,13 +57,20 @@ export const newMessageSchema = (t: Translate, accounts: readonly InboxAccount[]
       }
     });
 
+/** Someone the network takes no first message to from here: their own page, for the account and person that send named. */
+export interface StrangerPage extends Pick<NewMessageFormValues, 'account_id' | 'recipient'> {
+  url: string;
+}
+
 export interface NewMessageFormProps {
   /** The accounts that can send (messagingAccounts); none shows why and turns Send off. */
   accounts: readonly InboxAccount[];
   busy: boolean;
   /** The server's refusal, shown in the form until the next send. */
   serverError: string | null;
-  /** True when the message went out — only then is the form cleared. */
-  onSubmit: (values: NewMessageFormValues) => Promise<boolean>;
+  /** Set with a refusal to message a stranger: the form offers their page while it still names them. */
+  strangerPage?: StrangerPage | null;
+  /** True when the message went out — only then is the form cleared. `allow_placeholders` is the sender saying the brackets in it are meant. */
+  onSubmit: (values: NewMessageFormValues & { allow_placeholders?: boolean }) => Promise<boolean>;
   onCancel: () => void;
 }

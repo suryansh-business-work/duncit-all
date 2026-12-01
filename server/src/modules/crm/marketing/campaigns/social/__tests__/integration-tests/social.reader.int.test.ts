@@ -176,6 +176,30 @@ describe('reading a campaign’s posts', () => {
     expect(await snapshots()).toHaveLength(1);
   });
 
+  it('is not yet there, and never gone, of a post the network answers for as if it had none', async () => {
+    const doc = await campaignOn('X', [published({ account_id: await onX(), external_id: '11' })]);
+    answer({ data: [] });
+    await readFigures(doc.campaign_id, NOW);
+    expect((await stored(doc.campaign_id)).published[0].gaps).toMatchObject({ views: 'NOT_YET', reach: 'NOT_SUPPORTED' });
+  });
+
+  it('is kept of a post that was taken down, which is not asked about again', async () => {
+    const account = await onX();
+    const down = published({ account_id: account, external_id: '11', figures: { views: 100 }, read_at: hoursAgo(6), gone_at: hoursAgo(1) });
+    const doc = await campaignOn('X', [down, published({ account_id: account, external_id: '22' })]);
+    tells(['22', 40]);
+    await readFigures(doc.campaign_id, NOW);
+    expect(query(0).ids).toBe('22');
+    const after = await stored(doc.campaign_id);
+    expect(after.published[0]).toMatchObject({ figures: { views: 100 }, gaps: { likes: 'POST_NOT_FOUND', reach: 'NOT_SUPPORTED' }, read_at: hoursAgo(6), gone_at: hoursAgo(1) });
+    expect(after.figures.views).toBe(140);
+
+    const alone = await campaignOn('X', [down]);
+    network.mockClear();
+    await readFigures(alone.campaign_id, NOW);
+    expect(network).not.toHaveBeenCalled();
+  });
+
   it('is nothing for a campaign nothing of which is out', async () => {
     const doc = await campaignOf({ channel: 'X' });
     expect(await readFigures(doc.campaign_id, NOW)).toBe(true);

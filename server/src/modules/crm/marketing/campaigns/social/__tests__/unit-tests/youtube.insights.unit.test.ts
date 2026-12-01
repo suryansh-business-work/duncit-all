@@ -125,3 +125,21 @@ describe('the channel by the day', () => {
     expect(of(await youtubeInsights.readAccountInsights(channel(['youtube.readonly']), days), '2026-11-28').gaps.follows).toBe('MISSING_PERMISSION');
   });
 });
+
+describe('looking for a video', () => {
+  it('asks for all of them at once, and takes the ones YouTube leaves out for gone', async () => {
+    answer({ items: [{ id: 'aaa' }, {}] });
+    const found = await youtubeInsights.lookUp(channel(), [video('aaa'), video('bbb')]);
+    expect(query(0)).toEqual({ part: 'id', id: 'aaa,bbb' });
+    expect([...found]).toEqual([['aaa', 'THERE'], ['bbb', 'GONE']]);
+  });
+
+  it('asks about fifty at a time, and one answer missing leaves the others known', async () => {
+    const many = Array.from({ length: 51 }, (_one, index) => video(`v${index}`));
+    silence();
+    answer({});
+    const found = await youtubeInsights.lookUp(channel(), many);
+    expect(asked()).toHaveLength(2);
+    expect([found.get('v0'), found.get('v49'), found.get('v50')]).toEqual(['UNKNOWN', 'UNKNOWN', 'GONE']);
+  });
+});

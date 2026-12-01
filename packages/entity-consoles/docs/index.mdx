@@ -176,7 +176,12 @@ venue-offer pricing switches beside the commission (venue GST and Duncit's
 commission inside an offered price or on top, each able to follow Finance's
 default — `PricingInclusionFields` from `@duncit/availability-calendar`) go
 through `setVenuePricingInclusion` after the deductions, only when one moved,
-and only the moved one.
+and only the moved one. The same switches have a tab of their own on the venue's
+page (`VenuePricingTab`) and the host's (`HostPricingTab`, saved with
+`setHostPricingInclusion` and written over the cached host), both drawn by
+`shared/PricingInclusionCard`: a viewer who cannot govern sees them locked.
+These two consoles are the only places they are set — a venue owner and a host
+have no screen for them, and the server refuses them.
 
 ### The same form the owner fills in
 

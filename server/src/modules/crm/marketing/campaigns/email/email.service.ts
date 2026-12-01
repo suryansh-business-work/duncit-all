@@ -4,7 +4,7 @@ import { sendHtmlEmail } from '@services/email/email.service';
 import { inSequence } from '@utils/in-sequence';
 import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
 import { MarketingCampaignModel, type IMarketingCampaign, type MarketingCampaignAudience } from '../../marketing.model';
-import { cleanAudience, audienceSnapshot, type AudienceInput, type CleanAudience } from '../campaignAudience';
+import { cleanAudience, audienceSnapshot, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
 import { campaignSettings } from '../campaignSettings.service';
 import { INTERRUPTED, refreshCounts } from '../campaignEngine';
 import { utmFor } from '../campaignUtm';
@@ -53,10 +53,11 @@ const STORED_AUDIENCE: Readonly<Partial<Record<CampaignAudienceKind, MarketingCa
 };
 
 /** The stored audience as the campaign screens name it. */
-export const audienceInputOf = (doc: Pick<IMarketingCampaign, 'audience' | 'audience_list_id' | 'exclude_list_ids'>): CleanAudience => ({
+export const audienceInputOf = (doc: Pick<IMarketingCampaign, 'audience' | 'audience_list_id' | 'exclude_list_ids' | 'removed_people' | 'forced_people'>): CleanAudience => ({
   kind: audienceOf(doc).kind,
   list_id: doc.audience_list_id ? String(doc.audience_list_id) : null,
   exclude_list_ids: doc.exclude_list_ids.map(String),
+  ...keptByHand(doc),
 });
 
 function parseDraft(input: EmailCampaignInput) {
@@ -77,6 +78,7 @@ function toFields(input: EmailCampaignInput) {
     audience: STORED_AUDIENCE[audience.kind],
     audience_list_id: audience.list_id,
     exclude_list_ids: audience.exclude_list_ids,
+    ...handPickedOf(audience),
   };
 }
 

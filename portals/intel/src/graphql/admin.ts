@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { IntelAuditPage, IntelConnector, IntelEntryOption, IntelGithubRepo, IntelGmailAccount, IntelHealth, IntelIndexPage, IntelIndexStat, IntelSettingsPayload, IntelSlackChannel, IntelSyncRun, IntelTestResult, IntelUsage } from '@duncit/gql-types';
+import type { IntelAuditPage, IntelConnector, IntelEntryOption, IntelGithubRepo, IntelGmailAccount, IntelHealth, IntelIndexPage, IntelIndexStat, IntelSettingsPayload, IntelSlackChannel, IntelSyncProgress, IntelSyncRun, IntelTestResult, IntelUsage } from '@duncit/gql-types';
 
 /** Settings, connectors, sync, index, health, audit and usage documents (Admin and above). */
 
@@ -51,6 +51,9 @@ export const CONNECTOR_FIELDS = gql`
     last_success_at
     last_error
     indexed_count
+    schedule
+    next_sync_at
+    setup_needed
     created_at
     updated_at
     tools {
@@ -214,11 +217,34 @@ export const INTEL_SYNC_RUNS = gql`
       mode
       trigger
       status
+      percent
       error
       log
       started_at
       finished_at
       created_at
+      stats {
+        seen
+        indexed
+        unchanged
+        failed
+        deleted
+      }
+    }
+  }
+`;
+
+export const INTEL_SYNC_PROGRESS = gql`
+  query IntelSyncProgress {
+    intelSyncProgress {
+      run_id
+      connector_id
+      kind
+      status
+      percent
+      stage
+      item
+      started_at
       stats {
         seen
         indexed
@@ -352,6 +378,9 @@ export interface UpdateSettingsData {
 }
 export interface EntryOptionsData {
   intelEntryOptions: IntelEntryOption[];
+}
+export interface SyncProgressData {
+  intelSyncProgress: IntelSyncProgress[];
 }
 export interface ConnectorsData {
   intelConnectors: IntelConnector[];

@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ASK_DUNCIT_SPEAK_PATH, ASK_DUNCIT_TRANSCRIBE_PATH, markdownToPlainText } from '@duncit/utils';
+import { APP_HEADER, SURFACE_HEADER } from '@duncit/user-core';
+import {
+  ASK_DUNCIT_SPEAK_PATH,
+  ASK_DUNCIT_TRANSCRIBE_PATH,
+  aiLimitFromCode,
+  markdownToPlainText,
+  raiseAiLimit,
+} from '@duncit/utils';
 import { logs } from '@duncit/logs';
 import { urlConfigs } from '../../config/url-configs';
 
@@ -14,8 +21,17 @@ export type VoiceError = 'PERMISSION' | 'UNSUPPORTED' | 'FAILED';
 
 const authHeaders = (): Record<string, string> => {
   const token = localStorage.getItem('token');
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  // Names this app like every GraphQL call does, so the AI it uses is counted as mWeb's.
+  const surface = { [SURFACE_HEADER]: 'MWEB', [APP_HEADER]: 'mweb' };
+  return token ? { ...surface, Authorization: `Bearer ${token}` } : surface;
 };
+
+/** A refused voice call: raises the AI limit dialog when that is why, and throws either way. */
+async function refused(what: string, res: Response): Promise<never> {
+  const body = (await res.json().catch(() => ({}))) as { error?: string };
+  raiseAiLimit(aiLimitFromCode(body.error));
+  throw new Error(`${what} ${res.status}`);
+}
 
 const roleQuery = (role: string) => `?role=${encodeURIComponent(role)}`;
 
@@ -75,7 +91,7 @@ export function useVoice(role: string) {
         headers: { ...authHeaders(), 'Content-Type': blob.type.split(';')[0] },
         body: blob,
       });
-      if (!res.ok) throw new Error(`transcribe ${res.status}`);
+      if (!res.ok) return await refused('transcribe', res);
       const body = (await res.json()) as { text?: string };
       return body.text?.trim() || null;
     } catch (error) {
@@ -107,7 +123,7 @@ export function useVoice(role: string) {
           headers: { ...authHeaders(), 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: markdownToPlainText(markdown) }),
         });
-        if (!res.ok) throw new Error(`speak ${res.status}`);
+        if (!res.ok) return await refused('speak', res);
         const url = URL.createObjectURL(await res.blob());
         const player = new Audio(url);
         audio.current = player;

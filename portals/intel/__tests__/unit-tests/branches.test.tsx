@@ -163,7 +163,7 @@ describe('loading and empty states', () => {
 });
 
 describe('action failures are reported', () => {
-  const connector: IntelConnector = { __typename: 'IntelConnector', id: 'k', kind: 'GITHUB', name: 'Repo', environment: 'BOTH', env_entry_id: 'e', env_entry_name: 'Gh', enabled: false, config: '{}', tools: [], status: 'ERROR', sync_paused: false, last_sync_at: now, last_success_at: null, last_error: 'Bad credentials', indexed_count: 0, created_at: now, updated_at: now };
+  const connector: IntelConnector = { __typename: 'IntelConnector', id: 'k', kind: 'GITHUB', name: 'Repo', environment: 'BOTH', env_entry_id: 'e', env_entry_name: 'Gh', enabled: false, config: '{}', tools: [], status: 'ERROR', sync_paused: false, last_sync_at: now, last_success_at: null, last_error: 'Bad credentials', indexed_count: 0, schedule: 'DISABLED', next_sync_at: null, setup_needed: '', created_at: now, updated_at: now };
 
   it('keeps sync off for a disabled connector and reports a failed pause', async () => {
     const pause = { request: { query: INTEL_SET_CONNECTOR_PAUSED, variables: { id: 'k', paused: true } }, error: new Error('nope') };

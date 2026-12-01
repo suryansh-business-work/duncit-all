@@ -95,7 +95,7 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 |---|---|
 | `mcp_reason` | Why the call is made (3–500 chars). **Required** for anything that writes. Saved in the activity log. |
 | `mcp_guard` | `block` (default from Settings) refuses arguments that look like injected instructions; `warn` lets them through and flags them. |
-| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do): must be `true`, after the person agreed. |
+| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do, content take-downs, account health, venue and brand switches): must be `true`, after the person agreed. |
 
 ## Validation — a tool is held to its form's rules
 
@@ -132,7 +132,8 @@ The HTTP body may be 17 MB (`MAX_REQUEST_BYTES`; nginx on the MCP host allows
 without a token gets a body of that size read. A file bigger than about 10 MB,
 or one the AI cannot write out in one call, is sent in parts
 (`uploads_start_chunked_upload`); an upload link
-(`uploads_create_upload_link`) is the last resort.
+(`uploads_create_upload_link`) is only for a program or a person on a computer
+that reaches the internet, and ChatGPT is refused one.
 
 ## Rate limits
 
@@ -169,6 +170,14 @@ and accounts, so its tools are not built from this API's schema:
 - Off until `LITE_MCP_SECRET` is set on both the API and Lite (deploy.yml reads
   the `LITE_MCP_SECRET` / `STAGING_LITE_MCP_SECRET` repo secrets). The API reaches
   Lite on the stack's network: `LITE_URL=http://lite:2040`.
+
+## Website Campaigns and Occasions
+
+The tools of both systems come from their SDL (`crm/marketing/websiteExperience`): 53 of them, all named
+`marketing_*website*`. `catalog/docs/website-experience.docs.ts` describes every argument, and takes the meaning of
+each component value from the component registry itself, so a tool and the console form cannot say different things.
+`server/website-experience-rules.ts` holds the rule and the prompts. The two calls a website makes for a visitor
+(`recordWebsiteExperienceEvents`, `submitWebsiteCampaignLead`) are on the denylist.
 
 ## Curated tools
 
@@ -263,7 +272,7 @@ Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 
 | Tool | Runs | Notes |
 |---|---|---|
-| `crm_wa_*` (generated) | `waContacts`, `waAddContactsToLeads`, `waUserLeads`, `waBulkUpdateLeads`, `waPreviewBroadcast`, `waCreateBroadcast`, `waSafety`, `waGatewayLogs`, … | CRM › WhatsApp. `waSendMessage`, `waCreateBroadcast`, `waSetBroadcastStatus`, `waSaveSafety`, `waAddContactsToLeads`, `waBulkUpdateLeads` and `waStartAiTagging` need `mcp_confirm`; `waMessageMedia` is not a tool. The server holds the limits, the opt-outs and the do-not-campaign flag whoever calls. |
+| `crm_wa_*` (generated) | `waContacts`, `waAddContactsToLeads`, `waUserLeads`, `waBulkUpdateLeads`, `waPreviewBroadcast`, `waCreateBroadcast`, `waSafety`, `waGatewayLogs`, … | CRM › WhatsApp. `waSendMessage`, `waCreateBroadcast`, `waSetBroadcastStatus`, `waSaveSafety`, `waAddContactsToLeads`, `waBulkUpdateLeads`, `waStartAiTagging` and `waCancelLinking` need `mcp_confirm`; `waMessageMedia`, `waSaveConfig`, `waGenerateApiKey` and `waLogout` are not tools. Several accounts can be linked: `waAccounts` lists them, `account` (a number) limits the lists to one, `account_id` picks the one that sends or is read, and `waAddAccount` / `waPairingCode` start linking one more. The server holds the limits, the opt-outs and the do-not-campaign flag whoever calls. |
 | `list_crm_leads_to_move` | `crmLeadsToMove` | Read-only. The leads of one type to pick from: `from`, `search` (name, city, phone, email), `sort` (NEWEST / OLDEST / NAME / SCORE_DESC / SCORE_ASC), `page`, `page_size` (up to 100). No contact details; each lead has its CRM page as `open_url`. |
 | `move_crm_leads` | `moveCrmLeads` | Needs `mcp_confirm`. `from` → `to` lead type, 1–100 `lead_ids`, optional `reason` (300 characters); refused by field in the form's own words, with the API's own limits (`MOVE_LIMITS`). Each lead keeps its id and moves in its own transaction with its logs, reminders, audience lists, campaign messages, media and Ask AI threads; fields the new type lacks go into its notes (`carried_fields`); a venue lead needs a city. Per-lead MOVED / SKIPPED / FAILED with the reason, and `open_url` for every lead that did not fail. |
 
@@ -286,10 +295,10 @@ UPLOADS_MANAGER, the backfill SUPER_ADMIN).
 | `uploads_uploads_browse` | `uploadsBrowse` | Folders and files under a `path` (default `/`), `store` IMAGEKIT / VPS, `search`, `limit` up to 500. |
 | `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
 | `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
-| `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url`, `file_base64`, or `signed_url: true`. Listed on the gateway itself, because a client passes a file only to a tool it sees directly. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
+| `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url` or `file_base64`; `signed_url: true` is deprecated, kept for callers that already send it and refused in ChatGPT. Listed on the gateway itself, because a client passes a file only to a tool it sees directly. `file` must declare `download_url`, `file_id`, `mime_type` and `file_name` and require exactly the first two, or OpenAI does not treat it as a file. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
 | `uploads_start_chunked_upload`, `uploads_upload_file_chunk`, `uploads_complete_chunked_upload`, `uploads_cancel_chunked_upload` | `startChunkedUpload`, … | A file in parts, up to 300 MB in 2 hours. Parts in any order; completing twice answers with the same file. |
 | `uploads_upload_session` | `uploadSession` | Your own link or chunked upload: status, missing parts and, once done, the stored file. |
-| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; the AI gives the person `upload_url` and `curl_example`. Any signed-in person (like `getImagekitAuth`) for AUTO + PUBLIC; choosing a store or PRIVATE needs the write roles. |
+| `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; for a person, a script or a coding agent with internet. ChatGPT is refused (`execute/upload-link.ts`). Any signed-in person (like `getImagekitAuth`) for AUTO + PUBLIC; choosing a store or PRIVATE needs the write roles. |
 | `uploads_import_upload_from_url` | `importUploadFromUrl` | The server fetches a public https file (SSRF-safe) and stores it. |
 | `uploads_delete_uploaded_file` | `deleteUploadedFile` | Destructive: needs `reason` and `mcp_confirm`. |
 | `uploads_rescan_uploaded_file` | `rescanUploadedFile` | Runs the AI image scan again. |
@@ -305,8 +314,13 @@ Media Organizer (`platform_media_organizer_runs`, `platform_media_organizer_file
 `platform_video_compression_job`).
 
 Putting a file up: `uploads_upload_file` first. An upload link asks the client to POST to
-server.duncit.com, and a chat's own sandbox usually has no internet (30 Nov 2026: ChatGPT was handed a
-valid link and no request ever reached nginx), so it is the last resort. `storage` is AUTO (ImageKit up
+server.duncit.com, and a chat's own sandbox has no internet (30 Nov and 1 Dec 2026: ChatGPT was handed a
+valid link, no request ever reached nginx, and the second time it asked for the link although the tool
+called it the last resort). So ChatGPT is refused a link, and a file that arrives as a bare path is
+answered with the way it does travel (`HAND_OVER_FILE`). OpenAI documents `file` for files a person
+attached; whether ChatGPT also hands over a picture it made itself is not documented, so the answer ends
+with asking the person to attach it. Connected clients keep the old tool list until the connector is
+refreshed. `storage` is AUTO (ImageKit up
 to 20 MiB, the VPS above), VPS (always) or IMAGEKIT; `visibility` is PUBLIC or PRIVATE. Every managed
 upload is checked against its real bytes (`upload/fileSignature.ts`), de-duplicated by sha-256 and
 recorded before it is answered (`uploadedFile/uploadedFile.store.ts`), and answers `public_url`, the
@@ -371,6 +385,42 @@ an Intel user never gets the AI console's other tools. Approving what Intel prop
 (`intelDecideApproval`) is not a tool; a person does it in Intel. The same holds for Ask Duncit
 (`decideAskDuncitAction`).
 
+### Workflows (`/workflows/mcp`, derived from GraphQL)
+
+Everything a person does in the Workflows console (`workflows.duncit.com`) is a tool on the `workflows`
+connector, down to one step: `workflows_add_workflow_node`, `workflows_update_workflow_node`,
+`workflows_remove_workflow_node`, `workflows_connect_workflow_nodes`, `workflows_disconnect_workflow_nodes`.
+The kinds of steps and their settings come from `workflows_workflow_node_kinds`, the Duncit tools a step may use from
+`workflows_workflow_tools` / `workflows_workflow_tool`, so a client never guesses either. Every save answers with `issues`.
+
+- A run acts with the **live roles of the person it belongs to**. A step that calls a tool goes through the same
+  pipeline as a call over MCP: validation, role check, audit log, rate limit.
+- A workflow can never change workflows, and no tool can answer what a run asks.
+  `decideWorkflowApproval`, `trustWorkflowStep` and `updateWorkflowSafety` are in the denylist, and the resolvers
+  refuse them again when a call comes over MCP: a person answers them in the console.
+- Changes in finance, loyalty, users, HR, legal and tech always wait for a person. Trust does not lift that.
+- `mode: TEST` reads for real and only describes a change. Running live, switching on, scheduling, retrying,
+  taking changes back and deleting are confirmed tools (`mcp_confirm`).
+- `workflows_generate_workflow`, `workflows_revise_workflow` and `workflows_improve_workflow` run Duncit's own AI. A
+  client that can draw the workflow itself uses the plain tools.
+- Prompts: `build_workflow`, `why_did_workflow_fail`, `improve_workflow`.
+
+### Ask Duncit access, guard and context (derived from GraphQL)
+
+On `ai`: logs (`askDuncitTurnTable`, `askDuncitTurn`), people (`askDuncitUsersTable`, `askDuncitUser`,
+`askDuncitUserToolTable`, `askDuncitPeople`), the prompt-injection settings (`askDuncitGuardRules`,
+`askDuncitGuardTest`, `updateAskDuncitGuard`) and the prompt context (`askDuncitContextBlocksTable`,
+`askDuncitPromptPreview`, `updateAskDuncitContext`, the context blocks). What one person's assistant may do,
+the guard and what every answer is told are confirmed tools; access and guard are SUPER_ADMIN only, checked by
+the resolver. None of them is reachable by Ask Duncit itself.
+
+### Staff-only fields of a result (`catalog/staff-fields.ts`)
+
+A tool's result selects every plain field of its type. A few of them (`User.data_issues`, the last-activity
+fields) answer staff only and are non-null, so asking for one on a member's behalf emptied the whole answer —
+after a write had run. They are selected behind `@include(if: $mcp_staff_fields)`, which the pipeline turns on
+only for the roles that read them in a console. `staff-fields.unit.test.ts` fails on a new one that is not listed.
+
 ### Venue-offer pricing switches (derived from GraphQL)
 
 Whether a price offered for a venue already includes the venue's GST and Duncit's venue commission,
@@ -380,11 +430,14 @@ Deductions (Inclusive by default); the answer is frozen on every quote, so a cha
 | API field | Who | Notes |
 |---|---|---|
 | `venuePricingInclusionDefaults` | any signed-in person | Finance's two defaults. |
-| `myVenuePricingInclusion` | HOST | The host's own switches (null = follow the venue). |
-| `setMyVenuePricingInclusion` | HOST | Needs `mcp_confirm`. |
-| `setVenuePricingInclusion` | venue governance + FINANCE_MANAGER, or the venue's owner (own venue only) | Needs `mcp_confirm`. |
+| `myVenuePricingInclusion` | HOST | Deprecated: the host's own switches, read only (null = follow the venue). |
+| `setVenuePricingInclusion` | venue governance + FINANCE_MANAGER | Needs `mcp_confirm`. A venue owner is refused. |
 | `setHostPricingInclusion` | SUPER_ADMIN, CITY_ADMIN, FINANCE_MANAGER, ONBOARDING_MANAGER (city-scoped) | Needs `mcp_confirm`. Written to the user change log. |
 | `updateFinanceSettings` | Finance writers | `venue_gst_inclusive` / `venue_commission_inclusive` set the defaults. |
+
+Only Duncit staff set them: a venue's in the Venues console (a venue's page > Venue offer pricing), a host's
+in the Hosts console. `setMyVenuePricingInclusion` is retired and always refused, so it is not a tool
+(`denylist.ts`); it stays in the schema for installed apps.
 
 The input `VenuePricingInclusionInput` writes each field that is sent — `true` (inside the price),
 `false` (on top) or `null` (follow the next level) — and leaves an omitted one unchanged; an input
@@ -406,11 +459,87 @@ MARKETING_MANAGER — `social.chat.resolver.ts`). `SOCIAL_CHATS_RULE` tells an a
 | `marketing_score_social_conversation` | `scoreSocialConversation` | The AI reads a chat again. |
 | `marketing_create_social_chat_summary`, `marketing_social_chat_summaries` | `createSocialChatSummary`, `socialChatSummaries` | An AI review of a day or any dates, kept; `period` CUSTOM needs `from` and `to` as yyyy-MM-dd. |
 | `marketing_export_social_chats` | `exportSocialChats` | CSV, JSON or TXT of people's private messages. Confirmed, and logged with who took it; a file over the result limit is cut, so narrow the dates. |
-| `marketing_social_chat_link_insights` | `socialChatLinkInsights` | Who opened the tracked links of one message. |
+| `marketing_social_chat_link_insights` | `socialChatLinkInsights` | How often the tracked links of one message were opened, from where and on what. |
+| `marketing_social_chat_link_clicks` | `socialChatLinkClicks` | Every click on one of those links: who, when and how many times. Paged. A visitor who did not allow tracking has no name and no number. |
 | `marketing_social_chat_history`, `marketing_social_chat_history_thread` | `socialChatHistory`, `socialChatHistoryThread` | The Chats tab of a lead or user; also listed on the `crm` and `admin` connectors (`CONNECTOR_SHARED_FIELDS`). A lead needs SUPER_ADMIN or CRM_MANAGER, a user the user page's roles and place scope. |
+| `marketing_social_chat_lead_options`, `marketing_map_social_conversation`, `marketing_unmap_social_conversation` | `socialChatLeadOptions`, `mapSocialConversation`, `unmapSocialConversation` | The lead a chat's person is: one of the five CRM kinds or a WhatsApp lead. SUPER_ADMIN and MARKETING_MANAGER (a seat in the DMs and in the CRM audience). Mapping puts the person's profile on the lead and overwrites nothing. Without a CRM seat a mapped chat shows the kind of lead only. |
+| `marketing_refresh_social_participant`, `marketing_analyse_social_conversation` | `refreshSocialParticipant`, `analyseSocialConversation` | The person's photo and name from the network; how they feel, read by the AI. |
+| `marketing_set_social_auto_reply` | `setSocialAutoReply` | The AI answers one chat by itself. Confirmed; on is SUPER_ADMIN and MARKETING_MANAGER, off anyone who works the DMs. It knows public facts only and every draft is checked (`social.aiReply.guard.ts`). |
+| `marketing_social_dm_automation`, `marketing_update_social_dm_automation` | `socialDmAutomation`, `updateSocialDmAutomation` | Direct Messages › Automation. The change replaces every setting and is confirmed. `ai_reply_all_chats` answers every chat nobody switched off; `ai_reply_basis`, `ai_reply_prompt` and `ai_reply_language` are what a chat whose own switch chose nothing goes by. |
+| `marketing_suggest_social_message` | `suggestSocialMessage` | A draft. Optional `options` (the same input `setSocialAutoReply` takes): `basis` HISTORY or PROMPT, `prompt` (3 to 1,000 characters, checked for an attempt to steer the AI) and `language` (AUTO is the person's own). Answers the `language` it was written in and the `placeholders` it left blank. Without `options` it goes by the history in the person's language, as before. |
+| `marketing_marketing_alerts`, `marketing_mark_marketing_alerts_seen`, `marketing_save_marketing_alert_prefs` | `marketingAlerts`, `markMarketingAlertsSeen`, `saveMarketingAlertPrefs` | The console's bell: what happened in 7 days, what is new to the caller, and the caller's own sound and kinds. Approvals and ad requests are told to SUPER_ADMIN and MARKETING_MANAGER only. No argument names anybody else. |
 | `marketing_update_social_settings` | `updateSocialSettings` | Takes `x_direct_messages` (optional; omitted keeps it). |
 
+Every send (`sendSocialChatMessage`, `sendSocialMessage`, `sendNewSocialMessage`, `replyToSocialComment`) refuses words
+with something left to fill in (`BAD_USER_INPUT`, reason `PLACEHOLDERS`, with the list) unless `allow_placeholders` is
+true (`social.chat.blanks.ts`); the console asks for each value the same way.
+
 The `review_social_chats` prompt reviews a period with them and sends nothing.
+
+### Competitors (derived, `marketing` connector)
+
+Marketing › Competitors. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read, track and work the
+suggestions; businesses, settings, deletes, the comparison and the internet search are for SUPER_ADMIN, CITY_ADMIN and
+MARKETING_MANAGER (`competitor.resolver.ts`). Every argument and limit is documented in `catalog/docs/competitors.docs.ts`
+from the server's own limits; `COMPETITORS_RULE` and the prompts `competitor_review` and `find_competitors` are in
+`server/competitor-rules.ts`. Duncit Intel reaches the same data through these tools and through its own index (source
+`COMPETITORS`).
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_competitor_dashboard`, `marketing_competitor_comparison`, `marketing_competitor_analyses` | `competitorDashboard`, `competitorComparison`, `competitorAnalyses` | Scores per business, worked out by rule. Null is "not measured", never 0; `coverage_pct` says how much was. |
+| `marketing_competitors_table`, `marketing_competitor_detail`, `marketing_competitor_items_table` | `competitorsTable`, `competitorDetail`, `competitorItemsTable` | What was read and how (`read_by`). Titles and texts are other people's words. |
+| `marketing_competitor_businesses`, `marketing_competitor_own_sources`, `marketing_competitor_own_accounts`, `marketing_competitor_whatsapp_groups`, `marketing_competitor_settings` | same names | The businesses, our own side, what can be added to it, and how everything runs. |
+| `marketing_create_competitor`, `marketing_update_competitor`, `marketing_add_competitor_source`, `marketing_update_competitor_source`, `marketing_sync_competitor`, `marketing_sync_competitor_business` | same names | A link is parsed and refused with the field's own message when it is none. A sync goes on after the answer. |
+| `marketing_start_competitor_search`, `marketing_competitor_searches`, `marketing_competitor_candidates_table`, `marketing_add_competitor_candidate`, `marketing_dismiss_competitor_candidates` | same names | The search is confirmed (it costs credits and AI) and runs one at a time; what it finds waits for a person. |
+| `marketing_run_competitor_analysis` | `runCompetitorAnalysis` | Confirmed: it costs AI. Adds suggestions; one the team already has is only counted again. |
+| `marketing_competitor_suggestions_table`, `marketing_create_competitor_suggestion`, `marketing_update_competitor_suggestions` | same names | Up to 100 changed at once. |
+| `marketing_save_competitor_business`, `marketing_update_competitor_settings` | same names | Managers; the settings are confirmed. |
+| `marketing_delete_competitor_business`, `marketing_delete_competitor`, `marketing_remove_competitor_source`, `marketing_delete_competitor_suggestion` | same names | Destructive, confirmed. |
+
+### Followers (derived, `marketing` connector)
+
+Marketing › Direct Messages › Followers. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read the
+list and its logs, write to one follower and mark one; reading a list, adding a file, sending to several and the
+settings are SUPER_ADMIN and MARKETING_MANAGER (`followers/follower.resolver.ts`). What may be sent is decided in one
+place on the server (`follower.reach.ts`) and no setting loosens it. `SOCIAL_FOLLOWERS_RULE` tells an agent how to use
+them; the arguments are documented in `catalog/docs/social-followers.docs.ts` from the limits the server checks.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_follower_accounts` | `socialFollowerAccounts` | `followers` is the network's count, `listed` how many are known here: only X and YouTube hand out their list, Instagram answers about people who wrote, the rest come from a file. `block` says why a list cannot be read. |
+| `marketing_social_followers_table` | `socialFollowersTable` | Filter by `platform` and `reachable`. `reach` is NOW, BY_HAND or NONE, with the `reason`; `bulk_reason` for a send to several. |
+| `marketing_social_follower_messages_table`, `marketing_social_follower_reads_table` | `socialFollowerMessagesTable`, `socialFollowerReadsTable` | The two logs. |
+| `marketing_send_social_follower_message`, `marketing_record_social_follower_message` | `sendSocialFollowerMessage`, `recordSocialFollowerMessage` | One message now (confirmed), through the same send as any chat; or the record of one sent by hand. |
+| `marketing_social_follower_bulk_preview`, `marketing_queue_social_follower_messages`, `marketing_cancel_social_follower_messages` | `socialFollowerBulkPreview`, `queueSocialFollowerMessages`, `cancelSocialFollowerMessages` | One message to several, queued with a gap, hours and a daily limit; only to people who wrote to the account. Confirmed. A message a restart interrupted is never sent again. |
+| `marketing_read_social_followers`, `marketing_import_social_followers` | `readSocialFollowers`, `importSocialFollowers` | Confirmed. X charges for each follower it returns. A file marks people as having left only when it is said to be the whole list and every line of it is usable. |
+| `marketing_set_social_followers_do_not_message` | `setSocialFollowersDoNotMessage` | At most 200 at once. |
+| `marketing_social_follower_settings`, `marketing_update_social_follower_settings` | `socialFollowerSettings`, `updateSocialFollowerSettings` | The change replaces every setting and is confirmed. |
+
+### How a post did (derived, `marketing` connector)
+
+Marketing › Social Calendar, a post opened. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR
+(`social.postInsights.resolver.ts`), as for the post itself; the arguments are documented in
+`catalog/docs/social-post-insights.docs.ts`.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_post_insights` | `socialPostInsights` | One entry per account the post is out on, from the networks' own insights APIs (the ones social campaigns read). Read-only: the network is asked when its figures are over 15 minutes old, or over a minute with `refresh`, and each day's last read is kept. A missing figure has a `gap` and a `why`, never a zero; `read_error` says why the figures are older ones. |
+
+### Comments (derived, `marketing` connector)
+
+Marketing › Direct Messages › Comments: the queue, its replies and deletes, and the automation that does both
+by sentiment. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; deleting a comment is not an
+editor's, and changing the automation is SUPER_ADMIN and MARKETING_MANAGER (`social.inbox.resolver.ts`).
+`SOCIAL_COMMENTS_RULE` tells an agent how to use them; the arguments are documented in
+`catalog/docs/social-comments.docs.ts` from the limits the server checks.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_inbox_table`, `marketing_social_inbox_items_table`, `marketing_social_inbox_comment` | `socialInboxTable`, `socialInboxItemsTable`, `socialInboxComment` | Each comment's sentiment, what the automation did with it and why (`automation`), and when it was taken down. Filter by `automation_state`. |
+| `marketing_suggest_social_reply`, `marketing_reply_to_social_comment` | `suggestSocialReply`, `replyToSocialComment` | A draft, and a public reply. The reply is confirmed. Facebook answers once the Page holds `pages_manage_engagement`. |
+| `marketing_delete_social_comment` | `deleteSocialComment` | Destructive, confirmed. Deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X (`tweet.moderate.write`), rejected on YouTube. Our copy stays as the record. |
+| `marketing_social_comment_settings`, `marketing_update_social_comment_settings` | `socialCommentSettings`, `updateSocialCommentSettings` | The automation's settings. The change replaces all of them and is confirmed. |
 
 ### Campaigns (derived, `marketing` connector)
 
@@ -425,12 +554,14 @@ limits the server checks (`campaign.limits.ts`).
 | Tool | Field | Notes |
 | --- | --- | --- |
 | `marketing_campaign_audience_check` | `campaignAudienceCheck` | Who a channel reaches in an audience, who it leaves out and why, before anything is sent. |
+| `marketing_campaign_audience_people` | `campaignAudiencePeople` | The same, person by person. `removed` and `forced` of an audience take people out or add them over a reason; somebody who asked not to be contacted is never added. |
 | `marketing_save_email_campaign`, `marketing_preview_email_campaign`, `marketing_email_campaign_variables`, `marketing_send_email_campaign_test` | `saveEmailCampaign`, `previewEmailCampaign`, `emailCampaignVariables`, `sendEmailCampaignTest` | MJML, rich text or plain text. Saving and the test are confirmed. |
 | `marketing_save_whatsapp_campaign`, `marketing_whatsapp_estimate`, `marketing_whatsapp_wallet`, `marketing_send_whatsapp_campaign_test`, `marketing_sync_whatsapp_campaign` | `saveWhatsappCampaign`, `whatsappEstimate`, `whatsappWallet`, `sendWhatsappCampaignTest`, `syncWhatsappCampaign` | On a live AiSensy campaign whose template Meta approved; never started when the wallet cannot pay for it and the settings say so. |
 | `marketing_whatsapp_rates`, `marketing_whatsapp_observed_rates`, `marketing_update_whatsapp_rates`, `marketing_apply_observed_whatsapp_rates` | `whatsappRates`, `whatsappObservedRates`, `updateWhatsappRates`, `applyObservedWhatsappRates` | What messages cost; changing it is confirmed. |
 | `communications_aisensy_*`, `communications_create_aisensy_template`, `communications_create_aisensy_campaign` | `aisensyCampaigns`, `aisensyTemplates`, … | Filed under Communications and lent to this connector (`CONSOLE_SHARED_FIELDS`), because the campaign wizard uses them. |
 | `marketing_save_app_campaign`, `marketing_send_app_campaign_test` | `saveAppCampaign`, `sendAppCampaignTest` | Notification, popup or status, for people with a Duncit account. |
 | `marketing_save_social_campaign`, `marketing_social_campaign_networks`, `marketing_social_campaign_insights`, `marketing_refresh_social_campaign_insights` | `saveSocialCampaign`, `socialCampaignNetworks`, `socialCampaignInsights`, `refreshSocialCampaignInsights` | Organic posts on six networks; a figure a network withholds comes with its reason, never as 0. |
+| `marketing_social_campaign_deleted_posts`, `marketing_acknowledge_social_campaign_deletions` | `socialCampaignDeletedPosts`, `acknowledgeSocialCampaignDeletions` | Campaign posts that were deleted or archived on their network, until somebody acknowledges them. No network says who did it. |
 | `marketing_launch_campaign`, `marketing_pause_campaign`, `marketing_resume_campaign`, `marketing_cancel_campaign`, `marketing_end_campaign`, `marketing_retry_campaign`, `marketing_delete_campaign` | `launchCampaign`, … | Only what the campaign's `actions` allow. Starting, resuming, trying again, ending and deleting are confirmed. |
 | `marketing_campaigns_table`, `marketing_campaign_detail`, `marketing_campaign_recipients_table`, `marketing_campaign_recipient`, `marketing_campaign_dashboard`, `marketing_campaign_settings` | `campaignsTable`, … | A lead's address is masked unless the caller may read the CRM. The CSV is not a tool. |
 | `marketing_user_campaigns`, `marketing_user_campaign_summary`, `marketing_user_campaign_events` | `userCampaigns`, … | Also on the `admin` connector. |
@@ -439,6 +570,38 @@ limits the server checks (`campaign.limits.ts`).
 The `run_campaign`, `campaign_report` and `what_somebody_was_sent` prompts walk an agent through them.
 `recordAppCampaignEvent` (a member's own app reporting an open or a click) and
 `campaignRecipientsCsv` are kept out of MCP on purpose (`catalog/denylist.ts`).
+
+### App Web Simulator (`/simulator/mcp`, and `tech`; derived from GraphQL)
+
+Real browsers on real Duncit applications. Category `simulator`; its tool names drop the repeated word (`naming.ts` SELF_NAMED). `SIMULATOR_USER` opens `/simulator/mcp` alone: the Tech connector asks for `TECH_MANAGER` itself (`roles` in `endpoints.ts`).
+
+| Work | Tools |
+|---|---|
+| Find | `simulator_my_access`, `simulator_applications`, `simulator_environments`, `simulator_devices`, `simulator_accounts` |
+| Session | `simulator_create_session`, `simulator_authenticate_session`, `simulator_human_takeover`, `simulator_resume_automation`, `simulator_close_session` |
+| Look and act | `simulator_snapshot`, `simulator_screenshot` (curated, an image), `simulator_run_steps` (navigate, click, fill, select, press, scroll, swipe, wait, rotate, upload, assert; up to 40 steps a call) |
+| Scenarios | `simulator_validate_scenario`, `simulator_create_scenario`, `simulator_execute_scenario`, `simulator_execution`, `simulator_cancel_execution` |
+| Record | `simulator_start_recording`, `_pause_recording`, `_resume_recording`, `_add_recording_marker`, `_stop_recording`, `simulator_recording` |
+| Video | `simulator_create_video_project`, `simulator_update_timeline`, `simulator_auto_edit_video`, `simulator_generate_video_script`, `simulator_generate_narration`, `simulator_translate_subtitles`, `simulator_video_estimate`, `simulator_render_video`, `simulator_render` |
+| Publish | `simulator_create_publication`, `simulator_publish_readiness`, `simulator_submit_publication`, `simulator_publish_video` (only after a person approved it) |
+| Audit | `simulator_logs_table`, `simulator_session_timeline`, `simulator_verify_logs` |
+
+Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code, and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
+
+### Video Generation (`/marketing/mcp`; derived from GraphQL)
+
+Clips are rendered by ComfyUI on the person's own computer, through the Duncit GPU bridge they paired. No tool renders in the cloud, and none can start that computer.
+
+| Work | Tools |
+|---|---|
+| Can I generate | `marketing_video_gen_setup` (the gate and its reasons, the computer, each model and what is missing) |
+| Plan | `marketing_create_video_gen_project`, `marketing_update_video_gen_project`, `marketing_plan_video_gen` (confirmed: AI on Duncit's key; answers at once, then read `marketing_video_gen_project`), `marketing_save_video_gen_scenes` |
+| Render | `marketing_video_gen_estimate`, `marketing_generate_video_gen_clips` and `marketing_calibrate_video_gen` (confirmed: they take over a computer), `marketing_video_gen_jobs`, `marketing_video_gen_job`, `marketing_cancel_video_gen_job`, `marketing_retry_video_gen_job`, `marketing_pick_video_gen_take` |
+| Edit | `marketing_build_video_gen_reel` (confirmed: replaces the reel's scenes), then the Reel Studio tools |
+| Share | `marketing_create_video_gen_share`, `marketing_update_video_gen_share`, `marketing_set_video_gen_share_visibility` (confirmed, outward; waits for a manager unless one asks), `marketing_video_gen_shares` (with insights), `marketing_delete_video_gen_share` |
+| Managers | `marketing_update_video_gen_model` |
+
+`startVideoGenPairing` and the watch page's own calls (`watchVideo`, `startWatchVideo`, `recordWatchVideo`) are kept out of MCP (`catalog/denylist.ts`). The bridge has an MCP server of its own over stdio (`packages/gpu-bridge`, command `mcp`) for a chat client on the same computer. The `make_video` prompt walks an agent through it.
 
 ### Social post pictures (`tools/marketing/`)
 

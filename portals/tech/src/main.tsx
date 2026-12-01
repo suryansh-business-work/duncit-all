@@ -1,5 +1,15 @@
 import { mountPortal } from '@duncit/shell';
-import { flattenCatalogue, STATUS_BUNDLE, TECH_BUNDLE, TECH_MOBILE_BUNDLE } from '@duncit/app-settings';
+import {
+  flattenCatalogue,
+  SIMULATOR_ADMIN_BUNDLE,
+  SIMULATOR_BUNDLE,
+  SIMULATOR_EDITOR_BUNDLE,
+  SIMULATOR_STUDIO_BUNDLE,
+  SPEECH_BUNDLE,
+  STATUS_BUNDLE,
+  TECH_BUNDLE,
+  TECH_MOBILE_BUNDLE,
+} from '@duncit/app-settings';
 import { createSessionUserLoader } from '@duncit/user-context';
 import { logs } from '@duncit/logs';
 import { urlConfigs } from './config/url-configs';
@@ -21,7 +31,12 @@ mountPortal({
   i18nFallback: {
     ...flattenCatalogue(TECH_BUNDLE),
     ...flattenCatalogue(TECH_MOBILE_BUNDLE),
+    ...flattenCatalogue(SPEECH_BUNDLE),
     ...flattenCatalogue(STATUS_BUNDLE),
+    ...flattenCatalogue(SIMULATOR_BUNDLE),
+    ...flattenCatalogue(SIMULATOR_ADMIN_BUNDLE),
+    ...flattenCatalogue(SIMULATOR_STUDIO_BUNDLE),
+    ...flattenCatalogue(SIMULATOR_EDITOR_BUNDLE),
   },
   loadUser: createSessionUserLoader(apolloClient),
   children: <App />,

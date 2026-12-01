@@ -4,11 +4,12 @@ import { SectionCard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import MediaPickerField from '../../../../components/MediaPickerField';
-import { isDocumentHeader, MediaField, ParamsField, type AisensyCampaign, type AisensyTemplate } from '../communications';
+import type { CampaignAudienceCheck } from '../../queries';
+import { isDocumentHeader, MediaField, type AisensyCampaign, type AisensyTemplate } from '../communications';
 import type { WhatsappCampaignValues } from '../whatsapp-campaign-form/whatsapp-campaign.types';
 import ButtonsField from './ButtonsField';
 import type { Aisensy } from './useAisensy';
-import VariableMenu from './VariableMenu';
+import ValuesField from './ValuesField';
 
 /** What the media picker can hand over for each kind of header; a document is a link, not a picture. */
 const ACCEPTS: ReadonlyMap<string, string> = new Map([
@@ -27,24 +28,18 @@ interface Props {
   /** Null when AiSensy did not answer with it. */
   campaign: AisensyCampaign | null;
   template: AisensyTemplate | null;
+  /** How many of the audience have each variable, once that was asked. */
+  check?: CampaignAudienceCheck | null;
 }
 
 /** Everything the picked template asks for: what stands above the message, its values and the links under it. */
-export default function MessageFields({ control, values, setValue, aisensy, campaign, template }: Readonly<Props>) {
+export default function MessageFields({ control, values, setValue, aisensy, campaign, template, check }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { variables, variablesError, loading } = aisensy;
+  const { variablesError, loading } = aisensy;
   const fromCampaign = Boolean(campaign?.media_url);
   const withMedia = template?.needs_media === true || fromCampaign;
   const accept = ACCEPTS.get(template?.header_format ?? '');
   const nothing = template !== null && !withMedia && values.template_params.length === 0 && values.buttons.length === 0;
-
-  const variableMenu = (row: number) => {
-    const add = (variable: string) => {
-      const { value } = values.template_params[row];
-      setValue(`template_params.${row}.value`, value.trim() ? `${value.trimEnd()} ${variable}` : variable, TYPED);
-    };
-    return <VariableMenu variables={variables} field={t('marketingWhatsapp.paramLabel', { vars: { n: `{{${row + 1}}}` } })} onPick={add} />;
-  };
 
   return (
     <SectionCard title={t('marketing.campaigns.whatsapp.fieldsTitle')} subtitle={nothing ? t('marketing.campaigns.whatsapp.nothingToFill') : t('marketing.campaigns.whatsapp.fieldsText')}>
@@ -65,7 +60,14 @@ export default function MessageFields({ control, values, setValue, aisensy, camp
           </Box>
         )}
         {variablesError && <Alert severity="warning">{parseApiError(variablesError, t('marketing.campaigns.email.variablesFailed'))}</Alert>}
-        <ParamsField control={control} body={template?.body ?? ''} hint={t('marketing.campaigns.whatsapp.valuesHint')} adornment={variables.length > 0 ? variableMenu : undefined} />
+        <ValuesField
+          control={control}
+          values={values.template_params}
+          body={template?.body ?? ''}
+          aisensy={aisensy}
+          check={check}
+          onType={(row, value) => setValue(`template_params.${row}.value`, value, TYPED)}
+        />
         {template && <ButtonsField control={control} values={values} template={template} aisensy={aisensy} />}
       </Stack>
     </SectionCard>

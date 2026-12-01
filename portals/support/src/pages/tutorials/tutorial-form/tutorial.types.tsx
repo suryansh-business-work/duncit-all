@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import type { TutorialInput, TutorialLanguage, TutorialStatus } from '@duncit/gql-types';
+import { formatTutorialDuration } from '@duncit/utils';
+import type { TutorialInput, TutorialLanguage, TutorialSettings, TutorialStatus } from '@duncit/gql-types';
 import type { TutorialRow } from '../queries';
 
 type Translate = (key: string, options?: { vars?: Record<string, string | number> }) => string;
@@ -10,8 +11,24 @@ export const TUTORIAL_DESCRIPTION_MAX = 1000;
 const LANGUAGES = ['en', 'hi'] as const satisfies readonly TutorialLanguage[];
 const STATUSES = ['DRAFT', 'PUBLISHED'] as const satisfies readonly TutorialStatus[];
 
-/** Built per render so every message follows the console's language. */
-export const tutorialSchema = (t: Translate) =>
+/** The length limits, for a video whose length the browser could read. */
+function lengthProblem(seconds: number, settings: TutorialSettings, t: Translate): string | null {
+  if (seconds <= 0) return null;
+  if (seconds < settings.min_duration_sec) {
+    return t('support.tutorials.errTooShort', { vars: { min: formatTutorialDuration(settings.min_duration_sec) } });
+  }
+  if (seconds > settings.max_duration_sec) {
+    return t('support.tutorials.errTooLong', { vars: { max: formatTutorialDuration(settings.max_duration_sec) } });
+  }
+  return null;
+}
+
+/**
+ * Built per render so every message follows the console's language. With
+ * `settings`, Learnings › Settings applies too — the same limits the server
+ * refuses on; `savedVideoUrl` is a video already accepted, never re-judged.
+ */
+export const tutorialSchema = (t: Translate, settings: TutorialSettings | null = null, savedVideoUrl = '') =>
   z.object({
     title: z
       .string()
@@ -36,6 +53,14 @@ export const tutorialSchema = (t: Translate) =>
       .int(t('support.tutorials.errOrder'))
       .min(0, t('support.tutorials.errOrder'))
       .max(9999, t('support.tutorials.errOrder')),
+  }).superRefine((values, ctx) => {
+    if (!settings) return;
+    const refuse = (field: string, message: string) => ctx.addIssue({ code: 'custom', path: [field], message });
+    if (settings.require_thumbnail && !values.thumbnail_url) refuse('thumbnail_url', t('support.tutorials.errThumbnail'));
+    if (settings.require_description && !values.description) refuse('description', t('support.tutorials.errDescription'));
+    if (values.video_url === savedVideoUrl) return;
+    const length = lengthProblem(values.duration_sec, settings, t);
+    if (length) refuse('video_url', length);
   });
 
 export type TutorialFormValues = z.input<ReturnType<typeof tutorialSchema>>;

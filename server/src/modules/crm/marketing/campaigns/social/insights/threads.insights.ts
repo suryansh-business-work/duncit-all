@@ -2,7 +2,7 @@ import { isGraphId } from '../../../social/providers/meta.media';
 import { threadsGet } from '../../../social/providers/threads';
 import { askGraph, fill, together, withheld, type GraphAnswer, type GraphInsight } from './graph.insights';
 import type { InsightAccount, InsightDay, InsightPost, Needs, NetworkInsights, Reading, SocialMetric } from './insight.types';
-import { allowed, blank, inTurn, metricsOf, missing, postKey, put } from './reading';
+import { allowed, blank, inTurn, lookEach, metricsOf, missing, postKey, put } from './reading';
 
 /**
  * Threads' own insights: `GET /{post}/insights` and `GET /{profile}/threads_insights`.
@@ -56,4 +56,6 @@ export const threadsInsights: NetworkInsights = {
   account: ACCOUNT,
   readPostInsights: (account, posts) => inTurn(posts, postKey, POST_METRICS, (post) => readPost(account, post)),
   readAccountInsights: (account, days) => inTurn(days, (day) => day.key, ACCOUNT_METRICS, (day) => readDay(account, day)),
+  lookUp: (account, posts) =>
+    lookEach(posts.filter((post) => isGraphId(post.external_id)), (id) => threadsGet(account.creds.version, `/${id}`, account.handle.access_token, { fields: 'id' })),
 };

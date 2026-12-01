@@ -4,6 +4,7 @@ import RateReviewIcon from '@mui/icons-material/RateReview';
 import { DuncitIconButton } from '@duncit/buttons';
 import { EM_DASH } from '@duncit/table';
 import { useTranslation } from '@duncit/shell';
+import { crmCandidateContacts, crmCandidateInstagram } from '@duncit/utils';
 import type { LeadCandidate } from '../../api/leadResearch.gql';
 import ExternalLink from '../../components/ExternalLink';
 import QualityScoreRing from '../../components/lead-quality/QualityScoreRing';
@@ -17,15 +18,15 @@ const CELL_STACK = { lineHeight: 1.2, minWidth: 0, py: 0.5 } as const;
 
 /** The candidate's name with its Instagram profile under it. */
 export function NameCell({ row }: Readonly<{ row: LeadCandidate }>) {
-  const instagram = row.instagram_url || row.instagram_handle;
+  const instagram = crmCandidateInstagram(row);
   return (
     <Stack component="span" sx={CELL_STACK}>
       <Typography variant="body2" component="span" sx={{ fontWeight: 600 }} noWrap>
         {row.name}
       </Typography>
       {instagram ? (
-        <ExternalLink href={instagram} variant="caption" onClick={keepRowClosed}>
-          {row.instagram_handle ? `@${row.instagram_handle}` : instagram}
+        <ExternalLink href={instagram.href} variant="caption" onClick={keepRowClosed}>
+          {instagram.label}
         </ExternalLink>
       ) : null}
     </Stack>
@@ -73,9 +74,7 @@ export function PlaceCell({ row }: Readonly<{ row: LeadCandidate }>) {
 /** The first phone and email, with how many more there are. */
 export function ContactsCell({ row }: Readonly<{ row: LeadCandidate }>) {
   const { t } = useTranslation();
-  const [phone, ...otherPhones] = row.phones;
-  const [email, ...otherEmails] = row.emails;
-  const more = otherPhones.length + otherEmails.length;
+  const { phone, email, more } = crmCandidateContacts(row);
   if (!phone && !email) return <>{EM_DASH}</>;
   return (
     <Stack component="span" sx={CELL_STACK}>

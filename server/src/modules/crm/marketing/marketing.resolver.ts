@@ -4,11 +4,12 @@ import type { TableQueryInput } from '@utils/table-query';
 import { marketingService } from './marketing.service';
 import { marketingDashboardService } from './marketingDashboard.service';
 import { audienceService } from './audience.service';
+import { AUDIENCE_ADMIN_ROLES as ADMIN_ROLES, LIST_ROLES, requireListAccess } from './audienceList.access';
 import { audienceListService } from './audienceList.service';
-import { CRM_AUDIENCE_SEND_ROLES, readsContacts, requireCrmAudience } from './crmAudience/crmAudience.access';
+import { audienceContactService } from './contactMap/audienceContact.service';
+import { CRM_AUDIENCE_SEND_ROLES, contactView, readsContacts, requireCrmAudience } from './crmAudience/crmAudience.access';
 import type { AudienceKind } from './crmAudience/crmAudience.types';
 
-const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'MARKETING_MANAGER'];
 /** The dashboard is the one page an editor opens on too. */
 const DASHBOARD_ROLES = [...ADMIN_ROLES, 'MARKETING_EDITOR'];
 // A WhatsApp send in the Communications console picks one of these lists, and
@@ -16,15 +17,6 @@ const DASHBOARD_ROLES = [...ADMIN_ROLES, 'MARKETING_EDITOR'];
 const AUDIENCE_READ = [...ADMIN_ROLES, 'COMMUNICATIONS_MANAGER', LOGS_READER];
 // Who is offered CRM lists in a dropdown: the seats that send to them, and the log that names the one a send used.
 const CRM_LIST_READ = [...CRM_AUDIENCE_SEND_ROLES, LOGS_READER];
-// Whoever may hold a list of either kind; which kind decides the rest.
-const LIST_ROLES = [...ADMIN_ROLES, 'CRM_MANAGER'];
-
-/** A CRM list is refused to a seat with no CRM audience, whichever call it came through. */
-async function requireListAccess(ctx: GraphQLContext, id: string) {
-  requireRole(ctx, LIST_ROLES);
-  const kind = await audienceListService.kindOf(id);
-  return kind === 'CRM' ? requireCrmAudience(ctx) : requireRole(ctx, ADMIN_ROLES);
-}
 
 /** Sending to CRM leads needs the seat that may build an audience of them. */
 async function requireSendAccess(ctx: GraphQLContext, listId?: string | null) {
@@ -66,13 +58,14 @@ export const marketingResolvers = {
       else requireRole(ctx, ADMIN_ROLES);
       return audienceListService.table(args.query, kind);
     },
-    audienceListMembersTable: (
+    audienceListMembersTable: async (
       _p: unknown,
       args: { list_id: string; query?: any },
       ctx: GraphQLContext
     ) => {
       requireRole(ctx, ADMIN_ROLES);
-      return audienceListService.membersTable(args.list_id, args.query);
+      const page = await audienceListService.membersTable(args.list_id, args.query);
+      return audienceContactService.onMembers(page, args.list_id, contactView(ctx));
     },
     audienceListCandidatesTable: (
       _p: unknown,

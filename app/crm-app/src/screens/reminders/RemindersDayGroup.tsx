@@ -5,6 +5,7 @@ import { Text, XStack, YStack, useTheme } from 'tamagui';
 
 import { SURFACE } from '@/components/surface';
 import type { AgendaDay, CalendarEvent } from '@/features/reminders/calendarView';
+import { dueUrgency } from '@/features/reminders/urgency';
 import { useTranslation } from '@/hooks/useTranslation';
 import { ReminderRow, type ReminderItem } from './ReminderRow';
 
@@ -15,7 +16,7 @@ interface Props {
   onOpenLead: (event: CalendarEvent<ReminderItem>) => void;
 }
 
-/** A lead's next follow-up on the calendar: read-only, opens the lead, details on the side. */
+/** A lead's next follow-up on the calendar: how urgent it is, opens the lead, details on the side. */
 function FollowUpRow({
   event,
   onOpen,
@@ -23,13 +24,14 @@ function FollowUpRow({
 }: Readonly<{ event: CalendarEvent<ReminderItem>; onOpen: () => void; onDetails: () => void }>) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const urgency = dueUrgency(event.date, false, t);
   return (
     <XStack gap="$3" paddingVertical="$2" alignItems="center" testID={`followup-${event.id}`}>
       <MaterialIcons name="event" size={24} color={theme.accentText?.val} />
       <YStack flex={1} role="link" onPress={onOpen}>
         <Text fontWeight="600">{event.title}</Text>
-        <Text color="$muted" fontSize="$2">
-          {formatTime(event.date)}
+        <Text color={urgency.color} fontSize="$2">
+          {`${urgency.label} · ${formatTime(event.date)}`}
         </Text>
       </YStack>
       <XStack

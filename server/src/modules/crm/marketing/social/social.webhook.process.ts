@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { storeLimitWebhook } from '../campaigns/whatsapp/whatsapp.limit';
 import { inSequence } from '@utils/in-sequence';
 import { READERS } from './providers';
 import { participantProfile } from './providers/meta.messaging';
@@ -9,6 +10,7 @@ import { SocialConversationModel } from './social.conversation.model';
 import { socialCredentials } from './social.credentials';
 import { linkDmToLeads, recordDm } from './social.dm.ingest';
 import { SocialAccountModel, SocialCommentModel, SocialPostModel } from './social.model';
+import { loadCommentSettings } from './social.comment.settings';
 import { loadSocialSettings } from './social.settings';
 import { freshHandle, type AccountWithTokens } from './social.sync';
 import { parseMetaWebhook, type CommentEvent, type DmEvent } from './social.webhook.parse';
@@ -135,6 +137,12 @@ async function triage(): Promise<void> {
   }
 }
 
+/** The AI reads what came in when Social settings asks for it, or when the comment automation needs its verdict. */
+async function wantsTriage(): Promise<boolean> {
+  if ((await loadSocialSettings()).auto_triage) return true;
+  return (await loadCommentSettings()).enabled;
+}
+
 /** Counts of what one delivery's events came to, as the delivery log keeps them. */
 export interface DeliveryOutcome {
   events: number;
@@ -165,6 +173,8 @@ const tally = (outcomes: { kind: string; outcome: EventOutcome }[]): DeliveryOut
 
 /** Every event of one delivery, each with what became of it; one failing never stops the rest. */
 export async function processMetaWebhookOutcome(payload: unknown): Promise<DeliveryOutcome> {
+  // A WhatsApp account's delivery: it carries no message, only what the account may send.
+  await storeLimitWebhook(payload);
   // In the order Meta sent them: two messages from one person in one delivery must be stored oldest first.
   const outcomes = await inSequence(parseMetaWebhook(payload), async (event) => {
     try {
@@ -176,7 +186,7 @@ export async function processMetaWebhookOutcome(payload: unknown): Promise<Deliv
     }
   });
   const result = tally(outcomes);
-  if (result.comments + result.dms > 0 && (await loadSocialSettings()).auto_triage) {
+  if (result.comments + result.dms > 0 && (await wantsTriage())) {
     triage().catch((error: unknown) => logs.server.error(COMPONENT, 'triage', { error }));
   }
   return result;

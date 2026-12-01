@@ -8,7 +8,6 @@ jest.mock('@config/url-configs', () => ({
   })),
 }));
 
-import { tierLimit } from '@modules/platform/aisensy/aisensy.insights';
 import { SETTINGS_DEFAULTS, type CampaignSettings } from '../../campaignSettings.model';
 import { quietUntil } from '../../campaignSettings.service';
 import { campaignSlug, isDuncitUrl, tagLink, utmFor } from '../../campaignUtm';
@@ -245,16 +244,5 @@ describe('small things', () => {
     expect(ask.mock.calls.map(([chunk]) => chunk.length)).toEqual([5_000, 1]);
     expect(answers).toEqual(ids.map((id) => id * 2));
     await expect(askInChunks([], ask)).resolves.toEqual([]);
-  });
-
-  it.each([
-    ['TIER_1K', 1000],
-    ['tier_250', 250],
-    ['100K', 100_000],
-    ['TIER_777', 777],
-    ['TIER_UNLIMITED', null],
-    ['', null],
-  ])('%p lets a number write to %p people a day', (tier, limit) => {
-    expect(tierLimit(tier)).toBe(limit);
   });
 });

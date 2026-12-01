@@ -97,7 +97,7 @@ const scene = (over: Partial<ReelScene> = {}): ReelScene =>
     ...over,
   }) as ReelScene;
 
-const BRAND = { watermark_asset_id: '', watermark_corner: 'TOP_RIGHT', watermark_width_pct: 18, primary_color: '' } as const;
+const BRAND = { watermark_asset_id: '', watermark_corner: 'TOP_RIGHT', watermark_width_pct: 18, primary_color: '', watermark_animation: 'NONE' } as const;
 
 const spec = (over: Partial<ReelSpec> = {}): ReelSpec =>
   ({
@@ -111,6 +111,8 @@ const spec = (over: Partial<ReelSpec> = {}): ReelSpec =>
     voiceover: null,
     brand: BRAND,
     captions: { style: 'PLAIN' },
+    lower_thirds: [],
+    end_card: null,
     ...over,
   }) as ReelSpec;
 

@@ -34,14 +34,21 @@ export function RhfDateTime<T extends FieldValues>({ control, name, label, hint,
   );
 }
 
-export function RhfImage<T extends FieldValues>({ control, name, label, hint, folder }: Readonly<FieldProps<T> & { folder: string }>) {
+interface ImageProps {
+  folder: string;
+  /** What the picker offers; pictures unless it says otherwise. */
+  accept?: string;
+  required?: boolean;
+}
+
+export function RhfImage<T extends FieldValues>({ control, name, label, hint, folder, accept = 'image/*', required }: Readonly<FieldProps<T> & ImageProps>) {
   return (
     <Controller
       control={control}
       name={name}
       render={({ field: { value, onChange }, fieldState }) => (
         <Stack spacing={0.5}>
-          <MediaPickerField label={label} value={String(value)} onChange={onChange} folder={folder} accept="image/*" helperText={hint} />
+          <MediaPickerField label={label} value={String(value ?? '')} onChange={onChange} folder={folder} accept={accept} required={required} helperText={hint} />
           {fieldState.error && <FormHelperText error>{fieldState.error.message}</FormHelperText>}
         </Stack>
       )}

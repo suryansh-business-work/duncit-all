@@ -164,8 +164,8 @@ export async function chat(args: AskBotChatArgs, userId: string | null, req: Req
   });
 
   if (!result.ok) {
-    // Switched off in AI Features: say so, rather than blame the provider.
-    if (result.code === 'DISABLED') throw openAiGraphQLError(result);
+    // Switched off in AI Features, or the AI limit is used up: say so, rather than blame the provider.
+    if (result.code === 'DISABLED' || result.code === 'LIMIT_REACHED') throw openAiGraphQLError(result);
     const code = result.code === 'NOT_CONFIGURED' ? 'AI_NOT_CONFIGURED' : 'AI_UPSTREAM_ERROR';
     throw new GraphQLError(result.message, { extensions: { code } });
   }

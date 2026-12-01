@@ -1,10 +1,10 @@
 import type { ReactElement, ReactNode } from 'react';
+import type { TypePolicies } from '@apollo/client';
 import { Navigate, Route, Routes } from 'react-router';
 import { createSessionUserLoader } from '@duncit/user-context';
 import { createAuthed } from './auth/RequireAuth';
 import { ProfilePage } from './chrome/ProfilePage';
 import { WelcomeDashboard } from './dashboard/WelcomeDashboard';
-import { useTranslation } from './i18n/useTranslation';
 import { createPortalRuntime } from './lib/portal-runtime';
 import { mountPortal } from './mountPortal';
 import type { AppConfig, MountPortalOptions } from './types';
@@ -38,6 +38,8 @@ export interface MountWelcomePortalOptions {
   home?: ReactElement;
   /** The copy those screens read, compiled into the build — as on `mountPortal`. */
   i18nFallback?: MountPortalOptions['i18nFallback'];
+  /** The Apollo cache's own rules, for a console that needs more than the shell's. They replace it. */
+  typePolicies?: TypePolicies;
 }
 
 /**
@@ -52,21 +54,12 @@ export function resolvePortalGraphqlUrl(env: PortalBuildEnv): string {
 }
 
 /**
- * The welcome dashboard, with the console's tagline in the reader's language.
+ * The dashboard a console opens on.
  * Exported for a console that has outgrown `mountWelcomePortal` but keeps this
  * page at `/` in its own route table.
  */
 export function WelcomePage({ config }: Readonly<{ config: AppConfig }>) {
-  const { t } = useTranslation();
-  const tagline = config.taglineKey ? t(config.taglineKey) : config.tagline;
-  return (
-    <WelcomeDashboard
-      dashboardId={`${config.key}.overview`}
-      name={config.name}
-      tagline={tagline}
-      modules={config.modules}
-    />
-  );
+  return <WelcomeDashboard dashboardId={`${config.key}.overview`} name={config.name} modules={config.modules} />;
 }
 
 /**
@@ -78,9 +71,9 @@ export function WelcomePage({ config }: Readonly<{ config: AppConfig }>) {
  * its config (and those routes), so standing one up adds no copied bootstrap.
  */
 export function mountWelcomePortal(options: Readonly<MountWelcomePortalOptions>): void {
-  const { appConfig, env, logsPortal, routes, home, i18nFallback } = options;
+  const { appConfig, env, logsPortal, routes, home, i18nFallback, typePolicies } = options;
   const graphqlUrl = resolvePortalGraphqlUrl(env);
-  const { AppShell, LoginPage, session, apolloClient } = createPortalRuntime(appConfig, graphqlUrl);
+  const { AppShell, LoginPage, session, apolloClient } = createPortalRuntime(appConfig, graphqlUrl, typePolicies);
   const authed = createAuthed({
     getToken: session.getToken,
     wrap: (el) => <AppShell>{el}</AppShell>,

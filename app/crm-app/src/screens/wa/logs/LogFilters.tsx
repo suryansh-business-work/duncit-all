@@ -1,23 +1,30 @@
-import { Text, YStack } from 'tamagui';
-import { WA_LOG_SOURCES, waLogLevelView, waLogSourceKey } from '@duncit/utils';
+import { useMemo } from 'react';
+import { Text, XStack, YStack } from 'tamagui';
 
+import { DuncitButton } from '@/components/DuncitButton';
 import { FilterChips } from '@/components/mobile/FilterChips';
-import { SearchBar } from '@/components/mobile/SearchBar';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { MOBILE } from '@/constants/design';
-import { LOG_LEVELS, type LogLevel, type LogView, type useWaLogs } from '@/features/wa/useWaLogs';
+import { logColumns } from '@/features/wa/logColumns';
+import type { LogView, useWaLogs } from '@/features/wa/useWaLogs';
 import { useTranslation } from '@/hooks/useTranslation';
+import { EnumChips } from '../EnumChips';
+import { WaListControls } from '../WaListControls';
 
 interface Props {
   state: ReturnType<typeof useWaLogs>;
   /** What the last action did. */
   status: string | null;
+  /** How many open logs the list has read, which Select all ticks. */
+  openCount: number;
+  onSelectAll: () => void;
 }
 
-/** Above the logs: open or handled, the level, where it came from, and a search. */
-export function LogFilters({ state, status }: Readonly<Props>) {
+/** Above the logs: open or handled, the level, where it came from, a search, the sort and filters, and Select all. */
+export function LogFilters({ state, status, openCount, onSelectAll }: Readonly<Props>) {
   const { t } = useTranslation();
-  const all = t('crmWaGen.logs.showAll');
+  const columns = useMemo(() => logColumns(t), [t]);
+  const { controls } = state;
   return (
     <YStack gap="$3" paddingVertical="$3">
       <Text color="$muted" paddingHorizontal={MOBILE.gutter}>
@@ -27,7 +34,7 @@ export function LogFilters({ state, status }: Readonly<Props>) {
         options={[
           { key: 'open', label: t('crmWaGen.logs.showOpen') },
           { key: 'handled', label: t('crmWaGen.logs.showHandled') },
-          { key: 'all', label: all },
+          { key: 'all', label: t('crmWaGen.logs.showAll') },
         ]}
         value={state.view}
         onChange={state.setView}
@@ -35,35 +42,34 @@ export function LogFilters({ state, status }: Readonly<Props>) {
         showLabel
         testID="wa-logs-view"
       />
-      <FilterChips<LogLevel>
-        options={[
-          { key: 'ALL', label: all },
-          ...LOG_LEVELS.map((key) => ({ key, label: t(waLogLevelView(key).labelKey) })),
-        ]}
-        value={state.level}
-        onChange={state.setLevel}
-        label={t('crmWaGen.logs.colLevel')}
-        showLabel
-        testID="wa-logs-level"
-      />
-      <FilterChips<string>
-        options={[
-          { key: 'ALL', label: all },
-          ...WA_LOG_SOURCES.map((key) => ({ key, label: t(waLogSourceKey(key)) })),
-        ]}
-        value={state.source}
-        onChange={state.setSource}
-        label={t('crmWaGen.logs.colSource')}
-        showLabel
-        testID="wa-logs-source"
-      />
-      <YStack gap="$3" paddingHorizontal={MOBILE.gutter}>
-        <SearchBar
-          value={state.search}
-          onChange={state.setSearch}
-          placeholder={t('crmWaGen.logs.search')}
-          testID="wa-logs-search"
+      {columns.map((column) => (
+        <EnumChips
+          key={column.field}
+          controls={controls}
+          field={column}
+          testID={`wa-logs-${column.field}`}
         />
+      ))}
+      <YStack gap="$3" paddingHorizontal={MOBILE.gutter}>
+        <WaListControls
+          id="crm-wa-gateway-logs"
+          label={t('crmWaGen.logs.table')}
+          columns={columns}
+          state={state}
+          searchPlaceholder={t('crmWaGen.logs.search')}
+          testID="wa-logs"
+        />
+        {openCount > 0 ? (
+          <XStack>
+            <DuncitButton
+              label={t('crmApp.listTools.selectLoaded', { count: openCount })}
+              onPress={onSelectAll}
+              variant="ghost"
+              size="sm"
+              testID="wa-logs-select-all"
+            />
+          </XStack>
+        ) : null}
         {status ? <StatusBox tone="success" message={status} testID="wa-logs-status" /> : null}
       </YStack>
     </YStack>

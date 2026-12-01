@@ -67,11 +67,25 @@ describe('the figures of a campaign', () => {
       permalink: 'https://instagram.com/p/1',
       published_at: hoursAgo(48).toISOString(),
       read_at: hoursAgo(1).toISOString(),
+      last_seen_at: null,
+      deleted_at: null,
+      deletion_acknowledged_at: null,
       engagement_rate: 10,
       figures: figuresView('INSTAGRAM', 'post', doc.published[0], [doc.published[0]]),
     });
     expect(two).toMatchObject({ account_id: gone, account_name: 'Duncit Pune', read_at: null, engagement_rate: null });
     expect(two.figures.find((figure) => figure.metric === 'VIEWS')).toMatchObject({ gap: 'DISCONNECTED', posts: 0 });
+  });
+
+  it('say when a post was last there, when it was found deleted, and whether somebody saw that', async () => {
+    const { doc } = await campaignOut({}, [
+      published({ external_id: '11', seen_at: hoursAgo(3), gone_at: hoursAgo(2), acknowledged_at: hoursAgo(1), acknowledged_by: id() }),
+      published({ external_id: '22', seen_at: hoursAgo(1) }),
+    ]);
+    expect((await read(doc)).posts).toMatchObject([
+      { last_seen_at: hoursAgo(3).toISOString(), deleted_at: hoursAgo(2).toISOString(), deletion_acknowledged_at: hoursAgo(1).toISOString() },
+      { last_seen_at: hoursAgo(1).toISOString(), deleted_at: null, deletion_acknowledged_at: null },
+    ]);
   });
 
   it('name no account for a post moved to one that is not the campaign’s', async () => {

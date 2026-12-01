@@ -12,6 +12,7 @@ import FlowStrip from '../components/home/FlowStrip.astro';
 import EarnShowcase from '@duncit/brand/EarnShowcase.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import { urlConfigs } from '../config/url-configs';
 import { getTranslator } from '../lib/i18n';
 
@@ -23,11 +24,12 @@ const { t } = await getTranslator();
   <div class="bg-frame p-2 sm:p-3">
     <TopBar />
     <main>
-      <HomeHero />
+      <ExperienceSlot name="HERO"><HomeHero /></ExperienceSlot>
       <!-- Upcoming pods, live from the API, right under the banner; each opens on mWeb. -->
       <!-- On its own cream panel: the frame never inverts, so ink text straight on it vanished in the light theme. -->
       <PodRail graphqlUrl={urlConfigs.graphqlUrl} mwebUrl={urlConfigs.mwebUrl} t={t} class="mt-3 overflow-hidden rounded-panel bg-cream" />
       <ActivityMarquee />
+      <ExperienceSlot name="INLINE_PRIMARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
 
       <!-- Website portal > Reel Slider. Second on the page, straight after the
            hero. Hidden when there are no reels. -->
@@ -41,6 +43,7 @@ const { t } = await getTranslator();
       <div data-earn-slot="AFTER_DOWNLOAD"></div>
 
       <DuncitNetwork />
+      <ExperienceSlot name="INLINE_SECONDARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
       <RealVibes />
       <FlowStrip />
 

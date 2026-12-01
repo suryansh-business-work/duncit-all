@@ -43,6 +43,7 @@ interface ClubRow {
   created_at: Date;
   is_active?: boolean;
   is_verified?: boolean;
+  is_hidden?: boolean;
   location_id?: Types.ObjectId | null;
   category_id?: Types.ObjectId | null;
   admin_user_ids?: Types.ObjectId[];
@@ -53,10 +54,12 @@ const ADMINS_PER_CLUB = [
   { key: 'admins_1', min: 1 },
   { key: 'admins_2_plus', min: 2 },
 ];
-const CLUB_STATUSES = ['ACTIVE_VERIFIED', 'ACTIVE_UNVERIFIED', 'INACTIVE'] as const;
+const CLUB_STATUSES = ['ACTIVE_VERIFIED', 'ACTIVE_UNVERIFIED', 'HIDDEN', 'INACTIVE'] as const;
 
 const clubStatus = (club: ClubRow) => {
   if (club.is_active === false) return 'INACTIVE';
+  // Live, but taken off every member-facing surface by an admin.
+  if (club.is_hidden) return 'HIDDEN';
   return club.is_verified ? 'ACTIVE_VERIFIED' : 'ACTIVE_UNVERIFIED';
 };
 
@@ -155,7 +158,7 @@ async function clubBreakdowns(
 export async function clubAnalytics(window: AnalyticsWindow): Promise<EntityAnalyticsSections> {
   const location = cityLocation(window.city);
   const clubs = await ClubModel.find(location)
-    .select('club_name created_at is_active is_verified location_id category_id admin_user_ids')
+    .select('club_name created_at is_active is_verified is_hidden location_id category_id admin_user_ids')
     .lean<ClubRow[]>();
   // Ratings point at a club, so a city's ratings are its clubs' ratings.
   const clubFilter = window.city ? { club_id: { $in: clubs.map((club) => club._id) } } : {};

@@ -1,47 +1,87 @@
+import type { ReactNode } from 'react';
+import { ScrollView } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 import { alertText, suggestionText } from '@duncit/utils';
 
-import { ChoiceChip } from '@/components/brand-orders/ChoiceChip';
 import { DuncitButton } from '@/components/DuncitButton';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AskDuncitBootstrap } from '@/hooks/useAskDuncit';
 
 type Bootstrap = NonNullable<AskDuncitBootstrap>;
 
+interface BubblesProps {
+  suggestions: Bootstrap['suggestions'];
+  disabled: boolean;
+  /** `wrap` fills the opening screen; `scroll` is one line above the box. */
+  layout: 'wrap' | 'scroll';
+  onPick: (text: string) => void;
+}
+
 /** Suggestion bubbles — the twin of mWeb's SuggestionBubbles. */
 export function AskSuggestionBubbles({
   suggestions,
   disabled,
+  layout,
   onPick,
-}: Readonly<{
-  suggestions: Bootstrap['suggestions'];
-  disabled: boolean;
-  onPick: (text: string) => void;
-}>) {
+}: Readonly<BubblesProps>) {
   const { t } = useTranslation();
   if (!suggestions.length) return null;
+  const bubbles = suggestions.map((s) => {
+    const text = suggestionText(s, t);
+    return (
+      <XStack
+        key={s.id}
+        testID={`ask-duncit-suggestion-${s.id}`}
+        role="button"
+        tabIndex={0}
+        aria-label={text}
+        aria-disabled={disabled}
+        onPress={disabled ? undefined : () => onPick(text)}
+        pressStyle={PRESS_STYLE.control}
+        opacity={disabled ? 0.45 : 1}
+        borderWidth={1}
+        borderColor="$borderColor"
+        borderRadius={999}
+        backgroundColor="$surface"
+        paddingHorizontal={16}
+        paddingVertical={8}
+        minHeight={44}
+        maxWidth="100%"
+        alignItems="center"
+      >
+        <Text fontSize={13} fontWeight="600" color="$color">
+          {text}
+        </Text>
+      </XStack>
+    );
+  });
+  if (layout === 'wrap') {
+    return (
+      <XStack
+        flexWrap="wrap"
+        justifyContent="center"
+        gap={8}
+        role="list"
+        aria-label={t('askDuncit.suggestionsLabel')}
+      >
+        {bubbles}
+      </XStack>
+    );
+  }
   return (
-    <XStack
-      flexWrap="wrap"
-      gap={8}
-      paddingHorizontal={12}
-      paddingBottom={8}
-      role="list"
-      aria-label={t('askDuncit.suggestionsLabel')}
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      accessibilityLabel={t('askDuncit.suggestionsLabel')}
+      style={{ flexGrow: 0 }}
+      contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
     >
-      {suggestions.map((s) => {
-        const text = suggestionText(s, t);
-        return (
-          <ChoiceChip
-            key={s.id}
-            testID={`ask-duncit-suggestion-${s.id}`}
-            label={text}
-            active={false}
-            onPress={disabled ? () => undefined : () => onPick(text)}
-          />
-        );
-      })}
-    </XStack>
+      {bubbles}
+    </ScrollView>
   );
 }
 
@@ -55,7 +95,7 @@ export function AskAlertsBar({
   const { t } = useTranslation();
   if (!alerts.length) return null;
   return (
-    <YStack gap={6} paddingHorizontal={12} paddingTop={8}>
+    <YStack gap={8} paddingHorizontal={16} paddingTop={12}>
       {alerts.map((alert) => (
         <XStack
           key={alert.id}
@@ -64,10 +104,10 @@ export function AskAlertsBar({
           borderWidth={1}
           borderColor={TONE[alert.severity as keyof typeof TONE] ?? '$info'}
           borderRadius={12}
-          padding={10}
+          padding={12}
           role="alert"
         >
-          <Text flex={1} fontSize={13} color="$color">
+          <Text flex={1} fontSize={13} lineHeight={18} color="$color">
             {alertText(alert, t)}
           </Text>
           <DuncitButton
@@ -83,20 +123,36 @@ export function AskAlertsBar({
   );
 }
 
-/** The empty conversation — the twin of mWeb's EmptyState. */
-export function AskEmptyState() {
+/** The empty conversation, centred, with the questions to start from — the twin of mWeb's EmptyState. */
+export function AskEmptyState({ children }: Readonly<{ children?: ReactNode }>) {
   const { t } = useTranslation();
+  const { primary } = useThemeColors();
   return (
-    <YStack alignItems="center" gap={8} paddingVertical={48} paddingHorizontal={24}>
-      <Text fontSize={18} fontWeight="700" color="$color" textAlign="center">
-        {t('askDuncit.empty.title')}
-      </Text>
-      <Text fontSize={14} color="$muted" textAlign="center">
-        {t('askDuncit.empty.body')}
-      </Text>
-      <Text testID="ask-duncit-beta-hint" fontSize={12} color="$muted" textAlign="center">
-        {t('askDuncit.betaHint')}
-      </Text>
-    </YStack>
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+    >
+      <YStack alignItems="center" gap={24} paddingVertical={16} paddingHorizontal={16}>
+        <YStack alignItems="center" gap={8}>
+          <MaterialIcons name="assistant" size={35} color={primary} />
+          <Text fontSize={20} fontWeight="700" color="$color" textAlign="center">
+            {t('askDuncit.empty.title')}
+          </Text>
+          <Text fontSize={14} lineHeight={20} color="$muted" textAlign="center">
+            {t('askDuncit.empty.body')}
+          </Text>
+        </YStack>
+        {children}
+        <Text
+          testID="ask-duncit-beta-hint"
+          fontSize={12}
+          lineHeight={18}
+          color="$muted"
+          textAlign="center"
+        >
+          {t('askDuncit.betaHint')}
+        </Text>
+      </YStack>
+    </ScrollView>
   );
 }

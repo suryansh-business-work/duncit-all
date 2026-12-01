@@ -1,6 +1,8 @@
 import type { IndexScope, IntelEnvChoice } from '../intel.constants';
 import type { SourceDocument } from '../index/intel.indexer';
 import type { IntelSettings } from '../settings/intelSettings.types';
+import type { ProgressSlice } from '../sync/intelSync.progress';
+import type { IIntelSyncRun } from '../sync/intelSyncRun.model';
 import type { ResolvedEntry } from './intel.credentials';
 import type { IIntelConnector } from './intelConnector.model';
 
@@ -30,6 +32,12 @@ export interface SyncContext {
   scope: IndexScope;
   /** Index one document. Answers false once the run must stop (paused, or the per-run cap is reached). */
   emit(doc: EmittedDocument): Promise<boolean>;
+  /** Count one document that has not changed since the last run, without reading it again. */
+  unchanged(): void;
+  /** What this run has done so far. */
+  readonly stats: Readonly<IIntelSyncRun['stats']>;
+  /** This driver's share of the run's progress bar. */
+  progress: ProgressSlice;
   /** Drop one previously indexed document (deleted upstream). */
   remove(externalId: string): Promise<void>;
   log(line: string): void;
@@ -38,6 +46,8 @@ export interface SyncContext {
 }
 
 export interface ConnectorDriver {
+  /** Why there is nothing to sync until an admin finishes setting this connector up; empty when there is. */
+  setup(connector: Pick<IIntelConnector, 'config' | 'env_entry_id'>): string;
   test(connector: IIntelConnector, entry: ResolvedEntry): Promise<TestResult>;
   sync(ctx: SyncContext): Promise<void>;
 }

@@ -128,6 +128,10 @@ export const socialPublishTypeDefs = gql`
     campaign: SocialPostCampaign
     "Instagram usernames invited as collaborators; the other networks ignore them."
     collaborators: [String!]!
+    "What the team files the post under on the calendar."
+    labels: [String!]!
+    "Its last quality check; null when it never had one."
+    quality: SocialQualityMark
     post_type: SocialPostType!
     "Per-network captions in place of text; empty when every network gets the same text."
     captions: [SocialPostCaption!]!
@@ -157,6 +161,227 @@ export const socialPublishTypeDefs = gql`
     account_names: [String!]!
     "Only for a post read back from a network."
     engagement: Int
+    "What the team files it under; empty for a post read back from a network."
+    labels: [String!]!
+    "Its last quality check; null when it never had one."
+    quality: SocialQualityMark
+  }
+
+  "A post's last quality check, as a mark beside it."
+  type SocialQualityMark {
+    "0 to 100, from the scores of the quality parameters."
+    score: Int!
+    "The post, or the parameters it is judged by, changed since."
+    stale: Boolean!
+    checked_at: String!
+  }
+
+  type SocialQualityParameterScore {
+    name: String!
+    "0 to 10."
+    score: Int!
+    reason: String!
+    "One concrete change; empty when there is nothing to change."
+    fix: String!
+  }
+
+  "What the AI made of a post, on the quality parameters kept in the calendar's settings."
+  type SocialPostQuality {
+    "0 to 100: the average of the parameters' scores."
+    score: Int!
+    summary: String!
+    parameters: [SocialQualityParameterScore!]!
+    "The post's text rewritten with the fixes; empty when it needs no change."
+    improved_text: String!
+    checked_at: String!
+    "The post, or the parameters, changed since it was checked."
+    stale: Boolean!
+  }
+
+  type SocialQualityCheckResult {
+    kind: SocialCalendarKind!
+    id: ID!
+    "Null when it could not be checked."
+    quality: SocialPostQuality
+    "Why it could not be checked."
+    message: String
+  }
+
+  type SocialQualityParameterAverage {
+    name: String!
+    "0 to 10, across the posts it was judged on."
+    average_score: Float!
+    posts: Int!
+  }
+
+  type SocialQualityPlatformAverage {
+    platform: SocialPlatform!
+    posts: Int!
+    "0 to 100."
+    average_score: Int!
+  }
+
+  "One entry of the calendar, named."
+  type SocialCalendarRef {
+    kind: SocialCalendarKind!
+    id: ID!
+  }
+
+  "How good the posts of a range are, from the checks already made."
+  type SocialQualityReport {
+    "The score a post should reach, from the calendar's settings."
+    min_score: Int!
+    "Every post in the range."
+    posts: Int!
+    "Posts with a check."
+    checked: Int!
+    "Checked posts that changed since."
+    stale: Int!
+    "Checked posts under min_score."
+    below_min: Int!
+    "0 to 100; null while nothing is checked."
+    average_score: Int
+    "Where each parameter stands, the weakest first."
+    parameters: [SocialQualityParameterAverage!]!
+    platforms: [SocialQualityPlatformAverage!]!
+    "Up to five posts under min_score, the lowest first."
+    weakest: [SocialCalendarItem!]!
+    "Up to five posts at or over min_score, the highest first."
+    best: [SocialCalendarItem!]!
+    "Posts never checked, or changed since they were."
+    to_check: [SocialCalendarRef!]!
+  }
+
+  "A time of the week posts go out at, in the admin's time zone."
+  type SocialPostingTime {
+    "Monday 1 to Sunday 7."
+    weekday: Int!
+    "HH:mm."
+    time: String!
+    "Null: every network."
+    platform: SocialPlatform
+  }
+
+  "Hashtags kept under a name, to put into a post at once."
+  type SocialHashtagGroup {
+    name: String!
+    "Without the # sign."
+    hashtags: [String!]!
+  }
+
+  type SocialWeeklyGoal {
+    platform: SocialPlatform!
+    "Posts a week."
+    posts: Int!
+  }
+
+  "Marketing › Social Calendar › Settings."
+  type SocialCalendarSettings {
+    "What every post is judged by, one sentence each."
+    quality_parameters: [String!]!
+    "Parameters Duncit offers ready-made."
+    quality_parameter_library: [String!]!
+    "A post scored below this is shown as needing work, 0 to 100."
+    quality_min_score: Int!
+    "Whether a post is checked by itself each time it is saved."
+    quality_auto_check: Boolean!
+    labels: [String!]!
+    hashtag_groups: [SocialHashtagGroup!]!
+    posting_times: [SocialPostingTime!]!
+    weekly_goals: [SocialWeeklyGoal!]!
+  }
+
+  "An hour of the week past posts did best at."
+  type SocialSuggestedTime {
+    "Monday 1 to Sunday 7, in the admin's time zone."
+    weekday: Int!
+    "HH:mm."
+    time: String!
+    "Likes, comments and shares per post."
+    average_engagement: Float!
+    posts: Int!
+  }
+
+  "This week against a network's goal."
+  type SocialGoalProgress {
+    platform: SocialPlatform!
+    goal: Int!
+    "Out on the network this week, however they were posted."
+    published: Int!
+    "Waiting in Duncit for this week."
+    planned: Int!
+  }
+
+  type SocialBulkItemResult {
+    kind: SocialCalendarKind!
+    id: ID!
+    ok: Boolean!
+    "Why this post was left as it was; null when it was not."
+    message: String
+  }
+
+  "What became of every post of a bulk change."
+  type SocialBulkResult {
+    done: Int!
+    failed: Int!
+    results: [SocialBulkItemResult!]!
+  }
+
+  input SocialCalendarRefInput {
+    "PLANNED for a post written in Duncit, PUBLISHED for one read back from a network."
+    kind: SocialCalendarKind!
+    "The post's id on the calendar."
+    id: ID!
+  }
+
+  input SocialPostingTimeInput {
+    "Monday 1 to Sunday 7, in the admin's time zone."
+    weekday: Int!
+    "HH:mm, 24 hours."
+    time: String!
+    "Left out: every network."
+    platform: SocialPlatform
+  }
+
+  input SocialHashtagGroupInput {
+    "The group's own name."
+    name: String!
+    "With or without the # sign."
+    hashtags: [String!]!
+  }
+
+  input SocialWeeklyGoalInput {
+    platform: SocialPlatform!
+    "Posts a week."
+    posts: Int!
+  }
+
+  "Only the parts given change."
+  input SocialCalendarSettingsInput {
+    "What every post is judged by, one sentence each."
+    quality_parameters: [String!]
+    "A post scored below this is shown as needing work."
+    quality_min_score: Int
+    "Check a post by itself each time it is saved. Every check is an AI call."
+    quality_auto_check: Boolean
+    "Labels offered for posts."
+    labels: [String!]
+    hashtag_groups: [SocialHashtagGroupInput!]
+    posting_times: [SocialPostingTimeInput!]
+    "One goal per network; a network without one has no goal."
+    weekly_goals: [SocialWeeklyGoalInput!]
+  }
+
+  "A post as it stands in the composer, not saved yet."
+  input SocialQualityDraftInput {
+    "Where it is meant to go; empty when that is not decided."
+    platforms: [SocialPlatform!]!
+    text: String!
+    "A network's own caption in place of the text there."
+    captions: [SocialPostCaptionInput!]
+    media: [SocialPostMediaInput!]
+    post_type: SocialPostType
+    first_comment: String
   }
 
   type SocialIdea {
@@ -210,6 +435,8 @@ export const socialPublishTypeDefs = gql`
     captions: [SocialPostCaptionInput!]
     "Posted under the Instagram feed post or reel once it is out; kept only when an Instagram account is picked."
     first_comment: String
+    "What the team files it under, at most 10. An edit that leaves them out keeps the ones it had."
+    labels: [String!]
   }
 
   input SocialIdeasInput {
@@ -228,6 +455,18 @@ export const socialPublishTypeDefs = gql`
     "Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network."
     socialCalendar(from: String!, to: String!, platform: SocialPlatform): [SocialCalendarItem!]!
     socialIdeas(status: SocialIdeaStatus): [SocialIdea!]!
+    "The calendar's settings: quality parameters, posting times, labels, hashtag groups and weekly goals."
+    socialCalendarSettings: SocialCalendarSettings!
+    "The last quality check of one post, whole; null when it never had one."
+    socialPostQuality(kind: SocialCalendarKind!, id: ID!): SocialPostQuality
+    "How good the posts dated in [from, to) are, from the checks already made; with platform, only that network's."
+    socialQualityReport(from: String!, to: String!, platform: SocialPlatform): SocialQualityReport!
+    "The next posting times nothing is waiting for, soonest first; at most 20. With platforms, the times and posts of those networks."
+    socialNextFreeTimes(platforms: [SocialPlatform!], count: Int): [String!]!
+    "The hours of the week posts did best at over the last 90 days, for one network or all."
+    socialSuggestedTimes(platform: SocialPlatform): [SocialSuggestedTime!]!
+    "This week against each network's goal; empty without goals."
+    socialWeeklyGoals: [SocialGoalProgress!]!
   }
 
   extend type Mutation {
@@ -241,5 +480,19 @@ export const socialPublishTypeDefs = gql`
     generateSocialIdeas(input: SocialIdeasInput!): [SocialIdea!]!
     setSocialIdeaStatus(id: ID!, status: SocialIdeaStatus!): SocialIdea!
     deleteSocialIdea(id: ID!): Boolean!
+    "A manager saves the calendar's settings; only the parts given change."
+    saveSocialCalendarSettings(input: SocialCalendarSettingsInput!): SocialCalendarSettings!
+    "Have the AI judge up to 10 posts on the calendar's quality parameters and keep the result. One that cannot be checked says why."
+    checkSocialPostsQuality(posts: [SocialCalendarRefInput!]!): [SocialQualityCheckResult!]!
+    "Have the AI judge a post that is not saved yet; nothing is kept."
+    checkSocialDraftQuality(input: SocialQualityDraftInput!): SocialPostQuality!
+    "Delete up to 100 posts. Without from_networks they go from Duncit only and a post already out stays on its network. With it (managers only) each is first taken down from its networks, which cannot be undone; a post a network refuses to delete stays, with the reason."
+    deleteSocialCalendarPosts(posts: [SocialCalendarRefInput!]!, from_networks: Boolean): SocialBulkResult!
+    "Move up to 100 drafts or waiting posts to one time, or each by shift_minutes (back when negative). Only a manager moves a post already cleared to go out."
+    rescheduleSocialPosts(ids: [ID!]!, scheduled_at: String, shift_minutes: Int): SocialBulkResult!
+    "Take up to 100 waiting posts back: drafts again, with no date and their approval closed."
+    moveSocialPostsToDrafts(ids: [ID!]!): SocialBulkResult!
+    "Add labels to up to 100 posts and take others off."
+    labelSocialPosts(ids: [ID!]!, add: [String!], remove: [String!]): SocialBulkResult!
   }
 `;

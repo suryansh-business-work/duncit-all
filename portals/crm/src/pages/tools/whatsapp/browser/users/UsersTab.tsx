@@ -1,16 +1,17 @@
 import { useCallback, useMemo, useState, type RefObject } from 'react';
-import { useQuery } from '@apollo/client/react';
 import { Alert, Stack } from '@mui/material';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { DuncitTable } from '@duncit/table';
 import { useWaTableFetch } from '../../../../../components/wa-shared/useWaTableFetch';
+import type { WaAccount } from '../../../../../components/wa-shared/waAccounts.gql';
 import AddToLeadsDialog from '../AddToLeadsDialog';
-import { WA_CONTACT_FACETS, WA_CONTACTS, type ContactFacets, type ContactRow } from '../browser.gql';
+import { WA_CONTACTS, type ContactRow } from '../browser.gql';
 import PersonDrawer from '../person/PersonDrawer';
 import BulkBar from './BulkBar';
 import { buildContactColumns } from './contactColumns';
 import QuickFilterBar from './QuickFilterBar';
+import type { ContactFacetsState } from '../useContactFacets';
 import type { QuickFilters } from './quickFilters';
 import { useContactSelection } from './useContactSelection';
 
@@ -18,22 +19,22 @@ const getRowId = (row: ContactRow) => row.id;
 
 interface Props {
   quick: QuickFilters;
+  facets: ContactFacetsState;
+  accounts: readonly WaAccount[];
   refetchRef: RefObject<(() => void) | null>;
 }
 
 /** Everyone extracted from WhatsApp: filter, select, add to leads, or open one person. */
-export default function UsersTab({ quick, refetchRef }: Readonly<Props>) {
+export default function UsersTab({ quick, facets: facetsState, accounts, refetchRef }: Readonly<Props>) {
   const { t } = useTranslation();
   const [adding, setAdding] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
-  const facetsQuery = useQuery<{ waContactFacets: ContactFacets }>(WA_CONTACT_FACETS, { fetchPolicy: 'cache-and-network' });
-  const facets = facetsQuery.data?.waContactFacets;
+  const { facets, error: facetsError, refetch } = facetsState;
   const fetchRows = useWaTableFetch<ContactRow>(WA_CONTACTS, 'waContacts', quick.scope);
   const selection = useContactSelection(quick.scope);
-  const columns = useMemo(() => buildContactColumns(t, facets?.countries ?? []), [t, facets]);
+  const columns = useMemo(() => buildContactColumns(t, facets?.countries ?? [], accounts), [t, facets, accounts]);
   const openRow = useCallback((row: ContactRow) => setOpenId(row.id), []);
 
-  const { refetch } = facetsQuery;
   const added = useCallback(() => {
     refetchRef.current?.();
     fireAndForget(refetch(), logs.portal.crm, 'UsersTab', 'refetchFacets');
@@ -46,7 +47,7 @@ export default function UsersTab({ quick, refetchRef }: Readonly<Props>) {
   return (
     <Stack spacing={1.5}>
       <QuickFilterBar quick={quick} facets={facets} />
-      {facetsQuery.error ? <Alert severity="warning">{t('crmWaGen.filters.failed')}</Alert> : null}
+      {facetsError ? <Alert severity="warning">{t('crmWaGen.filters.failed')}</Alert> : null}
       <BulkBar selection={selection} onAdd={() => setAdding(true)} />
       <DuncitTable<ContactRow>
         tableId="crm-wa-contacts"

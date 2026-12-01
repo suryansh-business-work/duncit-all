@@ -40,6 +40,167 @@ export const socialInboxTypeDefs = gql`
     "Every reply sent from the Inbox, oldest first."
     replies: [SocialCommentReply!]!
     last_activity_at: String
+    "When it was taken down on its network; null while it is up. Our copy stays as the record."
+    removed_at: String
+    "How: deleted, hidden, or rejected off the video; null while it is up."
+    removed_how: SocialCommentRemoval
+    removed_by_name: String!
+    "What the automation did with it, or why it left it alone; null until it looked (or while it is off)."
+    automation: SocialCommentAutomation
+  }
+
+  "How a network takes a comment down: deleted (Instagram, Facebook, LinkedIn), hidden from the public (Threads, X), or rejected off the video (YouTube)."
+  enum SocialCommentRemoval {
+    DELETE
+    HIDE
+    REJECT
+  }
+
+  "What the comment automation may do with a comment."
+  enum SocialCommentAction {
+    NONE
+    REPLY
+    DELETE
+  }
+
+  "Where an automated reply or delete stands. SKIPPED: it was left alone, for the reason given."
+  enum SocialCommentAutomationState {
+    SCHEDULED
+    AWAITING_APPROVAL
+    RUNNING
+    DONE
+    FAILED
+    REJECTED
+    SKIPPED
+  }
+
+  "Why the automation acted (POSITIVE, NEUTRAL, NEGATIVE, FLAGGED) or left the comment alone: no setting covers it, it is our own, it has no words, it holds a word kept for a person, the daily cap is used up, the person was answered lately, the account lacks the permission, somebody dealt with it, a person should word the answer, or the automation was switched off."
+  enum SocialCommentAutomationReason {
+    POSITIVE
+    NEUTRAL
+    NEGATIVE
+    FLAGGED
+    NO_RULE
+    OWN_COMMENT
+    NO_TEXT
+    HOLD_WORDS
+    DAILY_CAP
+    PERSON_LIMIT
+    NOT_ALLOWED
+    HANDLED
+    NEEDS_PERSON
+    SWITCHED_OFF
+  }
+
+  type SocialCommentAutomation {
+    action: SocialCommentAction!
+    state: SocialCommentAutomationState!
+    reason: SocialCommentAutomationReason!
+    "The reply it wrote; empty for a delete, or before it is written."
+    text: String!
+    "Why it failed, in the network's words; empty when it did not."
+    error: String!
+    "When a scheduled action goes; null when none is scheduled."
+    due_at: String
+    "When it last changed."
+    at: String
+    "The run waiting in Approvals; null when none is."
+    run_id: ID
+  }
+
+  "Where an automated reply's words come from: the AI, or the saved replies."
+  enum SocialCommentReplySource {
+    AI
+    TEMPLATE
+  }
+
+  "Why the AI flagged a comment."
+  enum SocialCommentCategory {
+    ABUSE
+    HATE
+    THREAT
+    SEXUAL
+    SPAM
+    SCAM
+    PERSONAL_INFO
+    MISINFORMATION
+    COMPLAINT
+  }
+
+  "What the automation did in the last 7 days."
+  type SocialCommentAutomationStats {
+    replied: Int!
+    deleted: Int!
+    "Waiting in Approvals now."
+    waiting: Int!
+    "Left to a person."
+    left: Int!
+    failed: Int!
+  }
+
+  "Marketing > Direct Messages > Comments > Settings: what happens to a comment once the AI has read it. Off until a manager switches it on, and only comments left after that are touched."
+  type SocialCommentSettings {
+    "The master switch."
+    enabled: Boolean!
+    "When it was last switched on; null while it is off."
+    enabled_at: String
+    "The accounts it works for; empty means every connected account."
+    account_ids: [ID!]!
+    "A comment older than this many hours is left alone (1-168)."
+    max_age_hours: Int!
+    "NONE or REPLY."
+    positive_action: SocialCommentAction!
+    "NONE or REPLY."
+    neutral_action: SocialCommentAction!
+    "Plain criticism that is not flagged: NONE, REPLY or DELETE."
+    negative_action: SocialCommentAction!
+    "What the AI flagged for one of delete_categories, at delete_min_severity or worse: NONE or DELETE."
+    flagged_action: SocialCommentAction!
+    delete_categories: [SocialCommentCategory!]!
+    delete_min_severity: SocialSeverity!
+    "A delete waits in Approvals for a person's yes."
+    delete_requires_approval: Boolean!
+    "The most comments one account has taken down in 24 hours (0-200)."
+    delete_daily_cap: Int!
+    "A reply waits in Approvals for a person's yes."
+    reply_requires_approval: Boolean!
+    reply_source: SocialCommentReplySource!
+    "Saved replies used when reply_source is TEMPLATE, up to 10 of 250 characters; {name} is the person."
+    positive_templates: [String!]!
+    neutral_templates: [String!]!
+    negative_templates: [String!]!
+    "Minutes a reply nobody approves waits before it goes out (0-240)."
+    reply_delay_minutes: Int!
+    "The most replies one account sends in 24 hours (0-500)."
+    reply_daily_cap: Int!
+    "One automated reply per person in this many hours (0-168); 0 answers every comment."
+    reply_person_gap_hours: Int!
+    "A comment with one of these words or phrases is left to a person, up to 40."
+    hold_words: [String!]!
+    stats: SocialCommentAutomationStats!
+  }
+
+  input SocialCommentSettingsInput {
+    enabled: Boolean!
+    account_ids: [ID!]!
+    max_age_hours: Int!
+    positive_action: SocialCommentAction!
+    neutral_action: SocialCommentAction!
+    negative_action: SocialCommentAction!
+    flagged_action: SocialCommentAction!
+    delete_categories: [SocialCommentCategory!]!
+    delete_min_severity: SocialSeverity!
+    delete_requires_approval: Boolean!
+    delete_daily_cap: Int!
+    reply_requires_approval: Boolean!
+    reply_source: SocialCommentReplySource!
+    positive_templates: [String!]!
+    neutral_templates: [String!]!
+    negative_templates: [String!]!
+    reply_delay_minutes: Int!
+    reply_daily_cap: Int!
+    reply_person_gap_hours: Int!
+    hold_words: [String!]!
   }
 
   type SocialInboxSummary {
@@ -244,9 +405,16 @@ export const socialInboxTypeDefs = gql`
     status: SocialInboxStatus!
     ai_sentiment: SocialSentiment
     ai_severity: SocialSeverity
+    "Why the AI flagged it; empty when it did not."
+    ai_reason: String!
     assigned_name: String
     at: String
     unread_count: Int!
+    "When a comment was taken down; null for one that is up, and for a DM."
+    removed_at: String
+    removed_how: SocialCommentRemoval
+    "What the comment automation did with it; null for a DM."
+    automation: SocialCommentAutomation
   }
 
   type SocialInboxItemTablePage {
@@ -264,6 +432,12 @@ export const socialInboxTypeDefs = gql`
   }
 
   extend type SocialAccount {
+    "The permission this connection lacks to answer a comment; null when it has it."
+    comment_reply_missing_permission: String
+    "The permission this connection lacks to take a comment down; null when it has it."
+    comment_removal_missing_permission: String
+    "What taking a comment down does on this account's network."
+    comment_removal: SocialCommentRemoval!
     "The messaging permission this connection lacks (Instagram and Facebook); null when it has it or the network has no DMs here."
     messaging_missing_permission: String
     "Why the last DM read failed; empty when it did not."
@@ -382,9 +556,11 @@ export const socialInboxTypeDefs = gql`
   input SendNewSocialMessageInput {
     "The connected Instagram or Facebook account it goes out from."
     account_id: ID!
-    "The person's Instagram-scoped or Page-scoped ID (digits), or the @username of someone already in the Inbox."
+    "The person's Instagram-scoped or Page-scoped ID (digits), or their @username: on Instagram anyone who wrote to the account, elsewhere someone already in the Inbox."
     recipient: String!
     text: String!
+    "Text with something left to fill in ([event date], {name}, ____) is refused; true sends it as written."
+    allow_placeholders: Boolean
   }
 
   input SocialAutoReplyRuleInput {
@@ -404,6 +580,8 @@ export const socialInboxTypeDefs = gql`
     socialInboxItemsTable(query: TableQueryInput, view: SocialInboxView): SocialInboxItemTablePage!
     socialInboxSummary: SocialInboxSummary!
     socialReplyCapabilities: [SocialReplyCapability!]!
+    "What the comment automation does, and what it did in the last 7 days."
+    socialCommentSettings: SocialCommentSettings!
     "Every DM conversation from every connected account, latest first; view pins a summary card's slice."
     socialConversationsTable(query: TableQueryInput, view: SocialInboxView): SocialConversationTablePage!
     socialConversation(id: ID!): SocialConversationThread!
@@ -428,14 +606,18 @@ export const socialInboxTypeDefs = gql`
     setSocialCommentStatus(id: ID!, status: SocialInboxStatus!): SocialComment!
     "Ask Claude for a draft reply. Nothing is sent: the person edits it and presses Send."
     suggestSocialReply(id: ID!): SocialReplySuggestion!
-    "Answer the comment on its network. Refused with NOT_CONFIGURED, naming the permission, where the connection cannot reply."
-    replyToSocialComment(id: ID!, text: String!): SocialComment!
-    "Send a direct message. Refused with WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission or a linked Page."
-    sendSocialMessage(id: ID!, text: String!): SocialConversationThread!
-    "Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote, WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into."
+    "Answer the comment on its network. Refused with NOT_CONFIGURED, naming the permission, where the connection cannot reply, and with BAD_USER_INPUT, reason PLACEHOLDERS, while text has something left to fill in; allow_placeholders sends it as written."
+    replyToSocialComment(id: ID!, text: String!, allow_placeholders: Boolean): SocialComment!
+    "Take the comment down on its network: deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X, rejected on YouTube. It cannot be undone from here; our copy stays as the record. Refused with NOT_CONFIGURED, naming the permission, where the connection cannot, and CONFLICT when it is already down."
+    deleteSocialComment(id: ID!): SocialComment!
+    "Change what the comment automation does. Refused with BAD_USER_INPUT for a number outside its bounds, an account that is not connected, no reason to take comments down, or no saved reply where one is needed."
+    updateSocialCommentSettings(input: SocialCommentSettingsInput!): SocialCommentSettings!
+    "Send a direct message. Refused with WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission or a linked Page, BAD_USER_INPUT (reason PLACEHOLDERS) while text has something left to fill in; allow_placeholders sends it as written."
+    sendSocialMessage(id: ID!, text: String!, allow_placeholders: Boolean): SocialConversationThread!
+    "Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote (extensions.profile_url is then their own page, to write to them there by hand, when they were named by an Instagram or X username), WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into."
     sendNewSocialMessage(input: SendNewSocialMessageInput!): SocialConversationThread!
-    "Ask the AI for a draft direct message. Nothing is sent: the person edits it and presses Send."
-    suggestSocialMessage(id: ID!): SocialReplySuggestion!
+    "Ask the AI for a draft direct message, by the chat history or by a prompt, in a language you pick or the person's own (the default). Nothing is sent: the person edits it and presses Send."
+    suggestSocialMessage(id: ID!, options: SocialReplyOptionsInput): SocialReplySuggestion!
     assignSocialConversation(id: ID!, user_id: ID): SocialConversationThread!
     setSocialConversationStatus(id: ID!, status: SocialInboxStatus!): SocialConversationThread!
     markSocialConversationRead(id: ID!): SocialConversationThread!

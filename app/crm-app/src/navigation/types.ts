@@ -2,6 +2,7 @@ import type { NavigatorScreenParams } from '@react-navigation/native';
 
 import type { ManagedOptionGroup } from '@/features/data/useManagedOptions';
 import type { EmailSettingsTab } from '@/screens/email-templates/routes';
+import type { ProfileTab } from '@/features/profile/profile.types';
 import type { EditableService } from '@/features/services-offered/serviceOffered';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { UserLeadsTab } from '@/features/wa-leads/tabs';
@@ -19,7 +20,8 @@ export type TabParamList = {
 
 export type AppStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
-  LeadDetail: { kind: LeadKind; id: string };
+  /** A lead, on one of its tabs when the link names one (its key in leadTabs). */
+  LeadDetail: { kind: LeadKind; id: string; tab?: string };
   /** One kind's full listing (the portal's Venue / Host / … Leads page). */
   LeadList: { kind: LeadKind };
   /** No id = a new lead of this kind. */
@@ -34,6 +36,12 @@ export type AppStackParamList = {
   Call: { kind: LeadKind; id: string; to: string; leadName: string; contactName?: string };
   /** The app's own settings (calls, caller ID, permissions, sync), opened from More. */
   Settings: undefined;
+  /** The signed-in person's account, opened from More's card: the portal's Profile page, on one of its tabs. */
+  Profile: { tab?: ProfileTab } | undefined;
+  /** The portal's Agent, and its Ask Bot: the bots, and a chat with one. */
+  Agent: undefined;
+  AskBots: undefined;
+  AskBot: { bot: string };
   /** The CRM call line's Twilio settings (SUPER_ADMIN / TECH_MANAGER, after the emailed-code unlock). */
   TwilioSetup: undefined;
   /** The portal's Dashboard: KPIs and charts for venue and host leads. */
@@ -44,18 +52,23 @@ export type AppStackParamList = {
   UserLeadEditor: { id?: string };
   /** A bulk send being written to the picked leads, and one bulk send. */
   WaBulkSend: { selection: WaSelectionInput; count: number };
-  WaBroadcast: { id: string };
+  /** `created` says how it was just made, for the screen to confirm. */
+  WaBroadcast: { id: string; created?: 'started' | 'drafted' };
   /** WhatsApp: sending limits and the gateway log. */
   WaSafety: undefined;
   WaLogs: undefined;
   /** CRM › Tools › Email Verifier. */
   EmailVerifier: undefined;
+  /** More › AI usage: the person's own AI limit and what they used. */
+  AiUsage: undefined;
+  /** The portal header's background tasks: bulk deletes, re-scores, bulk checks. */
+  BackgroundJobs: undefined;
   /** CRM › Tools › Move leads. */
   MoveLeads: undefined;
   /** CRM › Leads › Quality Analytics. */
   QualityAnalytics: undefined;
   /** CRM › Leads › Lead Research, one candidate, and Discover leads. */
-  LeadResearch: undefined;
+  LeadResearch: { startedLabel?: string } | undefined;
   Candidate: { id: string };
   LeadDiscovery: undefined;
   /** CRM › AI Call Prompts › Static Content, and adding or editing one prompt. */

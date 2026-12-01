@@ -11,6 +11,9 @@ import { Schema, model, type InferSchemaType } from 'mongoose';
 export const AUTO_REPLY_KINDS = ['KEYWORD', 'FAQ', 'WELCOME', 'COMMENT_TO_DM'] as const;
 export type AutoReplyKind = (typeof AUTO_REPLY_KINDS)[number];
 
+/** What made an auto-reply: a rule of one of the kinds above, or the AI answering a chat by itself (social.aiReply.ts). */
+export const AUTO_REPLY_SOURCES = [...AUTO_REPLY_KINDS, 'AI_CHAT'] as const;
+
 /** Which kinds answer a DM, in the order they are tried; COMMENT_TO_DM answers comments only. */
 export const DM_RULE_ORDER: readonly AutoReplyKind[] = ['KEYWORD', 'FAQ', 'WELCOME'];
 
@@ -42,7 +45,7 @@ export type AutoReplyStatus = (typeof AUTO_REPLY_STATUSES)[number];
 export const CAPPED_STATUSES: readonly AutoReplyStatus[] = ['AWAITING_APPROVAL', 'SENT'];
 
 /**
- * One auto-reply a rule made. `trigger_key` (account + the inbound message's
+ * One auto-reply a rule (or the AI, in a chat it answers) made. `trigger_key` (account + the inbound message's
  * or comment's id) is unique, so the same event arriving twice — a webhook
  * retry, the webhook and the sync — is answered once.
  */
@@ -51,7 +54,7 @@ const replySchema = new Schema(
     trigger_key: { type: String, required: true, unique: true },
     rule_id: { type: String, required: true, index: true },
     rule_name: { type: String, default: '' },
-    kind: { type: String, enum: AUTO_REPLY_KINDS, required: true },
+    kind: { type: String, enum: AUTO_REPLY_SOURCES, required: true },
     account_id: { type: String, required: true },
     /** The conversation a DM reply goes to, or '' for a comment's private reply. */
     conversation_id: { type: String, default: '' },
@@ -65,6 +68,7 @@ const replySchema = new Schema(
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 replySchema.index({ account_id: 1, created_at: -1 });
+replySchema.index({ conversation_id: 1, created_at: -1 });
 
 export type SocialAutoReplyDoc = InferSchemaType<typeof replySchema> & { _id: unknown; created_at?: Date };
 export const SocialAutoReplyModel = model('SocialAutoReply', replySchema, 'social_auto_replies');

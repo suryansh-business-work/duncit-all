@@ -13,7 +13,7 @@ import { requireRole, assertScope, readScope, hasRole } from '@middleware/rbac';
 import { loadUserDataIssues, type ContactRow } from './user.data-issues';
 import { loadLastActiveOn } from './user.last-active';
 import { loadUserActivity } from './user.activity';
-import { ROLE_ASSIGNERS } from './user.constants';
+import { ROLE_ASSIGNERS, USER_DIRECTORY_ROLES } from './user.constants';
 import { assertMayEditFields, assertMayManage } from './user.edit-guard';
 
 /**
@@ -33,9 +33,7 @@ function assertMayAssignRoles(actor: AuthUser, requested: readonly string[] | un
 
 const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'SUPPORT_USER'];
 const MUTATING_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN'];
-// The user directory is also read by the Marketing portal to target
-// per-user push notifications (read-only — no other user ops are granted).
-const DIRECTORY_ROLES = [...ADMIN_ROLES, 'MARKETING_MANAGER'];
+const DIRECTORY_ROLES = USER_DIRECTORY_ROLES;
 // Onboarding managers browse the partner directory to see Club Admins onboarded
 // via the approval flow (Club Admin has no drafted entity of its own).
 const PARTNERS_TABLE_ROLES = [...DIRECTORY_ROLES, 'ONBOARDING_MANAGER'];

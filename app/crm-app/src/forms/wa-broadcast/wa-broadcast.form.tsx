@@ -11,6 +11,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { WaAiWriteSheet } from '@/screens/wa/WaAiWriteSheet';
 import { WaMediaField } from '@/screens/wa/WaMediaField';
 import { formResolver } from '@/utils/form-resolver';
+import { MessageBox, useMessageCursor } from './MessageBox';
 import {
   makeWaBroadcastSchema,
   WA_FORM_LIMITS,
@@ -44,11 +45,10 @@ export function WaBroadcastForm({ form }: Readonly<{ form: Form }>) {
   const max = kind === 'TEXT' ? WA_FORM_LIMITS.text : WA_FORM_LIMITS.caption;
   const shouldValidate = formState.isSubmitted;
 
+  const cursor = useMessageCursor();
   const setText = (next: string) => setValue('text', next, { shouldDirty: true, shouldValidate });
-  const insert = (token: string) => {
-    const now = getValues('text');
-    setText(now && !now.endsWith(' ') ? `${now} ${token}` : `${now}${token}`);
-  };
+  /** Puts a placeholder where the cursor is, replacing what is selected. */
+  const insert = (token: string) => setText(cursor.insert(getValues('text'), token));
   const setMedia = (next: WaMediaValue) => {
     setValue('kind', next.kind);
     setValue('file_name', next.file_name);
@@ -65,12 +65,11 @@ export function WaBroadcastForm({ form }: Readonly<{ form: Form }>) {
         hint={t('crmWaLeads.send.nameHint')}
         testID="wa-broadcast-name"
       />
-      <TextField
+      <MessageBox
         control={control}
-        name="text"
+        cursor={cursor}
         label={kind === 'TEXT' ? t('crmWaLeads.send.message') : t('crmWaLeads.send.caption')}
         hint={t('crmWaLeads.send.count', { vars: { used: text.length, max } })}
-        multiline
         testID="wa-broadcast-text"
       />
       <YStack gap="$2">
@@ -108,6 +107,7 @@ export function WaBroadcastForm({ form }: Readonly<{ form: Form }>) {
         open={writing}
         onClose={() => setWriting(false)}
         onUse={(written) => {
+          cursor.forget();
           setText(written);
           setWriting(false);
         }}

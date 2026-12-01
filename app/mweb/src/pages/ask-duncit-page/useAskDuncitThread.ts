@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApolloClient } from '@apollo/client/react';
 import {
+  ASK_DUNCIT_RESYNC_MS,
   applyActionEvent,
   applyDelta,
   applyFailure,
@@ -75,6 +76,16 @@ export function useAskDuncitThread(conversationId: string | null) {
       logs.mWeb.warn('ask-duncit', 'resync', { error });
     }
   }, [client]);
+
+  // A frame lost on the way must not leave an answer "typing" for ever.
+  const { streamingId } = thread;
+  useEffect(() => {
+    if (!streamingId) return undefined;
+    const timer = setInterval(() => {
+      resync().catch(() => undefined);
+    }, ASK_DUNCIT_RESYNC_MS);
+    return () => clearInterval(timer);
+  }, [streamingId, resync]);
 
   useAskDuncitSocket({
     onDelta: (e) => setThread((prev) => applyDelta(prev, e)),

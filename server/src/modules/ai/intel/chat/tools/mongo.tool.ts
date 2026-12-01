@@ -3,7 +3,9 @@ import { writeAudit } from '../../audit/intelAudit.service';
 import { propose } from '../../approvals/intelApproval.service';
 import { connectorEntry } from '../../connectors/intel.connectorEntry';
 import type { IIntelConnector } from '../../connectors/intelConnector.model';
-import { canRead, canWrite, databaseName, permittedCollections, previewWrite, readQuery, type ReadRequest } from '../../connectors/mongo/mongo.connector';
+import { canRead, canWrite, databaseName, previewWrite, readQuery, type ReadRequest } from '../../connectors/mongo/mongo.connector';
+import { readableCollections } from '../../connectors/mongo/mongo.info';
+import { chosenCollections, collectionMode, NO_COLLECTIONS, noCollections } from '../../connectors/mongo/mongo.permissions';
 import { WRITE_OPERATIONS, type WriteOperation } from '../../connectors/mongo/mongo.safety';
 import { INTEL_LIMITS } from '../../intel.constants';
 import type { TurnContext } from '../intel.context';
@@ -29,7 +31,7 @@ export const mongoQueryTool: IntelTool = {
     type: 'function',
     function: {
       name: 'mongo_query',
-      description: 'Read live data from a permitted MongoDB collection. Use list_connectors first for connector ids and permitted collections. Filters and pipelines use MongoDB Extended JSON ({"$oid": "..."}, {"$date": "..."}). At most 50 rows.',
+      description: 'Read live data from a permitted MongoDB collection. Use list_connectors first for connector ids and mongo_collections for the collections you may read. Filters and pipelines use MongoDB Extended JSON ({"$oid": "..."}, {"$date": "..."}). At most 50 rows.',
       parameters: {
         type: 'object',
         properties: {
@@ -122,6 +124,49 @@ export const mongoWriteTool: IntelTool = {
   },
 };
 
+/** mongo_collections — which collections exist and how many documents each holds, so "how many" is answered from the database itself. */
+export const mongoCollectionsTool: IntelTool = {
+  def: {
+    type: 'function',
+    function: {
+      name: 'mongo_collections',
+      description: 'List the MongoDB collections you may read on one connection, each with its number of documents, and the totals of the whole database (collections, documents, size). Use it to find the right collection before mongo_query, and to answer how many documents or collections there are. Use list_connectors first for connector ids.',
+      parameters: {
+        type: 'object',
+        properties: {
+          connector_id: { type: 'string' },
+          search: { type: 'string', description: 'Only collections whose name contains this.' },
+        },
+        required: ['connector_id'],
+      },
+    },
+  },
+  available: (ctx) => ctx.connectors.some((c) => c.kind === 'MONGODB' && canRead(c)),
+  async run(ctx, args): Promise<ToolOutcome> {
+    const connector = connectorFor(ctx, args.connector_id);
+    if (!connector || !canRead(connector)) return notAllowed('mongo_collections');
+    const entry = await connectorEntry(connector);
+    if (!entry) return failed('mongo_collections', connector.name, MISSING_CREDENTIALS);
+    const title = `${connector.name} · collections (${connector.environment.toLowerCase()})`;
+    try {
+      const out = await readableCollections(connector, entry, str(args.search, 120));
+      await writeAudit({ type: 'TOOL', action: 'mongo.collections', userId: ctx.actor.user.id, level: ctx.actor.level, environment: connector.environment, target: title });
+      const note = noCollections(connector) ? { note: NO_COLLECTIONS } : {};
+      const body = JSON.stringify({ ...out, ...note }).slice(0, INTEL_LIMITS.toolResultChars);
+      return { content: fenceUntrusted(`mongodb:${connector.name}`, body), call: { name: 'mongo_collections', title, status: 'OK', summary: `${Object.keys(out.documents_by_collection).length} collection(s)` } };
+    } catch (error) {
+      return failed('mongo_collections', title, error instanceof Error ? error.message : 'The collections could not be listed');
+    }
+  },
+};
+
+/** What list_connectors says about a database's collections: the chosen ones, or how to find them. */
+function collectionsOf(c: IIntelConnector): Record<string, unknown> {
+  if (noCollections(c)) return { collections: [], note: NO_COLLECTIONS };
+  if (collectionMode(c) === 'CUSTOM') return { collections: chosenCollections(c) };
+  return { collections: 'Every collection except protected ones. Call mongo_collections for their names and document counts.' };
+}
+
 /** list_connectors — what this conversation can reach, so the model never guesses ids. */
 export const listConnectorsTool: IntelTool = {
   def: {
@@ -135,7 +180,7 @@ export const listConnectorsTool: IntelTool = {
       kind: c.kind,
       name: c.name,
       environment: c.environment,
-      ...(c.kind === 'MONGODB' ? { access: c.config.access_mode, collections: permittedCollections(c) } : {}),
+      ...(c.kind === 'MONGODB' ? { access: c.config.access_mode, ...collectionsOf(c) } : {}),
       ...(c.kind === 'MCP' ? { tools: c.tools.length } : {}),
     }));
     return { content: JSON.stringify({ connectors: rows }), call: { name: 'list_connectors', title: 'Connectors', status: 'OK', summary: `${rows.length} connector(s)` } };

@@ -7,6 +7,7 @@
 import {
   emptyThread,
   prependOlder,
+  streamingIdOf,
   voiceErrorKey,
   type AskDuncitMessageView,
   type AskDuncitThreadState,
@@ -50,7 +51,7 @@ export function openAskDuncitThread(
   io.setLoadError(false);
   fetchPage(conversationId)
     .then((page) => {
-      if (!cancelled) io.setThread({ ...emptyThread(conversationId), messages: page.items, hasMore: page.hasMore });
+      if (!cancelled) io.setThread({ ...emptyThread(conversationId), messages: page.items, hasMore: page.hasMore, streamingId: streamingIdOf(page.items) });
     })
     .catch((error: unknown) => {
       io.onError(error);

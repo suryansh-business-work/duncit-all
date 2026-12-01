@@ -9,9 +9,9 @@ import {
 } from '@duncit/utils';
 
 /**
- * A venue's or a host's venue-offer pricing switches inside the Venues and
- * Hosts console editors — the form ↔ API mapping is @duncit/utils'; this only
- * adds what one big record form needs on top of it.
+ * A venue's or a host's venue-offer pricing switches in the Venues and Hosts
+ * consoles — the form ↔ API mapping is @duncit/utils'; this only adds what the
+ * record form and the record page's own card need on top of it.
  */
 
 /**
@@ -36,13 +36,18 @@ export const pricingInclusionValues = (
  * server leaves an omitted switch as it is), so a switch somebody else changed
  * in the meantime is not overwritten by a save that never touched it.
  */
-export function pricingInclusionChanges(
-  values: Readonly<PricingInclusionFormValues>,
+export function movedPricingInclusion(
+  next: Readonly<VenuePricingInclusion>,
   stored: Partial<VenuePricingInclusion> | null | undefined,
-  level: PricingInclusionLevel,
 ): Partial<VenuePricingInclusion> | null {
-  const next = pricingInclusionInput(values, level);
   const moved = PRICING_INCLUSION_SWITCHES.filter((sw) => next[sw.key] !== (stored?.[sw.key] ?? null));
   if (moved.length === 0) return null;
   return Object.fromEntries(moved.map((sw) => [sw.key, next[sw.key]]));
 }
+
+/** `movedPricingInclusion` for a record form that holds the switches as form values. */
+export const pricingInclusionChanges = (
+  values: Readonly<PricingInclusionFormValues>,
+  stored: Partial<VenuePricingInclusion> | null | undefined,
+  level: PricingInclusionLevel,
+): Partial<VenuePricingInclusion> | null => movedPricingInclusion(pricingInclusionInput(values, level), stored);

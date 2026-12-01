@@ -1085,17 +1085,48 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Tech: Google Analytics',
+    name: 'Analytics: Google Analytics',
     description:
-      'The GA4 tag each Duncit website loads, one per website, at /google-analytics.',
+      'Analytics > Google Analytics: each website’s traffic at /google-analytics, and the GA4 tag each Duncit website loads, one per website, at /google-analytics/tags. Roles: SUPER_ADMIN, ANALYTICS_MANAGER, TECH_MANAGER.',
     sub_flows: [
+      {
+        name: 'Read a website’s insights',
+        description:
+          'entityAnalytics(entity: GOOGLE_ANALYTICS, site) reads the website’s own GA4 property live; googleAnalyticsConnection says what is left to set up.',
+        steps: [
+          [
+            'Open /google-analytics with no service account key saved',
+            '"Google Analytics is not connected" with the three setup steps and "Open Environment Variables"; no numbers',
+          ],
+          [
+            'Save the key in Tech > Environment Variables > Google Analytics and click "Test connection"',
+            '"Connected to Google Analytics as <email>" and one line per website it can read',
+          ],
+          [
+            'Open /google-analytics again',
+            'The main website’s tiles (On the website now, Active users, Sessions, Page views…), trends, splits and Top pages',
+          ],
+          [
+            'Pick another website',
+            'The URL carries ?site=; its own numbers load, never the last website’s',
+          ],
+          [
+            'Pick a website with no tag',
+            '"<website> has no tag yet" with "Open website tags"',
+          ],
+          [
+            'Remove the service account from that website’s property and open it',
+            'Error naming the service account and "add it as a Viewer"',
+          ],
+        ],
+      },
       {
         name: 'Save and delete a GA site per website',
         description:
           'saveGoogleAnalyticsSite stores the measurement id per website, the public googleAnalyticsTag query feeds the site within a minute, and deleteGoogleAnalyticsSite removes it.',
         steps: [
           [
-            'Open /google-analytics',
+            'Open /google-analytics/tags',
             'Rows per website such as "Main website — duncit.com" with status Live / Off / Not set',
           ],
           [
@@ -1114,14 +1145,22 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'Click "Remove tag" and confirm',
             'Confirm "Remove the tag <id> from <website>?…"; toast "Deleted"; status Not set',
           ],
+          [
+            'Click a website’s row, then "View insights" on another',
+            'Each opens /google-analytics with that website chosen',
+          ],
+          [
+            'Open Tech at /google-analytics',
+            '"Google Analytics moved to the Analytics portal" with a link that opens the new page',
+          ],
         ],
       },
     ],
   },
   {
-    name: 'Tech: MSG91 OTP',
+    name: 'Communications: MSG91 OTP',
     description:
-      'MSG91 OTP Logs, Analytics and Settings (/msg91-otp/*), also mounted in Communications. Reads allow SUPER_ADMIN, COMMUNICATIONS_MANAGER, TECH_MANAGER; logs add LOGS_MANAGER.',
+      'Communications > MSG91 OTP Logs: Logs, Analytics and MSG91 Settings (/msg91-otp/*). Tech’s old addresses say it moved. Reads allow SUPER_ADMIN, COMMUNICATIONS_MANAGER, TECH_MANAGER; logs add LOGS_MANAGER.',
     sub_flows: [
       {
         name: 'Configure MSG91 OTP and read logs and analytics',
@@ -1899,7 +1938,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Inbox',
     description:
-      'marketing /dms/comments (old /social/inbox redirects) over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; Facebook and Instagram-through-a-Page-token are refused NOT_CONFIGURED naming the permission). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.inbox.resolver.ts).',
+      'marketing /dms/comments (old /social/inbox redirects) over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; an account without the permission is refused NOT_CONFIGURED naming it), deleteSocialComment (deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X, rejected on YouTube; our copy stays with removed_at) and the automation (socialCommentSettings, updateSocialCommentSettings, social.comment.automation.ts every minute). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; deleting is not for an editor, and changing the automation is SUPER_ADMIN and MARKETING_MANAGER (social.inbox.resolver.ts).',
     sub_flows: [
       {
         name: 'Triage, assign and answer a comment',
@@ -1912,9 +1951,24 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Press "Suggest reply"', 'Toast "Draft ready. Edit it, then press Send."; the Reply box holds the draft; Activity shows an Inbox reply run "Suggest a reply to …"'],
           ['Press Send with an empty box', '"Write the reply first." under the box; nothing is sent'],
           ['Edit the draft and press Send on an Instagram, Threads, YouTube, LinkedIn or X comment', 'Toast "Reply sent."; the reply appears under Replies; the status chip reads Replied; Activity shows "Reply to <author> on <network>" with one step'],
-          ['Open a Facebook comment', 'Send is disabled and its info tip says replying needs the pages_manage_engagement permission, which this integration does not have yet'],
+          ['Open a comment of a Facebook Page connected without pages_manage_engagement', 'Send is disabled and its info tip says replying needs the pages_manage_engagement permission; Delete is disabled and says the same'],
           ['Press "Mark spam", then "Reopen"', 'Toast "Status saved." each time; the comment leaves the open views and comes back'],
           ['As a CLUB_ADMIN call socialInboxTable', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+      {
+        name: 'Delete a comment, and let the automation answer and delete',
+        description:
+          'A manager takes a comment down from its drawer or its row; Settings on the Comments page says what happens to each sentiment, and the table shows the sentiment and what the automation did.',
+        steps: [
+          ['As a MARKETING_MANAGER open an Instagram comment and press Delete, then Delete again in the question', 'Toast "Comment deleted."; the drawer says Deleted with your name and the time; the comment is gone on Instagram; Activity shows "Delete the comment by <author> on INSTAGRAM"'],
+          ['Open the deleted comment again', 'The reply box, the assignee and Delete are gone; the words are still there'],
+          ['As a MARKETING_EDITOR open a comment', 'There is no Delete button; calling deleteSocialComment answers FORBIDDEN'],
+          ['Press Settings on the Comments page', 'A dialog with the master switch off, an action for each sentiment, the reasons to delete, the reply source, the limits and the last 7 days'],
+          ['Set reply source to Saved replies with no saved reply for Positive and press Save', 'The field asks for at least one saved reply; nothing is saved'],
+          ['Switch the automation on with approvals on, save, and have somebody write "Loved the pod!" under a post', 'Within two minutes the row reads Positive and "Waiting for approval"; Approvals lists "Auto-reply to <author> on INSTAGRAM waiting for approval" with the words; approving posts them and the row reads "Auto-replied"'],
+          ['Switch Wait for approval off for deletes and have somebody write a spam comment', 'The row reads Negative and "Auto-deleted"; the comment is gone on the network'],
+          ['Have somebody write "I want a refund"', 'The row reads "Left for a person" with the reason that it holds a word kept for a person; nothing is sent or deleted'],
         ],
       },
     ],
@@ -1922,7 +1976,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Direct Messages',
     description:
-      'marketing /dms lists every network (socialChatChannels): supported by its API or not, connected or not, and what a chat there can carry. /dms/instagram, /dms/facebook and /dms/x open that network’s chats only when it is enabled (a connected account with the messaging permission). sendSocialChatMessage sends words, a file or a place and turns links into tracked duncit.com links; socialChatLinkInsights reads who opened them; deleteSocialMessage works on X only; scoreSocialConversation, createSocialChatSummary and exportSocialChats (managers). The Chats tab on a CRM lead, a WhatsApp lead and a user reads socialChatHistory. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.chat.resolver.ts); lead tabs CRM_RW, the user tab the roles of the user page in their own city or zone.',
+      'marketing /dms lists every network (socialChatChannels): supported by its API or not, connected or not, and what a chat there can carry. /dms/instagram, /dms/facebook and /dms/x open that network’s chats only when it is enabled (a connected account with the messaging permission). sendSocialChatMessage sends words, a file or a place and turns links into tracked duncit.com links; socialChatLinkInsights reads how often they were opened and socialChatLinkClicks who, when and how many times; deleteSocialMessage works on X only; scoreSocialConversation, createSocialChatSummary and exportSocialChats (managers). Each person picks their own chat theme (saveChatTheme, shared with Duncit Intel). The details beside a chat are accordions: sentiment (analyseSocialConversation), lead and mapping (socialChatLeadOptions, mapSocialConversation, unmapSocialConversation), assignee, window, AI auto-reply, tracked links, images and files, AI reviews; refreshSocialParticipant reads the photo again. setSocialAutoReply lets the AI answer a chat by itself from public facts, and /dms/automation (socialDmAutomation, updateSocialDmAutomation) says when and how. The Chats tab on a CRM lead, a WhatsApp lead and a user reads socialChatHistory. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.chat.resolver.ts); mapping, switching the AI on and Automation SUPER_ADMIN and MARKETING_MANAGER; lead tabs CRM_RW, the user tab the roles of the user page in their own city or zone.',
     sub_flows: [
       {
         name: 'Chat with a person on a connected network',
@@ -1938,6 +1992,24 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Open a chat whose person last wrote three days ago', 'The messages are slightly faded and the composer is replaced by why the window is closed and when they last wrote'],
           ['On X, right-click a sent message and press Delete', 'Asks first; the bubble then reads Message deleted'],
           ['As a CLUB_ADMIN call socialChatChannels', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+      {
+        name: 'Followers: the lists, one message, several, and the logs',
+        description:
+          'Direct Messages › Followers lists who follows each account, filtered by network. X and YouTube hand their list out, Instagram answers about people who wrote, the rest are added from a file. A message goes only where the network allows it; every message and every list update is logged.',
+        steps: [
+          ['Open /dms/followers with Instagram, X and LinkedIn connected', 'A card an account with the network’s own count beside how many are listed here; a chip a network with its count; LinkedIn says it gives no list and offers Add file only'],
+          ['Press the Instagram chip', 'The URL carries network=instagram and only Instagram followers are listed'],
+          ['Add followers_1.json of Instagram’s export with “This is every follower” on', 'Toast with how many are new; followers not in the file read Left; List updates has a row with the file’s name and yours'],
+          ['Add following.json by mistake', '“This is the list of accounts you follow. Choose a followers file.”; nothing is sent'],
+          ['Press Message on a follower who wrote today', 'The message goes out, the row reads Last messaged today, the chat shows it and Message log says Sent by you'],
+          ['Press Message on a follower who never wrote', 'The dialog says why it goes by hand, with Copy message and Open profile; “I sent it” records it in the log as By hand and sends nothing'],
+          ['Mark a follower Do not message', 'Message is off on the row and says Marked Do not message'],
+          ['As a MARKETING_MANAGER tick three, two of whom never wrote, and press Message chosen', 'The dialog says it goes to 1 and leaves out 2 with the reason; Message log shows one Waiting row, then Sent after the gap set in Settings'],
+          ['Press Stop this send on a Waiting row', 'Asks first; what has not gone reads Stopped, what went stays Sent'],
+          ['As a MARKETING_EDITOR open Settings and the cards', 'Settings are read-only; there is no Update list, Add file or Message chosen; readSocialFollowers answers FORBIDDEN'],
+          ['As a CLUB_ADMIN call socialFollowersTable', 'FORBIDDEN "Access Denied"'],
         ],
       },
       {
@@ -2135,6 +2207,52 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Marketing: Competitors',
+    description:
+      'marketing /competitors, /competitors/all, /competitors/all/:competitorId, /competitors/analysis, /competitors/suggestions and /competitors/settings: each Duncit business has its own accounts, competitors, weights and scores. Public accounts are read on a schedule (official APIs and public pages only), scored by rule, compared by the AI with evidence links, and turned into suggestions. SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER and MARKETING_EDITOR read and track; businesses, settings, deletes, comparisons and internet searches are not for MARKETING_EDITOR (competitor.resolver.ts).',
+    sub_flows: [
+      {
+        name: 'Track a competitor',
+        description: 'createCompetitor reads every link before anything is saved, then reads the accounts at once as a COMPETITOR run on Activity.',
+        steps: [
+          ['Open /competitors/all and press Add competitor, with a name, a business and three links, one to a line', 'A toast says it was added and its accounts are being read; the row appears with 3 accounts, and Activity has "Read <name>" with a step for each account'],
+          ['Add it again with the same name', '"There is already a competitor with this name." (CONFLICT)'],
+          ['Add one with the link javascript:alert(1)', '"That is not a link Duncit can read…" and nothing is saved'],
+          ['Open it and remove an account marked Found on its site, then press Read now', 'The account is gone and the read does not add it again'],
+          ['Add a WhatsApp group on Accounts and links', 'Only groups a linked number is in are offered; its messages appear under Posts and pages with no sender, number or email'],
+        ],
+      },
+      {
+        name: 'Scores for each business',
+        description: 'competitorDashboard and competitorComparison work the scores out by rule; what nobody publishes is null.',
+        steps: [
+          ['Open /competitors with two businesses', 'Your score in every business lists both, each with your score, the average and the best competitor; choosing one puts business=<id> in the address'],
+          ['Look at a competitor whose rating nobody published', 'Reputation says Not measured, its other dimensions carry the score, and Measured is below 100%'],
+          ['Set the Reach weight of one business to 100 and the rest to 0 in /competitors/settings', 'Its ranking follows reach alone; the other business keeps its own'],
+        ],
+      },
+      {
+        name: 'Compare and act',
+        description: 'runCompetitorAnalysis asks the AI for a comparison and then suggestions; one the team already has is counted again.',
+        steps: [
+          ['Press Compare now as a manager', 'The page says a comparison is running and shows it when it is ready, each point with links to the posts it rests on'],
+          ['Press Compare now again while it runs', '"This business is being compared already." (CONFLICT)'],
+          ['Open a suggestion, set an owner, a due date and In progress, and save', 'The row shows them; ticking three rows and pressing Done moves all three'],
+          ['Open /competitors/analysis as a MARKETING_EDITOR', 'There is no Compare now; calling runCompetitorAnalysis answers access denied'],
+        ],
+      },
+      {
+        name: 'Find competitors on the internet',
+        description: 'startCompetitorSearch plans searches, asks Google through Serper and keeps real competitors as candidates.',
+        steps: [
+          ['Search for "pet cafes in Lucknow" under Found online', 'The search shows Searching, then how many were found and how many are new; nobody is tracked yet'],
+          ['Press Add on one and Dismiss on another', 'The first is tracked with its accounts; the second is not offered by the next search'],
+          ['Search with no Serper key', '"Serper is not configured…" and no credits are spent'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Marketing: Analytics',
     description:
       'marketing /analytics/overview, /social, /content, /funnel and /automation: each page reads one window (7, 30 or 90 days or a custom From and To, in the admin zone, kept in the URL as from, to and platforms) from marketingAnalyticsOverview/Social/Content/Funnel/Automation. Read by SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR and MARKETING_READER (marketingAnalytics.resolver.ts).',
@@ -2205,6 +2323,38 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'Switch the calendar to Week, then Day, and press next',
             'Week shows the seven days of the current week and steps a week at a time; Day shows one day’s agenda with its "+" (none for a past day) and steps a day; Month is unchanged',
           ],
+        ],
+      },
+      {
+        name: 'Change several posts at once',
+        description:
+          'deleteSocialCalendarPosts, rescheduleSocialPosts, moveSocialPostsToDrafts and labelSocialPosts take up to 100 posts and answer for each on its own. Deleting from the networks, and moving a post already cleared to go out, are SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER (social.calendar.bulk.ts).',
+        steps: [
+          ['On /publish/calendar press Select posts, tick two drafts and a scheduled post', '"3 posts selected" with Check quality, Reschedule, Move to drafts, Labels and Delete; pressing a post ticks it instead of opening it'],
+          ['Press Select all shown', 'Every post on screen that can change is ticked, at most 100'],
+          ['Press Reschedule, choose By days or hours, 1 day and press Move', 'Toast "3 posts rescheduled"; each keeps its hour on the next day'],
+          ['Drag a scheduled post to another day', 'It moves there at the same hour; a day that has passed does not take it'],
+          ['Press Move to drafts with a scheduled post ticked', 'It is a draft with no date; an approval it waited on is CANCELLED in Activity'],
+          ['Press Delete and confirm with "Also delete from the social networks" off', 'Drafts and scheduled posts are gone; a sent post is removed from Duncit and stays on its network'],
+          ['Tick a sent post, press Delete, tick "Also delete from the social networks" and confirm', 'The post is taken down from each network and an OTHER run "Delete \"<text>\" from its networks" in Activity has one step per network; a network whose connection lacks the permission keeps its post, and the page names it with the reason'],
+          ['Call deleteSocialCalendarPosts with from_networks as a MARKETING_EDITOR', '"Only a manager can delete a post from its networks." (BAD_USER_INPUT)'],
+        ],
+      },
+      {
+        name: 'Check post quality and keep the calendar settings',
+        description:
+          'checkSocialPostsQuality scores a post on the parameters kept in socialCalendarSettings (the score is their average, out of 100); saveSocialCalendarSettings is SUPER_ADMIN, CITY_ADMIN and MARKETING_MANAGER.',
+        steps: [
+          ['Press Calendar settings beside the page title', 'A drawer with Post quality, Posting times, Labels, Hashtag groups and Weekly goals; the ready-made parameters not yet in the list are offered'],
+          ['Add a parameter, remove another, set Target score to 80 and press Save settings', 'Toast "Calendar settings saved"; scores made before show as out of date'],
+          ['Remove every parameter and press Save settings', 'Error "Keep at least one parameter."'],
+          ['Open a post menu, press Quality and then Check quality', 'The score out of 100, every parameter out of 10 with a reason and what to change, and a suggested text; the post shows its score on the calendar'],
+          ['Press Use this text', 'The composer opens on that post with the suggested text'],
+          ['Edit the post and save it', 'Its score turns hollow: "before the last change"'],
+          ['Open the Quality view', 'Average quality, posts checked, posts below the target, and the averages by parameter and by network for the period picked'],
+          ['In the composer press Check quality, then Use the next free posting time, then Add hashtags', 'The unsaved post is scored; the time is the next posting time nothing waits for; the group is put after the text'],
+          ['Pick a label under Label and "Needs work" under Quality', 'The calendar and every list show only those posts, and the address keeps the filters'],
+          ['Open Calendar settings as a MARKETING_EDITOR', 'Read-only, with "Only a marketing manager can change these settings."'],
         ],
       },
       {
@@ -4156,9 +4306,99 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
+    name: 'Marketing: Website Campaigns',
+    description:
+      'marketing /campaigns/website (tabs Overview, All Campaigns, Calendar, Placements, Templates, Analytics, Activity Logs) and its editor: campaigns on the four websites (MAIN, EARNWITH, ADS, PARTNERS). A campaign has a working copy and a live copy; its status is worked out from its state and the clock. Roles: MARKETING_EDITOR writes, MARKETING_MANAGER, CITY_ADMIN and SUPER_ADMIN publish, MARKETING_MANAGER and SUPER_ADMIN hold the emergency switch (wx.access.ts). The websites read GET /wx/config.',
+    sub_flows: [
+      {
+        name: 'Draft, preview and publish',
+        description: 'Saving never changes the website; publishing does, within a minute.',
+        steps: [
+          ['Create a campaign on the main website with an announcement bar and leave the heading empty', 'The draft is saved; Review lists "components[0].values.heading" as needed and Publish stays blocked'],
+          ['Type a heading in the editor', 'The preview frame shows the real home page with the bar, changing as you type; nothing is published'],
+          ['Switch the preview to phone, to the original website and back', 'The same page at phone width, without the bar, then with it'],
+          ['Publish', 'Status Active; duncit.com shows the bar above the header within a minute, with no jump in the page'],
+          ['Change the heading and save without publishing', 'The console says there are unpublished changes; duncit.com still shows the old heading'],
+          ['Pause', 'The bar leaves duncit.com within a minute and the page is as it was built'],
+        ],
+      },
+      {
+        name: 'Rules a component keeps',
+        description: 'Fields, places, devices and triggers come from the registry (wx.registry.campaign.ts).',
+        steps: [
+          ['Add an exit intent popup', 'Only Desktop is offered and the trigger is Exit intent'],
+          ['Turn the countdown of a bottom bar on and off', 'The countdown fields show and go'],
+          ['Point a button at https://example.com', 'Error: make a Duncit short link to it'],
+          ['Type <b>Hi</b> as a heading', 'Error "Plain text only: no HTML."'],
+        ],
+      },
+      {
+        name: 'Conflicts and priority',
+        description: 'One bar, one opening banner, one dialog at a time; campaigns before occasions, then the higher priority.',
+        steps: [
+          ['Publish a second announcement bar for the same website and dates', 'The conflict is listed with who wins and what would resolve it; it publishes only once accepted'],
+          ['Publish two full-screen takeovers with one priority', 'Refused: two takeovers with the same priority never run together'],
+          ['Close the winning bar on the website', 'It stays closed for its dismissal time and nothing takes its place on that page'],
+        ],
+      },
+      {
+        name: 'Lead form to the CRM',
+        description: 'submitWebsiteCampaignLead: captcha, consent, and duplicate detection across every lead kind.',
+        steps: [
+          ['Send the form without ticking the consent box', 'Error on the box; nothing is sent'],
+          ['Send a host form with a new phone number', 'A host lead appears in the CRM with source Website and a note naming the campaign and the website; the campaign counts one submission and one conversion'],
+          ['Send it again with a number the CRM has on another lead', 'No second lead: the enquiry is a note on the existing one and the row says Duplicate'],
+        ],
+      },
+      {
+        name: 'A/B test',
+        description: 'Up to four variants whose weights add up to 100.',
+        steps: [
+          ['Give two variants 50 and 40', 'Publish says the weights add up to 90'],
+          ['Make them 50 and 50 and publish', 'Each browser that allowed analytics keeps one variant; Analytics compares both'],
+          ['Pick variant B as the winner', 'Every visitor gets B at once'],
+        ],
+      },
+      {
+        name: 'Emergency switch and access',
+        description: 'Off takes every campaign off all four websites; nothing is unpublished.',
+        steps: [
+          ['Turn the switch off with a reason', 'All four websites show no campaign within a minute; Website Occasions keep showing; the log has the reason'],
+          ['Sign in as MARKETING_EDITOR', 'Drafts can be made and edited; Publish, Pause, Archive and the switch are not offered, and the API refuses them'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Marketing: Website Occasions',
+    description:
+      'marketing /occasions/website (tabs Overview, All Occasions, Occasion Calendar, Templates, Analytics, Activity Logs): festive looks for the four websites, separate from App Occasions. Every component is on or off by itself; a festival whose date moves is given its dates year by year.',
+    sub_flows: [
+      {
+        name: 'A festival from start to end',
+        description: 'The website returns to exactly how it was when the window closes.',
+        steps: [
+          ['Start from the Diwali template', 'Greeting strip, accent colours, garland and background are on; floating marks, confetti and the popup are off'],
+          ['Set recurrence to every year', 'Review says the date of this occasion moves: give the dates of each year'],
+          ['Give this year and next year and publish', 'The calendar shows both showings; the website wears the look between the dates'],
+          ['Let the window end', 'Logo, colours, strip, garland and background are gone without a reload and the next visit is the plain website'],
+        ],
+      },
+      {
+        name: 'Beside a campaign',
+        description: 'Both systems run together; a decoration never covers a button, the menu or the privacy notice.',
+        steps: [
+          ['Publish an occasion with a greeting strip while a campaign has an announcement bar', 'The campaign bar shows; the garland, colours and background of the occasion show with it'],
+          ['Ask the device for less motion', 'Nothing moves: no confetti, no floating marks; the still pieces stay'],
+          ['Open App Occasions', 'The looks of the apps are exactly as they were'],
+        ],
+      },
+    ],
+  },
+  {
     name: 'Marketing: Occasions',
     description:
-      'marketing /occasions with tabs Live, Looks, Schedule, App icons and Ecomm store: the festive look every Duncit app (mWeb and native) wears. A look is data (OccasionTheme): colour tokens per mode plus particles, flyers, fireworks, atmosphere and a garland. 33 built-in festivals are seeded once. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (occasion.resolver.ts); occasionLive is public.',
+      'marketing /occasions/app (App Occasions; /occasions still lands there) with tabs Live, Looks, Schedule, App icons and Ecomm store: the festive look every Duncit app (mWeb and native) wears. A look is data (OccasionTheme): colour tokens per mode plus particles, flyers, fireworks, atmosphere and a garland. 33 built-in festivals are seeded once. Server roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER (occasion.resolver.ts); occasionLive is public.',
     sub_flows: [
       {
         name: 'Pin a festive look and go back to normal',

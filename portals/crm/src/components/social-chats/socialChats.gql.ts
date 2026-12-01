@@ -20,6 +20,7 @@ export const SOCIAL_CHAT_HISTORY = gql`
       chat_label
       chat_score_reason
       matched_on
+      mapped
     }
   }
 `;

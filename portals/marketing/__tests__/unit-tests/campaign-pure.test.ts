@@ -474,8 +474,16 @@ describe('a picked audience', () => {
   });
 
   it('is read back from a stored campaign, as far as this form can hold it', () => {
-    expect(fromChoice({ kind: 'SUBSCRIBERS', list_id: null, exclude_list_ids: ['l2'] })).toEqual({ kind: 'SUBSCRIBERS', list_id: '', exclude_list_ids: ['l2'] });
-    expect(fromChoice({ kind: 'NUMBERS', list_id: null, exclude_list_ids: [] }).kind).toBe('');
+    const nobody = { removed: [], forced: [] };
+    expect(fromChoice({ kind: 'SUBSCRIBERS', list_id: null, exclude_list_ids: ['l2'], ...nobody })).toEqual({ kind: 'SUBSCRIBERS', list_id: '', exclude_list_ids: ['l2'] });
+    expect(fromChoice({ kind: 'NUMBERS', list_id: null, exclude_list_ids: [], ...nobody }).kind).toBe('');
+  });
+
+  it('carries whoever was taken out or added by hand, both ways', () => {
+    const picked = { exclude_list_ids: [], removed: ['USER:u1'], forced: ['USER:u2'] };
+    expect(fromChoice({ kind: 'ALL_USERS', list_id: null, ...picked })).toEqual({ kind: 'ALL_USERS', list_id: '', ...picked });
+    expect(toAudienceInput({ kind: 'ALL_USERS', list_id: '', ...picked })).toEqual({ kind: 'ALL_USERS', ...picked });
+    expect(toAudienceInput({ kind: 'ALL_USERS', list_id: '', ...picked, forced: [] })).toEqual({ kind: 'ALL_USERS', exclude_list_ids: [], removed: ['USER:u1'] });
   });
 
   it('is offered ready-made first, then accounts, then leads', () => {

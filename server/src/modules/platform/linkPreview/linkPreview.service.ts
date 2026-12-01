@@ -5,9 +5,10 @@ import { venueService } from '@modules/venues/venue/venue.service';
 import { inventoryService } from '@modules/venues/inventory/inventory.service';
 import { postService } from '@modules/engagement/post/post.service';
 import { locationService } from '@modules/platform/location/location.service';
+import { tutorialCard } from '@modules/support/tutorial/tutorial.card';
 import { isPodHidden } from '@utils/hidden';
 
-export type LinkPreviewKind = 'POD' | 'CLUB' | 'USER' | 'POST' | 'VENUE' | 'PRODUCT' | 'LOCATION';
+export type LinkPreviewKind = 'POD' | 'CLUB' | 'USER' | 'POST' | 'VENUE' | 'PRODUCT' | 'LOCATION' | 'TUTORIAL';
 
 export interface LinkPreview {
   title: string;
@@ -151,6 +152,18 @@ async function locationPreview(id: string): Promise<LinkPreview | null> {
   return { ...card, canonical_path: `/city-launch/${location.location_id}` };
 }
 
+/**
+ * A published Learnings video: its title, its description and its cover. The
+ * video is named in the query, so the card states its own address — a crawler
+ * sent to the bare page would describe the page instead.
+ */
+async function tutorialPreview(id: string): Promise<LinkPreview | null> {
+  const found = await tutorialCard(id);
+  if (!found) return null;
+  const card = preview(found.title, found.description, found.image_url);
+  return card && { ...card, canonical_path: `/learnings?v=${found.id}` };
+}
+
 const RESOLVERS: Record<LinkPreviewKind, (id: string, secondaryId: string | null) => Promise<LinkPreview | null>> = {
   POD: podPreview,
   CLUB: clubPreview,
@@ -159,6 +172,7 @@ const RESOLVERS: Record<LinkPreviewKind, (id: string, secondaryId: string | null
   VENUE: venuePreview,
   PRODUCT: productPreview,
   LOCATION: locationPreview,
+  TUTORIAL: tutorialPreview,
 };
 
 export const linkPreviewService = {

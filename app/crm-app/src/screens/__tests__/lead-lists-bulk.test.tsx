@@ -3,6 +3,8 @@ import * as DocumentPicker from 'expo-document-picker';
 
 import * as editorDocs from '@/graphql/leadEditor';
 import * as docs from '@/graphql/leadLists';
+import { CrmAppVerifyEmailDocument } from '@/graphql/emailVerification';
+import { CrmAppContactEmailStatusesDocument } from '@/graphql/leadTabs';
 import { readFileBase64 } from '@/features/leads-list/readFileBase64';
 import { gqlRequest } from '@/services/graphql.client';
 import { pressHeaderRight, renderWithTheme } from '@/test-utils';
@@ -134,6 +136,68 @@ describe('LeadListScreen › Fill with AI', () => {
       city: 'Bengaluru',
       contacts: [{ name: 'Sunset Courts', mobile_number: '9000000001' }],
     });
+  });
+
+  it('shows each read email’s verification, looks an edited one up once it is left, and checks on tap', async () => {
+    let checkFails = true;
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppAiParseLeadsDocument,
+          () => ({
+            aiParseCrmLeads: JSON.stringify([
+              { venue_name: 'Grand Hall', contacts: [{ email: 'hall@x.co' }] },
+              { venue_name: 'No email' },
+            ]),
+          }),
+        ],
+        [
+          CrmAppContactEmailStatusesDocument,
+          ({ emails }) => ({
+            crmEmailStatuses: (emails as string[])
+              .filter((email) => email === 'hall@x.co')
+              .map((email) => ({ email, status: 'RISKY', checked_at: null, suggestion: '' })),
+          }),
+        ],
+        [
+          CrmAppVerifyEmailDocument,
+          () => {
+            if (checkFails) throw new Error('The verifier is down');
+            return {
+              crmVerifyEmail: { status: 'VERIFIED', created_at: '2026-12-01', suggestion: '' },
+            };
+          },
+        ],
+      ]),
+    );
+    await open();
+    openTool('ai');
+    fireEvent.changeText(screen.getByTestId('ai-text'), 'Grand Hall');
+    await act(async () => fireEvent.press(screen.getByTestId('ai-parse')));
+    const status = () => within(screen.getByTestId('ai-row-0-email-status'));
+    expect(status().getByTestId('email-status-risky')).toBeOnTheScreen();
+    expect(
+      within(screen.getByTestId('ai-row-1-email-status')).queryByTestId(/^email-status/),
+    ).toBeNull();
+    expect(callsTo(CrmAppContactEmailStatusesDocument)).toHaveLength(1);
+
+    // Typing asks nothing; leaving the field looks the new address up.
+    const email = screen.getByTestId('ai-row-0-email');
+    fireEvent.changeText(email, 'new@x.co');
+    expect(status().queryByTestId(/^email-status/)).toBeNull();
+    expect(callsTo(CrmAppContactEmailStatusesDocument)).toHaveLength(1);
+    await act(async () => fireEvent(email, 'blur'));
+    expect(callsTo(CrmAppContactEmailStatusesDocument).at(-1)?.[1]).toEqual({
+      emails: ['new@x.co'],
+    });
+    await act(async () => fireEvent.press(status().getByTestId('email-status-not_checked')));
+    expect(
+      within(screen.getByTestId('ai-error')).getByText('The verifier is down'),
+    ).toBeOnTheScreen();
+    checkFails = false;
+    await act(async () => fireEvent.press(status().getByTestId('email-status-not_checked')));
+    expect(status().getByTestId('email-status-verified')).toBeOnTheScreen();
+    expect(screen.queryByTestId('ai-error')).toBeNull();
   });
 
   it('says when the AI found nothing or failed, goes back to the text, and creates host leads for hosts', async () => {

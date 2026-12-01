@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TableQueryState } from '../src/types';
 
 const { downloadTextFile } = vi.hoisted(() => ({ downloadTextFile: vi.fn() }));
-vi.mock('@duncit/utils', () => ({ downloadTextFile }));
+vi.mock('@duncit/utils', async (original) => ({ ...(await original<typeof import('@duncit/utils')>()), downloadTextFile }));
 
 const { fetchAllRows, rowsToCsv, rowsToJson, saveRows } = await import('../src/export/tableExport');
 const { fallbackT } = await import('../src/i18n');

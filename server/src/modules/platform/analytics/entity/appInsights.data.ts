@@ -14,17 +14,28 @@ import type { AnalyticsSlice } from './shapes';
  * average of the day is averaged.
  */
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 export interface DayRange {
   from: string;
   to: string;
 }
 
-/** The period's days and its comparison period's, inclusive. */
+/** The calendar day before a `yyyy-MM-dd`. */
+const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00.000Z`) - DAY_MS).toISOString().slice(0, 10);
+
+/**
+ * The period's days and its comparison period's, inclusive. A period that
+ * starts mid-day shares that day with the one before it; it is counted once,
+ * in the period itself.
+ */
 export function windowDays(window: AnalyticsWindow): { current: DayRange; previous: DayRange } {
   const last = (to: Date) => dayKeyIn(new Date(to.getTime() - 1), window.zone);
+  const from = dayKeyIn(window.from, window.zone);
+  const comparedTo = last(window.prevTo);
   return {
-    current: { from: dayKeyIn(window.from, window.zone), to: last(window.to) },
-    previous: { from: dayKeyIn(window.prevFrom, window.zone), to: last(window.prevTo) },
+    current: { from, to: last(window.to) },
+    previous: { from: dayKeyIn(window.prevFrom, window.zone), to: comparedTo === from ? dayBefore(from) : comparedTo },
   };
 }
 

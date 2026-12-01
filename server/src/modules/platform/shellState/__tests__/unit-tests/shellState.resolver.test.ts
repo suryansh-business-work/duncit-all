@@ -1,9 +1,12 @@
+import { parse, type EnumTypeDefinitionNode } from 'graphql';
 import type { GraphQLContext } from '@context';
+import { CHAT_THEMES } from '../../shellState.model';
 import { shellStateResolvers } from '../../shellState.resolver';
+import { shellStateTypeDefs } from '../../shellState.schema';
 import { shellStateService } from '../../shellState.service';
 
 jest.mock('../../shellState.service', () => ({
-  shellStateService: { state: jest.fn(), save: jest.fn() },
+  shellStateService: { state: jest.fn(), save: jest.fn(), chatTheme: jest.fn(), saveChatTheme: jest.fn() },
 }));
 
 const ctx = (user: unknown): GraphQLContext => ({ user }) as GraphQLContext;
@@ -48,5 +51,28 @@ describe('shellState resolvers', () => {
     expect(() =>
       shellStateResolvers.Mutation.saveShellWorkspaceState({}, { input: {} }, ctx(null))
     ).toThrow(/not authenticated/i);
+  });
+
+  it('reads and saves the caller own chat theme', async () => {
+    (shellStateService.chatTheme as jest.Mock).mockResolvedValue('BLUE');
+    (shellStateService.saveChatTheme as jest.Mock).mockResolvedValue('GREEN');
+    await expect(shellStateResolvers.Query.chatTheme({}, {}, ctx(me))).resolves.toBe('BLUE');
+    await expect(shellStateResolvers.Mutation.saveChatTheme({}, { theme: 'GREEN' }, ctx(me))).resolves.toBe('GREEN');
+    expect(shellStateService.chatTheme).toHaveBeenCalledWith('u-1');
+    expect(shellStateService.saveChatTheme).toHaveBeenCalledWith('u-1', 'GREEN');
+  });
+
+  it('refuses an anonymous caller the chat theme before anything is read or written', () => {
+    expect(() => shellStateResolvers.Query.chatTheme({}, {}, ctx(null))).toThrow(/not authenticated/i);
+    expect(() => shellStateResolvers.Mutation.saveChatTheme({}, { theme: 'GREEN' }, ctx(null))).toThrow(/not authenticated/i);
+    expect(shellStateService.chatTheme).not.toHaveBeenCalled();
+    expect(shellStateService.saveChatTheme).not.toHaveBeenCalled();
+  });
+});
+
+describe('the chat theme schema', () => {
+  it('offers exactly the themes the server keeps', () => {
+    const themes = parse(shellStateTypeDefs).definitions.find((node): node is EnumTypeDefinitionNode => node.kind === 'EnumTypeDefinition' && node.name.value === 'ChatTheme');
+    expect(themes?.values?.map((value) => value.name.value)).toEqual([...CHAT_THEMES]);
   });
 });

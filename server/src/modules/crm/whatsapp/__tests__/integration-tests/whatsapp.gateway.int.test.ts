@@ -1,12 +1,19 @@
 import { waTimings, whatsappService } from '../../whatsapp.service';
 import { createWaClientWithKeys, mapSessionStatus, retryAfterMs, waClientTimings } from '../../whatsapp.client';
 import { apiKeyCandidates, deriveGatewayMasterKey, masterKeyCandidates } from '../../whatsapp.keys';
+import { openGatewayKey } from '../../whatsapp.gateway';
 import { WaConnectionModel } from '../../whatsapp.model';
 
 /**
  * OpenWA 0.31 gateway contract: generated-key lifecycle, master-key fallback,
  * stuck-session restart, engineLoaded-aware status and paged lists.
  */
+/** The first account's row holds the gateway's address and its sealed key. */
+const storedGateway = async () => {
+  const row = await WaConnectionModel.findOne({ key: 'default' }).lean();
+  return { base_url: row?.base_url, api_key: openGatewayKey(row?.api_key), sealed: row?.api_key.startsWith('enc:') };
+};
+
 type Call = { method: string; url: string; key?: string; body?: unknown };
 type Reply = { status: number; body: unknown; headers?: Record<string, string> };
 type Handler = (call: Call) => Reply | Promise<Reply>;
@@ -90,7 +97,7 @@ describe('generated API key', () => {
     const res = await whatsappService.generateApiKey();
     expect(res.api_key).toBe('owa_k1_generated');
     expect(calls[0]).toMatchObject({ method: 'POST', key: LONG_MASTER, body: { name: 'Duncit CRM', role: 'admin' } });
-    expect((await WaConnectionModel.findOne({ key: 'default' }))?.api_key).toBe('owa_k1_generated');
+    expect(await storedGateway()).toMatchObject({ api_key: 'owa_k1_generated', sealed: true });
   });
 
   it('generateApiKey() fails with a clear message when the gateway returns no key', async () => {
@@ -107,8 +114,8 @@ describe('generated API key', () => {
       if (method === 'GET' && url.endsWith('/sessions')) return { status: 200, body: [{ id: 'uuid-1', name: 'duncit-crm' }] };
       return { status: 200, body: {} };
     });
-    const conn = await whatsappService.connect();
-    expect(conn.api_key).toBe('owa_k1_auto');
+    await whatsappService.connect();
+    expect(await storedGateway()).toMatchObject({ api_key: 'owa_k1_auto', sealed: true });
     // Session calls after minting use the new key.
     expect(calls.find((c) => c.url.endsWith('/sessions/uuid-1/start'))?.key).toBe('owa_k1_auto');
   });
@@ -122,8 +129,8 @@ describe('generated API key', () => {
       if (url.endsWith('/sessions')) return { status: 200, body: [{ id: 'uuid-1', name: 'duncit-crm' }] };
       return { status: 200, body: {} };
     });
-    const conn = await whatsappService.connect();
-    expect(conn.api_key).toBe('owa_k1_fresh');
+    await whatsappService.connect();
+    expect((await storedGateway()).api_key).toBe('owa_k1_fresh');
   });
 
   it('connect() keeps a stored key the gateway still validates (no new key minted)', async () => {
@@ -132,8 +139,8 @@ describe('generated API key', () => {
     setFetch(({ url }) =>
       url.endsWith('/sessions') ? { status: 200, body: [{ id: 'uuid-1', name: 'duncit-crm' }] } : { status: 200, body: {} }
     );
-    const conn = await whatsappService.connect();
-    expect(conn.api_key).toBe('owa_k1_good');
+    await whatsappService.connect();
+    expect((await storedGateway()).api_key).toBe('owa_k1_good');
     expect(calls.some((c) => c.url.endsWith('/auth/api-keys'))).toBe(false);
   });
 });
@@ -422,14 +429,14 @@ describe('Gateway step (saveConfig with verify)', () => {
       /starting with https:\/\/ or http:\/\//
     );
     expect(calls).toHaveLength(0);
-    expect(await WaConnectionModel.findOne({ key: 'default' })).toMatchObject({ base_url: 'https://wa.test', api_key: 'owa_k1_old' });
+    expect(await storedGateway()).toMatchObject({ base_url: 'https://wa.test', api_key: 'owa_k1_old' });
   });
 
   it('asks the gateway about the new key alone, then saves URL and key', async () => {
     setFetch(({ key }) => (key === 'owa_k1_new' ? { status: 200, body: { valid: true } } : { status: 401, body: {} }));
-    const conn = await whatsappService.saveConfig({ base_url: ' http://wa2.test ', api_key: ' owa_k1_new ' }, { verify: true });
+    await whatsappService.saveConfig({ base_url: ' http://wa2.test ', api_key: ' owa_k1_new ' }, { verify: true });
     expect(calls).toEqual([{ method: 'POST', url: 'http://wa2.test/api/auth/validate', key: 'owa_k1_new', body: undefined }]);
-    expect(conn).toMatchObject({ base_url: 'http://wa2.test', api_key: 'owa_k1_new' });
+    expect(await storedGateway()).toEqual({ base_url: 'http://wa2.test', api_key: 'owa_k1_new', sealed: true });
   });
 
   it('refuses a key the gateway rejects and keeps the saved one', async () => {
@@ -440,7 +447,7 @@ describe('Gateway step (saveConfig with verify)', () => {
     );
     // Only the typed key is tried: the master key must not make a wrong key look right.
     expect(calls.map((c) => c.key)).toEqual(['owa_k1_wrong']);
-    expect((await WaConnectionModel.findOne({ key: 'default' }))?.api_key).toBe('owa_k1_old');
+    expect((await storedGateway()).api_key).toBe('owa_k1_old');
   });
 
   it('says in words when the gateway cannot be reached', async () => {
@@ -454,9 +461,9 @@ describe('Gateway step (saveConfig with verify)', () => {
 
   it('keeps the saved key without asking the gateway when the key is left blank', async () => {
     setFetch(() => ({ status: 500, body: {} }));
-    const conn = await whatsappService.saveConfig({ base_url: 'https://wa3.test' }, { verify: true });
+    await whatsappService.saveConfig({ base_url: 'https://wa3.test' }, { verify: true });
     expect(calls).toHaveLength(0);
-    expect(conn).toMatchObject({ base_url: 'https://wa3.test', api_key: 'owa_k1_old' });
+    expect(await storedGateway()).toMatchObject({ base_url: 'https://wa3.test', api_key: 'owa_k1_old' });
   });
 });
 

@@ -1,3 +1,10 @@
+export {
+  clearComposeDrafts,
+  composeDraftKey,
+  dropComposeDraft,
+  keepComposeDraft,
+  readComposeDraft,
+} from './composeDrafts';
 export { LeadEmailFields } from './lead-email.form';
 export {
   emptyTemplateBody,

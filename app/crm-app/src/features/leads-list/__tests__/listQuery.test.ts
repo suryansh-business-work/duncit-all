@@ -4,17 +4,24 @@ import {
   makeLeadListFiltersSchema,
   toFilterValues,
 } from '@/forms/lead-list-filters';
-import { LEAD_LIST_KINDS } from '../listKinds';
 import {
   EMPTY_LEAD_FILTERS,
+  leadFilterChips,
+  leadFilterFields,
+  toTableFilters,
+  withoutFilter,
+  type LeadListFilters,
+} from '../filterFields';
+import { LEAD_LIST_KINDS, type LeadListRow } from '../listKinds';
+import {
   FOLLOW_UP_FIRST,
   NEAREST_FIRST,
-  activeFilterCount,
+  defaultSort,
   effectiveSort,
   sortFieldsFor,
-  toTableFilters,
   toTableQuery,
 } from '../listQuery';
+import { EMAIL_LOOKUP_LIMIT, recentEmails } from '../useListEmailStatuses';
 import { areaChoices, cityChoices } from '../useNearbyPlaces';
 import { nearbyLabel } from '../useLeadListState';
 
@@ -22,38 +29,45 @@ import { nearbyLabel } from '../useLeadListState';
 
 const venue = LEAD_LIST_KINDS.VENUE_LEAD;
 const creator = LEAD_LIST_KINDS.CREATOR_LEAD;
-const ALL_SET = {
-  ...EMPTY_LEAD_FILTERS,
-  statuses: ['Won'],
-  priorities: ['High'],
-  assignees: ['u1'],
-  superCategories: ['sc1'],
-  platforms: ['IOS'],
-  qualifications: ['QUALIFIED'],
-  verifications: ['COMPLETE'],
-  city: ' Pune ',
-  extra: 'Instagram',
-  scoreMin: 40,
-  scoreMax: 90,
-  followUpFrom: new Date(2026, 10, 1, 12),
-  followUpTo: new Date(2026, 10, 3, 12),
-  createdFrom: null,
-  createdTo: null,
-  distanceMax: 3,
+const none = EMPTY_LEAD_FILTERS;
+const picked = (...selected: string[]) => ({ ...none.status, selected });
+const ALL_SET: LeadListFilters = {
+  ...none,
+  name: { ...none.name, op: 'ne', value: ' Arena ' },
+  email: { ...none.email, op: 'eq', value: 'a@b.co' },
+  status: picked('Won'),
+  priority: picked('High'),
+  assignee: picked('u1'),
+  superCategory: picked('sc1'),
+  platforms: picked('IOS'),
+  qualification: picked('QUALIFIED'),
+  verification: picked('COMPLETE'),
+  city: { ...none.city, value: ' Pune ' },
+  extra: { ...none.extra, value: 'Instagram' },
+  score: { ...none.score, op: 'between', value: '40', valueTo: '90.5' },
+  followUp: {
+    ...none.followUp,
+    from: new Date(2026, 10, 1, 12),
+    to: new Date(2026, 10, 3, 12),
+  },
+  distance: { ...none.distance, op: 'lte', value: '3' },
 };
 
 describe('toTableFilters', () => {
-  it('sends every set filter in the table contract’s terms', () => {
+  it('sends every set filter in the table contract’s terms, in the portal’s column order', () => {
     expect(toTableFilters(ALL_SET, venue, true)).toEqual([
-      { field: 'lead_status', op: 'in', values: ['Won'] },
-      { field: 'priority', op: 'in', values: ['High'] },
-      { field: 'assigned_to', op: 'in', values: ['u1'] },
-      { field: 'super_category_id', op: 'in', values: ['sc1'] },
-      { field: 'duncit_platforms', op: 'in', values: ['IOS'] },
+      { field: 'venue_name', op: 'ne', value: 'Arena' },
+      { field: 'distance_km', op: 'lte', value: '3' },
+      { field: 'quality_score', op: 'between', values: ['40', '90.5'] },
       { field: 'quality_qualification', op: 'in', values: ['QUALIFIED'] },
       { field: 'quality_verification', op: 'in', values: ['COMPLETE'] },
+      { field: 'duncit_platforms', op: 'in', values: ['IOS'] },
+      { field: 'email', op: 'eq', value: 'a@b.co' },
       { field: 'city', op: 'contains', value: 'Pune' },
-      { field: 'quality_score', op: 'between', values: ['40', '90'] },
+      { field: 'lead_status', op: 'in', values: ['Won'] },
+      { field: 'priority', op: 'in', values: ['High'] },
+      { field: 'super_category_id', op: 'in', values: ['sc1'] },
+      { field: 'assigned_to', op: 'in', values: ['u1'] },
       {
         field: 'next_follow_up_date',
         op: 'between',
@@ -62,7 +76,6 @@ describe('toTableFilters', () => {
           new Date(2026, 10, 3, 23, 59, 59, 999).toISOString(),
         ],
       },
-      { field: 'distance_km', op: 'lte', value: '3' },
     ]);
   });
 
@@ -75,22 +88,16 @@ describe('toTableFilters', () => {
       op: 'contains',
       value: 'Instagram',
     });
-    expect(activeFilterCount(EMPTY_LEAD_FILTERS, venue, true)).toBe(0);
-    expect(
-      activeFilterCount({ ...EMPTY_LEAD_FILTERS, scoreMax: 50, city: '  ' }, venue, false),
-    ).toBe(1);
+    expect(toTableFilters(none, venue, true)).toEqual([]);
+    expect(toTableFilters({ ...none, city: { ...none.city, value: '  ' } }, venue, false)).toEqual(
+      [],
+    );
   });
 
   it('builds one page’s query, a blank search sent as none', () => {
     expect(
       toTableQuery(
-        {
-          search: '  ',
-          filters: EMPTY_LEAD_FILTERS,
-          sort: FOLLOW_UP_FIRST,
-          kind: venue,
-          nearby: false,
-        },
+        { search: '  ', filters: none, sort: FOLLOW_UP_FIRST, kind: venue, nearby: false },
         2,
         25,
       ),
@@ -105,8 +112,51 @@ describe('toTableFilters', () => {
   });
 });
 
+describe('leadFilterChips', () => {
+  const labels = { u1: 'Asha', sc1: 'Sports' };
+  const chipsOf = (filters: LeadListFilters, nearby = true) =>
+    Object.fromEntries(
+      leadFilterChips(filters, { kind: venue, nearby, labels }, fallbackT).map((chip) => [
+        chip.key,
+        chip.label,
+      ]),
+    );
+
+  it('words each applied filter as the portal’s chip, ids by name and dates as the app shows them', () => {
+    expect(chipsOf(ALL_SET)).toEqual({
+      name: 'Venue ≠ Arena',
+      distance: 'Distance ≤ 3',
+      score: 'Quality Score: 40 – 90.5',
+      qualification: 'Qualification: Qualified',
+      verification: 'Verification: Verification complete',
+      platforms: 'Devices: iOS',
+      email: 'Email = a@b.co',
+      city: 'City contains Pune',
+      status: 'Status: Won',
+      priority: 'Priority: High',
+      superCategory: 'Super Category: Sports',
+      assignee: 'Assigned To: Asha',
+      followUp: 'Follow-up: 01 Nov 2026 – 03 Nov 2026',
+    });
+  });
+
+  it('shows the raw value of a person it has no name for, and no chip for what is not applied', () => {
+    expect(chipsOf({ ...none, assignee: picked('u9') })).toEqual({ assignee: 'Assigned To: u9' });
+    expect(chipsOf(none)).toEqual({});
+    expect(chipsOf(ALL_SET, false)).not.toHaveProperty('distance');
+  });
+
+  it('takes one filter off and leaves the others', () => {
+    const left = withoutFilter(ALL_SET, 'city');
+    expect(left.city).toEqual(none.city);
+    expect(left.status).toBe(ALL_SET.status);
+  });
+});
+
 describe('order', () => {
   it('only sorts nearest first while a nearby search is on', () => {
+    expect(defaultSort(true)).toBe(NEAREST_FIRST);
+    expect(defaultSort(false)).toBe(FOLLOW_UP_FIRST);
     expect(effectiveSort(NEAREST_FIRST, true)).toBe(NEAREST_FIRST);
     expect(effectiveSort(NEAREST_FIRST, false)).toBe(FOLLOW_UP_FIRST);
     const byName = { field: 'venue_name', dir: 'desc' as const };
@@ -121,6 +171,7 @@ describe('order', () => {
       'quality_score',
       'lead_status',
       'priority',
+      'super_category_id',
       'city',
       'email',
       'assigned_to',
@@ -133,30 +184,83 @@ describe('order', () => {
 
 describe('Filters sheet rules', () => {
   const schema = makeLeadListFiltersSchema(fallbackT);
-  const values = toFilterValues(EMPTY_LEAD_FILTERS, FOLLOW_UP_FIRST);
-  const messages = (over: Record<string, unknown>) => {
+  const values = toFilterValues(none, FOLLOW_UP_FIRST);
+  const issues = (over: Partial<LeadListFilters>) => {
     const result = schema.safeParse({ ...values, ...over });
-    return result.success ? [] : result.error.issues.map((i) => i.message);
+    return result.success
+      ? []
+      : result.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`);
   };
+  const score = (over: Partial<LeadListFilters['score']>) => ({
+    score: { ...none.score, ...over },
+  });
 
   it('takes empty filters and round-trips them with the order', () => {
-    expect(messages({})).toEqual([]);
+    expect(issues({})).toEqual([]);
     expect(fromFilterValues({ ...values, sortField: 'city', sortDir: 'desc' })).toEqual({
-      filters: EMPTY_LEAD_FILTERS,
+      filters: none,
       sort: { field: 'city', dir: 'desc' },
     });
   });
 
-  it('refuses a score off the scale, a distance of 0 and a range the wrong way round', () => {
-    expect(messages({ scoreMin: -1 })).toEqual(['Enter a score from 0 to 100']);
-    expect(messages({ scoreMax: Number.NaN })).toEqual(['Enter a score from 0 to 100']);
-    expect(messages({ distanceMax: 0 })).toEqual(['Enter a distance above 0 km']);
+  it('takes a decimal score at either end of the scale, and refuses one off it or not a number', () => {
+    expect(issues(score({ value: '0' }))).toEqual([]);
+    expect(issues(score({ value: ' 99.5 ' }))).toEqual([]);
+    expect(issues(score({ value: '100' }))).toEqual([]);
+    for (const value of ['-1', '100.1', 'abc', '1.2.3'])
+      expect(issues(score({ value }))).toEqual(['score.value: Enter a score from 0 to 100']);
+    expect(issues(score({ op: 'between', value: '10', valueTo: '101' }))).toEqual([
+      'score.valueTo: Enter a score from 0 to 100',
+    ]);
+  });
+
+  it('refuses a range the wrong way round, and ignores the second value outside a range', () => {
+    expect(issues(score({ op: 'between', value: '80', valueTo: '40' }))).toEqual([
+      'score.valueTo: The first value cannot be after the second',
+    ]);
+    expect(issues(score({ op: 'between', value: '40', valueTo: '40' }))).toEqual([]);
+    expect(issues(score({ op: 'gte', value: '80', valueTo: '400' }))).toEqual([]);
     expect(
-      messages({ followUpFrom: new Date(2026, 1, 2), followUpTo: new Date(2026, 1, 1) }),
-    ).toEqual(['The first value cannot be after the second']);
+      issues({
+        followUp: { ...none.followUp, from: new Date(2026, 1, 2), to: new Date(2026, 1, 1) },
+      }),
+    ).toEqual(['followUp.to: The first value cannot be after the second']);
     expect(
-      messages({ createdFrom: new Date(2026, 1, 2), createdTo: new Date(2026, 1, 1) }),
-    ).toEqual(['The first value cannot be after the second']);
+      issues({
+        created: { ...none.created, from: new Date(2026, 1, 2), to: new Date(2026, 1, 1) },
+      }),
+    ).toEqual(['created.to: The first value cannot be after the second']);
+  });
+
+  it('refuses a distance of 0 or less, and takes a decimal one', () => {
+    const distance = (value: string) => ({ distance: { ...none.distance, value } });
+    expect(issues(distance('0.5'))).toEqual([]);
+    for (const value of ['0', '-2', 'Infinity'])
+      expect(issues(distance(value))).toEqual(['distance.value: Enter a distance above 0 km']);
+  });
+});
+
+describe('what a kind filters by', () => {
+  it('has Devices only where the server matches accounts, and Distance only nearby', () => {
+    const keys = (kind: typeof venue, nearby: boolean) =>
+      leadFilterFields(kind, nearby).map((column) => column.key);
+    expect(keys(venue, false)).not.toContain('extra');
+    expect(keys(venue, false)).toContain('platforms');
+    expect(keys(creator, true)).toEqual(expect.arrayContaining(['extra', 'distance']));
+    expect(keys(creator, true)).not.toContain('platforms');
+  });
+});
+
+describe('recentEmails', () => {
+  it('asks for the primary email of the newest rows, never more than one lookup takes', () => {
+    const rows = Array.from(
+      { length: EMAIL_LOOKUP_LIMIT + 5 },
+      (_, index) => ({ contacts: [{ email: `l${index}@x.co` }] }) as LeadListRow,
+    );
+    const emails = recentEmails(rows);
+    expect(emails).toHaveLength(EMAIL_LOOKUP_LIMIT);
+    expect(emails[0]).toBe('l5@x.co');
+    expect(recentEmails([{ contacts: [] } as unknown as LeadListRow])).toEqual(['']);
   });
 });
 

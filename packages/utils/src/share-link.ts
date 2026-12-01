@@ -26,7 +26,8 @@ export type ShareLinkTarget =
   | 'REFERRAL'
   | 'VENUE_PAGE'
   | 'VENUE_MENU'
-  | 'HOST_PAGE';
+  | 'HOST_PAGE'
+  | 'TUTORIAL';
 
 export const SHARE_LINK_MUTATION = /* GraphQL */ `
   mutation ShareLink($target: ShareLinkTarget!, $ref: ID!) {

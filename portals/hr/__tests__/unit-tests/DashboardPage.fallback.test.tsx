@@ -17,7 +17,7 @@ vi.mock('../../src/pages/dashboard/HrOverview', () => ({ default: () => null }))
 // Config with no `modules` field, exercising the `appConfig.modules ?? []`
 // fallback branch in DashboardPage.
 vi.mock('../../src/config/app-config', () => ({
-  appConfig: { name: 'HR', tagline: 'A tagline' },
+  appConfig: { name: 'HR' },
 }));
 
 afterEach(() => {

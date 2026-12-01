@@ -93,3 +93,43 @@ export const crmCanStartCall = (
   setup: { configured: boolean; from_number?: string | null; agent_number?: string | null } | null | undefined,
   to: string | null | undefined,
 ): boolean => !!setup?.configured && !!setup.from_number && !!setup.agent_number && !!to?.trim();
+
+export interface CrmAiCallVoice {
+  /** The Sarvam speaker name sent to the voice API; empty = the Tech portal's default. */
+  value: string;
+  /** The speaker's own name, shown as it is in every language. */
+  name: string;
+  labelKey: string;
+}
+
+const aiVoice = (value: string, name: string, labelKey: string): CrmAiCallVoice => ({ value, name, labelKey });
+
+/**
+ * The Servam (Sarvam Bulbul v2) voices an AI Call can speak in. Sarvam has no
+ * "list voices" API, so this is the one configured list the CRM portal's dialog
+ * and the Duncit CRM app's sheet both offer.
+ */
+export const CRM_AI_CALL_VOICES: readonly CrmAiCallVoice[] = [
+  aiVoice('', '', 'crm.aiCall.voiceDefault'),
+  aiVoice('anushka', 'Anushka', 'crm.aiCall.voiceFemale'),
+  aiVoice('manisha', 'Manisha', 'crm.aiCall.voiceFemale'),
+  aiVoice('vidya', 'Vidya', 'crm.aiCall.voiceFemale'),
+  aiVoice('arya', 'Arya', 'crm.aiCall.voiceFemale'),
+  aiVoice('abhilash', 'Abhilash', 'crm.aiCall.voiceMale'),
+  aiVoice('karun', 'Karun', 'crm.aiCall.voiceMale'),
+  aiVoice('hitesh', 'Hitesh', 'crm.aiCall.voiceMale'),
+];
+
+/** A voice as the pickers show it, e.g. "Anushka (female)". */
+export const crmAiCallVoiceLabel = (
+  voice: CrmAiCallVoice,
+  t: (key: string, options?: { vars?: Record<string, string> }) => string,
+): string => t(voice.labelKey, { vars: { name: voice.name } });
+
+/** An Indian number the way the call stage shows it: "+91 98…", the raw value when it already has a code. */
+export function crmCallNumber(raw: string | null | undefined): string {
+  const value = (raw ?? '').trim();
+  if (!value) return '—';
+  if (value.startsWith('+')) return value;
+  return `+91 ${value.replaceAll(/\D/g, '').replace(/^0+/, '')}`;
+}

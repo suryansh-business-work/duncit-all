@@ -51,6 +51,9 @@ export async function discoverTools(connector: IIntelConnector, entry: ResolvedE
 }
 
 export const mcpDriver: ConnectorDriver = {
+  // Its tools are found by the sync itself.
+  setup: () => '',
+
   async test(_connector, entry): Promise<TestResult> {
     if (isDuncit(entry)) return { ok: true, message: `Connected in-process. Duncit MCP has ${getCatalog().tools.length} tool(s); each person can use the ones their own access allows.`, details: [] };
     try {
@@ -67,6 +70,7 @@ export const mcpDriver: ConnectorDriver = {
       ctx.log(`Duncit MCP runs in-process: ${getCatalog().tools.length} tool(s), offered per person.`);
       return;
     }
+    ctx.progress.set(0.1, ctx.connector.name);
     const tools = await discoverTools(ctx.connector, ctx.entry);
     const counts = tools.reduce<Record<string, number>>((acc, t) => ({ ...acc, [t.override ?? t.class]: (acc[t.override ?? t.class] ?? 0) + 1 }), {});
     ctx.log(`Discovered ${tools.length} tool(s): ${Object.entries(counts).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ')}`);

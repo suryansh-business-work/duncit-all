@@ -5,6 +5,7 @@ import { inSequence } from '@utils/in-sequence';
 import { trimTrailingSlash } from '@utils/url';
 import type { AisensyTemplate } from '@modules/platform/aisensy/aisensy.project';
 import type { WaCampaignButton, WaCampaignDoc, WaTrackedLink } from '../../waCampaign.model';
+import { withFallbacks } from '../../waCampaign.recipients';
 import { linksIn, swapLinks } from '../campaignText';
 
 /**
@@ -68,7 +69,7 @@ export const isOurButton = (template: AisensyTemplate | null, index: number, bas
 
 /** Every link a campaign's messages carry: in the text, on a button of ours, and on the fixed buttons AiSensy counts. */
 export function linkTable(params: readonly string[], buttons: readonly WaCampaignButton[], template: AisensyTemplate | null): WaTrackedLink[] {
-  const texts = [...new Set(params.flatMap(linksIn))].map((url) => ({ url, kind: 'TEXT' as const, click_count: 0 }));
+  const texts = [...new Set(params.flatMap((param) => linksIn(withFallbacks(param))))].map((url) => ({ url, kind: 'TEXT' as const, click_count: 0 }));
   const own = buttons.filter((button) => button.url).map((button) => ({ url: button.url, kind: 'BUTTON' as const, click_count: 0 }));
   const fixed = (template?.cta_buttons ?? [])
     .filter((button) => button.type === 'URL' && button.url && button.url_param === 0)

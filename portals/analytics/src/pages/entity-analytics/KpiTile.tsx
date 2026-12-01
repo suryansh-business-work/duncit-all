@@ -13,8 +13,12 @@ import type { AnalyticsEntity, AnalyticsKpi, EntityAnalytics } from './queries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
-/** What a tile's change line needs: how long the period is and what it is compared with. */
-export type TilePeriod = Pick<EntityAnalytics['period'], 'days' | 'compare'>;
+/**
+ * What a tile needs of the period: how long it is and what it is compared with,
+ * and the website it is of. A goal belongs to a tile and not to a website, so a
+ * tile that shows one website at a time takes none.
+ */
+export type TilePeriod = Pick<EntityAnalytics['period'], 'days' | 'compare' | 'site'>;
 
 const DELTA_ICONS = {
   up: TrendingUpIcon,
@@ -74,7 +78,7 @@ export default function KpiTile({ kpi, period, entity }: Readonly<Props>) {
   const actions = (
     <Box sx={{ display: 'inline-flex', alignItems: 'center' }}>
       {info}
-      <TargetButton entity={entity} kpi={kpi} title={title} />
+      {!period.site && <TargetButton entity={entity} kpi={kpi} title={title} />}
       <DetailsLink url={kpi.url} testId={`analytics-kpi-details-${kpi.key.replaceAll('_', '-')}`} />
     </Box>
   );

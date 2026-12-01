@@ -1,12 +1,19 @@
 import { memo } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
-import { errorKey, toolStatusKey, type AskDuncitMessageView } from '@duncit/utils';
+import {
+  errorKey,
+  repeatKeys,
+  runningToolTitle,
+  toolStatusKey,
+  visibleToolCalls,
+  type AskDuncitMessageView,
+} from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AskActionCard } from './AskActionCard';
-import { AskIconButton } from './AskIconButton';
+import { AskAnswerActions } from './AskAnswerActions';
 import { AskMarkdown } from './AskMarkdown';
 
 interface Props {
@@ -20,33 +27,51 @@ interface Props {
   onSpeak: (messageId: string, text: string) => void;
 }
 
-const HIDDEN_TOOLS = new Set(['find_tools', 'describe_tool', 'flag_out_of_context']);
-
+/** What the assistant did for this answer, as quiet labels. Its own plumbing is never shown. */
 function ToolSteps({ calls }: Readonly<{ calls: AskDuncitMessageView['tool_calls'] }>) {
   const { t } = useTranslation();
-  const shown = calls.filter((c) => !HIDDEN_TOOLS.has(c.name));
+  const shown = visibleToolCalls(calls).filter((call) => call.status !== 'RUNNING');
   if (!shown.length) return null;
+  const keys = repeatKeys(shown.map((call) => call.name));
   return (
-    <XStack flexWrap="wrap" gap={4} marginBottom={6}>
+    <XStack flexWrap="wrap" gap={6} marginBottom={8}>
       {shown.map((call, i) => (
         <XStack
-          key={`${call.name}-${i}`}
+          key={keys[i]}
           alignItems="center"
-          gap={4}
           borderWidth={1}
           borderColor="$borderColor"
           borderRadius={999}
-          paddingHorizontal={8}
-          paddingVertical={2}
+          paddingHorizontal={10}
+          paddingVertical={4}
+          maxWidth="100%"
         >
-          {call.status === 'RUNNING' && <Spinner size="small" />}
-          <Text
-            fontSize={11}
-            color="$muted"
-          >{`${call.title} · ${t(toolStatusKey(call.status))}`}</Text>
+          <Text fontSize={12} color="$muted" numberOfLines={1}>
+            {`${call.title} · ${t(toolStatusKey(call.status))}`}
+          </Text>
         </XStack>
       ))}
     </XStack>
+  );
+}
+
+/** The answer so far, and what the assistant is doing while more is coming. */
+function AssistantBody({ message }: Readonly<{ message: AskDuncitMessageView }>) {
+  const { t } = useTranslation();
+  const streaming = message.status === 'STREAMING';
+  const running = streaming ? runningToolTitle(message.tool_calls) : null;
+  return (
+    <>
+      {message.content ? <AskMarkdown text={message.content} /> : null}
+      {streaming && (!message.content || running) ? (
+        <XStack gap={8} alignItems="center" marginTop={message.content ? 8 : 0} aria-live="polite">
+          <Spinner size="small" />
+          <Text fontSize={14} color="$muted" flexShrink={1}>
+            {running ? `${running}…` : t('askDuncit.thinking')}
+          </Text>
+        </XStack>
+      ) : null}
+    </>
   );
 }
 
@@ -64,21 +89,23 @@ function AskMessageBubbleInner({
   const { t } = useTranslation();
   const { muted, onPrimary } = useThemeColors();
   const mine = message.role === 'user';
-  const streaming = message.status === 'STREAMING';
   const done = message.status === 'COMPLETE' || message.status === 'STOPPED';
   const failed = message.status === 'FAILED' || Boolean(message.error_code);
   return (
     <YStack
       alignItems={mine ? 'flex-end' : 'flex-start'}
-      gap={6}
+      gap={8}
       testID={`ask-duncit-message-${message.role}`}
     >
       <YStack
-        maxWidth="88%"
-        paddingHorizontal={14}
+        // The answer gets the width of the screen; the person's own words stay a bubble.
+        maxWidth={mine ? '85%' : '100%'}
+        paddingHorizontal={16}
         paddingVertical={10}
         borderRadius={18}
-        backgroundColor={mine ? '$primary' : '$background'}
+        borderBottomRightRadius={mine ? 6 : 18}
+        borderBottomLeftRadius={mine ? 18 : 6}
+        backgroundColor={mine ? '$primary' : '$surface'}
         borderWidth={mine ? 0 : 1}
         borderColor="$borderColor"
       >
@@ -89,15 +116,7 @@ function AskMessageBubbleInner({
         ) : (
           <>
             <ToolSteps calls={message.tool_calls} />
-            {message.content ? <AskMarkdown text={message.content} /> : null}
-            {!message.content && streaming && (
-              <XStack gap={8} alignItems="center" aria-live="polite">
-                <Spinner size="small" />
-                <Text fontSize={14} color="$muted">
-                  {t('askDuncit.thinking')}
-                </Text>
-              </XStack>
-            )}
+            <AssistantBody message={message} />
           </>
         )}
         {message.attachments.map((file) => (
@@ -120,7 +139,7 @@ function AskMessageBubbleInner({
         )}
       </YStack>
       {message.actions.map((action) => (
-        <YStack key={action.id} width="88%">
+        <YStack key={action.id} width="100%">
           <AskActionCard
             action={action}
             canRollback={canRollback}
@@ -130,35 +149,13 @@ function AskMessageBubbleInner({
         </YStack>
       ))}
       {!mine && done && message.content ? (
-        <XStack alignItems="center" gap={2}>
-          <AskIconButton
-            icon="thumb-up-off-alt"
-            size={18}
-            label={t('askDuncit.feedback.up')}
-            active={message.feedback_rating === 'UP'}
-            onPress={() => onRate(message.id, 'UP')}
-          />
-          <AskIconButton
-            icon="thumb-down-off-alt"
-            size={18}
-            label={t('askDuncit.feedback.down')}
-            active={message.feedback_rating === 'DOWN'}
-            onPress={() => onRate(message.id, 'DOWN')}
-          />
-          {voice && (
-            <AskIconButton
-              icon={speaking ? 'stop-circle' : 'volume-up'}
-              size={18}
-              label={t(speaking ? 'askDuncit.voice.stopReading' : 'askDuncit.voice.readAloud')}
-              onPress={() => onSpeak(message.id, message.content)}
-            />
-          )}
-          {message.low_confidence && (
-            <Text fontSize={12} color="$warning">
-              {t('askDuncit.lowConfidence')}
-            </Text>
-          )}
-        </XStack>
+        <AskAnswerActions
+          message={message}
+          voice={voice}
+          speaking={speaking}
+          onRate={onRate}
+          onSpeak={onSpeak}
+        />
       ) : null}
       {!mine && message.knowledge_refs?.length ? (
         <Text fontSize={12} color="$muted">

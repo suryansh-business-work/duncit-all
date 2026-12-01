@@ -10,14 +10,14 @@ import { failed, str, type IntelTool } from './intel.tool.types';
  * the citations the answer may use are exactly these, nothing else.
  */
 
-const INDEXED: readonly IntelSource[] = ['MEDIA', 'GITHUB', 'SLACK', 'GMAIL', 'MONGODB'];
+const INDEXED: readonly IntelSource[] = ['MEDIA', 'COMPETITORS', 'GITHUB', 'SLACK', 'GMAIL', 'MONGODB'];
 
 export const searchTool: IntelTool = {
   def: {
     type: 'function',
     function: {
       name: 'search_knowledge',
-      description: 'Search indexed company knowledge: uploaded files (PDF/images/text), GitHub code, docs, issues, PRs and commits, Slack threads, Gmail threads and MongoDB collection schemas. Returns numbered passages [S1], [S2]… to cite.',
+      description: 'Search indexed company knowledge: uploaded files (PDF/images/text), GitHub code, docs, issues, PRs and commits, Slack threads, Gmail threads, MongoDB collection schemas, and competitors (what each one does, their scores beside Duncit’s, comparisons and suggestions). Returns numbered passages [S1], [S2]… to cite.',
       parameters: {
         type: 'object',
         properties: {

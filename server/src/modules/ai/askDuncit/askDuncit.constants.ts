@@ -110,6 +110,10 @@ export const HARD_LIMITS = {
   pendingActionTtlMs: 30 * 60 * 1000,
 } as const;
 
+/** Every reason the assistant is not available to a person; the app words it. */
+export const UNAVAILABLE_REASONS = ['KILL_SWITCH', 'DISABLED', 'ROLE_DISABLED', 'USER_BLOCKED', 'USER_SUSPENDED'] as const;
+export type UnavailableReason = (typeof UNAVAILABLE_REASONS)[number];
+
 /** The connection label MCP activity rows carry for calls the assistant made. */
 export const ASK_DUNCIT_CLIENT_NAME = 'Ask Duncit';
 

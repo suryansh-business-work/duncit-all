@@ -1,5 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
+import type { Environment } from '@modules/ai/askBot/askBot.links';
+import { consoleLink, linkUrl } from '@modules/platform/analytics/entity/links';
+import { GA_ENV_CATEGORY, readGaCredentials } from './googleAnalytics.source';
 import {
   GoogleAnalyticsSiteModel,
   MEASUREMENT_ID_RE,
@@ -32,7 +35,7 @@ const toView = (site: TrackedWebsite, stored?: StoredTag | null): GoogleAnalytic
 });
 
 /**
- * Tech → Google Analytics: one GA4 tag per Duncit website, read by the
+ * Analytics → Google Analytics: one GA4 tag per Duncit website, read by the
  * websites at page load. The site key is a GraphQL enum, so an unknown website
  * never reaches this service.
  */
@@ -42,6 +45,17 @@ export const googleAnalyticsService = {
     const stored = await GoogleAnalyticsSiteModel.find().lean<StoredTag[]>();
     const bySite = new Map(stored.map((row) => [row.site, row]));
     return TRACKED_WEBSITES.map((site) => toView(site, bySite.get(site)));
+  },
+
+  /** Whether the reports can be read, as whom, and where the key is kept. Asks Google nothing. */
+  async connection(environment: Environment) {
+    const { account, problem } = await readGaCredentials();
+    return {
+      configured: account !== null,
+      client_email: account?.client_email ?? null,
+      problem: problem || null,
+      setup_url: linkUrl(consoleLink('tech', `/?section=${GA_ENV_CATEGORY}`), environment),
+    };
   },
 
   /** The id the website should load right now: null when it has none or it is off. */

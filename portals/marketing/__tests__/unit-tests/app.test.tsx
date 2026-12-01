@@ -62,6 +62,39 @@ vi.mock('../../src/pages/campaigns/email/EmailWizardPage', async () => {
   const { useParams } = await import('react-router');
   return { default: () => <div>{`email-wizard-page:${useParams().id ?? 'new'}`}</div> };
 });
+vi.mock('../../src/pages/website-campaigns', () => ({ default: () => <div>website-campaigns-page</div> }));
+vi.mock('../../src/pages/website-occasions', () => ({ default: () => <div>website-occasions-page</div> }));
+// The record is read off the path; a new one has none.
+vi.mock('../../src/pages/website-campaigns/detail', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>{`website-campaign-detail:${useParams().id}`}</div> };
+});
+vi.mock('../../src/pages/website-campaigns/editor', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>{`website-campaign-editor:${useParams().id ?? 'new'}`}</div> };
+});
+vi.mock('../../src/pages/website-occasions/detail', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>{`website-occasion-detail:${useParams().id}`}</div> };
+});
+vi.mock('../../src/pages/website-occasions/editor', async () => {
+  const { useParams } = await import('react-router');
+  return { default: () => <div>{`website-occasion-editor:${useParams().id ?? 'new'}`}</div> };
+});
+// App Occasions shows where it landed, so a redirect can be seen to keep the query string.
+vi.mock('../../src/pages/occasions-page/index', async () => {
+  const { useLocation } = await import('react-router');
+  return { default: () => <div>{`app-occasions-page${useLocation().search}`}</div> };
+});
+vi.mock('../../src/pages/occasions-page/editor', async () => {
+  const { useLocation, useParams } = await import('react-router');
+  return {
+    default: () => {
+      const { pathname, search } = useLocation();
+      return <div>{`app-theme-editor:${useParams().key ?? 'new'}:${pathname}${search}`}</div>;
+    },
+  };
+});
 vi.mock('../../src/pages/ads-approvals-page/AdsApprovalsPage', () => ({
   default: () => <div>ads-approvals-page</div>,
 }));
@@ -93,6 +126,8 @@ vi.mock('../../src/pages/agents-page', () => ({ default: () => <div>agents-page<
 vi.mock('../../src/pages/activity-page', () => ({ default: () => <div>activity-page</div> }));
 vi.mock('../../src/pages/inbox-page', () => ({ default: () => <div>inbox-page</div> }));
 vi.mock('../../src/pages/direct-messages/overview', () => ({ default: () => <div>dm-overview-page</div> }));
+vi.mock('../../src/pages/direct-messages/automation', () => ({ default: () => <div>dm-automation-page</div> }));
+vi.mock('../../src/pages/direct-messages/followers', () => ({ default: () => <div>followers-page</div> }));
 // The network it opens is read off the path.
 vi.mock('../../src/pages/direct-messages/chat', async () => {
   const { useParams } = await import('react-router');
@@ -152,12 +187,27 @@ describe('App routing', () => {
     ['/campaigns/app/status/c1', 'campaign-detail-page:STATUS:c1'],
     ['/campaigns/social/instagram', 'campaigns-page:INSTAGRAM'],
     ['/campaigns/social/x/c1', 'campaign-detail-page:X:c1'],
+    ['/campaigns/website', 'website-campaigns-page'],
+    ['/campaigns/website/new', 'website-campaign-editor:new'],
+    ['/campaigns/website/new?template=referral', 'website-campaign-editor:new'],
+    ['/campaigns/website/c1', 'website-campaign-detail:c1'],
+    ['/campaigns/website/c1/edit', 'website-campaign-editor:c1'],
+    ['/occasions/website', 'website-occasions-page'],
+    ['/occasions/website/new', 'website-occasion-editor:new'],
+    ['/occasions/website/o1', 'website-occasion-detail:o1'],
+    ['/occasions/website/o1/edit', 'website-occasion-editor:o1'],
+    ['/occasions/app', 'app-occasions-page'],
+    ['/occasions/app/themes/new', 'app-theme-editor:new:/occasions/app/themes/new'],
+    ['/occasions/app/themes/diwali', 'app-theme-editor:diwali:/occasions/app/themes/diwali'],
     ['/ads-approvals', 'ads-approvals-page'],
     ['/live-ads', 'live-ads-page'],
     ['/ads-settings', 'ads-settings-page'],
     ['/dms', 'dm-overview-page'],
     ['/dms/comments', 'inbox-page'],
     ['/dms/instagram', 'dm-chat-page:instagram'],
+    // Not a network's chat: Automation has an address of its own under the same path.
+    ['/dms/automation', 'dm-automation-page'],
+    ['/dms/followers', 'followers-page'],
     ['/settings/social-accounts', 'social-accounts-page'],
     ['/publish/calendar', 'social-calendar-page'],
     ['/publish/pod-promos', 'pod-promos-page'],
@@ -228,6 +278,11 @@ describe('App routing', () => {
     ['/app-popups', 'campaigns-page:POPUP'],
     ['/status', 'campaigns-page:STATUS'],
     ['/status?selectedtab=earlier', 'campaigns-page:STATUS?selectedtab=earlier'],
+    // Occasions became a group: the apps' looks keep their tab, their look and whatever the link carried.
+    ['/occasions', 'app-occasions-page'],
+    ['/occasions?selectedtab=store', 'app-occasions-page?selectedtab=store'],
+    ['/occasions/themes/new', 'app-theme-editor:new:/occasions/app/themes/new'],
+    ['/occasions/themes/new%20year?from=mail', 'app-theme-editor:new year:/occasions/app/themes/new%20year?from=mail'],
   ])('sends the old address %s to the page that moved', (path, text) => {
     setToken('tok');
     renderWithProviders(<App />, { initialEntries: [path] });

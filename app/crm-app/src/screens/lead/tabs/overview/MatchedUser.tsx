@@ -2,7 +2,9 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { CRM_DASH } from '@duncit/utils';
 
+import { LeadAvatar } from '@/components/LeadAvatar';
 import { ToneChip } from '@/components/ToneChip';
+import { MOBILE } from '@/constants/design';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { useTranslation } from '@/hooks/useTranslation';
 import { EmailStatusBadge } from '../contacts/EmailStatusBadge';
@@ -43,14 +45,20 @@ function PlatformIcons({ used }: Readonly<{ used: readonly string[] }>) {
           ? t('ui.platforms.used', { vars: { platform: name } })
           : t('ui.platforms.notUsed', { vars: { platform: name } });
         return (
-          <MaterialCommunityIcons
+          // The label sits on the wrapper: an icon draws nothing until its font is loaded.
+          <XStack
             key={platform.key}
-            name={platform.icon}
-            size={18}
-            color={isUsed ? theme.color?.val : theme.borderColor?.val}
-            accessibilityLabel={label}
+            accessible
+            role="img"
+            aria-label={label}
             testID={`matched-platform-${platform.key}-${usage}`}
-          />
+          >
+            <MaterialCommunityIcons
+              name={platform.icon}
+              size={18}
+              color={isUsed ? theme.color?.val : theme.borderColor?.val}
+            />
+          </XStack>
         );
       })}
     </XStack>
@@ -61,6 +69,7 @@ function PlatformIcons({ used }: Readonly<{ used: readonly string[] }>) {
 export function MatchedUserCard({ matched }: Readonly<{ matched: MatchedUser }>) {
   const { t } = useTranslation();
   const statuses = useEmailStatuses(matched.email ? [matched.email] : []);
+  const name = matched.full_name || t('crm.leadDetail.duncitUser');
   const contact = [matched.email, matched.phone].filter(Boolean).join(' · ') || CRM_DASH;
   return (
     <YStack
@@ -72,9 +81,17 @@ export function MatchedUserCard({ matched }: Readonly<{ matched: MatchedUser }>)
       backgroundColor="$surface"
       testID="matched-user-box"
     >
-      <XStack alignItems="center" gap="$2" flexWrap="wrap">
-        <Text fontWeight="800">{matched.full_name || t('crm.leadDetail.duncitUser')}</Text>
-        <MatchedUserChip matched={matched} />
+      <XStack alignItems="center" gap="$2">
+        <LeadAvatar
+          name={name}
+          photo={matched.profile_photo}
+          size={MOBILE.avatar}
+          testID="matched-user-photo"
+        />
+        <XStack flex={1} alignItems="center" gap="$2" flexWrap="wrap">
+          <Text fontWeight="800">{name}</Text>
+          <MatchedUserChip matched={matched} />
+        </XStack>
       </XStack>
       <XStack alignItems="center" gap="$2" flexWrap="wrap">
         <Text color="$muted" fontSize="$2">

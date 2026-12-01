@@ -20,8 +20,14 @@ const toRef = (key: string) => {
   return { lead_type, id };
 };
 
+interface Props {
+  listId: string;
+  /** When the contact mapping last looked them up, so the table asks again after it has. */
+  checkedAt: string;
+}
+
 /** The members of a LIVE or GROWING list: ticked, a row range or all of them can be taken out. */
-export default function RemovableMembers({ listId }: Readonly<{ listId: string }>) {
+export default function RemovableMembers({ listId, checkedAt }: Readonly<Props>) {
   const { t } = useTranslation();
   const client = useApolloClient();
   const [snapshot, setSnapshot] = useState<TableQuerySnapshot>(NO_QUERY);
@@ -72,7 +78,7 @@ export default function RemovableMembers({ listId }: Readonly<{ listId: string }
         query={CRM_AUDIENCE_MEMBERS_TABLE}
         root="crmAudienceMembersTable"
         variables={{ list_id: listId }}
-        version={`${listId}:${reload}`}
+        version={`${listId}:${reload}:${checkedAt}`}
         selection={ticks}
         onQueryChange={setSnapshot}
       />

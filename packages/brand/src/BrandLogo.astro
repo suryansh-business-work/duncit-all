@@ -31,7 +31,7 @@ interface Props {
   loading?: 'eager' | 'lazy';
   /** Lets an empty mark fetch branding in the browser. Omit and it will not. */
   graphqlUrl?: string | null;
-  /** Which admin logo to ask for when it does. */
+  /** Which admin logo to ask for when it does. Also marks the mark (`data-brand-logo`) for an occasion's own logo. */
   variant?: 'header' | 'footer';
 }
 
@@ -53,7 +53,7 @@ const fontSize = Math.round(height * 0.5);
 
 {
   href ? (
-    <a href={href} class:list={['duncit-mark', className]} aria-label={`${name} — home`}>
+    <a href={href} class:list={['duncit-mark', className]} data-brand-logo={variant} aria-label={`${name} — home`}>
       {src ? (
         <img src={src} alt={name} style={`height:${height}px; width:auto`} loading={loading} />
       ) : (
@@ -73,7 +73,7 @@ const fontSize = Math.round(height * 0.5);
       )}
     </a>
   ) : (
-    <span class:list={['duncit-mark', className]}>
+    <span class:list={['duncit-mark', className]} data-brand-logo={variant}>
       {src ? (
         <img src={src} alt={name} style={`height:${height}px; width:auto`} loading={loading} />
       ) : (

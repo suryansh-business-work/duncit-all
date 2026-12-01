@@ -14,6 +14,9 @@ const none = { $literal: 0 };
 /** People it reached where the network counts them, else how often it was seen. */
 const SEEN = { $ifNull: ['$figures.reach', { $ifNull: ['$figures.views', 0] }] };
 
+/** Its posts that the network no longer has, once for each account. */
+const GONE = { $size: { $filter: { input: '$published', as: 'post', cond: { $ne: [{ $ifNull: ['$$post.gone_at', null] }, null] } } } };
+
 /**
  * A campaign of posts as a row:
  *  - total, reachable   whoever followed its accounts when it was launched
@@ -60,6 +63,7 @@ const stages = (channel: CampaignChannel): PipelineStage[] => [
       unsubscribed: none,
       skipped: none,
       failed: '$failed_count',
+      deleted_posts: GONE,
       opens: { $ifNull: ['$figures.views', 0] },
       clicks: '$click_count',
       machine_opens: none,

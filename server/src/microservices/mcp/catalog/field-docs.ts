@@ -1,12 +1,24 @@
+import { AI_LIMIT_DOCS } from './docs/ai-limits.docs';
+import { AUDIENCE_CONTACT_DOCS } from './docs/audience-contacts.docs';
 import { CAMPAIGN_APP_DOCS } from './docs/campaigns-app.docs';
 import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
 import { CAMPAIGN_DOCS } from './docs/campaigns.docs';
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
+import { COMPETITOR_DOCS } from './docs/competitors.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
+import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
+import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
+import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
+import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
+import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
+import { SOCIAL_POST_INSIGHTS_DOCS } from './docs/social-post-insights.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
+import { WORKFLOW_DOCS } from './docs/workflows.docs';
+import { VIDEO_GEN_DOCS } from './docs/video-gen.docs';
+import { WEBSITE_EXPERIENCE_DOCS } from './docs/website-experience.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -44,15 +56,27 @@ export type FieldDocs = Readonly<Record<string, FieldDoc>>;
 
 export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
   Object.entries({
+    ...AI_LIMIT_DOCS,
+    ...AUDIENCE_CONTACT_DOCS,
     ...CAMPAIGN_DOCS,
     ...CAMPAIGN_WHATSAPP_DOCS,
     ...CAMPAIGN_APP_DOCS,
     ...CAMPAIGN_SOCIAL_DOCS,
     ...COMMISSION_OFFER_DOCS,
+    ...COMPETITOR_DOCS,
     ...HOST_MONEY_DOCS,
+    ...MARKETING_ALERT_DOCS,
     ...MOBILE_APP_DOCS,
     ...OPENAI_MODEL_DOCS,
+    ...SOCIAL_CALENDAR_DOCS,
+    ...SOCIAL_CHAT_DOCS,
+    ...SOCIAL_FOLLOWER_DOCS,
+    ...SOCIAL_COMMENT_DOCS,
+    ...SOCIAL_POST_INSIGHTS_DOCS,
     ...UPLOAD_PART_DOCS,
+    ...WORKFLOW_DOCS,
+    ...VIDEO_GEN_DOCS,
+    ...WEBSITE_EXPERIENCE_DOCS,
   })
 );
 

@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { Alert, Box, Button, Chip, Collapse, FormControlLabel, Paper, Stack, Switch, Typography } from '@mui/material';
-import type { IntelConnector, IntelTestResult } from '@duncit/gql-types';
+import type { IntelConnector, IntelSyncProgress, IntelTestResult } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/app-settings';
 import { ConfirmDialog } from '@duncit/dialogs';
 import { fireAndForget } from '@duncit/logs';
 import { ENV_LABEL_KEYS } from '../../../components/sources';
+import ConnectorStatusChip from '../../../components/sync/ConnectorStatusChip';
+import ScheduleLine from '../../../components/sync/ScheduleLine';
+import SyncProgressBar from '../../../components/sync/SyncProgressBar';
 import { intelLog } from '../../../lib/logger';
 import { relativeTime } from '../../../lib/time';
-import { CONNECTOR_STATUS_COLOR, CONNECTOR_STATUS_KEYS } from '../../sync/ConnectorFreshness';
+import DatabaseInfo from './database/DatabaseInfo';
 import ToolsTable from './ToolsTable';
 import type { useConnectorActions } from './useConnectorActions';
 
@@ -17,6 +20,8 @@ interface Props {
   builtin: boolean;
   actions: ReturnType<typeof useConnectorActions>;
   testResult: IntelTestResult | null;
+  /** Its sync that is waiting or running now, if there is one. */
+  run?: IntelSyncProgress | null;
   onEdit: () => void;
 }
 
@@ -26,31 +31,24 @@ const GMAIL_OAUTH_ENTRY = 'oauth';
 
 const bg = (p: Promise<unknown>, what: string) => fireAndForget(p, intelLog, '/setting', `ConnectorCard.${what}`);
 
-/** How many collections a database connector permits; an unreadable config permits none. */
-function permittedCount(config: string): number {
-  try {
-    const parsed = JSON.parse(config) as { collections?: unknown };
-    return Array.isArray(parsed.collections) ? parsed.collections.length : 0;
-  } catch {
-    return 0;
-  }
-}
+/** What is still missing, in the console's words; a kind without its own words shows the server's. */
+const SETUP_KEYS: Record<string, string> = { MONGODB: 'intel.settings.connectors.builtinNoCollections', SLACK: 'intel.settings.connectors.noChannels' };
 
-/** One connector: state, credentials entry, freshness, and Test / Sync / Edit / Enable / Delete (+ tools for MCP). */
-export default function ConnectorCard({ connector: c, builtin, actions, testResult, onEdit }: Readonly<Props>) {
+/** One connector: state, credentials entry, how far its sync is, last and next sync, and Test / Sync / Edit / Enable / Delete (+ sizes for a database, tools for MCP). */
+export default function ConnectorCard({ connector: c, builtin, actions, testResult, run = null, onEdit }: Readonly<Props>) {
   const { t } = useTranslation();
   const [confirm, setConfirm] = useState(false);
   const [showTools, setShowTools] = useState(false);
   const duncitMcp = c.kind === 'MCP' && c.env_entry_id === DUNCIT_MCP_ENTRY;
   const remoteMcp = c.kind === 'MCP' && !duncitMcp;
   const oauthGmail = c.kind === 'GMAIL' && c.env_entry_id === GMAIL_OAUTH_ENTRY;
-  const pickCollections = builtin && c.kind === 'MONGODB' && permittedCount(c.config) === 0;
+  const setupKey = SETUP_KEYS[c.kind];
   return (
     <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
         <Typography variant="subtitle1" sx={{ fontWeight: 700, flex: 1, minWidth: 160 }}>{c.name}</Typography>
         <Chip size="small" label={t(ENV_LABEL_KEYS[c.environment] ?? 'intel.env.STAGING')} color={c.environment === 'PRODUCTION' ? 'error' : 'default'} variant="outlined" />
-        <Chip size="small" color={CONNECTOR_STATUS_COLOR[c.status] ?? 'default'} label={t(CONNECTOR_STATUS_KEYS[c.status] ?? 'intel.sync.status.IDLE')} />
+        <ConnectorStatusChip connector={c} syncing={Boolean(run)} />
         <FormControlLabel control={<Switch checked={c.enabled} onChange={() => bg(actions.toggle(c), 'toggle')} />} label={c.enabled ? t('intel.settings.connectors.on') : t('intel.settings.connectors.off')} />
       </Stack>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -59,8 +57,11 @@ export default function ConnectorCard({ connector: c, builtin, actions, testResu
       <Typography variant="caption" color="text.secondary" component="p">
         {t('intel.settings.connectors.freshness', { vars: { when: relativeTime(c.last_sync_at, t), count: c.kind === 'MCP' ? c.tools.length : c.indexed_count } })}
       </Typography>
+      <ScheduleLine connector={c} />
+      {run && <SyncProgressBar run={run} name={c.name} />}
       {duncitMcp && <Alert severity="info" sx={{ mt: 1 }}>{t('intel.settings.connectors.duncitNote')}</Alert>}
-      {pickCollections && <Alert severity="info" sx={{ mt: 1 }}>{t('intel.settings.connectors.builtinNoCollections')}</Alert>}
+      {c.setup_needed && <Alert severity="warning" sx={{ mt: 1 }}>{setupKey ? t(setupKey) : c.setup_needed}</Alert>}
+      {c.kind === 'MONGODB' && <DatabaseInfo key={c.config} connector={c} />}
       {c.last_error && <Alert severity="error" sx={{ mt: 1 }}>{c.last_error}</Alert>}
       {testResult && (
         <Alert severity={testResult.ok ? 'success' : 'error'} sx={{ mt: 1 }}>
@@ -70,7 +71,7 @@ export default function ConnectorCard({ connector: c, builtin, actions, testResu
       )}
       <Stack direction="row" sx={{ mt: 1.5, flexWrap: 'wrap', gap: 1 }}>
         <Button size="small" variant="outlined" disabled={actions.testing} onClick={() => bg(actions.test(c), 'test')}>{t('intel.settings.connectors.test')}</Button>
-        <Button size="small" disabled={!c.enabled} onClick={() => bg(actions.sync(c, false), 'sync')}>{t('intel.sync.syncNow')}</Button>
+        <Button size="small" disabled={!c.enabled || Boolean(run)} onClick={() => bg(actions.sync(c, false), 'sync')}>{run ? t('intel.sync.progress.syncing') : t('intel.sync.syncNow')}</Button>
         {remoteMcp && (
           <>
             <Button size="small" disabled={actions.discovering} onClick={() => bg(actions.discover(c), 'discover')}>{t('intel.settings.connectors.discover')}</Button>

@@ -11,13 +11,22 @@ const issues = (kind: Parameters<typeof makeConnectorSchema>[1], values: Record<
 
 describe('connector form validation', () => {
   it('accepts a read-only MongoDB connection on permitted collections', () => {
-    expect(issues('MONGODB', { ...base, config: { database: 'duncit', collections: ['pods', 'clubs'], access_mode: 'READ_ONLY' } })).toEqual([]);
+    expect(issues('MONGODB', { ...base, config: { database: 'duncit', collection_mode: 'CUSTOM', collections: ['pods', 'clubs'], excluded_collections: [], access_mode: 'READ_ONLY' } })).toEqual([]);
   });
 
   it('refuses a MongoDB connection for both environments, system collections and a missing entry', () => {
     expect(issues('MONGODB', { ...base, environment: 'BOTH', config: EMPTY_CONFIG.MONGODB })).toEqual(['environment: intel.settings.connectors.mongoOneEnv']);
     expect(issues('MONGODB', { ...base, config: { ...EMPTY_CONFIG.MONGODB, collections: ['system.users'] } })).toEqual(['config.collections.0: intel.settings.connectors.collectionInvalid']);
     expect(issues('MONGODB', { ...base, env_entry_id: '', config: EMPTY_CONFIG.MONGODB })).toEqual(['env_entry_id: intel.settings.connectors.entryRequired']);
+  });
+
+  it('lets automatic collections only be read, and chosen ones be changed', () => {
+    const config = { ...EMPTY_CONFIG.MONGODB, collection_mode: 'AUTO', excluded_collections: ['users'] };
+    expect(issues('MONGODB', { ...base, config })).toEqual([]);
+    expect(issues('MONGODB', { ...base, config: { ...config, access_mode: 'READ_WRITE' } })).toEqual(['config.access_mode: intel.settings.connectors.autoReadOnly']);
+    expect(issues('MONGODB', { ...base, config: { ...config, collection_mode: 'CUSTOM', access_mode: 'READ_WRITE' } })).toEqual([]);
+    expect(issues('MONGODB', { ...base, config: { ...config, excluded_collections: ['system.users'] } })).toEqual(['config.excluded_collections.0: intel.settings.connectors.collectionInvalid']);
+    expect(issues('MONGODB', { ...base, config: { ...config, collection_mode: 'EVERYTHING' } })).toHaveLength(1);
   });
 
   it('lets non-database sources cover both environments', () => {
@@ -76,8 +85,8 @@ describe('built-in sources', () => {
   });
 
   it('keeps a built-in database card on its saved source and environment', () => {
-    const saved = { name: 'Staging database', environment: 'STAGING', env_entry_id: 'staging', enabled: true, config: '{"database":"","collections":["pods"],"access_mode":"READ_ONLY"}' } as IntelConnector;
-    expect(toConnectorValues('MONGODB', saved, [staging])).toEqual({ name: 'Staging database', environment: 'STAGING', env_entry_id: 'staging', enabled: true, config: { database: '', collections: ['pods'], access_mode: 'READ_ONLY' } });
+    const saved = { name: 'Staging database', environment: 'STAGING', env_entry_id: 'staging', enabled: true, config: '{"database":"","collection_mode":"AUTO","collections":["pods"],"access_mode":"READ_ONLY"}' } as IntelConnector;
+    expect(toConnectorValues('MONGODB', saved, [staging])).toEqual({ name: 'Staging database', environment: 'STAGING', env_entry_id: 'staging', enabled: true, config: { database: '', collection_mode: 'AUTO', collections: ['pods'], excluded_collections: [], access_mode: 'READ_ONLY' } });
     expect(issues('MONGODB', toConnectorValues('MONGODB', saved, [staging]))).toEqual([]);
   });
 });

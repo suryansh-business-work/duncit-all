@@ -901,9 +901,9 @@ export const OTHER_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'GA tag loads only after consent and per-site config',
         description:
-          'The page asks googleAnalyticsTag(site) for its GA4 id (Tech > Google Analytics) only once analytics is allowed, then installs gtag.js; a site with no id configured loads nothing.',
+          'The page asks googleAnalyticsTag(site) for its GA4 id (Analytics > Google Analytics > Website tags) only once analytics is allowed, then installs gtag.js; a site with no id configured loads nothing.',
         steps: [
-          ['Configure a GA4 id for MAIN in Tech > Google Analytics', 'Saved'],
+          ['Configure a GA4 id for MAIN in Analytics > Google Analytics > Website tags', 'Saved'],
           ['Open duncit.com before answering the banner', 'No googleAnalyticsTag request and no gtag.js'],
           ['Click Accept all', 'gtag.js loads with id=<G-...> without a reload'],
           ['Open a site with no id configured and accept', 'googleAnalyticsTag returns null and no gtag.js loads'],

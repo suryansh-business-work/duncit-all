@@ -1,21 +1,9 @@
-import type { CrmContact, EcommLead } from '../../api/crm.types';
+import { crmCleanContacts as cleanContacts, crmCleanList as cleanList } from '@duncit/utils';
+import type { EcommLead } from '../../api/crm.types';
 import { emptyContact } from '../fields/ContactsField';
 import { cleanSocialLinks, socialLinksToForm } from '../validation/socialLinks';
 import { cleanServices, servicesToForm } from '../validation/services';
 import { ecommLeadInitialValues, type EcommLeadFormValues } from './ecomm-lead.types';
-
-const cleanContacts = (contacts: CrmContact[]) =>
-  contacts
-    .filter((c) => c.name || c.mobile_number || c.email || c.whatsapp_number)
-    .map((c) => ({
-      name: c.name.trim(),
-      role: c.role.trim(),
-      mobile_number: c.mobile_number.trim(),
-      whatsapp_number: c.whatsapp_number.trim(),
-      email: c.email.trim(),
-    }));
-
-const cleanList = (items: string[]) => items.map((t) => t.trim()).filter(Boolean);
 
 /** Form values → GraphQL EcommLeadInput. */
 export function toEcommLeadInput(v: EcommLeadFormValues) {

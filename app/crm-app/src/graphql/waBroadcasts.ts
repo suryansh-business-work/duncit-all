@@ -7,6 +7,7 @@ import { gql } from '@/generated/graphql';
 export const CrmAppWaBroadcastFieldsFragment = gql(`
   fragment CrmAppWaBroadcastFields on WaBroadcast {
     id
+    account_phone
     name
     status
     pause_reason
@@ -60,8 +61,8 @@ export const CrmAppWaSetBroadcastStatusDocument = gql(`
 `);
 
 export const CrmAppWaPreviewBroadcastDocument = gql(`
-  query CrmAppWaPreviewBroadcast($selection: WaSelectionInput!, $text: String) {
-    waPreviewBroadcast(selection: $selection, text: $text) {
+  query CrmAppWaPreviewBroadcast($selection: WaSelectionInput!, $text: String, $account_id: ID) {
+    waPreviewBroadcast(selection: $selection, text: $text, account_id: $account_id) {
       matched
       eligible
       do_not_campaign

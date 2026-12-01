@@ -26,6 +26,19 @@ export const appConfig = {
   nav: [
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     {
+      label: 'Usage & Limits', labelKey: 'shell.nav.aiUsageLimits',
+      icon: 'payments',
+      children: [
+        { label: 'Overview', labelKey: 'shell.nav.overview', to: '/limits', icon: 'dashboard' },
+        { label: 'People', labelKey: 'shell.nav.aiLimitPeople', to: '/limits/people', icon: 'people' },
+        { label: 'Apps & Portals', labelKey: 'shell.nav.aiLimitApps', to: '/limits/apps', icon: 'hub' },
+        { label: 'History', labelKey: 'shell.nav.history', to: '/limits/history', icon: 'analytics' },
+        { label: 'Own Subscriptions', labelKey: 'shell.nav.aiOwnSubscriptions', to: '/limits/subscriptions', icon: 'wallet' },
+        { label: 'Requests', labelKey: 'shell.nav.aiLimitRequests', to: '/limits/requests', icon: 'notifications' },
+        { label: 'Settings', labelKey: 'shell.nav.settings', to: '/limits/settings', icon: 'settings' },
+      ],
+    },
+    {
       label: 'AI Library', labelKey: 'shell.nav.aiLibrary',
       icon: 'library',
       children: [
@@ -62,17 +75,32 @@ export const appConfig = {
       icon: 'forum',
       children: [
         { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/ask-duncit', icon: 'analytics' },
-        { label: 'Live Conversations', labelKey: 'shell.nav.liveConversations', to: '/ask-duncit/live', icon: 'chat' },
-        { label: 'Chat History & Logs', labelKey: 'shell.nav.chatLogs', to: '/ask-duncit/logs', icon: 'article' },
-        { label: 'Out-of-Context Queries', labelKey: 'shell.nav.outOfContext', to: '/ask-duncit/out-of-context', icon: 'help' },
-        { label: 'Security & Access Violations', labelKey: 'shell.nav.securityViolations', to: '/ask-duncit/violations', icon: 'shield' },
-        { label: 'MCP & Tool Management', labelKey: 'shell.nav.mcpTools', to: '/ask-duncit/tools', icon: 'tools' },
+        { label: 'Prompt Context', labelKey: 'shell.nav.promptContext', to: '/ask-duncit/context', icon: 'library' },
         { label: 'Knowledge Base', labelKey: 'shell.nav.knowledgeBase', to: '/ask-duncit/knowledge', icon: 'menuBook' },
-        { label: 'Model & LLM Settings', labelKey: 'shell.nav.modelSettings', to: '/ask-duncit/models', icon: 'ai' },
         { label: 'Prompt Management', labelKey: 'shell.nav.promptManagement', to: '/ask-duncit/prompts', icon: 'quote' },
+        { label: 'Model & LLM Settings', labelKey: 'shell.nav.modelSettings', to: '/ask-duncit/models', icon: 'ai' },
         { label: 'Feedback & Evaluation', labelKey: 'shell.nav.feedbackEvaluation', to: '/ask-duncit/feedback', icon: 'feedback' },
         { label: 'Cost & Usage Analytics', labelKey: 'shell.nav.costUsage', to: '/ask-duncit/cost', icon: 'payments' },
         { label: 'Feature Flags', labelKey: 'shell.nav.featureFlags', to: '/ask-duncit/flags', icon: 'flag' },
+      ],
+    },
+    {
+      label: 'Ask Duncit Logs', labelKey: 'shell.nav.askDuncitLogs',
+      icon: 'article',
+      children: [
+        { label: 'All Logs', labelKey: 'shell.nav.allLogs', to: '/ask-duncit/logs', icon: 'article' },
+        { label: 'Live Conversations', labelKey: 'shell.nav.liveConversations', to: '/ask-duncit/live', icon: 'chat' },
+        { label: 'Out-of-Context Queries', labelKey: 'shell.nav.outOfContext', to: '/ask-duncit/out-of-context', icon: 'help' },
+        { label: 'Security & Access Violations', labelKey: 'shell.nav.securityViolations', to: '/ask-duncit/violations', icon: 'shield' },
+      ],
+    },
+    {
+      label: 'Ask Duncit Access', labelKey: 'shell.nav.askDuncitAccess',
+      icon: 'shield',
+      children: [
+        { label: 'User Access', labelKey: 'shell.nav.userAccess', to: '/ask-duncit/users', icon: 'people' },
+        { label: 'MCP & Tool Management', labelKey: 'shell.nav.mcpTools', to: '/ask-duncit/tools', icon: 'tools' },
+        { label: 'Prompt Injection', labelKey: 'shell.nav.promptInjection', to: '/ask-duncit/guard', icon: 'shield' },
         { label: 'AI Agent Control Center', labelKey: 'shell.nav.agentControlCenter', to: '/ask-duncit/control-center', icon: 'tune' },
       ],
     },

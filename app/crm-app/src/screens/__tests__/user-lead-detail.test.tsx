@@ -1,6 +1,8 @@
+import * as Clipboard from 'expo-clipboard';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Linking, Share } from 'react-native';
 
+import { useLeadEvents } from '@/features/wa-leads/leadEvents';
 import * as docs from '@/graphql/userLeads';
 import * as ops from '@/graphql/waOps';
 import { dialNumber } from '@/services/dialer';
@@ -209,6 +211,7 @@ describe('UserLeadDetailScreen — overview', () => {
   });
 
   it('deletes after a confirm and goes back, or keeps the dialog with the reason', async () => {
+    const { deletions } = useLeadEvents.getState();
     answers.set(docs.CrmAppDeleteUserLeadDocument, () => {
       throw new Error('offline');
     });
@@ -223,6 +226,8 @@ describe('UserLeadDetailScreen — overview', () => {
     await press('user-lead-delete-dialog-confirm');
     expect(callsTo(docs.CrmAppDeleteUserLeadDocument).at(-1)?.[1]).toEqual({ id: 'u1' });
     expect(mockNav.goBack).toHaveBeenCalled();
+    // Only the delete that worked is told to the list.
+    expect(useLeadEvents.getState().deletions).toBe(deletions + 1);
   });
 
   it('keeps the lead when the delete is cancelled', async () => {
@@ -279,6 +284,17 @@ describe('UserLeadDetailScreen — messages and insight', () => {
     expect(await screen.findByText('Wants to run on Sundays.')).toBeOnTheScreen();
     expect(screen.getByText('None')).toBeOnTheScreen();
     expect(screen.getByText('Read again')).toBeOnTheScreen();
+    await press('wa-insight-copy');
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith('Hi Asha, join us Sunday?');
+    expect(screen.getByTestId('wa-insight-copied')).toHaveTextContent(/Reply copied/);
+    (Clipboard.setStringAsync as jest.Mock).mockRejectedValueOnce(new Error('denied'));
+    await press('wa-insight-copy');
+    expect(screen.getByTestId('wa-insight-copied')).toHaveTextContent(
+      /The reply could not be copied\./,
+    );
+    (Clipboard.setStringAsync as jest.Mock).mockResolvedValueOnce(false);
+    await press('wa-insight-copy');
+    expect(screen.getByText('The reply could not be copied.')).toBeOnTheScreen();
     await press('wa-insight-share');
     expect(share).toHaveBeenCalledWith({ message: 'Hi Asha, join us Sunday?' });
     await press('wa-insight-use');

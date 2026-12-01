@@ -1,5 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
+import { transcribeInline } from '@modules/ai/speech/speech.interactive';
+import { registerSpeechIntegration } from '@modules/ai/speech/integration/speech.integrations';
 import { servamService, type ServamCue } from '@services/servam/servam.service';
 import { uploadToImagekit } from '@modules/platform/upload/upload.service';
 import { driveContent } from './reel.drive';
@@ -13,6 +15,20 @@ import { assertRoom, assetOf, badInput, load, notFound, reelRun, shortId, str, t
  * with timing onto the scenes that play the sound. Both are REEL runs — the
  * provider call is a recorded step with its API entry, the spec write another.
  */
+
+/** Subtitles: timed words for a clip or a voiceover. The words are kept on the reel's own spec. */
+export const REEL_SUBTITLES = 'reel_subtitles';
+registerSpeechIntegration({
+  key: REEL_SUBTITLES,
+  portal: 'marketing',
+  label: 'Reel Studio subtitles',
+  description: 'Captions cut from a reel’s voiceover, music or clips.',
+  default_enabled: true,
+  lane: 'BATCH',
+  legacy_provider: 'SARVAM',
+  ephemeral: true,
+  read_roles: [],
+});
 
 /** Where a reel's spoken tracks are filed in the media store. */
 export const VOICE_FOLDER = '/marketing/reels/voice';
@@ -204,17 +220,18 @@ export async function generateReelSubtitles(projectId: string, assetId: string, 
   const spec = await reelRun(doc, `Subtitles for "${doc.name}" from ${asset.name}`, actor, async (run) => {
     const cues = await run.step(
       'transcribe',
-      'Transcribe with Sarvam',
+      'Transcribe the sound',
       async () => {
         const source = await transcribeSource(asset);
         const started = Date.now();
-        const result = await servamService.transcribe({ ...source, fileName: asset.name, contentType: asset.mime_type || undefined, language: str(language) || null, withTimestamps: true });
-        await run.api({ service: 'Sarvam', method: 'POST', url: 'speech-to-text', status: result.ok ? 200 : 0, ms: Date.now() - started, summary: result.ok ? `${result.cues?.length ?? 0} cues` : result.message });
-        if (!result.ok) throw upstream(result.message);
-        if (!result.cues || result.cues.length === 0) throw upstream('Sarvam sent the words but no timing, so nothing could be placed.');
-        return result.cues;
+        const heard = await transcribeInline({ integration: REEL_SUBTITLES, bytes: source.bytes, url: source.audioUrl, fileName: asset.name, mimeType: asset.mime_type || '', language: str(language), userId: actor.id });
+        const cues = heard.ok && heard.timed ? heard.segments.map(({ start_ms, end_ms, text }) => ({ start_ms, end_ms, text })) : [];
+        await run.api({ service: heard.provider, method: 'POST', url: 'speech-to-text', status: heard.ok ? 200 : 0, ms: Date.now() - started, summary: heard.ok ? `${cues.length} cues` : heard.message });
+        if (!heard.ok) throw upstream(heard.message);
+        if (cues.length === 0) throw upstream('The words came back without timing, so nothing could be placed.');
+        return cues;
       },
-      { tool: 'sarvam.transcribe', input_summary: asset.name, summarize: (found) => `${found.length} cues` }
+      { tool: 'speech.transcribe', input_summary: asset.name, summarize: (found) => `${found.length} cues` }
     );
     return run.step('spec', 'Lay the captions on the scenes', async () => sanitizeSpec({ ...current, scenes: captionedScenes(current, asset.id, cues) }, doc.assets), {
       summarize: (result) => `${result.scenes.flatMap((scene) => scene.texts).filter((text) => text.style === 'CAPTION').length} captions`,

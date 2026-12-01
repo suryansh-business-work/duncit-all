@@ -12,12 +12,16 @@ import WaAiTaggingBar from '../../../../../components/wa-shared/WaAiTagging';
 import { useAiTagging } from '../../../../../components/wa-shared/WaAiTagging/useAiTagging';
 import { useWaAction } from '../../../../../components/wa-shared/useWaAction';
 import { useWaTableFetch } from '../../../../../components/wa-shared/useWaTableFetch';
+import type { WaAccount } from '../../../../../components/wa-shared/waAccounts.gql';
 import { WA_GROUPS, WA_SYNC_GROUP_MEMBERS, type GroupRow, type WaRef } from '../browser.gql';
 import { buildGroupColumns } from './groupColumns';
 
 const getRowId = (row: GroupRow) => row.id;
 
 interface Props {
+  /** The number of the account shown; '' for all of them. */
+  account: string;
+  accounts: readonly WaAccount[];
   community: WaRef | null;
   onClearCommunity: () => void;
   onOpenGroup: (group: WaRef) => void;
@@ -25,15 +29,15 @@ interface Props {
   refetchRef: RefObject<(() => void) | null>;
 }
 
-/** Every group the linked number is in. A row opens its people; AI reads the names for place and kind. */
-export default function GroupsTab({ community, onClearCommunity, onOpenGroup, connected, refetchRef }: Readonly<Props>) {
+/** Every group the linked accounts are in. A row opens its people; AI reads the names for place and kind. */
+export default function GroupsTab({ account, accounts, community, onClearCommunity, onOpenGroup, connected, refetchRef }: Readonly<Props>) {
   const { t } = useTranslation();
   const [busyJid, setBusyJid] = useState<string | null>(null);
   const { run, error, clearError } = useWaAction('GroupsTab');
   const [syncMembers] = useMutation<{ waSyncGroupMembers: number }, MutationWaSyncGroupMembersArgs>(WA_SYNC_GROUP_MEMBERS);
   const reload = useCallback(() => refetchRef.current?.(), [refetchRef]);
   const tagging = useAiTagging(reload);
-  const scope = useMemo(() => ({ community_jid: community?.jid ?? null }), [community]);
+  const scope = useMemo(() => ({ community_jid: community?.jid ?? null, account: account || null }), [community, account]);
   const fetchRows = useWaTableFetch<GroupRow>(WA_GROUPS, 'waGroups', scope);
 
   const refreshMembers = useCallback(
@@ -51,11 +55,12 @@ export default function GroupsTab({ community, onClearCommunity, onOpenGroup, co
   const columns = useMemo(
     () =>
       buildGroupColumns(t, {
+        accounts,
         connected,
         busyJid,
         onRefresh: (group) => fireAndForget(refreshMembers(group), logs.portal.crm, 'GroupsTab', 'refreshMembers'),
       }),
-    [t, connected, busyJid, refreshMembers],
+    [t, accounts, connected, busyJid, refreshMembers],
   );
   const openRow = useCallback((row: GroupRow) => onOpenGroup({ jid: row.group_jid, name: row.name }), [onOpenGroup]);
 

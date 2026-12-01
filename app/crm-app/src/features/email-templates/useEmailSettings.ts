@@ -15,8 +15,11 @@ import {
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
+import { imageCapMb } from '@/screens/lead/tabs/MediaUpload';
 import { errorMessage } from '@/utils/errors';
 import { EMAIL_MEDIA_FOLDERS, pickMedia, uploadPicked, type PickedMedia } from './pickMedia';
+
+const MB = 1024 * 1024;
 
 export type EmailSettings = CrmAppEmailTemplateSettingsQuery['crmEmailSettings'];
 export type BrandAsset = EmailSettings['assets'][number];
@@ -67,19 +70,31 @@ export function useEmailSettings() {
     }
   };
 
+  /** Why a picked file cannot join the library (its type, the admin's size cap), or null when it can. */
+  const refusal = (file: PickedMedia, max: number | null): string | null => {
+    const { name } = file;
+    if (!(CRM_EMAIL_IMAGE_TYPES as readonly string[]).includes(file.mimeType))
+      return t('crm.media.wrongType', { vars: { name } });
+    return max !== null && (file.sizeBytes ?? 0) > max * MB
+      ? t('crm.media.tooLarge', { vars: { name, max } })
+      : null;
+  };
+
   /** Upload the accepted files one by one; a refused or failed file is named and does not stop the rest. */
   const uploadAll = async (files: readonly PickedMedia[]) => {
     const problems: string[] = [];
     const done: { file: PickedMedia; url: string }[] = [];
+    const max = files.length > 0 ? await imageCapMb() : null;
     for (const file of files) {
-      if ((CRM_EMAIL_IMAGE_TYPES as readonly string[]).includes(file.mimeType)) {
+      const refused = refusal(file, max);
+      if (refused) {
+        problems.push(refused);
+      } else {
         try {
           done.push({ file, url: await uploadPicked(file, EMAIL_MEDIA_FOLDERS.brand) });
         } catch (err) {
           problems.push(`${file.name}: ${errorMessage(err, t('crmApp.common.saveFailed'))}`);
         }
-      } else {
-        problems.push(t('crm.media.wrongType', { vars: { name: file.name } }));
       }
     }
     setUploadErrors(problems);

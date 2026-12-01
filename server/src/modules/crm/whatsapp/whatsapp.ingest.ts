@@ -7,20 +7,22 @@ import {
   type WaMessageKind,
 } from './whatsapp.model.ops';
 import {
-  createWaClient,
   MESSAGES_PAGE,
   type GatewayHistoryMessage,
   type GatewayStoredMessage,
   type WaClient,
 } from './whatsapp.client';
-import { whatsappService } from './whatsapp.service';
+import { gatewayClient } from './whatsapp.gateway';
+import { connectedAccounts } from './whatsapp.accounts';
+import type { WaConnectionRow } from './whatsapp.service';
+import { accountState, getSafety } from './whatsapp.safety';
 import { bulkUpdate } from './whatsapp.bulk';
 import { normalizePhone } from './whatsapp.phone';
-import { waLogs } from './whatsapp.logs';
+import { errorText, waLogs } from './whatsapp.logs';
 
 /**
  * Reading messages into the CRM: a group's recent messages (for members' names and what they write),
- * one person's chat, and — every minute while connected — whatever is new on the linked account. A
+ * one person's chat, and — every minute while connected — whatever is new on each linked account. A
  * reply updates its lead and its bulk-send row, and a reply that asks to stop sets the lead's opt-out.
  */
 const KEY = 'default';
@@ -144,8 +146,8 @@ async function fillPhones(messages: IncomingWaMessage[]): Promise<void> {
   for (const m of unknown) m.phone = byJid.get(m.person_jid) ?? '';
 }
 
-/** Store the messages not stored before; returns only those. */
-async function storeNew(messages: IncomingWaMessage[]): Promise<IncomingWaMessage[]> {
+/** Store the messages not stored before, under the account they are on; returns only those. */
+async function storeNew(messages: IncomingWaMessage[], accountPhone: string | null): Promise<IncomingWaMessage[]> {
   const usable = [...new Map(messages.filter((m) => m.phone).map((m) => [m.id, m])).values()];
   if (usable.length === 0) return [];
   const res = await bulkUpdate(
@@ -156,6 +158,7 @@ async function storeNew(messages: IncomingWaMessage[]): Promise<IncomingWaMessag
         update: {
           $setOnInsert: {
             phone: m.phone,
+            account_phone: accountPhone,
             chat_jid: m.chat_jid,
             group_jid: m.group?.jid ?? null,
             group_name: m.group?.name ?? '',
@@ -333,12 +336,12 @@ async function applyOptOuts(messages: IncomingWaMessage[]): Promise<void> {
   });
 }
 
-/** Store what is new and update everyone it is about. Returns how many messages were new. */
-export async function ingest(messages: IncomingWaMessage[]): Promise<number> {
+/** Store what is new on an account and update everyone it is about. Returns how many messages were new. */
+export async function ingest(messages: IncomingWaMessage[], accountPhone: string | null): Promise<number> {
   await fillPhones(messages);
   await nameContacts(messages);
   await saveTicks(messages);
-  const fresh = await storeNew(messages);
+  const fresh = await storeNew(messages, accountPhone);
   if (fresh.length === 0) return 0;
   const totals = totalsByPhone(fresh);
   await updateContacts(totals);
@@ -348,12 +351,16 @@ export async function ingest(messages: IncomingWaMessage[]): Promise<number> {
   return fresh.length;
 }
 
-export async function recordGroupMessages(rows: GatewayHistoryMessage[], group: { jid: string; name: string }): Promise<number> {
+export async function recordGroupMessages(
+  rows: GatewayHistoryMessage[],
+  group: { jid: string; name: string },
+  accountPhone: string | null
+): Promise<number> {
   const messages = rows
     .filter((row) => !row.fromMe)
     .map((row) => fromHistory(row, group))
     .filter((m): m is IncomingWaMessage => m !== null);
-  return ingest(messages);
+  return ingest(messages, accountPhone);
 }
 
 /** The gateway chat id of a number. */
@@ -361,17 +368,35 @@ export const chatIdOf = (phone: string): string => `${phone}@c.us`;
 
 const PERSON_HISTORY = 100;
 
-/** Read one person's direct chat from WhatsApp into the CRM. */
-export async function syncPersonMessages(phone: string): Promise<number> {
-  const conn = await whatsappService.getConnection();
-  const client = createWaClient(conn.base_url, conn.api_key);
+/** Read one person's direct chat with one account into the CRM. */
+async function syncPersonOn(conn: WaConnectionRow, phone: string): Promise<number> {
+  const client = await gatewayClient();
   const rows = await client.history(conn.session_id, chatIdOf(phone), PERSON_HISTORY);
   const messages = rows
     .map((row) => fromHistory(row, null))
     .filter((m): m is IncomingWaMessage => m !== null)
     // The chat was asked for by its number, so a privacy id in it is still this person.
     .map((m) => ({ ...m, phone }));
-  return ingest(messages);
+  return ingest(messages, conn.phone ?? null);
+}
+
+/**
+ * Read one person's direct chats from WhatsApp into the CRM, from every account given. One account
+ * that cannot be read does not hide what the others have; all of them failing is the read's failure.
+ */
+export async function syncPersonMessages(phone: string, accounts: WaConnectionRow[]): Promise<number> {
+  const failures: unknown[] = [];
+  const counts = await inSequence(accounts, async (conn) => {
+    try {
+      return await syncPersonOn(conn, phone);
+    } catch (error) {
+      failures.push(error);
+      await waLogs.error('messages', error, 'Reading a chat from WhatsApp failed.', undefined, conn.key);
+      return 0;
+    }
+  });
+  if (failures.length > 0 && failures.length === accounts.length) throw new Error(errorText(failures[0]));
+  return counts.reduce((sum, count) => sum + count, 0);
 }
 
 /** Direct replies from privacy ids no contact explains: ask the gateway once for the number. */
@@ -392,29 +417,30 @@ async function readStored(client: WaClient, sessionId: string, since: number, pa
   return [...batch, ...(await readStored(client, sessionId, since, page + 1))];
 }
 
-/** Read everything new on the linked account. Returns how many messages were new. */
-export async function syncNewMessages(): Promise<number> {
-  const conn = await whatsappService.getConnection();
-  if (conn.status !== 'CONNECTED') return 0;
-  const safety = await WaSafetyModel.findOneAndUpdate(
-    { connection_key: KEY },
-    { $setOnInsert: { connection_key: KEY } },
-    { upsert: true, returnDocument: 'after' }
-  );
-  if (!safety?.sync_messages) return 0;
+/** Read everything new on one account. Returns how many messages were new. */
+async function syncAccountMessages(conn: WaConnectionRow): Promise<number> {
+  const state = await accountState(conn.key);
   const started = Date.now();
-  const since = safety.message_cursor > 0 ? safety.message_cursor - OVERLAP_MS : started - FIRST_LOOKBACK_MS;
-  const client = createWaClient(conn.base_url, conn.api_key);
+  const since = state.message_cursor > 0 ? state.message_cursor - OVERLAP_MS : started - FIRST_LOOKBACK_MS;
+  const client = await gatewayClient();
   let rows: GatewayStoredMessage[];
   try {
     rows = await readStored(client, conn.session_id, since);
   } catch (error) {
-    await waLogs.error('messages', error, 'Reading new messages failed.');
+    await waLogs.error('messages', error, 'Reading new messages failed.', undefined, conn.key);
     return 0;
   }
   const messages = rows.map(fromStored).filter((m): m is IncomingWaMessage => m !== null);
   await resolveUnknown(messages, client, conn.session_id);
-  const fresh = await ingest(messages);
-  await WaSafetyModel.updateOne({ connection_key: KEY }, { $max: { message_cursor: started } });
+  const fresh = await ingest(messages, conn.phone ?? null);
+  await WaSafetyModel.updateOne({ connection_key: conn.key }, { $max: { message_cursor: started } });
   return fresh;
+}
+
+/** Read everything new on every connected account. Returns how many messages were new. */
+export async function syncNewMessages(): Promise<number> {
+  const accounts = await connectedAccounts();
+  if (accounts.length === 0 || !(await getSafety()).sync_messages) return 0;
+  const counts = await inSequence(accounts, syncAccountMessages);
+  return counts.reduce((sum, count) => sum + count, 0);
 }

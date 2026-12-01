@@ -470,5 +470,6 @@ describe('every route mounts with no data behind it', () => {
 
     expect(container.innerHTML).not.toBe('');
     unmount();
-  });
+    // Every control of the heaviest screen (/competitors) took 28 s on one runner and 71 s on another.
+  }, 180_000);
 });

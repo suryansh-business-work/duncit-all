@@ -1189,6 +1189,12 @@ describe('processBackoutRefund (finance — one refund per request)', () => {
 });
 
 describe('getBookingForUser — booking deep link (receipt email CTA)', () => {
+  // The service loads the pod service on first use, which takes longer than a test is given on a
+  // runner where no earlier file has compiled it. Loaded here, the tests time the booking itself.
+  beforeAll(async () => {
+    await import('@modules/pods/pod/pod.service');
+  }, 60_000);
+
   const seedBooking = async () => {
     const club = await ClubModel.create({
       club_id: `club-${Math.random().toString(36).slice(2)}`,

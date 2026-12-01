@@ -7,6 +7,7 @@ import { StoreListingModel, type IStoreListing } from './storeListing.model';
 import { ascToken } from './appStoreConnect.gateway';
 import { listCategories } from './ascListing.gateway';
 import { readAscConfig } from './iosSigning.service';
+import { resealDemoPassword, sealDemoPassword } from './storeListing.secret';
 import { LISTING_LIMITS, LISTING_TEXT_LIMITS } from './store.limits';
 
 /**
@@ -48,7 +49,6 @@ const PLAIN_FIELDS = [
   'review_first_name',
   'review_last_name',
   'demo_account_name',
-  'demo_account_password',
 ] as const;
 
 const isHttpsUrl = (value: string): boolean => {
@@ -85,7 +85,7 @@ const upsertListing = (key: string, onInsert: Record<string, unknown>): Promise<
 
 /** The listing's own fields, without the document's. */
 const copyOf = (doc: IStoreListing): Record<string, unknown> => {
-  const fields = [...Object.keys(LISTING_TEXT_LIMITS), ...URL_FIELDS, ...LIST_FIELDS, ...PLAIN_FIELDS, 'demo_account_required', 'updated_by'];
+  const fields = [...Object.keys(LISTING_TEXT_LIMITS), ...URL_FIELDS, ...LIST_FIELDS, ...PLAIN_FIELDS, 'demo_account_password', 'demo_account_required', 'updated_by'];
   return Object.fromEntries(fields.map((field) => [field, doc.get(field)]));
 };
 
@@ -182,6 +182,18 @@ async function assertOwnContent(doc: IStoreListing, app: AppBuildApp): Promise<v
   }
 }
 
+/**
+ * The reviewer's password is write-only, so a form that does not know it sends
+ * it blank: blank keeps the one that is stored. Removing the account's name
+ * removes its password with it.
+ */
+function applyDemoPassword(doc: IStoreListing, input: Record<string, unknown>): void {
+  const typed = inputText(input.demo_account_password);
+  if (typed) doc.demo_account_password = sealDemoPassword(typed);
+  else if (input.demo_account_name !== undefined && !doc.demo_account_name) doc.demo_account_password = '';
+  else if (doc.demo_account_password) doc.demo_account_password = resealDemoPassword(doc.demo_account_password);
+}
+
 function applyListingInput(doc: IStoreListing, input: Record<string, unknown>): void {
   applyTextFields(doc, input);
   applyUrlFields(doc, input);
@@ -189,6 +201,7 @@ function applyListingInput(doc: IStoreListing, input: Record<string, unknown>): 
     if (input[field] === undefined) continue;
     doc.set(field, inputText(input[field]));
   }
+  applyDemoPassword(doc, input);
   if (input.demo_account_required !== undefined) doc.demo_account_required = Boolean(input.demo_account_required);
   if (!doc.locale) doc.locale = 'en-US';
 }
@@ -221,7 +234,7 @@ export async function updateStoreListing(
   return doc;
 }
 
-/** What the portal renders. The demo password is part of the form, so it is returned. */
+/** What the portal renders. The demo password never leaves the server: only whether there is one. */
 export function pubStoreListing(doc: IStoreListing) {
   return {
     locale: doc.locale || 'en-US',
@@ -241,7 +254,8 @@ export function pubStoreListing(doc: IStoreListing) {
     review_first_name: doc.review_first_name,
     review_last_name: doc.review_last_name,
     demo_account_name: doc.demo_account_name,
-    demo_account_password: doc.demo_account_password,
+    demo_account_password: '',
+    has_demo_password: Boolean(doc.demo_account_password),
     demo_account_required: doc.demo_account_required,
     review_notes: doc.review_notes,
     iphone_screenshots: doc.iphone_screenshots ?? [],

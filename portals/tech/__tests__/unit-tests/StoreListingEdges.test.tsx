@@ -32,7 +32,7 @@ const listing = (over: Record<string, unknown> = {}) => ({
   review_first_name: 'Ops',
   review_last_name: 'Team',
   demo_account_name: '',
-  demo_account_password: '',
+  has_demo_password: false,
   demo_account_required: false,
   review_notes: '',
   iphone_screenshots: [],

@@ -25,6 +25,7 @@ import * as uploads from './ascBuildUpload.gateway';
 import * as listings from './ascListing.gateway';
 import { syncScreenshotSet } from './ascScreenshots.gateway';
 import { addVersionToSubmission, openReviewSubmission, submitForReview } from './ascReview.gateway';
+import { openDemoPassword } from './storeListing.secret';
 import { getStoreListing, requireAppleListing } from './storeListing.service';
 import type { IStoreListing } from './storeListing.model';
 import { fetchStoreAssets } from './storeAssets';
@@ -96,7 +97,7 @@ function appleListingOf(doc: IStoreListing): listings.AppleListing {
       contactEmail: doc.contact_email,
       contactPhone: doc.contact_phone,
       demoAccountName: doc.demo_account_name,
-      demoAccountPassword: doc.demo_account_password,
+      demoAccountPassword: openDemoPassword(doc.demo_account_password),
       demoAccountRequired: doc.demo_account_required,
       notes: doc.review_notes,
     },

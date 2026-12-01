@@ -45,7 +45,7 @@ const listing = (over: Record<string, unknown> = {}) => ({
   review_first_name: 'Ops',
   review_last_name: 'Team',
   demo_account_name: '',
-  demo_account_password: '',
+  has_demo_password: false,
   demo_account_required: false,
   review_notes: '',
   iphone_screenshots: ['https://img.example.test/a.png'],
@@ -139,6 +139,21 @@ describe('Store listing page', () => {
     expect(mutation('UpdateStoreListing').mock.calls[0][0].variables.input).toMatchObject({
       demo_account_required: true,
       demo_account_name: 'demo@example.test',
+    });
+  });
+
+  it('asks for no password when one is saved, and sends it blank so it is kept', async () => {
+    seed({ demo_account_required: true, demo_account_name: 'demo@example.test', has_demo_password: true });
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
+    await screen.findByLabelText(/^App name/);
+    tab('Review & contact');
+    expect(await screen.findByText('A password is saved and is never shown. Leave this blank to keep it.')).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Demo account password/)).toHaveValue('');
+    save();
+    await waitFor(() => expect(mutation('UpdateStoreListing')).toHaveBeenCalled());
+    expect(mutation('UpdateStoreListing').mock.calls[0][0].variables.input).toMatchObject({
+      demo_account_name: 'demo@example.test',
+      demo_account_password: '',
     });
   });
 

@@ -59,8 +59,13 @@ const makeMessages = (t: Translate): StoreListingMessages => ({
 export default function StoreListingForm({ app, platform, listing, categories, busy, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
   const schema = useMemo(
-    () => storeListingSchema(makeMessages(t), { platform, supportsTablet: app.supports_tablet }),
-    [t, platform, app.supports_tablet]
+    () =>
+      storeListingSchema(makeMessages(t), {
+        platform,
+        supportsTablet: app.supports_tablet,
+        passwordSaved: listing.has_demo_password,
+      }),
+    [t, platform, app.supports_tablet, listing.has_demo_password]
   );
   const { control, handleSubmit, reset, watch, formState } = useForm<StoreListingValues, any, StoreListingValues>({
     defaultValues: toFormValues(listing, schema),
@@ -87,7 +92,7 @@ export default function StoreListingForm({ app, platform, listing, categories, b
   } else if (tabs.value === 'screenshots') {
     body = <ScreenshotFields control={control} platform={platform} supportsTablet={app.supports_tablet} />;
   } else if (tabs.value === 'review') {
-    body = <ReviewFields control={control} platform={platform} />;
+    body = <ReviewFields control={control} platform={platform} passwordSaved={listing.has_demo_password} />;
   } else if (tabs.value === 'preview') {
     body = <ListingPreview control={control} platform={platform} />;
   }

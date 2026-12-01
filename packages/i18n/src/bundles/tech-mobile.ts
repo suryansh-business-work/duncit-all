@@ -254,6 +254,7 @@ export const TECH_MOBILE_BUNDLE: NestedCatalogue = {
     setupAppleBusiness: 'Apple Business verification',
     setupCustomApp: 'Private distribution in App Store Connect',
     setupMdm: 'Device management (MDM)',
+    demoPasswordSaved: 'A password is saved and is never shown. Leave this blank to keep it.',
     setupNotStarted: 'Not started',
     setupInProgress: 'In progress',
     setupConfirmed: 'Done',

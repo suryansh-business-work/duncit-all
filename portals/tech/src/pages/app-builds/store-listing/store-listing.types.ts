@@ -54,6 +54,8 @@ const DEMO_ACCOUNT_FIELDS = ['demo_account_name', 'demo_account_password'] as co
 export interface ListingScope {
   platform: AppBuildPlatform;
   supportsTablet: boolean;
+  /** A reviewer password is stored already, so a blank one keeps it. */
+  passwordSaved: boolean;
 }
 
 /**
@@ -62,7 +64,7 @@ export interface ListingScope {
  * a list twenty minutes into a push. The demo account is required only while
  * App Review is told it needs one.
  */
-export const storeListingSchema = (m: StoreListingMessages, { platform, supportsTablet }: ListingScope) => {
+export const storeListingSchema = (m: StoreListingMessages, { platform, supportsTablet, passwordSaved }: ListingScope) => {
   // Each store asks for its own fields; the other store's stay as they are stored.
   const apple = platform === 'IOS';
   const play = !apple;
@@ -99,6 +101,7 @@ export const storeListingSchema = (m: StoreListingMessages, { platform, supports
     .superRefine((values, ctx) => {
       if (play || !values.demo_account_required) return;
       for (const field of DEMO_ACCOUNT_FIELDS) {
+        if (field === 'demo_account_password' && passwordSaved) continue;
         if (values[field] === '') ctx.addIssue({ code: 'custom', path: [field], message: m.required });
       }
     });
@@ -108,20 +111,23 @@ export type StoreListingSchema = ReturnType<typeof storeListingSchema>;
 export type StoreListingValues = z.infer<StoreListingSchema>;
 
 /** The server’s record: the editable fields, the websites’ screens (edited in Settings) and who saved them last. */
-export type StoreListing = StoreListingValues & {
+export type StoreListing = Omit<StoreListingValues, 'demo_account_password'> & {
+  has_demo_password: boolean;
   website_screenshots: string[];
   updated_by: string;
   updated_at: string | null;
 };
 
 /**
- * The form's values from the server's record — exactly the schema's fields, so
+ * The form's values from the server's record — exactly the schema's fields (the
+ * password, which the server never returns, starts blank), so
  * `updated_by`, `updated_at` and Apollo's `__typename` never reach the input.
  */
 export const toFormValues = (listing: StoreListing, schema: StoreListingSchema): StoreListingValues =>
-  Object.fromEntries(
-    Object.keys(schema.shape).map((key) => [key, listing[key as keyof StoreListingValues]])
-  ) as StoreListingValues;
+  ({
+    ...Object.fromEntries(Object.keys(schema.shape).map((key) => [key, listing[key as keyof StoreListing]])),
+    demo_account_password: '',
+  }) as StoreListingValues;
 
 /** Which tab a field lives on, so a failed save can open the tab that holds the error. */
 export type ListingSection = 'copy' | 'screenshots' | 'review' | 'preview' | 'checklist';

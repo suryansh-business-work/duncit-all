@@ -27,8 +27,10 @@ export const storeListingTypeDefs = gql`
     review_first_name: String!
     review_last_name: String!
     demo_account_name: String!
-    "Sent to Apple's review team only; returned here because the form has to edit it."
-    demo_account_password: String!
+    "Always blank: the password is write-only."
+    demo_account_password: String! @deprecated(reason: "Never returned any more. Read has_demo_password.")
+    "Whether a password is saved for the account Apple's reviewers sign in with. The password itself is never returned."
+    has_demo_password: Boolean!
     demo_account_required: Boolean!
     review_notes: String!
     iphone_screenshots: [String!]!
@@ -80,7 +82,7 @@ export const storeListingTypeDefs = gql`
     review_last_name: String
     "The account Apple's reviewers sign in with."
     demo_account_name: String
-    "Typed by a person in the Tech portal's Store Listing. Never asked for, or sent, in a chat."
+    "Typed by a person in the Tech portal's Store Listing. Never asked for, or sent, in a chat. Blank keeps the saved one."
     demo_account_password: String
     "Whether the reviewers need an account to use the app."
     demo_account_required: Boolean

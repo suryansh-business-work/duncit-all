@@ -126,6 +126,16 @@ describe('taken out', () => {
     expect(await checkAudience(ask({ audience: { ...ALL, removed: [key(silent)] } }))).toMatchObject({ reachable: 1, skips: [{ reason: 'REMOVED', count: 1 }] });
   });
 
+  it('nor does somebody with no account, in the app', async () => {
+    await member({ email: 'bo@x.com', first_name: 'Bo' });
+    await venue('Bo', { contacts: [contact({ name: 'Bo', email: 'bo@x.com' })] });
+    const stray = await venue('Stray', { contacts: [contact({ name: 'Stray', email: 'stray@x.com' })] });
+    await venue('Other', { contacts: [contact({ name: 'Other', email: 'other@x.com' })] });
+    const list = await leads();
+    const audience = { kind: 'LIST' as const, list_id: list.id, removed: [key(stray, 'VENUE_LEAD')] };
+    expect(await checkAudience(ask({ channel: 'POPUP', audience }))).toMatchObject({ total: 3, reachable: 1, no_account: 2, skips: [{ reason: 'NO_ACCOUNT', count: 2 }] });
+  });
+
   it('a typed-in number is taken out by the number', async () => {
     const numbers = [{ name: 'Dev', extension: '91', number: '9876500001' }, { name: 'Eve', extension: '91', number: '9876500002' }, { name: 'Bad', extension: '', number: '1' }];
     const audience = { kind: 'NUMBERS' as const, numbers, removed: ['CONTACT:919876500001'] };

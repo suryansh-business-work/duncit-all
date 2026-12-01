@@ -1,7 +1,7 @@
 import { mailPreferenceService } from '@modules/content/mailPreference/mailPreference.service';
 import { latestEmailChecks, type EmailCheck } from '../../crmAudience/crmAudience.lookups';
 import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
-import { NOBODY_BY_HAND, type ByHand } from '../campaignByHand';
+import type { ByHand } from '../campaignByHand';
 import type { CampaignPerson, IsExcluded } from '../campaignPeople';
 import type { CampaignSettings } from '../campaignSettings.model';
 import { DAY_MS, type SkipReason } from '../campaign.types';
@@ -9,7 +9,7 @@ import { askInChunks, heldBy, skipped, type Planned, type ReachPlan, type Skippe
 
 export interface EmailReachOptions {
   isExcluded: IsExcluded;
-  byHand?: ByHand;
+  byHand: ByHand;
   settings: Pick<CampaignSettings, 'email_cap_count' | 'email_cap_days'>;
   /** The campaign being sent: its own messages are not what the limit counts. */
   campaign_id?: string;
@@ -56,7 +56,7 @@ const addressOf = (found: Planned | SkipReason): string => (typeof found === 'st
 export async function emailPlan(people: readonly CampaignPerson[], options: EmailReachOptions): Promise<ReachPlan> {
   const anyLead = people.some((person) => person.type !== 'USER');
   const checks = anyLead ? await latestEmailChecks() : new Map<string, EmailCheck>();
-  const byHand = options.byHand ?? NOBODY_BY_HAND;
+  const { byHand } = options;
   const held = heldBy(people, byHand.isRemoved, (person) => addressOf(addressFor(person, checks, byHand)));
   const skip: Skipped[] = [];
   const wanted = new Map<string, Planned>();

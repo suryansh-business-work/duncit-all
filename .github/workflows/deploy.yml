@@ -749,7 +749,7 @@ jobs:
         uses: ./.github/actions/portal-ci
         with:
           workspace: server
-          typecheck: 'tsc -p tsconfig.json --noEmit'
+          typecheck: 'node --max-old-space-size=6144 node_modules/typescript/bin/tsc -p tsconfig.json --noEmit'
           test: 'test:ci'
       - uses: docker/setup-buildx-action@v4
         with:

@@ -159,6 +159,17 @@ describe('handing clips to the computer', () => {
     expect(String((await lease(device))._id)).toBe(second.id);
   });
 
+  it('keeps the order of clips made in the same instant, whichever was written first', async () => {
+    const { device } = await computer();
+    const [first, second] = await jobService.enqueue([CLIP, { ...CLIP, scene_id: 's2' }], WAN, ME);
+    const at = new Date('2026-12-01T10:00:00.000Z');
+    const stored = await VideoJobModel.collection.find({}).sort({ _id: 1 }).toArray();
+    expect(stored.map((job) => String(job._id))).toEqual([first.id, second.id]);
+    await VideoJobModel.collection.deleteMany({});
+    for (const job of [stored[1], stored[0]]) await VideoJobModel.collection.insertOne({ ...job, created_at: at });
+    expect(String((await lease(device))._id)).toBe(first.id);
+  });
+
   it('gives nothing to a computer that stopped being ready', async () => {
     const { device } = await computer();
     await jobService.enqueue([CLIP], WAN, ME);

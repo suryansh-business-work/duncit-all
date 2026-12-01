@@ -216,7 +216,8 @@ export async function leaseNext(device: IVideoDevice): Promise<IVideoJob | null>
   return VideoJobModel.findOneAndUpdate(
     { device_id: deviceId, status: 'QUEUED' },
     { $set: { status: 'RUNNING', lease_until: new Date(Date.now() + LEASE_MS), started_at: new Date() }, $inc: { attempts: 1 } },
-    { new: true, sort: { created_at: 1 } }
+    // Clips asked for together share an instant; their ids keep the order they were asked in.
+    { new: true, sort: { created_at: 1, _id: 1 } }
   );
 }
 

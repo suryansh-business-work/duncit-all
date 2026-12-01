@@ -1,7 +1,9 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import type { Control } from 'react-hook-form';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack, useTheme } from 'tamagui';
 
-import { useDuplicateCheck } from '@/features/leads/editor/useDuplicateCheck';
+import { MOBILE } from '@/constants/design';
+import { useDuplicateCheck, type DuplicateMatch } from '@/features/leads/editor/useDuplicateCheck';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { LeadFormValues } from './lead.types';
@@ -16,6 +18,48 @@ interface Props {
   kind: LeadKind;
   leadId: string | null;
   control: Control<LeadFormValues>;
+  /** Opens the lead that already has the value. */
+  onOpenLead: (kind: LeadKind, id: string) => void;
+}
+
+/** One value another lead has: what it is, which lead, in which city; tapping opens that lead. */
+function MatchRow({
+  match,
+  onOpenLead,
+}: Readonly<{ match: DuplicateMatch; onOpenLead: Props['onOpenLead'] }>) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const found = t('crm.duplicates.match', {
+    vars: {
+      field: t(FIELD_LABEL_KEY[match.field]),
+      value: match.value,
+      kind: t(`crmApp.kind.${match.entity_type}`),
+      name: match.lead_name || t('crm.duplicates.unnamed'),
+    },
+  });
+  const text = match.city ? `${found} · ${match.city}` : found;
+  return (
+    <XStack
+      role="button"
+      aria-label={`${text}. ${t('crmApp.mobile.openLead')}`}
+      onPress={() => onOpenLead(match.entity_type, match.lead_id)}
+      minHeight={MOBILE.touch}
+      alignItems="center"
+      gap="$2"
+      pressStyle={{ backgroundColor: '$hover' }}
+      testID={`lead-duplicate-${match.field}-${match.lead_id}`}
+    >
+      <Text flex={1} fontWeight="600">
+        {text}
+      </Text>
+      <MaterialIcons
+        name="open-in-new"
+        size={MOBILE.iconSm}
+        color={theme.accentText?.val}
+        accessibilityElementsHidden
+      />
+    </XStack>
+  );
 }
 
 /**
@@ -23,7 +67,7 @@ interface Props {
  * lead already has, and which lead. A polite live region, so a screen reader
  * hears it appear; the server blocks the save as the portal does.
  */
-export function DuplicateWarnings({ kind, leadId, control }: Readonly<Props>) {
+export function DuplicateWarnings({ kind, leadId, control, onOpenLead }: Readonly<Props>) {
   const { t } = useTranslation();
   const { matches, checking, failed } = useDuplicateCheck(kind, leadId, control);
 
@@ -40,19 +84,11 @@ export function DuplicateWarnings({ kind, leadId, control }: Readonly<Props>) {
           <Text fontWeight="700">{t('crm.duplicates.title')}</Text>
           <Text>{leadId ? t('crm.duplicates.introEdit') : t('crm.duplicates.intro')}</Text>
           {matches.map((match) => (
-            <Text
+            <MatchRow
               key={`${match.field}:${match.value}:${match.entity_type}:${match.lead_id}`}
-              fontWeight="600"
-            >
-              {t('crm.duplicates.match', {
-                vars: {
-                  field: t(FIELD_LABEL_KEY[match.field]),
-                  value: match.value,
-                  kind: t(`crmApp.kind.${match.entity_type}`),
-                  name: match.lead_name || t('crm.duplicates.unnamed'),
-                },
-              })}
-            </Text>
+              match={match}
+              onOpenLead={onOpenLead}
+            />
           ))}
         </YStack>
       ) : null}

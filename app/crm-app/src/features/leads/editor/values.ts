@@ -1,141 +1,167 @@
 import { emptyCrmContact, type CrmContactValues } from '@duncit/forms/schemas';
+import {
+  crmCleanContacts,
+  crmCleanList,
+  crmCleanServices,
+  crmCleanSocialLinks,
+  crmCleanTags,
+  crmNumberOrNull,
+  crmNumberText,
+  crmServicesToForm,
+  crmSocialLinksToForm,
+  type CrmLeadService,
+  type CrmLeadSocialLink,
+} from '@duncit/utils';
 
 import type { LeadKind } from '@/features/leads/leadKinds';
+import {
+  fieldInUse,
+  fieldValues,
+  type EditorField,
+  type ValueSpec,
+  type ValueType,
+} from './fields';
 import { KIND_EDITORS } from './kinds';
 
 /**
- * Form values ⇄ API, for every lead kind. Pure: the editor screen, the save
- * and their tests all go through these three functions.
+ * Form values ⇄ API, for every lead kind, driven by KIND_EDITORS. Pure: the
+ * editor screen, the save and their tests all go through these functions. The
+ * cleaning itself is shared with the portal (@duncit/utils crm-lead-form), so
+ * the phone and the web store the same data.
  */
 
 export type LeadFormValues = Record<string, unknown> & {
   contacts: CrmContactValues[];
+  services_offered: CrmLeadService[];
+  social_links: CrmLeadSocialLink[];
   next_follow_up_date: string | null;
 };
 
-type ServiceRow = { service: string; custom_name: string; description: string };
-type LinkRow = { name: string; url: string };
+/** A host lead linked to a venue, as the picker names it. */
+export interface LinkedHost {
+  id: string;
+  host_name: string;
+}
+
+const kindFields = (kind: LeadKind): EditorField[] =>
+  KIND_EDITORS[kind].sections.flatMap((section) => section.fields);
+
+/** Every value the kind's editor holds, in its order. */
+export const kindValues = (kind: LeadKind): ValueSpec[] => kindFields(kind).flatMap(fieldValues);
 
 /** A stored text or number as form text; anything else (null, an object) as empty. */
 function str(value: unknown): string {
   if (typeof value === 'string') return value;
-  if (typeof value === 'number') return String(value);
-  return '';
+  return typeof value === 'number' ? crmNumberText(value) : '';
 }
+
+const rows = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+const words = (value: unknown): string[] =>
+  rows(value).filter((item): item is string => typeof item === 'string');
+
+/** The value a new lead starts with. */
+const EMPTY: Record<ValueType, () => unknown> = {
+  text: () => '',
+  option: () => '',
+  id: () => '',
+  number: () => '',
+  flag: () => false,
+  date: () => null,
+  list: () => [],
+  ids: () => [],
+  tags: () => [],
+  links: () => [],
+  contacts: () => [{ ...emptyCrmContact }],
+  services: () => [],
+  socialLinks: () => [],
+  json: () => '{}',
+  shown: () => [],
+};
+
+const toContactRows = (value: unknown): CrmContactValues[] => {
+  const contacts = rows(value) as Partial<CrmContactValues>[];
+  if (contacts.length === 0) return [{ ...emptyCrmContact }];
+  return contacts.map((c) => ({
+    name: str(c.name),
+    role: str(c.role),
+    mobile_number: str(c.mobile_number),
+    whatsapp_number: str(c.whatsapp_number),
+    email: str(c.email),
+  }));
+};
+
+/** What a saved value becomes in the form: the shape the schema checks, never null. */
+const FROM_API: Record<ValueType, (value: unknown) => unknown> = {
+  text: str,
+  option: str,
+  id: str,
+  number: str,
+  flag: (value) => value === true,
+  date: (value) => str(value) || null,
+  list: words,
+  ids: words,
+  tags: words,
+  links: words,
+  contacts: toContactRows,
+  services: (value) => crmServicesToForm(rows(value) as CrmLeadService[]),
+  socialLinks: (value) => crmSocialLinksToForm(rows(value) as CrmLeadSocialLink[]),
+  json: (value) => str(value) || '{}',
+  shown: rows,
+};
+
+/** What a form value becomes in the mutation's input. */
+const TO_API: Record<Exclude<ValueType, 'shown'>, (value: unknown) => unknown> = {
+  text: (value) => str(value).trim(),
+  option: str,
+  id: (value) => str(value).trim() || null,
+  number: (value) => crmNumberOrNull(str(value)),
+  flag: (value) => value === true,
+  date: (value) => str(value) || null,
+  list: words,
+  ids: (value) => words(value).filter(Boolean),
+  tags: (value) => crmCleanTags(rows(value)),
+  links: (value) => crmCleanList(words(value)),
+  contacts: (value) => crmCleanContacts(rows(value) as CrmContactValues[]),
+  services: (value) => crmCleanServices(rows(value) as CrmLeadService[]),
+  socialLinks: (value) => crmCleanSocialLinks(rows(value) as CrmLeadSocialLink[]),
+  json: (value) => str(value) || '{}',
+};
 
 /** A new lead of this kind: the portal's own starting values (status New, priority Medium, one blank contact). */
 export function leadDefaults(kind: LeadKind): LeadFormValues {
-  const editor = KIND_EDITORS[kind];
-  const values: LeadFormValues = {
-    [editor.nameField]: '',
-    super_category_id: '',
-    website: '',
+  return {
+    ...Object.fromEntries(kindValues(kind).map(({ name, type }) => [name, EMPTY[type]()])),
     contacts: [{ ...emptyCrmContact }],
     services_offered: [],
+    social_links: [],
+    next_follow_up_date: null,
     lead_status: 'New',
     priority: 'Medium',
-    assigned_user_id: '',
-    assigned_to: '',
-    next_follow_up_date: null,
-    [editor.notesField]: '',
   };
-  for (const field of editor.fields) values[field.name] = '';
-  for (const date of editor.preservedDates) if (!(date in values)) values[date] = null;
-  if (editor.venueTypes) {
-    values.venue_types = [];
-    values.venue_type_other = '';
-  }
-  if (kind === 'CREATOR_LEAD' || kind === 'COMMUNITY_LEAD') values.social_links = [];
-  return values;
 }
 
-/** A saved lead → the form, every value in the shape the schema checks (numbers as text, never null). */
+/** A saved lead → the form. A field the read did not bring keeps its starting value. */
 export function leadToForm(kind: LeadKind, lead: Record<string, unknown>): LeadFormValues {
   const values = leadDefaults(kind);
-  for (const key of Object.keys(values)) {
-    const saved = lead[key];
-    if (saved === undefined) continue;
-    if (Array.isArray(values[key]) || key.endsWith('_date')) values[key] = saved ?? values[key];
-    else values[key] = str(saved);
-  }
-  const contacts = Array.isArray(lead.contacts)
-    ? (lead.contacts as Partial<CrmContactValues>[])
-    : [];
-  values.contacts = contacts.length
-    ? contacts.map((c) => ({
-        name: str(c.name),
-        role: str(c.role),
-        mobile_number: str(c.mobile_number),
-        whatsapp_number: str(c.whatsapp_number),
-        email: str(c.email),
-      }))
-    : [{ ...emptyCrmContact }];
-  values.services_offered = ((lead.services_offered as ServiceRow[] | null | undefined) ?? []).map(
-    (s) => ({
-      service: str(s.service),
-      custom_name: str(s.custom_name),
-      description: str(s.description),
-    }),
-  );
-  if ('social_links' in values) {
-    values.social_links = ((lead.social_links as LinkRow[] | null | undefined) ?? []).map((l) => ({
-      name: str(l.name),
-      url: str(l.url),
-    }));
+  for (const { name, type } of kindValues(kind)) {
+    if (lead[name] !== undefined) values[name] = FROM_API[type](lead[name]);
   }
   return values;
 }
 
-const toNumber = (value: unknown, integer: boolean): number | null => {
-  const text = str(value).trim();
-  if (!text) return null;
-  const parsed = Number(text);
-  if (!Number.isFinite(parsed)) return null;
-  return integer ? Math.trunc(parsed) : parsed;
-};
-
-/** Contacts with nothing in them are dropped, the rest trimmed — the portal's own cleaning. */
-export const cleanContacts = (contacts: CrmContactValues[]): CrmContactValues[] =>
-  contacts
-    .filter((c) => c.name || c.mobile_number || c.email || c.whatsapp_number)
-    .map((c) => ({
-      name: c.name.trim(),
-      role: c.role.trim(),
-      mobile_number: c.mobile_number.trim(),
-      whatsapp_number: c.whatsapp_number.trim(),
-      email: c.email.trim(),
-    }));
-
 /**
- * The form → the kind's create/update input: ONLY the fields the phone editor
- * shows, plus the dates the server rewrites on every save (sent back as
- * loaded), so nothing the portal manages is ever blanked from the phone.
+ * The form → the kind's create/update input: every field of the portal's form,
+ * cleaned as the portal cleans it. A field that is not in use (the other venue
+ * type while Other is not picked) is sent blank.
  */
 export function formToInput(kind: LeadKind, values: LeadFormValues): Record<string, unknown> {
-  const editor = KIND_EDITORS[kind];
-  const input: Record<string, unknown> = {
-    [editor.nameField]: str(values[editor.nameField]).trim(),
-    super_category_id: str(values.super_category_id).trim() || null,
-    website: str(values.website).trim(),
-    contacts: cleanContacts(values.contacts),
-    lead_status: str(values.lead_status),
-    priority: str(values.priority),
-    assigned_user_id: str(values.assigned_user_id) || null,
-    assigned_to: str(values.assigned_to).trim(),
-    [editor.notesField]: str(values[editor.notesField]).trim(),
-  };
-  for (const field of editor.fields) {
-    input[field.name] =
-      field.type === 'int' || field.type === 'float'
-        ? toNumber(values[field.name], field.type === 'int')
-        : str(values[field.name]).trim();
-  }
-  for (const date of editor.preservedDates)
-    input[date] = (values[date] as string | null | undefined) ?? null;
-  if (editor.venueTypes) {
-    const types = (values.venue_types as string[] | undefined) ?? [];
-    input.venue_types = types;
-    input.venue_type_other = types.includes('Other') ? str(values.venue_type_other).trim() : '';
+  const input: Record<string, unknown> = {};
+  for (const field of kindFields(kind)) {
+    const inUse = fieldInUse(field, values);
+    for (const { name, type } of fieldValues(field)) {
+      if (type === 'shown') continue;
+      input[name] = TO_API[type](inUse ? values[name] : EMPTY[type]());
+    }
   }
   return input;
 }

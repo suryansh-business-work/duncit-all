@@ -419,11 +419,15 @@ describe('what it costs', () => {
   });
 
   it('is set against the wallet as it is now when that is asked for', async () => {
-    const fresh = vi.fn();
+    // Short until the wallet is read again, however often the cost is asked for on the way there.
+    let topped = false;
+    const fresh = vi.fn(() => {
+      topped = true;
+    });
     renderNew([
-      ...answers({ estimate: estimateMock(makeShortEstimate(), { times: 1 }) }),
+      ...answers({ estimate: estimateMock(makeShortEstimate(), { when: () => !topped }) }),
       walletMock(undefined, { onRequest: fresh }),
-      estimateMock(makeEstimate({ wallet: makeWallet({ balance: 9_000 }), balance_after: 8_228.28 })),
+      estimateMock(makeEstimate({ wallet: makeWallet({ balance: 9_000 }), balance_after: 8_228.28 }), { when: () => topped }),
     ]);
     await toReview();
     expect(screen.getByTestId('wallet-short')).toBeInTheDocument();

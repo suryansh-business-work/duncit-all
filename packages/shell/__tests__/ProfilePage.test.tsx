@@ -12,7 +12,12 @@ const userCtx = vi.hoisted(() => ({
   refetch: vi.fn(),
   logout: vi.fn(),
 }));
-vi.mock('@duncit/user-context', () => ({ useUserData: () => userCtx }));
+vi.mock('@duncit/user-context', () => ({
+  useUserData: () => userCtx,
+  // The AI usage tab has its own suite; here it only has to open.
+  useMyAiUsage: () => ({ usage: undefined, loading: true, retry: vi.fn() }),
+  useRequestAiUsage: () => vi.fn(),
+}));
 
 const branding = vi.hoisted(() => ({ appName: 'Acme' }));
 vi.mock('../src/hooks/useBranding', () => ({
@@ -33,6 +38,7 @@ vi.mock('@duncit/dialogs', async (importOriginal) => ({
   useConfirm: () => confirm,
 }));
 
+import { AI_USAGE_TAB_PATH } from '../src/ai-limits/AiLimitHost';
 import { ProfilePage } from '../src/chrome/ProfilePage';
 import { MY_CONNECTED_ACCOUNTS, SIGN_OUT_EVERYWHERE } from '../src/chrome/ProfilePage/queries';
 import { MY_MAIL_PREFERENCES } from '../src/chrome/ProfilePage/notifications/queries';
@@ -164,6 +170,14 @@ describe('ProfilePage', () => {
 
     expect(screen.getByTestId('profile-tab-activity')).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByTestId('profile-activity-error')).toBeInTheDocument();
+    expect(screen.queryByTestId('profile-about')).not.toBeInTheDocument();
+  });
+
+  it('opens the AI usage tab from the address the "limit reached" dialog uses', () => {
+    renderPage(AI_USAGE_TAB_PATH);
+
+    expect(screen.getByTestId('profile-tab-ai-usage')).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByLabelText('Loading your AI usage…')).toBeInTheDocument();
     expect(screen.queryByTestId('profile-about')).not.toBeInTheDocument();
   });
 

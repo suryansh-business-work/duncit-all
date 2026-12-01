@@ -131,6 +131,8 @@ export { useScrollUpHistory, type ScrollUpHistoryOptions } from './hooks/useScro
 export { createSession, SUPER_ROLE, type PortalSession } from './lib/session';
 export { createPortalRuntime, type PortalRuntime } from './lib/portal-runtime';
 export { createApolloClient, apolloErrorLink, type CreateApolloClientOptions } from './lib/apollo';
+// For the calls that are not GraphQL (uploads, voice): they name their console the same way.
+export { APP_HEADER, SURFACE_HEADER } from '@duncit/user-core';
 export { getSafeRedirectPath, redirectPathFromLocation, type RedirectLocation } from './lib/redirect';
 export { parseEnvRoles } from './lib/env-roles';
 // The Google OAuth client id the server resolves from the Tech portal env store.

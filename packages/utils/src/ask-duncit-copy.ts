@@ -33,6 +33,8 @@ export const ERROR_KEYS = {
   ABORTED: 'askDuncit.errors.ABORTED',
   INTERNAL: 'askDuncit.errors.INTERNAL',
   ASK_DUNCIT_QUOTA: 'askDuncit.errors.ASK_DUNCIT_QUOTA',
+  LIMIT_REACHED: 'askDuncit.errors.LIMIT_REACHED',
+  AI_LIMIT_REACHED: 'askDuncit.errors.LIMIT_REACHED',
   ASK_DUNCIT_UNAVAILABLE: 'askDuncit.errors.ASK_DUNCIT_UNAVAILABLE',
   CONFLICT: 'askDuncit.errors.CONFLICT',
   FEATURE_DISABLED: 'askDuncit.errors.FEATURE_DISABLED',

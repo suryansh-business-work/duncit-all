@@ -5242,6 +5242,47 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 Renderers: mWeb `pages/ask-duncit-page/*`, native `screens/AskDuncitScreen` + `components/ask-duncit/*`.
 Server: `server/src/modules/ai/askDuncit`.
 
+## AI usage limits — `ai-limits`
+
+Every person, channel (mWeb, native, portals) and app has an AI allowance per period, set in the AI portal's
+Usage & Limits. The first allowance used up refuses the next AI call, and the server puts the refusal on the
+response (`extensions.ai_limit`), so an AI screen needs no code of its own: the transport notices it and one
+dialog per app explains it.
+
+```ts
+import { aiLimitInResponse, aiLimitObserver, aiUsageHeadline, listenForAiLimit, raiseAiLimit } from '@duncit/utils';
+
+// In an Apollo link: pass every result on, and raise the event for a stopped one.
+operation$.subscribe(aiLimitObserver(observer));
+// The one host near the root.
+const stop = listenForAiLimit((notice) => setNotice(notice));
+// A stream or a REST route reports only a code.
+raiseAiLimit(aiLimitFromCode(event.code));
+
+aiUsageHeadline(usage, t); // "$1.20 of $5 used this month"
+```
+
+The web apps hear it through the window event; the native app and the CRM app keep the notice in a store of
+their own, because there is no window. The figures and the sentences are the same on all four.
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `aiLimitInResponse` / `aiLimitInError` | `(response) => AiLimitNotice \| null` | The refusal in a GraphQL response, or in anything an operation threw. |
+| `aiLimitFromCode` | `(code, message?) => AiLimitNotice \| null` | The refusal behind a bare code from a stream or a REST route. |
+| `raiseAiLimit` / `listenForAiLimit` | `(notice)` / `(listener) => stop` | The window event the two web apps share. |
+| `aiLimitObserver` | `(observer) => observer` | Passes everything on and raises the event; typed structurally, so no Apollo here. |
+| `aiLimitCopyKeys` | `(notice) => { title, body }` | The dialog's keys: the person's own limit, a shared budget, or AI switched off. |
+| `aiUsageMessageKey` | `(usage) => string` | The sentence under the meter; a shared budget that ran out is said as such. |
+| `aiUsageHeadline`, `aiUsageFacts`, `aiUsageLineText`, `aiRequestAmounts`, `aiNoticeFacts` | `(…, t) => string` | The page's and the dialog's lines. |
+| `aiUsd` / `aiLimitUsd` / `aiTokens` / `aiPercent` | `(number) => string \| number` | USD with a precision that follows the amount, a round limit, grouped tokens, a share kept inside the bar. |
+| `aiUsdLeft` / `aiTopLines` | `(usage)` / `(lines, count?)` | What is left (null without a ceiling); the most used named lines. |
+| `AI_STATE_KEYS`, `AI_STATE_TONES`, `AI_PERIOD_KEYS`, `AI_REQUEST_STATUS_KEYS` | maps | Copy keys and tones of a state, a period and a request. |
+| `AI_REQUEST_BOUNDS` | `{ minUsd, maxUsd, reasonMin, reasonMax }` | The request form's bounds, the server's own. |
+| `AI_USAGE_PATH` | `'/account/ai-usage'` | mWeb's page and the native deep link. |
+
+Renderers: `AiLimitHost` and `AiUsageSection` of `@duncit/forms` (mWeb, every portal), native
+`components/ai-usage`, CRM app `screens/ai-usage`. Server: `server/src/modules/ai/aiLimits`.
+
 ## The Venue Kit plan
 
 `venue-kit.ts` words the Duncit Venue Kit (coming soon, annual plan only) the same way on

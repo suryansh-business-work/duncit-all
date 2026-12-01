@@ -23,6 +23,7 @@ import { configureLogs, createLogger, httpTransport, toPortalKey } from '@duncit
 import { DuncitErrorBoundary } from '@duncit/ui';
 import { getOrCreateDuid } from '@duncit/user-core';
 import { startWebShortLinkAttribution } from '@duncit/utils';
+import { AiLimitHost } from './ai-limits/AiLimitHost';
 import { PortalBranding } from './PortalBranding';
 import { GlobalProgress } from './chrome/GlobalProgress';
 import { loadGoogleClientId } from './lib/google-client-id';
@@ -135,6 +136,8 @@ export function mountPortal(opts: MountPortalOptions): void {
           meant every `notifyError` a shared page raised (the whole failure path
           of the pods, clubs and venues consoles) vanished on those eleven. */}
       <NotifyHost />
+      {/* "AI usage limit reached", for every AI screen of every console. */}
+      <AiLimitHost />
       {extras}
     </>
   );

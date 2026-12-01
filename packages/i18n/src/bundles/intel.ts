@@ -131,6 +131,7 @@ export const INTEL_BUNDLE: NestedCatalogue = {
         RESTRICTED: 'Your access level cannot read the environment chosen for this conversation. Switch to Staging or ask an Admin.',
         DISABLED: 'Duncit Intel answers are switched off in the AI portal (AI Features).',
         NOT_CONFIGURED: 'OpenAI is not configured. An admin can set it in Tech › Environment and Intel › Settings › OpenAI API.',
+        LIMIT_REACHED: 'An AI usage limit is reached. Request more from Profile › AI usage, or wait until it starts again.',
         generic: 'The answer could not be completed.',
       },
       tool: {

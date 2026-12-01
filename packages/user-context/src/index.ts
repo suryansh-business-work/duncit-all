@@ -13,5 +13,6 @@ export type { PortalModeGateProps, PortalModeState } from './portal-mode';
 export { buildSessionMeQuery, createSessionUserLoader } from './session-user';
 export type { SessionUserLoaderOptions } from './session-user';
 export { useDeviceInfo } from './useDeviceInfo';
+export { MY_AI_USAGE, REQUEST_MORE_AI_USAGE, useMyAiUsage, useRequestAiUsage, type MyAiUsageState } from './ai-usage';
 export { configureSessionSocket, useUserRealtime } from './useUserRealtime';
 export type { SessionSocketFactory } from './useUserRealtime';

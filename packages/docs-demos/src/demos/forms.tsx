@@ -26,6 +26,7 @@ import { schemasDemo } from './forms/schemas-demo';
 import { venueOfferAskDemo } from './forms/VenueOfferAskDemo';
 import { freeArrangementDemo } from './forms/FreeArrangementDemo';
 import { rowRangeDemo } from './forms/RowRangeDemo';
+import { aiUsageDemo } from './forms/AiUsageDemo';
 import { WalletStatementDemo, type WalletStatementMock } from './forms/WalletStatementDemo';
 
 interface FoodTaxMock {
@@ -66,6 +67,7 @@ export default defineDemos('forms', [
   venueOfferAskDemo,
   freeArrangementDemo,
   rowRangeDemo,
+  aiUsageDemo,
 
   defineDemo<FoodTaxMock>({
     id: 'food-tax',

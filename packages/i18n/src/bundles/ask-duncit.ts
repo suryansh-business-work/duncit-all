@@ -133,6 +133,7 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
       ABORTED: 'Stopped.',
       INTERNAL: 'Something went wrong. Please try again.',
       ASK_DUNCIT_QUOTA: 'You’ve reached your Ask Duncit limit for now. Please try again later.',
+      LIMIT_REACHED: 'Your AI usage limit is reached, so I can’t answer until it starts again. You can request more usage.',
       ASK_DUNCIT_UNAVAILABLE: 'Ask Duncit is unavailable right now.',
       CONFLICT: 'Please wait for the current answer to finish.',
       FEATURE_DISABLED: 'This option is switched off right now.',

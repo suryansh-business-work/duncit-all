@@ -16,6 +16,7 @@ import {
   resolveNoRedisFlag,
   type ClientSurface,
 } from '@duncit/user-core';
+import { aiLimitLink } from '../ai-limits/aiLimitLink';
 import { createPortalSecurityRecheckLink } from '../security-verification/recheckLink';
 import { trackingFetch } from './request-progress';
 
@@ -113,7 +114,8 @@ export function createApolloClient(options: Readonly<CreateApolloClientOptions>)
   return new ApolloClient({
     // The recheck link tells the Security Verification gate when a verified
     // token starts being refused (the consent terms changed under it).
-    link: from([apolloErrorLink, createPortalSecurityRecheckLink(getToken), retryLink, authLink, httpLink]),
+    // The AI limit link tells AiLimitHost when a usage limit stopped an AI call.
+    link: from([apolloErrorLink, aiLimitLink, createPortalSecurityRecheckLink(getToken), retryLink, authLink, httpLink]),
     cache: new InMemoryCache({
       // Normalize User by its `user_id` (the API's id field) so Apollo can merge
       // the `me` result with other User queries instead of warning about data loss.

@@ -1276,6 +1276,29 @@ schema.parse({ ...askDuncitHandoverDefaults, summary: 'Refund for a cancelled po
 // { team: 'SUPPORT', summary: 'Refund for a cancelled pod' }
 ```
 
+### Asking for more AI usage — `makeAiLimitRequestSchema`
+
+The "Request more usage" form on mWeb, the native app, the CRM app and every portal: how many USD more
+(0.01 to 100,000) and what for (10 to 500 characters), the bounds the server enforces
+(`AI_REQUEST_BOUNDS` of `@duncit/utils`). `toAiLimitRequestInput` gives the mutation's input.
+
+```ts
+import { makeAiLimitRequestSchema, toAiLimitRequestInput } from '@duncit/forms/schemas';
+
+const values = makeAiLimitRequestSchema(t).parse({ amount: '10', reason: ' Writing the December campaign ' });
+toAiLimitRequestInput(values); // { amount_usd: 10, reason: 'Writing the December campaign' }
+```
+
+Two MUI components put it on screen; each takes the app's own `t`, clock and request:
+
+| Component | What it is |
+| --- | --- |
+| `AiLimitHost` | The "AI usage limit reached" dialog, mounted once per app. Opens on `raiseAiLimit`, keeps the first notice, shows what was used, when it starts again, the request form, and the way to the person's own usage (`onSeeUsage`, left out on that page). |
+| `AiUsageSection` | A person's own AI usage with its loading and error states: the meter, the facts, what it went on and from where, earlier requests and the request form. |
+
+`AiLimitDialog`, `AiUsagePanel` and `AiUsageRequestDialog` are the parts, for a page that holds its own state.
+`useMyAiUsage` and `useRequestAiUsage` of `@duncit/user-context` are the data behind both.
+
 ### CRM lead forms — `crm-leads`
 
 The CRM portal's lead forms (`portals/crm/src/forms/*-lead`) and the Duncit CRM Android app's lead

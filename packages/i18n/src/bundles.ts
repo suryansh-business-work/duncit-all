@@ -27,6 +27,8 @@ import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
 import { AI_ASK_DUNCIT_BUNDLE } from './bundles/ai-ask-duncit';
+import { AI_LIMITS_BUNDLE } from './bundles/ai-limits';
+import { AI_USAGE_LIMITS_BUNDLE } from './bundles/ai-usage-limits';
 import { LEGAL_BUNDLE } from './bundles/legal';
 import { LOCALIZATION_BUNDLE } from './bundles/localization';
 import { TARGETS_BUNDLE } from './bundles/targets';
@@ -148,6 +150,8 @@ export {
   HEALTH_APPEAL_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   AI_ASK_DUNCIT_BUNDLE,
+  AI_LIMITS_BUNDLE,
+  AI_USAGE_LIMITS_BUNDLE,
   LEGAL_BUNDLE,
   LOCALIZATION_BUNDLE,
   TARGETS_BUNDLE,
@@ -314,6 +318,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   healthAppeal: HEALTH_APPEAL_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,
   aiAskDuncit: AI_ASK_DUNCIT_BUNDLE,
+  aiLimits: AI_LIMITS_BUNDLE,
+  aiUsageLimits: AI_USAGE_LIMITS_BUNDLE,
   legal: LEGAL_BUNDLE,
   localization: LOCALIZATION_BUNDLE,
   targets: TARGETS_BUNDLE,

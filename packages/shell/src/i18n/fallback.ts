@@ -5,6 +5,7 @@ import {
   flattenCatalogue,
   SESSION_BUNDLE,
   SHELL_BUNDLE,
+  AI_LIMITS_BUNDLE,
   WITHDRAW_BUNDLE,
   AVAILABILITY_BUNDLE,
   VENUE_PRICING_BUNDLE,
@@ -70,6 +71,8 @@ const PROFILE_MWEB_SLICE: NestedCatalogue = {
 export const SHELL_FALLBACK: NestedCatalogue = {
   ...SHELL_BUNDLE,
   ...SESSION_BUNDLE,
+  // aiLimits.*: the "AI limit reached" dialog and the profile page's AI usage tab.
+  ...AI_LIMITS_BUNDLE,
   ...WITHDRAW_BUNDLE,
   // availability.* + venueSettings.* are rendered by @duncit/availability-calendar
   // and the venue settings form in the Partners console, mWeb AND native, so

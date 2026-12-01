@@ -418,6 +418,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:myAddresses',
   'QUERY:myAdminClubs',
   'QUERY:myAdminClubsTable',
+  'QUERY:myAiSwitchedOff',
   'QUERY:myAiUsage',
   'QUERY:myAutoPodActionCounts',
   'QUERY:myBadgeProgress',

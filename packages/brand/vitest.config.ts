@@ -18,7 +18,7 @@ export default defineConfig({
       reportsDirectory: './coverage',
       include: ['src/**/*.ts'],
       // Interfaces only: nothing executes, so there is nothing to cover.
-      exclude: ['src/widgets/earnings-calculator-types.ts'],
+      exclude: ['src/widgets/earnings-calculator-types.ts', 'src/experience/types.ts'],
       thresholds: { lines: 100, statements: 100, functions: 100, branches: 100 },
     },
   },

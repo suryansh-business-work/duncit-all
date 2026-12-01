@@ -708,6 +708,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@duncit/captcha", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/i18n", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/regex", range: "workspace:*", kind: "dependencies" },
+      { name: "@duncit/user-core", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/utils", range: "workspace:*", kind: "dependencies" },
       { name: "@vitest/coverage-v8", range: "^4.1.11", kind: "devDependencies" },
       { name: "vitest", range: "^4.1.11", kind: "devDependencies" },

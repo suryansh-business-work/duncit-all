@@ -15,6 +15,12 @@ export interface SitemapEntry {
   lastmod?: string | null;
 }
 
+/** A campaign or occasion preview is a draft behind a private link. */
+export const PREVIEW_DISALLOW = '/*?wx_preview=';
+
+/** The built shells campaign and occasion pages are drawn into: empty by themselves, so never in a sitemap. */
+export const EXPERIENCE_SHELLS: string[] = ['/campaign/', '/occasion/'];
+
 const XML_ESCAPES: Record<string, string> = {
   '<': '&lt;',
   '>': '&gt;',

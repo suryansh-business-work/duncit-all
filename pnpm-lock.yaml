@@ -1072,6 +1072,9 @@ importers:
       '@duncit/regex':
         specifier: workspace:*
         version: link:../regex
+      '@duncit/user-core':
+        specifier: workspace:*
+        version: link:../user-core
       '@duncit/utils':
         specifier: workspace:*
         version: link:../utils

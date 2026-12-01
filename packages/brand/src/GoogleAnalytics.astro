@@ -21,8 +21,10 @@ const { site, graphqlUrl } = Astro.props;
 <meta name="duncit-analytics-site" content={site} data-graphql-url={graphqlUrl} />
 
 <script>
+  import { isExperiencePreview } from './experience/preview-flag';
   import { loadGoogleAnalytics, type TrackedWebsite } from './google-analytics';
 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="duncit-analytics-site"]');
-  if (meta?.dataset.graphqlUrl) loadGoogleAnalytics(meta.dataset.graphqlUrl, meta.content as TrackedWebsite);
+  // A campaign preview is staff looking at a draft, not a visit.
+  if (meta?.dataset.graphqlUrl && !isExperiencePreview()) loadGoogleAnalytics(meta.dataset.graphqlUrl, meta.content as TrackedWebsite);
 </script>

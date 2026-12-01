@@ -1,0 +1,65 @@
+---
+/**
+ * Website Campaigns and Website Occasions on this page: once per layout, in
+ * <body>. The inline script asks the server what this page shows before
+ * anything else is loaded, without holding the page up; the bundled script
+ * (./experience/boot.ts) draws the answer. Whatever goes wrong, the page stays
+ * as it was built.
+ *
+ * The copy is resolved at BUILD time with the site's translator and handed over
+ * as data, because a bundled script cannot read component props.
+ */
+import { experienceCopy } from './experience/copy';
+import { PREVIEW_PARAM } from './experience/preview-flag';
+import { SETTINGS_ID } from './experience/settings-id';
+import type { WxSite } from './experience/types';
+import { siteT, type SiteTranslate } from './site-i18n';
+
+interface Props {
+  site: WxSite;
+  graphqlUrl: string;
+  /** The API's own origin, without `/graphql`. */
+  serverUrl: string;
+  /** Which app the page's requests name, e.g. `main-website`. */
+  app: string;
+  /** The site's build-time translator. Omit it and the shipped copy renders. */
+  t?: SiteTranslate;
+}
+
+const { site, graphqlUrl, serverUrl, app, t = siteT } = Astro.props;
+const settings = JSON.stringify({ site, graphqlUrl, serverUrl, app, copy: experienceCopy((key) => t(key)) });
+---
+
+<div id={SETTINGS_ID} data-settings={settings} hidden></div>
+<script is:inline data-site={site} data-server={serverUrl} data-param={PREVIEW_PARAM}>
+  (function () {
+    var asked = document.currentScript.dataset;
+    var token = new URLSearchParams(location.search).get(asked.param);
+    // What arrives after the first frame slides in instead of making the page jump.
+    requestAnimationFrame(function () {
+      window.duncitFirstFrame = true;
+    });
+    var answer = token
+      ? fetch(asked.server + '/wx/preview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: token, path: location.pathname }),
+          credentials: 'omit',
+          cache: 'no-store',
+        })
+      : fetch(asked.server + '/wx/config?' + new URLSearchParams({ site: asked.site, path: location.pathname }), { credentials: 'omit' });
+    window.duncitExperience = answer.then(function (response) {
+      if (!response.ok) throw response.status;
+      return response.json();
+    });
+    window.duncitExperience.catch(function () {
+      // The bundled script reports it; until that is loaded nobody is listening.
+    });
+  })();
+</script>
+
+<script>
+  import { bootExperience } from './experience/boot';
+
+  bootExperience();
+</script>

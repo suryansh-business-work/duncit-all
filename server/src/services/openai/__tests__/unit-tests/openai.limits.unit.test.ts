@@ -7,6 +7,8 @@ jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('@modules/ai/aiFeature/aiFeature.guard', () => ({ isAiFeatureEnabled: jest.fn() }));
 jest.mock('@modules/ai/aiLimits/aiLimits.guard', () => ({ aiLimitRefusal: jest.fn() }));
 jest.mock('@modules/ai/openaiUsage/openaiUsage.service', () => ({ openAiUsageService: { recordUsage: jest.fn() } }));
+// Voice asks Duncit's own speech engine first; here it leaves the work to OpenAI, whose door this suite is about.
+jest.mock('@modules/ai/speech/speech.interactive', () => ({ transcribeVoice: jest.fn(async () => ({ handled: false })) }));
 jest.mock('@modules/ai/openaiModels/openaiModels.resolve', () => ({ resolveOpenAiModel: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';

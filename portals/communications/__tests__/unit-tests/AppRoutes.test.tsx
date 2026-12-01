@@ -32,7 +32,7 @@ vi.mock('../../src/pages/whatsapp-page', () => ({ default: stub('whatsapp') }));
 vi.mock('../../src/pages/slack/SlackSettingsPage', () => ({ default: stub('slack') }));
 vi.mock('../../src/pages/msg91-otp/logs', () => ({ default: stub('msg91-logs') }));
 vi.mock('../../src/pages/msg91-otp/analytics', () => ({ default: stub('msg91-analytics') }));
-vi.mock('../../../tech/src/pages/msg91-settings', () => ({ default: stub('msg91-settings') }));
+vi.mock('../../src/pages/msg91-otp/settings', () => ({ default: stub('msg91-settings') }));
 
 import App from '../../src/App';
 

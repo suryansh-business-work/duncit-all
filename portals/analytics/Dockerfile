@@ -84,6 +84,7 @@ COPY packages/entity-consoles/package.json ./packages/entity-consoles/
 COPY packages/venue-food/package.json ./packages/venue-food/
 # Type-only, but `tsc -b` runs inside the image, so it must be linked at install.
 COPY packages/gql-types/package.json ./packages/gql-types/
+COPY packages/regex/package.json ./packages/regex/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile

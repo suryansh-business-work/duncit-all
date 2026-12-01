@@ -492,20 +492,17 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'tech',
-    // Environment > OpenAI > Models, account deletion and Google Analytics sites.
+    // Environment > OpenAI > Models and account deletion.
     new Set([
       'QUERY:accountDeletionRequest',
       'QUERY:accountDeletionRequestsTable',
       'QUERY:accountDeletionSettings',
-      'QUERY:googleAnalyticsSites',
       'QUERY:openAiModelCatalog',
       'QUERY:openAiModelOptions',
       'QUERY:openAiModelsTable',
-      'MUTATION:deleteGoogleAnalyticsSite',
       'MUTATION:purgeAccountCompletely',
       'MUTATION:purgeAccountTrace',
       'MUTATION:rejectAccountDeletionRequest',
-      'MUTATION:saveGoogleAnalyticsSite',
       'MUTATION:setOpenAiDefaultModel',
       'MUTATION:setOpenAiModelEffort',
       'MUTATION:setOpenAiModelEnabled',

@@ -4557,11 +4557,6 @@
       "count": 1
     }
   },
-  "portals/tech/src/pages/google-analytics/google-analytics-site/google-analytics-site.form.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "portals/tech/src/pages/package-updates/index.tsx": {
     "no-restricted-syntax": {
       "count": 1

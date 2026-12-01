@@ -291,7 +291,7 @@ import GoogleAnalytics from '@duncit/brand/GoogleAnalytics.astro';
 | `graphqlUrl` | `string` | — | The API the page asks for its tag. |
 
 No id is baked into the build. Which GA4 tag each website loads — and whether it loads
-one — is set per website in **Tech → Google Analytics**, and the page asks the public
+one — is set per website in **Analytics → Google Analytics**, and the page asks the public
 `googleAnalyticsTag(site)` query as it opens. A change there reaches the website within
 the API's cache TTL (a minute), with no redeploy. Staging and local stacks read their own
 databases, so their traffic never lands in the production property unless someone sets

@@ -39,6 +39,7 @@ export const ENTITY_ANALYTICS: TypedDocumentNode<
     $compare: AnalyticsCompare
     $city: ID
     $platform: String
+    $site: TrackedWebsite
   ) {
     entityAnalytics(
       entity: $entity
@@ -48,6 +49,7 @@ export const ENTITY_ANALYTICS: TypedDocumentNode<
       compare: $compare
       city: $city
       platform: $platform
+      site: $site
     ) {
       entity
       details_url
@@ -61,6 +63,7 @@ export const ENTITY_ANALYTICS: TypedDocumentNode<
         previous_to
         city
         platform
+        site
       }
       kpis {
         key

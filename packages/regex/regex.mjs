@@ -163,7 +163,7 @@ export const PHYSICAL_GIFT_CARD_PASSCODE = /^\d{16}$/;
 /**
  * A GA4 measurement id — `G-` and the data stream's alphanumeric suffix
  * (G-XXXXXXXXXX), as Google Analytics → Admin → Data streams shows it. The
- * server checks the same shape before Tech → Google Analytics saves a tag.
+ * server checks the same shape before Analytics → Google Analytics saves a tag.
  */
 export const GA_MEASUREMENT_ID = /^G-[A-Z\d]{6,16}$/;
 

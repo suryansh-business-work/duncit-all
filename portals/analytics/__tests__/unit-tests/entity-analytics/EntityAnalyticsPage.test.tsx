@@ -4,6 +4,8 @@ import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { GraphQLError } from 'graphql';
 import EntityAnalyticsPage from '../../../src/pages/entity-analytics/EntityAnalyticsPage';
+import type { TrackedWebsite } from '@duncit/gql-types';
+import { GOOGLE_ANALYTICS_PAGE } from '../../../src/pages/google-analytics/insights/page';
 import { ANALYTICS_PAGES, CONTACTS_PAGE } from '../../../src/pages/entity-analytics/pages';
 import { ANALYTICS_CITIES, ENTITY_ANALYTICS, type EntityAnalytics } from '../../../src/pages/entity-analytics/queries';
 import { byTestId, click, mount, queryTestId, waitUntil } from '../../dom';
@@ -153,6 +155,32 @@ describe('EntityAnalyticsPage', () => {
     await waitUntil(() => expect(queryTestId('dashboard')).not.toBeNull());
     expect(byTestId('dashboard').dataset.dashboardId).toBe('analytics.contacts');
     expect(byTestId('dashboard').textContent).toContain(note);
+  });
+
+  it('asks for the website it is given, and never shows one website’s numbers under another', async () => {
+    const siteAnswer = (site: TrackedWebsite, key: string, delay = 0): MockedResponse => {
+      const answered = board({ entity: 'GOOGLE_ANALYTICS', kpis: [kpi({ key })] });
+      return {
+        request: {
+          query: ENTITY_ANALYTICS,
+          variables: { entity: 'GOOGLE_ANALYTICS', compare: 'PREVIOUS', city: null, platform: null, days: 30, site },
+        },
+        result: { data: { entityAnalytics: { ...answered, period: { ...answered.period, site } } } },
+        delay,
+      };
+    };
+    const page = (site: TrackedWebsite) => (
+      <MockedProvider mocks={[siteAnswer('MAIN', 'ga_users'), siteAnswer('ADS', 'ga_sessions', 60_000)]}>
+        <EntityAnalyticsPage page={GOOGLE_ANALYTICS_PAGE} site={site} />
+      </MockedProvider>
+    );
+    const { rerender } = await mount(page('MAIN'));
+    await waitUntil(() => expect(queryTestId('widget-kpi-ga_users')).not.toBeNull());
+    expect(byTestId('dashboard').dataset.dashboardId).toBe('analytics.googleAnalytics');
+
+    await rerender(page('ADS'));
+    expect(queryTestId('widget-kpi-ga_users')).toBeNull();
+    expect(queryTestId('loader')).not.toBeNull();
   });
 
   it('shows no note on a page that has none', async () => {

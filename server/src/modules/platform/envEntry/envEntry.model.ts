@@ -55,6 +55,8 @@ export const ENV_CATEGORIES = [
   // Pod tickets as wallet passes: Apple signs a .pkpass, Google a save link.
   'APPLE_WALLET',
   'GOOGLE_WALLET',
+  // Website traffic: the service account Analytics > Google Analytics reads GA4 with.
+  'GOOGLE_ANALYTICS',
 ] as const;
 export type EnvCategory = (typeof ENV_CATEGORIES)[number];
 

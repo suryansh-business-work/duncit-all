@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Box, FormControlLabel, FormHelperText, MenuItem, Stack, Switch } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
@@ -35,10 +35,7 @@ export default function GoogleAnalyticsSiteFormBody({
     () => googleAnalyticsSiteSchema({ measurementIdInvalid: t('tech.googleAnalytics.validation.measurementIdInvalid') }),
     [t],
   );
-  const { control, handleSubmit } = useForm<Values, any, Values>({
-    resolver: zodResolver(schema) as unknown as Resolver<Values, any, Values>,
-    defaultValues: initial,
-  });
+  const { control, handleSubmit } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: initial });
 
   return (
     <Stack

@@ -45,6 +45,8 @@ export const entityAnalyticsTypeDefs = /* GraphQL */ `
     APP_INSIGHTS_ANDROID
     "App Store Connect's analytics for the iOS app (Analytics > App Insights > App Store)."
     APP_INSIGHTS_IOS
+    "One Duncit website's traffic, read live from its GA4 property (Analytics > Google Analytics)."
+    GOOGLE_ANALYTICS
   }
 
   "What kind of number a value is, so the console formats it."
@@ -92,6 +94,8 @@ export const entityAnalyticsTypeDefs = /* GraphQL */ `
     city: ID
     "The platform the page was narrowed to (ios, android, web, mweb); null for every platform."
     platform: String
+    "The website the Google Analytics page reports on; null on every other page."
+    site: TrackedWebsite
   }
 
   "A city a page can be narrowed to."
@@ -202,6 +206,8 @@ export const entityAnalyticsTypeDefs = /* GraphQL */ `
       city: ID
       "Narrows the Product page to one platform: ios, android, web or mweb."
       platform: String
+      "The website the Google Analytics page reports on; the main website (MAIN) when left out. Ignored by every other page."
+      site: TrackedWebsite
     ): EntityAnalytics!
     "The cities an Analytics page can be narrowed to."
     analyticsCities: [AnalyticsCity!]!

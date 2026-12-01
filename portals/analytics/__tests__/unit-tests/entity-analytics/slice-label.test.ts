@@ -38,6 +38,15 @@ describe('sliceLabel', () => {
     expect(sliceLabel('user_language', slice('x'), context())).toBe('x');
   });
 
+  it('names a country Google Analytics reports by its code, and its devices in our words', () => {
+    expect(sliceLabel('ga_countries', slice('IN'), context())).toBe('India');
+    expect(sliceLabel('ga_countries', slice('none'), context())).toBe(COPY[NONE_KEY]);
+    expect(sliceLabel('ga_devices', slice('smart tv'), context())).toBe(COPY['analytics.slice.gaSmartTv']);
+    expect(sliceLabel('ga_visitors', slice('returning'), context())).toBe(COPY['analytics.slice.gaReturningVisitor']);
+    // A device Google adds later still reads as itself.
+    expect(sliceLabel('ga_devices', slice('watch'), context())).toBe('watch');
+  });
+
   it('reads the same key differently per breakdown', () => {
     // DRAFT is the review queue for a club admin, but an unfinished form for a host.
     expect(sliceLabel('admin_status', slice('DRAFT'), context())).toBe(COPY['analytics.slice.awaitingReview']);

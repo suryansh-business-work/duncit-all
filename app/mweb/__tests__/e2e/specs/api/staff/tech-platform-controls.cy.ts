@@ -13,11 +13,13 @@ import {
 } from '../../../support/api-staff';
 
 /**
- * Tech › Authentication, Feature Flags, Google Analytics, Rate Limiting and Slack.
+ * Tech › Authentication, Feature Flags, Rate Limiting and Slack, and Analytics ›
+ * Google Analytics (Tech's until it moved).
  *
  *   platform/settings        ADMIN_READ adds CITY_ADMIN, ZONAL_ADMIN, SUPPORT_USER;
  *                            ADMIN_WRITE = SUPER_ADMIN, TECH_MANAGER (JWT expiry, flags)
- *   platform/googleAnalytics TECH_MANAGE; googleAnalyticsTag is public (each website loads it)
+ *   platform/googleAnalytics TAG_MANAGE = SUPER_ADMIN, ANALYTICS_MANAGER, TECH_MANAGER;
+ *                            googleAnalyticsTag is public (each website loads it)
  *   platform/rateLimit       MANAGE = SUPER_ADMIN, TECH_MANAGER; EVENTS_READ adds LOGS_MANAGER
  *   platform/slack           SLACK_READ adds TECH_MANAGER and TESTS_MANAGER to
  *                            SLACK_MANAGE = SUPER_ADMIN, COMMUNICATIONS_MANAGER
@@ -25,7 +27,7 @@ import {
  * Every gate is the resolver's first statement. Nothing is toggled: each write
  * names an id no flag or rule has, an empty import, or a measurement id the
  * service would refuse. Scenario map: Staff › Tech: Authentication, Tech:
- * Feature Flags, Tech: Google Analytics, Tech: Rate Limiting, Tech: Slack.
+ * Feature Flags, Analytics: Google Analytics, Tech: Rate Limiting, Tech: Slack.
  */
 
 const ROLES: readonly E2eStaffRole[] = ['CITY_ADMIN', 'LOGS_MANAGER', 'COMMUNICATIONS_MANAGER'];
@@ -44,6 +46,7 @@ const SETTINGS_WRITES = [
 
 const GA_ADMIN = [
   call('googleAnalyticsSites', `query E2eGaSites { googleAnalyticsSites { site } }`),
+  call('googleAnalyticsConnection', `query E2eGaConnection { googleAnalyticsConnection { configured } }`),
   call(
     'saveGoogleAnalyticsSite',
     `mutation E2eGaSave { saveGoogleAnalyticsSite(input: { site: MAIN, measurement_id: "UA-123", enabled: true }) { site } }`,
@@ -119,7 +122,7 @@ describe('API · JWT expiry, flags, analytics tags, rate limits and Slack', { te
     });
   });
 
-  it('TP-04 the GA site list, a save (even of a UA- id) and a removal are Tech-only', () => {
+  it('TP-04 the GA site list and connection, a save (even of a UA- id) and a removal are Analytics- and Tech-only', () => {
     expectOutsidersRefused(memberToken, GA_ADMIN);
     expectRolesRefused(ROLES, GA_ADMIN);
   });

@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 
 const seen = vi.hoisted(() => ({ category: null as unknown }));
 
-vi.mock('../../src/pages/environment/EnvVariablesTab', () => ({
+vi.mock('../../../tech/src/pages/environment/EnvVariablesTab', () => ({
   default: (p: { category?: string }) => {
     seen.category = p.category;
     return <div data-testid="env-tab" />;
@@ -11,7 +11,7 @@ vi.mock('../../src/pages/environment/EnvVariablesTab', () => ({
 }));
 // The page sits behind the emailed-code gate; this session is already unlocked.
 const lock = vi.hoisted(() => vi.fn());
-vi.mock('../../src/pages/environment/access-gate/useEnvAccess', () => ({
+vi.mock('../../../tech/src/pages/environment/access-gate/useEnvAccess', () => ({
   useEnvAccess: () => ({
     access: { unlocked: true, expires_at: '2026-10-20T12:00:00.000Z', sent_to: 'ad***@duncit.com' },
     loading: false,
@@ -26,10 +26,10 @@ vi.mock('../../src/pages/environment/access-gate/useEnvAccess', () => ({
   }),
 }));
 
-import Msg91SettingsPage from '../../src/pages/msg91-settings';
+import Msg91SettingsPage from '../../src/pages/msg91-otp/settings';
 
-describe('thin page wrappers', () => {
-  it('MSG91 settings pins the environment editor to the MSG91 category under its own heading', () => {
+describe('Msg91SettingsPage', () => {
+  it('pins the environment editor to the MSG91 category under its own heading, behind the access gate', () => {
     render(<Msg91SettingsPage />);
     expect(screen.getByTestId('env-tab')).toBeInTheDocument();
     expect(seen.category).toBe('MSG91');

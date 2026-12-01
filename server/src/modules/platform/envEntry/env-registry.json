@@ -59,7 +59,7 @@
     {
       "key": "MARKETING",
       "label": "Marketing & social",
-      "description": "One app per social network, and search for research and leads",
+      "description": "One app per social network, search for research and leads, and website traffic",
       "categories": [
         "SOCIAL_INSTAGRAM",
         "SOCIAL_FACEBOOK",
@@ -67,7 +67,8 @@
         "SOCIAL_YOUTUBE",
         "SOCIAL_LINKEDIN",
         "SOCIAL_X",
-        "SERPER"
+        "SERPER",
+        "GOOGLE_ANALYTICS"
       ]
     },
     {
@@ -2666,6 +2667,32 @@
           },
           "usedIn": [
             "server/src/modules/pods/ticket/wallet/wallet.config.ts"
+          ]
+        }
+      ]
+    },
+    "GOOGLE_ANALYTICS": {
+      "label": "Google Analytics",
+      "description": "Website traffic on Analytics > Google Analytics",
+      "docUrl": "https://console.cloud.google.com/iam-admin/serviceaccounts",
+      "apiDocsUrl": "https://developers.google.com/analytics/devguides/reporting/data/v1",
+      "usedIn": [
+        "server/src/modules/platform/googleAnalytics/googleAnalytics.source.ts"
+      ],
+      "fields": [
+        {
+          "name": "service_account_json",
+          "label": "Service Account Key (JSON)",
+          "hint": "Paste the whole JSON key file of a service account. Enable the Google Analytics Admin API and the Google Analytics Data API on its project, then add its client_email as a Viewer on each GA4 property",
+          "secret": true,
+          "envKey": "GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON",
+          "description": "Reads the traffic of every Duncit website from its GA4 property, for Analytics > Google Analytics (read-only).",
+          "validation": {
+            "type": "json",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/platform/googleAnalytics/googleAnalytics.source.ts"
           ]
         }
       ]

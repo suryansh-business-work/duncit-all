@@ -152,6 +152,7 @@ describe('TestDrawer routing to the connection panel', () => {
     ['GODADDY', /GoDaddy|domain/i],
     ['CLOUDFLARE', /Cloudflare|zone/i],
     ['GOOGLE_DRIVE', /Drive/i],
+    ['GOOGLE_ANALYTICS', /GA4 websites/],
   ])('opens the connection panel with its own hint for %s', (category, hint) => {
     render(<TestDrawer entry={entry(category)} onClose={vi.fn()} onTested={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Test connection' })).toBeInTheDocument();

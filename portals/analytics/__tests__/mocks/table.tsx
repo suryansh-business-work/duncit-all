@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 
 /**
  * A lightweight stand-in for `@duncit/table` (AG Grid has no layout to draw in
@@ -8,9 +8,11 @@ import { useEffect, useState, type ReactNode } from 'react';
  * when there are none.
  *
  * `clientTableFetch` is the REAL one — plain in-memory search, filter, sort and
- * paging with no grid behind it.
+ * paging with no grid behind it — and so is `actionsColumn`, plain buttons.
+ * A row press ignores presses on a button inside it, as the grid's does.
  */
 export { clientTableFetch } from '../../../../packages/table/src/clientFetch';
+export { actionsColumn } from '../../../../packages/table/src/cells/actionsColumn';
 
 interface MockColumn {
   field: string;
@@ -27,6 +29,8 @@ interface MockTableProps {
   emptyText?: string;
   searchPlaceholder?: string;
   defaultSort?: { field: string; dir: string };
+  onRowClick?: (row: unknown) => void;
+  toolbarActions?: ReactNode;
 }
 
 /** A value getter's result as the grid would print it. */
@@ -40,7 +44,7 @@ const fieldValue = (row: unknown, field: string): unknown =>
   row !== null && typeof row === 'object' ? (row as Record<string, unknown>)[field] : undefined;
 
 export function DuncitTable(props: Readonly<MockTableProps>) {
-  const { tableId, columns, fetchRows, getRowId, emptyText, searchPlaceholder, defaultSort } = props;
+  const { tableId, columns, fetchRows, getRowId, emptyText, searchPlaceholder, defaultSort, onRowClick, toolbarActions } = props;
   const [search, setSearch] = useState('');
   const [rows, setRows] = useState<unknown[] | null>(null);
   const sortBy = defaultSort?.field ?? null;
@@ -58,8 +62,14 @@ export function DuncitTable(props: Readonly<MockTableProps>) {
     };
   }, [fetchRows, search, sortBy, sortDir]);
 
+  const pressed = (row: unknown) => (event: MouseEvent) => {
+    if (event.target instanceof Element && event.target.closest('button')) return;
+    onRowClick?.(row);
+  };
+
   return (
     <div data-testid="duncit-table" data-table-id={tableId}>
+      {toolbarActions}
       <input
         data-testid="table-search"
         aria-label={searchPlaceholder}
@@ -75,7 +85,7 @@ export function DuncitTable(props: Readonly<MockTableProps>) {
       </div>
       {rows?.length === 0 && <div data-testid="table-empty">{emptyText}</div>}
       {rows?.map((row) => (
-        <div key={getRowId(row)} data-testid="table-row">
+        <div key={getRowId(row)} data-testid="table-row" onClick={pressed(row)}>
           {columns.map((column) => (
             <span key={column.field} data-testid={`cell-${column.field}`}>
               {column.valueGetter ? <span data-testid="cell-value">{cellText(column.valueGetter(row))}</span> : null}

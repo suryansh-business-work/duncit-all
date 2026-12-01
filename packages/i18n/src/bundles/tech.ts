@@ -732,6 +732,10 @@ export const TECH_BUNDLE: NestedCatalogue = {
       validation: {
         measurementIdInvalid: 'Enter a GA4 measurement ID, like G-XXXXXXXXXX.',
       },
+      // The page is the Analytics console's, which renders the keys above; the old Tech address says so.
+      movedTitle: 'Google Analytics moved to the Analytics portal',
+      movedBody: 'Website tags now live in the Analytics portal, beside the insights Google Analytics reports for each website.',
+      movedOpen: 'Open Google Analytics in Analytics',
     },
     mediaOrganizer: {
       title: 'Media Organizer',
@@ -1377,6 +1381,8 @@ export const TECH_BUNDLE: NestedCatalogue = {
         'Opens Google’s sign-in step for each saved client exactly as the apps do — the Android and iOS clients with their app’s com.duncit.mobile:/oauthredirect when the package name / bundle ID is filled — and reports whether Google accepts it. It catches a client that does not exist, an ID saved with https://, and an Android client whose “Enable custom URI scheme” is off. Nobody is signed in.',
       googleDriveConnectionHint:
         'Signs in to Google Drive as this service account and asks who it is. Nothing in anyone’s Drive is read or changed — it proves the key works and that the Drive API is enabled. Folders are shared with the account one by one, from Reel Studio.',
+      googleAnalyticsConnectionHint:
+        'Signs in to Google as this service account, lists the GA4 websites it can read and asks the first one a number. Nothing is changed. It proves the key, the Admin and Data APIs, and that the account was added as a Viewer.',
       godaddyConnectionHint:
         'Reads the domain and its records with this key. Nothing is written — it proves the key and secret, that this account owns the domain, and that GoDaddy lets the account use its DNS API.',
       cloudflareConnectionHint:
@@ -1572,6 +1578,9 @@ export const TECH_BUNDLE: NestedCatalogue = {
       from: 'From',
       to: 'To',
       load: 'Load',
+      movedTitle: 'MSG91 OTP Logs moved to the Communications portal',
+      movedBody: 'Logs, Analytics and MSG91 Settings now live in the Communications portal, beside the other channels Duncit sends on.',
+      movedOpen: 'Open MSG91 OTP Logs in Communications',
       settingsTitle: 'MSG91 Settings',
       settingsSubtitle:
         'The widget ID and auth key behind every phone code — the MSG91 category of Environment Variables, on a page of its own.',

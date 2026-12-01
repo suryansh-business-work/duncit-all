@@ -23,9 +23,10 @@ export const appConfig = {
   tokenKey: 'analytics_token',
   colorModeKey: 'analytics_color_mode',
   accent: { light: '#f0abfc', main: '#c026d3', hover: '#a21caf', active: '#86198f' },
-  // One dashboard per subject and nothing else — `/` opens the first of them.
-  // Every page only READS; the work itself (refunds, test runs, credentials)
-  // stays in the console its "more details" links open.
+  // One dashboard per subject — `/` opens the first of them. The dashboards only
+  // READ; the work itself (refunds, test runs, credentials) stays in the console
+  // their "more details" links open. Google Analytics' website tags are the
+  // exception: they decide where the numbers beside them come from.
   nav: [
     {
       label: 'Business', labelKey: 'shell.nav.business',
@@ -65,6 +66,15 @@ export const appConfig = {
       icon: 'installMobile',
       children: [
         { label: 'Store Dashboard', labelKey: 'shell.nav.appInsightsDashboard', to: '/app-insights', icon: 'dashboard' },
+      ],
+    },
+    {
+      // What Google says about each Duncit website's visitors, and the GA4 tag each website loads.
+      label: 'Google Analytics', labelKey: 'shell.nav.googleAnalytics',
+      icon: 'analytics',
+      children: [
+        { label: 'Insights', labelKey: 'analytics.googleAnalytics.navInsights', to: '/google-analytics', icon: 'insights' },
+        { label: 'Website tags', labelKey: 'analytics.googleAnalytics.tagsTitle', to: '/google-analytics/tags', icon: 'language' },
       ],
     },
     {

@@ -32,6 +32,7 @@ describe('Analytics console app config', () => {
       'Business',
       'Product',
       'App Insights',
+      'Google Analytics',
       'Growth',
       'Support',
       'Tech',
@@ -75,7 +76,7 @@ describe('Analytics console app config', () => {
   it('lists every dashboard route exactly once', async () => {
     const appConfig = await loadConfig();
     const routes = appConfig.nav.flatMap((group) => group.children.map((item) => item.to));
-    expect(routes).toHaveLength(41);
+    expect(routes).toHaveLength(43);
     expect(new Set(routes).size).toBe(routes.length);
     expect(routes).toEqual(
       expect.arrayContaining(['/product/overview', '/app-insights', '/growth/funnel', '/support/legal', '/tech/logs', '/settings/alerts']),
@@ -89,6 +90,24 @@ describe('Analytics console app config', () => {
     expect(insights?.children).toEqual([
       { label: 'Store Dashboard', labelKey: 'shell.nav.appInsightsDashboard', to: '/app-insights', icon: 'dashboard' },
     ]);
+  });
+
+  it('files Google Analytics as its own section after App Insights, its insights first', async () => {
+    const appConfig = await loadConfig();
+    const google = appConfig.nav.find((group) => group.label === 'Google Analytics');
+    expect(google?.labelKey).toBe('shell.nav.googleAnalytics');
+    expect(google?.children.map((item) => [item.label, item.labelKey, item.to])).toEqual([
+      ['Insights', 'analytics.googleAnalytics.navInsights', '/google-analytics'],
+      ['Website tags', 'analytics.googleAnalytics.tagsTitle', '/google-analytics/tags'],
+    ]);
+  });
+
+  it('names Google Analytics’ entries in words the console ships, the same in both', async () => {
+    const { ANALYTICS_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const shipped = flattenCatalogue(ANALYTICS_BUNDLE);
+    const appConfig = await loadConfig();
+    const google = appConfig.nav.find((group) => group.label === 'Google Analytics');
+    for (const item of google?.children ?? []) expect(shipped[item.labelKey]).toBe(item.label);
   });
 
   it('files Contacts under Growth, between Marketing and Communications', async () => {

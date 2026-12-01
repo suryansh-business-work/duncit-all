@@ -47,8 +47,8 @@ export const appConfig = {
     {
       // MSG91's own records of the OTP widget that carries every phone code —
       // read live from MSG91, never copied here. Settings is the keys behind
-      // them: the MSG91 category of Tech's Environment Variables, mounted here
-      // as a page of its own.
+      // them: the MSG91 category of Tech's Environment Variables on a page of its
+      // own. The whole menu lives here; Tech no longer has one.
       label: 'MSG91 OTP Logs', labelKey: 'shell.nav.msg91OtpLogs',
       icon: 'phone',
       children: [

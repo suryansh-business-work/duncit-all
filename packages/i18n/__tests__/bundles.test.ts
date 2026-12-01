@@ -95,6 +95,19 @@ describe('SHELL_FOOD_TAX_SLICE', () => {
   });
 });
 
+describe('ANALYTICS_CONSOLE_CATALOGUE', () => {
+  it('is the console’s own words plus the website tags’ words from Tech, under their own keys', () => {
+    const shipped = flattenCatalogue(bundles.ANALYTICS_CONSOLE_CATALOGUE);
+    const analytics = flattenCatalogue(bundles.ANALYTICS_BUNDLE);
+    const tech = flattenCatalogue(bundles.TECH_BUNDLE);
+    const moved = Object.keys(tech).filter((key) => key.startsWith('tech.googleAnalytics.'));
+
+    expect(moved.length).toBeGreaterThan(0);
+    expect(Object.keys(shipped).sort()).toEqual([...Object.keys(analytics), ...moved].sort());
+    for (const key of moved) expect(shipped[key]).toBe(tech[key]);
+  });
+});
+
 describe('UPLOADS_CONSOLE_CATALOGUE', () => {
   it('carries the moved screens’ words under their own keys, and only the crop labels of Admin’s categories', () => {
     const uploads = flattenCatalogue(bundles.UPLOADS_CONSOLE_CATALOGUE);

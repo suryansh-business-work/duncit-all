@@ -46,7 +46,7 @@ export default defineDemos('brand', [
         },
         {
           name: 'GoogleAnalytics.astro',
-          renders: 'The gtag.js tag this website has in Tech → Google Analytics (e.g. G-V0CTVZFGM0 for MAIN), read as the page opens.',
+          renders: 'The gtag.js tag this website has in Analytics → Google Analytics (e.g. G-V0CTVZFGM0 for MAIN), read as the page opens.',
         },
         {
           name: 'widgets',

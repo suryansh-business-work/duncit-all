@@ -28,15 +28,21 @@ describe('appConfig', () => {
 });
 
 describe('the sidebar', () => {
-  it('opens on three entries, with everything it ever held still in it', async () => {
+  it('opens on three entries, with the platform modules under Infrastructure', async () => {
     const { appConfig } = await import('../../src/config/app-config');
     expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'Mobile Applications']);
     const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
     const kept = infrastructure && 'children' in infrastructure ? infrastructure.children.map((child) => child.label) : [];
     expect(kept).toEqual([
-      'Maintenance', 'Feature Flags', 'Authentication', 'Table API', 'Server', 'Database', 'Domain', 'Security', 'Google Analytics',
-      'MSG91 OTP Logs', 'Rate Limiting', 'Status Reports', 'Account Deletions', 'Package Documentation', 'Package Updates',
+      'Maintenance', 'Feature Flags', 'Authentication', 'Table API', 'Server', 'Database', 'Domain', 'Security', 'Rate Limiting', 'Status Reports', 'Account Deletions', 'Package Documentation', 'Package Updates',
     ]);
+  });
+
+  it('no longer lists Google Analytics (Analytics) or MSG91 OTP Logs (Communications)', async () => {
+    const { appConfig } = await import('../../src/config/app-config');
+    const listed = JSON.stringify(appConfig.nav);
+    expect(listed).not.toContain('/google-analytics');
+    expect(listed).not.toContain('/msg91-otp');
   });
 
   it('has one entry per mobile application, saying who each is for', async () => {

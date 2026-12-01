@@ -4451,6 +4451,9 @@ importers:
       '@duncit/logs':
         specifier: workspace:*
         version: link:../../packages/logs
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../../packages/regex
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell

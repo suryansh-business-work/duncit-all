@@ -34,8 +34,13 @@ export function countryName(code: string, locale: string): string {
   }
 }
 
-/** Breakdowns whose slice keys are ISO country codes (App Insights). */
-const COUNTRY_BREAKDOWNS: ReadonlySet<string> = new Set(['ai_top_countries', 'ai_play_top_countries', 'ai_ios_top_territories']);
+/** Breakdowns whose slice keys are ISO country codes (App Insights, Google Analytics). */
+const COUNTRY_BREAKDOWNS: ReadonlySet<string> = new Set([
+  'ai_top_countries',
+  'ai_play_top_countries',
+  'ai_ios_top_territories',
+  'ga_countries',
+]);
 
 /**
  * A slice's words, in order of preference: the name the data carries (a city,

@@ -12,13 +12,13 @@ vi.mock('../../../tests/src/pages/telemetry-log-detail-page', page('tests/teleme
 vi.mock('../../../tests/src/pages/error-logs-page', page('tests/error-logs'));
 
 vi.mock('../../../tech/src/pages/rate-limiting/blocked', page('tech/rate-limit-blocked'));
-vi.mock('../../../tech/src/pages/msg91-settings', page('tech/msg91-settings'));
 
 vi.mock('../../../ai/src/pages/openai-logs', page('ai/openai-logs'));
 vi.mock('../../../ai/src/pages/ai-monitoring/logs', page('ai/ai-monitoring-logs'));
 
 vi.mock('../../../communications/src/pages/email-logs-page', page('communications/email-logs'));
 vi.mock('../../../communications/src/pages/msg91-otp/logs', page('communications/msg91-logs'));
+vi.mock('../../../communications/src/pages/msg91-otp/settings', page('communications/msg91-settings'));
 vi.mock('../../../communications/src/pages/whatsapp-page/wa-logs', page('communications/wa-logs'));
 vi.mock('../../../communications/src/pages/whatsapp-page/useWaCampaignActions', () => ({
   useWaCampaignActions: 'hook:useWaCampaignActions',
@@ -52,7 +52,6 @@ describe('log-pages', () => {
 
   it('borrows each Tech log from the Tech console', () => {
     expect(logPages.RateLimitBlockedPage).toBe('page:tech/rate-limit-blocked');
-    expect(logPages.Msg91SettingsPage).toBe('page:tech/msg91-settings');
   });
 
   it('borrows the AI logs from the AI console', () => {
@@ -63,6 +62,7 @@ describe('log-pages', () => {
   it('borrows the message logs and the WhatsApp log parts from the Communications console', () => {
     expect(logPages.EmailLogsPage).toBe('page:communications/email-logs');
     expect(logPages.Msg91LogsPage).toBe('page:communications/msg91-logs');
+    expect(logPages.Msg91SettingsPage).toBe('page:communications/msg91-settings');
     expect(logPages.WaLogs).toBe('page:communications/wa-logs');
     expect(logPages.useWaCampaignActions).toBe('hook:useWaCampaignActions');
     expect(logPages.useLogCampaignParam).toBe('hook:useLogCampaignParam');

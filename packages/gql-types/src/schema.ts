@@ -1563,6 +1563,8 @@ export type AnalyticsEntity =
   | 'EMAIL_VALIDATIONS'
   | 'ENV_KEYS'
   | 'FUNNEL'
+  /** One Duncit website's traffic, read live from its GA4 property (Analytics > Google Analytics). */
+  | 'GOOGLE_ANALYTICS'
   | 'HOSTS'
   | 'LEGAL'
   /** Every log the Logs console lists (logs.duncit.com). */
@@ -1726,6 +1728,8 @@ export type AnalyticsPeriod = {
   /** The comparison period the previous values were read over. */
   previous_from: Scalars['String']['output'];
   previous_to: Scalars['String']['output'];
+  /** The website the Google Analytics page reports on; null on every other page. */
+  site?: Maybe<TrackedWebsite>;
   to: Scalars['String']['output'];
 };
 
@@ -13910,6 +13914,7 @@ export type EnvCategory =
   | 'GITHUB'
   | 'GMAIL'
   | 'GODADDY'
+  | 'GOOGLE_ANALYTICS'
   | 'GOOGLE_DRIVE'
   | 'GOOGLE_MAPS'
   | 'GOOGLE_OAUTH'
@@ -16066,7 +16071,20 @@ export type GigViewer = {
   poster_roles: Array<GigPosterRole>;
 };
 
-/** One website's Google Analytics tag, as set in Tech → Google Analytics. */
+/** Whether Duncit can read Google Analytics' reports, and as whom. Never the key itself. */
+export type GoogleAnalyticsConnection = {
+  __typename?: 'GoogleAnalyticsConnection';
+  /** The service account each GA4 property must have as a Viewer; null without a usable key. */
+  client_email?: Maybe<Scalars['String']['output']>;
+  /** A usable service account key is saved in Tech > Environment Variables > Google Analytics. */
+  configured: Scalars['Boolean']['output'];
+  /** Why a saved key cannot be used; null when it can, or when none is saved. */
+  problem?: Maybe<Scalars['String']['output']>;
+  /** The Environment Variables page that holds the key. */
+  setup_url?: Maybe<Scalars['String']['output']>;
+};
+
+/** One website's Google Analytics tag, as set in Analytics → Google Analytics → Website tags. */
 export type GoogleAnalyticsSite = {
   __typename?: 'GoogleAnalyticsSite';
   /** Off keeps the id on file but stops the website loading the tag. */
@@ -16079,8 +16097,11 @@ export type GoogleAnalyticsSite = {
 };
 
 export type GoogleAnalyticsSiteInput = {
+  /** Off keeps the id on file but stops the website loading the tag. */
   enabled: Scalars['Boolean']['input'];
+  /** A GA4 measurement id, like G-XXXXXXXXXX. */
   measurement_id: Scalars['String']['input'];
+  /** The website the tag loads on. */
   site: TrackedWebsite;
 };
 
@@ -42711,6 +42732,8 @@ export type Query = {
   gigJobs: GigJobPage;
   gigJobsAdminTable: GigJobAdminTablePage;
   gigViewer: GigViewer;
+  /** Whether the insights of these websites can be read (entityAnalytics, entity GOOGLE_ANALYTICS), and what is left to set up. */
+  googleAnalyticsConnection: GoogleAnalyticsConnection;
   /** Every Duncit website, with its tag where one is set. */
   googleAnalyticsSites: Array<GoogleAnalyticsSite>;
   /** The measurement id a website loads, or null when it has none or it is switched off. Public: every page of every website asks for it. */
@@ -46284,6 +46307,7 @@ export type QueryEntityAnalyticsArgs = {
   entity: AnalyticsEntity;
   from?: InputMaybe<Scalars['String']['input']>;
   platform?: InputMaybe<Scalars['String']['input']>;
+  site?: InputMaybe<TrackedWebsite>;
   to?: InputMaybe<Scalars['String']['input']>;
 };
 

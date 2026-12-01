@@ -347,8 +347,6 @@ jobs:
               - '.github/workflows/deploy.yml'
             tech:
               - 'portals/tech/**'
-              # The MSG91 OTP Logs pages it mounts are read from this console's source.
-              - 'portals/communications/src/**'
               # Server Info's live pulse, verdict and charts are the Tests console's
               # stress-testing components, borrowed from its source.
               - 'portals/tests/src/**'
@@ -527,7 +525,7 @@ jobs:
               - '.github/workflows/deploy.yml'
             communications:
               - 'portals/communications/**'
-              # The MSG91 Settings page it mounts is read from this console's source.
+              # Its MSG91 Settings page is that console's Environment Variables editor.
               - 'portals/tech/src/**'
               # ...and its Dashboard at / is the Analytics console's Communications page.
               - 'portals/analytics/src/**'

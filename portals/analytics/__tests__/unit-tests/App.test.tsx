@@ -21,6 +21,12 @@ vi.mock('../../src/pages/entity-analytics/EntityAnalyticsPage', () => ({
     <div data-testid="analytics-page">{page.entity}</div>
   ),
 }));
+vi.mock('../../src/pages/google-analytics/insights/GoogleAnalyticsInsightsPage', () => ({
+  default: () => <div data-testid="google-analytics-insights" />,
+}));
+vi.mock('../../src/pages/google-analytics/GoogleAnalyticsTagsPage', () => ({
+  default: () => <div data-testid="google-analytics-tags" />,
+}));
 vi.mock('@duncit/shell', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/shell')>()),
   ProfilePage: () => <div data-testid="profile-page" />,
@@ -62,6 +68,22 @@ describe('Analytics routes', () => {
     await open(path);
     expect(byTestId('app-shell').contains(byTestId('analytics-page'))).toBe(true);
     expect(byTestId('analytics-page').textContent).toBe(entity);
+  });
+
+  it.each([
+    ['/google-analytics', 'google-analytics-insights'],
+    ['/google-analytics?site=ADS', 'google-analytics-insights'],
+    ['/google-analytics/tags', 'google-analytics-tags'],
+  ])('opens %s inside the chrome', async (path, testId) => {
+    session.token = 'fixture-session';
+    await open(path);
+    expect(byTestId('app-shell').contains(byTestId(testId))).toBe(true);
+  });
+
+  it('keeps Google Analytics behind the sign-in', async () => {
+    await open('/google-analytics/tags');
+    expect(queryTestId('login-page')).not.toBeNull();
+    expect(queryTestId('google-analytics-tags')).toBeNull();
   });
 
   it('serves the profile page behind the same gate', async () => {

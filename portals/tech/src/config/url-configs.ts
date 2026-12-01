@@ -12,13 +12,13 @@ const fallback = isDevelopment
 const graphqlUrl = import.meta.env.VITE_GRAPHQL_URL || fallback.graphqlUrl;
 
 /**
- * The Uploads console, where the Media Organizer now lives. A staging build
- * bakes in only its API URL, so the sibling console follows it: a staging Tech
- * must never send someone to production.
+ * Another console, for the pages that moved there. A staging build bakes in
+ * only its API URL, so the sibling console follows it: a staging Tech must
+ * never send someone to production.
  */
-function siblingUploadsUrl(): string {
-  if (isDevelopment) return 'http://localhost:2050';
-  return graphqlUrl.includes('://staging.') ? 'https://staging.uploads.duncit.com' : 'https://uploads.duncit.com';
+function siblingUrl(host: string, devPort: number): string {
+  if (isDevelopment) return `http://localhost:${devPort}`;
+  return graphqlUrl.includes('://staging.') ? `https://staging.${host}.duncit.com` : `https://${host}.duncit.com`;
 }
 
 /** Which environment's values this console edits: it talks to one server, and that server keeps one store. */
@@ -30,7 +30,9 @@ const otherTechUrl = environment === 'STAGING' ? 'https://tech.duncit.com' : 'ht
 export const urlConfigs = {
   isDevelopment,
   graphqlUrl,
-  uploadsUrl: siblingUploadsUrl(),
+  uploadsUrl: siblingUrl('uploads', 2050),
+  analyticsUrl: siblingUrl('analytics', 2037),
+  communicationsUrl: siblingUrl('communications', 2035),
   environment,
   otherTechUrl,
 };

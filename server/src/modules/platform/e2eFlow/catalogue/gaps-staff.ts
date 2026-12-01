@@ -1085,17 +1085,48 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
     ],
   },
   {
-    name: 'Tech: Google Analytics',
+    name: 'Analytics: Google Analytics',
     description:
-      'The GA4 tag each Duncit website loads, one per website, at /google-analytics.',
+      'Analytics > Google Analytics: each website’s traffic at /google-analytics, and the GA4 tag each Duncit website loads, one per website, at /google-analytics/tags. Roles: SUPER_ADMIN, ANALYTICS_MANAGER, TECH_MANAGER.',
     sub_flows: [
+      {
+        name: 'Read a website’s insights',
+        description:
+          'entityAnalytics(entity: GOOGLE_ANALYTICS, site) reads the website’s own GA4 property live; googleAnalyticsConnection says what is left to set up.',
+        steps: [
+          [
+            'Open /google-analytics with no service account key saved',
+            '"Google Analytics is not connected" with the three setup steps and "Open Environment Variables"; no numbers',
+          ],
+          [
+            'Save the key in Tech > Environment Variables > Google Analytics and click "Test connection"',
+            '"Connected to Google Analytics as <email>" and one line per website it can read',
+          ],
+          [
+            'Open /google-analytics again',
+            'The main website’s tiles (On the website now, Active users, Sessions, Page views…), trends, splits and Top pages',
+          ],
+          [
+            'Pick another website',
+            'The URL carries ?site=; its own numbers load, never the last website’s',
+          ],
+          [
+            'Pick a website with no tag',
+            '"<website> has no tag yet" with "Open website tags"',
+          ],
+          [
+            'Remove the service account from that website’s property and open it',
+            'Error naming the service account and "add it as a Viewer"',
+          ],
+        ],
+      },
       {
         name: 'Save and delete a GA site per website',
         description:
           'saveGoogleAnalyticsSite stores the measurement id per website, the public googleAnalyticsTag query feeds the site within a minute, and deleteGoogleAnalyticsSite removes it.',
         steps: [
           [
-            'Open /google-analytics',
+            'Open /google-analytics/tags',
             'Rows per website such as "Main website — duncit.com" with status Live / Off / Not set',
           ],
           [
@@ -1114,14 +1145,22 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'Click "Remove tag" and confirm',
             'Confirm "Remove the tag <id> from <website>?…"; toast "Deleted"; status Not set',
           ],
+          [
+            'Click a website’s row, then "View insights" on another',
+            'Each opens /google-analytics with that website chosen',
+          ],
+          [
+            'Open Tech at /google-analytics',
+            '"Google Analytics moved to the Analytics portal" with a link that opens the new page',
+          ],
         ],
       },
     ],
   },
   {
-    name: 'Tech: MSG91 OTP',
+    name: 'Communications: MSG91 OTP',
     description:
-      'MSG91 OTP Logs, Analytics and Settings (/msg91-otp/*), also mounted in Communications. Reads allow SUPER_ADMIN, COMMUNICATIONS_MANAGER, TECH_MANAGER; logs add LOGS_MANAGER.',
+      'Communications > MSG91 OTP Logs: Logs, Analytics and MSG91 Settings (/msg91-otp/*). Tech’s old addresses say it moved. Reads allow SUPER_ADMIN, COMMUNICATIONS_MANAGER, TECH_MANAGER; logs add LOGS_MANAGER.',
     sub_flows: [
       {
         name: 'Configure MSG91 OTP and read logs and analytics',

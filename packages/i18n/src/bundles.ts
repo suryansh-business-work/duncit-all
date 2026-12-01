@@ -272,6 +272,16 @@ export const UPLOADS_CONSOLE_CATALOGUE: NestedCatalogue = {
   tech: { mediaOrganizer: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'mediaOrganizer') },
 };
 
+/**
+ * What the Analytics console ships: its own `analytics` namespace, plus the
+ * Google Analytics website tags' `tech.googleAnalytics.*` keys — that screen
+ * moved from Tech with its keys, so every stored translation still applies.
+ */
+export const ANALYTICS_CONSOLE_CATALOGUE: NestedCatalogue = {
+  ...ANALYTICS_BUNDLE,
+  tech: { googleAnalytics: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'googleAnalytics') },
+};
+
 /** Every client bundle, by the surface that ships it. */
 export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   admin: ADMIN_BUNDLE,

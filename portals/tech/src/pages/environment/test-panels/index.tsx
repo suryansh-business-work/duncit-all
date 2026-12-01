@@ -75,6 +75,9 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
     // Reads only: signing in proves the key, asking who it is proves the Drive API is on.
     case 'GOOGLE_DRIVE':
       return <ConnectionTestPanel entry={entry} description={t('tech.environment.googleDriveConnectionHint')} />;
+    // Reads only: the website list proves the Admin API and Viewer access, one live number the Data API.
+    case 'GOOGLE_ANALYTICS':
+      return <ConnectionTestPanel entry={entry} description={t('tech.environment.googleAnalyticsConnectionHint')} />;
     default:
       return null;
   }

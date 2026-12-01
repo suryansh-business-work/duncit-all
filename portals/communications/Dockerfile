@@ -91,9 +91,10 @@ RUN pnpm install --frozen-lockfile
 
 COPY packages ./packages
 COPY portals/communications ./portals/communications
-# The MSG91 Settings page is the Tech console's own (src/App.tsx mounts it from
-# its source), so that src folder is part of this build. Its package.json is
-# copied above, so its dependencies are installed.
+# The MSG91 Settings page is the Tech console's Environment Variables editor,
+# mounted from its source (src/pages/msg91-otp/settings), so that src folder is
+# part of this build. Its package.json is copied above, so its dependencies are
+# installed.
 COPY portals/tech/src ./portals/tech/src
 # The Dashboard at / is the Analytics console's Communications page, mounted
 # from that console's source the same way.

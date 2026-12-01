@@ -3,6 +3,7 @@ import { Types } from 'mongoose';
 import { subYears } from 'date-fns';
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 import { getAppTimeZone } from '@utils/app-time';
+import type { TrackedWebsite } from '@modules/platform/googleAnalytics/googleAnalytics.model';
 
 /**
  * The period an Analytics console page reports on, and the calendar it is read
@@ -32,6 +33,8 @@ export interface AnalyticsWindow {
   city: string | null;
   /** The platform the Product page is narrowed to (ios, android, web, mweb); null or absent for every platform. */
   platform?: string | null;
+  /** The website the Google Analytics page reports on; null or absent everywhere else. */
+  site?: TrackedWebsite | null;
   granularity: AnalyticsGranularity;
   zone: string;
   /** Every bucket in the window, oldest first — a chart's x axis, gaps included. */
@@ -47,6 +50,7 @@ export interface PeriodRequest {
   compare?: AnalyticsCompare | null;
   city?: string | null;
   platform?: string | null;
+  site?: TrackedWebsite | null;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -123,6 +127,7 @@ export function resolvePeriod(request: PeriodRequest = {}, now = new Date()): An
     compare,
     city: request.city || null,
     platform: request.platform || null,
+    site: request.site ?? null,
     granularity,
     zone,
     buckets: bucketsBetween(from, to, zone, granularity),

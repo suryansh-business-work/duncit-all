@@ -1,5 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
-import { Typography } from '@mui/material';
+import { Tooltip, Typography } from '@mui/material';
+import InsightsIcon from '@mui/icons-material/Insights';
+import { DuncitIconButton } from '@duncit/buttons';
 import { DuncitTable, actionsColumn, clientTableFetch, type DuncitColumn } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
@@ -31,15 +33,36 @@ function statusRenderer(t: ReturnType<typeof useTranslation>['t']) {
   };
 }
 
+/** The row's own way into its insights, beside Edit and Delete. */
+function insightsButton(label: string, onOpen: (row: GoogleAnalyticsSite) => void) {
+  return function renderInsights(row: TagRow) {
+    return (
+      <Tooltip title={label}>
+        <DuncitIconButton
+          size="small"
+          color="primary"
+          aria-label={label}
+          onClick={() => onOpen(row)}
+          data-testid={`google-analytics-insights-${row.site.toLowerCase()}`}
+        >
+          <InsightsIcon fontSize="small" />
+        </DuncitIconButton>
+      </Tooltip>
+    );
+  };
+}
+
 interface Props {
   sites: readonly GoogleAnalyticsSite[];
   toolbarActions: ReactNode;
+  /** Opens a website's insights — the row itself, and its button. */
+  onOpen: (row: GoogleAnalyticsSite) => void;
   onEdit: (row: GoogleAnalyticsSite) => void;
   onDelete: (row: GoogleAnalyticsSite) => void;
 }
 
 /** Every Duncit website and its tag — six rows, paged in the browser. */
-export default function GoogleAnalyticsTable({ sites, toolbarActions, onEdit, onDelete }: Readonly<Props>) {
+export default function GoogleAnalyticsTable({ sites, toolbarActions, onOpen, onEdit, onDelete }: Readonly<Props>) {
   const { t } = useTranslation();
   const rows = useMemo<TagRow[]>(() => sites.map((row) => ({ ...row, status: tagStatus(row) })), [sites]);
 
@@ -78,7 +101,8 @@ export default function GoogleAnalyticsTable({ sites, toolbarActions, onEdit, on
         cellRenderer: renderUpdated,
       },
       actionsColumn<TagRow>({
-        width: 120,
+        width: 150,
+        renderExtra: insightsButton(t('analytics.googleAnalytics.viewInsights'), onOpen),
         onEdit,
         onDelete,
         delete: {
@@ -87,7 +111,7 @@ export default function GoogleAnalyticsTable({ sites, toolbarActions, onEdit, on
         },
       }),
     ],
-    [onDelete, onEdit, sites, t],
+    [onDelete, onEdit, onOpen, sites, t],
   );
   const searchOf = useMemo(
     () => (row: TagRow) => `${t(SITE_LABEL_KEYS[row.site])} ${row.measurement_id ?? ''}`,
@@ -102,6 +126,7 @@ export default function GoogleAnalyticsTable({ sites, toolbarActions, onEdit, on
       columns={columns}
       fetchRows={fetchRows}
       getRowId={getRowId}
+      onRowClick={onOpen}
       toolbarActions={toolbarActions}
       emptyText={t('tech.googleAnalytics.empty')}
       searchPlaceholder={t('tech.googleAnalytics.searchPlaceholder')}

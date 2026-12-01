@@ -24,6 +24,7 @@ import { WHATSAPP_COSTS_COPY } from './whatsapp-costs';
 import { OPENAI_COSTS_COPY } from './openai-costs';
 import { PRODUCT_COPY } from './product';
 import { APP_INSIGHTS_COPY } from './app-insights';
+import { GOOGLE_ANALYTICS_COPY } from './google-analytics';
 import type { PageCopy } from './types';
 
 /**
@@ -60,6 +61,7 @@ const PAGES: readonly PageCopy[] = [
   OPENAI_COSTS_COPY,
   PRODUCT_COPY,
   APP_INSIGHTS_COPY,
+  GOOGLE_ANALYTICS_COPY,
 ];
 
 const merged = <K extends keyof PageCopy>(part: K): PageCopy[K] =>

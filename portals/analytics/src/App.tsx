@@ -8,6 +8,7 @@ import AnalyticsAlertsPage from './pages/analytics-alerts/AnalyticsAlertsPage';
 import { PRODUCT_ROUTES } from './pages/product/routes';
 import AppInsightsPage from './pages/app-insights/AppInsightsPage';
 import { APP_INSIGHTS_PATH } from './pages/app-insights/tabs';
+import { GOOGLE_ANALYTICS_ROUTES } from './pages/google-analytics/routes';
 import { runtime } from './runtime';
 
 const authed = createAuthed({
@@ -26,6 +27,7 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/settings/alerts', element: <AnalyticsAlertsPage /> },
   ...PRODUCT_ROUTES,
   { path: APP_INSIGHTS_PATH, element: <AppInsightsPage /> },
+  ...GOOGLE_ANALYTICS_ROUTES,
   ...ANALYTICS_PAGES.map((page) => ({
     path: page.path,
     element: <EntityAnalyticsPage key={page.path} page={page} />,

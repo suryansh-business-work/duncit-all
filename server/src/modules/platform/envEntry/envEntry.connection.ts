@@ -14,6 +14,7 @@ import {
 } from '@modules/platform/appBuild/googlePlay.gateway';
 import { ascToken, assertCertificateAccess, findApp } from '@modules/platform/appBuild/appStoreConnect.gateway';
 import { probeDriveAccount } from '@modules/ai/reel/reel.drive';
+import { probeGoogleAnalytics } from '@modules/platform/googleAnalytics/googleAnalytics.gateway';
 import { probePlayReportsBucket } from '@modules/platform/analytics/appInsights/googlePlay.probe';
 import { parseServiceAccount } from '@utils/googleServiceAccount';
 import { msg91WidgetAnalytics } from '@modules/platform/msg91/msg91.gateway';
@@ -485,6 +486,42 @@ export async function googleDriveConnection(str: EnvConfigReader): Promise<EnvCo
   }
 }
 
+// --- Google Analytics --------------------------------------------------------
+
+/**
+ * Sign in as the service account, list the website streams it can read and ask
+ * the first one a number — which proves the key, both Google APIs and the
+ * Viewer access in one go. Nothing in Google Analytics is changed.
+ */
+export async function googleAnalyticsConnection(str: EnvConfigReader): Promise<EnvConnectionResult> {
+  if (!str('service_account_json')) {
+    return { ok: false, message: 'The service account key is required', details: [] };
+  }
+  try {
+    const { email, streams } = await probeGoogleAnalytics(str('service_account_json'));
+    if (streams.length === 0) {
+      return {
+        ok: false,
+        message: `Signed in as ${email}, but it can read no Google Analytics website`,
+        details: [`In Google Analytics > Admin > Property access management, add ${email} as a Viewer on each property.`],
+      };
+    }
+    return {
+      ok: true,
+      message: `Connected to Google Analytics as ${email}`,
+      details: streams.map((stream) => `${stream.propertyName}: ${stream.measurementId}`),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message: errText(err),
+      details: [
+        'If Google answered 403, enable the Google Analytics Admin API and the Google Analytics Data API on the Cloud project the service account belongs to.',
+      ],
+    };
+  }
+}
+
 // --- Google Play ------------------------------------------------------------
 
 /**
@@ -894,6 +931,7 @@ const CONNECTION_CHECKS = {
   GITHUB: githubConnection,
   GOOGLE_PLAY: googlePlayConnection,
   GOOGLE_DRIVE: googleDriveConnection,
+  GOOGLE_ANALYTICS: googleAnalyticsConnection,
   MSG91: msg91Connection,
   APPLE_SIGNIN: appleSignInConnection,
   APP_STORE_CONNECT: appStoreConnectConnection,

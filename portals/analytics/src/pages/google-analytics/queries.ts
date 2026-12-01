@@ -1,5 +1,6 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type {
+  GoogleAnalyticsConnection,
   GoogleAnalyticsSite,
   MutationDeleteGoogleAnalyticsSiteArgs,
   MutationSaveGoogleAnalyticsSiteArgs,
@@ -13,6 +14,27 @@ export const GOOGLE_ANALYTICS_SITES: TypedDocumentNode<{ googleAnalyticsSites: G
       measurement_id
       enabled
       updated_at
+    }
+  }
+`;
+
+/** What the Insights page asks before any numbers: the websites, and whether Google can be read. */
+export const GOOGLE_ANALYTICS_SETUP: TypedDocumentNode<{
+  googleAnalyticsSites: GoogleAnalyticsSite[];
+  googleAnalyticsConnection: GoogleAnalyticsConnection;
+}> = gql`
+  query GoogleAnalyticsSetup {
+    googleAnalyticsSites {
+      site
+      measurement_id
+      enabled
+      updated_at
+    }
+    googleAnalyticsConnection {
+      configured
+      client_email
+      problem
+      setup_url
     }
   }
 `;

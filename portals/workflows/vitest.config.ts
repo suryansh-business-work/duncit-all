@@ -15,7 +15,8 @@ export default defineConfig({
     // take seconds.
     testTimeout: 30_000,
     hookTimeout: 30_000,
-    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}'],
+    // A form's own `<form>.form.cy.tsx` stays beside it, as the form-folder structure has it.
+    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}', 'src/**/*.form.cy.{ts,tsx}'],
     exclude: ['node_modules/**', 'dist/**'],
     coverage: {
       provider: 'v8',
@@ -27,10 +28,12 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.d.ts',
+        'src/**/*.cy.{ts,tsx}',
         // React root bootstrap: mountWelcomePortal render side-effect, no unit logic.
         'src/main.tsx',
       ],
-      thresholds: { lines: 100, statements: 100, functions: 100, branches: 100 },
+      // The SonarQube quality gate's new-code floor, on all four metrics.
+      thresholds: { lines: 85, statements: 85, functions: 85, branches: 85 },
     },
   },
 });

@@ -34,9 +34,9 @@ describe('Workflows app config', () => {
     expect((await loadConfig()).loginImage).toBe('https://example.com/login.jpg');
   });
 
-  it('is blank: the dashboard is its only screen and it lists no modules', async () => {
+  it('lists its screens in the sidebar, the dashboard first', async () => {
     const config = await loadConfig();
-    expect(config.nav.map((item) => item.to)).toEqual(['/']);
+    expect(config.nav.map((item) => item.to)).toEqual(['/', '/workflows', '/runs', '/scheduler', '/approvals', '/decisions', '/settings']);
     expect(config.modules).toEqual([]);
   });
 

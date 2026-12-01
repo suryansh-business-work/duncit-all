@@ -24,8 +24,10 @@ import { SHORT_CODE_PATTERN, trimSlashes } from '../src/lib/short-link';
 import { POLICY_PAGE_PATTERN, POLICY_READER_PATH, policyPagePath } from '../src/lib/policy-page';
 import { BLOG_POST_SHELL, blogPostPath, blogSlugFromPath, isBlogPostShell } from '../src/lib/blog-path';
 import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/lib/watch-path';
-import { blogPostMeta, fetchLivePolicy, policyMeta, watchMeta } from './page-meta';
-import { acceptsGzip, resolveDistFile, sendFile, setSecurityHeaders } from './static-files';
+import { isPreviewRequest, previewFrameAncestors } from '../src/lib/experience-path';
+import { experienceAnswer } from './experience-page';
+import { blogPostMeta, fetchLivePolicy, policyMeta, siteBranding, watchMeta } from './page-meta';
+import { acceptsGzip, resolveDistFile, sendFile, setCacheControl, setSecurityHeaders } from './static-files';
 
 const PORT = Number.parseInt(process.env.PORT ?? '8080', 10);
 const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -34,6 +36,7 @@ const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
  * with, so a staging image resolves against staging. */
 const SERVER_URL = (process.env.SERVER_URL || 'https://server.duncit.com').replace(/\/+$/, '');
 const SITE_URL = (process.env.SITE_URL || 'https://duncit.com').replace(/\/+$/, '');
+const PREVIEW_FRAMING = previewFrameAncestors(process.env.NODE_ENV === 'production');
 
 const redirect = (res: ServerResponse, status: number, location: string): void => {
   res.writeHead(status, { Location: location, 'Cache-Control': 'no-store' });
@@ -136,7 +139,7 @@ function builtDescription(html: string): string {
 function sendHtml(req: IncomingMessage, res: ServerResponse, html: string): void {
   const gzip = acceptsGzip(req);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-cache');
+  setCacheControl(res, 'no-cache');
   res.setHeader('Vary', 'Accept-Encoding');
   if (gzip) res.setHeader('Content-Encoding', 'gzip');
   res.writeHead(200);
@@ -199,6 +202,24 @@ async function handleWatch(req: IncomingMessage, res: ServerResponse, path: stri
   return true;
 }
 
+/**
+ * A campaign's or an occasion's own page: the one built shell of its kind with
+ * that page's card, and a 404 once the API says it is not live. A preview gets
+ * the shell whatever is live.
+ */
+async function handleExperiencePage(req: IncomingMessage, res: ServerResponse, path: string, search: string): Promise<boolean> {
+  const answer = await experienceAnswer(path, isPreviewRequest(search), { serverUrl: SERVER_URL, siteUrl: SITE_URL, branding: siteBranding });
+  if (answer === 'NONE') return false;
+  const shell = answer === 'MISSING' ? null : resolveDistFile(DIST_DIR, answer.shell);
+  if (answer === 'MISSING' || !shell) {
+    notFound(req, res);
+    return true;
+  }
+  const html = readFileSync(shell, 'utf8');
+  sendHtml(req, res, answer.block ? injectSiteMeta(html, answer.block) : html);
+  return true;
+}
+
 /** Astro builds the 404 page as a file at the root, not a directory. Serving it
  * with a real 404 is a change from the nginx runner, which answered every
  * unknown path with the home page at 200 (the shape the short-link hop needed
@@ -230,6 +251,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (await handlePolicyPage(req, res, path)) return;
   if (await handleBlogPost(req, res, url.pathname, url.search)) return;
   if (await handleWatch(req, res, path)) return;
+  if (await handleExperiencePage(req, res, path, url.search)) return;
 
   const filePath = resolveDistFile(DIST_DIR, path);
   if (!filePath) {
@@ -240,7 +262,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 }
 
 const server = createServer((req, res) => {
-  setSecurityHeaders(res);
+  const [, ...query] = (req.url ?? '').split('?');
+  setSecurityHeaders(res, isPreviewRequest(query.join('?')) ? PREVIEW_FRAMING : null);
   handle(req, res).catch(() => {
     if (!res.headersSent) res.writeHead(500);
     res.end();

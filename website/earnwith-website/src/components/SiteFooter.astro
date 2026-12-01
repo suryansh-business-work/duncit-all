@@ -10,6 +10,7 @@ import SmartLink from './SmartLink.astro';
 import PolicyStrip from '@duncit/brand/PolicyStrip.astro';
 import SocialLinks from '@duncit/brand/SocialLinks.astro';
 import FooterLogo from '@duncit/brand/FooterLogo.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 
 const siteConfig = await siteContent();
 
@@ -50,6 +51,7 @@ const year = new Date().getFullYear();
 
 ---
 
+<ExperienceSlot name="FOOTER" />
 <!-- The same band that crosses under the banner opens the footer, so the page
      ends on the note it started with. -->
 <div class="relative z-10 -mb-12 sm:-mb-14">

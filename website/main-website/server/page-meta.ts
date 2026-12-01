@@ -162,6 +162,12 @@ export function fetchLivePolicy(slug: string): Promise<PolicyResult | null> {
   return cachedGql<PolicyResult>(POLICY_QUERY, POLICY_TTL, { slug });
 }
 
+/** What the site is called and its logo, for a card that has no picture of its own. */
+export async function siteBranding(): Promise<{ name: string; logoUrl: string | null }> {
+  const branding = await cachedGql<BrandingResult>(BRANDING_QUERY, FIVE_MINUTES);
+  return { name: branding?.branding?.app_name ?? 'Duncit', logoUrl: branding?.branding?.website_header_logo_url ?? null };
+}
+
 /** The meta block for one policy page, from its live title and wording. */
 export async function policyMeta(
   policy: LivePolicy,

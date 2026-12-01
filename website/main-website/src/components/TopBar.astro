@@ -25,10 +25,12 @@ const shortcuts = groups
   .slice(0, 4);
 ---
 
-<div class="sticky top-0 z-30 h-0">
+<!-- `--wx-top` is the room a campaign's bar takes above it (@duncit/brand SiteExperience). -->
+<div class="sticky top-[var(--wx-top,0px)] z-30 h-0">
   <nav
+    data-wx-anchor="HEADER"
     aria-label={t('website.main.nav.primary')}
-    class="mx-auto mt-3 flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border border-line bg-surface/80 px-2 shadow-soft backdrop-blur-xl backdrop-saturate-150 sm:mx-3 sm:mt-4 sm:h-[4.25rem] lg:mx-auto"
+    class="relative mx-auto mt-3 flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border border-line bg-surface/80 px-2 shadow-soft backdrop-blur-xl backdrop-saturate-150 sm:mx-3 sm:mt-4 sm:h-[4.25rem] lg:mx-auto"
   >
     <div class="flex min-w-0 items-center gap-2 sm:gap-3">
       <button

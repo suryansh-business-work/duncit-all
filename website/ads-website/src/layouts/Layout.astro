@@ -12,9 +12,13 @@ import SiteStructuredData from '@duncit/brand/SiteStructuredData.astro';
 import GoogleAnalytics from '@duncit/brand/GoogleAnalytics.astro';
 import ConsentBanner from '@duncit/brand/ConsentBanner.astro';
 import ScrollReveal from '@duncit/brand/ScrollReveal.astro';
+import SiteExperience from '@duncit/brand/SiteExperience.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
+import { getSiteTranslator } from '@duncit/brand/site-i18n';
 import '../styles/global.css';
 
 const siteConfig = await siteContent();
+const { t } = await getSiteTranslator(siteUrls.graphqlUrl);
 const { title, description = siteConfig.brand.description, noindex = false } = Astro.props;
 const branding = await fetchBranding();
 const favicon = branding.website_favicon_url || '/favicon.svg';
@@ -70,16 +74,24 @@ const favicon = branding.website_favicon_url || '/favicon.svg';
     />
   </head>
   <body>
+  <!-- Marketing > Website Campaigns / Website Occasions, above everything else on the page. -->
+  <SiteExperience site="ADS" graphqlUrl={siteUrls.graphqlUrl} serverUrl={siteUrls.graphqlUrl.replace('/graphql', '')} app="ads-website" t={t} />
+  <ExperienceSlot name="TOP_BAR" />
+  <ExperienceSlot name="HEADER" />
   <script>
     // Short-link attribution: a duncit.com marketing link may land on this
     // site carrying dl/dlc markers. The shared helper verifies them against
     // the API and records the visit; ordinary traffic costs one no-op call.
     // Only with marketing consent is the click remembered (consent banner).
+    // A campaign preview is staff looking at a draft, not a visit.
+    import { isExperiencePreview } from '@duncit/brand/experience-preview';
     import { startWebShortLinkAttribution } from '@duncit/utils';
     import { siteUrls } from '../config/site-config';
-    startWebShortLinkAttribution(siteUrls.graphqlUrl.replace('/graphql', '')).catch((error) =>
-      console.warn('Attribution did not start', error)
-    );
+    if (!isExperiencePreview()) {
+      startWebShortLinkAttribution(siteUrls.graphqlUrl.replace('/graphql', '')).catch((error) =>
+        console.warn('Attribution did not start', error)
+      );
+    }
   </script>
     <slot />
     <!-- Arms every `data-reveal` on the page; mounted once, here. -->

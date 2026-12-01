@@ -1,0 +1,29 @@
+---
+// A campaign's or an occasion's own page: this site's header and footer around
+// the shell it is drawn into.
+import ExperienceLanding from '@duncit/brand/ExperienceLanding.astro';
+import Layout from '../layouts/Layout.astro';
+import { getTranslator } from '../lib/i18n';
+import Footer from './Footer.astro';
+import SiteNav from './SiteNav.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  kind: 'CAMPAIGN' | 'OCCASION';
+}
+
+const { kind } = Astro.props;
+const { t } = await getTranslator();
+const title = kind === 'CAMPAIGN' ? t('website.brand.experience.landing.campaignTitle') : t('website.brand.experience.landing.occasionTitle');
+---
+
+<Layout title={title} description={t('website.brand.experience.landing.description')} noindex>
+  <SiteNav />
+  <div class="bg-frame p-2 sm:p-3">
+    <TopBar />
+    <main class="rounded-panel bg-cream px-5 pt-32 pb-16 sm:px-10 sm:pt-36 lg:pb-24">
+      <ExperienceLanding t={t} />
+    </main>
+    <Footer />
+  </div>
+</Layout>

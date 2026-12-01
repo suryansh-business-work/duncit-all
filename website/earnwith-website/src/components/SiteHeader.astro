@@ -24,7 +24,8 @@ const branding = await fetchBranding();
 // An overlay bar takes no layout space, which is what lets the banner start at
 // the top of the page and run underneath the floating pill; a page without a
 // banner keeps an ordinary sticky bar that pushes content down.
-const position = overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0';
+// `--wx-top` is the room a campaign's bar takes above it (@duncit/brand SiteExperience).
+const position = overlay ? 'fixed inset-x-0 top-[var(--wx-top,0px)]' : 'sticky top-[var(--wx-top,0px)]';
 ---
 
 <!-- A floating glass pill rather than a full-width bar. It is a solid, blurred
@@ -33,10 +34,12 @@ const position = overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0';
 <header
   class={`site-header ${position} pointer-events-none z-40 px-3 pt-3 sm:px-6 sm:pt-4`}
   data-overlay={overlay ? 'true' : undefined}
+  data-wx-follow={overlay ? '' : undefined}
   data-cms-widget="site-header"
 >
   <nav
-    class="site-pill pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border border-line bg-surface/80 pr-2 pl-2 shadow-soft backdrop-blur-xl backdrop-saturate-150 sm:pl-3"
+    data-wx-anchor="HEADER"
+    class="site-pill pointer-events-auto relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border border-line bg-surface/80 pr-2 pl-2 shadow-soft backdrop-blur-xl backdrop-saturate-150 sm:pl-3"
     aria-label={siteConfig.brand.name}
   >
     <div class="flex min-w-0 items-center gap-2">

@@ -10,6 +10,7 @@ import SharedNewsletter from '@duncit/brand/NewsletterSignup.astro';
 import PolicyStrip from '@duncit/brand/PolicyStrip.astro';
 import SocialLinks from '@duncit/brand/SocialLinks.astro';
 import SmartLink from './SmartLink.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import { urlConfigs } from '../config/url-configs';
 
 // Chrome copy comes from Admin > Localization, baked in at build time with the
@@ -22,6 +23,7 @@ const policies = await fetchPolicies();
 const year = new Date().getFullYear();
 ---
 
+<ExperienceSlot name="FOOTER" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
 <footer class="mt-3 overflow-hidden rounded-panel bg-cream px-5 pt-16 pb-8 sm:px-10 sm:pt-24">
   <div class="mx-auto max-w-6xl">
     <div data-reveal class="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">

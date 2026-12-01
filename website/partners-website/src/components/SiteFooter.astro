@@ -4,6 +4,7 @@
 import { urlConfigs } from '../config/url-configs';
 import { fetchBranding, fetchNavGroups, fetchPolicies, type SiteNavGroup } from '../lib/site-data';
 import FooterLogo from '@duncit/brand/FooterLogo.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import PolicyStrip from '@duncit/brand/PolicyStrip.astro';
 import SocialLinks from '@duncit/brand/SocialLinks.astro';
 import SharedNewsletter from '@duncit/brand/NewsletterSignup.astro';
@@ -43,6 +44,7 @@ const [branding, navGroups, policies] = await Promise.all([
 const year = new Date().getFullYear();
 ---
 
+<ExperienceSlot name="FOOTER" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
 <footer class="mt-3 rounded-[2rem] bg-cream px-5 py-16 sm:rounded-[2.75rem] sm:px-8 lg:py-20">
   <!-- Brand on the left, the one thing we ask for on the right, the same
        shape as every other Duncit footer. It used to put the newsletter under

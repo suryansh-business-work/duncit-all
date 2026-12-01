@@ -9,6 +9,7 @@ import PartnerSteps from '../components/home/PartnerSteps.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
 import EarnShowcase from '@duncit/brand/EarnShowcase.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import { urlConfigs } from '../config/url-configs';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
 
@@ -19,7 +20,7 @@ const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
   <div class="min-h-screen bg-frame p-3 sm:p-4">
     <SiteHeader />
     <main class="mt-3 sm:mt-4">
-      <Hero />
+      <ExperienceSlot name="HERO"><Hero /></ExperienceSlot>
       <!-- Upcoming pods, live from the API, right under the banner; each opens on mWeb. -->
       <!-- On its own cream panel: the frame never inverts, so ink text straight on it vanished in the light theme. -->
       <PodRail graphqlUrl={urlConfigs.graphqlUrl} mwebUrl={urlConfigs.mwebUrl} t={t} class="mt-3 overflow-hidden rounded-[2rem] bg-cream sm:rounded-[2.75rem]" />
@@ -29,9 +30,11 @@ const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
       <ReelSlider graphqlUrl={urlConfigs.graphqlUrl} site="PARTNERS" t={t} />
       <EarnShowcase href={urlConfigs.earnwithUrl} graphqlUrl={urlConfigs.graphqlUrl} site="PARTNERS" t={t} class="rounded-3xl mt-3" />
 
+      <ExperienceSlot name="INLINE_PRIMARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
       <PartnerPaths />
       <PartnerSteps />
 
+      <ExperienceSlot name="INLINE_SECONDARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
       <DownloadApps />
       <div data-earn-slot="AFTER_DOWNLOAD"></div>
       <div data-earn-slot="BEFORE_FOOTER"></div>

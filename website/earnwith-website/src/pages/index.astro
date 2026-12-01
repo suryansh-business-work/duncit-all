@@ -12,6 +12,7 @@ import CtaBand from '../components/CtaBand.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
+import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
 import { siteContent, siteUrls } from '../config/site-config';
 
@@ -22,15 +23,17 @@ const { t } = await getSiteTranslator(siteConfig.graphqlUrl);
 <Layout title={siteConfig.brand.title}>
   <SiteHeader overlay />
   <main>
-    <Hero />
+    <ExperienceSlot name="HERO" class="[--wx-hero-margin:0.5rem_0.5rem_0] sm:[--wx-hero-margin:0.75rem_1rem_0]"><Hero /></ExperienceSlot>
     <!-- Upcoming pods, live from the API, right under the banner; each opens on mWeb. -->
     <PodRail graphqlUrl={siteConfig.graphqlUrl} mwebUrl={siteUrls.mwebUrl} t={t} />
     <!-- Reels second, straight after the hero; hidden when there are none. -->
     <ReelSlider graphqlUrl={siteConfig.graphqlUrl} site="EARNWITH" t={t} />
+    <ExperienceSlot name="INLINE_PRIMARY" />
     <EarnPaths />
     <WhyChoose />
     <Steps />
     <EarningsCalculator />
+    <ExperienceSlot name="INLINE_SECONDARY" />
     <EarningsShots />
     <DownloadApps />
     <CtaBand />

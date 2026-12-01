@@ -1,0 +1,9 @@
+{
+  // The server's tests, their helpers and its scripts as one TypeScript project with the server's own
+  // options: `../tsconfig.json` leaves them out, so editors and SonarQube read them with options that are
+  // not theirs. For SonarQube it is memory too: files outside every tsconfig.json are analysed last, in one
+  // program with other options, and it parsed the whole server a second time there (4,012 files on 2026-12-01).
+  "extends": "../tsconfig.test.json",
+  "include": ["./**/*.ts", "../src/**/__tests__/**/*.ts", "../scripts/**/*.ts", "../*.ts"],
+  "exclude": ["../node_modules", "../dist"]
+}

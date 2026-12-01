@@ -313,7 +313,7 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
   { surface: 'crm', path: '/user-leads', label: 'WhatsApp Leads', group: 'Leads > User Leads',
     description: 'Review WhatsApp-sourced user leads with a live stats bar and server-side searchable table, add or edit a lead, delete leads, import an xlsx/csv, export all leads to Excel, and run the clean-data pass.' },
   { surface: 'crm', path: '/tools/whatsapp', label: 'WhatsApp Lead Generator', group: 'Tools',
-    description: 'Connect a WhatsApp account to the OpenWA gateway with an API key and QR scan, then browse its communities, groups and members and import them as user leads.' },
+    description: 'Link one or more WhatsApp accounts by scanning a QR code (or typing a code on the phone), log one out or connect another, then browse the communities, groups and people of all of them or of one, and add people to the WhatsApp leads.' },
   { surface: 'crm', path: '/tools/move-leads', label: 'Move leads', group: 'Tools',
     description: 'Move leads filed under the wrong lead type (a host saved as a venue lead, a creator saved as a community) to the type they really are: pick the type they are now and the one they become, search and tick up to 100 leads, give an optional reason and confirm. Each lead keeps its contacts, status, owner, history, calls, emails, reminders and images; fields the new type has no place for go into its notes and its quality score is worked out again. Shows per lead whether it moved, was skipped or failed and why.' },
   { surface: 'crm', path: '/reminders', label: 'Reminders',

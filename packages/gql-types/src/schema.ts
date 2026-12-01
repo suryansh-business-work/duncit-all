@@ -25737,6 +25737,8 @@ export type Mutation = {
   voidPodChallengeScore: PodChallenge;
   /** Thumbs up/down a review. vote: 1 up, -1 down, 0 clears. */
   voteProductReview: ProductReview;
+  /** Start linking one more WhatsApp account; read its QR with waQr, or ask for a code with waPairingCode. Refused once the most accounts are linked. */
+  waAddAccount: WaConnection;
   /** Turn the picked extracted contacts into leads. Numbers already in the leads are updated, never duplicated. */
   waAddContactsToLeads: WaAddLeadsResult;
   /** Turn a sentence into a lead filter. */
@@ -25753,11 +25755,13 @@ export type Mutation = {
   waCancelAiTagging?: Maybe<WaAiJob>;
   /** Cancel the running extraction job. */
   waCancelExtraction?: Maybe<WaExtraction>;
+  /** Give up linking an account nobody scanned yet. Refused for a linked account. */
+  waCancelLinking: Scalars['Boolean']['output'];
   /** Check whether a lead's number is on WhatsApp. */
   waCheckNumber?: Maybe<WaUserLead>;
   /** Database cleanup: drop invalid-phone records + de-duplicate leads. */
   waCleanData: WaCleanResult;
-  /** Create/start the session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR). */
+  /** Create/start an account's session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR). */
   waConnect: WaConnection;
   /** Prepare a bulk send to the selected leads; start: true begins sending within the limits. */
   waCreateBroadcast: WaBroadcast;
@@ -25775,17 +25779,22 @@ export type Mutation = {
   waDeleteUserLead: Scalars['Boolean']['output'];
   /** Bulk-delete user leads by id; returns the number removed. */
   waDeleteUserLeads: Scalars['Int']['output'];
-  /** Stop the WhatsApp session; nothing is sent or read until it is connected again. */
+  /** Stop an account's session; nothing is sent or read with it until it is connected again. The number stays linked. */
   waDisconnect: WaConnection;
   /** Explain a gateway log in plain words, with the steps to fix it. */
   waExplainGatewayLog: WaGatewayLog;
   /**
    * Mint a dedicated gateway API key and save it. Both arguments are optional: with no
    * master_key the server's own gateway master key is used, so nobody copies a key by hand.
+   * @deprecated The server mints and keeps the gateway key by itself.
    */
   waGenerateApiKey: WaGeneratedKey;
   /** Import user leads from an uploaded .xlsx/.csv (base64). */
   waImportUserLeads: WaImportResult;
+  /** Log an account out of WhatsApp: the number is unlinked and its bulk sends pause. What was extracted stays. */
+  waLogout: WaConnection;
+  /** A code to type on the phone (WhatsApp, Linked devices, Link with phone number) instead of scanning the QR of an account being linked. */
+  waPairingCode: Scalars['String']['output'];
   /** Pause every running bulk send; returns how many were paused. */
   waPauseAllBroadcasts: Scalars['Int']['output'];
   /** Synchronous pull of latest communities/groups/contacts into the cache. */
@@ -25794,7 +25803,10 @@ export type Mutation = {
   waResolveGatewayLogs: Scalars['Int']['output'];
   /** Ask WhatsApp for the numbers of contacts that hide them; returns how many were found. */
   waResolveHiddenNumbers: Scalars['Int']['output'];
-  /** Save the gateway URL / API key. The URL must be http(s) and a new key must be accepted by the gateway. */
+  /**
+   * Save the gateway URL / API key. The URL must be http(s) and a new key must be accepted by the gateway.
+   * @deprecated The server finds the gateway and keeps its key by itself.
+   */
   waSaveConfig: WaConnection;
   /** Create a lead list, or change the one with this id. */
   waSaveLeadList: WaLeadList;
@@ -33998,12 +34010,18 @@ export type MutationWaBulkUpdateLeadsArgs = {
 };
 
 
+export type MutationWaCancelLinkingArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type MutationWaCheckNumberArgs = {
   id: Scalars['ID']['input'];
 };
 
 
 export type MutationWaConnectArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
   restart?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -34039,6 +34057,11 @@ export type MutationWaDeleteUserLeadsArgs = {
 };
 
 
+export type MutationWaDisconnectArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type MutationWaExplainGatewayLogArgs = {
   id: Scalars['ID']['input'];
 };
@@ -34052,6 +34075,17 @@ export type MutationWaGenerateApiKeyArgs = {
 
 export type MutationWaImportUserLeadsArgs = {
   file_base64: Scalars['String']['input'];
+};
+
+
+export type MutationWaLogoutArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type MutationWaPairingCodeArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+  phone: Scalars['String']['input'];
 };
 
 
@@ -44631,6 +44665,8 @@ export type Query = {
   venuesTable: VenueTablePage;
   /** Poll a running FFmpeg compression job for its real progress percentage. */
   videoCompressionJob: VideoCompressionJob;
+  /** Every linked WhatsApp account, the first one first; refresh asks the gateway about each before answering. */
+  waAccounts: Array<WaConnection>;
   /** Latest AI tagging job. */
   waAiJob?: Maybe<WaAiJob>;
   /** One bulk send. */
@@ -44660,11 +44696,11 @@ export type Query = {
   waCampaignsTable: WaCampaignTablePage;
   /** Cached communities (paginated + searchable). */
   waCommunities: WaCommunityPage;
-  /** Stored gateway config + last-known status (no network call). */
+  /** An account's last-known status (no network call). */
   waConnection: WaConnection;
   /** One extracted contact. */
   waContact?: Maybe<WaContact>;
-  /** Groups, communities and countries of the extracted contacts, with counts. */
+  /** Groups, communities, countries and accounts of the extracted contacts, with counts. */
   waContactFacets: WaContactFacets;
   /** Cached contacts (paginated + searchable). */
   waContacts: WaContactPage;
@@ -44706,7 +44742,7 @@ export type Query = {
   waSafety: WaSafety;
   /** How many messages each AiSensy campaign has produced — the count beside a campaign or template row. */
   waSendCounts: Array<WaSendCount>;
-  /** Refreshes the session status from the gateway, then returns it. */
+  /** Refreshes an account's session status from the gateway, then returns it. */
   waStatus: WaConnection;
   /** One WhatsApp lead with everything known about it. */
   waUserLead?: Maybe<WaUserLead>;
@@ -50293,6 +50329,11 @@ export type QueryVideoCompressionJobArgs = {
 };
 
 
+export type QueryWaAccountsArgs = {
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type QueryWaBroadcastArgs = {
   id: Scalars['ID']['input'];
 };
@@ -50354,8 +50395,18 @@ export type QueryWaCommunitiesArgs = {
 };
 
 
+export type QueryWaConnectionArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryWaContactArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryWaContactFacetsArgs = {
+  account?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -50409,6 +50460,7 @@ export type QueryWaMessagesArgs = {
 
 
 export type QueryWaPreviewBroadcastArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
   selection: WaSelectionInput;
   text?: InputMaybe<Scalars['String']['input']>;
 };
@@ -50416,6 +50468,21 @@ export type QueryWaPreviewBroadcastArgs = {
 
 export type QueryWaProfilePictureArgs = {
   phone: Scalars['String']['input'];
+};
+
+
+export type QueryWaQrArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryWaSafetyArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryWaStatusArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -66197,6 +66264,10 @@ export type WaAiTagInput = {
 
 export type WaBroadcast = {
   __typename?: 'WaBroadcast';
+  /** The account it was set to go out from; null for the first connected one. */
+  account_id?: Maybe<Scalars['ID']['output']>;
+  /** Number of the account it goes out from. */
+  account_phone?: Maybe<Scalars['String']['output']>;
   created_at?: Maybe<Scalars['String']['output']>;
   created_by_name: Scalars['String']['output'];
   /** Days left at today's limits, rounded up. */
@@ -66223,6 +66294,8 @@ export type WaBroadcast = {
 };
 
 export type WaBroadcastInput = {
+  /** The account to send from, an id from waAccounts; left out, the first connected one. */
+  account_id?: InputMaybe<Scalars['ID']['input']>;
   file_name?: InputMaybe<Scalars['String']['input']>;
   /** TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT */
   kind: Scalars['String']['input'];
@@ -66444,6 +66517,8 @@ export type WaCleanResult = {
 
 export type WaCommunity = {
   __typename?: 'WaCommunity';
+  /** Numbers of the linked accounts that can see it. */
+  accounts: Array<Scalars['String']['output']>;
   community_jid: Scalars['String']['output'];
   groups_count: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
@@ -66465,13 +66540,22 @@ export type WaConfigInput = {
   session_id?: InputMaybe<Scalars['String']['input']>;
 };
 
-/** Gateway connection config + live session status (the API key is never returned). */
+/** One linked WhatsApp account and its live session status. The server keeps the gateway's address and key. */
 export type WaConnection = {
   __typename?: 'WaConnection';
+  /** @deprecated The server finds the gateway by itself. */
   base_url: Scalars['String']['output'];
   connected_at?: Maybe<Scalars['String']['output']>;
+  /** @deprecated The server mints and keeps the gateway key by itself. */
   has_api_key: Scalars['Boolean']['output'];
+  /** For account_id arguments; the first account's id is default. */
+  id: Scalars['ID']['output'];
+  /** A number is linked, whether it is connected right now or not. */
+  is_linked: Scalars['Boolean']['output'];
   last_error?: Maybe<Scalars['String']['output']>;
+  /** The WhatsApp profile name of the linked account. */
+  name?: Maybe<Scalars['String']['output']>;
+  /** The linked number, with its country code; null while nothing is linked. */
   phone?: Maybe<Scalars['String']['output']>;
   session_id: Scalars['String']['output'];
   status: WaStatus;
@@ -66479,6 +66563,8 @@ export type WaConnection = {
 
 export type WaContact = {
   __typename?: 'WaContact';
+  /** Numbers of every linked account that knows this person. */
+  accounts: Array<Scalars['String']['output']>;
   admin_of: Scalars['Int']['output'];
   communities: Array<WaSourceRef>;
   contact_jid: Scalars['String']['output'];
@@ -66505,12 +66591,15 @@ export type WaContact = {
   phone: Scalars['String']['output'];
   push_name?: Maybe<Scalars['String']['output']>;
   short_name?: Maybe<Scalars['String']['output']>;
+  /** Number of the account that found this person first. */
   source_account?: Maybe<Scalars['String']['output']>;
   verified_name?: Maybe<Scalars['String']['output']>;
 };
 
 export type WaContactFacets = {
   __typename?: 'WaContactFacets';
+  /** The WhatsApp accounts people were extracted from, also those logged out since; value is the number. */
+  accounts: Array<WaFacetValue>;
   communities: Array<WaFacetValue>;
   countries: Array<WaFacetValue>;
   groups: Array<WaFacetValue>;
@@ -66582,6 +66671,12 @@ export type WaDefaultMedia = {
 /** Background extraction job — live progress + quality breakdown. */
 export type WaExtraction = {
   __typename?: 'WaExtraction';
+  /** The account it reads; null reads every connected one. */
+  account_id?: Maybe<Scalars['ID']['output']>;
+  /** Number of the account being read now. */
+  account_phone?: Maybe<Scalars['String']['output']>;
+  accounts_done: Scalars['Int']['output'];
+  accounts_total: Scalars['Int']['output'];
   already_leads: Scalars['Int']['output'];
   communities: Scalars['Int']['output'];
   duncit_users: Scalars['Int']['output'];
@@ -66608,6 +66703,8 @@ export type WaExtraction = {
 
 /** What an extraction also reads. */
 export type WaExtractionInput = {
+  /** The account to read, an id from waAccounts; left out, every connected one. */
+  account_id?: InputMaybe<Scalars['ID']['input']>;
   /** Read each group's recent messages too, for members' names and what they wrote. Slower. */
   read_messages?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -66639,6 +66736,8 @@ export type WaFilterRuleInput = {
 
 export type WaGatewayLog = {
   __typename?: 'WaGatewayLog';
+  /** The account it is about; null for the first one, or the gateway itself. */
+  account_id?: Maybe<Scalars['ID']['output']>;
   /** RECONNECT, RELINK, PAUSE_SENDING, WAIT, CHECK_NUMBER, CHECK_GATEWAY or NONE */
   action: Scalars['String']['output'];
   ai_advice?: Maybe<Scalars['String']['output']>;
@@ -66665,15 +66764,18 @@ export type WaGatewayLogPage = {
   total: Scalars['Int']['output'];
 };
 
-/** Result of generating a fresh gateway API key (the key is returned once). */
+/** Result of generating a fresh gateway API key. The key stays on the server; api_key is masked. */
 export type WaGeneratedKey = {
   __typename?: 'WaGeneratedKey';
+  /** @deprecated The server keeps the key; this is masked. */
   api_key: Scalars['String']['output'];
   connection: WaConnection;
 };
 
 export type WaGroup = {
   __typename?: 'WaGroup';
+  /** Numbers of the linked accounts that are in it. */
+  accounts: Array<Scalars['String']['output']>;
   ai_area?: Maybe<Scalars['String']['output']>;
   ai_city?: Maybe<Scalars['String']['output']>;
   ai_tags: Array<Scalars['String']['output']>;
@@ -66685,7 +66787,7 @@ export type WaGroup = {
   group_created_at?: Maybe<Scalars['String']['output']>;
   group_jid: Scalars['String']['output'];
   id: Scalars['ID']['output'];
-  /** The linked account is an admin. */
+  /** One of the linked accounts is an admin. */
   is_admin: Scalars['Boolean']['output'];
   /** Only admins can post. */
   is_announce: Scalars['Boolean']['output'];
@@ -66786,6 +66888,8 @@ export type WaLeadListInput = {
 
 export type WaLeadMessage = {
   __typename?: 'WaLeadMessage';
+  /** Number of the linked account the message is on; null on messages stored before accounts were kept. */
+  account_phone?: Maybe<Scalars['String']['output']>;
   broadcast_id?: Maybe<Scalars['ID']['output']>;
   chat_jid: Scalars['String']['output'];
   /** IN or OUT */
@@ -66951,6 +67055,8 @@ export type WaMessageMedia = {
 
 /** Server-side pagination / search / sort options for the cache lists. */
 export type WaPageInput = {
+  /** Only what this linked account knows, by its number (a value of waContactFacets accounts): waContacts, waGroups and waCommunities; on waUserLeads, the account that found the lead. */
+  account?: InputMaybe<Scalars['String']['input']>;
   /** Nested AND / OR rules on top of the column filters (waUserLeads). */
   advanced?: InputMaybe<WaLeadFilterInput>;
   community_jid?: InputMaybe<Scalars['String']['input']>;
@@ -67049,8 +67155,11 @@ export type WaRecipientStatus =
   | 'SENT'
   | 'SKIPPED';
 
+/** The limits count for each linked account by itself; usage and health are of the account named here. */
 export type WaSafety = {
   __typename?: 'WaSafety';
+  account_id: Scalars['ID']['output'];
+  account_phone?: Maybe<Scalars['String']['output']>;
   auto_pause: Scalars['Boolean']['output'];
   check_numbers: Scalars['Boolean']['output'];
   consecutive_failures: Scalars['Int']['output'];
@@ -67193,6 +67302,8 @@ export type WaSendCount = {
 };
 
 export type WaSendMessageInput = {
+  /** The account to send from, an id from waAccounts; left out, the one that already talks with the person. */
+  account_id?: InputMaybe<Scalars['ID']['input']>;
   file_name?: InputMaybe<Scalars['String']['input']>;
   /** TEXT, IMAGE, VIDEO, AUDIO or DOCUMENT */
   kind: Scalars['String']['input'];

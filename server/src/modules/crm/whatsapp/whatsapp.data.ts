@@ -23,6 +23,7 @@ import {
   type WaSelection,
 } from './whatsapp.filters';
 import { leadEditSet, waLeads, type LeadEdit } from './whatsapp.leads';
+import { whatsappService } from './whatsapp.service';
 import { inBackground } from './whatsapp.logs';
 import type { TableEntityConfig } from '@utils/table-query';
 
@@ -114,7 +115,9 @@ export const whatsappData = {
   },
 
   /** Start a background extraction (no-op if one is already running). The UI polls extractionStatus(). */
-  async startExtraction(options: { readMessages?: boolean } = {}) {
+  async startExtraction(options: { readMessages?: boolean; account?: string | null } = {}) {
+    // An account that is gone is refused here, not minutes later in the job.
+    if (options.account) await whatsappService.getConnection(options.account);
     await failStaleJobs();
     const running = await WaExtractionJobModel.findOne({ connection_key: KEY, status: 'RUNNING' })
       .sort({ started_at: -1 })
@@ -125,6 +128,7 @@ export const whatsappData = {
       status: 'RUNNING',
       phase: 'starting',
       read_messages: options.readMessages === true,
+      account_key: options.account ?? null,
     });
     inBackground(whatsappData.runExtraction(String(job._id), options), 'extraction');
     return job.toObject();

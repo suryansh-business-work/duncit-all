@@ -7,14 +7,16 @@ import {
   type WaLeadMessageDoc,
   type WaSendKind,
 } from './whatsapp.model.ops';
-import { createWaClient, type GatewaySent, type WaClient } from './whatsapp.client';
-import { whatsappService } from './whatsapp.service';
+import type { GatewaySent, WaClient } from './whatsapp.client';
+import { gatewayClient } from './whatsapp.gateway';
+import { accountAmong, connectedAccounts, primaryAccount, senderFor } from './whatsapp.accounts';
+import type { WaConnectionRow } from './whatsapp.service';
 import { normalizePhone } from './whatsapp.phone';
 import { classifyGatewayError, errorText, waLogs } from './whatsapp.logs';
 import { chatIdOf, syncPersonMessages } from './whatsapp.ingest';
 import { getSafety, sendUsage, waSafety } from './whatsapp.safety';
 
-/** Sending and reading messages on the linked WhatsApp number. */
+/** Sending and reading messages on the linked WhatsApp numbers. */
 const KEY = 'default';
 export const MESSAGE_LIMITS = { text: 4_096, caption: 1_024, fileName: 255 } as const;
 const PAGE_MAX = 100;
@@ -24,6 +26,8 @@ const badInput = (message: string) => new GraphQLError(message, { extensions: { 
 
 export interface SendInput {
   phone: string;
+  /** The account to send from; left out, the one that already talks with the person. */
+  account_id?: string | null;
   kind: string;
   text?: string | null;
   media_url?: string | null;
@@ -52,7 +56,7 @@ function checkMediaUrl(raw: string): string {
 }
 
 /** The content of a message, checked: text alone, or one file with an optional caption. */
-export function checkContent(input: Omit<SendInput, 'phone'>): Omit<ReadySend, 'phone'> {
+export function checkContent(input: Omit<SendInput, 'phone' | 'account_id'>): Omit<ReadySend, 'phone'> {
   const kind = WA_SEND_KINDS.find((k) => k === input.kind);
   if (!kind) throw badInput(`The kind must be one of ${WA_SEND_KINDS.join(', ')}.`);
   const text = (input.text ?? '').trim();
@@ -98,6 +102,7 @@ export function personalise(text: string, lead: Vars | null): string {
 export const toMessage = (m: WaLeadMessageDoc) => ({
   id: String(m._id),
   phone: m.phone,
+  account_phone: m.account_phone || null,
   chat_jid: m.chat_jid,
   group_jid: m.group_jid ?? null,
   group_name: m.group_name || null,
@@ -160,15 +165,20 @@ export interface Sender {
 /** A failure carries its reason, its log code and how many sends failed in a row, this one included. */
 export type SendResult = { message: WaLeadMessageDoc } & ({ ok: true } | { ok: false; reason: string; code: string; streak: number });
 
-/** Send one checked message and record it, whatever happens. Never throws for a gateway failure. */
-export async function deliver(send: ReadySend, by: Sender, broadcastId: Types.ObjectId | null = null): Promise<SendResult> {
-  const conn = await whatsappService.getConnection();
-  const client = createWaClient(conn.base_url, conn.api_key);
+/** Send one checked message from an account and record it, whatever happens. Never throws for a gateway failure. */
+export async function deliver(
+  conn: WaConnectionRow,
+  send: ReadySend,
+  by: Sender,
+  broadcastId: Types.ObjectId | null = null
+): Promise<SendResult> {
+  const client = await gatewayClient();
   const now = new Date();
   const before = await WaLeadMessageModel.exists({ connection_key: KEY, phone: send.phone, group_jid: null, status: { $ne: 'FAILED' } });
   const doc = await WaLeadMessageModel.create({
     connection_key: KEY,
     phone: send.phone,
+    account_phone: conn.phone ?? null,
     chat_jid: chatIdOf(send.phone),
     direction: 'OUT',
     kind: send.kind,
@@ -189,7 +199,7 @@ export async function deliver(send: ReadySend, by: Sender, broadcastId: Types.Ob
     if (gatewayId) await saveGatewayId(doc._id, gatewayId);
     await WaLeadMessageModel.updateOne({ _id: doc._id }, { $set: { status: 'SENT' } });
     await noteSent(send, now);
-    await waSafety.noteSuccess();
+    await waSafety.noteSuccess(conn.key);
     return { ok: true, message: { ...doc.toObject(), status: 'SENT', gateway_message_id: gatewayId ?? null } };
   } catch (error) {
     const { code } = classifyGatewayError(error);
@@ -198,8 +208,8 @@ export async function deliver(send: ReadySend, by: Sender, broadcastId: Types.Ob
     if (code === 'NUMBER_UNREACHABLE') {
       await WaUserLeadModel.updateOne({ connection_key: KEY, phone: send.phone }, { $set: { number_status: 'NOT_ON_WHATSAPP', number_checked_at: now } });
     }
-    await waLogs.error('send', error, 'A message could not be sent.');
-    const streak = await waSafety.noteFailure();
+    await waLogs.error('send', error, 'A message could not be sent.', undefined, conn.key);
+    const streak = await waSafety.noteFailure(conn.key);
     return { ok: false, message: { ...doc.toObject(), status: 'FAILED', error: reason }, reason, code, streak };
   }
 }
@@ -219,10 +229,9 @@ async function assertMayWrite(phone: string): Promise<void> {
   throw badInput('This person asked not to get messages. You can write again after they message you.');
 }
 
-async function assertMaySend(): Promise<void> {
-  const conn = await whatsappService.getConnection();
+async function assertMaySend(conn: WaConnectionRow): Promise<void> {
   if (conn.status !== 'CONNECTED') throw badInput('Connect the WhatsApp number first, then send.');
-  const [safety, usage] = await Promise.all([getSafety(), sendUsage()]);
+  const [safety, usage] = await Promise.all([getSafety(), sendUsage(conn)]);
   if (usage.sent_today >= safety.daily_limit) throw badInput('Today’s sending limit is reached. Raise it in Sending limits or try tomorrow.');
 }
 
@@ -237,9 +246,12 @@ export const waMessages = {
     const phone = requirePhone(input.phone);
     const content = checkContent(input);
     await assertMayWrite(phone);
-    await assertMaySend();
-    const lead = await WaUserLeadModel.findOne({ connection_key: KEY, phone }).select('name push_name city area source_groups').lean<WaUserLeadDoc>();
-    const result = await deliver({ ...content, phone, text: personalise(content.text, lead) }, by);
+    const lead = await WaUserLeadModel.findOne({ connection_key: KEY, phone })
+      .select('name push_name city area source_groups source_account')
+      .lean<WaUserLeadDoc>();
+    const conn = await senderFor(phone, input.account_id, lead?.source_account);
+    await assertMaySend(conn);
+    const result = await deliver(conn, { ...content, phone, text: personalise(content.text, lead) }, by);
     return toMessage(result.message);
   },
 
@@ -258,9 +270,9 @@ export const waMessages = {
   async sync(rawPhone: string): Promise<number> {
     const phone = requirePhone(rawPhone);
     try {
-      return await syncPersonMessages(phone);
+      const connected = await connectedAccounts();
+      return await syncPersonMessages(phone, connected.length > 0 ? connected : [await primaryAccount()]);
     } catch (error) {
-      await waLogs.error('messages', error, 'Reading a chat from WhatsApp failed.');
       throw new GraphQLError(errorText(error) || 'The chat could not be read.');
     }
   },
@@ -268,8 +280,8 @@ export const waMessages = {
   async media(id: string) {
     const message = await WaLeadMessageModel.findOne({ _id: id, connection_key: KEY }).lean<WaLeadMessageDoc>();
     if (!message?.has_media || !message.gateway_message_id) return null;
-    const conn = await whatsappService.getConnection();
-    const client = createWaClient(conn.base_url, conn.api_key);
+    const conn = await accountAmong(message.account_phone ? [message.account_phone] : []);
+    const client = await gatewayClient();
     try {
       return await client.messageMedia(conn.session_id, message.chat_jid, message.gateway_message_id);
     } catch (error) {
@@ -281,9 +293,9 @@ export const waMessages = {
 
   async profilePicture(rawPhone: string): Promise<string | null> {
     const phone = requirePhone(rawPhone);
-    const conn = await whatsappService.getConnection();
+    const conn = await primaryAccount();
     if (conn.status !== 'CONNECTED') return null;
-    const client = createWaClient(conn.base_url, conn.api_key);
+    const client = await gatewayClient();
     return client.profilePicture(conn.session_id, chatIdOf(phone)).catch(() => null);
   },
 
@@ -297,9 +309,9 @@ export const waMessages = {
 };
 
 /** True when the number is on WhatsApp; the answer is kept on the lead. */
-export async function checkAndSave(phone: string): Promise<boolean> {
-  const conn = await whatsappService.getConnection();
-  const client = createWaClient(conn.base_url, conn.api_key);
+export async function checkAndSave(phone: string, account?: WaConnectionRow): Promise<boolean> {
+  const conn = account ?? (await primaryAccount());
+  const client = await gatewayClient();
   const exists = await client.checkNumber(conn.session_id, phone);
   await WaUserLeadModel.updateOne(
     { connection_key: KEY, phone },

@@ -3,6 +3,7 @@ import { WaConnectionModel, WaContactModel, WaUserLeadModel } from '../../whatsa
 import { WaGatewayLogModel, WaLeadMessageModel, WaRecipientModel, WaSafetyModel } from '../../whatsapp.model.ops';
 import { isOptOut, messageKind, syncNewMessages, toDate } from '../../whatsapp.ingest';
 import { checkContent, deliver, personalise, requirePhone, waMessages } from '../../whatsapp.messages';
+import { whatsappService } from '../../whatsapp.service';
 import { Types } from 'mongoose';
 
 /** Sending from the linked number, reading chats back, and what a reply changes. */
@@ -95,8 +96,9 @@ describe('sending', () => {
   });
 
   it('knows a second message is not a first contact', async () => {
-    await deliver({ phone: PHONE, kind: 'TEXT', text: 'a', media_url: null, file_name: null, mime_type: null }, me);
-    await deliver({ phone: PHONE, kind: 'TEXT', text: 'b', media_url: null, file_name: null, mime_type: null }, me);
+    const conn = await whatsappService.getConnection();
+    await deliver(conn, { phone: PHONE, kind: 'TEXT', text: 'a', media_url: null, file_name: null, mime_type: null }, me);
+    await deliver(conn, { phone: PHONE, kind: 'TEXT', text: 'b', media_url: null, file_name: null, mime_type: null }, me);
     expect((await WaLeadMessageModel.find().sort({ sent_at: 1, _id: 1 }).lean()).map((m) => m.is_first_contact)).toEqual([true, false]);
   });
 });

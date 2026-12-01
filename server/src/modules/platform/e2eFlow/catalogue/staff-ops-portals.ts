@@ -1884,17 +1884,29 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   },
   {
     name: 'CRM: WhatsApp Lead Generator',
-    description: 'Connect a WhatsApp gateway, extract people with their groups, filter them, add the picked ones to leads, and handle the gateway logs at /tools/whatsapp.',
+    description: 'Link WhatsApp accounts, extract people with their groups, show all accounts or one, filter, add the picked people to leads, and handle the gateway logs at /tools/whatsapp.',
     sub_flows: [
       {
-        name: 'Connect the WhatsApp gateway',
-        description: 'Gateway URL, API key and QR link.',
+        name: 'Link a WhatsApp account',
+        description: 'The QR is there by itself; no gateway address or key is asked for.',
         steps: [
-          ['Open /tools/whatsapp while disconnected', '"Gateway connection" card with status DISCONNECTED, Gateway URL and API Key'],
-          ['Click "Generate API key" with a wrong master key', 'Error from the gateway (e.g. "OpenWA POST … failed")'],
-          ['Enter a valid key and click "Save & Connect"', 'Status CONNECTING with "Open WhatsApp → Linked devices → Link a device, then scan:" and a QR'],
-          ['Scan the QR on a phone', 'Card shows "Connected" with +phone and a Disconnect button'],
-          ['Click Disconnect', 'The session stops and the connect card returns'],
+          ['Open /tools/whatsapp with nothing connected', '"Link a WhatsApp account" with "Getting the QR code…", then the QR and three steps to scan it'],
+          ['Click "Link with a phone number instead" and enter "123"', '"Enter the number with its country code, such as +91 98111 12222"; WhatsApp is not asked'],
+          ['Enter a full number and click "Get the code"', 'An 8-character code to enter on the phone'],
+          ['Scan the QR on a phone', '"1 account connected" and a row with the profile name, +phone, Disconnect and Log out'],
+          ['Click Disconnect, then Reconnect', 'The row reads Disconnected, then Connecting and Connected without a QR'],
+        ],
+      },
+      {
+        name: 'Several accounts',
+        description: 'Connect another account, show one, log one out.',
+        steps: [
+          ['Click "Connect another account" and scan the QR with a second phone', '"2 accounts connected" and a second row'],
+          ['Scan a QR with a number that is linked already', '"This WhatsApp number is already linked." and the first link stays'],
+          ['Pick the second account in "Account" above the tables', 'Users, Groups, Communities and their pickers show only what it knows, and Extract reads only it'],
+          ['Pick "All accounts"', 'Everyone again; the Account column names every account that knows a person'],
+          ['Click Log out on the second account and choose "Log out and connect another"', 'The number is unlinked, its extracted people stay, and a new QR is shown'],
+          ['Log out the only account', 'The next QR opens by itself'],
         ],
       },
       {

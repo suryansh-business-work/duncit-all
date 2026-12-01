@@ -2,7 +2,7 @@ import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { startClusterJob } from '@utils/clusterJob';
 import { inSequence } from '@utils/in-sequence';
-import { WaUserLeadModel, type WaUserLeadDoc } from './whatsapp.model';
+import { WaConnectionModel, WaUserLeadModel, type WaUserLeadDoc } from './whatsapp.model';
 import {
   WaBroadcastModel,
   WaRecipientModel,
@@ -12,17 +12,20 @@ import {
   type WaSafetyDoc,
 } from './whatsapp.model.ops';
 import { runTableQuery, type TableEntityConfig } from '@utils/table-query';
-import { whatsappService } from './whatsapp.service';
+import { whatsappService, type WaConnectionRow } from './whatsapp.service';
+import { primaryAccount, switchOffIdleQrs, waAccounts } from './whatsapp.accounts';
 import { errorText, waLogs } from './whatsapp.logs';
 import { leadSelectionFilter, type WaQuery, type WaSelection } from './whatsapp.filters';
 import { checkAndSave, checkContent, deliver, personalise, type SendInput, type Sender } from './whatsapp.messages';
-import { bulkBlock, getSafety, sendUsage, waSafety } from './whatsapp.safety';
+import { accountState, bulkBlock, getSafety, sendUsage, waSafety } from './whatsapp.safety';
 import { syncNewMessages } from './whatsapp.ingest';
+import { upgradeStoredData } from './whatsapp.upgrade';
 
 /**
  * Bulk sends: one message to many leads, one recipient at a time, within the limits of
  * whatsapp.safety.ts. Who may be written to is decided when the send is prepared AND again the moment
- * each message goes out, so a person who opts out or is flagged meanwhile is left out.
+ * each message goes out, so a person who opts out or is flagged meanwhile is left out. A send goes out
+ * from one linked account, and sends from different accounts run side by side.
  */
 const KEY = 'default';
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -102,15 +105,20 @@ function daysNeeded(safety: WaSafetyDoc, eligible: number, firstContacts: number
   return Math.max(byDaily, byNew);
 }
 
-function previewWarnings(text: string, safety: WaSafetyDoc, eligible: number, firstContacts: number, connected: boolean): string[] {
+interface PreviewAccount {
+  connected: boolean;
+  failures: number;
+}
+
+function previewWarnings(text: string, safety: WaSafetyDoc, eligible: number, firstContacts: number, account: PreviewAccount): string[] {
   const checks: [string, boolean][] = [
-    ['NOT_CONNECTED', !connected],
+    ['NOT_CONNECTED', !account.connected],
     ['MOSTLY_STRANGERS', eligible > 0 && firstContacts / eligible > 0.5],
     ['HAS_LINK', /https?:\/\//i.test(text)],
     ['NO_NAME', text !== '' && !/\{\{(first_)?name/.test(text)],
     ['NO_OPT_OUT', safety.opt_out_footer.trim() === ''],
     ['NEW_CONTACTS_OFF', firstContacts > 0 && safety.new_contacts_daily_limit === 0],
-    ['FAILING', safety.consecutive_failures >= safety.max_consecutive_failures],
+    ['FAILING', account.failures >= safety.max_consecutive_failures],
   ];
   return checks.filter(([, on]) => on).map(([code]) => code);
 }
@@ -125,15 +133,24 @@ export function broadcastText(text: string, lead: LeadForSend | null, footer: st
 
 const toIso = (value: Date | null | undefined): string | null => (value ? new Date(value).toISOString() : null);
 
+/** The account a bulk send goes out from; null when that account was logged out for good. */
+async function accountOf(doc: Pick<WaBroadcastDoc, 'account_key'>): Promise<WaConnectionRow | null> {
+  return doc.account_key ? WaConnectionModel.findOne({ key: doc.account_key }) : primaryAccount();
+}
+
 async function toBroadcast(doc: WaBroadcastDoc) {
-  const [pending, replied, safety] = await Promise.all([
+  const account = await accountOf(doc);
+  const [pending, replied, safety, state] = await Promise.all([
     WaRecipientModel.countDocuments({ broadcast_id: doc._id, status: { $in: ['PENDING', 'SENDING'] } }),
     WaRecipientModel.countDocuments({ broadcast_id: doc._id, replied_at: { $ne: null } }),
     getSafety(),
+    account ? accountState(account.key) : null,
   ]);
   return {
     id: String(doc._id),
     name: doc.name,
+    account_id: doc.account_key ?? null,
+    account_phone: account?.phone ?? null,
     status: doc.status,
     pause_reason: doc.pause_reason ?? null,
     kind: doc.kind,
@@ -150,7 +167,7 @@ async function toBroadcast(doc: WaBroadcastDoc) {
     created_at: toIso((doc as { created_at?: Date }).created_at),
     started_at: toIso(doc.started_at),
     finished_at: toIso(doc.finished_at),
-    next_send_at: doc.status === 'RUNNING' ? toIso(safety.next_send_at) : null,
+    next_send_at: doc.status === 'RUNNING' ? toIso(state?.next_send_at) : null,
     days_left: Math.ceil(pending / Math.max(1, safety.daily_limit)),
   };
 }
@@ -173,6 +190,8 @@ async function find(id: string): Promise<WaBroadcastDoc> {
 }
 
 export interface BroadcastInput extends Omit<SendInput, 'phone'> {
+  /** The account to send from; left out, the primary one. */
+  account_id?: string | null;
   name: string;
   selection: WaSelection;
   start?: boolean | null;
@@ -186,14 +205,18 @@ const ALLOWED_FROM: Record<string, string[]> = {
 };
 const STATUS_AFTER: Record<string, WaBroadcastDoc['status']> = { START: 'RUNNING', RESUME: 'RUNNING', PAUSE: 'PAUSED', CANCEL: 'CANCELLED' };
 
-async function assertCanRun(): Promise<void> {
-  const conn = await whatsappService.getConnection();
-  if (conn.status !== 'CONNECTED') throw badInput('Connect the WhatsApp number first, then start the bulk send.');
+function assertCanRun(account: WaConnectionRow | null): asserts account is WaConnectionRow {
+  if (account?.status !== 'CONNECTED') throw badInput('Connect the WhatsApp number first, then start the bulk send.');
 }
 
+/** The account asked for, else the primary one. */
+const askedAccount = (asked: string | null | undefined): Promise<WaConnectionRow> =>
+  asked ? whatsappService.getConnection(asked) : primaryAccount();
+
 export const waBroadcasts = {
-  async preview(selection: WaSelection, text: string) {
-    const [leads, safety, conn] = await Promise.all([selectedLeads(selection), getSafety(), whatsappService.getConnection()]);
+  async preview(selection: WaSelection, text: string, asked?: string | null) {
+    const [leads, safety, account] = await Promise.all([selectedLeads(selection), getSafety(), askedAccount(asked)]);
+    const { consecutive_failures: failures } = await accountState(account.key);
     const reasons = leads.map((lead) => skipReason(lead, safety));
     const eligible = leads.filter((_, i) => reasons[i] === null);
     const firstContacts = eligible.filter(isFirstContact).length;
@@ -209,7 +232,7 @@ export const waBroadcasts = {
       first_contacts: firstContacts,
       per_day: dailyCapacity(safety, eligible.length, firstContacts),
       days: daysNeeded(safety, eligible.length, firstContacts),
-      warnings: previewWarnings(text, safety, eligible.length, firstContacts, conn.status === 'CONNECTED'),
+      warnings: previewWarnings(text, safety, eligible.length, firstContacts, { connected: account.status === 'CONNECTED', failures }),
       sample: eligible.slice(0, BROADCAST_LIMITS.sample).map((lead) => ({
         phone: lead.phone,
         name: lead.name || lead.push_name || '',
@@ -222,7 +245,8 @@ export const waBroadcasts = {
     const name = input.name.trim();
     if (!name || name.length > BROADCAST_LIMITS.name) throw badInput(`Give the bulk send a name of up to ${BROADCAST_LIMITS.name} characters.`);
     const content = checkContent(input);
-    if (input.start) await assertCanRun();
+    const account = await askedAccount(input.account_id);
+    if (input.start) assertCanRun(account);
     const [leads, safety] = await Promise.all([selectedLeads(input.selection), getSafety()]);
     // People written to before go first: they are never held back by the new-people limit.
     const ordered = [...leads].sort((a, b) => Number(isFirstContact(a)) - Number(isFirstContact(b)));
@@ -231,6 +255,7 @@ export const waBroadcasts = {
     const doc = await WaBroadcastModel.create({
       connection_key: KEY,
       name,
+      account_key: input.account_id ? account.key : null,
       ...content,
       status: 'DRAFT',
       total: rows.length,
@@ -260,9 +285,10 @@ export const waBroadcasts = {
     const doc = await find(id);
     if (!from.includes(doc.status)) throw badInput(`A bulk send that is ${doc.status.toLowerCase()} cannot do this.`);
     if (STATUS_AFTER[action] === 'RUNNING') {
-      await assertCanRun();
+      const account = await accountOf(doc);
+      assertCanRun(account);
       // Starting again is the person's decision that the earlier failures are dealt with.
-      await waSafety.noteSuccess();
+      await waSafety.noteSuccess(account.key);
     }
     await WaBroadcastModel.updateOne(
       { _id: id, status: { $in: from } },
@@ -321,12 +347,12 @@ async function settle(recipient: WaRecipientDoc, status: 'SENT' | 'FAILED' | 'SK
 const release = (recipient: WaRecipientDoc) => WaRecipientModel.updateOne({ _id: recipient._id }, { $set: { status: 'PENDING' } });
 
 /** Why this recipient must be left out now, after everything that may have changed since the send was prepared. */
-async function recheck(recipient: WaRecipientDoc, safety: WaSafetyDoc): Promise<{ lead: LeadForSend | null; reason: string | null }> {
+async function recheck(recipient: WaRecipientDoc, safety: WaSafetyDoc, account: WaConnectionRow): Promise<{ lead: LeadForSend | null; reason: string | null }> {
   const lead = await WaUserLeadModel.findOne({ _id: recipient.lead_id, connection_key: KEY }).select(LEAD_FIELDS).lean<LeadForSend>();
   if (!lead) return { lead: null, reason: 'LEAD_DELETED' };
   const reason = skipReason(lead, safety);
   if (reason) return { lead, reason };
-  if (safety.check_numbers && lead.number_status === 'UNKNOWN' && !(await checkAndSave(lead.phone))) return { lead, reason: 'NOT_ON_WHATSAPP' };
+  if (safety.check_numbers && lead.number_status === 'UNKNOWN' && !(await checkAndSave(lead.phone, account))) return { lead, reason: 'NOT_ON_WHATSAPP' };
   return { lead, reason: null };
 }
 
@@ -350,8 +376,8 @@ async function finishIfDone(broadcast: WaBroadcastDoc): Promise<boolean> {
   return true;
 }
 
-async function newContactsLeft(safety: WaSafetyDoc): Promise<boolean> {
-  return (await sendUsage()).new_contacts_today < safety.new_contacts_daily_limit;
+async function newContactsLeft(account: WaConnectionRow, safety: WaSafetyDoc): Promise<boolean> {
+  return (await sendUsage(account)).new_contacts_today < safety.new_contacts_daily_limit;
 }
 
 /** Pause a send whose last message failed in a way more messages would only make worse. */
@@ -361,24 +387,25 @@ async function reactToFailure(broadcast: WaBroadcastDoc, safety: WaSafetyDoc, co
 }
 
 /** Send one message of one running bulk send, if the limits allow one now. */
-async function sendOne(broadcast: WaBroadcastDoc, safety: WaSafetyDoc): Promise<void> {
+async function sendOne(broadcast: WaBroadcastDoc, account: WaConnectionRow, safety: WaSafetyDoc): Promise<void> {
   const recipient = await claimNext(broadcast._id);
   if (!recipient) {
     await finishIfDone(broadcast);
     return;
   }
-  const { lead, reason } = await recheck(recipient, safety);
+  const { lead, reason } = await recheck(recipient, safety, account);
   if (reason || !lead) {
     await settle(recipient, 'SKIPPED', reason);
     return;
   }
-  if (isFirstContact(lead) && !(await newContactsLeft(safety))) {
+  if (isFirstContact(lead) && !(await newContactsLeft(account, safety))) {
     await release(recipient);
     // Nobody new today: tomorrow's allowance reopens the queue.
-    await WaSafetyModel.updateOne({ connection_key: KEY }, { $set: { next_send_at: new Date(Date.now() + 15 * 60 * 1000) } });
+    await WaSafetyModel.updateOne({ connection_key: account.key }, { $set: { next_send_at: new Date(Date.now() + 15 * 60 * 1000) } });
     return;
   }
   const result = await deliver(
+    account,
     {
       phone: recipient.phone,
       kind: broadcast.kind,
@@ -391,7 +418,7 @@ async function sendOne(broadcast: WaBroadcastDoc, safety: WaSafetyDoc): Promise<
     broadcast._id
   );
   await settle(recipient, result.ok ? 'SENT' : 'FAILED', result.ok ? null : result.reason);
-  await waSafety.bookNext(safety);
+  await waSafety.bookNext(account.key, safety);
   if (!result.ok) await reactToFailure(broadcast, safety, result.code, result.streak);
 }
 
@@ -404,56 +431,76 @@ async function unstick(): Promise<void> {
   await inSequence(stuck, (recipient) => settle(recipient, 'FAILED', 'INTERRUPTED'));
 }
 
-/** One tick of the sender. Exported for tests. */
-export async function runBroadcastTick(): Promise<void> {
-  const broadcast = await WaBroadcastModel.findOne({ connection_key: KEY, status: 'RUNNING' }).sort({ started_at: 1 }).lean<WaBroadcastDoc>();
-  if (!broadcast) return;
-  await unstick();
-  if (await bulkBlock()) return;
+/** The next message of one running bulk send, from its own account. */
+async function stepBroadcast(broadcast: WaBroadcastDoc): Promise<void> {
+  const account = await accountOf(broadcast);
+  if (!account) {
+    await pause(broadcast, 'NOT_CONNECTED');
+    return;
+  }
+  if (await bulkBlock(account)) return;
   const safety = await getSafety();
-  const conn = await whatsappService.refreshStatus();
+  const conn = await waAccounts.refresh(account.key);
   if (conn.status !== 'CONNECTED') {
     if (safety.auto_pause) await pause(broadcast, conn.last_error ?? 'NOT_CONNECTED');
     return;
   }
   try {
-    await sendOne(broadcast, safety);
+    await sendOne(broadcast, conn, safety);
   } catch (error) {
-    await waLogs.error('broadcast', error, 'A bulk send step failed.');
-    await waSafety.bookNext(safety);
+    await waLogs.error('broadcast', error, 'A bulk send step failed.', undefined, conn.key);
+    await waSafety.bookNext(conn.key, safety);
     if (safety.auto_pause) await pause(broadcast, errorText(error).slice(0, 200));
   }
 }
 
+/** One tick of the sender: the oldest running send of each account takes a step. Exported for tests. */
+export async function runBroadcastTick(): Promise<void> {
+  const running = await WaBroadcastModel.find({ connection_key: KEY, status: 'RUNNING' }).sort({ started_at: 1 }).lean<WaBroadcastDoc[]>();
+  if (running.length === 0) return;
+  await unstick();
+  const byAccount = new Map<string, WaBroadcastDoc>();
+  for (const broadcast of running) {
+    const key = broadcast.account_key ?? '';
+    if (!byAccount.has(key)) byAccount.set(key, broadcast);
+  }
+  await inSequence([...byAccount.values()], stepBroadcast);
+}
+
 const SESSION_CODES = ['SESSION_LOST', 'SESSION_NOT_READY', 'GATEWAY_UNREACHABLE', 'GATEWAY_TIMEOUT'];
 
-async function noteStatusChange(): Promise<void> {
-  const conn = await whatsappService.getConnection();
-  // Nobody linked the number: there is nothing to lose or to report.
-  if (!conn.connected_at) return;
-  const fresh = await whatsappService.refreshStatus();
-  const safety = await getSafety();
-  if (safety.last_status === fresh.status) return;
-  await WaSafetyModel.updateOne({ connection_key: KEY }, { $set: { last_status: fresh.status } });
+async function noteStatusChange(conn: WaConnectionRow): Promise<void> {
+  const number = conn.phone;
+  const fresh = await waAccounts.refresh(conn.key);
+  const state = await accountState(conn.key);
+  if (state.last_status === fresh.status) return;
+  await WaSafetyModel.updateOne({ connection_key: conn.key }, { $set: { last_status: fresh.status } });
   if (fresh.status === 'CONNECTED') {
-    await waLogs.autoResolve(SESSION_CODES);
+    await waLogs.autoResolve(SESSION_CODES, conn.key);
     return;
   }
-  if (fresh.status === 'CONNECTING' || safety.last_status === null) return;
+  // A session that asks for a QR again was unlinked on the phone; one that only starts again was not.
+  const unlinked = !!number && !fresh.phone;
+  if ((fresh.status === 'CONNECTING' && !unlinked) || state.last_status === null) return;
   const problem = fresh.last_error ?? '';
   await waLogs.add({
     level: 'ERROR',
     source: 'session',
     code: /restrict/i.test(problem) ? 'ACCOUNT_RESTRICTED' : 'SESSION_LOST',
     message: 'The linked WhatsApp number is no longer connected.',
-    detail: problem,
-    action: 'RECONNECT',
+    detail: [number ? `+${number}` : '', problem].filter(Boolean).join(' '),
+    action: unlinked ? 'RELINK' : 'RECONNECT',
+    account: conn.key,
   });
 }
 
-/** Watch the session and read new messages. Exported for tests. */
+/** Watch every linked account and read new messages. Exported for tests. */
 export async function runMessageTick(): Promise<void> {
-  await noteStatusChange();
+  await upgradeStoredData();
+  // An account nobody linked has nothing to lose or to report.
+  const linked = (await waAccounts.list()).filter((conn) => conn.connected_at);
+  await inSequence(linked, noteStatusChange);
+  await switchOffIdleQrs();
   await syncNewMessages();
 }
 

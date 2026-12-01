@@ -10,6 +10,8 @@ import { wordsOf } from './naming';
 /** Named one by one, each with its reason. */
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['waMessageMedia', 'returns a whole received WhatsApp file as base64 — opened in the CRM'],
+  ['waSaveConfig', 'takes the WhatsApp gateway key: the server mints and keeps it by itself'],
+  ['waGenerateApiKey', 'takes the WhatsApp gateway master key: the server mints and keeps its key by itself'],
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
   // Campaigns. The apps report what a member saw and tapped, and an agent calling
   // it would make the figures up; a campaign's people are read a page at a time.

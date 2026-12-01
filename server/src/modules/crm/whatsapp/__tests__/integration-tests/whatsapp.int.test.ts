@@ -1,3 +1,4 @@
+import { openGatewayKey } from '../../whatsapp.gateway';
 import { whatsappService } from '../../whatsapp.service';
 import { mapSessionStatus } from '../../whatsapp.client';
 import { waExtractTimings } from '../../whatsapp.extract';
@@ -29,7 +30,8 @@ describe('whatsappService integration (bug WA-LeadGen P3)', () => {
       api_key: 'secret-key',
       session_id: 'duncit-crm',
     });
-    expect(conn.api_key).toBe('secret-key');
+    expect(conn.api_key).not.toContain('secret-key');
+    expect(openGatewayKey(conn.api_key)).toBe('secret-key');
     expect(conn.session_id).toBe('duncit-crm');
     const fresh = await whatsappService.getConnection();
     expect(fresh.base_url).toBe('https://open-wa-server.duncit.com');
@@ -47,7 +49,7 @@ describe('whatsappService integration (bug WA-LeadGen P3)', () => {
       master_key: 'master-123',
     });
     expect(res.api_key).toBe('gen-key-xyz');
-    expect(res.connection.api_key).toBe('gen-key-xyz');
+    expect(openGatewayKey(res.connection.api_key)).toBe('gen-key-xyz');
   });
 
   it('generateApiKey needs the gateway URL + master key', async () => {

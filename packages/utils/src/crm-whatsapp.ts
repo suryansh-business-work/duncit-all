@@ -49,31 +49,79 @@ export const waExtractionView = (status: string): WaStatusView => EXTRACTION_VIE
 export const waExtractionPercent = (job: { total: number; processed: number }): number =>
   job.total > 0 ? Math.round((job.processed / job.total) * 100) : 0;
 
-/**
- * Which step the connect stepper opens on: a session already booting, one that failed, or one
- * linked before goes straight to Link WhatsApp; a first connect starts at the gateway URL and API
- * key. A failed session opens on Link because ERROR only comes from a saved gateway, and Link is
- * where its reason and Restart connection are.
- */
-export const waInitialConnectStep = (connection: {
+/** A linked WhatsApp account, or one being linked, as the screens read it. */
+export interface WaAccountState {
+  id: string;
   status: string;
+  /** A number is linked, whether it is connected right now or not. */
+  is_linked: boolean;
+  /** Set while the account should be connected; a person who disconnects it clears it. */
   connected_at?: string | null;
-}): 'gateway' | 'link' =>
-  connection.status === 'CONNECTING' || connection.status === 'ERROR' || connection.connected_at ? 'link' : 'gateway';
+}
 
-export type WaFirstStatusAction = 'arm' | 'resume' | 'restart' | 'none';
+export interface WaAccountStart {
+  id: string;
+  restart: boolean;
+}
+
+const isConnected = (account: WaAccountState): boolean => account.status === 'CONNECTED';
+const isConnecting = (account: WaAccountState): boolean => account.status === 'CONNECTING';
+const isDown = (account: WaAccountState): boolean => account.status === 'DISCONNECTED' || account.status === 'ERROR';
+
+const toStart = (account: WaAccountState): WaAccountStart => ({ id: account.id, restart: account.status === 'ERROR' });
 
 /**
- * What to do with the first live status read on a visit. A session already booting is
- * "armed" (its failed starts may be retried). A session linked before that dropped on its own
- * is resumed (DISCONNECTED) or restarted (ERROR), so leaving the page never costs the link.
- * Nothing starts by itself on a first connect.
+ * What the Lead Generator starts by itself when it opens. An account that dropped on its own is
+ * connected again. When nothing is connected or connecting the first account is started, so its QR is
+ * on screen without anyone pressing anything. Otherwise nothing: a person disconnected what is off.
  */
-export function waFirstStatusAction(status: string, linkedBefore: boolean): WaFirstStatusAction {
-  if (status === 'CONNECTING') return 'arm';
-  if (!linkedBefore) return 'none';
-  if (status === 'DISCONNECTED') return 'resume';
-  return status === 'ERROR' ? 'restart' : 'none';
+export function waAccountsToStart(accounts: readonly WaAccountState[]): WaAccountStart[] {
+  const dropped = accounts.filter((account) => account.is_linked && account.connected_at && isDown(account));
+  if (dropped.length > 0) return dropped.map(toStart);
+  if (accounts.some((account) => isConnected(account) || isConnecting(account))) return [];
+  return accounts.slice(0, 1).map(toStart);
+}
+
+/**
+ * Which account the QR panel is about, and the accounts listed as linked. With one connected, the
+ * panel is only there for an account being linked; with none, it is always there.
+ */
+export function waAccountsView<T extends WaAccountState>(accounts: readonly T[]): { linking: T | null; linked: T[] } {
+  const being = accounts.find((account) => !account.is_linked && (isConnecting(account) || account.status === 'ERROR'));
+  const only = accounts.some(isConnected) ? undefined : (accounts.find(isConnecting) ?? accounts.at(0));
+  const linking = being ?? only ?? null;
+  return { linking, linked: accounts.filter((account) => account.is_linked && account.id !== linking?.id) };
+}
+
+/** An account in words: its profile name and number, its number alone, or `unnamed`. */
+export function waAccountLabel(account: { name?: string | null; phone?: string | null }, unnamed: string): string {
+  const number = account.phone ? `+${account.phone}` : '';
+  if (account.name && number) return `${account.name} (${number})`;
+  return account.name || number || unnamed;
+}
+
+export interface WaAccountOption {
+  /** The number; '' for every account. */
+  value: string;
+  label: string;
+  /** People extracted from it; null when nothing was. */
+  count: number | null;
+}
+
+/**
+ * The accounts the extracted data can be limited to: the linked ones, then those logged out since
+ * whose people are still here.
+ */
+export function waAccountOptions(
+  accounts: readonly { name?: string | null; phone?: string | null }[],
+  facets: readonly { value: string; label: string; count: number }[],
+): WaAccountOption[] {
+  const counts = new Map(facets.map((facet) => [facet.value, facet.count]));
+  const linked = accounts.flatMap((account): WaAccountOption[] =>
+    account.phone ? [{ value: account.phone, label: waAccountLabel(account, ''), count: counts.get(account.phone) ?? null }] : [],
+  );
+  const known = new Set(linked.map((option) => option.value));
+  return [...linked, ...facets.filter((facet) => !known.has(facet.value)).map(({ value, label, count }) => ({ value, label, count }))];
 }
 
 /** A start that failed is retried only for a session somebody started, and only a few times. */

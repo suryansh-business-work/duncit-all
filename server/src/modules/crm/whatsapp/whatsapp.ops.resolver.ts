@@ -35,9 +35,9 @@ export const waLeadOpsResolvers = {
       allow(ctx);
       return waLeads.leadFacets();
     },
-    waContactFacets: async (_p: unknown, _a: unknown, ctx: Ctx) => {
+    waContactFacets: async (_p: unknown, args: { account?: string | null }, ctx: Ctx) => {
       allow(ctx);
-      return waLeads.contactFacets();
+      return waLeads.contactFacets(args.account);
     },
     waContact: async (_p: unknown, args: IdArg, ctx: Ctx) => {
       allow(ctx);
@@ -80,13 +80,17 @@ export const waLeadOpsResolvers = {
       allow(ctx);
       return waBroadcasts.recipients(args.id, args.input);
     },
-    waPreviewBroadcast: async (_p: unknown, args: { selection: WaSelection; text?: string | null }, ctx: Ctx) => {
+    waPreviewBroadcast: async (
+      _p: unknown,
+      args: { selection: WaSelection; text?: string | null; account_id?: string | null },
+      ctx: Ctx
+    ) => {
       allow(ctx);
-      return waBroadcasts.preview(args.selection, args.text ?? '');
+      return waBroadcasts.preview(args.selection, args.text ?? '', args.account_id);
     },
-    waSafety: async (_p: unknown, _a: unknown, ctx: Ctx) => {
+    waSafety: async (_p: unknown, args: { account_id?: string | null }, ctx: Ctx) => {
       allow(ctx);
-      return waSafety.get();
+      return waSafety.get(args.account_id);
     },
     waAiJob: async (_p: unknown, _a: unknown, ctx: Ctx) => {
       allow(ctx);

@@ -118,7 +118,7 @@ describe('a session that flickers', () => {
     await limits({ last_status: 'CONNECTED' });
     gw.session = { status: 'disconnected' };
     await runMessageTick();
-    expect(await WaGatewayLogModel.findOne().lean()).toMatchObject({ code: 'SESSION_LOST', detail: '', action: 'RECONNECT' });
+    expect(await WaGatewayLogModel.findOne().lean()).toMatchObject({ code: 'SESSION_LOST', detail: '+918791234693', action: 'RECONNECT' });
   });
 });
 

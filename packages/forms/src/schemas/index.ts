@@ -506,8 +506,8 @@ export {
   type DynamicFieldRow,
   type DynamicFieldValues,
 } from './dynamic-field';
-// CRM › Tools › WhatsApp Lead Generator: the gateway URL + API key step (CRM portal + Duncit CRM app).
-export { makeWaGatewaySchema, WA_API_KEY_MAX, type WaGatewayValues } from './wa-gateway';
+// CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
+export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {
   makeWaAddLeadsSchema,

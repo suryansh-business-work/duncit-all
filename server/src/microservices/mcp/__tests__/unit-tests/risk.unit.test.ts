@@ -47,9 +47,11 @@ describe('needsConfirmation', () => {
   });
 
   it('asks a person before WhatsApp messages go out, limits change or many leads change', () => {
-    for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging']) {
+    for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging', 'waCancelLinking']) {
       expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
     }
+    // Starting a link changes nothing until a person scans it with the phone.
+    expect(needsConfirmation('MUTATION', 'waAddAccount')).toBe(false);
     // Pausing is always safe, and reading is never confirmed.
     expect(needsConfirmation('MUTATION', 'waPauseAllBroadcasts')).toBe(false);
     expect(needsConfirmation('QUERY', 'waPreviewBroadcast')).toBe(false);

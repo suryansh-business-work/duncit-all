@@ -4,6 +4,7 @@ import { WaConnectionModel, WaUserLeadModel } from '../../whatsapp.model';
 import { WaBroadcastModel, WaGatewayLogModel, WaLeadMessageModel, WaRecipientModel, WaSafetyModel } from '../../whatsapp.model.ops';
 import { broadcastText, runBroadcastTick, runMessageTick, skipReason, waBroadcasts } from '../../whatsapp.broadcast';
 import { bulkBlock, insideSendHours, nextGapMs, startOfAppDay, waSafety } from '../../whatsapp.safety';
+import { whatsappService } from '../../whatsapp.service';
 
 /** Bulk sends and the limits that protect the linked number. */
 let gw: FakeGateway;
@@ -26,6 +27,7 @@ const everyone = { all_matching: true, query: {} };
 const create = (extra: Record<string, unknown> = {}) => waBroadcasts.create({ name: 'Saturday run', selection: everyone, kind: 'TEXT', text: 'Hi {{first_name|there}}', start: true, ...extra }, me);
 /** Let the next message go out now, whatever the booked gap. */
 const skipGap = () => WaSafetyModel.updateOne({ connection_key: 'default' }, { $set: { next_send_at: null } });
+const blocked = async () => bulkBlock(await whatsappService.getConnection());
 const status = async (id: string) => (await WaBroadcastModel.findById(id).lean())?.status;
 
 beforeEach(async () => {
@@ -201,15 +203,15 @@ describe('sending', () => {
     await WaLeadMessageModel.create({ phone: '911234567890', chat_jid: 'x@c.us', direction: 'OUT', status: 'SENT', sent_at: new Date() });
     await runBroadcastTick();
     expect(sends(gw)).toHaveLength(0);
-    expect(await bulkBlock()).toBe('DAILY_LIMIT');
+    expect(await blocked()).toBe('DAILY_LIMIT');
     await limits({ daily_limit: 10, hourly_limit: 1 });
-    expect(await bulkBlock()).toBe('HOURLY_LIMIT');
+    expect(await blocked()).toBe('HOURLY_LIMIT');
     await limits({ hourly_limit: 10, next_send_at: new Date(Date.now() + 60_000) });
-    expect(await bulkBlock()).toBe('GAP');
+    expect(await blocked()).toBe('GAP');
     await limits({ next_send_at: null, consecutive_failures: 3 });
-    expect(await bulkBlock()).toBe('FAILING');
+    expect(await blocked()).toBe('FAILING');
     await limits({ consecutive_failures: 0 });
-    expect(await bulkBlock()).toBeNull();
+    expect(await blocked()).toBeNull();
   });
 
   it('never sends again to a person whose send was cut off by a restart', async () => {

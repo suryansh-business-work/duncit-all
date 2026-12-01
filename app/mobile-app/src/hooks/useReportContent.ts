@@ -8,6 +8,7 @@ import {
   ReportPostDocument,
   ReportProfileDocument,
   ReportChatMessageDocument,
+  ReportTutorialDocument,
 } from '@/graphql/report';
 import { graphqlRequest } from '@/services/graphql.client';
 
@@ -128,6 +129,15 @@ export async function reportProfile(id: string, reason: string, details: string)
     { id: string; reason: string; details: string }
   >(ReportProfileDocument, { id, reason, details }, { auth: true });
   return data.reportProfile.report_no;
+}
+
+/** Report a Learnings video — same contract and receipt as `reportPost`. */
+export async function reportTutorial(id: string, reason: string, details: string): Promise<string> {
+  const data = await graphqlRequest<
+    { reportTutorial: { id: string; report_no: string } },
+    { id: string; reason: string; details: string }
+  >(ReportTutorialDocument, { id, reason, details }, { auth: true });
+  return data.reportTutorial.report_no;
 }
 
 /** Report a chat message — same contract and receipt as `reportPost`. */

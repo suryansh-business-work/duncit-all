@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import { Spinner, YStack } from 'tamagui';
 import { useIsFocused } from '@react-navigation/native';
-import { REEL_PRELOAD_DISTANCE, withFocusedFirst } from '@duncit/utils';
+import { REEL_PRELOAD_DISTANCE, withFocusedFirst, type TutorialOptionFlags } from '@duncit/utils';
 
 import type { TutorialItem, TutorialTopic } from '@/hooks/useTutorialFeed';
 import { TutorialReel } from './TutorialReel';
@@ -15,12 +15,15 @@ import { TutorialReel } from './TutorialReel';
 interface Props {
   rows: TutorialItem[];
   topics: readonly TutorialTopic[];
+  options: TutorialOptionFlags;
   focusId: string;
   loadingMore: boolean;
   onEndReached: () => void;
   onLike: (item: TutorialItem) => void;
   onComment: (item: TutorialItem) => void;
   onShare: (item: TutorialItem) => void;
+  onMore: (item: TutorialItem) => void;
+  onStarted: (item: TutorialItem) => void;
   onWatched: (item: TutorialItem) => void;
 }
 
@@ -32,12 +35,15 @@ interface Props {
 export function TutorialFeed({
   rows,
   topics,
+  options,
   focusId,
   loadingMore,
   onEndReached,
   onLike,
   onComment,
   onShare,
+  onMore,
+  onStarted,
   onWatched,
 }: Readonly<Props>) {
   const { width } = useWindowDimensions();
@@ -82,6 +88,7 @@ export function TutorialFeed({
           renderItem={({ item, index }) => (
             <TutorialReel
               item={item}
+              options={options}
               topicLabel={topicLabels.get(item.topic) ?? ''}
               width={width}
               height={height}
@@ -91,6 +98,8 @@ export function TutorialFeed({
               onLike={() => onLike(item)}
               onComment={() => onComment(item)}
               onShare={() => onShare(item)}
+              onMore={() => onMore(item)}
+              onStarted={() => onStarted(item)}
               onWatched={() => onWatched(item)}
             />
           )}

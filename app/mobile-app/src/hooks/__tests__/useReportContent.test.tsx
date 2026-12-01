@@ -6,10 +6,12 @@ import {
   ReportCategoriesDocument,
   ReportPostDocument,
   ReportProfileDocument,
+  ReportTutorialDocument,
 } from '@/graphql/report';
 import {
   reportPost,
   reportProfile,
+  reportTutorial,
   useMyOpenReport,
   useReportCategories,
 } from '@/hooks/useReportContent';
@@ -176,6 +178,16 @@ describe('reportPost / reportProfile', () => {
     expect(mockRequest).toHaveBeenCalledWith(
       ReportProfileDocument,
       { id: 'user-1', reason: 'SPAM', details: '' },
+      { auth: true },
+    );
+  });
+
+  it('files a report of a Learnings video and answers with its reference', async () => {
+    mockRequest.mockResolvedValueOnce({ reportTutorial: { id: 'r3', report_no: 'REP-11' } });
+    await expect(reportTutorial('t1', 'SPAM', 'wrong steps')).resolves.toBe('REP-11');
+    expect(mockRequest).toHaveBeenCalledWith(
+      ReportTutorialDocument,
+      { id: 't1', reason: 'SPAM', details: 'wrong steps' },
       { auth: true },
     );
   });

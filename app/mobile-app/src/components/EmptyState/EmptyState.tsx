@@ -13,6 +13,8 @@ interface Props {
   /** The one line the empty state says. */
   title: string;
   testID: string;
+  /** Optional muted line right under the title. */
+  hint?: string;
   /** Optional green CTA; needs `onAction`. */
   actionLabel?: string;
   onAction?: () => void;
@@ -20,13 +22,14 @@ interface Props {
 }
 
 /**
- * The calm empty state every list shares: one icon on a soft disc, one line,
- * an optional green pill. mWeb twin: components/EmptyState.
+ * The calm empty state every list shares: one icon on a soft disc, one line
+ * (with an optional hint under it), an optional green pill. mWeb twin: components/EmptyState.
  */
 export function EmptyState({
   icon,
   title,
   testID,
+  hint,
   actionLabel,
   onAction,
   actionTestID,
@@ -52,16 +55,23 @@ export function EmptyState({
       </YStack>
       {/* An empty list is the answer to a load — `status` lets web screen
           readers hear it arrive without moving focus (WCAG 4.1.3). */}
-      <Text
-        testID={`${testID}-title`}
-        role="status"
-        fontSize={16}
-        fontWeight="600"
-        color="$color"
-        textAlign="center"
-      >
-        {title}
-      </Text>
+      <YStack gap={4} alignItems="center">
+        <Text
+          testID={`${testID}-title`}
+          role="status"
+          fontSize={16}
+          fontWeight="600"
+          color="$color"
+          textAlign="center"
+        >
+          {title}
+        </Text>
+        {hint ? (
+          <Text testID={`${testID}-hint`} fontSize={14} color="$muted" textAlign="center">
+            {hint}
+          </Text>
+        ) : null}
+      </YStack>
       {actionLabel && onAction ? (
         <DuncitButton testID={actionTestID} label={actionLabel} onPress={onAction} size="lg" />
       ) : null}

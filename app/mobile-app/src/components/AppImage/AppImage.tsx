@@ -11,6 +11,8 @@ export interface AppImageProps {
    * so a recycled row never flashes the outgoing image. */
   recyclingKey?: string;
   testID?: string;
+  /** Softens the picture — a backdrop behind something else. */
+  blurRadius?: number;
   /** What the image shows, localised. Omit ONLY for decoration (an avatar next
    * to the person's name, a backdrop) — an unnamed image is hidden from screen
    * readers. */
@@ -40,6 +42,7 @@ export function AppImage({
   resizeMode = 'cover',
   recyclingKey,
   testID,
+  blurRadius,
   accessibilityLabel,
   onError,
   onLoad,
@@ -58,6 +61,7 @@ export function AppImage({
       source={source}
       style={style}
       contentFit={resizeMode}
+      blurRadius={blurRadius}
       recyclingKey={recyclingKey}
       cachePolicy={CACHE_POLICY}
       transition={TRANSITION_MS}

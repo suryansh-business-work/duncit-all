@@ -34,7 +34,7 @@ export default function OpenChat({ id, channel, onBack, onChanged, onOpenChat }:
   }
   // A chat an overview review named may be on another network: its own page is the one that can answer it.
   if (thread.conversation.platform !== channel.platform) return <Navigate to={dmPath(thread.conversation.platform, id)} replace />;
-  const pane = <DetailsPane conversation={thread.conversation} channel={channel} actions={actions} onOpenChat={onOpenChat} />;
+  const pane = <DetailsPane thread={thread} channel={channel} actions={actions} onChanged={reload} onOpenChat={onOpenChat} />;
   return (
     <>
       <ThreadPane thread={thread} channel={channel} actions={actions} onBack={onBack} onDetails={() => setDetails(true)} />

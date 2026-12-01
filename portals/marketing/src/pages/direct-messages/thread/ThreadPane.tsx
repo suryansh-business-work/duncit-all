@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Box, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
+import { ChatThemeContext, useChatTheme } from '@duncit/shell';
 import { useUserData } from '@duncit/user-context';
 import type { SocialConversationThread, SocialMessage } from '../../inbox-page/dm.queries';
 import WindowNotice from '../../inbox-page/dms/WindowNotice';
@@ -8,6 +9,7 @@ import type { useConversationActions } from '../../inbox-page/dms/useConversatio
 import { ChatComposerForm } from '../composer-form';
 import { ChatExportDialog } from '../export-form';
 import type { SocialChatChannel } from '../queries';
+import AutoReplySwitch from '../auto-reply/AutoReplySwitch';
 import { canManageChats } from '../roles';
 import ClosedPanel from './ClosedPanel';
 import LinkInsightsDialog from './LinkInsightsDialog';
@@ -37,9 +39,11 @@ function Foot({ thread, channel, actions }: Readonly<Pick<Props, 'thread' | 'cha
         rules={channel.attachments}
         busy={actions.busy}
         suggesting={actions.suggesting}
+        detected={thread.detected_language}
         onSuggest={actions.suggest}
         onSend={actions.send}
       />
+      <AutoReplySwitch conversation={conversation} detected={thread.detected_language} busy={actions.switching} onToggle={actions.setAutoReply} />
     </Stack>
   );
 }
@@ -49,6 +53,7 @@ export default function ThreadPane({ thread, channel, actions, onBack, onDetails
   const { user } = useUserData();
   const [insightsOf, setInsightsOf] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
+  const { theme, pick } = useChatTheme();
   const manager = canManageChats(user?.roles);
   const { conversation } = thread;
   const menu = {
@@ -60,8 +65,10 @@ export default function ThreadPane({ thread, channel, actions, onBack, onDetails
   };
   return (
     <Stack sx={{ flex: 1, minWidth: 0, minHeight: 0, height: '100%' }} data-testid="chat-thread">
-      <ThreadHeader conversation={conversation} onBack={onBack} onDetails={onDetails} onExport={manager ? () => setExporting(true) : null} />
-      <MessageList messages={thread.messages} faded={conversation.window_state === 'CLOSED'} actions={menu} />
+      <ThreadHeader conversation={conversation} theme={theme} onTheme={pick} onBack={onBack} onDetails={onDetails} onExport={manager ? () => setExporting(true) : null} />
+      <ChatThemeContext value={theme}>
+        <MessageList messages={thread.messages} faded={conversation.window_state === 'CLOSED'} actions={menu} />
+      </ChatThemeContext>
       <Box sx={{ p: 1.5, borderTop: 1, borderColor: 'divider' }}>
         <Foot thread={thread} channel={channel} actions={actions} />
       </Box>

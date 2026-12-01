@@ -3,6 +3,7 @@ import { Box, Chip, Stack, Typography } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
+import { useChatBubble } from '@duncit/shell';
 import type { SocialMessage } from '../../inbox-page/dm.queries';
 import BubbleContent from './BubbleContent';
 import MessageMenu, { type MenuAnchor, type MessageMenuActions } from './MessageMenu';
@@ -29,13 +30,14 @@ function Meta({ message }: Readonly<{ message: SocialMessage }>) {
 }
 
 /**
- * One message: the person's on the left, ours on the right in the portal's
- * primary, a refused one marked with why. A right-click (or the menu key, or
+ * One message: the person's on the left, ours on the right in the reader's own
+ * chat theme, a refused one marked with why. A right-click (or the menu key, or
  * the button beside it) opens what can be done with it.
  */
 export default function MessageBubble({ message, actions }: Readonly<Props>) {
   const { t } = useTranslation();
   const [anchor, setAnchor] = useState<MenuAnchor | null>(null);
+  const bubble = useChatBubble();
   const ours = message.direction === 'OUT';
   const failed = message.status === 'FAILED';
   const row = useRightClick<HTMLDivElement>(setAnchor);
@@ -47,14 +49,13 @@ export default function MessageBubble({ message, actions }: Readonly<Props>) {
     <Stack sx={{ alignItems: ours ? 'flex-end' : 'flex-start' }} data-testid={`chat-message-${message.id}`}>
       <Stack direction={ours ? 'row-reverse' : 'row'} ref={row} sx={{ alignItems: 'flex-start', maxWidth: { xs: '95%', md: '80%' } }}>
         <Box
-          sx={{
+          sx={(theme) => ({
             px: 1.5,
             py: 1,
             minWidth: 0,
             borderRadius: 2,
-            bgcolor: ours ? 'primary.main' : 'action.hover',
-            color: ours ? 'primary.contrastText' : 'text.primary',
-          }}
+            ...(ours ? bubble(theme) : { bgcolor: theme.palette.action.hover, color: theme.palette.text.primary }),
+          })}
           data-testid={`chat-bubble-${message.id}`}
         >
           <BubbleContent message={message} />

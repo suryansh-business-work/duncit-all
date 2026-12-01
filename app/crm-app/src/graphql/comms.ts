@@ -48,7 +48,14 @@ export const CrmAppAttachRecordingDocument = gql(`
 
 /** A one-use upload ticket for the server's /upload route (the same path every app upload takes). */
 export const CrmAppUploadTicketDocument = gql(`
-  mutation CrmAppUploadTicket($folder: String, $surface: UploadSurface) {
-    getImagekitAuth(folder: $folder, surface: $surface) { uploadUrl ticket }
+  mutation CrmAppUploadTicket($folder: String, $surface: UploadSurface, $entityId: ID) {
+    getImagekitAuth(folder: $folder, surface: $surface, entity_id: $entityId) { uploadUrl ticket }
+  }
+`);
+
+/** The largest image and video Admin › Upload Settings lets a surface upload. */
+export const CrmAppUploadCapsDocument = gql(`
+  query CrmAppUploadCaps($surface: UploadSurface!) {
+    uploadSettings(surface: $surface) { max_image_mb max_video_mb }
   }
 `);

@@ -1,7 +1,13 @@
 import type { StatusColorMap } from '@duncit/ui';
+import type { Translate } from '@duncit/table';
 import type { KeyMap } from '../shared/labels';
 
 /** The vault's own words for what the server sends. */
+
+/** The application key of an account every application of its environment shares. */
+export const ALL_APPLICATIONS = 'ALL';
+
+export const applicationLabel = (key: string, t: Translate): string => (key === ALL_APPLICATIONS ? t('simulatorAdmin.vault.allApplications') : key);
 
 export const AUTH_TYPE_KEY: KeyMap = {
   GUEST: 'simulatorAdmin.vault.auth.guest',

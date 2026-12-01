@@ -49,6 +49,8 @@ describe('checking', () => {
     expect((await codes({ application_key: app.key, account_id: newId() })).issues).toEqual(['-1:ERROR:ACCOUNT_MISSING']);
     expect(await withAccount({}, {}, await application())).toEqual(['-1:ERROR:ACCOUNT_MISMATCH']);
     expect(await withAccount({ environment: 'PRODUCTION' })).toEqual(['-1:ERROR:ACCOUNT_MISMATCH']);
+    expect(await withAccount({ application_key: 'ALL' })).toEqual([]);
+    expect(await withAccount({ application_key: 'ALL', environment: 'PRODUCTION' })).toEqual(['-1:ERROR:ACCOUNT_MISMATCH']);
     expect(await withAccount({ status: 'REVOKED' })).toEqual(['-1:ERROR:ACCOUNT_UNUSABLE']);
     expect(await withAccount({ expires_at: new Date(Date.now() - 1) })).toEqual(['-1:ERROR:ACCOUNT_UNUSABLE']);
     expect(await withAccount({ allowed_operations: ['MANUAL'] }, { record: true })).toEqual(['-1:ERROR:ACCOUNT_NOT_FOR_AUTOMATION', '-1:ERROR:ACCOUNT_NOT_FOR_RECORDING']);

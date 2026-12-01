@@ -2,6 +2,7 @@ import { SimulatorApplicationModel } from '../registry/simulatorApplication.mode
 import { SimulatorDeviceModel } from '../registry/simulatorDevice.model';
 import { assertSteps } from '../sessions/simulatorSteps';
 import { SimulatorAccountModel } from '../vault/simulatorAccount.model';
+import { accountFits } from '../vault/simulatorAccount.place';
 import { isExpired } from '../vault/simulatorAccount.pub';
 import { placeholdersOf, type ScenarioInput, type ScenarioStep } from './simulatorScenario.types';
 
@@ -38,7 +39,7 @@ async function accountIssues(input: Checked): Promise<ScenarioIssue[]> {
   const account = await SimulatorAccountModel.findById(input.account_id).lean();
   if (!account) return [issue(-1, 'ERROR', 'ACCOUNT_MISSING')];
   const issues: ScenarioIssue[] = [];
-  if (account.application_key !== input.application_key || account.environment !== input.environment) issues.push(issue(-1, 'ERROR', 'ACCOUNT_MISMATCH'));
+  if (!(await accountFits(account, input))) issues.push(issue(-1, 'ERROR', 'ACCOUNT_MISMATCH'));
   if (account.status !== 'ACTIVE' || isExpired(account)) issues.push(issue(-1, 'ERROR', 'ACCOUNT_UNUSABLE'));
   if (!account.allowed_operations.includes('AUTOMATION')) issues.push(issue(-1, 'ERROR', 'ACCOUNT_NOT_FOR_AUTOMATION'));
   if (input.record && !account.allowed_operations.includes('RECORDING')) issues.push(issue(-1, 'ERROR', 'ACCOUNT_NOT_FOR_RECORDING'));

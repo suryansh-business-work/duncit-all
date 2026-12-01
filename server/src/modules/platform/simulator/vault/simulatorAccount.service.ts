@@ -12,6 +12,7 @@ import { OBJECT_ID, SIMULATOR_AUTH_TYPES, SIMULATOR_ENVIRONMENTS } from '../simu
 import { badInput, conflict, idOrNotFound, notFound } from '../simulator.errors';
 import { isAssigned, visibleTo } from './simulatorAccount.access';
 import { ACCOUNT_OPERATIONS, SimulatorAccountModel, type ISimulatorAccount } from './simulatorAccount.model';
+import { ALL_APPLICATIONS, accountsFor } from './simulatorAccount.place';
 import { hintOf, toAccountPub, type AccountPub } from './simulatorAccount.pub';
 import { currentVaultKeyId, hasDedicatedVaultKey, openVaultValue, sealVaultValue, vaultKeyIdOf } from './simulatorVault.crypto';
 
@@ -84,11 +85,13 @@ function assertDetails(auth: Metadata['auth_type'], details: z.infer<typeof sign
   if (!ok) throw badInput(auth === 'PHONE_PASSWORD' ? 'Enter the phone number, digits only.' : 'Enter the email address of this account.', 'identifier');
 }
 
-/** The account must be for an application that exists there and signs in that way. */
+/** The account must be for an application that exists there and signs in that way; a shared one, for at least one. */
 async function assertApplication(input: Metadata): Promise<void> {
-  const application = await SimulatorApplicationModel.findOne({ key: input.application_key, environment: input.environment }).select('auth_types').lean();
-  if (!application) throw badInput('Pick an application registered in this environment.', 'application_key');
-  if (!application.auth_types.includes(input.auth_type)) throw badInput('This application does not sign in that way.', 'auth_type');
+  const { application_key, environment } = input;
+  const where = application_key === ALL_APPLICATIONS ? { environment } : { key: application_key, environment };
+  const applications = await SimulatorApplicationModel.find(where).select('auth_types').lean();
+  if (applications.length === 0) throw badInput('Pick an application registered in this environment.', 'application_key');
+  if (!applications.some(({ auth_types }) => auth_types.includes(input.auth_type))) throw badInput('This application does not sign in that way.', 'auth_type');
 }
 
 const log = (type: string, doc: ISimulatorAccount, actor: SimulatorActor, data: Record<string, unknown> = {}) =>
@@ -138,10 +141,8 @@ export const simulatorAccountService = {
   async eligible(applicationKey: string, environment: string, actor: SimulatorActor): Promise<AccountPub[]> {
     const docs = await SimulatorAccountModel.find({
       ...visibleTo(actor),
-      application_key: applicationKey,
-      environment,
       status: 'ACTIVE',
-      $and: [{ $or: [{ expires_at: null }, { expires_at: { $gt: new Date() } }] }],
+      $and: [{ $or: [{ expires_at: null }, { expires_at: { $gt: new Date() } }] }, await accountsFor({ application_key: applicationKey, environment })],
     }).sort({ label: 1 });
     return Promise.all(docs.map(toAccountPub));
   },

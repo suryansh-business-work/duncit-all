@@ -1,9 +1,10 @@
+import { useMemo } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { QueryGuard } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import FormDialog from '../settings/forms/FormDialog';
-import { AccountFormBody, BLANK_ACCOUNT, type AccountForm, type AccountHome } from './account';
+import { AccountFormBody, BLANK_ACCOUNT, homesOf, type AccountForm, type AccountHome } from './account';
 import { VAULT_APPLICATIONS } from './queries';
 import { useAccountWrites } from './useAccountWrites';
 
@@ -21,9 +22,10 @@ export default function NewAccountDialog({ onClose, onSaved }: Readonly<Props>) 
   const { busy, create } = useAccountWrites();
   const { data, loading, error } = useQuery(VAULT_APPLICATIONS, { fetchPolicy: 'cache-and-network' });
   const applications = data?.simulatorApplications;
+  const homes = useMemo(() => homesOf(applications ?? [], t), [applications, t]);
 
   const save = async (values: AccountForm) => {
-    const home = applications?.find((application) => application.id === values.application_id) ?? NO_HOME;
+    const home = homesOf(applications ?? [], t).find(({ id }) => id === values.application_id) ?? NO_HOME;
     const saved = await create(values, home);
     if (!saved) return;
     onSaved();
@@ -39,7 +41,7 @@ export default function NewAccountDialog({ onClose, onSaved }: Readonly<Props>) 
         notFound={applications?.length === 0}
         notFoundText={t('simulatorAdmin.vault.noApplications')}
       >
-        {applications && <AccountFormBody initial={BLANK_ACCOUNT} creating applications={applications} busy={busy} onSubmit={save} onCancel={onClose} />}
+        {applications && <AccountFormBody initial={BLANK_ACCOUNT} creating applications={homes} busy={busy} onSubmit={save} onCancel={onClose} />}
       </QueryGuard>
     </FormDialog>
   );

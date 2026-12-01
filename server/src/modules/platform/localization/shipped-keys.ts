@@ -37282,6 +37282,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "simulatorAdmin.vault.aiAllowed": "AI may use it",
   "simulatorAdmin.vault.aiAllowedHint": "AI never sees the sign-in details.",
   "simulatorAdmin.vault.aiCol": "AI allowed",
+  "simulatorAdmin.vault.allApplications": "All applications",
   "simulatorAdmin.vault.applicationHint": "It cannot be changed later.",
   "simulatorAdmin.vault.applicationRequired": "Pick an application.",
   "simulatorAdmin.vault.auth.email": "Email and password",

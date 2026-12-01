@@ -6,7 +6,7 @@ import { timeOf } from '../../security/labels';
 import EnvironmentChip from '../shared/EnvironmentChip';
 import { labelOf } from '../shared/labels';
 import { useRoles } from '../settings/forms/useRoles';
-import { ACCOUNT_STATUS_COLOR, ACCOUNT_STATUS_KEY, AUTH_TYPE_KEY, OPERATION_KEY, ROTATION_COLOR, ROTATION_KEY, stateOf } from './labels';
+import { ACCOUNT_STATUS_COLOR, ACCOUNT_STATUS_KEY, AUTH_TYPE_KEY, OPERATION_KEY, ROTATION_COLOR, ROTATION_KEY, applicationLabel, stateOf } from './labels';
 import type { AccountRow } from './queries';
 
 /** One account's metadata: what it is, who may use it, and how its sign-ins went. */
@@ -23,7 +23,7 @@ export default function AccountFacts({ account }: Readonly<{ account: AccountRow
           items={[
             { label: t('shell.common.status'), value: <StatusChip status={state} colorMap={ACCOUNT_STATUS_COLOR} label={labelOf(ACCOUNT_STATUS_KEY, state, t)} /> },
             { label: t('simulatorAdmin.common.environment'), value: <EnvironmentChip environment={account.environment} /> },
-            { label: t('simulatorAdmin.common.application'), value: account.application_key },
+            { label: t('simulatorAdmin.common.application'), value: applicationLabel(account.application_key, t) },
             { label: t('simulatorAdmin.vault.purpose'), value: account.role_label },
             { label: t('simulatorAdmin.vault.method'), value: labelOf(AUTH_TYPE_KEY, account.auth_type, t) },
             { label: t('simulatorAdmin.vault.identifier'), value: account.identifier_hint, mono: true },

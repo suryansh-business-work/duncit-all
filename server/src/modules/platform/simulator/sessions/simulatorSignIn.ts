@@ -75,7 +75,7 @@ export async function signIn(doc: ISimulatorSession, accountId: string, actor: S
     operation: doc.mode === 'MANUAL' ? 'MANUAL' : 'AUTOMATION',
   });
   const started = Date.now();
-  const opened = await openAccountForSignIn(account, actor, { id: String(doc._id), correlation_id: doc.correlation_id });
+  const opened = await openAccountForSignIn(account, actor, { id: String(doc._id), correlation_id: doc.correlation_id, application_key: doc.application_key });
   const outcome = await workerJson<WorkerLogin>('browser', `/sessions/${doc._id}/login`, {
     method: 'POST',
     timeoutMs: SIGN_IN_TIMEOUT_MS,

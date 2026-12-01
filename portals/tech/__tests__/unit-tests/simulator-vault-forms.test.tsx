@@ -84,6 +84,26 @@ describe('adding an account', () => {
     await gone('Add an account');
   });
 
+  it('can belong to every application of one environment', async () => {
+    const dialog = await start();
+    fill(dialog);
+    await choose(/^Application/, 'All applications (Staging)');
+    type(within(dialog).getByLabelText(/^Email address/), 'venue@duncit.com');
+    type(within(dialog).getByLabelText(/^Password/), 'pw');
+    submit(dialog);
+    await waitFor(() => expect(mutation(CREATE)).toHaveBeenCalled());
+    expect(mutation(CREATE).mock.calls[0][0].variables.input).toMatchObject({ application_key: 'ALL', environment: 'STAGING' });
+  });
+
+  it('offers a shared account the methods some application of its environment has', async () => {
+    const dialog = await start();
+    await choose(/^Application/, 'All applications (Production)');
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: /^Sign-in method/ }));
+    const list = within(await screen.findByRole('listbox'));
+    expect(list.getByRole('option', { name: 'Phone and password' })).toHaveAttribute('aria-disabled', 'true');
+    expect(list.getByRole('option', { name: 'Email and password' })).not.toHaveAttribute('aria-disabled', 'true');
+  });
+
   it('says what is missing beside each field', async () => {
     const dialog = await start();
     fill(dialog);

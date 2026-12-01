@@ -143,6 +143,9 @@ describe('the figures', () => {
     expect(await simulatorOverview({ environment: 'PRODUCTION' }, me)).toMatchObject({ active_sessions: 1, applications: 1, accounts: 0, sign_ins_ok: 0, sign_ins_failed: 1, recordings_today: 0 });
     expect(await simulatorOverview({ application_key: 'mweb' }, me)).toMatchObject({ active_sessions: 1, applications: 0, sign_ins_ok: 0 });
     expect(await simulatorOverview({ application_key: 'partners' }, me)).toMatchObject({ applications: 2 });
+    await account({ application_key: 'ALL' });
+    expect(await simulatorOverview({ application_key: 'partners' }, actor())).toMatchObject({ accounts: 2 });
+    expect(await simulatorOverview({ application_key: 'mweb' }, actor())).toMatchObject({ accounts: 1 });
     expect(await simulatorOverview({ days: 30 }, me)).toMatchObject({ sign_ins_ok: 2, automation_runs: 4, automation_success_rate: 50, renders_completed: 2 });
   });
 });

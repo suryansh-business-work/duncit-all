@@ -2,6 +2,7 @@ import { can, type SimulatorActor } from '../access/simulatorAccess.service';
 import { recordSimulatorEvent } from '../events/simulatorEvent.recorder';
 import { conflict, forbidden, idOrNotFound, notFound } from '../simulator.errors';
 import { SimulatorAccountModel, type AccountOperation, type ISimulatorAccount } from './simulatorAccount.model';
+import { accountFits, type AccountPlace } from './simulatorAccount.place';
 import { isExpired } from './simulatorAccount.pub';
 import { openVaultValue } from './simulatorVault.crypto';
 
@@ -40,9 +41,7 @@ async function refuse(doc: ISimulatorAccount, actor: SimulatorActor, reason: str
   throw refusal(message, reason);
 }
 
-export interface AccountUse {
-  application_key: string;
-  environment: string;
+export interface AccountUse extends AccountPlace {
   operation: AccountOperation;
 }
 
@@ -58,10 +57,17 @@ export async function usableAccount(id: string, actor: SimulatorActor, use: Acco
   if (isExpired(doc)) await refuse(doc, actor, 'ACCOUNT_EXPIRED', 'This account has expired.');
   if (actor.kind === 'AI' && !doc.ai_allowed) await refuse(doc, actor, 'AI_NOT_ALLOWED', 'AI may not use this account.');
   if (!doc.allowed_operations.includes(use.operation)) await refuse(doc, actor, 'OPERATION_NOT_ALLOWED', 'This account may not be used for that.');
-  if (doc.application_key !== use.application_key || doc.environment !== use.environment) {
-    await refuse(doc, actor, 'ACCOUNT_MISMATCH', 'This account belongs to another application or environment.', conflict);
+  if (!(await accountFits(doc, use))) {
+    await refuse(doc, actor, 'ACCOUNT_MISMATCH', 'This account does not sign in to this application.', conflict);
   }
   return doc;
+}
+
+/** The session being signed in, and the application its details are typed into. */
+export interface SignInTarget {
+  id: string;
+  correlation_id: string;
+  application_key: string;
 }
 
 export interface OpenedAccount {
@@ -74,7 +80,7 @@ export interface OpenedAccount {
  * Opens the sign-in details for one sign-in. The use is written down first and
  * must be: if the log refuses the line, the details stay sealed.
  */
-export async function openAccountForSignIn(doc: ISimulatorAccount, actor: SimulatorActor, session: { id: string; correlation_id: string }): Promise<OpenedAccount> {
+export async function openAccountForSignIn(doc: ISimulatorAccount, actor: SimulatorActor, session: SignInTarget): Promise<OpenedAccount> {
   const id = String(doc._id);
   await recordSimulatorEvent({
     category: 'CREDENTIAL_USAGE',
@@ -85,7 +91,7 @@ export async function openAccountForSignIn(doc: ISimulatorAccount, actor: Simula
     account_id: id,
     session_id: session.id,
     correlation_id: session.correlation_id,
-    application_key: doc.application_key,
+    application_key: session.application_key,
     environment: doc.environment,
   });
   const sealed = await SimulatorAccountModel.findById(doc._id).select('+secret.identifier +secret.password').lean();

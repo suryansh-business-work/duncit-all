@@ -4,7 +4,7 @@ import { StatusChip } from '@duncit/ui';
 import { orDash, timeOf } from '../../security/labels';
 import EnvironmentChip from '../shared/EnvironmentChip';
 import { ENVIRONMENT_KEY, labelOf, optionsOf } from '../shared/labels';
-import { ACCOUNT_STATUS_COLOR, ACCOUNT_STATUS_KEY, AUTH_TYPE_KEY, ROTATION_COLOR, ROTATION_KEY, STORED_STATUS_KEY, stateOf } from './labels';
+import { ACCOUNT_STATUS_COLOR, ACCOUNT_STATUS_KEY, AUTH_TYPE_KEY, ROTATION_COLOR, ROTATION_KEY, STORED_STATUS_KEY, applicationLabel, stateOf } from './labels';
 import type { AccountRow } from './queries';
 
 const renderAccount = (row: AccountRow) => (
@@ -24,7 +24,7 @@ const renderEnvironment = (row: AccountRow) => <EnvironmentChip environment={row
 export function buildAccountColumns(t: Translate): DuncitColumn<AccountRow>[] {
   return [
     { field: 'label', headerName: t('simulatorAdmin.vault.account'), flex: 1, minWidth: 220, type: 'text', cellRenderer: renderAccount },
-    { field: 'application_key', headerName: t('simulatorAdmin.common.application'), width: 160, type: 'text' },
+    { field: 'application_key', headerName: t('simulatorAdmin.common.application'), width: 160, type: 'text', valueGetter: (row) => applicationLabel(row.application_key, t) },
     { field: 'environment', headerName: t('simulatorAdmin.common.environment'), width: 140, type: 'enum', options: optionsOf(ENVIRONMENT_KEY, t), cellRenderer: renderEnvironment },
     { field: 'role_label', headerName: t('simulatorAdmin.vault.purpose'), width: 180, type: 'text' },
     {

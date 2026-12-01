@@ -8,6 +8,7 @@ export const simulatorAccountTypeDefs = /* GraphQL */ `
   type SimulatorAccount {
     id: ID!
     label: String!
+    "One application's key, or ALL: every application of the account's environment."
     application_key: String!
     environment: SimulatorEnvironment!
     "What the account is for, as its owner describes it."
@@ -72,6 +73,7 @@ export const simulatorVaultTypeDefs = /* GraphQL */ `
 
   input SimulatorAccountInput {
     label: String!
+    "One application's key, or ALL: every application of the account's environment."
     application_key: String!
     environment: SimulatorEnvironment!
     role_label: String!
@@ -90,6 +92,7 @@ export const simulatorVaultTypeDefs = /* GraphQL */ `
 
   input SimulatorAccountMetadataInput {
     label: String!
+    "One application's key, or ALL: every application of the account's environment."
     application_key: String!
     environment: SimulatorEnvironment!
     role_label: String!

@@ -61,7 +61,7 @@ const secretOf = async (id: string) => {
   return doc.secret;
 };
 const USE = { application_key: 'partners', environment: 'STAGING', operation: 'MANUAL' as AccountOperation };
-const SESSION = { id: newId(), correlation_id: 'corr-1' };
+const SESSION = { id: newId(), correlation_id: 'corr-1', application_key: 'partners' };
 const user = (over: Partial<SimulatorActor> = {}) => holding(['simulator.credentials.use', 'simulator.credentials.view_metadata'], over);
 const assign = (id: string, over: Record<string, unknown>) =>
   simulatorAccountService.setAccess(id, { owner_id: admin.id, authorized_user_ids: [], authorized_roles: [], ...over }, admin);
@@ -360,6 +360,73 @@ describe('using an account', () => {
     await expect(usableAccount(id, who, { ...USE, application_key: 'admin' })).rejects.toEqual(refusal('CONFLICT', { reason: 'ACCOUNT_MISMATCH' }));
     await expect(usableAccount(id, who, { ...USE, environment: 'PRODUCTION' })).rejects.toEqual(refusal('CONFLICT', { reason: 'ACCOUNT_MISMATCH' }));
     expect(await refusalsOf()).toEqual([['ACCOUNT_MISMATCH', 'DENIED', 'CREDENTIAL_USAGE'], ['ACCOUNT_MISMATCH', 'DENIED', 'CREDENTIAL_USAGE']]);
+  });
+});
+
+describe('an account every application shares', () => {
+  const ALL = { label: 'Everywhere', application_key: 'ALL' };
+  const crm = (over: Record<string, unknown> = {}) => SimulatorApplicationModel.create(stagingApplication({ key: 'crm', name: 'CRM', auth_types: ['EMAIL_PASSWORD'], ...over }));
+
+  it('is made for an environment that has an application which signs in that way', async () => {
+    await expect(create(ALL)).resolves.toMatchObject({ application_key: 'ALL', environment: 'STAGING' });
+    await expect(create({ ...ALL, environment: 'PRODUCTION' })).rejects.toEqual(refusal('BAD_USER_INPUT', { field: 'application_key' }));
+    await SimulatorApplicationModel.updateMany({}, { $set: { auth_types: ['GUEST'] } });
+    await expect(create({ ...ALL, label: 'No way in' })).rejects.toEqual(refusal('BAD_USER_INPUT', { field: 'auth_type' }));
+  });
+
+  it('is offered, and may be used, in each application beside that application’s own', async () => {
+    await crm();
+    const { id } = await create(ALL);
+    await create();
+    const offered = async (key: string, environment = 'STAGING') => (await simulatorAccountService.eligible(key, environment, admin)).map((row) => row.label);
+    expect(await offered('partners')).toEqual(['Demo host', 'Everywhere']);
+    expect(await offered('crm')).toEqual(['Everywhere']);
+    await expect(usableAccount(id, admin, { ...USE, application_key: 'crm' })).resolves.toMatchObject({ label: 'Everywhere' });
+  });
+
+  it('is neither offered nor usable in another environment, an unknown application, or one that signs in another way', async () => {
+    await crm({ auth_types: ['PHONE_PASSWORD'] });
+    await crm({ key: 'partners', environment: 'PRODUCTION' });
+    const { id } = await create(ALL);
+    for (const place of [{ environment: 'PRODUCTION' }, { application_key: 'nowhere' }, { application_key: 'crm' }]) {
+      const use = { ...USE, ...place };
+      expect(await simulatorAccountService.eligible(use.application_key, use.environment, admin)).toEqual([]);
+      await expect(usableAccount(id, admin, use)).rejects.toEqual(refusal('CONFLICT', { reason: 'ACCOUNT_MISMATCH' }));
+    }
+  });
+
+  it('is still only for the people it was given to', async () => {
+    const stranger = user({ roles: ['SUPPORT_USER'] });
+    const { id } = await create(ALL);
+    expect(await simulatorAccountService.eligible('partners', 'STAGING', stranger)).toEqual([]);
+    await expect(usableAccount(id, stranger, USE)).rejects.toEqual(refusal('NOT_FOUND'));
+  });
+
+  it('stays shared: it cannot be moved to one application', async () => {
+    const { id } = await create(ALL);
+    await expect(simulatorAccountService.update(id, metadata({ label: 'Everywhere' }), admin)).rejects.toEqual(refusal('BAD_USER_INPUT', { field: 'application_key' }));
+  });
+
+  it('is on record under the application it was typed into', async () => {
+    await crm();
+    const { id } = await create(ALL);
+    await openAccountForSignIn(await usableAccount(id, admin, { ...USE, application_key: 'crm' }), admin, { ...SESSION, application_key: 'crm' });
+    expect(await eventsOf({ type: 'USED_FOR_SIGN_IN' })).toMatchObject([{ account_id: id, application_key: 'crm', environment: 'STAGING' }]);
+  });
+
+  it('is tested in the first application the person may open that signs in its way', async () => {
+    const launch = jest.mocked(simulatorSessionService.launch);
+    launch.mockReset();
+    launch.mockResolvedValue({ id: 'session-1' } as never);
+    await SimulatorDeviceModel.create(deviceInput());
+    await crm({ key: 'off', name: 'A off', enabled: false });
+    await crm({ key: 'phone', name: 'B phone', auth_types: ['PHONE_PASSWORD'] });
+    const first = await crm({ name: 'C crm' });
+    const { id } = await create(ALL);
+    await testAccountSignIn(id, admin);
+    expect(launch).toHaveBeenCalledWith(expect.objectContaining({ application_id: String(first._id), account_id: id }), admin);
+    await SimulatorApplicationModel.updateMany({}, { $set: { enabled: false } });
+    await expect(testAccountSignIn(id, admin)).rejects.toEqual(refusal('CONFLICT', { reason: 'NOT_READY' }));
   });
 });
 

@@ -58194,6 +58194,7 @@ export type SimulatorAccount = {
   ai_allowed: Scalars['Boolean']['output'];
   /** MANUAL, AUTOMATION, RECORDING. */
   allowed_operations: Array<Scalars['String']['output']>;
+  /** One application's key, or ALL: every application of the account's environment. */
   application_key: Scalars['String']['output'];
   auth_type: SimulatorAuthType;
   authorized_roles: Array<Scalars['String']['output']>;
@@ -58237,6 +58238,7 @@ export type SimulatorAccountAccessInput = {
 export type SimulatorAccountInput = {
   ai_allowed?: InputMaybe<Scalars['Boolean']['input']>;
   allowed_operations: Array<Scalars['String']['input']>;
+  /** One application's key, or ALL: every application of the account's environment. */
   application_key: Scalars['String']['input'];
   auth_type: SimulatorAuthType;
   environment: SimulatorEnvironment;
@@ -58255,6 +58257,7 @@ export type SimulatorAccountInput = {
 export type SimulatorAccountMetadataInput = {
   ai_allowed?: InputMaybe<Scalars['Boolean']['input']>;
   allowed_operations: Array<Scalars['String']['input']>;
+  /** One application's key, or ALL: every application of the account's environment. */
   application_key: Scalars['String']['input'];
   auth_type: SimulatorAuthType;
   environment: SimulatorEnvironment;

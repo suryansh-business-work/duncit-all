@@ -12,6 +12,7 @@ import { simulatorSettings } from './settings/simulatorSettings.store';
 import { LIVE_STATUSES, RENDER_PENDING } from './simulator.constants';
 import { SimulatorProjectModel } from './studio/simulatorProject.model';
 import { SimulatorAccountModel } from './vault/simulatorAccount.model';
+import { ALL_APPLICATIONS } from './vault/simulatorAccount.place';
 import { isExpired, rotationStatus } from './vault/simulatorAccount.pub';
 import { isWorkerConfigured, workerJson, type WorkerKind } from './worker/simulatorWorker.client';
 import type { WorkerLoad } from './worker/simulatorWorker.types';
@@ -73,6 +74,7 @@ export async function simulatorOverview(filter: OverviewFilter, actor: Simulator
   const days = Math.min(90, Math.max(1, Math.round(filter.days ?? 7)));
   const since = new Date(Date.now() - days * DAY_MS);
   const where = { ...(filter.environment ? { environment: filter.environment } : {}), ...(filter.application_key ? { application_key: filter.application_key } : {}) };
+  const sharedToo = filter.application_key ? { application_key: { $in: [filter.application_key, ALL_APPLICATIONS] } } : {};
   const admin = isSimulatorAdmin(actor);
   const mine = admin ? {} : { owner_id: actor.id };
   const today = new Date(new Date().setHours(0, 0, 0, 0));
@@ -86,7 +88,7 @@ export async function simulatorOverview(filter: OverviewFilter, actor: Simulator
     SimulatorSessionModel.countDocuments({ ...mine, ...where, status: { $in: LIVE_STATUSES } }),
     SimulatorDeviceModel.countDocuments({ archived: false }),
     SimulatorApplicationModel.countDocuments({ enabled: true, ...(filter.environment ? { environment: filter.environment } : {}), ...(filter.application_key ? { key: filter.application_key } : {}) }),
-    forAdmin(async () => SimulatorAccountModel.countDocuments({ status: 'ACTIVE', ...where })),
+    forAdmin(async () => SimulatorAccountModel.countDocuments({ status: 'ACTIVE', ...where, ...sharedToo })),
     SimulatorRecordingModel.countDocuments({ ...mine, ...where, created_at: { $gte: today } }),
     SimulatorEventModel.countDocuments({ ...signIns, result: 'OK' }),
     SimulatorEventModel.countDocuments({ ...signIns, result: 'FAILED' }),

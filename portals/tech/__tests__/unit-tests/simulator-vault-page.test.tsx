@@ -50,6 +50,8 @@ describe('the account list', () => {
     const value = (field: string, row = account()) => buildAccountColumns((key) => key).find((column) => column.field === field)?.valueGetter?.(row);
     expect(value('status', account({ expired: true }))).toBe('simulatorAdmin.vault.state.expired');
     expect(value('rotation_status')).toBe('simulatorAdmin.vault.rotation.dueSoon');
+    expect(value('application_key')).toBe('mweb');
+    expect(value('application_key', account({ application_key: 'ALL' }))).toBe('simulatorAdmin.vault.allApplications');
     expect(value('auth_type')).toBe('simulatorAdmin.vault.auth.email');
     expect(value('owner_name', account({ owner_name: '' }))).toBe('—');
     expect(value('expires_at')).toBe('—');
@@ -114,13 +116,14 @@ describe('the account drawer', () => {
   it('shows who may use it and how its sign-ins went', async () => {
     holds('simulator.credentials.view_metadata');
     ops.q.TechSimulatorAdminRoles = { data: { publicRoles: [{ key: 'HOST', name: 'Host' }] } };
-    ops.tableRows = [account({ ai_allowed: true, rotate_every_days: 0, last_failure_code: 'BAD_PASSWORD' })];
+    ops.tableRows = [account({ application_key: 'ALL', ai_allowed: true, rotate_every_days: 0, last_failure_code: 'BAD_PASSWORD' })];
     renderWithProviders(<VaultPage />);
     const drawer = within(await open());
     expect(drawer.getByText('Host')).toBeInTheDocument();
     // A role with no name here reads as its key.
     expect(drawer.getByText('TESTS_MANAGER')).toBeInTheDocument();
     expect(drawer.getByText('By hand, Recording')).toBeInTheDocument();
+    expect(drawer.getByText('All applications')).toBeInTheDocument();
     expect(drawer.getByText('BAD_PASSWORD')).toBeInTheDocument();
     expect(drawer.getByText('Yes')).toBeInTheDocument();
     expect(drawer.getByText('No schedule')).toBeInTheDocument();

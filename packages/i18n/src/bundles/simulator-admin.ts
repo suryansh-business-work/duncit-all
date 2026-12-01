@@ -108,6 +108,7 @@ export const SIMULATOR_ADMIN_BUNDLE: NestedCatalogue = {
       purposeHint: 'What the account is for, such as Demo host.',
       method: 'Sign-in method',
       methodHint: 'It cannot be changed later.',
+      allApplications: 'All applications',
       applicationHint: 'It cannot be changed later.',
       applicationRequired: 'Pick an application.',
       identifier: 'Signs in as',

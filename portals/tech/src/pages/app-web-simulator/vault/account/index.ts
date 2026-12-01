@@ -1,4 +1,5 @@
 export { default as AccountFormBody } from './account.form';
+export { homesOf } from './homes';
 export {
   BLANK_ACCOUNT,
   accountSchema,

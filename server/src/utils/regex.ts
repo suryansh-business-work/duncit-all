@@ -40,6 +40,8 @@ const BLANK_RULE = /_{3,}|\bX{4,}\b/;
  * `PLACEHOLDER` (keep the two in step). Unanchored; linear.
  */
 export const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANGLES, BLANK_RULE].map(({ source }) => source).join('|'));
+/** Every one of them in a text. Global, so for matchAll only. */
+export const PLACEHOLDERS_IN_TEXT = new RegExp(PLACEHOLDER, 'g');
 
 /** Punctuation that ends a sentence rather than an address: "see https://x.in/a." */
 export const TRAILING_PUNCTUATION = /[.,!?;:)\]}]{1,10}$/;

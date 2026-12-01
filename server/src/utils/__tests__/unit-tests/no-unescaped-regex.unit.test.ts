@@ -23,10 +23,15 @@ const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '__tests__']);
  *  - guard/patterns.ts: `sequence()` is not exported and is only called at
  *    module load with literal word lists and literal gaps.
  *  - portMap/nginx.parse.ts: TOKEN_KINDS is a literal array of String.raw tokens.
+ *  - utils/regex.ts: PLACEHOLDER joins four regex literals of that file that
+ *    nothing else can change (as one literal it is past the regex-complexity
+ *    limit), and PLACEHOLDERS_IN_TEXT is the same pattern with the g flag.
  */
 const CONSTANT_PATTERNS = new Set([
   "microservices/mcp/guard/patterns.ts -> return new RegExp(body, 'i');",
   "modules/platform/portMap/nginx.parse.ts -> const TOKEN = new RegExp(TOKEN_KINDS.join('|'), 'g');",
+  "utils/regex.ts -> export const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANGLES, BLANK_RULE].map(({ source }) => source).join('|'));",
+  "utils/regex.ts -> export const PLACEHOLDERS_IN_TEXT = new RegExp(PLACEHOLDER, 'g');",
 ]);
 
 /**

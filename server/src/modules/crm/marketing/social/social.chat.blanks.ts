@@ -1,5 +1,5 @@
 import { GraphQLError } from 'graphql';
-import { PLACEHOLDER } from '@utils/regex';
+import { PLACEHOLDERS_IN_TEXT } from '@utils/regex';
 
 /**
  * What an AI draft leaves for a person to fill in, such as `[event date]`. A
@@ -8,7 +8,7 @@ import { PLACEHOLDER } from '@utils/regex';
  */
 
 /** Every blank in a text, as it is written, each once, in order. */
-export const blanksIn = (text: string): string[] => [...new Set([...text.matchAll(new RegExp(PLACEHOLDER, 'g'))].map(([blank]) => blank))];
+export const blanksIn = (text: string): string[] => [...new Set([...text.matchAll(PLACEHOLDERS_IN_TEXT)].map(([blank]) => blank))];
 
 /** Refuse a text with something left to fill in. `allowed` is the sender saying it is meant. */
 export function assertFilled(text: string | null | undefined, allowed: boolean | null | undefined): void {

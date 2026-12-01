@@ -122,7 +122,7 @@ const press = (id: string) => act(async () => fireEvent.press(screen.getByTestId
 const settle = (doc: unknown, input: Record<string, unknown>) =>
   waitFor(() => expect(lastInput(doc)).toMatchObject(input), { timeout: 3000 });
 
-beforeEach(() => {
+const setUp = () => {
   jest.clearAllMocks();
   accounts = [SALES];
   answers = new Map<unknown, Handler>([
@@ -171,7 +171,22 @@ beforeEach(() => {
     if (!answer) throw new Error('unexpected operation');
     return answer(vars);
   });
-});
+};
+
+/**
+ * The first draw of the whole screen also loads everything it is made of, which takes most of a
+ * busy machine's time under coverage. It is drawn once before the tests, so none of their waits
+ * pays for it.
+ */
+beforeAll(async () => {
+  setUp();
+  renderWithTheme(<WhatsAppGeneratorScreen />);
+  await screen.findByText('Ravi Kumar', {}, { timeout: 45_000 });
+  screen.unmount();
+  useWaExtraction.getState().stop();
+}, 60_000);
+
+beforeEach(setUp);
 
 afterEach(() => {
   useWaExtraction.getState().stop();

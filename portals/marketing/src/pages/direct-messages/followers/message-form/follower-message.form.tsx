@@ -59,7 +59,6 @@ export default function FollowerMessageForm({ follower, busy, serverError, onSub
           multiline
           minRows={4}
           fullWidth
-          autoFocus
         />
         {serverError && (
           <Alert severity="error" data-testid="follower-message-error">

@@ -247,6 +247,7 @@ above holds for everything you can import.
 | `MONTH_KEY` | `/^\d{4}-(?:0[1-9]\|1[0-2])$/` | `isMonthKey` | a calendar month — `2026-11` (HR › Payroll, Employee › Calendar) |
 | `PLAY_ORGANIZATION_ID` | `/^[A-Z][A-Za-z0-9]{5,19}$/` | `isPlayOrganizationId` | a managed Google Play Organization ID — `LC0123abcd` (Tech › Mobile Applications › Duncit CRM › Distribution) |
 | `APPLE_ORGANIZATION_ID` | `/^[A-Za-z0-9]{4,20}$/` | `isAppleOrganizationId` | an Apple Business Organization ID; refuses a bundle ID (dots) and an Issuer ID (dashes) |
+| `PLACEHOLDER` | `[…]`, `{…}`, `<…>`, `___`, `XXXX` anywhere in a text | `hasPlaceholder` | something left to fill in a message — `[event date]`, `{name}`, `____`; never a footnote like `[1]`. Unanchored: the one pattern that looks inside free text (Marketing › Direct Messages) |
 | `HOSTNAME_LABEL` | `/^(?!-)[a-z\d-]{1,63}(?<!-)$/i` | `isHostname` | one DNS label; `isHostname` checks a whole name — `ns1.example.com`, two labels at least, 253 chars max |
 
 `EMAIL` and `UPI_ID` are bounded on both sides deliberately — the domain labels exclude `.`

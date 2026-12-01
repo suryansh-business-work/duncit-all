@@ -471,6 +471,22 @@ export const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
 /** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
 export const isAppleOrganizationId = (v) => APPLE_ORGANIZATION_ID.test(v);
 
+const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
+const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
+const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;
+const BLANK_RULE = /_{3,}|\bX{4,}\b/;
+
+/**
+ * Something left in a message for a person to fill in: `[event date]`,
+ * `{name}`, `<link>`, `____` or `XXXX`. A footnote such as `[1]` is not one.
+ * Unanchored on purpose: it finds one anywhere in the text. Every run is one
+ * bounded class — linear.
+ */
+export const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANGLES, BLANK_RULE].map(({ source }) => source).join('|'));
+
+/** Whether a message still has something to fill in. */
+export const hasPlaceholder = (v) => PLACEHOLDER.test(v);
+
 /**
  * A fully-qualified hostname such as `ns1.example.com`: at least two labels,
  * each a {@link HOSTNAME_LABEL}, 253 characters at most. A trailing dot (the

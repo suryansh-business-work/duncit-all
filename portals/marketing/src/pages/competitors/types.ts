@@ -1,5 +1,10 @@
 /** Marketing › Competitors, as the API names it. A null figure is "not measured", never 0. */
 
+import type { CompetitorReadWay, CompetitorSourceStatus } from '@duncit/gql-types';
+
+export type SourceStatus = CompetitorSourceStatus;
+export type ReadWay = CompetitorReadWay;
+
 export const SOURCE_KINDS = [
   'INSTAGRAM',
   'YOUTUBE',
@@ -23,12 +28,6 @@ export type Dimension = (typeof DIMENSIONS)[number];
 
 export const COMPETITOR_STATUSES = ['ACTIVE', 'PAUSED', 'ARCHIVED'] as const;
 export type CompetitorStatus = (typeof COMPETITOR_STATUSES)[number];
-
-export const SOURCE_STATUSES = ['NEW', 'OK', 'PARTIAL', 'UNREADABLE', 'FAILED'] as const;
-export type SourceStatus = (typeof SOURCE_STATUSES)[number];
-
-export const READ_WAYS = ['OFFICIAL_API', 'CONNECTED_ACCOUNT', 'PUBLIC_PAGE', 'WEB_SEARCH', 'WHATSAPP'] as const;
-export type ReadWay = (typeof READ_WAYS)[number];
 
 export const ITEM_KINDS = ['POST', 'VIDEO', 'PAGE', 'MESSAGE', 'RESULT'] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];

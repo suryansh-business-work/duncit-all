@@ -21,6 +21,9 @@ import * as types from '../../src/pages/competitors/types';
 
 /** What every Competitors page shares: the words, the addresses, the numbers and the small parts. */
 
+const SOURCE_STATUSES: types.SourceStatus[] = ['NEW', 'OK', 'PARTIAL', 'UNREADABLE', 'FAILED'];
+const READ_WAYS: types.ReadWay[] = ['OFFICIAL_API', 'CONNECTED_ACCOUNT', 'PUBLIC_PAGE', 'WEB_SEARCH', 'WHATSAPP'];
+
 const { t } = createTranslator({ locale: 'en-IN', fallback: allFallbackEntries() });
 
 describe('the words', () => {
@@ -29,8 +32,8 @@ describe('the words', () => {
     DIMENSION_LABEL: types.DIMENSIONS,
     DIMENSION_HELP: types.DIMENSIONS,
     STATUS_LABEL: types.COMPETITOR_STATUSES,
-    SOURCE_STATUS_LABEL: types.SOURCE_STATUSES,
-    READ_LABEL: types.READ_WAYS,
+    SOURCE_STATUS_LABEL: SOURCE_STATUSES,
+    READ_LABEL: READ_WAYS,
     ITEM_LABEL: types.ITEM_KINDS,
     AREA_LABEL: types.AREAS,
     LEVEL_LABEL: types.LEVELS,
@@ -52,7 +55,7 @@ describe('the words', () => {
 
   it('has a colour for every status it draws as a chip', () => {
     expect(Object.keys(copy.STATUS_COLORS)).toEqual([...types.COMPETITOR_STATUSES]);
-    expect(Object.keys(copy.SOURCE_STATUS_COLORS)).toEqual([...types.SOURCE_STATUSES]);
+    expect(Object.keys(copy.SOURCE_STATUS_COLORS)).toEqual([...SOURCE_STATUSES]);
     expect(Object.keys(copy.SUGGESTION_COLORS)).toEqual([...types.SUGGESTION_STATUSES]);
     expect(Object.keys(copy.CANDIDATE_COLORS)).toEqual([...types.CANDIDATE_STATUSES]);
     expect(Object.keys(copy.IMPACT_COLORS)).toEqual([...types.LEVELS]);

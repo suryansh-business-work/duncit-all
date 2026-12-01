@@ -5,6 +5,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import type { IntelMessageAttachment } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/app-settings';
+import { useChatBubble } from '@duncit/shell';
 import MessageAttachments from './MessageAttachments';
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
 /** The person's question, right-aligned; editable in place, which answers again from there. */
 export default function UserMessage({ content, edited, attachments = [], onEdit }: Readonly<Props>) {
   const { t } = useTranslation();
+  const bubble = useChatBubble();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(content);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -33,7 +35,7 @@ export default function UserMessage({ content, edited, attachments = [], onEdit 
 
   return (
     <Stack sx={{ alignItems: 'flex-end', '&:hover .intel-msg-actions': { opacity: 1 } }}>
-      <Paper sx={{ px: 2, py: 1.25, maxWidth: { xs: '92%', md: '75%' }, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 3, borderTopRightRadius: 6 }}>
+      <Paper sx={(theme) => ({ px: 2, py: 1.25, maxWidth: { xs: '92%', md: '75%' }, ...bubble(theme), borderRadius: 3, borderTopRightRadius: 6 })}>
         {editing ? (
           <InputBase
             multiline

@@ -835,6 +835,19 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         skipped: 'Not checked: an earlier check failed',
       },
     },
+    // How one's own messages look in a console's chats: Direct Messages, Duncit Intel.
+    chatTheme: {
+      settings: 'Chat settings',
+      title: 'Chat theme',
+      saved: 'Chat theme saved for all your chats.',
+      soft: 'Soft',
+      grey: 'Grey',
+      blue: 'Blue',
+      green: 'Green',
+      purple: 'Purple',
+      amber: 'Amber',
+      brand: 'Duncit red',
+    },
     nav: {
       appInsights: 'App Insights',
       appInsightsDashboard: 'Store Dashboard',
@@ -1144,6 +1157,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       dmFacebook: 'Facebook DMs',
       dmX: 'X DMs',
       dmComments: 'Comments',
+      dmAutomation: 'DM Automation',
       // Marketing › Analytics, the pages built on the window aggregates.
       analyticsOverview: 'Overview',
       analyticsSocial: 'Social',

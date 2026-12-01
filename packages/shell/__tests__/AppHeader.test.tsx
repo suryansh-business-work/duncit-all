@@ -55,6 +55,11 @@ describe('AppHeader', () => {
     expect(screen.getByTestId('LightModeIcon')).toBeInTheDocument();
   });
 
+  it('draws the portal’s own buttons beside its own', () => {
+    renderHeader('light', { actions: <button type="button">bell</button> });
+    expect(screen.getByRole('button', { name: 'bell' })).toBeInTheDocument();
+  });
+
   it('calls onOpenMobileNav from the hamburger', async () => {
     const u = userEvent.setup();
     const onOpenMobileNav = vi.fn();

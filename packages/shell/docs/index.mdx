@@ -516,6 +516,7 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `breadcrumbLabelMap` | `Record<string, string>` | no | `undefined` | Route-segment → label overrides. |
 | `emailValidation` | `boolean` | no | `true` | A Validate button beside every email address (every grid's email column, and any `EmailValidateButton`). The partner app turns it off: the server runs checks for staff consoles only. |
 | `detailedChangeLogs` | `boolean` | no | `false` | Every grid's **Change logs** drawer also shows the account's email and roles, the surface, the IP address and the browser. The Finance console turns it on. |
+| `headerActions` | `ReactNode` | no | `undefined` | The portal's own buttons in the header, before the platform's; `PortalAppShell` takes it too. The Marketing console puts its notification bell here. |
 | `sidebarHeader` | `ReactNode` | no | `undefined` | Rendered under the sidebar branding, above the menu; hidden on the icon rail. The Partner console puts its studio switcher here. |
 | `children` | `ReactNode` | yes | — | The routed page. |
 
@@ -900,6 +901,22 @@ staff chat's state is: the shell renders in all seventeen consoles and each is i
 localStorage would mean "per portal you happen to have open". The position is stored as a fraction
 of the available travel, not a pixel offset, so a tab placed on a 4K monitor is still reachable on a
 laptop.
+
+## Chat theme
+
+How a person's own messages look in a console's chats. One choice per person, kept on the server
+(`chatTheme` / `saveChatTheme`), so Marketing's Direct Messages and Duncit Intel show the same one.
+What each looks like is `@duncit/theme`'s `chatBubbleColors`.
+
+| Export | What it does |
+| --- | --- |
+| `useChatTheme()` | `{ theme, pick }`: the caller's theme, and a pick that shows at once and steps back with a toast when it could not be saved. |
+| `ChatThemeButton` | The settings icon with the menu of themes; give it `theme` and `onPick`. |
+| `ChatThemeContext` | Wrap the messages in it: `<ChatThemeContext value={theme}>`. |
+| `useChatBubble()` | In a bubble: `const bubble = useChatBubble()`, then `sx={(theme) => ({ ...bubble(theme) })}`. |
+
+The copy is `shell.chatTheme.*`.
+
 ## Background tasks in the header
 
 Work that outlives a page runs on the server as a **background job**, and the header shows it. Each

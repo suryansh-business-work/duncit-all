@@ -1,6 +1,6 @@
 import { Alert, Chip, Paper, Stack, TextField, ThemeProvider } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { contrastRatio, createDuncitTheme, mix, textOn, tokens } from '@duncit/theme';
+import { CHAT_THEMES, chatBubbleColors, contrastRatio, createDuncitTheme, mix, textOn, tokens, type ChatTheme } from '@duncit/theme';
 import { defineDemo, defineDemos } from '../types';
 
 /** Exactly the four accent values a portal hands the factory. */
@@ -12,7 +12,33 @@ interface ThemeMock {
   accent_active: string;
 }
 
+/** One's own message in a console's chat, in a theme the person picked. */
+interface ChatThemeMock {
+  mode: 'light' | 'dark';
+  theme: ChatTheme;
+  text: string;
+}
+
 export default defineDemos('theme', [
+  defineDemo<ChatThemeMock>({
+    id: 'chat-themes',
+    title: 'Chat themes',
+    note: "Change theme to 'BLUE', 'GREEN', 'PURPLE', 'AMBER', 'GREY' or 'BRAND', and mode to 'dark'. The fill and the ink come from the console's own palette, so each one stays easy to read in both modes.",
+    mock: { mode: 'dark', theme: 'SOFT', text: 'Two spots left for Sunday. Shall I hold one?' },
+    render: (mock) => (
+      <ThemeProvider theme={createDuncitTheme(mock.mode)}>
+        <Paper sx={{ p: 2.5, borderRadius: 2 }}>
+          <Stack spacing={1} sx={{ alignItems: 'flex-end' }}>
+            <Paper sx={(theme) => ({ px: 1.5, py: 1, borderRadius: 2, maxWidth: '80%', ...chatBubbleColors(theme, mock.theme) })}>{mock.text}</Paper>
+          </Stack>
+        </Paper>
+      </ThemeProvider>
+    ),
+    compute: (mock) => ({
+      'Every theme': CHAT_THEMES,
+      'This bubble': chatBubbleColors(createDuncitTheme(mock.mode), mock.theme),
+    }),
+  }),
   defineDemo<ThemeMock>({
     id: 'accent',
     title: 'One theme factory, every portal',

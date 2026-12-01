@@ -1,10 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, within } from '@testing-library/react';
+import { useTheme } from '@mui/material/styles';
 import type { IntelMessage } from '@duncit/gql-types';
+import { ChatThemeContext, useChatBubble, type ChatTheme } from '@duncit/shell';
 import Composer from '../../src/pages/chat/composer/Composer';
 import AssistantMessage from '../../src/pages/chat/messages/AssistantMessage';
 import Citations from '../../src/pages/chat/messages/Citations';
 import ToolChips from '../../src/pages/chat/messages/ToolChips';
+import MessageList from '../../src/pages/chat/messages/MessageList';
 import UserMessage from '../../src/pages/chat/messages/UserMessage';
 import { bootstrap, renderWithProviders } from '../testkit';
 
@@ -125,6 +128,46 @@ describe('UserMessage', () => {
     expect(onEdit).not.toHaveBeenCalled();
     rerender(<UserMessage content="q" edited={false} />);
     expect(screen.queryByRole('button', { name: 'intel.chat.editMessage' })).not.toBeInTheDocument();
+  });
+});
+
+describe('a question’s bubble', () => {
+  const THEMES: readonly ChatTheme[] = ['SOFT', 'GREY', 'BLUE', 'GREEN', 'PURPLE', 'AMBER', 'BRAND'];
+
+  /** The fill and ink the chat's theme gives, for the bubbles that should wear it. */
+  function Swatch() {
+    const { bgcolor, color } = useChatBubble()(useTheme());
+    return <div data-testid="swatch" style={{ backgroundColor: bgcolor, color }} />;
+  }
+  const look = (element: Element | null) => {
+    if (!element) throw new Error('No bubble.');
+    const { backgroundColor, color } = getComputedStyle(element);
+    return { backgroundColor, color };
+  };
+  const bubbleOf = (words: string) => look(screen.getByText(words).closest('.MuiPaper-root'));
+  const draw = (theme: ChatTheme, pendingText: string | null = null) =>
+    renderWithProviders(
+      <ChatThemeContext value={theme}>
+        <MessageList messages={[message({ id: 'u1', role: 'USER', content: 'Pods?' }), message({ id: 'a1', content: 'They grew.' })]} live={{}} pendingText={pendingText} busy={false} onEdit={vi.fn()} onRegenerate={vi.fn()} />
+        <Swatch />
+      </ChatThemeContext>
+    );
+
+  it.each(THEMES.map((theme) => [theme]))('wears %s, sent or still going out, and the answer does not', (theme) => {
+    draw(theme, 'And clubs?');
+    const expected = look(screen.getByTestId('swatch'));
+    expect(bubbleOf('Pods?')).toEqual(expected);
+    expect(bubbleOf('And clubs?')).toEqual(expected);
+    expect(screen.getByText('They grew.').closest('.MuiPaper-root')).toBeNull();
+  });
+
+  it('keeps its ink in the box while it is edited', () => {
+    draw('BRAND');
+    fireEvent.click(screen.getByRole('button', { name: 'intel.chat.editMessage' }));
+    const box = screen.getByRole('textbox', { name: 'intel.chat.editMessage' });
+    const expected = look(screen.getByTestId('swatch'));
+    expect(look(box.closest('.MuiPaper-root'))).toEqual(expected);
+    expect(getComputedStyle(box).color).toBe(expected.color);
   });
 });
 

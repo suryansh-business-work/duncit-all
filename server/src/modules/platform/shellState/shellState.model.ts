@@ -19,6 +19,15 @@ import mongoose, { Schema, type Document } from 'mongoose';
 export const DOCK_EDGES = ['LEFT', 'RIGHT'] as const;
 export type DockEdge = (typeof DOCK_EDGES)[number];
 
+/**
+ * How a person's own messages look in a console's chats (Direct Messages,
+ * Duncit Intel). A name only: `@duncit/theme`'s chat-theme.ts says what each
+ * looks like (keep the two in step).
+ */
+export const CHAT_THEMES = ['SOFT', 'GREY', 'BLUE', 'GREEN', 'PURPLE', 'AMBER', 'BRAND'] as const;
+export type ChatTheme = (typeof CHAT_THEMES)[number];
+export const DEFAULT_CHAT_THEME: ChatTheme = 'SOFT';
+
 export interface IShellState extends Document {
   user_id: string;
   agent_edge: DockEdge;
@@ -47,6 +56,8 @@ export interface IShellState extends Document {
    * per-browser flag cannot give them.
    */
   sidebar_collapsed: boolean;
+  /** The person's chat theme, in every console that has a chat. */
+  chat_theme: ChatTheme;
   created_at: Date;
   updated_at: Date;
 }
@@ -62,6 +73,7 @@ const shellStateSchema = new Schema<IShellState>(
     clock_seconds: { type: Boolean, default: false },
     minimised: { type: [String], default: [] },
     sidebar_collapsed: { type: Boolean, default: false },
+    chat_theme: { type: String, enum: CHAT_THEMES, default: DEFAULT_CHAT_THEME },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

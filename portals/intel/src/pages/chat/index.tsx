@@ -4,6 +4,7 @@ import { Alert, Box, Button, Container, Skeleton, Stack, Typography } from '@mui
 import AddCommentOutlinedIcon from '@mui/icons-material/AddCommentOutlined';
 import { useTranslation } from '@duncit/app-settings';
 import { notifyError } from '@duncit/dialogs';
+import { ChatThemeButton, ChatThemeContext, useChatTheme } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
 import { useBootstrap } from '../../components/IntelBootstrap';
 import Composer from './composer/Composer';
@@ -24,6 +25,7 @@ export default function ChatPage() {
   const chat = useChatThread(conversationId);
   const { settings, change } = useComposerSettings(chat.conversation, boot);
   const [draft, setDraft] = useState('');
+  const { theme, pick } = useChatTheme();
   const busy = chat.sending || chat.streaming;
 
   const send = (input: Parameters<typeof chat.send>[0]) =>
@@ -33,16 +35,19 @@ export default function ChatPage() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: { xs: 'calc(100dvh - 120px)', md: 'calc(100dvh - 140px)' } }}>
-      {conversationId && (
-        <Stack direction="row" sx={{ alignItems: 'center', gap: 1, pb: 1, borderBottom: 1, borderColor: 'divider' }}>
-          <Typography component="h1" variant="h6" noWrap sx={{ flex: 1, fontWeight: 700 }}>
-            {chat.conversation?.title ?? <Skeleton width={200} />}
-          </Typography>
-          <Button size="small" startIcon={<AddCommentOutlinedIcon />} onClick={() => navigate('/')}>
-            {t('intel.chat.newChat')}
-          </Button>
-        </Stack>
-      )}
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'flex-end', gap: 1, pb: 1, ...(conversationId ? { borderBottom: 1, borderColor: 'divider' } : {}) }}>
+        {conversationId && (
+          <>
+            <Typography component="h1" variant="h6" noWrap sx={{ flex: 1, fontWeight: 700 }}>
+              {chat.conversation?.title ?? <Skeleton width={200} />}
+            </Typography>
+            <Button size="small" startIcon={<AddCommentOutlinedIcon />} onClick={() => navigate('/')}>
+              {t('intel.chat.newChat')}
+            </Button>
+          </>
+        )}
+        <ChatThemeButton theme={theme} onPick={pick} />
+      </Stack>
       <Container maxWidth="md" disableGutters sx={{ flex: 1, overflowY: 'auto', px: { xs: 0, sm: 1 } }}>
         {chat.error && (
           <Alert severity="error" sx={{ mt: 2 }} action={<Button color="inherit" size="small" onClick={chat.refetch}>{t('intel.common.retry')}</Button>}>
@@ -52,14 +57,16 @@ export default function ChatPage() {
         {empty && <StartScreen environment={settings.environment} onPrompt={setDraft} />}
         {chat.loading && <Stack spacing={2} sx={{ py: 3 }}>{[0, 1, 2].map((i) => <Skeleton key={i} variant="rounded" height={64} />)}</Stack>}
         {!empty && !chat.loading && (
-          <MessageList
-            messages={chat.messages}
-            live={chat.live}
-            pendingText={chat.pendingText}
-            busy={busy}
-            onEdit={(id, text) => send({ message: text, edit_message_id: id })}
-            onRegenerate={() => send({ regenerate: true })}
-          />
+          <ChatThemeContext value={theme}>
+            <MessageList
+              messages={chat.messages}
+              live={chat.live}
+              pendingText={chat.pendingText}
+              busy={busy}
+              onEdit={(id, text) => send({ message: text, edit_message_id: id })}
+              onRegenerate={() => send({ regenerate: true })}
+            />
+          </ChatThemeContext>
         )}
       </Container>
       <Box sx={{ position: 'sticky', bottom: 0, pt: 1, pb: { xs: 1, md: 2 }, bgcolor: 'background.default' }}>

@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Routes } from 'react-router';
-import { ColorModeProvider, OPENAI_MODEL_OPTIONS, type ModelView } from '@duncit/shell';
+import { CHAT_THEME, ColorModeProvider, OPENAI_MODEL_OPTIONS, type ChatTheme, type ModelView } from '@duncit/shell';
 import type { IntelBootstrap, OpenAiModelKind } from '@duncit/gql-types';
 
 interface Options {
@@ -55,6 +55,13 @@ export const modelOptions = (kind: OpenAiModelKind, default_model: string, optio
   request: { query: OPENAI_MODEL_OPTIONS, variables: { kind } },
   result: { data: { openAiModelOptions: { __typename: 'OpenAiModelOptions', kind, default_model, options } } },
   maxUsageCount: 10,
+});
+
+/** How the signed-in person likes their own messages, as the server keeps it. */
+export const chatTheme = (theme: ChatTheme = 'SOFT') => ({
+  request: { query: CHAT_THEME },
+  result: { data: { chatTheme: theme } },
+  maxUsageCount: 5,
 });
 
 /** A bootstrap for an admin by default; pass overrides for other people. */

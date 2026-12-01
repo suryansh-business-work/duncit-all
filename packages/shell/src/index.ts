@@ -160,6 +160,7 @@ export { fallbackT, SHELL_FALLBACK, SHELL_FALLBACK_FLAT, type Translate } from '
 // always supplied — a portal importing @duncit/app-settings directly would have
 // to repeat that argument at every call site.
 export { useTranslation } from './i18n/useTranslation';
+export { CHAT_THEME, ChatThemeButton, ChatThemeContext, SAVE_CHAT_THEME, useChatBubble, useChatTheme, type ChatTheme } from './chat-theme';
 // Re-exported so a detail page can name the tab after what it is showing (a
 // ticket's subject, a user's name) without reaching past the shell. The shell
 // already titles every routed page from the breadcrumb; this is the override.

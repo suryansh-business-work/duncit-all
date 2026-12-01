@@ -78,8 +78,10 @@ import { MARKETING_CAMPAIGNS_BUNDLE } from './bundles/marketing-campaigns';
 import { MARKETING_CAMPAIGNS_APP_BUNDLE } from './bundles/marketing-campaigns-app';
 import { MARKETING_CAMPAIGNS_SOCIAL_BUNDLE } from './bundles/marketing-campaigns-social';
 import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
+import { MARKETING_ALERTS_BUNDLE } from './bundles/marketing-alerts';
 import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
 import { MARKETING_PLANNER_BUNDLE } from './bundles/marketing-planner';
+import { MARKETING_REPLY_OPTIONS_BUNDLE } from './bundles/marketing-reply-options';
 import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
@@ -169,6 +171,8 @@ export {
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   MARKETING_CHATS_BUNDLE,
   MARKETING_PLANNER_BUNDLE,
+  MARKETING_REPLY_OPTIONS_BUNDLE,
+  MARKETING_ALERTS_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
@@ -349,6 +353,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingSocialGuide: MARKETING_SOCIAL_GUIDE_BUNDLE,
   marketingChats: MARKETING_CHATS_BUNDLE,
   marketingPlanner: MARKETING_PLANNER_BUNDLE,
+  marketingReplyOptions: MARKETING_REPLY_OPTIONS_BUNDLE,
+  marketingAlerts: MARKETING_ALERTS_BUNDLE,
   socialChats: SOCIAL_CHATS_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,

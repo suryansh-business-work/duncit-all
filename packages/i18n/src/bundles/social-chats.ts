@@ -37,6 +37,7 @@ export const SOCIAL_CHATS_BUNDLE: NestedCatalogue = {
     matchPhone: 'Phone',
     matchEmail: 'Email',
     matchMarketingLead: 'Marketing lead',
+    matchMapped: 'Mapped to this lead',
     fromThem: 'From {name}',
     fromUs: 'From us',
     sentBy: 'Sent by {name}',

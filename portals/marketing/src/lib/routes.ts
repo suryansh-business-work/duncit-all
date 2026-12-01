@@ -12,6 +12,8 @@ export const APPROVALS_PATH = '/approvals';
 /** Every network's direct messages; one network's chat and the comments live under it. */
 export const DM_PATH = '/dms';
 export const COMMENTS_PATH = `${DM_PATH}/comments`;
+/** How the AI answers chats by itself, and what is kept tidy. */
+export const DM_AUTOMATION_PATH = `${DM_PATH}/automation`;
 
 /** A network's chat page, opened on one chat when it names one. */
 export function dmPath(platform: SocialPlatform, chatId?: string): string {

@@ -1,5 +1,5 @@
 import type { AppNavItem } from '@duncit/shell';
-import { APPROVALS_PATH, COMMENTS_PATH, DM_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
+import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
 import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel } from '../pages/campaigns/channels';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 
@@ -38,6 +38,7 @@ const directMessages = (networks: readonly AppNavItem[]): AppNavItem =>
     leaf('shell.nav.dmAll', DM_PATH, 'hub'),
     ...networks,
     leaf('shell.nav.dmComments', COMMENTS_PATH, 'forum'),
+    leaf('shell.nav.dmAutomation', DM_AUTOMATION_PATH, 'ai'),
   ]);
 
 const DIRECT_MESSAGES = directMessages(DM_LEAVES.map(({ item }) => item));

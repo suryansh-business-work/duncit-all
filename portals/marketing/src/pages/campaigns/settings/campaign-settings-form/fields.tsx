@@ -1,8 +1,8 @@
 import { Controller, type Control } from 'react-hook-form';
 import { Grid } from '@mui/material';
-import { TimePicker } from '@mui/x-date-pickers/TimePicker';
 import { RhfSwitch, RhfTextField } from '@duncit/forms';
-import { dateToTimeOfDay, timeOfDayToDate, useTranslation } from '@duncit/app-settings';
+import { useTranslation } from '@duncit/app-settings';
+import TimeOfDayField from '../../../../forms/TimeOfDayField';
 import DevicesField from '../../wizard/audience/DevicesField';
 import { numberCopy } from '../settings-copy';
 import { LIMITS, type CampaignSettingsValues, type NumberSetting, type SettingsSection } from './campaign-settings.types';
@@ -25,23 +25,10 @@ function NumberField({ control, disabled, name }: Readonly<FieldsProps & { name:
   );
 }
 
-/** A time of day, kept as HH:mm whatever the admin's clock shows. */
-function TimeField({ control, disabled, name, label }: Readonly<FieldsProps & { name: 'quiet_from' | 'quiet_to'; label: string }>) {
+function TimeField(props: Readonly<FieldsProps & { name: 'quiet_from' | 'quiet_to'; label: string }>) {
   return (
     <Grid size={HALF}>
-      <Controller
-        control={control}
-        name={name}
-        render={({ field, fieldState }) => (
-          <TimePicker
-            label={label}
-            disabled={disabled}
-            value={timeOfDayToDate(field.value, '00:00')}
-            onChange={(time) => field.onChange(dateToTimeOfDay(time, ''))}
-            slotProps={{ textField: { fullWidth: true, required: true, error: Boolean(fieldState.error), helperText: fieldState.error?.message ?? ' ' } }}
-          />
-        )}
-      />
+      <TimeOfDayField {...props} />
     </Grid>
   );
 }

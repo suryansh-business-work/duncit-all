@@ -45,14 +45,20 @@ function PlatformIcons({ used }: Readonly<{ used: readonly string[] }>) {
           ? t('ui.platforms.used', { vars: { platform: name } })
           : t('ui.platforms.notUsed', { vars: { platform: name } });
         return (
-          <MaterialCommunityIcons
+          // The label sits on the wrapper: an icon draws nothing until its font is loaded.
+          <XStack
             key={platform.key}
-            name={platform.icon}
-            size={18}
-            color={isUsed ? theme.color?.val : theme.borderColor?.val}
-            accessibilityLabel={label}
+            accessible
+            role="img"
+            aria-label={label}
             testID={`matched-platform-${platform.key}-${usage}`}
-          />
+          >
+            <MaterialCommunityIcons
+              name={platform.icon}
+              size={18}
+              color={isUsed ? theme.color?.val : theme.borderColor?.val}
+            />
+          </XStack>
         );
       })}
     </XStack>

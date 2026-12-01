@@ -80,6 +80,8 @@ const scheduledPostSchema = new Schema(
     campaign_id: { type: String, default: '', index: true },
     /** Instagram usernames invited as collaborators (Instagram only, at most 3). */
     collaborators: { type: [String], default: [] },
+    /** What the team files the post under on the calendar; absent on a post stored before labels. */
+    labels: { type: [String], default: [] },
     /** FEED, REEL or STORY; absent on posts written before post types, which are feed posts. */
     post_type: { type: String, enum: SOCIAL_POST_TYPES },
     /** Per-network captions in place of `text`; absent when every network gets the same text. */

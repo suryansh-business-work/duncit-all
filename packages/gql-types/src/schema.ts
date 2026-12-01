@@ -22644,6 +22644,10 @@ export type Mutation = {
   checkInEventTicket: EventTicket;
   /** Read the store's public page for the application and keep the answer: YES is proof that it is public, NO is not proof that it is private. Tech/Super admin only. */
   checkMobileVisibility: MobileDistribution;
+  /** Have the AI judge a post that is not saved yet; nothing is kept. */
+  checkSocialDraftQuality: SocialPostQuality;
+  /** Have the AI judge up to 10 posts on the calendar's quality parameters and keep the result. One that cannot be checked says why. */
+  checkSocialPostsQuality: Array<SocialQualityCheckResult>;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -23181,6 +23185,8 @@ export type Mutation = {
   deleteSlotTemplate: Scalars['Boolean']['output'];
   /** Delete a rule. The replies it already made stay in Activity. */
   deleteSocialAutoReplyRule: Scalars['Boolean']['output'];
+  /** Delete up to 100 posts. Without from_networks they go from Duncit only and a post already out stays on its network. With it (managers only) each is first taken down from its networks, which cannot be undone; a post a network refuses to delete stays, with the reason. */
+  deleteSocialCalendarPosts: SocialBulkResult;
   deleteSocialIdea: Scalars['Boolean']['output'];
   /** Delete a message we sent, on a network whose API allows it (X: the account's own copy). Refused with NOT_SUPPORTED elsewhere. */
   deleteSocialMessage: SocialConversationThread;
@@ -23586,6 +23592,8 @@ export type Mutation = {
    */
   joinSlackChannel: SlackChannel;
   judgePodChallengeCompetitor: PodChallenge;
+  /** Add labels to up to 100 posts and take others off. */
+  labelSocialPosts: SocialBulkResult;
   /** Start a saved campaign now, or at the time given. */
   launchCampaign: Campaign;
   /**
@@ -23701,6 +23709,8 @@ export type Mutation = {
    * column, is refused (CONFLICT) so the board reloads.
    */
   moveManualCase: ManualTestCard;
+  /** Take up to 100 waiting posts back: drafts again, with no date and their approval closed. */
+  moveSocialPostsToDrafts: SocialBulkResult;
   /** Mutes a chat you can open. Muting again replaces the length. */
   muteChat: ChatMuteState;
   /** Buyer: the seller's tax invoice (PDF) for one of their own pod-shop orders, once its shipment is booked. */
@@ -24205,6 +24215,8 @@ export type Mutation = {
   rescanUploadedFile: UploadedFile;
   /** Move the caller's own meeting to a new open slot (one-time; keeps contact details, resets staff scheduling). */
   rescheduleMyMeeting: OnboardingMeeting;
+  /** Move up to 100 drafts or waiting posts to one time, or each by shift_minutes (back when negative). Only a manager moves a post already cleared to go out. */
+  rescheduleSocialPosts: SocialBulkResult;
   /** Loyalty: send a member whichever of the offer's messages has not reached them. */
   resendCommissionOfferMessages: Scalars['Boolean']['output'];
   /** Restore a code prompt's shipped default body. */
@@ -24472,6 +24484,8 @@ export type Mutation = {
    * unrelated preferences.
    */
   saveShellWorkspaceState: ShellWorkspaceState;
+  /** A manager saves the calendar's settings; only the parts given change. */
+  saveSocialCalendarSettings: SocialCalendarSettings;
   /** Save a campaign of posts on one network, and publish it now, schedule it or keep it as a draft. A marketing editor's posts wait for approval. */
   saveSocialCampaign: Campaign;
   /** Save part of your chat setup. Anything omitted is left as it was. */
@@ -26519,6 +26533,16 @@ export type MutationCheckMobileVisibilityArgs = {
 };
 
 
+export type MutationCheckSocialDraftQualityArgs = {
+  input: SocialQualityDraftInput;
+};
+
+
+export type MutationCheckSocialPostsQualityArgs = {
+  posts: Array<SocialCalendarRefInput>;
+};
+
+
 export type MutationClaimStressRunArgs = {
   input: ClaimStressRunInput;
 };
@@ -27974,6 +27998,12 @@ export type MutationDeleteSocialAutoReplyRuleArgs = {
 };
 
 
+export type MutationDeleteSocialCalendarPostsArgs = {
+  from_networks?: InputMaybe<Scalars['Boolean']['input']>;
+  posts: Array<SocialCalendarRefInput>;
+};
+
+
 export type MutationDeleteSocialIdeaArgs = {
   id: Scalars['ID']['input'];
 };
@@ -28889,6 +28919,13 @@ export type MutationJudgePodChallengeCompetitorArgs = {
 };
 
 
+export type MutationLabelSocialPostsArgs = {
+  add?: InputMaybe<Array<Scalars['String']['input']>>;
+  ids: Array<Scalars['ID']['input']>;
+  remove?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
 export type MutationLaunchCampaignArgs = {
   channel: CampaignChannel;
   id: Scalars['ID']['input'];
@@ -29061,6 +29098,11 @@ export type MutationMoveManualCaseArgs = {
   column_id: Scalars['ID']['input'];
   expected_updated_at?: InputMaybe<Scalars['String']['input']>;
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationMoveSocialPostsToDraftsArgs = {
+  ids: Array<Scalars['ID']['input']>;
 };
 
 
@@ -29983,6 +30025,13 @@ export type MutationRescheduleMyMeetingArgs = {
 };
 
 
+export type MutationRescheduleSocialPostsArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  scheduled_at?: InputMaybe<Scalars['String']['input']>;
+  shift_minutes?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type MutationResendCommissionOfferMessagesArgs = {
   member_id: Scalars['ID']['input'];
 };
@@ -30554,6 +30603,11 @@ export type MutationSaveReelStudioLayoutArgs = {
 
 export type MutationSaveShellWorkspaceStateArgs = {
   input: ShellWorkspaceStateInput;
+};
+
+
+export type MutationSaveSocialCalendarSettingsArgs = {
+  input: SocialCalendarSettingsInput;
 };
 
 
@@ -43802,6 +43856,8 @@ export type Query = {
   socialAutoReplyRulesTable: SocialAutoReplyRuleTablePage;
   /** Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network. */
   socialCalendar: Array<SocialCalendarItem>;
+  /** The calendar's settings: quality parameters, posting times, labels, hashtag groups and weekly goals. */
+  socialCalendarSettings: SocialCalendarSettings;
   /** Everything known of a campaign of posts: its totals, each post, each day, each link and each account, and for every missing figure why. */
   socialCampaignInsights: SocialCampaignInsights;
   /** Each social network: whether posts can go out on it, how many accounts are connected, which of its own figures can be read, and what to put right. */
@@ -43830,13 +43886,19 @@ export type Query = {
   socialInboxSummary: SocialInboxSummary;
   /** Every comment from every connected account, newest first; view pins a summary card's slice. */
   socialInboxTable: SocialCommentTablePage;
+  /** The next posting times nothing is waiting for, soonest first; at most 20. With platforms, the times and posts of those networks. */
+  socialNextFreeTimes: Array<Scalars['String']['output']>;
   /** What a grant found, held for 30 minutes for the person who started it to pick from. Nothing is created until completeSocialConnection. */
   socialPendingConnection: SocialPendingConnection;
   socialPost: SocialPostDetail;
+  /** The last quality check of one post, whole; null when it never had one. */
+  socialPostQuality?: Maybe<SocialPostQuality>;
   /** The pictures and videos of up to 20 Facebook or Instagram posts, read live from the network so expired CDN links are replaced. A post that cannot be read comes back with its error_code; the others still answer. refresh skips the few-minute cache. */
   socialPostsMedia: Array<SocialPublishedMedia>;
   socialPostsTable: SocialPostTablePage;
   socialProviders: Array<SocialProviderStatus>;
+  /** How good the posts dated in [from, to) are, from the checks already made; with platform, only that network's. */
+  socialQualityReport: SocialQualityReport;
   /** The one redirect (callback) URL every network's app must list — shown on the settings page. */
   socialRedirectUri: Scalars['String']['output'];
   socialReplyCapabilities: Array<SocialReplyCapability>;
@@ -43857,12 +43919,16 @@ export type Query = {
    * verified. A hint, not the gate — signup still refuses a taken identity.
    */
   socialSignupStatus: SocialSignupStatus;
+  /** The hours of the week posts did best at over the last 90 days, for one network or all. */
+  socialSuggestedTimes: Array<SocialSuggestedTime>;
   /** The latest Meta webhook deliveries, newest first (at most 50). */
   socialWebhookDeliveries: Array<SocialWebhookDelivery>;
   /** Every Meta app's webhook registration at Meta, beside the URL and fields we expect. */
   socialWebhookSetup: Array<SocialWebhookAppStatus>;
   /** The URL Meta delivers webhooks to, for the app's Webhooks setup. */
   socialWebhookUrl: Scalars['String']['output'];
+  /** This week against each network's goal; empty without goals. */
+  socialWeeklyGoals: Array<SocialGoalProgress>;
   /** Every card, including the switched-off ones. Admin only. */
   somethingForYouItems: Array<SomethingForYouItem>;
   /** Tech > SSL: every certificate certbot holds on this VPS (SUPER_ADMIN / TECH_MANAGER). */
@@ -48900,6 +48966,12 @@ export type QuerySocialInboxTableArgs = {
 };
 
 
+export type QuerySocialNextFreeTimesArgs = {
+  count?: InputMaybe<Scalars['Int']['input']>;
+  platforms?: InputMaybe<Array<SocialPlatform>>;
+};
+
+
 export type QuerySocialPendingConnectionArgs = {
   id: Scalars['ID']['input'];
 };
@@ -48907,6 +48979,12 @@ export type QuerySocialPendingConnectionArgs = {
 
 export type QuerySocialPostArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QuerySocialPostQualityArgs = {
+  id: Scalars['ID']['input'];
+  kind: SocialCalendarKind;
 };
 
 
@@ -48918,6 +48996,13 @@ export type QuerySocialPostsMediaArgs = {
 
 export type QuerySocialPostsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySocialQualityReportArgs = {
+  from: Scalars['String']['input'];
+  platform?: InputMaybe<SocialPlatform>;
+  to: Scalars['String']['input'];
 };
 
 
@@ -48939,6 +49024,11 @@ export type QuerySocialSetupGuideArgs = {
 
 export type QuerySocialSignupStatusArgs = {
   input: SocialSignupStatusInput;
+};
+
+
+export type QuerySocialSuggestedTimesArgs = {
+  platform?: InputMaybe<SocialPlatform>;
 };
 
 
@@ -53567,6 +53657,23 @@ export type SocialAutoReplyRuleTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type SocialBulkItemResult = {
+  __typename?: 'SocialBulkItemResult';
+  id: Scalars['ID']['output'];
+  kind: SocialCalendarKind;
+  /** Why this post was left as it was; null when it was not. */
+  message?: Maybe<Scalars['String']['output']>;
+  ok: Scalars['Boolean']['output'];
+};
+
+/** What became of every post of a bulk change. */
+export type SocialBulkResult = {
+  __typename?: 'SocialBulkResult';
+  done: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  results: Array<SocialBulkItemResult>;
+};
+
 export type SocialCalendarItem = {
   __typename?: 'SocialCalendarItem';
   account_names: Array<Scalars['String']['output']>;
@@ -53575,10 +53682,14 @@ export type SocialCalendarItem = {
   engagement?: Maybe<Scalars['Int']['output']>;
   id: Scalars['ID']['output'];
   kind: SocialCalendarKind;
+  /** What the team files it under; empty for a post read back from a network. */
+  labels: Array<Scalars['String']['output']>;
   media_count: Scalars['Int']['output'];
   media_url?: Maybe<Scalars['String']['output']>;
   permalink?: Maybe<Scalars['String']['output']>;
   platforms: Array<SocialPlatform>;
+  /** Its last quality check; null when it never had one. */
+  quality?: Maybe<SocialQualityMark>;
   status: SocialPublishStatus;
   text: Scalars['String']['output'];
 };
@@ -53587,6 +53698,53 @@ export type SocialCalendarItem = {
 export type SocialCalendarKind =
   | 'PLANNED'
   | 'PUBLISHED';
+
+/** One entry of the calendar, named. */
+export type SocialCalendarRef = {
+  __typename?: 'SocialCalendarRef';
+  id: Scalars['ID']['output'];
+  kind: SocialCalendarKind;
+};
+
+export type SocialCalendarRefInput = {
+  /** The post's id on the calendar. */
+  id: Scalars['ID']['input'];
+  /** PLANNED for a post written in Duncit, PUBLISHED for one read back from a network. */
+  kind: SocialCalendarKind;
+};
+
+/** Marketing › Social Calendar › Settings. */
+export type SocialCalendarSettings = {
+  __typename?: 'SocialCalendarSettings';
+  hashtag_groups: Array<SocialHashtagGroup>;
+  labels: Array<Scalars['String']['output']>;
+  posting_times: Array<SocialPostingTime>;
+  /** Whether a post is checked by itself each time it is saved. */
+  quality_auto_check: Scalars['Boolean']['output'];
+  /** A post scored below this is shown as needing work, 0 to 100. */
+  quality_min_score: Scalars['Int']['output'];
+  /** Parameters Duncit offers ready-made. */
+  quality_parameter_library: Array<Scalars['String']['output']>;
+  /** What every post is judged by, one sentence each. */
+  quality_parameters: Array<Scalars['String']['output']>;
+  weekly_goals: Array<SocialWeeklyGoal>;
+};
+
+/** Only the parts given change. */
+export type SocialCalendarSettingsInput = {
+  hashtag_groups?: InputMaybe<Array<SocialHashtagGroupInput>>;
+  /** Labels offered for posts. */
+  labels?: InputMaybe<Array<Scalars['String']['input']>>;
+  posting_times?: InputMaybe<Array<SocialPostingTimeInput>>;
+  /** Check a post by itself each time it is saved. Every check is an AI call. */
+  quality_auto_check?: InputMaybe<Scalars['Boolean']['input']>;
+  /** A post scored below this is shown as needing work. */
+  quality_min_score?: InputMaybe<Scalars['Int']['input']>;
+  /** What every post is judged by, one sentence each. */
+  quality_parameters?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** One goal per network; a network without one has no goal. */
+  weekly_goals?: InputMaybe<Array<SocialWeeklyGoalInput>>;
+};
 
 export type SocialCampaignAccount = {
   __typename?: 'SocialCampaignAccount';
@@ -54176,6 +54334,32 @@ export type SocialConversationThread = {
   missing_permission?: Maybe<Scalars['String']['output']>;
 };
 
+/** This week against a network's goal. */
+export type SocialGoalProgress = {
+  __typename?: 'SocialGoalProgress';
+  goal: Scalars['Int']['output'];
+  /** Waiting in Duncit for this week. */
+  planned: Scalars['Int']['output'];
+  platform: SocialPlatform;
+  /** Out on the network this week, however they were posted. */
+  published: Scalars['Int']['output'];
+};
+
+/** Hashtags kept under a name, to put into a post at once. */
+export type SocialHashtagGroup = {
+  __typename?: 'SocialHashtagGroup';
+  /** Without the # sign. */
+  hashtags: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+};
+
+export type SocialHashtagGroupInput = {
+  /** With or without the # sign. */
+  hashtags: Array<Scalars['String']['input']>;
+  /** The group's own name. */
+  name: Scalars['String']['input'];
+};
+
 export type SocialIdea = {
   __typename?: 'SocialIdea';
   brief?: Maybe<Scalars['String']['output']>;
@@ -54713,6 +54897,20 @@ export type SocialPostMediaInput = {
   width?: InputMaybe<Scalars['Int']['input']>;
 };
 
+/** What the AI made of a post, on the quality parameters kept in the calendar's settings. */
+export type SocialPostQuality = {
+  __typename?: 'SocialPostQuality';
+  checked_at: Scalars['String']['output'];
+  /** The post's text rewritten with the fixes; empty when it needs no change. */
+  improved_text: Scalars['String']['output'];
+  parameters: Array<SocialQualityParameterScore>;
+  /** 0 to 100: the average of the parameters' scores. */
+  score: Scalars['Int']['output'];
+  /** The post, or the parameters, changed since it was checked. */
+  stale: Scalars['Boolean']['output'];
+  summary: Scalars['String']['output'];
+};
+
 export type SocialPostTablePage = {
   __typename?: 'SocialPostTablePage';
   page: Scalars['Int']['output'];
@@ -54726,6 +54924,26 @@ export type SocialPostType =
   | 'FEED'
   | 'REEL'
   | 'STORY';
+
+/** A time of the week posts go out at, in the admin's time zone. */
+export type SocialPostingTime = {
+  __typename?: 'SocialPostingTime';
+  /** Null: every network. */
+  platform?: Maybe<SocialPlatform>;
+  /** HH:mm. */
+  time: Scalars['String']['output'];
+  /** Monday 1 to Sunday 7. */
+  weekday: Scalars['Int']['output'];
+};
+
+export type SocialPostingTimeInput = {
+  /** Left out: every network. */
+  platform?: InputMaybe<SocialPlatform>;
+  /** HH:mm, 24 hours. */
+  time: Scalars['String']['input'];
+  /** Monday 1 to Sunday 7, in the admin's time zone. */
+  weekday: Scalars['Int']['input'];
+};
 
 /** A public business or creator profile read through Instagram Business Discovery, analysed by the content and engagement rules. */
 export type SocialProfileIntelligence = {
@@ -54840,6 +55058,90 @@ export type SocialPublishedMediaSource =
   | 'META_API'
   | 'STORED';
 
+export type SocialQualityCheckResult = {
+  __typename?: 'SocialQualityCheckResult';
+  id: Scalars['ID']['output'];
+  kind: SocialCalendarKind;
+  /** Why it could not be checked. */
+  message?: Maybe<Scalars['String']['output']>;
+  /** Null when it could not be checked. */
+  quality?: Maybe<SocialPostQuality>;
+};
+
+/** A post as it stands in the composer, not saved yet. */
+export type SocialQualityDraftInput = {
+  /** A network's own caption in place of the text there. */
+  captions?: InputMaybe<Array<SocialPostCaptionInput>>;
+  first_comment?: InputMaybe<Scalars['String']['input']>;
+  media?: InputMaybe<Array<SocialPostMediaInput>>;
+  /** Where it is meant to go; empty when that is not decided. */
+  platforms: Array<SocialPlatform>;
+  post_type?: InputMaybe<SocialPostType>;
+  text: Scalars['String']['input'];
+};
+
+/** A post's last quality check, as a mark beside it. */
+export type SocialQualityMark = {
+  __typename?: 'SocialQualityMark';
+  checked_at: Scalars['String']['output'];
+  /** 0 to 100, from the scores of the quality parameters. */
+  score: Scalars['Int']['output'];
+  /** The post, or the parameters it is judged by, changed since. */
+  stale: Scalars['Boolean']['output'];
+};
+
+export type SocialQualityParameterAverage = {
+  __typename?: 'SocialQualityParameterAverage';
+  /** 0 to 10, across the posts it was judged on. */
+  average_score: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  posts: Scalars['Int']['output'];
+};
+
+export type SocialQualityParameterScore = {
+  __typename?: 'SocialQualityParameterScore';
+  /** One concrete change; empty when there is nothing to change. */
+  fix: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+  /** 0 to 10. */
+  score: Scalars['Int']['output'];
+};
+
+export type SocialQualityPlatformAverage = {
+  __typename?: 'SocialQualityPlatformAverage';
+  /** 0 to 100. */
+  average_score: Scalars['Int']['output'];
+  platform: SocialPlatform;
+  posts: Scalars['Int']['output'];
+};
+
+/** How good the posts of a range are, from the checks already made. */
+export type SocialQualityReport = {
+  __typename?: 'SocialQualityReport';
+  /** 0 to 100; null while nothing is checked. */
+  average_score?: Maybe<Scalars['Int']['output']>;
+  /** Checked posts under min_score. */
+  below_min: Scalars['Int']['output'];
+  /** Up to five posts at or over min_score, the highest first. */
+  best: Array<SocialCalendarItem>;
+  /** Posts with a check. */
+  checked: Scalars['Int']['output'];
+  /** The score a post should reach, from the calendar's settings. */
+  min_score: Scalars['Int']['output'];
+  /** Where each parameter stands, the weakest first. */
+  parameters: Array<SocialQualityParameterAverage>;
+  platforms: Array<SocialQualityPlatformAverage>;
+  /** Every post in the range. */
+  posts: Scalars['Int']['output'];
+  /** Checked posts that changed since. */
+  stale: Scalars['Int']['output'];
+  /** Posts never checked, or changed since they were. */
+  to_check: Array<SocialCalendarRef>;
+  /** Up to five posts under min_score, the lowest first. */
+  weakest: Array<SocialCalendarItem>;
+};
+
 /** APPROVALS is every post waiting for a decision, soonest scheduled first. */
 export type SocialQueueView =
   | 'APPROVALS'
@@ -54886,6 +55188,8 @@ export type SocialScheduledPost = {
   first_comment: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   idea_id?: Maybe<Scalars['String']['output']>;
+  /** What the team files the post under on the calendar. */
+  labels: Array<Scalars['String']['output']>;
   /** Every piece of media in order; two or more make a carousel. */
   media: Array<SocialPostMedia>;
   media_type?: Maybe<SocialMediaType>;
@@ -54897,6 +55201,8 @@ export type SocialScheduledPost = {
   pod_id?: Maybe<Scalars['String']['output']>;
   post_type: SocialPostType;
   published_at?: Maybe<Scalars['String']['output']>;
+  /** Its last quality check; null when it never had one. */
+  quality?: Maybe<SocialQualityMark>;
   /** The Reel Studio project the posted reel was cut in; empty for any other post. */
   reel_project_id?: Maybe<Scalars['String']['output']>;
   /** Why the reviewer sent it back; shown to the author on the draft. */
@@ -54920,6 +55226,8 @@ export type SocialScheduledPostInput = {
   first_comment?: InputMaybe<Scalars['String']['input']>;
   /** The idea this post was written from; it is marked USED. */
   idea_id?: InputMaybe<Scalars['ID']['input']>;
+  /** What the team files it under, at most 10. An edit that leaves them out keeps the ones it had. */
+  labels?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Every piece of media in order; when given it replaces media_url/media_type. */
   media?: InputMaybe<Array<SocialPostMediaInput>>;
   media_type?: InputMaybe<SocialMediaType>;
@@ -55074,6 +55382,18 @@ export type SocialSignupStatusInput = {
   provider: SocialAuthProvider;
 };
 
+/** An hour of the week past posts did best at. */
+export type SocialSuggestedTime = {
+  __typename?: 'SocialSuggestedTime';
+  /** Likes, comments and shares per post. */
+  average_engagement: Scalars['Float']['output'];
+  posts: Scalars['Int']['output'];
+  /** HH:mm. */
+  time: Scalars['String']['output'];
+  /** Monday 1 to Sunday 7, in the admin's time zone. */
+  weekday: Scalars['Int']['output'];
+};
+
 export type SocialTargetStatus =
   | 'FAILED'
   | 'PENDING'
@@ -55158,6 +55478,19 @@ export type SocialWebhookOutcome = {
   stored: Scalars['Int']['output'];
   /** For an account nobody has connected. */
   unknown_account: Scalars['Int']['output'];
+};
+
+export type SocialWeeklyGoal = {
+  __typename?: 'SocialWeeklyGoal';
+  platform: SocialPlatform;
+  /** Posts a week. */
+  posts: Scalars['Int']['output'];
+};
+
+export type SocialWeeklyGoalInput = {
+  platform: SocialPlatform;
+  /** Posts a week. */
+  posts: Scalars['Int']['input'];
 };
 
 /** Meta's messaging window: OPEN within 24 h of the person's last message, HUMAN_AGENT (a person's reply only) up to 7 days, CLOSED after that or before they ever wrote. */

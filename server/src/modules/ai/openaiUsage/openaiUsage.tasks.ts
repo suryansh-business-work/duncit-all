@@ -232,6 +232,13 @@ export const OPENAI_TASKS = {
     description: 'Generates post ideas from a brief and the best recent posts.',
     when_off: MARKETING_ERROR,
   },
+  'marketing.social_post_quality': {
+    label: 'Social post quality',
+    kind: 'VISION',
+    module: 'Marketing',
+    description: 'Scores a planned or published post on the quality parameters kept in Social Calendar settings, and rewrites its text.',
+    when_off: 'Posts are still written, scheduled and sent; checking one says AI is unavailable and the last score stays.',
+  },
   'marketing.ig_lead_plan': {
     label: 'Instagram lead search plan',
     module: 'Marketing',

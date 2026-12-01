@@ -1,5 +1,6 @@
 import type { AuthUser, GraphQLContext } from '@context';
 import { hasRole, requireRole } from '@middleware/rbac';
+import { socialCalendarResolvers } from './social.calendar.resolver';
 import { PUBLISH_ROLES } from './social.publish.roles';
 import { socialPublishService, type ScheduledPostInput, type SocialQueueView } from './social.publish.service';
 import { socialIdeasService, type SocialIdeasInput } from './social.ideas';
@@ -19,6 +20,7 @@ type PlatformArgs = { platform?: SocialPlatform | null };
 
 export const socialPublishResolvers = {
   Query: {
+    ...socialCalendarResolvers.Query,
     socialScheduledPosts: (_p: unknown, args: { view: SocialQueueView } & PlatformArgs, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);
       return socialPublishService.list(args.view, args.platform);
@@ -37,6 +39,7 @@ export const socialPublishResolvers = {
     },
   },
   Mutation: {
+    ...socialCalendarResolvers.Mutation,
     createScheduledSocialPost: (_p: unknown, args: { input: ScheduledPostInput }, ctx: Ctx) => {
       const user = requireRole(ctx, EDITOR_ROLES);
       return socialPublishService.create(asSubmitted(user, args.input), user.id);

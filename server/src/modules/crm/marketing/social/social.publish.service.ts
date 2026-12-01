@@ -10,9 +10,12 @@ import type { PublishContent, PublishMedia, SocialMediaType, SocialPlatform, Soc
 import { trackedInput } from '../campaigns/social/social.links';
 import { MarketingSocialCampaignModel } from '../campaigns/social/socialCampaign.model';
 import { cancelRun, startRun, userActor } from '../runs/marketingRun.service';
+import { checkedLabels } from './social.calendar.settings';
 import { normalizeCollaborators } from './social.collaborators';
 import { mediaReachProblems } from './social.media.check';
 import { contentOptions, pubOptions, storedOptions, type PostOptionsInput } from './social.publish.options';
+import { autoCheckInBackground, forgetQuality, qualityMarks, type QualityMark } from './social.quality';
+import { plannedContent, publishedContent, type PlannedPostFacts } from './social.quality.content';
 
 /**
  * The composer's side of publishing: create, edit, delete, retry, and the
@@ -48,6 +51,8 @@ export interface ScheduledPostInput extends PostOptionsInput {
   collaborators?: string[] | null;
   /** With SCHEDULE or NOW, parks the post as PENDING_APPROVAL and opens an approval run. */
   needs_approval?: boolean | null;
+  /** What the team files it under; an edit that leaves them out keeps the ones it had. */
+  labels?: string[] | null;
 }
 
 type PostDoc = InstanceType<typeof SocialScheduledPostModel>;
@@ -167,7 +172,14 @@ async function campaignsOf(docs: readonly { campaign_id?: string | null }[]): Pr
   return new Map(campaigns.map(({ campaign_id, channel, name }) => [campaign_id, { id: campaign_id, channel, name }]));
 }
 
-const pub = (o: any, names: Map<string, string>, campaigns: Map<string, PostCampaign>) => ({
+/** What a list needs beside its posts, each read once for all of them. */
+interface PostExtras {
+  names: Map<string, string>;
+  campaigns: Map<string, PostCampaign>;
+  marks: Map<string, QualityMark>;
+}
+
+const pub = (o: any, { names, campaigns, marks }: PostExtras) => ({
   id: String(o._id),
   text: o.text ?? '',
   media: (o.media ?? []).map((m: PublishMedia) => ({ url: m.url, type: m.type, width: m.width ?? null, height: m.height ?? null, duration_s: m.duration_s ?? null })),
@@ -182,6 +194,8 @@ const pub = (o: any, names: Map<string, string>, campaigns: Map<string, PostCamp
   campaign_id: o.campaign_id ?? '',
   campaign: campaigns.get(o.campaign_id) ?? null,
   collaborators: o.collaborators ?? [],
+  labels: o.labels ?? [],
+  quality: marks.get(String(o._id)) ?? null,
   ...pubOptions(o),
   needs_approval: !!o.needs_approval,
   review_note: o.review_note ?? '',
@@ -200,9 +214,16 @@ const pub = (o: any, names: Map<string, string>, campaigns: Map<string, PostCamp
   })),
 });
 
+/** The last quality check of each post written here. */
+const plannedMarks = (docs: readonly (PlannedPostFacts & { _id: unknown })[]) => qualityMarks('PLANNED', docs.map((doc) => ({ id: String(doc._id), content: plannedContent(doc) })));
+
 async function pubMany(docs: any[]) {
-  const [names, campaigns] = await Promise.all([accountNames(docs.flatMap((doc) => (doc.targets ?? []).map((t: any) => t.account_id))), campaignsOf(docs)]);
-  return docs.map((doc) => pub(doc, names, campaigns));
+  const [names, campaigns, marks] = await Promise.all([
+    accountNames(docs.flatMap((doc) => (doc.targets ?? []).map((t: any) => t.account_id))),
+    campaignsOf(docs),
+    plannedMarks(docs),
+  ]);
+  return docs.map((doc) => pub(doc, { names, campaigns, marks }));
 }
 
 async function loadPost(id: string) {
@@ -291,6 +312,7 @@ export const socialPublishService = {
       campaign_id,
       collaborators: collaboratorsFor(input, targets),
       ...storedOptions(input, targets.map((target) => target.platform)),
+      labels: checkedLabels(input.labels),
       needs_approval: !!input.needs_approval,
       review_note: '',
       created_by: userId,
@@ -298,6 +320,7 @@ export const socialPublishService = {
     });
     await markIdeaUsed(input.idea_id);
     await dispatch(doc, input, userId);
+    autoCheckInBackground(doc.id, userId);
     return (await pubMany([doc.toObject()]))[0];
   },
 
@@ -329,6 +352,7 @@ export const socialPublishService = {
       campaign_id,
       collaborators: collaboratorsFor(input, targets),
       ...storedOptions(input, targets.map((target) => target.platform)),
+      labels: input.labels ? checkedLabels(input.labels) : doc.labels,
       needs_approval: !!input.needs_approval,
       ...(input.mode === 'DRAFT' ? {} : { review_note: '' }),
       ...(waiting ? { approval_run_id: '' } : {}),
@@ -336,6 +360,7 @@ export const socialPublishService = {
     });
     await doc.save();
     await dispatch(doc, input, userId);
+    autoCheckInBackground(doc.id, userId);
     return (await pubMany([doc.toObject()]))[0];
   },
 
@@ -382,6 +407,7 @@ export const socialPublishService = {
     if (doc.status === 'PUBLISHING') badInput('This post is going out right now — wait for it to finish.');
     if (doc.status === 'PENDING_APPROVAL') await closeApproval(doc.approval_run_id, id);
     await doc.deleteOne();
+    await forgetQuality([{ kind: 'PLANNED', id }]);
     return true;
   },
 
@@ -421,7 +447,12 @@ export const socialPublishService = {
       SocialPostModel.find({ published_at: range, ...(platform ? { platform } : {}) }).sort({ published_at: 1 }).limit(CALENDAR_LIMIT).lean(),
     ]);
     const sentFromHere = new Set(planned.flatMap((post) => post.targets.map((t) => t.external_id).filter(Boolean)));
-    const names = await accountNames([...planned.flatMap((p) => p.targets.map((t) => t.account_id)), ...synced.map((p) => p.account_id)]);
+    const elsewhere = synced.filter((post) => !sentFromHere.has(post.external_id));
+    const [names, marks, elsewhereMarks] = await Promise.all([
+      accountNames([...planned.flatMap((p) => p.targets.map((t) => t.account_id)), ...synced.map((p) => p.account_id)]),
+      plannedMarks(planned),
+      qualityMarks('PUBLISHED', elsewhere.map((post) => ({ id: String(post._id), content: publishedContent(post) }))),
+    ]);
     const plannedItems = planned.map((post) => ({
       id: String(post._id),
       kind: 'PLANNED',
@@ -435,22 +466,24 @@ export const socialPublishService = {
       platforms: post.targets.map((t) => t.platform),
       account_names: post.targets.map((t) => names.get(t.account_id) ?? ''),
       engagement: null,
+      labels: post.labels ?? [],
+      quality: marks.get(String(post._id)) ?? null,
     }));
-    const syncedItems = synced
-      .filter((post) => !sentFromHere.has(post.external_id))
-      .map((post) => ({
-        id: String(post._id),
-        kind: 'PUBLISHED',
-        at: iso(post.published_at),
-        status: 'PUBLISHED',
-        text: post.text ?? '',
-        media_url: post.media_url ?? '',
-        media_count: post.media_url ? 1 : 0,
-        permalink: post.permalink ?? '',
-        platforms: [post.platform],
-        account_names: [names.get(post.account_id) ?? ''],
-        engagement: post.engagement ?? 0,
-      }));
+    const syncedItems = elsewhere.map((post) => ({
+      id: String(post._id),
+      kind: 'PUBLISHED',
+      at: iso(post.published_at),
+      status: 'PUBLISHED',
+      text: post.text ?? '',
+      media_url: post.media_url ?? '',
+      media_count: post.media_url ? 1 : 0,
+      permalink: post.permalink ?? '',
+      platforms: [post.platform],
+      account_names: [names.get(post.account_id) ?? ''],
+      engagement: post.engagement ?? 0,
+      labels: [],
+      quality: elsewhereMarks.get(String(post._id)) ?? null,
+    }));
     return [...plannedItems, ...syncedItems];
   },
 };

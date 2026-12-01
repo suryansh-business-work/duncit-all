@@ -32,6 +32,10 @@ A marketer copies the command Video Generation shows them, with a code that work
 npx --yes https://marketing.duncit.com/gpu-bridge/duncit-gpu-bridge-1.0.0.tgz start --code ABCDEFGHJK --server https://server.duncit.com
 ```
 
+On Windows the command starts with `npx.cmd`: PowerShell runs a bare `npx` as `npx.ps1` and refuses it
+("running scripts is disabled on this system") until its execution policy is changed. Video Generation
+shows the right one for the computer it is open on.
+
 After that, `start` alone carries on as the same computer. Needs Node.js 22.4 or newer.
 
 | Command | What it does |

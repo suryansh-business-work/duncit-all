@@ -96,10 +96,25 @@ describe('small words', () => {
 
   it('builds the command from where the portal and the API are, with a code only the first time', () => {
     expect(apiOrigin('https://server.duncit.com/graphql')).toBe('https://server.duncit.com');
-    expect(bridgeCommand('https://marketing.duncit.com', 'https://server.duncit.com/graphql', 'ABC')).toBe(
+    expect(bridgeCommand('https://marketing.duncit.com', 'https://server.duncit.com/graphql', 'ABC', 'Mozilla/5.0 (X11; Linux x86_64)')).toBe(
       `npx --yes https://marketing.duncit.com/gpu-bridge/duncit-gpu-bridge-${BRIDGE_VERSION}.tgz start --code ABC --server https://server.duncit.com`
     );
     expect(bridgeCommand('https://marketing.duncit.com', 'https://server.duncit.com/graphql')).not.toContain('--code');
+  });
+
+  it.each([
+    ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'npx.cmd'],
+    ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15', 'npx'],
+    ['Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36', 'npx'],
+  ])('starts with what the shells of %s can run: %s', (userAgent, npx) => {
+    const pairing = bridgeCommand('https://marketing.duncit.com', 'https://server.duncit.com/graphql', 'ABC', userAgent);
+    const again = bridgeCommand('https://marketing.duncit.com', 'https://server.duncit.com/graphql', '', userAgent);
+    expect([pairing.split(' ')[0], again.split(' ')[0]]).toEqual([npx, npx]);
+  });
+
+  it('reads the computer from the browser when it is not told', () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+    expect(bridgeCommand('https://marketing.duncit.com', 'https://server.duncit.com/graphql')).toMatch(/^npx.cmd --yes /);
   });
 
   it('names the version the bridge package really has', () => {

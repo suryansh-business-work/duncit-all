@@ -1898,6 +1898,10 @@ export type AnalyticsCompare =
 
 /** The subjects the Analytics console reports on. */
 export type AnalyticsEntity =
+  /** Ad requests: submitted, reviewed and live. */
+  | 'ADS'
+  /** AI usage limits: blocked requests, people near their limit and limit requests. */
+  | 'AI_LIMITS'
   | 'AI_USAGE'
   | 'API_PERFORMANCE'
   /** Both app stores side by side — new installs, uninstalls, crashes and ratings (Analytics > App Insights > Overview). */
@@ -1907,26 +1911,62 @@ export type AnalyticsEntity =
   /** App Store Connect's analytics for the iOS app (Analytics > App Insights > App Store). */
   | 'APP_INSIGHTS_IOS'
   | 'APP_RELEASES'
+  /** The Ask Duncit assistant: conversations, tool calls and refusals. Never any message text. */
+  | 'ASK_DUNCIT'
+  /** Background jobs, database backups and data clones. */
+  | 'BACKGROUND_JOBS'
+  /** Marketing campaigns on every channel. */
+  | 'CAMPAIGNS'
+  /** Pod challenges, their participants and the points ledger (Challenges console). */
+  | 'CHALLENGES'
   | 'CLUBS'
   | 'CLUB_ADMINS'
   | 'COMMUNICATIONS'
   /** Members' phone-book syncs and the invites sent from them — counts only (Marketing > Contacts). */
   | 'CONTACTS'
+  /** What Marketing makes: reels, banners, media and occasions. */
+  | 'CONTENT_STUDIO'
+  /** Every lead type in the CRM, their quality and where they came from. */
+  | 'CRM_LEADS'
+  /** Calls, messages and reminders the CRM team works through. */
+  | 'CRM_OUTREACH'
   | 'DATABASE'
   | 'E2E_TESTS'
   /** Every email validation any console ran, and how the addresses turned out (Admin > Email Validations). */
   | 'EMAIL_VALIDATIONS'
   | 'ENV_KEYS'
+  /** What Duncit spends: the ledger, pod expenses and employee claims. */
+  | 'EXPENSES'
   | 'FUNNEL'
+  /** Gig jobs posted and the freelancers interested in them. */
+  | 'GIG_JOBS'
   /** One Duncit website's traffic, read live from its GA4 property (Analytics > Google Analytics). */
   | 'GOOGLE_ANALYTICS'
   | 'HOSTS'
+  /** Headcount, joiners, leavers and leave, as counts. No pay or personal data. */
+  | 'HR'
+  /** Commission offers, smart incentives and physical gift cards (Loyalty). */
+  | 'INCENTIVES'
+  /** Duncit Intel: indexed documents, sync runs, chats and approvals. */
+  | 'INTEL'
+  /** Learnings videos: who watches them and how far they get. */
+  | 'LEARNINGS'
   | 'LEGAL'
   /** Every log the Logs console lists (logs.duncit.com). */
   | 'LOGS'
+  /** Manual test cases and regression reports. */
+  | 'MANUAL_TESTS'
   | 'MARKETING'
+  /** What people do through the Duncit MCP connectors. */
+  | 'MCP_USAGE'
+  /** Lead surveys, onboarding meetings and partner requests. */
+  | 'ONBOARDING'
   /** What OpenAI requests cost, in US dollars. */
   | 'OPENAI_COSTS'
+  /** Whether payments go through: attempts, failures, webhooks and refunds. */
+  | 'PAYMENT_HEALTH'
+  /** Money going out: withdrawals, payouts and Send Money. Payroll is not included. */
+  | 'PAYOUTS'
   /** The Duncit Pet Store (ecomm.duncit.com). */
   | 'PET_STORE'
   | 'PODS'
@@ -1936,12 +1976,30 @@ export type AnalyticsEntity =
   | 'REWARDS'
   | 'SERVER'
   | 'SHOP'
+  /** Sign-ins, one-time codes and console security checks, as counts. */
+  | 'SIGN_IN_SECURITY'
+  /** Connected social accounts: posts, direct messages, comments and followers. */
+  | 'SOCIAL'
   | 'SONARQUBE'
+  /** Speech Intelligence: transcription jobs and the audio they covered. */
+  | 'SPEECH'
+  /** Employee targets and how many are met. */
+  | 'STAFF_TARGETS'
   | 'STRESS_TESTS'
   | 'SUPPORT'
   | 'TEST_COVERAGE'
+  /** Account deletions, account health, appeals, blocks and verification. */
+  | 'TRUST_SAFETY'
+  /** Unit test runs recorded in the Tests console. */
+  | 'UNIT_TESTS'
+  /** Uploaded files: how many, how big, and where they are stored. */
+  | 'UPLOADS'
   | 'USERS'
   | 'VENUES'
+  /** What venues sell beyond slots: rentals, food, offers, event requests and venue kits. */
+  | 'VENUE_SERVICES'
+  /** Newsletter sign-ups, contact submissions and job applications from the websites. */
+  | 'WEBSITE_FORMS'
   /** What WhatsApp messages cost, in rupees. */
   | 'WHATSAPP_COSTS';
 

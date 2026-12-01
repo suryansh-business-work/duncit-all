@@ -598,4 +598,87 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "This number may write to {limit} people a day, and this is {n}. WhatsApp refuses the rest.",
   ],
   "marketing.campaigns.whatsapp.overview.perDayHint": ["Limit of the number ({tier})"],
+  // Analytics reads what each feature records today, and App Insights' words lost their broken characters.
+  "analytics.appInsights.daily.loading": ["Loadingâ€¦"],
+  "analytics.page.appInsights.note": [
+    "Numbers come from each storeâ€™s own reports, synced into Duncit daily: Google Play Consoleâ€™s bulk reports and App Store Connectâ€™s Analytics Reports. Stores publish a day or two late and count by their own calendar day. Only measures that mean the same thing are added together; active devices and lifetime ratings stay on each storeâ€™s tab. Store revenue is not synced.",
+  ],
+  "analytics.page.appInsightsAndroid.note": [
+    "From Google Play Consoleâ€™s statistics reports. Crashes and ANRs count only users who share diagnostics. Active devices are devices online in the last 30 days, read on the last day of the period.",
+  ],
+  "analytics.page.appInsightsIos.note": [
+    "From App Store Connectâ€™s Analytics Reports. Apple holds back small numbers for privacy and counts crashes only from users who share analytics. Active devices add up Appleâ€™s per-slice unique devices, so they can slightly overcount. The first reports appear one to two days after the key is connected.",
+  ],
+  "analytics.page.appReleases.subtitle": [
+    "How the native app is built and shipped: builds per platform and how they ended, what reached Google Play, and which app versions are writing errors.",
+  ],
+  "analytics.kpi.aiNewInstallsHint": [
+    "Google Play new users plus App Store first-time downloads: each storeâ€™s count of someone getting the app for the first time.",
+  ],
+  "analytics.kpi.aiAndroidShareHint": ["The share of this periodâ€™s new installs that came from Google Play."],
+  "analytics.kpi.aiPlayRatingHint": ["Googleâ€™s lifetime average rating, on the last day of the period."],
+  "analytics.kpi.aiPlayDailyRatingHint": ["The mean of Googleâ€™s daily average rating across the period."],
+  "analytics.kpi.aiIosActiveDevicesHint": [
+    "The average number of devices that opened the app each day. Approximate: Appleâ€™s per-slice unique devices added up.",
+  ],
+  "analytics.kpi.backoutRateHint": ["Backouts out of the bookings made in this period."],
+  "analytics.kpi.finDuncitRevenue": ["Duncit revenue"],
+  "analytics.kpi.finDuncitRevenueHint": [
+    "Duncit's share of the pods whose payouts Finance approved in this period: the platform fee, the commissions and any pool left unallocated.",
+  ],
+  "analytics.kpi.finGstHint": ["GST on payments made in this period, including payments refunded since."],
+  "analytics.kpi.finPayoutsReleasedHint": [
+    "Host, venue, club admin and brand payouts Finance approved in this period.",
+  ],
+  "analytics.kpi.rewGiftCardsSoldHint": ["Gift cards bought in this period."],
+  "analytics.kpi.rewGiftCardValueSoldHint": ["The face value of the gift cards bought in this period."],
+  "analytics.kpi.rewGiftCardRedeemedHint": ["Gift card value turned into Duncit Coins in this period."],
+  "analytics.kpi.rewGiftCardOutstandingHint": [
+    "The value of gift cards not yet redeemed and not yet expired, right now.",
+  ],
+  "analytics.kpi.venApprovalRateHint": ["Share of the venue answers given in the period that approved the request."],
+  "analytics.kpi.venRequestsExpiredHint": [
+    "Slot requests declined in the period because the slot started before the venue answered.",
+  ],
+  "analytics.kpi.venDecisionTimeHint": [
+    "Average time from a request to the venue's answer, for answers given in the period. A request starts when its pod was created or last resubmitted.",
+  ],
+  "analytics.kpi.comCrmOutreachHint": ["Emails and calls to leads made from the CRM in the period."],
+  "analytics.kpi.oaiCostUnpricedHint": [
+    "Answered requests on a model with no rate on the OpenAI dashboard, counted at zero — the spend above is short by these.",
+  ],
+  "analytics.kpi.appProductionReleases": ["Production releases"],
+  "analytics.kpi.appLatestVersionReleased": ["Latest version on Google Play"],
+  "analytics.kpi.appLatestVersionReleasedHint": [
+    "Builds of the latest version released to Google Play. Zero means the store does not have it yet.",
+  ],
+  "analytics.trend.aiPlayDailyRatingHint": ["Googleâ€™s daily average rating, averaged over each step."],
+  "analytics.trend.finPayoutsHint": [
+    "Duncit revenue and partner payouts approved in each step, and the withdrawals transferred to partners in it.",
+  ],
+  "analytics.trend.rewGiftCardsHint": ["Gift card value sold and redeemed in each step."],
+  "analytics.trend.venRequestsHint": ["Slot requests made, and the venue answers given, in each interval."],
+  "analytics.trend.legAcceptancesHint": [
+    "Policy acceptances recorded in each step, given while signing up or later from the account.",
+  ],
+  "analytics.breakdown.venRequestOutcomes": ["Venue answers"],
+  "analytics.breakdown.appReleasesByTrack": ["Releases by Google Play track"],
+  "analytics.slice.orderRto": ["Returned to us"],
+  "analytics.slice.finProduct": ["Shop orders"],
+  "analytics.slice.finDuncit": ["Duncit"],
+  "analytics.slice.rewAdminGrant": ["Added by Finance"],
+  "analytics.slice.rewAdminDeduct": ["Deducted by Finance"],
+  "analytics.slice.shopRto": ["Returned to sender"],
+  "analytics.slice.appTrackInternal": ["Internal testing"],
+  "analytics.slice.appTrackProduction": ["Production"],
+  "analytics.leaderboard.aiPlayVersionsHint": [
+    "Each version codeâ€™s active devices on the last day, with its installs, crashes and ANRs in this period.",
+  ],
+  "analytics.leaderboard.aiIosVersionsHint": [
+    "Each app versionâ€™s sessions, installations and crashes in this period.",
+  ],
+  "analytics.leaderboard.mostActiveMembersHint": [
+    "The ten members the app saw on the most days in this period, and how long ago each was last seen.",
+  ],
+  "analytics.leaderboard.appVersionReleased": ["Released to Google Play"],
 };

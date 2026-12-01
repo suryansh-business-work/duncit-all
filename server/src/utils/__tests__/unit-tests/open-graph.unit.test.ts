@@ -32,6 +32,24 @@ describe('parseOpenGraph', () => {
     });
   });
 
+  it.each([
+    ['meta tags that never close', '<meta '.repeat(50_000)],
+    ['title tags that never close', '<title'.repeat(50_000)],
+    ['tags that close at the very end', `${'<meta '.repeat(50_000)}>`],
+    ['titles with no end', '<title>a'.repeat(40_000)],
+  ])('goes through %s in one pass', (_what, html) => {
+    const started = performance.now();
+    expect(parseOpenGraph(html, page)).toEqual({ title: null, description: null, image: null, site_name: null });
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it('reads the first title that has words, whatever is on its tag, and the tag after an unclosed one', () => {
+    expect(parseOpenGraph('<title></title><TITLE data-x="1">Sunday run</TITLE><title>Other</title>', page).title).toBe('Sunday run');
+    expect(parseOpenGraph('<title>No end<b></b><title>Games &amp; more</title>', page).title).toBe('Games & more');
+    expect(parseOpenGraph('<meta name="a" <meta property="og:title" content="Inside"><meta property="og:title" content="After">', page).title).toBe('Inside');
+    expect(parseOpenGraph('<meta name="description" content="I <3 dogs">', page).description).toBe('I <3 dogs');
+  });
+
   it('keeps an apostrophe inside a double-quoted value', () => {
     const html = `<meta property="og:title" content="Duncit's Sunday run">`;
     expect(parseOpenGraph(html, page).title).toBe("Duncit's Sunday run");

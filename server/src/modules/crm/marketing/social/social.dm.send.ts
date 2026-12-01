@@ -42,8 +42,8 @@ export interface DmSender {
   parent_run_id?: string;
 }
 
-export function refuse(code: string, message: string): never {
-  throw new GraphQLError(message, { extensions: { code } });
+export function refuse(code: string, message: string, extensions: Record<string, unknown> = {}): never {
+  throw new GraphQLError(message, { extensions: { code, ...extensions } });
 }
 
 /** Why a reply may not go, in the words the Inbox shows. */

@@ -206,6 +206,12 @@ export const sendNewMessageErrorMock = (input: NewMessageInput, message: string)
   ...rejection(message),
 });
 
+/** Refused because the person never wrote, with their own page to write to by hand. */
+export const sendNewMessageStrangerMock = (input: NewMessageInput, message: string, profileUrl: unknown): MockedResponse => ({
+  request: { query: SEND_NEW_SOCIAL_MESSAGE, variables: { input } },
+  result: { errors: [new GraphQLError(message, { extensions: { code: 'NO_CONVERSATION', profile_url: profileUrl } })] },
+});
+
 /** The call went through but brought no thread back. */
 export const sendNewMessageNoDataMock = (input: NewMessageInput): MockedResponse => ({
   request: { query: SEND_NEW_SOCIAL_MESSAGE, variables: { input } },

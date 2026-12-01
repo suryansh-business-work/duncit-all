@@ -16,6 +16,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // The Workflows console got its screens.
   "shell.portal.workflows.promoText": ["The home of Duncit’s workflows. Its first screens are on the way."],
   "shell.portal.workflows.tagline": ["Duncit workflows, in one place."],
+  // New message finds an Instagram person by username, in the Inbox or not.
+  "marketing.inbox.newMessageRecipientHint": [
+    "Their Instagram or Facebook ID (shown on their conversation), or the @username of someone already in the Inbox.",
+  ],
   // Marketing > Status became Custom Status.
   "marketing.status.createStatus": ["Create status"],
   "marketing.status.deleteStatus": ["Delete status"],

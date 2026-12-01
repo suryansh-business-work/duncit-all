@@ -9,6 +9,7 @@ jest.mock('@utils/outboundFetch', () => ({ outboundFetch: jest.fn() }));
 import { outboundFetch } from '@utils/outboundFetch';
 import {
   PAGE_WEBHOOK_FIELDS,
+  conversationNamed,
   conversationWith,
   messagingPageOf,
   participantProfile,
@@ -277,6 +278,66 @@ describe('conversationWith', () => {
   it('lets Meta’s refusal through for the caller to put in plain words', async () => {
     mockFetch.mockResolvedValueOnce(reply({ error: { message: 'Invalid OAuth access token', code: 190 } }, 400));
     await expect(conversationWith(instagram, 'igsid-9', CREDS)).rejects.toMatchObject({ name: 'SocialApiError', expired: true, message: expect.stringContaining('Invalid OAuth access token') });
+  });
+});
+
+describe('conversationNamed', () => {
+  const listed = (id: string, username?: string) => ({ id: `t-${id}`, participants: { data: [{ id: 'ig-1', username: 'duncit_app' }, { id, username }] } });
+  const thread = (id: string) => ({
+    ...listed(id, 'Asha.K'),
+    messages: { data: [{ id: 'm-9', message: 'Is Sunday full?', from: { id }, created_time: '2026-11-28T09:00:00+0000' }] },
+  });
+
+  it('finds the person in the conversation list whatever the case of their username, then reads their conversation by ID', async () => {
+    queue({ data: [listed('igsid-1', 'ravi'), listed('igsid-9', 'Asha.K')] }, { data: [thread('igsid-9')] });
+    await expect(conversationNamed(instagram, 'asha.k', CREDS)).resolves.toEqual({
+      external_thread_id: 't-igsid-9',
+      participant: { id: 'igsid-9', username: 'Asha.K' },
+      messages: [{ external_id: 'm-9', from_id: 'igsid-9', text: 'Is Sunday full?', attachments: [], sent_at: new Date('2026-11-28T09:00:00Z') }],
+    });
+    // The list is read for its people alone: no messages until the person is known.
+    expect(queryOf(0)).toEqual({ platform: 'instagram', fields: 'participants', limit: '50', access_token: 'PAGE-TOKEN' });
+    expect(queryOf(1)).toMatchObject({ platform: 'instagram', user_id: 'igsid-9' });
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('reads on to the next page until the person is in it, and no further', async () => {
+    queue(
+      { data: [listed('igsid-1', 'ravi')], paging: { next: `${GRAPH}/page-1/conversations?after=1` } },
+      { data: [listed('igsid-9', 'asha.k')], paging: { next: `${GRAPH}/page-1/conversations?after=2` } },
+      { data: [thread('igsid-9')] }
+    );
+    expect((await conversationNamed(instagram, 'asha.k', CREDS))?.participant.id).toBe('igsid-9');
+    expect(urlOf(1)).toBe(`${GRAPH}/page-1/conversations?after=1`);
+    expect(queryOf(2)).toMatchObject({ user_id: 'igsid-9' });
+    expect(mockFetch).toHaveBeenCalledTimes(3);
+  });
+
+  it('is null, asking for no conversation, when nobody listed has that very username', async () => {
+    queue({ data: [listed('igsid-1', 'asha.kumar'), listed('igsid-2', 'ashaxk'), listed('igsid-3'), { id: 't-empty' }] }, {});
+    await expect(conversationNamed(instagram, 'asha.k', CREDS)).resolves.toBeNull();
+    await expect(conversationNamed(instagram, 'asha.k', CREDS)).resolves.toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('never takes the account itself for the person', async () => {
+    queue({ data: [listed('igsid-1', 'ravi')] });
+    await expect(conversationNamed(instagram, 'duncit_app', CREDS)).resolves.toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops at five pages of the list', async () => {
+    const page = (n: number) => ({ data: [listed(`igsid-${n}`, `person${n}`)], paging: { next: `${GRAPH}/next-${n}` } });
+    queue(page(1), page(2), page(3), page(4), page(5), page(6));
+    await expect(conversationNamed(instagram, 'person6', CREDS)).resolves.toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(5);
+  });
+
+  it('reads nothing for an account with no Page, and lets Meta’s refusal through', async () => {
+    await expect(conversationNamed(handle({ meta: {} }), 'asha.k', CREDS)).resolves.toBeNull();
+    expect(mockFetch).not.toHaveBeenCalled();
+    mockFetch.mockResolvedValueOnce(reply({ error: { message: 'Invalid OAuth access token', code: 190 } }, 400));
+    await expect(conversationNamed(instagram, 'asha.k', CREDS)).rejects.toMatchObject({ name: 'SocialApiError', expired: true });
   });
 });
 

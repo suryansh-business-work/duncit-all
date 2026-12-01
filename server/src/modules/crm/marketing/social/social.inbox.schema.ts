@@ -556,7 +556,7 @@ export const socialInboxTypeDefs = gql`
   input SendNewSocialMessageInput {
     "The connected Instagram or Facebook account it goes out from."
     account_id: ID!
-    "The person's Instagram-scoped or Page-scoped ID (digits), or the @username of someone already in the Inbox."
+    "The person's Instagram-scoped or Page-scoped ID (digits), or their @username: on Instagram anyone who wrote to the account, elsewhere someone already in the Inbox."
     recipient: String!
     text: String!
     "Text with something left to fill in ([event date], {name}, ____) is refused; true sends it as written."
@@ -614,7 +614,7 @@ export const socialInboxTypeDefs = gql`
     updateSocialCommentSettings(input: SocialCommentSettingsInput!): SocialCommentSettings!
     "Send a direct message. Refused with WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission or a linked Page, BAD_USER_INPUT (reason PLACEHOLDERS) while text has something left to fill in; allow_placeholders sends it as written."
     sendSocialMessage(id: ID!, text: String!, allow_placeholders: Boolean): SocialConversationThread!
-    "Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote, WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into."
+    "Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote (extensions.profile_url is then their own page, to write to them there by hand, when they were named by an Instagram or X username), WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into."
     sendNewSocialMessage(input: SendNewSocialMessageInput!): SocialConversationThread!
     "Ask the AI for a draft direct message, by the chat history or by a prompt, in a language you pick or the person's own (the default). Nothing is sent: the person edits it and presses Send."
     suggestSocialMessage(id: ID!, options: SocialReplyOptionsInput): SocialReplySuggestion!

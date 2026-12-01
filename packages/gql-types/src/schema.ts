@@ -26758,7 +26758,7 @@ export type Mutation = {
   sendMarketingCampaign: MarketingCampaign;
   /** Pay a person from the Finance Portal, to one of their verified accounts or to an account typed in and acknowledged. */
   sendMoney: SendMoneyTransfer;
-  /** Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote, WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into. */
+  /** Message a person by their ID or @username. Meta allows it only to someone who wrote to the account first, inside its window: refused with NO_CONVERSATION when they never wrote (extensions.profile_url is then their own page, to write to them there by hand, when they were named by an Instagram or X username), WINDOW_CLOSED when the window has closed, NOT_CONFIGURED without the messaging permission or a linked Page. Hands back the conversation it went into. */
   sendNewSocialMessage: SocialConversationThread;
   /**
    * Send the LIVE link or the RESULT link to confirmed attendees who have not
@@ -57474,7 +57474,7 @@ export type SendNewSocialMessageInput = {
   account_id: Scalars['ID']['input'];
   /** Text with something left to fill in ([event date], {name}, ____) is refused; true sends it as written. */
   allow_placeholders?: InputMaybe<Scalars['Boolean']['input']>;
-  /** The person's Instagram-scoped or Page-scoped ID (digits), or the @username of someone already in the Inbox. */
+  /** The person's Instagram-scoped or Page-scoped ID (digits), or their @username: on Instagram anyone who wrote to the account, elsewhere someone already in the Inbox. */
   recipient: Scalars['String']['input'];
   text: Scalars['String']['input'];
 };

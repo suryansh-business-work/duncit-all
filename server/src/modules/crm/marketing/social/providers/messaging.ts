@@ -1,5 +1,6 @@
-import type { SocialAccountHandle, SocialAppCredentials } from '../social.types';
+import type { SocialAccountHandle, SocialAppCredentials, SocialPlatform } from '../social.types';
 import {
+  conversationNamed,
   conversationWith,
   participantProfile,
   recentConversations,
@@ -29,6 +30,13 @@ export const recentChats = (account: SocialAccountHandle, since: Date, creds: So
 
 export const chatWith = (account: SocialAccountHandle, personId: string, creds: SocialAppCredentials): Promise<FetchedConversation | null> =>
   account.platform === 'X' ? xConversationWith(account, personId) : conversationWith(account, personId, creds);
+
+/** Whether a conversation can be found by username: Instagram alone names the people in its conversation list. */
+export const findsByUsername = (platform: SocialPlatform): boolean => platform === 'INSTAGRAM';
+
+/** The conversation with the person of this username, or null — always null on a network that cannot be asked by one. */
+export const chatNamed = (account: SocialAccountHandle, username: string, creds: SocialAppCredentials): Promise<FetchedConversation | null> =>
+  findsByUsername(account.platform) ? conversationNamed(account, username, creds) : Promise.resolve(null);
 
 /** The name, username and picture the network gives for a person who wrote to us. */
 export const chatPerson = (account: SocialAccountHandle, personId: string, creds: SocialAppCredentials): Promise<ParticipantProfile> =>

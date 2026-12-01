@@ -8,6 +8,7 @@ import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import { BlanksDialog, useBlankGuard } from '../../direct-messages/blanks-form';
 import { PLATFORM_LABEL } from '../../social-accounts-page/copy';
+import OpenInNetwork from './OpenInNetwork';
 import {
   blankNewMessageValues,
   messageLength,
@@ -18,7 +19,7 @@ import {
 } from './new-message.types';
 
 /** Who to write to, from which account, and what to say. Meta's window is checked on the server, which has the last word. */
-export default function NewMessageForm({ accounts, busy, serverError, onSubmit, onCancel }: Readonly<NewMessageFormProps>) {
+export default function NewMessageForm({ accounts, busy, serverError, strangerPage = null, onSubmit, onCancel }: Readonly<NewMessageFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => newMessageSchema(t, accounts), [t, accounts]);
   const { control, handleSubmit, reset, setValue, getValues } = useForm<NewMessageFormValues, unknown, NewMessageFormValues>({
@@ -26,9 +27,12 @@ export default function NewMessageForm({ accounts, busy, serverError, onSubmit, 
     resolver: zodResolver(schema) as unknown as Resolver<NewMessageFormValues, unknown, NewMessageFormValues>,
     mode: 'onChange',
   });
-  const [accountId, text] = useWatch({ control, name: ['account_id', 'text'] });
+  const [accountId, recipient, text] = useWatch({ control, name: ['account_id', 'recipient', 'text'] });
   const max = newMessageMax(accounts, accountId);
   const none = accounts.length === 0;
+  // Only while the form still names who was refused: words for someone else must not open this person's page.
+  const named = strangerPage?.account_id === accountId && strangerPage.recipient === recipient.trim();
+  const sender = named ? accounts.find((account) => account.id === accountId) : undefined;
 
   const guard = useBlankGuard({
     place: (words) => setValue('text', words, { shouldValidate: true }),
@@ -81,6 +85,7 @@ export default function NewMessageForm({ accounts, busy, serverError, onSubmit, 
         {serverError && (
           <Alert severity="error" data-testid="new-message-error">
             {serverError}
+            {strangerPage && sender && <OpenInNetwork url={strangerPage.url} network={t(PLATFORM_LABEL[sender.platform])} text={text} />}
           </Alert>
         )}
       </Stack>

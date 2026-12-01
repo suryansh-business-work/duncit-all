@@ -1,5 +1,11 @@
 import type { AskDuncitRoleKey } from '../askDuncit.constants';
-import type { AskDuncitFeatures, AskDuncitRolePolicy, AskDuncitSuggestion } from './askDuncitSettings.types';
+import type {
+  AskDuncitContextSources,
+  AskDuncitFeatures,
+  AskDuncitGuard,
+  AskDuncitRolePolicy,
+  AskDuncitSuggestion,
+} from './askDuncitSettings.types';
 
 /**
  * The seed a fresh database starts from. Every value is edited in the AI
@@ -65,6 +71,7 @@ export function defaultRolePolicy(role: AskDuncitRoleKey): AskDuncitRolePolicy {
     allowed_tools: [],
     blocked_tools: [],
     approval_tools: [],
+    app_tools_only: !staff,
     approve_all_writes: true,
     messages_per_minute: staff ? 20 : 10,
     messages_per_day: staff ? 500 : 200,
@@ -85,6 +92,32 @@ export const DEFAULT_FEATURES: AskDuncitFeatures = {
   rollback: true,
   handover: true,
   chat_history: true,
+};
+
+export const DEFAULT_GUARD: AskDuncitGuard = {
+  strictness: 'STANDARD',
+  block_escalation: false,
+  flagged_content: 'FENCE',
+  block_external_links: false,
+  blocked_phrases: [],
+  auto_suspend: true,
+  suspend_after: 5,
+  suspend_window_minutes: 60,
+  suspend_hours: 24,
+};
+
+export const DEFAULT_CONTEXT: AskDuncitContextSources = {
+  account_snapshot: true,
+  upcoming_bookings: true,
+  selected_city: true,
+  current_page: true,
+  app_guide: true,
+  faqs: true,
+  custom_blocks: true,
+  likely_tools: true,
+  likely_tool_count: 6,
+  knowledge_passages: 4,
+  max_context_chars: 14_000,
 };
 
 export const DEFAULT_SETTINGS = {

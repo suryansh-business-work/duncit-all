@@ -49,6 +49,14 @@ describe('openAskDuncitThread', () => {
     expect(h.loadError).toEqual([false]);
   });
 
+  it('goes on streaming an answer that is still being written', async () => {
+    const h = harness(emptyThread(null));
+    const answer: AskDuncitMessageView = { ...msg('a1'), role: 'assistant', status: 'STREAMING', created_at: new Date().toISOString() };
+    openAskDuncitThread('c1', h.thread(), async () => ({ items: [msg('m1'), answer], hasMore: false }), h.io);
+    await settle();
+    expect(h.thread().streamingId).toBe('a1');
+  });
+
   it('clears the thread for a new chat without fetching', () => {
     const h = harness({ ...emptyThread('c1'), messages: [msg('m1')] });
     const fetchPage = vi.fn();

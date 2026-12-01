@@ -6,7 +6,7 @@ import type { KnowledgePassage } from '../knowledge/askDuncit.knowledge';
 import type { TurnContext } from './askDuncit.context';
 import { historyMessages, systemPrompt } from './askDuncit.prompt';
 import { deltaBatcher, emitToUser } from './askDuncit.stream';
-import { dispatchTool, toolDefinitions, type DispatchEffects } from './askDuncit.tools';
+import { dispatchTool, runningTool, toolDefinitions, type DispatchEffects } from './askDuncit.tools';
 
 /**
  * One turn's model loop: stream an answer; when the model asks for tools, run
@@ -21,6 +21,8 @@ export interface LoopInput {
   conversationId: string;
   userMessageId: string;
   messageId: string;
+  /** What the person typed, for choosing the context and the likely tools. */
+  question: string;
   userContent: unknown;
   knowledge: KnowledgePassage[];
   model: string;
@@ -48,11 +50,21 @@ function mergeEffects(into: DispatchEffects, next: DispatchEffects): void {
   if (next.knowledge?.length) into.knowledge = [...(into.knowledge ?? []), ...next.knowledge];
 }
 
+/** "Name", "yes", "Suryansh Sinha": a reply this short is about what was asked before it. */
+const SHORT_REPLY_WORDS = 4;
+
+/** What the request is about: the question, with the one before it when this is only a short reply. */
+export function requestText(question: string, history: readonly StreamMessage[]): string {
+  if (question.split(/\s+/).filter(Boolean).length > SHORT_REPLY_WORDS) return question;
+  const previous = [...history].reverse().find((message) => message.role === 'user' && typeof message.content === 'string');
+  return previous ? `${question} ${String(previous.content)}` : question;
+}
+
 export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
   const { ctx, conversationId, messageId } = input;
   const started = Date.now();
-  const system = await systemPrompt(ctx, input.conversation, input.knowledge);
   const history = await historyMessages(ctx.user.id, conversationId, [messageId, input.userMessageId], ctx.settings.history_turns);
+  const system = await systemPrompt(ctx, input.conversation, input.knowledge, requestText(input.question, history));
   const messages: StreamMessage[] = [{ role: 'system', content: system.content }, ...history, { role: 'user', content: input.userContent }];
   const tools = toolDefinitions(ctx);
   const ids = { conversationId, messageId };
@@ -75,6 +87,7 @@ export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
   const rounds = ctx.settings.max_tool_rounds;
 
   for (let round = 0; round <= rounds; round += 1) {
+    ctx.trace.rounds = round + 1;
     const write = roundWriter(out, (text) => batch.push(text));
     const res = await openaiChatStream({
       task: 'ask_duncit.chat',
@@ -95,7 +108,8 @@ export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
     if (!assistantTurn || !res.ok) break;
     messages.push(assistantTurn);
     for (const call of res.toolCalls) {
-      emitToUser(ctx.user.id, 'tool', { message_id: messageId, name: call.name, status: 'RUNNING' });
+      const running = runningTool(ctx, call.name, call.arguments);
+      if (running) emitToUser(ctx.user.id, 'tool', { message_id: messageId, ...running, status: 'RUNNING' });
       const result = await dispatchTool(ctx, ids, call.name, call.arguments);
       mergeEffects(out.effects, result.effects);
       if (result.call) {

@@ -1,4 +1,5 @@
 import { Schema, model, type Types } from 'mongoose';
+import type { TurnTrace } from '../turn/askDuncit.context';
 
 /**
  * One message in an Ask Duncit conversation — the person's question or the
@@ -78,6 +79,8 @@ export interface IAskDuncitMessage {
   injection_flags: string[];
   feedback: MessageFeedback | null;
   error_code: string;
+  /** What went into the answer (turn/askDuncit.context TurnTrace); null before it was kept. */
+  trace: TurnTrace | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -144,6 +147,7 @@ const messageSchema = new Schema<IAskDuncitMessage>(
     injection_flags: { type: [String], default: [] },
     feedback: { type: feedbackSchema, default: null },
     error_code: { type: String, default: '' },
+    trace: { type: Schema.Types.Mixed, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
@@ -152,5 +156,6 @@ messageSchema.index({ conversation_id: 1, created_at: 1 });
 messageSchema.index({ user_id: 1, role: 1, created_at: -1 });
 messageSchema.index({ 'feedback.rating': 1, 'feedback.review_status': 1, created_at: -1 });
 messageSchema.index({ low_confidence: 1, created_at: -1 });
+messageSchema.index({ role: 1, created_at: -1 });
 
 export const AskDuncitMessageModel = model<IAskDuncitMessage>('AskDuncitMessage', messageSchema);

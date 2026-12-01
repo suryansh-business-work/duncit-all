@@ -71,6 +71,13 @@ export type UserRole = (typeof ROLES)[number];
  */
 export const ROLE_ASSIGNERS: readonly string[] = ['SUPER_ADMIN'];
 
+/**
+ * Who may read the user directory, and the staff-only facts about an account
+ * (contact-data issues, last activity, platforms). Marketing reads it to target
+ * push notifications; no other user operation is granted by it.
+ */
+export const USER_DIRECTORY_ROLES: readonly string[] = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'SUPPORT_USER', 'MARKETING_MANAGER'];
+
 export const STATUSES = ['ACTIVE', 'INACTIVE', 'SUSPENDED'] as const;
 export type UserStatus = (typeof STATUSES)[number];
 

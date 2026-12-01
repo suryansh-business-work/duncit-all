@@ -1,6 +1,7 @@
 import {
   acceptTurn,
   addOptimisticQuestion,
+  appPathOf,
   applyActionEvent,
   applyDelta,
   applyFinal,
@@ -8,6 +9,9 @@ import {
   canDecide,
   emptyThread,
   pageContextFromPath,
+  runningToolTitle,
+  streamingIdOf,
+  visibleToolCalls,
 } from '@duncit/utils';
 import { defineDemo, type PackageDemo } from '../../types';
 
@@ -23,7 +27,50 @@ interface AskDuncitMock {
   blocked: boolean;
 }
 
+interface AskDuncitAnswerMock {
+  /** Tools as `name:status`, comma-separated. */
+  tools: string;
+  /** How long ago the answer was started. */
+  startedSecondsAgo: number;
+  link: string;
+  appHost: string;
+}
+
 export const askDuncitDemos: PackageDemo[] = [
+  defineDemo<AskDuncitAnswerMock>({
+    id: 'ask-duncit-answer',
+    title: 'ask-duncit — an answer being written, and where its links lead',
+    note:
+      'find_tools, call_tool and the assistant’s other plumbing never reach the person; a RUNNING tool is named while it runs. Past three minutes a STREAMING answer counts as one that died. A link to the app’s own host becomes a path the app opens itself.',
+    mock: {
+      tools: 'find_tools:OK,find_pods:OK,my_bookings:RUNNING',
+      startedSecondsAgo: 20,
+      link: 'https://mweb.duncit.com/club/yoga/pod/sunday',
+      appHost: 'mweb.duncit.com',
+    },
+    compute: ({ tools, startedSecondsAgo, link, appHost }) => {
+      const calls = tools.split(',').filter(Boolean).map((entry) => {
+        const [name = '', status = 'OK'] = entry.split(':');
+        return { name, title: name.replaceAll('_', ' '), status };
+      });
+      const answer = {
+        id: 'a1',
+        role: 'assistant' as const,
+        content: '',
+        status: 'STREAMING',
+        attachments: [],
+        tool_calls: calls,
+        actions: [],
+        created_at: new Date(Date.now() - startedSecondsAgo * 1000).toISOString(),
+      };
+      return {
+        shown: visibleToolCalls(calls).map((call) => call.title),
+        running: runningToolTitle(calls),
+        streamingId: streamingIdOf([answer]),
+        path: appPathOf(link, [appHost]),
+      };
+    },
+  }),
   defineDemo<AskDuncitMock>({
     id: 'ask-duncit',
     title: 'ask-duncit — one Ask Duncit turn, folded the way both apps fold it',

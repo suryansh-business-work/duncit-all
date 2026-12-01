@@ -177,6 +177,13 @@ const CONFIRM_FIELDS = new Set([
   'setAskDuncitToolAccess',
   'updateAskDuncitControl',
   'updateAskDuncitRolePolicy',
+  'updateAskDuncitGuard',
+  'updateAskDuncitUserAccess',
+  'setAskDuncitUserToolAccess',
+  // What every answer is told from then on.
+  'updateAskDuncitContext',
+  'createAskDuncitContextBlock',
+  'updateAskDuncitContextBlock',
   'intelSetToolClass',
   'intelUpdateSettings',
   'markGiftCardOrderPrinted',

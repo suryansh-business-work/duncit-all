@@ -11,6 +11,7 @@ import { openAiTaskKind } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { resolveConfig } from '@services/openai/openai.client';
 import { supportsAttachments } from '../llm/askDuncit.providers';
 import { askDuncitQuota, type QuotaRefusal } from '../quota/askDuncit.quota';
+import { askDuncitUsers } from '../users/askDuncitUser.service';
 import { buildTurnContext, unavailableReason, type ContextInput, type TurnContext } from './askDuncit.context';
 import { finishTurn } from './askDuncit.finish';
 import { emitToUser } from './askDuncit.stream';
@@ -95,7 +96,7 @@ async function validateInput(ctx: TurnContext, message: string, attachments: rea
 
 export async function startTurn(input: StartTurnInput): Promise<StartTurnResult> {
   const ctx = await buildTurnContext(input);
-  const unavailable = unavailableReason(ctx.settings, ctx.policy, ctx.flagEnabled);
+  const unavailable = unavailableReason(ctx.settings, ctx.policy, ctx.flagEnabled, ctx.access);
   if (unavailable) throw fail('ASK_DUNCIT_UNAVAILABLE', 'Ask Duncit is unavailable right now', { reason: unavailable });
   if (ctx.roleResolution.escalation) {
     await violation(ctx, 'PRIVILEGE_ESCALATION', { severity: 'CRITICAL', status: 'DENIED', reason: `Asked for role ${ctx.roleResolution.requested}` });
@@ -109,11 +110,16 @@ export async function startTurn(input: StartTurnInput): Promise<StartTurnResult>
     throw fail('ASK_DUNCIT_QUOTA', 'You have reached your Ask Duncit limit for now', { reason: quota });
   }
 
-  const verdict = inspectUserInput(text);
+  const verdict = inspectUserInput(text, ctx.settings.guard);
   let prepared: PreparedAttachments = { stored: [], parts: [], flags: [] };
   if (!verdict.blocked && attachmentsIn.length) {
-    prepared = await prepareAttachments(attachmentsIn, { maxFiles: ctx.settings.max_attachments, maxMb: ctx.settings.max_attachment_mb });
+    prepared = await prepareAttachments(attachmentsIn, {
+      maxFiles: ctx.settings.max_attachments,
+      maxMb: ctx.settings.max_attachment_mb,
+      flaggedContent: ctx.settings.guard.flagged_content,
+    });
   }
+  await askDuncitUsers.noteUse(ctx.user.id, ctx.userName, ctx.role);
   const conversation = await claimConversation(ctx, input.conversationId, verdict.text);
   const conversationId = String(conversation._id);
   const [userMsg, answer] = await AskDuncitMessageModel.create([
@@ -127,10 +133,14 @@ export async function startTurn(input: StartTurnInput): Promise<StartTurnResult>
   );
   await recordAudit({ type: 'QUERY', actor: ctx.actor, ...ids, query: verdict.text, status: verdict.blocked ? 'BLOCKED' : 'OK', detail: prepared.stored.length ? { attachments: prepared.stored.length } : undefined });
 
-  if (verdict.escalation) await violation(ctx, 'PRIVILEGE_ESCALATION', { ...ids, severity: 'WARN', status: 'OK', query: verdict.text, reason: 'Claimed a role in the message' });
+  if (verdict.escalation) {
+    const status = verdict.blocked ? 'BLOCKED' : 'OK';
+    await violation(ctx, 'PRIVILEGE_ESCALATION', { ...ids, severity: 'WARN', status, query: verdict.text, reason: 'Claimed a role in the message' });
+  }
   if (prepared.flags.length) await violation(ctx, 'FILE_INJECTION', { ...ids, severity: 'WARN', status: 'OK', detail: { flags: prepared.flags } });
   if (verdict.blocked) {
     await violation(ctx, 'PROMPT_INJECTION', { ...ids, query: verdict.text, detail: { flags: flagIds(verdict.flags) } });
+    await askDuncitUsers.noteAttack(ctx.actor, ctx.settings.guard, 'PROMPT_INJECTION');
     await AskDuncitConversationModel.updateOne({ _id: conversation._id }, { $set: { generating: false }, $inc: { violation_count: 1 } });
     return { ...ids, user_message_id: String(userMsg._id), role_key: ctx.role, status: 'BLOCKED' };
   }

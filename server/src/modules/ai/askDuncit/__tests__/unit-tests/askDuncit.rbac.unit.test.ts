@@ -5,15 +5,15 @@
  * hold is flagged, and a tool is reachable only when every layer agrees.
  */
 import type { McpTool } from '@microservices/mcp/tools/tool.types';
-import { approvalRequired, isEngineExcluded, policyAllows } from '../../rbac/askDuncit.capabilities';
+import { approvalRequired, isEngineExcluded, policyAllows, policyRefusal } from '../../rbac/askDuncit.capabilities';
 import { heldRoleKeys, resolveRoleKey } from '../../rbac/askDuncit.role';
 import { defaultRolePolicy } from '../../settings/askDuncitSettings.defaults';
 
 function tool(overrides: Partial<McpTool> & { field?: string }): McpTool {
   return {
     source: 'graphql',
-    name: 'pods_my_pods',
-    title: 'My pods',
+    name: 'pods_my_pod_memberships',
+    title: 'My pod memberships',
     description: '[Pods · Read-only] Your pods.',
     category: 'pods',
     kind: 'QUERY',
@@ -21,10 +21,10 @@ function tool(overrides: Partial<McpTool> & { field?: string }): McpTool {
     confirm: false,
     outward: false,
     inputSchema: { type: 'object', properties: {} },
-    field: 'myPods',
+    field: 'myPodMemberships',
     module: 'podTypeDefs',
     document: { kind: 'Document', definitions: [] },
-    operationName: 'McpMyPods',
+    operationName: 'McpMyPodMemberships',
     argNames: [],
     ...overrides,
   } as McpTool;
@@ -91,9 +91,10 @@ describe('policyAllows', () => {
   });
 
   it('refuses every write when the role is read-only, and a blocked tool always', () => {
-    const write = tool({ risk: 'WRITE', kind: 'MUTATION', name: 'pods_follow_pod' });
+    const write = tool({ risk: 'WRITE', kind: 'MUTATION', field: 'toggleSavedPod', name: 'pods_toggle_saved_pod' });
+    expect(policyAllows(write, member, true)).toBe(true);
     expect(policyAllows(write, member, false)).toBe(false);
-    expect(policyAllows(tool({}), { ...member, blocked_tools: ['pods_my_pods'] }, true)).toBe(false);
+    expect(policyAllows(tool({}), { ...member, blocked_tools: ['pods_my_pod_memberships'] }, true)).toBe(false);
   });
 
   it('lets an explicitly allowed tool through outside the categories', () => {
@@ -102,9 +103,28 @@ describe('policyAllows', () => {
   });
 
   it('lets a member reach their own reads that a console category files (wallet under Finance)', () => {
-    const wallet = tool({ category: 'finance', alsoIn: ['account'], name: 'finance_my_wallet' });
+    const wallet = tool({ category: 'finance', alsoIn: ['account'], field: 'myWallet', name: 'finance_my_wallet' });
     expect(policyAllows(wallet, member, true)).toBe(true);
     expect(policyAllows(wallet, { ...member, allowed_categories: ['pods'] }, true)).toBe(false);
+  });
+
+  it('keeps a console’s operation from a member even inside their own areas, and says why', () => {
+    const consoleOnly = tool({ field: 'podsTable', name: 'pods_pods_table' });
+    expect(policyRefusal(consoleOnly, member, true)).toBe('NOT_IN_APP');
+    expect(policyAllows(consoleOnly, { ...member, app_tools_only: false }, true)).toBe(true);
+    expect(policyAllows(consoleOnly, { ...member, allowed_tools: ['pods_pods_table'] }, true)).toBe(true);
+  });
+
+  it('leaves to the person what only they may do: paying, gift card codes, leaving Duncit', () => {
+    const leave = tool({ category: 'account', kind: 'MUTATION', risk: 'WRITE', field: 'submitAccountDeletionRequest', name: 'account_submit_account_deletion_request' });
+    expect(policyRefusal(leave, member, true)).toBe('PERSON_ONLY');
+  });
+
+  it('names the first rule that keeps a tool away', () => {
+    expect(policyRefusal(tool({}), member, true)).toBeNull();
+    expect(policyRefusal(tool({}), { ...member, blocked_tools: ['pods_my_pod_memberships'] }, true)).toBe('BLOCKED');
+    expect(policyRefusal(tool({ risk: 'WRITE' }), member, false)).toBe('WRITES_OFF');
+    expect(policyRefusal(tool({}), { ...member, allowed_categories: ['support'] }, true)).toBe('AREA_OFF');
   });
 
   it('opens every category to a wildcard role (the MCP console gate still applies per person)', () => {

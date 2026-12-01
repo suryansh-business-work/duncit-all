@@ -1,6 +1,6 @@
 import { categoryLabel } from '@microservices/mcp/catalog/categories';
 import { META_PARAMS } from '@microservices/mcp/mcp.constants';
-import { exampleArguments, scoreTool } from '@microservices/mcp/tools/meta/catalog.tools';
+import { exampleArguments } from '@microservices/mcp/tools/meta/catalog.tools';
 import { summaryOf } from '@microservices/mcp/tools/meta/shared';
 import type { McpTool } from '@microservices/mcp/tools/tool.types';
 import { HARD_LIMITS } from '../askDuncit.constants';
@@ -10,6 +10,8 @@ import type { MessageToolCall } from '../conversation/askDuncitMessage.model';
 import { flagIds, fenceUntrusted, inspectUntrusted } from '../guard/askDuncit.guard';
 import type { TurnContext } from '../turn/askDuncit.context';
 import { runAsPerson, stripMetaParams } from './askDuncit.run';
+import { rankTools } from './askDuncit.search';
+import { compactParameters } from './askDuncit.toolSheet';
 
 /**
  * The assistant's three gateway tools — find_tools, describe_tool, call_tool —
@@ -29,6 +31,9 @@ export interface EngineResult {
   content: string;
   call?: MessageToolCall;
 }
+
+/** How many of the best matches come with their parameters. */
+const WITH_PARAMETERS = 3;
 
 const json = (value: unknown) => JSON.stringify(value);
 const DENIED = new Set(['FORBIDDEN', 'UNAUTHENTICATED', 'NO_PORTAL_ACCESS', 'DISABLED', 'READ_ONLY_CONNECTION', 'WRITES_DISABLED']);
@@ -57,15 +62,13 @@ export function findTools(ctx: TurnContext, query: unknown, limit: unknown): Eng
   const text = typeof query === 'string' ? query.trim().slice(0, 200) : '';
   const max = Math.min(Math.max(Number(limit) || 8, 1), HARD_LIMITS.maxFoundTools);
   if (text.length < 2) return { content: json({ error: 'Say in a few words what you want to do.' }) };
-  const results = ctx.caps.tools
-    .map((tool) => ({ tool, score: scoreTool(tool, text) }))
-    .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name))
-    .slice(0, max);
+  const results = rankTools(ctx.caps.tools, text, max);
+  ctx.trace.searches.push({ query: text, found: results.map(({ tool }) => tool.name) });
   return {
     content: json({
       query: text,
-      results: results.map(({ tool }) => toolRow(tool, ctx)),
+      // The best matches carry their parameters, so most calls need no describe_tool.
+      results: results.map(({ tool }, index) => ({ ...toolRow(tool, ctx), ...(index < WITH_PARAMETERS ? { parameters: compactParameters(tool) } : {}) })),
       note: results.length ? undefined : 'Nothing matched. Try other words, or this is not something you can do here.',
     }),
   };
@@ -143,7 +146,7 @@ export async function callTool(ctx: TurnContext, ids: EngineIds, name: unknown, 
     await recordAudit({ type: 'VIOLATION', violation_kind: 'TOOL_OUTPUT_INJECTION', severity: 'WARN', reason: 'A tool result contains instruction-like text', detail: { flags: flagIds(flags) }, ...audit });
   }
   return {
-    content: fenceUntrusted(`tool:${tool.name}`, truncate(json({ status: 'ok', data: outcome.data })), flags.length > 0),
+    content: fenceUntrusted(`tool:${tool.name}`, truncate(json({ status: 'ok', data: outcome.data })), flags.length > 0, ctx.settings.guard.flagged_content),
     call: { ...base, status: 'OK', duration_ms: outcome.durationMs, error_code: '', action_id: null },
   };
 }

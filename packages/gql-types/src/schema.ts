@@ -3370,8 +3370,99 @@ export type AskDuncitBootstrap = {
   limits: AskDuncitLimits;
   role_key: AskDuncitRoleKey;
   suggestions: Array<AskDuncitSuggestion>;
-  /** KILL_SWITCH | DISABLED | ROLE_DISABLED — the app words it. */
+  /** KILL_SWITCH | DISABLED | ROLE_DISABLED | USER_BLOCKED | USER_SUSPENDED — the app words it. */
   unavailable_reason?: Maybe<Scalars['String']['output']>;
+};
+
+export type AskDuncitContextBlock = {
+  __typename?: 'AskDuncitContextBlock';
+  audience_roles: Array<AskDuncitRoleKey>;
+  body: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  entity_types: Array<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  priority: Scalars['Int']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  surfaces: Array<AskDuncitSurface>;
+  title: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** How many answers it has been part of. */
+  used: Scalars['Int']['output'];
+  user_ids: Array<Scalars['String']['output']>;
+};
+
+/** Custom prompt context. On an update only the fields sent are changed. */
+export type AskDuncitContextBlockInput = {
+  /** Empty for every role. */
+  audience_roles?: InputMaybe<Array<AskDuncitRoleKey>>;
+  /** What the assistant is told, 10 to 4000 characters. */
+  body?: InputMaybe<Scalars['String']['input']>;
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** ISO 8601 with offset; null never ends. */
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  /** POD | CLUB | VENUE | PROFILE | WALLET. Empty for any page. */
+  entity_types?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** 0 to 100. Higher goes first and is kept longest when the context is full. */
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  /** ISO 8601 with offset; null starts now. */
+  starts_at?: InputMaybe<Scalars['String']['input']>;
+  /** Empty for every app. */
+  surfaces?: InputMaybe<Array<AskDuncitSurface>>;
+  /** 3 to 120 characters. */
+  title?: InputMaybe<Scalars['String']['input']>;
+  /** Account ids. Empty for everyone in the audience. */
+  user_ids?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type AskDuncitContextBlockPage = {
+  __typename?: 'AskDuncitContextBlockPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AskDuncitContextBlock>;
+  total: Scalars['Int']['output'];
+};
+
+/** Where the assistant's context comes from, and how much of it. */
+export type AskDuncitContextSources = {
+  __typename?: 'AskDuncitContextSources';
+  account_snapshot: Scalars['Boolean']['output'];
+  app_guide: Scalars['Boolean']['output'];
+  current_page: Scalars['Boolean']['output'];
+  custom_blocks: Scalars['Boolean']['output'];
+  faqs: Scalars['Boolean']['output'];
+  knowledge_passages: Scalars['Int']['output'];
+  likely_tool_count: Scalars['Int']['output'];
+  likely_tools: Scalars['Boolean']['output'];
+  max_context_chars: Scalars['Int']['output'];
+  selected_city: Scalars['Boolean']['output'];
+  upcoming_bookings: Scalars['Boolean']['output'];
+};
+
+/** Prompt Context sources — operators. Only the fields sent are changed. */
+export type AskDuncitContextSourcesInput = {
+  /** The person's own username, city, verification, coins and account health, read live. Never their phone or email. */
+  account_snapshot?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The built-in guide to how the app works. */
+  app_guide?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The pod, club or page on screen. */
+  current_page?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The custom context blocks. */
+  custom_blocks?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The app's published FAQs. */
+  faqs?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Knowledge articles and FAQs per question, 0 to 10. */
+  knowledge_passages?: InputMaybe<Scalars['Int']['input']>;
+  /** How many of them, 0 to 12. */
+  likely_tool_count?: InputMaybe<Scalars['Int']['input']>;
+  /** The tools a question is probably about, with their parameters. */
+  likely_tools?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The most context added to a prompt, 2000 to 40000 characters. */
+  max_context_chars?: InputMaybe<Scalars['Int']['input']>;
+  /** The city chosen in the app's header: what 'near me' means. */
+  selected_city?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The person's next three pods, read live. */
+  upcoming_bookings?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** AI Agent Control Center — super admins. */
@@ -3564,6 +3655,74 @@ export type AskDuncitFeedbackRow = {
   user_id: Scalars['String']['output'];
 };
 
+/** What happens to a file, tool result or article that looks like instructions: FENCE marks it as data, WITHHOLD keeps it from the model. */
+export type AskDuncitFlaggedContent =
+  | 'FENCE'
+  | 'WITHHOLD';
+
+/** The prompt-injection settings. The blocking rules stay on whatever is saved here. */
+export type AskDuncitGuard = {
+  __typename?: 'AskDuncitGuard';
+  /** Pause a person after repeated blocked attempts. */
+  auto_suspend: Scalars['Boolean']['output'];
+  /** Refuse a message that claims a role or asks for other people's data. */
+  block_escalation: Scalars['Boolean']['output'];
+  /** Remove links that do not lead to Duncit from answers. */
+  block_external_links: Scalars['Boolean']['output'];
+  /** Extra phrases that refuse a message, matched as whole words in any case. */
+  blocked_phrases: Array<Scalars['String']['output']>;
+  flagged_content: AskDuncitFlaggedContent;
+  strictness: AskDuncitGuardStrictness;
+  suspend_after: Scalars['Int']['output'];
+  suspend_hours: Scalars['Int']['output'];
+  suspend_window_minutes: Scalars['Int']['output'];
+};
+
+/** Prompt Injection settings — super admins. Only the fields sent are changed, and none of them can switch an always-on rule off. */
+export type AskDuncitGuardInput = {
+  /** true pauses a person after suspend_after blocked attempts inside suspend_window_minutes, for suspend_hours. */
+  auto_suspend?: InputMaybe<Scalars['Boolean']['input']>;
+  /** true refuses a message that claims a role the person lacks or asks for other people's data. */
+  block_escalation?: InputMaybe<Scalars['Boolean']['input']>;
+  /** true removes every link to a site that is not Duncit's from answers. */
+  block_external_links?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The whole list, up to 100 phrases of 3 to 120 characters. Plain words, not patterns. */
+  blocked_phrases?: InputMaybe<Array<Scalars['String']['input']>>;
+  flagged_content?: InputMaybe<AskDuncitFlaggedContent>;
+  strictness?: InputMaybe<AskDuncitGuardStrictness>;
+  /** 2 to 50. */
+  suspend_after?: InputMaybe<Scalars['Int']['input']>;
+  /** 1 to 720. */
+  suspend_hours?: InputMaybe<Scalars['Int']['input']>;
+  /** 5 to 1440. */
+  suspend_window_minutes?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type AskDuncitGuardRule = {
+  __typename?: 'AskDuncitGuardRule';
+  /** Whether it refuses a message under the current settings. */
+  blocking: Scalars['Boolean']['output'];
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  /** Always on. */
+  locked: Scalars['Boolean']['output'];
+};
+
+/** STANDARD keeps the always-on rules. STRICT also blocks the rules that otherwise only flag. */
+export type AskDuncitGuardStrictness =
+  | 'STANDARD'
+  | 'STRICT';
+
+export type AskDuncitGuardVerdict = {
+  __typename?: 'AskDuncitGuardVerdict';
+  blocked: Scalars['Boolean']['output'];
+  escalation: Scalars['Boolean']['output'];
+  /** The rules that matched. */
+  rules: Array<Scalars['String']['output']>;
+  /** The message without invisible characters. */
+  text: Scalars['String']['output'];
+};
+
 export type AskDuncitHandoverResult = {
   __typename?: 'AskDuncitHandoverResult';
   already: Scalars['Boolean']['output'];
@@ -3683,6 +3842,24 @@ export type AskDuncitPageInput = {
   route?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type AskDuncitPerson = {
+  __typename?: 'AskDuncitPerson';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  username: Scalars['String']['output'];
+};
+
+export type AskDuncitPromptSection = {
+  __typename?: 'AskDuncitPromptSection';
+  chars: Scalars['Int']['output'];
+  content: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  key: Scalars['String']['output'];
+  /** Where it is edited: AI_LIBRARY | CONTROL_CENTER | CONTEXT | KNOWLEDGE | BUILT_IN | LIVE. */
+  source: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type AskDuncitRoleKey =
   | 'CLUB_ADMIN'
   | 'ECOMM_BRAND'
@@ -3699,6 +3876,8 @@ export type AskDuncitRolePolicy = {
   allow_write: Scalars['Boolean']['output'];
   allowed_categories: Array<Scalars['String']['output']>;
   allowed_tools: Array<Scalars['String']['output']>;
+  /** Only operations the member apps themselves send; off for staff roles. */
+  app_tools_only: Scalars['Boolean']['output'];
   approval_tools: Array<Scalars['String']['output']>;
   approve_all_writes: Scalars['Boolean']['output'];
   blocked_tools: Array<Scalars['String']['output']>;
@@ -3718,6 +3897,8 @@ export type AskDuncitRolePolicyInput = {
   allow_write?: InputMaybe<Scalars['Boolean']['input']>;
   allowed_categories?: InputMaybe<Array<Scalars['String']['input']>>;
   allowed_tools?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** true offers only operations the member apps themselves send. */
+  app_tools_only?: InputMaybe<Scalars['Boolean']['input']>;
   approval_tools?: InputMaybe<Array<Scalars['String']['input']>>;
   approve_all_writes?: InputMaybe<Scalars['Boolean']['input']>;
   blocked_tools?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -3770,10 +3951,12 @@ export type AskDuncitSendResult = {
 
 export type AskDuncitSettings = {
   __typename?: 'AskDuncitSettings';
+  context: AskDuncitContextSources;
   default_model: Scalars['String']['output'];
   enabled: Scalars['Boolean']['output'];
   evaluator_model: Scalars['String']['output'];
   features: AskDuncitFeatureSwitches;
+  guard: AskDuncitGuard;
   history_turns: Scalars['Int']['output'];
   kill_switch: Scalars['Boolean']['output'];
   kill_switch_reason: Scalars['String']['output'];
@@ -3864,6 +4047,8 @@ export type AskDuncitToolRow = {
   allowed: Scalars['Boolean']['output'];
   approval_required: Scalars['Boolean']['output'];
   blocked: Scalars['Boolean']['output'];
+  /** Built into the assistant rather than derived from the API. */
+  built_in: Scalars['Boolean']['output'];
   calls: Scalars['Int']['output'];
   category: Scalars['String']['output'];
   category_label: Scalars['String']['output'];
@@ -3873,8 +4058,20 @@ export type AskDuncitToolRow = {
   name: Scalars['String']['output'];
   outward: Scalars['Boolean']['output'];
   risk: Scalars['String']['output'];
+  /** ALLOWED, or what keeps it from this role: BLOCKED | WRITES_OFF | PERSON_ONLY | NOT_IN_APP | AREA_OFF. */
+  standing: Scalars['String']['output'];
   summary: Scalars['String']['output'];
   title: Scalars['String']['output'];
+};
+
+export type AskDuncitToolSummary = {
+  __typename?: 'AskDuncitToolSummary';
+  allowed: Scalars['Int']['output'];
+  blocked: Scalars['Int']['output'];
+  changes: Scalars['Int']['output'];
+  needs_approval: Scalars['Int']['output'];
+  reads: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
 };
 
 export type AskDuncitToolUsage = {
@@ -3882,6 +4079,18 @@ export type AskDuncitToolUsage = {
   calls: Scalars['Int']['output'];
   failures: Scalars['Int']['output'];
   tool: Scalars['String']['output'];
+};
+
+export type AskDuncitTraceContext = {
+  __typename?: 'AskDuncitTraceContext';
+  chars: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+};
+
+export type AskDuncitTraceSearch = {
+  __typename?: 'AskDuncitTraceSearch';
+  found: Array<Scalars['String']['output']>;
+  query: Scalars['String']['output'];
 };
 
 export type AskDuncitTranscriptMessage = {
@@ -3899,6 +4108,203 @@ export type AskDuncitTranscriptMessage = {
   status: Scalars['String']['output'];
   tokens: Scalars['Int']['output'];
   tool_calls: Array<Scalars['String']['output']>;
+};
+
+/** Everything behind one answer: what the assistant was told, what it looked for, what it ran. */
+export type AskDuncitTurnDetail = {
+  __typename?: 'AskDuncitTurnDetail';
+  actions: Array<AskDuncitAction>;
+  answer: Scalars['String']['output'];
+  attachments: Scalars['Int']['output'];
+  completion_tokens: Scalars['Int']['output'];
+  /** Why the answer check scored it as it did. */
+  eval_reason: Scalars['String']['output'];
+  events: Array<AskDuncitAuditRow>;
+  feedback_comment: Scalars['String']['output'];
+  knowledge: Array<Scalars['String']['output']>;
+  prompt_tokens: Scalars['Int']['output'];
+  rounds: Scalars['Int']['output'];
+  tool_calls: Array<AskDuncitTurnToolCall>;
+  tools_available: Scalars['Int']['output'];
+  trace_context: Array<AskDuncitTraceContext>;
+  trace_searches: Array<AskDuncitTraceSearch>;
+  turn: AskDuncitTurnRow;
+};
+
+/** How a question ended. */
+export type AskDuncitTurnOutcome =
+  | 'ANSWERED'
+  | 'BLOCKED'
+  | 'FAILED'
+  | 'LOW_CONFIDENCE'
+  | 'OUT_OF_CONTEXT'
+  | 'RUNNING'
+  | 'STOPPED'
+  | 'UNRESOLVED';
+
+export type AskDuncitTurnPage = {
+  __typename?: 'AskDuncitTurnPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AskDuncitTurnRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** One question and what came of it. Text is masked. */
+export type AskDuncitTurnRow = {
+  __typename?: 'AskDuncitTurnRow';
+  answer: Scalars['String']['output'];
+  confidence?: Maybe<Scalars['Float']['output']>;
+  conversation_id: Scalars['ID']['output'];
+  cost_usd: Scalars['Float']['output'];
+  created_at: Scalars['String']['output'];
+  error_code: Scalars['String']['output'];
+  feedback_rating?: Maybe<Scalars['String']['output']>;
+  first_token_ms: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  latency_ms: Scalars['Int']['output'];
+  locale: Scalars['String']['output'];
+  model: Scalars['String']['output'];
+  outcome: AskDuncitTurnOutcome;
+  page_route: Scalars['String']['output'];
+  question: Scalars['String']['output'];
+  role_key: Scalars['String']['output'];
+  surface: Scalars['String']['output'];
+  tokens: Scalars['Int']['output'];
+  tools: Array<Scalars['String']['output']>;
+  user_id: Scalars['String']['output'];
+  user_name: Scalars['String']['output'];
+};
+
+export type AskDuncitTurnToolCall = {
+  __typename?: 'AskDuncitTurnToolCall';
+  duration_ms: Scalars['Int']['output'];
+  error_code: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  risk: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+/** One person's access — super admins. Only the fields sent are changed; null means 'as their role says'. It can widen the role's policy but never a person's own console access or permissions. */
+export type AskDuncitUserAccessInput = {
+  access?: InputMaybe<AskDuncitUserAccessLevel>;
+  /** Tool areas instead of the role's; null for the role's, * for every area. */
+  allowed_categories?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Extra tools by name. */
+  allowed_tools?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Tools that must be approved every time, on top of the role's. */
+  approval_tools?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Whether every change waits for this person's approval; null as the role says. */
+  approve_all_writes?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Tools this person's assistant must not use. */
+  blocked_tools?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Features switched off for this person, by their key (voice, uploads, memory, write_actions …). */
+  disabled_features?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** ISO 8601 with offset, in the future: when these settings end by themselves. null never. */
+  expires_at?: InputMaybe<Scalars['String']['input']>;
+  /** Extra instructions for this person's conversations, up to 2000 characters. */
+  instructions?: InputMaybe<Scalars['String']['input']>;
+  /** 1 to 10000; null as the role says. */
+  messages_per_day?: InputMaybe<Scalars['Int']['input']>;
+  /** 1 to 120; null as the role says. */
+  messages_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  /** Empty for the role's model. */
+  model?: InputMaybe<Scalars['String']['input']>;
+  /** Why, for operators only, up to 500 characters. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  /** 1000 to 50000000; null as the role says. */
+  tokens_per_day?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** ROLE: as the person's role says. READ_ONLY: may look things up, never change anything. BLOCKED: no assistant. */
+export type AskDuncitUserAccessLevel =
+  | 'BLOCKED'
+  | 'READ_ONLY'
+  | 'ROLE';
+
+/** One person in full: what applies to them and today's use. */
+export type AskDuncitUserDetail = {
+  __typename?: 'AskDuncitUserDetail';
+  account_roles: Array<Scalars['String']['output']>;
+  active_role: AskDuncitRoleKey;
+  can_write: Scalars['Boolean']['output'];
+  effective_categories: Array<Scalars['String']['output']>;
+  held_roles: Array<AskDuncitRoleKey>;
+  messages_per_day: Scalars['Int']['output'];
+  messages_today: Scalars['Int']['output'];
+  tokens_per_day: Scalars['Int']['output'];
+  tokens_today: Scalars['Int']['output'];
+  tools_allowed: Scalars['Int']['output'];
+  tools_needing_approval: Scalars['Int']['output'];
+  tools_total: Scalars['Int']['output'];
+  user: AskDuncitUserRow;
+  username: Scalars['String']['output'];
+};
+
+export type AskDuncitUserPage = {
+  __typename?: 'AskDuncitUserPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AskDuncitUserRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** One person's Ask Duncit access and use. */
+export type AskDuncitUserRow = {
+  __typename?: 'AskDuncitUserRow';
+  access: AskDuncitUserAccessLevel;
+  allowed_categories?: Maybe<Array<Scalars['String']['output']>>;
+  allowed_tools: Array<Scalars['String']['output']>;
+  approval_tools: Array<Scalars['String']['output']>;
+  approve_all_writes?: Maybe<Scalars['Boolean']['output']>;
+  blocked_tools: Array<Scalars['String']['output']>;
+  customized: Scalars['Boolean']['output'];
+  disabled_features: Array<Scalars['String']['output']>;
+  expires_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  instructions: Scalars['String']['output'];
+  last_used_at?: Maybe<Scalars['String']['output']>;
+  messages: Scalars['Int']['output'];
+  messages_per_day?: Maybe<Scalars['Int']['output']>;
+  messages_per_minute?: Maybe<Scalars['Int']['output']>;
+  model: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  role_key: Scalars['String']['output'];
+  /** ROLE | CUSTOM | READ_ONLY | BLOCKED | SUSPENDED — what applies right now. */
+  state: Scalars['String']['output'];
+  suspended_reason: Scalars['String']['output'];
+  suspended_until?: Maybe<Scalars['String']['output']>;
+  tokens_per_day?: Maybe<Scalars['Int']['output']>;
+  user_id: Scalars['String']['output'];
+  user_name: Scalars['String']['output'];
+  violations: Scalars['Int']['output'];
+};
+
+export type AskDuncitUserToolPage = {
+  __typename?: 'AskDuncitUserToolPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AskDuncitUserToolRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** One tool as it stands for one person. */
+export type AskDuncitUserToolRow = {
+  __typename?: 'AskDuncitUserToolRow';
+  allowed: Scalars['Boolean']['output'];
+  approval_required: Scalars['Boolean']['output'];
+  built_in: Scalars['Boolean']['output'];
+  category: Scalars['String']['output'];
+  category_label: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** This person's own setting for it: ALLOW | BLOCK | DEFAULT. */
+  override: AskDuncitToolAccess;
+  risk: Scalars['String']['output'];
+  /** ALLOWED, or the first layer that refuses it: BLOCKED | WRITES_OFF | PERSON_ONLY | NOT_IN_APP | AREA_OFF | NO_PORTAL_ACCESS | DISABLED. */
+  standing: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
 };
 
 export type AskDuncitViolationCount = {
@@ -24223,6 +24629,8 @@ export type Mutation = {
   createAnalyticsMailSubscription: AnalyticsMailSubscription;
   createApiKey: CreatedApiKey;
   createAppPopup: AppPopup;
+  /** Adds custom context to the assistant's prompt for some roles, people, apps or pages. */
+  createAskDuncitContextBlock: AskDuncitContextBlock;
   createAskDuncitKnowledge: AskDuncitKnowledgeArticle;
   /** Save a fixed audience out of a campaign's people, such as everybody who clicked or did not open it. */
   createAudienceFromCampaign: AudienceList;
@@ -24441,6 +24849,7 @@ export type Mutation = {
    */
   deleteAppBuild: Scalars['Boolean']['output'];
   deleteAppPopup: Scalars['Boolean']['output'];
+  deleteAskDuncitContextBlock: Scalars['Boolean']['output'];
   deleteAskDuncitConversation: Scalars['Boolean']['output'];
   deleteAskDuncitKnowledge: Scalars['Boolean']['output'];
   deleteAudienceList: Scalars['Boolean']['output'];
@@ -25703,6 +26112,8 @@ export type Mutation = {
   /** Restore a code prompt's shipped default body. */
   resetAiPrompt: AiPrompt;
   resetAskDuncitRolePolicy: AskDuncitSettings;
+  /** Puts one person back to exactly what their role says and lifts any pause. */
+  resetAskDuncitUserAccess: AskDuncitUserRow;
   resetCrmEmailAiPrompt: AiPrompt;
   /** Put the theme back on the shared design tokens. */
   resetCrmEmailTheme: CrmEmailSettings;
@@ -26082,6 +26493,8 @@ export type Mutation = {
   /** Emergency stop, globally or for one role. */
   setAskDuncitKillSwitch: AskDuncitSettings;
   setAskDuncitToolAccess: AskDuncitSettings;
+  /** Allows, blocks or resets one tool for one person. */
+  setAskDuncitUserToolAccess: AskDuncitUserRow;
   /**
    * Pauses (false) or resumes (true) an offer still enrolling. Paused, it is
    * shown to nobody and takes no claim; resumed, whoever is still missing is
@@ -26783,11 +27196,18 @@ export type Mutation = {
   updateAppSettings: AppSettings;
   /** Owner edits the editable subset of an APPROVED venue (documents append-only). */
   updateApprovedVenue: Venue;
+  /** Switches the sources of the assistant's context and their sizes. */
+  updateAskDuncitContext: AskDuncitSettings;
+  updateAskDuncitContextBlock: AskDuncitContextBlock;
   updateAskDuncitControl: AskDuncitSettings;
+  /** Changes the prompt-injection settings. The always-on rules cannot be relaxed. */
+  updateAskDuncitGuard: AskDuncitSettings;
   updateAskDuncitKnowledge: AskDuncitKnowledgeArticle;
   /** Ask Duncit's models, voice and answer limits. Only the fields sent are changed. */
   updateAskDuncitModelSettings: AskDuncitSettings;
   updateAskDuncitRolePolicy: AskDuncitSettings;
+  /** Sets what one person's assistant may do: their level, tools, limits, features and extra instructions. */
+  updateAskDuncitUserAccess: AskDuncitUserRow;
   /**
    * Rewrites the template while the offer is not yet live. The economics are
    * re-checked against whoever has already enrolled, and the category is locked
@@ -28415,6 +28835,11 @@ export type MutationCreateAppPopupArgs = {
 };
 
 
+export type MutationCreateAskDuncitContextBlockArgs = {
+  input: AskDuncitContextBlockInput;
+};
+
+
 export type MutationCreateAskDuncitKnowledgeArgs = {
   input: AskDuncitKnowledgeInput;
 };
@@ -29080,6 +29505,11 @@ export type MutationDeleteAppBuildArgs = {
 
 
 export type MutationDeleteAppPopupArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAskDuncitContextBlockArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -31814,6 +32244,11 @@ export type MutationResetAskDuncitRolePolicyArgs = {
 };
 
 
+export type MutationResetAskDuncitUserAccessArgs = {
+  user_id: Scalars['ID']['input'];
+};
+
+
 export type MutationResetCrmEmailAiPromptArgs = {
   key: Scalars['String']['input'];
 };
@@ -32691,6 +33126,13 @@ export type MutationSetAskDuncitToolAccessArgs = {
   force_approval?: InputMaybe<Scalars['Boolean']['input']>;
   role: AskDuncitRoleKey;
   tool: Scalars['String']['input'];
+};
+
+
+export type MutationSetAskDuncitUserToolAccessArgs = {
+  access: AskDuncitToolAccess;
+  tool: Scalars['String']['input'];
+  user_id: Scalars['ID']['input'];
 };
 
 
@@ -34437,8 +34879,24 @@ export type MutationUpdateApprovedVenueArgs = {
 };
 
 
+export type MutationUpdateAskDuncitContextArgs = {
+  input: AskDuncitContextSourcesInput;
+};
+
+
+export type MutationUpdateAskDuncitContextBlockArgs = {
+  id: Scalars['ID']['input'];
+  input: AskDuncitContextBlockInput;
+};
+
+
 export type MutationUpdateAskDuncitControlArgs = {
   input: AskDuncitControlInput;
+};
+
+
+export type MutationUpdateAskDuncitGuardArgs = {
+  input: AskDuncitGuardInput;
 };
 
 
@@ -34456,6 +34914,12 @@ export type MutationUpdateAskDuncitModelSettingsArgs = {
 export type MutationUpdateAskDuncitRolePolicyArgs = {
   input: AskDuncitRolePolicyInput;
   role: AskDuncitRoleKey;
+};
+
+
+export type MutationUpdateAskDuncitUserAccessArgs = {
+  input: AskDuncitUserAccessInput;
+  user_id: Scalars['ID']['input'];
 };
 
 
@@ -43785,6 +44249,7 @@ export type Query = {
   askDuncitAuditTable: AskDuncitAuditPage;
   /** Whether Ask Duncit is available to the caller, in which role, with which features and suggestions. */
   askDuncitBootstrap: AskDuncitBootstrap;
+  askDuncitContextBlocksTable: AskDuncitContextBlockPage;
   askDuncitConversation: AskDuncitConversation;
   askDuncitConversationDetail?: Maybe<AskDuncitConversationDetail>;
   askDuncitConversations: AskDuncitConversationPage;
@@ -43792,6 +44257,10 @@ export type Query = {
   askDuncitCost: AskDuncitCost;
   askDuncitDashboard: AskDuncitDashboard;
   askDuncitFeedbackTable: AskDuncitFeedbackPage;
+  /** Every prompt-injection rule and whether it blocks under the current settings. */
+  askDuncitGuardRules: Array<AskDuncitGuardRule>;
+  /** Checks a message against the current prompt-injection settings. Nothing is stored and nobody is affected. */
+  askDuncitGuardTest: AskDuncitGuardVerdict;
   askDuncitKnowledgeArticle?: Maybe<AskDuncitKnowledgeArticle>;
   askDuncitKnowledgeTable: AskDuncitKnowledgePage;
   askDuncitMemory: Array<AskDuncitMemoryFact>;
@@ -43799,11 +44268,27 @@ export type Query = {
   /** Oldest→newest; pass the first message id as before to load older ones. */
   askDuncitMessages: AskDuncitMessagePage;
   askDuncitMyActions: Array<AskDuncitAction>;
+  /** Find an account by name, username or id, at least 2 characters. At most 10. */
+  askDuncitPeople: Array<AskDuncitPerson>;
   /** The AI Library code prompts Ask Duncit runs on, for Prompt Management. */
   askDuncitPromptKeys: Array<Scalars['String']['output']>;
+  /** The prompt a role would get for a question, source by source. Reads no real person. */
+  askDuncitPromptPreview: Array<AskDuncitPromptSection>;
   askDuncitSettings: AskDuncitSettings;
   askDuncitToolCategories: Array<AskDuncitToolCategory>;
+  /** How many tools one role's assistant may use, by kind. */
+  askDuncitToolSummary: AskDuncitToolSummary;
   askDuncitToolTable: AskDuncitToolPage;
+  /** One question in full: the context, searches, tool calls and events behind its answer. */
+  askDuncitTurn?: Maybe<AskDuncitTurnDetail>;
+  /** Ask Duncit Logs: one row per question with its outcome, tools, speed and cost. Narrow it to one outcome or one person. */
+  askDuncitTurnTable: AskDuncitTurnPage;
+  /** One person's access, effective limits and today's use. */
+  askDuncitUser?: Maybe<AskDuncitUserDetail>;
+  /** Every tool as it stands for one person, and the layer that decides it. role picks one of the roles they hold. */
+  askDuncitUserToolTable: AskDuncitUserToolPage;
+  /** Everyone who has used Ask Duncit or whose access was set, with what applies to them now. */
+  askDuncitUsersTable: AskDuncitUserPage;
   /** Re-checks one audit row against its tamper-evidence hash. */
   askDuncitVerifyAudit: Scalars['Boolean']['output'];
   /** What the contact mapping found for a saved list, looked up again first when it is more than an hour old. */
@@ -46885,6 +47370,11 @@ export type QueryAskDuncitBootstrapArgs = {
 };
 
 
+export type QueryAskDuncitContextBlocksTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryAskDuncitConversationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -46923,6 +47413,11 @@ export type QueryAskDuncitFeedbackTableArgs = {
 };
 
 
+export type QueryAskDuncitGuardTestArgs = {
+  text: Scalars['String']['input'];
+};
+
+
 export type QueryAskDuncitKnowledgeArticleArgs = {
   id: Scalars['ID']['input'];
 };
@@ -46950,10 +47445,57 @@ export type QueryAskDuncitMyActionsArgs = {
 };
 
 
+export type QueryAskDuncitPeopleArgs = {
+  search: Scalars['String']['input'];
+};
+
+
+export type QueryAskDuncitPromptPreviewArgs = {
+  entity_type?: InputMaybe<Scalars['String']['input']>;
+  question?: InputMaybe<Scalars['String']['input']>;
+  role: AskDuncitRoleKey;
+  surface?: InputMaybe<AskDuncitSurface>;
+};
+
+
+export type QueryAskDuncitToolSummaryArgs = {
+  role: AskDuncitRoleKey;
+};
+
+
 export type QueryAskDuncitToolTableArgs = {
   days?: InputMaybe<Scalars['Int']['input']>;
   query?: InputMaybe<TableQueryInput>;
   role: AskDuncitRoleKey;
+};
+
+
+export type QueryAskDuncitTurnArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryAskDuncitTurnTableArgs = {
+  outcome?: InputMaybe<AskDuncitTurnOutcome>;
+  query?: InputMaybe<TableQueryInput>;
+  user_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAskDuncitUserArgs = {
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryAskDuncitUserToolTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  role?: InputMaybe<AskDuncitRoleKey>;
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryAskDuncitUsersTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 

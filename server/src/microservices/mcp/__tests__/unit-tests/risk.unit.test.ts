@@ -144,6 +144,12 @@ describe('consequential writes whose names do not say so', () => {
     'setAskDuncitToolAccess',
     'updateAskDuncitControl',
     'updateAskDuncitRolePolicy',
+    'updateAskDuncitGuard',
+    'updateAskDuncitUserAccess',
+    'setAskDuncitUserToolAccess',
+    'updateAskDuncitContext',
+    'createAskDuncitContextBlock',
+    'updateAskDuncitContextBlock',
     'intelSetToolClass',
     'intelUpdateSettings',
   ])('%s changes what an AI may do', (field) => {

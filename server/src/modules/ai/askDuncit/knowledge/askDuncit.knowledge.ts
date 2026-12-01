@@ -5,6 +5,7 @@ import { FaqModel } from '@modules/support/faq/faq.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { ASK_DUNCIT_ROLE_KEYS, type AskDuncitRoleKey } from '../askDuncit.constants';
 import { recordAudit, type AuditActor } from '../audit/askDuncitAudit.service';
+import { searchTerms } from '../mcp/askDuncit.search';
 import {
   AskDuncitKnowledgeModel,
   KNOWLEDGE_KINDS,
@@ -29,6 +30,8 @@ export interface KnowledgePassage {
 }
 
 const PASSAGE_CHARS = 1200;
+/** FAQs read before the best are picked. */
+const FAQ_CANDIDATES = 40;
 const PARTNER_ROLES: ReadonlySet<AskDuncitRoleKey> = new Set(['HOST', 'VENUE_OWNER', 'ECOMM_BRAND']);
 
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
@@ -63,24 +66,35 @@ async function searchKb(query: string, role: AskDuncitRoleKey, limit: number): P
 }
 
 async function searchFaqs(query: string, role: AskDuncitRoleKey, limit: number): Promise<KnowledgePassage[]> {
-  const words = keywordsOf(query);
+  const words = [...new Set([...keywordsOf(query), ...searchTerms(query).filter((word) => word.length >= 3)])].slice(0, 8);
   if (!words.length) return [];
   const audiences = PARTNER_ROLES.has(role) ? ['APP', 'PARTNERS'] : ['APP'];
+  const patterns = words.map((word) => new RegExp(escapeRegex(word), 'i'));
   const rows = await FaqModel.find({
     is_active: true,
     audience: { $in: audiences },
-    $or: words.map((word) => ({ question: new RegExp(escapeRegex(word), 'i') })),
+    $or: patterns.flatMap((pattern) => [{ question: pattern }, { answer: pattern }]),
   })
     .select('question answer')
-    .limit(limit)
+    .limit(FAQ_CANDIDATES)
     .lean<Array<{ _id: Types.ObjectId; question: string; answer: string }>>();
-  return rows.map((r) => ({ id: String(r._id), title: r.question, body: r.answer.slice(0, PASSAGE_CHARS), source: 'FAQ' }));
+  // The FAQ whose own question uses the most of the words comes first.
+  const scoreOf = (row: { question: string; answer: string }) =>
+    patterns.reduce((sum, pattern) => sum + (pattern.test(row.question) ? 3 : 0) + (pattern.test(row.answer) ? 1 : 0), 0);
+  const best = rows
+    .map((row) => ({ row, score: scoreOf(row) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ row }) => row);
+  return best.map((r) => ({ id: String(r._id), title: r.question, body: r.answer.slice(0, PASSAGE_CHARS), source: 'FAQ' }));
 }
 
-export async function searchKnowledge(query: string, role: AskDuncitRoleKey, limit = 4): Promise<KnowledgePassage[]> {
+export async function searchKnowledge(query: string, role: AskDuncitRoleKey, limit = 4, sources: { faqs?: boolean } = {}): Promise<KnowledgePassage[]> {
   const text = query.trim().slice(0, 300);
   if (!text) return [];
-  const [kb, faqs] = await Promise.all([searchKb(text, role, limit), searchFaqs(text, role, 2)]);
+  // The same question in Duncit's own words, so a Hinglish one finds an English article.
+  const searched = [text, ...searchTerms(text)].join(' ');
+  const [kb, faqs] = await Promise.all([searchKb(searched, role, limit), sources.faqs === false ? [] : searchFaqs(text, role, limit)]);
   return [...kb, ...faqs].slice(0, limit);
 }
 

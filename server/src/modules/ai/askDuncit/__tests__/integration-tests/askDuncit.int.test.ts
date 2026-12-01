@@ -25,8 +25,8 @@ import { AskDuncitMessageModel } from '../../conversation/askDuncitMessage.model
 import { searchKnowledge } from '../../knowledge/askDuncit.knowledge';
 import { AskDuncitKnowledgeModel } from '../../knowledge/askDuncitKnowledge.model';
 import { askDuncitQuota } from '../../quota/askDuncit.quota';
-import { defaultRolePolicy, DEFAULT_FEATURES } from '../../settings/askDuncitSettings.defaults';
-import type { TurnContext } from '../../turn/askDuncit.context';
+import { defaultRolePolicy, DEFAULT_FEATURES, DEFAULT_GUARD } from '../../settings/askDuncitSettings.defaults';
+import { emptyTrace, type TurnContext } from '../../turn/askDuncit.context';
 
 const run = runToolCall as jest.Mock;
 const ALICE = new Types.ObjectId().toString();
@@ -53,8 +53,9 @@ function ctxFor(userId: string, allowed: McpTool[] = [follow, unfollow, cancel])
     user: { id: userId, roles: ['USER'] },
     role: 'MEMBER',
     actor: { user_id: userId, role_key: 'MEMBER' },
-    settings: { features: { ...DEFAULT_FEATURES } },
+    settings: { features: { ...DEFAULT_FEATURES }, guard: DEFAULT_GUARD },
     policy: defaultRolePolicy('MEMBER'),
+    trace: emptyTrace(),
     caps: { byName: new Map(allowed.map((t) => [t.name, t])), tools: allowed, canWrite: true, scopes: [], requiresApproval: () => true },
     session: { catalog: { tools: [follow, unfollow, cancel] } },
   } as unknown as TurnContext;

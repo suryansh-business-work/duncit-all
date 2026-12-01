@@ -578,6 +578,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.inbox.newMessageNoAccounts": [
     "No connected Instagram or Facebook account can send messages yet. Connect one, or reconnect it to grant messaging, under Social media › Accounts.",
   ],
+  // Ask Duncit: the box keeps its hint on one line, and the logs page became Ask Duncit Logs.
+  "askDuncit.composer.placeholder": ["Ask anything about Duncit…"],
+  "ai.askDuncit.logs.title": ["Chat history & logs"],
+  "ai.askDuncit.logs.subtitle": ["Every conversation and the immutable trail of what happened in it."],
   // WhatsApp's quality and messaging limit read as Meta means them.
   "marketing.campaigns.whatsapp.quality.green": ["Good"],
   "marketing.campaigns.whatsapp.cost.overLimit": [

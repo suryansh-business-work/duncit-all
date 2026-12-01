@@ -5241,7 +5241,10 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `applyDelta` / `applyToolEvent` / `applyActionEvent` | state transitions | Streamed text, tool progress, proposed changes. |
 | `applyFinal` / `applyFailure` | state transitions | The stored message replaces the stream; or the failure with its code. |
 | `prependOlder` | `(state, older, hasMore)` | Older page above, de-duplicated. |
-| `pageContextFromPath` | `(path) => AskDuncitPageContext` | The entity on screen. |
+| `pageContextFromPath` | `(path) => AskDuncitPageContext` | The entity on screen. A pod on its club's page is `club/pod`. |
+| `visibleToolCalls` / `runningToolTitle` | `(calls) => calls` / `(calls) => string \| null` | What the assistant did for the person (its own plumbing left out), and what it is doing now. |
+| `streamingIdOf` / `STALE_ANSWER_MS` / `ASK_DUNCIT_RESYNC_MS` | `(messages, now?) => id \| null` | The answer still being written in a conversation just opened (not one that died), and how often it is read again. |
+| `appPathOf` | `(href, appHosts) => string \| null` | The path a link opens inside the app, or null for any other site. |
 | `isNearBottom` / `NEAR_BOTTOM_PX` | `(offset, threshold?) => boolean` / `80` | Keep following new text only while the reader is at the bottom. |
 | `roleLabelKey`, `suggestionText`, `alertText`, `unavailableKey`, `errorKey`, `actionStatusKey`, `toolStatusKey` | key builders | Localization keys for every server code. |
 | `canDecide` | `(action, now?) => boolean` | Pending and not expired. |

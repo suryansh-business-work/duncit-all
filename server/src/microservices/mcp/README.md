@@ -377,6 +377,22 @@ an Intel user never gets the AI console's other tools. Approving what Intel prop
 (`intelDecideApproval`) is not a tool; a person does it in Intel. The same holds for Ask Duncit
 (`decideAskDuncitAction`).
 
+### Ask Duncit access, guard and context (derived from GraphQL)
+
+On `ai`: logs (`askDuncitTurnTable`, `askDuncitTurn`), people (`askDuncitUsersTable`, `askDuncitUser`,
+`askDuncitUserToolTable`, `askDuncitPeople`), the prompt-injection settings (`askDuncitGuardRules`,
+`askDuncitGuardTest`, `updateAskDuncitGuard`) and the prompt context (`askDuncitContextBlocksTable`,
+`askDuncitPromptPreview`, `updateAskDuncitContext`, the context blocks). What one person's assistant may do,
+the guard and what every answer is told are confirmed tools; access and guard are SUPER_ADMIN only, checked by
+the resolver. None of them is reachable by Ask Duncit itself.
+
+### Staff-only fields of a result (`catalog/staff-fields.ts`)
+
+A tool's result selects every plain field of its type. A few of them (`User.data_issues`, the last-activity
+fields) answer staff only and are non-null, so asking for one on a member's behalf emptied the whole answer —
+after a write had run. They are selected behind `@include(if: $mcp_staff_fields)`, which the pipeline turns on
+only for the roles that read them in a console. `staff-fields.unit.test.ts` fails on a new one that is not listed.
+
 ### Venue-offer pricing switches (derived from GraphQL)
 
 Whether a price offered for a venue already includes the venue's GST and Duncit's venue commission,

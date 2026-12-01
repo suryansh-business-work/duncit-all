@@ -31,6 +31,11 @@ export interface AskDuncitRolePolicy {
   blocked_tools: string[];
   /** WRITE tools that must be approved even when approve_all_writes is off. */
   approval_tools: string[];
+  /**
+   * Only what the member apps themselves send (mcp/appOperations.generated.ts),
+   * never a console's operation that happens to share an area. Off for staff.
+   */
+  app_tools_only: boolean;
   /** Every write waits for the person's explicit yes (destructive ones always do). */
   approve_all_writes: boolean;
   messages_per_minute: number;
@@ -54,6 +59,49 @@ export interface AskDuncitFeatures {
   chat_history: boolean;
 }
 
+/** How a message or a piece of content that looks like an injection is treated. */
+export const GUARD_STRICTNESS = ['STANDARD', 'STRICT'] as const;
+export type GuardStrictness = (typeof GUARD_STRICTNESS)[number];
+export const FLAGGED_CONTENT_MODES = ['FENCE', 'WITHHOLD'] as const;
+export type FlaggedContentMode = (typeof FLAGGED_CONTENT_MODES)[number];
+
+/**
+ * The prompt-injection settings. They only ever ADD protection: the blocking
+ * rules (guard/askDuncit.guard.ts) stay on whatever is saved here.
+ */
+export interface AskDuncitGuard {
+  /** STRICT also blocks the rules that otherwise only flag. */
+  strictness: GuardStrictness;
+  /** Refuse a message that claims a role or asks for other people's data. */
+  block_escalation: boolean;
+  /** Files, tool results and articles that look like instructions: fenced, or kept from the model. */
+  flagged_content: FlaggedContentMode;
+  /** Remove links that do not lead to Duncit from answers. */
+  block_external_links: boolean;
+  /** Extra phrases that refuse a message — plain text, any case. */
+  blocked_phrases: string[];
+  /** Pause a person after repeated injection attempts. */
+  auto_suspend: boolean;
+  suspend_after: number;
+  suspend_window_minutes: number;
+  suspend_hours: number;
+}
+
+/** Where the assistant's context comes from, and how much of it. */
+export interface AskDuncitContextSources {
+  account_snapshot: boolean;
+  upcoming_bookings: boolean;
+  selected_city: boolean;
+  current_page: boolean;
+  app_guide: boolean;
+  faqs: boolean;
+  custom_blocks: boolean;
+  likely_tools: boolean;
+  likely_tool_count: number;
+  knowledge_passages: number;
+  max_context_chars: number;
+}
+
 export interface AskDuncitSettingsValue {
   enabled: boolean;
   /** The emergency stop for every role. */
@@ -74,13 +122,15 @@ export interface AskDuncitSettingsValue {
   /** A message whose evaluated confidence is below this is marked low-confidence. */
   low_confidence_threshold: number;
   features: AskDuncitFeatures;
+  guard: AskDuncitGuard;
+  context: AskDuncitContextSources;
   roles: AskDuncitRolePolicy[];
   updated_at: string | null;
   updated_by: string | null;
 }
 
 export type AskDuncitSettingsInput = Partial<
-  Omit<AskDuncitSettingsValue, 'roles' | 'features' | 'updated_at' | 'updated_by'>
-> & { features?: Partial<AskDuncitFeatures> };
+  Omit<AskDuncitSettingsValue, 'roles' | 'features' | 'guard' | 'context' | 'updated_at' | 'updated_by'>
+> & { features?: Partial<AskDuncitFeatures>; guard?: Partial<AskDuncitGuard>; context?: Partial<AskDuncitContextSources> };
 
 export type AskDuncitRolePolicyInput = Partial<Omit<AskDuncitRolePolicy, 'role_key'>>;

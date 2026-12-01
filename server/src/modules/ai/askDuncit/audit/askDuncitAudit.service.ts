@@ -53,6 +53,8 @@ const SEVERITY_BY_TYPE: Partial<Record<AuditType, AuditSeverity>> = {
   OUT_OF_CONTEXT: 'WARN',
   ERROR: 'WARN',
   SETTINGS_CHANGED: 'WARN',
+  ACCESS_CHANGED: 'WARN',
+  CONTEXT_CHANGED: 'WARN',
 };
 
 /**

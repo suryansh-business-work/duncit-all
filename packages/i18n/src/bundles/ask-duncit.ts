@@ -16,6 +16,9 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
       subtitle: 'Your Duncit assistant',
     },
     newChat: 'New chat',
+    copy: 'Copy answer',
+    copied: 'Answer copied',
+    copyFailed: 'Could not copy the answer.',
     loading: 'Loading Ask Duncit…',
     loadingOlder: 'Loading earlier messages…',
     retry: 'Try again',
@@ -73,7 +76,7 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
     },
     composer: {
       label: 'Message Ask Duncit',
-      placeholder: 'Ask anything about Duncit…',
+      placeholder: 'Ask Duncit anything…',
       send: 'Send',
       stop: 'Stop answering',
       attach: 'Attach a file',
@@ -143,6 +146,8 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
       KILL_SWITCH: 'Ask Duncit is paused for now. Please check back soon.',
       DISABLED: 'Ask Duncit isn’t available yet.',
       ROLE_DISABLED: 'Ask Duncit isn’t available for this role yet.',
+      USER_BLOCKED: 'Ask Duncit is switched off for your account. Contact support if you think this is a mistake.',
+      USER_SUSPENDED: 'Ask Duncit is paused for your account for now. Please try again later.',
     },
     handover: {
       open: 'Talk to a person',

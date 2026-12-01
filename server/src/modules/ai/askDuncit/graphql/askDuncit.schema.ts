@@ -96,7 +96,7 @@ export const askDuncitTypeDefs = gql`
 
   type AskDuncitBootstrap {
     available: Boolean!
-    "KILL_SWITCH | DISABLED | ROLE_DISABLED — the app words it."
+    "KILL_SWITCH | DISABLED | ROLE_DISABLED | USER_BLOCKED | USER_SUSPENDED — the app words it."
     unavailable_reason: String
     role_key: AskDuncitRoleKey!
     held_roles: [AskDuncitRoleKey!]!

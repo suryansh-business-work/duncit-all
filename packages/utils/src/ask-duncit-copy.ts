@@ -21,6 +21,8 @@ export const UNAVAILABLE_KEYS = {
   KILL_SWITCH: 'askDuncit.unavailable.KILL_SWITCH',
   DISABLED: 'askDuncit.unavailable.DISABLED',
   ROLE_DISABLED: 'askDuncit.unavailable.ROLE_DISABLED',
+  USER_BLOCKED: 'askDuncit.unavailable.USER_BLOCKED',
+  USER_SUSPENDED: 'askDuncit.unavailable.USER_SUSPENDED',
 } as const satisfies Readonly<Record<string, string>>;
 
 export const ERROR_KEYS = {

@@ -48,6 +48,8 @@ export interface GraphQLTool extends ToolBase {
   operationName: string;
   /** The GraphQL argument names — the only keys forwarded as variables. */
   argNames: readonly string[];
+  /** The result selects staff-only fields, switched on per caller (catalog/staff-fields.ts). */
+  staffFields?: boolean;
 }
 
 export interface ToolAnnotationOverrides {

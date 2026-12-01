@@ -3,7 +3,7 @@
  * HTML or a non-web link through, and must keep lists and emphasis intact.
  */
 import { describe, expect, it } from 'vitest';
-import { markdownToPlainText, parseAnswerMarkdown, parseInline } from '../src/ask-duncit-markdown';
+import { appPathOf, markdownToPlainText, parseAnswerMarkdown, parseInline } from '../src/ask-duncit-markdown';
 
 describe('parseInline', () => {
   it('reads bold, italic, code and a safe link in order', () => {
@@ -27,6 +27,23 @@ describe('parseInline', () => {
 
   it('leaves HTML as text — nothing is ever rendered as markup', () => {
     expect(parseInline('<img src=x onerror=alert(1)>')).toEqual([{ text: '<img src=x onerror=alert(1)>' }]);
+  });
+});
+
+describe('appPathOf', () => {
+  const hosts = ['mweb.duncit.com'];
+
+  it('gives the path of the app’s own pages, query and all', () => {
+    expect(appPathOf('https://mweb.duncit.com/club/a/pod/b?x=1#y', hosts)).toBe('/club/a/pod/b?x=1#y');
+    expect(appPathOf('HTTPS://MWEB.duncit.com', hosts)).toBe('/');
+    expect(appPathOf('https://mweb.duncit.com?tab=1', hosts)).toBe('/?tab=1');
+  });
+
+  it('is null for any other site, one that only looks alike included', () => {
+    expect(appPathOf('https://duncit.com/faq', hosts)).toBeNull();
+    expect(appPathOf('https://mweb.duncit.com.evil.io/x', hosts)).toBeNull();
+    expect(appPathOf('https://evil.io/mweb.duncit.com', hosts)).toBeNull();
+    expect(appPathOf('mailto:hi@duncit.com', hosts)).toBeNull();
   });
 });
 

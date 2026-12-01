@@ -98,6 +98,10 @@ import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
 import { SPEECH_BUNDLE } from './bundles/speech';
 import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
+import { SIMULATOR_BUNDLE } from './bundles/simulator';
+import { SIMULATOR_ADMIN_BUNDLE } from './bundles/simulator-admin';
+import { SIMULATOR_STUDIO_BUNDLE } from './bundles/simulator-studio';
+import { SIMULATOR_EDITOR_BUNDLE } from './bundles/simulator-editor';
 import { WEBSITE_BUNDLE } from './bundles/website';
 import { WEBSITE_APP_BUNDLE } from './bundles/website-app';
 import { WHATSAPP_BUNDLE } from './bundles/whatsapp';
@@ -196,6 +200,10 @@ export {
   TECH_BUNDLE,
   SPEECH_BUNDLE,
   TECH_MOBILE_BUNDLE,
+  SIMULATOR_BUNDLE,
+  SIMULATOR_ADMIN_BUNDLE,
+  SIMULATOR_STUDIO_BUNDLE,
+  SIMULATOR_EDITOR_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
   WITHDRAW_BUNDLE,
@@ -395,6 +403,10 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   tech: TECH_BUNDLE,
   techMobile: TECH_MOBILE_BUNDLE,
   speech: SPEECH_BUNDLE,
+  simulator: SIMULATOR_BUNDLE,
+  simulatorAdmin: SIMULATOR_ADMIN_BUNDLE,
+  simulatorStudio: SIMULATOR_STUDIO_BUNDLE,
+  simulatorEditor: SIMULATOR_EDITOR_BUNDLE,
   website: WEBSITE_BUNDLE,
   websiteApp: WEBSITE_APP_BUNDLE,
   whatsapp: WHATSAPP_BUNDLE,

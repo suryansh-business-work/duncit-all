@@ -152,6 +152,7 @@ export type { PortalLoginAppConfig, PortalLoginPageProps, PortalLoginSession } f
 
 // The shared welcome dashboard + "Your account" card (previously 5 identical portal copies).
 export { AccountSummaryCard, type AccountSummaryUser } from './dashboard/AccountSummaryCard';
+export { DashboardHeading } from './dashboard/DashboardHeading';
 export { WelcomeDashboard, type WelcomeDashboardProps } from './dashboard/WelcomeDashboard';
 
 // Test-only provider so portal tests that used local ColorModeContext shims keep working.

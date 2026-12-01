@@ -20,11 +20,10 @@ vi.mock('@duncit/shell', async (importOriginal) => {
 });
 
 describe('DashboardPage', () => {
-  it('renders the shared welcome dashboard with the portal name, tagline and modules', () => {
+  it('renders the shared welcome dashboard with the portal name and modules', () => {
     renderWithProviders(<DashboardPage />);
     expect(screen.getByTestId('welcome')).toHaveTextContent(appConfig.name);
     expect(dash.props.name).toBe(appConfig.name);
-    expect(dash.props.tagline).toBe(appConfig.tagline);
     expect(dash.props.modules).toEqual(appConfig.modules ?? []);
   });
 });

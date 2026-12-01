@@ -74,7 +74,7 @@ describe('Onboarding · Access & navigation (run account, password CHANGED)', ()
   it('OAN-01 the sidebar lists every onboarding area, and Meeting Availability opens its page', () => {
     signInOnboarding(account);
     cy.visitPortal('onboarding', '/');
-    cy.byTestId('onboarding-dashboard-title').should('contain.text', 'Welcome back');
+    cy.byTestId('dashboard-heading').should('have.text', 'Onboarding dashboard');
     openAllNavGroups();
     for (const to of LEAVES) navLeaf(to).should('exist');
     navLeaf('/meetings/availability').click();
@@ -85,7 +85,7 @@ describe('Onboarding · Access & navigation (run account, password CHANGED)', ()
   it('OAN-02 the e-commerce entries follow is_product_visible: listed and open while on, gone and /ecomm-brands sent home while off', () => {
     signInOnboarding(account);
     cy.visitPortal('onboarding', '/');
-    cy.byTestId('onboarding-dashboard-title').should('be.visible');
+    cy.byTestId('dashboard-heading').should('exist');
     openAllNavGroups();
     for (const to of ECOMM_LEAVES) navLeaf(to).should(ecommOn ? 'exist' : 'not.exist');
 
@@ -96,7 +96,7 @@ describe('Onboarding · Access & navigation (run account, password CHANGED)', ()
       cy.location('pathname').should('eq', '/ecomm-brands');
     } else {
       cy.location('pathname').should('eq', '/');
-      cy.byTestId('onboarding-dashboard-title').should('be.visible');
+      cy.byTestId('dashboard-heading').should('exist');
     }
   });
 
@@ -104,7 +104,7 @@ describe('Onboarding · Access & navigation (run account, password CHANGED)', ()
     signInOnboarding(account);
     cy.visitPortal('onboarding', '/no-such-onboarding-page');
     cy.location('pathname').should('eq', '/');
-    cy.byTestId('onboarding-dashboard-title').should('contain.text', 'Welcome back');
+    cy.byTestId('dashboard-heading').should('have.text', 'Onboarding dashboard');
   });
 
   it('OAN-04 without ONBOARDING_MANAGER the sign-in is refused, another portal’s token cannot read surveys, and the denied banner names the console', () => {

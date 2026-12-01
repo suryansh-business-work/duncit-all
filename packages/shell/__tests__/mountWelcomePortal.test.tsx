@@ -79,7 +79,7 @@ const config: AppConfig = {
 
 const logsPortal = { info: vi.fn() } as unknown as MountPortalOptions['logsPortal'];
 
-type ExtraOptions = Pick<Parameters<typeof mountWelcomePortal>[0], 'routes' | 'home' | 'i18nFallback'>;
+type ExtraOptions = Pick<Parameters<typeof mountWelcomePortal>[0], 'routes' | 'home' | 'i18nFallback' | 'typePolicies'>;
 
 function mount(appConfig: AppConfig = config, extra: ExtraOptions = {}) {
   mountWelcomePortal({
@@ -131,7 +131,7 @@ describe('mountWelcomePortal', () => {
   it('boots the runtime and the provider stack with this console and its address', () => {
     const options = mount();
 
-    expect(mocks.runtimeArgs).toEqual([config, 'https://staging.server.duncit.com/graphql']);
+    expect(mocks.runtimeArgs).toEqual([config, 'https://staging.server.duncit.com/graphql', undefined]);
     expect(options.config).toBe(config);
     expect(options.apolloClient).toEqual({ __client: 'analytics' });
     expect(options.graphqlUrl).toBe('https://staging.server.duncit.com/graphql');
@@ -140,14 +140,20 @@ describe('mountWelcomePortal', () => {
     expect(mocks.loaderClient).toEqual({ __client: 'analytics' });
   });
 
-  it('renders the welcome dashboard inside the chrome at /, with the translated tagline', () => {
+  it("hands the console's own cache rules to its client", () => {
+    const typePolicies = { WorkflowNode: { keyFields: false } } as const;
+    mount(config, { typePolicies });
+
+    expect(mocks.runtimeArgs?.[2]).toBe(typePolicies);
+  });
+
+  it('renders the welcome dashboard inside the chrome at /', () => {
     renderAt('/');
 
     expect(screen.getByTestId('chrome')).toContainElement(screen.getByTestId('welcome'));
     expect(mocks.dashboardProps).toEqual({
       dashboardId: 'analytics.overview',
       name: 'Analytics',
-      tagline: 'translated shell.portal.analytics.tagline',
       modules: [],
     });
   });
@@ -157,12 +163,6 @@ describe('mountWelcomePortal', () => {
 
     expect(screen.getByTestId('chrome')).toContainElement(screen.getByTestId('logs-dashboard'));
     expect(screen.queryByTestId('welcome')).not.toBeInTheDocument();
-  });
-
-  it('shows the literal tagline when the console has no key for it', () => {
-    renderAt('/', { ...config, taglineKey: undefined });
-
-    expect(mocks.dashboardProps?.tagline).toBe('Every number Duncit runs on.');
   });
 
   it('renders the login page without the chrome', () => {

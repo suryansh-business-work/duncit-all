@@ -19,10 +19,9 @@ export { MovedToConsole } from '../../../../../packages/shell/src/chrome/MovedTo
 
 export const AppIcon = ({ name }: any) => <span data-testid="app-icon">{name}</span>;
 
-export const WelcomeDashboard = ({ name, tagline, children }: any) => (
+export const WelcomeDashboard = ({ name, children }: any) => (
   <div data-testid="welcome-dashboard">
     <span>{name}</span>
-    <span>{tagline}</span>
     {children}
   </div>
 );

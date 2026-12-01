@@ -6,9 +6,9 @@ import { expectConfirm, grantRoles, restoreStaffRoles, staffAccount } from '../.
  * Portal Shell › Dashboard layout: Reset to default (ConfirmDialog →
  * `ResetDashboardLayout`) deletes this person's saved arrangement for good, a
  * reset the server refuses is reported inline, and the me-driven welcome
- * dashboard (WelcomeDashboard, mounted by the Finance console at /) greets the
- * signed-in person with their roles and account card — or shows the parsed API
- * error when `me` fails. Legal's `legal.overview` is the dashboard rearranged;
+ * dashboard (WelcomeDashboard, mounted by the Finance console at /) shows the
+ * signed-in person's account card, with no greeting and no roles — or the parsed
+ * API error when `me` fails. Legal's `legal.overview` is the dashboard rearranged;
  * FINANCE_USER is granted for the welcome scenarios and removed in `after()`.
  */
 
@@ -83,15 +83,14 @@ describe('Portal Shell · Dashboard layout (Legal and Finance, run account)', ()
     cy.byTestId('app-shell-main').should('contain.text', 'Could not reset your layout. Please try again.');
   });
 
-  it('DL-03 the welcome dashboard greets the person by first name, with their roles and account card', () => {
+  it('DL-03 the welcome dashboard shows the account card, with no greeting and no roles', () => {
     grantRoles(account, ['FINANCE_USER']);
     cy.apiPortalLogin('finance', account.email, runPasswordNow(account));
     cy.interceptOperation('DashboardMe');
     openSignedIn('finance', '/');
-    cy.wait('@DashboardMe').its('response.body.data.me').then((me: { first_name?: string; email: string }) => {
-      cy.byTestId('app-shell-main').should('contain.text', `Welcome back, ${me.first_name || 'there'}`);
-      cy.byTestId('app-shell-main').should('contain.text', 'FINANCE USER');
+    cy.wait('@DashboardMe').its('response.body.data.me').then((me: { email: string }) => {
       cy.byTestId('account-summary-card').should('contain.text', 'Your account').and('contain.text', me.email);
+      cy.byTestId('app-shell-main').should('not.contain.text', 'Welcome back').and('not.contain.text', 'FINANCE USER');
     });
   });
 

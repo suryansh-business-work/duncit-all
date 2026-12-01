@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, Chip, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Typography } from '@mui/material';
 import { parseApiError } from '@duncit/utils';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { AppModule } from '../../types';
 import { AccountSummaryCard } from '../AccountSummaryCard';
+import { DashboardHeading } from '../DashboardHeading';
 import { ModuleCard } from './ModuleCard';
 
 const DASHBOARD_ME = gql`
@@ -19,7 +20,6 @@ const DASHBOARD_ME = gql`
       email
       phone_number
       phone_extension
-      roles
       created_at
     }
   }
@@ -32,10 +32,8 @@ export type WelcomeDashboardProps = Readonly<{
    * share (and overwrite) one arrangement.
    */
   dashboardId: string;
-  /** Portal short name (`appConfig.name`) — heads the modules section ("HR modules"). */
+  /** Portal short name (`appConfig.name`) — names the page and heads the modules section ("HR modules"). */
   name: string;
-  /** Sub-header line under the greeting (`appConfig.tagline`). */
-  tagline: string;
   /**
    * "Coming soon" module cards (`appConfig.modules`). When provided (even `[]`)
    * each becomes a widget after the account card — the hr/employee/ads-portal
@@ -47,25 +45,20 @@ export type WelcomeDashboardProps = Readonly<{
    * below it — the finance layout (its KPI "overview" section goes here).
    */
   children?: ReactNode;
-  /** Show the role chips under the greeting. The header's role info covers them where off. */
-  showRoles?: boolean;
 }>;
 
 /**
- * The `me`-query welcome dashboard (greeting + role chips + account card)
- * previously duplicated as `pages/DashboardPage.tsx` across five portals.
+ * The `me`-query dashboard (body + account card + modules) previously
+ * duplicated as `pages/DashboardPage.tsx` across five portals.
  *
- * It renders through the shared grid, so the greeting stays a fixed header
- * while the body, the account card and every module tile are widgets the
- * reader can arrange and keep.
+ * It renders through the shared grid, so the body, the account card and every
+ * module tile are widgets the reader can arrange and keep.
  */
 export function WelcomeDashboard({
   dashboardId,
   name,
-  tagline,
   modules,
   children,
-  showRoles = true,
 }: WelcomeDashboardProps) {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery<any>(DASHBOARD_ME, { fetchPolicy: 'cache-and-network' });
@@ -83,7 +76,6 @@ export function WelcomeDashboard({
     return <Alert severity="error">{parseApiError(error)}</Alert>;
   }
 
-  const firstName = me?.first_name || me?.full_name?.split(' ')[0] || 'there';
   const widgets: DashboardWidget[] = [];
   let row = 0;
 
@@ -149,31 +141,5 @@ export function WelcomeDashboard({
     }
   }
 
-  return (
-    <DuncitDashboard
-      dashboardId={dashboardId}
-      header={
-        <Box>
-          <Typography variant="h5" sx={{
-            fontWeight: 800
-          }}>
-            {t('shell.welcome.greeting', { vars: { name: firstName } })}
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            {tagline}
-          </Typography>
-          {showRoles && (
-            <Stack direction="row" spacing={1} sx={{ mt: 1.25, flexWrap: 'wrap', gap: 1 }}>
-              {(me?.roles ?? []).map((role: string) => (
-                <Chip key={role} label={role.replaceAll('_', ' ')} color="primary" variant="outlined" size="small" />
-              ))}
-            </Stack>
-          )}
-        </Box>
-      }
-      widgets={widgets}
-    />
-  );
+  return <DuncitDashboard dashboardId={dashboardId} header={<DashboardHeading name={name} />} widgets={widgets} />;
 }

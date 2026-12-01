@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { TypePolicies } from '@apollo/client';
 import { useNavigate } from 'react-router';
 import { useUserData } from '@duncit/user-context';
 import { AppShell } from '../chrome/AppShell';
@@ -38,7 +39,8 @@ export interface PortalRuntime {
   LoginPage: () => ReactNode;
 }
 
-export function createPortalRuntime(config: AppConfig, graphqlUrl: string): PortalRuntime {
+/** `typePolicies` replaces the client's own: a console with ids that are unique only inside their parent says so there. */
+export function createPortalRuntime(config: AppConfig, graphqlUrl: string, typePolicies?: TypePolicies): PortalRuntime {
   const session = createSession(config.tokenKey, config.requiredRoles, config.fullName);
 
   const apolloClient = createApolloClient({
@@ -47,6 +49,7 @@ export function createPortalRuntime(config: AppConfig, graphqlUrl: string): Port
     // Names this console for the platform rate limiter, so it carries its own
     // ceiling instead of sharing one with every other portal.
     app: config.key,
+    typePolicies,
   });
 
   /**

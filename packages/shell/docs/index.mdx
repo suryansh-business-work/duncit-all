@@ -51,6 +51,7 @@ exports:
   - 'useBranding'
   - 'getSafeRedirectPath'
   - 'parseEnvRoles'
+  - 'DashboardHeading'
   - 'WelcomeDashboard'
   - 'AccountSummaryCard'
   - 'Taskbar'
@@ -492,6 +493,7 @@ mountWelcomePortal({
 | `routes` | `(authed) => ReactNode` | no | The console's own `<Route>`s. `authed(<Page />)` puts a page behind the login gate and inside the chrome. They sit before the catch-all, so an unknown path still opens `/`. |
 | `home` | `ReactElement` | no | The console's own page at `/` in place of the welcome dashboard, behind the same login gate and chrome. The Logs console passes its Logs dashboard here. |
 | `i18nFallback` | `FlatCatalogue` | no | The copy those screens read, compiled in — passed straight to `mountPortal`. |
+| `typePolicies` | `TypePolicies` | no | The Apollo cache's rules, replacing the shell's own. The Workflows console says that a step's id is unique only inside its workflow. |
 
 A console that outgrows it (Communications did) builds the same pieces itself —
 `createPortalRuntime(appConfig, resolvePortalGraphqlUrl(import.meta.env))` + `mountPortal` with its own

@@ -19,8 +19,8 @@ vi.mock('@duncit/shell', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@duncit/shell')>();
   return {
     ...actual,
-    // The real greeting needs the `me` query and the layout grid; the page's job is only to hand both its body.
-    WelcomeDashboard: (props: { dashboardId: string; tagline: string; children?: ReactNode }) => {
+    // The real one needs the `me` query and the layout grid; the page's job is only to hand it its body.
+    WelcomeDashboard: (props: { dashboardId: string; children?: ReactNode }) => {
       welcomeProps(props);
       return <div data-testid="welcome">{props.children}</div>;
     },
@@ -164,11 +164,11 @@ describe('a failed load', () => {
 });
 
 describe('the page', () => {
-  it("puts the overview inside the shared greeting, under this console's own layout key and tagline", async () => {
+  it("puts the overview inside the shared dashboard, under this console's own layout key", async () => {
     renderWith([ok(BOARD)], <TargetsDashboardPage />);
     expect(await screen.findByTestId('targets-dashboard')).toBeInTheDocument();
     expect(welcomeProps).toHaveBeenCalledWith(
-      expect.objectContaining({ dashboardId: 'targets.overview', tagline: 'Every goal Duncit is chasing, in one place.' })
+      expect.objectContaining({ dashboardId: 'targets.overview', name: 'Targets' })
     );
   });
 });

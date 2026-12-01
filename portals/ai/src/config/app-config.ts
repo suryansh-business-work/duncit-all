@@ -26,6 +26,19 @@ export const appConfig = {
   nav: [
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     {
+      label: 'Usage & Limits', labelKey: 'shell.nav.aiUsageLimits',
+      icon: 'payments',
+      children: [
+        { label: 'Overview', labelKey: 'shell.nav.overview', to: '/limits', icon: 'dashboard' },
+        { label: 'People', labelKey: 'shell.nav.aiLimitPeople', to: '/limits/people', icon: 'people' },
+        { label: 'Apps & Portals', labelKey: 'shell.nav.aiLimitApps', to: '/limits/apps', icon: 'hub' },
+        { label: 'History', labelKey: 'shell.nav.history', to: '/limits/history', icon: 'analytics' },
+        { label: 'Own Subscriptions', labelKey: 'shell.nav.aiOwnSubscriptions', to: '/limits/subscriptions', icon: 'wallet' },
+        { label: 'Requests', labelKey: 'shell.nav.aiLimitRequests', to: '/limits/requests', icon: 'notifications' },
+        { label: 'Settings', labelKey: 'shell.nav.settings', to: '/limits/settings', icon: 'settings' },
+      ],
+    },
+    {
       label: 'AI Library', labelKey: 'shell.nav.aiLibrary',
       icon: 'library',
       children: [

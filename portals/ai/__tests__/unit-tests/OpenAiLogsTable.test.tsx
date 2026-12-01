@@ -106,7 +106,7 @@ describe('OpenAiLogsTable', () => {
   it('leaves the error column quiet on a success', async () => {
     mount([row()]);
 
-    expect(await screen.findByText('—')).toBeInTheDocument();
+    expect((await screen.findByTestId('cell-error_message')).textContent).toBe('—');
   });
 
   it('shows the whole failure message when there is one', async () => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { socketOrigin } from '@duncit/shell';
+import { aiLimitFromCode, raiseAiLimit } from '@duncit/utils';
 import { graphqlUrl } from '../runtime';
 import { authToken } from './rest';
 
@@ -24,6 +25,8 @@ export interface ToolFrame {
 export interface DoneFrame {
   message_id: string;
   conversation_id: string;
+  /** Why the answer failed, when it did. */
+  error_code?: string | null;
 }
 export interface TitleFrame {
   conversation_id: string;
@@ -52,7 +55,11 @@ export function useIntelEvents(handlers: IntelEventHandlers): void {
     const socket: Socket = io(origin, { path: '/socket.io', auth: { token }, transports: ['websocket', 'polling'] });
     socket.on('intel:delta', (f: DeltaFrame) => ref.current.onDelta?.(f));
     socket.on('intel:tool', (f: ToolFrame) => ref.current.onTool?.(f));
-    socket.on('intel:done', (f: DoneFrame) => ref.current.onDone?.(f));
+    socket.on('intel:done', (f: DoneFrame) => {
+      // The answer streams, so a limit that stopped it never passes the GraphQL link.
+      raiseAiLimit(aiLimitFromCode(f.error_code));
+      ref.current.onDone?.(f);
+    });
     socket.on('intel:title', (f: TitleFrame) => ref.current.onTitle?.(f));
     socket.on('intel:approval', (f: ApprovalFrame) => ref.current.onApproval?.(f));
     return () => {

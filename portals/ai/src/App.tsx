@@ -16,6 +16,7 @@ import AutomationFlowsPage from './pages/automation/flows-list';
 import AutomationBuilderPage from './pages/automation/builder';
 import ReelStudioMovedPage from './pages/reels-moved';
 import { askDuncitRoutes } from './pages/ask-duncit/routes';
+import { limitsRoutes } from './pages/limits/routes';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -39,6 +40,7 @@ export default function App() {
       <Route path="/openai/logs" element={authed(<OpenAiLogsPage />)} />
       <Route path="/monitoring" element={authed(<AiMonitoringLogsPage />)} />
       <Route path="/monitoring/settings" element={authed(<AiMonitoringSettingsPage />)} />
+      {limitsRoutes(authed)}
       {askDuncitRoutes(authed)}
       <Route path="/automation/:channel" element={authed(<AutomationFlowsPage />)} />
       <Route path="/automation/:channel/:flowId" element={authed(<AutomationBuilderPage />)} />

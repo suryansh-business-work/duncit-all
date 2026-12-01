@@ -136,6 +136,10 @@ export default function OpenAiLogsTable({
         type: 'text',
         valueGetter: (row) => row.model || '—',
       },
+      // Who used it, from which app and on what device (blank for background work).
+      { field: 'user_name', headerName: t('ai.openAiLogs.colPerson'), width: 150, type: 'text', sortable: false, filterable: false, valueGetter: (row) => row.user_name || '—' },
+      { field: 'app', headerName: t('ai.openAiLogs.colApp'), width: 140, type: 'text', valueGetter: (row) => row.app_name || '—' },
+      { field: 'device', headerName: t('ai.openAiLogs.colDevice'), width: 160, type: 'text', valueGetter: (row) => row.device || '—' },
       {
         field: 'total_tokens',
         headerName: t('ai.openAiLogs.colTokens'),

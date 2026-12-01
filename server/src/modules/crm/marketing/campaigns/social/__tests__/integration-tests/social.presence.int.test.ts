@@ -6,6 +6,7 @@
 jest.mock('@utils/outboundFetch', () => ({ outboundFetch: jest.fn() }));
 
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { sealToken } from '../../../../social/social.tokens';
 import { acknowledgeDeleted, checkPosts, deletedPostCounts } from '../../social.presence';
@@ -70,11 +71,11 @@ describe('a post that was taken down', () => {
   it('keeps when it was first noticed, and is news once', async () => {
     const warn = jest.spyOn(logs.server, 'warn').mockReturnValue(undefined as never);
     const doc = await campaignWith({ external_id: '111' });
-    for (const now of [NOW, LATER]) {
+    await inSequence([NOW, LATER], async (now) => {
       refuse(400, NOT_FOUND);
       lists();
       await check(doc.campaign_id, now);
-    }
+    });
     expect((await onlyPost(doc.campaign_id)).gone_at).toEqual(NOW);
     expect(warn).toHaveBeenCalledTimes(1);
   });
@@ -115,6 +116,7 @@ describe('a post is never called deleted', () => {
     lists('111');
     await check(doc.campaign_id);
     await stillUp(doc.campaign_id);
+    expect(network).toHaveBeenCalledTimes(2);
   });
 
   it('when the account’s posts cannot be read either, and that is written down', async () => {
@@ -150,7 +152,7 @@ describe('a post is never called deleted', () => {
 
   it.each<[string, () => Promise<string>]>([
     ['has to be connected again', () => onInstagram({ external_id: '9002', status: 'EXPIRED' })],
-    ['is no longer connected', async () => '6b0bd2a3b4d683873ae56ad9'],
+    ['is no longer connected', () => Promise.resolve('6b0bd2a3b4d683873ae56ad9')],
   ])('when its account %s', async (_what, make) => {
     account = await make();
     const doc = await campaignWith({ external_id: '111' });

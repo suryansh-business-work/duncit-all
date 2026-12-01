@@ -157,10 +157,8 @@ describe('lookEach', () => {
   const posts = ['a', 'b', 'c'].map((id) => post(id));
 
   it('asks about each, and one in a bad moment does not stop the rest', async () => {
-    const ask = jest.fn(async (id: string) => {
-      if (id === 'a') throw meta(100, 'Unsupported get request', 33);
-      if (id === 'b') throw meta(2);
-    });
+    const refusals: Readonly<Record<string, SocialApiError>> = { a: meta(100, 'Unsupported get request', 33), b: meta(2) };
+    const ask = jest.fn((id: string) => (refusals[id] ? Promise.reject(refusals[id]) : Promise.resolve()));
     expect([...(await lookEach(posts, ask))]).toEqual([['a', 'GONE'], ['b', 'UNKNOWN'], ['c', 'THERE']]);
   });
 

@@ -156,8 +156,9 @@ describe('whether the networks still have the posts', () => {
     const due = [await out(), await out({ checked_at: minutes(61) }), await out({ ...fresh, checked_at: minutes(6) })];
     const left = [await out({ checked_at: minutes(59) }), await out({ ...fresh, checked_at: minutes(4) }), await out({ published: [published({ published_at: hoursAgo(61 * DAYS) })] }), await campaignOf({ status: 'SENDING' })];
     await runSocialTick(NOW);
-    for (const doc of due) expect((await stored(doc.campaign_id)).checked_at).toEqual(NOW);
-    for (const doc of left) expect((await stored(doc.campaign_id)).checked_at).toEqual(doc.checked_at);
+    const checked = (docs: typeof due) => Promise.all(docs.map(async (doc) => (await stored(doc.campaign_id)).checked_at));
+    expect(await checked(due)).toEqual([NOW, NOW, NOW]);
+    expect(await checked(left)).toEqual(left.map((doc) => doc.checked_at));
   });
 
   it.each(['X', 'LINKEDIN'] as const)('is asked of %s only as often as its figures are', async (channel) => {
@@ -169,8 +170,7 @@ describe('whether the networks still have the posts', () => {
   });
 
   it('is asked of a few campaigns at a time, the longest unasked first', async () => {
-    const docs = [];
-    for (let hours = 2; hours < 14; hours += 1) docs.push(await out({ checked_at: hoursAgo(hours) }));
+    const docs = await Promise.all(Array.from({ length: 12 }, (_one, index) => out({ checked_at: hoursAgo(index + 2) })));
     await runSocialTick(NOW);
     const asked = await Promise.all(docs.map(async (doc) => (await stored(doc.campaign_id)).checked_at?.getTime() === NOW.getTime()));
     expect(asked).toEqual([false, false, ...Array.from({ length: 10 }, () => true)]);
@@ -253,8 +253,11 @@ describe('somebody looking at a campaign now', () => {
 
   it('is told first whether the posts are still there, once a minute at most', async () => {
     const order: string[] = [];
-    jest.spyOn(presence, 'checkPosts').mockImplementation(async () => void order.push('there?'));
-    jest.spyOn(reader, 'readFigures').mockImplementation(async () => Boolean(order.push('figures')));
+    jest.spyOn(presence, 'checkPosts').mockImplementation(() => {
+      order.push('there?');
+      return Promise.resolve();
+    });
+    jest.spyOn(reader, 'readFigures').mockImplementation(() => Promise.resolve(order.push('figures') > 0));
     const out = { status: 'SENT' as const, published: [published()] };
     await refreshSocialCampaign((await campaignOf({ ...out, checked_at: hoursAgo(61 / 3_600) })).campaign_id, NOW);
     expect(order).toEqual(['there?', 'figures']);

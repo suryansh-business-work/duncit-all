@@ -87,7 +87,7 @@ export async function checkPosts(doc: SocialCampaignDoc, now: Date): Promise<voi
 
 /** How many posts of each network's campaigns are gone and not yet acknowledged. */
 export async function deletedPostCounts(): Promise<{ channel: SocialChannel; count: number }[]> {
-  return MarketingSocialCampaignModel.aggregate<{ channel: SocialChannel; count: number }>([
+  return await MarketingSocialCampaignModel.aggregate<{ channel: SocialChannel; count: number }>([
     { $match: { published: { $elemMatch: { gone_at: { $ne: null }, acknowledged_at: null } } } },
     { $unwind: '$published' },
     { $match: { 'published.gone_at': { $ne: null }, 'published.acknowledged_at': null } },

@@ -12,6 +12,8 @@ export const APPROVALS_PATH = '/approvals';
 /** Every network's direct messages; one network's chat and the comments live under it. */
 export const DM_PATH = '/dms';
 export const COMMENTS_PATH = `${DM_PATH}/comments`;
+/** Who follows each account, and the messages to them. */
+export const FOLLOWERS_PATH = `${DM_PATH}/followers`;
 /** How the AI answers chats by itself, and what is kept tidy. */
 export const DM_AUTOMATION_PATH = `${DM_PATH}/automation`;
 

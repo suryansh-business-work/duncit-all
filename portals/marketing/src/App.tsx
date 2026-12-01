@@ -25,6 +25,7 @@ import InboxPage from './pages/inbox-page';
 import DmOverviewPage from './pages/direct-messages/overview';
 import DmChatPage from './pages/direct-messages/chat';
 import DmAutomationPage from './pages/direct-messages/automation';
+import FollowersPage from './pages/direct-messages/followers';
 import OutreachPage from './pages/outreach-page';
 import AgentsPage from './pages/agents-page';
 import OccasionsPage from './pages/occasions-page';
@@ -46,7 +47,7 @@ import AppShell from './components/AppShell';
 import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
 import InboxRedirect from './components/InboxRedirect';
-import { COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, SOCIAL_ACCOUNTS_PATH } from './lib/routes';
+import { COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, SOCIAL_ACCOUNTS_PATH } from './lib/routes';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> });
@@ -72,6 +73,7 @@ export default function App() {
         <Route path={DM_PATH} element={authed(<DmOverviewPage />)} />
         <Route path={COMMENTS_PATH} element={authed(<InboxPage />)} />
         <Route path={DM_AUTOMATION_PATH} element={authed(<DmAutomationPage />)} />
+        <Route path={FOLLOWERS_PATH} element={authed(<FollowersPage />)} />
         <Route path={`${DM_PATH}/:network`} element={authed(<DmChatPage />)} />
         <Route path="/social/inbox" element={<InboxRedirect />} />
         {/* Social accounts moved to Settings; the OAuth callback still lands on the old address */}

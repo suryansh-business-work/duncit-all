@@ -1157,6 +1157,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       dmFacebook: 'Facebook DMs',
       dmX: 'X DMs',
       dmComments: 'Comments',
+      dmFollowers: 'Followers',
       dmAutomation: 'DM Automation',
       // Marketing › Analytics, the pages built on the window aggregates.
       analyticsOverview: 'Overview',

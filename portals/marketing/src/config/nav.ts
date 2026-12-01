@@ -1,5 +1,5 @@
 import type { AppNavItem } from '@duncit/shell';
-import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
+import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
 import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel } from '../pages/campaigns/channels';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 
@@ -32,12 +32,13 @@ const DM_LEAVES: readonly { platform: SocialChatNavChannel['platform']; item: Ap
   { platform: 'X', item: leaf('shell.nav.dmX', dmPath('X'), 'forum') },
 ];
 
-/** Every network's messages, one chat page per network, then the comments on posts. */
+/** Every network's messages, one chat page per network, then the comments on posts and who follows. */
 const directMessages = (networks: readonly AppNavItem[]): AppNavItem =>
   group('shell.nav.directMessages', 'forum', [
     leaf('shell.nav.dmAll', DM_PATH, 'hub'),
     ...networks,
     leaf('shell.nav.dmComments', COMMENTS_PATH, 'forum'),
+    leaf('shell.nav.dmFollowers', FOLLOWERS_PATH, 'personSearch'),
     leaf('shell.nav.dmAutomation', DM_AUTOMATION_PATH, 'ai'),
   ]);
 

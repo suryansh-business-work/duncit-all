@@ -11,6 +11,7 @@ import { MARKETING_PROMPTS } from './marketing.prompts';
 import { COMPETITOR_PROMPTS } from './competitors.prompts';
 import { IG_LEAD_PROMPTS } from './igLeads.prompts';
 import { REELS_PROMPTS } from './reels.prompts';
+import { SIMULATOR_PROMPTS } from './simulator.prompts';
 import { AGENT_PROMPTS } from './agents.prompts';
 import { OUTREACH_PROMPTS } from './outreach.prompts';
 import { INBOX_PROMPTS } from './inbox.prompts';
@@ -50,6 +51,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...IG_LEAD_PROMPTS,
   ...COMPETITOR_PROMPTS,
   ...REELS_PROMPTS,
+  ...SIMULATOR_PROMPTS,
   ...AGENT_PROMPTS,
   ...OUTREACH_PROMPTS,
   ...INBOX_PROMPTS,

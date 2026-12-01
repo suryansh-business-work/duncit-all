@@ -41,7 +41,8 @@ export const PORTAL_ROLE_REQUIREMENTS: Record<string, readonly string[]> = {
   products: ['PRODUCTS_MANAGER'],
   'regional-club-admin': ['REGIONAL_CLUB_ADMIN'],
   support: ['SUPPORT_MANAGER', 'SUPPORT_USER'],
-  tech: ['TECH_MANAGER'],
+  // SIMULATOR_USER opens the App Web Simulator alone: every other Tech operation still asks for TECH_MANAGER.
+  tech: ['TECH_MANAGER', 'SIMULATOR_USER'],
   'website-app': ['WEBSITE_MANAGER'],
   // MCP_USER may connect an AI client; MCP_MANAGER also sees everyone's usage
   // and owns the settings. Neither widens what the AI can do: every tool runs

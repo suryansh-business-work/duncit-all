@@ -125,6 +125,10 @@ import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
 import { startIntelSync } from '@modules/ai/intel/sync/intelSync.queue';
 import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
+import { startSimulator } from '@modules/platform/simulator/simulator.scheduler';
+import { buildSimulatorRouter } from '@modules/platform/simulator/simulator.router';
+import { seedSimulatorRegistry } from '@modules/platform/simulator/registry/simulatorRegistry.seed';
+import { attachSimulatorHandlers } from '@modules/platform/simulator/sessions/simulator.socket';
 import { startOpenAiModelSync } from '@modules/ai/openaiModels/openaiModels.sync';
 import { categoryService } from '@modules/pods/category/category.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
@@ -171,6 +175,7 @@ async function bootstrap() {
   // bypasses it per request via the x-no-redis header.
   initRedis();
   await safeSeed('rbac', () => rbacService.seedDefaults());
+  await safeSeed('simulatorRegistry', () => seedSimulatorRegistry());
   // Fresh databases (e.g. a new staging replica) get the root super admin
   // created on first boot; existing databases no-op.
   await safeSeed('superAdmin', async () => {
@@ -763,6 +768,8 @@ async function bootstrap() {
   // Duncit Intel: the connector sync worker (BullMQ intel-sync) and the
   // reconciliation job that keeps every connector fresh. See modules/ai/intel.
   startIntelSync();
+  // Tech portal App Web Simulator: open browsers, recordings and the render queue.
+  startSimulator();
 
   // Speech Intelligence: the transcription queue, its sweep and the engine settings.
   startSpeechWorker();
@@ -1117,6 +1124,9 @@ async function bootstrap() {
   // session — the signed token in the path is the credential. See reel.router.ts.
   app.use('/reels', buildReelRouter());
 
+  // Tech portal App Web Simulator: private recordings and videos, by signed link.
+  app.use('/simulator', buildSimulatorRouter());
+
   // LinkedIn / Meta / X / Google's OAuth redirect after a marketer connects a
   // social account in the Marketing portal. A browser navigation, like Gmail's.
   app.use('/social', buildSocialOAuthRouter());
@@ -1221,6 +1231,7 @@ async function bootstrap() {
   initSocketServer(httpServer);
   attachChatHandlers();
   attachStaffChatHandlers();
+  attachSimulatorHandlers();
   attachBouncerHandlers();
   attachSupportChatHandlers();
   attachVenueChatHandlers();

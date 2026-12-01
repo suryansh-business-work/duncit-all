@@ -33,7 +33,7 @@ export interface StaffLinkPreview {
  */
 const PORTAL_ROLES: Record<string, string[]> = {
   admin: ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN'],
-  tech: ['TECH_MANAGER'],
+  tech: ['TECH_MANAGER', 'SIMULATOR_USER'],
   products: ['PRODUCTS_MANAGER'],
   marketing: ['MARKETING_MANAGER'],
   crm: ['CRM_MANAGER'],

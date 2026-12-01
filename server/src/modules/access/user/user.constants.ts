@@ -57,6 +57,8 @@ export const ROLES = [
   'INTEL_MANAGER',
   // The Uploads console (uploads.duncit.com): every uploaded file and its history.
   'UPLOADS_MANAGER',
+  // The Tech console's App Web Simulator and nothing else in it.
+  'SIMULATOR_USER',
   // The Workflows console (workflows.duncit.com).
   'WORKFLOWS_MANAGER',
 ] as const;
@@ -142,6 +144,7 @@ export const ROLE_CATALOG: RoleDefinition[] = [
   { key: 'TESTS_MANAGER', name: 'Tests Manager', description: 'Tests console — tests.duncit.com: unit, E2E, stress, regression and manual testing, code quality and platform monitoring.' },
   { key: 'INTEL_USER', name: 'Intel User', description: 'Duncit Intel — intel.duncit.com: chat with company knowledge (files, code, Slack, Gmail, databases), private chat history and own uploads. Staging only by default.' },
   { key: 'INTEL_MANAGER', name: 'Intel Manager', description: 'Duncit Intel admin — intel.duncit.com: everything an Intel User can do, plus settings, connectors, sync, indexes and approving changes.' },
+  { key: 'SIMULATOR_USER', name: 'Simulator User', description: 'App Web Simulator in the Tech console (tech.duncit.com) and nothing else there. What they may do in it is set in its own Access Management.' },
   { key: 'UPLOADS_MANAGER', name: 'Uploads Manager', description: 'Uploads console — uploads.duncit.com: every uploaded file (ImageKit and the VPS store) with who, when and from where, deleting and AI re-scans, the dashboard, Upload Settings and the Media Organizer.' },
   { key: 'WORKFLOWS_MANAGER', name: 'Workflows Manager', description: 'Workflows console — workflows.duncit.com.' },
 ];

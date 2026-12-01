@@ -264,6 +264,26 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    // Each launch starts a real browser. The module has its own ceiling on open
+    // ones; this stops a client that opens and closes them in a loop.
+    name: 'Simulator launches per person',
+    description: 'How often one person, or an AI acting for them, may open an App Web Simulator browser.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: '*',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'MUTATION',
+    operations: ['createSimulatorSession', 'testSimulatorAccount'],
+    audience: 'AUTHENTICATED',
+    key_by: 'USER',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 20,
+    window_seconds: 600,
+    block_seconds: 0,
+    message: 'Too many simulators opened. Please wait a few minutes.',
+  },
+  {
     // AI clients over MCP and Ask Duncit run tools as the person, and a model
     // stuck in a retry loop writes far faster than anyone clicking Save. Every
     // tool call carries the `mcp-tools` label (set by the server, not a

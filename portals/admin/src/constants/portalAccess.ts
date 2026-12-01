@@ -71,7 +71,15 @@ export const PORTAL_ACCESS: PortalAccess[] = [
       { key: 'FINANCE_USER', name: 'Finance Analyst' },
     ],
   },
-  { key: 'tech', name: 'Tech', url: url('tech'), roles: [{ key: 'TECH_MANAGER', name: 'Tech Manager' }] },
+  {
+    key: 'tech',
+    name: 'Tech',
+    url: url('tech'),
+    roles: [
+      { key: 'TECH_MANAGER', name: 'Tech Manager' },
+      { key: 'SIMULATOR_USER', name: 'Simulator User' },
+    ],
+  },
   {
     key: 'support',
     name: 'Support',

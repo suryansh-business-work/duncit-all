@@ -506,6 +506,18 @@ export const OPENAI_TASKS = {
     description: 'Reads a posted reel’s numbers against the account’s recent posts and recommends what to make next.',
     when_off: MARKETING_ERROR,
   },
+  'simulator.script': {
+    label: 'App tutorial script',
+    module: 'App Web Simulator',
+    description: 'Writes the narration of a simulator recording from its chapters and presses.',
+    when_off: TECH_ERROR,
+  },
+  'simulator.translate': {
+    label: 'App tutorial captions',
+    module: 'App Web Simulator',
+    description: 'Translates the captions of a simulator video.',
+    when_off: TECH_ERROR,
+  },
 } as const satisfies Record<string, OpenAiTaskMeta>;
 
 export type OpenAiTaskKey = keyof typeof OPENAI_TASKS;

@@ -1,10 +1,15 @@
 import { gql } from '@apollo/client';
 import type {
   Tutorial,
+  TutorialActivityResult,
   TutorialComment,
   TutorialCommentPage,
+  TutorialDownload,
   TutorialLikeResult,
+  TutorialOptions,
   TutorialPage,
+  TutorialRatingResult,
+  TutorialSaveResult,
   TutorialTopic,
   TutorialWatchResult,
   User,
@@ -12,8 +17,26 @@ import type {
 
 /** The Learnings feed (server name: tutorials). Only what the card draws. */
 export const LEARNINGS_FEED = gql`
-  query MwebLearningsFeed($search: String, $topic: String, $language: TutorialLanguage, $page: Int, $page_size: Int) {
-    tutorials(search: $search, topic: $topic, language: $language, page: $page, page_size: $page_size) {
+  query MwebLearningsFeed(
+    $search: String
+    $topic: String
+    $language: TutorialLanguage
+    $saved: Boolean
+    $unwatched: Boolean
+    $focus: ID
+    $page: Int
+    $page_size: Int
+  ) {
+    tutorials(
+      search: $search
+      topic: $topic
+      language: $language
+      saved: $saved
+      unwatched: $unwatched
+      focus: $focus
+      page: $page
+      page_size: $page_size
+    ) {
       rows {
         id
         title
@@ -25,8 +48,15 @@ export const LEARNINGS_FEED = gql`
         duration_sec
         like_count
         comment_count
+        view_count
+        share_count
+        save_count
+        helpful_count
+        not_helpful_count
         liked_by_me
         watched_by_me
+        saved_by_me
+        helpful_by_me
       }
       total
       page
@@ -77,10 +107,74 @@ export const TOGGLE_LEARNING_LIKE = gql`
 `;
 
 export const MARK_LEARNING_WATCHED = gql`
-  mutation MwebMarkLearningWatched($tutorial_id: ID!) {
-    markTutorialWatched(tutorial_id: $tutorial_id) {
+  mutation MwebMarkLearningWatched($tutorial_id: ID!, $manual: Boolean) {
+    markTutorialWatched(tutorial_id: $tutorial_id, manual: $manual) {
       tutorial_id
       watched
+      view_count
+    }
+  }
+`;
+
+/** The actions Support has switched on for members. */
+export const LEARNING_OPTIONS = gql`
+  query MwebLearningOptions {
+    tutorialOptions {
+      allow_comments
+      allow_share
+      allow_download
+      allow_save
+      allow_rating
+      allow_report
+      show_insights
+    }
+  }
+`;
+
+export const TOGGLE_LEARNING_SAVE = gql`
+  mutation MwebToggleLearningSave($tutorial_id: ID!) {
+    toggleTutorialSave(tutorial_id: $tutorial_id) {
+      tutorial_id
+      saved
+      save_count
+    }
+  }
+`;
+
+export const RATE_LEARNING = gql`
+  mutation MwebRateLearning($tutorial_id: ID!, $helpful: Boolean) {
+    rateTutorial(tutorial_id: $tutorial_id, helpful: $helpful) {
+      tutorial_id
+      helpful
+      helpful_count
+      not_helpful_count
+    }
+  }
+`;
+
+export const RECORD_LEARNING_PLAY = gql`
+  mutation MwebRecordLearningPlay($tutorial_id: ID!) {
+    recordTutorialPlay(tutorial_id: $tutorial_id) {
+      tutorial_id
+    }
+  }
+`;
+
+export const RECORD_LEARNING_SHARE = gql`
+  mutation MwebRecordLearningShare($tutorial_id: ID!) {
+    recordTutorialShare(tutorial_id: $tutorial_id) {
+      tutorial_id
+      count
+    }
+  }
+`;
+
+export const DOWNLOAD_LEARNING = gql`
+  mutation MwebDownloadLearning($tutorial_id: ID!) {
+    downloadTutorial(tutorial_id: $tutorial_id) {
+      tutorial_id
+      url
+      file_name
     }
   }
 `;
@@ -111,8 +205,15 @@ export type LearningCard = Pick<
   | 'duration_sec'
   | 'like_count'
   | 'comment_count'
+  | 'view_count'
+  | 'share_count'
+  | 'save_count'
+  | 'helpful_count'
+  | 'not_helpful_count'
   | 'liked_by_me'
   | 'watched_by_me'
+  | 'saved_by_me'
+  | 'helpful_by_me'
 >;
 
 export interface LearningsFeedData {
@@ -135,5 +236,20 @@ export interface ToggleLikeData {
   toggleTutorialLike: TutorialLikeResult;
 }
 export interface MarkWatchedData {
-  markTutorialWatched: Pick<TutorialWatchResult, 'tutorial_id' | 'watched'>;
+  markTutorialWatched: TutorialWatchResult;
+}
+export interface LearningOptionsData {
+  tutorialOptions: TutorialOptions;
+}
+export interface ToggleSaveData {
+  toggleTutorialSave: TutorialSaveResult;
+}
+export interface RateLearningData {
+  rateTutorial: TutorialRatingResult;
+}
+export interface RecordShareData {
+  recordTutorialShare: TutorialActivityResult;
+}
+export interface DownloadLearningData {
+  downloadTutorial: TutorialDownload;
 }

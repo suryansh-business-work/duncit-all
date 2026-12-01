@@ -181,16 +181,24 @@ async function dynamicMeta(
   };
 }
 
+/** The ids a request names this route's entity by, or null when the route is not its own. */
+function dynamicParams(route: DynamicRoute, path: string, query: URLSearchParams): Record<string, string> | null {
+  const params = matchPattern(route.pattern, path);
+  if (!params || !route.queryParam) return params;
+  const named = query.get(route.queryParam);
+  return named ? { ...params, [route.queryParam]: named } : null;
+}
+
 /**
  * Path → the meta card for that page. Never throws: any failure inside the
  * lookups degrades to the app's default card so HTML always goes out.
  */
-export async function resolvePageMeta(path: string): Promise<PageMeta> {
+export async function resolvePageMeta(path: string, query = new URLSearchParams()): Promise<PageMeta> {
   const defaults = await loadDefaults();
   const podParams = matchPattern(POD_PAGE_PATTERN, path);
   if (podParams) return podMeta(podParams, defaults);
   for (const route of DYNAMIC_ROUTES) {
-    const params = matchPattern(route.pattern, path);
+    const params = dynamicParams(route, path, query);
     if (params) return dynamicMeta(route, params, defaults);
   }
   for (const route of STATIC_ROUTES) {

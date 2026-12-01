@@ -39,6 +39,13 @@ describe('bottomNavReserve', () => {
     expect(bottomNavReserve(true, '/venue-chat/v1')).toBe('var(--duncit-bottom-nav-height, 64px)');
   });
 
+  it('reserves only the bar on the Learnings reel, so the page never scrolls behind it', () => {
+    expect(isFullHeightRoute('/learnings')).toBe(true);
+    expect(isFullHeightRoute('/learnings/')).toBe(true);
+    expect(isFullHeightRoute('/learnings-more')).toBe(false);
+    expect(bottomNavReserve(true, '/learnings')).toBe('var(--duncit-bottom-nav-height, 64px)');
+  });
+
   it('adds the breathing gap on a scrolling page, the chat list included', () => {
     expect(isFullHeightRoute('/chats')).toBe(false);
     expect(bottomNavReserve(true, '/chats')).toBe('var(--duncit-bottom-nav-content-offset, 148px)');

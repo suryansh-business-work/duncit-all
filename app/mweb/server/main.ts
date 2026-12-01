@@ -42,9 +42,17 @@ function safePathname(rawUrl: string): string {
   }
 }
 
-async function pageMeta(path: string): Promise<PageMeta> {
+function safeQuery(rawUrl: string): URLSearchParams {
   try {
-    return await resolvePageMeta(path);
+    return new URL(rawUrl, 'http://internal').searchParams;
+  } catch {
+    return new URLSearchParams();
+  }
+}
+
+async function pageMeta(path: string, query: URLSearchParams): Promise<PageMeta> {
+  try {
+    return await resolvePageMeta(path, query);
   } catch {
     // Meta resolution must never block the page; the fallback card is the
     // bundle-translated default with no branding fetch behind it.
@@ -67,7 +75,7 @@ async function pageMeta(path: string): Promise<PageMeta> {
 }
 
 async function servePage(req: IncomingMessage, res: ServerResponse, path: string): Promise<void> {
-  const meta = await pageMeta(path);
+  const meta = await pageMeta(path, safeQuery(req.url ?? '/'));
   const block = buildMetaBlock(meta, requestOrigin(req), path);
   const html = injectRootText(injectMetaBlock(INDEX_HTML, block), meta);
   const gzip = acceptsGzip(req);

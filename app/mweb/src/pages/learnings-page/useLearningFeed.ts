@@ -4,7 +4,7 @@ import { logs } from '@duncit/logs';
 import { tutorialFeedVariables, withFocusedFirst, type TutorialFilters } from '@duncit/utils';
 import { LEARNINGS_FEED, type LearningCard, type LearningsFeedData } from './queries';
 
-type Patch = Partial<Pick<LearningCard, 'liked_by_me' | 'like_count' | 'watched_by_me' | 'comment_count'>>;
+type Patch = Partial<Omit<LearningCard, 'id'>>;
 
 /**
  * The Learnings feed for the current filters: page 1 through Apollo, every
@@ -12,8 +12,13 @@ type Patch = Partial<Pick<LearningCard, 'liked_by_me' | 'like_count' | 'watched_
  * overlays a card's like / watched / comment counts after an action, so the
  * card updates without refetching the whole feed.
  */
-export function useLearningFeed(filters: TutorialFilters) {
+export function useLearningFeed(asked: TutorialFilters) {
   const client = useApolloClient();
+  // The URL changes inside a React transition. Read straight from it, the query
+  // flips between the old and the new variables each time an answer lands before
+  // the transition does — refetching on every flip. So it follows one commit later.
+  const [filters, setFilters] = useState(asked);
+  useEffect(() => setFilters(asked), [asked]);
   const variables = useMemo(() => tutorialFeedVariables(filters, 1), [filters]);
   const first = useQuery<LearningsFeedData>(LEARNINGS_FEED, { variables, fetchPolicy: 'cache-and-network' });
   const [more, setMore] = useState<LearningCard[]>([]);
@@ -64,10 +69,13 @@ export function useLearningFeed(filters: TutorialFilters) {
       seen.add(row.id);
       return true;
     });
+    // The server leads page 1 with the shared video; this keeps it there when the cache answered first.
     return withFocusedFirst(unique, filters.focus).map((row) => ({ ...row, ...patches[row.id] }));
   }, [first.data, more, patches, filters.focus]);
 
   return {
+    /** The filters the rows below belong to. */
+    filters,
     rows,
     loading: first.loading && !first.data,
     error: first.error,

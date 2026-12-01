@@ -7,6 +7,8 @@ interface Props {
   icon: ReactNode;
   /** The one line the empty state says. */
   title: string;
+  /** Optional muted line right under the title. */
+  hint?: string;
   /** Optional green CTA; needs `onAction`. */
   actionLabel?: string;
   onAction?: () => void;
@@ -15,12 +17,13 @@ interface Props {
 }
 
 /**
- * The calm empty state every list shares: one icon on a soft disc, one line,
- * an optional green pill. Native twin: components/EmptyState.
+ * The calm empty state every list shares: one icon on a soft disc, one line
+ * (with an optional hint under it), an optional green pill. Native twin: components/EmptyState.
  */
 export default function EmptyState({
   icon,
   title,
+  hint,
   actionLabel,
   onAction,
   testId = 'empty-state',
@@ -41,7 +44,12 @@ export default function EmptyState({
       >
         {icon}
       </Box>
-      <Typography data-testid={`${testId}-title`} sx={{ fontSize: '1rem', fontWeight: 600 }}>{title}</Typography>
+      <Stack spacing={0.5} sx={{ alignItems: 'center' }}>
+        <Typography data-testid={`${testId}-title`} sx={{ fontSize: '1rem', fontWeight: 600 }}>{title}</Typography>
+        {hint ? (
+          <Typography data-testid={`${testId}-hint`} variant="body2" sx={{ color: 'text.secondary' }}>{hint}</Typography>
+        ) : null}
+      </Stack>
       {actionLabel && onAction ? (
         <DuncitButton data-testid={`${testId}-action`} variant="contained" size="large" onClick={onAction}>
           {actionLabel}

@@ -1,3 +1,5 @@
+import { TUTORIALS_PATH } from '@duncit/utils';
+
 export const APP_SHELL_MAX_WIDTH = 1023;
 
 /** The id of the app shell's page region — the skip link's target. */
@@ -9,10 +11,11 @@ const BOTTOM_NAV_CONTENT_OFFSET = 'var(--duncit-bottom-nav-content-offset, 148px
 /** The bottom bar's own height. */
 const BOTTOM_NAV_HEIGHT = 'var(--duncit-bottom-nav-height, 64px)';
 
-/** A chat room (a pod's, a club's or a venue thread) is a full-height page whose
- * composer belongs right on top of the bottom bar, not a scrolling page that
- * needs the breathing gap. */
-export const isFullHeightRoute = (pathname: string) => /^\/(chats|venue-chat)\/.+/.test(pathname);
+/** A chat room (a pod's, a club's or a venue thread) and the Learnings reel are
+ * full-height pages that end right on top of the bottom bar, not scrolling pages
+ * that need the breathing gap. */
+export const isFullHeightRoute = (pathname: string) =>
+  /^\/(chats|venue-chat)\/.+/.test(pathname) || pathname === TUTORIALS_PATH || pathname === `${TUTORIALS_PATH}/`;
 
 /** A page that creates a pod: the host's (with its draft id or before it has
  * one) and the Club Admin's New Pod, ordinary or Auto Pod. The pod's place is

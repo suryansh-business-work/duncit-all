@@ -1,5 +1,7 @@
 import { foldRound, roundWriter } from '@services/openai/openai.loop';
+import type { StreamedToolCall } from '@services/openai/openai.sse';
 import { openaiChatStream, type StreamMessage } from '@services/openai/openai.stream';
+import { inSequence } from '@utils/in-sequence';
 import type { MessageToolCall } from '../conversation/askDuncitMessage.model';
 import type { IAskDuncitConversation } from '../conversation/askDuncitConversation.model';
 import type { KnowledgePassage } from '../knowledge/askDuncit.knowledge';
@@ -60,6 +62,21 @@ export function requestText(question: string, history: readonly StreamMessage[])
   return previous ? `${question} ${String(previous.content)}` : question;
 }
 
+/** One call the model asked for: shown while it runs, then what it did and what came back. */
+async function runCall({ ctx, conversationId, messageId }: LoopInput, out: LoopOutcome, call: StreamedToolCall): Promise<StreamMessage> {
+  const show = (line: { name: string; title: string; status: string }) => emitToUser(ctx.user.id, 'tool', { message_id: messageId, ...line });
+  const running = runningTool(ctx, call.name, call.arguments);
+  if (running) show({ ...running, status: 'RUNNING' });
+  const result = await dispatchTool(ctx, { conversationId, messageId }, call.name, call.arguments);
+  mergeEffects(out.effects, result.effects);
+  if (result.call) {
+    out.toolCalls.push(result.call);
+    if (result.call.action_id) out.actionIds.push(result.call.action_id);
+    show({ name: result.call.name, title: result.call.title, status: result.call.status });
+  }
+  return { role: 'tool', tool_call_id: call.id, content: result.content };
+}
+
 export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
   const { ctx, conversationId, messageId } = input;
   const started = Date.now();
@@ -67,7 +84,6 @@ export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
   const system = await systemPrompt(ctx, input.conversation, input.knowledge, requestText(input.question, history));
   const messages: StreamMessage[] = [{ role: 'system', content: system.content }, ...history, { role: 'user', content: input.userContent }];
   const tools = toolDefinitions(ctx);
-  const ids = { conversationId, messageId };
   const out: LoopOutcome = {
     content: '',
     model: input.model,
@@ -86,7 +102,7 @@ export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
   const maxTokens = Math.min(ctx.policy.max_output_tokens, ctx.settings.max_output_tokens);
   const rounds = ctx.settings.max_tool_rounds;
 
-  for (let round = 0; round <= rounds; round += 1) {
+  const runRound = async (round: number): Promise<void> => {
     ctx.trace.rounds = round + 1;
     const write = roundWriter(out, (text) => batch.push(text));
     const res = await openaiChatStream({
@@ -105,25 +121,13 @@ export async function runLoop(input: LoopInput): Promise<LoopOutcome> {
       },
     });
     const assistantTurn = foldRound(out, res);
-    if (!assistantTurn || !res.ok) break;
-    messages.push(assistantTurn);
-    for (const call of res.toolCalls) {
-      const running = runningTool(ctx, call.name, call.arguments);
-      if (running) emitToUser(ctx.user.id, 'tool', { message_id: messageId, ...running, status: 'RUNNING' });
-      const result = await dispatchTool(ctx, ids, call.name, call.arguments);
-      mergeEffects(out.effects, result.effects);
-      if (result.call) {
-        out.toolCalls.push(result.call);
-        if (result.call.action_id) out.actionIds.push(result.call.action_id);
-        emitToUser(ctx.user.id, 'tool', { message_id: messageId, name: result.call.name, title: result.call.title, status: result.call.status });
-      }
-      messages.push({ role: 'tool', tool_call_id: call.id, content: result.content });
-    }
-    if (input.signal.aborted) {
-      out.aborted = true;
-      break;
-    }
-  }
+    if (!assistantTurn || !res.ok) return;
+    // One after another: a later call may need what an earlier one changed.
+    messages.push(assistantTurn, ...(await inSequence(res.toolCalls, (call) => runCall(input, out, call))));
+    if (input.signal.aborted) out.aborted = true;
+    else if (round < rounds) await runRound(round + 1);
+  };
+  await runRound(0);
   batch.end();
   if (out.effects.knowledge?.length) out.knowledge = [...out.knowledge, ...out.effects.knowledge];
   return out;

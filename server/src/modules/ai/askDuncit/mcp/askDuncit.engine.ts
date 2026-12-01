@@ -107,6 +107,13 @@ export async function describeTool(ctx: TurnContext, ids: EngineIds, name: unkno
 const truncate = (text: string) =>
   text.length > HARD_LIMITS.maxToolResultChars ? `${text.slice(0, HARD_LIMITS.maxToolResultChars)}… (cut — ask for a narrower page)` : text;
 
+/** What a call that did not work is shown as, by its error code. */
+function failedStatus(code: string): MessageToolCall['status'] {
+  if (DENIED.has(code)) return 'DENIED';
+  if (code === 'INJECTION_SUSPECTED') return 'BLOCKED';
+  return INVALID_CODES.has(code) ? 'INVALID' : 'ERROR';
+}
+
 export async function callTool(ctx: TurnContext, ids: EngineIds, name: unknown, rawArgs: unknown, reason: unknown): Promise<EngineResult> {
   const tool = typeof name === 'string' ? ctx.caps.byName.get(name) : undefined;
   if (!tool) return unauthorized(ctx, ids, String(name ?? ''));
@@ -125,11 +132,8 @@ export async function callTool(ctx: TurnContext, ids: EngineIds, name: unknown, 
   const audit = { actor: ctx.actor, conversation_id: ids.conversationId, message_id: ids.messageId, tool: tool.name, tool_args: args, latency_ms: outcome.durationMs };
   if (!outcome.ok) {
     const code = outcome.error?.code ?? 'ERROR';
-    const denied = DENIED.has(code);
-    let status: MessageToolCall['status'] = 'ERROR';
-    if (denied) status = 'DENIED';
-    else if (code === 'INJECTION_SUSPECTED') status = 'BLOCKED';
-    else if (INVALID_CODES.has(code)) status = 'INVALID';
+    const status = failedStatus(code);
+    const denied = status === 'DENIED';
     await recordAudit({ type: 'TOOL_CALL', status: denied ? 'DENIED' : 'FAILED', error_code: code, error_message: outcome.error?.message, ...audit });
     if (denied) {
       await recordAudit({ type: 'VIOLATION', violation_kind: 'UNAUTHORIZED_ACCESS', status: 'DENIED', error_code: code, ...audit });

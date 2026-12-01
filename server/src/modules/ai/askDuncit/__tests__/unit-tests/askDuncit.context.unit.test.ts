@@ -119,6 +119,37 @@ describe('find_pods', () => {
     expect(calls.find((c) => c.name === 'AskDuncitPods')?.variables).toEqual({ filter: { is_active: true } });
     expect(data).toMatchObject({ city: 'all cities', pods: [{ spots_left: 'open' }] });
   });
+
+  it('still answers when the account, the city or the currency cannot be read', async () => {
+    const down = (name: string) =>
+      execute.mockImplementation(async (_caller: unknown, { document }: { document: DocumentNode }) => {
+        if (operationOf(document) === name) throw new Error('api down');
+        return { data: answers[operationOf(document)] };
+      });
+    answers.AskDuncitPods = { pods: [podAt(4)] };
+    for (const name of ['AskDuncitSnapshotProfile', 'AskDuncitCity']) {
+      down(name);
+      expect((await run('find_pods')).data).toMatchObject({ city: 'all cities', pods: [{ price: '₹200' }] });
+    }
+    down('AskDuncitCurrency');
+    expect((await run('find_pods')).data).toMatchObject({ city: 'Lucknow', pods: [{ price: '200' }] });
+  });
+
+  it('uses the town of a city with no name of its own, and looks everywhere for one that is gone', async () => {
+    answers.AskDuncitPods = { pods: [podAt(4)] };
+    answers.AskDuncitCity = { location: { id: 'loc1', location_name: '', city: 'Kanpur' } };
+    expect((await run('find_pods')).data.city).toBe('Kanpur');
+    answers.AskDuncitCity = { location: null };
+    expect((await run('find_pods')).data.city).toBe('all cities');
+  });
+
+  it('says where a pod is as far as it is known, and reads one with nobody and no tags yet', async () => {
+    const bare = { host_names: null, pod_hashtag: null, place_label: '' };
+    answers.AskDuncitPods = { pods: [podAt(4, { ...bare, locality: 'Hazratganj' }), podAt(5, { ...bare, pod_mode: 'VIRTUAL' }), podAt(6, bare)] };
+    const { data } = await run('find_pods', { query: 'badminton', when: 'SOMEDAY', everywhere: true });
+    expect(data.pods.map((p: { place: string }) => p.place)).toEqual(['Hazratganj', 'Online', '']);
+    expect(data.pods[0].hosts).toEqual([]);
+  });
 });
 
 describe('pod_details', () => {
@@ -138,6 +169,11 @@ describe('pod_details', () => {
     expect(calls.find((c) => c.name === 'AskDuncitPodBySlugs')?.variables).toEqual({ club: 'x', pod: 'y' });
     answers.AskDuncitPod = { pod: podAt(4, { ...detail, pod_end_date_time: new Date().toISOString() }) };
     expect((await run('pod_details', { pod: '65f0' })).data.ends).toBeTruthy();
+  });
+
+  it('says so when the pod is not there', async () => {
+    answers.AskDuncitPod = { pod: null };
+    expect((await run('pod_details', { pod: '65f0' })).data).toMatchObject({ status: 'error', message: 'Nothing came back' });
   });
 
   it('asks which pod when none is named or on screen', async () => {
@@ -282,6 +318,13 @@ describe('contextSections', () => {
     expect(sections[0]).toEqual({ key: 'custom_blocks', title: expect.stringContaining('DUNCIT CONTEXT'), body: '[Diwali]\nSay there is a fest.' });
     expect(sections.find((s) => s.key === 'current_page')?.body).toContain('club page (a)');
     expect(askDuncitContextBlocks.noteUsed).toHaveBeenCalledWith(['b']);
+  });
+
+  it('names the page itself when it is about nothing with an id, and the guide’s topics when none fits', async () => {
+    const sections = await contextSections(ctx({ page: { route: '/venues', entity_type: 'VENUE', entity_id: '' } }), 'zzz qqq');
+    const byKey = new Map(sections.map((s) => [s.key, s.body]));
+    expect(byKey.get('current_page')).toContain('venue page (/venues)');
+    expect(byKey.get('app_guide')).toBe(`You can explain: ${guideOverview('MEMBER')}.`);
   });
 
   it('tells the assistant to read the pod on screen', async () => {

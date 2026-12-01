@@ -23,8 +23,10 @@ import { askDuncitTurnLog } from '../../admin/askDuncit.turnLog';
 import { AskDuncitAuditModel } from '../../audit/askDuncitAudit.model';
 import { askDuncitContextBlocks } from '../../context/askDuncit.contextBlocks';
 import { AskDuncitMessageModel, type IAskDuncitMessage } from '../../conversation/askDuncitMessage.model';
+import { bootstrap } from '../../graphql/askDuncit.bootstrap';
 import { registerAskDuncitApollo } from '../../mcp/askDuncit.session';
 import { askDuncitSettingsService } from '../../settings/askDuncitSettings.service';
+import { buildTurnContext } from '../../turn/askDuncit.context';
 import { startTurn } from '../../turn/askDuncit.turn';
 import { askDuncitUsers } from '../../users/askDuncitUser.service';
 
@@ -144,6 +146,8 @@ describe('one person’s access', () => {
   it('stops a blocked person before anything is stored or spent', async () => {
     await askDuncitUsers.update(userId, { access: 'BLOCKED' }, operator);
     expect(await failureOf(send('hello'))).toMatchObject({ code: 'ASK_DUNCIT_UNAVAILABLE', reason: 'USER_BLOCKED' });
+    const ctx = await buildTurnContext({ user: { id: userId, roles: ['USER'] }, req, res: {} as Response, surface: 'MWEB', locale: 'en-IN' });
+    expect(await bootstrap(ctx)).toMatchObject({ available: false, unavailable_reason: 'USER_BLOCKED', suggestions: [], alerts: [] });
     expect(stream).not.toHaveBeenCalled();
     expect(await AskDuncitMessageModel.countDocuments()).toBe(0);
   });

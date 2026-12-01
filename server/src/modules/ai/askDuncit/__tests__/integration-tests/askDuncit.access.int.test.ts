@@ -20,6 +20,9 @@ import { AskDuncitUserModel } from '../../users/askDuncitUser.model';
 import { activeAccess, userUnavailableReason } from '../../users/askDuncitUser.policy';
 import { askDuncitUsers } from '../../users/askDuncitUser.service';
 
+// The first test also builds the indexes of every model it imports.
+jest.setTimeout(60_000);
+
 const actor = { user_id: new Types.ObjectId().toString(), role_key: 'OPERATOR' };
 const codeOf = async (p: Promise<unknown>) => {
   try {
@@ -85,6 +88,20 @@ describe('one person’s access', () => {
     const row = await askDuncitUsers.reset(id, actor);
     expect(row).toMatchObject({ access: 'ROLE', messages_per_day: null, suspended_until: null, customized: false, messages: 1 });
     expect(await codeOf(askDuncitUsers.reset(new Types.ObjectId().toString(), actor))).toBe('NOT_FOUND');
+  });
+
+  it('keeps an end in the future, and takes it off again', async () => {
+    const id = await account();
+    const ends = new Date(Date.now() + 3_600_000);
+    expect((await askDuncitUsers.update(id, { access: 'READ_ONLY', expires_at: ends.toISOString() }, actor)).expires_at).toEqual(ends);
+    expect((await askDuncitUsers.update(id, { expires_at: null }, actor)).expires_at).toBeNull();
+  });
+
+  it('never stops an answer over a count that could not be written', async () => {
+    const failing = jest.spyOn(AskDuncitUserModel, 'updateOne').mockRejectedValueOnce(new Error('db down'));
+    await expect(askDuncitUsers.noteUse('u1', 'Aarav', 'MEMBER')).resolves.toBeUndefined();
+    failing.mockRestore();
+    expect(await askDuncitUsers.get('u1')).toBeNull();
   });
 
   it('counts use once per message', async () => {
@@ -264,6 +281,25 @@ describe('Ask Duncit Logs', () => {
       rounds: 2,
       events: [expect.objectContaining({ type: 'QUERY' })],
     });
+  });
+
+  it('shows a tool with no title by its name, and what a person said of the answer', async () => {
+    const id = await turn('u1', {
+      tool_calls: [{ name: 'find_pods', title: '', status: 'ERROR', risk: 'READ', duration_ms: 3, error_code: 'ERROR' }],
+      attachments: [{ url: 'https://ik.test/a.png', kind: 'IMAGE', name: 'a.png', mime: 'image/png', size: 1 }],
+      feedback: { rating: 'DOWN', comment: 'call 9876543210' },
+      confidence: 0.4,
+    });
+    expect((await askDuncitTurnLog.table(null, {})).rows[0]).toMatchObject({ tools: ['find_pods: ERROR'], confidence: 0.4, feedback_rating: 'DOWN' });
+    expect(await askDuncitTurnLog.detail(id)).toMatchObject({ attachments: 1, feedback_comment: 'call [phone]', tool_calls: [{ title: 'find_pods', error_code: 'ERROR' }] });
+  });
+
+  it('opens an answer stored before today’s fields, with no question on record', async () => {
+    const _id = new Types.ObjectId();
+    const old = { _id, conversation_id: new Types.ObjectId(), user_id: 'u9', role: 'assistant', status: 'COMPLETE', content: 'Hello', model: 'm', prompt_tokens: 1, completion_tokens: 1, cost_usd: 0, created_at: new Date() };
+    await AskDuncitMessageModel.collection.insertOne(old as never);
+    expect((await askDuncitTurnLog.table(null, { user_id: 'u9' })).rows[0]).toMatchObject({ question: '', user_name: '', role_key: '', surface: '', page_route: '', tools: [], confidence: null, feedback_rating: null });
+    expect(await askDuncitTurnLog.detail(String(_id))).toMatchObject({ knowledge: [], attachments: 0, tool_calls: [], trace_context: [], tools_available: 0, actions: [], events: [] });
   });
 
   it('opens an answer from before the trace was kept, and nothing that is not an answer', async () => {

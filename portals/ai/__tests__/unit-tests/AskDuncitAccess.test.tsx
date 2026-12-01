@@ -30,7 +30,9 @@ import {
   CREATE_ASK_DUNCIT_CONTEXT_BLOCK,
   DELETE_ASK_DUNCIT_CONTEXT_BLOCK,
   RESET_ASK_DUNCIT_USER_ACCESS,
+  SET_ASK_DUNCIT_USER_TOOL_ACCESS,
   UPDATE_ASK_DUNCIT_CONTEXT,
+  UPDATE_ASK_DUNCIT_CONTEXT_BLOCK,
   UPDATE_ASK_DUNCIT_GUARD,
   UPDATE_ASK_DUNCIT_USER_ACCESS,
 } from '../../src/pages/ask-duncit/shared/accessQueries';
@@ -240,6 +242,56 @@ describe('User Access', () => {
     expect(screen.getByText('Needs approval')).toBeInTheDocument();
   });
 
+  it('sets one tool for this person, and says so when that is refused', async () => {
+    const saved = vi.fn(() => ({ data: { setAskDuncitUserToolAccess: { __typename: 'AskDuncitUserRow', id: 'r1', state: 'CUSTOM' } } }));
+    const pick = async (choice: string) => {
+      fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'For this person: Find pods' }));
+      fireEvent.click(await screen.findByRole('option', { name: choice }));
+    };
+    open(
+      <AskDuncitUsersPage />,
+      [
+        usersTable,
+        categories,
+        oneUser(),
+        always(ASK_DUNCIT_USER_TOOL_TABLE, { query: null, userId: 'u1' }, { askDuncitUserToolTable: page([tool], 'AskDuncitUserToolPage') }),
+        { request: { query: SET_ASK_DUNCIT_USER_TOOL_ACCESS, variables: { userId: 'u1', tool: 'find_pods', access: 'ALLOW' } }, result: saved },
+      ],
+      '/?user=u1&selectedtab=tools'
+    );
+    await pick('Allow');
+    await waitFor(() => expect(saved).toHaveBeenCalledTimes(1));
+    expect(notifyError).not.toHaveBeenCalled();
+    await pick('Block');
+    await waitFor(() => expect(notifyError).toHaveBeenCalledTimes(1));
+  });
+
+  it('keeps someone to the areas picked, and not to none', async () => {
+    const saved = vi.fn(() => ({ data: { updateAskDuncitUserAccess: user } }));
+    const input = { access: 'ROLE', allowed_categories: ['pods'], approve_all_writes: null, messages_per_minute: null, messages_per_day: null, tokens_per_day: null, model: '', disabled_features: [], instructions: '', note: 'asked by support', expires_at: null };
+    open(<AskDuncitUsersPage />, [usersTable, categories, oneUser(), { request: { query: UPDATE_ASK_DUNCIT_USER_ACCESS, variables: { userId: 'u1', input } }, result: saved }], '/?user=u1');
+    const form = await screen.findByTestId('ask-duncit-user-access-form');
+    fireEvent.mouseDown(within(form).getByLabelText('Tool areas'));
+    fireEvent.click(await screen.findByRole('option', { name: 'Only these areas' }));
+    const pods = await within(form).findByRole('button', { name: 'Pods' });
+    await waitFor(() => expect(within(form).getByRole('button', { name: 'Save' })).toBeDisabled());
+    fireEvent.click(pods);
+    fireEvent.click(pods);
+    expect(await within(form).findByText('Pick at least one area, or use the role’s areas.')).toBeInTheDocument();
+    expect(within(form).getByRole('button', { name: 'Save' })).toBeDisabled();
+    fireEvent.click(pods);
+    await waitFor(() => expect(within(form).getByRole('button', { name: 'Save' })).toBeEnabled());
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(saved).toHaveBeenCalledTimes(1));
+  });
+
+  it('says so when someone could not be put back to their role', async () => {
+    open(<AskDuncitUsersPage />, [usersTable, categories, oneUser({ customized: true, state: 'CUSTOM' })], '/?user=u1');
+    fireEvent.click(await screen.findByRole('button', { name: 'Back to the role' }));
+    await waitFor(() => expect(notifyError).toHaveBeenCalledTimes(1));
+    expect(notifySuccess).not.toHaveBeenCalled();
+  });
+
   it('finds an account that has not used the assistant yet', async () => {
     open(<AskDuncitUsersPage />, [usersTable, categories, oneUser(), always(ASK_DUNCIT_PEOPLE, { search: 'aar' }, { askDuncitPeople: [{ __typename: 'AskDuncitPerson', id: 'u1', name: 'Aarav Singh', username: 'aarav' }] })]);
     fireEvent.click(await screen.findByRole('button', { name: 'Set access for someone' }));
@@ -284,6 +336,16 @@ describe('Prompt Injection', () => {
     fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(saved).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Saved'));
+  });
+
+  it('says so when the settings could not be saved', async () => {
+    open(<AskDuncitGuardPage />, [guardData]);
+    const form = await screen.findByTestId('ask-duncit-guard-form');
+    fireEvent.click(within(form).getByLabelText('Refuse role claims'));
+    await waitFor(() => expect(within(form).getByRole('button', { name: 'Save' })).toBeEnabled());
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(notifyError).toHaveBeenCalledTimes(1));
+    expect(notifySuccess).not.toHaveBeenCalled();
   });
 
   it('hides the pause’s numbers while the pause is off', async () => {
@@ -362,6 +424,48 @@ describe('Prompt Context', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(created).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(screen.queryByTestId('ask-duncit-context-block-form')).toBeNull());
+  });
+
+  it('changes the text of one that is there, and stays open when that is refused', async () => {
+    const changed = vi.fn(() => ({ data: { updateAskDuncitContextBlock: { __typename: 'AskDuncitContextBlock', id: 'b1' } } }));
+    const { __typename, id, used, updated_at, ...kept } = block;
+    expect([__typename, id, used, updated_at]).toEqual(['AskDuncitContextBlock', 'b1', 3, null]);
+    open(
+      <AskDuncitContextPage />,
+      [blocksData([block]), { request: { query: UPDATE_ASK_DUNCIT_CONTEXT_BLOCK, variables: { id: 'b1', input: { ...kept, title: 'Diwali week' } } }, result: changed }],
+      '/?selectedtab=custom'
+    );
+    const retitle = async (title: string) => {
+      fireEvent.click(await screen.findByTestId('table-row'));
+      const form = await screen.findByTestId('ask-duncit-context-block-form');
+      fireEvent.change(within(form).getByLabelText(/^Title/), { target: { value: title } });
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    };
+    await retitle('Diwali week');
+    await waitFor(() => expect(changed).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.queryByTestId('ask-duncit-context-block-form')).toBeNull());
+    await retitle('Refused');
+    await waitFor(() => expect(notifyError).toHaveBeenCalledTimes(1));
+    expect(screen.getByTestId('ask-duncit-context-block-form')).toBeInTheDocument();
+  });
+
+  it('deletes nothing without a yes, and says so when a delete is refused', async () => {
+    open(<AskDuncitContextPage />, [blocksData([block])], '/?selectedtab=custom');
+    held.confirm = false;
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete: Diwali fest' }));
+    expect(notifyError).not.toHaveBeenCalled();
+    held.confirm = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Delete: Diwali fest' }));
+    await waitFor(() => expect(notifyError).toHaveBeenCalledTimes(1));
+  });
+
+  it('says so when a source could not be switched', async () => {
+    open(<AskDuncitContextPage />, [sourcesData]);
+    const form = await screen.findByTestId('ask-duncit-context-sources-form');
+    fireEvent.click(within(form).getByLabelText('FAQs'));
+    await waitFor(() => expect(within(form).getByRole('button', { name: 'Save' })).toBeEnabled());
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(notifyError).toHaveBeenCalledTimes(1));
   });
 
   it('shows the whole prompt source by source, with what is off and how long it all is', async () => {

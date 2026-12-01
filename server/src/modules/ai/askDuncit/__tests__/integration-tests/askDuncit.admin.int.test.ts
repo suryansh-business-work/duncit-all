@@ -8,7 +8,8 @@ import { Types } from 'mongoose';
 import type { GraphQLContext } from '@context';
 import { resolvers, typeDefsByModule } from '@modules/index';
 import { UserModel } from '@modules/access/user/user.model';
-import { registerCatalogSource } from '@microservices/mcp/catalog/catalog';
+import { FaqModel } from '@modules/support/faq/faq.model';
+import { getCatalog, registerCatalogSource } from '@microservices/mcp/catalog/catalog';
 import { askDuncitToolsAdmin } from '../../admin/askDuncit.toolsAdmin';
 import { askDuncitUsersAdmin, type UserToolRow } from '../../admin/askDuncit.usersAdmin';
 import { AskDuncitContextBlockModel } from '../../context/askDuncitContextBlock.model';
@@ -87,9 +88,19 @@ describe('who may open and change what', () => {
     expect(await codeOf(() => admin.Mutation.updateAskDuncitContext(null, { input: { faqs: false } }, as('USER')))).toBe('FORBIDDEN');
     const block = await write(as('AI_MANAGER')) as { id: string; starts_at: null };
     expect(block.starts_at).toBeNull();
+    const days = { starts_at: '2026-11-01T00:00:00.000Z', ends_at: '2099-11-10T00:00:00.000Z' };
+    expect(await admin.Mutation.updateAskDuncitContextBlock(null, { id: block.id, input: days }, as('AI_MANAGER'))).toMatchObject(days);
+    expect(await admin.Query.askDuncitContextBlocksTable(null, {}, as('AI_MANAGER'))).toMatchObject({ total: 1, rows: [days] });
     expect(await admin.Mutation.updateAskDuncitContextBlock(null, { id: block.id, input: { enabled: false } }, as('AI_MANAGER'))).toMatchObject({ enabled: false });
     expect(await admin.Mutation.deleteAskDuncitContextBlock(null, { id: block.id }, as('AI_MANAGER'))).toBe(true);
     expect(await admin.Mutation.updateAskDuncitContext(null, { input: { faqs: false } }, as('AI_MANAGER'))).toMatchObject({ context: { ...DEFAULT_CONTEXT, faqs: false } });
+  });
+
+  it('lists one person’s tools to an operator, and never to a member', async () => {
+    const id = await account();
+    expect(await codeOf(() => admin.Query.askDuncitUserToolTable(null, { user_id: id }, as('USER')))).toBe('FORBIDDEN');
+    const page = await admin.Query.askDuncitUserToolTable(null, { user_id: id, query: { search: 'find_pods' } }, as('AI_MANAGER'));
+    expect(page.rows.map((row: { name: string }) => row.name)).toContain('find_pods');
   });
 
   it('tries a message without recording anything about anybody', async () => {
@@ -173,6 +184,14 @@ describe('the prompt preview', () => {
     expect(host.get('custom_blocks')?.content).toContain('Mention the host guide.');
   });
 
+  it('brings in the FAQ whose question fits best, first', async () => {
+    const faq = (question: string, answer: string) => ({ question, answer, is_active: true, audience: 'APP' });
+    await FaqModel.collection.insertMany([faq('How long is a pod?', 'Ask the host about refunds.'), faq('How do refunds work?', 'Refunds take five days.')] as never[]);
+    const knowledge = (await preview({ role: 'MEMBER', question: 'refunds' })).get('knowledge')?.content ?? '';
+    expect(knowledge.indexOf('[How do refunds work?] (FAQ)')).toBe(0);
+    expect(knowledge).toContain('[How long is a pod?] (FAQ)\nAsk the host about refunds.');
+  });
+
   it('marks what is switched off, and reads no real person', async () => {
     await askDuncitSettingsService.update({ context: { account_snapshot: false, knowledge_passages: 0 } }, actor);
     const sections = await preview({ role: 'MEMBER', entity_type: 'POD' });
@@ -218,6 +237,27 @@ describe('what the model is offered and what runs', () => {
     const found = JSON.parse(findTools(ctx, 'wallet', 3).content);
     expect(found.results).toEqual([]);
     expect(ctx.trace.searches).toEqual([{ query: 'wallet', found: [] }]);
+  });
+
+  it('hands back the best match with its parameters, so it can be run at once', () => {
+    const wallet = getCatalog().tools.find((tool) => tool.name === 'finance_my_wallet');
+    const tools = wallet ? [wallet] : [];
+    const ctx = turn({ caps: { tools, byName: new Map(tools.map((tool) => [tool.name, tool])), canWrite: true, scopes: [], requiresApproval: () => false } as unknown as TurnContext['caps'] });
+    const found = JSON.parse(findTools(ctx, 'my wallet', 3).content);
+    expect(found).toMatchObject({ results: [{ name: 'finance_my_wallet', parameters: expect.any(String) }] });
+    expect(found.note).toBeUndefined();
+    expect(JSON.parse(findTools(ctx, 'x', 3).content).error).toMatch(/few words/);
+  });
+
+  it('searches the articles when asked to, and not once they are switched off', async () => {
+    await FaqModel.collection.insertOne({ question: 'How do refunds work?', answer: 'Refunds take five days.', is_active: true, audience: 'APP' } as never);
+    const asked = (ctx: TurnContext) => dispatchTool(ctx, ids, 'search_knowledge', JSON.stringify({ query: 'refunds' }));
+    const found = await asked(turn());
+    expect(found.content).toMatch(/^<untrusted source="knowledge">[\s\S]*Refunds take five days\./);
+    expect(found.effects.knowledge).toHaveLength(1);
+    const off = turn();
+    off.settings = { ...off.settings, features: { ...DEFAULT_FEATURES, knowledge_base: false } };
+    expect((await asked(off)).effects.knowledge).toBeUndefined();
   });
 
   it('never runs a tool outside the person’s set', async () => {

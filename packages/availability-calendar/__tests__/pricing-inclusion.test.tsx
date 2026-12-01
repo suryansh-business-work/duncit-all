@@ -13,14 +13,9 @@ import type {
   VenuePricingInclusionDefaults,
 } from '@duncit/utils';
 import {
-  MY_VENUE_PRICING_INCLUSION,
-  MyPricingInclusionCard,
   PricingInclusionFields,
   PricingInclusionForm,
-  SET_MY_VENUE_PRICING_INCLUSION,
-  SET_VENUE_PRICING_INCLUSION,
   VENUE_PRICING_INCLUSION_DEFAULTS,
-  VenuePricingInclusionCard,
   usePricingInclusionDefaults,
 } from '../src/pricing-inclusion';
 
@@ -33,7 +28,6 @@ const GST_OFF = 'Off: the venue’s GST is added on top of the offered price.';
 const FEE_ON = 'On: Duncit’s commission comes out of the offered price.';
 const FEE_OFF = 'Off: Duncit’s commission is added on top of the offered price.';
 const SAVE = 'Save pricing';
-const LOAD_FAILED = 'Could not load the pricing settings. Please try again.';
 
 const INCLUDED: VenuePricingInclusionDefaults = { gst_inclusive: true, commission_inclusive: true };
 const MIXED: VenuePricingInclusionDefaults = { gst_inclusive: false, commission_inclusive: true };
@@ -236,127 +230,11 @@ describe('PricingInclusionForm', () => {
   });
 });
 
-const defaultsMock = (defaults: VenuePricingInclusionDefaults | null, delay?: number): MockedResponse => ({
+const defaultsMock = (defaults: VenuePricingInclusionDefaults | null): MockedResponse => ({
   request: { query: VENUE_PRICING_INCLUSION_DEFAULTS },
-  delay,
   ...(defaults
     ? { result: { data: { venuePricingInclusionDefaults: { __typename: 'VenuePricingInclusionDefaults', ...defaults } } } }
     : { result: { errors: [new GraphQLError('Not signed in')] } }),
-});
-
-const mine = (own: VenuePricingInclusion) => ({ __typename: 'VenuePricingInclusion', ...own });
-
-const myMock = (own: VenuePricingInclusion | null, delay?: number): MockedResponse => ({
-  request: { query: MY_VENUE_PRICING_INCLUSION },
-  delay,
-  ...(own
-    ? { result: { data: { myVenuePricingInclusion: mine(own), venuePricingInclusionDefaults: { __typename: 'VenuePricingInclusionDefaults', ...INCLUDED } } } }
-    : { result: { errors: [new GraphQLError('Only a host has venue offer pricing')] } }),
-});
-
-const withApollo = (mocks: MockedResponse[], ui: ReactNode) =>
-  render(
-    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
-      {ui}
-    </MockedProvider>,
-  );
-
-describe('VenuePricingInclusionCard', () => {
-  beforeEach(() => vi.mocked(notifySuccess).mockClear());
-
-  it("shows a loader until Finance's defaults arrive", () => {
-    withApollo([defaultsMock(INCLUDED, 60_000)], <VenuePricingInclusionCard venueId="venue-1" own={null} />);
-    expect(screen.getByTestId('loader')).toBeInTheDocument();
-  });
-
-  it('says the settings could not load when the defaults are missing', async () => {
-    withApollo([defaultsMock(null)], <VenuePricingInclusionCard venueId="venue-1" own={null} />);
-    expect(await screen.findByRole('alert', {}, SETTLED)).toHaveTextContent(LOAD_FAILED);
-    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
-  });
-
-  it("saves the venue's switches with setVenuePricingInclusion for that venue", async () => {
-    const sent: unknown[] = [];
-    const saved: MockedResponse = {
-      request: { query: SET_VENUE_PRICING_INCLUSION, variables: () => true },
-      result: (variables: Record<string, unknown>) => {
-        sent.push(variables);
-        return { data: { setVenuePricingInclusion: { __typename: 'Venue', id: 'venue-1', venue_gst_inclusive: null, venue_commission_inclusive: false } } };
-      },
-    };
-    withApollo([defaultsMock(INCLUDED), saved], <VenuePricingInclusionCard venueId="venue-1" own={{ venue_gst_inclusive: null, venue_commission_inclusive: null }} />);
-    expect(await screen.findByTestId('venue-pricing-inclusion', {}, SETTLED)).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('checkbox')[1]);
-    fireEvent.click(switchFor(COMMISSION));
-    await waitFor(() => expect(save()).toBeEnabled());
-    fireEvent.click(save());
-    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Pricing settings saved'), SETTLED);
-    expect(sent).toEqual([{ venue_doc_id: 'venue-1', input: { venue_gst_inclusive: null, venue_commission_inclusive: false } }]);
-  });
-
-  it("shows the server's refusal under the form", async () => {
-    const refused: MockedResponse = {
-      request: { query: SET_VENUE_PRICING_INCLUSION, variables: () => true },
-      result: { errors: [new GraphQLError('You do not manage this venue', { extensions: { code: 'FORBIDDEN' } })] },
-    };
-    withApollo([defaultsMock(INCLUDED), refused], <VenuePricingInclusionCard venueId="venue-1" own={{ venue_gst_inclusive: true, venue_commission_inclusive: true }} />);
-    fireEvent.click(await screen.findByRole('switch', { name: GST }, SETTLED));
-    await waitFor(() => expect(save()).toBeEnabled());
-    fireEvent.click(save());
-    expect(await screen.findByRole('alert', {}, SETTLED)).toHaveTextContent('You do not manage this venue');
-    expect(notifySuccess).not.toHaveBeenCalled();
-  });
-});
-
-describe('MyPricingInclusionCard', () => {
-  beforeEach(() => vi.mocked(notifySuccess).mockClear());
-
-  it("shows a loader until the host's switches arrive", () => {
-    withApollo([myMock({ venue_gst_inclusive: null, venue_commission_inclusive: null }, 60_000)], <MyPricingInclusionCard />);
-    expect(screen.getByTestId('loader')).toBeInTheDocument();
-  });
-
-  it('says the settings could not load when the read fails', async () => {
-    withApollo([myMock(null)], <MyPricingInclusionCard />);
-    expect(await screen.findByRole('alert', {}, SETTLED)).toHaveTextContent(LOAD_FAILED);
-  });
-
-  it("saves the host's own switches and starts over from the answer", async () => {
-    const sent: unknown[] = [];
-    const saved: MockedResponse = {
-      request: { query: SET_MY_VENUE_PRICING_INCLUSION, variables: () => true },
-      result: (variables: Record<string, unknown>) => {
-        sent.push(variables);
-        return { data: { setMyVenuePricingInclusion: mine({ venue_gst_inclusive: null, venue_commission_inclusive: false }) } };
-      },
-    };
-    withApollo([myMock({ venue_gst_inclusive: null, venue_commission_inclusive: true }), saved], <MyPricingInclusionCard />);
-    expect(await screen.findByTestId('host-pricing-inclusion', {}, SETTLED)).toBeInTheDocument();
-    expect(screen.getByText(/Your setting wins over the venue’s/)).toBeInTheDocument();
-    expect(screen.getAllByRole('checkbox')[0]).toBeChecked();
-    fireEvent.click(switchFor(COMMISSION));
-    await waitFor(() => expect(save()).toBeEnabled());
-    fireEvent.click(save());
-    await waitFor(() => expect(sent).toEqual([{ input: { venue_gst_inclusive: null, venue_commission_inclusive: false } }]), SETTLED);
-    expect(notifySuccess).toHaveBeenCalledWith('Pricing settings saved');
-    // The answer is written over the cached read, so the form is clean on the saved switches.
-    await waitFor(() => expect(save()).toBeDisabled(), SETTLED);
-    expect(switchFor(COMMISSION)).not.toBeChecked();
-  });
-
-  it("keeps the host's edit on screen when the server answers with nothing to cache", async () => {
-    const empty: MockedResponse = {
-      request: { query: SET_MY_VENUE_PRICING_INCLUSION, variables: () => true },
-      result: { data: { setMyVenuePricingInclusion: null } },
-    };
-    withApollo([myMock({ venue_gst_inclusive: true, venue_commission_inclusive: true }), empty], <MyPricingInclusionCard />);
-    fireEvent.click(await screen.findByRole('switch', { name: GST }, SETTLED));
-    await waitFor(() => expect(save()).toBeEnabled());
-    fireEvent.click(save());
-    await waitFor(() => expect(notifySuccess).toHaveBeenCalled(), SETTLED);
-    expect(switchFor(GST)).not.toBeChecked();
-    expect(save()).toBeEnabled();
-  });
 });
 
 describe('usePricingInclusionDefaults', () => {

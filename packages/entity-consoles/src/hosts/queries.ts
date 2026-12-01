@@ -1,5 +1,4 @@
 import { gql } from '@apollo/client';
-import { SET_HOST_PRICING_INCLUSION_SDL } from '@duncit/utils';
 
 /**
  * Everything the hosts console reads and writes.
@@ -193,7 +192,14 @@ export const SET_HOST_DEDUCTIONS = gql`
  * commission, and set by the same desks. Each switch sent is written (null =
  * follow the venue's setting); one left out is left alone.
  */
-export const SET_HOST_PRICING_INCLUSION = gql(SET_HOST_PRICING_INCLUSION_SDL);
+export const SET_HOST_PRICING_INCLUSION = gql`
+  mutation SetHostPricingInclusion($user_id: ID!, $input: VenuePricingInclusionInput!) {
+    setHostPricingInclusion(user_id: $user_id, input: $input) {
+      venue_gst_inclusive
+      venue_commission_inclusive
+    }
+  }
+`;
 
 /** Admin-only monthly Pod Request limit of the host; null = the default of 10. */
 export const SET_HOST_VENUE_REQUEST_LIMIT = gql`

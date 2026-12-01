@@ -7,12 +7,14 @@ import { DuncitButton } from '@duncit/buttons';
 import { BackHeader, QueryGuard } from '@duncit/ui';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { useTranslation } from '@duncit/shell';
+import { PRICING_INCLUSION_COPY } from '@duncit/utils';
 import ChangeLogsSection from '../../shared/change-logs';
 import { VENUE_DETAIL, type AdminVenueDetail } from './queries';
 import VenueSummaryCard from './VenueSummaryCard';
 import VenueOverviewTab from './VenueOverviewTab';
 import VenueOperationsTab from './VenueOperationsTab';
 import VenueDocumentsCard from './VenueDocumentsCard';
+import VenuePricingTab from './VenuePricingTab';
 import VenuePodsTab from './VenuePodsTab';
 import VenueChatsTab from './chats/VenueChatsTab';
 
@@ -41,6 +43,7 @@ const venueTabs = (t: Translate): DuncitTabItem<string>[] => [
   venueTab('overview', t('admin.venueDetails.tabOverview')),
   venueTab('pods', t('admin.venueDetails.tabPods')),
   venueTab('operations', t('admin.venueDetails.tabOperations')),
+  venueTab('pricing', t(PRICING_INCLUSION_COPY.title)),
   venueTab('documents', t('admin.venueDetails.tabDocuments')),
   venueTab('chats', t('admin.venueDetails.tabChats')),
   venueTab('changeLogs', t('directory.changeLogs.tab')),
@@ -112,6 +115,7 @@ export default function VenueDetailsPage({ extraTabs }: Readonly<VenueDetailsPag
             {tabs.value === 'overview' && <VenueOverviewTab venue={venue} />}
             {tabs.value === 'pods' && <VenuePodsTab venueId={venue.id} />}
             {tabs.value === 'operations' && <VenueOperationsTab settings={venue.settings} venue={venue} />}
+            {tabs.value === 'pricing' && <VenuePricingTab venue={venue} />}
             {tabs.value === 'documents' && <VenueDocumentsCard documents={venue.documents ?? []} />}
             {tabs.value === 'chats' && <VenueChatsTab venueId={venue.id} />}
             {tabs.value === 'changeLogs' && (

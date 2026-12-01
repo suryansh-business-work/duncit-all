@@ -135,7 +135,7 @@ describe('HostDetailsPage', () => {
     await screen.findByRole('heading', { name: 'Ananya Iyer' });
 
     const tabs = screen.getAllByRole('tab').map((tab) => tab.textContent);
-    expect(tabs).toEqual(['Overview', 'Pods', 'Change Logs', 'Banner kit']);
+    expect(tabs).toEqual(['Overview', 'Pods', 'Venue offer pricing', 'Change Logs', 'Banner kit']);
     expect(screen.queryByText('Kit of Ananya Iyer')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Banner kit' }));

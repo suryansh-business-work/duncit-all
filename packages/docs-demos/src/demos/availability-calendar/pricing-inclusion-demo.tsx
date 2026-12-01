@@ -19,7 +19,7 @@ interface PricingInclusionMock {
   disabled: boolean;
 }
 
-/** The venue-offer pricing switches as a venue owner edits them, and what Save would send. */
+/** The venue-offer pricing switches as the Venues console edits them, and what Save would send. */
 export const pricingInclusionDemo = defineDemo<PricingInclusionMock>({
   id: 'pricing-inclusion',
   title: 'Venue offer pricing: is the venue’s GST and Duncit’s commission inside the offered price?',

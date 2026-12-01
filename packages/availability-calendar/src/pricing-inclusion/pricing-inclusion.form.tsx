@@ -22,9 +22,8 @@ import type { PricingInclusionFormProps } from './pricing-inclusion.types';
 const logger = createLogger('portal');
 
 /**
- * One level's venue-offer pricing switches on their own — a venue's (its
- * owner's Fees & Minimum Spend page) or a host's (their Venue Offer Pricing
- * page): title, what the level is for, the two switches, the note that a change
+ * One level's venue-offer pricing switches on their own — a venue's (its page
+ * in the Venues console) or a host's (their page in the Hosts console): title, what the level is for, the two switches, the note that a change
  * only prices new offers, and Save. Validated by @duncit/forms
  * `pricingInclusionSchema`; saving sends `pricingInclusionInput`.
  */

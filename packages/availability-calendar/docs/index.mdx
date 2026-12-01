@@ -127,8 +127,6 @@ exports:
   - 'VenueMinBusinessNote'
   - 'PricingInclusionFields'
   - 'PricingInclusionForm'
-  - 'VenuePricingInclusionCard'
-  - 'MyPricingInclusionCard'
   - 'usePricingInclusionDefaults'
 ---
 
@@ -777,19 +775,17 @@ the rules are `@duncit/forms` `pricingInclusionSchema`; the folder is `src/prici
   changes, busy while `saving`, gone when `disabled`. Save sends `pricingInclusionInput(values,
   level)` to `onSave` (a followed switch is `null`), toasts on success and shows the server's
   message under the form when `onSave` throws.
-- `VenuePricingInclusionCard({ venueId, own })` — a venue's own switches for its owner (Fees &
-  Minimum Spend), saved with `setVenuePricingInclusion`; the answer is the `Venue`, so the page's
-  own read updates in place. `MyPricingInclusionCard()` — the signed-in host's own switches (Venue
-  Offer Pricing), read and saved with `myVenuePricingInclusion` / `setMyVenuePricingInclusion`,
-  the answer written over the cached read. Both show a loader, then an error when Finance's
-  defaults cannot be read.
 - `usePricingInclusionDefaults()` — Finance's defaults (`venuePricingInclusionDefaults`, any
   signed-in user), which every hint uses to say what "follow" means today.
 
-```tsx
-import { PricingInclusionFields, VenuePricingInclusionCard } from '@duncit/availability-calendar';
+Only Duncit staff set the switches, so no partner surface (Partners console, mWeb, native) mounts
+these: the Venues and Hosts consoles do, through `@duncit/entity-consoles` (the record page's
+Venue offer pricing tab and the editor's Status and money section).
 
-<VenuePricingInclusionCard venueId={venue.id} own={venue} />;
+```tsx
+import { PricingInclusionFields, PricingInclusionForm } from '@duncit/availability-calendar';
+
+<PricingInclusionForm level="VENUE" own={venue} inherited={defaults} onSave={save} idPrefix="venue" />;
 // Inside a console's venue editor, on its own form:
 <PricingInclusionFields control={control} level="VENUE" inherited={defaults} prefix="pricing_inclusion" idPrefix="venue" />;
 ```

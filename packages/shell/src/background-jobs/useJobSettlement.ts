@@ -6,12 +6,12 @@ import type { BackgroundJob, BackgroundJobStatus } from './queries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
-const SAY = { error: notifyError, success: notifySuccess, warning: (message: string) => notify(message, 'warning') };
-
 /** Say how a job ended. A cancel was the person's own doing, so it passes quietly. */
 function announce(job: BackgroundJob, t: Translate): void {
   const notice = backgroundJobNotice(job);
-  if (notice) SAY[notice.tone](t(notice.key, { count: notice.count, vars: notice.vars }));
+  if (!notice) return;
+  const say = { error: notifyError, success: notifySuccess, warning: (message: string) => notify(message, 'warning') };
+  say[notice.tone](t(notice.key, { count: notice.count, vars: notice.vars }));
 }
 
 /**

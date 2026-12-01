@@ -2651,6 +2651,7 @@ export {
   aiLimitInResponse,
   aiLimitUsd,
   aiPercent,
+  aiSwitchedOffNotice,
   aiTokens,
   aiTopLines,
   aiUsageMessageKey,

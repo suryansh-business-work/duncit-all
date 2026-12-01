@@ -4,7 +4,7 @@ import { act, renderHook } from '@testing-library/react';
 const { apollo } = vi.hoisted(() => ({ apollo: { useQuery: vi.fn(), useMutation: vi.fn() } }));
 vi.mock('@apollo/client/react', async (importOriginal) => ({ ...(await importOriginal<typeof import('@apollo/client/react')>()), ...apollo }));
 
-import { MY_AI_USAGE, REQUEST_MORE_AI_USAGE, useMyAiUsage, useRequestAiUsage } from '../src';
+import { MY_AI_SWITCHED_OFF, MY_AI_USAGE, REQUEST_MORE_AI_USAGE, useAiSwitchedOff, useMyAiUsage, useRequestAiUsage } from '../src';
 
 beforeEach(() => {
   apollo.useQuery.mockReset();
@@ -26,6 +26,19 @@ describe('useMyAiUsage', () => {
     apollo.useQuery.mockReturnValue({ data: undefined, loading: true, refetch: vi.fn() });
     const { result } = renderHook(() => useMyAiUsage());
     expect(result.current).toMatchObject({ usage: undefined, loading: true });
+  });
+});
+
+describe('useAiSwitchedOff', () => {
+  it('is off only when the server says so', () => {
+    apollo.useQuery.mockReturnValueOnce({ data: undefined }).mockReturnValueOnce({ data: { myAiSwitchedOff: false } }).mockReturnValueOnce({ data: { myAiSwitchedOff: true } });
+    const { result, rerender } = renderHook(() => useAiSwitchedOff());
+    expect(result.current).toBe(false);
+    rerender();
+    expect(result.current).toBe(false);
+    rerender();
+    expect(result.current).toBe(true);
+    expect(apollo.useQuery).toHaveBeenLastCalledWith(MY_AI_SWITCHED_OFF, { fetchPolicy: 'cache-and-network' });
   });
 });
 

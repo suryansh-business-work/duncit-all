@@ -11,6 +11,8 @@ interface Props {
   onPress: () => void;
   testID?: string;
   disabled?: boolean;
+  /** Looks disabled, and can still be pressed: pressing it says why it is off. */
+  off?: boolean;
   busy?: boolean;
   /** Filled primary circle (send, stop) instead of a bare glyph. */
   filled?: boolean;
@@ -25,6 +27,7 @@ export function AskIconButton({
   onPress,
   testID,
   disabled,
+  off,
   busy,
   filled,
   active,
@@ -40,7 +43,7 @@ export function AskIconButton({
       role="button"
       tabIndex={0}
       aria-label={label}
-      aria-disabled={disabled}
+      aria-disabled={disabled || off}
       aria-pressed={active}
       flexShrink={0}
       width={44}
@@ -49,7 +52,7 @@ export function AskIconButton({
       alignItems="center"
       justifyContent="center"
       backgroundColor={filled ? '$primary' : 'transparent'}
-      opacity={disabled ? 0.45 : 1}
+      opacity={disabled || off ? 0.45 : 1}
       pressStyle={filled ? PRESS_STYLE.surface : PRESS_STYLE.inline}
       onPress={disabled || busy ? undefined : onPress}
     >

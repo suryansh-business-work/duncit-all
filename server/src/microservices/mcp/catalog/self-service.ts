@@ -45,6 +45,7 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   'myVenueFoodOrders',
   // AI (their own usage and limit)
   'myAiUsage',
+  'myAiSwitchedOff',
   // Pod shop (as a buyer)
   'myProductOrders',
   'myPodShopReturns',

@@ -46755,6 +46755,8 @@ export type Query = {
   myAdminClubsTable: ClubAdminClubInfoTablePage;
   /** The signed-in advertiser's dashboard KPIs (Ads portal home). */
   myAdsDashboard: AdsDashboard;
+  /** Whether an admin switched AI off for you, or for the app you are in. The apps draw their AI controls from it. */
+  myAiSwitchedOff: Scalars['Boolean']['output'];
   /** Your own AI usage: what is left, when it starts again, what it went on, and your requests for more. */
   myAiUsage: MyAiUsage;
   myApiKeys: Array<ApiKey>;

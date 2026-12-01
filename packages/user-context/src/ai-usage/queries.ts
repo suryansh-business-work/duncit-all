@@ -63,6 +63,13 @@ export const MY_AI_USAGE: TypedDocumentNode<{ myAiUsage: MyAiUsageView }> = gql`
   }
 `;
 
+/** Whether an admin switched AI off for the signed-in person or the app they are in. */
+export const MY_AI_SWITCHED_OFF: TypedDocumentNode<{ myAiSwitchedOff: boolean }> = gql`
+  query MyAiSwitchedOff {
+    myAiSwitchedOff
+  }
+`;
+
 /** Asking the admins for more. */
 export const REQUEST_MORE_AI_USAGE: TypedDocumentNode<{ requestMoreAiUsage: { id: string } }, { input: AiUsageRequestInput }> = gql`
   mutation RequestMoreAiUsage($input: AiLimitRequestInput!) {

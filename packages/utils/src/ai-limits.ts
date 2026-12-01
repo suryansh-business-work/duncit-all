@@ -93,6 +93,9 @@ export function aiLimitFromCode(code: unknown, message = ''): AiLimitNotice | nu
   return code === AI_LIMIT_STREAM_CODE || code === AI_LIMIT_ERROR_CODE ? { ...UNKNOWN, message } : null;
 }
 
+/** AI an admin switched off, as a control that is off for that reason explains it. */
+export const aiSwitchedOffNotice = (): AiLimitNotice => ({ ...UNKNOWN, reason: 'BLOCKED' });
+
 /* ------------------------------- figures -------------------------------- */
 
 /**

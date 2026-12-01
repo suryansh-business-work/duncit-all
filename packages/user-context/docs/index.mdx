@@ -299,6 +299,7 @@ The signed-in person's own AI limit, read and extended the same way by mWeb and 
 | Export | Returns | Meaning |
 | --- | --- | --- |
 | `useMyAiUsage` | `{ usage, loading, retry }` | `myAiUsage`. `usage` stays `undefined` when the read failed; `retry` reads again and never throws. |
+| `useAiSwitchedOff` | `boolean` | `myAiSwitchedOff`: an admin switched AI off for the person. False until known. A voice control draws itself off and raises `aiSwitchedOffNotice()` when pressed. |
 | `useRequestAiUsage` | `(input) => Promise<void>` | Sends `requestMoreAiUsage` and reads the usage again; rejects with the server's refusal. |
 | `MY_AI_USAGE` / `REQUEST_MORE_AI_USAGE` | documents | For a test or a caller with its own client. |
 

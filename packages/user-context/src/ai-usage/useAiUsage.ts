@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import type { AiUsageRequestInput, MyAiUsageView } from '@duncit/utils';
-import { MY_AI_USAGE, REQUEST_MORE_AI_USAGE } from './queries';
+import { MY_AI_SWITCHED_OFF, MY_AI_USAGE, REQUEST_MORE_AI_USAGE } from './queries';
 
 export interface MyAiUsageState {
   usage: MyAiUsageView | undefined;
@@ -17,6 +17,12 @@ export function useMyAiUsage(): MyAiUsageState {
     refetch().catch(() => undefined);
   }, [refetch]);
   return { usage: data?.myAiUsage, loading, retry };
+}
+
+/** True when AI is switched off for the person. False until it is known: the server refuses the call either way. */
+export function useAiSwitchedOff(): boolean {
+  const { data } = useQuery(MY_AI_SWITCHED_OFF, { fetchPolicy: 'cache-and-network' });
+  return data?.myAiSwitchedOff === true;
 }
 
 /** Sends a request for more AI usage, and reads the person's usage again so the page shows it waiting. */

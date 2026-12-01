@@ -83,6 +83,12 @@ export async function transcribe(audio: Buffer, mime: string, opts: { model: str
     await track(task, opts.model, 'SKIPPED', startedAt, 'voice message', opts.userId, 'Voice is switched off');
     return { ok: false, code: 'DISABLED', message: 'Voice is switched off' };
   }
+  // A person whose AI is switched off is not heard on any engine. A used-up limit only stops the paid one, below.
+  const off = await aiLimitRefusal({ task, user_id: opts.userId }, { switchedOffOnly: true });
+  if (off) {
+    await track(task, opts.model, 'SKIPPED', startedAt, 'voice message', opts.userId, off.message);
+    return { ok: false, code: 'LIMIT_REACHED', message: off.message };
+  }
   // Our own engine first. It answers "not mine" while it is off, and OpenAI does it as before.
   const integration = task === 'intel.transcribe' ? INTEL_VOICE : ASK_DUNCIT_VOICE;
   const local = await transcribeVoice({ integration, audio, mimeType: mime, language: opts.language, userId: opts.userId });

@@ -5297,6 +5297,7 @@ their own, because there is no window. The figures and the sentences are the sam
 | --- | --- | --- |
 | `aiLimitInResponse` / `aiLimitInError` | `(response) => AiLimitNotice \| null` | The refusal in a GraphQL response, or in anything an operation threw. |
 | `aiLimitFromCode` | `(code, message?) => AiLimitNotice \| null` | The refusal behind a bare code from a stream or a REST route. |
+| `aiSwitchedOffNotice` | `() => AiLimitNotice` | What a control that is off because an admin switched AI off raises when it is pressed. |
 | `raiseAiLimit` / `listenForAiLimit` | `(notice)` / `(listener) => stop` | The window event the two web apps share. |
 | `aiLimitObserver` | `(observer) => observer` | Passes everything on and raises the event; typed structurally, so no Apollo here. |
 | `aiLimitCopyKeys` | `(notice) => { title, body }` | The dialog's keys: the person's own limit, a shared budget, or AI switched off. |

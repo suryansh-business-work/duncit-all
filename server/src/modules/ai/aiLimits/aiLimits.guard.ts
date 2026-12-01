@@ -108,8 +108,14 @@ const databaseReady = (): boolean => mongoose.connection.readyState === 1;
 /**
  * Whether this person, on this app, may make one more AI call. Null means yes.
  * The person's own allowance is checked first: it is the one they can ask about.
+ * `switchedOffOnly` is for work that costs no AI money, such as hearing a voice
+ * message on our own engine: a used-up allowance does not stop it, AI that an
+ * admin switched off does.
  */
-export async function aiLimitRefusal(call: { task: string; user_id?: string | null }): Promise<AiLimitRefusal | null> {
+export async function aiLimitRefusal(
+  call: { task: string; user_id?: string | null },
+  { switchedOffOnly = false }: { switchedOffOnly?: boolean } = {}
+): Promise<AiLimitRefusal | null> {
   if (!databaseReady()) return null;
   try {
     const settings = await getAiLimitSettings();
@@ -117,13 +123,21 @@ export async function aiLimitRefusal(call: { task: string; user_id?: string | nu
     const allowances = await allowancesFor(targetsOf(attributionNow(call.user_id)), settings);
     for (const allowance of allowances) {
       const reason = stopReason(allowance);
-      if (reason) return await refuse(allowance, reason, settings);
+      if (reason && (!switchedOffOnly || reason === 'BLOCKED')) return await refuse(allowance, reason, settings);
     }
     return null;
   } catch (error) {
     logs.server.warn('aiLimits', 'guard', { error, msg: 'AI limit unreadable — letting the call through', task: call.task });
     return null;
   }
+}
+
+/** Whether an admin switched AI off for this person or the app they are in. Reading it refuses and counts nothing. */
+export async function aiSwitchedOff(userId: string): Promise<boolean> {
+  const settings = await getAiLimitSettings();
+  if (!settings.enabled) return false;
+  const allowances = await allowancesFor(targetsOf(attributionNow(userId)), settings);
+  return allowances.some((allowance) => stopReason(allowance) === 'BLOCKED');
 }
 
 /**

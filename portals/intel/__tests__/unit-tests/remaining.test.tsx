@@ -16,6 +16,8 @@ import { bootstrap, renderWithProviders } from '../testkit';
 
 const boot = vi.hoisted(() => ({ value: null as unknown }));
 const rest = vi.hoisted(() => ({ transcribe: vi.fn(), objectUrl: vi.fn() }));
+const ai = vi.hoisted(() => ({ off: false }));
+vi.mock('@duncit/user-context', async (importOriginal) => ({ ...(await importOriginal<object>()), useAiSwitchedOff: () => ai.off }));
 vi.mock('../../src/components/IntelBootstrap', () => ({ useBootstrap: () => ({ data: boot.value, loading: false, error: null, refetch: vi.fn() }) }));
 vi.mock('@duncit/table', async (importOriginal) => ({ ...(await importOriginal<object>()), DuncitTable: (await import('../table-probe')).TableProbe }));
 vi.mock('../../src/lib/rest', async (importOriginal) => ({ ...(await importOriginal<object>()), transcribeAudio: rest.transcribe, fileObjectUrl: rest.objectUrl }));
@@ -90,6 +92,25 @@ describe('MicButton', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'intel.composer.micStop' }));
     await waitFor(() => expect(onText).toHaveBeenCalledWith('kitna revenue hua'));
     expect(stop).toHaveBeenCalled();
+  });
+
+  it('looks off and says why when AI is switched off for the person, without asking for the microphone', async () => {
+    const { listenForAiLimit } = await import('@duncit/utils');
+    const heard = vi.fn();
+    const stopListening = listenForAiLimit(heard);
+    const getUserMedia = vi.fn();
+    vi.stubGlobal('MediaRecorder', class {});
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
+    ai.off = true;
+    renderWithProviders(<MicButton onText={vi.fn()} />);
+    const mic = screen.getByRole('button', { name: 'intel.composer.mic' });
+    expect(mic).toHaveAttribute('aria-disabled', 'true');
+    expect(mic).toBeEnabled();
+    fireEvent.click(mic);
+    expect(heard).toHaveBeenCalledWith(expect.objectContaining({ reason: 'BLOCKED', scope: 'USER' }));
+    expect(getUserMedia).not.toHaveBeenCalled();
+    ai.off = false;
+    stopListening();
   });
 
   it('explains when the browser cannot record', () => {

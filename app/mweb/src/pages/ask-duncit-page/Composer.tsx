@@ -5,7 +5,7 @@ import MicNoneOutlinedIcon from '@mui/icons-material/MicNoneOutlined';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import { DuncitIconButton } from '@duncit/buttons';
-import { appendHeard, toggleAskDuncitMic, type AskDuncitAttachmentView } from '@duncit/utils';
+import { aiSwitchedOffNotice, appendHeard, raiseAiLimit, toggleAskDuncitMic, type AskDuncitAttachmentView } from '@duncit/utils';
 import { useImagekitUpload } from '../../utils/imagekit';
 import { useAttachmentGate } from '../../utils/uploadLimits';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -18,6 +18,8 @@ interface Props {
   maxChars: number;
   maxAttachments: number;
   voiceEnabled: boolean;
+  /** AI is switched off for the person: the mic looks off, and pressing it says why. */
+  voiceOff?: boolean;
   recording: boolean;
   transcribing: boolean;
   onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void;
@@ -49,7 +51,7 @@ const ONE_LINE_SX = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'e
  * Native twin: AskComposer.
  */
 export default function Composer(props: Readonly<Props>) {
-  const { streaming, sending, maxChars, maxAttachments, voiceEnabled, recording, transcribing } = props;
+  const { streaming, sending, maxChars, maxAttachments, voiceEnabled, voiceOff = false, recording, transcribing } = props;
   const { t } = useTranslation();
   const [text, setText] = useState('');
   const [files, setFiles] = useState<AskDuncitAttachmentView[]>([]);
@@ -93,6 +95,10 @@ export default function Composer(props: Readonly<Props>) {
   };
 
   const toggleMic = async () => {
+    if (voiceOff && !recording) {
+      raiseAiLimit(aiSwitchedOffNotice());
+      return;
+    }
     const voice = { start: props.onRecordStart, stop: props.onRecordStop };
     const failed = await toggleAskDuncitMic(recording, voice, (heard) => setText((prev) => appendHeard(prev, heard)));
     if (failed) setError(t(failed));
@@ -150,7 +156,9 @@ export default function Composer(props: Readonly<Props>) {
         />
         {voiceEnabled && (
           <DuncitIconButton
-            sx={CONTROL_SX}
+            sx={voiceOff ? { ...CONTROL_SX, color: 'action.disabled' } : CONTROL_SX}
+            // Not `disabled`: it stays in the tab order, and pressing it explains.
+            aria-disabled={voiceOff || undefined}
             aria-label={t(recording ? 'askDuncit.voice.stop' : 'askDuncit.voice.start')}
             aria-pressed={recording}
             color={recording ? 'error' : 'default'}

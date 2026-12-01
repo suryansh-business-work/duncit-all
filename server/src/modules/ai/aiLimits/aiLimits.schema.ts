@@ -421,6 +421,8 @@ export const aiLimitsTypeDefs = gql`
       "Days of history, 1 to 90; 30 when left out."
       range_days: Int
     ): MyAiUsage!
+    "Whether an admin switched AI off for you, or for the app you are in. The apps draw their AI controls from it."
+    myAiSwitchedOff: Boolean!
   }
 
   extend type Mutation {

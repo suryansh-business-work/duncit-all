@@ -754,6 +754,26 @@ describe('a person’s own page', () => {
   });
 });
 
+describe('AI switched off for somebody', () => {
+  const off = (person: string) => requestIdentity.run(onMweb(person), () => Query.myAiSwitchedOff(null, null, member(person)));
+
+  it('is told apart from a used-up limit, and from limits that are off', async () => {
+    const [spent, blocked] = [await seedUser('Meera'), await seedUser('Kabir')];
+    await AiLimitRuleModel.create({ scope: 'USER', key: spent, limit_usd: 0.5 });
+    await spend(onMweb(spent), 0.5);
+    await AiLimitRuleModel.create({ scope: 'USER', key: blocked, blocked: true });
+    expect(await off(spent)).toBe(false);
+    expect(await off(blocked)).toBe(true);
+    const voice = (person: string) => requestIdentity.run(onMweb(person), () => aiLimitRefusal({ task: 'ask_duncit.transcribe', user_id: person }, { switchedOffOnly: true }));
+    expect(await voice(spent)).toBeNull();
+    expect(await voice(blocked)).toMatchObject({ scope: 'USER', reason: 'BLOCKED' });
+    await AiLimitSettingsModel.updateOne({}, { $set: { enabled: false } }, { upsert: true });
+    clearAiLimitSettingsCache();
+    expect(await off(blocked)).toBe(false);
+    expect(await codeOf((async () => Query.myAiSwitchedOff(null, null, { user: null } as never))())).toBe('UNAUTHENTICATED');
+  });
+});
+
 describe('who may do what', () => {
   it('keeps every admin operation to AI managers and Super Admins', async () => {
     const id = new Types.ObjectId().toHexString();

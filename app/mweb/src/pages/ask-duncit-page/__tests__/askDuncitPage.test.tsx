@@ -8,6 +8,7 @@ import type { Message } from '../queries';
 /** The page around the conversation: what it shows before, during and after a chat, and where each tap goes. */
 const hook = vi.hoisted(() => ({ ai: {} as Record<string, unknown>, voice: {} as Record<string, unknown> }));
 vi.mock('../useAskDuncit', () => ({ useAskDuncit: () => hook.ai }));
+vi.mock('@duncit/user-context', async (original) => ({ ...(await original<object>()), useAiSwitchedOff: () => false }));
 vi.mock('../useVoice', () => ({ useVoice: () => hook.voice }));
 vi.mock('../../../utils/imagekit', () => ({ useImagekitUpload: () => ({ upload: vi.fn(), uploading: false }) }));
 vi.mock('../../../utils/uploadLimits', () => ({ useAttachmentGate: () => () => null }));

@@ -63,6 +63,13 @@ export const MobileMyAiUsageDocument = gql(`
   }
 `);
 
+/** Whether an admin switched AI off for the member or this app. */
+export const MobileMyAiSwitchedOffDocument = gql(`
+  query MobileMyAiSwitchedOff {
+    myAiSwitchedOff
+  }
+`);
+
 export const MobileRequestMoreAiUsageDocument = gql(`
   mutation MobileRequestMoreAiUsage($input: AiLimitRequestInput!) {
     requestMoreAiUsage(input: $input) {

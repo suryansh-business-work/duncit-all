@@ -2,6 +2,7 @@ import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
 import { AI_USAGE_READ, AI_USAGE_WRITE } from '@modules/ai/openaiUsage/openaiUsage.resolver';
+import { aiSwitchedOff } from './aiLimits.guard';
 import { myAiUsage } from './aiLimits.mine';
 import { usageReport, type ReportInput } from './aiLimits.report';
 import { aiLimitRequests, type DecisionInput, type RequestInput } from './aiLimits.requests';
@@ -60,6 +61,7 @@ export const aiLimitsResolvers = {
       return aiLimitRequests.table(args.query);
     },
     myAiUsage: (_p: unknown, args: { range_days?: number | null }, ctx: GraphQLContext) => myAiUsage(requireAuth(ctx), args.range_days),
+    myAiSwitchedOff: (_p: unknown, _a: unknown, ctx: GraphQLContext) => aiSwitchedOff(requireAuth(ctx).id),
   },
   Mutation: {
     updateAiLimitSettings: async (_p: unknown, args: { input: AiLimitSettingsInput }, ctx: GraphQLContext) => {

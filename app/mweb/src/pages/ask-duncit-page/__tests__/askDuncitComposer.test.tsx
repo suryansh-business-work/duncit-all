@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import { listenForAiLimit } from '@duncit/utils';
 import Composer from '../Composer';
 import { fallbackT } from '../../../i18n/fallback';
 
@@ -87,6 +88,25 @@ describe('Composer', () => {
     type('find');
     fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.stop') }));
     await waitFor(() => expect(input()).toHaveValue('find spoken words'));
+  });
+
+  it('shows the mic as off and says why when AI is switched off for the person', () => {
+    const heard = vi.fn();
+    const stop = listenForAiLimit(heard);
+    const p = props();
+    const { rerender } = render(<Composer {...p} voiceOff />);
+    const mic = screen.getByRole('button', { name: fallbackT('askDuncit.voice.start') });
+    // Looks off, and can still be reached and pressed.
+    expect(mic).toHaveAttribute('aria-disabled', 'true');
+    expect(mic).toBeEnabled();
+    fireEvent.click(mic);
+    expect(heard).toHaveBeenCalledWith(expect.objectContaining({ reason: 'BLOCKED', scope: 'USER' }));
+    expect(p.onRecordStart).not.toHaveBeenCalled();
+    // A recording already running can still be stopped.
+    rerender(<Composer {...p} voiceOff recording />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.stop') }));
+    expect(p.onRecordStop).toHaveBeenCalledTimes(1);
+    stop();
   });
 
   it('says when the mic could not start', async () => {

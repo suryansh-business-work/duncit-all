@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Alert, CircularProgress, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { useAiSwitchedOff } from '@duncit/user-context';
 import { unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import AskDuncitHeader from './AskDuncitHeader';
@@ -21,6 +22,7 @@ export default function AskDuncitPage() {
   const { t } = useTranslation();
   const ai = useAskDuncit();
   const voice = useVoice(ai.bootstrap?.role_key ?? 'MEMBER');
+  const voiceOff = useAiSwitchedOff();
   const [historyOpen, setHistoryOpen] = useState(false);
   const [handoverOpen, setHandoverOpen] = useState(false);
   const [pinKey, setPinKey] = useState(0);
@@ -104,6 +106,7 @@ export default function AskDuncitPage() {
             maxChars={bootstrap?.limits.max_input_chars ?? 4000}
             maxAttachments={features?.uploads ? bootstrap?.limits.max_attachments ?? 0 : 0}
             voiceEnabled={Boolean(features?.voice)}
+            voiceOff={voiceOff}
             recording={voice.recording}
             transcribing={voice.transcribing}
             onSend={send}

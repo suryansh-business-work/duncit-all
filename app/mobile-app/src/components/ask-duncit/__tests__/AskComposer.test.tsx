@@ -4,6 +4,7 @@ import { AskComposer } from '@/components/ask-duncit/AskComposer';
 import { AskHeader } from '@/components/ask-duncit/AskHeader';
 import { AskEmptyState, AskSuggestionBubbles } from '@/components/ask-duncit/AskSuggestions';
 import { useAskAttachments } from '@/components/ask-duncit/useAskAttachments';
+import { useAiLimitStore } from '@/stores/ai-limit.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 /** The native twins of mWeb's Composer, header and suggestion tests. */
@@ -41,6 +42,18 @@ beforeEach(() =>
 );
 
 describe('AskComposer', () => {
+  it('shows the mic as off and says why when AI is switched off for the member', () => {
+    useAiLimitStore.setState({ notice: null });
+    const p = props();
+    renderWithProviders(<AskComposer {...p} voiceOff />);
+    const mic = screen.getByLabelText('Speak your message');
+    expect(mic.props['aria-disabled'] ?? mic.props.accessibilityState?.disabled).toBe(true);
+    fireEvent.press(mic);
+    expect(useAiLimitStore.getState().notice).toMatchObject({ reason: 'BLOCKED', scope: 'USER' });
+    expect(p.onRecordStart).not.toHaveBeenCalled();
+    useAiLimitStore.setState({ notice: null });
+  });
+
   it('opens on one line: the hint is one line with an ellipsis, and goes once typed over', () => {
     renderWithProviders(<AskComposer {...props()} />);
     const hint = screen.getByTestId('ask-duncit-placeholder', { includeHiddenElements: true });

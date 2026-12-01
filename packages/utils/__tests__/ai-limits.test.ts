@@ -19,6 +19,7 @@ import {
   aiLimitUsd,
   aiNoticeFacts,
   aiPercent,
+  aiSwitchedOffNotice,
   aiRequestAmounts,
   aiTokens,
   aiTopLines,
@@ -44,6 +45,11 @@ const at = (iso: string) => `at ${iso}`;
 const refusal = { scope: 'USER', key: 'u1', reason: 'USD', limit_usd: 5, limit_tokens: null, used_usd: 5.01, used_tokens: 900, resets_at: '2027-01-01T00:00:00Z', message: 'Used up.' };
 const notice: AiLimitNotice = { scope: 'USER', reason: 'USD', limit_usd: 5, limit_tokens: null, used_usd: 5.01, used_tokens: 900, resets_at: '2027-01-01T00:00:00Z', message: 'Used up.' };
 const unknown: AiLimitNotice = { scope: 'USER', reason: 'USD', limit_usd: null, limit_tokens: null, used_usd: 0, used_tokens: 0, resets_at: '', message: '' };
+
+it('says AI is switched off in the dialog’s own words for it', () => {
+  expect(aiSwitchedOffNotice()).toEqual({ ...unknown, reason: 'BLOCKED' });
+  expect(aiLimitCopyKeys(aiSwitchedOffNotice()).title).toBe('aiLimits.dialog.blockedTitle');
+});
 
 const usage = (over: Partial<MyAiUsageView> = {}): MyAiUsageView => ({
   enabled: true,

@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AskAttachmentChips } from './AskAttachmentChips';
 import { AskIconButton } from './AskIconButton';
+import { AskMicButton } from './AskMicButton';
 import { useAskAttachments } from './useAskAttachments';
 
 type VoiceError = 'PERMISSION' | 'UNSUPPORTED' | 'FAILED';
@@ -17,6 +18,8 @@ interface Props {
   maxChars: number;
   maxAttachments: number;
   voiceEnabled: boolean;
+  /** AI is switched off for the member: the mic looks off, and pressing it says why. */
+  voiceOff?: boolean;
   recording: boolean;
   transcribing: boolean;
   onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void;
@@ -149,12 +152,11 @@ export function AskComposer(props: Readonly<Props>) {
           />
         </YStack>
         {voiceEnabled && (
-          <AskIconButton
-            icon="mic-none"
-            label={t(recording ? 'askDuncit.voice.stop' : 'askDuncit.voice.start')}
-            active={recording}
-            busy={transcribing}
-            onPress={() => {
+          <AskMicButton
+            recording={recording}
+            transcribing={transcribing}
+            off={props.voiceOff === true}
+            onToggle={() => {
               toggleMic().catch(() => undefined);
             }}
           />

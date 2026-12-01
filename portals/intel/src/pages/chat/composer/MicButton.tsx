@@ -4,6 +4,8 @@ import MicIcon from '@mui/icons-material/Mic';
 import StopIcon from '@mui/icons-material/Stop';
 import { useTranslation } from '@duncit/app-settings';
 import { notifyError } from '@duncit/dialogs';
+import { useAiSwitchedOff } from '@duncit/user-context';
+import { aiSwitchedOffNotice, raiseAiLimit } from '@duncit/utils';
 import { intelLog } from '../../../lib/logger';
 import { transcribeAudio } from '../../../lib/rest';
 
@@ -18,7 +20,13 @@ export default function MicButton({ onText, disabled }: Readonly<{ onText: (text
   const [state, setState] = useState<MicState>('idle');
   const recorder = useRef<MediaRecorder | null>(null);
 
+  const off = useAiSwitchedOff();
+
   const start = async () => {
+    if (off) {
+      raiseAiLimit(aiSwitchedOffNotice());
+      return;
+    }
     if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       notifyError(t('intel.composer.micUnsupported'));
       return;
@@ -60,7 +68,17 @@ export default function MicButton({ onText, disabled }: Readonly<{ onText: (text
   return (
     <Tooltip title={label}>
       <span>
-        <IconButton aria-label={label} aria-pressed={state === 'recording'} color={state === 'recording' ? 'error' : 'default'} disabled={disabled || state === 'transcribing'} onClick={state === 'recording' ? stop : start} size="small">
+        <IconButton
+          aria-label={label}
+          aria-pressed={state === 'recording'}
+          // Not `disabled`: it stays in the tab order, and pressing it explains.
+          aria-disabled={off || undefined}
+          color={state === 'recording' ? 'error' : 'default'}
+          disabled={disabled || state === 'transcribing'}
+          onClick={state === 'recording' ? stop : start}
+          size="small"
+          sx={off ? { color: 'action.disabled' } : undefined}
+        >
           {icon}
         </IconButton>
       </span>

@@ -17,6 +17,7 @@ import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import { resolveOpenAiModel } from '@modules/ai/openaiModels/openaiModels.resolve';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { speak, transcribe } from '@modules/ai/askDuncit/voice/askDuncit.voice';
+import { transcribeVoice } from '@modules/ai/speech/speech.interactive';
 import { isRefusal, openaiChat } from '../../openai.client';
 import { openaiEmbed } from '../../openai.embeddings';
 import { openAiGraphQLError } from '../../openai.errors';
@@ -67,6 +68,20 @@ it('refuses voice in both directions, for the person speaking', async () => {
   recordUsage.mockClear();
   expectRefused(await speak('Hi', { model: '', voice: 'alloy', userId: 'u1' }));
   expect(limit).toHaveBeenLastCalledWith({ task: 'ask_duncit.speak', user_id: 'u1' });
+});
+
+it('does not hear a person whose AI is switched off, on our own engine either', async () => {
+  (transcribeVoice as unknown as jest.Mock).mockClear();
+  expectRefused(await transcribe(Buffer.from('sound'), 'audio/webm', { model: '', userId: 'u1' }));
+  expect(limit).toHaveBeenCalledWith({ task: 'ask_duncit.transcribe', user_id: 'u1' }, { switchedOffOnly: true });
+  expect(transcribeVoice).not.toHaveBeenCalled();
+});
+
+it('hears a person over their limit on our own engine, which costs nothing, and never on the paid one', async () => {
+  limit.mockImplementation(async (_call: unknown, options?: { switchedOffOnly?: boolean }) => (options?.switchedOffOnly ? null : { message }));
+  (transcribeVoice as unknown as jest.Mock).mockResolvedValueOnce({ handled: true, ok: true, text: 'kal milte hain' });
+  expect(await transcribe(Buffer.from('sound'), 'audio/webm', { model: '', userId: 'u1' })).toEqual({ ok: true, value: 'kal milte hain' });
+  expectRefused(await transcribe(Buffer.from('sound'), 'audio/webm', { model: '', userId: 'u1' }));
 });
 
 it('never asks about a limit for a feature that is switched off', async () => {

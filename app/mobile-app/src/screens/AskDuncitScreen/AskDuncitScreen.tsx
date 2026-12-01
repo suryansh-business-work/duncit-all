@@ -19,6 +19,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { useAskDuncit } from '@/hooks/useAskDuncit';
 import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
+import { useAiSwitchedOff } from '@/hooks/useAiSwitchedOff';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -45,6 +46,7 @@ export function AskDuncitScreen() {
   );
   const ai = useAskDuncit({ conversationId, from, onConversationCreated: openConversation });
   const voice = useAskDuncitVoice(ai.bootstrap?.role_key ?? 'MEMBER');
+  const voiceOff = useAiSwitchedOff();
   const { bootstrap, thread } = ai;
 
   const send = useCallback(
@@ -155,6 +157,7 @@ export function AskDuncitScreen() {
                 maxChars={bootstrap.limits.max_input_chars}
                 maxAttachments={features.uploads ? bootstrap.limits.max_attachments : 0}
                 voiceEnabled={features.voice}
+                voiceOff={voiceOff}
                 recording={voice.recording}
                 transcribing={voice.transcribing}
                 onSend={send}

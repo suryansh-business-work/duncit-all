@@ -22,6 +22,7 @@ import { EMPLOYEE_EXPENSE_BUNDLE } from './bundles/employee-expense';
 import { EMPLOYEE_TARGETS_BUNDLE } from './bundles/employee-targets';
 import { POD_TIMELINE_BUNDLE } from './bundles/pod-timeline';
 import { FINANCE_BUNDLE } from './bundles/finance';
+import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
@@ -89,6 +90,7 @@ import { MARKETING_PLANNER_BUNDLE } from './bundles/marketing-planner';
 import { MARKETING_POST_INSIGHTS_BUNDLE } from './bundles/marketing-post-insights';
 import { MARKETING_REPLY_OPTIONS_BUNDLE } from './bundles/marketing-reply-options';
 import { MARKETING_COMMENTS_BUNDLE } from './bundles/marketing-comments';
+import { MARKETING_VIDEO_GENERATION_BUNDLE } from './bundles/marketing-video-generation';
 import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
@@ -191,6 +193,8 @@ export {
   MARKETING_REPLY_OPTIONS_BUNDLE,
   MARKETING_ALERTS_BUNDLE,
   MARKETING_COMMENTS_BUNDLE,
+  MARKETING_VIDEO_GENERATION_BUNDLE,
+  GPU_BRIDGE_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
@@ -396,6 +400,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingReplyOptions: MARKETING_REPLY_OPTIONS_BUNDLE,
   marketingAlerts: MARKETING_ALERTS_BUNDLE,
   marketingComments: MARKETING_COMMENTS_BUNDLE,
+  marketingVideoGeneration: MARKETING_VIDEO_GENERATION_BUNDLE,
+  gpuBridge: GPU_BRIDGE_BUNDLE,
   socialChats: SOCIAL_CHATS_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,

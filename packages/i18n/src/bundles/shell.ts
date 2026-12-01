@@ -1239,6 +1239,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       rateLimiting: 'Rate Limiting',
       rateLimitBlocks: 'Rate Limit Blocks',
       reelStudio: 'Reel Studio',
+      videoGeneration: 'Video Generation',
       banners: 'Banners',
       mediaLibrary: 'Media Library',
       reelSlider: 'Reel Slider',

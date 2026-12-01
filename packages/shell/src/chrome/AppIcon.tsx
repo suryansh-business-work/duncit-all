@@ -50,6 +50,7 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import LockIcon from '@mui/icons-material/Lock';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
+import AutoAwesomeMotionIcon from '@mui/icons-material/AutoAwesomeMotion';
 import MovieIcon from '@mui/icons-material/Movie';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import NewspaperIcon from '@mui/icons-material/Newspaper';
@@ -145,6 +146,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   marketplace: StorefrontIcon,
   menuBook: MenuBookIcon,
   movie: MovieIcon,
+  videoSparkle: AutoAwesomeMotionIcon,
   newspaper: NewspaperIcon,
   northstar: InsightsIcon,
   notifications: NotificationsIcon,

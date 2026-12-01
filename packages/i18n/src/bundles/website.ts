@@ -1010,6 +1010,15 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         noArchive: 'No archive yet.',
         allPosts: 'All posts',
       },
+      watch: {
+        title: 'Watch',
+        eyebrow: 'Duncit',
+        heading: 'Watch',
+        description: 'A video from Duncit.',
+        loading: 'Loading the video',
+        notFound: 'This video is not available. It may have been made private.',
+        error: 'The video could not be loaded right now. Please try again later.',
+      },
       newsroom: {
         title: 'Newsroom',
         eyebrow: 'Press & updates',

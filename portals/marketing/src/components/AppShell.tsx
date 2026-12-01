@@ -7,6 +7,7 @@ import { buildNav } from '../config/nav';
 import { clearToken, hasAppAccess } from '../lib/session';
 import { isTabHidden } from '../lib/visibility';
 import { SOCIAL_CHAT_NAV, type SocialChatNavChannel } from '../pages/direct-messages/queries';
+import AlertBell from './alerts/AlertBell';
 
 /** How often the sidebar reads which chats can be opened and what waits in them. */
 const NAV_POLL_MS = 60_000;
@@ -30,7 +31,7 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
   const nav = useMemo(() => buildNav(roles ?? [], channels), [roles, channels]);
 
   return (
-    <PortalAppShell config={appConfig} nav={nav} clearToken={clearToken} hasAppAccess={hasAppAccess} profileTo="/profile">
+    <PortalAppShell config={appConfig} nav={nav} clearToken={clearToken} hasAppAccess={hasAppAccess} profileTo="/profile" headerActions={user ? <AlertBell /> : undefined}>
       {children}
     </PortalAppShell>
   );

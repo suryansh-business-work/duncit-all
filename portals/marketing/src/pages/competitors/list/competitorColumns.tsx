@@ -36,7 +36,7 @@ function NameCell({ row }: Readonly<{ row: CompetitorRow }>) {
       <Avatar src={row.logo_url || undefined} alt="" sx={{ width: 28, height: 28 }}>
         {row.name.charAt(0)}
       </Avatar>
-      <Link component={RouterLink} to={competitorPath(row.id)} onClick={(event) => event.stopPropagation()}>
+      <Link component={RouterLink} to={competitorPath(row.id)}>
         {row.name}
       </Link>
     </Stack>

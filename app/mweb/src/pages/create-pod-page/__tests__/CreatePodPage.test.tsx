@@ -71,8 +71,7 @@ const draftMock = (draftId: string) => ({
 
 /** Nothing saved under the id yet — whatever id the page minted. */
 const draftNotFound = {
-  request: { query: MY_POD_DRAFT },
-  variableMatcher: () => true,
+  request: { query: MY_POD_DRAFT, variables: () => true },
   maxUsageCount: 5,
   result: { errors: [{ message: 'Draft not found', extensions: { code: 'NOT_FOUND' } }] },
 };
@@ -121,9 +120,11 @@ afterEach(() => {
 
 describe('CreatePodPage', () => {
   it('shows the header title and a loading spinner initially', async () => {
-    renderPage([optionsMock(baseOptions()), draftNotFound]);
+    // The options never arrive, so the page stays on its loading state.
+    renderPage([{ ...optionsMock(baseOptions()), delay: Infinity }, draftNotFound]);
     expect(await screen.findByText('Create a Pod')).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    expect(screen.queryByTestId('stepper')).not.toBeInTheDocument();
   });
 
   it('names a new pod at once: /create-pod moves to a freshly minted draft id, keeping its query', async () => {
@@ -171,7 +172,7 @@ describe('CreatePodPage', () => {
   });
 
   it('shows an error alert when the options query fails', async () => {
-    const mocks = [{ request: { query: CREATE_POD_OPTIONS }, error: new Error('boom') }, draftNotFound];
+    const mocks = [{ request: { query: CREATE_POD_OPTIONS }, error: new Error('boom'), maxUsageCount: 5 }, draftNotFound];
     renderPage(mocks);
     expect(await screen.findByText('boom')).toBeInTheDocument();
   });
@@ -245,7 +246,8 @@ describe('CreatePodPage', () => {
     await waitFor(() => expect(screen.queryByText('Leave without saving?')).not.toBeInTheDocument());
     expect(mockNavigate).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    // The page is hidden from assistive tech until the dialog has closed.
+    fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Leave anyway' }));
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/host/manage'));
   });

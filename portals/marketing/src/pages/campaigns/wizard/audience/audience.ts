@@ -19,6 +19,9 @@ export interface AudienceValue {
   kind: PickedKind | KeptKind | '';
   list_id: string;
   exclude_list_ids: string[];
+  /** People taken out by hand, and added by hand, by key. */
+  removed?: string[];
+  forced?: string[];
   /** For PEOPLE: the accounts it was saved with. */
   people?: string[];
   /** For NUMBERS: the numbers it was saved with. */
@@ -29,6 +32,9 @@ export const NO_AUDIENCE: AudienceValue = { kind: '', list_id: '', exclude_list_
 
 /** The server refuses more. */
 export const MAX_EXCLUDED = 20;
+export const MAX_BY_HAND = 1_000;
+
+const byHandSchema = (t: T) => z.array(z.string()).max(MAX_BY_HAND, t('marketing.campaigns.audience.tooManyByHand', { vars: { max: MAX_BY_HAND } })).optional();
 
 export const audienceSchema = (t: T) =>
   z
@@ -36,24 +42,30 @@ export const audienceSchema = (t: T) =>
       kind: z.union([z.literal(''), z.enum(PICKED_KINDS), z.enum(KEPT_KINDS)]),
       list_id: z.string(),
       exclude_list_ids: z.array(z.string()).max(MAX_EXCLUDED, t('marketing.campaigns.audience.tooManyExcluded', { vars: { max: MAX_EXCLUDED } })),
+      removed: byHandSchema(t),
+      forced: byHandSchema(t),
       people: z.array(z.string()).optional(),
       numbers: z.array(z.object({ name: z.string(), extension: z.string(), number: z.string() })).optional(),
     })
     .refine((value) => value.kind !== '', { error: t('marketing.campaigns.audience.required') });
 
+/** The people picked by hand; nothing of an audience nobody picked any in. */
+const byHand = ({ removed = [], forced = [] }: Pick<AudienceValue, 'removed' | 'forced'>) => ({ ...(removed.length > 0 && { removed }), ...(forced.length > 0 && { forced }) });
+
 /** The picked audience as the API takes it; null while none is. */
-export function toAudienceInput({ kind, list_id, exclude_list_ids, people, numbers }: AudienceValue): CampaignAudienceInput | null {
+export function toAudienceInput({ kind, list_id, exclude_list_ids, people, numbers, ...picked }: AudienceValue): CampaignAudienceInput | null {
+  const left = { exclude_list_ids, ...byHand(picked) };
   switch (kind) {
     case '':
       return null;
     case 'LIST':
-      return { kind, list_id, exclude_list_ids };
+      return { kind, list_id, ...left };
     case 'PEOPLE':
-      return { kind, people, exclude_list_ids };
+      return { kind, people, ...left };
     case 'NUMBERS':
-      return { kind, numbers, exclude_list_ids };
+      return { kind, numbers, ...left };
     default:
-      return { kind, exclude_list_ids };
+      return { kind, ...left };
   }
 }
 
@@ -65,10 +77,11 @@ const isPicked = (kind: CampaignAudienceKind): kind is PickedKind => PICKED.has(
 export const isKept = (kind: CampaignAudienceKind | ''): kind is KeptKind => KEPT.has(kind);
 
 /** A saved campaign's audience, as the form holds it. */
-export const fromChoice = ({ kind, list_id, exclude_list_ids }: CampaignAudienceChoice): AudienceValue => ({
+export const fromChoice = ({ kind, list_id, exclude_list_ids, ...picked }: CampaignAudienceChoice): AudienceValue => ({
   kind: isPicked(kind) ? kind : '',
   list_id: list_id ?? '',
   exclude_list_ids,
+  ...byHand(picked),
 });
 
 /** One line of the picker. */

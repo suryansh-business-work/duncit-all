@@ -148,7 +148,7 @@ export const makeWhatsappContent = (over: Partial<WhatsappCampaignContent> = {})
   tracked: true,
   synced_at: '2026-11-30T06:00:00.000Z',
   sync_error: '',
-  audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'] },
+  audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'], removed: [], forced: [] },
   people: [],
   numbers: [],
   ...over,

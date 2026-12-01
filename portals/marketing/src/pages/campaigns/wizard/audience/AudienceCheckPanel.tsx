@@ -1,22 +1,30 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Alert, Box, LinearProgress, Stack, Typography } from '@mui/material';
+import GroupsIcon from '@mui/icons-material/Groups';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { DuncitButton } from '@duncit/buttons';
 import { SectionCard } from '@duncit/ui';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import type { CampaignChannel } from '../../channels';
+import type { AudienceValue } from './audience';
 import CheckAnswer from './CheckAnswer';
 import { problemText } from './check-copy';
+import AudiencePeopleDrawer from './people/AudiencePeopleDrawer';
 import type { AudienceGate } from './useAudienceGate';
 
-interface Props {
+interface AnswerProps {
   channel: CampaignChannel;
   gate: AudienceGate;
 }
 
+interface Props extends AnswerProps {
+  value: AudienceValue;
+  onChange: (value: AudienceValue) => void;
+}
+
 /** What the check says now: nothing asked, asking, refused, or answered. */
-function Answer({ channel, gate }: Readonly<Props>): ReactNode {
+function Answer({ channel, gate }: Readonly<AnswerProps>): ReactNode {
   const { t } = useTranslation();
   if (gate.idle) {
     return (
@@ -38,10 +46,13 @@ function Answer({ channel, gate }: Readonly<Props>): ReactNode {
 }
 
 /** Who the picked audience reaches on this channel, asked for before anything is written. */
-export default function AudienceCheckPanel({ channel, gate }: Readonly<Props>) {
+export default function AudienceCheckPanel({ channel, gate, value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
   const again = !gate.idle && !gate.loading;
+  const [open, setOpen] = useState(false);
+  const people = gate.check !== null && gate.check.total > 0;
+  const asked = open ? gate.asked : null;
 
   return (
     <SectionCard
@@ -49,9 +60,16 @@ export default function AudienceCheckPanel({ channel, gate }: Readonly<Props>) {
       subtitle={gate.check ? t('marketing.campaigns.check.checkedAt', { vars: { time: formatDateTime(gate.check.checked_at) } }) : undefined}
       action={
         again && (
-          <DuncitButton size="small" startIcon={<RefreshIcon />} onClick={gate.recheck}>
-            {t('marketing.campaigns.check.again')}
-          </DuncitButton>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            {people && (
+              <DuncitButton size="small" variant="outlined" startIcon={<GroupsIcon />} onClick={() => setOpen(true)}>
+                {t('marketing.campaigns.audiencePeople.open')}
+              </DuncitButton>
+            )}
+            <DuncitButton size="small" startIcon={<RefreshIcon />} onClick={gate.recheck}>
+              {t('marketing.campaigns.check.again')}
+            </DuncitButton>
+          </Stack>
         )
       }
     >
@@ -66,6 +84,9 @@ export default function AudienceCheckPanel({ channel, gate }: Readonly<Props>) {
           </Alert>
         )}
       </Stack>
+      {asked && (
+        <AudiencePeopleDrawer channel={channel} asked={asked} check={gate.check} value={value} onChange={onChange} onClose={() => setOpen(false)} />
+      )}
     </SectionCard>
   );
 }

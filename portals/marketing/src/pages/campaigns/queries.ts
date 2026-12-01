@@ -62,6 +62,9 @@ export interface CampaignAudienceInput {
   kind: CampaignAudienceKind;
   list_id?: string;
   exclude_list_ids?: string[];
+  /** People taken out by hand, and added by hand, by key. */
+  removed?: string[];
+  forced?: string[];
   people?: string[];
   numbers?: CampaignContact[];
 }
@@ -71,6 +74,8 @@ export interface CampaignAudienceChoice {
   kind: CampaignAudienceKind;
   list_id: string | null;
   exclude_list_ids: string[];
+  removed: string[];
+  forced: string[];
 }
 
 /** Who a saved list holds: Duncit accounts, or leads worked in the CRM. */
@@ -98,6 +103,8 @@ export interface CampaignAudienceCheck {
   list_mode: AudienceMode | null;
   total: number;
   reachable: number;
+  /** Of them, the people added by hand. */
+  forced: number;
   skips: CampaignSkipCount[];
   /** Email and WhatsApp: the people reached on a contact the mapping found, by where it was. */
   found: { source: FoundSource; count: number }[];
@@ -112,6 +119,22 @@ export interface CampaignAudienceCheck {
   /** WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out. */
   variables: { name: string; count: number }[];
   checked_at: string;
+}
+
+/** Which people of an audience are asked for. */
+export type CampaignAudiencePart = 'REACHED' | 'LEFT_OUT';
+
+/** One person of an audience, before anything is sent. */
+export interface CampaignAudiencePerson {
+  id: string;
+  /** Empty for somebody who cannot be picked by hand. */
+  key: string;
+  person_type: CampaignPersonType;
+  name: string;
+  address: string;
+  reason: CampaignSkipReason | null;
+  forced: boolean;
+  can_force: boolean;
 }
 
 export interface CampaignStats {
@@ -549,6 +572,7 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
       list_mode
       total
       reachable
+      forced
       skips {
         reason
         count
@@ -572,6 +596,44 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
         count
       }
       checked_at
+    }
+  }
+`;
+
+export const CAMPAIGN_AUDIENCE_PEOPLE = gql`
+  query CampaignAudiencePeople(
+    $channel: CampaignChannel!
+    $audience: CampaignAudienceInput!
+    $part: CampaignAudiencePart!
+    $devices: [CampaignDevice!]
+    $template_params: [String!]
+    $campaign_id: ID
+    $include_unnamed: Boolean
+    $query: TableQueryInput
+  ) {
+    campaignAudiencePeople(
+      channel: $channel
+      audience: $audience
+      part: $part
+      devices: $devices
+      template_params: $template_params
+      campaign_id: $campaign_id
+      include_unnamed: $include_unnamed
+      query: $query
+    ) {
+      rows {
+        id
+        key
+        person_type
+        name
+        address
+        reason
+        forced
+        can_force
+      }
+      total
+      page
+      page_size
     }
   }
 `;

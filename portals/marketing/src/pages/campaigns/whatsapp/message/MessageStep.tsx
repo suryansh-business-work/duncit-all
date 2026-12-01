@@ -45,7 +45,14 @@ export default function MessageStep({ control, values, setValue, aisensy, campai
             onPick={(name) => setValue('wa_campaign_name', name, { shouldDirty: true })}
           />
           {values.wa_campaign_name && <MessageFields control={control} values={values} setValue={setValue} aisensy={aisensy} campaign={campaign} template={template} check={check} />}
-          {gate && <AudienceCheckPanel channel="WHATSAPP" gate={gate} />}
+          {gate && (
+            <AudienceCheckPanel
+              channel="WHATSAPP"
+              gate={gate}
+              value={values.audience}
+              onChange={(audience) => setValue('audience', audience, { shouldDirty: true })}
+            />
+          )}
           <LinksCard links={messageLinks(values, template, aisensy.base)} base={aisensy.base} />
         </Stack>
       </Grid>

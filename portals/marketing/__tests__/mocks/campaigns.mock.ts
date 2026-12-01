@@ -196,6 +196,7 @@ export const makeAudienceCheck = (over: Partial<CampaignAudienceCheck> = {}): Ca
   list_mode: 'LIVE',
   total: 1284,
   reachable: 912,
+  forced: 0,
   skips: [
     { reason: 'OPTED_OUT', count: 300 },
     { reason: 'NO_EMAIL', count: 72 },
@@ -355,7 +356,7 @@ export const makeEmailContent = (over: Partial<EmailCampaignContent> = {}): Emai
   body: '<mjml><mj-body><mj-text>Diwali</mj-text></mj-body></mjml>',
   html: '<p>Diwali</p>',
   ignore_quiet: true,
-  audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'] },
+  audience: { kind: 'LIST', list_id: 'l1', exclude_list_ids: ['l2'], removed: [], forced: [] },
   ...over,
 });
 

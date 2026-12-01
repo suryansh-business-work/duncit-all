@@ -65,6 +65,8 @@ export function useAudienceGate({ channel, audience, devices, templateParams, in
   }, [problem]);
 
   return {
+    /** What the check is asked: the people behind it are asked for by the same. */
+    asked: variables,
     check,
     error,
     loading,

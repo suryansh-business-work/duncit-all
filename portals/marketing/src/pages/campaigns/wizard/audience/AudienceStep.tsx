@@ -61,6 +61,9 @@ export default function AudienceStep({ channel, value, error, onChange, gate, re
                 kind: option?.kind ?? '',
                 list_id: option?.list?.id ?? '',
                 exclude_list_ids: value.exclude_list_ids.filter((id) => id !== option?.key),
+                // They were picked out of the audience there was.
+                removed: [],
+                forced: [],
               })
             }
           />
@@ -76,7 +79,7 @@ export default function AudienceStep({ channel, value, error, onChange, gate, re
           </Link>
         </Stack>
       </SectionCard>
-      <AudienceCheckPanel channel={channel} gate={gate} />
+      <AudienceCheckPanel channel={channel} gate={gate} value={value} onChange={onChange} />
     </Stack>
   );
 }

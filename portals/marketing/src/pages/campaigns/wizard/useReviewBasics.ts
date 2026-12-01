@@ -46,6 +46,8 @@ export function useReviewBasics({ name, description, audience }: CampaignFormVal
     { label: t('marketing.campaigns.review.getIt'), value: numbers.count(reachable) },
     { label: t('marketing.campaigns.review.leftOut'), value: numbers.count(left) },
   ];
+  const forced = gate.check?.forced ?? 0;
+  if (forced > 0) estimates.push({ label: t('marketing.campaigns.audiencePeople.byHand'), value: numbers.count(forced) });
   if (perMinute) estimates.push({ label: t('marketing.campaigns.review.timeToSend'), value: timeToSend() });
 
   return { rows, estimates, reachable, settings };

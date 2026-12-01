@@ -69,6 +69,8 @@ const EMAIL_CONTENT = gql`
       kind
       list_id
       exclude_list_ids
+      removed
+      forced
     }
   }
 `;

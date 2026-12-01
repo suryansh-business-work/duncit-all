@@ -11,6 +11,8 @@ export type FieldPlaces = Readonly<Record<string, FieldPlace>>;
 const SHARED: FieldPlaces = {
   audience: { field: 'audience', step: 'audience' },
   exclude_list_ids: { field: 'audience', step: 'audience' },
+  removed: { field: 'audience', step: 'audience' },
+  forced: { field: 'audience', step: 'audience' },
   devices: { field: 'devices', step: 'audience' },
   name: { field: 'name', step: 'details' },
   description: { field: 'description', step: 'details' },

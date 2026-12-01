@@ -222,6 +222,8 @@ export const WHATSAPP_CAMPAIGN = gql`
           kind
           list_id
           exclude_list_ids
+          removed
+          forced
         }
         people
         numbers {

@@ -103,6 +103,8 @@ const SOURCE_FIELDS = gql`
         kind
         list_id
         exclude_list_ids
+        removed
+        forced
       }
     }
   }

@@ -32,6 +32,15 @@ vi.mock('../../src/components/MediaPickerField', () => ({
   ),
 }));
 
+// The drawer has a suite of its own; here it is somebody taken out in it.
+vi.mock('../../src/pages/campaigns/wizard/audience/people/AudiencePeopleDrawer', () => ({
+  default: ({ value, onChange }: { value: AudienceValue; onChange: (next: AudienceValue) => void }) => (
+    <button type="button" onClick={() => onChange({ ...value, removed: ['USER:u1'] })}>
+      Take Asha out
+    </button>
+  ),
+}));
+
 import { campaignFor, templateFor, useTemplateFields, type AisensyTemplate } from '../../src/pages/campaigns/whatsapp/communications';
 import ButtonsField from '../../src/pages/campaigns/whatsapp/message/ButtonsField';
 import MessageStep from '../../src/pages/campaigns/whatsapp/message/MessageStep';
@@ -39,6 +48,7 @@ import { useAisensy, type Aisensy } from '../../src/pages/campaigns/whatsapp/mes
 import type { CampaignAudienceCheck } from '../../src/pages/campaigns/queries';
 import type { WhatsappEstimate } from '../../src/pages/campaigns/whatsapp/queries';
 import { blankWhatsappCampaign, whatsappCampaignSchema, type WhatsappCampaignValues } from '../../src/pages/campaigns/whatsapp/whatsapp-campaign-form';
+import type { AudienceValue } from '../../src/pages/campaigns/wizard/audience/audience';
 import type { AudienceGate } from '../../src/pages/campaigns/wizard/audience/useAudienceGate';
 
 const held = vi.fn();
@@ -473,6 +483,15 @@ describe('the audience check, once the message names somebody’s own details', 
     const gate = { check: makeAudienceCheck(), idle: false, loading: false, agreed: false, agree: vi.fn(), recheck: vi.fn(), problem: null, verify: () => false, error: undefined } as unknown as AudienceGate;
     renderStep({ gate });
     expect(await screen.findByTestId('check-sentence')).toHaveTextContent('912 can get this WhatsApp message.');
+  });
+
+  it('takes people out of the audience the message goes to', async () => {
+    const asked = { channel: 'WHATSAPP', audience: { kind: 'ALL_USERS', exclude_list_ids: [] } };
+    const gate = { asked, check: makeAudienceCheck(), idle: false, loading: false, agreed: false, agree: vi.fn(), recheck: vi.fn(), problem: null, verify: () => false, error: undefined } as unknown as AudienceGate;
+    renderStep({ gate, initial: { audience: { kind: 'ALL_USERS', list_id: '', exclude_list_ids: [] } } });
+    fireEvent.click(await screen.findByRole('button', { name: 'See the people' }));
+    press('Take Asha out');
+    expect(values().audience).toEqual({ kind: 'ALL_USERS', list_id: '', exclude_list_ids: [], removed: ['USER:u1'] });
   });
 
   it('is not there before that', async () => {

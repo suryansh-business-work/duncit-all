@@ -93,6 +93,7 @@ vi.mock('../../src/pages/agents-page', () => ({ default: () => <div>agents-page<
 vi.mock('../../src/pages/activity-page', () => ({ default: () => <div>activity-page</div> }));
 vi.mock('../../src/pages/inbox-page', () => ({ default: () => <div>inbox-page</div> }));
 vi.mock('../../src/pages/direct-messages/overview', () => ({ default: () => <div>dm-overview-page</div> }));
+vi.mock('../../src/pages/direct-messages/automation', () => ({ default: () => <div>dm-automation-page</div> }));
 // The network it opens is read off the path.
 vi.mock('../../src/pages/direct-messages/chat', async () => {
   const { useParams } = await import('react-router');
@@ -158,6 +159,8 @@ describe('App routing', () => {
     ['/dms', 'dm-overview-page'],
     ['/dms/comments', 'inbox-page'],
     ['/dms/instagram', 'dm-chat-page:instagram'],
+    // Not a network's chat: Automation has an address of its own under the same path.
+    ['/dms/automation', 'dm-automation-page'],
     ['/settings/social-accounts', 'social-accounts-page'],
     ['/publish/calendar', 'social-calendar-page'],
     ['/publish/pod-promos', 'pod-promos-page'],

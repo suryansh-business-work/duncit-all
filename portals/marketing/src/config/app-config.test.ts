@@ -43,6 +43,7 @@ describe('Marketing sidebar', () => {
       '/dms/facebook',
       '/dms/x',
       '/dms/comments',
+      '/dms/automation',
       '/publish/calendar',
       '/publish/pod-promos',
       '/studio/reels',
@@ -234,13 +235,13 @@ describe('Marketing sidebar', () => {
     expect(MARKETING_NAV[1].labelKey).toBe('shell.nav.directMessages');
     const chats = (channels?: Parameters<typeof buildNav>[1]) => buildNav(['MARKETING_EDITOR'], channels)[1].children ?? [];
     // Nothing is read yet, or nobody is connected: no network is offered.
-    expect(chats().map((child) => child.to)).toEqual(['/dms', '/dms/comments']);
+    expect(chats().map((child) => child.to)).toEqual(['/dms', '/dms/comments', '/dms/automation']);
     const open = chats([
       { platform: 'X', enabled: true, unread: 0 },
       { platform: 'INSTAGRAM', enabled: true, unread: 3 },
       { platform: 'FACEBOOK', enabled: false, unread: 9 },
     ]);
-    expect(open.map((child) => child.to)).toEqual(['/dms', '/dms/instagram', '/dms/x', '/dms/comments']);
+    expect(open.map((child) => child.to)).toEqual(['/dms', '/dms/instagram', '/dms/x', '/dms/comments', '/dms/automation']);
     expect(open[1].badge).toEqual({ count: 3, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' });
     expect(open[2].badge?.count).toBe(0);
   });

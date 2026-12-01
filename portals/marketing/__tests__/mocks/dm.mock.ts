@@ -9,6 +9,10 @@ import {
   SOCIAL_CONVERSATION,
   SOCIAL_DM_SUMMARY,
   SUGGEST_SOCIAL_MESSAGE,
+  type SocialChatAiReply,
+  type SocialChatMappedLead,
+  type SocialChatPipelineLead,
+  type SocialChatSentiment,
   type SocialConversation,
   type SocialConversationThread,
   type SocialInboxItem,
@@ -17,12 +21,64 @@ import {
 import { SOCIAL_INBOX_COMMENT, type InboxComment, type SocialInboxStatus, type SocialInboxSummary } from '../../src/pages/inbox-page/queries';
 import { SOCIAL_SETTINGS, UPDATE_SOCIAL_SETTINGS, type SocialSettings, type SocialSettingsInput } from '../../src/pages/social-accounts-page/settings/settings.queries';
 
+/** A chat the AI was never switched on for. */
+export const makeAiReply = (over: Partial<SocialChatAiReply> = {}): SocialChatAiReply => ({
+  enabled: false,
+  options: null,
+  by_name: '',
+  at: null,
+  paused: false,
+  paused_at: null,
+  pause_reason: null,
+  waiting: false,
+  ...over,
+});
+
+export const makeMappedLead = (over: Partial<SocialChatMappedLead> = {}): SocialChatMappedLead => ({
+  type: 'VENUE_LEAD',
+  lead_id: 'v1',
+  name: 'Grand Hall',
+  image_url: 'https://cdn/hall.jpg',
+  url: 'https://crm.duncit.com/venue-leads/v1',
+  auto: false,
+  by_name: 'Dee Em',
+  at: '2026-11-25T08:00:00.000Z',
+  ...over,
+});
+
+/** A pipeline lead nobody has handed to the CRM yet. */
+export const makePipelineLead = (over: Partial<SocialChatPipelineLead> = {}): SocialChatPipelineLead => ({
+  id: 'ml1',
+  name: 'Asha K',
+  pipeline: 'HOST',
+  stage: 'REPLIED',
+  source: 'INSTAGRAM',
+  created_at: '2026-11-23T08:00:00.000Z',
+  crm_type: null,
+  crm_id: null,
+  crm_url: null,
+  ...over,
+});
+
+export const makeSentiment = (over: Partial<SocialChatSentiment> = {}): SocialChatSentiment => ({
+  score: 72,
+  mood: 'POSITIVE',
+  trend: 'UP',
+  urgency: 'LOW',
+  emotions: ['HAPPY', 'CURIOUS'],
+  reason: 'Keen to come on Sunday',
+  advice: ['Send the slots'],
+  read_at: '2026-11-25T09:00:00.000Z',
+  history: [],
+  ...over,
+});
+
 export const makeConversation = (over: Partial<SocialConversation> = {}): SocialConversation => ({
   id: 'dm1',
   account_id: 'sa1',
   account_name: 'Duncit IG',
   platform: 'INSTAGRAM',
-  participant: { external_id: 'igsid-1', username: 'asha.k', name: 'Asha K', avatar_url: 'https://cdn/asha.jpg' },
+  participant: { external_id: 'igsid-1', username: 'asha.k', name: 'Asha K', avatar_url: 'https://cdn/asha.jpg', profile_url: 'https://www.instagram.com/asha.k' },
   last_message_at: '2026-11-24T10:00:00.000Z',
   last_inbound_at: '2026-11-24T10:00:00.000Z',
   last_message_text: 'Is Sunday full?',
@@ -39,6 +95,10 @@ export const makeConversation = (over: Partial<SocialConversation> = {}): Social
   opted_out: false,
   ig_lead_id: null,
   marketing_lead_id: null,
+  mapped_lead: null,
+  pipeline_lead: null,
+  ai_reply: makeAiReply(),
+  sentiment: null,
   window_state: 'OPEN',
   window_closes_at: '2026-11-25T10:00:00.000Z',
   ...over,
@@ -67,7 +127,21 @@ export const makeThread = (over: Partial<SocialConversationThread> = {}, convers
   messages: [makeDmMessage()],
   missing_permission: null,
   max_length: 1000,
+  detected_language: null,
+  ai_replies_today: 0,
   ...over,
+});
+
+const gqlAiReply = ({ options, ...reply }: SocialChatAiReply) => ({
+  __typename: 'SocialChatAiReply',
+  ...reply,
+  options: options && { __typename: 'SocialReplyOptions', ...options },
+});
+
+const gqlSentiment = ({ history, ...sentiment }: SocialChatSentiment) => ({
+  __typename: 'SocialChatSentiment',
+  ...sentiment,
+  history: history.map((point) => ({ __typename: 'SocialChatSentimentPoint', ...point })),
 });
 
 /** The thread as GraphQL sends it, typenames on every object. */
@@ -78,6 +152,10 @@ export const gqlThread = (thread: SocialConversationThread) => ({
     __typename: 'SocialConversation',
     ...thread.conversation,
     participant: { __typename: 'SocialConversationParticipant', ...thread.conversation.participant },
+    mapped_lead: thread.conversation.mapped_lead && { __typename: 'SocialChatMappedLead', ...thread.conversation.mapped_lead },
+    pipeline_lead: thread.conversation.pipeline_lead && { __typename: 'SocialChatPipelineLead', ...thread.conversation.pipeline_lead },
+    ai_reply: gqlAiReply(thread.conversation.ai_reply),
+    sentiment: thread.conversation.sentiment && gqlSentiment(thread.conversation.sentiment),
   },
   messages: thread.messages.map((message) => ({
     __typename: 'SocialMessage',

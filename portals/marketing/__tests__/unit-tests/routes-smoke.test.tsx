@@ -85,6 +85,7 @@ const ROUTES = [
   '/activity',
   '/dms',
   '/dms/comments',
+  '/dms/automation',
   '/dms/instagram',
   '/dms/instagram?chat=smoke-id',
   '/settings/social-accounts',

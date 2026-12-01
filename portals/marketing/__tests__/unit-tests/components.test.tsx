@@ -253,6 +253,8 @@ describe('AppShell adapter', () => {
     expect(screen.getByText('child-content')).toBeInTheDocument();
     expect(shellProbe.props.config.key).toBe('marketing');
     expect(shellProbe.props.profileTo).toBe('/profile');
+    // The bell, in the header.
+    expect(shellProbe.props.headerActions).toBeTruthy();
     // The real session helpers, not copies: the gate answers for the portal's roles…
     expect(shellProbe.props.hasAppAccess(['MARKETING_MANAGER'])).toBe(true);
     expect(shellProbe.props.hasAppAccess(['USER'])).toBe(false);
@@ -268,8 +270,8 @@ describe('AppShell adapter', () => {
     expect(navKeys()).toContain('shell.nav.settings');
     const chats = () => (shellProbe.props.nav as { children?: { to: string }[] }[])[1].children?.map((child) => child.to);
     // Until the server answers, no network's chat is offered.
-    expect(chats()).toEqual(['/dms', '/dms/comments']);
-    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments']));
+    expect(chats()).toEqual(['/dms', '/dms/comments', '/dms/automation']);
+    await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments', '/dms/automation']));
   });
 
   it('keeps only the social accounts in Settings for a role that cannot change keys', () => {
@@ -279,6 +281,11 @@ describe('AppShell adapter', () => {
     const settings = (shellProbe.props.nav as { labelKey: string; children?: { to: string }[] }[]).find((item) => item.labelKey === 'shell.nav.settings');
     expect(settings?.children?.map((child) => child.to)).toEqual(['/settings/social-accounts']);
     expect(navKeys()).toContain('shell.nav.overview');
+  });
+
+  it('has no bell while nobody is signed in', () => {
+    renderShell();
+    expect(shellProbe.props.headerActions).toBeUndefined();
   });
 
   it('builds the narrowest sidebar while the user is still unknown', () => {

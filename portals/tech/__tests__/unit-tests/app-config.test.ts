@@ -13,7 +13,7 @@ describe('appConfig', () => {
     vi.resetModules();
     const { appConfig } = await import('../../src/config/app-config');
     expect(appConfig.key).toBe('tech');
-    expect(appConfig.requiredRoles).toEqual(['TECH_MANAGER']);
+    expect(appConfig.requiredRoles).toEqual(['TECH_MANAGER', 'SIMULATOR_USER']);
     expect(appConfig.loginImage).toMatch(/pexels/);
   });
 
@@ -28,9 +28,9 @@ describe('appConfig', () => {
 });
 
 describe('the sidebar', () => {
-  it('opens on three entries, with the platform modules under Infrastructure', async () => {
+  it('opens on its entries, with the platform modules under Infrastructure', async () => {
     const { appConfig } = await import('../../src/config/app-config');
-    expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'Speech Intelligence', 'Mobile Applications']);
+    expect(appConfig.nav.map((item) => item.label)).toEqual(['Infrastructure', 'Environment Variables', 'App Web Simulator', 'Speech Intelligence', 'Mobile Applications']);
     const infrastructure = appConfig.nav.find((item) => item.label === 'Infrastructure');
     const kept = infrastructure && 'children' in infrastructure ? infrastructure.children.map((child) => child.label) : [];
     expect(kept).toEqual([

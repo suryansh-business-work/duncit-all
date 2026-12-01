@@ -17,7 +17,10 @@ vi.mock('@duncit/shell', async (io) => {
     ProfilePage: () => <div>profile-page</div>,
   };
 });
-vi.mock('@duncit/dialogs', () => ({ NotifyHost: () => <div data-testid="notify-host" /> }));
+vi.mock('@duncit/dialogs', async (io) => ({
+  ...(await io<typeof import('@duncit/dialogs')>()),
+  NotifyHost: () => <div data-testid="notify-host" />,
+}));
 vi.mock('../../src/components/AppShell', () => ({
   default: (p: { children: React.ReactNode }) => <div data-testid="shell">{p.children}</div>,
 }));
@@ -29,6 +32,15 @@ vi.mock('../../src/pages/feature-flags-page/FeatureFlagsPage', () => ({ default:
 vi.mock('../../src/pages/AuthenticationPage', () => ({ default: () => <div>authentication-page</div> }));
 vi.mock('../../src/pages/server/ServerInfoPage', () => ({ default: () => <div>server-info-page</div> }));
 vi.mock('../../src/pages/server/DockerPage', () => ({ default: () => <div>docker-page</div> }));
+// Its own routes and permissions are tested in simulator-shell.test.tsx.
+vi.mock('../../src/pages/app-web-simulator/routes', async () => {
+  const { Route } = await import('react-router');
+  return {
+    simulatorRoutes: (authed: (el: React.ReactElement) => React.ReactNode) => [
+      <Route key="simulator" path="/app-web-simulator/overview" element={authed(<div>simulator-overview</div>)} />,
+    ],
+  };
+});
 vi.mock('../../src/pages/security/login-verifications', () => ({ default: () => <div>login-verifications-page</div> }));
 vi.mock('../../src/pages/security/verification-requests', () => ({
   default: () => <div>verification-requests-page</div>,
@@ -90,6 +102,17 @@ describe('App routing', () => {
     m.token = null;
     at('/security/login-verifications');
     expect(screen.queryByText('login-verifications-page')).not.toBeInTheDocument();
+    expect(screen.getByText('need-login')).toBeInTheDocument();
+  });
+
+  it('mounts the App Web Simulator behind the same session gate', () => {
+    at('/app-web-simulator/overview');
+    expect(screen.getByTestId('shell')).toContainElement(screen.getByText('simulator-overview'));
+
+    cleanup();
+    m.token = null;
+    at('/app-web-simulator/overview');
+    expect(screen.queryByText('simulator-overview')).not.toBeInTheDocument();
     expect(screen.getByText('need-login')).toBeInTheDocument();
   });
 });

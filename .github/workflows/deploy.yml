@@ -184,6 +184,7 @@ jobs:
       native: ${{ steps.gate.outputs.native }}
       crm: ${{ steps.gate.outputs.crm }}
       open_wa: ${{ steps.gate.outputs.open_wa }}
+      whisper: ${{ steps.gate.outputs.whisper }}
       finance: ${{ steps.gate.outputs.finance }}
       tech: ${{ steps.gate.outputs.tech }}
       support: ${{ steps.gate.outputs.support }}
@@ -331,6 +332,9 @@ jobs:
               - 'tsconfig.base.json'
               - 'packages/**'
               - 'deploy/**'
+              - '.github/workflows/deploy.yml'
+            whisper:
+              - 'services/speech-intelligence/**'
               - '.github/workflows/deploy.yml'
             open_wa:
               - 'portals/crm/open-wa-server/**'
@@ -1190,6 +1194,45 @@ jobs:
               --cache-from type=gha,scope=duncit-open-wa-server${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-open-wa-server${{ env.SCOPE_SUFFIX }},mode=max \
               --push portals/crm/open-wa-server
+
+  # Duncit Speech Intelligence (Python, its own build context). The suite runs
+  # before the image: a red one leaves the running container as it is.
+  build-whisper:
+    needs: changes
+    if: needs.changes.outputs.whisper == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test
+        working-directory: services/speech-intelligence
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements-dev.txt
+          python -m pytest --cov
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build & push speech-intelligence
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 30
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: |
+            docker buildx build \
+              --file services/speech-intelligence/Dockerfile \
+              --tag ${{ env.IMAGE_NAMESPACE }}/duncit-speech-intelligence:${{ env.IMAGE_TAG }} \
+              --tag ${{ env.IMAGE_NAMESPACE }}/duncit-speech-intelligence:${{ env.SHA_TAG }} \
+              --cache-from type=gha,scope=duncit-speech-intelligence${{ env.SCOPE_SUFFIX }} \
+              --cache-to   type=gha,scope=duncit-speech-intelligence${{ env.SCOPE_SUFFIX }},mode=max \
+              --push services/speech-intelligence
 
   build-finance:
     needs: changes
@@ -2463,8 +2506,8 @@ jobs:
   # restarts the services whose images were rebuilt.
   # -----------------------------------------------------------
   deploy:
-    needs: [changes, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-workflows, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
-    if: always() && (needs.build-server.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
+    needs: [changes, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-workflows, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
+    if: always() && (needs.build-server.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Branch-aware deploy target: the staging stack lives side-by-side with
@@ -2515,6 +2558,7 @@ jobs:
           [ "${{ needs.build-native.result }}" = "success" ] && PARTS+=("native")
           [ "${{ needs.build-crm.result }}" = "success" ] && PARTS+=("crm")
           [ "${{ needs.build-open-wa.result }}" = "success" ] && PARTS+=("open-wa")
+          [ "${{ needs.build-whisper.result }}" = "success" ] && PARTS+=("whisper")
           [ "${{ needs.build-finance.result }}" = "success" ] && PARTS+=("finance")
           [ "${{ needs.build-tech.result }}" = "success" ] && PARTS+=("tech")
           [ "${{ needs.build-support.result }}" = "success" ] && PARTS+=("support")
@@ -2791,7 +2835,12 @@ jobs:
           }
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "mkdir -p ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/nginx ${{ env.STACK_DIR }}/open-wa-data ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media ${{ env.STACK_DIR }}/vps-private"
+            "mkdir -p ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/nginx ${{ env.STACK_DIR }}/open-wa-data ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media ${{ env.STACK_DIR }}/vps-private ${{ env.STACK_DIR }}/whisper-data ${{ env.STACK_DIR }}/whisper-models && chown 10001 ${{ env.STACK_DIR }}/whisper-data ${{ env.STACK_DIR }}/whisper-models"
+          # The speech service's first key: made on the host, once, and known to the two
+          # containers there only. The server replaces it with its own over the private network.
+          with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "umask 077; [ -s ${{ env.STACK_DIR }}/whisper.env ] || { KEY=\$(openssl rand -hex 32); printf 'WHISPER_INTERNAL_API_KEY=%s\nWHISPER_BOOTSTRAP_KEY=%s\n' \"\$KEY\" \"\$KEY\" > ${{ env.STACK_DIR }}/whisper.env; }"
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/docker-compose.yml \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/docker-compose.yml
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/server.env \

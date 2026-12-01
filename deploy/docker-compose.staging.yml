@@ -15,6 +15,8 @@ services:
     restart: unless-stopped
     env_file:
       - /opt/duncit-staging/server.env
+      # The first key to the speech service, made on this host by the deploy.
+      - /opt/duncit-staging/whisper.env
     environment:
       # Ship backend logs to the shared SignOz collector, tagged as staging.
       OTEL_EXPORTER_OTLP_ENDPOINT: http://signoz-otel-collector:4318
@@ -25,6 +27,8 @@ services:
       REACHER_INTERNAL_URL: http://reacher:8080
       # Staging's own Intel vector index (the `qdrant` service below), internal only.
       QDRANT_URL: http://qdrant:6333
+      # Speech to text (the `whisper` service below), internal network only.
+      WHISPER_INTERNAL_URL: http://whisper:8000
       # Explicit for the same reason as prod: the image's final WORKDIR is
       # /app/server, so the cwd-relative default would miss the bind mount.
       APP_BUILDS_DIR: /app/app-builds
@@ -514,6 +518,27 @@ services:
       RCH__HELLO_NAME: ${REACHER_HELLO_NAME:-srv2188301.hstgr.cloud}
       RCH__FROM_EMAIL: ${REACHER_FROM_EMAIL:-verify@duncit.com}
       RCH__SMTP_TIMEOUT: "45"
+
+  # Duncit Speech Intelligence: self-hosted speech to text (services/speech-intelligence).
+  # NO host port: only containers here reach it, and every call carries the
+  # internal key the deploy made on this host (whisper.env). The limits keep a
+  # long recording from taking the processor or the memory of what runs beside it.
+  whisper:
+    image: ${DOCKERHUB_USERNAME}/duncit-speech-intelligence:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-whisper
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit-staging/whisper.env
+    volumes:
+      # Settings and key hashes; downloaded models. On the host, so a redeploy keeps them.
+      - /opt/duncit-staging/whisper-data:/data
+      - /opt/duncit-staging/whisper-models:/models
+    cpus: 3.0
+    cpu_shares: 256
+    mem_limit: 4g
+    memswap_limit: 4g
+    # Long enough to stop between two lines of a recording and answer what is asked.
+    stop_grace_period: 45s
 
   # staging.redis.duncit.com — staging Redis Commander UI (same nginx basic
   # auth file as production's: /etc/nginx/.htpasswd-redis).

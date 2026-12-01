@@ -7,6 +7,8 @@ services:
     restart: unless-stopped
     env_file:
       - /opt/duncit/server.env
+      # The first key to the speech service, made on this host by the deploy.
+      - /opt/duncit/whisper.env
     environment:
       # Ship backend logs (console.* + GraphQL errors) to SignOz over the shared
       # signoz-net. otel.ts is gated on this var; unset = telemetry off.
@@ -19,6 +21,8 @@ services:
       REACHER_INTERNAL_URL: http://reacher:8080
       # Duncit Intel's vector index (the `qdrant` service below), internal network only.
       QDRANT_URL: http://qdrant:6333
+      # Speech to text (the `whisper` service below), internal network only.
+      WHISPER_INTERNAL_URL: http://whisper:8000
       # Set explicitly, not left to the cwd-relative default: the image's final
       # WORKDIR is /app/server, so the default would resolve inside the app
       # rather than onto the bind mount below.
@@ -532,6 +536,27 @@ services:
       # Below the server's 60s request timeout, so a slow mail server comes back
       # as UNKNOWN instead of the request being cut off.
       RCH__SMTP_TIMEOUT: "45"
+
+  # Duncit Speech Intelligence: self-hosted speech to text (services/speech-intelligence).
+  # NO host port: only containers here reach it, and every call carries the
+  # internal key the deploy made on this host (whisper.env). The limits keep a
+  # long recording from taking the processor or the memory of what runs beside it.
+  whisper:
+    image: ${DOCKERHUB_USERNAME}/duncit-speech-intelligence:${IMAGE_TAG:-latest}
+    container_name: duncit-whisper
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit/whisper.env
+    volumes:
+      # Settings and key hashes; downloaded models. On the host, so a redeploy keeps them.
+      - /opt/duncit/whisper-data:/data
+      - /opt/duncit/whisper-models:/models
+    cpus: 4.0
+    cpu_shares: 256
+    mem_limit: 4g
+    memswap_limit: 4g
+    # Long enough to stop between two lines of a recording and answer what is asked.
+    stop_grace_period: 45s
 
   # redis.duncit.com — Redis Commander UI. Loopback-only; nginx fronts it WITH
   # basic auth (/etc/nginx/.htpasswd-redis, created once on the VPS — see

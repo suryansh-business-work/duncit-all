@@ -37,6 +37,8 @@ package-lock.json
 # `npm ci` for both, so both lockfiles must be committed.
 !portals/crm/open-wa-server/package-lock.json
 !portals/crm/open-wa-server/dashboard/package-lock.json
+# ...and the App Web Simulator worker: its CI jobs and its image run `npm ci`.
+!simulator/package-lock.json
 # Local SonarQube issue dumps (pnpm sonar:issues)
 sonar-issues.json
 sonar-issues.md

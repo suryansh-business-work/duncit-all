@@ -82,6 +82,9 @@ import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach
 import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
 import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
+import { buildVideoGenRouter } from '@modules/ai/videoGen/watch.router';
+import { seedVideoProfiles } from '@modules/ai/videoGen/profile.seed';
+import { startVideoGenRetention } from '@modules/ai/videoGen/retention';
 import { buildSocialOAuthRouter } from '@modules/crm/marketing/social/social.router';
 import { buildAppleRelayRouter } from '@modules/access/auth/apple.relay';
 import { buildTruecallerCallbackRouter } from '@modules/access/auth-truecaller/truecaller.web';
@@ -327,6 +330,7 @@ async function bootstrap() {
   // (set by the deploy workflow from app.json) — updates on every push/boot.
   await safeSeed('appVersion', () => settingsService.applyEnvVersion());
   await safeSeed('category', () => categoryService.seedDefaults());
+  await safeSeed('videoGenProfiles', () => seedVideoProfiles());
   await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('policy', () => policyService.seedDefaults());
   // Stamp the signup-acceptance flag onto policies written before it existed,
@@ -919,6 +923,7 @@ async function bootstrap() {
   startCheckoutNudgeScheduler();
   // A reminder a few days before a member's coins lapse (Loyalty > Duncit Coin).
   startCoinExpiryReminderScheduler();
+  startVideoGenRetention();
   // Loyalty commission offers: messages still owed to members, and the usage
   // records of pods that settled or were cancelled meanwhile.
   startCommissionOfferScheduler();
@@ -1129,6 +1134,10 @@ async function bootstrap() {
 
   // Tech portal App Web Simulator: private recordings and videos, by signed link.
   app.use('/simulator', buildSimulatorRouter());
+
+  // Marketing portal Video Generation: the GPU bridge's calls (its own secret),
+  // and a shared video's file for its watch page (a signed link).
+  app.use('/video-gen', buildVideoGenRouter());
 
   // LinkedIn / Meta / X / Google's OAuth redirect after a marketer connects a
   // social account in the Marketing portal. A browser navigation, like Gmail's.

@@ -10,6 +10,7 @@ import { GiftCardModel } from '@modules/finance/giftcard/giftcard.model';
 import { ReferralCodeModel } from '@modules/engagement/referral/referral.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { TutorialModel } from '@modules/support/tutorial/tutorial.model';
+import { VideoShareModel } from '@modules/ai/videoGen/share.model';
 import { utmSlug } from './shortLink.codes';
 
 /**
@@ -43,6 +44,7 @@ export const SHARE_LINK_TARGETS = [
   'VENUE_MENU',
   'HOST_PAGE',
   'TUTORIAL',
+  'VIDEO',
 ] as const;
 
 export type ShareLinkTarget = (typeof SHARE_LINK_TARGETS)[number];
@@ -68,6 +70,7 @@ const CAMPAIGN_NAMES: Record<ShareLinkTarget, string> = {
   VENUE_MENU: 'Venue Table Label Scans',
   HOST_PAGE: 'Host Page Shares',
   TUTORIAL: 'Learning Shares',
+  VIDEO: 'Video Shares',
 };
 
 export interface ShareCampaign {
@@ -289,6 +292,16 @@ const tutorialResolver: TargetResolver = async (ref, base) => {
   return { url: `${base}/learnings?v=${String(tutorial._id)}`, label: label('Learning', tutorial.title) };
 };
 
+/** A generated video's watch page on duncit.com, only while the video is public. */
+const videoResolver: TargetResolver = async (ref) => {
+  const share = Types.ObjectId.isValid(ref)
+    ? await VideoShareModel.findOne({ _id: ref, visibility: 'PUBLIC' }).select('slug title').lean().exec()
+    : null;
+  if (!share) return null;
+  const base = (await getUrlConfigs()).websiteUrl.replace(/\/+$/, '');
+  return { url: `${base}/watch/${share.slug}`, label: label('Video', share.title) };
+};
+
 const RESOLVERS: Record<ShareLinkTarget, TargetResolver> = {
   POD: podResolver,
   POD_LOCATION: podLocationResolver,
@@ -304,6 +317,7 @@ const RESOLVERS: Record<ShareLinkTarget, TargetResolver> = {
   VENUE_MENU: venueMenuResolver,
   HOST_PAGE: hostPageResolver,
   TUTORIAL: tutorialResolver,
+  VIDEO: videoResolver,
 };
 
 /**

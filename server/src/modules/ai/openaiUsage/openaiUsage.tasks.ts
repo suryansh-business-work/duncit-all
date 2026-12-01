@@ -531,6 +531,20 @@ export const OPENAI_TASKS = {
     description: 'Writes the caption, hashtags and title for a reel on each network it is going to, within that network’s limits.',
     when_off: MARKETING_ERROR,
   },
+  'video.plan': {
+    kind: 'REASONING',
+    label: 'Deep Think video plan',
+    module: 'Marketing',
+    description: 'Plans a marketing video from an idea — strategy, hook, scene prompts, captions and call to action — in Video Generation.',
+    when_off: 'Deep Think fails with an error saying AI is unavailable; the video keeps its earlier plan.',
+  },
+  'video.review': {
+    kind: 'REASONING',
+    label: 'Deep Think video review',
+    module: 'Marketing',
+    description: 'Marks a planned video on hook, clarity, visuals, call to action and platform fit.',
+    when_off: 'The plan is kept without a prompt score.',
+  },
   'reels.recommend': {
     label: 'Next reel recommendation',
     module: 'Marketing',

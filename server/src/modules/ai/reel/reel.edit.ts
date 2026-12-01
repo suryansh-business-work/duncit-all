@@ -48,6 +48,10 @@ export const REEL_LIMITS = {
   maxTextLength: 220,
   maxOverlays: 4,
   transitionMs: 500,
+  maxLowerThirds: 6,
+  minLowerThirdMs: 1000,
+  minEndCardMs: 1500,
+  maxEndCardMs: 8000,
 } as const;
 
 export const REEL_FITS = ['COVER', 'CONTAIN'] as const;
@@ -57,6 +61,9 @@ export const REEL_TEXT_POSITIONS = ['TOP', 'CENTER', 'BOTTOM'] as const;
 export const REEL_TEXT_STYLES = ['TITLE', 'SUBTITLE', 'CAPTION'] as const;
 export const REEL_TEXT_ANIMATIONS = ['NONE', 'FADE', 'POP', 'SLIDE_UP', 'TYPEWRITER'] as const;
 export const REEL_CORNERS = ['TOP_LEFT', 'TOP_RIGHT', 'BOTTOM_LEFT', 'BOTTOM_RIGHT', 'CENTER'] as const;
+/** How a logo arrives: the watermark on the first frame, the end card's logo on its own. */
+export const REEL_LOGO_ANIMATIONS = ['NONE', 'FADE', 'POP', 'SLIDE'] as const;
+export const REEL_SIDES = ['LEFT', 'RIGHT'] as const;
 
 export interface ReelText {
   id: string;
@@ -125,6 +132,30 @@ export interface ReelBrand {
   watermark_width_pct: number;
   /** The brand's colour for pills and highlights; '' for none. */
   primary_color: string;
+  watermark_animation: (typeof REEL_LOGO_ANIMATIONS)[number];
+}
+
+/** A name strip over the footage: who or what is being shown. Times are from the start of the reel. */
+export interface ReelLowerThird {
+  id: string;
+  title: string;
+  subtitle: string;
+  side: (typeof REEL_SIDES)[number];
+  start_ms: number;
+  duration_ms: number;
+}
+
+/** The closing card, after the last scene: the headline, the button drawn on it and the address under it. */
+export interface ReelEndCard {
+  headline: string;
+  button_label: string;
+  link_text: string;
+  duration_ms: number;
+  background: string;
+  color: string;
+  /** An IMAGE asset; '' for none. */
+  logo_asset_id: string;
+  logo_animation: (typeof REEL_LOGO_ANIMATIONS)[number];
 }
 
 export interface ReelCaptions {
@@ -142,6 +173,9 @@ export interface ReelSpec {
   voiceover: ReelVoiceover | null;
   brand: ReelBrand;
   captions: ReelCaptions;
+  lower_thirds: ReelLowerThird[];
+  /** Null for a reel that ends on its last scene. */
+  end_card: ReelEndCard | null;
 }
 
 const BLACK = '#000000';
@@ -345,6 +379,51 @@ function sanitizeBrand(raw: unknown, assets: AssetMap): ReelBrand {
     watermark_corner: oneOf(item.watermark_corner, REEL_CORNERS, 'BOTTOM_RIGHT'),
     watermark_width_pct: num(item.watermark_width_pct, WATERMARK_WIDTH_PCT.min, WATERMARK_WIDTH_PCT.max, WATERMARK_WIDTH_PCT.fallback),
     primary_color: hex(item.primary_color, ''),
+    watermark_animation: oneOf(item.watermark_animation, REEL_LOGO_ANIMATIONS, 'NONE'),
+  };
+}
+
+/** Name strips that fall inside the scenes; one that starts after them has nothing to be over. */
+function sanitizeLowerThirds(raw: unknown, scenesMs: number): ReelLowerThird[] {
+  const taken = new Set<string>();
+  return list(raw)
+    .slice(0, REEL_LIMITS.maxLowerThirds)
+    .flatMap((entry) => {
+      const item = record(entry);
+      const title = words(item?.title, 60);
+      const room = scenesMs - REEL_LIMITS.minLowerThirdMs;
+      if (!item || !title || room < 0) return [];
+      const start_ms = int(item.start_ms, 0, room, 0);
+      return [
+        {
+          id: claimId(item.id, taken),
+          title,
+          subtitle: words(item.subtitle, 80),
+          side: oneOf(item.side, REEL_SIDES, 'LEFT'),
+          start_ms,
+          duration_ms: int(item.duration_ms, REEL_LIMITS.minLowerThirdMs, scenesMs - start_ms, Math.min(3000, scenesMs - start_ms)),
+        },
+      ];
+    });
+}
+
+/** The closing card, or null when there is nothing on it to read. */
+function sanitizeEndCard(raw: unknown, assets: AssetMap): ReelEndCard | null {
+  const item = record(raw);
+  const headline = words(item?.headline, 80);
+  const button_label = words(item?.button_label, 40);
+  const wanted = words(item?.logo_asset_id, 80);
+  const logo_asset_id = assets.get(wanted)?.kind === 'IMAGE' ? wanted : '';
+  if (!item || (!headline && !button_label && !logo_asset_id)) return null;
+  return {
+    headline,
+    button_label,
+    link_text: words(item.link_text, 80),
+    duration_ms: int(item.duration_ms, REEL_LIMITS.minEndCardMs, REEL_LIMITS.maxEndCardMs, 3000),
+    background: hex(item.background, BLACK),
+    color: hex(item.color, WHITE),
+    logo_asset_id,
+    logo_animation: oneOf(item.logo_animation, REEL_LOGO_ANIMATIONS, 'POP'),
   };
 }
 
@@ -364,6 +443,30 @@ export function emptySpec(): ReelSpec {
     voiceover: null,
     brand: sanitizeBrand(null, new Map()),
     captions: sanitizeCaptions(null),
+    lower_thirds: [],
+    end_card: null,
+  };
+}
+
+/** How long the scenes play together: every one, minus the time neighbours overlap. */
+const scenesDurationMs = (scenes: readonly ReelScene[]): number =>
+  scenes.reduce((total, scene) => total + scene.duration_ms - scene.transition_ms, 0);
+
+/**
+ * An edit that says nothing about the parts added after it was written keeps
+ * the reel's own: an editor's reply, an agent's spec or a tab opened before
+ * the release must not wipe a closing card it has never heard of. Sending
+ * null (or an empty list) still removes one.
+ */
+export function keepingNewParts(raw: unknown, current: Pick<ReelSpec, 'lower_thirds' | 'end_card' | 'brand'>): unknown {
+  const item = record(raw);
+  if (!item) return raw;
+  const brand = record(item.brand);
+  return {
+    lower_thirds: current.lower_thirds,
+    end_card: current.end_card,
+    ...item,
+    ...(brand ? { brand: { watermark_animation: current.brand.watermark_animation, ...brand } } : {}),
   };
 }
 
@@ -380,20 +483,23 @@ export function sanitizeSpec(raw: unknown, assets: readonly ReelAsset[]): ReelSp
     .slice(0, REEL_LIMITS.maxScenes)
     .flatMap((scene) => sanitizeScene(scene, byId, taken) ?? []);
   const aspect = oneOf(item.aspect, REEL_ASPECTS, 'PORTRAIT');
+  const kept = withTransitions(withinTotal(scenes));
   return {
     ...emptySpec(),
     ...reelFrame(aspect),
     aspect,
     background: hex(item.background, BLACK),
-    scenes: withTransitions(withinTotal(scenes)),
+    scenes: kept,
     music: sanitizeMusic(item.music, byId),
     voiceover: sanitizeVoiceover(item.voiceover, byId),
     brand: sanitizeBrand(item.brand, byId),
     captions: sanitizeCaptions(item.captions),
+    lower_thirds: sanitizeLowerThirds(item.lower_thirds, scenesDurationMs(kept)),
+    end_card: kept.length > 0 ? sanitizeEndCard(item.end_card, byId) : null,
   };
 }
 
-/** How long the reel plays: every scene, minus the time neighbours overlap. */
-export function specDurationMs(spec: ReelSpec): number {
-  return spec.scenes.reduce((total, scene) => total + scene.duration_ms - scene.transition_ms, 0);
+/** How long the reel plays: its scenes, then its closing card. */
+export function specDurationMs(spec: Pick<ReelSpec, 'scenes' | 'end_card'>): number {
+  return scenesDurationMs(spec.scenes) + (spec.end_card?.duration_ms ?? 0);
 }

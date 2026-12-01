@@ -77,6 +77,8 @@ export const shortLinkTypeDefs = /* GraphQL */ `
     HOST_PAGE
     "A Learnings video."
     TUTORIAL
+    "A generated marketing video's watch page, while it is public."
+    VIDEO
   }
 
   "The link a share should hand out."

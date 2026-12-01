@@ -80,6 +80,7 @@ export function ChatRow({ chat, onOpen }: Readonly<Props>) {
           <Text color="$muted" fontSize="$2">
             {t('socialChats.matchedOn')}
           </Text>
+          {chat.mapped ? <ToneChip label={t('socialChats.matchMapped')} tone="success" /> : null}
           {chat.matched_on.map((field) => (
             <ToneChip key={field} label={t(MATCH_KEY[field])} tone="default" />
           ))}

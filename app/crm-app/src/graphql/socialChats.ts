@@ -10,7 +10,7 @@ export const CrmAppSocialChatsDocument = gql(`
       conversation_id platform account_name
       participant { external_id username name avatar_url }
       last_message_at last_message_text
-      chat_score chat_label chat_score_reason matched_on
+      chat_score chat_label chat_score_reason matched_on mapped
     }
   }
 `);

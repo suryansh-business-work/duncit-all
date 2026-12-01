@@ -274,7 +274,7 @@ describe('link clicks', () => {
 
   it('count a visitor over every click, not only the page shown', async () => {
     const { messageId, linkId } = await sentLink();
-    for (const [index, clickId] of ['c1', 'c2', 'c3'].entries()) await click(linkId, clickId, index, { ip_hash: 'h1' });
+    await Promise.all(['c1', 'c2', 'c3'].map((clickId, index) => click(linkId, clickId, index, { ip_hash: 'h1' })));
     const page = await ask(messageId, linkId, { page: 2, page_size: 1 });
     expect(page).toMatchObject({ total: 3, page: 2, page_size: 1, rows: [{ click_id: 'c2', visitor_no: 1, visitor_clicks: 3 }] });
   });

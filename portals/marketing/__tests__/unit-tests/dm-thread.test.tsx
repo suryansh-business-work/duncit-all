@@ -18,7 +18,13 @@ vi.mock('@duncit/dialogs', async (importOriginal) => ({
 const tableFetch = vi.hoisted(() => vi.fn());
 vi.mock('@duncit/table', async () => {
   const mock = await import('./table-mock');
-  return { ...mock, useApolloTableFetch: (...args: unknown[]) => (tableFetch(...args), mock.useApolloTableFetch()) };
+  return {
+    ...mock,
+    useApolloTableFetch: (...args: unknown[]) => {
+      tableFetch(...args);
+      return mock.useApolloTableFetch();
+    },
+  };
 });
 vi.mock('@apollo/client/react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@apollo/client/react')>()),

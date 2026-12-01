@@ -1,14 +1,14 @@
-import { useMemo, useState } from 'react';
-import { useController, useForm } from 'react-hook-form';
-import { Label, Text, TextArea, XStack, YStack } from 'tamagui';
-import { applyMention, mentionQuery } from '@duncit/utils';
+import { useMemo } from 'react';
+import { useForm } from 'react-hook-form';
+import { Text, XStack, YStack } from 'tamagui';
+import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { RichTextField, type RenderMentions } from '@/components/rich-text';
 import { TextField } from '@/components/TextField';
 import { RADII } from '@/constants/design';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
-import type { LogMention } from '@/screens/lead/tabs/ManualLogsHtml';
 import { TabIconButton } from '@/screens/lead/tabs/TabIconButton';
 import { makeManualLogSchema, type ManualLogValues } from './manual-log.types';
 import { MentionSuggestions } from './MentionSuggestions';
@@ -24,10 +24,17 @@ interface Props {
   onCancel: () => void;
 }
 
+/** What the log is, for "Improve with AI" — the portal composer's own words to the assistant. */
+const AI_CONTEXT = 'CRM activity note';
+
+const renderMentions: RenderMentions = (query, pick) => (
+  <MentionSuggestions query={query} onPick={pick} />
+);
+
 /**
  * Write or edit a manual log — the portal's composer on the phone: an
- * optional title and the log itself, where typing "@" offers the CRM team and
- * picking someone tags them (they get an email when the log is saved).
+ * optional title and the rich log itself, where typing "@" offers the CRM team
+ * and picking someone tags them (they get an email when the log is saved).
  */
 export function ManualLogForm({
   values,
@@ -39,22 +46,13 @@ export function ManualLogForm({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const resolver = useMemo(() => formResolver<ManualLogValues>(makeManualLogSchema(t)), [t]);
-  const { control, handleSubmit, getValues, setValue } = useForm({
+  const { control, handleSubmit } = useForm({
     defaultValues: values,
     resolver,
     mode: 'onTouched',
   });
-  const { field: body, fieldState } = useController({ control, name: 'body' });
-  const [caret, setCaret] = useState(values.body.length);
-  const query = mentionQuery(body.value, caret);
-
-  const pick = (person: LogMention) => {
-    const edit = applyMention(body.value, caret, person.label);
-    body.onChange(edit.text);
-    setCaret(edit.caret);
-    const current = getValues('mentions');
-    if (!current.some((m) => m.id === person.id)) setValue('mentions', [...current, person]);
-  };
+  const save = () =>
+    fireAndForget(handleSubmit(onSubmit)(), logs.crmApp, 'crm-app/ManualLogForm', 'save');
   let saveLabel = editing ? t('crm.manualLogs.saveChanges') : t('crm.manualLogs.save');
   if (busy) saveLabel = t('crm.manualLogs.saving');
 
@@ -86,36 +84,15 @@ export function ManualLogForm({
         label={t('crm.components.titleOptional')}
         testID="manual-log-title"
       />
-      <YStack gap="$1">
-        <Label htmlFor="manual-log-body" fontWeight="600">
-          {t('crmApp.note.body')}
-        </Label>
-        <TextArea
-          id="manual-log-body"
-          value={body.value}
-          onChangeText={(text) => {
-            const atEnd = caret >= body.value.length;
-            body.onChange(text);
-            if (atEnd) setCaret(text.length);
-          }}
-          onSelectionChange={(event) => setCaret(event.nativeEvent.selection.end)}
-          onBlur={body.onBlur}
-          placeholder={t('crm.manualLogs.placeholder')}
-          placeholderTextColor="$muted"
-          aria-label={t('crmApp.note.body')}
-          aria-invalid={Boolean(fieldState.error)}
-          borderColor={fieldState.error ? '$danger' : '$inputBorder'}
-          backgroundColor="$surface"
-          minHeight={120}
-          testID="manual-log-body"
-        />
-        {fieldState.error?.message ? (
-          <Text color="$danger" fontSize="$2" role="alert" testID="manual-log-body-error">
-            {fieldState.error.message}
-          </Text>
-        ) : null}
-      </YStack>
-      {query === null ? null : <MentionSuggestions query={query} onPick={pick} />}
+      <RichTextField
+        control={control}
+        name="body"
+        label={t('crmApp.note.body')}
+        placeholder={t('crm.manualLogs.placeholder')}
+        aiContext={AI_CONTEXT}
+        renderMentions={renderMentions}
+        testID="manual-log-body"
+      />
       <Text color="$muted" fontSize="$2">
         {t('crm.manualLogs.mentionHint')}
       </Text>
@@ -132,12 +109,7 @@ export function ManualLogForm({
           disabled={busy}
           testID="manual-log-cancel"
         />
-        <DuncitButton
-          label={saveLabel}
-          onPress={handleSubmit(onSubmit)}
-          loading={busy}
-          testID="manual-log-save"
-        />
+        <DuncitButton label={saveLabel} onPress={save} loading={busy} testID="manual-log-save" />
       </XStack>
     </YStack>
   );

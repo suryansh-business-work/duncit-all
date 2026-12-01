@@ -19,43 +19,55 @@ export type ComposeTemplate = ResultOf<
 /** How long the composer waits after the last edit before rendering the template again. */
 const RENDER_DELAY_MS = 500;
 
+interface Rendered {
+  /** The email as it will be sent, for the preview. */
+  html: string;
+  /** The renderer's warnings. */
+  errors: string[];
+}
+
+const NOTHING: Rendered = { html: '', errors: [] };
+
 /**
  * Renders the picked template with the lead's values under the edited ones —
  * the portal's TemplateBodyPicker: subject filled, leftover placeholders
- * stripped so no raw slug is ever sent. Reports the body through `onBody`
- * and returns the renderer's warnings.
+ * stripped so no raw slug is ever sent. Reports the body through `onBody` and
+ * returns what it rendered.
  */
 export function useTemplateBody(
   template: ComposeTemplate | null,
   vars: Readonly<Record<string, string>>,
   leadValues: Readonly<Record<string, string>>,
   onBody: (body: TemplateBody) => void,
-): string[] {
+): Rendered {
   const { t } = useTranslation();
-  const [errors, setErrors] = useState<string[]>([]);
+  const [rendered, setRendered] = useState<Rendered>(NOTHING);
+  // Compared by value: the form hands over the same values in a new object.
+  const merged = JSON.stringify({ ...leadValues, ...vars });
 
   useEffect(() => {
-    if (!template) {
-      onBody(emptyTemplateBody);
-      return undefined;
-    }
+    // Nothing is ready to send until this template, with these values, has rendered.
+    onBody(emptyTemplateBody);
+    if (!template) return undefined;
     let alive = true;
-    const merged = { ...leadValues, ...vars };
-    const subject = crmInterpolateTemplate(template.subject, merged);
+    const subject = crmInterpolateTemplate(
+      template.subject,
+      JSON.parse(merged) as Record<string, string>,
+    );
     const attachments = template.attachments.map(({ url, name }) => ({ url, name }));
     const render = async () => {
       try {
         const data = await gqlRequest(CrmAppComposeRenderDocument, {
           mjml: template.mjml,
-          vars: JSON.stringify(merged),
+          vars: merged,
         });
         if (!alive) return;
         const html = crmStripPlaceholders(data.renderCrmEmailTemplate.html);
-        setErrors(data.renderCrmEmailTemplate.errors);
+        setRendered({ html, errors: data.renderCrmEmailTemplate.errors });
         onBody({ subject, html, ready: Boolean(html), attachments });
       } catch (err) {
         if (!alive) return;
-        setErrors([errorMessage(err, t('crmApp.common.loadFailed'))]);
+        setRendered({ html: '', errors: [errorMessage(err, t('crmApp.common.loadFailed'))] });
         onBody({ subject, html: '', ready: false, attachments });
       }
     };
@@ -67,7 +79,7 @@ export function useTemplateBody(
       alive = false;
       clearTimeout(timer);
     };
-  }, [template, vars, leadValues, onBody, t]);
+  }, [template, merged, onBody, t]);
 
-  return template ? errors : [];
+  return template ? rendered : NOTHING;
 }

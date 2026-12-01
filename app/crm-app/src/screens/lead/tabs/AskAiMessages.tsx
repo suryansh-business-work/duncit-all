@@ -3,11 +3,11 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack, useTheme } from 'tamagui';
 import { CRM_LEAD_AI_SUGGESTIONS } from '@duncit/utils';
 
+import { RichTextView } from '@/components/rich-text';
 import { SURFACE } from '@/components/surface';
 import { RADII } from '@/constants/design';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AskAiMessage } from './AskAiState';
-import { htmlToText } from './ManualLogsHtml';
 
 interface Props {
   messages: readonly AskAiMessage[];
@@ -84,7 +84,7 @@ export function AskAiMessages({
           ) : (
             <>
               <YStack {...SURFACE}>
-                <Text selectable>{htmlToText(m.content)}</Text>
+                <RichTextView html={m.content} testID="crm-ask-ai-answer" />
               </YStack>
               {renderActions(m)}
             </>

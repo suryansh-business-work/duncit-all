@@ -1,15 +1,19 @@
 import { z } from 'zod';
 
+import { normalizedRichHtml } from '@/components/rich-text';
 import type { Translate } from '@/i18n/fallback';
 
-/** How the body is written: a saved template (filled from the lead) or plain text. */
-export const LEAD_EMAIL_MODES = ['template', 'text'] as const;
+/** How the body is written: a saved template (filled from the lead), plain text or rich text. */
+export const LEAD_EMAIL_MODES = ['template', 'text', 'rich'] as const;
 export type LeadEmailMode = (typeof LEAD_EMAIL_MODES)[number];
+
+type LeadEmailField = 'template_id' | 'subject' | 'message' | 'rich_html';
 
 /**
  * An email to a lead contact — the portal's compose window, whose Send stays
- * off until there is an address and, for plain text, a subject and a message,
- * or a picked template. The same rules, worded, so the phone says what is missing.
+ * off until there is an address and, for plain or rich text, a subject and a
+ * message, or a picked template. The same rules, worded, so the phone says
+ * what is missing.
  */
 export const makeLeadEmailSchema = (t: Translate) =>
   z
@@ -19,33 +23,23 @@ export const makeLeadEmailSchema = (t: Translate) =>
       mode: z.enum(LEAD_EMAIL_MODES),
       subject: z.string().trim(),
       message: z.string().trim(),
+      rich_html: z.string(),
       template_id: z.string(),
+      /** The picked template's placeholder values, as edited. */
+      template_vars: z.record(z.string(), z.string()),
     })
     .superRefine((values, ctx) => {
+      const need = (path: LeadEmailField, filled: boolean, message: string) => {
+        if (!filled) ctx.addIssue({ code: 'custom', path: [path], message });
+      };
       if (values.mode === 'template') {
-        if (!values.template_id) {
-          ctx.addIssue({
-            code: 'custom',
-            path: ['template_id'],
-            message: t('crmApp.compose.templateRequired'),
-          });
-        }
+        need('template_id', Boolean(values.template_id), t('crmApp.compose.templateRequired'));
         return;
       }
-      if (!values.subject) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['subject'],
-          message: t('crmApp.compose.subjectRequired'),
-        });
-      }
-      if (!values.message) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['message'],
-          message: t('crmApp.compose.messageRequired'),
-        });
-      }
+      need('subject', Boolean(values.subject), t('crmApp.compose.subjectRequired'));
+      const missing = t('crmApp.compose.messageRequired');
+      if (values.mode === 'text') need('message', Boolean(values.message), missing);
+      else need('rich_html', Boolean(normalizedRichHtml(values.rich_html)), missing);
     });
 
 export type LeadEmailValues = z.infer<ReturnType<typeof makeLeadEmailSchema>>;
@@ -65,12 +59,22 @@ export const emptyTemplateBody: TemplateBody = {
   attachments: [],
 };
 
-/** A fresh email to this address, in plain text, regarding the lead (the portal's default subject). */
-export const leadEmailDefaults = (to: string, subject: string): LeadEmailValues => ({
+/**
+ * A fresh email to this address, regarding the lead (the portal's default
+ * subject): in plain text, or in rich text when a body is already written (an
+ * Ask AI draft).
+ */
+export const leadEmailDefaults = (
+  to: string,
+  subject: string,
+  initialBody?: string | null,
+): LeadEmailValues => ({
   provider_id: '',
   to,
-  mode: 'text',
+  mode: initialBody ? 'rich' : 'text',
   subject,
   message: '',
+  rich_html: initialBody ?? '',
   template_id: '',
+  template_vars: {},
 });

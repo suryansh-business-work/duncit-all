@@ -1,11 +1,11 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 
+import { RichTextView } from '@/components/rich-text';
 import { SURFACE } from '@/components/surface';
 import { ToneChip } from '@/components/ToneChip';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { useTranslation } from '@/hooks/useTranslation';
-import { htmlToText } from './ManualLogsHtml';
 import { PersonName, type LogPeople } from './ManualLogsPeople';
 import type { LogActivity } from './ManualLogsState';
 import { TabIconButton } from './TabIconButton';
@@ -85,7 +85,7 @@ export function ManualLogsCard({ log, people, onEdit, onDelete }: Readonly<Props
           />
         ) : null}
       </XStack>
-      <Text selectable>{log.body_text || htmlToText(log.body_html)}</Text>
+      <RichTextView html={log.body_html} fallback={log.body_text} testID="manual-log-body-view" />
       {canChange ? (
         <XStack justifyContent="flex-end">
           <TabIconButton

@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 
+import type { RichTextMention } from '@/components/rich-text';
 import { SURFACE } from '@/components/surface';
 import { CrmAppMentionSearchDocument } from '@/graphql/leadTabsB';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useDebouncedValue } from '@/screens/lead/tabs/TabsBDebounce';
-import type { LogMention } from '@/screens/lead/tabs/ManualLogsHtml';
 
 /** How many teammates the list offers — the portal editor's eight. */
 const MENTION_LIMIT = 8;
@@ -14,7 +14,7 @@ const MENTION_LIMIT = 8;
 interface Props {
   /** What was typed after "@" ('' right after it). */
   query: string;
-  onPick: (person: LogMention) => void;
+  onPick: (person: RichTextMention) => void;
 }
 
 /** The CRM teammates matching a half-typed @mention; picking one tags them (they are emailed on save). */

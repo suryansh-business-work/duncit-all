@@ -448,6 +448,21 @@ them; the arguments are documented in `catalog/docs/social-followers.docs.ts` fr
 | `marketing_set_social_followers_do_not_message` | `setSocialFollowersDoNotMessage` | At most 200 at once. |
 | `marketing_social_follower_settings`, `marketing_update_social_follower_settings` | `socialFollowerSettings`, `updateSocialFollowerSettings` | The change replaces every setting and is confirmed. |
 
+### Comments (derived, `marketing` connector)
+
+Marketing › Direct Messages › Comments: the queue, its replies and deletes, and the automation that does both
+by sentiment. Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; deleting a comment is not an
+editor's, and changing the automation is SUPER_ADMIN and MARKETING_MANAGER (`social.inbox.resolver.ts`).
+`SOCIAL_COMMENTS_RULE` tells an agent how to use them; the arguments are documented in
+`catalog/docs/social-comments.docs.ts` from the limits the server checks.
+
+| Tool | Field | Notes |
+| --- | --- | --- |
+| `marketing_social_inbox_table`, `marketing_social_inbox_items_table`, `marketing_social_inbox_comment` | `socialInboxTable`, `socialInboxItemsTable`, `socialInboxComment` | Each comment's sentiment, what the automation did with it and why (`automation`), and when it was taken down. Filter by `automation_state`. |
+| `marketing_suggest_social_reply`, `marketing_reply_to_social_comment` | `suggestSocialReply`, `replyToSocialComment` | A draft, and a public reply. The reply is confirmed. Facebook answers once the Page holds `pages_manage_engagement`. |
+| `marketing_delete_social_comment` | `deleteSocialComment` | Destructive, confirmed. Deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X (`tweet.moderate.write`), rejected on YouTube. Our copy stays as the record. |
+| `marketing_social_comment_settings`, `marketing_update_social_comment_settings` | `socialCommentSettings`, `updateSocialCommentSettings` | The automation's settings. The change replaces all of them and is confirmed. |
+
 ### Campaigns (derived, `marketing` connector)
 
 Every operation of Marketing › Campaigns is a derived tool that runs the console's own resolver, so

@@ -2128,7 +2128,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       expiryAlertDays: 'Token reminder (days before expiry)',
       expiryAlertDaysHint: 'The account owner is emailed this many days before its connection expires, 1 to 30.',
       sectionAi: 'AI',
-      sectionAiBody: 'What the AI reads, and how its drafts should sound. Drafts are never sent without a person.',
+      sectionAiBody: 'What the AI reads, and how its drafts should sound. A suggested draft is never sent without a person; a comment is answered by itself only when Comments › Settings says so.',
       autoTriage: 'Rate every new comment and DM',
       autoTriageHint: 'The AI reads each one for sentiment and severity, and flags what a person should look at first (the Flagged view).',
       aiReplyGuidelines: 'Reply guidelines',

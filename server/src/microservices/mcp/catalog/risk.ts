@@ -250,6 +250,9 @@ const CONFIRM_FIELDS = new Set([
   'updateSocialDmAutomation',
   'createSocialAutoReplyRule',
   'updateSocialAutoReplyRule',
+  // The comment automation then answers people in public, or takes their
+  // comments down, with no one pressing a button (an approval can be off too).
+  'updateSocialCommentSettings',
   // Overwrites the Meta app's own Webhooks setting (the URL Meta calls for
   // every Instagram and Page event), so the person agrees first.
   'registerSocialWebhook',
@@ -310,6 +313,8 @@ const OUTWARD_FIELDS = new Set([
   // Followers: asks the network for its list, or queues messages that go out on it.
   'readSocialFollowers',
   'queueSocialFollowerMessages',
+  // Takes a person's comment off the network it was left on.
+  'deleteSocialComment',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

@@ -10,6 +10,7 @@ import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
+import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
@@ -60,6 +61,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_CALENDAR_DOCS,
     ...SOCIAL_CHAT_DOCS,
     ...SOCIAL_FOLLOWER_DOCS,
+    ...SOCIAL_COMMENT_DOCS,
     ...UPLOAD_PART_DOCS,
   })
 );

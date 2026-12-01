@@ -83,6 +83,7 @@ import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
 import { MARKETING_FOLLOWERS_BUNDLE } from './bundles/marketing-followers';
 import { MARKETING_PLANNER_BUNDLE } from './bundles/marketing-planner';
 import { MARKETING_REPLY_OPTIONS_BUNDLE } from './bundles/marketing-reply-options';
+import { MARKETING_COMMENTS_BUNDLE } from './bundles/marketing-comments';
 import { SOCIAL_CHATS_BUNDLE } from './bundles/social-chats';
 import { ONBOARDING_BUNDLE } from './bundles/onboarding';
 import { POD_FORM_BUNDLE } from './bundles/pod-form';
@@ -175,6 +176,7 @@ export {
   MARKETING_PLANNER_BUNDLE,
   MARKETING_REPLY_OPTIONS_BUNDLE,
   MARKETING_ALERTS_BUNDLE,
+  MARKETING_COMMENTS_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
   ONBOARDING_BUNDLE,
   POD_FORM_BUNDLE,
@@ -368,6 +370,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingPlanner: MARKETING_PLANNER_BUNDLE,
   marketingReplyOptions: MARKETING_REPLY_OPTIONS_BUNDLE,
   marketingAlerts: MARKETING_ALERTS_BUNDLE,
+  marketingComments: MARKETING_COMMENTS_BUNDLE,
   socialChats: SOCIAL_CHATS_BUNDLE,
   onboarding: ONBOARDING_BUNDLE,
   podForm: POD_FORM_BUNDLE,

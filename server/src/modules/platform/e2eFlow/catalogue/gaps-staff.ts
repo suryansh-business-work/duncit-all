@@ -1938,7 +1938,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Marketing: Inbox',
     description:
-      'marketing /dms/comments (old /social/inbox redirects) over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; Facebook and Instagram-through-a-Page-token are refused NOT_CONFIGURED naming the permission). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR (social.inbox.resolver.ts).',
+      'marketing /dms/comments (old /social/inbox redirects) over the social comments (social_comments): one queue of every comment from every connected account with the AI verdict, an Inbox status (OPEN, REPLIED, DONE, SPAM — review_status kept in step), an assignee and the replies sent. socialInboxTable (view OPEN, FLAGGED, UNASSIGNED, MINE or ALL), socialInboxSummary, socialReplyCapabilities, assignSocialComment, setSocialCommentStatus, suggestSocialReply (Claude, an INBOX_REPLY run, never sent on its own) and replyToSocialComment (an INBOX_REPLY run; an account without the permission is refused NOT_CONFIGURED naming it), deleteSocialComment (deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X, rejected on YouTube; our copy stays with removed_at) and the automation (socialCommentSettings, updateSocialCommentSettings, social.comment.automation.ts every minute). Roles SUPER_ADMIN, CITY_ADMIN, MARKETING_MANAGER, MARKETING_EDITOR; deleting is not for an editor, and changing the automation is SUPER_ADMIN and MARKETING_MANAGER (social.inbox.resolver.ts).',
     sub_flows: [
       {
         name: 'Triage, assign and answer a comment',
@@ -1951,9 +1951,24 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Press "Suggest reply"', 'Toast "Draft ready. Edit it, then press Send."; the Reply box holds the draft; Activity shows an Inbox reply run "Suggest a reply to …"'],
           ['Press Send with an empty box', '"Write the reply first." under the box; nothing is sent'],
           ['Edit the draft and press Send on an Instagram, Threads, YouTube, LinkedIn or X comment', 'Toast "Reply sent."; the reply appears under Replies; the status chip reads Replied; Activity shows "Reply to <author> on <network>" with one step'],
-          ['Open a Facebook comment', 'Send is disabled and its info tip says replying needs the pages_manage_engagement permission, which this integration does not have yet'],
+          ['Open a comment of a Facebook Page connected without pages_manage_engagement', 'Send is disabled and its info tip says replying needs the pages_manage_engagement permission; Delete is disabled and says the same'],
           ['Press "Mark spam", then "Reopen"', 'Toast "Status saved." each time; the comment leaves the open views and comes back'],
           ['As a CLUB_ADMIN call socialInboxTable', 'FORBIDDEN "Access Denied"'],
+        ],
+      },
+      {
+        name: 'Delete a comment, and let the automation answer and delete',
+        description:
+          'A manager takes a comment down from its drawer or its row; Settings on the Comments page says what happens to each sentiment, and the table shows the sentiment and what the automation did.',
+        steps: [
+          ['As a MARKETING_MANAGER open an Instagram comment and press Delete, then Delete again in the question', 'Toast "Comment deleted."; the drawer says Deleted with your name and the time; the comment is gone on Instagram; Activity shows "Delete the comment by <author> on INSTAGRAM"'],
+          ['Open the deleted comment again', 'The reply box, the assignee and Delete are gone; the words are still there'],
+          ['As a MARKETING_EDITOR open a comment', 'There is no Delete button; calling deleteSocialComment answers FORBIDDEN'],
+          ['Press Settings on the Comments page', 'A dialog with the master switch off, an action for each sentiment, the reasons to delete, the reply source, the limits and the last 7 days'],
+          ['Set reply source to Saved replies with no saved reply for Positive and press Save', 'The field asks for at least one saved reply; nothing is saved'],
+          ['Switch the automation on with approvals on, save, and have somebody write "Loved the pod!" under a post', 'Within two minutes the row reads Positive and "Waiting for approval"; Approvals lists "Auto-reply to <author> on INSTAGRAM waiting for approval" with the words; approving posts them and the row reads "Auto-replied"'],
+          ['Switch Wait for approval off for deletes and have somebody write a spam comment', 'The row reads Negative and "Auto-deleted"; the comment is gone on the network'],
+          ['Have somebody write "I want a refund"', 'The row reads "Left for a person" with the reason that it holds a word kept for a person; nothing is sent or deleted'],
         ],
       },
     ],

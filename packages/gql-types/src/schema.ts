@@ -23307,6 +23307,8 @@ export type Mutation = {
   deleteSocialAutoReplyRule: Scalars['Boolean']['output'];
   /** Delete up to 100 posts. Without from_networks they go from Duncit only and a post already out stays on its network. With it (managers only) each is first taken down from its networks, which cannot be undone; a post a network refuses to delete stays, with the reason. */
   deleteSocialCalendarPosts: SocialBulkResult;
+  /** Take the comment down on its network: deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X, rejected on YouTube. It cannot be undone from here; our copy stays as the record. Refused with NOT_CONFIGURED, naming the permission, where the connection cannot, and CONFLICT when it is already down. */
+  deleteSocialComment: SocialComment;
   deleteSocialIdea: Scalars['Boolean']['output'];
   /** Delete a message we sent, on a network whose API allows it (X: the account's own copy). Refused with NOT_SUPPORTED elsewhere. */
   deleteSocialMessage: SocialConversationThread;
@@ -25604,6 +25606,8 @@ export type Mutation = {
   /** Loyalty: switch the programme, its delay and the biggest discount a host may offer. */
   updateSmartIncentiveSettings: SmartIncentiveSettings;
   updateSocialAutoReplyRule: SocialAutoReplyRule;
+  /** Change what the comment automation does. Refused with BAD_USER_INPUT for a number outside its bounds, an account that is not connected, no reason to take comments down, or no saved reply where one is needed. */
+  updateSocialCommentSettings: SocialCommentSettings;
   /** Change Direct Messages > Automation. Every field is checked; refused with BAD_USER_INPUT naming the one that is wrong. */
   updateSocialDmAutomation: SocialDmAutomation;
   updateSocialFollowerSettings: SocialFollowerSettings;
@@ -28165,6 +28169,11 @@ export type MutationDeleteSocialAutoReplyRuleArgs = {
 export type MutationDeleteSocialCalendarPostsArgs = {
   from_networks?: InputMaybe<Scalars['Boolean']['input']>;
   posts: Array<SocialCalendarRefInput>;
+};
+
+
+export type MutationDeleteSocialCommentArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -33585,6 +33594,11 @@ export type MutationUpdateSmartIncentiveSettingsArgs = {
 export type MutationUpdateSocialAutoReplyRuleArgs = {
   id: Scalars['ID']['input'];
   input: SocialAutoReplyRuleInput;
+};
+
+
+export type MutationUpdateSocialCommentSettingsArgs = {
+  input: SocialCommentSettingsInput;
 };
 
 
@@ -44129,6 +44143,8 @@ export type Query = {
   socialChatLinkInsights: Array<SocialChatLinkInsight>;
   /** The AI reviews kept, newest first: one chat's when conversation_id is given, else a network's (at most 50). */
   socialChatSummaries: Array<SocialChatSummary>;
+  /** What the comment automation does, and what it did in the last 7 days. */
+  socialCommentSettings: SocialCommentSettings;
   socialCommentsTable: SocialCommentTablePage;
   socialConversation: SocialConversationThread;
   /** Every DM conversation from every connected account, latest first; view pins a summary card's slice. */
@@ -53813,6 +53829,12 @@ export type SocialAccount = {
   /** The app (environment entry) the account was connected through and keeps using; null when it was connected through the default before apps could be chosen. */
   app_id?: Maybe<Scalars['ID']['output']>;
   avatar_url?: Maybe<Scalars['String']['output']>;
+  /** What taking a comment down does on this account's network. */
+  comment_removal: SocialCommentRemoval;
+  /** The permission this connection lacks to take a comment down; null when it has it. */
+  comment_removal_missing_permission?: Maybe<Scalars['String']['output']>;
+  /** The permission this connection lacks to answer a comment; null when it has it. */
+  comment_reply_missing_permission?: Maybe<Scalars['String']['output']>;
   created_at?: Maybe<Scalars['String']['output']>;
   /** Why the last DM read failed; empty when it did not. */
   dm_error: Scalars['String']['output'];
@@ -54730,6 +54752,8 @@ export type SocialComment = {
   assigned_user_id?: Maybe<Scalars['ID']['output']>;
   author_handle?: Maybe<Scalars['String']['output']>;
   author_name?: Maybe<Scalars['String']['output']>;
+  /** What the automation did with it, or why it left it alone; null until it looked (or while it is off). */
+  automation?: Maybe<SocialCommentAutomation>;
   id: Scalars['ID']['output'];
   last_activity_at?: Maybe<Scalars['String']['output']>;
   likes: Scalars['Int']['output'];
@@ -54739,6 +54763,11 @@ export type SocialComment = {
   post_permalink?: Maybe<Scalars['String']['output']>;
   post_text?: Maybe<Scalars['String']['output']>;
   published_at?: Maybe<Scalars['String']['output']>;
+  /** When it was taken down on its network; null while it is up. Our copy stays as the record. */
+  removed_at?: Maybe<Scalars['String']['output']>;
+  removed_by_name: Scalars['String']['output'];
+  /** How: deleted, hidden, or rejected off the video; null while it is up. */
+  removed_how?: Maybe<SocialCommentRemoval>;
   /** Every reply sent from the Inbox, oldest first. */
   replies: Array<SocialCommentReply>;
   review_status: SocialReviewStatus;
@@ -54746,6 +54775,86 @@ export type SocialComment = {
   status: SocialInboxStatus;
   text: Scalars['String']['output'];
 };
+
+/** What the comment automation may do with a comment. */
+export type SocialCommentAction =
+  | 'DELETE'
+  | 'NONE'
+  | 'REPLY';
+
+export type SocialCommentAutomation = {
+  __typename?: 'SocialCommentAutomation';
+  action: SocialCommentAction;
+  /** When it last changed. */
+  at?: Maybe<Scalars['String']['output']>;
+  /** When a scheduled action goes; null when none is scheduled. */
+  due_at?: Maybe<Scalars['String']['output']>;
+  /** Why it failed, in the network's words; empty when it did not. */
+  error: Scalars['String']['output'];
+  reason: SocialCommentAutomationReason;
+  /** The run waiting in Approvals; null when none is. */
+  run_id?: Maybe<Scalars['ID']['output']>;
+  state: SocialCommentAutomationState;
+  /** The reply it wrote; empty for a delete, or before it is written. */
+  text: Scalars['String']['output'];
+};
+
+/** Why the automation acted (POSITIVE, NEUTRAL, NEGATIVE, FLAGGED) or left the comment alone: no setting covers it, it is our own, it has no words, it holds a word kept for a person, the daily cap is used up, the person was answered lately, the account lacks the permission, somebody dealt with it, a person should word the answer, or the automation was switched off. */
+export type SocialCommentAutomationReason =
+  | 'DAILY_CAP'
+  | 'FLAGGED'
+  | 'HANDLED'
+  | 'HOLD_WORDS'
+  | 'NEEDS_PERSON'
+  | 'NEGATIVE'
+  | 'NEUTRAL'
+  | 'NOT_ALLOWED'
+  | 'NO_RULE'
+  | 'NO_TEXT'
+  | 'OWN_COMMENT'
+  | 'PERSON_LIMIT'
+  | 'POSITIVE'
+  | 'SWITCHED_OFF';
+
+/** Where an automated reply or delete stands. SKIPPED: it was left alone, for the reason given. */
+export type SocialCommentAutomationState =
+  | 'AWAITING_APPROVAL'
+  | 'DONE'
+  | 'FAILED'
+  | 'REJECTED'
+  | 'RUNNING'
+  | 'SCHEDULED'
+  | 'SKIPPED';
+
+/** What the automation did in the last 7 days. */
+export type SocialCommentAutomationStats = {
+  __typename?: 'SocialCommentAutomationStats';
+  deleted: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  /** Left to a person. */
+  left: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+  /** Waiting in Approvals now. */
+  waiting: Scalars['Int']['output'];
+};
+
+/** Why the AI flagged a comment. */
+export type SocialCommentCategory =
+  | 'ABUSE'
+  | 'COMPLAINT'
+  | 'HATE'
+  | 'MISINFORMATION'
+  | 'PERSONAL_INFO'
+  | 'SCAM'
+  | 'SEXUAL'
+  | 'SPAM'
+  | 'THREAT';
+
+/** How a network takes a comment down: deleted (Instagram, Facebook, LinkedIn), hidden from the public (Threads, X), or rejected off the video (YouTube). */
+export type SocialCommentRemoval =
+  | 'DELETE'
+  | 'HIDE'
+  | 'REJECT';
 
 /** One answer sent from the Inbox, kept whether the network took it or refused it. */
 export type SocialCommentReply = {
@@ -54759,6 +54868,77 @@ export type SocialCommentReply = {
   external_id: Scalars['String']['output'];
   ok: Scalars['Boolean']['output'];
   text: Scalars['String']['output'];
+};
+
+/** Where an automated reply's words come from: the AI, or the saved replies. */
+export type SocialCommentReplySource =
+  | 'AI'
+  | 'TEMPLATE';
+
+/** Marketing > Direct Messages > Comments > Settings: what happens to a comment once the AI has read it. Off until a manager switches it on, and only comments left after that are touched. */
+export type SocialCommentSettings = {
+  __typename?: 'SocialCommentSettings';
+  /** The accounts it works for; empty means every connected account. */
+  account_ids: Array<Scalars['ID']['output']>;
+  delete_categories: Array<SocialCommentCategory>;
+  /** The most comments one account has taken down in 24 hours (0-200). */
+  delete_daily_cap: Scalars['Int']['output'];
+  delete_min_severity: SocialSeverity;
+  /** A delete waits in Approvals for a person's yes. */
+  delete_requires_approval: Scalars['Boolean']['output'];
+  /** The master switch. */
+  enabled: Scalars['Boolean']['output'];
+  /** When it was last switched on; null while it is off. */
+  enabled_at?: Maybe<Scalars['String']['output']>;
+  /** What the AI flagged for one of delete_categories, at delete_min_severity or worse: NONE or DELETE. */
+  flagged_action: SocialCommentAction;
+  /** A comment with one of these words or phrases is left to a person, up to 40. */
+  hold_words: Array<Scalars['String']['output']>;
+  /** A comment older than this many hours is left alone (1-168). */
+  max_age_hours: Scalars['Int']['output'];
+  /** Plain criticism that is not flagged: NONE, REPLY or DELETE. */
+  negative_action: SocialCommentAction;
+  negative_templates: Array<Scalars['String']['output']>;
+  /** NONE or REPLY. */
+  neutral_action: SocialCommentAction;
+  neutral_templates: Array<Scalars['String']['output']>;
+  /** NONE or REPLY. */
+  positive_action: SocialCommentAction;
+  /** Saved replies used when reply_source is TEMPLATE, up to 10 of 250 characters; {name} is the person. */
+  positive_templates: Array<Scalars['String']['output']>;
+  /** The most replies one account sends in 24 hours (0-500). */
+  reply_daily_cap: Scalars['Int']['output'];
+  /** Minutes a reply nobody approves waits before it goes out (0-240). */
+  reply_delay_minutes: Scalars['Int']['output'];
+  /** One automated reply per person in this many hours (0-168); 0 answers every comment. */
+  reply_person_gap_hours: Scalars['Int']['output'];
+  /** A reply waits in Approvals for a person's yes. */
+  reply_requires_approval: Scalars['Boolean']['output'];
+  reply_source: SocialCommentReplySource;
+  stats: SocialCommentAutomationStats;
+};
+
+export type SocialCommentSettingsInput = {
+  account_ids: Array<Scalars['ID']['input']>;
+  delete_categories: Array<SocialCommentCategory>;
+  delete_daily_cap: Scalars['Int']['input'];
+  delete_min_severity: SocialSeverity;
+  delete_requires_approval: Scalars['Boolean']['input'];
+  enabled: Scalars['Boolean']['input'];
+  flagged_action: SocialCommentAction;
+  hold_words: Array<Scalars['String']['input']>;
+  max_age_hours: Scalars['Int']['input'];
+  negative_action: SocialCommentAction;
+  negative_templates: Array<Scalars['String']['input']>;
+  neutral_action: SocialCommentAction;
+  neutral_templates: Array<Scalars['String']['input']>;
+  positive_action: SocialCommentAction;
+  positive_templates: Array<Scalars['String']['input']>;
+  reply_daily_cap: Scalars['Int']['input'];
+  reply_delay_minutes: Scalars['Int']['input'];
+  reply_person_gap_hours: Scalars['Int']['input'];
+  reply_requires_approval: Scalars['Boolean']['input'];
+  reply_source: SocialCommentReplySource;
 };
 
 export type SocialCommentTablePage = {
@@ -55341,15 +55521,22 @@ export type SocialInboxItem = {
   __typename?: 'SocialInboxItem';
   account_id: Scalars['ID']['output'];
   account_name: Scalars['String']['output'];
+  /** Why the AI flagged it; empty when it did not. */
+  ai_reason: Scalars['String']['output'];
   ai_sentiment?: Maybe<SocialSentiment>;
   ai_severity?: Maybe<SocialSeverity>;
   assigned_name?: Maybe<Scalars['String']['output']>;
   at?: Maybe<Scalars['String']['output']>;
   author: Scalars['String']['output'];
+  /** What the comment automation did with it; null for a DM. */
+  automation?: Maybe<SocialCommentAutomation>;
   /** The comment's or the conversation's id, by kind. */
   id: Scalars['ID']['output'];
   kind: SocialInboxItemKind;
   platform: SocialPlatform;
+  /** When a comment was taken down; null for one that is up, and for a DM. */
+  removed_at?: Maybe<Scalars['String']['output']>;
+  removed_how?: Maybe<SocialCommentRemoval>;
   status: SocialInboxStatus;
   /** The comment, or the conversation's latest message. */
   text: Scalars['String']['output'];

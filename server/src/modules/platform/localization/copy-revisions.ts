@@ -553,6 +553,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "ai.library.hints.model": ["Optional. Empty uses the configured default model."],
   "ai.askDuncit.models.defaultModelHint": ["OpenAI (gpt-…) or Gemini (gemini-…) — it must stream and call tools."],
   // Marketing's Leads pages were removed; leads are worked in the CRM.
+  "marketing.socialSettings.sectionAiBody": ["What the AI reads, and how its drafts should sound. Drafts are never sent without a person."],
   "marketing.socialSettings.sectionLeadsBody": [
     "Closing the loop with Instagram Leads and Sequences, and who picks up new conversations.",
   ],

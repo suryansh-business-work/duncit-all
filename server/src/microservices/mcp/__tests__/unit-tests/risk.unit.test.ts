@@ -246,6 +246,14 @@ describe('social Inbox replies', () => {
     for (const field of ['socialDmAutomation', 'socialChatLeadOptions', 'chatTheme']) expect(needsConfirmation('QUERY', field)).toBe(false);
   });
 
+  it('asks before a comment is taken down or the comment automation is changed, and not before its settings are read', () => {
+    expect(riskOf('MUTATION', 'deleteSocialComment')).toBe('DESTRUCTIVE');
+    expect(needsConfirmation('MUTATION', 'deleteSocialComment')).toBe(true);
+    expect(reachesOutside('MUTATION', 'deleteSocialComment')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'updateSocialCommentSettings')).toBe(true);
+    expect(needsConfirmation('QUERY', 'socialCommentSettings')).toBe(false);
+  });
+
   it('asks before a sent message is taken back or people’s messages leave as a file, and not before a chat is read, scored or reviewed', () => {
     expect(riskOf('MUTATION', 'deleteSocialMessage')).toBe('DESTRUCTIVE');
     expect(needsConfirmation('MUTATION', 'deleteSocialMessage')).toBe(true);

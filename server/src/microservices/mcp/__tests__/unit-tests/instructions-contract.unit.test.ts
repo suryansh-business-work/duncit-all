@@ -11,7 +11,7 @@ import { MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { categoryPrefix } from '../../catalog/naming';
 import { isListedOn } from '../../catalog/visibility';
 import { GATEWAY_ENDPOINT, META_PARAMS } from '../../mcp.constants';
-import { instructionsFor, SOCIAL_CHATS_RULE, SOCIAL_FOLLOWERS_RULE } from '../../server/mcp.server';
+import { instructionsFor, SOCIAL_CHATS_RULE, SOCIAL_COMMENTS_RULE, SOCIAL_FOLLOWERS_RULE } from '../../server/mcp.server';
 import { MCP_PROMPTS } from '../../server/prompts';
 
 registerCatalogSource({ typeDefsByModule, resolvers });
@@ -98,6 +98,23 @@ describe('followers', () => {
     expect(named.filter((name) => tools.get(name)?.category !== 'marketing')).toEqual([]);
     expect(instructionsFor('marketing')).toContain(SOCIAL_FOLLOWERS_RULE);
     expect(instructionsFor('crm')).not.toContain(SOCIAL_FOLLOWERS_RULE);
+  });
+});
+
+describe('comments', () => {
+  it('are worked from the marketing connector, the delete and the automation’s settings included', () => {
+    const named = [
+      'marketing_social_inbox_table',
+      'marketing_social_inbox_items_table',
+      'marketing_suggest_social_reply',
+      'marketing_reply_to_social_comment',
+      'marketing_delete_social_comment',
+      'marketing_social_comment_settings',
+      'marketing_update_social_comment_settings',
+    ];
+    expect(named.filter((name) => tools.get(name)?.category !== 'marketing')).toEqual([]);
+    expect(instructionsFor('marketing')).toContain(SOCIAL_COMMENTS_RULE);
+    expect(instructionsFor('crm')).not.toContain(SOCIAL_COMMENTS_RULE);
   });
 });
 

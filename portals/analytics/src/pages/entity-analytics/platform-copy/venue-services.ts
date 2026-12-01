@@ -1,0 +1,95 @@
+import type { PageCopy } from './types';
+
+/** Business > Venue Services: what venues sell and answer beyond their slots. */
+export const VENUE_SERVICES_COPY: PageCopy = {
+  kpis: {
+    vsv_rentals: { title: 'analytics.kpi.vsvRentals', hint: 'analytics.kpi.vsvRentalsHint' },
+    vsv_rental_income: { title: 'analytics.kpi.vsvRentalIncome', hint: 'analytics.kpi.vsvRentalIncomeHint' },
+    vsv_refunds_waiting: { title: 'analytics.kpi.vsvRefundsWaiting', hint: 'analytics.kpi.vsvRefundsWaitingHint' },
+    vsv_food_orders: { title: 'analytics.kpi.vsvFoodOrders', hint: 'analytics.kpi.vsvFoodOrdersHint' },
+    vsv_food_sales: { title: 'analytics.kpi.vsvFoodSales', hint: 'analytics.kpi.vsvFoodSalesHint' },
+    vsv_food_cancel_rate: { title: 'analytics.kpi.vsvFoodCancelRate', hint: 'analytics.kpi.vsvFoodCancelRateHint' },
+    vsv_coupon_orders: { title: 'analytics.kpi.vsvCouponOrders', hint: 'analytics.kpi.vsvCouponOrdersHint' },
+    vsv_offers_made: { title: 'analytics.kpi.vsvOffersMade', hint: 'analytics.kpi.vsvOffersMadeHint' },
+    vsv_offer_accept_rate: { title: 'analytics.kpi.vsvOfferAcceptRate', hint: 'analytics.kpi.vsvOfferAcceptRateHint' },
+    vsv_event_requests: { title: 'analytics.kpi.vsvEventRequests', hint: 'analytics.kpi.vsvEventRequestsHint' },
+    vsv_kit_interests: { title: 'analytics.kpi.vsvKitInterests', hint: 'analytics.kpi.vsvKitInterestsHint' },
+    vsv_subscribers: { title: 'analytics.kpi.vsvSubscribers', hint: 'analytics.kpi.vsvSubscribersHint' },
+  },
+  trends: {
+    vsv_money: { title: 'analytics.trend.vsvMoney', hint: 'analytics.trend.vsvMoneyHint' },
+    vsv_orders: { title: 'analytics.trend.vsvOrders', hint: 'analytics.trend.vsvOrdersHint' },
+    vsv_requests: { title: 'analytics.trend.vsvRequests', hint: 'analytics.trend.vsvRequestsHint' },
+  },
+  series: {},
+  breakdowns: {
+    vsv_rentals_by_status: 'analytics.breakdown.vsvRentalsByStatus',
+    vsv_rental_refunds: 'analytics.breakdown.vsvRentalRefunds',
+    vsv_food_by_status: 'analytics.breakdown.vsvFoodByStatus',
+    vsv_offer_outcomes: 'analytics.breakdown.vsvOfferOutcomes',
+    vsv_requests_by_status: 'analytics.breakdown.vsvRequestsByStatus',
+    vsv_kit_by_status: 'analytics.breakdown.vsvKitByStatus',
+  },
+  slices: {
+    vsv_rentals_by_status: {
+      BOOKED: 'analytics.slice.vsvRentBooked',
+      UNAVAILABLE: 'analytics.slice.vsvRentUnavailable',
+      CANCELLED: 'analytics.slice.vsvRentCancelled',
+      RELEASED: 'analytics.slice.vsvRentReleased',
+      RETURNED: 'analytics.slice.vsvRentReturned',
+      DAMAGED: 'analytics.slice.vsvRentDamaged',
+    },
+    vsv_rental_refunds: {
+      NOT_ELIGIBLE: 'analytics.slice.vsvRefundNone',
+      AWAITING_RETURN: 'analytics.slice.vsvRefundAwaitingReturn',
+      ELIGIBLE: 'analytics.slice.vsvRefundEligible',
+      PROCESSING: 'analytics.slice.vsvRefundProcessing',
+      REFUNDED: 'analytics.slice.vsvRefundDone',
+      FAILED: 'analytics.slice.vsvRefundFailed',
+      REQUIRES_REVIEW: 'analytics.slice.vsvRefundReview',
+      IN_PAYMENT: 'analytics.slice.vsvRefundInPayment',
+    },
+    vsv_food_by_status: {
+      PLACED: 'analytics.slice.vsvFoodPlaced',
+      ACCEPTED: 'analytics.slice.vsvFoodAccepted',
+      PREPARING: 'analytics.slice.vsvFoodPreparing',
+      READY: 'analytics.slice.vsvFoodReady',
+      SERVED: 'analytics.slice.vsvFoodServed',
+      CANCELLED: 'analytics.slice.vsvFoodCancelled',
+    },
+    vsv_offer_outcomes: {
+      ACCEPTED: 'analytics.slice.vsvOfferAccepted',
+      DECLINED: 'analytics.slice.vsvOfferDeclined',
+      EXPIRED: 'analytics.slice.vsvOfferExpired',
+    },
+    vsv_requests_by_status: {
+      OPEN: 'analytics.slice.vsvRequestOpen',
+      ACCEPTED: 'analytics.slice.vsvRequestAccepted',
+      COUNTERED: 'analytics.slice.vsvRequestCountered',
+      REJECTED: 'analytics.slice.vsvRequestRejected',
+      FULFILLED: 'analytics.slice.vsvRequestFulfilled',
+      DISMISSED: 'analytics.slice.vsvRequestDismissed',
+    },
+    vsv_kit_by_status: {
+      NEW: 'analytics.slice.vsvKitNew',
+      CONTACTED: 'analytics.slice.vsvKitContacted',
+      CONVERTED: 'analytics.slice.vsvKitConverted',
+      NOT_INTERESTED: 'analytics.slice.vsvKitNotInterested',
+    },
+  },
+  leaderboards: {
+    vsv_top_venues: {
+      title: 'analytics.leaderboard.vsvTopVenues',
+      hint: 'analytics.leaderboard.vsvTopVenuesHint',
+      name: 'analytics.leaderboard.vsvVenue',
+      empty: 'analytics.page.noData',
+    },
+  },
+  columns: {
+    vsv_food_orders: 'analytics.leaderboard.vsvFoodOrders',
+    vsv_food_sales: 'analytics.leaderboard.vsvFoodSales',
+    vsv_food_rating: 'analytics.leaderboard.vsvFoodRating',
+    vsv_rentals: 'analytics.leaderboard.vsvRentals',
+    vsv_rental_income: 'analytics.leaderboard.vsvRentalIncome',
+  },
+};

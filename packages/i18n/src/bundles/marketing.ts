@@ -1037,7 +1037,6 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
     // Marketing → Occasions: the festive looks every Duncit app wears — what
     // is live, the catalogue and its editor, and the dates that switch them on.
     occasions: {
-      title: 'Occasions',
       subtitle: 'Dress every Duncit app for the festival. Choose what is live, design looks, plan their dates, and set festive app icons and store looks.',
       openOnMweb: 'Open on mWeb',
       editLook: 'Edit look',
@@ -1179,7 +1178,6 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
         saved: 'Dates saved.',
       },
       editor: {
-        eyebrow: 'Occasions',
         newTitle: 'New look',
         editTitle: 'Edit look',
         untitled: 'Untitled look',

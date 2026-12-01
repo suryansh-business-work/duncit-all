@@ -950,6 +950,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       campaigns: 'Campaigns',
       // Marketing › Campaigns: one entry per channel, then how they run.
       campaignSettings: 'Campaign Settings',
+      websiteCampaigns: 'Website Campaigns',
       emailsCampaign: 'Emails Campaign',
       whatsappCampaign: 'WhatsApp Campaign',
       appCampaign: 'App Campaign',
@@ -1162,6 +1163,9 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       notifications: 'Notifications',
       // Marketing > Occasions — the festive looks every Duncit app wears.
       occasions: 'Occasions',
+      // Its two halves: the apps' festive looks, and what the four websites wear.
+      appOccasions: 'App Occasions',
+      websiteOccasions: 'Website Occasions',
       // Marketing's sidebar sections, grouped by what a marketer is doing.
       publishing: 'Publishing',
       // What is made before it is published — Reel Studio lives here.

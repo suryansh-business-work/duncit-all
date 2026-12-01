@@ -18,6 +18,7 @@ import {
   MARKETING_REPLY_OPTIONS_BUNDLE,
   MARKETING_ALERTS_BUNDLE,
   MARKETING_COMMENTS_BUNDLE,
+  MARKETING_WEBSITE_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   MARKETING_VIDEO_GENERATION_BUNDLE,
   TECH_BUNDLE,
@@ -56,6 +57,8 @@ mountPortal({
     ...flattenCatalogue(MARKETING_REPLY_OPTIONS_BUNDLE),
     ...flattenCatalogue(MARKETING_ALERTS_BUNDLE),
     ...flattenCatalogue(MARKETING_COMMENTS_BUNDLE),
+    // Website Campaigns and Website Occasions.
+    ...flattenCatalogue(MARKETING_WEBSITE_BUNDLE),
     // Contacts is the Analytics console's Contacts page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
     // Settings › Integrations edits this console's keys with the Tech console's

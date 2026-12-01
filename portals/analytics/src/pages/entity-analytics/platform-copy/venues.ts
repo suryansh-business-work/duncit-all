@@ -42,6 +42,7 @@ export const VENUES_COPY: PageCopy = {
     ven_request_outcomes: {
       APPROVED: 'analytics.slice.venOutcomeApproved',
       DECLINED: 'analytics.slice.venOutcomeDeclined',
+      HOST_DECLINED: 'analytics.slice.venOutcomeHostDeclined',
       EXPIRED: 'analytics.slice.venOutcomeExpired',
     },
     ven_upcoming_slots: {

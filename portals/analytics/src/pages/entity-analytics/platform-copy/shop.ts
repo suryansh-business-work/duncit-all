@@ -45,6 +45,9 @@ export const SHOP_COPY: PageCopy = {
       PICKED_UP: 'analytics.slice.shopPickedUp',
       CANCELLED: 'analytics.slice.shopCancelled',
       RTO: 'analytics.slice.shopRto',
+      RTO_DELIVERED: 'analytics.slice.shopRtoDelivered',
+      NDR: 'analytics.slice.shopNdr',
+      LOST: 'analytics.slice.shopLost',
       FAILED: 'analytics.slice.shopFailed',
     },
     shop_fulfilment_method: {

@@ -1,3 +1,15 @@
+import {
+  AI_PAGES,
+  BUSINESS_PAGES,
+  FINANCE_PAGES,
+  GROWTH_PAGES,
+  SALES_PAGES,
+  SECURITY_PAGES,
+  SUPPORT_PAGES,
+  TEAM_PAGES,
+  TECH_PAGES,
+  TESTING_PAGES,
+} from './page-sections';
 import type { AnalyticsEntity } from './queries';
 
 /** One Analytics dashboard: the route, what it reports on, its heading copy and where its layout is saved. */
@@ -152,13 +164,6 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     dashboardId: 'analytics.venues',
   },
   {
-    path: '/revenue',
-    entity: 'REVENUE',
-    title: 'analytics.page.revenue.title',
-    subtitle: 'analytics.page.revenue.subtitle',
-    dashboardId: 'analytics.revenue',
-  },
-  {
     path: '/rewards',
     entity: 'REWARDS',
     title: 'analytics.page.rewards.title',
@@ -179,6 +184,16 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     subtitle: 'analytics.page.petStore.subtitle',
     dashboardId: 'analytics.petStore',
   },
+  ...BUSINESS_PAGES,
+  ...SALES_PAGES,
+  {
+    path: '/revenue',
+    entity: 'REVENUE',
+    title: 'analytics.page.revenue.title',
+    subtitle: 'analytics.page.revenue.subtitle',
+    dashboardId: 'analytics.revenue',
+  },
+  ...FINANCE_PAGES,
   PRODUCT_PAGE,
   {
     path: '/growth/funnel',
@@ -197,6 +212,7 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
   CONTACTS_PAGE,
   COMMUNICATIONS_PAGE,
   EMAIL_VALIDATIONS_PAGE,
+  ...GROWTH_PAGES,
   {
     path: '/support/desk',
     entity: 'SUPPORT',
@@ -211,6 +227,16 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     subtitle: 'analytics.page.legal.subtitle',
     dashboardId: 'analytics.legal',
   },
+  ...SUPPORT_PAGES,
+  ...TEAM_PAGES,
+  {
+    path: '/tech/ai-usage',
+    entity: 'AI_USAGE',
+    title: 'analytics.page.aiUsage.title',
+    subtitle: 'analytics.page.aiUsage.subtitle',
+    dashboardId: 'analytics.aiUsage',
+  },
+  ...AI_PAGES,
   {
     path: '/tech/database',
     entity: 'DATABASE',
@@ -241,13 +267,6 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     dashboardId: 'analytics.server',
   },
   {
-    path: '/tech/ai-usage',
-    entity: 'AI_USAGE',
-    title: 'analytics.page.aiUsage.title',
-    subtitle: 'analytics.page.aiUsage.subtitle',
-    dashboardId: 'analytics.aiUsage',
-  },
-  {
     path: '/tech/app-releases',
     entity: 'APP_RELEASES',
     title: 'analytics.page.appReleases.title',
@@ -255,6 +274,7 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     dashboardId: 'analytics.appReleases',
   },
   LOGS_PAGE,
+  ...TECH_PAGES,
   {
     path: '/costing/whatsapp',
     entity: 'WHATSAPP_COSTS',
@@ -270,6 +290,7 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     dashboardId: 'analytics.openaiCosts',
   },
   SONARQUBE_PAGE,
+  ...SECURITY_PAGES,
   {
     path: '/testing/unit-coverage',
     entity: 'TEST_COVERAGE',
@@ -291,4 +312,5 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
     subtitle: 'analytics.page.e2e.subtitle',
     dashboardId: 'analytics.e2e',
   },
+  ...TESTING_PAGES,
 ];

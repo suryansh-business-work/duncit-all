@@ -46,6 +46,7 @@ export const SUPPORT_COPY: PageCopy = {
       APP: 'analytics.slice.supApp',
       WEBSITE: 'analytics.slice.supWebsite',
       EMAIL: 'analytics.slice.supEmail',
+      STORE: 'analytics.slice.supStore',
     },
     sup_by_priority: {
       HIGH: 'analytics.slice.supHigh',

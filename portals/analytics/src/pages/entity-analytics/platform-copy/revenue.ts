@@ -45,11 +45,14 @@ export const REVENUE_COPY: PageCopy = {
     fin_by_purpose: {
       POD: 'analytics.slice.finPod',
       PRODUCT: 'analytics.slice.finProduct',
+      PET_STORE: 'analytics.slice.finPetStore',
       GIFT_CARD: 'analytics.slice.finGiftCard',
       OTHER: 'analytics.slice.finOther',
     },
     fin_payout_split: {
       DUNCIT: 'analytics.slice.finDuncit',
+      GOVT_GST: 'analytics.slice.finGovtGst',
+      VENUE_RENTAL: 'analytics.slice.finVenueRental',
       HOST_PAYMENT: 'analytics.slice.finHostPayment',
       VENUE_BILLING: 'analytics.slice.finVenueBilling',
       CLUB_ADMIN: 'analytics.slice.finClubAdmin',

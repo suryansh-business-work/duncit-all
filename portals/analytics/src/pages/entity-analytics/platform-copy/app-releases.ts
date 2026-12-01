@@ -9,6 +9,8 @@ export const APP_RELEASES_COPY: PageCopy = {
     app_build_success_rate: { title: 'analytics.kpi.appBuildSuccessRate', hint: 'analytics.kpi.appBuildSuccessRateHint' },
     app_failed_builds: { title: 'analytics.kpi.appFailedBuilds', hint: 'analytics.kpi.appFailedBuildsHint' },
     app_avg_build_time: { title: 'analytics.kpi.appAvgBuildTime', hint: 'analytics.kpi.appAvgBuildTimeHint' },
+    app_crm_builds: { title: 'analytics.kpi.appCrmBuilds', hint: 'analytics.kpi.appCrmBuildsHint' },
+    app_apple_releases: { title: 'analytics.kpi.appAppleReleases', hint: 'analytics.kpi.appAppleReleasesHint' },
     app_versions_built: { title: 'analytics.kpi.appVersionsBuilt', hint: 'analytics.kpi.appVersionsBuiltHint' },
     app_store_releases: { title: 'analytics.kpi.appStoreReleases', hint: 'analytics.kpi.appStoreReleasesHint' },
     app_production_releases: {
@@ -35,6 +37,7 @@ export const APP_RELEASES_COPY: PageCopy = {
   },
   breakdowns: {
     app_builds_by_platform: 'analytics.breakdown.appBuildsByPlatform',
+    app_builds_by_app: 'analytics.breakdown.appBuildsByApp',
     app_builds_by_status: 'analytics.breakdown.appBuildsByStatus',
     app_builds_by_trigger: 'analytics.breakdown.appBuildsByTrigger',
     app_builds_by_env: 'analytics.breakdown.appBuildsByEnv',
@@ -45,6 +48,10 @@ export const APP_RELEASES_COPY: PageCopy = {
     app_builds_by_platform: {
       ANDROID: 'analytics.slice.appAndroid',
       IOS: 'analytics.slice.appIos',
+    },
+    app_builds_by_app: {
+      DUNCIT: 'analytics.slice.appDuncit',
+      CRM: 'analytics.slice.appDuncitCrm',
     },
     app_builds_by_status: {
       SUCCESS: 'analytics.slice.appBuildSucceeded',
@@ -61,7 +68,10 @@ export const APP_RELEASES_COPY: PageCopy = {
     },
     app_releases_by_track: {
       INTERNAL: 'analytics.slice.appTrackInternal',
+      CLOSED: 'analytics.slice.appTrackClosed',
       PRODUCTION: 'analytics.slice.appTrackProduction',
+      TESTFLIGHT: 'analytics.slice.appTrackTestflight',
+      APP_STORE: 'analytics.slice.appTrackAppStore',
     },
   },
   leaderboards: {

@@ -38,10 +38,34 @@ export const appConfig = {
         { label: 'Club Admins', labelKey: 'shell.nav.clubAdmins', to: '/club-admins', icon: 'verified-user' },
         { label: 'Hosts', labelKey: 'shell.nav.hosts', to: '/hosts', icon: 'host-request' },
         { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'location' },
-        { label: 'Revenue & Finance', labelKey: 'shell.nav.revenueFinance', to: '/revenue', icon: 'revenue' },
         { label: 'Coins & Rewards', labelKey: 'shell.nav.coinsRewards', to: '/rewards', icon: 'wallet' },
         { label: 'Pod Shop', labelKey: 'shell.nav.shop', to: '/shop', icon: 'storefront' },
         { label: 'Pet Store', labelKey: 'shell.nav.petStore', to: '/pet-store', icon: 'storefront' },
+        { label: 'Venue Services', labelKey: 'analytics.nav.venueServices', to: '/venue-services', icon: 'handshake' },
+        { label: 'Offers & Gift Cards', labelKey: 'analytics.nav.incentives', to: '/incentives', icon: 'percent' },
+        { label: 'Challenges', labelKey: 'analytics.nav.challenges', to: '/challenges', icon: 'challenge' },
+        { label: 'Gig Jobs', labelKey: 'analytics.nav.gigJobs', to: '/gig-jobs', icon: 'work' },
+        { label: 'Ads', labelKey: 'analytics.nav.ads', to: '/advertising', icon: 'campaign' },
+      ],
+    },
+    {
+      // How partners are found in the CRM, contacted, and brought on board.
+      label: 'Sales', labelKey: 'analytics.nav.sales',
+      icon: 'sales',
+      children: [
+        { label: 'CRM Leads', labelKey: 'analytics.nav.crmLeads', to: '/sales/leads', icon: 'sales' },
+        { label: 'Calls & Outreach', labelKey: 'analytics.nav.crmOutreach', to: '/sales/outreach', icon: 'phone' },
+        { label: 'Onboarding', labelKey: 'analytics.nav.onboarding', to: '/sales/onboarding', icon: 'host-request' },
+      ],
+    },
+    {
+      label: 'Finance', labelKey: 'shell.nav.finance',
+      icon: 'payments',
+      children: [
+        { label: 'Revenue & Finance', labelKey: 'shell.nav.revenueFinance', to: '/revenue', icon: 'revenue' },
+        { label: 'Payouts', labelKey: 'analytics.nav.payouts', to: '/finance/payouts', icon: 'payments' },
+        { label: 'Expenses', labelKey: 'analytics.nav.expenses', to: '/finance/expenses', icon: 'receipt' },
+        { label: 'Payment Health', labelKey: 'analytics.nav.paymentHealth', to: '/finance/payment-health', icon: 'shield' },
       ],
     },
     {
@@ -86,6 +110,10 @@ export const appConfig = {
         { label: 'Contacts', labelKey: 'shell.nav.contacts', to: '/growth/contacts', icon: 'contacts' },
         { label: 'Communications', labelKey: 'shell.nav.communications', to: '/growth/communications', icon: 'campaign' },
         { label: 'Email Validations', labelKey: 'shell.nav.emailValidations', to: '/growth/email-validations', icon: 'markEmailRead' },
+        { label: 'Campaigns', labelKey: 'analytics.nav.campaigns', to: '/growth/campaigns', icon: 'campaign' },
+        { label: 'Social Media', labelKey: 'analytics.nav.social', to: '/growth/social', icon: 'forum' },
+        { label: 'Content Studio', labelKey: 'analytics.nav.contentStudio', to: '/growth/content-studio', icon: 'movie' },
+        { label: 'Website Forms', labelKey: 'analytics.nav.websiteForms', to: '/growth/website-forms', icon: 'contactMail' },
       ],
     },
     {
@@ -94,6 +122,28 @@ export const appConfig = {
       children: [
         { label: 'Support Desk', labelKey: 'shell.nav.supportDesk', to: '/support/desk', icon: 'ticket' },
         { label: 'Legal', labelKey: 'shell.nav.legal', to: '/support/legal', icon: 'document' },
+        { label: 'Learnings', labelKey: 'analytics.nav.learnings', to: '/support/learnings', icon: 'menuBook' },
+        { label: 'Trust & Safety', labelKey: 'analytics.nav.trustSafety', to: '/support/trust-safety', icon: 'shield' },
+      ],
+    },
+    {
+      label: 'Team', labelKey: 'analytics.nav.team',
+      icon: 'groups',
+      children: [
+        { label: 'People', labelKey: 'analytics.nav.hr', to: '/team/hr', icon: 'people' },
+        { label: 'Employee Targets', labelKey: 'analytics.nav.staffTargets', to: '/team/targets', icon: 'flag' },
+      ],
+    },
+    {
+      label: 'AI', labelKey: 'shell.nav.ai',
+      icon: 'ai',
+      children: [
+        { label: 'AI Usage', labelKey: 'shell.nav.aiUsage', to: '/tech/ai-usage', icon: 'ai' },
+        { label: 'Usage Limits', labelKey: 'analytics.nav.aiLimits', to: '/ai/limits', icon: 'speed' },
+        { label: 'Ask Duncit', labelKey: 'analytics.nav.askDuncit', to: '/ai/ask-duncit', icon: 'chat' },
+        { label: 'MCP', labelKey: 'analytics.nav.mcpUsage', to: '/ai/mcp', icon: 'hub' },
+        { label: 'Duncit Intel', labelKey: 'analytics.nav.intel', to: '/ai/intel', icon: 'storage' },
+        { label: 'Speech Intelligence', labelKey: 'analytics.nav.speech', to: '/ai/speech', icon: 'hearing' },
       ],
     },
     {
@@ -104,9 +154,10 @@ export const appConfig = {
         { label: 'Environment Variables', labelKey: 'shell.nav.environmentVariables', to: '/tech/env-keys', icon: 'settings' },
         { label: 'API Performance', labelKey: 'shell.nav.apiPerformance', to: '/tech/api', icon: 'hub' },
         { label: 'Server', labelKey: 'shell.nav.server', to: '/tech/server', icon: 'dns' },
-        { label: 'AI Usage', labelKey: 'shell.nav.aiUsage', to: '/tech/ai-usage', icon: 'ai' },
         { label: 'App Releases', labelKey: 'shell.nav.appReleases', to: '/tech/app-releases', icon: 'android' },
         { label: 'Logs', labelKey: 'shell.nav.logs', to: '/tech/logs', icon: 'article' },
+        { label: 'Uploads', labelKey: 'analytics.nav.uploads', to: '/tech/uploads', icon: 'upload' },
+        { label: 'Background Jobs', labelKey: 'analytics.nav.backgroundJobs', to: '/tech/background-jobs', icon: 'backup' },
       ],
     },
     {
@@ -122,6 +173,7 @@ export const appConfig = {
       icon: 'shield',
       children: [
         { label: 'SonarQube', labelKey: 'shell.nav.sonarqube', to: '/security/sonarqube', icon: 'policy' },
+        { label: 'Sign-in Security', labelKey: 'analytics.nav.signInSecurity', to: '/security/sign-in', icon: 'lock' },
       ],
     },
     {
@@ -131,6 +183,8 @@ export const appConfig = {
         { label: 'Unit Test Coverage', labelKey: 'shell.nav.unitTestCoverage', to: '/testing/unit-coverage', icon: 'percent' },
         { label: 'Stress Testing', labelKey: 'shell.nav.stressTesting', to: '/testing/stress', icon: 'speed' },
         { label: 'E2E Tests', labelKey: 'shell.nav.e2eTests', to: '/testing/e2e', icon: 'bug' },
+        { label: 'Unit Test Runs', labelKey: 'analytics.nav.unitTests', to: '/testing/unit-runs', icon: 'rule' },
+        { label: 'Manual Testing', labelKey: 'analytics.nav.manualTests', to: '/testing/manual', icon: 'tools' },
       ],
     },
     {

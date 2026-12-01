@@ -34,6 +34,11 @@ describe('sliceLabel', () => {
     expect(sliceLabel('user_language', slice('hi-IN'), context())).toBe('Hindi (India)');
   });
 
+  it('names the language a recording was spoken in the same way', () => {
+    expect(sliceLabel('spc_by_language', slice('hi'), context())).toBe('Hindi');
+    expect(sliceLabel('spc_by_language', slice('none'), context())).toBe(COPY[NONE_KEY]);
+  });
+
   it('keeps the stored code when it is not a language tag at all', () => {
     expect(sliceLabel('user_language', slice('x'), context())).toBe('x');
   });

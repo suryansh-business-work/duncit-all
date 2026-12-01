@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Typography } from '@mui/material';
 import { formatDay, useTranslation } from '@duncit/app-settings';
 import BarBreakdownChart from '../../social-accounts-page/analytics/BarBreakdownChart';
@@ -21,7 +22,7 @@ function NothingYet() {
 }
 
 /** The business's charts: the scores over time and by dimension, the audiences, and where competitors are read from. */
-export default function DashboardCharts({ dashboard }: Readonly<{ dashboard: Dashboard }>) {
+function DashboardCharts({ dashboard }: Readonly<{ dashboard: Dashboard }>) {
   const { t } = useTranslation();
   const { score_trend: scores, audience_trend: audience, dimensions, source_kinds: kinds } = dashboard;
   const own = t('marketing.competitors.duncit');
@@ -107,3 +108,6 @@ export default function DashboardCharts({ dashboard }: Readonly<{ dashboard: Das
     </CardGrid>
   );
 }
+
+/** Drawn again only for new figures: five charts are too much to redraw each time something else on the page changes. */
+export default memo(DashboardCharts);

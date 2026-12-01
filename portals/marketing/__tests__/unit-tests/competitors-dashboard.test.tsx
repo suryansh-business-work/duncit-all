@@ -94,6 +94,15 @@ describe('the figures', () => {
     ]);
   });
 
+  it('keeps the last figures on screen while another window is read', async () => {
+    open([businessesMock(), dashboardMock(undefined, { times: 1 }), dashboardMock(undefined, { failWith: 'The server is busy' })], '/competitors?business=b2');
+    await kpi('own');
+    fireEvent.click(screen.getByRole('button', { name: '7 days' }));
+    expect(screen.queryByTestId('dashboard-loading')).not.toBeInTheDocument();
+    await kpi('own');
+    expect(await screen.findByText('The server is busy')).toBeInTheDocument();
+  });
+
   it('asks for nothing until there is a business', async () => {
     const asked: Asked = [];
     open([businessesMock([]), dashboardMock(undefined, { asked })]);

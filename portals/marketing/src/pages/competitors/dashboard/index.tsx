@@ -11,7 +11,7 @@ import { parseApiError } from '@duncit/utils';
 import CompetitorsLayout from '../CompetitorsLayout';
 import { COMPETITOR_BUSINESSES, COMPETITOR_DASHBOARD, SYNC_COMPETITOR_BUSINESS } from '../queries';
 import { useAction } from '../useAction';
-import { useBusinesses } from '../useBusinesses';
+import { useBusinesses, type BusinessesState } from '../useBusinesses';
 import { usePolling } from '../usePolling';
 import type { Dashboard } from '../types';
 import DashboardBody from './DashboardBody';
@@ -51,21 +51,26 @@ function WindowPicker({ days, onChange }: Readonly<WindowPickerProps>) {
   );
 }
 
-/** Marketing › Competitors › Dashboard: where Duncit stands in one business, and in each of them. */
-export default function CompetitorsDashboardPage() {
+interface Props {
+  state: BusinessesState;
+  days: Window;
+  setDays: (days: Window) => void;
+}
+
+/** One business's dashboard. While another window is read its last figures stay on screen, instead of the whole page going away. */
+function BusinessDashboard({ state, days, setDays }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
-  const state = useBusinesses();
-  const [days, setDays] = useState<Window>(30);
   const { busy, run } = useAction();
   const businessId = state.business?.id;
-  const { data, error, startPolling, stopPolling } = useQuery<{ competitorDashboard: Dashboard }>(COMPETITOR_DASHBOARD, {
+  const { data, previousData, error, startPolling, stopPolling } = useQuery<{ competitorDashboard: Dashboard }>(COMPETITOR_DASHBOARD, {
     variables: { business_id: businessId, days },
     skip: !businessId,
     fetchPolicy: 'cache-and-network',
   });
   const [sync] = useMutation(SYNC_COMPETITOR_BUSINESS, { variables: { business_id: businessId }, refetchQueries: [COMPETITOR_BUSINESSES] });
-  const dashboard = data?.competitorDashboard;
+  // While another window is read, this business's last figures stay on screen instead of the whole page going away.
+  const dashboard = (data ?? previousData)?.competitorDashboard;
   const syncing = state.business?.syncing === true;
   usePolling(syncing, startPolling, stopPolling);
 
@@ -100,4 +105,12 @@ export default function CompetitorsDashboardPage() {
       )}
     </CompetitorsLayout>
   );
+}
+
+/** Marketing › Competitors › Dashboard: where Duncit stands in one business, and in each of them. */
+export default function CompetitorsDashboardPage() {
+  const state = useBusinesses();
+  const [days, setDays] = useState<Window>(30);
+  // Keyed by the business, so one's figures are never shown as another's.
+  return <BusinessDashboard key={state.business?.id ?? ''} state={state} days={days} setDays={setDays} />;
 }

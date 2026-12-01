@@ -19,6 +19,7 @@ import { TabSearchDefaultProvider } from '@duncit/tabs';
 import { NotifyHost } from './components/notify';
 import PodFeedbackPrompt from './components/pod-feedback';
 import AppPopupDialog from './components/app-popup';
+import AiLimitHost from './components/AiLimitHost';
 import DeletionNoticeDialog from './components/DeletionNoticeDialog';
 import ChatNewAlerts from './components/chat-state/ChatNewAlerts';
 import AppRoutes from './app/AppRoutes';
@@ -185,6 +186,7 @@ export default function App() {
       {isAuthed && <AppPopupDialog />}
       {isAuthed && <DeletionNoticeDialog />}
       {isAuthed && <ChatNewAlerts />}
+      {isAuthed && <AiLimitHost />}
       <OpenInAppBanner />
       <ConsentHost isAuthed={isAuthed} />
       <BrandFontLoader />

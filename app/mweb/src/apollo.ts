@@ -11,6 +11,7 @@ import {
 } from '@duncit/user-core';
 import { CONSENT_HEADER, consentHeaderValue, readWebConsent } from '@duncit/utils';
 import { urlConfigs } from './config/url-configs';
+import { aiLimitLink } from './utils/aiLimitLink';
 import { ABORT_ERROR_NAME, apolloErrorLink } from './utils/apolloErrorLink';
 import { fetchWithTimeout } from './utils/fetchWithTimeout';
 
@@ -80,7 +81,7 @@ const retryLink = new RetryLink({
 });
 
 export const apolloClient = new ApolloClient({
-  link: from([apolloErrorLink, retryLink, authLink, httpLink]),
+  link: from([apolloErrorLink, aiLimitLink, retryLink, authLink, httpLink]),
   cache: new InMemoryCache({
     typePolicies: {
       // The API identifies users by `user_id` (not `id`/`_id`), so Apollo can't

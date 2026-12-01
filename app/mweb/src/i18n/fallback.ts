@@ -7,6 +7,7 @@ import {
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
+  AI_LIMITS_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
@@ -60,6 +61,8 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...POD_TIMELINE_BUNDLE,
   ...GRIEVANCE_BUNDLE,
   ...HEALTH_APPEAL_BUNDLE,
+  // aiLimits.*: the AI usage page and the "limit reached" dialog, as the app shows them.
+  ...AI_LIMITS_BUNDLE,
   ...ASK_DUNCIT_BUNDLE,
   ...MAIL_PREFERENCE_BUNDLE,
   ...POD_PRODUCT_BUNDLE,

@@ -1,4 +1,5 @@
 import {
+  AI_USAGE_PATH,
   GIG_JOBS_PATH,
   MY_FOOD_ORDERS_PATH,
   MY_RENTED_ITEMS_PATH,
@@ -105,6 +106,7 @@ export const MENU_DESTINATIONS: Readonly<Record<ProfileMenuKey, Destination>> = 
   tour: { to: '/tour-guide', icon: 'tour' },
   plans: { to: '/pod-plans', icon: 'plans' },
   'ask-duncit': { to: '/ask-duncit', icon: 'assistant' },
+  'ai-usage': { to: AI_USAGE_PATH, icon: 'assistant' },
 };
 
 /** The rounded tile on each section card. */

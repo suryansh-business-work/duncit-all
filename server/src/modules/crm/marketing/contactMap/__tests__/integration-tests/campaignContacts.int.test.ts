@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import { MailPreferenceModel } from '@modules/content/mailPreference/mailPreference.model';
 import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { audienceListService } from '../../../audienceList.service';
+import { audiencePeople } from '../../../campaigns/campaignAudiencePeople';
 import { checkAudience } from '../../../campaigns/campaignCheck';
 import { exclusionOf, type CampaignPerson } from '../../../campaigns/campaignPeople';
 import { recipientsTable } from '../../../campaigns/campaignService';
@@ -92,6 +93,10 @@ describe('an email campaign to people who only have a number', () => {
     await account({ phone: PHONE, name: 'Asha' });
     await venueLead('Clay Studio', { contacts: [contact({ mobile_number: PHONE, email: 'clay@x.com' })] });
     const list = await audienceListService.create({ name: 'Everyone', owner: 'Asha', filters: [] });
+    // Before it is sent, person by person, and after.
+    const before = async (hide: boolean) => (await audiencePeople({ channel: 'EMAIL', audience: toList(list.id) }, 'REACHED', null, hide)).rows.map(({ address }) => address);
+    expect(await before(true)).toEqual(['c***@x.com']);
+    expect(await before(false)).toEqual(['clay@x.com']);
     const { campaign_id } = await sendEmail(list.id);
     const shown = async (hide: boolean) => (await recipientsTable('EMAIL', campaign_id, 'ALL', null, hide)).rows[0];
     expect(await shown(true)).toMatchObject({ person_type: 'USER', address: 'c***@x.com', found_via: 'NUMBER', found_source: 'VENUE_LEAD' });

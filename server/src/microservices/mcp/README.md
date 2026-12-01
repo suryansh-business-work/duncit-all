@@ -543,6 +543,23 @@ The `run_campaign`, `campaign_report` and `what_somebody_was_sent` prompts walk 
 `recordAppCampaignEvent` (a member's own app reporting an open or a click) and
 `campaignRecipientsCsv` are kept out of MCP on purpose (`catalog/denylist.ts`).
 
+### App Web Simulator (`/simulator/mcp`, and `tech`; derived from GraphQL)
+
+Real browsers on real Duncit applications. Category `simulator`; its tool names drop the repeated word (`naming.ts` SELF_NAMED). `SIMULATOR_USER` opens `/simulator/mcp` alone: the Tech connector asks for `TECH_MANAGER` itself (`roles` in `endpoints.ts`).
+
+| Work | Tools |
+|---|---|
+| Find | `simulator_my_access`, `simulator_applications`, `simulator_environments`, `simulator_devices`, `simulator_accounts` |
+| Session | `simulator_create_session`, `simulator_authenticate_session`, `simulator_human_takeover`, `simulator_resume_automation`, `simulator_close_session` |
+| Look and act | `simulator_snapshot`, `simulator_screenshot` (curated, an image), `simulator_run_steps` (navigate, click, fill, select, press, scroll, swipe, wait, rotate, upload, assert; up to 40 steps a call) |
+| Scenarios | `simulator_validate_scenario`, `simulator_create_scenario`, `simulator_execute_scenario`, `simulator_execution`, `simulator_cancel_execution` |
+| Record | `simulator_start_recording`, `_pause_recording`, `_resume_recording`, `_add_recording_marker`, `_stop_recording`, `simulator_recording` |
+| Video | `simulator_create_video_project`, `simulator_update_timeline`, `simulator_auto_edit_video`, `simulator_generate_video_script`, `simulator_generate_narration`, `simulator_translate_subtitles`, `simulator_video_estimate`, `simulator_render_video`, `simulator_render` |
+| Publish | `simulator_create_publication`, `simulator_publish_readiness`, `simulator_submit_publication`, `simulator_publish_video` (only after a person approved it) |
+| Audit | `simulator_logs_table`, `simulator_session_timeline`, `simulator_verify_logs` |
+
+Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code, and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
+
 ### Social post pictures (`tools/marketing/`)
 
 The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`

@@ -21,6 +21,7 @@ import { AI_LIMITS_RULE, MY_AI_USAGE_RULE } from './ai-limits';
 import { CAMPAIGNS_RULE, LEAD_CAMPAIGNS_RULE, USER_CAMPAIGNS_RULE } from './campaign-rules';
 import { COMPETITORS_RULE } from './competitor-rules';
 import { findPrompt, MCP_PROMPTS } from './prompts';
+import { SIMULATOR_RULE } from './simulator-rules';
 
 /**
  * One MCP server per HTTP request, built by the official SDK's
@@ -165,6 +166,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: USER_CAMPAIGNS_RULE, endpoints: [GATEWAY_ENDPOINT, 'admin'] },
   { rule: LEAD_CAMPAIGNS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: MOBILE_APPS_RULE, endpoints: [GATEWAY_ENDPOINT, 'tech'] },
+  { rule: SIMULATOR_RULE, endpoints: [GATEWAY_ENDPOINT, 'tech', 'simulator'] },
   { rule: UPLOADS_RULE, endpoints: [GATEWAY_ENDPOINT, ...UPLOADS_ENDPOINTS] },
   { rule: COMMISSION_OFFERS_RULE, endpoints: [GATEWAY_ENDPOINT, 'loyalty'] },
   { rule: HOST_OFFERS_RULE, endpoints: [GATEWAY_ENDPOINT, ...HOSTING_ENDPOINTS] },

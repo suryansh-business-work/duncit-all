@@ -143,6 +143,10 @@ const CONFIRM_FIELDS = new Set([
   // A shell command in the API container, and a container going down.
   'techExec',
   'techRestartContainer',
+  // A video reaching members, paid speech, and a live application.
+  'publishSimulatorVideo',
+  'unpublishSimulatorVideo',
+  'generateSimulatorNarration',
   // One call that reaches many people at once, or the public as the brand. A
   // campaign that is saved can start in the same call, and resuming or trying one
   // again writes to people too; pausing one is always safe.
@@ -321,6 +325,11 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  // App Web Simulator: these act on a real application in a real browser.
+  'createSimulatorSession',
+  'authenticateSimulatorSession',
+  'runSimulatorSteps',
+  'executeSimulatorScenario',
   'setCommissionOfferStatus',
   'addCommissionOfferMembers',
   'resendCommissionOfferMessages',

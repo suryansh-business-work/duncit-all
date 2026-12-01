@@ -100,6 +100,16 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['prepareReelExportUpload', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
   ['completeReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
   ['failReelExport', 'reported by the Reel Studio tab that renders the export; agents use requestReelExport'],
+  // App Web Simulator. The picture is sent by simulator_screenshot as an image;
+  // approving what an AI asked for, and saying a recording shows nothing private,
+  // are a person's decisions.
+  ['simulatorScreenshot', 'simulator_screenshot sends the picture itself'],
+  ['reviewSimulatorPublication', 'approving a video is a human decision'],
+  ['reviewSimulatorRecording', 'a privacy review is a human decision'],
+  ['saveSimulatorAccess', 'who may do what is decided by a person'],
+  ['removeSimulatorAccess', 'who may do what is decided by a person'],
+  ['setSimulatorEmergencyStop', 'the emergency stop is a person’s switch'],
+  ['simulatorLogsCsv', 'a whole log file is a download'],
   // Signed Meta CDN links an AI client cannot open. The media tools read this
   // and send the pictures themselves (marketing_get_social_post_media, _batch,
   // marketing_get_social_video_frames).

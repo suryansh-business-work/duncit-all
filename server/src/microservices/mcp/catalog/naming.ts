@@ -22,8 +22,19 @@ export const snakeCase = (identifier: string): string => wordsOf(identifier).joi
 /** The category key as a tool-name prefix: `partner-brand` → `partner_brand`. */
 export const categoryPrefix = (category: string): string => category.replace(/-/g, '_');
 
-export const toolNameFor = (category: string, fieldName: string): string =>
-  `${categoryPrefix(category)}_${snakeCase(fieldName)}`;
+/**
+ * Categories whose fields already carry the category's own word, which the
+ * prefix would only repeat: `startSimulatorRecording` is
+ * `simulator_start_recording`, not `simulator_start_simulator_recording`.
+ * Only for a category that is new: a tool's name never changes once a client knows it.
+ */
+const SELF_NAMED: ReadonlySet<string> = new Set(['simulator']);
+
+export function toolNameFor(category: string, fieldName: string): string {
+  const words = wordsOf(fieldName);
+  const own = SELF_NAMED.has(category) ? words.filter((word) => word !== category) : words;
+  return `${categoryPrefix(category)}_${own.join('_')}`;
+}
 
 /** "createPod" → "Create pod". */
 export function titleOf(identifier: string): string {

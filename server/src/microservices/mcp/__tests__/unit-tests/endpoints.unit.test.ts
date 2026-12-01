@@ -79,7 +79,7 @@ describe('accessibleEndpoints', () => {
 
   it('opens the Uploads connector for an uploads manager, and for a tech manager beside Tech', () => {
     expect(keysFor(['UPLOADS_MANAGER'])).toEqual(['app', 'partners', 'uploads', 'lite']);
-    expect(keysFor(['TECH_MANAGER'])).toEqual(['app', 'partners', 'tech', 'uploads', 'lite']);
+    expect(keysFor(['TECH_MANAGER'])).toEqual(['app', 'partners', 'tech', 'simulator', 'uploads', 'lite']);
   });
 
   it('opens the Intel connector for Intel users, without the AI console’s tools', () => {

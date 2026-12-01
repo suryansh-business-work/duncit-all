@@ -512,6 +512,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:accountDeletionRequest',
       'QUERY:accountDeletionRequestsTable',
       'QUERY:accountDeletionSettings',
+      // App Web Simulator › Access Management and the vault: who to give access to.
+      'QUERY:coworkers',
+      'QUERY:publicRoles',
       'QUERY:openAiModelCatalog',
       'QUERY:openAiModelOptions',
       'QUERY:openAiModelsTable',

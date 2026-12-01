@@ -4,6 +4,7 @@ import { AI_LIMIT_PROMPTS } from './ai-limits';
 import { CAMPAIGN_PROMPTS } from './campaign-prompts';
 import { COMPETITOR_PROMPTS } from './competitor-rules';
 import { DATA_RULE, lines, promptValue, type McpPrompt } from './prompt-kit';
+import { SIMULATOR_PROMPTS } from './simulator-rules';
 
 /**
  * Ready-made instructions (MCP prompts) — the "commands" a person picks in
@@ -611,6 +612,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
   ...CAMPAIGN_PROMPTS,
   ...COMPETITOR_PROMPTS,
   ...AI_LIMIT_PROMPTS,
+  ...SIMULATOR_PROMPTS,
   {
     name: 'find_tool',
     title: 'Find the right tool',

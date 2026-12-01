@@ -50,6 +50,12 @@ export const MCP_CATEGORIES = [
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
   { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
+  {
+    key: 'simulator',
+    label: 'App Web Simulator',
+    description:
+      'Real browsers on real Duncit applications: open an application on an emulated device, sign in with a saved account by its id, run and check steps, run scenarios, record, edit and render videos, and prepare them for Support Learnings or Marketing.',
+  },
   { key: 'tests', label: 'Testing & quality', description: 'The confidence dashboard, unit, E2E, stress and regression runs, E2E flows and the manual test board.' },
   { key: 'ads', label: 'Ads', description: 'Ad requests and campaigns.' },
   { key: 'chat', label: 'Chat', description: 'Pod chats and staff chat.' },
@@ -380,6 +386,11 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   techTypeDefs: 'tech',
   whisperTypeDefs: 'tech',
+  simulatorTypeDefs: 'simulator',
+  simulatorStudioTypeDefs: 'simulator',
+  simulatorAccountTypeDefs: 'simulator',
+  // The account vault's writes take a password: a person makes them in the Tech console.
+  simulatorVaultTypeDefs: null,
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',

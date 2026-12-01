@@ -27,6 +27,7 @@ import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, p
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
 import { mobileReleaseReadinessTool } from './tech/mobile-release.tool';
+import { simulatorScreenshotTool } from './simulator/screenshot.tool';
 import { uploadFileTool } from './uploads/upload-file.tool';
 import type { CuratedTool } from './tool.types';
 
@@ -72,6 +73,8 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialVideoFramesTool,
   // Tech › Mobile Applications: what can be released now, and what stops the rest (read-only).
   mobileReleaseReadinessTool,
+  // Tech › App Web Simulator: what an open session shows, as a picture.
+  simulatorScreenshotTool,
   // Uploads: one file from this chat, a link or base64, into the store the person chose.
   uploadFileTool,
 ];

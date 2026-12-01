@@ -2582,6 +2582,7 @@ export {
   prependOlder,
   isNearBottom,
   visibleToolCalls,
+  repeatKeys,
   runningToolTitle,
   streamingIdOf,
   STALE_ANSWER_MS,
@@ -2704,18 +2705,22 @@ export {
 } from './solutions';
 // CRM dashboard numbers (CRM portal Dashboard + Duncit CRM app).
 export {
+  CRM_DASHBOARD_ID,
+  CRM_DASHBOARD_LAYOUT,
   CRM_DASHBOARD_RANGES,
   crmAggregatePriorities,
   crmAggregateServices,
   crmAggregateStages,
   crmAggregateSuperCategories,
   crmAggregateTotals,
+  crmDashboardDefaults,
   crmIsInWindow,
   crmLeadsInWindow,
   crmRangeToWindow,
   crmServiceLabel,
   type CrmDashboardLead,
   type CrmDashboardRange,
+  type CrmDashboardWidgetId,
   type CrmDateWindow,
   type CrmServiceCount,
   type CrmStageCount,
@@ -2726,6 +2731,7 @@ export {
   crmFormatScore,
   crmIsEmptyAnalytics,
   crmIsoWeekMonday,
+  crmRoundPercent,
   crmShareOf,
   crmSumCounts,
   type CrmCountRow,
@@ -2748,7 +2754,10 @@ export {
 } from './crm-lead-move';
 // CRM call line: statuses, transcript and clock (CRM portal call window + Duncit CRM app).
 export {
+  CRM_AI_CALL_VOICES,
   CRM_CALL_STATUSES,
+  crmAiCallVoiceLabel,
+  crmCallNumber,
   crmCallStatusView,
   crmCanStartCall,
   crmElapsedSeconds,
@@ -2757,6 +2766,7 @@ export {
   crmIsTerminalCallStatus,
   crmMergeSegment,
   crmToCallStatus,
+  type CrmAiCallVoice,
   type CrmCallStatus,
   type CrmCallStatusView,
 } from './crm-call';
@@ -2828,6 +2838,30 @@ export {
   type CrmDynamicFieldLike,
   type CrmDynamicValueWords,
 } from './crm-lead-detail';
+// CRM lead forms: value cleaning, the services picker and the error summary (CRM portal lead forms + Duncit CRM app lead editor).
+export {
+  crmCleanContacts,
+  crmCleanList,
+  crmCleanServices,
+  crmCleanSocialLinks,
+  crmCleanTags,
+  crmFieldIssues,
+  crmNestedValue,
+  crmNumberOrNull,
+  crmNumberText,
+  crmPickServices,
+  crmSectionErrorCount,
+  crmServicesToForm,
+  crmServiceTitles,
+  crmSocialLinksToForm,
+  type CrmCatalogueService,
+  type CrmFieldIssue,
+  type CrmFormProgress,
+  type CrmLeadContact,
+  type CrmLeadService,
+  type CrmLeadServiceLike,
+  type CrmLeadSocialLink,
+} from './crm-lead-form';
 // CRM lead Quality Score tab (CRM portal + Duncit CRM app).
 export {
   CRM_AUTO_CHECK_KEY,
@@ -3143,3 +3177,83 @@ export {
   type ScrollableToTop,
   type TabStateLike,
 } from './screen-scroll';
+// Background jobs (portal header drawer + Duncit CRM app) and table rows as files.
+export {
+  JOB_FAILED_KEYS,
+  JOB_STATUS_KEYS,
+  JOB_TITLE_KEYS,
+  backgroundJobNotice,
+  isJobRunning,
+  jobPercent,
+  overallPercent,
+  settledJobs,
+  type BackgroundJob,
+  type BackgroundJobFailure,
+  type BackgroundJobKind,
+  type BackgroundJobNotice,
+  type BackgroundJobStatus,
+} from './background-jobs';
+export { csvField, csvText, fetchEveryRow, rowsToJson, tableApiUrl } from './table-rows';
+// A staff account's sign-ins and roles in words (portal Profile page + Duncit CRM app).
+export {
+  lastSignInVia,
+  loginDeviceLabel,
+  loginMethodLabel,
+  loginMethodOptions,
+  loginPlaceLabel,
+  loginSurfaceLabel,
+  type LoginActivityLike,
+  type LoginActivityTranslate,
+} from './login-activity';
+export {
+  portalsByRole,
+  roleLabel,
+  roleSummary,
+  roleTitle,
+  type PortalRoleAccess,
+  type RolePortals,
+} from './portal-roles';
+// A saved dashboard arrangement (@duncit/dashboard + the Duncit CRM app).
+export {
+  compareDashboardSlots,
+  normaliseDashboardSlot,
+  resolveDashboardLayout,
+  swapDashboardSlots,
+  type DashboardLayoutSlot,
+  type DashboardSlot,
+} from './dashboard-layout';
+// A table's filters and in-memory query (@duncit/table + the Duncit CRM app's lists).
+export {
+  TABLE_NUMBER_OPS,
+  TABLE_OPERATOR_KEYS,
+  TABLE_TEXT_OPS,
+  emptyTableDraft,
+  queryTableRows,
+  readTableField,
+  tableDraftToFilter,
+  tableFilterLabel,
+  tableFilterToDraft,
+  tableFirstSortDir,
+  type TableColumnType,
+  type TableFilterDraft,
+  type TableFilterOp,
+  type TableFilterValue,
+  type TableRowsQuery,
+} from './table-query';
+// CRM › Lead Research (CRM portal + Duncit CRM app).
+export {
+  CRM_APPROVAL_OUTCOME_KEY,
+  CRM_APPROVAL_OUTCOME_TONE,
+  CRM_CANDIDATE_ORIGIN_KEY,
+  CRM_DECISION_NOTE_MAX,
+  CRM_DISCOVERY_STATS,
+  CRM_DISCOVERY_STATUS_KEY,
+  CRM_DISCOVERY_STATUS_TONE,
+  CRM_SOURCE_KIND_KEY,
+  crmCandidateContacts,
+  crmCandidateInstagram,
+  crmCandidateItemNames,
+  crmCandidatePoints,
+  crmDiscoveryErrorKey,
+  crmLabelOf,
+} from './crm-lead-research';

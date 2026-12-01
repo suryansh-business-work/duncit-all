@@ -1,51 +1,14 @@
 import type { DuncitColumn } from '@duncit/table';
+import { loginDeviceLabel, loginMethodLabel, loginMethodOptions, loginPlaceLabel, loginSurfaceLabel } from '@duncit/utils';
 import type { Translate } from '../../../i18n/fallback';
 import type { LoginActivityEntry } from '../queries';
 
-/** Each method's words. Keys are written out — the translation gate only sees literals. */
-const methodOptions = (t: Translate) => [
-  { value: 'EMAIL', label: t('shell.profile.activity.methodPassword') },
-  { value: 'OTP', label: t('shell.profile.activity.methodCode') },
-  { value: 'GOOGLE', label: t('shell.profile.activity.methodGoogle') },
-  { value: 'APPLE', label: t('shell.profile.activity.methodApple') },
-];
-
-function deviceKind(t: Translate, deviceType: string | null): string {
-  switch (deviceType) {
-    case 'MOBILE':
-      return t('shell.profile.activity.deviceMobile');
-    case 'TABLET':
-      return t('shell.profile.activity.deviceTablet');
-    case 'DESKTOP':
-      return t('shell.profile.activity.deviceDesktop');
-    default:
-      return '';
-  }
-}
-
-/** "Chrome on Windows · Computer" — whatever parts the user agent gave away. */
-export function deviceValue(t: Translate, row: LoginActivityEntry): string {
-  const agent =
-    row.browser && row.os
-      ? t('shell.profile.activity.deviceOn', { vars: { browser: row.browser, os: row.os } })
-      : row.browser || row.os || '';
-  const parts = [agent, deviceKind(t, row.device_type)].filter(Boolean);
-  return parts.length ? parts.join(' · ') : t('shell.profile.activity.unknown');
-}
-
-/** "Lucknow, UP, IN" — an offline geo-IP guess, so any part can be missing. */
-export function locationValue(t: Translate, row: LoginActivityEntry): string {
-  const parts = [row.city, row.region, row.country].filter(Boolean);
-  return parts.length ? parts.join(', ') : t('shell.profile.activity.unknown');
-}
-
-/** The console's own host when the browser sent one; the app and mWeb by their surface. */
-export function signedInOnValue(t: Translate, row: LoginActivityEntry): string {
-  if (row.origin_host) return row.origin_host;
-  if (row.surface === 'NATIVE') return t('shell.profile.activity.surfaceApp');
-  if (row.surface === 'MWEB') return t('shell.profile.activity.surfaceWeb');
-  return t('shell.profile.activity.unknown');
-}
+/** A cell's words, shared with the Duncit CRM app's Login activity list. */
+export {
+  loginDeviceLabel as deviceValue,
+  loginPlaceLabel as locationValue,
+  loginSurfaceLabel as signedInOnValue,
+} from '@duncit/utils';
 
 export const loginActivityColumns = (
   t: Translate,
@@ -62,10 +25,9 @@ export const loginActivityColumns = (
     field: 'provider',
     headerName: t('shell.profile.activity.colMethod'),
     type: 'enum',
-    options: methodOptions(t),
+    options: loginMethodOptions(t),
     width: 150,
-    valueGetter: (row) =>
-      methodOptions(t).find((option) => option.value === row.provider)?.label ?? t('shell.profile.activity.unknown'),
+    valueGetter: (row) => loginMethodLabel(t, row.provider),
   },
   {
     field: 'city',
@@ -73,7 +35,7 @@ export const loginActivityColumns = (
     type: 'text',
     flex: 1,
     minWidth: 180,
-    valueGetter: (row) => locationValue(t, row),
+    valueGetter: (row) => loginPlaceLabel(t, row),
   },
   {
     field: 'browser',
@@ -81,14 +43,14 @@ export const loginActivityColumns = (
     type: 'text',
     flex: 1,
     minWidth: 200,
-    valueGetter: (row) => deviceValue(t, row),
+    valueGetter: (row) => loginDeviceLabel(t, row),
   },
   {
     field: 'origin_host',
     headerName: t('shell.profile.activity.colSignedInOn'),
     type: 'text',
     minWidth: 180,
-    valueGetter: (row) => signedInOnValue(t, row),
+    valueGetter: (row) => loginSurfaceLabel(t, row),
   },
   {
     field: 'ip',

@@ -31,6 +31,9 @@ export const crmFormatScore = (value: number | null | undefined, dash: string): 
 /** Share of a total as a whole percentage, or null when there is no total. */
 export const crmShareOf = (part: number, total: number): number | null => (total > 0 ? Math.round((part / total) * 100) : null);
 
+/** A percentage to one decimal, as both surfaces print it. */
+export const crmRoundPercent = (value: number): number => Math.round(value * 10) / 10;
+
 /** True when there is nothing to show: no lead of the chosen types and nothing in the research queue. */
 export const crmIsEmptyAnalytics = (data: {
   by_type: ReadonlyArray<{ total: number }>;

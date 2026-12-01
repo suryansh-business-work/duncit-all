@@ -1,4 +1,4 @@
-import { downloadTextFile } from '@duncit/utils';
+import { csvText, downloadTextFile, fetchEveryRow, rowsToJson } from '@duncit/utils';
 import { isColumnHidden } from '../columnDefs';
 import { columnHeader } from '../columnTypes';
 import type { Translate } from '../i18n';
@@ -13,37 +13,9 @@ import type { DuncitColumn, TableFetch, TableQueryState } from '../types';
 export type DownloadScope = 'page' | 'all';
 export type DownloadFormat = 'csv' | 'json';
 
-/** The server table engine's page-size ceiling — the fewest requests for "all". */
-const ALL_ROWS_PAGE_SIZE = 100;
-/** Cells a spreadsheet would run as a formula (CSV injection). */
-const FORMULA_START = /^[=+\-@\t\r]/;
-const NEEDS_QUOTES = /[",\r\n]/;
-const UTF8_BOM = '﻿';
-
 /** Every row matching `query`, page by page. */
 export async function fetchAllRows<T>(fetchRows: TableFetch<T>, query: TableQueryState, total: number): Promise<T[]> {
-  const rows: T[] = [];
-  const pages = Math.ceil(total / ALL_ROWS_PAGE_SIZE);
-  for (let page = 1; page <= pages; page += 1) {
-    const result = await fetchRows({ ...query, page, pageSize: ALL_ROWS_PAGE_SIZE });
-    if (result.rows.length === 0) break;
-    rows.push(...result.rows);
-  }
-  return rows;
-}
-
-function cellText(value: unknown): string {
-  if (value === null || value === undefined) return '';
-  if (value instanceof Date) return value.toISOString();
-  if (typeof value === 'object') return JSON.stringify(value);
-  if (typeof value === 'string') return FORMULA_START.test(value) ? `'${value}` : value;
-  if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') return String(value);
-  return '';
-}
-
-function csvField(value: unknown): string {
-  const text = cellText(value);
-  return NEEDS_QUOTES.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  return fetchEveryRow((page, pageSize) => fetchRows({ ...query, page, pageSize }), total);
 }
 
 export function rowsToCsv<T>(
@@ -53,21 +25,17 @@ export function rowsToCsv<T>(
   t: Translate,
 ): string {
   const visible = columns.filter((column) => !isColumnHidden(column, hiddenOverrides));
-  const header = visible.map((column) => csvField(columnHeader(column, t))).join(',');
-  const lines = rows.map((row) =>
-    visible
-      .map((column) =>
-        csvField(column.valueGetter ? column.valueGetter(row) : (row as Record<string, unknown>)[column.field]),
-      )
-      .join(','),
+  return csvText(
+    visible.map((column) => columnHeader(column, t)),
+    rows.map((row) =>
+      visible.map((column) =>
+        column.valueGetter ? column.valueGetter(row) : (row as Record<string, unknown>)[column.field],
+      ),
+    ),
   );
-  return UTF8_BOM + [header, ...lines].join('\r\n');
 }
 
-/** Apollo's `__typename` is client bookkeeping, not data. */
-export function rowsToJson<T>(rows: readonly T[]): string {
-  return JSON.stringify(rows, (key, value: unknown) => (key === '__typename' ? undefined : value), 2);
-}
+export { rowsToJson };
 
 export interface SaveRowsOptions<T> {
   tableId: string;

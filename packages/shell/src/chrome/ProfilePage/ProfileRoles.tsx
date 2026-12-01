@@ -1,14 +1,7 @@
 import { Chip, Stack, Typography } from '@mui/material';
+import { roleTitle } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ProfileSection } from './ProfileSection';
-
-function humaniseRole(role: string): string {
-  return role
-    .toLowerCase()
-    .split('_')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ');
-}
 
 /** The access roles the account holds. Read-only: roles are granted by an admin. */
 export function ProfileRoles({ roles }: Readonly<{ roles: readonly string[] }>) {
@@ -17,7 +10,7 @@ export function ProfileRoles({ roles }: Readonly<{ roles: readonly string[] }>) 
     <ProfileSection testId="profile-roles" title={t('shell.profile.accessRolesTitle')}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         {roles.length > 0 ? (
-          roles.map((role) => <Chip key={role} data-testid={`profile-role-${role}`} label={humaniseRole(role)} size="small" />)
+          roles.map((role) => <Chip key={role} data-testid={`profile-role-${role}`} label={roleTitle(role)} size="small" />)
         ) : (
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {t('shell.profile.noRoles')}

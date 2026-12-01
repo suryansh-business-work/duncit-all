@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { crmFormatScore, crmIsEmptyAnalytics, crmIsoWeekMonday, crmShareOf, crmSumCounts } from '../src';
+import { crmFormatScore, crmIsEmptyAnalytics, crmIsoWeekMonday, crmRoundPercent, crmShareOf, crmSumCounts } from '../src';
 
 /** Quality Analytics helpers: they combine and format the server's numbers, never invent them. */
+
+describe('crmRoundPercent', () => {
+  it('keeps one decimal', () => {
+    expect(crmRoundPercent(33.333)).toBe(33.3);
+    expect(crmRoundPercent(50)).toBe(50);
+  });
+});
 
 describe('crmSumCounts', () => {
   it('adds counts that share a key across lead types, in first-seen order', () => {

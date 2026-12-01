@@ -4,11 +4,13 @@ import { assertScope, requireRole } from '@middleware/rbac';
 import { userService } from '@modules/access/user/user.service';
 import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import { conversationThread } from './social.conversations';
+import { assertFilled } from './social.chat.blanks';
 import { chatChannels } from './social.chat.channels';
 import type { ChatContent } from './social.chat.content';
 import { exportChats, type ChatExportInput } from './social.chat.export';
 import { messageLinkInsights } from './social.chat.links';
 import { chatHistory, chatHistoryThread, type ChatSubject } from './social.chat.match';
+import { socialAutomationMutations, socialAutomationQueries, socialAutomationTypes } from './social.automation.resolver';
 import { scoreChat } from './social.chat.score';
 import { chatSummaries, summarizeChats, type ChatSummaryInput } from './social.chat.summary';
 import { deleteSentMessage, sendChatMessage } from './social.dm.send';
@@ -41,7 +43,9 @@ async function assertMayRead(ctx: Ctx, subject: ChatSubject, id: string): Promis
 }
 
 export const socialChatResolvers = {
+  ...socialAutomationTypes,
   Query: {
+    ...socialAutomationQueries,
     socialChatChannels: (_p: unknown, _a: unknown, ctx: Ctx) => {
       requireRole(ctx, DM_ROLES);
       return chatChannels();
@@ -64,9 +68,11 @@ export const socialChatResolvers = {
     },
   },
   Mutation: {
-    sendSocialChatMessage: async (_p: unknown, args: { input: ChatContent & { conversation_id: string } }, ctx: Ctx) => {
+    ...socialAutomationMutations,
+    sendSocialChatMessage: async (_p: unknown, args: { input: ChatContent & { conversation_id: string; allow_placeholders?: boolean | null } }, ctx: Ctx) => {
       const user = requireRole(ctx, DM_ROLES);
-      const { conversation_id: id, ...content } = args.input;
+      const { conversation_id: id, allow_placeholders: allowed, ...content } = args.input;
+      assertFilled(content.text, allowed);
       await sendChatMessage(id, content, { user });
       return conversationThread(id);
     },

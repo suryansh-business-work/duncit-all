@@ -217,7 +217,7 @@ export const marketingLeadTypeDefs = gql`
     addMarketingLeadNote(id: ID!, text: String!): MarketingLead!
     "Rows of cells from a file (header row removed) become leads; bad rows are reported by number. Recorded as a LEAD_IMPORT run."
     importMarketingLeads(rows: [[String!]!]!, mapping: MarketingLeadImportMapping!): MarketingLeadImportResult!
-    "Hand the lead to sales as a CRM record of the given kind. Once only; the kind must fit the pipeline."
+    "Hand the lead to sales as a CRM record of the given kind. Once only; the kind must fit the pipeline (a GENERAL lead may become any)."
     promoteMarketingLeadToCrm(id: ID!, kind: MarketingLeadCrmKind!): MarketingLead!
   }
 `;

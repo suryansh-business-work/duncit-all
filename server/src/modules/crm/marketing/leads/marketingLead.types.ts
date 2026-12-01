@@ -20,7 +20,7 @@ export type MarketingLeadTimelineKind = (typeof LEAD_TIMELINE_KINDS)[number];
 export const LEAD_CRM_KINDS = ['VENUE', 'HOST', 'ECOMM'] as const;
 export type MarketingLeadCrmKind = (typeof LEAD_CRM_KINDS)[number];
 
-/** Which CRM record each pipeline may be promoted into. A pipeline absent here cannot be promoted. */
+/** Which CRM record each pipeline may be promoted into. One absent here cannot be promoted, except GENERAL, which may become any. */
 export const CRM_KIND_FOR_PIPELINE: Readonly<Partial<Record<MarketingLeadPipeline, MarketingLeadCrmKind>>> = {
   VENUE: 'VENUE',
   HOST: 'HOST',

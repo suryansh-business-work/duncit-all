@@ -1,7 +1,7 @@
 import { inSequence } from '@utils/in-sequence';
 import type { SocialAccountHandle } from '../social.types';
 import { SocialApiError, bearer, downloadImage, postJson, socialFetch, socialJson, withQuery } from './http';
-import type { FetchedConversation, FetchedMessage } from './meta.messaging';
+import type { FetchedConversation, FetchedMessage, ParticipantProfile } from './meta.messaging';
 import { X_API, X_SERVICE } from './x';
 
 /**
@@ -131,6 +131,13 @@ export const recentXConversations = (account: SocialAccountHandle, since: Date) 
 export async function xConversationWith(account: SocialAccountHandle, userId: string): Promise<FetchedConversation | null> {
   const found = await conversationsOf(account, `/dm_conversations/with/${encodeURIComponent(userId)}/dm_events`, new Date(0));
   return found.find((conversation) => conversation.participant.id === userId) ?? null;
+}
+
+/** The person's name, username and picture. */
+export async function xPerson(account: SocialAccountHandle, userId: string): Promise<ParticipantProfile> {
+  const url = withQuery(`${X_API}/users/${encodeURIComponent(userId)}`, { 'user.fields': 'name,username,profile_image_url' });
+  const { data } = await socialJson<{ data?: XDmUser & { profile_image_url?: string } }>(X_SERVICE, url, { headers: bearer(account.access_token) });
+  return { username: data?.username ?? '', name: data?.name ?? '', avatar_url: data?.profile_image_url ?? '' };
 }
 
 /** Bytes go up in pieces of at most this size (X's own limit is 5 MB a piece). */

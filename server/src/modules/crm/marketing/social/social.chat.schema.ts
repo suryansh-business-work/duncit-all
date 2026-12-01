@@ -55,6 +55,207 @@ export const socialChatTypeDefs = gql`
     MARKETING_LEAD
   }
 
+  "A lead a chat can be mapped to: one of the five CRM lead kinds, or a WhatsApp lead."
+  enum SocialChatLeadType {
+    VENUE_LEAD
+    HOST_LEAD
+    ECOMM_LEAD
+    CREATOR_LEAD
+    COMMUNITY_LEAD
+    WA_LEAD
+  }
+
+  "What became of the person's profile on the lead: put there, there already, the network gave no username, a WhatsApp lead keeps none, or the lead has as many links as it can."
+  enum SocialChatProfileOutcome {
+    ADDED
+    ALREADY_THERE
+    NO_PROFILE
+    NOT_KEPT
+    FULL
+  }
+
+  "How the person feels."
+  enum SocialChatMood {
+    POSITIVE
+    NEUTRAL
+    NEGATIVE
+    MIXED
+  }
+
+  "Which way the feeling is going."
+  enum SocialChatTrend {
+    UP
+    STEADY
+    DOWN
+  }
+
+  enum SocialChatEmotion {
+    HAPPY
+    EXCITED
+    CURIOUS
+    GRATEFUL
+    CALM
+    CONFUSED
+    WORRIED
+    DISAPPOINTED
+    FRUSTRATED
+    ANGRY
+  }
+
+  "Why the AI stopped answering a chat until a person looks: they asked for a person, they tried to change its rules, the matter is sensitive, the facts do not answer it, its draft broke a rule, it answered as often as it may, or it could not answer."
+  enum SocialAiPause {
+    HUMAN_ASKED
+    INJECTION
+    SENSITIVE
+    UNSURE
+    UNSAFE_REPLY
+    LIMIT
+    FAILED
+  }
+
+  enum SocialAiReplyTone {
+    FRIENDLY
+    PROFESSIONAL
+    PLAYFUL
+    CONCISE
+  }
+
+  "When the AI answers: at any hour, only between two times of day, or only outside them."
+  enum SocialAiReplySchedule {
+    ALWAYS
+    BETWEEN
+    OUTSIDE
+  }
+
+  "A lead offered for a chat. matched_on says how it already is this person; empty for one found by searching."
+  type SocialChatLeadOption {
+    type: SocialChatLeadType!
+    lead_id: ID!
+    name: String!
+    "Where they are, or the end of a WhatsApp lead's number."
+    detail: String!
+    matched_on: [SocialChatMatchField!]!
+  }
+
+  "The lead a chat's person is. Without a CRM seat only the kind of lead is shown: lead_id and url are null, name and image_url are empty."
+  type SocialChatMappedLead {
+    type: SocialChatLeadType!
+    lead_id: ID
+    name: String!
+    image_url: String!
+    "The lead's page in the CRM portal."
+    url: String
+    "Matched on the handle, phone or email, not by a person."
+    auto: Boolean!
+    "Who mapped it; empty when it was matched by itself."
+    by_name: String!
+    at: String
+  }
+
+  "Where a chat's person is in the Marketing lead pipeline, and the CRM record they became."
+  type SocialChatPipelineLead {
+    id: ID!
+    name: String!
+    pipeline: MarketingLeadPipeline!
+    stage: MarketingLeadStage!
+    source: MarketingLeadSource!
+    created_at: String
+    "The CRM record it became; null while it is in Marketing's pipeline only."
+    crm_type: CrmEntityType
+    crm_id: ID
+    "That record's page in the CRM portal."
+    crm_url: String
+  }
+
+  "Whether the AI answers a chat by itself."
+  type SocialChatAiReply {
+    "On in this chat, or on for every chat and not switched off in this one."
+    enabled: Boolean!
+    "What a marketer chose for this chat; null goes by Direct Messages > Automation."
+    options: SocialReplyOptions
+    "Who switched it last, and when."
+    by_name: String!
+    at: String
+    "Stopped until a person looks; switching it on again takes it off pause."
+    paused: Boolean!
+    paused_at: String
+    pause_reason: SocialAiPause
+    "An answer is on its way."
+    waiting: Boolean!
+  }
+
+  type SocialChatSentimentPoint {
+    score: Int!
+    at: String
+  }
+
+  "How the person in a chat feels, read by the AI."
+  type SocialChatSentiment {
+    "0 very unhappy, 50 neutral, 100 very happy."
+    score: Int!
+    mood: SocialChatMood!
+    trend: SocialChatTrend!
+    "How soon somebody should look."
+    urgency: SocialSeverity!
+    "At most three."
+    emotions: [SocialChatEmotion!]!
+    "Why, in one sentence."
+    reason: String!
+    "What to do or say next."
+    advice: [String!]!
+    read_at: String
+    "The scores so far, oldest first, this one last (at most 20)."
+    history: [SocialChatSentimentPoint!]!
+  }
+
+  "Direct Messages > Automation. Meta's window, a person's opt-out, what the AI may know and the checks on what it writes are not settings."
+  type SocialDmAutomation {
+    "The master switch of every chat's auto-reply."
+    ai_reply_enabled: Boolean!
+    "Every chat is answered, but for those a person switched off."
+    ai_reply_all_chats: Boolean!
+    "A new chat starts with the AI answering it."
+    ai_reply_new_chats: Boolean!
+    "Each answer waits in Approvals instead of going out at once."
+    ai_reply_approval: Boolean!
+    "Seconds it waits after the person's last message (5-600)."
+    ai_reply_delay_seconds: Int!
+    ai_reply_schedule: SocialAiReplySchedule!
+    "HH:mm in the admin's time zone; read unless the schedule is ALWAYS."
+    ai_reply_from: String!
+    ai_reply_to: String!
+    "The most answers one chat gets in 24 hours (1-100)."
+    ai_reply_chat_cap: Int!
+    "The most answers one account sends in 24 hours (1-1000)."
+    ai_reply_account_cap: Int!
+    ai_reply_tone: SocialAiReplyTone!
+    "What a chat is answered by when its own switch chose nothing."
+    ai_reply_basis: SocialReplyBasis!
+    "What the team asks for; empty when chats are answered by their history."
+    ai_reply_prompt: String!
+    ai_reply_language: SocialReplyLanguage!
+    "Facts the team lets the AI tell anyone (up to 4000 characters)."
+    ai_reply_knowledge: String!
+    "Said once, in its first answer in a chat (up to 200 characters); empty says nothing."
+    ai_reply_disclosure: String!
+    "A message that holds one of these goes to a person."
+    ai_reply_handoff_keywords: [String!]!
+    "What the person is told then (up to 500 characters); empty says nothing."
+    ai_reply_handoff_message: String!
+    "One follow-up when the person went quiet, inside Meta's 24 hours."
+    follow_up_enabled: Boolean!
+    "Hours of quiet before it (1-20)."
+    follow_up_hours: Int!
+    "The AI reads how the person feels after each new message."
+    auto_sentiment: Boolean!
+    "A chat whose handle, phone or email is on exactly one lead is mapped to it."
+    auto_map_leads: Boolean!
+    "A chat the AI calls a hot lead is put in the lead pipeline."
+    auto_lead_from_hot: Boolean!
+    "Answered chats with nothing new for this many days are marked done (0-90; 0 never)."
+    auto_close_days: Int!
+  }
+
   type SocialChatAttachmentRule {
     kind: SocialChatAttachmentKind!
     "File extensions the network takes, without the dot."
@@ -124,6 +325,29 @@ export const socialChatTypeDefs = gql`
     "Why, in one sentence."
     chat_score_reason: String!
     chat_scored_at: String
+    "The CRM or WhatsApp lead this person is; null when the chat is mapped to none."
+    mapped_lead: SocialChatMappedLead
+    "Where they are in the Marketing lead pipeline; null when they are not in it."
+    pipeline_lead: SocialChatPipelineLead
+    ai_reply: SocialChatAiReply!
+    "Null until the AI has read it."
+    sentiment: SocialChatSentiment
+  }
+
+  extend type SocialConversationThread {
+    "Answers the AI gave (or left for approval) here in the last 24 hours."
+    ai_replies_today: Int!
+  }
+
+  extend type SocialConversationParticipant {
+    "The person's own page on the network; empty where it gave no username."
+    profile_url: String!
+  }
+
+  type SocialChatMapResult {
+    thread: SocialConversationThread!
+    "What became of the person's profile on the lead; null when it was not asked for."
+    social: SocialChatProfileOutcome
   }
 
   extend type SocialMessageAttachment {
@@ -194,6 +418,45 @@ export const socialChatTypeDefs = gql`
     chat_label: SocialChatLabel
     chat_score_reason: String!
     matched_on: [SocialChatMatchField!]!
+    "The team (or the matching) mapped the chat to this lead."
+    mapped: Boolean!
+  }
+
+  input MapSocialConversationInput {
+    conversation_id: ID!
+    type: SocialChatLeadType!
+    "A lead of that kind: a lead_id of socialChatLeadOptions."
+    lead_id: ID!
+    "Put the person's profile on the lead too (default true). Nothing on the lead is overwritten."
+    update_social: Boolean
+  }
+
+  input SocialDmAutomationInput {
+    ai_reply_enabled: Boolean!
+    ai_reply_all_chats: Boolean!
+    ai_reply_new_chats: Boolean!
+    ai_reply_approval: Boolean!
+    ai_reply_delay_seconds: Int!
+    ai_reply_schedule: SocialAiReplySchedule!
+    ai_reply_from: String!
+    ai_reply_to: String!
+    ai_reply_chat_cap: Int!
+    ai_reply_account_cap: Int!
+    ai_reply_tone: SocialAiReplyTone!
+    ai_reply_basis: SocialReplyBasis!
+    "PROMPT only, 3 to 1,000 characters; checked like a chat's own prompt."
+    ai_reply_prompt: String!
+    ai_reply_language: SocialReplyLanguage!
+    ai_reply_knowledge: String!
+    ai_reply_disclosure: String!
+    ai_reply_handoff_keywords: [String!]!
+    ai_reply_handoff_message: String!
+    follow_up_enabled: Boolean!
+    follow_up_hours: Int!
+    auto_sentiment: Boolean!
+    auto_map_leads: Boolean!
+    auto_lead_from_hot: Boolean!
+    auto_close_days: Int!
   }
 
   input SocialChatAttachmentInput {
@@ -218,6 +481,8 @@ export const socialChatTypeDefs = gql`
     attachment: SocialChatAttachmentInput
     "Goes as a map link."
     location: SocialChatLocationInput
+    "Words with something left to fill in ([event date], {name}, ____) are refused with BAD_USER_INPUT, reason PLACEHOLDERS. true sends them as written: only when the sender says the brackets are meant."
+    allow_placeholders: Boolean
   }
 
   "Which chats and which days. Leave platform, account_id and conversation_id out for every chat."
@@ -255,6 +520,9 @@ export const socialChatTypeDefs = gql`
     socialChatHistory(subject: SocialChatSubject!, id: ID!): [SocialChatMatch!]!
     "The messages of one of those chats, oldest first (the latest 200)."
     socialChatHistoryThread(subject: SocialChatSubject!, id: ID!, conversation_id: ID!): [SocialMessage!]!
+    "Leads a chat can be mapped to (at most 20): those that already are this person first, then what was searched for, or the newest. Leave type out for every kind."
+    socialChatLeadOptions(conversation_id: ID!, type: SocialChatLeadType, search: String): [SocialChatLeadOption!]!
+    socialDmAutomation: SocialDmAutomation!
   }
 
   extend type Mutation {
@@ -266,6 +534,18 @@ export const socialChatTypeDefs = gql`
     scoreSocialConversation(id: ID!): SocialConversationThread!
     "Ask the AI to review the chats of a period. Refused with NOTHING_TO_REVIEW when there are no messages."
     createSocialChatSummary(input: SocialChatSummaryInput!): SocialChatSummary!
+    "Map a chat to the lead its person is, and put their profile on the lead. Replaces an earlier mapping. Refused with NOT_FOUND for a lead that does not exist."
+    mapSocialConversation(input: MapSocialConversationInput!): SocialChatMapResult!
+    "Take the mapping off; it is not matched by itself again. The lead keeps the profile."
+    unmapSocialConversation(id: ID!): SocialConversationThread!
+    "Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them."
+    refreshSocialParticipant(id: ID!): SocialConversationThread!
+    "Ask the AI how the person feels, now."
+    analyseSocialConversation(id: ID!): SocialConversationThread!
+    "Let the AI answer this chat by itself, or stop it. On writes to a real person without anyone pressing Send, from public facts only; it takes the chat off pause. options say what it goes by (the chat or a prompt) and its language; left out, what was chosen before stays. Refused with BAD_USER_INPUT while it is off for every chat."
+    setSocialAutoReply(id: ID!, enabled: Boolean!, options: SocialReplyOptionsInput): SocialConversationThread!
+    "Change Direct Messages > Automation. Every field is checked; refused with BAD_USER_INPUT naming the one that is wrong."
+    updateSocialDmAutomation(input: SocialDmAutomationInput!): SocialDmAutomation!
     "The chats of a period as a CSV, JSON or text file. Holds people's private messages: every export is logged. Refused with NOTHING_TO_EXPORT when there are no messages."
     exportSocialChats(input: SocialChatExportInput!): SocialChatExport!
   }

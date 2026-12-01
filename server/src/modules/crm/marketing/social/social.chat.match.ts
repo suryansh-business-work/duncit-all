@@ -1,11 +1,12 @@
 import { GraphQLError } from 'graphql';
-import { isValidObjectId } from 'mongoose';
+import { Types, isValidObjectId } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { isSocialHandle } from '@utils/social-handle';
 import { emailKey, phoneKey } from '../leads/marketingLead.keys';
 import { MarketingLeadModel } from '../leads/marketingLead.model';
+import { profileUrl } from './social.chat.leadNames';
 import { SocialConversationModel, SocialMessageModel, type SocialConversationDoc, type SocialMessageDoc } from './social.conversation.model';
 import { pubMessages } from './social.conversations';
 import { SocialAccountModel } from './social.model';
@@ -71,8 +72,8 @@ function handlesOf(addresses: readonly (string | null | undefined)[], bareInstag
   return handles;
 }
 
-interface LeadRow {
-  contacts?: { mobile_number?: string | null; whatsapp_number?: string | null; email?: string | null }[];
+export interface LeadRow {
+  contacts?: { name?: string | null; mobile_number?: string | null; whatsapp_number?: string | null; email?: string | null }[];
   instagram_link?: string | null;
   social_links?: { url?: string | null }[];
   profile_links?: string[];
@@ -83,6 +84,14 @@ interface LeadRow {
 /** A creator's bare handle counts only when their record says it is their Instagram. */
 const creatorHandle = (lead: LeadRow): string => (/^instagram$/i.test(lead.primary_platform ?? '') ? lead.handle ?? '' : '');
 
+/** The handles a lead's record names, by network. */
+export function leadHandles(lead: LeadRow): Identity['handles'] {
+  const addresses = [lead.instagram_link, ...(lead.social_links ?? []).map((link) => link.url), ...(lead.profile_links ?? [])];
+  // An Instagram link is often typed as the bare handle.
+  const bare = lead.instagram_link && !profileOf(lead.instagram_link) ? lead.instagram_link : creatorHandle(lead);
+  return handlesOf(addresses, bare);
+}
+
 async function leadIdentity(subject: keyof typeof LEAD_MODELS, id: string): Promise<Identity | null> {
   const model = LEAD_MODELS[subject] as unknown as typeof LEAD_MODELS.VENUE_LEAD;
   const lead = (await model
@@ -91,11 +100,8 @@ async function leadIdentity(subject: keyof typeof LEAD_MODELS, id: string): Prom
     .lean()) as LeadRow | null;
   if (!lead) return null;
   const contacts = lead.contacts ?? [];
-  const addresses = [lead.instagram_link, ...(lead.social_links ?? []).map((link) => link.url), ...(lead.profile_links ?? [])];
-  // An Instagram link is often typed as the bare handle.
-  const bare = lead.instagram_link && !profileOf(lead.instagram_link) ? lead.instagram_link : creatorHandle(lead);
   return {
-    handles: handlesOf(addresses, bare),
+    handles: leadHandles(lead),
     phones: phoneKeys(contacts.flatMap((contact) => [contact.mobile_number, contact.whatsapp_number])),
     emails: emailKeys(contacts.map((contact) => contact.email)),
   };
@@ -111,11 +117,14 @@ interface UserRow {
   profile_links?: { url?: string | null }[];
 }
 
+/** The handles an account's profile links name, by network. */
+export const accountHandles = (links: UserRow['profile_links']): Identity['handles'] => handlesOf((links ?? []).map((link) => link.url));
+
 async function userIdentity(id: string): Promise<Identity | null> {
   const user = await UserModel.findById(id).select('auth.email auth.phone.number profile_links').lean<UserRow | null>();
   if (!user) return null;
   return {
-    handles: handlesOf((user.profile_links ?? []).map((link) => link.url)),
+    handles: accountHandles(user.profile_links),
     phones: phoneKeys([user.auth?.phone?.number]),
     emails: emailKeys([user.auth?.email]),
   };
@@ -162,11 +171,15 @@ function matchedOn(chat: SocialConversationDoc, identity: Identity, leadIds: rea
   return fields.filter(([, matched]) => matched).map(([field]) => field);
 }
 
+/** A chat mapped to this lead (social.chat.leads.ts), whatever its handle says. */
+const isMappedTo = (chat: SocialConversationDoc, subject: ChatSubject, id: string): boolean => chat.lead_map?.type === subject && String(chat.lead_map.id) === id;
+
 async function find(subject: ChatSubject, id: string, only?: string) {
   const identity = await identityOf(subject, id);
   if (!identity) throw new GraphQLError('This person is not known', { extensions: { code: 'NOT_FOUND' } });
   const leadIds = await marketingLeadIds(identity);
-  const or = filtersOf(identity, leadIds);
+  const mapped = subject === 'USER' ? [] : [{ 'lead_map.type': subject, 'lead_map.id': new Types.ObjectId(id) }];
+  const or = [...filtersOf(identity, leadIds), ...mapped];
   if (or.length === 0) return [];
   const chats = await SocialConversationModel.find({ $or: or, ...(only ? { _id: only } : {}) })
     // Handles are stored as the network spells them; a strength of 2 compares them without regard to case.
@@ -174,7 +187,7 @@ async function find(subject: ChatSubject, id: string, only?: string) {
     .sort({ last_message_at: -1 })
     .limit(MAX_CHATS)
     .lean<SocialConversationDoc[]>();
-  return chats.map((chat) => ({ chat, matched_on: matchedOn(chat, identity, leadIds) }));
+  return chats.map((chat) => ({ chat, matched_on: matchedOn(chat, identity, leadIds), mapped: isMappedTo(chat, subject, id) }));
 }
 
 /** Every social chat of this lead or user, latest first. */
@@ -182,7 +195,7 @@ export async function chatHistory(subject: ChatSubject, id: string) {
   const found = await find(subject, id);
   const accounts = await SocialAccountModel.find({ _id: { $in: found.map(({ chat }) => chat.account_id) } }).select('name handle').lean();
   const names = new Map(accounts.map((account) => [String(account._id), account.name || account.handle]));
-  return found.map(({ chat, matched_on }) => ({
+  return found.map(({ chat, matched_on, mapped }) => ({
     conversation_id: String(chat._id),
     platform: chat.platform,
     account_name: names.get(chat.account_id) ?? '',
@@ -191,6 +204,7 @@ export async function chatHistory(subject: ChatSubject, id: string) {
       username: chat.participant.username,
       name: chat.participant.name,
       avatar_url: chat.participant.avatar_url,
+      profile_url: profileUrl(chat.platform, chat.participant.username),
     },
     last_message_at: chat.last_message_at?.toISOString() ?? null,
     last_message_text: chat.last_message_text,
@@ -199,6 +213,7 @@ export async function chatHistory(subject: ChatSubject, id: string) {
     chat_label: chat.chat_label ?? null,
     chat_score_reason: chat.chat_score_reason ?? '',
     matched_on,
+    mapped,
   }));
 }
 

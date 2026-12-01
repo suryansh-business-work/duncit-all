@@ -9,6 +9,7 @@ import { PodIdeaModel } from '@modules/pods/podIdea/podIdea.model';
 import { GiftCardModel } from '@modules/finance/giftcard/giftcard.model';
 import { ReferralCodeModel } from '@modules/engagement/referral/referral.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
+import { TutorialModel } from '@modules/support/tutorial/tutorial.model';
 import { utmSlug } from './shortLink.codes';
 
 /**
@@ -41,6 +42,7 @@ export const SHARE_LINK_TARGETS = [
   'VENUE_PAGE',
   'VENUE_MENU',
   'HOST_PAGE',
+  'TUTORIAL',
 ] as const;
 
 export type ShareLinkTarget = (typeof SHARE_LINK_TARGETS)[number];
@@ -65,6 +67,7 @@ const CAMPAIGN_NAMES: Record<ShareLinkTarget, string> = {
   VENUE_PAGE: 'Venue Page Shares',
   VENUE_MENU: 'Venue Table Label Scans',
   HOST_PAGE: 'Host Page Shares',
+  TUTORIAL: 'Learning Shares',
 };
 
 export interface ShareCampaign {
@@ -277,6 +280,15 @@ const hostPageResolver: TargetResolver = async (ref, base) => {
   return { url: `${base}/hosts/${handle}`, label: label('Host page', name) };
 };
 
+/** A Learnings video, in the shape both apps read back (packages/utils/src/tutorials.ts). */
+const tutorialResolver: TargetResolver = async (ref, base) => {
+  const tutorial = Types.ObjectId.isValid(ref)
+    ? await TutorialModel.findById(ref).select('title status').lean().exec()
+    : null;
+  if (tutorial?.status !== 'PUBLISHED') return null;
+  return { url: `${base}/learnings?v=${String(tutorial._id)}`, label: label('Learning', tutorial.title) };
+};
+
 const RESOLVERS: Record<ShareLinkTarget, TargetResolver> = {
   POD: podResolver,
   POD_LOCATION: podLocationResolver,
@@ -291,6 +303,7 @@ const RESOLVERS: Record<ShareLinkTarget, TargetResolver> = {
   VENUE_PAGE: venuePageResolver,
   VENUE_MENU: venueMenuResolver,
   HOST_PAGE: hostPageResolver,
+  TUTORIAL: tutorialResolver,
 };
 
 /**

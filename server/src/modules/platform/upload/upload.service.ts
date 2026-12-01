@@ -14,6 +14,7 @@ import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service'
 import { recordUploadedFile, type RecordUploadInput } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
 import { chooseMediaStore, effectiveVisibility, type MediaVisibility, type UploadStorage } from './mediaStore';
+import { storageForFolder } from './folderStorage';
 import { saveToVps } from './vpsMediaStore';
 import { mimeFromFileName } from './mediaKind';
 import { UPLOAD_MAX_BYTES } from './uploadLimits';
@@ -229,7 +230,9 @@ async function storeUpload(source: UploadSource, opts: StoreOptions): Promise<Im
   // Callers resolve the owner's folder with the uploader in hand; resolving
   // again is a no-op, and the store decision needs the final one.
   const folder = resolveUploadFolder(opts.folder);
-  const store = chooseMediaStore(source.size, folder, opts.storage);
+  // What the caller asked for, else what the folder's owner chose, else AUTO.
+  const storage = opts.storage ?? (await storageForFolder(folder));
+  const store = chooseMediaStore(source.size, folder, storage);
   const visibility = effectiveVisibility(folder, opts.visibility);
   let result: ImagekitUploadResult;
   let posted: ImagekitPosted | null = null;

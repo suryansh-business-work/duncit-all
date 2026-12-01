@@ -33,6 +33,7 @@ export type { UploadPass, UploadProgress } from './useImagekitDirectUpload';
 export { compressUploadedVideo, type VideoTrim } from './videoCompression';
 export { useUploadSettings } from './useUploadSettings';
 export { useUploadCaps, type UploadCaps } from './useUploadCaps';
+export type { VideoRules } from './videoRules';
 export { croppablePresets, formatBytes, formatDuration, presetAspect, suggestPresetKey } from './cropUtils';
 export { default as ImageCropStep } from './ImageCropStep';
 export { default as FileDetails, useMediaDimensions } from './FileDetails';

@@ -4,6 +4,7 @@ import PexelsPhotosTab from '../PexelsPhotosTab';
 import PexelsVideosTab from '../PexelsVideosTab';
 import type { useDeviceUpload } from '../useDeviceUpload';
 import type { Orientation, UploadSurface } from '../types';
+import type { VideoRules } from '../videoRules';
 import type { PickerTab } from './pickerTabs';
 
 /** Comfortable on a laptop, and free to be shorter on a phone. */
@@ -13,6 +14,7 @@ interface PickerPanelsProps {
   tab: PickerTab;
   device: ReturnType<typeof useDeviceUpload>;
   accept: string;
+  videoRules?: VideoRules;
   allowImage: boolean;
   allowVideo: boolean;
   open: boolean;
@@ -33,6 +35,7 @@ export default function PickerPanels({
   tab,
   device,
   accept,
+  videoRules,
   allowImage,
   allowVideo,
   open,
@@ -52,6 +55,7 @@ export default function PickerPanels({
       <Box sx={{ display: tab === 'device' ? 'block' : 'none', minHeight: PANEL_MIN_HEIGHT }}>
         <DeviceUploadTab
           accept={accept}
+          videoRules={videoRules}
           fileInputRef={device.fileInputRef}
           picked={device.picked}
           previewUrl={device.previewUrl}

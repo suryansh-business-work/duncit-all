@@ -20005,6 +20005,8 @@ export type LinkPreviewKind =
   | 'POD'
   | 'POST'
   | 'PRODUCT'
+  /** A Learnings video (/learnings?v=:id). */
+  | 'TUTORIAL'
   | 'USER'
   | 'VENUE';
 
@@ -23877,6 +23879,8 @@ export type Mutation = {
    * Tech/Super admin only.
    */
   downloadIosSigningFile: IosSigningFile;
+  /** The link that saves the video. Refused while downloads are switched off; counted once a day per member. */
+  downloadTutorial: TutorialDownload;
   /** Have the AI draft the lead's next DM (opener or follow-up). */
   draftIgLeadMessage: IgLead;
   /** Claude drafts the step's text, for one lead when lead_id is given. Nothing is saved. */
@@ -24288,7 +24292,10 @@ export type Mutation = {
   markSupportChatRead: SupportChatSession;
   /** Mark a ticket thread read (owner or agent) — updates the side's last-read so the other side's ticks turn 'Seen' (B12). */
   markTicketRead: Ticket;
-  /** Idempotent: the first call per member counts one view; later calls change nothing. */
+  /**
+   * Idempotent: the first call per member counts one view; later calls change
+   * nothing. "manual" marks it watched from the menu, without a play-through.
+   */
   markTutorialWatched: TutorialWatchResult;
   /** The member has the thread open and read to the end: the other side sees their face move to the newest line. */
   markVenueChatRead: Scalars['Boolean']['output'];
@@ -24428,6 +24435,8 @@ export type Mutation = {
   /** UP | DOWN */
   rateAskDuncitMessage: AskDuncitMessage;
   ratePodChallengeCompetitor: PodChallenge;
+  /** Was this helpful? true, false, or null to take the answer back. */
+  rateTutorial: TutorialRatingResult;
   /** Competitor: check in at a checkpoint with the code its QR link carries. */
   reachPodChallengeCheckpoint: PodChallenge;
   /** Toggles a reaction on a pod OR club chat message. */
@@ -24486,6 +24495,10 @@ export type Mutation = {
   recordSocialFollowerMessage: SocialFollowerSend;
   /** Record that the signed-in viewer opened this story; idempotent (Bugs 2 & 4). */
   recordStoryView: Post;
+  /** The video started playing. Counted once a day per member. */
+  recordTutorialPlay: TutorialActivityResult;
+  /** The member shared the video. Counted once a day per member. */
+  recordTutorialShare: TutorialActivityResult;
   recordUserContactAction: UserContactAction;
   /**
    * Convert a gift card's full value into Duncit Coins for the caller. The first
@@ -24662,6 +24675,11 @@ export type Mutation = {
   reportProfile: ContentReportReceipt;
   /** CI: a runner's periodic report. The answer says whether to stop. */
   reportStressRun: StressReportResult;
+  /**
+   * Report a Learnings video. Its title, description and picture are snapshotted
+   * server-side. Same REPORT_ALREADY_PENDING rule as reportPost.
+   */
+  reportTutorial: ContentReportReceipt;
   /** CI only: a chunk of the run's test cases, upserted. Answers how many were written. */
   reportUnitTestCases: Scalars['Int']['output'];
   /** CI only: a chunk of the run's test files, upserted. Answers how many were written. */
@@ -25380,6 +25398,8 @@ export type Mutation = {
   setSocialIdeaStatus: SocialIdea;
   /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
+  /** Publish or unpublish a tutorial without touching anything else. */
+  setTutorialStatus: Tutorial;
   setVenueActive: Venue;
   /** Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded. */
   setVenueCancellationTrigger: Venue;
@@ -25824,6 +25844,7 @@ export type Mutation = {
   togglePostLike: Post;
   toggleSavedPod: SavedPodState;
   toggleTutorialLike: TutorialLikeResult;
+  toggleTutorialSave: TutorialSaveResult;
   /** SCHEDULE, UNSCHEDULE, START, PAUSE, RESUME, COMPLETE, CANCEL or ARCHIVE. */
   transitionPodChallenge: PodChallenge;
   /**
@@ -26115,6 +26136,7 @@ export type Mutation = {
   updateTicketPriority: Ticket;
   updateTicketStatus: Ticket;
   updateTutorial: Tutorial;
+  updateTutorialSettings: TutorialSettings;
   updateTutorialTopic: TutorialTopic;
   updateUnitTestSettings: UnitTestSettings;
   updateUploadSettings: UploadSetting;
@@ -28910,6 +28932,11 @@ export type MutationDownloadIosSigningFileArgs = {
 };
 
 
+export type MutationDownloadTutorialArgs = {
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDraftIgLeadMessageArgs = {
   id: Scalars['ID']['input'];
 };
@@ -29767,6 +29794,7 @@ export type MutationMarkTicketReadArgs = {
 
 
 export type MutationMarkTutorialWatchedArgs = {
+  manual?: InputMaybe<Scalars['Boolean']['input']>;
   tutorial_id: Scalars['ID']['input'];
 };
 
@@ -30033,6 +30061,12 @@ export type MutationRatePodChallengeCompetitorArgs = {
 };
 
 
+export type MutationRateTutorialArgs = {
+  helpful?: InputMaybe<Scalars['Boolean']['input']>;
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
 export type MutationReachPodChallengeCheckpointArgs = {
   code: Scalars['String']['input'];
   id: Scalars['ID']['input'];
@@ -30180,6 +30214,16 @@ export type MutationRecordSocialFollowerMessageArgs = {
 
 export type MutationRecordStoryViewArgs = {
   post_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRecordTutorialPlayArgs = {
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRecordTutorialShareArgs = {
+  tutorial_id: Scalars['ID']['input'];
 };
 
 
@@ -30570,6 +30614,13 @@ export type MutationReportProfileArgs = {
 
 export type MutationReportStressRunArgs = {
   input: ReportStressRunInput;
+};
+
+
+export type MutationReportTutorialArgs = {
+  details?: InputMaybe<Scalars['String']['input']>;
+  reason: Scalars['String']['input'];
+  tutorial_id: Scalars['ID']['input'];
 };
 
 
@@ -32102,6 +32153,12 @@ export type MutationSetStoreIssueReviewerMessageArgs = {
 };
 
 
+export type MutationSetTutorialStatusArgs = {
+  status: TutorialStatus;
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
 export type MutationSetVenueActiveArgs = {
   active: Scalars['Boolean']['input'];
   venue_doc_id: Scalars['ID']['input'];
@@ -33193,6 +33250,11 @@ export type MutationToggleTutorialLikeArgs = {
 };
 
 
+export type MutationToggleTutorialSaveArgs = {
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
 export type MutationTransitionPodChallengeArgs = {
   action: Scalars['String']['input'];
   id: Scalars['ID']['input'];
@@ -34225,6 +34287,11 @@ export type MutationUpdateTicketStatusArgs = {
 export type MutationUpdateTutorialArgs = {
   input: TutorialInput;
   tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateTutorialSettingsArgs = {
+  input: TutorialSettingsInput;
 };
 
 
@@ -45095,12 +45162,22 @@ export type Query = {
   truecallerWebState: TruecallerWebState;
   /** A tutorial's comments, newest first. */
   tutorialComments: TutorialCommentPage;
+  /** Views, plays, likes, comments, saves, shares, downloads, ratings and tracked link clicks from one day to another (yyyy-MM-dd, both included), for every video or one. */
+  tutorialInsights: TutorialInsights;
+  /** Which actions the apps offer members on a tutorial. */
+  tutorialOptions: TutorialOptions;
+  /** Support > Learnings > Settings. */
+  tutorialSettings: TutorialSettings;
   tutorialStats: TutorialStats;
   /** Active topics (Support staff may ask for inactive ones too). */
   tutorialTopics: Array<TutorialTopic>;
   /** Server-side table page over tutorial topics. */
   tutorialTopicsTable: TutorialTopicTablePage;
-  /** Published tutorials for the signed-in member, with their own like/watched flags. */
+  /**
+   * Published tutorials for the signed-in member, with their own like, save,
+   * rating and watched flags. "saved" and "unwatched" narrow to the member's own;
+   * "focus" puts the tutorial a shared link names first on page 1.
+   */
   tutorials: TutorialPage;
   /** Server-side table page (search/filter/sort/paginate) over every tutorial. */
   tutorialsTable: TutorialTablePage;
@@ -50552,6 +50629,13 @@ export type QueryTutorialCommentsArgs = {
 };
 
 
+export type QueryTutorialInsightsArgs = {
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  tutorial_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryTutorialTopicsArgs = {
   include_inactive?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -50563,11 +50647,14 @@ export type QueryTutorialTopicsTableArgs = {
 
 
 export type QueryTutorialsArgs = {
+  focus?: InputMaybe<Scalars['ID']['input']>;
   language?: InputMaybe<TutorialLanguage>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
+  saved?: InputMaybe<Scalars['Boolean']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
   topic?: InputMaybe<Scalars['String']['input']>;
+  unwatched?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -53231,7 +53318,9 @@ export type ReportTargetType =
   | 'POST'
   | 'PRODUCT'
   | 'PROFILE'
-  | 'STORY';
+  | 'STORY'
+  /** A Learnings video published by Support. */
+  | 'TUTORIAL';
 
 export type ReportUnitTestCasesInput = {
   /** At most 500. */
@@ -53792,6 +53881,8 @@ export type ShareLinkTarget =
   | 'POST'
   | 'PROFILE'
   | 'REFERRAL'
+  /** A Learnings video. */
+  | 'TUTORIAL'
   /** A venue's food menu — what the QR on a table label opens. */
   | 'VENUE_MENU'
   /** A venue's public page, published by its owner. */
@@ -62581,12 +62672,28 @@ export type Tutorial = {
   comment_count: Scalars['Int']['output'];
   created_at: Scalars['String']['output'];
   description: Scalars['String']['output'];
+  /** Members who downloaded it, counted once a day each. */
+  download_count: Scalars['Int']['output'];
   duration_sec: Scalars['Int']['output'];
+  /** The signed-in member's 'was this helpful?' answer; null when they gave none. */
+  helpful_by_me?: Maybe<Scalars['Boolean']['output']>;
+  /** Members whose answer to 'was this helpful?' is yes. */
+  helpful_count: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   language: TutorialLanguage;
   like_count: Scalars['Int']['output'];
   /** The signed-in member liked it (always false on the Support table). */
   liked_by_me: Scalars['Boolean']['output'];
+  /** Members whose answer to 'was this helpful?' is no. */
+  not_helpful_count: Scalars['Int']['output'];
+  /** Members who started it, counted once a day each. */
+  play_count: Scalars['Int']['output'];
+  /** Members who have it saved now. */
+  save_count: Scalars['Int']['output'];
+  /** The signed-in member saved it (always false on the Support table). */
+  saved_by_me: Scalars['Boolean']['output'];
+  /** Members who shared it, counted once a day each. */
+  share_count: Scalars['Int']['output'];
   sort_order: Scalars['Int']['output'];
   status: TutorialStatus;
   thumbnail_url: Scalars['String']['output'];
@@ -62598,6 +62705,13 @@ export type Tutorial = {
   view_count: Scalars['Int']['output'];
   /** The signed-in member has watched it (always false on the Support table). */
   watched_by_me: Scalars['Boolean']['output'];
+};
+
+export type TutorialActivityResult = {
+  __typename?: 'TutorialActivityResult';
+  /** The tutorial's total after this call. */
+  count: Scalars['Int']['output'];
+  tutorial_id: Scalars['ID']['output'];
 };
 
 export type TutorialComment = {
@@ -62621,6 +62735,14 @@ export type TutorialCommentPage = {
   total: Scalars['Int']['output'];
 };
 
+export type TutorialDownload = {
+  __typename?: 'TutorialDownload';
+  file_name: Scalars['String']['output'];
+  tutorial_id: Scalars['ID']['output'];
+  /** Saves the stored file instead of playing it. */
+  url: Scalars['String']['output'];
+};
+
 export type TutorialInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   duration_sec?: InputMaybe<Scalars['Int']['input']>;
@@ -62631,6 +62753,83 @@ export type TutorialInput = {
   title: Scalars['String']['input'];
   topic: Scalars['String']['input'];
   video_url: Scalars['String']['input'];
+};
+
+/** One day of a Learnings report. */
+export type TutorialInsightDay = {
+  __typename?: 'TutorialInsightDay';
+  comments: Scalars['Int']['output'];
+  /** yyyy-MM-dd in the app timezone. */
+  date: Scalars['String']['output'];
+  downloads: Scalars['Int']['output'];
+  helpful: Scalars['Int']['output'];
+  likes: Scalars['Int']['output'];
+  not_helpful: Scalars['Int']['output'];
+  plays: Scalars['Int']['output'];
+  saves: Scalars['Int']['output'];
+  shares: Scalars['Int']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type TutorialInsightGroup = {
+  __typename?: 'TutorialInsightGroup';
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  plays: Scalars['Int']['output'];
+  views: Scalars['Int']['output'];
+};
+
+/** One video's figures over the range. */
+export type TutorialInsightRow = {
+  __typename?: 'TutorialInsightRow';
+  comments: Scalars['Int']['output'];
+  downloads: Scalars['Int']['output'];
+  helpful: Scalars['Int']['output'];
+  likes: Scalars['Int']['output'];
+  not_helpful: Scalars['Int']['output'];
+  plays: Scalars['Int']['output'];
+  saves: Scalars['Int']['output'];
+  shares: Scalars['Int']['output'];
+  status: TutorialStatus;
+  thumbnail_url: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  tutorial_id: Scalars['ID']['output'];
+  views: Scalars['Int']['output'];
+};
+
+/** What members did with Learnings over a range of days, all videos or one. */
+export type TutorialInsights = {
+  __typename?: 'TutorialInsights';
+  by_language: Array<TutorialInsightGroup>;
+  by_topic: Array<TutorialInsightGroup>;
+  comments: Scalars['Int']['output'];
+  /** Views that were played through. */
+  completed_views: Scalars['Int']['output'];
+  /** Completed views out of plays, as a percentage. */
+  completion_rate: Scalars['Float']['output'];
+  daily: Array<TutorialInsightDay>;
+  downloads: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  helpful: Scalars['Int']['output'];
+  /** Yes answers out of all 'was this helpful?' answers, as a percentage. */
+  helpful_rate: Scalars['Float']['output'];
+  likes: Scalars['Int']['output'];
+  /** Clicks on the tracked links members shared. */
+  link_clicks: Scalars['Int']['output'];
+  not_helpful: Scalars['Int']['output'];
+  /** Members who started a video, counted once a day per video. */
+  plays: Scalars['Int']['output'];
+  published_tutorials: Scalars['Int']['output'];
+  saves: Scalars['Int']['output'];
+  shares: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  /** Most watched first. */
+  top_tutorials: Array<TutorialInsightRow>;
+  total_tutorials: Scalars['Int']['output'];
+  /** Distinct members who watched at least one video in the range. */
+  unique_viewers: Scalars['Int']['output'];
+  /** Members who watched a video (played it through or marked it watched). */
+  views: Scalars['Int']['output'];
 };
 
 /** The language a tutorial is spoken in. */
@@ -62645,6 +62844,19 @@ export type TutorialLikeResult = {
   tutorial_id: Scalars['ID']['output'];
 };
 
+/** The actions the apps offer on a tutorial — Support's switches, for members. */
+export type TutorialOptions = {
+  __typename?: 'TutorialOptions';
+  allow_comments: Scalars['Boolean']['output'];
+  allow_download: Scalars['Boolean']['output'];
+  allow_rating: Scalars['Boolean']['output'];
+  allow_report: Scalars['Boolean']['output'];
+  allow_save: Scalars['Boolean']['output'];
+  allow_share: Scalars['Boolean']['output'];
+  /** Members may open a video's numbers. */
+  show_insights: Scalars['Boolean']['output'];
+};
+
 export type TutorialPage = {
   __typename?: 'TutorialPage';
   has_more: Scalars['Boolean']['output'];
@@ -62652,6 +62864,68 @@ export type TutorialPage = {
   page_size: Scalars['Int']['output'];
   rows: Array<Tutorial>;
   total: Scalars['Int']['output'];
+};
+
+export type TutorialRatingResult = {
+  __typename?: 'TutorialRatingResult';
+  /** The member's answer now; null when they took it back. */
+  helpful?: Maybe<Scalars['Boolean']['output']>;
+  helpful_count: Scalars['Int']['output'];
+  not_helpful_count: Scalars['Int']['output'];
+  tutorial_id: Scalars['ID']['output'];
+};
+
+export type TutorialSaveResult = {
+  __typename?: 'TutorialSaveResult';
+  save_count: Scalars['Int']['output'];
+  saved: Scalars['Boolean']['output'];
+  tutorial_id: Scalars['ID']['output'];
+};
+
+/** Support > Learnings > Settings: storage, validations and member actions. */
+export type TutorialSettings = {
+  __typename?: 'TutorialSettings';
+  allow_comments: Scalars['Boolean']['output'];
+  allow_download: Scalars['Boolean']['output'];
+  allow_rating: Scalars['Boolean']['output'];
+  allow_report: Scalars['Boolean']['output'];
+  allow_save: Scalars['Boolean']['output'];
+  allow_share: Scalars['Boolean']['output'];
+  allowed_video_formats: Array<Scalars['String']['output']>;
+  /** The cap that really applies: max_video_mb, or ImageKit's ceiling when the videos are kept there. */
+  effective_max_video_mb: Scalars['Int']['output'];
+  max_duration_sec: Scalars['Int']['output'];
+  max_video_mb: Scalars['Int']['output'];
+  min_duration_sec: Scalars['Int']['output'];
+  require_description: Scalars['Boolean']['output'];
+  require_thumbnail: Scalars['Boolean']['output'];
+  require_vertical: Scalars['Boolean']['output'];
+  show_insights: Scalars['Boolean']['output'];
+  updated_at: Scalars['String']['output'];
+  /** AUTO: ImageKit up to its 20 MB ceiling, the VPS above it. VPS or IMAGEKIT: always there. */
+  video_storage: UploadStorage;
+};
+
+export type TutorialSettingsInput = {
+  allow_comments: Scalars['Boolean']['input'];
+  allow_download: Scalars['Boolean']['input'];
+  allow_rating: Scalars['Boolean']['input'];
+  allow_report: Scalars['Boolean']['input'];
+  allow_save: Scalars['Boolean']['input'];
+  allow_share: Scalars['Boolean']['input'];
+  /** Any of mp4, mov, webm, m4v; at least one. */
+  allowed_video_formats: Array<Scalars['String']['input']>;
+  /** 1 to 900. */
+  max_duration_sec: Scalars['Int']['input'];
+  /** 1 to 300. */
+  max_video_mb: Scalars['Int']['input'];
+  /** 0 to 900, and not more than max_duration_sec. */
+  min_duration_sec: Scalars['Int']['input'];
+  require_description: Scalars['Boolean']['input'];
+  require_thumbnail: Scalars['Boolean']['input'];
+  require_vertical: Scalars['Boolean']['input'];
+  show_insights: Scalars['Boolean']['input'];
+  video_storage: UploadStorage;
 };
 
 /** Support dashboard totals for Tutorials. */

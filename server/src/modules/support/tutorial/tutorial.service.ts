@@ -1,9 +1,24 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { TutorialModel, TutorialTopicModel, type ITutorial, type ITutorialTopic } from './tutorial.model';
-import { TutorialCommentModel, TutorialLikeModel, TutorialViewModel } from './tutorialEngagement.model';
+import {
+  TutorialModel,
+  TutorialTopicModel,
+  type ITutorial,
+  type ITutorialTopic,
+  type TutorialStatus,
+} from './tutorial.model';
+import {
+  TutorialActivityModel,
+  TutorialCommentModel,
+  TutorialLikeModel,
+  TutorialRatingModel,
+  TutorialSaveModel,
+  TutorialViewModel,
+} from './tutorialEngagement.model';
 import { isDuplicateKey, notFound, toObjectId, toTopicPub, toTutorialPub } from './tutorial.mappers';
+import { assertTutorialRules } from './tutorial.rules';
+import { tutorialSettingsService } from './tutorialSettings.service';
 import type { TutorialInput, TutorialTopicInput } from './tutorial.validator';
 
 /** Allowlists for the shared table engine (tutorialsTable — DUNCIT TABLE CONTRACT v1). */
@@ -19,6 +34,10 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     view_count: 'view_count',
     like_count: 'like_count',
     comment_count: 'comment_count',
+    share_count: 'share_count',
+    save_count: 'save_count',
+    helpful_count: 'helpful_count',
+    download_count: 'download_count',
     created_at: 'created_at',
     updated_at: 'updated_at',
   },
@@ -31,6 +50,10 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     view_count: { type: 'number' },
     like_count: { type: 'number' },
     comment_count: { type: 'number' },
+    share_count: { type: 'number' },
+    save_count: { type: 'number' },
+    helpful_count: { type: 'number' },
+    download_count: { type: 'number' },
     created_at: { type: 'date' },
   },
   defaultSort: { sort_order: 1, created_at: -1 },
@@ -75,6 +98,7 @@ export const tutorialService = {
 
   async create(input: TutorialInput, actorId: string) {
     await assertTopicExists(input.topic);
+    await assertTutorialRules(input, await tutorialSettingsService.get());
     const doc = await TutorialModel.create({
       ...tutorialFields(input),
       created_by: Types.ObjectId.isValid(actorId) ? new Types.ObjectId(actorId) : null,
@@ -85,12 +109,23 @@ export const tutorialService = {
   async update(id: string, input: TutorialInput) {
     const _id = toObjectId(id, 'tutorial_id');
     await assertTopicExists(input.topic);
+    const current = await TutorialModel.findById(_id).select('video_url').lean();
+    if (!current) throw notFound('Tutorial');
+    await assertTutorialRules(input, await tutorialSettingsService.get(), current.video_url);
     const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: tutorialFields(input) }, { new: true });
     if (!doc) throw notFound('Tutorial');
     return toTutorialPub(doc);
   },
 
-  /** Removes the tutorial and every like, comment and view hanging off it. */
+  /** Publish or unpublish, and nothing else — the table's own switch. */
+  async setStatus(id: string, status: TutorialStatus) {
+    const _id = toObjectId(id, 'tutorial_id');
+    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: { status } }, { new: true });
+    if (!doc) throw notFound('Tutorial');
+    return toTutorialPub(doc);
+  },
+
+  /** Removes the tutorial and everything members did with it. */
   async remove(id: string) {
     const _id = toObjectId(id, 'tutorial_id');
     const result = await TutorialModel.deleteOne({ _id });
@@ -99,6 +134,9 @@ export const tutorialService = {
       TutorialLikeModel.deleteMany({ tutorial_id: _id }),
       TutorialCommentModel.deleteMany({ tutorial_id: _id }),
       TutorialViewModel.deleteMany({ tutorial_id: _id }),
+      TutorialSaveModel.deleteMany({ tutorial_id: _id }),
+      TutorialRatingModel.deleteMany({ tutorial_id: _id }),
+      TutorialActivityModel.deleteMany({ tutorial_id: _id }),
     ]);
     return true;
   },

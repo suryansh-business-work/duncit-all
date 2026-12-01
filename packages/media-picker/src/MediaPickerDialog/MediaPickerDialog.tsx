@@ -8,7 +8,7 @@ import SelectionTray from '../SelectionTray';
 import { useDeviceUpload } from '../useDeviceUpload';
 import { useMediaSelection } from '../useMediaSelection';
 import type { MediaPickerDialogProps } from '../types';
-import { doneLabel } from './doneLabel';
+import { doneLabel, pickNoun } from './doneLabel';
 import type { PickerTab } from './pickerTabs';
 import PickerTitle from './PickerTitle';
 import PickerPanels from './PickerPanels';
@@ -34,12 +34,10 @@ export default function MediaPickerDialog({
   deviceOnly = false,
   detectDuplicates = false,
   cropKey,
+  videoRules,
 }: Readonly<MediaPickerDialogProps>) {
   const { t } = useTranslation();
   const onPhone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
-  // Resolved in the body, not as a default parameter: a hook cannot run in
-  // the parameter list, and a caller-supplied heading must still win.
-  const heading = title ?? t('media.picker.title');
   const headingId = useId();
   const titleRowId = useId();
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +53,10 @@ export default function MediaPickerDialog({
 
   const allowImage = useMemo(() => /image\//.test(accept) || accept === '*', [accept]);
   const allowVideo = useMemo(() => /video\//.test(accept) || accept === '*', [accept]);
+  const videoOnly = allowVideo && !allowImage;
+  // Resolved in the body, not as a default parameter: a hook cannot run in
+  // the parameter list, and a caller-supplied heading must still win.
+  const heading = title ?? t(videoOnly ? 'media.picker.titleVideo' : 'media.picker.title');
   // Documents are opt-in: an explicit prop wins, otherwise a pdf in the accept
   // list enables them (how every call site drives this today).
   const allowDocs = useMemo(
@@ -91,6 +93,7 @@ export default function MediaPickerDialog({
     clearAfterUpload: multi,
     detectDuplicates,
     lockedCropKey: cropKey,
+    videoRules,
     setError,
   });
 
@@ -99,8 +102,8 @@ export default function MediaPickerDialog({
   // on the way out, so "chose a picture but never sent it" stops being a state
   // the reader can leave the dialog in.
   const pendingFile = tab === 'device' && Boolean(device.picked);
-  // A PDF is not an image — the button names what the reader actually chose.
-  const pendingDocument = pendingFile && device.picked?.type === 'application/pdf';
+  // The button names what the reader actually chose: an image, a video or a PDF.
+  const noun = pickNoun(pendingFile ? device.picked : null, videoOnly);
 
   const done = async () => {
     const uploaded = pendingFile ? await device.uploadFromDevice() : null;
@@ -117,7 +120,7 @@ export default function MediaPickerDialog({
   // not in the tray yet, hence the +1.
   const pickCount = selection.urls.length + (pendingFile ? 1 : 0);
 
-  const buttonLabel = doneLabel(t, { count: pickCount, uploading: device.uploading, pendingDocument });
+  const buttonLabel = doneLabel(t, { count: pickCount, uploading: device.uploading, noun });
 
   useEffect(() => {
     if (!open) return;
@@ -158,6 +161,12 @@ export default function MediaPickerDialog({
           </Alert>
         )}
 
+        {pendingFile && device.ruleProblem && (
+          <Alert severity="warning" sx={{ mb: 2 }} data-testid="media-picker-rule-problem">
+            {device.ruleProblem}
+          </Alert>
+        )}
+
         {multi && (
           <SelectionTray
             urls={selection.urls}
@@ -171,6 +180,7 @@ export default function MediaPickerDialog({
           tab={tab}
           device={device}
           accept={accept}
+          videoRules={videoRules}
           allowImage={allowImage}
           allowVideo={allowVideo}
           open={open}
@@ -190,6 +200,7 @@ export default function MediaPickerDialog({
         showDone={multi || tab === 'device'}
         uploading={device.uploading}
         pickCount={pickCount}
+        blocked={pendingFile && Boolean(device.ruleProblem)}
         buttonLabel={buttonLabel}
         onCancel={onClose}
         onDone={done}

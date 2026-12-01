@@ -17,6 +17,7 @@ import {
 import { sendContentReportMessage, sendReportNotice, type ReportNotice } from './report.email';
 import { reportCategoryService } from './reportCategory.service';
 import { takeDownChatMessage } from './report.message';
+import { takeDownTutorial } from './report.tutorial';
 import { sendReportReceivedWhatsApp } from './report.whatsapp';
 import { alertStaff } from '@services/notify/staffAlert';
 import {
@@ -191,6 +192,13 @@ export interface ReportTargetSnapshot {
 
 const toOid = (value: string | null | undefined) =>
   value && Types.ObjectId.isValid(value) ? new Types.ObjectId(value) : null;
+
+/** How a reported thing is removed for everyone; null for a kind that cannot be from here. */
+function takeDownOf(type: ReportTargetType): ((id: string) => Promise<unknown>) | null {
+  if (POST_TARGETS.has(type)) return (id) => postService.takeDown(id);
+  if (type === 'MESSAGE') return takeDownChatMessage;
+  return type === 'TUTORIAL' ? takeDownTutorial : null;
+}
 
 async function findOrFail(id: string): Promise<IContentReport> {
   if (!Types.ObjectId.isValid(id)) fail('BAD_USER_INPUT', 'Invalid report id');
@@ -440,15 +448,11 @@ export const reportService = {
    */
   async takeDown(handlerId: string, id: string, note?: string | null) {
     const doc = await findOrFail(id);
-    const isMessage = doc.target_type === 'MESSAGE';
-    if (!POST_TARGETS.has(doc.target_type) && !isMessage) {
-      fail('BAD_USER_INPUT', 'This kind of content cannot be taken down from here');
-    }
+    const remove = takeDownOf(doc.target_type);
+    if (!remove) fail('BAD_USER_INPUT', 'This kind of content cannot be taken down from here');
     if (doc.target_removed_at) fail('CONFLICT', 'This content has already been taken down');
 
-    const removed = isMessage
-      ? await takeDownChatMessage(doc.target_id.toString())
-      : await postService.takeDown(doc.target_id.toString());
+    const removed = await remove(doc.target_id.toString());
     if (!removed) fail('CONFLICT', 'This content is already gone, so there is nothing to take down');
     const moved = await closeTarget(doc, handlerId, {
       status: 'ACTIONED',

@@ -1,6 +1,7 @@
 import type { useTranslation } from '../i18n/useTranslation';
 import type { UploadStage } from '../useDeviceUpload';
 import type { UploadSettings } from '../types';
+import { withVideoRules, type VideoRules } from '../videoRules';
 
 /** Just the translate function, so the helpers below stay at module scope. */
 type Translate = ReturnType<typeof useTranslation>['t'];
@@ -11,6 +12,7 @@ export function dropHints(
   accept: string,
   settings: UploadSettings | null,
   t: Translate,
+  rules?: VideoRules,
 ): { label: string; hint: string } {
   const imageMb = settings?.max_image_mb ?? 15;
   const videoMb = settings?.max_video_mb ?? 100;
@@ -18,6 +20,23 @@ export function dropHints(
     return { label: t('media.device.choosePdf'), hint: t('media.device.hintPdf') };
   }
   if (/video\//i.test(accept) && !/image\//i.test(accept)) {
+    // A picker with its own rules states those, and not where the file is kept:
+    // a feature may keep its videos somewhere other than ImageKit.
+    if (rules) {
+      const caps = withVideoRules(
+        { maxVideoMb: videoMb, allowedVideoFormats: settings?.allowed_video_formats },
+        rules,
+      );
+      return {
+        label: t('media.device.chooseVideo'),
+        hint: t('media.device.hintVideoRules', {
+          vars: {
+            formats: (caps.allowedVideoFormats ?? []).join(', ').toUpperCase(),
+            mb: caps.maxVideoMb ?? videoMb,
+          },
+        }),
+      };
+    }
     return {
       label: t('media.device.chooseVideo'),
       hint: t('media.device.hintVideo', { vars: { mb: videoMb } }),

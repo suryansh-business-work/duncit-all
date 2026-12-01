@@ -37,10 +37,26 @@ export const tutorialTypeDefs = /* GraphQL */ `
     comment_count: Int!
     "Unique members who watched it."
     view_count: Int!
+    "Members who started it, counted once a day each."
+    play_count: Int!
+    "Members who shared it, counted once a day each."
+    share_count: Int!
+    "Members who downloaded it, counted once a day each."
+    download_count: Int!
+    "Members who have it saved now."
+    save_count: Int!
+    "Members whose answer to 'was this helpful?' is yes."
+    helpful_count: Int!
+    "Members whose answer to 'was this helpful?' is no."
+    not_helpful_count: Int!
     "The signed-in member liked it (always false on the Support table)."
     liked_by_me: Boolean!
     "The signed-in member has watched it (always false on the Support table)."
     watched_by_me: Boolean!
+    "The signed-in member saved it (always false on the Support table)."
+    saved_by_me: Boolean!
+    "The signed-in member's 'was this helpful?' answer; null when they gave none."
+    helpful_by_me: Boolean
     created_at: String!
     updated_at: String!
   }
@@ -76,6 +92,163 @@ export const tutorialTypeDefs = /* GraphQL */ `
     tutorial_id: ID!
     liked: Boolean!
     like_count: Int!
+  }
+
+  type TutorialSaveResult {
+    tutorial_id: ID!
+    saved: Boolean!
+    save_count: Int!
+  }
+
+  type TutorialRatingResult {
+    tutorial_id: ID!
+    "The member's answer now; null when they took it back."
+    helpful: Boolean
+    helpful_count: Int!
+    not_helpful_count: Int!
+  }
+
+  type TutorialActivityResult {
+    tutorial_id: ID!
+    "The tutorial's total after this call."
+    count: Int!
+  }
+
+  type TutorialDownload {
+    tutorial_id: ID!
+    "Saves the stored file instead of playing it."
+    url: String!
+    file_name: String!
+  }
+
+  "The actions the apps offer on a tutorial — Support's switches, for members."
+  type TutorialOptions {
+    allow_comments: Boolean!
+    allow_share: Boolean!
+    allow_download: Boolean!
+    allow_save: Boolean!
+    allow_rating: Boolean!
+    allow_report: Boolean!
+    "Members may open a video's numbers."
+    show_insights: Boolean!
+  }
+
+  "Support > Learnings > Settings: storage, validations and member actions."
+  type TutorialSettings {
+    "AUTO: ImageKit up to its 20 MB ceiling, the VPS above it. VPS or IMAGEKIT: always there."
+    video_storage: UploadStorage!
+    max_video_mb: Int!
+    "The cap that really applies: max_video_mb, or ImageKit's ceiling when the videos are kept there."
+    effective_max_video_mb: Int!
+    allowed_video_formats: [String!]!
+    min_duration_sec: Int!
+    max_duration_sec: Int!
+    require_vertical: Boolean!
+    require_thumbnail: Boolean!
+    require_description: Boolean!
+    allow_comments: Boolean!
+    allow_share: Boolean!
+    allow_download: Boolean!
+    allow_save: Boolean!
+    allow_rating: Boolean!
+    allow_report: Boolean!
+    show_insights: Boolean!
+    updated_at: String!
+  }
+
+  input TutorialSettingsInput {
+    video_storage: UploadStorage!
+    "1 to 300."
+    max_video_mb: Int!
+    "Any of mp4, mov, webm, m4v; at least one."
+    allowed_video_formats: [String!]!
+    "0 to 900, and not more than max_duration_sec."
+    min_duration_sec: Int!
+    "1 to 900."
+    max_duration_sec: Int!
+    require_vertical: Boolean!
+    require_thumbnail: Boolean!
+    require_description: Boolean!
+    allow_comments: Boolean!
+    allow_share: Boolean!
+    allow_download: Boolean!
+    allow_save: Boolean!
+    allow_rating: Boolean!
+    allow_report: Boolean!
+    show_insights: Boolean!
+  }
+
+  "One day of a Learnings report."
+  type TutorialInsightDay {
+    "yyyy-MM-dd in the app timezone."
+    date: String!
+    plays: Int!
+    views: Int!
+    likes: Int!
+    comments: Int!
+    saves: Int!
+    shares: Int!
+    downloads: Int!
+    helpful: Int!
+    not_helpful: Int!
+  }
+
+  "One video's figures over the range."
+  type TutorialInsightRow {
+    tutorial_id: ID!
+    title: String!
+    thumbnail_url: String!
+    status: TutorialStatus!
+    plays: Int!
+    views: Int!
+    likes: Int!
+    comments: Int!
+    saves: Int!
+    shares: Int!
+    downloads: Int!
+    helpful: Int!
+    not_helpful: Int!
+  }
+
+  type TutorialInsightGroup {
+    key: String!
+    label: String!
+    views: Int!
+    plays: Int!
+  }
+
+  "What members did with Learnings over a range of days, all videos or one."
+  type TutorialInsights {
+    from: String!
+    to: String!
+    total_tutorials: Int!
+    published_tutorials: Int!
+    "Members who started a video, counted once a day per video."
+    plays: Int!
+    "Members who watched a video (played it through or marked it watched)."
+    views: Int!
+    "Views that were played through."
+    completed_views: Int!
+    "Distinct members who watched at least one video in the range."
+    unique_viewers: Int!
+    likes: Int!
+    comments: Int!
+    saves: Int!
+    shares: Int!
+    downloads: Int!
+    helpful: Int!
+    not_helpful: Int!
+    "Clicks on the tracked links members shared."
+    link_clicks: Int!
+    "Completed views out of plays, as a percentage."
+    completion_rate: Float!
+    "Yes answers out of all 'was this helpful?' answers, as a percentage."
+    helpful_rate: Float!
+    daily: [TutorialInsightDay!]!
+    "Most watched first."
+    top_tutorials: [TutorialInsightRow!]!
+    by_topic: [TutorialInsightGroup!]!
+    by_language: [TutorialInsightGroup!]!
   }
 
   type TutorialWatchResult {
@@ -142,8 +315,27 @@ export const tutorialTypeDefs = /* GraphQL */ `
   }
 
   extend type Query {
-    "Published tutorials for the signed-in member, with their own like/watched flags."
-    tutorials(search: String, topic: String, language: TutorialLanguage, page: Int, page_size: Int): TutorialPage!
+    """
+    Published tutorials for the signed-in member, with their own like, save,
+    rating and watched flags. "saved" and "unwatched" narrow to the member's own;
+    "focus" puts the tutorial a shared link names first on page 1.
+    """
+    tutorials(
+      search: String
+      topic: String
+      language: TutorialLanguage
+      saved: Boolean
+      unwatched: Boolean
+      focus: ID
+      page: Int
+      page_size: Int
+    ): TutorialPage!
+    "Which actions the apps offer members on a tutorial."
+    tutorialOptions: TutorialOptions!
+    "Support > Learnings > Settings."
+    tutorialSettings: TutorialSettings!
+    "Views, plays, likes, comments, saves, shares, downloads, ratings and tracked link clicks from one day to another (yyyy-MM-dd, both included), for every video or one."
+    tutorialInsights(from: String!, to: String!, tutorial_id: ID): TutorialInsights!
     "Active topics (Support staff may ask for inactive ones too)."
     tutorialTopics(include_inactive: Boolean): [TutorialTopic!]!
     "A tutorial's comments, newest first."
@@ -158,6 +350,9 @@ export const tutorialTypeDefs = /* GraphQL */ `
   extend type Mutation {
     createTutorial(input: TutorialInput!): Tutorial!
     updateTutorial(tutorial_id: ID!, input: TutorialInput!): Tutorial!
+    "Publish or unpublish a tutorial without touching anything else."
+    setTutorialStatus(tutorial_id: ID!, status: TutorialStatus!): Tutorial!
+    updateTutorialSettings(input: TutorialSettingsInput!): TutorialSettings!
     deleteTutorial(tutorial_id: ID!): Boolean!
     createTutorialTopic(input: TutorialTopicInput!): TutorialTopic!
     updateTutorialTopic(topic_id: ID!, input: TutorialTopicInput!): TutorialTopic!
@@ -165,7 +360,19 @@ export const tutorialTypeDefs = /* GraphQL */ `
     toggleTutorialLike(tutorial_id: ID!): TutorialLikeResult!
     addTutorialComment(tutorial_id: ID!, text: String!): TutorialComment!
     deleteMyTutorialComment(comment_id: ID!): Boolean!
-    "Idempotent: the first call per member counts one view; later calls change nothing."
-    markTutorialWatched(tutorial_id: ID!): TutorialWatchResult!
+    """
+    Idempotent: the first call per member counts one view; later calls change
+    nothing. "manual" marks it watched from the menu, without a play-through.
+    """
+    markTutorialWatched(tutorial_id: ID!, manual: Boolean): TutorialWatchResult!
+    toggleTutorialSave(tutorial_id: ID!): TutorialSaveResult!
+    "Was this helpful? true, false, or null to take the answer back."
+    rateTutorial(tutorial_id: ID!, helpful: Boolean): TutorialRatingResult!
+    "The video started playing. Counted once a day per member."
+    recordTutorialPlay(tutorial_id: ID!): TutorialActivityResult!
+    "The member shared the video. Counted once a day per member."
+    recordTutorialShare(tutorial_id: ID!): TutorialActivityResult!
+    "The link that saves the video. Refused while downloads are switched off; counted once a day per member."
+    downloadTutorial(tutorial_id: ID!): TutorialDownload!
   }
 `;

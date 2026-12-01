@@ -1074,6 +1074,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tutorials: 'Learnings',
       tutorialVideos: 'Videos',
       tutorialTopics: 'Topics',
+      tutorialInsights: 'Insights',
+      tutorialSettings: 'Settings',
       featureFlags: 'Feature Flags',
       fields: 'Fields',
       files: 'Files',

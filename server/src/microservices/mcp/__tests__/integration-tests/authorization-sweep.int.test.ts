@@ -151,7 +151,14 @@ const MEMBER_UPLOADS = [
   'startVideoCompression',
   'uploadImageToImagekit',
 ];
-const REPORTING = ['reportChatMessage', 'reportPost', 'reportProfile', 'moderatePodContent', 'moderateProductContent'];
+const REPORTING = [
+  'reportChatMessage',
+  'reportPost',
+  'reportProfile',
+  'reportTutorial',
+  'moderatePodContent',
+  'moderateProductContent',
+];
 
 /**
  * Member-facing mutations filed under a console category, each read in the

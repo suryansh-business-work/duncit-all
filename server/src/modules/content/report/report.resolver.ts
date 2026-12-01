@@ -8,6 +8,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { reportService, type ReportMailRecipient } from './report.service';
 import { profileReportSnapshot } from './report.profile';
 import { chatMessageReportSnapshot } from './report.message';
+import { tutorialReportSnapshot } from './report.tutorial';
 import { reportCategoryService, type ReportCategoryInput } from './reportCategory.service';
 
 const LEGAL_ROLES = ['SUPER_ADMIN', 'LEGAL_MANAGER'];
@@ -110,6 +111,18 @@ export const contentReportResolvers = {
     ) => {
       const user = requireAuth(ctx);
       const snapshot = await chatMessageReportSnapshot(args.message_id, user.id);
+      return reportService.submit(user.id, snapshot, {
+        reason: args.reason,
+        details: args.details,
+      });
+    },
+    reportTutorial: async (
+      _p: unknown,
+      args: { tutorial_id: string; reason: string; details?: string | null },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireAuth(ctx);
+      const snapshot = await tutorialReportSnapshot(args.tutorial_id);
       return reportService.submit(user.id, snapshot, {
         reason: args.reason,
         details: args.details,

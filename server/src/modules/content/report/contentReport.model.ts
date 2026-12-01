@@ -16,7 +16,8 @@ export type ReportTargetType =
   | 'CLUB'
   | 'PROFILE'
   | 'PRODUCT'
-  | 'MESSAGE';
+  | 'MESSAGE'
+  | 'TUTORIAL';
 export const REPORT_TARGET_TYPES: ReportTargetType[] = [
   'STORY',
   'POST',
@@ -25,6 +26,7 @@ export const REPORT_TARGET_TYPES: ReportTargetType[] = [
   'PROFILE',
   'PRODUCT',
   'MESSAGE',
+  'TUTORIAL',
 ];
 
 /** Where the Legal team has taken it. */

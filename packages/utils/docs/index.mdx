@@ -1619,10 +1619,12 @@ if (shouldExtendReelFeed(activeIndex, reels.length)) setCycles((count) => count 
 ### Learnings (tutorials) — `tutorials`
 
 The Learnings page (mWeb `/learnings`, the native `Tutorials` screen at linking path `learnings`; code keeps the tutorial name) reads its
-filters from the URL — `q`, `topic`, `lang` and `v` (a tutorial to bring to the
-front, which is what a shared link carries). A video counts as watched once 90%
-of it has played, or when it ends; both apps call `markTutorialWatched` once at
-that point and the server keeps it idempotent.
+filters from the URL — `q`, `topic`, `lang`, `show` (`saved` or `unwatched`) and
+`v` (a tutorial to bring to the front, which is what a shared link carries). A
+video counts as started after three seconds and as watched once 90% of it has
+played, or when it ends; both apps report each once and the server keeps them
+idempotent. The three-dot menu, the "was this helpful?" arithmetic and the
+insights list come from here too, so both apps offer exactly the same.
 
 ```ts
 const filters = parseTutorialFilters((name) => searchParams.get(name));
@@ -1635,11 +1637,20 @@ if (hasWatchedEnough(video.currentTime, video.duration)) markWatched();
 | `parseTutorialFilters` | `(read: (name) => unknown) => TutorialFilters` | — | Unknown languages are dropped; every value is trimmed. |
 | `tutorialFilterParams` | `(filters) => Record<string, string>` | — | Only the set filters, so a clean feed has a clean URL. |
 | `tutorialFeedVariables` | `(filters, page?) => variables` | — | The `tutorials` query variables, empty filters sent as null. |
-| `hasTutorialFilters` | `(filters) => boolean` | — | Whether search, topic or language narrows the feed. |
+| `hasTutorialFilters` | `(filters) => boolean` | — | Whether search, topic, language or show narrows the feed. |
+| `tutorialSheetFilterCount` | `(filters) => number` | — | How many choices the filter sheet holds — the number on its button. |
+| `NO_TUTORIAL_FILTERS` | `TutorialFilters` | — | Every filter off. |
+| `tutorialMenu` | `(item, options) => TutorialMenuItem[]` | — | The three-dot menu for this member, under Support's switches (`tutorialOptions`). |
+| `DEFAULT_TUTORIAL_OPTIONS` | `TutorialOptionFlags` | — | What the apps offer until the switches arrive; the server's own defaults. |
+| `nextTutorialRating` / `withTutorialRating` | `(item, helpful)` / `(item, next)` | — | The answer a tap sends (the same one again takes it back), and the card after it. |
+| `withTutorialSave` | `(item) => { saved_by_me, save_count }` | — | The card after a tap on save. |
+| `tutorialInsightFigures` | `(item) => { key, labelKey, value }[]` | — | What "Insights" shows a member about one video. |
+| `hasStartedTutorial` | `(position) => boolean` | — | True from `TUTORIAL_PLAY_SECONDS` (3). |
 | `hasWatchedEnough` | `(position, duration) => boolean` | — | True at `TUTORIAL_WATCHED_RATIO` (0.9); a zero or unknown duration never counts. |
 | `tutorialShareUrl` | `(origin, id) => string` | — | `<origin>/learnings?v=<id>`. |
 | `formatTutorialDuration` | `(seconds) => string` | — | `2:05`; an hour or more reads `1:02:05`. |
 | `withFocusedFirst` | `(rows, focusId) => rows` | — | Moves the shared tutorial to the front of its page. |
+| `TUTORIAL_SHOW_OPTIONS` | `{ value, labelKey }[]` | — | Saved / Not watched yet in the filter sheet. |
 | `TUTORIAL_LANGUAGE_OPTIONS` | `{ value, labelKey }[]` | — | The English / Hindi toggle; labels are `mweb.tutorials.*` keys. |
 | `TUTORIAL_COMMENT_MAX` | `500` | — | Same limit the server enforces. |
 

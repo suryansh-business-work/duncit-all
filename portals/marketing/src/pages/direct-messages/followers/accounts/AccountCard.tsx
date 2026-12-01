@@ -37,6 +37,9 @@ export default function AccountCard({ account, canManage, onRead, onImport }: Re
   const { t, locale } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const failed = account.last_read?.status === 'FAILED' && !account.reading;
+  // `count` would replace the formatted number, so the form of the sentence is picked here.
+  const followsKey = account.followers === 1 ? 'marketing.followers.followsCount.one' : 'marketing.followers.followsCount.other';
+  const follows = t(followsKey, { vars: { count: account.followers.toLocaleString(locale) } });
   const counts = [
     t('marketing.followers.listedCount', { vars: { count: account.listed.toLocaleString(locale) } }),
     ...(account.can_message ? [t('marketing.followers.reachableCount', { vars: { count: account.reachable.toLocaleString(locale) } })] : []),
@@ -58,7 +61,7 @@ export default function AccountCard({ account, canManage, onRead, onImport }: Re
               </Stack>
             </Stack>
           </Stack>
-          <Typography variant="body1">{t('marketing.followers.followsCount', { count: account.followers, vars: { count: account.followers.toLocaleString(locale) } })}</Typography>
+          <Typography variant="body1">{follows}</Typography>
           <Stack component="ul" spacing={0.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
             {counts.map((line) => (
               <Typography key={line} component="li" variant="body2" color="text.secondary">

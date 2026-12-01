@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
-import { Alert, Box, Card, CardContent, Chip, Link, Stack, Typography } from '@mui/material';
+import { Alert, Box, Card, CardContent, Checkbox, Chip, Link, Stack, Typography } from '@mui/material';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import { EM_DASH } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
@@ -9,6 +9,8 @@ import { campaignPath } from '../../campaigns/channels';
 import PlatformIcon from '../PlatformIcon';
 import { PUBLISH_STATUS_COLORS, PUBLISH_STATUS_LABEL, TARGET_STATUS_COLORS, TARGET_STATUS_LABEL } from '../copy';
 import type { SocialPostCampaign, SocialPublishTarget, SocialScheduledPost } from '../publish.queries';
+import { keyOf, plannerPostOf, usePlanner } from '../planner/planner';
+import QualityChip from '../planner/quality/QualityChip';
 import { postMedia, sentBackNote } from '../social-post-form';
 import { MediaCountChip, MediaThumb } from './PostMediaStrip';
 import PostTypeChip from './PostTypeChip';
@@ -52,6 +54,22 @@ function CampaignChip({ campaign }: Readonly<{ campaign: SocialPostCampaign }>) 
   );
 }
 
+/** Ticks the post while posts are being selected. */
+function PickBox({ post }: Readonly<{ post: SocialScheduledPost }>) {
+  const { t } = useTranslation();
+  const planner = usePlanner();
+  if (!planner?.picked) return null;
+  const placed = plannerPostOf(post);
+  return (
+    <Checkbox
+      checked={planner.picked.has(keyOf(placed))}
+      onChange={() => planner.toggle(placed)}
+      slotProps={{ input: { 'aria-label': t('marketing.planner.selectPost', { vars: { post: post.text || t('marketing.planner.noText') } }) } }}
+      sx={{ alignSelf: 'flex-start' }}
+    />
+  );
+}
+
 interface Props {
   post: SocialScheduledPost;
   /** What can be done with it goes beside it, the composer's Edit among it; left out, the card only shows. */
@@ -68,6 +86,7 @@ interface Props {
 export default function ScheduledPostCard({ post, onEdit, onRemoved, when, heading }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
+  const planner = usePlanner();
   const media = postMedia(post);
   const cover = media[0];
   const reviewNote = sentBackNote(post);
@@ -76,6 +95,7 @@ export default function ScheduledPostCard({ post, onEdit, onRemoved, when, headi
     <Card variant="outlined" data-testid={`social-scheduled-${post.id}`}>
       <CardContent>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+          <PickBox post={post} />
           {cover && <MediaThumb item={cover} />}
           <Box sx={{ flex: 1, minWidth: 0 }}>
             {heading}
@@ -84,6 +104,10 @@ export default function ScheduledPostCard({ post, onEdit, onRemoved, when, headi
               {media.length > 1 && <MediaCountChip count={media.length} />}
               <PostTypeChip type={post.post_type} />
               {post.campaign && <CampaignChip campaign={post.campaign} />}
+              {planner && <QualityChip mark={post.quality} minScore={planner.minScore} />}
+              {post.labels.map((label) => (
+                <Chip key={label} size="small" variant="outlined" label={label} data-testid="social-post-label" />
+              ))}
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {when ?? whenLine(post, t, formatDateTime)}
               </Typography>

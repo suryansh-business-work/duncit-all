@@ -11,6 +11,7 @@ import {
   MARKETING_CAMPAIGNS_BUNDLE,
   MARKETING_CAMPAIGNS_SOCIAL_BUNDLE,
   MARKETING_CHATS_BUNDLE,
+  MARKETING_PLANNER_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
   TECH_BUNDLE,
   WHATSAPP_BUNDLE,
@@ -40,6 +41,7 @@ mountPortal({
     ...flattenCatalogue(WHATSAPP_BUNDLE),
     ...flattenCatalogue(MARKETING_SOCIAL_GUIDE_BUNDLE),
     ...flattenCatalogue(MARKETING_CHATS_BUNDLE),
+    ...flattenCatalogue(MARKETING_PLANNER_BUNDLE),
     // Contacts is the Analytics console's Contacts page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
     // Settings › Integrations edits this console's keys with the Tech console's

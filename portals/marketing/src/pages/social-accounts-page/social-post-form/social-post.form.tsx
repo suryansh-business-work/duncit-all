@@ -10,6 +10,8 @@ import DateTimeField from '../../../components/DateTimeField';
 import type { SocialPublishMode } from '../publish.queries';
 import AccountPicker from './AccountPicker';
 import ApprovalSwitch from './ApprovalSwitch';
+import ComposerQuality from './ComposerQuality';
+import ComposerTools from './ComposerTools';
 import PostContentFields from './PostContentFields';
 import { socialPostSchema, type SocialPostFormProps, type SocialPostFormValues } from './social-post.types';
 
@@ -22,7 +24,7 @@ import { socialPostSchema, type SocialPostFormProps, type SocialPostFormValues }
 export default function SocialPostForm({ accounts, initial, errorMessage, reviewNote, onCancel, onSubmit }: Readonly<SocialPostFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => socialPostSchema(t, accounts), [t, accounts]);
-  const { control, handleSubmit, setValue } = useForm<SocialPostFormValues, any, SocialPostFormValues>({
+  const { control, getValues, handleSubmit, setValue } = useForm<SocialPostFormValues, any, SocialPostFormValues>({
     defaultValues: initial,
     resolver: zodResolver(schema) as unknown as Resolver<SocialPostFormValues, any, SocialPostFormValues>,
     mode: 'onChange',
@@ -69,6 +71,8 @@ export default function SocialPostForm({ accounts, initial, errorMessage, review
             />
           )}
         />
+        <ComposerTools control={control} getValues={getValues} setValue={setValue} platforms={platforms} />
+        <ComposerQuality getValues={getValues} setValue={setValue} platforms={platforms} />
         <ApprovalSwitch control={control} />
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ justifyContent: 'flex-end' }}>

@@ -1,7 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import type { SocialCalendarItem } from '../publish.queries';
 import CalendarDayCell from './CalendarDayCell';
-import type { CalendarItemActions } from './useCalendarItemActions';
 import { weekdayNames } from './calendar-grid';
 
 interface Props {
@@ -14,14 +13,13 @@ interface Props {
   byDay: Map<string, SocialCalendarItem[]>;
   onAdd: (day: string) => void;
   onOpen: (item: SocialCalendarItem) => void;
-  actions?: CalendarItemActions;
 }
 
 /**
  * Seven columns of days. A table, not an ARIA grid: the days hold buttons,
  * and a grid would promise arrow-key moves it does not have.
  */
-export default function CalendarTable({ title, weeks, month, today, byDay, onAdd, onOpen, actions }: Readonly<Props>) {
+export default function CalendarTable({ title, weeks, month, today, byDay, onAdd, onOpen }: Readonly<Props>) {
   return (
     <Box role="table" aria-label={title} sx={{ border: 1, borderColor: 'divider', borderRadius: 1, overflow: 'hidden' }}>
       <Box role="row" sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', bgcolor: 'action.hover' }}>
@@ -42,7 +40,6 @@ export default function CalendarTable({ title, weeks, month, today, byDay, onAdd
               items={byDay.get(day) ?? []}
               onAdd={onAdd}
               onOpen={onOpen}
-              actions={actions}
             />
           ))}
         </Box>

@@ -1,13 +1,17 @@
 import { Link as RouterLink } from 'react-router';
 import { Stack } from '@mui/material';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import EventRepeatIcon from '@mui/icons-material/EventRepeat';
 import ReplayIcon from '@mui/icons-material/Replay';
 import RuleIcon from '@mui/icons-material/Rule';
 import SendIcon from '@mui/icons-material/Send';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import type { SocialScheduledPost } from '../publish.queries';
+import { isBusy, isMovable, isOut, plannerPostOf, usePlanner } from '../planner/planner';
 import { usePublishActions } from './usePublishActions';
 import { canDeletePost, canEditPost } from './post-status';
 
@@ -24,8 +28,16 @@ interface Props {
 export default function ScheduledPostActions({ post, onEdit, onRemoved }: Readonly<Props>) {
   const { t } = useTranslation();
   const actions = usePublishActions();
+  const planner = usePlanner();
+  const placed = plannerPostOf(post);
 
   const remove = async () => {
+    // One that is out may be taken down from its networks too, and that is asked in the planner's own dialog.
+    if (planner && isOut(placed)) {
+      onRemoved?.();
+      planner.remove([placed]);
+      return;
+    }
     if (await actions.remove(post)) onRemoved?.();
   };
 
@@ -50,6 +62,21 @@ export default function ScheduledPostActions({ post, onEdit, onRemoved }: Readon
         <DuncitButton size="small" variant="outlined" startIcon={<ReplayIcon />} onClick={() => actions.retry(post)}>
           {t('marketing.social.retryFailed')}
         </DuncitButton>
+      )}
+      {planner && !isBusy(placed) && (
+        <>
+          <DuncitButton size="small" variant="outlined" startIcon={<ContentCopyIcon />} onClick={() => planner.duplicate(placed)}>
+            {t('marketing.planner.duplicate')}
+          </DuncitButton>
+          {isMovable(placed) && (
+            <DuncitButton size="small" variant="outlined" startIcon={<EventRepeatIcon />} onClick={() => planner.reschedule([placed])}>
+              {t('marketing.planner.reschedule')}
+            </DuncitButton>
+          )}
+          <DuncitButton size="small" variant="outlined" startIcon={<AutoAwesomeIcon />} onClick={() => planner.showQuality(placed)}>
+            {t('marketing.planner.quality')}
+          </DuncitButton>
+        </>
       )}
       {canDeletePost(post.status) && (
         <DuncitButton size="small" color="error" startIcon={<DeleteOutlineIcon />} onClick={remove}>

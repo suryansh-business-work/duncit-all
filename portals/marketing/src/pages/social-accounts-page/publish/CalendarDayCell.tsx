@@ -4,7 +4,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { useTranslation } from '@duncit/app-settings';
 import type { SocialCalendarItem } from '../publish.queries';
 import CalendarItemButton from './CalendarItemButton';
-import type { CalendarItemActions } from './useCalendarItemActions';
+import { useDropDay } from '../planner/useDropDay';
 import { dayNumber, dayTitle } from './calendar-grid';
 
 /** How many entries a day shows before it folds the rest behind "+N more". */
@@ -18,12 +18,12 @@ interface Props {
   items: SocialCalendarItem[];
   onAdd: (day: string) => void;
   onOpen: (item: SocialCalendarItem) => void;
-  actions?: CalendarItemActions;
 }
 
-/** One day of the month: its date — a button on days that have not passed — and its posts. */
-export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onOpen, actions }: Readonly<Props>) {
+/** One day of the month: its date — a button on days that have not passed — and its posts. A post dragged from another day is dropped on one that has not passed. */
+export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { setCell, over } = useDropDay(day, today);
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, VISIBLE);
   const hidden = items.length - shown.length;
@@ -32,8 +32,10 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
 
   return (
     <Box
+      ref={setCell}
       role="cell"
       aria-label={dayTitle(day)}
+      data-testid={`social-calendar-cell-${day}`}
       sx={{
         // Six weeks share whatever the screen has below the header, so the month fills it.
         minHeight: 'max(120px, calc((100dvh - 300px) / 6))',
@@ -42,6 +44,7 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
         borderBottom: 1,
         borderColor: 'divider',
         bgcolor: inMonth ? 'background.paper' : 'action.hover',
+        ...(over ? { outline: 2, outlineColor: 'primary.main', outlineOffset: -2, outlineStyle: 'dashed' } : {}),
         minWidth: 0,
       }}
     >
@@ -66,7 +69,7 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
       )}
       <Stack spacing={0.5}>
         {shown.map((item) => (
-          <CalendarItemButton key={`${item.kind}-${item.id}`} item={item} onOpen={onOpen} actions={actions} />
+          <CalendarItemButton key={`${item.kind}-${item.id}`} item={item} onOpen={onOpen} day={day} />
         ))}
         {hidden > 0 && (
           <Button size="small" onClick={() => setExpanded(true)} sx={{ justifyContent: 'flex-start', px: 0.5, minHeight: 0 }}>

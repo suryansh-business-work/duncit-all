@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Control } from 'react-hook-form';
 import { TIME_OF_DAY_PATTERN } from '@duncit/forms';
 import type { Translate } from '@duncit/shell';
+import { timeOrMidnight, wholeNumber } from '../../../../forms/settings-fields';
 import { REPLY_BASES, REPLY_LANGUAGES, checkPrompt } from '../../reply-options-form';
 import { keywordList } from '../../../social-accounts-page/social-settings-form';
 import type { SocialDmAutomation } from '../queries';
@@ -48,9 +49,6 @@ export function automationValues(settings: SocialDmAutomation): DmAutomationValu
   return { ...rest, ai_reply_handoff_keywords: words.join(', ') };
 }
 
-/** A time nobody reads (the AI answers at any hour) may have been left empty; the server still takes a time. */
-const timeOrMidnight = (time: string): string => (TIME_OF_DAY_PATTERN.test(time) ? time : '00:00');
-
 export const automationInput = (values: DmAutomationValues): SocialDmAutomation => ({
   ...values,
   ai_reply_from: timeOrMidnight(values.ai_reply_from),
@@ -61,17 +59,6 @@ export const automationInput = (values: DmAutomationValues): SocialDmAutomation 
   ai_reply_handoff_message: values.ai_reply_handoff_message.trim(),
   ai_reply_handoff_keywords: keywordList(values.ai_reply_handoff_keywords),
 });
-
-/** An emptied box is no number: read as 0 it would be a setting nobody chose. */
-const whole = (t: Translate, { min, max }: { min: number; max: number }) =>
-  z.preprocess(
-    (typed) => (typed === '' ? Number.NaN : typed),
-    z.coerce
-      .number(t('marketing.socialSettings.wholeNumber'))
-      .int(t('marketing.socialSettings.wholeNumber'))
-      .min(min, t('marketing.socialSettings.numberRange', { vars: { min, max } }))
-      .max(max, t('marketing.socialSettings.numberRange', { vars: { min, max } }))
-  );
 
 const upTo = (t: Translate, max: number) => z.string().max(max, t('marketing.dmAutomation.tooLong', { vars: { max } }));
 
@@ -102,12 +89,12 @@ export const dmAutomationSchema = (t: Translate) =>
       ai_reply_all_chats: z.boolean(),
       ai_reply_new_chats: z.boolean(),
       ai_reply_approval: z.boolean(),
-      ai_reply_delay_seconds: whole(t, AUTOMATION_LIMITS.ai_reply_delay_seconds),
+      ai_reply_delay_seconds: wholeNumber(t, AUTOMATION_LIMITS.ai_reply_delay_seconds),
       ai_reply_schedule: z.enum(['ALWAYS', 'BETWEEN', 'OUTSIDE']),
       ai_reply_from: z.string(),
       ai_reply_to: z.string(),
-      ai_reply_chat_cap: whole(t, AUTOMATION_LIMITS.ai_reply_chat_cap),
-      ai_reply_account_cap: whole(t, AUTOMATION_LIMITS.ai_reply_account_cap),
+      ai_reply_chat_cap: wholeNumber(t, AUTOMATION_LIMITS.ai_reply_chat_cap),
+      ai_reply_account_cap: wholeNumber(t, AUTOMATION_LIMITS.ai_reply_account_cap),
       ai_reply_tone: z.enum(['FRIENDLY', 'PROFESSIONAL', 'PLAYFUL', 'CONCISE']),
       ai_reply_basis: z.enum(REPLY_BASES),
       ai_reply_prompt: z.string(),
@@ -117,11 +104,11 @@ export const dmAutomationSchema = (t: Translate) =>
       ai_reply_handoff_keywords: keywords(t),
       ai_reply_handoff_message: upTo(t, AUTOMATION_LIMITS.handoffMessage),
       follow_up_enabled: z.boolean(),
-      follow_up_hours: whole(t, AUTOMATION_LIMITS.follow_up_hours),
+      follow_up_hours: wholeNumber(t, AUTOMATION_LIMITS.follow_up_hours),
       auto_sentiment: z.boolean(),
       auto_map_leads: z.boolean(),
       auto_lead_from_hot: z.boolean(),
-      auto_close_days: whole(t, AUTOMATION_LIMITS.auto_close_days),
+      auto_close_days: wholeNumber(t, AUTOMATION_LIMITS.auto_close_days),
     })
     .superRefine((values, ctx) => {
       checkPrompt({ basis: values.ai_reply_basis, prompt: values.ai_reply_prompt }, ctx, t, 'ai_reply_prompt');

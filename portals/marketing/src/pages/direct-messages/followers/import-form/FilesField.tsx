@@ -43,6 +43,9 @@ export default function FilesField({ value, onChange, error, disabled }: Readonl
   };
 
   const read = value && !value.problem ? value : null;
+  const people = read?.rows.length;
+  // `count` would replace the formatted number, so the form of the sentence is picked here.
+  const readKey = people === 1 ? 'marketing.followers.fileRead.one' : 'marketing.followers.fileRead.other';
   return (
     <Stack spacing={1} sx={{ alignItems: 'flex-start' }}>
       <input ref={input} type="file" accept=".json,.csv,.txt" multiple hidden onChange={pick} aria-label={t('marketing.followers.fileChoose')} data-testid="follower-file-input" />
@@ -51,12 +54,12 @@ export default function FilesField({ value, onChange, error, disabled }: Readonl
       </DuncitButton>
       <Typography variant="body2" role="status" data-testid="follower-file-read">
         {read
-          ? t('marketing.followers.fileRead', { count: read.rows.length, vars: { count: read.rows.length.toLocaleString(locale), files: read.names.join(', ') } })
+          ? t(readKey, { vars: { count: read.rows.length.toLocaleString(locale), files: read.names.join(', ') } })
           : value?.names.join(', ') ?? t('marketing.followers.fileNone')}
       </Typography>
       {read && read.skipped > 0 && (
         <Typography variant="caption" color="warning.main">
-          {t('marketing.followers.fileLeftOut', { count: read.skipped, vars: { count: read.skipped.toLocaleString(locale) } })}
+          {t('marketing.followers.fileLeftOut', { count: read.skipped })}
         </Typography>
       )}
       <FormHelperText id={hintId} error={Boolean(error)} sx={{ m: 0 }}>

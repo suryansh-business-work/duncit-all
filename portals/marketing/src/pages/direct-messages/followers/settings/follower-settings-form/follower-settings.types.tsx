@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Control } from 'react-hook-form';
 import { TIME_OF_DAY_PATTERN } from '@duncit/forms';
 import type { Translate } from '@duncit/shell';
+import { timeOrMidnight, wholeNumber } from '../../../../../forms/settings-fields';
 import type { SocialFollowerSettings } from '../../queries';
 
 /** The server refuses anything outside these (follower.settings.ts); the form says so first. */
@@ -56,25 +57,11 @@ export const settingsValues = (settings: SocialFollowerSettings): SocialFollower
   account_daily_limit: settings.account_daily_limit,
 });
 
-/** A time nobody reads (any hour) may have been left empty; the server still takes a time. */
-const timeOrMidnight = (time: string): string => (TIME_OF_DAY_PATTERN.test(time) ? time : '00:00');
-
 export const settingsInput = (values: SocialFollowerSettings): SocialFollowerSettings => ({
   ...values,
   bulk_from: timeOrMidnight(values.bulk_from),
   bulk_to: timeOrMidnight(values.bulk_to),
 });
-
-/** An emptied box is no number: read as 0 it would be a setting nobody chose. */
-const whole = (t: Translate, { min, max }: { min: number; max: number }) =>
-  z.preprocess(
-    (typed) => (typed === '' ? Number.NaN : typed),
-    z.coerce
-      .number(t('marketing.socialSettings.wholeNumber'))
-      .int(t('marketing.socialSettings.wholeNumber'))
-      .min(min, t('marketing.socialSettings.numberRange', { vars: { min, max } }))
-      .max(max, t('marketing.socialSettings.numberRange', { vars: { min, max } }))
-  );
 
 /** Two different times of day, where the sends keep to hours; at any hour neither is read. */
 function checkHours({ bulk_schedule: schedule, bulk_from: from, bulk_to: to }: Pick<SocialFollowerSettings, 'bulk_schedule' | 'bulk_from' | 'bulk_to'>, ctx: z.RefinementCtx, t: Translate): void {
@@ -90,18 +77,18 @@ export const followerSettingsSchema = (t: Translate) =>
   z
     .object({
       auto_read: z.boolean(),
-      read_every_hours: whole(t, FOLLOWER_LIMITS.read_every_hours),
+      read_every_hours: wholeNumber(t, FOLLOWER_LIMITS.read_every_hours),
       check_chats: z.boolean(),
       x_followers: z.boolean(),
-      x_read_limit: whole(t, FOLLOWER_LIMITS.x_read_limit),
+      x_read_limit: wholeNumber(t, FOLLOWER_LIMITS.x_read_limit),
       bulk_enabled: z.boolean(),
-      bulk_max: whole(t, FOLLOWER_LIMITS.bulk_max),
-      bulk_gap_seconds: whole(t, FOLLOWER_LIMITS.bulk_gap_seconds),
-      bulk_person_gap_days: whole(t, FOLLOWER_LIMITS.bulk_person_gap_days),
+      bulk_max: wholeNumber(t, FOLLOWER_LIMITS.bulk_max),
+      bulk_gap_seconds: wholeNumber(t, FOLLOWER_LIMITS.bulk_gap_seconds),
+      bulk_person_gap_days: wholeNumber(t, FOLLOWER_LIMITS.bulk_person_gap_days),
       bulk_schedule: z.enum(['ALWAYS', 'BETWEEN']),
       bulk_from: z.string(),
       bulk_to: z.string(),
-      account_daily_limit: whole(t, FOLLOWER_LIMITS.account_daily_limit),
+      account_daily_limit: wholeNumber(t, FOLLOWER_LIMITS.account_daily_limit),
     })
     .superRefine((values, ctx) => checkHours(values, ctx, t));
 

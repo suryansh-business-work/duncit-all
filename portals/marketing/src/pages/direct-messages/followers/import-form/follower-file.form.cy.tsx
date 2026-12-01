@@ -145,6 +145,12 @@ describe('FollowerFileForm', () => {
     );
   });
 
+  it('groups a long list’s number as the locale writes it', async () => {
+    renderForm();
+    choose(file(Array.from({ length: 1930 }, (_, n) => `person${n}`).join('\n'), 'list.txt'));
+    expect(await screen.findByText('1,930 followers read from list.txt')).toBeInTheDocument();
+  });
+
   it('says what is wrong with a file instead of sending it, and takes another', async () => {
     const { onSubmit } = renderForm();
     choose(file(json({ relationships_following: [entry('asha')] }), 'following.json'));

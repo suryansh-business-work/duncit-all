@@ -18,6 +18,25 @@ const rowId = (row: IntelDatabaseCollection) => row.name;
 const countColumn = (field: CountField, headerName: string): DuncitColumn<IntelDatabaseCollection> => ({ field, headerName, type: 'number', width: 130, valueGetter: (r) => r[field], cellRenderer: (r) => r[field].toLocaleString() });
 const bytesColumn = (field: BytesField, headerName: string): DuncitColumn<IntelDatabaseCollection> => ({ field, headerName, type: 'number', width: 140, valueGetter: (r) => r[field], cellRenderer: (r) => formatBytes(r[field]) });
 
+/** Why Intel never reads a collection (literal keys for the translation gate). */
+const PROTECTED_KEYS: Record<string, string> = {
+  SIGN_IN: 'intel.settings.connectors.db.protected.SIGN_IN',
+  SECRET: 'intel.settings.connectors.db.protected.SECRET',
+  PAYMENT: 'intel.settings.connectors.db.protected.PAYMENT',
+  STAFF: 'intel.settings.connectors.db.protected.STAFF',
+  IDENTITY: 'intel.settings.connectors.db.protected.IDENTITY',
+  PRIVATE: 'intel.settings.connectors.db.protected.PRIVATE',
+  SYSTEM: 'intel.settings.connectors.db.protected.SYSTEM',
+};
+
+function AccessChip({ row }: Readonly<{ row: IntelDatabaseCollection }>) {
+  const { t } = useTranslation();
+  const protectedKey = row.protected_reason ? PROTECTED_KEYS[row.protected_reason] : undefined;
+  if (protectedKey) return <Chip size="small" color="warning" variant="outlined" label={t(protectedKey)} />;
+  if (row.permitted) return <Chip size="small" color="success" label={t('intel.settings.connectors.db.allowed')} />;
+  return <Chip size="small" variant="outlined" label={t('intel.settings.connectors.db.notAllowed')} />;
+}
+
 const buildColumns = (t: Translate): DuncitColumn<IntelDatabaseCollection>[] => [
   { field: 'name', headerName: t('intel.settings.connectors.db.colCollection'), type: 'text', flex: 1, minWidth: 220, valueGetter: (r) => r.name },
   countColumn('documents', t('intel.settings.connectors.db.documents')),
@@ -30,10 +49,9 @@ const buildColumns = (t: Translate): DuncitColumn<IntelDatabaseCollection>[] => 
     field: 'permitted',
     headerName: t('intel.settings.connectors.db.colAllowed'),
     type: 'boolean',
-    width: 150,
+    width: 260,
     valueGetter: (r) => r.permitted,
-    cellRenderer: (r) =>
-      r.permitted ? <Chip size="small" color="success" label={t('intel.settings.connectors.db.allowed')} /> : <Chip size="small" variant="outlined" label={t('intel.settings.connectors.db.notAllowed')} />,
+    cellRenderer: (r) => <AccessChip row={r} />,
   },
 ];
 

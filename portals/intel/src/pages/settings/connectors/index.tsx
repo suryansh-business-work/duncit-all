@@ -8,6 +8,7 @@ import { fireAndForget } from '@duncit/logs';
 import { EmptyState, SectionCard } from '@duncit/ui';
 import { INTEL_CONNECTORS, INTEL_ENTRY_OPTIONS, type ConnectorsData, type EntryOptionsData } from '../../../graphql/admin';
 import { intelLog } from '../../../lib/logger';
+import { useSyncProgress } from '../../../lib/useSyncProgress';
 import { ConnectorForm, isBuiltinSource, toConnectorValues, type ConnectorKind } from './connector-form';
 import ConnectorCard from './ConnectorCard';
 import GmailAccounts from './GmailAccounts';
@@ -35,7 +36,10 @@ export default function ConnectorsSection({ kind: rawKind }: Readonly<{ kind: st
   const list = useQuery<ConnectorsData>(INTEL_CONNECTORS, { variables: { kind }, fetchPolicy: 'cache-and-network' });
   const entries = useQuery<EntryOptionsData>(INTEL_ENTRY_OPTIONS, { variables: { kind } });
   const refetch = () => fireAndForget(list.refetch(), intelLog, '/setting', 'ConnectorsSection');
-  const actions = useConnectorActions(kind, refetch);
+  const progress = useSyncProgress(refetch);
+  // Progress first: a sync that is already over by then shows in the list read after it.
+  const changed = () => fireAndForget(progress.refetch().then(refetch), intelLog, '/setting', 'ConnectorsSection');
+  const actions = useConnectorActions(kind, changed);
   const [editing, setEditing] = useState<IntelConnector | null>(null);
   const [open, setOpen] = useState(false);
   const rows = list.data?.intelConnectors ?? [];
@@ -50,7 +54,7 @@ export default function ConnectorsSection({ kind: rawKind }: Readonly<{ kind: st
   return (
     <SectionCard title={t(TITLE_KEYS[kind])} subtitle={t(SUBTITLE_KEYS[kind])}>
       <Stack spacing={1.5}>
-        {kind === 'GMAIL' ? <GmailAccounts onChanged={refetch} /> : <Alert severity="info">{t('intel.settings.techPortalNote')}</Alert>}
+        {kind === 'GMAIL' ? <GmailAccounts onChanged={changed} /> : <Alert severity="info">{t('intel.settings.techPortalNote')}</Alert>}
         {kind === 'MONGODB' && <Alert severity="warning">{t('intel.settings.connectors.productionNote')}</Alert>}
         {kind !== 'GMAIL' && (
           <div>
@@ -61,7 +65,7 @@ export default function ConnectorsSection({ kind: rawKind }: Readonly<{ kind: st
         {list.loading && !list.data && <Skeleton variant="rounded" height={140} />}
         {list.data && rows.length === 0 && <EmptyState title={t('intel.settings.connectors.empty')} body={t('intel.settings.connectors.emptyBody')} />}
         {rows.map((c) => (
-          <ConnectorCard key={c.id} connector={c} builtin={isBuiltinSource(c.env_entry_id, entryList ?? [])} actions={actions} testResult={actions.testResult?.id === c.id ? actions.testResult.result : null} onEdit={() => openForm(c)} />
+          <ConnectorCard key={c.id} connector={c} builtin={isBuiltinSource(c.env_entry_id, entryList ?? [])} actions={actions} run={progress.of(c.id)} testResult={actions.testResult?.id === c.id ? actions.testResult.result : null} onEdit={() => openForm(c)} />
         ))}
       </Stack>
       <ConnectorForm

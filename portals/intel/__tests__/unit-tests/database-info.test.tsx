@@ -14,16 +14,16 @@ const actions = { testing: false, discovering: false, test: done(), toggle: done
 
 const connector = (over: Partial<IntelConnector> = {}): IntelConnector => ({
   __typename: 'IntelConnector', id: 'k1', kind: 'MONGODB', name: 'Production database', environment: 'PRODUCTION', env_entry_id: 'production', env_entry_name: 'Duncit database', enabled: true,
-  config: '{"database":"","collections":["pods"],"access_mode":"READ_ONLY"}', tools: [], status: 'OK', sync_paused: false, last_sync_at: null, last_success_at: null, last_error: '', indexed_count: 0, created_at: now, updated_at: now, ...over,
+  config: '{"database":"","collections":["pods"],"access_mode":"READ_ONLY"}', tools: [], status: 'OK', sync_paused: false, last_sync_at: null, last_success_at: null, last_error: '', indexed_count: 0, schedule: 'ON', next_sync_at: null, setup_needed: '', created_at: now, updated_at: now, ...over,
 });
 
 const storage: NonNullable<IntelDatabaseInfo['storage']> = {
   __typename: 'TechDatabaseStorage', collections: 452, views: 0, documents: 3_030_000, avgDocumentBytes: 512, dataBytes: 1024 * 1024 * 1024, storageBytes: 512 * 1024 * 1024, indexes: 1900, indexBytes: 256 * 1024 * 1024, totalBytes: 768 * 1024 * 1024,
 };
-const info = (over: Partial<IntelDatabaseInfo> = {}): IntelDatabaseInfo => ({ __typename: 'IntelDatabaseInfo', connector_id: 'k1', database: 'test', storage, error: '', collected_at: now, ...over });
+const info = (over: Partial<IntelDatabaseInfo> = {}): IntelDatabaseInfo => ({ __typename: 'IntelDatabaseInfo', connector_id: 'k1', database: 'test', storage, permitted: 1, protected: 2, error: '', collected_at: now, ...over });
 const infoMock = (value: IntelDatabaseInfo) => ({ request: { query: INTEL_DATABASE_INFO, variables: { id: 'k1' } }, result: { data: { intelDatabaseInfo: value } }, maxUsageCount: 5 });
 
-const row = (over: Partial<IntelDatabaseCollection>): IntelDatabaseCollection => ({ __typename: 'IntelDatabaseCollection', name: 'pods', documents: 1200, dataBytes: 2048, storageBytes: 1024, indexBytes: 512, indexes: 3, avgDocumentBytes: 100, permitted: true, ...over });
+const row = (over: Partial<IntelDatabaseCollection>): IntelDatabaseCollection => ({ __typename: 'IntelDatabaseCollection', name: 'pods', documents: 1200, dataBytes: 2048, storageBytes: 1024, indexBytes: 512, indexes: 3, avgDocumentBytes: 100, permitted: true, protected_reason: null, ...over });
 const fetchCollections = vi.fn(() => ({ data: { intelDatabaseCollectionsTable: { __typename: 'IntelDatabaseCollectionTablePage', rows: [row({}), row({ name: 'users', permitted: false })], total: 2, page: 1, page_size: 25 } } }));
 const collectionsMock = { request: { query: INTEL_DATABASE_COLLECTIONS, variables: (v: Record<string, unknown>) => v.id === 'k1' }, result: fetchCollections, maxUsageCount: 5 };
 
@@ -49,7 +49,7 @@ describe('a database card’s numbers', () => {
     expect(tile('size')).toHaveTextContent('768 MB');
     expect(tile('size')).toHaveTextContent(`${KEY}.sizeHint:512 MB,256 MB`);
     expect(tile('collections')).toHaveTextContent('452');
-    expect(tile('collections')).toHaveTextContent(`${KEY}.collectionsHint:1`);
+    expect(tile('collections')).toHaveTextContent(`${KEY}.collectionsHint:1 · ${KEY}.protectedCount:2`);
     expect(tile('documents')).toHaveTextContent((3_030_000).toLocaleString());
     expect(tile('documents')).toHaveTextContent(`${KEY}.documentsHint:512 B`);
     expect(tile('data')).toHaveTextContent('1 GB');

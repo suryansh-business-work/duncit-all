@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router';
 import { useBootstrap } from '../../components/IntelBootstrap';
 import { INTEL_CONNECTORS, INTEL_SYNC_RUNS, type ConnectorsData, type SyncRunsData } from '../../graphql/admin';
 import { intelLog } from '../../lib/logger';
+import { useSyncProgress } from '../../lib/useSyncProgress';
 import ConnectorFreshness from './ConnectorFreshness';
 import SyncRunsTable from './SyncRunsTable';
 
@@ -23,6 +24,9 @@ export default function SyncPage() {
     fireAndForget(connectors.refetch(), intelLog, '/sync', 'SyncPage');
     fireAndForget(runs.refetch(), intelLog, '/sync', 'SyncPage');
   };
+  const progress = useSyncProgress(boot?.me.can_admin ? refresh : undefined);
+  // Progress first: a sync that is already over by then shows in the lists read after it.
+  const changed = () => fireAndForget(progress.refetch().then(refresh), intelLog, '/sync', 'SyncPage');
   if (boot && !boot.me.can_admin) return <EmptyState title={t('intel.common.adminOnly')} />;
   const list = connectors.data?.intelConnectors ?? [];
 
@@ -40,7 +44,7 @@ export default function SyncPage() {
       <Grid container spacing={1.5}>
         {list.map((c) => (
           <Grid key={c.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-            <ConnectorFreshness connector={c} onChanged={refresh} />
+            <ConnectorFreshness connector={c} run={progress.of(c.id)} onChanged={changed} />
           </Grid>
         ))}
       </Grid>

@@ -49,6 +49,7 @@ export const SOURCE_LABEL_KEYS: Record<string, string> = {
 export const STATE_LABEL_KEYS: Record<string, string> = {
   CONNECTED: 'intel.states.CONNECTED',
   DISCONNECTED: 'intel.states.DISCONNECTED',
+  SETUP_NEEDED: 'intel.states.SETUP_NEEDED',
   SYNCING: 'intel.states.SYNCING',
   ERROR: 'intel.states.ERROR',
   RESTRICTED: 'intel.states.RESTRICTED',
@@ -59,6 +60,7 @@ export const STATE_COLOR: Record<string, ChipProps['color']> = {
   SYNCING: 'info',
   ERROR: 'error',
   RESTRICTED: 'warning',
+  SETUP_NEEDED: 'warning',
   DISCONNECTED: 'default',
 };
 

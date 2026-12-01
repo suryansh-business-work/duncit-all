@@ -231,7 +231,7 @@ describe('ConnectorCard for built-in and Google-connected sources', () => {
   const now = new Date().toISOString();
   const done = () => vi.fn(async () => undefined);
   const actions = { testing: false, discovering: false, test: done(), toggle: done(), sync: done(), discover: done(), setToolClass: done(), remove: done() };
-  const card = (over: Partial<IntelConnector>): IntelConnector => ({ __typename: 'IntelConnector', id: 'k1', kind: 'MCP', name: 'Duncit MCP', environment: 'STAGING', env_entry_id: 'duncit', env_entry_name: 'Duncit MCP', enabled: true, config: '{}', tools: [], status: 'OK', sync_paused: false, last_sync_at: null, last_success_at: null, last_error: '', indexed_count: 0, created_at: now, updated_at: now, ...over });
+  const card = (over: Partial<IntelConnector>): IntelConnector => ({ __typename: 'IntelConnector', id: 'k1', kind: 'MCP', name: 'Duncit MCP', environment: 'STAGING', env_entry_id: 'duncit', env_entry_name: 'Duncit MCP', enabled: true, config: '{}', tools: [], status: 'OK', sync_paused: false, last_sync_at: null, last_success_at: null, last_error: '', indexed_count: 0, schedule: 'ON', next_sync_at: null, setup_needed: '', created_at: now, updated_at: now, ...over });
 
   it('Duncit MCP is built in: nothing to discover, runs as each person, switched off rather than deleted', () => {
     renderWithProviders(<ConnectorCard connector={card({})} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
@@ -241,25 +241,20 @@ describe('ConnectorCard for built-in and Google-connected sources', () => {
     expect(screen.getByRole('switch')).toBeInTheDocument();
   });
 
-  it('a built-in database asks for collections until one is permitted, and cannot be deleted', () => {
-    const db = (config: string) => card({ kind: 'MONGODB', name: 'Production database', env_entry_id: 'production', environment: 'PRODUCTION', config });
-    const { unmount } = renderWithProviders(<ConnectorCard connector={db('{"database":"","collections":[],"access_mode":"READ_ONLY"}')} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+  it('a database asks for collections while the server says none is allowed, and a built-in one cannot be deleted', () => {
+    const db = (setup_needed: string) => card({ kind: 'MONGODB', name: 'Production database', env_entry_id: 'production', environment: 'PRODUCTION', setup_needed });
+    const { unmount } = renderWithProviders(<ConnectorCard connector={db('No collection is allowed on this connection yet.')} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
     expect(screen.getByText('intel.settings.connectors.builtinNoCollections')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'intel.common.delete' })).not.toBeInTheDocument();
     unmount();
-    renderWithProviders(<ConnectorCard connector={db('{"database":"","collections":["pods"],"access_mode":"READ_ONLY"}')} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+    renderWithProviders(<ConnectorCard connector={db('')} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
     expect(screen.queryByText('intel.settings.connectors.builtinNoCollections')).not.toBeInTheDocument();
   });
 
-  it('an unreadable database config counts as no collections permitted', () => {
-    renderWithProviders(<ConnectorCard connector={card({ kind: 'MONGODB', env_entry_id: 'staging', config: '{bad' })} builtin actions={actions as never} testResult={null} onEdit={vi.fn()} />);
-    expect(screen.getByText('intel.settings.connectors.builtinNoCollections')).toBeInTheDocument();
-  });
-
-  it('a database from a Tech portal entry can be deleted and never asks to pick collections here', () => {
-    renderWithProviders(<ConnectorCard connector={card({ kind: 'MONGODB', env_entry_id: 'e1', config: '{"collections":[]}' })} builtin={false} actions={actions as never} testResult={null} onEdit={vi.fn()} />);
+  it('a database from a Tech portal entry asks the same way, and can be deleted', () => {
+    renderWithProviders(<ConnectorCard connector={card({ kind: 'MONGODB', env_entry_id: 'e1', setup_needed: 'No collection is allowed on this connection yet.' })} builtin={false} actions={actions as never} testResult={null} onEdit={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'intel.common.delete' })).toBeInTheDocument();
-    expect(screen.queryByText('intel.settings.connectors.builtinNoCollections')).not.toBeInTheDocument();
+    expect(screen.getByText('intel.settings.connectors.builtinNoCollections')).toBeInTheDocument();
   });
 
   it('a Google-connected mailbox is removed by disconnecting it, not from its card', () => {

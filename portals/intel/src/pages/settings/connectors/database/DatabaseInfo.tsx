@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Button, Collapse, Skeleton, Stack, Typography } from '@mui/material';
-import type { IntelConnector, TechDatabaseStorage } from '@duncit/gql-types';
+import type { IntelConnector, IntelDatabaseInfo, TechDatabaseStorage } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/app-settings';
 import { fireAndForget } from '@duncit/logs';
 import { StatCard } from '@duncit/ui';
@@ -18,11 +18,12 @@ interface Tile {
   hint: string;
 }
 
-function Tiles({ storage: s, permitted, name }: Readonly<{ storage: TechDatabaseStorage; permitted: number; name: string }>) {
+function Tiles({ storage: s, info }: Readonly<{ storage: TechDatabaseStorage; info: IntelDatabaseInfo }>) {
   const { t } = useTranslation();
+  const readable = [t('intel.settings.connectors.db.collectionsHint', { vars: { count: info.permitted } }), t('intel.settings.connectors.db.protectedCount', { vars: { count: info.protected } })].join(' · ');
   const tiles: Tile[] = [
     { key: 'size', label: t('intel.settings.connectors.db.size'), value: formatBytes(s.totalBytes), hint: t('intel.settings.connectors.db.sizeHint', { vars: { data: formatBytes(s.storageBytes), indexes: formatBytes(s.indexBytes) } }) },
-    { key: 'collections', label: t('intel.settings.connectors.db.collections'), value: s.collections.toLocaleString(), hint: t('intel.settings.connectors.db.collectionsHint', { vars: { count: permitted } }) },
+    { key: 'collections', label: t('intel.settings.connectors.db.collections'), value: s.collections.toLocaleString(), hint: readable },
     { key: 'documents', label: t('intel.settings.connectors.db.documents'), value: s.documents.toLocaleString(), hint: t('intel.settings.connectors.db.documentsHint', { vars: { size: formatBytes(s.avgDocumentBytes) } }) },
     { key: 'data', label: t('intel.settings.connectors.db.data'), value: formatBytes(s.dataBytes), hint: t('intel.settings.connectors.db.dataHint', { vars: { size: formatBytes(s.storageBytes) } }) },
     { key: 'indexes', label: t('intel.settings.connectors.db.indexes'), value: s.indexes.toLocaleString(), hint: t('intel.settings.connectors.db.indexesHint', { vars: { size: formatBytes(s.indexBytes) } }) },
@@ -30,7 +31,7 @@ function Tiles({ storage: s, permitted, name }: Readonly<{ storage: TechDatabase
   return (
     <Box
       role="group"
-      aria-label={t('intel.settings.connectors.db.stats', { vars: { name } })}
+      aria-label={t('intel.settings.connectors.db.stats', { vars: { name: info.database } })}
       sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' } }}
     >
       {tiles.map((tile) => (
@@ -40,14 +41,8 @@ function Tiles({ storage: s, permitted, name }: Readonly<{ storage: TechDatabase
   );
 }
 
-interface Props {
-  connector: IntelConnector;
-  /** How many collections this connector permits, shown beside how many there are. */
-  permitted: number;
-}
-
 /** One database card's live numbers — size, collections, documents, data and indexes — and, on demand, every collection with its indexes. */
-export default function DatabaseInfo({ connector, permitted }: Readonly<Props>) {
+export default function DatabaseInfo({ connector }: Readonly<{ connector: IntelConnector }>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const refetchTable = useRef<(() => void) | null>(null);
@@ -67,7 +62,7 @@ export default function DatabaseInfo({ connector, permitted }: Readonly<Props>) 
       {info?.error && <Alert severity="warning" action={retry}>{t('intel.settings.connectors.db.refused', { vars: { reason: info.error } })}</Alert>}
       {info?.storage && (
         <>
-          <Tiles storage={info.storage} permitted={permitted} name={info.database} />
+          <Tiles storage={info.storage} info={info} />
           <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
             <Button size="small" variant="outlined" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
               {open ? t('intel.settings.connectors.db.hideCollections') : t('intel.settings.connectors.db.showCollections')}

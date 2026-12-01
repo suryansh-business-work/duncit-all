@@ -18,6 +18,8 @@ export const INTEL_DATABASE_INFO = gql`
         indexBytes
         totalBytes
       }
+      permitted
+      protected
       error
       collected_at
     }
@@ -36,6 +38,7 @@ export const INTEL_DATABASE_COLLECTIONS = gql`
         indexes
         avgDocumentBytes
         permitted
+        protected_reason
       }
       total
       page

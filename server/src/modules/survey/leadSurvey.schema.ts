@@ -1,7 +1,7 @@
 import gql from 'graphql-tag';
 
 /**
- * CRM venue/host lead surveys. Reuses the onboarding `Survey` + `SurveyAnswer`
+ * CRM venue, host and ecomm lead surveys. Reuses the onboarding `Survey` + `SurveyAnswer`
  * types from survey.schema.ts. Staff fill the survey manually or generate a
  * public share link; every generation/response is logged as a LeadSurveyEntry.
  * The `*ByToken` ops are public (no auth) for the mWeb /s/:token fill page.
@@ -10,6 +10,7 @@ export const leadSurveyTypeDefs = gql`
   enum LeadSurveyEntity {
     VENUE_LEAD
     HOST_LEAD
+    ECOMM_LEAD
   }
   enum LeadSurveySource {
     MANUAL

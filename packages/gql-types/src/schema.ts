@@ -20972,6 +20972,7 @@ export type LeadSurveyCategoryRef = {
 };
 
 export type LeadSurveyEntity =
+  | 'ECOMM_LEAD'
   | 'HOST_LEAD'
   | 'VENUE_LEAD';
 

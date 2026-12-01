@@ -29,6 +29,8 @@ import { videoGenResolvers } from '../../videoGen.resolver';
 import type { VideoActor } from '../../videoGen.shared';
 import { buildVideoGenRouter } from '../../watch.router';
 
+const LOGO = 'https://ik.imagekit.io/duncit/logo.png';
+let mockLogo = LOGO;
 const mockRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'video-gen-'));
 
 jest.mock('@modules/platform/upload/buildArtifactStore', () => ({
@@ -44,7 +46,7 @@ jest.mock('@modules/ai/prompt/prompt.service', () => ({
   resolvePrompt: async (key: string, variables: Record<string, string> = {}) => ({ model: '', content: `${key} ${JSON.stringify(variables)}` }),
 }));
 jest.mock('@modules/platform/settings/settings.service', () => ({
-  settingsService: { getBranding: async () => ({ app_name: 'Duncit', website_header_logo_url: 'https://ik.imagekit.io/duncit/logo.png' }) },
+  settingsService: { getBranding: async () => ({ app_name: 'Duncit', website_header_logo_url: mockLogo }) },
 }));
 
 const mockChat = openaiChat as jest.Mock;
@@ -109,6 +111,7 @@ async function finishedVideo(actor = EDITOR) {
 
 beforeEach(async () => {
   mockChat.mockReset();
+  mockLogo = LOGO;
   await seedVideoProfiles();
 });
 afterAll(() => fs.rmSync(mockRoot, { recursive: true, force: true }));
@@ -273,6 +276,28 @@ describe('the edit', () => {
     expect(reel.assets).toHaveLength(5);
   });
 
+  it('of one unfinished clip, with no brand logo and no link, has neither a name strip nor a logo', async () => {
+    const project = await planned();
+    await VideoProjectModel.updateOne({ _id: project.id }, { $set: { 'brief.cta_label': '', 'brief.cta_url': '', 'plan.scenes.1.title': '', 'plan.scenes.1.on_screen_text': '' } });
+    await clip(project.id, 's2', { result: { url: 'https://api.test/media/s2.mp4', media_file_id: '', size_bytes: 0, duration_ms: 0, render_ms: 1, gpu_name: 'RTX' } });
+    mockLogo = 'https://example.com/logo.png';
+    const built = await buildReel(project.id, EDITOR);
+    const reel = await ReelProjectModel.findById(built.reel_project_id).orFail();
+    const spec = sanitizeSpec(reel.spec, reel.assets);
+    expect(reel.assets.map((asset) => [asset.name, asset.kind])).toEqual([['Generated clip', 'VIDEO']]);
+    expect(spec.lower_thirds).toEqual([]);
+    expect(spec.end_card).toMatchObject({ button_label: PLAN.cta, link_text: '', logo_asset_id: '' });
+    expect(spec.scenes[0].texts.map((text) => text.text)).toEqual([PLAN.hook]);
+  });
+
+  it('is refused when the reel cannot hold any more', async () => {
+    const { project, reelId } = await finishedVideo();
+    const [asset] = (await ReelProjectModel.findById(reelId).orFail()).toObject().assets;
+    await ReelProjectModel.updateOne({ _id: reelId }, { $set: { assets: Array.from({ length: 200 }, (_v, index) => ({ ...asset, id: `a${index}`, provider_id: `x${index}` })) } });
+    await expect(buildReel(project.id, EDITOR)).rejects.toThrow('A reel holds at most');
+    expect((await ReelProjectModel.findById(reelId).orFail()).assets).toHaveLength(200);
+  });
+
   it('needs a clip, and makes a new reel when the old one was deleted', async () => {
     const project = await planned();
     await expect(buildReel(project.id, EDITOR)).rejects.toThrow('Generate at least one clip');
@@ -355,6 +380,35 @@ describe('sharing', () => {
     await expect(shareService.create(project.id, exportId, { cta_url: 'http://x.test' }, MANAGER)).rejects.toThrow('https://');
     const unbuilt = await projectService.create(BRIEF, EDITOR);
     await expect(shareService.create(unbuilt.id, exportId, {}, MANAGER)).rejects.toThrow('Build the edit');
+  });
+
+  it('takes its own words, and needs a secure button, a built edit and a real share', async () => {
+    const { project, exportId } = await finishedVideo();
+    const input = { title: ' ', description: 'Come along', cta_label: 'Book', cta_url: 'https://duncit.com/x' };
+    expect(await shareService.create(project.id, exportId, input, EDITOR)).toMatchObject({ title: 'Pottery Sundays', description: 'Come along', cta_label: 'Book', cta_url: 'https://duncit.com/x' });
+    await expect(shareService.create(project.id, exportId, { cta_url: 'http://duncit.com' }, EDITOR)).rejects.toThrow('https://');
+    await expect(shareService.create((await planned()).id, exportId, {}, EDITOR)).rejects.toThrow('Build the edit');
+    for (const id of ['not-an-id', '64b0000000000000000000ff']) await expect(shareService.update(id, {})).rejects.toThrow('no longer exists');
+  });
+
+  it('of a video named in letters an address cannot hold has an address all the same', async () => {
+    const { project, exportId } = await finishedVideo();
+    await VideoProjectModel.updateOne({ _id: project.id }, { $set: { name: 'रविवार' } });
+    expect((await shareService.create(project.id, exportId, {}, EDITOR)).slug).toMatch(/^video-[\da-f]{8}$/);
+  });
+
+  it('is asked for once, stays public when it already is, and has no figures of a file that went away', async () => {
+    const { project, exportId } = await finishedVideo();
+    const { id } = await shareService.create(project.id, exportId, {}, EDITOR);
+    await shareService.setVisibility(id, 'PUBLIC', EDITOR);
+    await expect(shareService.setVisibility(id, 'PUBLIC', EDITOR)).rejects.toThrow('already waiting');
+    await shareService.setVisibility(id, 'PRIVATE', EDITOR);
+    await shareService.setVisibility(id, 'PUBLIC', MANAGER);
+    const { published_at } = await VideoShareModel.findById(id).orFail();
+    expect(await shareService.setVisibility(id, 'PUBLIC', EDITOR)).toMatchObject({ visibility: 'PUBLIC', awaiting_approval: false });
+    expect((await VideoShareModel.findById(id).orFail()).published_at).toEqual(published_at);
+    await ReelExportModel.deleteOne({ _id: exportId });
+    expect(await shareService.list(project.id)).toMatchObject([{ download_url: null, width: 0, height: 0, duration_ms: 0, size_bytes: 0 }]);
   });
 
   it('can be renamed and removed, with its figures', async () => {
@@ -509,6 +563,52 @@ describe('who may do what', () => {
     const { project, exportId } = await finishedVideo();
     const made = await Mutation.createVideoGenShare({}, { project_id: project.id, export_id: exportId, input: {} }, editor);
     expect(await Mutation.setVideoGenShareVisibility({}, { id: made.id, visibility: 'PUBLIC' }, editor)).toMatchObject({ visibility: 'PRIVATE', awaiting_approval: true });
+  });
+
+  it('an editor works on a video from its brief to its share, and takes it away again', async () => {
+    const editor = as('MARKETING_EDITOR');
+    const { project, exportId } = await finishedVideo();
+    const { id } = project;
+    expect((await Query.videoGenProjects({}, {}, editor)).map((item) => item.id)).toContain(id);
+    expect(await Query.videoGenProject({}, { id }, editor)).toMatchObject({ id, name: BRIEF.name });
+    const jobs = await Query.videoGenJobs({}, { project_id: id }, editor);
+    expect(jobs).toHaveLength(3);
+    expect(await Query.videoGenJob({}, { id: jobs[0].id }, editor)).toMatchObject({ id: jobs[0].id });
+    expect(await Mutation.updateVideoGenProject({}, { id, input: { ...BRIEF, name: 'Clay' } }, editor)).toMatchObject({ name: 'Clay' });
+    expect(await Mutation.saveVideoGenScenes({}, { id, scenes: PLAN.scenes }, editor)).toMatchObject({ id });
+    expect(await Mutation.pickVideoGenTake({}, { id, scene_id: 's1', job_id: jobs.find((job) => job.scene_id === 's1')?.id ?? '' }, editor)).toMatchObject({ id });
+    const { id: shareId } = await Mutation.createVideoGenShare({}, { project_id: id, export_id: exportId, input: {} }, editor);
+    expect(await Mutation.updateVideoGenShare({}, { id: shareId, input: { title: 'Renamed' } }, editor)).toMatchObject({ title: 'Renamed' });
+    expect(await Query.videoGenShares({}, { project_id: id }, editor)).toMatchObject([{ id: shareId }]);
+    expect(await Mutation.deleteVideoGenShare({}, { id: shareId }, editor)).toBe(true);
+    await Mutation.deleteVideoGenProject({}, { id }, editor);
+    expect(await VideoProjectModel.countDocuments({ _id: id })).toBe(0);
+  });
+
+  it('one person’s computer is nobody else’s to remove, and without one nothing is rendered', async () => {
+    const editor = as('MARKETING_EDITOR');
+    const { code } = await Mutation.startVideoGenPairing({}, {}, editor);
+    expect(code).toMatch(/^\S{10}$/);
+    const theirs = await VideoDeviceModel.create({ user_id: MANAGER.id, paired_at: new Date() });
+    await expect(Mutation.removeVideoGenDevice({}, { id: String(theirs._id) }, editor)).rejects.toThrow('no longer paired');
+    const mine = await VideoDeviceModel.create({ user_id: EDITOR.id, paired_at: new Date(), name: 'Studio PC' });
+    expect(await Query.videoGenSetup({}, {}, editor)).toMatchObject({ ready: false, reasons: ['BRIDGE_OFFLINE'], device: { name: 'Studio PC', online: false } });
+    const project = await planned();
+    await expect(Mutation.generateVideoGenClips({}, { id: project.id, quality: 'DRAFT', profile_key: 'wan22-5b' }, editor)).rejects.toMatchObject({ extensions: { reasons: ['BRIDGE_OFFLINE'] } });
+    await expect(Mutation.calibrateVideoGen({}, { profile_key: 'wan22-5b' }, editor)).rejects.toMatchObject({ extensions: { reasons: ['BRIDGE_OFFLINE'] } });
+    expect(await Mutation.removeVideoGenDevice({}, { id: String(mine._id) }, editor)).toBe(true);
+    expect(await Query.videoGenSetup({}, {}, editor)).toMatchObject({ reasons: ['NO_DEVICE'], device: null });
+  });
+
+  it('an estimate of a video that has no plan yet has no scenes, and a watch page is counted from its own request', async () => {
+    const made = await projectService.create(BRIEF, EDITOR);
+    expect(await Query.videoGenEstimate({}, { project_id: made.id, quality: 'FINAL', profile_key: 'wan22-5b' }, as('MARKETING_EDITOR'))).toEqual([]);
+    const { project, exportId } = await finishedVideo();
+    const { id, slug } = await shareService.create(project.id, exportId, {}, EDITOR);
+    await shareService.setVisibility(id, 'PUBLIC', MANAGER);
+    const req = { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' }, socket: { remoteAddress: '10.0.0.1' } };
+    expect(await Mutation.startWatchVideo({}, { slug }, { ...as(), req } as unknown as GraphQLContext)).toBeTruthy();
+    expect(await VideoViewModel.countDocuments({ share_id: id })).toBe(1);
   });
 
   it('a manager changes a model, and anyone reads a public page', async () => {

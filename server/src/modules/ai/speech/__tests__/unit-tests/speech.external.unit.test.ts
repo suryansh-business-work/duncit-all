@@ -70,6 +70,40 @@ describe('Sarvam', () => {
   });
 });
 
+describe('a recording described by nothing but its bytes', () => {
+  it('is sent to Sarvam without a type, and an answer without words is an empty line', async () => {
+    sarvam.mockResolvedValueOnce({ ok: true });
+    expect(await sarvamProvider.transcribe(request({ mimeType: '' }))).toMatchObject({ text: '', duration_ms: 0, diarization: '' });
+    expect(sarvam).toHaveBeenLastCalledWith(expect.objectContaining({ contentType: undefined }));
+  });
+
+  it('is sent to OpenAI as plain bytes with a plain name, and times it cannot read are the start', async () => {
+    fetchMock.mockResolvedValue(Response.json({ text: 'hello', segments: [{ start: 'soon', end: -4, text: 'hello' }, { start: 1, end: 2 }] }));
+    const heard = await openAiProvider.transcribe(request({ mimeType: '', fileName: '', diarize: true }));
+    const sent = (fetchMock.mock.calls[0][1].body as FormData).get('file') as File;
+    expect([sent.name, sent.type]).toEqual(['audio', 'application/octet-stream']);
+    expect(heard).toMatchObject({ language: '', duration_ms: 0, diarization: 'NOT_SUPPORTED', segments: [{ start_ms: 0, end_ms: 0, text: 'hello' }] });
+    expect(heard.segments).toHaveLength(1);
+  });
+
+  it('is still transcribed when the call could not be counted', async () => {
+    usage.mockRejectedValueOnce(new Error('no database'));
+    fetchMock.mockResolvedValue(Response.json({ text: 'hello' }));
+    expect(await openAiProvider.transcribe(request())).toMatchObject({ text: 'hello', timed: false });
+  });
+
+  it('is said not to have reached OpenAI in plain words when the fault says nothing itself', async () => {
+    fetchMock.mockRejectedValueOnce(null);
+    await expect(openAiProvider.transcribe(request())).rejects.toMatchObject({ code: 'PROVIDER_UNAVAILABLE', message: 'OpenAI could not be reached (network error).' });
+  });
+
+  it('is transcribed only where OpenAI is the provider set up', async () => {
+    expect(await openAiProvider.unavailableReason()).toBe('');
+    config.mockResolvedValue({ apiKey: 'sk', provider: 'Other' });
+    expect(await openAiProvider.unavailableReason()).toBe('NO_KEY');
+  });
+});
+
 describe('OpenAI', () => {
   it('with whisper-1 gives times, and the call is counted', async () => {
     fetchMock.mockResolvedValue(Response.json({ text: ' Namaste ji ', language: 'hindi', duration: 2.5, segments: [{ start: 0, end: 1.2, text: ' Namaste ' }, { start: 1.2, end: 2.5, text: ' ' }] }));

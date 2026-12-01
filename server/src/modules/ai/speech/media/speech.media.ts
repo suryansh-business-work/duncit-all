@@ -75,7 +75,8 @@ async function copyLocal(filePath: string, destPath: string, maxBytes: number): 
 
 const nameOf = (url: string): string => {
   try {
-    return decodeURIComponent(new URL(url).pathname.split('/').pop() ?? '') || 'recording';
+    const { pathname } = new URL(url);
+    return decodeURIComponent(pathname.slice(pathname.lastIndexOf('/') + 1)) || 'recording';
   } catch {
     return 'recording';
   }

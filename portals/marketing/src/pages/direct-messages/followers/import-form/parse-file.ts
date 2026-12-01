@@ -37,10 +37,16 @@ interface ExportLink {
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const words = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
+/** The last part of an address; the text itself when it is none. */
+function lastPart(text: string): string {
+  if (!text.includes('://') || !URL.canParse(text)) return text;
+  const parts = new URL(text).pathname.split('/').filter(Boolean);
+  return parts.at(-1) ?? '';
+}
+
 /** A username out of an @name or the address of a profile; '' when it is neither. */
 export function usernameOf(raw: string): string {
-  const text = raw.trim();
-  const path = text.includes('://') && URL.canParse(text) ? new URL(text).pathname.split('/').filter(Boolean).at(-1) ?? '' : text;
+  const path = lastPart(raw.trim());
   const bare = path.startsWith('@') ? path.slice(1) : path;
   return isSocialHandle(bare) ? bare : '';
 }

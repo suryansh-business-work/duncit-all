@@ -193,7 +193,7 @@ async function readChats(accountId: string, settings: FollowerSettings, at: Date
       return { skipped: 1 };
     }
   });
-  return asked.reduce<ReadResult>(add, NOTHING);
+  return asked.reduce<ReadResult>((sum, one) => add(sum, one), NOTHING);
 }
 
 /** Why a reading failed, in words; a dead token marks the account for reconnecting. */

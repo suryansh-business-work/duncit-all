@@ -40,12 +40,13 @@ export function oncePerPerson(found: readonly FoundFollower[]): FoundFollower[] 
   });
 }
 
-async function knownRows(accountId: string, people: readonly FoundFollower[]): Promise<Known[]> {
+function knownRows(accountId: string, people: readonly FoundFollower[]): Promise<Known[]> {
   const ids = people.map((person) => person.external_id).filter(Boolean);
   const names = people.map((person) => usernameKey(person.username)).filter(Boolean);
   return SocialFollowerModel.find({ account_id: accountId, $or: [{ external_id: { $in: ids } }, { username_key: { $in: names } }] })
     .select('_id external_id username_key state do_not_message')
-    .lean<Known[]>();
+    .lean<Known[]>()
+    .exec();
 }
 
 interface Match {

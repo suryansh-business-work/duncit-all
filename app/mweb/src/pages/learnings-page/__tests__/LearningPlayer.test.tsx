@@ -37,7 +37,7 @@ describe('play and pause', () => {
     expect(toggle).toHaveAccessibleName('Play');
     const before = play().mock.calls.length;
     fireEvent.click(toggle);
-    expect(play().mock.calls.length).toBe(before + 1);
+    expect(play()).toHaveBeenCalledTimes(before + 1);
   });
 
   it('offers to watch again at the end, and counts the video as watched', async () => {

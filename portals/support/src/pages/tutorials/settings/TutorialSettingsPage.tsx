@@ -29,8 +29,8 @@ export default function TutorialSettingsPage() {
     try {
       await save({ variables: { input: toSettingsInput(values) } });
       notifySuccess(t('support.tutorialSettings.saved'));
-    } catch (cause) {
-      setFailure(saveErrorMessage(cause, t('support.tutorialSettings.saveFailed')));
+    } catch (error_) {
+      setFailure(saveErrorMessage(error_, t('support.tutorialSettings.saveFailed')));
     }
   };
 

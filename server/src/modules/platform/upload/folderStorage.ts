@@ -21,5 +21,5 @@ export function registerFolderStorage(folder: string, read: StorageReader): void
 export async function storageForFolder(resolvedFolder: string): Promise<UploadStorage | undefined> {
   const prefix = `${mediaRoot()}/`;
   if (!resolvedFolder.startsWith(prefix)) return undefined;
-  return readers.get(resolvedFolder.slice(prefix.length))?.();
+  return await readers.get(resolvedFolder.slice(prefix.length))?.();
 }

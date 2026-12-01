@@ -138,19 +138,25 @@ export function useTutorialMenu(
       setMenuFor(null);
       switch (action) {
         case 'save':
-          return save(item);
+          await save(item);
+          break;
         case 'watched':
-          return markAsWatched(item);
+          await markAsWatched(item);
+          break;
         case 'helpful':
-          return rate(item, true);
+          await rate(item, true);
+          break;
         case 'notHelpful':
-          return rate(item, false);
+          await rate(item, false);
+          break;
         case 'download':
-          return download(item);
+          await download(item);
+          break;
         case 'insights':
-          return setInsightsFor(item);
+          setInsightsFor(item);
+          break;
         default:
-          return setReportFor(item.id);
+          setReportFor(item.id);
       }
     },
     [download, markAsWatched, rate, save],

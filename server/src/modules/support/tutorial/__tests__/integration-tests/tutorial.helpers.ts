@@ -23,10 +23,13 @@ export async function tutorial(over: Record<string, unknown> = {}) {
   return { doc, id: String(doc._id) };
 }
 
+/** What the settings answer but nobody may set. */
+const READ_ONLY = new Set(['effective_max_video_mb', 'updated_at']);
+
 /** The settings as they are, with some changed — the input the mutation takes. */
 export async function settingsInput(over: Partial<TutorialSettingsInput> = {}): Promise<TutorialSettingsInput> {
-  const { effective_max_video_mb: _cap, updated_at: _at, ...current } = await tutorialSettingsService.get();
-  return { ...current, ...over } as TutorialSettingsInput;
+  const current = Object.entries(await tutorialSettingsService.get()).filter(([field]) => !READ_ONLY.has(field));
+  return { ...Object.fromEntries(current), ...over } as TutorialSettingsInput;
 }
 
 export const changeSettings = async (over: Partial<TutorialSettingsInput>) =>

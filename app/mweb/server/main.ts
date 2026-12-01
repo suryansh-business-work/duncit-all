@@ -33,9 +33,12 @@ function requestOrigin(req: IncomingMessage): string {
   return `${proto}://${host}`;
 }
 
+/** Only there so a path can be parsed as a URL; nothing is ever sent to it. */
+const PARSE_BASE = 'https://internal';
+
 function safePathname(rawUrl: string): string {
   try {
-    const url = new URL(rawUrl, 'http://internal');
+    const url = new URL(rawUrl, PARSE_BASE);
     return decodeURIComponent(url.pathname) || '/';
   } catch {
     return '/';
@@ -44,7 +47,7 @@ function safePathname(rawUrl: string): string {
 
 function safeQuery(rawUrl: string): URLSearchParams {
   try {
-    return new URL(rawUrl, 'http://internal').searchParams;
+    return new URL(rawUrl, PARSE_BASE).searchParams;
   } catch {
     return new URLSearchParams();
   }

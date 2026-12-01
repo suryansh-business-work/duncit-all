@@ -20,7 +20,9 @@ interface Props {
   muted: boolean;
 }
 
-function setup(initial: Props = { isActive: true, muted: true }) {
+const ACTIVE: Props = { isActive: true, muted: true };
+
+function setup(initial: Props = ACTIVE) {
   const onStarted = jest.fn();
   const onWatched = jest.fn();
   const view = renderHook(

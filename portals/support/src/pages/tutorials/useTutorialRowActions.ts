@@ -21,8 +21,8 @@ export function useTutorialRowActions(refetchRows: () => void) {
         await setStatus({ variables: { tutorial_id: row.id, status } });
         notifySuccess(status === 'PUBLISHED' ? t('support.tutorials.published') : t('support.tutorials.unpublished'));
         refetchRows();
-      } catch (cause) {
-        notifyError(saveErrorMessage(cause, t('support.tutorials.statusFailed')));
+      } catch (error) {
+        notifyError(saveErrorMessage(error, t('support.tutorials.statusFailed')));
       }
     },
     [refetchRows, setStatus, t],
@@ -39,8 +39,8 @@ export function useTutorialRowActions(refetchRows: () => void) {
         if (!data) throw new Error(t('support.tutorials.linkFailed'));
         await navigator.clipboard.writeText(data.shareLink.url);
         notifySuccess(t('support.tutorials.linkCopied'));
-      } catch (cause) {
-        notifyError(saveErrorMessage(cause, t('support.tutorials.linkFailed')));
+      } catch (error) {
+        notifyError(saveErrorMessage(error, t('support.tutorials.linkFailed')));
       }
     },
     [requestLink, t],

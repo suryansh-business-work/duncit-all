@@ -123,19 +123,25 @@ export function useLearningMenu(patch: LearningPatch) {
     async (action: TutorialMenuAction, card: LearningCard): Promise<void> => {
       switch (action) {
         case 'save':
-          return save(card);
+          await save(card);
+          break;
         case 'watched':
-          return markAsWatched(card);
+          await markAsWatched(card);
+          break;
         case 'helpful':
-          return rate(card, true);
+          await rate(card, true);
+          break;
         case 'notHelpful':
-          return rate(card, false);
+          await rate(card, false);
+          break;
         case 'download':
-          return download(card);
+          await download(card);
+          break;
         case 'insights':
-          return setInsightsFor(card);
+          setInsightsFor(card);
+          break;
         default:
-          return setReportFor(card.id);
+          setReportFor(card.id);
       }
     },
     [download, markAsWatched, rate, save],

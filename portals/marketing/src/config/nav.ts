@@ -1,5 +1,5 @@
 import type { AppNavItem } from '@duncit/shell';
-import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
+import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, VIDEO_GENERATION_PATH, dmPath } from '../lib/routes';
 import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel, type SocialChannel } from '../pages/campaigns/channels';
 import type { SocialCampaignDeleted } from '../pages/campaigns/social/queries';
 import { COMPETITORS_ANALYSIS_PATH, COMPETITORS_LIST_PATH, COMPETITORS_PATH, COMPETITORS_SETTINGS_PATH, COMPETITORS_SUGGESTIONS_PATH } from '../pages/competitors/paths';
@@ -64,6 +64,7 @@ const PUBLISHING = group('shell.nav.publishing', 'calendar', [
 // pod banners, and the Media Library of logos, backgrounds, photos and stickers they use.
 const CREATE = group('shell.nav.create', 'movie', [
   leaf('shell.nav.reelStudio', '/studio/reels', 'movie'),
+  leaf('shell.nav.videoGeneration', VIDEO_GENERATION_PATH, 'videoSparkle'),
   leaf('shell.nav.banners', '/studio/banners', 'image'),
   leaf('shell.nav.mediaLibrary', '/studio/media', 'upload'),
 ]);

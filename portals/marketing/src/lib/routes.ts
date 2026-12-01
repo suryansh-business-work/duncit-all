@@ -7,6 +7,8 @@ import type { SocialPlatform } from '../pages/social-accounts-page/queries';
  */
 export const INTEGRATIONS_PATH = '/settings/integrations';
 export const SOCIAL_ACCOUNTS_PATH = '/settings/social-accounts';
+/** Videos rendered on the marketer's own graphics card. */
+export const VIDEO_GENERATION_PATH = '/create/video-generation';
 /** The posts and runs waiting for a manager's yes. */
 export const APPROVALS_PATH = '/approvals';
 /** Every network's direct messages; one network's chat and the comments live under it. */

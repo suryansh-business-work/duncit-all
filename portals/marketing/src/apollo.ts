@@ -28,5 +28,10 @@ export const apolloClient = createApolloClient({
     ReelScene: EMBEDDED,
     ReelText: EMBEDDED,
     ReelOverlay: EMBEDDED,
+    ReelLowerThird: EMBEDDED,
+    // Video Generation: a plan's scenes are numbered inside their own video, and
+    // its plan, scores and takes are replaced whole on every read.
+    VideoGenScene: EMBEDDED,
+    VideoGenProject: { fields: { takes: { merge: false } } },
   },
 });

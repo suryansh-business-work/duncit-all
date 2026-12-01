@@ -19,6 +19,7 @@ import {
   MARKETING_ALERTS_BUNDLE,
   MARKETING_COMMENTS_BUNDLE,
   MARKETING_SOCIAL_GUIDE_BUNDLE,
+  MARKETING_VIDEO_GENERATION_BUNDLE,
   TECH_BUNDLE,
   WHATSAPP_BUNDLE,
 } from '@duncit/app-settings';
@@ -50,6 +51,7 @@ mountPortal({
     ...flattenCatalogue(MARKETING_FOLLOWERS_BUNDLE),
     ...flattenCatalogue(MARKETING_COMPETITORS_BUNDLE),
     ...flattenCatalogue(MARKETING_PLANNER_BUNDLE),
+    ...flattenCatalogue(MARKETING_VIDEO_GENERATION_BUNDLE),
     ...flattenCatalogue(MARKETING_POST_INSIGHTS_BUNDLE),
     ...flattenCatalogue(MARKETING_REPLY_OPTIONS_BUNDLE),
     ...flattenCatalogue(MARKETING_ALERTS_BUNDLE),

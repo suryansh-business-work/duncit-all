@@ -48,6 +48,7 @@ describe('Marketing sidebar', () => {
       '/publish/calendar',
       '/publish/pod-promos',
       '/studio/reels',
+      '/create/video-generation',
       '/studio/banners',
       '/studio/media',
       '/outreach/sequences',
@@ -150,13 +151,14 @@ describe('Marketing sidebar', () => {
     expect(destinations(MARKETING_NAV)).not.toContain('/campaigns/mail-preferences');
   });
 
-  it('puts Create — the reel studio, banners and the Media Library — right after Publishing, as a section of its own', () => {
+  it('puts Create — the reel studio, Video Generation, banners and the Media Library — right after Publishing, as a section of its own', () => {
     expect(MARKETING_NAV[2].labelKey).toBe('shell.nav.publishing');
     const create = MARKETING_NAV[3];
     expect(create.labelKey).toBe('shell.nav.create');
     expect(create.icon).toBe('movie');
     expect(create.children).toEqual([
       { label: 'shell.nav.reelStudio', labelKey: 'shell.nav.reelStudio', to: '/studio/reels', icon: 'movie' },
+      { label: 'shell.nav.videoGeneration', labelKey: 'shell.nav.videoGeneration', to: '/create/video-generation', icon: 'videoSparkle' },
       { label: 'shell.nav.banners', labelKey: 'shell.nav.banners', to: '/studio/banners', icon: 'image' },
       { label: 'shell.nav.mediaLibrary', labelKey: 'shell.nav.mediaLibrary', to: '/studio/media', icon: 'upload' },
     ]);

@@ -40,6 +40,8 @@ import ApprovalsPage from './pages/approvals-page';
 import TasksPage from './pages/tasks-page';
 import ReelProjectsPage from './pages/reels/projects-list';
 import ReelStudioPage from './pages/reels/studio/lazy';
+import VideoGenerationPage from './pages/video-generation';
+import VideoProjectPage from './pages/video-generation/project';
 import BannersPage from './pages/banners-page';
 import NewBannerPage from './pages/banners-page/new/NewBannerPage';
 import BannerDetailPage from './pages/banners-page/detail/BannerDetailPage';
@@ -48,7 +50,7 @@ import AppShell from './components/AppShell';
 import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
 import InboxRedirect from './components/InboxRedirect';
-import { COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, SOCIAL_ACCOUNTS_PATH } from './lib/routes';
+import { COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, SOCIAL_ACCOUNTS_PATH, VIDEO_GENERATION_PATH } from './lib/routes';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({ getToken, wrap: (el) => <AppShell>{el}</AppShell> });
@@ -88,6 +90,9 @@ export default function App() {
         {/* Create: Reel Studio — the studio itself is fetched when a reel is opened */}
         <Route path="/studio/reels" element={authed(<ReelProjectsPage />)} />
         <Route path="/studio/reels/:projectId" element={authed(<ReelStudioPage />)} />
+        {/* Create: Video Generation — clips from the marketer's own GPU, edited in Reel Studio's editor */}
+        <Route path={VIDEO_GENERATION_PATH} element={authed(<VideoGenerationPage />)} />
+        <Route path={`${VIDEO_GENERATION_PATH}/:projectId`} element={authed(<VideoProjectPage />)} />
         {/* Create: pod banners and the Media Library they are made from */}
         <Route path="/studio/banners" element={authed(<BannersPage />)} />
         <Route path="/studio/banners/new" element={authed(<NewBannerPage />)} />

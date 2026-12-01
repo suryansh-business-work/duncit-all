@@ -83,6 +83,9 @@ COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/verification/package.json ./packages/verification/
+# The GPU bridge is not a dependency of the portal: its build packs it into
+# dist/gpu-bridge, so the portal itself serves what its setup command runs.
+COPY packages/gpu-bridge/package.json ./packages/gpu-bridge/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile

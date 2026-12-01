@@ -11,6 +11,7 @@ import { audienceText } from '../list/campaign-columns';
 import type { CampaignAction, CampaignRow } from '../queries';
 import { ChannelIcon, StateChip } from '../shared/history';
 import { ACTION_ICONS, offeredActions } from '../shared/useCampaignActions';
+import DeletedChip from '../social/deleted/DeletedChip';
 
 interface Props {
   campaign: CampaignRow;
@@ -56,7 +57,12 @@ export default function CampaignHeader({ campaign, busy, onAction, onBack }: Rea
           </Stack>
         }
         title={campaign.name}
-        actions={<StateChip state={campaign.state} />}
+        actions={
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            <DeletedChip campaign={campaign} />
+            <StateChip state={campaign.state} />
+          </Stack>
+        }
       />
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }} role="group" aria-label={t('marketing.campaigns.actionsFor', { vars: { name: campaign.name } })}>
         {offeredActions(campaign).map((action) => (

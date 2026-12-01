@@ -5309,6 +5309,8 @@ export type Campaign = {
   channel: CampaignChannel;
   created_at: Scalars['String']['output'];
   created_by: Scalars['String']['output'];
+  /** Its posts that the network no longer has, once for each account they were on: somebody deleted or archived them there. Always 0 for a campaign that writes to people. */
+  deleted_posts: Scalars['Int']['output'];
   description: Scalars['String']['output'];
   ends_at?: Maybe<Scalars['String']['output']>;
   error?: Maybe<Scalars['String']['output']>;
@@ -22399,6 +22401,8 @@ export type Mutation = {
   acceptVenueCounterOffer: VenueBookingOffer;
   acknowledgeBouncerSos: BouncerSosAlert;
   acknowledgeHostRequest: HostRequest;
+  /** Say that the deleted posts of a campaign have been seen. They stay marked as deleted; they are no longer counted as news. */
+  acknowledgeSocialCampaignDeletions: SocialCampaignInsights;
   /**
    * Add hand-picked people to a saved list, on top of its criteria. Adding
    * somebody already in the list is a no-op, and ids of closed accounts are
@@ -24030,7 +24034,7 @@ export type Mutation = {
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
   refreshProductOrderTracking: ProductOrder;
-  /** Ask the network about a campaign's posts now, and bring its links and its state up to date. */
+  /** Ask the network about a campaign's posts now, whether it still has them included, and bring its links and its state up to date. */
   refreshSocialCampaignInsights: SocialCampaignInsights;
   /** Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them. */
   refreshSocialParticipant: SocialConversationThread;
@@ -25847,6 +25851,11 @@ export type MutationAcknowledgeBouncerSosArgs = {
 
 
 export type MutationAcknowledgeHostRequestArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationAcknowledgeSocialCampaignDeletionsArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -44100,6 +44109,8 @@ export type Query = {
   socialCalendar: Array<SocialCalendarItem>;
   /** The calendar's settings: quality parameters, posting times, labels, hashtag groups and weekly goals. */
   socialCalendarSettings: SocialCalendarSettings;
+  /** How many posts of each network's campaigns were taken down there and not acknowledged yet. A network with none is left out. */
+  socialCampaignDeletedPosts: Array<SocialCampaignDeletedPosts>;
   /** Everything known of a campaign of posts: its totals, each post, each day, each link and each account, and for every missing figure why. */
   socialCampaignInsights: SocialCampaignInsights;
   /** Each social network: whether posts can go out on it, how many accounts are connected, which of its own figures can be read, and what to put right. */
@@ -54125,6 +54136,13 @@ export type SocialCampaignContent = {
   posts: Array<SocialScheduledPost>;
 };
 
+/** Posts of one network's campaigns that were taken down there, and that nobody has acknowledged. */
+export type SocialCampaignDeletedPosts = {
+  __typename?: 'SocialCampaignDeletedPosts';
+  channel: CampaignChannel;
+  count: Scalars['Int']['output'];
+};
+
 /** One figure: its value, or why there is none and what to do about it. */
 export type SocialCampaignFigure = {
   __typename?: 'SocialCampaignFigure';
@@ -54277,9 +54295,15 @@ export type SocialCampaignPostInsights = {
   __typename?: 'SocialCampaignPostInsights';
   account_id: Scalars['ID']['output'];
   account_name: Scalars['String']['output'];
+  /** When Duncit noticed that the network no longer has it: deleted or archived there. Null while it is up, or while the network cannot be asked. No network says who did it. */
+  deleted_at?: Maybe<Scalars['String']['output']>;
+  /** When somebody in the console said they had seen that. */
+  deletion_acknowledged_at?: Maybe<Scalars['String']['output']>;
   /** Engagement over reach, or over views where the network gives no reach, in percent. */
   engagement_rate?: Maybe<Scalars['Float']['output']>;
   figures: Array<SocialCampaignFigure>;
+  /** When the network was last asked and still had it. */
+  last_seen_at?: Maybe<Scalars['String']['output']>;
   media_url: Scalars['String']['output'];
   permalink: Scalars['String']['output'];
   post_id: Scalars['ID']['output'];

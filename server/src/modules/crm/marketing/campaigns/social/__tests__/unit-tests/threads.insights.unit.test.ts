@@ -71,3 +71,15 @@ describe('the profile by the day', () => {
     expect(of(await threadsInsights.readAccountInsights(profile(['threads_basic']), [day]), '2026-11-29').gaps).toMatchObject({ profile_visits: 'MISSING_PERMISSION', engagement: 'MISSING_PERMISSION' });
   });
 });
+
+describe('looking for a post', () => {
+  it('asks for each by its id, and tells there from gone', async () => {
+    answer({ id: '111' });
+    refuse(400, metaError(100, 'Unsupported get request', { error_subcode: 33 }));
+    const found = await threadsInsights.lookUp(profile(), [post('111'), post('not-an-id'), post('112')]);
+    expect(asked().map((url) => url.host)).toEqual(['graph.threads.net', 'graph.threads.net']);
+    expect(paths().map((path) => path.split('/').pop())).toEqual(['111', '112']);
+    expect(query(0)).toEqual({ fields: 'id', access_token: 'tok' });
+    expect([...found]).toEqual([['111', 'THERE'], ['112', 'GONE']]);
+  });
+});

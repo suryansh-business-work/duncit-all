@@ -47,6 +47,10 @@ export const published = (over: Partial<PublishedPost> = {}): PublishedPost => (
   figures: {},
   gaps: {},
   read_at: null,
+  seen_at: null,
+  gone_at: null,
+  acknowledged_at: null,
+  acknowledged_by: null,
   ...over,
 });
 

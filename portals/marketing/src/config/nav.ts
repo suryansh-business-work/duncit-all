@@ -1,6 +1,7 @@
 import type { AppNavItem } from '@duncit/shell';
 import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, dmPath } from '../lib/routes';
-import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel } from '../pages/campaigns/channels';
+import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel, type SocialChannel } from '../pages/campaigns/channels';
+import type { SocialCampaignDeleted } from '../pages/campaigns/social/queries';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 
 /**
@@ -72,14 +73,27 @@ const OUTREACH = group('shell.nav.outreach', 'forum', [leaf('shell.nav.sequences
 // What runs on its own: the agents that plan with Claude and act through code.
 const AUTOMATION = group('shell.nav.automation', 'ai', [leaf('shell.nav.agents', '/automation/agents', 'ai')]);
 
-const SOCIALS_CAMPAIGN = group('shell.nav.socialsCampaign', 'hub', [
-  leaf('shell.nav.instagram', CHANNEL_PATH.INSTAGRAM, 'instagram'),
-  leaf('shell.nav.facebook', CHANNEL_PATH.FACEBOOK, 'facebook'),
-  leaf('shell.nav.threads', CHANNEL_PATH.THREADS, 'threads'),
-  leaf('shell.nav.youtube', CHANNEL_PATH.YOUTUBE, 'youtube'),
-  leaf('shell.nav.linkedin', CHANNEL_PATH.LINKEDIN, 'linkedin'),
-  leaf('shell.nav.x', CHANNEL_PATH.X, 'x'),
-]);
+const SOCIAL_LEAVES: readonly { channel: SocialChannel; item: AppNavItem }[] = [
+  { channel: 'INSTAGRAM', item: leaf('shell.nav.instagram', CHANNEL_PATH.INSTAGRAM, 'instagram') },
+  { channel: 'FACEBOOK', item: leaf('shell.nav.facebook', CHANNEL_PATH.FACEBOOK, 'facebook') },
+  { channel: 'THREADS', item: leaf('shell.nav.threads', CHANNEL_PATH.THREADS, 'threads') },
+  { channel: 'YOUTUBE', item: leaf('shell.nav.youtube', CHANNEL_PATH.YOUTUBE, 'youtube') },
+  { channel: 'LINKEDIN', item: leaf('shell.nav.linkedin', CHANNEL_PATH.LINKEDIN, 'linkedin') },
+  { channel: 'X', item: leaf('shell.nav.x', CHANNEL_PATH.X, 'x') },
+];
+
+/** The networks' campaigns, each with how many of its posts were taken down there and nobody has looked at. */
+const socialsCampaign = (deleted: readonly SocialCampaignDeleted[]): AppNavItem =>
+  group(
+    'shell.nav.socialsCampaign',
+    'hub',
+    SOCIAL_LEAVES.map(({ channel, item }) => {
+      const gone = deleted.find((one) => one.channel === channel);
+      return gone ? { ...item, badge: { count: gone.count, label: 'marketing.campaigns.social.deleted.nav', labelKey: 'marketing.campaigns.social.deleted.nav' } } : item;
+    }),
+  );
+
+const SOCIALS_CAMPAIGN = socialsCampaign([]);
 
 // Everything that is sent or published, the audiences it goes to, and how it runs.
 const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
@@ -97,7 +111,11 @@ const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
 ]);
 
 /** Campaigns for one person: an editor writes posts, and may not read the rest. */
-const campaignsFor = (roles: readonly string[]): AppNavItem => (mayUseChannel(roles, 'EMAIL') ? CAMPAIGNS : { ...CAMPAIGNS, children: [SOCIALS_CAMPAIGN] });
+function campaignsFor(roles: readonly string[], deleted: readonly SocialCampaignDeleted[]): AppNavItem {
+  const socials = socialsCampaign(deleted);
+  const children = mayUseChannel(roles, 'EMAIL') ? CAMPAIGNS.children?.map((child) => (child === SOCIALS_CAMPAIGN ? socials : child)) : [socials];
+  return { ...CAMPAIGNS, children };
+}
 
 // Ads other people book, and what they cost.
 const ADS = group('shell.nav.ads', 'campaign', [
@@ -160,14 +178,15 @@ function forEditor(item: AppNavItem): AppNavItem {
 /**
  * The sidebar for one person: what their roles cannot act on is left out, not
  * greyed, and a network's chat is listed only while it can be opened
- * (`channels`, none until they are read).
+ * (`channels`, none until they are read). A network's campaigns say how many of
+ * their posts were taken down there (`deleted`).
  */
-export function buildNav(roles: readonly string[], channels: readonly SocialChatNavChannel[] = []): AppNavItem[] {
+export function buildNav(roles: readonly string[], channels: readonly SocialChatNavChannel[] = [], deleted: readonly SocialCampaignDeleted[] = []): AppNavItem[] {
   const manager = roles.some((role) => MANAGER_ROLES.has(role));
   const chats = directMessages(openNetworks(channels));
   return MARKETING_NAV.map((item) => {
     if (item === DIRECT_MESSAGES) return chats;
-    if (item === CAMPAIGNS) return campaignsFor(roles);
+    if (item === CAMPAIGNS) return campaignsFor(roles, deleted);
     return manager ? item : forEditor(item);
   });
 }

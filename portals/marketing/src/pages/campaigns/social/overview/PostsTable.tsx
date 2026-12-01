@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { Link } from '@mui/material';
-import { DuncitTable, clientTableFetch, dateColumn, type DuncitColumn } from '@duncit/table';
+import { Chip, Link } from '@mui/material';
+import { DuncitTable, EM_DASH, clientTableFetch, dateColumn, type DuncitColumn } from '@duncit/table';
 import { SectionCard } from '@duncit/ui';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
+import type { T } from '../../labels';
 import { useCampaignNumbers } from '../../rates';
 import type { SocialCampaignPostInsights } from '../queries';
 import { figureColumns, withFigures, type WithFigures } from './figure-columns';
@@ -26,6 +27,21 @@ function PostLink({ text, permalink }: Readonly<Pick<Row, 'text' | 'permalink'>>
 
 const renderPost = ({ text, permalink }: Row) => <PostLink text={text} permalink={permalink} />;
 
+/** Whether the network still has it; a dash until it has been asked. */
+function presenceText(t: T, { deleted_at, last_seen_at }: Row): string {
+  if (deleted_at) return t('marketing.campaigns.social.deleted.gone');
+  return last_seen_at ? t('marketing.campaigns.social.deleted.up') : EM_DASH;
+}
+
+const presenceColumn = (t: T): DuncitColumn<Row> => ({
+  field: 'deleted_at',
+  headerName: t('marketing.campaigns.social.deleted.column'),
+  type: 'text',
+  width: 140,
+  valueGetter: (row) => presenceText(t, row),
+  cellRenderer: (row) => (row.deleted_at ? <Chip size="small" color="error" label={presenceText(t, row)} /> : presenceText(t, row)),
+});
+
 /** Every post on every account it is out on, with the figures the network gave for it. */
 export default function PostsTable({ posts }: Readonly<{ posts: readonly SocialCampaignPostInsights[] }>) {
   const { t } = useTranslation();
@@ -37,6 +53,7 @@ export default function PostsTable({ posts }: Readonly<{ posts: readonly SocialC
     () => [
       { field: 'text', headerName: t('marketing.social.colPost'), type: 'text', flex: 1, minWidth: 260, cellRenderer: renderPost },
       { field: 'account_name', headerName: t('marketing.social.colAccount'), type: 'text', width: 160 },
+      presenceColumn(t),
       dateColumn<Row>({ field: 'published_at', headerName: t('marketing.social.colPublished'), hide: false, width: 180, formatDate: formatDateTime }),
       ...figureColumns(t, format, rows),
       {

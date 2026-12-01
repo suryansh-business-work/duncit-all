@@ -45,6 +45,10 @@ describe('a campaign and its posts', () => {
         figures: {},
         gaps: {},
         read_at: null,
+        seen_at: null,
+        gone_at: null,
+        acknowledged_at: null,
+        acknowledged_by: null,
       },
     ]);
     expect(out.updated_at).toEqual(doc.updated_at);

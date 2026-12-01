@@ -10,6 +10,7 @@ import { shortLinkPolicyService, __resetShortLinkPolicyCache } from '../../../..
 import { SocialScheduledPostModel } from '../../../../social/social.publish.model';
 import { forgetCampaignSettings, updateCampaignSettings } from '../../../campaignSettings.service';
 import { startCampaignJobs } from '../../../campaignTick';
+import * as presence from '../../social.presence';
 import * as reader from '../../social.reader';
 import * as refresh from '../../social.refresh';
 import { SOCIAL_TICK_MS, refreshSocialCampaign, runSocialTick } from '../../social.tick';
@@ -146,6 +147,45 @@ describe('what the networks say', () => {
   });
 });
 
+describe('whether the networks still have the posts', () => {
+  const out = (over: Record<string, unknown> = {}) => campaignOf({ status: 'SENT', published: [published({ published_at: hoursAgo(30) })], figures_at: NOW, ...over });
+  const fresh = { published: [published({ published_at: hoursAgo(2) })] };
+  const minutes = (count: number) => hoursAgo(count / 60);
+
+  it('is asked every five minutes on a post’s first day, by the hour after it, and not once it is old', async () => {
+    const due = [await out(), await out({ checked_at: minutes(61) }), await out({ ...fresh, checked_at: minutes(6) })];
+    const left = [await out({ checked_at: minutes(59) }), await out({ ...fresh, checked_at: minutes(4) }), await out({ published: [published({ published_at: hoursAgo(61 * DAYS) })] }), await campaignOf({ status: 'SENDING' })];
+    await runSocialTick(NOW);
+    for (const doc of due) expect((await stored(doc.campaign_id)).checked_at).toEqual(NOW);
+    for (const doc of left) expect((await stored(doc.campaign_id)).checked_at).toEqual(doc.checked_at);
+  });
+
+  it.each(['X', 'LINKEDIN'] as const)('is asked of %s only as often as its figures are', async (channel) => {
+    await updateCampaignSettings({ social_sync_hours: 6 });
+    const [due, left] = [await out({ ...fresh, channel, checked_at: hoursAgo(7) }), await out({ ...fresh, channel, checked_at: hoursAgo(5) })];
+    await runSocialTick(NOW);
+    expect((await stored(due.campaign_id)).checked_at).toEqual(NOW);
+    expect((await stored(left.campaign_id)).checked_at).toEqual(hoursAgo(5));
+  });
+
+  it('is asked of a few campaigns at a time, the longest unasked first', async () => {
+    const docs = [];
+    for (let hours = 2; hours < 14; hours += 1) docs.push(await out({ checked_at: hoursAgo(hours) }));
+    await runSocialTick(NOW);
+    const asked = await Promise.all(docs.map(async (doc) => (await stored(doc.campaign_id)).checked_at?.getTime() === NOW.getTime()));
+    expect(asked).toEqual([false, false, ...Array.from({ length: 10 }, () => true)]);
+  });
+
+  it('of one that fails does not stop the next', async () => {
+    const [one, two] = [await out({ checked_at: hoursAgo(9) }), await out({ checked_at: hoursAgo(8) })];
+    const error = jest.spyOn(logs.server, 'error').mockReturnValue(undefined as never);
+    jest.spyOn(presence, 'checkPosts').mockRejectedValueOnce(new Error('the database went away'));
+    await runSocialTick(NOW);
+    expect(failures(error)).toEqual([['social-presence', one.campaign_id]]);
+    expect((await stored(two.campaign_id)).checked_at).toEqual(NOW);
+  });
+});
+
 describe('what the accounts did', () => {
   const ofAccounts = (account_ids: string[], over: Record<string, unknown> = {}) =>
     campaignOf({ status: 'SENT', channel: 'X', account_ids, published: [published()], figures_at: NOW, ...over });
@@ -209,6 +249,19 @@ describe('somebody looking at a campaign now', () => {
     const stale = await campaignOf({ status: 'SENT', published: [published()], figures_at: hoursAgo(61 / 3_600) });
     await refreshSocialCampaign(stale.campaign_id, NOW);
     expect(asked).toHaveBeenCalledWith(stale.campaign_id, NOW);
+  });
+
+  it('is told first whether the posts are still there, once a minute at most', async () => {
+    const order: string[] = [];
+    jest.spyOn(presence, 'checkPosts').mockImplementation(async () => void order.push('there?'));
+    jest.spyOn(reader, 'readFigures').mockImplementation(async () => Boolean(order.push('figures')));
+    const out = { status: 'SENT' as const, published: [published()] };
+    await refreshSocialCampaign((await campaignOf({ ...out, checked_at: hoursAgo(61 / 3_600) })).campaign_id, NOW);
+    expect(order).toEqual(['there?', 'figures']);
+    await refreshSocialCampaign((await campaignOf({ ...out, checked_at: hoursAgo(59 / 3_600) })).campaign_id, NOW);
+    expect(order).toEqual(['there?', 'figures', 'figures']);
+    await refreshSocialCampaign((await campaignOf()).campaign_id, NOW);
+    expect(order).toHaveLength(3);
   });
 
   it('does not count the links of an old one again, whose first clicks may have been deleted', async () => {

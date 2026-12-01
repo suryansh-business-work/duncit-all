@@ -115,6 +115,8 @@ describe('who may call', () => {
     ['socialCampaignInsights', (ctx) => Query.socialCampaignInsights(null, { channel: 'INSTAGRAM', id: 'nobody' }, ctx)],
     ['saveSocialCampaign', (ctx) => Mutation.saveSocialCampaign(null, { input: input() }, ctx)],
     ['refreshSocialCampaignInsights', (ctx) => Mutation.refreshSocialCampaignInsights(null, { id: 'nobody' }, ctx)],
+    ['socialCampaignDeletedPosts', (ctx) => Query.socialCampaignDeletedPosts(null, null, ctx)],
+    ['acknowledgeSocialCampaignDeletions', (ctx) => Mutation.acknowledgeSocialCampaignDeletions(null, { id: 'nobody' }, ctx)],
     ['launchCampaign', (ctx) => campaignResolvers.Mutation.launchCampaign(null, { channel: 'INSTAGRAM', id: 'nobody', schedule: { when: 'NOW' } }, ctx)],
     ['cancelCampaign', (ctx) => campaignResolvers.Mutation.cancelCampaign(null, { channel: 'X', id: 'nobody' }, ctx)],
     ['retryCampaign', (ctx) => campaignResolvers.Mutation.retryCampaign(null, { channel: 'YOUTUBE', id: 'nobody' }, ctx)],
@@ -293,19 +295,20 @@ describe('a campaign’s own page', () => {
   });
 });
 
+type Insights = Awaited<ReturnType<typeof Query.socialCampaignInsights>>;
+
 describe('a campaign’s insights', () => {
   const FIGURE = 'metric value gap why posts';
   const INSIGHTS = `
     id channel read_at reading next_read_at engagement_rate
     figures { ${FIGURE} }
-    posts { post_id account_id account_name text media_url permalink published_at read_at engagement_rate figures { ${FIGURE} } }
+    posts { post_id account_id account_name text media_url permalink published_at read_at last_seen_at deleted_at deletion_acknowledged_at engagement_rate figures { ${FIGURE} } }
     trend { day views reach engagement likes comments shares saves link_clicks clicks visitors followers }
     links { short_link_id url short_url label clicks people signups pod_views checkouts bookings payments revenue last_at }
     link_totals { clicks people conversions revenue read_at }
     accounts { account_id name handle avatar_url status followers followers_at_launch followers_gained figures { ${FIGURE} } days { day views reach engagement profile_visits link_clicks follows } }
     sentiment { positive neutral negative flagged pending }
   `;
-  type Insights = Awaited<ReturnType<typeof Query.socialCampaignInsights>>;
 
   it('are read from the network when asked for, and answer for every figure', async () => {
     await EnvEntryModel.create({ name: 'X', category: 'SOCIAL_X', is_default: true, config: { client_id: 'id', client_secret: 'shh' } });
@@ -313,6 +316,7 @@ describe('a campaign’s insights', () => {
     const link = trackedLink();
     await click(link.short_link_id, { ip_hash: 'asha' });
     const doc = await campaignOf({ channel: 'X', status: 'SENT', account_ids: [onX], accounts: [{ account_id: onX, name: 'Duncit X', followers: 1000 }], started_at: inHours(-5), links: [link], published: [published({ account_id: onX, external_id: '11', published_at: inHours(-5) })] });
+    answer({ data: [{ id: '11' }] });
     answer({ data: [{ id: '11', public_metrics: { impression_count: 200, like_count: 3, reply_count: 1, retweet_count: 2, quote_count: 1, bookmark_count: 3 }, non_public_metrics: { url_link_clicks: 5, user_profile_clicks: 4 } }] });
     answer({ data: [{ id: '11', follows: 2 }] });
     const { refreshSocialCampaignInsights: read } = await ask<{ refreshSocialCampaignInsights: Insights }>(`mutation ($id: ID!) { refreshSocialCampaignInsights(id: $id) { ${INSIGHTS} } }`, { id: doc.campaign_id });
@@ -323,18 +327,48 @@ describe('a campaign’s insights', () => {
     expect(value('REACH')).toMatchObject({ value: null, gap: 'NOT_SUPPORTED' });
     expect(read.read_at).not.toBeNull();
     expect(read.accounts).toMatchObject([{ account_id: onX, followers: 1200, followers_at_launch: 1000, followers_gained: 200 }]);
-    expect(read.posts).toMatchObject([{ account_name: 'Duncit X', engagement_rate: 5 }]);
+    expect(read.posts).toMatchObject([{ account_name: 'Duncit X', engagement_rate: 5, deleted_at: null }]);
+    // It was looked for first, and is there.
+    expect(read.posts[0].last_seen_at).not.toBeNull();
     for (const { value: figure, gap, why } of read.figures) expect(figure === null ? gap && why.length > 20 : gap === null && why === '').toBe(true);
 
     const { socialCampaignInsights: kept } = await ask<{ socialCampaignInsights: Insights }>(`query ($id: ID!) { socialCampaignInsights(channel: X, id: $id) { ${INSIGHTS} } }`, { id: doc.campaign_id });
     expect(kept).toEqual(read);
     // Looking again asks nobody.
-    expect(network).toHaveBeenCalledTimes(2);
+    expect(network).toHaveBeenCalledTimes(3);
   });
 
   it('are not found of a campaign that is not there', async () => {
     expect((await refusal(ask('query { socialCampaignInsights(channel: X, id: "nobody") { id } }'))).extensions.code).toBe('NOT_FOUND');
     expect((await refusal(ask('mutation { refreshSocialCampaignInsights(id: "nobody") { id } }'))).extensions.code).toBe('NOT_FOUND');
+  });
+});
+
+describe('posts that were taken down', () => {
+  const COUNTS = '{ socialCampaignDeletedPosts { channel count } }';
+  const counts = async () => (await ask<{ socialCampaignDeletedPosts: unknown[] }>(COUNTS)).socialCampaignDeletedPosts;
+
+  it('are counted by network until somebody says they have seen them, and stay marked as deleted', async () => {
+    const doc = await campaignOf({ status: 'SENT', published: [published({ gone_at: NOW }), published({ gone_at: NOW }), published()] });
+    await campaignOf({ channel: 'X', status: 'SENT', published: [published({ gone_at: NOW })] });
+    await campaignOf({ channel: 'THREADS', status: 'SENT', published: [published()] });
+    expect(await counts()).toEqual([{ channel: 'INSTAGRAM', count: 2 }, { channel: 'X', count: 1 }]);
+
+    const { acknowledgeSocialCampaignDeletions: after } = await ask<{ acknowledgeSocialCampaignDeletions: Insights }>(
+      'mutation ($id: ID!) { acknowledgeSocialCampaignDeletions(id: $id) { id posts { deleted_at deletion_acknowledged_at } } }',
+      { id: doc.campaign_id }
+    );
+    expect(after.id).toBe(doc.campaign_id);
+    expect(after.posts.map((post) => [post.deleted_at !== null, post.deletion_acknowledged_at !== null])).toEqual([[true, true], [true, true], [false, false]]);
+    expect(await counts()).toEqual([{ channel: 'X', count: 1 }]);
+    const kept = await stored(doc.campaign_id);
+    expect(kept.published.map((post) => post.acknowledged_by)).toEqual([MANAGER.id, MANAGER.id, null]);
+    const row = await ask<{ campaignsTable: { rows: { deleted_posts: number }[] } }>('{ campaignsTable(channels: [INSTAGRAM]) { rows { deleted_posts } } }');
+    expect(row.campaignsTable.rows).toEqual([{ deleted_posts: 2 }]);
+  });
+
+  it('are not acknowledged of a campaign that is not there', async () => {
+    expect((await refusal(ask('mutation { acknowledgeSocialCampaignDeletions(id: "nobody") { id } }'))).extensions.code).toBe('NOT_FOUND');
   });
 });
 

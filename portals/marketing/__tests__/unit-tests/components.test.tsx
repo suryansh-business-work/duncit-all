@@ -102,6 +102,8 @@ import MediaPickerField from '../../src/components/MediaPickerField';
 import MjmlAiButton from '../../src/components/MjmlAiButton';
 import AppShell from '../../src/components/AppShell';
 import { chatNavMock } from '../mocks';
+import type { AppNavItem } from '@duncit/shell';
+import { deletedPostsMock } from '../mocks/social-campaigns.mock';
 import { getToken, setToken, clearToken } from '../../src/lib/session';
 
 afterEach(() => {
@@ -235,7 +237,7 @@ describe('AppShell adapter', () => {
   const renderShell = () =>
     renderWithProviders(<></>, {
       initialEntries: ['/'],
-      mocks: [chatNavMock([{ platform: 'INSTAGRAM', enabled: true, unread: 2 }])],
+      mocks: [chatNavMock([{ platform: 'INSTAGRAM', enabled: true, unread: 2 }]), deletedPostsMock([{ channel: 'INSTAGRAM', count: 3 }])],
       routes: (
         <>
           <Route path="/" element={<AppShell>child-content</AppShell>} />
@@ -272,6 +274,23 @@ describe('AppShell adapter', () => {
     // Until the server answers, no network's chat is offered.
     expect(chats()).toEqual(['/dms', '/dms/comments', '/dms/followers', '/dms/automation']);
     await waitFor(() => expect(chats()).toEqual(['/dms', '/dms/instagram', '/dms/comments', '/dms/followers', '/dms/automation']));
+  });
+
+  it('counts the campaign posts that were taken down, for whoever runs social campaigns and nobody else', async () => {
+    const badges = () => {
+      const walk = (items: AppNavItem[]): AppNavItem[] => items.flatMap((item) => [item, ...walk(item.children ?? [])]);
+      return walk(shellProbe.props.nav as AppNavItem[]).flatMap(({ to, badge }) => (badge?.labelKey === 'marketing.campaigns.social.deleted.nav' ? [[to, badge.count]] : []));
+    };
+    setToken('tok');
+    userCtxMock.value = { user: { first_name: 'Sam', roles: ['MARKETING_READER'] }, loading: false, logout: vi.fn() };
+    const { unmount } = renderShell();
+    await waitFor(() => expect(JSON.stringify(shellProbe.props.nav)).toContain('/dms/instagram'));
+    expect(badges()).toEqual([]);
+    unmount();
+
+    userCtxMock.value = { user: { first_name: 'Alex', roles: ['MARKETING_MANAGER'] }, loading: false, logout: vi.fn() };
+    renderShell();
+    await waitFor(() => expect(badges()).toEqual([['/campaigns/social/instagram', 3]]));
   });
 
   it('keeps only the social accounts in Settings for a role that cannot change keys', () => {

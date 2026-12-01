@@ -45,6 +45,8 @@ export interface CampaignRow {
   unsubscribed: number;
   skipped: number;
   failed: number;
+  /** Social posts only: how many the network no longer has. */
+  deleted_posts?: number;
   opens: number;
   clicks: number;
   machine_opens: number;

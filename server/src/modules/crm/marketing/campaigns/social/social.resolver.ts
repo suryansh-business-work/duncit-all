@@ -7,8 +7,9 @@ import { campaign } from '../campaignService';
 import type { SocialChannel } from '../campaign.types';
 import type { SocialCampaignInput } from './social.input';
 import { socialCampaignNetworks } from './social.networks';
+import { acknowledgeDeleted, deletedPostCounts } from './social.presence';
 import { socialCampaignInsights } from './social.report';
-import { launchSocialCampaign, saveSocialCampaign } from './social.service';
+import { launchSocialCampaign, saveSocialCampaign, socialCampaignById } from './social.service';
 import { refreshSocialCampaign } from './social.tick';
 
 const mayUse = (ctx: GraphQLContext) => requireRole(ctx, SOCIAL_CAMPAIGN_ROLES);
@@ -31,6 +32,10 @@ export const campaignSocialResolvers = {
       mayUse(ctx);
       return socialCampaignInsights(args.channel, args.id);
     },
+    socialCampaignDeletedPosts: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      mayUse(ctx);
+      return deletedPostCounts();
+    },
   },
   Mutation: {
     saveSocialCampaign: async (_p: unknown, args: { input: SocialCampaignInput & { schedule: ScheduleInput } }, ctx: GraphQLContext) => {
@@ -44,6 +49,12 @@ export const campaignSocialResolvers = {
     refreshSocialCampaignInsights: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       mayUse(ctx);
       const { channel } = await refreshSocialCampaign(args.id);
+      return socialCampaignInsights(channel, args.id);
+    },
+    acknowledgeSocialCampaignDeletions: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      const user = mayUse(ctx);
+      const { channel } = await socialCampaignById(args.id);
+      await acknowledgeDeleted(args.id, user.id);
       return socialCampaignInsights(channel, args.id);
     },
   },

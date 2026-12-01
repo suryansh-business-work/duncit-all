@@ -3,6 +3,7 @@ import { QueryGuard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import type { ContentPanelProps } from '../registry';
+import DeletedPosts from './deleted/DeletedPosts';
 import FixList from './notice/FixList';
 import { fixesOf } from './notice/fixes';
 import { useNetwork } from './notice/useNetwork';
@@ -25,6 +26,7 @@ function Insights({ campaignId, detail: { campaign } }: Readonly<ContentPanelPro
       {() =>
         insights && (
           <Stack spacing={2} data-testid="social-insights">
+            <DeletedPosts insights={insights} />
             {network && <FixList network={network} fixes={fixesOf(network.missing, insights)} />}
             <ReadCard insights={insights} />
             <TrendCards trend={insights.trend} />

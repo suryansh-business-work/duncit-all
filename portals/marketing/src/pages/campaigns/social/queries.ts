@@ -120,6 +120,11 @@ export interface SocialCampaignPostInsights {
   text: string;
   permalink: string;
   published_at: string;
+  /** When the network was last asked and still had it. */
+  last_seen_at: string | null;
+  /** When it was found to be gone from the network; null while it is up, or nobody knows. */
+  deleted_at: string | null;
+  deletion_acknowledged_at: string | null;
   /** Percent. */
   engagement_rate: number | null;
   figures: SocialCampaignFigure[];
@@ -266,6 +271,9 @@ const SOCIAL_INSIGHTS_FIELDS = gql`
       text
       permalink
       published_at
+      last_seen_at
+      deleted_at
+      deletion_acknowledged_at
       engagement_rate
       figures {
         ...SocialCampaignFigureFields
@@ -341,6 +349,31 @@ export const SOCIAL_CAMPAIGN_INSIGHTS = gql`
 export const REFRESH_SOCIAL_CAMPAIGN_INSIGHTS = gql`
   mutation RefreshSocialCampaignInsights($id: ID!) {
     refreshSocialCampaignInsights(id: $id) {
+      ...SocialCampaignInsightsFields
+    }
+  }
+  ${SOCIAL_INSIGHTS_FIELDS}
+`;
+
+/** Posts that were taken down on a network and not acknowledged, for the sidebar. */
+export interface SocialCampaignDeleted {
+  channel: SocialChannel;
+  count: number;
+}
+
+export const SOCIAL_CAMPAIGN_DELETED = gql`
+  query SocialCampaignDeletedPosts {
+    socialCampaignDeletedPosts {
+      channel
+      count
+    }
+  }
+`;
+
+/** Somebody has seen which posts are gone: the sidebar stops counting them. */
+export const ACKNOWLEDGE_SOCIAL_CAMPAIGN_DELETIONS = gql`
+  mutation AcknowledgeSocialCampaignDeletions($id: ID!) {
+    acknowledgeSocialCampaignDeletions(id: $id) {
       ...SocialCampaignInsightsFields
     }
   }

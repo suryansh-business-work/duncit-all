@@ -100,6 +100,12 @@ export interface InsightDay {
 /** A permission that opens a figure; any one of these will do, and none means it is public. */
 export type Needs = Partial<Record<SocialMetric, readonly string[]>>;
 
+/**
+ * Whether the network still has a post. One it could not be asked about is not
+ * known, and never taken for gone.
+ */
+export type Presence = 'THERE' | 'GONE' | 'UNKNOWN';
+
 /** One network's own insights API. Neither read ever throws: what could not be read says why. Both are asked about at least one thing. */
 export interface NetworkInsights {
   /** The figures the network gives for a post, and what each needs. */
@@ -110,4 +116,6 @@ export interface NetworkInsights {
   readPostInsights(account: InsightAccount, posts: readonly InsightPost[], now: Date): Promise<Map<string, Reading>>;
   /** By day. */
   readAccountInsights(account: InsightAccount, days: readonly InsightDay[]): Promise<Map<string, Reading>>;
+  /** Ask for the posts themselves, by the network's id. Never throws either; a post that is not in the answer is not known. */
+  lookUp(account: InsightAccount, posts: readonly InsightPost[]): Promise<Map<string, Presence>>;
 }

@@ -84,6 +84,7 @@ export function toCampaign(row: CampaignRow, names: ReadonlyMap<string, string>,
     error: row.error ?? null,
     hold_until: iso(row.hold_until),
     hold_reason: row.hold_reason,
+    deleted_posts: row.deleted_posts ?? 0,
     stats: toStats(row, currency),
     actions: storeOf(row.channel).actions(row),
   };

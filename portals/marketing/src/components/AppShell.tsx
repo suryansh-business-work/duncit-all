@@ -6,10 +6,12 @@ import { appConfig } from '../config/app-config';
 import { buildNav } from '../config/nav';
 import { clearToken, hasAppAccess } from '../lib/session';
 import { isTabHidden } from '../lib/visibility';
+import { mayUseChannel } from '../pages/campaigns/channels';
+import { SOCIAL_CAMPAIGN_DELETED, type SocialCampaignDeleted } from '../pages/campaigns/social/queries';
 import { SOCIAL_CHAT_NAV, type SocialChatNavChannel } from '../pages/direct-messages/queries';
 import AlertBell from './alerts/AlertBell';
 
-/** How often the sidebar reads which chats can be opened and what waits in them. */
+/** How often the sidebar reads which chats can be opened, what waits in them, and which posts were taken down. */
 const NAV_POLL_MS = 60_000;
 
 /**
@@ -27,8 +29,15 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
     pollInterval: NAV_POLL_MS,
     skipPollAttempt: isTabHidden,
   });
+  // Posts of campaigns that somebody took down on their network, counted beside it until they are acknowledged.
+  const { data: campaigns } = useQuery<{ socialCampaignDeletedPosts: SocialCampaignDeleted[] }>(SOCIAL_CAMPAIGN_DELETED, {
+    skip: !mayUseChannel(roles, 'INSTAGRAM'),
+    pollInterval: NAV_POLL_MS,
+    skipPollAttempt: isTabHidden,
+  });
   const channels = data?.socialChatChannels;
-  const nav = useMemo(() => buildNav(roles ?? [], channels), [roles, channels]);
+  const deleted = campaigns?.socialCampaignDeletedPosts;
+  const nav = useMemo(() => buildNav(roles ?? [], channels, deleted), [roles, channels, deleted]);
 
   return (
     <PortalAppShell config={appConfig} nav={nav} clearToken={clearToken} hasAppAccess={hasAppAccess} profileTo="/profile" headerActions={user ? <AlertBell /> : undefined}>

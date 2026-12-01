@@ -156,6 +156,8 @@ export interface CampaignRow {
   error: string | null;
   hold_until: string | null;
   hold_reason: string;
+  /** Social posts only: how many the network no longer has. */
+  deleted_posts: number;
   stats: CampaignStats;
   actions: CampaignAction[];
 }
@@ -321,6 +323,7 @@ export const CAMPAIGN_FIELDS = gql`
     error
     hold_until
     hold_reason
+    deleted_posts
     stats {
       ...CampaignStatsFields
     }

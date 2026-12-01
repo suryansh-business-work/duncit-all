@@ -94,6 +94,17 @@ export const campaignSocialTypeDefs = /* GraphQL */ `
     social: SocialCampaignContent
   }
 
+  extend type Campaign {
+    "Its posts that the network no longer has, once for each account they were on: somebody deleted or archived them there. Always 0 for a campaign that writes to people."
+    deleted_posts: Int!
+  }
+
+  "Posts of one network's campaigns that were taken down there, and that nobody has acknowledged."
+  type SocialCampaignDeletedPosts {
+    channel: CampaignChannel!
+    count: Int!
+  }
+
   "One post on one account."
   type SocialCampaignPostInsights {
     post_id: ID!
@@ -104,6 +115,12 @@ export const campaignSocialTypeDefs = /* GraphQL */ `
     permalink: String!
     published_at: String!
     read_at: String
+    "When the network was last asked and still had it."
+    last_seen_at: String
+    "When Duncit noticed that the network no longer has it: deleted or archived there. Null while it is up, or while the network cannot be asked. No network says who did it."
+    deleted_at: String
+    "When somebody in the console said they had seen that."
+    deletion_acknowledged_at: String
     "Engagement over reach, or over views where the network gives no reach, in percent."
     engagement_rate: Float
     figures: [SocialCampaignFigure!]!
@@ -290,12 +307,16 @@ export const campaignSocialTypeDefs = /* GraphQL */ `
     socialCampaignNetworks: [SocialCampaignNetwork!]!
     "Everything known of a campaign of posts: its totals, each post, each day, each link and each account, and for every missing figure why."
     socialCampaignInsights(channel: CampaignChannel!, id: ID!): SocialCampaignInsights!
+    "How many posts of each network's campaigns were taken down there and not acknowledged yet. A network with none is left out."
+    socialCampaignDeletedPosts: [SocialCampaignDeletedPosts!]!
   }
 
   extend type Mutation {
     "Save a campaign of posts on one network, and publish it now, schedule it or keep it as a draft. A marketing editor's posts wait for approval."
     saveSocialCampaign(input: SocialCampaignInput!): Campaign!
-    "Ask the network about a campaign's posts now, and bring its links and its state up to date."
+    "Ask the network about a campaign's posts now, whether it still has them included, and bring its links and its state up to date."
     refreshSocialCampaignInsights(id: ID!): SocialCampaignInsights!
+    "Say that the deleted posts of a campaign have been seen. They stay marked as deleted; they are no longer counted as news."
+    acknowledgeSocialCampaignDeletions(id: ID!): SocialCampaignInsights!
   }
 `;

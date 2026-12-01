@@ -88,6 +88,7 @@ export const makeCampaign = (over: Partial<CampaignRow> = {}): CampaignRow => ({
   error: null,
   hold_until: null,
   hold_reason: '',
+  deleted_posts: 0,
   actions: ['RETRY', 'DUPLICATE'],
   ...over,
   stats: makeCampaignStats(over.stats),

@@ -52,8 +52,6 @@ export type AppStackParamList = {
   EmailVerifier: undefined;
   /** More › AI usage: the person's own AI limit and what they used. */
   AiUsage: undefined;
-  /** The portal header's background tasks: bulk deletes, re-scores, bulk checks. */
-  BackgroundJobs: undefined;
   /** CRM › Tools › Move leads. */
   MoveLeads: undefined;
   /** CRM › Leads › Quality Analytics. */

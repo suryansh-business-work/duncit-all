@@ -80,13 +80,6 @@ export function MoreScreen() {
           testID="more-ai-usage"
         />
         <ListRow
-          icon="playlist-add-check"
-          title={t('shell.jobs.title')}
-          subtitle={t('crmApp.jobs.menuHint')}
-          onPress={() => navigation.navigate('BackgroundJobs')}
-          testID="more-background-jobs"
-        />
-        <ListRow
           icon="settings"
           title={t('crmApp.tabs.settings')}
           subtitle={t('crmApp.more.settingsHint')}

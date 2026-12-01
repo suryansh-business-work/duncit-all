@@ -1,6 +1,5 @@
 import {
   AI_LIMITS_BUNDLE,
-  AI_MONITORING_BUNDLE,
   CAMPAIGN_HISTORY_BUNDLE,
   CRM_APP_BUNDLE,
   CRM_BUNDLE,
@@ -33,8 +32,6 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...CRM_APP_BUNDLE,
   // aiLimits.*: the AI usage screen and the "limit reached" dialog, as the CRM portal shows them.
   ...AI_LIMITS_BUNDLE,
-  // aiMonitoring.*: the notice beside every upload field.
-  ...AI_MONITORING_BUNDLE,
   ...CRM_BUNDLE,
   ...CAMPAIGN_HISTORY_BUNDLE,
   ...CRM_WA_BUNDLE,

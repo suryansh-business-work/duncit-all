@@ -45,6 +45,8 @@ export type RootStackParamList = {
   /** Profile Settings → Privacy & data: tracking choices and the data download.
    * Twin of mWeb's /account/privacy. */
   Privacy: undefined;
+  /** Menu → AI usage: the member's AI limit and what they used. Twin of mWeb's /account/ai-usage. */
+  AiUsage: undefined;
   /** Communication Preferences → Mail, the twin of mWeb's /account/mail-preference. */
   MailPreference: undefined;
   /** Profile → WhatsApp Preference, mWeb's /account/whatsapp-preference. */

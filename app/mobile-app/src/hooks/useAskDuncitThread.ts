@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ASK_DUNCIT_SOCKET_EVENTS,
+  aiLimitFromCode,
   applyActionEvent,
   applyDelta,
   applyFailure,
@@ -18,6 +19,7 @@ import { logs } from '@duncit/logs';
 import { AskDuncitMessageDocument, AskDuncitMessagesDocument } from '@/graphql/askDuncit';
 import { graphqlRequest } from '@/services/graphql.client';
 import { openUserSocket } from '@/services/user-socket';
+import { raiseAiLimit } from '@/stores/ai-limit.store';
 
 const asMessages = (items: unknown) => (items ?? []) as AskDuncitMessageView[];
 
@@ -106,9 +108,10 @@ export function useAskDuncitThread(conversationId: string | null) {
         s.on(ASK_DUNCIT_SOCKET_EVENTS.done, (e: { message?: AskDuncitMessageView }) => {
           if (e?.message) setThread((prev) => applyFinal(prev, e.message as AskDuncitMessageView));
         });
-        s.on(ASK_DUNCIT_SOCKET_EVENTS.error, (e: { message_id: string; code?: string | null }) =>
-          setThread((prev) => applyFailure(prev, e)),
-        );
+        s.on(ASK_DUNCIT_SOCKET_EVENTS.error, (e: { message_id: string; code?: string | null }) => {
+          raiseAiLimit(aiLimitFromCode(e?.code));
+          setThread((prev) => applyFailure(prev, e));
+        });
       })
       .catch((error: unknown) => logs.mobileApp.warn('ask-duncit', 'socket', { error }));
     return () => {

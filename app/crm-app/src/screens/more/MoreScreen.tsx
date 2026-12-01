@@ -73,6 +73,20 @@ export function MoreScreen() {
       ))}
       <ListSection title={t('crmApp.more.app')} testID="more-section-app">
         <ListRow
+          icon="auto-awesome"
+          title={t('aiLimits.menu.label')}
+          subtitle={t('aiLimits.menu.subtitle')}
+          onPress={() => navigation.navigate('AiUsage')}
+          testID="more-ai-usage"
+        />
+        <ListRow
+          icon="playlist-add-check"
+          title={t('shell.jobs.title')}
+          subtitle={t('crmApp.jobs.menuHint')}
+          onPress={() => navigation.navigate('BackgroundJobs')}
+          testID="more-background-jobs"
+        />
+        <ListRow
           icon="settings"
           title={t('crmApp.tabs.settings')}
           subtitle={t('crmApp.more.settingsHint')}

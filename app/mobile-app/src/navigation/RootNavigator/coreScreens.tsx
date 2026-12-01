@@ -28,6 +28,7 @@ import { HostAutoPodsScreen } from '@/screens/HostAutoPodsScreen';
 import { HostDashboardScreen } from '@/screens/HostDashboardScreen';
 import { HostManageScreen } from '@/screens/HostManageScreen';
 import { LiveChatScreen } from '@/screens/LiveChatScreen';
+import { AiUsageScreen } from '@/screens/AiUsageScreen';
 import { AskDuncitScreen } from '@/screens/AskDuncitScreen';
 import { MailPreferenceScreen } from '@/screens/MailPreferenceScreen';
 import { NearbyHostsScreen } from '@/screens/NearbyHostsScreen';
@@ -109,6 +110,7 @@ export function renderCoreScreens() {
       <Stack.Screen name="CommPreference" component={CommPreferenceScreen} />
       <Stack.Screen name="MailPreference" component={MailPreferenceScreen} />
       <Stack.Screen name="Privacy" component={PrivacyScreen} />
+      <Stack.Screen name="AiUsage" component={AiUsageScreen} />
       <Stack.Screen name="WhatsAppPreference" component={WhatsAppPreferenceScreen} />
       <Stack.Screen name="SmsPreference" component={SmsPreferenceScreen} />
       <Stack.Screen name="VenueHealth" component={VenueHealthScreen} />

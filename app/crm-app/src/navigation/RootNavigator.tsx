@@ -23,6 +23,8 @@ import { DynamicFieldEditorScreen } from '@/screens/dynamic-fields/DynamicFieldE
 import { SettingsScreen } from '@/screens/settings/SettingsScreen';
 import { TwilioSetupScreen } from '@/screens/settings/TwilioSetupScreen';
 import { DashboardScreen } from '@/screens/dashboard/DashboardScreen';
+import { AiUsageScreen } from '@/screens/ai-usage/AiUsageScreen';
+import { BackgroundJobsScreen } from '@/screens/background-jobs/BackgroundJobsScreen';
 import { EmailVerifierScreen } from '@/screens/email-verifier/EmailVerifierScreen';
 import { MoveLeadsScreen } from '@/screens/move-leads/MoveLeadsScreen';
 import { QualityAnalyticsScreen } from '@/screens/quality-analytics/QualityAnalyticsScreen';
@@ -116,6 +118,16 @@ export function RootNavigator() {
           name="EmailVerifier"
           component={EmailVerifierScreen}
           options={{ title: t('shell.nav.emailVerifier') }}
+        />
+        <Stack.Screen
+          name="AiUsage"
+          component={AiUsageScreen}
+          options={{ title: t('aiLimits.page.title') }}
+        />
+        <Stack.Screen
+          name="BackgroundJobs"
+          component={BackgroundJobsScreen}
+          options={{ title: t('shell.jobs.title') }}
         />
         <Stack.Screen
           name="MoveLeads"

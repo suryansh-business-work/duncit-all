@@ -56,6 +56,12 @@ describe('MoreScreen', () => {
     });
   });
 
+  it('opens the person’s own AI usage', () => {
+    renderWithTheme(<MoreScreen />);
+    fireEvent.press(screen.getByTestId('more-ai-usage'));
+    expect(mockNav.navigate).toHaveBeenLastCalledWith('AiUsage');
+  });
+
   it('opens the app’s settings', () => {
     renderWithTheme(<MoreScreen />);
     fireEvent.press(screen.getByTestId('more-settings'));

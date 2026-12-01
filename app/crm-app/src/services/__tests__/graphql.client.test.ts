@@ -2,6 +2,7 @@ import { ClientError } from 'graphql-request';
 import { parse } from 'graphql';
 
 import { resetTokenCache, setToken } from '@/services/session';
+import { useAiLimitStore } from '@/stores/aiLimit.store';
 import { CLIENT_HEADERS, gqlRequest, isQuery, isTransient, toApiError } from '../graphql.client';
 
 const mockRequest = jest.fn();
@@ -55,6 +56,15 @@ it('words every failure for a person and keeps the server code', () => {
   expect(toApiError(new TypeError('x')).message).toBe(
     'Network error. Check your connection and try again.',
   );
+});
+
+it('raises the AI limit dialog when a usage limit stopped the call, and only then', () => {
+  useAiLimitStore.setState({ notice: null });
+  toApiError(clientError(200, 'No', 'BAD_USER_INPUT'));
+  expect(useAiLimitStore.getState().notice).toBeNull();
+  toApiError(clientError(200, 'Used up', 'AI_LIMIT_REACHED'));
+  expect(useAiLimitStore.getState().notice).toMatchObject({ message: 'Used up' });
+  useAiLimitStore.setState({ notice: null });
 });
 
 it('says the server is busy for a gateway page with no GraphQL error, and "Request failed" otherwise', () => {

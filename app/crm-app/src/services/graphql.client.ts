@@ -3,10 +3,12 @@ import { ClientError, GraphQLClient, type Variables } from 'graphql-request';
 import type { DocumentNode } from 'graphql';
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
 import { APP_HEADER, SURFACE_HEADER, nativePlatformHeaders } from '@duncit/user-core';
+import { aiLimitInError } from '@duncit/utils';
 
 import { config } from '@/constants/config';
 import { ApiError } from '@/utils/errors';
 import { getToken } from '@/services/session';
+import { useAiLimitStore } from '@/stores/aiLimit.store';
 
 /**
  * Typed GraphQL over graphql-request, the member app's pattern: codegen
@@ -40,6 +42,8 @@ export function toApiError(error: unknown): ApiError {
   if (error instanceof Error && error.name === 'AbortError')
     return new ApiError('The request timed out. Please try again.');
   if (error instanceof ClientError) {
+    // An AI usage limit stopped this call: the app root explains it and takes a request for more.
+    useAiLimitStore.getState().raise(aiLimitInError(error));
     const first = error.response.errors?.[0];
     // No GraphQL error in the answer: a gateway page (502/503 while the server
     // restarts after a deploy) — say what that means instead of "Request failed".

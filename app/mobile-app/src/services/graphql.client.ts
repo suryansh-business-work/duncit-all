@@ -4,12 +4,13 @@ import type { DocumentNode } from 'graphql';
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
 
 import { APP_HEADER, SURFACE_HEADER, nativePlatformHeaders } from '@duncit/user-core';
-import { CONSENT_HEADER, consentHeaderValue } from '@duncit/utils';
+import { CONSENT_HEADER, aiLimitInError, consentHeaderValue } from '@duncit/utils';
 
 import { config } from '@/constants/config';
 import { ApiError } from '@/utils/errors';
 import { getAuthToken } from '@/services/auth-token';
 import { getDuid } from '@/services/device';
+import { raiseAiLimit } from '@/stores/ai-limit.store';
 import { useConsentStore } from '@/stores/consent.store';
 
 /**
@@ -54,6 +55,8 @@ function toApiError(error: unknown): ApiError {
     return new ApiError('The request timed out. Please try again.');
   }
   if (error instanceof ClientError) {
+    // An AI usage limit stopped this call: the app root explains it and takes a request for more.
+    raiseAiLimit(aiLimitInError(error));
     const first = error.response.errors?.[0];
     const message = first?.message ?? 'Request failed.';
     // Extensions travel with the error: callers branch on `extensions.code`,

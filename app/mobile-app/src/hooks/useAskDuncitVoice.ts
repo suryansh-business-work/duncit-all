@@ -8,16 +8,20 @@ import {
   type AudioPlayer,
 } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
+import { Platform } from 'react-native';
 import {
   ASK_DUNCIT_SPEAK_PATH,
   ASK_DUNCIT_TRANSCRIBE_PATH,
+  aiLimitFromCode,
   bytesToBase64,
   markdownToPlainText,
 } from '@duncit/utils';
+import { APP_HEADER, SURFACE_HEADER, nativePlatformHeaders } from '@duncit/user-core';
 import { logs } from '@duncit/logs';
 
 import { config } from '@/constants/config';
 import { getAuthToken } from '@/services/auth-token';
+import { raiseAiLimit } from '@/stores/ai-limit.store';
 
 /**
  * Voice for Ask Duncit on native — the twin of mWeb's useVoice, against the
@@ -31,7 +35,20 @@ const SPEECH_FILE = `${FileSystem.cacheDirectory ?? ''}ask-duncit-speech.mp3`;
 
 async function authHeaders(): Promise<Record<string, string>> {
   const token = await getAuthToken();
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  // Names this app like every GraphQL call does, so the AI it uses is counted as native's.
+  const surface = {
+    [SURFACE_HEADER]: 'NATIVE',
+    [APP_HEADER]: 'native',
+    ...nativePlatformHeaders(Platform.OS),
+  };
+  return token ? { ...surface, Authorization: `Bearer ${token}` } : surface;
+}
+
+/** A refused voice call: raises the AI limit dialog when that is why, and throws either way. */
+async function refused(what: string, res: Response): Promise<never> {
+  const body = (await res.json().catch(() => ({}))) as { error?: string };
+  raiseAiLimit(aiLimitFromCode(body.error));
+  throw new Error(`${what} ${res.status}`);
 }
 
 export function useAskDuncitVoice(role: string) {
@@ -76,7 +93,7 @@ export function useAskDuncitVoice(role: string) {
         headers: { ...(await authHeaders()), 'Content-Type': 'application/json' },
         body: JSON.stringify({ audio_base64: audio, mime: 'audio/mp4' }),
       });
-      if (!res.ok) throw new Error(`transcribe ${res.status}`);
+      if (!res.ok) return await refused('transcribe', res);
       const body = (await res.json()) as { text?: string };
       return body.text?.trim() || null;
     } catch (error) {
@@ -107,7 +124,7 @@ export function useAskDuncitVoice(role: string) {
           headers: { ...(await authHeaders()), 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: markdownToPlainText(markdown) }),
         });
-        if (!res.ok) throw new Error(`speak ${res.status}`);
+        if (!res.ok) return await refused('speak', res);
         const bytes = new Uint8Array(await res.arrayBuffer());
         await FileSystem.writeAsStringAsync(SPEECH_FILE, bytesToBase64(bytes), {
           encoding: FileSystem.EncodingType.Base64,

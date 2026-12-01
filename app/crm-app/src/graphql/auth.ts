@@ -48,7 +48,7 @@ export const CrmAppBrandingDocument = gql(`
 /** Who is signed in, re-read on launch so a role removed in the portal locks the app too. */
 export const CrmAppMeDocument = gql(`
   query CrmAppMe {
-    me { user_id first_name last_name email roles locale }
+    me { user_id first_name last_name email profile_photo roles locale }
   }
 `);
 

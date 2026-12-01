@@ -27,6 +27,7 @@ export interface CrmUser {
   first_name?: string | null;
   last_name?: string | null;
   email?: string | null;
+  profile_photo?: string | null;
   roles: string[];
   locale?: string | null;
 }

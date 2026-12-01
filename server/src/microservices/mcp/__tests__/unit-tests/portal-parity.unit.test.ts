@@ -42,6 +42,8 @@ const APP_CHROME: ReadonlySet<string> = new Set([
   'QUERY:publicTranslations',
   'QUERY:publicAppSettings',
   'QUERY:publicFeatureFlags',
+  // The sign-in screen's demo workspace.
+  'QUERY:publicClientConfig',
   'MUTATION:submitAppFeedback',
   // The profile page.
   'QUERY:myPortalAccess',

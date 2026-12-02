@@ -131,6 +131,10 @@ const NO_E2E_SURFACE = new Map([
     'library — the rentals board is rendered end-to-end by mWeb, partners-app and the finance + venues consoles',
   ],
   [
+    '@duncit/whatsapp-groups',
+    'library — the groups panel and the club WhatsApp panel are rendered end-to-end by the Communications, CRM, Clubs and partners portals',
+  ],
+  [
     '@duncit/user-core',
     'framework-free session core, no DOM — driven end-to-end by every portal login spec, mWeb and the app',
   ],

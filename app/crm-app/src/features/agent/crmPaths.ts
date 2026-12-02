@@ -22,6 +22,7 @@ const PAGES: Readonly<Record<string, Open>> = {
   '/settings/lead-quality': (nav) => nav.navigate('LeadQualitySettings'),
   '/user-leads': (nav) => nav.navigate('UserLeads'),
   '/tools/whatsapp': (nav) => nav.navigate('WhatsAppGenerator'),
+  '/tools/whatsapp-groups': (nav) => nav.navigate('WaGroups'),
   '/tools/email-verifier': (nav) => nav.navigate('EmailVerifier'),
   '/tools/move-leads': (nav) => nav.navigate('MoveLeads'),
   '/reminders': (nav) => nav.navigate('Tabs', { screen: 'Reminders' }),

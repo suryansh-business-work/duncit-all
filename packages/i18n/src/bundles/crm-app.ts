@@ -553,6 +553,18 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       failureCall: '{time} · call not logged ({code})',
       failureRecording: '{time} · recording not attached ({code})',
     },
+    // Usage analytics: the one-time notice after sign-in and the Settings switch (decided 2026-12-02).
+    clickstream: {
+      noticeTitle: 'Usage analytics',
+      noticeBody: 'To find what is slow or confusing and fix it, Duncit CRM records how the app is used: the screens you open, where you tap and scroll, and how long things take.',
+      noticeNever: 'It never records what you type into fields, the content of your calls or your WhatsApp messages.',
+      noticeOptOut: 'Analytics are on. You can turn them off at any time in Settings.',
+      acknowledge: 'Got it',
+      openSettings: 'Open Settings',
+      settingsTitle: 'Privacy',
+      settingLabel: 'Share usage analytics',
+      settingHint: 'Screens, taps and timings help us fix what is slow or confusing. Never field values, call content or WhatsApp messages.',
+    },
     settings: {
       account: 'Account',
       signOut: 'Sign out',

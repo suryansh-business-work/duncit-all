@@ -2,6 +2,7 @@ import { catalogueBranch, flattenCatalogue, type NestedCatalogue } from './catal
 import { ADMIN_BUNDLE } from './bundles/admin';
 import { ADS_BUNDLE } from './bundles/ads';
 import { ANALYTICS_BUNDLE } from './bundles/analytics';
+import { ANALYTICS_CLICKSTREAM_BUNDLE } from './bundles/analytics-clickstream';
 import { AI_BUNDLE } from './bundles/ai';
 import { AI_MONITORING_BUNDLE } from './bundles/ai-monitoring';
 import { CAMPAIGN_HISTORY_BUNDLE } from './bundles/campaign-history';
@@ -136,6 +137,7 @@ export {
   ADMIN_BUNDLE,
   ADS_BUNDLE,
   ANALYTICS_BUNDLE,
+  ANALYTICS_CLICKSTREAM_BUNDLE,
   AI_BUNDLE,
   AI_MONITORING_BUNDLE,
   CAMPAIGN_HISTORY_BUNDLE,
@@ -303,12 +305,17 @@ export const UPLOADS_CONSOLE_CATALOGUE: NestedCatalogue = {
 };
 
 /**
- * What the Analytics console ships: its own `analytics` namespace, plus the
+ * What the Analytics console ships: its own `analytics` namespace (the
+ * Clickstream & Behaviour pages' `analytics.clickstream.*` included), plus the
  * Google Analytics website tags' `tech.googleAnalytics.*` keys — that screen
  * moved from Tech with its keys, so every stored translation still applies.
  */
 export const ANALYTICS_CONSOLE_CATALOGUE: NestedCatalogue = {
   ...ANALYTICS_BUNDLE,
+  analytics: {
+    ...catalogueBranch(ANALYTICS_BUNDLE, 'analytics'),
+    clickstream: catalogueBranch(catalogueBranch(ANALYTICS_CLICKSTREAM_BUNDLE, 'analytics'), 'clickstream'),
+  },
   tech: { googleAnalytics: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'googleAnalytics') },
 };
 
@@ -317,6 +324,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   admin: ADMIN_BUNDLE,
   ads: ADS_BUNDLE,
   analytics: ANALYTICS_BUNDLE,
+  analyticsClickstream: ANALYTICS_CLICKSTREAM_BUNDLE,
   ai: AI_BUNDLE,
   aiMonitoring: AI_MONITORING_BUNDLE,
   campaignHistory: CAMPAIGN_HISTORY_BUNDLE,

@@ -96,15 +96,18 @@ describe('SHELL_FOOD_TAX_SLICE', () => {
 });
 
 describe('ANALYTICS_CONSOLE_CATALOGUE', () => {
-  it('is the console’s own words plus the website tags’ words from Tech, under their own keys', () => {
+  it('is the console’s own words, the Clickstream pages’ words and the website tags’ words from Tech, under their own keys', () => {
     const shipped = flattenCatalogue(bundles.ANALYTICS_CONSOLE_CATALOGUE);
     const analytics = flattenCatalogue(bundles.ANALYTICS_BUNDLE);
+    const clickstream = flattenCatalogue(bundles.ANALYTICS_CLICKSTREAM_BUNDLE);
     const tech = flattenCatalogue(bundles.TECH_BUNDLE);
     const moved = Object.keys(tech).filter((key) => key.startsWith('tech.googleAnalytics.'));
 
     expect(moved.length).toBeGreaterThan(0);
-    expect(Object.keys(shipped).sort()).toEqual([...Object.keys(analytics), ...moved].sort());
+    expect(Object.keys(clickstream).every((key) => key.startsWith('analytics.clickstream.'))).toBe(true);
+    expect(Object.keys(shipped).sort()).toEqual([...Object.keys(analytics), ...Object.keys(clickstream), ...moved].sort());
     for (const key of moved) expect(shipped[key]).toBe(tech[key]);
+    for (const [key, text] of Object.entries(clickstream)) expect(shipped[key]).toBe(text);
   });
 });
 

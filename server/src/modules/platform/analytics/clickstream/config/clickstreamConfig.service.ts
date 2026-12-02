@@ -29,6 +29,8 @@ async function assertMayTurnOn(actor: ClickstreamActor, features: Record<string,
 /** The snapshot after a change: the new version, everything as it now stands. */
 async function snapshot(action: string, reason: string, summary: string, actor: ClickstreamActor): Promise<ConfigState> {
   forgetConfigState();
+  // A rule can be the first change in an environment nobody has read yet: make its settings first.
+  await loadSettingsDocument();
   const settings = await ClickstreamSettingsModel.findOneAndUpdate(
     { environment: clickstreamEnvironment() },
     { $inc: { version: 1 }, $set: { updated_by_id: actor.id } },

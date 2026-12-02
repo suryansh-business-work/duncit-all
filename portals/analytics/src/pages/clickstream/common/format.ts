@@ -1,7 +1,9 @@
 import { firstGraphQLError } from '@duncit/utils';
 import { formatValue } from '../../entity-analytics/format';
 
-export { asCount, asDuration, asPercent, platformLabel, type Translate } from '../../product/labels';
+export { asCount, asDuration, asPercent, type Translate } from '../../product/labels';
+// Clickstream also hears from the CRM app, so its platforms are its own list, not the member apps'.
+export { platformLabel } from './labels';
 
 /** A share the server sends as 0 to 1, written as a percentage. */
 export const asShare = (value: number | null | undefined) =>

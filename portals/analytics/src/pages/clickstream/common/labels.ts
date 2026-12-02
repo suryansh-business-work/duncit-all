@@ -29,6 +29,12 @@ export const CLICKSTREAM_PLATFORMS: ReadonlyArray<{ value: string; label: string
   { value: 'crm_ios', label: 'analytics.clickstream.platform.crmIos' },
 ];
 
+/** A platform's words, CRM app included; an unknown value reads as itself. */
+export function platformLabel(value: string, t: Translate): string {
+  const option = CLICKSTREAM_PLATFORMS.find((one) => one.value === value);
+  return option ? t(option.label) : value;
+}
+
 /** The kinds of touch a heatmap can show. */
 export const HEATMAP_KINDS = ['TAP', 'RAGE', 'DEAD', 'GESTURE', 'ERROR'] as const;
 export type HeatmapKind = (typeof HEATMAP_KINDS)[number];

@@ -19,6 +19,8 @@ globalThis.matchMedia ??= (query: string) => ({
 
 // Unmount every tree a test mounted, so no test can see another's DOM.
 afterEach(async () => {
+  // A file that runs in Node (for its real web streams) has no DOM to clean.
+  if (typeof document === 'undefined') return;
   await unmountAll();
   localStorage.clear();
 });

@@ -3476,6 +3476,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       jobEmailVerify: 'Email validation',
       jobLeadQuality: 'Lead score recalculation',
       jobLeadDiscovery: 'Lead search',
+      jobClickstreamDelete: 'Clickstream data deletion',
       jobRunning: 'Running',
       jobCompleted: 'Completed',
       jobFailed: 'Failed',

@@ -188,7 +188,8 @@ const versionSchema = new Schema<IClickstreamConfigVersion>(
     summary: { type: String, default: '', maxlength: 2000 },
     changed_by_id: { type: String, default: '' },
   },
-  { collection: 'clickstream_config_versions', timestamps: { createdAt: 'created_at', updatedAt: false } }
+  // minimize off: an empty switch map is part of the snapshot, and a rollback reads it back.
+  { collection: 'clickstream_config_versions', timestamps: { createdAt: 'created_at', updatedAt: false }, minimize: false }
 );
 
 versionSchema.index({ environment: 1, version: -1 }, { unique: true });

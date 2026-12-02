@@ -28,6 +28,9 @@ function screenExcluded(screen: string): boolean {
 export function useSessionReplay(screen: string) {
   const stopRef = useRef<StopRecording | null>(null);
   const bufferRef = useRef<ReturnType<typeof createReplayBuffer> | null>(null);
+  // The route being recorded, even before the tracker has logged it as a screen view.
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
 
   useEffect(() => {
     const tracker = productTracker();
@@ -43,7 +46,7 @@ export function useSessionReplay(screen: string) {
     bufferRef.current ??= createReplayBuffer({
       kind: 'DOM',
       sessionId: () => tracker.sessionId(),
-      screen: () => tracker.currentScreen(),
+      screen: () => screenRef.current,
       upload: uploadReplayChunk,
       onStop: () => {
         stopRef.current?.();

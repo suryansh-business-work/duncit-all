@@ -7962,6 +7962,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "analytics.slice.jobBackupSucceeded": "Succeeded",
   "analytics.slice.jobBulkDelete": "Bulk delete",
   "analytics.slice.jobCancelled": "Cancelled",
+  "analytics.slice.jobClickstreamDelete": "Clickstream data deletion",
   "analytics.slice.jobCloneFailed": "Failed",
   "analytics.slice.jobCloneRunning": "Running",
   "analytics.slice.jobCloneSucceeded": "Succeeded",

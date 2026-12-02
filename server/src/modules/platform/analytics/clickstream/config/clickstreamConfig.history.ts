@@ -8,7 +8,7 @@ import { assertClickstream, type ClickstreamActor } from '../access/clickstreamA
 import { clickstreamEnvironment } from '../clickstream.features';
 import { DEFAULT_PRIVACY } from './clickstreamConfig.defaults';
 import { ClickstreamConfigVersionModel, ClickstreamRuleModel, ClickstreamSettingsModel } from './clickstreamConfig.model';
-import { forgetConfigState, getConfigState, type ConfigState, type PlainRule } from './clickstreamConfig.store';
+import { forgetConfigState, getConfigState, loadSettingsDocument, type ConfigState, type PlainRule } from './clickstreamConfig.store';
 import { importSchema, limitsSchema, privacySchema, quotasSchema, reasonOnly, recordingSchema, retentionSchema, ruleSchema, type RuleInput } from './clickstreamConfig.validators';
 import { assertKeepsSensitiveScreens, clickstreamConfigService } from './clickstreamConfig.service';
 
@@ -98,6 +98,8 @@ async function replaceAll(file: ExportedFile, reason: string, actor: Clickstream
     excluded_components: file.privacy.excluded_components ?? DEFAULT_PRIVACY.excluded_components,
   };
   await assertKeepsSensitiveScreens({ privacy, reason }, actor);
+  // The update below changes the settings in place, so they must exist even in an environment nobody has opened.
+  await loadSettingsDocument();
   await withTransaction(async (session) => {
     await ClickstreamSettingsModel.updateOne(
       { environment: clickstreamEnvironment() },
@@ -166,7 +168,8 @@ export const clickstreamConfigHistory = {
     const { reason } = await validate(reasonOnly, raw);
     const row = await ClickstreamConfigVersionModel.findOne({ environment: clickstreamEnvironment(), version }).lean();
     if (!row) throw new GraphQLError(`Version ${version} does not exist.`, { extensions: { code: 'NOT_FOUND' } });
-    const file = exportedFile.parse(portable(row.snapshot as unknown as ConfigState, true));
+    // Snapshots written before empty switch maps were kept have no `features`: none were switched then.
+    const file = exportedFile.parse(portable({ features: {}, ...row.snapshot } as unknown as ConfigState, true));
     await replaceAll(file, reason, actor);
     await recordClickstreamAudit({ category: 'CONFIG', action: 'rollbackClickstreamConfig', actor, reason, scope: { to_version: version } });
     return clickstreamConfigService.recordChange('ROLLBACK', reason, `Rolled back to version ${version}`, actor);

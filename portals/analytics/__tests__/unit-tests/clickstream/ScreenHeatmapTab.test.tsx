@@ -68,7 +68,8 @@ describe('Screen heatmaps', () => {
   it('lists the screens with heatmaps and opens one with its grid and scroll depth', async () => {
     await mountWith(<ScreenHeatmapTab filter={{ days: 30 }} />, [list, heatmap(null)]);
     await openHeatmap();
-    expect(byTestId('clickstream-heatmap-canvas').getAttribute('aria-label')).toBe(copy('analytics.clickstream.heatmaps.canvasLabel', { screen: 'PodDetails' }));
+    // Screen readers meet the canvas as one image, named on its wrapper.
+    expect(byTestId('clickstream-heatmap-canvas').closest('[role="img"]')?.getAttribute('aria-label')).toBe(copy('analytics.clickstream.heatmaps.canvasLabel', { screen: 'PodDetails' }));
     // 12 columns over 360px is 30px a cell; 24 rows is 720px without a screenshot.
     expect(byTestId('clickstream-heatmap-canvas').getAttribute('height')).toBe('720');
     expect(byTestId('clickstream-scroll').textContent).toContain(copy('analytics.clickstream.heatmaps.band', { band: 2, share: '45%', sessions: '300' }));

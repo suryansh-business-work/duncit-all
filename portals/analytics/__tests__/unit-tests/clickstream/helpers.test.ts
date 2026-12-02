@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
 import { categoryTotals } from '../../../src/pages/clickstream/activity/GlobalActivityTab';
-import { asShare, errorCode, fileStamp } from '../../../src/pages/clickstream/common/format';
+import { asShare, errorCode, fileStamp, platformLabel } from '../../../src/pages/clickstream/common/format';
 import { isConfigJson } from '../../../src/pages/clickstream/configuration/ImportExportTab';
 import { groupSwitches } from '../../../src/pages/clickstream/configuration/SwitchesTab';
 import { prettyJson } from '../../../src/pages/clickstream/scheduler/AuditTab';
@@ -26,6 +26,12 @@ describe('Clickstream formatting', () => {
 
   it('stamps a download with a filename-safe time', () => {
     expect(fileStamp(new Date('2026-12-02T10:11:12.000Z'))).toBe('2026-12-02T10-11-12');
+  });
+
+  it('names the CRM app’s platforms as well as the member apps’, and an unknown one as itself', () => {
+    expect(platformLabel('crm_ios', t)).toBe(copy('analytics.clickstream.platform.crmIos'));
+    expect(platformLabel('android', t)).toBe(copy('analytics.product.platform.android'));
+    expect(platformLabel('smart_tv', t)).toBe('smart_tv');
   });
 });
 

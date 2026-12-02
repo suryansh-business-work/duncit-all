@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { MockedResponse } from '@apollo/client/testing';
+import { asDuration } from '../../../src/pages/clickstream/common/format';
 import { CLICKSTREAM_REPLAY } from '../../../src/pages/clickstream/sessions/queries';
 import ReplayView from '../../../src/pages/clickstream/sessions/replay/ReplayView';
 import { byTestId, click, queryTestId, waitUntil } from '../../dom';
@@ -82,7 +83,8 @@ describe('a session replay', () => {
     await click(byTestId('clickstream-marker-ERROR'));
     await waitUntil(() => expect(byTestId('clickstream-inspector-current').textContent).toContain('payment_failed'));
     expect(byTestId('clickstream-inspector-current').textContent).toContain('CARD_DECLINED');
-    expect(byTestId('clickstream-player-time').textContent).toBe(copy('analytics.clickstream.replay.time', { at: '15 sec', total: '20 sec' }));
+    // 15 s into a 20 s session, written the way the console writes every duration.
+    expect(byTestId('clickstream-player-time').textContent).toBe(copy('analytics.clickstream.replay.time', { at: asDuration(15_000), total: asDuration(20_000) }));
   });
 
   it('steps from event to event with previous and next', async () => {

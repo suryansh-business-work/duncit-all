@@ -100,7 +100,6 @@ describe('Partners UI · Venue slot requests', () => {
     cy.interceptOperation('VenueSlotRequests');
     cy.visitApp('/venues/requests');
     cy.wait('@VenueSlotRequests');
-    cy.byTestId('venue-pods-hub-tab-/venues/requests').should('have.attr', 'aria-selected', 'true');
     cy.byTestId('slot-requests-empty').should('have.text', emptyCopy());
   });
 

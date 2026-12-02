@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
 import StudioHub from './StudioHub';
 import { renderWithProviders } from '../../__tests__/render';
 
@@ -14,32 +14,24 @@ const open = (route: string, items = tabs) =>
   renderWithProviders(<StudioHub id="hub" label="Pods" tabs={items} />, { route, path: '*' });
 
 describe('StudioHub', () => {
-  it('opens on the tab its route names and shows only that tab page', () => {
+  it('shows only the page its route names, with no tab strip repeating the sidebar', () => {
     open('/host/auto-pods');
     expect(screen.getByText('Auto pods page')).toBeTruthy();
     expect(screen.queryByText('Pods page')).toBeNull();
-    expect(screen.getByRole('tab', { name: 'Auto Pods' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.queryByRole('tablist')).toBeNull();
   });
 
-  it('opens on the first tab for a route that names none', () => {
+  it('names its region after the sidebar group, for screen readers', () => {
+    open('/host/pods');
+    expect(screen.getByRole('region', { name: 'Pods' })).toBeTruthy();
+  });
+
+  it('opens the first page for a route that names none', () => {
     open('/host/somewhere-else');
     expect(screen.getByText('Pods page')).toBeTruthy();
   });
 
-  it('navigates to the clicked tab route', () => {
-    open('/host/pods');
-    fireEvent.click(screen.getByRole('tab', { name: 'Auto Pods' }));
-    expect(screen.getByTestId('location').textContent).toBe('/host/auto-pods');
-    expect(screen.getByText('Auto pods page')).toBeTruthy();
-  });
-
-  it('draws no tab strip for a single tab', () => {
-    open('/host/pods', tabs.slice(0, 1));
-    expect(screen.getByText('Pods page')).toBeTruthy();
-    expect(screen.queryByRole('tablist')).toBeNull();
-  });
-
-  it('draws nothing when it has no tabs', () => {
+  it('draws nothing when it has no pages', () => {
     open('/host/pods', []);
     expect(screen.queryByTestId('hub')).toBeNull();
   });

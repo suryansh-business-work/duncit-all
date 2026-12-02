@@ -24,6 +24,8 @@ const navBadges = (items: readonly NavStub[]): string[] =>
 
 interface ShellStubProps {
   nav: NavStub[];
+  searchItems?: { to: string }[];
+  rankSearch?: (items: { to: string }[], query: string) => { to: string }[];
   sidebarHeader: ReactNode;
   user?: DuncitUser;
   loading: boolean;
@@ -33,7 +35,7 @@ interface ShellStubProps {
 }
 
 /** The shared chrome has its own suite; this adapter decides what it is handed. */
-function ShellStub({ nav, sidebarHeader, user, loading, profileTo, onLogout, children }: Readonly<ShellStubProps>) {
+function ShellStub({ nav, searchItems = [], rankSearch, sidebarHeader, user, loading, profileTo, onLogout, children }: Readonly<ShellStubProps>) {
   return (
     <div data-testid="shell" data-loading={loading} data-profile={profileTo}>
       <p data-testid="shell-user">{user?.full_name ?? 'nobody'}</p>
@@ -44,6 +46,8 @@ function ShellStub({ nav, sidebarHeader, user, loading, profileTo, onLogout, chi
         ))}
       </ul>
       <p data-testid="nav-badges">{navBadges(nav).join(', ')}</p>
+      <p data-testid="search-pages">{searchItems.map((item) => item.to).join(' ')}</p>
+      <p data-testid="search-payout">{(rankSearch?.(searchItems, 'payout') ?? []).map((item) => item.to).join(' ')}</p>
       <button type="button" onClick={onLogout}>
         Log out
       </button>
@@ -135,6 +139,24 @@ describe('AppShell', () => {
     );
     await waitFor(() => expect(sent.map((op) => op.name)).toContain('VenueRequestsWaiting'));
     expect(screen.getByTestId('nav-badges').textContent).toBe('');
+  });
+
+  it('groups the Host Studio’s options in the sidebar instead of one Host Options row', async () => {
+    mount(partnerUser({ roles: ['USER', 'HOST'] }), '/host/dashboard');
+    await screen.findByTestId('shell');
+    const menu = screen.getAllByRole('listitem').map((item) => item.textContent);
+    for (const to of ['/host/options', '/host/dashboard', '/host/pods', '/host/requested-pods', '/host/draft-pods', '/host/publish', '/wallet']) {
+      expect(menu).toContain(to);
+    }
+  });
+
+  it('hands the header a search over every studio the partner holds, ranked by the shared Studio search', async () => {
+    mount(partnerUser({ roles: ['USER', 'VENUE_OWNER', 'HOST'] }), '/venues/dashboard');
+    await screen.findByTestId('shell');
+    const pages = (screen.getByTestId('search-pages').textContent ?? '').split(' ');
+    expect(pages).toEqual(expect.arrayContaining(['/venues/fees', '/host/pods', '/gigs', '/faqs']));
+    // "payout" is a search word of Withdrawal: one page, listed once.
+    expect((screen.getByTestId('search-payout').textContent ?? '').split(' ')).toContain('/wallet');
   });
 
   it('asks nothing about venue requests outside the venue studio', async () => {

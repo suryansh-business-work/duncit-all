@@ -6,10 +6,10 @@ import { PARTNER_SECTIONS, type PartnerRole } from './partner-sections';
 /** Every route in a nav tree, depth-first — the entries a partner can reach. */
 const routes = (items: readonly AppNavItem[]): string[] =>
   items.flatMap((item) => [...(item.to ? [item.to] : []), ...routes(item.children ?? [])]);
-const labels = (items: readonly AppNavItem[]) => items.map((item) => item.label);
-const tail = labels(appConfig.nav);
+const keysOf = (items: readonly AppNavItem[]) => items.map((item) => item.labelKey);
+const tailKeys = keysOf(appConfig.nav);
 
-/** The Options page each studio's ONE sidebar entry opens. */
+/** The All options page each studio's sidebar opens with. */
 const OPTIONS: Record<PartnerRole, string> = {
   VENUE_OWNER: '/venues/options',
   HOST: '/host/options',
@@ -17,185 +17,148 @@ const OPTIONS: Record<PartnerRole, string> = {
   ECOMM_MANAGER: '/ecomm/options',
 };
 
-/** The Options pages a nav links to, at any depth. */
 const optionsRoutes = (items: readonly AppNavItem[]) => routes(items).filter((to) => to.endsWith('/options'));
-const childRoutes = (item: AppNavItem | undefined) => (item?.children ?? []).map((child) => child.to);
-
-/** The Venue Studio's categories, in sidebar order, and their routes without the flag-owned Auto Pods. */
-const VENUE_CATEGORIES: readonly [string, string[]][] = [
-  [
-    'shell.nav.venues',
-    [
-      '/register-venue',
-      '/venues/type-capacity',
-      '/venues/amenities',
-      '/venues/leaves',
-      '/venues/fees',
-      '/venues/price-rules',
-      '/venues/settings',
-      '/venues/publish',
-      '/venues/banner-kit',
-      '/verification',
-    ],
-  ],
-  ['shell.nav.pods', ['/venues/pods', '/venues/chats', '/venues/rented-items', '/venues/banners']],
-  ['shell.nav.requests', ['/venues/requests', '/venues/pod-requests', '/venues/change-requests', '/venues/nearby-hosts']],
-  ['shell.nav.food', ['/venues/food-dashboard', '/venues/food-menu', '/venues/food-orders', '/venues/food-coupons', '/venues/food-settings']],
-  ['shell.nav.finance', ['/venues/earnings', '/wallet']],
-];
-/** The rows above the categories: All options, Dashboard and Calendar. */
-const TOP = 3;
-/** The venue part of the sidebar: the top rows, then one group per category. */
-const venueNav = (options?: Parameters<typeof buildNav>[1]) =>
-  buildNav(['VENUE_OWNER'], options).slice(0, TOP + VENUE_CATEGORIES.length);
 const group = (nav: readonly AppNavItem[], labelKey: string) => nav.find((item) => item.labelKey === labelKey);
+const childRoutes = (nav: readonly AppNavItem[], labelKey: string) => (group(nav, labelKey)?.children ?? []).map((child) => child.to);
+/** A studio's own part of the sidebar: everything above the Help / Gig Jobs / Earn tail. */
+const studioPart = (nav: readonly AppNavItem[]) => nav.slice(0, nav.length - tailKeys.length);
 
-describe('buildNav', () => {
-  it('shows ONE highlighted Options entry for the studio, then the account tail', () => {
-    const nav = buildNav(['HOST']);
-    expect(nav).toHaveLength(1 + tail.length);
-    expect(nav[0]).toEqual({
-      label: 'mweb.studioOptions.hostEntry',
-      labelKey: 'mweb.studioOptions.hostEntry',
-      caption: 'mweb.studioOptions.hostEntryHint',
-      captionKey: 'mweb.studioOptions.hostEntryHint',
-      to: '/host/options',
-      icon: 'work',
-      featured: true,
-    });
-    expect(labels(nav.slice(1))).toEqual(tail);
-  });
-
-  it('opens the Venue Studio with All options, Dashboard and Calendar, then its categories, then the account tail', () => {
+describe('buildNav — every studio is grouped the same way', () => {
+  it('opens the Venue Studio with All options, Dashboard and Calendar, then Venues, Pods, Requests, Food and Finance', () => {
     const nav = buildNav(['VENUE_OWNER']);
-    expect(nav).toHaveLength(TOP + VENUE_CATEGORIES.length + tail.length);
-    expect(nav[0]).toEqual({ label: 'All options', labelKey: 'shell.nav.allOptions', to: '/venues/options', icon: 'widgets' });
-    expect(nav[1]).toMatchObject({ labelKey: 'mweb.studioOptions.dashboard', to: '/venues/dashboard' });
-    expect(nav[2]).toMatchObject({ labelKey: 'mweb.studioOptions.venueCalendar', to: '/venues/calendar' });
-    // A category header is not a link: its children are.
-    const categories = nav.slice(TOP, TOP + VENUE_CATEGORIES.length);
-    expect(categories.map((item) => item.labelKey)).toEqual(VENUE_CATEGORIES.map(([labelKey]) => labelKey));
-    for (const category of categories) {
-      expect(category.to).toBeUndefined();
-      expect(category.icon).toEqual(expect.any(String));
-    }
-    expect(labels(nav.slice(TOP + VENUE_CATEGORIES.length))).toEqual(tail);
-  });
-
-  it.each(VENUE_CATEGORIES)('lists the %s category’s options in its own order', (labelKey, expected) => {
-    expect(childRoutes(group(venueNav(), labelKey))).toEqual(expected);
-  });
-
-  it('reaches every venue option exactly once, so categorising drops nothing', () => {
-    const reached = routes(venueNav({ autoPods: true }));
-    const expected = [
-      '/venues/options',
-      '/venues/dashboard',
-      '/venues/calendar',
-      ...VENUE_CATEGORIES.flatMap(([, to]) => to),
-      '/venues/auto-pods',
-    ];
-    expect([...reached].sort()).toEqual([...expected].sort());
-  });
-
-  it('reads the food desk plainly under Food: Dashboard, Menu, Food Orders, Food Coupons, Food Settings', () => {
-    expect(group(venueNav(), 'shell.nav.food')?.children?.map((child) => child.labelKey)).toEqual([
-      // "Food" is the group's own name, so these two read plainly under it.
-      'shell.nav.dashboard',
-      'shell.nav.foodMenu',
-      'mweb.studioOptions.foodOrders',
-      'mweb.studioOptions.foodCoupons',
-      'mweb.studioOptions.foodSettings',
+    expect(keysOf(studioPart(nav))).toEqual([
+      'studioMenu.allOptions',
+      'mweb.studioOptions.dashboard',
+      'mweb.studioOptions.venueCalendar',
+      'studioMenu.group.venues',
+      'studioMenu.group.pods',
+      'studioMenu.group.requests',
+      'studioMenu.group.food',
+      'studioMenu.group.finance',
     ]);
+    expect(nav[0]).toMatchObject({ to: '/venues/options', icon: 'widgets' });
+    expect(nav[1]).toMatchObject({ to: '/venues/dashboard' });
+    expect(nav[2]).toMatchObject({ to: '/venues/calendar' });
   });
 
-  it('lists Auto Pods under Requests only while its flag is on', () => {
+  it('lists each Venue group’s options in the agreed order', () => {
+    const nav = buildNav(['VENUE_OWNER'], { autoPods: true });
+    expect(childRoutes(nav, 'studioMenu.group.venues')).toEqual([
+      '/register-venue', '/venues/type-capacity', '/venues/amenities', '/venues/leaves', '/venues/fees',
+      '/venues/price-rules', '/venues/settings', '/venues/publish', '/venues/banner-kit', '/verification',
+    ]);
+    expect(childRoutes(nav, 'studioMenu.group.pods')).toEqual(['/venues/pods', '/venues/chats', '/venues/rented-items', '/venues/banners']);
+    expect(childRoutes(nav, 'studioMenu.group.requests')).toEqual([
+      '/venues/requests', '/venues/pod-requests', '/venues/change-requests', '/venues/auto-pods', '/venues/nearby-hosts',
+    ]);
+    expect(childRoutes(nav, 'studioMenu.group.food')).toEqual([
+      '/venues/food-dashboard', '/venues/food-menu', '/venues/food-orders', '/venues/food-coupons', '/venues/food-settings',
+    ]);
+    expect(childRoutes(nav, 'studioMenu.group.finance')).toEqual(['/venues/earnings', '/wallet']);
+  });
+
+  it('groups the Host Studio: Pods, Requests, Profile, Finance — no single "Host Options" row', () => {
+    const nav = buildNav(['HOST'], { autoPods: true });
+    expect(keysOf(studioPart(nav))).toEqual([
+      'studioMenu.allOptions',
+      'mweb.studioOptions.dashboard',
+      'studioMenu.group.pods',
+      'studioMenu.group.requests',
+      'studioMenu.group.profile',
+      'studioMenu.group.finance',
+    ]);
+    expect(childRoutes(nav, 'studioMenu.group.pods')).toEqual([
+      '/host/pods?new=1', '/host/pods', '/host/requested-pods', '/host/draft-pods', '/host/auto-pods',
+    ]);
+    expect(childRoutes(nav, 'studioMenu.group.requests')).toEqual([
+      '/host/pod-requests', '/host/event-requests', '/host/change-requests', '/host/nearby-venues',
+    ]);
+    expect(nav.some((item) => item.featured && item.to === '/host/options')).toBe(false);
+  });
+
+  it('groups the Brand and Club Admin Studios', () => {
+    const brand = buildNav(['ECOMM_MANAGER'], { products: true });
+    expect(keysOf(studioPart(brand)).slice(1)).toEqual([
+      'mweb.studioOptions.dashboard', 'studioMenu.group.brands', 'studioMenu.group.orders', 'studioMenu.group.finance',
+    ]);
+    expect(childRoutes(brand, 'studioMenu.group.brands')).toEqual([
+      '/ecomm-brand', '/ecomm-brand/integrations', '/ecomm-brand/warehouses', '/verification',
+    ]);
+    expect(childRoutes(brand, 'studioMenu.group.orders')).toEqual([
+      '/ecomm-brand/orders', '/ecomm-brand/returns', '/ecomm-brand/deletion-refunds',
+    ]);
+    const club = buildNav(['CLUB_ADMIN'], { autoPods: true });
+    expect(childRoutes(club, 'studioMenu.group.clubs')).toEqual(['/club-admin/clubs', '/club-admin/monitoring', '/verification']);
+    expect(childRoutes(club, 'studioMenu.group.requests')).toEqual(['/club-admin/auto-pods', '/club-admin/change-requests']);
+  });
+
+  it('gives every option row its hint and an icon, and every group an icon but no link', () => {
+    for (const role of ['VENUE_OWNER', 'HOST', 'CLUB_ADMIN', 'ECOMM_MANAGER'] as const) {
+      for (const item of studioPart(buildNav([role], { products: true, autoPods: true })).slice(1)) {
+        expect(item.icon).toEqual(expect.any(String));
+        if (item.children) {
+          expect(item.to).toBeUndefined();
+          for (const child of item.children) {
+            expect(child.captionKey).toMatch(/Hint$/);
+            expect(child.icon).toEqual(expect.any(String));
+          }
+        }
+      }
+    }
+  });
+
+  it('lists Auto Pods only while its flag is on', () => {
     expect(routes(buildNav(['VENUE_OWNER']))).not.toContain('/venues/auto-pods');
-    expect(routes(buildNav(['VENUE_OWNER'], { autoPods: false }))).not.toContain('/venues/auto-pods');
-    expect(childRoutes(group(venueNav({ autoPods: true }), 'shell.nav.requests'))).toEqual([
-      '/venues/requests',
-      '/venues/pod-requests',
-      '/venues/change-requests',
-      '/venues/auto-pods',
-      '/venues/nearby-hosts',
-    ]);
+    expect(routes(buildNav(['HOST'], { autoPods: false }))).not.toContain('/host/auto-pods');
+    expect(routes(buildNav(['CLUB_ADMIN'], { autoPods: true }))).toContain('/club-admin/auto-pods');
   });
 
-  it('keeps every row of a category unique by label and by route, and gives each an icon', () => {
-    for (const category of venueNav({ autoPods: true }).slice(TOP)) {
-      const children = category.children ?? [];
-      expect(new Set(children.map((child) => child.label)).size).toBe(children.length);
-      expect(new Set(children.map((child) => child.to)).size).toBe(children.length);
-      for (const child of children) expect(child.icon).toEqual(expect.any(String));
-    }
-  });
-
-  it('links exactly one Options page per nav, whichever studio is open', () => {
+  it('links exactly one All options page per nav, whichever studio is open', () => {
     for (const role of ['VENUE_OWNER', 'HOST', 'CLUB_ADMIN', 'ECOMM_MANAGER'] as const) {
       expect(optionsRoutes(buildNav([role], { products: true, autoPods: true }))).toEqual([OPTIONS[role]]);
     }
   });
 
-  it.each([
-    ['HOST', 'mweb.studioOptions.hostEntry', 'mweb.studioOptions.hostEntryHint'],
-    ['CLUB_ADMIN', 'mweb.studioOptions.clubEntry', 'mweb.studioOptions.clubEntryHint'],
-    ['ECOMM_MANAGER', 'mweb.studioOptions.brandEntry', 'mweb.studioOptions.brandEntryHint'],
-  ] as const)('gives the %s studio its own Options entry, label and hint', (role, labelKey, captionKey) => {
-    const [entry] = buildNav([role], { products: true });
-    expect(entry).toMatchObject({ labelKey, captionKey, to: OPTIONS[role], featured: true });
-  });
-
-  it('does not list the other studios’ options one by one in the sidebar', () => {
-    const host = routes(buildNav(['HOST'], { autoPods: true }));
-    for (const to of ['/host/dashboard', '/host/pods', '/host/auto-pods', '/host/publish', '/wallet']) {
-      expect(host).not.toContain(to);
-    }
-    const brand = routes(buildNav(['ECOMM_MANAGER'], { products: true }));
-    for (const to of ['/ecomm/dashboard', '/ecomm-brand', '/ecomm-brand/orders', '/wallet']) {
-      expect(brand).not.toContain(to);
-    }
-  });
-
-  it('does not list Verification in the sidebar outside a studio that lists its own options', () => {
-    const navs = [buildNav([]), buildNav(['HOST']), buildNav(['ECOMM_MANAGER'], { products: true })];
-    for (const nav of navs) {
-      expect(routes(nav)).not.toContain('/verification');
-      expect(labels(nav)).not.toContain('Verification');
-    }
-  });
-
-  it('shows the active studio, and falls back to the first one held', () => {
+  it('shows the active studio only, and falls back to the first one held', () => {
     const roles = ['HOST', 'VENUE_OWNER'];
     expect(buildNav(roles, { activeRole: 'HOST' })[0].to).toBe('/host/options');
     expect(optionsRoutes(buildNav(roles, { activeRole: 'VENUE_OWNER' }))).toEqual(['/venues/options']);
-    // Not held → the first studio held (catalogue order: Venue before Host).
     expect(optionsRoutes(buildNav(roles, { activeRole: 'CLUB_ADMIN' }))).toEqual(['/venues/options']);
-    expect(optionsRoutes(buildNav(roles))).toEqual(['/venues/options']);
-    // Never two studios at once.
-    const nav = routes(buildNav(roles, { activeRole: 'HOST' }));
-    expect(nav).not.toContain('/venues/options');
-    expect(nav).not.toContain('/venues/food-orders');
-    expect(nav.filter((to) => to.endsWith('/options'))).toEqual(['/host/options']);
+    const host = routes(buildNav(roles, { activeRole: 'HOST' }));
+    expect(host).not.toContain('/venues/options');
+    expect(host).not.toContain('/venues/food-orders');
+  });
+});
+
+describe('buildNav — the Help, Gig Jobs and Earn tail', () => {
+  it('ends every studio, and the no-studio nav, with the same tail', () => {
+    for (const nav of [buildNav([]), buildNav(['HOST']), buildNav(['VENUE_OWNER']), buildNav(['ECOMM_MANAGER'], { products: true })]) {
+      expect(keysOf(nav.slice(-tailKeys.length))).toEqual(tailKeys);
+    }
+    expect(tailKeys).toEqual(['studioMenu.group.help', 'studioMenu.group.gigs', 'studioMenu.shared.earn']);
   });
 
-  it('groups FAQs, Support and Policies under Help', () => {
-    const help = buildNav([]).find((i) => i.label === 'Help');
-    expect(help?.children?.map((c) => c.to)).toEqual(['/faqs', '/support', '/policies']);
+  it('holds FAQs, Support and Policies under Help, and the three gig pages under Gig Jobs', () => {
+    const nav = buildNav([]);
+    expect(childRoutes(nav, 'studioMenu.group.help')).toEqual(['/faqs', '/support', '/policies']);
+    expect(childRoutes(nav, 'studioMenu.group.gigs')).toEqual(['/gigs', '/gigs/new', '/gigs/mine']);
+  });
+
+  it('keeps Earn with Duncit the highlighted card pinned to the foot', () => {
+    expect(appConfig.nav.at(-1)).toMatchObject({ to: '/earn', featured: true, pinBottom: true, captionKey: 'studioMenu.shared.earnHint' });
   });
 
   it('invites a user with no partner role in, and offers nothing they cannot use', () => {
     const nav = buildNav([]);
-    expect(labels(nav)).toEqual(['Be a Host', ...tail]);
     expect(nav[0].to).toBe('/be-a-host');
     expect(routes(nav)).not.toContain('/wallet');
-    expect(routes(nav).some((to) => to.endsWith('/options'))).toBe(false);
+    expect(optionsRoutes(nav)).toEqual([]);
     expect(buildNav([], { products: true })[1].to).toBe('/become-a-brand-partner');
   });
 
   it('never puts the host application form in the sidebar', () => {
     expect(routes(buildNav([]))).not.toContain('/become-host');
     expect(routes(buildNav(['HOST']))).not.toContain('/become-host');
-    // An approved host is past the invitation.
     expect(routes(buildNav(['HOST']))).not.toContain('/be-a-host');
   });
 
@@ -207,13 +170,12 @@ describe('buildNav', () => {
   it('keeps Withdrawal for an e-commerce partner while the shop is switched off', () => {
     const off = buildNav(['ECOMM_MANAGER']);
     expect(routes(off)).not.toContain('/ecomm/options');
-    // Money already earned must stay withdrawable.
     expect(routes(off)).toContain('/wallet');
   });
 });
 
 describe('landingPath', () => {
-  it('lands each studio on its Options page', () => {
+  it('lands each studio on its All options page', () => {
     for (const section of PARTNER_SECTIONS) {
       expect(landingPath([section.role], true)).toBe(OPTIONS[section.role]);
     }
@@ -221,13 +183,10 @@ describe('landingPath', () => {
 
   it('lands somebody holding several studios on the one they are in, else the first in sidebar order', () => {
     const roles = ['HOST', 'CLUB_ADMIN', 'ECOMM_MANAGER'];
-    // "Home" (breadcrumb root, logo) reopens the studio the partner is in.
     expect(landingPath(roles, true, 'ECOMM_MANAGER')).toBe('/ecomm/options');
     expect(landingPath(roles, true, 'HOST')).toBe('/host/options');
-    // No studio remembered yet → the first one held.
     expect(landingPath(roles)).toBe('/club-admin/options');
     expect(landingPath(roles, true, null)).toBe('/club-admin/options');
-    // A remembered studio they do not hold, or one the product flag hides.
     expect(landingPath(roles, true, 'VENUE_OWNER')).toBe('/club-admin/options');
     expect(landingPath(roles, false, 'ECOMM_MANAGER')).toBe('/club-admin/options');
   });
@@ -243,24 +202,23 @@ describe('landingPath', () => {
   });
 });
 
-describe('waiting-work badges on the Venue Studio sidebar', () => {
+describe('waiting-work badges', () => {
   const waiting = { count: 4, labelKey: 'shell.nav.waitingForYourAction' };
   const requestsRow = (nav: readonly AppNavItem[]) =>
-    group(nav, 'shell.nav.requests')?.children?.find((child) => child.to === '/venues/requests');
+    group(nav, 'studioMenu.group.requests')?.children?.find((child) => child.to === '/venues/requests');
 
   it('puts the count on Workshop & Event Requests, by its option key', () => {
-    expect(requestsRow(venueNav({ badges: { 'slot-requests': waiting } }))?.badge).toEqual(waiting);
+    expect(requestsRow(buildNav(['VENUE_OWNER'], { badges: { 'slot-requests': waiting } }))?.badge).toEqual(waiting);
   });
 
-  it('puts it on no other row', () => {
-    const badged = venueNav({ badges: { 'slot-requests': waiting } })
-      .flatMap((item) => [item, ...(item.children ?? [])])
-      .filter((item) => item.badge);
-    expect(badged.map((item) => item.to)).toEqual(['/venues/requests']);
+  it('puts the Auto Pods count on Auto Pods in the studio that is open', () => {
+    const nav = buildNav(['HOST'], { autoPods: true, badges: { 'auto-pods': waiting } });
+    const row = group(nav, 'studioMenu.group.pods')?.children?.find((child) => child.to === '/host/auto-pods');
+    expect(row?.badge).toEqual(waiting);
   });
 
   it('shows no badge without one, or when the count is not there', () => {
-    expect(requestsRow(venueNav())?.badge).toBeUndefined();
-    expect(requestsRow(venueNav({ badges: { 'slot-requests': null } }))?.badge).toBeUndefined();
+    expect(requestsRow(buildNav(['VENUE_OWNER']))?.badge).toBeUndefined();
+    expect(requestsRow(buildNav(['VENUE_OWNER'], { badges: { 'slot-requests': null } }))?.badge).toBeUndefined();
   });
 });

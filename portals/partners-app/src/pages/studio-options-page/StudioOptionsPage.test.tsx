@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { PUBLIC_FEATURE_FLAGS } from '@duncit/app-settings';
 import { STUDIO_OPTION_LIST } from '@duncit/utils';
@@ -20,10 +20,11 @@ const flagsMock = (autoPods: boolean): MockedResponse => ({
   result: { data: { publicFeatureFlags: [{ __typename: 'PublicFeatureFlag', key: 'auto_pods', enabled: autoPods }] } },
 });
 
-const optionLinks = () => within(screen.getByRole('list')).getAllByRole('link');
+/** The studio's own option links (not Help, Gig Jobs or Earn), in page order. */
+const optionLinks = () => screen.queryAllByTestId(/^studio-option-item-/);
 
 describe('StudioOptionsPage', () => {
-  it('lists every Host option as a link to its page, with its hint', async () => {
+  it('lists every Host option under its group, as a link with its hint, then Help, Gig Jobs and Earn', async () => {
     renderWithProviders(<StudioOptionsPage mode="HOST" />, {
       mocks: [flagsMock(false)],
       user: partnerUser({ roles: ['USER', 'HOST'] }),
@@ -33,9 +34,24 @@ describe('StudioOptionsPage', () => {
     // The console lists neither Auto Pods (flag off) nor the app-only screens.
     const expected = STUDIO_OPTION_LIST.HOST.filter((option) => !option.autoPods && !option.appOnly);
     await screen.findByText('Start a new pod in a few steps');
-    expect(optionLinks().map((link) => link.getAttribute('href'))).toEqual(expected.map((o) => o.portal));
+    expect(optionLinks().map((link) => link.getAttribute('href'))).toEqual([
+      ...expected.map((o) => o.portal),
+      '/faqs', '/support', '/policies', '/gigs', '/gigs/new', '/gigs/mine', '/earn',
+    ]);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Pods', 'Requests', 'Profile', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
     expect(screen.getByTestId('studio-option-item-publish').textContent).toContain('Publish Your Host Page');
     expect(screen.queryByText('Auto Pods')).toBeNull();
+  });
+
+  it('gives every row an info button that explains it', async () => {
+    renderWithProviders(<StudioOptionsPage mode="HOST" />, {
+      mocks: [flagsMock(false)],
+      user: partnerUser({ roles: ['USER', 'HOST'] }),
+    });
+    const info = await screen.findByRole('button', { name: 'About Draft Pods' });
+    fireEvent.mouseOver(info);
+    expect(await screen.findByText(/Pods you started but did not publish. Drafts from Create a Pod/)).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /^About / })).toHaveLength(optionLinks().length);
   });
 
   it('adds Auto Pods while the auto_pods flag is on', async () => {
@@ -55,7 +71,7 @@ describe('StudioOptionsPage', () => {
     });
 
     expect(await screen.findByRole('heading', { name: 'Brand Options' })).toBeTruthy();
-    expect(within(screen.getByRole('list')).queryAllByRole('link')).toHaveLength(0);
+    expect(optionLinks()).toHaveLength(0);
   });
 
   it('opens Venue Options on the remembered venue, and remembers a new pick', async () => {
@@ -79,7 +95,7 @@ describe('StudioOptionsPage', () => {
   it('lists nothing while nobody is signed in', async () => {
     renderWithProviders(<StudioOptionsPage mode="HOST" />, { mocks: [flagsMock(false)] });
     expect(await screen.findByRole('heading', { name: 'Host Options' })).toBeTruthy();
-    expect(within(screen.getByRole('list')).queryAllByRole('link')).toHaveLength(0);
+    expect(optionLinks()).toHaveLength(0);
   });
 
   it('shows the server message when the venue owner’s venues cannot be read', async () => {

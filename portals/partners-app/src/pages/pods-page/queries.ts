@@ -83,6 +83,8 @@ export interface PartnerPodRow {
   attendance?: { attended_seats: number; booked_seats: number; recorded: boolean } | null;
   /** Drives the "Venue rejected" status and the resubmit-instead-of-edit branch. */
   venue_approval_status?: string | null;
+  /** The venue's words on a pod it turned down (only its hosts read it). */
+  venue_decline_reason?: string | null;
   zone_name?: string | null;
   is_active: boolean;
   is_deleted?: boolean | null;
@@ -113,6 +115,7 @@ const PARTNER_POD_ROW_FIELDS = gql`
     seats_taken
     attendance { attended_seats booked_seats recorded }
     venue_approval_status
+    venue_decline_reason
     zone_name
     is_active
     is_deleted
@@ -120,9 +123,10 @@ const PARTNER_POD_ROW_FIELDS = gql`
   }
 `;
 
+/** One Studio tab of the host's pods (@duncit/utils HOST_POD_TABS): `statuses` (any of) and `lifecycle`. */
 export const MY_HOST_PODS_TABLE = gql`
-  query PartnerMyHostPodsTable($query: TableQueryInput) {
-    myHostPodsTable(query: $query) {
+  query PartnerMyHostPodsTable($query: TableQueryInput, $statuses: [PodRowStatus!], $lifecycle: PodLifecycle) {
+    myHostPodsTable(query: $query, statuses: $statuses, lifecycle: $lifecycle) {
       total
       rows {
         ...PartnerPodRowFields
@@ -130,6 +134,18 @@ export const MY_HOST_PODS_TABLE = gql`
     }
   }
   ${PARTNER_POD_ROW_FIELDS}
+`;
+
+/** Every tab's count in one request — the numbers the tabs show (the same mWeb and native read). */
+export const PARTNER_HOST_POD_COUNTS = gql`
+  query PartnerHostPodCounts {
+    upcoming: myHostPodsTable(statuses: [ACTIVE], lifecycle: UPCOMING, query: { page_size: 1 }) { total }
+    live: myHostPodsTable(statuses: [ACTIVE], lifecycle: ONGOING, query: { page_size: 1 }) { total }
+    past: myHostPodsTable(statuses: [ACTIVE, COMPLETED], lifecycle: COMPLETED, query: { page_size: 1 }) { total }
+    waiting: myHostPodsTable(statuses: [AWAITING_VENUE], query: { page_size: 1 }) { total }
+    rejected: myHostPodsTable(statuses: [VENUE_REJECTED], query: { page_size: 1 }) { total }
+    saved: myHostPodsTable(statuses: [DRAFT], query: { page_size: 1 }) { total }
+  }
 `;
 
 export const CREATE_PARTNER_POD = gql`

@@ -1,5 +1,5 @@
 /// <reference types="cypress" />
-import { STUDIO_OPTIONS_ENTRY, studioOptionsFor, type PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_OPTIONS_ENTRY, STUDIO_SHARED_SECTIONS, studioOptionsFor, type PartnerStudioMode } from '@duncit/utils';
 import {
   partnerWorld,
   publicFlag,
@@ -11,10 +11,9 @@ import {
 /**
  * Studio options, live (scenario map › Partners › Studio options).
  *
- * Each studio's ONE sidebar entry opens its Options page
- * (src/pages/studio-options-page/StudioOptionsPage.tsx): every option the
- * shared catalogue (@duncit/utils studio-options) lists for the studio and the
- * user's roles, app-only ones left out and Auto Pods only while `auto_pods` is
+ * Each studio's All options page (src/pages/studio-options-page/StudioOptionsPage.tsx)
+ * lists every option the shared catalogue (@duncit/utils studio-options) lists
+ * for the studio and the user's roles, under its groups, then Help, Gig Jobs and Earn — app-only ones left out and Auto Pods only while `auto_pods` is
  * on — the expectation here is that same catalogue call. Venue Options keeps
  * the venue picker on the remembered venue. The run account holds the Venue,
  * Host and Club Admin studios; the Brand studio needs a role it does not hold.
@@ -23,9 +22,12 @@ import {
 
 const MODES: readonly PartnerStudioMode[] = ['VENUE', 'HOST', 'CLUB'];
 
-/** The page's option rows are exactly the catalogue's, in its order, each linking to its route. */
+/** The page's option rows are exactly the catalogue's, in its order (then the shared groups), each linking to its route. */
 function expectOptions(mode: PartnerStudioMode, roles: readonly string[], autoPods: boolean): void {
-  const expected = studioOptionsFor(mode, roles, { autoPods, console: true });
+  const expected = [
+    ...studioOptionsFor(mode, roles, { autoPods, console: true }),
+    ...STUDIO_SHARED_SECTIONS.flatMap((section) => section.items),
+  ];
   expect(expected.length, `${mode} options in the catalogue`).to.be.greaterThan(0);
   cy.byTestId(`studio-options-${mode}`).within(() => {
     cy.get('[data-testid^="studio-option-item-"]').should((rows) => {

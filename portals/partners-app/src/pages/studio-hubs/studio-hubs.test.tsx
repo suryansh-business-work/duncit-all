@@ -34,70 +34,72 @@ const open = (hub: ReactElement, route: string, autoPods = false) =>
   renderWithProviders(hub, { route, path: '*', mocks: [flags(autoPods)] });
 
 describe('studio hubs', () => {
-  it('Host Pods hub opens Your Pods and adds Auto Pods once the flag is on', async () => {
+  it('Host Pods hub opens Your Pods, and draws no tab strip: the sidebar is the one menu', async () => {
     open(<HostPodsHub />, '/host/pods', true);
-    expect(screen.getByText('Host pods page')).toBeTruthy();
-    expect(await screen.findByRole('tab', { name: 'Auto Pods' })).toBeTruthy();
-  });
-
-  it('Host Pods hub is a single page, with no tabs, while Auto Pods is off', async () => {
-    open(<HostPodsHub />, '/host/pods', false);
     expect(await screen.findByText('Host pods page')).toBeTruthy();
     expect(screen.queryByRole('tablist')).toBeNull();
   });
 
-  it('Host Pods hub opens Auto Pods on its own route', async () => {
+  it('Host Pods hub opens Auto Pods on its own route once the flag is on', async () => {
     open(<HostPodsHub />, '/host/auto-pods', true);
     expect(await screen.findByText('Host auto pods page')).toBeTruthy();
+  });
+
+  it('Host Pods hub opens Your Pods on the Auto Pods route while the flag is off', async () => {
+    open(<HostPodsHub />, '/host/auto-pods', false);
+    expect(await screen.findByText('Host pods page')).toBeTruthy();
+    expect(screen.queryByText('Host auto pods page')).toBeNull();
   });
 
   it('Host Requests hub holds the pod and change requests for the host side', () => {
     open(<HostRequestsHub />, '/host/change-requests');
     expect(screen.getByText('Change requests HOST')).toBeTruthy();
-    expect(screen.getAllByRole('tab')).toHaveLength(2);
+    open(<HostRequestsHub />, '/host/pod-requests');
+    expect(screen.getByText('Pod requests HOST')).toBeTruthy();
   });
 
   it('Venues hub holds Venue Management and Settings', () => {
     open(<VenuesHub />, '/venues/settings');
     expect(screen.getByText('Venue settings page')).toBeTruthy();
-    expect(screen.getAllByRole('tab')).toHaveLength(2);
+    open(<VenuesHub />, '/register-venue');
+    expect(screen.getByText('Venue listings page')).toBeTruthy();
   });
 
   it('Venue Pods hub is the one page of pods at the venues', () => {
     open(<VenuePodsHub />, '/venues/pods');
     expect(screen.getByText('Venue pods page')).toBeTruthy();
-    expect(screen.queryByRole('tablist')).toBeNull();
   });
 
-  it('Venue Requests hub holds two tabs, three once Auto Pods is on', async () => {
-    open(<VenueRequestsHub />, '/venues/pod-requests', true);
-    expect(screen.getByText('Pod requests VENUE')).toBeTruthy();
-    expect(await screen.findByRole('tab', { name: 'Auto Pods' })).toBeTruthy();
-    expect(screen.getAllByRole('tab')).toHaveLength(3);
+  it('Venue Requests hub opens Auto Pods on its route once the flag is on', async () => {
+    open(<VenueRequestsHub />, '/venues/auto-pods', true);
+    expect(await screen.findByText('Venue auto pods page')).toBeTruthy();
   });
 
-  it('Venue Requests hub has no Auto Pods tab while the flag is off', () => {
+  it('Venue Requests hub opens pod and change requests for the venue side', () => {
     open(<VenueRequestsHub />, '/venues/change-requests', false);
-    expect(screen.queryByRole('tab', { name: 'Auto Pods' })).toBeNull();
     expect(screen.getByText('Change requests VENUE')).toBeTruthy();
+    open(<VenueRequestsHub />, '/venues/pod-requests', false);
+    expect(screen.getByText('Pod requests VENUE')).toBeTruthy();
   });
 
-  it('Clubs hub holds Clubs and Pod Monitoring, with Auto Pods between them once the flag is on', async () => {
+  it('Clubs hub opens Clubs, Pod Monitoring and, once the flag is on, Auto Pods', async () => {
     open(<ClubsHub />, '/club-admin/monitoring', true);
     expect(screen.getByText('Monitoring page')).toBeTruthy();
-    await screen.findByRole('tab', { name: 'Auto Pods' });
-    expect(screen.getAllByRole('tab')).toHaveLength(3);
+    open(<ClubsHub />, '/club-admin/auto-pods', true);
+    expect(await screen.findByText('Club auto pods page')).toBeTruthy();
   });
 
-  it('Clubs hub leaves Auto Pods out while the flag is off', () => {
-    open(<ClubsHub />, '/club-admin/clubs', false);
-    expect(screen.getByText('Clubs page')).toBeTruthy();
-    expect(screen.getAllByRole('tab')).toHaveLength(2);
+  it('Clubs hub opens Clubs on the Auto Pods route while the flag is off', async () => {
+    open(<ClubsHub />, '/club-admin/auto-pods', false);
+    expect(await screen.findByText('Clubs page')).toBeTruthy();
   });
 
   it('Help hub opens the page its route names among FAQs, Support and Policies', () => {
     open(<HelpHub />, '/support');
     expect(screen.getByText('Support page')).toBeTruthy();
-    expect(screen.getAllByRole('tab')).toHaveLength(3);
+    open(<HelpHub />, '/policies');
+    expect(screen.getByText('Policies page')).toBeTruthy();
+    open(<HelpHub />, '/faqs');
+    expect(screen.getByText('Faqs page')).toBeTruthy();
   });
 });

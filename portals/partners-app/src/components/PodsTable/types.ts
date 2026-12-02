@@ -42,4 +42,6 @@ export interface Props<T extends PodRowBase> {
   /** When provided, an "AI Monitoring" column renders this per row — the
    * club-admin list passes the activity-dialog pill; the host list does not. */
   renderMonitor?: (pod: T) => ReactNode;
+  /** An extra line under a pod's title — the venue's reason on a pod it turned down. */
+  renderSubtitle?: (pod: T) => ReactNode;
 }

@@ -5,6 +5,7 @@ import {
   MWEB_BUNDLE,
   PACKAGING_BUNDLE,
   PARTNERS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
   VENUE_FOOD_OWNER_BUNDLE,
   useTranslation as useSharedTranslation,
 } from '@duncit/app-settings';
@@ -56,6 +57,8 @@ export const PARTNERS_FALLBACK = {
   // The food desk (@duncit/venue-food) and the venue staff screens (/kitchen): a kitchen TV
   // that cannot reach the localization API must still read its board in words, not keys.
   ...flattenCatalogue(VENUE_FOOD_OWNER_BUNDLE),
+  // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys mWeb and native render.
+  ...flattenCatalogue(STUDIO_MENU_BUNDLE),
   ...sharedMwebCopy,
   // A club's WhatsApp panel (@duncit/whatsapp-groups) speaks the Clubs console's own words.
   ...Object.fromEntries(

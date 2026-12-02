@@ -24,11 +24,8 @@ export interface PartnerSection {
   /** The same studio in the shared catalogue's terms (@duncit/utils
    * studio-options): it names the studio's Options page and its options. */
   mode: PartnerStudioMode;
-  /** The icon of the studio's ONE sidebar entry, its Options page. */
+  /** The studio's icon in the studio switcher. */
   icon: string;
-  /** True for a studio whose options are listed in the sidebar one by one,
-   * under collapsible groups, instead of behind the ONE Options entry. */
-  nestedNav?: boolean;
   /** True for an area the `is_product_visible` system flag owns — with the flag
    * off it is not in the sidebar, its routes do not render, and `/` never lands
    * on it. E-Commerce Brand is the whole of it: listings, warehouses (ShipRocket
@@ -55,12 +52,10 @@ export const PARTNER_SECTIONS: readonly PartnerSection[] = [
   // the Admin portal grants, not a partner application.
   //
   // What each studio offers is the shared catalogue (@duncit/utils
-  // studio-options) that mWeb and the native app list too; the sidebar shows
-  // ONE entry per studio, its Options page, and every option keeps its route.
+  // studio-options) that mWeb and the native app list too; the sidebar shows the
+  // open studio's options under the same groups (config/studio-nav.ts).
   { role: 'CLUB_ADMIN', mode: 'CLUB', icon: 'groups', paths: ['/club-admin'] },
-  // The Venue Studio is the exception: its options sit in the sidebar under
-  // categories — Venues, Pods, Requests, Food, Finance (app-config studioNestedNavItems).
-  { role: 'VENUE_OWNER', mode: 'VENUE', icon: 'storefront', nestedNav: true, paths: ['/venues', '/register-venue'] },
+  { role: 'VENUE_OWNER', mode: 'VENUE', icon: 'storefront', paths: ['/venues', '/register-venue'] },
   {
     role: 'HOST',
     mode: 'HOST',

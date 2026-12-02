@@ -67,13 +67,14 @@ describe('Partners UI · Access & navigation (run partner: Club Admin, Venue Own
     tableRow('partners-app-host-pods', world.freePod.id, [world.freePod.title]);
   });
 
-  it('AN2-05 the Club Options page lists Auto Pods right after the dashboard and clubs only while auto_pods is on', () => {
+  it('AN2-05 the Club Options page lists Auto Pods first under Requests, only while auto_pods is on', () => {
     cy.visitApp(CLUB_OPTIONS);
     cy.byTestId('studio-options-CLUB').find('[data-testid^="studio-option-item-"]').should(($items) => {
       const keys = [...$items].map((item) => item.dataset.testid);
       expect(keys[0], 'the first option').to.equal('studio-option-item-dashboard');
       if (autoPodsOn) {
-        expect(keys.indexOf(AUTO_PODS_OPTION), 'Auto Pods follows dashboard and clubs').to.equal(2);
+        // Dashboard, then Clubs (Your Clubs, Pod Monitoring, Verification), then Requests.
+        expect(keys.indexOf(AUTO_PODS_OPTION), 'Auto Pods opens the Requests group').to.equal(4);
       } else {
         expect(keys, 'no Auto Pods option while the flag is off').to.not.include(AUTO_PODS_OPTION);
       }

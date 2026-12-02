@@ -6,6 +6,7 @@ import RegisterVenuePage from './pages/RegisterVenuePage';
 import WorkshopEventRequestsPage from './pages/workshop-event-requests-page/WorkshopEventRequestsPage';
 import VenueDashboardPage from './pages/venue-dashboard-page/VenueDashboardPage';
 import PodRequestDetailPage from './pages/pod-requests/detail/PodRequestDetailPage';
+import HostPodsPage from './pages/host-pods-page/HostPodsPage';
 import NearbyHostsPage from './pages/pod-requests/search/NearbyHostsPage';
 import NearbyVenuesPage from './pages/pod-requests/search/NearbyVenuesPage';
 import SlotDecisionPage from './pages/slot-decision-page/SlotDecisionPage';
@@ -65,16 +66,13 @@ import ChangeRequestsPage from './pages/change-requests-page';
 import PartnerPoliciesPage from './pages/policies-page/PartnerPoliciesPage';
 import AppShell from './components/AppShell';
 import SectionGate from './components/SectionGate';
-import StudioWorkspace from './components/studio/StudioWorkspace';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({
   getToken,
   wrap: (el) => (
     <AppShell>
-      <SectionGate>
-        <StudioWorkspace>{el}</StudioWorkspace>
-      </SectionGate>
+      <SectionGate>{el}</SectionGate>
     </AppShell>
   ),
 });
@@ -132,6 +130,8 @@ export default function App() {
       <Route path="/host/pods" element={authed(<HostPodsHub />)} />
       <Route path="/host/change-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/auto-pods" element={authed(<HostPodsHub />)} />
+      <Route path="/host/requested-pods" element={authed(<HostPodsPage page="requested" />)} />
+      <Route path="/host/draft-pods" element={authed(<HostPodsPage page="drafts" />)} />
       <Route path="/host/nearby-venues" element={authed(<NearbyVenuesPage />)} />
       <Route path="/host/pod-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/pod-requests/:id" element={authed(<PodRequestDetailPage side="HOST" />)} />

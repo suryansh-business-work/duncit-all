@@ -8151,6 +8151,47 @@ export type ClubWhatsappGroupChoice = {
   name: Scalars['String']['output'];
 };
 
+/** Every club's WhatsApp automation at a glance. */
+export type ClubWhatsappOverview = {
+  __typename?: 'ClubWhatsappOverview';
+  clubs_enabled: Scalars['Int']['output'];
+  clubs_paused: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  failed_24h: Scalars['Int']['output'];
+  global_paused: Scalars['Boolean']['output'];
+  global_reason: Scalars['String']['output'];
+  groups: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  /** Clubs with failures first, then the most waiting. */
+  rows: Array<ClubWhatsappOverviewRow>;
+  sent_24h: Scalars['Int']['output'];
+  suppressed: Scalars['Int']['output'];
+};
+
+/** One club's WhatsApp automation in the Agents console's list. */
+export type ClubWhatsappOverviewRow = {
+  __typename?: 'ClubWhatsappOverviewRow';
+  club_id: Scalars['ID']['output'];
+  club_name: Scalars['String']['output'];
+  /** The club's slug, for its public link. */
+  club_slug: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  /** Happenings that failed after every retry. */
+  failed: Scalars['Int']['output'];
+  /** Messages that failed in the last 24 hours. */
+  failed_24h: Scalars['Int']['output'];
+  /** Groups it posts to (switched on). */
+  groups: Scalars['Int']['output'];
+  last_sent_at?: Maybe<Scalars['String']['output']>;
+  paused: Scalars['Boolean']['output'];
+  /** Happenings waiting for their window. */
+  pending: Scalars['Int']['output'];
+  /** Messages that left Duncit in the last 24 hours. */
+  sent_24h: Scalars['Int']['output'];
+  /** Happenings held back as a repeat. */
+  suppressed: Scalars['Int']['output'];
+};
+
 export type ClubWhatsappPreview = {
   __typename?: 'ClubWhatsappPreview';
   /** Null when the club has no upcoming pod to show. */
@@ -46099,6 +46140,8 @@ export type Query = {
   clubWhatsappGlobalStop: ClubWhatsappGlobalStop;
   /** Groups each connected account is in, to map a club to. A club admin sees only the groups already mapped to their club; adding one is a club writer's. Names are for people; the JID is what is saved. */
   clubWhatsappGroupChoices: Array<ClubWhatsappGroupChoice>;
+  /** Every club's WhatsApp automation at a glance: the stop, totals and one row per club. Agents console (AGENTS_MANAGER), Communications managers and SUPER_ADMIN. */
+  clubWhatsappOverview: ClubWhatsappOverview;
   /** The announcement and welcome as they would be posted now, with real data (the next pod when none is named). */
   clubWhatsappPreview: ClubWhatsappPreview;
   /** A club's WhatsApp automation. Club admins of that club and club writers only. */

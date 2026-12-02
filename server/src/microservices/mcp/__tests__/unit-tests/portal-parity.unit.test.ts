@@ -93,6 +93,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
   { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
   { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
+  { connector: 'agents', sources: ['portals/agents/src'], atLeast: 2 },
   { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`, CLUB_WHATSAPP], atLeast: 6 },
   { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts'], atLeast: 30 },
   // The Duncit CRM app is the same console on a phone, so its operations count too.

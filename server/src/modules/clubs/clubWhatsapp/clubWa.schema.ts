@@ -185,6 +185,45 @@ export const clubWhatsappTypeDefs = /* GraphQL */ `
     updated_at: String
   }
 
+  "One club's WhatsApp automation in the Agents console's list."
+  type ClubWhatsappOverviewRow {
+    club_id: ID!
+    "The club's slug, for its public link."
+    club_slug: String!
+    club_name: String!
+    enabled: Boolean!
+    paused: Boolean!
+    "Groups it posts to (switched on)."
+    groups: Int!
+    "Happenings waiting for their window."
+    pending: Int!
+    "Happenings that failed after every retry."
+    failed: Int!
+    "Happenings held back as a repeat."
+    suppressed: Int!
+    "Messages that left Duncit in the last 24 hours."
+    sent_24h: Int!
+    "Messages that failed in the last 24 hours."
+    failed_24h: Int!
+    last_sent_at: String
+  }
+
+  "Every club's WhatsApp automation at a glance."
+  type ClubWhatsappOverview {
+    global_paused: Boolean!
+    global_reason: String!
+    clubs_enabled: Int!
+    clubs_paused: Int!
+    groups: Int!
+    pending: Int!
+    failed: Int!
+    suppressed: Int!
+    sent_24h: Int!
+    failed_24h: Int!
+    "Clubs with failures first, then the most waiting."
+    rows: [ClubWhatsappOverviewRow!]!
+  }
+
   extend type Query {
     "A club's WhatsApp automation. Club admins of that club and club writers only."
     clubWhatsappSettings(club_id: ID!): ClubWhatsappSettings!
@@ -198,6 +237,8 @@ export const clubWhatsappTypeDefs = /* GraphQL */ `
     clubWhatsappAutomationStatus(club_id: ID!): ClubWhatsappAutomationStatus!
     "The platform-wide stop for every club's automation."
     clubWhatsappGlobalStop: ClubWhatsappGlobalStop!
+    "Every club's WhatsApp automation at a glance: the stop, totals and one row per club. Agents console (AGENTS_MANAGER), Communications managers and SUPER_ADMIN."
+    clubWhatsappOverview: ClubWhatsappOverview!
   }
 
   extend type Mutation {

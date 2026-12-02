@@ -7,7 +7,8 @@ import { WaCommunicationModel, type IWaCommunication } from './waCommunication.m
 import { WaGroupActionModel, type IWaGroupAction } from './waGroupAction.model';
 
 /** Who reads WhatsApp activity: the people who run messaging, CRM and marketing. */
-export const WA_ACTIVITY_ROLES = ['SUPER_ADMIN', 'COMMUNICATIONS_MANAGER', 'CRM_MANAGER', 'MARKETING_MANAGER'] as const;
+// AGENTS_MANAGER reads the club automation's messages in the Agents console.
+export const WA_ACTIVITY_ROLES = ['SUPER_ADMIN', 'COMMUNICATIONS_MANAGER', 'CRM_MANAGER', 'MARKETING_MANAGER', 'AGENTS_MANAGER'] as const;
 
 export const GROUP_ACTION_TABLE: TableEntityConfig = {
   searchFields: ['group_name', 'group_jid', 'initiated_by_name', 'error'],

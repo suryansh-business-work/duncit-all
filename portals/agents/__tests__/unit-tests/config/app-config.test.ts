@@ -34,9 +34,9 @@ describe('Agents app config', () => {
     expect((await loadConfig()).loginImage).toBe('https://example.com/login.jpg');
   });
 
-  it('is blank: the dashboard is its only screen and it lists no modules', async () => {
+  it('opens on the club automation dashboard, with its message log beside it, and lists no modules', async () => {
     const config = await loadConfig();
-    expect(config.nav.map((item) => item.to)).toEqual(['/']);
+    expect(config.nav.map((item) => item.to)).toEqual(['/', '/messages']);
     expect(config.modules).toEqual([]);
   });
 

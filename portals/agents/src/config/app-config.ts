@@ -24,6 +24,9 @@ export const appConfig = {
   tokenKey: 'agents_token',
   colorModeKey: 'agents_color_mode',
   accent: { light: '#a5b4fc', main: '#4f46e5', hover: '#4338ca', active: '#3730a3' },
-  nav: [{ label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' }],
+  nav: [
+    { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
+    { label: 'WhatsApp Logs', labelKey: 'shell.nav.whatsappLogs', to: '/messages', icon: 'whatsapp' },
+  ],
   modules: [],
 } satisfies AppConfig;

@@ -4,6 +4,10 @@ import { auditActorName } from '@utils/audit-actor';
 import type { TableQueryInput } from '@utils/table-query';
 import { assertClubWaAccess, clubWaSettings, isClubWriter } from './clubWa.settings';
 import { clubWaService } from './clubWa.service';
+import { clubWaOverview } from './clubWa.overview';
+
+/** Who reads every club's automation at once (read-only; changing a club stays with that club's admins and writers). */
+export const CLUB_WA_OVERVIEW_ROLES = ['SUPER_ADMIN', 'AGENTS_MANAGER', 'COMMUNICATIONS_MANAGER'] as const;
 
 type Parent = unknown;
 interface ByClub {
@@ -30,6 +34,10 @@ export const clubWhatsappResolvers = {
     clubWhatsappGlobalStop: async (_p: Parent, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, ['SUPER_ADMIN']);
       return clubWaService.globalStop();
+    },
+    clubWhatsappOverview: async (_p: Parent, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, CLUB_WA_OVERVIEW_ROLES);
+      return clubWaOverview();
     },
   },
   Mutation: {

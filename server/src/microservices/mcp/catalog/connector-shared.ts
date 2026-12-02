@@ -239,6 +239,15 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     ]),
   ],
   [
+    'agents',
+    // The Agents console (agents.duncit.com): the club WhatsApp automation at a glance and the
+    // message log. Both are read-only; changing a club stays with its admins in the Clubs console.
+    new Set([
+      'QUERY:clubWhatsappOverview',
+      'QUERY:whatsappCommunicationsTable',
+    ]),
+  ],
+  [
     'intel',
     // Duncit Intel (intel.duncit.com): its whole module is filed under AI.
     new Set([

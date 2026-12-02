@@ -16,8 +16,9 @@ const REASONS: Readonly<Record<Exclude<RequestVerdict, 'ALLOW'>, string>> = {
   BLOCKED_READ_ONLY: 'may only be read in this session, and this request would change something.',
 };
 
-const ESCAPES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escapeHtml = (value: string): string => value.replaceAll(/[&<>"']/g, (char) => ESCAPES[char] ?? char);
+// A host may hold & ' and " (new URL keeps them), so it is escaped before it is put in the page.
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as const;
+const escapeHtml = (value: string): string => value.replaceAll(/[&<>"']/g, (char) => ESCAPES[char as keyof typeof ESCAPES]);
 
 export function blockedPage(verdict: Exclude<RequestVerdict, 'ALLOW'>, url: string): { status: number; contentType: string; body: string } {
   const host = escapeHtml(hostOf(url));

@@ -16,6 +16,9 @@ describe('blockedPage', () => {
 
   it('cannot be made to run what an address holds', () => {
     expect(blockedPage('BLOCKED_NAVIGATION', 'not a url <script>').body).toContain('<strong>That address</strong>');
+    const body = blockedPage('BLOCKED_NAVIGATION', `https://a&b'c"d.test/`).body;
+    expect(body).toContain('<strong>a&amp;b&#39;c&quot;d.test</strong>');
+    expect(body).not.toContain(`a&b'c"d`);
   });
 
   it('names the host, or says it has none', () => {

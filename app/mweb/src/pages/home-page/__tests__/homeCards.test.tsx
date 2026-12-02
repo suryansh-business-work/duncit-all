@@ -227,14 +227,24 @@ describe('HomeFeaturedPods see all', () => {
 });
 
 describe('HomeNearbySection', () => {
-  it('shows nothing, not even its title, when no pod is nearby', () => {
+  it('keeps the map entry but drops the rail and its title when no pod is nearby', () => {
     const { container } = wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} />);
     expect(container.querySelector('[data-tour="home-pods"]')).toBeNull();
+    expect(screen.queryByTestId('happening-nearby-header')).toBeNull();
+    expect(screen.getByTestId('discover-nearby-card')).toHaveTextContent(fallbackT('discoverNearby.entryTitle'));
+  });
+
+  it('opens Discover pods near you from its card', () => {
+    wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} />);
+    fireEvent.click(screen.getByTestId('discover-nearby-card'));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/discover-nearby$/);
   });
 
   it('shows the title over the rail, and the title opens the full list', () => {
     const { container } = wrap(<HomeNearbySection pods={[pod()]} totalCount={1} filtered={false} />);
     expect(container.querySelector('[data-tour="home-pods"]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('happening-nearby-see-all'));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/happening-nearby$/);
   });
 });
 

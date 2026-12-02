@@ -36,5 +36,6 @@ export function useDetailNav() {
         'HappeningNearby',
         typeof startIndex === 'number' ? { initialIndex: startIndex } : undefined,
       ),
+    openDiscoverNearby: () => navigation.navigate('DiscoverNearby'),
   };
 }

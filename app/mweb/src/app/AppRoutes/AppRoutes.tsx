@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { accountRoutes } from './accountRoutes';
 import { coreRoutes } from './coreRoutes';
-import { AddressBookPage, CartPage, ChatRoomPage, ChatsPage, CheckoutPage, ClubsPage, ContactsPage, ExplorePage, ForgotPasswordPage, HappeningNearbyPage, LoginPage, NotFoundPage, OrderDetailPage, OrdersHistoryPage, PreviousPodsPage, ProductCheckoutPage, ProductDetailPage, RegisterPage, SavedItemsPage, SearchPage, ShopTabsPage, VenueChatPage } from './lazyPages';
+import { AddressBookPage, CartPage, ChatRoomPage, ChatsPage, CheckoutPage, ClubsPage, ContactsPage, DiscoverNearbyPage, ExplorePage, ForgotPasswordPage, HappeningNearbyPage, LoginPage, NotFoundPage, OrderDetailPage, OrdersHistoryPage, PreviousPodsPage, ProductCheckoutPage, ProductDetailPage, RegisterPage, SavedItemsPage, SearchPage, ShopTabsPage, VenueChatPage } from './lazyPages';
 import { partnerRoutes } from './partnerRoutes';
 import { redirectIfAuthed, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
 
@@ -52,6 +52,7 @@ export default function AppRoutes({ superCategory, locationId, zoneName }: Reado
             />,
           )}
         />
+        <Route path="/discover-nearby" element={withAuth(<DiscoverNearbyPage />)} />
         <Route path="/search" element={withAuth(<SearchPage />)} />
         <Route path="/saved" element={withAuth(<SavedItemsPage />)} />
         <Route path="/contacts" element={withAuth(<ContactsPage />)} />

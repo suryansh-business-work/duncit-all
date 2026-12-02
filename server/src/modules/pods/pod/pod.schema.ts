@@ -385,6 +385,27 @@ export const podTypeDefs = /* GraphQL */ `
     page_size: Int!
   }
 
+  "Discover pods near you: a point, a radius and how many pods to show."
+  input NearbyPodsInput {
+    "The member's position (device location, or the chosen area's centre)."
+    lat: Float!
+    lng: Float!
+    "1-25 km."
+    radius_km: Float!
+    "0-100 pods, nearest first; 0 shows none."
+    limit: Int!
+  }
+
+  "A live pod (upcoming or on now) at a venue inside the radius, with where its pin goes."
+  type NearbyPod {
+    pod: Pod!
+    "Straight-line distance from the point to the venue, in km (2 decimals)."
+    distance_km: Float!
+    "The venue's pin."
+    lat: Float!
+    lng: Float!
+  }
+
   input PodFilterInput {
     club_id: ID
     venue_id: ID
@@ -690,6 +711,8 @@ export const podTypeDefs = /* GraphQL */ `
     "The live cancellation-risk picture for one pod — the admin detail page's risk section."
     podCancellationRisk(pod_doc_id: ID!): PodCancellationRisk!
     pods(filter: PodFilterInput): [Pod!]!
+    "Discover pods near you: live pods at venues within radius_km of a point, nearest first, at most limit."
+    nearbyPods(input: NearbyPodsInput!): [NearbyPod!]!
     """
     The live pods a user has JOINED, newest first — what a profile's Joined
     Pods tab lists. Follows the posts/stories rule for a PRIVATE account: empty

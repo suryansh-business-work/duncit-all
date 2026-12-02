@@ -224,6 +224,8 @@ export type RootStackParamList = {
   // rail's cap).
   PreviousPods: { initialIndex?: number } | undefined;
   HappeningNearby: { initialIndex?: number } | undefined;
+  /** Discover pods near you — the map of live pods around the member (mWeb /discover-nearby). */
+  DiscoverNearby: undefined;
   // Pod-membership checkout (pod_amount only — never carries products).
   Checkout: { podId: string; seats?: number };
   /** Where a FREE pod's instant join lands — the checkout confirmation with the

@@ -18,6 +18,7 @@ import { GiftCardOrderScreen } from '@/screens/GiftCardOrderScreen';
 import { GiftCardRedeemScreen } from '@/screens/GiftCardRedeemScreen';
 import { GiftCardsScreen } from '@/screens/GiftCardsScreen';
 import { HappeningNearbyScreen } from '@/screens/HappeningNearbyScreen';
+import { DiscoverNearbyScreen } from '@/screens/DiscoverNearbyScreen';
 import { HostPageScreen } from '@/screens/HostPageScreen';
 import { HostsVenuesScreen } from '@/screens/HostsVenuesScreen';
 import { LeaderboardScreen } from '@/screens/LeaderboardScreen';
@@ -69,6 +70,7 @@ export function renderDiscoveryScreens() {
       <Stack.Screen name="DuncitCoin" component={DuncitCoinScreen} />
       <Stack.Screen name="PreviousPods" component={PreviousPodsScreen} />
       <Stack.Screen name="HappeningNearby" component={HappeningNearbyScreen} />
+      <Stack.Screen name="DiscoverNearby" component={DiscoverNearbyScreen} />
       <Stack.Screen name="Faqs" component={FaqsScreen} />
       <Stack.Screen name="Tutorials" component={TutorialsScreen} />
       <Stack.Screen name="Badges" component={BadgesScreen} />

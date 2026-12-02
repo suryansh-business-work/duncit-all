@@ -18,6 +18,7 @@ import { resolvePodPlace } from './pod.place';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { primePodRelations } from './pod.loaders';
+import { findNearbyPods, type NearbyPodsInput } from './pod.nearby';
 import { throwIfClientGone } from '@utils/clientPresence';
 import { reelHasAudio } from './pod.reelAudio';
 import { podVisibleTo } from './pod.visibility';
@@ -256,6 +257,12 @@ export const podResolvers = {
     podDashboard: (_p: unknown, args: { days?: number | null }, ctx: GraphQLContext) => {
       requireRole(ctx, POD_READ);
       return podDashboardService.load(args.days ?? 30);
+    },
+    // Public like the feed: the same visibility rules, applied in findNearbyPods.
+    nearbyPods: async (_p: unknown, args: { input: NearbyPodsInput }, ctx: GraphQLContext) => {
+      const rows = await findNearbyPods(args.input, { prime: (docs) => primePodRelations(ctx, docs) });
+      throwIfClientGone(ctx);
+      return rows;
     },
     pods: async (_p: unknown, args: { filter?: any }, ctx: GraphQLContext) => {
       const rows = await podService.list(args.filter, {

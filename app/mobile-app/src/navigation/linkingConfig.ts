@@ -156,6 +156,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     Referral: 'referral',
     DuncitCoin: 'duncit-coin',
     HappeningNearby: { path: 'happening-nearby', parse: { initialIndex: Number } },
+    DiscoverNearby: 'discover-nearby',
     Faqs: 'faqs',
     Tutorials: 'learnings',
     Badges: 'badges',

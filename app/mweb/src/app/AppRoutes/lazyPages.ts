@@ -117,6 +117,7 @@ export const ExplorePage = lazy(() => import('../../pages/ExplorePage'));
 export const SearchPage = lazy(() => import('../../pages/search-page'));
 export const PreviousPodsPage = lazy(() => import('../../pages/PreviousPodsPage'));
 export const HappeningNearbyPage = lazy(() => import('../../pages/HappeningNearbyPage'));
+export const DiscoverNearbyPage = lazy(() => import('../../pages/discover-nearby'));
 export const CityLaunchPage = lazy(() => import('../../pages/city-launch-page'));
 export const CreatePodPage = lazy(() => import('../../pages/create-pod-page'));
 export const PodPendingPage = lazy(() => import('../../pages/pod-pending-page'));

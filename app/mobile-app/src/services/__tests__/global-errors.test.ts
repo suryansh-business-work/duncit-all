@@ -18,7 +18,11 @@ const globals = globalThis as unknown as {
   HermesInternal?: unknown;
   __DEV__: boolean;
 };
-const saved = { ErrorUtils: globals.ErrorUtils, HermesInternal: globals.HermesInternal, dev: globals.__DEV__ };
+const saved = {
+  ErrorUtils: globals.ErrorUtils,
+  HermesInternal: globals.HermesInternal,
+  dev: globals.__DEV__,
+};
 
 /** React Native's globals as the capture sees them, recording what it installs. */
 function stubRuntime() {
@@ -26,10 +30,19 @@ function stubRuntime() {
   const previous = jest.fn<void, Parameters<Handler>>(() => order.push('previous'));
   let handler: Handler = previous;
   let tracker: Tracker | undefined;
-  globals.ErrorUtils = { getGlobalHandler: () => handler, setGlobalHandler: (next: Handler) => (handler = next) };
+  globals.ErrorUtils = {
+    getGlobalHandler: () => handler,
+    setGlobalHandler: (next: Handler) => (handler = next),
+  };
   const enablePromiseRejectionTracker = jest.fn((options: Tracker) => (tracker = options));
   globals.HermesInternal = { enablePromiseRejectionTracker };
-  return { order, previous, throwGlobal: (e: unknown, fatal?: boolean) => handler(e, fatal), tracker: () => tracker, enablePromiseRejectionTracker };
+  return {
+    order,
+    previous,
+    throwGlobal: (e: unknown, fatal?: boolean) => handler(e, fatal),
+    tracker: () => tracker,
+    enablePromiseRejectionTracker,
+  };
 }
 
 let uninstall: () => void = () => undefined;

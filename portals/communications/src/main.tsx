@@ -1,6 +1,7 @@
 import { mountPortal } from '@duncit/shell';
 import {
   ANALYTICS_BUNDLE,
+  CRM_BUNDLE,
   flattenCatalogue,
   MAIL_PREFERENCE_BUNDLE,
   MARKETING_AUDIENCE_BUNDLE,
@@ -13,6 +14,16 @@ import { logs } from '@duncit/logs';
 import { appConfig } from './config/app-config';
 import { graphqlUrl, runtime } from './runtime';
 import App from './App';
+
+/**
+ * Calls names carriers, statuses, sentiments and lead types in the CRM's own
+ * words (`crm.call.*`, `crm.moveLeads.*`), so only those branches ship here.
+ */
+const CRM_CALL_COPY = Object.fromEntries(
+  Object.entries(flattenCatalogue(CRM_BUNDLE)).filter(
+    ([key]) => key.startsWith('crm.call.') || key.startsWith('crm.moveLeads.')
+  )
+);
 
 /**
  * The Communications console, on communications.duncit.com.
@@ -38,6 +49,7 @@ mountPortal({
     ...flattenCatalogue(MAIL_PREFERENCE_BUNDLE),
     // The Dashboard at / is the Analytics console's Communications page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
+    ...CRM_CALL_COPY,
   },
   loadUser: createSessionUserLoader(runtime.apolloClient),
   children: <App />,

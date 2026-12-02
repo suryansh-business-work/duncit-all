@@ -12,6 +12,11 @@ import SlackSettingsPage from './pages/slack/SlackSettingsPage';
 import Msg91LogsPage from './pages/msg91-otp/logs';
 import Msg91AnalyticsPage from './pages/msg91-otp/analytics';
 import Msg91SettingsPage from './pages/msg91-otp/settings';
+import CallsDashboardPage from './pages/calls/dashboard';
+import CallLogsPage from './pages/calls/logs';
+import VobizAccountPage from './pages/calls/vobiz';
+import CallEventsPage from './pages/calls/events';
+import CallSettingsPage from './pages/calls/settings';
 import { runtime } from './runtime';
 
 const { AppShell, LoginPage, session } = runtime;
@@ -38,6 +43,11 @@ export default function App() {
       <Route path="/msg91-otp/logs" element={authed(<Msg91LogsPage />)} />
       <Route path="/msg91-otp/analytics" element={authed(<Msg91AnalyticsPage />)} />
       <Route path="/msg91-otp/settings" element={authed(<Msg91SettingsPage />)} />
+      <Route path="/calls" element={authed(<CallsDashboardPage />)} />
+      <Route path="/calls/logs" element={authed(<CallLogsPage />)} />
+      <Route path="/calls/vobiz" element={authed(<VobizAccountPage />)} />
+      <Route path="/calls/events" element={authed(<CallEventsPage />)} />
+      <Route path="/calls/settings" element={authed(<CallSettingsPage />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

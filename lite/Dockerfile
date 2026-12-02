@@ -104,6 +104,7 @@ COPY packages/shell/package.json ./packages/shell/
 COPY packages/slack/package.json ./packages/slack/
 COPY packages/slots/package.json ./packages/slots/
 COPY packages/table/package.json ./packages/table/
+COPY packages/whatsapp-groups/package.json ./packages/whatsapp-groups/
 COPY packages/tabs/package.json ./packages/tabs/
 COPY packages/theme/package.json ./packages/theme/
 COPY packages/tours/package.json ./packages/tours/

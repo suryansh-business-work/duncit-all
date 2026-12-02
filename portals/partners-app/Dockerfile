@@ -77,6 +77,7 @@ COPY packages/ui/package.json ./packages/ui/
 COPY packages/pod-product-picker/package.json ./packages/pod-product-picker/
 COPY packages/pod-details/package.json ./packages/pod-details/
 COPY packages/table/package.json ./packages/table/
+COPY packages/whatsapp-groups/package.json ./packages/whatsapp-groups/
 COPY packages/dialogs/package.json ./packages/dialogs/
 COPY packages/forms/package.json ./packages/forms/
 COPY packages/ad-request-form/package.json ./packages/ad-request-form/

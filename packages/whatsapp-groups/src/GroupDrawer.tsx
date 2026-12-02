@@ -8,7 +8,7 @@ import { DetailsDrawer } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { PeopleForm, PostToGroupForm, SingleValueForm } from './group-forms';
 import { useGroupActions } from './useGroupActions';
-import { WA_GROUP_HISTORY, WA_GROUP_INVITE_LINK, type GroupRow } from '../queries';
+import { WA_GROUP_HISTORY, WA_GROUP_INVITE_LINK, type GroupRow } from './queries';
 
 interface Props {
   group: GroupRow;

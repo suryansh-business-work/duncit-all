@@ -6,7 +6,7 @@ import WaAutomation from './wa-automation';
 import WaDashboard from './wa-dashboard';
 import WaActivity from './wa-hub/activity';
 import WaAccountsPanel from './wa-hub/accounts';
-import WaGroups from './wa-hub/groups';
+import { WhatsappGroupsPanel as WaGroups } from '@duncit/whatsapp-groups';
 import WaLogs from './wa-logs';
 import WaSettings from './wa-settings';
 import { WaTestForm } from './wa-test-form';

@@ -70,6 +70,7 @@ COPY packages/tabs/package.json ./packages/tabs/
 COPY packages/dashboard/package.json ./packages/dashboard/
 COPY packages/ui/package.json ./packages/ui/
 COPY packages/table/package.json ./packages/table/
+COPY packages/whatsapp-groups/package.json ./packages/whatsapp-groups/
 COPY packages/app-settings/package.json ./packages/app-settings/
 COPY packages/datetime/package.json ./packages/datetime/
 COPY packages/i18n/package.json ./packages/i18n/

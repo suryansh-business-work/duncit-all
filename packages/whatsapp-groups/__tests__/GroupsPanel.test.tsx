@@ -3,13 +3,13 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import type { MockedResponse } from '@apollo/client/testing';
 import type { DocumentNode } from 'graphql';
-import { renderWithProviders } from '../testkit';
-import { columnValue } from '../mocks/table-stub';
-import WaGroups from '../../src/pages/whatsapp-page/wa-hub/groups';
-import * as Q from '../../src/pages/whatsapp-page/wa-hub/queries';
+import { renderWithProviders } from './testkit';
+import { columnValue } from './table-stub';
+import WaGroups from '../src/GroupsPanel';
+import * as Q from '../src/queries';
 
 const m = vi.hoisted(() => ({ confirm: vi.fn(), success: vi.fn(), error: vi.fn() }));
-vi.mock('@duncit/table', async (io) => ({ ...(await io<typeof import('@duncit/table')>()), DuncitTable: (await import('../mocks/table-stub')).StubTable }));
+vi.mock('@duncit/table', async (io) => ({ ...(await io<typeof import('@duncit/table')>()), DuncitTable: (await import('./table-stub')).StubTable }));
 vi.mock('@duncit/dialogs', async (io) => ({ ...(await io<typeof import('@duncit/dialogs')>()), useConfirm: () => m.confirm, notifySuccess: m.success, notifyError: m.error }));
 
 const ACCOUNT = { __typename: 'WaConnection', id: 'default', status: 'CONNECTED', phone: '919800000001', name: 'Duncit Lucknow', is_linked: true, last_error: null, connected_at: null };
@@ -24,7 +24,7 @@ const reply = (query: DocumentNode, data: Record<string, unknown> | null, variab
   result: errors ? { errors } : { data: data ?? {} },
   maxUsageCount: 10,
 });
-const accounts = (rows: unknown[]) => reply(Q.WA_ACCOUNTS, { waAccounts: rows });
+const accounts = (rows: unknown[]) => reply(Q.WA_GROUP_ACCOUNTS, { waAccounts: rows });
 const groups = reply(Q.WA_GROUPS, { waGroups: { __typename: 'WaGroupPage', items: [GROUP, UNNAMED], total: 2 } });
 const history = reply(Q.WA_GROUP_HISTORY, {
   waGroupHistory: [

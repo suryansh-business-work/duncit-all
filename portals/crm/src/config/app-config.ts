@@ -53,6 +53,7 @@ export const appConfig = {
       icon: 'tools',
       children: [
         { label: 'WhatsApp Lead Generator', labelKey: 'shell.nav.whatsappLeadGenerator', to: '/tools/whatsapp', icon: 'whatsapp' },
+        { label: 'WhatsApp Groups', labelKey: 'shell.nav.whatsappGroups', to: '/tools/whatsapp-groups', icon: 'whatsapp' },
         { label: 'Email Verifier', labelKey: 'shell.nav.emailVerifier', to: '/tools/email-verifier', icon: 'markEmailRead' },
         { label: 'Move leads', labelKey: 'shell.nav.moveLeads', to: '/tools/move-leads', icon: 'compare' },
       ],

@@ -8,7 +8,7 @@ import { SectionCard } from '@duncit/ui';
 import { DuncitTable, tableQueryToGql, type DuncitColumn, type TableQueryState, type Translate } from '@duncit/table';
 import CreateGroupDialog from './CreateGroupDialog';
 import GroupDrawer from './GroupDrawer';
-import { WA_ACCOUNTS, WA_GROUPS, type GroupRow } from '../queries';
+import { WA_GROUP_ACCOUNTS, WA_GROUPS, type GroupRow } from './queries';
 
 const columns = (t: Translate): DuncitColumn<GroupRow>[] => [
   { field: 'name', headerName: t('marketing.waHub.col.group'), flex: 1, minWidth: 220, type: 'text', valueGetter: (row) => row.name || row.group_jid },
@@ -20,11 +20,11 @@ const columns = (t: Translate): DuncitColumn<GroupRow>[] => [
 const getRowId = (row: GroupRow) => row.id;
 
 /** The groups a linked number is in, and everything that can be done to one; a new group from that number. */
-export default function WaGroups() {
+export default function GroupsPanel() {
   const { t } = useTranslation();
   const client = useApolloClient();
   const refetchRef = useRef<(() => void) | null>(null);
-  const { data } = useQuery(WA_ACCOUNTS, { fetchPolicy: 'cache-and-network' });
+  const { data } = useQuery(WA_GROUP_ACCOUNTS, { fetchPolicy: 'cache-and-network' });
   const connected = (data?.waAccounts ?? []).filter((account) => account.status === 'CONNECTED' && account.phone);
   const [picked, setPicked] = useState('');
   const account = connected.find((entry) => entry.id === picked) ?? connected[0];

@@ -15,7 +15,7 @@ import {
   WA_RESET_INVITE,
   WA_SET_GROUP_DESCRIPTION,
   WA_SET_GROUP_PICTURE,
-} from '../queries';
+} from './queries';
 
 type Ref = { account_key: string; group_jid: string };
 

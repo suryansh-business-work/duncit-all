@@ -1335,6 +1335,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       workflowSettings: 'Workflows Setting',
       workflows: 'Workflows',
       whatsappLeadGenerator: 'WhatsApp Lead Generator',
+      whatsappGroups: 'WhatsApp Groups',
       emailVerifier: 'Email Verifier',
       leadResearch: 'Lead Research',
       leadQualityAnalytics: 'Quality Analytics',

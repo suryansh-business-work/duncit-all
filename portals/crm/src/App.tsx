@@ -28,6 +28,7 @@ import UserLeadsPage from './pages/user-leads/UserLeadsPage';
 import UserLeadDetailPage from './pages/user-leads/UserLeadDetailPage';
 import WaBroadcastDetailPage from './pages/user-leads/broadcasts/BroadcastDetailPage';
 import WhatsAppLeadGeneratorPage from './pages/tools/whatsapp/WhatsAppLeadGeneratorPage';
+import WhatsAppGroupsPage from './pages/tools/whatsapp/WhatsAppGroupsPage';
 import EmailVerifierPage from './pages/tools/email-verifier';
 import MoveLeadsPage from './pages/tools/move-leads';
 import PublicSurveyPage from './pages/public-survey';
@@ -84,6 +85,7 @@ export default function App() {
       <Route path="/user-leads/broadcasts/:id" element={authed(<WaBroadcastDetailPage />)} />
       <Route path="/user-leads/:id" element={authed(<UserLeadDetailPage />)} />
       <Route path="/tools/whatsapp" element={authed(<WhatsAppLeadGeneratorPage />)} />
+      <Route path="/tools/whatsapp-groups" element={authed(<WhatsAppGroupsPage />)} />
       <Route path="/tools/email-verifier" element={authed(<EmailVerifierPage />)} />
       <Route path="/tools/move-leads" element={authed(<MoveLeadsPage />)} />
       <Route path="/call-prompts" element={authed(<CallPromptsPage />)} />

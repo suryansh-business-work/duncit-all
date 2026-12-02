@@ -9,7 +9,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { createSchema, phonesOf, useGroupFormMessages, type CreateForm } from './group-forms';
-import { WA_CREATE_GROUP } from '../queries';
+import { WA_CREATE_GROUP } from './queries';
 
 interface Props {
   accountKey: string;

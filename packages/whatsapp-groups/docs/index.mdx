@@ -1,0 +1,26 @@
+---
+name: '@duncit/whatsapp-groups'
+summary: 'Run WhatsApp groups from a linked Duncit number (OpenWA): list them, create one, post into one, change who is in it and who runs it, its name, description and picture, its invite link, and read what was said lately.'
+category: 'domain'
+coverageGate: true
+consumers:
+  - 'portals/communications'
+  - 'portals/crm'
+exports:
+  - 'WhatsappGroupsPanel'
+  - 'WhatsappGroupDrawer'
+  - 'CreateWhatsappGroupDialog'
+  - 'useGroupActions'
+---
+
+# @duncit/whatsapp-groups
+
+One panel, mounted in Communications › WhatsApp › Groups and CRM › WhatsApp › Groups, over the server's `waGroups`, `waGroupHistory`, `waGroupInviteLink` and the `wa*Group*` mutations (CRM writers and Communications managers; every change is confirmed on MCP and written to `wa_group_actions`).
+
+- A group is picked by the linked number and its JID; names are for people.
+- Taking people out, removing admin and resetting the invite link ask first.
+- WhatsApp's own refusal is shown in the toast.
+- Forms are React Hook Form + Zod; numbers are checked with `@duncit/regex` `PHONE_INTL_PLUS`, pictures must be https.
+- Copy lives under `marketing.waHub.*` (server first, bundled fallback).
+
+The native CRM app has its own Tamagui screens over the same operations.

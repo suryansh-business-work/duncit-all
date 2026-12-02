@@ -24,7 +24,7 @@ vi.mock('../../src/pages/whatsapp-page/wa-dashboard', () => ({
 }));
 // The hub tabs have their own suites (WaHubActivity / WaHubGroups / WaHubAccounts).
 vi.mock('../../src/pages/whatsapp-page/wa-hub/activity', () => ({ default: () => <div>tab:activity</div> }));
-vi.mock('../../src/pages/whatsapp-page/wa-hub/groups', () => ({ default: () => <div>tab:groups</div> }));
+vi.mock('@duncit/whatsapp-groups', () => ({ WhatsappGroupsPanel: () => <div>tab:groups</div> }));
 vi.mock('../../src/pages/whatsapp-page/wa-hub/accounts', () => ({ default: () => <div>tab:accounts</div> }));
 vi.mock('../../src/pages/whatsapp-page/wa-automation', () => ({
   default: () => <div>tab:automation</div>,

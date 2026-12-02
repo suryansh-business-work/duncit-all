@@ -36254,6 +36254,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "shell.nav.welcome": "Welcome",
   "shell.nav.whatsapp": "WhatsApp",
   "shell.nav.whatsappCampaign": "WhatsApp Campaign",
+  "shell.nav.whatsappGroups": "WhatsApp Groups",
   "shell.nav.whatsappLeadGenerator": "WhatsApp Lead Generator",
   "shell.nav.whatsappLeads": "WhatsApp Leads",
   "shell.nav.whatsappLogs": "WhatsApp Logs",

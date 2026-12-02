@@ -116,6 +116,16 @@ describe('BottomNav', () => {
     expect(button).toHaveAttribute('aria-current', 'page');
   });
 
+  it.each(['/clubs/manage', '/clubs/c1/pods', '/venues/dashboard', '/venues/fees', '/venues/food-menu'])(
+    'highlights no tab inside the Studio, though its pages sit under /clubs and /venues (%s)',
+    (path) => {
+      renderAt(path);
+      for (const label of ALWAYS_TABS) {
+        expect(screen.getByText(label).closest('button')).not.toHaveClass('Mui-selected');
+      }
+    },
+  );
+
   it.each(['/settings', '/chats/42', '/follow'])('highlights no tab for an unmatched path %s', (path) => {
     renderAt(path);
     for (const label of ALWAYS_TABS) {

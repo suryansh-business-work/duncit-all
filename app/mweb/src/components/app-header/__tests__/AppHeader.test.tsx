@@ -77,16 +77,6 @@ vi.mock('../LocationDialog', () => ({
     ) : null,
 }));
 
-vi.mock('../profile-drawer/StudioSwitchDialog', () => ({
-  default: (props: any) =>
-    props.open ? (
-      <div data-testid="studio-switch">
-        <button type="button" onClick={() => props.onSelect('HOST')}>select-host</button>
-        <button type="button" onClick={props.onClose}>close-switch</button>
-      </div>
-    ) : null,
-}));
-
 vi.mock('../SuperCategoryTabs', () => ({
   default: (props: any) => (
     <div data-testid="tabs" onClick={() => props.onChange('sports')}>
@@ -248,7 +238,7 @@ describe('AppHeader', () => {
   });
 
   it.each([
-    '/host/manage',
+    '/host/pods',
     '/create-pod-ideas',
     '/clubs/c1/pods',
     '/clubs/c1/pods/newest-pod',
@@ -326,7 +316,7 @@ describe('AppHeader', () => {
     expect(screen.getByTestId('toast')).toHaveTextContent('no-toast');
   });
 
-  it('renders the studio chip and opens the switch dialog in a non-USER mode', async () => {
+  it('renders the studio chip in a non-USER mode, and it opens that Studio — the page the menu’s Studio entry opens', async () => {
     studioModeValue = 'HOST';
     renderHeader();
     const chip = await screen.findByText('Host Studio');
@@ -334,22 +324,10 @@ describe('AppHeader', () => {
     expect(screen.queryByTestId('greeting')).toBeNull();
     expect(screen.queryByTestId('search')).toBeNull();
     fireEvent.click(chip);
-    const dialog = await screen.findByTestId('studio-switch');
-    expect(dialog).toBeInTheDocument();
-    fireEvent.click(screen.getByText('select-host'));
-    expect(mockSetMode).toHaveBeenCalledWith('HOST');
-    // A role switch lands on the role's Studio page, not its dashboard.
     expect(mockNavigate).toHaveBeenCalledWith('/host/options');
-  });
-
-  it('closes the switch dialog without changing the role when it is dismissed', async () => {
-    studioModeValue = 'HOST';
-    renderHeader();
-    fireEvent.click(await screen.findByText('Host Studio'));
-    fireEvent.click(await screen.findByText('close-switch'));
+    // Roles are switched on the Studio page or from the menu, not from the header.
     expect(screen.queryByTestId('studio-switch')).toBeNull();
     expect(mockSetMode).not.toHaveBeenCalled();
-    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('falls back to USER when the persisted studio mode is not in the user roles', async () => {

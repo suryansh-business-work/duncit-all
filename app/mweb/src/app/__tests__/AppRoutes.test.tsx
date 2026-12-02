@@ -5,6 +5,7 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { PUBLIC_FEATURE_FLAGS } from '@duncit/app-settings';
+import { PARTNER_PORTAL_URL, setPartnerPortalOrigin } from '@duncit/onboarding';
 import AppRoutes from '../AppRoutes';
 
 // Bypass the real auth guards so route elements render directly.
@@ -132,6 +133,28 @@ describe('AppRoutes', () => {
         expect(replace).toHaveBeenCalledWith('https://partners-app.duncit.com/become-host'),
       );
     } finally {
+      Object.defineProperty(globalThis.window, 'location', {
+        configurable: true,
+        value: original,
+      });
+    }
+  });
+
+  it('redirects to this environment’s partners app, not production, once the server names it', async () => {
+    const replace = vi.fn();
+    const original = globalThis.window.location;
+    Object.defineProperty(globalThis.window, 'location', {
+      configurable: true,
+      value: { ...original, replace },
+    });
+    setPartnerPortalOrigin('https://staging-partners.example.com');
+    try {
+      renderAt('/register-venue');
+      await waitFor(() =>
+        expect(replace).toHaveBeenCalledWith('https://staging-partners.example.com/register-venue'),
+      );
+    } finally {
+      setPartnerPortalOrigin(PARTNER_PORTAL_URL);
       Object.defineProperty(globalThis.window, 'location', {
         configurable: true,
         value: original,

@@ -36,8 +36,8 @@ export const STUDIO_LABEL_KEY: Record<StudioMode, string> = {
  * itself goes. */
 export const STUDIO_HOME_PATH: Record<StudioMode, string> = {
   USER: '/',
-  HOST: '/host/manage',
-  VENUE: '/venues/manage',
+  HOST: '/host/pods',
+  VENUE: '/venues/dashboard',
   ECOMM: '/products/manage',
   CLUB: '/clubs/manage',
 };

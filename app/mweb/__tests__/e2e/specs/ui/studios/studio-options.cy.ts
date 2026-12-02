@@ -35,7 +35,7 @@ describe('Studio options (plain member)', () => {
   });
 
   it('SO-05 Venue Studio shows the register prompt, not another owner’s figures', () => {
-    visitAndWait('/venues/manage', 'MyVenuesDetails');
+    visitAndWait('/venues/dashboard', 'MyVenuesDetails');
     cy.byTestId('venue-manage-screen').should('be.visible');
     cy.byTestId('no-venues-alert').should('contain.text', 'You have no venues yet.');
     cy.byTestId('no-venues-alert-cta').should('have.text', NO_VENUES_CTA).and('have.attr', 'href', '/register-venue');

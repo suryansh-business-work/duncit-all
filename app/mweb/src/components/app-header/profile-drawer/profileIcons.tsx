@@ -50,6 +50,8 @@ import WorkOutlineIcon from '@mui/icons-material/WorkOutlineOutlined';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import LoyaltyIcon from '@mui/icons-material/Loyalty';
 import AssistantIcon from '@mui/icons-material/Assistant';
+import GavelIcon from '@mui/icons-material/Gavel';
+import EditNoteIcon from '@mui/icons-material/EditNote';
 import type { ProfileIconKey } from './profileSections';
 
 const ICONS: Record<ProfileIconKey, JSX.Element> = {
@@ -123,6 +125,9 @@ const ICONS: Record<ProfileIconKey, JSX.Element> = {
   explore: <ExploreIcon />,
   shopping: <ShoppingBagIcon />,
   loyalty: <LoyaltyIcon />,
+  // The Studio's Help › Policies row, and a host's unpublished Draft Pods.
+  policies: <GavelIcon />,
+  drafts: <EditNoteIcon />,
 };
 
 export function profileIcon(key: ProfileIconKey): JSX.Element {

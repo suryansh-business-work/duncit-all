@@ -4,7 +4,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfirmProvider } from '@duncit/dialogs';
-import { STUDIO_OPTION_LIST, type PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, type PartnerStudioMode } from '@duncit/utils';
 import StudioOptionsPage from '..';
 import { MY_VENUES_SWITCHER } from '../../venue-manage-page/queries';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
@@ -99,9 +99,18 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-/** A studio's catalogue as the apps list it: everything but the console-only pages. */
-const appOptionIds = (mode: PartnerStudioMode) =>
-  STUDIO_OPTION_LIST[mode].filter((option) => !option.consoleOnly).map((option) => `studio-option-${option.key}`);
+/** A studio's catalogue as the apps list it — every option, in group order — then Help, Gig Jobs and Earn. */
+const appOptionIds = (mode: PartnerStudioMode) => [
+  ...STUDIO_OPTION_LIST[mode].map((option) => `studio-option-${option.key}`),
+  ...STUDIO_SHARED_SECTIONS.flatMap((section) => section.items.map((item) => `studio-option-${item.key}`)),
+];
+
+/** The option rows on screen (not their info buttons, counts or external marks), in order. */
+const renderedRows = () =>
+  within(screen.getByTestId('studio-options-list'))
+    .getAllByTestId(/^studio-option-[a-z-]+$/)
+    .map((row) => row.getAttribute('data-testid'))
+    .filter((id) => !/-(external|info|count)$/.test(id ?? ''));
 
 describe('StudioOptionsPage', () => {
   // The order Native and the Partner console show too: all three render the
@@ -111,13 +120,9 @@ describe('StudioOptionsPage', () => {
     ['HOST', ['HOST']],
     ['CLUB', ['CLUB_ADMIN']],
     ['ECOMM', ['ECOMM_MANAGER']],
-  ] as const)('lists the %s options in the shared catalogue order', (mode, roles) => {
+  ] as const)('lists the %s options in the shared catalogue’s groups and order, then Help, Gig Jobs and Earn', (mode, roles) => {
     renderPage(mode, [...roles]);
-    const rendered = within(screen.getByTestId('studio-options-list'))
-      .getAllByTestId(/^studio-option-(?!.*-external$)[a-z-]+$/)
-      .map((row) => row.getAttribute('data-testid'));
-    // Console-only options (the Partner portal's venue setup pages) are not listed here.
-    expect(rendered).toEqual(appOptionIds(mode));
+    expect(renderedRows()).toEqual(appOptionIds(mode));
   });
 
 
@@ -126,9 +131,65 @@ describe('StudioOptionsPage', () => {
     expect(screen.getByTestId('studio-page-header-title')).toHaveTextContent('Host Options');
     const list = screen.getByTestId('studio-options-list');
     expect(within(list).getByText('Your Pods')).toBeInTheDocument();
-    expect(within(list).getByText('Requested, live, past and draft pods')).toBeInTheDocument();
+    expect(within(list).getByText('Your published pods: upcoming, live and past')).toBeInTheDocument();
+    expect(within(list).getByText('Requested Pods')).toBeInTheDocument();
+    expect(within(list).getByText('Draft Pods')).toBeInTheDocument();
     expect(within(list).getByText('Publish Your Host Page')).toBeInTheDocument();
     expect(screen.getByTestId('studio-option-auto-pods')).toBeInTheDocument();
+  });
+
+  it('heads each group as the Partner sidebar does, and folds a group away on tap', () => {
+    renderPage('VENUE', ['VENUE_OWNER']);
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+    expect(headings).toEqual(['Venues', 'Pods', 'Requests', 'Food', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
+    const toggle = screen.getByTestId('studio-group-food-toggle');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('opens a venue page the app has no screen for yet in the Partner app', () => {
+    renderPage('VENUE', ['VENUE_OWNER']);
+    fireEvent.click(screen.getByTestId('studio-option-price-rules'));
+    expect(openPartnerPortal).toHaveBeenCalledWith('/venues/price-rules');
+  });
+
+  it('explains an option in a bottom sheet from its info button', async () => {
+    renderPage('HOST', ['HOST']);
+    fireEvent.click(screen.getByRole('button', { name: 'About Draft Pods' }));
+    const sheet = await screen.findByRole('dialog');
+    expect(within(sheet).getByText(/Pods you started but did not publish/)).toBeInTheDocument();
+    fireEvent.click(within(sheet).getByTestId('studio-info-close'));
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('searches every studio held by title and synonym, naming each result’s studio', () => {
+    renderPage('HOST', ['HOST', 'VENUE_OWNER']);
+    fireEvent.change(screen.getByTestId('studio-search'), { target: { value: 'dishes' } });
+    const results = within(screen.getByTestId('studio-group-results'));
+    expect(results.getByText('Food Menu · Venue')).toBeInTheDocument();
+    // The groups give way to the results while searching.
+    expect(screen.queryByTestId('studio-group-pods')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('studio-option-food-menu'));
+    // A result from another studio switches into it first.
+    expect(setMode).toHaveBeenCalledWith('VENUE');
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/food-menu');
+  });
+
+  it('says so when nothing matches, and lists the pages opened lately once the search is cleared', () => {
+    localStorage.setItem('mweb_studio_recent', JSON.stringify(['HOST:publish']));
+    renderPage('HOST', ['HOST']);
+    expect(within(screen.getByTestId('studio-group-recent')).getByText('Publish Your Host Page · Host')).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId('studio-search'), { target: { value: 'zzzz' } });
+    expect(screen.getByTestId('studio-search-empty')).toHaveTextContent('Nothing matches “zzzz”');
+    fireEvent.click(screen.getByTestId('studio-search-clear'));
+    expect(screen.getByTestId('studio-group-recent')).toBeInTheDocument();
+  });
+
+  it('remembers a page opened from the Studio among the recent ones', () => {
+    renderPage('HOST', ['HOST']);
+    fireEvent.click(screen.getByTestId('studio-option-publish'));
+    expect(JSON.parse(localStorage.getItem('mweb_studio_recent') ?? '[]')).toEqual(['HOST:publish']);
   });
 
   it('opens an option’s page when tapped', () => {
@@ -183,10 +244,7 @@ describe('StudioOptionsPage', () => {
     // Still the Studio — now every Venue option, none of the Host-only ones.
     expect(screen.getByTestId('studio-options-venue')).toBeInTheDocument();
     expect(screen.getByTestId('studio-page-header-title')).toHaveTextContent('Venue Options');
-    const rendered = within(screen.getByTestId('studio-options-list'))
-      .getAllByTestId(/^studio-option-(?!.*-external$)[a-z-]+$/)
-      .map((row) => row.getAttribute('data-testid'));
-    expect(rendered).toEqual(appOptionIds('VENUE'));
+    expect(renderedRows()).toEqual(appOptionIds('VENUE'));
     expect(screen.queryByTestId('studio-option-create')).not.toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Venue' })).toHaveAttribute('aria-selected', 'true');
 

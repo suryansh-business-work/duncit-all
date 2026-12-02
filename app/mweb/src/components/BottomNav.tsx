@@ -71,13 +71,15 @@ export default function BottomNav() {
   }, []);
 
   // Match the active tab from the path. Club/pod detail (/club/:slug…) maps to
-  // Clubs; pages that don't belong to a tab highlight none (not Home).
+  // Clubs; pages that don't belong to a tab highlight none (not Home). The
+  // Studio's pages live UNDER /clubs/… and /venues/… (Your Clubs, Fees, Food
+  // Menu…): they are not the member's Clubs or Venues tab, so none lights up.
   const matchActive = (): string | false => {
     if (pathname === '/') return '/';
     if (pathname.startsWith('/explore')) return '/explore';
-    if (pathname.startsWith('/clubs') || pathname.startsWith('/club/')) return '/clubs';
+    if (pathname === '/clubs' || pathname.startsWith('/club/')) return '/clubs';
     // `/venue/:id` too — a venue's own page belongs to the tab that lists them.
-    if (pathname.startsWith('/venue')) return '/venues';
+    if (pathname === '/venues' || pathname.startsWith('/venue/')) return '/venues';
     if (pathname.startsWith(CART_PATH)) return CART_PATH;
     return false;
   };

@@ -50,7 +50,7 @@ describe('HeaderGreeting', () => {
 
 describe('HeaderLeading', () => {
   const lead = (props: Partial<Parameters<typeof HeaderLeading>[0]> = {}) => {
-    const handlers = { onOpenStudioSwitch: vi.fn(), onOpenLocation: vi.fn() };
+    const handlers = { onOpenStudio: vi.fn(), onOpenLocation: vi.fn() };
     render(<HeaderLeading minimal={false} studio="USER" placeReady {...handlers} {...props} />);
     return handlers;
   };
@@ -69,7 +69,7 @@ describe('HeaderLeading', () => {
   it('shows the studio badge in a partner studio and opens the switcher from it', () => {
     const handlers = lead({ studio: 'HOST' as never, selectedLocationName: 'Pune' });
     fireEvent.click(screen.getByTestId('header-studio-badge'));
-    expect(handlers.onOpenStudioSwitch).toHaveBeenCalledTimes(1);
+    expect(handlers.onOpenStudio).toHaveBeenCalledTimes(1);
   });
 
   it('leaves the city pill out where a pod is created, keeping the studio badge', () => {
@@ -77,7 +77,7 @@ describe('HeaderLeading', () => {
     expect(screen.queryByTestId('header-location')).not.toBeInTheDocument();
     expect(screen.queryByText('Pune')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('header-studio-badge'));
-    expect(handlers.onOpenStudioSwitch).toHaveBeenCalledTimes(1);
+    expect(handlers.onOpenStudio).toHaveBeenCalledTimes(1);
   });
 
   it('swaps the city pill for the delivery address on the Pod Shop, passing the sign-in state', () => {

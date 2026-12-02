@@ -38,4 +38,12 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, ProfileIconKe
   categories: 'badges',
   // A venue's host conversations — the drawer's own chats glyph.
   chat: 'chats',
+  // A host's Draft Pods, and the Help / Gig Jobs / Earn rows every studio ends with.
+  drafts: 'drafts',
+  help: 'support',
+  faqs: 'faqs',
+  support: 'support',
+  policies: 'policies',
+  gigs: 'gigs',
+  earn: 'earn',
 };

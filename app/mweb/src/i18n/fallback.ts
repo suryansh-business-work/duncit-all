@@ -27,6 +27,7 @@ import {
   CLUB_ADMIN_BUNDLE,
   FULFILMENT_BUNDLE,
   GIG_JOBS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/app-settings';
@@ -95,6 +96,8 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...GIG_JOBS_BUNDLE,
   ...CLUB_ADMIN_BUNDLE,
   ...FULFILMENT_BUNDLE,
+  // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys native and the Partner app render.
+  ...STUDIO_MENU_BUNDLE,
 };
 
 /** Flat, runtime-ready form of the bundle above. */

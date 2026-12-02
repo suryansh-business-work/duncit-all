@@ -1,6 +1,6 @@
 import { Chip, Stack } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
+import AppsIcon from '@mui/icons-material/Apps';
 import HeaderDeliveryAddress from './HeaderDeliveryAddress';
 import HeaderLocationRow from './HeaderLocationRow';
 import { STUDIO_LABEL_KEY, type StudioMode } from '../../studio-mode';
@@ -9,7 +9,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 interface Props {
   minimal: boolean;
   studio: StudioMode;
-  onOpenStudioSwitch: () => void;
+  onOpenStudio: () => void;
   selectedLocationName?: string;
   selectedZoneName?: string;
   placeReady: boolean;
@@ -30,7 +30,7 @@ interface Props {
 export default function HeaderLeading({
   minimal,
   studio,
-  onOpenStudioSwitch,
+  onOpenStudio,
   selectedLocationName,
   selectedZoneName,
   placeReady,
@@ -52,8 +52,8 @@ export default function HeaderLeading({
         <Chip
           data-testid="header-studio-badge"
           label={t(STUDIO_LABEL_KEY[studio])}
-          icon={<SwapHorizIcon />}
-          onClick={onOpenStudioSwitch}
+          icon={<AppsIcon />}
+          onClick={onOpenStudio}
           sx={{
             flex: '0 0 auto',
             height: 40,

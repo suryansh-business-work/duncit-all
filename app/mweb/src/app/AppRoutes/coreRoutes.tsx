@@ -1,6 +1,6 @@
 import { Route } from 'react-router';
-import { AccountPage, CityLaunchPage, ClubDetailsPage, CreatePodPage, FollowPage, FreeJoinSuccessPage, FoodOrdersPage, RentedItemsPage, HomePage, HostApplyPage, HostDashboardPage, HostManagePage, HostPage, HostsVenuesPage, MenuPage, NearbyVenuesPage, HostPodChallengesPage, PodAttendancePage, PodChallengeArenaPage, PodDetailsPage, PodFeedbackPage, PodMediaPage, PodPendingPage, PodRequestDetailPage, PostPage, ProfilePage, PublicProfilePage, SurveyGatePage, VenueDetailsPage, VenueFoodItemPage, VenueFoodOrderPage, VenuesPage, VerificationPage, WalletPage } from './lazyPages';
-import { PartnerRedirect, withAuth, type AppRoutesProps } from './routeGuards';
+import { AccountPage, CityLaunchPage, ClubDetailsPage, CreatePodPage, FollowPage, FreeJoinSuccessPage, FoodOrdersPage, RentedItemsPage, HomePage, HostApplyPage, HostDashboardPage, HostDraftPodsPage, HostPage, HostRequestedPodsPage, HostYourPodsPage, HostsVenuesPage, MenuPage, NearbyVenuesPage, HostPodChallengesPage, PodAttendancePage, PodChallengeArenaPage, PodDetailsPage, PodFeedbackPage, PodMediaPage, PodPendingPage, PodRequestDetailPage, PostPage, ProfilePage, PublicProfilePage, SurveyGatePage, VenueDetailsPage, VenueFoodItemPage, VenueFoodOrderPage, VenuesPage, VerificationPage, WalletPage } from './lazyPages';
+import { MovedRoute, PartnerRedirect, withAuth, type AppRoutesProps } from './routeGuards';
 import { MY_RENTED_ITEMS_PATH } from '@duncit/utils';
 
 /** Home, profile, pod and host routes. Rendered as a fragment so `<Routes>` still sees plain `<Route>` children. */
@@ -70,7 +70,12 @@ export function coreRoutes({ superCategory, locationId, zoneName }: Readonly<App
         <Route path="/hosts-venues" element={withAuth(<HostsVenuesPage />)} />
         <Route path="/host/dashboard" element={withAuth(<HostDashboardPage />)} />
         <Route path="/verification" element={withAuth(<VerificationPage />)} />
-        <Route path="/host/manage" element={withAuth(<HostManagePage />)} />
+        {/* Your Pods split into three pages; the old Your Pods path (notifications,
+            shared links, older app builds) lands on Your Pods, query kept. */}
+        <Route path="/host/pods" element={withAuth(<HostYourPodsPage />)} />
+        <Route path="/host/requested-pods" element={withAuth(<HostRequestedPodsPage />)} />
+        <Route path="/host/draft-pods" element={withAuth(<HostDraftPodsPage />)} />
+        <Route path="/host/manage" element={<MovedRoute to="/host/pods" />} />
         <Route path="/host/nearby-venues" element={withAuth(<NearbyVenuesPage />)} />
         {/* One Pod Request, for either side — where its notifications link. */}
         <Route path="/pod-requests/:id" element={withAuth(<PodRequestDetailPage />)} />

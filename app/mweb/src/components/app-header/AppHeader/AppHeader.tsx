@@ -8,7 +8,6 @@ import HeaderQuickActions from '../HeaderQuickActions';
 import HeaderToast from '../HeaderToast';
 import HeaderVerifyEmail from '../HeaderVerifyEmail';
 import LocationDialog from '../LocationDialog';
-import StudioSwitchDialog from '../profile-drawer/StudioSwitchDialog';
 import SuperCategoryTabs from '../SuperCategoryTabs';
 import { useComingSoonPage } from '../../city-launch/useComingSoonPage';
 import { useHeaderLocation } from '../useHeaderLocation';
@@ -16,8 +15,8 @@ import { useHeaderQueries } from '../useHeaderQueries';
 import { isCreatePodRoute } from '../../../app/appLayout';
 import SurveyHeaderActions from '../SurveyHeaderActions';
 import { useStudioMode } from '../../../StudioModeContext';
-import { useAutoPodCounts } from '../../../hooks/useAutoPodCounts';
-import { resolveMode, studioSwitchPath } from '../../../studio-mode';
+import { resolveMode } from '../../../studio-mode';
+import { STUDIO_OPTIONS_ENTRY } from '@duncit/utils';
 import { useProductVisibility } from '@duncit/app-settings';
 import { toolbarSx } from './toolbarSx';
 
@@ -48,9 +47,8 @@ export default function AppHeader({
   const openMenu = () => navigate('/menu');
   const { staticData, staticLoading, me, meSettled, placeReady } = useHeaderQueries();
   const [toast, setToast] = useState<{ title?: string; body?: string } | null>(null);
-  const { mode: studioMode, setMode: setStudioMode } = useStudioMode();
+  const { mode: studioMode } = useStudioMode();
   const { visible: showProducts } = useProductVisibility();
-  const [studioSwitchOpen, setStudioSwitchOpen] = useState(false);
 
   const branding = staticData?.branding;
   const effectiveStudio = resolveMode(studioMode, me?.roles ?? [], { products: showProducts });
@@ -76,7 +74,6 @@ export default function AppHeader({
   const superCategoryValue = selectedSuperCategory || superCats[0]?.slug || '';
   // Mounted with the header — the whole point of the counts is that the role
   // switch never waits on a network round trip to decide where to land.
-  const autoPods = useAutoPodCounts(me?.roles ?? []);
 
   // The location default, picker draft and window events. Called before the
   // super-category default below so both defaults land in one commit.
@@ -119,9 +116,10 @@ export default function AppHeader({
         <HeaderLeading
           minimal={minimal}
           studio={effectiveStudio}
-          onOpenStudioSwitch={() => {
-            autoPods.reload();
-            setStudioSwitchOpen(true);
+          // The chip opens the Studio it names — the same page the menu's Studio
+          // entry opens; roles are switched there (its tabs) or from the menu.
+          onOpenStudio={() => {
+            if (effectiveStudio !== 'USER') navigate(STUDIO_OPTIONS_ENTRY[effectiveStudio].path);
           }}
           selectedLocationName={loc.selectedLocation?.location_name}
           selectedZoneName={selectedZoneName}
@@ -153,20 +151,6 @@ export default function AppHeader({
               onToast={handleNotifToast}
               me={me}
               onOpenMenu={openMenu}
-            />
-            <StudioSwitchDialog
-              open={studioSwitchOpen}
-              roles={me?.roles ?? []}
-              showProducts={showProducts}
-              current={effectiveStudio}
-              onClose={() => setStudioSwitchOpen(false)}
-              onSelect={(next) => {
-                setStudioMode(next);
-                setStudioSwitchOpen(false);
-                // Jump straight to the selected role's Studio page — or to its
-                // Auto Pod queue when one is waiting on that role.
-                navigate(studioSwitchPath(next, autoPods.counts));
-              }}
             />
           </>
         )}

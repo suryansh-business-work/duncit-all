@@ -26,7 +26,11 @@ export const HostPodChallengesPage = lazy(() => import('../../pages/host-pod-cha
 export const ClubDetailsPage = lazy(() => import('../../pages/ClubDetailsPage'));
 export const HostsVenuesPage = lazy(() => import('../../pages/HostsVenuesPage'));
 export const SurveyGatePage = lazy(() => import('../../pages/survey-gate'));
-export const HostManagePage = lazy(() => import('../../pages/HostManagePage'));
+// Your Pods, Requested Pods and Draft Pods — Host Studio's three pod pages (/host/manage moved to /host/pods).
+export const HostYourPodsPage = lazy(() => import('../../pages/host-pods-pages/HostYourPodsPage'));
+export const HostRequestedPodsPage = lazy(() => import('../../pages/host-pods-pages/HostRequestedPodsPage'));
+export const HostDraftPodsPage = lazy(() => import('../../pages/host-pods-pages/HostDraftPodsPage'));
+export const PoliciesListPage = lazy(() => import('../../pages/policies-list-page'));
 export const NearbyVenuesPage = lazy(() => import('../../pages/nearby-partners-page/NearbyVenuesPage'));
 export const PodRequestsPage = lazy(() => import('../../pages/pod-requests/PodRequestsPage'));
 export const PodRequestDetailPage = lazy(() => import('../../pages/pod-request-detail-page'));

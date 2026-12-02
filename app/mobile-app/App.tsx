@@ -4,9 +4,10 @@ import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { TamaguiProvider, Theme, YStack } from 'tamagui';
+import { TamaguiProvider, Theme } from 'tamagui';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ClickstreamRoot } from '@/components/clickstream';
 import { useBranding } from '@/hooks/useBranding';
 import { useBrandFont } from '@/hooks/useBrandFont';
 import { setWebFavicon } from '@/services/web-favicon';
@@ -141,12 +142,10 @@ export default function App() {
     loadAppVersion,
   ]);
 
-  // Short-link attribution: capture the URL the app was opened with (an App
-  // Link from a duncit.com short link carries dl/dlc markers) and every URL
-  // received while running. The subscription outlives renders; unsubscribed on
-  // teardown.
+  // Short-link attribution: the URL the app was opened with (a duncit.com short link's
+  // App Link carries dl/dlc markers) and every URL received while running; unsubscribed on teardown.
   useEffect(() => initShortLinkAttribution(), []);
-  // Product analytics: app_open, background / foreground, and every screen below.
+  // Product analytics + clickstream: app_open, lifecycle, screens, touches (ClickstreamRoot).
   useEffect(() => startProductAnalytics(), []);
 
   if (!ready) return null;
@@ -158,7 +157,7 @@ export default function App() {
           <SafeAreaProvider>
             <ErrorBoundary scope="root">
               <OfflineBanner />
-              <YStack flex={1}>
+              <ClickstreamRoot>
                 <NavigationContainer
                   ref={navigationRef}
                   theme={navTheme}
@@ -191,7 +190,7 @@ export default function App() {
                 {/* Global, like the two above: the back button is pressed from
                     every screen, so the guard cannot live inside one. */}
                 <ExitConfirmGate />
-              </YStack>
+              </ClickstreamRoot>
             </ErrorBoundary>
           </SafeAreaProvider>
         </Theme>

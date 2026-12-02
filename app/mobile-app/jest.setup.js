@@ -119,6 +119,14 @@ jest.mock('@/services/product-analytics', () => ({
   trackPress: jest.fn(),
   trackProductEvent: jest.fn(),
   startProductAnalytics: jest.fn(() => () => undefined),
+  reportRenderError: jest.fn(),
+  clickstreamFeature: jest.fn(() => false),
+  trackFormField: jest.fn(),
+  registerTrackedView: jest.fn(),
+  unregisterTrackedView: jest.fn(),
+  scheduleExposureMeasure: jest.fn(),
+  rootTouchHandlers: { onTouchStart: jest.fn(), onTouchEnd: jest.fn(), onTouchCancel: jest.fn() },
+  setRecordingRoot: jest.fn(),
 }));
 
 jest.mock('@/navigation/navigationRef', () => ({

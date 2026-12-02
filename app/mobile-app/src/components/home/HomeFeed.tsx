@@ -13,6 +13,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useBranding } from '@/hooks/useBranding';
+import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import { useHomeFeed, type HomePod } from '@/hooks/useHomeFeed';
 import { TourAnchor } from '@/tours/TourAnchor';
@@ -77,6 +78,7 @@ export function HomeFeed() {
 
   // A logo tap bumps this nonce; scroll the feed back to the top in response.
   const scrollRef = useRef<RNScrollView>(null);
+  const onFeedScroll = useClickstreamScroll('home-feed');
   const scrollTopNonce = useHomeStore((s) => s.scrollTopNonce);
   useEffect(() => {
     if (scrollTopNonce > 0) scrollRef.current?.scrollTo({ y: 0, animated: true });
@@ -93,7 +95,13 @@ export function HomeFeed() {
   return (
     <YStack flex={1}>
       {/* The tab's shared pull-to-refresh reloads stories, ads and the bell too. */}
-      <RefreshScrollView ref={scrollRef} flex={1} showsVerticalScrollIndicator={false}>
+      <RefreshScrollView
+        ref={scrollRef}
+        flex={1}
+        showsVerticalScrollIndicator={false}
+        onScroll={onFeedScroll}
+        scrollEventThrottle={120}
+      >
         {/* One 16px gutter (each row pads itself) and 24px between sections. */}
         <YStack gap={24} paddingTop={16} paddingBottom={bottomSpace} testID="home-feed">
           <Reveal index={0}>

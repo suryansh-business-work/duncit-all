@@ -20,6 +20,8 @@ export interface ScrollRailProps {
   paddingVertical?: number;
   /** Cross-axis alignment of the row; default 'stretch'. */
   alignItems?: 'stretch' | 'flex-start' | 'center' | 'flex-end';
+  /** Every scroll of the row, after the arrows have updated (the clickstream's exposure). */
+  onScrolled?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }
 
 const EDGE_TOLERANCE = 4;
@@ -104,6 +106,7 @@ export function ScrollRail({
   paddingHorizontal = 0,
   paddingVertical = 0,
   alignItems = 'stretch',
+  onScrolled,
 }: Readonly<ScrollRailProps>) {
   const { t } = useTranslation();
   const { surface, color } = useThemeColors();
@@ -136,6 +139,7 @@ export function ScrollRail({
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     offsetX.current = event.nativeEvent.contentOffset.x;
     evaluate();
+    onScrolled?.(event);
   };
 
   const scrollByPage = (direction: 1 | -1) => {

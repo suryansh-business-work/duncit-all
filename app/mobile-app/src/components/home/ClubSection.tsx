@@ -7,6 +7,8 @@ import { LocalityChip } from '@/components/LocalityChip';
 import { POD_CARD_RAIL_WIDTH, PodCard } from '@/components/home/PodCard';
 import { ScrollRail } from '@/components/ScrollRail';
 import { SectionHeader } from '@/components/SectionHeader';
+import { TrackedView, podExposure } from '@/components/clickstream';
+import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface ClubSectionProps extends ClubWithPods {
@@ -35,6 +37,7 @@ export function ClubSection({
 }: Readonly<ClubSectionProps>) {
   const { t } = useTranslation();
   const sectionTestID = `club-section-${club.club_id}`;
+  const onRailScroll = useClickstreamScroll(sectionTestID, true);
 
   return (
     <YStack testID={sectionTestID} gap={12}>
@@ -50,19 +53,26 @@ export function ClubSection({
         {/* Two clubs can share a name; the area under it tells their rails apart. */}
         <LocalityChip locality={club.locality} testID="club-section-locality" />
       </YStack>
-      <ScrollRail testID={`${sectionTestID}-pods`} gap={12} paddingHorizontal={16}>
+      <ScrollRail
+        testID={`${sectionTestID}-pods`}
+        gap={12}
+        paddingHorizontal={16}
+        onScrolled={onRailScroll}
+      >
         {pods.map((pod, index) => (
           <Reveal key={pod.id} index={index} scale>
-            <PodCard
-              pod={pod}
-              width={POD_CARD_RAIL_WIDTH}
-              showPlace={false}
-              onPress={() => onOpenPod(pod)}
-              categoryLabel={categoryLabelOf?.(pod)}
-              saved={savedOf?.(pod.id) ?? false}
-              saving={savingOf?.(pod.id) ?? false}
-              onToggleSave={onToggleSave ? () => onToggleSave(pod.id) : undefined}
-            />
+            <TrackedView {...podExposure(sectionTestID, pod.id, index)}>
+              <PodCard
+                pod={pod}
+                width={POD_CARD_RAIL_WIDTH}
+                showPlace={false}
+                onPress={() => onOpenPod(pod)}
+                categoryLabel={categoryLabelOf?.(pod)}
+                saved={savedOf?.(pod.id) ?? false}
+                saving={savingOf?.(pod.id) ?? false}
+                onToggleSave={onToggleSave ? () => onToggleSave(pod.id) : undefined}
+              />
+            </TrackedView>
           </Reveal>
         ))}
       </ScrollRail>

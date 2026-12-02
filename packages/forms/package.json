@@ -27,7 +27,7 @@
     "@duncit/datetime": "workspace:*",
     "@duncit/regex": "workspace:*",
     "@duncit/utils": "workspace:*",
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.10",
     "@mui/material": "^9.6.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",

@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@apollo/client": "4.3.8",
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.10",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
     "@testing-library/dom": "^10.4.2",

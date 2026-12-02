@@ -90,6 +90,11 @@ describe('crmFormatCallCost', () => {
     expect(crmFormatCallCost(Number.NaN, 'INR')).toBe('');
     expect(crmFormatCallCost(2, '')).toBe('2.00');
     expect(crmFormatCallCost(2, 'rupees')).toBe('2.00');
+    expect(crmFormatCallCost(2, null)).toBe('2.00');
+  });
+
+  it('shows the amount beside the code when the locale cannot format it', () => {
+    expect(crmFormatCallCost(1.5, 'INR', 'not a locale!')).toBe('1.50 INR');
   });
 });
 

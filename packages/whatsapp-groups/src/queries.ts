@@ -49,16 +49,30 @@ export const WA_POST_TO_GROUP: Mutation<'waPostToGroup', { id: string; status: s
   }
 `;
 
-const members = (name: string) => gql`
-  mutation CommsWa${name}($input: WaGroupMembersInput!) {
-    wa${name}(input: $input)
+// Spelled out, not built from a name: codegen and the CRM parity audit read each field.
+export const WA_ADD_MEMBERS: Mutation<'waAddGroupMembers', boolean, Ref & { phones: string[] }> = gql`
+  mutation CommsWaAddGroupMembers($input: WaGroupMembersInput!) {
+    waAddGroupMembers(input: $input)
   }
 `;
 
-export const WA_ADD_MEMBERS: Mutation<'waAddGroupMembers', boolean, Ref & { phones: string[] }> = members('AddGroupMembers');
-export const WA_REMOVE_MEMBERS: Mutation<'waRemoveGroupMembers', boolean, Ref & { phones: string[] }> = members('RemoveGroupMembers');
-export const WA_PROMOTE_ADMINS: Mutation<'waPromoteGroupAdmins', boolean, Ref & { phones: string[] }> = members('PromoteGroupAdmins');
-export const WA_DEMOTE_ADMINS: Mutation<'waDemoteGroupAdmins', boolean, Ref & { phones: string[] }> = members('DemoteGroupAdmins');
+export const WA_REMOVE_MEMBERS: Mutation<'waRemoveGroupMembers', boolean, Ref & { phones: string[] }> = gql`
+  mutation CommsWaRemoveGroupMembers($input: WaGroupMembersInput!) {
+    waRemoveGroupMembers(input: $input)
+  }
+`;
+
+export const WA_PROMOTE_ADMINS: Mutation<'waPromoteGroupAdmins', boolean, Ref & { phones: string[] }> = gql`
+  mutation CommsWaPromoteGroupAdmins($input: WaGroupMembersInput!) {
+    waPromoteGroupAdmins(input: $input)
+  }
+`;
+
+export const WA_DEMOTE_ADMINS: Mutation<'waDemoteGroupAdmins', boolean, Ref & { phones: string[] }> = gql`
+  mutation CommsWaDemoteGroupAdmins($input: WaGroupMembersInput!) {
+    waDemoteGroupAdmins(input: $input)
+  }
+`;
 
 export const WA_RENAME_GROUP: Mutation<'waRenameGroup', boolean, Ref & { text: string }> = gql`
   mutation CommsWaRenameGroup($input: WaGroupTextInput!) {

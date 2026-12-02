@@ -65,15 +65,16 @@ describe('the groups of a linked number', () => {
 });
 
 describe('a new group', () => {
-  const open = async (extra: MockedResponse[]) => {
-    renderWithProviders(<WaGroups />, { mocks: [accounts([ACCOUNT]), groups, ...extra] });
+  const open = async (extra: MockedResponse[], list: MockedResponse = groups) => {
+    renderWithProviders(<WaGroups />, { mocks: [accounts([ACCOUNT]), list, ...extra] });
     fireEvent.click(await screen.findByTestId('wa-hub-new-group'));
     return screen.findByTestId('wa-hub-create-form');
   };
 
   it('asks for a name and real numbers, then creates it from the number picked', async () => {
     const create = vi.fn(() => ({ data: { waCreateGroup: { __typename: 'WaCreatedGroup', group_jid: 'x@g.us', name: 'New' } } }));
-    const form = await open([{ request: { query: Q.WA_CREATE_GROUP, variables: input({ account_key: 'default', name: 'New', phones: ['+91 98000 00002', '919800000003'] }) }, result: create }]);
+    const listed = vi.fn(() => groups.result);
+    const form = await open([{ request: { query: Q.WA_CREATE_GROUP, variables: input({ account_key: 'default', name: 'New', phones: ['+91 98000 00002', '919800000003'] }) }, result: create }], { ...groups, result: listed });
     fireEvent.submit(form);
     expect(await within(form).findAllByText('This is needed.')).toHaveLength(2);
     fireEvent.change(within(form).getByLabelText(/Numbers/), { target: { value: 'abc' } });
@@ -84,6 +85,7 @@ describe('a new group', () => {
     fireEvent.submit(form);
     await waitFor(() => expect(create).toHaveBeenCalled());
     expect(m.success).toHaveBeenCalledWith('Group created.');
+    await waitFor(() => expect(listed).toHaveBeenCalledTimes(2));
   });
 
   it('says why WhatsApp refused, and can be closed', async () => {

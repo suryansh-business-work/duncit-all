@@ -651,3 +651,17 @@ export {
 } from './hr-payroll';
 // "Select rows From to To" of a table's view (portals + Duncit CRM app).
 export { makeRowRangeSchema, rowRangeDefaults, toRowRange, type RowRangeValues } from './row-range';
+// Running a WhatsApp group: the web panel (@duncit/whatsapp-groups) and the Duncit CRM app.
+export {
+  isHttpsAddress,
+  makeWaGroupCreateSchema,
+  makeWaGroupPhonesSchema,
+  makeWaGroupPostSchema,
+  makeWaGroupSingleSchema,
+  waGroupPhonesOf,
+  type WaGroupCreateValues,
+  type WaGroupFormMessages,
+  type WaGroupPostValues,
+  type WaGroupSingleKind,
+  type WaGroupSingleValues,
+} from './wa-group';

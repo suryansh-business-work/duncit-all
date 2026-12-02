@@ -23,7 +23,7 @@ describe('CRM_NAV — the portal sidebar', () => {
 
   it('gives every page a destination and a shell.nav label, each page once', () => {
     const pages = leaves(CRM_NAV);
-    expect(pages).toHaveLength(21);
+    expect(pages).toHaveLength(22);
     for (const page of pages) {
       expect(page.target).toBeDefined();
       expect(page.labelKey).toMatch(/^shell\.nav\./);
@@ -31,10 +31,11 @@ describe('CRM_NAV — the portal sidebar', () => {
     expect(new Set(pages.map((page) => page.key)).size).toBe(pages.length);
   });
 
-  it('lists the portal’s three tools in its order', () => {
+  it('lists the portal’s four tools in its order', () => {
     const tools = CRM_NAV.find((item) => item.key === 'tools');
     expect(tools?.children?.map((page) => page.labelKey)).toEqual([
       'shell.nav.whatsappLeadGenerator',
+      'shell.nav.whatsappGroups',
       'shell.nav.emailVerifier',
       'shell.nav.moveLeads',
     ]);

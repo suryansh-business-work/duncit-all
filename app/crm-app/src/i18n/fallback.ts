@@ -8,6 +8,7 @@ import {
   CRM_WA_GEN_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
+  MARKETING_BUNDLE,
   MWEB_BUNDLE,
   SESSION_BUNDLE,
   SHELL_BUNDLE,
@@ -50,6 +51,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   // profile and password rules word their messages with (the portal's profile page ships the same).
   ...MAIL_PREFERENCE_BUNDLE,
   whatsappPreference: catalogueBranch(WHATSAPP_BUNDLE, 'whatsappPreference'),
+  // WhatsApp Groups speaks marketing.waHub.*, the words of the portal panel (@duncit/whatsapp-groups).
+  marketing: { waHub: catalogueBranch(catalogueBranch(MARKETING_BUNDLE, 'marketing'), 'waHub') },
   mweb: {
     auth: mweb.auth as NestedCatalogue,
     signup: mweb.signup as NestedCatalogue,

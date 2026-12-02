@@ -6,6 +6,7 @@ import type { ProfileTab } from '@/features/profile/profile.types';
 import type { EditableService } from '@/features/services-offered/serviceOffered';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { UserLeadsTab } from '@/features/wa-leads/tabs';
+import type { WaAdminGroup } from '@/features/wa-groups/types';
 import type { WaSelectionInput } from '@/generated/graphql/graphql';
 
 export type TabParamList = {
@@ -57,6 +58,10 @@ export type AppStackParamList = {
   /** WhatsApp: sending limits and the gateway log. */
   WaSafety: undefined;
   WaLogs: undefined;
+  /** CRM › Tools › WhatsApp Groups, one group of a linked number, and a new group from it. */
+  WaGroups: undefined;
+  WaGroup: { accountKey: string; group: WaAdminGroup };
+  WaGroupCreate: { accountKey: string; accountLabel: string };
   /** CRM › Tools › Email Verifier. */
   EmailVerifier: undefined;
   /** More › AI usage: the person's own AI limit and what they used. */

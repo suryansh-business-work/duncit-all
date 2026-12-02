@@ -23,6 +23,8 @@ const WEB = [
   'packages/shell/src/chrome/ProfilePage',
   'packages/shell/src/chrome/agent',
   'packages/shell/src/chrome/ask-bot',
+  // CRM › WhatsApp Groups renders this package's panel, shared with Communications.
+  'packages/whatsapp-groups/src',
 ];
 const APP = ['app/crm-app/src'];
 

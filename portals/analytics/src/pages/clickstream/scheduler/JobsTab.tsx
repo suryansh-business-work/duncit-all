@@ -21,7 +21,7 @@ export default function JobsTab({ canManage }: Readonly<{ canManage: boolean }>)
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
   const { data, loading, error, refetch } = useQuery(CLICKSTREAM_JOBS);
   const [manage, managing] = useMutation(MANAGE_CLICKSTREAM_JOB);
-  const [run] = useMutation(RUN_CLICKSTREAM_JOB);
+  const [runJob] = useMutation(RUN_CLICKSTREAM_JOB);
   const [editing, setEditing] = useState<ClickstreamJob | null>(null);
   const { ask, dialog } = useReasonPrompt();
   const jobs = data?.listClickstreamSchedulerJobs;
@@ -33,7 +33,7 @@ export default function JobsTab({ canManage }: Readonly<{ canManage: boolean }>)
         return;
       }
       if (action === 'RUN' || action === 'DRY_RUN') {
-        run({ variables: { job_key: job.key, dry_run: action === 'DRY_RUN' } })
+        runJob({ variables: { job_key: job.key, dry_run: action === 'DRY_RUN' } })
           .then(() => notifySuccess(t(action === 'DRY_RUN' ? 'analytics.clickstream.jobs.dryRunStarted' : 'analytics.clickstream.jobs.runStarted', { vars: { job: job.label } })))
           .then(() => refetch())
           .catch(reportFailure(t));
@@ -55,7 +55,7 @@ export default function JobsTab({ canManage }: Readonly<{ canManage: boolean }>)
         },
       });
     },
-    [ask, manage, refetch, run, t]
+    [ask, manage, refetch, runJob, t]
   );
 
   const save = async (values: JobValues) => {

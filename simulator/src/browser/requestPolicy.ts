@@ -18,6 +18,9 @@ export interface RequestFacts {
 
 export type RequestVerdict = 'ALLOW' | 'BLOCKED_NAVIGATION' | 'BLOCKED_HOST' | 'BLOCKED_READ_ONLY';
 
+/** Every host a session's browser may reach at all: what the egress proxy lets through. */
+export const reachableHosts = (policy: SessionSpec['policy']): string[] => [...policy.navigation_hosts, ...policy.link_hosts, ...policy.resource_hosts];
+
 const SAFE_METHODS: ReadonlySet<string> = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /** Signing in changes nothing a customer owns; everything else that mutates is refused. */
@@ -47,25 +50,29 @@ export function isReadOnlyGraphql(body: string | null): boolean {
 
 export class RequestPolicy {
   private readonly navigation: HostRules;
+  /** Hosts the application links out to: open to read, whatever the session's mode. */
+  private readonly links: HostRules;
   private readonly resources: HostRules;
   private readonly graphqlUrl: string;
   private readonly readOnly: boolean;
 
   constructor(policy: SessionSpec['policy']) {
     this.navigation = new HostRules(policy.navigation_hosts);
-    this.resources = new HostRules([...policy.navigation_hosts, ...policy.resource_hosts]);
+    this.links = new HostRules(policy.link_hosts);
+    this.resources = new HostRules(reachableHosts(policy));
     this.graphqlUrl = policy.graphql_url;
     this.readOnly = policy.read_only;
   }
 
   allowsNavigation(url: string): boolean {
-    return url === 'about:blank' || this.navigation.allowsUrl(url);
+    return url === 'about:blank' || this.navigation.allowsUrl(url) || this.links.allowsUrl(url);
   }
 
   judge(request: RequestFacts): RequestVerdict {
     if (request.navigation && !this.allowsNavigation(request.url)) return 'BLOCKED_NAVIGATION';
     if (!this.resources.allowsUrl(request.url)) return 'BLOCKED_HOST';
-    if (this.readOnly && !this.isRead(request)) return 'BLOCKED_READ_ONLY';
+    const linkOnly = this.links.allowsUrl(request.url) && !this.navigation.allowsUrl(request.url);
+    if ((this.readOnly || linkOnly) && !this.isRead(request)) return 'BLOCKED_READ_ONLY';
     return 'ALLOW';
   }
 

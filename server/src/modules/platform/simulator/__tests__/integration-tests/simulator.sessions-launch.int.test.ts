@@ -1,10 +1,13 @@
 import { logs } from '@observability/log';
+import { BrandingModel } from '@modules/platform/settings/settings.model';
+import { SimulatorApplicationModel } from '../../registry/simulatorApplication.model';
 import { SimulatorSessionModel } from '../../sessions/simulatorSession.model';
 import { simulatorSessionService } from '../../sessions/simulatorSession.service';
 import { liveSessions, sessionsTable } from '../../sessions/simulatorSession.store';
 import { clearSimulatorSettings } from '../../settings/simulatorSettings.store';
 import { WorkerRefusal, workerJson } from '../../worker/simulatorWorker.client';
 import { account, actor, admin, application, asAi, calls, device, events, info, newId, refusal, session, settings, workerAnswers } from '../support/simulator.studio-support';
+import { productionApplication, stagingApplication } from '../support/coreFixtures';
 
 jest.mock('../../worker/simulatorWorker.client', () => ({
   ...jest.requireActual('../../worker/simulatorWorker.client'),
@@ -15,6 +18,9 @@ const worker = workerJson as jest.Mock;
 const person = actor();
 
 const OPENED = { 'POST /sessions': info(), 'DELETE /sessions/:id': { closed: true } };
+
+// A launch reads the Branding row for the links a session may follow; its first build is not what the tests time.
+beforeAll(() => Promise.all([BrandingModel.init(), SimulatorApplicationModel.init()]), 60_000);
 
 beforeEach(() => {
   clearSimulatorSettings();
@@ -44,6 +50,7 @@ describe('launch', () => {
       network: 'FAST_4G',
       policy: {
         navigation_hosts: ['mstaging.duncit.com'],
+        link_hosts: ['duncit.com'],
         resource_hosts: ['ik.imagekit.io', 'maps.example.com', 'fonts.gstatic.com'],
         graphql_url: 'https://mstaging.duncit.com/graphql',
         read_only: false,
@@ -53,6 +60,17 @@ describe('launch', () => {
     });
     const [line] = await events({ session_id: opened.id });
     expect(line).toMatchObject({ category: 'SESSION', type: 'LAUNCH', result: 'OK', actor_id: person.id, correlation_id: opened.correlation_id });
+  });
+
+  it('may follow the Terms and Privacy links and the website of its environment, only over https and never its own host twice', async () => {
+    await BrandingModel.create({ singleton_key: 'branding', terms_url: 'https://legal.duncit.com/terms', privacy_url: 'http://plain.example.com/privacy' });
+    await SimulatorApplicationModel.create([
+      stagingApplication({ key: 'website', kind: 'WEBSITE', base_url: 'https://staging.duncit.com', navigation_hosts: ['staging.duncit.com'] }),
+      productionApplication({ key: 'website', kind: 'WEBSITE', base_url: 'https://duncit.com', navigation_hosts: ['duncit.com'] }),
+    ]);
+    await launch();
+    const [{ body }] = calls(worker, 'POST', /^\/sessions$/);
+    expect((body.policy as { link_hosts: string[] }).link_hosts).toEqual(['legal.duncit.com', 'staging.duncit.com']);
   });
 
   it('turns a tall device when asked, and leaves a wide one as it is', async () => {

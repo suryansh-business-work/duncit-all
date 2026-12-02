@@ -34,12 +34,23 @@ const requestOf = (facts: RequestFacts) => ({
   failure: () => (facts.failure === undefined ? { errorText: 'net::ERR_FAILED' } : facts.failure),
 });
 
-const routeOf = () => ({ continue: vi.fn(async () => undefined), abort: vi.fn(async (_code: string) => undefined) });
+interface Fulfilled {
+  status: number;
+  contentType: string;
+  body: string;
+}
 
-/** What became of one request. */
-async function send(browser: FakeBrowser, facts: RequestFacts, route = routeOf()): Promise<'continued' | 'aborted'> {
+const routeOf = () => ({
+  continue: vi.fn(async () => undefined),
+  abort: vi.fn(async (_code: string) => undefined),
+  fulfill: vi.fn(async (_answer: Fulfilled) => undefined),
+});
+
+/** What became of one request: a stopped navigation is answered with a page saying why. */
+async function send(browser: FakeBrowser, facts: RequestFacts, route = routeOf()): Promise<'continued' | 'aborted' | 'explained'> {
   await browser.context.onRoute?.(route, requestOf(facts));
   if (route.abort.mock.calls.length > 0) expect(route.abort).toHaveBeenCalledExactlyOnceWith('blockedbyclient');
+  if (route.fulfill.mock.calls.length > 0) return 'explained';
   return route.continue.mock.calls.length > 0 ? 'continued' : 'aborted';
 }
 
@@ -55,7 +66,7 @@ describe('requests', () => {
   it('that are not allowed are stopped and logged, without their values', async () => {
     const { session, browser } = await openSession(specOf({ policy: { read_only: true } }));
     expect(await send(browser, { url: 'https://evil.test/collect?email=rahul@duncit.com', method: 'POST' })).toBe('aborted');
-    expect(await send(browser, { url: 'https://cdn.duncit.test/page', navigation: true })).toBe('aborted');
+    expect(await send(browser, { url: 'https://cdn.duncit.test/page', navigation: true })).toBe('explained');
     expect(await send(browser, { method: 'POST', body: '{"query":"mutation { pay { id } }"}' })).toBe('aborted');
     expect(eventsOf(session, 'SECURITY').map(({ type, data }) => ({ type, data }))).toEqual([
       { type: 'BLOCKED_HOST', data: { method: 'POST', url: 'evil.test/collect?email=…' } },
@@ -75,8 +86,35 @@ describe('requests', () => {
       throw new Error('Frame for this navigation request is not available, because the request was issued before the frame is created.');
     };
     expect(await send(browser, { url: `${APP}/terms`, navigation: true, frame })).toBe('continued');
-    expect(await send(browser, { url: 'https://cdn.duncit.test/page', navigation: true, frame })).toBe('aborted');
+    expect(await send(browser, { url: 'https://cdn.duncit.test/page', navigation: true, frame })).toBe('explained');
     expect(eventsOf(session, 'SECURITY').map((event) => event.type)).toEqual(['BLOCKED_NAVIGATION']);
+  });
+
+  it('that are stopped on the way to a new page show why, naming only the host', async () => {
+    const { session, browser } = await openSession();
+    const route = routeOf();
+    expect(await send(browser, { url: 'https://evil.test/reset?token=abc', navigation: true }, route)).toBe('explained');
+    const [answer] = route.fulfill.mock.calls[0];
+    expect(answer).toMatchObject({ status: 403, contentType: 'text/html; charset=utf-8' });
+    expect(answer.body).toContain('<strong>evil.test</strong> is not one of the hosts this application may open');
+    expect(answer.body).not.toContain('token');
+    expect(session.isOpen).toBe(true);
+  });
+
+  it('that leave by a form post are still refused outright', async () => {
+    const { browser } = await openSession();
+    expect(await send(browser, { url: 'https://evil.test/collect', method: 'POST', navigation: true })).toBe('aborted');
+  });
+
+  it('may open the pages the application links to, and only read them', async () => {
+    const { session, browser } = await openSession(specOf({ policy: { link_hosts: ['legal.duncit.test'] } }));
+    const frame = (): never => {
+      throw new Error('no frame yet');
+    };
+    expect(await send(browser, { url: 'https://legal.duncit.test/policy/privacy-policy', navigation: true, frame })).toBe('continued');
+    expect(await send(browser, { url: 'https://legal.duncit.test/style.css', resource: 'stylesheet' })).toBe('continued');
+    expect(await send(browser, { url: 'https://legal.duncit.test/contact', method: 'POST' })).toBe('aborted');
+    expect(eventsOf(session, 'SECURITY').map((event) => event.type)).toEqual(['BLOCKED_READ_ONLY']);
   });
 
   it('whose page is gone by then do not take the worker down', async () => {

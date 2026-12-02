@@ -17,6 +17,7 @@ import { isGone, workerJson } from '../worker/simulatorWorker.client';
 import type { WorkerSessionInfo } from '../worker/simulatorWorker.types';
 import { SimulatorSessionModel, type ISimulatorSession } from './simulatorSession.model';
 import { assertAiMayDrive, assertLive, drivableSession, logSession, toSessionPub, visibleSession, type SessionPub } from './simulatorSession.store';
+import { linkHostsOf } from './simulatorLinks';
 import { confirmSignIn, signIn } from './simulatorSignIn';
 
 const objectId = z.string().regex(OBJECT_ID);
@@ -74,6 +75,7 @@ function viewportOf(device: ISimulatorDevice, input: LaunchInput): { width: numb
 }
 
 async function openBrowser(doc: ISimulatorSession, application: ISimulatorApplication, device: ISimulatorDevice, input: LaunchInput, settings: SimulatorSettings): Promise<WorkerSessionInfo> {
+  const link_hosts = await linkHostsOf(application);
   return workerJson<WorkerSessionInfo>('browser', '/sessions', {
     method: 'POST',
     timeoutMs: 60_000,
@@ -94,6 +96,7 @@ async function openBrowser(doc: ISimulatorSession, application: ISimulatorApplic
       network: doc.network_profile,
       policy: {
         navigation_hosts: [...application.navigation_hosts],
+        link_hosts,
         resource_hosts: [...new Set([...application.resource_hosts, ...settings.resource_hosts])],
         graphql_url: application.graphql_url,
         read_only: doc.read_only,

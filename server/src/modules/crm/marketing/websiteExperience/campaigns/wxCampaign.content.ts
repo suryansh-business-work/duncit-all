@@ -102,8 +102,8 @@ function readUtm(value: string | null | undefined, current: string, name: string
 function checkGoal(content: CampaignContent, issues: WxIssues): void {
   const hasForm = content.components.some((component) => component.enabled && Array.isArray(component.values.form_fields));
   const hasButton = content.components.some((component) => component.enabled && typeof component.values.cta_url === 'string');
-  if (content.goal === 'LEAD' && !hasForm) issues.need('goal', 'The goal is a lead, and nothing in this campaign has a form.');
-  if (content.goal === 'CTA_CLICK' && !hasButton) issues.need('goal', 'The goal is a press on a button, and nothing in this campaign has one.');
+  if (content.goal === 'LEAD' && !hasForm) issues.need('goal', 'A lead is counted when a form is sent: add a Lead form in the Content step, or pick another goal.');
+  if (content.goal === 'CTA_CLICK' && !hasButton) issues.need('goal', 'A press is counted only on a button: give a component Button text and a Button link in the Content step, or pick another goal.');
 }
 
 function checkDates(content: CampaignContent, issues: WxIssues): void {

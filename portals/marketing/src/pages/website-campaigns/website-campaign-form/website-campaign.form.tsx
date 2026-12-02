@@ -16,6 +16,7 @@ import type { Registry, SiteDef } from '../../website-experience/types';
 import { GOAL_LABEL, OBJECTIVE_LABEL } from '../copy';
 import { CAMPAIGN_PAGE_PREFIX, CAMPAIGN_SYSTEM } from '../system';
 import BasicsStep from './BasicsStep';
+import GoalNotice from './GoalNotice';
 import ScheduleStep from './ScheduleStep';
 import VariantsSection from './VariantsSection';
 import { campaignSchema, toCampaignInput, type CampaignFormValues } from './website-campaign.types';
@@ -59,6 +60,7 @@ export default function WebsiteCampaignForm({ campaign, initial, template, regis
     placement: <PlacementStep registry={registry} sites={sites} />,
     content: (
       <Stack spacing={2}>
+        <GoalNotice />
         <ComponentAccordions registry={registry}>{(index, def) => <ComponentForm index={index} def={def} folder={CAMPAIGN_SYSTEM.folder} />}</ComponentAccordions>
         <VariantsSection registry={registry} />
       </Stack>

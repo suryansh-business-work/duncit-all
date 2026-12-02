@@ -338,8 +338,30 @@ describe('saving', () => {
     expect(toasts.notifyError).not.toHaveBeenCalled();
   });
 
+  it('lets Basics be passed before the button its goal counts is written, and asks for it in Content', async () => {
+    const noButton = makeCampaignComponent({ values: apiValues({ heading: 'Happy Diwali', theme: 'BRAND', align: 'CENTER', sticky: false }) });
+    openSaved([], 'basics', { components: [noButton] });
+    await ready();
+    press('Next');
+    expect(await onStep('placement')).toBeInTheDocument();
+    press('Next');
+    const content = await onStep('content');
+    expect(within(content).queryByTestId('goal-notice')).not.toBeInTheDocument();
+    press('Next');
+    const notice = await within(content).findByTestId('goal-notice');
+    expect(notice).toHaveTextContent('A press is counted only on a button: give a component Button text and a Button link in the Content step, or pick another goal.');
+    const bar = within(screen.getByTestId('component-0'));
+    fireEvent.change(bar.getByRole('textbox', { name: /^Button text/ }), { target: { value: 'Book a pod' } });
+    // What the goal missed was said of the components as they were: it goes once they change.
+    await waitFor(() => expect(within(content).queryByTestId('goal-notice')).not.toBeInTheDocument());
+    fireEvent.change(await bar.findByRole('textbox', { name: /^Button link/ }), { target: { value: '/pods' } });
+    press('Next');
+    expect(await onStep('rules')).toBeInTheDocument();
+  });
+
   it.each([
     ['timezone', 'schedule', 'This zone is not known.'],
+    ['goal', 'content', 'A lead is counted when a form is sent: add a Lead form in the Content step, or pick another goal.'],
     ['components[0].placement', 'placement', 'This place is taken.'],
   ])('says what is wrong with %s on the step it is asked on', async (path, step, message) => {
     openSaved([refuse(UPDATE_WEBSITE_CAMPAIGN, 'x', { code: 'BAD_USER_INPUT', issues: [{ path, message }] })], 'basics');

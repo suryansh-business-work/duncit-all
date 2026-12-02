@@ -689,4 +689,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "The ten members the app saw on the most days in this period, and how long ago each was last seen.",
   ],
   "analytics.leaderboard.appVersionReleased": ["Released to Google Play"],
+  // A campaign goal's error says what to add and where.
+  "marketing.websiteCampaigns.goal.needsButton": ["The goal is a press on a button, and nothing in this campaign has one."],
+  "marketing.websiteCampaigns.goal.needsForm": ["The goal is a lead, and nothing in this campaign has a form."],
 };

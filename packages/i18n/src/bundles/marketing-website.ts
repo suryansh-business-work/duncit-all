@@ -708,8 +708,8 @@ export const MARKETING_WEBSITE_BUNDLE: NestedCatalogue = {
       goal: {
         ctaClick: 'A press on a button',
         lead: 'A form that was sent',
-        needsForm: 'The goal is a lead, and nothing in this campaign has a form.',
-        needsButton: 'The goal is a press on a button, and nothing in this campaign has one.',
+        needsForm: 'A lead is counted when a form is sent: add a Lead form in the Content step, or pick another goal.',
+        needsButton: 'A press is counted only on a button: give a component Button text and a Button link in the Content step, or pick another goal.',
       },
       form: {
         objective: 'Objective',

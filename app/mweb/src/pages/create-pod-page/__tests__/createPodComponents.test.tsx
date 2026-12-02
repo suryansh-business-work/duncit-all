@@ -304,9 +304,10 @@ describe('StepFooterBar', () => {
     expect(onNext).toHaveBeenCalledTimes(1);
   });
 
-  it('cannot go back from the first step', () => {
+  it('shows no Back on the first step, where there is nothing to go back to', () => {
     bar({ isFirst: true });
-    expect(screen.getByTestId('create-pod-back')).toBeDisabled();
+    expect(screen.queryByTestId('create-pod-back')).toBeNull();
+    expect(screen.getByTestId('create-pod-submit')).toBeEnabled();
   });
 
   it('offers Create Pod on the last step, creating while busy, and blocks it when the pricing rules fail', () => {

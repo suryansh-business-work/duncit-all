@@ -1,0 +1,135 @@
+import { useState, type ReactNode } from 'react';
+import { Link as RouterLink } from 'react-router';
+import { Alert, Chip, CircularProgress, Stack, Typography } from '@mui/material';
+import FilterListRoundedIcon from '@mui/icons-material/FilterListRounded';
+import AddIcon from '@mui/icons-material/Add';
+import { DuncitButton } from '@duncit/buttons';
+import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
+import { HOST_POD_TABS, activeHostPodFilterCount, hostPodTab, type HostPodPage } from '@duncit/utils';
+import HostPodActionsBridge from '../host-manage-page/HostPodActionsBridge';
+import RowGroup from '../host-manage-page/RowGroup';
+import type { HostPodRowActions } from '../host-manage-page/hostPodRowActions';
+import StudioSearchField from '../studio-options/StudioSearchField';
+import StudioPageHeader from '../../components/StudioPageHeader';
+import { useTranslation } from '../../i18n/useTranslation';
+import { useHostPodRowProps } from './useHostPodRowProps';
+import HostPodFiltersSheet from './HostPodFiltersSheet';
+import { useHostPodsTab } from './useHostPodsTab';
+import { HOST_POD_COUNT_FIELDS, type HostPodsPageRow } from './queries';
+
+interface Props {
+  page: HostPodPage;
+  titleKey: string;
+  testId: string;
+  renderRow: (pod: HostPodsPageRow, actions: HostPodRowActions) => ReactNode;
+  /** Shown above the tabs (the commission banner, the autosaved drafts). */
+  before?: ReactNode;
+}
+
+/** The tabs and list of one Host Studio pod page, inside the shared actions provider. */
+function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, 'titleKey'>>) {
+  const { t } = useTranslation();
+  const tabs = HOST_POD_TABS[page];
+  const items: DuncitTabItem<string>[] = tabs.map((tab) => ({ value: tab.key, label: t(tab.labelKey), testId: `${testId}-tab-${tab.key}` }));
+  const state = useTabParam({ items, fallback: tabs[0].key });
+  const tab = hostPodTab(page, state.value);
+  const list = useHostPodsTab(tab);
+  const { rowProps, overlays } = useHostPodRowProps(list.reload);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterCount = activeHostPodFilterCount(list.filters);
+  const counted = items.map((item) => {
+    const field = HOST_POD_COUNT_FIELDS.find((name) => name === item.value);
+    const total = field ? list.counts?.[field]?.total : undefined;
+    return typeof total === 'number' ? { ...item, label: `${item.label} (${total})` } : item;
+  });
+
+  let body: ReactNode;
+  if (list.loading) {
+    body = (
+      <Stack sx={{ alignItems: 'center', py: 4 }} data-testid={`${testId}-loading`}>
+        <CircularProgress aria-label={t('mweb.a11y.loading')} size={22} />
+      </Stack>
+    );
+  } else if (list.errorMessage) {
+    body = (
+      <Alert severity="error" sx={{ m: 2 }} data-testid={`${testId}-error`} action={<DuncitButton size="small" onClick={list.reload}>{t('studioMenu.pods.retry')}</DuncitButton>}>
+        {t('studioMenu.pods.loadFailed')}
+      </Alert>
+    );
+  } else if (list.rows.length === 0) {
+    body = (
+      <Stack spacing={1.5} sx={{ alignItems: 'center', py: 3, px: 2 }} data-testid={`${testId}-empty`}>
+        <Typography sx={{ fontSize: 15, color: 'text.secondary', textAlign: 'center' }}>{t(tab.emptyKey)}</Typography>
+        <DuncitButton component={RouterLink} to="/create-pod" variant="outlined" startIcon={<AddIcon />}>
+          {t('studioMenu.pods.createFirst')}
+        </DuncitButton>
+      </Stack>
+    );
+  } else {
+    body = list.rows.map((pod) => renderRow(pod, rowProps(pod)));
+  }
+
+  return (
+    <Stack spacing={2}>
+      {before}
+      {tabs.length > 1 ? <DuncitTabs {...state} items={counted} idPrefix={testId} aria-label={t('studioMenu.pods.searchLabel')} searchable={false} /> : null}
+      <StudioSearchField value={list.search} onChange={list.setSearch} />
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <Typography sx={{ fontSize: 13, color: 'text.secondary' }} data-testid={`${testId}-total`}>
+          {t('studioMenu.pods.count', { vars: { count: list.total } })}
+        </Typography>
+        <Chip
+          clickable
+          icon={<FilterListRoundedIcon />}
+          label={filterCount ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } }) : t('studioMenu.pods.filter')}
+          color={filterCount ? 'primary' : 'default'}
+          variant={filterCount ? 'filled' : 'outlined'}
+          onClick={() => setFiltersOpen(true)}
+          data-testid={`${testId}-filters`}
+          sx={{ height: 36 }}
+        />
+      </Stack>
+      <RowGroup>{body}</RowGroup>
+      {list.hasMore && !list.loading ? (
+        <DuncitButton variant="outlined" onClick={list.showMore} data-testid={`${testId}-more`}>
+          {t('studioMenu.pods.showMore')}
+        </DuncitButton>
+      ) : null}
+      <HostPodFiltersSheet
+        open={filtersOpen}
+        initial={list.filters}
+        onApply={(next) => {
+          list.setFilters(next);
+          setFiltersOpen(false);
+        }}
+        onClose={() => setFiltersOpen(false)}
+      />
+      {overlays}
+    </Stack>
+  );
+}
+
+/**
+ * One of the Host Studio's three pod pages (Your Pods, Requested Pods, Draft
+ * Pods): back + title, Create a Pod as the one primary action, its tabs with
+ * their server counts, a search, the rows and an empty state with one action.
+ */
+export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before }: Readonly<Props>) {
+  const { t } = useTranslation();
+  return (
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 2 }} data-testid={testId}>
+      <StudioPageHeader
+        title={t(titleKey)}
+        back
+        action={
+          <DuncitButton component={RouterLink} to="/create-pod" variant="contained" size="small" startIcon={<AddIcon />} data-testid={`${testId}-create`}>
+            {t('mweb.hostManage.create')}
+          </DuncitButton>
+        }
+      />
+      <HostPodActionsBridge>
+        <PodsTabBody page={page} testId={testId} renderRow={renderRow} before={before} />
+      </HostPodActionsBridge>
+    </Stack>
+  );
+}

@@ -32,7 +32,7 @@ export default function CreatePodHeader({ autosave }: Readonly<{ autosave: Draft
         cancelLabel: t('mweb.createPod.autosave.stay'),
         destructive: true,
       }));
-    if (leave) navigate('/host/manage');
+    if (leave) navigate('/host/pods');
   };
 
   return (

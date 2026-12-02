@@ -199,7 +199,7 @@ describe('CreatePodPage saving and moderating', () => {
     expect(h.stepper?.clubs).toEqual([]);
     expect(h.stepper?.viewerUserId).toBe('');
     fireEvent.click(screen.getByTestId('create-pod-page-close'));
-    await waitFor(() => expect(h.navigate).toHaveBeenCalledWith('/host/manage'));
+    await waitFor(() => expect(h.navigate).toHaveBeenCalledWith('/host/pods'));
   });
 
   it('shows a not-host panel when the host profile is missing altogether', () => {

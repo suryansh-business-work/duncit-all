@@ -41,7 +41,7 @@ export function useCreatePodPublish() {
       // The pod's category requires a challenge: take the host to set it up.
       navigate(hostPodChallengesPath(created.id), { replace: true });
     } else {
-      navigate('/host/manage', { replace: true });
+      navigate('/host/pods', { replace: true });
     }
   };
 }

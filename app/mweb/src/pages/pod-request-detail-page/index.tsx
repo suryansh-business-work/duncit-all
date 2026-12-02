@@ -28,7 +28,7 @@ export default function PodRequestDetailPage() {
   });
   const request = query.data?.podPartnerRequest ?? null;
   // Back lands in the studio the request belongs to — a notification may be the way in.
-  const studio = request?.viewer_side === 'VENUE' ? '/venues/manage' : '/host/manage';
+  const studio = request?.viewer_side === 'VENUE' ? '/venues/dashboard' : '/host/pods';
 
   let body: ReactNode;
   if (query.loading && !request) {

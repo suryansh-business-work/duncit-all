@@ -302,7 +302,7 @@ describe('PodDetailsPage', () => {
 
     fireEvent.click(screen.getByText('go-dashboard'));
     expect(setMode).toHaveBeenCalledWith('HOST');
-    expect(navigate).toHaveBeenCalledWith('/host/manage');
+    expect(navigate).toHaveBeenCalledWith('/host/pods');
 
     fireEvent.click(screen.getByText('cancel-spot'));
     expect(actions.setCancelSpotOpen).toHaveBeenCalledWith(true);

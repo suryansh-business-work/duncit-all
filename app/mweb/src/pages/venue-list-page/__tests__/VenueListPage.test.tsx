@@ -56,7 +56,7 @@ describe('VenueListPage', () => {
     renderPage(listMock);
     fireEvent.click(await screen.findByTestId('venue-list-row-v-turf'));
     expect(localStorage.getItem(SELECTED_VENUE_KEY)).toBe('v-turf');
-    expect(screen.getByTestId('where')).toHaveTextContent('/venues/manage');
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/dashboard');
   });
 
   it('adds and edits a venue through the registration wizard in the Partner app', async () => {

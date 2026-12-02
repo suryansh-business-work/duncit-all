@@ -48,7 +48,7 @@ export default function SuccessScreen() {
         data-testid="host-request-done"
         variant="contained"
         size="large"
-        onClick={() => navigate('/host/manage')}
+        onClick={() => navigate('/host/pods')}
         sx={{ px: 4 }}
       >
         Okay

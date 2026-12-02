@@ -140,6 +140,12 @@ export default function VenueRequestRow({
           icon={<InfoOutlinedIcon fontSize="small" />}
           sx={{ py: 0.25 }}
         >
+          {/* The venue's own words first, when it gave any, then what to do next. */}
+          {pod.venue_decline_reason ? (
+            <Box component="span" sx={{ display: 'block', fontWeight: 600 }} data-testid={`venue-request-reason-${pod.id}`}>
+              {t('studioMenu.pods.declineReason', { vars: { reason: pod.venue_decline_reason } })}
+            </Box>
+          ) : null}
           {VENUE_REJECTED_NOTE}
         </Alert>
       )}

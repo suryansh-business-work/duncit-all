@@ -32,8 +32,16 @@ export const isFullHeightRoute = (pathname: string) =>
 export const isCreatePodRoute = (pathname: string) =>
   /^\/(create-pod|clubs\/[^/]+\/(auto-)?pods\/new)(\/|$)/.test(pathname);
 
+/**
+ * The host's Create a Pod: a form whose sticky Back / Next bar REPLACES the
+ * bottom nav rather than stacking on it (two bars would eat the screen).
+ */
+export const isHostCreatePodRoute = (pathname: string) => /^\/create-pod(\/|$)/.test(pathname);
+
 /** What the page region reserves for the bottom bar on this route. */
 export function bottomNavReserve(showBottomNav: boolean, pathname: string): string {
+  // The nav is hidden there, but the page still needs room under its own sticky bar.
+  if (isHostCreatePodRoute(pathname)) return BOTTOM_NAV_CONTENT_OFFSET;
   if (!showBottomNav) return '0px';
   return isFullHeightRoute(pathname) ? BOTTOM_NAV_HEIGHT : BOTTOM_NAV_CONTENT_OFFSET;
 }

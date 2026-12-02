@@ -108,8 +108,8 @@ function renderPage(mocks: MockedResponse[]) {
       <MemoryRouter initialEntries={['/pod-requests/req-1']}>
         <Routes>
           <Route path="/pod-requests/:id" element={<PodRequestDetailPage />} />
-          <Route path="/host/manage" element={<p>host studio</p>} />
-          <Route path="/venues/manage" element={<p>venue studio</p>} />
+          <Route path="/host/pods" element={<p>host studio</p>} />
+          <Route path="/venues/dashboard" element={<p>venue studio</p>} />
         </Routes>
       </MemoryRouter>
     </MockedProvider>,

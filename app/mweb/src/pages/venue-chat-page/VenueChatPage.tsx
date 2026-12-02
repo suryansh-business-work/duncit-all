@@ -41,7 +41,7 @@ export default function VenueChatPage() {
   });
 
   // Back lands where each side opened the thread from.
-  const goBack = () => navigate(venueSide ? '/venues/pods' : '/host/manage');
+  const goBack = () => navigate(venueSide ? '/venues/pods' : '/host/pods');
   const retry = () => {
     thread.retry().catch((retryError: unknown) => logs.mWeb.warn('venueChat', 'retry', { podId, error: retryError }));
   };

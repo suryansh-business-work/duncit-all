@@ -138,8 +138,9 @@ async function runGraphQL(tool: GraphQLTool, args: Record<string, unknown>, call
   return { data: value ?? null, warnings: (errors ?? []).map((error) => error.message) };
 }
 
-function contextFor(session: CallSession): ToolContext {
+function contextFor(session: CallSession, reason: string | null): ToolContext {
   return {
+    reason,
     user: session.caller.user,
     endpoint: session.endpoint,
     scopes: session.scopes,
@@ -218,7 +219,7 @@ async function execute(session: CallSession, trace: Trace, viaGateway: boolean):
   const ran =
     tool.source === 'graphql'
       ? await runGraphQL(tool, parsed.toolArgs, session.caller)
-      : { data: await tool.run(contextFor(session), parsed.toolArgs), warnings: [] };
+      : { data: await tool.run(contextFor(session, trace.reason), parsed.toolArgs), warnings: [] };
   // Pictures skip the text guards (they are not text); everything else is checked as before.
   const { data, media } = splitMedia(ran.data);
   const clean = stripInvisible(data);

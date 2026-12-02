@@ -53,8 +53,10 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'targets', label: 'Targets', portal: 'targets', categories: ['targets'] },
   { key: 'logs', label: 'Logs', portal: 'logs', categories: ['logs'] },
   // A SIMULATOR_USER opens the Tech console for the simulator alone, so the Tech connector asks for the Tech seat itself.
-  { key: 'tech', label: 'Tech', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['tech', 'logs', 'platform', 'uploads', 'simulator'] },
+  { key: 'tech', label: 'Tech', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['tech', 'logs', 'platform', 'uploads', 'simulator', 'openwa'] },
   { key: 'simulator', label: 'App Web Simulator', portal: 'tech', categories: ['simulator'] },
+  // The OpenWA gateway alone (Tech › OpenWA): every capability, the registry, coverage and diagnostics.
+  { key: 'openwa', label: 'OpenWA', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['openwa'] },
   // Every uploaded file (uploads.duncit.com), plus the upload settings, media
   // organizer and upload operations it moved from Admin and Tech (self-service.ts).
   { key: 'uploads', label: 'Uploads', portal: 'uploads', categories: ['uploads'] },

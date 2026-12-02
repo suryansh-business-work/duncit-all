@@ -301,6 +301,13 @@ describe('runToolCall — curated tools', () => {
     expect(context).toMatchObject({ user: PODS_STAFF, endpoint: 'pods', publicUrl: PUBLIC_URL, connection: { clientName: 'Claude' } });
   });
 
+  it('hands the tool the mcp_reason the AI gave, for its own audit log, and null when none was given', async () => {
+    probeRun.mockResolvedValue({ fine: true });
+    await runToolCall(session(), 'mcp_probe', { text: 'hi', [META_REASON]: 'Checking the probe for the user' });
+    await runToolCall(session(), 'mcp_probe', { text: 'hi' });
+    expect(probeRun.mock.calls.map(([context]) => context.reason)).toEqual(['Checking the probe for the user', null]);
+  });
+
   it('hands curated tools an execute() that runs as the person', async () => {
     execute.mockResolvedValue({ data: { ok: 1 } });
     probeRun.mockImplementation(async (context: { execute: (doc: unknown, vars: unknown) => Promise<unknown> }) => context.execute('DOC', { a: 1 }));

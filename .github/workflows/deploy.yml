@@ -2809,7 +2809,8 @@ jobs:
           # repo secret to enable it. AUTO_START_SESSIONS relaunches a linked
           # session after a redeploy (0.31 no longer does it by default), and
           # RESOLVE_LID_TO_PHONE turns group members' @lid ids into phone numbers
-          # so the Lead Generator can import them.
+          # so the Lead Generator can import them. SSRF_ALLOWED_HOSTS lets the
+          # gateway post its signed events to the `server` container (OPENWA_WEBHOOK_URL).
           cat > /tmp/open-wa.env <<EOF
           NODE_ENV=production
           PORT=2024
@@ -2821,6 +2822,7 @@ jobs:
           API_MASTER_KEY=${OPENWA_GATEWAY_MASTER_KEY}
           AUTO_START_SESSIONS=true
           RESOLVE_LID_TO_PHONE=true
+          SSRF_ALLOWED_HOSTS=server
           EOF
           # Latest mobile app version (from app.json) — the server upserts this
           # into the DB on boot so the mobile force-update gate knows the newest

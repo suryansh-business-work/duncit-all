@@ -22,6 +22,20 @@ interface Report {
 }
 
 const catalog = buildFixtureCatalog();
+
+/**
+ * The OpenWA tools are generated from the gateway's capability registry (one per capability Duncit runs, plus
+ * the registry's four), so their number moves with the registry; the rest of the counts below are fixed.
+ */
+const openwa = catalog.tools.filter((tool) => tool.category === 'openwa');
+const OPENWA = {
+  total: openwa.length,
+  read: openwa.filter((tool) => tool.risk === 'READ').length,
+  write: openwa.filter((tool) => tool.risk === 'WRITE').length,
+  destructive: openwa.filter((tool) => tool.risk === 'DESTRUCTIVE').length,
+  confirm: openwa.filter((tool) => tool.confirm).length,
+  outward: openwa.filter((tool) => tool.outward).length,
+};
 const audit = async (args: Record<string, unknown> = {}, options: Parameters<typeof toolContext>[0] = {}) =>
   (await auditToolsTool.run(toolContext({ user: PODS_STAFF, catalog, ...options }), args)) as Report;
 
@@ -34,20 +48,25 @@ describe('mcp_audit_tools — the catalog', () => {
     // + 4 pod money tools (read-only)
     // + tech_mobile_release_readiness + uploads_upload_file (a write that can fetch a link) are curated.
     // pods_page_state and simulator_screenshot, both reads, are two of them.
-    expect(report.total_tools).toBe(51);
-    expect(report.by_kind).toEqual({ CURATED: 38, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 35, WRITE: 13, DESTRUCTIVE: 3 });
+    // + the OpenWA tools (the registry's).
+    expect(OPENWA.total).toBeGreaterThan(100);
+    expect(report.total_tools).toBe(51 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 38 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 35 + OPENWA.read, WRITE: 13 + OPENWA.write, DESTRUCTIVE: 3 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
     // + add_qualified_leads, cancel_lead_search_job and move_crm_leads.
-    expect(report.needing_confirmation).toBe(6);
+    // + every OpenWA tool that changes WhatsApp.
+    expect(OPENWA.confirm).toBe(OPENWA.write + OPENWA.destructive);
+    expect(report.needing_confirmation).toBe(6 + OPENWA.confirm);
     // + discover_external_leads and retry_lead_search_job (Serper, Instagram),
     // + get_social_profile_intelligence and preview_lead_quality_recalculation (Instagram Business Discovery),
     // + the three social media tools (Meta's Graph API and CDN),
     // + uploads_upload_file (a public link or an app's file).
-    expect(report.reaching_outside_duncit).toBe(11);
+    // + the OpenWA tools that reach people on WhatsApp.
+    expect(report.reaching_outside_duncit).toBe(11 + OPENWA.outward);
   });
 
   it('reports every category, with its risk split and where it is served', async () => {
@@ -120,19 +139,21 @@ describe('mcp_audit_tools — scope "mine"', () => {
     expect(mine?.usable_tools).toBe(24);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 27 });
+    // The OpenWA tools need the Tech console.
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 27 + OPENWA.total });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 15 });
+    const openwaWrites = OPENWA.write + OPENWA.destructive;
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 15 + OPENWA.read });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 
   it('counts switched-off tools and categories, and writes switched off', async () => {
     const { mine } = await audit({}, { settings: settings({ disabled_tools: ['pods_pod'], disabled_categories: ['chat'], write_tools_enabled: false }) });
-    expect(mine?.hidden_tools).toMatchObject({ DISABLED: 2, WRITES_DISABLED: 16 });
+    expect(mine?.hidden_tools).toMatchObject({ DISABLED: 2, WRITES_DISABLED: 16 + OPENWA.write + OPENWA.destructive });
   });
 
   it('lists the person’s own connectors with what each would list', async () => {

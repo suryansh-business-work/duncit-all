@@ -23,6 +23,8 @@ services:
       OTEL_SERVICE_NAME: duncit-server-staging
       # Reach the staging WhatsApp gateway over the staging compose network.
       OPENWA_INTERNAL_URL: http://open-wa:2024
+      # Where the staging gateway posts its events (signed): this server on the staging network.
+      OPENWA_WEBHOOK_URL: http://server:2001/openwa/webhook
       # The staging CRM email verifier, over the staging compose network.
       REACHER_INTERNAL_URL: http://reacher:8080
       # Staging's own Intel vector index (the `qdrant` service below), internal only.

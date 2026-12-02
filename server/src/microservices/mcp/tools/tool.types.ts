@@ -115,6 +115,8 @@ export interface ToolContext {
   connection: { id: string; clientName: string };
   /** https://mcp.duncit.com — connector URLs are built from it. */
   publicUrl: string;
+  /** The mcp_reason the AI gave for this call (null for a read), for a tool that keeps its own audit log. */
+  reason?: string | null;
   /** One GraphQL operation as the signed-in person. */
   execute(document: DocumentNode, variables?: Record<string, unknown>): Promise<OperationResult>;
   /** Another tool, through the full pipeline (the gateway's mcp_call_tool). */

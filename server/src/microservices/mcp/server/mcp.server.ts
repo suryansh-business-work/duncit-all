@@ -24,6 +24,7 @@ import { WEBSITE_EXPERIENCE_RULE } from './website-experience-rules';
 import { WORKFLOWS_RULE } from './workflow-rules';
 import { findPrompt, MCP_PROMPTS } from './prompts';
 import { SIMULATOR_RULE } from './simulator-rules';
+import { OPENWA_ENDPOINTS, OPENWA_RULE } from './openwa-rules';
 
 /**
  * One MCP server per HTTP request, built by the official SDK's
@@ -168,6 +169,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: LEAD_RESEARCH_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: MOVE_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: WHATSAPP_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
+  { rule: OPENWA_RULE, endpoints: OPENWA_ENDPOINTS },
   { rule: REEL_ENGINE_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: REEL_EXPORT_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: VIDEO_GEN_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },

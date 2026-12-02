@@ -5,6 +5,7 @@ import type { ArgLimits } from '../catalog/limits';
 import { withMetaParams } from '../catalog/meta-params';
 import type { ToolRisk } from '../catalog/risk';
 import { ToolInputError } from '../execute/validate';
+import { issuesText } from '@utils/zod-issues';
 import type { CuratedTool, ToolAnnotationOverrides, ToolContext } from './tool.types';
 
 /**
@@ -39,11 +40,7 @@ export function jsonSchemaOf(schema: z.ZodObject): JsonSchema {
   return json;
 }
 
-export function issuesText(error: z.ZodError): string {
-  return error.issues
-    .map((issue) => (issue.path.length ? `${issue.path.join('.')}: ${issue.message}` : issue.message))
-    .join('; ');
-}
+export { issuesText };
 
 export function defineTool<S extends z.ZodObject>(spec: ToolSpec<S>): CuratedTool {
   const risk = spec.risk ?? 'READ';

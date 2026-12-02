@@ -81,6 +81,14 @@ jobs:
       - name: Server WhatsApp registry matches the package
         run: node scripts/generate-wa-events.mjs --check
 
+      # Every operation of the vendored OpenWA gateway (its openapi.json) is in the
+      # server's capability registry with a decision: an openwa_* tool, an older
+      # crm_wa_* tool, or excluded with a reason. A gateway upgrade that adds an
+      # operation fails here until someone assesses it. Fix:
+      # `node scripts/openwa-capabilities.mjs --write`, then set its status.
+      - name: OpenWA capability registry matches the gateway
+        run: node scripts/openwa-capabilities.mjs
+
       # The other direction: the Targets console previews the Growth Calculator
       # with a GENERATED copy of the server's formulas. A stale copy would show
       # a planner figures the saved record does not hold.

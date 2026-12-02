@@ -58,6 +58,12 @@ export const MCP_CATEGORIES = [
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
   { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
   {
+    key: 'openwa',
+    label: 'OpenWA (WhatsApp gateway)',
+    description:
+      'Every capability of the OpenWA WhatsApp gateway Duncit runs, one tool each: sessions, chats and full message history (groups and communities too), every message type and action, reactions, receipts, polls, groups, contacts and privacy ids, channels, status, labels, catalog, calls, media, webhooks and events, statistics and health. Answers carry evidence (verified, source, scope, completeness). Plus the capability registry, coverage, gaps, diagnostics, audit log and settings.',
+  },
+  {
     key: 'simulator',
     label: 'App Web Simulator',
     description:
@@ -420,6 +426,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   simulatorVaultTypeDefs: null,
   // Tech > Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
   runtimeHealthTypeDefs: 'tech',
+  // Tech › OpenWA. openwaRead/openwaWrite are served by the per-capability openwa_* tools (denylist.ts).
+  openwaTypeDefs: 'openwa',
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',

@@ -82,6 +82,8 @@ import { startAutomationScheduler } from '@modules/ai/automation/automation.sche
 import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach.runner';
 import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
 import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
+import { startOpenWaSchedulers } from '@modules/platform/openwa/openwa.schedulers';
+import { buildOpenWaRouter } from '@modules/platform/openwa/openwa.webhook.router';
 import { startClubWaDispatcher } from '@modules/clubs/clubWhatsapp/clubWa.scheduler';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
 import { buildVideoGenRouter } from '@modules/ai/videoGen/watch.router';
@@ -822,6 +824,8 @@ async function bootstrap() {
   // CRM WhatsApp: send running bulk messages one at a time within their limits,
   // watch the linked number and read its new messages every minute.
   startWaLeadSchedulers();
+  // OpenWA: keep Duncit’s webhook on every linked account; drop events and audit past retention.
+  startOpenWaSchedulers();
   startClubWaDispatcher();
 
   // Social Accounts (Marketing): re-read each connected Page, channel and
@@ -1151,6 +1155,9 @@ async function bootstrap() {
 
   // AI portal automation: where AiSensy posts each incoming WhatsApp message.
   app.use('/automation', buildAutomationRouter());
+
+  // OpenWA gateway events (signed with the server's secret). See openwa.webhook.router.ts.
+  app.use('/openwa', buildOpenWaRouter());
 
   // Marketing portal Reel Studio: Drive footage streamed to the player. No
   // session — the signed token in the path is the credential. See reel.router.ts.

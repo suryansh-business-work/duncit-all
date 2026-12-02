@@ -97,7 +97,30 @@ export interface GatewayMediaInput {
   caption?: string;
 }
 
+/** One call the OpenWA capability runner makes: a registry path with its values already filled in. */
+export interface GatewayCall {
+  method: Method;
+  /** Under `/api`, e.g. `/sessions/abc/chats`; built from a registry template, never from free text. */
+  path: string;
+  query?: Readonly<Record<string, string | number | boolean>>;
+  body?: unknown;
+}
+
+/** What the gateway answered, refusals included: the runner turns the status into an evidence code. */
+export interface GatewayAnswer {
+  status: number;
+  contentType: string;
+  /** Parsed JSON, the text of a text answer, or null for an empty or binary one. */
+  data: unknown;
+  /** Bytes of a binary answer (a file); 0 for JSON and text. */
+  byteLength: number;
+  /** The gateway's own words when it refused. */
+  error: string | null;
+}
+
 export interface WaClient {
+  /** Any registry capability; answers refusals instead of throwing them (network failures still throw). */
+  call(request: GatewayCall): Promise<GatewayAnswer>;
   createApiKey(name: string, role?: string): Promise<GatewayCreatedKey | null>;
   validateKey(): Promise<unknown>;
   listSessions(): Promise<unknown>;
@@ -146,7 +169,7 @@ export interface GatewayInvite {
   inviteLink?: string;
 }
 
-type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 /** The gateway pages group/contact lists at 1000 rows; keep reading until a short page. */
 const LIST_PAGE_SIZE = 1000;
@@ -269,6 +292,26 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
 
   const chat = (chatId: string): string => encodeURIComponent(chatId);
 
+  /** A registry call, its refusal answered rather than thrown, its body read by what it is. */
+  async function call(request: GatewayCall): Promise<GatewayAnswer> {
+    if (!effective || keys.length === 0) {
+      throw new Error('The WhatsApp gateway is not set up on this server. Ask the Tech team to check OpenWA.');
+    }
+    const search = new URLSearchParams(Object.entries(request.query ?? {}).map(([name, value]) => [name, String(value)])).toString();
+    const path = search ? `${request.path}?${search}` : request.path;
+    const res = await sendThrottled(request.method, path, request.body, MAX_THROTTLE_RETRIES);
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      return { status: res.status, contentType, data: null, byteLength: 0, error: parseGatewayError(text) || null };
+    }
+    if (res.status === 204) return { status: 204, contentType, data: null, byteLength: 0, error: null };
+    if (contentType.includes('json')) return { status: res.status, contentType, data: await res.json().catch(() => null), byteLength: 0, error: null };
+    if (contentType.startsWith('text/')) return { status: res.status, contentType, data: await res.text(), byteLength: 0, error: null };
+    const bytes = await res.arrayBuffer();
+    return { status: res.status, contentType, data: null, byteLength: bytes.byteLength, error: null };
+  }
+
   async function listAll(path: string): Promise<unknown[]> {
     const rows: unknown[] = [];
     for (let page = 0; page < LIST_MAX_PAGES; page += 1) {
@@ -283,6 +326,7 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
   }
 
   return {
+    call,
     createApiKey: (name, role = 'admin') => req<GatewayCreatedKey>('POST', '/auth/api-keys', { name, role }),
     validateKey: () => req('POST', '/auth/validate'),
     listSessions: () => req('GET', '/sessions'),

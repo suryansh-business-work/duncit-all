@@ -1,0 +1,5529 @@
+{
+  "assessed_version": "0.33.0",
+  "capabilities": [
+    {
+      "op": "AuditController_findAll",
+      "method": "GET",
+      "path": "/audit",
+      "area": "audit",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_audit_find_all",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List audit logs with optional filters",
+      "input": {
+        "path": [],
+        "query": {
+          "type": "object",
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "description": "undefined"
+            },
+            "apiKeyId": {
+              "type": "string",
+              "description": "undefined"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "undefined"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "undefined"
+            },
+            "severity": {
+              "enum": [
+                "info",
+                "warn",
+                "error"
+              ],
+              "type": "string",
+              "description": "`error` is reserved: nothing writes it, so that filter returns no rows."
+            },
+            "action": {
+              "enum": [
+                "api_key_created",
+                "api_key_updated",
+                "api_key_used",
+                "api_key_revoked",
+                "api_key_deleted",
+                "api_key_auth_failed",
+                "browser_session_created",
+                "browser_session_ended",
+                "rate_limit_exceeded",
+                "queue_board_mutated",
+                "session_created",
+                "session_started",
+                "session_stopped",
+                "session_force_killed",
+                "session_logged_out",
+                "session_deleted",
+                "session_config_updated",
+                "session_qr_generated",
+                "session_connected",
+                "session_disconnected",
+                "session_restricted",
+                "session_restriction_lifted",
+                "session_rebind_rejected",
+                "phone_second_lid_reported",
+                "message_sent",
+                "message_failed",
+                "send_pacing_blocked",
+                "send_breaker_tripped",
+                "webhook_created",
+                "webhook_updated",
+                "webhook_deleted",
+                "webhook_triggered",
+                "webhook_failed",
+                "webhook_deliveries_redriven",
+                "integration_instance_created",
+                "integration_instance_updated",
+                "integration_instance_secret_regenerated",
+                "integration_instance_deleted",
+                "integration_instance_redriven",
+                "plugin_installed",
+                "plugin_updated",
+                "plugin_uninstalled",
+                "plugin_enabled",
+                "plugin_disabled",
+                "plugin_config_updated",
+                "plugin_sessions_updated",
+                "infra_config_saved",
+                "infra_restart_requested",
+                "infra_data_exported",
+                "infra_data_imported",
+                "infra_storage_exported",
+                "infra_storage_imported"
+              ],
+              "type": "string",
+              "description": "undefined"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "AuthController_create",
+      "method": "POST",
+      "path": "/auth/api-keys",
+      "area": "auth",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Mints a gateway API key; the server keeps its own key sealed."
+    },
+    {
+      "op": "AuthController_delete",
+      "method": "DELETE",
+      "path": "/auth/api-keys/{id}",
+      "area": "auth",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Deletes a gateway API key."
+    },
+    {
+      "op": "AuthController_findAll",
+      "method": "GET",
+      "path": "/auth/api-keys",
+      "area": "auth",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Lists gateway API keys."
+    },
+    {
+      "op": "AuthController_findOne",
+      "method": "GET",
+      "path": "/auth/api-keys/{id}",
+      "area": "auth",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Reads a gateway API key."
+    },
+    {
+      "op": "AuthController_revoke",
+      "method": "POST",
+      "path": "/auth/api-keys/{id}/revoke",
+      "area": "auth",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Revokes a gateway API key."
+    },
+    {
+      "op": "AuthController_update",
+      "method": "PUT",
+      "path": "/auth/api-keys/{id}",
+      "area": "auth",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Changes a gateway API key."
+    },
+    {
+      "op": "AuthValidateController_validate",
+      "method": "POST",
+      "path": "/auth/validate",
+      "area": "auth",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "The server checks its own key with it."
+    },
+    {
+      "op": "BrowserSessionController_createSession",
+      "method": "POST",
+      "path": "/auth/session",
+      "area": "auth",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Opens a gateway dashboard login."
+    },
+    {
+      "op": "BrowserSessionController_deleteSession",
+      "method": "DELETE",
+      "path": "/auth/session",
+      "area": "auth",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Ends a gateway dashboard login."
+    },
+    {
+      "op": "BrowserSessionController_getSession",
+      "method": "GET",
+      "path": "/auth/session",
+      "area": "auth",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Reads a gateway dashboard login."
+    },
+    {
+      "op": "AutomationRuleController_create",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/automation-rules",
+      "area": "automation",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "DUNCIT_SAFETY",
+      "note": "Gateway auto-replies skip Duncit consent, opt-out and sending limits."
+    },
+    {
+      "op": "AutomationRuleController_findAll",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/automation-rules",
+      "area": "automation",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_automation_rule_find_all",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List the session’s autoreply rules",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "AutomationRuleController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/automation-rules/{ruleId}",
+      "area": "automation",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_automation_rule_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get one autoreply rule",
+      "input": {
+        "path": [
+          "sessionId",
+          "ruleId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "AutomationRuleController_remove",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/automation-rules/{ruleId}",
+      "area": "automation",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "DUNCIT_SAFETY",
+      "note": "Gateway auto-replies are not managed from Duncit."
+    },
+    {
+      "op": "AutomationRuleController_update",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/automation-rules/{ruleId}",
+      "area": "automation",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "DUNCIT_SAFETY",
+      "note": "Gateway auto-replies skip Duncit consent, opt-out and sending limits."
+    },
+    {
+      "op": "CallController_createLink",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/calls/link",
+      "area": "calls",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_call_create_link",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Generate a shareable WhatsApp call link",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Which kind of call the link opens. WhatsApp's own URL path for `audio` is `/voice/`.",
+              "enum": [
+                "audio",
+                "video"
+              ]
+            },
+            "startTime": {
+              "type": "integer",
+              "description": "Absolute epoch-MILLISECONDS timestamp the call is scheduled to start at. Required: whatsapp-web.js generates an event-linked call and has no notion of \"no start time\", so a link for right now is `Date.now()` rather than an omitted field.",
+              "minimum": 1,
+              "maximum": 8640000000000000
+            }
+          },
+          "required": [
+            "type",
+            "startTime"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "CallController_reject",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/calls/{callId}/reject",
+      "area": "calls",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_call_reject",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Reject a ringing incoming call",
+      "input": {
+        "path": [
+          "sessionId",
+          "callId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "CatalogController_getCatalog",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/catalog",
+      "area": "catalog",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_catalog_get_catalog",
+      "engines": "baileys",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get business catalog info (Baileys engine only)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "CatalogController_getProduct",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/catalog/products/{productId}",
+      "area": "catalog",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_catalog_get_product",
+      "engines": "baileys",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get a specific product (Baileys engine only)",
+      "input": {
+        "path": [
+          "sessionId",
+          "productId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "CatalogController_getProducts",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/catalog/products",
+      "area": "catalog",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_catalog_get_products",
+      "engines": "baileys",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List catalog products (Baileys engine only)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "minimum": 1,
+              "type": "integer",
+              "description": "Result page (1-based)."
+            },
+            "limit": {
+              "minimum": 1,
+              "type": "integer",
+              "description": "Page size."
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "CatalogController_sendProduct",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-product",
+      "area": "catalog",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_catalog_send_product",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a product message (Baileys engine only)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat to send the product card to (@c.us or @g.us)."
+            },
+            "productId": {
+              "type": "string",
+              "description": "Catalog product id to send.",
+              "maxLength": 255
+            },
+            "body": {
+              "type": "string",
+              "description": "Optional body text accompanying the product card.",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "chatId",
+            "productId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ChannelController_create",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/channels",
+      "area": "channels",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_create",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Create a channel",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Channel name",
+              "maxLength": 100
+            },
+            "description": {
+              "type": "string",
+              "description": "Channel description",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ChannelController_demoteAdmin",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/channels/{channelId}/admins/demote",
+      "area": "channels",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_demote_admin",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Demote a channel admin back to a subscriber",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "string",
+              "description": "WhatsApp ID of the admin to demote back to a subscriber — a phone number, `<phone>@c.us` or `<lid>@lid`; a bare number is qualified for you. Anything that does not name an individual is rejected with 400 rather than handed to WhatsApp."
+            }
+          },
+          "required": [
+            "userId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ChannelController_findAll",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/channels",
+      "area": "channels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_find_all",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get all subscribed channels/newsletters",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ChannelController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/channels/{channelId}",
+      "area": "channels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get a specific channel by ID",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ChannelController_getMessages",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/channels/{channelId}/messages",
+      "area": "channels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_get_messages",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get messages from a channel",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max messages to return (default 50, max 100)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ChannelController_mute",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/channels/{channelId}/mute",
+      "area": "channels",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_mute",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Mute or unmute a channel",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "mute": {
+              "type": "boolean",
+              "description": "True to mute the channel, false to unmute it. Subscription is unaffected either way."
+            }
+          },
+          "required": [
+            "mute"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ChannelController_remove",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/channels/{channelId}/delete",
+      "area": "channels",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_remove",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Delete a channel this account owns",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ChannelController_subscribe",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/channels/subscribe",
+      "area": "channels",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_subscribe",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Subscribe to a channel using invite code",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "inviteCode": {
+              "type": "string",
+              "description": "Channel invite code (from channel link)"
+            }
+          },
+          "required": [
+            "inviteCode"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ChannelController_transferOwnership",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/channels/{channelId}/owner/transfer",
+      "area": "channels",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": "IRREVERSIBLE",
+      "note": "Hands the business channel to someone else for good."
+    },
+    {
+      "op": "ChannelController_unsubscribe",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/channels/{channelId}",
+      "area": "channels",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_unsubscribe",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Unsubscribe from a channel",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_blockContact",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/contacts/{contactId}/block",
+      "area": "contacts",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_block_contact",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Block a contact",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_checkNumber",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/check/{number}",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_check_number",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Check if a phone number exists on WhatsApp",
+      "input": {
+        "path": [
+          "sessionId",
+          "number"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_deleteContact",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/contacts/{contactId}",
+      "area": "contacts",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_delete_contact",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Remove a contact from the account's addressbook",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_findAll",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_find_all",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get all contacts for a session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max contacts to return (1-1000, default 1000)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Number of contacts to skip (for paging)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/{contactId}",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get a specific contact by ID",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_getBlockedContacts",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/blocked",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_get_blocked_contacts",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List the contacts this account has blocked",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_getContactLid",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/{number}/lid",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_get_contact_lid",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Look up the LID of a phone number",
+      "input": {
+        "path": [
+          "sessionId",
+          "number"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_getProfilePicture",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/{contactId}/profile-picture",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_get_profile_picture",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get profile picture URL for a contact",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_getProfilePictures",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/profile-pictures",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_get_profile_pictures",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Batch-resolve profile picture URLs for up to 50 contacts",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "ids": {
+              "type": "string",
+              "description": "Comma-separated contact ids (max 50 used)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_resolvePhone",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/contacts/{contactId}/phone",
+      "area": "contacts",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_resolve_phone",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Resolve a contact id (e.g. an @lid) to a phone number — best-effort",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_unblockContact",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/contacts/{contactId}/block",
+      "area": "contacts",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_unblock_contact",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Unblock a contact",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ContactController_upsertContact",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/contacts/{contactId}",
+      "area": "contacts",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_contact_upsert_contact",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Save a contact to the account's addressbook, or edit an existing entry",
+      "input": {
+        "path": [
+          "sessionId",
+          "contactId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "firstName": {
+              "type": "string",
+              "description": "The contact's first name.",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "lastName": {
+              "type": "string",
+              "description": "The contact's last name. Omit for a single-name contact — WhatsApp allows those.",
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "firstName"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "GroupController_addParticipants",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/participants",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_add_group_members",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_approveMembershipRequests",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/membership-requests/approve",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_approve_membership_requests",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Approve pending join requests",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "participants": {
+              "description": "Requester WhatsApp IDs (e.g. 628123456789@c.us). Omit to act on every pending request.",
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "GroupController_create",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_create_group",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_deletePicture",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/groups/{groupId}/picture",
+      "area": "groups",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_delete_picture",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Remove the group's picture",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_demoteParticipants",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/participants/demote",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_demote_group_admins",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups/{groupId}",
+      "area": "groups",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get detailed group info",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_getInviteCode",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups/{groupId}/invite-code",
+      "area": "groups",
+      "access": "READ",
+      "status": "EXISTING",
+      "tool": "crm_wa_group_invite_link",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_getMembershipRequests",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups/{groupId}/membership-requests",
+      "area": "groups",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_get_membership_requests",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List pending join requests for a group",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_getPicture",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups/{groupId}/picture",
+      "area": "groups",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_get_picture",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get the group's picture URL",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_getSettings",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups/{groupId}/settings",
+      "area": "groups",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_get_settings",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get group settings (announce / locked / ephemeral timer / member-add mode)",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_join",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/join",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_join",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Join a group via invite code",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "inviteCode": {
+              "type": "string",
+              "description": "Group invite code (the token from a https://chat.whatsapp.com/<code> link)",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "inviteCode"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "GroupController_joinInfo",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups/join-info",
+      "area": "groups",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_join_info",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Preview a group from its invite code, without joining",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Group invite code (the part after the invite link)"
+            }
+          },
+          "required": [
+            "code"
+          ]
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_leave",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/leave",
+      "area": "groups",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_leave",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Leave a group",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "GroupController_promoteParticipants",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/participants/promote",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_promote_group_admins",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_rejectMembershipRequests",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/membership-requests/reject",
+      "area": "groups",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_reject_membership_requests",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Reject pending join requests",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "participants": {
+              "description": "Requester WhatsApp IDs (e.g. 628123456789@c.us). Omit to act on every pending request.",
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "GroupController_removeParticipants",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/groups/{groupId}/participants",
+      "area": "groups",
+      "access": "DESTRUCTIVE",
+      "status": "EXISTING",
+      "tool": "crm_wa_remove_group_members",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_revokeInviteCode",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/groups/{groupId}/invite-code/revoke",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_reset_group_invite_link",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_setDescription",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/groups/{groupId}/description",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_set_group_description",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_setMemberLabel",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/groups/{groupId}/member-label",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_set_member_label",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Set this account's member label in a group",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "This account's label in the group, shown beside its name (may be empty to clear it). Counted in UTF-16 code units, so an emoji outside the Basic Multilingual Plane takes two of the 30.",
+              "maxLength": 30
+            }
+          },
+          "required": [
+            "label"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "GroupController_setPicture",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/groups/{groupId}/picture",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_set_group_picture",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_setSubject",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/groups/{groupId}/subject",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_rename_group",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "CRM › WhatsApp groups."
+    },
+    {
+      "op": "GroupController_updateSettings",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/groups/{groupId}/settings",
+      "area": "groups",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_group_update_settings",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Update group settings (announce / locked / ephemeral timer / member-add mode)",
+      "input": {
+        "path": [
+          "sessionId",
+          "groupId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "announce": {
+              "type": "boolean",
+              "description": "Only admins can send messages (announce group)"
+            },
+            "locked": {
+              "type": "boolean",
+              "description": "Only admins can edit group info (locked group)"
+            },
+            "ephemeralSeconds": {
+              "type": "integer",
+              "description": "Disappearing-messages timer in seconds; 0 disables. Known values: 86400 (24h), 604800 (7d), 7776000 (90d)",
+              "minimum": 0
+            },
+            "memberAddMode": {
+              "type": "string",
+              "description": "Who may add participants: 'all' (any member) or 'admins' (admins only)",
+              "enum": [
+                "all",
+                "admins"
+              ]
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "HealthController_check",
+      "method": "GET",
+      "path": "/health",
+      "area": "health",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_health_check",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Basic health check",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "HealthController_liveness",
+      "method": "GET",
+      "path": "/health/live",
+      "area": "health",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_health_liveness",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Liveness probe for Kubernetes",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "HealthController_readiness",
+      "method": "GET",
+      "path": "/health/ready",
+      "area": "health",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_health_readiness",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Readiness probe — verifies the auth/audit + data databases respond",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraConfigController_getConfig",
+      "method": "GET",
+      "path": "/infra/config",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Returns database, Redis and storage configuration."
+    },
+    {
+      "op": "InfraConfigController_requestRestart",
+      "method": "POST",
+      "path": "/infra/restart",
+      "area": "infrastructure",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Restarts the gateway; done through the deploy pipeline."
+    },
+    {
+      "op": "InfraConfigController_saveConfig",
+      "method": "PUT",
+      "path": "/infra/config",
+      "area": "infrastructure",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Rewrites gateway infrastructure configuration."
+    },
+    {
+      "op": "InfraDataController_exportData",
+      "method": "GET",
+      "path": "/infra/export-data",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Exports the whole gateway database."
+    },
+    {
+      "op": "InfraDataController_importData",
+      "method": "POST",
+      "path": "/infra/import-data",
+      "area": "infrastructure",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Overwrites the gateway database."
+    },
+    {
+      "op": "InfraStatusController_getCurrentEngine",
+      "method": "GET",
+      "path": "/infra/engines/current",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_infra_status_get_current_engine",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get current active engine",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraStatusController_getEngines",
+      "method": "GET",
+      "path": "/infra/engines",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_infra_status_get_engines",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get available WhatsApp engines",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraStatusController_getStatus",
+      "method": "GET",
+      "path": "/infra/status",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_infra_status_get_status",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get infrastructure status",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraStatusController_getUpdateCheck",
+      "method": "GET",
+      "path": "/infra/update-check",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_infra_status_get_update_check",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Compare the running version with the latest OpenWA release",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraStatusController_healthCheck",
+      "method": "GET",
+      "path": "/infra/health",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_infra_status_health_check",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Health check endpoint",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraStorageController_exportStorage",
+      "method": "GET",
+      "path": "/infra/storage/export",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Exports every stored file and session."
+    },
+    {
+      "op": "InfraStorageController_getStorageFileCount",
+      "method": "GET",
+      "path": "/infra/storage/files/count",
+      "area": "infrastructure",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_infra_storage_get_storage_file_count",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get file count in current storage",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "InfraStorageController_importStorage",
+      "method": "POST",
+      "path": "/infra/storage/import",
+      "area": "infrastructure",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Overwrites stored files and sessions."
+    },
+    {
+      "op": "IngressController_receive_delete",
+      "method": "DELETE",
+      "path": "/ingress/{pluginId}/{instanceId}/{path}",
+      "area": "integration",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "Inbound endpoint third parties call; not a caller API."
+    },
+    {
+      "op": "IngressController_receive_get",
+      "method": "GET",
+      "path": "/ingress/{pluginId}/{instanceId}/{path}",
+      "area": "integration",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "Inbound endpoint third parties call; not a caller API."
+    },
+    {
+      "op": "IngressController_receive_patch",
+      "method": "PATCH",
+      "path": "/ingress/{pluginId}/{instanceId}/{path}",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "Inbound endpoint third parties call; not a caller API."
+    },
+    {
+      "op": "IngressController_receive_post",
+      "method": "POST",
+      "path": "/ingress/{pluginId}/{instanceId}/{path}",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "Inbound endpoint third parties call; not a caller API."
+    },
+    {
+      "op": "IngressController_receive_put",
+      "method": "PUT",
+      "path": "/ingress/{pluginId}/{instanceId}/{path}",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "Inbound endpoint third parties call; not a caller API."
+    },
+    {
+      "op": "IntegrationInstanceController_create",
+      "method": "POST",
+      "path": "/integration/plugins/{pluginId}/instances",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Creates an integration with its own secret."
+    },
+    {
+      "op": "IntegrationInstanceController_getOne",
+      "method": "GET",
+      "path": "/integration/plugins/{pluginId}/instances/{instanceId}",
+      "area": "integration",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_integration_instance_get_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "",
+      "input": {
+        "path": [
+          "pluginId",
+          "instanceId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "IntegrationInstanceController_list",
+      "method": "GET",
+      "path": "/integration/plugins/{pluginId}/instances",
+      "area": "integration",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_integration_instance_list",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "",
+      "input": {
+        "path": [
+          "pluginId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "IntegrationInstanceController_patch",
+      "method": "PATCH",
+      "path": "/integration/plugins/{pluginId}/instances/{instanceId}",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Changes an integration and its credentials."
+    },
+    {
+      "op": "IntegrationInstanceController_regenerate",
+      "method": "POST",
+      "path": "/integration/plugins/{pluginId}/instances/{instanceId}/regenerate-secret",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Returns a new integration secret."
+    },
+    {
+      "op": "IntegrationInstanceController_remove",
+      "method": "DELETE",
+      "path": "/integration/plugins/{pluginId}/instances/{instanceId}",
+      "area": "integration",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Deletes an integration."
+    },
+    {
+      "op": "RedriveController_redriveInstance",
+      "method": "POST",
+      "path": "/integration/instances/{pluginId}/{instanceId}/redrive",
+      "area": "integration",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Replays third-party integration traffic."
+    },
+    {
+      "op": "LabelController_addLabelToChat",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/labels/chat/{chatId}",
+      "area": "labels",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_add_label_to_chat",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Add a label to a chat",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "labelId": {
+              "type": "string",
+              "description": "Label ID to add"
+            }
+          },
+          "required": [
+            "labelId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "LabelController_deleteLabel",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/labels/{labelId}",
+      "area": "labels",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_delete_label",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Delete a label",
+      "input": {
+        "path": [
+          "sessionId",
+          "labelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "LabelController_findAll",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/labels",
+      "area": "labels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_find_all",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get all labels (WhatsApp Business only)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "LabelController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/labels/{labelId}",
+      "area": "labels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_find_one",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get a specific label by ID",
+      "input": {
+        "path": [
+          "sessionId",
+          "labelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "LabelController_getChatLabels",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/labels/chat/{chatId}",
+      "area": "labels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_get_chat_labels",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get labels for a specific chat",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "LabelController_getChatsByLabel",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/labels/{labelId}/chats",
+      "area": "labels",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_get_chats_by_label",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get every chat carrying a label",
+      "input": {
+        "path": [
+          "sessionId",
+          "labelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "LabelController_removeLabelFromChat",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/labels/chat/{chatId}/{labelId}",
+      "area": "labels",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_remove_label_from_chat",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Remove a label from a chat",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId",
+          "labelId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "LabelController_upsertLabel",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/labels/{labelId}",
+      "area": "labels",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_label_upsert_label",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Create or update a label",
+      "input": {
+        "path": [
+          "sessionId",
+          "labelId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Label name. The write replaces the whole label, so an omitted name is not preserved.",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "color": {
+              "type": "integer",
+              "description": "WhatsApp's colour INDEX (0-19), not a hex value — the read path's `hexColor` cannot be translated back, because neither engine exposes the mapping. An omitted colour is not preserved.",
+              "minimum": 0,
+              "maximum": 19
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MediaController_conversionStatus",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/media/convert",
+      "area": "media",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_media_conversion_status",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Whether server-side media conversion is available",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MediaController_convertVideo",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/media/convert/video",
+      "area": "media",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_media_convert_video",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Convert video into a WhatsApp-compatible MP4",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public http(s) URL of the media to convert (server-fetched, SSRF-guarded)."
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64-encoded media to convert. Takes precedence when both are supplied."
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MediaController_convertVoice",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/media/convert/voice",
+      "area": "media",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_media_convert_voice",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Convert audio into a WhatsApp voice note (Ogg/Opus)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public http(s) URL of the media to convert (server-fetched, SSRF-guarded)."
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64-encoded media to convert. Takes precedence when both are supplied."
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_cancelBatch",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/batch/{batchId}/cancel",
+      "area": "messages",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_cancel_batch",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Cancel a running batch",
+      "input": {
+        "path": [
+          "sessionId",
+          "batchId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_clickButton",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/click-button",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_click_button",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Click a button on a WhatsApp Business prompt (Baileys only)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string",
+              "description": "WhatsApp id of the business prompt message that offered the buttons."
+            },
+            "buttonId": {
+              "type": "string",
+              "description": "Stable id of the choice to tap (inbound `buttons[].id`). URL/call CTA buttons cannot be clicked this way.",
+              "maxLength": 256
+            },
+            "text": {
+              "type": "string",
+              "description": "Visible label of the choice. When omitted, resolved from the stored prompt; falls back to buttonId.",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId",
+            "buttonId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_deleteMessage",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/delete",
+      "area": "messages",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_delete_message",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Delete a message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            },
+            "forEveryone": {
+              "type": "boolean",
+              "description": "Delete for everyone (default true)"
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_edit",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/edit",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_edit",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Edit the text of a message sent by this account",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string",
+              "description": "New text body for the message",
+              "maxLength": 4096
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId",
+            "body"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_forward",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/forward",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_forward",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Forward a message to another chat",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "fromChatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "toChatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fromChatId",
+            "toChatId",
+            "messageId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_getBatchStatus",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/messages/batch/{batchId}",
+      "area": "messages",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_get_batch_status",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get batch processing status",
+      "input": {
+        "path": [
+          "sessionId",
+          "batchId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_getChatHistory",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/messages/{chatId}/history",
+      "area": "messages",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_chat_history",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": true,
+      "reason": null,
+      "note": "Live history of any chat (person, group, LID, channel) with evidence: openwa_chat_history.",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max messages to return (default 50)"
+            },
+            "includeMedia": {
+              "type": "boolean",
+              "description": "When true, downloads media (base64) for messages that have it. Slower; default false."
+            },
+            "deep": {
+              "type": "boolean",
+              "description": "When true, raises the limit ceiling from 100 to 2000 for reaching further back in history (whatsapp-web.js only; loads earlier messages on demand). Forces metadata-only (includeMedia is ignored). Large/slow requests may increase WhatsApp ra"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_getChatMedia",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/messages/{chatId}/{messageId}/media",
+      "area": "messages",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_get_chat_media",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Download a message’s stored media",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId",
+          "messageId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_getMessages",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/messages",
+      "area": "messages",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_get_messages",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get message history for a session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "Filter by chat ID. Required for an API key restricted to selected chats."
+            },
+            "from": {
+              "type": "string",
+              "description": "Filter by sender. A phone also matches group messages via the author field and any lid that resolves to it."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max messages to return (default 50)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Offset for pagination"
+            },
+            "after": {
+              "type": "string",
+              "description": "Keyset cursor: the id of the last message of the previous page. Anchors the window to a row rather than a count, so a message arriving mid-walk cannot shift it. Takes precedence over offset."
+            },
+            "inlineMedia": {
+              "type": "boolean",
+              "description": "Set false to omit inline media payloads, leaving each row's { omitted, sizeBytes } marker and the media endpoint. The inline-media budget is per response, so a paged walk pulls it afresh on every page; default true."
+            },
+            "since": {
+              "type": "number",
+              "description": "Inclusive message-time lower bound, Unix epoch milliseconds (not ingestion time)."
+            },
+            "until": {
+              "type": "number",
+              "description": "Exclusive message-time upper bound, Unix epoch milliseconds."
+            },
+            "direction": {
+              "enum": [
+                "incoming",
+                "outgoing"
+              ],
+              "type": "string",
+              "description": "undefined"
+            },
+            "orderBy": {
+              "enum": [
+                "createdAt",
+                "timestamp"
+              ],
+              "type": "string",
+              "description": "Newest first. Default createdAt preserves existing ordering; timestamp uses message time and excludes rows without a known timestamp."
+            },
+            "type": {
+              "type": "string",
+              "description": "Exact stored message type token, e.g. text, image, voice."
+            },
+            "messageId": {
+              "type": "string",
+              "description": "Exact WhatsApp message reference; remains scoped to the session and chat."
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_getReactions",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/messages/{chatId}/{messageId}/reactions",
+      "area": "messages",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_get_reactions",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get reactions for a specific message",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId",
+          "messageId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_getReceipts",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/messages/{chatId}/{messageId}/receipts",
+      "area": "messages",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_get_receipts",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get delivery and read receipts for a specific message",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId",
+          "messageId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "MessageController_pinMessage",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/pin",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_pin_message",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Pin a message in its chat",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            },
+            "durationSeconds": {
+              "type": "number",
+              "description": "Pin duration in seconds: 86400 (24h), 604800 (7d) or 2592000 (30d). Defaults to 24h.",
+              "enum": [
+                86400,
+                604800,
+                2592000
+              ],
+              "default": 86400
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_react",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/react",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_react",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Add or remove a reaction to a message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            },
+            "emoji": {
+              "type": "string",
+              "description": "Emoji to react with. Send an empty string to remove the reaction.",
+              "maxLength": 32
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId",
+            "emoji"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_reply",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/reply",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_reply",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Reply to a message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "quotedMessageId": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "chatId",
+            "quotedMessageId",
+            "text"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendAudio",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-audio",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_audio",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send an audio/voice message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "WhatsApp chat ID",
+              "maxLength": 255
+            },
+            "url": {
+              "type": "string",
+              "description": "Media URL (http/https)"
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64 encoded media data"
+            },
+            "mimetype": {
+              "type": "string",
+              "description": "Media MIME type (required when using base64)"
+            },
+            "filename": {
+              "type": "string",
+              "description": "Filename for the media. Only rendered on document sends — defaults to 'file' when omitted (a URL-based document send on whatsapp-web.js first derives the URL basename)",
+              "maxLength": 255
+            },
+            "caption": {
+              "type": "string",
+              "description": "Caption for the media",
+              "maxLength": 1024
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            },
+            "ptt": {
+              "type": "boolean",
+              "description": "Send as a WhatsApp voice note (PTT — mic bubble + waveform). Provide audio/ogg; codecs=opus bytes for reliable playback; when the mimetype is omitted it defaults to that for voice notes. Expects a JSON boolean. Default false = plain audio f"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendBulk",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-bulk",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "DUNCIT_SAFETY",
+      "note": "Bulk sends go through CRM broadcasts (crm_wa_create_broadcast) with preview and limits."
+    },
+    {
+      "op": "MessageController_sendContact",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-contact",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_contact",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a contact card message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "contactName": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "contactNumber": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId",
+            "contactName",
+            "contactNumber"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendDocument",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-document",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_document",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a document/file",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "WhatsApp chat ID",
+              "maxLength": 255
+            },
+            "url": {
+              "type": "string",
+              "description": "Media URL (http/https)"
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64 encoded media data"
+            },
+            "mimetype": {
+              "type": "string",
+              "description": "Media MIME type (required when using base64)"
+            },
+            "filename": {
+              "type": "string",
+              "description": "Filename for the media. Only rendered on document sends — defaults to 'file' when omitted (a URL-based document send on whatsapp-web.js first derives the URL basename)",
+              "maxLength": 255
+            },
+            "caption": {
+              "type": "string",
+              "description": "Caption for the media",
+              "maxLength": 1024
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendImage",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-image",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_image",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send an image message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "WhatsApp chat ID",
+              "maxLength": 255
+            },
+            "url": {
+              "type": "string",
+              "description": "Media URL (http/https)"
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64 encoded media data"
+            },
+            "mimetype": {
+              "type": "string",
+              "description": "Media MIME type (required when using base64)"
+            },
+            "filename": {
+              "type": "string",
+              "description": "Filename for the media. Only rendered on document sends — defaults to 'file' when omitted (a URL-based document send on whatsapp-web.js first derives the URL basename)",
+              "maxLength": 255
+            },
+            "caption": {
+              "type": "string",
+              "description": "Caption for the media",
+              "maxLength": 1024
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendLocation",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-location",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_location",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a location message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "Chat ID (e.g. 628123456789@c.us)",
+              "maxLength": 255
+            },
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "address": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId",
+            "latitude",
+            "longitude"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendPoll",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-poll",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_poll",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a native WhatsApp poll",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "Chat ID (e.g. 628123456789@c.us or 1203630000@g.us)",
+              "maxLength": 255
+            },
+            "name": {
+              "type": "string",
+              "description": "Poll question / title",
+              "maxLength": 255
+            },
+            "options": {
+              "description": "Options to vote on (WhatsApp allows between 2 and 12)",
+              "minItems": 2,
+              "maxItems": 12,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "type": "array"
+            },
+            "allowMultipleAnswers": {
+              "type": "boolean",
+              "description": "Allow voters to pick several options (default single choice)"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId",
+            "name",
+            "options"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendSticker",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-sticker",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_sticker",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a sticker message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "WhatsApp chat ID",
+              "maxLength": 255
+            },
+            "url": {
+              "type": "string",
+              "description": "Media URL (http/https)"
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64 encoded media data"
+            },
+            "mimetype": {
+              "type": "string",
+              "description": "Media MIME type (required when using base64)"
+            },
+            "filename": {
+              "type": "string",
+              "description": "Filename for the media. Only rendered on document sends — defaults to 'file' when omitted (a URL-based document send on whatsapp-web.js first derives the URL basename)",
+              "maxLength": 255
+            },
+            "caption": {
+              "type": "string",
+              "description": "Caption for the media",
+              "maxLength": 1024
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendTemplate",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-template",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "COMMUNICATIONS_PORTAL",
+      "note": "WhatsApp templates live in the Communications Portal only."
+    },
+    {
+      "op": "MessageController_sendText",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-text",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_text",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a text message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "WhatsApp chat ID (phone@c.us for individual, groupId@g.us for groups)",
+              "maxLength": 255
+            },
+            "text": {
+              "type": "string",
+              "description": "Text message content",
+              "maxLength": 4096
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            },
+            "linkPreview": {
+              "type": "boolean",
+              "description": "Controls the URL preview, and the engines differ. On whatsapp-web.js WhatsApp Web builds one by default and `false` suppresses it. On Baileys previews are OPT-IN: `true` asks the gateway to fetch the page and attach one, while unset or `fal"
+            },
+            "customLinkPreview": {
+              "description": "Attach a preview you supply yourself, instead of one fetched from the URL. The page at `url` is never fetched, so a preview can be attached even for a URL this server cannot reach; only a `thumbnailUrl`, when given, is. **Baileys only** — w"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId",
+            "text"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_sendVideo",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/send-video",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_send_video",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a video message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "description": "WhatsApp chat ID",
+              "maxLength": 255
+            },
+            "url": {
+              "type": "string",
+              "description": "Media URL (http/https)"
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64 encoded media data"
+            },
+            "mimetype": {
+              "type": "string",
+              "description": "Media MIME type (required when using base64)"
+            },
+            "filename": {
+              "type": "string",
+              "description": "Filename for the media. Only rendered on document sends — defaults to 'file' when omitted (a URL-based document send on whatsapp-web.js first derives the URL basename)",
+              "maxLength": 255
+            },
+            "caption": {
+              "type": "string",
+              "description": "Caption for the media",
+              "maxLength": 1024
+            },
+            "mentions": {
+              "description": "WIDs to @mention (e.g. [\"62811@c.us\"]). The text/caption must also contain the @<number> token.",
+              "maxItems": 1024,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": "array"
+            },
+            "quotedMessageId": {
+              "type": "string",
+              "description": "Quote an earlier message, turning this send into a reply. The id is engine-specific: whatsapp-web.js matches the serialized message id, Baileys matches the raw message key id and can only quote a message it has already stored. An id that ca"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_starMessage",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/star",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_star_message",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Star or unstar a message",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            },
+            "star": {
+              "type": "boolean",
+              "description": "true to star, false to remove the star."
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId",
+            "star"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_unpinMessage",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/unpin",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_unpin_message",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Remove a message’s pin",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "messageId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "chatId",
+            "messageId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MessageController_votePoll",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/messages/vote-poll",
+      "area": "messages",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_message_vote_poll",
+      "engines": "wwjs",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Cast a vote on a poll",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "pollMessageId": {
+              "type": "string",
+              "description": "The poll creation message to vote on."
+            },
+            "options": {
+              "description": "The option TEXTS to select, exactly as they appear on the poll. Replaces the current selection; an empty array clears the vote.",
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "chatId",
+            "pollMessageId",
+            "options"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "MetricsController_scrape",
+      "method": "GET",
+      "path": "/metrics",
+      "area": "metrics",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_metrics_scrape",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Prometheus text, trimmed.",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "PluginsController_catalog",
+      "method": "GET",
+      "path": "/plugins/catalog",
+      "area": "plugins",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_plugins_catalog",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List the remote plugin catalog, annotated with install state",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "PluginsController_disable",
+      "method": "POST",
+      "path": "/plugins/{id}/disable",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Changes the code the gateway runs."
+    },
+    {
+      "op": "PluginsController_enable",
+      "method": "POST",
+      "path": "/plugins/{id}/enable",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Changes the code the gateway runs."
+    },
+    {
+      "op": "PluginsController_findAll",
+      "method": "GET",
+      "path": "/plugins",
+      "area": "plugins",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_plugins_find_all",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List all plugins",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "PluginsController_findOne",
+      "method": "GET",
+      "path": "/plugins/{id}",
+      "area": "plugins",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_plugins_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get plugin by ID",
+      "input": {
+        "path": [
+          "id"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "PluginsController_getConfigUi",
+      "method": "GET",
+      "path": "/plugins/{id}/config-ui",
+      "area": "plugins",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "INTERNAL",
+      "note": "Form markup for the gateway dashboard."
+    },
+    {
+      "op": "PluginsController_healthCheck",
+      "method": "GET",
+      "path": "/plugins/{id}/health",
+      "area": "plugins",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_plugins_health_check",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Check plugin health",
+      "input": {
+        "path": [
+          "id"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "PluginsController_install",
+      "method": "POST",
+      "path": "/plugins/install",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Installs code that runs inside the gateway."
+    },
+    {
+      "op": "PluginsController_installFromUrl",
+      "method": "POST",
+      "path": "/plugins/install-url",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Downloads and runs code inside the gateway."
+    },
+    {
+      "op": "PluginsController_uninstall",
+      "method": "DELETE",
+      "path": "/plugins/{id}",
+      "area": "plugins",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Changes the code the gateway runs."
+    },
+    {
+      "op": "PluginsController_update",
+      "method": "POST",
+      "path": "/plugins/{id}/update",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Replaces code the gateway runs."
+    },
+    {
+      "op": "PluginsController_updateConfig",
+      "method": "PUT",
+      "path": "/plugins/{id}/config",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Plugin configuration can hold credentials."
+    },
+    {
+      "op": "PluginsController_updateSessionConfig",
+      "method": "PUT",
+      "path": "/plugins/{id}/config/{sessionId}",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Plugin configuration can hold credentials."
+    },
+    {
+      "op": "PluginsController_updateSessions",
+      "method": "PUT",
+      "path": "/plugins/{id}/sessions",
+      "area": "plugins",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Changes which accounts run gateway code."
+    },
+    {
+      "op": "ProfileController_deletePicture",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/profile/picture",
+      "area": "profile",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_profile_delete_picture",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Remove the account's profile picture",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "ProfileController_setName",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/profile/name",
+      "area": "profile",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_profile_set_name",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Set the account display name",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "New display name (WhatsApp limit: 25 characters)",
+              "maxLength": 25
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ProfileController_setPicture",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/profile/picture",
+      "area": "profile",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_profile_set_picture",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Set the account profile picture (URL or base64 image)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Image URL (http/https)"
+            },
+            "base64": {
+              "type": "string",
+              "description": "Base64 encoded image data"
+            },
+            "mimetype": {
+              "type": "string",
+              "description": "Image MIME type (required when using base64)"
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "ProfileController_setStatus",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/profile/status",
+      "area": "profile",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_profile_set_status",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Set the account about/status text",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "description": "New about/status text (may be empty to clear it; WhatsApp limit: 139 characters)",
+              "maxLength": 139
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SearchController_search",
+      "method": "GET",
+      "path": "/search",
+      "area": "search",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_search_search",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Search messages across sessions (active search provider)",
+      "input": {
+        "path": [],
+        "query": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "maxLength": 1000,
+              "type": "string",
+              "description": "Search term (required, non-empty, at most 1000 characters and 32 words, no NUL character)"
+            },
+            "match": {
+              "enum": [
+                "word",
+                "contains"
+              ],
+              "type": "string",
+              "description": "word (default): whole words. contains: any part of a word, ignoring case and accents; ranks the 1000 most recently stored matches by match quality; needs SEARCH_CONTAINS_ENABLED=true, a term of 3 or more characters and at most 64 characters"
+            },
+            "sessionId": {
+              "type": "string",
+              "description": "Restrict to a single session"
+            },
+            "chatId": {
+              "type": "string",
+              "description": "Restrict to a single chat id. With the built-in search provider, a phone also matches the chat's other stored forms (the other user dialect and any lid that resolves to it); a plugin provider receives the id as sent."
+            },
+            "from": {
+              "type": "string",
+              "description": "Sender filter. With the built-in search provider, matches `from` or a group message's `author`, and a phone also matches any lid that resolves to it; a plugin provider receives the id as sent."
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "incoming",
+                "outgoing"
+              ],
+              "description": "incoming | outgoing"
+            },
+            "type": {
+              "type": "string",
+              "description": "Message type filter"
+            },
+            "dateFrom": {
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991,
+              "type": "number",
+              "description": "Epoch-ms lower bound (inclusive)"
+            },
+            "dateTo": {
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991,
+              "type": "number",
+              "description": "Epoch-ms upper bound (inclusive)"
+            },
+            "limit": {
+              "minimum": 1,
+              "type": "integer",
+              "description": "Max hits to return"
+            },
+            "offset": {
+              "minimum": 0,
+              "maximum": 100000,
+              "type": "integer",
+              "description": "Pagination offset, at most 100000"
+            }
+          },
+          "required": [
+            "q"
+          ]
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_archiveChat",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/archive",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_archive_chat",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Archive or unarchive a chat",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890-123@g.us)"
+            },
+            "archive": {
+              "type": "boolean",
+              "description": "true to archive, false to unarchive."
+            }
+          },
+          "required": [
+            "chatId",
+            "archive"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_clearChatMessages",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/chats/{chatId}/messages",
+      "area": "sessions",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_clear_chat_messages",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Delete every message in a chat, keeping the chat itself",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_create",
+      "method": "POST",
+      "path": "/sessions",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_add_account",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Linking an account is the CRM Lead Generator flow."
+    },
+    {
+      "op": "SessionController_delete",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}",
+      "area": "sessions",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "PERSON_ONLY",
+      "note": "Removing a linked account is done by a person in CRM › WhatsApp."
+    },
+    {
+      "op": "SessionController_deleteChat",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/delete",
+      "area": "sessions",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_delete_chat",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Delete a chat from the chat list (e.g. a group you have left)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890-123@g.us)"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_findAll",
+      "method": "GET",
+      "path": "/sessions",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_find_all",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List all sessions",
+      "input": {
+        "path": [],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max sessions to return (1-1000, default 1000)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Number of sessions to skip (for paging)"
+            },
+            "name": {
+              "type": "string",
+              "description": "Return only the session with exactly this name (case-sensitive); no match returns an empty array. An empty value or a repeated key is rejected with 400."
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get session by ID",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_forceKill",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/force-kill",
+      "area": "sessions",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_force_kill",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Force-kill a stuck session (SIGKILL its wedged engine, then tear it down)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_getChats",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/chats",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_get_chats",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get active chats for a session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max chats to return (1-1000, default 1000)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Number of chats to skip (for paging)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_getConfig",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/config",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_get_config",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get the tunable configuration for a session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_getGroups",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/groups",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_get_groups",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get all groups for a session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max groups to return (1-1000, default 1000)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Number of groups to skip (for paging)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_getPresence",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/presence/{chatId}",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_get_presence",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Read a chat's last reported presence",
+      "input": {
+        "path": [
+          "sessionId",
+          "chatId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_getProxy",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/proxy",
+      "area": "sessions",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Returns proxy credentials."
+    },
+    {
+      "op": "SessionController_getQRCode",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/qr",
+      "area": "sessions",
+      "access": "READ",
+      "status": "EXISTING",
+      "tool": "crm_wa_qr",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "The QR of an account being linked."
+    },
+    {
+      "op": "SessionController_getStats",
+      "method": "GET",
+      "path": "/sessions/stats/overview",
+      "area": "sessions",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_get_stats",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get session statistics for multi-session monitoring",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "SessionController_logout",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/logout",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "PERSON_ONLY",
+      "note": "Only a person logs an account out, in CRM › WhatsApp."
+    },
+    {
+      "op": "SessionController_markChatRead",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/read",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_mark_chat_read",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Mark a chat as read/seen",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890@c.us)"
+            },
+            "messageIds": {
+              "description": "Specific message IDs to mark read. Baileys acknowledges individual messages, so without this only the newest received message the engine still holds in memory gets a receipt — a burst leaves its earlier messages unread forever, and a restar",
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_markChatUnread",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/unread",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_mark_chat_unread",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Mark a chat as unread",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890@c.us)"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_muteChat",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/mute",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_mute_chat",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Mute or unmute a chat",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890-123@g.us)"
+            },
+            "muteUntil": {
+              "type": "integer",
+              "description": "Absolute epoch-MILLISECONDS timestamp at which the mute expires, or `null` to unmute now. Required — omitting it is rejected rather than guessed, because the two plausible readings (unmute vs mute forever) are opposites. To mute indefinitel",
+              "nullable": true,
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "chatId",
+            "muteUntil"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_pinChat",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/pin",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_pin_chat",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Pin or unpin a chat at the top of the chat list",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890-123@g.us)"
+            },
+            "pin": {
+              "type": "boolean",
+              "description": "true to pin the chat to the top of the list, false to unpin it."
+            }
+          },
+          "required": [
+            "chatId",
+            "pin"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_requestPairingCode",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/pairing-code",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_pairing_code",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Pairing code for an account being linked."
+    },
+    {
+      "op": "SessionController_sendChatState",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/chats/typing",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_send_chat_state",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Send a typing/recording presence indicator to a chat (or clear it with 'paused')",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890@c.us)"
+            },
+            "state": {
+              "type": "string",
+              "description": "Presence to send: 'typing' or 'recording' shows the indicator; 'paused' clears it",
+              "enum": [
+                "typing",
+                "recording",
+                "paused"
+              ]
+            }
+          },
+          "required": [
+            "chatId",
+            "state"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_setOnlinePresence",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/presence",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_set_online_presence",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Set the account's own global presence (appear online or offline)",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "boolean",
+              "description": "true = appear online; false = appear offline (hands notifications back to the phone — an always-online linked device suppresses the phone's own alerts)"
+            }
+          },
+          "required": [
+            "available"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_start",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/start",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_connect",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Starting an account is the CRM Lead Generator flow."
+    },
+    {
+      "op": "SessionController_stop",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/stop",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXISTING",
+      "tool": "crm_wa_disconnect",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Stopping an account is the CRM Lead Generator flow."
+    },
+    {
+      "op": "SessionController_subscribeToPresence",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/presence/subscribe",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_session_subscribe_to_presence",
+      "engines": "baileys",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Subscribe to a chat's presence",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "chatId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Chat ID in the neutral form the gateway returns, on either engine (e.g. 1234567890@c.us)"
+            }
+          },
+          "required": [
+            "chatId"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "SessionController_updateConfig",
+      "method": "PATCH",
+      "path": "/sessions/{sessionId}/config",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Session config holds engine and proxy settings."
+    },
+    {
+      "op": "SessionController_updateProxy",
+      "method": "PATCH",
+      "path": "/sessions/{sessionId}/proxy",
+      "area": "sessions",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Sets proxy credentials."
+    },
+    {
+      "op": "SettingsController_get",
+      "method": "GET",
+      "path": "/settings",
+      "area": "settings",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "SECURITY",
+      "note": "Gateway settings include deployment configuration."
+    },
+    {
+      "op": "StatsController_getMessageStats",
+      "method": "GET",
+      "path": "/stats/messages",
+      "area": "statistics",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_stats_get_message_stats",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get message statistics with time series",
+      "input": {
+        "path": [],
+        "query": {
+          "type": "object",
+          "properties": {
+            "period": {
+              "default": "24h",
+              "type": "string",
+              "enum": [
+                "24h",
+                "7d",
+                "30d"
+              ],
+              "description": "Time window for the returned series."
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatsController_getOverview",
+      "method": "GET",
+      "path": "/stats/overview",
+      "area": "statistics",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_stats_get_overview",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get overall statistics",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatsController_getSessionStats",
+      "method": "GET",
+      "path": "/stats/sessions/{sessionId}",
+      "area": "statistics",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_stats_get_session_stats",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get statistics for a specific session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatusController_deleteStatus",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/status/{id}",
+      "area": "status",
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_delete_status",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Delete own status",
+      "input": {
+        "path": [
+          "sessionId",
+          "id"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatusController_getContactStatus",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/status/{id}",
+      "area": "status",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_get_contact_status",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get status updates from a specific contact",
+      "input": {
+        "path": [
+          "sessionId",
+          "id"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatusController_getStatuses",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/status",
+      "area": "status",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_get_statuses",
+      "engines": "wwjs",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get all contact status updates",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatusController_getStatusMedia",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/status/{statusId}/media",
+      "area": "status",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_get_status_media",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Stream a stored status media file",
+      "input": {
+        "path": [
+          "sessionId",
+          "statusId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "StatusController_sendImageStatus",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/status/send-image",
+      "area": "status",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_send_image_status",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Post an image status",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "image": {
+              "description": "Image source (URL or base64)."
+            },
+            "caption": {
+              "type": "string",
+              "description": "Optional caption.",
+              "maxLength": 1024
+            },
+            "recipients": {
+              "description": "Recipient JIDs (0–256), @c.us or @lid. Required on the Baileys engine (it posts to exactly this allow-list); ignored by whatsapp-web.js, which broadcasts to the account's status-privacy audience — omit it there.",
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "image"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "StatusController_sendTextStatus",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/status/send-text",
+      "area": "status",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_send_text_status",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Post a text status",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Status text body. Must contain a non-whitespace character.",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "backgroundColor": {
+              "type": "string",
+              "description": "Background color (hex)."
+            },
+            "font": {
+              "type": "number",
+              "description": "Font family index from the WhatsApp status font enum: 0 (default), 1, 2, 6 (bold), 7, 8, 9, or 10. whatsapp-web.js honors only 0–7 and clamps anything above to the default.",
+              "enum": [
+                0,
+                1,
+                2,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "recipients": {
+              "description": "Recipient JIDs (0–256). WhatsApp Status is not posted to a group — use @c.us or @lid individuals. Required on the Baileys engine (it posts to exactly this allow-list); ignored by whatsapp-web.js, which broadcasts to the account's status-pri",
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "text"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "StatusController_sendVideoStatus",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/status/send-video",
+      "area": "status",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_send_video_status",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Post a video status",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "video": {
+              "description": "Video source (URL or base64)."
+            },
+            "caption": {
+              "type": "string",
+              "description": "Optional caption.",
+              "maxLength": 1024
+            },
+            "recipients": {
+              "description": "Recipient JIDs (0–256), @c.us or @lid. Required on the Baileys engine (it posts to exactly this allow-list); ignored by whatsapp-web.js, which broadcasts to the account's status-privacy audience — omit it there.",
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "video"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "StatusController_sendVoiceStatus",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/status/send-voice",
+      "area": "status",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_status_send_voice_status",
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": null,
+      "note": "Post an audio status as a voice note",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "audio": {
+              "description": "Audio source (URL or base64). WhatsApp plays a status voice note only as Ogg/Opus, and neither engine transcodes — use the media conversion endpoint to produce it. The mimetype defaults to 'audio/ogg; codecs=opus'."
+            },
+            "backgroundColor": {
+              "type": "string",
+              "description": "Background colour as `#RRGGBB`, which WhatsApp renders behind the voice-note bubble. Baileys only — whatsapp-web.js exposes no styling for a status and ignores it."
+            },
+            "recipients": {
+              "description": "Recipient JIDs (0–256), @c.us or @lid. Required on the Baileys engine (it posts to exactly this allow-list); ignored by whatsapp-web.js, which broadcasts to the account's status-privacy audience — omit it there.",
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "audio"
+          ]
+        },
+        "body_type": "application/json"
+      }
+    },
+    {
+      "op": "TemplateController_create",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/templates",
+      "area": "templates",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "COMMUNICATIONS_PORTAL",
+      "note": "WhatsApp templates live in the Communications Portal only."
+    },
+    {
+      "op": "TemplateController_delete",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/templates/{id}",
+      "area": "templates",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "COMMUNICATIONS_PORTAL",
+      "note": "WhatsApp templates live in the Communications Portal only."
+    },
+    {
+      "op": "TemplateController_findBySession",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/templates",
+      "area": "templates",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "COMMUNICATIONS_PORTAL",
+      "note": "WhatsApp templates live in the Communications Portal only."
+    },
+    {
+      "op": "TemplateController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/templates/{id}",
+      "area": "templates",
+      "access": "READ",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": "COMMUNICATIONS_PORTAL",
+      "note": "WhatsApp templates live in the Communications Portal only."
+    },
+    {
+      "op": "TemplateController_update",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/templates/{id}",
+      "area": "templates",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "COMMUNICATIONS_PORTAL",
+      "note": "WhatsApp templates live in the Communications Portal only."
+    },
+    {
+      "op": "WebhookController_create",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/webhooks",
+      "area": "webhooks",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "MANAGED_BY_DUNCIT",
+      "note": "Duncit registers its own signed webhook: openwa_ensure_webhooks."
+    },
+    {
+      "op": "WebhookController_delete",
+      "method": "DELETE",
+      "path": "/sessions/{sessionId}/webhooks/{id}",
+      "area": "webhooks",
+      "access": "DESTRUCTIVE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "MANAGED_BY_DUNCIT",
+      "note": "Removing Duncit’s webhook would stop event tracking."
+    },
+    {
+      "op": "WebhookController_findBySession",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/webhooks",
+      "area": "webhooks",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_webhook_find_by_session",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List all webhooks for a session",
+      "input": {
+        "path": [
+          "sessionId"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "WebhookController_findOne",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/webhooks/{id}",
+      "area": "webhooks",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_webhook_find_one",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Get a webhook by ID",
+      "input": {
+        "path": [
+          "sessionId",
+          "id"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "WebhookController_test",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/webhooks/{id}/test",
+      "area": "webhooks",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_webhook_test",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Test a webhook by sending a test payload",
+      "input": {
+        "path": [
+          "sessionId",
+          "id"
+        ],
+        "query": null,
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "WebhookController_update",
+      "method": "PUT",
+      "path": "/sessions/{sessionId}/webhooks/{id}",
+      "area": "webhooks",
+      "access": "WRITE",
+      "status": "EXCLUDED",
+      "tool": null,
+      "engines": "both",
+      "outward": true,
+      "typed": false,
+      "reason": "MANAGED_BY_DUNCIT",
+      "note": "Duncit keeps its webhook in step: openwa_ensure_webhooks."
+    },
+    {
+      "op": "WebhooksListController_deliveryFailures",
+      "method": "GET",
+      "path": "/webhooks/delivery-failures",
+      "area": "webhooks",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_webhooks_list_delivery_failures",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List failed or unsent webhook deliveries, most recent first",
+      "input": {
+        "path": [],
+        "query": {
+          "type": "object",
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "description": "Filter to a single session"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max records to return (1-1000, default 1000)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Number of records to skip (for paging)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "WebhooksListController_findAll",
+      "method": "GET",
+      "path": "/webhooks",
+      "area": "webhooks",
+      "access": "READ",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_webhooks_list_find_all",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "List webhooks visible to the calling key (scoped to its allowed sessions)",
+      "input": {
+        "path": [],
+        "query": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max webhooks to return (1-1000, default 1000)"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Number of webhooks to skip (for paging)"
+            }
+          },
+          "required": []
+        },
+        "body": null,
+        "body_type": null
+      }
+    },
+    {
+      "op": "WebhooksListController_redriveDeliveryFailures",
+      "method": "POST",
+      "path": "/webhooks/delivery-failures/redrive",
+      "area": "webhooks",
+      "access": "WRITE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_webhooks_list_redrive_delivery_failures",
+      "engines": "both",
+      "outward": false,
+      "typed": false,
+      "reason": null,
+      "note": "Replay recorded webhook deliveries that still hold their event data",
+      "input": {
+        "path": [],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "description": "Only rows of this session. Narrows within the calling key's allowedSessions, never past it."
+            },
+            "webhookId": {
+              "type": "string",
+              "description": "Only rows of this webhook."
+            },
+            "ids": {
+              "description": "Only these failure rows (ids from `GET /webhooks/delivery-failures`).",
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "type": "array"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max rows replayed by this call (1-500, default 100).",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        },
+        "body_type": "application/json"
+      }
+    }
+  ]
+}

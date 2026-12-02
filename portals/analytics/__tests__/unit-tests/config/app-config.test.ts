@@ -33,6 +33,7 @@ describe('Analytics console app config', () => {
       'Sales',
       'Finance',
       'Product',
+      'Clickstream & Behaviour',
       'App Insights',
       'Google Analytics',
       'Growth',
@@ -84,7 +85,7 @@ describe('Analytics console app config', () => {
   it('lists every dashboard route exactly once', async () => {
     const appConfig = await loadConfig();
     const routes = appConfig.nav.flatMap((group) => group.children.map((item) => item.to));
-    expect(routes).toHaveLength(72);
+    expect(routes).toHaveLength(80);
     expect(new Set(routes).size).toBe(routes.length);
     expect(routes).toEqual(
       expect.arrayContaining(['/product/overview', '/app-insights', '/growth/funnel', '/support/legal', '/tech/logs', '/settings/alerts']),
@@ -123,6 +124,26 @@ describe('Analytics console app config', () => {
       .filter((item) => item.labelKey.startsWith('analytics.nav.'));
     expect(own).toHaveLength(31);
     for (const item of own) expect(shipped[item.labelKey]).toBe(item.label);
+  });
+
+  it('files Clickstream & Behaviour after Product, eight pages whose tabs live in the URL, worded as its bundle', async () => {
+    const { ANALYTICS_CONSOLE_CATALOGUE, flattenCatalogue } = await import('@duncit/app-settings');
+    const shipped = flattenCatalogue(ANALYTICS_CONSOLE_CATALOGUE);
+    const appConfig = await loadConfig();
+    const section = appConfig.nav.find((group) => group.label === 'Clickstream & Behaviour');
+    expect(section?.labelKey).toBe('analytics.clickstream.nav.group');
+    expect(shipped[section?.labelKey ?? '']).toBe('Clickstream & Behaviour');
+    expect(section?.children.map((item) => item.to)).toEqual([
+      '/clickstream/overview',
+      '/clickstream/activity',
+      '/clickstream/heatmaps',
+      '/clickstream/sessions',
+      '/clickstream/intelligence',
+      '/clickstream/data',
+      '/clickstream/configuration',
+      '/clickstream/scheduler',
+    ]);
+    for (const item of section?.children ?? []) expect(shipped[item.labelKey]).toBe(item.label);
   });
 
   it('files App Insights as its own section after Product, one page whose tabs live in the URL', async () => {

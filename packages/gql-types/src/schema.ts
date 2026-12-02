@@ -42784,6 +42784,8 @@ export type Pod = {
   ticket_discount_tiers: Array<PodTicketDiscountTier>;
   updated_at: Scalars['String']['output'];
   venue_approval_status: PodVenueApproval;
+  /** What the venue said when it turned this pod down. Only the pod's hosts and staff read it; everyone else, and every pod that was not declined, reads null. */
+  venue_decline_reason?: Maybe<Scalars['String']['output']>;
   venue_id?: Maybe<Scalars['ID']['output']>;
   /** While the pod waits for its venue: SENT (the venue answers) or COUNTERED (the host answers). Null otherwise. */
   venue_offer_status?: Maybe<VenueOfferStatus>;
@@ -47276,6 +47278,8 @@ export type PublicClientConfig = {
   /** Google sign-in on the iOS app — its iOS OAuth client. Blank: the app falls back to google_client_id. */
   google_ios_client_id: Scalars['String']['output'];
   google_maps_api_key: Scalars['String']['output'];
+  /** This environment's Partner app origin (partners-app.duncit.com on production), no trailing slash. mWeb and the native app open Partner-only pages here, so staging never sends a partner to production. */
+  partners_url: Scalars['String']['output'];
   /** Remotion company licence key Reel Studio renders under (Tech → Remotion); blank when unset. */
   remotion_license_key: Scalars['String']['output'];
   /** Truecaller on the Android app — its OAuth client ID. Blank: the Android app offers no Truecaller button. */
@@ -49121,8 +49125,15 @@ export type Query = {
   myHost?: Maybe<Host>;
   myHostEarningsSummary: EarningsSummary;
   myHostPayouts: Array<PaymentReleaseRequest>;
+  /** @deprecated Returns at most 200 pods and no total. Use myHostPodsTable with statuses / lifecycle; kept for older app versions. */
   myHostPods: Array<Pod>;
-  /** Table page over the caller's own hosted pods (myHostPods rows). */
+  /**
+   * Table page over the caller's own hosted pods, with a server total.
+   * statuses (any of) and lifecycle narrow it to one Studio page: Your Pods
+   * (ACTIVE, or ACTIVE + COMPLETED for Past, by lifecycle), Requested Pods
+   * (AWAITING_VENUE / VENUE_REJECTED) and saved Draft Pods (DRAFT). Both are
+   * optional and additive; with neither every hosted pod comes back, as before.
+   */
   myHostPodsTable: PodTablePage;
   myHostRequest?: Maybe<HostRequest>;
   myHostRequests: Array<HostRequest>;
@@ -54281,7 +54292,9 @@ export type QueryMyHostPodsArgs = {
 
 
 export type QueryMyHostPodsTableArgs = {
+  lifecycle?: InputMaybe<PodLifecycle>;
   query?: InputMaybe<TableQueryInput>;
+  statuses?: InputMaybe<Array<PodRowStatus>>;
 };
 
 

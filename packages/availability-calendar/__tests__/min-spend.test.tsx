@@ -30,10 +30,12 @@ const renderField = (minSpend: string, disabled?: boolean) => {
 };
 
 describe('MinSpendField', () => {
-  it('shows the stored minimum spend with a hint that an offer below it cannot be sent', () => {
+  it('shows the stored minimum spend with a one-line hint, and the full rule behind its ⓘ', async () => {
     const { field } = renderField('4500');
     expect(field).toHaveValue(4500);
-    expect(screen.getByText(/A host cannot send an offer below it\. 0 means no minimum\./)).toBeInTheDocument();
+    expect(screen.getByText('The least one booking must bring you. 0 means no minimum.')).toBeInTheDocument();
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'About Minimum spend per booking (₹)' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/Create Pod does not let a host send an offer below it/);
   });
 
   it('saves the amount the owner types', async () => {

@@ -43,8 +43,9 @@ describe('MinBusinessFields', () => {
   it('lists each amount on its basis, and adds the next basis not listed until all three are', () => {
     const { section } = renderRows([{ model: 'PER_GUEST', amount: '200' }]);
     expect(section.getByRole('heading', { name: 'Business you expect per booking' })).toBeInTheDocument();
-    // The hint says where hosts meet the amount, and that a lower offer is refused.
-    expect(section.getByText(/Hosts see it on Create Pod, and an offer below the amount .* cannot be sent/)).toBeInTheDocument();
+    // One line under the title; where hosts meet the amount, and that a lower offer is refused, sits behind the ⓘ.
+    expect(section.getByText('The least one booking must bring you, per guest, hour or booking.')).toBeInTheDocument();
+    expect(section.getByRole('button', { name: 'About Business you expect per booking' })).toBeInTheDocument();
     expect(bases(section)).toEqual(['Per guest']);
     expect(section.getByLabelText('Amount (₹)')).toHaveValue(200);
 
@@ -54,6 +55,12 @@ describe('MinBusinessFields', () => {
     fireEvent.click(section.getByRole('button', { name: 'Add amount' }));
     expect(bases(section)).toEqual(['Per guest', 'Per hour', 'Per booking']);
     expect(section.queryByRole('button', { name: 'Add amount' })).not.toBeInTheDocument();
+  });
+
+  it('explains behind its ⓘ where hosts meet the amount and that a lower offer is refused', async () => {
+    const { section } = renderRows([{ model: 'PER_GUEST', amount: '200' }]);
+    fireEvent.mouseOver(section.getByRole('button', { name: 'About Business you expect per booking' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/Hosts see these amounts on Create Pod\. An offer below the amount .* cannot be sent/);
   });
 
   it('removes a row, but never the last one', () => {

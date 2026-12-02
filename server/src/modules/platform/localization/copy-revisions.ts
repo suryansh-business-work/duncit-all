@@ -42,8 +42,21 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "venueSettings.offers.title": ["Booking offers"],
   "venueSettings.offers.intro": [
     "How hosts book your venue: the fewest guests an offer may be for, and how long you and the host each have to answer an offer or a counter before it expires. Leave a value at 0 to use Duncit’s default.",
+    "How hosts book your venue: the fewest guests an offer may be for, how long you and the host each have to answer an offer or a counter before it expires, and the least each booking must bring you. Leave guests or hours at 0 to use Duncit’s default.",
   ],
   "venuePricing.fees.title": ["Fees and minimum spend"],
+  // Fees & Minimum Spend: one line under each field; the long text moved into an ⓘ (*Info keys).
+  "venueSettings.offers.minSpendHint": [
+    "The least one booking’s offer must come to: the rate times your minimum guests, times the hours, or the flat price. A host cannot send an offer below it. 0 means no minimum.",
+  ],
+  "venueSettings.offers.freeBookingHint": [
+    "Hosts can then pick Free as their offer to you on Create Pod. A free booking is ₹0: no venue charges, no Duncit commission and no earnings, and the pod is free for its guests. You still accept or decline each request.",
+  ],
+  "venuePricing.fees.subtitle": ["Added to the price. The deposit is collected at the venue and refunded."],
+  "venuePricing.fees.depositHint": ["Paid at the venue, not part of the price."],
+  "availability.offers.minBusiness.intro": [
+    "The least one booking must bring you. Hosts see it on Create Pod, and an offer below the amount for the way they pay cannot be sent.",
+  ],
   "mweb.studioOptions.venueFeesHint": ["Minimum spend, cleaning and pet fees, deposit and GST"],
   "mweb.studioOptions.venueSettingsHint": ["Cancellation policy and booking rules"],
   // The Brand studio is called Brand, as in its Studio tab, not ecomm.

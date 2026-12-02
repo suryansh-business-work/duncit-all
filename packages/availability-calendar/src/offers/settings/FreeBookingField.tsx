@@ -1,7 +1,8 @@
 import type { Control } from 'react-hook-form';
-import { Box } from '@mui/material';
+import { Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { RhfSwitch } from '@duncit/forms';
+import { HelpTip } from '@duncit/ui';
 import type { BookingOffersValues } from '@duncit/forms/schemas';
 
 interface Props {
@@ -21,15 +22,17 @@ interface Props {
  */
 export default function FreeBookingField({ control, idPrefix, disabled = false }: Readonly<Props>) {
   const { t } = useTranslation();
+  const label = t('venueSettings.offers.freeBooking');
   return (
-    <Box data-testid={`${idPrefix}-free-booking`}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }} data-testid={`${idPrefix}-free-booking`}>
       <RhfSwitch
         control={control}
         name="free_booking"
-        label={t('venueSettings.offers.freeBooking')}
+        label={label}
         hint={t('venueSettings.offers.freeBookingHint')}
         disabled={disabled}
       />
-    </Box>
+      <HelpTip title={t('venueSettings.offers.freeBookingInfo')} label={t('studioMenu.infoButton', { vars: { label } })} />
+    </Stack>
   );
 }

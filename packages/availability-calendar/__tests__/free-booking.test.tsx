@@ -35,7 +35,13 @@ describe('FreeBookingField', () => {
   it('shows the stored switch, with a hint that a free booking is ₹0 with no commission or earnings', () => {
     expect(renderField(false).toggle).not.toBeChecked();
     expect(screen.getByTestId('offers-free-booking')).toBeInTheDocument();
-    expect(screen.getByText(/A free booking is ₹0: no venue charges, no Duncit commission and no earnings/)).toBeInTheDocument();
+    expect(screen.getByText('Hosts can book your venue free for community initiatives.')).toBeInTheDocument();
+  });
+
+  it('explains behind its ⓘ that a free booking is ₹0 with no commission or earnings', async () => {
+    renderField(false);
+    fireEvent.mouseOver(screen.getByRole('button', { name: `About ${LABEL}` }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/A free booking is ₹0: no venue charges, no Duncit commission and no earnings/);
   });
 
   it('reads a venue already open as on', () => {

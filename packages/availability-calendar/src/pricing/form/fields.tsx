@@ -3,6 +3,7 @@ import { InputAdornment, TextField } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { dateToTimeOfDay, parseIsoDay, timeOfDayToDate, toIsoDay } from '@duncit/datetime';
+import { HelpTip } from '@duncit/ui';
 
 interface FieldProps<T extends FieldValues> {
   control: Control<T>;
@@ -18,6 +19,13 @@ const testIdProps = (testId?: string): { 'data-testid'?: string } => (testId ? {
 /** Shown as the empty string while the owner clears it; the schema names NaN. */
 const shown = (value: unknown) => (typeof value === 'number' && !Number.isNaN(value) ? value : '');
 
+/** The ⓘ at a number field's end: a longer explanation than its one-line hint. */
+export interface FieldInfo {
+  text: string;
+  /** The button's accessible name, e.g. "About Refundable deposit". */
+  label: string;
+}
+
 /** A number input bound to a numeric form value (empty = NaN, which the schema rejects). */
 export function NumberField<T extends FieldValues>({
   control,
@@ -27,7 +35,8 @@ export function NumberField<T extends FieldValues>({
   testId,
   rupee = false,
   step,
-}: Readonly<FieldProps<T> & { rupee?: boolean; step?: number }>) {
+  info,
+}: Readonly<FieldProps<T> & { rupee?: boolean; step?: number; info?: FieldInfo }>) {
   return (
     <Controller
       control={control}
@@ -46,7 +55,14 @@ export function NumberField<T extends FieldValues>({
           helperText={fieldState.error?.message ?? hint ?? ' '}
           slotProps={{
             htmlInput: { step: step ?? 'any', 'data-testid': testId },
-            input: rupee ? { startAdornment: <InputAdornment position="start">₹</InputAdornment> } : undefined,
+            input: {
+              startAdornment: rupee ? <InputAdornment position="start">₹</InputAdornment> : undefined,
+              endAdornment: info ? (
+                <InputAdornment position="end">
+                  <HelpTip title={info.text} label={info.label} />
+                </InputAdornment>
+              ) : undefined,
+            },
           }}
         />
       )}

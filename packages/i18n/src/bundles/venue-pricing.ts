@@ -77,13 +77,18 @@ export const VENUE_PRICING_BUNDLE: NestedCatalogue = {
     },
     fees: {
       title: 'Fees',
-      subtitle: 'Added to the price. The deposit is collected at the venue and refunded.',
+      subtitle: 'Added on top of your price.',
       deposit: 'Refundable deposit',
-      depositHint: 'Paid at the venue, not part of the price.',
+      depositHint: 'Collected at the venue and given back after.',
+      // The ⓘ beside Refundable deposit.
+      depositInfo:
+        'The deposit is not part of the price hosts pay on Duncit. You collect it at the venue and give it back after the booking.',
       cleaning: 'Cleaning fee',
       pet: 'Pet fee',
       petHint: 'Charged only when the booking brings pets.',
       gst: 'Charge GST on my price',
+      // The ⓘ beside the GST switch.
+      gstInfo: 'Turn this on only if your business is registered for GST. GST is tax: it goes to the government, not to you or Duncit.',
     },
     rules: {
       title: 'Price rules',

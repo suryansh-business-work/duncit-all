@@ -279,4 +279,18 @@ describe('VenuePricingForm — fees', () => {
     expect(onSubmit.mock.calls[0][0]).not.toHaveProperty('min_spend');
     expect(screen.queryByLabelText(/Minimum spend/)).toBeNull();
   });
+
+  it('keeps one line under the deposit and puts the longer deposit and GST rules behind their ⓘ', async () => {
+    renderForm();
+    expect(screen.getByText('Collected at the venue and given back after.')).toBeInTheDocument();
+    expect(screen.getByText('Added on top of your price.')).toBeInTheDocument();
+
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'About Refundable deposit' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/not part of the price hosts pay on Duncit/);
+    fireEvent.mouseLeave(screen.getByRole('button', { name: 'About Refundable deposit' }));
+
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'About Charge GST on my price' }));
+    // The deposit's tooltip may still be fading out, so look through every open one.
+    await waitFor(() => expect(screen.getAllByRole('tooltip').some((tip) => /registered for GST/.test(tip.textContent ?? ''))).toBe(true));
+  });
 });

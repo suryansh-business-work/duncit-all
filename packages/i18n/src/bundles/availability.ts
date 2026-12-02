@@ -645,8 +645,9 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       // The least a venue takes from one booking, per basis — Create Pod refuses an offer below it.
       minBusiness: {
         title: 'Business you expect per booking',
-        intro:
-          'The least one booking must bring you. Hosts see it on Create Pod, and an offer below the amount for the way they pay cannot be sent.',
+        intro: 'The least one booking must bring you, per guest, hour or booking.',
+        // The ⓘ beside the section title.
+        info: 'Hosts see these amounts on Create Pod. An offer below the amount for the way they pay cannot be sent.',
         basis: 'Basis',
         amount: 'Amount (₹)',
         perGuest: 'Per guest',

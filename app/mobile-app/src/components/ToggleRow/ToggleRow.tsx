@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { AppSwitch } from '@/components/AppSwitch';
@@ -10,6 +11,8 @@ export interface ToggleRowProps {
   onChange: (next: boolean) => void;
   disabled?: boolean;
   testID: string;
+  /** Beside the label, e.g. an ⓘ with the longer explanation. */
+  labelAction?: ReactNode;
 }
 
 /**
@@ -25,6 +28,7 @@ export function ToggleRow({
   onChange,
   disabled = false,
   testID,
+  labelAction,
 }: Readonly<ToggleRowProps>) {
   return (
     <XStack
@@ -35,9 +39,12 @@ export function ToggleRow({
       opacity={disabled ? 0.5 : 1}
     >
       <YStack flex={1} gap={2}>
-        <Text fontSize={15} fontWeight="500" color="$color">
-          {label}
-        </Text>
+        <XStack alignItems="center" gap={6}>
+          <Text fontSize={15} fontWeight="500" color="$color" flexShrink={1}>
+            {label}
+          </Text>
+          {labelAction}
+        </XStack>
         {hint ? (
           <Text fontSize={12} color="$muted">
             {hint}

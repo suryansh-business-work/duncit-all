@@ -39,6 +39,19 @@ describe('BookingOffersForm', () => {
     expect(screen.queryByTestId('venue-offer-settings-saved')).toBeNull();
   });
 
+  it('keeps one line under Minimum spend and the business amounts, with the longer rules behind their ⓘ', async () => {
+    mount();
+    expect(
+      screen.getByText('The least one booking must bring you. 0 means no minimum.'),
+    ).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('venue-offer-settings-min-spend-info'));
+    expect(
+      await screen.findByText(/Create Pod does not let a host send an offer below it/),
+    ).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('venue-min-business-info'));
+    expect(await screen.findByText(/Hosts see these amounts on Create Pod/)).toBeOnTheScreen();
+  });
+
   it('starts a venue that stored nothing at the defaults', () => {
     mount({ stored: null });
     expect(screen.getByTestId('field-min_guests').props.value).toBe('0');
@@ -67,7 +80,12 @@ describe('BookingOffersForm', () => {
     const toggle = screen.getByTestId('venue-offer-settings-free-booking-switch');
     expect(toggle.props.value).toBe(false);
     expect(
-      screen.getByText(
+      screen.getByText('Hosts can book your venue free for community initiatives.'),
+    ).toBeOnTheScreen();
+    // What a free booking is sits behind the ⓘ, in a sheet.
+    fireEvent.press(screen.getByTestId('venue-offer-settings-free-booking-info'));
+    expect(
+      await screen.findByText(
         /A free booking is ₹0: no venue charges, no Duncit commission and no earnings/,
       ),
     ).toBeOnTheScreen();

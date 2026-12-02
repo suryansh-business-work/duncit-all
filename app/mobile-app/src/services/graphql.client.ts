@@ -12,6 +12,7 @@ import { getAuthToken } from '@/services/auth-token';
 import { getDuid } from '@/services/device';
 import { raiseAiLimit } from '@/stores/ai-limit.store';
 import { useConsentStore } from '@/stores/consent.store';
+import { startOperationTiming } from '@/services/clickstream/apiTiming';
 
 /**
  * Up to 2 retries (3 attempts) for transient transport failures on read-only
@@ -106,6 +107,27 @@ export async function graphqlRequest<TResult, TVars extends object = Record<stri
   variables?: TVars,
   options: { auth?: boolean; retryOnNetworkError?: boolean } = {},
 ): Promise<TResult> {
+  // How long the call took, for the clickstream's performance events (its name and timing only).
+  const done = startOperationTiming(document as DocumentNode);
+  try {
+    const result = await sendRequest<TResult, TVars>(document, variables, options);
+    done(false, false);
+    return result;
+  } catch (error) {
+    // No HTTP status: the request never got an answer (offline, DNS, timeout).
+    done(true, error instanceof ApiError && error.status === undefined);
+    throw error;
+  }
+}
+
+/**
+ * The headers every call carries: identity, device, surface, platform and
+ * consent. Exported for the clickstream's REST uploads, which must arrive with
+ * exactly what a GraphQL call would.
+ */
+export async function clientHeaders(
+  options: { auth?: boolean } = {},
+): Promise<Record<string, string>> {
   const headers: Record<string, string> = {};
   if (options.auth) {
     const token = await getAuthToken();
@@ -130,7 +152,15 @@ export async function graphqlRequest<TResult, TVars extends object = Record<stri
   // call that forgot to check consent still cannot write it (twin of mWeb's
   // apollo.ts).
   headers[CONSENT_HEADER] = consentHeaderValue(useConsentStore.getState().choice);
+  return headers;
+}
 
+async function sendRequest<TResult, TVars extends object>(
+  document: TypedDocumentNode<TResult, TVars> | DocumentNode,
+  variables: TVars | undefined,
+  options: { auth?: boolean; retryOnNetworkError?: boolean },
+): Promise<TResult> {
+  const headers = await clientHeaders(options);
   const canRetry = isQuery(document as DocumentNode);
   let lastError: unknown;
   for (let i = 0; i < MAX_ATTEMPTS; i++) {

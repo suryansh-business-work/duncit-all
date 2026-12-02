@@ -235,7 +235,7 @@ it('keeps the answer’s audio beside the app when the phone has no cache folder
   let hookFn: typeof useAskDuncitVoice = useAskDuncitVoice;
   let written: jest.Mock = jest.fn();
   // One React for the hook and the renderer, or its hooks have no dispatcher.
-  const react = jest.requireActual<unknown>('react');
+  const react = jest.requireActual<object>('react');
   jest.isolateModules(() => {
     jest.doMock('react', () => react);
     // A fresh copy of the file-system mock, read by the hook as it loads.

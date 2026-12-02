@@ -91,7 +91,12 @@ export default function AuthHero({ room, gap, children }: Readonly<Props>) {
         }}
       />
       <ThemeProvider theme={onPhoto}>
-        <Box sx={{ position: 'relative', bgcolor: scrim.ground, px: 2, pb: `${gap + LIP}px` }}>
+        {/* A nested ThemeProvider changes no CSS on its own: without `color` here
+          the heading's lead inherits the light page's dark body ink onto the scrim. */}
+        <Box
+          data-testid="auth-hero-ground"
+          sx={{ position: 'relative', bgcolor: scrim.ground, color: 'text.primary', px: 2, pb: `${gap + LIP}px` }}
+        >
           <Box sx={{ width: '100%', maxWidth: 420, mx: 'auto', px: 1 }}>{children}</Box>
         </Box>
       </ThemeProvider>

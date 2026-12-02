@@ -4,6 +4,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { dark } from '@duncit/auth-tokens';
 import AuthBackground from '../AuthBackground';
 import AuthHero from '../AuthHero';
 import AuthHeading from '../AuthHeading';
@@ -73,6 +74,17 @@ describe('AuthHero', () => {
     // The heading is IN the hero band — it can never slide off the photo.
     expect(within(hero).getByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
     expect(screen.queryByTestId('auth-backdrop-video')).not.toBeInTheDocument();
+  });
+
+  it('inks the heading in the dark theme on the scrim, even when the page is light', () => {
+    branding.image = 'https://cdn.test/login.jpg';
+    wrap(
+      <AuthHero room={140} gap={24}>
+        <h1>Welcome back</h1>
+      </AuthHero>,
+    );
+    // Unstyled heading text inherits this, so "Welcome" stays legible over the photo.
+    expect(screen.getByTestId('auth-hero-ground')).toHaveStyle({ color: dark.ink });
   });
 
   it('prefers the video over the image, muted, looping and inline so a phone can autoplay it', () => {

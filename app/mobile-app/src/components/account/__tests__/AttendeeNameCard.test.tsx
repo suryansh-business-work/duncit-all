@@ -9,11 +9,19 @@ import { renderWithProviders } from '@/utils/test-utils';
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 
 const mockRequest = graphqlRequest as jest.Mock;
-const checked = (choice: string) => screen.getByTestId(`attendee-name-${choice}`).props['aria-checked'];
+const checked = (choice: string) =>
+  screen.getByTestId(`attendee-name-${choice}`).props['aria-checked'];
 
 /** Answers the read with `stored`, and the write with `write`. */
-function serve(stored: string | null, write: () => Promise<unknown> = async () => ({ setMyAttendeeNameDisplay: 'FULL_NAME' })) {
-  mockRequest.mockImplementation((document: unknown) => (document === MyAttendeeNameDisplayDocument ? Promise.resolve({ myAttendeeNameDisplay: stored }) : write()));
+function serve(
+  stored: string | null,
+  write: () => Promise<unknown> = async () => ({ setMyAttendeeNameDisplay: 'FULL_NAME' }),
+) {
+  mockRequest.mockImplementation((document: unknown) =>
+    document === MyAttendeeNameDisplayDocument
+      ? Promise.resolve({ myAttendeeNameDisplay: stored })
+      : write(),
+  );
 }
 
 beforeEach(() => mockRequest.mockReset());
@@ -32,7 +40,11 @@ describe('AttendeeNameCard', () => {
     renderWithProviders(<AttendeeNameCard />);
     await waitFor(() => expect(mockRequest).toHaveBeenCalledWith(MyAttendeeNameDisplayDocument));
     fireEvent.press(screen.getByTestId('attendee-name-FULL_NAME'));
-    await waitFor(() => expect(mockRequest).toHaveBeenCalledWith(SetMyAttendeeNameDisplayDocument, { display: 'FULL_NAME' }));
+    await waitFor(() =>
+      expect(mockRequest).toHaveBeenCalledWith(SetMyAttendeeNameDisplayDocument, {
+        display: 'FULL_NAME',
+      }),
+    );
     expect(checked('FULL_NAME')).toBe(true);
   });
 
@@ -44,7 +56,11 @@ describe('AttendeeNameCard', () => {
     fireEvent.press(screen.getByTestId('attendee-name-ANONYMOUS'));
     expect(await screen.findByText('Your choice could not be saved. Try again.')).toBeTruthy();
     expect(checked('FIRST_NAME')).toBe(true);
-    expect(error).toHaveBeenCalledWith('AttendeeNameCard', 'save', expect.objectContaining({ error: expect.any(Error) }));
+    expect(error).toHaveBeenCalledWith(
+      'AttendeeNameCard',
+      'save',
+      expect.objectContaining({ error: expect.any(Error) }),
+    );
     error.mockRestore();
   });
 
@@ -52,7 +68,9 @@ describe('AttendeeNameCard', () => {
     const error = jest.spyOn(logs.mobileApp, 'error').mockImplementation(() => undefined);
     mockRequest.mockRejectedValue(new Error('offline'));
     renderWithProviders(<AttendeeNameCard />);
-    await waitFor(() => expect(error).toHaveBeenCalledWith('AttendeeNameCard', 'load', expect.anything()));
+    await waitFor(() =>
+      expect(error).toHaveBeenCalledWith('AttendeeNameCard', 'load', expect.anything()),
+    );
     fireEvent.press(screen.getByTestId('attendee-name-FIRST_NAME'));
     expect(mockRequest).toHaveBeenCalledTimes(1);
     error.mockRestore();

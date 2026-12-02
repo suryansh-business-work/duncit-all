@@ -3,7 +3,12 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE, TOUCH_TARGET } from '@duncit/buttons-native';
 import { logs } from '@duncit/logs';
-import { ATTENDEE_NAME_DISPLAYS, ATTENDEE_NAME_LABEL_KEY, attendeeNameDisplayOf, type AttendeeNameDisplayChoice } from '@duncit/utils';
+import {
+  ATTENDEE_NAME_DISPLAYS,
+  ATTENDEE_NAME_LABEL_KEY,
+  attendeeNameDisplayOf,
+  type AttendeeNameDisplayChoice,
+} from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { AttendeeNameDisplay } from '@/generated/graphql/graphql';
@@ -89,7 +94,11 @@ export function AttendeeNameCard() {
               paddingVertical={8}
               pressStyle={PRESS_STYLE.row}
             >
-              <MaterialIcons name={checked ? 'radio-button-checked' : 'radio-button-unchecked'} size={20} color={checked ? primary : color} />
+              <MaterialIcons
+                name={checked ? 'radio-button-checked' : 'radio-button-unchecked'}
+                size={20}
+                color={checked ? primary : color}
+              />
               <Text flex={1} fontSize={14} color="$color">
                 {text}
               </Text>

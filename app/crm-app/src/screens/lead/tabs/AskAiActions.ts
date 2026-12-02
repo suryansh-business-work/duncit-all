@@ -3,6 +3,7 @@ import { crmLeadAiReminderUpdate } from '@duncit/utils';
 
 import { CrmAppCreateReminderDocument } from '@/graphql/reminders';
 import { CrmAppUpdateReminderDocument } from '@/graphql/remindersExtra';
+import { trackFollowupScheduled } from '@/features/analytics/crmEvents';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
@@ -64,8 +65,8 @@ export function useAskAiActions({ kind, id, setActionStatus, onChanged }: Option
     refsOf: (m: AskAiMessage): ActionRef[] =>
       m.actions.map((action, index) => ({ messageId: m.id, index, action })),
     createReminder: (ref: ActionRef) =>
-      run(ref, () =>
-        gqlRequest(CrmAppCreateReminderDocument, {
+      run(ref, async () => {
+        await gqlRequest(CrmAppCreateReminderDocument, {
           input: {
             entity_type: kind,
             lead_id: id,
@@ -73,8 +74,9 @@ export function useAskAiActions({ kind, id, setActionStatus, onChanged }: Option
             due_at: ref.action.due_at ?? '',
             notes: ref.action.notes ?? '',
           },
-        }),
-      ),
+        });
+        trackFollowupScheduled(kind, id, 'ask_ai');
+      }),
     applyUpdate: (ref: ActionRef) =>
       run(ref, () =>
         gqlRequest(CrmAppUpdateReminderDocument, {

@@ -9,8 +9,10 @@ import { configureLogs, detectEnvironment, fireAndForget, httpTransport, logs } 
 import config from './tamagui.config';
 import { config as appConfig } from '@/constants/config';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ClickstreamRoot } from '@/components/clickstream';
 import { LaunchSplashGate } from '@/components/LaunchSplash';
 import { AppNavigation } from '@/navigation/AppNavigation';
+import { startProductAnalytics } from '@/services/product-analytics';
 import { peekToken } from '@/services/session';
 import { useAppSession } from '@/hooks/useAppSession';
 import { resolveColorMode, useAppearanceStore } from '@/stores/appearance.store';
@@ -50,18 +52,22 @@ export default function App() {
       'appearance',
     );
   }, []);
+  // Usage analytics: lifecycle, screens and touches (ClickstreamRoot), once the notice is acknowledged.
+  useEffect(() => startProductAnalytics(), []);
 
   return (
     <ErrorBoundary scope="root" route="App">
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <SafeAreaProvider>
-          <TamaguiProvider config={config} defaultTheme={scheme}>
-            <Theme name={scheme}>
-              <AppNavigation dark={scheme === 'dark'} />
-            </Theme>
-          </TamaguiProvider>
-        </SafeAreaProvider>
-        {launching ? <LaunchSplashGate onDone={() => setLaunching(false)} /> : null}
+        <ClickstreamRoot>
+          <SafeAreaProvider>
+            <TamaguiProvider config={config} defaultTheme={scheme}>
+              <Theme name={scheme}>
+                <AppNavigation dark={scheme === 'dark'} />
+              </Theme>
+            </TamaguiProvider>
+          </SafeAreaProvider>
+          {launching ? <LaunchSplashGate onDone={() => setLaunching(false)} /> : null}
+        </ClickstreamRoot>
       </GestureHandlerRootView>
     </ErrorBoundary>
   );

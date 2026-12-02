@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { Text, XStack, YStack } from 'tamagui';
 import {
@@ -8,6 +9,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { trackQualityScoreViewed } from '@/features/analytics/crmEvents';
 import { StateView } from '@/components/StateView';
 import { ToneChip } from '@/components/ToneChip';
 import type { LeadKind } from '@/features/leads/leadKinds';
@@ -71,6 +73,7 @@ function CriteriaList({ result }: Readonly<{ result: Result }>) {
 /** The breakdown itself, read only when the sheet is open. */
 function QuickViewBody({ kind, id }: Readonly<{ kind: LeadKind; id: string }>) {
   const { t } = useTranslation();
+  useEffect(() => trackQualityScoreViewed(kind, id, 'quick_view'), [kind, id]);
   const query = useGqlQuery(
     CrmAppLeadQualityQuickViewDocument,
     { entity_type: kind, lead_id: id },

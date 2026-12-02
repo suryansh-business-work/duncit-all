@@ -144,3 +144,22 @@ jest.mock('expo-sharing', () => ({
 }));
 
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn().mockResolvedValue(true) }));
+
+// Usage analytics is fire-and-forget plumbing every button press, text field,
+// screen change and business action touches; suites must not build the
+// tracker or reach the network through it. Its own spec unmocks it, and a
+// business-event spec asserts what reached trackProductEvent.
+jest.mock('@/services/product-analytics', () => ({
+  trackCurrentScreen: jest.fn(),
+  trackPress: jest.fn(),
+  trackProductEvent: jest.fn(),
+  startProductAnalytics: jest.fn(() => () => undefined),
+  reportRenderError: jest.fn(),
+  clickstreamFeature: jest.fn(() => false),
+  trackFormField: jest.fn(),
+  registerTrackedView: jest.fn(),
+  unregisterTrackedView: jest.fn(),
+  scheduleExposureMeasure: jest.fn(),
+  rootTouchHandlers: { onTouchStart: jest.fn(), onTouchEnd: jest.fn(), onTouchCancel: jest.fn() },
+  setRecordingRoot: jest.fn(),
+}));

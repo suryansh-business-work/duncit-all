@@ -14,6 +14,7 @@ import { IconButton } from '@/components/mobile/IconButton';
 import { StateView } from '@/components/StateView';
 import { TabBar } from '@/components/TabBar';
 import { MOBILE } from '@/constants/design';
+import { trackLeadViewed } from '@/features/analytics/crmEvents';
 import { isLeadKind, type LeadKind } from '@/features/leads/leadKinds';
 import { useLead } from '@/features/leads/useLead';
 import { RefreshSignal, useRefreshSignal } from '@/hooks/refreshSignal';
@@ -46,6 +47,7 @@ function LeadDetail({ kind, id, opened }: Readonly<Props>) {
   }, [refetch]);
   const [signal, refreshTab] = useRefreshSignal();
   const shown = useRef(false);
+  useEffect(() => trackLeadViewed(kind, id), [kind, id]);
 
   useEffect(() => {
     if (opened.tab) setTab(opened.tab);

@@ -1,9 +1,10 @@
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useController, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { Input, Label, Text, TextArea, XStack, YStack, useTheme } from 'tamagui';
 
 import { RADII } from '@/constants/design';
+import { trackFormField } from '@/services/product-analytics';
 
 interface Props<T extends FieldValues> {
   control: Control<T>;
@@ -78,6 +79,11 @@ export function TextField<T extends FieldValues>({
   // AI prompt, say) gave two inputs one id, which React Native warns about.
   const id = `field-${name}-${useId()}`;
   const error = fieldState.error?.message;
+  // Form metadata for usage analytics (only while its switch is on): the field's name, never its value.
+  const invalid = Boolean(fieldState.error);
+  useEffect(() => {
+    if (invalid) trackFormField('invalid', name);
+  }, [invalid, name]);
   const pill = variant === 'pill';
   const shared = {
     id,
@@ -85,7 +91,11 @@ export function TextField<T extends FieldValues>({
     onChangeText: numeric
       ? (text: string) => field.onChange(toNumber(text, numeric.nullable))
       : field.onChange,
-    onBlur: field.onBlur,
+    onFocus: () => trackFormField('focus', name),
+    onBlur: () => {
+      field.onBlur();
+      trackFormField('blur', name, fieldText(field.value) !== '');
+    },
     placeholder: pill ? label : placeholder,
     // The theme's muted text: still 4.5:1 on the field in light and dark mode.
     placeholderTextColor: '$muted',

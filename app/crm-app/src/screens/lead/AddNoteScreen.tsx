@@ -3,6 +3,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import { Text } from 'tamagui';
 
 import { FormLayout } from '@/components/mobile/FormLayout';
+import { trackMessageLogged } from '@/features/analytics/crmEvents';
 import { CrmAppAddNoteDocument } from '@/graphql/leads';
 import { NoteForm, noteToHtml, type NoteValues } from '@/forms/note';
 import { gqlRequest } from '@/services/graphql.client';
@@ -30,6 +31,7 @@ export function AddNoteScreen() {
           body_text: body,
         },
       });
+      trackMessageLogged(params.kind, params.id, 'note');
       haptics.success();
       navigation.goBack();
     } catch (err) {

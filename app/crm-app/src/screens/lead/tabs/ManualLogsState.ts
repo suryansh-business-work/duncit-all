@@ -12,6 +12,7 @@ import {
 } from '@/graphql/leadTabsB';
 import { LEAD_QUERY_FIELD, type LeadKind } from '@/features/leads/leadKinds';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
+import { trackMessageLogged } from '@/features/analytics/crmEvents';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { kindVars } from './parts/tabTypes';
@@ -84,9 +85,10 @@ export function useManualLogs(kind: LeadKind, id: string, onChanged: () => void)
     deleting,
     /** Rejects with the server's reason; the composer shows it. */
     create: (value: LogContent) =>
-      busy(setSaving, () =>
-        gqlRequest(CrmAppAddManualLogDocument, { input: { ...target, ...content(value) } }),
-      ),
+      busy(setSaving, async () => {
+        await gqlRequest(CrmAppAddManualLogDocument, { input: { ...target, ...content(value) } });
+        trackMessageLogged(kind, id, 'manual_log');
+      }),
     update: (logId: string, value: LogContent) =>
       busy(setSaving, () =>
         gqlRequest(CrmAppUpdateManualLogDocument, {

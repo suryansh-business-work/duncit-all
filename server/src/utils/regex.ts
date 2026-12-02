@@ -52,3 +52,9 @@ export const TRAILING_PUNCTUATION = /[.,!?;:)\]}]{1,10}$/;
  * package — keep the two in step). Linear: no nested quantifier can overlap.
  */
 export const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** A Mongo ObjectId as 24 lowercase hex characters. Anchored, one character class: linear. */
+export const OBJECT_ID_HEX = /^[a-f0-9]{24}$/;
+
+/** A calendar day as YYYY-MM-DD. Anchored, fixed length: linear. */
+export const YMD_DATE = /^\d{4}-\d{2}-\d{2}$/;

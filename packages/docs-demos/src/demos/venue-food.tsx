@@ -8,11 +8,14 @@ import {
   foodOrderNextStep,
   foodPriceDisplay,
   foodTableFromParam,
+  hiddenFoodErrorKey,
+  hiddenFoodErrorMessage,
   kitchenNextStep,
   kitchenUrgency,
   parseFoodTables,
   toFoodMenuSaveInput,
   venueKitchenPath,
+  type FoodFormPart,
   type FoodMenuFormValues,
   type FoodMenuMode,
   type FoodOwnerStats,
@@ -84,6 +87,11 @@ interface PriceMock {
   saving_display: string;
 }
 
+interface PartMock {
+  part: FoodFormPart;
+  errors: Record<string, unknown>;
+}
+
 interface TablesMock {
   typed: string;
   scanned: string;
@@ -152,6 +160,22 @@ export default defineDemos('venue-food', [
     note: 'Display only — the guest pays price. Set saving_display to AMOUNT, or an MRP at or below the price, and watch the strikethrough change or go.',
     mock: { price: '120', original_price: '150', saving_display: 'PERCENT' },
     compute: (mock) => ({ 'foodPriceDisplay': foodPriceDisplay(mock) }),
+  }),
+  defineDemo<PartMock>({
+    id: 'menu-vs-settings',
+    title: 'Food Menu vs Food Settings: a refusal on the other page',
+    note: 'Each page draws one half of the food block but saves the whole venue. Switch part between menu, settings and all, and see which refusal is named above the form.',
+    mock: {
+      part: 'menu',
+      errors: {
+        food_menu: [{ name: { type: 'custom', message: 'Give this menu item a name' } }],
+        food_ordering: { enabled: { type: 'custom', message: 'No Razorpay account is linked yet' } },
+      },
+    },
+    compute: (mock) => ({
+      'Named above the form': hiddenFoodErrorMessage(mock.errors, mock.part),
+      'Sentence key': mock.part === 'all' ? null : hiddenFoodErrorKey(mock.part),
+    }),
   }),
   defineDemo<TablesMock>({
     id: 'tables-and-videos',

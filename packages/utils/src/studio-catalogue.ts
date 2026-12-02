@@ -66,7 +66,7 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'food-menu', label: 'foodMenu', hint: 'foodMenuHint', copy: 'foodMenu', icon: 'menu', group: 'food', path: '/venues/food-menu', route: 'VenueFoodMenu', portal: '/venues/food-menu' }),
     option({ key: 'food-orders', label: 'foodOrders', hint: 'foodOrdersHint', copy: 'foodOrders', icon: 'orders', group: 'food', path: '/venues/food-orders', route: 'VenueFoodOrders', portal: '/venues/food-orders' }),
     option({ key: 'food-coupons', label: 'foodCoupons', hint: 'foodCouponsHint', copy: 'foodCoupons', icon: 'orders', group: 'food', path: '/venues/food-coupons', route: 'VenueFoodCoupons', portal: '/venues/food-coupons' }),
-    option({ key: 'food-settings', label: 'foodSettings', hint: 'foodSettingsHint', copy: 'foodSettings', icon: 'settings', group: 'food', portal: '/venues/food-settings', consoleOnly: true }),
+    option({ key: 'food-settings', label: 'foodSettings', hint: 'foodSettingsHint', copy: 'foodSettings', icon: 'settings', group: 'food', path: '/venues/food-settings', route: 'VenueFoodSettings', portal: '/venues/food-settings' }),
     // Finance.
     option({ key: 'earnings', label: 'venueEarnings', hint: 'venueEarningsHint', copy: 'venueEarnings', icon: 'earnings', group: 'finance', path: '/venues/earnings', route: 'VenueEarnings', portal: '/venues/earnings' }),
     WITHDRAWAL,

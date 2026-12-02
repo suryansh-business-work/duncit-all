@@ -166,6 +166,7 @@ export type RootStackParamList = {
   /** Venue Options → the food desk: Food Dashboard, Food Orders, Food Coupons. */
   VenueFoodDashboard: undefined;
   VenueFoodMenu: undefined;
+  VenueFoodSettings: undefined;
   VenueFoodOrders: undefined;
   VenueFoodCoupons: undefined;
   /** Venue Options → Rented Items. */

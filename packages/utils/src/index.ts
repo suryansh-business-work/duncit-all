@@ -646,6 +646,8 @@ export {
   foodLicencesToValues,
   foodTablesToValues,
 } from './venue-food-menu';
+// Food Menu vs Food Settings: which half of the food block a page draws.
+export { hiddenFoodErrorKey, hiddenFoodErrorMessage, type FoodFormPart } from './food-form-part';
 // A dish's struck-through MRP and its saving label — display only, never charged.
 export {
   FOOD_CURRENCY_QUERY,

@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { useForm } from 'react-hook-form';
+import { useForm, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { foodMenuLimitsOf, makeFoodMenuSchema } from '@duncit/forms/schemas';
-import { foodMenuToValues, parseApiError, toFoodMenuSaveInput } from '@duncit/utils';
+import { foodMenuToValues, hiddenFoodErrorKey, hiddenFoodErrorMessage, parseApiError, toFoodMenuSaveInput } from '@duncit/utils';
 import { UPDATE_VENUE_FOOD_MENU } from '../../documents';
 import FoodGstinField from '../fields/FoodGstinField';
 import { sendsFoodAccount } from '../fields/FoodOrderingFields';
@@ -21,7 +21,16 @@ import type { FoodMenuFormProps, FoodMenuFormValues } from './food-menu.types';
  * nothing typed is lost; a save re-opens the form on the server's copy, so a
  * new dish carries the id it was given.
  */
-export default function FoodMenuForm({ venue, config, mode, account, upload, idPrefix, onSaved }: Readonly<FoodMenuFormProps>) {
+export default function FoodMenuForm({
+  venue,
+  config,
+  mode,
+  account,
+  upload,
+  idPrefix,
+  part = 'all',
+  onSaved,
+}: Readonly<FoodMenuFormProps>) {
   const { t } = useTranslation();
   const [apiError, setApiError] = useState<string | null>(null);
   const editsAccount = sendsFoodAccount(account);
@@ -45,15 +54,21 @@ export default function FoodMenuForm({ venue, config, mode, account, upload, idP
       const saved = res.data?.updateApprovedVenue;
       if (!saved) return;
       reset(foodMenuToValues(saved));
-      notifySuccess(t('venueFoodOwner.menu.saved'));
+      notifySuccess(t(part === 'settings' ? 'venueFoodOwner.menu.settingsSaved' : 'venueFoodOwner.menu.saved'));
       onSaved?.(saved);
     } catch (error) {
       setApiError(parseApiError(error));
     }
   };
 
+  // A rule broken on the other page's half stops the save — say where to fix it.
+  const refused = (errors: FieldErrors<FoodMenuFormValues>) => {
+    const message = hiddenFoodErrorMessage(errors, part);
+    setApiError(message && t(hiddenFoodErrorKey(part), { vars: { message } }));
+  };
+
   return (
-    <Stack spacing={2.5} component="form" onSubmit={handleSubmit(submit)} noValidate data-testid={`${idPrefix}-form`}>
+    <Stack spacing={2.5} component="form" onSubmit={handleSubmit(submit, refused)} noValidate data-testid={`${idPrefix}-form`}>
       {apiError && (
         <Alert severity="error" data-testid={`${idPrefix}-error`}>
           {apiError}
@@ -67,6 +82,7 @@ export default function FoodMenuForm({ venue, config, mode, account, upload, idP
         idPrefix={idPrefix}
         venueName={venue.venue_name}
         hasSavedTables={(venue.food_tables ?? []).length > 0}
+        part={part}
         gstin={<FoodGstinField control={control} name="gstin" savedGstin={savedGstin} mode={mode} idPrefix={idPrefix} />}
       />
       <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>

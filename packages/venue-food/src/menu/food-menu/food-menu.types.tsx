@@ -1,4 +1,4 @@
-import type { FoodMenuConfig, FoodMenuMode, FoodMenuVenue } from '@duncit/utils';
+import type { FoodFormPart, FoodMenuConfig, FoodMenuMode, FoodMenuVenue } from '@duncit/utils';
 import type { FoodPhotoUpload } from '../fields/FoodDishPhotos';
 import type { FoodAccountMode } from '../fields/FoodOrderingFields';
 
@@ -19,6 +19,8 @@ export interface FoodMenuFormProps {
   upload: FoodPhotoUpload;
   /** Roots the form's test ids. */
   idPrefix: string;
+  /** Which half of the food block this page draws. Default both. */
+  part?: FoodFormPart;
   /** The server's copy after a save. */
   onSaved?: (venue: FoodMenuVenue) => void;
 }

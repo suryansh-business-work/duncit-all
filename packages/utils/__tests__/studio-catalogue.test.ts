@@ -131,6 +131,12 @@ describe('STUDIO_OPTION_LIST', () => {
     );
     expect(food).toEqual(['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'].map((key) => `VENUE:${key}`));
   });
+
+  it('opens Food Settings in every app, beside the Food Menu that no longer holds the food switch', () => {
+    const settings = findStudioOption('VENUE', 'food-settings');
+    expect(settings).toMatchObject({ path: '/venues/food-settings', route: 'VenueFoodSettings', portal: '/venues/food-settings' });
+    expect(settings?.consoleOnly).toBeFalsy();
+  });
 });
 
 describe('STUDIO_SHARED_SECTIONS', () => {

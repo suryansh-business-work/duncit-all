@@ -85,6 +85,7 @@ import {
   VenueFoodDashboardScreen,
   VenueFoodMenuScreen,
   VenueFoodOrdersScreen,
+  VenueFoodSettingsScreen,
 } from '@/screens/VenueFoodDeskScreens';
 import { withProductGate } from '@/navigation/withProductGate';
 import { Stack } from './stack';
@@ -176,6 +177,7 @@ export function renderCoreScreens() {
       <Stack.Screen name="VenueChats" component={VenueChatsScreen} />
       <Stack.Screen name="VenueFoodDashboard" component={VenueFoodDashboardScreen} />
       <Stack.Screen name="VenueFoodMenu" component={VenueFoodMenuScreen} />
+      <Stack.Screen name="VenueFoodSettings" component={VenueFoodSettingsScreen} />
       <Stack.Screen name="VenueFoodOrders" component={VenueFoodOrdersScreen} />
       <Stack.Screen name="VenueFoodCoupons" component={VenueFoodCouponsScreen} />
       <Stack.Screen name="VenueRentedItems" component={VenueRentedItemsScreen} />

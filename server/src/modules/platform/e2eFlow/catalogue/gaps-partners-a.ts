@@ -11,18 +11,18 @@ export const PARTNER_GAP_FLOWS_A: readonly CatalogueFlow[] = [
   {
     name: 'Partners: Venue Food Menu',
     description:
-      'The Food Menu page at /venues/food-menu in partners-app.duncit.com: the shared @duncit/venue-food editor for an APPROVED venue\'s dishes, QR ordering, the Razorpay account guests pay and the GST on food, saved through updateApprovedVenue.',
+      'The Food Menu page at /venues/food-menu in partners-app.duncit.com: the shared @duncit/venue-food editor for an APPROVED venue\'s dishes, saved through updateApprovedVenue. Whether the venue serves food, QR ordering, the Razorpay account guests pay and the GST on food are set on Food Settings (/venues/food-settings).',
     sub_flows: [
       {
         name: 'Switch food on and publish a menu for an approved venue',
-        description: 'An owner of an APPROVED venue turns on offers_food, adds dishes with food type, spice level, price and photos, and saves through updateApprovedVenue; the public venue (publicVenue) then returns offers_food true and the saved dishes.',
+        description: 'An owner of an APPROVED venue turns on offers_food on Food Settings, adds dishes on the Food Menu with food type, spice level, price and photos, and saves through updateApprovedVenue; the public venue (publicVenue) then returns offers_food true and the saved dishes.',
         steps: [
-          ['Sign in to partners-app.duncit.com as a VENUE_OWNER with an APPROVED venue and open /venues/food-menu', 'Header "Food Menu" with hint "The dishes guests can order and how ordering works"; the menu editor card renders for the selected venue'],
-          ['Turn on "Does this venue offer food?"', 'The menu section appears with "Add menu item" and the empty text "No menu items yet."'],
-          ['Click "Add menu item" and fill "Item name" = Paneer Tikka, "Menu section" = Starters, "Price" = 249, "Food type" = Vegetarian, "Spice level" = Medium', 'The dish card shows the typed values with no field errors'],
+          ['Sign in to partners-app.duncit.com as a VENUE_OWNER with an APPROVED venue that serves no food and open /venues/food-menu', 'Header "Food Menu" with hint "The dishes guests can order, with prices and photos"; an info alert reads "This venue does not serve food yet. Switch food on in Food Settings, then list your dishes here." with the button "Open Food Settings"'],
+          ['Click "Open Food Settings", turn on "Does this venue offer food?" and save, then open /venues/food-menu again', 'The menu shows the empty text "No menu items yet." and the button "Add your first dish"; the food switch, ordering and GST fields are not on this page'],
+          ['Click "Add your first dish" and fill "Item name" = Paneer Tikka, "Menu section" = Starters, "Price" = 249, "Food type" = Vegetarian, "Spice level" = Medium', 'The dish card shows the typed values with no field errors'],
           ['Click "Add photo" on the dish and upload one image (ImageKit)', 'A thumbnail appears and the counter reads "Photos (1 of 5)"'],
           ['Click "Save"', 'updateApprovedVenue is sent with offers_food true and food_menu; a success toast "Food menu saved" shows and the form reloads on the server copy (the dish now has an id)'],
-          ['Reload /venues/food-menu', 'The switch is still on and Paneer Tikka is listed with price 249, Vegetarian, Medium and its photo'],
+          ['Reload /venues/food-menu', 'Paneer Tikka is listed with price 249, Vegetarian, Medium and its photo'],
           ['Query publicVenue for this venue signed out (or open its public venue page)', 'offers_food is true and food_menu contains Paneer Tikka with the saved fields; food_ordering.razorpay_integration_id is null in the public answer'],
         ],
       },
@@ -33,7 +33,7 @@ export const PARTNER_GAP_FLOWS_A: readonly CatalogueFlow[] = [
           ['On /venues/food-menu for an approved food venue, clear a dish name and click "Save"', 'Field error "Give this menu item a name"; no mutation is sent'],
           ['Set the dish "Price" to 0, then to 100001, clicking "Save" each time', 'Field error "Enter a price of at least 1", then "The price cannot be more than 100000"'],
           ['Add photos to one dish until 5 are attached', 'The counter reads "Photos (5 of 5)" and no sixth photo can be added'],
-          ['Set "QR order discount %" to 91 and click "Save"', 'Field error "Enter a whole number from 0 to 90"'],
+          ['On /venues/food-settings set "QR order discount %" to 91 and click "Save"', 'Field error "Enter a whole number from 0 to 90"'],
           ['Send updateApprovedVenue directly with a dish price of 100001', 'Refused with BAD_USER_INPUT "Enter a price between 1 and 100000 for "<dish name>""'],
           ['Send updateApprovedVenue directly with 6 images on one dish, then with 201 dishes, then food_ordering.discount_pct 91', 'Refused: ""<dish name>" can have at most 5 photos", then "A menu can list at most 200 items", then "The discount must be a whole number from 0 to 90"; the venue is unchanged'],
         ],
@@ -42,10 +42,10 @@ export const PARTNER_GAP_FLOWS_A: readonly CatalogueFlow[] = [
         name: 'Pick or add the Razorpay account guests pay',
         description: 'The owner picks one of their own connected Razorpay accounts (myPartnerIntegrations) or adds one through the Integrations connection dialog; QR ordering cannot be switched on without a connected account and an available dish, the server only accepts the owner\'s own connected account, and secrets are never returned.',
         steps: [
-          ['On /venues/food-menu (food on, one available dish, no account picked) look at "Online ordering & payments"', 'Intro "Guests pay this Razorpay account directly. Duncit does not hold or settle this money."; the "Accept food orders from the venue QR" switch is disabled with hint "Pick a connected Razorpay account and keep at least one menu item available first."'],
+          ['On /venues/food-settings (food on, one available dish, no account picked) look at "Online ordering & payments"', 'Intro "Guests pay this Razorpay account directly. Duncit does not hold or settle this money."; the "Accept food orders from the venue QR" switch is disabled with hint "Pick a connected Razorpay account and keep at least one menu item available first."'],
           ['Open the "Razorpay account" select', 'Options are "No account" plus each saved Razorpay connection with "Test mode" / "Live mode — real money" or its failed-check message; helper "Only an account that passed its connection check can be picked."'],
           ['Click "Add Razorpay account", fill "Connection name" and the test key id + secret, click "Save & test connection"', 'savePartnerIntegration runs; toast "Connection saved"; a connection that passed its check is picked automatically in the select'],
-          ['Turn on "Accept food orders from the venue QR" and click "Save"', '"Food menu saved"; after reload the account is still picked and the switch is on'],
+          ['Turn on "Accept food orders from the venue QR" and click "Save"', 'The venue saves; after reload the account is still picked and the switch is on'],
           ['Inspect the myPartnerIntegrations response in the network tab', 'Only id, provider, label, status and brands are returned; no key secret value is present'],
           ['Send updateApprovedVenue with food_ordering.enabled true and razorpay_integration_id empty', 'Refused: "Connect a Razorpay account before taking food orders"'],
           ['Send updateApprovedVenue with another owner\'s Razorpay connection id', 'Refused: "That Razorpay account does not belong to the owner of this venue" (an unverified own account gives "That Razorpay account has not passed its connection check yet")'],
@@ -55,9 +55,9 @@ export const PARTNER_GAP_FLOWS_A: readonly CatalogueFlow[] = [
         name: 'GST override and GSTIN on food invoices',
         description: 'With the override off a venue\'s food orders use Finance\'s food tax defaults; with "Set this venue\'s own GST" on, its own mode and GST % (0-28) apply. The server resolves tax_mode/gst_pct, so totals prove it. A valid GSTIN is saved once, locked for the owner and printed on the invoice.',
         steps: [
-          ['Under "GST on food" on /venues/food-menu leave "Set this venue\'s own GST" off and place a test QR order', 'The order total uses the Finance Food Menu default (tax mode and GST %)'],
+          ['Under "GST on food" on /venues/food-settings leave "Set this venue\'s own GST" off and place a test QR order', 'The order total uses the Finance Food Menu default (tax mode and GST %)'],
           ['Turn on "Set this venue\'s own GST", choose "GST added to prices", set "GST %" to 29 and click "Save"', 'Field error "GST must be a whole number from 0 to 28."; nothing is saved'],
-          ['Set "GST %" to 12 and click "Save"', '"Food menu saved"; a new QR order is priced with 12% added on top of the menu prices'],
+          ['Set "GST %" to 12 and click "Save"', 'The venue saves; a new QR order is priced with 12% added on top of the menu prices'],
           ['Type an invalid "GST number (GSTIN)" such as 12345 and click "Save"', 'Field error "Enter a valid 15-character GSTIN, like 22ABCDE1234F1Z5." (server: "Enter a valid 15-character GSTIN")'],
           ['Enter a valid GSTIN and save, then reload', 'The GSTIN shows read-only with helper "Printed on every food invoice. It is locked once saved — ask Duncit support to change it."'],
           ['Send updateApprovedVenue as the owner with a different GSTIN', 'Refused FORBIDDEN: "The GST number cannot be changed once saved — ask Duncit support to change it"'],

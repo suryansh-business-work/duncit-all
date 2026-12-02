@@ -123,6 +123,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     // The venue's food desk, on mWeb's paths.
     VenueFoodDashboard: 'venues/food-dashboard',
     VenueFoodMenu: 'venues/food-menu',
+    VenueFoodSettings: 'venues/food-settings',
     VenueFoodOrders: 'venues/food-orders',
     VenueFoodCoupons: 'venues/food-coupons',
     VenueRentedItems: 'venues/rented-items',

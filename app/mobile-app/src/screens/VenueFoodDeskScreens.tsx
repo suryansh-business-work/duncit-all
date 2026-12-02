@@ -10,8 +10,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 /**
  * Venue Options → the food desk (/venues/food-dashboard, /food-menu,
- * /food-orders, /food-coupons): the selected venue's Food Dashboard, food
- * menu, order board and food coupons — the Tamagui twins of the tools the Partners console, the Venues
+ * /food-settings, /food-orders, /food-coupons): the selected venue's Food
+ * Dashboard, food menu, food settings, order board and food coupons — the Tamagui twins of the tools the Partners console, the Venues
  * console and mWeb mount from @duncit/venue-food, on the same @duncit/utils
  * documents, labels and @duncit/forms rules.
  */
@@ -28,12 +28,22 @@ export function VenueFoodDashboardScreen() {
   );
 }
 
-/** The menu is where food is switched on, so it shows for every venue — no "no food" stop. */
+/** Shows for every venue: one that serves no food is pointed at Food Settings. */
 export function VenueFoodMenuScreen() {
   const { t } = useTranslation();
   return (
     <FoodDeskFrame title={t('mweb.studioOptions.foodMenu')} testID="venue-food-menu-screen">
-      {(venueId) => <VenueFoodMenuBody venueId={venueId} />}
+      {(venueId) => <VenueFoodMenuBody venueId={venueId} part="menu" />}
+    </FoodDeskFrame>
+  );
+}
+
+/** Food Settings is where food is switched on, so it shows for every venue — no "no food" stop. */
+export function VenueFoodSettingsScreen() {
+  const { t } = useTranslation();
+  return (
+    <FoodDeskFrame title={t('mweb.studioOptions.foodSettings')} testID="venue-food-settings-screen">
+      {(venueId) => <VenueFoodMenuBody venueId={venueId} part="settings" />}
     </FoodDeskFrame>
   );
 }

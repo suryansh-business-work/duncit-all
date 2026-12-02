@@ -692,6 +692,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "analytics.slice.shopRto": ["Returned to sender"],
   "analytics.slice.appTrackInternal": ["Internal testing"],
   "analytics.slice.appTrackProduction": ["Production"],
+  // Studio: "serves food" and ordering moved from the Food Menu to Food Settings.
+  "mweb.studioOptions.foodMenuHint": ["The dishes guests can order and how ordering works"],
+  "mweb.studioOptions.foodSettingsHint": ["Licences, online ordering, GST number and tables"],
   "analytics.leaderboard.aiPlayVersionsHint": [
     "Each version codeâ€™s active devices on the last day, with its installs, crashes and ANRs in this period.",
   ],

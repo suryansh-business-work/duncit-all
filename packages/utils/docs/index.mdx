@@ -5038,6 +5038,11 @@ screen (`components/venue-food-desk/menu/`). The rules are `@duncit/forms/schema
   `admin` may change it. `toFoodMenuSaveInput` is both in one save.
 - **Gates**: `canTakeFoodOrders(menu, accountReady)`, `isFoodMenuEditable(venue)` (approved only).
 - `foodSpiceLabel` (in `venue-food-owner`) names a spice level, beside `foodDietLabel`.
+- **Halves** (`food-form-part`): `FoodFormPart` is `'menu'` (the dishes — Food Menu), `'settings'`
+  (everything else — Food Settings) or `'all'`. Each half still saves the whole venue, so
+  `hiddenFoodErrorMessage(errors, part)` returns the first refusal on a field that half does not
+  draw, and `hiddenFoodErrorKey(part)` the sentence that names the page to fix it on
+  (`venueFoodOwner.menu.fixInSettings` / `fixInMenu`). Web and native both use them.
 
 ```ts
 import { foodMenuToValues, toFoodMenuSaveInput } from '@duncit/utils';

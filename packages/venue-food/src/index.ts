@@ -15,6 +15,7 @@ export { default as VenueKitchenScreens, type VenueKitchenScreensProps } from '.
 export { default as VenueFoodCoupons } from './coupons/VenueFoodCoupons';
 export type { VenueFoodTableProps } from './types';
 export { default as VenueFoodMenu, type VenueFoodMenuProps } from './menu/VenueFoodMenu';
+export type { FoodFormPart } from './menu/food-menu';
 
 // The food block's fields, for a venue form that holds them beside its other
 // sections (the Partners venue form, the Venues console editor). The rules are

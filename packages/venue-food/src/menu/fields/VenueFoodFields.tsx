@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useWatch, type FieldValues } from 'react-hook-form';
 import { Divider, Stack } from '@mui/material';
-import type { FoodMenuConfig } from '@duncit/utils';
+import type { FoodFormPart, FoodMenuConfig } from '@duncit/utils';
 import FoodDishList from './FoodDishList';
 import type { FoodPhotoUpload } from './FoodDishPhotos';
 import FoodLicenceFields from './FoodLicenceFields';
@@ -25,6 +25,9 @@ export interface VenueFoodFieldsProps<T extends FieldValues, TOut = T> extends F
   /** Draw the dish list. Off on the Partner console's Food Settings page, which
    * sets up everything but the menu (Food > Menu edits that). Default on. */
   showMenu?: boolean;
+  /** Which half to draw: the dishes only (Food Menu), everything but the
+   * dishes (Food Settings), or both. Default both. */
+  part?: FoodFormPart;
 }
 
 /**
@@ -44,8 +47,14 @@ export default function VenueFoodFields<T extends FieldValues, TOut = T>({
   venueName,
   hasSavedTables = false,
   showMenu = true,
+  part = 'all',
 }: Readonly<VenueFoodFieldsProps<T, TOut>>) {
   const offersFood = useWatch({ control, name: offersFoodPath<T>() }) === true;
+  const dishes = <FoodDishList control={control} config={config} upload={upload} idPrefix={idPrefix} />;
+
+  // Food Menu: the dishes alone — "serves food" and the rest are Food Settings'.
+  if (part === 'menu') return offersFood ? dishes : null;
+  const showDishes = showMenu && part === 'all';
 
   return (
     <Stack spacing={2.5}>
@@ -53,10 +62,10 @@ export default function VenueFoodFields<T extends FieldValues, TOut = T>({
       {offersFood && (
         <>
           <FoodLicenceFields control={control} upload={upload} idPrefix={idPrefix} />
-          {showMenu && (
+          {showDishes && (
             <>
               <Divider flexItem />
-              <FoodDishList control={control} config={config} upload={upload} idPrefix={idPrefix} />
+              {dishes}
             </>
           )}
           <Divider flexItem />

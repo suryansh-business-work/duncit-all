@@ -6,18 +6,27 @@ import { VenueFoodMenuBody } from '@/components/venue-food-desk/menu/VenueFoodMe
 import { useFoodMenu } from '@/hooks/useFoodMenu';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockNavigate = jest.fn();
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
 jest.mock('@/hooks/useFoodMenu', () => ({ useFoodMenu: jest.fn() }));
 // The form has its own suite; here it only has to show which venue it was handed.
 jest.mock('@/components/venue-food-desk/menu/FoodMenuForm', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Text } = require('react-native');
   return {
-    FoodMenuForm: ({ venue, onSaved }: { venue: { id: string }; onSaved: unknown }) => (
-      <Text
-        testID="food-menu-form-stub"
-        onPress={() => (onSaved as (mockSaved: unknown) => void)(venue)}
-      >
-        {venue.id}
+    FoodMenuForm: ({
+      venue,
+      part,
+      onSaved,
+    }: {
+      venue: { id: string };
+      part: string;
+      onSaved: (mockSaved: unknown) => void;
+    }) => (
+      <Text testID="food-menu-form-stub" onPress={() => onSaved(venue)}>
+        {`${venue.id}:${part}`}
       </Text>
     ),
   };
@@ -34,11 +43,11 @@ const CONFIG: FoodMenuConfig = {
   food_table_limit: 20,
 };
 
-const venue = (status: string): FoodMenuVenue => ({
+const venue = (status: string, offersFood = true): FoodMenuVenue => ({
   id: 'v1',
   venue_name: 'Sunset Cafe',
   status,
-  offers_food: true,
+  offers_food: offersFood,
   food_menu: [],
 });
 
@@ -71,7 +80,7 @@ afterEach(() => {
 describe('VenueFoodMenuBody', () => {
   it('shows the spinner while the first read is in flight', () => {
     mockState({ isLoading: true });
-    renderWithProviders(<VenueFoodMenuBody venueId="v1" />);
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
     expect(screen.getByLabelText('Loading…')).toBeOnTheScreen();
     expect(screen.queryByTestId('food-menu-form-stub')).toBeNull();
@@ -80,15 +89,15 @@ describe('VenueFoodMenuBody', () => {
 
   it('keeps the form up while a refetch runs on a venue it already has', () => {
     mockState({ isLoading: true, venue: venue('APPROVED'), config: CONFIG });
-    renderWithProviders(<VenueFoodMenuBody venueId="v1" />);
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
     expect(screen.queryByLabelText('Loading…')).toBeNull();
-    expect(screen.getByTestId('food-menu-form-stub')).toHaveTextContent('v1');
+    expect(screen.getByTestId('food-menu-form-stub')).toHaveTextContent('v1:menu');
   });
 
   it("shows the read's error and retries it", () => {
     mockState({ error: 'Network request failed' });
-    renderWithProviders(<VenueFoodMenuBody venueId="v1" />);
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
     expect(screen.getByTestId('food-menu-load-error')).toHaveTextContent('Network request failed', {
       exact: false,
@@ -99,7 +108,7 @@ describe('VenueFoodMenuBody', () => {
 
   it('falls back to the load-failed copy when the venue or the caps are missing', () => {
     mockState({ venue: venue('APPROVED'), config: null });
-    renderWithProviders(<VenueFoodMenuBody venueId="v1" />);
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
     expect(screen.getByTestId('food-menu-load-error')).toHaveTextContent(
       'Could not load the food menu settings.',
@@ -111,7 +120,7 @@ describe('VenueFoodMenuBody', () => {
   it("sends a venue still under review to the venue form's Food tab", () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     mockState({ venue: venue('PENDING'), config: CONFIG });
-    renderWithProviders(<VenueFoodMenuBody venueId="v1" />);
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
     expect(screen.getByTestId('food-menu-not-approved')).toHaveTextContent(
       'This venue is not approved yet.',
@@ -123,9 +132,30 @@ describe('VenueFoodMenuBody', () => {
     expect(openURL).toHaveBeenCalledWith(expect.stringMatching(/\/venues\/food-settings$/));
   });
 
+  it('points a venue that serves no food from the menu to Food Settings, where food is switched on', () => {
+    mockState({ venue: venue('APPROVED', false), config: CONFIG });
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
+
+    expect(screen.getByTestId('food-menu-food-off')).toHaveTextContent(
+      'This venue does not serve food yet. Switch food on in Food Settings, then list your dishes here.',
+      { exact: false },
+    );
+    expect(screen.queryByTestId('food-menu-form-stub')).toBeNull();
+    fireEvent.press(screen.getByTestId('food-menu-open-settings'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueFoodSettings');
+  });
+
+  it('opens Food Settings for a venue that serves no food, so food can be switched on', () => {
+    mockState({ venue: venue('APPROVED', false), config: CONFIG });
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="settings" />);
+
+    expect(screen.queryByTestId('food-menu-food-off')).toBeNull();
+    expect(screen.getByTestId('food-menu-form-stub')).toHaveTextContent('v1:settings');
+  });
+
   it("opens an approved venue's menu form and hands it the save callback", () => {
     mockState({ venue: venue('APPROVED'), config: CONFIG });
-    renderWithProviders(<VenueFoodMenuBody venueId="v1" />);
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
     fireEvent.press(screen.getByTestId('food-menu-form-stub'));
     expect(replaceVenue).toHaveBeenCalledWith(venue('APPROVED'));

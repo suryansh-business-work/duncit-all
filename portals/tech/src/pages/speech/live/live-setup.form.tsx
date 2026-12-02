@@ -23,13 +23,13 @@ interface Props {
 
 const HALF = { xs: 12, md: 6 } as const;
 
-/** Which models listen, and in which language. */
+/** Which model listens, and in which language. One at a time, so the machine is its own. */
 export default function LiveSetupForm({ models, listening, again, onStart, onStop }: Readonly<Props>) {
   const { t } = useTranslation();
   const schema = useMemo(() => makeLiveSchema(t), [t]);
   const { control, handleSubmit, formState } = useForm<LiveValues>({
     resolver: zodResolver(schema),
-    defaultValues: { models: models.map((model) => model.name), language: 'auto' },
+    defaultValues: { model: (models.find((model) => model.active) ?? models[0])?.name ?? '', language: 'auto' },
     mode: 'onChange',
   });
   const options = models.map(({ name, active }) => ({ value: name, label: active ? t('speech.live.modelOption', { vars: { name } }) : name }));
@@ -38,7 +38,7 @@ export default function LiveSetupForm({ models, listening, again, onStart, onSto
       <Stack spacing={2}>
         <Grid container spacing={2}>
           <Grid size={HALF}>
-            <RhfSelect control={control} name="models" multiple label={t('speech.live.models')} hint={t('speech.live.modelsHint')} options={options} disabled={listening} />
+            <RhfSelect control={control} name="model" label={t('speech.live.model')} hint={t('speech.live.modelHint')} options={options} disabled={listening} />
           </Grid>
           <Grid size={HALF}>
             <RhfSelect control={control} name="language" label={t('speech.live.language')} options={LANGUAGES.map((value) => ({ value, label: languageLabel(value, t) }))} disabled={listening} />

@@ -99,10 +99,10 @@ export const SPEECH_BUNDLE: NestedCatalogue = {
     live: {
       title: 'Live Test',
       subtitle: 'Speak, and read what each downloaded model hears as you speak. Nothing is recorded or kept.',
-      models: 'Models to test',
-      modelsHint: 'Only downloaded models are listed. Each one is timed alone, so testing several makes every one of them slower to catch up.',
+      model: 'Model to test',
+      modelHint: 'Only downloaded models are listed. One model is tested at a time, so it has the machine to itself and its speed is its own.',
+      modelRequired: 'Choose a model',
       modelOption: '{name} (active)',
-      modelsRequired: 'Choose at least one model',
       language: 'Language',
       noModels: 'No model is downloaded yet. Download one in Model Management.',
       openModels: 'Open Model Management',

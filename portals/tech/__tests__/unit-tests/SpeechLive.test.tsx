@@ -1,8 +1,8 @@
 /**
  * Tech › Speech Intelligence › Live Test. What has to hold: the microphone is
- * asked for only when pressed and always let go; every chosen model reads the
- * whole recording, once, whatever the others do; a busy one waits its turn; a
- * failed one says why and can go on from where it stopped.
+ * asked for only when pressed and always let go; one model at a time reads the
+ * whole recording, once; a busy one waits its turn while somebody speaks and
+ * stops once they stopped; a failed one says why and can go on from where it stopped.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
@@ -186,30 +186,32 @@ describe('the page', () => {
     expect(screen.getByText(/switched off/)).toBeInTheDocument();
   });
 
-  it('offers the downloaded models only, all of them chosen, and the way to download one', async () => {
+  it('offers the downloaded models only, the active one chosen, and the way to download one', async () => {
     seed([model('tiny', { installed: false })]);
     const { unmount } = renderWithProviders(<LivePage />);
     expect(screen.getByRole('link', { name: 'Open Model Management' })).toHaveAttribute('href', '/speech/models');
     expect(screen.queryByRole('button', { name: 'Start speaking' })).toBeNull();
     unmount();
-    seed([model('turbo', { active: true }), model('small'), model('tiny', { installed: false })]);
+    seed([model('small'), model('turbo', { active: true }), model('tiny', { installed: false })]);
     renderWithProviders(<LivePage />);
-    expect(screen.getByText('turbo (active), small')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Model to test' })).toHaveTextContent('turbo (active)');
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Model to test' }));
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['small', 'turbo (active)']);
     expect(getUserMedia).not.toHaveBeenCalled();
     expect(screen.queryByText(/Stopped at/)).toBeNull();
   });
 
-  it('needs a model before the microphone is asked for', async () => {
-    seed([model('small')]);
+  it('tests only the one model chosen', async () => {
+    seed([model('turbo', { active: true }), model('small')]);
     renderWithProviders(<LivePage />);
-    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Models to test' }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Model to test' }));
     fireEvent.click(screen.getByRole('option', { name: 'small' }));
-    expect(await screen.findByText('Choose at least one model')).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole('listbox'), { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
-    fireEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
-    await act(async () => undefined);
-    expect(getUserMedia).not.toHaveBeenCalled();
+    await startTest();
+    speak(10);
+    stopTest();
+    expect(await pane('small').findByText('Done', undefined, LONG)).toBeInTheDocument();
+    expect(screen.queryByTestId('live-turbo')).toBeNull();
+    expect(new Set(asked.map((request) => request.model))).toEqual(new Set(['small']));
   });
 });
 
@@ -222,7 +224,7 @@ describe('the microphone', () => {
     speak(12);
     expect(screen.getByText('Listening, 0:01 of 5:00')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'Microphone level' })).toHaveAttribute('aria-valuenow', '40');
-    expect(screen.getByRole('combobox', { name: 'Models to test' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('combobox', { name: 'Model to test' })).toHaveAttribute('aria-disabled', 'true');
     stopTest();
     expect(track.stop).toHaveBeenCalledTimes(1);
     expect(audio.closed).toBe(1);
@@ -285,8 +287,8 @@ describe('the microphone', () => {
 });
 
 describe('the models', () => {
-  it('each read what is said, show what may still change apart, and end with all of it', async () => {
-    seed([model('turbo', { active: true }), model('small')]);
+  it('reads what is said, shows what may still change apart, and ends with all of it', async () => {
+    seed([model('small'), model('turbo', { active: true })]);
     answer.mockImplementation(async ({ model: name, samples }: Asked) =>
       ok(piece({ model: name, load_ms: name === 'small' ? 2500 : 0, run_ms: samples / 32, audio_ms: samples / 16, segments: [line(0, 1000, `${name} namaste`), line(2000, 2900, `${name} booking`)] }))
     );
@@ -296,10 +298,9 @@ describe('the models', () => {
     expect(await pane('turbo').findByText('turbo booking', undefined, LONG)).toBeInTheDocument();
     expect(pane('turbo').getByRole('log')).toHaveTextContent(/^turbo namaste$/);
     expect(pane('turbo').getByText('Listening')).toBeInTheDocument();
-    expect(await pane('small').findByText('Loaded in 2.5 s', undefined, LONG)).toBeInTheDocument();
     expect(pane('turbo').queryByText(/Loaded in/)).toBeNull();
     stopTest();
-    for (const name of ['turbo', 'small']) {
+    for (const name of ['turbo']) {
       expect(await pane(name).findByText('Done', undefined, LONG)).toBeInTheDocument();
       // The first second is never read again: the last stretch is the two seconds after it.
       expect(pane(name).getByRole('log')).toHaveTextContent(`${name} namaste ${name} namaste ${name} booking`);
@@ -308,7 +309,8 @@ describe('the models', () => {
     }
     expect(new Set(asked.map((request) => request.token))).toEqual(new Set(['Bearer token-1']));
     // The language is worked out once, from the first words heard.
-    expect(asked.filter((request) => request.model === 'small').map((request) => request.language)).toEqual(['auto', 'hi']);
+    expect(asked.map((request) => request.language)).toEqual(['auto', 'hi']);
+    expect(screen.queryByTestId('live-small')).toBeNull();
   });
 
   it('a chosen language is the one asked for, and silence says nothing was heard', async () => {
@@ -358,15 +360,29 @@ describe('the models', () => {
     expect(asked.at(-1)?.samples).toBe(s(4));
   });
 
-  it('a failed one says why, leaves the others alone and goes on from there when asked', async () => {
-    seed([model('small'), model('tiny')]);
-    answer.mockImplementation(async ({ model: name }: Asked) => (name === 'tiny' ? refused(503, { message: 'There is not enough free memory.' }) : ok(piece({ segments: [line(0, 900, 'theek hai')] }))));
+  it('a busy one stops waiting once nobody speaks any more, and says why', async () => {
+    seed([model('small')]);
+    const replies: ((body: unknown) => void)[] = [];
+    answer.mockImplementation(() => new Promise((resolve) => { replies.push(resolve); }));
+    renderWithProviders(<LivePage />);
+    await startTest();
+    speak(10);
+    await waitFor(() => expect(replies).toHaveLength(1), LONG);
+    stopTest();
+    await act(async () => replies[0](refused(429, { error: 'QUEUE_FULL', message: 'Another model is being tested.' })));
+    expect(await pane('small').findByText('Another model is being tested.')).toBeInTheDocument();
+    expect(pane('small').getByText('Stopped')).toBeInTheDocument();
+    expect(asked).toHaveLength(1);
+  });
+
+  it('a failed one says why and goes on from there when asked', async () => {
+    seed([model('tiny', { active: true })]);
+    answer.mockResolvedValue(refused(503, { message: 'There is not enough free memory.' }));
     renderWithProviders(<LivePage />);
     await startTest();
     speak(10);
     expect(await pane('tiny').findByText('There is not enough free memory.', undefined, LONG)).toBeInTheDocument();
     stopTest();
-    expect(await pane('small').findByText('Done', undefined, LONG)).toBeInTheDocument();
     expect(pane('tiny').getByText('Stopped')).toBeInTheDocument();
     answer.mockResolvedValue(ok(piece({ segments: [line(0, 900, 'ab chala')] })));
     fireEvent.click(pane('tiny').getByRole('button', { name: 'Try again' }));

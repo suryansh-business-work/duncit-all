@@ -199,7 +199,9 @@ export function parseState(body) {
   }
 }
 
-const fmtInt = (value) => value.toLocaleString('en-US');
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+/** A token count with its short form in brackets once it reaches a thousand: 6,803,315 (6.8M). */
+const fmtInt = (value) => (value >= 1000 ? `${value.toLocaleString('en-US')} (${compact.format(value)})` : value.toLocaleString('en-US'));
 const fmtUsd = (value) => `$${value.toFixed(value >= 1 ? 2 : 3)}`;
 const costText = ({ usd, unpriced }) => (unpriced ? `${fmtUsd(usd)} + unpriced` : fmtUsd(usd));
 

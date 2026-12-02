@@ -256,15 +256,15 @@ describe('parseState + renderComment', () => {
   });
 
   it('opens with one line of total input, output and every model used', () => {
-    assert.ok(body.includes('**Input tokens:** 3,500 · **Output tokens:** 450 · **Models:** Claude Opus 5.5, Claude Sonnet 5.5'));
+    assert.ok(body.includes('**Input tokens:** 3,500 (3.5K) · **Output tokens:** 450 · **Models:** Claude Opus 5.5, Claude Sonnet 5.5'));
   });
 
   it('has one row per model (dated snapshots merged), costliest first, and a total row', () => {
     const rows = body.split('\n').filter((line) => line.startsWith('| ') && !line.startsWith('| Model'));
     assert.deepEqual(rows, [
-      '| Claude Opus 5.5 | 2,000 | 300 | $3.00 |',
-      '| Claude Sonnet 5.5 | 1,500 | 150 | $0.750 |',
-      '| **Total** | **3,500** | **450** | **$3.75** |',
+      '| Claude Opus 5.5 | 2,000 (2K) | 300 | $3.00 |',
+      '| Claude Sonnet 5.5 | 1,500 (1.5K) | 150 | $0.750 |',
+      '| **Total** | **3,500 (3.5K)** | **450** | **$3.75** |',
     ]);
   });
 
@@ -286,5 +286,18 @@ describe('parseState + renderComment', () => {
     assert.equal(parseState(`<!-- ${MARKER} {not json} -->`), null);
     assert.equal(parseState(`<!-- ${MARKER} {"models":{}} -->`), null);
     assert.equal(parseState(undefined), null);
+  });
+});
+
+describe('readable token counts', () => {
+  it('adds the short form in brackets from a thousand up, and leaves smaller counts plain', () => {
+    const models = {
+      'claude-opus-5-5': { input: 2_872_264_436, output: 6_803_315, usd: 1, unpriced: false },
+      'claude-haiku-5-5': { input: 999, output: 0, usd: 0, unpriced: false },
+    };
+    const body = renderComment({ models, lastSha: 'abc', pricing });
+    assert.ok(body.includes('| Claude Opus 5.5 | 2,872,264,436 (2.87B) | 6,803,315 (6.8M) | $1.00 |'));
+    assert.ok(body.includes('| Claude Haiku 5.5 | 999 | 0 | $0.000 |'));
+    assert.ok(body.includes('**Input tokens:** 2,872,265,435 (2.87B) · **Output tokens:** 6,803,315 (6.8M)'));
   });
 });

@@ -32,7 +32,7 @@ export default function StudioOptionsPage({ mode }: Readonly<Props>) {
   const entry = STUDIO_OPTIONS_ENTRY[mode];
   const roles = user?.roles;
   const sections = useMemo(
-    () => studioMenuSections(mode, studioOptionsFor(mode, roles ?? [], { autoPods, console: true })),
+    () => studioMenuSections(mode, studioOptionsFor(mode, roles ?? [], { autoPods })),
     [mode, roles, autoPods],
   );
   // The counts the sidebar already fetched — read from the same cache.

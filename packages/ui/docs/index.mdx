@@ -36,6 +36,7 @@ exports:
   - 'VenueBillSummaryProps'
   - 'StatCard'
   - 'SeeMoreFold'
+  - 'PayoutBreakdownRow'
   - 'usageColor'
   - 'StatusChip'
   - 'STATUS_CHIP_COLORS'
@@ -337,6 +338,21 @@ native app draws the same fold in Tamagui.
 | `moreLabel` / `lessLabel` | `string` | yes | — | The toggle's words, from the caller's bundle (`studioMenu.seeMore` / `seeLess`). |
 | `testId` | `string` | yes | — | The toggle's `data-testid`. |
 | `spacing` | `number` | no | `1.5` | MUI spacing between the parts. |
+
+### `PayoutBreakdownRow`
+
+One payout in a Host Share list: the pod's title, a status chip, the breakdown lines and the
+payable amount in the accent colour. Every word and number arrives ready to show — the
+lines come from `hostPayoutLines` / `hostPayoutTotal` in `@duncit/utils`, translated by
+the caller — so mWeb and the Partners console draw the same row from their own bundles.
+
+| Prop | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `title` | `string` | yes | The pod's title. |
+| `status` / `statusColor` | `string` / `'warning' | 'success' | 'error' | 'default'` | yes | The chip. |
+| `lines` | `{ label, value }[]` | yes | The breakdown above the payable amount. |
+| `total` | `{ label, value }` | yes | The payable amount. |
+| `testId` | `string` | yes | The row's `data-testid`. |
 
 ### `StatusChip`
 

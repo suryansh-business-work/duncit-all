@@ -145,7 +145,7 @@ describe('AppShell', () => {
     mount(partnerUser({ roles: ['USER', 'HOST'] }), '/host/dashboard');
     await screen.findByTestId('shell');
     const menu = screen.getAllByRole('listitem').map((item) => item.textContent);
-    for (const to of ['/host/options', '/host/dashboard', '/host/pods', '/host/requested-pods', '/host/draft-pods', '/host/publish', '/wallet']) {
+    for (const to of ['/host/options', '/host/dashboard', '/host/pods', '/host/requested-pods', '/host/draft-pods', '/host/publish', '/host/share', '/host/categories', '/wallet']) {
       expect(menu).toContain(to);
     }
   });

@@ -211,11 +211,10 @@ describe('studioOptionsFor', () => {
     }
   });
 
-  it('leaves an app screen the Partner console has no page for out of the console', () => {
-    const inConsole = studioOptionsFor('HOST', ['HOST'], { autoPods: true, console: true }).map((option) => option.key);
-    const appOnly = STUDIO_OPTION_LIST.HOST.filter((option) => option.appOnly).map((option) => option.key);
-    for (const key of appOnly) expect(inConsole).not.toContain(key);
-    expect(inConsole.length + appOnly.length).toBe(STUDIO_OPTION_LIST.HOST.length);
+  it('opens Host Share and Your Categories on their own Partner pages, as the apps do', () => {
+    const portal = (key: string) => STUDIO_OPTION_LIST.HOST.find((option) => option.key === key)?.portal;
+    expect(portal('share')).toBe('/host/share');
+    expect(portal('categories')).toBe('/host/categories');
   });
 
   it('is empty in User mode and for a studio the user does not hold', () => {

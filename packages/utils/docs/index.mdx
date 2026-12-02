@@ -520,6 +520,9 @@ exports:
   - 'TAB_ORDER'
   - 'venueOwnerStatTiles'
   - 'splitVenueOwnerStatTiles'
+  - 'hostPayoutLines'
+  - 'hostPayoutTotal'
+  - 'hostCategoryPath'
   - 'emptyVenueOwnerStats'
   - 'venueImages'
   - 'mwebAutoPodLabels'
@@ -918,7 +921,7 @@ Duncit Studio's menu — one catalogue (`studio-catalogue.ts`) that the Partner 
 
 Groups are the same on every surface, in `STUDIO_GROUP_ORDER`: Venue → top row (Dashboard, Calendar), Venues, Pods, Requests, Food, Finance; Host → Pods, Requests, Profile, Finance; Brand → Brands, Orders, Finance; Club Admin → Clubs, Requests, Finance. `studioMenuSections(mode, options)` returns them as `{ key, labelKey, items }` (the top row has no heading; empty groups are left out). `STUDIO_SHARED_SECTIONS` holds Help, Gig Jobs and Earn — the groups every studio ends with.
 
-`studioOptionsFor(mode, roles, { autoPods, console })` filters Auto Pods by its flag; with `console: true` it also leaves out `appOnly` screens the console has no page for yet. `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
+`studioOptionsFor(mode, roles, { autoPods })` filters Auto Pods by its flag; the Partner console and the apps list the same options. `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
 
 Studio search (`studio-search.ts`): `studioSearchEntries(modes, roles, { autoPods, current })` indexes every studio the person holds (the open one first, a shared page once) plus Help, Gig Jobs and Earn; `searchStudio(entries, query, t)` ranks title matches above search words above hints, ties in index order — so every surface lists the same results in the same order. `pushRecentStudioId` / `recentStudioEntries` keep the recent list shown while the query is empty.
 
@@ -2263,6 +2266,25 @@ venueCancelSuccessMessage(
 
 The Partners console keeps its own `applyVenuePodsQuery` (search, sort and paging over
 `@duncit/table`'s query state) beside these; that depends on the table and cannot come here.
+
+### A host's payouts — `host-payout`
+
+Host Share lists every completion payout with the breakdown the server froze when it was
+raised. `hostPayoutLines(breakdown)` answers the lines above the payable amount — "your
+amount" and "commission (n%)" on a v2 breakdown, venue bill / GST / Duncit on a legacy one —
+and `hostPayoutTotal(payout)` the payable line: approved amount, else the breakdown's, else
+the request, labelled "Payout" or "Your Commission (n%)". Each line is a `mweb.hostManage.*`
+key, its placeholder values and an amount; the caller translates. `hostCategoryPath` writes a
+host category as "Super › Category › Sub". The Partners console, mWeb and the native app all
+read these, so a host sees the same numbers under the same words everywhere.
+
+```ts
+hostPayoutLines({ version: 2, share_amount: 900, commission_pct: 10, commission_amount: 90 })
+// [{ key: 'mweb.hostManage.yourAmount2', value: 900 },
+//  { key: 'mweb.hostManage.commissionPct', vars: { pct: 10 }, value: 90 }]
+hostPayoutTotal({ approved_amount: null, amount_requested: 820, breakdown: { version: 2, payout_amount: 810 } })
+// { key: 'mweb.hostManage.payout', value: 810 }
+```
 
 ### The venue owner's dashboard — `venue-dashboard`
 

@@ -31,8 +31,8 @@ describe('StudioOptionsPage', () => {
     });
 
     expect(await screen.findByRole('heading', { name: 'Host Options' })).toBeTruthy();
-    // The console lists neither Auto Pods (flag off) nor the app-only screens.
-    const expected = STUDIO_OPTION_LIST.HOST.filter((option) => !option.autoPods && !option.appOnly);
+    // Every Host option but Auto Pods (flag off) — Host Share and Your Categories included.
+    const expected = STUDIO_OPTION_LIST.HOST.filter((option) => !option.autoPods);
     await screen.findByText('Start a new pod in a few steps');
     expect(optionLinks().map((link) => link.getAttribute('href'))).toEqual([
       ...expected.map((o) => o.portal),

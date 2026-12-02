@@ -150,19 +150,17 @@ export function studioOptionsEntryFor(
 
 /**
  * The studio's options in catalogue order, minus Auto Pods while its flag is
- * off and — on the Partner console (`console: true`) — minus the app screens
- * it has no page for yet. The apps keep every option: one with no screen of
- * theirs opens the Partner console. `[]` when the user does not hold the studio.
+ * off — the same list on the Partner console and the apps (an option an app
+ * has no screen for opens the Partner console). `[]` when the user does not
+ * hold the studio.
  */
 export function studioOptionsFor(
   mode: StudioMode,
   roles: readonly string[],
-  options: { autoPods: boolean; console?: boolean },
+  options: { autoPods: boolean },
 ): StudioOptionItem[] {
   if (!holdsStudio(mode, roles)) return [];
-  return STUDIO_OPTION_LIST[mode].filter(
-    (option) => (options.autoPods || !option.autoPods) && !(options.console && option.appOnly),
-  );
+  return STUDIO_OPTION_LIST[mode].filter((option) => options.autoPods || !option.autoPods);
 }
 
 /**

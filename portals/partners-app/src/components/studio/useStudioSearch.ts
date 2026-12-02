@@ -56,7 +56,7 @@ export function useStudioSearch(
   const { pathname, search } = useLocation();
   const modes = useMemo(() => visibleSections(roles, products).map((section) => section.mode), [roles, products]);
   const entries = useMemo(
-    () => studioSearchEntries(modes, roles ?? [], { autoPods, console: true, current }),
+    () => studioSearchEntries(modes, roles ?? [], { autoPods, current }),
     [modes, roles, autoPods, current],
   );
   const [recent, setRecent] = useState(readRecent);

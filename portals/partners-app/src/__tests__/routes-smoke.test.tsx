@@ -91,6 +91,8 @@ const ROUTES = [
   '/host/publish',
   '/host/pods',
   '/host/auto-pods',
+  '/host/share',
+  '/host/categories',
   '/become-host',
   '/ecomm-brand',
   '/ecomm/options',

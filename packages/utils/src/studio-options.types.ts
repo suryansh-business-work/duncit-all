@@ -82,9 +82,6 @@ export interface StudioOptionItem {
   autoPods?: boolean;
   /** The count behind the option's badge, when it has one. */
   badge?: StudioBadgeSource;
-  /** An app screen the Partner console has no page for yet — the console
-   * opens `portal` (its nearest page) instead. */
-  appOnly?: boolean;
   /** A Partner console page the apps have no screen for yet — the apps open it
    * in the Partner app. */
   consoleOnly?: boolean;

@@ -1530,6 +1530,14 @@ export {
   type VenueOwnerStatTile,
   type VenueOwnerStats,
 } from './venue-dashboard';
+export {
+  hostCategoryPath,
+  hostPayoutLines,
+  hostPayoutTotal,
+  type HostPayoutAmounts,
+  type HostPayoutBreakdown,
+  type HostPayoutLine,
+} from './host-payout';
 export { venueImages, type VenueImageSource } from './venue-images';
 export {
   venueCancelDisabledText,

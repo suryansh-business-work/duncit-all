@@ -88,10 +88,10 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'publish', label: 'publishHost', hint: 'publishHostHint', copy: 'publishHost', icon: 'publish', group: 'profile', path: '/host/publish', route: 'HostPublish', portal: '/host/publish' }),
     option({ key: 'banner-kit', label: 'bannerKit', hint: 'hostBannerKitHint', copy: 'hostBannerKit', icon: 'publish', group: 'profile', portal: '/host/banner-kit', consoleOnly: true }),
     option({ key: 'banners', label: 'banners', hint: 'bannersHint', copy: 'hostBanners', icon: 'publish', group: 'profile', portal: '/host/banners', consoleOnly: true }),
-    option({ key: 'categories', label: 'hostCategories', hint: 'hostCategoriesHint', copy: 'hostCategories', icon: 'categories', group: 'profile', path: '/host/categories', route: 'HostCategories', portal: '/host/dashboard', appOnly: true }),
+    option({ key: 'categories', label: 'hostCategories', hint: 'hostCategoriesHint', copy: 'hostCategories', icon: 'categories', group: 'profile', path: '/host/categories', route: 'HostCategories', portal: '/host/categories' }),
     VERIFICATION('profile'),
     // Finance.
-    option({ key: 'share', label: 'hostShare', hint: 'hostShareHint', copy: 'hostShare', icon: 'earnings', group: 'finance', path: '/host/share', route: 'HostShare', portal: '/host/dashboard', appOnly: true }),
+    option({ key: 'share', label: 'hostShare', hint: 'hostShareHint', copy: 'hostShare', icon: 'earnings', group: 'finance', path: '/host/share', route: 'HostShare', portal: '/host/share' }),
     WITHDRAWAL,
   ],
   ECOMM: [

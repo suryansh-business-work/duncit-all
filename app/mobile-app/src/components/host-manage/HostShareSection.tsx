@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { hostPayoutLines, hostPayoutTotal, type HostPayoutLine } from '@duncit/utils';
 
 import { EmptyLine } from '@/components/host-manage/HostRowParts';
 import { HostSectionHeader } from '@/components/host-manage/HostSectionHeader';
@@ -53,46 +54,15 @@ function PayoutLine({ label, value }: Readonly<{ label: string; value: string }>
   );
 }
 
-type Breakdown = NonNullable<HostPayout['breakdown']>;
-
-/** v2: "your amount − commission"; v1: the legacy venue-bill lines. */
-function BreakdownLines({
-  b,
-  symbol,
-}: Readonly<{ b: Breakdown | null | undefined; symbol: string }>) {
-  const { t } = useTranslation();
-  if (!b) return null;
-  const fmt = (n: number) => `${symbol}${(Number(n) || 0).toFixed(2)}`;
-  if (b.version >= 2) {
-    return (
-      <YStack gap={2}>
-        <PayoutLine label={t('mweb.hostManage.yourAmount')} value={fmt(b.share_amount)} />
-        <PayoutLine
-          label={`− Commission (${b.commission_pct}%)`}
-          value={fmt(b.commission_amount)}
-        />
-      </YStack>
-    );
-  }
-  return (
-    <YStack gap={2}>
-      <PayoutLine label={t('mweb.hostManage.venueBill')} value={fmt(b.venue_bill)} />
-      <PayoutLine label={`GST (${b.gst_pct}%)`} value={fmt(b.gst_amount)} />
-      <PayoutLine label={`Duncit Taken (${b.duncit_pct}%)`} value={fmt(b.duncit_amount)} />
-    </YStack>
-  );
-}
-
-function payableLabel(b: Breakdown | null | undefined) {
-  if (!b) return 'Your Commission';
-  if (b.version >= 2) return 'Payout';
-  return `Your Commission (${b.payout_pct}%)`;
-}
-
+/** One payout: its breakdown lines and payable amount from @duncit/utils — the
+ * same words and numbers mWeb and the Partners console show (rule 27). */
 function PayoutCard({ payout, symbol }: Readonly<{ payout: HostPayout; symbol: string }>) {
-  const b = payout.breakdown;
-  const fmt = (n: number) => `${symbol}${(Number(n) || 0).toFixed(2)}`;
-  const payable = payout.approved_amount ?? b?.payout_amount ?? payout.amount_requested;
+  const { t } = useTranslation();
+  const fmt = (n: number) => `${symbol}${n.toFixed(2)}`;
+  const label = (line: HostPayoutLine) =>
+    line.vars ? t(line.key, { vars: line.vars }) : t(line.key);
+  const lines = hostPayoutLines(payout.breakdown);
+  const total = hostPayoutTotal(payout);
   return (
     <YStack gap={6} paddingHorizontal={16} paddingVertical={14}>
       <XStack alignItems="center" gap={8}>
@@ -101,13 +71,19 @@ function PayoutCard({ payout, symbol }: Readonly<{ payout: HostPayout; symbol: s
         </Text>
         <StatusPill status={payout.status} />
       </XStack>
-      <BreakdownLines b={b} symbol={symbol} />
+      {lines.length > 0 ? (
+        <YStack gap={2}>
+          {lines.map((line) => (
+            <PayoutLine key={line.key} label={label(line)} value={fmt(line.value)} />
+          ))}
+        </YStack>
+      ) : null}
       <XStack justifyContent="space-between">
         <Text fontSize={14} fontWeight="600" color="$color">
-          {payableLabel(b)}
+          {label(total)}
         </Text>
         <Text fontSize={14} fontWeight="700" color="$accent">
-          {fmt(payable)}
+          {fmt(total.value)}
         </Text>
       </XStack>
     </YStack>
@@ -130,6 +106,7 @@ export function HostShareSection({
   refetch,
 }: Readonly<HostShareSectionProps>) {
   const navigation = useNavigation();
+  const { t } = useTranslation();
   useEffect(
     () => navigation.addListener('focus', () => fireAndForget(refetch())),
     [navigation, refetch],
@@ -137,7 +114,7 @@ export function HostShareSection({
 
   return (
     <YStack gap={12} testID="host-share-section">
-      <HostSectionHeader title="Host Share" count={payouts.length} />
+      <HostSectionHeader title={t('mweb.hostManage.hostShare')} count={payouts.length} />
       <RowGroup>
         {isLoading ? (
           <YStack paddingVertical={20} alignItems="center">
@@ -150,7 +127,7 @@ export function HostShareSection({
           </Text>
         ) : null}
         {!isLoading && !error && payouts.length === 0 ? (
-          <EmptyLine testID="host-share-empty" text="Complete a pod to see your share here." />
+          <EmptyLine testID="host-share-empty" text={t('mweb.hostManage.completeAPodToSeeYour')} />
         ) : null}
         {payouts.map((payout) => (
           <PayoutCard key={payout.id} payout={payout} symbol={symbol} />

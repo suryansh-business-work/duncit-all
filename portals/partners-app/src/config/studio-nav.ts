@@ -127,7 +127,7 @@ export function studioNestedNavItems(section: PartnerSection, autoPods: boolean,
   const entry = STUDIO_OPTIONS_ENTRY[section.mode];
   const sections = studioMenuSections(
     section.mode,
-    studioOptionsFor(section.mode, [section.role], { autoPods, console: true }),
+    studioOptionsFor(section.mode, [section.role], { autoPods }),
   );
   const allOptions: AppNavItem = { label: 'studioMenu.allOptions', labelKey: 'studioMenu.allOptions', to: entry.portal, icon: 'widgets' };
   const top = sections.find((menu) => menu.key === 'top')?.items.map((option) => optionNavItem(option, badges)) ?? [];

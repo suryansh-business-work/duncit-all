@@ -160,8 +160,8 @@ describe('HostShareSection', () => {
     expect(screen.getByText('WEIRD')).toBeOnTheScreen();
     // Pending payout (no approved amount) shows the breakdown's payout amount.
     expect(screen.getByText('₹700.00')).toBeOnTheScreen();
-    // v2 payout renders "your amount − commission = payout".
-    expect(screen.getByText('Your Amount')).toBeOnTheScreen();
+    // v2 payout renders "your amount − commission = payout", in mWeb's words.
+    expect(screen.getByText('Your amount')).toBeOnTheScreen();
     expect(screen.getByText('₹505.09')).toBeOnTheScreen();
     expect(screen.getByText('− Commission (10%)')).toBeOnTheScreen();
     expect(screen.getByText('₹50.51')).toBeOnTheScreen();

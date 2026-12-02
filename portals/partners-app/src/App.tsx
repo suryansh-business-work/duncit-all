@@ -6,7 +6,6 @@ import RegisterVenuePage from './pages/RegisterVenuePage';
 import WorkshopEventRequestsPage from './pages/workshop-event-requests-page/WorkshopEventRequestsPage';
 import VenueDashboardPage from './pages/venue-dashboard-page/VenueDashboardPage';
 import PodRequestDetailPage from './pages/pod-requests/detail/PodRequestDetailPage';
-import HostPodsPage from './pages/host-pods-page/HostPodsPage';
 import NearbyHostsPage from './pages/pod-requests/search/NearbyHostsPage';
 import NearbyVenuesPage from './pages/pod-requests/search/NearbyVenuesPage';
 import SlotDecisionPage from './pages/slot-decision-page/SlotDecisionPage';
@@ -52,6 +51,7 @@ import VenueRentedItemsPage from './pages/venue-rented-items-page/VenueRentedIte
 import { venueSetupRoutes } from './pages/venue-setup/venueSetupRoutes';
 import { bannerRoutes } from './pages/banner-kit-page/bannerRoutes';
 import { clubHostRoutes } from './pages/club-admin-hosts-page/clubHostRoutes';
+import { hostOptionRoutes } from './pages/host-options-pages/hostOptionRoutes';
 import HostPublishPage from './pages/publish-page/HostPublishPage';
 import {
   ClubsHub,
@@ -130,8 +130,7 @@ export default function App() {
       <Route path="/host/pods" element={authed(<HostPodsHub />)} />
       <Route path="/host/change-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/auto-pods" element={authed(<HostPodsHub />)} />
-      <Route path="/host/requested-pods" element={authed(<HostPodsPage page="requested" />)} />
-      <Route path="/host/draft-pods" element={authed(<HostPodsPage page="drafts" />)} />
+      {hostOptionRoutes(authed)}
       <Route path="/host/nearby-venues" element={authed(<NearbyVenuesPage />)} />
       <Route path="/host/pod-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/pod-requests/:id" element={authed(<PodRequestDetailPage side="HOST" />)} />

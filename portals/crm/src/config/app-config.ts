@@ -1,4 +1,5 @@
 import { parseEnvRoles, type AppConfig } from '@duncit/shell';
+import { CRM_COLOR_THEMES } from './colorThemes';
 
 /**
  * Per-app configuration. Single source of truth for the shared shell
@@ -22,7 +23,8 @@ export const appConfig = {
   requiredRoles: parseEnvRoles(import.meta.env.VITE_REQUIRED_ROLES, ['CRM_MANAGER']),
   tokenKey: 'crm_token',
   colorModeKey: 'crm_color_mode',
-  accent: { light: '#a5b4fc', main: '#6366f1', hover: '#4f46e5', active: '#4338ca' },
+  // The same colour themes the Duncit CRM app offers; the accent follows the one picked.
+  colorThemes: CRM_COLOR_THEMES,
   nav: [
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     {

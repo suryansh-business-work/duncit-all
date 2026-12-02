@@ -172,7 +172,7 @@ export function mountPortal(opts: MountPortalOptions): void {
         <ApolloProvider client={apolloClient}>
           <ShellRuntimeProvider graphqlUrl={graphqlUrl} tokenKey={config.tokenKey}>
             <UserProvider isAuthed={isAuthed} loadUser={loadUser} storageKey={userStorageKey ?? `${config.key}_user`}>
-              <DuncitThemeProvider accent={config.accent} storageKey={config.colorModeKey} extend={themeExtend}>
+              <DuncitThemeProvider accent={config.accent} colorThemes={config.colorThemes} storageKey={config.colorModeKey} extend={themeExtend}>
                 <AppLocaleProvider fallback={fallback}>
                   {/* `timeZoneAware`, as mWeb and native already mount it: without
                       it every portal renders dates in the VIEWER'S BROWSER zone

@@ -5260,9 +5260,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
     sidebar: {
       completeYourProfile: 'Complete your profile',
       refreshing: 'Refreshing your menu',
-      toggleDarkMode: 'Toggle dark mode',
-      // The visible label of the menu's dark-mode row (toggleDarkMode names the switch).
-      darkMode: 'Dark mode',
       // Captions for the two tiles that came down from the bottom bar. Every
       // other tile in that grid says what it is for, so these do too.
       chatsCaption: 'Your pod conversations',

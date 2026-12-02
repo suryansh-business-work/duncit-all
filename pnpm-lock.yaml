@@ -5391,6 +5391,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../../packages/app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../../packages/auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons

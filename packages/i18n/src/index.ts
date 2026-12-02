@@ -154,6 +154,7 @@ export {
   type MailCategoryCopy,
   type MailCategoryTranslate,
 } from './mail-preference';
+export { colorModeName, colorThemeName, type AppearanceTranslate } from './appearance';
 export {
   policyAcceptanceMethodLabel,
   type PolicyMethodTranslate,

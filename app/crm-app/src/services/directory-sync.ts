@@ -4,11 +4,12 @@ import type { Translator } from '@duncit/i18n';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { CrmTelephony } from 'crm-telephony';
 
-import accent from '../../crm-accent.json';
 import { CrmAppPhoneDirectoryDocument } from '@/graphql/comms';
 import { gqlRequest } from '@/services/graphql.client';
 import { readValue, STORAGE_KEYS, writeValue } from '@/services/secure-storage';
 import { currentTranslator } from '@/hooks/useTranslation';
+import { resolveColorMode, resolveCrmTheme, useAppearanceStore } from '@/stores/appearance.store';
+import { DEFAULT_CRM_THEME, accentOf } from '@/theme/colorThemes';
 import { LEAD_KINDS } from '@/features/leads/leadKinds';
 
 /**
@@ -48,15 +49,18 @@ export function nativeLabels(t: Translator['t']): Record<string, string> {
   return labels;
 }
 
-/** The design tokens the caller card and widget paint with, in the phone's current mode. */
-export function nativeTheme(scheme: 'light' | 'dark' | null | undefined): Record<string, string> {
+/** The design tokens the caller card and widget paint with: the app's mode and colour theme. */
+export function nativeTheme(
+  scheme: 'light' | 'dark' | null | undefined,
+  themeId: string = DEFAULT_CRM_THEME,
+): Record<string, string> {
   const m = scheme === 'dark' ? dark : light;
   return {
     surface: m.surface,
     ink: m.ink,
     muted: m.muted,
     soft: m.soft,
-    primary: accent.active,
+    primary: accentOf(themeId, scheme === 'dark' ? 'dark' : 'light').active,
     onPrimary: m.onPrimary,
   };
 }
@@ -77,11 +81,12 @@ export function directoryFile(
   rows: readonly DirectoryRow[],
   t: Translator['t'],
   scheme: 'light' | 'dark' | null | undefined,
+  themeId: string = DEFAULT_CRM_THEME,
 ) {
   return {
     version: 1,
     labels: nativeLabels(t),
-    theme: nativeTheme(scheme),
+    theme: nativeTheme(scheme, themeId),
     entries: rows.map((r) => ({
       k: r.phone_key,
       t: r.entity_type,
@@ -133,9 +138,10 @@ export const isDirectoryStale = (status: DirectoryStatus, now = Date.now()) =>
 export async function syncDirectory(): Promise<number> {
   if (!CrmTelephony) return 0;
   const rows = await fetchDirectory();
-  const scheme = Appearance.getColorScheme();
-  // RN reports 'unspecified' when the system has no preference; the card then follows light.
-  const file = directoryFile(rows, currentTranslator().t, scheme === 'unspecified' ? null : scheme);
+  // The card wears what the app wears: the saved mode ("system" = the phone's) and colour theme.
+  const { mode, colorTheme } = useAppearanceStore.getState();
+  const scheme = resolveColorMode(mode, Appearance.getColorScheme());
+  const file = directoryFile(rows, currentTranslator().t, scheme, resolveCrmTheme(colorTheme));
   await CrmTelephony.writeDirectory(JSON.stringify(file));
   await writeValue(STORAGE_KEYS.directorySyncedAt, `${Date.now()}|${rows.length}`);
   return rows.length;

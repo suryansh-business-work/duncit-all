@@ -106,6 +106,25 @@ light                       dark
 }                           }
 ```
 
+## Colour themes (Sidebar → Appearance)
+
+`colorThemes` holds nine themes — `violet`, `duncitRed`, `coral`, `saffron`, `emerald`,
+`teal`, `ocean`, `indigo`, `berry` — each a full `ModeColors` palette for `light` and
+`dark` plus an `accent` (`light`/`main`/`hover`/`active`) for the console-styled CRM app
+and portal. `colorThemeDefaults` is `{ theme: 'violet', mode: 'dark' }`, and the base
+`light`/`dark` exports **are** the Violet palettes, so code that reads them statically matches
+what a member first sees.
+
+- Which theme applies is decided in `@duncit/utils` (`resolveColorThemeId`, `colorThemePalettes`,
+  `colorThemeAccent`); Admin → Branding sets the default and the themes offered.
+- `scripts/verify-contrast.mjs` loops over every theme and mode with the same pairs as the base
+  palettes, so a theme can only ship when all of it clears AA.
+- Theme names are copy (`ui.colorTheme.<id>`, resolved by `colorThemeName` in `@duncit/i18n`),
+  never stored here.
+- Adding a theme: add it to `tokens.json`, the `ColorThemeId` union in `tokens.d.ts`,
+  `COLOR_THEME_IDS` in the server's `settings/color-themes.ts` (a unit test reads this file and
+  fails on drift), and its name to `ui.colorTheme` with a literal in `colorThemeName`.
+
 ## Contrast roles (WCAG 2.2 AA)
 
 Every value above is chosen for a **role**, and `node scripts/verify-contrast.mjs` fails CI
@@ -114,8 +133,8 @@ red it should look:
 
 | Role | Token | Guarantee |
 | --- | --- | --- |
-| A filled call to action | `primary` under `onPrimary` | white text 4.81:1; `primaryHover` / `primaryActive` are darker, never lighter |
-| Red **text** — links, "See all", active tab, focus ring | `accent` | at least 4.5:1 on `bg`, `surface` and `soft` of its mode |
+| A filled call to action | `primary` under `onPrimary` | white text at least 4.5:1 in every theme; `primaryHover` / `primaryActive` are darker, never lighter |
+| Theme-coloured **text** — links, "See all", active tab, focus ring | `accent` | at least 4.5:1 on `bg`, `surface` and `soft` of its mode |
 | A filled `accent` chip | `accent` under `onAccent` | 4.5:1 — dark ink in dark mode, where `accent` is light |
 | Logo, illustration, decorative icon, large display heading | `brand` | none — it is the exact brand red `#f82c2e` and fails as body text (3.5:1 on `bg`) |
 | Secondary text | `muted` | 4.5:1 on `bg`, `surface` and `soft` |

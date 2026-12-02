@@ -28,19 +28,30 @@ beforeEach(() => {
 describe('Appearance', () => {
   const store = (SecureStore as unknown as { __store: Map<string, string> }).__store;
 
-  it('follows the phone until a mode is picked, keeps the pick, and can follow the phone again', async () => {
+  it('opens on Dark until a mode is picked, keeps the pick, and can follow the phone', async () => {
     useAppearanceStore.setState({ mode: null });
     renderWithTheme(<AppearanceCard />);
-    expect(screen.getByTestId('appearance-system')).toBeChecked();
-    await act(async () => fireEvent.press(screen.getByTestId('appearance-dark')));
-    expect(useAppearanceStore.getState().mode).toBe('dark');
     expect(screen.getByTestId('appearance-dark')).toBeChecked();
-    expect(store.get('duncit_crm_color_mode')).toBe('dark');
     await act(async () => fireEvent.press(screen.getByTestId('appearance-light')));
+    expect(useAppearanceStore.getState().mode).toBe('light');
+    expect(screen.getByTestId('appearance-light')).toBeChecked();
     expect(store.get('duncit_crm_color_mode')).toBe('light');
     await act(async () => fireEvent.press(screen.getByTestId('appearance-system')));
-    expect(useAppearanceStore.getState().mode).toBeNull();
-    expect(store.has('duncit_crm_color_mode')).toBe(false);
+    expect(useAppearanceStore.getState().mode).toBe('system');
+    expect(store.get('duncit_crm_color_mode')).toBe('system');
+  });
+
+  it('offers the nine colour themes, Violet first, and keeps the one picked', async () => {
+    useAppearanceStore.setState({ colorTheme: null });
+    renderWithTheme(<AppearanceCard />);
+    expect(screen.getByText('Colour theme')).toBeOnTheScreen();
+    expect(screen.getByTestId('appearance-theme-violet').props['aria-checked']).toBe(true);
+    for (const name of ['Violet', 'Duncit Red', 'Ocean', 'Berry'])
+      expect(screen.getByText(name)).toBeOnTheScreen();
+    await act(async () => fireEvent.press(screen.getByTestId('appearance-theme-ocean')));
+    expect(useAppearanceStore.getState().colorTheme).toBe('ocean');
+    expect(screen.getByTestId('appearance-theme-ocean').props['aria-checked']).toBe(true);
+    expect(store.get('duncit_crm_color_theme')).toBe('ocean');
   });
 });
 

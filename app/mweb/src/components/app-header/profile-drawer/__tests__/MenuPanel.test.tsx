@@ -10,7 +10,17 @@ vi.mock('react-router', async () => {
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
-const colorState = { mode: 'light' as 'light' | 'dark', toggle: vi.fn(), set: vi.fn() };
+const colorState = {
+  mode: 'light' as 'light' | 'dark',
+  preference: 'light' as 'light' | 'dark' | 'system',
+  themeId: 'violet',
+  themeIds: ['violet', 'ocean', 'emerald'],
+  locked: false,
+  toggle: vi.fn(),
+  set: vi.fn(),
+  setPreference: vi.fn(),
+  setTheme: vi.fn(),
+};
 vi.mock('../../../../ColorModeContext', () => ({ useColorMode: () => colorState }));
 
 const studioState = { mode: 'USER', setMode: vi.fn() };
@@ -85,6 +95,9 @@ describe('MenuPanel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     colorState.mode = 'light';
+    colorState.preference = 'light';
+    colorState.themeId = 'violet';
+    colorState.locked = false;
     studioState.mode = 'USER';
     flagValue = false;
     userInfo.me.is_email_verified = true;
@@ -197,20 +210,39 @@ describe('MenuPanel', () => {
     expect(screen.queryByText('Switch role')).not.toBeInTheDocument();
   });
 
-  it('reflects light mode and toggles color mode from the switch', () => {
+  it('keeps the mode out of Account and offers it in Appearance, above Log out', () => {
     renderPanel();
     expand('account');
-    expect(screen.getByTestId('LightModeIcon')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('switch', { name: 'Toggle dark mode' }));
-    expect(colorState.toggle).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('switch', { name: 'Toggle dark mode' })).not.toBeInTheDocument();
+    const appearance = screen.getByTestId('sidebar-appearance');
+    expect(appearance.compareDocumentPosition(screen.getByTestId('sidebar-logout')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId('appearance-mode-light')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByTestId('appearance-mode-system'));
+    expect(colorState.setPreference).toHaveBeenCalledWith('system');
   });
 
-  it('shows the dark-mode icon and a checked switch when in dark mode', () => {
+  it('lists the offered colour themes and switches to the one tapped', () => {
+    renderPanel();
+    expect(screen.getByRole('radio', { name: 'Violet' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('radio', { name: 'Ocean' }));
+    expect(colorState.setTheme).toHaveBeenCalledWith('ocean');
+    expect(screen.queryByTestId('appearance-theme-reset')).not.toBeInTheDocument();
+  });
+
+  it('offers a way back to the default theme once another is chosen', () => {
+    colorState.themeId = 'emerald';
+    renderPanel();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset to Violet' }));
+    expect(colorState.setTheme).toHaveBeenCalledWith('violet');
+  });
+
+  it('greys the mode out and says why while a festive look pins it', () => {
+    colorState.locked = true;
     colorState.mode = 'dark';
     renderPanel();
-    expand('account');
-    expect(screen.getByTestId('DarkModeIcon')).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Toggle dark mode' })).toBeChecked();
+    expect(screen.getByTestId('appearance-mode-dark')).toBeDisabled();
+    expect(screen.getByText('A festive look sets the mode right now.')).toBeInTheDocument();
   });
 
   it('renders the policies section only when policies exist', () => {

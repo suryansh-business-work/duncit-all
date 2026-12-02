@@ -2,7 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 
 import { gqlRequest } from '@/services/graphql.client';
 import { STORAGE_KEYS } from '@/services/secure-storage';
-import { resolveColorMode, useAppearanceStore } from '../appearance.store';
+import { resolveColorMode, resolveCrmTheme, useAppearanceStore } from '../appearance.store';
 import { DEFAULT_FEATURES, parseFeatures, useFeaturesStore } from '../features.store';
 import { useLocaleStore } from '../locale.store';
 import { usePostCallStore } from '../postCall.store';
@@ -166,11 +166,16 @@ describe('post-call hand-off', () => {
 });
 
 describe('appearance', () => {
-  it('follows the phone until a choice is made, then keeps it across launches', async () => {
-    expect(resolveColorMode(null, 'dark')).toBe('dark');
-    expect(resolveColorMode(null, null)).toBe('light');
+  it('opens dark until a choice is made, then keeps it across launches', async () => {
+    expect(resolveColorMode(null, 'light')).toBe('dark');
+    expect(resolveColorMode('system', 'light')).toBe('light');
+    expect(resolveColorMode('system', null)).toBe('light');
+    expect(resolveColorMode('system', 'dark')).toBe('dark');
     useAppearanceStore.getState().toggle('light');
     expect(useAppearanceStore.getState().mode).toBe('dark');
+    useAppearanceStore.getState().toggle('dark');
+    expect(useAppearanceStore.getState().mode).toBe('light');
+    useAppearanceStore.getState().toggle('light');
     expect(resolveColorMode('dark', 'light')).toBe('dark');
     await waitForWrite();
     useAppearanceStore.setState({ mode: null });
@@ -178,12 +183,32 @@ describe('appearance', () => {
     expect(useAppearanceStore.getState().mode).toBe('dark');
   });
 
-  it('goes back to following the phone, across launches too', async () => {
-    useAppearanceStore.getState().choose('dark');
+  it('remembers "follow the phone", and forgetting the choice goes back to the default', async () => {
+    useAppearanceStore.getState().choose('system');
     await waitForWrite();
+    useAppearanceStore.setState({ mode: null });
+    await useAppearanceStore.getState().hydrate();
+    expect(useAppearanceStore.getState().mode).toBe('system');
     useAppearanceStore.getState().choose(null);
     await waitForWrite();
     expect(store.has(STORAGE_KEYS.colorMode)).toBe(false);
+    await useAppearanceStore.getState().hydrate();
+    expect(useAppearanceStore.getState().mode).toBeNull();
+  });
+
+  it('keeps the colour theme across launches, and paints Violet for an unknown one', async () => {
+    expect(resolveCrmTheme(null)).toBe('violet');
+    useAppearanceStore.getState().chooseTheme('teal');
+    await waitForWrite();
+    useAppearanceStore.setState({ colorTheme: null });
+    await useAppearanceStore.getState().hydrate();
+    expect(useAppearanceStore.getState().colorTheme).toBe('teal');
+    expect(resolveCrmTheme('teal')).toBe('teal');
+    expect(resolveCrmTheme('rose')).toBe('violet');
+  });
+
+  it('ignores a stored mode it does not know', async () => {
+    store.set(STORAGE_KEYS.colorMode, 'sepia');
     await useAppearanceStore.getState().hydrate();
     expect(useAppearanceStore.getState().mode).toBeNull();
   });

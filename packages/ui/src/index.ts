@@ -72,6 +72,13 @@ export { VenueBillSummary } from './finance-waterfall';
 export type { VenueBillSummaryProps } from './finance-waterfall';
 export type { PodFinanceWaterfall, WaterfallLine, WaterfallTranslate } from './finance-waterfall';
 export { fallbackT } from './i18n/useTranslation';
+export { ColorModeChoice, ColorThemeSwatches } from './appearance';
+export type {
+  ColorModeChoiceProps,
+  ColorModeChoiceValue,
+  ColorThemeSwatch,
+  ColorThemeSwatchesProps,
+} from './appearance';
 export { SpotsStepper, buildSpotsLabels, mwebSpotsLabels, shellSpotsLabels } from './spots';
 export type { SpotsStepperLabels, SpotsStepperProps, SpotsTranslate } from './spots';
 export { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from './cart-control';

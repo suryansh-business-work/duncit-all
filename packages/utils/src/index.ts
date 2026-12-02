@@ -1836,6 +1836,22 @@ export {
   type ThemeTokenSettings,
   type ThemeTokenSource,
 } from './theme-tokens';
+// Sidebar → Appearance: which colour theme and mode apply (mWeb, member app, CRM app).
+export {
+  availableColorThemes,
+  colorThemeAccent,
+  colorThemePalettes,
+  defaultColorMode,
+  defaultColorTheme,
+  isColorModePreference,
+  resolveColorModePreference,
+  resolveColorScheme,
+  resolveColorThemeId,
+  type ColorModePreference,
+  type ColorScheme,
+  type ColorThemeAccent,
+  type ColorThemeBranding,
+} from './color-theme';
 // Occasion looks (Marketing → Occasions): the festive design contract and the
 // renderer-agnostic engine mWeb, the native app and the portal preview share.
 export {

@@ -3924,6 +3924,28 @@ paints one operation, with a `createPaintCache()` that keeps parsed paths betwee
 Shape and artwork names are a server enum too (`server/src/modules/crm/marketing/occasions`); a name
 this build does not know is skipped, never thrown on.
 
+## Colour themes — which one applies
+
+`color-theme.ts` decides the colour theme and mode a person sees (Sidebar → Appearance on mWeb and
+the member app, Settings › Appearance in the CRM app, the CRM portal's header). Generic over the
+palette shape; the palettes come from `@duncit/auth-tokens` `colorThemes`.
+
+| Export | What it answers |
+| --- | --- |
+| `availableColorThemes(catalogue, fallbackId, branding?)` | The ids offered, catalogue order; the default is always kept |
+| `defaultColorTheme` / `defaultColorMode` | Admin → Branding's pick when valid, else the bundled one |
+| `resolveColorThemeId(saved, catalogue, fallbackId, branding?)` | A saved id still offered, else the default |
+| `resolveColorModePreference(saved, fallback, branding?)` | `light` · `dark` · `system` |
+| `resolveColorScheme(preference, deviceScheme?)` | The mode to paint; `system` follows the device, light when it says nothing |
+| `colorThemePalettes(themes, id, fallbackId)` | A theme's `{ light, dark }` (throws only when even the fallback is missing) |
+| `colorThemeAccent(themes, id, fallbackId, mode?)` | The four accent steps; dark mode takes the theme's dark-mode fill |
+
+```ts
+const id = resolveColorThemeId(localStorage.getItem('mweb_color_theme'), Object.keys(colorThemes), 'violet', branding);
+const scheme = resolveColorScheme(resolveColorModePreference(savedMode, 'dark', branding), deviceScheme);
+const palettes = resolveThemeTokens(colorThemePalettes(colorThemes, id, 'violet'), branding);
+```
+
 ## Theme tokens — bundled, or the admin's
 
 `theme-tokens.ts` decides which light and dark palettes mWeb and the native app theme with.

@@ -74,6 +74,41 @@ export interface ModeColors {
   onSemantic: string;
 }
 
+/** The four steps `@duncit/theme`'s `modeColors` derives a console palette from (CRM app + portal). */
+export interface ThemeAccent {
+  /** A pale tint of the theme colour. */
+  light: string;
+  /** The theme colour as a fill under white text (4.5:1). */
+  main: string;
+  hover: string;
+  active: string;
+}
+
+/** The colour themes a member can pick in Sidebar → Appearance. */
+export type ColorThemeId =
+  | 'violet'
+  | 'duncitRed'
+  | 'coral'
+  | 'saffron'
+  | 'emerald'
+  | 'teal'
+  | 'ocean'
+  | 'indigo'
+  | 'berry';
+
+/** One colour theme: a full palette per mode, plus its accent for console-styled apps. */
+export interface ColorTheme {
+  accent: ThemeAccent;
+  light: ModeColors;
+  dark: ModeColors;
+}
+
+/** What a member sees before choosing. Admin → Branding can override both. */
+export interface ColorThemeDefaults {
+  theme: ColorThemeId;
+  mode: 'light' | 'dark';
+}
+
 export interface GradientPair {
   light: [string, string, string];
   dark: [string, string, string];
@@ -179,6 +214,8 @@ export const semantic: SemanticColors;
 export const surface: SurfaceColors;
 export const light: ModeColors;
 export const dark: ModeColors;
+export const colorThemes: Record<ColorThemeId, ColorTheme>;
+export const colorThemeDefaults: ColorThemeDefaults;
 export const auth: AuthVisuals;
 export const radii: Radii;
 export const typography: Typography;
@@ -190,6 +227,8 @@ declare const tokens: {
   surface: SurfaceColors;
   light: ModeColors;
   dark: ModeColors;
+  colorThemes: Record<ColorThemeId, ColorTheme>;
+  colorThemeDefaults: ColorThemeDefaults;
   auth: AuthVisuals;
   radii: Radii;
   typography: Typography;

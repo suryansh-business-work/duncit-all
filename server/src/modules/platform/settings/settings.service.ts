@@ -24,6 +24,7 @@ import {
   themeTokensToPub,
   type ThemeTokensInput,
 } from "./theme-tokens";
+import { colorThemeUpdate, colorThemesToPub, type ColorThemeInput } from "./color-themes";
 import { launchMediaOf } from "@modules/platform/location/location.model";
 import { launchMediaSchema, type LaunchMediaInput } from "@modules/platform/location/location.validator";
 import { validate } from "@utils/validate";
@@ -407,6 +408,7 @@ const BRANDING_FIELDS = [
   "home_vibe_heading",
   "home_vibe_subheading",
   "home_header_tagline",
+  "home_host_cta_image_url",
   "app_latest_version",
   "app_min_supported_version",
 ] as const;
@@ -531,6 +533,8 @@ const brandingToPub = (doc: any) => ({
   theme_token_source: doc.theme_token_source ?? DEFAULT_THEME_TOKEN_SOURCE,
   theme_tokens_light: themeTokensToPub(doc.theme_tokens_light),
   theme_tokens_dark: themeTokensToPub(doc.theme_tokens_dark),
+  ...colorThemesToPub(doc),
+  home_host_cta_image_url: doc.home_host_cta_image_url ?? "",
   pod_shop_slider: (doc.pod_shop_slider ?? []).map((m: any) => ({
     url: m.url,
     type: m.type,
@@ -1312,7 +1316,7 @@ export const settingsService = {
       theme_token_source?: string;
       theme_tokens_light?: ThemeTokensInput | null;
       theme_tokens_dark?: ThemeTokensInput | null;
-    },
+    } & ColorThemeInput,
   ) {
     const update: any = {};
     for (const k of BRANDING_FIELDS) {
@@ -1343,7 +1347,7 @@ export const settingsService = {
         await validate<LaunchMediaInput>(launchMediaSchema, input.launch_media ?? {}),
       );
     }
-    Object.assign(update, themeTokenUpdate(input));
+    Object.assign(update, themeTokenUpdate(input), colorThemeUpdate(input));
     const doc = await BrandingModel.findOneAndUpdate(
       { singleton_key: "branding" },
       { $set: update },

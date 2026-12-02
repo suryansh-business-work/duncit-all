@@ -1114,6 +1114,20 @@ other words are `ui.iconPicker.loading` and `ui.iconPicker.loadFailed`.
 grid draws any category icon with it. It returns `{ icons, names, find, loading, failed }`;
 `find(name)` gives the icon exported under exactly that name, or `undefined` for anything else.
 
+## `ColorThemeSwatches` + `ColorModeChoice` — Appearance
+
+The colour-theme picker and the Light · Dark · System control, shared by mWeb's Sidebar →
+Appearance, the CRM portal's header menu and Admin → Branding (default theme and mode, and with
+`multiple` + `locked` the themes offered). Swatches are 44px targets named under the disc, so the
+choice never rests on colour alone; single choice is a radio group, `multiple` a set of checkboxes
+that answers ids in catalogue order. Names come from `colorThemeName` / `colorModeName`
+(`ui.colorTheme.*`, `ui.appearance.*`). The two Tamagui apps draw their own versions on the same keys.
+
+```tsx
+<ColorModeChoice value={preference} onChange={setPreference} disabled={locked} />
+<ColorThemeSwatches themes={ids.map((id) => ({ id, color: colorThemes[id][mode].primary }))} value={themeId} onChange={setTheme} />
+```
+
 ## Localization and coverage
 
 `LanguageSelect` renders each option as its own endonym plus the English name, so a user who has

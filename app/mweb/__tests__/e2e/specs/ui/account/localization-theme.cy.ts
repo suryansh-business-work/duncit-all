@@ -22,14 +22,15 @@ type LanguageGate = {
 };
 
 const MODE_KEY = 'mweb_color_mode';
-const themeSwitch = () => cy.byTestId('sidebar-theme-switch-input');
+const THEME_KEY = 'mweb_color_theme';
 const storedMode = () => cy.window().its('localStorage').invoke('getItem', MODE_KEY);
+const storedTheme = () => cy.window().its('localStorage').invoke('getItem', THEME_KEY);
 
-/** Flip the menu's dark-mode switch and see the switch and the stored mode agree. */
-function flipTheme(toDark: boolean): void {
-  themeSwitch().click();
-  themeSwitch().should(toDark ? 'be.checked' : 'not.be.checked');
-  storedMode().should('eq', toDark ? 'dark' : 'light');
+/** Pick a mode in Sidebar → Appearance and see the control and the stored mode agree. */
+function pickMode(mode: 'light' | 'dark'): void {
+  cy.byTestId(`appearance-mode-${mode}`).click();
+  cy.byTestId(`appearance-mode-${mode}`).should('have.attr', 'aria-pressed', 'true');
+  storedMode().should('eq', mode);
 }
 
 describe('UI Localization & theme', () => {
@@ -47,15 +48,20 @@ describe('UI Localization & theme', () => {
     });
   });
 
-  it('LT-02 Dark mode from the menu switches the theme and is kept after a reload', () => {
+  it('LT-02 the mode and colour theme from Appearance are kept after a reload', () => {
     openMenu();
-    themeSwitch().then(($input) => {
-      const wasDark = $input.is(':checked');
-      flipTheme(!wasDark);
-      openMenu();
-      themeSwitch().should(wasDark ? 'not.be.checked' : 'be.checked');
-      flipTheme(wasDark);
-    });
+    cy.byTestId('sidebar-appearance').should('be.visible');
+    pickMode('light');
+    cy.byTestId('appearance-theme-ocean').click();
+    cy.byTestId('appearance-theme-ocean').should('have.attr', 'aria-checked', 'true');
+    storedTheme().should('eq', 'ocean');
+    openMenu();
+    cy.byTestId('appearance-mode-light').should('have.attr', 'aria-pressed', 'true');
+    cy.byTestId('appearance-theme-ocean').should('have.attr', 'aria-checked', 'true');
+    // Back to what members open on: Violet, dark.
+    cy.byTestId('appearance-theme-reset').click();
+    storedTheme().should('eq', 'violet');
+    pickMode('dark');
   });
 
   it('LT-03 the Light and Dark toggle on the sign-in screen keeps the dark choice', () => {

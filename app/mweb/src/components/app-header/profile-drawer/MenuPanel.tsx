@@ -3,11 +3,11 @@ import { Box } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { useNavigate } from 'react-router';
-import { useColorMode } from '../../../ColorModeContext';
 import { useStudioMode } from '../../../StudioModeContext';
 import { useAutoPodCounts } from '../../../hooks/useAutoPodCounts';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { STUDIO_LABEL_KEY, availableModes, resolveMode, studioSwitchPath } from '../../../studio-mode';
+import AppearanceCard from './AppearanceCard';
 import DrawerFooter from './DrawerFooter';
 import StudioSwitchDialog from './StudioSwitchDialog';
 import MenuRefreshBar from './MenuRefreshBar';
@@ -35,7 +35,7 @@ interface Props {
 
 /** Body of the account menu page (/menu): the profile card, Quick Access, the
  * Studio and Duncit Coin cards, the five collapsible section cards (role switch
- * and dark mode in Account, policies in Support) and logout. It is a full page rather than a drawer so the
+ * in Account, policies in Support), Appearance and logout. It is a full page rather than a drawer so the
  * browser Back button and a refresh behave like any other route — the ✕ in the
  * header is what returns to where the user came from. */
 export default function MenuPanel({
@@ -51,14 +51,12 @@ export default function MenuPanel({
 }: Readonly<Props>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const colorMode = useColorMode();
   const { mode, setMode } = useStudioMode();
   const flags = useMenuFlags();
   // Unread lines across the member's pod and club rooms: the Chats tile's badge.
   const unreadChats = useChatUnreadTotal(Boolean(me));
   const showProducts = flags.products === true;
   const [switchOpen, setSwitchOpen] = useState(false);
-  const isDark = colorMode.mode === 'dark';
   const roles: string[] = me?.roles ?? [];
   // Fetched with the menu, not with the dialog, so the switch below already
   // knows whether an Auto Pod is waiting on the role being switched into.
@@ -114,9 +112,6 @@ export default function MenuPanel({
             autoPods.reload();
             setSwitchOpen(true);
           }}
-          dark={isDark}
-          themeLocked={colorMode.locked}
-          onToggleTheme={colorMode.toggle}
           publicPolicies={publicPolicies}
           policiesLoading={policiesLoading}
           policiesOpen={policiesOpen}
@@ -124,6 +119,7 @@ export default function MenuPanel({
         />
       </Box>
 
+      <AppearanceCard />
       <DrawerFooter onLogout={onLogout} />
       <StudioSwitchDialog
         open={switchOpen}

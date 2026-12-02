@@ -4,5 +4,17 @@
 // bundler — unlike a raw .cjs, which broke Vite dev. Data lives only in tokens.json.
 import tokens from './tokens.json';
 
-export const { brand, neutral, semantic, surface, light, dark, auth, radii, typography } = tokens;
+export const {
+  brand,
+  neutral,
+  semantic,
+  surface,
+  light,
+  dark,
+  colorThemes,
+  colorThemeDefaults,
+  auth,
+  radii,
+  typography,
+} = tokens;
 export default tokens;

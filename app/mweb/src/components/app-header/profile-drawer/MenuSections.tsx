@@ -1,7 +1,4 @@
 import type { ReactNode } from 'react';
-import { Switch } from '@mui/material';
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import {
   profileMenuSections,
@@ -10,7 +7,6 @@ import {
   type ProfileMenuSectionId,
 } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
-import { testIdProps } from '../../../utils/testIdProps';
 import MenuRow from './MenuRow';
 import MenuSection from './MenuSection';
 import PoliciesSection from './PoliciesSection';
@@ -24,10 +20,6 @@ export interface MenuSectionsProps {
   /** The studio in effect, named under the switch row. */
   modeLabel: string;
   onSwitch: () => void;
-  dark: boolean;
-  /** A festive look pins the mode right now, so the switch has nothing to change. */
-  themeLocked?: boolean;
-  onToggleTheme: () => void;
   publicPolicies: { id: string; slug: string; title: string }[];
   policiesLoading: boolean;
   policiesOpen: boolean;
@@ -39,17 +31,15 @@ export interface MenuSectionsProps {
  * The five collapsible section cards — Explore & Community, Work & Earnings,
  * Shopping & Orders, Account & Preferences, Support & Legal. What each lists
  * (and the flag that hides a row) is the shared `profileMenuSections`; the
- * Account card adds Switch role and Dark mode, the Support card the Policies
- * list. Native twin: Sidebar/SidebarSections.
+ * Account card adds Switch role (the mode and colour theme live in the
+ * Appearance card above Log out), the Support card the Policies list. Native
+ * twin: Sidebar/SidebarSections.
  */
 export default function MenuSections({
   flags,
   canSwitch,
   modeLabel,
   onSwitch,
-  dark,
-  themeLocked = false,
-  onToggleTheme,
   publicPolicies,
   policiesLoading,
   policiesOpen,
@@ -61,7 +51,7 @@ export default function MenuSections({
 
   const extras: Partial<Record<ProfileMenuSectionId, { labels: string[]; rows: ReactNode[] }>> = {
     account: {
-      labels: [...(canSwitch ? [t('mweb.common.switchRole')] : []), t('mweb.sidebar.darkMode')],
+      labels: canSwitch ? [t('mweb.common.switchRole')] : [],
       rows: [
         canSwitch ? (
           <MenuRow
@@ -73,23 +63,6 @@ export default function MenuSections({
             onClick={onSwitch}
           />
         ) : null,
-        <MenuRow
-          key="theme"
-          icon={dark ? <DarkModeIcon /> : <LightModeIcon />}
-          label={t('mweb.sidebar.darkMode')}
-          chevron={false}
-          trailing={
-            <Switch
-              data-testid="sidebar-theme-switch"
-              checked={dark}
-              disabled={themeLocked}
-              onChange={onToggleTheme}
-              slotProps={{
-                input: { 'aria-label': t('mweb.sidebar.toggleDarkMode'), ...testIdProps('sidebar-theme-switch-input') },
-              }}
-            />
-          }
-        />,
       ],
     },
     support: {

@@ -4,18 +4,17 @@ import { AppBar, Box, Toolbar, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '../i18n/useTranslation';
 import AppsIcon from '@mui/icons-material/Apps';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import SearchIcon from '@mui/icons-material/Search';
 import { DuncitIconButton } from '@duncit/buttons';
-import { tokens, useColorMode } from '@duncit/theme';
+import { tokens } from '@duncit/theme';
 import type { AppNavItem, SearchItem } from '../types';
 import { BackgroundJobsIndicator } from '../background-jobs';
 import { StaffChatButton } from '../staff-chat/StaffChatButton';
 import { STAFF_CHAT_ROLES } from '../staff-chat/roles';
 import { AppsDrawer } from './AppsDrawer';
 import type { ShellTool } from './AppsDrawer/tools';
+import { HeaderAppearance } from './HeaderAppearance';
 import { HeaderSearch } from './HeaderSearch';
 import { UserMenu } from './UserMenu';
 import type { ShellUser } from './user-display';
@@ -62,7 +61,6 @@ export function AppHeader({
   appsEnabled = true,
   actions,
 }: Readonly<AppHeaderProps>) {
-  const colorMode = useColorMode();
   const { t } = useTranslation();
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
@@ -132,11 +130,7 @@ export function AppHeader({
                 </DuncitIconButton>
               </Tooltip>
             )}
-            <Tooltip title={`Switch to ${colorMode.mode === 'light' ? 'dark' : 'light'} mode`}>
-              <DuncitIconButton size="small" onClick={colorMode.toggle} aria-label={t('shell.chrome.toggleColorMode')} data-testid="shell-header-color-mode">
-                {colorMode.mode === 'light' ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
-              </DuncitIconButton>
-            </Tooltip>
+            <HeaderAppearance />
             <UserMenu user={user} fallbackName={name} profileTo={profileTo} onLogout={onLogout} />
           </>
         )}

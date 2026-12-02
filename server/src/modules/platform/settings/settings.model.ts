@@ -6,6 +6,12 @@ import {
   type ThemeTokens,
 } from "./theme-tokens";
 import {
+  COLOR_MODE_DEFAULTS,
+  COLOR_THEME_IDS,
+  DEFAULT_COLOR_MODE,
+  DEFAULT_COLOR_THEME,
+} from "./color-themes";
+import {
   launchPageMediaSchema,
   type ILaunchPageMedia,
 } from "@modules/platform/location/location.model";
@@ -380,6 +386,15 @@ export interface IBranding extends Document {
   theme_token_source: string;
   theme_tokens_light: ThemeTokens;
   theme_tokens_dark: ThemeTokens;
+  // Branding → Colour themes: what members see before choosing in Sidebar →
+  // Appearance (mWeb, member app, CRM app). Ids from color-themes.ts; an empty
+  // list offers every theme.
+  default_color_theme: string;
+  default_color_mode: string;
+  enabled_color_themes: string[];
+  // The picture on the home "Host your own pod" card (mWeb + member app).
+  // Blank = the card shows without one.
+  home_host_cta_image_url: string;
   // Global Pod Shop top slider (image/video), admin-managed from the products
   // portal. Shown above the platform-wide Pod Shop grid on mobile + mWeb.
   pod_shop_slider: {
@@ -539,6 +554,10 @@ const brandingSchema = new Schema<IBranding>(
     },
     theme_tokens_light: { type: themeTokensSchema, default: () => ({}) },
     theme_tokens_dark: { type: themeTokensSchema, default: () => ({}) },
+    default_color_theme: { type: String, enum: [...COLOR_THEME_IDS], default: DEFAULT_COLOR_THEME },
+    default_color_mode: { type: String, enum: [...COLOR_MODE_DEFAULTS], default: DEFAULT_COLOR_MODE },
+    enabled_color_themes: { type: [String], default: [] },
+    home_host_cta_image_url: { type: String, default: "" },
     pod_shop_slider: { type: [podShopSliderMediaSchema], default: [] },
     occasional_icons: { type: [occasionalIconSchema], default: [] },
   },

@@ -6000,10 +6000,18 @@ export type Branding = {
    */
   app_min_supported_version: Scalars['String']['output'];
   app_name: Scalars['String']['output'];
+  /** The mode members see before choosing in Sidebar → Appearance. */
+  default_color_mode: ColorModeDefault;
+  /** The colour theme members see before choosing in Sidebar → Appearance (violet, duncitRed, coral, saffron, emerald, teal, ocean, indigo, berry). */
+  default_color_theme: Scalars['String']['output'];
+  /** The colour themes the picker offers, in catalogue order; empty offers every theme. The default theme is always offered. */
+  enabled_color_themes: Array<Scalars['String']['output']>;
   /** Icon placement + size for the home All tab (null means the default TOP 40x40 look). */
   home_all_vibe_icon_layout?: Maybe<CategoryIconLayout>;
   home_all_vibe_icon_url: Scalars['String']['output'];
   home_header_tagline: Scalars['String']['output'];
+  /** Picture on the home 'Host your own pod' card (mWeb + member app); blank shows the card without one. */
+  home_host_cta_image_url: Scalars['String']['output'];
   /** When true, the home vibe tabber shows every category (even ones with no pods); false shows only categories that have pods. */
   home_show_all_vibe_categories: Scalars['Boolean']['output'];
   /** Heading over the home vibe (category) filter; empty falls back to each client's bundled copy. */
@@ -10551,6 +10559,12 @@ export type CoinUserOption = {
   /** Country code and number, or empty when the account has no phone. */
   phone: Scalars['String']['output'];
 };
+
+/** The mode members see before they choose one: fixed light, fixed dark, or follow the device. */
+export type ColorModeDefault =
+  | 'DARK'
+  | 'LIGHT'
+  | 'SYSTEM';
 
 /** A way Duncit can reach a person. Channel and kind are different axes. */
 export type CommChannel =
@@ -71867,9 +71881,16 @@ export type UpdateBrandingInput = {
   app_latest_version?: InputMaybe<Scalars['String']['input']>;
   app_min_supported_version?: InputMaybe<Scalars['String']['input']>;
   app_name?: InputMaybe<Scalars['String']['input']>;
+  /** Null resets to DARK. */
+  default_color_mode?: InputMaybe<ColorModeDefault>;
+  /** A theme id from the catalogue; blank resets to violet. */
+  default_color_theme?: InputMaybe<Scalars['String']['input']>;
+  /** Theme ids to offer; an empty list offers every theme. An unknown id is refused. */
+  enabled_color_themes?: InputMaybe<Array<Scalars['String']['input']>>;
   home_all_vibe_icon_layout?: InputMaybe<CategoryIconLayoutInput>;
   home_all_vibe_icon_url?: InputMaybe<Scalars['String']['input']>;
   home_header_tagline?: InputMaybe<Scalars['String']['input']>;
+  home_host_cta_image_url?: InputMaybe<Scalars['String']['input']>;
   home_show_all_vibe_categories?: InputMaybe<Scalars['Boolean']['input']>;
   home_vibe_heading?: InputMaybe<Scalars['String']['input']>;
   home_vibe_subheading?: InputMaybe<Scalars['String']['input']>;

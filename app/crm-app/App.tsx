@@ -15,7 +15,7 @@ import { AppNavigation } from '@/navigation/AppNavigation';
 import { startProductAnalytics } from '@/services/product-analytics';
 import { peekToken } from '@/services/session';
 import { useAppSession } from '@/hooks/useAppSession';
-import { resolveColorMode, useAppearanceStore } from '@/stores/appearance.store';
+import { resolveColorMode, resolveCrmTheme, useAppearanceStore } from '@/stores/appearance.store';
 import { useWorkspaceStore } from '@/stores/workspace.store';
 
 // Structured logs to the server's /logs ingest (SignOz), attributed to the
@@ -41,6 +41,7 @@ export default function App() {
   const system = useColorScheme();
   const saved = useAppearanceStore((s) => s.mode);
   const scheme = resolveColorMode(saved, system);
+  const themeId = resolveCrmTheme(useAppearanceStore((s) => s.colorTheme));
   // Once per cold start: the app loads under the launch video.
   const [launching, setLaunching] = useState(true);
   useAppSession();
@@ -62,7 +63,9 @@ export default function App() {
           <SafeAreaProvider>
             <TamaguiProvider config={config} defaultTheme={scheme}>
               <Theme name={scheme}>
-                <AppNavigation dark={scheme === 'dark'} />
+                <Theme name={themeId}>
+                  <AppNavigation dark={scheme === 'dark'} themeId={themeId} />
+                </Theme>
               </Theme>
             </TamaguiProvider>
           </SafeAreaProvider>

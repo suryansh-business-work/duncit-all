@@ -15,6 +15,7 @@ export const STORAGE_KEYS = {
   features: 'duncit_crm_features',
   locale: 'duncit_crm_locale',
   colorMode: 'duncit_crm_color_mode',
+  colorTheme: 'duncit_crm_color_theme',
   leadCardFacts: 'duncit_crm_lead_card_facts',
   moveLeadsIntro: 'duncit_crm_move_leads_intro',
   dateSettings: 'duncit_crm_date_settings',
@@ -31,6 +32,7 @@ export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 /** Device preferences that outlive a sign-out (they hold no CRM data). */
 const PREFERENCE_KEYS: ReadonlySet<StorageKey> = new Set([
   STORAGE_KEYS.colorMode,
+  STORAGE_KEYS.colorTheme,
   STORAGE_KEYS.leadCardFacts,
   STORAGE_KEYS.moveLeadsIntro,
   STORAGE_KEYS.dateSettings,

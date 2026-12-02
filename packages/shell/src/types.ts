@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ApolloClient } from '@apollo/client';
-import type { AccentColors, ComponentExtend } from '@duncit/theme';
+import type { AccentColors, ComponentExtend, PortalColorThemes } from '@duncit/theme';
 import type { UserProviderProps } from '@duncit/user-context';
 import type { FlatCatalogue } from '@duncit/i18n';
 
@@ -124,6 +124,8 @@ export interface PortalBootConfig {
   colorModeKey: string;
   /** Brand accent passed to the shared theme; omit to use the Duncit default. */
   accent?: AccentColors;
+  /** Colour themes people can pick in the header's Appearance menu (the CRM portal); overrides `accent`. */
+  colorThemes?: PortalColorThemes;
   /** Human console title, e.g. `Duncit CRM` — the chrome's header brand link. */
   fullName?: string;
   /** Sidebar navigation tree rendered by the shared chrome. */

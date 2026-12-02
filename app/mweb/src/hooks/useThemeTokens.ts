@@ -57,14 +57,17 @@ const THEME_TOKENS = gql`
 const LOCAL_PALETTES: ThemePalettes<ModeColors> = { light, dark };
 
 /**
- * The light and dark palettes mWeb themes with: the bundled `@duncit/auth-tokens`
- * until the branding answers, and for good unless the admin set Branding →
- * Theme tokens to Server. Native twin: App.tsx over the branding store.
+ * The light and dark palettes mWeb themes with: `local` (the chosen colour
+ * theme, or the bundled default) until the branding answers, and for good
+ * unless the admin set Branding → Theme tokens to Server, whose values are then
+ * laid over it. Native twin: App.tsx over the branding store.
  */
-export function useThemeTokens(): ThemePalettes<ModeColors> {
+export function useThemeTokens(
+  local: ThemePalettes<ModeColors> = LOCAL_PALETTES,
+): ThemePalettes<ModeColors> {
   const { data } = useQuery<{ branding: ThemeTokenSettings<ModeColors> }>(THEME_TOKENS, {
     fetchPolicy: 'cache-first',
   });
   const settings = data?.branding;
-  return useMemo(() => resolveThemeTokens(LOCAL_PALETTES, settings), [settings]);
+  return useMemo(() => resolveThemeTokens(local, settings), [local, settings]);
 }

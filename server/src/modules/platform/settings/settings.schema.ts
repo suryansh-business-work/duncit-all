@@ -397,6 +397,13 @@ export const settingsTypeDefs = gql`
     SERVER
   }
 
+  "The mode members see before they choose one: fixed light, fixed dark, or follow the device."
+  enum ColorModeDefault {
+    LIGHT
+    DARK
+    SYSTEM
+  }
+
   """
   One colour mode of the app theme, key for key the same as @duncit/auth-tokens'
   ModeColors. Values are CSS colour strings (#hex or rgb/rgba); blank keeps the
@@ -512,6 +519,14 @@ export const settingsTypeDefs = gql`
     theme_tokens_light: ThemeModeTokens!
     "Dark-mode colour tokens; a blank token keeps the app's bundled value."
     theme_tokens_dark: ThemeModeTokens!
+    "The colour theme members see before choosing in Sidebar → Appearance (violet, duncitRed, coral, saffron, emerald, teal, ocean, indigo, berry)."
+    default_color_theme: String!
+    "The mode members see before choosing in Sidebar → Appearance."
+    default_color_mode: ColorModeDefault!
+    "The colour themes the picker offers, in catalogue order; empty offers every theme. The default theme is always offered."
+    enabled_color_themes: [String!]!
+    "Picture on the home 'Host your own pod' card (mWeb + member app); blank shows the card without one."
+    home_host_cta_image_url: String!
     "Global Pod Shop top slider — admin-managed image/video media (products portal)."
     pod_shop_slider: [PodShopSliderMedia!]!
     "Festive icon windows; the app clock picks which one is active."
@@ -576,6 +591,13 @@ export const settingsTypeDefs = gql`
     theme_token_source: ThemeTokenSource
     theme_tokens_light: ThemeModeTokensInput
     theme_tokens_dark: ThemeModeTokensInput
+    "A theme id from the catalogue; blank resets to violet."
+    default_color_theme: String
+    "Null resets to DARK."
+    default_color_mode: ColorModeDefault
+    "Theme ids to offer; an empty list offers every theme. An unknown id is refused."
+    enabled_color_themes: [String!]
+    home_host_cta_image_url: String
   }
 
   extend type Query {

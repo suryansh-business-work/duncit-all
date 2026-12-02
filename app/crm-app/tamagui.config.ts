@@ -4,16 +4,19 @@ import { modeColors, type ConsoleMode } from '@duncit/theme/mode-colors';
 import { tokens } from '@duncit/theme/tokens';
 import { pressThemeKeys, withAlpha } from '@duncit/buttons-native';
 
-import accent from './crm-accent.json';
+import type { ThemeAccent } from '@duncit/auth-tokens';
+
+import { CRM_THEME_IDS, DEFAULT_CRM_THEME, accentOf, crmThemeName } from './src/theme/colorThemes';
 
 /**
  * The Duncit CRM theme: the console design system the CRM portal is painted
  * with (@duncit/theme). `modeColors` is the same derivation the portal's MUI
  * theme runs, so every surface, text, border and accent step here is the
  * portal's own value for the mode — including the accent lightened for text
- * on the dark grounds, where the portal's indigo would not read.
+ * on the dark grounds, where a dark accent would not read. The accent is the
+ * colour theme picked in Settings › Appearance (Violet until somebody picks).
  */
-type Accent = typeof accent;
+type Accent = ThemeAccent;
 
 /**
  * The login screen's layers over its photo: a scrim of the page colour that
@@ -23,8 +26,20 @@ type Accent = typeof accent;
 const SCRIM_ALPHA = 0.74;
 const GLASS_ALPHA = 0.92;
 
+/** Every colour theme in both modes, as Tamagui sub-themes of light and dark. */
+function colorSubThemes() {
+  return Object.fromEntries(
+    CRM_THEME_IDS.flatMap((id) =>
+      (['light', 'dark'] as const).map((mode) => [
+        crmThemeName(mode, id),
+        crmTheme(mode, accentOf(id, mode)),
+      ]),
+    ),
+  );
+}
+
 /** One mode's keys, named for what the app's components read. */
-export function crmTheme(mode: ConsoleMode, a: Accent = accent) {
+export function crmTheme(mode: ConsoleMode, a: Accent = accentOf(DEFAULT_CRM_THEME, mode)) {
   const c = modeColors(mode, a);
   const { state } = tokens;
   const tint = (color: string) => withAlpha(color, state.tint[mode]);
@@ -99,6 +114,9 @@ export const config = createTamagui({
     ...defaultConfig.themes,
     light: { ...defaultConfig.themes.light, ...crmTheme('light') },
     dark: { ...defaultConfig.themes.dark, ...crmTheme('dark') },
+    // One sub-theme per colour theme and mode (`dark_ocean`): App nests
+    // <Theme name={themeId}> inside the mode, and Tamagui picks it.
+    ...colorSubThemes(),
   },
 });
 

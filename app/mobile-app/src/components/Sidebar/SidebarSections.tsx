@@ -6,7 +6,6 @@ import {
   type ProfileMenuSectionId,
 } from '@duncit/utils';
 
-import { AppSwitch } from '@/components/AppSwitch';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { MenuRoute } from '@/navigation/types';
 import { SECTION_ICONS, menuEntry } from './profileSections';
@@ -27,10 +26,6 @@ export interface SidebarSectionsProps {
   /** The studio in effect, named under the switch row. */
   modeLabel: string;
   onSwitch: () => void;
-  dark: boolean;
-  /** A festive look pins the mode right now, so the switch has nothing to change. */
-  themeLocked?: boolean;
-  onToggleTheme: () => void;
   policies: PolicyLink[];
   policiesLoading: boolean;
   onSelectPolicy: (slug: string) => void;
@@ -41,17 +36,15 @@ export interface SidebarSectionsProps {
  * The five collapsible section cards — Explore & Community, Work & Earnings,
  * Shopping & Orders, Account & Preferences, Support & Legal. What each lists
  * (and the flag that hides a row) is the shared `profileMenuSections`; the
- * Account card adds Switch role and Dark mode, the Support card the Policies
- * list. mWeb twin: profile-drawer/MenuSections.
+ * Account card adds Switch role (the mode and colour theme live in
+ * SidebarAppearance, above Log out), the Support card the Policies list. mWeb
+ * twin: profile-drawer/MenuSections.
  */
 export function SidebarSections({
   flags,
   canSwitch,
   modeLabel,
   onSwitch,
-  dark,
-  themeLocked = false,
-  onToggleTheme,
   policies,
   policiesLoading,
   onSelectPolicy,
@@ -62,7 +55,7 @@ export function SidebarSections({
 
   const extras: Partial<Record<ProfileMenuSectionId, { labels: string[]; rows: ReactNode[] }>> = {
     account: {
-      labels: [...(canSwitch ? [t('mweb.common.switchRole')] : []), t('mweb.sidebar.darkMode')],
+      labels: canSwitch ? [t('mweb.common.switchRole')] : [],
       rows: [
         canSwitch ? (
           <SidebarRow
@@ -74,21 +67,6 @@ export function SidebarSections({
             onPress={onSwitch}
           />
         ) : null,
-        <SidebarRow
-          key="theme"
-          icon={dark ? 'dark-mode' : 'light-mode'}
-          label={t('mweb.sidebar.darkMode')}
-          chevron={false}
-          trailing={
-            <AppSwitch
-              testID="sidebar-theme-switch"
-              aria-label={t('mweb.sidebar.toggleDarkMode')}
-              value={dark}
-              disabled={themeLocked}
-              onValueChange={onToggleTheme}
-            />
-          }
-        />,
       ],
     },
     support: {

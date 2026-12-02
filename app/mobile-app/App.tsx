@@ -30,6 +30,7 @@ import { onRouteChange } from '@/navigation/onRouteChange';
 import { navigationRef } from '@/navigation/navigationRef';
 import { useUserInfoSession } from '@/hooks/useUserInfoSession';
 import { useOccasionAppearance } from '@/hooks/useOccasionAppearance';
+import { useAppearancePalettes } from '@/hooks/useAppearancePalettes';
 import { loadWebFonts } from '@/services/web-fonts';
 import { useAuthStore } from '@/stores/auth.store';
 import { useAppVersionStore } from '@/stores/app-version.store';
@@ -40,7 +41,6 @@ import { useCartStore } from '@/stores/cart.store';
 import { useConsentStore } from '@/stores/consent.store';
 import config, { LOCAL_PALETTES, createBrandConfig } from './tamagui.config';
 import { configureLogs, httpTransport, detectEnvironment } from '@duncit/logs';
-import { resolveThemeTokens } from '@duncit/utils';
 import { config as appConfig } from '@/constants/config';
 
 // Inject the brand web font (Quicksand) on web; no-op on native. Runs once at
@@ -98,10 +98,10 @@ export default function App() {
   // Admin-picked Google Font (Branding → Fonts → Mobile App): once loaded, the
   // Tamagui config is rebuilt around it so every Text/heading re-themes.
   const brandFont = useBrandFont();
-  // Branding → Theme tokens: the bundled palettes (same reference) unless the
-  // admin switched the source to Server. Native twin of mWeb's useThemeTokens.
+  // Sidebar → Appearance's colour theme, then Branding → Theme tokens over it
+  // (the bundled palettes, same reference, until either changes anything).
   const branding = brandingData?.branding;
-  const brandPalettes = useMemo(() => resolveThemeTokens(LOCAL_PALETTES, branding), [branding]);
+  const brandPalettes = useAppearancePalettes(LOCAL_PALETTES, branding);
   // Marketing → Occasions: the live festive look's colours over those (same
   // reference without a look) and the mode it may pin (Halloween is a night).
   const { look, palettes, mode, navTheme } = useOccasionAppearance(brandPalettes, scheme);

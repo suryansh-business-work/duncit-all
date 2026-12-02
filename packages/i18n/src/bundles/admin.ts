@@ -997,6 +997,16 @@ changeRequests: {
       iconHint: 'Square transparent PNG/SVG, ~96×96px — shown full-bleed, no background.',
       primaryColorHint:
         'Button and call-to-action colour of mWeb and the app. Fills the Primary row of both Theme tokens tables — applied only while Theme tokens is set to Server.',
+      colorThemes: 'Colour themes (mWeb + apps)',
+      colorThemesHint: 'What members see before they choose a theme and mode in Sidebar → Appearance, and which themes they can choose from.',
+      defaultColorTheme: 'Default colour theme',
+      defaultColorMode: 'Default mode',
+      offeredColorThemes: 'Themes members can choose',
+      offeredColorThemesHint: 'The default theme is always offered. Leave every other theme on to offer all of them.',
+      hostCard: 'Home: "Host your own pod" card',
+      hostCardHint: 'The picture on the card that invites members to host a pod, on mWeb and the app.',
+      hostCardImage: 'Card picture',
+      hostCardImageSize: 'PNG or WebP, about 640 × 480 px, subject on the right. Leave empty to show the card without a picture.',
       themeTokens: 'Theme tokens (mWeb + app)',
       themeTokensHint: 'Light and dark colour tokens for mWeb and the mobile app — keep the bundled ones or take them from here.',
       themeTokensInfo:

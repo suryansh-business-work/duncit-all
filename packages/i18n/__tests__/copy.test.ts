@@ -9,6 +9,7 @@ import { grievanceEscalationCopy, grievanceTicketFieldCopy } from '../src/grieva
 import { mailCategoryCopy } from '../src/mail-preference';
 import { policyAcceptanceMethodLabel } from '../src/policy-acceptance';
 import { whatsappCategoryCopy } from '../src/whatsapp';
+import { colorModeName, colorThemeName } from '../src/appearance';
 import { allFallbackEntries } from '../src/bundles';
 
 /** Answers `t:<key>`, so a test can tell a resolved label from a hard-coded one. */
@@ -195,5 +196,30 @@ describe('policyAcceptanceMethodLabel', () => {
   // An audit row must still read for a method wired ahead of a client release.
   it('falls back to the method itself rather than a raw key', () => {
     expect(policyAcceptanceMethodLabel(t, 'IMPORTED')).toBe('IMPORTED');
+  });
+});
+
+describe('colorThemeName / colorModeName', () => {
+  const THEMES = ['violet', 'duncitRed', 'coral', 'saffron', 'emerald', 'teal', 'ocean', 'indigo', 'berry'];
+
+  it('names every colour theme through its own literal key', () => {
+    for (const id of THEMES) expect(colorThemeName(t, id)).toBe(`t:ui.colorTheme.${id}`);
+  });
+
+  it('ships real English words behind every theme and mode key', () => {
+    for (const id of THEMES) expect(shipped[`ui.colorTheme.${id}`], id).toMatch(/^[A-Z][a-z]+( [A-Z][a-z]+)?$/);
+    expect(shipped['ui.colorTheme.duncitRed']).toBe('Duncit Red');
+    for (const mode of ['light', 'dark', 'system']) expect(shipped[`ui.appearance.${mode}`], mode).toBeTruthy();
+  });
+
+  it('names the three modes', () => {
+    expect(colorModeName(t, 'light')).toBe('t:ui.appearance.light');
+    expect(colorModeName(t, 'dark')).toBe('t:ui.appearance.dark');
+    expect(colorModeName(t, 'system')).toBe('t:ui.appearance.system');
+  });
+
+  it('shows an unknown theme or mode as given rather than a raw key', () => {
+    expect(colorThemeName(t, 'rose')).toBe('rose');
+    expect(colorModeName(t, 'sepia')).toBe('sepia');
   });
 });

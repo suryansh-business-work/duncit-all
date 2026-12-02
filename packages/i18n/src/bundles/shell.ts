@@ -698,6 +698,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       apps: 'Apps',
       openApps: 'open apps',
       toggleColorMode: 'toggle color mode',
+      appearance: 'Appearance',
       goHome: 'Go to home',
       searchMenu: 'Search menu…',
       collapseNav: 'Minimise the menu',

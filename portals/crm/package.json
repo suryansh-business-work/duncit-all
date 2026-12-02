@@ -29,6 +29,7 @@
     "@apollo/client": "^4.3.1",
     "@duncit/ai-monitoring": "workspace:*",
     "@duncit/app-settings": "workspace:*",
+    "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/campaign-history": "workspace:*",
     "@duncit/dashboard": "workspace:*",

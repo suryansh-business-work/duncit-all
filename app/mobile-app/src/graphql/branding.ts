@@ -77,6 +77,10 @@ export const BrandingDocument = gql(`
         info
         onSemantic
       }
+      default_color_theme
+      default_color_mode
+      enabled_color_themes
+      home_host_cta_image_url
       occasional_icons {
         slug
         label

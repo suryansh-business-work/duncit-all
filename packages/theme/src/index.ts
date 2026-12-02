@@ -13,3 +13,4 @@ export { CHAT_THEMES, DEFAULT_CHAT_THEME, chatBubbleColors, type ChatBubbleColor
 export { createDuncitTheme, buildTheme } from './createDuncitTheme';
 export { buildComponents, type ComponentExtend } from './components';
 export { DuncitThemeProvider, useColorMode } from './DuncitThemeProvider';
+export type { ColorModePreference, PortalColorThemes } from './DuncitThemeProvider';

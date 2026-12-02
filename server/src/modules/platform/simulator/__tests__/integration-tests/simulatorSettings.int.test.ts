@@ -26,10 +26,10 @@ afterEach(() => {
 });
 
 describe('the settings', () => {
-  it('are the defaults on a new stack, with production closed', async () => {
+  it('are the defaults on a new stack, with production open (read-only, behind its own permission)', async () => {
     const settings = await simulatorSettingsService.get();
     expect(settings).toEqual({ ...DEFAULT_SIMULATOR_SETTINGS, updated_by_name: '', updated_at: '' });
-    expect(settings.production.enabled).toBe(false);
+    expect(settings.production.enabled).toBe(true);
   });
 
   it('are saved whole, with who changed them, and written down', async () => {
@@ -113,12 +113,12 @@ describe('the copy every operation reads', () => {
     const find = jest.spyOn(SimulatorSettingsModel, 'findOne');
     const now = jest.spyOn(Date, 'now').mockReturnValue(1_000_000);
     expect(await simulatorSettings()).toEqual(DEFAULT_SIMULATOR_SETTINGS);
-    await SimulatorSettingsModel.updateOne({ key: SETTINGS_KEY }, { $set: { production: { enabled: true } } }, { upsert: true });
+    await SimulatorSettingsModel.updateOne({ key: SETTINGS_KEY }, { $set: { production: { enabled: false } } }, { upsert: true });
     now.mockReturnValue(1_009_999);
-    expect((await simulatorSettings()).production.enabled).toBe(false);
+    expect((await simulatorSettings()).production.enabled).toBe(true);
     expect(find).toHaveBeenCalledTimes(1);
     now.mockReturnValue(1_010_001);
-    expect((await simulatorSettings()).production.enabled).toBe(true);
+    expect((await simulatorSettings()).production.enabled).toBe(false);
     expect(find).toHaveBeenCalledTimes(2);
   });
 

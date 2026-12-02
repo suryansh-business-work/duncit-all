@@ -59,7 +59,8 @@ describe('the overview of a stack nothing happened on', () => {
       tutorials_published: 0,
       storage_bytes: 0,
       workers: ['browser', 'render'].map((kind) => ({ kind, configured: false, connected: false, version: '', cpu_percent: 0, memory_mb: 0, memory_limit_mb: 0, disk_free_mb: 0, active: 0, capacity: 0 })),
-      warnings: [],
+      // Production is open on a new stack (behind its own permission and confirmation), and the overview keeps saying so.
+      warnings: [{ code: 'PRODUCTION_ENABLED', count: 1 }],
     });
     expect(workerJson).not.toHaveBeenCalled();
   });

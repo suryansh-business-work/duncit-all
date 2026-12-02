@@ -49,6 +49,8 @@ export interface SimulatorSettings {
 
 export interface ISimulatorSettings extends Document, SimulatorSettings {
   key: string;
+  /** When production was first opened by default (openProductionOnce). Outside `production`, which a save replaces whole. */
+  production_opened_at: Date | null;
   updated_by_id: string;
   updated_at: Date;
 }
@@ -58,7 +60,7 @@ export const DEFAULT_SIMULATOR_SETTINGS: SimulatorSettings = {
   limits: { max_sessions: 2, max_sessions_per_user: 1, max_session_minutes: 60, idle_minutes: 10, max_recording_minutes: 15, max_renders_per_user: 3 },
   recording: { default_fps: 30, raw_retention_days: 30, mask_personal_text: true, privacy_selectors: [] },
   retention: { activity_days: 90, security_days: 365 },
-  production: { enabled: false },
+  production: { enabled: true },
   automation: { ai_enabled: true, max_ai_steps_per_session: 500 },
   publishing: { learnings_enabled: true, social_enabled: true, separate_approver: true },
   video: { generation_enabled: true, brand_color: '#F82C2E', intro_title: 'Duncit', outro_title: 'duncit.com' },
@@ -90,7 +92,8 @@ const simulatorSettingsSchema = new Schema<ISimulatorSettings>(
       privacy_selectors: { type: [String], default: [] },
     },
     retention: { activity_days: number(defaults.retention.activity_days), security_days: number(defaults.retention.security_days) },
-    production: { enabled: flag(false) },
+    production: { enabled: flag(true) },
+    production_opened_at: { type: Date, default: null },
     automation: { ai_enabled: flag(true), max_ai_steps_per_session: number(defaults.automation.max_ai_steps_per_session) },
     publishing: { learnings_enabled: flag(true), social_enabled: flag(true), separate_approver: flag(true) },
     video: {

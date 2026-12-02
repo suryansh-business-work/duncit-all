@@ -179,12 +179,12 @@ describe('a capture', () => {
 });
 
 describe('the seeds', () => {
-  it('register every surface once per environment, with production switched off', () => {
+  it('register every surface once per environment, production as ready to open as staging', () => {
     const seeds = applicationSeeds();
     expect(seeds).toHaveLength(PORTAL_REGISTRY.length * 2);
     expect(new Set(seeds.map((seed) => `${seed.key}:${seed.environment}`)).size).toBe(seeds.length);
-    expect(seeds.filter((seed) => seed.environment === 'PRODUCTION').every((seed) => !seed.enabled)).toBe(true);
-    expect(seeds.filter((seed) => seed.environment === 'STAGING').every((seed) => seed.enabled)).toBe(true);
+    expect(seeds.every((seed) => seed.enabled)).toBe(true);
+    expect(seeds.find((seed) => seed.key === 'mweb' && seed.environment === 'PRODUCTION')).toMatchObject({ base_url: 'https://mweb.duncit.com', resource_hosts: ['server.duncit.com'] });
   });
 
   it('keep each environment on its own hosts', () => {
@@ -220,7 +220,7 @@ describe('settings on their own', () => {
     settings.limits.max_sessions = 99;
     expect(DEFAULT_SIMULATOR_SETTINGS.resource_hosts).not.toContain('changed');
     expect(DEFAULT_SIMULATOR_SETTINGS.limits.max_sessions).toBe(2);
-    expect(DEFAULT_SIMULATOR_SETTINGS.production.enabled).toBe(false);
+    expect(DEFAULT_SIMULATOR_SETTINGS.production.enabled).toBe(true);
   });
 
   it('take what is stored and fill in what an older row does not have', () => {

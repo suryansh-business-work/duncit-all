@@ -14,7 +14,12 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAutoPodCounts } from '@/hooks/useAutoPodCounts';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
-import { STUDIO_LABEL_KEY, availableModes, resolveMode, studioSwitchRoute } from '@/utils/studio-mode';
+import {
+  STUDIO_LABEL_KEY,
+  availableModes,
+  resolveMode,
+  studioSwitchRoute,
+} from '@/utils/studio-mode';
 import { StudioSwitchDialog } from '@/components/StudioSwitchDialog';
 import { isTabRoute } from '@/navigation/tabs';
 import type { MenuRoute, MenuStackRoute, RootStackParamList } from '@/navigation/types';

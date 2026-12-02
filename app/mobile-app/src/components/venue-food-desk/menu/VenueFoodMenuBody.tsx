@@ -20,7 +20,10 @@ import { FoodMenuForm, type FoodScreenPart } from './FoodMenuForm';
  * food in the venue form, a Partner console page, which this links to; a venue
  * that serves no food has no menu yet, and is pointed at Food Settings.
  */
-export function VenueFoodMenuBody({ venueId, part }: Readonly<{ venueId: string; part: FoodScreenPart }>) {
+export function VenueFoodMenuBody({
+  venueId,
+  part,
+}: Readonly<{ venueId: string; part: FoodScreenPart }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { venue, config, error, isLoading, refetch, replaceVenue } = useFoodMenu(venueId);
@@ -83,7 +86,13 @@ export function VenueFoodMenuBody({ venueId, part }: Readonly<{ venueId: string;
 
   return (
     <YStack>
-      <FoodMenuForm key={venue.id} venue={venue} config={config} part={part} onSaved={replaceVenue} />
+      <FoodMenuForm
+        key={venue.id}
+        venue={venue}
+        config={config}
+        part={part}
+        onSaved={replaceVenue}
+      />
     </YStack>
   );
 }

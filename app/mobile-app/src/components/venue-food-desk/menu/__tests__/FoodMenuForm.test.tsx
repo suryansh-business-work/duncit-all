@@ -241,7 +241,12 @@ describe('FoodMenuForm on the Food Menu', () => {
   it('names a refusal in Food Settings, which this screen does not show, and saves nothing', async () => {
     // Ordering is on with no Razorpay account linked: Food Settings has to fix it.
     const { onSaved } = mount('menu', {
-      food_ordering: { enabled: true, razorpay_linked: false, discount_pct: 0, tax_override: false },
+      food_ordering: {
+        enabled: true,
+        razorpay_linked: false,
+        discount_pct: 0,
+        tax_override: false,
+      },
     });
 
     fireEvent.press(screen.getByTestId('food-menu-save'));

@@ -94,6 +94,14 @@
       ]
     },
     {
+      "key": "OBSERVABILITY",
+      "label": "Logs & monitoring",
+      "description": "Where warnings and errors from every app are kept",
+      "categories": [
+        "SIGNOZ"
+      ]
+    },
+    {
       "key": "DOMAINS",
       "label": "Domains & DNS",
       "description": "Registrar and DNS providers",
@@ -3270,6 +3278,44 @@
           },
           "usedIn": [
             "server/src/modules/platform/googleAnalytics/googleAnalytics.source.ts"
+          ]
+        }
+      ]
+    },
+    "SIGNOZ": {
+      "label": "SigNoz (logs)",
+      "description": "Warnings and errors from every Duncit app, portal and website",
+      "docUrl": "https://signoz.io/docs/userguide/manage-api-keys/",
+      "usedIn": [
+        "server/src/modules/platform/signoz/signoz.client.ts"
+      ],
+      "fields": [
+        {
+          "name": "url",
+          "label": "SigNoz URL",
+          "hint": "e.g. https://signoz.duncit.com",
+          "envKey": "SIGNOZ_URL",
+          "description": "The SigNoz instance the SigNoz MCP tools (logs_signoz_*) read logs and dashboards from.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/modules/platform/signoz/signoz.client.ts"
+          ]
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "hint": "SigNoz → Settings → API Keys → New key (the Viewer role is enough)",
+          "secret": true,
+          "envKey": "SIGNOZ_API_KEY",
+          "description": "Read-only key those tools send as SIGNOZ-API-KEY. The dashboard push script keeps reading its own key from the shell.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/platform/signoz/signoz.client.ts"
           ]
         }
       ]

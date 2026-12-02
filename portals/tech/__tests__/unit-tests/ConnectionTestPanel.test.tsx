@@ -129,6 +129,7 @@ describe('TestDrawer routing to the connection panel', () => {
     'GITHUB',
     'GOOGLE_PLAY',
     'SONARQUBE',
+    'SIGNOZ',
     'SOCIAL_INSTAGRAM',
     'SOCIAL_FACEBOOK',
     'SOCIAL_THREADS',

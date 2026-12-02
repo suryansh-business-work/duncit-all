@@ -61,6 +61,8 @@ export const ENV_CATEGORIES = [
   'GOOGLE_ANALYTICS',
   // Second calling carrier beside Twilio: CRM calls, real-time AI calls, recordings and credits.
   'VOBIZ',
+  // Self-hosted SigNoz: the SigNoz MCP tools (logs_signoz_*) read warnings and errors with its API key.
+  'SIGNOZ',
 ] as const;
 export type EnvCategory = (typeof ENV_CATEGORIES)[number];
 

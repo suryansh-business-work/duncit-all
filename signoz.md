@@ -96,6 +96,8 @@ with the same `logs.server.*` shape, emitting straight to the collector.
    - By portal: `portal = crm`. By location: `page`, `component`.
    - GraphQL failures: search body `[server] graphql/` or `data.code = INTERNAL_SERVER_ERROR`.
 4. Save a view / set an alert on `severity_text = ERROR` for the backend.
+5. **From chat:** ask the Duncit MCP: `logs_signoz_summary` for what is breaking,
+   `logs_signoz_logs` for the records (see [`signoz/README.md`](./signoz/README.md#reading-logs-from-chat-mcp)).
 
 ---
 

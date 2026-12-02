@@ -53,6 +53,7 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
     case 'GITHUB':
     case 'GOOGLE_PLAY':
     case 'SONARQUBE':
+    case 'SIGNOZ':
     case 'SOCIAL_INSTAGRAM':
     case 'SOCIAL_FACEBOOK':
     case 'SOCIAL_THREADS':

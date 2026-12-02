@@ -39,6 +39,15 @@ SIGNOZ_API_KEY=... node scripts/generate-signoz-dashboards.mjs --push   # upsert
 SigNoz → Settings → API Keys, read from the shell only. To import one by hand instead,
 use SigNoz → Dashboards → New dashboard → Import JSON.
 
+## Reading logs from chat (MCP)
+
+The server reads SigNoz with the API key saved in **Tech → Environment Variables →
+Logs & monitoring → SigNoz** (`SIGNOZ_URL`, `SIGNOZ_API_KEY`; SigNoz → Settings →
+API Keys, Viewer role). The Duncit MCP then serves four read-only tools in its `logs`
+category: `logs_signoz_status`, `logs_signoz_summary`, `logs_signoz_logs` and
+`logs_signoz_dashboards`, for SUPER_ADMIN, TECH_MANAGER, TESTS_MANAGER and LOGS_READER.
+Details: [`server/src/modules/platform/signoz/README.md`](../server/src/modules/platform/signoz/README.md).
+
 ## Which logs reach SignOz: warnings and errors, chosen in the code
 
 Every Duncit surface (server, mWeb, the apps, the portals, the websites) logs through

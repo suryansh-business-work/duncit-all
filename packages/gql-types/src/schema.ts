@@ -17535,6 +17535,7 @@ export type EnvCategory =
   | 'SERPER'
   | 'SERVAM'
   | 'SHIPROCKET'
+  | 'SIGNOZ'
   | 'SLACK'
   | 'SOCIAL_FACEBOOK'
   | 'SOCIAL_INSTAGRAM'
@@ -50459,6 +50460,10 @@ export type Query = {
   role?: Maybe<Role>;
   roles: Array<Role>;
   rolesTable: RoleTablePage;
+  /** Tech > Runtime Health: errors, crashes, failing pages and API calls, and deploys over the last hours (default 24, 1 to 720). */
+  runtimeHealthOverview: RuntimeHealthOverview;
+  /** The latest 20 errors one app logged on one page in the last hours (default 24). */
+  runtimeHealthRouteErrors: Array<RuntimeHealthErrorSample>;
   /** Search existing CRM leads of every type by name, city and quality score, sorted by score. */
   searchCrmLeads: CrmLeadSearchPage;
   /** Club-centric discovery search grouped by upcoming-pod availability. */
@@ -50518,6 +50523,14 @@ export type Query = {
    */
   shortLinkStats: ShortLinkStats;
   shortLinksTable: ShortLinkTablePage;
+  /** Every SigNoz dashboard (one per app and per portal) with its link. */
+  signozDashboards: Array<SignozDashboard>;
+  /** Warnings and errors from SigNoz, newest first, narrowed by surface, level, environment, text, page, component, person and time. */
+  signozLogs: SignozLogPage;
+  /** Whether SigNoz is connected: its URL, version and how many dashboards it holds. Check this first. */
+  signozStatus: SignozStatus;
+  /** Counts for a time range: errors, warnings, people affected, per surface and environment, top messages and the pages they come from. */
+  signozSummary: SignozSummary;
   /**
    * Signup step two, as it is typed: is this email / this WhatsApp number free
    * to join with? Public, because there is no account yet. A hint for the form,
@@ -50877,10 +50890,6 @@ export type Query = {
   storeWishlist: Array<StoreProductCard>;
   storeWishlistIds: Array<Scalars['ID']['output']>;
   /** Active (non-expired) stories, newest first. Optionally scoped to one author. */
-  /** Tech > Runtime Health: errors, crashes, failing pages and API calls, and deploys over the last hours (default 24, 1 to 720). */
-  runtimeHealthOverview: RuntimeHealthOverview;
-  /** The latest 20 errors one app logged on one page in the last hours (default 24). */
-  runtimeHealthRouteErrors: Array<RuntimeHealthErrorSample>;
   stories: Array<Post>;
   /** Owner-only list of who viewed a story, newest first (Bug 4). */
   storyViewers: Array<StoryView>;
@@ -56353,6 +56362,18 @@ export type QueryRolesTableArgs = {
 };
 
 
+export type QueryRuntimeHealthOverviewArgs = {
+  hours?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryRuntimeHealthRouteErrorsArgs = {
+  hours?: InputMaybe<Scalars['Int']['input']>;
+  page: Scalars['String']['input'];
+  source: Scalars['String']['input'];
+};
+
+
 export type QuerySearchCrmLeadsArgs = {
   input: CrmLeadSearchInput;
 };
@@ -56443,6 +56464,16 @@ export type QueryShortLinkStatsArgs = {
 
 export type QueryShortLinksTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySignozLogsArgs = {
+  input?: InputMaybe<SignozLogsInput>;
+};
+
+
+export type QuerySignozSummaryArgs = {
+  input?: InputMaybe<SignozFilterInput>;
 };
 
 
@@ -56812,18 +56843,6 @@ export type QuerySocialQualityReportArgs = {
 export type QuerySocialScheduledPostArgs = {
   id: Scalars['ID']['input'];
 };
-export type QueryRuntimeHealthOverviewArgs = {
-  hours?: InputMaybe<Scalars['Int']['input']>;
-};
-
-
-export type QueryRuntimeHealthRouteErrorsArgs = {
-  hours?: InputMaybe<Scalars['Int']['input']>;
-  page: Scalars['String']['input'];
-  source: Scalars['String']['input'];
-};
-
-
 
 
 export type QuerySocialScheduledPostsArgs = {
@@ -61624,6 +61643,152 @@ export type SignatureMethod =
 export type SigningStatus =
   | 'SIGNED'
   | 'UNSIGNED';
+
+export type SignozCount = {
+  __typename?: 'SignozCount';
+  errors: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+  warnings: Scalars['Int']['output'];
+};
+
+export type SignozDashboard = {
+  __typename?: 'SignozDashboard';
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type SignozEnvironment =
+  | 'LOCALHOST'
+  | 'PRODUCTION'
+  | 'STAGING';
+
+/** Narrows the records a SigNoz question covers. Every field is optional; together they all apply. */
+export type SignozFilterInput = {
+  /** The component attribute exactly, e.g. PaymentService. */
+  component?: InputMaybe<Scalars['String']['input']>;
+  environment?: InputMaybe<SignozEnvironment>;
+  /** ISO 8601 start. Left out, one day before to. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  /** ERROR or WARN. Left out, both. */
+  level?: InputMaybe<SignozLevel>;
+  /** The page attribute exactly, e.g. graphql, Home, Leads. */
+  page?: InputMaybe<Scalars['String']['input']>;
+  /** Text the message or the error message contains, case ignored. */
+  search?: InputMaybe<Scalars['String']['input']>;
+  /** An app (server, mWeb, mobileApp, crmApp, website) or a portal key (crm, tech, finance, …). */
+  surface?: InputMaybe<Scalars['String']['input']>;
+  /** ISO 8601 end. Left out, now. */
+  to?: InputMaybe<Scalars['String']['input']>;
+  /** The signed-in person's user id the record carries. */
+  user_id?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SignozLevel =
+  | 'ERROR'
+  | 'WARN';
+
+export type SignozLocation = {
+  __typename?: 'SignozLocation';
+  component?: Maybe<Scalars['String']['output']>;
+  errors: Scalars['Int']['output'];
+  page?: Maybe<Scalars['String']['output']>;
+  warnings: Scalars['Int']['output'];
+};
+
+export type SignozLog = {
+  __typename?: 'SignozLog';
+  app?: Maybe<Scalars['String']['output']>;
+  app_version?: Maybe<Scalars['String']['output']>;
+  component?: Maybe<Scalars['String']['output']>;
+  /** The record's data.* attributes as a JSON object. */
+  data_json?: Maybe<Scalars['String']['output']>;
+  environment: Scalars['String']['output'];
+  error_name?: Maybe<Scalars['String']['output']>;
+  /** First 4,000 characters of the stack. */
+  error_stack?: Maybe<Scalars['String']['output']>;
+  level: Scalars['String']['output'];
+  /** The error message, else the log body (first 500 characters). */
+  message: Scalars['String']['output'];
+  os?: Maybe<Scalars['String']['output']>;
+  page?: Maybe<Scalars['String']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
+  portal?: Maybe<Scalars['String']['output']>;
+  service?: Maybe<Scalars['String']['output']>;
+  time: Scalars['String']['output'];
+  url?: Maybe<Scalars['String']['output']>;
+  user_id?: Maybe<Scalars['String']['output']>;
+};
+
+export type SignozLogPage = {
+  __typename?: 'SignozLogPage';
+  from: Scalars['String']['output'];
+  /** True when more records match: ask again with offset + limit. */
+  has_more: Scalars['Boolean']['output'];
+  logs: Array<SignozLog>;
+  to: Scalars['String']['output'];
+};
+
+/** A SigNoz filter plus paging, for reading the records themselves. */
+export type SignozLogsInput = {
+  /** The component attribute exactly, e.g. PaymentService. */
+  component?: InputMaybe<Scalars['String']['input']>;
+  environment?: InputMaybe<SignozEnvironment>;
+  /** ISO 8601 start. Left out, one day before to. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  /** ERROR or WARN. Left out, both. */
+  level?: InputMaybe<SignozLevel>;
+  /** Records to return, newest first (1–200, default 50). */
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  /** Records to skip, for the next page. */
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  /** The page attribute exactly, e.g. graphql, Home, Leads. */
+  page?: InputMaybe<Scalars['String']['input']>;
+  /** Text the message or the error message contains, case ignored. */
+  search?: InputMaybe<Scalars['String']['input']>;
+  /** An app (server, mWeb, mobileApp, crmApp, website) or a portal key (crm, tech, finance, …). */
+  surface?: InputMaybe<Scalars['String']['input']>;
+  /** ISO 8601 end. Left out, now. */
+  to?: InputMaybe<Scalars['String']['input']>;
+  /** The signed-in person's user id the record carries. */
+  user_id?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SignozStatus = {
+  __typename?: 'SignozStatus';
+  connected: Scalars['Boolean']['output'];
+  dashboards?: Maybe<Scalars['Int']['output']>;
+  /** Connected, or what is wrong and where to fix it. */
+  message: Scalars['String']['output'];
+  url?: Maybe<Scalars['String']['output']>;
+  version?: Maybe<Scalars['String']['output']>;
+};
+
+export type SignozSummary = {
+  __typename?: 'SignozSummary';
+  by_environment: Array<SignozCount>;
+  /** The 25 pages and components with the most errors. */
+  by_location: Array<SignozLocation>;
+  /** Per app, or per portal key for a portal's records. */
+  by_surface: Array<SignozCount>;
+  errors: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  /** Distinct signed-in people on a warning or error. */
+  people_affected: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  /** The 25 most frequent messages. */
+  top_messages: Array<SignozTopMessage>;
+  warnings: Scalars['Int']['output'];
+};
+
+export type SignozTopMessage = {
+  __typename?: 'SignozTopMessage';
+  errors: Scalars['Int']['output'];
+  last_seen: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  warnings: Scalars['Int']['output'];
+};
 
 /**
  * Whether an email address or a WhatsApp number is still free to join with.

@@ -11,6 +11,7 @@ import { HOST_MONEY_DOCS } from './docs/host-money.docs';
 import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
+import { SIGNOZ_DOCS } from './docs/signoz.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
@@ -69,6 +70,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...MARKETING_ALERT_DOCS,
     ...MOBILE_APP_DOCS,
     ...OPENAI_MODEL_DOCS,
+    ...SIGNOZ_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
     ...SOCIAL_CHAT_DOCS,
     ...SOCIAL_FOLLOWER_DOCS,

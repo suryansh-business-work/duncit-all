@@ -414,6 +414,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   googleAnalyticsTypeDefs: 'analytics',
 
   telemetryTypeDefs: 'logs',
+  signozTypeDefs: 'logs',
   statusReportTypeDefs: 'logs',
   graphqlMonitorTypeDefs: 'logs',
 

@@ -60,6 +60,7 @@ const SDL_CATEGORIES = [
   'GOOGLE_WALLET',
   'GOOGLE_ANALYTICS',
   'VOBIZ',
+  'SIGNOZ',
 ];
 
 if (SDL_CATEGORIES.join(',') !== ENV_CATEGORIES.join(',')) {
@@ -114,6 +115,7 @@ export const envEntryTypeDefs = gql`
     GOOGLE_WALLET
     GOOGLE_ANALYTICS
     VOBIZ
+    SIGNOZ
   }
 
   type EnvConfigPair {

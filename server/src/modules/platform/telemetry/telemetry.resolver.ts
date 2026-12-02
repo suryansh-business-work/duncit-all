@@ -15,7 +15,7 @@ const TELEMETRY_READ = ['SUPER_ADMIN', 'TECH_MANAGER', TESTS_MANAGER];
 const TELEMETRY_WRITE = ['SUPER_ADMIN', 'TECH_MANAGER', TESTS_MANAGER];
 // The Logs console reads the log tables too (plus the settings its GET API
 // button takes the feed key from). Bugs and the dashboard stay the Tests console's.
-const LOG_READ = [...TELEMETRY_READ, LOGS_READER];
+export const LOG_READ = [...TELEMETRY_READ, LOGS_READER];
 
 /**
  * Emptying a whole telemetry collection is not a scoped mistake — nothing

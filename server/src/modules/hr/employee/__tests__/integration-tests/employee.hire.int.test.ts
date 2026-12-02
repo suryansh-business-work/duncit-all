@@ -189,6 +189,11 @@ describe('the directory', () => {
     expect(all.total).toBe(2);
     const report = all.rows.find((row: any) => row.employee_code === 'R-1');
     expect(report.job.manager).toEqual({ id: lead.employee.id, employee_code: 'L-1', name: 'Kiran Rao', job_title: 'Head of Growth' });
+    // The spread blocks carry their real fields (the GraphQL types mark these non-null).
+    const kiran = all.rows.find((row: any) => row.employee_code === 'L-1');
+    expect(kiran.personal).toMatchObject({ first_name: 'Kiran', last_name: 'Rao' });
+    expect(kiran.job).toMatchObject({ job_title: 'Head of Growth', manager_id: null, manager: null });
+    expect(report.job).toMatchObject({ department: 'Ops', manager_id: lead.employee.id });
     expect(report.bank).toEqual({
       account_holder_name: null,
       account_number_masked: null,

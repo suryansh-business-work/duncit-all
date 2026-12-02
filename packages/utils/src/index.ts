@@ -1891,6 +1891,7 @@ export {
   type ColorThemeAccent,
   type ColorThemeBranding,
 } from './color-theme';
+export { NEARBY_PODS_LIMITS, groupNearbyByPlace, type NearbyPlace, type NearbyPodRow } from './nearby-pods';
 // Occasion looks (Marketing → Occasions): the festive design contract and the
 // renderer-agnostic engine mWeb, the native app and the portal preview share.
 export {

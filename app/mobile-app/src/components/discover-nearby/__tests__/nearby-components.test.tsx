@@ -7,8 +7,6 @@ import { NearbyMapSection } from '@/components/discover-nearby/NearbyMapSection'
 import { NearbyMapView } from '@/components/discover-nearby/NearbyMapView';
 import { NearbyBanner, NearbyProblem } from '@/components/discover-nearby/NearbyNotice';
 import { NearbyPodPanel } from '@/components/discover-nearby/NearbyPodPanel';
-import { DiscoverNearbyCard } from '@/components/home/DiscoverNearbyCard';
-import { HappeningNearbySection } from '@/components/home/HappeningNearbySection';
 import type { NearbyPod } from '@/hooks/useNearbyPods';
 import { config } from '@/constants/config';
 import { fallbackT } from '@/i18n/fallback';
@@ -64,32 +62,6 @@ const wrap = (ui: ReactNode) => renderWithProviders(<>{ui}</>);
 beforeEach(() => {
   mockNavigate.mockReset();
   useConfigStore.setState({ googleMapApiKey: 'maps-key' });
-});
-
-describe('DiscoverNearbyCard and the Home section', () => {
-  it('names itself and opens the screen', () => {
-    const onPress = jest.fn();
-    wrap(<DiscoverNearbyCard onPress={onPress} />);
-    expect(screen.getByLabelText(t('discoverNearby.entryTitle'))).toBeOnTheScreen();
-    expect(screen.getByText(t('discoverNearby.entryHint'))).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('discover-nearby-card'));
-    expect(onPress).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps the map entry with no pod nearby, without the rail or its title, and opens Discover', () => {
-    wrap(
-      <HappeningNearbySection
-        pods={[]}
-        totalCount={0}
-        filtered={false}
-        onSeeAll={jest.fn()}
-        onOpenPod={jest.fn()}
-      />,
-    );
-    expect(screen.queryByTestId('happening-nearby-header')).toBeNull();
-    fireEvent.press(screen.getByTestId('discover-nearby-card'));
-    expect(mockNavigate).toHaveBeenCalledWith('DiscoverNearby');
-  });
 });
 
 describe('NearbyNotice', () => {

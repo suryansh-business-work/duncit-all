@@ -1,56 +1,56 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { FeatureCard, PillCta } from '@/components/ui-standard';
+import { useLocations } from '@/hooks/useLocations';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
+import { NearbyRadarArt } from './NearbyRadarArt';
+
 /**
- * Home's way into Discover pods near you: one compact row — the radar mark in
- * the accent, the title and what it does, a chevron. One flat tint, no
- * gradient. mWeb twin: home-page/DiscoverNearbyCard.
+ * Home's way into Discover pods near you, as the standard's feature card: the
+ * title, where you are (the header's area and city), the "See on Map" pill,
+ * and live radar art on the right. mWeb twin: home-page/DiscoverNearbyCard.
  */
 export function DiscoverNearbyCard({ onPress }: Readonly<{ onPress: () => void }>) {
   const { t } = useTranslation();
-  const { onPrimary, muted } = useThemeColors();
-  const title = t('discoverNearby.entryTitle');
+  const { muted } = useThemeColors();
+  const { cityLabel, zoneName } = useLocations();
+  const where = [zoneName, cityLabel].filter(Boolean).join(', ');
   return (
-    <XStack
+    <FeatureCard
       testID="discover-nearby-card"
-      role="button"
-      aria-label={title}
-      tabIndex={0}
-      onPress={onPress}
-      alignItems="center"
-      gap={12}
-      marginHorizontal={16}
-      paddingHorizontal={12}
-      paddingVertical={10}
-      borderRadius={16}
-      borderWidth={1}
-      borderColor="$cardBorder"
-      backgroundColor="$soft"
-      pressStyle={PRESS_STYLE.row}
+      media={<NearbyRadarArt />}
+      mediaWidth="48%"
+      contentWidth="68%"
     >
-      <YStack
-        width={40}
-        height={40}
-        borderRadius={20}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor="$primary"
+      <Text
+        role="heading"
+        fontSize={18}
+        fontWeight="700"
+        letterSpacing={-0.2}
+        color="$color"
+        numberOfLines={2}
       >
-        <MaterialIcons name="radar" size={22} color={onPrimary} />
+        {t('discoverNearby.entryTitle')}
+      </Text>
+      {where ? (
+        <XStack testID="discover-nearby-where" alignItems="center" gap={4}>
+          <MaterialIcons name="location-on" size={16} color={muted} />
+          <Text flexShrink={1} fontSize={13} color="$muted" numberOfLines={1}>
+            {where}
+          </Text>
+        </XStack>
+      ) : null}
+      <YStack paddingTop={8}>
+        <PillCta
+          testID="discover-nearby-open"
+          variant="ink"
+          label={t('discoverNearby.seeOnMap')}
+          onPress={onPress}
+        />
       </YStack>
-      <YStack flex={1} minWidth={0}>
-        <Text fontSize={14} fontWeight="700" color="$color">
-          {title}
-        </Text>
-        <Text fontSize={12} color="$muted">
-          {t('discoverNearby.entryHint')}
-        </Text>
-      </YStack>
-      <MaterialIcons name="chevron-right" size={22} color={muted} />
-    </XStack>
+    </FeatureCard>
   );
 }

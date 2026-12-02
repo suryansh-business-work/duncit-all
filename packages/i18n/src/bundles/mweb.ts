@@ -969,6 +969,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       podsNearbyOne: '1 pod nearby',
       podsNearbyMany: '{count} pods nearby',
       hostCtaTitle: 'Host your own pod',
+      // The Home host card's title in two parts: the second is drawn in the accent (italic).
+      hostCtaLead: 'Host your own',
+      hostCtaAccent: 'pod',
       hostCtaSubtitle: 'Create an event and bring your people together.',
       hostCtaButton: 'Create Pod',
       becomeHostCtaTitle: 'Become a host',

@@ -1,22 +1,31 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 
 import { Skeleton } from '@/components/Skeleton';
+import { UI_RADIUS, UI_SIZE, UI_SPACE } from '@/components/ui-standard';
 import { useSuperCategories } from '@/hooks/useSuperCategories';
+import { useThemeColors } from '@/hooks/useThemeColors';
+
 import { PRESS_STYLE } from '@duncit/buttons-native';
+
+/** The glyph when the admin set no icon: a paw for a pet category, people otherwise. */
+const fallbackGlyph = (slug: string) => (slug.includes('pet') ? 'pets' : 'groups');
 
 /**
  * Super-category switch — "For You" / "For Your Pet" — as a segmented pill:
  * a `$surface` track with one equal segment per super category, the selected
- * one filled green. Tamagui twin of mWeb's SuperCategoryTabs; names and icons
+ * one filled with the accent — the Home standard's 52px switch, each segment
+ * led by its icon. Tamagui twin of mWeb's SuperCategoryTabs; names and icons
  * stay admin-managed, and like mWeb there is no "All" tab.
  */
 export function SuperCategoryTabs() {
   const { superCats, selectedSlug, select, isLoading } = useSuperCategories();
+  const { color, onPrimary } = useThemeColors();
 
   if (isLoading && superCats.length === 0) {
     return (
       <XStack paddingHorizontal={16} paddingBottom={12}>
-        <Skeleton width="100%" height={44} radius={999} />
+        <Skeleton width="100%" height={UI_SIZE.control} radius={UI_RADIUS.pill} />
       </XStack>
     );
   }
@@ -26,9 +35,9 @@ export function SuperCategoryTabs() {
     <XStack
       testID="super-cat-tabs"
       role="tablist"
-      marginHorizontal={16}
-      marginBottom={12}
-      height={44}
+      marginHorizontal={UI_SPACE.gutter}
+      marginBottom={UI_SPACE.cluster}
+      height={UI_SIZE.control}
       padding={4}
       gap={4}
       borderRadius={999}
@@ -53,17 +62,26 @@ export function SuperCategoryTabs() {
             minWidth={0}
             alignItems="center"
             justifyContent="center"
-            gap={6}
+            gap={10}
             paddingHorizontal={12}
             borderRadius={999}
             backgroundColor={selected ? '$primary' : 'transparent'}
             pressStyle={PRESS_STYLE.control}
           >
-            {cat.icon ? <Text fontSize={16}>{cat.icon}</Text> : null}
+            {cat.icon ? (
+              <Text fontSize={18}>{cat.icon}</Text>
+            ) : (
+              <MaterialIcons
+                testID={`super-cat-${cat.slug}-icon`}
+                name={fallbackGlyph(cat.slug)}
+                size={22}
+                color={selected ? onPrimary : color}
+              />
+            )}
             <Text
               flexShrink={1}
               numberOfLines={1}
-              fontSize={13}
+              fontSize={16}
               fontWeight="600"
               color={selected ? '$onPrimary' : '$color'}
             >

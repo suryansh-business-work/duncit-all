@@ -20,6 +20,7 @@ import { useProductVisibility } from '@/hooks/useProductVisibility';
 import { HeaderGreeting } from './HeaderGreeting';
 import { HeaderLeading } from './HeaderLeading';
 import { HeaderRoundButton } from './HeaderRoundButton';
+import { HomeHero } from './HomeHero';
 
 interface Props {
   /** The pre-onboarding survey header: a logout button and the greeting. */
@@ -85,6 +86,16 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
         <MaterialIcons name="search" size={22} color={ink} />
       </HeaderRoundButton>
     );
+
+  // Home's redesigned header: brand + tagline over the city photo (the survey keeps the greeting).
+  if (showGreeting && !minimal) {
+    return (
+      <YStack testID="app-header" backgroundColor="$background">
+        <HomeHero onOpenLocation={openLocation} />
+        <LocationDialog open={locationOpen} onClose={() => setLocationOpen(false)} />
+      </YStack>
+    );
+  }
 
   return (
     <YStack

@@ -16,7 +16,7 @@ jest.mock('@/hooks/useBranding', () => ({
   useBranding: () => ({ data: { branding: { home_header_tagline: 'It All Starts Here!' } } }),
 }));
 jest.mock('@/hooks/useLocations', () => ({
-  useLocations: () => ({ cityLabel: 'Mumbai', countryCode: 'IN' }),
+  useLocations: () => ({ cityLabel: 'Mumbai', countryCode: 'IN', locations: [], selectedId: '' }),
 }));
 
 // Children are unit-tested on their own; here we just assert composition.
@@ -82,11 +82,15 @@ describe('AppHeader', () => {
     expect(screen.queryByTestId('header-studio-badge')).toBeNull();
   });
 
-  it('greets with the branding tagline on Home and keeps the search icon beside the bell', () => {
+  it('leads Home with the brand hero: no greeting, no header search (Home has its own search bar), and the city pill opens the picker', () => {
     renderWithProviders(<AppHeader home />);
-    expect(screen.getByTestId('header-greeting-title')).toHaveTextContent('It All Starts Here!');
-    fireEvent.press(screen.getByTestId('header-search'));
-    expect(mockNavigate).toHaveBeenCalledWith('Search');
+    expect(screen.getByTestId('home-hero')).toBeOnTheScreen();
+    expect(screen.queryByTestId('header-greeting-title')).toBeNull();
+    expect(screen.queryByTestId('header-search')).toBeNull();
+    fireEvent.press(screen.getByTestId('header-location'));
+    expect(screen.getByTestId('location-dialog')).toBeOnTheScreen();
+    fireEvent(screen.getByTestId('location-dialog'), 'touchEnd');
+    expect(screen.queryByTestId('location-dialog')).toBeNull();
   });
 
   it('shows the tappable location in User mode and opens the picker on press', () => {
@@ -108,7 +112,8 @@ describe('AppHeader', () => {
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader />);
     const badge = screen.getByTestId('header-studio-badge');
-    expect(badge).toHaveTextContent('Host Studio');
+    // The icon's glyph sits before the words, so the match is a part of the text.
+    expect(badge).toHaveTextContent('Host Studio', { exact: false });
     fireEvent.press(badge);
     expect(mockNavigate).toHaveBeenCalledWith('HostOptions');
     // Roles are switched on the Studio screen or from the menu, not from the header.

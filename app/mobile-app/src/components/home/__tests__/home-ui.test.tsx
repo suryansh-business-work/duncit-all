@@ -142,19 +142,19 @@ describe('HomeVibeChips', () => {
     expect(screen.getByTestId('vibe-chip-all-image')).toBeOnTheScreen();
   });
 
-  it('fills the 24px icon circle with the image, whatever icon layout the category carries', () => {
+  it('draws a category picture at the tile size, whatever icon layout the category carries', () => {
     renderWithProviders(
       <HomeVibeChips categories={categories} selectedId="" onSelect={jest.fn()} />,
     );
-    // c3's custom 60x30 layout no longer stretches the chip: the image fills the circle.
+    // c3's custom 60x30 layout no longer stretches the tile: the picture is the tile's 32px.
     expect(screen.getByTestId('vibe-chip-c3-image').props.style).toMatchObject({
-      width: 24,
-      height: 24,
+      width: 32,
+      height: 32,
     });
-    // c2 has no layout → the same circle size.
+    // c2 has no layout → the same size.
     expect(screen.getByTestId('vibe-chip-c2-image').props.style).toMatchObject({
-      width: 24,
-      height: 24,
+      width: 32,
+      height: 32,
     });
   });
 });

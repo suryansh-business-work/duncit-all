@@ -1,5 +1,8 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+
+import { useThemeColors } from '@/hooks/useThemeColors';
 
 interface Props {
   title: string;
@@ -15,7 +18,8 @@ interface Props {
 
 /**
  * A section's title row: the title on the left, an optional accent "See all"
- * on the right. One look for every rail and list on every screen. mWeb twin:
+ * on the right with a chevron — the Home design standard (19px bold title,
+ * 14px link). One look for every rail and list on every screen. mWeb twin:
  * components/SectionHeader.
  */
 export function SectionHeader({
@@ -26,6 +30,7 @@ export function SectionHeader({
   actionTestID,
   actionAriaLabel,
 }: Readonly<Props>) {
+  const { accent } = useThemeColors();
   return (
     <XStack testID={testID} alignItems="center" justifyContent="space-between" gap={8}>
       {/* `role`, not `accessibilityRole`: Tamagui's web build forwards the
@@ -34,27 +39,32 @@ export function SectionHeader({
         testID={testID ? `${testID}-title` : undefined}
         role="heading"
         flexShrink={1}
-        fontSize={17}
-        fontWeight="600"
+        fontSize={19}
+        fontWeight="700"
+        letterSpacing={-0.2}
         color="$color"
         numberOfLines={1}
       >
         {title}
       </Text>
       {actionLabel && onAction ? (
-        <Text
+        <XStack
           testID={actionTestID}
           role="button"
-          aria-label={actionAriaLabel}
+          aria-label={actionAriaLabel ?? actionLabel}
+          tabIndex={0}
           onPress={onAction}
           pressStyle={PRESS_STYLE.inline}
           hitSlop={10}
-          fontSize={13}
-          fontWeight="600"
-          color="$accent"
+          minHeight={44}
+          alignItems="center"
+          gap={2}
         >
-          {actionLabel}
-        </Text>
+          <Text fontSize={14} fontWeight="600" color="$accent">
+            {actionLabel}
+          </Text>
+          <MaterialIcons name="chevron-right" size={18} color={accent} />
+        </XStack>
       ) : null}
     </XStack>
   );

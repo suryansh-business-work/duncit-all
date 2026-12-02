@@ -1,11 +1,32 @@
 jest.mock('ffmpeg-static', () => '/mock/ffmpeg');
-jest.mock('fluent-ffmpeg', () => {
-  const chain = jest.fn();
-  (chain as any).setFfmpegPath = jest.fn();
-  return chain;
-});
 
-import { getVideoCompressionJob, startVideoCompression } from '../../videoCompression';
+import { compressionArgs, getVideoCompressionJob, startVideoCompression } from '../../videoCompression';
+
+describe('compressionArgs', () => {
+  const setting = { video_crf: 28, video_max_height: 1080 };
+
+  it('re-encodes to H.264/AAC, capped in height, with progress on stdout', () => {
+    expect(compressionArgs('/tmp/in.mp4', '/tmp/out.mp4', setting, null)).toEqual([
+      '-hide_banner', '-nostdin', '-y',
+      '-i', '/tmp/in.mp4',
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28',
+      '-movflags', '+faststart', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '128k',
+      '-vf', "scale=-2:'min(ih,1080)'",
+      '-progress', 'pipe:1', '-nostats',
+      '/tmp/out.mp4',
+    ]);
+  });
+
+  it('seeks before the input and caps the output length for a trim', () => {
+    const args = compressionArgs('/tmp/in.mp4', '/tmp/out.mp4', { video_crf: 23, video_max_height: 720 }, { start: 2.5, duration: 15 });
+    expect(args.slice(0, 8)).toEqual(['-hide_banner', '-nostdin', '-y', '-ss', '2.5', '-i', '/tmp/in.mp4', '-t']);
+    expect(args[8]).toBe('15');
+    expect(args).toContain("scale=-2:'min(ih,720)'");
+    expect(args[args.indexOf('-crf') + 1]).toBe('23');
+    expect(args.at(-1)).toBe('/tmp/out.mp4');
+  });
+});
 
 describe('videoCompression unit', () => {
   it('rejects malformed and non-ImageKit URLs', async () => {

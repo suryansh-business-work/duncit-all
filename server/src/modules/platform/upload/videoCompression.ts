@@ -1,8 +1,8 @@
+import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import ffmpeg from 'fluent-ffmpeg';
 import { GraphQLError } from 'graphql';
 import type { IUploadSetting } from '@modules/platform/uploadSetting/uploadSetting.model';
 import { getUploadSettingsSafe } from './mediaProcessing';
@@ -10,9 +10,8 @@ import { uploadFileToImagekit } from './upload.service';
 import { vpsPathFromUrl } from './vpsMediaStore';
 import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
 import { FFMPEG_BINARY } from '@utils/ffmpeg';
+import { parseDuration, progressSeconds } from '@utils/ffmpeg-progress';
 import { videoSourceUrl } from '@utils/url';
-
-ffmpeg.setFfmpegPath(FFMPEG_BINARY);
 
 export interface VideoCompressionJob {
   job_id: string;
@@ -81,44 +80,68 @@ function resolveTrim(start?: number | null, duration?: number | null): VideoTrim
   return { start: s, duration: d };
 }
 
-function runFfmpeg(
-  job: VideoCompressionJob,
-  inPath: string,
-  outPath: string,
-  setting: IUploadSetting,
-  trim: VideoTrim | null
-) {
+/** The encode, as FFmpeg's argument list (spawned without a shell). */
+export function compressionArgs(inPath: string, outPath: string, setting: Pick<IUploadSetting, 'video_crf' | 'video_max_height'>, trim: VideoTrim | null): string[] {
+  return [
+    '-hide_banner',
+    '-nostdin',
+    '-y',
+    // Input-side seek (fast) + output duration — re-encode keeps frames exact.
+    ...(trim ? ['-ss', String(trim.start)] : []),
+    '-i',
+    inPath,
+    ...(trim ? ['-t', String(trim.duration)] : []),
+    '-c:v',
+    'libx264',
+    '-preset',
+    'veryfast',
+    '-crf',
+    String(setting.video_crf),
+    '-movflags',
+    '+faststart',
+    '-pix_fmt',
+    'yuv420p',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '128k',
+    // Harmless on an audio-only source (a recorded audio call): FFmpeg selects
+    // no video stream, so the codec and this filter are simply never applied.
+    '-vf',
+    `scale=-2:'min(ih,${setting.video_max_height})'`,
+    '-progress',
+    'pipe:1',
+    '-nostats',
+    outPath,
+  ];
+}
+
+/** The tail of FFmpeg's log kept for the failure message, so a long run never grows it without end. */
+const STDERR_TAIL = 4000;
+
+function runFfmpeg(job: VideoCompressionJob, inPath: string, outPath: string, setting: IUploadSetting, trim: VideoTrim | null) {
   return new Promise<void>((resolve, reject) => {
-    let command = ffmpeg(inPath);
-    if (trim) {
-      // Input-side seek (fast) + output duration — re-encode keeps frames exact.
-      command = command.seekInput(trim.start).duration(trim.duration);
-    }
-    command
-      .videoCodec('libx264')
-      .outputOptions([
-        '-preset',
-        'veryfast',
-        '-crf',
-        String(setting.video_crf),
-        '-movflags',
-        '+faststart',
-        '-pix_fmt',
-        'yuv420p',
-      ])
-      .audioCodec('aac')
-      .audioBitrate('128k')
-      // Harmless on an audio-only source (a recorded audio call): FFmpeg selects
-      // no video stream, so the codec and this filter are simply never applied.
-      .videoFilters(`scale=-2:'min(ih,${setting.video_max_height})'`)
-      .on('progress', (p: { percent?: number }) => {
-        if (typeof p.percent === 'number' && Number.isFinite(p.percent)) {
-          job.pct = clampPct(p.percent);
-        }
-      })
-      .on('end', () => resolve())
-      .on('error', (err: Error) => reject(err))
-      .save(outPath);
+    const child = spawn(FFMPEG_BINARY, compressionArgs(inPath, outPath, setting, trim), { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    let stderr = '';
+    let total = trim?.duration ?? null;
+    let pending = '';
+    child.stderr.on('data', (chunk: Buffer) => {
+      stderr = (stderr + chunk.toString('utf8')).slice(-STDERR_TAIL);
+      total ??= parseDuration(stderr);
+    });
+    child.stdout.on('data', (chunk: Buffer) => {
+      const lines = (pending + chunk.toString('utf8')).split('\n');
+      pending = lines.pop() ?? '';
+      for (const line of lines) {
+        const done = progressSeconds(line);
+        if (done !== null && total) job.pct = clampPct((done / total) * 100);
+      }
+    });
+    child.on('error', (err) => reject(err));
+    child.on('close', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`ffmpeg exited with code ${code}: ${stderr.trim().split('\n').pop() ?? ''}`));
+    });
   });
 }
 

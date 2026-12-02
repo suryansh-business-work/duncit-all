@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { logs } from '@observability/log';
 import { FFMPEG_BINARY } from '@utils/ffmpeg';
+import { parseDuration } from '@utils/ffmpeg-progress';
 import { inSequence } from '@utils/in-sequence';
 import { downloadMediaToFile } from './social.media.download';
 
@@ -48,15 +49,7 @@ export function frameTimestamps(durationSeconds: number, count: number): number[
   return Array.from({ length: count }, (_, index) => Math.round((((index + 0.5) * durationSeconds) / count) * 1000) / 1000);
 }
 
-const DURATION = /Duration:\s*(\d+):(\d{2}):(\d{2}(?:\.\d+)?)/;
-
-/** The length FFmpeg prints for its input (`Duration: 00:00:30.04`), in seconds; null when it printed none. */
-export function parseDuration(stderr: string): number | null {
-  const match = DURATION.exec(stderr);
-  if (!match) return null;
-  const seconds = Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]);
-  return seconds > 0 ? seconds : null;
-}
+export { parseDuration };
 
 interface FfmpegRun {
   code: number | null;

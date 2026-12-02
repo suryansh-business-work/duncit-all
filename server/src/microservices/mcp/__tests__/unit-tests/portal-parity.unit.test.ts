@@ -25,6 +25,8 @@ const catalog = getCatalog();
 const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 
 const ENTITY_CONSOLES = 'packages/entity-consoles/src';
+// A club's WhatsApp panel (@duncit/whatsapp-groups): the Clubs console's tab and the partners' club admin page.
+const CLUB_WHATSAPP = 'packages/whatsapp-groups/src/club';
 /** The model picker the AI, Intel and Tech consoles share, with its own query. */
 const MODEL_PICKERS = 'packages/shell/src/ai-models';
 
@@ -91,8 +93,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
   { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
   { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
-  { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`], atLeast: 6 },
-  { connector: 'communications', sources: ['portals/communications/src'], atLeast: 30 },
+  { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`, CLUB_WHATSAPP], atLeast: 6 },
+  { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts'], atLeast: 30 },
   // The Duncit CRM app is the same console on a phone, so its operations count too.
   { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src'], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
@@ -110,7 +112,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'marketing', sources: ['portals/marketing/src', 'portals/communications/src/pages/whatsapp-page/aisensy.queries.ts'], atLeast: 100 },
   { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
   { connector: 'onboarding', sources: ['portals/onboarding/src'], atLeast: 40 },
-  { connector: 'partners', sources: ['portals/partners-app/src'], atLeast: 65 },
+  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP], atLeast: 65 },
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src'], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },

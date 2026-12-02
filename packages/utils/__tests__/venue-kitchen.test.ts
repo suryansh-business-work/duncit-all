@@ -126,6 +126,8 @@ describe('the board', () => {
     const unreadable = order({ id: 'unreadable', paid_at: null, created_at: 'not a date' });
     expect(kitchenWaitMinutes(unreadable, PAID_AT)).toBe(0);
     expect(kitchenBoardColumns([order(), unreadable])[0].orders.map((row) => row.id)).toEqual(['unreadable', 'o1']);
+    // Whichever side of the comparison it lands on, it still comes first.
+    expect(kitchenBoardColumns([unreadable, order()])[0].orders.map((row) => row.id)).toEqual(['unreadable', 'o1']);
   });
 
   it('turns a card amber, then red, at the two thresholds', () => {

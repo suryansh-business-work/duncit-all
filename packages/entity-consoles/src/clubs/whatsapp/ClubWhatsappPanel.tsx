@@ -1,0 +1,59 @@
+import { useMemo, useState } from 'react';
+import { useMutation, useQuery } from '@apollo/client/react';
+import { Alert, Stack, Typography } from '@mui/material';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { QueryGuard } from '@duncit/ui';
+import { useTranslation } from '@duncit/shell';
+import { parseApiError } from '@duncit/utils';
+import SectionCard from '../../venues/detail/SectionCard';
+import CommunicationsTable from './CommunicationsTable';
+import PreviewCard from './PreviewCard';
+import StatusCard from './StatusCard';
+import { CLUB_WHATSAPP_GROUP_CHOICES, CLUB_WHATSAPP_PREVIEW, CLUB_WHATSAPP_SETTINGS, SAVE_CLUB_WHATSAPP_SETTINGS, type WhatsappSettingsInput } from './queries';
+import { WhatsappSettingsForm, toSettingsForm } from './settings';
+
+/**
+ * A club's WhatsApp integration & automation: the settings, a live preview
+ * with a test, what is waiting or failed, and the log. Shown to club writers
+ * and the club's own admins; the server checks that on every call.
+ */
+export default function ClubWhatsappPanel({ clubId }: Readonly<{ clubId: string }>) {
+  const { t } = useTranslation();
+  const settingsQuery = useQuery(CLUB_WHATSAPP_SETTINGS, { variables: { clubId }, fetchPolicy: 'cache-and-network' });
+  const choicesQuery = useQuery(CLUB_WHATSAPP_GROUP_CHOICES, { variables: { clubId }, fetchPolicy: 'cache-and-network' });
+  const [save, { loading: saving }] = useMutation(SAVE_CLUB_WHATSAPP_SETTINGS, { refetchQueries: [{ query: CLUB_WHATSAPP_PREVIEW, variables: { clubId } }] });
+  const [saved, setSaved] = useState(false);
+  const settings = settingsQuery.data?.clubWhatsappSettings;
+  const initial = useMemo(() => (settings ? toSettingsForm(settings) : null), [settings]);
+
+  const onSave = async (input: WhatsappSettingsInput) => {
+    setSaved(false);
+    await save({ variables: { clubId, input } });
+    setSaved(true);
+  };
+
+  return (
+    <Stack spacing={3} data-testid="club-whatsapp-panel">
+      <SectionCard icon={<WhatsAppIcon color="primary" />} title={t('directory.clubs.whatsapp.title')}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
+          {t('directory.clubs.whatsapp.subtitle')}
+        </Typography>
+        <QueryGuard loading={!settings && settingsQuery.loading} error={settings ? undefined : settingsQuery.error} errorText={settingsQuery.error && parseApiError(settingsQuery.error)}>
+          {initial && (
+            <WhatsappSettingsForm key={settings?.updated_at ?? 'new'} initial={initial} choices={choicesQuery.data?.clubWhatsappGroupChoices ?? []} busy={saving} onSave={onSave} />
+          )}
+        </QueryGuard>
+        {saved && (
+          <Alert severity="success" sx={{ mt: 2 }}>
+            {t('directory.clubs.whatsapp.saved')}
+          </Alert>
+        )}
+      </SectionCard>
+      <PreviewCard clubId={clubId} canTest={(settings?.destinations.length ?? 0) > 0} />
+      <StatusCard clubId={clubId} />
+      <SectionCard icon={<WhatsAppIcon color="primary" />} title={t('directory.clubs.whatsapp.logTitle')}>
+        <CommunicationsTable clubId={clubId} />
+      </SectionCard>
+    </Stack>
+  );
+}

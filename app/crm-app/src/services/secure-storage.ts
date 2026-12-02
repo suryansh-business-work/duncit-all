@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+import { DUID_STORAGE_KEY } from '@duncit/user-core';
 
 /**
  * Small values the app keeps between launches, in the Android Keystore-backed
@@ -19,6 +20,10 @@ export const STORAGE_KEYS = {
   dateSettings: 'duncit_crm_date_settings',
   waLeadsView: 'duncit_crm_wa_leads_view',
   demoServer: 'duncit_crm_demo_server',
+  // The device id every request carries (x-duid), the same key and shape as the member app's.
+  duid: DUID_STORAGE_KEY,
+  // Usage analytics: who acknowledged the notice on this phone, and whether they turned it off.
+  analyticsConsent: 'duncit_crm_analytics_consent',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
@@ -29,6 +34,9 @@ const PREFERENCE_KEYS: ReadonlySet<StorageKey> = new Set([
   STORAGE_KEYS.leadCardFacts,
   STORAGE_KEYS.moveLeadsIntro,
   STORAGE_KEYS.dateSettings,
+  STORAGE_KEYS.duid,
+  // Per person (it names who answered), so the next one to sign in is asked again.
+  STORAGE_KEYS.analyticsConsent,
 ]);
 
 export const readValue = (key: StorageKey): Promise<string | null> => SecureStore.getItemAsync(key);

@@ -47018,6 +47018,65 @@ export type ProductShippingQuoteLine = {
   warehouse_id: Scalars['ID']['output'];
 };
 
+/** Time on one platform of the Duncit app. */
+export type ProductTimeShare = {
+  __typename?: 'ProductTimeShare';
+  key: Scalars['String']['output'];
+  time_ms: Scalars['Float']['output'];
+};
+
+/**
+ * Every member's time in the Duncit app over the period (signed-in members only; the CRM app is
+ * left out). A member-day is one member on one calendar day they used the app: avg_daily_per_user_ms
+ * is the time ÷ member-days, avg_monthly_per_user_ms the time ÷ member-months.
+ * daily_bands counts member-days by how long they lasted: under_1m, from_1m_to_5m, from_5m_to_15m,
+ * from_15m_to_30m, from_30m_to_60m, over_60m.
+ */
+export type ProductTimeSpent = {
+  __typename?: 'ProductTimeSpent';
+  active_user_days: Scalars['Int']['output'];
+  active_users: Scalars['Int']['output'];
+  avg_daily_per_user_ms?: Maybe<Scalars['Float']['output']>;
+  /** Per bucket: its time ÷ its member-days. */
+  avg_daily_series: Array<Scalars['Float']['output']>;
+  /** Days each member used the app, on average. */
+  avg_days_active?: Maybe<Scalars['Float']['output']>;
+  avg_monthly_per_user_ms?: Maybe<Scalars['Float']['output']>;
+  avg_per_user_ms?: Maybe<Scalars['Float']['output']>;
+  avg_session_ms?: Maybe<Scalars['Float']['output']>;
+  /** The first calendar day (yyyy-MM-dd) of every bucket, oldest first. */
+  buckets: Array<Scalars['String']['output']>;
+  daily_bands: Array<ProductCount>;
+  from: Scalars['String']['output'];
+  granularity: AnalyticsGranularity;
+  platforms: Array<ProductTimeShare>;
+  sessions: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  total_series: Array<Scalars['Float']['output']>;
+  total_time_ms: Scalars['Float']['output'];
+};
+
+/** One member's time in the app over the period. */
+export type ProductTimeSpentUser = {
+  __typename?: 'ProductTimeSpentUser';
+  active_days: Scalars['Int']['output'];
+  avg_daily_ms: Scalars['Float']['output'];
+  avg_session_ms: Scalars['Float']['output'];
+  last_seen_at: Scalars['String']['output'];
+  sessions: Scalars['Int']['output'];
+  total_time_ms: Scalars['Float']['output'];
+  user_id: Scalars['ID']['output'];
+  user_name?: Maybe<Scalars['String']['output']>;
+};
+
+export type ProductTimeSpentUserTablePage = {
+  __typename?: 'ProductTimeSpentUserTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ProductTimeSpentUser>;
+  total: Scalars['Int']['output'];
+};
+
 /** One entry of a member's timeline. CLIENT is what the app recorded; SERVER is a record (a payment, a booking). */
 export type ProductTimelineEntry = {
   __typename?: 'ProductTimelineEntry';
@@ -49589,6 +49648,10 @@ export type Query = {
   productSessionsTable: ProductSessionTablePage;
   /** Live ShipRocket delivery estimate for a product cart (preview only; the charged amount is recomputed server-side at checkout). */
   productShippingQuote: ProductShippingQuote;
+  /** Every member's time in the Duncit app over the period. */
+  productTimeSpent: ProductTimeSpent;
+  /** Members who used the Duncit app in the period with their time, most time first. */
+  productTimeSpentUsersTable: ProductTimeSpentUserTablePage;
   productUser: ProductUserProfile;
   productUserSearch: Array<ProductUserHit>;
   /** A member's timeline, newest first; pass the last entry's at as before for the next page. */
@@ -50361,6 +50424,8 @@ export type Query = {
   /**  Admin-only: account health for any user.  */
   userAccountHealth: HealthScore;
   userActivityYear: UserActivityYear;
+  /** One member's time in the Duncit app: today, 7 and 30 days, this month, lifetime, daily and monthly. */
+  userAppTime: UserAppTime;
   userBadgeProgress: Array<BadgeProgress>;
   userBadges: Array<UserBadge>;
   /** Legal-only: every block members have made, newest first. */
@@ -55278,6 +55343,17 @@ export type QueryProductShippingQuoteArgs = {
 };
 
 
+export type QueryProductTimeSpentArgs = {
+  filter?: InputMaybe<ProductAnalyticsFilter>;
+};
+
+
+export type QueryProductTimeSpentUsersTableArgs = {
+  filter?: InputMaybe<ProductAnalyticsFilter>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryProductUserArgs = {
   user_id: Scalars['ID']['input'];
 };
@@ -56713,6 +56789,11 @@ export type QueryUserAccountHealthArgs = {
 export type QueryUserActivityYearArgs = {
   user_id: Scalars['ID']['input'];
   year?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryUserAppTimeArgs = {
+  user_id: Scalars['ID']['input'];
 };
 
 
@@ -72973,6 +73054,58 @@ export type UserAddressInput = {
   phone?: InputMaybe<Scalars['String']['input']>;
   pincode: Scalars['String']['input'];
   state: Scalars['String']['input'];
+};
+
+/**
+ * How long one member spends in the Duncit app (iOS, Android, web, mWeb — not the CRM app).
+ * Time is foreground time: each screen until the next one or until the app leaves the front,
+ * one stretch capped at 30 minutes; sessions recorded before that was counted use their length.
+ * Days are calendar days in the admin zone. Lifetime is what the app's analytics still keep (13 months).
+ */
+export type UserAppTime = {
+  __typename?: 'UserAppTime';
+  /** Days of the last 30 with at least one session. */
+  active_days_30: Scalars['Int']['output'];
+  avg_per_active_day_lifetime_ms?: Maybe<Scalars['Float']['output']>;
+  /** Last 30 days' time ÷ the days of them the member used the app; null when none. */
+  avg_per_active_day_ms?: Maybe<Scalars['Float']['output']>;
+  /** Time over the last 12 months ÷ the months of them with any use; null when none. */
+  avg_per_active_month_ms?: Maybe<Scalars['Float']['output']>;
+  /** Last 30 days' time ÷ their sessions; null when none. */
+  avg_session_ms?: Maybe<Scalars['Float']['output']>;
+  /** The last 30 calendar days, today last, zero days included. */
+  daily: Array<UserAppTimeDay>;
+  /** The first day the app recorded a session for the member (yyyy-MM-dd). */
+  first_day?: Maybe<Scalars['String']['output']>;
+  last_7_days_ms: Scalars['Float']['output'];
+  last_30_days_ms: Scalars['Float']['output'];
+  lifetime_active_days: Scalars['Int']['output'];
+  lifetime_ms: Scalars['Float']['output'];
+  lifetime_sessions: Scalars['Int']['output'];
+  /** The last 12 calendar months, this one last, empty months included. */
+  monthly: Array<UserAppTimeMonth>;
+  /** Lifetime time per platform, largest first. */
+  platforms: Array<ProductTimeShare>;
+  this_month_ms: Scalars['Float']['output'];
+  today_ms: Scalars['Float']['output'];
+  user_id: Scalars['ID']['output'];
+};
+
+/** A member's time in the app on one calendar day (admin zone); sessions count on the day they began. */
+export type UserAppTimeDay = {
+  __typename?: 'UserAppTimeDay';
+  date: Scalars['String']['output'];
+  sessions: Scalars['Int']['output'];
+  time_ms: Scalars['Float']['output'];
+};
+
+/** A member's time in the app in one calendar month; month is its first day (yyyy-MM-dd). */
+export type UserAppTimeMonth = {
+  __typename?: 'UserAppTimeMonth';
+  active_days: Scalars['Int']['output'];
+  month: Scalars['String']['output'];
+  sessions: Scalars['Int']['output'];
+  time_ms: Scalars['Float']['output'];
 };
 
 export type UserBadge = {

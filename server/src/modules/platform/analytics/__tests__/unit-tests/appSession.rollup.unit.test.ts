@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { sessionDeltas, sessionUpdate, type RollupEvent } from '../../appSession.rollup';
+import { FOREGROUND_CAP_MS, foregroundOf, sessionDeltas, sessionUpdate, type RollupEvent } from '../../appSession.rollup';
 
 const member = new Types.ObjectId();
 
@@ -67,10 +67,37 @@ describe('sessionDeltas', () => {
     expect(delta).toMatchObject({ events: 8, errors: 3, frustrations: 3, clicks: 1 });
   });
 
+  it('adds the foreground time screen views and backgrounds close, each stretch capped at the session timeout', () => {
+    const [delta] = sessionDeltas([
+      event({ event_name: 'screen_view', screen_name: 'Home', duration_ms: null }),
+      event({ event_name: 'screen_view', screen_name: 'Explore', duration_ms: 40_000 }),
+      event({ event_name: 'app_background', duration_ms: 20_000 }),
+      event({ event_name: 'screen_view', screen_name: 'Pod', duration_ms: FOREGROUND_CAP_MS + 60_000 }),
+      // A press carries no foreground time even when it reports a duration.
+      event({ event_name: 'element_click', duration_ms: 99_000 }),
+    ]);
+    expect(delta.foreground).toBe(40_000 + 20_000 + FOREGROUND_CAP_MS);
+  });
+
   it('records no entry or exit for a session without screen views', () => {
     const [delta] = sessionDeltas([event({ event_name: 'app_open' })]);
     expect(delta.entry).toBeNull();
     expect(delta.exit).toBeNull();
+  });
+});
+
+describe('foregroundOf', () => {
+  it('reads nothing from a missing, zero, negative or non-finite duration', () => {
+    expect(foregroundOf({ event_name: 'app_background' })).toBe(0);
+    expect(foregroundOf({ event_name: 'app_background', duration_ms: 0 })).toBe(0);
+    expect(foregroundOf({ event_name: 'screen_view', duration_ms: -5 })).toBe(0);
+    expect(foregroundOf({ event_name: 'screen_view', duration_ms: Number.NaN })).toBe(0);
+    expect(foregroundOf({ event_name: 'screen_view', duration_ms: Number.POSITIVE_INFINITY })).toBe(0);
+  });
+
+  it('keeps a stretch up to the cap as it is', () => {
+    expect(foregroundOf({ event_name: 'screen_view', duration_ms: FOREGROUND_CAP_MS })).toBe(FOREGROUND_CAP_MS);
+    expect(foregroundOf({ event_name: 'app_background', duration_ms: 1234 })).toBe(1234);
   });
 });
 
@@ -95,6 +122,12 @@ describe('sessionUpdate', () => {
     const [stage] = sessionUpdate(delta) as Array<{ $set: Record<string, unknown> }>;
     expect(stage.$set.error_count).toEqual({ $add: [{ $ifNull: ['$error_count', 0] }, 1] });
     expect(stage.$set.frustration_count).toEqual({ $add: [{ $ifNull: ['$frustration_count', 0] }, 2] });
+  });
+
+  it('adds the batch’s foreground time to what the session already holds', () => {
+    const [delta] = sessionDeltas([event({ event_name: 'app_background', duration_ms: 5000 })]);
+    const [stage] = sessionUpdate(delta) as Array<{ $set: Record<string, unknown> }>;
+    expect(stage.$set.foreground_ms).toEqual({ $add: [{ $ifNull: ['$foreground_ms', 0] }, 5000] });
   });
 
   it('keeps the stored entry and exit when the batch has no screen view', () => {

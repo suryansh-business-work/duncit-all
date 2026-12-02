@@ -13,6 +13,8 @@ import { productRetention, type CohortBasis } from './product.retention';
 import { productUser } from './product.users';
 import { productUserSearch, productUserTimeline, type TimelineArgs } from './product.timeline';
 import type { CohortGranularity } from './product.retention.calc';
+import { timeSpent, timeSpentUsersTable, userAppTime } from './product.timeSpent';
+import { assertMayReadUserTime } from './product.timeSpent.access';
 
 /**
  * Analytics > Product. Every read is the Analytics console's: a member's own
@@ -91,6 +93,18 @@ export const productAnalyticsResolvers = {
     productUserSearch: (_p: unknown, args: { search: string }, ctx: GraphQLContext) => {
       reader(ctx);
       return productUserSearch(args.search);
+    },
+    productTimeSpent: (_p: unknown, args: Filtered, ctx: GraphQLContext) => {
+      reader(ctx);
+      return timeSpent(productScope(args.filter));
+    },
+    productTimeSpentUsersTable: (_p: unknown, args: Table, ctx: GraphQLContext) => {
+      reader(ctx);
+      return timeSpentUsersTable(productScope(args.filter), args.query);
+    },
+    userAppTime: async (_p: unknown, args: { user_id: string }, ctx: GraphQLContext) => {
+      await assertMayReadUserTime(ctx, args.user_id);
+      return userAppTime(args.user_id);
     },
   },
 };

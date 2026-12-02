@@ -23,6 +23,13 @@ export interface IAppSession extends Document {
   ended_at: Date;
   /** ended_at − started_at: from the first event to the last. A one-event session lasts 0. */
   duration_ms: number;
+  /**
+   * Time the app was in front during the session: what its screen views and
+   * backgrounds reported, each stretch capped at the session timeout. Background
+   * gaps inside the session are left out, unlike duration_ms. Absent on sessions
+   * rolled up before it was counted — readers fall back to duration_ms there.
+   */
+  foreground_ms?: number;
   events: number;
   screen_views: number;
   clicks: number;
@@ -51,6 +58,7 @@ const appSessionSchema = new Schema<IAppSession>(
     started_at: { type: Date, required: true },
     ended_at: { type: Date, required: true },
     duration_ms: { type: Number, default: 0, min: 0 },
+    foreground_ms: { type: Number, min: 0 },
     events: { type: Number, default: 0, min: 0 },
     screen_views: { type: Number, default: 0, min: 0 },
     clicks: { type: Number, default: 0, min: 0 },

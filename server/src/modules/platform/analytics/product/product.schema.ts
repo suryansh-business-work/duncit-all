@@ -264,6 +264,110 @@ export const productAnalyticsTypeDefs = /* GraphQL */ `
     contact: String
   }
 
+  "Time on one platform of the Duncit app."
+  type ProductTimeShare {
+    key: String!
+    time_ms: Float!
+  }
+
+  "A member's time in the app on one calendar day (admin zone); sessions count on the day they began."
+  type UserAppTimeDay {
+    date: String!
+    time_ms: Float!
+    sessions: Int!
+  }
+
+  "A member's time in the app in one calendar month; month is its first day (yyyy-MM-dd)."
+  type UserAppTimeMonth {
+    month: String!
+    time_ms: Float!
+    sessions: Int!
+    active_days: Int!
+  }
+
+  """
+  How long one member spends in the Duncit app (iOS, Android, web, mWeb — not the CRM app).
+  Time is foreground time: each screen until the next one or until the app leaves the front,
+  one stretch capped at 30 minutes; sessions recorded before that was counted use their length.
+  Days are calendar days in the admin zone. Lifetime is what the app's analytics still keep (13 months).
+  """
+  type UserAppTime {
+    user_id: ID!
+    today_ms: Float!
+    last_7_days_ms: Float!
+    last_30_days_ms: Float!
+    this_month_ms: Float!
+    lifetime_ms: Float!
+    lifetime_sessions: Int!
+    lifetime_active_days: Int!
+    "Days of the last 30 with at least one session."
+    active_days_30: Int!
+    "Last 30 days' time ÷ the days of them the member used the app; null when none."
+    avg_per_active_day_ms: Float
+    "Last 30 days' time ÷ their sessions; null when none."
+    avg_session_ms: Float
+    avg_per_active_day_lifetime_ms: Float
+    "Time over the last 12 months ÷ the months of them with any use; null when none."
+    avg_per_active_month_ms: Float
+    "The first day the app recorded a session for the member (yyyy-MM-dd)."
+    first_day: String
+    "The last 30 calendar days, today last, zero days included."
+    daily: [UserAppTimeDay!]!
+    "The last 12 calendar months, this one last, empty months included."
+    monthly: [UserAppTimeMonth!]!
+    "Lifetime time per platform, largest first."
+    platforms: [ProductTimeShare!]!
+  }
+
+  """
+  Every member's time in the Duncit app over the period (signed-in members only; the CRM app is
+  left out). A member-day is one member on one calendar day they used the app: avg_daily_per_user_ms
+  is the time ÷ member-days, avg_monthly_per_user_ms the time ÷ member-months.
+  daily_bands counts member-days by how long they lasted: under_1m, from_1m_to_5m, from_5m_to_15m,
+  from_15m_to_30m, from_30m_to_60m, over_60m.
+  """
+  type ProductTimeSpent {
+    from: String!
+    to: String!
+    granularity: AnalyticsGranularity!
+    total_time_ms: Float!
+    sessions: Int!
+    active_users: Int!
+    active_user_days: Int!
+    avg_per_user_ms: Float
+    avg_daily_per_user_ms: Float
+    avg_monthly_per_user_ms: Float
+    avg_session_ms: Float
+    "Days each member used the app, on average."
+    avg_days_active: Float
+    "The first calendar day (yyyy-MM-dd) of every bucket, oldest first."
+    buckets: [String!]!
+    total_series: [Float!]!
+    "Per bucket: its time ÷ its member-days."
+    avg_daily_series: [Float!]!
+    daily_bands: [ProductCount!]!
+    platforms: [ProductTimeShare!]!
+  }
+
+  "One member's time in the app over the period."
+  type ProductTimeSpentUser {
+    user_id: ID!
+    user_name: String
+    total_time_ms: Float!
+    active_days: Int!
+    sessions: Int!
+    avg_daily_ms: Float!
+    avg_session_ms: Float!
+    last_seen_at: String!
+  }
+
+  type ProductTimeSpentUserTablePage {
+    rows: [ProductTimeSpentUser!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
   extend type Query {
     "Every screen viewed in the period, as a table."
     productScreensTable(filter: ProductAnalyticsFilter, query: TableQueryInput): ProductScreenTablePage!
@@ -288,5 +392,11 @@ export const productAnalyticsTypeDefs = /* GraphQL */ `
     "A member's timeline, newest first; pass the last entry's at as before for the next page."
     productUserTimeline(user_id: ID!, before: String, from: String, event_names: [String!], limit: Int): [ProductTimelineEntry!]!
     productUserSearch(search: String!): [ProductUserHit!]!
+    "Every member's time in the Duncit app over the period."
+    productTimeSpent(filter: ProductAnalyticsFilter): ProductTimeSpent!
+    "Members who used the Duncit app in the period with their time, most time first."
+    productTimeSpentUsersTable(filter: ProductAnalyticsFilter, query: TableQueryInput): ProductTimeSpentUserTablePage!
+    "One member's time in the Duncit app: today, 7 and 30 days, this month, lifetime, daily and monthly."
+    userAppTime(user_id: ID!): UserAppTime!
   }
 `;

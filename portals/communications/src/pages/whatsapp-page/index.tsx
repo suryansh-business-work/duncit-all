@@ -4,6 +4,9 @@ import { Alert, Box, Stack, Typography } from '@mui/material';
 import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import WaAutomation from './wa-automation';
 import WaDashboard from './wa-dashboard';
+import WaActivity from './wa-hub/activity';
+import WaAccountsPanel from './wa-hub/accounts';
+import WaGroups from './wa-hub/groups';
 import WaLogs from './wa-logs';
 import WaSettings from './wa-settings';
 import { WaTestForm } from './wa-test-form';
@@ -22,7 +25,7 @@ import {
 } from './queries';
 import { useTranslation } from '@duncit/app-settings';
 
-type WaTab = 'dashboard' | 'campaigns' | 'templates' | 'automation' | 'logs' | 'settings';
+type WaTab = 'dashboard' | 'activity' | 'campaigns' | 'templates' | 'groups' | 'accounts' | 'automation' | 'logs' | 'settings';
 
 /* The order a question is usually asked in: what did this cost, what can I
    send, what do those templates say, what goes out without anybody sending it,
@@ -31,8 +34,11 @@ type Translate = ReturnType<typeof useTranslation>['t'];
 
 const waTabs = (t: Translate): DuncitTabItem<WaTab>[] => [
   { value: 'dashboard', label: t('shell.nav.dashboard'), testId: 'whatsapp-tab-dashboard' },
+  { value: 'activity', label: t('marketing.waHub.tabActivity'), testId: 'whatsapp-tab-activity' },
   { value: 'campaigns', label: t('shell.nav.campaigns'), testId: 'whatsapp-tab-campaigns' },
   { value: 'templates', label: t('shell.nav.templates'), testId: 'whatsapp-tab-templates' },
+  { value: 'groups', label: t('marketing.waHub.tabGroups'), testId: 'whatsapp-tab-groups' },
+  { value: 'accounts', label: t('marketing.waHub.tabAccounts'), testId: 'whatsapp-tab-accounts' },
   { value: 'automation', label: t('shell.nav.automation'), testId: 'whatsapp-tab-automation' },
   { value: 'logs', label: t('shell.nav.logs'), testId: 'whatsapp-tab-logs' },
   { value: 'settings', label: t('shell.nav.settings'), testId: 'whatsapp-tab-settings' },
@@ -130,6 +136,9 @@ export default function WhatsappCampaignsPage() {
       )}
 
       {tab === 'dashboard' && <WaDashboard />}
+      {tab === 'activity' && <WaActivity />}
+      {tab === 'groups' && <WaGroups />}
+      {tab === 'accounts' && <WaAccountsPanel />}
       {tab === 'campaigns' && (
         <AisensyCampaigns
           names={data?.waCampaignNames ?? []}

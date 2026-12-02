@@ -14,6 +14,8 @@ export const backgroundJobTypeDefs = /* GraphQL */ `
     EMAIL_VERIFY
     LEAD_QUALITY_RECALC
     LEAD_DISCOVERY
+    "Analytics › Clickstream & Behaviour bulk deletion."
+    CLICKSTREAM_DELETE
   }
 
   "SELECTED deletes the ticked rows; ALL deletes every row matching the table's current view."

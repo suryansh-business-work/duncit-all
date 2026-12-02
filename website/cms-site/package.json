@@ -17,16 +17,16 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.6",
+    "@astrojs/node": "^11.1.14",
     "@duncit/brand": "workspace:*",
     "@duncit/captcha": "workspace:*",
     "@duncit/i18n": "workspace:*",
     "@duncit/regex": "workspace:*",
-    "astro": "^7.3.5"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
     "@duncit/gql-types": "workspace:*",
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^4.1.11",
     "vitest": "^4.1.11"
   }

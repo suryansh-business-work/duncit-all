@@ -13,8 +13,8 @@
     "@duncit/app-settings": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/logs": "workspace:*",
-    "@duncit/utils": "workspace:*",
-    "@duncit/ui": "workspace:*"
+    "@duncit/ui": "workspace:*",
+    "@duncit/utils": "workspace:*"
   },
   "peerDependencies": {
     "@apollo/client": ">=3",
@@ -24,14 +24,14 @@
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@apollo/client": "^4.3.1",
-    "@mui/icons-material": "^9.4.0",
-    "@mui/material": "^9.4.0",
-    "@types/react": "^19.3.0",
+    "@apollo/client": "4.3.8",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "graphql": "^16.14.2",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
   },
   "scripts": {

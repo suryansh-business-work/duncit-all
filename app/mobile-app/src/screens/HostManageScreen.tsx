@@ -1,89 +1,22 @@
-import { useEffect, useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { YStack } from 'tamagui';
-import { logs } from '@duncit/logs';
-
-import { PrimaryButton } from '@/components/PrimaryButton';
-import { StackScreen } from '@/components/StackScreen';
 import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
-import { DraftDeleteConfirm } from '@/components/host-manage/DraftDeleteConfirm';
-import { HostDraftsSection } from '@/components/host-manage/HostDraftsSection';
-import { HostPodsSection } from '@/components/host-manage/HostPodsSection';
-import { fireAndForget } from '@/utils/fire-and-forget';
-import { useHostDrafts } from '@/hooks/useHostDrafts';
-import type { RootStackParamList } from '@/navigation/types';
+import { HostPodsTabScreen } from '@/components/host-pods-pages/HostPodsTabScreen';
+import { YourPodRow } from '@/components/host-pods-pages/HostPodsRows';
 import { useTranslation } from '@/hooks/useTranslation';
-import { RefreshScrollView } from '@/components/PullToRefresh';
 
-/** Hosts Management — start a new pod, the host's pods, and their in-progress
- * drafts; nothing else. The figures live on the Host dashboard; publishing, pod
- * and change requests, Host Share and categories each have their own Host
- * Options screen. */
+/**
+ * Your Pods (/host/pods; the old /host/manage still opens it): the host's
+ * published pods on Upcoming, Live now and Past. Requested and Draft Pods have
+ * their own screens. The route keeps its name so old links and builds land here.
+ */
 export function HostManageScreen() {
   const { t } = useTranslation();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { drafts, isLoading, remove } = useHostDrafts();
-  const [target, setTarget] = useState<string | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
-
-  // A refused delete re-reads the list; once the draft is not in it, there is nothing left to confirm.
-  useEffect(() => {
-    if (target && !isLoading && !drafts.some((draft) => draft.id === target)) setTarget(null);
-  }, [target, drafts, isLoading]);
-
-  const closeConfirm = () => {
-    setTarget(null);
-    setDeleteError(null);
-  };
-
-  const doDelete = async (id: string) => {
-    setDeleting(true);
-    setDeleteError(null);
-    try {
-      await remove(id);
-      closeConfirm();
-    } catch (error) {
-      // The sheet stays open so the host can retry, and says why.
-      logs.mobileApp.warn('HostManageScreen', 'deleteDraft', { error });
-      setDeleteError(t('mweb.hostManage.draftDeleteFailed'));
-    } finally {
-      setDeleting(false);
-    }
-  };
-
   return (
-    <StackScreen header title={t('mweb.hostManage.hostsManagement')} testID="host-manage-screen">
-      <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
-          <PrimaryButton
-            testID="host-manage-create"
-            label={t('mweb.hostManage.createAPod')}
-            onPress={() => navigation.navigate('CreatePod')}
-          />
-
-          <CommissionOfferBanner kind="HOST" />
-
-          <HostPodsSection />
-
-          <HostDraftsSection
-            drafts={drafts}
-            isLoading={isLoading}
-            onContinue={(draftId) => navigation.navigate('CreatePod', { draftId })}
-            onDelete={setTarget}
-          />
-        </YStack>
-      </RefreshScrollView>
-      {target ? (
-        <DraftDeleteConfirm
-          open
-          busy={deleting}
-          error={deleteError}
-          onCancel={closeConfirm}
-          onConfirm={() => fireAndForget(doDelete(target))}
-        />
-      ) : null}
-    </StackScreen>
+    <HostPodsTabScreen
+      page="pods"
+      title={t('mweb.studioOptions.yourPods')}
+      testID="host-manage-screen"
+      before={<CommissionOfferBanner kind="HOST" />}
+      renderRow={(pod, handlers) => <YourPodRow key={pod.id} pod={pod} {...handlers} />}
+    />
   );
 }

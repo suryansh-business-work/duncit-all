@@ -84,6 +84,22 @@ export const appConfig = {
       ],
     },
     {
+      // How people move through every app, tap by tap: activity, heatmaps, replays, intelligence,
+      // and the data, configuration and jobs behind it. Eight pages; each page's tabs live in the URL.
+      label: 'Clickstream & Behaviour', labelKey: 'analytics.clickstream.nav.group',
+      icon: 'insights',
+      children: [
+        { label: 'Overview', labelKey: 'analytics.clickstream.nav.overview', to: '/clickstream/overview', icon: 'dashboard' },
+        { label: 'Activity Explorer', labelKey: 'analytics.clickstream.nav.activity', to: '/clickstream/activity', icon: 'timeline' },
+        { label: 'Heatmaps', labelKey: 'analytics.clickstream.nav.heatmaps', to: '/clickstream/heatmaps', icon: 'widgets' },
+        { label: 'Sessions & Recordings', labelKey: 'analytics.clickstream.nav.sessions', to: '/clickstream/sessions', icon: 'movie' },
+        { label: 'Funnels & Intelligence', labelKey: 'analytics.clickstream.nav.intelligence', to: '/clickstream/intelligence', icon: 'compare' },
+        { label: 'Data Management', labelKey: 'analytics.clickstream.nav.data', to: '/clickstream/data', icon: 'storage' },
+        { label: 'Configuration', labelKey: 'analytics.clickstream.nav.configuration', to: '/clickstream/configuration', icon: 'settings' },
+        { label: 'Scheduler & Audit', labelKey: 'analytics.clickstream.nav.scheduler', to: '/clickstream/scheduler', icon: 'backup' },
+      ],
+    },
+    {
       // What the app stores say: installs, ratings, crashes — Google Play and App Store, synced daily.
       // One page; its Overview / Google Play / App Store tabs live in the URL.
       label: 'App Insights', labelKey: 'shell.nav.appInsights',

@@ -20,9 +20,15 @@ export const DISCOVER_NEARBY_BUNDLE: NestedCatalogue = {
     empty: 'No live pods within {radius} km. Try a wider distance.',
     // Location permission refused or unavailable: the map falls back to the city picked in the header.
     cityFallback: 'Location is off, so the map is centred on {city}.',
+    noLocationTitle: 'Location needed',
     noLocation: 'Turn on location, or pick a city, to see pods near you.',
+    mapErrorTitle: 'The map did not load',
     mapError: 'The map could not load. Check your connection and try again.',
+    loadErrorTitle: 'Could not load pods',
     loadError: 'Could not load the pods near you. Try again.',
+    // The server does not know nearbyPods yet: the app is newer than the server it talks to.
+    unavailableTitle: 'Coming soon',
+    unavailable: 'Discover pods near you is still rolling out. Please check back soon.',
     retry: 'Try again',
     youAreHere: 'You are here',
     pinOne: '{title}, {distance} km away',

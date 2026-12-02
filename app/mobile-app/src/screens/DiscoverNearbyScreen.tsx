@@ -9,19 +9,13 @@ import { NearbyFilterSheet } from '@/components/discover-nearby/NearbyFilterShee
 import { NearbyMapSection } from '@/components/discover-nearby/NearbyMapSection';
 import { NearbyProblem } from '@/components/discover-nearby/NearbyNotice';
 import { NearbyPodPanel } from '@/components/discover-nearby/NearbyPodPanel';
-import { MAP_LAYERS, type MapLayer } from '@/components/discover-nearby/nearby-map-styles';
-import { PillTabs, type PillTab } from '@/components/PillTabs';
+import type { MapLayer } from '@/components/discover-nearby/nearby-map-styles';
 import { SearchingNearby } from '@/components/searching-nearby';
 import { StackScreen } from '@/components/StackScreen';
 import { useNearbyCentre } from '@/hooks/useNearbyCentre';
 import { useNearbyPods } from '@/hooks/useNearbyPods';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-
-const LAYER_TABS: readonly PillTab<MapLayer>[] = MAP_LAYERS.map((key) => ({
-  key,
-  labelKey: `discoverNearby.layer.${key}`,
-}));
 
 /**
  * Discover pods near you: a radar while it finds the member and the pods, then
@@ -57,8 +51,21 @@ export function DiscoverNearbyScreen() {
       return (
         <NearbyProblem
           testID="nearby-no-location"
+          icon="location-off"
+          title={t('discoverNearby.noLocationTitle')}
           message={t('discoverNearby.noLocation')}
           onRetry={centre.retry}
+        />
+      );
+    }
+    if (pods.unavailable) {
+      return (
+        <NearbyProblem
+          testID="nearby-unavailable"
+          icon="schedule"
+          tone="info"
+          title={t('discoverNearby.unavailableTitle')}
+          message={t('discoverNearby.unavailable')}
         />
       );
     }
@@ -66,6 +73,7 @@ export function DiscoverNearbyScreen() {
       return (
         <NearbyProblem
           testID="nearby-load-error"
+          title={t('discoverNearby.loadErrorTitle')}
           message={t('discoverNearby.loadError')}
           onRetry={pods.refetch}
         />
@@ -73,12 +81,14 @@ export function DiscoverNearbyScreen() {
     }
     if (!ready || !pods.rows) {
       return (
-        <SearchingNearby
-          testID="nearby-radar"
-          title={t('discoverNearby.searching')}
-          hint={t('discoverNearby.searchingHint', { vars: { radius } })}
-          icon="place"
-        />
+        <YStack flex={1} justifyContent="center">
+          <SearchingNearby
+            testID="nearby-radar"
+            title={t('discoverNearby.searching')}
+            hint={t('discoverNearby.searchingHint', { vars: { radius } })}
+            icon="place"
+          />
+        </YStack>
       );
     }
     return (
@@ -128,19 +138,14 @@ export function DiscoverNearbyScreen() {
           {summary}
         </Text>
       ) : null}
-      <PillTabs
-        tabs={LAYER_TABS}
-        value={layer}
-        onChange={setLayer}
-        ariaLabel={t('discoverNearby.layer.label')}
-        testIDPrefix="nearby-layer"
-      />
-      <YStack flex={1} marginTop={12}>
+      <YStack flex={1} marginTop={8}>
         {body()}
       </YStack>
       <NearbyFilterSheet
         open={filterOpen}
         values={filter}
+        layer={layer}
+        onLayer={setLayer}
         onClose={() => setFilterOpen(false)}
         onApply={(next) => {
           setFilter(next);

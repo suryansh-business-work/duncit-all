@@ -231,6 +231,7 @@ export {
   OFFLINE_MESSAGE,
   firstGraphQLError,
   isNetworkFailureMessage,
+  isUnknownFieldError,
   parseApiError,
   type GraphQLErrorLike,
 } from './parse-api-error';

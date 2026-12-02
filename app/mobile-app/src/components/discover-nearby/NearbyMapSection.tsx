@@ -107,6 +107,8 @@ export function NearbyMapSection({
     return (
       <NearbyProblem
         testID="nearby-map-error"
+        icon="map"
+        title={t('discoverNearby.mapErrorTitle')}
         message={t('discoverNearby.mapError')}
         onRetry={() => {
           setStatus('loading');

@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Box, Stack } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
-import { groupNearbyByPlace, type NearbyPlace } from '@duncit/utils';
+import LocationOffIcon from '@mui/icons-material/LocationOff';
+import MapIcon from '@mui/icons-material/Map';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import { groupNearbyByPlace, isUnknownFieldError, type NearbyPlace } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 import SearchingNearby from '../../components/searching-nearby/SearchingNearby';
 import ResponsiveDialog from '../../components/ResponsiveDialog';
@@ -16,6 +19,7 @@ import { useNearbyCentre } from './useNearbyCentre';
 import type { MapLayer } from './mapStyles';
 import NearbyMap from './NearbyMap';
 import NearbyToolbar from './NearbyToolbar';
+import NearbyMapStyle from './NearbyMapStyle';
 import NearbyPodDrawer from './NearbyPodDrawer';
 import { NearbyBanner, NearbyProblem } from './NearbyNotice';
 
@@ -59,21 +63,59 @@ export default function DiscoverNearbyPage() {
   }
 
   const body = () => {
-    if (maps.failed) return <NearbyProblem testId="nearby-map-error" message={t('discoverNearby.mapError')} onRetry={maps.retry} />;
+    if (maps.failed) {
+      return (
+        <NearbyProblem
+          testId="nearby-map-error"
+          icon={<MapIcon />}
+          title={t('discoverNearby.mapErrorTitle')}
+          message={t('discoverNearby.mapError')}
+          onRetry={maps.retry}
+        />
+      );
+    }
     if (centre.status === 'failed') {
-      return <NearbyProblem testId="nearby-no-location" message={t('discoverNearby.noLocation')} onRetry={centre.retry} />;
+      return (
+        <NearbyProblem
+          testId="nearby-no-location"
+          icon={<LocationOffIcon />}
+          title={t('discoverNearby.noLocationTitle')}
+          message={t('discoverNearby.noLocation')}
+          onRetry={centre.retry}
+        />
+      );
+    }
+    if (error && isUnknownFieldError(error, 'nearbyPods')) {
+      return (
+        <NearbyProblem
+          testId="nearby-unavailable"
+          icon={<ScheduleIcon />}
+          tone="info"
+          title={t('discoverNearby.unavailableTitle')}
+          message={t('discoverNearby.unavailable')}
+        />
+      );
     }
     if (error && !data) {
-      return <NearbyProblem testId="nearby-load-error" message={t('discoverNearby.loadError')} onRetry={() => fireAndForget(refetch(), logs.mWeb, 'discoverNearby', 'refetch')} />;
+      return (
+        <NearbyProblem
+          testId="nearby-load-error"
+          title={t('discoverNearby.loadErrorTitle')}
+          message={t('discoverNearby.loadError')}
+          onRetry={() => fireAndForget(refetch(), logs.mWeb, 'discoverNearby', 'refetch')}
+        />
+      );
     }
     if (!maps.maps || !ready || (loading && !data)) {
       return (
-        <SearchingNearby
+        <Stack sx={{ height: '100%', justifyContent: 'center' }}>
+          <SearchingNearby
           testId="nearby-radar"
           title={t('discoverNearby.searching')}
           hint={t('discoverNearby.searchingHint', { vars: { radius } })}
-          icon={<PlaceIcon />}
-        />
+            icon={<PlaceIcon />}
+          />
+        </Stack>
       );
     }
     return (
@@ -99,8 +141,6 @@ export default function DiscoverNearbyPage() {
     <Stack data-testid="discover-nearby-page" sx={{ height: PAGE_HEIGHT, overflow: 'hidden' }}>
       <NearbyToolbar
         summary={summary}
-        layer={layer}
-        onLayer={setLayer}
         onBack={() => navigate(-1)}
         onFilter={() => setFilterOpen(true)}
       />
@@ -112,6 +152,7 @@ export default function DiscoverNearbyPage() {
         title={t('discoverNearby.filter.title')}
         maxWidth="xs"
       >
+        <NearbyMapStyle layer={layer} onLayer={setLayer} />
         <NearbyFilterForm
           values={filter}
           onApply={(next) => {

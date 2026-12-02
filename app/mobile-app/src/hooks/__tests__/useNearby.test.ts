@@ -140,10 +140,18 @@ describe('useNearbyPods', () => {
     request.mockRejectedValueOnce(new Error('down')).mockResolvedValueOnce({ nearbyPods: [] });
     const { result } = renderHook(() => useNearbyPods(HERE, 5, 30));
     await waitFor(() => expect(result.current.failed).toBe(true));
+    expect(result.current.unavailable).toBe(false);
     expect(warn).toHaveBeenCalledWith('discoverNearby', 'nearbyPods', { error: expect.any(Error) });
     act(() => result.current.refetch());
     await waitFor(() => expect(result.current.rows).toEqual([]));
     expect(result.current.failed).toBe(false);
+  });
+
+  it('says the server does not know nearbyPods yet when an older server refuses the field', async () => {
+    request.mockRejectedValueOnce(new Error('Cannot query field "nearbyPods" on type "Query".'));
+    const { result } = renderHook(() => useNearbyPods(HERE, 5, 30));
+    await waitFor(() => expect(result.current.unavailable).toBe(true));
+    expect(result.current.failed).toBe(true);
   });
 
   it('drops the answer to an older filter, keeping only the latest', async () => {
@@ -157,9 +165,12 @@ describe('useNearbyPods', () => {
         }) as never,
       )
       .mockResolvedValueOnce({ nearbyPods: [row] });
-    const { result, rerender } = renderHook(({ radius }) => useNearbyPods(HERE, radius, 30), {
-      initialProps: { radius: 5 },
-    });
+    const { result, rerender } = renderHook(
+      ({ radius }: { radius: number }) => useNearbyPods(HERE, radius, 30),
+      {
+        initialProps: { radius: 5 },
+      },
+    );
     rerender({ radius: 10 });
     await waitFor(() => expect(result.current.rows).toEqual([row]));
     await act(async () => {
@@ -175,9 +186,12 @@ describe('useNearbyPods', () => {
     request
       .mockReturnValueOnce(new Promise((_resolve, reject) => (failOld = reject)) as never)
       .mockResolvedValueOnce({ nearbyPods: [row] });
-    const { result, rerender } = renderHook(({ limit }) => useNearbyPods(HERE, 5, limit), {
-      initialProps: { limit: 30 },
-    });
+    const { result, rerender } = renderHook(
+      ({ limit }: { limit: number }) => useNearbyPods(HERE, 5, limit),
+      {
+        initialProps: { limit: 30 },
+      },
+    );
     rerender({ limit: 60 });
     await waitFor(() => expect(result.current.rows).toEqual([row]));
     await act(async () => failOld(new Error('late')));

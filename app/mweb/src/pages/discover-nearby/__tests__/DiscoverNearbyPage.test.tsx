@@ -63,6 +63,10 @@ const nearbyMock = (rows: ReturnType<typeof podRow>[], input = { ...HERE, radius
   request: { query: NEARBY_PODS, variables: { input } },
   result: { data: { nearbyPods: rows } },
 });
+const unknownFieldMock = {
+  request: { query: NEARBY_PODS, variables: { input: { ...HERE, radius_km: 5, limit: 30 } } },
+  result: { errors: [{ message: 'Cannot query field "nearbyPods" on type "Query".' }] },
+};
 const failingMock = { request: { query: NEARBY_PODS, variables: { input: { ...HERE, radius_km: 5, limit: 30 } } }, error: new Error('down') };
 
 const ready = (city?: string): NearbyCentre => ({ status: 'ready', centre: HERE, city });
@@ -104,6 +108,7 @@ describe('DiscoverNearbyPage', () => {
     h.maps = { maps: null, failed: true, retry: vi.fn() };
     h.centre = { status: 'locating' };
     renderPage();
+    expect(screen.getByTestId('nearby-map-error')).toHaveTextContent(fallbackT('discoverNearby.mapErrorTitle'));
     expect(screen.getByTestId('nearby-map-error')).toHaveTextContent(fallbackT('discoverNearby.mapError'));
     fireEvent.click(screen.getByTestId('nearby-map-error-retry'));
     expect(h.maps.retry).toHaveBeenCalledTimes(1);
@@ -112,6 +117,7 @@ describe('DiscoverNearbyPage', () => {
   it('asks for a location when neither the device nor a city gives one', () => {
     h.centre = { status: 'failed' };
     renderPage();
+    expect(screen.getByTestId('nearby-no-location')).toHaveTextContent(fallbackT('discoverNearby.noLocationTitle'));
     expect(screen.getByTestId('nearby-no-location')).toHaveTextContent(fallbackT('discoverNearby.noLocation'));
     fireEvent.click(screen.getByTestId('nearby-no-location-retry'));
     expect(h.retryCentre).toHaveBeenCalledTimes(1);
@@ -135,6 +141,13 @@ describe('DiscoverNearbyPage', () => {
     renderPage([nearbyMock([])]);
     expect(await screen.findByTestId('nearby-empty')).toHaveTextContent(fallbackT('discoverNearby.empty', { vars: { radius: 5 } }));
     expect(screen.getByTestId('map-stub')).toBeInTheDocument();
+  });
+
+  it('says the feature is coming, with no retry, when the server does not know nearbyPods yet', async () => {
+    renderPage([unknownFieldMock]);
+    expect(await screen.findByTestId('nearby-unavailable')).toHaveTextContent(fallbackT('discoverNearby.unavailableTitle'));
+    expect(screen.getByTestId('nearby-unavailable')).toHaveTextContent(fallbackT('discoverNearby.unavailable'));
+    expect(screen.queryByTestId('nearby-unavailable-retry')).toBeNull();
   });
 
   it('offers a retry when the pods cannot be loaded', async () => {
@@ -167,8 +180,12 @@ describe('DiscoverNearbyPage', () => {
   it('switches the map style and opens a pin into the drawer, and goes back', async () => {
     renderPage([nearbyMock([podRow('a', 26.86)])]);
     await screen.findByTestId('map-stub');
-    fireEvent.click(screen.getByTestId('nearby-layer-contrast'));
+    expect(screen.queryByTestId('nearby-layer-contrast')).toBeNull();
+    fireEvent.click(screen.getByTestId('nearby-filter-open'));
+    fireEvent.click(await screen.findByTestId('nearby-layer-contrast'));
     expect(screen.getByTestId('map-stub')).toHaveTextContent('contrast');
+    fireEvent.keyDown(screen.getByTestId('nearby-filter-form'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('nearby-filter-form')).toBeNull());
     fireEvent.click(screen.getByTestId('map-stub'));
     expect(await screen.findByTestId('card')).toHaveTextContent('Pod a');
     fireEvent.click(screen.getByTestId('nearby-drawer-close'));

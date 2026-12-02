@@ -4,6 +4,7 @@ import {
   OFFLINE_MESSAGE,
   firstGraphQLError,
   isNetworkFailureMessage,
+  isUnknownFieldError,
   parseApiError,
 } from '../src/parse-api-error';
 
@@ -132,5 +133,22 @@ describe('firstGraphQLError', () => {
     expect(firstGraphQLError(null)).toBeUndefined();
     expect(firstGraphQLError(new Error('plain'))).toBeUndefined();
     expect(firstGraphQLError({ graphQLErrors: [] })).toBeUndefined();
+  });
+});
+
+describe('isUnknownFieldError', () => {
+  const refusal = 'Cannot query field "nearbyPods" on type "Query".';
+
+  it('spots the refusal in the native client message, Apollo v4 errors and Apollo v3 graphQLErrors', () => {
+    expect(isUnknownFieldError(new Error(refusal), 'nearbyPods')).toBe(true);
+    expect(isUnknownFieldError({ message: 'x', errors: [{ message: refusal }] }, 'nearbyPods')).toBe(true);
+    expect(isUnknownFieldError({ graphQLErrors: [{ message: refusal }] }, 'nearbyPods')).toBe(true);
+  });
+
+  it('is false for another field, any other failure, or nothing at all', () => {
+    expect(isUnknownFieldError(new Error(refusal), 'pods')).toBe(false);
+    expect(isUnknownFieldError(new Error('Failed to fetch'), 'nearbyPods')).toBe(false);
+    expect(isUnknownFieldError({ errors: [{ message: 'lat must be between -90 and 90' }] }, 'nearbyPods')).toBe(false);
+    expect(isUnknownFieldError(null, 'nearbyPods')).toBe(false);
   });
 });

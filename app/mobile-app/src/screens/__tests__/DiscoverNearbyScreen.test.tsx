@@ -93,17 +93,28 @@ describe('DiscoverNearbyScreen', () => {
   it('asks for a location when neither the device nor a city gives one', () => {
     mockCentre.current = { status: 'failed' };
     renderWithProviders(<DiscoverNearbyScreen />);
+    expect(screen.getByText(t('discoverNearby.noLocationTitle'))).toBeOnTheScreen();
     expect(screen.getByText(t('discoverNearby.noLocation'))).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('nearby-no-location-retry'));
     expect(mockRetry).toHaveBeenCalledTimes(1);
   });
 
   it('offers a retry when the pods cannot be loaded', () => {
-    mockPods.current = { rows: undefined, loading: false, failed: true };
+    mockPods.current = { rows: undefined, loading: false, failed: true, unavailable: false };
     renderWithProviders(<DiscoverNearbyScreen />);
+    expect(screen.getByText(t('discoverNearby.loadErrorTitle'))).toBeOnTheScreen();
     expect(screen.getByText(t('discoverNearby.loadError'))).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('nearby-load-error-retry'));
     expect(mockRefetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('says the feature is coming, with no retry, when the server does not know nearbyPods yet', () => {
+    mockPods.current = { rows: undefined, loading: false, failed: true, unavailable: true };
+    renderWithProviders(<DiscoverNearbyScreen />);
+    expect(screen.getByText(t('discoverNearby.unavailableTitle'))).toBeOnTheScreen();
+    expect(screen.getByText(t('discoverNearby.unavailable'))).toBeOnTheScreen();
+    expect(screen.queryByTestId('nearby-unavailable-retry')).toBeNull();
+    expect(screen.queryByTestId('nearby-load-error')).toBeNull();
   });
 
   it('maps the pods, one pin per place, and says how many', () => {
@@ -131,9 +142,11 @@ describe('DiscoverNearbyScreen', () => {
     expect(mockMapProps.current?.city).toBe('Lucknow');
   });
 
-  it('switches the map style', () => {
+  it('keeps the map style out of the way: set in the filter sheet, applied at once', () => {
     mockPods.current = { rows: [row('a', 26.86)], loading: false, failed: false };
     renderWithProviders(<DiscoverNearbyScreen />);
+    expect(screen.queryByTestId('nearby-layer-contrast')).toBeNull();
+    fireEvent.press(screen.getByTestId('nearby-filter-open'));
     fireEvent.press(screen.getByTestId('nearby-layer-contrast'));
     expect(mockMapProps.current?.layer).toBe('contrast');
   });

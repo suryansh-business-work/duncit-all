@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fallbackT } from '../../../i18n/fallback';
 import NearbyToolbar from '../NearbyToolbar';
+import NearbyMapStyle from '../NearbyMapStyle';
 import { NearbyBanner, NearbyProblem } from '../NearbyNotice';
 import NearbyPodDrawer from '../NearbyPodDrawer';
 import type { NearbyPodData } from '../queries';
@@ -22,17 +23,16 @@ beforeEach(() => h.openPod.mockReset());
 
 describe('NearbyToolbar', () => {
   const renderBar = (summary?: string) => {
-    const props = { summary, layer: 'theme' as const, onLayer: vi.fn(), onBack: vi.fn(), onFilter: vi.fn() };
+    const props = { summary, onBack: vi.fn(), onFilter: vi.fn() };
     render(<NearbyToolbar {...props} />);
     return props;
   };
 
-  it('shows the title, the summary once known, and the three map styles with the current one pressed', () => {
+  it('shows the title and the summary once known, with no map style over the map', () => {
     renderBar('3 pods within 5 km');
     expect(screen.getByRole('heading', { name: fallbackT('discoverNearby.title') })).toBeInTheDocument();
     expect(screen.getByTestId('nearby-summary')).toHaveTextContent('3 pods within 5 km');
-    expect(screen.getByTestId('nearby-layer-theme')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('nearby-layer-contrast')).toHaveTextContent(fallbackT('discoverNearby.layer.contrast'));
+    expect(screen.queryByTestId('nearby-layer-theme')).toBeNull();
   });
 
   it('has no summary line before the answer', () => {
@@ -40,12 +40,8 @@ describe('NearbyToolbar', () => {
     expect(screen.queryByTestId('nearby-summary')).toBeNull();
   });
 
-  it('switches style, ignores a click on the current one, and goes back or opens the filter', () => {
+  it('goes back or opens the filter', () => {
     const props = renderBar();
-    fireEvent.click(screen.getByTestId('nearby-layer-light'));
-    expect(props.onLayer).toHaveBeenCalledWith('light');
-    fireEvent.click(screen.getByTestId('nearby-layer-theme'));
-    expect(props.onLayer).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.back') }));
     fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.filterButton') }));
     expect(props.onBack).toHaveBeenCalledTimes(1);
@@ -53,13 +49,35 @@ describe('NearbyToolbar', () => {
   });
 });
 
+describe('NearbyMapStyle', () => {
+  it('offers the three styles under its label, the current one pressed, and ignores a click on it', () => {
+    const onLayer = vi.fn();
+    render(<NearbyMapStyle layer="theme" onLayer={onLayer} />);
+    expect(screen.getByRole('group', { name: fallbackT('discoverNearby.layer.label') })).toBeInTheDocument();
+    expect(screen.getByTestId('nearby-layer-theme')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('nearby-layer-contrast')).toHaveTextContent(fallbackT('discoverNearby.layer.contrast'));
+    fireEvent.click(screen.getByTestId('nearby-layer-light'));
+    expect(onLayer).toHaveBeenCalledWith('light');
+    fireEvent.click(screen.getByTestId('nearby-layer-theme'));
+    expect(onLayer).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('NearbyNotice', () => {
-  it('names the problem and retries', () => {
+  it('names the problem as a heading, says what to do, and retries', () => {
     const onRetry = vi.fn();
-    render(<NearbyProblem testId="oops" message="The map could not load." onRetry={onRetry} />);
-    expect(screen.getByTestId('oops')).toHaveTextContent('The map could not load.');
+    render(<NearbyProblem testId="oops" title="The map did not load" message="Check your connection." onRetry={onRetry} />);
+    expect(screen.getByRole('heading', { name: 'The map did not load' })).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Check your connection.');
     fireEvent.click(screen.getByTestId('oops-retry'));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers no retry when trying again cannot help', () => {
+    render(<NearbyProblem testId="soon" tone="info" icon={<span data-testid="clock" />} title="Coming soon" message="Still rolling out." />);
+    expect(screen.getByRole('heading', { name: 'Coming soon' })).toBeInTheDocument();
+    expect(screen.getByTestId('clock')).toBeInTheDocument();
+    expect(screen.queryByTestId('soon-retry')).toBeNull();
   });
 
   it('floats a note over the map', () => {

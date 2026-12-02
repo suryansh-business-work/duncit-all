@@ -93,12 +93,36 @@ describe('DiscoverNearbyCard and the Home section', () => {
 });
 
 describe('NearbyNotice', () => {
-  it('names the problem and retries', () => {
+  it('names the problem as a heading, says what to do, and retries', () => {
     const onRetry = jest.fn();
-    wrap(<NearbyProblem testID="oops" message="The map could not load." onRetry={onRetry} />);
-    expect(screen.getByText('The map could not load.')).toBeOnTheScreen();
+    wrap(
+      <NearbyProblem
+        testID="oops"
+        title="The map did not load"
+        message="Check your connection."
+        onRetry={onRetry}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'The map did not load' })).toBeOnTheScreen();
+    expect(screen.getByTestId('oops')).toHaveTextContent('Check your connection.', {
+      exact: false,
+    });
     fireEvent.press(screen.getByTestId('oops-retry'));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers no retry when trying again cannot help', () => {
+    wrap(
+      <NearbyProblem
+        testID="soon"
+        icon="schedule"
+        tone="info"
+        title="Coming soon"
+        message="Still rolling out."
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Coming soon' })).toBeOnTheScreen();
+    expect(screen.queryByTestId('soon-retry')).toBeNull();
   });
 
   it('floats a note over the map', () => {
@@ -207,7 +231,14 @@ describe('NearbyMapSection', () => {
 
 describe('NearbyFilterSheet', () => {
   const renderSheet = (values = { radius_km: 5, limit: 30 }) => {
-    const props = { open: true, values, onClose: jest.fn(), onApply: jest.fn() };
+    const props = {
+      open: true,
+      values,
+      layer: 'theme' as const,
+      onLayer: jest.fn(),
+      onClose: jest.fn(),
+      onApply: jest.fn(),
+    };
     wrap(<NearbyFilterSheet {...props} />);
     return props;
   };

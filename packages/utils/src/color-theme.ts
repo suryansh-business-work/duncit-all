@@ -103,6 +103,17 @@ export interface ColorThemeAccent {
   active: string;
 }
 
+/**
+ * A theme by id, or the fallback theme. Both missing is a programming error
+ * (a caller passed a fallback that is not in its own catalogue), never a
+ * person's mistake, so it throws a code for the logs rather than copy.
+ */
+function pickColorTheme<T>(themes: Readonly<Record<string, T>>, id: string, fallbackId: string): T {
+  const theme = themes[id] ?? themes[fallbackId];
+  if (!theme) throw new RangeError(`COLOR_THEME_MISSING:${fallbackId}`);
+  return theme;
+}
+
 /** The slice of a catalogue theme `colorThemeAccent` reads. */
 interface AccentSource {
   accent: ColorThemeAccent;
@@ -121,8 +132,7 @@ export function colorThemeAccent(
   fallbackId: string,
   mode: ColorScheme = 'light',
 ): ColorThemeAccent {
-  const theme = themes[id] ?? themes[fallbackId];
-  if (!theme) throw new Error(`Unknown colour theme "${id}" and no "${fallbackId}" fallback`);
+  const theme = pickColorTheme(themes, id, fallbackId);
   if (mode === 'light') return theme.accent;
   const { primary, primaryHover, primaryActive } = theme.dark;
   return { light: theme.accent.light, main: primary, hover: primaryHover, active: primaryActive };
@@ -134,7 +144,6 @@ export function colorThemePalettes<T>(
   id: string,
   fallbackId: string,
 ): { light: T; dark: T } {
-  const theme = themes[id] ?? themes[fallbackId];
-  if (!theme) throw new Error(`Unknown colour theme "${id}" and no "${fallbackId}" fallback`);
+  const theme = pickColorTheme(themes, id, fallbackId);
   return { light: theme.light, dark: theme.dark };
 }

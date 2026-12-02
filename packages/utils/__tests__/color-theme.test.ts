@@ -129,7 +129,7 @@ describe('colorThemePalettes', () => {
   });
 
   it('throws when neither the id nor the fallback exists, instead of painting nothing', () => {
-    expect(() => colorThemePalettes(themes, 'rose', 'teal')).toThrow('Unknown colour theme "rose"');
+    expect(() => colorThemePalettes(themes, 'rose', 'teal')).toThrow(new RangeError('COLOR_THEME_MISSING:teal'));
   });
 });
 
@@ -157,6 +157,6 @@ describe('colorThemeAccent', () => {
 
   it('falls back to the default theme, and throws when even that is missing', () => {
     expect(colorThemeAccent(themes, 'rose', 'violet').main).toBe('v-main');
-    expect(() => colorThemeAccent(themes, 'rose', 'teal')).toThrow('Unknown colour theme "rose"');
+    expect(() => colorThemeAccent(themes, 'rose', 'teal')).toThrow(new RangeError('COLOR_THEME_MISSING:teal'));
   });
 });

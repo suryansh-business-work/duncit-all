@@ -12,6 +12,7 @@ import {
 import { CONSENT_HEADER, consentHeaderValue, readWebConsent } from '@duncit/utils';
 import { urlConfigs } from './config/url-configs';
 import { aiLimitLink } from './utils/aiLimitLink';
+import { apiTimingLink } from './app/clickstream/apiTiming';
 import { ABORT_ERROR_NAME, apolloErrorLink } from './utils/apolloErrorLink';
 import { fetchWithTimeout } from './utils/fetchWithTimeout';
 
@@ -23,29 +24,33 @@ const httpLink = new HttpLink({
   fetch: fetchWithTimeout,
 });
 
-const authLink = setContext((_op, { headers }) => {
+/**
+ * The headers every request to the server carries — GraphQL through the link
+ * below, and the clickstream's replay uploads (app/clickstream/replayUpload.ts),
+ * so both name the same visitor, consent and surface.
+ */
+export function clientHeaders(): Record<string, string> {
   const token = localStorage.getItem('token');
   const duid = getOrCreateDuid();
   return {
-    headers: {
-      ...headers,
-      ...(token ? { authorization: `Bearer ${token}` } : {}),
-      ...(duid ? { 'x-duid': duid } : {}),
-      // What this visitor allowed us to store (consent banner). The server
-      // writes no analytics or attribution without it.
-      [CONSENT_HEADER]: consentHeaderValue(readWebConsent()),
-      // Names this surface on the server, which stamps it onto the admin user
-      // change log — mWeb and the native app are otherwise indistinguishable.
-      [SURFACE_HEADER]: 'MWEB',
-      // The app key the platform rate limiter counts against, so mWeb carries
-      // its own ceiling rather than one shared with the native twin.
-      [APP_HEADER]: 'mweb',
-      // `?noRedis=true` in the URL: skip the server's Redis response cache
-      // for every request from this tab (sticky until ?noRedis=false).
-      ...(resolveNoRedisFlag() ? { [NO_REDIS_HEADER]: 'true' } : {}),
-    },
+    ...(token ? { authorization: `Bearer ${token}` } : {}),
+    ...(duid ? { 'x-duid': duid } : {}),
+    // What this visitor allowed us to store (consent banner). The server
+    // writes no analytics or attribution without it.
+    [CONSENT_HEADER]: consentHeaderValue(readWebConsent()),
+    // Names this surface on the server, which stamps it onto the admin user
+    // change log — mWeb and the native app are otherwise indistinguishable.
+    [SURFACE_HEADER]: 'MWEB',
+    // The app key the platform rate limiter counts against, so mWeb carries
+    // its own ceiling rather than one shared with the native twin.
+    [APP_HEADER]: 'mweb',
+    // `?noRedis=true` in the URL: skip the server's Redis response cache
+    // for every request from this tab (sticky until ?noRedis=false).
+    ...(resolveNoRedisFlag() ? { [NO_REDIS_HEADER]: 'true' } : {}),
   };
-});
+}
+
+const authLink = setContext((_op, { headers }) => ({ headers: { ...headers, ...clientHeaders() } }));
 
 // Transparently retry transient transport failures — offline blips and 5xx
 // responses (e.g. the brief 502 window while the API container restarts during
@@ -81,7 +86,7 @@ const retryLink = new RetryLink({
 });
 
 export const apolloClient = new ApolloClient({
-  link: from([apolloErrorLink, aiLimitLink, retryLink, authLink, httpLink]),
+  link: from([apolloErrorLink, aiLimitLink, apiTimingLink, retryLink, authLink, httpLink]),
   cache: new InMemoryCache({
     typePolicies: {
       // The API identifies users by `user_id` (not `id`/`_id`), so Apollo can't

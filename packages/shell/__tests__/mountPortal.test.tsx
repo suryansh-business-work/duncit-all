@@ -7,6 +7,7 @@ const logs = vi.hoisted(() => ({
   httpTransport: vi.fn(() => 'transport'),
   createLogger: vi.fn(() => ({ error: vi.fn(), warn: vi.fn() })),
   toPortalKey: vi.fn(),
+  installBrowserErrorCapture: vi.fn(),
 }));
 
 vi.mock('@fontsource/nunito/400.css', () => ({}));
@@ -79,6 +80,7 @@ describe('mountPortal', () => {
     logs.configureLogs.mockClear();
     logs.httpTransport.mockClear();
     logs.createLogger.mockClear();
+    logs.installBrowserErrorCapture.mockClear();
     localStorage.clear();
     setGoogleClientId('');
   });
@@ -107,6 +109,17 @@ describe('mountPortal', () => {
     const boundary = renderSpy.mock.calls[0][0].props.children;
     expect(boundary.props).toMatchObject({ surface: 'crm', scope: 'root' });
     expect(logs.createLogger).toHaveBeenCalledWith('portal', 'crm');
+    // Errors outside every boundary are captured once, scrubbed, through the same portal logger.
+    const portalLog = logs.createLogger.mock.results[0].value;
+    expect(logs.installBrowserErrorCapture).toHaveBeenCalledTimes(1);
+    expect(logs.installBrowserErrorCapture).toHaveBeenCalledWith({
+      logger: portalLog,
+      component: 'globalError',
+      redact: expect.any(Function),
+    });
+    const { redact } = logs.installBrowserErrorCapture.mock.calls[0][0] as { redact: (text: string) => string };
+    expect(redact('owner a.k@duncit.com')).toBe('owner [email]');
+    expect(boundary.props.logger).toBe(portalLog);
 
     // The `isAuthed` closure handed to UserProvider reads the token key.
     //

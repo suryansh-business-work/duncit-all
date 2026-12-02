@@ -23,6 +23,7 @@ import { requireAuthForShortLinkLanding } from './lib/session-guard';
 import { loadUserInfo } from './user-info/load';
 import { urlConfigs } from './config/url-configs';
 import { configureLogs, httpTransport, logs } from '@duncit/logs';
+import './lib/global-error-capture';
 import { getOrCreateDuid } from '@duncit/user-core';
 import { setPartnerPortalOrigin } from '@duncit/onboarding';
 import { ColorModeProvider } from './ColorModeContext';

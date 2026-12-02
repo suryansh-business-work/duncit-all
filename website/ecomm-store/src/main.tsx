@@ -3,7 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import type { NormalizedCacheObject } from '@apollo/client';
 import '@fontsource-variable/plus-jakarta-sans/index.css';
-import { configureLogs, httpTransport } from '@duncit/logs';
+import { configureLogs, httpTransport, installBrowserErrorCapture } from '@duncit/logs';
+import { GLOBAL_ERROR_COMPONENT, redactSensitive } from '@duncit/utils';
 import { loadGoogleAnalytics } from '@duncit/brand/google-analytics';
 import { consentBannerCopy, mountConsentBanner } from '@duncit/brand/consent-banner';
 import { siteT } from '@duncit/brand/site-i18n';
@@ -19,6 +20,8 @@ import { GRAPHQL_URL, MAIN_SITE_URL } from './config/env';
 import { captureInstallPrompt, registerServiceWorker } from './lib/pwa';
 
 configureLogs(httpTransport(GRAPHQL_URL.replace(/\/graphql$/, '/logs')), { platform: 'web', portal: 'ecomm' });
+// Errors no boundary caught: one scrubbed, flood-guarded row each.
+installBrowserErrorCapture({ logger: storeLog, component: GLOBAL_ERROR_COMPONENT, redact: redactSensitive });
 
 // The GA4 tag set for this website in Analytics > Google Analytics, if any.
 loadGoogleAnalytics(GRAPHQL_URL, 'ECOMM');

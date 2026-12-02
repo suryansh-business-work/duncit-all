@@ -19,14 +19,13 @@ import {
 } from '@duncit/user-context';
 import { useTranslation } from './i18n/useTranslation';
 import { DuncitThemeProvider } from '@duncit/theme';
-import { configureLogs, createLogger, httpTransport, toPortalKey } from '@duncit/logs';
 import { DuncitErrorBoundary } from '@duncit/ui';
-import { getOrCreateDuid } from '@duncit/user-core';
 import { startWebShortLinkAttribution } from '@duncit/utils';
 import { AiLimitHost } from './ai-limits/AiLimitHost';
 import { PortalBranding } from './PortalBranding';
 import { GlobalProgress } from './chrome/GlobalProgress';
 import { loadGoogleClientId } from './lib/google-client-id';
+import { configurePortalLogs } from './lib/portal-logs';
 import { ShellRuntimeProvider } from './lib/runtime';
 import { socketOrigin } from './lib/socket-origin';
 import { PortalSecurityGate } from './security-verification/PortalSecurityGate';
@@ -79,22 +78,8 @@ export function mountPortal(opts: MountPortalOptions): void {
   // override a shared string without forking the shell bundle (rule 38).
   const fallback = { ...SHELL_FALLBACK_FLAT, ...i18nFallback };
 
-  // Ship structured, file-level logs to SignOz (via the server /logs ingest).
-  // environment + url + host are auto-detected from the browser at each call.
-  // `portal` stamps the portal identity on every log — including shared/generic
-  // loggers — so the telemetry Bugs view and SigNoz dashboards slice by portal.
-  // toPortalKey: the PORTALS name, so `partners` and `partners-app` never split.
-  //
-  // The session token and device id ride along as headers, exactly as on a
-  // GraphQL call, so the server can attribute the log to the operator who was
-  // signed in. Identity is read from the verified token, never from the body.
-  configureLogs(
-    httpTransport(graphqlUrl.replace(/\/graphql$/, '/logs'), {
-      getToken: () => localStorage.getItem(config.tokenKey),
-      getDeviceId: getOrCreateDuid,
-    }),
-    { platform: 'web', portal: toPortalKey(config.key) },
-  );
+  // Logs to SignOz, plus every error no boundary caught (see lib/portal-logs).
+  const portalLog = configurePortalLogs(graphqlUrl, config.tokenKey, config.key);
 
   // Short-link attribution: every portal is a *.duncit.com destination a
   // marketing link may point at, so the landing is reported at boot — before
@@ -168,7 +153,7 @@ export function mountPortal(opts: MountPortalOptions): void {
     // screen — so nothing in a console can end on a white screen.
     ReactDOM.createRoot(mountNode).render(
       <React.StrictMode>
-        <DuncitErrorBoundary logger={createLogger('portal', toPortalKey(config.key))} surface={config.key} scope="root">
+        <DuncitErrorBoundary logger={portalLog} surface={config.key} scope="root">
         <ApolloProvider client={apolloClient}>
           <ShellRuntimeProvider graphqlUrl={graphqlUrl} tokenKey={config.tokenKey}>
             <UserProvider isAuthed={isAuthed} loadUser={loadUser} storageKey={userStorageKey ?? `${config.key}_user`}>

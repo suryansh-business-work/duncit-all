@@ -8,6 +8,7 @@ coverageGate: true
 consumers:
   - 'app/mweb'
   - 'app/mobile-app'
+  - 'app/crm-app'
   - 'packages/shell'
   - 'portals/*'
   - 'website/*'
@@ -19,6 +20,9 @@ exports:
   - 'consoleTransport'
   - 'serializeError'
   - 'fireAndForget'
+  - 'installBrowserErrorCapture'
+  - 'installNativeErrorCapture'
+  - 'createGlobalErrorReporter'
   - 'detectEnvironment'
   - 'browserClientInfo'
   - 'sessionId'
@@ -205,6 +209,9 @@ build cannot pollute the production environment filter.
 | `logs` | `{ server, mWeb, mobileApp, crmApp, portal.<key>, website.<key> }` | — | Pre-bound loggers for every console. `crmApp` is the internal Duncit CRM app, kept apart from the member app. |
 | `serializeError` | `(err: unknown) => SerializedError \| undefined` | — | Flattens any thrown value. |
 | `fireAndForget` | `(promise: Promise<unknown>, logger: LevelFns, page: string, component: string) => void` | — | Runs a promise without awaiting it and logs a rejection as `logger.error(page, component, { error })`. Replaces `void promise()`. |
+| `installBrowserErrorCapture` | `(options: BrowserErrorCaptureOptions) => () => void` | 20 rows per load, 10 s dedupe | Window `error` + `unhandledrejection` → one scrubbed `error` row each. Idempotent; returns the uninstall. See *Errors no boundary caught*. |
+| `installNativeErrorCapture` | `(options: NativeErrorCaptureOptions) => () => void` | same | React Native's global handler (fatal and non-fatal) + Hermes unhandled rejections → the same rows. Chains the previous handler. |
+| `createGlobalErrorReporter` | `(options: GlobalErrorReporterOptions) => GlobalErrorReporter` | same | The flood-guarded row writer both captures share. |
 | `httpTransport` | `(endpoint: string, opts?: HttpTransportOptions) => Transport` | — | Fire-and-forget `keepalive` POST. Never throws, never blocks. `opts.getToken` / `opts.getDeviceId` add the `Authorization` / `x-duid` headers the server reads identity from. |
 | `consoleTransport` | `Transport` | — | Default sink; mirrors to the console so logs are not lost before configuration. |
 | `detectEnvironment` | `(hostOrUrl?: string \| null) => Environment` | — | `localhost` / `staging` / `production`. |
@@ -285,6 +292,51 @@ a screen down. Do not `await` a log call; the level functions return `void`.
 
 Before `configureLogs` runs, the active transport is `consoleTransport`, so logs emitted during
 module init are still visible locally rather than lost.
+
+## Errors no boundary caught
+
+An error boundary only sees render errors. A throw in an event handler or a timer, a lost
+code-split chunk and a promise nobody awaited used to reach nobody. Every surface now installs a
+capture at boot, and each such error becomes ONE `error` row with component `globalError`
+(`GLOBAL_ERROR_COMPONENT` in `@duncit/utils`), counted next to the boundary rows:
+
+| Surface | Where it is installed |
+| --- | --- |
+| Every portal | `packages/shell/src/lib/portal-logs.ts` (called by `mountPortal`) |
+| mWeb | `app/mweb/src/lib/global-error-capture.ts` (imported by `main.tsx`) |
+| Websites | `ecomm-store` and `status-website` `main.tsx`, the four Astro `Layout.astro` files |
+| Member app, CRM app | `src/services/global-errors.ts` (called by `index.js`) |
+
+```ts
+import { installBrowserErrorCapture, logs } from '@duncit/logs';
+import { GLOBAL_ERROR_COMPONENT, redactSensitive } from '@duncit/utils';
+
+installBrowserErrorCapture({
+  logger: logs.mWeb,
+  component: GLOBAL_ERROR_COMPONENT,
+  redact: redactSensitive,
+  release: __APP_VERSION__,
+});
+```
+
+This package depends on nothing, so the marker and the scrubber are passed in rather than imported.
+
+The row: `page` is the path (web, query and hash dropped) or the route on top (native, `'app'` before
+navigation mounts); `data` is `{ kind: 'error' | 'unhandledrejection', fatal, release?, app_version?, source? }`
+(`source` is the `file:line:col` of a window error); `error` carries the message and stack after `redact`.
+
+- **Flood guard**: an identical error (same kind, name and message) inside 10 s is dropped, and after
+  20 rows nothing more is sent until the next page load or launch (`dedupeMs`, `maxEvents`).
+- **Web filters**: errors thrown from a browser extension (`chrome-extension://`, `moz-extension://`,
+  Safari) are ignored. Of failed resource loads only a same-origin `<script>` is reported (a lost
+  chunk), never an image, a stylesheet or a third-party script.
+- **Listens only**: no `preventDefault`, no console output, no rethrow. The browser prints the error
+  as before.
+- **Native**: the row is written before the previous global handler runs, and that handler is always
+  called, so React Native's crash path is unchanged. Rejections use Hermes'
+  `enablePromiseRejectionTracker`; a dev build (`isDev: __DEV__`) keeps React Native's own LogBox
+  tracker. The transport is a fire-and-forget `fetch` with no offline queue, so a fatal crash's row is
+  sent but can be lost if the process dies before the request leaves.
 
 ## `fireAndForget` — never `void` a promise
 

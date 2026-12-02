@@ -20,6 +20,7 @@ import SomethingForYouRail from './SomethingForYouRail';
 import AdSlot from '../../components/ads/AdSlot';
 import { useSavedPodHearts } from '../../hooks/useSavedPodHearts';
 import { useHomeData } from './useHomeData';
+import { useCategoryLineIcons } from '../../hooks/useCategoryLineIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface HomePageProps {
@@ -71,6 +72,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   });
 
   const saved = useSavedPodHearts();
+  const lineIcons = useCategoryLineIcons();
 
   if (categoryId && !categoryChips.some((c: any) => c.id === categoryId)) {
     setCategoryId('');
@@ -133,6 +135,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
           selectedId={categoryId}
           onSelect={setCategoryId}
           allIcon={branding?.home_all_vibe_icon_url}
+          lineIcons={lineIcons}
         />
       </Box>
       <HomeNearbySection

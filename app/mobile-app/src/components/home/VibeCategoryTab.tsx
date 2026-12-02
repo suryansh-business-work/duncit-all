@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
@@ -15,15 +16,30 @@ const GLYPH = 16;
 interface ChipIconProps {
   testID: string;
   icon?: string;
+  /** A one-colour line icon, tinted to the chip's ink; wins over `icon`. */
+  lineIcon?: string;
   fallback: IconName;
   tint: string;
   circle: number;
 }
 
-/** The chip's icon: an image filling the circle for a URL, an emoji/text for a
- * short string, or a MaterialIcons fallback when the category has no icon. */
-function ChipIcon({ testID, icon, fallback, tint, circle }: Readonly<ChipIconProps>) {
+/** The chip's icon: the tinted line icon when there is one, else an image
+ * filling the circle for a URL, an emoji/text for a short string, or a
+ * MaterialIcons fallback when the category has no icon. */
+function ChipIcon({ testID, icon, lineIcon, fallback, tint, circle }: Readonly<ChipIconProps>) {
   const glyph = Math.round((circle * GLYPH) / CIRCLE);
+  if (lineIcon) {
+    return (
+      <Image
+        testID={`${testID}-line-icon`}
+        source={{ uri: lineIcon }}
+        tintColor={tint}
+        contentFit="contain"
+        accessible={false}
+        style={{ width: glyph, height: glyph }}
+      />
+    );
+  }
   if (icon?.startsWith('http')) {
     return (
       <AppImage
@@ -46,6 +62,7 @@ function ChipIcon({ testID, icon, fallback, tint, circle }: Readonly<ChipIconPro
 interface VibeChipMarkProps {
   testID: string;
   icon?: string;
+  lineIcon?: string;
   fallback?: IconName;
   selected: boolean;
   /** Circle diameter; the sub-category pill passes a smaller one. */
@@ -57,6 +74,7 @@ interface VibeChipMarkProps {
 export function VibeChipMark({
   testID,
   icon,
+  lineIcon,
   fallback = 'category',
   selected,
   size = CIRCLE,
@@ -72,7 +90,7 @@ export function VibeChipMark({
       justifyContent="center"
       backgroundColor={selected ? '$surface' : '$soft'}
     >
-      <ChipIcon testID={testID} icon={icon} fallback={fallback} tint={color} circle={size} />
+      <ChipIcon testID={testID} icon={icon} lineIcon={lineIcon} fallback={fallback} tint={color} circle={size} />
     </YStack>
   );
 }
@@ -81,6 +99,7 @@ interface VibeCategoryTabProps {
   testID: string;
   label: string;
   icon?: string;
+  lineIcon?: string;
   fallback?: IconName;
   selected: boolean;
   onPress: () => void;
@@ -93,6 +112,7 @@ export function VibeCategoryTab({
   testID,
   label,
   icon,
+  lineIcon,
   fallback = 'category',
   selected,
   onPress,
@@ -117,7 +137,7 @@ export function VibeCategoryTab({
       backgroundColor={selected ? '$primary' : '$surface'}
       pressStyle={PRESS_STYLE.control}
     >
-      <VibeChipMark testID={testID} icon={icon} fallback={fallback} selected={selected} />
+      <VibeChipMark testID={testID} icon={icon} lineIcon={lineIcon} fallback={fallback} selected={selected} />
       <Text
         fontSize={13}
         fontWeight="600"

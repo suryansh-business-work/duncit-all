@@ -6009,6 +6009,8 @@ export type Branding = {
   /** Icon placement + size for the home All tab (null means the default TOP 40x40 look). */
   home_all_vibe_icon_layout?: Maybe<CategoryIconLayout>;
   home_all_vibe_icon_url: Scalars['String']['output'];
+  /** The All tab's one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use home_all_vibe_icon_url. */
+  home_all_vibe_line_icon_url: Scalars['String']['output'];
   home_header_tagline: Scalars['String']['output'];
   /** Picture on the home 'Host your own pod' card (mWeb + member app); blank shows the card without one. */
   home_host_cta_image_url: Scalars['String']['output'];
@@ -7054,6 +7056,8 @@ export type Category = {
   is_active: Scalars['Boolean']['output'];
   is_system: Scalars['Boolean']['output'];
   level: CategoryLevel;
+  /** A one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use icon. */
+  line_icon_url: Scalars['String']['output'];
   /** SUB level only: how many co-hosts one pod may carry (1-5). */
   max_co_hosts: Scalars['Int']['output'];
   media: Array<CategoryMedia>;
@@ -12598,6 +12602,8 @@ export type CreateCategoryInput = {
   icon_layout_mweb?: InputMaybe<CategoryIconLayoutInput>;
   icon_layout_native?: InputMaybe<CategoryIconLayoutInput>;
   level: CategoryLevel;
+  /** An https:// image URL, or blank. */
+  line_icon_url?: InputMaybe<Scalars['String']['input']>;
   max_co_hosts?: InputMaybe<Scalars['Int']['input']>;
   media?: InputMaybe<Array<CategoryMediaInput>>;
   min_pax?: InputMaybe<Scalars['Int']['input']>;
@@ -72669,6 +72675,7 @@ export type UpdateBrandingInput = {
   enabled_color_themes?: InputMaybe<Array<Scalars['String']['input']>>;
   home_all_vibe_icon_layout?: InputMaybe<CategoryIconLayoutInput>;
   home_all_vibe_icon_url?: InputMaybe<Scalars['String']['input']>;
+  home_all_vibe_line_icon_url?: InputMaybe<Scalars['String']['input']>;
   home_header_tagline?: InputMaybe<Scalars['String']['input']>;
   home_host_cta_image_url?: InputMaybe<Scalars['String']['input']>;
   home_show_all_vibe_categories?: InputMaybe<Scalars['Boolean']['input']>;
@@ -72724,6 +72731,8 @@ export type UpdateCategoryInput = {
   icon_layout_mweb?: InputMaybe<CategoryIconLayoutInput>;
   icon_layout_native?: InputMaybe<CategoryIconLayoutInput>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** An https:// image URL, or blank. */
+  line_icon_url?: InputMaybe<Scalars['String']['input']>;
   max_co_hosts?: InputMaybe<Scalars['Int']['input']>;
   media?: InputMaybe<Array<CategoryMediaInput>>;
   min_pax?: InputMaybe<Scalars['Int']['input']>;

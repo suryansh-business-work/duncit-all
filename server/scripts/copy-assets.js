@@ -27,3 +27,6 @@ copyBrandAssets('email-icons');
 // The pod banner typefaces (OFL, licences beside them), read by
 // modules/crm/marketing/podPromo/banner/banner.fonts.ts.
 copyBrandAssets('fonts');
+// The category line icons the boot backfill uploads once per environment
+// (modules/pods/category/category.lineIcons.migration.ts).
+copyBrandAssets('category-line-icons');

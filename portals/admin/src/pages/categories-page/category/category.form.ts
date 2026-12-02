@@ -14,6 +14,13 @@ export const categoryFormSchema = z.object({
     error: (issue) => (issue.input == null ? 'Icon mode is required' : 'Select a valid icon mode'),
   }),
   icon: z.string().trim().max(1000).default(''),
+  // The one-colour line icon: an https image the apps fetch and tint, or blank.
+  line_icon_url: z
+    .string()
+    .trim()
+    .max(1000)
+    .refine((v) => v === '' || (URL.canParse(v) && new URL(v).protocol === 'https:'), 'Line icon must be an https:// image URL')
+    .default(''),
   description: z.string().trim().max(2000).default(''),
   mediaText: z.string().trim().max(4000).default(''),
   sort_order: wholeNumber('Sort order must be a whole number')

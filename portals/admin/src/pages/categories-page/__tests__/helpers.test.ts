@@ -83,6 +83,7 @@ describe('buildUpdateInput — SUPER level', () => {
     expect(input).toEqual({
       name: 'Human',
       icon: '',
+      line_icon_url: '',
       description: '',
       media: [],
       sort_order: 2,

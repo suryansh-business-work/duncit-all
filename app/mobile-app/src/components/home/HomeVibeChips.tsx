@@ -3,6 +3,7 @@ import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
 import { VibeCategoryTab, VibeChipMark } from '@/components/home/VibeCategoryTab';
 import type { VibeCategory } from '@/hooks/useHomeFeed';
+import type { CategoryLineIcons } from '@/hooks/useCategoryLineIcons';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -12,6 +13,8 @@ interface HomeVibeChipsProps {
   onSelect: (id: string) => void;
   /** Admin-managed icon for the leading "All" chip (branding). */
   allIcon?: string | null;
+  /** The one-colour line icons (useCategoryLineIcons); without them the pictures draw. */
+  lineIcons?: CategoryLineIcons;
   /** Optional trailing slot above the chips (Home's filter now sits beside the search bar). */
   action?: ReactNode;
 }
@@ -19,17 +22,21 @@ interface HomeVibeChipsProps {
 /** A sub-category pill's icon circle — smaller, to sit inside the 32px pill. */
 const SUB_CIRCLE = 20;
 
+const NO_LINE_ICONS: CategoryLineIcons = { of: () => undefined };
+
 interface VibeSubChipProps {
   testID: string;
   label: string;
   /** Admin-set sub-category icon; the pill stays label-only without one. */
   icon?: string;
+  lineIcon?: string;
   selected: boolean;
   onPress: () => void;
 }
 
 /** A small pill used for the sub-category row below the category chips. */
-function VibeSubChip({ testID, label, icon, selected, onPress }: Readonly<VibeSubChipProps>) {
+function VibeSubChip({ testID, label, icon, lineIcon, selected, onPress }: Readonly<VibeSubChipProps>) {
+  const hasMark = Boolean(lineIcon || icon);
   return (
     <XStack
       testID={testID}
@@ -41,7 +48,7 @@ function VibeSubChip({ testID, label, icon, selected, onPress }: Readonly<VibeSu
       onPress={onPress}
       height={32}
       gap={6}
-      paddingLeft={icon ? 6 : 14}
+      paddingLeft={hasMark ? 6 : 14}
       paddingRight={14}
       alignItems="center"
       borderRadius={999}
@@ -50,8 +57,8 @@ function VibeSubChip({ testID, label, icon, selected, onPress }: Readonly<VibeSu
       borderColor={selected ? '$primary' : '$cardBorder'}
       pressStyle={PRESS_STYLE.control}
     >
-      {icon ? (
-        <VibeChipMark testID={`${testID}-icon`} icon={icon} selected={selected} size={SUB_CIRCLE} />
+      {hasMark ? (
+        <VibeChipMark testID={`${testID}-icon`} icon={icon} lineIcon={lineIcon} selected={selected} size={SUB_CIRCLE} />
       ) : null}
       <Text fontSize={12.5} fontWeight="600" color={selected ? '$onPrimary' : '$color'}>
         {label}
@@ -68,6 +75,7 @@ export function HomeVibeChips({
   selectedId,
   onSelect,
   allIcon,
+  lineIcons = NO_LINE_ICONS,
   action,
 }: Readonly<HomeVibeChipsProps>) {
   const { t } = useTranslation();
@@ -96,6 +104,7 @@ export function HomeVibeChips({
             testID="vibe-chip-all"
             label={t('mweb.home.vibeAll')}
             icon={allIcon ?? undefined}
+            lineIcon={lineIcons.all}
             fallback="apps"
             selected={selectedId === ''}
             onPress={() => onSelect('')}
@@ -109,6 +118,7 @@ export function HomeVibeChips({
                 testID={`vibe-chip-${category.id}`}
                 label={category.name}
                 icon={category.icon}
+                lineIcon={lineIcons.of(category.id)}
                 selected={selected}
                 onPress={() => onSelect(category.id === selectedId ? '' : category.id)}
               />
@@ -135,6 +145,7 @@ export function HomeVibeChips({
               testID={`vibe-sub-${sub.id}`}
               label={sub.name}
               icon={sub.icon}
+              lineIcon={lineIcons.of(sub.id)}
               selected={selectedId === sub.id}
               onPress={() => onSelect(selectedId === sub.id ? activeCategory.id : sub.id)}
             />

@@ -356,6 +356,9 @@ export interface IBranding extends Document {
   // (mWeb + mobile). Admin-managed from the Category catalogue; empty string
   // falls back to the bundled apps/grid icon on each client.
   home_all_vibe_icon_url: string;
+  // The "All" tab's one-colour line icon, tinted to the colour theme by apps
+  // that support it (blank = they use home_all_vibe_icon_url).
+  home_all_vibe_line_icon_url: string;
   // Icon placement (TOP/BOTTOM/LEFT/RIGHT relative to the label) + size for the
   // "All" tab. null → the default TOP / 40×40 look on each client.
   home_all_vibe_icon_layout?: { position: string; width: number; height: number } | null;
@@ -540,6 +543,7 @@ const brandingSchema = new Schema<IBranding>(
     terms_url: { type: String, default: DEFAULT_TERMS_URL },
     privacy_url: { type: String, default: DEFAULT_PRIVACY_URL },
     home_all_vibe_icon_url: { type: String, default: "" },
+    home_all_vibe_line_icon_url: { type: String, default: "" },
     home_all_vibe_icon_layout: { type: homeAllVibeIconLayoutSchema, default: null },
     home_show_all_vibe_categories: { type: Boolean, default: false },
     home_vibe_heading: { type: String, default: "" },

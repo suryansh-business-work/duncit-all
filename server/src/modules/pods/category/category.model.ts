@@ -25,6 +25,12 @@ export interface ICategory extends Document {
   name: string;
   slug: string;
   icon?: string;
+  /**
+   * A one-colour line icon (white on transparent PNG) the apps TINT to the
+   * theme — mWeb masks it, native sets tintColor. `icon` stays for app versions
+   * that draw a picture as it is. Blank = those apps fall back to `icon`.
+   */
+  line_icon_url?: string;
   description?: string;
   media: ICategoryMedia[];
   level: CategoryLevel;
@@ -84,6 +90,7 @@ const categorySchema = new Schema<ICategory>(
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, lowercase: true, trim: true },
     icon: { type: String, default: '' },
+    line_icon_url: { type: String, default: '' },
     description: { type: String, default: '' },
     media: { type: [mediaSchema], default: [] },
     level: { type: String, enum: ['SUPER', 'CATEGORY', 'SUB'], required: true },

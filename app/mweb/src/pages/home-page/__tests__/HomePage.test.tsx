@@ -38,6 +38,8 @@ vi.mock('../PreviousPodsRail', () => ({
 vi.mock('../../../components/ads/AdSlot', () => ({ default: () => <div>ad-slot</div> }));
 vi.mock('../ClubRecommendationRow', () => ({ default: () => <div>club-recommendation</div> }));
 vi.mock('../SomethingForYouRail', () => ({ default: () => <div>something-for-you</div> }));
+// The category line icons are their own query; useCategoryLineIcons has its own tests.
+vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
 vi.mock('../../../hooks/useSavedPodHearts', () => ({
   useSavedPodHearts: () => ({ signedIn: false, isSaved: vi.fn(), isSaving: vi.fn(), toggle: vi.fn() }),
 }));

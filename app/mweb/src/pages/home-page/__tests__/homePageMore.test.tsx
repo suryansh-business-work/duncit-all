@@ -13,6 +13,8 @@ const h = vi.hoisted(() => ({
 
 vi.mock('../useHomeData', () => ({ useHomeData: (args: unknown) => h.home(args) }));
 vi.mock('../../../hooks/useSavedPodHearts', () => ({ useSavedPodHearts: () => h.saved }));
+// The category line icons are their own query; useCategoryLineIcons has its own tests.
+vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
 vi.mock('../HomeSkeleton', () => ({ default: () => <div>skeleton</div> }));
 vi.mock('../HomeStatusRail', () => ({
   default: (p: Record<string, any>) => {

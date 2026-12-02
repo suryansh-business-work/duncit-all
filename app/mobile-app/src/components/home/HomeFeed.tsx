@@ -13,6 +13,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useBranding } from '@/hooks/useBranding';
+import { useCategoryLineIcons } from '@/hooks/useCategoryLineIcons';
 import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import { useHomeFeed, type HomePod } from '@/hooks/useHomeFeed';
@@ -48,6 +49,7 @@ export function HomeFeed() {
   const [filters, setFilters] = useState<HomeFilters>(DEFAULT_HOME_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
   const { data: brandingData } = useBranding();
+  const lineIcons = useCategoryLineIcons();
   const showAllVibes = brandingData?.branding.home_show_all_vibe_categories ?? false;
   const {
     isLoading,
@@ -127,6 +129,7 @@ export function HomeFeed() {
                 selectedId={selectedCategoryId}
                 onSelect={setSelectedCategoryId}
                 allIcon={brandingData?.branding.home_all_vibe_icon_url}
+                lineIcons={lineIcons}
               />
             </TourAnchor>
           </Reveal>

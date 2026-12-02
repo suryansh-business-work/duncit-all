@@ -348,6 +348,8 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "admin.categories.layoutNative": "Native",
   "admin.categories.layoutRight": "Right",
   "admin.categories.layoutTop": "Top",
+  "admin.categories.lineIcon": "Line icon (tinted to the colour theme)",
+  "admin.categories.lineIconHint": "A white line icon on a transparent PNG, about 512 × 512 px. mWeb and the app tint it to the colour theme; older app versions keep showing the image above.",
   "admin.categories.maxCoHosts": "Max co-hosts per pod",
   "admin.categories.maxCoHostsHint": "How many co-hosts a host may invite to one pod in this sub-category.",
   "admin.categories.media": "Images & Videos (one URL per line)",

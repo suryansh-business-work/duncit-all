@@ -350,6 +350,16 @@ async function bootstrap() {
   // (set by the deploy workflow from app.json) — updates on every push/boot.
   await safeSeed('appVersion', () => settingsService.applyEnvVersion());
   await safeSeed('category', () => categoryService.seedDefaults());
+  // The colour-theme redesign's one-colour category icons: only a BLANK
+  // line_icon_url is filled (never an admin's pick, never `icon`), so it is
+  // safe on every boot and does nothing once each environment has them.
+  await safeSeed('categoryLineIcons', async () => {
+    const { backfillCategoryLineIcons } = await import('@modules/pods/category/category.lineIcons.migration');
+    const filled = await backfillCategoryLineIcons();
+    if (filled > 0) logs.server.info('bootstrap', 'categoryLineIcons', { filled });
+  });
+  await safeSeed('videoGenProfiles', () => seedVideoProfiles());
+  await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('videoGenProfiles', () => seedVideoProfiles());
   await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('policy', () => policyService.seedDefaults());

@@ -46,6 +46,8 @@ export const categoryTypeDefs = /* GraphQL */ `
     name: String!
     slug: String!
     icon: String
+    "A one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use icon."
+    line_icon_url: String!
     description: String
     media: [CategoryMedia!]!
     level: CategoryLevel!
@@ -88,6 +90,8 @@ export const categoryTypeDefs = /* GraphQL */ `
     level: CategoryLevel!
     parent_id: ID
     icon: String
+    "An https:// image URL, or blank."
+    line_icon_url: String
     description: String
     media: [CategoryMediaInput!]
     sort_order: Int
@@ -103,6 +107,8 @@ export const categoryTypeDefs = /* GraphQL */ `
   input UpdateCategoryInput {
     name: String
     icon: String
+    "An https:// image URL, or blank."
+    line_icon_url: String
     description: String
     media: [CategoryMediaInput!]
     sort_order: Int

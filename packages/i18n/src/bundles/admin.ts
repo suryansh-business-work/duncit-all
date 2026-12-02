@@ -1060,6 +1060,8 @@ changeRequests: {
       superCategories: 'Super Categories',
       image: 'Category image',
       imageHint: 'Upload or pick an image to use as the category visual.',
+      lineIcon: 'Line icon (tinted to the colour theme)',
+      lineIconHint: 'A white line icon on a transparent PNG, about 512 × 512 px. mWeb and the app tint it to the colour theme; older app versions keep showing the image above.',
       muiIcon: 'MUI Icon',
       muiIconHint: 'Search Material icons (e.g. Pets, SportsSoccer) or paste an emoji.',
       media: 'Images & Videos (one URL per line)',

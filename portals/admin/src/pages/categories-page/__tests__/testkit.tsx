@@ -35,6 +35,7 @@ interface CategoryNode {
   name: string;
   slug: string;
   icon: string | null;
+  line_icon_url: string;
   description: string | null;
   media: { __typename: string; url: string; type: 'IMAGE' | 'VIDEO' }[];
   level: Level;
@@ -59,6 +60,7 @@ export const catNode = (over: Partial<CategoryNode> = {}): CategoryNode => ({
   name: 'Cricket',
   slug: 'cricket',
   icon: '',
+  line_icon_url: '',
   description: null,
   media: [],
   level: 'CATEGORY',

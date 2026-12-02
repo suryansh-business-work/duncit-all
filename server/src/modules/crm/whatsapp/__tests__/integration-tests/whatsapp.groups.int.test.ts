@@ -9,6 +9,7 @@ import { WaConnectionModel, WaGroupModel } from '../../whatsapp.model';
 import { WaGatewayLogModel } from '../../whatsapp.model.ops';
 import { waGroupsResolvers } from '../../whatsapp.groups.resolver';
 import { waGroups } from '../../whatsapp.groups';
+import { WaGroupActionModel } from '@modules/platform/whatsapp/waGroupAction.model';
 
 const gateway = {
   createGroup: jest.fn(),
@@ -47,6 +48,7 @@ describe('a group from CRM', () => {
     expect(gateway.createGroup).toHaveBeenCalledWith('duncit-crm', 'Lucknow Sketchers', ['919800000002@c.us', '919800000003@c.us']);
     expect(await WaGroupModel.findOne({ group_jid: JID }).lean()).toMatchObject({ name: 'Lucknow Sketchers', is_admin: true, accounts: [{ phone: '919800000001', is_admin: true }] });
     expect(await WaGatewayLogModel.findOne({ code: 'GROUP_CREATED' }).lean()).toBeTruthy();
+    expect(await WaGroupActionModel.find().lean()).toMatchObject([{ action: 'CREATED', group_jid: JID, group_name: 'Lucknow Sketchers', people_count: 2, account_phone: '919800000001', source: 'MANUAL', initiated_by_name: 'Ravi CRM', ok: true }]);
   });
 
   it.each([
@@ -64,6 +66,7 @@ describe('a group from CRM', () => {
     await waGroups.rename({ account_key: 'default', group_jid: JID, text: 'New name' }, by);
     await waGroups.describe({ account_key: 'default', group_jid: JID, text: 'Sketch walks every Sunday' }, by);
     await waGroups.setPicture({ account_key: 'default', group_jid: JID, url: 'https://ik.imagekit.io/duncit/club.jpg' }, by);
+    expect((await WaGroupActionModel.find().sort({ created_at: 1 }).lean()).map((row) => [row.action, row.group_name])).toEqual([['RENAMED', 'New name'], ['DESCRIBED', 'New name'], ['PICTURE_SET', 'New name']]);
     expect(gateway.setGroupSubject).toHaveBeenCalledWith('duncit-crm', JID, 'New name');
     expect(gateway.setGroupDescription).toHaveBeenCalledWith('duncit-crm', JID, 'Sketch walks every Sunday');
     expect(gateway.setGroupPicture).toHaveBeenCalledWith('duncit-crm', JID, 'https://ik.imagekit.io/duncit/club.jpg');
@@ -75,6 +78,8 @@ describe('a group from CRM', () => {
     await expect(waGroups.inviteLink({ account_key: 'default', group_jid: JID }, by)).resolves.toBe('https://chat.whatsapp.com/AbC');
     await expect(waGroups.resetInviteLink({ account_key: 'default', group_jid: JID }, by)).resolves.toBe('https://chat.whatsapp.com/XyZ');
     expect(gateway.revokeGroupInvite).toHaveBeenCalledWith('duncit-crm', JID);
+    // Reading a link changes nothing, so only the reset is a group action.
+    expect((await WaGroupActionModel.find().lean()).map((row) => row.action)).toEqual(['INVITE_RESET']);
     gateway.groupInviteLink.mockResolvedValueOnce(null);
     await expect(waGroups.inviteLink({ account_key: 'default', group_jid: JID }, by)).resolves.toBe('');
   });
@@ -125,6 +130,7 @@ describe('what is refused', () => {
     gateway.removeParticipants.mockRejectedValue(new Error('OpenWA DELETE failed (403): not an admin'));
     await expect(waGroups.removeMembers({ account_key: 'default', group_jid: JID, phones: ['919800000002'] }, by)).rejects.toEqual(refusal('BAD_GATEWAY'));
     expect(await WaGatewayLogModel.countDocuments({ level: 'ERROR' })).toBe(1);
+    expect(await WaGroupActionModel.find().lean()).toMatchObject([{ action: 'MEMBERS_REMOVED', ok: false, error: expect.stringContaining('not an admin'), people_count: 1 }]);
   });
 });
 

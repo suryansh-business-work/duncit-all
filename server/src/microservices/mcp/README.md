@@ -613,6 +613,12 @@ Run a group from a linked Duncit number (OpenWA). CRM writers only (SUPER_ADMIN,
 
 Communities cannot be created: the gateway has no endpoint for it (a group only reports its parent community).
 
+Communications managers may run groups too (the Communications portal has the same screens). Every change, worked or refused, is kept in `wa_group_actions`.
+
+### WhatsApp activity (`communications` category; derived from GraphQL)
+
+`communications_whatsapp_activity` counts every WhatsApp message in a window (last 30 days by default, a year at most) across all four logs, read as they are: the communication log (club automation, CRM group posts, MCP, tests), CRM chats and broadcasts over OpenWA, AiSensy automatic scenarios and AiSensy marketing campaigns. It answers totals, by provider, by channel (CLUB_AUTOMATION, CRM_GROUP, CRM_CHAT, CRM_BROADCAST, TEST, AISENSY_SCENARIO, AISENSY_CAMPAIGN), group vs individual, a day at a time in the admin time zone, the top failure reasons, group actions (created, members added/removed, admins, renamed, described, picture, invite reset), the busiest groups and who sent most. Delivered and read are counted only where the provider reported them; a group message is never counted as delivered to a person. `communications_whatsapp_communications_table` and `communications_whatsapp_group_actions_table` page the two logs. Read by SUPER_ADMIN, COMMUNICATIONS_MANAGER, CRM_MANAGER and MARKETING_MANAGER.
+
 ### Video Generation (`/marketing/mcp`; derived from GraphQL)
 
 Clips are rendered by ComfyUI on the person's own computer, through the Duncit GPU bridge they paired. No tool renders in the cloud, and none can start that computer.

@@ -331,6 +331,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   mailAutomationTypeDefs: 'communications',
   aisensyTypeDefs: 'communications',
   waAutomationTypeDefs: 'communications',
+  waActivityTypeDefs: 'communications',
   whatsappTypeDefs: 'communications',
   waCampaignTypeDefs: 'communications',
   msg91TypeDefs: 'communications',

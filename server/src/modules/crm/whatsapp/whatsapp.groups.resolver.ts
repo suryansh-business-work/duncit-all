@@ -8,9 +8,11 @@ import { waGroups, type GroupActor } from './whatsapp.groups';
 
 type Input = { input: unknown };
 
-/** CRM writers only, as for every other WhatsApp send; an MCP call is recorded as MCP. */
+/** CRM writers and Communications managers (both consoles run groups); an MCP call is recorded as MCP. */
+export const WA_GROUP_ROLES = [...CRM_RW, 'COMMUNICATIONS_MANAGER'] as const;
+
 async function actor(ctx: GraphQLContext): Promise<GroupActor> {
-  const user = requireRole(ctx, [...CRM_RW]);
+  const user = requireRole(ctx, WA_GROUP_ROLES);
   return { id: user.id, name: await auditActorName(user.id), source: isMcpContext(ctx) ? 'MCP' : 'MANUAL' };
 }
 

@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { z } from 'zod';
 import { validate } from '@utils/validate';
 import { WaCommunicationModel, type WaCommSource } from '@modules/platform/whatsapp/waCommunication.model';
+import { WaGroupActionModel, type WaGroupAction } from '@modules/platform/whatsapp/waGroupAction.model';
 import { gatewayClient } from './whatsapp.gateway';
 import { waLogs } from './whatsapp.logs';
 import { WaConnectionModel, WaGroupModel } from './whatsapp.model';
@@ -62,15 +63,44 @@ async function connected(accountKey: string): Promise<{ key: string; phone: stri
   return { key: row.key, phone: row.phone, session_id: row.session_id };
 }
 
+interface Target {
+  sender: { key: string; phone: string };
+  group_jid: string;
+  group_name?: string;
+  people_count?: number;
+}
+
+/** Writes the change to the group-action log, worked or not; a read (`action` null) is not a change. */
+async function recordAction(action: WaGroupAction | null, target: Target, by: GroupActor, error: string): Promise<void> {
+  if (!action) return;
+  const known = target.group_name ?? (await WaGroupModel.findOne({ group_jid: target.group_jid }).select('name').lean<{ name?: string }>())?.name ?? '';
+  await WaGroupActionModel.create({
+    action,
+    account_key: target.sender.key,
+    account_phone: target.sender.phone,
+    group_jid: target.group_jid,
+    group_name: known,
+    people_count: target.people_count ?? 0,
+    source: by.source,
+    initiated_by_id: by.id,
+    initiated_by_name: by.name,
+    ok: error === '',
+    error,
+  });
+}
+
 /** Runs one action on WhatsApp, logs it, and turns a gateway failure into a readable refusal. */
-async function act<T>(code: string, message: string, accountKey: string, by: GroupActor, work: () => Promise<T>): Promise<T> {
+async function act<T>(action: WaGroupAction | null, code: string, message: string, target: Target, by: GroupActor, work: () => Promise<T>): Promise<T> {
   try {
     const result = await work();
-    await waLogs.event(code, message, accountKey, by);
+    await waLogs.event(code, message, target.sender.key, by);
+    await recordAction(action, target, by, '');
     return result;
   } catch (error) {
-    await waLogs.error('gateway', error, message, undefined, accountKey);
-    throw new GraphQLError(`WhatsApp refused: ${errorMessage(error)}`, { extensions: { code: 'BAD_GATEWAY' } });
+    const reason = errorMessage(error);
+    await waLogs.error('gateway', error, message, undefined, target.sender.key);
+    await recordAction(action, target, by, reason.slice(0, 500));
+    throw new GraphQLError(`WhatsApp refused: ${reason}`, { extensions: { code: 'BAD_GATEWAY' } });
   }
 }
 
@@ -87,9 +117,10 @@ export const waGroups = {
     const sender = await connected(input.account_key);
     const participants = participantsOf(input.phones);
     const client = await gatewayClient();
-    const created = await act('GROUP_CREATED', `Group "${input.name}" was created.`, sender.key, by, () => client.createGroup(sender.session_id, input.name, participants));
+    const created = await act('CREATED', 'GROUP_CREATED', `Group "${input.name}" was created.`, { sender, group_jid: '', group_name: input.name, people_count: participants.length }, by, () => client.createGroup(sender.session_id, input.name, participants));
     const group_jid = jidOf(created);
     if (GROUP_JID.test(group_jid)) {
+      await WaGroupActionModel.findOneAndUpdate({ action: 'CREATED', account_key: sender.key, group_jid: '', group_name: input.name, ok: true }, { $set: { group_jid } }, { sort: { created_at: -1 } });
       await WaGroupModel.updateOne(
         { connection_key: 'default', group_jid },
         { $set: { name: input.name, members_count: participants.length + 1, is_admin: true, accounts: [{ phone: sender.phone, is_admin: true }] }, $setOnInsert: { connection_key: 'default', group_jid } },
@@ -104,7 +135,7 @@ export const waGroups = {
     const participants = participantsOf(input.phones);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_MEMBERS_ADDED', `${input.phones.length} people were added to a group.`, sender.key, by, () => client.addParticipants(sender.session_id, input.group_jid, participants));
+    await act('MEMBERS_ADDED', 'GROUP_MEMBERS_ADDED', `${input.phones.length} people were added to a group.`, { sender, group_jid: input.group_jid, people_count: participants.length }, by, () => client.addParticipants(sender.session_id, input.group_jid, participants));
     return true;
   },
 
@@ -113,7 +144,7 @@ export const waGroups = {
     const participants = participantsOf(input.phones);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_MEMBERS_REMOVED', `${input.phones.length} people were removed from a group.`, sender.key, by, () => client.removeParticipants(sender.session_id, input.group_jid, participants));
+    await act('MEMBERS_REMOVED', 'GROUP_MEMBERS_REMOVED', `${input.phones.length} people were removed from a group.`, { sender, group_jid: input.group_jid, people_count: participants.length }, by, () => client.removeParticipants(sender.session_id, input.group_jid, participants));
     return true;
   },
 
@@ -122,7 +153,7 @@ export const waGroups = {
     const participants = participantsOf(input.phones);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_ADMINS_PROMOTED', `${input.phones.length} people were made group admins.`, sender.key, by, () => client.promoteParticipants(sender.session_id, input.group_jid, participants));
+    await act('ADMINS_PROMOTED', 'GROUP_ADMINS_PROMOTED', `${input.phones.length} people were made group admins.`, { sender, group_jid: input.group_jid, people_count: participants.length }, by, () => client.promoteParticipants(sender.session_id, input.group_jid, participants));
     return true;
   },
 
@@ -131,7 +162,7 @@ export const waGroups = {
     const participants = participantsOf(input.phones);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_ADMINS_DEMOTED', `${input.phones.length} people are no longer group admins.`, sender.key, by, () => client.demoteParticipants(sender.session_id, input.group_jid, participants));
+    await act('ADMINS_DEMOTED', 'GROUP_ADMINS_DEMOTED', `${input.phones.length} people are no longer group admins.`, { sender, group_jid: input.group_jid, people_count: participants.length }, by, () => client.demoteParticipants(sender.session_id, input.group_jid, participants));
     return true;
   },
 
@@ -139,7 +170,7 @@ export const waGroups = {
     const input = await validate(textInput(100), raw);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_RENAMED', `A group was renamed to "${input.text}".`, sender.key, by, () => client.setGroupSubject(sender.session_id, input.group_jid, input.text));
+    await act('RENAMED', 'GROUP_RENAMED', `A group was renamed to "${input.text}".`, { sender, group_jid: input.group_jid, group_name: input.text }, by, () => client.setGroupSubject(sender.session_id, input.group_jid, input.text));
     await WaGroupModel.updateOne({ group_jid: input.group_jid }, { $set: { name: input.text } });
     return true;
   },
@@ -148,7 +179,7 @@ export const waGroups = {
     const input = await validate(textInput(2048), raw);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_DESCRIBED', 'A group description was changed.', sender.key, by, () => client.setGroupDescription(sender.session_id, input.group_jid, input.text));
+    await act('DESCRIBED', 'GROUP_DESCRIBED', 'A group description was changed.', { sender, group_jid: input.group_jid }, by, () => client.setGroupDescription(sender.session_id, input.group_jid, input.text));
     await WaGroupModel.updateOne({ group_jid: input.group_jid }, { $set: { description: input.text } });
     return true;
   },
@@ -157,7 +188,7 @@ export const waGroups = {
     const input = await validate(pictureInput, raw);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_PICTURE_SET', 'A group picture was changed.', sender.key, by, () => client.setGroupPicture(sender.session_id, input.group_jid, input.url));
+    await act('PICTURE_SET', 'GROUP_PICTURE_SET', 'A group picture was changed.', { sender, group_jid: input.group_jid }, by, () => client.setGroupPicture(sender.session_id, input.group_jid, input.url));
     return true;
   },
 
@@ -165,7 +196,7 @@ export const waGroups = {
     const input = await validate(groupInput, raw);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    const invite = await act('GROUP_INVITE_READ', 'A group invite link was read.', sender.key, by, () => client.groupInviteLink(sender.session_id, input.group_jid));
+    const invite = await act(null, 'GROUP_INVITE_READ', 'A group invite link was read.', { sender, group_jid: input.group_jid }, by, () => client.groupInviteLink(sender.session_id, input.group_jid));
     return invite?.inviteLink ?? (invite?.inviteCode ? `https://chat.whatsapp.com/${invite.inviteCode}` : '');
   },
 
@@ -173,7 +204,7 @@ export const waGroups = {
     const input = await validate(groupInput, raw);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('GROUP_INVITE_RESET', 'A group invite link was reset; the old one no longer works.', sender.key, by, () => client.revokeGroupInvite(sender.session_id, input.group_jid));
+    await act('INVITE_RESET', 'GROUP_INVITE_RESET', 'A group invite link was reset; the old one no longer works.', { sender, group_jid: input.group_jid }, by, () => client.revokeGroupInvite(sender.session_id, input.group_jid));
     return waGroups.inviteLink(raw, by);
   },
 

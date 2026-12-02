@@ -48771,10 +48771,16 @@ export type Query = {
    * limit defaults to 12 and is capped at 24.
    */
   websiteUpcomingPods: Array<WebsitePod>;
+  /** WhatsApp activity in a window (the last 30 days when none is given, a year at most), across OpenWA and AiSensy and every log. */
+  whatsappActivity: WhatsappActivity;
+  /** Every message in the WhatsApp communication log (clubs, CRM groups, MCP, tests), newest first. */
+  whatsappCommunicationsTable: WhatsappCommunicationPage;
   /** The default header assets every media-header scenario falls back to. Cheap: no AiSensy read. */
   whatsappDefaultMedia: WaDefaultMedia;
   /** What sending this many messages of an AiSensy campaign's template would cost, against the wallet. */
   whatsappEstimate: WhatsappEstimate;
+  /** Every change made to a WhatsApp group from Duncit, newest first. */
+  whatsappGroupActionsTable: WhatsappGroupActionPage;
   /** One send attempt in full — the detail behind a row of the merged WhatsApp log. */
   whatsappMessageLog?: Maybe<WaMessageLogRow>;
   /** What each kind of message was really billed at in the last days, read from AiSensy. Nothing is changed. */
@@ -55196,9 +55202,25 @@ export type QueryWebsiteUpcomingPodsArgs = {
 };
 
 
+export type QueryWhatsappActivityArgs = {
+  from?: InputMaybe<Scalars['String']['input']>;
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryWhatsappCommunicationsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryWhatsappEstimateArgs = {
   messages: Scalars['Int']['input'];
   wa_campaign_name: Scalars['String']['input'];
+};
+
+
+export type QueryWhatsappGroupActionsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -76316,6 +76338,21 @@ export type WhatsAppOtpRequestResult = {
   ok: Scalars['Boolean']['output'];
 };
 
+export type WhatsappActivity = {
+  __typename?: 'WhatsappActivity';
+  by_channel: Array<WhatsappChannelTally>;
+  by_provider: Array<WhatsappProviderTally>;
+  by_recipient: Array<WhatsappRecipientTally>;
+  daily: Array<WhatsappDay>;
+  from: Scalars['String']['output'];
+  group_actions: Array<WhatsappGroupActionCount>;
+  to: Scalars['String']['output'];
+  top_failures: Array<WhatsappFailureReason>;
+  top_groups: Array<WhatsappTopGroup>;
+  top_senders: Array<WhatsappTopSender>;
+  totals: WhatsappTotals;
+};
+
 export type WhatsappCampaignButton = {
   __typename?: 'WhatsappCampaignButton';
   /** Where the button sits on the template, counting from zero. */
@@ -76382,6 +76419,21 @@ export type WhatsappCampaignInput = {
   wa_campaign_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** CLUB_AUTOMATION, CRM_GROUP, CRM_CHAT, CRM_BROADCAST, TEST (OpenWA); AISENSY_SCENARIO, AISENSY_CAMPAIGN (AiSensy). */
+export type WhatsappChannelTally = {
+  __typename?: 'WhatsappChannelTally';
+  channel: Scalars['String']['output'];
+  cost: Scalars['Float']['output'];
+  delivered: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  provider: WhatsappProvider;
+  read: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
 /** One WhatsApp message (or a decision not to send one), from the single communication log. */
 export type WhatsappCommunication = {
   __typename?: 'WhatsappCommunication';
@@ -76424,6 +76476,14 @@ export type WhatsappCommunicationPage = {
   total: Scalars['Int']['output'];
 };
 
+export type WhatsappDay = {
+  __typename?: 'WhatsappDay';
+  aisensy: Scalars['Int']['output'];
+  /** YYYY-MM-DD in the admin's time zone. */
+  day: Scalars['String']['output'];
+  openwa: Scalars['Int']['output'];
+};
+
 /** What a WhatsApp campaign is about to cost, against the wallet. */
 export type WhatsappEstimate = {
   __typename?: 'WhatsappEstimate';
@@ -76446,6 +76506,49 @@ export type WhatsappEstimate = {
   wallet: WhatsappWallet;
 };
 
+export type WhatsappFailureReason = {
+  __typename?: 'WhatsappFailureReason';
+  count: Scalars['Int']['output'];
+  provider: WhatsappProvider;
+  reason: Scalars['String']['output'];
+};
+
+export type WhatsappGroupActionCount = {
+  __typename?: 'WhatsappGroupActionCount';
+  /** CREATED, MEMBERS_ADDED, MEMBERS_REMOVED, ADMINS_PROMOTED, ADMINS_DEMOTED, RENAMED, DESCRIBED, PICTURE_SET, INVITE_RESET. */
+  action: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  /** People the actions named (added, removed, made admin). */
+  people: Scalars['Int']['output'];
+};
+
+export type WhatsappGroupActionPage = {
+  __typename?: 'WhatsappGroupActionPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WhatsappGroupActionRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** One change made to a WhatsApp group from Duncit. */
+export type WhatsappGroupActionRow = {
+  __typename?: 'WhatsappGroupActionRow';
+  account_phone: Scalars['String']['output'];
+  action: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  error: Scalars['String']['output'];
+  group_jid: Scalars['String']['output'];
+  group_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  initiated_by_name: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  people_count: Scalars['Int']['output'];
+  provider: WhatsappProvider;
+  /** MANUAL, AUTOMATION, BOT or MCP. */
+  source: Scalars['String']['output'];
+};
+
 /** What one kind of message was really billed at lately, read from AiSensy. */
 export type WhatsappObservedRate = {
   __typename?: 'WhatsappObservedRate';
@@ -76459,6 +76562,19 @@ export type WhatsappObservedRate = {
 export type WhatsappProvider =
   | 'AISENSY'
   | 'OPENWA';
+
+export type WhatsappProviderTally = {
+  __typename?: 'WhatsappProviderTally';
+  cost: Scalars['Float']['output'];
+  delivered: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  provider: WhatsappProvider;
+  read: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
 
 /** What each kind of WhatsApp message costs, and how that was learned. */
 export type WhatsappRates = {
@@ -76491,6 +76607,32 @@ export type WhatsappRatesInput = {
   utility_per_msg?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type WhatsappRecipientTally = {
+  __typename?: 'WhatsappRecipientTally';
+  delivered: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  read: Scalars['Int']['output'];
+  /** INDIVIDUAL or GROUP. */
+  recipient_kind: Scalars['String']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** Counts for one slice. Delivered and read are also counted in sent, and only where the provider reported them. */
+export type WhatsappTally = {
+  __typename?: 'WhatsappTally';
+  delivered: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  read: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  /** Held back or skipped on purpose: opted out, repeat, outside sending hours. */
+  skipped: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
 /** One message, and the number it goes to. */
 export type WhatsappTestInput = {
   /** Fill it as for somebody with no name on record, to see its fallbacks. */
@@ -76502,6 +76644,33 @@ export type WhatsappTestInput = {
   to: CampaignContactInput;
   /** The AiSensy campaign whose template is sent. It has to be live, and its template approved. */
   wa_campaign_name: Scalars['String']['input'];
+};
+
+export type WhatsappTopGroup = {
+  __typename?: 'WhatsappTopGroup';
+  failed: Scalars['Int']['output'];
+  group_jid: Scalars['String']['output'];
+  group_name: Scalars['String']['output'];
+  messages: Scalars['Int']['output'];
+};
+
+export type WhatsappTopSender = {
+  __typename?: 'WhatsappTopSender';
+  messages: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type WhatsappTotals = {
+  __typename?: 'WhatsappTotals';
+  /** Rupees AiSensy billed, where known. OpenWA has no per-message price. */
+  cost: Scalars['Float']['output'];
+  delivered: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  read: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
 };
 
 /** The AiSensy wallet and number, read live. */

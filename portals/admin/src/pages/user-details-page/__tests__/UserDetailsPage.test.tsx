@@ -11,6 +11,7 @@ import { ConfirmProvider, NotifyHost } from '@duncit/dialogs';
 import { createDateFormatter, DuncitLocalizationProvider } from '@duncit/app-settings';
 import UserDetailsPage from '../UserDetailsPage';
 import { USER, USER_ACTIVITY_YEAR, USER_HOST_PROFILE } from '../queries';
+import { USER_APP_TIME } from '../UserAppTimeSection/queries';
 import { USER_CAMPAIGN_SUMMARY, USER_CAMPAIGNS } from '../UserCampaignsSection/queries';
 import { USER_ACCOUNT_HEALTH } from '../UserHealthSection/queries';
 import { SOCIAL_CHAT_HISTORY } from '../../../../../crm/src/components/social-chats/socialChats.gql';
@@ -199,6 +200,36 @@ const activityMock = (): MockedResponse => ({
   maxUsageCount: Number.POSITIVE_INFINITY,
 });
 
+/** A member the app has never timed: the Activity tab's "Time in app" card says so. */
+const appTimeMock = (): MockedResponse => ({
+  request: { query: USER_APP_TIME, variables: { user_id: USER_ID } },
+  result: {
+    data: {
+      userAppTime: {
+        __typename: 'UserAppTime',
+        user_id: USER_ID,
+        today_ms: 0,
+        last_7_days_ms: 0,
+        last_30_days_ms: 0,
+        this_month_ms: 0,
+        lifetime_ms: 0,
+        lifetime_sessions: 0,
+        lifetime_active_days: 0,
+        active_days_30: 0,
+        avg_per_active_day_ms: null,
+        avg_session_ms: null,
+        avg_per_active_day_lifetime_ms: null,
+        avg_per_active_month_ms: null,
+        first_day: null,
+        daily: [],
+        monthly: [],
+        platforms: [],
+      },
+    },
+  },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+});
+
 const campaignMocks = (): MockedResponse[] => [
   {
     request: { query: USER_CAMPAIGNS, variables: { user_id: USER_ID, channels: null, query: { page: 1, page_size: 20 } } },
@@ -225,6 +256,7 @@ const fullMocks = () => [
   surveysMock(),
   healthMock(),
   activityMock(),
+  appTimeMock(),
   ...campaignMocks(),
 ];
 
@@ -332,6 +364,8 @@ describe('UserDetailsPage — header, summary card and the default tab', () => {
     expect(within(card).getByTestId('admin-user-last-activity-at')).toHaveTextContent(expected);
     expect(within(card).getByRole('img', { name: 'Web: used' })).toBeInTheDocument();
     expect(within(card).getByRole('img', { name: 'iOS: not used' })).toBeInTheDocument();
+    // Time in app sits between the last activity and the visit calendar.
+    expect(await screen.findByTestId('admin-user-app-time-empty')).toHaveTextContent('No time in the app recorded yet');
   });
 });
 

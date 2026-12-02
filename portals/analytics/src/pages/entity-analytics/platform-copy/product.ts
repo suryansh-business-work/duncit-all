@@ -36,6 +36,8 @@ export const PRODUCT_COPY: PageCopy = {
     prd_series_views: 'analytics.product.series.views',
     prd_series_users: 'analytics.product.series.users',
     prd_series_clicks: 'analytics.product.series.clicks',
+    prd_series_time_total: 'analytics.product.series.timeTotal',
+    prd_series_time_avg_daily: 'analytics.product.series.timeAvgDaily',
   },
   breakdowns: {
     prd_platforms: 'analytics.product.breakdown.platforms',

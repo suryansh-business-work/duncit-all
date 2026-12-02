@@ -79,6 +79,7 @@ export const appConfig = {
         { label: 'Funnels', labelKey: 'shell.nav.productFunnels', to: '/product/funnels', icon: 'compare' },
         { label: 'Retention', labelKey: 'shell.nav.productRetention', to: '/product/retention', icon: 'callback' },
         { label: 'Sessions', labelKey: 'shell.nav.productSessions', to: '/product/sessions', icon: 'timeline' },
+        { label: 'Time Spent', labelKey: 'shell.nav.productTimeSpent', to: '/product/time-spent', icon: 'speed' },
         { label: 'User Analytics', labelKey: 'shell.nav.productUsers', to: '/product/users', icon: 'user-search' },
         { label: 'Events Explorer', labelKey: 'shell.nav.productEvents', to: '/product/events', icon: 'article' },
       ],

@@ -10,6 +10,7 @@ import { PRODUCT_USER } from '../queries';
 import UserSearch from './UserSearch';
 import UserProfileCard from './UserProfileCard';
 import UserTimeline from './UserTimeline';
+import UserAppTimeCard from './UserAppTimeCard';
 
 /**
  * Analytics > Product > Users — one member's profile and timeline. The member
@@ -33,6 +34,7 @@ export default function UsersPage() {
       {userId && profile && (
         <Stack spacing={2}>
           <UserProfileCard profile={profile} />
+          <UserAppTimeCard key={`time-${userId}`} userId={userId} />
           <UserTimeline key={userId} userId={userId} />
         </Stack>
       )}

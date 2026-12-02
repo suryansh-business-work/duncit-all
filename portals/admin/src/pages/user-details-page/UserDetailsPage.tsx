@@ -12,6 +12,7 @@ import ProfileForm from './ProfileForm';
 import UserBadgesSection from './UserBadgesSection';
 import UserActivitySection from './UserActivitySection';
 import UserLastActivityCard from './UserLastActivityCard';
+import UserAppTimeSection from './UserAppTimeSection';
 import ContactActionDialog from './ContactActionDialog';
 import ContactActionsSection from './ContactActionsSection';
 import UserInterestsSection from './UserInterestsSection';
@@ -113,6 +114,7 @@ export default function UserDetailsPage() {
             content: (
               <Stack spacing={2}>
                 <UserLastActivityCard lastActivityAt={s.user.last_activity_at} platforms={s.user.platforms_used} />
+                <UserAppTimeSection userId={userId} />
                 <UserActivitySection userId={userId} />
               </Stack>
             ),

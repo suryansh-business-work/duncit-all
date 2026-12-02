@@ -6,6 +6,7 @@ import type {
   ProductRetention,
   ProductScreenDetail,
   ProductSessionDetail,
+  ProductTimeSpent,
   ProductTimelineEntry,
   ProductUserHit,
   ProductUserProfile,
@@ -15,9 +16,12 @@ import type {
   QueryProductRetentionArgs,
   QueryProductScreenArgs,
   QueryProductSessionArgs,
+  QueryProductTimeSpentArgs,
   QueryProductUserArgs,
   QueryProductUserSearchArgs,
   QueryProductUserTimelineArgs,
+  QueryUserAppTimeArgs,
+  UserAppTime,
 } from '@duncit/gql-types';
 
 export type {
@@ -31,6 +35,7 @@ export type {
   ProductScreenRow,
   ProductSession,
   ProductTimelineEntry,
+  ProductTimeSpentUser,
   ProductUserProfile,
 } from '@duncit/gql-types';
 
@@ -259,6 +264,70 @@ export const PRODUCT_USER_TIMELINE: TypedDocumentNode<
       session_id
       platform
       properties_json
+    }
+  }
+`;
+
+/** Time Spent: every member's time in the Duncit app over the period. */
+export const PRODUCT_TIME_SPENT: TypedDocumentNode<{ productTimeSpent: ProductTimeSpent }, QueryProductTimeSpentArgs> = gql`
+  query ProductTimeSpent($filter: ProductAnalyticsFilter) {
+    productTimeSpent(filter: $filter) {
+      from
+      to
+      granularity
+      total_time_ms
+      sessions
+      active_users
+      active_user_days
+      avg_per_user_ms
+      avg_daily_per_user_ms
+      avg_monthly_per_user_ms
+      avg_session_ms
+      avg_days_active
+      buckets
+      total_series
+      avg_daily_series
+      daily_bands { key count }
+      platforms { key time_ms }
+    }
+  }
+`;
+
+export const PRODUCT_TIME_SPENT_USERS_TABLE = gql`
+  query ProductTimeSpentUsersTable($filter: ProductAnalyticsFilter, $query: TableQueryInput) {
+    productTimeSpentUsersTable(filter: $filter, query: $query) {
+      total
+      rows {
+        user_id
+        user_name
+        total_time_ms
+        active_days
+        sessions
+        avg_daily_ms
+        avg_session_ms
+        last_seen_at
+      }
+    }
+  }
+`;
+
+/** User Analytics: one member's time in the app — the same read as the admin's Activity tab. */
+export const USER_APP_TIME: TypedDocumentNode<{ userAppTime: UserAppTime }, QueryUserAppTimeArgs> = gql`
+  query ProductUserAppTime($user_id: ID!) {
+    userAppTime(user_id: $user_id) {
+      user_id
+      today_ms
+      last_7_days_ms
+      last_30_days_ms
+      this_month_ms
+      lifetime_ms
+      lifetime_sessions
+      active_days_30
+      avg_per_active_day_ms
+      avg_session_ms
+      avg_per_active_month_ms
+      daily { date time_ms sessions }
+      monthly { month time_ms sessions active_days }
     }
   }
 `;

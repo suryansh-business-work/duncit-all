@@ -4,6 +4,7 @@ import ClickstreamPage from './clickstream/ClickstreamPage';
 import FunnelsPage from './funnels/FunnelsPage';
 import RetentionPage from './retention/RetentionPage';
 import SessionsPage from './sessions/SessionsPage';
+import TimeSpentPage from './time-spent/TimeSpentPage';
 import UsersPage from './users/UsersPage';
 import EventsPage from './events/EventsPage';
 
@@ -14,6 +15,7 @@ export const PRODUCT_ROUTES: ReadonlyArray<{ path: string; element: ReactElement
   { path: '/product/funnels', element: <FunnelsPage /> },
   { path: '/product/retention', element: <RetentionPage /> },
   { path: '/product/sessions', element: <SessionsPage /> },
+  { path: '/product/time-spent', element: <TimeSpentPage /> },
   { path: '/product/users', element: <UsersPage /> },
   { path: '/product/events', element: <EventsPage /> },
 ];

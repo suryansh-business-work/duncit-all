@@ -77,6 +77,7 @@ describe('Analytics console app config', () => {
       '/product/funnels',
       '/product/retention',
       '/product/sessions',
+      '/product/time-spent',
       '/product/users',
       '/product/events',
     ]);
@@ -85,7 +86,7 @@ describe('Analytics console app config', () => {
   it('lists every dashboard route exactly once', async () => {
     const appConfig = await loadConfig();
     const routes = appConfig.nav.flatMap((group) => group.children.map((item) => item.to));
-    expect(routes).toHaveLength(80);
+    expect(routes).toHaveLength(81);
     expect(new Set(routes).size).toBe(routes.length);
     expect(routes).toEqual(
       expect.arrayContaining(['/product/overview', '/app-insights', '/growth/funnel', '/support/legal', '/tech/logs', '/settings/alerts']),

@@ -913,6 +913,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       productFunnels: 'Funnels',
       productRetention: 'Retention',
       productSessions: 'Sessions',
+      productTimeSpent: 'Time Spent',
       productUsers: 'User Analytics',
       productEvents: 'Events Explorer',
       analyticsMails: 'Analytics Mails',

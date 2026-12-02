@@ -19,11 +19,7 @@ export function ProductsManageScreen() {
   const { products, isLoading } = useEcommDashboard(showProducts);
   if (!showProducts) {
     return (
-      <StackScreen
-        header
-        title={t('mweb.productsManage.ecommStudio')}
-        testID="products-manage-screen"
-      >
+      <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="products-manage-screen">
         <YStack padding={16}>
           <Text testID="products-unavailable" fontSize={14} color="$muted">
             Product features are not available right now.
@@ -43,11 +39,7 @@ export function ProductsManageScreen() {
     .map((p) => ({ label: String(p.product_name).slice(0, 8), value: p.available_count ?? 0 }));
 
   return (
-    <StackScreen
-      header
-      title={t('mweb.productsManage.ecommStudio')}
-      testID="products-manage-screen"
-    >
+    <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="products-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={16} padding={16} paddingBottom={48}>
           {isLoading ? (

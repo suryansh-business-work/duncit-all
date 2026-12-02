@@ -61,7 +61,11 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     Booking: 'booking/:bookingId',
     PreviousPods: { path: 'previous-pods', parse: { initialIndex: Number } },
     BecomeHost: 'become-host',
-    HostManage: 'host/manage',
+    // Your Pods moved to mWeb's /host/pods; the old path (server notifications,
+    // shared links, older builds' links) still opens it.
+    HostManage: { path: 'host/pods', alias: ['host/manage'] },
+    HostRequestedPods: 'host/requested-pods',
+    HostDraftPods: 'host/draft-pods',
     HostDashboard: 'host/dashboard',
     HostApply: 'host/apply',
     Verification: 'verification',
@@ -76,7 +80,8 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     ChallengeArena: 'pod/:podId/challenges/:challengeId/live',
     Earn: 'earn',
     RegisterVenue: 'register-venue',
-    VenueManage: 'venues/manage',
+    // The Venue Dashboard, at the Partner app's path; the old one still opens it.
+    VenueManage: { path: 'venues/dashboard', alias: ['venues/manage'] },
     VenueEarnings: 'venues/earnings',
     // Old paths kept resolving: both open the screens that replaced them.
     VenueSlotRequests: 'venues/slot-requests',
@@ -96,6 +101,10 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     // notifications carry these three URLs verbatim.
     VenueAutoPods: 'venues/auto-pods',
     ChangeRequests: 'change-requests',
+    // Each studio's Change Requests, already filtered to it.
+    VenueChangeRequests: 'venues/change-requests',
+    HostChangeRequests: 'host/change-requests',
+    ClubChangeRequests: 'clubs/change-requests',
     HostAutoPods: 'host/auto-pods',
     ClubAutoPods: 'clubs/auto-pods',
     ProductsManage: 'products/manage',

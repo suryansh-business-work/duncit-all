@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
@@ -14,10 +15,12 @@ import { SelectedVenueBar } from '@/components/studio-options/SelectedVenueBar';
 import { StudioEmailGateNotice } from '@/components/studio-options/StudioEmailGateNotice';
 import { StudioOptionsList } from '@/components/studio-options/StudioOptionsList';
 import { StudioRoleSwitcher } from '@/components/studio-options/StudioRoleSwitcher';
+import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
+import { useStudioMenu } from '@/hooks/useStudioMenu';
 import { PRODUCT_VISIBILITY_FLAG } from '@/hooks/useProductVisibility';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -40,9 +43,9 @@ function VenueOptionsPicker() {
 
 /**
  * The Studio — the screen the sidebar's one "Studio" entry and a role switch
- * both open. Every option of the role as a row (icon, title, hint), from the
- * catalogue mWeb and the Partner console render too (@duncit/utils
- * studio-options). A partner with more than one role switches between them at
+ * both open: the role's options under the same groups, in the same order, as
+ * the Partner app's sidebar and mWeb (@duncit/utils studio-options), with one
+ * search over every studio held. A partner with more than one role switches between them at
  * the top, and the options below swap to the chosen role's. Options are dropped
  * once the role is gone, and Auto Pods while its flag is off.
  */
@@ -59,10 +62,12 @@ function StudioOptionsScreen({
   const autoPods = useFeatureFlag('auto_pods');
   const products = useFeatureFlag(PRODUCT_VISIBILITY_FLAG);
   const setStudioMode = useStudioModeStore((s) => s.setMode);
-  const roles = data?.me?.roles ?? [];
+  const meRoles = data?.me?.roles;
+  const roles = useMemo(() => meRoles ?? [], [meRoles]);
   const items = studioOptionsFor(mode, roles, { autoPods });
   // The roles the switcher offers — the same list the role switch offers.
-  const held = heldStudioModes(roles, { products });
+  const held = useMemo(() => heldStudioModes(roles, { products }), [roles, products]);
+  const menu = useStudioMenu(mode, roles, held, autoPods);
   // Switching here is a role switch like any other: the role is remembered,
   // and the route changes with it so a deep link and a restored stack keep it.
   // It REPLACES this screen — Back leaves the Studio instead of stepping back
@@ -88,14 +93,29 @@ function StudioOptionsScreen({
       >
         <YStack gap={16}>
           <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />
-          {mode === 'VENUE' && !locked ? <VenueOptionsPicker /> : null}
+          {locked ? null : <StudioSearchField value={menu.query} onChange={menu.setQuery} />}
+          {mode === 'VENUE' && !locked && !menu.searching ? <VenueOptionsPicker /> : null}
           {isLoading && items.length === 0 ? (
             <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />
           ) : null}
           {locked ? (
             <StudioEmailGateNotice onVerify={emailGate.verifyEmail} />
           ) : (
-            <StudioOptionsList items={items} />
+            <StudioOptionsList
+              mode={mode}
+              sections={menu.sections}
+              results={menu.results}
+              searching={menu.searching}
+              query={menu.query}
+              countFor={menu.countFor}
+              // A result from another Host, Venue or Club Admin studio switches into
+              // it, so it passes the same verified-email gate a role switch does.
+              onOpen={(found) =>
+                found.mode && found.mode !== mode
+                  ? emailGate.guard(found.mode, () => menu.open(found))
+                  : menu.open(found)
+              }
+            />
           )}
         </YStack>
       </RefreshScrollView>

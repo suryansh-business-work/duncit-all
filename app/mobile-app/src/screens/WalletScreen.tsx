@@ -48,7 +48,7 @@ export function WalletScreen() {
   );
 
   return (
-    <StackScreen header title={t('mweb.common.wallet')} testID="wallet-screen">
+    <StackScreen header title={t('mweb.studioOptions.withdrawal')} testID="wallet-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={20} padding={16} paddingBottom={48}>
           {isLoading && !wallet ? (

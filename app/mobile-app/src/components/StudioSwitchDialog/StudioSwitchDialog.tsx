@@ -9,7 +9,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { StudioEmailGateNotice } from '@/components/studio-options/StudioEmailGateNotice';
 import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { STUDIO_LABEL, availableModes, type StudioMode } from '@/utils/studio-mode';
+import { STUDIO_LABEL_KEY, availableModes, type StudioMode } from '@/utils/studio-mode';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { STUDIO_EMAIL_GATE_KEYS, studioSwitchConfirm } from '@duncit/utils';
@@ -24,12 +24,15 @@ const ICONS: Record<StudioMode, IconName> = {
   CLUB: 'groups',
 };
 
-const ACTIVE_CAPTION = 'Active right now';
-const PENDING_CAPTION = 'Selected — press Switch to confirm';
-
 /** Label for the confirm button — naming the target makes the two-step flow obvious. */
-const switchButtonLabel = (changed: boolean, mode: StudioMode) =>
-  changed ? `Switch to ${STUDIO_LABEL[mode]}` : 'Switch';
+const switchButtonLabel = (
+  t: (key: string, options?: { vars?: Record<string, string> }) => string,
+  changed: boolean,
+  mode: StudioMode,
+) =>
+  changed
+    ? t('mweb.studioMode.switchTo', { vars: { mode: t(STUDIO_LABEL_KEY[mode]) } })
+    : t('mweb.studioMode.switch');
 
 interface Props {
   open: boolean;
@@ -131,7 +134,7 @@ export function StudioSwitchDialog({
                       testID={`studio-switch-${option.mode}`}
                       tabIndex={0}
                       role="radio"
-                      aria-label={STUDIO_LABEL[option.mode]}
+                      aria-label={t(STUDIO_LABEL_KEY[option.mode])}
                       aria-checked={selected}
                       onPress={() => setPending(option.mode)}
                       flex={1}
@@ -163,10 +166,10 @@ export function StudioSwitchDialog({
               >
                 <YStack flex={1}>
                   <Text fontSize={17} fontWeight="600" color="$color" numberOfLines={1}>
-                    {STUDIO_LABEL[pending]}
+                    {t(STUDIO_LABEL_KEY[pending])}
                   </Text>
                   <Text fontSize={12} fontWeight="500" color="$muted">
-                    {changed ? PENDING_CAPTION : ACTIVE_CAPTION}
+                    {changed ? t('mweb.studioMode.pendingSwitch') : t('mweb.studioMode.activeNow')}
                   </Text>
                 </YStack>
                 <MaterialIcons name="check-circle" size={22} color={primary} />
@@ -182,7 +185,7 @@ export function StudioSwitchDialog({
                   label={
                     confirm.verifyEmail
                       ? t(STUDIO_EMAIL_GATE_KEYS.action)
-                      : switchButtonLabel(changed, pending)
+                      : switchButtonLabel(t, changed, pending)
                   }
                   disabled={confirm.disabled}
                   onPress={confirm.verifyEmail ? verifyInstead : () => onSelect(pending)}

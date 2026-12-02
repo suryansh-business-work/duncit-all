@@ -63,7 +63,12 @@ export type RootStackParamList = {
   /** Booking deep link from the receipt email; forwards to the pod detail. */
   Booking: { bookingId: string };
   BecomeHost: undefined;
+  /** /host/pods — Your Pods (published: Upcoming, Live now, Past). */
   HostManage: undefined;
+  /** /host/requested-pods — waiting for a venue, or turned down. */
+  HostRequestedPods: undefined;
+  /** /host/draft-pods — autosaved and saved drafts. */
+  HostDraftPods: undefined;
   /** Host Studio > Your Pods > actions > See Marked Attendance. */
   PodAttendance: { podId: string };
   /** Host Studio > Your Pods > actions > Challenges. */
@@ -79,7 +84,15 @@ export type RootStackParamList = {
   /** `partnerRequestId` opens a fresh pod on a Pod Request's confirmed venue + slot. */
   /** `hostAgainPodId`: open filled from one of the host's earlier pods ("Host again"). */
   CreatePod:
-    | { draftId?: string; partnerRequestId?: string; hostAgainPodId?: string; pickVenueId?: string }
+    | {
+        draftId?: string;
+        partnerRequestId?: string;
+        /** The same id as `partnerRequestId`, as the Partner app's mWeb link
+         * names it (`/create-pod?partner_request_id=…`) when it opens in the app. */
+        partner_request_id?: string;
+        hostAgainPodId?: string;
+        pickVenueId?: string;
+      }
     | undefined;
   /** Post-create waiting screen while the venue slot request is PENDING. */
   PodPending: { podId: string };
@@ -100,6 +113,10 @@ export type RootStackParamList = {
   /** /pod-requests/:id — one Pod Request; its notifications land here. */
   PodRequestDetail: { id: string };
   ChangeRequests: undefined;
+  /** Each studio's Change Requests, filtered to it (/venues|host|clubs/change-requests). */
+  VenueChangeRequests: undefined;
+  HostChangeRequests: undefined;
+  ClubChangeRequests: undefined;
   /** /venues/availability — the old path; opens the Venue Pricing Module. */
   VenueAvailability: undefined;
   /** /venues/pricing — the Venue Pricing Module (mWeb's exact path). */

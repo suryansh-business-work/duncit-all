@@ -31,6 +31,7 @@ import {
   FULFILMENT_BUNDLE,
   VENUE_RENTALS_BUNDLE,
   GIG_JOBS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/i18n';
@@ -103,6 +104,8 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_RENTALS_BUNDLE,
   // gigJobs.*: the Gig Jobs board, post form and freelancer profile.
   ...GIG_JOBS_BUNDLE,
+  // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys mWeb and the Partner app render.
+  ...STUDIO_MENU_BUNDLE,
 };
 
 /** Flat, runtime-ready form of the bundle above. */

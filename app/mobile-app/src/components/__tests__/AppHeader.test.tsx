@@ -104,17 +104,16 @@ describe('AppHeader', () => {
     expect(screen.queryByTestId('location-dialog')).toBeNull();
   });
 
-  it('shows the studio badge, closes via backdrop, and switches mode back to User', () => {
+  it('shows the studio badge in its own words, and it opens that Studio — the screen the menu’s Studio entry opens', () => {
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader />);
-    expect(screen.getByTestId('header-studio-badge')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('header-studio-badge'));
-    fireEvent.press(screen.getByTestId('studio-switch-backdrop'));
-    // Reopen and switch back to User.
-    fireEvent.press(screen.getByTestId('header-studio-badge'));
-    fireEvent.press(screen.getByTestId('studio-switch-USER'));
-    fireEvent.press(screen.getByTestId('studio-switch-confirm'));
-    expect(screen.queryByTestId('header-studio-badge')).toBeNull();
+    const badge = screen.getByTestId('header-studio-badge');
+    expect(badge).toHaveTextContent('Host Studio');
+    fireEvent.press(badge);
+    expect(mockNavigate).toHaveBeenCalledWith('HostOptions');
+    // Roles are switched on the Studio screen or from the menu, not from the header.
+    expect(screen.queryByTestId('studio-switch-backdrop')).toBeNull();
+    expect(useStudioModeStore.getState().mode).toBe('HOST');
   });
 
   it('falls back to a plain logout button in minimal (survey) mode', () => {

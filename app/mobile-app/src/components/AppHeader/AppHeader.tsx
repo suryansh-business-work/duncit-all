@@ -7,16 +7,14 @@ import { AccountButton } from '@/components/AccountButton';
 import { LocationDialog } from '@/components/LocationDialog';
 import { LogoutButton } from '@/components/LogoutButton';
 import { NotificationsBell } from '@/components/notifications';
-import { StudioSwitchDialog } from '@/components/StudioSwitchDialog';
 import { useBranding } from '@/hooks/useBranding';
 import { useMe } from '@/hooks/useMe';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useAutoPodCounts } from '@/hooks/useAutoPodCounts';
 import { useComingSoonCity } from '@/hooks/useComingSoonCity';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
 import { TourAnchor } from '@/tours/TourAnchor';
-import { resolveMode, studioSwitchRoute } from '@/utils/studio-mode';
+import { STUDIO_ROUTE, resolveMode } from '@/utils/studio-mode';
 import { useProductVisibility } from '@/hooks/useProductVisibility';
 
 import { HeaderGreeting } from './HeaderGreeting';
@@ -46,10 +44,8 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
   const branding = useBranding().data?.branding;
   const roles = me?.roles ?? [];
   const studioMode = useStudioModeStore((s) => s.mode);
-  const setStudioMode = useStudioModeStore((s) => s.setMode);
   const { visible: showProducts } = useProductVisibility();
   const effectiveStudio = resolveMode(studioMode, roles, { products: showProducts });
-  const [switchOpen, setSwitchOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const isUserStudio = effectiveStudio === 'USER';
   const showSearch = !minimal && isUserStudio;
@@ -59,7 +55,6 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
   const openLocation = () => setLocationOpen(true);
   // Read once for a partner and re-read when the dialog opens, so the switch
   // itself never waits on the network to decide where to land.
-  const autoPods = useAutoPodCounts(roles);
 
   // On Home the tour's "home-search" step points at the page's own search
   // pill (HomeSearchRow), so the header button carries no anchor there.
@@ -73,9 +68,10 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
     </HeaderRoundButton>
   );
 
-  const openSwitch = () => {
-    autoPods.reload();
-    setSwitchOpen(true);
+  // The chip opens the Studio it names — the screen the menu's Studio entry opens;
+  // roles are switched there (its role chips) or from the menu's Switch role.
+  const openStudio = () => {
+    if (effectiveStudio !== 'USER') navigation.navigate(STUDIO_ROUTE[effectiveStudio]);
   };
 
   return (
@@ -90,7 +86,7 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
         <HeaderLeading
           minimal={minimal}
           studio={effectiveStudio}
-          onOpenSwitch={openSwitch}
+          onOpenStudio={openStudio}
           onOpenLocation={openLocation}
         />
         {/* Round actions: Search · Alerts · avatar with online dot. Studio modes keep their focused header (no search). The cart
@@ -123,20 +119,6 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
           onOpenLocation={minimal ? undefined : openLocation}
         />
       ) : null}
-      <StudioSwitchDialog
-        open={switchOpen}
-        roles={roles}
-        showProducts={showProducts}
-        current={effectiveStudio}
-        onClose={() => setSwitchOpen(false)}
-        onSelect={(next) => {
-          setStudioMode(next);
-          setSwitchOpen(false);
-          // Jump straight to the selected role's Studio screen — or to its
-          // Auto Pod queue when offers are waiting on that role.
-          navigation.navigate(studioSwitchRoute(next, autoPods.counts));
-        }}
-      />
       {minimal ? null : (
         <LocationDialog open={locationOpen} onClose={() => setLocationOpen(false)} />
       )}

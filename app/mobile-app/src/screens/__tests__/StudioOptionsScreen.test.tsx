@@ -1,7 +1,7 @@
 import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { partnerPortalUrl } from '@duncit/onboarding';
-import { STUDIO_OPTION_LIST } from '@duncit/utils';
+import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
 
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
@@ -28,6 +28,10 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@/hooks/useMe', () => ({ useMe: jest.fn() }));
 jest.mock('@/hooks/useFeatureFlag', () => ({ useFeatureFlag: jest.fn() }));
 jest.mock('@/hooks/useMyVenues', () => ({ useMyVenues: jest.fn() }));
+// The red counts read the server; these screens are about the menu, so the reads never answer.
+jest.mock('@/services/graphql.client', () => ({
+  graphqlRequest: jest.fn(() => new Promise(() => undefined)),
+}));
 
 const mockedMe = useMe as jest.Mock;
 const mockedFlag = useFeatureFlag as jest.Mock;
@@ -81,14 +85,16 @@ describe('Studio Options screens', () => {
     signedIn([...roles]);
     renderWithProviders(<Screen />);
     const rendered = screen
-      .getAllByTestId(/^studio-option-(?!.*-external$)[a-z-]+$/)
-      .map((row) => row.props.testID);
-    expect(rendered).toEqual(
-      // Console-only options (the Partner portal's venue setup pages) are not listed in the app.
-      STUDIO_OPTION_LIST[mode]
-        .filter((option) => !option.consoleOnly)
-        .map((option) => `studio-option-${option.key}`),
-    );
+      .getAllByTestId(/^studio-option-[a-z-]+$/)
+      .map((row) => row.props.testID)
+      .filter((id: string) => !/-(external|info|count)$/.test(id));
+    expect(rendered).toEqual([
+      // Every option, in group order: one with no screen here opens the Partner app.
+      ...STUDIO_OPTION_LIST[mode].map((option) => `studio-option-${option.key}`),
+      ...STUDIO_SHARED_SECTIONS.flatMap((section) =>
+        section.items.map((item) => `studio-option-${item.key}`),
+      ),
+    ]);
   });
 
   it('lists every Venue option with its hint and opens the chosen screen', () => {
@@ -265,5 +271,54 @@ describe('Studio Options screens', () => {
     fireEvent.press(screen.getByTestId('studio-email-gate-dialog-confirm'));
     expect(mockNavigate).toHaveBeenCalledWith('Profile', { verifyEmail: true });
     expect(mockReplace).not.toHaveBeenCalled();
+  });
+});
+
+describe('Studio menu groups, search and info', () => {
+  it('heads each group as the Partner sidebar does, and folds a group away on tap', () => {
+    signedIn(['VENUE_OWNER']);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.getByTestId('studio-group-food-toggle')).toHaveTextContent(/Food/);
+    expect(screen.getByTestId('studio-group-help-toggle')).toHaveTextContent(/Help/);
+    expect(screen.getByTestId('studio-option-food-menu')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('studio-group-food-toggle'));
+    expect(screen.queryByTestId('studio-option-food-menu')).toBeNull();
+  });
+
+  it('opens a venue page the app has no screen for yet in the Partner app', () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    signedIn(['VENUE_OWNER']);
+    renderWithProviders(<VenueOptionsScreen />);
+    fireEvent.press(screen.getByTestId('studio-option-price-rules'));
+    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/venues/price-rules'));
+  });
+
+  it('explains an option in a sheet from its info button', () => {
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    fireEvent.press(screen.getByTestId('studio-option-drafts-info'));
+    expect(screen.getByTestId('studio-info-sheet')).toHaveTextContent(
+      /Pods you started but did not publish/,
+    );
+  });
+
+  it('searches every studio held by synonym, naming each result’s studio, and switches studio to open it', () => {
+    signedIn(['HOST', 'VENUE_OWNER']);
+    renderWithProviders(<HostOptionsScreen />);
+    fireEvent.changeText(screen.getByTestId('studio-search'), 'dishes');
+    expect(screen.getByTestId('studio-group-results')).toHaveTextContent(/Food Menu · Venue/);
+    expect(screen.queryByTestId('studio-group-pods')).toBeNull();
+    fireEvent.press(screen.getByTestId('studio-option-food-menu'));
+    expect(useStudioModeStore.getState().mode).toBe('VENUE');
+    expect(mockNavigate).toHaveBeenCalledWith('VenueFoodMenu');
+  });
+
+  it('says so when nothing matches', () => {
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    fireEvent.changeText(screen.getByTestId('studio-search'), 'zzzz');
+    expect(screen.getByTestId('studio-search-empty')).toHaveTextContent('Nothing matches “zzzz”');
+    fireEvent.press(screen.getByTestId('studio-search-clear'));
+    expect(screen.queryByTestId('studio-search-empty')).toBeNull();
   });
 });

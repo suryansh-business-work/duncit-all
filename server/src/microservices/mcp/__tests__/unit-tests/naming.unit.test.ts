@@ -61,6 +61,18 @@ describe('snakeCase / categoryPrefix / toolNameFor', () => {
   });
 });
 
+describe('self-named categories', () => {
+  it('drops the category word a clickstream or simulator field already carries', () => {
+    expect(toolNameFor('clickstream', 'toggleClickstreamFeature')).toBe('clickstream_toggle_feature');
+    expect(toolNameFor('clickstream', 'getClickstreamEffectiveConfig')).toBe('clickstream_get_effective_config');
+    expect(toolNameFor('simulator', 'startSimulatorRecording')).toBe('simulator_start_recording');
+  });
+
+  it('keeps the word for every other category, so a published tool name never changes', () => {
+    expect(toolNameFor('analytics', 'analyticsDashboard')).toBe('analytics_analytics_dashboard');
+  });
+});
+
 describe('titleOf', () => {
   it('makes a sentence-case title from a field name', () => {
     expect(titleOf('createPod')).toBe('Create pod');

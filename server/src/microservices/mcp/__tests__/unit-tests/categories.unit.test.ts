@@ -55,6 +55,14 @@ describe('MODULE_CATEGORY', () => {
     expect(MODULE_CATEGORY.storeAdminTypeDefs).toBe('ecomm-store');
   });
 
+  it('files all five Clickstream & Behaviour modules under their own category, apart from Analytics', () => {
+    for (const module of ['clickstreamConfigTypeDefs', 'clickstreamAnalyticsTypeDefs', 'clickstreamHeatmapTypeDefs', 'clickstreamSessionTypeDefs', 'clickstreamDataTypeDefs'] as const) {
+      expect([module, MODULE_CATEGORY[module]]).toEqual([module, 'clickstream']);
+    }
+    expect(MODULE_CATEGORY.analyticsTypeDefs).toBe('analytics');
+    expect(categoryLabel('clickstream')).toBe('Clickstream & Behaviour');
+  });
+
   it('puts at least one module in every category, so no category is an empty shelf', () => {
     const used = new Set<string>();
     for (const category of Object.values(MODULE_CATEGORY)) if (category) used.add(category);

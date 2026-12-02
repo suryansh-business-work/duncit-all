@@ -89,7 +89,7 @@ describe('backgroundJobsAnalytics', () => {
     // The failed job's half hour is not a job that ran to the end.
     expect(kpi(page, 'job_run_time')).toMatchObject({ value: 3 * MIN, previous: null, format: 'DURATION' });
     expect(slices(page, 'job_by_kind')).toEqual({
-      BULK_DELETE: 2, AI_TRANSLATE: 2, MEDIA_ORGANIZE: 1, EMAIL_VERIFY: 0, LEAD_QUALITY_RECALC: 0, LEAD_DISCOVERY: 0,
+      BULK_DELETE: 2, AI_TRANSLATE: 2, MEDIA_ORGANIZE: 1, EMAIL_VERIFY: 0, LEAD_QUALITY_RECALC: 0, LEAD_DISCOVERY: 0, CLICKSTREAM_DELETE: 0,
     });
     expect(slices(page, 'job_by_status')).toEqual({ RUNNING: 1, COMPLETED: 2, FAILED: 1, CANCELLED: 1 });
   });

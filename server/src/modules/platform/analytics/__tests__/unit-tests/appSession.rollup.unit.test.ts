@@ -53,6 +53,20 @@ describe('sessionDeltas', () => {
     expect(deltas.map((delta) => delta.session_id)).toEqual(['s1', 's2']);
   });
 
+  it('counts errors (crash, render error, network failure) and frustration signals for Session Explorer', () => {
+    const [delta] = sessionDeltas([
+      event({ event_name: 'app_crash' }),
+      event({ event_name: 'render_error' }),
+      event({ event_name: 'network_failure' }),
+      event({ event_name: 'rage_click' }),
+      event({ event_name: 'dead_click' }),
+      event({ event_name: 'excessive_back' }),
+      event({ event_name: 'screen_load' }),
+      event({ event_name: 'element_click' }),
+    ]);
+    expect(delta).toMatchObject({ events: 8, errors: 3, frustrations: 3, clicks: 1 });
+  });
+
   it('records no entry or exit for a session without screen views', () => {
     const [delta] = sessionDeltas([event({ event_name: 'app_open' })]);
     expect(delta.entry).toBeNull();
@@ -74,6 +88,13 @@ describe('sessionUpdate', () => {
     const [first, second] = sessionUpdate(delta) as Array<{ $set: Record<string, unknown> }>;
     expect(first.$set.events).toEqual({ $add: [{ $ifNull: ['$events', 0] }, 2] });
     expect(second.$set.duration_ms).toEqual({ $subtract: ['$ended_at', '$started_at'] });
+  });
+
+  it('adds the batch’s errors and frustration signals to the stored counters', () => {
+    const [delta] = sessionDeltas([event({ event_name: 'app_crash' }), event({ event_name: 'rage_click' }), event({ event_name: 'rage_click' })]);
+    const [stage] = sessionUpdate(delta) as Array<{ $set: Record<string, unknown> }>;
+    expect(stage.$set.error_count).toEqual({ $add: [{ $ifNull: ['$error_count', 0] }, 1] });
+    expect(stage.$set.frustration_count).toEqual({ $add: [{ $ifNull: ['$frustration_count', 0] }, 2] });
   });
 
   it('keeps the stored entry and exit when the batch has no screen view', () => {

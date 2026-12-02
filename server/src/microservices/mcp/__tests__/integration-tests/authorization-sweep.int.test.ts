@@ -56,7 +56,9 @@ const PET_STORE_SHOPPER = [
   'storeVerifyPayment',
 ];
 const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
-const ANALYTICS_PINGS = ['recordActivePing', 'recordAppEvents', 'recordShortLinkJourney'];
+// recordActivePing, recordAppEvents and recordAppEvent are the apps' own calls and never become
+// tools (catalog/denylist.ts): an agent is nobody's app, so its events would be made up.
+const ANALYTICS_PINGS = ['recordShortLinkJourney'];
 const TABLE_FOOD_ORDERING = ['placeVenueFoodOrder', 'verifyVenueFoodOrderPayment', 'submitVenueFoodFeedback', 'venueFoodFeedbackUploadPass'];
 
 /**
@@ -187,7 +189,6 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     'reportPaymentFailure',
     'submitPaymentDeductionClaim',
   ]),
-  recordAppEvent: 'the signed-in person’s own product analytics event',
   recordOfficialStatusView: 'marks an official status as seen by the caller',
   completePodSettlement: 'the pod’s own host settles their pod (assertPodActor); an admin must administer its city',
   publishPublicPage: 'a venue or host publishes its own public page (resolved through the caller)',

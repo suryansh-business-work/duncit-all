@@ -14,7 +14,16 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason(field)).toBe(reason);
   });
 
-  it.each(['mcpAuthorizationRequest', 'approveMcpAuthorization', 'denyMcpAuthorization', 'revokeMcpConnection', 'updateMcpSettings'])(
+  it.each(['recordAppEvents', 'recordAppEvent', 'recordActivePing'])('keeps the apps’ own analytics call %s away from an agent, which taps nothing', (field) => {
+    expect(deniedReason(field)).toBe('reported by the apps as a person uses them');
+  });
+
+  it('keeps the app’s own clickstream config request out and points at the preview tool', () => {
+    expect(deniedReason('clickstreamClientConfig')).toMatch(/clickstream_get_effective_config is the preview$/);
+    expect(deniedReason('getClickstreamEffectiveConfig')).toBeNull();
+  });
+
+  it.each(['mcpAuthorizationRequest','approveMcpAuthorization', 'denyMcpAuthorization', 'revokeMcpConnection', 'updateMcpSettings'])(
     'keeps the MCP console decision %s away from the AI it constrains',
     (field) => {
       expect(deniedReason(field)).toEqual(expect.any(String));

@@ -35,6 +35,13 @@ describe('the Reel Studio production line', () => {
   });
 });
 
+describe('the Clickstream root cause reading', () => {
+  it('is a Platform feature with its own switch', () => {
+    expect(isOpenAiTaskKey('platform.clickstream_root_cause')).toBe(true);
+    expect(OPENAI_TASKS['platform.clickstream_root_cause'].module).toBe('Platform');
+  });
+});
+
 describe('isOpenAiTaskKey', () => {
   it('accepts every catalogue key', () => {
     expect(OPENAI_TASK_KEYS.every((key) => isOpenAiTaskKey(key))).toBe(true);

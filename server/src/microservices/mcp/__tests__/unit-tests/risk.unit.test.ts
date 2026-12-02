@@ -164,6 +164,31 @@ describe('consequential writes whose names do not say so', () => {
   });
 });
 
+describe('Clickstream & Behaviour high-risk configuration', () => {
+  it.each([
+    'updateClickstreamConfig',
+    'toggleClickstreamFeature',
+    'manageClickstreamSampling',
+    'manageClickstreamExclusions',
+    'saveClickstreamRule',
+    'importClickstreamConfig',
+    'updateClickstreamRetention',
+    'manageClickstreamStorageLimits',
+    'manageClickstreamScheduler',
+    'runClickstreamJob',
+    'saveClickstreamAccess',
+    'compareClickstreamSession',
+  ])('%s waits for a yes', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it('never asks before reading the configuration or the audit log', () => {
+    for (const field of ['getClickstreamConfig', 'getClickstreamEffectiveConfig', 'listClickstreamConfigVersions']) {
+      expect([field, needsConfirmation('QUERY', field)]).toEqual([field, false]);
+    }
+  });
+});
+
 describe('console writes the keyword rules miss', () => {
   it.each([
     'takeDownReportedContent',
